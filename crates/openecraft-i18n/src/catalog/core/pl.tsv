@@ -50,9 +50,11 @@ A page needs a name	Strona musi mieć nazwę
 A page of the PDF file has no size or is too large	Strona pliku PDF nie ma rozmiaru lub jest za duża
 A pair the current passes through joins connection point {} to itself	Para, przez którą przepływa prąd, łączy punkt połączenia {} z nim samym
 A pipe run turns at right angles	Trasa rurociągu skręca pod kątem prostym
+A place, a size or the feed is no usable number	Położenie, wymiar lub posuw nie jest użyteczną liczbą
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Pomoc w planowaniu, a nie dowód zgodności z normą: utrzymywane natężenie oświetlenia pomieszczenia z rozsyłów światła jego opraw oraz ze światła odbitego od jego powierzchni i mebli, bez światła dziennego
 A plot boundary has at least three corners	Granica działki ma co najmniej trzy narożniki
 A port cannot be connected to itself	Portu nie można połączyć z nim samym
+A program name takes letters from A to Z, digits, - and _ beside its placeholders	Nazwa programu może zawierać oprócz symboli zastępczych litery od A do Z, cyfry, - i _
 A reflectance lies between 0 and 1	Współczynnik odbicia mieści się między 0 a 1
 A region cannot belong to a model option	Obszar nie może należeć do opcji modelu
 A region has at most {} corners	Obszar ma co najwyżej {} narożników
@@ -68,6 +70,7 @@ A segment of the operation journal cannot be read and stays: {}	Segmentu dzienni
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Trwa scalanie squash, revert lub są jeszcze nie scalone pliki: najpierw to cofnij (git reset --merge lub git revert --abort), potem uruchom resolve_client_clash
 A task area is at least 100 mm wide and deep	Obszar zadania wzrokowego ma co najmniej 100 mm szerokości i głębokości
 A task area lies between the floor and the ceiling at {} mm	Obszar zadania wzrokowego leży między podłogą a sufitem na wysokości {} mm
+A template writes programs of sheets, not of copper bars	Szablon zapisuje programy dla blach, a nie dla szyn miedzianych
 A text of {} is closer than {} mm to a text of {}	Tekst elementu {} jest bliżej niż {} mm od tekstu elementu {}
 A text of {} is {} mm high, less than the least height of {} mm	Tekst elementu {} ma wysokość {} mm, mniej niż najmniejsza wysokość {} mm
 A text of {} is {} mm high, less than {} mm	Tekst elementu {} ma wysokość {} mm, mniej niż {} mm
@@ -1588,6 +1591,10 @@ PLC variables for Schneider Control Expert (XSY)	Zmienne PLC dla Schneider Contr
 PLM	PLM
 PLM engineering BOM (JSON)	Konstrukcyjne zestawienie materiałów PLM (JSON)
 PV strings	Łańcuchy PV
+Pack downwards	Dosuń w dół
+Pack to the left	Dosuń w lewo
+Pack to the right	Dosuń w prawo
+Pack upwards	Dosuń w górę
 Page / column (3.4.1)	Strona / kolumna (3.4.1)
 Page designation	Oznaczenie strony
 Page designation (=A1+CAB1&EFS)	Oznaczenie strony (=A1+CAB1&EFS)
@@ -2291,6 +2298,7 @@ Temperature sensor	Czujnik temperatury
 Temperature switch	Termostat
 Temperature switch NC	Termostat NC
 Temperature switch NO (NFPA)	Termostat, zwierny (NFPA)
+Template, line {}: {}	Szablon, wiersz {}: {}
 Terminal XT (GB)	Zacisk XT (GB)
 Terminal XT (GOST)	Zacisk XT (GOST)
 Terminal block TB (JIS)	Listwa zaciskowa TB (JIS)
@@ -2375,6 +2383,8 @@ The file is damaged or not a project of Elektroplanung	Plik jest uszkodzony lub 
 The file is empty	Plik jest pusty
 The file is named after client {}, which has no file {}	Plik nosi nazwę klienta {}, który nie ma pliku {}
 The file is no weather file (EPW): its first line does not start with LOCATION	Plik nie jest plikiem pogodowym (EPW): jego pierwszy wiersz nie zaczyna się od LOCATION
+The file of the machine is too large	Plik maszyny jest za duży
+The file of the machine lacks the setting {}	W pliku maszyny brakuje ustawienia {}
 The file {} is outside the folder that may be used	Plik {} znajduje się poza dozwolonym folderem
 The first column must be Key	Pierwsza kolumna musi być Key
 The first value of a variable has to be a constant	Wartość początkowa zmiennej musi być stałą
@@ -2391,6 +2401,7 @@ The function shown by {} is in an inactive option or outside this subproject	Fun
 The function shown by {} is not in the project	Funkcji pokazanej przez {} nie ma w projekcie
 The glare from the windows at the seat with the most: DGP {}, {}	Olśnienie od okien na miejscu z największym: DGP {}, {}
 The handle {} does not fit on the mounting point {}	Punkt chwytu {} nie pasuje do punktu montażowego {}
+The hole of the thread is not made on the machine	Otwór gwintu nie jest wykonywany na maszynie
 The illuminance outside is above 0	Natężenie oświetlenia na zewnątrz jest powyżej 0
 The import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schemat importu {} pochodzi z normy {}: aby zmienić schemat projektu, usuń go z normy lub usuń normę z listy
 The index of the project names no file layout: it was not written by OpenECraft	Indeks projektu nie podaje układu plików: nie został zapisany przez OpenECraft
@@ -2414,6 +2425,7 @@ The limit diameter is not a length	Średnica graniczna nie jest długością
 The lock {} was left by a program that stopped and was taken over	Blokada {} pozostawiona przez zatrzymany program została przejęta
 The loop does not end within a cycle	Pętla nie kończy się w ciągu jednego cyklu
 The luminaire can hang 0 to {} mm below the ceiling	Oprawa może wisieć od 0 do {} mm pod sufitem
+The machine cannot be read: {}	Nie można odczytać maszyny: {}
 The macro box has no items left	Ramka makra nie zawiera już żadnych elementów
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makro {} pochodzi z normy {}: aby zmienić makro projektu, usuń je z normy lub usuń normę z listy
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Makro {} artykułu ma nazwę innego makra w normie {}: aktualizacja ramek makr zastąpiłaby jego rysunek
@@ -2456,6 +2468,8 @@ The plot boundary encloses no area	Granica działki nie obejmuje żadnej powierz
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Granica działki nie jest wielokątem: przecina samą siebie lub ma mniej niż trzy narożniki
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Ramka rysunku {} pochodzi z normy {}: aby zmienić ramkę projektu, usuń ją z normy lub usuń normę z listy
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabela stylów wydruku pochodzi z normy {}: aby zmienić tabelę projektu, usuń ją z normy lub usuń normę z listy
+The program name is longer than {} characters	Nazwa programu jest dłuższa niż {} znaków
+The program name {} is taken, reserved or too long: the program is called {}	Nazwa programu {} jest zajęta, zastrzeżona lub za długa: program nazywa się {}
 The project cannot be written as files: {}	Projektu nie można zapisać jako plików: {}
 The project cannot send its library items to its own folder	Projekt nie może wysłać swoich elementów biblioteki do własnego folderu
 The project does not open: {}	Projekt się nie otwiera: {}
@@ -2494,6 +2508,8 @@ The revision style chosen is in no standard of the project any more and does not
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Pomieszczenie szeregu szaf z pompami: silniki pomp zasilane przez dławiki kablowe w dachach szaf, pompa i zbiornik stojące na podłodze, zawory kulowe i manometr na ścianie oraz rury DN25 obiegu wody prowadzone w 3D wzdłuż trasy rurociągu na ścianie.
 The scale must be greater than 0	Skala musi być większa od 0
 The section needs a name	Sekcja musi mieć nazwę
+The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Sekcja [mill_lift] musi podnieść narzędzie w wierszu przed {x} i {y} oraz opuścić je w wierszu po nich
+The section [{}] needs the placeholders {}	Sekcja [{}] wymaga symboli zastępczych {}
 The separator of join stays its first argument	Separator funkcji join pozostaje jej pierwszym argumentem
 The sides of the outline cross or touch each other	Boki obrysu przecinają się lub stykają
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Symulacja zatrzymała się po {} s w kroku {}: obwód i program PLC mają zbyt wiele do obliczenia. Skróć czas oczekiwania albo ustaw dłuższy cykl PLC
@@ -2505,6 +2521,9 @@ The symbol has no inputs	Symbol nie ma wejść
 The symbol has no name.	Symbol nie ma nazwy.
 The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Symbol {} pochodzi z normy {}: aby zmienić symbol projektu, usuń go z normy lub usuń normę z listy
 The symbol {} would have other connection points than the one it replaces: missing {}; new {}. Give both the same designations and positions	Symbol {} miałby inne punkty przyłączeniowe niż symbol, który zastępuje: brakuje {}; nowe {}. Nadaj obu te same oznaczenia i położenia
+The template has no section	Szablon nie ma żadnej sekcji
+The template is longer than {} characters	Szablon jest dłuższy niż {} znaków
+The template of {} has no section [{}]	Szablon maszyny {} nie ma sekcji [{}]
 The time of day is 0 to 24 hours	Godzina doby to 0 do 24 godzin
 The time zone is -12 to 14 hours from UTC	Strefa czasowa to -12 do 14 godzin względem UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabliczka rysunkowa {} pochodzi z normy {}: aby zmienić tabliczkę projektu, usuń ją z normy lub usuń normę z listy
@@ -2537,6 +2556,7 @@ This computer has no ID in the project	Ten komputer nie ma identyfikatora w proj
 This computer is registered in the client table of neither side	Ten komputer nie jest zarejestrowany w tabeli klientów żadnej ze stron
 This computer keeps no record of its working copies	Ten komputer nie prowadzi rejestru swoich kopii roboczych
 This format needs a page	Ten format wymaga strony
+This is no file of a CNC machine	To nie jest plik maszyny CNC
 This is subproject {} of {}	To jest podprojekt {} projektu {}
 This project is not a subproject	Ten projekt nie jest podprojektem
 Thousand circular mils	Tysiąc circular mil
@@ -2573,6 +2593,8 @@ Title block {} comes from standard {}, further down the list than {}	Tabliczka r
 Title blocks and report forms	Tabliczki rysunkowe i formularze raportów
 To order	Do zamówienia
 Tonne	Tona
+Tool number {} is used twice	Numer narzędzia {} jest użyty dwa razy
+Tool {} has no usable size	Narzędzie {} nie ma użytecznego wymiaru
 Total length (m)	Długość całkowita (m)
 Total length (mm)	Długość całkowita (mm)
 Total price	Cena całkowita
@@ -2625,8 +2647,10 @@ Twin ferrules	Tulejki podwójne
 Two connection points are named {}.	Dwa punkty połączenia mają nazwę {}.
 Two connection symbols on page {} lie on the same point	Dwa symbole połączeń na stronie {} leżą w tym samym punkcie
 Two devices of this run would get the tag {}	Dwa urządzenia tej numeracji otrzymałyby oznaczenie {}
+Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Dwóch numerów obok siebie nie da się rozróżnić: podaj szerokość jednego, jak w {number:3}
 Two pages would get the same name	Dwie strony miałyby tę samą nazwę
 Two points of an escape route lie on each other	Dwa punkty drogi ewakuacyjnej leżą na sobie
+Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Dwa programy miałyby tę samą nazwę: potrzebne jest {enclosure} lub {enclosure_number} oraz {sheet} lub {number}
 Two-way switch (installation)	Łącznik schodowy (instalacyjny)
 Type designation (%)	Oznaczenie typu (%)
 Type numbers	Numery typów
@@ -2769,7 +2793,10 @@ XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Rok produkcji
 Zener diode	Dioda Zenera
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	„{}” nie jest wyjątkiem: średnica i narzędzie, np. 4.1 T4
+\"{}\" is no setting	\"{}\" nie jest ustawieniem
+\"{}\" is no value of {}	\"{}\" nie jest wartością {}
 \"{}\" is not a file name	„{}” nie jest nazwą pliku
+a brace has no counterpart	nawias klamrowy nie ma pary
 above	u góry
 accepted	zaakceptowany
 added	dodano
@@ -2877,7 +2904,11 @@ supply	zasilanie
 terminals {} – {}	zaciski {} – {}
 the definition of the library symbol has other connection points	definicja symbolu z biblioteki ma inne punkty połączeń
 the library symbol is not in the file	symbolu z biblioteki nie ma w pliku
+the line has a control character	wiersz zawiera znak sterujący
 the macro names no library symbol for it	makro nie podaje dla niego symbolu z biblioteki
+the section [{}] has no placeholder \"{}\"	sekcja [{}] nie ma symbolu zastępczego \"{}\"
+the section [{}] is there twice	sekcja [{}] występuje dwa razy
+there is no section [{}]	nie ma sekcji [{}]
 this version cannot read the object	ta wersja nie może odczytać obiektu
 through cable passages into the neighbouring enclosure	przez przepusty kablowe do sąsiedniej obudowy
 turquoise	turkusowy
@@ -3053,6 +3084,7 @@ yellow	żółty
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} biegnie do drzwi: nie może przechodzić przez swoje punkty pośrednie. Usuń je.
 {} {}: bends closer than the bend radius ({} mm)	{} {}: zagięcia ciaśniejsze niż promień gięcia ({} mm)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: punkty pośrednie nie zostawiają miejsca na zgięcie z promieniem {} mm. Jest prowadzony bez punktów pośrednich; rozsuń je bardziej.
+{} – nothing is made on it	{} – nic nie jest na niej wykonywane
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: połączone na schemacie jednokreskowym, ale nie na schemacie elektrycznym
 {}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, tracker MPP {}: jego łańcuchy różnią się napięciem ({} V i {} V)
@@ -3090,6 +3122,7 @@ yellow	żółty
 {}: category 4 needs a high DCavg and MTTFd	{}: kategoria 4 wymaga wysokiego DCavg i MTTFd
 {}: category {} needs a DCavg of at least 60 %	{}: kategoria {} wymaga DCavg co najmniej 60 %
 {}: category {} needs measures against common cause failure	{}: kategoria {} wymaga środków przeciwko uszkodzeniom spowodowanym wspólną przyczyną
+{}: characters of this name that could end a comment or a line are written as _ in the program	{}: znaki tej nazwy, które mogłyby zakończyć komentarz lub wiersz, są zapisywane w programie jako _
 {}: column {} holds a formula without a value: {}	{}: kolumna {} zawiera formułę bez wartości: {}
 {}: compression method not supported	{}: metoda kompresji nie jest obsługiwana
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: punkty przyłączeniowe {} symbolu są podłączone; tylko rysunek bez przewodów może być odsyłaczem parowym
@@ -3268,6 +3301,7 @@ yellow	żółty
 {}: {} is higher than the ceiling	{}: {} jest wyższy niż sufit
 {}: {} is inside the EMC clearance of {} ({} mm)	{}: {} znajduje się w odstępie EMC {} ({} mm)
 {}: {} is inside the ventilation clearance of {}	{}: {} znajduje się w odstępie wentylacyjnym {}
+{}: {} is left to the hand: {}	{}: {} pozostaje do wykonania ręcznie: {}
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {} jest przeznaczony na szynę montażową, ale jest zamocowany bezpośrednio na płycie
 {}: {} is made for busbar systems with {} mm centre distance, the bars it sits on are {} mm apart	{}: {} jest przeznaczony do systemów szyn zbiorczych o rozstawie {} mm, szyny, na których jest zamontowany, są oddalone o {} mm
 {}: {} is not a number	{}: {} nie jest liczbą

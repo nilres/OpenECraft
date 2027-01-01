@@ -15,6 +15,7 @@
 (set, type to replace)	(angivet, skriv for at erstatte)
 (standard columns)	(standardkolonner)
 (top level)	(øverste niveau)
+(unchanged)	(uændret)
 (whole project)	(hele projektet)
 (your grid size)	(din gitterstørrelse)
 * (all)	* (alle)
@@ -1045,7 +1046,7 @@ Emergency unit	Nødlysmodul
 Enclosure system	Kapslingssystem
 Enclosure {} added	Kapsling {} tilføjet
 Enclosure {} added in room {}	Kapsling {} tilføjet i rum {}
-Enclosure {} kg, mounted parts {} kg	Kapsling {} kg, monterede dele {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	Kapsling {} kg, monterede dele {} kg, kobberskinner {} kg, kabler {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Kapslinger (+CAB1), enheder (-M1) og maskinplaceringer (+M1) ved knuderne
 Enclosures and rooms	Kabinetter og rum
 Enclosures, devices to place and placed devices	Skabe, enheder der skal placeres og placerede enheder
@@ -1160,6 +1161,7 @@ First row	Første række
 First rung	Første trin
 First value	Første værdi
 Fit all plastic covers	Monter alle plastafdækninger
+Fit in	Tilpas imellem
 Fit into the drawing area	Tilpas til tegneområdet
 Fit level	Tilpas niveau
 Fit page	Tilpas side
@@ -1528,7 +1530,6 @@ KiCad netlist	KiCad-netliste
 LM Studio (on this computer)	LM Studio (på denne computer)
 Label (grey)	Etiket (grå)
 Label field	Etiketfelt
-Labeling scheme	Mærkningsskema
 Ladder rungs	Stigetrin
 Landscape	Liggende
 Large dot	Stor prik
@@ -1558,6 +1559,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Udelad modulerne i solcelleanlæggene i 3D-visningen: skinner, tagkroge, stativer, jording og kabler ses
 Leave repeated values of the first column blank	Lad gentagne værdier i den første kolonne være tomme
 Left / top edge	Venstre / øverste kant
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Ikke ændret ({}): ingen plads, en kabelkanal på tværs, eller noget monteret på dem ville være uden for enden
 Left button	Venstre knap
 Left edges	Venstre kanter
 Left leaf	Venstre fløj
@@ -1571,6 +1573,7 @@ Length of the rod	Spydets længde
 Length of wires that are not routed in the panel layout	Længde af ledninger, der ikke er trukket i tavlelayoutet
 Length {}	Længde {}
 Length {} mm	Længde {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Forlænger eller forkorter de markerede skinner, kanaler og samleskinner til den nærmeste kabelkanal eller kanten i begge ender
 Let AI agents use the open project	Lad AI-agenter bruge det åbne projekt
 Let go	Frigiv
 Lets 10 ms of the simulation pass while it is paused	Lader 10 ms af simuleringen gå, mens den er sat på pause
@@ -1802,6 +1805,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Navigatorer
 Nested in {}	Indlejret i {}
 Neutral exchange file…	Neutral udvekslingsfil…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Tælles aldrig med: fastgørelsesmateriale, afstandsstykker til skinner, samleskinneholdere, slanger og rør
 New barrier	Ny afskærmning
 New block	Ny blok
 New building	Ny bygning
@@ -1967,6 +1971,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	Ikke ændret: {}
 Not changed: {}. Your version is kept in the Project server pane.	Ikke ændret: {}. Din version gemmes i ruden Projektserver.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Ikke tilsluttet endnu: ingen enhed, intet kabel. Vælg beskyttelsesenheden for dens gruppe.
+Not counted, cables without a weight or a route: {}	Ikke talt med, kabler uden vægt eller uden rute: {}
+Not counted, single wires: {} ({} m routed)	Ikke talt med, enkelte ledninger: {} ({} m ført)
 Not declared	Ikke angivet
 Not every setting of the settings files of this computer could be read	Ikke alle indstillinger i denne computers indstillingsfiler kunne læses
 Not found: {}	Ikke fundet: {}
@@ -1989,6 +1995,7 @@ Not working	Ikke i drift
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Der kan ikke skrives noget i projektmappen: ændringerne findes kun i dette programs hukommelse. Lad det være åbent, og frigør plads på drevet, tillad skrivning i mappen, eller genopret forbindelsen til den: programmet prøver igen af sig selv. Eller gem projektet et andet sted med Gem som; hvis en tegning ikke kan læses til det, så lad programmet være åbent, indtil mappen er tilbage.
 Nothing exchanged yet.	Der er endnu ikke udvekslet noget.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Intet har ændret sig endnu. Betjen en enhed, eller Alt+klik på en ledning eller et symbol på siden for at følge dens spænding eller strøm.
+Nothing has the code {}	Intet har koden {}
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	Intet i projektet henviser til disse elementer, men de bruges manuelt eller erstatter et indbygget element.
 Nothing is measured here	Her måles intet
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Intet afkrydses eller tages automatisk, før projektets historik kan læses helt igen: {}
@@ -2030,6 +2037,7 @@ One category a line, shown first in this order	Én kategori pr. linje, vist før
 One counter for different identifying letters (-K1, -KT2, -KA3)	Én tæller for forskellige kendebogstaver (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Ét format pr. linje: objekter, der er ens i alle, deler en række
 One leaf	Én fløj
+One length for the rails, ducts and busbars selected	Én længde til de markerede skinner, kanaler og samleskinner
 One level down	Ét niveau ned
 One level up	Ét niveau op
 One row per label	Én række pr. mærkat
@@ -2169,6 +2177,7 @@ PV array {} lies outside the protection of the air-termination system	Solcellefe
 PV array {} of building {}: {} modules	Solcellefelt {} i bygning {}: {} moduler
 PV array {} of building {}: {} modules, {} kWp	Solcellefelt {} i bygning {}: {} moduler, {} kWp
 PV arrays	Solcelleanlæg
+Pack	Skub sammen
 Page back to main window	Siden tilbage til hovedvinduet
 Page beside the 3D view	Siden ved siden af 3D-visningen
 Page conditions	Sidebetingelser
@@ -2605,7 +2614,6 @@ Review	Gennemsyn
 Review ({})	Gennemsyn ({})
 Revision marks	Revisionsmarkeringer
 Revision overview	Revisionsoversigt
-Revision style	Revisionsstil
 Revision {} approved by {}	Revision {} er godkendt af {}
 Revision {} created	Revision {} er oprettet
 Revision {} rejected by {}	Revision {} er afvist af {}
@@ -2739,6 +2747,7 @@ Saving to the project server…	Gemmer på projektserveren…
 Scale 1 :	Skala 1 :
 Scale and round to 0.1 mm	Skalér og afrund til 0,1 mm
 Scale to keep the printed height	Skalér for at beholde den udskrevne højde
+Scan or type a code	Scan eller skriv en kode
 Schematic crosshair	Trådkors i skemaet
 Scheme	Skema
 Scheme name	Skemanavn
@@ -2810,6 +2819,8 @@ Selection: {}	Markering: {}
 Selective up to (kA)	Selektiv op til (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selektivitet og backupbeskyttelse af enhedspar som testet af producenten efter artikelnummer. De erstatter estimatet ud fra tid-strøm-karakteristikkerne.
 Selects the objects of the section on the open page	Vælger afsnittets objekter på den åbne side
+Selects the item with this device tag or part number	Vælger elementet med denne apparatbetegnelse eller dette artikelnummer
+Selects the wire with this number, connection point or device, or this ID of the lists for wire machines	Vælger ledningen med dette nummer, tilslutningspunkt eller apparat, eller dette ID fra listerne til ledningsmaskiner
 Semicircle	Halvcirkel
 Semicolon	Semikolon
 Send	Send
@@ -3161,6 +3172,7 @@ The browser keeps no settings file: the environment keeps the program default.	B
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Browseren har ingen indstillingsfil: navnet og de seneste projekter beholder programmets standard; antallet af fortryd-trin kommer fra projektet eller programmets standard.
 The browser's file system cannot be used	Browserens filsystem kan ikke bruges
 The cable whose shield this symbol connects	Kablet, hvis skærm dette symbol tilslutter
+The cables are still being routed: their weight may change	Kablerne føres stadig: deres vægt kan ændre sig
 The change request is gone	Ændringsanmodningen findes ikke mere
 The changes are written in English.	Ændringerne er skrevet på engelsk.
 The check failed: {}	Kontrollen mislykkedes: {}
@@ -3348,6 +3360,7 @@ The project of the last session is now kept in the browser's file system.	Projek
 The project server does not answer: changes are not saved on it until the connection is back	Projektserveren svarer ikke: ændringer gemmes ikke der, før forbindelsen er tilbage
 The project server has confirmed no save of this session yet	Projektserveren har endnu ikke bekræftet nogen lagring i denne session
 The project server {} could not open {}.	Projektserveren {} kunne ikke åbne {}.
+The project uses the schemes of {}	Projektet bruger skemaerne fra {}
 The project would be saved as {}. There is a project already, which would be replaced.	Projektet ville blive gemt som {}. Der er allerede et projekt, som ville blive erstattet.
 The project's list; a change here gives the kind a list of its own.	Projektets liste; en ændring her giver typen sin egen liste.
 The project's own page templates as a file	Projektets egne sideskabeloner som fil
@@ -3554,6 +3567,7 @@ Use as my default	Brug som min standard
 Use as project default	Brug som projektstandard
 Use for all pages	Brug til alle sider
 Use key	Brug nøgle
+Use schemes	Brug skemaer
 Use the project's list	Brug projektets liste
 Use the title bar of the system	Brug systemets titellinje
 Used by {} pages	Bruges af {} sider
@@ -3880,6 +3894,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (fast side fra et andet projekt)
 {} (in development)	{} (under udvikling)
 {} (locked by {})	{} (låst af {})
+{} (missing)	{} (mangler)
 {} (no such device)	{} (intet sådant apparat)
 {} (not placed in the layout)	{} (ikke placeret i layoutet)
 {} (own list)	{} (egen liste)
@@ -4011,6 +4026,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	{} elementer slettet
 {} items selected	{} elementer markeret
 {} items, {} %	{} elementer, {} %
+{} kg, incomplete	{} kg, ufuldstændig
 {} library items removed	{} bibliotekselementer fjernet
 {} library items sent	{} bibliotekselementer sendt
 {} links created, {} function texts copied	{} tilknytninger oprettet, {} funktionstekster kopieret
@@ -4157,6 +4173,7 @@ x {}, z {}	x {}, z {}
 {}: {} east, {} north, {}° from north	{}: {} mod øst, {} mod nord, {}° fra nord
 {}: {} holes, {} cutouts	{}: {} huller, {} udskæringer
 {}: {} is on	{}: {} er slået til
+{}: {} of {}, Enter for the next one	{}: {} af {}, Enter for den næste
 {}: {} slots, ports {}	{}: {} slots, porte {}
 {}: {} terminals renumbered	{}: {} klemmer omnummereret
 {}: {} wires, {} m wire in total	{}: {} ledninger, i alt {} m ledning

@@ -66,7 +66,7 @@ Adds the symbols of a KiCad symbol library to the symbols of the project; symbol
 Adds, replaces or removes a profile: a connector with the column names the other system uses	Добавляет, заменяет или удаляет профиль: коннектор с именами столбцов, используемыми другой системой
 After it instead of before	После, а не до
 Air-termination rod: its name	Молниеприёмный стержень: его имя
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Выравнивает элементы, равномерно распределяет их, выстраивает устройства на рейке или копирует элементы массивом
+Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern	Выравнивает элементы, равномерно распределяет их, сдвигает вплотную, вписывает рейки и кабельные каналы между каналами, выстраивает устройства на рейке или копирует элементы массивом
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Выравнивает символы, тексты и графику по общему краю или центру; концы подключённых проводов следуют за ними
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Все точки его осевой линии в плане здания (x, z в mm), от начала до выхода
 Allow renaming onto an identifier in use: both become one	Разрешить переименование в используемый идентификатор: оба станут одним
@@ -90,6 +90,7 @@ An outline is the shape and the size of the cutout	Контур — это фо�
 An outline needs {} points at least	Для контура требуется не менее {} точек
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Привязка вдоль оси: free, start:<mm>, center:<mm>, end:<mm> или stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Угол в градусах, против часовой стрелки
+Another machine id (snake_case) than the one of the file, to have both	Другой идентификатор станка (snake_case), чем в файле, чтобы иметь оба
 Aspects separated by commas, e.g. function,location	Аспекты через запятую, например function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Аспекты через запятую, например function,location,document (document: вид документа & в обозначении листа; без него его коды удаляются)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Аспекты через запятую, например function,location,document; пусто: один уровень на обозначение листа
@@ -132,6 +133,7 @@ Bus system name	Имя шинной системы
 Bus system name, e.g. PN/IE_1	Имя шинной системы, например PN/IE_1
 Bus system {} exists already	Шинная система {} уже существует
 Busbar machine program (CSV)	Программа станка для обработки шин (CSV)
+CNC machine with its tools (JSON)	Станок с ЧПУ с его инструментами (JSON)
 CNC operations	Операции ЧПУ
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Программы ЧПУ для сверлильных, фрезерных и пробивных станков, гибка медных шин, конфигуратор корпусов, передача в производство и обратная связь от производства
 Cable tag (default: the next free -W)	Обозначение кабеля (по умолчанию: следующее свободное -W)
@@ -204,7 +206,7 @@ Column {} is listed twice	Столбец {} указан дважды
 Columns of the pattern	Столбцы массива
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	Столбцы по страницам (page), продолжаемые по проекту (project) или по страницам одной структуры (ключ аспекта: function, location …)
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Столбцы через запятую: Material, Category, Text, Count, Enclosure, Group, No
-Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Схема сравнения для проекта без общей истории: объекты сопоставляются по её ключам сопоставления, а не по ID (standard: поставляемая схема)
+Comparison scheme	Схема сравнения
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	Завершённые данные планирования: запланированные устройства, уточнённые до устройства с их значениями, а также контейнеры и сегменты, в которых больше ничего нет; их запланированные мощность и напряжение также удаляются (по умолчанию: false)
 Conductive frame that needs equipotential bonding	Проводящая конструкция, требующая уравнивания потенциалов
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	Конфигурация корпуса для конфигуратора производителя корпусов: система, размер, компоненты, принадлежности и обработка
@@ -427,6 +429,7 @@ Finds and replaces text in a column of all (filtered) rows; without find the col
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Ищет текст во всём проекте: листы, обозначения устройств, тексты функций, свободные тексты, номера проводов, клеммы, кабели, изделия, описания и значения заданных свойств
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Находит наименьшее правильное поле светильников изделия на потолке помещения, достигающее требуемой освещённости, расчётом полей из рядов и столбцов: число светильников, столбцы, ряды и их шаг (mm), места в плане помещения (x, z в mm) и что получает помещение с ними: поддерживаемую освещённость в среднем и в самой тёмной точке (lx), равномерность, достигаются ли освещённость и равномерность, долю светового потока, попадающую на рабочую плоскость, и мощность (W, W/m²). Светильники на стенах остаются и учитываются. Ничего не изменяет
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Находит наименьший стандартный размер системы корпусов, вмещающий компоновку, и применяет его
+Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	Находит, что означает код на этикетке или в списке цеха: проложенные провода по номеру, точке подключения, устройству или ID из списков для станков обработки проводов и элементы шкафа по обозначению устройства или артикулу
 Fingerprint of the message as shown by check	Отпечаток сообщения, как показывает check
 First address of the subnet, e.g. 192.168.0.0	Первый адрес подсети, например 192.168.0.0
 First byte of the inputs (and outputs)	Первый байт входов (и выходов)
@@ -473,7 +476,7 @@ Further device tags of the loop, separated by commas or blanks	Другие об
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Дополнительные параметры экспорта в виде имя=значение через запятую (см. list_exports), например harness=-WH1
 Fuse overview	Обзор предохранителей
 Gap between devices side by side	Зазор между соседними устройствами
-Gap between the devices on the rail in mm	Зазор между устройствами на рейке в мм
+Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to	Зазор в мм между устройствами на рейке или сдвинутыми элементами либо перед каналом или краем, к которому подгоняется элемент
 General always comes last: {}	General всегда последний: {}
 Generates a report as table	Создаёт отчёт в виде таблицы
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Создаёт однолинейную схему для силовых устройств схемы, у которых её ещё нет, на новом обзорном листе после заданного листа
@@ -489,6 +492,7 @@ Give only one of {}	Укажите только одно из {}
 Give the corners of the outline or a drawing, not both	Укажите углы контура или чертёж, но не оба
 Give the latitude and the longitude together	Задайте широту и долготу вместе
 Give the latitude and the longitude: the reference point of the plot has none	Задайте широту и долготу: у опорной точки участка их нет
+Give the length	Укажите длину
 Give the month and the day together	Задайте месяц и день вместе
 Give the name and the text of the file, or remove	Задайте имя и текст файла или удалите
 Give the segments or the scheme of a plugin, not both	Укажите сегменты или схему плагина, но не то и другое
@@ -546,6 +550,7 @@ How far below the middle of the line the shield is drawn, in mm	На сколь�
 How far it hangs below the ceiling in mm (0: on the ceiling)	Насколько он свисает ниже потолка в mm (0: на потолке)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Насколько опущены от верхнего края окна, от 0 (вверх) до 1 (полностью вниз)
 How far right of the middle of the line the shield is drawn, in mm	На сколько мм правее середины линии рисуется экран
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Как называются программы, без расширения, с подстановками {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} и {number}; {number:4} — четыре цифры; пусто: {enclosure}_{sheet}
 Hyperlink (URL)	Гиперссылка (URL)
 ID of the routing path	ID пути прокладки
 IP address or bus address	IP-адрес или адрес на шине
@@ -678,6 +683,7 @@ Length from which an edge of a cutout gets three holding tabs, mm	Длина, н
 Length from which an edge of a cutout gets two holding tabs, mm	Длина, начиная с которой кромка выреза получает две удерживающие перемычки, мм
 Length in metres	Длина в метрах
 Length in metres (default from the node positions)	Длина в метрах (по умолчанию по положениям узлов)
+Length in mm (action length)	Длина в мм (действие length)
 Length inside an enclosure per end in metres	Длина внутри корпуса на конец в метрах
 Length of a shield pigtail in mm	Длина косички экрана в мм
 Letter-code class (list_letter_codes), e.g. relay	Класс буквенного кода (list_letter_codes), напр. relay
@@ -788,6 +794,7 @@ Luminaire: its item as list_lighting shows it	Светильник: его по�
 Luminous flux in lm that an emergency unit of this luminaire gives in emergency operation, whatever its part says; 0: as its part says	Световой поток в lm, который даёт аварийный блок этого светильника в аварийном режиме, независимо от его изделия; 0: как у его изделия
 Machine id (default: the busbar machine)	ID станка (по умолчанию: станок для обработки шин)
 Machine id (default: the machine of the face)	ID станка (по умолчанию: станок поверхности)
+Machine id (default: the machine of the sheets)	Идентификатор станка (по умолчанию: станок для листов)
 Machine id (snake_case)	ID станка (snake_case)
 Machine id {} is not snake_case	ID станка {} не в формате snake_case
 Machine of that face (empty: the sheet machine)	Станок этой поверхности (пусто: станок для листов)
@@ -1188,7 +1195,7 @@ Product (-) the region gives; empty = inherited	Изделие (-), задава
 Product filter (-)	Фильтр продукта (-)
 Production status	Состояние производства
 Profile name, e.g. SAP	Имя профиля, например SAP
-Program format: iso, heidenhain, punch or csv	Формат программы: iso, heidenhain, punch или csv
+Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	Формат программы: iso, heidenhain, punch, csv или template (как указывает шаблон станка)
 Programs	Программы
 Progress (%)	Ход выполнения (%)
 Project checks	Проверки проекта
@@ -1283,6 +1290,7 @@ Repair the repairable findings	Исправить исправимые заме�
 Replacement	Замена
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Заменяет текст в свободных текстах, текстах функций, описаниях листов, устройств и кабелей всего проекта; выпущенные листы не изменяются
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Заменяет чертёж опорного чертежа новой ревизией, заданной как текст DXF: размещение и переключённые слои сохраняются (инструмент reload_reference_drawings читает связанные файлы)
+Replaces the machine of the same id, which is refused otherwise	Заменяет станок с тем же идентификатором, иначе это отклоняется
 Report blocks and report schemes	Блоки отчётов и схемы отчётов
 Report name as shown by list_reports	Имя отчёта, как показывает list_reports
 Report scheme: its filter, sort order and columns	Схема отчёта: её фильтр, порядок сортировки и столбцы
@@ -1500,6 +1508,7 @@ Take the blind away	Убрать жалюзи
 Take the cut lengths over as cable lengths	Принять длины отрезков как длины кабелей
 Take the light distribution away	Убрать светораспределение
 Take the year of weather away	Убрать год погоды
+Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	Переносит в проект станок с его инструментами, исключениями и форматом программы из файла экспорта cnc_machine; настройки файла, неизвестные этой версии, названы в unknown
 Takes a piece of furniture out of its room	Убирает предмет мебели из его помещения
 Takes a task area out of its room	Убирает рабочую зону из её помещения
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Возвращает текст символа, провода или линии определения кабеля на автоматическое место и к автоматическим настройкам; без поля только места обозначения, надписи или имени, перекрёстной ссылки и текстов графики символа
@@ -1544,6 +1553,7 @@ The classes may overlap (no collision)	Классы могут перекрыв�
 The clocks run in the time zone of the longitude of the plot again	Часы снова идут по часовому поясу долготы участка
 The configuration (JSON)	Конфигурация (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Точки подключения символа {} ({}) не совпадают с точками ни одной функции изделия {} ({})
+The content of the file (JSON)	Содержимое файла (JSON)
 The copies would leave the page	Копии вышли бы за пределы листа
 The counters this computer kept for the project, by client number	Счётчики, которые этот компьютер сохранил для проекта, по номерам клиентов
 The counting step must be at least 1	Шаг счёта должен быть не меньше 1
@@ -1593,6 +1603,8 @@ The point is the active one of its safety channel pair	Точка являетс
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Точки его осевой линии в плане помещения (x, z в mm), от начала до выхода; без указания: от середины помещения до его двери
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Потенциал проходит через полюсы (1 к 2, 3 к 4, N к N'): провода после них получают его цвет и сечение; если не указано, как в шаблоне функции
 The program as Structured Text	Программа в виде структурированного текста
+The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Шаблон формата программы: настройки, затем разделы со строками, например [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] и [footer], с подстановками в фигурных скобках; пусто: формат ISO для начала
+The project does not have these schemes: {}	В проекте нет этих схем: {}
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Папка проекта (или её манифест) или папка библиотеки, в которую отправить; по умолчанию: основная библиотека проекта (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	В проекте нет схемы проверки {}, и её нельзя прочитать как файл: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	У проекта нет буквенных кодов: выберите систему или задайте коды классов
@@ -1609,6 +1621,7 @@ The report scheme {} is used by {}: after this change no standard of the project
 The report {} has no column with device tags	В отчёте {} нет столбца с обозначениями устройств
 The rotation must be 0, 90, 180 or 270	Поворот должен быть 0, 90, 180 или 270
 The rung numbers start with the page name (page 20: 2001)	Номера ступеней начинаются с имени листа (лист 20: 2001)
+The scanned or typed code	Отсканированный или введённый код
 The scheme names columns the report does not have: {}	Схема называет столбцы, которых нет в отчёте: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Сегменты по порядку: объекты с ключом key (сегмент points сравнивается с точками подключения элемента), отображаемым именем name (по умолчанию имя поставляемого сегмента с этим ключом) и шагом step новых номеров (по умолчанию 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Доля дневного света, которую загрязнение оставляет на стекле окон, больше 0 до 1 (по умолчанию 0.9)
@@ -1641,6 +1654,7 @@ The width factor must be from 0.1 to 10	Коэффициент ширины до
 The wire has no length	У соединения нет длины
 The wire that jumps: vertical or horizontal	Провод, который перескакивает: vertical или horizontal
 The wrap width must not be negative	Ширина переноса не может быть отрицательной
+There is another machine {} already: replace it, or give the new one another id	Уже есть другой станок {}: замените его или дайте новому другой идентификатор
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Тепловое моделирование монтажной панели: температуры воздуха, горячая точка, источники тепла и температура у каждого устройства
 Thickest sheet or bar, mm	Максимальная толщина листа или шины, мм
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Толщина наружных стен в mm, от 0 до 2000 (по умолчанию 300): проёмы окон так же глубоки
@@ -1660,7 +1674,7 @@ Top edge in mm from the top of the title block area	Верхний край в �
 Top edge in the coordinates of the face it is parallel to, mm	Верхний край в координатах поверхности, которой она параллельна, мм
 Top edge on the face in mm	Верхний край на поверхности в мм
 Top edge on the mounting plate in mm	Верхний край на монтажной панели в мм
-Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed	Общая масса корпусов в кг: их собственные изделия (корпус, стенки, цоколь) и установленные в них устройства, рейки, кабельные каналы, шины и принадлежности; изделия без массы и элементы без изделия учитываются как 0 кг и перечисляются
+Total weight of the enclosures in kg: their own parts (body, walls, plinth), the devices, rails, ducts, busbars and accessories mounted in them, their copper bars and the cables in them; complete is false when something in them is missing in the total: parts without a weight, items without a part, cables without a weight or a route and single wires, all listed or counted	Общая масса корпусов в кг: их собственные изделия (корпус, стенки, цоколь), установленные в них устройства, рейки, кабельные каналы, шины и принадлежности, их медные шины и кабели в них; complete равно false, если в сумме чего-то не хватает: изделия без массы, элементы без изделия, кабели без массы или без трассы и одиночные провода, все перечислены или посчитаны
 Translated line	Переведённая строка
 Turn about the origin in degrees, counter-clockwise	Поворот вокруг начала координат в градусах, против часовой стрелки
 Turn about the vertical in degrees, clockwise on the plan	Поворот вокруг вертикали в градусах, по часовой стрелке на плане
@@ -1841,6 +1855,7 @@ json (default), csv or xlsx (Excel, needs path)	json (по умолчанию), 
 keepout (default), power, control, signal or fluid	keepout (по умолчанию), power, control, signal или fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal или other
 left, center, right, top, middle or bottom	left, center, right, top, middle или bottom
+left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (рядом друг с другом к этому концу), fit (рейки, кабельные каналы и шины с обоих концов до ближайшего канала или края), fit_left, fit_right, fit_top, fit_bottom (только с этого конца), length (одна длина для всех; fit и length возвращают refused, ID оставленных без изменений), rotate, rail или pattern
 left, right, above or below in the symbol's own orientation, or auto	left, right, above или below в собственной ориентации символа либо auto
 left, right, above or below on the page, or auto (default)	left, right, above или below на странице либо auto (по умолчанию)
 limit must be at least 1 and offset at least 0	limit должен быть не меньше 1, а offset не меньше 0

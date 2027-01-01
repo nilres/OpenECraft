@@ -378,6 +378,7 @@ Key	Cheie
 Key of the setting, e.g. project.warn_moved or warn_moved	Cheia setării, de ex. project.warn_moved sau warn_moved
 Kind	Tip
 Label	Etichetă
+Labeling scheme	Schemă de marcare
 Language	Limbă
 Languages	Limbi
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Cel mai mare indice de orbire (UGR) admis, de la 10 la 40; 0: cel al utilizării
@@ -791,6 +792,7 @@ Restore	Restaurare
 Result	Rezultat
 Reviewer	Examinator
 Revision	Revizie
+Revision style	Stil de revizie
 Revision {}	Revizia {}
 Rework	Remaniere
 Right	Dreapta
@@ -966,6 +968,7 @@ The sign-in was cancelled	Autentificarea a fost anulată
 The symbol is placed in the project	Simbolul este plasat în proiect
 The template has no parameter {}	Șablonul nu are parametrul {}
 There is a connection symbol at this point already	Există deja un simbol de conexiune în acest punct
+There is no room for the items side by side	Nu este loc pentru elemente unul lângă altul
 Thermal	Termic
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Această pagină nu setează cookie-uri, nu folosește urmărire și nu încarcă nimic de pe alte servere.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Filete sau diametre exterioare ale porturilor unui articol de fluide, de ex. G1/4 sau 8 mm: unul pentru toate punctele de conexiune sau câte unul pentru fiecare în ordinea lor, separate prin punct și virgulă
@@ -1062,6 +1065,7 @@ Wired	Cablat
 Wires	Conductoare
 Wiring	Cablare
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Acolo se desfășoară o muncă periculoasă în întuneric: zona păstrează o zecime din iluminarea ei, cel puțin 15 lx, în funcționare de siguranță
+Workflow bundles	Pachete de scheme
 Working plane	Plan util
 X position in mm (not for a whole page)	Poziția X în mm (nu pentru o pagină întreagă)
 Y position in mm, downwards (not for a whole page)	Poziția Y în mm, în jos (nu pentru o pagină întreagă)
