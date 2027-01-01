@@ -50,6 +50,7 @@ pub mod pane_windows_ui;
 pub mod project_windows_ui;
 pub mod files;
 pub mod find_ui;
+pub mod go_to_ui;
 pub mod help_pane;
 pub mod layout_panes;
 pub mod insert_center_ui;
@@ -119,7 +120,7 @@ pub mod simulation_ui;
 pub mod singleline_ui;
 pub mod remote_ui;
 #[cfg(test)]
-mod testkit;
+pub(crate) mod testkit;
 pub mod branches_ui;
 pub mod git_ui;
 pub mod requests_ui;
@@ -179,6 +180,8 @@ pub struct ShellState {
     pub docks: Vec<(String, String)>,
     /// Panes the user floated or docked against their default (current workspace).
     pub placement: crate::dock::Placement,
+    /// Per-document overrides for automatic left/right side-panel hiding.
+    pub panel_auto_hide: crate::dock::PanelAutoHide,
     /// The pages of the second pages (number, page id).
     pub page_views: Vec<(u32, u64)>,
     /// The id of the page shown when the editor ended (0: none), shown again at the start
@@ -290,6 +293,7 @@ impl Default for ShellState {
             workspace: "schematic".into(),
             docks: Vec::new(),
             placement: crate::dock::Placement::default(),
+            panel_auto_hide: crate::dock::PanelAutoHide::default(),
             page_views: Vec::new(),
             last_page: 0,
             open_dialogs: Vec::new(),
@@ -410,6 +414,8 @@ pub enum Deferred {
     Cmd(Cmd),
     /// A device shown in the panel layout (`true`: in the 3D view).
     Focus(String, bool),
+    /// An item of the panel layout shown there: enclosure, item id, in the 3D view.
+    FocusItem(usize, u64, bool),
     /// A page shown (and an item on it selected) by a reference: where a frozen page sends it.
     Goto(usize, u64),
     /// A page shown in the page pane worked in, frozen or not; `true`: opened, not turned

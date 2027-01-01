@@ -1611,6 +1611,27 @@ abiertos no tienen ninguno. Un proyecto con planos de montaje se escribe en el f
 de archivo más reciente, que las versiones anteriores no pueden leer. El ejemplo *Armario con una placa sobre separadores* muestra
 un relé en una placa delante de la placa de montaje, con los hilos entre los dos niveles.
 
+## Adoptar de un armario parecido
+
+*Armarios parecidos* en las propiedades de un armario lo compara con los demás armarios del proyecto y
+enumera los diez más parecidos, el mejor primero, con un porcentaje. Una cuarta parte es el tamaño del
+armario, el resto sus elementos: un elemento cuenta con su tamaño, su lugar en su cara y su artículo,
+o las palabras de la descripción del artículo cuando es otro. Un elemento sin equivalente no cuenta
+nada.
+
+*Adoptar* da al armario lo que el otro tiene y a él le falta: planos de montaje, el área de la placa de
+montaje, y la fijación, el patrón de taladrado, la clase de colisión y los ajustes de canaleta
+(bloqueada, preferida) de los elementos con equivalente. Un plano conserva sus distancias a los bordes
+de la cara a la que es paralelo, una pared de separación o una barrera las que tiene a las paredes, un
+bastidor pivotante la que tiene a la puerta; una chapa que cambia de tamaño pierde su artículo. Lo que
+indica el armario o el artículo de un elemento se queda. No se añade ningún elemento, y un elemento
+conserva su lugar en su cara salvo que esté anclado a un borde que se ha movido. La puerta y la
+alineación quedan como están.
+
+*Por ajustar a mano* enumera lo que no cabe, las chapas que necesitan un artículo y los elementos sin
+equivalente; un clic selecciona los elementos. Es un solo paso de deshacer. Comandos:
+`similar_enclosures`, `take_over_enclosure`.
+
 ## Separación interna (IEC 61439-2)
 
 Las paredes de separación y las barreras de un armario dividen su interior en
