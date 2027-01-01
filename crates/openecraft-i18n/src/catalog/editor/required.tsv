@@ -243,6 +243,7 @@ Accepted messages that are no longer found disappear; the other messages stay as
 Acquiring locks for the cable rename…	Sperren zum Umbenennen des Kabels werden angefordert…	Acquisition des verrous pour renommer le câble…	Solicitando bloqueos para renombrar el cable…
 Across flats	Schlüsselweite	Sur plats	Entre caras
 Active	Aktiv	Active	Activa
+Active: a filter that is not active stays in the form and keeps every row	Aktiv: Ein nicht aktiver Filter bleibt im Formular und behält jede Zeile	Actif : un filtre qui n'est pas actif reste dans le formulaire et garde toutes les lignes	Activo: un filtro que no está activo queda en el formulario y conserva todas las filas
 Actuators on the door	Bedienteile in der Tür	Organes de commande sur la porte	Actuadores en la puerta
 Add I/O point texts	Texte eines E/A-Punkts hinzufügen	Ajouter les textes d'un point d'E/S	Añadir los textos de un punto de E/S
 Add New	Neu hinzufügen	Ajouter	Añadir nuevo
@@ -2331,6 +2332,7 @@ Keeps a copy of the folder beside it, writes every file again in the current lay
 Keeps the 3D view as it is now under this name	Legt die 3D-Ansicht, wie sie jetzt ist, unter diesem Namen ab	Conserve la vue 3D telle qu'elle est maintenant sous ce nom	Conserva la vista 3D tal como está ahora con este nombre
 Keeps the files' values	Behält die Werte der Dateien	Garde les valeurs des fichiers	Conserva los valores de los archivos
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Hält die Seite fest: Querverweise und Sprünge aus den Navigatoren öffnen ihr Ziel in einer zweiten Seite	Garde la page telle quelle : les renvois et les sauts depuis les navigateurs ouvrent leur cible dans une deuxième page	Mantiene la página donde está: las referencias cruzadas y los saltos desde los navegadores abren su destino en una segunda página
+Keeps the rows that do not match the filter	Behält die Zeilen, die nicht zum Filter passen	Garde les lignes qui ne correspondent pas au filtre	Conserva las filas que no cumplen el filtro
 Kept as	Gespeichert als	Enregistré comme	Guardado como
 Kept changes	Aufbewahrte Änderungen	Modifications conservées	Cambios conservados
 Kept in the file and written back, but this version cannot show them	Bleiben in der Datei erhalten und werden zurückgeschrieben, diese Version kann sie aber nicht anzeigen	Conservées dans le fichier et réécrites, mais cette version ne peut pas les afficher	Se conservan en el archivo y se vuelven a escribir, pero esta versión no puede mostrarlos
@@ -2745,6 +2747,7 @@ Names as its author	Nennt als Autor	Nomme comme auteur	Nombra como autor
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Namen: letter (Kennbuchstaben), n (Zähler), page, column und row (Ort, an dem das Betriebsmittel platziert wird), verbunden mit &; pad_digits(page, 2) schreibt Seite 9 als 09. Ohne n erhält ein zweites Betriebsmittel am selben Ort .2.	Noms : letter (lettres repères), n (compteur), page, column et row (emplacement où l'appareil est placé), reliés par & ; pad_digits(page, 2) écrit la page 9 comme 09. Sans n, un deuxième appareil au même emplacement reçoit .2.	Nombres: letter (letras de código), n (contador), page, column y row (lugar donde se coloca el dispositivo), unidos con &; pad_digits(page, 2) escribe la página 9 como 09. Sin n, un segundo dispositivo en el mismo lugar recibe .2.
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Namen: letter (Kennbuchstaben), n (Zähler), page, column und row (Ort der Hauptfunktion), verbunden mit &	Noms : letter (lettres repères), n (compteur), page, column et row (emplacement de la fonction principale), reliés par &	Nombres: letter (letras de código), n (contador), page, column y row (donde está la función principal), unidos con &
 Navigators	Navigatoren	Navigateurs	Navegadores
+Negated	Negiert	Inversé	Negado
 Nested in {}	Geschachtelt in {}	Imbriqué dans {}	Anidado en {}
 Network system	Netzform	Schéma de liaison à la terre	Esquema de conexión a tierra
 Neutral exchange file…	Neutrale Austauschdatei…	Fichier d'échange neutre…	Archivo de intercambio neutro…
