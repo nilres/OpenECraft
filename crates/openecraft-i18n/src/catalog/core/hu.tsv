@@ -3129,6 +3129,7 @@ yellow	sárga
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: a név azon karakterei, amelyek lezárhatnának egy megjegyzést vagy sort, a programban _ jelként szerepelnek
 {}: column {} holds a formula without a value: {}	{}: a(z) {} oszlop érték nélküli képletet tartalmaz: {}
 {}: compression method not supported	{}: a tömörítési módszer nem támogatott
+{}: connection point {} of terminal {} is drawn {} times	{0}: a(z) {2} sorkapocs {1} csatlakozási pontja {3} alkalommal van megrajzolva
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: a szimbólum {} csatlakozási pontjai be vannak kötve; csak vezetékek nélküli rajz lehet páros kereszthivatkozás
 {}: connection points {} used by {} functions (pages {})	{}: a(z) {} csatlakozási pontokat {} funkció használja (lapok {})
 {}: core {} is not a core of the cable ({})	{}: a(z) {} ér nem a kábel ere ({})
@@ -3221,11 +3222,13 @@ yellow	sárga
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: a(z) {} lengőkeret nem tud kifordulni: szabad éle a szekrény oldalának ütközne
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: a(z) {} lengőkeret nem tud kifordulni: a hátoldalán lévő {} a szekrény oldalának ütközne
 {}: symbol {} draws no main function; exchange the symbol first	{}: a(z) {} szimbólum nem főfunkciót ábrázol; előbb cserélje ki a szimbólumot
+{}: symbol {} has not as many connection points as the terminal	{}: a(z) {} szimbólumnak nincs annyi csatlakozási pontja, mint a sorkapocsnak
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: a(z) {} szimbólumnak {} csatlakozási pontja van, a megrajzolt szimbólumnak {}
 {}: symbol {} is no function of this device	{}: a(z) {} szimbólum nem ennek a készüléknek a funkciója
 {}: terminal {} does not stand next to its block {}	{}: a(z) {} sorkapocs nem a(z) {} blokkja mellett áll
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: a(z) {} sorkapocs már létezik; egy második szimbólum ezen a szinten ugyanaz a sorkapocs lenne
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: a(z) {} sorkapocs szintje a projektfájlban nem 1 és 9 közötti; szint nélkülinek számít
+{}: terminal {} shows connection points {}, which part {} does not have	{}: a(z) {} sorkapocs olyan csatlakozási pontokat mutat ({}), amelyekkel a(z) {} alkatrész nem rendelkezik
 {}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: a(z) {} sorkapocs egy blokkon van az előtte lévő {} sorkapoccsal, csak a blokk első sorkapcsa lehet fő sorkapocs
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: a(z) {} sorkapocs olyan sorkapocs blokkján áll, amely nincs a lécen
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: a(z) {} sorkapocs a(z) {} sorkapocs blokkján van, de másik tartományban
@@ -3271,6 +3274,7 @@ yellow	sárga
 {}: the station has no port {}	{}: az állomásnak nincs {} portja
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: a(z) {} PV-mező stringjei {} modult kötnek be, a mezőnek {} van
 {}: the symbol is the function of further placements	{}: a szimbólum további elhelyezések funkciója
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}: maga a sorkapocs a(z) {} oldalon van, amely nincs kiértékelve; egy részhez kapcsolásirajz-oldalon kell lennie
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: a(z) {} ({} x {} mm) nagyobb a(z) {} munkaterületénél
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: a(z) {} {} mm vastag, {} legfeljebb {} mm-t fogad
 {}: there is no letter-code class {}	{}: nincs {} betűkód-osztály

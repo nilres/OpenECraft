@@ -3140,6 +3140,7 @@ yellow	amarelo
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: os caracteres deste nome que poderiam terminar um comentário ou uma linha são escritos como _ no programa
 {}: column {} holds a formula without a value: {}	{}: a coluna {} contém uma fórmula sem valor: {}
 {}: compression method not supported	{}: método de compactação sem suporte
+{}: connection point {} of terminal {} is drawn {} times	{}: o ponto de conexão {} do borne {} está desenhado {} vezes
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: os pontos de conexão {} do símbolo estão ligados; só um desenho sem fios pode ser uma referência cruzada de par
 {}: connection points {} used by {} functions (pages {})	{}: pontos de conexão {} usados por {} funções (páginas {})
 {}: core {} is not a core of the cable ({})	{}: a veia {} não é uma veia do cabo ({})
@@ -3232,11 +3233,13 @@ yellow	amarelo
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: o quadro basculante {} não consegue girar para fora: sua borda livre bateria na lateral do armário
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: o quadro basculante {} não consegue girar para fora: {} na sua parte traseira bateria na lateral do armário
 {}: symbol {} draws no main function; exchange the symbol first	{}: o símbolo {} não desenha uma função principal; troque o símbolo primeiro
+{}: symbol {} has not as many connection points as the terminal	{}: o símbolo {} não tem tantos pontos de conexão quanto o borne
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: o símbolo {} tem {} pontos de conexão, o símbolo desenhado tem {}
 {}: symbol {} is no function of this device	{}: o símbolo {} não é uma função deste dispositivo
 {}: terminal {} does not stand next to its block {}	{}: o borne {} não está ao lado do seu bloco {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: o borne {} já existe; um segundo símbolo nesse nível seria o mesmo borne
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: o borne {} tem no arquivo do projeto um nível que não é de 1 a 9; conta como nenhum nível
+{}: terminal {} shows connection points {}, which part {} does not have	{}: o borne {} mostra os pontos de conexão {}, que a peça {} não tem
 {}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: o borne {} está no mesmo bloco que o borne {} antes dele, somente o primeiro borne de um bloco pode ser um borne principal
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: o borne {} está no bloco de um borne que não está na régua
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: o borne {} está no bloco do borne {}, mas em outra área
@@ -3282,6 +3285,7 @@ yellow	amarelo
 {}: the station has no port {}	{}: a estação não tem a porta {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: as strings do sistema fotovoltaico {} ligam {} módulos, o sistema tem {}
 {}: the symbol is the function of further placements	{}: o símbolo é a função de posicionamentos adicionais
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}: o próprio borne está na página {}, que não é avaliada; uma parte precisa dele em uma página de esquema elétrico
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) é maior que a área de trabalho de {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} tem {} mm de espessura, {} aceita no máximo {} mm
 {}: there is no letter-code class {}	{}: não existe a classe de código de letras {}

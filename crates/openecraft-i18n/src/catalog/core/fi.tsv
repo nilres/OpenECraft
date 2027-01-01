@@ -4831,6 +4831,7 @@ yellow	keltainen
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: tämän nimen merkit, jotka voisivat päättää kommentin tai rivin, kirjoitetaan ohjelmaan merkkinä _
 {}: column {} holds a formula without a value: {}	{}: sarakkeessa {} on kaava ilman arvoa: {}
 {}: compression method not supported	{}: pakkausmenetelmää ei tueta
+{}: connection point {} of terminal {} is drawn {} times	{0}: riviliittimen {2} liitäntäpiste {1} on piirretty {3} kertaa
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: symbolin liitäntäpisteet {} on johdotettu; vain piirros ilman johtimia voi olla pariristiviittaus
 {}: connection points {} used by {} functions (pages {})	{}: liitäntäpisteitä {} käyttää {} toimintoa (sivut {})
 {}: copper bar {} collides with copper bar {}	{}: kuparikisko {} törmää kuparikiskoon {}
@@ -5066,6 +5067,7 @@ yellow	keltainen
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: kääntökehys {} ei voi kääntyä ulos: sen vapaa reuna osuisi kaapin sivuun
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: kääntökehys {} ei voi kääntyä ulos: {} sen takapuolella osuisi kaapin sivuun
 {}: symbol {} draws no main function; exchange the symbol first	{}: symboli {} ei esitä päätoimintoa; vaihda ensin symboli
+{}: symbol {} has not as many connection points as the terminal	{}: symbolilla {} ei ole yhtä monta liitäntäpistettä kuin riviliittimellä
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbolissa {} on {} liitäntäpistettä, piirretyssä symbolissa {}
 {}: symbol {} is no function of this device	{}: symboli {} ei ole tämän laitteen toiminto
 {}: terminal {} does not stand next to its block {}	{}: riviliitin {} ei ole lohkonsa {} vieressä
@@ -5076,6 +5078,7 @@ yellow	keltainen
 {}: terminal {} is in compartment {} with the functional unit of {}: form {} separates them	{}: liitin {} on samassa osastossa {} kohteen {} toimintayksikön kanssa: muoto {} erottaa ne
 {}: terminal {} is not in the compartment of its functional unit {}: form {} keeps them together	{}: liitin {} ei ole toimintayksikkönsä {} osastossa: muoto {} pitää ne yhdessä
 {}: terminal {} joins the functional units {} in compartment {}: form {} separates their terminals	{}: liitin {} yhdistää toimintayksiköt {} osastossa {}: muoto {} erottaa niiden liittimet
+{}: terminal {} shows connection points {}, which part {} does not have	{}: riviliitin {} näyttää liitäntäpisteet {}, joita osalla {} ei ole
 {}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: riviliitin {} on samassa lohkossa kuin sitä edeltävä riviliitin {}, vain lohkon ensimmäinen riviliitin voi olla pääriviliitin
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: riviliitin {} on sellaisen riviliittimen lohkossa, joka ei ole rimassa
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: riviliitin {} on riviliittimen {} lohkossa, mutta toisella alueella
@@ -5143,6 +5146,7 @@ yellow	keltainen
 {}: the supply delivers {} A, above the rated current of the assembly {} A, and no protective device limits it	{}: syöttö antaa {} A, mikä ylittää kojeiston mitoitusvirran {} A, eikä mikään suojalaite rajoita sitä
 {}: the symbol is the function of further placements	{}: symboli on lisäsijoitusten toiminto
 {}: the temperature rise must be verified by test ({})	{}: lämpenemä on todennettava testauksella ({})
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}: itse riviliitin on sivulla {}, jota ei arvioida; pala edellyttää, että se on piirikaaviosivulla
 {}: the terminals {} and {} of different functional units are both in compartment {}: form {} separates them	{}: eri toimintayksiköiden liittimet {} ja {} ovat molemmat osastossa {}: muoto {} erottaa ne
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) on suurempi kuin koneen {} työalue
 {}: the {} bars of copper bar {} are {} mm apart, at least {} mm required	{0}: kuparikiskon {2} {1} kiskoa ovat {3} mm:n päässä toisistaan, vähintään {4} mm vaaditaan
