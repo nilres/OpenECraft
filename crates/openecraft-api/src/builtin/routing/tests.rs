@@ -1673,6 +1673,26 @@ fn a_net_is_wired_the_shortest_way_through_the_layout() {
     assert!(run(&mut s, "order_wiring", json!({ "wires": [999_999] })).is_err());
 }
 
+/// The connections of a net that runs through the whole project share the long list of its wires: the check of the wiring order
+/// does not go through it for each of them.
+#[test]
+fn the_wiring_order_of_a_long_net_is_checked_in_proportion() {
+    const MANY: u64 = 20_000;
+    let (mut prj, _) = coils_out_of_order();
+    prj.layout.enclosures.clear();
+    let mut s = crate::builtin::testing::with_project(prj);
+    run(&mut s, "wiring_rules", json!({ "rules": [{ "shape": "chain" }] })).unwrap();
+    let prj = s.project().unwrap();
+    let an = Analysis::build(prj);
+    let like = an.connections[0].clone();
+    let wires: std::sync::Arc<[(usize, u64)]> = like.wires.iter().copied().chain((1..=MANY).map(|id| (0, 1_000_000 + id))).collect();
+    let connections = vec![openecraft_core::netlist::Connection { wires, ..like }; MANY as usize];
+    let start = std::time::Instant::now();
+    assert_eq!(panel::shorten::unordered(prj, &an.open, &connections).len(), 1, "its devices are not placed");
+    let time = start.elapsed();
+    assert!(time < openecraft_base::timing::limit(std::time::Duration::from_secs(1)), "{time:?}");
+}
+
 /// F06.13: the rules of the project say how a net is wired: from which device, as a star, one enclosure after the other or
 /// as drawn; an order worked out follows a changed rule, one set by hand does not, and one that cannot be is reported.
 #[test]
