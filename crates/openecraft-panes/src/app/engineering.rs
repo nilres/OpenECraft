@@ -745,6 +745,8 @@ pub struct StripsOut {
     pub new_strip: bool,
     /// The page and the terminal to show.
     pub jump: Option<(usize, u64)>,
+    /// The part selection is to be opened for the area of a strip that begins at a terminal.
+    pub area_part: Option<(String, u64)>,
 }
 
 /// Why the strip shown may not be changed, by what each control writes; nothing without working sections.
@@ -784,8 +786,10 @@ impl StripKept {
     }
 }
 
-/// The areas of `strip` with their parts and the menu that chooses one. `can`: whether the commands are there, else why not.
-fn strip_areas(ui: &mut egui::Ui, session: &Session, strip: &str, can: (bool, &str), sections: &[Arc<ReadOnly>], steps: &mut Vec<Step>) {
+/// The areas of `strip` with their parts and the menu that changes them; gives the main terminal whose area is to get
+/// another part. `can`: whether the commands are there, else why not.
+fn strip_areas(ui: &mut egui::Ui, session: &Session, strip: &str, can: (bool, &str), sections: &[Arc<ReadOnly>], steps: &mut Vec<Step>) -> Option<u64> {
+    let mut asked = None;
     let prj = &session.prj;
     for a in strips::areas::areas(prj, strip) {
         let (Some(id), [first, ..], Some(last)) = (a.main, a.terminals.as_slice(), a.terminals.last()) else { continue };
@@ -795,18 +799,14 @@ fn strip_areas(ui: &mut egui::Ui, session: &Session, strip: &str, can: (bool, &s
             let shown = if a.part.is_empty() { tr("Part of the strip") } else { &a.part };
             let menu = ui.add_enabled_ui(can.0 && shut.is_none(), |ui| {
                 ui.menu_button(shown, |ui| {
-                    egui::ScrollArea::vertical().max_height(320.0).show(ui, |ui| {
-                        let mut choose = |ui: &mut egui::Ui, text: &str, part: &str| {
-                            if ui.button(text).clicked() {
-                                steps.push(Step::AreaPart { strip: strip.to_string(), id, part: part.to_string() });
-                                ui.close();
-                            }
-                        };
-                        choose(ui, tr("Part of the strip"), "");
-                        for p in openecraft_core::parts::group_choices(&prj.parts, None, "Terminals").into_iter().filter(|p| strips::is_terminal_part(p)) {
-                            choose(ui, &format!("{}  {}", p.number, p.description), &p.number);
-                        }
-                    });
+                    if ui.button(tr("Choose a part…")).on_hover_text(tr("The terminal parts that fit the terminals of the area")).clicked() {
+                        asked = Some(id);
+                        ui.close();
+                    }
+                    if ui.add_enabled(!a.part.is_empty(), egui::Button::new(tr("Part of the strip"))).clicked() {
+                        steps.push(Step::AreaPart { strip: strip.to_string(), id, part: String::new() });
+                        ui.close();
+                    }
                 });
             });
             menu.response.on_disabled_hover_text(shut.unwrap_or(can.1));
@@ -815,6 +815,7 @@ fn strip_areas(ui: &mut egui::Ui, session: &Session, strip: &str, can: (bool, &s
             }
         });
     }
+    asked
 }
 
 /// The Terminal strips pane: what was typed or dragged becomes an open edit, the clicks are given back.
@@ -962,7 +963,9 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                 if !data.manual_accessories && !accessories && !layout.is_empty() {
                     ui.weak(tr("The terminal parts name no end brackets or end plates (tech data End bracket, End plate)."));
                 }
-                strip_areas(ui, session, &strip, (commands, &off), sections, &mut out.steps);
+                if let Some(id) = strip_areas(ui, session, &strip, (commands, &off), sections, &mut out.steps) {
+                    out.area_part = Some((strip.clone(), id));
+                }
                 for j in &jumpers {
                     ui.horizontal_wrapped(|ui| {
                         ui.label(tr_fmt!("Jumper {}", j.number));

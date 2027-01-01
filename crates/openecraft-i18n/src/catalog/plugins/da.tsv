@@ -82,6 +82,7 @@ Also renumber terminal strips, plugs and PLC cards	Omnummerér også klemrækker
 Also renumber wires with a fixed number	Omnummerér også ledninger med et fast nummer
 Also send every item the master library does not have	Send også hvert element, som hovedbiblioteket ikke har
 Also the items of layers that are not printed	Også elementerne på lag, der ikke udskrives
+Also the terminal parts that do not fit, with the reason	Også de klemmeartikler, der ikke passer, med begrundelsen
 Also what inactive project options switch off; these hits name their option	Også det, som inaktive projektoptioner slår fra; disse fund angiver deres option
 Altitude of the site in m	Opstillingsstedets højde i m
 Ambient temperature of the conductors in °C	Ledernes omgivelsestemperatur i °C
@@ -499,6 +500,7 @@ Give the length	Angiv længden
 Give the month and the day together	Angiv måned og dag sammen
 Give the name and the text of the file, or remove	Angiv filens navn og tekst, eller remove
 Give the segments or the scheme of a plugin, not both	Angiv segmenterne eller skemaet fra et plugin, ikke begge
+Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)	Giv klemmerne i området tilslutningsbetegnelserne fra de funktionsskabeloner, de udfylder; replaced viser, hvad de havde (standard false)
 Give the text of a weather file (epw), synthetic or remove	Angiv teksten i en vejrfil (epw), synthetic eller remove
 Give the window (id) or the room	Angiv vinduet (id) eller rummet
 Give x and y or a symbol	Angiv x og y eller et symbol
@@ -766,6 +768,7 @@ Lists the source and target languages of the project texts with the number of un
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Viser strukturstyringen: sidernes aspekter, definerede og brugte betegnelser, arbejdsområder
 Lists the subprojects taken out of the project, or the project it was taken from	Viser de delprojekter, der er udtaget fra projektet, eller det projekt, det er udtaget fra
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	Viser de symboler, der tilbydes til placering, med deres tilslutningspunkter i forhold til indsættelsespunktet; et udgået kun, når søgningen er dets nøgle eller navn
+Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part	Viser de klemmeartikler i projektet og det indbyggede katalog, der passer til området fra en klemme til den næste hovedklemme: en funktionsskabelon for hver klemme med tilstrækkeligt mange tilslutningspunkter, PE for en PE-klemme; open er det, der forbliver ledigt. Til set_area_part
 Lists the terminal strips with their number of terminals and length on the rail	Viser klemrækkerne med deres antal klemmer og længde på skinnen
 Lists the terminations chosen for wire ends and the kinds there are	Viser de valgte afslutninger af lederender og de typer, der findes
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Viser teksterne for symbolerne, ledningerne og kabeldefinitionslinjerne på en side, som teksttilstanden viser dem, også tomme: feltnavnet, dets tekst, dets område i mm og dets indstillinger

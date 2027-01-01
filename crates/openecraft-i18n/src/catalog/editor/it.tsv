@@ -315,6 +315,7 @@ Assign selection	Assegna selezione
 Assign to cable	Assegna a cavo
 Assign to existing device	Assegna a dispositivo esistente
 Assign to harness	Assegna a cablaggio
+Assign to the area	Assegna all'area
 Assign wires: select them in the schematic › Assign to cable.	Assegna conduttori: selezionali nello schema › Assegna a cavo.
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	I motori asincroni sulla rete aumentano la corrente di cortocircuito massima (IEC 60909-0)
 At a moment	In un momento
@@ -497,6 +498,7 @@ Choose	Scegli
 Choose a cabinet first: mounting planes divide its inside.	Scegliere prima un armadio: i piani di montaggio ne dividono l'interno.
 Choose a fill first: a shape without a fill needs its outline	Scegliere prima un riempimento: una forma senza riempimento ha bisogno del suo contorno
 Choose a model of the service	Scegli un modello del servizio
+Choose a part…	Scegli un articolo…
 Choose a revision, a checkpoint or a project file to compare the project with.	Scegli una revisione, un punto di controllo o un file di progetto con cui confrontare il progetto.
 Choose a room first: floor-standing parts go on its floor.	Scegli prima un locale: gli articoli a pavimento vanno sul suo pavimento.
 Choose another project	Scegli un altro progetto
@@ -2064,6 +2066,7 @@ Only on pages of these types (none ticked: on all)	Solo su pagine di questi tipi
 Only parts whose function template provides the device's main function	Solo articoli il cui modello di funzione fornisce la funzione principale del dispositivo
 Only rows that pass all filters are shown	Vengono mostrate solo le righe che soddisfano tutti i filtri
 Only tags with a question mark (pasted to number later)	Solo sigle con un punto interrogativo (incollate per numerarle dopo)
+Only terminal parts whose function templates fit the terminals of the area	Solo articoli morsetto i cui modelli di funzione si adattano ai morsetti dell'area
 Only the devices of a structure	Solo i dispositivi di una struttura
 Only the largest body	Solo il corpo più grande
 Only the selected devices ({})	Solo i dispositivi selezionati ({})
@@ -2805,6 +2808,7 @@ Select a file to import it	Seleziona un file per importarlo
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Seleziona una definizione di funzione. Le definizioni di progetto (in grassetto) possono essere modificate e vengono salvate nelle librerie delle proprietà.
 Select a macro.	Seleziona una macro.
 Select a part. Double click adds it to the device.	Seleziona un articolo. Il doppio clic lo aggiunge al dispositivo.
+Select a part. Double click assigns it to the area.	Selezionare un articolo. Un doppio clic lo assegna all'area.
 Select a part. Double click puts it in place of {}.	Seleziona un articolo. Il doppio clic lo mette al posto di {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Seleziona uno schema di posizionamento. Uno schema posiziona le proprietà accanto ai simboli; i simboli che lo utilizzano vengono aggiornati quando cambia.
 Select a project in the list	Seleziona un progetto nell'elenco
@@ -3125,6 +3129,7 @@ Take out {} pages…	Estrai {} pagine…
 Take over again	Riprendi
 Take over cut lengths	Applica lunghezze di taglio
 Take over selected ({})	Acquisisci selezionati ({})
+Take over the connection point designations	Adotta le designazioni dei punti di connessione
 Take over {} changes	Applica {} modifiche
 Take page out of its option	Togli la pagina dalla sua opzione
 Take pre-planning from the selected segment	Prendi la pre-pianificazione dal segmento selezionato
@@ -3437,6 +3442,8 @@ The tables the plugins show of the open project, up to date after every change	L
 The target languages changed meanwhile	Le lingue di destinazione sono cambiate nel frattempo
 The target's state is never overwritten: synchronize the item first	Lo stato della destinazione non viene mai sovrascritto: sincronizzare prima l'elemento
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Gli articoli morsetto non indicano supporti terminali né coperchi terminali (dati tecnici End bracket, End plate).
+The terminal parts that fit the terminals of the area	Gli articoli morsetto adatti ai morsetti dell'area
+The terminals of the area get the connection point designations of the function templates they fill	I morsetti dell'area ricevono le designazioni dei punti di connessione dei modelli di funzione che occupano
 The text has an error: correct it on the Text tab to edit its elements.	Il testo contiene un errore: correggilo nella scheda Testo per modificarne gli elementi.
 The time on the clocks of the place: drag it through the day	L'ora sugli orologi del luogo: trascinarla lungo la giornata
 The timing diagram follows this value now	Il diagramma temporale ora segue questo valore

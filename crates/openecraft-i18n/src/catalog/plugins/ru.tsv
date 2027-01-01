@@ -82,6 +82,7 @@ Also renumber terminal strips, plugs and PLC cards	Также перенумер
 Also renumber wires with a fixed number	Перенумеровать также провода с фиксированным номером
 Also send every item the master library does not have	Отправить также каждый элемент, которого нет в основной библиотеке
 Also the items of layers that are not printed	Также элементы непечатаемых слоёв
+Also the terminal parts that do not fit, with the reason	Также неподходящие изделия-клеммы, с указанием причины
 Also what inactive project options switch off; these hits name their option	Также то, что отключают неактивные опции проекта; в этих результатах указана их опция
 Altitude of the site in m	Высота места установки над уровнем моря в м
 Ambient temperature of the conductors in °C	Температура окружающей среды проводников в °C
@@ -498,6 +499,7 @@ Give the length	Укажите длину
 Give the month and the day together	Задайте месяц и день вместе
 Give the name and the text of the file, or remove	Задайте имя и текст файла или удалите
 Give the segments or the scheme of a plugin, not both	Укажите сегменты или схему плагина, но не то и другое
+Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)	Дать клеммам области обозначения точек подключения из шаблонов функций, которые они занимают; replaced перечисляет прежние (по умолчанию false)
 Give the text of a weather file (epw), synthetic or remove	Задайте текст файла погоды (epw), synthetic или remove
 Give the window (id) or the room	Задайте окно (id) или помещение
 Give x and y or a symbol	Укажите x и y или символ
@@ -765,6 +767,7 @@ Lists the source and target languages of the project texts with the number of un
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Выводит управление структурой: аспекты листов, определённые и используемые идентификаторы, рабочие области
 Lists the subprojects taken out of the project, or the project it was taken from	Выводит список подпроектов, вынесенных из проекта, или проект, из которого он был вынесен
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	Выводит список символов, предлагаемых для размещения, с их точками подключения относительно точки вставки; выведенный из употребления только тогда, когда запрос равен его ключу или имени
+Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part	Перечисляет изделия-клеммы проекта и встроенного каталога, подходящие к области от клеммы до следующей главной клеммы: по шаблону функции на каждую клемму с достаточным числом точек подключения, PE для клеммы PE; open — то, что остаётся свободным. Для set_area_part
 Lists the terminal strips with their number of terminals and length on the rail	Выводит список клеммных колодок с числом клемм и длиной на рейке
 Lists the terminations chosen for wire ends and the kinds there are	Перечисляет выбранные оконцевания концов проводов и доступные виды
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Перечисляет тексты символов, проводов и линий определения кабеля листа, как их показывает режим текста, включая пустые: имя поля, его текст, область в мм и настройки

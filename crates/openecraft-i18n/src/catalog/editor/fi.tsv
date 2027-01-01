@@ -477,6 +477,7 @@ Assign selection	Määritä valinta
 Assign to cable	Määritä kaapeliin
 Assign to existing device	Määritä olemassa olevaan laitteeseen
 Assign to harness	Määritä johtosarjaan
+Assign to the area	Määritä alueelle
 Assign wires: select them in the schematic › Assign to cable.	Määritä johdot: valitse ne piirikaaviosta › Määritä kaapeliin.
 Assignment order from line start	Kohdistusjärjestys viivan alusta
 Assume Windows trackpad (default) pans unknown point-based or fractional-line scrolling; whole-line and page scrolling zoom. Strict treats every unknown source as a mouse wheel.	Oleta Windows-kosketuslevy (oletus) vierittää tuntemattomat piste- tai osarivivieritykset panoroimalla; kokonaiset rivi- ja sivuvieritykset zoomaavat. Tiukka käsittelee jokaisen tuntemattoman lähteen hiiren rullana.
@@ -751,6 +752,7 @@ Choose a cabinet first: mounting planes divide its inside.	Valitse ensin kaappi:
 Choose a file of another system, e.g. a device list, to see what importing it into the open project would change.	Valitse toisen järjestelmän tiedosto, esim. laiteluettelo, nähdäksesi mitä sen tuonti muuttaisi avoimessa projektissa.
 Choose a fill first: a shape without a fill needs its outline	Valitse ensin täyttö: täytötön muoto tarvitsee ääriviivansa
 Choose a model of the service	Valitse palvelun malli
+Choose a part…	Valitse osa…
 Choose a remote	Valitse etävarasto
 Choose a revision, a checkpoint or a project file to compare the project with.	Valitse revisio, tarkistuspiste tai projektitiedosto, johon projektia verrataan.
 Choose a room first: floor-standing parts go on its floor.	Valitse ensin huone: lattialle sijoitettavat osat tulevat sen lattialle.
@@ -3003,6 +3005,7 @@ Only parts whose function template provides the device's main function	Vain osat
 Only rows that pass all filters are shown	Vain rivit, jotka läpäisevät kaikki suodattimet, näytetään
 Only suggest changes of safety checks and rule sets	Vain ehdota muutoksia turvallisuustarkistuksiin ja sääntöjoukkoihin
 Only tags with a question mark (pasted to number later)	Vain kysymysmerkilliset tunnukset (liitetty myöhemmin numeroitaviksi)
+Only terminal parts whose function templates fit the terminals of the area	Vain riviliitinosat, joiden toimintomallit sopivat alueen riviliittimille
 Only the devices of a structure	Vain yhden rakenteen laitteet
 Only the devices wired directly (with cable and core)	Vain suoraan johdotetut laitteet (kaapelilla ja johtimella)
 Only the largest body	Vain suurin kappale
@@ -4031,6 +4034,7 @@ Select a file to import it	Valitse tuotava tiedosto
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Valitse toimintomäärittely. Projektin määrittelyjä (lihavoitu) voi muuttaa, ja ne tallennetaan ominaisuuskirjastoihin.
 Select a macro.	Valitse makro.
 Select a part. Double click adds it to the device.	Valitse osa. Kaksoisnapsautus lisää sen laitteeseen.
+Select a part. Double click assigns it to the area.	Valitse osa. Kaksoisnapsautus määrittää sen alueelle.
 Select a part. Double click gives it to {}.	Valitse osa. Kaksoisnapsautus antaa sen kohteelle {}.
 Select a part. Double click puts it in place of {}.	Valitse osa. Kaksoisnapsautus vaihtaa sen osan {} tilalle.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Valitse sijoitteluskeema. Skeema sijoittaa ominaisuuksia symbolien viereen; sitä käyttävät symbolit päivittyvät, kun skeema muuttuu.
@@ -4510,6 +4514,7 @@ Take over	Ota käyttöön
 Take over again	Ota uudelleen käyttöön
 Take over cut lengths	Ota katkaisupituudet käyttöön
 Take over selected ({})	Ota valitut käyttöön ({})
+Take over the connection point designations	Ota liitäntäpisteiden merkinnät käyttöön
 Take over {} changes	Ota käyttöön {} muutosta
 Take page out of its option	Poista sivu vaihtoehdostaan
 Take pre-planning from the selected segment	Ota esisuunnittelu valitusta segmentistä
@@ -5061,6 +5066,8 @@ The tables the plugins show of the open project, up to date after every change	T
 The target languages changed meanwhile	Kohdekielet ovat muuttuneet sillä välin
 The target's state is never overwritten: synchronize the item first	Kohdekansion tilaa ei koskaan korvata: synkronoi kohde ensin
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Riviliitinosissa ei ole mainittu päätypidikkeitä tai päätylevyjä (tekniset tiedot End bracket, End plate).
+The terminal parts that fit the terminals of the area	Riviliitinosat, jotka sopivat alueen riviliittimille
+The terminals of the area get the connection point designations of the function templates they fill	Alueen riviliittimet saavat liitäntäpisteiden merkinnät täyttämistään toimintomalleista
 The tessellation quality sets how finely the curved faces of STEP, IGES, Parasolid and SolidCraft models are divided into triangles; a model that would get too many is divided more coarsely. The unit is that of STEP files without a length unit and of STL and OBJ files. Only the largest body leaves out the parts of a model that do not touch its largest one. The up axis turns a model whose file points Z or X up so that its height lies along Y, as the 3D views have it. They apply to the 3D models of parts and the STEP models of enclosure packages (ZIP) read from now on.	Tessellointilaatu määrittää, kuinka tarkasti STEP-, IGES-, Parasolid- ja SolidCraft-mallien kaarevat pinnat jaetaan kolmioihin; malli, johon tulisi liikaa kolmioita, jaetaan karkeammin. Yksikkö koskee pituusyksiköttömiä STEP-tiedostoja sekä STL- ja OBJ-tiedostoja. Vain suurin kappale jättää pois mallin osat, jotka eivät kosketa sen suurinta kappaletta. Pystyakseli kääntää mallin, jonka tiedostossa Z tai X osoittaa ylös, siten että korkeus on Y-akselin suuntainen 3D-näkymien mukaisesti. Asetukset koskevat tästä lähtien luettavia osien 3D-malleja ja kotelopakettien (ZIP) STEP-malleja.
 The text has an error: correct it on the Text tab to edit its elements.	Tekstissä on virhe: korjaa se Teksti-välilehdellä muokataksesi sen elementtejä.
 The time on the clocks of the place: drag it through the day	Aika paikan kellossa: vedä sitä päivän läpi

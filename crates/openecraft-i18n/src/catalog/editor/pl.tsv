@@ -315,6 +315,7 @@ Assign selection	Przypisz zaznaczenie
 Assign to cable	Przypisz do kabla
 Assign to existing device	Przypisz do istniejącego urządzenia
 Assign to harness	Przypisz do wiązki
+Assign to the area	Przypisz do obszaru
 Assign wires: select them in the schematic › Assign to cable.	Przypisz przewody: zaznacz je na schemacie › Przypisz do kabla.
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Silniki asynchroniczne w sieci zwiększają największy prąd zwarciowy (IEC 60909-0)
 At a moment	W danym momencie
@@ -497,6 +498,7 @@ Choose	Wybierz
 Choose a cabinet first: mounting planes divide its inside.	Najpierw wybierz szafę: płaszczyzny montażowe dzielą jej wnętrze.
 Choose a fill first: a shape without a fill needs its outline	Najpierw wybierz wypełnienie: kształt bez wypełnienia potrzebuje konturu
 Choose a model of the service	Wybierz model usługi
+Choose a part…	Wybierz artykuł…
 Choose a revision, a checkpoint or a project file to compare the project with.	Wybierz rewizję, punkt kontrolny lub plik projektu, z którym ma zostać porównany projekt.
 Choose a room first: floor-standing parts go on its floor.	Najpierw wybierz pomieszczenie: artykuły stojące na podłodze stawia się na jego podłodze.
 Choose another project	Wybierz inny projekt
@@ -2065,6 +2067,7 @@ Only on pages of these types (none ticked: on all)	Tylko na stronach tych typów
 Only parts whose function template provides the device's main function	Tylko artykuły, których szablon funkcji zapewnia funkcję główną urządzenia
 Only rows that pass all filters are shown	Wyświetlane są tylko wiersze spełniające wszystkie filtry
 Only tags with a question mark (pasted to number later)	Tylko oznaczenia ze znakiem zapytania (wklejone do późniejszej numeracji)
+Only terminal parts whose function templates fit the terminals of the area	Tylko artykuły zacisków, których szablony funkcji pasują do zacisków obszaru
 Only the devices of a structure	Tylko urządzenia struktury
 Only the largest body	Tylko największa bryła
 Only the selected devices ({})	Tylko wybrane urządzenia ({})
@@ -2806,6 +2809,7 @@ Select a file to import it	Wybierz plik, aby go zaimportować
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Wybierz definicję funkcji. Definicje projektu (pogrubione) można zmieniać i są zapisywane w bibliotekach właściwości.
 Select a macro.	Wybierz makro.
 Select a part. Double click adds it to the device.	Wybierz artykuł. Dwukrotne kliknięcie dodaje go do urządzenia.
+Select a part. Double click assigns it to the area.	Wybierz artykuł. Dwukrotne kliknięcie przypisuje go do obszaru.
 Select a part. Double click puts it in place of {}.	Wybierz artykuł. Dwukrotne kliknięcie wstawia go w miejsce {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Wybierz schemat rozmieszczenia. Schemat umieszcza właściwości obok symboli; symbole, które go używają, są aktualizowane po jego zmianie.
 Select a project in the list	Wybierz projekt z listy
@@ -3126,6 +3130,7 @@ Take out {} pages…	Wydziel strony ({})…
 Take over again	Przejmij ponownie
 Take over cut lengths	Przejmij długości cięcia
 Take over selected ({})	Przejmij zaznaczone ({})
+Take over the connection point designations	Przejmij oznaczenia punktów połączeń
 Take over {} changes	Przejmij zmiany ({})
 Take page out of its option	Wyjmij stronę z jej opcji
 Take pre-planning from the selected segment	Pobierz planowanie wstępne z wybranego segmentu
@@ -3438,6 +3443,8 @@ The tables the plugins show of the open project, up to date after every change	T
 The target languages changed meanwhile	Języki docelowe zmieniły się w międzyczasie
 The target's state is never overwritten: synchronize the item first	Stan miejsca docelowego nigdy nie jest nadpisywany: najpierw zsynchronizuj element
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Artykuły zacisków nie wskazują uchwytów końcowych ani pokryw końcowych (dane techniczne End bracket, End plate).
+The terminal parts that fit the terminals of the area	Artykuły zacisków pasujące do zacisków obszaru
+The terminals of the area get the connection point designations of the function templates they fill	Zaciski obszaru otrzymują oznaczenia punktów połączeń z szablonów funkcji, które zajmują
 The text has an error: correct it on the Text tab to edit its elements.	Tekst zawiera błąd: popraw go na karcie Tekst, aby edytować jego elementy.
 The time on the clocks of the place: drag it through the day	Godzina na zegarach miejsca: przeciągnij ją przez dzień
 The timing diagram follows this value now	Wykres czasowy śledzi teraz tę wartość

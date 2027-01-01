@@ -324,6 +324,7 @@ Assign selection	Seçimi ata
 Assign to cable	Kabloya ata
 Assign to existing device	Mevcut cihaza ata
 Assign to harness	Kablo demetine ata
+Assign to the area	Alana ata
 Assign wires: select them in the schematic › Assign to cable.	Telleri ata: bunları şemada seçin › Kabloya ata.
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Şebekedeki asenkron motorlar en yüksek kısa devre akımını artırır (IEC 60909-0)
 At a moment	Bir anda
@@ -511,6 +512,7 @@ Choose	Seç
 Choose a cabinet first: mounting planes divide its inside.	Önce bir pano seçin: montaj düzlemleri onun içini böler.
 Choose a fill first: a shape without a fill needs its outline	Önce bir dolgu seçin: dolgusuz bir şeklin konturu olmalıdır
 Choose a model of the service	Hizmetin bir modelini seçin
+Choose a part…	Parça seç…
 Choose a revision, a checkpoint or a project file to compare the project with.	Projeyi karşılaştırmak için bir revizyon, bir kontrol noktası veya bir proje dosyası seçin.
 Choose a room first: floor-standing parts go on its floor.	Önce bir oda seçin: zemine konan parçalar onun zeminine yerleştirilir.
 Choose another project	Başka bir proje seç
@@ -2130,6 +2132,7 @@ Only on pages of these types (none ticked: on all)	Yalnızca bu türdeki sayfala
 Only parts whose function template provides the device's main function	Yalnızca fonksiyon şablonu cihazın ana fonksiyonunu sağlayan parçalar
 Only rows that pass all filters are shown	Yalnızca tüm filtrelerden geçen satırlar gösterilir
 Only tags with a question mark (pasted to number later)	Yalnızca soru işaretli etiketler (sonra numaralandırmak için yapıştırılan)
+Only terminal parts whose function templates fit the terminals of the area	Yalnızca fonksiyon şablonları alanın klemenslerine uyan klemens parçaları
 Only the devices of a structure	Yalnızca bir yapının cihazları
 Only the largest body	Yalnızca en büyük gövde
 Only the selected devices ({})	Yalnızca seçili cihazlar ({})
@@ -2884,6 +2887,7 @@ Select a file to import it	İçe aktarmak için bir dosya seçin
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Bir fonksiyon tanımı seçin. Proje tanımları (kalın) değiştirilebilir ve özellik kütüphanelerinde saklanır.
 Select a macro.	Bir makro seçin.
 Select a part. Double click adds it to the device.	Bir parça seçin. Çift tıklama parçayı cihaza ekler.
+Select a part. Double click assigns it to the area.	Bir parça seçin. Çift tıklama onu alana atar.
 Select a part. Double click puts it in place of {}.	Bir parça seçin. Çift tıklama onu {} yerine koyar.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Bir yerleştirme şeması seçin. Şema, özellikleri sembollerin yanına yerleştirir; şema değiştiğinde onu kullanan semboller güncellenir.
 Select a project in the list	Listeden bir proje seçin
@@ -3214,6 +3218,7 @@ Take out {} pages…	{} sayfayı dışarı al…
 Take over again	Yeniden al
 Take over cut lengths	Kesim uzunluklarını devral
 Take over selected ({})	Seçilenleri aktar ({})
+Take over the connection point designations	Bağlantı noktası tanımlarını devral
 Take over {} changes	{} değişikliği devral
 Take page out of its option	Sayfayı seçeneğinden çıkar
 Take pre-planning from the selected segment	Ön planlamayı seçili segmentten al
@@ -3550,6 +3555,8 @@ The tables the plugins show of the open project, up to date after every change	E
 The target languages changed meanwhile	Hedef diller bu arada değişti
 The target's state is never overwritten: synchronize the item first	Hedefin durumunun üzerine asla yazılmaz: önce öğeyi eşitleyin
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Klemens parçaları klemens stoperi veya uç kapağı belirtmiyor (End bracket, End plate teknik verileri).
+The terminal parts that fit the terminals of the area	Alanın klemenslerine uyan klemens parçaları
+The terminals of the area get the connection point designations of the function templates they fill	Alanın klemensleri, doldurdukları fonksiyon şablonlarının bağlantı noktası tanımlarını alır
 The text has an error: correct it on the Text tab to edit its elements.	Metinde bir hata var: öğelerini düzenlemek için Metin sekmesinde düzeltin.
 The time on the clocks of the place: drag it through the day	Yerin saatlerindeki zaman: gün boyunca sürükleyin
 The timing diagram follows this value now	Zaman diyagramı artık bu değeri izliyor

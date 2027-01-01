@@ -2235,6 +2235,7 @@ Terminal strip overview	端子台概要
 Terminal strip {}	端子台 {}
 Terminal strips and PLC addresses	端子台と PLC アドレス
 Terminal {}	端子 {}
+Terminal {} is drawn with {} connection points, its template has {}	端子 {} は接続ポイント {} 個で描かれていますが、機能テンプレートでは {} 個です
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	端子台 {1} の端子 {0} はその領域の部品 {2} を使用します: 領域の部品は主端子で変更してください
 Terminal, square (CH)	角形端子 (CH)
 Termination (from)	端末処理（始点）
@@ -2356,6 +2357,8 @@ The page {} belongs in {}	ページ {} は {} に属します
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	手で描いたページとそのデバイス。レポートページ、穴あけパターン、モデルビューなし
 The pages were changed after the submission; submit the revision again	提出後にページが変更されました。リビジョンを再提出してください
 The pairs the current passes through name connection point {}, which the definition does not have	電流が通過するペアの接続ポイント {} は定義にありません
+The part is a PE terminal, the terminal is not	部品は PE 端子ですが、端子はそうではありません
+The part is {} terminals, the area has {}	部品は端子 {} 個分ですが、領域には {} 個あります
 The part numbers {} differ only in case	部品番号 {} は大文字と小文字だけが異なります
 The part {} belongs in {}	部品 {} は {} に属します
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	図面のシールドの接続端がケーブルの設定と異なります。接続リストは図面に従います。対処: シールドを接続する各端にケーブルシールドのシンボルを配置するか、ケーブルのシールドの端の設定を変更してください。
@@ -2364,9 +2367,9 @@ The plot boundary encloses no area	敷地境界が面積を囲んでいません
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	敷地境界が多角形ではありません：自己交差しているか、頂点が3つ未満です
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	図枠 {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	印刷スタイルテーブルは規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
+The prefix and the suffix cannot contain @, ? or a comma	プレフィックスとサフィックスに @、?、コンマは使用できません
 The program name is longer than {} characters	プログラム名が {} 文字を超えています
 The program name {} is taken, reserved or too long: the program is called {}	プログラム名 {} は使用済み、予約済み、または長すぎます。プログラムの名前は {} になります
-The prefix and the suffix cannot contain @, ? or a comma	プレフィックスとサフィックスに @、?、コンマは使用できません
 The project cannot send its library items to its own folder	プロジェクトは自分のフォルダにライブラリ項目を送信できません
 The project does not open: {}	プロジェクトを開けません: {}
 The project folder holds a backup of {}: {}	プロジェクト フォルダーに {} のバックアップがあります: {}
@@ -2416,6 +2419,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	テンプレートにセクションがありません
 The template is longer than {} characters	テンプレートが {} 文字を超えています
 The template of {} has no section [{}]	{} のテンプレートにセクション [{}] がありません
+The terminal is a PE terminal, the part is not	端子は PE 端子ですが、部品はそうではありません
 The time of day is 0 to 24 hours	時刻は0～24時間です
 The time zone is -12 to 14 hours from UTC	タイムゾーンは UTC から -12～14 時間です
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	表題欄 {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください

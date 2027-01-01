@@ -2314,6 +2314,7 @@ Terminal strip overview	Visão geral de réguas de bornes
 Terminal strip {}	Régua de bornes {}
 Terminal strips and PLC addresses	Réguas de bornes e endereços de CLP
 Terminal {}	Borne {}
+Terminal {} is drawn with {} connection points, its template has {}	O borne {} está desenhado com {} pontos de conexão, o seu modelo tem {}
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	O borne {} da régua {} tem o artigo {} da sua área: altere o artigo da área no seu borne principal
 Terminal, square (CH)	Borne, quadrado (CH)
 Termination (from)	Terminação (de)
@@ -2459,6 +2460,8 @@ The page {} belongs in {}	A página {} pertence a {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	As páginas desenhadas à mão com seus dispositivos; sem páginas de relatório, padrões de furação nem vistas de modelo
 The pages were changed after the submission; submit the revision again	As páginas foram alteradas após o envio; envie a revisão novamente
 The pairs the current passes through name connection point {}, which the definition does not have	Os pares pelos quais a corrente passa citam o ponto de conexão {}, que a definição não tem
+The part is a PE terminal, the terminal is not	A peça é um borne PE, o borne não
+The part is {} terminals, the area has {}	A peça é de {} bornes, a área tem {}
 The part numbers {} differ only in case	Os números de peça {} diferem apenas em maiúsculas e minúsculas
 The part {} belongs in {}	A peça {} pertence a {}
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	O esquema desenha a blindagem em extremidades diferentes das indicadas no cabo; a lista de conexões segue o esquema. Solução: coloque um símbolo de blindagem do cabo em cada extremidade onde a blindagem é conectada, ou altere as extremidades da blindagem do cabo.
@@ -2467,9 +2470,9 @@ The plot boundary encloses no area	O limite do terreno não delimita nenhuma ár
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	O limite do terreno não é um polígono: cruza-se a si mesmo ou tem menos de três vértices
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A moldura de plotagem {} vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A tabela de estilos de plotagem vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
+The prefix and the suffix cannot contain @, ? or a comma	O prefixo e o sufixo não podem conter @, ? nem vírgula
 The program name is longer than {} characters	O nome do programa tem mais de {} caracteres
 The program name {} is taken, reserved or too long: the program is called {}	O nome de programa {} está ocupado, reservado ou é longo demais: o programa chama-se {}
-The prefix and the suffix cannot contain @, ? or a comma	O prefixo e o sufixo não podem conter @, ? nem vírgula
 The project cannot be written as files: {}	O projeto não pode ser gravado como arquivos: {}
 The project cannot send its library items to its own folder	O projeto não pode enviar seus itens de biblioteca para a própria pasta
 The project does not open: {}	O projeto não abre: {}
@@ -2524,6 +2527,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	O modelo não tem nenhuma seção
 The template is longer than {} characters	O modelo tem mais de {} caracteres
 The template of {} has no section [{}]	O modelo de {} não tem a seção [{}]
+The terminal is a PE terminal, the part is not	O borne é um borne PE, a peça não
 The time of day is 0 to 24 hours	A hora do dia é de 0 a 24 horas
 The time zone is -12 to 14 hours from UTC	O fuso horário é de -12 a 14 horas em relação ao UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O selo {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista

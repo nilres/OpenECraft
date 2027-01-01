@@ -79,6 +79,7 @@ Also renumber terminal strips, plugs and PLC cards	단자대, 플러그 및 PLC 
 Also renumber wires with a fixed number	고정 번호가 있는 전선도 번호 다시 지정
 Also send every item the master library does not have	마스터 라이브러리에 없는 모든 항목도 보내기
 Also the items of layers that are not printed	인쇄되지 않는 레이어의 항목도
+Also the terminal parts that do not fit, with the reason	맞지 않는 단자 부품도 이유와 함께 표시
 Also what inactive project options switch off; these hits name their option	비활성 프로젝트 옵션이 끈 내용도 포함합니다. 이러한 결과에는 해당 옵션이 표시됩니다
 Altitude of the site in m	설치 장소의 고도(m)
 Ambient temperature of the conductors in °C	도체의 주위 온도(°C)
@@ -493,6 +494,7 @@ Give the latitude and the longitude: the reference point of the plot has none	�
 Give the length	길이를 지정하십시오
 Give the month and the day together	월과 일을 함께 지정하세요
 Give the name and the text of the file, or remove	파일의 이름과 텍스트를 지정하거나 remove
+Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)	영역의 단자에 해당하는 기능 템플릿의 연결 지점 명칭을 부여합니다. replaced는 이전 명칭을 나열합니다(기본값 false)
 Give the text of a weather file (epw), synthetic or remove	기상 파일(epw)의 텍스트, synthetic 또는 remove를 지정하세요
 Give the window (id) or the room	창문(ID) 또는 방을 지정하세요
 Give x and y or a symbol	x와 y 또는 기호를 지정하십시오
@@ -754,6 +756,7 @@ Lists the source and target languages of the project texts with the number of un
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	구조 관리를 나열합니다: 페이지의 측면, 정의된 식별자와 사용된 식별자, 작업 영역
 Lists the subprojects taken out of the project, or the project it was taken from	프로젝트에서 반출된 하위 프로젝트 또는 이 프로젝트를 반출한 원본 프로젝트를 나열합니다
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	삽입점을 기준으로 한 연결 지점과 함께 배치 가능한 심볼을 나열합니다. 사용 중지된 심볼은 검색어가 해당 키 또는 이름일 때만 나열합니다
+Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part	프로젝트와 내장 카탈로그에서 한 단자부터 다음 주 단자까지의 영역에 맞는 단자 부품을 나열합니다. 단자마다 연결 지점이 충분한 기능 템플릿 하나, PE 단자에는 PE이며, open은 비어 있는 상태로 남는 것입니다. set_area_part에 사용합니다
 Lists the terminal strips with their number of terminals and length on the rail	단자대를 단자 수 및 레일 위 길이와 함께 나열합니다
 Lists the terminations chosen for wire ends and the kinds there are	전선 끝단에 선택한 마감 방식과 사용 가능한 종류를 나열합니다
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	페이지의 심볼, 전선 및 케이블 정의 선의 텍스트를 텍스트 모드에 표시되는 대로 빈 텍스트도 포함하여 나열합니다: 필드 이름, 텍스트, mm 단위 영역 및 설정

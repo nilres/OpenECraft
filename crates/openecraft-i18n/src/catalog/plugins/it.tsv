@@ -82,6 +82,7 @@ Also renumber terminal strips, plugs and PLC cards	Rinumera anche morsettiere, c
 Also renumber wires with a fixed number	Rinumera anche i conduttori con numero fisso
 Also send every item the master library does not have	Invia anche ogni elemento che la libreria principale non ha
 Also the items of layers that are not printed	Anche gli elementi dei livelli non stampati
+Also the terminal parts that do not fit, with the reason	Anche gli articoli morsetto non adatti, con il motivo
 Also what inactive project options switch off; these hits name their option	Anche ciò che le opzioni di progetto inattive disattivano; questi risultati indicano la loro opzione
 Altitude of the site in m	Altitudine del sito in m
 Ambient temperature of the conductors in °C	Temperatura ambiente dei conduttori in °C
@@ -499,6 +500,7 @@ Give the length	Indicare la lunghezza
 Give the month and the day together	Indicare insieme mese e giorno
 Give the name and the text of the file, or remove	Indicare il nome e il testo del file, oppure remove
 Give the segments or the scheme of a plugin, not both	Indicare i segmenti o lo schema di un plugin, non entrambi
+Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)	Dà ai morsetti dell'area le designazioni dei punti di connessione dei modelli di funzione che occupano; replaced elenca quelle precedenti (predefinito false)
 Give the text of a weather file (epw), synthetic or remove	Indicare il testo di un file meteo (epw), synthetic o remove
 Give the window (id) or the room	Indicare la finestra (id) o il locale
 Give x and y or a symbol	Indicare x e y o un simbolo
@@ -766,6 +768,7 @@ Lists the source and target languages of the project texts with the number of un
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Elenca la gestione strutture: aspetti delle pagine, identificatori definiti e utilizzati, aree di lavoro
 Lists the subprojects taken out of the project, or the project it was taken from	Elenca i sottoprogetti estratti dal progetto o il progetto da cui è stato estratto
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	Elenca i simboli proposti per il posizionamento, con i loro punti di connessione relativi al punto di inserimento; uno ritirato solo se la ricerca è la sua chiave o il suo nome
+Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part	Elenca gli articoli morsetto del progetto e del catalogo integrato adatti all'area che va da un morsetto al successivo morsetto principale: un modello di funzione per ogni morsetto con abbastanza punti di connessione, PE per un morsetto PE; open è ciò che resta libero. Per set_area_part
 Lists the terminal strips with their number of terminals and length on the rail	Elenca le morsettiere con il numero di morsetti e la lunghezza sulla guida
 Lists the terminations chosen for wire ends and the kinds there are	Elenca le terminazioni scelte per le estremità dei fili e i tipi disponibili
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Elenca i testi dei simboli, dei conduttori e delle linee di definizione cavo di una pagina come li mostra la modalità testo, anche quelli vuoti: il nome del campo, il testo, l'area in mm e le impostazioni

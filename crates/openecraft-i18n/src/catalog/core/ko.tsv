@@ -2216,6 +2216,7 @@ Terminal strip overview	단자대 개요
 Terminal strip {}	단자대 {}
 Terminal strips and PLC addresses	단자대 및 PLC 주소
 Terminal {}	단자 {}
+Terminal {} is drawn with {} connection points, its template has {}	단자 {}은(는) 연결 지점 {}개로 그려져 있지만 기능 템플릿에는 {}개가 있습니다
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	단자대 {1}의 단자 {0}에는 해당 영역의 부품 {2}이(가) 있습니다: 영역의 부품은 주 단자에서 변경하십시오
 Terminal, square (CH)	사각 단자(CH)
 Termination (from)	마감(시작)
@@ -2337,6 +2338,8 @@ The page {} belongs in {}	페이지 {}은(는) {}에 있어야 합니다
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	직접 그린 페이지와 해당 장치. 보고서 페이지, 드릴 패턴, 모델 뷰 없음
 The pages were changed after the submission; submit the revision again	제출 후 페이지가 변경되었습니다. 개정을 다시 제출하세요
 The pairs the current passes through name connection point {}, which the definition does not have	전류가 통과하는 쌍에 정의에 없는 연결 지점 {}이(가) 있습니다
+The part is a PE terminal, the terminal is not	부품은 PE 단자이지만 단자는 아닙니다
+The part is {} terminals, the area has {}	부품은 단자 {}개이지만 영역에는 {}개가 있습니다
 The part numbers {} differ only in case	부품 번호 {}은(는) 대소문자만 다릅니다
 The part {} belongs in {}	부품 {}은(는) {}에 있어야 합니다
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	도면의 실드 연결 끝이 케이블 설정과 다릅니다. 연결 목록은 도면을 따릅니다. 해결: 실드가 연결되는 각 끝에 케이블 실드 심볼을 배치하거나 케이블 실드의 끝 설정을 변경하세요.
@@ -2345,9 +2348,9 @@ The plot boundary encloses no area	부지 경계가 면적을 둘러싸지 않�
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	부지 경계가 다각형이 아닙니다: 자기 교차하거나 꼭짓점이 3개 미만입니다
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	플롯 프레임 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	플롯 스타일 테이블은 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
+The prefix and the suffix cannot contain @, ? or a comma	접두사와 접미사에는 @, ? 또는 쉼표를 쓸 수 없습니다
 The program name is longer than {} characters	프로그램 이름이 {}자를 초과합니다
 The program name {} is taken, reserved or too long: the program is called {}	프로그램 이름 {}은(는) 이미 사용 중이거나 예약되었거나 너무 깁니다. 프로그램 이름은 {}입니다
-The prefix and the suffix cannot contain @, ? or a comma	접두사와 접미사에는 @, ? 또는 쉼표를 쓸 수 없습니다
 The project cannot send its library items to its own folder	프로젝트는 자신의 폴더로 라이브러리 항목을 보낼 수 없습니다
 The project does not open: {}	프로젝트를 열 수 없습니다: {}
 The project folder holds a backup of {}: {}	프로젝트 폴더에 {}의 백업이 있습니다: {}
@@ -2397,6 +2400,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	템플릿에 구역이 없습니다
 The template is longer than {} characters	템플릿이 {}자를 초과합니다
 The template of {} has no section [{}]	{}의 템플릿에 구역 [{}]이(가) 없습니다
+The terminal is a PE terminal, the part is not	단자는 PE 단자이지만 부품은 아닙니다
 The time of day is 0 to 24 hours	시각은 0~24시간입니다
 The time zone is -12 to 14 hours from UTC	시간대는 UTC 기준 -12~14시간입니다
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	표제란 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오

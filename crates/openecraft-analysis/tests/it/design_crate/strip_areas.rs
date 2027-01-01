@@ -128,3 +128,59 @@ fn a_strip_with_nothing_but_the_part_of_an_area_is_billed() {
     prj.devices.remove("-X1");
     assert_eq!(bill(&prj), 1.0);
 }
+
+/// A terminal part for the tests: one function template for each entry of `points`.
+fn terminal_part(number: &str, points: &[&str]) -> openecraft_core::parts::Part {
+    use openecraft_core::parts::{FnKind, FunctionTemplate, Part};
+    Part { number: number.into(), group: "Terminals".into(), functions: points.iter().map(|p| FunctionTemplate::new(FnKind::Terminal, p)).collect(), ..Default::default() }
+}
+
+/// The connection point designations of the terminals of -X1.
+fn pins(prj: &Project) -> Vec<Vec<String>> {
+    terminals(prj, "-X1").iter().map(|t| prj.pages[t.page].symbols[t.sym].pins.clone()).collect()
+}
+
+#[test]
+fn a_part_fits_an_area_whose_terminals_all_find_a_template() {
+    use openecraft_core::strips::area_parts::{area_from, wanted};
+    let (mut prj, ids) = demo();
+    set_main(&mut prj, "-X1", &[ids[0], ids[2], ids[3]], true).unwrap();
+    let fits = |prj: &Project, id: u64, part: &openecraft_core::parts::Part| wanted(prj, &area_from(prj, "-X1", id).unwrap()).fits(part);
+    // The area of terminals 1 and 2 ends at the next main terminal.
+    assert_eq!(keys(&area_from(&prj, "-X1", ids[0]).unwrap().terminals), ["1", "2"]);
+    assert!(fits(&prj, ids[0], &terminal_part("ONE", &["1 2"])).is_err());
+    assert_eq!(fits(&prj, ids[0], &terminal_part("TWO", &["1 2", "3 4"])), Ok(0));
+    assert_eq!(fits(&prj, ids[0], &terminal_part("THREE", &["1 2", "3 4", "5 6"])), Ok(1));
+    // Fewer points than drawn; a template that names none says nothing about them.
+    assert!(fits(&prj, ids[0], &terminal_part("SHORT", &["1 2", "3"])).unwrap_err().contains('2'));
+    assert_eq!(fits(&prj, ids[0], &terminal_part("SILENT", &["", ""])), Ok(0));
+    // PE for PE alone.
+    let real = |n: &str| openecraft_core::parts::find_part(&prj, None, n).unwrap().into_owned();
+    let pe = openecraft_core::parts::catalog().iter().find(|p| is_terminal_part(p) && is_pe_part(p) && part_levels(p) == 1).unwrap();
+    assert_eq!((fits(&prj, ids[3], pe).is_ok(), fits(&prj, ids[2], pe).is_ok()), (true, false));
+    assert_eq!((fits(&prj, ids[3], &real("GEN.TB-2.5")).is_ok(), fits(&prj, ids[2], &real("GEN.TB-2.5")).is_ok()), (false, true));
+    // A terminal inside an area begins one at itself; a strip without main terminals has none.
+    assert_eq!(keys(&area_from(&prj, "-X1", ids[1]).unwrap().terminals), ["2"]);
+    prj.strips.entry("-X1".into()).or_default().no_main_terminals = true;
+    assert!(area_from(&prj, "-X1", ids[0]).is_err());
+}
+
+#[test]
+fn the_terminals_of_an_area_take_the_points_of_their_templates_and_no_other_does() {
+    use openecraft_core::strips::area_parts::take_points;
+    let (mut prj, ids) = demo();
+    prj.parts.push(terminal_part("PAIR", &["11 12", "21 22"]));
+    prj.parts.push(terminal_part("LONG", &["a b c"]));
+    set_part(&mut prj, "-X1", ids[1], "PAIR").unwrap();
+    let before = pins(&prj);
+    let had = take_points(&mut prj, "-X1", ids[1]).unwrap();
+    assert_eq!(had, [(ids[1], before[1].clone()), (ids[2], before[2].clone())]);
+    let after = pins(&prj);
+    assert_eq!((&after[1], &after[2]), (&vec!["11".to_string(), "12".into()], &vec!["21".to_string(), "22".into()]));
+    // Before the area, and beyond the last template.
+    assert_eq!((&after[0], &after[3]), (&before[0], &before[3]));
+    assert!(take_points(&mut prj, "-X1", ids[1]).unwrap().is_empty());
+    // Another number of points than drawn: the terminal keeps its own.
+    set_part(&mut prj, "-X1", ids[0], "LONG").unwrap();
+    assert!(take_points(&mut prj, "-X1", ids[0]).unwrap().is_empty());
+}

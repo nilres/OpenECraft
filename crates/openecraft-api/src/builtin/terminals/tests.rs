@@ -446,7 +446,9 @@ fn terminals_without_designation_or_with_blanks_are_moved_as_written() {
 fn the_strip_reads_run_through_a_context_and_change_nothing() {
     use crate::builtin::step_testing::{attempt, refused, Chain};
     let c = Chain::new(openecraft_core::sample::demo_project());
-    c.reads(CTX_COMMANDS, &[("list_strips", json!({})), ("get_strip", json!({ "strip": "-X1" }))]);
+    let id = strips::terminals(&c.prj, "-X1")[0].id;
+    let area = json!({ "strip": "-X1", "id": id, "all": true });
+    c.reads(CTX_COMMANDS, &[("list_strips", json!({})), ("get_strip", json!({ "strip": "-X1" })), ("list_area_parts", area)]);
     let read = |name: &str, args| attempt(&c.plugins, &c.prj, name, args).0.unwrap();
     let list = read("list_strips", json!({}));
     assert_eq!((list[0]["strip"].as_str(), list[0]["terminals"].as_u64()), (Some("-X1"), Some(4)));
@@ -616,4 +618,31 @@ fn an_area_has_a_part_of_its_own() {
     let (p, prj) = (crate::Plugins::new(Vec::<String>::new()), openecraft_core::sample::demo_project());
     let prj = step(&p, &prj, "set_area_part", json!({ "strip": "-X1", "id": ids[0], "part": "GEN.TB-2.5" }), true, &[]);
     step(&p, &prj, "set_main_terminals", json!({ "strip": "-X1", "ids": [ids[0]], "main": false }), true, &[]);
+}
+
+/// Roadmap F08.5: the parts that fit an area, and the connection points of the one chosen, in one step.
+#[test]
+fn the_part_of_an_area_is_chosen_from_those_that_fit() {
+    use crate::builtin::step_testing::step;
+    use openecraft_core::parts::{FnKind, FunctionTemplate, Part};
+    let mut s = demo_session();
+    let functions = ["11 12", "21 22"].map(|p| FunctionTemplate::new(FnKind::Terminal, p)).to_vec();
+    s.project_mut().unwrap().parts.push(Part { number: "PAIR".into(), group: "Terminals".into(), functions, ..Default::default() });
+    let ids: Vec<u64> = strips::terminals(s.project().unwrap(), "-X1").iter().map(|t| t.id).collect();
+    run(&mut s, "set_main_terminals", json!({ "strip": "-X1", "ids": [ids[1], ids[3]] })).unwrap();
+    let out = run(&mut s, "list_area_parts", json!({ "strip": "-X1", "id": ids[1], "all": true })).unwrap();
+    assert_eq!(out["terminals"], json!(["2", "3"]));
+    let numbers = |v: &Value| v.as_array().unwrap().iter().map(|p| p["part"].as_str().unwrap().to_string()).collect::<Vec<_>>();
+    assert!(numbers(&out["parts"]).contains(&"PAIR".to_string()) && !numbers(&out["parts"]).contains(&"GEN.TB-2.5".to_string()));
+    assert!(numbers(&out["not_fitting"]).contains(&"GEN.TB-2.5".to_string()));
+    let (p, prj) = (crate::Plugins::new(Vec::<String>::new()), s.project().unwrap().clone());
+    let args = |on: bool| json!({ "strip": "-X1", "id": ids[1], "part": "PAIR", "designations": on });
+    let points = |prj: &openecraft_core::model::Project| strips::terminals(prj, "-X1").iter().map(|t| prj.pages[t.page].symbols[t.sym].pins.join(" ")).collect::<Vec<_>>();
+    // Without the option the designations stay.
+    assert_eq!(points(&step(&p, &prj, "set_area_part", args(false), true, &[])), points(&prj));
+    let page = prj.pages[strips::terminals(&prj, "-X1")[1].page].id;
+    let after = step(&p, &prj, "set_area_part", args(true), true, &[page]);
+    assert_eq!((points(&after)[1].as_str(), points(&after)[2].as_str(), &points(&after)[3]), ("11 12", "21 22", &points(&prj)[3]));
+    let out = run(&mut s, "set_area_part", args(true)).unwrap();
+    assert_eq!(out["replaced"].as_array().unwrap().len(), 2);
 }

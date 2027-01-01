@@ -2312,6 +2312,7 @@ Terminal strip overview	Přehled svorkovnic
 Terminal strip {}	Svorkovnice {}
 Terminal strips and PLC addresses	Svorkovnice a adresy PLC
 Terminal {}	Svorka {}
+Terminal {} is drawn with {} connection points, its template has {}	Svorka {} je nakreslena s {} přípojnými body, její šablona funkce jich má {}
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Svorka {} svorkovnice {} má artikl {} své oblasti: změňte artikl oblasti u její hlavní svorky
 Terminal, square (CH)	Svorka, čtvercová (CH)
 Termination (from)	Zakončení (od)
@@ -2454,6 +2455,8 @@ The page {} belongs in {}	Stránka {} patří do {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Stránky kreslené ručně s jejich přístroji; žádné stránky výkazů, vrtací obrazce ani pohledy modelu
 The pages were changed after the submission; submit the revision again	Stránky byly po předložení změněny; předložte revizi znovu
 The pairs the current passes through name connection point {}, which the definition does not have	Páry, kterými prochází proud, uvádějí přípojný bod {}, který definice nemá
+The part is a PE terminal, the terminal is not	Artikl je svorka PE, svorka ne
+The part is {} terminals, the area has {}	Artikl je na {} svorek, oblast jich má {}
 The part numbers {} differ only in case	Čísla artiklů {} se liší jen velikostí písmen
 The part {} belongs in {}	Artikl {} patří do {}
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Schéma kreslí stínění na jiných koncích, než uvádí kabel; seznam spojení se řídí schématem. Náprava: umístěte symbol stínění kabelu na každý konec, kde je stínění připojeno, nebo změňte konce stínění kabelu.
@@ -2462,9 +2465,9 @@ The plot boundary encloses no area	Hranice pozemku neohraničuje žádnou plochu
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Hranice pozemku není mnohoúhelník: protíná sama sebe nebo má méně než tři rohy
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Rámeček výkresu {} pochází z normy {}: chcete-li změnit rámeček projektu, odeberte jej z normy nebo odeberte normu ze seznamu
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabulka stylů tisku pochází z normy {}: chcete-li změnit tabulku projektu, odeberte ji z normy nebo odeberte normu ze seznamu
+The prefix and the suffix cannot contain @, ? or a comma	Předpona ani přípona nesmí obsahovat @, ? ani čárku
 The program name is longer than {} characters	Název programu je delší než {} znaků
 The program name {} is taken, reserved or too long: the program is called {}	Název programu {} je obsazený, vyhrazený nebo příliš dlouhý: program se jmenuje {}
-The prefix and the suffix cannot contain @, ? or a comma	Předpona ani přípona nesmí obsahovat @, ? ani čárku
 The project cannot be written as files: {}	Projekt nelze zapsat jako soubory: {}
 The project cannot send its library items to its own folder	Projekt nemůže odeslat své položky knihovny do vlastní složky
 The project does not open: {}	Projekt nelze otevřít: {}
@@ -2519,6 +2522,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Šablona nemá žádnou sekci
 The template is longer than {} characters	Šablona je delší než {} znaků
 The template of {} has no section [{}]	Šablona stroje {} nemá sekci [{}]
+The terminal is a PE terminal, the part is not	Svorka je svorka PE, artikl ne
 The time of day is 0 to 24 hours	Denní doba je 0 až 24 hodin
 The time zone is -12 to 14 hours from UTC	Časové pásmo je -12 až 14 hodin od UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Rohové razítko {} pochází z normy {}: chcete-li změnit razítko projektu, odeberte je z normy nebo odeberte normu ze seznamu

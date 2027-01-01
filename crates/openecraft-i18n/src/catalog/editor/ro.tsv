@@ -315,6 +315,7 @@ Assign selection	Atribuire selecție
 Assign to cable	Atribuire la cablu
 Assign to existing device	Atribuire la dispozitiv existent
 Assign to harness	Atribuire la cablaj
+Assign to the area	Atribuire la zonă
 Assign wires: select them in the schematic › Assign to cable.	Atribuire conductoare: selectați-le în schemă › Atribuire la cablu.
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Motoarele asincrone conectate la rețea măresc cel mai mare curent de scurtcircuit (IEC 60909-0)
 At a moment	La un moment dat
@@ -497,6 +498,7 @@ Choose	Alegeți
 Choose a cabinet first: mounting planes divide its inside.	Alegeți mai întâi un dulap: planurile de montaj îi împart interiorul.
 Choose a fill first: a shape without a fill needs its outline	Alegeți mai întâi o umplere: o formă fără umplere are nevoie de contur
 Choose a model of the service	Alegeți un model al serviciului
+Choose a part…	Alegeți un articol…
 Choose a revision, a checkpoint or a project file to compare the project with.	Alegeți o revizie, un punct de control sau un fișier de proiect cu care să comparați proiectul.
 Choose a room first: floor-standing parts go on its floor.	Alegeți mai întâi o încăpere: articolele care stau pe pardoseală se pun pe pardoseala ei.
 Choose another project	Alege alt proiect
@@ -2064,6 +2066,7 @@ Only on pages of these types (none ticked: on all)	Doar pe paginile acestor tipu
 Only parts whose function template provides the device's main function	Doar articolele al căror șablon de funcție oferă funcția principală a dispozitivului
 Only rows that pass all filters are shown	Se afișează doar rândurile care trec de toate filtrele
 Only tags with a question mark (pasted to number later)	Numai identificatori cu semn de întrebare (lipiți pentru numerotare ulterioară)
+Only terminal parts whose function templates fit the terminals of the area	Doar articolele de bornă ale căror șabloane de funcție se potrivesc bornelor din zonă
 Only the devices of a structure	Numai dispozitivele unei structuri
 Only the largest body	Doar cel mai mare corp
 Only the selected devices ({})	Numai dispozitivele selectate ({})
@@ -2805,6 +2808,7 @@ Select a file to import it	Selectați un fișier pentru a-l importa
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Selectați o definiție de funcție. Definițiile proiectului (îngroșat) pot fi modificate și sunt păstrate în bibliotecile de proprietăți.
 Select a macro.	Selectați un macro.
 Select a part. Double click adds it to the device.	Selectați un articol. Dublu clic îl adaugă la dispozitiv.
+Select a part. Double click assigns it to the area.	Selectați un articol. Dublu clic îl atribuie zonei.
 Select a part. Double click puts it in place of {}.	Selectați un articol. Dublu clic îl pune în locul lui {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Selectați o schemă de plasare. O schemă plasează proprietăți lângă simboluri; simbolurile care o folosesc sunt actualizate când se modifică.
 Select a project in the list	Selectați un proiect din listă
@@ -3125,6 +3129,7 @@ Take out {} pages…	Extragere {} pagini…
 Take over again	Preluare din nou
 Take over cut lengths	Preluare lungimi de tăiere
 Take over selected ({})	Preluare selecție ({})
+Take over the connection point designations	Preluați denumirile punctelor de conexiune
 Take over {} changes	Preluare {} modificări
 Take page out of its option	Scoaterea paginii din opțiunea sa
 Take pre-planning from the selected segment	Preia preplanificarea din segmentul selectat
@@ -3436,6 +3441,8 @@ The tables the plugins show of the open project, up to date after every change	T
 The target languages changed meanwhile	Limbile țintă s-au schimbat între timp
 The target's state is never overwritten: synchronize the item first	Starea destinației nu este suprascrisă niciodată: sincronizați mai întâi elementul
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Articolele de bornă nu indică opritoare de capăt sau plăci de capăt (date tehnice End bracket, End plate).
+The terminal parts that fit the terminals of the area	Articolele de bornă care se potrivesc bornelor din zonă
+The terminals of the area get the connection point designations of the function templates they fill	Bornele din zonă primesc denumirile punctelor de conexiune ale șabloanelor de funcție pe care le ocupă
 The text has an error: correct it on the Text tab to edit its elements.	Textul are o eroare: corectați-o în fila Text pentru a-i edita elementele.
 The time on the clocks of the place: drag it through the day	Ora de pe ceasurile locului: trageți-o de-a lungul zilei
 The timing diagram follows this value now	Diagrama de timp urmărește acum această valoare

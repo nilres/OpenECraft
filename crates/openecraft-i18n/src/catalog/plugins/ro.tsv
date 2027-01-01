@@ -82,6 +82,7 @@ Also renumber terminal strips, plugs and PLC cards	Renumerotează și șirurile 
 Also renumber wires with a fixed number	Renumerotează și conductoarele cu număr fix
 Also send every item the master library does not have	Trimite și fiecare element pe care biblioteca principală nu îl are
 Also the items of layers that are not printed	Și elementele straturilor care nu se tipăresc
+Also the terminal parts that do not fit, with the reason	Și articolele de bornă care nu se potrivesc, cu motivul
 Also what inactive project options switch off; these hits name their option	Și ceea ce dezactivează opțiunile de proiect inactive; aceste rezultate își indică opțiunea
 Altitude of the site in m	Altitudinea amplasamentului în m
 Ambient temperature of the conductors in °C	Temperatura ambiantă a conductoarelor în °C
@@ -498,6 +499,7 @@ Give the length	Indicați lungimea
 Give the month and the day together	Indicați luna și ziua împreună
 Give the name and the text of the file, or remove	Indicați numele și textul fișierului, sau remove
 Give the segments or the scheme of a plugin, not both	Indicați segmentele sau schema unui plugin, nu ambele
+Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)	Atribuie bornelor din zonă denumirile punctelor de conexiune ale șabloanelor de funcție pe care le ocupă; replaced listează ce aveau (implicit false)
 Give the text of a weather file (epw), synthetic or remove	Indicați textul unui fișier meteo (epw), synthetic sau remove
 Give the window (id) or the room	Indicați fereastra (id) sau încăperea
 Give x and y or a symbol	Indicați x și y sau un simbol
@@ -765,6 +767,7 @@ Lists the source and target languages of the project texts with the number of un
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Listează gestionarea structurii: aspectele paginilor, identificatorii definiți și utilizați, zonele de lucru
 Lists the subprojects taken out of the project, or the project it was taken from	Listează subproiectele extrase din proiect sau proiectul din care a fost extras
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	Listează simbolurile oferite pentru plasare, cu punctele lor de conexiune relativ la punctul de inserare; unul retras numai când căutarea este cheia sau numele lui
+Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part	Listează articolele de bornă din proiect și din catalogul integrat care se potrivesc zonei de la o bornă până la următoarea bornă principală: câte un șablon de funcție pentru fiecare bornă cu suficiente puncte de conexiune, PE pentru o bornă PE; open este ce rămâne liber. Pentru set_area_part
 Lists the terminal strips with their number of terminals and length on the rail	Listează șirurile de borne cu numărul de borne și lungimea pe șină
 Lists the terminations chosen for wire ends and the kinds there are	Listează terminațiile alese pentru capetele conductoarelor și tipurile existente
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Listează textele simbolurilor, conductoarelor și liniilor de definire a cablurilor de pe o pagină așa cum le arată modul text, și pe cele goale: numele câmpului, textul, zona în mm și setările

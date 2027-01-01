@@ -82,6 +82,7 @@ Also renumber terminal strips, plugs and PLC cards	Przenumeruj również listwy 
 Also renumber wires with a fixed number	Przenumeruj także przewody ze stałym numerem
 Also send every item the master library does not have	Wyślij także każdy element, którego nie ma biblioteka główna
 Also the items of layers that are not printed	Także elementy warstw, które nie są drukowane
+Also the terminal parts that do not fit, with the reason	Także artykuły zacisków, które nie pasują, z podaniem powodu
 Also what inactive project options switch off; these hits name their option	Także to, co wyłączają nieaktywne opcje projektu; te trafienia podają swoją opcję
 Altitude of the site in m	Wysokość miejsca instalacji w m n.p.m.
 Ambient temperature of the conductors in °C	Temperatura otoczenia przewodów w °C
@@ -499,6 +500,7 @@ Give the length	Podaj długość
 Give the month and the day together	Podaj miesiąc i dzień razem
 Give the name and the text of the file, or remove	Podaj nazwę i tekst pliku lub remove
 Give the segments or the scheme of a plugin, not both	Podaj segmenty albo schemat wtyczki, nie oba
+Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)	Nadaje zaciskom obszaru oznaczenia punktów połączeń z szablonów funkcji, które zajmują; replaced podaje poprzednie (domyślnie false)
 Give the text of a weather file (epw), synthetic or remove	Podaj tekst pliku pogodowego (epw), synthetic lub remove
 Give the window (id) or the room	Podaj okno (id) lub pomieszczenie
 Give x and y or a symbol	Podaj x i y albo symbol
@@ -767,6 +769,7 @@ Lists the source and target languages of the project texts with the number of un
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Wyświetla zarządzanie strukturą: aspekty stron, zdefiniowane i używane identyfikatory, obszary robocze
 Lists the subprojects taken out of the project, or the project it was taken from	Wyświetla listę podprojektów wydzielonych z projektu lub projekt, z którego został wydzielony
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	Wyświetla listę symboli oferowanych do umieszczenia, z ich punktami połączeń względem punktu wstawienia; wycofany tylko wtedy, gdy zapytanie jest jego kluczem lub nazwą
+Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part	Wyświetla artykuły zacisków z projektu i wbudowanego katalogu pasujące do obszaru od zacisku do następnego zacisku głównego: szablon funkcji dla każdego zacisku z wystarczającą liczbą punktów połączeń, PE dla zacisku PE; open to to, co pozostaje wolne. Dla set_area_part
 Lists the terminal strips with their number of terminals and length on the rail	Wyświetla listę listew zaciskowych z liczbą zacisków i długością na szynie
 Lists the terminations chosen for wire ends and the kinds there are	Wyświetla wybrane zakończenia końców przewodów i dostępne rodzaje
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Podaje teksty symboli, przewodów i linii definicji kabli strony tak, jak pokazuje je tryb tekstu, także puste: nazwę pola, jego tekst, obszar w mm i ustawienia

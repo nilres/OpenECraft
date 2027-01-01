@@ -82,6 +82,7 @@ Also renumber terminal strips, plugs and PLC cards	A sorkapocslécek, csatlakoz�
 Also renumber wires with a fixed number	A rögzített számú vezetékek újraszámozása is
 Also send every item the master library does not have	Minden olyan elem küldése is, amely a törzskönyvtárban nincs meg
 Also the items of layers that are not printed	A nem nyomtatott rétegek elemei is
+Also the terminal parts that do not fit, with the reason	A nem illő sorkapocs-alkatrészek is, az indokkal
 Also what inactive project options switch off; these hits name their option	Az is, amit az inaktív projektopciók kikapcsolnak; ezek a találatok megnevezik az opciójukat
 Altitude of the site in m	A telepítési hely tengerszint feletti magassága m-ben
 Ambient temperature of the conductors in °C	A vezetők környezeti hőmérséklete °C-ban
@@ -498,6 +499,7 @@ Give the length	Adja meg a hosszt
 Give the month and the day together	Adja meg együtt a hónapot és a napot
 Give the name and the text of the file, or remove	Adja meg a fájl nevét és szövegét, vagy remove
 Give the segments or the scheme of a plugin, not both	Adja meg a szegmenseket vagy egy bővítmény sémáját, ne mindkettőt
+Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)	A terület sorkapcsai kapják az általuk kitöltött funkciósablonok csatlakozásmegnevezéseit; a replaced a korábbiakat sorolja fel (alapértelmezés: false)
 Give the text of a weather file (epw), synthetic or remove	Adja meg egy időjárási fájl szövegét (epw), synthetic vagy remove
 Give the window (id) or the room	Adja meg az ablakot (id) vagy a helyiséget
 Give x and y or a symbol	Adja meg x-et és y-t vagy egy szimbólumot
@@ -765,6 +767,7 @@ Lists the source and target languages of the project texts with the number of un
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Felsorolja a struktúrakezelés adatait: az oldalak aspektusai, definiált és használt azonosítók, munkaterületek
 Lists the subprojects taken out of the project, or the project it was taken from	Felsorolja a projektből kiemelt alprojekteket, vagy azt a projektet, amelyből kiemelték
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	Felsorolja az elhelyezésre felkínált szimbólumokat a beszúrási ponthoz viszonyított csatlakozási pontjaikkal; a kivontat csak akkor, ha a keresés a kulcsa vagy a neve
+Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part	Felsorolja a projekt és a beépített katalógus azon sorkapocs-alkatrészeit, amelyek illenek az egy sorkapocstól a következő fő sorkapocsig tartó területhez: minden sorkapocshoz egy elegendő csatlakozási ponttal rendelkező funkciósablon, PE-sorkapocshoz PE; az open az, ami szabadon marad. A set_area_part parancshoz
 Lists the terminal strips with their number of terminals and length on the rail	Felsorolja a sorkapocsléceket a sorkapcsok számával és a sínen elfoglalt hosszal
 Lists the terminations chosen for wire ends and the kinds there are	Felsorolja a vezetékvégekhez választott lezárásokat és a meglévő fajtákat
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Felsorolja egy oldal szimbólumainak, vezetékeinek és kábeldefiníciós vonalainak szövegeit úgy, ahogyan a szöveg mód mutatja, az üreseket is: a mező nevét, szövegét, területét mm-ben és beállításait

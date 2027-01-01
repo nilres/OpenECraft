@@ -2309,6 +2309,7 @@ Terminal strip overview	Sorkapocsléc-áttekintés
 Terminal strip {}	{}. sorkapocsléc
 Terminal strips and PLC addresses	Sorkapocslécek és PLC-címek
 Terminal {}	{}. sorkapocs
+Terminal {} is drawn with {} connection points, its template has {}	A(z) {} sorkapocs {} csatlakozási ponttal van megrajzolva, a funkciósablonjában {} van
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	A(z) {1} sorkapocsléc {0} sorkapcsa a tartománya {2} cikkét kapja: a tartomány cikkét a fő sorkapcsánál módosítsa
 Terminal, square (CH)	Sorkapocs, négyzetes (CH)
 Termination (from)	Lezárás (honnan)
@@ -2451,6 +2452,8 @@ The page {} belongs in {}	A(z) {} oldal helye: {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	A kézzel rajzolt oldalak a készülékeikkel; kimutatásoldalak, furatképek és modellnézetek nélkül
 The pages were changed after the submission; submit the revision again	Az oldalak a beküldés után módosultak; küldje be újra a revíziót
 The pairs the current passes through name connection point {}, which the definition does not have	Az áram által átjárt párok a(z) {} csatlakozási pontot nevezik meg, amely a definícióban nincs
+The part is a PE terminal, the terminal is not	Az alkatrész PE-sorkapocs, a sorkapocs nem az
+The part is {} terminals, the area has {}	Az alkatrész {} sorkapocs, a területen {} van
 The part numbers {} differ only in case	A(z) {} cikkszámok csak kis- és nagybetűkben térnek el
 The part {} belongs in {}	A(z) {} alkatrész helye: {}
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	A terv más végeken rajzolja az árnyékolást, mint amit a kábel megad; a kapcsolatlista a tervet követi. Megoldás: helyezzen kábelárnyékolás szimbólumot minden végre, ahol az árnyékolás csatlakozik, vagy módosítsa a kábel árnyékolásának végeit.
@@ -2459,9 +2462,9 @@ The plot boundary encloses no area	A telekhatár nem zár körül területet
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	A telekhatár nem sokszög: önmagát metszi, vagy háromnál kevesebb sarka van
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} rajzkeret a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A nyomtatási stílustábla a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
+The prefix and the suffix cannot contain @, ? or a comma	Az előtag és az utótag nem tartalmazhat @, ? jelet és vesszőt
 The program name is longer than {} characters	A programnév hosszabb {} karakternél
 The program name {} is taken, reserved or too long: the program is called {}	A(z) {} programnév foglalt, fenntartott vagy túl hosszú: a program neve {}
-The prefix and the suffix cannot contain @, ? or a comma	Az előtag és az utótag nem tartalmazhat @, ? jelet és vesszőt
 The project cannot be written as files: {}	A projekt nem írható ki fájlokként: {}
 The project cannot send its library items to its own folder	A projekt nem küldheti a könyvtárelemeit a saját mappájába
 The project does not open: {}	A projekt nem nyitható meg: {}
@@ -2516,6 +2519,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	A sablonnak nincs szakasza
 The template is longer than {} characters	A sablon hosszabb {} karakternél
 The template of {} has no section [{}]	A(z) {} sablonjának nincs [{}] szakasza
+The terminal is a PE terminal, the part is not	A sorkapocs PE-sorkapocs, az alkatrész nem az
 The time of day is 0 to 24 hours	A napszak 0–24 óra
 The time zone is -12 to 14 hours from UTC	Az időzóna -12–14 órával tér el az UTC-től
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} szövegmező a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából

@@ -87,6 +87,7 @@ Also renumber terminal strips, plugs and PLC cards	Klemens şeritlerini, fişler
 Also renumber wires with a fixed number	Sabit numaralı telleri de yeniden numaralandır
 Also send every item the master library does not have	Ana kütüphanede bulunmayan her öğeyi de gönder
 Also the items of layers that are not printed	Yazdırılmayan katmanların öğeleri de
+Also the terminal parts that do not fit, with the reason	Uymayan klemens parçaları da, nedeniyle birlikte
 Also what inactive project options switch off; these hits name their option	Etkin olmayan proje seçeneklerinin kapattığı içerik de; bu sonuçlar seçeneklerini belirtir
 Altitude of the site in m	m cinsinden kurulum yeri rakımı
 Ambient temperature of the conductors in °C	°C cinsinden iletkenlerin ortam sıcaklığı
@@ -524,6 +525,7 @@ Give the length	Uzunluğu belirtin
 Give the month and the day together	Ayı ve günü birlikte verin
 Give the name and the text of the file, or remove	Dosyanın adını ve metnini verin veya remove
 Give the segments or the scheme of a plugin, not both	Segmentleri veya bir eklentinin şemasını verin, ikisini birden değil
+Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)	Alanın klemenslerine doldurdukları fonksiyon şablonlarının bağlantı noktası tanımlarını verir; replaced öncekileri listeler (varsayılan false)
 Give the text of a weather file (epw), synthetic or remove	Bir hava durumu dosyasının (epw) metnini, synthetic veya remove verin
 Give the window (id) or the room	Pencereyi (id) veya odayı verin
 Give x and y or a symbol	x ve y ya da bir sembol verin
@@ -796,6 +798,7 @@ Lists the source and target languages of the project texts with the number of un
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Yapı yönetimini listeler: sayfaların yönleri, tanımlı ve kullanılan tanımlayıcılar, çalışma alanları
 Lists the subprojects taken out of the project, or the project it was taken from	Projeden dışarı alınan alt projeleri veya alındığı projeyi listeler
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	Yerleştirme için sunulan sembolleri, ekleme noktasına göre bağlantı noktalarıyla birlikte listeler; kullanımdan kaldırılmış olanı yalnızca sorgu onun anahtarı veya adı olduğunda
+Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part	Bir klemensten sonraki ana klemense kadar olan alana uyan, projedeki ve yerleşik katalogdaki klemens parçalarını listeler: yeterli bağlantı noktası olan her klemens için bir fonksiyon şablonu, PE klemensi için PE; open boş kalandır. set_area_part için
 Lists the terminal strips with their number of terminals and length on the rail	Klemens şeritlerini klemens sayıları ve ray üzerindeki uzunluklarıyla birlikte listeler
 Lists the terminations chosen for wire ends and the kinds there are	Tel uçları için seçilen sonlandırmaları ve mevcut türleri listeler
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Bir sayfadaki sembollerin, tellerin ve kablo tanımı çizgilerinin metinlerini metin kipinin gösterdiği gibi listeler, boş olanları da: alan adı, metni, mm cinsinden alanı ve ayarları

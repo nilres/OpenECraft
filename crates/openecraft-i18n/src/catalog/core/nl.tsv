@@ -2315,6 +2315,7 @@ Terminal strip overview	Overzicht klemmenstroken
 Terminal strip {}	Klemmenstrook {}
 Terminal strips and PLC addresses	Klemmenstroken en PLC-adressen
 Terminal {}	Klem {}
+Terminal {} is drawn with {} connection points, its template has {}	Klem {} is getekend met {} aansluitpunten, zijn functiesjabloon heeft er {}
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Klem {} van klemmenstrook {} heeft het artikel {} van zijn gebied: wijzig het artikel van het gebied bij de hoofdklem
 Terminal, square (CH)	Klem, vierkant (CH)
 Termination (from)	Afwerking (van)
@@ -2460,6 +2461,8 @@ The page {} belongs in {}	De pagina {} hoort in {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	De met de hand getekende pagina's met hun apparaten; geen rapportpagina's, boorpatronen of modelweergaven
 The pages were changed after the submission; submit the revision again	De pagina's zijn na het indienen gewijzigd; dien de revisie opnieuw in
 The pairs the current passes through name connection point {}, which the definition does not have	De paren waar de stroom doorheen gaat noemen aansluitpunt {}, dat de definitie niet heeft
+The part is a PE terminal, the terminal is not	Het artikel is een PE-klem, de klem niet
+The part is {} terminals, the area has {}	Het artikel is {} klemmen, het gebied heeft er {}
 The part numbers {} differ only in case	De artikelnummers {} verschillen alleen in hoofdletters
 The part {} belongs in {}	Het artikel {} hoort in {}
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Het schema tekent de afscherming aan andere uiteinden dan de kabel aangeeft; de verbindingslijst volgt het schema. Oplossing: plaats een symbool kabelafscherming aan elk uiteinde waar de afscherming is aangesloten, of wijzig de uiteinden van de afscherming van de kabel.
@@ -2468,9 +2471,9 @@ The plot boundary encloses no area	De perceelgrens omsluit geen oppervlak
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	De perceelgrens is geen veelhoek: ze snijdt zichzelf of heeft minder dan drie hoeken
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotkader {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De plotstijltabel komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
+The prefix and the suffix cannot contain @, ? or a comma	Het voorvoegsel en het achtervoegsel mogen geen @, ? of komma bevatten
 The program name is longer than {} characters	De programmanaam is langer dan {} tekens
 The program name {} is taken, reserved or too long: the program is called {}	De programmanaam {} is bezet, gereserveerd of te lang: het programma heet {}
-The prefix and the suffix cannot contain @, ? or a comma	Het voorvoegsel en het achtervoegsel mogen geen @, ? of komma bevatten
 The project cannot be written as files: {}	Het project kan niet als bestanden worden geschreven: {}
 The project cannot send its library items to its own folder	Het project kan zijn bibliotheekitems niet naar zijn eigen map verzenden
 The project does not open: {}	Het project gaat niet open: {}
@@ -2525,6 +2528,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Het sjabloon heeft geen sectie
 The template is longer than {} characters	Het sjabloon is langer dan {} tekens
 The template of {} has no section [{}]	Het sjabloon van {} heeft geen sectie [{}]
+The terminal is a PE terminal, the part is not	De klem is een PE-klem, het artikel niet
 The time of day is 0 to 24 hours	De tijd van de dag is 0 tot 24 uur
 The time zone is -12 to 14 hours from UTC	De tijdzone is -12 tot 14 uur ten opzichte van UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Titelblok {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst

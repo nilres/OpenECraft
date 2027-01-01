@@ -315,6 +315,7 @@ Assign selection	Přiřadit výběr
 Assign to cable	Přiřadit ke kabelu
 Assign to existing device	Přiřadit k existujícímu přístroji
 Assign to harness	Přiřadit ke svazku
+Assign to the area	Přiřadit k oblasti
 Assign wires: select them in the schematic › Assign to cable.	Přiřazení vodičů: vyberte je ve schématu › Přiřadit ke kabelu.
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Asynchronní motory na síti zvyšují nejvyšší zkratový proud (IEC 60909-0)
 At a moment	V určitém okamžiku
@@ -497,6 +498,7 @@ Choose	Vybrat
 Choose a cabinet first: mounting planes divide its inside.	Nejprve vyberte rozváděč: montážní roviny dělí jeho vnitřek.
 Choose a fill first: a shape without a fill needs its outline	Nejprve zvolte výplň: tvar bez výplně potřebuje svůj obrys
 Choose a model of the service	Vyberte model služby
+Choose a part…	Vybrat artikl…
 Choose a revision, a checkpoint or a project file to compare the project with.	Vyberte revizi, kontrolní bod nebo soubor projektu, se kterým se projekt porovná.
 Choose a room first: floor-standing parts go on its floor.	Nejprve zvolte místnost: artikly stojící na podlaze patří na její podlahu.
 Choose another project	Vybrat jiný projekt
@@ -2064,6 +2066,7 @@ Only on pages of these types (none ticked: on all)	Jen na stránkách těchto ty
 Only parts whose function template provides the device's main function	Jen artikly, jejichž šablona funkce poskytuje hlavní funkci přístroje
 Only rows that pass all filters are shown	Zobrazí se jen řádky, které splňují všechny filtry
 Only tags with a question mark (pasted to number later)	Pouze označení s otazníkem (vložená k pozdějšímu očíslování)
+Only terminal parts whose function templates fit the terminals of the area	Jen artikly svorek, jejichž šablony funkce odpovídají svorkám oblasti
 Only the devices of a structure	Pouze přístroje jedné struktury
 Only the largest body	Jen největší těleso
 Only the selected devices ({})	Pouze vybrané přístroje ({})
@@ -2805,6 +2808,7 @@ Select a file to import it	Vyberte soubor, který chcete importovat
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Vyberte definici funkce. Projektové definice (tučně) lze měnit a ukládají se do knihoven vlastností.
 Select a macro.	Vyberte makro.
 Select a part. Double click adds it to the device.	Vyberte artikl. Poklikáním jej přidáte k přístroji.
+Select a part. Double click assigns it to the area.	Vyberte artikl. Dvojklik ho přiřadí k oblasti.
 Select a part. Double click puts it in place of {}.	Vyberte artikl. Poklikáním jej dáte na místo {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Vyberte schéma umístění. Schéma umísťuje vlastnosti vedle symbolů; symboly, které ho používají, se při jeho změně aktualizují.
 Select a project in the list	Vyberte projekt v seznamu
@@ -3125,6 +3129,7 @@ Take out {} pages…	Vyčlenit stránky ({})…
 Take over again	Znovu převzít
 Take over cut lengths	Převzít délky řezu
 Take over selected ({})	Převzít vybrané ({})
+Take over the connection point designations	Převzít označení přípojných bodů
 Take over {} changes	Převzít změny ({})
 Take page out of its option	Vyjmout stránku z její volby
 Take pre-planning from the selected segment	Převzít předběžné plánování z vybraného segmentu
@@ -3437,6 +3442,8 @@ The tables the plugins show of the open project, up to date after every change	T
 The target languages changed meanwhile	Cílové jazyky se mezitím změnily
 The target's state is never overwritten: synchronize the item first	Stav cíle se nikdy nepřepíše: položku nejprve synchronizujte
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Artikly svorek neuvádějí žádné koncové příchytky ani koncové kryty (technické údaje End bracket, End plate).
+The terminal parts that fit the terminals of the area	Artikly svorek, které odpovídají svorkám oblasti
+The terminals of the area get the connection point designations of the function templates they fill	Svorky oblasti dostanou označení přípojných bodů ze šablon funkce, které obsazují
 The text has an error: correct it on the Text tab to edit its elements.	Text obsahuje chybu: opravte ji na kartě Text, abyste mohli upravit jeho prvky.
 The time on the clocks of the place: drag it through the day	Čas na hodinách místa: přetáhněte ho během dne
 The timing diagram follows this value now	Časový diagram nyní sleduje tuto hodnotu

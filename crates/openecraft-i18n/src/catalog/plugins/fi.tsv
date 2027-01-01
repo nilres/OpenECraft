@@ -186,6 +186,7 @@ Also renumber wires with a fixed number	Numeroi uudelleen myös johdot, joilla o
 Also send every item the master library does not have	Lähetä myös jokainen kohde, jota pääkirjastossa ei ole
 Also the bundled profiles	Myös mukana toimitetut profiilit
 Also the items of layers that are not printed	Myös tulostumattomien tasojen kohteet
+Also the terminal parts that do not fit, with the reason	Myös sopimattomat riviliitinosat ja syy
 Also update the placements of the 3D macros the sync changes (the answer lists them as panel_macros)	Päivitä myös synkronoinnin muuttamien 3D-makrojen sijoitukset (vastaus luettelee ne kentässä panel_macros)
 Also update the placements of the macro of this name (the answer gives their number as placements)	Päivitä myös tämän nimisen makron sijoitukset (vastaus ilmoittaa niiden määrän kentässä placements)
 Also what inactive project options switch off; these hits name their option	Myös se, minkä ei-aktiiviset projektivaihtoehdot kytkevät pois; nämä osumat nimeävät vaihtoehtonsa
@@ -897,6 +898,7 @@ Give the name and the text of the file, or remove	Anna tiedoston nimi ja teksti 
 Give the object class (kind) to search	Anna haettava kohdeluokka (kind)
 Give the segments or the scheme of a plugin, not both	Anna segmentit tai laajennuksen kaavio, ei molempia
 Give the settings to change	Anna muutettavat asetukset
+Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)	Anna alueen riviliittimille liitäntäpisteiden merkinnät niiden täyttämistä toimintomalleista; replaced luettelee aiemmat (oletus false)
 Give the text of a weather file (epw), synthetic or remove	Anna säätiedoston (epw) teksti, synteettinen tai poista
 Give the window (id) or the room	Anna ikkuna (tunnus) tai tila
 Give two points	Anna kaksi pistettä
@@ -1420,6 +1422,7 @@ Lists the symbols of installation plans (IEC 60617-11) a part can be shown with:
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	Luettelee sijoitettaviksi tarjottavat symbolit liitäntäpisteineen suhteessa lisäyspisteeseen; käytöstä poistetun vain, kun haku on sen avain tai nimi
 Lists the symbols offered to exchange every one of the given symbols of a page for with update_symbol, with their connection points: none that is retired or has more points than one of them; same_category tells those of the same function category	Luettelee symbolit, joihin sivun kukin annettu symboli voidaan vaihtaa komennolla update_symbol, liitäntäpisteineen: ei käytöstä poistettuja eikä sellaisia, joilla on enemmän pisteitä kuin jollakin niistä; same_category kertoo samaan toimintoluokkaan kuuluvat
 Lists the symbols placed in the project with the number of their placements, those on released and generated pages and on pages that working sections keep apart: what replace_symbol_for_all can replace	Luettelee projektiin sijoitetut symbolit ja niiden sijoitusten määrän eritellen julkaistut ja luodut sivut sekä työosioiden pitämät sivut: kohteet, jotka replace_symbol_for_all voi korvata
+Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part	Luettelee projektin ja sisäänrakennetun luettelon riviliitinosat, jotka sopivat alueelle riviliittimestä seuraavaan pääriviliittimeen: toimintomalli jokaiselle riviliittimelle, jossa on riittävästi liitäntäpisteitä, PE PE-riviliittimelle; open on se, mikä jää vapaaksi. Käytetään komennon set_area_part kanssa
 Lists the terminal strips with their number of terminals and length on the rail	Luettelee riviliitinrimat sekä niiden riviliittimien määrän ja pituuden kiskolla
 Lists the terminations chosen for wire ends and the kinds there are	Luettelee johdinten päille valitut päätteet ja käytettävissä olevat tyypit
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Luettelee sivun symbolien, johtojen ja kaapelimääritysviivojen tekstit sellaisina kuin tekstitila ne näyttää, myös tyhjät: kentän nimi, sen teksti, alue millimetreinä ja sen asetukset

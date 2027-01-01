@@ -79,6 +79,7 @@ Also renumber terminal strips, plugs and PLC cards	同时重新编号端子排�
 Also renumber wires with a fixed number	同时为具有固定编号的导线重新编号
 Also send every item the master library does not have	同时发送主库中没有的所有条目
 Also the items of layers that are not printed	也包括不打印图层的对象
+Also the terminal parts that do not fit, with the reason	同时显示不适合的端子部件及原因
 Also what inactive project options switch off; these hits name their option	也包括未激活的项目选项所关闭的内容；这些结果会注明其选项
 Altitude of the site in m	安装地点海拔，单位 m
 Ambient temperature of the conductors in °C	导体的环境温度 (°C)
@@ -493,6 +494,7 @@ Give the latitude and the longitude: the reference point of the plot has none	�
 Give the length	请指定长度
 Give the month and the day together	请同时给出月份和日期
 Give the name and the text of the file, or remove	请给出文件的名称和文本，或删除
+Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)	将所占用功能模板的连接点标识设置给该区域的端子；replaced 列出原有标识（默认 false）
 Give the text of a weather file (epw), synthetic or remove	请给出气象文件 (epw) 的文本、synthetic，或删除
 Give the window (id) or the room	请给出窗 (id) 或房间
 Give x and y or a symbol	请给出 x 和 y 或一个符号
@@ -754,6 +756,7 @@ Lists the source and target languages of the project texts with the number of un
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	列出结构标识符管理：页的方面、已定义和已使用的标识符、工作区
 Lists the subprojects taken out of the project, or the project it was taken from	列出从项目中移出的子项目，或其来源项目
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	列出可放置的符号及其相对于插入点的连接点；已停用的符号仅在查询为其键或名称时列出
+Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part	列出项目和内置目录中适合从某端子到下一个主端子之间区域的端子部件：每个端子对应一个连接点足够的功能模板，PE 端子对应 PE；open 为仍空闲的部分。用于 set_area_part
 Lists the terminal strips with their number of terminals and length on the rail	列出端子排及其端子数量和在导轨上的长度
 Lists the terminations chosen for wire ends and the kinds there are	列出为导线端头选择的端接方式及可用类型
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	按文本模式的显示列出页面上符号、导线和电缆定义线的文本，包括空文本：字段名称、文本、以 mm 为单位的区域及其设置

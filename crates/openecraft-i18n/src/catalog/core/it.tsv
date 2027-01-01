@@ -2314,6 +2314,7 @@ Terminal strip overview	Panoramica morsettiere
 Terminal strip {}	Morsettiera {}
 Terminal strips and PLC addresses	Morsettiere e indirizzi PLC
 Terminal {}	Morsetto {}
+Terminal {} is drawn with {} connection points, its template has {}	Il morsetto {} è disegnato con {} punti di connessione, il suo modello ne ha {}
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Il morsetto {} della morsettiera {} ha l'articolo {} della sua area: cambiare l'articolo dell'area nel suo morsetto principale
 Terminal, square (CH)	Morsetto, quadrato (CH)
 Termination (from)	Terminazione (da)
@@ -2459,6 +2460,8 @@ The page {} belongs in {}	La pagina {} va in {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Le pagine disegnate a mano con i loro dispositivi; nessuna pagina di report, schema di foratura o vista del modello
 The pages were changed after the submission; submit the revision again	Le pagine sono state modificate dopo l'invio; invia di nuovo la revisione
 The pairs the current passes through name connection point {}, which the definition does not have	Le coppie attraversate dalla corrente nominano il punto di connessione {}, che la definizione non ha
+The part is a PE terminal, the terminal is not	L'articolo è un morsetto PE, il morsetto no
+The part is {} terminals, the area has {}	L'articolo è di {} morsetti, l'area ne ha {}
 The part numbers {} differ only in case	I codici articolo {} differiscono solo per maiuscole e minuscole
 The part {} belongs in {}	L'articolo {} va in {}
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Lo schema disegna lo schermo a estremità diverse da quelle indicate dal cavo; la lista dei collegamenti segue lo schema. Rimedio: posizionare un simbolo schermo del cavo a ogni estremità in cui lo schermo è collegato, oppure modificare le estremità dello schermo del cavo.
@@ -2467,9 +2470,9 @@ The plot boundary encloses no area	Il confine del lotto non racchiude alcuna sup
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Il confine del lotto non è un poligono: si interseca o ha meno di tre vertici
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	La cornice di stampa {} viene dalla norma {}: per modificare quella del progetto, rimuovila dalla norma o togli la norma dall'elenco
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	La tabella degli stili di stampa viene dalla norma {}: per modificare quella del progetto, rimuovila dalla norma o togli la norma dall'elenco
+The prefix and the suffix cannot contain @, ? or a comma	Il prefisso e il suffisso non possono contenere @, ? o una virgola
 The program name is longer than {} characters	Il nome del programma supera i {} caratteri
 The program name {} is taken, reserved or too long: the program is called {}	Il nome del programma {} è occupato, riservato o troppo lungo: il programma si chiama {}
-The prefix and the suffix cannot contain @, ? or a comma	Il prefisso e il suffisso non possono contenere @, ? o una virgola
 The project cannot be written as files: {}	Il progetto non può essere scritto come file: {}
 The project cannot send its library items to its own folder	Il progetto non può inviare i suoi elementi di libreria alla propria cartella
 The project does not open: {}	Il progetto non si apre: {}
@@ -2524,6 +2527,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Il modello non ha nessuna sezione
 The template is longer than {} characters	Il modello supera i {} caratteri
 The template of {} has no section [{}]	Il modello di {} non ha la sezione [{}]
+The terminal is a PE terminal, the part is not	Il morsetto è un morsetto PE, l'articolo no
 The time of day is 0 to 24 hours	L'ora del giorno va da 0 a 24 ore
 The time zone is -12 to 14 hours from UTC	Il fuso orario va da -12 a 14 ore rispetto a UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Il cartiglio {} viene dalla norma {}: per modificare quello del progetto, rimuovilo dalla norma o togli la norma dall'elenco

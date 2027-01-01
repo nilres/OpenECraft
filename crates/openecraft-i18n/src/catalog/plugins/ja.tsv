@@ -79,6 +79,7 @@ Also renumber terminal strips, plugs and PLC cards	端子台、プラグ、PLC �
 Also renumber wires with a fixed number	固定番号の電線も番号を振り直す
 Also send every item the master library does not have	マスターライブラリにないすべての項目も送信する
 Also the items of layers that are not printed	印刷されないレイヤーの要素も
+Also the terminal parts that do not fit, with the reason	合わない端子部品も理由とともに表示
 Also what inactive project options switch off; these hits name their option	無効なプロジェクトオプションがオフにしている内容も対象にします。これらの結果にはオプションの名前が付きます
 Altitude of the site in m	設置場所の標高 (m)
 Ambient temperature of the conductors in °C	導体の周囲温度 (°C)
@@ -493,6 +494,7 @@ Give the latitude and the longitude: the reference point of the plot has none	�
 Give the length	長さを指定してください
 Give the month and the day together	月と日を一緒に指定してください
 Give the name and the text of the file, or remove	ファイルの名前とテキストを指定するか、削除してください
+Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)	領域の端子に、対応する機能テンプレートの接続ポイントの名称を付けます。replaced は以前の名称を一覧します (既定 false)
 Give the text of a weather file (epw), synthetic or remove	気象ファイル(epw)のテキストまたは synthetic を指定するか、削除してください
 Give the window (id) or the room	窓(ID)または部屋を指定してください
 Give x and y or a symbol	x と y、またはシンボルを指定してください
@@ -754,6 +756,7 @@ Lists the source and target languages of the project texts with the number of un
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	構造管理を一覧表示します: ページのアスペクト、定義済みおよび使用中の識別子、作業領域
 Lists the subprojects taken out of the project, or the project it was taken from	プロジェクトから切り出されたサブプロジェクト、または切り出し元のプロジェクトを一覧表示します
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	配置可能なシンボルを、挿入点からの相対位置で表した接続ポイントと共に一覧表示します。使用停止のシンボルは、検索がそのキーまたは名前の場合だけ表示します
+Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part	プロジェクトと組み込みカタログから、ある端子から次の主端子までの領域に合う端子部品を一覧表示します: 各端子に接続ポイントが足りる機能テンプレートが 1 つ、PE 端子には PE。open は空いたままのものです。set_area_part で使います
 Lists the terminal strips with their number of terminals and length on the rail	端子台を端子数とレール上の長さとともに一覧表示します
 Lists the terminations chosen for wire ends and the kinds there are	電線端末に選んだ端末処理と使用できる種類を一覧表示します
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	ページのシンボル、電線、ケーブル定義線のテキストをテキストモードの表示どおりに一覧表示します。空のものも含みます: フィールド名、テキスト、mm 単位の領域、設定

@@ -305,6 +305,7 @@ Assign selection	分配所选内容
 Assign to cable	分配给电缆
 Assign to existing device	分配给现有设备
 Assign to harness	分配给线束
+Assign to the area	分配给该区域
 Assign wires: select them in the schematic › Assign to cable.	分配导线：在原理图中选择导线 › 分配给电缆。
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	电网上的异步电机会增大最大短路电流 (IEC 60909-0)
 At a moment	某一时刻
@@ -483,6 +484,7 @@ Choose	选择
 Choose a cabinet first: mounting planes divide its inside.	请先选择一个机柜：安装平面划分其内部。
 Choose a fill first: a shape without a fill needs its outline	请先选择填充：没有填充的形状需要描边
 Choose a model of the service	选择服务的模型
+Choose a part…	选择部件…
 Choose a revision, a checkpoint or a project file to compare the project with.	选择要与项目进行比较的修订、检查点或项目文件。
 Choose a room first: floor-standing parts go on its floor.	请先选择房间：落地式部件放在其地面上。
 Choose another project	选择其他项目
@@ -1999,6 +2001,7 @@ Only on pages of these types (none ticked: on all)	仅在这些类型的页上�
 Only parts whose function template provides the device's main function	仅限功能模板提供设备主功能的部件
 Only rows that pass all filters are shown	仅显示通过所有筛选的行
 Only tags with a question mark (pasted to number later)	仅限带问号的标识符（粘贴后稍后编号）
+Only terminal parts whose function templates fit the terminals of the area	仅显示功能模板适合该区域端子的端子部件
 Only the devices of a structure	仅限某一结构的设备
 Only the selected devices ({})	仅限所选设备 ({})
 Only when filled	仅在填写时
@@ -2714,6 +2717,7 @@ Select a file to import it	选择要导入的文件
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	选择功能定义。项目定义（粗体）可以更改，并保存在属性库中。
 Select a macro.	选择一个宏。
 Select a part. Double click adds it to the device.	选择一个部件。双击可将其添加到设备。
+Select a part. Double click assigns it to the area.	请选择一个部件。双击可将其分配给该区域。
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	选择放置方案。方案将属性放置在符号旁；方案更改时，使用它的符号会随之更新。
 Select a project in the list	请在列表中选择一个项目
 Select a report block.	选择一个报表块。
@@ -3023,6 +3027,7 @@ Take out {} pages…	移出 {} 页…
 Take over again	重新接受
 Take over cut lengths	采用下料长度
 Take over selected ({})	采用所选项（{}）
+Take over the connection point designations	采用连接点标识
 Take over {} changes	采用 {} 处更改
 Take page out of its option	将页从其选项中移出
 Take pre-planning from the selected segment	从所选区段获取预规划
@@ -3322,6 +3327,8 @@ The tables the plugins show of the open project, up to date after every change	�
 The target languages changed meanwhile	目标语言在此期间已更改
 The target's state is never overwritten: synchronize the item first	目标的状态不会被覆盖：请先同步该条目
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	端子部件未指定终端固定件或终端盖板（技术数据 End bracket、End plate）。
+The terminal parts that fit the terminals of the area	适合该区域端子的端子部件
+The terminals of the area get the connection point designations of the function templates they fill	该区域的端子获得其所占用功能模板的连接点标识
 The text has an error: correct it on the Text tab to edit its elements.	文本有错误：请在“文本”选项卡中更正后再编辑其元素。
 The time on the clocks of the place: drag it through the day	当地时钟的时间：拖动它即可贯穿一天
 The timing diagram follows this value now	时序图现在跟踪此值
