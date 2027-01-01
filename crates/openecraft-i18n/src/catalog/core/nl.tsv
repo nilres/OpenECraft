@@ -916,6 +916,7 @@ Hip roof	Schilddak
 Hold-up time	Overbruggingstijd bij netuitval
 Holding power	Houdvermogen
 Holds both sides of a merge conflict of git	Bevat beide kanten van een mergeconflict van git
+Holes	Gaten
 Horizontal, above the floor	Horizontaal, boven de vloer
 Horizontal, below the ceiling	Horizontaal, onder het plafond
 Horn (NFPA)	Claxon (NFPA)
@@ -1354,6 +1355,8 @@ No client number is left for this working copy	Er is geen clientnummer meer vrij
 No connection between {} and {}	Geen verbinding tussen {} en {}
 No devices to add to the single-line diagram	Geen apparaten om aan het eenlijnschema toe te voegen
 No document embedded - choose a file in the page properties	Geen document ingesloten - kies een bestand in de pagina-eigenschappen
+No enclosure has a hole or a cutout	Geen enkele behuizing heeft een gat of een uitsparing
+No enclosure in the panel layout yet.	Er is nog geen behuizing in de paneelindeling.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Geen vrije plaats voor een kabelwartel op de vlakken waar de kabel uit kan: maak ruimte of voeg een kabelinvoerflens toe
 No furniture and no task area {}	Geen meubilair en geen taakgebied {}
 No identifying letter for the device tag.	Geen kenletter voor de apparaataanduiding.
@@ -2380,12 +2383,14 @@ The key {} is written more than once	De sleutel {} staat er meer dan eens
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Het soort van de apparaten die in plattegronden als {} zijn getekend: ze staan in hun ruimtes als apparaataansluitdozen
 The labeling scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het markeringsschema {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The last page cannot be deleted	De laatste pagina kan niet worden verwijderd
+The layer {} has two colours	De laag {} heeft twee kleuren
 The letter code scheme needs a name	Het lettercodeschema heeft een naam nodig
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	De niveaus van etageklemmen: klemmen met hetzelfde nummer zijn in hun volgorde op niveaus gezet
 The library files could not be applied: {}	De bibliotheekbestanden konden niet worden toegepast: {}
 The library holds {} macros; name one	De bibliotheek bevat {} macro's; geef er één op
 The light transmittance of a glass is above 0 and at most 1	De lichttransmissie van een glas is boven 0 en hoogstens 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	De verlichting van een kantoorverdieping: een kantoortuin, een gang en een vergaderruimte met hun gebruik, ledpanelen met een eigen lichtverdeling en downlights als de velden die het gebied Verlichting rangschikt voor de verlichtingssterkte die elk gebruik vraagt; de luxkaart van het niveau, het rapport van de ruimtes met wat ze vragen en halen, de armaturen op het installatieplan
+The limit diameter is not a length	De grensdiameter is geen lengte
 The lock {} was left by a program that stopped and was taken over	De vergrendeling {} is achtergelaten door een gestopt programma en overgenomen
 The loop does not end within a cycle	De lus eindigt niet binnen één cyclus
 The luminaire can hang 0 to {} mm below the ceiling	Het armatuur kan 0 tot {} mm onder het plafond hangen
@@ -2439,6 +2444,7 @@ The project folder holds a backup of {}: {}	De projectmap bevat een back-up van 
 The project folder is too large for the daily backup (more than {} MB)	De projectmap is te groot voor de dagelijkse back-up (meer dan {} MB)
 The project has no panel layout	Het project heeft geen kastlay-out
 The project has no report blocks	Het project heeft geen rapportblokken
+The project has several enclosures: name one	Het project heeft meerdere behuizingen: noem er een
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Het project heeft bestandsformaat {}, geschreven door een nieuwere versie van OpenECraft; deze versie ({}) opent bestandsformaten tot en met {}. Werk OpenECraft bij om het te openen.
 The project is in the older file format {}: upgrade it first	Het project heeft het oudere bestandsformaat {}: converteer het eerst
 The project name must not contain these characters: {}	De projectnaam mag deze tekens niet bevatten: {}
@@ -2513,6 +2519,7 @@ This format needs a page	Deze indeling heeft een pagina nodig
 This is subproject {} of {}	Dit is deelproject {} van {}
 This project is not a subproject	Dit project is geen deelproject
 Thousand circular mils	Duizend circular mils
+Threads	Schroefdraden
 Through hole	Doorgaand gat
 Through hole with nut	Doorgaand gat met moer
 Through-beam receiver, 3-wire	Eenrichtingslichtsluis ontvanger, 3-draads
@@ -2693,6 +2700,7 @@ Wattmeter, recording	Wattmeter, registrerend
 Wavemeter	Golflengtemeter
 Wearing part	Slijtagedeel
 Weld stud	Lasbout
+Weld studs	Lasbouten
 Wetted material	Materiaal in contact met medium
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Wat vuil van het daglicht op het glas overlaat is boven 0 en hoogstens 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Wat de plattegrondbladen naast hun ruimtes tekenen, zoals legenda's en opmerkingen
@@ -2737,6 +2745,7 @@ Wrong number of values for {}	Verkeerd aantal waarden voor {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Bouwjaar
 Zener diode	Zenerdiode
+\"{}\" is not a file name	\"{}\" is geen bestandsnaam
 above	boven
 accepted	geaccepteerd
 added	toegevoegd
@@ -2895,6 +2904,7 @@ yellow	geel
 {} from the right	{} van rechts
 {} frozen routes changed their length	{} bevroren routes hebben hun lengte gewijzigd
 {} further placements repaired	{} extra plaatsingen hersteld
+{} has an unknown placeholder. Known are: {}	{} heeft een onbekende plaatshouder. Bekend zijn: {}
 {} has neither a light distribution nor a luminous flux	{} heeft noch een lichtverdeling noch een lichtstroom
 {} has no MTTFd, B10d, PL or PFHd	{} heeft geen MTTFd, B10d, PL of PFHd
 {} has no door or window {}	{} heeft geen deur of raam {}
@@ -3037,6 +3047,8 @@ yellow	geel
 {}: PV arrays {} and {} lie over each other	{}: PV-velden {} en {} liggen over elkaar
 {}: \"{}\" is not one of {}	{}: \"{}\" is niet een van {}
 {}: a TT system needs a residual current device	{}: een TT-stelsel heeft een aardlekbeveiliging nodig
+{}: a layer name has at most {} characters	{}: een laagnaam heeft hoogstens {} tekens
+{}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: een laagnaam heeft alleen letters A tot Z, cijfers en de tekens _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: er is een afscherming getekend, maar de kabel is ingesteld zonder afscherming
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: een klemnummer met etage zet je met set_terminal, de klemmentabel of de eigenschappen van de editor
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: een draad van {} mm² is dikker dan het aansluitpunt opneemt (hoogstens {} mm²)
@@ -3157,6 +3169,7 @@ yellow	geel
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: het railsysteem met {} rails verbindt {} geleiders ({}): kortsluiting
 {}: the busbar {} of earth electrode {} does not exist	{}: de rail {} van aardelektrode {} bestaat niet
 {}: the class {} has the letter code {} in {}	{}: de klasse {} heeft de lettercode {} in {}
+{}: the colour is a number from 1 to 255	{}: de kleur is een getal van 1 tot 255
 {}: the constraint {} ({}) names an item or a point that does not exist	{}: de voorwaarde {} ({}) noemt een element of een punt dat niet bestaat
 {}: the constraint {} ({}) of {} is off by {}	{}: de voorwaarde {} ({}) van {} wijkt {} af
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: de uitsparing voor {} reikt over de naad tussen de deurvleugels en wordt met de hand gemaakt
@@ -3179,6 +3192,7 @@ yellow	geel
 {}: the history does not show that the project's state was made from the one in the master library ({}). Sending it overwrites that state for everyone	{}: de geschiedenis toont niet dat de toestand van het project uit die van de hoofdbibliotheek is gemaakt ({}). Verzenden overschrijft die toestand voor iedereen
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: de geschiedenis van het project is niet volledig leesbaar en het project heeft het item mogelijk verwijderd. Het wordt alleen overgenomen als u het kiest
 {}: the labels of the two symbols differ	{}: de labels van de twee symbolen verschillen
+{}: the layer has no name	{}: de laag heeft geen naam
 {}: the lightning protection has no earth electrode	{}: de bliksembeveiliging heeft geen aardelektrode
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: de bliksembeveiliging heeft geen muren om langs te lopen: het gebouw heeft geen ruimten of daken
 {}: the module {} of PV array {} has no electrical data	{}: de module {} van PV-veld {} heeft geen elektrische gegevens

@@ -914,6 +914,7 @@ Hip roof	Вальмовая крыша
 Hold-up time	Время удержания при пропадании сети
 Holding power	Мощность удержания
 Holds both sides of a merge conflict of git	Содержит обе стороны конфликта слияния git
+Holes	Отверстия
 Horizontal, above the floor	Горизонтальная, над полом
 Horizontal, below the ceiling	Горизонтальная, под потолком
 Horn (NFPA)	Гудок (NFPA)
@@ -1352,6 +1353,8 @@ No client number is left for this working copy	Для этой рабочей к
 No connection between {} and {}	Нет соединения между {} и {}
 No devices to add to the single-line diagram	Нет устройств для добавления на однолинейную схему
 No document embedded - choose a file in the page properties	Документ не встроен – выберите файл в свойствах листа
+No enclosure has a hole or a cutout	Ни в одном корпусе нет отверстия или выреза
+No enclosure in the panel layout yet.	В компоновке шкафа ещё нет корпуса.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Нет свободного места для кабельного ввода на сторонах, через которые может выйти кабель: освободите место или добавьте фланец кабельного ввода
 No furniture and no task area {}	Нет мебели и рабочей зоны {}
 No identifying letter for the device tag.	Нет буквенного кода для обозначения устройства.
@@ -2372,12 +2375,14 @@ The key {} is written more than once	Ключ {} записан более од�
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Вид устройств, нарисованных на планах помещений как {}: они стоят в своих помещениях как коробки подключения устройств
 The labeling scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Схема маркировки {} взята из стандарта {}: чтобы изменить схему проекта, удалите её из стандарта или уберите стандарт из списка
 The last page cannot be deleted	Последний лист нельзя удалить
+The layer {} has two colours	У слоя {} два цвета
 The letter code scheme needs a name	Системе буквенных кодов нужно имя
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Уровни многоуровневых клемм: клеммы с одинаковым номером размещены по уровням в их порядке
 The library files could not be applied: {}	Не удалось применить файлы библиотеки: {}
 The library holds {} macros; name one	Макросов в библиотеке: {}; укажите один из них
 The light transmittance of a glass is above 0 and at most 1	Коэффициент пропускания света стекла больше 0 и не более 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Освещение этажа офиса: опенспейс, коридор и переговорная с их назначениями, светодиодные панели со своим светораспределением и даунлайты как поля, которые область освещения расставляет под освещённость каждого назначения; карта люксов уровня, отчёт о помещениях с тем, что они требуют и достигают, светильники на плане установки.
+The limit diameter is not a length	Предельный диаметр не является длиной
 The lock {} was left by a program that stopped and was taken over	Блокировка {}, оставленная остановленной программой, была перехвачена
 The loop does not end within a cycle	Оператор цикла не завершается за один цикл ПЛК
 The luminaire can hang 0 to {} mm below the ceiling	Светильник может висеть на расстоянии от 0 до {} mm ниже потолка
@@ -2431,6 +2436,7 @@ The project folder holds a backup of {}: {}	В папке проекта ест�
 The project folder is too large for the daily backup (more than {} MB)	Папка проекта слишком велика для ежедневной резервной копии (более {} МБ)
 The project has no panel layout	В проекте нет компоновки шкафа
 The project has no report blocks	В проекте нет блоков отчётов
+The project has several enclosures: name one	В проекте несколько корпусов: укажите один
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Проект сохранён в формате файла {} более новой версией OpenECraft; эта версия ({}) открывает форматы файлов до {}. Обновите OpenECraft, чтобы открыть его.
 The project is in the older file format {}: upgrade it first	Проект имеет устаревший формат файла {}: сначала преобразуйте его
 The project name must not contain these characters: {}	Имя проекта не должно содержать эти символы: {}
@@ -2505,6 +2511,7 @@ This format needs a page	Для этого формата нужен лист
 This is subproject {} of {}	Это подпроект {} проекта {}
 This project is not a subproject	Этот проект не является подпроектом
 Thousand circular mils	Тысяча круговых милов
+Threads	Резьбы
 Through hole	Сквозное отверстие
 Through hole with nut	Сквозное отверстие с гайкой
 Through-beam receiver, 3-wire	Приёмник оптического датчика на просвет, 3-проводный
@@ -2685,6 +2692,7 @@ Wattmeter, recording	Ваттметр регистрирующий
 Wavemeter	Волномер
 Wearing part	Быстроизнашивающаяся деталь
 Weld stud	Приварная шпилька
+Weld studs	Приварные шпильки
 Wetted material	Материал, контактирующий со средой
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Какую долю дневного света оставляет загрязнение на стекле, больше 0 и не более 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	То, что листы планов помещений рисуют рядом со своими помещениями, например легенды и примечания
@@ -2729,6 +2737,7 @@ Wrong number of values for {}	Неверное количество значен
 XLPE / EPR (90 °C)	СПЭ / EPR (90 °C)
 Year of construction	Год выпуска
 Zener diode	Стабилитрон
+\"{}\" is not a file name	«{}» не является именем файла
 above	сверху
 accepted	принят
 added	добавлено
@@ -2887,6 +2896,7 @@ yellow	жёлтый
 {} from the right	{} – вид справа
 {} frozen routes changed their length	Зафиксированных трасс, изменивших длину: {}
 {} further placements repaired	Исправлено дополнительных размещений: {}
+{} has an unknown placeholder. Known are: {}	{} содержит неизвестный заполнитель. Известны: {}
 {} has neither a light distribution nor a luminous flux	У {} нет ни светораспределения, ни светового потока
 {} has no MTTFd, B10d, PL or PFHd	У {} нет MTTFd, B10d, PL или PFHd
 {} has no door or window {}	У {} нет двери или окна {}
@@ -3026,6 +3036,8 @@ yellow	жёлтый
 {}: PV arrays {} and {} lie over each other	{}: фотоэлектрические поля {} и {} перекрываются
 {}: \"{}\" is not one of {}	{}: «{}» не входит в {}
 {}: a TT system needs a residual current device	{}: для системы TT требуется устройство защитного отключения
+{}: a layer name has at most {} characters	{}: имя слоя содержит не более {} знаков
+{}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: имя слоя содержит только буквы от A до Z, цифры и знаки _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: экран нарисован, но для кабеля задано отсутствие экрана
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: номер клеммы с ярусом задаётся через set_terminal, таблицу клемм или свойства редактора
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: провод {} мм² толще, чем принимает точка подключения (не более {} мм²)
@@ -3146,6 +3158,7 @@ yellow	жёлтый
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: система сборных шин с {} шинами соединяет {} проводника ({}): короткое замыкание
 {}: the busbar {} of earth electrode {} does not exist	{}: шины {} заземлителя {} не существует
 {}: the class {} has the letter code {} in {}	{}: класс {} имеет буквенный код {} в {}
+{}: the colour is a number from 1 to 255	{}: цвет является числом от 1 до 255
 {}: the constraint {} ({}) names an item or a point that does not exist	{}: зависимость {} ({}) указывает элемент или точку, которых нет
 {}: the constraint {} ({}) of {} is off by {}	{}: зависимость {} ({}) для {} нарушена на {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: вырез для {} выходит за стык между створками двери и выполняется вручную
@@ -3168,6 +3181,7 @@ yellow	жёлтый
 {}: the history does not show that the project's state was made from the one in the master library ({}). Sending it overwrites that state for everyone	{}: история не показывает, что состояние проекта получено из состояния в главной библиотеке ({}). Отправка перезапишет это состояние для всех
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: историю проекта нельзя прочитать полностью, и проект мог удалить этот элемент. Он берётся, только если вы его выберете
 {}: the labels of the two symbols differ	{}: метки двух символов различаются
+{}: the layer has no name	{}: у слоя нет имени
 {}: the lightning protection has no earth electrode	{}: у молниезащиты нет заземлителя
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: у молниезащиты нет стен, вдоль которых она проходит: у здания нет помещений и крыш
 {}: the module {} of PV array {} has no electrical data	{}: у модуля {} фотоэлектрического поля {} нет электрических данных

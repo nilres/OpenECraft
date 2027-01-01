@@ -793,8 +793,8 @@ fn shapes_reach_the_nc_data_and_the_program() {
     let csv = nc_csv(&prj, 0, Face::Plate);
     assert!(csv.contains(";Cutout hexagonal;") && csv.contains(";Cutout octagonal;") && csv.contains(";45.0;10.0"), "{csv}");
     let dxf = nc_dxf(&prj, 0, Face::Plate);
-    // The outline of the plate, 6 + 8 corners and the slot with its rounded ends.
-    assert_eq!(dxf.matches("0\nVERTEX\n").count(), 4 + 6 + 8 + 28);
+    // The outline of the plate, 6 + 8 corners and the slot with two arcs at each end.
+    assert_eq!(dxf.matches("0\nVERTEX\n").count(), 4 + 6 + 8 + 6);
     let m = openecraft_core::manufacturing::machines::builtin().remove(0);
     let plan = openecraft_core::manufacturing::strategy::plan(&prj, 0, Face::Plate, &m, &Default::default());
     assert_eq!((plan.count("mill_contour"), plan.ops.len()), (3, 3), "{:?}", plan.problems);

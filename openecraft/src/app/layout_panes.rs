@@ -1,4 +1,3 @@
-use openecraft_core::production::SheetExt;
 use super::*;
 pub(crate) use openecraft_panes::app::layout_panes::*;
 
@@ -68,21 +67,20 @@ impl App {
             }
         }
         if let Some((ei, face, format)) = self.panel_ui.export.take() {
-            if let Some(e) = self.session.prj.layout.enclosures.get(ei) {
-                let base: String = e.name.chars().map(|c| if c.is_alphanumeric() { c } else { '_' }).collect();
-                let what = face.key(e);
+            if ei < self.session.prj.layout.enclosures.len() {
+                let name = openecraft_core::production::nc_dxf::file_name(&self.session.prj, ei, face);
                 match format {
                     NcFormat::Dxf => {
                         let content = openecraft_core::production::nc_dxf(&self.session.prj, ei, face);
-                        self.export(ctx, format!("{what}{base}.dxf"), (tr("DXF drawing"), "dxf"), content);
+                        self.export(ctx, format!("{name}.dxf"), (tr("DXF drawing"), "dxf"), content);
                     }
                     NcFormat::Dwg => {
                         let content = openecraft_dwg::dwg::nc_dwg(&self.session.prj, ei, face);
-                        self.export_dwg(ctx, format!("{what}{base}.dwg"), content);
+                        self.export_dwg(ctx, format!("{name}.dwg"), content);
                     }
                     NcFormat::Csv => {
                         let content = openecraft_core::production::nc_csv(&self.session.prj, ei, face);
-                        self.export(ctx, format!("{what}{base}_drilling.csv"), ("CSV", "csv"), content);
+                        self.export(ctx, format!("{name}_drilling.csv"), ("CSV", "csv"), content);
                     }
                 }
             }
