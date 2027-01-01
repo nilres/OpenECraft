@@ -384,12 +384,14 @@ Conduit	Installationsrör
 Connected	Ansluten
 Connection definition point on page {} is not on a wire	Förbindelsedefinitionspunkten på sida {} ligger inte på en ledning
 Connection list	Förbindelselista
+Connection path	Förbindelseväg
 Connection point descriptions	Beskrivningar av anslutningspunkter
 Connection point {} is in more than one pair the current passes through	Anslutningspunkten {} ingår i mer än ett par som strömmen passerar
 Connection point {} is not on the {} mm grid.	Anslutningspunkt {} ligger inte på {} mm-rutnätet.
 Connection point {} lies on another one.	Anslutningspunkt {} ligger på en annan.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Förbindelsesymbolen på sida {} kopplar sin förbindelse i en slinga: förbindelsens symboler ger den fler ledare än dess apparater behöver
 Connection symbols	Förbindelsesymboler
+Connection tracking	Spårning av förbindelser
 Connection type	Anslutningstyp
 Connection {}	Förbindelse {}
 Connection {} has contradicting connection definition points	Förbindelse {} har motstridiga förbindelsedefinitionspunkter
@@ -820,6 +822,7 @@ Functional assignment (==)	Funktionell tillordning (==)
 Functional bonding	Funktionspotentialutjämning
 Furniture is at least 10 mm wide, deep and high	Möbler är minst 10 mm breda, djupa och höga
 Furniture stands between the floor and the ceiling at {} mm	Möbler står mellan golvet och taket på {} mm
+Further part	Övrig artikel
 Further placement of	Ytterligare placering av
 Further reference designations	Ytterligare referensbeteckningar
 Fuse (NFPA)	Säkring (NFPA)
@@ -1062,6 +1065,9 @@ Item numbers of the project's symbols and function definitions	Objektnummer för
 Items from standards further down the list	Objekt från standarder längre ner i listan
 Items that no longer fit on their face: {}	Objekt som inte längre får plats på sin yta: {}
 Items without a counterpart in {}: {}	Objekt utan motsvarighet i {}: {}
+Its material	Deras material
+Its part and its material	Deras artikel och deras material
+Its part, without one its material	Deras artikel, utan artikel deras material
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Byglar
@@ -1385,6 +1391,7 @@ No option {}	Inget alternativ {}
 No page or page item with id {}	Ingen sida och inget sidobjekt med ID {}
 No pin {} on plug {}	Inget stift {} i kontaktdonet {}
 No plugs	Inga kontakter
+No property of the file has the name of a property of the project: define one of that name, or assign them with map	Ingen egenskap i filen har samma namn som en egenskap i projektet: definiera en med det namnet eller tilldela dem med map
 No reference drawing {} on the page	Ingen referensritning {} på sidan
 No report block at or below {}	Inget rapportblock på eller under {}
 No revision style with the ID {}	Ingen revisionsstil med ID {}
@@ -1788,6 +1795,7 @@ Project property of the property database (by key)	Projektegenskap i egenskapsda
 Project revision	Projektrevision
 Project symbols	Projektsymboler
 Proof test interval	Intervall för återkommande provning
+Properties of an IFC file (.ifc)	Egenskaper i en IFC-fil (.ifc)
 Prospective short-circuit current	Förväntad kortslutningsström
 Protection against electric shock: the measures and their components	Skydd mot elchock: åtgärderna och deras delar
 Protection class	Skyddsklass
@@ -2061,6 +2069,7 @@ Semiconductor contactor 3-pole	Halvledarkontaktor 3-polig
 Sending stopped and the master library was changed: {} cannot be written ({})	Sändningen stoppades och huvudbiblioteket ändrades: {} kan inte skrivas ({})
 Sensing distance	Avkänningsavstånd
 Sensing principle	Avkänningsprincip
+Sensor	Givare
 Sensor and measurement	Givare och mätning
 Sensor, measuring transducer	Givare, mätomvandlare
 Sensors	Givare
@@ -2187,6 +2196,7 @@ Station {} is not connected to bus {}	Station {} är inte ansluten till buss {}
 Station {}: bus system {} does not exist	Station {}: bussystemet {} finns inte
 Steam	Ånga
 Steel, hot-dip galvanised	Varmförzinkat stål
+Step no.	Steg nr
 Stock	Lager
 Stock length (mm)	Lagerlängd (mm)
 Stop category	Stoppkategori
@@ -2471,6 +2481,7 @@ The project does not open: {}	Projektet går inte att öppna: {}
 The project file {} is missing	Projektfilen {} saknas
 The project folder holds a backup of {}: {}	Projektmappen innehåller en säkerhetskopia från {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Projektmappen är för stor för den dagliga säkerhetskopian (mer än {} MB)
+The project has no device of this tag	Projektet har ingen apparat med denna beteckning
 The project has no panel layout	Projektet har ingen skåplayout
 The project has no report blocks	Projektet har inga rapportblock
 The project has several enclosures: name one	Projektet har flera kapslingar: ange en
@@ -2481,6 +2492,7 @@ The project name must not end in a dot or a space	Projektnamnet får inte sluta 
 The project name must not start with a dot	Projektnamnet får inte börja med en punkt
 The project was written by a newer version (file layout {})	Projektet har skrivits av en nyare version (fillayout {})
 The property needs a name	Egenskapen behöver ett namn
+The property of the file that holds the device tag, as Set.Name (default: that of an export of OpenECraft, else the tag or the name of the element)	Filens egenskap som innehåller apparatens beteckning, som Set.Namn (standard: den i en export från OpenECraft, annars elementets beteckning eller namn)
 The protective measure is SELV, PELV, electrical separation or none, not {}	Skyddsåtgärden är SELV, PELV, elektrisk separation eller ingen, inte {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Pumpstationen inbyggd i två sammanbyggda golvskåp: skensystem, skenor och kabelkanaler, dörrapparater och handtag, filterfläkt, belysning, PE-skena, kabelförskruvningar, en kabelgenomföring, klimatberäkning, kanalfyllnad och 3D-dragning.
 The record of the key {} has the ID {}	Posten för nyckeln {} har ID {}
@@ -2748,6 +2760,7 @@ Wetted material	Medieberört material
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Vad smutsen lämnar av dagsljuset på glaset är över 0 och högst 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Det som planritningsbladen ritar bredvid sina rum, t.ex. teckenförklaringar och anmärkningar
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Var {} ledningar som slutar på en hänvisning fortsätter: ingen hänvisning på det andra bladet pekar tillbaka
+Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)	Vilken egenskap i filen som fyller vilken egenskap i projektet: Set.Namn=egenskapens nyckel, åtskilda med semikolon (standard: egenskaperna med samma namn som är definierade i projektet)
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Vilken hänvisning som fortsätter en ledning på det andra bladet: {} par av hänvisningar har kopplats ihop i sin ordning
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Vem som godkände den senaste revisionen (granskning); {rev.2.approved_by}: den före
 Whole drawing	Hela ritningen
@@ -2758,6 +2771,7 @@ Wire colour GNYE is reserved for protective conductors ({})	Ledarfärgen GNYE ä
 Wire colours and cross-sections	Ledarfärger och tvärsnitt
 Wire crossings and connections	Ledningskorsningar och -förbindelser
 Wire defaults	Standardvärden för ledningar
+Wire end terminal	Ledningsändkontakt
 Wire jumper	Trådbygel
 Wire list (panel routing)	Ledningslista (skåpdragning)
 Wire marker	Ledningsmärkning
@@ -2901,6 +2915,7 @@ suction	sug
 supply	matning
 terminals {} – {}	plintar {} – {}
 the definition of the library symbol has other connection points	definitionen av bibliotekssymbolen har andra anslutningspunkter
+the file does not state its unit, or one that is not read	filen anger ingen enhet, eller en som inte läses
 the library symbol is not in the file	bibliotekssymbolen finns inte i filen
 the line has a control character	raden innehåller ett styrtecken
 the macro names no library symbol for it	makrot anger ingen bibliotekssymbol för det
@@ -2944,6 +2959,7 @@ yellow	gul
 {} does not take these values	{} accepterar inte dessa värden
 {} does not take {} and {}	{} accepterar inte {} och {}
 {} duplicate ids renumbered	{} dubblerade ID:n omnumrerade
+{} elements have such properties and neither an ID nor a tag of a device	{} element har sådana egenskaper men varken ID eller beteckning för en apparat
 {} exists already: nothing was written over	{} finns redan: ingenting skrevs över
 {} expected at the end of the program	{} förväntas i slutet av programmet
 {} expected instead of {}	{} förväntas i stället för {}
@@ -2957,6 +2973,7 @@ yellow	gul
 {} from the right	{} från höger
 {} frozen routes changed their length	{} frysta dragningar har ändrat längd
 {} further placements repaired	{} ytterligare placeringar reparerade
+{} further values could not be taken	{} ytterligare värden kunde inte tas över
 {} has an unknown placeholder. Known are: {}	{} har en okänd platshållare. Kända är: {}
 {} has neither a light distribution nor a luminous flux	{} har varken ljusfördelning eller ljusflöde
 {} has no MTTFd, B10d, PL or PFHd	{} har varken MTTFd, B10d, PL eller PFHd
@@ -2995,6 +3012,7 @@ yellow	gul
 {} is joined with {}: the supply is grounded	{} är förbunden med {}: matningen är jordad
 {} is neither the protective device nor a device of the circuit of {}	{} är varken skyddsdonet eller en apparat i gruppen för {}
 {} is no ID: an ID is a whole number of a client and a counter	{} är inget ID: ett ID är ett heltal av en klient och en räknare
+{} is no assignment of the form Set.Name=property	{} är ingen tilldelning av formen Set.Namn=egenskap
 {} is no cabinet: only cabinets have mounting planes	{} är inget skåp: bara skåp har monteringsplan
 {} is no input of the symbol	{} är ingen ingång i symbolen
 {} is no longer there, another program renamed, moved or removed it: nothing was written	{} finns inte längre, ett annat program har bytt namn på, flyttat eller tagit bort det: inget skrevs
@@ -3045,6 +3063,7 @@ yellow	gul
 {} placed properties converted to property keys	{} placerade egenskaper konverterade till egenskapsnycklar
 {} planned devices are not in the schematic yet	{} planerade apparater finns ännu inte i kretsschemat
 {} poles	{} poler
+{} properties are lists, tables or other kinds that are not read	{} egenskaper är listor, tabeller eller andra slag som inte läses
 {} regions were left out: a region cannot belong to a model option	{} områden utelämnades: ett område kan inte höra till ett modellalternativ
 {} report references converted to report names	{} rapportreferenser konverterade till rapportnamn
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} revisionsrader för biblioteksobjekt kunde inte skrivas till projektmappens historik och har förkastats
