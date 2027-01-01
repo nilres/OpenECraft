@@ -134,8 +134,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         name: "import_cnc_machine",
         help: tr_const!("Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown"),
         params: &[
-            param("text", Kind::Str, tr_const!("The content of the file (JSON)")),
-            optional("id", Kind::Str, tr_const!("Another machine id (snake_case) than the one of the file, to have both")),
+            param("text", Kind::Str, tr_const!("The content of the file (JSON)")).no_file(),
+            optional("id", Kind::Str, tr_const!("Another machine id (snake_case) than the one of the file, to have both")).no_file(),
             optional("replace", Kind::Bool, tr_const!("Replaces the machine of the same id, which is refused otherwise")),
         ],
         run: import_machine,
