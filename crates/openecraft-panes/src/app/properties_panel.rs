@@ -191,6 +191,16 @@ pub fn tag_note_of(n: &openecraft_core::structure::notation::Notation, typed: &s
     }
 }
 
+/// What the tag `typed` in the field, or `current` while nothing else is typed, has against the syntax rules of the
+/// project, part by part.
+pub fn tag_syntax_notes(prj: &Project, n: &openecraft_core::structure::notation::Notation, typed: &str, current: &str, here: &Dt) -> Vec<String> {
+    let tag = match typed_tag_edit(n, typed, current, here, false) {
+        TagEdit::Move(tag) => tag,
+        TagEdit::Keep => current.to_string(),
+    };
+    openecraft_core::tag_syntax::Rules::of(prj).faults(&tag).into_iter().map(|f| f.reason).collect()
+}
+
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum PropTab {
     #[default]
@@ -790,7 +800,8 @@ impl PropertiesState<'_> {
                 (a.format(&v), from)
             })
             .collect();
-        let mut tag_typed: Option<String> = None;
+        // A cable symbol has the tag of its cable.
+        let mut syntax_notes = if s.is_cable_symbol() { Vec::new() } else { tag_syntax_notes(&self.session.prj, &Default::default(), "", &s.tag, &Dt::default()) };
         let mut tag_note: Option<(String, bool)> = None;
         // A device box takes its connection points to another device.
         let box_points = if device_boxes::is_box(&s) { device_boxes::points_of(&self.session.prj, &self.session.prj.pages[pi], s.id) } else { Vec::new() };
@@ -841,8 +852,8 @@ impl PropertiesState<'_> {
                                         edited.pins[0] = designation;
                                     }
                                 }
-                                if let (true, TagEdit::Move(tag)) = (r.has_focus(), typed_tag_edit(&notation, &entered(&typed).0, &edited.tag, &here, false)) {
-                                    tag_typed = Some(tag);
+                                if r.has_focus() && !s.is_cable_symbol() {
+                                    syntax_notes = tag_syntax_notes(&self.session.prj, &notation, &entered(&typed).0, &edited.tag, &here);
                                 }
                                 tag_note = if r.has_focus() { tag_note_of(&notation, &entered(&typed).0, &edited.tag, &here, idx) } else { None };
                                 if r.has_focus() {
@@ -879,10 +890,9 @@ impl PropertiesState<'_> {
                             ui.end_row();
                         }
                         // The syntax rules of the project, part by part: the typed tag is taken all the same.
-                        let faults = openecraft_core::tag_syntax::Rules::of(&self.session.prj).faults(tag_typed.as_deref().unwrap_or(&edited.tag));
-                        for fault in faults {
+                        for note in syntax_notes {
                             ui.label("");
-                            ui.colored_label(crate::style::warning(), fault.reason);
+                            ui.colored_label(crate::style::warning(), note);
                             ui.end_row();
                         }
                         if !sources.is_empty() {
