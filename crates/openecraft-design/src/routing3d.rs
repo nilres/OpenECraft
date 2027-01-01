@@ -2769,7 +2769,8 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
         // Stretches between bends need room for the arcs of both (the bend radius each);
         // the ways out of the nozzles count, the lane changes are left out.
         let close_bends = ways.iter().any(|(_, points, ..)| grid::close_bends(points, 2.0 * radius) > 0);
-        if close_bends && job.kind != RouteKind::Wire && tighter_bends.is_none() {
+        // (The check of the harnesses tells it of the bundle a cable runs in.)
+        if close_bends && job.kind != RouteKind::Wire && job.bundled.is_none() && tighter_bends.is_none() {
             problems.push(Problem { level: Level::Warning, message: tr_fmt!("{} {}: bends closer than the bend radius ({} mm)", job.kind.title(), job.label, format!("{radius:.0}")), target: job.target });
         }
         // A hose with its length set in the schematic must reach along its route (the cutting

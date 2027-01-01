@@ -367,8 +367,8 @@ pub fn container(prj: &Project, an: &Analysis, h: &Harness) -> String {
                         .k(num("Outside_diameter", harness::outer_diameter(cs), MM))
                         .k(colour("Core_colour", row.map(|r| r.color.as_str()).filter(|v| !v.is_empty()).unwrap_or(core)))
                 })
-                // A shield is listed as a further core, those of the cable with the most where several have this part.
-                .chain(shields(cables.iter().zip(&cable_ids).filter(|(_, c)| **c == id).filter_map(|(c, _)| cable_of(c)).max_by_key(|c| shields(Some(c)).count())).enumerate().map(|(k, s)| cid("Core", format!("{id}_SH{}", k + 1)).k(t("Id", shield_name(s, k))).k(t("Wire_type", "shield"))))
+                // A shield is listed as a further core without a cross-section, those of the cable with the most where several have this part.
+                .chain(shields(cables.iter().zip(&cable_ids).filter(|(_, c)| **c == id).filter_map(|(c, _)| cable_of(c)).max_by_key(|c| shields(Some(c)).count())).enumerate().map(|(k, s)| cid("Core", format!("{id}_SH{}", k + 1)).k(t("Id", shield_name(s, k))).k(t("Wire_type", "shield")).k(num("Cross_section_area", 0.0, MM2)).k(colour("Core_colour", ""))))
                 .collect::<Vec<_>>();
             general_wires.push(x.ks(cores).k(colour("Cover_colour", "")));
         } else {
@@ -522,13 +522,15 @@ pub fn container(prj: &Project, an: &Analysis, h: &Harness) -> String {
         x = x.k(wire_length("Nominal", cab_length));
         // Measured in the panel layout or along the bundle: as long as its longest core.
         let routed = ws.iter().filter(|w| w.cable == *tag && w.routed).map(|w| w.length).fold(0.0, f32::max);
-        x = x.ks((routed > 0.0).then(|| wire_length("Production", routed))).k(t("Special_wire_id", *tag));
+        // A shield is as long as its cable.
+        let length = || if routed > 0.0 { wire_length("Production", routed) } else { wire_length("Nominal", cab_length) };
+        x = x.ks((routed > 0.0).then(length)).k(t("Special_wire_id", *tag));
         for (i, w) in ws.iter().enumerate().filter(|(_, w)| w.cable == *tag) {
             let k = cores.iter().position(|c| *c == w.core).unwrap_or(0);
             x = x.k(cid("Core_occurrence", wire_occ_id(i)).k(t("Wire_number", if w.number.is_empty() { w.core.as_str() } else { w.number.as_str() })).k(t("Part", format!("{gid}_C{}", k + 1))).ks(lengths(i)));
         }
         for (k, s) in shields(cable_of(tag)).enumerate() {
-            x = x.k(cid("Core_occurrence", format!("SW{}_SH{}", ci + 1, k + 1)).k(t("Wire_number", shield_name(s, k))).k(t("Part", format!("{gid}_SH{}", k + 1))));
+            x = x.k(cid("Core_occurrence", format!("SW{}_SH{}", ci + 1, k + 1)).k(t("Wire_number", shield_name(s, k))).k(t("Part", format!("{gid}_SH{}", k + 1))).k(length()));
         }
         wire_occ.push(x);
     }
