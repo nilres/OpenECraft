@@ -4,7 +4,8 @@ use openecraft_core::geom::p;
 use openecraft_core::model::{Page, PageKind, Project, SymbolInst, Wire};
 use openecraft_core::netlist::queries::NetQueries;
 use openecraft_core::netlist::{connections, pin_designation, Netlist};
-use openecraft_core::{ops, placement_ops, placements, strips};
+use openecraft_core::{ops, placement_ops, placements, strips, wirenum};
+use std::collections::BTreeSet;
 
 fn add(prj: &mut Project, page: usize, sym: &str, tag: &str, label: &str, y: f32) -> u64 {
     let id = prj.new_id();
@@ -125,4 +126,103 @@ fn the_kept_nets_follow_the_edits_of_a_piece() {
     same(&prj, "the piece moved off its wire");
     prj.pages[page].symbols.remove(k);
     same(&prj, "the piece removed");
+}
+
+/// The symbol `id` wherever it is.
+fn symbol(prj: &Project, id: u64) -> SymbolInst {
+    prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == id).cloned().unwrap()
+}
+
+/// A terminal copied with its piece is one more terminal with one more piece, which shows the new designation; a piece
+/// copied alone is a terminal.
+#[test]
+fn a_copied_piece_counts_only_without_its_terminal() {
+    let mut prj = Project::new_default();
+    let x1 = add(&mut prj, 0, "term", "-X1", "1", 100.0);
+    let piece = placement_ops::place(&mut prj, x1, 0, "term", p(100.0, 40.0), 0, false).unwrap().id;
+    let count = |prj: &Project| strips::terminals(prj, "-X1").len();
+    let clip = ops::copy_with_data(&prj, 0, &BTreeSet::from([x1, piece]));
+    let pasted = ops::paste_mapped(&mut prj, 0, &clip, p(200.0, 100.0));
+    let [terminal, second] = [x1, piece].map(|id| symbol(&prj, pasted.ids[&id]));
+    assert!(second.is_piece() && second.function == terminal.id && terminal.label != "1");
+    assert_eq!((count(&prj), pin_designation(&prj, place_of(&prj, second.id))), (2, pin_designation(&prj, place_of(&prj, terminal.id))));
+    let clip = ops::copy_with_data(&prj, 0, &BTreeSet::from([piece]));
+    let pasted = ops::paste_mapped(&mut prj, 0, &clip, p(300.0, 100.0));
+    let alone = symbol(&prj, pasted.ids[&piece]);
+    assert!(!alone.is_placement() && !alone.piece && ![&terminal.label, "1"].contains(&alone.label.as_str()), "{}", alone.label);
+    assert_eq!(count(&prj), 3);
+}
+
+/// The first connection point of the symbol `id`.
+fn place_of(prj: &Project, id: u64) -> openecraft_core::netlist::PinRef {
+    prj.pages.iter().enumerate().find_map(|(page, p)| p.symbols.iter().position(|s| s.id == id).map(|sym| openecraft_core::netlist::PinRef { page, sym, pin: 0 })).unwrap()
+}
+
+/// The wires at a terminal and at its piece have one number where the strip gives the sides of its terminals one.
+#[test]
+fn the_wire_number_goes_on_at_a_piece() {
+    let (mut prj, ..) = distributed();
+    let joined = |prj: &Project| {
+        let open = Netlist::build(prj, false);
+        let units = wirenum::units(prj, &open);
+        let wired = |t: &wirenum::Through| t.units.iter().filter(|u| !units[**u].wires.is_empty()).count();
+        wirenum::through(prj, &units).iter().map(|t| (t.strip.clone(), wired(t))).collect::<Vec<_>>()
+    };
+    assert_eq!(joined(&prj), []);
+    prj.strips.entry("-X1".into()).or_default().same_number = true;
+    assert_eq!(joined(&prj), [("-X1".to_string(), 2)]);
+}
+
+/// A jumper at the terminal carries the potential of its piece on.
+#[test]
+fn a_jumper_goes_on_at_a_piece() {
+    let (mut prj, ..) = distributed();
+    let second = prj.pages.len() - 1;
+    let x2 = add(&mut prj, 0, "term", "-X1", "2", 280.0);
+    let k4 = add(&mut prj, 0, "coil", "-K4", "", 340.0);
+    wire(&mut prj, 0, (x2, 1), (k4, 0));
+    prj.sync_device_ids();
+    ["1", "2"].iter().for_each(|key| strips::set_jumper(&mut prj, "-X1", key, 1));
+    let nl = Netlist::build(&prj, true);
+    let far = prj.pages[second].symbols.iter().find(|s| s.tag == "-K2").unwrap().id;
+    assert_eq!(nl.pin_net[&(k4, 0)], nl.pin_net[&(far, 0)]);
+    assert_eq!(strips::terminals(&prj, "-X1").len(), 2);
+}
+
+/// The connection point of a piece in the panel layout is that of its terminal.
+#[test]
+fn a_piece_has_the_connection_points_of_its_terminal() {
+    use openecraft_core::panel::{point_of, PlacedPoint};
+    let (prj, x1, piece) = distributed();
+    let points = [PlacedPoint { pin: "2".into(), terminal: "1".into(), pos: [0.0; 3], exit: Default::default(), dir: [0.0, 1.0, 0.0], exact: true, depth: 9.0 }];
+    let at = |id: u64| point_of(&prj, &points, prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == id).unwrap(), 1).map(|p| p.depth);
+    assert_eq!([at(x1), at(piece)], [Some(9.0); 2]);
+}
+
+/// A clamp is one on however many pages wires are drawn to it: those at the terminal and at its piece count together, whether
+/// its part tells how many it takes or not.
+#[test]
+fn the_wires_at_a_terminal_and_its_piece_are_counted_together() {
+    let found = |prj: &Project, check: &str| -> Vec<(Option<(usize, u64)>, String)> {
+        let an = openecraft_analysis::checked_analysis(prj);
+        an.issues.iter().filter(|i| i.check == check).map(|i| (i.target, i.message())).collect()
+    };
+    let (mut prj, x1, piece) = distributed();
+    assert_eq!(found(&prj, "terminal_clamps"), [], "one wire at each side");
+    // A second wire at the upper side, drawn at the piece.
+    let second = prj.pages.len() - 1;
+    let k3 = add(&mut prj, second, "coil", "-K3", "", 10.0);
+    wire(&mut prj, second, (k3, 1), (piece, 0));
+    prj.sync_device_ids();
+    let hints = found(&prj, "terminal_clamps");
+    assert_eq!((hints.len(), hints[0].0), (1, Some((0, x1))), "{hints:?}");
+    assert!(hints[0].1.starts_with("-X1:1 (1): 2 wires at one clamp"), "{hints:?}");
+
+    // With a part that takes one wire at that side.
+    let point = openecraft_core::parts::ConnectionPoint { pin: "1".into(), max_wires: 1, ..Default::default() };
+    let functions = vec![openecraft_core::parts::FunctionTemplate::new(openecraft_core::parts::FnKind::Terminal, "1 2")];
+    prj.parts.push(openecraft_core::parts::Part { number: "ZZ.TERM".into(), functions, connection_points: vec![point], ..Default::default() });
+    prj.devices.entry("-X1".into()).or_default().parts.push(openecraft_core::model::PartRef { number: "ZZ.TERM".into(), count: 1, ..Default::default() });
+    assert_eq!(found(&prj, "terminal_clamps"), []);
+    assert_eq!(found(&prj, "clamp_wires"), [(Some((0, x1)), "-X1:1 (1): 2 wires end there, the connection point takes 1".to_string())]);
 }
