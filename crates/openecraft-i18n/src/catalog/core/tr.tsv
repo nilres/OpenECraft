@@ -793,6 +793,8 @@ Foot switch NO	Ayak şalteri NA
 Foot switch NO (NFPA)	Ayak şalteri NA (NFPA)
 Force	Kuvvet
 Fork terminal	Çatal kablo pabucu
+Form of the report {}: nothing fills in the placeholder {}	Rapor formu {}: {} yer tutucusunu hiçbir şey doldurmuyor
+Form of the report {}: the report has no column {}	Rapor formu {}: raporda {} sütunu yok
 Form {}	Form {}
 Format (placeholders)	Format (yer tutucular)
 Foundation earth electrode	Temel topraklaması
@@ -1669,6 +1671,7 @@ Pin {} of plug {} has only the other side	{1} fişinin {0} pininin yalnızca di�
 Pipe	Boru
 Piston diameter	Piston çapı
 Piston rod diameter	Piston kolu çapı
+Placeholders and columns of the forms	Formların yer tutucuları ve sütunları
 Planned	Planlandı
 Plant	Tesis
 Plant number	Tesis numarası
@@ -1679,6 +1682,7 @@ Plastic enclosure	Plastik pano
 Plate {}	Plaka {}
 Plot frame of the page	Sayfanın çizim çerçevesi
 Plot frame {} comes from standard {}, further down the list than {}	Çizim çerçevesi {0}, listede {2} standardından daha aşağıdaki {1} standardından geliyor
+Plot frame {}: nothing fills in the placeholder {}	Çizim çerçevesi {}: {} yer tutucusunu hiçbir şey doldurmuyor
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Parçalarıyla konnektörler: M12 üzerinde bir sensör ve M8 üzerinde bir valf, GX16 ve GX12 havacılık konnektörlerinde bir fan ve termostatı, D-sub 9 üzerinde bir buzzer ve iki IDC soket arasındaki şerit kablo üzerinde bir operatör paneli; konnektör penceresi her konnektörün pin dizilimini eşleşme yüzlerinde tel ve damar renkleriyle gösterir.
 Plug data of {} without pins	Pini olmayan {} fiş verileri
 Plug female socket	Fiş dişi soketi
@@ -2016,6 +2020,8 @@ Scenario	Senaryo
 Scenario step	Senaryo adımı
 Schematic (multi-line)	Şema (çok hatlı)
 Schematic A4 portrait	Şema A4 dikey
+Scheme {} of the report {}: nothing fills in the placeholder {}	Şema {}, rapor {}: {} yer tutucusunu hiçbir şey doldurmuyor
+Scheme {} of the report {}: the report has no column {}	Şema {}, rapor {}: raporda {} sütunu yok
 Screen fabric, 5 % open	Screen kumaş, % 5 açık
 Second	Saniye
 Second end only	Yalnızca ikinci uç
@@ -2162,6 +2168,7 @@ Square metre	Metrekare
 Square millimetre	Milimetrekare
 Stainless steel	Paslanmaz çelik
 Stainless steel V4A	Paslanmaz çelik V4A
+Stamp: nothing fills in the placeholder {}	Damga: {} yer tutucusunu hiçbir şey doldurmuyor
 Star	Yıldız
 Star contactor	Yıldız kontaktörü
 Star time	Yıldız süresi
@@ -2577,6 +2584,7 @@ Timer coil, on-delay	Zaman rölesi bobini, çekmede gecikmeli
 Timer relay coil, off-delay	Zaman rölesi bobini, düşmede gecikmeli
 Timer relay coil, on-delay	Zaman rölesi bobini, çekmede gecikmeli
 Title block {} comes from standard {}, further down the list than {}	Antet {0}, listede {2} standardından daha aşağıdaki {1} standardından geliyor
+Title block {}: nothing fills in the placeholder {}	Antet {}: {} yer tutucusunu hiçbir şey doldurmuyor
 Title blocks and report forms	Antetler ve rapor formları
 To order	Sipariş edilecek
 Tonne	Ton
@@ -3166,6 +3174,7 @@ yellow	sarı
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: {} köprüsü için köprü parçası yok (klemens parçasının Jumper teknik verisi)
 {}: no light	{}: ışık yok
 {}: no part assigned	{}: atanmış parça yok
+{}: no report has a scheme {}, so its pages take that of the report block	{}: hiçbir raporda {} şeması yok, bu yüzden sayfaları rapor bloğunun şemasını alır
 {}: no service space of {} mm in front of {} (the door is too close)	{0}: {2} önünde {1} mm servis alanı yok (kapı çok yakın)
 {}: no terminal uses part {}, it is missing from the bill of materials	{}: {} parçasını hiçbir klemens kullanmıyor, malzeme listesinde eksik
 {}: none for this cross-section	{}: bu kesit için yok

@@ -789,6 +789,8 @@ Foot switch NO	Comutator de picior ND
 Foot switch NO (NFPA)	Comutator de picior ND (NFPA)
 Force	Forță
 Fork terminal	Papuc furcă
+Form of the report {}: nothing fills in the placeholder {}	Formularul raportului {}: nimic nu completează substituentul {}
+Form of the report {}: the report has no column {}	Formularul raportului {}: raportul nu are coloana {}
 Form {}	Forma {}
 Format (placeholders)	Format (substituenți)
 Foundation earth electrode	Priză de pământ de fundație
@@ -1663,6 +1665,7 @@ Pin {} of plug {} has only the other side	Pinul {} al conectorului {} are doar c
 Pipe	Conductă
 Piston diameter	Diametrul pistonului
 Piston rod diameter	Diametrul tijei pistonului
+Placeholders and columns of the forms	Substituenții și coloanele formularelor
 Planned	Planificat
 Plant	Instalație
 Plant number	Număr instalație
@@ -1673,6 +1676,7 @@ Plastic enclosure	Carcasă din plastic
 Plate {}	Placă {}
 Plot frame of the page	Chenarul paginii
 Plot frame {} comes from standard {}, further down the list than {}	Chenarul {} provine din standardul {}, mai jos în listă decât {}
+Plot frame {}: nothing fills in the placeholder {}	Chenar {}: nimic nu completează substituentul {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Conectori cu piesele lor: un senzor pe M12 și o supapă pe M8, un ventilator și termostatul său pe conectori GX16 și GX12, un buzzer pe un D-sub 9 și un panou de operare pe un cablu panglică între două mufe IDC; fereastra conectorilor arată configurația pinilor fiecărui conector pe fețele de cuplare cu culorile firelor și conductorilor.
 Plug data of {} without pins	Date de conector pentru {} fără pini
 Plug female socket	Mufă mamă de conector
@@ -2010,6 +2014,8 @@ Scenario	Scenariu
 Scenario step	Pas de scenariu
 Schematic (multi-line)	Schemă (multifilar)
 Schematic A4 portrait	Schemă A4 portret
+Scheme {} of the report {}: nothing fills in the placeholder {}	Schema {} a raportului {}: nimic nu completează substituentul {}
+Scheme {} of the report {}: the report has no column {}	Schema {} a raportului {}: raportul nu are coloana {}
 Screen fabric, 5 % open	Țesătură screen, 5 % deschidere
 Second	Secundă
 Second end only	Doar al doilea capăt
@@ -2156,6 +2162,7 @@ Square metre	Metru pătrat
 Square millimetre	Milimetru pătrat
 Stainless steel	Oțel inoxidabil
 Stainless steel V4A	Oțel inoxidabil V4A
+Stamp: nothing fills in the placeholder {}	Ștampilă: nimic nu completează substituentul {}
 Star	Stea
 Star contactor	Contactor de stea
 Star time	Durata în stea
@@ -2566,6 +2573,7 @@ Timer coil, on-delay	Bobină de releu de timp, temporizare la anclanșare
 Timer relay coil, off-delay	Bobină releu de timp, temporizare la revenire
 Timer relay coil, on-delay	Bobină releu de timp, temporizare la anclanșare
 Title block {} comes from standard {}, further down the list than {}	Cartușul {} provine din standardul {}, mai jos în listă decât {}
+Title block {}: nothing fills in the placeholder {}	Indicator {}: nimic nu completează substituentul {}
 Title blocks and report forms	Cartușe și formulare de raport
 To order	De comandat
 Tonne	Tonă
@@ -3148,6 +3156,7 @@ yellow	galben
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: niciun articol de punte pentru puntea {} (date tehnice Jumper ale articolului de bornă)
 {}: no light	{}: fără lumină
 {}: no part assigned	{}: niciun articol atribuit
+{}: no report has a scheme {}, so its pages take that of the report block	{}: niciun raport nu are o schemă {}, deci paginile sale o iau pe cea a blocului de raport
 {}: no service space of {} mm in front of {} (the door is too close)	{}: nu există spațiu de service de {} mm în fața {} (ușa este prea aproape)
 {}: none for this cross-section	{}: niciunul pentru această secțiune
 {}: not in the single-line diagram	{}: nu este în schema monofilară

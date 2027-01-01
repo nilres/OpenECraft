@@ -454,6 +454,12 @@ ein Punkt, der von der letzten Seite weitergeht, noch keine Gegenstelle.
 Unterbrechungspunkte ohne Gegenstelle und nicht definierte Symbole meldet die Prüfung
 *Geräte und Anschlüsse*.
 
+*Platzhalter und Spalten der Formulare* (Prüfung `form_contents`) sieht in die Formulare selbst: Die Prüfung nennt
+die Platzhalter von Schriftfeldern, Plotrahmen, Stempel und gezeichneten Berichtsformularen, die durch nichts
+gefüllt werden, die Spalten, die ein Berichtsformular oder Schema nennt und die seine Auswertung nicht hat, und die
+Betriebsmittel und Kabel, deren eigenes Auswertungsschema keine Auswertung hat. Formulare von Auswertungen, die ein Plugin
+macht, werden nicht beurteilt.
+
 **Normen** (Prüfung `standards`): Ein Projekt kann seine Plotrahmen, Schriftfelder,
 Berichtsformulare, Auswertungsschemata, Auswertungsdefinitionen, 3D-Makros, Seitenvorlagen, die Plotstiltabelle, globale
 Ersetzungstabellen, Beschriftungsschemata, Importschemata und Exportprofile in einer geordneten Liste von Normen vor General

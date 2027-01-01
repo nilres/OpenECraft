@@ -797,6 +797,8 @@ Foot switch NO	Łącznik nożny, zwierny
 Foot switch NO (NFPA)	Łącznik nożny, zwierny (NFPA)
 Force	Siła
 Fork terminal	Końcówka widełkowa
+Form of the report {}: nothing fills in the placeholder {}	Formularz raportu {}: nic nie wypełnia symbolu zastępczego {}
+Form of the report {}: the report has no column {}	Formularz raportu {}: raport nie ma kolumny {}
 Form {}	Forma {}
 Format (placeholders)	Format (symbole zastępcze)
 Foundation earth electrode	Uziom fundamentowy
@@ -1676,6 +1678,7 @@ Pin {} of plug {} has only the other side	Pin {} wtyku {} ma tylko drugą stron�
 Pipe	Rurociąg
 Piston diameter	Średnica tłoka
 Piston rod diameter	Średnica tłoczyska
+Placeholders and columns of the forms	Symbole zastępcze i kolumny formularzy
 Planned	Zaplanowana
 Plant	Instalacja
 Plant number	Numer instalacji
@@ -1686,6 +1689,7 @@ Plastic enclosure	Obudowa z tworzywa sztucznego
 Plate {}	Płyta {}
 Plot frame of the page	Ramka rysunku strony
 Plot frame {} comes from standard {}, further down the list than {}	Ramka rysunku {} pochodzi z normy {}, niżej na liście niż {}
+Plot frame {}: nothing fills in the placeholder {}	Ramka {}: nic nie wypełnia symbolu zastępczego {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Złącza z ich częściami: czujnik na M12 i zawór na M8, wentylator i jego termostat na złączach lotniczych GX16 i GX12, brzęczyk na D-sub 9 oraz panel operatora na taśmie między dwoma złączami IDC; okno złączy pokazuje rozkład pinów każdego złącza na jego stronach styku z kolorami przewodów i żył.
 Plug data of {} without pins	Dane wtyku {} bez pinów
 Plug female socket	Gniazdo żeńskie wtyku
@@ -2023,6 +2027,8 @@ Scenario	Scenariusz
 Scenario step	Krok scenariusza
 Schematic (multi-line)	Schemat (wielokreskowy)
 Schematic A4 portrait	Schemat A4 pionowo
+Scheme {} of the report {}: nothing fills in the placeholder {}	Schemat {} raportu {}: nic nie wypełnia symbolu zastępczego {}
+Scheme {} of the report {}: the report has no column {}	Schemat {} raportu {}: raport nie ma kolumny {}
 Screen fabric, 5 % open	Tkanina screen, 5 % otwarcia
 Second	Sekunda
 Second end only	Tylko drugi koniec
@@ -2172,6 +2178,7 @@ Square metre	Metr kwadratowy
 Square millimetre	Milimetr kwadratowy
 Stainless steel	Stal nierdzewna
 Stainless steel V4A	Stal nierdzewna V4A
+Stamp: nothing fills in the placeholder {}	Stempel: nic nie wypełnia symbolu zastępczego {}
 Star	Gwiazda
 Star contactor	Stycznik gwiazdy
 Star time	Czas gwiazdy
@@ -2585,6 +2592,7 @@ Timer coil, on-delay	Cewka przekaźnika czasowego, opóźnione załączanie
 Timer relay coil, off-delay	Cewka przekaźnika czasowego, opóźnione odpadanie
 Timer relay coil, on-delay	Cewka przekaźnika czasowego, opóźnione zadziałanie
 Title block {} comes from standard {}, further down the list than {}	Tabliczka rysunkowa {} pochodzi z normy {}, niżej na liście niż {}
+Title block {}: nothing fills in the placeholder {}	Tabelka rysunkowa {}: nic nie wypełnia symbolu zastępczego {}
 Title blocks and report forms	Tabliczki rysunkowe i formularze raportów
 To order	Do zamówienia
 Tonne	Tona
@@ -3175,6 +3183,7 @@ yellow	żółty
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: brak artykułu mostka dla mostka {} (dane techniczne Jumper artykułu zacisku)
 {}: no light	{}: brak światła
 {}: no part assigned	{}: nie przypisano artykułu
+{}: no report has a scheme {}, so its pages take that of the report block	{}: żaden raport nie ma schematu {}, więc strony używają schematu bloku raportu
 {}: no service space of {} mm in front of {} (the door is too close)	{}: brak przestrzeni serwisowej {} mm przed {} (drzwi są zbyt blisko)
 {}: none for this cross-section	{}: brak dla tego przekroju
 {}: not in the single-line diagram	{}: brak na schemacie jednokreskowym
