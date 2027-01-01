@@ -1217,6 +1217,7 @@ fn data_clone(prj: &Project) -> Project {
 
 /// Sets the project-wide data of `out` to that of `src` (all but pages, review and
 /// `next_id`).
+#[allow(clippy::too_many_lines)] // two lines for every field of the project
 fn with_data(out: &mut Project, src: &Project) {
     let Project {
         info,
