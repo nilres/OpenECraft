@@ -3,10 +3,11 @@ use super::super::tests::{errors, one_named_step, snapshot};
 use openecraft_core::store::ProjectStore;
 // uses of the module
 
-/// The editor with the demo project open on its second page.
-fn app() -> (App, egui::Context) {
+/// The editor with the demo project open on its second page. Boxed: the helpers hand it on, and each copy of an
+/// `App` takes some 200 KB of the 2 MB stack a test has.
+fn app() -> (Box<App>, egui::Context) {
     let ctx = egui::Context::default();
-    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut app = Box::new(App::new(&eframe::CreationContext::_new_kittest(ctx.clone())));
     app.session = crate::session::Session::new(openecraft_core::sample::demo_project(), None);
     app.closed = false;
     app.session.analysis = openecraft_analysis::builtin_analysis(&app.session.prj);
@@ -1081,7 +1082,7 @@ fn a_project_dropped_while_a_folder_is_read_opens_after_it() {
 
 /// The editor with a project folder on a file system of its own (the browser's private one,
 /// here in memory), as a folder kept in the browser is opened.
-fn app_on_own_file_system() -> (App, egui::Context, openecraft_core::fsys::Fs) {
+fn app_on_own_file_system() -> (Box<App>, egui::Context, openecraft_core::fsys::Fs) {
     let (mut app, ctx) = app();
     let fs: openecraft_core::fsys::Fs = openecraft_core::fsys::MemoryFs::shared();
     let manifest = std::path::PathBuf::from("/openecraft/projects/plant-1/plant.oecproj");
@@ -1454,7 +1455,7 @@ fn late() -> openecraft_jobs::Runner {
 }
 
 /// The app with a project folder on the disk, saved beside the window.
-fn app_with_folder(name: &str) -> (App, egui::Context, std::path::PathBuf, std::path::PathBuf) {
+fn app_with_folder(name: &str) -> (Box<App>, egui::Context, std::path::PathBuf, std::path::PathBuf) {
     let dir = std::env::temp_dir().join(format!("openecraft-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let file = dir.join("plant").join("plant.oecproj");
@@ -1713,7 +1714,7 @@ fn a_project_in_a_file_is_saved_beside_the_window() {
 }
 
 /// A split project in `dir`, saved beside the window, and a function that changes a page of it as another program does.
-fn split_project(name: &str) -> (App, egui::Context, std::path::PathBuf, std::path::PathBuf) {
+fn split_project(name: &str) -> (Box<App>, egui::Context, std::path::PathBuf, std::path::PathBuf) {
     let (mut app, ctx, dir, _) = app_with_folder(name);
     let file = dir.join("split").join("plant.oecp");
     std::fs::create_dir_all(file.parent().unwrap()).unwrap();
@@ -2533,7 +2534,7 @@ fn the_variants_of_a_window_macro_are_one_macro_of_the_library() {
 }
 
 /// An editor with the project file `file` open, as its dialog opens it.
-fn editor_on(file: &std::path::Path) -> (App, egui::Context) {
+fn editor_on(file: &std::path::Path) -> (Box<App>, egui::Context) {
     let (mut app, ctx) = app();
     let (name, bytes) = (file.display().to_string(), std::fs::read(file).unwrap());
     let opened = io::open_project(&name, &bytes);
