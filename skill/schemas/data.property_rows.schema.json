@@ -8632,27 +8632,6 @@
           "description": "Function text",
           "title": "cable.function_text"
         },
-        "0.561": {
-          "anyOf": [
-            {
-              "additionalProperties": false,
-              "properties": {
-                "bool": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "bool"
-              ],
-              "type": "object"
-            },
-            {
-              "$ref": "#/$defs/value"
-            }
-          ],
-          "description": "Star source",
-          "title": "function.star_source"
-        },
         "0.76": {
           "anyOf": [
             {
