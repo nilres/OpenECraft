@@ -70,6 +70,7 @@ mod wires_ui;
 mod compare_ui;
 mod import_preview_ui;
 mod library_items_ui;
+mod schemes_ui;
 mod standards_ui;
 mod replay_ui;
 mod library_sync_ui;
@@ -149,6 +150,8 @@ pub struct App {
     docks: HashMap<Workspace, egui_tiles::Tree<Pane>>,
     /// Panes shown as windows (tools, pane menu › Float).
     floating: Vec<Pane>,
+    /// The panes shown when the frame began to draw (`open_requests`).
+    panes_before: Vec<Pane>,
     /// The floating pane to bring to the front.
     raise: Option<Pane>,
     /// The pane hidden to an edge shown over the dock (`edge_tabs_ui`).
@@ -341,6 +344,8 @@ pub struct App {
     find_ui: find_ui::FindUi,
     /// A page or section dragged in the Pages tab.
     page_drag: page_dnd::DragState,
+    /// The move of pages to another structure asked for, and the project it is asked in.
+    page_move: Option<(u32, openecraft_panes::app::page_move_ui::PageMoveUi)>,
     /// Macros, terminal strips, PLC overview, revisions.
     eng: engineering::EngineeringUi,
     macro_lib: openecraft_core::macros::MacroLibrary,
@@ -377,6 +382,8 @@ pub struct App {
     message: Option<(Message, f64)>,
     /// The messages of this session (status bar › messages).
     messages: Vec<Message>,
+    /// The same with their times, for the *Session log* pane.
+    session_log: openecraft_panes::app::session_log_ui::SessionLog,
     title: String,
     /// Language the texts kept between frames were made in.
     shown_lang: openecraft_i18n::Lang,
@@ -403,6 +410,7 @@ pub struct App {
     /// The conflicts of the replay of the operation journal (plan 3.26).
     replay_ui: replay_ui::ReplayUi,
     library_items: library_items_ui::LibraryItemsUi,
+    schemes_ui: schemes_ui::SchemesUi,
     standards_ui: standards_ui::StandardsUi,
     library_sync: library_sync_ui::LibrarySyncUi,
     /// Those of the other open projects with something to answer, by their numbers.
@@ -466,6 +474,10 @@ pub struct App {
     /// The symbols of a part put into the project to place it, while nothing is placed: the redo steps before them
     /// and the state of the history after them (`App::end_symbol_trial`).
     symbol_trial: Option<(openecraft_core::history::BatchMark, u64)>,
+    /// The question with which symbol a part is placed whose imported one lacks poles.
+    poles_question: Option<self::insert_center_ui::PolesQuestion>,
+    /// The part being placed with the built-in symbol as the answer to it: so are its next devices.
+    built_in_poles: Option<String>,
     /// Favorite and recently used plugin commands.
     plugin_cmds: crate::plugin_commands::PluginCommands,
     help: help_pane::HelpUi,
@@ -731,6 +743,7 @@ impl App {
             dock,
             docks,
             floating: Vec::new(),
+            panes_before: Vec::new(),
             raise: None,
             peek: crate::dock::Peek::default(),
             dock_rect: egui::Rect::NOTHING,
@@ -866,6 +879,7 @@ impl App {
             section_props: None,
             message: None,
             messages: Vec::new(),
+            session_log: Default::default(),
             title: String::new(),
             shown_lang: openecraft_i18n::lang(),
             remote,
@@ -879,9 +893,11 @@ impl App {
             compare_ui: Default::default(),
             import_preview: Default::default(),
             drawing_insert: None,
+            page_move: None,
             replay_ui: Default::default(),
             library_items: Default::default(),
             standards_ui: Default::default(),
+            schemes_ui: Default::default(),
             library_sync: Default::default(),
             library_syncs: Default::default(),
             library_reads: Default::default(),
@@ -917,6 +933,8 @@ impl App {
             insert_center,
             insert_catalog: Default::default(),
             symbol_trial: None,
+            poles_question: None,
+            built_in_poles: None,
             plugin_cmds,
             help: Default::default(),
             dialogs: Default::default(),
@@ -964,13 +982,17 @@ impl App {
             }
         } else if let Some(path) = app.session.file_name.clone().filter(|f| io::is_split(f) && there(f)) {
             match openecraft_core::store::FolderStore::read(std::path::Path::new(&path)) {
-                Ok((openecraft_core::store::Loaded { project: prj, conversion: conv, .. }, read)) => {
+                Ok((openecraft_core::store::Loaded { project: mut prj, conversion: conv, .. }, read)) => {
                     let (name, keep) = (path.clone(), files::Keep::Backup(path.clone(), Vec::new()));
-                    let open = Box::new(move |app: &mut App, ctx: &egui::Context| {
+                    let open = Box::new(move |app: &mut App, ctx: &egui::Context, copy: bool| {
+                        if copy {
+                            prj.info.id.clear();
+                            return app.session.replace(prj, None, None);
+                        }
                         app.check_last_merge(ctx, &path);
                         app.session.replace(prj, Some(path), Some(read));
                     });
-                    app.ask_upgrade(&cc.egui_ctx, files::Upgrade { name, conv, keep, question: String::new(), note: None, handle: None, open, leaves: None, decline: App::detach });
+                    app.ask_upgrade(&cc.egui_ctx, files::Upgrade { name, conv, keep, question: String::new(), note: None, handle: None, copy: false, open, leaves: None, decline: App::detach });
                 }
                 // A newer format, say: the copy of the last session is not attached to it.
                 Err(e) => {
@@ -989,7 +1011,12 @@ impl App {
             match older_file(&path) {
                 Ok(Some((conv, read))) => {
                     let keep = files::Keep::Backup(path.clone(), read);
-                    let up = files::Upgrade { name: path, conv, keep, question: String::new(), note: None, handle: None, open: Box::new(|_, _| {}), leaves: None, decline: App::detach };
+                    let open = Box::new(|app: &mut App, _: &egui::Context, copy: bool| {
+                        if copy {
+                            app.detach_copy();
+                        }
+                    });
+                    let up = files::Upgrade { name: path, conv, keep, question: String::new(), note: None, handle: None, copy: false, open, leaves: None, decline: App::detach };
                     app.ask_upgrade(&cc.egui_ctx, up);
                 }
                 Ok(None) => {}
@@ -1037,13 +1064,12 @@ impl App {
     /// (`openecraft_core::share::server_project_of`), which [`App::start`] opens, or the
     /// server address of the link that is not one the editor opens
     /// (`openecraft_core::share::server_address`), which is told.
-    pub fn link(mut self, ctx: &egui::Context, link: Option<Result<crate::startup::ServerProject, String>>) -> Self {
+    pub fn link(&mut self, ctx: &egui::Context, link: Option<Result<crate::startup::ServerProject, String>>) {
         match link {
             Some(Ok(project)) => self.link = Some(project),
             Some(Err(server)) => self.notify_error(ctx, tr_fmt!("The project of the link could not be opened: {}", server)),
             None => {}
         }
-        self
     }
 
     /// Opens the wiring assistant instead of the schematic and a project file, e.g. one
@@ -1052,7 +1078,7 @@ impl App {
     /// startup settings: the project of the last session is not opened on the server
     /// first, so that only one project is being opened. `system_title_bar`: the main
     /// window was opened with the frame of the system (`--system-title-bar`).
-    pub fn start(mut self, wiring: bool, system_title_bar: bool, file: Option<String>) -> Self {
+    pub fn start(&mut self, wiring: bool, system_title_bar: bool, file: Option<String>) {
         if wiring {
             self.set_workspace(Workspace::Wiring);
             self.shell.tablet_once = true;
@@ -1065,7 +1091,6 @@ impl App {
         self.open_first(file, discarded);
         self.autosave.started(&self.session);
         self.remote.restore_sign_in();
-        self
     }
 
     /// What the start opens: the file of the command line, the project of a link, else what
@@ -1314,10 +1339,17 @@ impl App {
         match result {
             Ok(loaded) => {
                 let merged = io::changed_note(&loaded.project, &loaded.changed);
-                let (conv, project, name, keep) = (loaded.conversion, loaded.project, path.clone(), files::Keep::Backup(path.clone(), Vec::new()));
-                let open = Box::new(move |app: &mut App, ctx: &egui::Context| {
-                    app.check_last_merge(ctx, &path);
-                    if unsaved {
+                let (conv, mut project, name, keep) = (loaded.conversion, loaded.project, path.clone(), files::Keep::Backup(path.clone(), Vec::new()));
+                let open = Box::new(move |app: &mut App, ctx: &egui::Context, copy: bool| {
+                    if !copy {
+                        app.check_last_merge(ctx, &path);
+                    }
+                    if copy && unsaved {
+                        app.detach_copy();
+                    } else if copy {
+                        project.info.id.clear();
+                        app.session.replace(project, None, None);
+                    } else if unsaved {
                         app.session.attach_store_to(project);
                     } else {
                         app.session.replace(project, Some(path), None);
@@ -1326,7 +1358,7 @@ impl App {
                         app.notify_warning(ctx, merged);
                     }
                 });
-                self.ask_upgrade(ctx, files::Upgrade { name, conv, keep, question: String::new(), note: None, handle: None, open, leaves: None, decline: App::detach });
+                self.ask_upgrade(ctx, files::Upgrade { name, conv, keep, question: String::new(), note: None, handle: None, copy: false, open, leaves: None, decline: App::detach });
             }
             Err(e) => {
                 // The copy may be the only one of what the folder lost: nothing replaces it unasked.
@@ -1351,6 +1383,12 @@ impl App {
         self.session.file_name = None;
         self.session.attach_store();
         self.session.mark_unsaved();
+    }
+
+    /// [`App::detach`] of a project that goes on as a copy ([`files::Upgrade::copy`]): saved elsewhere it is one of its own.
+    fn detach_copy(&mut self) {
+        self.detach();
+        self.session.take_project_id(String::new());
     }
 
     fn notify(&mut self, ctx: &egui::Context, msg: impl Into<String>) {
@@ -1440,6 +1478,7 @@ impl App {
     /// [`App::post`] at the time `time` of the input (0 before the first frame).
     fn post_at(&mut self, time: f64, msg: Message) {
         self.failures += u64::from(msg.level == crate::style::Level::Error);
+        self.session_log.add(openecraft_ui::io::unix_millis(), &msg);
         self.messages.push(msg.clone());
         if self.messages.len() > 50 {
             self.messages.remove(0);
@@ -1570,7 +1609,7 @@ impl App {
         match self.backstage_page() {
             Some(page) => {
                 let fill = ui.visuals().panel_fill;
-                egui::CentralPanel::default().frame(egui::Frame::NONE.fill(fill)).show(ui, |ui| self.backstage_ui(ui, page));
+                egui::CentralPanel::default().frame(egui::Frame::NONE.fill(fill)).show(ui, |ui| self.backstage_ui(ui, page, idx));
             }
             None => {
                 let fill = ui.visuals().panel_fill;
@@ -2062,8 +2101,12 @@ impl App {
     fn add_page(&mut self, kind: PageKind) {
         let at = (self.session.page + 1).min(self.session.prj.pages.len());
         let mut page = at;
+        let defaults = self.shell.mounting_defaults.clone();
         match edit_copy(&mut self.session, "add_page", |prj| {
             page = ops::add_page(prj, kind, at);
+            if matches!(kind, PageKind::Mounting(_)) {
+                prj.pages[page].mounting_defaults = defaults;
+            }
             Ok(())
         }) {
             Ok(()) => {
@@ -2072,7 +2115,11 @@ impl App {
                 self.show_pane(self.page_pane_id());
             }
             // The callers have no frame context: the refusal goes to the message log.
-            Err(text) => self.messages.push(Message { text, detail: String::new(), level: crate::style::Level::Error }),
+            Err(text) => {
+                let msg = Message { text, detail: String::new(), level: crate::style::Level::Error };
+                self.session_log.add(openecraft_ui::io::unix_millis(), &msg);
+                self.messages.push(msg);
+            }
         }
     }
 
@@ -2245,20 +2292,28 @@ impl App {
     }
 
     /// Tool windows asked for by a flag of the tools (`open = true`) become panes; a
-    /// flag follows whether its pane is shown.
-    fn open_requests(&mut self, before: bool) {
+    /// flag follows whether its pane is shown. Before the panes are drawn (`before`) the ones asked for open; after
+    /// that a flag set by a pane that was drawn stays for the next frame. Whether one does.
+    fn open_requests(&mut self, before: bool) -> bool {
         if std::mem::take(&mut self.replay_ui.close) {
             self.close_pane(Pane::Tool(ToolPane::ReplayConflicts));
         }
         let shown: Vec<Pane> = crate::dock::panes(&self.dock).into_iter().chain(self.floating.iter().copied()).chain(self.shell.windows.panes()).chain(self.shell.hidden.panes()).collect();
+        let was = std::mem::take(&mut self.panes_before);
         let mut show = Vec::new();
+        let mut asked = false;
         for (flag, pane) in self.request_flags() {
             let is = shown.contains(&pane);
             if before && *flag && !is {
                 show.push(pane);
+            } else if *flag && !is && !was.contains(&pane) {
+                asked = true;
             } else {
                 *flag = is;
             }
+        }
+        if before {
+            self.panes_before = shown.into_iter().chain(show.iter().copied()).collect();
         }
         for p in show {
             self.show_pane(p);
@@ -2275,6 +2330,7 @@ impl App {
                 self.settings.open_at(node);
             }
         }
+        asked
     }
 
     /// The flags of the tools with the pane each opens.
@@ -2348,7 +2404,9 @@ impl App {
             (&mut self.replay_ui.open, Pane::Tool(T::ReplayConflicts)),
             (&mut self.library_items.open, Pane::Tool(T::LibraryItems)),
             (&mut self.standards_ui.open, Pane::Tool(T::Standards)),
+            (&mut self.schemes_ui.open, Pane::Tool(T::Schemes)),
             (&mut self.requests_ui.open, Pane::Tool(T::ChangeRequests)),
+            (&mut self.session_log.open, Pane::Tool(T::SessionLog)),
             (&mut self.branches_ui.open, Pane::Tool(T::Branches)),
             (&mut self.structure_ui.open, Pane::Tool(T::Structure)),
             (&mut self.properties_ui.open, Pane::Tool(T::PropertyDatabase)),
@@ -2497,6 +2555,9 @@ impl eframe::App for App {
         if let Some(why) = self.autosave.take_parts_trouble() {
             self.notify_failure(&ctx, tr("The parts database could not be kept in its parts folder."), why);
         }
+        if let Some(left) = self.autosave.take_parts_left() {
+            self.notify_failure(&ctx, tr_fmt!("{} parts did not move into the parts folder as they were. Their original data is in {}.", left.count, left.file.display()), left.why);
+        }
         let actions = self.parts_ui.poll_server(&ctx, &mut self.parts_db);
         self.parts_actions(&ctx, actions);
         if self.reading.is_none() && self.opens_after_files().is_none() {
@@ -2549,7 +2610,9 @@ impl eframe::App for App {
         self.resize_edges(&ctx);
         self.forms_typed_left(&ctx);
         self.run_deferred(&ctx);
-        self.open_requests(false);
+        if self.open_requests(false) {
+            ctx.request_repaint();
+        }
         self.layout_requests(&ctx, &idx);
         self.run_delete_request(&ctx);
         self.cross_select_frame();

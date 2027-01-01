@@ -272,6 +272,25 @@ pub fn areas_ui(ui: &mut egui::Ui, f: &mut PlotFrame) -> Option<Areas> {
     click
 }
 
+/// Rows of the plot frames in a list to choose from, by paper size and orientation, the item number of a
+/// shipped frame on the right; gives the name of the one clicked.
+pub fn frame_choices(ui: &mut egui::Ui, prj: &openecraft_core::model::Project, selected: &str, label: impl Fn(&str) -> String) -> Option<String> {
+    let mut clicked = None;
+    for group in openecraft_core::item_numbers::plot_frames(prj) {
+        ui.weak(format!("{} – {}", group.paper.name(), if group.landscape { tr("Landscape") } else { tr("Portrait") }));
+        for (name, number) in group.frames {
+            let mut row = egui::Button::selectable(name == selected, label(&name));
+            if let Some(number) = number {
+                row = row.right_text(RichText::new(number.to_string()).weak());
+            }
+            if ui.add(row).clicked() {
+                clicked = Some(name);
+            }
+        }
+    }
+    clicked
+}
+
 /// The plot frames; gives why edits and clicks were refused.
 #[allow(clippy::too_many_lines)]
 pub fn frame_tab(session: &mut Session, pu: &mut PagesUi, ui: &mut egui::Ui) -> Vec<String> {
@@ -291,16 +310,14 @@ pub fn frame_tab(session: &mut Session, pu: &mut PagesUi, ui: &mut egui::Ui) -> 
         ui.horizontal_wrapped(|ui| {
             ui.label(tr("Plot frame"));
             egui::ComboBox::from_id_salt("frame_sel").selected_text(frame::display_name(&pu.frame)).width(200.0).show_ui(ui, |ui| {
-                for n in &names {
-                    let label = match prj.shadowed("plot_frame", n) {
-                        Some(standard) => tr_fmt!("{} (standard {})", frame::display_name(n), standard),
-                        None if frame::is_builtin(n) && prj.library_plot_frame(n).is_none() => tr_fmt!("{} (built-in)", frame::display_name(n)),
-                        None => frame::display_name(n),
-                    };
-                    if ui.selectable_label(&pu.frame == n, label).clicked() {
-                        pu.frame = n.clone();
-                        pu.rename = n.clone();
-                    }
+                let label = |n: &str| match prj.shadowed("plot_frame", n) {
+                    Some(standard) => tr_fmt!("{} (standard {})", frame::display_name(n), standard),
+                    None if frame::is_builtin(n) && prj.library_plot_frame(n).is_none() => tr_fmt!("{} (built-in)", frame::display_name(n)),
+                    None => frame::display_name(n),
+                };
+                if let Some(n) = frame_choices(ui, prj, &pu.frame, label) {
+                    pu.rename = n.clone();
+                    pu.frame = n;
                 }
             });
             if ui.button(tr("Copy as new")).on_hover_text(tr("Editable copy of this plot frame")).clicked() {
@@ -388,7 +405,12 @@ pub fn frame_tab(session: &mut Session, pu: &mut PagesUi, ui: &mut egui::Ui) -> 
                             ui.label(tr("Column / row strips"));
                             ui.horizontal(|ui| {
                                 ui.checkbox(&mut f.strips, "");
-                                ui.add_enabled(f.strips, egui::DragValue::new(&mut f.strip).range(2.0..=20.0).clamp_existing_to_range(false).speed(0.5).suffix(" mm"));
+                                let mut row = f.row_strip.unwrap_or(f.strip);
+                                let size = |value| egui::DragValue::new(value).range(2.0..=20.0).clamp_existing_to_range(false).speed(0.5).suffix(" mm");
+                                ui.add_enabled(f.strips, size(&mut f.strip)).on_hover_text(tr("Height of the column strip"));
+                                if ui.add_enabled(f.strips, size(&mut row)).on_hover_text(tr("Width of the row strip")).changed() {
+                                    f.set_row_strip(Some(row));
+                                }
                             });
                             ui.end_row();
                             ui.label("");
@@ -416,7 +438,8 @@ pub fn frame_tab(session: &mut Session, pu: &mut PagesUi, ui: &mut egui::Ui) -> 
                                 ui.end_row();
                             }
                             ui.label(tr("Ladder rungs"));
-                            ui.horizontal_wrapped(|ui| {
+                            // One below the other: a grid does not make room for a row that wraps.
+                            ui.vertical(|ui| {
                                 let mut on = f.ladder.is_some();
                                 let r = ui.checkbox(&mut on, tr("Number the rows as rungs"));
                                 r.on_hover_text(tr("A ladder diagram after NFPA 79: one ladder per column, its rows numbered down the first column, then down the next; cross references and device numbers name the rung"));
@@ -424,8 +447,10 @@ pub fn frame_tab(session: &mut Session, pu: &mut PagesUi, ui: &mut egui::Ui) -> 
                                     f.ladder = on.then(frame::Ladder::default);
                                 }
                                 if let Some(l) = f.ladder.as_mut() {
-                                    ui.label(tr("First rung"));
-                                    ui.add(egui::DragValue::new(&mut l.first).range(0..=1).clamp_existing_to_range(false));
+                                    ui.horizontal(|ui| {
+                                        ui.label(tr("First rung"));
+                                        ui.add(egui::DragValue::new(&mut l.first).range(0..=1).clamp_existing_to_range(false));
+                                    });
                                     ui.checkbox(&mut l.page_prefix, tr("After the page (page 20: 2001)"));
                                 }
                             });

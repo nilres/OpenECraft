@@ -363,7 +363,29 @@ impl ConditionsExt for Conditions {
             Material::Copper => 1.0,
             Material::Aluminium => 0.78,
         };
-        let group = GROUPING.iter().rev().find(|g| self.grouped.max(1) >= g.0).map_or(1.0, |g| g.1);
+        // Between two numbers of the table the factor of the larger one, above the table its last.
+        let group = GROUPING.iter().find(|g| self.grouped <= g.0).unwrap_or(&GROUPING[GROUPING.len() - 1]).1;
         temp * insulation * material * group
+    }
+}
+
+/// Rated diversity factor of IEC 61439-1, table 101, by the number of circuits.
+pub fn rated_diversity(circuits: usize) -> f32 {
+    match circuits {
+        0 | 1 => 1.0,
+        2 | 3 => 0.9,
+        4 | 5 => 0.8,
+        6..=9 => 0.7,
+        _ => 0.6,
+    }
+}
+
+/// The diversity factor of `circuits` circuits: the one of the project, otherwise the
+/// rated one ([`rated_diversity`]).
+pub fn diversity(el: &Electrical, circuits: usize) -> f32 {
+    if el.diversity > 0.0 {
+        el.diversity.min(1.0)
+    } else {
+        rated_diversity(circuits)
     }
 }

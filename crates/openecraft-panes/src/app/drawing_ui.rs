@@ -5,7 +5,7 @@
 use super::plugins_ui::{move_args, run_named};
 use super::properties_panel::PropertiesState;
 use super::Message;
-use crate::editor::{Editor, Tool};
+use crate::editor::Editor;
 use crate::session::Session;
 use crate::style::Level;
 use openecraft_api::Plugins;
@@ -17,14 +17,17 @@ use openecraft_core::model::*;
 use openecraft_core::symbols::Anchor;
 use openecraft_core::render::{self, Draw, Ink};
 use openecraft_core::netlist::{junctions, pin_designation, PinRef};
-use openecraft_core::{cabledef, conndef, forms, properties, props, references, structure, translation};
+use openecraft_core::{conndef, forms, properties, props, references, structure, translation};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::row_menu::{self, Offered};
 use super::attrs::{Attr, PlaceRows};
 use super::xref_ui::interruption_title;
 use egui::RichText;
+use std::collections::BTreeSet;
 
 mod attrs;
+mod cable_def;
+pub use attrs::layer_step;
 pub mod steps;
 use steps::{drawing_step, same, Done, Step};
 
@@ -206,6 +209,34 @@ pub fn layer_combo(ui: &mut egui::Ui, id_source: &str, layer: &mut String, names
             ui.selectable_value(layer, n.clone(), n);
         }
     });
+}
+
+/// The layers of the items of `selection` that are on one ("" is the default layer).
+pub fn selected_layers(page: &Page, selection: &BTreeSet<u64>) -> BTreeSet<String> {
+    selection.iter().filter_map(|id| graphics::item_layer(page, *id)).map(String::from).collect()
+}
+
+/// The entries of a menu with the layers of the project; gives the one clicked. The layer of the selected items has a
+/// check mark, unless they are on several (`current`).
+pub fn layer_choices(ui: &mut egui::Ui, prj: &Project, current: &BTreeSet<String>) -> Option<String> {
+    let mut chosen = None;
+    egui::ScrollArea::vertical().max_height(400.0).show(ui, |ui| {
+        let names = graphics::layer_names(prj).into_iter().filter(|n| !n.is_empty());
+        for name in std::iter::once(String::new()).chain(names) {
+            let on = current.len() == 1 && current.contains(&name);
+            let title = if name.is_empty() { tr("(default)") } else { &name };
+            let entry = egui::Button::selectable(on, (icons::room(ui), title));
+            let r = ui.add_enabled(on || crate::editor::layer_usable(prj, &name), entry).on_disabled_hover_text(tr("A hidden or locked layer cannot take new items"));
+            if on {
+                icons::before_text(ui, &r, Icon::Check, true);
+            }
+            if r.clicked() {
+                chosen = Some(name);
+                ui.close();
+            }
+        }
+    });
+    chosen
 }
 
 /// The name of a point of the segment table of `s`.
@@ -417,7 +448,11 @@ pub fn valign_title(v: VAnchor) -> &'static str {
 /// alignment, wrapping, style, frame, hyperlink, layer and path function text. Gives the
 /// suggestion of the dictionaries chosen under the content, which `t` has taken.
 pub fn text_properties(ui: &mut egui::Ui, prj: &crate::session::Prj, t: &mut TextItem) -> Option<translation::Suggestion> {
-    ui.label(RichText::new(if t.path_function { tr("Path function text") } else { tr("Text") }).strong());
+    let title = if t.rungs.is_some() { tr("Ladder rungs") } else if t.path_function { tr("Path function text") } else { tr("Text") };
+    ui.label(RichText::new(title).strong());
+    if let Some(rungs) = &mut t.rungs {
+        rung_rows(ui, rungs);
+    }
     let r = ui.add(egui::TextEdit::multiline(&mut t.text).desired_rows(3));
     let chosen = super::languages_ui::suggestion_popup(&r, prj, &t.text).map(|(text, chosen)| {
         t.text = text;
@@ -452,6 +487,23 @@ pub fn text_properties(ui: &mut egui::Ui, prj: &crate::session::Prj, t: &mut Tex
     ui.checkbox(&mut t.path_function, tr("Path function text"))
         .on_hover_text(tr("Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)"));
     chosen
+}
+
+/// The numbers of a placed ladder and the distance between them.
+fn rung_rows(ui: &mut egui::Ui, r: &mut frame::Rungs) {
+    egui::Grid::new("rungs").num_columns(2).show(ui, |ui| {
+        ui.label(tr("First rung"));
+        ui.add(egui::DragValue::new(&mut r.first).range(0..=99_999).clamp_existing_to_range(false));
+        ui.end_row();
+        ui.label(tr("Number of rungs"));
+        ui.add(egui::DragValue::new(&mut r.count).range(1..=frame::Rungs::MOST).clamp_existing_to_range(false));
+        ui.end_row();
+        ui.label(tr("Distance between rungs (mm)"));
+        ui.add(egui::DragValue::new(&mut r.distance).range(1.0..=500.0).clamp_existing_to_range(false).speed(0.5));
+        ui.end_row();
+    });
+    ui.checkbox(&mut r.page_prefix, tr("After the page (page 20: 2001)"));
+    ui.weak(tr("{rung} in the text is the number of the rung."));
 }
 
 /// What the context menu of a device in the navigator asks for.
@@ -1309,120 +1361,6 @@ impl PropertiesState<'_> {
         self.drawing_steps(steps);
     }
 
-    fn cable_def_properties(&mut self, ui: &mut egui::Ui, id: u64, cables: &[(String, Vec<String>)]) {
-        let pi = self.session.page;
-        ui.label(RichText::new(tr("Cable definition")).strong());
-        let Some(before) = self.session.prj.pages[pi].cable_defs.iter().find(|c| c.id == id).cloned() else { return };
-        let mut def = before.clone();
-        let crossed = cabledef::crossed_wires(&self.session.prj.pages[pi], def.a, def.b);
-        if let Some(cable) = self.session.prj.cable(&def.cable).map(|c| c.id) {
-            if ui.add_enabled(super::cable_rename::can_rename(self.plugins), egui::Button::new(tr("Rename cable…"))).clicked() { self.asked.rename_cable = Some(cable); }
-        }
-        let (mut picked, mut number_cores, mut assign) = (None, false, false);
-        // Picking a cable and numbering its cores assign the crossed wires too: they need the command.
-        let switched_off = self.plugins.command("apply_cable_definition").is_none();
-        let mut edits = Vec::new();
-        egui::Grid::new("cbdprops").num_columns(2).show(ui, |ui| {
-            ui.label(tr("Cable"));
-            ui.add_enabled_ui(!switched_off, |ui| {
-                egui::ComboBox::from_id_salt("cbdcable").selected_text(def.cable.clone()).show_ui(ui, |ui| {
-                    for (tag, _) in cables {
-                        if ui.selectable_label(def.cable == *tag, tag).clicked() && def.cable != *tag {
-                            picked = Some(tag.clone());
-                        }
-                    }
-                })
-                .response
-            })
-            .inner
-            .on_disabled_hover_text(tr("The plugin of this command is switched off"));
-            ui.end_row();
-            ui.label(tr("Shield"));
-            ui.checkbox(&mut def.shield, "");
-            ui.end_row();
-            ui.label(tr("Crossed wires"));
-            ui.label(crossed.len().to_string());
-            ui.end_row();
-        });
-        if let Some(row) = self.session.prj.cables.iter().position(|c| c.tag == def.cable) {
-            let was = self.session.prj.cables[row].clone();
-            let mut drawn = was.clone();
-            let c = &mut drawn;
-            ui.separator();
-            egui::Grid::new("cbdcable_data").num_columns(2).show(ui, |ui| {
-                ui.label(tr("Type"));
-                ui.text_edit_singleline(&mut c.cable_type);
-                ui.end_row();
-                ui.label(tr("Cores"));
-                ui.text_edit_singleline(&mut c.cores).on_hover_text(tr("Core designations separated by blanks"));
-                ui.end_row();
-                ui.label(tr("Cross-section"));
-                ui.text_edit_singleline(&mut c.cross_section);
-                ui.end_row();
-                ui.label(tr("Length"));
-                ui.add(egui::DragValue::new(&mut c.length).range(0.0..=10000.0).clamp_existing_to_range(false).speed(0.1).suffix(" m"));
-                ui.end_row();
-            });
-            ui.horizontal_wrapped(|ui| {
-                let button = ui.add_enabled(!switched_off, egui::Button::new(tr("Number cores"))).on_hover_text(tr("Cores 1, 2, 3 … for the wires crossed, plus GNYE"));
-                if command_hint(button, !switched_off).clicked() {
-                    number_cores = true;
-                }
-            });
-            if !drawn.same(&was) {
-                let mut cables = self.session.prj.cables.clone();
-                cables[row] = drawn;
-                edits.push(Step::OpenCables(cables));
-            }
-        }
-        let uses = openecraft_core::render::cable_wires(&self.session.prj, &self.session.analysis.connections).remove(&def.cable).unwrap_or_default();
-        let preview = cabledef::plan_with_uses(&self.session.prj, pi, def.a, def.b, &def.cable, &uses);
-        ui.label(preview.summary());
-        if !preview.can_apply() && preview.unassigned() > 0 {
-            ui.colored_label(crate::style::warning(), tr_fmt!("{} additional cores required; {} conflicting assignments. No wire assignments will be changed.", preview.missing.len(), preview.conflicts.len()));
-            ui.label(tr("Edit the cable's core list or select another cable, then assign the crossed wires. Existing assignments must be changed explicitly in the wire properties."));
-        }
-        ui.collapsing(tr("Assignment order from line start"), |ui| {
-            ui.label(tr("Order follows the line start. Existing assignments stay in place."));
-            for (index, wid) in preview.crossed.iter().enumerate() {
-                let Some(wire) = self.session.prj.pages[pi].wires.iter().find(|w| w.id == *wid) else { continue };
-                let shown = uses.iter().find(|u| u.0 == pi && u.1 == *wid).map_or(wire.core.as_str(), |u| u.2.as_str());
-                let core = preview.assignments.iter().find(|(id, _)| id == wid).map_or(shown, |(_, core)| core.as_str());
-                ui.horizontal(|ui| {
-                    ui.label(format!("{}. {}", index + 1, core));
-                    if preview.conflicts.contains(wid) { ui.label(&wire.cable); }
-                    if preview.missing.contains(wid) { ui.weak(tr("No free core")); }
-                });
-            }
-        });
-        ui.horizontal_wrapped(|ui| {
-            if ui.add_enabled(self.session.prj.cable(&def.cable).is_some() && preview.can_apply() && !switched_off, egui::Button::new(tr("Assign crossed wires")))
-                .on_hover_text(tr("The crossed wires get free cores of the cable in order"))
-                .on_disabled_hover_text(if switched_off { tr("The plugin of this command is switched off").to_string() } else { tr_fmt!("{} additional cores required; {} conflicting assignments. No wire assignments will be changed.", preview.missing.len(), preview.conflicts.len()) }).clicked() {
-                assign = true;
-            }
-            if ui.button(tr("Draw another line for this cable")).clicked() {
-                self.editor.cable_target = def.cable.clone();
-                self.editor.set_tool(Tool::CableDef);
-            }
-        });
-        if ui.button(tr("Align core labels…")).clicked() { self.asked.align_core_labels = true; }
-        if !same(&def, &before) {
-            edits.insert(0, Step::OpenObject { page: pi, before: Object::CableDef(Box::new(before)), after: Object::CableDef(Box::new(def)) });
-        }
-        // The edits of the frame first, then the click.
-        if let Some(tag) = picked {
-            edits.push(Step::PickCable(pi, id, tag));
-        }
-        if number_cores {
-            edits.push(Step::NumberCores(pi, id));
-        }
-        if assign {
-            edits.push(Step::AssignCrossed(pi, id));
-        }
-        self.drawing_steps(edits);
-    }
-
     /// The names of several interruption points: one field for all of them and one for each, from the top and from the
     /// left. Enter goes on to the next.
     pub fn interruption_names(&mut self, ui: &mut egui::Ui, pi: usize, syms: &[usize]) {
@@ -1535,6 +1473,7 @@ impl PropertiesState<'_> {
         let base_pins = symbols.get(&s.sym).map_or(0, |d| d.pins.len());
         // One row per designation place: the poles of a single-line symbol share one.
         let stacks = symbols.get(&s.sym).filter(|_| pins > 1).map_or_else(Vec::new, |d| render::pin_label_stacks(&d, s));
+        let tag_block = symbols.get(&s.sym).is_some_and(|d| d.show_tag);
         let contact_image = symbols.get(&s.sym).is_some_and(|d| render::shows_contact_image(&self.session.prj, &d, s));
         let unused: Vec<String> = props::unused_schemes(&self.session.prj).into_iter().map(|x| x.name.clone()).collect();
         let open = !s.props.is_empty() || s.tag_offset.is_some() || !s.pin_placements.is_empty() || s.contact_image_offset.is_some() || s.contact_image_place.is_some() || s.own(&self.session.prj, openecraft_core::references::DISPLAY_PROPERTY).is_some();
@@ -1546,6 +1485,9 @@ impl PropertiesState<'_> {
             let whole_list = super::properties_ui::whole_list_row(ui, &props::lists_at(&self.session.prj, pi, &before));
             let s = &mut drawn;
             ui.horizontal(|ui| {
+                if !tag_block {
+                    return;
+                }
                 if s.tag_offset.is_some() {
                     ui.weak(tr("Tag placed by hand"));
                     if ui.small_button(tr("Reset")).clicked() {

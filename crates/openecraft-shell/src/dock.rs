@@ -98,6 +98,8 @@ pub enum ToolPane {
     ImportPreview,
     /// The conflicts of the replay of the operation journal on opening a project folder.
     ReplayConflicts,
+    /// The messages of the program since it was started (roadmap F15.5).
+    SessionLog,
     ChangeRequests,
     /// The branches of the project folder (roadmap 3.12).
     Branches,
@@ -124,6 +126,8 @@ pub enum ToolPane {
     LibraryItems,
     /// The ordered standards of the project and the standard of every library item (roadmap 3.6).
     Standards,
+    /// The one editor of the scheme kinds (#1126).
+    Schemes,
     ReportBlocks,
     /// The report designer: report definitions of the project (roadmap 3.20).
     ReportDesigner,
@@ -176,6 +180,7 @@ impl ToolPane {
         ToolPane::Compare,
         ToolPane::ImportPreview,
         ToolPane::ReplayConflicts,
+        ToolPane::SessionLog,
         ToolPane::ChangeRequests,
         ToolPane::Branches,
         ToolPane::Git,
@@ -197,6 +202,7 @@ impl ToolPane {
         ToolPane::Forms,
         ToolPane::LibraryItems,
         ToolPane::Standards,
+        ToolPane::Schemes,
         ToolPane::ReportBlocks,
         ToolPane::ReportDesigner,
         ToolPane::WorkingSections,
@@ -233,7 +239,7 @@ impl ToolPane {
     pub fn window_size(self) -> [f32; 2] {
         use ToolPane as T;
         match self {
-            T::Reports | T::Tables | T::PlcHardware | T::Harnesses | T::FieldWiring | T::Buildings | T::Compare | T::ImportPreview | T::ReplayConflicts | T::Preplanning | T::SingleLine | T::Process | T::Electrical | T::Inspection | T::Integration | T::Projects | T::SymbolEditor | T::BulkReplace | T::Forms | T::LibraryItems | T::Standards | T::Parts | T::DataPortal => [960.0, 640.0],
+            T::Reports | T::Tables | T::PlcHardware | T::Harnesses | T::FieldWiring | T::Buildings | T::Compare | T::ImportPreview | T::ReplayConflicts | T::Preplanning | T::SingleLine | T::Process | T::Electrical | T::Inspection | T::Integration | T::Projects | T::SymbolEditor | T::BulkReplace | T::Forms | T::LibraryItems | T::Standards | T::Schemes | T::Parts | T::DataPortal => [960.0, 640.0],
             T::Help | T::Potentials | T::ConnectionClasses | T::Plugs | T::ProjectServer | T::Vault | T::Plugins | T::Assistant | T::Simulation | T::PlcProgram | T::Lighting => [480.0, 560.0],
             T::PageProperties => [480.0, 640.0],
             _ => [720.0, 500.0],
@@ -647,8 +653,8 @@ pub fn menu_groups() -> Vec<(&'static str, Vec<Pane>)> {
             tools(&[T::Reports, T::ReportBlocks, T::ReportDesigner, T::Tables, T::ImportPreview, T::Languages, T::Configurator, T::ProjectTemplate, T::Projects]),
         ),
         (tr_const!("Revisions"), tools(&[T::Revisions, T::History, T::Compare, T::ChangeRequests, T::Branches, T::Git])),
-        (tr_const!("Tools"), tools(&[T::ReplayConflicts, T::Assistant, T::Electrical, T::Simulation, T::Timing, T::PlcProgram, T::Inspection, T::Process, T::Integration, T::ProjectServer, T::Vault])),
-        (tr_const!("Master data"), tools(&[T::SymbolEditor, T::BulkReplace, T::Forms, T::LibraryItems, T::Standards, T::Macros, T::Parts, T::DataPortal, T::PropertyDatabase])),
+        (tr_const!("Tools"), tools(&[T::SessionLog, T::ReplayConflicts, T::Assistant, T::Electrical, T::Simulation, T::Timing, T::PlcProgram, T::Inspection, T::Process, T::Integration, T::ProjectServer, T::Vault])),
+        (tr_const!("Master data"), tools(&[T::SymbolEditor, T::BulkReplace, T::Forms, T::LibraryItems, T::Standards, T::Schemes, T::Macros, T::Parts, T::DataPortal, T::PropertyDatabase])),
         (tr_const!("Plugins"), tools(&[T::PluginCommands, T::PluginPanes, T::Plugins])),
         (tr_const!("Help"), tools(&[T::Start, T::Help])),
     ]

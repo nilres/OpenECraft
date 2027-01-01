@@ -8,7 +8,7 @@ use openecraft_core::project_copy;
 use openecraft_core::projects::{self, Batch, Database, Entry};
 use openecraft_core::rescue::Rescue;
 use openecraft_core::storage::{merge, INDEX_EXT};
-use openecraft_core::store::{layout, is_split_index, ArchiveStore, FolderStore, ProjectFolder, ProjectFolderStore};
+use openecraft_core::store::{layout, is_split_index, undecided, ArchiveStore, FolderStore, ProjectFolder, ProjectFolderStore};
 use openecraft_core::{subproject, transfer};
 use openecraft_core::working_copy;
 use openecraft_git::setup::{register_post_merge, register_settings, Hook, HookState, Program, Settings};
@@ -660,7 +660,10 @@ fn copy_project(s: &mut Session, a: &Args) -> Result<Value, String> {
             continue;
         }
         let item = match project_copy::copy_into(&file, to, scope, name, &opts, &|p| s.plugins.reports_of(p)) {
-            Ok(copied) => with_left_out(json!({ "from": file.display().to_string(), "file": copied.path.display().to_string(), "scope": scope.key() }), &copied.left_out),
+            Ok(copied) => {
+                s.warn_of(&file, copied.notes);
+                with_left_out(json!({ "from": file.display().to_string(), "file": copied.path.display().to_string(), "scope": scope.key() }), &copied.left_out)
+            }
             Err(e) => json!({ "from": file.display().to_string(), "error": e }),
         };
         out.push(item);
@@ -722,7 +725,15 @@ fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     // The folder this MCP server hosts is read with the steps of its journal.
     s.files_current(path)?;
-    let (prj, conv, is_archive) = if in_place { crate::session::read_project_to_write(path)? } else { crate::session::read_project(path)? };
+    let projects::Read { project: prj, conversion: conv, archive: is_archive, journal, notes } = if in_place { projects::read_to_save(path)? } else { projects::peek(path)? };
+    // What stayed in the journal was made on the files as they were: over the converted ones it would be made or count as made.
+    if in_place && journal.live {
+        return Err(tr_fmt!("{} is open in another program: close it there or choose another place", path.display()));
+    }
+    if in_place && !journal.errors.is_empty() {
+        return Err(tr_fmt!("The operation journal cannot be read: {}", journal.errors.join("; ")));
+    }
+    s.warn_of(path, notes);
     if let Some(f) = format.filter(|f| !FORMATS.contains(f)) {
         return Err(tr_fmt!("Unknown format {}: give oec, oecproj, oecp or oecz", f));
     }
@@ -758,10 +769,15 @@ fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     // The converted file may replace the original: keep that as a backup (an archive
     // only when it is written over in place).
-    if !is_archive || crate::session::same_file(&output, path) {
-        crate::session::backup_original(path, &conv)?;
-        if openecraft_core::store::raises(conv.from, &prj) && crate::session::same_file(&output, path) {
-            openecraft_core::store::keep_original(path, conv.from)?;
+    let over = crate::session::same_file(&output, path);
+    if !is_archive || over {
+        let kept = crate::session::backup_original(path, &conv);
+        // Written elsewhere, the original stays as it is, also where no copy can be kept beside it.
+        if over {
+            kept?;
+        }
+        if openecraft_core::store::raises(conv.from, &prj) && over {
+            openecraft_core::store::keep_original(path, conv.from).map_err(|e| crate::session::not_kept(path, &e))?;
         }
     }
     let mut left_out = Vec::new();
@@ -776,12 +792,18 @@ fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
             let mut writer = s.new_writer();
             writer.set_origin(s.origin);
             writer.command = "convert_project".into();
+            // As every write of replayed changes: the conflicts are kept before it, the lines go after it.
+            let dir = path.parent().unwrap_or(Path::new(""));
+            undecided::add(&openecraft_core::fsys::Native, dir, &journal.report.conflicts)?;
             let saved = ProjectFolderStore::save_to(&output, &prj, Some(&mut writer));
             writer.close();
             for note in writer.take_notes() {
                 s.warn(note.message());
             }
-            saved?;
+            // Files another program changed meanwhile were kept: the lines stay, to be made over them.
+            if saved?.foreign == 0 && !journal.segments.is_empty() {
+                crate::session::drop_replayed(dir, &journal.segments, journal.seq);
+            }
         }
         layout::EXT => {
             ProjectFolderStore::create(&output, &prj)?;
@@ -933,7 +955,7 @@ fn extract_subproject(s: &mut Session, a: &Args) -> Result<Value, String> {
 }
 
 fn insert_subproject(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let (sub, _, _) = crate::session::read_project(Path::new(a.req("path")))?;
+    let sub = s.read_project(Path::new(a.req("path")))?;
     let r = super::edit_copy(s, "insert_subproject", |prj| subproject::insert(prj, &sub, &today()))?;
     Ok(json!({ "name": r.name, "pages_removed": r.pages_removed, "pages_inserted": r.pages_inserted, "devices": r.devices, "parts": r.parts, "renumbered": r.renumbered }))
 }
@@ -971,7 +993,7 @@ fn map_tags(prj: &mut openecraft_core::model::Project, map: &str) -> Result<(), 
 
 fn copy_pages_from_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = Path::new(a.req("path"));
-    let (mut from, _, _) = crate::session::read_project(path)?;
+    let mut from = s.read_project(path)?;
     map_tags(&mut from, a.str("tag_map").unwrap_or_default())?;
     if a.flag("without_parts") {
         from.devices.values_mut().for_each(|d| d.parts.clear());

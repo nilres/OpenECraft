@@ -304,6 +304,18 @@ fn remove_one<F: FileSystem + ?Sized>(fs: &F, path: &Path) -> io::Result<()> {
     }
 }
 
+/// Removes the folder `dir` with everything in it.
+pub fn remove_tree(fs: &dyn FileSystem, dir: &Path) -> io::Result<()> {
+    for entry in fs.list(dir)? {
+        if entry.stat.is_dir {
+            remove_tree(fs, &entry.path)?;
+        } else {
+            fs.remove_file(&entry.path)?;
+        }
+    }
+    fs.remove_dir(dir)
+}
+
 /// Gives what another user of the folder put at `path` another name beside it, with what it holds.
 pub fn move_aside<F: FileSystem + ?Sized>(fs: &F, path: &Path) -> io::Result<()> {
     let mut to = path.as_os_str().to_owned();
@@ -761,6 +773,16 @@ impl Drop for Lock {
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Native;
 
+/// A file locked by [`Native`]. A program started at this moment has a copy of the open file until
+/// it runs, and closing ours alone would leave the lock with it: it is given back before.
+struct Held(std::fs::File);
+
+impl Drop for Held {
+    fn drop(&mut self) {
+        _ = self.0.unlock();
+    }
+}
+
 fn stat_of(meta: &std::fs::Metadata) -> Stat {
     let (changed, inode) = inode_of(meta);
     let kind = meta.file_type();
@@ -861,13 +883,13 @@ impl FileSystem for Native {
     fn hold(&self, path: &Path) -> io::Result<Box<dyn Send>> {
         let file = std::fs::OpenOptions::new().create(true).truncate(false).write(true).open(path)?;
         file.lock()?;
-        Ok(Box::new(file))
+        Ok(Box::new(Held(file)))
     }
 
     fn try_hold(&self, path: &Path) -> io::Result<Option<Box<dyn Send>>> {
         let file = std::fs::OpenOptions::new().create(true).truncate(false).write(true).open(path)?;
         match file.try_lock() {
-            Ok(()) => Ok(Some(Box::new(file))),
+            Ok(()) => Ok(Some(Box::new(Held(file)))),
             Err(std::fs::TryLockError::WouldBlock) => Ok(None),
             Err(std::fs::TryLockError::Error(e)) => Err(e),
         }
@@ -876,7 +898,7 @@ impl FileSystem for Native {
     /// Asks with a shared lock: two programs that ask at once do not take each other for the holder.
     fn is_held(&self, path: &Path) -> bool {
         match std::fs::File::open(path) {
-            Ok(file) => file.try_lock_shared().is_err(),
+            Ok(file) => file.try_lock_shared().map(|()| drop(Held(file))).is_err(),
             Err(e) => e.kind() != ErrorKind::NotFound,
         }
     }

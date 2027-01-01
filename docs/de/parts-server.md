@@ -143,7 +143,14 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   `openecraft-cli` neben dem Server; ohne es kann nichts hochgeladen werden) und den
   Rechten des Benutzers, der sie hochgeladen hat. `--master-data <Ordner>` gibt dem Import
   einen Ordner mit Exporten von EPLAN-Symbolbibliotheken (.esl) für die Symbole, die die
-  Makros nur nennen; der Server liefert keine solchen Daten mit. `--max-upload-gb` ändert
+  Makros nur nennen; der Server liefert keine solchen Daten mit.
+  Dieselbe Seite führt diese Bibliotheken unter
+  *EPLAN-Symbolbibliotheken* auf (`GET /api/v1/master-data`): Wer die Kataloge des ganzen
+  Servers ändern darf, lädt weitere Exporte hoch (`POST ?name=`, im Ordner
+  `<data>.master-data` abgelegt), schaltet jede für die Importe ein oder aus
+  (`PUT ?id=&enabled=`) und löscht hochgeladene (`DELETE ?id=`); eine hochgeladene
+  Bibliothek kommt vor einer gleichnamigen aus dem Ordner.
+  `--max-upload-gb` ändert
   die Grenze; ein Reverse Proxy vor dem Server muss Anfragen dieser Größe durchlassen.
 - Benutzer: Leser führen Favoriten, Hersteller ändern die Artikel und Kataloge ihres
   eigenen Herstellers, Bearbeiter alle Artikel, Administratoren verwalten außerdem die
@@ -220,8 +227,10 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   Zeichen, die anderen Felder höchstens 256 (Beschreibung, Hinweis, technische Daten,
   Zertifikate und Datenblatt 20000), der Katalog, den ein Artikel nennt, muss existieren,
   und ein Import lehnt eine Datei ab, die eine Artikelnummer doppelt enthält. Ein `/` in
-  der Nummer bleibt (`TB.LNPG/M63`); ein `\`, ein `/` am Anfang oder Ende, `//` und ein
-  Pfadsegment `.` oder `..` werden abgelehnt. Hat der Hersteller einen bekannten Code,
+  der Nummer bleibt (`TB.LNPG/M63`, `PXC.0825670:/`; `PXC.0825670` und `PXC.0825670:/` sind zwei Artikel); ein `\`, ein `/` am Anfang oder
+  Ende, `//` und ein Pfadsegment `.` oder `..` bleiben ebenfalls, weil die Artikeldatei
+  sie als `%XX` schreibt. Eine leere Nummer, eine nur aus Punkten, ein Steuerzeichen und Leerzeichen am
+  Anfang oder Ende werden abgelehnt. Hat der Hersteller einen bekannten Code,
   beginnt die Nummer mit diesem Code. Ein Server der gemeinsamen Artikel verlangt außerdem
   eine Bestellnummer und eine Typnummer, und die Nummer ist dieses Präfix, ein Punkt und
   die Bestellnummer. Hat ein Hersteller nur eine Kennung, wiederholt die Typnummer die

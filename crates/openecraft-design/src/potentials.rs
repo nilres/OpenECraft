@@ -618,10 +618,10 @@ fn level(prj: &Project, name: &str) -> Option<Level> {
     let direct = matches!(kind, PotentialKind::DcPlus | PotentialKind::DcMinus) || (kind == PotentialKind::L && voltage.contains("DC"));
     let below = |t: &str| t.trim_start().strip_prefix(['-', '\u{2212}']).is_some_and(|t| t.trim_start().starts_with(|c: char| c.is_ascii_digit()));
     match kind {
-        _ if direct && (below(name) || below(voltage)) => Some(Level::Minus),
+        _ if direct && (below(name) || below(voltage) || volts.is_some_and(|u| u < 0.0)) => Some(Level::Minus),
         PotentialKind::Pe | PotentialKind::N | PotentialKind::DcMinus => Some(Level::Zero),
         _ if direct => Some(Level::Dc(volts)),
-        PotentialKind::L => Some(Level::Phase(phase_of(name), volts)),
+        PotentialKind::L => Some(Level::Phase(phase_of(name), volts.map(f32::abs))),
         _ => None,
     }
 }
@@ -711,6 +711,15 @@ pub fn doubtful_between<'a>(prj: &Project, net: &'a Net) -> Option<(&'a str, &'a
         }
     };
     symbols.iter().enumerate().find_map(|(i, a)| symbols[i + 1..].iter().find(|b| doubtful(a, b)).map(|b| (*a, *b)))
+}
+
+/// The minus of a direct voltage and the protective conductor a net joins by their potential symbols: its supply is
+/// grounded, which is usual, and a mistake where it is meant not to be.
+pub fn grounded_minus<'a>(prj: &Project, net: &'a Net) -> Option<(&'a str, &'a str)> {
+    let symbols = || net.labels.iter().filter(|l| l.1).map(|l| l.0.as_str());
+    let minus = symbols().find(|n| net_kind(prj, n) == PotentialKind::DcMinus)?;
+    let pe = symbols().find(|n| is_protective(prj, n))?;
+    short_between(prj, net).is_none().then_some((minus, pe))
 }
 
 /// The net of several potential symbols whose joined name is `potential` (`0V / PE`), a common

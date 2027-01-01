@@ -93,6 +93,7 @@ Cabinet	Keskuskaappi
 Cable	Kaapeli
 Cable clamp rail	Kaapelinkiinnityskisko
 Cable core	Kaapelin johdin
+Cable definition	Kaapelimääritys
 Cable duct	Johtokouru
 Cable overview	Kaapelien yleiskatsaus
 Cable tag	Kaapelitunnus
@@ -118,6 +119,7 @@ Centred	Keskitetty
 Certificates	Sertifikaatit
 Change	Muutos
 Change nothing: run the commands on a copy and answer with the changes they would make to each object	Älä muuta mitään: suorita komennot kopiolla ja vastaa muutoksilla, jotka ne tekisivät kullekin kohteelle
+Changed	Muutettu
 Changing the data or the results afterwards takes the signature away.	Tietojen tai tulosten muuttaminen jälkikäteen poistaa allekirjoituksen.
 Channel	Kanava
 Channel designation	Kanavan merkintä
@@ -146,10 +148,12 @@ Coding: {}	Koodaus: {}
 Coil voltage	Kelan jännite
 Collision class	Törmäysluokka
 Colour	Väri
+Column	Sarake
 Comment	Kommentti
 Commercial data	Kaupalliset tiedot
 Compacting the database…	Tiivistetään tietokantaa…
 Company	Yritys
+Comparison schemes	Vertailukaaviot
 Component	Yksittäisosa
 Components (assembly)	Komponentit (kokoonpano)
 Condition	Ehto
@@ -203,6 +207,7 @@ DCavg (%)	DCavg (%)
 DWG drawing	DWG-piirustus
 DXF drawing	DXF-piirustus
 Dark	Tumma
+Data	Tiedot
 Data portal	Dataportaali
 Data type	Tietotyyppi
 Datasheet	Tietolehti
@@ -263,15 +268,18 @@ Drive: device type	Taajuusmuuttaja: laitetyyppi
 Drives	Käytöt
 EMC clearance	EMC-etäisyys
 EPLAN macro	EPLAN-makro
+EPLAN symbol libraries	EPLAN-symbolikirjastot
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal ja muut nimet ovat omistajiensa tavaramerkkejä. OpenECraft on itsenäinen projekti.
 ERP number	ERP-numero
 Earth electrode resistance RA (Ω)	Maadoituselektrodin resistanssi RA (Ω)
 Edit	Muokkaa
+Edit cover sheet layout	Muokkaa kansilehden asettelua
 Edit symbol	Muokkaa symbolia
 Editor	Muokkaaja
 Electrical engineering	Sähkötekniikka
 Electrical separation	Sähköinen erotus
 Electro-fluid cross reference	Sähkö-fluidi-ristiviittaukset
+Elements	Elementit
 Email	Sähköposti
 Emergency stop	Hätäpysäytys
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Tyhjä: oletus. Anna muut arvot, jos standardin painos, jonka mukaan asennus tarkastetaan, poikkeaa.
@@ -290,6 +298,7 @@ Export	Vienti
 Export as CSV…	Vie CSV-muodossa…
 Export as JSON…	Vie JSON-muodossa…
 Export failed: {}	Vienti epäonnistui: {}
+Export profiles	Vientiprofiilit
 Extension	Laajennus
 External	Ulkoinen
 External (top)	Ulkoinen (ylhäällä)
@@ -300,8 +309,10 @@ Fan	Puhallin
 Fastening	Kiinnitys
 Favorites	Suosikit
 Feed-through terminals: the wires on both sides of a terminal get the same wire number when the connections are numbered	Läpivientiriviliittimet: riviliittimen molempien puolien johtimet saavat saman johdinnumeron yhteyksiä numeroitaessa
+Field	Kenttä
 Field cables	Kenttäkaapelit
 Field wiring	Kenttäjohdotus
+Fields	Kentät
 File	Tiedosto
 Files	Tiedostot
 Files are left that are not merged here: resolve them with git first	Jäljellä on tiedostoja, joita ei yhdistetä täällä: ratkaise ne ensin gitillä
@@ -322,6 +333,7 @@ Fluid device	Fluidilaite
 Fluid device groups	Fluidilaiteryhmät
 Fluid netlist	Fluidiverkkoluettelo
 Format	Muoto
+Forms and frames	Lomakkeet ja kehykset
 Frame	Kehys
 Frequency	Taajuus
 Frequency converter	Taajuusmuuttaja
@@ -369,6 +381,7 @@ Highest short-circuit current	Suurin oikosulkuvirta
 History	Historia
 Hose no.	Letkunro
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Kuinka vaaleana se piirretään, prosentteina kohti paperia (0: omilla väreillään)
+ID of the other system	Toisen järjestelmän tunniste
 IT system	IT-järjestelmä
 Identifier	Tunniste
 Identifying letter	Tunnuskirjain
@@ -378,10 +391,12 @@ Image	Kuva
 Images	Kuvat
 Images (PNG, JPEG)	Kuvat (PNG, JPEG)
 Import	Tuonti
+Import schemes	Tuontikaaviot
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Tuo PLC-laitteistokokoonpanon AutomationML-muodosta (esim. TIA Portalista viety): asemat, moduulit, osoitteet, aliverkot, porttiyhteydet ja muuttujien kommentit
 Inch	Tuuma
 Incomplete	Keskeneräinen
 Infer panel rotation from part dimensions	Päättele keskuksen kiertokulma osan mitoista
+Info	Tieto
 Input	Tulo
 Input {} is given by the macro {}. Change the values of the macro	Syötteen {} antaa makro {}. Muuta makron arvoja
 Insert after this page (default: at the end)	Lisää tämän sivun jälkeen (oletus: loppuun)
@@ -411,6 +426,7 @@ Inverter	Invertteri
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Se ei ole näiden nimien omistajien yhteistyökumppani, hyväksymä eikä sponsoroima.
 Italic	Kursivointi
 Item ids (default: the whole page)	Kohteiden tunnisteet (oletus: koko sivu)
+Item number	Nimikenumero
 Items	Kohteet
 Its MPP tracker (input), from 1	Sen MPP-seurain (tulo), alkaen 1
 Job	Työ
@@ -465,6 +481,7 @@ Link	Linkki
 Linked	Linkitetty
 Links	Linkit
 Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.	Linkit valmistajan sivuille ja tiedostoihin: tuotesivu, käyttöohjeet, sertifikaatit, 3D-mallit, EPLAN-tiedot (EDZ), laitekuvaukset. Tiedostot pysyvät valmistajan sivustolla ja ovat aina ajan tasalla.
+List it	Merkitse luetteloon
 Load	Kuorma
 Loaded circuits bunched together	Yhteen niputetut kuormitetut piirit
 Loading…	Ladataan…
@@ -527,6 +544,7 @@ Mounted	Asennettu
 Mounting	Asennus
 Mounting data	Asennustiedot
 Mounting holes	Kiinnitysreiät
+Mounting layout	Asennuskuva
 Mounting layout {}	Asennuskuva {}
 Mounting plate	Asennuslevy
 Mounting rail	Asennuskisko
@@ -656,7 +674,7 @@ Number of cables	Kaapelien määrä
 Number of down conductors (0: as many as the class needs for the walls)	Alastulojohtimien määrä (0: niin monta kuin luokka seinille vaatii)
 Number of slots (0: no limit)	Paikkojen määrä (0: ei rajoitusta)
 Number the sections 1, 2, 3 … on every level first	Numeroi ensin osiot 1, 2, 3 … jokaisella tasolla
-Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Numeroi laitetunnukset rakenteittain ja tunnuskirjaimittain piirikaavion järjestyksessä (sivu, sarake, ylhäältä alas)
+Numbering schemes of the revision index	Revisioindeksin numerointikaaviot
 Numbers the slots of the cards of a rack in the order of its table	Numeroi kehikon korttien korttipaikat taulukkonsa järjestyksessä
 OK	OK
 Object	Objekti
@@ -676,6 +694,7 @@ Operating pressure	Käyttöpaine
 Option {}: {} is not one of its choices	Vaihtoehto {}: {} ei ole sen valinnoissa
 Order number	Tilausnumero
 Orientation	Suunta
+Origin	Alkuperä
 Other	Muu
 Other aspect	Muu aspekti
 Out of date	Vanhentunut
@@ -706,6 +725,7 @@ Page name as shown by list_pages (a mounting layout takes the panel layout of th
 Page name as shown by list_pages (default: all pages)	Sivun nimi sellaisena kuin list_pages sen näyttää (oletus: kaikki sivut)
 Page name {} is used more than once: cross references are ambiguous	Sivun nimeä {} käytetään useammin kuin kerran: ristiviittaukset ovat moniselitteisiä
 Page names, separated by ','	Sivujen nimet merkillä ',' erotettuina
+Page numbers already used there: {}	Siellä jo käytössä olevat sivunumerot: {}
 Page properties	Sivun ominaisuudet
 Page templates	Sivumallit
 Page to put it under	Sivu, jonka alle se sijoitetaan
@@ -720,6 +740,7 @@ Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Sivut: nimet ja alueet
 Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none	Liitäntäpisteparit, joiden läpi virta kulkee, esim. 1:2 3:4 5:6 N:N' (suora energiamittari); tyhjä: ei yhtään
 Panel layout	Kaappiasennus
 Parameter {} has the wrong type	Parametrin {} tyyppi on väärä
+Parameters	Parametrit
 Part	Osa
 Part data	Osan tiedot
 Part data is maintained in the parts management	Osien tietoja ylläpidetään osien hallinnassa
@@ -795,6 +816,7 @@ Product top group	Tuotepääryhmä
 Profile	Profiili
 Project	Projekti
 Project data	Projektitiedot
+Project imports	Projektien tuonnit
 Project languages	Projektin kielet
 Project logo	Projektin logo
 Project management	Projektinhallinta
@@ -803,6 +825,7 @@ Project name	Projektin nimi
 Project properties	Projektin ominaisuudet
 Properties	Ominaisuudet
 Property	Ominaisuus
+Propose to delete it	Ehdota poistettavaksi
 Prospective fault current at the origin (kA)	Odotettavissa oleva vikavirta liittymiskohdassa (kA)
 Protection	Suojaus
 Protective conductor (Ω)	Suojajohdin (Ω)
@@ -858,6 +881,7 @@ Remove the reference point	Poista vertailupiste
 Removed {} history entries and {} files; the database has {} MB instead of {} MB	Poistettiin {} historiamerkintää ja {} tiedostoa; tietokanta on {} Mt eikä {} Mt
 Removes the point	Poistaa pisteen
 Rename the devices whose letters do not fit the scheme	Nimeä uudelleen laitteet, joiden kirjaimet eivät sovi skeemaan
+Renumbers the device tags per structure and identifying letter in schematic order	Numeroi laitetunnukset rakenteittain ja tunnuskirjaimittain piirikaavion järjestyksessä
 Repair	Korjaus
 Report	Raportti
 Report blocks	Raporttilohkot
@@ -896,6 +920,7 @@ Route {} has no stretch {} beside another route	Reitillä {} ei ole osuutta {} t
 Routing	Reititys
 Routing rule {}: step {} is overruled by routing rule {}	Reitityssääntö {}: vaiheen {} ohittaa reitityssääntö {}
 Routing rules	Reitityssäännöt
+Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Riveittäin (vasemmalta oikealle, sitten alas) sarakkeittain numeroimisen (ylhäältä alas, sitten oikealle) sijaan
 Rows of modules (east-west: rows of pairs)	Moduulirivit (itä-länsi: paririvit)
 Rule	Sääntö
 Rule set	Sääntökokoelma
@@ -929,6 +954,7 @@ Select a placed symbol	Valitse sijoitettu symboli
 Selection list	Valintaluettelo
 Sensor	Anturi
 Sensors, switches, pushbuttons	Anturit, kytkimet, painikkeet
+Separator text	Erotinteksti
 Series	Sarja
 Server	Palvelin
 Service space	Huoltotila
@@ -983,6 +1009,7 @@ Starts the next revision when the change would edit released pages: they are unl
 State	Tila
 Station	Asema
 Status	Tila
+Step	Askel
 Step {} of the batch ({}) failed, the batch was taken back: {}	Erän vaihe {} ({}) epäonnistui, erä peruttiin: {}
 Stop	Seis
 Stored scripts	Tallennetut skriptit
@@ -1074,6 +1101,7 @@ The repository has several remotes: choose one	Tietovarastolla on useita etätie
 The required values are not reached	Vaadittuja arvoja ei saavuteta
 The required values are reached	Vaaditut arvot saavutetaan
 The ridge (or the slope of a shed roof) runs along z instead of x	Harja (tai pulpettikaton kallistus) kulkee z-akselin suuntaisesti x-akselin sijaan
+The scheme needs a name	Skeema tarvitsee nimen
 The selected symbols are drawn with different symbols	Valitut symbolit on piirretty eri symboleilla
 The sign-in was cancelled	Kirjautuminen peruttiin
 The source language changed meanwhile	Lähdekieli on muuttunut sillä välin
@@ -1089,6 +1117,7 @@ Thermal	Lämpö
 This cannot be undone.	Tätä ei voi kumota.
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Tämä sivu ei aseta evästeitä, ei käytä seurantaa eikä lataa mitään muilta palvelimilta.
 This text cannot be typed into	Tähän tekstiin ei voi kirjoittaa
+Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Fluidiosan porttien kierteet tai ulkohalkaisijat, esim. G1/4 tai 8 mm: yksi kaikille liitäntäpisteille tai yksi kullekin niiden järjestyksessä, puolipistein erotettuina
 Thyristor, triac, transistor	Tyristori, triac, transistori
 Time	Aika
 Title block	Nimiö
@@ -1153,6 +1182,7 @@ Update	Päivitä
 Upload	Lataa palvelimelle
 Uploading {}…	Ladataan {} palvelimelle…
 Use	Käyttötarkoitus
+Used	Käytetty
 User	Käyttäjä
 User name	Käyttäjänimi
 Users	Käyttäjät

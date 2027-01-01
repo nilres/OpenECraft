@@ -136,14 +136,15 @@ Folder for pages.html and changes.md	Kansio tiedostoille pages.html ja changes.m
 Folder for the log of each project (<project file>.log)	Kansio kunkin projektin lokille (<projektitiedosto>.log)
 Folder id (default root)	Kansion ID (oletus root)
 Folder in the git work tree (default: the folder of the open project, on the command line the current folder)	Kansio git-työhakemistossa (oletus: avoimen projektin kansio, komentorivillä nykyinen kansio)
-Folder of EPLAN symbol library exports (.esl): the definitions of the symbols the macros only name are taken from it	EPLAN-symbolikirjastovientien (.esl) kansio: siitä haetaan sellaisten symbolien määrittelyt, jotka makrot vain nimeävät
 Folder of the plugin	Lisäosan kansio
 Folder of the plugin in the source	Lisäosan kansio lähteessä
+Folder of the skill, made if it is missing, for example .claude/skills/openecraft-project-files	Taidon kansio, luodaan jos se puuttuu, esimerkiksi .claude/skills/openecraft-project-files
 Folder the copies go into	Kansio, johon kopiot tulevat
 Folder the macro files are written to	Kansio, johon makrotiedostot kirjoitetaan
 Folder to write the schemas into	Kansio, johon skeemat kirjoitetaan
 Folder with project files	Projektitiedostojen kansio
 Folder with project files (instead of a database; default: the current folder)	Projektitiedostojen kansio (tietokannan sijaan; oletus: nykyinen kansio)
+Folders or files of EPLAN symbol library exports (.esl), separated by ;: the definitions of the symbols the macros only name are taken from them	EPLAN-symbolikirjastovientien (.esl) kansiot tai tiedostot ;-merkillä erotettuina: niistä haetaan sellaisten symbolien määrittelyt, jotka makrot vain nimeävät
 For the pre-commit hook of git: asks the program that has the project folder open (the editor or an MCP server) to write the changes of its operation journal into the files now, and fails while changes of the journal are not in the files (no program answered, or one that ended left them), so that the commit is refused. The commit of a merge is not refused: the changes stay in the journal for the next commit	Gitin pre-commit-koukulle: pyytää ohjelmaa, jossa projektikansio on auki (editoria tai MCP-palvelinta), kirjoittamaan toimintolokinsa muutokset tiedostoihin nyt, ja epäonnistuu niin kauan kuin lokin muutoksia ei ole tiedostoissa (mikään ohjelma ei vastannut tai päättynyt ohjelma jätti ne sinne), jotta commit hylätään. Yhdistämisen (merge) committia ei hylätä: muutokset jäävät lokiin seuraavaa committia varten
 Function kind for parts and function templates, e.g. Coil, No or Motor3 (default: that of the symbol or of the built-in symbol it copies)	Toimintolaji komponenteille ja toimintomalleille, esim. Coil, No tai Motor3 (oletus: symbolin tai sen kopioiman sisäänrakennetun symbolin laji)
 Further parameters of the export as name=value, separated by commas	Viennin muut parametrit muodossa nimi=arvo pilkuilla erotettuina
@@ -292,6 +293,7 @@ Not in the canonical form ({}): {}	Ei kanonisessa muodossa ({}): {}
 Not saved: another program changed the same values in {} meanwhile, which has its values. The changes not saved: {}	Ei tallennettu: toinen ohjelma muutti samoja arvoja kohteessa {} sillä välin, ja siinä on sen arvot. Tallentamattomat muutokset: {}
 Not saved: pages were released in {} meanwhile, and a released page is not changed: {}	Ei tallennettu: kohteessa {} julkaistiin sivuja sillä välin, eikä julkaistua sivua muuteta: {}
 Nothing to change: pass set, remove, replace or rename	Ei muutettavaa: anna set, remove, replace tai rename
+Nothing was written: {} already has other files with the names of the skill, or links that lead out of it ({}). Choose another folder	Mitään ei kirjoitettu: kansiossa {} on jo muita taidon nimisiä tiedostoja tai linkkejä, jotka johtavat kansion ulkopuolelle ({}). Valitse toinen kansio
 Number of hits to skip	Ohitettavien osumien määrä
 Only list the files (default: true)	Luettele vain tiedostot (oletus: true)
 Only list the new values, change nothing	Luettele vain uudet arvot, älä muuta mitään
@@ -561,6 +563,7 @@ Writes a JSON Schema (draft 2020-12) for each kind of file of a project folder o
 Writes a file collected into the project to the disk	Kirjoittaa projektiin kerätyn tiedoston levylle
 Writes a title block as a DXF, DWG or SVG drawing to change in another program; title_block_from_file reads it back	Kirjoittaa nimiön DXF-, DWG- tai SVG-piirustuksena muokattavaksi toisessa ohjelmassa; title_block_from_file lukee sen takaisin
 Writes nothing: lists the files that are not in the canonical form and fails if there are any	Ei kirjoita mitään: luettelee tiedostot, jotka eivät ole kanonisessa muodossa, ja epäonnistuu, jos niitä on
+Writes the agent skill of this version of the program into a folder: the steps to edit the files of a project by hand (SKILL.md), a context file with an example and a JSON Schema per kind of file, and the scripts that validate a project. Run it again after an update: files of the skill that differ are replaced, your changes in them too, and named in replaced. Other files stay; those in the folders of the skill are named in other. Refused when files with the names of the skill are there without it	Kirjoittaa tämän ohjelmaversion agenttitaidon kansioon: vaiheet projektin tiedostojen muokkaamiseen käsin (SKILL.md), kullekin tiedostotyypille kontekstitiedoston esimerkkeineen ja JSON-skeeman sekä komentosarjat, jotka tarkistavat projektin. Suorita uudelleen päivityksen jälkeen: taidon poikkeavat tiedostot korvataan, myös niihin tekemäsi muutokset, ja nimetään kohdassa replaced. Muut tiedostot jäävät; taidon kansioissa olevat nimetään kohdassa other. Hylätään, jos siellä on taidon nimisiä tiedostoja ilman taitoa
 Writes the check scheme of the project (checks switched off, message levels) to a file	Kirjoittaa projektin tarkistusskeeman (käytöstä poistetut tarkistukset, ilmoitustasot) tiedostoon
 Writes the embedded file of a document page	Kirjoittaa dokumenttisivun upotetun tiedoston
 Writes the files of a project folder or split project in the form the editor writes them, without changing what they hold: one property per line and, in the files the merge driver reads by their type (pages, devices, cables, ...), the keys in the writer's order and the values at their default left out. For files edited by hand or by an agent	Kirjoittaa projektikansion tai jaetun projektin tiedostot muotoon, jossa editori ne kirjoittaa, muuttamatta niiden sisältöä: yksi ominaisuus riville ja tiedostoissa, jotka yhdistämisajuri lukee tyyppinsä mukaan (sivut, laitteet, kaapelit, ...), avaimet kirjoittajan järjestyksessä ja oletusarvot pois jätettyinä. Käsin tai agentin muokkaamille tiedostoille
@@ -602,16 +605,13 @@ the licence or source is missing	lisenssi tai lähde puuttuu
 the manufacturer '{}' is spelled '{}' in the other parts	valmistaja '{}' on kirjoitettu muissa osissa muodossa '{}'
 the manufacturer is missing	valmistaja puuttuu
 the order number is missing: fill in the manufacturer's ordering code; the part number is '{}', a dot and the order number	tilausnumero puuttuu: täytä valmistajan tilauskoodi; osanumero on '{}', piste ja tilausnumero
+the part number '{}' consists of dots only	osanumero '{}' koostuu vain pisteistä
 the part number '{}' differs from '{}' only in case	osanumero '{}' eroaa osanumerosta '{}' vain kirjainkooltaan
 the part number '{}' has '{}' after the manufacturer prefix, not the order number '{}': change the number to '{}.{}'	osanumerossa '{}' on valmistajaetuliitteen jälkeen '{}' eikä tilausnumero '{}': muuta numero muotoon '{}.{}'
-the part number '{}' has a path segment '.' or '..'	osanumero '{}' sisältää polkusegmentin '.' tai '..'
-the part number '{}' has an empty path segment	osanumero '{}' sisältää tyhjän polkusegmentin
 the part number '{}' has no manufacturer prefix before the order number '{}': change the number to '{}.{}'	osanumerossa '{}' ei ole valmistajaetuliitettä ennen tilausnumeroa '{}': muuta numero muotoon '{}.{}'
-the part number '{}' holds a backslash	osanumero '{}' sisältää kenoviivan
 the part number '{}' holds a control character	osanumero '{}' sisältää ohjausmerkin
 the part number '{}' is given twice	osanumero '{}' on annettu kahdesti
 the part number '{}' is the type number '{}' and has no manufacturer prefix: change the number to '{}.{}'	osanumero '{}' on tyyppinumero '{}' eikä siinä ole valmistajaetuliitettä: muuta numero muotoon '{}.{}'
-the part number '{}' starts or ends with '/'	osanumero '{}' alkaa tai päättyy merkkiin '/'
 the part number '{}' starts or ends with blanks	osanumero '{}' alkaa tai päättyy välilyönteihin
 the part number '{}' starts with '{}', not with the manufacturer code '{}' of '{}': change the number to '{}.{}', or change the manufacturer to match the prefix '{}'	osanumero '{}' alkaa merkkijonolla '{}', ei valmistajakoodilla '{}' (valmistaja '{}'): muuta numero muotoon '{}.{}' tai vaihda valmistaja vastaamaan etuliitettä '{}'
 the part number '{}' uses the type number '{}' instead of the order number '{}': change the number to '{}.{}'	osanumero '{}' käyttää tyyppinumeroa '{}' tilausnumeron '{}' sijaan: muuta numero muotoon '{}.{}'
@@ -655,6 +655,7 @@ user, workstation or company	user, workstation tai company
 {} is no script of steps as JSON: {}	{} ei ole JSON-muotoinen vaiheskripti: {}
 {} is not a device of the circuit	{} ei ole virtapiirin laite
 {} is not the key of a host: 64 hexadecimal digits, as the host's program shows it	{} ei ole isännän avain: 64 heksadesimaalinumeroa sellaisena kuin isännän ohjelma sen näyttää
+{} is not written, as its original cannot be kept beside it: {}. Write the project to another folder: give save_project a path or convert_project an output there	Kohdetta {} ei kirjoiteta, koska alkuperäistä ei voi säilyttää sen vieressä: {}. Kirjoita projekti toiseen kansioon: anna sieltä path komennolle save_project tai output komennolle convert_project
 {} is the project folder open here: change it with the tools, or open another project first	{} on täällä avoinna oleva projektikansio: muuta sitä työkaluilla tai avaa ensin toinen projekti
 {} more	{} lisää
 {} more, listed by: {}	{} lisää, luettelee: {}

@@ -222,17 +222,90 @@ los muestran.
   y bajo cada aparato su placa de rotulación con el texto de la propiedad *Texto de la
   placa* (`device.legend`, líneas separadas por `|`), para imprimir una
   puerta con sus pilotos y conmutadores y rótulos legibles.
+- Las vistas de una página de distribución de montaje se colocan automáticamente una al lado de
+  otra hasta el primer cambio: una vista arrastrada, añadida o borrada da a cada vista su lugar, a
+  partir de donde la muestra la página, y *Lugares automáticos* vuelve a poner las caras una al
+  lado de otra. *Añadir vista* de la pestaña *Distribución de montaje* de la cinta añade cualquier
+  cara, también una sin aparatos: así el techo puede estar sobre el fondo junto a la placa. Las
+  vistas de un armario se arrastran juntas y tienen una misma escala; una *Independiente* o
+  arrastrada con Mayús se mueve sola. Supr borra la vista elegida. Comando:
+  `set_mounting_view --view --face --at --scale --independent --region --remove`.
+  Una vista arrastrada se alinea con las demás, un grupo también con los bordes y el centro de la
+  página y con el centro de otros grupos; Alt lo desactiva. *Separación horizontal* y *Separación
+  vertical* mantienen el espacio entre las vistas de un armario a cualquier escala
+  (`--horizontal_gap`, `--vertical_gap`).
+  Ctrl elige varias vistas o varias cotas: un cambio en el panel Propiedades vale para todas.
+  Un clic en una vista muestra sus ajustes en el panel Propiedades; *Recortar vista* muestra
+  una parte dibujada de la cara, por ejemplo un bornero a mayor escala (`--region x,y,width,height`).
+  *Nombre de la vista* escribe encima de una vista, por defecto el nombre de la cara: un texto
+  propio, o uno con los campos `{default}`, `{view}`, `{enclosure}` y `{scale}`; *Descripción*
+  escribe debajo (`--title`, `--title_below`).
+  *Añadir cota* mide entre dos puntos, que se ajustan a las esquinas, los bordes y los centros de
+  aparatos y carriles: la longitud real a cualquier escala, movida con la vista
+  (`--dimension x1,y1,x2,y2`). Un clic elige una cota: se arrastra por su línea y sus extremos y
+  tiene su texto, altura del texto, decimales, extremos de línea, color y unidad (`set_mounting_dimension`). Las
+  *Dimensiones totales* están a la izquierda y abajo, al otro lado o no están (`--overall_dimensions`,
+  `--overall_width top,8`, `--overall_height right`).
+  Una página puede mostrar varios armarios (`--enclosure`): la misma cara de un segundo se
+  coloca justo al lado de la primera, como están los armarios.
+  Cada vista tiene su propio contenido: *Dispositivos*, *Carriles y canaletas*, *Identificadores* y,
+  en la placa de montaje, el *Contorno de la puerta* en trazos (`--hide devices,rails,tags`,
+  `--door_outline`). *Leyenda* desactiva los números de los aparatos pequeños, que muestran
+  entonces su identificador, ajustado a su tamaño (`--numbers false`); *Altura de los
+  identificadores* fija la altura del texto (`--tag_height`). *Orientación de los identificadores*
+  los escribe en horizontal, en vertical o en *Automático*: en horizontal donde el identificador
+  cabe en su aparato, reducido si hace falta hasta la *Altura mínima de los identificadores*, si no
+  en vertical, si no con un número (`--tag_orientation`, `--smallest_tag`). Los nombres, las descripciones y las placas de leyenda también
+  tienen altura de texto (`--name_height`, `--description_height`, `--name_color`, `--plate_height`; `--hide plates`). La leyenda se arrastra a su sitio
+  (`set_page --tag_legend_at x,y`).
+  *Añadir vista de detalle* amplía una zona dibujada con el ratón como vista propia, enmarcada con su
+  letra en la vista de la que procede (`--region`, `--detail A`).
+  Sin vista elegida, el panel Propiedades lista las vistas con su sitio y escala y oculta la línea
+  inferior sobre los armarios y la escala (*Datos de la envolvente*, *Mostrar escala*;
+  `set_page --enclosure_info`, `--show_scale`). Los grupos *Predeterminado* contienen el
+  nombre de la vista, los espacios, los ajustes de los identificadores, los lugares de las cotas totales y el
+  aspecto de las cotas para cada vista y cota sin ajuste propio (`set_mounting_defaults`); *Usar
+  como valor de la página* los toma de la vista o cota elegida. Ajustes › *Distribución de montaje*
+  fija lo que reciben las páginas nuevas.
+  Textos, gráficos, imágenes y cotas de dibujo se dibujan en la página, sobre las vistas; se quedan
+  en su sitio al mover una vista. La página no admite símbolos ni hilos.
 - Páginas de vista del modelo (*Nueva página de vista del modelo*): la envolvente, o con
   *Fila completa* las envolventes acopladas a ella, dibujada en 3D como polígonos de
   sombreado plano, para que el PDF, el SVG y el DXF muestren el armario construido. Una
   página lleva varias vistas una junto a otra a una misma escala (la de la página o la
-  mayor que cabe): frente, atrás, lado izquierdo o derecho, superior o isométrica, cada
+  mayor que cabe): frente, atrás, lado izquierdo o derecho, superior, inferior o isométrica, cada
   una con las puertas cerradas u omitidas (*Puertas cerradas*), el ancho y el alto
   totales acotados (*Dimensiones totales*) y, si se quiere, colocada en un punto de la
   página (*Colocado*). La primera vista puede seccionarse, explosionarse y llevar cotas
   manuales. Comandos: `add_page --kind model_view`, `set_page --view --lineup --scale`,
   `set_model_view --view --dir --doors --overall_dimensions --at --remove`.
+  *Frente, arriba y abajo* crea estas tres vistas: el frente a la izquierda y, al lado, la
+  superior sobre la inferior.
 - Salto entre un dispositivo en el esquema y su posición en el diseño del armario.
+
+## Cotas y unidades
+
+*Espacio de montaje › Cota* dibuja cotas en la cara mostrada en la vista frontal, en la
+placa de montaje, las puertas, las paredes y los planos de montaje: **Horizontal**,
+**Vertical** o **Alineada**. Haga clic en los dos puntos y luego donde va la línea. Un
+extremo se ajusta a las esquinas, los bordes y el centro de los elementos, a sus taladros y
+puntos de montaje, a la superficie de montaje y a las esquinas del armario, y en otro lugar
+a la cuadrícula. Un extremo en un punto de un elemento o de la superficie de montaje lo
+sigue cuando se mueve o cambia de tamaño; cuando el elemento se elimina, el extremo se queda
+donde estaba.
+
+Un clic selecciona una cota. Arrastre sus extremos o su línea, cambie su dirección y la
+distancia de su línea en las propiedades, o elimínela con *Supr*. Las cotas están también en
+las páginas de distribución de montaje, con todo lo que se exporta o imprime de ellas.
+
+*Unidades del montaje* en las propiedades de un armario o de una sala elige milímetros,
+pulgadas decimales (`23.62 in`) o pulgadas con fracciones hasta 1/16 (`23 5/8"`) para todo
+el montaje: sus cotas, *Medir* en el plano de situación, los tamaños y coordenadas mostrados
+en las vistas 2D y los tamaños de las páginas de distribución de montaje. Los campos para
+introducir tamaños y la vista 3D siguen en mm, la unidad en que se guarda.
+
+Comandos: `add_panel_dimension`, `edit_panel_dimension`, `delete_panel_dimension`,
+`list_panel_dimensions` y `set_layout_units`.
 
 ## Comprobaciones de colisión y de límites
 
@@ -368,7 +441,13 @@ importación las vuelve a leer.
 Cada conexión del esquema entre dispositivos colocados se tiende desde su punto de
 conexión (dispositivos girados, bloques auxiliares, borne a borne) hasta la canaleta
 hacia la que mira el borne y a través de la red de canaletas (camino más corto) → lista
-de hilos con longitudes, hilos mostrados en 2D / 3D.
+de hilos con longitudes, hilos mostrados en 2D / 3D. Un hilo entre dos puntos de conexión de
+un mismo dispositivo colocado entero (un puente en un relé, un puente de cable en un regletero)
+no entra en las canaletas: mide lo que el camino de un punto al otro en el dispositivo, más la
+reserva de hilo. Una regla de tendido propia de ese hilo todavía puede llevarlo por una
+canaleta. Con *Tender los puentes por las canaletas* en las reglas de tendido
+(`jumpers_in_ducts` de `routing_rules`, desactivado en un proyecto nuevo) todos estos hilos
+pasan por las canaletas como los demás.
 
 **Grados de llenado de las canaletas**: secciones de los hilos tendidos (con
 aislamiento), de los cables y de los tubos frente a la sección interior de la canaleta
@@ -1624,7 +1703,10 @@ de curvatura.
 
 Un cable entre dos armarios que no están en ninguna sala común se tiende en cada uno de
 ellos hasta una de sus entradas de cables (una nota indica que el camino entre ellos no
-forma parte del diseño); cada cable toma una entrada propia cuando hay suficientes que le
+forma parte del diseño). Queda *tendido en parte*: la longitud de la parte conocida figura en
+su estado, y ninguna lista la da como longitud del cable (`list_routing` y `show_route`:
+`length_mm` es null, `part_length_mm` la contiene), hasta que ambos estén en una misma sala.
+Lo mismo vale para las mangueras. Cada cable toma una entrada propia cuando hay suficientes que le
 sirvan. Los cables que pasan por una misma brida de entrada de cables atraviesan su
 membrana (dato de artículo `Cutout`) uno junto a otro, cada uno en un lugar propio,
 separados el grosor del cable más un centímetro: el lugar libre más cercano a donde se
@@ -1809,6 +1891,11 @@ donde el otro recorrido pasa más cerca de ellos, también cuando se tiende de o
 Los puntos de paso de antes y después son suyos. Uno en el tramo junto al otro recorrido
 pone fin al seguimiento: conserva su camino como puntos de paso. Un hilo o un cable a la
 puerta puede seguir a otro en la puerta, en el armario o en ambos.
+
+Los recorridos tendidos a mano se quedan donde están: cuando uno de ellos se tiende de otra
+manera, recibe otros puntos de paso o vuelve al enrutado automático, los demás conservan su camino
+y el cambiado se aparta de ellos. Cuando se mueve un dispositivo, solo lo siguen los extremos de
+los hilos que llegan a él. El archivo del proyecto guarda estos caminos.
 
 Comandos: `add_control_point` y `move_control_point` admiten `face` (y `z`, cuánto está
 separado el punto de ella) o `duct` y `side`, `add_control_point` también `before` y `slant`; `set_route_slant`

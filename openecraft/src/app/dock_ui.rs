@@ -405,7 +405,7 @@ impl App {
             T::PageProperties => {
                 let (folder, editable) = (self.ref_folder(), self.page_editable());
                 let read_only = self.page_read_only(self.session.page);
-                let out = super::windows::page_properties_pane(&mut self.session, folder.as_deref(), editable, read_only.as_deref(), ui);
+                let out = super::windows::page_properties_pane(&mut self.session, folder.as_deref(), editable, read_only.as_deref(), &self.shell.mounting_defaults, ui);
                 self.page_properties_asked(ui.ctx(), out);
             }
             T::Cables => {
@@ -477,13 +477,9 @@ impl App {
                 if let Some(step) = out.step {
                     self.engineering_step(&ctx, step);
                 }
-                if let Some(csv) = out.csv {
-                    self.export(&ctx, "plc_symbols.csv".into(), ("CSV", "csv"), csv);
-                }
-                if out.csv_later {
+                if out.csv {
                     self.when_analysed(&ctx, "plc_symbols", Vec::new(), |app, ctx| {
-                        let csv = super::engineering::symbol_table(&mut app.session, &app.plugins);
-                        app.export(ctx, "plc_symbols.csv".into(), ("CSV", "csv"), csv);
+                        app.export_beside(ctx, "plc_symbols.csv".into(), ("CSV", "csv"), |prj, an| Ok(openecraft_core::plc::symbol_table(prj, &an.netlist).into_bytes()));
                     });
                 }
                 if out.import {
@@ -602,6 +598,16 @@ impl App {
                 }
             }
             T::LibraryItems => super::library_items_ui::library_items_pane(&self.session, &mut self.library_items, ui),
+            T::Schemes => {
+                let out = super::schemes_ui::schemes_pane(&mut self.session, &self.plugins, &mut self.schemes_ui, ui);
+                let ctx = ui.ctx().clone();
+                if let Some((name, text)) = out.export {
+                    self.save_bytes(&ctx, name, (tr("Scheme (JSON)"), "json"), text.as_bytes());
+                }
+                if out.import {
+                    self.io.open(&ctx, Purpose::Scheme);
+                }
+            }
             T::Standards => {
                 super::standards_ui::standards_pane(&mut self.session, &self.plugins, &mut self.standards_ui, ui);
                 self.standards_asked(ui.ctx());
@@ -668,6 +674,12 @@ impl App {
                     self.compare_ui.set_kept(c.name, c.project);
                     self.compare_ui.show = c.object;
                     self.show_pane(Pane::Tool(T::Compare));
+                }
+            }
+            T::SessionLog => {
+                if let Some(csv) = openecraft_panes::app::session_log_ui::session_log_pane(&mut self.session_log, ui) {
+                    let ctx = ui.ctx().clone();
+                    self.export(&ctx, "session_log.csv".into(), ("CSV", "csv"), csv);
                 }
             }
             T::ChangeRequests => {
@@ -1055,7 +1067,9 @@ impl App {
         if let (Some(id), Some(part)) = (out.placed, out.placed_part) {
             self.placed(&ctx, page, id, &part);
             if matches!(self.editor.tool, Tool::Place(_)) {
-                self.arm_part(&ctx, &part, None);
+                // The next one with the symbol of this one, without asking again.
+                let built_in = self.built_in_poles.as_ref() == Some(&part);
+                self.arm_part_as(&ctx, &part, None, built_in);
             }
         } else if let Some(id) = out.placed {
             let linked = link_placed_channel(&mut self.session, &self.parts_db, page, id);
@@ -1209,17 +1223,18 @@ impl App {
     /// On a page that cannot be edited only the entries that change nothing are shown.
     fn page_context_menu(&mut self, ui: &mut egui::Ui) {
         let has_sel = !self.editor.selection.is_empty();
-        let editable = self.page_editable();
-        let shown = |c: Cmd| editable || !crate::commands::changes_page(c);
+        let editable = self.page_takes_graphics();
+        let allowed: Vec<Cmd> = crate::commands::ALL.iter().map(|d| d.cmd).filter(|c| self.may_change_page(*c)).collect();
+        let shown = |c: Cmd| allowed.contains(&c);
         if has_sel {
+            self.cmd_button(ui, Cmd::Properties);
             if editable && self.core_label_definition().is_some() { self.cmd_button(ui, Cmd::AlignCoreLabels); }
             if self.selected_cable().is_some() {
-                if self.selected_tag().is_none() { self.cmd_button(ui, Cmd::Properties); }
                 self.cmd_button(ui, Cmd::RenameCable);
                 ui.separator();
             }
             if self.selected_tag().is_some() {
-                for c in [Cmd::Properties, Cmd::RenameDevice, Cmd::PartSelection].into_iter().filter(|c| shown(*c)) {
+                for c in [Cmd::RenameDevice, Cmd::PartSelection].into_iter().filter(|c| shown(*c)) {
                     self.cmd_button(ui, c);
                 }
                 // A device placed in a cabinet or room: there in the layout or in 3D.
@@ -1251,6 +1266,7 @@ impl App {
                 self.cmd_button(ui, c);
             }
             if editable {
+                self.layer_menu(ui);
                 for (cmd, title) in [(Cmd::Align, tr("Align")), (Cmd::Distribute, tr("Distribute"))] {
                     let menu = ui.menu_button((icons::room(ui), title), |ui| self.cmd_menu(ui, cmd));
                     icons::before_text(ui, &menu.response, crate::commands::def(cmd).icon, false);
@@ -1272,6 +1288,16 @@ impl App {
                 ui.close();
             }
         } else {
+            if self.deletes_of_views() {
+                if self.editor.selected_dimension(&self.session.prj, self.session.page).is_none() {
+                    for c in [Cmd::MountingIndependent, Cmd::MountingViewDimension, Cmd::MountingDetail, Cmd::MountingCrop, Cmd::MountingTags] {
+                        self.cmd_button(ui, c);
+                    }
+                }
+                self.cmd_button(ui, Cmd::Delete);
+                self.cmd_button(ui, Cmd::Properties);
+                ui.separator();
+            }
             for c in [Cmd::Paste, Cmd::SelectAll, Cmd::InsertCenter, Cmd::WireTool, Cmd::TextTool].into_iter().filter(|c| shown(*c)) {
                 self.cmd_button(ui, c);
             }

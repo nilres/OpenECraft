@@ -268,6 +268,12 @@ fn busbars_withstand_the_short_circuit_currents_at_them() {
     // withstand 25 kA and 52.5 kA.
     let mut prj = example_with("pv_transformer_metering", "=PV+HV-Q41", "GEN.BB-3X12X5");
     prj.electrical.supply.ik_max = 21.0;
+    // With the energy its part states the peak alone is too much.
+    assert_eq!(busbar_messages(&prj).len(), 1);
+    let mut switch = openecraft_core::sizing::part(&prj, "HAG.HNT161GR").unwrap().into_owned();
+    switch.tech_data = "Breaking capacity: 40 kA".into();
+    prj.parts.retain(|p| p.number != switch.number);
+    prj.parts.push(switch);
     let messages = busbar_messages(&prj);
     assert_eq!(messages.len(), 2, "{messages:#?}");
     assert_eq!(messages[0], "+HV: short-circuit current 18.57 kA at the busbar system GEN.BB-3X12X5 above its rated short-time withstand current 15.00 kA");
@@ -302,8 +308,8 @@ fn busbars_withstand_the_short_circuit_currents_at_them() {
         "{messages:#?}"
     );
     assert!(messages.iter().any(|m| m.starts_with("+HV2: =GRID+HAK1-F1 lets through ")), "{messages:#?}");
-    // Behind the coupling switch, which states no energy, the current is compared.
-    assert!(messages.contains(&"+HV1: short-circuit current 9.19 kA at the busbar system GEN.BB-3X30X10-185 above its rated short-time withstand current 5.00 kA".to_string()), "{messages:#?}");
+    // Behind the coupling switch the energy its part states.
+    assert!(messages.contains(&"+HV1: =NA+HV1-Q30 lets through 2300000 A²s at 9.19 kA, the busbar system GEN.BB-3X30X10-185 withstands 250000 A²s".to_string()), "{messages:#?}");
     // No data: each system and each rating it lacks.
     let mut prj = openecraft_core::sample::example("industrial_main_distribution").unwrap();
     for p in prj.parts.iter_mut().filter(|p| p.number.starts_with("GEN.BB-")) {

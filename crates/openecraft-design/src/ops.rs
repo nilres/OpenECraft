@@ -427,7 +427,7 @@ pub fn place_scheme_again(prj: &Project, s: &mut SymbolInst) {
 /// Area of a text as written (placeholders not filled in; `render::text_bounds`
 /// knows the project).
 pub fn text_bounds(t: &TextItem) -> R {
-    crate::text::bounds(t, &t.text)
+    crate::text::rows_bounds(t, t.text.clone(), "")
 }
 
 /// Bounding box of any item on a page.
@@ -526,8 +526,7 @@ fn map_items(page: &mut Page, sel: &BTreeSet<u64>, f: impl Fn(P) -> P) {
         c.pos = f(c.pos);
     }
     for c in page.cable_defs.iter_mut().filter(|c| sel.contains(&c.id)) {
-        c.a = f(c.a);
-        c.b = f(c.b);
+        c.map(&f);
     }
     for j in page.junctions.iter_mut().filter(|j| sel.contains(&j.id)) {
         j.pos = f(j.pos);
@@ -821,21 +820,22 @@ pub fn of_symbol_type(prj: &Project, key: &str, held: &BTreeSet<u64>) -> OfSymbo
     let mut out = OfSymbolType::default();
     for (i, pg) in prj.pages.iter().enumerate() {
         let ids: Vec<u64> = pg.symbols.iter().filter(|s| crate::symlib::library_key(&s.sym) == key).map(|s| s.id).collect();
-        out.add(i, pg, ids, held);
+        out.add(prj, i, ids, held);
     }
     out
 }
 
 impl OfSymbolType {
-    /// Counts the placements `ids` of page `pg` (index `i`) by what may change on it.
-    fn add(&mut self, i: usize, pg: &Page, ids: Vec<u64>, held: &BTreeSet<u64>) {
+    /// Counts the placements `ids` of the page of index `i` by what may change on it.
+    fn add(&mut self, prj: &Project, i: usize, ids: Vec<u64>, held: &BTreeSet<u64>) {
+        let pg = &prj.pages[i];
         if ids.is_empty() {
             return;
         }
         if pg.locked {
             self.released += ids.len();
             self.released_pages.push(pg.id);
-        } else if !pg.is_editable() {
+        } else if !prj.page_editable(pg) {
             self.generated += ids.len();
         } else if held.contains(&pg.id) {
             self.held += ids.len();
@@ -866,7 +866,7 @@ pub fn symbol_types(prj: &Project, held: &BTreeSet<u64>) -> BTreeMap<String, OfS
             }
         }
         for (key, ids) in ids {
-            out.entry(key.to_string()).or_default().add(i, pg, ids, held);
+            out.entry(key.to_string()).or_default().add(prj, i, ids, held);
         }
     }
     out
@@ -2529,22 +2529,118 @@ fn wire_groups(wires: &[Wire]) -> Vec<usize> {
 
 /// Changes the structure of a page; with `move_devices` the devices on the page
 /// move along (all their functions, also on other pages, see [`rename_device`]).
-pub fn set_page_structure(prj: &mut Project, page: usize, structure: &crate::structure::Dt, move_devices: bool) {
+/// Gives the devices that stay because their new tag is used already.
+pub fn set_page_structure(prj: &mut Project, page: usize, structure: &crate::structure::Dt, move_devices: bool) -> Vec<String> {
     let old = prj.pages[page].clone();
     structure.apply_to(&mut prj.pages[page]);
     if !move_devices {
-        return;
+        return Vec::new();
     }
     let new = prj.pages[page].clone();
     let mut tags: Vec<String> = old.symbols.iter().filter(|s| !s.tag.is_empty()).map(|s| s.tag.clone()).collect();
     tags.sort();
     tags.dedup();
+    let mut kept = Vec::new();
     for tag in tags {
         let moved = crate::structure::complete(&new, &crate::structure::relative(&old, &tag));
-        if moved != tag && !prj.all_tags().contains(&moved) {
+        if moved == tag {
+            continue;
+        }
+        if prj.all_tags().contains(&moved) {
+            kept.push(tag);
+        } else {
             rename_device(prj, &tag, &moved);
         }
     }
+    kept
+}
+
+/// Pages that go to another structure together ([`move_pages`]).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct PageMove {
+    /// The indices of the pages.
+    pub pages: Vec<usize>,
+    /// The new identifier per aspect (empty: none); an aspect left out stays as each page has it.
+    pub to: Vec<(Aspect, String)>,
+    /// The devices on the pages go along ([`set_page_structure`]).
+    pub devices: bool,
+    /// The pages whose number is used in the new structure get the next free one.
+    pub renumber: bool,
+}
+
+/// What [`move_pages`] did.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct PagesMoved {
+    /// The full names before and after of the pages with a new number.
+    pub renumbered: Vec<(String, String)>,
+    /// The devices that stay because their new tag is used already.
+    pub kept: Vec<String>,
+}
+
+impl PageMove {
+    fn structure(&self, page: &Page) -> crate::structure::Dt {
+        let mut dt = crate::structure::Dt::of_page(page);
+        for (aspect, id) in &self.to {
+            dt.get_mut(*aspect).clone_from(id);
+        }
+        dt
+    }
+
+    /// The designation the page gets.
+    fn designation(&self, page: &Page) -> String {
+        let mut moved = Page::default();
+        moved.designation.clone_from(&page.designation);
+        self.structure(page).apply_to(&mut moved);
+        crate::structure::page_designation(&moved)
+    }
+
+    /// The pages whose structure changes, in project order.
+    pub fn moving(&self, prj: &Project) -> BTreeSet<usize> {
+        self.pages.iter().copied().filter(|&i| prj.pages.get(i).is_some_and(|pg| self.designation(pg) != crate::structure::page_designation(pg))).collect()
+    }
+
+    /// The moving pages whose number another page has in the new structure: one that is there, or one that moves there
+    /// before it. None while page numbers count in the whole project, where a move changes nothing about them.
+    pub fn clashes(&self, prj: &Project) -> Vec<usize> {
+        if prj.structures.page_numbers != crate::structure::PageNumbers::PerDesignation {
+            return Vec::new();
+        }
+        let moving = self.moving(prj);
+        let stay = prj.pages.iter().enumerate().filter(|(i, _)| !moving.contains(i));
+        let mut used: HashSet<(String, &str)> = stay.map(|(_, pg)| (crate::structure::page_designation(pg), pg.name.as_str())).collect();
+        moving.into_iter().filter(|&i| !used.insert((self.designation(&prj.pages[i]), prj.pages[i].name.as_str()))).collect()
+    }
+}
+
+/// Moves pages to another structure. Refused before anything changes when one of them is released, or when their numbers
+/// are used there and they are not to get new ones.
+pub fn move_pages(prj: &mut Project, m: &PageMove) -> Result<PagesMoved, String> {
+    let moving = m.moving(prj);
+    if moving.iter().any(|&i| prj.pages[i].locked) {
+        return Err(Refusal::of(prj, moving.iter().map(|&i| prj.pages[i].id)).refuse());
+    }
+    let clashes = m.clashes(prj);
+    if !clashes.is_empty() && !m.renumber {
+        let names: Vec<String> = clashes.iter().map(|&i| crate::structure::page_full_name(&prj.pages[i])).collect();
+        return Err(openecraft_base::error_kind::coded(openecraft_base::error_kind::ErrorKind::NameConflict, tr_fmt!("Page numbers already used there: {}", names.join(", "))));
+    }
+    let before: Vec<String> = clashes.iter().map(|&i| crate::structure::page_full_name(&prj.pages[i])).collect();
+    let mut done = PagesMoved::default();
+    for i in moving {
+        let structure = m.structure(&prj.pages[i]);
+        done.kept.extend(set_page_structure(prj, i, &structure, m.devices));
+    }
+    // Once all are there, so that no page gets the number of one that keeps its own.
+    for (i, before) in clashes.into_iter().zip(before) {
+        prj.give_page_number(i, sections::next_name_like(prj, i));
+        done.renumbered.push((before, crate::structure::page_full_name(&prj.pages[i])));
+    }
+    // A device kept for the first of its pages may have gone along with another one.
+    let tags = prj.all_tags();
+    done.kept.retain(|tag| tags.contains(tag));
+    done.kept.sort();
+    done.kept.dedup();
+    Ok(done)
 }
 
 pub mod emit;

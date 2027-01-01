@@ -49,7 +49,7 @@ fn rich_project(nan: bool) -> Project {
     prj.info.properties.insert("Drawing number".into(), "12345".into());
     prj.grid.country = "DE".into();
     prj.configuration.rules.push(openecraft_core::config::Rule { macro_name: "Motor".into(), ..Default::default() });
-    let lib = openecraft_core::macros::MacroLibrary { macros: vec![openecraft_core::macros::from_page(&prj.pages[1], "Motor")] };
+    let lib = openecraft_core::macros::MacroLibrary { macros: vec![openecraft_core::macros::from_page(&prj.pages[1], "Motor")], ..Default::default() };
     openecraft_core::config::generate(&mut prj, &lib).unwrap();
     let enclosure = prj.layout.enclosures.first().map_or(1, |e| e.id);
     for kind in [PageKind::Model(enclosure), PageKind::InstallationPlan(77), PageKind::Graphic] {
@@ -94,7 +94,7 @@ fn draw(app: &mut App, ctx: &egui::Context) {
     ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1000., 900.))), events, ..Default::default() }, |ui| {
         app.dialogs.begin(false, &[]);
         app.project_properties_window(ui.ctx());
-        egui::ScrollArea::vertical().show(ui, |ui| _ = page_properties_pane(&mut app.session, None, true, None, ui));
+        egui::ScrollArea::vertical().show(ui, |ui| _ = page_properties_pane(&mut app.session, None, true, None, &app.shell.mounting_defaults, ui));
     })
     .drop_without_applying_deltas();
 }

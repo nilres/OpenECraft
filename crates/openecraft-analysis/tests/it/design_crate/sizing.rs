@@ -63,9 +63,27 @@ fn rated_currents_and_voltages_are_read_from_the_parts() {
     assert_eq!(parse_current("9 A (AC-3)"), Some(9.0));
     assert_eq!(parse_current("6,3A"), Some(6.3));
     assert_eq!(parse_current("0.75 kW"), None);
+    for (text, amps) in [("800 mA", 0.8), ("800mA", 0.8), ("0,5 mA", 0.0005), ("1 500 mA", 1.5), ("0.02 kA", 20.0), ("400 - 800 mA", 0.8), ("400 mA - 800 mA", 0.8), ("0.4...1.6 kA", 1600.0)] {
+        assert_eq!(parse_current(text), Some(amps), "{text}");
+        assert!(check_rating("part.current", text).is_ok(), "{text}");
+    }
+    // A residual current or a breaking capacity beside the rated current is not taken for it.
+    for (text, amps) in [("16 A, 10 kA", Some(16.0)), ("40 A / 30 mA", Some(40.0)), ("63 A - 10 kA", Some(63.0)), ("C16, 30 mA", None), ("30 mA, C16", None), ("B16 6 kA", None), ("16 / 30 mA", None)] {
+        assert_eq!(parse_current(text), amps, "{text}");
+    }
+    // A decimal or a group of thousands: the languages differ.
+    assert_eq!([parse_current("1,500 mA"), parse_current("1.500 mA"), parse_current("800 mAh"), parse_current("-800 mA")], [None; 4]);
     assert_eq!(parse_voltage("400 V AC"), Some(400.0));
     assert_eq!(parse_voltage("230 V AC / 24 V DC"), Some(230.0));
     assert_eq!(parse_voltage("0.75 kW"), None);
+    for text in ["-48 V DC", "- 48 V", "\u{2212}48 V DC", "DC -48 V", "(-48 V)"] {
+        assert_eq!(parse_voltage(text), Some(-48.0), "{text}");
+    }
+    // A hyphen or a tolerance is no sign.
+    for text in ["+48 V", "DC-48 V", "DC - 48 V", "\u{b1}48 V", "+/-48 V", "+/- 48 V"] {
+        assert_eq!(parse_voltage(text), Some(48.0), "{text}");
+    }
+    assert!(check_rating("part.voltage", "-48 V DC").is_ok());
 }
 
 #[test]

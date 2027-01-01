@@ -93,13 +93,32 @@ Las **convenciones de EE. UU.** están desactivadas en un proyecto nuevo, que es
 *Archivo › Nuevo › Nuevo proyecto desde plantilla* tiene la opción *EE. UU.: pulgadas,
 símbolos NFPA y peldaños de escalera* (comando `adopt_us_conventions`): las longitudes,
 coordenadas y cotas nuevas se dan en pulgadas (propiedad del proyecto *Unidades de
-medida*), los símbolos NFPA van antes de las demás normas y las páginas sin marco propio
+medida*), el montaje muestra pulgadas, los símbolos NFPA van antes de las demás normas y las páginas sin marco propio
 toman el marco *Tabloid escalera (NFPA)* (11 x 17 in). Sus filas son peldaños numerados
 según la página, bajando por la escalera izquierda y luego por la derecha: la página 20
 tiene los peldaños 2001 a 2030 y 2031 a 2060, y las referencias cruzadas y los números
 de dispositivos por posición indican el peldaño. En el editor de marcos, *Peldaños de
 escalera* convierte cualquier marco en uno así, con el primer peldaño (0 o 1) y la
-opción de que los números empiecen por la página.
+opción de que los números empiecen por la página. La banda de columnas y la banda de filas
+tienen cada una su tamaño (*Bandas de columnas / filas*; `strip` y `row_strip` de
+`set_frame`), de modo que los números de peldaño tienen sitio sin una banda de columnas alta.
+
+**Una escalera en cualquier lugar de una página** se coloca con *Insertar › Texto › Peldaños
+de escalera* y no necesita un marco de escalera. Es un texto que figura en cada uno de sus
+peldaños, desde el punto en que se hace clic hacia abajo, y se selecciona, mueve, copia y
+elimina como un todo. Sus propiedades dan el primer peldaño (un número cualquiera, así que
+una segunda escalera puede continuar la primera), el número de peldaños, la distancia entre
+ellos y si los números empiezan por la página; `{rung}` en el texto es el número. Las
+referencias cruzadas y los números de dispositivos por posición nombran un símbolo por el
+peldaño a su izquierda: de las escaleras a su izquierda cuenta la más cercana que tiene un
+peldaño a su altura, y cada peldaño llega hasta la mitad de la distancia al siguiente. Al
+lado, por encima y por debajo de todas las escaleras el marco da el lugar como antes. Con
+escaleras de 10 peldaños separados 20 mm en el borde izquierdo (desde 1) y en el centro
+(desde 11) de la página 20, una bobina a la derecha de la escalera central en su tercer
+peldaño es `/2013`. Una escalera no es un dispositivo: no tiene identificador ni figura en
+ninguna lista de dispositivos. Línea de comandos / MCP: `add_text` y `update_text` con `rungs`
+(cuántos; 0 lo convierte en un texto corriente), `rung_distance`, `first_rung` y
+`rungs_after_page`.
 
 **Editar símbolo** en el menú contextual de un símbolo colocado o, para el seleccionado,
 en *Datos maestros › Símbolos* abre el editor de

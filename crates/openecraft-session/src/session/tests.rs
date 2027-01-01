@@ -773,6 +773,42 @@ fn a_retag_of_a_device_that_is_not_placed_searches_no_routes() {
     }
 }
 
+/// So it stays there whatever that change makes room for.
+#[test]
+fn a_change_of_the_project_keeps_how_the_routes_laid_by_hand_lie() {
+    use openecraft_core::model::routing3d::{ControlPoint, Surface};
+    let key = "-K1:2|-X1:1";
+    let mut prj = demo_project();
+    let an = Analysis::build(&prj);
+    let on = Some(Surface::Face(openecraft_core::panel::Face::Plate));
+    let point = ControlPoint { enclosure: prj.layout.enclosures[0].id, at: [530.0, 150.0, 0.0], on, auto: true, ..Default::default() };
+    openecraft_core::routing3d::manual::lay(&mut prj, &an.routing, key, vec![point], false).unwrap();
+    let mut s = Session::new(prj, None);
+    s.analysis = Analysis::build(&s.prj);
+    let way = |s: &Session| s.prj.layout.laying_rule(key).unwrap().way.clone();
+    assert!(way(&s).is_none());
+    let in_layout: fn(&mut Project) = |p| p.layout.wire_reserve += 1.0;
+    let in_schematic: fn(&mut Project) = |p| p.pages.iter_mut().find(|p| !p.texts.is_empty()).unwrap().texts[0].text.push_str(" (new)");
+    // Searched ahead of the whole routing, which may lay it otherwise: not yet.
+    s.analysis.routing.rerouted = vec![key.into()];
+    s.prj.test_edit().layout.wire_reserve += 1.0;
+    s.commit(true);
+    assert!(way(&s).is_none());
+    s.undo();
+    s.analysis.routing.rerouted.clear();
+    for change in [in_layout, in_schematic] {
+        let ops = |prj: &Project| {
+            let mut next = prj.clone();
+            change(&mut next);
+            Ok(openecraft_core::engine::diff(prj, &next))
+        };
+        s.edit_typed(openecraft_core::engine::Origin::Editor, "change", ops).unwrap();
+        assert!(way(&s).is_some() && way(&s) == s.analysis.routing.item(key).unwrap().way);
+        s.undo();
+        assert!(way(&s).is_none());
+    }
+}
+
 #[test]
 fn without_threads_edits_and_languages_are_routed_elsewhere() {
     let plugins = Plugins::new(Vec::<String>::new());
@@ -7876,6 +7912,37 @@ fn steps_made_while_nothing_can_be_written_reach_the_folder_once_it_can() {
     }
 }
 
+/// A folder of the current format without write access opens; an edit is told as not written and is in the copy saved
+/// to another place.
+#[test]
+fn a_folder_without_write_access_opens_and_is_saved_elsewhere() {
+    use openecraft_core::fsys::FileSystem as _;
+    let blocked = Blocked::new();
+    let fs: openecraft_core::fsys::Fs = blocked.clone();
+    let manifest = std::path::PathBuf::from("/projects/plant/plant.oecproj");
+    ProjectFolderStore::create_in(&fs, &manifest, &demo_project()).unwrap();
+    let before: Vec<_> = blocked.fs.files().into_iter().map(|f| (blocked.fs.read(&f).unwrap(), f)).collect();
+    blocked.set(Some(Block::ReadOnly));
+    let loaded = ProjectFolderStore::open_in(&fs, &manifest).unwrap().load().unwrap();
+    let mut s = Session::new(Project::default(), None);
+    s.replace_in(Some(fs.clone()), loaded.project, Some(manifest.display().to_string()), None);
+    s.set_runner(Some(Runner::inline()));
+    s.set_fold_times(FoldTimes::default());
+    let clock = test_clock(&mut s);
+    assert_eq!(s.prj.pages.len(), demo_project().pages.len());
+    rename_page(&mut s, 0, "One");
+    (0..3).for_each(|_| frame(&mut s, &clock, 60_000));
+    assert!(s.dirty() && s.take_save_error().is_some(), "told");
+    assert!(s.save_as_beside("/other/plant/plant.oecproj"));
+    (0..3).for_each(|_| frame(&mut s, &clock, 60_000));
+    assert_eq!(s.take_saved_as(), Some(Ok("/other/plant/plant.oecproj".to_string())));
+    let saved = ProjectFolderStore::open_in(&fs, std::path::Path::new("/other/plant/plant.oecproj")).unwrap().load().unwrap().project;
+    assert_eq!(saved.pages[0].name, "One");
+    for (bytes, file) in before {
+        assert_eq!(blocked.fs.read(&file).unwrap(), bytes, "{}", file.display());
+    }
+}
+
 /// Save as into another place while the folder cannot be written: the project moves there with every step.
 #[test]
 fn save_as_to_another_place_works_while_the_folder_cannot_be_written() {
@@ -8674,6 +8741,23 @@ fn the_step_of_an_agent_on_a_page_released_meanwhile_is_refused_and_named() {
     assert!(notes.iter().any(|n| n.starts_with("rename_page was not made again")), "{notes:?}");
 }
 
+/// #2787: the steps of the editor and of agents leave a released page as it is; the steps before it can still be undone.
+#[test]
+fn a_step_that_changes_a_released_page_is_refused_and_blocks_no_undo() {
+    let mut prj = demo_project();
+    prj.pages[0].locked = true;
+    let mut s = Session::new(prj, None);
+    rename_page(&mut s, 1, "Ours");
+    let before = s.prj.project.clone();
+    let op = TypedOp::set(&s.prj, s.prj.pages[0].id, openecraft_core::engine::PropRef::PageName, openecraft_core::engine::Value::Text("Other".into())).unwrap();
+    let e = s.edit_ops(openecraft_core::engine::Origin::Mcp, "rename_page", vec![Op::Typed(op)]).unwrap_err().to_string();
+    assert!(e.contains(&before.pages[0].name), "{e}");
+    assert!(s.prj.project == before);
+    s.undo();
+    assert_ne!(s.prj.pages[1].name, "Ours");
+    assert!(s.refused.is_empty(), "{:?}", s.refused);
+}
+
 #[test]
 fn a_redo_does_not_change_a_page_released_elsewhere_since() {
     let mut s = Session::new(demo_project(), None);
@@ -8689,6 +8773,27 @@ fn a_redo_does_not_change_a_page_released_elsewhere_since() {
     s.redo();
     assert_eq!(s.prj.pages[0].name, before);
     assert!(s.refused.last().is_some_and(|r| r.contains("released meanwhile")), "{:?}", s.refused);
+}
+
+/// A step that started the next revision of a page is not taken back on it once another program released it again.
+#[test]
+fn an_undo_does_not_change_a_page_unlocked_by_the_step_and_released_again_elsewhere() {
+    let mut prj = demo_project();
+    prj.pages[0].locked = true;
+    let mut s = Session::new(prj, None);
+    s.edit(openecraft_core::engine::Origin::Editor, "start_revision", |p| {
+        p.pages[0].locked = false;
+        p.pages[0].name = "Ours".into();
+    });
+    assert!(!s.prj.pages[0].locked && s.history.next_undo().is_some_and(|t| t.released.is_empty()));
+    s.sync(|p| {
+        let mut p = p.clone();
+        p.pages[0].locked = true;
+        p
+    });
+    s.undo();
+    s.undo_rest();
+    assert!(s.prj.pages[0].locked && s.prj.pages[0].name == "Ours", "{:?}", s.refused);
 }
 
 #[test]
@@ -8874,4 +8979,31 @@ fn an_edit_before_the_checks_of_the_open_end_gets_its_own_issues() {
     settle(&mut s, &plugins, &queue);
     assert!(s.issues_current());
     assert_eq!(named(&s), vec!["Edited".to_string()]);
+}
+
+#[test]
+fn the_table_of_a_report_page_turned_to_is_made_beside_the_window() {
+    let (mut s, plugins, queue, calls, ids) = with_two_tables();
+    s.edit(openecraft_core::engine::Origin::default(), "add_page", |p| _ = openecraft_core::ops::add_page(p, PageKind::Report(ids[0]), p.pages.len()));
+    let (report, other) = (s.prj.pages.len() - 1, s.prj.pages.iter().position(|p| p.kind == PageKind::Schematic).unwrap());
+    s.reports.lock().unwrap().wanted.clear();
+    s.page = other;
+    settle(&mut s, &plugins, &queue);
+    rename(&mut s, "Second");
+    settle(&mut s, &plugins, &queue);
+    calls.lock().unwrap().clear();
+    s.page = report;
+    assert_ne!(drawn(&mut s, ids[0]), Some(vec![vec!["Second".to_string()]]), "not made in the frame");
+    drawn(&mut s, ids[0]);
+    s.draw_analysis(true);
+    assert!(s.analysis.awaits(ids[0]), "the page says that it is being generated");
+    s.draw_analysis(false);
+    assert!(calls.lock().unwrap().is_empty());
+    assert_eq!(queue.lock().unwrap().len(), 1, "one job, also when it is drawn again");
+    drain(&queue);
+    s.refresh(&plugins, false);
+    assert_eq!(drawn(&mut s, ids[0]).unwrap(), [["Second"]]);
+    let (here, ran) = (std::thread::current().id(), calls.lock().unwrap().clone());
+    assert!(ran.len() == 1 && ran[0].0 != here, "{ran:?}");
+    assert!(!s.reports.lock().unwrap().wanted.contains(&ids[0]), "only while its page is shown");
 }

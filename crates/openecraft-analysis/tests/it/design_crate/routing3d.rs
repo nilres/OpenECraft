@@ -57,7 +57,7 @@ fn cable_endpoints_resolve_individually_placed_terminal_numbers() {
     let connection=openecraft_core::netlist::Connection {key:openecraft_core::netlist::connection_key(&prj,pins[0],pins[1]),net:"terminal jumper".into(),potential:String::new(),a:pins[0],b:pins[1],color:String::new(),cross_section:String::new(),
         wire_type:String::new(),number:String::new(),cable:String::new(),core:String::new(),harness:String::new(),joint:"",wires:Default::default(),route_traced:false};
     let (wires,open)=panel::virtual_wiring(&prj,&[connection]);
-    assert!(open.is_empty());assert_eq!(wires.len(),1);assert!(wires[0].length>100.);
+    assert!(open.is_empty());assert_eq!(wires.len(),1);assert!(wires[0].length>100.);assert!(!wires[0].links_one_device());
     let combined=device_end(&prj,&pos,"-X1",&pins);
     assert_eq!(combined.parts,ids);assert_eq!(combined.cores.len(),2);
     let mut other=prj.layout.enclosures[ei].clone();other.id=prj.new_id();other.name="Other".into();
@@ -921,4 +921,19 @@ fn a_frozen_cable_stays_in_a_duct_closed_later() {
     prj.layout.frozen.clear();
     let thawed = Analysis::build(&prj);
     assert!(duct_contents(&prj, &thawed.routing).iter().all(|c| c.runs.iter().all(|r| r.duct != duct)));
+}
+
+#[test]
+fn wires_without_a_way_do_not_hold_up_the_check() {
+    let mut prj = openecraft_core::sample::example("industrial_main_distribution").unwrap();
+    // Without its busbars the devices are left with wires too stiff to turn from one to the next.
+    let busbars = 909;
+    let enclosure = prj.layout.enclosures.iter_mut().find(|e| e.items.iter().any(|i| i.id == busbars)).unwrap();
+    panel::remove_items(enclosure, &[busbars]);
+    let start = std::time::Instant::now();
+    let an = Analysis::build(&prj);
+    let time = start.elapsed();
+    assert_eq!((an.routing.items.len(), an.routing.items.iter().filter(|i| !i.routed()).count()), (139, 6));
+    let limit = openecraft_base::timing::limit(std::time::Duration::from_secs(60));
+    assert!(time < limit, "{time:?}");
 }

@@ -225,17 +225,91 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   sous chaque appareil son porte-étiquette avec le texte de la propriété *Texte de
   l'étiquette* (`device.legend`, lignes séparées par `|`), pour imprimer une porte
   avec ses voyants et commutateurs et des étiquettes lisibles.
+- Les vues d'une page d'implantation se placent automatiquement côte à côte jusqu'au premier
+  changement : une vue déplacée, ajoutée ou supprimée donne à chaque vue sa place, à partir de
+  l'endroit où la page la montre, et *Places automatiques* remet les faces côte à côte. *Ajouter
+  une vue* de l'onglet *Implantation* du ruban ajoute n'importe quelle face, même sans appareil :
+  le toit peut ainsi se trouver au-dessus du fond à côté de la platine. Les vues d'une armoire se
+  déplacent ensemble et ont une même échelle ; une vue *Indépendante* ou déplacée avec Maj bouge
+  seule. Suppr supprime la vue choisie. Commande :
+  `set_mounting_view --view --face --at --scale --independent --region --remove`.
+  Une vue déplacée s'aligne sur les autres, un groupe aussi sur les bords et le milieu de la page
+  et sur le milieu des autres groupes ; Alt désactive cela. *Écart horizontal* et *Écart vertical*
+  gardent l'espace entre les vues d'une armoire à toute échelle (`--horizontal_gap`,
+  `--vertical_gap`).
+  Ctrl choisit plusieurs vues ou plusieurs cotes : un changement dans le volet Propriétés vaut pour toutes.
+  Un clic sur une vue montre ses réglages dans le volet Propriétés ; *Recadrer la vue*
+  montre une partie tracée de la face, par exemple un bornier à plus grande échelle
+  (`--region x,y,width,height`).
+  *Nom de la vue* écrit au-dessus d'une vue, par défaut le nom de la face : un texte propre, ou un
+  texte avec les champs `{default}`, `{view}`, `{enclosure}` et `{scale}` ; *Description* écrit
+  au-dessous (`--title`, `--title_below`).
+  *Ajouter une cote* mesure entre deux points, qui s'accrochent aux coins, aux bords et aux milieux
+  des appareils et des rails : la longueur réelle à toute échelle, déplacée avec la vue
+  (`--dimension x1,y1,x2,y2`). Un clic choisit une cote : elle se déplace par sa ligne et ses
+  extrémités et a son texte, sa hauteur de texte, ses décimales, ses extrémités de ligne, sa couleur et son unité
+  (`set_mounting_dimension`). Les *Cotes hors tout* se placent à gauche et en bas, de l'autre côté ou
+  pas du tout (`--overall_dimensions`, `--overall_width top,8`, `--overall_height right`).
+  Une page peut montrer plusieurs armoires (`--enclosure`) : la même face d'une deuxième se
+  place juste à côté de la première, comme les armoires.
+  Chaque vue a son propre contenu : *Appareils*, *Rails et goulottes*, *Repères* et, sur la plaque
+  de montage, le *Contour de la porte* en tirets (`--hide devices,rails,tags`, `--door_outline`).
+  *Légende* désactive les numéros des petits appareils, qui montrent alors leur repère, réduit à
+  leur taille (`--numbers false`) ; *Hauteur des repères* fixe la hauteur du texte
+  (`--tag_height`). *Orientation des repères* les écrit à l'horizontale, à la verticale ou en
+  *Automatique* : à l'horizontale si le repère tient sur son appareil, réduit au besoin jusqu'à la
+  *Hauteur minimale des repères*, sinon à la verticale, sinon par un numéro (`--tag_orientation`,
+  `--smallest_tag`). Les noms, descriptions et plaques indicatrices ont aussi
+  leur hauteur de texte (`--name_height`, `--description_height`, `--name_color`, `--plate_height` ; `--hide plates`). La légende se fait glisser à sa place (`set_page --tag_legend_at x,y`).
+  *Ajouter une vue de détail* agrandit une zone tracée à la souris en une vue à part, encadrée avec sa lettre
+  dans la vue d'où elle vient (`--region`, `--detail A`).
+  Sans vue choisie, le volet Propriétés liste les vues avec leur place et leur échelle et masque la
+  ligne du bas sur les armoires et l'échelle (*Infos de l'enveloppe*, *Afficher l'échelle* ;
+  `set_page --enclosure_info`, `--show_scale`). Les groupes *Par défaut* contiennent le nom de
+  la vue, les espaces, les réglages des repères, les places des cotes hors tout et l'aspect des cotes pour
+  chaque vue et cote sans réglage propre (`set_mounting_defaults`) ; *Utiliser comme valeur de la
+  page* les reprend de la vue ou de la cote choisie. Paramètres › *Implantation* fixe ce que
+  reçoivent les nouvelles pages.
+  Textes, graphismes, images et cotes de dessin se tracent sur la page, par-dessus les vues ; ils
+  restent en place quand une vue est déplacée. La page ne prend ni symboles ni fils.
 - Pages de vue du modèle (*Nouvelle page de vue du modèle*) : l'armoire, ou avec
   *Juxtaposition entière* les armoires juxtaposées avec elle, dessinée en 3D en polygones
   à ombrage plat, pour que le PDF, le SVG et le DXF montrent l'armoire construite. Une
   page porte plusieurs vues côte à côte à une même échelle (celle de la page ou la plus
-  grande qui tient) : avant, arrière, côté gauche ou droit, dessus ou isométrique,
+  grande qui tient) : avant, arrière, côté gauche ou droit, dessus, dessous ou isométrique,
   chacune avec les portes fermées ou omises (*Portes fermées*), la largeur et la hauteur
   hors tout cotées (*Cotes hors tout*) et, si on le souhaite, placée en un point de la
   page (*Placé*). La première vue peut être coupée, éclatée et porter des cotes
   manuelles. Commandes : `add_page --kind model_view`, `set_page --view --lineup --scale`,
   `set_model_view --view --dir --doors --overall_dimensions --at --remove`.
+  *Avant, dessus et dessous* crée ces trois vues : l'avant à gauche, à côté le dessus
+  au-dessus du dessous.
 - Saut entre un appareil du schéma et son emplacement dans l'implantation d'armoire.
+
+## Cotations et unités
+
+*Espace de montage › Cotation* dessine des cotations sur la face affichée dans la vue de face,
+sur la plaque de montage, les portes, les parois et les plans de montage : **Horizontale**,
+**Verticale** ou **Alignée**. Cliquez sur les deux points, puis à l'emplacement de la
+ligne. Une extrémité s'accroche aux coins, aux bords et au milieu des éléments, à leurs
+perçages et points de montage, à la surface de montage et aux coins de l'armoire, ailleurs
+à la grille. Une extrémité sur un point d'un élément ou de la surface de montage le suit
+quand il est déplacé ou change de taille ; quand l'élément est supprimé, l'extrémité reste
+où elle était.
+
+Un clic sélectionne une cotation. Faites glisser ses extrémités ou sa ligne, modifiez sa
+direction et la distance de sa ligne dans les propriétés, ou supprimez-la avec *Suppr*. Les
+cotations figurent aussi sur les pages d'implantation, avec tout ce qui en est exporté ou
+imprimé.
+
+*Unités de l'implantation* dans les propriétés d'une armoire ou d'une pièce choisit les
+millimètres, les pouces décimaux (`23.62 in`) ou les pouces avec fractions jusqu'à 1/16
+(`23 5/8"`) pour toute l'implantation : ses cotations, *Mesurer* dans le plan de masse, les
+tailles et coordonnées affichées dans les vues 2D et les tailles des pages d'implantation.
+Les champs de saisie des tailles et la vue 3D restent en mm, l'unité enregistrée.
+
+Commandes : `add_panel_dimension`, `edit_panel_dimension`, `delete_panel_dimension`,
+`list_panel_dimensions` et `set_layout_units`.
 
 ## Contrôles de collision et de limites
 
@@ -371,7 +445,13 @@ place sur lui (`leaf`, `leaf_x`) ; l'import les relit.
 Chaque liaison du schéma entre appareils placés est routée depuis son point de
 connexion (appareils tournés, blocs auxiliaires, borne par borne) vers la goulotte à
 laquelle la borne fait face, puis à travers le réseau de goulottes (plus court
-chemin) → liste de fils avec longueurs, fils affichés en 2D / 3D.
+chemin) → liste de fils avec longueurs, fils affichés en 2D / 3D. Un fil entre deux
+points de connexion d'un même appareil placé d'un seul bloc (un pontage sur un relais, un
+pont filaire sur un bornier) n'entre pas dans les goulottes : sa longueur est celle du chemin
+d'un point à l'autre sur l'appareil, plus la réserve de fil. Une règle de routage propre à ce
+fil peut toujours le mener par une goulotte. Avec *Poser les pontages dans les goulottes* dans
+les règles de routage (`jumpers_in_ducts` de `routing_rules`, désactivé dans un nouveau
+projet), tous ces fils passent par les goulottes comme les autres.
 
 **Taux de remplissage des goulottes** : sections des fils routés (avec isolant), des
 câbles et des tubes rapportées à la section intérieure de la goulotte (entre ses
@@ -1660,7 +1740,11 @@ leur rayon de courbure ne le permet.
 
 Un câble entre deux armoires qui ne se trouvent dans aucune salle commune est routé
 dans chacune d'elles jusqu'à l'une de ses entrées de câbles (une note indique que le
-chemin entre elles ne fait pas partie de l'implantation) ; chaque câble prend sa
+chemin entre elles ne fait pas partie de l'implantation). Il est *en partie routé* : la
+longueur de la partie connue figure dans son état, et aucune liste ne la donne comme
+longueur du câble (`list_routing` et `show_route` : `length_mm` est null, `part_length_mm`
+la contient), jusqu'à ce que les deux soient dans une même salle. Il en va de même pour les
+tuyaux. Chaque câble prend sa
 propre entrée lorsqu'il y en a assez qui lui conviennent. Les câbles passant par une
 même bride d'entrée de câbles traversent sa membrane (donnée d'article `Cutout`) côte
 à côte, chacun à sa propre place, espacés de l'épaisseur du câble plus un
@@ -1856,6 +1940,11 @@ où l'autre parcours en passe le plus près, même quand il est posé autrement.
 passage placés avant et après sont les siens. Un point placé sur le tronçon à côté de
 l'autre parcours met fin au suivi : il garde son chemin sous forme de points de passage. Un
 fil ou un câble vers la porte peut en suivre un autre sur la porte, dans l'armoire ou les deux.
+
+Les parcours posés à la main restent où ils sont : quand l'un d'eux est posé autrement, reçoit
+d'autres points de passage ou revient au routage automatique, les autres gardent leur chemin et
+celui qui a changé s'en écarte. Quand un appareil est déplacé, seules les extrémités des fils qui
+y arrivent suivent. Le fichier du projet conserve ces chemins.
 
 Commandes : `add_control_point` et `move_control_point` acceptent `face` (et `z`, de
 combien le point en est écarté) ou `duct` et `side`, `add_control_point` aussi `before` et `slant` ;

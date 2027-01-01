@@ -91,7 +91,7 @@ fn load_current(prj: &Project, tag: &str, kind: Option<FnKind>) -> Option<(f32, 
     let input = chosen.iter().find_map(|p| p.tech_value("Input current").and_then(parse_current)).map(|i| (i, tr("input current of the part").to_string()));
     if matches!(kind, Some(FnKind::Transformer | FnKind::PowerSupply)) {
         // The current of the part is that of the output.
-        let by_va = |p: &Cow<Part>| Some(crate::electrical::value_with_unit(&p.power, "VA")? / parse_voltage(&p.voltage).filter(|u| *u > 0.0)?);
+        let by_va = |p: &Cow<Part>| Some(crate::electrical::value_with_unit(&p.power, "VA")? / crate::units::voltage_size(&p.voltage).filter(|u| *u > 0.0)?);
         return input.or_else(|| chosen.iter().find_map(by_va).map(|i| (i, tr("power and voltage of the part").to_string())));
     }
     let from = if own.any() { tr("rated current set for the device") } else { tr("current of the part") };
@@ -559,8 +559,7 @@ impl Onward {
         }
         let further = |s: &SymbolInst, pin: usize| net(s, pin).filter(|m| !returning(s, pin) && !self.returns.contains(m));
         if crate::ratings::is_contact(prj, s) || kind == Some(FnKind::Meter) {
-            let origin = prj.origin_symbol(&s.sym);
-            let measures = ACROSS.contains(&crate::symbols::iec_equivalent(origin).unwrap_or(origin));
+            let measures = ACROSS.contains(&prj.origin_symbol(&s.sym));
             return draws::beyond(prj, s, p).into_iter().filter_map(|q| further(s, q.pin)).filter(|m| !measures || !self.fed.contains(m)).collect();
         }
         // Its parts may say that it is a load.

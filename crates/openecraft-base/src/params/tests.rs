@@ -134,5 +134,25 @@ fn a_number_no_field_can_hold_is_refused_wherever_it_stands() {
         assert!(e.contains(&format!("{name}: ")) && e.contains("1e+39 is too large"), "{e}");
         assert_eq!(kind_of(&e), ErrorKind::OutOfRange);
     }
-    assert!(check(&params, &map(json!({ "x": f32::MAX, "points": [[-1e38, 1e-300]], "set": { "id": u64::MAX, "text": "1e39" } }))).is_ok());
+    assert!(check(&params, &map(json!({ "x": 1e10, "points": [[-1e10, 1e-300]], "set": { "id": u64::MAX, "text": "1e39" } }))).is_ok());
+}
+
+#[test]
+fn a_number_beyond_the_limit_of_its_name_is_refused_with_the_limit() {
+    use crate::error_kind::{kind_of, ErrorKind};
+    let params = [optional("width", Kind::Num, ""), optional("count", Kind::Int, ""), optional("points", Kind::Points, ""), optional("set", Kind::Object, ""), optional("power", Kind::Num, "")];
+    for (args, message) in [
+        (json!({ "width": 1e9 }), "width: 1000000000.0 is too large (at most 10000000)"),
+        (json!({ "count": u32::MAX }), "count: 4294967295 is too large (at most 1000000)"),
+        (json!({ "points": [[0, 0], [1, -1e30]] }), "points: -1e+30 is too large (at most 10000000000)"),
+        (json!({ "set": { "rows": [{ "length": 1e30 }] } }), "length: 1e+30 is too large (at most 10000000)"),
+    ] {
+        let e = check(&params, &map(args)).unwrap_err();
+        assert!(e.contains(message), "{e}");
+        assert_eq!(kind_of(&e), ErrorKind::OutOfRange);
+    }
+    assert!(check(&params, &map(json!({ "width": 1e7, "count": 1_000_000, "power": 1e30 }))).is_ok());
+    // A plugin that means another kind of number tells its own maximum.
+    let start = |p: Param| check(&[p], &map(json!({ "start": 1_798_700_000_000_i64 })));
+    assert!(start(optional("start", Kind::Int, "").range(0, i64::MAX)).is_ok() && start(optional("start", Kind::Int, "")).is_err());
 }

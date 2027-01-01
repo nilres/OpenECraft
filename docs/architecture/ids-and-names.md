@@ -192,7 +192,8 @@ are the one exception: they are named, not numbered (below).
 - **Sort order apart from the number.** Every item and every node of the tree has a sort key (section
   [Manual order](object-model.md#manual-order)). Dragging an item or a whole group to another place in the Insert center or a library
   changes only its sort key, never its number, so a tree that was not planned ahead can still be put in the right
-  order. Without a sort key, items sort by number.
+  order. Without a sort key, items sort by number. Built for the symbol tree of the Insert center: the keys are
+  `ItemScheme::order` of the numbering scheme ([plan](../roadmap/plans/3-7-item-numbers.md#order-of-the-tree)).
 
 **The shipped numbers (roadmap 3.7, first slice).** The numbers of the shipped items are derived and never stored, so
 project files do not change; the schemes are data of `openecraft_model::item_schemes`, the numbers come from
@@ -201,7 +202,7 @@ symbol set (the standard symbols open; the single-line symbols, NFPA and the nat
 that finds one set shows its trades at the top), each set by trade › area › category (the deeper segments only sort
 the entries), the macros by their category paths.
 
-- **Function definitions** have their number as a column of their table (`functions::ROWS`).
+- **Function definitions** have their number as a column of their table (`model::functions::ROWS`).
 - **Symbols** have frozen numbers in `item_schemes/symbols.tsv`: the number of the definition the symbol was filed
   under (its default definition, or the one the table `FILED` of the example `number_items` names for a symbol whose
   default does not fit it, so that installation, fluid and NFPA symbols lie in their trade), then the symbol in

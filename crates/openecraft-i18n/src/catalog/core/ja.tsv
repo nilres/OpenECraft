@@ -43,6 +43,7 @@ A name expected at the end of the program	プログラムの末尾に名前が�
 A name expected instead of {}	{} ではなく名前が必要です
 A page named {} already exists	{} という名前のページは既に存在します
 A page needs a name	ページには名前が必要です
+A page of the PDF file has no size or is too large	PDF ファイルのページにサイズがないか、大きすぎます
 A pair the current passes through joins connection point {} to itself	電流が通過するペアが接続ポイント {} を同じ接続ポイントにつないでいます
 A pipe run turns at right angles	配管ルートは直角に曲がります
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	規格に基づく検証ではなく計画の補助です。昼光なしで、照明器具の配光と、その表面や家具が反射する光から求めた部屋の維持照度
@@ -66,6 +67,7 @@ A text of {} runs into the title block	{} のテキストが表題欄に入っ�
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	インターロックした電磁接触器による正逆転の三相モーター: 動力回路と制御回路はモーター出力から選定、レポートページは任意
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	スターで始動しデルタで運転する三相モーター: 動力回路と制御回路はモーター出力から選定、レポートページは任意
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	直入れ始動の三相モーター: 動力回路と制御回路はモーター出力から選定、端子図、接続リスト、デバイスリスト、部品表は任意
+A ticked symbol goes into the project with all its variants: tick only the symbols you need of a large library.	選択したシンボルはすべてのバリアントとともにプロジェクトに追加されます。大きなライブラリでは必要なシンボルだけを選択してください。
 A title block needs a name	表題欄には名前が必要です
 A value expected at the end of the program	プログラムの末尾に値が必要です
 A value expected instead of {}	{} ではなく値が必要です
@@ -107,6 +109,7 @@ Align right	右揃え
 Align top	上揃え
 All aspects (with product)	すべてのアスペクト (製品を含む)
 All devices of page {} are in the schematic already	ページ {} のすべてのデバイスはすでに回路図にあります
+American wire gauge	米国ワイヤゲージ (AWG)
 Ammeter	電流計
 Ammeter, reactive current	電流計 (無効電流)
 Ampere	アンペア
@@ -332,7 +335,6 @@ Communication	通信
 Communication and data	通信とデータ
 Communication module	通信モジュール
 Compact enclosure (wall-mounted)	コンパクトエンクロージャー (壁掛け型)
-Comparison schemes	比較スキーム
 Completed	完了済み
 Components must be UL listed or recognized (UL 508A, 29)	部品は UL リステッドまたはレコグナイズドである必要があります (UL 508A、29)
 Compressed air	圧縮空気
@@ -405,6 +407,7 @@ Copy ({}) of the archive of {}	{1} のアーカイブのコピー（{0}）
 Copy ({}) of the archive of {}: {}	{1} のアーカイブのコピー（{0}）：{2}
 Core {}	心線 {}
 Core {} occurs more than once on cable {}	ケーブル {1} に心線 {0} が複数あります
+Cores and cross-section	心線と断面積
 Cores used	使用心線
 Cores × cross-section	心線 × 断面積
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	ページ {} のコーナーがその接続線と合いません：2つの方向にそれぞれ1本の接続線が必要で、その位置に接続点があってはなりません
@@ -418,6 +421,7 @@ Counter switch NO	カウンタースイッチ a接点
 Country of origin	原産国
 Cover	表紙
 Cover and front matter	表紙と前付け
+Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_layout) puts it on the page as texts and a box to change	表紙 {} は組み込みのレイアウトを表示しています – {} ({} › {}、コマンド edit_cover_layout) でテキストと枠としてページに配置し、変更できます
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	表紙、目次、機能と取付場所付きの回路図ページ、デバイスリスト、部品表、端子図、ケーブル図
 Create projects	プロジェクトの作成
 Creation date	作成日
@@ -581,6 +585,7 @@ ECLASS class	ECLASS クラス
 EMC	EMC
 EMC cable gland	EMC ケーブルグランド
 EMC environment	EMC 環境
+EPLAN symbol library (.esl, .epj)	EPLAN シンボルライブラリ (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP 品目マスターと部品表 (CSV)
 ETIM class	ETIM クラス
@@ -664,7 +669,6 @@ Every page but the report pages; the report blocks stay to generate them again	�
 Excel workbook	Excel ブック
 Exhaust {} open to the atmosphere (no silencer)	排気 {} が大気に開放されています (サイレンサーなし)
 Explosion protection marking	防爆表示
-Export profiles	エクスポートプロファイル
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	部品表を品目マスターデータとともにエクスポートし、ERP 番号、価格、在庫、リードタイムをインポートします
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	プリント基板設計用にデバイスとポイントツーポイント接続をエクスポートし、コンポーネントの部品割り当てと説明をインポートします
 Exports the engineering BOM (locations, devices, parts); imports item IDs, revisions and lifecycle states	設計部品表 (取付場所、デバイス、部品) をエクスポートし、アイテム ID、リビジョン、ライフサイクル状態をインポートします
@@ -880,9 +884,12 @@ Hose {} – {} without length	ホース {} – {} に長さがありません
 Hose {} – {}: length {} m shorter than the routed {} m	ホース {} – {}: 長さ {} m が配線ルートの {} m より短くなっています
 Hose {}: different media on its wires ({})	ホース {}: 電線ごとに媒体が異なります ({})
 Hose {}: different nominal sizes on its wires ({})	ホース {}: 電線ごとに呼び径が異なります ({})
+Hose {}: fitting {} ({}) does not fit its size {}	ホース {}: 継手 {} ({}) はホースのサイズ {} に合いません
+Hose {}: fitting {} ({}) does not fit port {} ({})	ホース {}: 継手 {} ({}) はポート {} ({}) に合いません
 Hose {}: length {} m shorter than its 3D route of {} m	ホース {}: 長さ {} m が 3D ルートの {} m より短くなっています
 Hose {}: pressure line {} connected to return / exhaust {}	ホース {}: 圧力ライン {} が戻り / 排気 {} に接続されています
 Hose {}: rated for {} bar, operating pressure {} bar	ホース {}: 定格 {} bar ですが、使用圧力は {} bar です
+Hose {}: size {} does not fit port {} ({})	ホース {}: サイズ {} はポート {} ({}) に合いません
 Hoses	ホース
 Hour	時間
 Hour meter	稼働時間計
@@ -911,7 +918,6 @@ Ik max (A)	Ik max (A)
 Ik max (kA)	Ik max (kA)
 Ik1 min (A)	Ik1 min (A)
 Impact protection (IK)	耐衝撃性 (IK)
-Import schemes	インポートスキーム
 Imported A3 landscape, {} columns	インポートした A3 横、{} 列
 Imported A3 portrait, {} columns	インポートした A3 縦、{} 列
 Imported A4 landscape, {} columns	インポートした A4 横、{} 列
@@ -921,6 +927,8 @@ In engineering	設計中
 In production	製造中
 In the ceiling, along the walls	天井内、壁沿い
 In the floor, along the walls	床内、壁沿い
+Inches, decimal	インチ、小数
+Inches, fractions	インチ、分数
 Incoming supply	受電
 Indicator lamp	表示灯
 Indicator lamp HL (GB)	表示灯 HL (GB)
@@ -931,7 +939,6 @@ Inductive sensor, 2-wire	誘導形センサー (2 線式)
 Inductive sensor, 3-wire	誘導形センサー (3 線式)
 Inductor	インダクター
 Inductor, choke	インダクター、チョーク
-Info	情報
 Initial value	初期値
 Inner wall	内壁
 Inner wall {}, side {}	内壁 {}、{} 側
@@ -1013,6 +1020,7 @@ Kilovolt-ampere	キロボルトアンペア
 Kilowatt	キロワット
 Kilowatt-hour	キロワット時
 Kitchen	キッチン
+L = {}	L = {}
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	ラベリングスキーム (既定: プロジェクトで選択されているスキーム)
 Labeling scheme {} comes from standard {}, further down the list than {}	ラベリングスキーム {} は規格 {} からのもので、リストで {} より下にあります
@@ -1169,6 +1177,7 @@ Meter	メーター
 Meters, current transformers and drives in the main circuit	主回路の計測器、変流器、ドライブ
 Milliampere	ミリアンペア
 Millibar	ミリバール
+Millimetres	ミリメートル
 Millisecond	ミリ秒
 Millivolt	ミリボルト
 Minimum	最小
@@ -1221,7 +1230,6 @@ Motors and drives	モーターとドライブ
 Mounting arrangement	取付形式
 Mounting clearance	取付クリアランス
 Mounting diameter	取付穴径
-Mounting layout	取付図
 Mounting layout pages	取付図ページ
 Mounting marks	取付マーク
 Mounting plane	取付面
@@ -1366,7 +1374,6 @@ Number of switch positions	切替位置の数
 Number of symbols	シンボル数
 Number of undo steps	元に戻す手順の数
 Numbering schemes of the library items	ライブラリ項目の番号体系
-Numbering schemes of the revision index	リビジョン番号の番号体系
 Numbers (1, 2, 3)	数字 (1、2、3)
 OK, Not OK or Not applicable	OK、不合格、該当なし
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	オブジェクトは回路図、概要、図形のいずれかのページにのみコピーされます。ページ {} はそのいずれでもありません
@@ -2092,6 +2099,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	構造識別子 {} が構造管理で定義されていません
 Structure identifier {} must not contain blanks or the signs = + - & # / :	構造識別子 {} に空白や記号 = + - & # / : を含めることはできません
 Structure identifier {} must not contain the reserved character {}	構造識別子 {} に予約文字 {} を含めることはできません
+Structure identifier {} must not have an empty level	構造識別子 {} に空のレベルを含めることはできません
 Structure identifiers	構造識別子
 Structure overview	構造概要
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009 年版のサブクラス: -KF1 リレー、-QA1 電磁接触器、-SF1 押しボタン
@@ -2227,6 +2235,7 @@ The embedded copy of the reference drawing is damaged	参照図面の埋め込�
 The embedded document {} is damaged	埋め込みドキュメント {} が破損しています
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	エクスポートプロファイル {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	観測者の目は床から300 mm以上、天井より下の {} mm にあります
+The file holds no symbols: export the symbol library itself in EPLAN	ファイルにシンボルがありません。EPLAN でシンボルライブラリ自体をエクスポートしてください
 The file is damaged or not a project of Elektroplanung	ファイルが破損しているか、Elektroplanung のプロジェクトではありません
 The file is empty	ファイルが空です
 The file is named after client {}, which has no file {}	ファイルはクライアント {} にちなんで命名されていますが、ファイル {} がありません
@@ -2333,7 +2342,6 @@ The revision is not in review	このリビジョンはレビュー中ではあ�
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	選択されたリビジョンスタイルはプロジェクトのどの規格にもなくなり、適用されません。別のものを選択するか、ファイルを復元してください
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	列盤とポンプのある部屋: 盤の天板のケーブルグランドから給電されるポンプモーター、床置きのポンプとタンク、壁のボールバルブと圧力計、壁の配管ルートに沿って 3D で配線された水回路の DN25 配管。
 The scale must be greater than 0	尺度は 0 より大きくしてください
-The scheme needs a name	スキームには名前が必要です
 The separator of join stays its first argument	join の区切り文字は最初の引数のままです
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	シミュレーションは {} s でステップ {} の途中で停止しました: 回路と PLC プログラムの計算が多すぎます。待ち時間を短くするか、PLC のサイクルを長くしてください
 The slanted walls of {} rooms: they got corners at right angles	{} 部屋の斜めの壁: 直角の角になりました
@@ -2354,6 +2362,7 @@ The working plane has to lie between the floor and the ceiling at {} mm	作業�
 The year of weather does not hold the 8760 hours of a year	年間気象に1年の8760時間がありません
 There is no element at place {}	位置 {} に要素はありません
 There is no mounting rail on the face of the device	機器の面に取付レールがありません
+There is no write access to the folder {}	フォルダー {} への書き込みアクセス権がありません
 Thermal overload relay	サーマルリレー
 Thermal overload relay 1-pole	熱動形過負荷継電器 1 極
 Thermal overload relay 2-pole	熱動形過負荷継電器 2 極
@@ -2371,6 +2380,7 @@ Thermometer / pyrometer	温度計 / 高温計
 This format needs a page	この形式にはページが必要です
 This is subproject {} of {}	これは {1} のサブプロジェクト {0} です
 This project is not a subproject	このプロジェクトはサブプロジェクトではありません
+Thousand circular mils	1000サーキュラーミル
 Through hole	貫通穴
 Through hole with nut	ナット付き貫通穴
 Through-beam receiver, 3-wire	透過形受光器 (3 線式)
@@ -2452,6 +2462,7 @@ Twin ferrule {} mm² {}	ツインフェルール {} mm² {}
 Twin ferrules	ツインフェルール
 Two connection points are named {}.	2 つの接続ポイントの名前が {} です。
 Two connection symbols on page {} lie on the same point	ページ {} の2つの接続シンボルが同じ点にあります
+Two devices of this run would get the tag {}	この番号付けでは 2 つのデバイスがタグ {} になります
 Two pages would get the same name	2 つのページが同じ名前になります
 Two points of an escape route lie on each other	避難経路の2点が重なっています
 Two-way switch (installation)	3 路スイッチ (屋内配線)
@@ -2677,6 +2688,7 @@ orange	橙
 over the door hinge, direct	扉ヒンジ経由、直接
 over the door hinge, via cable ducts	扉ヒンジ経由、配線ダクト経由
 page properties	ページプロパティ
+partly routed: {} mm to the cable entries	一部配線済み: ケーブル引込口まで {} mm
 perceptible	感じる
 pigtail {} mm	ピグテール {} mm
 pilot	パイロット
@@ -2695,6 +2707,10 @@ starts with	で始まる
 suction	吸込
 supply	供給
 terminals {} – {}	端子 {} – {}
+the definition of the library symbol has other connection points	ライブラリシンボルの定義の接続点が異なります
+the library symbol is not in the file	ライブラリシンボルがファイルにありません
+the macro names no library symbol for it	マクロにライブラリシンボルの指定がありません
+this version cannot read the object	このバージョンではオブジェクトを読み込めません
 through cable passages into the neighbouring enclosure	ケーブル貫通口を通って隣のエンクロージャーへ
 turquoise	ターコイズ
 unlimited	制限なし
@@ -2770,6 +2786,7 @@ yellow	黄
 {} is declared twice	{} が 2 回定義されています
 {} is defined twice	{} が 2 回定義されています
 {} is inside the region {} but has another structure	{} は領域 {} の中にありますが、構造が異なります
+{} is joined with {}: the supply is grounded	{} は {} と接続されています: 電源は接地されています
 {} is neither the protective device nor a device of the circuit of {}	{} は保護機器でも {} の回路の機器でもありません
 {} is no ID: an ID is a whole number of a client and a counter	{} は ID ではありません: ID はクライアントとカウンターから成る整数です
 {} is no cabinet: only cabinets have mounting planes	{} はエンクロージャーではありません: 取付面があるのはエンクロージャーだけです
@@ -2826,8 +2843,11 @@ yellow	黄
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} 枚のシートが平面図です: 部屋 {}、ドア {}、機器 {}
 {} single part assignments converted to part lists	単一の部品割り当て {} 件を部品リストに変換しました
 {} stands outside the plot boundary	{} が敷地境界の外にあります
+{} symbol variants the parts of the project wait for are not in the file	プロジェクトの部品に必要な {} 個のシンボルバリアントがファイルにありません
+{} symbols are drawn differently in the project and stay as they are there	{} 個のシンボルはプロジェクトでの図形が異なり、プロジェクトのまま変更されません
 {} symbols or defaults of symbols name a property arrangement that is in no standard of the project any more: assign another one, or restore its file	{} 個のシンボルまたはシンボルの既定値が、プロジェクトのどの規格にもなくなったプロパティ配置を参照しています。別のものを割り当てるか、ファイルを復元してください
 {} symbols show other texts than their property arrangement {} places: place it again at all symbols using it, which keeps texts changed at a symbol	{} 個のシンボルが、プロパティ配置 {} で配置されるものとは異なるテキストを表示しています。使用しているすべてのシンボルに再配置してください。シンボルで変更したテキストは保持されます
+{} symbols the parts of the project wait for are ticked. Import the parts again afterwards to use them.	プロジェクトの部品に必要な {} 個のシンボルを選択しました。使用するには、その後で部品を再度インポートしてください。
 {} symbols, {} wires, {} texts / graphics	シンボル {} 個、電線 {} 本、テキスト / 図形 {} 個
 {} takes a colour written #rrggbb, not {}	{} は #rrggbb 形式の色を受け取ります。{} ではありません
 {} takes a number from {} to {}	{} は {} から {} までの数値を取ります
@@ -2851,6 +2871,7 @@ yellow	黄
 {} {}: bends closer than the bend radius ({} mm)	{} {}: 曲げが曲げ半径 ({} mm) より小さくなっています
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: 経由点の間に半径 {} mm で曲がる余地がありません。経由点なしで配線されます。経由点をもっと離してください。
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: 単線結線図では接続されていますが、回路図では接続されていません
+{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}、MPPトラッカー {}：ストリングの電圧が異なります（{} V と {} V）
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}、MPPトラッカー {}：ストリングは {} A を供給し、使用できる {} A を超えています（出力が制限されます）
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}、MPPトラッカー {}：ストリングの短絡電流は {} A に達し、許容値 {} A を超えています
@@ -3014,7 +3035,11 @@ yellow	黄
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} の厚さは {} mm ですが、{} は最大 {} mm までです
 {}: there is no letter-code class {}	{}: 英字コードのクラス {} はありません
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: 主機能の配置はこれだけです。set_main_function で主機能を別の機能に移すか、delete_device でデバイスを削除してください
+{}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}：電圧降下を {} A で確認しました。これは {} と上流の保護機器の定格電流による最大電流です
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{0}: 電源から {1} までの電圧降下は確認されていません: 最大電流では {2} % で、{3} % を超えています
 {}: voltage drop {} V ({} %) above {} %	{}: 電圧降下 {} V ({} %) が {} % を超えています
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{0}: 電源から {3} までの電圧降下 {1} V ({2} %) が NFPA 70 の合計の推奨値 {4} % を超えています (推奨であり要求ではありません): このケーブルで {5} %、{7} で {6} %
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{0}: 電源から {3} までの電圧降下 {1} V ({2} %) が {4} % を超えています: このケーブルで {5} %、{7} で {6} %
 {}: wire colour {} differs from the potential definition ({})	{}: 電線色 {} が電位定義 ({}) と異なります
 {}: wire without core designation	{}: 心線名称のない電線
 {}: {} ({})	{}: {} ({})
@@ -3039,6 +3064,7 @@ yellow	黄
 {}: {} is not a number	{}: {} は数値ではありません
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} は壁取付用ではありません。レールに取り付けてください
 {}: {} is not one of its choices	{}: {} は選択肢にありません
+{}: {} is too large (at most {})	{}: {} は大きすぎます (最大 {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} は床面から {} … {} mm です (許容 {} … {} mm)
 {}: {} kg on the {} exceed its load of {} kg	{0}: {2} 上の {1} kg は耐荷重 {3} kg を超えています
 {}: {} lies in a restricted placing area of the {}	{0}: {1} は {2} 上の配置禁止領域にあります

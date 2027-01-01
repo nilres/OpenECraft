@@ -454,7 +454,7 @@ impl Session {
             return Err(reason);
         }
         if let Some(h) = &mut self.history {
-            if let Some(reason) = openecraft_core::model::protection::refused(h.committed(), &next, command).or_else(|| openecraft_core::placements::refused(h.committed(), &next)).or_else(|| openecraft_core::collab::held::refused(h.committed(), &next, command)) {
+            if let Some(reason) = openecraft_core::model::protection::refused(h.committed(), &next, command).or_else(|| openecraft_core::release_guard::refused(h.committed(), &next, command, &[])).or_else(|| openecraft_core::placements::refused(h.committed(), &next)).or_else(|| openecraft_core::collab::held::refused(h.committed(), &next, command)) {
                 return Err(reason);
             }
             if let Some(reason) = openecraft_api::removal::ask(self.plugins.removal_checks(), h.committed(), &next).refused {
@@ -712,7 +712,7 @@ impl Session {
         let Some(from) = self.raised_from(target) else { return Ok(()) };
         match self.raise {
             None => Ok(()),
-            Some(Upgrade::Agreed) => openecraft_core::store::keep_original(target, from).map(|_| ()),
+            Some(Upgrade::Agreed) => openecraft_core::store::keep_original(target, from).map(|_| ()).map_err(|e| not_kept(target, &e)),
             Some(_) => Err(not_raised(target, from, self.raised_to())),
         }
     }
@@ -1223,7 +1223,11 @@ impl Session {
         }
         // Without consent the folder of an older format stays as it is: `write_back` names what to do.
         let path = path.clone();
-        if self.keep_original(&path).is_err() {
+        if let Err(why) = self.keep_original(&path) {
+            // With consent the original could not be kept.
+            if self.not_written().is_none() {
+                self.warnings.push(why);
+            }
             return;
         }
         for _ in 0..FOREIGN_TRIES {
@@ -1787,6 +1791,19 @@ impl Session {
         self.warnings.push(warning);
     }
 
+    /// Reads another project only to read it ([`openecraft_core::projects::peek`]); what became of the changes only the
+    /// journal of a project folder holds is a warning.
+    pub fn read_project(&mut self, path: &Path) -> Result<Project, String> {
+        let read = openecraft_core::projects::peek(path)?;
+        self.warn_of(path, read.notes);
+        Ok(read.project)
+    }
+
+    /// Warnings about the project at `path`.
+    pub fn warn_of(&mut self, path: &Path, notes: Vec<String>) {
+        self.warnings.extend(notes.iter().map(|note| format!("{}: {note}", path.display())));
+    }
+
     /// The warnings of the last tool for its answer: a change of the project that could not be recorded after a file was
     /// written, pages of report blocks that could not follow a command, or what the writer of the revision lines has to
     /// tell (a lock taken over, lines given up).
@@ -2173,19 +2190,6 @@ impl Drop for Session {
     }
 }
 
-/// Reads a project file, the index of a split project or an archive (`true`), only to read
-/// it: a project folder gets no open cache and is not remembered for a save.
-pub fn read_project(path: &Path) -> Result<(Project, Conversion, bool), String> {
-    openecraft_core::projects::peek_path(path)
-}
-
-/// [`read_project`] of a project written over next (`vault_open`, `convert_project` in place):
-/// the files of a project folder are remembered for the save that follows, its open cache is
-/// not written ([`openecraft_core::projects::read_path`]).
-pub fn read_project_to_write(path: &Path) -> Result<(Project, Conversion, bool), String> {
-    openecraft_core::projects::read_path(path)
-}
-
 /// The fixups after every change of a tool: devices placed in any way get their hidden id now (project folders), so it
 /// stays the same in every write; library items added, removed or renamed get and keep their ids, as in the editor.
 fn fixups(prj: &mut Project, folder: bool, history: Option<&History>) {
@@ -2226,7 +2230,12 @@ fn no_project() -> String {
 /// Keeps the original of a project of an older format before it is written over
 /// ([`openecraft_core::store::backup_original`]).
 pub fn backup_original(path: &Path, conv: &Conversion) -> Result<(), String> {
-    openecraft_core::store::backup_original(path, conv, None).map(|_| ())
+    openecraft_core::store::backup_original(path, conv, None).map(|_| ()).map_err(|e| not_kept(path, &e))
+}
+
+/// The original of the project at `path` cannot be kept (`why`): it is not written, and what to do instead.
+pub fn not_kept(path: &Path, why: &str) -> String {
+    tr_fmt!("{} is not written, as its original cannot be kept beside it: {}. Write the project to another folder: give save_project a path or convert_project an output there", path.display(), why)
 }
 
 /// Replays the lines of the journal of the project folder of `manifest` that its files lack
@@ -2236,18 +2245,12 @@ pub fn backup_original(path: &Path, conv: &Conversion) -> Result<(), String> {
 /// project puts the replayed changes into the files ([`drop_replayed`]).
 fn replay_journal(manifest: &Path, prj: &mut Project) -> Option<(Option<Project>, replay::Replayed)> {
     let dir = manifest.parent()?;
-    let mut pending = replay::pending(&openecraft_core::fsys::Native, dir).ok().filter(|p| !p.is_empty() || p.has_live())?;
-    let foreign = changed_elsewhere(manifest);
-    prj.normalize();
-    if foreign {
-        pending.judge(prj, &|before, after, line| gate(&Rights::default(), before, after, line));
-    }
-    let base = prj.clone();
-    let replayed = pending.replay(prj, foreign);
+    let pending = replay::pending(&openecraft_core::fsys::Native, dir).ok().filter(|p| !p.is_empty() || p.has_live())?;
+    let (base, replayed) = openecraft_core::projects::replay_over(manifest, pending, prj);
     if !replayed.report.other.is_empty() {
         log::warn!("the operation journal of {} creates objects under ids the files have for others or elsewhere: {:?}", dir.display(), replayed.report.other);
     }
-    Some((replayed.report.changed().then_some(base), replayed))
+    Some((base, replayed))
 }
 
 /// Why the step of `line`, made again on files another program changed, may not go in for a user with `rights`.
@@ -2350,7 +2353,7 @@ fn until_let_in<T>(client: &local::Client, wait: Duration, ask: impl Fn() -> Res
 
 /// The folder `dir` holds the replayed changes up to `seq`: the number is recorded as folded
 /// and the replayed segments go. Best effort: the lines left are applied already at the next replay.
-fn drop_replayed(dir: &Path, segments: &[String], seq: u64) {
+pub(crate) fn drop_replayed(dir: &Path, segments: &[String], seq: u64) {
     let fs = openecraft_core::fsys::Native;
     let _turn = openecraft_core::store::fold::turn(&fs, dir);
     let Ok(folded) = journal::folded_seq(&fs, dir) else { return };

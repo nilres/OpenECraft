@@ -99,6 +99,7 @@ Compressors	Kompressorer
 Condensate drain	Kondensavledare
 Connect to a parts server	Anslut till en artikelserver
 Connection splicer / line connector	Ledningsfördelare / ledningsskarv
+Connections of the EPLAN macro missing in its symbols: {}	Anslutningar i EPLAN-makrot som saknas i dess symboler: {}
 Contact block	Kontaktblock
 Contact insert	Kontaktinsats
 Contactors	Kontaktorer
@@ -524,6 +525,7 @@ Switch NO	Strömställare slutande
 Switching jumper	Kopplingsbygel
 Switching lock	Kopplingsspärr
 Swivel drives	Vriddon
+Symbols of the EPLAN macro without connections that are not drawn: {}	Symboler i EPLAN-makrot utan anslutningar som inte ritas: {}
 System monitoring	Systemövervakning
 Temperature sensors	Temperaturgivare
 Terminal label	Plintmärkning
@@ -651,6 +653,7 @@ access denied – check the personal access token	åtkomst nekad – kontrollera
 by file name	efter filnamn
 changed, not saved	ändrad, inte sparad
 connection failed: {}	anslutningen misslyckades: {}
+connection points without designation: {}	anslutningspunkter utan beteckning: {}
 directory:group	katalog:grupp
 from the name	från namnet
 ldap:// or ldaps://, with the port if it is not the usual one	ldap:// eller ldaps://, med porten om den inte är den vanliga
@@ -667,7 +670,6 @@ unchanged if empty	oförändrat om tomt
 unexpected answer: {}	oväntat svar: {}
 you	du
 {} ({}, {})	{} ({}, {})
-{} connections of the EPLAN macro are missing in its symbols	{} anslutningar i EPLAN-makrot saknas i dess symboler
 {} has no checksum in SHA256SUMS	{} har ingen kontrollsumma i SHA256SUMS
 {} parts in {} catalogs, revision {}	{} artiklar i {} kataloger, revision {}
 {} parts, {} catalogs, {}	{} artiklar, {} kataloger, {}

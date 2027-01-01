@@ -236,7 +236,8 @@ pub fn delete_completely(prj: &mut Project, items: &[(usize, u64)], symbols: &[(
         }
         if func == Some(Func::Terminal) {
             gone_symbols.extend(placed_as(prj, &s.tag, s.id));
-            if let Some((ei, it)) = panel::locate_symbol(prj, s).filter(|(_, it)| !it.terminal.is_empty()) {
+            // An upper level goes without the block it stands on, which is another terminal's.
+            if let Some((ei, it)) = panel::locate_symbol(prj, s).filter(|(_, it)| !it.terminal.is_empty() && it.terminal == s.label) {
                 gone_items.insert((ei, it.id));
                 gone_symbols.extend(symbols_of(prj, ei, it));
             }
@@ -265,7 +266,7 @@ fn delete(prj: &mut Project, tags: &BTreeSet<String>, mut items: BTreeSet<(usize
         let page = &prj.pages[pi];
         let ids: BTreeSet<u64> = symbols.iter().filter(|g| g.0 == pi).map(|g| g.1).collect();
         let n = page.symbols.iter().filter(|s| ids.contains(&s.id)).count();
-        if !page.is_editable() {
+        if !prj.page_editable(page) {
             done.kept += n;
         } else if n > 0 {
             prj.pages[pi].symbols.retain(|s| !ids.contains(&s.id));

@@ -43,6 +43,7 @@ A name expected at the end of the program	프로그램 끝에 이름이 필요�
 A name expected instead of {}	{} 대신 이름이 필요합니다
 A page named {} already exists	이름이 {}인 페이지가 이미 있습니다
 A page needs a name	페이지에는 이름이 필요합니다
+A page of the PDF file has no size or is too large	PDF 파일의 페이지에 크기가 없거나 너무 큽니다
 A pair the current passes through joins connection point {} to itself	전류가 통과하는 쌍이 연결 지점 {}을(를) 자기 자신과 연결합니다
 A pipe run turns at right angles	배관 경로는 직각으로 꺾입니다
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	계획 보조 도구이며 규격에 따른 검증이 아닙니다: 주광 없이, 조명기구의 배광과 표면 및 가구가 반사하는 빛으로 구한 방의 유지 조도
@@ -66,6 +67,7 @@ A text of {} runs into the title block	{}의 텍스트가 표제란에 들어갑
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	인터록된 접촉기로 양방향 운전하는 3상 모터: 모터 전력에 따라 선정한 전력 회로와 제어 회로, 선택적 보고서 페이지
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	스타로 기동하고 델타로 운전하는 3상 모터: 모터 전력에 따라 선정한 전력 회로와 제어 회로, 선택적 보고서 페이지
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	직입 기동하는 3상 모터: 모터 전력에 따라 선정한 전력 회로와 제어 회로, 선택적 단자 다이어그램, 연결 목록, 장치 목록 및 자재 명세서
+A ticked symbol goes into the project with all its variants: tick only the symbols you need of a large library.	선택한 심볼은 모든 변형과 함께 프로젝트에 추가됩니다. 큰 라이브러리에서는 필요한 심볼만 선택하십시오.
 A title block needs a name	표제란에는 이름이 필요합니다
 A value expected at the end of the program	프로그램 끝에 값이 필요합니다
 A value expected instead of {}	{} 대신 값이 필요합니다
@@ -107,6 +109,7 @@ Align right	오른쪽 맞춤
 Align top	위쪽 맞춤
 All aspects (with product)	모든 측면(제품 포함)
 All devices of page {} are in the schematic already	{} 페이지의 모든 장치가 이미 회로도에 있습니다
+American wire gauge	미국 전선 규격(AWG)
 Ammeter	전류계
 Ammeter, reactive current	전류계, 무효 전류
 Ampere	암페어
@@ -333,7 +336,6 @@ Communication	통신
 Communication and data	통신 및 데이터
 Communication module	통신 모듈
 Compact enclosure (wall-mounted)	소형 외함(벽면 장착)
-Comparison schemes	비교 스키마
 Completed	완료됨
 Components must be UL listed or recognized (UL 508A, 29)	부품은 UL 등록(listed) 또는 인정(recognized)을 받아야 합니다(UL 508A, 29)
 Compressed air	압축 공기
@@ -406,6 +408,7 @@ Copy ({}) of the archive of {}	{1} 아카이브의 사본({0})
 Copy ({}) of the archive of {}: {}	{1} 아카이브의 사본({0}): {2}
 Core {}	심선 {}
 Core {} occurs more than once on cable {}	케이블 {1}에 심선 {0}이(가) 두 번 이상 있습니다
+Cores and cross-section	심선 및 단면적
 Cores used	사용된 심선
 Cores × cross-section	심선 × 단면적
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	페이지 {}의 모서리가 연결선과 맞지 않습니다: 두 방향에 각각 하나의 연결선이 필요하며 그 지점에 접속점이 없어야 합니다
@@ -419,6 +422,7 @@ Counter switch NO	카운터 스위치 a접점
 Country of origin	원산지
 Cover	표지
 Cover and front matter	표지 및 앞부분
+Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_layout) puts it on the page as texts and a box to change	표지 {}은(는) 기본 제공 레이아웃을 표시합니다 – {} ({} › {}, 명령 edit_cover_layout)을(를) 사용하면 변경할 수 있는 텍스트와 상자로 페이지에 배치됩니다
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	표지, 목차, 기능 및 위치가 있는 회로도 페이지, 장치 목록, 부품 목록, 단자 및 케이블 다이어그램
 Create projects	프로젝트 만들기
 Creation date	작성 날짜
@@ -578,6 +582,7 @@ ECLASS class	ECLASS 클래스
 EMC	EMC
 EMC cable gland	EMC 케이블 글랜드
 EMC environment	EMC 환경
+EPLAN symbol library (.esl, .epj)	EPLAN 심볼 라이브러리 (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP 품목 마스터 및 부품 목록(CSV)
 ETIM class	ETIM 클래스
@@ -661,7 +666,6 @@ Every page but the report pages; the report blocks stay to generate them again	�
 Excel workbook	Excel 통합 문서
 Exhaust {} open to the atmosphere (no silencer)	배기 {}이(가) 대기에 개방됨(소음기 없음)
 Explosion protection marking	방폭 표시
-Export profiles	내보내기 프로필
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	품목 마스터 데이터와 함께 부품 목록을 내보내고, ERP 번호, 가격, 재고 및 리드 타임을 가져옵니다
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	PCB 설계를 위해 장치와 점대점 연결을 내보내고, 구성 요소의 부품 할당과 설명을 가져옵니다
 Exports the engineering BOM (locations, devices, parts); imports item IDs, revisions and lifecycle states	엔지니어링 BOM(위치, 장치, 부품)을 내보내고, 품목 ID, 개정 및 수명 주기 상태를 가져옵니다
@@ -878,9 +882,12 @@ Hose {} – {} without length	길이 없는 호스 {} – {}
 Hose {} – {}: length {} m shorter than the routed {} m	호스 {0} – {1}: 길이 {2} m가 배선 경로 {3} m보다 짧음
 Hose {}: different media on its wires ({})	호스 {}: 전선마다 매체가 다름({})
 Hose {}: different nominal sizes on its wires ({})	호스 {}: 전선마다 호칭경이 다름({})
+Hose {}: fitting {} ({}) does not fit its size {}	호스 {}: 피팅 {}({})이(가) 호스 크기 {}에 맞지 않습니다
+Hose {}: fitting {} ({}) does not fit port {} ({})	호스 {}: 피팅 {}({})이(가) 포트 {}({})에 맞지 않습니다
 Hose {}: length {} m shorter than its 3D route of {} m	호스 {0}: 길이 {1} m가 3D 경로 {2} m보다 짧음
 Hose {}: pressure line {} connected to return / exhaust {}	호스 {0}: 압력 라인 {1}이(가) 리턴 / 배기 {2}에 연결됨
 Hose {}: rated for {} bar, operating pressure {} bar	호스 {0}: 정격 {1} bar, 작동 압력 {2} bar
+Hose {}: size {} does not fit port {} ({})	호스 {}: 크기 {}이(가) 포트 {}({})에 맞지 않습니다
 Hoses	호스
 Hour	시간
 Hour meter	운전 시간계
@@ -909,7 +916,6 @@ Ik max (A)	Ik max (A)
 Ik max (kA)	Ik max (kA)
 Ik1 min (A)	Ik1 min (A)
 Impact protection (IK)	내충격성(IK)
-Import schemes	가져오기 구성표
 Imported A3 landscape, {} columns	가져온 A3 가로, {}열
 Imported A3 portrait, {} columns	가져온 A3 세로, {}열
 Imported A4 landscape, {} columns	가져온 A4 가로, {}열
@@ -919,6 +925,8 @@ In engineering	설계 중
 In production	생산 중
 In the ceiling, along the walls	천장 안, 벽을 따라
 In the floor, along the walls	바닥 안, 벽을 따라
+Inches, decimal	인치, 소수
+Inches, fractions	인치, 분수
 Incoming supply	인입 전원
 Indicator lamp	표시등
 Indicator lamp HL (GB)	표시등 HL(GB)
@@ -929,7 +937,6 @@ Inductive sensor, 2-wire	유도형 센서, 2선식
 Inductive sensor, 3-wire	유도형 센서, 3선식
 Inductor	인덕터
 Inductor, choke	인덕터, 초크
-Info	정보
 Initial value	초기값
 Inner wall	내벽
 Inner wall {}, side {}	내벽 {}, {} 면
@@ -999,6 +1006,7 @@ Key switch NO	키 스위치 a접점
 Key switch NO, latching	키 스위치 a접점, 래칭
 Keywords	키워드
 Kitchen	주방
+L = {}	L = {}
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	라벨링 스키마(기본값: 프로젝트에서 선택한 스키마)
 Labeling scheme {} comes from standard {}, further down the list than {}	라벨링 스키마 {}은(는) 표준 {}에서 왔으며, 목록에서 {}보다 아래에 있습니다
@@ -1155,6 +1163,7 @@ Meters, current transformers and drives in the main circuit	주회로의 계측�
 Metric horsepower	미터법 마력
 Milliampere	밀리암페어
 Millibar	밀리바
+Millimetres	밀리미터
 Millisecond	밀리초
 Millivolt	밀리볼트
 Minimum	최소
@@ -1207,7 +1216,6 @@ Motors and drives	모터 및 드라이브
 Mounting arrangement	장착 형식
 Mounting clearance	장착 이격 거리
 Mounting diameter	장착 직경
-Mounting layout	장착 레이아웃
 Mounting layout pages	패널 레이아웃 페이지
 Mounting marks	장착 표시
 Mounting plane	장착면
@@ -1352,7 +1360,6 @@ Number of switch positions	스위치 위치 수
 Number of symbols	심볼 수
 Number of undo steps	실행 취소 단계 수
 Numbering schemes of the library items	라이브러리 항목의 번호 체계
-Numbering schemes of the revision index	개정 번호의 번호 매기기 구성표
 Numbers (1, 2, 3)	숫자(1, 2, 3)
 OK, Not OK or Not applicable	OK, 불합격 또는 해당 없음
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	개체는 회로도, 개요 또는 그래픽 페이지에만 복사됩니다. 페이지 {}은(는) 그중 어느 것도 아닙니다
@@ -2073,6 +2080,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	구조 식별자 {}이(가) 구조 관리에 정의되어 있지 않습니다
 Structure identifier {} must not contain blanks or the signs = + - & # / :	구조 식별자 {}에는 공백이나 기호 = + - & # / :를 사용할 수 없습니다
 Structure identifier {} must not contain the reserved character {}	구조 식별자 {}에는 예약 문자 {}를 사용할 수 없습니다
+Structure identifier {} must not have an empty level	구조 식별자 {}에는 빈 레벨을 사용할 수 없습니다
 Structure identifiers	구조 식별자
 Structure overview	구조 개요
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009년판 하위 클래스: -KF1 릴레이, -QA1 접촉기, -SF1 푸시 버튼
@@ -2208,6 +2216,7 @@ The embedded copy of the reference drawing is damaged	참조 도면의 포함된
 The embedded document {} is damaged	포함된 문서 {}이(가) 손상되었습니다
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	내보내기 프로필 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	관찰자의 눈은 바닥에서 300 mm 이상, 천장 아래 {} mm에 있어야 합니다
+The file holds no symbols: export the symbol library itself in EPLAN	파일에 심볼이 없습니다. EPLAN에서 심볼 라이브러리 자체를 내보내십시오
 The file is damaged or not a project of Elektroplanung	파일이 손상되었거나 Elektroplanung 프로젝트가 아닙니다
 The file is empty	파일이 비어 있습니다
 The file is named after client {}, which has no file {}	파일 이름은 클라이언트 {}을(를) 따르지만 파일 {}이(가) 없습니다
@@ -2314,7 +2323,6 @@ The revision is not in review	개정이 검토 중이 아닙니다
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	선택한 개정 스타일이 더 이상 프로젝트의 어느 표준에도 없어 적용되지 않습니다. 다른 것을 선택하거나 파일을 복원하십시오
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	열 배치와 펌프가 있는 방: 외함 지붕의 케이블 글랜드를 통해 전원을 받는 펌프 모터, 바닥에 놓인 펌프와 탱크, 벽의 볼 밸브와 압력계, 벽의 배관 경로를 따라 3D로 배선된 물 회로의 DN25 배관.
 The scale must be greater than 0	축척은 0보다 커야 합니다
-The scheme needs a name	스키마에는 이름이 필요합니다
 The separator of join stays its first argument	join의 구분 기호는 첫 번째 인수로 유지됩니다
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	시뮬레이션이 {} s에서 단계 {} 중에 중단되었습니다: 회로와 PLC 프로그램이 계산할 것이 너무 많습니다. 더 짧게 기다리거나 PLC 사이클을 늘리세요
 The slanted walls of {} rooms: they got corners at right angles	방 {}개의 경사진 벽: 직각 모서리가 되었습니다
@@ -2335,6 +2343,7 @@ The working plane has to lie between the floor and the ceiling at {} mm	작업�
 The year of weather does not hold the 8760 hours of a year	연간 기상에 한 해 8760시간이 모두 있지 않습니다
 There is no element at place {}	위치 {}에 요소가 없습니다
 There is no mounting rail on the face of the device	기기의 면에 장착 레일이 없습니다
+There is no write access to the folder {}	폴더 {}에 대한 쓰기 권한이 없습니다
 Thermal overload relay	열동형 과부하 계전기
 Thermal overload relay 1-pole	열동형 과부하 릴레이 1극
 Thermal overload relay 2-pole	열동형 과부하 릴레이 2극
@@ -2352,6 +2361,7 @@ Thermometer / pyrometer	온도계 / 고온계
 This format needs a page	이 형식에는 페이지가 필요합니다
 This is subproject {} of {}	{1}의 하위 프로젝트 {0}입니다
 This project is not a subproject	이 프로젝트는 하위 프로젝트가 아닙니다
+Thousand circular mils	1000 원형 밀
 Through hole	관통 구멍
 Through hole with nut	너트 체결 관통 구멍
 Through-beam receiver, 3-wire	투과형 수광기, 3선식
@@ -2433,6 +2443,7 @@ Twin ferrule {} mm² {}	이중 페룰 {} mm² {}
 Twin ferrules	이중 페룰
 Two connection points are named {}.	두 연결 지점의 이름이 {}입니다.
 Two connection symbols on page {} lie on the same point	페이지 {}의 두 연결 기호가 같은 지점에 있습니다
+Two devices of this run would get the tag {}	이 번호 지정에서 두 장치가 태그 {}을(를) 받게 됩니다
 Two pages would get the same name	두 페이지가 같은 이름을 갖게 됩니다
 Two points of an escape route lie on each other	피난 경로의 두 점이 겹칩니다
 Two-way switch (installation)	3로 스위치(옥내 배선)
@@ -2658,6 +2669,7 @@ orange	주황
 over the door hinge, direct	도어 힌지 경유, 직접
 over the door hinge, via cable ducts	도어 힌지 경유, 케이블 덕트 경유
 page properties	페이지 속성
+partly routed: {} mm to the cable entries	일부만 배선 경로 지정됨: 케이블 인입구까지 {} mm
 perceptible	느껴짐
 pigtail {} mm	피그테일 {} mm
 pilot	파일럿
@@ -2676,6 +2688,10 @@ starts with	시작 문자
 suction	흡입
 supply	공급
 terminals {} – {}	단자 {} – {}
+the definition of the library symbol has other connection points	라이브러리 심볼의 정의에 다른 연결점이 있음
+the library symbol is not in the file	라이브러리 심볼이 파일에 없음
+the macro names no library symbol for it	매크로에 라이브러리 심볼이 지정되어 있지 않음
+this version cannot read the object	이 버전에서는 개체를 읽을 수 없음
 through cable passages into the neighbouring enclosure	케이블 통로를 통해 인접 외함으로
 turquoise	청록
 unlimited	무제한
@@ -2751,6 +2767,7 @@ yellow	노랑
 {} is declared twice	{}이(가) 두 번 선언되었습니다
 {} is defined twice	{}이(가) 두 번 정의됨
 {} is inside the region {} but has another structure	{}은(는) 영역 {} 안에 있지만 구조가 다릅니다
+{} is joined with {}: the supply is grounded	{}이(가) {}와(과) 연결되어 있습니다: 전원이 접지되어 있습니다
 {} is neither the protective device nor a device of the circuit of {}	{}은(는) 보호 장치도 아니고 {} 회로의 장치도 아닙니다
 {} is no ID: an ID is a whole number of a client and a counter	{}은(는) ID가 아닙니다: ID는 클라이언트와 카운터로 이루어진 정수입니다
 {} is no cabinet: only cabinets have mounting planes	{}은(는) 외함이 아님: 외함에만 장착면이 있음
@@ -2807,8 +2824,11 @@ yellow	노랑
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	시트 {}개가 평면도입니다: 방 {}개, 문 {}개, 장치 {}개
 {} single part assignments converted to part lists	단일 부품 할당 {}개를 부품 목록으로 변환했습니다
 {} stands outside the plot boundary	{}이(가) 부지 경계 밖에 있습니다
+{} symbol variants the parts of the project wait for are not in the file	프로젝트의 부품에 필요한 심볼 변형 {}개가 파일에 없습니다
+{} symbols are drawn differently in the project and stay as they are there	심볼 {}개는 프로젝트에서 다르게 그려져 있으며 그대로 유지됩니다
 {} symbols or defaults of symbols name a property arrangement that is in no standard of the project any more: assign another one, or restore its file	심볼 또는 심볼 기본값 {}개가 더 이상 프로젝트의 어느 표준에도 없는 속성 배치를 가리킵니다. 다른 것을 지정하거나 파일을 복원하십시오
 {} symbols show other texts than their property arrangement {} places: place it again at all symbols using it, which keeps texts changed at a symbol	심볼 {}개가 속성 배치 {}에서 배치하는 것과 다른 텍스트를 표시합니다. 이를 사용하는 모든 심볼에 다시 배치하십시오. 심볼에서 변경한 텍스트는 유지됩니다
+{} symbols the parts of the project wait for are ticked. Import the parts again afterwards to use them.	프로젝트의 부품에 필요한 심볼 {}개가 선택되었습니다. 사용하려면 이후 부품을 다시 가져오십시오.
 {} symbols, {} wires, {} texts / graphics	심볼 {}개, 전선 {}개, 텍스트 / 그래픽 {}개
 {} takes a colour written #rrggbb, not {}	{}은(는) #rrggbb 형식의 색을 받습니다. {}이(가) 아닙니다
 {} takes a number from {} to {}	{}에는 {}부터 {}까지의 숫자가 필요합니다
@@ -2832,6 +2852,7 @@ yellow	노랑
 {} {}: bends closer than the bend radius ({} mm)	{} {}: 굽힘이 굽힘 반경({} mm)보다 작음
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: 경유점 사이에 반경 {} mm로 굽을 공간이 없음. 경유점 없이 배선됩니다. 경유점 간격을 더 늘리십시오.
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: 단선도에서는 연결되어 있지만 회로도에서는 연결되어 있지 않습니다
+{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP 트래커 {}: 스트링 전압이 다릅니다 ({} V 및 {} V)
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP 트래커 {}: 스트링이 {} A를 공급하여 사용 가능한 {} A를 초과합니다 (출력 제한)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP 트래커 {}: 스트링 단락 전류가 {} A로 허용치 {} A를 초과합니다
@@ -2995,7 +3016,11 @@ yellow	노랑
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {}의 두께는 {} mm이며, {}은(는) 최대 {} mm까지 가공합니다
 {}: there is no letter-code class {}	{}: 문자 코드 클래스 {}이(가) 없습니다
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: 주 기능의 유일한 배치입니다. set_main_function으로 역할을 옮기거나 delete_device로 장치를 삭제하십시오
+{}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: 전압 강하를 {} A로 확인했습니다. 이는 {} 및 상위 보호 장치의 정격 전류에 따른 최대 전류입니다
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{0}: 전원에서 {1}까지의 전압 강하가 확인되지 않음: 최대 전류에서 {2} %로 {3} %를 초과함
 {}: voltage drop {} V ({} %) above {} %	{0}: 전압 강하 {1} V({2} %)가 {3} %를 초과함
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{0}: 전원에서 {3}까지의 전압 강하 {1} V({2} %)가 NFPA 70의 전체 권장값 {4} %를 초과함(권장 사항이며 요구 사항이 아님): 이 케이블에서 {5} %, {7}에서 {6} %
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{0}: 전원에서 {3}까지의 전압 강하 {1} V({2} %)가 {4} %를 초과함: 이 케이블에서 {5} %, {7}에서 {6} %
 {}: wire colour {} differs from the potential definition ({})	{0}: 전선 색상 {1}이(가) 전위 정의({2})와 다릅니다
 {}: wire without core designation	{}: 심선 명칭 없는 전선
 {}: {} ({})	{}: {}({})
@@ -3019,6 +3044,7 @@ yellow	노랑
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {}은(는) 장착 레일용이지만 플레이트에 직접 장착되어 있습니다
 {}: {} is not a number	{}: {}은(는) 숫자가 아닙니다
 {}: {} is not one of its choices	{}: {}은(는) 선택 항목에 없습니다
+{}: {} is too large (at most {})	{}: {}이(가) 너무 큽니다 (최대 {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {}이(가) 바닥에서 {} … {} mm 높이에 있습니다. 허용 {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg이(가) {}의 허용 하중 {} kg을 초과합니다
 {}: {} lies in a restricted placing area of the {}	{0}: {1}이(가) {2}의 배치 금지 영역에 있습니다

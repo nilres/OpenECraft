@@ -17,6 +17,8 @@ pub use crate::model::manufacturing::{Method, OpKind, Operation, Strategy};
 #[derive(Clone, Debug, PartialEq)]
 pub struct Plan {
     pub enclosure: String,
+    /// The enclosure in file names ([`super::program_stem`]).
+    pub stem: String,
     pub face: Face,
     /// The leaf of a door of several leaves.
     pub leaf: Option<usize>,
@@ -226,7 +228,7 @@ pub fn plan(prj: &Project, enc: usize, sheet: impl Into<Sheet>, m: &Machine, s: 
         }
     }
     let Builder { ops, problems, .. } = b;
-    let mut out = Plan { enclosure: e.name.clone(), face, leaf: sheet.leaf, sheet: sheet.key(e), machine: m.id.clone(), width: fw, height: fh, thickness: t, ops: order(ops, m, s.optimize), travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems };
+    let mut out = Plan { enclosure: e.name.clone(), stem: super::program_stem(prj, enc), face, leaf: sheet.leaf, sheet: sheet.key(e), machine: m.id.clone(), width: fw, height: fh, thickness: t, ops: order(ops, m, s.optimize), travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems };
     estimate(&mut out, m);
     out
 }

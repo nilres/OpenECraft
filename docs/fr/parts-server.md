@@ -148,7 +148,14 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   du serveur ; sans lui rien ne peut être téléversé) et les droits de l'utilisateur qui l'a
   téléversé. `--master-data <dossier>` donne à l'import un dossier d'exports de
   bibliothèques de symboles EPLAN (.esl) pour les symboles que les macros ne font que
-  nommer ; le serveur ne fournit pas de telles données. `--max-upload-gb` change la
+  nommer ; le serveur ne fournit pas de telles données.
+  La même page liste ces bibliothèques sous
+  *Bibliothèques de symboles EPLAN* (`GET /api/v1/master-data`) : quiconque peut modifier
+  les catalogues de tout le serveur téléverse d'autres exports (`POST ?name=`, gardés dans
+  le dossier `<data>.master-data`), active ou désactive chacune pour les imports
+  (`PUT ?id=&enabled=`) et supprime celles téléversées (`DELETE ?id=`) ; une bibliothèque
+  téléversée passe avant celle du même nom du dossier.
+  `--max-upload-gb` change la
   limite ; un proxy inverse devant le serveur doit laisser passer des requêtes de cette
   taille.
 - Utilisateurs : les lecteurs gardent des favoris, les fabricants modifient les articles et
@@ -226,8 +233,10 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   caractères, les autres champs au plus 256 (description, note, caractéristiques
   techniques, homologations et fiche technique 20000), le catalogue qu'un article nomme
   doit exister, et un import refuse un fichier qui contient deux fois un numéro d'article.
-  Un `/` dans le numéro est conservé (`TB.LNPG/M63`) ; un `\`, un `/` au début ou à la
-  fin, `//` et un segment de chemin `.` ou `..` sont refusés. Lorsque le fabricant a un
+  Un `/` dans le numéro est conservé (`TB.LNPG/M63`, `PXC.0825670:/` ; `PXC.0825670` et `PXC.0825670:/` sont deux articles) ; un `\`, un `/`
+  au début ou à la fin, `//` et un segment de chemin `.` ou `..` le sont aussi, parce
+  que le fichier de l'article les écrit en `%XX`. Un numéro vide, un numéro fait de points seulement, un caractère de
+  commande et des espaces au début ou à la fin sont refusés. Lorsque le fabricant a un
   code connu, le numéro commence par ce code. Un serveur des articles partagés exige aussi
   un numéro de commande et un numéro de type, et le numéro est ce préfixe, un point et le
   numéro de commande. Lorsqu'un fabricant n'a qu'un seul identifiant, le numéro de type

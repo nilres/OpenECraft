@@ -236,8 +236,20 @@ impl<'a> Sources<'a> {
         ((name.starts_with("2.") || (self.us && matches!(name, "2U" | "2V" | "2W"))) && kind_of(self.prj, s) == Some(FnKind::Transformer)).then_some(Feeder::End(&s.tag, pin))
     }
 
+    /// The voltage of a connection point to the return conductor, the lowest of its sources: that of a phase to the
+    /// neutral, that of the plus.
+    pub fn to_return(&self, symbol: u64, pin: usize) -> Option<f32> {
+        let of = |s: &Feeder| match s {
+            Feeder::Phase(l) => Some(self.stated_at(l).map_or(self.prj.electrical.supply.u0(), |u| u.min(self.prj.electrical.supply.u0()))),
+            Feeder::Plus(name) => self.stated_at(name),
+            Feeder::Output(tag) | Feeder::End(tag, _) => self.given(tag),
+            Feeder::Neutral(_) | Feeder::Minus(_) | Feeder::OutputMinus(_) => None,
+        };
+        self.of.get(self.nl.pin_net.get(&(symbol, pin))?)?.iter().filter_map(|&i| of(&self.all[i])).reduce(f32::min)
+    }
+
     fn stated_at(&self, name: &str) -> Option<f32> {
-        self.prj.potential(name).and_then(|d| parse_voltage(&d.voltage)).filter(|u| *u > 0.0)
+        self.prj.potential(name).and_then(|d| crate::units::voltage_size(&d.voltage)).filter(|u| *u > 0.0)
     }
 
     /// The voltage a power supply, a transformer or a converter gives.

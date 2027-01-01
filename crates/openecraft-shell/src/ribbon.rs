@@ -31,6 +31,8 @@ pub enum TabId {
     Simulation,
     /// Context tab of the lighting calculation.
     Lighting,
+    /// Context tab of a mounting layout page.
+    MountingPage,
 }
 
 /// An entry of a group.
@@ -117,7 +119,7 @@ pub static TABS: &[Tab] = &[
             ),
             g("structure", tr_const!("Structure"), &[L(C::StructureBoxTool), S(C::RegionTool)]),
             g("macros", tr_const!("Macros"), &[L(C::InsertMacro), S(C::SaveSelectionAsMacro), S(C::SavePageAsMacro), S(C::GenerateMacros)]),
-            g("text", tr_const!("Text"), &[L(C::TextTool), S(C::PathFunctionText), S(C::SpecialText)]),
+            g("text", tr_const!("Text"), &[L(C::TextTool), S(C::PathFunctionText), S(C::SpecialText), S(C::LadderRungs)]),
             g(
                 "graphics",
                 tr_const!("Graphics"),
@@ -261,7 +263,7 @@ pub static TABS: &[Tab] = &[
         groups: &[
             g("symbols", tr_const!("Symbols"), &[L(C::SymbolEditor), S(C::EditSymbol), S(C::ReplaceSymbol), S(C::BulkReplaceSymbols), S(C::PlaceInAnotherRepresentation), S(C::CopySymbolToProject), S(C::ImportSymbols)]),
             g("forms", tr_const!("Forms"), &[L(C::Forms), S(C::ImportPageTemplates)]),
-            g("library", tr_const!("Library"), &[L(C::LibraryItems), S(C::Standards), S(C::SyncLibrary), S(C::CheckLibraryFiles)]),
+            g("library", tr_const!("Library"), &[L(C::LibraryItems), S(C::Standards), S(C::Schemes), S(C::SyncLibrary), S(C::CheckLibraryFiles)]),
             g("macros", tr_const!("Macros"), &[L(C::Macros), S(C::ImportMacros)]),
             g("parts", tr_const!("Parts"), &[L(C::PartsManagement), S(C::DataPortal), S(C::ImportParts), S(C::PartsFolders)]),
             g("properties", tr_const!("Properties"), &[L(C::PropertyDatabase), S(C::EditFormat)]),
@@ -298,6 +300,7 @@ pub static TABS: &[Tab] = &[
                 tr_const!("Draw"),
                 &[S(C::LayoutRail), S(C::LayoutDuct), S(C::LayoutBusbar), S(C::LayoutCutout), S(C::LayoutPlatePlane), S(C::LayoutPartition), S(C::LayoutBarrier), S(C::LayoutSwingFrame), S(C::LayoutRoutingPath), S(C::LayoutReservation), S(C::LayoutDrawWalls), S(C::LayoutInnerWalls), S(C::LayoutRoomDoor), S(C::LayoutRoomWindow), S(C::LayoutRoomPenetration), S(C::LayoutRoomEntry), S(C::LayoutPipeRun)],
             ),
+            g("dimensions", tr_const!("Dimension"), &[S(C::LayoutDimHorizontal), S(C::LayoutDimVertical), S(C::LayoutDimAligned)]),
             g("routing", tr_const!("Routing"), &[L(C::LayoutRouteByHand), S(C::LayoutFollowRoute), S(C::LayoutSlantRoute), S(C::LayoutRouteAutomatically)]),
             g(
                 "view",
@@ -352,6 +355,14 @@ pub static TABS: &[Tab] = &[
             g("show", tr_const!("Show"), &[S(C::LightingColours), S(C::LightingIsolines), S(C::LightingValues), S(C::LightingGlare)]).icon(openecraft_ui::icons::Icon::Eye),
             g("panes", tr_const!("Panes"), &[S(C::LightingView), S(C::LightingPane), S(C::LightingResults)]),
         ],
+    },
+    Tab {
+        id: TabId::MountingPage,
+        key: "mounting_page",
+        title: tr_const!("Mounting layout"),
+        key_tip: 'B',
+        context: true,
+        groups: &[g("views", tr_const!("Views"), &[L(C::MountingViewAdd), L(C::MountingDetail), S(C::MountingCrop), L(C::MountingViewDimension), L(C::MountingViewsAutomatic), L(C::MountingTags), L(C::MountingTagLegend), L(C::MountingTagHeight), S(C::MountingIndependent)])],
     },
 ];
 

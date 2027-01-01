@@ -136,7 +136,13 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   beside the server; without it nothing can be uploaded) and the rights of the user who
   uploaded it. `--master-data <folder>` gives the import a folder of EPLAN symbol
   library exports (.esl) for the symbols the macros only name; the server ships no
-  such data. `--max-upload-gb` changes the limit; a reverse proxy in front of the
+  such data.
+  The same page lists these libraries under *EPLAN symbol libraries*
+  (`GET /api/v1/master-data`): who may change the catalogs of the whole server uploads
+  further exports (`POST ?name=`, kept in the folder `<data>.master-data`), switches
+  each on or off for the imports (`PUT ?id=&enabled=`) and deletes uploaded ones
+  (`DELETE ?id=`); an uploaded library comes before one of the folder with the same name.
+  `--max-upload-gb` changes the limit; a reverse proxy in front of the
   server must let requests of this size through.
 - Users: readers keep favorites, manufacturers change the parts and catalogs of their
   own manufacturer, editors all parts, administrators also manage the users. The
@@ -205,8 +211,10 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
 - Parts are checked before they are stored: part numbers have at most 128 characters, the
   other fields at most 256 (description, note, technical data, certificates and data sheet
   20000), the catalog a part names must exist, and an import refuses a file that has a
-  part number twice. A `/` in the number is kept (`TB.LNPG/M63`); a `\`, a leading or
-  trailing `/`, `//` and a path segment `.` or `..` are refused. When the manufacturer
+  part number twice. A `/` in the number is kept (`TB.LNPG/M63`, `PXC.0825670:/`; `PXC.0825670` and `PXC.0825670:/` are two parts);
+  `\`, a leading or trailing `/`, `//` and a path segment `.` or `..` are kept as well,
+  because the part file writes them as `%XX`. An empty number, one of dots alone, a control character and
+  blanks at the ends are refused. When the manufacturer
   has a known code, the number starts with that code. A server of the shared parts also
   requires an order number and a type number, and the number is that prefix, a dot and the
   order number. When a manufacturer has only one identifier, the type number duplicates the

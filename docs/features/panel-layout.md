@@ -194,16 +194,85 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   its legend plate with the text of the device property *Legend plate text*
   (`device.legend`, lines separated by `|`), so a door with its lamps and switches can
   be printed with readable labels.
+- The views of a mounting layout page are placed automatically side by side until the first
+  change: a view dragged, added or deleted gives every view its own place, starting from where
+  the page shows it, and *Automatic places* puts the faces side by side again. *Add view* of the
+  ribbon tab *Mounting layout* adds any face, one without devices too, so the roof can stand
+  above the bottom beside the plate. The views of an enclosure are dragged together and have one
+  scale; one that is *Independent* or dragged with Shift moves alone. Delete removes the view
+  selected. Command: `set_mounting_view --view --face --at --scale --independent --region --remove`.
+  A dragged view snaps in line with the others, a group also with the edges and the middle of
+  the page and the middle of other groups; Alt switches that off. *Horizontal gap* and *Vertical
+  gap* keep the room between the views of an enclosure at every scale (`--horizontal_gap`,
+  `--vertical_gap`).
+  Ctrl selects several views or several dimensions: a change in the Properties pane applies to all.
+  A click on a view shows its settings in the Properties pane; *Crop view* shows a drawn part
+  of the face, such as one terminal strip at a larger scale (`--region x,y,width,height`).
+  *View name* writes above a view, by default the name of the face: a text of its own, or one
+  with the fields `{default}`, `{view}`, `{enclosure}` and `{scale}`; *Description* writes below
+  it (`--title`, `--title_below`).
+  *Add dimension* measures between two points, which snap to the corners, edges and middles of
+  devices and rails: the real length at every scale, moved with the view (`--dimension
+  x1,y1,x2,y2`). A click selects a dimension: it is dragged by its line and its ends, and has its
+  own text, text height, decimals, line ends, colour and unit (`set_mounting_dimension`). *Overall dimensions*
+  stand left and at the bottom, on the other side or not at all (`--overall_dimensions`,
+  `--overall_width top,8`, `--overall_height right`).
+  A page can show several enclosures (`--enclosure`): the same face of a second one is placed
+  right beside the first, as the cabinets stand.
+  Each view has its own contents: *Devices*, *Rails and ducts*, *Tags* and, on the mounting plate,
+  the dashed *Door outline* (`--hide devices,rails,tags`, `--door_outline`). *Legend* switches off
+  the numbers of small devices, which then show their tags, made to fit (`--numbers false`);
+  *Tag height* sets the text height of the tags (`--tag_height`). *Tag orientation* writes them
+  horizontal, vertical or *Automatic*: horizontal where the tag fits its device, made as small as
+  *Smallest tag height* if need be, else vertical, else a number (`--tag_orientation`,
+  `--smallest_tag`). The names, descriptions and legend plates have text
+  heights too (`--name_height`, `--description_height`, `--name_color`, `--plate_height`; `--hide plates`). The legend is dragged to its
+  place (`set_page --tag_legend_at x,y`).
+  *Add detail view* enlarges a region drawn with the mouse as a view of its own, framed with its
+  letter in the view it comes from (`--region`, `--detail A`).
+  With no view selected, the Properties pane lists the views with place and scale and switches
+  the line about the enclosures at the bottom and the scale off (*Enclosure info*, *Show scale*;
+  `set_page --enclosure_info`, `--show_scale`). The groups *Default* hold the view name, the gaps, the
+  settings of the tags, the places of the overall dimensions and the look of the dimensions for
+  every view and dimension without a setting of its own (`set_mounting_defaults`); *Use as page
+  default* takes them from the one selected. Settings › *Mounting layout* sets what new pages get.
+  Texts, graphics, pictures and drawing dimensions can be drawn on the page, over the views; they
+  stay where they are when a view is moved. Symbols and wires are not taken.
 - Model view pages (*New model view page*): the enclosure, or with *Whole line-up* the
   enclosures bayed with it, drawn in 3D as flat-shaded polygons, so the PDF, SVG and DXF
   show the built panel. A page holds several views side by side at one scale (that of
-  the page or the largest that fits): front, rear, left or right side, top or
+  the page or the largest that fits): front, rear, left or right side, top, bottom or
   isometric, each with the doors closed or left out (*Doors closed*), the overall width
   and height dimensioned (*Overall dimensions*) and, if wanted, placed at a point of the
   page (*Placed*). The first view can be cut open, exploded and carry hand dimensions.
   Commands: `add_page --kind model_view`, `set_page --view --lineup --scale`,
   `set_model_view --view --dir --doors --overall_dimensions --at --remove`.
+  *Front, top and bottom* makes these three views: the front on the left, the top above the
+  bottom beside it.
 - Jump between a device in the schematic and its place in the panel layout.
+
+## Dimensions and units
+
+*Layout space › Dimension* draws dimensions on the face shown in the front view, on the
+mounting plate, the doors, the walls and the mounting planes: **Horizontal**,
+**Vertical** or **Aligned**. Click the two points, then the place of the line. An end
+snaps to the corners, edges and middle of the items, their drill holes and mounting
+points, the mounting area and the corners of the enclosure, elsewhere to the grid. An
+end on a point of an item or of the mounting area follows it when it moves or changes
+its size; when the item is deleted, the end stays where it was.
+
+A click selects a dimension. Drag its ends or its line, change its direction and the
+distance of its line in the properties, or delete it with *Del*. The dimensions are on
+the mounting layout pages too, with everything exported or printed from them.
+
+*Units of the layout* in the properties of an enclosure or a room sets millimetres,
+decimal inches (`23.62 in`) or inches with fractions to 1/16 (`23 5/8"`) for the
+whole layout: its dimensions, *Measure* in the site plan, the sizes and coordinates
+shown in the 2D views and the sizes on mounting layout pages. Fields to enter a size
+and the 3D view stay in mm, which is also what is stored.
+
+Commands: `add_panel_dimension`, `edit_panel_dimension`, `delete_panel_dimension`,
+`list_panel_dimensions` and `set_layout_units`.
 
 ## Collision and boundary checks
 
@@ -324,7 +393,12 @@ back.
 Every schematic connection between placed devices is routed from its connection point
 (rotated devices, aux blocks, terminal by terminal) into the duct the terminal faces and
 through the cable duct network (shortest path) → wire list with lengths, wires shown in
-2D / 3D.
+2D / 3D. A wire between two connection points of one device placed as a whole (a jumper on a
+relay, a wire jumper on a terminal strip) does not enter the ducts: it is as long as the way
+from one point to the other at the device, plus the wire reserve. A routing rule for this wire
+can still lead it along a duct. With *Lay jumpers through the cable ducts* in the routing rules
+(`jumpers_in_ducts` of `routing_rules`, off in a new project) all these wires run through the
+ducts like the others.
 
 **Duct fill levels**: cross sections of the routed wires (with insulation), cables and
 tubes against the cross section inside the duct (between its walls, base and cover) at
@@ -1438,7 +1512,9 @@ up to, the view lifts one over the other more sharply than their bend radius all
 
 A cable between two cabinets that stand in no common room is routed in each of them to
 one of its cable entries (a note tells that the way between them is not part of the
-layout); every cable takes an entry of its own where there are enough that fit it. The
+layout). It is *partly routed*: the length of the known part is in its status, and no list
+gives it as the length of the cable (`list_routing` and `show_route`: `length_mm` is null,
+`part_length_mm` has it), until both stand in one room. The same holds for hoses. Every cable takes an entry of its own where there are enough that fit it. The
 cables through one cable entry flange go through its membrane (part data `Cutout`)
 side by side, each at a place of its own, the cable's thickness and a centimetre
 apart: the free place nearest to where the cable heads, the middle where none is free.
@@ -1603,6 +1679,11 @@ nearest to them, also when it is laid another way. Control points added before a
 them are its own. One added on the stretch beside the other route ends the following: it
 keeps its way as control points. A wire or cable to the door can follow another one along the
 door, in the cabinet or both.
+
+Routes laid by hand stay where they lie: when one of them is laid another way, gets other
+control points or goes back to the automatic routing, the others keep their ways and the one
+changed gives way to them. When a device is moved, only the ends of the wires at it go along.
+The project file keeps these ways.
 
 Commands: `add_control_point` and `move_control_point` take `face` (and `z`, how far the
 point is lifted off it) or `duct` and `side`, `add_control_point` also `before` and `slant`; `set_route_slant`

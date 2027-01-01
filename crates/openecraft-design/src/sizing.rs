@@ -28,6 +28,7 @@ use std::rc::Rc;
 pub use motors::{motor_overloads, overload_setting, relay_wires, MotorOverload};
 use draws::{Draw, Open, Search};
 pub use draws::Idle;
+pub use lines::Line;
 use parallel::{Parallel, Share};
 
 #[cfg(test)]
@@ -44,6 +45,7 @@ fn step(n: usize) {
 
 mod draws;
 mod joined;
+mod lines;
 mod motors;
 mod parallel;
 mod voltage;
@@ -943,8 +945,10 @@ pub struct CableDrop {
     /// No potential feeds it: the side it is fed at is taken from the designations of what it is connected to.
     pub assumed: bool,
     /// A protective device fed over it, or without a load at its ends a load that may be: what flows there is
-    /// not known, also beside a load that is.
+    /// not known, also beside a load that is. None where the most it carries is not too much ([`Self::at_most`]).
     pub behind: Option<String>,
+    /// The current is the most that may flow: the protective devices fed over it count with their rated currents.
+    pub at_most: bool,
     /// Loads of a stated coil power without the voltage of the coil or its circuit.
     pub no_voltage: Option<String>,
     /// Loads at a higher voltage than their rated one: name, rated and connected voltage, V.
@@ -962,6 +966,10 @@ pub struct CableDrop {
     pub three_phase: bool,
     /// Voltage drop in V and in % of the voltage.
     pub drop: Option<(f32, f32)>,
+    /// The voltage drop from the supply to a load at its end, over the cables in front of it too.
+    pub line: Option<Line>,
+    /// The same with what loads draw at most that do not state more, and the limit (%) only that exceeds.
+    line_at_most: Option<(Line, f32)>,
     /// Current-carrying capacity, of the cables in parallel together.
     pub ampacity: Option<f32>,
     /// It is in parallel with cables of another cross-section or length, or with some cores only: how the
@@ -1050,18 +1058,28 @@ impl CableDrop {
         if self.lacks_length() {
             out.push(IssueText::new(NO_LENGTH, &[&self.cable]));
         }
+        if let Some((line, limit)) = &self.line_at_most {
+            let text = tr_const!("{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %");
+            out.push(IssueText::new(text, &[&self.cable, &line.load, &format!("{:.1}", line.percent), limit]));
+        }
         if self.voltage.is_none_or(|u| u <= 0.0) {
             out.push(IssueText::new(tr_const!("{}: voltage drop not verified, voltage of the load {} missing"), &[&self.cable, &self.load]));
         }
         out
     }
 
+    /// The voltage drop from the supply to the end of the cable, in V and in % of the voltage, as far as it is known.
+    pub fn from_supply(&self) -> Option<(f32, f32)> {
+        let line = self.line.as_ref().map(|l| (l.volts, l.percent));
+        self.drop.into_iter().chain(line).reduce(|a, b| if b.1 > a.1 { b } else { a })
+    }
+
     /// The result with the voltage drop limit `limit` (%); `None` without a load.
     pub fn verdict(&self, limit: f32) -> Option<Verdict> {
-        if self.current.is_none() && self.unrated.is_none() && self.unstated.is_none() && self.source.is_none() && !self.undirected && self.behind.is_none() && self.no_voltage.is_none() && self.above.is_empty() && self.against_supply.is_empty() && self.apart.is_none() && !self.returning && !self.untraced {
+        if self.current.is_none() && self.unrated.is_none() && self.unstated.is_none() && self.source.is_none() && !self.undirected && self.behind.is_none() && self.no_voltage.is_none() && self.above.is_empty() && self.against_supply.is_empty() && self.apart.is_none() && !self.returning && !self.untraced && self.line.is_none() {
             return None;
         }
-        let failed = self.carries == Some(false) || self.drop.is_some_and(|d| d.1 > limit);
+        let failed = self.carries == Some(false) || self.from_supply().is_some_and(|d| d.1 > limit);
         Some(Verdict::of(failed, !self.missing().is_empty()))
     }
 }
@@ -1085,7 +1103,7 @@ pub fn cable_drops(prj: &Project, conns: &[Connection]) -> Vec<CableDrop> {
 fn drops_on(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection], turned: &FeedSides) -> Vec<CableDrop> {
     // Every load asks for the symbols of its device.
     let _kept = keep_device_symbols(prj);
-    let mut out = Vec::new();
+    let (mut out, mut legs) = (Vec::new(), Vec::new());
     let parallel = Parallel::new(prj, conns);
     let joined = joined::Joined::new(prj, conns);
     let limit = drop_limits(prj).0;
@@ -1114,25 +1132,28 @@ fn drops_on(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection], t
         let cores = us.and_then(|_| count_cores(cable));
         // The impedance of a conductor after the NFPA.
         let z = us.zip(size.and_then(Result::ok)).and_then(|(t, s)| t.impedance(prj.electrical.conditions.material, s));
+        let sized = mm2.filter(|_| cable.length > 0.0 && !uneven && (z.is_some() || matches!(tables, Ok(None))));
+        // Three-phase where the cable and the cable at its load are (a single-phase load
+        // behind a junction box on a five-core feeder draws on one phase).
+        let on_three = |d: &Draw| of_cable && if d.by == cable.tag { d.cores.len() >= 3 } else { search.live_cores(d.by) >= 3 };
+        // The voltage drop of a current of the load, V.
+        let volts = |d: &Draw, i: f32| {
+            let drop = if on_three(d) { 3f32.sqrt() } else { 2.0 } * i / alike * cable.length;
+            z.map_or_else(|| drop * prj.electrical.conditions.rho_hot() / sized.unwrap_or(f32::INFINITY), |z| drop * z.0 / 1000.0)
+        };
+        legs.extend(sized.and_then(|_| lines::Leg::of(prj, &search, (out.len(), &cable.tag), on, &found, &|d, i| d.voltage.map_or(0.0, |u| volts(d, i) / u * 100.0))));
         let drive = us.and_then(|_| search.drive(on)).and_then(|(tag, kind)| nfpa::unchecked(tag, Some(kind)));
         let of_us = us.zip(size).map(|(t, s)| s.and_then(|s| t.capacity(prj, s, cores)));
         let evaluate = |found: &draws::Found| {
             let (counted, sum) = found.highest(|_, i| i);
-            // Three-phase where the cable and the cable at its load are (a single-phase load
-            // behind a junction box on a five-core feeder draws on one phase).
-            let on_three = |d: &Draw| of_cable && if d.by == cable.tag { d.cores.len() >= 3 } else { search.live_cores(d.by) >= 3 };
             let voltage_of = |d: &Draw| d.voltage;
             let largest = counted.iter().copied().reduce(|a, b| if b.1 > a.1 { b } else { a }).map(|x| x.0);
             let voltage = if counted.iter().all(|(d, _)| voltage_of(d).is_some()) { largest.map_or(potential, voltage_of) } else { None };
             let current = (!counted.is_empty()).then_some(sum);
-            let drop = match (current, voltage, mm2) {
-                (Some(_), Some(u), Some(a)) if cable.length > 0.0 && !uneven && (z.is_some() || matches!(tables, Ok(None))) => {
+            let drop = match (current, voltage, sized) {
+                (Some(_), Some(u), Some(_)) => {
                     // The part of each load, of its own voltage, added on the conductor that carries most.
-                    let part = |d: &Draw, i: f32| {
-                        let drop = if on_three(d) { 3f32.sqrt() } else { 2.0 } * i / alike * cable.length;
-                        z.map_or_else(|| drop * prj.electrical.conditions.rho_hot() / a, |z| drop * z.0 / 1000.0) / voltage_of(d).unwrap_or(u)
-                    };
-                    let share = found.highest(part).1;
+                    let share = found.highest(|d, i| volts(d, i) / voltage_of(d).unwrap_or(u)).1;
                     Some((share * u, share * 100.0))
                 }
                 _ => None,
@@ -1174,6 +1195,7 @@ fn drops_on(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection], t
                 undirected: false,
                 assumed: found.assumed && !counted.is_empty(),
                 behind: found.named(Open::Behind),
+                at_most: false,
                 no_voltage: found.named(Open::Voltage),
                 above: found.above(),
                 against_supply: found.against_supply(),
@@ -1183,6 +1205,8 @@ fn drops_on(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection], t
                 voltage,
                 three_phase: of_cable && counted.iter().all(|(d, _)| on_three(d)),
                 drop,
+                line: None,
+                line_at_most: None,
                 ampacity: ampacity.map(|iz| iz * alike),
                 uneven,
                 untraced,
@@ -1205,7 +1229,7 @@ fn drops_on(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection], t
         // The side it is fed at is only taken from the designations: enough for the loads of the other one too?
         let against = draws::Found { draws: std::mem::take(&mut found.against), ahead: found.ahead.clone(), ..Default::default() };
         let mut undirected = !against.draws.is_empty() && fails(&evaluate(&against).0);
-        let checked = loop {
+        let mut checked = loop {
             let (d, bound) = evaluate(&found);
             let failed = fails(&d);
             if failed && found.undirected {
@@ -1223,6 +1247,14 @@ fn drops_on(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection], t
             bound.into_iter().filter(|(tag, _)| !told.contains(tag)).for_each(|(tag, feeds)| _ = if feeds { &mut source } else { &mut unstated }.insert(tag));
             found.draws.retain(|d| !d.bound);
         };
+        // What is behind a protective device is not followed: is the cable enough for all it can carry? After the NFPA
+        // the conductors of its loads are asked for one by one.
+        if let Some(most) = found.at_most(&against.draws).filter(|_| us.is_none() && !fails(&checked)) {
+            let (d, _) = evaluate(&most);
+            if d.drop.is_some() && !fails(&d) {
+                checked = CableDrop { at_most: true, ..d };
+            }
+        }
         // A terminal drawn several times and fed apart: enough for the loads at its other drawings too?
         let mut both = found.draws.clone();
         both.extend(found.elsewhere.iter().filter(|d| !found.draws.iter().any(|x| x.tag == d.tag)).cloned());
@@ -1233,6 +1265,7 @@ fn drops_on(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection], t
         let (unstated, source) = (named(unstated), named(source));
         out.push(CableDrop { unstated, source, undirected, apart, idle, returning: found.returning, ..checked });
     }
+    lines::tell(legs, limit, &mut out);
     out
 }
 
@@ -1293,8 +1326,16 @@ pub fn problems(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection
     for (text, wire) in devices {
         issue(true, text.text(), Some(wire));
     }
+    // A line is told once, at its last cable.
+    let too_long = |l: &Line| l.percent > limit || (!l.before.is_empty() && recommended.is_some_and(|r| l.percent > r.total));
+    let told_at_end: BTreeSet<&str> = cables.iter().filter_map(|d| d.line.as_ref()).filter(|l| too_long(l)).flat_map(|l| &l.before).map(String::as_str).collect();
     for d in &cables {
-        cable_problems(d, limit, recommended, &mut issue);
+        cable_problems(d, recommended, &mut issue);
+        match d.line.as_ref().filter(|l| too_long(l) && !l.before.is_empty()) {
+            Some(line) => issue(false, line_text(&d.cable, line, limit, recommended), None),
+            None if told_at_end.contains(d.cable.as_str()) => {}
+            None => drop_problem(d, limit, recommended, &mut issue),
+        }
     }
     v.extend(unknown.into_iter().map(|(text, wire)| text.issue(Severity::Warning, Some(wire).filter(|w| w.1 != 0))));
     // Early in a project no cable has a length: one message for all of them.
@@ -1309,7 +1350,11 @@ pub fn problems(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection
     if short.len() > 1 {
         v.push(IssueText::new(tr_const!("Voltage drop not verified for {} cables, length missing: {}"), &[&short.len(), &shortened(&short)]).issue(Severity::Warning, None));
     }
-    for d in cables.iter().filter(|d| d.loads.len() > 1) {
+    for d in cables.iter().filter(|d| d.at_most) {
+        let sum = format!("{:.1}", d.current.unwrap_or(0.0));
+        v.push(IssueText::new(tr_const!("{}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front"), &[&d.cable, &sum, &d.load]).issue(Severity::Info, None));
+    }
+    for d in cables.iter().filter(|d| d.loads.len() > 1 && !d.at_most) {
         let sum = format!("{:.1}", d.current.unwrap_or(0.0));
         v.push(IssueText::new(tr_const!("{}: {} A, the loads {} are added, taken as running together; no diversity factor is applied"), &[&d.cable, &sum, &d.load]).issue(Severity::Info, None));
     }
@@ -1329,8 +1374,18 @@ pub fn problems(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection
     v
 }
 
-/// The messages about a cable too thin or with a voltage drop above the limit.
-fn cable_problems(d: &CableDrop, limit: f32, recommended: Option<&conductors::VoltageDrop>, issue: &mut dyn FnMut(bool, String, Option<(usize, u64)>)) {
+/// The message about a voltage drop too high from the supply to a load over several cables.
+fn line_text(cable: &str, l: &Line, limit: f32, recommended: Option<&conductors::VoltageDrop>) -> String {
+    let [volts, percent, own, before] = [l.volts, l.percent, l.own, l.percent - l.own].map(|x| format!("{x:.1}"));
+    let cables = l.before.join(", ");
+    match recommended.filter(|_| l.percent <= limit) {
+        Some(r) => tr_fmt!("{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}", cable, volts, percent, l.load, r.total, own, before, cables),
+        None => tr_fmt!("{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}", cable, volts, percent, l.load, limit, own, before, cables),
+    }
+}
+
+/// The messages about a cable too thin.
+fn cable_problems(d: &CableDrop, recommended: Option<&conductors::VoltageDrop>, issue: &mut dyn FnMut(bool, String, Option<(usize, u64)>)) {
     if let (Some(i), Some(iz), false) = (d.current, d.ampacity, d.uneven) {
         if recommended.is_some() {
             let need = d.need.filter(|_| d.carries == Some(false));
@@ -1350,7 +1405,12 @@ fn cable_problems(d: &CableDrop, limit: f32, recommended: Option<&conductors::Vo
             }, None);
         }
     }
-    let Some((du, pct)) = d.drop else { return };
+}
+
+/// The message about the voltage drop of a cable above the limit.
+fn drop_problem(d: &CableDrop, limit: f32, recommended: Option<&conductors::VoltageDrop>, issue: &mut dyn FnMut(bool, String, Option<(usize, u64)>)) {
+    let line = d.line.as_ref().filter(|l| l.before.is_empty()).and(d.from_supply());
+    let Some((du, pct)) = line.or(d.drop) else { return };
     if pct > limit {
         issue(false, tr_fmt!("{}: voltage drop {} V ({} %) above {} %", d.cable, format!("{du:.1}"), format!("{pct:.1}"), limit), None);
     } else if let Some(r) = recommended.filter(|r| pct > r.branch) {

@@ -144,7 +144,14 @@ ghcr.io/nilres/openecraft-parts-server` (véase [instalación](installation.md))
   defecto `openecraft-cli` junto al servidor; sin él no se puede subir nada) y los
   derechos del usuario que lo subió. `--master-data <carpeta>` da a la importación una
   carpeta de exportaciones de bibliotecas de símbolos de EPLAN (.esl) para los símbolos
-  que las macros solo nombran; el servidor no incluye esos datos. `--max-upload-gb`
+  que las macros solo nombran; el servidor no incluye esos datos.
+  La misma página lista estas bibliotecas en
+  *Bibliotecas de símbolos de EPLAN* (`GET /api/v1/master-data`): quien puede modificar
+  los catálogos de todo el servidor sube más exportaciones (`POST ?name=`, guardadas en la
+  carpeta `<data>.master-data`), activa o desactiva cada una para las importaciones
+  (`PUT ?id=&enabled=`) y elimina las subidas (`DELETE ?id=`); una biblioteca subida va
+  antes que la del mismo nombre de la carpeta.
+  `--max-upload-gb`
   cambia el límite; un proxy inverso delante del servidor debe dejar pasar peticiones de
   este tamaño.
 - Usuarios: los lectores guardan favoritos, los fabricantes modifican los artículos y
@@ -219,8 +226,10 @@ ghcr.io/nilres/openecraft-parts-server` (véase [instalación](installation.md))
   máximo 128 caracteres, los demás campos como máximo 256 (descripción, nota, datos
   técnicos, certificados y hoja de datos 20000), el catálogo que nombra un artículo debe
   existir, y una importación rechaza un archivo que contiene dos veces un número de
-  artículo. Un `/` en el número se conserva (`TB.LNPG/M63`); un `\`, un `/` al principio
-  o al final, `//` y un segmento de ruta `.` o `..` se rechazan. Cuando el fabricante
+  artículo. Un `/` en el número se conserva (`TB.LNPG/M63`, `PXC.0825670:/`; `PXC.0825670` y `PXC.0825670:/` son dos artículos); un `\`,
+  un `/` al principio o al final, `//` y un segmento de ruta `.` o `..` también se
+  conservan, porque el archivo del artículo los escribe como `%XX`. Un número vacío, uno de solo puntos,
+  un carácter de control y los espacios al principio o al final se rechazan. Cuando el fabricante
   tiene un código conocido, el número empieza por ese código. Un servidor de los artículos
   compartidos exige además un número de pedido y un número de tipo, y el número es ese
   prefijo, un punto y el número de pedido. Cuando un fabricante solo tiene un

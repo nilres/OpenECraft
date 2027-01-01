@@ -227,19 +227,94 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
   jedem Betriebsmittel sein Beschriftungsschild mit dem Text der Eigenschaft
   *Schildtext* (`device.legend`, Zeilen durch `|` getrennt), damit eine
   Tür mit Leuchtmeldern und Schaltern mit lesbaren Schildern gedruckt werden kann.
+- Die Ansichten einer Aufbauplanseite stehen automatisch nebeneinander, bis zur ersten
+  Änderung: Eine gezogene, hinzugefügte oder gelöschte Ansicht gibt jeder Ansicht ihren eigenen
+  Platz, ausgehend von dem, an dem die Seite sie zeigt, und *Automatische Plätze* stellt die
+  Flächen wieder nebeneinander. *Ansicht hinzufügen* des Registers *Montageplan* im Menüband
+  ergänzt jede Fläche, auch eine ohne Betriebsmittel, so dass das Dach über dem Boden neben der
+  Montageplatte stehen kann. Die Ansichten eines Gehäuses werden gemeinsam gezogen und haben
+  einen Maßstab; eine *Eigenständige* oder mit Umschalt gezogene bewegt sich allein. Entf löscht
+  die gewählte Ansicht. Befehl: `set_mounting_view --view --face --at --scale --independent --region --remove`.
+  Eine gezogene Ansicht rastet in einer Linie mit den anderen ein, eine Gruppe auch an den Rändern
+  und der Mitte der Seite und der Mitte anderer Gruppen; Alt schaltet das aus. *Horizontaler
+  Abstand* und *Vertikaler Abstand* halten den Platz zwischen den Ansichten eines Gehäuses bei
+  jedem Maßstab (`--horizontal_gap`, `--vertical_gap`).
+  Strg wählt mehrere Ansichten oder mehrere Maße: Eine Änderung im Fenster Eigenschaften gilt für alle.
+  Ein Klick auf eine Ansicht zeigt ihre Einstellungen im Fenster Eigenschaften; *Ansicht
+  zuschneiden* zeigt einen gezeichneten Teil der Fläche, etwa eine Klemmenleiste in größerem Maßstab
+  (`--region x,y,width,height`).
+  *Ansichtsname* schreibt über eine Ansicht, von sich aus den Namen der Fläche: einen eigenen Text
+  oder einen mit den Feldern `{default}`, `{view}`, `{enclosure}` und `{scale}`; *Beschreibung*
+  schreibt darunter (`--title`, `--title_below`).
+  *Bemaßung hinzufügen* misst zwischen zwei Punkten, die an Ecken, Kanten und Mitten von
+  Betriebsmitteln und Schienen einrasten: die wirkliche Länge in jedem Maßstab, mit der Ansicht
+  verschoben (`--dimension x1,y1,x2,y2`). Ein Klick wählt ein Maß: Es wird an seiner Linie und
+  seinen Enden gezogen und hat eigenen Text, Texthöhe, Nachkommastellen, Linienenden, Farbe und Einheit
+  (`set_mounting_dimension`). Die *Gesamtmaße* stehen links und unten, auf der anderen Seite oder
+  gar nicht (`--overall_dimensions`, `--overall_width top,8`, `--overall_height right`).
+  Eine Seite kann mehrere Gehäuse zeigen (`--enclosure`): dieselbe Fläche eines zweiten wird
+  direkt neben die erste gestellt, wie die Schränke stehen.
+  Jede Ansicht hat ihren eigenen Inhalt: *Betriebsmittel*, *Schienen und Kanäle*, *Kennzeichen*
+  und auf der Montageplatte gestrichelt den *Umriss der Tür* (`--hide devices,rails,tags`,
+  `--door_outline`). *Legende* schaltet die Nummern kleiner Betriebsmittel aus, die dann ihre
+  Kennzeichen zeigen, passend verkleinert (`--numbers false`); *Höhe der Kennzeichen* gibt die
+  Texthöhe vor (`--tag_height`). *Ausrichtung der Kennzeichen* schreibt sie waagerecht, senkrecht
+  oder *Automatisch*: waagerecht, wo das Kennzeichen auf sein Gerät passt, wenn nötig verkleinert
+  bis zur *Kleinsten Kennzeichenhöhe*, sonst senkrecht, sonst als Nummer (`--tag_orientation`,
+  `--smallest_tag`). Auch Namen, Beschreibungen und Bezeichnungsschilder haben
+  Texthöhen (`--name_height`, `--description_height`, `--name_color`, `--plate_height`; `--hide plates`). Die Legende wird an ihren Platz gezogen
+  (`set_page --tag_legend_at x,y`).
+  *Detailansicht hinzufügen* vergrößert einen mit der Maus aufgezogenen Ausschnitt als eigene Ansicht, in der
+  Ansicht, aus der er stammt, mit seinem Buchstaben umrahmt (`--region`, `--detail A`).
+  Ohne gewählte Ansicht listet das Fenster Eigenschaften die Ansichten mit Platz und Maßstab und
+  schaltet die Zeile über die Gehäuse unten und den Maßstab aus (*Gehäuseangaben*, *Maßstab
+  anzeigen*; `set_page --enclosure_info`, `--show_scale`). Die Gruppen *Standard* enthalten den
+  Namen der Ansicht, die Abstände, die Einstellungen der Kennzeichen, die Lage der Gesamtmaße und das Aussehen der
+  Maße für jede Ansicht und jedes Maß ohne eigene Einstellung (`set_mounting_defaults`); *Als
+  Seitenstandard verwenden* übernimmt sie von der gewählten Ansicht oder dem gewählten Maß.
+  Einstellungen › *Montageplan* legt fest, was neue Seiten erhalten.
+  Texte, Grafik, Bilder und Zeichnungsmaße lassen sich auf der Seite über den Ansichten zeichnen;
+  sie bleiben stehen, wenn eine Ansicht verschoben wird. Symbole und Leitungen nimmt sie nicht auf.
 - Seiten mit Modellansicht (*Neue Seite mit Modellansicht*): das Gehäuse, oder mit *Ganze
   Anreihung* die daran angereihten Gehäuse, in 3D als flach schattierte Polygone
   gezeichnet, so dass PDF, SVG und DXF den gebauten Schaltschrank zeigen. Eine Seite
   trägt mehrere Ansichten nebeneinander in einem Maßstab (dem der Seite oder dem
-  größten, der passt): vorne, hinten, linke oder rechte Seite, oben oder isometrisch,
+  größten, der passt): vorne, hinten, linke oder rechte Seite, oben, unten oder isometrisch,
   jede mit geschlossenen oder weggelassenen Türen (*Türen geschlossen*), bemaßter
   Gesamtbreite und -höhe (*Gesamtmaße*) und, falls gewünscht, an einen Punkt der Seite
   gesetzt (*Platziert*). Die erste Ansicht kann geschnitten, explodiert und mit
   Handbemaßungen versehen werden. Befehle: `add_page --kind model_view`,
   `set_page --view --lineup --scale`,
   `set_model_view --view --dir --doors --overall_dimensions --at --remove`.
+  *Vorne, oben und unten* legt diese drei Ansichten an: links die Vorderansicht, daneben
+  oben über unten.
 - Sprung zwischen einem Betriebsmittel im Schaltplan und seinem Platz im
   Schaltschrankaufbau.
+
+## Bemaßungen und Einheiten
+
+*Layoutbereich › Bemaßung* zeichnet Bemaßungen auf die in der Frontansicht gezeigte
+Fläche, auf die Montageplatte, die Türen, die Wände und die Montageebenen: **Horizontal**,
+**Vertikal** oder **Ausgerichtet**. Klicken Sie die beiden Punkte an, dann die Lage der
+Linie. Ein Ende rastet an den Ecken, Kanten und der Mitte der Elemente ein, an ihren
+Bohrungen und Montagepunkten, an der Montagefläche und den Ecken des Gehäuses, sonst am
+Raster. Ein Ende auf einem Punkt eines Elements oder der Montagefläche folgt ihm, wenn es
+verschoben wird oder seine Größe ändert; wird das Element gelöscht, bleibt das Ende, wo es
+war.
+
+Ein Klick wählt eine Bemaßung aus. Ziehen Sie ihre Enden oder ihre Linie, ändern Sie ihre
+Richtung und den Abstand ihrer Linie in den Eigenschaften, oder löschen Sie sie mit *Entf*.
+Die Bemaßungen stehen auch auf den Montageplanseiten, mit allem, was daraus exportiert
+oder gedruckt wird.
+
+*Einheiten des Aufbaus* in den Eigenschaften eines Gehäuses oder Raums legt Millimeter,
+Dezimalzoll (`23.62 in`) oder Zoll mit Brüchen bis 1/16 (`23 5/8"`) für den ganzen Aufbau
+fest: für seine Bemaßungen, *Messen* im Lageplan, die in den 2D-Ansichten gezeigten Größen
+und Koordinaten und die Größen auf Montageplanseiten. Eingabefelder für Größen und die
+3D-Ansicht bleiben in mm; so wird auch gespeichert.
+
+Befehle: `add_panel_dimension`, `edit_panel_dimension`, `delete_panel_dimension`,
+`list_panel_dimensions` und `set_layout_units`.
 
 ## Kollisions- und Grenzprüfungen
 
@@ -376,7 +451,14 @@ Flügel (`door_leaves`) und für alles auf der Tür seinen Flügel und seinen Pl
 Jede Schaltplanverbindung zwischen platzierten Betriebsmitteln wird von ihrem
 Anschlusspunkt (gedrehte Betriebsmittel, Hilfsschalterblöcke, Klemme für Klemme) in den
 Kanal geführt, dem die Klemme zugewandt ist, und durch das Kabelkanalnetz (kürzester
-Weg) → Leitungsliste mit Längen, Drähte in 2D / 3D dargestellt.
+Weg) → Leitungsliste mit Längen, Drähte in 2D / 3D dargestellt. Ein Draht zwischen zwei
+Anschlusspunkten eines als Ganzes platzierten Betriebsmittels (eine Brücke an einem Relais,
+eine Drahtbrücke an einer Klemmenleiste) führt nicht in die Kanäle: Er ist so lang wie der
+Weg von einem Punkt zum anderen am Betriebsmittel, zuzüglich der Leitungsreserve. Eine
+Verlegeregel für diesen Draht kann ihn weiterhin durch einen Kanal führen.
+Mit *Brücken durch die Kabelkanäle verlegen* in den Verlegeregeln (`jumpers_in_ducts` von
+`routing_rules`, in einem neuen Projekt aus) laufen alle diese Drähte wie die anderen durch
+die Kanäle.
 
 **Füllgrade der Kabelkanäle**: Querschnitte der verlegten Drähte (mit Isolierung),
 Kabel und Schläuche gegenüber dem Querschnitt im Inneren des Kanals (zwischen seinen
@@ -1623,7 +1705,10 @@ erlaubt.
 
 Ein Kabel zwischen zwei Schränken, die in keinem gemeinsamen Raum stehen, wird in jedem
 von ihnen zu einer seiner Kabeleinführungen verlegt (ein Hinweis sagt, dass der Weg
-dazwischen nicht Teil des Layouts ist); jedes Kabel nimmt eine eigene Einführung, wo es
+dazwischen nicht Teil des Layouts ist). Es ist *teilweise verlegt*: Die Länge des bekannten
+Teils steht in seinem Status, und keine Liste gibt sie als Länge des Kabels an
+(`list_routing` und `show_route`: `length_mm` ist null, `part_length_mm` enthält sie), bis
+beide in einem Raum stehen. Das gilt ebenso für Schläuche. Jedes Kabel nimmt eine eigene Einführung, wo es
 genug passende gibt. Die Kabel durch einen Kabeleinführungsflansch gehen nebeneinander
 durch dessen Membran (Artikeldaten `Cutout`), jedes an einem eigenen Platz, um die
 Dicke des Kabels und einen Zentimeter auseinander: der freie Platz, der der Richtung
@@ -1812,6 +1897,11 @@ die andere Verlegung am nächsten kommt, auch wenn diese anders verlegt wird. St
 davor und danach sind ihre eigenen. Einer auf dem Stück neben der anderen Verlegung
 beendet das Folgen: Sie behält ihren Weg als Stützpunkte. Eine Leitung oder ein Kabel
 zur Tür kann einer anderen Verlegung auf der Tür folgen, im Schrank oder beides.
+
+Von Hand verlegte Wege bleiben, wo sie liegen: Wird einer davon anders verlegt, bekommt er andere
+Stützpunkte oder geht er zurück an die Automatik, behalten die übrigen ihren Weg, und der geänderte
+weicht ihnen aus. Wird ein Gerät verschoben, gehen nur die Enden der Leitungen daran mit.
+Die Projektdatei bewahrt diese Wege auf.
 
 Befehle: `add_control_point` und `move_control_point` nehmen `face` (und `z`, wie weit
 der Punkt von ihr abgehoben ist) oder `duct` und `side`, `add_control_point` auch `before` und `slant`;

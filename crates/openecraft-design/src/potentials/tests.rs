@@ -93,6 +93,23 @@ fn common_nets_that_are_often_a_mistake_are_told_apart_from_the_usual_ones() {
     assert_eq!(doubtful_between(&prj, &net), None);
 }
 
+#[test]
+fn a_minus_on_the_protective_conductor_is_grounded() {
+    let mut prj = Project::new_default();
+    define(&mut prj, "0V_T2", PotentialKind::DcMinus, "24 V DC");
+    let mut grounded = |names: &[&str], symbol: &str| {
+        let symbols: Vec<(&str, &str)> = names.iter().map(|n| (symbol, *n)).collect();
+        let net = joined(&mut prj, &symbols);
+        grounded_minus(&prj, &net).map(|(minus, pe)| (minus.to_string(), pe.to_string()))
+    };
+    assert_eq!(grounded(&["PE", "0V"], "pot_n"), Some(("0V".into(), "PE".into())));
+    assert_eq!(grounded(&["0V", "0V_T2", "PE"], "pot_n"), Some(("0V".into(), "PE".into())));
+    for names in [&["0V", "0V_T2"][..], &["N", "PE"], &["+24V", "PE"], &["0V", "+24V", "PE"]] {
+        assert_eq!(grounded(names, "pot_n"), None, "{names:?}");
+    }
+    assert_eq!(grounded(&["0V", "PE"], "intr"), None);
+}
+
 /// The joined name `2L1 / L1` has no definition: the net is one of the mains all the same.
 #[test]
 fn a_net_of_two_names_of_one_phase_stays_fed() {
@@ -172,4 +189,24 @@ fn a_negative_supply_is_a_short_circuit_with_a_plus_and_a_phase() {
     // It may be the 0V of +24V.
     assert_eq!(short(("intr", "-24V"), ("intr", "0V")), None);
     assert_eq!(short(("pot_24", "-24V"), ("pot_0v", "0V")), Some("-24V / 0V".into()));
+}
+
+#[test]
+fn the_sign_of_a_voltage_is_kept_for_a_direct_one_alone() {
+    use PotentialKind::{DcPlus, L};
+    let mut prj = Project::new_default();
+    let mut short = |a: (PotentialKind, &str), b: (PotentialKind, &str)| {
+        prj.potentials.clear();
+        define(&mut prj, "A.L1", a.0, a.1);
+        define(&mut prj, "B.L1", b.0, b.1);
+        let net = joined(&mut prj, &[("intr", "A.L1"), ("intr", "B.L1")]);
+        short_name(&prj, &net).is_some()
+    };
+    for minus in ["-48 V DC", "DC -48 V"] {
+        assert!(short((DcPlus, minus), (DcPlus, "48 V DC")), "{minus}");
+        assert!(short((L, minus), (DcPlus, "48 V DC")), "{minus}");
+        assert!(!short((DcPlus, minus), (DcPlus, "-48 V DC")), "{minus}");
+    }
+    assert!(!short((L, "-230 V AC"), (L, "230 V AC")));
+    assert!(!short((L, "-230 V AC"), (L, "-230 V AC")));
 }

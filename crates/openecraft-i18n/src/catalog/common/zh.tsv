@@ -67,6 +67,7 @@ CPU	CPU
 Cable	电缆
 Cable clamp rail	电缆夹紧导轨
 Cable core	电缆芯线
+Cable definition	电缆定义
 Cable duct	线槽
 Cable overview	电缆概览
 Cable tag	电缆标识符
@@ -87,6 +88,7 @@ Centre point	圆心
 Centred	居中
 Certificates	证书
 Change	更改
+Changed	已更改
 Changing the data or the results afterwards takes the signature away.	之后修改数据或结果会撤销签名。
 Channel	通道
 Characteristic	特性
@@ -112,10 +114,12 @@ Coding: {}	编码：{}
 Coil voltage	线圈电压
 Collision class	碰撞类别
 Colour	颜色
+Column	列
 Comment	注释
 Commercial data	商务数据
 Compacting the database…	正在压缩数据库…
 Company	公司
+Comparison schemes	比较方案
 Component	单个零件
 Components (assembly)	构件（组件）
 Condition	条件
@@ -166,6 +170,7 @@ DCavg (%)	DCavg (%)
 DWG drawing	DWG 图纸
 DXF drawing	DXF 图纸
 Dark	深色
+Data	数据
 Data portal	数据门户
 Data type	数据类型
 Datasheet	数据手册
@@ -221,10 +226,12 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	ERP 编号
 Earth electrode resistance RA (Ω)	接地电极电阻 RA (Ω)
 Edit	编辑
+Edit cover sheet layout	编辑封面布局
 Editor	编辑者
 Electrical engineering	电气工程
 Electrical separation	电气隔离
 Electro-fluid cross reference	电气-流体交叉引用
+Elements	元素
 Email	电子邮件
 Emergency stop	急停
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	空：默认值。若验证安装所依据的标准版本不同，请设置其他值。
@@ -241,6 +248,7 @@ Export	导出
 Export as CSV…	导出为 CSV…
 Export as JSON…	导出为 JSON…
 Export failed: {}	导出失败：{}
+Export profiles	导出配置
 External	外部
 External (top)	外部（上）
 External loop impedance Ze (Ω)	外部回路阻抗 Ze (Ω)
@@ -248,8 +256,10 @@ Face	面
 Failed	失败
 Fastening	紧固
 Favorites	收藏夹
+Field	字段
 Field cables	现场电缆
 Field wiring	现场接线
+Fields	列
 File	文件
 Files	文件
 Fill level	填充率
@@ -268,6 +278,7 @@ Fluid device	流体设备
 Fluid device groups	流体设备组
 Fluid netlist	流体网络表
 Format	格式
+Forms and frames	表单和图框
 Frame	外框
 Frequency	频率
 Frequency converter	变频器
@@ -316,9 +327,11 @@ Illuminance of the walls	墙照度
 Image	图像
 Images (PNG, JPEG)	图像（PNG、JPEG）
 Import	导入
+Import schemes	导入方案
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	从 AutomationML（例如从 TIA Portal 导出）导入 PLC 硬件组态：站、模块、地址、子网、端口连接和变量注释
 Inch	英寸
 Incomplete	不完整
+Info	信息
 Input	输入
 Insert after this page (default: at the end)	在此页之后插入（默认：在末尾）
 Inspection and test report	检验和测试报告
@@ -343,6 +356,7 @@ Invalid segment name: {}	无效的规划段名称：{}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	它与这些名称的所有者没有关联，也未获其认可或赞助。
 Italic	斜体
 Item ids (default: the whole page)	元素 ID（默认：整页）
+Item number	条目编号
 Items	元素
 Its MPP tracker (input), from 1	其 MPP 跟踪器（输入），从 1 开始
 Job	作业
@@ -441,6 +455,7 @@ Mounted	已安装
 Mounting	安装
 Mounting data	安装数据
 Mounting holes	安装孔
+Mounting layout	安装布局
 Mounting layout {}	安装布局 {}
 Mounting plate	安装板
 Mounting rail	安装导轨
@@ -546,7 +561,7 @@ Number	编号
 Number of cables	电缆数
 Number of down conductors (0: as many as the class needs for the walls)	引下线数量（0：按类别对墙体所需的数量）
 Number the sections 1, 2, 3 … on every level first	先在每一级将分节编号为 1, 2, 3 …
-Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	按结构和标识字母以原理图顺序（页、列、从上到下）为设备标识符编号
+Numbering schemes of the revision index	修订索引的编号方案
 OK	OK
 Object	对象
 Off	关
@@ -564,6 +579,7 @@ Operating pressure	工作压力
 Option {}: {} is not one of its choices	选项 {}：{} 不是其选项值之一
 Order number	订货号
 Orientation	方向
+Origin	来源
 Other	其他
 Other aspect	其他方面
 Outer diameter	外径
@@ -592,6 +608,7 @@ Page name as shown by list_pages	list_pages 显示的页名
 Page name as shown by list_pages (default: all pages)	list_pages 显示的页名（默认：所有页）
 Page name {} is used more than once: cross references are ambiguous	页名 {} 被多次使用：交叉引用不明确
 Page names, separated by ','	页名，以 ',' 分隔
+Page numbers already used there: {}	目标处已使用的页码：{}
 Page properties	页属性
 Page templates	页模板
 Page to put it under	放置在其下方的页
@@ -605,6 +622,7 @@ Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	页：名称和范围�
 Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none	电流通过的连接点对，例如 1:2 3:4 5:6 N:N'（直接接入的电能表）；留空：无
 Panel layout	安装板布局
 Parameter {} has the wrong type	参数 {} 的类型错误
+Parameters	参数
 Part	部件
 Part data	部件数据
 Part data is maintained in the parts management	部件数据在部件管理中维护
@@ -674,6 +692,7 @@ Product top group	产品主组
 Profile	配置文件
 Project	项目
 Project data	项目数据
+Project imports	项目导入
 Project languages	项目语言
 Project logo	项目标志
 Project management	项目管理
@@ -731,6 +750,7 @@ Remove the lightning protection system	删除防雷系统
 Remove the reference point	删除参考点
 Removed {} history entries and {} files; the database has {} MB instead of {} MB	已删除 {} 条历史记录和 {} 个文件；数据库现为 {} MB，之前为 {} MB
 Rename the devices whose letters do not fit the scheme	重命名字母不符合方案的设备
+Renumbers the device tags per structure and identifying letter in schematic order	按结构和标识字母以原理图顺序为设备标识符编号
 Repair	维修
 Report	报表
 Report blocks	报表块
@@ -766,6 +786,7 @@ Round	圆形
 Route	布线
 Routing	布线
 Routing rules	布线规则
+Row by row (left to right, then down) instead of column by column (top to bottom, then right)	逐行（从左到右，再向下），而不是逐列（从上到下，再向右）
 Rows of modules (east-west: rows of pairs)	组件行数（东西向：成对的行）
 Rule	规则
 Rule set	规则集
@@ -793,6 +814,7 @@ Select a part in the tree or create a new one.	在树中选择一个部件或新
 Selection list	选择列表
 Sensor	传感器
 Sensors, switches, pushbuttons	传感器、开关、按钮
+Separator text	分隔文本
 Server	服务器
 Service space	维护空间
 Settings	设置
@@ -842,6 +864,7 @@ Started	已开始
 State	状态
 Station	站
 Status	状态
+Step	步长
 Step {} of the batch ({}) failed, the batch was taken back: {}	批处理的第 {} 步（{}）失败，整个批处理已撤回：{}
 Stop	停止
 Stored scripts	已保存的脚本
@@ -911,12 +934,14 @@ The reference drawing {} has no linked file	参考图纸 {} 没有关联文件
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	场地的参考点没有纬度和经度：无法确定太阳的位置
 The required values are not reached	未达到要求值
 The required values are reached	已达到要求值
+The scheme needs a name	方案需要名称
 The sign-in was cancelled	登录已取消
 The symbol is placed in the project	该符号已在项目中使用
 The template has no parameter {}	模板没有参数 {}
 There is a connection symbol at this point already	此处已有连接符号
 Thermal	热
 This page sets no cookies, uses no tracking and loads nothing from other servers.	本页面不设置 Cookie，不使用跟踪，也不从其他服务器加载任何内容。
+Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	流体部件端口的螺纹或外径，例如 G1/4 或 8 mm：所有连接点共用一个，或按顺序为每个连接点各写一个，用分号分隔
 Thyristor, triac, transistor	晶闸管、双向晶闸管、晶体管
 Time	时间
 Title block	标题栏
@@ -974,6 +999,7 @@ Update	更新
 Upload	上传
 Uploading {}…	正在上传 {}…
 Use	用途
+Used	已使用
 User	用户
 User name	用户名
 Users	用户

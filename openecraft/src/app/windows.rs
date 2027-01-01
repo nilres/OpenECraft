@@ -63,21 +63,13 @@ impl App {
         if out.blocks {
             self.report_blocks_ui.open = true;
         }
-        if let Some(e) = out.failure {
-            self.notify_error(ctx, tr_fmt!("Export failed: {}", e));
-        }
-        if let Some((name, bytes)) = out.xlsx {
-            self.export_bytes(ctx, name, ("Excel", "xlsx"), &bytes);
-        }
-        if let Some((name, csv)) = out.csv {
-            self.export(ctx, name, ("CSV", "csv"), csv);
-        }
-        if let Some((kind, section, excel)) = out.later {
-            let key = format!("{} {} {section}", if excel { "xlsx" } else { "csv" }, kind.as_str());
+        if let Some((kind, section, excel)) = out.export {
+            let filter = if excel { ("Excel", "xlsx") } else { ("CSV", "csv") };
+            let key = format!("{} {} {section}", filter.1, kind.as_str());
             self.when_analysed(ctx, key, tables_to_export(kind, &section), move |app, ctx| {
-                let mut out = ReportsOut::default();
-                export_report(&mut app.session, &app.plugins, kind, &section, excel, &mut out);
-                app.reports_asked(ctx, out);
+                let title = report_title(&app.session, &app.plugins, kind);
+                let name = format!("{}.{}", title.replace(' ', "_").to_lowercase(), filter.1);
+                app.export_beside(ctx, name, filter, move |prj, an| report_file(prj, an, kind, &section, title, excel));
             });
         }
         if let Some(kind) = out.add_page {
@@ -209,6 +201,7 @@ impl App {
         self.delete_page_window(ctx);
         self.import_kept_window(ctx);
         self.drawing_insert_ask(ctx);
+        self.page_move_window(ctx);
         self.pick_folder_window(ctx);
         self.remove_layout_window(ctx);
         self.export_form_window(ctx);
@@ -384,18 +377,22 @@ impl App {
     }
 
     /// Asks before a project of an older file format is upgraded as it opens (D-R5);
-    /// Cancel keeps the open project as it is.
+    /// Cancel keeps the open project as it is. One whose original cannot be kept is offered as a copy.
     fn upgrade_window(&mut self, ctx: &egui::Context) {
         let Some(up) = self.upgrade.pending() else { return };
-        let question = up.question.clone();
+        let (question, copy) = (up.question.clone(), up.copy);
         let mut answer = None;
         egui::Modal::new(egui::Id::unique("confirm_upgrade")).show(ctx, |ui| {
             ui.set_width(380.0);
             ui.label(question);
-            ui.label(tr("Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project."));
+            ui.label(if copy {
+                tr("You can open it as a copy: the original stays as it is, and Save asks where to put the project.")
+            } else {
+                tr("Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.")
+            });
             ui.add_space(8.0);
             ui.horizontal(|ui| {
-                if ui.button(tr("Upgrade")).clicked() {
+                if ui.button(if copy { tr("Open as copy") } else { tr("Upgrade") }).clicked() {
                     answer = Some(true);
                 }
                 if ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
@@ -908,6 +905,7 @@ impl App {
         self.save_macro_dialog(ctx);
         self.new_strip_dialog(ctx);
         self.macro_properties_dialog(ctx);
+        self.poles_dialog(ctx);
         self.save_template_window(ctx);
         self.plugins_windows(ctx);
         self.properties_float_window(ctx);

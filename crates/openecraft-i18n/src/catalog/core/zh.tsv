@@ -43,6 +43,7 @@ A name expected at the end of the program	程序末尾应有一个名称
 A name expected instead of {}	此处应为名称，而不是 {}
 A page named {} already exists	名为 {} 的页已存在
 A page needs a name	页面需要名称
+A page of the PDF file has no size or is too large	PDF 文件的一个页面没有大小或太大
 A pair the current passes through joins connection point {} to itself	电流通过的一对连接点把连接点 {} 与自身相连
 A pipe run turns at right angles	管道走线只能直角转弯
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	这是规划辅助，而非依据标准的验证：房间的维持照度，由其灯具的配光以及表面和家具反射的光计算得出，不含日光
@@ -65,6 +66,7 @@ A text of {} runs into the title block	{} 的文本进入标题栏
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	带互锁接触器、可双向运行的三相电机：主电路和控制电路按电机功率选型，可选报表页
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	星形启动、三角形运行的三相电机：主电路和控制电路按电机功率选型，可选报表页
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	直接启动的三相电机：主电路和控制电路按电机功率选型，可选端子图、连接列表、设备列表和物料清单
+A ticked symbol goes into the project with all its variants: tick only the symbols you need of a large library.	勾选的符号连同其所有变体一起导入项目：对于大型符号库，只勾选需要的符号。
 A title block needs a name	标题栏需要名称
 A value expected at the end of the program	程序末尾应有一个值
 A value expected instead of {}	此处应为值，而不是 {}
@@ -106,6 +108,7 @@ Align right	右对齐
 Align top	顶端对齐
 All aspects (with product)	所有方面（含产品）
 All devices of page {} are in the schematic already	页 {} 的所有设备都已在原理图中
+American wire gauge	美国线规 (AWG)
 Ammeter	电流表
 Ammeter, reactive current	电流表，无功电流
 Ampere	安
@@ -329,7 +332,6 @@ Communication	通信
 Communication and data	通信与数据
 Communication module	通信模块
 Compact enclosure (wall-mounted)	紧凑型机柜（壁挂式）
-Comparison schemes	比较方案
 Completed	已完成
 Components must be UL listed or recognized (UL 508A, 29)	元件必须经过 UL 列名或认可 (UL 508A, 29)
 Compressed air	压缩空气
@@ -402,6 +404,7 @@ Copy ({}) of the archive of {}	{1} 的归档的副本（{0}）
 Copy ({}) of the archive of {}: {}	{1} 的归档的副本（{0}）：{2}
 Core {}	芯线 {}
 Core {} occurs more than once on cable {}	电缆 {1} 上的芯线 {0} 出现不止一次
+Cores and cross-section	芯线和截面积
 Cores used	已用芯线
 Cores × cross-section	芯线 × 截面积
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	第 {} 页上的拐角与其连接线不匹配：需要两个方向各一条连接线，且该处不能有连接点
@@ -415,6 +418,7 @@ Counter switch NO	计数开关，常开
 Country of origin	原产国
 Cover	封面
 Cover and front matter	封面和前言
+Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_layout) puts it on the page as texts and a box to change	封面 {} 显示内置布局 – {}（{} › {}，命令 edit_cover_layout）将其作为可更改的文本和方框放到页上
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	封面、目录、带功能和位置的原理图页、设备列表、物料清单、端子图和电缆图
 Create projects	创建项目
 Creation date	创建日期
@@ -576,6 +580,7 @@ ECLASS class	ECLASS 类别
 EMC	EMC
 EMC cable gland	EMC 电缆密封接头
 EMC environment	EMC 环境
+EPLAN symbol library (.esl, .epj)	EPLAN 符号库 (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP 物料主数据和物料清单 (CSV)
 ETIM class	ETIM 类别
@@ -659,7 +664,6 @@ Every page but the report pages; the report blocks stay to generate them again	�
 Excel workbook	Excel 工作簿
 Exhaust {} open to the atmosphere (no silencer)	排气口 {} 向大气开放（无消声器）
 Explosion protection marking	防爆标志
-Export profiles	导出配置
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	导出含物料主数据的物料清单；导入 ERP 编号、价格、库存和交货期
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	导出用于 PCB 设计的设备和点对点连接；导入元器件的部件分配和描述
 Exports the engineering BOM (locations, devices, parts); imports item IDs, revisions and lifecycle states	导出工程物料清单（位置、设备、部件）；导入物料 ID、修订和生命周期状态
@@ -875,9 +879,12 @@ Hose {} – {} without length	软管 {} – {} 没有长度
 Hose {} – {}: length {} m shorter than the routed {} m	软管 {} – {}：长度 {} m 短于布线长度 {} m
 Hose {}: different media on its wires ({})	软管 {}：其导线上的介质不同（{}）
 Hose {}: different nominal sizes on its wires ({})	软管 {}：其导线上的公称尺寸不同（{}）
+Hose {}: fitting {} ({}) does not fit its size {}	软管 {}：接头 {}（{}）与其尺寸 {} 不匹配
+Hose {}: fitting {} ({}) does not fit port {} ({})	软管 {}：接头 {}（{}）与端口 {}（{}）不匹配
 Hose {}: length {} m shorter than its 3D route of {} m	软管 {}：长度 {} m 短于其 3D 布线的 {} m
 Hose {}: pressure line {} connected to return / exhaust {}	软管 {}：压力管路 {} 连接到了回流 / 排气 {}
 Hose {}: rated for {} bar, operating pressure {} bar	软管 {}：额定压力 {} bar，工作压力 {} bar
+Hose {}: size {} does not fit port {} ({})	软管 {}：尺寸 {} 与端口 {}（{}）不匹配
 Hoses	软管
 Hour	小时
 Hour meter	运行小时计
@@ -906,7 +913,6 @@ Ik max (A)	Ik max (A)
 Ik max (kA)	Ik max (kA)
 Ik1 min (A)	Ik1 min (A)
 Impact protection (IK)	抗冲击等级 (IK)
-Import schemes	导入方案
 Imported A3 landscape, {} columns	导入的 A3 横向，{} 列
 Imported A3 portrait, {} columns	导入的 A3 纵向，{} 列
 Imported A4 landscape, {} columns	导入的 A4 横向，{} 列
@@ -916,6 +922,8 @@ In engineering	设计中
 In production	生产中
 In the ceiling, along the walls	顶棚内，沿墙
 In the floor, along the walls	地面内，沿墙
+Inches, decimal	英寸，小数
+Inches, fractions	英寸，分数
 Incoming supply	进线电源
 Indicator lamp	指示灯
 Indicator lamp HL (GB)	指示灯 HL (GB)
@@ -926,7 +934,6 @@ Inductive sensor, 2-wire	电感式传感器，2 线制
 Inductive sensor, 3-wire	电感式传感器，3 线制
 Inductor	电感器
 Inductor, choke	电感器、电抗器
-Info	信息
 Initial value	初始值
 Inner wall	内墙
 Inner wall {}, side {}	内墙 {}，{} 面
@@ -996,6 +1003,7 @@ Key switch NO	钥匙开关 常开触点
 Key switch NO, latching	钥匙开关，常开，自锁
 Keywords	关键字
 Kitchen	厨房
+L = {}	L = {}
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	标记方案（默认：项目中所选的方案）
 Labeling scheme {} comes from standard {}, further down the list than {}	标记方案 {} 来自标准 {}，在列表中位于 {} 之后
@@ -1147,6 +1155,7 @@ Meter	电表
 Meters, current transformers and drives in the main circuit	主电路中的测量仪表、电流互感器和驱动器
 Metric horsepower	公制马力
 Milliampere	毫安
+Millimetres	毫米
 Millisecond	毫秒
 Millivolt	毫伏
 Minimum	最小值
@@ -1199,7 +1208,6 @@ Motors and drives	电机和驱动
 Mounting arrangement	安装形式
 Mounting clearance	安装间距
 Mounting diameter	安装直径
-Mounting layout	安装布局
 Mounting layout pages	安装布局页
 Mounting marks	安装标记
 Mounting plane	安装平面
@@ -1344,7 +1352,6 @@ Number of switch positions	开关挡位数
 Number of symbols	符号数
 Number of undo steps	撤销步数
 Numbering schemes of the library items	库条目的编号方案
-Numbering schemes of the revision index	修订索引的编号方案
 Numbers (1, 2, 3)	数字（1、2、3）
 OK, Not OK or Not applicable	OK、不合格或不适用
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	对象只能复制到原理图页、概览页或图形页；页 {} 不属于其中任何一种
@@ -2066,6 +2073,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	结构标识符 {} 未在结构标识符管理中定义
 Structure identifier {} must not contain blanks or the signs = + - & # / :	结构标识符 {} 不得包含空格或符号 = + - & # / :
 Structure identifier {} must not contain the reserved character {}	结构标识符 {} 不得包含保留字符 {}
+Structure identifier {} must not have an empty level	结构标识符 {} 不得包含空级别
 Structure identifiers	结构标识符
 Structure overview	结构标识符概览
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009 版的子类：-KF1 继电器、-QA1 接触器、-SF1 按钮
@@ -2201,6 +2209,7 @@ The embedded copy of the reference drawing is damaged	参考图纸的嵌入副�
 The embedded document {} is damaged	嵌入的文档 {} 已损坏
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	导出配置 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	观察者的眼睛至少距地面 300 mm，且位于天花板下方 {} mm 处
+The file holds no symbols: export the symbol library itself in EPLAN	文件中没有符号：请在 EPLAN 中导出符号库本身
 The file is damaged or not a project of Elektroplanung	文件已损坏或不是 Elektroplanung 项目
 The file is empty	文件为空
 The file is named after client {}, which has no file {}	文件以客户端 {} 命名，但该客户端没有文件 {}
@@ -2307,7 +2316,6 @@ The revision is not in review	该修订不在审阅中
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	所选修订样式已不在项目的任何标准中，不再适用：请选择其他样式或恢复其文件
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	并柜排列所在的房间及其泵：泵电机经柜顶的电缆密封接头供电，泵和储罐落地放置，球阀和压力表装在墙上，水回路的 DN25 管道沿墙面管道走线进行 3D 布线。
 The scale must be greater than 0	比例必须大于 0
-The scheme needs a name	方案需要名称
 The separator of join stays its first argument	join 的分隔符仍是其第一个参数
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	仿真在 {} s 时停在步骤 {}：电路和 PLC 程序的计算量过大。请缩短等待时间或加长 PLC 的周期
 The slanted walls of {} rooms: they got corners at right angles	{} 个房间的斜墙：已改为直角
@@ -2328,6 +2336,7 @@ The working plane has to lie between the floor and the ceiling at {} mm	工作�
 The year of weather does not hold the 8760 hours of a year	气象年不含一年的 8760 小时
 There is no element at place {}	位置 {} 没有元素
 There is no mounting rail on the face of the device	设备所在面上没有安装导轨
+There is no write access to the folder {}	没有文件夹 {} 的写入权限
 Thermal overload relay	热过载继电器
 Thermal overload relay 1-pole	热过载继电器，1 极
 Thermal overload relay 2-pole	热过载继电器，2 极
@@ -2425,6 +2434,7 @@ Twin ferrule {} mm² {}	双线管型端子 {} mm² {}
 Twin ferrules	双线管型端子
 Two connection points are named {}.	有两个连接点名为 {}。
 Two connection symbols on page {} lie on the same point	第 {} 页上有两个连接符号位于同一点
+Two devices of this run would get the tag {}	此次编号中有两个设备会得到标识符 {}
 Two pages would get the same name	两页将得到相同的名称
 Two points of an escape route lie on each other	疏散路线的两个点重合
 Two-way switch (installation)	双控开关（建筑安装）
@@ -2648,6 +2658,7 @@ orange	橙色
 over the door hinge, direct	经过门铰链，直接
 over the door hinge, via cable ducts	经过门铰链，经由线槽
 page properties	页属性
+partly routed: {} mm to the cable entries	部分布线：到电缆入口 {} mm
 perceptible	可察觉
 pigtail {} mm	屏蔽辫线 {} mm
 pilot	先导
@@ -2666,6 +2677,10 @@ starts with	开头为
 suction	吸入
 supply	供给
 terminals {} – {}	端子 {} – {}
+the definition of the library symbol has other connection points	库符号的定义具有不同的连接点
+the library symbol is not in the file	库符号不在文件中
+the macro names no library symbol for it	宏没有为其指定库符号
+this version cannot read the object	此版本无法读取该对象
 through cable passages into the neighbouring enclosure	通过电缆过孔进入相邻机柜
 turquoise	青绿色
 unlimited	不受限
@@ -2741,6 +2756,7 @@ yellow	黄色
 {} is declared twice	{} 声明了两次
 {} is defined twice	{} 被定义了两次
 {} is inside the region {} but has another structure	{} 位于区域 {} 内，但结构不同
+{} is joined with {}: the supply is grounded	{} 与 {} 相连：电源已接地
 {} is neither the protective device nor a device of the circuit of {}	{} 既不是保护设备，也不是 {} 回路中的设备
 {} is no ID: an ID is a whole number of a client and a counter	{} 不是 ID：ID 是由客户端和计数器组成的整数
 {} is no cabinet: only cabinets have mounting planes	{} 不是机柜：只有机柜有安装平面
@@ -2797,8 +2813,11 @@ yellow	黄色
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} 页是平面图，其中有 {} 个房间、{} 个门和 {} 个设备
 {} single part assignments converted to part lists	已将 {} 个单个部件分配转换为部件列表
 {} stands outside the plot boundary	{} 位于场地边界之外
+{} symbol variants the parts of the project wait for are not in the file	项目部件所需的 {} 个符号变体不在文件中
+{} symbols are drawn differently in the project and stay as they are there	{} 个符号在项目中的图形不同，将保持项目中的原样
 {} symbols or defaults of symbols name a property arrangement that is in no standard of the project any more: assign another one, or restore its file	{} 个符号或符号默认值引用了已不在项目任何标准中的属性布局：请指定其他布局或恢复其文件
 {} symbols show other texts than their property arrangement {} places: place it again at all symbols using it, which keeps texts changed at a symbol	{} 个符号显示的文本与其属性布局 {} 所放置的不同：请在所有使用它的符号处重新放置；在符号处更改的文本会保留
+{} symbols the parts of the project wait for are ticked. Import the parts again afterwards to use them.	已勾选项目部件所需的 {} 个符号。之后请重新导入部件以使用它们。
 {} symbols, {} wires, {} texts / graphics	{} 个符号、{} 条导线、{} 个文本 / 图形
 {} takes a colour written #rrggbb, not {}	{} 接受 #rrggbb 格式的颜色，而不是 {}
 {} takes a number from {} to {}	{} 需要从 {} 到 {} 的数值
@@ -2822,6 +2841,7 @@ yellow	黄色
 {} {}: bends closer than the bend radius ({} mm)	{} {}：弯曲小于弯曲半径（{} mm）
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}：其控制点没有留出以 {} mm 半径弯曲的空间。将不经过其控制点布线；请增大它们的间距。
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}：在单线图中已连接，但在原理图中未连接
+{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}，MPP 跟踪器 {}：其组串电压不同（{} V 和 {} V）
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}，MPP 跟踪器 {}：组串输出 {} A，超过其可用的 {} A（功率受限）
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}，MPP 跟踪器 {}：组串短路电流达 {} A，超过其允许的 {} A
@@ -2985,7 +3005,11 @@ yellow	黄色
 {}: the {} is {} mm thick, {} takes at most {} mm	{}：{} 厚 {} mm，{} 最大允许 {} mm
 {}: there is no letter-code class {}	{}：不存在字母代码类别 {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}：这是主功能仅有的一个放置；请使用 set_main_function 转移主功能，或使用 delete_device 删除设备
+{}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}：已按 {} A 校验电压降，这是根据 {} 及其前级保护电器的额定电流得出的最大电流
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{0}：从电源到 {1} 的电压降未校验：按最大电流为 {2} %，超过 {3} %
 {}: voltage drop {} V ({} %) above {} %	{}：电压降 {} V（{} %）超过 {} %
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{0}：从电源到 {3} 的电压降 {1} V（{2} %）超过 NFPA 70 建议的总值 {4} %（建议，非要求）：本电缆 {5} %，{7} 中 {6} %
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{0}：从电源到 {3} 的电压降 {1} V（{2} %）超过 {4} %：本电缆 {5} %，{7} 中 {6} %
 {}: wire colour {} differs from the potential definition ({})	{}：导线颜色 {} 与电位定义不同（{}）
 {}: wire without core designation	{}：导线没有芯线标识
 {}: {} ({})	{}：{}（{}）
@@ -3009,6 +3033,7 @@ yellow	黄色
 {}: {} is not a number	{}：{} 不是数字
 {}: {} is not made for wall mounting, mount it on a rail	{}：{} 不适合墙面安装，请安装在导轨上
 {}: {} is not one of its choices	{}：{} 不是其选项值之一
+{}: {} is too large (at most {})	{}：{} 过大（最大 {}）
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}：{} 离地 {} … {} mm，允许 {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{0}：{2} 上的 {1} kg 超过其承载能力 {3} kg
 {}: {} lies in a restricted placing area of the {}	{0}：{1} 位于 {2} 上的禁止放置区域内

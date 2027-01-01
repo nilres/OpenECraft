@@ -10,8 +10,13 @@ load side through main contacts and overload relays – must carry its rated cur
 table 6, method B2); cables get their voltage drop to the loads behind
 them (√3 for three cores, copper at operating temperature), report
 *Cable sizing*; the check reports too thin wires and cables (errors) and voltage
-drops above 5 %. The capacity is corrected for ambient temperature, bunched
-circuits (IEC 60364-5-52, B.52.17), aluminium and XLPE insulation. A fuse switch
+drops above 5 %. A cable that feeds protective devices, such as the one to a
+sub-distribution, is checked with the most that may flow: their rated currents, no more
+than the device in front lets through, three-pole devices taken as loaded evenly on
+their phases. A note of the check names that current; where the drop would be too much
+at it, the cable stays *not verified* (not in NFPA projects). The capacity is corrected for ambient temperature, bunched
+circuits (IEC 60364-5-52, B.52.17; a number between two of the table takes the factor
+of the larger one), aluminium and XLPE insulation. A fuse switch
 disconnector fitted with solid links (part subgroup `Solid link`, the isolation before
 and after the transformers of a metering) isolates only: it protects nothing, has no
 selectivity of its own and the current passes it; the load of a cable is the rated
@@ -53,6 +58,18 @@ the result is *Not verified*: enter the setting range at the part, for example
 Results that rest on the example values of an invented part (`GEN.…`) name the part.
 A current of the part is read as `63 A`, `3 x 63 A` or a range such as `10 - 16 A`, `10...16 A`
 or `10 to 16 A`; another text is reported.
+
+**The voltage drop counts from the supply to the load**: the drops of cables in series are
+added, over terminals, contacts and protective devices, and compared with the limit. One
+message for each load, at its last cable, names the whole drop, the part of this cable and
+the cables in front of it; the report shows the sum as *From the supply (%)*. Of several
+ways to a load (star-delta, two supplies) the one with the highest drop counts. Behind a
+power supply, a transformer and a converter the sum starts anew. Loads behind protective
+devices count on the cables in front of these with the diversity factor of the load
+calculation, at most with what the device in front of the cable lets through, and on three
+phases as spread evenly; each at least with its own current. Where only the most that loads
+can draw is too much, the cable is *Not verified*. A cable without a length or a
+cross-section, or whose feed side is not known, is not in the sum.
 
 **The loads behind a cable are added**, per conductor and taken as running together, over
 terminals, further cables, contacts and contactors; an information names them, and no
@@ -106,7 +123,7 @@ standards; no person has checked them against the standards.
   marked in amperes only.
 - Fuses state their class in
   the tech data `Fuse class` (`J time-delay`, `J fast`); without the speed the lower limit counts.
-- A voltage drop above 3 % is a warning: the NEC recommends it, it does not require it.
+- A voltage drop above 3 % in a cable, or above 5 % from the supply to a load, is a warning: the NEC recommends it, it does not require it.
 - Not covered yet, and *not verified*: conductors of drives (430.122), the protection of
   transformers (450.5), and where they decide taps, DC motors and wye-delta conductors.
 - Every wire is judged by what lies beyond it: a trunk by all loads, a branch by its own.

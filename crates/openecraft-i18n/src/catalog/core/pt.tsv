@@ -47,6 +47,7 @@ A name expected at the end of the program	Um nome é esperado no fim do programa
 A name expected instead of {}	Um nome é esperado em vez de {}
 A page named {} already exists	Já existe uma página chamada {}
 A page needs a name	Uma página precisa de um nome
+A page of the PDF file has no size or is too large	Uma página do arquivo PDF não tem tamanho ou é grande demais
 A pair the current passes through joins connection point {} to itself	Um par pelo qual a corrente passa liga o ponto de conexão {} a ele mesmo
 A pipe run turns at right angles	Um percurso de tubulação vira em ângulo reto
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Um auxílio de planejamento, não uma verificação conforme uma norma: a iluminância mantida da sala a partir das distribuições luminosas de suas luminárias e da luz que suas superfícies e sua mobília refletem, sem luz do dia
@@ -74,6 +75,7 @@ A text of {} runs into the title block	Um texto de {} invade o selo
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Um motor trifásico nos dois sentidos de rotação com contatores intertravados: circuito de potência e de comando dimensionados a partir da potência do motor, páginas de relatório opcionais
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Um motor trifásico com partida em estrela e funcionamento em triângulo: circuito de potência e de comando dimensionados a partir da potência do motor, páginas de relatório opcionais
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Um motor trifásico com partida direta: circuito de potência e de comando dimensionados a partir da potência do motor, diagrama de bornes, lista de conexões, lista de dispositivos e lista de materiais opcionais
+A ticked symbol goes into the project with all its variants: tick only the symbols you need of a large library.	Um símbolo marcado entra no projeto com todas as suas variantes: em uma biblioteca grande, marque apenas os símbolos necessários.
 A title block needs a name	Um selo precisa de um nome
 A value expected at the end of the program	Um valor é esperado no fim do programa
 A value expected instead of {}	Um valor é esperado em vez de {}
@@ -117,6 +119,7 @@ Align top	Alinhar acima
 All aspects (with product)	Todos os aspectos (com produto)
 All devices of page {} are in the schematic already	Todos os dispositivos da página {} já estão no esquema elétrico
 All symbols of the library instead of those the project uses	Todos os símbolos da biblioteca em vez dos que o projeto usa
+American wire gauge	Bitola americana de fios (AWG)
 Ammeter	Amperímetro
 Ammeter, reactive current	Amperímetro, corrente reativa
 Ampere	Ampère
@@ -358,7 +361,6 @@ Communication	Comunicação
 Communication and data	Comunicação e dados
 Communication module	Módulo de comunicação
 Compact enclosure (wall-mounted)	Caixa compacta (montagem na parede)
-Comparison schemes	Esquemas de comparação
 Completed	Concluído
 Components must be UL listed or recognized (UL 508A, 29)	Os componentes devem ser listados ou reconhecidos pela UL (UL 508A, 29)
 Compressed air	Ar comprimido
@@ -432,6 +434,7 @@ Copy ({}) of the archive of {}	Cópia ({}) do arquivo de {}
 Copy ({}) of the archive of {}: {}	Cópia ({}) do arquivo de {}: {}
 Core {}	Veia {}
 Core {} occurs more than once on cable {}	A veia {} aparece mais de uma vez no cabo {}
+Cores and cross-section	Veias e seção
 Cores used	Veias usadas
 Cores × cross-section	Veias × seção
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	O canto na página {} não corresponde aos seus fios: precisa de um fio em cada uma das suas duas direções e nenhum ponto de conexão ali
@@ -445,6 +448,7 @@ Counter switch NO	Chave contadora NA
 Country of origin	País de origem
 Cover	Capa
 Cover and front matter	Capa e páginas preliminares
+Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_layout) puts it on the page as texts and a box to change	A folha de rosto {} desenha o layout integrado – {} ({} › {}, comando edit_cover_layout) o coloca na página como textos e uma caixa para alterar
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Folha de rosto, sumário, páginas de esquema elétrico com função e localização, lista de dispositivos, lista de materiais, diagramas de bornes e de cabos
 Create projects	Criar projetos
 Creation date	Data de criação
@@ -612,6 +616,7 @@ ECLASS class	Classe ECLASS
 EMC	EMC
 EMC cable gland	Prensa-cabo EMC
 EMC environment	Ambiente EMC
+EPLAN symbol library (.esl, .epj)	Biblioteca de símbolos EPLAN (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	Cadastro de itens e lista de materiais do ERP (CSV)
 ETIM class	Classe ETIM
@@ -695,7 +700,6 @@ Every page but the report pages; the report blocks stay to generate them again	T
 Excel workbook	Pasta de trabalho do Excel
 Exhaust {} open to the atmosphere (no silencer)	Escape {} aberto para a atmosfera (sem silenciador)
 Explosion protection marking	Marcação de proteção contra explosão
-Export profiles	Perfis de exportação
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	Exporta a lista de materiais com os dados do cadastro de itens; importa números ERP, preços, estoque e prazos de entrega
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	Exporta os dispositivos e as conexões ponto a ponto para o projeto de PCI; importa atribuições de peças e descrições dos componentes
 Exports the devices and potentials as a KiCad netlist for the PCB editor; imports part numbers and descriptions from a KiCad netlist or bill of materials (CSV)	Exporta os dispositivos e potenciais como netlist do KiCad para o editor de placas; importa números de peça e descrições de uma netlist ou lista de materiais do KiCad (CSV)
@@ -921,9 +925,12 @@ Hose {} – {} without length	Mangueira {} – {} sem comprimento
 Hose {} – {}: length {} m shorter than the routed {} m	Mangueira {} – {}: comprimento {} m menor que os {} m roteados
 Hose {}: different media on its wires ({})	Mangueira {}: meios diferentes em seus fios ({})
 Hose {}: different nominal sizes on its wires ({})	Mangueira {}: diâmetros nominais diferentes em seus fios ({})
+Hose {}: fitting {} ({}) does not fit its size {}	Mangueira {}: o engate {} ({}) não serve no seu tamanho {}
+Hose {}: fitting {} ({}) does not fit port {} ({})	Mangueira {}: o engate {} ({}) não serve na conexão {} ({})
 Hose {}: length {} m shorter than its 3D route of {} m	Mangueira {}: comprimento {} m menor que sua rota 3D de {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Mangueira {}: linha de pressão {} conectada ao retorno / escape {}
 Hose {}: rated for {} bar, operating pressure {} bar	Mangueira {}: especificada para {} bar, pressão de operação {} bar
+Hose {}: size {} does not fit port {} ({})	Mangueira {}: o tamanho {} não serve na conexão {} ({})
 Hoses	Mangueiras
 Hour	Hora
 Hour meter	Horímetro
@@ -952,7 +959,6 @@ Ik max (A)	Ik máx. (A)
 Ik max (kA)	Ik máx. (kA)
 Ik1 min (A)	Ik1 mín. (A)
 Impact protection (IK)	Proteção contra impactos (IK)
-Import schemes	Esquemas de importação
 Imported A3 landscape, {} columns	Importado A3 paisagem, {} colunas
 Imported A3 portrait, {} columns	Importado A3 retrato, {} colunas
 Imported A4 landscape, {} columns	Importado A4 paisagem, {} colunas
@@ -962,6 +968,8 @@ In engineering	Em projeto
 In production	Em produção
 In the ceiling, along the walls	No teto, ao longo das paredes
 In the floor, along the walls	No piso, ao longo das paredes
+Inches, decimal	Polegadas, decimais
+Inches, fractions	Polegadas, frações
 Incoming supply	Alimentação de entrada
 Indicator lamp	Lâmpada de sinalização
 Indicator lamp HL (GB)	Sinaleiro HL (GB)
@@ -972,7 +980,6 @@ Inductive sensor, 2-wire	Sensor indutivo, 2 fios
 Inductive sensor, 3-wire	Sensor indutivo, 3 fios
 Inductor	Indutor
 Inductor, choke	Indutor, reator
-Info	Informação
 Initial value	Valor inicial
 Inner wall	Parede interna
 Inner wall {}, side {}	Parede interna {}, lado {}
@@ -1066,6 +1073,7 @@ Kilovolt-ampere	Quilovolt-ampère
 Kilowatt	Quilowatt
 Kilowatt-hour	Quilowatt-hora
 Kitchen	Cozinha
+L = {}	L = {}
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	Esquema de etiquetagem (padrão: o esquema selecionado no projeto)
 Labeling scheme {} comes from standard {}, further down the list than {}	O esquema de etiquetagem {} vem da norma {}, mais abaixo na lista que {}
@@ -1225,6 +1233,7 @@ Meters, current transformers and drives in the main circuit	Medidores, transform
 Metric horsepower	Cavalo-vapor (métrico)
 Milliampere	Miliampère
 Millibar	Milibar
+Millimetres	Milímetros
 Millisecond	Milissegundo
 Millivolt	Milivolt
 Minimum	Mínimo
@@ -1278,7 +1287,6 @@ Motors and drives	Motores e acionamentos
 Mounting arrangement	Forma construtiva
 Mounting clearance	Distância de montagem
 Mounting diameter	Diâmetro de montagem
-Mounting layout	Layout de montagem
 Mounting layout pages	Páginas de layout de montagem
 Mounting marks	Marcas de montagem
 Mounting plane	Plano de montagem
@@ -1433,7 +1441,6 @@ Number of switch positions	Número de posições de comutação
 Number of symbols	Número de símbolos
 Number of undo steps	Número de passos de desfazer
 Numbering schemes of the library items	Esquemas de numeração dos itens de biblioteca
-Numbering schemes of the revision index	Esquemas de numeração do índice de revisão
 Numbers (1, 2, 3)	Números (1, 2, 3)
 OK, Not OK or Not applicable	OK, Não OK ou Não aplicável
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Os objetos só são copiados para uma página de esquema elétrico, visão geral ou gráficos; a página {} não é nenhuma delas
@@ -2169,6 +2176,7 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	O identificador de estrutura {} não está definido no gerenciamento de estruturas
 Structure identifier {} must not contain blanks or the signs = + - & # / :	O identificador de estrutura {} não pode conter espaços nem os sinais = + - & # / :
 Structure identifier {} must not contain the reserved character {}	O identificador de estrutura {} não pode conter o caractere reservado {}
+Structure identifier {} must not have an empty level	O identificador de estrutura {} não pode ter um nível vazio
 Structure identifiers	Identificadores de estrutura
 Structure overview	Visão geral da estrutura
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subclasses da edição de 2009: -KF1 relé, -QA1 contator, -SF1 botão
@@ -2323,6 +2331,7 @@ The embedded copy of the reference drawing is damaged	A cópia incorporada do de
 The embedded document {} is damaged	O documento incorporado {} está danificado
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O perfil de exportação {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Os olhos de um observador ficam pelo menos 300 mm acima do piso e abaixo do teto, a {} mm
+The file holds no symbols: export the symbol library itself in EPLAN	O arquivo não contém símbolos: exporte no EPLAN a própria biblioteca de símbolos
 The file is damaged or not a project of Elektroplanung	O arquivo está danificado ou não é um projeto do Elektroplanung
 The file is empty	O arquivo está vazio
 The file is named after client {}, which has no file {}	O arquivo tem o nome do cliente {}, que não tem o arquivo {}
@@ -2440,7 +2449,6 @@ The revision is not in review	A revisão não está em análise
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	O estilo de revisão escolhido já não está em nenhuma norma do projeto e não se aplica: escolha outro ou restaure o seu ficheiro
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	A sala da fileira com suas bombas: motores de bomba alimentados por prensa-cabos nos tetos dos gabinetes, uma bomba e um tanque apoiados no piso, válvulas de esfera e um manômetro na parede e a tubulação DN25 do circuito de água roteada em 3D ao longo de um percurso de tubulação na parede.
 The scale must be greater than 0	A escala deve ser maior que 0
-The scheme needs a name	O esquema precisa de um nome
 The separator of join stays its first argument	O separador de join continua sendo seu primeiro argumento
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	A simulação parou em {} s no passo {}: o circuito e o programa do CLP têm coisas demais para calcular. Espere menos tempo ou dê ao CLP um ciclo mais longo
 The slanted walls of {} rooms: they got corners at right angles	As paredes oblíquas de {} salas: receberam cantos em ângulo reto
@@ -2462,6 +2470,7 @@ The working plane has to lie between the floor and the ceiling at {} mm	O plano 
 The year of weather does not hold the 8760 hours of a year	O ano de clima não contém as 8760 horas de um ano
 There is no element at place {}	Não há elemento na posição {}
 There is no mounting rail on the face of the device	Não há trilho de montagem na face do dispositivo
+There is no write access to the folder {}	Não há acesso de gravação à pasta {}
 Thermal overload relay	Relé térmico de sobrecarga
 Thermal overload relay 1-pole	Relé de sobrecarga térmico unipolar
 Thermal overload relay 2-pole	Relé de sobrecarga térmico bipolar
@@ -2482,6 +2491,7 @@ This computer keeps no record of its working copies	Este computador não guarda 
 This format needs a page	Este formato requer uma página
 This is subproject {} of {}	Este é o subprojeto {} de {}
 This project is not a subproject	Este projeto não é um subprojeto
+Thousand circular mils	Mil circular mils
 Through hole	Furo passante
 Through hole with nut	Furo passante com porca
 Through-beam receiver, 3-wire	Receptor de barreira, 3 fios
@@ -2563,6 +2573,7 @@ Twin ferrule {} mm² {}	Terminal tubular duplo {} mm² {}
 Twin ferrules	Terminais tubulares duplos
 Two connection points are named {}.	Dois pontos de conexão se chamam {}.
 Two connection symbols on page {} lie on the same point	Dois símbolos de conexão na página {} estão no mesmo ponto
+Two devices of this run would get the tag {}	Dois dispositivos desta numeração receberiam o identificador {}
 Two pages would get the same name	Duas páginas teriam o mesmo nome
 Two points of an escape route lie on each other	Dois pontos de uma rota de fuga estão um sobre o outro
 Two-way switch (installation)	Interruptor paralelo (instalação)
@@ -2790,6 +2801,7 @@ orange	laranja
 over the door hinge, direct	pela dobradiça da porta, direto
 over the door hinge, via cable ducts	pela dobradiça da porta, pelas canaletas
 page properties	propriedades da página
+partly routed: {} mm to the cable entries	roteado em parte: {} mm até as entradas de cabos
 perceptible	perceptível
 pigtail {} mm	rabicho {} mm
 pilot	pilotagem
@@ -2808,6 +2820,10 @@ starts with	começa com
 suction	sucção
 supply	alimentação
 terminals {} – {}	bornes {} – {}
+the definition of the library symbol has other connection points	a definição do símbolo da biblioteca tem outros pontos de conexão
+the library symbol is not in the file	o símbolo da biblioteca não está no arquivo
+the macro names no library symbol for it	a macro não indica um símbolo de biblioteca para ele
+this version cannot read the object	esta versão não consegue ler o objeto
 through cable passages into the neighbouring enclosure	por passagens de cabos para o gabinete vizinho
 turquoise	turquesa
 unlimited	ilimitado
@@ -2891,6 +2907,7 @@ yellow	amarelo
 {} is declared twice	{} está declarado duas vezes
 {} is defined twice	{} está definido duas vezes
 {} is inside the region {} but has another structure	{} está dentro da região {} mas tem outra estrutura
+{} is joined with {}: the supply is grounded	{} está ligado a {}: a alimentação está aterrada
 {} is neither the protective device nor a device of the circuit of {}	{} não é nem o dispositivo de proteção nem um equipamento do circuito de {}
 {} is no ID: an ID is a whole number of a client and a counter	{} não é um ID: um ID é um número inteiro formado por um cliente e um contador
 {} is no cabinet: only cabinets have mounting planes	{} não é um armário: só os armários têm planos de montagem
@@ -2951,8 +2968,11 @@ yellow	amarelo
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} folhas são plantas baixas com {} salas, {} portas e {} aparelhos
 {} single part assignments converted to part lists	{} atribuições de peça individuais convertidas em listas de peças
 {} stands outside the plot boundary	{} está fora do limite do terreno
+{} symbol variants the parts of the project wait for are not in the file	{} variantes de símbolos que as peças do projeto aguardam não estão no arquivo
+{} symbols are drawn differently in the project and stay as they are there	{} símbolos estão desenhados de outra forma no projeto e permanecem como estão lá
 {} symbols or defaults of symbols name a property arrangement that is in no standard of the project any more: assign another one, or restore its file	{} símbolos ou predefinições de símbolos indicam uma disposição de propriedades que já não está em nenhuma norma do projeto: atribua outra ou restaure o seu ficheiro
 {} symbols show other texts than their property arrangement {} places: place it again at all symbols using it, which keeps texts changed at a symbol	{} símbolos mostram textos diferentes dos que a sua disposição de propriedades {} coloca: posicione-a novamente em todos os símbolos que a utilizam; os textos alterados num símbolo mantêm-se
+{} symbols the parts of the project wait for are ticked. Import the parts again afterwards to use them.	{} símbolos que as peças do projeto aguardam estão marcados. Depois, importe as peças novamente para usá-los.
 {} symbols, {} wires, {} texts / graphics	{} símbolos, {} fios, {} textos / gráficos
 {} takes a colour written #rrggbb, not {}	{} aceita uma cor escrita #rrggbb, não {}
 {} takes a number	{} aceita um número
@@ -2979,6 +2999,7 @@ yellow	amarelo
 {} {}: bends closer than the bend radius ({} mm)	{} {}: curvas mais fechadas que o raio de curvatura ({} mm)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: os seus pontos de passagem não deixam espaço para curvar com o seu raio de {} mm. É roteado sem os seus pontos de passagem; afaste-os mais.
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: conectado no diagrama unifilar, mas não no esquema elétrico
+{}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, rastreador MPP {}: as suas strings diferem na tensão ({} V e {} V)
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, rastreador MPP {}: as strings fornecem {} A, mais do que os {} A que ele usa (a potência é limitada)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, rastreador MPP {}: as strings atingem uma corrente de curto-circuito de {} A, mais do que os {} A que ele suporta
@@ -3147,7 +3168,11 @@ yellow	amarelo
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} tem {} mm de espessura, {} aceita no máximo {} mm
 {}: there is no letter-code class {}	{}: não existe a classe de código de letras {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: este é o único posicionamento da função principal; transfira o papel com set_main_function ou exclua o dispositivo com delete_device
+{}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: queda de tensão verificada com {} A, a corrente máxima conforme as correntes nominais de {} e do dispositivo de proteção a montante
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: queda de tensão da alimentação até {} não verificada: {} % se as cargas consumirem a corrente máxima, acima de {} %
 {}: voltage drop {} V ({} %) above {} %	{}: queda de tensão {} V ({} %) acima de {} %
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{}: queda de tensão {} V ({} %) da alimentação até {}, acima dos {} % que a NFPA 70 recomenda no total (recomendação, não requisito): {} % neste cabo, {} % em {}
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{}: queda de tensão {} V ({} %) da alimentação até {}, acima de {} %: {} % neste cabo, {} % em {}
 {}: wire colour {} differs from the potential definition ({})	{}: a cor de fio {} difere da definição do potencial ({})
 {}: wire without core designation	{}: fio sem designação de veia
 {}: {} ({})	{}: {} ({})
@@ -3173,6 +3198,7 @@ yellow	amarelo
 {}: {} is not a number	{}: {} não é um número
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} não é feito para montagem na parede, monte-o em um trilho
 {}: {} is not one of its choices	{}: {} não é uma de suas opções
+{}: {} is too large (at most {})	{}: {} é grande demais (no máximo {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} está a {} … {} mm acima do piso, permitido {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg em {} excedem sua carga de {} kg
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} deixa passar {} A²s a {} kA, o sistema de barramento {} suporta {} A²s

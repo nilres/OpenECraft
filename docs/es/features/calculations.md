@@ -11,9 +11,15 @@ superior de un rango de ajuste; intensidad admisible según la tabla 6, método 
 cables reciben su caída de tensión hasta las cargas aguas
 abajo (√3 para tres conductores, cobre a temperatura de servicio), informe
 *Dimensionado de cables*; la comprobación notifica los hilos y cables demasiado delgados
-(errores) y las caídas de tensión superiores al 5 %. La intensidad admisible se corrige
-según la temperatura ambiente, la agrupación de circuitos (IEC 60364-5-52, B.52.17), el
-aluminio y el aislamiento de XLPE. Un interruptor-seccionador con fusibles equipado con
+(errores) y las caídas de tensión superiores al 5 %. Un cable que alimenta
+dispositivos de protección, por ejemplo el de un cuadro secundario, se comprueba con la
+corriente máxima posible: sus corrientes asignadas, sin superar lo que deja pasar el
+dispositivo anterior, con los dispositivos tripolares supuestos cargados por igual en
+sus fases. Una nota de la comprobación indica esa corriente; si la caída de tensión fuera
+entonces excesiva, el cable queda *no verificado* (no en proyectos NFPA). La intensidad
+admisible se corrige
+según la temperatura ambiente, la agrupación de circuitos (IEC 60364-5-52, B.52.17; un
+número entre dos de la tabla toma el factor del mayor), el aluminio y el aislamiento de XLPE. Un interruptor-seccionador con fusibles equipado con
 cuchillas seccionadoras (subgrupo de artículos `Solid link`, el seccionamiento antes y
 después de los transformadores de una medida) solo secciona: no protege nada, no tiene
 selectividad propia y la corriente lo atraviesa; la carga de un cable es la corriente
@@ -62,6 +68,19 @@ advertencia. Los resultados que se basan en los valores de ejemplo de un artícu
 (`GEN.…`) nombran el artículo.
 Una corriente del artículo se lee como `63 A`, `3 x 63 A` o un rango como `10 - 16 A`,
 `10...16 A` o `10 to 16 A`; otro texto se notifica.
+
+**La caída de tensión cuenta desde la alimentación hasta la carga**: las caídas de los cables
+en serie se suman, a través de bornes, contactos y dispositivos de protección, y se comparan
+con el límite. Un mensaje por carga, en su último cable, indica la caída total, la parte de
+este cable y los cables anteriores; el informe muestra la suma como *Desde la alimentación
+(%)*. De varios caminos a una carga (estrella-triángulo, dos alimentaciones) cuenta el de
+mayor caída. Detrás de una fuente de alimentación, un transformador y un variador la suma
+empieza de nuevo. Las cargas detrás de dispositivos de protección cuentan en los cables
+anteriores con el factor de simultaneidad del cálculo de cargas, como máximo con lo que deja
+pasar el dispositivo anterior al cable, y en tres fases como repartidas por igual; cada una al
+menos con su propia corriente. Si solo la corriente máxima que pueden tomar las cargas es
+excesiva, el cable queda *No verificado*. Un cable sin longitud o sección, o cuyo lado de
+alimentación no se conoce, no entra en la suma.
 
 **Las cargas detrás de un cable se suman**, por conductor y supuestas en servicio a la vez, a
 través de bornes, otros cables, contactos y contactores; una información las nombra y no se
@@ -119,7 +138,7 @@ con las normas.
 - Los fusibles indican su
   clase en los datos técnicos `Fuse class` (`J time-delay`, `J fast`); sin la rapidez cuenta el
   límite inferior.
-- Una caída de tensión superior al 3 % es un aviso: el NEC lo recomienda, no lo exige.
+- Una caída de tensión superior al 3 % en un cable, o al 5 % desde la alimentación hasta una carga, es un aviso: el NEC lo recomienda, no lo exige.
 - Aún sin cubrir, y *no verificados*: conductores de variadores (430.122), protección de
   transformadores (450.5) y, donde deciden, derivaciones, motores de CC y conductores
   estrella-triángulo.

@@ -783,6 +783,7 @@ fn app_with_rows(pane: Pane) -> (egui::Context, App) {
         Pane::Tool(T::Integration) => app.integration_ui.tab = integration_ui::Tab::Profiles,
         Pane::Tool(T::Projects) => app.projects_ui.db.entries.push(openecraft_core::projects::Entry { path: "plant.oecproj".into(), name: name(), ..Default::default() }),
         Pane::Tool(T::Forms) => app.forms_ui.form = name(),
+        Pane::Tool(T::SessionLog) => app.session_log.add(0, &Message { text: name(), detail: String::new(), level: crate::style::Level::Info }),
         Pane::Tool(T::BulkReplace) => app.bulk_replace.source = symbols.iter().find(|s| !s.tag.is_empty()).map(|s| s.sym.to_string()),
         Pane::Tool(T::Parts) => app.parts_ui.filter.text = "contactor".into(),
         Pane::Tool(T::PluginCommands) => app.plugin_cmds.query = "statistics".into(),
@@ -829,4 +830,97 @@ fn a_right_click_opens_a_menu_in_every_pane_with_rows() {
         }
     }
     assert!(wrong.is_empty(), "a menu of a right click is missing, or there is one now (true) although `no_menu` tells why not:\n{}", wrong.join("\n"));
+}
+
+/// The texts of the context menu of the page.
+fn context_menu(app: &mut App, ctx: &egui::Context) -> Vec<String> {
+    let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1600., 3000.))), ..Default::default() };
+    let out = ctx.run_ui(input, |ui| app.page_context_menu(ui));
+    let texts = out.shapes.iter().filter_map(|s| if let egui::Shape::Text(t) = &s.shape { Some(t.galley.text().to_string()) } else { None }).collect();
+    out.drop_without_applying_deltas();
+    texts
+}
+
+/// #2707: every item has its properties in its context menu, what is on a layer the layers too.
+#[test]
+fn the_context_menu_of_an_item_has_its_properties_and_its_layer() {
+    use openecraft_core::model::{Shape, TextItem};
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.layers.push(openecraft_core::graphics::Layer::new("Lane"));
+    prj.pages[1].texts.push(TextItem { id: 890_001, text: "Note".into(), ..Default::default() });
+    prj.pages[1].graphics_mut().shapes_mut().push(Shape { id: 890_002, ..Default::default() });
+    let (symbol, wire) = (prj.pages[1].symbols[0].id, prj.pages[1].wires[0].id);
+    let (ctx, mut app) = app(prj);
+    let layer = |app: &App, id| openecraft_core::graphics::item_layer(&app.session.prj.pages[1], id).map(String::from);
+    for (ids, layered) in [(vec![890_001], true), (vec![890_002], true), (vec![symbol], false), (vec![wire], false), (vec![890_001, symbol, wire], true)] {
+        app.editor.selection = ids.iter().copied().collect();
+        let texts = context_menu(&mut app, &ctx);
+        let count = |text: &str| texts.iter().filter(|t| *t == text).count();
+        assert_eq!((count("Properties…"), count("F2"), count("Layer")), (1, 1, usize::from(layered)), "{ids:?}: {texts:?}");
+    }
+    app.editor.selection = [890_001, 890_002, symbol].into();
+    let rev = app.session.history.rev;
+    test_steps::click(&ctx, "Layer", |ui| app.page_context_menu(ui));
+    test_steps::click(&ctx, "Lane", |ui| app.page_context_menu(ui));
+    app.session.commit(true);
+    assert_eq!((layer(&app, 890_001).as_deref(), layer(&app, 890_002).as_deref()), (Some("Lane"), Some("Lane")));
+    assert_eq!(app.session.history.rev, rev + 1, "one step");
+    app.session.undo();
+    assert_eq!((layer(&app, 890_001).as_deref(), layer(&app, 890_002).as_deref()), (Some(""), Some("")));
+    test_steps::click(&ctx, "Properties…", |ui| app.page_context_menu(ui));
+    assert!(app.props_window || app.focus_pane == Some(Pane::Properties));
+    // On a page that cannot be edited the layer cannot be changed.
+    app.simulation.sim.start(&app.session.prj, &app.session.analysis, &app.plugins);
+    let texts = context_menu(&mut app, &ctx);
+    assert!(texts.iter().any(|t| t == "Properties…") && !texts.iter().any(|t| t == "Layer"), "{texts:?}");
+}
+
+/// The texts of a whole frame of the application with `events`, with their places.
+fn app_texts(app: &mut App, ctx: &egui::Context, events: Vec<egui::Event>, time: f64) -> Vec<(String, egui::Rect)> {
+    fn find(shape: &egui::Shape, at: &mut Vec<(String, egui::Rect)>) {
+        match shape {
+            egui::Shape::Text(t) => at.push((t.galley.text().to_string(), t.galley.rect.translate(t.pos.to_vec2()))),
+            egui::Shape::Vec(v) => v.iter().for_each(|s| find(s, at)),
+            _ => {}
+        }
+    }
+    let mut frame = eframe::Frame::_new_kittest();
+    let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1400., 900.))), events, time: Some(time), ..Default::default() };
+    let mut full = ctx.run_ui(input, |ui| eframe::App::ui(app, ui, &mut frame));
+    let mut at = Vec::new();
+    full.shapes.iter().for_each(|c| find(&c.shape, &mut at));
+    full.textures_delta.clear();
+    at
+}
+
+#[test]
+fn a_button_of_a_docked_pane_opens_another_pane() {
+    // Issue #2799: the request made while the pane was drawn was forgotten at the end of the frame.
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    let cables = Pane::Tool(ToolPane::Cables);
+    app.close_pane(cables);
+    app.show_tab(LeftTab::Cables);
+    app.session.refresh(&app.plugins, false);
+    while app.session.opening().is_some() {
+        app.session.opening_shown();
+        app.session.refresh(&app.plugins, false);
+    }
+    let mut time = 0.0;
+    let mut frame = |app: &mut App, events: Vec<egui::Event>| {
+        time += 0.1;
+        app_texts(app, &ctx, events, time)
+    };
+    let texts = (0..4).map(|_| frame(&mut app, Vec::new())).last().unwrap();
+    assert!(!app.pane_shown(cables));
+    let pos = texts.iter().find(|(t, _)| t == "Cables…").unwrap_or_else(|| panic!("no button in {texts:?}")).1.center();
+    let button = |pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+    frame(&mut app, vec![egui::Event::PointerMoved(pos), button(true)]);
+    frame(&mut app, vec![button(false)]);
+    frame(&mut app, Vec::new());
+    assert!(app.pane_shown(cables), "the button opened it");
+    // Closed, it stays closed.
+    app.close_pane(cables);
+    app.forget_request(cables);
+    frame(&mut app, Vec::new());
+    assert!(!app.pane_shown(cables));
 }

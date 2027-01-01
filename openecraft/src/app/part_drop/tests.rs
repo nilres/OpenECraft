@@ -52,7 +52,7 @@ fn place(app: &mut App, page: (usize, u64), number: &str) -> Result<u64, PlaceEr
 }
 
 fn place_at(app: &mut App, page: (usize, u64), number: &str, at: P) -> Result<u64, PlaceError> {
-    place_part_step(&mut app.session, &mut app.editor, &app.parts_db, page, number, at)
+    place_part_step(&mut app.session, &mut app.editor, &app.parts_db, page, number, at, false)
 }
 
 #[test]
@@ -224,4 +224,39 @@ fn a_downloaded_part_is_placed_once_its_accessories_were_asked_for() {
     app.pending_drop = Some(pending.clone());
     no_step(&mut app, |app| app.finish_part_drop(&ctx));
     assert_eq!(app.pending_drop, Some(PendingDrop { asked: vec!["T.GONE".into()], ..pending }));
+}
+
+/// A breaker whose imported symbol draws only its device connection, issue #2767.
+fn breaker_without_poles() -> parts::Part {
+    let variant = serde_json::json!({
+        "function_type": 1, "variant_id": 0, "description": "", "warnings": [],
+        "symbol": { "key": "user:ema:T.Q:1:0", "name": "T.Q", "pins": [{ "label": "CT", "pos": { "x": 0, "y": 0 } }] }
+    });
+    let functions = vec![parts::FunctionTemplate::new(parts::FnKind::Breaker3, "1 3 5 2 4 6"), parts::FunctionTemplate::new(parts::FnKind::Generic, "CT")];
+    parts::Part { number: "T.Q".into(), functions, eplan_variants: vec![variant.into()], ..Default::default() }
+}
+
+#[test]
+fn a_dropped_part_whose_symbol_lacks_poles_is_placed_as_the_user_answers() {
+    use super::super::insert_center_ui::PolesAnswer;
+    let (mut app, _) = app();
+    let ctx = egui::Context::default();
+    app.parts_db.upsert(breaker_without_poles());
+    let pi = app.session.prj.pages.iter().position(|p| p.is_editable()).expect("a page to draw on");
+    let ids: Vec<u64> = app.session.prj.pages[pi].symbols.iter().map(|s| s.id).collect();
+    let imported = |app: &App| app.session.prj.symbols.iter().any(|s| s.key == "user:ema:T.Q:1:0");
+    let placed = |app: &App| app.session.prj.pages[pi].symbols.iter().filter(|s| !ids.contains(&s.id)).map(|s| (s.sym.clone(), s.pins.join(" "))).collect::<Vec<_>>();
+    no_step(&mut app, |app| app.place_dropped(&ctx, pi, "T.Q", p(120.0, 80.0), false));
+    assert_eq!(app.poles_question.as_ref().expect("the question is open").missing.join(" "), "1 3 5 2 4 6");
+    no_step(&mut app, |app| app.poles_answered(&ctx, PolesAnswer::Cancel));
+    assert_eq!(app.poles_question, None);
+    app.place_dropped(&ctx, pi, "T.Q", p(120.0, 80.0), false);
+    one_step(&mut app, |app| app.poles_answered(&ctx, PolesAnswer::BuiltIn));
+    assert_eq!(placed(&app), [("cb3".to_string(), "1 3 5 2 4 6".to_string())]);
+    assert!(!imported(&app), "the imported symbol stays out of the project");
+    app.session.undo();
+    app.place_dropped(&ctx, pi, "T.Q", p(120.0, 80.0), false);
+    one_step(&mut app, |app| app.poles_answered(&ctx, PolesAnswer::Imported));
+    assert_eq!(placed(&app), [("user:ema:T.Q:1:0".to_string(), "CT".to_string())]);
+    assert!(imported(&app));
 }

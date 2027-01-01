@@ -94,6 +94,7 @@ pub enum Cmd {
     // Insert
     SpecialText,
     PathFunctionText,
+    LadderRungs,
     WireTool,
     TextTool,
     ConnDefTool,
@@ -243,6 +244,7 @@ pub enum Cmd {
     CablesPane,
     LayersPane,
     MessagesPane,
+    SessionLog,
     ReviewPane,
     UnplacedPane,
     PlcPane,
@@ -298,6 +300,7 @@ pub enum Cmd {
     Forms,
     LibraryItems,
     Standards,
+    Schemes,
     SyncLibrary,
     CheckLibraryFiles,
     ReportBlocks,
@@ -387,6 +390,9 @@ pub enum Cmd {
     LayoutPlotBoundary,
     LayoutReferencePoint,
     LayoutMeasure,
+    LayoutDimHorizontal,
+    LayoutDimVertical,
+    LayoutDimAligned,
     LayoutMoveBuildings,
     LayoutEarthing,
     LayoutZones,
@@ -406,6 +412,15 @@ pub enum Cmd {
     LayoutModelViewPage,
     ModelViewSection,
     ModelViewExplode,
+    MountingViewAdd,
+    MountingViewDimension,
+    MountingViewsAutomatic,
+    MountingDetail,
+    MountingCrop,
+    MountingTagLegend,
+    MountingTags,
+    MountingIndependent,
+    MountingTagHeight,
     // Wiring and mounting assistants
     WiringMode,
     MountingMode,
@@ -527,6 +542,7 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::JoinCollinear
             | Cmd::SpecialText
             | Cmd::PathFunctionText
+            | Cmd::LadderRungs
             | Cmd::WireTool
             | Cmd::TextTool
             | Cmd::TextMode
@@ -560,6 +576,43 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::DimVertical
             | Cmd::ModelViewSection
             | Cmd::ModelViewExplode
+    )
+}
+
+/// The commands of [`changes_page`] that work on texts, graphics and pictures: they are offered on mounting layout
+/// pages too, which take no symbols and wires.
+pub fn draws(cmd: Cmd) -> bool {
+    matches!(
+        cmd,
+        Cmd::Cut
+            | Cmd::Paste
+            | Cmd::Delete
+            | Cmd::Rotate
+            | Cmd::Mirror
+            | Cmd::BringToFront
+            | Cmd::BringForward
+            | Cmd::SendBackward
+            | Cmd::SendToBack
+            | Cmd::MoveBy
+            | Cmd::MultipleCopy
+            | Cmd::Align
+            | Cmd::Distribute
+            | Cmd::SpecialText
+            | Cmd::TextTool
+            | Cmd::LineTool
+            | Cmd::RectTool
+            | Cmd::CircleTool
+            | Cmd::EllipseTool
+            | Cmd::ArcTool
+            | Cmd::SectorTool
+            | Cmd::SplineTool
+            | Cmd::PolylineTool
+            | Cmd::PolygonTool
+            | Cmd::InsertImage
+            | Cmd::InsertDrawing
+            | Cmd::DimAligned
+            | Cmd::DimHorizontal
+            | Cmd::DimVertical
     )
 }
 
@@ -767,6 +820,8 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn")),
     d(C::PathFunctionText, "path_function_text", tr_const!("Path function text"), I::PathText)
         .tip(tr_const!("Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)")),
+    d(C::LadderRungs, "ladder_rungs", tr_const!("Ladder rungs"), I::LadderRungs)
+        .tip(tr_const!("Rung numbers of a ladder diagram at any place of a page: cross references name the symbols to the right of a number by it")),
     d(C::WireTool, "wire_tool", tr_const!("Wire"), I::Wire).keys("W").tip(tr_const!("Draw connections")),
     d(C::TextTool, "text_tool", tr_const!("Text"), I::Text).keys("T").tip(tr_const!("Place text")),
     d(C::ConnDefTool, "connection_definition", tr_const!("Connection definition point"), I::ConnDef)
@@ -967,7 +1022,7 @@ pub static ALL: &[Def] = &[
     d(C::MinimizeRibbon, "minimize_ribbon", tr_const!("Minimize the ribbon"), I::ChevronUp).keys("Ctrl+F1"),
     // ---------------------------------------------------------------- engineering
     d(C::DeviceNumbering, "device_numbering", tr_const!("Device numbering…"), I::Numbering)
-        .tip(tr_const!("Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)")),
+        .tip(tr_const!("Renumbers the device tags per structure and identifying letter in schematic order")),
     d(C::DeviceTags, "device_tags", tr_const!("Device tags…"), I::Numbering)
         .tip(tr_const!("How new devices get their tags: by a format with the page, column and row where they are placed, or by identifying letters and a counter")),
     d(C::WireNumbering, "wire_numbering", tr_const!("Wire numbering…"), I::Numbering),
@@ -1029,6 +1084,7 @@ pub static ALL: &[Def] = &[
     d(C::Compare, "compare", tr_const!("Compare and checkpoints"), I::Compare)
         .tool(ToolPane::Compare)
         .tip(tr_const!("Compare with a revision, a checkpoint or another project file and take differences over")),
+    d(C::SessionLog, "session_log", tr_const!("Session log"), I::List).tool(ToolPane::SessionLog).tip(tr_const!("What the program told since it was started: messages, warnings and errors with their time")),
     d(C::ChangeRequests, "change_requests", tr_const!("Change requests"), I::ChangeRequest).tool(ToolPane::ChangeRequests),
     d(C::Branches, "branches", tr_const!("Project branches"), I::Compare)
         .tool(ToolPane::Branches)
@@ -1097,6 +1153,9 @@ pub static ALL: &[Def] = &[
     d(C::Standards, "standards", tr_const!("Standards"), I::List)
         .tool(ToolPane::Standards)
         .tip(tr_const!("The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin")),
+    d(C::Schemes, "schemes", tr_const!("Schemes"), I::List)
+        .tool(ToolPane::Schemes)
+        .tip(tr_const!("The comparison, numbering, import and export schemes of the project: new, copy, edit, delete, import and export")),
     d(C::SyncLibrary, "sync_library", tr_const!("Synchronize library…"), I::Compare)
         .tip(tr_const!("Synchronizes the library items of the project from its master library or another project folder by their hashes and histories, with the fields each item changes: newer items are taken, older ones kept (desktop only)")),
     d(C::CheckLibraryFiles, "check_library_files", tr_const!("Check library files"), I::Check)
@@ -1225,6 +1284,15 @@ pub static ALL: &[Def] = &[
     d(C::LayoutMeasure, "layout_measure", tr_const!("Measure"), I::Dimension)
         .toggle()
         .tip(tr_const!("Measure in the site plan: click two points for the distance, how far east and north and the direction from north")),
+    d(C::LayoutDimHorizontal, "layout_dimension_horizontal", tr_const!("Horizontal"), I::Dimension)
+        .toggle()
+        .tip(tr_const!("Dimension the width between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it")),
+    d(C::LayoutDimVertical, "layout_dimension_vertical", tr_const!("Vertical"), I::Dimension)
+        .toggle()
+        .tip(tr_const!("Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it")),
+    d(C::LayoutDimAligned, "layout_dimension_aligned", tr_const!("Aligned"), I::Dimension)
+        .toggle()
+        .tip(tr_const!("Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it")),
     d(C::LayoutMoveBuildings, "layout_move_buildings", tr_const!("Move buildings"), I::Move)
         .toggle()
         .tip(tr_const!("Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it")),
@@ -1326,6 +1394,24 @@ pub static ALL: &[Def] = &[
     d(C::LayoutModelViewPage, "layout_model_view_page", tr_const!("New model view page"), I::FileNew),
     d(C::ModelViewSection, "model_view_section", tr_const!("Section view on or off"), I::Cut).toggle(),
     d(C::ModelViewExplode, "model_view_explode", tr_const!("Exploded view on or off"), I::Distribute).toggle(),
+    d(C::MountingViewAdd, "mounting_view_add", tr_const!("Add view"), I::Plus)
+        .menu()
+        .tip(tr_const!("Adds a view of a face to the mounting layout page: drag it to its place, click it for its settings in the Properties pane")),
+    d(C::MountingViewDimension, "mounting_view_dimension", tr_const!("Add dimension"), I::Dimension)
+        .toggle()
+        .tip(tr_const!("Dimensions the view selected on the mounting layout page")),
+    d(C::MountingDetail, "mounting_detail", tr_const!("Add detail view"), I::Region)
+        .toggle()
+        .tip(tr_const!("Draw a rectangle on the view selected: this part is added as a new, larger view, framed with its letter")),
+    d(C::MountingCrop, "mounting_crop", tr_const!("Crop view"), I::Cut).toggle().tip(tr_const!("Draw a rectangle on the view selected: it shows only this part of the face")),
+    d(C::MountingTagHeight, "mounting_tag_height", tr_const!("Tag height"), I::Text).menu().tip(tr_const!("Text height of the device tags on the page (0: by the size of the device)")),
+    d(C::MountingTagLegend, "mounting_tag_legend", tr_const!("Legend"), I::Report).toggle().tip(tr_const!("Devices too small for their tag show a number, listed in a legend at the right; off: they show the tag itself, made to fit")),
+    d(C::MountingTags, "mounting_tags", tr_const!("Tags"), I::LabelField).toggle().tip(tr_const!("The device tags of the view selected, else of all views of the page")),
+    d(C::MountingIndependent, "mounting_independent", tr_const!("Independent"), I::Lock)
+        .toggle()
+        .tip(tr_const!("The views of an enclosure are dragged together and have one scale and enclosure; this one stands for itself")),
+    d(C::MountingViewsAutomatic, "mounting_views_automatic", tr_const!("Automatic places"), I::Align)
+        .tip(tr_const!("The faces side by side at one scale again; the places and scales set by hand are lost")),
     // ---------------------------------------------------------------- wiring
     d(C::WiringMode, "wiring_mode", tr_const!("Wiring"), I::Wiring).toggle(),
     d(C::MountingMode, "mounting_mode", tr_const!("Mounting"), I::Mounting).toggle(),
@@ -1437,6 +1523,9 @@ pub fn acts_in_layout_view(cmd: Cmd) -> bool {
             | C::LayoutRoomPenetration
             | C::LayoutRoomEntry
             | C::LayoutPipeRun
+            | C::LayoutDimHorizontal
+            | C::LayoutDimVertical
+            | C::LayoutDimAligned
             | C::LayoutFront
             | C::LayoutDoor
             | C::LayoutDoorInside

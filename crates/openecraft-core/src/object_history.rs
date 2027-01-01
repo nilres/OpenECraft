@@ -207,7 +207,7 @@ impl Names {
             };
             Some(Change { kind: Kind::Changed, what, name, properties: vec![tr_const!("Properties").into()] })
         };
-        before.differing(after).into_iter().filter_map(change).collect()
+        before.changed_objects(after).into_iter().filter_map(change).collect()
     }
 
     /// Takes the structure back to that before `op`.
@@ -329,7 +329,7 @@ fn property(prop: PropRef) -> (ObjectKind, &'static str) {
         PropRef::PageFrame => tr_const!("Plot frame"),
         PropRef::PageScale => tr_const!("Scale"),
         PropRef::PageGrid => tr_const!("Grid"),
-        PropRef::PagePlan | PropRef::PageModel | PropRef::PageMountingFace => tr_const!("View"),
+        PropRef::PagePlan | PropRef::PageModel | PropRef::PageMountingFace | PropRef::PageMountingViews | PropRef::PageTagLegendAt | PropRef::PageHideEnclosureInfo | PropRef::PageHideScale | PropRef::PageMountingDefaults => tr_const!("View"),
         PropRef::PageType => tr_const!("Page type"),
         PropRef::SymbolTag => return (ObjectKind::Symbol, tr_const!("Device tag")),
         PropRef::SymbolLabel => return (ObjectKind::Symbol, tr_const!("Designation")),

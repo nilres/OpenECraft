@@ -269,7 +269,7 @@ fn a_macro_without_parameters_stays_as_it_was() {
 #[test]
 fn a_box_keeps_the_values_given_and_is_updated_with_them() {
     let mut prj = Project::default();
-    let mut lib = MacroLibrary { macros: vec![with_variant()] };
+    let mut lib = MacroLibrary { macros: vec![with_variant()], ..Default::default() };
     macro_boxes::place(&mut prj, 0, &lib.macros[0], &values(&[("outlets", "3"), ("usb", "")]), p(50.0, 50.0)).unwrap();
     assert_eq!(prj.pages[0].macro_boxes[0].values, values(&[("outlets", "3")]));
     // A placeholder left blank is no parameter: an update must not show its name again.
@@ -305,7 +305,7 @@ fn a_box_keeps_the_values_given_and_is_updated_with_them() {
 #[test]
 fn an_update_reaches_a_bound_property_stored_as_a_row_and_leaves_released_pages() {
     let mut prj = Project::default();
-    let mut lib = MacroLibrary { macros: vec![socket()] };
+    let mut lib = MacroLibrary { macros: vec![socket()], ..Default::default() };
     lib.macros[0].bindings.push(bind("x1", "device.rated_current", "outlets"));
     macro_boxes::place(&mut prj, 0, &lib.macros[0], &values(&[("outlets", "3")]), p(50.0, 50.0)).unwrap();
     let tag = prj.pages[0].symbols[0].tag.clone();
@@ -348,7 +348,7 @@ fn the_project_keeps_a_macro_with_parameters_and_works_without_the_library() {
     let state = |prj: &Project, lib: &MacroLibrary, i: usize| macro_boxes::state(prj, lib, &prj.pages[0].macro_boxes[i]);
     assert_eq!((state(&prj, &none, 0), state(&prj, &none, 1)), (State::Missing, State::Current));
     // A newer one of the library is taken with the update.
-    let mut lib = MacroLibrary { macros: vec![m] };
+    let mut lib = MacroLibrary { macros: vec![m], ..Default::default() };
     lib.macros[0].combinations[1].part = "SO-3V".into();
     assert_eq!(state(&prj, &lib, 1), State::Outdated);
     assert_eq!(macro_boxes::update(&mut prj, &lib).updated, 2);
@@ -369,7 +369,7 @@ fn the_project_keeps_a_macro_with_parameters_and_works_without_the_library() {
     assert_eq!(prj.pages[1].macro_boxes[0].children.len(), 2);
     assert_eq!(crate::macros::kept(&prj, "Page"), Some(&page));
     page.description = "Newer".into();
-    macro_boxes::update(&mut prj, &MacroLibrary { macros: vec![page.clone()] });
+    macro_boxes::update(&mut prj, &MacroLibrary { macros: vec![page.clone()], ..Default::default() });
     assert_eq!(crate::macros::kept(&prj, "Page"), Some(&page));
 }
 
@@ -384,7 +384,7 @@ fn socket_with(part: &str, text: &str) -> Macro {
 fn a_macro_is_found_by_its_name_in_the_standards_then_the_library_then_the_copy_kept() {
     use crate::macros::{available, find};
     let mut prj = Project::default();
-    let (none, lib) = (MacroLibrary::default(), MacroLibrary { macros: vec![socket_with("SO-L", "library")] });
+    let (none, lib) = (MacroLibrary::default(), MacroLibrary { macros: vec![socket_with("SO-L", "library")], ..Default::default() });
     let told = |prj: &Project, lib: &MacroLibrary| {
         let found = find(prj, lib, "Socket").map(|m| m.description.clone());
         // The list of those that can be inserted says the same.
@@ -414,7 +414,7 @@ fn a_macro_is_found_by_its_name_in_the_standards_then_the_library_then_the_copy_
 #[test]
 fn a_box_follows_the_standards_and_generals_copy_stays() {
     let none = MacroLibrary::default();
-    let mut lib = MacroLibrary { macros: vec![socket()] };
+    let mut lib = MacroLibrary { macros: vec![socket()], ..Default::default() };
     let mut prj = Project::default();
     macro_boxes::place(&mut prj, 0, &lib.macros[0], &values(&[("outlets", "3")]), p(50.0, 50.0)).unwrap();
     let kept = prj.component_classes.clone();
@@ -457,7 +457,7 @@ fn pin_to_general(prj: &mut Project) {
 #[test]
 fn a_pin_to_general_counts_without_any_other_standard() {
     use crate::macros::{available, find};
-    let lib = MacroLibrary { macros: vec![socket_with("SO-L", "library")] };
+    let lib = MacroLibrary { macros: vec![socket_with("SO-L", "library")], ..Default::default() };
     let mut prj = Project::default();
     prj.component_classes.push(socket_with("SO-G", "general").into());
     let kept = prj.component_classes.clone();
@@ -475,7 +475,7 @@ fn a_pin_to_general_counts_without_any_other_standard() {
 
 #[test]
 fn a_box_saved_with_a_pin_to_general_loses_nothing_of_either_macro() {
-    let mut lib = MacroLibrary { macros: vec![Macro { parameters: vec![], combinations: vec![], ..socket_with("SO-L", "library") }] };
+    let mut lib = MacroLibrary { macros: vec![Macro { parameters: vec![], combinations: vec![], ..socket_with("SO-L", "library") }], ..Default::default() };
     let general = socket_with("SO-G", "general");
     let mut prj = Project::default();
     pin_to_general(&mut prj);
@@ -510,7 +510,7 @@ fn saving_a_box_keeps_the_parameters_and_the_other_variants() {
     for mut m in [with_variant(), Macro { parameters: vec![], combinations: vec![], ..with_variant() }] {
         m.value_sets.push(ValueSet { name: "Hall".into(), ..Default::default() });
         let mut prj = Project::default();
-        let mut lib = MacroLibrary { macros: vec![m.clone()] };
+        let mut lib = MacroLibrary { macros: vec![m.clone()], ..Default::default() };
         macro_boxes::place(&mut prj, 0, &m.with_variant("").unwrap(), &Values::new(), p(50.0, 50.0)).unwrap();
         let text = prj.new_id();
         prj.pages[0].texts.push(TextItem { id: text, pos: p(60.0, 60.0), text: "New".into(), size: 2.5, ..Default::default() });

@@ -1,4 +1,5 @@
 use super::*;
+use super::insert_center_ui::PolesDrop;
 use crate::parts_ui::{drop_source, DropSource, PendingDrop};
 use openecraft_core::geom::P;
 
@@ -84,15 +85,26 @@ impl App {
         }
     }
 
-    /// Places the main function of a local part as a new device with the part.
+    /// Places the main function of a local part as a new device with the part; a part whose imported symbol lacks
+    /// poles is asked about first.
     fn place_dropped(&mut self, ctx: &egui::Context, page_i: usize, number: &str, at: P, imported: bool) {
+        let Some(page) = self.session.prj.pages.get(page_i).map(|p| p.id) else { return };
+        self.poles_question = self.poles_to_ask(number, Some(PolesDrop { page, at, imported }));
+        if self.poles_question.is_none() {
+            self.place_dropped_as(ctx, page_i, number, at, imported, false);
+        }
+    }
+
+    /// [`Self::place_dropped`] without a question: `built_in` places the built-in symbol of the poles the imported
+    /// one lacks.
+    pub(super) fn place_dropped_as(&mut self, ctx: &egui::Context, page_i: usize, number: &str, at: P, imported: bool, built_in: bool) {
         let Some(page) = self.session.prj.pages.get(page_i).map(|p| p.id) else { return };
         // The macro of its maker, or the window that is its default, follows the pointer: the next click places it.
         let window = || parts::lookup(&self.session.prj, Some(&self.parts_db), number).and_then(openecraft_core::macros::chosen_window);
         if openecraft_core::part_macros::schematic(&self.session.prj, &self.parts_db, number).is_some() || window().is_some() {
             return self.arm_part(ctx, number, None);
         }
-        let id = match place_part_step(&mut self.session, &mut self.editor, &self.parts_db, (page_i, page), number, at) {
+        let id = match place_part_step(&mut self.session, &mut self.editor, &self.parts_db, (page_i, page), number, at, built_in) {
             Ok(id) => id,
             Err(PlaceError::NoSymbol) => return self.notify_warning(ctx, tr_fmt!("{} has no function with a symbol; assign it to a device in its properties", number)),
             Err(PlaceError::Nothing | PlaceError::Unknown) => return,
@@ -136,18 +148,23 @@ fn drop_enclosure_step(session: &mut Session, panel_ui: &mut PanelUi, db: &parts
 /// with the id `page.1` as one undo step named `place_dropped_part`, with the symbol the part brings into the
 /// library and the part of the device: the id of the new symbol. Nothing changes when the part is in no list, has no
 /// symbol, the editor places nothing, or the page at row `page.0` no longer has the id `page.1`; the selection and
-/// the placing settings of the editor are then as before.
-fn place_part_step(session: &mut Session, editor: &mut Editor, db: &parts::PartsDb, page: (usize, u64), number: &str, at: P) -> Result<u64, PlaceError> {
+/// the placing settings of the editor are then as before. `built_in` takes the built-in symbol of the poles when the
+/// one the part brings lacks them.
+fn place_part_step(session: &mut Session, editor: &mut Editor, db: &parts::PartsDb, page: (usize, u64), number: &str, at: P, built_in: bool) -> Result<u64, PlaceError> {
     let (page_i, page_id) = page;
     if session.prj.pages.get(page_i).map(|p| p.id) != Some(page_id) {
         return Err(PlaceError::Refused(tr_fmt!("{} was imported into the parts database; its page no longer exists", number)));
     }
     let Some(part) = parts::lookup(&session.prj, Some(db), number).cloned() else { return Err(PlaceError::Unknown) };
+    let poles = if built_in { openecraft_core::unplaced::lacks_poles(&part) } else { None };
     let kept = (editor.selection.clone(), editor.place_ctx.clone());
     let mut missed = None;
     let mut placed = None;
     let done = super::edit_copy(session, "place_dropped_part", |prj| {
-        let Some((symbol, pins)) = openecraft_core::symlib::ema::part_symbol(prj, &part, None).or_else(|| openecraft_core::unplaced::part_symbol(&part)) else {
+        // Named by its key, the built-in symbol leaves the imported one out of the project.
+        let own = openecraft_core::symlib::ema::part_symbol(prj, &part, poles.as_ref().map(|p| p.symbol));
+        let built_in = poles.as_ref().map(|p| (p.symbol, p.pins.clone()));
+        let Some((symbol, pins)) = built_in.or(own).or_else(|| openecraft_core::unplaced::part_symbol(&part)) else {
             missed = Some(PlaceError::NoSymbol);
             return Err(String::new());
         };

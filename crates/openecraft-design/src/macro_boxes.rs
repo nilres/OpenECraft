@@ -236,7 +236,7 @@ pub fn update_except(prj: &mut Project, lib: &MacroLibrary, name: Option<&str>, 
             }
             continue;
         };
-        if !prj.pages[pi].is_editable() {
+        if !prj.page_editable(&prj.pages[pi]) {
             res.locked += 1;
             continue;
         }
@@ -586,7 +586,7 @@ pub fn save_to_library(prj: &mut Project, page_i: usize, id: u64, lib: &mut Macr
     // General's, as another standard was refused.
     let pinned = crate::macros::of_standards(prj, &b.name).cloned();
     let other = pinned.as_ref().is_some_and(|k| lib.get(&b.name).is_some_and(|l| crate::macros::as_kept(l) != crate::macros::as_kept(k)));
-    let mut own_copy = MacroLibrary { macros: pinned.iter().filter(|_| other).cloned().collect() };
+    let mut own_copy = MacroLibrary { macros: pinned.iter().filter(|_| other).cloned().collect(), ..Default::default() };
     let lib = if other { &mut own_copy } else { lib };
     // The parameters of a macro this library does not have are those of the one the project keeps.
     if let Some(kept) = crate::macros::kept(prj, &b.name).filter(|_| lib.get(&b.name).is_none()) {
@@ -684,7 +684,7 @@ struct Source {
 }
 
 /// The macros of a macro project, as EPLAN's "Generate macros" makes them: every box of a
-/// drawing page a window macro, every page with a macro name a page macro. Boxes of one name
+/// page drawn by hand a window macro, every page with a macro name a page macro. Boxes of one name
 /// are its variants and representation types (multi-line or single-line, from the box or its
 /// page); a further type belongs to the macro, for every variant. The library is the same for
 /// the same project: sorted by name, its own type and first variant first.
@@ -694,7 +694,7 @@ pub fn generate(prj: &Project) -> Result<MacroLibrary, String> {
         return Err(openecraft_i18n::tr("The project is no macro project (project property Macro project)").into());
     }
     let mut sources = Vec::new();
-    for (i, pg) in prj.pages.iter().enumerate().filter(|(_, pg)| pg.kind.is_drawing()) {
+    for (i, pg) in prj.pages.iter().enumerate().filter(|(_, pg)| prj.drawn_by_hand(pg)) {
         let own = page_representation(pg);
         let name = crate::properties::get(prj, &crate::properties::Object::Page(pg.id), PAGE_MACRO_NAME).trim().to_string();
         if !name.is_empty() {
