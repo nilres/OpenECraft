@@ -378,6 +378,7 @@ Key	Chiave
 Key of the setting, e.g. project.warn_moved or warn_moved	Chiave dell'impostazione, ad es. project.warn_moved o warn_moved
 Kind	Tipo
 Label	Etichetta
+Labeling scheme	Schema di marcatura
 Language	Lingua
 Languages	Lingue
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Indice di abbagliamento (UGR) massimo ammesso, da 10 a 40; 0: quello dell'uso
@@ -794,6 +795,7 @@ Restore	Ripristina
 Result	Risultato
 Reviewer	Revisore
 Revision	Revisione
+Revision style	Stile di revisione
 Revision {}	Revisione {}
 Rework	Rilavorazione
 Right	Destra
@@ -969,6 +971,7 @@ The sign-in was cancelled	L'accesso è stato annullato
 The symbol is placed in the project	Il simbolo è utilizzato nel progetto
 The template has no parameter {}	Il modello non ha il parametro {}
 There is a connection symbol at this point already	C'è già un simbolo di collegamento in questo punto
+There is no room for the items side by side	Non c'è spazio per gli elementi affiancati
 Thermal	Termica
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Questa pagina non imposta cookie, non usa tracciamento e non carica nulla da altri server.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Filettature o diametri esterni degli attacchi di un articolo per fluidi, ad es. G1/4 o 8 mm: uno per tutti i punti di connessione, oppure uno per ciascuno nel loro ordine, separati da punto e virgola
@@ -1067,6 +1070,7 @@ Wired	Cablato
 Wires	Conduttori
 Wiring	Cablatura
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Vi si svolge un lavoro pericoloso al buio: l'area mantiene un decimo del suo illuminamento, almeno 15 lx, in funzionamento di emergenza
+Workflow bundles	Gruppi di schemi
 Working plane	Piano di lavoro
 X position in mm (not for a whole page)	Posizione X in mm (non per una pagina intera)
 Y position in mm, downwards (not for a whole page)	Posizione Y in mm, verso il basso (non per una pagina intera)

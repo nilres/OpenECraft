@@ -245,6 +245,7 @@ project_fields!(
     scripts: Vec<crate::model::scripts::Script>,
     numbering_schemes: Vec<crate::model::numbering_schemes::ItemScheme>,
     comparison_schemes: Vec<crate::model::comparison::ComparisonScheme>,
+    scheme_bundles: crate::model::workflow_bundle::SchemeBundles,
     collected_files: Vec<Document>,
     component_classes: Vec<openecraft_parts::Shared<crate::model::macros::Macro>>,
     macro_update_schemes: Vec<crate::model::macro_box::MacroUpdateScheme>,

@@ -2683,7 +2683,7 @@ pub fn files_of(manifest: &Path) -> Result<Files, String> {
 /// library items (roadmap 3.7); 29 those of the items of the standards other than General, whose folders the manifest
 /// names (roadmap 3.6 PR 3); 30 the library files of the comparison schemes (roadmap 2.25) and the symbols of those
 /// standards (roadmap 3.6 PR 8); 31 the library files of the macros with parameters (roadmap 2.49 PR 2);
-/// 33 those of the update schemes of macros (roadmap F12.5), 32 being kept free for a change not merged yet. A save or
+/// 32 those of the workflow bundles (roadmap 2.53); 33 those of the update schemes of macros (roadmap F12.5). A save or
 /// commit of an older folder raises it and writes every file: the versions before do not take
 /// the files of this one.
 pub const FOLDER_LAYOUT: u32 = 33;

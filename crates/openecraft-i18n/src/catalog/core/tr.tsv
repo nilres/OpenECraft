@@ -50,9 +50,11 @@ A page needs a name	Bir sayfanın adı olmalı
 A page of the PDF file has no size or is too large	PDF dosyasının bir sayfasının boyutu yok veya çok büyük
 A pair the current passes through joins connection point {} to itself	Akımın geçtiği bir çift, {} bağlantı noktasını kendisine bağlıyor
 A pipe run turns at right angles	Bir boru güzergâhı dik açıyla döner
+A place, a size or the feed is no usable number	Bir konum, bir ölçü veya ilerleme kullanılabilir bir sayı değil
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Bir planlama yardımcısıdır, bir standarda göre doğrulama değildir: odanın bakım değeri aydınlık şiddeti, armatürlerinin ışık dağılımlarından ve yüzeylerinin ile mobilyalarının yansıttığı ışıktan hesaplanır, gün ışığı olmadan
 A plot boundary has at least three corners	Bir arsa sınırının en az üç köşesi vardır
 A port cannot be connected to itself	Bir port kendisine bağlanamaz
+A program name takes letters from A to Z, digits, - and _ beside its placeholders	Bir program adı yer tutucuları dışında A'dan Z'ye harfler, rakamlar, - ve _ alabilir
 A reflectance lies between 0 and 1	Yansıtma oranı 0 ile 1 arasındadır
 A region cannot belong to a model option	Bir bölge bir model seçeneğine ait olamaz
 A region has at most {} corners	Bir bölgenin en fazla {} köşesi olabilir
@@ -68,6 +70,7 @@ A segment of the operation journal cannot be read and stays: {}	İşlem günlü�
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Bir squash birleştirme, bir revert veya henüz birleştirilmemiş dosyalar sürüyor: önce geri alın (git reset --merge veya git revert --abort), sonra resolve_client_clash çalıştırın
 A task area is at least 100 mm wide and deep	Bir görev alanı en az 100 mm genişlik ve derinliktedir
 A task area lies between the floor and the ceiling at {} mm	Bir görev alanı tabanla tavan arasında {} mm yükseklikte bulunur
+A template writes programs of sheets, not of copper bars	Bir şablon saclar için program yazar, bakır baralar için değil
 A text of {} is closer than {} mm to a text of {}	{} öğesinin bir metni {} mm'den daha yakın: {} öğesinin bir metni
 A text of {} is {} mm high, less than the least height of {} mm	{} öğesinin bir metni {} mm yüksekliğinde, {} mm olan alt sınır yüksekliğinden az
 A text of {} is {} mm high, less than {} mm	{} öğesinin bir metni {} mm yüksekliğinde, {} mm'den az
@@ -1586,6 +1589,10 @@ PLC variables for Schneider Control Expert (XSY)	Schneider Control Expert için 
 PLM	PLM
 PLM engineering BOM (JSON)	PLM mühendislik malzeme listesi (JSON)
 PV strings	PV dizileri
+Pack downwards	Aşağı doğru yanaştır
+Pack to the left	Sola yanaştır
+Pack to the right	Sağa yanaştır
+Pack upwards	Yukarı doğru yanaştır
 Page / column (3.4.1)	Sayfa / sütun (3.4.1)
 Page designation	Sayfa tanımı
 Page designation (=A1+CAB1&EFS)	Sayfa tanımı (=A1+CAB1&EFS)
@@ -2283,6 +2290,7 @@ Temperature sensor	Sıcaklık sensörü
 Temperature switch	Sıcaklık şalteri
 Temperature switch NC	Sıcaklık şalteri NK
 Temperature switch NO (NFPA)	Sıcaklık şalteri NA (NFPA)
+Template, line {}: {}	Şablon, satır {}: {}
 Terminal XT (GB)	Klemens XT (GB)
 Terminal XT (GOST)	Klemens XT (GOST)
 Terminal block TB (JIS)	Klemens bloğu TB (JIS)
@@ -2367,6 +2375,8 @@ The file is empty	Dosya boş
 The file is named after client {}, which has no file {}	Dosya, {1} dosyası olmayan {0} istemcisinin adını taşıyor
 The file is no weather file (EPW): its first line does not start with LOCATION	Dosya bir hava durumu dosyası (EPW) değil: ilk satırı LOCATION ile başlamıyor
 The file is not an SVG drawing	Dosya bir SVG çizimi değil
+The file of the machine is too large	Makinenin dosyası çok büyük
+The file of the machine lacks the setting {}	Makinenin dosyasında {} ayarı eksik
 The file {} is outside the folder that may be used	{} dosyası izin verilen klasörün dışında
 The first column must be Key	İlk sütun Key olmalıdır
 The first value of a variable has to be a constant	Bir değişkenin başlangıç değeri sabit olmalıdır
@@ -2383,6 +2393,7 @@ The function shown by {} is in an inactive option or outside this subproject	{} 
 The function shown by {} is not in the project	{} ile gösterilen fonksiyon projede yok
 The glare from the windows at the seat with the most: DGP {}, {}	En yüksek değerli oturma yerinde pencerelerden kamaşma: DGP {}, {}
 The handle {} does not fit on the mounting point {}	{} tutma noktası {} montaj noktasına uymuyor
+The hole of the thread is not made on the machine	Dişin deliği makinede yapılmıyor
 The illuminance outside is above 0	Dış aydınlık şiddeti 0'ın üzerindedir
 The import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	İçe aktarma şeması {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The index of the project names no file layout: it was not written by OpenECraft	Projenin dizini bir dosya düzeni belirtmiyor: OpenECraft tarafından yazılmamış
@@ -2406,6 +2417,7 @@ The limit diameter is not a length	Sınır çapı bir uzunluk değil
 The lock {} was left by a program that stopped and was taken over	Durmuş bir programın bıraktığı {} kilidi devralındı
 The loop does not end within a cycle	Döngü bir çevrim içinde sonlanmıyor
 The luminaire can hang 0 to {} mm below the ceiling	Armatür tavanın 0 ila {} mm altında asılabilir
+The machine cannot be read: {}	Makine okunamıyor: {}
 The macro box has no items left	Makro kutusunda hiç öğe kalmadı
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makro {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Parçanın {} makrosu, {} standardındaki başka bir makroyla aynı adı taşıyor: makro kutularını güncellemek çizimini değiştirir
@@ -2448,6 +2460,8 @@ The plot boundary encloses no area	Arsa sınırı bir alan çevrelemiyor
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Arsa sınırı bir çokgen değil: kendisiyle kesişiyor veya üçten az köşesi var
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Çizim çerçevesi {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Çizim stili tablosu {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
+The program name is longer than {} characters	Program adı {} karakterden uzun
+The program name {} is taken, reserved or too long: the program is called {}	{} program adı kullanılıyor, ayrılmış veya çok uzun: programın adı {}
 The project cannot be written as files: {}	Proje dosyalar olarak yazılamıyor: {}
 The project cannot send its library items to its own folder	Proje, kütüphane öğelerini kendi klasörüne gönderemez
 The project does not have the macro {}: its macro library is needed to change the values	Projede {} makrosu yok: değerleri değiştirmek için makro kitaplığı gerekli
@@ -2486,6 +2500,8 @@ The revision is not in review	Revizyon incelemede değil
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Seçilen revizyon stili artık projenin hiçbir standardında yok ve geçerli değil: başka birini seçin veya dosyasını geri yükleyin
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Pano dizilimi ve pompalarıyla oda: panoların tavanlarındaki kablo rakorlarından beslenen pompa motorları, zeminde duran bir pompa ve tank, duvarda küresel vanalar ve bir manometre, ve duvardaki boru güzergâhı boyunca 3D olarak döşenen su devresinin DN25 boruları.
 The scale must be greater than 0	Ölçek 0’dan büyük olmalıdır
+The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	[mill_lift] bölümü takımı {x} ve {y} öncesindeki bir satırda kaldırmalı, sonrasındaki bir satırda indirmelidir
+The section [{}] needs the placeholders {}	[{}] bölümü şu yer tutucuları gerektirir: {}
 The separator of join stays its first argument	join ayırıcısı ilk bağımsız değişkeni olarak kalır
 The sides of the outline cross or touch each other	Dış hattın kenarları kesişiyor veya birbirine değiyor
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simülasyon {} s anında {} adımında durdu: devrenin ve PLC programının hesaplayacağı çok fazla şey var. Daha kısa bekleyin veya PLC'ye daha uzun bir çevrim verin
@@ -2497,6 +2513,9 @@ The symbol has no inputs	Sembolün girişi yok
 The symbol has no name.	Sembolün adı yok.
 The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Sembol {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The symbol {} would have other connection points than the one it replaces: missing {}; new {}. Give both the same designations and positions	Sembol {}, yerine geçtiği sembolden farklı bağlantı noktalarına sahip olurdu: eksik {}; yeni {}. İkisine de aynı tanımları ve konumları verin
+The template has no section	Şablonda hiç bölüm yok
+The template is longer than {} characters	Şablon {} karakterden uzun
+The template of {} has no section [{}]	{} şablonunda [{}] bölümü yok
 The time of day is 0 to 24 hours	Günün saati 0 ila 24 saattir
 The time zone is -12 to 14 hours from UTC	Saat dilimi UTC'den -12 ila 14 saat farklıdır
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Antet {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
@@ -2533,6 +2552,7 @@ This computer has no ID in the project	Bu bilgisayarın projede kimliği yok
 This computer is registered in the client table of neither side	Bu bilgisayar iki tarafın da istemci tablosunda kayıtlı değil
 This computer keeps no record of its working copies	Bu bilgisayar çalışma kopyalarının kaydını tutmuyor
 This format needs a page	Bu biçim bir sayfa gerektirir
+This is no file of a CNC machine	Bu bir CNC makinesi dosyası değil
 This is subproject {} of {}	Bu, {1} projesinin {0} alt projesidir
 This project is not a subproject	Bu proje bir alt proje değil
 Thousand circular mils	Bin dairesel mil
@@ -2568,6 +2588,8 @@ Title block {} comes from standard {}, further down the list than {}	Antet {0}, 
 Title blocks and report forms	Antetler ve rapor formları
 To order	Sipariş edilecek
 Tonne	Ton
+Tool number {} is used twice	{} takım numarası iki kez kullanılıyor
+Tool {} has no usable size	{} takımının kullanılabilir bir boyutu yok
 Total length (m)	Toplam uzunluk (m)
 Total length (mm)	Toplam uzunluk (mm)
 Total price	Toplam fiyat
@@ -2620,8 +2642,10 @@ Twin ferrules	İkiz yüksükler
 Two connection points are named {}.	İki bağlantı noktasının adı {}.
 Two connection symbols on page {} lie on the same point	Sayfa {} üzerinde iki bağlantı sembolü aynı noktada
 Two devices of this run would get the tag {}	Bu numaralandırmanın iki cihazı {} etiketini alırdı
+Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Yan yana iki numara ayırt edilemez: birine genişlik verin, örneğin {number:3}
 Two pages would get the same name	İki sayfa aynı adı alırdı
 Two points of an escape route lie on each other	Bir kaçış yolunun iki noktası üst üste
+Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	İki program aynı adı alırdı: {enclosure} veya {enclosure_number} ile {sheet} veya {number} gerekir
 Two-way switch (installation)	Vaviyen anahtar (tesisat)
 Type designation (%)	Tip tanımı (%)
 Type numbers	Tip numaraları
@@ -2765,7 +2789,10 @@ XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Üretim yılı
 Zener diode	Zener diyot
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	\"{}\" bir istisna değil: bir çap ve bir takım, ör. 4.1 T4
+\"{}\" is no setting	\"{}\" bir ayar değil
+\"{}\" is no value of {}	\"{}\", {} için bir değer değil
 \"{}\" is not a file name	\"{}\" bir dosya adı değil
+a brace has no counterpart	bir süslü parantezin eşi yok
 above	üstte
 accepted	kabul edildi
 added	eklendi
@@ -2873,7 +2900,11 @@ supply	besleme
 terminals {} – {}	klemensler {} – {}
 the definition of the library symbol has other connection points	kitaplık sembolünün tanımında başka bağlantı noktaları var
 the library symbol is not in the file	kitaplık sembolü dosyada yok
+the line has a control character	satırda bir denetim karakteri var
 the macro names no library symbol for it	makro bunun için bir kitaplık sembolü belirtmiyor
+the section [{}] has no placeholder \"{}\"	[{}] bölümünün \"{}\" yer tutucusu yok
+the section [{}] is there twice	[{}] bölümü iki kez var
+there is no section [{}]	[{}] diye bir bölüm yok
 this version cannot read the object	bu sürüm nesneyi okuyamıyor
 through cable passages into the neighbouring enclosure	kablo geçişleri üzerinden komşu panoya
 turquoise	turkuaz
@@ -3051,6 +3082,7 @@ yellow	sarı
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} kapıya gidiyor: ara noktalarından geçirilemez. Onları kaldırın.
 {} {}: bends closer than the bend radius ({} mm)	{} {}: bükümler bükme yarıçapından ({} mm) daha dar
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: ara noktaları {} mm yarıçapla bükülmeye yer bırakmıyor. Ara noktaları olmadan döşenir; onları birbirinden uzaklaştırın.
+{} – nothing is made on it	{} – üzerinde hiçbir şey yapılmaz
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: tek hat şemasında bağlı, ancak şemada bağlı değil
 {}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP izleyici {}: dizilerinin gerilimleri farklı ({} V ve {} V)
@@ -3089,6 +3121,7 @@ yellow	sarı
 {}: category {} needs measures against common cause failure	{}: kategori {} ortak nedenli arızalara karşı önlemler gerektirir
 {}: characteristic {} disconnects within {} s at the same rated current	{}: {} karakteristiği aynı anma akımında {} s içinde açar
 {}: characteristic {} disconnects within {} s up to a rated current of {} A	{}: {} karakteristiği {} s içinde en fazla {} A anma akımına kadar açar
+{}: characters of this name that could end a comment or a line are written as _ in the program	{}: bu adın bir yorumu veya satırı bitirebilecek karakterleri programda _ olarak yazılır
 {}: column {} holds a formula without a value: {}	{}: {} sütununda değeri olmayan bir formül var: {}
 {}: compression method not supported	{}: sıkıştırma yöntemi desteklenmiyor
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: sembolün {} bağlantı noktaları kablolu; yalnızca kablosuz bir çizim çift çapraz referans olabilir
@@ -3261,6 +3294,7 @@ yellow	sarı
 {}: {} is higher than the ceiling	{}: {} tavandan yüksek
 {}: {} is inside the EMC clearance of {} ({} mm)	{0}: {1}, {2} öğesinin EMC mesafesi içinde ({3} mm)
 {}: {} is inside the ventilation clearance of {}	{0}: {1}, {2} öğesinin havalandırma mesafesi içinde
+{}: {} is left to the hand: {}	{}: {} elle yapılacak: {}
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {} montaj rayı için tasarlanmış, ancak doğrudan plakaya oturuyor
 {}: {} is made for busbar systems with {} mm centre distance, the bars it sits on are {} mm apart	{}: {}, {} mm eksen aralıklı bara sistemleri için yapılmıştır, üzerinde durduğu baralar arasında {} mm var
 {}: {} is not a number	{}: {} bir sayı değil

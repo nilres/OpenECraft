@@ -15,6 +15,7 @@
 (set, type to replace)	(설정됨, 입력하여 바꾸기)
 (standard columns)	(표준 열)
 (top level)	(최상위)
+(unchanged)	(변경 없음)
 (whole project)	(전체 프로젝트)
 (your grid size)	(사용자 그리드 크기)
 * (all)	*(모두)
@@ -1019,7 +1020,7 @@ Emergency unit	비상 유닛
 Enclosure system	외함 시스템
 Enclosure {} added	외함 {} 추가됨
 Enclosure {} added in room {}	방 {1}에 외함 {0} 추가됨
-Enclosure {} kg, mounted parts {} kg	외함 {} kg, 장착된 부품 {} kg
+Enclosure {} kg, mounted parts {} kg, copper bars {} kg, cables {} kg	외함 {} kg, 장착된 부품 {} kg, 동바 {} kg, 케이블 {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	노드의 외함(+CAB1), 장치(-M1) 및 기계 위치(+M1)
 Enclosures and rooms	외함 및 실
 Enclosures, devices to place and placed devices	외함, 배치할 장치와 배치된 장치
@@ -1129,6 +1130,7 @@ First row	첫 행
 First rung	첫 번째 가로줄
 First value	첫 번째 값
 Fit all plastic covers	모든 플라스틱 커버 장착
+Fit in	사이에 맞추기
 Fit into the drawing area	도면 영역에 맞춤
 Fit level	레벨에 맞춤
 Fit page	페이지 맞춤
@@ -1485,7 +1487,6 @@ Keywords: {}	키워드: {}
 LM Studio (on this computer)	LM Studio(이 컴퓨터)
 Label (grey)	레이블(회색)
 Label field	레이블 필드
-Labeling scheme	라벨링 스키마
 Ladder rungs	래더 가로줄
 Landscape	가로
 Large dot	큰 점
@@ -1515,6 +1516,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D 보기에서 태양광 어레이의 모듈을 숨깁니다: 레일, 지붕 후크, 가대, 접지 및 케이블이 보입니다
 Leave repeated values of the first column blank	첫 번째 열의 반복 값을 비워 둠
 Left / top edge	왼쪽 / 위쪽 가장자리
+Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	그대로 둠({}): 공간이 없거나, 케이블 덕트가 가로지르거나, 장착된 항목이 끝을 벗어납니다
 Left button	왼쪽 단추
 Left edges	왼쪽 가장자리
 Left leaf	왼쪽 날개
@@ -1528,6 +1530,7 @@ Length of the rod	접지봉 길이
 Length of wires that are not routed in the panel layout	패널 레이아웃에서 배선 경로가 지정되지 않은 전선의 길이
 Length {}	길이 {}
 Length {} mm	길이 {} mm
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	선택한 레일, 덕트, 부스바의 양쪽 끝을 가장 가까운 케이블 덕트 또는 가장자리까지 늘이거나 줄입니다
 Let AI agents use the open project	AI 에이전트가 열린 프로젝트를 사용하도록 허용
 Let go	해제
 Lets 10 ms of the simulation pass while it is paused	일시 정지 중에 시뮬레이션을 10 ms 진행합니다
@@ -1754,6 +1757,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	이름: letter(식별 문자), n(카운터), page, column 및 row(주 기능의 위치)를 &로 연결
 Navigators	탐색기
 Neutral exchange file…	중립 교환 파일…
+Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	항상 계산 제외: 고정 부품, 레일 스페이서, 부스바 홀더, 호스와 튜브
 New block	새 블록
 New cable	새 케이블
 New change request	새 변경 요청
@@ -1910,6 +1914,8 @@ Not changed, the lock was refused: {}. Your version is kept in the Project serve
 Not changed: {}	변경되지 않음: {}
 Not changed: {}. Your version is kept in the Project server pane.	변경되지 않음: {}. 내 버전은 프로젝트 서버 창에 보관됩니다.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	아직 연결되지 않음: 장치도 케이블도 없습니다. 회로의 보호 장치를 선택하십시오.
+Not counted, cables without a weight or a route: {}	계산 제외, 무게 또는 경로가 없는 케이블: {}
+Not counted, single wires: {} ({} m routed)	계산 제외, 단일 전선: {} (배선 {} m)
 Not every setting of the settings files of this computer could be read	이 컴퓨터의 설정 파일에 있는 설정을 모두 읽지 못했습니다
 Not found: {}	찾을 수 없음: {}
 Not imported, as a standard of the project has them: {}	프로젝트의 표준에 있으므로 가져오지 않았습니다: {}
@@ -1930,6 +1936,7 @@ Not working	동작 안 함
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	프로젝트 폴더에 아무것도 쓸 수 없습니다. 변경 내용은 이 프로그램의 메모리에만 있습니다. 프로그램을 열어 두고 드라이브의 공간을 확보하거나 폴더에 쓰기를 허용하거나 연결을 복원하십시오. 프로그램이 자동으로 다시 시도합니다. 또는 다른 이름으로 저장을 사용하여 프로젝트를 다른 위치에 저장하십시오. 이때 도면을 읽을 수 없으면 폴더를 다시 사용할 수 있을 때까지 프로그램을 열어 두십시오.
 Nothing exchanged yet.	아직 교환된 내용이 없습니다.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	아직 변경된 것이 없습니다. 장치를 조작하거나, 페이지의 전선 또는 심볼을 Alt+클릭하여 전압이나 전류를 추적하세요.
+Nothing has the code {}	코드 {}에 해당하는 항목이 없습니다
 Nothing in the project fits: {}	프로젝트에 맞는 항목이 없습니다: {}
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	프로젝트에서 이 항목을 참조하는 것은 없지만 수동으로 사용되거나 기본 제공 항목을 대신합니다.
 Nothing is measured here	여기서는 아무것도 측정되지 않습니다
@@ -1970,6 +1977,7 @@ On the roof, joined to the air-termination conductors; move it to its place	지�
 One counter for different identifying letters (-K1, -KT2, -KA3)	서로 다른 식별 문자에 하나의 카운터 (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	한 줄에 형식 하나: 모두에서 같은 객체는 한 행을 공유
 One leaf	한 날개
+One length for the rails, ducts and busbars selected	선택한 레일, 덕트, 부스바에 같은 길이 적용
 One level down	한 레벨 아래로
 One level up	한 레벨 위로
 One row per label	라벨당 한 행
@@ -2106,6 +2114,7 @@ PV array {} lies outside the protection of the air-termination system	태양광 
 PV array {} of building {}: {} modules	건물 {1}의 태양광 어레이 {0}: 모듈 {2}개
 PV array {} of building {}: {} modules, {} kWp	건물 {1}의 태양광 어레이 {0}: 모듈 {2}개, {3} kWp
 PV arrays	태양광 어레이
+Pack	붙이기
 Page back to main window	페이지를 기본 창으로 되돌리기
 Page beside the 3D view	3D 보기 옆에 페이지
 Page conditions	페이지 조건
@@ -2518,7 +2527,6 @@ Review	검토
 Review ({})	검토({})
 Revision marks	개정 표시
 Revision overview	개정 개요
-Revision style	리비전 스타일
 Revision {} approved by {}	개정 {0}이(가) {1}에 의해 승인됨
 Revision {} created	개정 {} 만들어짐
 Revision {} rejected by {}	개정 {0}이(가) {1}에 의해 거부됨
@@ -2650,6 +2658,7 @@ Saving to the project server…	프로젝트 서버에 저장 중…
 Scale 1 :	배율 1 :
 Scale and round to 0.1 mm	배율 조정 후 0.1 mm로 반올림
 Scale to keep the printed height	인쇄 높이를 유지하도록 배율 조정
+Scan or type a code	코드 읽기 또는 입력
 Schematic crosshair	회로도 십자선
 Scheme	스키마
 Scheme name	스키마 이름
@@ -2717,6 +2726,8 @@ Selection ({})	선택({})
 Selection: {}	선택: {}
 Selective up to (kA)	선택 차단 한계(kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	제조업체가 시험한 장치 쌍의 선택 차단 및 백업 보호(부품 번호별). 시간-전류 곡선에 따른 추정을 대체합니다.
+Selects the item with this device tag or part number	이 장치 태그 또는 부품 번호의 항목을 선택합니다
+Selects the wire with this number, connection point or device, or this ID of the lists for wire machines	이 번호, 연결점 또는 장치이거나 전선 가공기 목록의 이 ID인 전선을 선택합니다
 Semicircle	반원
 Semicolon	세미콜론
 Send	보내기
@@ -3058,6 +3069,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	브라우저에는 설정 파일이 없습니다. 환경은 프로그램 기본값을 유지합니다.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	브라우저는 설정 파일을 보관하지 않습니다: 이름과 최근 프로젝트는 프로그램 기본값을 유지하고, 실행 취소 단계 수는 프로젝트 또는 프로그램 기본값에서 가져옵니다.
 The cable whose shield this symbol connects	이 심볼이 실드를 연결하는 케이블
+The cables are still being routed: their weight may change	케이블을 아직 배선하는 중입니다: 무게가 바뀔 수 있습니다
 The change request is gone	변경 요청이 더 이상 없습니다
 The changes are written in English.	변경 내용은 영어로 작성되어 있습니다.
 The check failed: {}	검사에 실패했습니다: {}
@@ -3235,6 +3247,7 @@ The project keeps its revision of this item: unpin it to take the source's	프�
 The project server does not answer: changes are not saved on it until the connection is back	프로젝트 서버가 응답하지 않습니다: 연결이 돌아올 때까지 변경 사항이 서버에 저장되지 않습니다
 The project server has confirmed no save of this session yet	프로젝트 서버가 이 세션의 저장을 아직 확인하지 않았습니다
 The project server {} could not open {}.	프로젝트 서버 {}에서 {}을(를) 열 수 없습니다.
+The project uses the schemes of {}	프로젝트가 {}의 스키마를 사용합니다
 The project would be saved as {}. There is a project already, which would be replaced.	프로젝트가 {}(으)로 저장됩니다. 그곳에 이미 프로젝트가 있으며, 해당 프로젝트는 바뀝니다.
 The project's list; a change here gives the kind a list of its own.	프로젝트 목록입니다. 여기서 변경하면 이 종류에 자체 목록이 생깁니다.
 The project's own page templates as a file	프로젝트 고유 페이지 템플릿(파일)
@@ -3439,6 +3452,7 @@ Use as my default	내 기본값으로 사용
 Use as project default	프로젝트 기본값으로 사용
 Use for all pages	모든 페이지에 사용
 Use key	키 사용
+Use schemes	스키마 사용
 Use the project's list	프로젝트 목록 사용
 Use the title bar of the system	시스템 제목 표시줄 사용
 Used by {} pages	페이지 {}개에서 사용
@@ -3756,6 +3770,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{} (다른 프로젝트의 고정 페이지)
 {} (in development)	{} (개발 중)
 {} (locked by {})	{}(잠금: {})
+{} (missing)	{} (없음)
 {} (no such device)	{} (장치가 없음)
 {} (not placed in the layout)	{} (레이아웃에 배치되지 않음)
 {} (own list)	{} (자체 목록)
@@ -3880,6 +3895,7 @@ x {}, z {}	x {}, z {}
 {} items deleted	항목 {}개 삭제됨
 {} items selected	항목 {}개 선택됨
 {} items, {} %	항목 {}개, {} %
+{} kg, incomplete	{} kg, 불완전
 {} library items removed	라이브러리 항목 {}개를 제거했습니다
 {} library items sent	라이브러리 항목 {}개를 보냄
 {} links created, {} function texts copied	연결 {}개 생성됨, 기능 텍스트 {}개 복사됨
@@ -4022,6 +4038,7 @@ x {}, z {}	x {}, z {}
 {}: {} east, {} north, {}° from north	{}: 동쪽 {}, 북쪽 {}, 북쪽에서 {}°
 {}: {} holes, {} cutouts	{}: 구멍 {}개, 컷아웃 {}개
 {}: {} is on	{}: {} 켜짐
+{}: {} of {}, Enter for the next one	{}: {} / {}, 다음은 Enter
 {}: {} slots, ports {}	{}: 슬롯 {}개, 포트 {}
 {}: {} terminals renumbered	{}: 단자 {}개 번호 다시 지정됨
 {}: {} wires, {} m wire in total	{}: 전선 {}개, 전선 총 {} m

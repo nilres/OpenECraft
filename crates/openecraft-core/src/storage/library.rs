@@ -72,9 +72,9 @@ pub const VERSION: u32 = 1;
 
 /// The version of the library files the index of a project folder names (its field `library`): 1
 /// from folder layout 11, whose labeling schemes are files; 2 from layout 13, whose report
-/// definitions are files; none before. Layouts 15 to 31 kept 2: no version wrote its view definitions,
+/// definitions are files; none before. Layouts 15 to 32 kept 2: no version wrote its view definitions,
 /// its revision styles, its import schemes, its export profiles, its numbering schemes of the revision index, its
-/// segment definitions, its stored scripts, its numbering schemes, its comparison schemes or its macros with parameters into a record of a folder. Reading takes a record item
+/// segment definitions, its stored scripts, its numbering schemes, its comparison schemes, its macros with parameters or its workflow bundles into a record of a folder. Reading takes a record item
 /// that differs from the file of its key for a conflict only beside an index of the version the kind is
 /// in files from ([`filed_from`]): beside an older one the record is that of an upgrade save that
 /// stopped after the library files, and the files win.
@@ -167,6 +167,7 @@ const KINDS: [Kind; 31] = [
     Kind { name: "numbering_scheme", source: Source::Whole { file: INDEX, field: "numbering_schemes", key: "kind" }, read: Some(read::<crate::model::numbering_schemes::ItemScheme> as Read), traced: false },
     Kind { name: "comparison_scheme", source: Source::Whole { file: INDEX, field: "comparison_schemes", key: "name" }, read: Some(read::<crate::model::comparison::ComparisonScheme> as Read), traced: false },
     Kind { name: "component_class", source: Source::Whole { file: INDEX, field: "component_classes", key: "name" }, read: Some(read::<crate::model::macros::Macro> as Read), traced: false },
+    Kind { name: "workflow_bundle", source: Source::Whole { file: INDEX, field: "scheme_bundles/bundles", key: "name" }, read: Some(read::<crate::model::workflow_bundle::WorkflowBundle> as Read), traced: false },
     Kind { name: "macro_update_scheme", source: Source::Whole { file: INDEX, field: "macro_update_schemes", key: "name" }, read: Some(read::<crate::model::macro_box::MacroUpdateScheme> as Read), traced: false },
 ];
 
@@ -1217,6 +1218,7 @@ pub(crate) fn take_kind(out: &mut Project, from: &Project, kind: &str) {
         "numbering_scheme" => out.numbering_schemes = from.numbering_schemes.clone(),
         "comparison_scheme" => out.comparison_schemes = from.comparison_schemes.clone(),
         "component_class" => out.component_classes = from.component_classes.clone(),
+        "workflow_bundle" => out.scheme_bundles.bundles = from.scheme_bundles.bundles.clone(),
         "macro_update_scheme" => out.macro_update_schemes = from.macro_update_schemes.clone(),
         _ => {
             debug_assert!(false, "a library sync does not take the kind {kind}");
