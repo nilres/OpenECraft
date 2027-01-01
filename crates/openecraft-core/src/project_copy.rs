@@ -221,11 +221,13 @@ pub struct Written {
     /// The links beside the project of a folder that did not come along
     /// ([`crate::store::layout::left_out_text`]).
     pub left_out: Vec<String>,
+    /// What became of the changes only the journal of the original held ([`projects::Read::notes`]).
+    pub notes: Vec<String>,
 }
 
 /// Copies the project of the file, folder or archive `src` with `scope` into the folder
 /// `to`, stored as the original is ([`write_copy`]). The project is only read: a session
-/// of the process that has it open keeps the files it read ([`projects::peek_path`]). An
+/// of the process that has it open keeps the files it read ([`projects::peek`]). An
 /// archive is read once. `reports` gives the reports of the project read (its own
 /// report definitions among them).
 pub fn copy_into(src: &Path, to: &Path, scope: Scope, name: Option<&str>, archive: &archive::ArchiveOptions, reports: &dyn Fn(&Project) -> Vec<archive::Report>) -> Result<Written, String> {
@@ -235,8 +237,9 @@ pub fn copy_into(src: &Path, to: &Path, scope: Scope, name: Option<&str>, archiv
         let original = Original { path: src, archive: archive::is_archive(&bytes).then_some(bytes.as_slice()) };
         return write_copy(copy(&prj, scope), &original, scope, to, name, archive, &reports(&prj));
     }
-    let (prj, _, _) = projects::peek_path(src)?;
-    write_copy(copy(&prj, scope), &Original { path: src, archive: None }, scope, to, name, archive, &reports(&prj))
+    let projects::Read { project: prj, notes, .. } = projects::peek(src)?;
+    let written = write_copy(copy(&prj, scope), &Original { path: src, archive: None }, scope, to, name, archive, &reports(&prj))?;
+    Ok(Written { notes, ..written })
 }
 
 fn is_archive_file(path: &Path) -> bool {
@@ -305,7 +308,7 @@ pub fn write_at(copy: &Project, original: Option<&Original>, scope: Scope, path:
     if let Some(bytes) = folder_archive {
         let bytes = bytes?;
         archive::write_file(&path, &bytes)?;
-        return Ok(Written { path, left_out: Vec::new() });
+        return Ok(Written { path, ..Written::default() });
     }
     projects::write_new(&path, copy, &opts, &reports)?;
     // A project never saved has no folder yet.
@@ -314,7 +317,7 @@ pub fn write_at(copy: &Project, original: Option<&Original>, scope: Scope, path:
         Some(from) if layout::is_manifest(&path) => layout::copy_beside_project(from, &path, history)?,
         _ => Vec::new(),
     };
-    Ok(Written { path, left_out })
+    Ok(Written { path, left_out, notes: Vec::new() })
 }
 
 #[cfg(test)]

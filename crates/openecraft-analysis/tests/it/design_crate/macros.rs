@@ -200,16 +200,28 @@ fn library_upsert_and_merge() {
     lib.upsert(changed);
     assert_eq!(lib.macros.len(), 1);
     assert_eq!(lib.macros[0].description, "new");
-    let other = MacroLibrary { macros: vec![from_page(&prj.pages[3], "PLC page")] };
+    let other = MacroLibrary { macros: vec![from_page(&prj.pages[3], "PLC page")], ..Default::default() };
     assert_eq!(lib.merge(other), 1);
     let json = serde_json::to_string(&lib).unwrap();
     assert_eq!(serde_json::from_str::<MacroLibrary>(&json).unwrap(), lib);
 }
 
 #[test]
+fn an_imported_library_brings_its_order_and_leaves_that_of_this_one() {
+    let order = |all: &[(&str, &str)]| all.iter().map(|(n, k)| (n.to_string(), k.to_string())).collect::<BTreeMap<_, _>>();
+    let file = MacroLibrary { order: order(&[("Motors", "a"), ("Lights", "b")]), ..Default::default() };
+    let mut lib = MacroLibrary::default();
+    lib.merge(file.clone());
+    assert_eq!(lib.order, file.order);
+    lib.order = order(&[("Motors", "c")]);
+    lib.merge(file);
+    assert_eq!(lib.order, order(&[("Motors", "c"), ("Lights", "b")]));
+}
+
+#[test]
 fn library_files_hold_one_or_many_macros() {
     let m = Macro { name: "Motor".into(), ..Default::default() };
-    let lib = MacroLibrary { macros: vec![m.clone()] };
+    let lib = MacroLibrary { macros: vec![m.clone()], ..Default::default() };
     assert_eq!(MacroLibrary::from_json(&serde_json::to_string(&lib).unwrap()).unwrap(), lib);
     assert_eq!(MacroLibrary::from_json(&serde_json::to_string(&m).unwrap()).unwrap(), lib);
     assert!(MacroLibrary::from_json("42").is_err());
@@ -251,7 +263,7 @@ fn files_without_variants_still_load() {
 
 #[test]
 fn the_stored_library_is_read_back() {
-    let lib = MacroLibrary { macros: vec![Macro { name: "Motor starter".to_string(), ..Default::default() }] };
+    let lib = MacroLibrary { macros: vec![Macro { name: "Motor starter".to_string(), ..Default::default() }], ..Default::default() };
     assert_eq!(MacroLibrary::from_json(&lib.to_json()), Ok(lib));
     assert_eq!(MacroLibrary::from_json(&MacroLibrary::default().to_json()), Ok(MacroLibrary::default()));
 }
