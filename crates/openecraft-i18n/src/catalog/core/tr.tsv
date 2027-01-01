@@ -781,7 +781,6 @@ Flow switch NO (NFPA)	Akış şalteri NA (NFPA)
 Fluid	Akışkan
 Fluid component	Akışkan bileşeni
 Fluid port connected to an electrical connection point: {}	Elektrik bağlantı noktasına bağlı akışkan portu: {}
-Fluid power	Akışkan gücü
 Fluid power (ISO 1219)	Akışkan gücü (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Akışkan gücü ve elektrik tek projede: şartlandırıcı, valf adası, 5/2 valfler, akış kontrol valfleri ve silindirlerle pnömatik devre; bobinler ve konum şalterleri valflere ve silindirlere bağlıdır.
 Fluid power and process	Akışkan gücü ve proses

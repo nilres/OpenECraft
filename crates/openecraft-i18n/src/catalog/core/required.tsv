@@ -1134,7 +1134,6 @@ Flow switch NO (NFPA)	Strömungsschalter Schließer (NFPA)	Contrôleur de débit
 Fluid	Fluid	Fluide	Fluido
 Fluid component	Fluidkomponente	Composant fluidique	Componente de fluidos
 Fluid port connected to an electrical connection point: {}	Fluidanschluss mit einem elektrischen Anschluss verbunden: {}	Orifice fluide relié à un point de connexion électrique : {}	Boca de fluido conectada a un punto de conexión eléctrico: {}
-Fluid power	Fluidtechnik	Technique des fluides	Técnica de fluidos
 Fluid power (ISO 1219)	Fluidtechnik (ISO 1219)	Hydraulique et pneumatique (ISO 1219)	Neumática e hidráulica (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Fluidtechnik und Elektrik in einem Projekt: Pneumatikschaltplan mit Wartungseinheit, Ventilinsel, 5/2-Wegeventilen, Drosselrückschlagventilen und Zylindern; Magnetspulen und Positionsschalter sind mit Ventilen und Zylindern verknüpft.	Fluidique et électricité dans un seul projet : schéma pneumatique avec unité de conditionnement, îlot de distribution, distributeurs 5/2, régleurs de débit et vérins ; les bobines et les interrupteurs de position sont liés aux distributeurs et aux vérins.	Fluídica y electricidad en un solo proyecto: esquema neumático con unidad de mantenimiento, terminal de válvulas, válvulas 5/2, reguladores de caudal y cilindros; las bobinas y los finales de carrera están vinculados a las válvulas y los cilindros.
 Fluid power and process	Fluidtechnik und Verfahrenstechnik	Fluidique et procédé	Fluídica y proceso
@@ -2008,6 +2007,7 @@ Not a property path: {}	Kein Eigenschaftspfad: {}	Pas un chemin de propriété :
 Not a readable PNG image: {}	Kein lesbares PNG-Bild: {}	Image PNG illisible : {}	No es una imagen PNG legible: {}
 Not a settings scheme: {}	Kein Einstellungsschema: {}	Ce n'est pas un schéma de paramètres : {}	No es un esquema de ajustes: {}
 Not a structure template: {}	Keine Strukturvorlage: {}	Pas un modèle de structure : {}	No es una plantilla de estructura: {}
+Not a structure: {} (e.g. =A1+L1)	Keine Struktur: {} (z. B. =A1+L1)	Pas une structure : {} (p. ex. =A1+L1)	No es una estructura: {} (p. ej. =A1+L1)
 Not a terminal key: {} (the level after @ is 2 to 9)	Kein Klemmenschlüssel: {} (die Etage nach @ ist 2 bis 9)	Pas une clé de borne : {} (l'étage après @ va de 2 à 9)	No es una clave de borne: {} (el nivel tras @ va de 2 a 9)
 Not a valid JSON file: {}	Keine gültige JSON-Datei: {}	Fichier JSON non valide : {}	Archivo JSON no válido: {}
 Not a valid KiCad file (line {})	Keine gültige KiCad-Datei (Zeile {})	Fichier KiCad non valide (ligne {})	No es un archivo de KiCad válido (línea {})

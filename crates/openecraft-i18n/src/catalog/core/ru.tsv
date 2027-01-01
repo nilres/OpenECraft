@@ -776,7 +776,6 @@ Flow switch NO (NFPA)	Реле протока, замыкающий контак
 Fluid	Гидропневматика
 Fluid component	Компонент гидропневматики
 Fluid port connected to an electrical connection point: {}	Порт гидропневматики соединён с электрической точкой подключения: {}
-Fluid power	Гидропневматика
 Fluid power (ISO 1219)	Гидропневматика (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	Гидропневматика и электрика в одном проекте: пневмосхема с блоком подготовки воздуха, пневмоостровом, распределителями 5/2, дросселями с обратным клапаном и цилиндрами; катушки и концевые выключатели связаны с распределителями и цилиндрами.
 Fluid power and process	Гидропневматика и технологические процессы

@@ -744,7 +744,6 @@ Flow switch NO (NFPA)	フロースイッチ a接点 (NFPA)
 Fluid	流体
 Fluid component	流体コンポーネント
 Fluid port connected to an electrical connection point: {}	流体ポートが電気接続ポイントに接続されています: {}
-Fluid power	流体技術
 Fluid power (ISO 1219)	流体動力 (ISO 1219)
 Fluid power and electrics in one project: pneumatic circuit with service unit, valve terminal, 5/2 valves, flow control valves and cylinders; solenoid coils and position switches are linked to the valves and cylinders.	流体と電気を1つのプロジェクトで：エアサービスユニット、バルブターミナル、5/2 弁、流量制御弁、シリンダを含む空圧回路。ソレノイドコイルと位置スイッチは弁とシリンダに関連付けられています。
 Fluid power and process	流体技術とプロセス
