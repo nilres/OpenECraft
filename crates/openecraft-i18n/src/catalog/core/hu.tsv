@@ -131,6 +131,7 @@ Ampere-hour meter	Amperóra-számláló
 An ID of client {}, which has no file {} ({} IDs of this client in the files)	A(z) {} kliens azonosítója, amelynek nincs {} fájlja (a kliens {} azonosítója a fájlokban)
 An accessory list needs a name	A tartozéklistának név kell
 An address expected instead of {}	{} helyett cím várható
+An enclosure cannot be its own template	Egy szekrény nem lehet a saját sablonja
 An enclosure or panel item shows a tag other than the name of its device	Egy szekrény vagy elrendezési elem a készüléke nevétől eltérő azonosítót mutat
 An escape route has at least two points	A menekülési útvonalnak legalább két pontja van
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	A menekülési útvonal {}–{} mm széles; a szélesebb nyílt terület vagy több útvonal
@@ -817,6 +818,7 @@ Functional assignment (==)	Funkcionális hozzárendelés (==)
 Functional bonding	Funkcionális potenciálkiegyenlítés
 Furniture is at least 10 mm wide, deep and high	A bútor legalább 10 mm széles, mély és magas
 Furniture stands between the floor and the ceiling at {} mm	A bútor a padló és a mennyezet között áll, {} mm magasságban
+Further part	További alkatrész
 Further placement of	További elhelyezése ennek
 Further reference designations	További referenciajelölések
 Fuse (NFPA)	Biztosító (NFPA)
@@ -1057,6 +1059,11 @@ Item number {} of symbol {} does not fit the numbering scheme of symbols	A(z) {1
 Item number {} of symbol {} names {} connection points, the symbol has {}	A(z) {1} szimbólum {0} tételszáma {2} csatlakozási pontot jelöl, a szimbólumnak {3} van
 Item numbers of the project's symbols and function definitions	A projekt szimbólumainak és funkciódefinícióinak tételszámai
 Items from standards further down the list	A listában lejjebb álló szabványok elemei
+Items that no longer fit on their face: {}	Elemek, amelyek már nem férnek el a felületükön: {}
+Items without a counterpart in {}: {}	Elemek, amelyeknek nincs megfelelőjük itt: {}: {}
+Its material	Az anyaguk
+Its part and its material	Az alkatrészük és az anyaguk
+Its part, without one its material	Az alkatrészük, ennek híján az anyaguk
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Áthidalások
@@ -1302,6 +1309,8 @@ Mounting diameter	Beépítési átmérő
 Mounting layout pages	Szerelési terv oldalai
 Mounting marks	Szerelési jelölések
 Mounting plane	Szerelősík
+Mounting plane {} does not fit into {}	A(z) {} szerelősík nem fér el ebben: {}
+Mounting plane {} has another size than in {}: choose its part	A(z) {} szerelősík mérete más, mint ebben: {}; válassza ki az alkatrészét
 Mounting position	Beépítési helyzet
 Mounting rails go on the walls and the ceiling	A szerelősínek a falakra és a mennyezetre kerülnek
 Mounting site	Beépítés helye
@@ -1492,6 +1501,7 @@ Operator panel	Kezelőpanel
 Option content {} is kept without a page: its page {} no longer exists	A(z) {} opciótartalom oldal nélkül marad meg: a(z) {} oldala már nem létezik
 Option content {} is kept without a page: the project holds another state of it	A(z) {} opciótartalom oldal nélkül marad meg: a projekt egy másik állapotát tartalmazza
 Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	{} opciócsoport: {} egyszerre aktív, de egy csoportból csak egy opció lehet az. Kapcsolja be újra az egyiket, hogy a többi kikapcsoljon
+Option {} has no section {}	A(z) {} opciónak nincs {} szakasza
 Option {} is inactive: its content is hidden	A(z) {} opció inaktív: a tartalma rejtve van
 Option {}: {}	{} opció: {}
 Option {}: {} assigned objects no longer exist	{} opció: {} hozzárendelt objektum már nem létezik
@@ -2419,6 +2429,7 @@ The middle of the furniture has to lie in the floor plan of {}	A bútor közepé
 The middle of the item would not be on its support	Az elem közepe nem lenne az alátámasztásán
 The middle of the task area has to lie in the floor plan of {}	A látási feladat területe közepének a(z) {} alaprajzán kell feküdnie
 The missing history of {} library items was added to the master library	{} könyvtárelem hiányzó előzményei bekerültek a törzskönyvtárba
+The mounting plate of {} does not fit into {}	A(z) {} szerelőlapja nem fér el ebben: {}
 The netlist has no component {} with connected pins	A hálózati listában nincs csatlakoztatott érintkezőkkel rendelkező {} alkatrész
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A hálózati listában nincsenek csatlakozók (J, P, X, CN, TB referenciák): adja meg azokat az alkatrészeket, amelyek érintkezői a NYÁK csatlakozásai
 The next free id is already in use	A következő szabad azonosító már foglalt
@@ -2451,6 +2462,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} rajzkeret a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A nyomtatási stílustábla a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The program name is longer than {} characters	A programnév hosszabb {} karakternél
+The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	A(z) {} programnév nem szám, mint az első programé: adjon meg számjegyeket a végének (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	A(z) {} programnév foglalt, fenntartott vagy túl hosszú: a program neve {}
 The project cannot be written as files: {}	A projekt nem írható ki fájlokként: {}
 The project cannot send its library items to its own folder	A projekt nem küldheti a könyvtárelemeit a saját mappájába
@@ -2492,6 +2504,7 @@ The room of the line-up with its pumps: pump motors fed through cable glands in 
 The scale must be greater than 0	A méretaránynak 0-nál nagyobbnak kell lennie
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	A [mill_lift] szakasznak az {x} és {y} előtti sorban fel kell emelnie a szerszámot, és az utánuk következő sorban le kell engednie
 The section [{}] needs the placeholders {}	A(z) [{}] szakasznak szüksége van ezekre a helyőrzőkre: {}
+The section needs a name	A szakasznak név kell
 The separator of join stays its first argument	A join elválasztója az első argumentuma marad
 The sides of the outline cross or touch each other	A körvonal oldalai keresztezik vagy érintik egymást
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	A szimuláció {} s-nál megállt a(z) {} lépésben: az áramkörnek és a PLC-programnak túl sok a számítanivalója. Várjon rövidebb ideig, vagy adjon a PLC-nek hosszabb ciklust
@@ -2514,6 +2527,7 @@ The view {} has no input named {}	A(z) {} nézetnek nincs {} nevű bevitele
 The wall zone and the distance of the points cannot be negative	A falzóna és a pontok távolsága nem lehet negatív
 The weather file has {} of the 8760 hours of a year	Az időjárási fájlban az év 8760 órájából {} van meg
 The weather file states no latitude and longitude	Az időjárási fájl nem ad meg szélességet és hosszúságot
+The wire {} – {} is locked: unlock it first	A(z) {} – {} vezeték zárolt: előbb oldja fel
 The workbook has no sheet	A munkafüzetben nincs munkalap
 The working plane has to lie between the floor and the ceiling at {} mm	A munkasíknak a padló és a mennyezet között kell feküdnie {} mm-nél
 The year of weather does not hold the 8760 hours of a year	Az időjárási év nem tartalmazza az év 8760 óráját
@@ -2540,6 +2554,7 @@ This computer keeps no record of its working copies	Ez a számítógép nem tart
 This format needs a page	Ehhez a formátumhoz oldal szükséges
 This is no file of a CNC machine	Ez nem egy CNC-gép fájlja
 This is subproject {} of {}	Ez a(z) {} alprojekt, szülőprojekt: {}
+This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	Ez a program levágja a tartóhidakat: a még a lemezben lévő darab kiesik. Előbb törje ki vagy rögzítse a darabokat
 This project is not a subproject	Ez a projekt nem alprojekt
 Thousand circular mils	Ezer circular mil
 Threads	Menetek
@@ -2743,6 +2758,7 @@ Wire colour GNYE is reserved for protective conductors ({})	A GNYE érszín a v�
 Wire colours and cross-sections	Érszínek és keresztmetszetek
 Wire crossings and connections	Vezetékkereszteződések és -csatlakozások
 Wire defaults	Vezeték-alapértékek
+Wire end terminal	Vezetékvég-csatlakozó
 Wire jumper	Huzaláthidaló
 Wire list (panel routing)	Vezetéklista (szekrényen belüli nyomvonal)
 Wire marker	Vezetékjelölő
@@ -2750,6 +2766,7 @@ Wire no.	Vezetékszám
 Wire number {} is used for {} different potentials	A(z) {} vezetékszámot {} különböző potenciálhoz használják
 Wire refers to unknown connection class {}	Az összeköttetés ismeretlen összeköttetési osztályra hivatkozik: {}
 Wire {} – {} changed after it was wired	A(z) {} – {} vezeték a bekötése után módosult
+Wire {} – {} changed after one end of it was connected	A(z) {} – {} vezeték az egyik végének bekötése után módosult
 Wires at connection points	Vezetékek a csatlakozási pontokon
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Vezetékek, kábelszimbólumok, összeköttetés-definíciók, kábeldefiníciók, buszkapcsolatok és terepi kábelek az azonosítójuk kábeléhez kötve
 Wires, cables and tubes	Vezetékek, kábelek és csövek
@@ -2773,6 +2790,7 @@ Wrong number of values for {}	Hibás az értékek száma ennél: {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Gyártási év
 Zener diode	Zener-dióda
+\"{}\" cannot be the end of a program name: it takes 1 to {} letters from A to Z, digits, - and _	\"{}\" nem lehet programnév vége: 1–{} betűt A-tól Z-ig, számjegyet, - és _ jelet fogad el
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	„{}” nem kivétel: egy átmérő és egy szerszám, pl. 4.1 T4
 \"{}\" is no setting	A(z) \"{}\" nem beállítás
 \"{}\" is no value of {}	A(z) \"{}\" nem értéke ennek: {}
@@ -3156,6 +3174,8 @@ yellow	sárga
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: nincs áthidaló-alkatrész a(z) {} áthidaláshoz (a sorkapocs-alkatrész Jumper műszaki adata)
 {}: no light	{}: nincs fény
 {}: no part assigned	{}: nincs hozzárendelt alkatrész
+{}: no second program can cut the holding tabs, its program format names no path	{}: nincs második program, amely levághatná a tartóhidakat, a programformátum nem ad meg pályát
+{}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: nincs második program, amely levághatná a tartóhidakat, a sablonnak nincs olyan [rework] szakasza, amelynek egy sora megállítja a gépet
 {}: no service space of {} mm in front of {} (the door is too close)	{}: nincs {} mm szervizterület a(z) {} előtt (az ajtó túl közel van)
 {}: none for this cross-section	{}: ehhez a keresztmetszethez nincs
 {}: not in the single-line diagram	{}: nincs az egyvonalas rajzon
