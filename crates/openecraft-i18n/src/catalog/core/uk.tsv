@@ -2047,6 +2047,7 @@ Semiconductor contactor 3-pole	Напівпровідниковий контак
 Sending stopped and the master library was changed: {} cannot be written ({})	Надсилання зупинено, і головну бібліотеку змінено: не вдається записати {} ({})
 Sensing distance	Відстань спрацьовування
 Sensing principle	Принцип виявлення
+Sensor	Датчик
 Sensor and measurement	Сенсорика і вимірювання
 Sensor, measuring transducer	Датчик, вимірювальний перетворювач
 Sensors	Датчики

@@ -836,7 +836,6 @@ Segment {} already exists	Segment {} już istnieje
 Select	Zaznacz
 Select a part in the tree or create a new one.	Wybierz artykuł w drzewie lub utwórz nowy.
 Selection list	Lista wyboru
-Sensor	Czujnik
 Sensors, switches, pushbuttons	Czujniki, łączniki, przyciski
 Separator text	Tekst separatora
 Server	Serwer
@@ -844,6 +843,7 @@ Service space	Przestrzeń serwisowa
 Settings	Ustawienia
 Shape	Kształt
 Sheets	Arkusze
+Shield	Ekran
 Short-circuit current	Prąd zwarciowy
 Short-circuit voltage	Napięcie zwarcia
 Show history	Pokaż historię

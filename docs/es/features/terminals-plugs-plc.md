@@ -118,6 +118,11 @@ una puntera doble). El símbolo *Borna con cuatro puntos de conexión* tiene dos
 cada lado: un conductor en cada uno, el plano de bornas nombra los dos conductores de un
 lado.
 
+**Tipo de un borne** (propiedad *Tipo de borne*: paso, seccionamiento, fusible, conmutación, diodo, PE, N …): la ventana de regletas lo tiene en la
+columna *Tipo* y `get_strip` como `type`. Si no se ha introducido ninguno, viene del símbolo (bornes PE, N, de seccionamiento y con fusible), si no de los datos técnicos
+`Terminal type` del artículo, y si no es un borne de paso. La comprobación de la regleta nombra también un borne cuyos puntos están unidos por dentro
+pero tienen tipos de potencial distintos (atributo `potential_type` de los puntos).
+
 **Mismo número de hilo a ambos lados** (ventana de la regleta, `set_strip same_number=true`):
 los bornes de la regleta son bornes de paso para los números de hilo. Al numerar las
 conexiones, los hilos a ambos lados de un borne reciben un solo número, el del primero de

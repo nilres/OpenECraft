@@ -109,6 +109,11 @@ than one wire ends at one clamp of a terminal whose part tells nothing about its
 symbol *Terminal with four connection points* has two clamps on each side: one wire at
 each, the terminal diagram names both wires of a side.
 
+**Type of a terminal** (property *Terminal type*: feed-through, disconnect, fuse, switching, diode, PE, N …): the strip window has it in
+the column *Type* and `get_strip` has it as `type`. Where none is entered it comes from the symbol (PE, N, disconnect and fuse terminals), else from the tech data
+`Terminal type` of the part, else it is a feed-through terminal. The strip check also names a terminal whose connection points are connected inside
+it but have different potential types (attribute `potential_type` of the points).
+
 **Same wire number on both sides** (strip window, `set_strip same_number=true`): the
 terminals of the strip are feed-through terminals for the wire numbers. When the
 connections are numbered, the wires on both sides of a terminal get one number, that of the

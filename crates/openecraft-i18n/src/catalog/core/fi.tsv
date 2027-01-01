@@ -238,6 +238,7 @@ Active channel of a safety pair	Turvaparin aktiivinen kanava
 Active representation types	Käytössä olevat esitystyypit
 Actuated by	Ohjaa
 Actuation	Käyttötapa
+Actuator	Toimilaite
 Actuator type	Käyttöelimen tyyppi
 Add the required accessories to {}	Lisää vaaditut lisävarusteet kohteeseen {}
 Additional page description	Sivun lisäkuvaus
@@ -2888,6 +2889,7 @@ Semiconductor contactor 3-pole	Puolijohdekontaktori, 3-napainen
 Sending stopped and the master library was changed: {} cannot be written ({})	Lähetys keskeytyi ja pääkirjasto muuttui: kohdetta {} ei voi kirjoittaa ({})
 Sensing distance	Tunnistusetäisyys
 Sensing principle	Tunnistusperiaate
+Sensor	Anturi
 Sensor and measurement	Anturit ja mittaus
 Sensor, measuring transducer	Anturi, mittausmuunnin
 Sensors	Anturit

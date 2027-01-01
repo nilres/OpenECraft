@@ -821,7 +821,6 @@ Segment {} already exists	세그먼트 {}이(가) 이미 있습니다
 Select	선택
 Select a part in the tree or create a new one.	트리에서 부품을 선택하거나 새 부품을 만드세요.
 Selection list	선택 목록
-Sensor	센서
 Sensors, switches, pushbuttons	센서, 스위치, 푸시버튼
 Separator text	구분 텍스트
 Server	서버
@@ -829,6 +828,7 @@ Service space	서비스 공간
 Settings	설정
 Shape	모양
 Sheets	시트
+Shield	차폐
 Short-circuit current	단락 전류
 Short-circuit voltage	단락 전압
 Show history	기록 표시

@@ -832,7 +832,6 @@ Segment {} already exists	Сегмент {} уже существует
 Select	Выбрать
 Select a part in the tree or create a new one.	Выберите изделие в дереве или создайте новое.
 Selection list	Список выбора
-Sensor	Датчик
 Sensors, switches, pushbuttons	Датчики, выключатели, кнопки
 Separator text	Текст-разделитель
 Server	Сервер
@@ -840,6 +839,7 @@ Service space	Зона обслуживания
 Settings	Настройки
 Shape	Форма
 Sheets	Оформление листов
+Shield	Экран
 Short-circuit current	Ток короткого замыкания
 Short-circuit voltage	Напряжение короткого замыкания
 Show history	Показать историю

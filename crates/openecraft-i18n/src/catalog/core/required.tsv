@@ -238,6 +238,7 @@ Active channel of a safety pair	Aktiver Kanal eines Sicherheitskanalpaars	Canal 
 Active representation types	Aktive Darstellungsarten	Types de représentation actifs	Tipos de representación activos
 Actuated by	Betätigt durch	Actionné par	Accionado por
 Actuation	Betätigung	Actionnement	Accionamiento
+Actuator	Stellantrieb	Actionneur	Actuador
 Actuator type	Betätigerart	Type d'actionneur	Tipo de actuador
 Add the required accessories to {}	Erforderliches Zubehör zu {} hinzufügen	Ajouter les accessoires obligatoires à {}	Añadir los accesorios obligatorios a {}
 Additional page description	Zusätzliche Seitenbeschreibung	Description de page supplémentaire	Descripción adicional de la página
@@ -888,6 +889,7 @@ Dimmer (installation)	Dimmer (Installation)	Variateur (installation)	Regulador (
 Diodes and LEDs	Dioden und LEDs	Diodes et LED	Diodos y LED
 Directional valve	Wegeventil	Distributeur	Válvula distribuidora
 Directions of interruption points	Richtungen der Unterbrechungspunkte	Sens des points d'interruption	Sentidos de los puntos de interrupción
+Disconnect	Trennklemme	Sectionnement	Seccionamiento
 Disconnect switch 3-pole (NFPA)	Trennschalter 3-polig (NFPA)	Sectionneur 3 pôles (NFPA)	Seccionador 3 polos (NFPA)
 Disconnect terminal	Trennklemme	Borne sectionnable	Borne seccionable
 Disconnection (s)	Abschaltung (s)	Coupure (s)	Desconexión (s)
@@ -1070,6 +1072,7 @@ Fan 3-phase	Lüfter 3-phasig	Ventilateur triphasé	Ventilador trifásico
 Fan 3-phase, 6 terminals	Lüfter 3-phasig, 6 Anschlüsse	Ventilateur triphasé, 6 bornes	Ventilador trifásico, 6 bornes
 Fan\n5.5 kW	Lüfter\n5,5 kW	Ventilateur\n5,5 kW	Ventilador\n5,5 kW
 Faulty part properties	Fehlerhafte Artikeleigenschaften	Propriétés d'article erronées	Propiedades de artículo erróneas
+Feed-through	Durchgang	Traversée	Paso
 Feeder 1	Abgang 1	Départ 1	Salida 1
 Feeder 2	Abgang 2	Départ 2	Salida 2
 Ferrule from	Aderendhülse von	Embout début	Puntera origen
@@ -1829,8 +1832,10 @@ Mounting position	Einbaulage	Position de montage	Posición de montaje
 Mounting rails go on the walls and the ceiling	Tragschienen kommen an die Wände und die Decke	Les rails de montage vont sur les murs et le plafond	Los carriles de montaje van en las paredes y el techo
 Mounting site	Montageort	Lieu de montage	Lugar de montaje
 Mounting type	Befestigungsart	Type de fixation	Tipo de montaje
+Multi-level	Mehrstock	Multi-étages	Varios niveles
 Multi-line text	Mehrzeiliger Text	Texte multiligne	Texto de varias líneas
 Multilingual text	Mehrsprachiger Text	Texte multilingue	Texto multilingüe
+N	N	N	N
 N terminal	N-Klemme	Borne N	Borne N
 N terminal, square (CH)	N-Klemme, quadratisch (CH)	Borne N, carrée (CH)	Borne N, cuadrado (CH)
 NC contact (NFPA)	Öffner (NFPA)	Contact NF (NFPA)	Contacto NC (NFPA)
@@ -2904,6 +2909,7 @@ Semiconductor contactor 3-pole	Halbleiterschütz 3-polig	Contacteur statique 3 p
 Sending stopped and the master library was changed: {} cannot be written ({})	Das Senden wurde abgebrochen und die Stammbibliothek wurde geändert: {} kann nicht geschrieben werden ({})	L'envoi s'est arrêté et la bibliothèque maître a été modifiée : impossible d'écrire {} ({})	El envío se detuvo y la biblioteca maestra se modificó: no se puede escribir {} ({})
 Sensing distance	Schaltabstand	Distance de détection	Distancia de detección
 Sensing principle	Erfassungsprinzip	Principe de détection	Principio de detección
+Sensor	Sensor	Capteur	Sensor
 Sensor and measurement	Sensorik und Messung	Capteurs et mesure	Sensores y medición
 Sensor, measuring transducer	Sensor, Messumformer	Capteur, transmetteur de mesure	Sensor, transductor de medida
 Sensors	Sensoren	Capteurs	Sensores
@@ -3152,6 +3158,7 @@ Switch-disconnector 4-pole, rotary operated	Lasttrennschalter 4-polig, Drehantri
 Switches / Sensors	Schalter / Sensoren	Interrupteurs / capteurs	Interruptores / sensores
 Switches, pushbuttons	Schalter, Taster	Interrupteurs, boutons-poussoirs	Interruptores, pulsadores
 Switchgear assembly {}	Schaltgerätekombination {}	Ensemble d'appareillage {}	Conjunto de aparamenta {}
+Switching	Schaltklemme	Commutation	Conmutación
 Switching frequency	Schalthäufigkeit	Fréquence de manœuvre	Frecuencia de maniobras
 Switching output	Schaltausgang	Sortie de commutation	Salida de conmutación
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} gehört zu keinem Betriebsmittel: es ist keine Platzierung einer Funktion	Le symbole {} n'appartient à aucun appareil : ce n'est pas un placement d'une fonction	El símbolo {} no pertenece a ningún dispositivo: no es una colocación de una función
@@ -5062,6 +5069,7 @@ yellow	gelb	jaune	amarillo
 {}: symbol {} draws no main function; exchange the symbol first	{}: Symbol {} zeichnet keine Hauptfunktion; zuerst das Symbol tauschen	{} : le symbole {} ne dessine pas de fonction principale ; remplacez d'abord le symbole	{}: el símbolo {} no dibuja ninguna función principal; sustituya primero el símbolo
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: Symbol {} hat {} Anschlusspunkte, das gezeichnete Symbol hat {}	{} : le symbole {} a {} points de connexion, le symbole dessiné en a {}	{}: el símbolo {} tiene {} puntos de conexión, el símbolo dibujado tiene {}
 {}: symbol {} is no function of this device	{}: Symbol {} ist keine Funktion dieses Betriebsmittels	{} : le symbole {} n'est pas une fonction de cet appareil	{}: el símbolo {} no es una función de este dispositivo
+{}: terminal {} connects points of different potential types: {}	{}: Klemme {} verbindet Anschlüsse verschiedener Potentialarten: {}	{} : la borne {} relie des points de types de potentiel différents : {}	{}: el borne {} une puntos de tipos de potencial distintos: {}
 {}: terminal {} does not stand next to its block {}	{}: Klemme {} steht nicht neben ihrem Block {}	{} : la borne {} n'est pas à côté de son bloc {}	{}: el borne {} no está junto a su bloque {}
 {}: terminal {} does not take jumpers of kind {}	{}: Klemme {} nimmt keine Brücken der Art {} auf	{} : la borne {} n'accepte pas les ponts de type {}	{}: el borne {} no admite puentes del tipo {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: Klemme {} gibt es schon; ein zweites Symbol auf dieser Etage wäre dieselbe Klemme	{} : la borne {} existe déjà ; un deuxième symbole à cet étage serait la même borne	{}: el borne {} ya existe; un segundo símbolo en ese nivel sería el mismo borne
