@@ -72,6 +72,11 @@ platziert ist. Eine einmal ermittelte Reihenfolge bleibt, wenn Betriebsmittel ve
 `merge_definition_points` (`dry_run`: listet sie nur): Der Punkt, der zuerst zählt, übernimmt die Werte, die nur die anderen angeben, und ihre Beschreibungen,
 die anderen entfallen. Die Verbindung behält ihre Werte. Ein Punkt mit einer Kabelader seiner eigenen Leitung bleibt, ebenso Punkte auf freigegebenen Seiten.
 
+**Freigabe**: Eine Revision, die freigegeben wird, behält die Reihenfolge jedes Netzes, auch derer, für die niemand eine gesetzt hat. Solange die Seiten eines
+Netzes freigegeben sind, wird es in Auswertungen, Fertigungsdaten und im Schaltschrankaufbau in dieser Reihenfolge verdrahtet, auch wenn ein Betriebsmittel in
+ein anderes Gehäuse kommt; sobald eine seiner Seiten in der nächsten Revision geändert wird, ergibt sich die Reihenfolge wieder aus dem Definitionspunkt, der
+Zeichnung und dem Schaltschrankaufbau. Die Prüfung *Verdrahtungsreihenfolge von Netzen* nennt ein Netz, das andere Anschlüsse hat als bei seiner Freigabe.
+
 ## Verbindungsklassen
 
 **Verbindungsklassen** (*Verbindungen › Verbindungsklassen*) geben Verbindungen, die

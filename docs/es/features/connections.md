@@ -71,6 +71,11 @@ que se determina de nuevo; en una página liberada no cambia.
 `merge_definition_points` (`dry_run`: solo los lista): el punto que cuenta primero toma los valores que solo dan los demás y sus descripciones, y los demás
 desaparecen. La conexión conserva sus valores. Un punto con un conductor de cable de su propio hilo se queda, igual que los puntos de páginas liberadas.
 
+**Liberación**: una revisión liberada conserva el orden de cada red, también de aquellas para las que nadie fijó uno. Mientras las páginas de una red están
+liberadas, se cablea en ese orden en los informes, los datos de fabricación y la disposición del armario, aunque un aparato pase a otro armario; en cuanto una
+de sus páginas se cambia en la revisión siguiente, el orden vuelve a venir del punto de definición, del dibujo y de la disposición del armario. La comprobación
+*Orden de cableado de las redes* nombra una red que tiene otros puntos de conexión que en su liberación.
+
 ## Clases de conexión
 
 Las **clases de conexión** (*Conexiones › Clases de conexión*) dan a los cables que

@@ -6,9 +6,11 @@ use super::{chained_pins, junctions, pin_designation, shields_apart, sourced_pai
 use crate::model::connection::{Index, PinKey};
 use crate::model::potentials::PotentialKind;
 use crate::model::wiring_rules::WiringRule;
+use crate::model::revision::State;
 use crate::model::{ConnDef, Project};
+use std::collections::HashMap;
 
-fn key(prj: &Project, p: PinRef) -> PinKey {
+pub(super) fn key(prj: &Project, p: PinRef) -> PinKey {
     PinKey(prj.pages[p.page].symbols[p.sym].id, p.pin)
 }
 
@@ -37,10 +39,37 @@ pub fn joined(prj: &Project, net: &Net) -> Vec<PinRef> {
     shields_apart(prj, chained_pins(prj, net)).0
 }
 
+/// The orders of the last release ([`crate::model::revision::Revision::wiring`]): while its pages are released a net is wired in
+/// them, so that a device moved in the panel layout does not change it.
+#[derive(Default, PartialEq)]
+pub struct Released {
+    orders: Vec<Vec<PinKey>>,
+    /// The order each connection point is in.
+    of_point: HashMap<PinKey, usize>,
+}
+
+impl Released {
+    pub fn new(prj: &Project) -> Released {
+        let orders = prj.revisions.iter().rev().find(|r| r.state == State::Released && !r.wiring.is_empty()).map(|r| r.wiring.clone()).unwrap_or_default();
+        let of_point = orders.iter().enumerate().flat_map(|(i, n)| n.iter().map(move |k| (*k, i))).collect();
+        Released { orders, of_point }
+    }
+
+    /// The order `net` was released in; none while one of its pages can be changed.
+    pub fn of(&self, prj: &Project, net: &Net) -> Option<&[PinKey]> {
+        if self.orders.is_empty() || net.wires.is_empty() || net.wires.iter().any(|w| !prj.pages[w.0].locked) {
+            return None;
+        }
+        net.pins.iter().find_map(|p| self.of_point.get(&key(prj, *p))).map(|&i| self.orders[i].as_slice())
+    }
+}
+
 /// The connection points `usual` of a net in the order `order`; those it leaves out follow as they are.
 pub fn ordered(prj: &Project, order: &[PinKey], usual: Vec<PinRef>) -> Vec<PinRef> {
-    let mut out: Vec<PinRef> = order.iter().filter_map(|k| usual.iter().copied().find(|p| key(prj, *p) == *k)).collect();
-    out.extend(usual.into_iter().filter(|p| !order.contains(&key(prj, *p))));
+    let place: HashMap<PinKey, usize> = order.iter().enumerate().map(|(i, k)| (*k, i)).collect();
+    let mut out = usual;
+    // Stable: those left out keep their order behind the others.
+    out.sort_by_cached_key(|p| place.get(&key(prj, *p)).copied().unwrap_or(usize::MAX));
     out
 }
 

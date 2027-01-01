@@ -671,6 +671,8 @@ pub fn change_in_next_revision<R>(prj: &mut Project, start: bool, date: &str, mu
 }
 
 fn finish_release(prj: &mut Project, i: usize, lock: bool) {
+    // Before the pages are locked: a net that was changed is wired by the rules of now, not as it was released before.
+    prj.revisions[i].wiring = crate::netlist::wiring_to_release(prj);
     if lock {
         for pg in prj.pages.iter_mut().filter(|pg| !pg.locked) {
             pg.locked = true;

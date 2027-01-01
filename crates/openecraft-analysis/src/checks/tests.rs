@@ -594,7 +594,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "cable_cores" => check_cable_cores(prj, &an.open, &an.connections),
         "core_count_mismatch" => check_core_count(prj),
         "conflicting_definition_points" => [openecraft_core::conndef::conflicts(prj, &an.open), openecraft_core::conndef::drawn_plans(prj, &an.connections)].concat(),
-        "wiring_order" => openecraft_core::panel::shorten::unordered(prj, &an.open, &an.connections),
+        "wiring_order" => [openecraft_core::panel::shorten::unordered(prj, &an.open, &an.connections), openecraft_core::conndef::changed_released(prj, &an.open)].concat(),
         "fluid_and_process" => check_fluid_and_process(prj, &an.index, &an.open, &an.routing),
         "structure" => {
             let mut v: Vec<Issue> = openecraft_core::structure::problems(prj).into_iter().map(|message| Issue::plain(Severity::Warning, message, None)).collect();

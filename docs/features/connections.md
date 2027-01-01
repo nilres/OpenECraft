@@ -66,6 +66,11 @@ placed. An order once worked out stays when devices are moved, until it is worke
 `merge_definition_points` (`dry_run`: only lists them): the point that counts first takes the values only the others give and their descriptions, and the others
 go. The connection keeps its values. A point with a cable core of its own wire stays, and so do points on released pages.
 
+**Release**: a revision that is released keeps the order of every net, also of those nobody set one for. While the pages of a net are released it is wired in
+that order in reports, production data and the panel layout, also when a device is moved to another enclosure; once one of its pages is changed in the next
+revision, the order comes from the definition point, the drawing and the panel layout again. The check *Wiring order of nets* names a net that has other
+connection points than at its release.
+
 ## Connection classes
 
 **Connection classes** (*Connections › Connection classes*) give wires that are

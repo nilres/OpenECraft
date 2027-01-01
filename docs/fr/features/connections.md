@@ -72,6 +72,11 @@ appareils sont déplacés, jusqu'à ce qu'il soit déterminé à nouveau ; sur u
 descriptions, et les autres disparaissent. La liaison garde ses valeurs. Un point avec un conducteur de câble de son propre fil reste, de même que les points
 des pages validées.
 
+**Validation** : une révision validée garde l'ordre de chaque réseau, aussi de ceux pour lesquels personne n'en a fixé. Tant que les pages d'un réseau sont
+validées, il est câblé dans cet ordre dans les rapports, les données de fabrication et l'implantation, même si un appareil passe dans une autre armoire ; dès
+qu'une de ses pages est modifiée dans la révision suivante, l'ordre vient de nouveau du point de définition, du dessin et de l'implantation. La vérification
+*Ordre de câblage des réseaux* nomme un réseau qui a d'autres points de raccordement qu'à sa validation.
+
 ## Classes de liaison
 
 Les **classes de liaison** (*Liaisons › Classes de liaison*) donnent aux fils
