@@ -92,7 +92,7 @@ fn pages_are_generated_from_page_macros() {
     let mut prj = demo_project();
     let mut m = from_page(&prj.pages[1], "Motor DOL");
     m.kind = MacroKind::Page;
-    let lib = MacroLibrary { macros: vec![m] };
+    let lib = MacroLibrary { macros: vec![m], ..Default::default() };
     let seg = add_segment(&mut prj, 0, "Plant");
     {
         let s = segment_mut(&mut prj, seg).unwrap();
@@ -128,7 +128,7 @@ fn a_page_macro_that_does_not_take_the_values_is_told() {
     let mut m = from_page(&prj.pages[1], "Motor DOL");
     m.kind = MacroKind::Page;
     m.parameters.push(crate::model::macro_class::Parameter { name: "size".into(), ..Default::default() });
-    let lib = MacroLibrary { macros: vec![m] };
+    let lib = MacroLibrary { macros: vec![m], ..Default::default() };
     let seg = add_segment(&mut prj, 0, "Plant");
     segment_mut(&mut prj, seg).unwrap().devices.push(PlannedDevice { macro_name: "Motor DOL".into(), ..device("-M50", 3.0) });
     let before = prj.clone();
@@ -178,7 +178,7 @@ fn a_planned_device_is_refined_into_a_device_and_keeps_its_id_and_data() {
     for s in m.clip.symbols.iter_mut().filter(|s| s.tag == first) {
         s.set_tag("{TAG}".to_string());
     }
-    let lib = MacroLibrary { macros: vec![m] };
+    let lib = MacroLibrary { macros: vec![m], ..Default::default() };
     let seg = add_segment(&mut prj, 0, "Plant");
     {
         let s = segment_mut(&mut prj, seg).unwrap();
@@ -288,7 +288,7 @@ fn refined() -> (Project, u64) {
     for s in m.clip.symbols.iter_mut().filter(|s| s.tag == first) {
         s.set_tag("{TAG}".to_string());
     }
-    let lib = MacroLibrary { macros: vec![m] };
+    let lib = MacroLibrary { macros: vec![m], ..Default::default() };
     let seg = add_segment(&mut prj, 0, "Plant");
     {
         let s = segment_mut(&mut prj, seg).unwrap();
@@ -346,7 +346,7 @@ fn a_deleted_device_is_reported_and_not_made_again() {
     let idx = Index::build(&prj);
     assert_eq!(rows(&prj, &idx)[0].state, State::Gone);
     assert!(issues(&prj, &idx, 3).iter().any(|i| i.severity == Severity::Warning && i.message().contains("=A9-M60")));
-    let lib = MacroLibrary { macros: Vec::new() };
+    let lib = MacroLibrary { macros: Vec::new(), ..Default::default() };
     assert_eq!(generate(&mut prj, seg, &lib), (Vec::new(), Vec::new()), "not made again, not even looked up");
 }
 

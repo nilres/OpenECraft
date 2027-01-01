@@ -207,7 +207,7 @@ fn a_wire_end_that_moves_the_edge_does_not_cost_the_tag() {
     let symbol = prj.pages[0].symbols[0].clone();
     prj.pages[0].wires[0].b = p(20.0, 5.0);
     let wire = prj.pages[0].wires[0].clone();
-    let mut lib = MacroLibrary { macros: vec![m] };
+    let mut lib = MacroLibrary { macros: vec![m], ..Default::default() };
     lib.macros[0].combinations[0].part = "SO-1W".into();
     assert_eq!(macro_boxes::update(&mut prj, &lib).updated, 1);
     assert_eq!((&prj.pages[0].symbols[0], &prj.pages[0].wires[0]), (&symbol, &wire));
@@ -237,7 +237,7 @@ fn two_boxes(m: &Macro) -> (Project, u64) {
 fn a_box_saved_to_the_library_brings_the_others_the_whole_drawing() {
     let mut m = outlet();
     m.variants.clear();
-    let mut lib = MacroLibrary { macros: vec![m.clone()] };
+    let mut lib = MacroLibrary { macros: vec![m.clone()], ..Default::default() };
     let (mut prj, wire) = two_boxes(&m);
     let second = prj.pages[0].symbols[1].clone();
     let pg = &mut prj.pages[0];
@@ -270,7 +270,7 @@ fn a_box_refused_for_a_wire_takes_the_new_drawing_later() {
     m.children.retain(|_, c| c.kind == ChildKind::Text || c.item == 1);
     m.clip.texts[1].text = "Newer".into();
     m.clip.symbols[0].function_text = "Outlet".into();
-    let lib = MacroLibrary { macros: vec![m] };
+    let lib = MacroLibrary { macros: vec![m], ..Default::default() };
     let done = macro_boxes::update(&mut prj, &lib);
     assert_eq!((done.updated, done.refused.len()), (1, 1));
     prj.pages[0].wires.retain(|w| w.id != held);
@@ -443,14 +443,14 @@ fn numbers_the_insertion_gave_stay() {
     m.clip.symbols[0].function_text = "New".into();
     m.clip.symbols[3].label = "N".into();
     prj.pages[0].macro_boxes[1].source = 1;
-    let lib = MacroLibrary { macros: vec![m.clone()] };
+    let lib = MacroLibrary { macros: vec![m.clone()], ..Default::default() };
     assert_eq!(macro_boxes::update(&mut prj, &lib).updated, 2);
     assert_eq!(labels(&prj), ["1", "2", "I0.0", "N", "3", "4", first[6].as_str(), "N"]);
     assert_eq!(prj.pages[0].symbols[4].function_text, "New");
     // A known one: other numbers are only for the terminals that have those of the macro, and only when they are free.
     m.clip.symbols[1].label = "3".into();
     m.clip.symbols[2].label = "I5.0".into();
-    let lib = MacroLibrary { macros: vec![m.clone()] };
+    let lib = MacroLibrary { macros: vec![m.clone()], ..Default::default() };
     assert_eq!(macro_boxes::update(&mut prj, &lib).updated, 2);
     assert_eq!(labels(&prj), ["1", "2", "I5.0", "N", "3", "4", first[6].as_str(), "N"]);
     // A strip that is numbered anew changes as a whole.
@@ -458,7 +458,7 @@ fn numbers_the_insertion_gave_stay() {
     prj.pages[0].symbols[1].label = "3".into();
     m.clip.symbols[0].label = "3".into();
     m.clip.symbols[1].label = "4".into();
-    let lib = MacroLibrary { macros: vec![m] };
+    let lib = MacroLibrary { macros: vec![m], ..Default::default() };
     assert_eq!(macro_boxes::update(&mut prj, &lib).updated, 1);
     assert_eq!(labels(&prj), ["3", "4", "I5.0", "N"]);
 }
@@ -923,7 +923,7 @@ fn a_variant_the_macro_has_no_more_is_not_replaced_by_the_first_drawing() {
 
 #[test]
 fn a_current_box_whose_macro_the_project_replaced_is_offered_the_update() {
-    let lib = MacroLibrary { macros: vec![outlet()] };
+    let lib = MacroLibrary { macros: vec![outlet()], ..Default::default() };
     let (mut prj, id) = placed(&outlet(), &[]);
     let offered = |prj: &Project| macro_boxes::to_update(prj, &lib, &prj.pages[0].macro_boxes[0]);
     assert!(!offered(&prj));

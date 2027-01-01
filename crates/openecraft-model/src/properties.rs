@@ -2484,6 +2484,9 @@ fn set_function_part_index(prj: &mut Project, id: u64, value: &str) -> Result<()
     if !value.is_empty() && selected.is_none() {
         return Err(tr_fmt!("Assigned part position {} does not exist on this device", value));
     }
+    if let Some(part) = selected.as_deref().filter(|_| prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Terminal)).and_then(|n| crate::parts::find_part(prj, None, n)) {
+        crate::parts::refuse_no_terminal(prj, &part)?;
+    }
     let s = find_symbol_mut(prj, id).ok_or_else(|| tr_fmt!("No such object: {}", id))?;
     if let Some(number) = selected { s.values.insert("function.part_number".into(), number); }
     else { s.values.remove("function.part_number"); }
