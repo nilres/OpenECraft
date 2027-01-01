@@ -147,6 +147,7 @@ A hidden or locked layer cannot take new items	Eine ausgeblendete oder gesperrte
 A hook of the repository or a signature can take its time or wait for you in a window of its own	Ein Hook des Repositorys oder eine Signatur kann dauern oder in einem eigenen Fenster auf Sie warten	Un hook du dépôt ou une signature peut prendre du temps ou vous attendre dans sa propre fenêtre	Un hook del repositorio o una firma puede tardar o esperarle en una ventana propia
 A ladder diagram after NFPA 79: one ladder per column, its rows numbered down the first column, then down the next; cross references and device numbers name the rung	Ein Kontaktplan nach NFPA 79: eine Leiter je Spalte, ihre Zeilen die erste Spalte hinab nummeriert, dann die nächste; Querverweise und Gerätenummern nennen die Sprosse	Un schéma à contacts selon NFPA 79 : une échelle par colonne, ses lignes numérotées vers le bas de la première colonne, puis de la suivante ; les renvois et les numéros d'appareils indiquent le barreau	Un diagrama de escalera según NFPA 79: una escalera por columna, sus filas numeradas hacia abajo en la primera columna, luego en la siguiente; las referencias cruzadas y los números de dispositivos indican el peldaño
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Ein großer Text quer über jede Seite, z. B. ENTWURF, während eine Revision vorbereitet wird; Texte nehmen Platzhalter, leer: kein Stempel.	Un grand texte en travers de chaque page, p. ex. BROUILLON pendant la préparation d'une révision ; les textes acceptent des variables, vide : pas de tampon.	Un texto grande a través de cada página, p. ej. BORRADOR mientras se prepara una revisión; los textos admiten marcadores, vacío: sin sello.
+A layer for each kind of line without one; pilot and leakage lines dashed	Eine Ebene für jede Leitungsart ohne Ebene; Steuer- und Leckleitungen gestrichelt	Un calque pour chaque sorte de ligne qui n'en a pas ; lignes de pilotage et de fuite en traits interrompus	Una capa para cada clase de línea que no la tiene; líneas de pilotaje y de fuga a trazos
 A level below the lowest one	Eine Ebene unter der untersten	Un niveau sous le plus bas	Un nivel bajo el más bajo
 A level on top of the highest one	Eine Ebene über der höchsten	Un niveau au-dessus du plus haut	Un nivel encima del más alto
 A link joins two building entries: add building entries to the outer walls of rooms in different buildings (Layout space › Building entry).	Eine Verbindung verbindet zwei Gebäudeeinführungen: Gebäudeeinführungen in Außenwände von Räumen verschiedener Gebäude setzen (Layoutraum › Gebäudeeinführung).	Une liaison relie deux entrées de bâtiment : ajoutez des entrées de bâtiment aux murs extérieurs de pièces de bâtiments différents (Espace de montage › Entrée de bâtiment).	Un enlace une dos entradas de edificio: añada entradas de edificio a los muros exteriores de salas de distintos edificios (Espacio de montaje › Entrada de edificio).
@@ -1144,6 +1145,7 @@ Create branch	Zweig erzeugen	Créer la branche	Crear rama
 Create bus cables	Buskabel anlegen	Créer les câbles de bus	Crear cables de bus
 Create checkpoint	Zwischenstand anlegen	Créer un point de contrôle	Crear punto de control
 Create draft	Entwurf anlegen	Créer un brouillon	Crear borrador
+Create layers	Ebenen anlegen	Créer les calques	Crear capas
 Create project	Projekt anlegen	Créer le projet	Crear proyecto
 Create revision	Revision anlegen	Créer une révision	Crear revisión
 Create work tree	Arbeitsverzeichnis erstellen	Créer un répertoire de travail	Crear árbol de trabajo
@@ -2363,6 +2365,7 @@ Layer {}	Ebene {}	Calque {}	Capa {}
 Layer: {}	Ebene: {}	Calque : {}	Capa: {}
 Layers ({})	Ebenen ({})	Calques ({})	Capas ({})
 Layers of graphics, texts, dimensions and images	Ebenen für Grafik, Texte, Bemaßungen und Bilder	Calques des graphiques, textes, cotes et images	Capas de gráficos, textos, cotas e imágenes
+Layers of the lines	Ebenen der Leitungen	Calques des lignes	Capas de las líneas
 Laying in rooms	Verlegeart in Räumen	Pose dans les salles	Tendido en las salas
 Laying out the wires, cables and tubes…	Drähte, Kabel und Schläuche werden verlegt…	Disposition des fils, câbles et tuyaux…	Colocando cables, mangueras y tubos…
 Layout checks	Aufbauprüfungen	Contrôles d'implantation	Comprobaciones de disposición
@@ -2451,6 +2454,7 @@ Line weight of the shapes without their own; 0 = the normal one	Linienstärke de
 Line width	Linienstärke	Épaisseur de ligne	Grosor de línea
 Line-up	Anreihung	Juxtaposition	Alineación
 Line-up and cable passages	Anreihung und Kabeldurchführungen	Juxtaposition et passages de câbles	Alineación y pasos de cables
+Lines on a layer take its colour, line type and weight and are hidden with it, on screen and in prints	Leitungen auf einer Ebene haben deren Farbe, Linienart und Strichstärke und werden mit ihr ausgeblendet, am Bildschirm und im Druck	Les lignes d'un calque en prennent la couleur, le type et l'épaisseur de trait et sont masquées avec lui, à l'écran et à l'impression	Las líneas de una capa toman su color, tipo y grosor de línea y se ocultan con ella, en pantalla y al imprimir
 Linked data	Verknüpfte Daten	Données liées	Datos vinculados
 Linked file	Verknüpfte Datei	Fichier lié	Archivo vinculado
 Linked to this request	Mit diesem Antrag verknüpft	Lié à cette demande	Vinculado a esta solicitud

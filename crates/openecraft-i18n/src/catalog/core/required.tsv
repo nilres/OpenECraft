@@ -1364,6 +1364,7 @@ Hose {}: length {} m shorter than its 3D route of {} m	Schlauch {}: Länge {} m 
 Hose {}: pressure line {} connected to return / exhaust {}	Schlauch {}: Druckleitung {} mit Rücklauf / Entlüftung {} verbunden	Flexible {} : conduite de pression {} reliée au retour / à l'échappement {}	Manguera {}: línea de presión {} conectada al retorno / escape {}
 Hose {}: rated for {} bar, operating pressure {} bar	Schlauch {}: ausgelegt für {} bar, Betriebsdruck {} bar	Flexible {} : prévu pour {} bar, pression de service {} bar	Manguera {}: apta para {} bar, presión de servicio {} bar
 Hose {}: size {} does not fit port {} ({})	Schlauch {}: Größe {} passt nicht zum Anschluss {} ({})	Flexible {} : la taille {} ne convient pas à l'orifice {} ({})	Manguera {}: el tamaño {} no encaja en la conexión {} ({})
+Hose {}: the ports {} and {} do not belong on one line	Schlauch {}: Die Anschlüsse {} und {} gehören nicht auf eine Leitung	Flexible {} : les raccordements {} et {} ne vont pas sur une même ligne	Manguera {}: las conexiones {} y {} no van en una misma línea
 Hoses	Schläuche	Flexibles	Mangueras
 Hot water	Warmwasser	Eau chaude	Agua caliente
 Hour	Stunde	Heure	Hora

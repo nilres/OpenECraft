@@ -1177,6 +1177,7 @@ Unknown format: {}	Unbekanntes Format: {}	Format inconnu : {}	Formato desconocid
 Unknown function definition: {}	Unbekannte Funktionsdefinition: {}	Définition de fonction inconnue : {}	Definición de función desconocida: {}
 Unknown kind of library item: {}	Unbekannte Art von Bibliothekselement: {}	Type d'élément de bibliothèque inconnu : {}	Tipo de elemento de biblioteca desconocido: {}
 Unknown kind of library item: {} (kinds: {})	Unbekannte Art von Bibliothekselement: {} (Arten: {})	Type d’élément de bibliothèque inconnu : {} (types : {})	Tipo de elemento de biblioteca desconocido: {} (tipos: {})
+Unknown kind of line: {}	Unbekannte Leitungsart: {}	Sorte de ligne inconnue : {}	Clase de línea desconocida: {}
 Unknown language: {}	Unbekannte Sprache: {}	Langue inconnue : {}	Idioma desconocido: {}
 Unknown line type: {}	Unbekannte Leitungsart: {}	Type de conduite inconnu : {}	Tipo de línea desconocido: {}
 Unknown macro	Unbekanntes Makro	Macro inconnue	Macro desconocida
