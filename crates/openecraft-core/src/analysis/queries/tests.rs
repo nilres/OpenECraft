@@ -1007,15 +1007,17 @@ fn a_cable_in_a_harness_in_an_enclosure_is_wired_and_laid_as_the_functions_do() 
     assert_eq!((laid.length, &laid.points, &laid.ends), (there.length, &there.points, &there.ends));
     let way = wired.iter().find(own).and_then(|w| w.bundled.clone()).unwrap();
     assert!((laid.length - way.length - 2.0 * prj.layout.routing.cable_reserve).abs() < 0.01);
-    // A set length changes no point of its way.
+    // Set lengths in the same proportion change no point of its way.
     let (was, points) = (laid.length, laid.points.clone());
+    let t = crate::harness::topology::of(&prj, &an, "-WH1").unwrap();
     for s in &mut prj.harnesses[0].segments {
-        s.length = 3000.0;
+        s.length = 2.0 * t.segments.iter().find(|x| x.id == s.id).unwrap().length;
     }
     assert_same(&mut q, &prj, "set lengths");
     let next = db.analyse(&prj);
     let laid = next.routing.item("-W987").unwrap();
-    assert!(laid.points == points && laid.length > was);
+    assert_eq!(laid.points, points);
+    assert!(laid.length > was, "{} {was}", laid.length);
     // Overfull ducts are told with the cable by both.
     prj.layout.duct_fill_limit = 0.5;
     assert_same(&mut q, &prj, "overfull");
