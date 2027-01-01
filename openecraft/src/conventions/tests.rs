@@ -592,6 +592,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // what the planning tree and the compressing of a project share (roadmap 3.23)
     ("planning", &["model", "structure"]),
     ("potentials", &["functions", "model", "netlist", "units", "wirenum"]),
+    ("tracking", &["functions", "model", "netlist", "parts", "potentials", "symbols"]),
     ("functions", &["model", "parts", "properties", "props", "symbols", "symlib"]),
     ("item_schemes", &["functions", "item_number", "model", "symbols"]),
     // text: device.shown_function_text is the function text a page shows (3.20, E6).
@@ -637,7 +638,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("plugs", &["frame", "model", "netlist", "ops", "parts", "placement_ops", "potentials", "symbols", "text"]),
     ("pinout", &["geom", "issue", "line", "model", "netlist", "parts", "plugs", "potentials", "render", "structure", "svg", "symbols"]),
     // issue, shortest: the routing rules and the search of the ways through the bundle (roadmap 2.42)
-    ("harness", &["analysis", "geom", "issue", "model", "netlist", "panel", "plugs", "production", "routing3d", "shortest", "symbols"]),
+    // parts, settings: what its material is counted in, and what of it the bill of materials has (2.42)
+    ("harness", &["analysis", "geom", "issue", "model", "netlist", "panel", "parts", "plugs", "production", "routing3d", "settings", "shortest", "symbols"]),
     ("nailboard", &["analysis", "geom", "harness", "model", "render", "svg", "symbols"]),
     ("marking", &["index", "model", "netlist", "panel", "strips", "structure", "xlsx"]),
     // the sizes of the ports and fittings from the parts of the devices (roadmap F17.11)
@@ -826,7 +828,8 @@ const FORMATS_RULES: &[(&str, &[&str])] = &[
     ("eplan_symbols", &["charset"]),
     ("export3d", &["analysis", "document", "export3d", "harness_export", "lighting", "model", "panel", "parts", "render", "sample", "solidcraft"]),
     ("exporters", &["analysis", "charset", "crate::export3d", "crate::page_files", "crate::page_image", "dxf", "exporters", "ext", "frame", "model", "page_select", "params", "ref_drawing", "render", "svg"]),
-    ("importers", &["crate::eplan_symbols", "exporters"]),
+    ("ifc_properties", &["analysis", "params", "tables"]),
+    ("importers", &["crate::eplan_symbols", "crate::ifc_properties", "exporters"]),
     ("page_files", &["model", "page_tree", "projects", "structure", "zip"]),
     ("page_image", &["analysis", "crate::page_files", "model", "plotstyle", "svg"]),
     ("simulation", &["analysis", "model", "simulation"]),

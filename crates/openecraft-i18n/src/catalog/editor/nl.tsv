@@ -145,6 +145,7 @@ Accepted messages ({})	Geaccepteerde meldingen ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Geaccepteerde meldingen die niet meer gevonden worden verdwijnen; de andere meldingen blijven zoals ze zijn
 Across flats	Sleutelwijdte
 Active	Actief
+Active: a filter that is not active stays in the form and keeps every row	Actief: een filter dat niet actief is, blijft in het formulier en behoudt alle rijen
 Actuators on the door	Bedieningselementen in de deur
 Add I/O point texts	Teksten van een I/O-punt toevoegen
 Add a command	Een opdracht toevoegen
@@ -1518,6 +1519,7 @@ Keep the luminaires on the ceiling	De armaturen op het plafond houden
 Keep the values	De waarden behouden
 Keep this route when recalculating, as long as it is still possible	Deze route behouden bij het herberekenen, zolang dat nog mogelijk is
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Houdt de pagina waar ze is: kruisverwijzingen en sprongen vanuit de navigators openen hun doel in een tweede pagina
+Keeps the rows that do not match the filter	Behoudt de rijen die niet aan het filter voldoen
 Kept changes	Bewaarde wijzigingen
 Kept in the settings file of the user and used by every project.	Bewaard in het instellingenbestand van de gebruiker en gebruikt door elk project.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Bewaard in het instellingenbestand van de gebruiker. Een project kan een eigen aantal stappen ongedaan maken instellen; de naam en de recente projecten zijn instellingen van deze computer.
@@ -1815,6 +1817,7 @@ Names as its author	Noemt als auteur
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Namen: letter (kenletters), n (teller), page, column en row (waar het apparaat geplaatst wordt), verbonden met &; pad_digits(page, 2) schrijft pagina 9 als 09. Zonder n krijgt een tweede apparaat op dezelfde plek .2.
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Namen: letter (kenletters), n (teller), page, column en row (waar de hoofdfunctie staat), verbonden met &
 Navigators	Navigators
+Negated	Omgekeerd
 Nested in {}	Genest in {}
 Neutral exchange file…	Neutraal uitwisselingsbestand…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Nooit meegeteld: bevestigingsmateriaal, afstandhouders van rails, stroomrailhouders, slangen en buizen
@@ -2871,7 +2874,6 @@ Shafts	Schachten
 Share of the capacity kept free for later additions	Deel van de capaciteit dat vrij blijft voor latere uitbreidingen
 Share of the working plane that has it	Aandeel van het werkvlak dat het haalt
 Shared project {} – revision {}, user {}	Gedeeld project {} – revisie {}, gebruiker {}
-Shield	Afscherming
 Shield pigtail	Afschermingspigtail
 Shielded	Afgeschermd
 Shielded analogue cables	Afgeschermde analoge kabels

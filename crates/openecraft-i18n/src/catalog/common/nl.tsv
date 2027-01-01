@@ -323,6 +323,7 @@ Harness data	Kabelboomgegevens
 Harness tag, e.g. -WH1	Aanduiding van de kabelboom, bijv. -WH1
 Harness {} has no wires	Kabelboom {} heeft geen draden
 Harnesses	Kabelbomen
+Harnesses in the bill of materials	Kabelbomen in de stuklijst
 Heating	Verwarming
 Height	Hoogte
 Height above floor	Hoogte boven vloer
@@ -838,7 +839,6 @@ Segment {} already exists	Segment {} bestaat al
 Select	Selecteren
 Select a part in the tree or create a new one.	Selecteer een artikel in de structuur of maak een nieuw artikel.
 Selection list	Keuzelijst
-Sensor	Sensor
 Sensors, switches, pushbuttons	Sensoren, schakelaars, drukknoppen
 Separator text	Scheidingstekst
 Server	Server
@@ -846,6 +846,7 @@ Service space	Serviceruimte
 Settings	Instellingen
 Shape	Vorm
 Sheets	Bladen
+Shield	Afscherming
 Short-circuit current	Kortsluitstroom
 Short-circuit voltage	Kortsluitspanning
 Show history	Geschiedenis weergeven
