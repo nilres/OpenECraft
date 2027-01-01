@@ -79,6 +79,8 @@ unit. The bill of materials, the tables, a report definition of your own and the
 `1.5 mm²`. It is typed in, and neither the sizing nor the choice of parts reads it. Report definitions of your own and views read it as
 `cable.alternative_cross_section`. The cable in short comes from its data: `cable.size` (`4x1.5 mm²`), `cable.type_size` with the type before it unless the type names the size already, and `cable.size_length` and
 `cable.type_size_length` with the length in the unit of cable lengths. Without cores or a cross-section the size stays empty.
+The check *Alternative cross-section of cables* names a pair more than one AWG size apart, such as `16 AWG` beside `2.5 mm²`;
+a value that is no single size is reported as not verified.
 
 ## Connection and cable definitions
 

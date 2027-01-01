@@ -89,6 +89,8 @@ Ansichten lesen ihn als `cable.alternative_cross_section`. Das Kabel in Kurzform
 (`4x1.5 mm²`), `cable.type_size` mit dem Typ davor, sofern der Typ die Größe nicht schon
 nennt, sowie `cable.size_length` und `cable.type_size_length` mit der Länge in der Einheit der Kabellängen. Ohne Adern oder ohne
 Querschnitt bleibt die Größe leer.
+Die Prüfung *Alternativer Querschnitt der Kabel* nennt ein Paar, das mehr als eine AWG-Größe auseinanderliegt, etwa `16 AWG` neben
+`2.5 mm²`; ein Wert, der keine einzelne Größe ist, wird als nicht geprüft gemeldet.
 
 ## Verbindungs- und Kabeldefinitionen
 

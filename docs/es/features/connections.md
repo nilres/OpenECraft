@@ -86,6 +86,8 @@ tablas, las definiciones de informe propias y los comandos siguen en metros.
 vistas la leen como `cable.alternative_cross_section`. El cable en breve sale de sus datos: `cable.size` (`4x1.5 mm²`), `cable.type_size` con el tipo delante salvo que este ya nombre el tamaño, y
 `cable.size_length` y `cable.type_size_length` con la longitud en la unidad de las longitudes de cables. Sin conductores o sin
 sección el tamaño queda vacío.
+La comprobación *Sección alternativa de los cables* nombra una pareja separada por más de un tamaño AWG, por ejemplo `16 AWG` junto a
+`2.5 mm²`; un valor que no es un tamaño único se indica como no verificado.
 
 ## Definiciones de conexión y de cable
 

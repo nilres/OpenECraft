@@ -86,6 +86,8 @@ et les vues la lisent sous `cable.alternative_cross_section`. Le câble en bref 
 (`4x1.5 mm²`), `cable.type_size` précédé du type sauf si celui-ci nomme déjà la
 taille, et `cable.size_length` et `cable.type_size_length` avec la longueur dans l'unité des longueurs de câbles. Sans conducteurs
 ou sans section, la taille reste vide.
+La vérification *Section alternative des câbles* nomme une paire écartée de plus d'une taille AWG, par exemple `16 AWG` à côté de
+`2.5 mm²` ; une valeur qui n'est pas une taille unique est signalée comme non vérifiée.
 
 ## Définitions de liaison et de câble
 

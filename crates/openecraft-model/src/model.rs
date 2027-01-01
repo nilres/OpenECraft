@@ -3351,6 +3351,9 @@ pub struct Cable {
 }
 
 impl Cable {
+    /// Property of its second cross-section, in another unit; no calculation reads it.
+    pub const ALTERNATIVE_CROSS_SECTION: &str = "cable.alternative_cross_section";
+
     /// The own text of a property of the cable ([`crate::properties::own`]).
     pub fn own<'a>(&'a self, prj: &'a Project, key: &str) -> Option<std::borrow::Cow<'a, str>> {
         crate::properties::own(prj, self.id, &self.values, key)
