@@ -547,7 +547,7 @@ première section sont des commentaires ; dans une section, chaque ligne est éc
 
 | Sections | Variables |
 | --- | --- |
-| toutes | `{enclosure}`, `{sheet}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm sous la tôle) |
+| toutes | `{enclosure}`, `{sheet}`, `{program}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm sous la tôle) |
 | `[header]`, `[footer]` | |
 | `[tool]`, `[drill_end]`, `[tap_end]`, `[mill_end]` | `{tool}`, `{tool_name}`, `{diameter}`, `{speed}`, `{feed}`, `{plunge}` |
 | `[drill]`, `[drill_next]`, `[punch]`, `[punch_turned]`, `[mill_start]`, `[line]`, `[mill_lift]` | celles de `[tool]`, et `{x}`, `{y}`, `{item}`, `{seq}` |
@@ -560,6 +560,22 @@ l'attache. Une variable en capitales écrit sa valeur en capitales, et `{{` est 
 un modèle n'a pas de section est laissé au travail manuel, et le plan le nomme. Un modèle avec un réglage,
 une section ou une variable inconnus, un déplacement sans sa position ou un arc sans son centre est
 refusé. Rien ne vérifie que la machine comprend les lignes : essayez d'abord un nouveau modèle sans pièce.
+
+L'export `cnc_machine` écrit une machine avec ses outils, ses exceptions et son format de programme dans
+un fichier, et `import_cnc_machine` la reprend dans un autre projet. Si le projet a une autre machine du
+même identifiant, elle n'est remplacée qu'avec `replace=true` ; `id=…` garde les deux. Un fichier avec
+des données fausses ou manquantes est refusé. Les réglages que cette version ne connaît pas sont omis et
+nommés dans `unknown`.
+
+`program_name` dit comment les programmes d'une machine sont nommés, pour une commande qui n'accepte que
+des noms courts ou des numéros : `set_cnc_machine program_name="{enclosure_number}{number:3}"` donne
+`1001.nc`. Les variables sont `{project}`, `{revision}`, `{enclosure}`, `{sheet}`, `{enclosure_number}`
+(la place de l'armoire dans le projet) et `{number}` (la place de la tôle dans son armoire, les barres
+de cuivre en dernier) ; `{number:3}` a trois chiffres. En plus, un nom accepte les lettres de A à Z, les
+chiffres, `-` et `_`, et il doit distinguer les armoires et les tôles. Si deux programmes du projet
+avaient quand même le même nom, ou si Windows le réserve, une somme de contrôle est ajoutée et le plan
+le dit. Un numéro change quand une armoire ou une tôle est ajoutée ou supprimée avant lui. Un programme
+Heidenhain porte le même nom à l'intérieur, et un modèle l'a comme `{program}`.
 
 ## Câblage virtuel et taux de remplissage des goulottes
 
