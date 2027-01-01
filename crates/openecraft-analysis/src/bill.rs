@@ -231,7 +231,8 @@ pub fn without_device(prj: &Project, bill: &[Group]) -> Vec<Line> {
         .map(|p| {
             let mut line = Line { part: p.number.clone(), known: true, ..Default::default() };
             // Of a variant the data of its base too.
-            line.describe(&if p.inherits() { shown_part(prj, &p.number).unwrap_or(Cow::Borrowed(p)) } else { shown(prj, Cow::Borrowed(p)) });
+            let data = if p.inherits() { shown_part(prj, &p.number).unwrap_or(Cow::Borrowed(p)) } else { shown(prj, Cow::Borrowed(p)) };
+            line.describe(&data);
             line
         })
         .collect();
