@@ -500,7 +500,8 @@ Handarbeit. Die Strategie kann stattdessen das nächstkleinere oder nächstgrö�
 Gewindes und nicht für Ausschnitte. Die Ausnahmen einer Maschine sagen, welcher Bohrer oder runde
 Stempel runde Bohrungen und Ausschnitte eines Durchmessers macht
 (`set_cnc_machine id=drill_mill_iso exceptions="4.1 T4"`), auch ein Kernloch. Der Plan nennt jede
-Bohrung, die mit einer anderen Größe gemacht wird (`other_size` von `machining_plan`).
+Bohrung, die mit einer anderen Größe gemacht wird (`other_size` von `machining_plan`
+und jedes Programms im Fertigungspaket).
 
 ## Virtuelle Verdrahtung und Füllgrade der Kabelkanäle
 

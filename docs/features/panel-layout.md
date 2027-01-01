@@ -436,7 +436,8 @@ strategy can take the next smaller or the next bigger tool instead
 (`machining_strategy next_tool=bigger next_limit=0.3`), but not for the tap drill of a thread and
 not for cutouts. The exceptions of a machine say which drill or round punch makes round holes and
 cutouts of a diameter (`set_cnc_machine id=drill_mill_iso exceptions="4.1 T4"`), a tap drill too.
-The plan names every hole made with another size (`other_size` of `machining_plan`).
+The plan names every hole made with another size (`other_size` of `machining_plan`
+and of each program in the manufacturing package).
 
 ## Virtual wiring and duct fill levels
 

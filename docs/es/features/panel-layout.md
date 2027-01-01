@@ -488,7 +488,8 @@ manual. La estrategia puede tomar en su lugar la herramienta menor o mayor sigui
 rosca ni para los recortes. Las excepciones de una máquina dicen qué broca o punzón redondo hace
 los taladros y recortes redondos de un diámetro
 (`set_cnc_machine id=drill_mill_iso exceptions="4.1 T4"`), también un taladro previo. El plan
-nombra cada taladro hecho con otro tamaño (`other_size` de `machining_plan`).
+nombra cada taladro hecho con otro tamaño (`other_size` de `machining_plan`
+y de cada programa del paquete de fabricación).
 
 ## Cableado virtual y grados de llenado de las canaletas
 
