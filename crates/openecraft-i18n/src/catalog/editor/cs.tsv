@@ -1796,7 +1796,6 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Navigátory
 Nested in {}	Vnořeno do {}
 Neutral exchange file…	Neutrální výměnný soubor…
-New	Nový
 New barrier	Nový kryt
 New block	Nový blok
 New building	Nová budova
@@ -2284,7 +2283,7 @@ Placeholders	Zástupné symboly
 Placeholders are filled, e.g. a link with {project} and {page}	Zástupné symboly se vyplní, např. odkaz s {project} a {page}
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Zástupné symboly jako {MOTOR} v označeních, textech a textech funkcí se vyplní při vkládání.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Zástupné symboly: {n} čítač (počítá se pro každou hodnotu zbytku), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Bez {n} sdílejí spojení se stejným textem stejné číslo.
-Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Zástupné symboly: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
+Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Zástupné symboly: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement schemes	Schémata umístění
 Placements: {} of {} checked	Umístění: zaškrtnuto {} z {}
 Places	Místa

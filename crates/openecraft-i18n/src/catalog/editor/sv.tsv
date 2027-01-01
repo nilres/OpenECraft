@@ -1796,7 +1796,6 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Navigatorer
 Nested in {}	Kapslad i {}
 Neutral exchange file…	Neutral utbytesfil…
-New	Ny
 New barrier	Nytt skydd
 New block	Nytt block
 New building	Ny byggnad
@@ -2284,7 +2283,7 @@ Placeholders	Platshållare
 Placeholders are filled, e.g. a link with {project} and {page}	Platshållare fylls i, t.ex. en länk med {project} och {page}
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Platshållare som {MOTOR} i beteckningar, texter och funktionstexter fylls i vid infogning.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Platshållare: {n} räknare (räknas per värde av resten), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Utan {n} delar förbindelser med samma text på numret.
-Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Platshållare: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
+Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Platshållare: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement schemes	Placeringsscheman
 Placements: {} of {} checked	Placeringar: {} av {} markerade
 Places	Platser

@@ -1796,7 +1796,6 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Navigatoare
 Nested in {}	Imbricat în {}
 Neutral exchange file…	Fișier de schimb neutru…
-New	Nou
 New barrier	Barieră nouă
 New block	Bloc nou
 New building	Clădire nouă
@@ -2284,7 +2283,7 @@ Placeholders	Substituenți
 Placeholders are filled, e.g. a link with {project} and {page}	Substituenții sunt completați, de ex. un link cu {project} și {page}
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Substituenții precum {MOTOR} din identificatori, texte și texte de funcție se completează la inserare.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Substituenți: {n} contor (numărat pentru fiecare valoare a restului), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Fără {n}, conexiunile cu același text au același număr.
-Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Substituenți: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
+Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Substituenți: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement schemes	Scheme de plasare
 Placements: {} of {} checked	Amplasări: {} din {} bifate
 Places	Locuri

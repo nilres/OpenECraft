@@ -256,7 +256,7 @@ Creates or replaces a report scheme	Створює або замінює схе�
 Creator	Автор
 Cross reference placed by hand: X offset from the insertion point in mm	Перехресне посилання розміщено вручну: зміщення по X від точки вставки в мм
 Cross reference placed by hand: Y offset from the insertion point in mm	Перехресне посилання розміщено вручну: зміщення по Y від точки вставки в мм
-Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {device}, {device.short}, {pin}, {label}	Текст перехресного посилання точок розриву із заповнювачами: {ref} (типово), {page}, {column}, {device}, {device.short}, {pin}, {label}
+Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Текст перехресного посилання точок розриву із заповнювачами: {ref} (типово), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Перехресне посилання: поворот у градусах проти годинникової стрілки (90 читається знизу вгору); без зсувів 90 або 270 біля вертикальної точки розміщує текст уздовж провідника, інший кут повертає його навколо якоря
 Cross section, e.g. 0.75 mm²	Переріз, напр. 0.75 mm²
 Cross section, e.g. 1.5 mm²	Переріз, напр. 1.5 mm²
