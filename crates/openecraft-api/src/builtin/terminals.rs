@@ -272,6 +272,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| list_area_parts(c.project(), a),
     },
     CtxSpec {
+        name: "set_terminals_open",
+        help: tr_const!("Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed"),
+        params: &[STRIP, param("ids", Kind::Ids, tr_const!("Ids of the terminals (see get_strip)")), param("open", Kind::Bool, tr_const!("Open; false: closed again"))],
+        run: set_terminals_open,
+    },
+    CtxSpec {
         name: "number_terminals",
         help: tr_const!("Numbers the terminals of a strip by rule: start, step, prefix and suffix, the sequence, and what becomes of letters, the levels of a block and N and PE terminals; jumpers, blocks and the order stay"),
         params: &[
@@ -376,11 +382,11 @@ fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
     let strip = &strip_tag(prj, a);
     existing(prj, strip)?;
     let an = Analysis::build(prj);
-    let terminals: Vec<Value> = strips::rows(prj, strip, &an.netlist, &an.open)
+    let terminals: Vec<Value> = strips::rows(prj, strip, an.drawn(prj), &an.open)
         .into_iter()
         .map(|r| {
             json!({
-                "terminal": r.label, "id": r.terminal.as_ref().map(|t| t.id), "key": r.terminal.as_ref().map(|t| t.key.clone()), "level": r.level, "jumper": r.jumper, "spare": r.terminal.is_none(), "type": r.terminal.as_ref().map(|t| strips::terminal_type(prj, &prj.pages[t.page].symbols[t.sym])), "external": r.external,
+                "terminal": r.label, "id": r.terminal.as_ref().map(|t| t.id), "key": r.terminal.as_ref().map(|t| t.key.clone()), "level": r.level, "jumper": r.jumper, "spare": r.terminal.is_none(), "type": r.terminal.as_ref().map(|t| strips::terminal_type(prj, &prj.pages[t.page].symbols[t.sym])), "open": r.terminal.as_ref().is_some_and(|t| prj.pages[t.page].symbols[t.sym].opened), "external": r.external,
                 "internal": r.internal, "potential": r.potential, "location": r.location, "function_text": r.function_text
             })
         })
@@ -625,6 +631,15 @@ fn set_main_terminals(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         existing(prj, &strip)?;
         let main = a.value("main").and_then(Value::as_bool).unwrap_or(true);
         panel::refitting(prj, &strip, |prj| strips::areas::set_main(prj, &strip, &a.ids("ids"), main))?;
+        get_strip(prj, a)
+    })
+}
+
+fn set_terminals_open(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    edit_unreleased(ctx, |prj| {
+        let strip = strip_tag(prj, a);
+        existing(prj, &strip)?;
+        strips::set_opened(prj, &strip, &a.ids("ids"), a.flag("open"))?;
         get_strip(prj, a)
     })
 }

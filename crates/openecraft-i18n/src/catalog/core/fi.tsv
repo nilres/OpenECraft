@@ -2,6 +2,7 @@
 (any)	(mikä tahansa)
 (missing main function)	(päätoiminto puuttuu)
 (no part)	(ei osaa)
+(open)	(auki)
 // branch not to scale	// haara ei mittakaavassa
 1 · First circuit: push buttons and lamps	1 · Ensimmäinen piiri: painikkeet ja merkkivalot
 10 · Pump room	10 · Pumppuhuone
@@ -507,6 +508,7 @@ Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kaapeli {} tarvit
 Cable {}: its cores to {} are not laid, the devices are not in the enclosure its sheath ends in	Kaapeli {}: sen johtimia kohteeseen {} ei ole reititetty, laitteet eivät ole kotelossa, johon sen vaippa päättyy
 Cables and wire numbers	Kaapelit ja johtonumerot
 Cables, harnesses and enclosures	Kaapelit, johtosarjat ja kotelot
+Calculated with these opened terminals closed: {}	Laskettu niin, että nämä avatut riviliittimet ovat kiinni: {}
 Calculation, IEC/TR 60890 (10.10.4.3)	Laskenta, IEC/TR 60890 (10.10.4.3)
 Cam profile switch NC	Käyränokkakytkin, avautuva
 Cam profile switch NO	Käyränokkakytkin, sulkeutuva
@@ -3234,6 +3236,7 @@ Terminal with four connection points, square (CH)	4-liitäntäinen riviliitin, n
 Terminal {}	Riviliitin {}
 Terminal {} is drawn with {} connection points, its template has {}	Riviliitin {} on piirretty {} liitäntäpisteellä, sen toimintomallissa niitä on {}
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Riviliittimellä {} riviliitinrimassa {} on alueensa osa {}: vaihda alueen osa sen pääriviliittimessä
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Riviliitin {} on auki: sen puolet ovat erillisiä verkkoja; suojaus, kaapelimitoitus, kuormat ja oikosulku lasketaan liitin kiinni
 Terminal, square (CH)	Riviliitin, neliö (CH)
 Termination (from)	Pääte (mistä)
 Termination (to)	Pääte (mihin)
@@ -5070,6 +5073,7 @@ yellow	keltainen
 {}: symbol {} draws no main function; exchange the symbol first	{}: symboli {} ei esitä päätoimintoa; vaihda ensin symboli
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbolissa {} on {} liitäntäpistettä, piirretyssä symbolissa {}
 {}: symbol {} is no function of this device	{}: symboli {} ei ole tämän laitteen toiminto
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: riviliitintä {} ei voi avata, sen tyyppi on {}; erotus-, kytkin- ja sulakeliittimet voi
 {}: terminal {} does not stand next to its block {}	{}: riviliitin {} ei ole lohkonsa {} vieressä
 {}: terminal {} does not take jumpers of kind {}	{}: riviliitin {} ei hyväksy tyypin {} siltoja
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: riviliitin {} on jo olemassa; toinen symboli tässä kerroksessa olisi sama riviliitin

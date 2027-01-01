@@ -1083,7 +1083,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	Только wire, cable или tube
 Only wires with this state: open, wired, changed or problem	Только провода с этим состоянием: open, wired, changed или problem
 Opaque background in the paper colour	Непрозрачный фон цвета бумаги
+Open; false: closed again	Разомкнуть; false: снова замкнуть
 Openings: auto (punch of the size, else contour) or contour	Вырезы: auto (пуансон нужного размера, иначе контур) или contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Размыкает или замыкает разъединительные, коммутационные и предохранительные клеммы колодки: стороны разомкнутой клеммы — отдельные цепи на чертеже, в перечнях и отчётах по клеммам; защита, выбор сечения кабелей, нагрузки и короткое замыкание рассчитываются при замкнутой клемме
 Operating pressure in bar (0 = hose ratings are not checked)	Рабочее давление в bar (0 = номинальное давление шлангов не проверяется)
 Operations	Операции
 Option name	Имя параметра

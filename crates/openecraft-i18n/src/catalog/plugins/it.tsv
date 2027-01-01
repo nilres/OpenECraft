@@ -1084,7 +1084,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	Solo wire, cable o tube
 Only wires with this state: open, wired, changed or problem	Solo conduttori con questo stato: open, wired, changed o problem
 Opaque background in the paper colour	Sfondo opaco nel colore della carta
+Open; false: closed again	Aperti; false: di nuovo chiusi
 Openings: auto (punch of the size, else contour) or contour	Aperture: auto (punzone della dimensione, altrimenti contorno) o contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Apre o chiude i morsetti sezionabili, di commutazione e portafusibile di una morsettiera: i lati di un morsetto aperto sono reti separate nel disegno, nelle liste e nei report dei morsetti; protezione, dimensionamento dei cavi, carichi e cortocircuito sono calcolati con il morsetto chiuso
 Operating pressure in bar (0 = hose ratings are not checked)	Pressione di esercizio in bar (0 = le pressioni nominali dei tubi flessibili non vengono verificate)
 Operations	Operazioni
 Option name	Nome opzione

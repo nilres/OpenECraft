@@ -1084,7 +1084,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	Endast wire, cable eller tube
 Only wires with this state: open, wired, changed or problem	Endast ledningar med den här statusen: open, wired, changed eller problem
 Opaque background in the paper colour	Täckande bakgrund i pappersfärgen
+Open; false: closed again	Öppen; false: sluten igen
 Openings: auto (punch of the size, else contour) or contour	Öppningar: auto (stans i den storleken, annars kontur) eller contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Öppnar eller sluter frånskiljnings-, brytar- och säkringsplintar i en plintrad: sidorna på en öppen är separata nät i ritningen, listorna och plintrapporterna; skydd, kabeldimensionering, laster och kortslutning beräknas med den sluten
 Operating pressure in bar (0 = hose ratings are not checked)	Drifttryck i bar (0 = slangarnas tryckklassning kontrolleras inte)
 Operations	Operationer
 Option name	Alternativnamn

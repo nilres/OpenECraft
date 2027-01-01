@@ -1001,6 +1001,26 @@ pub fn terminal_type(prj: &Project, s: &SymbolInst) -> &'static str {
     prj.function_of(s).own(prj, "terminal.type").and_then(|t| known(&t)).or_else(by_symbol).or_else(by_part).unwrap_or(TERMINAL_TYPES[0])
 }
 
+/// Opens or closes the terminals `ids` of `strip` ([`SymbolInst::opened`]). Refused, and nothing changes, for one that
+/// cannot be opened by its [`terminal_type`].
+pub fn set_opened(prj: &mut Project, strip: &str, ids: &[u64], opened: bool) -> Result<(), String> {
+    let list: Vec<Terminal> = terminals(prj, strip);
+    if let Some(id) = ids.iter().find(|id| !list.iter().any(|t| t.id == **id)) {
+        return Err(tr_fmt!("No terminal {} on strip {}", id, strip));
+    }
+    let chosen: Vec<&Terminal> = list.iter().filter(|t| ids.contains(&t.id)).collect();
+    if opened {
+        let fixed = chosen.iter().find_map(|t| Some(terminal_type(prj, &prj.pages[t.page].symbols[t.sym])).filter(|k| !["Disconnect", "Switching", "Fuse"].contains(k)).map(|k| (t, k)));
+        if let Some((t, kind)) = fixed {
+            return Err(tr_fmt!("{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can", strip, t.key, tr(kind)));
+        }
+    }
+    for t in chosen {
+        prj.pages[t.page].symbols[t.sym].opened = opened;
+    }
+    Ok(())
+}
+
 /// The potential types (attribute `potential_type`) of the connection points of terminal `s` that are connected inside
 /// it, where they differ.
 fn mixed_potentials(prj: &Project, s: &SymbolInst) -> Option<String> {

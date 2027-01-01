@@ -1508,6 +1508,10 @@ fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
         }
         v.extend(openecraft_core::strips::level_problems(prj, strip).into_iter().map(|m| Issue::plain(Severity::Warning, m, None)));
     }
+    for (page, s) in openecraft_core::netlist::opened_terminals(prj) {
+        let name = format!("{}:{}", s.tag, prj.terminal_key(s));
+        v.push(openecraft_core::issue!(Severity::Info, Some((page, s.id)), "Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed", name).discriminated("opened"));
+    }
     for tag in prj.devices.keys() {
         for (id, part) in openecraft_core::strips::unused_terminal_parts(prj, tag) {
             v.push(openecraft_core::issue!(Severity::Info, None, "{}: no terminal uses part {}, it is missing from the bill of materials", tag, part).about([id]).discriminated(part));

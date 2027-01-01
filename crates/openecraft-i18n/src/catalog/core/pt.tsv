@@ -2,6 +2,7 @@
 (any)	(qualquer)
 (missing main function)	(função principal ausente)
 (no part)	(sem peça)
+(open)	(aberto)
 // branch not to scale	// derivação fora de escala
 1 · First circuit: push buttons and lamps	1 · Primeiro circuito: botões e sinaleiros
 10 · Pump room	10 · Sala de bombas
@@ -286,6 +287,7 @@ Cable {} is a {} cable on a {} connection	O cabo {} é um cabo {} em uma conexã
 Cable {} is used for {} bus connections	O cabo {} é usado para {} conexões de barramento
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	O cabo {} precisa de um raio de curvatura de {} mm, a esteira porta-cabos {} tem {} mm
 Cables and wire numbers	Cabos e números de fio
+Calculated with these opened terminals closed: {}	Calculado com estes bornes abertos considerados fechados: {}
 Cam profile switch NC	Chave de came de perfil NF
 Cam profile switch NO	Chave de came de perfil NA
 Cam switch NC	Chave de came NF
@@ -2326,6 +2328,7 @@ Terminal strips and PLC addresses	Réguas de bornes e endereços de CLP
 Terminal {}	Borne {}
 Terminal {} is drawn with {} connection points, its template has {}	O borne {} está desenhado com {} pontos de conexão, o seu modelo tem {}
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	O borne {} da régua {} tem o artigo {} da sua área: altere o artigo da área no seu borne principal
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	O borne {} está aberto: seus lados são redes separadas; proteção, dimensionamento de cabos, cargas e curto-circuito são calculados com o borne fechado
 Terminal, square (CH)	Borne, quadrado (CH)
 Termination (from)	Terminação (de)
 Termination (to)	Terminação (para)
@@ -3235,6 +3238,7 @@ yellow	amarelo
 {}: symbol {} draws no main function; exchange the symbol first	{}: o símbolo {} não desenha uma função principal; troque o símbolo primeiro
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: o símbolo {} tem {} pontos de conexão, o símbolo desenhado tem {}
 {}: symbol {} is no function of this device	{}: o símbolo {} não é uma função deste dispositivo
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: o borne {} não pode ser aberto, seu tipo é {}; bornes seccionáveis, de comutação e com fusível podem
 {}: terminal {} does not stand next to its block {}	{}: o borne {} não está ao lado do seu bloco {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: o borne {} já existe; um segundo símbolo nesse nível seria o mesmo borne
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: o borne {} tem no arquivo do projeto um nível que não é de 1 a 9; conta como nenhum nível

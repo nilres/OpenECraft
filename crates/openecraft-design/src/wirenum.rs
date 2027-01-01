@@ -54,7 +54,7 @@ pub fn through(prj: &Project, units: &[Cow<Net>]) -> Vec<Through> {
     for (u, unit) in units.iter().enumerate() {
         for p in &unit.pins {
             let Some(s) = prj.pages.get(p.page).and_then(|pg| pg.symbols.get(p.sym)) else { continue };
-            if !prj.strips.get(&s.tag).is_some_and(|d| d.same_number) || !prj.symbol(&s.sym).is_some_and(|d| s.func(&d).is_feedthrough()) {
+            if s.opened || !prj.strips.get(&s.tag).is_some_and(|d| d.same_number) || !prj.symbol(&s.sym).is_some_and(|d| s.func(&d).is_feedthrough()) {
                 continue;
             }
             let pin = at.entry((p.page, p.sym)).or_default().entry(p.pin).or_default();

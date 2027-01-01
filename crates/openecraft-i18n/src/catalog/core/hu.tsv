@@ -2,6 +2,7 @@
 (any)	(bármely)
 (missing main function)	(hiányzik a főfunkció)
 (no part)	(nincs alkatrész)
+(open)	(nyitott)
 // branch not to scale	// az elágazás nem méretarányos
 1 · First circuit: push buttons and lamps	1 · Első áramkör: nyomógombok és jelzőlámpák
 10 · Pump room	10 · Szivattyúhelyiség
@@ -284,6 +285,7 @@ Cable {} is a {} cable on a {} connection	A(z) {} kábel {}-kábel egy {}-kapcso
 Cable {} is used for {} bus connections	A(z) {} kábelt {} buszkapcsolathoz használják
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	A(z) {} kábelhez {} mm hajlítási sugár szükséges, a(z) {} energialáncé {} mm
 Cables and wire numbers	Kábelek és vezetékszámok
+Calculated with these opened terminals closed: {}	Ezen nyitott sorkapcsok zárt állapotával számolva: {}
 Cam profile switch NC	Vezérlőpályás kapcsoló, nyitóérintkező
 Cam profile switch NO	Vezérlőpályás kapcsoló, záróérintkező
 Cam switch NC	Bütykös kapcsoló, nyitóérintkező
@@ -2321,6 +2323,7 @@ Terminal strips and PLC addresses	Sorkapocslécek és PLC-címek
 Terminal {}	{}. sorkapocs
 Terminal {} is drawn with {} connection points, its template has {}	A(z) {} sorkapocs {} csatlakozási ponttal van megrajzolva, a funkciósablonjában {} van
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	A(z) {1} sorkapocsléc {0} sorkapcsa a tartománya {2} cikkét kapja: a tartomány cikkét a fő sorkapcsánál módosítsa
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	A(z) {} sorkapocs nyitott: a két oldala külön hálózat; a védelem, a kábelméretezés, a terhelések és a rövidzárlat zárt sorkapoccsal számolódnak
 Terminal, square (CH)	Sorkapocs, négyzetes (CH)
 Termination (from)	Lezárás (honnan)
 Termination (to)	Lezárás (hová)
@@ -3224,6 +3227,7 @@ yellow	sárga
 {}: symbol {} draws no main function; exchange the symbol first	{}: a(z) {} szimbólum nem főfunkciót ábrázol; előbb cserélje ki a szimbólumot
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: a(z) {} szimbólumnak {} csatlakozási pontja van, a megrajzolt szimbólumnak {}
 {}: symbol {} is no function of this device	{}: a(z) {} szimbólum nem ennek a készüléknek a funkciója
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: a(z) {} sorkapocs nem nyitható, típusa {}; a bontható, a kapcsoló- és a biztosítós sorkapcsok nyithatók
 {}: terminal {} does not stand next to its block {}	{}: a(z) {} sorkapocs nem a(z) {} blokkja mellett áll
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: a(z) {} sorkapocs már létezik; egy második szimbólum ezen a szinten ugyanaz a sorkapocs lenne
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: a(z) {} sorkapocs szintje a projektfájlban nem 1 és 9 közötti; szint nélkülinek számít

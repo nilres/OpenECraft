@@ -1083,7 +1083,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	Doar wire, cable sau tube
 Only wires with this state: open, wired, changed or problem	Doar conductoarele cu această stare: open, wired, changed sau problem
 Opaque background in the paper colour	Fundal opac în culoarea hârtiei
+Open; false: closed again	Deschise; false: din nou închise
 Openings: auto (punch of the size, else contour) or contour	Decupaje: auto (poanson de mărimea respectivă, altfel contur) sau contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Deschide sau închide bornele cu separare, de comutare și cu siguranță fuzibilă ale unui șir: laturile uneia deschise sunt rețele separate în desen, în liste și în rapoartele de borne; protecția, dimensionarea cablurilor, sarcinile și scurtcircuitul se calculează cu borna închisă
 Operating pressure in bar (0 = hose ratings are not checked)	Presiune de lucru în bar (0 = presiunile nominale ale furtunurilor nu se verifică)
 Operations	Operații
 Option name	Nume opțiune

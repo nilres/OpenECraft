@@ -1085,7 +1085,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	Tylko wire, cable lub tube
 Only wires with this state: open, wired, changed or problem	Tylko przewody w tym stanie: open, wired, changed lub problem
 Opaque background in the paper colour	Nieprzezroczyste tło w kolorze papieru
+Open; false: closed again	Otwarte; false: ponownie zamknięte
 Openings: auto (punch of the size, else contour) or contour	Otwory: auto (stempel o danym rozmiarze, w przeciwnym razie kontur) lub contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Otwiera lub zamyka zaciski rozłączalne, przełączane i bezpiecznikowe listwy: strony otwartego zacisku to osobne sieci na rysunku, na listach i w raportach zacisków; zabezpieczenia, dobór kabli, obciążenia i zwarcia są obliczane przy zamkniętym zacisku
 Operating pressure in bar (0 = hose ratings are not checked)	Ciśnienie robocze w bar (0 = klasy ciśnienia węży nie są sprawdzane)
 Operations	Operacje
 Option name	Nazwa opcji

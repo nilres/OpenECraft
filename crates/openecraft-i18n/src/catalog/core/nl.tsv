@@ -2,6 +2,7 @@
 (any)	(willekeurig)
 (missing main function)	(hoofdfunctie ontbreekt)
 (no part)	(geen artikel)
+(open)	(open)
 // branch not to scale	// aftakking niet op schaal
 1 · First circuit: push buttons and lamps	1 · Eerste stroomkring: drukknoppen en signaallampen
 10 · Pump room	10 · Pompruimte
@@ -286,6 +287,7 @@ Cable {} is a {} cable on a {} connection	Kabel {} is een {}-kabel op een {}-ver
 Cable {} is used for {} bus connections	Kabel {} wordt gebruikt voor {} busverbindingen
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} heeft een buigradius van {} mm nodig, sleepketting {} heeft {} mm
 Cables and wire numbers	Kabels en draadnummers
+Calculated with these opened terminals closed: {}	Berekend met deze geopende klemmen als gesloten: {}
 Cam profile switch NC	Curveschakelaar verbreekcontact
 Cam profile switch NO	Curveschakelaar maakcontact
 Cam switch NC	Nokkenschakelaar verbreekcontact
@@ -2327,6 +2329,7 @@ Terminal strips and PLC addresses	Klemmenstroken en PLC-adressen
 Terminal {}	Klem {}
 Terminal {} is drawn with {} connection points, its template has {}	Klem {} is getekend met {} aansluitpunten, zijn functiesjabloon heeft er {}
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Klem {} van klemmenstrook {} heeft het artikel {} van zijn gebied: wijzig het artikel van het gebied bij de hoofdklem
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Klem {} is open: haar zijden zijn gescheiden netten; beveiliging, kabeldimensionering, belastingen en kortsluiting worden met gesloten klem berekend
 Terminal, square (CH)	Klem, vierkant (CH)
 Termination (from)	Afwerking (van)
 Termination (to)	Afwerking (naar)
@@ -3236,6 +3239,7 @@ yellow	geel
 {}: symbol {} draws no main function; exchange the symbol first	{}: symbool {} tekent geen hoofdfunctie; vervang eerst het symbool
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbool {} heeft {} aansluitpunten, het getekende symbool heeft er {}
 {}: symbol {} is no function of this device	{}: symbool {} is geen functie van dit apparaat
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: klem {} kan niet worden geopend, het type is {}; dat kan bij scheidings-, schakel- en zekeringklemmen
 {}: terminal {} does not stand next to its block {}	{}: klem {} staat niet naast zijn blok {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: klem {} bestaat al; een tweede symbool op die etage zou dezelfde klem zijn
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: klem {} heeft in het projectbestand een etage die niet 1 tot 9 is; die telt als geen etage

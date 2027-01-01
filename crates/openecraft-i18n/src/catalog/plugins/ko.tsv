@@ -1068,7 +1068,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	wire, cable 또는 tube만
 Only wires with this state: open, wired, changed or problem	이 상태의 전선만: open, wired, changed 또는 problem
 Opaque background in the paper colour	용지 색상의 불투명 배경
+Open; false: closed again	열림. false: 다시 닫음
 Openings: auto (punch of the size, else contour) or contour	개구부: auto(크기에 맞는 펀치, 없으면 윤곽) 또는 contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	단자대의 단로 단자, 개폐 단자, 퓨즈 단자를 열거나 닫습니다. 열린 단자의 양쪽은 도면, 목록, 단자 보고서에서 별도의 네트입니다. 보호, 케이블 사이징, 부하, 단락은 단자를 닫은 상태로 계산합니다
 Operating pressure in bar (0 = hose ratings are not checked)	작동 압력(bar, 0 = 호스 정격을 검사하지 않음)
 Operations	작업
 Option name	옵션 이름

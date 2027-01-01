@@ -2,6 +2,7 @@
 (any)	(vilkårlig)
 (missing main function)	(hovedfunktion mangler)
 (no part)	(ingen artikel)
+(open)	(åben)
 // branch not to scale	// gren ikke i målestok
 1 · First circuit: push buttons and lamps	1 · Første kreds: trykknapper og lamper
 10 · Pump room	10 · Pumperum
@@ -286,6 +287,7 @@ Cable {} is a {} cable on a {} connection	Kablet {} er et {}-kabel på en {}-for
 Cable {} is used for {} bus connections	Kablet {} bruges til {} busforbindelser
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} kræver en bøjningsradius på {} mm, slæbekæde {} har {} mm
 Cables and wire numbers	Kabler og ledningsnumre
+Calculated with these opened terminals closed: {}	Beregnet med disse åbnede klemmer sluttet: {}
 Cam profile switch NC	Kurveafbryder, bryde
 Cam profile switch NO	Kurveafbryder, slutte
 Cam switch NC	Kamafbryder, bryde
@@ -2325,6 +2327,7 @@ Terminal strips and PLC addresses	Klemrækker og PLC-adresser
 Terminal {}	Klemme {}
 Terminal {} is drawn with {} connection points, its template has {}	Klemme {} er tegnet med {} tilslutningspunkter, dens funktionsskabelon har {}
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Klemme {} på klemrækken {} har artiklen {} fra sit område: skift områdets artikel ved dets hovedklemme
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Klemme {} er åben: dens sider er adskilte net; beskyttelse, kabeldimensionering, belastninger og kortslutning beregnes med den sluttet
 Terminal, square (CH)	Klemme, kvadratisk (CH)
 Termination (from)	Afslutning (fra)
 Termination (to)	Afslutning (til)
@@ -3230,6 +3233,7 @@ yellow	gul
 {}: symbol {} draws no main function; exchange the symbol first	{}: symbol {} tegner ingen hovedfunktion; udskift symbolet først
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbol {} har {} tilslutningspunkter, det tegnede symbol har {}
 {}: symbol {} is no function of this device	{}: symbol {} er ikke en funktion af denne enhed
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: klemme {} kan ikke åbnes, dens type er {}; skille-, afbryder- og sikringsklemmer kan
 {}: terminal {} does not stand next to its block {}	{}: klemme {} står ikke ved siden af sin blok {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: klemme {} findes allerede; et andet symbol på den etage ville være den samme klemme
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: klemme {} har i projektfilen en etage, der ikke er 1 til 9; den regnes som ingen etage

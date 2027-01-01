@@ -2,6 +2,7 @@
 (any)	(libovolné)
 (missing main function)	(chybí hlavní funkce)
 (no part)	(bez artiklu)
+(open)	(otevřená)
 // branch not to scale	// větev není v měřítku
 1 · First circuit: push buttons and lamps	1 · První obvod: tlačítka a kontrolky
 10 · Pump room	10 · Čerpací místnost
@@ -286,6 +287,7 @@ Cable {} is a {} cable on a {} connection	Kabel {} je kabel typu {} na spojení 
 Cable {} is used for {} bus connections	Kabel {} je použit pro {} sběrnicových spojení
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} potřebuje poloměr ohybu {} mm, energetický řetěz {} má {} mm
 Cables and wire numbers	Kabely a čísla vodičů
+Calculated with these opened terminals closed: {}	Počítáno s těmito otevřenými svorkami jako sepnutými: {}
 Cam profile switch NC	Křivkový spínač, rozpínací
 Cam profile switch NO	Křivkový spínač, spínací
 Cam switch NC	Vačkový spínač, rozpínací
@@ -2324,6 +2326,7 @@ Terminal strips and PLC addresses	Svorkovnice a adresy PLC
 Terminal {}	Svorka {}
 Terminal {} is drawn with {} connection points, its template has {}	Svorka {} je nakreslena s {} přípojnými body, její šablona funkce jich má {}
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Svorka {} svorkovnice {} má artikl {} své oblasti: změňte artikl oblasti u její hlavní svorky
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Svorka {} je otevřená: její strany jsou samostatné sítě; jištění, dimenzování kabelů, zatížení a zkrat se počítají se sepnutou svorkou
 Terminal, square (CH)	Svorka, čtvercová (CH)
 Termination (from)	Zakončení (od)
 Termination (to)	Zakončení (do)
@@ -3229,6 +3232,7 @@ yellow	žlutá
 {}: symbol {} draws no main function; exchange the symbol first	{}: symbol {} nekreslí hlavní funkci; nejprve symbol vyměňte
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: počet přípojných bodů symbolu {} je {}, nakreslený symbol jich má {}
 {}: symbol {} is no function of this device	{}: symbol {} není funkcí tohoto přístroje
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: svorku {} nelze otevřít, její typ je {}; otevřít lze odpojovací, spínací a pojistkové svorky
 {}: terminal {} does not stand next to its block {}	{}: svorka {} nestojí vedle svého bloku {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: svorka {} už existuje; druhý symbol na tomto patře by byl tatáž svorka
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: svorka {} má v souboru projektu patro mimo 1 až 9; platí jako žádné patro

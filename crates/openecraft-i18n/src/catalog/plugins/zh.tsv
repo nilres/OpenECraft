@@ -1068,7 +1068,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	仅 wire、cable 或 tube
 Only wires with this state: open, wired, changed or problem	仅限具有此状态的导线：open、wired、changed 或 problem
 Opaque background in the paper colour	纸张颜色的不透明背景
+Open; false: closed again	断开；false：重新闭合
 Openings: auto (punch of the size, else contour) or contour	开口：auto（使用相应尺寸的冲头，否则轮廓加工）或 contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	断开或闭合端子排的隔离端子、开关端子和熔断器端子：断开端子的两侧在图纸、列表和端子报表中是独立的网络；保护、电缆选型、负载和短路按端子闭合计算
 Operating pressure in bar (0 = hose ratings are not checked)	工作压力 (bar)（0 = 不检查软管的额定压力）
 Operations	工序
 Option name	选项名称

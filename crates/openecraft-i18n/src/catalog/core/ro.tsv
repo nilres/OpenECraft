@@ -2,6 +2,7 @@
 (any)	(oricare)
 (missing main function)	(lipsește funcția principală)
 (no part)	(fără articol)
+(open)	(deschisă)
 // branch not to scale	// ramificație nu este la scară
 1 · First circuit: push buttons and lamps	1 · Primul circuit: butoane și lămpi
 10 · Pump room	10 · Cameră de pompe
@@ -285,6 +286,7 @@ Cable {} is a {} cable on a {} connection	Cablul {} este un cablu {} pe o conexi
 Cable {} is used for {} bus connections	Cablul {} este folosit pentru {} conexiuni de magistrală
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Cablul {} necesită o rază de curbură de {} mm, lanțul portcablu {} are {} mm
 Cables and wire numbers	Cabluri și numere de conductor
+Calculated with these opened terminals closed: {}	Calculat considerând închise aceste borne deschise: {}
 Cam profile switch NC	Comutator cu profil de camă NÎ
 Cam profile switch NO	Comutator cu profil de camă ND
 Cam switch NC	Comutator cu camă NÎ
@@ -2323,6 +2325,7 @@ Terminal strips and PLC addresses	Șiruri de borne și adrese PLC
 Terminal {}	Bornă {}
 Terminal {} is drawn with {} connection points, its template has {}	Borna {} este desenată cu {} puncte de conexiune, șablonul său de funcție are {}
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Borna {} a șirului {} are articolul {} al zonei sale: schimbați articolul zonei la borna ei principală
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Borna {} este deschisă: laturile ei sunt rețele separate; protecția, dimensionarea cablurilor, sarcinile și scurtcircuitul se calculează cu borna închisă
 Terminal, square (CH)	Bornă, pătrată (CH)
 Termination (from)	Terminație (de la)
 Termination (to)	Terminație (la)
@@ -3226,6 +3229,7 @@ yellow	galben
 {}: symbol {} draws no main function; exchange the symbol first	{}: simbolul {} nu desenează o funcție principală; înlocuiți mai întâi simbolul
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: numărul de puncte de conexiune al simbolului {} este {}, al simbolului desenat este {}
 {}: symbol {} is no function of this device	{}: simbolul {} nu este o funcție a acestui dispozitiv
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: borna {} nu poate fi deschisă, tipul ei este {}; se pot deschide bornele cu separare, de comutare și cu siguranță fuzibilă
 {}: terminal {} does not stand next to its block {}	{}: borna {} nu stă lângă blocul său {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: borna {} există deja; un al doilea simbol pe acel nivel ar fi aceeași bornă
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: borna {} are în fișierul proiectului un nivel care nu este de la 1 la 9; contează ca niciun nivel

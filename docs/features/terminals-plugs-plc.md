@@ -73,7 +73,7 @@ a busbar or on the mounting rail are connected already, so a line drawn between 
 listed in the connection list as that jumper and not wired, cut or marked, and a chain of devices
 takes no second wire to them; a cable core stays a core. A wire between two terminals of one strip (a wire jumper, or a line without a jumper) is wired: it is in the wiring checklist with its length, as a link of the strip that is not laid through the ducts. Commands:
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_terminal_part`, `set_jumper_kind`, `set_strip`,
-`move_terminal`, `move_terminals`, `sort_strip`, `join_terminals`, `split_terminals`, `set_main_terminals`, `set_area_part`, `list_area_parts`, `number_terminals`, `list_member_numberings`, `set_member_numbering`, `renumber_strip`, `renumber_jumpers`.
+`move_terminal`, `set_terminals_open`, `move_terminals`, `sort_strip`, `join_terminals`, `split_terminals`, `set_main_terminals`, `set_area_part`, `list_area_parts`, `number_terminals`, `list_member_numberings`, `set_member_numbering`, `renumber_strip`, `renumber_jumpers`.
 
 **Part of one terminal**: a terminal can have a part of its own instead of that of the strip. On the *Parts* tab of a terminal *Applies to* says whether a chosen part is for this terminal, the selected terminals or the whole strip, and *Back to the part of the strip* takes the terminal's own part away; several selected terminals show the same card. The other terminals keep their part, except that terminals without any part take the first one the strip gets, which a message says. A part that is no terminal, such as an end bracket, an end plate or a jumper, is refused. Command: `set_terminal_part`, with `terminals`, `ids` or `whole_strip`, and `part` (without it: the part of the strip again).
 
@@ -108,6 +108,13 @@ than one wire ends at one clamp of a terminal whose part tells nothing about its
 (a terminal with more connection points, a jumper or a twin ferrule is wanted). The
 symbol *Terminal with four connection points* has two clamps on each side: one wire at
 each, the terminal diagram names both wires of a side.
+
+**Open and closed terminals** (strip window, *Open terminals* / *Close terminals* for the marked rows; `set_terminals_open`): a disconnect,
+switching or fuse terminal can be open. Its two sides are then separate nets: when a wire is highlighted, in the potentials of the strip
+window, in the potential, connection and plug reports and in report definitions over nets, connections, terminals and PLC points, and
+wire numbers do not go through it. The drawing marks it with a cross, the terminal diagram with *(open)* after the function text.
+**The calculations reckon with it closed**, as in operation: protection, cable sizing, loads, short circuit, selectivity and the circuits of
+the installation. Their reports name the opened terminals in a row of their own, and the project check lists each of them.
 
 **Type of a terminal** (property *Terminal type*: feed-through, disconnect, fuse, switching, diode, PE, N …): the strip window has it in
 the column *Type* and `get_strip` has it as `type`. Where none is entered it comes from the symbol (PE, N, disconnect and fuse terminals), else from the tech data

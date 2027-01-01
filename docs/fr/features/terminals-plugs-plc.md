@@ -79,7 +79,7 @@ d'entre elles figure donc dans la liste des connexions comme ce pont et n'est ni
 ni coupée, ni repérée, et une chaîne d'appareils ne reçoit pas de second fil vers elles ;
 un conducteur de câble reste un conducteur. Un fil entre deux bornes d'un même bornier (un pont filaire, ou une ligne sans pont) est câblé : il figure avec sa longueur dans la liste de contrôle du câblage, comme liaison interne au bornier qui ne passe pas par les goulottes. Commandes :
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_terminal_part`, `set_jumper_kind`, `set_strip`,
-`move_terminal`, `move_terminals`, `sort_strip`, `join_terminals`, `split_terminals`, `set_main_terminals`, `set_area_part`, `list_area_parts`, `number_terminals`, `list_member_numberings`, `set_member_numbering`, `renumber_strip`, `renumber_jumpers`.
+`move_terminal`, `set_terminals_open`, `move_terminals`, `sort_strip`, `join_terminals`, `split_terminals`, `set_main_terminals`, `set_area_part`, `list_area_parts`, `number_terminals`, `list_member_numberings`, `set_member_numbering`, `renumber_strip`, `renumber_jumpers`.
 
 **Article d'une borne** : une borne peut avoir un article propre au lieu de celui du bornier. Dans l'onglet *Articles* d'une borne, *S'applique à* indique si un article choisi vaut pour cette borne, les bornes sélectionnées ou le bornier entier, et *Revenir à l'article du bornier* retire à la borne son article propre ; plusieurs bornes sélectionnées affichent la même carte. Les autres bornes gardent leur article ; seules les bornes sans aucun article prennent le premier que reçoit le bornier, ce qu'un message indique. Un article qui n'est pas une borne, comme une butée d'arrêt, un flasque d'extrémité ou un pont, est refusé. Commande : `set_terminal_part`, avec `terminals`, `ids` ou `whole_strip`, et `part` (sans lui : de nouveau l'article du bornier).
 
@@ -118,6 +118,13 @@ d'une borne dont l'article ne dit rien de ses points de serrage (il faut une bor
 plus de points de raccordement, un pont ou un embout double). Le symbole *Borne à quatre
 points de raccordement* a deux points de serrage de chaque côté : un conducteur à chacun,
 le plan de bornes nomme les deux conducteurs d'un côté.
+
+**Bornes ouvertes et fermées** (fenêtre des borniers, *Ouvrir les bornes* / *Fermer les bornes* pour les lignes marquées ; `set_terminals_open`) : une borne de
+sectionnement, de commutation ou à fusible peut être ouverte. Ses deux côtés sont alors des réseaux séparés : quand un fil est mis en évidence, dans les
+potentiels de la fenêtre des borniers, dans les rapports de potentiels, de connexions et de connecteurs et dans les définitions de rapport sur les réseaux, connexions,
+bornes et points API, et les numéros de fil ne la traversent pas. Le dessin la marque d'une croix, le plan de bornes de *(ouvert)* après le texte de fonction.
+**Les calculs la considèrent fermée**, comme en service : protection, dimensionnement des câbles, charges, court-circuit, sélectivité et circuits de
+l'installation. Leurs rapports nomment les bornes ouvertes dans une ligne à part, et le contrôle du projet liste chacune d'elles.
 
 **Type d'une borne** (propriété *Type de borne* : traversée, sectionnement, fusible, commutation, diode, PE, N …) : la fenêtre des borniers l'a dans
 la colonne *Type* et `get_strip` comme `type`. Si aucun n'est saisi, il vient du symbole (bornes PE, N, de sectionnement et à fusible), sinon des données techniques
