@@ -2362,9 +2362,9 @@ The revision is not in review	该修订不在审阅中
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	所选修订样式已不在项目的任何标准中，不再适用：请选择其他样式或恢复其文件
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	并柜排列所在的房间及其泵：泵电机经柜顶的电缆密封接头供电，泵和储罐落地放置，球阀和压力表装在墙上，水回路的 DN25 管道沿墙面管道走线进行 3D 布线。
 The scale must be greater than 0	比例必须大于 0
-The section needs a name	分节需要名称
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	段 [mill_lift] 必须在 {x} 和 {y} 之前的一行抬起刀具，并在其后的一行放下刀具
 The section [{}] needs the placeholders {}	段 [{}] 需要占位符 {}
+The section needs a name	分节需要名称
 The separator of join stays its first argument	join 的分隔符仍是其第一个参数
 The sides of the outline cross or touch each other	轮廓的边相交或接触
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	仿真在 {} s 时停在步骤 {}：电路和 PLC 程序的计算量过大。请缩短等待时间或加长 PLC 的周期

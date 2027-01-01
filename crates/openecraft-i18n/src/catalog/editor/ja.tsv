@@ -2731,8 +2731,8 @@ Selection ({})	選択 ({})
 Selection: {}	選択: {}
 Selective up to (kA)	選択遮断の上限 (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	メーカーが試験したデバイスペアの選択遮断とバックアップ保護 (部品番号ごと)。時間-電流特性曲線からの推定に代わって使用されます。
-Selects the objects of the section on the open page	開いているページにあるセクションのオブジェクトを選択します
 Selects the item with this device tag or part number	このデバイスタグまたは部品番号のアイテムを選択します
+Selects the objects of the section on the open page	開いているページにあるセクションのオブジェクトを選択します
 Selects the wire with this number, connection point or device, or this ID of the lists for wire machines	この番号、接続点、デバイス、または電線加工機用リストのこの ID の電線を選択します
 Semicircle	半円
 Semicolon	セミコロン
