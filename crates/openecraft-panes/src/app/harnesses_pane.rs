@@ -9,7 +9,8 @@ use super::*;
 use openecraft_api::Plugins;
 use openecraft_core::forms::{ReportRoot, ViewDef};
 use openecraft_ui::row_menu::{self, Offered};
-use openecraft_view::{HarnessItem, HarnessKind, ViewParams};
+use openecraft_view::ViewParams;
+pub use openecraft_view::{harness_items, HarnessItem, HarnessKind};
 use std::collections::BTreeSet;
 
 /// The harnesses with their rows, below the heading of their group.

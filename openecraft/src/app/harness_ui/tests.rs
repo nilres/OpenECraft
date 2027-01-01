@@ -416,10 +416,10 @@ fn of_two_members_with_the_same_text_the_menu_removes_the_one_clicked() {
 /// A row of the Harness navigator is selected on its page and in the panel layout; *Edit harness* opens its window.
 #[test]
 fn a_row_of_the_navigator_is_selected_on_the_page_and_in_the_layout() {
-    use openecraft_view::HarnessKind;
+    use openecraft_panes::app::harnesses_pane::{harness_items, HarnessKind};
     let (mut app, _ctx) = crate::app::tests::demo_app();
     app.session.analysis_now(&plugins());
-    let items = openecraft_view::harness_items(&app.session.prj, &app.session.index, &app.session.analysis);
+    let items = harness_items(&app.session.prj, &app.session.index, &app.session.analysis);
     let wire = items.iter().find(|h| h.kind == HarnessKind::Wire && !h.places.is_empty()).expect("a wire");
     app.harnesses_asked(HarnessesOut { select: Some(wire.places.clone()), edit: None });
     let here: std::collections::BTreeSet<u64> = wire.places.iter().filter(|p| p.0 == app.session.page).map(|p| p.1).collect();
