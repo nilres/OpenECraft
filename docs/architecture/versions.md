@@ -150,6 +150,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The shield a cable shield symbol connects (`SymbolInst::shield`, [#2749](https://github.com/nilres/OpenECraft/issues/2749)).
 - The function text of a cable and its cores with cross-section (built-in properties 551 and 552, `cable.function_text`, `cable.size`, [#2762](https://github.com/nilres/OpenECraft/issues/2762)).
 - How the routes laid by hand lie (`RouteRule::way`).
+- The extra length a device gives the field cables that end at it (built-in property 563, `device.field_cable_extra_length`, F09.13).
 
 **PLC**
 

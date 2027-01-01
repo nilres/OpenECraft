@@ -674,4 +674,6 @@ pub(super) const ROWS: &[Row] = &[
     r("function.star_source", tr_const!("Star source"), Function, General, Bool, ""),
     // What the bill of materials has of a harness (2.42).
     r("project.harness_material", tr_const!("Harnesses in the bill of materials"), Project, General, Choice, "").of(&crate::settings::HarnessMaterial::KEYS).setting(),
+    // What a device adds to the field cables at their end at it (F09.13, `field::extra_length`).
+    r("device.field_cable_extra_length", tr_const!("Extra length of field cables"), Device, General, Real, "m"),
 ];

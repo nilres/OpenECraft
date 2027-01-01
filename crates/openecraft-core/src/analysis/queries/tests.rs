@@ -87,6 +87,13 @@ fn a_field_network_is_planned_as_the_legacy_function_does() {
     assert_queries(&mut q, &prj, "field");
     let conns = conns_of(&prj);
     assert!(q.field(&prj, &conns).cable("-W1").is_some_and(|c| c.routed()));
+    prj.put_device_value("-M1", field::EXTRA_LENGTH, "1.5");
+    assert_queries(&mut q, &prj, "extra length");
+    assert_eq!(q.field(&prj, &conns).cable("-W1").unwrap().extra.iter().sum::<f32>(), 1.5);
+    let before = q.recomputed("field_plan");
+    prj.put_device_value("-M1", "device.function_text", "Pump");
+    assert_queries(&mut q, &prj, "other value");
+    assert_eq!(q.recomputed("field_plan"), before, "no other value of a device is read");
 }
 
 #[test]

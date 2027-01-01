@@ -1068,6 +1068,7 @@ Exports the wires with cut length, stripping and ferrules for wire processing ma
 Expression {}: {}	Ausdruck {}: {}	Expression {} : {}	Expresión {}: {}
 External target	Externes Ziel	Cible externe	Destino externo
 External wired	Extern verdrahtet	Câblé externe	Cableado externo
+Extra length of field cables	Zusatzlänge der Feldkabel	Longueur supplémentaire des câbles de terrain	Longitud adicional de los cables de campo
 Fabric	Stoff	Toile	Tejido
 Fail-safe	Fehlersicher	Sécurité positive	A prueba de fallos
 Fan 1-phase	Lüfter 1-phasig	Ventilateur monophasé	Ventilador monofásico
@@ -5151,6 +5152,7 @@ yellow	gelb	jaune	amarillo
 {}: the door crossing {} reaches beyond door leaf {}	{}: Der Türübergang {} reicht über Türflügel {} hinaus	{} : le passage de porte {} dépasse du vantail {}	{}: el paso de puerta {} sobresale de la hoja {}
 {}: the door crossings {} and {} of door leaf {} overlap	{}: Die Türübergänge {} und {} von Türflügel {} überlappen sich	{} : les passages de porte {} et {} du vantail {} se chevauchent	{}: los pasos de puerta {} y {} de la hoja {} se solapan
 {}: the earthing busbar {} of PV array {} does not exist	{}: die Erdungsschiene {} der PV-Anlage {} existiert nicht	{} : la barre de terre {} du champ photovoltaïque {} n'existe pas	{}: la barra de tierra {} del campo fotovoltaico {} no existe
+{}: the extra length of field cables of {} m is negative and not added	{}: Die Zusatzlänge der Feldkabel von {} m ist negativ und wird nicht addiert	{} : la longueur supplémentaire des câbles de terrain de {} m est négative et n'est pas ajoutée	{}: la longitud adicional de los cables de campo de {} m es negativa y no se suma
 {}: the freestanding PV array {} stands on {}	{}: die Freiflächenanlage {} steht auf {}	{} : le champ au sol {} se trouve sur {}	{}: el campo sobre suelo {} está sobre {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: die Freiflächenanlagen {} und {} stehen übereinander	{} : les champs au sol {} et {} se superposent	{}: los campos sobre suelo {} y {} se superponen
 {}: the function is already placed as {} in enclosure {}	{}: die Funktion ist bereits als {} im Gehäuse {} platziert	{} : la fonction est déjà placée comme {} dans l'armoire {}	{}: la función ya está colocada como {} en el armario {}
