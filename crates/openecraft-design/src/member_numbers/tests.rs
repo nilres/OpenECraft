@@ -38,9 +38,9 @@ fn numbers_begin_at_the_start_and_go_on_by_the_step() {
 /// The example of roadmap F08.13.
 #[test]
 fn the_levels_of_a_block_take_one_number_and_keep_their_letters() {
-    let list = blocks(&["3", "4+", "5-", "8", "9+", "10-"], 3);
+    let list = blocks(&["7", "8a", "9b", "10", "11a", "12b"], 3);
     let rule = Numbering { levels: Levels::Block, ..keep() };
-    assert_eq!(after(&list, &rule), ["1", "1+", "1-", "2", "2+", "2-"]);
+    assert_eq!(after(&list, &rule), ["1", "1a", "1b", "2", "2a", "2b"]);
     // Without the letters the levels share the bare number, their level tells them apart.
     let rule = Numbering { levels: Levels::Block, letters: Letters::Replace, ..Default::default() };
     assert_eq!(after(&list, &rule), ["1", "1", "1", "2", "2", "2"]);

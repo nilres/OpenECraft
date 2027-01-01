@@ -81,7 +81,7 @@ impl Sequence {
     }
 }
 
-/// What becomes of a designation that is more than a number (`PE`, `4+`).
+/// What becomes of a designation that is more than a number (`PE`, `8a`).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Letters {
