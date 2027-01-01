@@ -110,9 +110,8 @@ pub(super) fn add(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let i = drawable(prj, a.req("page"))?;
     let kind = kind_arg(a)?.unwrap_or_default();
     let pts = points_arg(prj, i, a)?;
-    let (scale, unit, decimals) = openecraft_core::us::dimension_units(prj, graphics::page_scale(&prj.pages[i]));
     let layer = graphics::new_item_layer(prj, "", graphics::GraphicKind::Dimension);
-    let mut first = Dimension { kind, scale, unit: unit.into(), decimals, layer, ..Default::default() };
+    let mut first = Dimension { kind, layer, ..openecraft_core::us::new_dimension(prj, graphics::page_scale(&prj.pages[i])) };
     look_args(prj, &mut first, a)?;
     let chain = a.str("chain").map(str::trim);
     if chain.is_some() && !kind.is_linear() {
@@ -123,7 +122,7 @@ pub(super) fn add(prj: &mut Project, a: &Args) -> Result<Value, String> {
         Some("baseline") => true,
         Some(other) => return Err(tr_fmt!("Unknown chain: {} (continued or baseline)", other)),
     };
-    let spacing = num_in(a, "spacing", 0.0, NO_MAX)?.unwrap_or(graphics::BASELINE_SPACING);
+    let spacing = num_in(a, "spacing", 0.0, NO_MAX)?.unwrap_or_else(|| openecraft_core::settings::dimension_spacing(prj, graphics::BASELINE_SPACING));
     let mut made = if kind.is_linear() && pts.len() > 2 {
         if kind == DimKind::Aligned && !in_line(&pts) {
             return Err(tr("The points of an aligned chain must lie on one line; measure it horizontally or vertically").into());

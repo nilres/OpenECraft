@@ -553,7 +553,10 @@ the line, across or upright by where it lies, then every further point: each mea
 from the first, line above line, until Esc. The properties give a dimension a *Prefix* and a
 *Suffix* around the measured value and its *Line ends* (arrow, oblique stroke, dot or none). Command line / MCP:
 `list_dimensions`, `add_dimension` and `update_dimension`; `add_dimension` with more than two points draws a
-chain, `continued` in one line or as `baseline` from the first point.
+chain, `continued` in one line or as `baseline` from the first point. *Settings › Further project settings › New dimensions* sets the line
+ends, the decimal places and the distance between the lines of a baseline of dimensions drawn from then on
+(`set_setting`: `project.dimension_ends`, `project.dimension_decimals`, `project.dimension_spacing`); like other
+settings they can come from the company or the user.
 
 ## Wire crossings and T-connections
 

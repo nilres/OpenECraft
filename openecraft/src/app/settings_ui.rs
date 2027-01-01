@@ -152,6 +152,7 @@ impl App {
             }
         });
         self.pin_label_settings(ui);
+        self.dimension_settings(ui);
         self.part_price_settings(ui);
         ui_kit::card(ui, |ui| {
             ui.weak(tr("These settings are edited in their panes:"));
@@ -220,6 +221,70 @@ impl App {
                 }
             });
             ui.weak(tr("For the designations placed automatically: Left is above and Right below a horizontal lead. A page can have its own values among its properties; a designation placed by hand or shifted at its symbol stays where it is."));
+        });
+        for (key, value) in write {
+            if let Err(e) = super::plugins_ui::run_named(&mut self.session, &self.plugins, "set_setting", serde_json::json!({ "key": key, "value": value })) {
+                self.notify_error(&ui.ctx().clone(), e);
+            }
+        }
+    }
+
+    /// Line ends, decimal places and baseline spacing of new dimensions (roadmap F02.11); a change is
+    /// a command of the registry, one undo step.
+    fn dimension_settings(&mut self, ui: &mut egui::Ui) {
+        use openecraft_core::model::DimEnd;
+        use openecraft_panes::app::mounting_views_ui::line_end_title;
+        use openecraft_core::settings::{self, SettingLevel, DIMENSION_DECIMALS, DIMENSION_ENDS, DIMENSION_SPACING, DIMENSION_SPACING_RANGE};
+        let mut write: Vec<(&str, String)> = Vec::new();
+        ui_kit::card(ui, |ui| {
+            ui_kit::card_header(ui, tr("New dimensions"));
+            egui::Grid::new("dimension_settings").num_columns(4).spacing([12.0, 6.0]).show(ui, |ui| {
+                for key in [DIMENSION_ENDS, DIMENSION_DECIMALS, DIMENSION_SPACING] {
+                    let Some(def) = settings::def(key) else { continue };
+                    let (value, level) = settings::resolve(&self.session.prj, key);
+                    ui.label(def.title());
+                    if key == DIMENSION_ENDS {
+                        let end = settings::dimension_end(&self.session.prj);
+                        egui::ComboBox::from_id_salt(key).selected_text(line_end_title(end)).show_ui(ui, |ui| {
+                            for e in DimEnd::ALL {
+                                if ui.selectable_label(e == end, line_end_title(e)).clicked() && e != end {
+                                    write.push((key, e.key().to_string()));
+                                }
+                            }
+                        });
+                    } else if key == DIMENSION_DECIMALS {
+                        let set = settings::dimension_decimals(&self.session.prj);
+                        let title = |n: Option<u8>| n.map_or_else(|| tr("Automatic").to_string(), |n| n.to_string());
+                        egui::ComboBox::from_id_salt(key).selected_text(title(set)).show_ui(ui, |ui| {
+                            for n in std::iter::once(None).chain((0..=4).map(Some)) {
+                                if ui.selectable_label(n == set, title(n)).clicked() && n != set {
+                                    write.push((key, n.map_or_else(String::new, |n| n.to_string())));
+                                }
+                            }
+                        });
+                    } else {
+                        // Applied when the editing ends: one undo step for a drag.
+                        let stored = value.parse::<f32>().unwrap_or(openecraft_core::graphics::BASELINE_SPACING);
+                        let mut n = self.settings.shifting.filter(|(k, _)| *k == key).map_or(stored, |(_, n)| n);
+                        let (least, most) = DIMENSION_SPACING_RANGE;
+                        let r = ui.add(egui::DragValue::new(&mut n).range(least..=most).clamp_existing_to_range(false).speed(0.1).max_decimals(2).suffix(" mm").update_while_editing(false));
+                        if r.changed() {
+                            self.settings.shifting = Some((key, n));
+                        }
+                        if r.drag_stopped() || (!r.dragged() && !r.has_focus()) {
+                            if let Some((k, n)) = self.settings.shifting.take_if(|(k, _)| *k == key) {
+                                write.push((k, ((n * 100.0).round() / 100.0).to_string()));
+                            }
+                        }
+                    }
+                    ui.weak(origin_text(level));
+                    if ui.add_enabled(level == SettingLevel::Project, egui::Button::new(tr("Reset to level above"))).clicked() {
+                        write.push((key, String::new()));
+                    }
+                    ui.end_row();
+                }
+            });
+            ui.weak(tr("For dimensions drawn from now on; those on the pages stay as they are. Decimal places: Automatic takes two in inches and none in millimetres."));
         });
         for (key, value) in write {
             if let Err(e) = super::plugins_ui::run_named(&mut self.session, &self.plugins, "set_setting", serde_json::json!({ "key": key, "value": value })) {

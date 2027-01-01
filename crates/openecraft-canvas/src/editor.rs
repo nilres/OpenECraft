@@ -4344,14 +4344,13 @@ fn chain_end(prj: &Project, page_i: usize, baseline: bool, pts: &[P]) -> Option<
     let [a, b, place, rest @ ..] = pts else { return None };
     let first = dimension_through(prj, page_i, graphics::dim_kind_at(*a, *b, *place), &[*a, *b], *place);
     let all: Vec<P> = [*a, *b].into_iter().chain(rest.iter().copied()).collect();
-    graphics::dim_chain(&first, &all, baseline.then_some(graphics::BASELINE_SPACING)).pop()
+    graphics::dim_chain(&first, &all, baseline.then(|| openecraft_core::settings::dimension_spacing(prj, graphics::BASELINE_SPACING))).pop()
 }
 
 /// The dimension of the points clicked on a page whose line, text or arc goes through `place`.
 fn dimension_through(prj: &Project, page_i: usize, kind: DimKind, pts: &[P], place: P) -> Dimension {
-    let (scale, unit, decimals) = openecraft_core::us::dimension_units(prj, graphics::page_scale(&prj.pages[page_i]));
     let leg = if kind == DimKind::Angle { pts[2] - pts[0] } else { P::default() };
-    let mut dm = Dimension { kind, a: pts[0], b: pts[1], leg, scale, unit: unit.into(), decimals, ..Default::default() };
+    let mut dm = Dimension { kind, a: pts[0], b: pts[1], leg, ..openecraft_core::us::new_dimension(prj, graphics::page_scale(&prj.pages[page_i])) };
     dm.offset = graphics::dim_offset_through(&dm, place);
     dm
 }

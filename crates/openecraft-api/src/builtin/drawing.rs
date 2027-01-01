@@ -771,7 +771,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("points", Kind::Points, tr_const!("Points [x, y] in mm: two or more of a distance; the centre and a point on the circle; the corner of an angle and a point on each leg")),
             optional("chain", Kind::Str, tr_const!("How more than two points are measured: continued (each from the one before, in one line; the default) or baseline (each from the first, line above line)")),
             dimensions::OFFSET,
-            optional("spacing", Kind::Num, tr_const!("Distance between the lines of a baseline chain in mm, 7 by default")),
+            optional("spacing", Kind::Num, tr_const!("Distance between the lines of a baseline chain in mm, by default the setting project.dimension_spacing, else 7")),
             dimensions::TEXT,
             dimensions::PREFIX,
             dimensions::SUFFIX,

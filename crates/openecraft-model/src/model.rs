@@ -1503,7 +1503,9 @@ pub enum DimEnd {
 impl DimEnd {
     pub const ALL: [DimEnd; 6] = [DimEnd::Filled, DimEnd::Closed, DimEnd::Open, DimEnd::Oblique, DimEnd::Dot, DimEnd::None];
 
-    pub fn key(self) -> &'static str {
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(DimEnd);
+
+    pub const fn key(self) -> &'static str {
         match self {
             DimEnd::Filled => "filled",
             DimEnd::Closed => "closed",

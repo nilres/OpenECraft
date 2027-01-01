@@ -77,3 +77,24 @@ fn a_dimension_is_changed_and_refused_what_its_kind_cannot_take() {
         refused(&p, &prj, "add_dimension", args);
     }
 }
+
+#[test]
+fn a_new_dimension_takes_the_settings_of_the_project_unless_it_names_its_own() {
+    let (p, mut prj, page) = drawn();
+    let id = prj.pages[0].id;
+    for (key, value) in [("dimension_ends", "oblique"), ("dimension_decimals", "1"), ("dimension_spacing", "10")] {
+        openecraft_core::settings::set(&mut prj, key, value).unwrap();
+    }
+    let before = listed(&p, &prj, &page).len();
+    let add = json!({"page": page, "kind": "horizontal", "points": [[40, 40], [60, 40], [100, 40]], "offset": 12, "scale": 1, "chain": "baseline"});
+    let made = step(&p, &prj, "add_dimension", add.clone(), true, &[id]);
+    let chain = listed(&p, &made, &page).split_off(before);
+    assert_eq!(chain.iter().map(|d| (d["shown"].as_str().unwrap(), d["end"].as_str().unwrap())).collect::<Vec<_>>(), [("20.0", "oblique"), ("60.0", "oblique")]);
+    assert!((chain[1]["offset"].as_f64().unwrap() - chain[0]["offset"].as_f64().unwrap() - 10.0).abs() < 0.01, "{chain:?}");
+    let mut own = add;
+    (own["end"], own["decimals"], own["spacing"]) = (json!("dot"), json!(0), json!(5));
+    let made = step(&p, &prj, "add_dimension", own, true, &[id]);
+    let chain = listed(&p, &made, &page).split_off(before);
+    assert_eq!((chain[1]["shown"].as_str(), chain[1]["end"].as_str()), (Some("60"), Some("dot")));
+    assert!((chain[1]["offset"].as_f64().unwrap() - chain[0]["offset"].as_f64().unwrap() - 5.0).abs() < 0.01, "{chain:?}");
+}
