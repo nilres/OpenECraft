@@ -1248,7 +1248,9 @@ fn cutout_args(it: &mut PanelItem, a: &Args) -> Result<(), String> {
             (Some(w), Some(h)) if (w - h).abs() > 0.05 && (w - it.cutout.shape.size(h).0).abs() > 0.05 => {
                 return Err(tr("A round cutout, a hexagon and an octagon have one size: give a diameter").into());
             }
-            (_, Some(size)) | (Some(size), None) => it.set_across_flats(size),
+            (_, Some(h)) => it.set_across_flats(h),
+            // A hexagon is wider than across its flats.
+            (Some(w), None) => it.set_across_flats(w / it.cutout.shape.size(1.0).0),
             _ => {}
         }
     }
