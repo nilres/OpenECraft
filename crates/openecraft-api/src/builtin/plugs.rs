@@ -96,7 +96,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Sorts the pins of a plug once by a criterion; without one by their designations, and the order made by hand is forgotten"),
         params: &[
             param("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10")),
-            optional_values("by", tr_const!("designation (default), numeric (by the first number), alphanumeric (character by character: 10 before 2), page (page by page, left to right) or cable (by the cables and their cores)"), &["designation", "numeric", "alphanumeric", "page", "cable"]),
+            optional_values("by", tr_const!("designation (default), page (page by page, left to right), cable (by the cables and their cores) or numeric (by the first number)"), &["designation", "numeric", "alphanumeric", "page", "cable"]),
         ],
         run: |c, a| {
             let by = SortBy::PLUG.into_iter().find(|b| Some(b.key()) == a.str("by")).unwrap_or_default();

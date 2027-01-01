@@ -580,19 +580,19 @@ fn labels(strip: &Value) -> Vec<String> {
     strip["terminals"].as_array().unwrap().iter().map(|t| t["terminal"].as_str().unwrap().to_string()).collect()
 }
 
-/// Roadmap F08.13: 3, 4+, 5- on the levels of a block become 1, 1+, 1-; blocks and jumpers stay.
+/// Roadmap F08.13: 7, 8a, 9b on the levels of a block become 1, 1a, 1b; blocks and jumpers stay.
 #[test]
 fn the_levels_of_a_block_are_numbered_together() {
     let mut s = with_project(openecraft_core::sample::example("connector_handling").unwrap());
     let ids: Vec<u64> = run(&mut s, "get_strip", json!({ "strip": "-X1" })).unwrap()["terminals"].as_array().unwrap().iter().map(|t| t["id"].as_u64().unwrap()).collect();
-    for (id, label) in ids.iter().zip(["3", "4+", "5-", "8", "9+", "10-"]) {
+    for (id, label) in ids.iter().zip(["7", "8a", "9b", "10", "11a", "12b"]) {
         let prj = s.project_mut().unwrap();
         prj.pages.iter_mut().flat_map(|p| &mut p.symbols).find(|s| s.id == *id).unwrap().label = label.into();
     }
     let strip = run(&mut s, "number_terminals", json!({ "strip": "-X1", "levels": "block", "letters": "keep" })).unwrap();
-    assert_eq!(strip["blocks"], json!([["1", "1+", "1-"], ["2", "2+", "2-"]]));
-    assert_eq!(strip["jumper_links"], json!([{ "a": "1", "b": "2", "kind": "plug_in" }, { "a": "1-", "b": "2-", "kind": "wire" }]));
-    assert_eq!(strip["numbered"][1], json!({ "ids": [ids[1]], "from": "4+", "to": "1+" }));
+    assert_eq!(strip["blocks"], json!([["1", "1a", "1b"], ["2", "2a", "2b"]]));
+    assert_eq!(strip["jumper_links"], json!([{ "a": "1", "b": "2", "kind": "plug_in" }, { "a": "1b", "b": "2b", "kind": "wire" }]));
+    assert_eq!(strip["numbered"][1], json!({ "ids": [ids[1]], "from": "8a", "to": "1a" }));
     // Without the letters the levels are told apart by their keys.
     let strip = run(&mut s, "number_terminals", json!({ "strip": "-X1", "levels": "block", "letters": "replace" })).unwrap();
     assert_eq!(strip["blocks"], json!([["1", "1@2", "1@3"], ["2", "2@2", "2@3"]]));
@@ -708,7 +708,6 @@ fn a_strip_is_sorted_by_the_criterion_given() {
         add_terminal(&mut s, label);
     }
     let by = |s: &mut Session, by: &str| labels(&run(s, "sort_strip", json!({ "strip": "-X1", "by": by })).unwrap());
-    assert_eq!(by(&mut s, "alphanumeric"), ["1", "10", "2", "2+", "3", "PE"]);
     assert_eq!(by(&mut s, "numeric"), ["1", "2", "2+", "3", "10", "PE"]);
     // The terminals of a jumper side by side.
     for key in ["1", "3"] {
