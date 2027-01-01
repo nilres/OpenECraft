@@ -2555,6 +2555,7 @@ This is subproject {} of {}	Toto je podprojekt {} projektu {}
 This project is not a subproject	Tento projekt není podprojekt
 Thousand circular mils	Tisíc kruhových milů
 Threads	Závity
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Tři odkazy na každém symbolu: vlevo na další místo jeho přístroje, vpravo na předchozí, uprostřed na hlavní funkci, odtud na stránku přístroje (s device_pages)
 Through hole	Průchozí otvor
 Through hole with nut	Průchozí otvor s maticí
 Through-beam receiver, 3-wire	Přijímač jednocestné závory, 3vodičový

@@ -2573,6 +2573,7 @@ This project is not a subproject	Ten projekt nie jest podprojektem
 Thousand circular mils	Tysiąc circular mil
 Thread	Gwint
 Threads	Gwinty
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Trzy łącza na każdym symbolu: z lewej do następnego miejsca jego urządzenia, z prawej do poprzedniego, pośrodku do funkcji głównej, stamtąd do strony urządzenia (z device_pages)
 Through hole	Otwór przelotowy
 Through hole with nut	Otwór przelotowy z nakrętką
 Through-beam receiver, 3-wire	Odbiornik bariery jednodrożnej, 3-przewodowy

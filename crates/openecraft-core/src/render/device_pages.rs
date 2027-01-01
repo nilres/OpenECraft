@@ -179,28 +179,71 @@ pub fn draw(d: &mut dyn Draw, prj: &Project, page: &DevicePage) {
     }
 }
 
-/// The areas that lead to the page of a device, with its place in `pages`, by the page they are on: its main functions,
-/// of a device without one all it is drawn with.
-pub fn links(prj: &Project, an: &Analysis, pages: &[DevicePage]) -> HashMap<usize, Vec<(R, usize)>> {
+/// Where a click on a symbol leads.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Target {
+    /// The page of a device, by its place among the [`pages`].
+    Device(usize),
+    /// A point of a page of the project.
+    Place(usize, P),
+}
+
+/// The areas of the symbols that lead to another place of their device, by the page they are on; a large symbol comes
+/// before those on it. Without `chain` the main functions lead to the page of their device in `pages`, of a device
+/// without one all it is drawn with. With it every symbol of a device on the pages `sel` has up to three: the left third
+/// leads to the next symbol of the device, the right one to the one before (in the order of the list of placements, the
+/// ends joined), the middle to the page of the device or, from what is no main function, to the main function.
+pub fn links(prj: &Project, an: &Analysis, sel: &[usize], pages: &[DevicePage], chain: bool) -> HashMap<usize, Vec<(R, Target)>> {
+    let own: HashMap<&str, usize> = pages.iter().enumerate().filter(|(_, page)| page.nth == 0).map(|(k, page)| (page.tag.as_str(), k)).collect();
+    if own.is_empty() && !chain {
+        return HashMap::new();
+    }
     // Once for all pages of the project: asked page by page, each would go through all devices.
-    let mut at: HashMap<(usize, u64), usize> = HashMap::new();
-    for (k, page) in pages.iter().enumerate().filter(|(_, page)| page.nth == 0) {
-        let Some(e) = an.index.devices.get(&page.tag) else { continue };
-        let all = places(e);
-        let shown = if e.mains.is_empty() { &all[..] } else { &all[..1] };
-        at.extend(shown.iter().flat_map(|(_, locs)| locs.iter()).map(|l| ((l.page, l.sym_id), k)));
-    }
-    let mut out: HashMap<usize, Vec<(R, usize)>> = HashMap::new();
-    if at.is_empty() {
-        return out;
-    }
+    let on: std::collections::HashSet<usize> = sel.iter().copied().collect();
     let symbols = prj.symbol_table();
-    for (pi, page) in prj.pages.iter().enumerate() {
-        for s in &page.symbols {
-            if let Some((k, def)) = at.get(&(pi, s.id)).zip(symbols.get(&s.sym)) {
-                out.entry(pi).or_default().push((s.bounds(&def), *k));
-            }
+    let mut areas: HashMap<(usize, u64), R> = HashMap::new();
+    for &pi in &on {
+        areas.extend(prj.pages[pi].symbols.iter().filter_map(|s| symbols.get(&s.sym).map(|def| ((pi, s.id), s.bounds(&def)))));
+    }
+    let mut out: HashMap<usize, Vec<(R, Target)>> = HashMap::new();
+    for (tag, e) in an.index.devices.iter().filter(|(tag, _)| !tag.is_empty()) {
+        let page = own.get(tag.as_str()).map(|k| Target::Device(*k));
+        if page.is_none() && !chain {
+            continue;
         }
+        // Only what has an area: a chain that led to something else would end there.
+        let mut seen = std::collections::HashSet::new();
+        let drawn: Vec<(&Loc, R, bool)> = places(e)
+            .iter()
+            .enumerate()
+            .flat_map(|(role, (_, locs))| locs.iter().map(move |l| (l, role == 0)))
+            .filter_map(|(l, main)| Some((l, *areas.get(&(l.page, l.sym_id))?, main)))
+            .filter(|(l, ..)| seen.insert((l.page, l.sym_id)))
+            .collect();
+        let home = drawn.first().filter(|(.., main)| *main).map(|(l, ..)| Target::Place(l.page, l.pos));
+        for (i, (l, r, main)) in drawn.iter().enumerate() {
+            let middle = match (main, chain) {
+                (true, _) => page,
+                (false, true) => home.or(page),
+                (false, false) => page.filter(|_| e.mains.is_empty()),
+            };
+            let at = out.entry(l.page).or_default();
+            if !chain || drawn.len() == 1 {
+                at.extend(middle.map(|to| (*r, to)));
+                continue;
+            }
+            let place = |i: usize| Target::Place(drawn[i].0.page, drawn[i].0.pos);
+            let third = r.width() / 3.0;
+            let part = |k: f32| R { min: p(r.min.x + k * third, r.min.y), max: p(r.min.x + (k + 1.0) * third, r.max.y) };
+            at.push((part(0.0), place((i + 1) % drawn.len())));
+            at.extend(middle.map(|to| (part(1.0), to)));
+            at.push((part(2.0), place((i + drawn.len() - 1) % drawn.len())));
+        }
+    }
+    // The order of a file does not follow that of a hash map.
+    for list in out.values_mut() {
+        let size = |r: &R| r.width() * r.height();
+        list.sort_by(|(a, _), (b, _)| size(b).total_cmp(&size(a)).then(a.min.y.total_cmp(&b.min.y)).then(a.min.x.total_cmp(&b.min.x)));
     }
     out
 }

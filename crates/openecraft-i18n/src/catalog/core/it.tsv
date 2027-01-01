@@ -2560,6 +2560,7 @@ This is subproject {} of {}	Questo è il sottoprogetto {} di {}
 This project is not a subproject	Questo progetto non è un sottoprogetto
 Thousand circular mils	Mille circular mil
 Threads	Filettature
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Tre collegamenti su ogni simbolo: a sinistra al punto successivo del suo dispositivo, a destra al precedente, al centro alla funzione principale, da lì alla pagina del dispositivo (con device_pages)
 Through hole	Foro passante
 Through hole with nut	Foro passante con dado
 Through-beam receiver, 3-wire	Ricevitore barriera a sbarramento, 3 fili

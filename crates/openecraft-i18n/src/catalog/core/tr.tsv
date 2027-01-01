@@ -2564,6 +2564,7 @@ This is subproject {} of {}	Bu, {1} projesinin {0} alt projesidir
 This project is not a subproject	Bu proje bir alt proje değil
 Thousand circular mils	Bin dairesel mil
 Threads	Dişler
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Her sembolde üç bağlantı: solda cihazının sonraki yerine, sağda öncekine, ortada ana fonksiyona, oradan cihazın sayfasına (device_pages ile)
 Through hole	Geçiş deliği
 Through hole with nut	Somunlu geçiş deliği
 Through-beam receiver, 3-wire	Karşılıklı tip alıcı, 3 telli

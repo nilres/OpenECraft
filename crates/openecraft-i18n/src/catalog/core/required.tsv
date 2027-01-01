@@ -3890,6 +3890,7 @@ This report cannot be limited to the working section {}: its rows are not each a
 Thousand circular mils	Tausend Circular Mil	Mille circular mils	Mil circular mils
 Thread	Gewinde	Filetage	Rosca
 Threads	Gewinde	Filetages	Roscas
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Drei Links auf jedem Symbol: links zur nächsten Stelle seines Betriebsmittels, rechts zur vorherigen, in der Mitte zur Hauptfunktion, von dort zur Seite des Betriebsmittels (mit device_pages)	Trois liens sur chaque symbole : à gauche vers l'endroit suivant de son appareil, à droite vers le précédent, au milieu vers la fonction principale, de là vers la page de l'appareil (avec device_pages)	Tres enlaces en cada símbolo: a la izquierda al siguiente lugar de su dispositivo, a la derecha al anterior, en el centro a la función principal, desde allí a la página del dispositivo (con device_pages)
 Through hole	Durchgangsbohrung	Trou de passage	Agujero pasante
 Through hole with nut	Durchgangsbohrung mit Mutter	Trou de passage avec écrou	Agujero pasante con tuerca
 Through-beam receiver, 3-wire	Einweg-Lichtschranke Empfänger, 3-Leiter	Récepteur de barrière photoélectrique, 3 fils	Receptor de barrera fotoeléctrica, 3 hilos

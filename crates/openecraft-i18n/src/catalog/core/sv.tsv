@@ -2556,6 +2556,7 @@ This is subproject {} of {}	Det här är delprojekt {} av {}
 This project is not a subproject	Det här projektet är inte ett delprojekt
 Thousand circular mils	Tusen circular mils
 Threads	Gängor
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Tre länkar på varje symbol: till vänster till nästa plats för dess apparat, till höger till föregående, i mitten till huvudfunktionen, därifrån till apparatens sida (med device_pages)
 Through hole	Genomgående hål
 Through hole with nut	Genomgående hål med mutter
 Through-beam receiver, 3-wire	Envägsfotocell, mottagare, 3-tråds

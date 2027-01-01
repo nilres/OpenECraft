@@ -63,11 +63,11 @@ fn only_devices_of_the_chosen_pages_have_one_and_link_only_to_them() {
     let some = pages(&prj, &an, &[home], "");
     assert!(some.iter().any(|p| p.tag == "-K1") && some.len() < pages(&prj, &an, &all(&prj), "").len());
     assert!(some.iter().flat_map(|p| drawn(&prj, p).links).all(|(_, page, _)| page == home));
-    let links = links(&prj, &an, &some);
+    let links = links(&prj, &an, &[home], &some, false);
     let links = &links[&home];
     let k1 = some.iter().position(|p| p.tag == "-K1").unwrap();
     let main = an.index.devices["-K1"].mains[0].pos;
-    assert!(links.iter().any(|(r, k)| *k == k1 && r.min.x <= main.x && main.x <= r.max.x && r.min.y <= main.y && main.y <= r.max.y));
+    assert!(links.iter().any(|(r, to)| *to == Target::Device(k1) && r.min.x <= main.x && main.x <= r.max.x && r.min.y <= main.y && main.y <= r.max.y));
     assert!(pages(&prj, &an, &[], "").is_empty());
     // The filter takes whole tags, whatever their case.
     let tags = |filter: &str| devices(&an, &all(&prj), filter).cloned().collect::<Vec<_>>();
@@ -89,4 +89,53 @@ fn a_long_list_goes_on_on_a_further_page() {
     assert!(texts.iter().all(|(at, _)| at.y < SHEET.1 - MARGIN), "nothing below the margin");
     // A heading is not the last line of a page.
     assert!(of.iter().all(|p| !matches!(p.lines.last(), Some(Line::Heading(_)))));
+}
+
+/// The areas of the symbol at `l`, from left to right.
+fn at(prj: &Project, links: &HashMap<usize, Vec<(R, Target)>>, l: &Loc) -> Vec<Target> {
+    let symbols = prj.symbol_table();
+    let s = prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id).unwrap();
+    let b = s.bounds(&symbols.get(&s.sym).unwrap());
+    let inside = |r: &R| r.min.x >= b.min.x - 0.01 && r.max.x <= b.max.x + 0.01 && r.min.y == b.min.y && r.max.y == b.max.y;
+    let mut of: Vec<(R, Target)> = links.get(&l.page).into_iter().flatten().filter(|(r, _)| inside(r)).copied().collect();
+    of.sort_by(|a, b| a.0.min.x.total_cmp(&b.0.min.x));
+    of.into_iter().map(|(_, to)| to).collect()
+}
+
+#[test]
+fn a_chain_leads_through_every_symbol_of_a_device_and_back() {
+    let prj = demo_project();
+    let an = Analysis::build(&prj);
+    let sel = all(&prj);
+    let e = &an.index.devices["-K1"];
+    let locs: Vec<&Loc> = places(e).iter().flat_map(|(_, l)| l.iter()).collect();
+    let n = locs.len();
+    assert!(n > 2 && e.mains.len() == 1);
+    let place = |i: usize| Target::Place(locs[i % n].page, locs[i % n].pos);
+    let chain = links(&prj, &an, &sel, &[], true);
+    // The main function has no page to lead to in the middle.
+    assert_eq!(at(&prj, &chain, locs[0]), [place(1), place(n - 1)]);
+    for (i, l) in locs.iter().enumerate().skip(1) {
+        assert_eq!(at(&prj, &chain, l), [place(i + 1), place(0), place(i + n - 1)], "{i}");
+    }
+    // With the pages of the devices the main function leads to its own, the others still to the main function.
+    let pages = pages(&prj, &an, &sel, "");
+    let k1 = Target::Device(pages.iter().position(|p| p.tag == "-K1").unwrap());
+    let both = links(&prj, &an, &sel, &pages, true);
+    assert_eq!(at(&prj, &both, locs[0]), [place(1), k1, place(n - 1)]);
+    assert_eq!(at(&prj, &both, locs[1])[1], place(0));
+    // Only with the chain.
+    assert!(links(&prj, &an, &sel, &[], false).is_empty());
+    assert_eq!(at(&prj, &links(&prj, &an, &sel, &pages, false), locs[0]), [k1]);
+}
+
+#[test]
+fn a_chain_leaves_out_the_pages_not_exported() {
+    let prj = demo_project();
+    let an = Analysis::build(&prj);
+    let e = &an.index.devices["-K1"];
+    let away = e.auxs.iter().find(|l| l.page != e.mains[0].page).unwrap().page;
+    let chain = links(&prj, &an, &[away], &[], true);
+    assert!(chain.keys().all(|page| *page == away));
+    assert!(chain.values().flatten().all(|(_, to)| matches!(to, Target::Place(page, _) if *page == away)));
 }

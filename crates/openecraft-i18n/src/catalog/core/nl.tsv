@@ -2561,6 +2561,7 @@ This is subproject {} of {}	Dit is deelproject {} van {}
 This project is not a subproject	Dit project is geen deelproject
 Thousand circular mils	Duizend circular mils
 Threads	Schroefdraden
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Drie koppelingen op elk symbool: links naar de volgende plaats van het apparaat, rechts naar de vorige, in het midden naar de hoofdfunctie, van daar naar de pagina van het apparaat (met device_pages)
 Through hole	Doorgaand gat
 Through hole with nut	Doorgaand gat met moer
 Through-beam receiver, 3-wire	Eenrichtingslichtsluis ontvanger, 3-draads

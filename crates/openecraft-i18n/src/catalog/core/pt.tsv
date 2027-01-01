@@ -2560,6 +2560,7 @@ This is subproject {} of {}	Este é o subprojeto {} de {}
 This project is not a subproject	Este projeto não é um subprojeto
 Thousand circular mils	Mil circular mils
 Threads	Roscas
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Três links em cada símbolo: à esquerda para o próximo local do seu dispositivo, à direita para o anterior, no meio para a função principal, de lá para a página do dispositivo (com device_pages)
 Through hole	Furo passante
 Through hole with nut	Furo passante com porca
 Through-beam receiver, 3-wire	Receptor de barreira, 3 fios

@@ -1072,3 +1072,15 @@ fn the_pages_of_the_devices_follow_with_links_both_ways() {
     assert_eq!((done.comments, done.outside), (0, 1));
     assert!(!document_with(&prj, &an).contains("/Title (Devices)"));
 }
+
+#[test]
+fn a_chain_of_links_leads_on_within_a_page_too() {
+    let prj = demo_project();
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    let e = &an.index.devices["-K1"];
+    let page = e.mains[0].page;
+    let count = |jump_chain: bool| document_pages_with(&prj, &an, &[page], Options { jump_chain, ..Default::default() }).matches("/Subtype /Link").count();
+    let areas = device_pages::links(&prj, &an, &[page], &[], true);
+    assert!(!areas[&page].is_empty());
+    assert_eq!(count(true) - count(false), areas[&page].len());
+}

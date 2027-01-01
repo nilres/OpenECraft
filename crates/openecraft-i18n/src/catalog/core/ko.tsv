@@ -2429,6 +2429,7 @@ This is subproject {} of {}	{1}의 하위 프로젝트 {0}입니다
 This project is not a subproject	이 프로젝트는 하위 프로젝트가 아닙니다
 Thousand circular mils	1000 원형 밀
 Threads	나사산
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	각 심볼에 링크 세 개: 왼쪽은 해당 기기의 다음 위치로, 오른쪽은 이전 위치로, 가운데는 주 기능으로, 주 기능에서는 기기 페이지로 (device_pages 사용 시)
 Through hole	관통 구멍
 Through hole with nut	너트 체결 관통 구멍
 Through-beam receiver, 3-wire	투과형 수광기, 3선식

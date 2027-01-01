@@ -2421,6 +2421,7 @@ This is no file of a CNC machine	这不是 CNC 机器的文件
 This is subproject {} of {}	这是 {1} 的子项目 {0}
 This project is not a subproject	此项目不是子项目
 Threads	螺纹
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	每个符号上有三个链接：左侧到其设备的下一个位置，右侧到上一个位置，中间到主功能，再从主功能到设备页（使用 device_pages 时）
 Through hole	通孔
 Through hole with nut	带螺母的通孔
 Through-beam receiver, 3-wire	对射式接收器，3 线制

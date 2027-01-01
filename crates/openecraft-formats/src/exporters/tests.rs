@@ -431,6 +431,8 @@ fn a_pdf_takes_the_zoom_of_links_and_the_order_of_bookmarks() {
     assert!(prj.pages.len() < chosen && chosen < all);
     assert_eq!(count(json!({ "device_filter": "-K1" })), prj.pages.len());
     assert!(run(json!({ "device_pages": true, "device_filter": "-NONE*" })).unwrap_err().contains("-NONE*"));
+    let links = |a: Value| run(a).unwrap().matches("/Subtype /Link").count();
+    assert!(links(json!({ "jump_chain": true })) > links(json!({})));
 }
 
 #[test]
