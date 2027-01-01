@@ -282,6 +282,7 @@ Floor plan	平面図
 Fluid device	流体デバイス
 Fluid device groups	流体デバイスグループ
 Fluid netlist	流体ネットリスト
+Fluid power	流体技術
 Format	書式
 Forms and frames	フォームと図枠
 Frame	枠
@@ -316,6 +317,7 @@ Harness data	ハーネスデータ
 Harness tag, e.g. -WH1	ハーネスのタグ (例: -WH1)
 Harness {} has no wires	ハーネス {} には電線がありません
 Harnesses	ハーネス
+Harnesses in the bill of materials	部品表のハーネス
 Heating	ヒーター
 Height	高さ
 Height above floor	床面からの高さ
@@ -579,6 +581,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	オン
 Only rows containing this text	このテキストを含む行のみ
 Only web and e-mail addresses (http, https, mailto) are links	リンクにできるのは Web アドレスとメールアドレス（http、https、mailto）だけです
+Only {} connected	{} のみ接続済み
 Open	未完了
 Open link	リンクを開く
 Open the dialogs again that were open at exit in the reopened project	再び開いたプロジェクトで終了時に開いていたダイアログを再び開く
@@ -709,6 +712,7 @@ Project management	プロジェクト管理
 Project manager	プロジェクトマネージャー
 Project name	プロジェクト名
 Project properties	プロジェクトプロパティ
+Project the macro was made in	マクロを作成したプロジェクト
 Properties	プロパティ
 Property	プロパティ
 Prospective fault current at the origin (kA)	引込口の推定故障電流 (kA)
@@ -819,6 +823,7 @@ Search	検索
 Search parts	部品を検索
 Searching…	検索しています…
 Section	セクション
+Section of the option	オプションのセクション
 Segment	区間
 Segment {} already exists	セグメント {} はすでに存在します
 Select	選択
@@ -866,6 +871,7 @@ Smallest illuminance	最小照度
 Solenoid not linked	ソレノイド未リンク
 Sort by	並べ替え
 Source	ソース
+Source of the macro, e.g. a drawing number	マクロのソース (例: 図面番号)
 Spare	予備
 Stairs	階段
 Stand-offs	スペーサー
@@ -1022,6 +1028,7 @@ Value	値
 Variant	バリアント
 Variant of the macro (default: its first)	マクロのバリアント (既定: 最初のバリアント)
 Version	バージョン
+Version of the macro, e.g. 1.2	マクロのバージョン (例: 1.2)
 View	表示
 Viewer	ビューアー
 Visual inspection	目視点検

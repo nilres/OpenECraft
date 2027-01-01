@@ -288,6 +288,7 @@ Floor plan	План помещения
 Fluid device	Устройство гидропневматики
 Fluid device groups	Группы устройств гидропневматики
 Fluid netlist	Список цепей гидропневматики
+Fluid power	Гидропневматика
 Format	Формат
 Forms and frames	Формы и рамки
 Frame	Рамка
@@ -322,6 +323,7 @@ Harness data	Данные жгута
 Harness tag, e.g. -WH1	Обозначение жгута, например -WH1
 Harness {} has no wires	У жгута {} нет проводов
 Harnesses	Жгуты
+Harnesses in the bill of materials	Жгуты в спецификации
 Heating	Обогрев
 Height	Высота
 Height above floor	Высота над полом
@@ -587,6 +589,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Вкл.
 Only rows containing this text	Только строки с этим текстом
 Only web and e-mail addresses (http, https, mailto) are links	Ссылками могут быть только веб- и почтовые адреса (http, https, mailto)
+Only {} connected	Подключён только {}
 Open	Открытые
 Open link	Открыть ссылку
 Open the dialogs again that were open at exit in the reopened project	Снова открывать в снова открытом проекте диалоги, открытые при выходе
@@ -717,6 +720,7 @@ Project management	Управление проектами
 Project manager	Руководитель проекта
 Project name	Имя проекта
 Project properties	Свойства проекта
+Project the macro was made in	Проект, в котором создан макрос
 Properties	Свойства
 Property	Свойство
 Prospective fault current at the origin (kA)	Ожидаемый ток КЗ на вводе (кА)
@@ -829,6 +833,7 @@ Search	Поиск
 Search parts	Поиск изделий
 Searching…	Поиск…
 Section	Раздел
+Section of the option	Раздел опции
 Segment	Участок
 Segment {} already exists	Сегмент {} уже существует
 Select	Выбрать
@@ -876,6 +881,7 @@ Smallest illuminance	Наименьшая освещённость
 Solenoid not linked	Катушка не связана
 Sort by	Сортировать по
 Source	Источник
+Source of the macro, e.g. a drawing number	Источник макроса, напр. номер чертежа
 Spare	Резерв
 Stairs	Лестницы
 Stand-offs	Дистанционные стойки
@@ -1037,6 +1043,7 @@ Value	Значение
 Variant	Вариант
 Variant of the macro (default: its first)	Вариант макроса (по умолчанию: первый)
 Version	Версия
+Version of the macro, e.g. 1.2	Версия макроса, напр. 1.2
 View	Вид
 Viewer	Наблюдатель
 Visual inspection	Визуальный осмотр
