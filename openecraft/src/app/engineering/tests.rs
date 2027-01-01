@@ -194,7 +194,7 @@ fn the_strips_pane_makes_jumpers_of_drawn_lines() {
     let p = openecraft_core::geom::p;
     let mut prj = Project::default();
     let page = prj.new_id();
-    prj.pages = vec![Page::new(page, "1", "", PageKind::Schematic)];
+    prj.pages = vec![Page::new(page, "1", "", PageKind::Schematic)].into();
     for (x, label) in [(100.0, "1"), (120.0, "2")] {
         let id = prj.new_id();
         prj.pages[0].symbols.push(SymbolInst { id, sym: "term".into(), tag: "-X1".into(), label: label.into(), pos: p(x, 100.0), ..Default::default() });
