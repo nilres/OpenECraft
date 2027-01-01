@@ -206,7 +206,7 @@ Column {} is listed twice	Kolumnen {} anges två gånger
 Columns of the pattern	Mönstrets kolumner
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	Kolumner per sida (page), fortsatta över projektet (project) eller över sidorna i samma struktur (nyckeln för en aspekt: function, location …)
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Kolumner, kommaavgränsade: Material, Category, Text, Count, Enclosure, Group, No
-Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Jämförelseschema för ett projekt utan gemensam historik: objekt paras ihop efter dess matchningsnycklar, inte efter ID (standard: det medföljande schemat)
+Comparison scheme	Jämförelseschema
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	Avslutade planeringsdata: planerade enheter som har förfinats till en enhet med deras värden, och de behållare och segment som inte innehåller något annat; deras planerade effekt och spänning försvinner också (standard: false)
 Conductive frame that needs equipotential bonding	Ledande stativ som måste ingå i potentialutjämningen
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	Konfiguration av en kapsling för kapslingstillverkarens konfigurator: system, storlek, komponenter, tillbehör och bearbetning
@@ -1603,6 +1603,7 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potentialen fortsätter genom polerna (1 till 2, 3 till 4, N till N'): ledningarna efter dem får dess färg och tvärsnitt; utan angivelse som funktionsmallen har det
 The program as Structured Text	Programmet som strukturerad text
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Mallen för programformatet: inställningar, sedan avsnitt med rader som [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] och [footer] med platshållare inom klammerparenteser; tomt: ISO-formatet att börja med
+The project does not have these schemes: {}	Projektet har inte dessa scheman: {}
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Projektmappen (eller dess manifest) eller biblioteksmappen att skicka till; standard: projektets huvudbibliotek (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Projektet har inget kontrollschema {}, och det kan inte läsas som en fil: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektet har inga bokstavskoder: välj ett schema eller ange klassernas koder

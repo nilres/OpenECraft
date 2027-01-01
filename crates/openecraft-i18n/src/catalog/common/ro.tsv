@@ -379,6 +379,7 @@ Key	Cheie
 Key of the setting, e.g. project.warn_moved or warn_moved	Cheia setării, de ex. project.warn_moved sau warn_moved
 Kind	Tip
 Label	Etichetă
+Labeling scheme	Schemă de marcare
 Language	Limbă
 Languages	Limbi
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Cel mai mare indice de orbire (UGR) admis, de la 10 la 40; 0: cel al utilizării
@@ -792,6 +793,7 @@ Restore	Restaurare
 Result	Rezultat
 Reviewer	Examinator
 Revision	Revizie
+Revision style	Stil de revizie
 Revision {}	Revizia {}
 Rework	Remaniere
 Right	Dreapta
@@ -1063,6 +1065,7 @@ Wired	Cablat
 Wires	Conductoare
 Wiring	Cablare
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Acolo se desfășoară o muncă periculoasă în întuneric: zona păstrează o zecime din iluminarea ei, cel puțin 15 lx, în funcționare de siguranță
+Workflow bundles	Pachete de scheme
 Working plane	Plan util
 X position in mm (not for a whole page)	Poziția X în mm (nu pentru o pagină întreagă)
 Y position in mm, downwards (not for a whole page)	Poziția Y în mm, în jos (nu pentru o pagină întreagă)

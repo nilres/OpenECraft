@@ -15,6 +15,7 @@
 (set, type to replace)	（已设置，输入以替换）
 (standard columns)	（标准列）
 (top level)	（顶层）
+(unchanged)	（不变）
 (whole project)	（整个项目）
 (your grid size)	（您的栅格大小）
 * (all)	*（全部）
@@ -1486,7 +1487,6 @@ Keywords: {}	关键字: {}
 LM Studio (on this computer)	LM Studio（在此计算机上）
 Label (grey)	标签（灰色）
 Label field	标签字段
-Labeling scheme	标记方案
 Ladder rungs	梯形图梯级
 Landscape	横向
 Large dot	大圆点
@@ -2523,7 +2523,6 @@ Review	审阅
 Review ({})	审阅（{}）
 Revision marks	修订标记
 Revision overview	修订概览
-Revision style	修订样式
 Revision {} approved by {}	修订 {} 已由 {} 批准
 Revision {} created	已创建修订 {}
 Revision {} rejected by {}	修订 {} 已被 {} 拒绝
@@ -3241,6 +3240,7 @@ The project keeps its revision of this item: unpin it to take the source's	项�
 The project server does not answer: changes are not saved on it until the connection is back	项目服务器无响应：在连接恢复之前，更改不会保存到服务器上
 The project server has confirmed no save of this session yet	项目服务器尚未确认本次会话的任何保存
 The project server {} could not open {}.	项目服务器 {} 无法打开 {}。
+The project uses the schemes of {}	项目使用 {} 的方案
 The project would be saved as {}. There is a project already, which would be replaced.	项目将保存为 {}。那里已有一个项目，它将被替换。
 The project's list; a change here gives the kind a list of its own.	项目的列表；在此更改会为该类型建立自己的列表。
 The project's own page templates as a file	项目自己的页模板，作为文件
@@ -3445,6 +3445,7 @@ Use as my default	用作我的默认值
 Use as project default	用作项目默认值
 Use for all pages	用于所有页
 Use key	使用密钥
+Use schemes	使用方案
 Use the project's list	使用项目的列表
 Use the title bar of the system	使用系统标题栏
 Used by {} pages	由 {} 个页使用
@@ -3760,6 +3761,7 @@ x {}, z {}	x {}, z {}
 {} (fixed page from another project)	{}（来自其他项目的固定页面）
 {} (in development)	{}（开发中）
 {} (locked by {})	{}（已被 {} 锁定）
+{} (missing)	{}（缺失）
 {} (no such device)	{}（设备不存在）
 {} (not placed in the layout)	{}（未放置在布局中）
 {} (own list)	{}（自己的列表）
