@@ -145,6 +145,7 @@ Accepted messages ({})	Mensagens aceitas ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	As mensagens aceitas que não são mais encontradas desaparecem; as outras mensagens ficam como estão
 Across flats	Entre faces
 Active	Ativa
+Active: a filter that is not active stays in the form and keeps every row	Ativo: um filtro que não está ativo fica no formulário e mantém todas as linhas
 Actuators on the door	Atuadores na porta
 Add I/O point texts	Adicionar textos de um ponto de E/S
 Add a command	Adicionar um comando
@@ -1519,6 +1520,7 @@ Keep the luminaires on the ceiling	Manter as luminárias no teto
 Keep the values	Manter os valores
 Keep this route when recalculating, as long as it is still possible	Manter esta rota ao recalcular, enquanto ainda for possível
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Mantém a página onde está: referências cruzadas e saltos dos navegadores abrem o destino em uma segunda página
+Keeps the rows that do not match the filter	Mantém as linhas que não correspondem ao filtro
 Kept changes	Alterações guardadas
 Kept in the settings file of the user and used by every project.	Guardado no arquivo de configurações do usuário e usado por todos os projetos.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Guardadas no arquivo de configurações do usuário. Um projeto pode definir seu próprio número de passos de desfazer; o nome e os projetos recentes são configurações deste computador.
@@ -1816,6 +1818,7 @@ Names as its author	Indica como autor
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Nomes: letter (letras de identificação), n (contador), page, column e row (onde o dispositivo é colocado), unidos com &; pad_digits(page, 2) escreve a página 9 como 09. Sem n, um segundo dispositivo no mesmo lugar recebe .2.
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Nomes: letter (letras de identificação), n (contador), page, column e row (onde está a função principal), unidos com &
 Navigators	Navegadores
+Negated	Negado
 Nested in {}	Aninhado em {}
 Neutral exchange file…	Arquivo de intercâmbio neutro…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Nunca contados: material de fixação, espaçadores dos trilhos, suportes de barramento, mangueiras e tubos
@@ -2873,7 +2876,6 @@ Shafts	Shafts
 Share of the capacity kept free for later additions	Parcela da capacidade mantida livre para futuras ampliações
 Share of the working plane that has it	Parcela do plano de trabalho que o atinge
 Shared project {} – revision {}, user {}	Projeto compartilhado {} – revisão {}, usuário {}
-Shield	Blindagem
 Shield pigtail	Rabicho da blindagem
 Shielded	Blindado
 Shielded analogue cables	Cabos analógicos blindados

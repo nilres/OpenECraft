@@ -382,12 +382,14 @@ Conduit	Монтажна труба
 Connected	Зайнято
 Connection definition point on page {} is not on a wire	Точка визначення з’єднання на сторінці {} не лежить на проводі
 Connection list	Перелік з’єднань
+Connection path	Шлях з'єднання
 Connection point descriptions	Описи точок підключення
 Connection point {} is in more than one pair the current passes through	Точка підключення {} входить більш ніж в одну пару, через яку проходить струм
 Connection point {} is not on the {} mm grid.	Точка підключення {} не лежить на сітці {} мм.
 Connection point {} lies on another one.	Точка підключення {} лежить на іншій.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Символ з'єднання на сторінці {} з'єднує своє з'єднання в петлю: символи з'єднання дають йому більше проводів, ніж потрібно його пристроям
 Connection symbols	Символи з'єднань
+Connection tracking	Простеження з'єднань
 Connection type	Тип підключення
 Connection {}	З’єднання {}
 Connection {} has contradicting connection definition points	З’єднання {} має суперечливі точки визначення з’єднання
@@ -818,6 +820,7 @@ Functional assignment (==)	Функціональна належність (==)
 Functional bonding	Функціональне вирівнювання потенціалів
 Furniture is at least 10 mm wide, deep and high	Меблі мають ширину, глибину та висоту щонайменше 10 mm
 Furniture stands between the floor and the ceiling at {} mm	Меблі стоять між підлогою та стелею на висоті {} mm
+Further part	Інший виріб
 Further placement of	Додаткове розміщення
 Further reference designations	Інші референсні позначення
 Fuse (NFPA)	Запобіжник (NFPA)
@@ -1060,6 +1063,9 @@ Item numbers of the project's symbols and function definitions	Номери ел
 Items from standards further down the list	Елементи зі стандартів нижче у списку
 Items that no longer fit on their face: {}	Елементи, які більше не вміщуються на своїй грані: {}
 Items without a counterpart in {}: {}	Елементи без відповідника в {}: {}
+Its material	Їхній матеріал
+Its part and its material	Їхній виріб і їхній матеріал
+Its part, without one its material	Їхній виріб, без нього їхній матеріал
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Джоуль
 Jumpers	Перемички
@@ -1383,6 +1389,7 @@ No option {}	Немає опції {}
 No page or page item with id {}	Немає сторінки чи елемента сторінки з ідентифікатором {}
 No pin {} on plug {}	Немає контакту {} на штекері {}
 No plugs	Немає роз'ємів
+No property of the file has the name of a property of the project: define one of that name, or assign them with map	Жодна властивість файлу не має назви властивості проєкту: визначте властивість із такою назвою або призначте їх через map
 No reference drawing {} on the page	Немає опорного креслення {} на сторінці
 No report block at or below {}	Немає блоку звітів на рівні {} або нижче
 No revision style with the ID {}	Немає стилю ревізії з ID {}
@@ -1785,6 +1792,7 @@ Project property of the property database (by key)	Властивість про
 Project revision	Ревізія проєкту
 Project symbols	Символи проєкту
 Proof test interval	Інтервал контрольних випробувань
+Properties of an IFC file (.ifc)	Властивості файлу IFC (.ifc)
 Prospective short-circuit current	Очікуваний струм короткого замикання
 Protection against electric shock: the measures and their components	Захист від ураження електричним струмом: заходи та їх елементи
 Protection class	Клас захисту
@@ -2058,6 +2066,7 @@ Semiconductor contactor 3-pole	Напівпровідниковий контак
 Sending stopped and the master library was changed: {} cannot be written ({})	Надсилання зупинено, і головну бібліотеку змінено: не вдається записати {} ({})
 Sensing distance	Відстань спрацьовування
 Sensing principle	Принцип виявлення
+Sensor	Датчик
 Sensor and measurement	Сенсорика і вимірювання
 Sensor, measuring transducer	Датчик, вимірювальний перетворювач
 Sensors	Датчики
@@ -2184,6 +2193,7 @@ Station {} is not connected to bus {}	Станцію {} не підключен�
 Station {}: bus system {} does not exist	Станція {}: шинна система {} не існує
 Steam	Пара
 Steel, hot-dip galvanised	Сталь гарячеоцинкована
+Step no.	№ кроку
 Stock	Запас
 Stock length (mm)	Складська довжина (мм)
 Stop category	Категорія зупинки
@@ -2468,6 +2478,7 @@ The project does not open: {}	Проєкт не відкривається: {}
 The project file {} is missing	Файл проєкту {} відсутній
 The project folder holds a backup of {}: {}	У теці проєкту є резервна копія від {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Тека проєкту завелика для щоденної резервної копії (понад {} МБ)
+The project has no device of this tag	У проєкті немає пристрою з цим позначенням
 The project has no panel layout	Проєкт не має компонування шафи
 The project has no report blocks	У проєкті немає блоків звітів
 The project has several enclosures: name one	У проєкті кілька корпусів: вкажіть один
@@ -2478,6 +2489,7 @@ The project name must not end in a dot or a space	Назва проєкту не
 The project name must not start with a dot	Назва проєкту не повинна починатися з крапки
 The project was written by a newer version (file layout {})	Проєкт записано новішою версією (структура файлів {})
 The property needs a name	Властивості потрібна назва
+The property of the file that holds the device tag, as Set.Name (default: that of an export of OpenECraft, else the tag or the name of the element)	Властивість файлу, що містить позначення пристрою, у вигляді Набір.Назва (типово: властивість експорту OpenECraft, інакше позначення або назва елемента)
 The protective measure is SELV, PELV, electrical separation or none, not {}	Захід захисту: БННН, ЗННН, електричне розділення або немає, а не {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Насосна станція у двох з'єднаних підлогових шафах: система збірних шин, рейки та кабель-канали, пристрої на дверях і ручки, вентилятор із фільтром, світильник, шина PE, кабельні вводи, кабельний прохід, розрахунок клімату, заповнення кабель-каналів і 3D-трасування.
 The record of the key {} has the ID {}	Запис ключа {} має ID {}
@@ -2747,6 +2759,7 @@ Wetted material	Матеріал, що контактує із середови�
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Те, що забруднення залишає від денного світла на склі, більше за 0 і не більше за 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Те, що аркуші планів приміщень малюють поруч зі своїми приміщеннями, наприклад легенди та примітки
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Де продовжуються проводи, що закінчуються на посиланні ({}): жодне посилання іншого аркуша не вказує назад
+Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)	Яка властивість файлу заповнює яку властивість проєкту: Набір.Назва=ключ властивості, через крапку з комою (типово: однойменні властивості, визначені в проєкті)
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Яке посилання продовжує провід на іншому аркуші: пар посилань, з'єднаних за порядком: {}
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Хто затвердив останню зміну (перевірка); {rev.2.approved_by}: попередню
 Whole drawing	Усе креслення
@@ -2757,6 +2770,7 @@ Wire colour GNYE is reserved for protective conductors ({})	Колір пров�
 Wire colours and cross-sections	Кольори та перерізи проводів
 Wire crossings and connections	Перетини та з'єднання проводів
 Wire defaults	Параметри проводів за замовчуванням
+Wire end terminal	Наконечник проводу
 Wire jumper	Дротова перемичка
 Wire list (panel routing)	Перелік проводів (прокладання в шафі)
 Wire marker	Маркер проводу
@@ -2900,6 +2914,7 @@ suction	всмоктування
 supply	живлення
 terminals {} – {}	клеми {} – {}
 the definition of the library symbol has other connection points	визначення бібліотечного символу має інші точки підключення
+the file does not state its unit, or one that is not read	у файлі не вказано одиницю або вказано таку, що не читається
 the library symbol is not in the file	бібліотечного символу немає у файлі
 the line has a control character	рядок містить керівний символ
 the macro names no library symbol for it	макрос не вказує для нього бібліотечного символу
@@ -2943,6 +2958,7 @@ yellow	жовтий
 {} does not take these values	{} не приймає такі значення
 {} does not take {} and {}	{} не приймає {} і {}
 {} duplicate ids renumbered	Перенумеровано дубльованих ідентифікаторів: {}
+{} elements have such properties and neither an ID nor a tag of a device	Елементів із такими властивостями без ID і без позначення пристрою: {}
 {} exists already: nothing was written over	{} уже існує: нічого не перезаписано
 {} expected at the end of the program	У кінці програми очікується {}
 {} expected instead of {}	Очікується {}, а не {}
@@ -2956,6 +2972,7 @@ yellow	жовтий
 {} from the right	{} – вигляд справа
 {} frozen routes changed their length	Зафіксованих трас, довжина яких змінилася: {}
 {} further placements repaired	Виправлено додаткових розміщень: {}
+{} further values could not be taken	Інших значень, які не вдалося прийняти: {}
 {} has an unknown placeholder. Known are: {}	{} містить невідомий заповнювач. Відомі: {}
 {} has neither a light distribution nor a luminous flux	{} не має ні світлорозподілу, ні світлового потоку
 {} has no MTTFd, B10d, PL or PFHd	{} не має MTTFd, B10d, PL або PFHd
@@ -2992,6 +3009,7 @@ yellow	жовтий
 {} is joined with {}: the supply is grounded	{} з'єднано з {}: живлення заземлене
 {} is neither the protective device nor a device of the circuit of {}	{} не є ні захисним пристроєм, ні пристроєм кола {}
 {} is no ID: an ID is a whole number of a client and a counter	{} не є ID: ID — ціле число з клієнта та лічильника
+{} is no assignment of the form Set.Name=property	{} не є призначенням вигляду Набір.Назва=властивість
 {} is no cabinet: only cabinets have mounting planes	{} не є шафою: монтажні площини мають лише шафи
 {} is no input of the symbol	{} не є входом символу
 {} is no luminaire for the ceiling	{} не є стельовим світильником
@@ -3041,6 +3059,7 @@ yellow	жовтий
 {} placed properties converted to property keys	Розміщених властивостей, перетворених на ключі властивостей: {}
 {} planned devices are not in the schematic yet	Запланованих пристроїв, яких ще немає на схемі: {}
 {} poles	Полюсів: {}
+{} properties are lists, tables or other kinds that are not read	Властивостей, що є списками, таблицями або іншими видами, які не читаються: {}
 {} regions were left out: a region cannot belong to a model option	Пропущено областей: {}; область не може належати до опції моделі
 {} report references converted to report names	Посилань на звіти, перетворених на назви звітів: {}
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} рядків ревізій елементів бібліотеки не вдалося записати в історію теки проєкту, і їх відкинуто

@@ -42,7 +42,7 @@ pub enum Area {
     /// The project without its pages and sections, without what only presents it (info, the forms but
     /// the plot frames and the default frame, General's and those of the standards, report blocks, revisions, review, baselines, workflow,
     /// templates, layers, subprojects, imported sources, check settings but the values a rescue copy lost) and without the counter of new
-    /// ids: [`Reader::view`] gives these empty, but for the currency of the part prices and the rules of the path function texts. The plot frames stay: they place the cross references.
+    /// ids: [`Reader::view`] gives these empty, but for the currency of the part prices, the rules of the path function texts and what the bill of materials has of a harness. The plot frames stay: they place the cross references.
     Rest,
     /// `Analysis::netlist`.
     Netlist,
@@ -108,6 +108,7 @@ fn rest(prj: &Project) -> Project {
     r.info = Default::default();
     keep_currency(&mut r, prj);
     keep_path_text_rules(&mut r, prj);
+    keep_harness_material(&mut r, prj);
     // The frames give the columns of a cross reference (`frame::reference`).
     r.forms = crate::model::forms::Forms { frames: std::mem::take(&mut r.forms.frames), default_frame: std::mem::take(&mut r.forms.default_frame), ..Default::default() };
     // The standards hold items of the kinds left out here too.
@@ -146,6 +147,13 @@ fn keep_path_text_rules(view: &mut Project, prj: &Project) {
         if let Some(rule) = prj.info.properties.get(key) {
             view.info.properties.insert(key.into(), rule.clone());
         }
+    }
+}
+
+/// Gives `view` what the bill of materials of `prj` has of a harness ([`crate::settings::harness_material`]).
+fn keep_harness_material(view: &mut Project, prj: &Project) {
+    if let Some(choice) = prj.info.properties.get(crate::settings::HARNESS_MATERIAL) {
+        view.info.properties.insert(crate::settings::HARNESS_MATERIAL.into(), choice.clone());
     }
 }
 
@@ -318,6 +326,11 @@ impl<'a> Reader<'a> {
     pub fn connections(&self) -> &'a [Connection] {
         self.read(Area::Connections);
         &self.an.connections
+    }
+
+    /// [`Area::PagesRead`] when the report declares that, else [`Area::Pages`].
+    pub(crate) fn pages_area(&self) -> Area {
+        if self.areas.contains(&Area::PagesRead) { Area::PagesRead } else { Area::Pages }
     }
 
     /// The device index of the analysis, as [`Area::IndexRead`] when the report declares that.
