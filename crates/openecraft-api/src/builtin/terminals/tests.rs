@@ -671,6 +671,17 @@ fn eight_terminals_joined_in_threes_give_two_blocks_and_two_singles() {
     }
 }
 
+/// Roadmap F08.5: a main terminal joined onto the block of another terminal begins no area any more.
+#[test]
+fn a_main_terminal_joined_into_a_block_is_an_ordinary_one() {
+    let mut s = demo_session();
+    let ids: Vec<u64> = strips::terminals(s.project().unwrap(), "-X1").iter().map(|t| t.id).collect();
+    run(&mut s, "set_main_terminals", json!({ "strip": "-X1", "ids": [ids[0], ids[1], ids[2]] })).unwrap();
+    let joined = run(&mut s, "join_terminals", json!({ "strip": "-X1", "ids": [ids[0], ids[1]] })).unwrap();
+    assert_eq!(joined["areas"].as_array().unwrap().iter().map(|a| a["terminals"].clone()).collect::<Vec<_>>(), [json!(["1", "2"]), json!(["3", "PE"])]);
+    assert!(joined["level_problems"].as_array().unwrap().iter().all(|p| !p.as_str().unwrap().contains("area")), "{}", joined["level_problems"]);
+}
+
 /// The levels of a block that share a designation cannot stand side by side: they would be one terminal.
 #[test]
 fn levels_of_one_designation_are_not_split_into_one_terminal() {
@@ -685,4 +696,28 @@ fn levels_of_one_designation_are_not_split_into_one_terminal() {
     let split = run(&mut s, "split_terminals", json!({ "strip": "-X1", "ids": ids })).unwrap();
     assert_eq!(split["blocks"], json!([["1"], ["2"], ["3"], ["4"], ["5"], ["6"]]));
     assert_eq!(split["jumper_links"], json!([{ "a": "1", "b": "4", "kind": "plug_in" }, { "a": "3", "b": "6", "kind": "wire" }]));
+}
+
+/// Roadmap F08.5: main terminals and the parts of their areas through the commands, down to the bill of materials.
+#[test]
+fn an_area_has_a_part_of_its_own() {
+    use crate::builtin::step_testing::step;
+    let mut s = demo_session();
+    let bill = |s: &mut Session| {
+        let list = run(s, "list_bill_of_materials", json!({})).unwrap();
+        list.to_string().matches("GEN.TB-DISC-4").count()
+    };
+    let none = bill(&mut s);
+    let ids: Vec<u64> = strips::terminals(s.project().unwrap(), "-X1").iter().map(|t| t.id).collect();
+    run(&mut s, "set_main_terminals", json!({ "strip": "-X1", "ids": [ids[1], ids[2]] })).unwrap();
+    let out = run(&mut s, "set_area_part", json!({ "strip": "-X1", "id": ids[1], "part": "GEN.TB-DISC-4" })).unwrap();
+    assert_eq!((&out["main_terminals"], &out["areas"][1]["part"], &out["areas"][1]["terminals"], &out["areas"][1]["open"]), (&json!(true), &json!("GEN.TB-DISC-4"), &json!(["2"]), &json!(0)));
+    assert!(bill(&mut s) > none);
+    assert!(run(&mut s, "set_area_part", json!({ "strip": "-X1", "id": 999_999, "part": "" })).is_err());
+    let off = run(&mut s, "set_strip", json!({ "strip": "-X1", "main_terminals": false })).unwrap();
+    assert_eq!((off["areas"].as_array().unwrap().len(), &off["main_terminals"]), (1, &json!(false)));
+    assert_eq!(bill(&mut s), none);
+    let (p, prj) = (crate::Plugins::new(Vec::<String>::new()), openecraft_core::sample::demo_project());
+    let prj = step(&p, &prj, "set_area_part", json!({ "strip": "-X1", "id": ids[0], "part": "GEN.TB-2.5" }), true, &[]);
+    step(&p, &prj, "set_main_terminals", json!({ "strip": "-X1", "ids": [ids[0]], "main": false }), true, &[]);
 }

@@ -93,6 +93,7 @@ A large text across every page, e.g. DRAFT while a revision is being prepared; t
 A level on top of the highest one	Egy szint a legfelső fölé
 A local file opens locally, a server project is opened on the project server again	A helyi fájl helyben nyílik meg, a kiszolgálóprojekt újra a projektkiszolgálón nyílik meg
 A local file or a project on the project server	Helyi fájl vagy projekt a projektkiszolgálón
+A main terminal begins an area of the strip that reaches to the next one: a device on the rail that can have a part of its own	A fő sorkapocs a léc egy tartományát kezdi, amely a következőig tart: a sínen lévő készülék, amelynek saját alkatrésze lehet
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	A mozgás az, amit az áramkör mozgat: a henger kijár, amíg a szelepe be van kapcsolva, a munkadarab halad, amíg a motor jár. A helyzetkapcsolók az út egy szakaszán vannak működtetve.
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Szerelősík távtartókon: kattintson a 3D nézetben a szerelőlapra vagy a szekrény egyik falára (vagy a megjelenített felületre), hogy elé kerüljön, majd a fogantyúk húzásával mozgassa
 A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	A projektkiszolgáló által ismert név (a bejelentkezett felhasználó vagy a hozzá beírt felhasználónév) írja alá a megjegyzéseket, jelöléseket, jóváhagyásokat és új revíziókat, és ezt a nevet hasonlítja össze a jóváhagyókkal. Enélkül a fenti név íródik be; anélkül a számítógép fiókneve vagy a projekt létrehozója.
@@ -283,6 +284,8 @@ Approving needs an approver; you are \"{}\".	Jóváhagyni csak jóváhagyó tud;
 Arc	Ív
 Archive and version	Archívum és verzió
 Archive project…	Projekt archiválása…
+Area {}	{} tartomány
+Area {} to {}	Tartomány: {}–{}
 Arrange	Elrendezés
 Array	Mező
 Arrow at the end	Nyíl a végén
@@ -1670,6 +1673,8 @@ Macro…	Makró…
 Main earthing busbar	Fő földelősín
 Main part of the device	Az eszköz fő alkatrésze
 Main working window	Fő munkaablak
+Make main terminals	Átalakítás fő sorkapcsokká
+Make ordinary terminals	Átalakítás közönséges sorkapcsokká
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Saját kimutatások készítése formátumokból: az objektumok, szűrő, csoportok, rendezések és oszlopok, előnézettel
 Make the selected elements of this project equal to the compared ones	A projekt kijelölt elemeinek az összehasonlítottakhoz igazítása
 Maker	Gyártó
@@ -2240,6 +2245,7 @@ Part number of the stand-offs for the bill of materials; empty: the stand-off of
 Part of the device by position	Az eszköz alkatrésze pozíció szerint
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Csak az oldaljelölés része (=A1+CAB1&EFS/3): a készülékek nem öröklik. Kikapcsolása eltávolítja a kódjait
 Part of the profile: generic types or parts from the parts store	A profil alkatrésze: általános típusok vagy alkatrészek az alkatrész-törzsadatbázisból
+Part of the strip	A léc alkatrésze
 Part of this function	Ennek a funkciónak az alkatrésze
 Part prices	Cikkárak
 Part selection from the parts database	Alkatrész kiválasztása az alkatrész-adatbázisból
@@ -3290,6 +3296,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	A makró felülírt kézzel módosított értékeket: {}
 The macro {} does not hold a whole page	A(z) {} makró nem tartalmaz teljes oldalt
 The main project is closed: nothing can be copied into it.	A fő projekt be van zárva: semmi sem másolható bele.
+The main terminals divide the strip into areas with parts of their own; without it the strip is one device with its own parts	A fő sorkapcsok saját alkatrészekkel rendelkező tartományokra osztják a lécet; enélkül a léc egyetlen készülék a saját alkatrészeivel
 The merge or update of a branch of {} needs your answer in the Project branches pane	A(z) {} egyik ágának egyesítése vagy frissítése válaszra vár a Project branches panelen
 The messages are those of an earlier state: check the project again before exporting them	Az üzenetek egy korábbi állapotra vonatkoznak: exportálás előtt ellenőrizze újra a projektet
 The messages of the project check go along with the request	A projektellenőrzés üzenetei a kéréssel együtt mennek
@@ -3584,6 +3591,7 @@ Use as my default	Használat saját alapértékként
 Use as project default	Használat projekt-alapértelmezésként
 Use for all pages	Használat az összes oldalhoz
 Use key	Kulcs használata
+Use main terminals	Fő sorkapcsok használata
 Use the project's list	A projekt listájának használata
 Use the title bar of the system	A rendszer címsorának használata
 Used by {} pages	{} oldal használja
@@ -4089,6 +4097,7 @@ x {}, z {}	x {}, z {}
 {} on released pages were left as they are	{} a kiadott oldalakon változatlan maradt
 {} on {}	{} – {}
 {} on {}: {}	{} ezen: {}: {}
+{} open templates	{} nyitott sablon
 {} options switched	{} opció átkapcsolva
 {} pages copied to {}	{} oldal átmásolva ide: {}
 {} pages copied to {}, with 1 definition it lacked	{} oldal átmásolva ide: {}, 1 ott hiányzó definícióval együtt

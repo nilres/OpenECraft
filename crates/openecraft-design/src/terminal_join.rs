@@ -60,6 +60,7 @@ fn set_blocks(prj: &mut Project, strip: &str, blocks: &[Vec<Terminal>], groups: 
         let moved: Vec<bool> = order.iter().map(|t| groups.iter().flatten().any(|m| m.id == t.id)).collect();
         strips::store_order(prj, &order.iter().map(|t| (t.page, t.sym)).collect::<Vec<_>>(), &moved);
     }
+    strips::areas::settle(prj, strip);
     Ok(())
 }
 

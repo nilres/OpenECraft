@@ -151,6 +151,7 @@ A local file opens locally, a server project is opened on the project server aga
 A local file or a project on the project server	Paikallinen tiedosto tai projektipalvelimen projekti
 A machine translation is already running	Konekäännös on jo käynnissä
 A made-up value here could let a check pass that must not	Tässä keksitty arvo voi päästää läpi tarkistuksen, jonka ei pitäisi läpäistä
+A main terminal begins an area of the strip that reaches to the next one: a device on the rail that can have a part of its own	Pääriviliitin aloittaa riman alueen, joka ulottuu seuraavaan: kiskolla oleva laite, jolla voi olla oma osa
 A manufacturer for each role, from the catalogs with matching parts. A role it cannot fill takes a generic part, listed in the summary.	Valmistaja kullekin tehtävälle luetteloista, joissa on sopivia osia. Tehtävään, jota valmistaja ei kata, valitaan yleisosa, joka näkyy yhteenvedossa.
 A merge is under way	Yhdistäminen on käynnissä
 A merge of git waits in the folder of the project: finish it or take it back in the Git pane. Your changes are kept and written afterwards	Projektikansiossa odottaa git-yhdistäminen: viimeistele se tai peruuta se Git-paneelissa. Muutoksesi säilytetään ja kirjoitetaan sen jälkeen
@@ -435,6 +436,8 @@ Approving needs an approver; you are \"{}\".	Hyväksyminen edellyttää hyväksy
 Arc	Kaari
 Archive and version	Arkisto ja versio
 Archive project…	Arkistoi projekti…
+Area {}	Alue {}
+Area {} to {}	Alue {}–{}
 Arrange	Järjestä
 Arrangement of {}	Sijoittelu: {}
 Array	Kenttä
@@ -2441,6 +2444,8 @@ Main part of the device	Laitteen pääosa
 Main working window	Päätyöikkuna
 Make an empty repository at GitHub or another server first, and enter its address here. Nothing is sent yet	Luo ensin tyhjä tietovarasto GitHubiin tai muulle palvelimelle ja syötä sen osoite tähän. Mitään ei lähetetä vielä
 Make it mine	Ota omaksi
+Make main terminals	Tee pääriviliittimiksi
+Make ordinary terminals	Tee tavallisiksi riviliittimiksi
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Tee omia raportteja muodoista: kohteet, suodatin, ryhmät, lajittelut ja sarakkeet, esikatselulla
 Make rooms	Luo tilat
 Make the pull request	Luo pull request
@@ -3224,6 +3229,7 @@ Part number of the stand-offs for the bill of materials; empty: the stand-off of
 Part of the device by position	Laitteen osa sijainnin mukaan
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Vain osa sivun tunnusta (=A1+CAB1&EFS/3): laitteet eivät peri sitä. Poiskytkentä poistaa sen koodit
 Part of the profile: generic types or parts from the parts store	Profiilin osa: yleiset tyypit tai osarekisterin osat
+Part of the strip	Riman osa
 Part of this function	Tämän toiminnon osa
 Part prices	Osien hinnat
 Part row {}	Osarivi {}
@@ -4802,6 +4808,7 @@ The macro {} does not hold a whole page	Makro {} ei sisällä koko sivua
 The macro {} uses {} property definitions the project does not have:	Makro {} käyttää {} ominaisuusmääritystä, joita projektissa ei ole:
 The macro's own drawing: save the selection or the page as a macro of the same name to replace it	Makron oma piirustus: tallenna valinta tai sivu samannimisenä makrona korvataksesi sen
 The main project is closed: nothing can be copied into it.	Pääprojekti on suljettu: siihen ei voi kopioida mitään.
+The main terminals divide the strip into areas with parts of their own; without it the strip is one device with its own parts	Pääriviliittimet jakavat riman alueisiin, joilla on omat osat; ilman tätä rima on yksi laite, jolla on omat osat
 The master library could not be read: {}	Pääkirjastoa ei voitu lukea: {}
 The master library has newer library items: check them before you synchronize	Pääkirjastossa on uudempia kirjastokohteita: tarkista ne ennen synkronointia
 The master library of the standard {} could not be read: {}	Standardin {} pääkirjastoa ei voitu lukea: {}
@@ -5283,6 +5290,7 @@ Use for the whole strip	Käytä koko riviliitinrimassa
 Use for this terminal	Käytä tälle riviliittimelle
 Use for {} terminals	Käytä {} riviliittimelle
 Use key	Käytä avainta
+Use main terminals	Käytä pääriviliittimiä
 Use plugin default	Käytä laajennuksen oletusta
 Use saved sign-in	Käytä tallennettua kirjautumista
 Use the project's list	Käytä projektin luetteloa
@@ -5978,6 +5986,7 @@ x {}, z {}	x {}, z {}
 {} on released pages were left as they are	{} vapautetuilla sivuilla jätettiin ennalleen
 {} on {}	{} palvelimella {}
 {} on {}: {}	{} kohteessa {}: {}
+{} open templates	{} avointa mallia
 {} options switched	{} vaihtoehtoa kytketty
 {} pages copied	{} sivua kopioitu
 {} pages copied to {}	{} sivua kopioitu kohteeseen {}
