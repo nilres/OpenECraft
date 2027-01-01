@@ -59,7 +59,11 @@ fn keys_along(points: &[V3], cell: f32) -> Vec<Key> {
     let mut keys: Vec<Key> = Vec::new();
     for s in points.windows(2) {
         let len = ((s[1][0] - s[0][0]).powi(2) + (s[1][1] - s[0][1]).powi(2) + (s[1][2] - s[0][2]).powi(2)).sqrt();
-        let steps = (len / (cell * 0.5)).ceil().max(1.0) as usize;
+        // One too long for that (at an absurd place) would fall into rows of a few cells: only its ends.
+        let steps = match super::grid::pieces(len, cell * 0.5) {
+            super::grid::MAX_PIECES => 1,
+            steps => steps,
+        };
         for k in 0..=steps {
             let t = k as f32 / steps as f32;
             let q = key_of([0, 1, 2].map(|j| s[0][j] + (s[1][j] - s[0][j]) * t), cell);
@@ -74,7 +78,7 @@ fn keys_along(points: &[V3], cell: f32) -> Vec<Key> {
 /// The edges between neighbouring cells along the keys (only neighbours along one
 /// axis: no jumps).
 fn edges_along(keys: &[Key]) -> impl Iterator<Item = Edge> + '_ {
-    keys.windows(2).filter(|w| (0..3).map(|j| (w[0][j] - w[1][j]).abs()).sum::<i32>() == 1).map(|w| (w[0].min(w[1]), w[0].max(w[1])))
+    keys.windows(2).filter(|w| (0..3).map(|j| u64::from(w[0][j].abs_diff(w[1][j]))).sum::<u64>() == 1).map(|w| (w[0].min(w[1]), w[0].max(w[1])))
 }
 
 /// The edges between consecutive cells with what runs along them (the owners of the
@@ -194,7 +198,7 @@ pub fn way_of(bundle: &Bundle, items: &[RoutedItem], cell: f32) -> (Option<usize
             run.clear();
         };
         for s in points.windows(2) {
-            let steps = (dist(s[0], s[1]) / (cell * 0.5)).ceil().max(1.0) as usize;
+            let steps = super::grid::pieces(dist(s[0], s[1]), cell * 0.5);
             for k in 0..=steps {
                 let q = add(s[0], scale(sub(s[1], s[0]), k as f32 / steps as f32));
                 if on.contains(&key_of(q, cell)) {
@@ -219,7 +223,7 @@ pub fn tie_points(way: &[V3], margin: f32, pitch: f32) -> Vec<V3> {
         if room < 0.0 || pitch <= 0.0 {
             continue;
         }
-        let n = (room / pitch).ceil() as usize + 1;
+        let n = if room > 0.0 { super::grid::pieces(room, pitch) + 1 } else { 1 };
         let along = norm(sub(s[1], s[0]));
         for k in 0..n {
             let t = if n == 1 { room / 2.0 } else { room * k as f32 / (n - 1) as f32 };
@@ -2394,31 +2398,33 @@ fn spikes(at: &[V3], was: &[V3], reach: f32) -> Vec<usize> {
 /// Boxes by the cells of a grid they reach into, to find those around a point.
 struct BoxGrid {
     cells: HashMap<[i32; 3], Vec<u32>>,
+    edge: f32,
 }
 
-/// Edge (mm) of the cells of a [`BoxGrid`].
+/// Edge (mm) of the cells of a [`BoxGrid`], longer for boxes of an absurd size ([`super::grid::box_edge`]).
 const BOX_CELL: f32 = 100.0;
 
 impl BoxGrid {
     fn new(boxes: &[(V3, V3)]) -> BoxGrid {
         let mut cells: HashMap<[i32; 3], Vec<u32>> = HashMap::new();
+        let edge = super::grid::box_edge(BOX_CELL, boxes.iter().copied());
         for (i, (lo, hi)) in boxes.iter().enumerate() {
-            for c in cells_of(*lo, *hi) {
+            for c in cells_of(*lo, *hi, edge) {
                 cells.entry(c).or_default().push(i as u32);
             }
         }
-        BoxGrid { cells }
+        BoxGrid { cells, edge }
     }
 
     /// The boxes reaching into the cell of `p` (all that may contain it).
     fn at(&self, p: V3) -> &[u32] {
-        self.cells.get(&p.map(|v| (v / BOX_CELL).floor() as i32)).map_or(&[], Vec::as_slice)
+        self.cells.get(&p.map(|v| (v / self.edge).floor() as i32)).map_or(&[], Vec::as_slice)
     }
 }
 
-/// The cells of a [`BoxGrid`] a box reaches into.
-fn cells_of(lo: V3, hi: V3) -> impl Iterator<Item = [i32; 3]> {
-    let key = |v: f32| (v / BOX_CELL).floor() as i32;
+/// The cells of `edge` mm of a [`BoxGrid`] a box reaches into.
+fn cells_of(lo: V3, hi: V3, edge: f32) -> impl Iterator<Item = [i32; 3]> {
+    let key = move |v: f32| (v / edge).floor() as i32;
     cells((lo.map(key), hi.map(key)))
 }
 
@@ -2451,7 +2457,7 @@ fn samples(strands: &[Strand], obstacles: &[(V3, V3)]) -> Samples {
         for (k, &q) in st.points.iter().enumerate() {
             let a = if k == 0 { q } else { st.points[k - 1] };
             let len = dist(a, q);
-            let n = if k == 0 { 1 } else { (len / step).ceil().max(1.0) as usize };
+            let n = if k == 0 { 1 } else { super::grid::pieces(len, step) };
             for i in 1..=n {
                 let t = i as f32 / n as f32;
                 let p = add(a, scale(sub(q, a), t));

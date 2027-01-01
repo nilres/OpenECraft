@@ -119,6 +119,7 @@ Align top	Justera överkant
 All aspects (with product)	Alla aspekter (med produkt)
 All devices of page {} are in the schematic already	Alla apparater på sidan {} finns redan i kretsschemat
 All symbols of the library instead of those the project uses	Alla symboler i biblioteket i stället för dem som projektet använder
+American wire gauge	Amerikanskt trådmått (AWG)
 Ammeter	Amperemeter
 Ammeter, reactive current	Amperemeter, reaktiv ström
 Ampere	Ampere
@@ -925,9 +926,12 @@ Hose {} – {} without length	Slang {} – {} utan längd
 Hose {} – {}: length {} m shorter than the routed {} m	Slang {} – {}: längden {} m är kortare än de dragna {} m
 Hose {}: different media on its wires ({})	Slang {}: olika medier på dess ledningar ({})
 Hose {}: different nominal sizes on its wires ({})	Slang {}: olika nominella storlekar på dess ledningar ({})
+Hose {}: fitting {} ({}) does not fit its size {}	Slang {}: koppling {} ({}) passar inte till dess storlek {}
+Hose {}: fitting {} ({}) does not fit port {} ({})	Slang {}: koppling {} ({}) passar inte till port {} ({})
 Hose {}: length {} m shorter than its 3D route of {} m	Slang {}: längden {} m är kortare än dess 3D-dragning på {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Slang {}: tryckledning {} ansluten till retur / avluft {}
 Hose {}: rated for {} bar, operating pressure {} bar	Slang {}: dimensionerad för {} bar, drifttryck {} bar
+Hose {}: size {} does not fit port {} ({})	Slang {}: storlek {} passar inte till port {} ({})
 Hoses	Slangar
 Hour	Timme
 Hour meter	Drifttidsmätare
@@ -977,7 +981,6 @@ Inductive sensor, 2-wire	Induktiv givare, 2-tråds
 Inductive sensor, 3-wire	Induktiv givare, 3-tråds
 Inductor	Induktor
 Inductor, choke	Induktor, drossel
-Info	Information
 Initial value	Startvärde
 Inner wall	Innervägg
 Inner wall {}, side {}	Innervägg {}, sida {}
@@ -2485,6 +2488,7 @@ This computer keeps no record of its working copies	Den här datorn för inget r
 This format needs a page	Det här formatet kräver en sida
 This is subproject {} of {}	Det här är delprojekt {} av {}
 This project is not a subproject	Det här projektet är inte ett delprojekt
+Thousand circular mils	Tusen circular mils
 Through hole	Genomgående hål
 Through hole with nut	Genomgående hål med mutter
 Through-beam receiver, 3-wire	Envägsfotocell, mottagare, 3-tråds
@@ -3165,7 +3169,10 @@ yellow	gul
 {}: there is no letter-code class {}	{}: det finns ingen bokstavskodsklass {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: detta är den enda placeringen av huvudfunktionen; flytta rollen med set_main_function eller ta bort apparaten med delete_device
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: spänningsfallet kontrollerat med {} A, den högsta strömmen enligt märkströmmarna för {} och skyddsapparaten före
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: spänningsfall från matningen till {} inte verifierat: {} % om lasterna drar sin högsta ström, över {} %
 {}: voltage drop {} V ({} %) above {} %	{}: spänningsfall {} V ({} %) över {} %
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{}: spänningsfall {} V ({} %) från matningen till {}, över de {} % som NFPA 70 rekommenderar totalt (rekommendation, inget krav): {} % i denna kabel, {} % i {}
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{}: spänningsfall {} V ({} %) från matningen till {}, över {} %: {} % i denna kabel, {} % i {}
 {}: wire colour {} differs from the potential definition ({})	{}: ledarfärg {} avviker från potentialdefinitionen ({})
 {}: wire without core designation	{}: ledning utan ledarbeteckning
 {}: {} ({})	{}: {} ({})
@@ -3193,6 +3200,7 @@ yellow	gul
 {}: {} is not a number	{}: {} är inget tal
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} är inte avsedd för väggmontage, montera den på en skena
 {}: {} is not one of its choices	{}: {} är inte ett av dess val
+{}: {} is too large (at most {})	{}: {} är för stort (högst {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} ligger {} … {} mm över golvet, tillåtet {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg på {} överskrider dess bärförmåga på {} kg
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} släpper igenom {} A²s vid {} kA, samlingsskensystemet {} tål {} A²s

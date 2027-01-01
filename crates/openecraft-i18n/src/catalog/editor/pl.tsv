@@ -808,6 +808,7 @@ Delete the group	Usuń grupę
 Delete the layer; its items move to the default layer	Usuń warstwę; jej elementy zostaną przeniesione na warstwę domyślną
 Delete the property and all its values	Usuń właściwość wraz ze wszystkimi wartościami
 Delete the symbol {}?	Usunąć symbol {}?
+Delete this view	Usuń ten widok
 Delete this workspace	Usuń ten obszar roboczy
 Delete variant	Usuń wariant
 Delete zone	Usuń strefę
@@ -1810,6 +1811,7 @@ New enclosure	Nowa obudowa
 New enclosure in this room…	Nowa obudowa w tym pomieszczeniu…
 New enclosure like this one	Nowa obudowa taka jak ta
 New enclosure…	Nowa obudowa…
+New errors: open the session log	Nowe błędy: otwórz dziennik sesji
 New graphics page	Nowa strona grafiki
 New harness	Nowa wiązka
 New items go onto this layer	Nowe elementy trafiają na tę warstwę
@@ -1927,6 +1929,7 @@ No report pages to output	Brak stron raportów do wyprowadzenia
 No revision yet. Changes are tracked from the first revision on.	Brak rewizji. Zmiany są śledzone od pierwszej rewizji.
 No rooms: draw the rooms in the layout space and place luminaires on their ceilings	Brak pomieszczeń: narysuj pomieszczenia w obszarze zabudowy i umieść oprawy na ich sufitach
 No routed wires: place the devices in the panel layout.	Brak poprowadzonych przewodów: umieść urządzenia w zabudowie szafy.
+No saved views yet.	Brak zapisanych widoków.
 No saved workspaces yet.	Brak zapisanych obszarów roboczych.
 No segments yet: add one, or import a CSV / Excel file.	Brak segmentów: dodaj segment lub zaimportuj plik CSV / Excel.
 No segments yet: draw them in the plant layout.	Brak odcinków: narysuj je na planie instalacji.
@@ -2698,6 +2701,7 @@ Save the box content as the macro in the library	Zapisz zawartość ramki jako m
 Save to project server	Zapisz na serwerze projektów
 Save to project server: {}	Zapisz na serwerze projektów: {}
 Save to project server: {} – the connection is lost, saving tries again	Zapisz na serwerze projektów: {} – połączenie zostało utracone, zapis spróbuje ponownie
+Save view	Zapisz widok
 Save workspace	Zapisz obszar roboczy
 Save workspace…	Zapisz obszar roboczy…
 Saved in the browser	Zapisano w przeglądarce
@@ -2705,6 +2709,7 @@ Saved in {}, where the command line finds it too	Zapisano w {}, gdzie znajdzie g
 Saved the properties of {} (revision {})	Zapisano właściwości {} (rewizja {})
 Saved to	Zapisano w
 Saved to the project server (revision {})	Zapisano na serwerze projektów (rewizja {})
+Saved views	Zapisane widoki
 Saved workspaces	Zapisane obszary robocze
 Saved {}, but the changes of another program could not be read: {}	Zapisano {}, ale nie udało się odczytać zmian innego programu: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	Zapisano {}. Inny program zmienił w międzyczasie pliki projektu ({}): projekt został ponownie wczytany z tymi zmianami
@@ -2806,6 +2811,7 @@ Server project properties	Właściwości projektu z serwera
 Server type	Typ serwera
 Servers	Serwery
 Service space in front	Przestrzeń serwisowa z przodu
+Session log	Dziennik sesji
 Set base point	Ustaw punkt bazowy
 Set by hand	Ustaw ręcznie
 Set length	Zadana długość
@@ -3496,6 +3502,7 @@ UGR at most {}	UGR co najwyżej {}
 UGR {}, at most {}	UGR {}, co najwyżej {}
 UI scale	Skala interfejsu
 UTC {} h	UTC {} h
+UTC; first at {}	UTC; najpierw o {}
 Understood	Rozumiem
 Undo brings it back.	Cofnij przywróci go.
 Undo list	Lista cofania
@@ -3591,6 +3598,7 @@ Wall {}: moved by {}	Ściana {}: przesunięta o {}
 Wall-mounted part	Artykuł naścienny
 Walls	Ściany
 Walls and ceiling	Ściany i sufit
+Warnings and errors	Ostrzeżenia i błędy
 Weather	Pogoda
 Weather file …	Plik pogodowy …
 Web at cutouts	Mostek przy wycięciach
@@ -3605,6 +3613,7 @@ What it may do	Co może robić
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Do czego służą jego urządzenia (IEC 81346-2): nadaje im litery schematu projektu i pozwala kontroli porównać ich oznaczenia
 What should be checked or changed?	Co należy sprawdzić lub zmienić?
 What the copy holds	Zawartość kopii
+What the program told since it was started: messages, warnings and errors with their time	Co program zgłosił od uruchomienia: komunikaty, ostrzeżenia i błędy z ich czasem
 What waited for the files of the project was not done: another project or branch is shown there now	To, co czekało na pliki projektu, nie zostało wykonane: jest tam teraz pokazany inny projekt lub inna gałąź
 What waited for the files of the project was not done: the window closes	To, co czekało na pliki projektu, nie zostało wykonane: okno jest zamykane
 What's new in OpenECraft {}	Nowości w OpenECraft {}

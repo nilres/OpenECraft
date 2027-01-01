@@ -412,6 +412,33 @@ fn the_voltage_drop_recommended_is_no_requirement() {
     assert!(about(&k).iter().any(|i| i.0 == Severity::Error && i.1.starts_with("-W1: 14 AWG carries 15 A, the load -M1 of 14 A needs 17.5 A")));
 }
 
+/// 14 A over 12 AWG, 9.6 V for 60 m: two cables of 80 m have 2.8 % of 460 V each, below the 3 % recommended for one, and
+/// together more than the 5 % recommended from the supply on.
+#[test]
+fn the_voltage_drop_recommended_in_total_counts_over_cables_in_series() {
+    use openecraft_core::model::potentials::PotentialKind;
+    let mut k = us();
+    let x = k.sym("cb3", 100.0, 40.0, "-Q1", "");
+    let m = k.sym("motor3", 100.0, 200.0, "-M1", "");
+    for (i, (((line, load), u), core)) in POLES.into_iter().zip(["U1", "V1", "W1"]).zip(["1", "2", "3"]).enumerate() {
+        let at = k.prj.symbol("cb3").unwrap().pin_world(2 * i + 1, p(100.0, 40.0), 0, false);
+        let l = k.sym(["pot_l1", "pot_l2", "pot_l3"][i], at.x, 10.0, "", ["L1", "L2", "L3"][i]);
+        k.wire((l, ""), (x, line));
+        let t = k.sym("term", at.x, 120.0, "-X1", core);
+        k.prj.pages[0].symbols.last_mut().unwrap().pins = vec!["in".into(), "out".into()];
+        k.core((x, load), (t, "in"), "-W1", core);
+        k.core((t, "out"), (m, u), "-W2", core);
+    }
+    k.prj.potentials.iter_mut().filter(|d| d.kind == PotentialKind::L).for_each(|d| d.voltage = "480 V".into());
+    k.cable("-W1", "1 2 3 GNYE", "12 AWG", 80.0);
+    k.cable("-W2", "1 2 3 GNYE", "12 AWG", 80.0);
+    k.part("-M1", FnKind::Motor3, "U1 V1 W1", |p| (p.power, p.voltage, p.current) = ("10 hp".into(), "460 V".into(), "14 A".into()));
+    let about = |k: &Kit| found(k).into_iter().filter(|i| i.1.contains("voltage drop")).collect::<Vec<_>>();
+    assert_eq!(about(&k), [(Severity::Warning, "-W2: voltage drop 25.6 V (5.6 %) from the supply to -M1, above the 5 % NFPA 70 recommends in total (a recommendation, not a requirement): 2.8 % in this cable, 2.8 % in -W1".into())]);
+    k.prj.cables[0].length = 60.0;
+    assert_eq!(about(&k), []);
+}
+
 /// What the next steps bring is said, once for each drive and transformer, however large the wires are.
 #[test]
 fn drives_and_transformers_never_pass_silently() {

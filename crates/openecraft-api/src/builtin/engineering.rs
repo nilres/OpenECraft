@@ -314,6 +314,8 @@ fn electrical_sizing(prj: &Project, _: &Args) -> Result<Value, String> {
                 "three_phase": d.three_phase,
                 "voltage_drop_v": d.drop.map(|x| x.0),
                 "voltage_drop_percent": d.drop.map(|x| x.1),
+                "voltage_drop_from_supply_percent": d.from_supply().map(|x| x.1),
+                "cables_before": d.line.as_ref().map_or(&[][..], |l| &l.before),
                 "capacity_a": d.ampacity,
                 "needed_a": d.need,
                 "basis": d.basis,
@@ -323,7 +325,7 @@ fn electrical_sizing(prj: &Project, _: &Args) -> Result<Value, String> {
             })
         })
         .collect();
-    Ok(json!({ "too_thin": overloads, "devices_too_large": devices, "not_verified": not_verified, "rests_on_statements": notes, "cables": cables, "voltage_drop_limit_percent": limit.is_finite().then_some(limit), "voltage_drop_recommended_percent": recommended.map(|r| r.branch) }))
+    Ok(json!({ "too_thin": overloads, "devices_too_large": devices, "not_verified": not_verified, "rests_on_statements": notes, "cables": cables, "voltage_drop_limit_percent": limit.is_finite().then_some(limit), "voltage_drop_recommended_percent": recommended.map(|r| r.branch), "voltage_drop_recommended_total_percent": recommended.map(|r| r.total) }))
 }
 
 #[cfg(test)]

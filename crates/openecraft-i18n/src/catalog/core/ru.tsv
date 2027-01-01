@@ -119,6 +119,7 @@ Align top	Выровнять по верхнему краю
 All aspects (with product)	Все аспекты (с изделием)
 All devices of page {} are in the schematic already	Все устройства листа {} уже есть на схеме
 All symbols of the library instead of those the project uses	Все символы библиотеки вместо тех, что используются в проекте
+American wire gauge	Американский калибр проводов (AWG)
 Ammeter	Амперметр
 Ammeter, reactive current	Амперметр реактивного тока
 Ampere	Ампер
@@ -923,9 +924,12 @@ Hose {} – {} without length	Шланг {} – {} без длины
 Hose {} – {}: length {} m shorter than the routed {} m	Шланг {} – {}: длина {} м меньше проложенной ({} м)
 Hose {}: different media on its wires ({})	Шланг {}: разные среды на его проводах ({})
 Hose {}: different nominal sizes on its wires ({})	Шланг {}: разные условные проходы на его проводах ({})
+Hose {}: fitting {} ({}) does not fit its size {}	Шланг {}: фитинг {} ({}) не подходит к его размеру {}
+Hose {}: fitting {} ({}) does not fit port {} ({})	Шланг {}: фитинг {} ({}) не подходит к порту {} ({})
 Hose {}: length {} m shorter than its 3D route of {} m	Шланг {}: длина {} м меньше его 3D-трассы ({} м)
 Hose {}: pressure line {} connected to return / exhaust {}	Шланг {}: напорная линия {} соединена с возвратом / выпуском {}
 Hose {}: rated for {} bar, operating pressure {} bar	Шланг {}: рассчитан на {} bar, рабочее давление {} bar
+Hose {}: size {} does not fit port {} ({})	Шланг {}: размер {} не подходит к порту {} ({})
 Hoses	Шланги
 Hour	Час
 Hour meter	Счётчик моточасов
@@ -975,7 +979,6 @@ Inductive sensor, 2-wire	Индуктивный датчик, 2-проводны
 Inductive sensor, 3-wire	Индуктивный датчик, 3-проводный
 Inductor	Катушка индуктивности
 Inductor, choke	Катушка индуктивности, дроссель
-Info	Информация
 Initial value	Начальное значение
 Inner wall	Внутренняя стена
 Inner wall {}, side {}	Внутренняя стена {}, сторона {}
@@ -2482,6 +2485,7 @@ This computer keeps no record of its working copies	Этот компьютер 
 This format needs a page	Для этого формата нужен лист
 This is subproject {} of {}	Это подпроект {} проекта {}
 This project is not a subproject	Этот проект не является подпроектом
+Thousand circular mils	Тысяча круговых милов
 Through hole	Сквозное отверстие
 Through hole with nut	Сквозное отверстие с гайкой
 Through-beam receiver, 3-wire	Приёмник оптического датчика на просвет, 3-проводный
@@ -3159,7 +3163,10 @@ yellow	жёлтый
 {}: there is no letter-code class {}	{}: класса буквенного кода {} нет
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: это единственное размещение главной функции; передайте роль с помощью set_main_function или удалите устройство с помощью delete_device
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: падение напряжения проверено при {} A, наибольшем токе по номинальным токам {} и вышестоящего защитного аппарата
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: падение напряжения от ввода питания до {} не проверено: {} %, если нагрузки потребляют наибольший ток, выше {} %
 {}: voltage drop {} V ({} %) above {} %	{}: падение напряжения {} V ({} %) выше {} %
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{}: падение напряжения {} V ({} %) от ввода питания до {}, выше {} %, рекомендуемых NFPA 70 в сумме (рекомендация, не требование): {} % в этом кабеле, {} % в {}
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{}: падение напряжения {} V ({} %) от ввода питания до {}, выше {} %: {} % в этом кабеле, {} % в {}
 {}: wire colour {} differs from the potential definition ({})	{}: цвет провода {} отличается от определения потенциала ({})
 {}: wire without core designation	{}: провод без обозначения жилы
 {}: {} ({})	{}: {} ({})
@@ -3187,6 +3194,7 @@ yellow	жёлтый
 {}: {} is not a number	{}: {} не является числом
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} не предназначен для настенного монтажа, установите его на рейку
 {}: {} is not one of its choices	{}: {} не входит в его варианты выбора
+{}: {} is too large (at most {})	{}: {} слишком велико (не более {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} находится на высоте {} … {} мм над полом, допустимо {} … {} мм
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg на {} превышают допустимую нагрузку {} kg
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} пропускает {} A²s при {} kA, система сборных шин {} выдерживает {} A²s

@@ -109,6 +109,7 @@ Align right	오른쪽 맞춤
 Align top	위쪽 맞춤
 All aspects (with product)	모든 측면(제품 포함)
 All devices of page {} are in the schematic already	{} 페이지의 모든 장치가 이미 회로도에 있습니다
+American wire gauge	미국 전선 규격(AWG)
 Ammeter	전류계
 Ammeter, reactive current	전류계, 무효 전류
 Ampere	암페어
@@ -882,9 +883,12 @@ Hose {} – {} without length	길이 없는 호스 {} – {}
 Hose {} – {}: length {} m shorter than the routed {} m	호스 {0} – {1}: 길이 {2} m가 배선 경로 {3} m보다 짧음
 Hose {}: different media on its wires ({})	호스 {}: 전선마다 매체가 다름({})
 Hose {}: different nominal sizes on its wires ({})	호스 {}: 전선마다 호칭경이 다름({})
+Hose {}: fitting {} ({}) does not fit its size {}	호스 {}: 피팅 {}({})이(가) 호스 크기 {}에 맞지 않습니다
+Hose {}: fitting {} ({}) does not fit port {} ({})	호스 {}: 피팅 {}({})이(가) 포트 {}({})에 맞지 않습니다
 Hose {}: length {} m shorter than its 3D route of {} m	호스 {0}: 길이 {1} m가 3D 경로 {2} m보다 짧음
 Hose {}: pressure line {} connected to return / exhaust {}	호스 {0}: 압력 라인 {1}이(가) 리턴 / 배기 {2}에 연결됨
 Hose {}: rated for {} bar, operating pressure {} bar	호스 {0}: 정격 {1} bar, 작동 압력 {2} bar
+Hose {}: size {} does not fit port {} ({})	호스 {}: 크기 {}이(가) 포트 {}({})에 맞지 않습니다
 Hoses	호스
 Hour	시간
 Hour meter	운전 시간계
@@ -934,7 +938,6 @@ Inductive sensor, 2-wire	유도형 센서, 2선식
 Inductive sensor, 3-wire	유도형 센서, 3선식
 Inductor	인덕터
 Inductor, choke	인덕터, 초크
-Info	정보
 Initial value	초기값
 Inner wall	내벽
 Inner wall {}, side {}	내벽 {}, {} 면
@@ -2359,6 +2362,7 @@ Thermometer / pyrometer	온도계 / 고온계
 This format needs a page	이 형식에는 페이지가 필요합니다
 This is subproject {} of {}	{1}의 하위 프로젝트 {0}입니다
 This project is not a subproject	이 프로젝트는 하위 프로젝트가 아닙니다
+Thousand circular mils	1000 원형 밀
 Through hole	관통 구멍
 Through hole with nut	너트 체결 관통 구멍
 Through-beam receiver, 3-wire	투과형 수광기, 3선식
@@ -3017,7 +3021,10 @@ yellow	노랑
 {}: there is no letter-code class {}	{}: 문자 코드 클래스 {}이(가) 없습니다
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: 주 기능의 유일한 배치입니다. set_main_function으로 역할을 옮기거나 delete_device로 장치를 삭제하십시오
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: 전압 강하를 {} A로 확인했습니다. 이는 {} 및 상위 보호 장치의 정격 전류에 따른 최대 전류입니다
+{}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{0}: 전원에서 {1}까지의 전압 강하가 확인되지 않음: 최대 전류에서 {2} %로 {3} %를 초과함
 {}: voltage drop {} V ({} %) above {} %	{0}: 전압 강하 {1} V({2} %)가 {3} %를 초과함
+{}: voltage drop {} V ({} %) from the supply to {}, above the {} % NFPA 70 recommends in total (a recommendation, not a requirement): {} % in this cable, {} % in {}	{0}: 전원에서 {3}까지의 전압 강하 {1} V({2} %)가 NFPA 70의 전체 권장값 {4} %를 초과함(권장 사항이며 요구 사항이 아님): 이 케이블에서 {5} %, {7}에서 {6} %
+{}: voltage drop {} V ({} %) from the supply to {}, above {} %: {} % in this cable, {} % in {}	{0}: 전원에서 {3}까지의 전압 강하 {1} V({2} %)가 {4} %를 초과함: 이 케이블에서 {5} %, {7}에서 {6} %
 {}: wire colour {} differs from the potential definition ({})	{0}: 전선 색상 {1}이(가) 전위 정의({2})와 다릅니다
 {}: wire without core designation	{}: 심선 명칭 없는 전선
 {}: {} ({})	{}: {}({})
@@ -3043,6 +3050,7 @@ yellow	노랑
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {}은(는) 장착 레일용이지만 플레이트에 직접 장착되어 있습니다
 {}: {} is not a number	{}: {}은(는) 숫자가 아닙니다
 {}: {} is not one of its choices	{}: {}은(는) 선택 항목에 없습니다
+{}: {} is too large (at most {})	{}: {}이(가) 너무 큽니다 (최대 {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {}이(가) 바닥에서 {} … {} mm 높이에 있습니다. 허용 {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg이(가) {}의 허용 하중 {} kg을 초과합니다
 {}: {} lies in a restricted placing area of the {}	{0}: {1}이(가) {2}의 배치 금지 영역에 있습니다

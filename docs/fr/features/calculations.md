@@ -76,6 +76,20 @@ l'article.
 Un courant de l'article se lit comme `63 A`, `3 x 63 A` ou une plage telle que `10 - 16 A`,
 `10...16 A` ou `10 to 16 A` ; un autre texte est signalé.
 
+**La chute de tension compte de l'alimentation à la charge** : les chutes des câbles en série
+sont additionnées, à travers les bornes, les contacts et les appareils de protection, et
+comparées à la limite. Un message par charge, à son dernier câble, indique la chute totale,
+la part de ce câble et les câbles en amont ; le rapport montre la somme sous *Depuis
+l'alimentation (%)*. De plusieurs chemins vers une charge (étoile-triangle, deux
+alimentations), celui dont la chute est la plus élevée compte. Derrière un bloc
+d'alimentation, un transformateur et un variateur, la somme recommence. Les charges derrière des
+appareils de protection comptent sur les câbles en amont avec le facteur de simultanéité du
+calcul des charges, au plus avec ce que laisse passer l'appareil en amont du câble, et sur
+trois phases comme réparties également ; chacune au moins avec son propre courant. Si seul le
+courant maximal que des charges peuvent absorber est trop élevé, le câble est *Non vérifié*.
+Un câble sans longueur ou section, ou dont le côté alimenté n'est pas connu, n'est pas dans
+la somme.
+
 **Les charges en aval d'un câble sont additionnées**, par conducteur et supposées en service
 en même temps, à travers les bornes, d'autres câbles, les contacts et les contacteurs ; une
 information les nomme et aucun facteur de simultanéité n'est appliqué. Un moteur atteint deux
@@ -133,8 +147,8 @@ personne ne les a comparées aux normes.
 - Les fusibles indiquent leur classe
   dans les données techniques `Fuse class` (`J time-delay`, `J fast`) ; sans la rapidité, la
   limite inférieure compte.
-- Une chute de tension supérieure à 3 % est un avertissement : le NEC le recommande, il ne
-  l'exige pas.
+- Une chute de tension supérieure à 3 % dans un câble, ou à 5 % de l'alimentation à une
+  charge, est un avertissement : le NEC le recommande, il ne l'exige pas.
 - Pas encore couverts, et *non vérifiés* : conducteurs des variateurs (430.122), protection
   des transformateurs (450.5) et, là où ils décident, dérivations, moteurs CC et conducteurs
   étoile-triangle.

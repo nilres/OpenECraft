@@ -75,6 +75,19 @@ den Artikel.
 Ein Strom des Artikels wird als `63 A`, `3 x 63 A` oder Bereich wie `10 - 16 A`,
 `10...16 A` oder `10 to 16 A` gelesen; ein anderer Text wird gemeldet.
 
+**Der Spannungsfall zählt von der Einspeisung bis zur Last**: Die Spannungsfälle von Kabeln
+in Reihe werden addiert, über Klemmen, Kontakte und Schutzeinrichtungen, und mit dem
+Grenzwert verglichen. Eine Meldung je Last, an ihrem letzten Kabel, nennt den gesamten
+Spannungsfall, den Anteil dieses Kabels und die Kabel davor; die Auswertung zeigt die Summe
+als *Ab Einspeisung (%)*. Von mehreren Wegen zu einer Last (Stern-Dreieck, zwei
+Einspeisungen) zählt der mit dem höchsten Spannungsfall. Hinter einem Netzteil, einem
+Transformator und einem Umrichter beginnt die Summe neu. Lasten hinter Schutzeinrichtungen
+zählen auf den Kabeln davor mit dem Gleichzeitigkeitsfaktor der Lastberechnung, höchstens
+mit dem, was die Einrichtung vor dem Kabel durchlässt, und auf drei Außenleitern als
+gleichmäßig verteilt; jede mindestens mit ihrem eigenen Strom. Ist nur der höchste Strom,
+den Lasten aufnehmen können, zu viel, ist das Kabel *Nicht nachgewiesen*. Ein Kabel ohne
+Länge oder Querschnitt oder mit unbekannter Einspeiseseite ist nicht in der Summe.
+
 **Die Lasten hinter einem Kabel werden addiert**, je Leiter und als gleichzeitig in Betrieb
 angenommen, über Klemmen, weitere Kabel, Kontakte und Schütze; eine Information nennt sie,
 ein Gleichzeitigkeitsfaktor wird nicht angewandt. Ein zweimal erreichter Motor (Wendeschütz,
@@ -130,7 +143,7 @@ verglichen.
   und Drehmomentmotoren, Spaltrohrpumpen und nur in Ampere gekennzeichnete Motoren.
 - Sicherungen nennen ihre Klasse in den technischen Daten `Fuse class` (`J time-delay`, `J fast`);
   ohne Angabe der Trägheit zählt der niedrigere Grenzwert.
-- Ein Spannungsfall über 3 % ist eine Warnung: Der NEC empfiehlt es, er fordert es nicht.
+- Ein Spannungsfall über 3 % in einem Kabel oder über 5 % von der Einspeisung bis zu einer Last ist eine Warnung: Der NEC empfiehlt es, er fordert es nicht.
 - Noch nicht abgedeckt, und *nicht nachgewiesen*: Leiter von Antrieben (430.122), der Schutz
   von Transformatoren (450.5) und, wo es davon abhängt, Abzweige, DC-Motoren und Leiter der
   Stern-Dreieck-Schaltung.

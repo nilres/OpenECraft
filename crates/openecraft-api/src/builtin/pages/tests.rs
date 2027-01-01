@@ -558,7 +558,7 @@ fn a_page_named_twice_is_copied_once() {
 fn a_page_number_that_is_too_large_is_not_called_negative() {
     let (p, prj) = setup();
     let refused = |args: Value| p.run(p.command("renumber_pages").unwrap(), &mut prj.clone(), args.as_object().unwrap()).unwrap_err();
-    for (args, why) in [(json!({ "start": 99_999_999_999i64 }), "start must be between"), (json!({ "step": 99_999_999_999i64 }), "step must be between"), (json!({ "start": -1 }), "negative"), (json!({ "step": 0 }), "at least 1")] {
+    for (args, why) in [(json!({ "start": 99_999_999_999i64 }), "start: 99999999999 is too large"), (json!({ "step": 99_999_999_999i64 }), "step: 99999999999 is too large"), (json!({ "start": -1 }), "negative"), (json!({ "step": 0 }), "at least 1")] {
         let err = refused(args);
         assert!(err.contains(why), "{err}");
     }
