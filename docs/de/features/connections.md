@@ -117,6 +117,11 @@ Platzierung gefunden, die Optionen ändern oder die Texte einzeln platzieren.
 Gespeicherte Positionen überstehen Speichern/erneutes Öffnen und verwenden denselben
 Darstellungsweg für den SVG-/PDF-Export.
 
+Ein Kabel, das auf mehreren Seiten gezeichnet ist, nennt unter der Beschriftung jeder seiner
+Definitionslinien, wo seine Linien auf den anderen Seiten stehen, etwa `/2.4`. Die Verweise haben
+das Format der Querverweise des Projekts (mit *Nur den ersten Querverweis je Darstellungsart anzeigen*: der erste davon) und führen mit
+Strg + Klick und als Links der PDF-Datei zur anderen Linie. Ein Kabel auf nur einer Seite zeigt keine.
+
 Um ein Kabel umzubenennen, auf seine Definitionslinie oder Beschriftung rechtsklicken und
 **Kabel umbenennen…** wählen. Dieselbe Aktion steht im Kabelnavigator und in den
 Eigenschaften, die mit F2 oder einem Doppelklick geöffnet werden. Der Dialog markiert das

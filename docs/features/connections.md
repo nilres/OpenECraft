@@ -101,6 +101,11 @@ geometry, cable/core assignments and other pages stay unchanged. If no clear
 placement is found, change the options or place the texts individually. Stored
 positions survive save/reopen and use the same rendering path for SVG/PDF export.
 
+A cable drawn on several pages names below the label of each of its definition lines
+where its lines on the other pages are, as `/2.4`. The references have the format of the
+project's cross references (with *Show only the first cross reference to each representation type*: the first of them) and lead to the other line
+with Ctrl + click and as links of the PDF. A cable drawn on one page shows none.
+
 To rename a cable, right-click its definition line or label and choose **Rename
 cable…**. The same action is in the cable navigator and in the properties opened
 with F2 or a double-click. The dialog selects the full tag: type the new tag and

@@ -1852,7 +1852,7 @@ impl Editor {
 
     /// The cross reference at `q`: the page it leads to and the function it names
     /// there: the counterpart of an interruption point, the contact of a coil, the coil
-    /// of a contact (0 for references to other devices).
+    /// of a contact, another definition line of a cable (0 for references to other devices).
     pub fn link_at(&self, prj: &Project, idx: &Index, page_i: usize, q: P) -> Option<(usize, u64)> {
         let page = &prj.pages[page_i];
         let target = self.linked_page(page.id, q)?;
@@ -1862,6 +1862,9 @@ impl Editor {
                 let def = prj.symbol(&s.sym)?;
                 let links = render::symbol_targets(prj, idx, page_i, &def, s);
                 links.iter().find(|(r, ..)| r.expand(tol).contains(q)).map(|&(_, to, id)| (to, id))
+            }).or_else(|| {
+                let links = page.cable_defs.iter().flat_map(|c| render::cable_reference_targets(prj, idx, page_i, c));
+                links.into_iter().find(|(r, ..)| r.expand(tol).contains(q)).map(|(_, to, id)| (to, id))
             })
         });
         Some(counterpart.unwrap_or((target, 0)))

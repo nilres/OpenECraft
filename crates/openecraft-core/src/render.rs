@@ -359,6 +359,9 @@ fn draw_sheet_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): 
         d.item(Some(cd.id));
         let ink = if opts.selected.contains(&cd.id) { Ink::Selected } else { Ink::Line };
         draw_cable_def(d, prj, page, cd, ink);
+        if !opts.hide_cross_references {
+            draw_cable_references(d, prj, idx, page_i, cd);
+        }
     }
     // A point placed for a number shows as the number of its wire.
     for cd in page.conn_defs.iter().filter(|c| !c.hidden && c.planned().is_none()) {
@@ -841,6 +844,38 @@ pub fn cable_def_text_field(prj: &Project, page: &Page, cd: &CableDef) -> Option
     Some((texts.into_iter().map(|t| t.0).collect::<Vec<_>>().join("\n"), area, base))
 }
 
+/// The cross references of a cable definition line to the other lines of its cable, beyond its label
+/// ([`references::cable_lines`]): below it, above it for a line drawn upwards. The label keeps its place.
+fn cable_references(prj: &Project, idx: &Index, page_i: usize, cd: &CableDef) -> Vec<(references::Reference, P, Anchor)> {
+    let refs = references::cable_lines(prj, idx, page_i, cd);
+    if refs.is_empty() {
+        return Vec::new();
+    }
+    let texts = cable_def_texts(prj, &prj.pages[page_i], cd);
+    let v = cd.b - cd.a;
+    let up = v.y < 0.0 && v.x.abs() < v.y.abs();
+    let Some((_, q, _, anchor)) = (if up { texts.first() } else { texts.last() }) else { return Vec::new() };
+    let step = if up { -3.0 } else { 3.0 };
+    refs.into_iter().enumerate().map(|(i, r)| (r, *q + p(0.0, step * (i + 1) as f32), *anchor)).collect()
+}
+
+fn draw_cable_references(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: usize, cd: &CableDef) {
+    for (r, q, anchor) in cable_references(prj, idx, page_i, cd) {
+        d.text(q, &r.text, SMALL_SIZE, anchor, VAnchor::Middle, Ink::CrossRef);
+        if let Some(page) = r.page {
+            d.link_symbol(r.sym_id);
+            link_text(d, q, &r.text, SMALL_SIZE, anchor, page);
+        }
+    }
+}
+
+/// The cross references the cable definition line `cd` draws: their areas, the pages and the lines they lead to.
+pub fn cable_reference_targets(prj: &Project, idx: &Index, page_i: usize, cd: &CableDef) -> Vec<(R, usize, u64)> {
+    let mut links = Links::default();
+    draw_cable_references(&mut links, prj, idx, page_i, cd);
+    links.found
+}
+
 /// The same label positions used by the canvas and exports, for picking a cable.
 pub fn cable_def_text_bounds(prj: &Project, page: &Page, cd: &CableDef) -> Vec<R> {
     cable_def_texts(prj, page, cd).into_iter().map(|(text, q, size, anchor)| {
@@ -893,6 +928,25 @@ fn draw_page_symbol(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: usize,
     d.end_symbol();
 }
 
+/// Keeps the links of a drawing with the object each leads to, nothing else.
+#[derive(Default)]
+struct Links {
+    found: Vec<(R, usize, u64)>,
+    next: u64,
+}
+impl Draw for Links {
+    fn line(&mut self, _: P, _: P, _: f32, _: Ink, _: bool) {}
+    fn poly(&mut self, _: &[P], _: bool, _: f32, _: Ink, _: bool) {}
+    fn circle(&mut self, _: P, _: f32, _: f32, _: Ink, _: bool) {}
+    fn text(&mut self, _: P, _: &str, _: f32, _: Anchor, _: VAnchor, _: Ink) {}
+    fn link(&mut self, min: P, max: P, page: usize) {
+        self.found.push((R::from_points(min, max), page, std::mem::take(&mut self.next)));
+    }
+    fn link_symbol(&mut self, id: u64) {
+        self.next = id;
+    }
+}
+
 /// The cross references a symbol of a page draws: their areas and the pages they lead to.
 pub fn symbol_links(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, s: &SymbolInst) -> Vec<(R, usize)> {
     symbol_targets(prj, idx, page_i, def, s).into_iter().map(|(area, page, _)| (area, page)).collect()
@@ -900,23 +954,6 @@ pub fn symbol_links(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, 
 
 /// [`symbol_links`] with the symbol each leads to (0: only the page is known).
 pub fn symbol_targets(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, s: &SymbolInst) -> Vec<(R, usize, u64)> {
-    #[derive(Default)]
-    struct Links {
-        found: Vec<(R, usize, u64)>,
-        next: u64,
-    }
-    impl Draw for Links {
-        fn line(&mut self, _: P, _: P, _: f32, _: Ink, _: bool) {}
-        fn poly(&mut self, _: &[P], _: bool, _: f32, _: Ink, _: bool) {}
-        fn circle(&mut self, _: P, _: f32, _: f32, _: Ink, _: bool) {}
-        fn text(&mut self, _: P, _: &str, _: f32, _: Anchor, _: VAnchor, _: Ink) {}
-        fn link(&mut self, min: P, max: P, page: usize) {
-            self.found.push((R::from_points(min, max), page, std::mem::take(&mut self.next)));
-        }
-        fn link_symbol(&mut self, id: u64) {
-            self.next = id;
-        }
-    }
     let page = &prj.pages[page_i];
     let structured = !structure::page_structure(page).is_empty() || structure::has_givers(page);
     let mut links = Links::default();

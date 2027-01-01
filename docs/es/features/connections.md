@@ -113,6 +113,11 @@ colocación libre, cambie las opciones o coloque los textos uno a uno. Las posic
 guardadas sobreviven a guardar/reabrir y usan la misma ruta de dibujo para la
 exportación SVG/PDF.
 
+Un cable dibujado en varias páginas indica debajo del texto de cada una de sus líneas de definición
+dónde están sus líneas en las otras páginas, por ejemplo `/2.4`. Las referencias tienen el formato de
+las referencias cruzadas del proyecto (con *Mostrar solo la primera referencia cruzada de cada tipo de representación*: la primera de ellas) y llevan a la otra
+línea con Ctrl + clic y como enlaces del PDF. Un cable dibujado en una sola página no muestra ninguna.
+
 Para renombrar un cable, haga clic derecho en su línea de definición o en su texto y
 elija **Renombrar cable…**. La misma acción está en el navegador de cables y en las
 propiedades que se abren con F2 o un doble clic. El diálogo selecciona el identificador
