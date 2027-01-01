@@ -45,7 +45,7 @@ fn a_selection_inside_a_placed_macro_shows_its_values() {
     lib.macros[0].clip.texts[0].text = "Note".into();
     assert!(placed_macro(&prj, &lib, 0, &ids).is_none());
     let outer = macro_boxes::MacroBox { id: 900, ..prj.pages[0].macro_boxes[0].clone() };
-    prj.pages[0].macro_boxes.push(macro_boxes::MacroBox { items: ids.clone(), ..outer });
+    prj.pages[0].macro_boxes.push(macro_boxes::MacroBox { items: ids.iter().copied().collect(), ..outer });
     assert_eq!(placed_macro(&prj, &lib, 0, &ids).map(|(b, _)| b.name.as_str()), Some("Socket"));
 }
 
@@ -80,7 +80,7 @@ fn a_value_set_chosen_in_properties_changes_the_placed_macro() {
     let mut kit = PropertiesKit::new(prj, 0);
     kit.editor.selection = ids;
     let ctx = egui::Context::default();
-    let mut pane = |kit: &mut PropertiesKit, ui: &mut egui::Ui| {
+    let pane = |kit: &mut PropertiesKit, ui: &mut egui::Ui| {
         let idx = kit.session.index.clone();
         properties_pane(kit.state(), &idx, ui)
     };
