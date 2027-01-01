@@ -48,6 +48,7 @@ struct ReadOptions {
 #[serde(default)]
 struct ReadOption {
     name: String,
+    group: String,
     description: String,
     condition: String,
     active: bool,
@@ -57,8 +58,8 @@ struct ReadOption {
 
 impl Default for ReadOption {
     fn default() -> Self {
-        let ModelOption { name, description, condition, active, members } = ModelOption::default();
-        ReadOption { name, description, condition, active, members, parked: Vec::new() }
+        let ModelOption { name, group, description, condition, active, members } = ModelOption::default();
+        ReadOption { name, group, description, condition, active, members, parked: Vec::new() }
     }
 }
 
@@ -66,10 +67,10 @@ impl From<ReadOptions> for ModelOptions {
     fn from(read: ReadOptions) -> ModelOptions {
         let mut out = ModelOptions { lost: read.lost, ..Default::default() };
         let mut held = read.switched_off_pages;
-        for ReadOption { name, description, condition, active, members, parked } in read.options {
+        for ReadOption { name, group, description, condition, active, members, parked } in read.options {
             out.parked.0 |= !parked.is_empty();
             held.extend(parked);
-            out.options.push(ModelOption { name, description, condition, active, members });
+            out.options.push(ModelOption { name, group, description, condition, active, members });
         }
         out.hold(held);
         out
@@ -80,6 +81,9 @@ impl From<ReadOptions> for ModelOptions {
 #[serde(default)]
 pub struct ModelOption {
     pub name: String,
+    /// The group it is a choice of (roadmap F12.6): at most one option of a group is active. Empty: none.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub group: String,
     pub description: String,
     /// Configurator condition (`OPTION=value & …`); empty: switched by hand.
     #[serde(skip_serializing_if = "String::is_empty")]
