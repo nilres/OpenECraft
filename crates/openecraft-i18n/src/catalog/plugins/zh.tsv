@@ -730,6 +730,7 @@ Lists the numbering schemes of the library items: kind, segments, the levels of 
 Lists the page templates (built-in and the project's own)	列出页模板（内置的和项目自己的）
 Lists the page types: the built-in ones and those of the project, with their flags	列出页类型：内置的和项目的，以及它们的标志
 Lists the pages of the project	列出项目的页
+Lists the parts of the project that no device, cable, harness or planned device and nothing in the panel layout uses; place_part places one on a page as a new device	列出项目中没有被任何设备、电缆、线束或计划设备以及柜体布局使用的部件；place_part 将部件作为新设备放置到页面上
 Lists the placement schemes with their properties and the number of symbols using them	列出放置方案及其属性和使用它们的符号数
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	列出图框（纸张格式、方向、列和行）以及项目默认值
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	列出插头及其已使用的插针数、其部件的针数以及部件

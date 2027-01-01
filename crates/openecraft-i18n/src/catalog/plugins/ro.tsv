@@ -741,6 +741,7 @@ Lists the numbering schemes of the library items: kind, segments, the levels of 
 Lists the page templates (built-in and the project's own)	Listează șabloanele de pagină (cele integrate și cele proprii ale proiectului)
 Lists the page types: the built-in ones and those of the project, with their flags	Listează tipurile de pagină: cele încorporate și cele ale proiectului, cu indicatorii lor
 Lists the pages of the project	Listează paginile proiectului
+Lists the parts of the project that no device, cable, harness or planned device and nothing in the panel layout uses; place_part places one on a page as a new device	Listează articolele proiectului pe care nu le folosește niciun dispozitiv, cablu, cablaj sau dispozitiv planificat și nimic din amplasarea în tablou; place_part plasează unul pe o pagină ca dispozitiv nou
 Lists the placement schemes with their properties and the number of symbols using them	Listează schemele de plasare cu proprietățile lor și numărul de simboluri care le folosesc
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Listează chenarele (format de hârtie, orientare, coloane și rânduri) și valoarea implicită a proiectului
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	Listează conectorii cu numărul de pini utilizați, numărul de pini ai articolelor lor și articolele

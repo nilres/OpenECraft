@@ -2313,6 +2313,7 @@ Parts of the product group PLC give descriptions as well (technical data: Inputs
 Parts of {}	{} parçaları
 Parts store	Parça deposu
 Parts with functions: the device gets the part, its first function is placed.	Fonksiyonlu parçalar: cihaz parçayı alır, ilk fonksiyonu yerleştirilir.
+Parts without a device ({})	Cihazı olmayan parçalar ({})
 Parts: {}	Parçalar: {}
 Paste	Yapıştır
 Patches of sunlight	Güneş lekeleri

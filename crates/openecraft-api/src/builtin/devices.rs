@@ -50,6 +50,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| Ok(list_bill_of_materials(c.project(), a)),
     },
     CtxSpec {
+        name: "list_parts_without_device",
+        help: tr_const!("Lists the parts of the project that no device, cable, harness or planned device and nothing in the panel layout uses; place_part places one on a page as a new device"),
+        params: &[optional("part", Kind::Str, tr_const!("Only the parts with this text in number, type, description or manufacturer"))],
+        run: |c, a| Ok(list_parts_without_device(c.project(), a)),
+    },
+    CtxSpec {
         name: "number_bill_of_materials",
         help: tr_const!("Gives the parts of the bill of materials position numbers that stay when parts are added or removed; the report shows them as position. Without only_missing every part is numbered anew"),
         params: &[
@@ -513,6 +519,17 @@ fn list_bill_of_materials(prj: &Project, a: &Args) -> Value {
         .map(|g| (g, g.lines.iter().filter(|l| l.matches(text)).map(line).collect::<Vec<_>>()))
         .filter(|(_, lines)| !lines.is_empty())
         .map(|(g, lines)| json!({ "group": g.title, "parts": lines }))
+        .collect()
+}
+
+fn list_parts_without_device(prj: &Project, a: &Args) -> Value {
+    use openecraft_analysis::bill;
+    let text = a.str("part").unwrap_or_default();
+    let lines = bill::groups(prj, &openecraft_core::analysis::Analysis::build(prj), bill::GroupBy::None);
+    bill::without_device(prj, &lines)
+        .iter()
+        .filter(|l| l.matches(text))
+        .map(|l| json!({ "part": l.part, "type_number": l.type_number, "manufacturer": l.manufacturer, "product_group": l.product_group, "description": l.description }))
         .collect()
 }
 

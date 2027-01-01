@@ -743,6 +743,7 @@ Lists the numbering schemes of the library items: kind, segments, the levels of 
 Lists the page templates (built-in and the project's own)	Wyświetla listę szablonów stron (wbudowanych i własnych projektu)
 Lists the page types: the built-in ones and those of the project, with their flags	Wyświetla typy stron: wbudowane i projektu, z ich flagami
 Lists the pages of the project	Wyświetla listę stron projektu
+Lists the parts of the project that no device, cable, harness or planned device and nothing in the panel layout uses; place_part places one on a page as a new device	Wyświetla artykuły projektu, których nie używa żadne urządzenie, kabel, wiązka ani planowane urządzenie i nic w zabudowie szafy; place_part umieszcza artykuł na stronie jako nowe urządzenie
 Lists the placement schemes with their properties and the number of symbols using them	Wyświetla listę schematów rozmieszczenia z ich właściwościami i liczbą symboli, które ich używają
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Wyświetla listę ramek rysunku (format papieru, orientacja, kolumny i wiersze) oraz ramkę domyślną projektu
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	Wyświetla listę wtyków z liczbą zajętych pinów, liczbą pinów ich artykułów i artykułami

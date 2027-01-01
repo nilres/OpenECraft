@@ -730,6 +730,7 @@ Lists the numbering schemes of the library items: kind, segments, the levels of 
 Lists the page templates (built-in and the project's own)	ページテンプレート (組み込みとプロジェクト独自のもの) を一覧表示します
 Lists the page types: the built-in ones and those of the project, with their flags	ページタイプを一覧表示します：組み込みとプロジェクトのもの、そのフラグ付き
 Lists the pages of the project	プロジェクトのページを一覧表示します
+Lists the parts of the project that no device, cable, harness or planned device and nothing in the panel layout uses; place_part places one on a page as a new device	デバイス、ケーブル、ハーネス、計画中のデバイス、盤レイアウトのいずれでも使われていないプロジェクトの部品を一覧表示します。place_part はその部品を新しいデバイスとしてページに配置します
 Lists the placement schemes with their properties and the number of symbols using them	配置スキームをそのプロパティおよび使用しているシンボルの数とともに一覧表示します
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	図枠 (用紙サイズ、向き、列と行) とプロジェクトの既定値を一覧表示します
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	使用ピン数、部品のピン数、部品と共にプラグを一覧表示します

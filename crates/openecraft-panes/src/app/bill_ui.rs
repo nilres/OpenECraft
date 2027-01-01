@@ -1,18 +1,20 @@
 //! Bill of materials pane (F13.13): every part of the project with its quantity, grouped, with the devices
-//! that need it; quantities and position numbers are changed and parts replaced from here.
+//! that need it; quantities and position numbers are changed and parts replaced from here. It also lists the parts
+//! of the project without a device, to drag onto a page.
 
 use super::remote_ui::kept;
 use crate::jobs::Job;
 use crate::session::Session;
 use egui::RichText;
 use openecraft_analysis::bill::numbers::{restart_key, restart_title, Numbering, SortBy, MAX_NUMBER, MAX_STEP, RESTARTS};
-use openecraft_analysis::bill::{amount, groups, GroupBy, Line, Use};
+use openecraft_analysis::bill::{amount, groups, without_device, GroupBy, Line, Use};
 use openecraft_api::Plugins;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::collab::ReadOnly;
 use openecraft_core::model::Project;
 use openecraft_i18n::{lang, tr, tr_fmt, with_lang, Lang};
 use openecraft_ui::icons::{self, Icon};
+use openecraft_ui::part_editor::drag_row;
 use openecraft_ui::row_menu::{self, Offered};
 use openecraft_ui::table::{Column, Sort, Table};
 use serde_json::{json, Value};
@@ -43,12 +45,21 @@ impl BillUi {
 /// What the rows were made of: the state of the project, its analysis, the grouping and the language.
 type Of = (u64, u64, GroupBy, Lang);
 
+/// The lines of the bill and the parts of the project without a device.
+struct Made {
+    rows: Vec<Row>,
+    spare: Vec<Row>,
+}
+
 /// The bill of one project.
 #[derive(Default)]
 struct Bill {
     by: GroupBy,
     filter: String,
     rows: Vec<Row>,
+    /// The parts without a device, and whether they are shown instead of the bill.
+    spare: Vec<Row>,
+    unplaced: bool,
     /// What `rows` are grouped by, until those of `by` are made.
     grouped: GroupBy,
     /// Whether a row has a position number.
@@ -57,11 +68,11 @@ struct Bill {
     numbering: Numbering,
     anew: bool,
     of: Option<Of>,
-    job: Option<(Of, Job<Vec<Row>>)>,
+    job: Option<(Of, Job<Made>)>,
     failed: Option<String>,
     /// The rows shown as they are sorted, and what this was made of.
     order: Vec<usize>,
-    order_of: Option<(Option<Of>, String, Option<Sort>)>,
+    order_of: Option<(Option<Of>, String, Option<Sort>, bool)>,
     /// The line whose devices are shown: title of the group and part.
     selected: Option<(String, String)>,
     /// The quantity being dragged: device, id of the part reference and value.
@@ -93,6 +104,9 @@ enum Col {
 }
 
 impl Col {
+    /// The columns of the parts without a device.
+    const SPARE: [Col; 4] = [Col::Part, Col::Type, Col::Manufacturer, Col::Description];
+
     /// The columns while the lines are grouped by `by`; that of the positions once there are numbers.
     fn of(by: GroupBy, numbered: bool) -> Vec<Col> {
         let all = [Col::Group, Col::Position, Col::Quantity, Col::Unit, Col::Part, Col::Type, Col::Manufacturer, Col::Description, Col::Devices];
@@ -141,11 +155,13 @@ fn listed<'a>(names: impl Iterator<Item = &'a str>) -> String {
     if more > 0 { format!("{text}, … (+{more})") } else { text }
 }
 
-fn rows(prj: &Project, an: &Analysis, by: GroupBy) -> Vec<Row> {
-    let mut out = Vec::new();
-    for (at, g) in groups(prj, an, by).into_iter().enumerate() {
+fn made(prj: &Project, an: &Analysis, by: GroupBy) -> Made {
+    let groups = groups(prj, an, by);
+    let spare = without_device(prj, &groups).into_iter().map(|line| Row { at: 0, group: String::new(), position: String::new(), quantity: String::new(), devices: String::new(), line }).collect();
+    let mut rows = Vec::new();
+    for (at, g) in groups.into_iter().enumerate() {
         let group = if g.title.is_empty() { tr("No value").to_string() } else { g.title };
-        out.extend(g.lines.into_iter().map(|line| Row {
+        rows.extend(g.lines.into_iter().map(|line| Row {
             at,
             group: group.clone(),
             position: line.position.map(|n| n.to_string()).unwrap_or_default(),
@@ -154,7 +170,7 @@ fn rows(prj: &Project, an: &Analysis, by: GroupBy) -> Vec<Row> {
             line,
         }));
     }
-    out
+    Made { rows, spare }
 }
 
 impl Bill {
@@ -166,9 +182,9 @@ impl Bill {
         if let Some((of, made)) = done {
             (self.job, self.of) = (None, Some(of));
             match made {
-                Ok(rows) => {
+                Ok(Made { rows, spare }) => {
                     self.numbered = rows.iter().any(|r| r.line.position.is_some());
-                    (self.rows, self.grouped, self.failed) = (rows, of.2, None);
+                    (self.rows, self.spare, self.grouped, self.failed) = (rows, spare, of.2, None);
                 }
                 Err(e) => self.failed = Some(e),
             }
@@ -181,7 +197,7 @@ impl Bill {
         let settled = an.id != 0 && session.analysis_current() && !an.behind && !session.has_open_ops();
         if self.job.is_none() && settled && !ctx.input(|i| i.pointer.any_down()) {
             let (prj, an) = (Project::clone(&session.prj), an.copy());
-            let work = move || with_lang(of.3, || rows(&prj, &an, of.2));
+            let work = move || with_lang(of.3, || made(&prj, &an, of.2));
             self.job = Some((of, Job::start(tr("Bill of materials").to_string(), ctx, work)));
         }
         false
@@ -189,11 +205,11 @@ impl Bill {
 
     /// Filters and sorts the rows anew when they, the filter or the sorting changed. The groups stay together.
     fn sort_rows(&mut self, cols: &[Col], sort: Option<Sort>) {
-        let of = (self.of, self.filter.clone(), sort);
+        let of = (self.of, self.filter.clone(), sort, self.unplaced);
         if self.order_of.as_ref() == Some(&of) {
             return;
         }
-        let rows = &self.rows;
+        let rows = self.shown();
         let mut order: Vec<usize> = (0..rows.len()).filter(|&i| rows[i].line.matches(&self.filter)).collect();
         if let Some((sort, col)) = sort.and_then(|s| Some((s, *cols.get(s.column)?))) {
             // A stable sort: lines with the same value stay in the order of the bill.
@@ -206,8 +222,27 @@ impl Bill {
         (self.order, self.order_of) = (order, Some(of));
     }
 
-    /// The selected line among those shown; grouped otherwise, the first of its part.
+    /// The columns of what is shown and the key of its table, with the rows filtered and sorted for it.
+    fn arrange(&mut self, ui: &egui::Ui) -> (Vec<Col>, Vec<Column>, (&'static str, Option<usize>, bool)) {
+        let cols = if self.unplaced { Col::SPARE.to_vec() } else { Col::of(self.grouped, self.numbered) };
+        let columns: Vec<Column> = cols.iter().map(|c| c.column(self.grouped)).collect();
+        let by = GroupBy::ALL.iter().position(|b| *b == self.grouped).filter(|_| !self.unplaced);
+        let key = ("bill", by, self.numbered && !self.unplaced);
+        self.sort_rows(&cols, Table::new(ui, key, &columns).sort());
+        (cols, columns, key)
+    }
+
+    /// The rows [`Bill::order`] is of.
+    fn shown(&self) -> &[Row] {
+        if self.unplaced { &self.spare } else { &self.rows }
+    }
+
+    /// The selected line among those shown; grouped otherwise, the first of its part. A part without a device has nothing
+    /// to show below the table.
     fn selected(&self) -> Option<usize> {
+        if self.unplaced {
+            return None;
+        }
         let (group, part) = self.selected.as_ref()?;
         let find = |ok: &dyn Fn(&Row) -> bool| self.order.iter().copied().find(|&i| ok(&self.rows[i]));
         find(&|r| r.line.part == *part && r.group == *group).or_else(|| find(&|r| r.line.part == *part))
@@ -231,6 +266,8 @@ struct Can<'a> {
     replace: Option<String>,
     /// The same of the position numbers.
     number: Option<String>,
+    /// Why no part may be placed.
+    place: Option<String>,
     sections: &'a [Arc<ReadOnly>],
 }
 
@@ -238,10 +275,11 @@ impl<'a> Can<'a> {
     fn new(plugins: &Plugins, view_only: bool, sections: &'a [Arc<ReadOnly>]) -> Can<'a> {
         let why = |name: &str| match plugins.command(name) {
             _ if view_only => Some(tr("Read only").to_string()),
+            None if name == "place_part" => None,
             None => Some(tr("The plugin Devices is switched off").to_string()),
             Some(c) => plugins.missing_right(c).map(openecraft_core::collab::needs),
         };
-        Can { quantity: why("set_device_part_quantity"), replace: why("replace_device_part"), number: why("set_bill_position"), sections }
+        Can { quantity: why("set_device_part_quantity"), replace: why("replace_device_part"), number: why("set_bill_position"), place: why("place_part"), sections }
     }
 
     fn device(&self, tag: &str) -> Option<&str> {
@@ -270,20 +308,19 @@ pub fn bill_pane(session: &mut Session, plugins: &Plugins, st: &mut BillUi, proj
     let st = st.projects.entry(project).or_default();
     let mut out = BillOut::default();
     let current = st.refresh(ui.ctx(), session);
-    let cols = Col::of(st.grouped, st.numbered);
-    let columns: Vec<Column> = cols.iter().map(|c| c.column(st.grouped)).collect();
-    let key = ("bill", GroupBy::ALL.iter().position(|b| *b == st.grouped), st.numbered);
-    st.sort_rows(&cols, Table::new(ui, key, &columns).sort());
+    st.arrange(ui);
     let can = Can::new(plugins, view_only, sections);
     if let Some((command, args)) = toolbar(ui, st, current, &can) {
         out.error = super::plugins_ui::run_named(session, plugins, command, args).err();
     }
+    // The toolbar may have changed what is shown.
+    let (cols, columns, key) = st.arrange(ui);
     if let Some(e) = &st.failed {
         ui.colored_label(ui.visuals().error_fg_color, e);
     }
     if st.order.is_empty() {
         if st.of.is_some() {
-            ui.weak(if st.rows.is_empty() { tr("Nothing to show.") } else { tr("No part matches.") });
+            ui.weak(if st.shown().is_empty() { tr("Nothing to show.") } else { tr("No part matches.") });
         }
         return out;
     }
@@ -298,7 +335,7 @@ pub fn bill_pane(session: &mut Session, plugins: &Plugins, st: &mut BillUi, proj
         st.dragged = None;
     }
     let table = Table::new(ui, key, &columns);
-    if let Some(i) = lines(ui, st, table, &cols, selected, &can, &mut out) {
+    if let Some(i) = lines(ui, st, table, &cols, selected, &can, &mut out).filter(|_| !st.unplaced) {
         st.selected = Some((st.rows[i].group.clone(), st.rows[i].line.part.clone()));
     }
     // The field shows what was set until the new rows are there.
@@ -330,7 +367,9 @@ fn toolbar(ui: &mut egui::Ui, st: &mut Bill, current: bool, can: &Can<'_>) -> Op
             let button = egui::Button::new(tr("Position numbers"));
             let r = ui.add_enabled(can.number.is_none() && !st.rows.is_empty(), button).on_disabled_hover_text(can.number.as_deref().unwrap_or(tr("Nothing to show.")));
             egui::Popup::menu(&r).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| asked = numbering_menu(ui, st));
-            ui.weak(tr_fmt!("{} of {} rows", st.order.len(), st.rows.len()));
+            let text = tr_fmt!("Parts without a device ({})", st.spare.len());
+            ui.add_enabled_ui(st.unplaced || !st.spare.is_empty(), |ui| _ = ui.toggle_value(&mut st.unplaced, text));
+            ui.weak(tr_fmt!("{} of {} rows", st.order.len(), st.shown().len()));
             if !current {
                 ui.spinner();
             }
@@ -386,7 +425,7 @@ fn numbering_menu(ui: &mut egui::Ui, st: &mut Bill) -> Option<(&'static str, Val
 
 /// The table of the lines; the one that was clicked.
 fn lines(ui: &mut egui::Ui, st: &Bill, mut table: Table<'_>, cols: &[Col], selected: Option<usize>, can: &Can<'_>, out: &mut BillOut) -> Option<usize> {
-    let texts = |col: usize| st.order.iter().take(500).map(|&i| st.rows[i].text(cols[col])).collect::<Vec<&str>>();
+    let texts = |col: usize| st.order.iter().take(500).map(|&i| st.shown()[i].text(cols[col])).collect::<Vec<&str>>();
     if table.fit_all_requested() {
         table.fit_all_content(ui, texts);
     } else if let Some(col) = table.auto_size_column() {
@@ -397,7 +436,7 @@ fn lines(ui: &mut egui::Ui, st: &Bill, mut table: Table<'_>, cols: &[Col], selec
     let mut clicked = None;
     table.show(ui, order.len(), |_, _| {}, |row_ui, mut row| {
         let i = order[row.index()];
-        let r = &st.rows[i];
+        let r = &st.shown()[i];
         row.set_selected(selected == Some(i));
         let menu = row_menu::begin(row_ui, ("bill", &r.group, &r.line.part));
         for &col in cols {
@@ -407,6 +446,13 @@ fn lines(ui: &mut egui::Ui, st: &Bill, mut table: Table<'_>, cols: &[Col], selec
                     let label = ui.label(text);
                     if !text.is_empty() {
                         label.on_hover_text(text);
+                    }
+                    return;
+                }
+                if st.unplaced {
+                    let r = drag_row(ui, can.place.is_none(), text, |ui| ui.selectable_label(false, text));
+                    if let Some(why) = &can.place {
+                        r.on_hover_text(why);
                     }
                     return;
                 }

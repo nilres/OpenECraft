@@ -741,6 +741,7 @@ Lists the numbering schemes of the library items: kind, segments, the levels of 
 Lists the page templates (built-in and the project's own)	Выводит список шаблонов листов (встроенных и собственных шаблонов проекта)
 Lists the page types: the built-in ones and those of the project, with their flags	Выводит типы листов: встроенные и типы проекта, с их признаками
 Lists the pages of the project	Выводит список листов проекта
+Lists the parts of the project that no device, cable, harness or planned device and nothing in the panel layout uses; place_part places one on a page as a new device	Выводит изделия проекта, которые не использует ни одно устройство, кабель, жгут или запланированное устройство и ничто в компоновке шкафа; place_part размещает изделие на странице как новое устройство
 Lists the placement schemes with their properties and the number of symbols using them	Выводит список схем размещения с их свойствами и числом использующих их символов
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Выводит список рамок листов (формат бумаги, ориентация, столбцы и строки) и рамку по умолчанию для проекта
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	Выводит список штекеров с числом занятых контактов, числом контактов их изделий и изделиями

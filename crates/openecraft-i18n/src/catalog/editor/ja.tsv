@@ -2179,6 +2179,7 @@ Parts of the product group PLC give descriptions as well (technical data: Inputs
 Parts of {}	{} の部品
 Parts store	部品ストア
 Parts with functions: the device gets the part, its first function is placed.	機能付きの部品: デバイスに部品が割り当てられ、最初の機能が配置されます。
+Parts without a device ({})	デバイスのない部品 ({})
 Parts: {}	部品: {}
 Paste	貼り付け
 Patches of sunlight	日だまり

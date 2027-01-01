@@ -742,6 +742,7 @@ Lists the numbering schemes of the library items: kind, segments, the levels of 
 Lists the page templates (built-in and the project's own)	Listar sidmallarna (inbyggda och projektets egna)
 Lists the page types: the built-in ones and those of the project, with their flags	Listar sidtyperna: de inbyggda och projektets, med deras flaggor
 Lists the pages of the project	Listar projektets sidor
+Lists the parts of the project that no device, cable, harness or planned device and nothing in the panel layout uses; place_part places one on a page as a new device	Listar projektets artiklar som ingen apparat, kabel, kabelstam eller planerad apparat och inget i skåplayouten använder; place_part placerar en på en sida som ny apparat
 Lists the placement schemes with their properties and the number of symbols using them	Listar placeringsschemana med deras egenskaper och antalet symboler som använder dem
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Listar ritningsramarna (pappersformat, orientering, kolumner och rader) och projektstandarden
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	Listar kontaktdonen med antalet använda stift, antalet stift i deras artiklar och artiklarna

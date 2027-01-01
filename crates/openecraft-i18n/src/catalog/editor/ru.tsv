@@ -2242,6 +2242,7 @@ Parts of the product group PLC give descriptions as well (technical data: Inputs
 Parts of {}	Изделия {}
 Parts store	База изделий
 Parts with functions: the device gets the part, its first function is placed.	Изделия с функциями: устройство получает изделие, его первая функция размещается.
+Parts without a device ({})	Изделия без устройства ({})
 Parts: {}	Изделия: {}
 Paste	Вставить из буфера
 Patches of sunlight	Пятна солнечного света

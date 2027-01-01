@@ -2243,6 +2243,7 @@ Parts of the product group PLC give descriptions as well (technical data: Inputs
 Parts of {}	Articole pentru {}
 Parts store	Catalog de articole
 Parts with functions: the device gets the part, its first function is placed.	Articole cu funcții: dispozitivul primește articolul, iar prima sa funcție este plasată.
+Parts without a device ({})	Articole fără dispozitiv ({})
 Parts: {}	Articole: {}
 Paste	Lipire
 Patches of sunlight	Pete de soare

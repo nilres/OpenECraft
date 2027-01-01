@@ -2177,6 +2177,7 @@ Parts of the product group PLC give descriptions as well (technical data: Inputs
 Parts of {}	{}의 부품
 Parts store	부품 저장소
 Parts with functions: the device gets the part, its first function is placed.	기능이 있는 부품: 장치가 부품을 받고 첫 번째 기능이 배치됩니다.
+Parts without a device ({})	장치가 없는 부품 ({})
 Parts: {}	부품: {}
 Paste	붙여넣기
 Patches of sunlight	햇빛 얼룩

@@ -2243,6 +2243,7 @@ Parts of the product group PLC give descriptions as well (technical data: Inputs
 Parts of {}	Artikelen van {}
 Parts store	Artikelbestand
 Parts with functions: the device gets the part, its first function is placed.	Artikelen met functies: het apparaat krijgt het artikel, de eerste functie wordt geplaatst.
+Parts without a device ({})	Artikelen zonder apparaat ({})
 Parts: {}	Artikelen: {}
 Paste	Plakken
 Patches of sunlight	Zonvlekken

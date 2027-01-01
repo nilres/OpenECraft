@@ -741,6 +741,7 @@ Lists the numbering schemes of the library items: kind, segments, the levels of 
 Lists the page templates (built-in and the project's own)	Felsorolja az oldalsablonokat (a beépítetteket és a projekt sajátjait)
 Lists the page types: the built-in ones and those of the project, with their flags	Felsorolja az oldaltípusokat: a beépítetteket és a projekt sajátjait, jelzőikkel
 Lists the pages of the project	Felsorolja a projekt oldalait
+Lists the parts of the project that no device, cable, harness or planned device and nothing in the panel layout uses; place_part places one on a page as a new device	Felsorolja a projekt azon alkatrészeit, amelyeket egyetlen készülék, kábel, kábelköteg vagy tervezett készülék sem használ, és a szekrény elrendezésében sem szerepelnek; a place_part új készülékként helyez el egyet egy oldalon
 Lists the placement schemes with their properties and the number of symbols using them	Felsorolja az elhelyezési sémákat a tulajdonságaikkal és az őket használó szimbólumok számával
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Felsorolja a rajzkereteket (papírformátum, tájolás, oszlopok és sorok) és a projekt alapértelmezését
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	Felsorolja a csatlakozódugókat a foglalt érintkezőtűk számával, az alkatrészeik pólusszámával és az alkatrészekkel

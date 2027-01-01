@@ -772,6 +772,7 @@ Lists the numbering schemes of the library items: kind, segments, the levels of 
 Lists the page templates (built-in and the project's own)	Sayfa şablonlarını listeler (yerleşik ve projenin kendi şablonları)
 Lists the page types: the built-in ones and those of the project, with their flags	Sayfa tiplerini listeler: yerleşik olanlar ve projeninkiler, işaretleriyle
 Lists the pages of the project	Projenin sayfalarını listeler
+Lists the parts of the project that no device, cable, harness or planned device and nothing in the panel layout uses; place_part places one on a page as a new device	Projenin hiçbir cihazın, kablonun, kablo demetinin veya planlanan cihazın ve pano yerleşimindeki hiçbir şeyin kullanmadığı parçalarını listeler; place_part birini sayfaya yeni cihaz olarak yerleştirir
 Lists the placement schemes with their properties and the number of symbols using them	Yerleştirme şemalarını özellikleri ve bunları kullanan sembol sayısıyla birlikte listeler
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Çizim çerçevelerini (kâğıt biçimi, yön, sütunlar ve satırlar) ve proje varsayılanını listeler
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	Fişleri kullanılan pin sayısı, parçalarının pin sayısı ve parçalarıyla listeler

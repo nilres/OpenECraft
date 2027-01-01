@@ -132,3 +132,28 @@ fn part_numbers_that_differ_in_case_or_spaces_name_each_other() {
     assert!(line(&all, "", "ZZ 11").unwrap().alike.is_empty());
     assert!(!line(&all, "", "ZZ 11").unwrap().known);
 }
+
+#[test]
+fn a_part_something_names_is_none_without_a_device() {
+    use openecraft_core::model::harness::{End, ExtraPart, Harness};
+    use openecraft_core::model::preplanning::{PlannedDevice, Segment};
+    use openecraft_core::parts::{accessory, Component};
+    let mut prj = Project::default();
+    let part = |number: &str| Part { number: number.into(), ..Default::default() };
+    let variant = |number: &str, of: &str| Part { variant_of: of.into(), ..part(number) };
+    let set = Part { components: vec![Component { number: "IN SET".into(), quantity: 1.0 }], ..part("SET") };
+    prj.parts.extend([set, accessory::new_list("LIST".into(), "Contacts"), variant("RED", "LAMP"), variant("LAMP", "BASE")]);
+    prj.parts.extend(["IN SET", "BASE", "LEFT OUT", "CABLE", "SEAL", "CLIP", "PLANNED", "SPARE 10", "SPARE 9"].map(part));
+    device(&mut prj, "-K1", "SET", 1);
+    device(&mut prj, "-K2", "RED", 1);
+    // None of it is needed, but it is at a device.
+    device(&mut prj, "-K3", "LEFT OUT", 0);
+    prj.cables.push(Cable { tag: "-W1".into(), part: "CABLE".into(), ..Default::default() });
+    let ends = vec![End { seal: "SEAL".into(), ..Default::default() }];
+    let parts = vec![ExtraPart { part: "CLIP".into(), ..Default::default() }];
+    prj.harnesses.push(Harness { tag: "-WH1".into(), ends, parts, ..Default::default() });
+    let devices = vec![PlannedDevice { part: "PLANNED".into(), ..Default::default() }];
+    prj.preplanning.segments.push(Segment { devices, ..Default::default() });
+    let spare = |prj: &Project| without_device(prj, &groups(prj, &builtin_analysis(prj), GroupBy::None)).into_iter().map(|l| l.part).collect::<Vec<_>>();
+    assert_eq!(spare(&prj), ["SPARE 9", "SPARE 10"]);
+}

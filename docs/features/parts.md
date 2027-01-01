@@ -352,6 +352,11 @@ shows the numbers as position. A part without one has no position there, and the
 `bill_numbers` names it, as well as a number given to several parts. Commands:
 `number_bill_of_materials`, `set_bill_position`, `remove_bill_positions`.
 
+*Parts without a device* in that pane shows, instead of the bill, the parts the project holds that
+no device, cable, harness or planned device and nothing in the panel layout uses. Drag one by its
+number onto a schematic page and it becomes a device there. Commands:
+`list_parts_without_device`, `place_part`.
+
 ## Import and export
 
 - **CSV** (`;` separated, header names) and **JSON**, import and export.

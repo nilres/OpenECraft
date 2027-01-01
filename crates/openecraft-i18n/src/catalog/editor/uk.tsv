@@ -2242,6 +2242,7 @@ Parts of the product group PLC give descriptions as well (technical data: Inputs
 Parts of {}	Вироби {}
 Parts store	Довідник виробів
 Parts with functions: the device gets the part, its first function is placed.	Вироби з функціями: пристрій отримує виріб, його перша функція розміщується.
+Parts without a device ({})	Вироби без пристрою ({})
 Parts: {}	Вироби: {}
 Paste	Вставити з буфера
 Patches of sunlight	Плями сонячного світла

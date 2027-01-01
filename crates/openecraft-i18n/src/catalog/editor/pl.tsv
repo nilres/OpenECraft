@@ -2244,6 +2244,7 @@ Parts of the product group PLC give descriptions as well (technical data: Inputs
 Parts of {}	Artykuły {}
 Parts store	Baza artykułów
 Parts with functions: the device gets the part, its first function is placed.	Artykuły z funkcjami: urządzenie otrzymuje artykuł, a jego pierwsza funkcja zostaje umieszczona.
+Parts without a device ({})	Artykuły bez urządzenia ({})
 Parts: {}	Artykuły: {}
 Paste	Wklej
 Patches of sunlight	Plamy słońca

@@ -2243,6 +2243,7 @@ Parts of the product group PLC give descriptions as well (technical data: Inputs
 Parts of {}	Peças de {}
 Parts store	Cadastro de peças
 Parts with functions: the device gets the part, its first function is placed.	Peças com funções: o dispositivo recebe a peça e sua primeira função é posicionada.
+Parts without a device ({})	Peças sem dispositivo ({})
 Parts: {}	Peças: {}
 Paste	Colar
 Patches of sunlight	Manchas de sol

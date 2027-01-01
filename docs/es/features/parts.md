@@ -402,6 +402,11 @@ tiene posición allí, y la comprobación `bill_numbers` lo nombra, igual que un
 varios artículos. Comandos: `number_bill_of_materials`, `set_bill_position`,
 `remove_bill_positions`.
 
+*Artículos sin dispositivo* en ese panel muestra, en lugar de la lista de materiales, los
+artículos del proyecto que no usa ningún dispositivo, cable, mazo ni dispositivo planificado ni
+nada en la disposición del armario. Arrastrado por su número a una página de esquema, un artículo
+se convierte allí en un dispositivo. Comandos: `list_parts_without_device`, `place_part`.
+
 ## Importación y exportación
 
 - **CSV** (separado por `;`, nombres de encabezado) y **JSON**, importación y

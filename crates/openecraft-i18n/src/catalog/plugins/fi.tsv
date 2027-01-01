@@ -1375,6 +1375,7 @@ Lists the page sections in tree order; the page names start with the section num
 Lists the page templates (built-in and the project's own)	Luettelee sivumallit (sisäiset ja projektin omat)
 Lists the page types: the built-in ones and those of the project, with their flags	Luettelee sivutyypit: sisäänrakennetut ja projektin omat lippuineen
 Lists the pages of the project	Luettelee projektin sivut
+Lists the parts of the project that no device, cable, harness or planned device and nothing in the panel layout uses; place_part places one on a page as a new device	Luettelee projektin osat, joita mikään laite, kaapeli, johtosarja tai suunniteltu laite eikä mikään keskuksen asettelussa käytä; place_part sijoittaa osan sivulle uutena laitteena
 Lists the placed functions of a device that no function template of its parts provides	Luettelee laitteen sijoitetut toiminnot, joita mikään sen osien toimintomalli ei tarjoa
 Lists the placement schemes with their properties and the number of symbols using them	Luettelee sijoitteluskeemat ominaisuuksineen sekä niitä käyttävien symbolien määrän
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Luettelee piirustuskehykset (paperikoko, suunta, sarakkeet ja rivit) ja projektin oletuksen

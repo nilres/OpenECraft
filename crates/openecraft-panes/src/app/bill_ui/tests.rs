@@ -288,3 +288,30 @@ fn a_narrow_pane_keeps_everything_inside() {
         assert!(used.width() <= 262.0, "{used:?}");
     }
 }
+
+#[test]
+fn a_part_without_a_device_is_listed_and_dragged_out_of_the_pane() {
+    use openecraft_ui::part_editor::PartDrag;
+    let drag = |view_only: bool| {
+        let mut kit = Kit::new();
+        let mut prj = Project::clone(&kit.session.prj);
+        prj.parts.push(Part { number: "ZZ.SPARE-1".into(), description: "Spare fuse".into(), ..Default::default() });
+        kit.session = Session::new(prj, None);
+        kit.session.wait_opened(&kit.plugins);
+        kit.view_only = view_only;
+        kit.bill().filter = "zz.spare".into();
+        kit.settle();
+        assert!(kit.bill().rows.iter().all(|r| r.line.part != "ZZ.SPARE-1") && kit.bill().spare.iter().all(|r| r.line.part != "ZZ-1"));
+        kit.click("Parts without a device");
+        let (_, texts) = kit.draw(Vec::new());
+        assert_eq!(kit.bill().order.len(), 1, "filtered as the bill");
+        let at = texts.iter().find(|t| t.0 == "ZZ.SPARE-1").expect("listed").1.center();
+        kit.draw(vec![egui::Event::PointerMoved(at)]);
+        kit.draw(vec![egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed: true, modifiers: NONE }]);
+        kit.draw(vec![egui::Event::PointerMoved(at + egui::vec2(60.0, 40.0))]);
+        kit.draw(Vec::new());
+        egui::DragAndDrop::payload::<PartDrag>(&kit.ctx).map(|d| d.number.clone())
+    };
+    assert_eq!(drag(false).as_deref(), Some("ZZ.SPARE-1"), "what a page takes");
+    assert_eq!(drag(true), None, "a viewer places nothing");
+}

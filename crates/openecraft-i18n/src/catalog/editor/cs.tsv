@@ -2243,6 +2243,7 @@ Parts of the product group PLC give descriptions as well (technical data: Inputs
 Parts of {}	Artikly {}
 Parts store	Kmen artiklů
 Parts with functions: the device gets the part, its first function is placed.	Artikly s funkcemi: přístroj dostane artikl, jeho první funkce se umístí.
+Parts without a device ({})	Artikly bez přístroje ({})
 Parts: {}	Artikly: {}
 Paste	Vložit ze schránky
 Patches of sunlight	Sluneční skvrny

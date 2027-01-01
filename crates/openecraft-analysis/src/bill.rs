@@ -8,10 +8,11 @@ use crate::reports::{bom_groups, bom_groups_of, unknown_lengths};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::bill::{bill_of_parts, Scope};
 use openecraft_core::model::{natural_cmp, Project};
-use openecraft_core::parts::shown_part;
+use openecraft_core::parts::{shown, shown_part, Part};
 use openecraft_core::structure::{self, Aspect, Dt};
 use openecraft_i18n::{tr, tr_const};
-use std::collections::{BTreeMap, HashMap};
+use std::borrow::Cow;
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 /// What the lines are grouped by.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -94,6 +95,14 @@ pub struct Line {
 }
 
 impl Line {
+    fn describe(&mut self, p: &Part) {
+        self.type_number.clone_from(&p.type_number);
+        self.description.clone_from(&p.description);
+        self.manufacturer.clone_from(&p.manufacturer);
+        self.product_group.clone_from(&p.group);
+        self.unit.clone_from(&p.quantity_unit);
+    }
+
     /// Whether the line has `text` in its number, type, description or manufacturer; empty matches all.
     pub fn matches(&self, text: &str) -> bool {
         let text = text.trim().to_lowercase();
@@ -161,11 +170,7 @@ pub fn groups(prj: &Project, an: &Analysis, by: GroupBy) -> Vec<Group> {
         let devices = uses.chunk_by(|a, b| a.tag == b.tag).count();
         let mut line = Line { known: data.is_some(), quantity: g.qty, unknown_length: unknown.contains(&part), uses, components: g.components, ..Default::default() };
         if let Some(p) = data {
-            line.type_number.clone_from(&p.type_number);
-            line.description.clone_from(&p.description);
-            line.manufacturer.clone_from(&p.manufacturer);
-            line.product_group.clone_from(&p.group);
-            line.unit.clone_from(&p.quantity_unit);
+            line.describe(&p);
         }
         line.others = g.used.into_iter().skip(devices).collect();
         line.others.sort_by(|a, b| natural_cmp(a, b));
@@ -192,6 +197,45 @@ pub fn groups(prj: &Project, an: &Analysis, by: GroupBy) -> Vec<Group> {
     for g in &mut out {
         g.lines.sort_by(|a, b| rank.get(&a.part).cmp(&rank.get(&b.part)).then_with(|| natural_cmp(&a.part, &b.part)));
     }
+    out
+}
+
+/// The parts of the project without a device, in natural order: none of the lines `bill` counts them, alone or in an
+/// assembly, and no device (its parts may be left out of the bill), nothing in the panel layout, no harness and no planned
+/// device names them. The base of a variant that is used is no part to place either, nor is an accessory list.
+pub fn without_device(prj: &Project, bill: &[Group]) -> Vec<Line> {
+    let mut used: HashSet<&str> = HashSet::new();
+    for l in bill.iter().flat_map(|g| &g.lines) {
+        used.insert(&l.part);
+        used.extend(l.components.iter().map(|(part, _)| part.as_str()));
+    }
+    used.extend(prj.devices.values().flat_map(|d| &d.parts).map(|r| r.number.as_str()));
+    for e in &prj.layout.enclosures {
+        used.insert(&e.part);
+        used.extend(e.items.iter().map(|i| i.part.as_str()));
+    }
+    for h in &prj.harnesses {
+        used.extend(h.protections.iter().map(|p| p.part.as_str()).chain(h.fixings.iter().map(|f| f.part.as_str())).chain(h.parts.iter().map(|p| p.part.as_str())));
+        used.extend(h.ends.iter().flat_map(|e| [e.terminal.as_str(), e.seal.as_str(), e.cavity_plug.as_str()]));
+    }
+    used.extend(prj.preplanning.segments.iter().flat_map(|s| &s.devices).map(|d| d.part.as_str()));
+    let bases: HashMap<&str, &str> = prj.parts.iter().filter(|p| p.inherits()).map(|p| (p.number.as_str(), p.variant_of.as_str())).collect();
+    for part in used.iter().copied().collect::<Vec<_>>() {
+        let mut at = part;
+        while let Some(base) = bases.get(at).copied().filter(|b| used.insert(*b)) {
+            at = base;
+        }
+    }
+    let spare = prj.parts.iter().filter(|p| !p.is_accessory_list() && !used.contains(p.number.as_str()));
+    let mut out: Vec<Line> = spare
+        .map(|p| {
+            let mut line = Line { part: p.number.clone(), known: true, ..Default::default() };
+            // Of a variant the data of its base too.
+            line.describe(&if p.inherits() { shown_part(prj, &p.number).unwrap_or(Cow::Borrowed(p)) } else { shown(prj, Cow::Borrowed(p)) });
+            line
+        })
+        .collect();
+    out.sort_by(|a, b| natural_cmp(&a.part, &b.part));
     out
 }
 

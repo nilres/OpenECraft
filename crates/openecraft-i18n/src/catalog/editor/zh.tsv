@@ -2174,6 +2174,7 @@ Parts of the product group PLC give descriptions as well (technical data: Inputs
 Parts of {}	{} 的部件
 Parts store	部件库
 Parts with functions: the device gets the part, its first function is placed.	带功能的部件：设备获得该部件，并放置其第一个功能。
+Parts without a device ({})	没有设备的部件 ({})
 Parts: {}	部件：{}
 Paste	粘贴
 Patches of sunlight	阳光斑

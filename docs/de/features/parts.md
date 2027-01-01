@@ -392,6 +392,11 @@ Report zeigt die Nummern als Position. Ein Artikel ohne Nummer hat dort keine Po
 Prüfung `bill_numbers` nennt ihn, ebenso eine an mehrere Artikel vergebene Nummer. Befehle:
 `number_bill_of_materials`, `set_bill_position`, `remove_bill_positions`.
 
+*Artikel ohne Betriebsmittel* in diesem Bereich zeigt statt der Stückliste die Artikel des
+Projekts, die kein Betriebsmittel, kein Kabel, kein Kabelbaum, kein geplantes Betriebsmittel und
+nichts im Schaltschrankaufbau verwendet. An seiner Nummer auf eine Schaltplanseite gezogen wird
+ein Artikel dort zum Betriebsmittel. Befehle: `list_parts_without_device`, `place_part`.
+
 ## Import und Export
 
 - **CSV** (durch `;` getrennt, Kopfzeilennamen) und **JSON**, Import und Export.
