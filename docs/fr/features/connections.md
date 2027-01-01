@@ -220,8 +220,8 @@ contradictoires* (`conflicting_definition_points`) signale la liaison une fois. 
 propriétés du fil montrent d'où viennent le numéro et les
 valeurs des points. La *Description* d'un point est une remarque sur sa liaison, que les formats de rapport peuvent montrer. Un point placé sur aucune ligne par la
 commande `place_definition_point` planifie une liaison entre deux points de raccordement
-avant qu'elle soit dessinée ; la commande `list_connections` la liste avec les valeurs du point. Une fois la liaison dessinée, la
-vérification signale le point planifié, qu'elle ne lit plus. La
+avant qu'elle soit dessinée ; la commande `list_connections` la liste avec les valeurs du point. La liaison dessinée entre eux reprend
+le point avec ses valeurs ; la vérification signale un point planifié qu'elle n'a pas pu reprendre, comme sur une page validée. La
 vérification signale les lignes de câbles inconnus ; la
 vérification *Points de définition sur aucun fil* (`orphan_definition_point`) signale
 les points à côté des fils.
@@ -361,6 +361,11 @@ liaisons par numéro ; *Choisir la vue* dans son menu (`⋯`) les groupe par sou
 Un clic choisit une liaison et la montre, Ctrl en ajoute d'autres et Maj une plage ; numéro, couleur, section, classe et description au-dessus de la
 liste sont ceux des liaisons choisies et se modifient pour toutes à la fois, sur leurs points de définition ; une liaison sans point en
 reçoit un. Un champ vidé retire la valeur, de sorte que classe, potentiel et projet comptent. Commande : `update_connections`.
+Les **liaisons non placées** relient deux points de raccordement sans dessin : *Nouvelle liaison non placée* dans le volet, ou
+`add_unplaced_connection`. Le volet les montre en italique, et les listes et rapports les contiennent. La liaison dessinée plus tard entre les deux
+points reprend leurs valeurs, et la liaison non placée disparaît. *Supprimer le placement* dans le menu d'une liaison dessinée retire ses fils et
+la garde comme liaison non placée avec ses valeurs (`unplace_connection`) ; un conducteur de câble et une liaison de plus de deux
+points de raccordement sont refusés.
 
 ## Numérotation
 

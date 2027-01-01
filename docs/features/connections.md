@@ -195,8 +195,8 @@ each other* (`conflicting_definition_points`) reports the connection once. The w
 properties show where the number and the values of
 the points come from. The *Description* of a point is a remark on its connection, which report formats can show. A point placed on no line by the command
 `place_definition_point` plans a connection between two connection points before it is
-drawn; the command `list_connections` lists it with the values of the point. Once the connection is drawn, the check reports
-the planned point, which it no longer reads. The check reports
+drawn; the command `list_connections` lists it with the values of the point. The connection drawn between them takes over the
+point with its values; the check reports a planned point it could not take over, as on a released page. The check reports
 lines of unknown cables; the check *Definition points on no line*
 (`orphan_definition_point`) reports points beside wires.
 
@@ -325,6 +325,11 @@ connections by number; *Choose view* in its menu (`⋯`) groups them by source a
 A click chooses a connection and shows it, Ctrl adds others and Shift a range; number, colour, cross-section, class and description above
 the list belong to the chosen ones and are changed for all of them at once, on their definition points; a connection without a point
 gets one. An emptied field takes the value off again, so that class, potential and project count. Command: `update_connections`.
+**Unplaced connections** join two connection points without a drawing: *New unplaced connection* in the pane, or
+`add_unplaced_connection`. The pane shows them in italics, and the lists and reports contain them. The connection drawn between the two
+points later takes over their values, and the unplaced one is gone. *Delete placement* in the menu of a drawn connection takes its wires away and
+keeps it as an unplaced one with its values (`unplace_connection`); a cable core and a connection of more than two
+connection points are refused.
 
 ## Numbering
 

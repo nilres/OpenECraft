@@ -154,6 +154,9 @@ impl App {
         if let Some(wires) = out.select {
             self.editor.selection = wires.iter().filter(|w| w.0 == self.session.page).map(|w| w.1).collect();
         }
+        if let Some(step) = out.plan {
+            self.drawing_steps(ctx, vec![Step::Unplaced(step)]);
+        }
         if let Some((wires, change)) = out.change {
             self.drawing_steps(ctx, vec![Step::Connections(wires, change)]);
         }

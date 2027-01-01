@@ -9,6 +9,7 @@ use crate::geom::P;
 use crate::model::*;
 use crate::netlist::{Connection, ConnectionKey, Net, Netlist};
 use crate::issue::{Issue, Severity};
+use openecraft_i18n::{tr, tr_fmt};
 use std::collections::{HashMap, HashSet};
 pub use crate::model::connection::{definition_points_of, effective, locate, placing_page, set_number, set_numbers, values_of, Index, PinKey, Source, Value, Values};
 
@@ -320,12 +321,26 @@ pub fn orphans(prj: &Project) -> Vec<Issue> {
     v
 }
 
+/// A page [`follow`] has to change: its place, its points and, where a planned connection was
+/// drawn, its wires.
+struct Loose {
+    page: usize,
+    points: Vec<ConnDef>,
+    wires: Option<Vec<Wire>>,
+}
+
 /// The pages of `prj` whose points are not bound as their wires are now, with the points as
 /// they have to be ([`follow`]).
-fn loose(prj: &Project, before: &Project, pages: Option<&[u64]>) -> Vec<(usize, Vec<ConnDef>)> {
+fn loose(prj: &Project, before: &Project, pages: Option<&[u64]>) -> Vec<Loose> {
+    // Planned connections the change drew hand their values over first ([`adopt_plans`]).
+    let adopted = draws_plans(prj, before, pages).then(|| {
+        let mut next = prj.clone();
+        (adopt_plans(&mut next, pages) > 0).then_some(next)
+    }).flatten();
     let mut out = Vec::new();
-    for (i, pg) in prj.pages.iter().enumerate() {
-        if pg.conn_defs.is_empty() || pages.is_some_and(|ids| !ids.contains(&pg.id)) {
+    for (i, own) in prj.pages.iter().enumerate() {
+        let pg = adopted.as_ref().map_or(own, |a| &a.pages[i]);
+        if pg.conn_defs.is_empty() && own.conn_defs.is_empty() || pages.is_some_and(|ids| !ids.contains(&pg.id)) {
             continue;
         }
         let old = before.pages.get(i).filter(|o| o.id == pg.id).or_else(|| before.pages.iter().find(|o| o.id == pg.id));
@@ -347,25 +362,125 @@ fn loose(prj: &Project, before: &Project, pages: Option<&[u64]>) -> Vec<(usize, 
             }
         }
         bind_points(&mut points, &pg.wires);
-        if points != pg.conn_defs {
-            out.push((i, points));
+        let wires = (pg.wires != own.wires).then(|| pg.wires.clone());
+        if points != own.conn_defs || wires.is_some() {
+            out.push(Loose { page: i, points, wires });
         }
     }
     out
 }
 
+/// Whether the change since `before` may have drawn a connection planned on the pages it touched:
+/// there is a plan, and wires of a page are not as they were.
+fn draws_plans(prj: &Project, before: &Project, pages: Option<&[u64]>) -> bool {
+    let touched = |p: &&Page| pages.is_none_or(|ids| ids.contains(&p.id));
+    let planned = prj.pages.iter().filter(touched).any(|p| p.conn_defs.iter().any(|c| c.planned().is_some()));
+    planned && prj.pages.iter().filter(touched).any(|p| before.pages.iter().find(|o| o.id == p.id).is_none_or(|o| o.wires != p.wires))
+}
+
+/// The planned points whose connection is drawn go onto one of its wires, with their id and values,
+/// which the connection takes then ([`apply`]). A plan whose connection runs over a released
+/// page, or with `pages` over another page than these, stays and is reported ([`drawn_plans`]). Returns how many went.
+pub fn adopt_plans(prj: &mut Project, pages: Option<&[u64]>) -> usize {
+    let may = |p: &Page| !p.locked && pages.is_none_or(|ids| ids.contains(&p.id));
+    // A plan that lacks a wire at one of its points is not drawn: the netlist of a large project is not built for it.
+    let wired = |e: PinKey| locate(prj, e).is_some_and(|(page, sym)| {
+        let at = crate::netlist::PinRef { page, sym, pin: e.1 }.world(prj);
+        at.is_some_and(|q| prj.pages[page].wires.iter().any(|w| w.a.same(q) || w.b.same(q) || w.contact_inside(q)))
+    });
+    let plans: Vec<(usize, u64, ConnectionKey)> = prj.pages.iter().enumerate().filter(|(_, p)| may(p))
+        .flat_map(|(pi, p)| p.conn_defs.iter().filter_map(move |c| c.planned().map(|(a, b)| (pi, c.id, a, b))))
+        .filter(|&(_, _, a, b)| wired(a) && wired(b))
+        .map(|(pi, id, a, b)| (pi, id, ConnectionKey::new(a.into(), b.into())))
+        .collect();
+    if plans.is_empty() {
+        return 0;
+    }
+    let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    let drawn: HashMap<ConnectionKey, Vec<(usize, u64)>> = crate::netlist::connections(prj, &nl, &open).iter().rev().filter(|c| !c.wires.is_empty()).map(|c| (c.key, c.wires.to_vec())).collect();
+    let mut n = 0;
+    for (pi, id, key) in plans {
+        let Some(wires) = drawn.get(&key).filter(|w| w.iter().all(|w| may(&prj.pages[w.0]))) else { continue };
+        // The longest wire on the first page of the connection.
+        let first = wires.iter().map(|w| w.0).min().unwrap_or_default();
+        let on = prj.pages[first].wires.iter().filter(|w| wires.contains(&(first, w.id)) && !w.a.same(w.b)).max_by(|a, b| a.a.dist(a.b).total_cmp(&b.a.dist(b.b)).then(b.id.cmp(&a.id)));
+        let Some((line, pos)) = on.map(|w| (w.id, w.at_share(0.5))) else { continue };
+        let Some(at) = prj.pages[pi].conn_defs.iter().position(|c| c.id == id) else { continue };
+        let plan = prj.pages[pi].conn_defs.remove(at);
+        prj.pages[first].conn_defs.push(ConnDef { from: None, to: None, line, pos, t: 0.5, ..plan });
+        let mut cores = Vec::new();
+        give(prj, &open, first, id, &mut cores);
+        crate::line::assign(prj, &cores);
+        n += 1;
+    }
+    n
+}
+
+/// What is set on the connection (run) `net`, not what it takes from its class or potential, as a point without a place.
+fn set_on(prj: &Project, net: &Net) -> ConnDef {
+    let mut points: Vec<ConnDef> = {
+        let index = Index::new(prj, net.wires.iter().map(|w| w.0));
+        crate::wirenum::points_in(prj, &index, net).into_iter().cloned().collect()
+    };
+    points.sort_by_key(|p| p.hidden);
+    let given = values_of(&points.iter().collect::<Vec<_>>());
+    let wires: Vec<&Wire> = crate::wirenum::wires_of(prj, net);
+    let own = |point: &Value, f: fn(&Wire) -> &String| if point.text.is_empty() { wires.iter().map(|w| f(w)).find(|v| !v.is_empty()).cloned().unwrap_or_default() } else { point.text.clone() };
+    ConnDef {
+        number: given.number.text.clone(),
+        fixed: points.iter().any(|p| p.number == given.number.text && p.fixes_number()),
+        color: own(&given.color, |w| &w.color),
+        cross_section: own(&given.cross_section, |w| &w.cross_section),
+        class: own(&given.class, |w| &w.class),
+        description: points.iter().map(|p| &p.description).find(|d| !d.is_empty()).cloned().unwrap_or_default(),
+        ..Default::default()
+    }
+}
+
+/// Takes the drawing of the connection of the wire `line` away: its wires go, and it is a planned one
+/// between its two connection points with the values it had. Returns the id of its point.
+pub fn unplace(prj: &mut Project, line: u64) -> Result<u64, String> {
+    let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    let Some(net) = open.net_of_wire(line).cloned() else { return Err(tr_fmt!("No wire with id {}", line)) };
+    let connections = crate::netlist::connections(prj, &nl, &open);
+    // All wires of a connection are on one net.
+    let on: HashSet<(usize, u64)> = net.wires.iter().copied().collect();
+    let mut of_net = connections.iter().filter(|c| c.wires.first().is_some_and(|w| on.contains(w)));
+    let (Some(c), None) = (of_net.next(), of_net.next()) else {
+        return Err(tr("Only a connection between two connection points can be made unplaced").to_string());
+    };
+    if !c.cable.is_empty() {
+        return Err(tr_fmt!("The connection is a core of cable {}: take it off the cable first", c.cable));
+    }
+    let end = |q: crate::netlist::PinRef| PinKey(prj.pages[q.page].symbols[q.sym].id, q.pin);
+    let plan = ConnDef { from: Some(end(c.a)), to: Some(end(c.b)), ..set_on(prj, &net) };
+    let page = c.a.page;
+    let pages: std::collections::BTreeSet<usize> = net.wires.iter().map(|w| w.0).collect();
+    for pi in pages {
+        prj.pages[pi].wires.retain(|w| !on.contains(&(pi, w.id)));
+        prj.pages[pi].conn_defs.retain(|p| !on.contains(&(pi, p.line)));
+    }
+    let id = prj.new_id();
+    prj.pages[page].conn_defs.push(ConnDef { id, ..plan });
+    Ok(id)
+}
+
 /// The ids of the pages [`follow`] would change.
 pub fn loose_pages(prj: &Project, before: &Project, pages: Option<&[u64]>) -> Vec<u64> {
-    loose(prj, before, pages).into_iter().map(|(i, _)| prj.pages[i].id).collect()
+    loose(prj, before, pages).into_iter().map(|l| prj.pages[l.page].id).collect()
 }
 
 /// After a change since `before` (one undo step): the points of the changed pages are bound to
 /// the wires as they are now ([`bind_points`]), and a point beside its wire because that was
-/// bent or stretched by an edit that places no points goes to the same share of its length.
+/// bent or stretched by an edit that places no points goes to the same share of its length. A
+/// planned connection the change drew hands its values over ([`adopt_plans`]).
 /// `pages`: the change touched these pages only.
 pub fn follow(prj: &mut Project, before: &Project, pages: Option<&[u64]>) {
-    for (i, points) in loose(prj, before, pages) {
-        prj.pages[i].conn_defs = points;
+    for l in loose(prj, before, pages) {
+        prj.pages[l.page].conn_defs = l.points;
+        if let Some(wires) = l.wires {
+            prj.pages[l.page].wires = wires;
+        }
     }
 }
 

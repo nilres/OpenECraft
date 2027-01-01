@@ -216,8 +216,8 @@ notifica la conexión una vez. Las propiedades del hilo muestran de dónde viene
 de los puntos. La *Descripción* de un punto es una observación sobre su conexión, que los formatos de informe pueden mostrar. Un
 punto colocado sin línea con el comando `place_definition_point` planifica una conexión
 entre dos puntos de conexión antes de dibujarla; el comando `list_connections` la lista con
-los valores del punto. Una vez dibujada la conexión, la comprobación
-notifica el punto planificado, que ya no lee. La
+los valores del punto. La conexión dibujada entre ellos toma
+el punto con sus valores; la comprobación notifica un punto planificado que no pudo tomar, como en una página liberada. La
 comprobación notifica las líneas de cables desconocidos; la
 comprobación *Puntos de definición sin línea* (`orphan_definition_point`) notifica los
 puntos situados junto a los hilos.
@@ -358,6 +358,11 @@ conexiones por número; *Elegir vista* en su menú (`⋯`) las agrupa por origen
 Un clic elige una conexión y la muestra, Ctrl añade otras y Mayús un rango; número, color, sección, clase y descripción sobre la
 lista son los de las elegidas y se cambian para todas a la vez, en sus puntos de definición; una conexión sin punto
 recibe uno. Un campo vaciado quita el valor, de modo que cuentan la clase, el potencial y el proyecto. Comando: `update_connections`.
+Las **conexiones sin colocar** unen dos puntos de conexión sin dibujo: *Nueva conexión sin colocar* en el panel, o
+`add_unplaced_connection`. El panel las muestra en cursiva, y las listas y los informes las contienen. La conexión dibujada después entre los dos
+puntos toma sus valores, y la que estaba sin colocar desaparece. *Eliminar colocación* en el menú de una conexión dibujada quita sus hilos y
+la conserva sin colocar con sus valores (`unplace_connection`); un conductor de cable y una conexión de más de dos
+puntos de conexión se rechazan.
 
 ## Numeración
 

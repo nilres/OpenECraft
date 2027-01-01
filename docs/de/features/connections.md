@@ -227,8 +227,8 @@ der Quelle der Verbindung; die Prüfung *Widersprüchliche Definitionspunkte*
 Leitung zeigen, woher die Nummer und die Werte der
 Punkte kommen. Die *Beschreibung* eines Punkts ist eine Bemerkung zu seiner Verbindung, die Auswertungsformate zeigen können. Ein Punkt, den der Befehl `place_definition_point`
 auf keine Linie setzt, plant eine Verbindung zwischen zwei Anschlüssen, bevor sie gezeichnet
-ist; der Befehl `list_connections` führt sie mit den Werten des Punkts. Ist die Verbindung gezeichnet, meldet die Prüfung den
-geplanten Punkt, den sie nicht mehr liest. Die Prüfung meldet
+ist; der Befehl `list_connections` führt sie mit den Werten des Punkts. Die dazwischen gezeichnete Verbindung übernimmt den
+Punkt mit seinen Werten; die Prüfung meldet einen geplanten Punkt, den sie nicht übernehmen konnte, etwa auf einer freigegebenen Seite. Die Prüfung meldet
 Linien unbekannter Kabel; die Prüfung *Definitionspunkte auf keiner Verbindung*
 (`orphan_definition_point`) meldet Punkte neben
 Leitungen.
@@ -384,6 +384,11 @@ die Verbindungen nach Nummer; *Ansicht wählen* in seinem Menü (`⋯`) gruppier
 Ein Klick wählt eine Verbindung und zeigt sie, Strg fügt weitere hinzu und Umschalt einen Bereich; Nummer, Farbe, Querschnitt, Klasse und Beschreibung über
 der Liste gehören zu den gewählten und werden für alle auf einmal geändert, auf ihren Definitionspunkten; eine Verbindung ohne Punkt
 erhält einen. Ein geleertes Feld entfernt den Wert wieder, sodass Klasse, Potenzial und Projekt gelten. Befehl: `update_connections`.
+**Unplatzierte Verbindungen** verbinden zwei Anschlüsse ohne Zeichnung: *Neue unplatzierte Verbindung* im Bereich oder
+`add_unplaced_connection`. Der Bereich zeigt sie kursiv, und die Listen und Auswertungen enthalten sie. Die später zwischen den zwei Anschlüssen
+gezeichnete Verbindung übernimmt ihre Werte, und die unplatzierte entfällt. *Platzierung löschen* im Menü einer gezeichneten Verbindung entfernt ihre Leitungen und
+behält sie als unplatzierte mit ihren Werten (`unplace_connection`); eine Kabelader und eine Verbindung von mehr als zwei
+Anschlüssen werden abgelehnt.
 
 ## Nummerierung
 

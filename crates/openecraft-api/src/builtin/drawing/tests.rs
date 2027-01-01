@@ -4174,3 +4174,42 @@ fn a_value_typed_for_a_connection_keeps_its_cable_core() {
     openecraft_core::conndef::apply_all(&mut prj);
     assert_eq!(shown(&prj), ["RD", "-W1", "1"]);
 }
+
+/// F06.8: an unplaced connection gives its values to the one drawn between its points, and a
+/// drawing is taken away again without losing them.
+#[test]
+fn an_unplaced_connection_is_adopted_by_its_drawing_and_back() {
+    let mut s = new_session();
+    for (symbol, tag, y) in [("no", "-S1", 40), ("coil", "-K1", 80)] {
+        run(&mut s, "place_symbol", json!({ "page": "1", "symbol": symbol, "x": 100, "y": y, "tag": tag })).unwrap();
+    }
+    let label = |s: &Session, tag: &str, pin: usize| s.project().unwrap().pages[0].symbols.iter().find(|x| x.tag == tag).map(|x| format!("{tag}:{}", x.pins[pin])).unwrap();
+    let (from, to) = (label(&s, "-S1", 1), label(&s, "-K1", 0));
+    let plan = run(&mut s, "add_unplaced_connection", json!({ "from": from, "to": to, "number": "W42", "color": "BU" })).unwrap();
+    assert!(run(&mut s, "add_unplaced_connection", json!({ "from": to, "to": from })).unwrap_err().contains("already"));
+    assert!(run(&mut s, "add_unplaced_connection", json!({ "from": from, "to": from })).unwrap_err().contains("two different"));
+    assert_eq!(run(&mut s, "add_unplaced_connection", json!({ "from": from, "to": "-X9:9" })).unwrap_err(), "No connection point -X9:9");
+    let changed = run(&mut s, "update_connections", json!({ "wires": [plan["id"]], "cross_section": "1.5 mm²" })).unwrap();
+    assert_eq!(changed["changed"], 1);
+    let listed = |s: &mut Session| {
+        let list = run(s, "list_connections", json!({})).unwrap();
+        list.as_array().unwrap().iter().map(|c| format!("{} {} {} {}", c["number"].as_str().unwrap(), c["color"].as_str().unwrap(), c["cross_section"].as_str().unwrap(), c["wires"].as_array().unwrap().len())).collect::<Vec<_>>()
+    };
+    assert_eq!(listed(&mut s), ["W42 BU 1.5 mm² 0"]);
+    // Drawn: one connection with the values, and no plan left.
+    let ids: Vec<u64> = s.project().unwrap().pages[0].symbols.iter().map(|x| x.id).collect();
+    // As one step, which hands the values over.
+    let drawn = step(&s.plugins, s.project().unwrap(), "autoconnect", json!({ "page": "1", "ids": ids }), true, &[]);
+    *s.project_mut().unwrap() = drawn;
+    assert_eq!(listed(&mut s), ["W42 BU 1.5 mm² 1"]);
+    let pg = &s.project().unwrap().pages[0];
+    assert_eq!((pg.conn_defs.len(), Some(pg.conn_defs[0].id), pg.conn_defs[0].line, pg.wires[0].color.as_str()), (1, plan["id"].as_u64(), pg.wires[0].id, "BU"));
+    // Its drawing deleted: unplaced again, with the values.
+    let wire = pg.wires[0].id;
+    let back = run(&mut s, "unplace_connection", json!({ "wire": wire })).unwrap();
+    assert!(s.project().unwrap().pages[0].wires.is_empty());
+    assert_eq!(listed(&mut s), ["W42 BU 1.5 mm² 0"]);
+    run(&mut s, "delete_unplaced_connection", json!({ "id": back["id"] })).unwrap();
+    assert!(listed(&mut s).is_empty());
+    assert!(run(&mut s, "delete_unplaced_connection", json!({ "id": back["id"] })).is_err());
+}

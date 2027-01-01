@@ -11,12 +11,12 @@ use openecraft_core::block_format::{self, compare, describe, evaluate_text, Dep,
 use openecraft_core::format_lang::{parse, paths, print, Expr, Kind, Span, Value};
 use openecraft_core::forms::{LevelKey, ReportRoot, ViewDef};
 use openecraft_core::index::Index;
-use openecraft_core::model::{natural_cmp, Project, Wire};
+use openecraft_core::model::{natural_cmp, ConnDef, Project, Wire};
 use openecraft_core::parts::PartsDb;
 use openecraft_core::properties::{keep_device_symbols, Object, ObjectClass};
 use openecraft_core::schema::path::naming;
 use openecraft_core::sections;
-use openecraft_core::netlist::{pin_designation, Connection, PinRef};
+use openecraft_core::netlist::{pin_designation, Connection, ConnectionKey, PinRef};
 use openecraft_core::structure::{self, Dt, WorkArea};
 use openecraft_core::{conndef, potentials, wirenum};
 use openecraft_i18n::{tr, tr_fmt};
@@ -164,8 +164,11 @@ pub struct WireUnit {
     pub points: String,
     /// The name of its net.
     pub name: String,
-    /// Its wires as page and id; the first leads to it and keys its row ([`Object::Wire`]).
+    /// Its wires as page and id; the first leads to it and keys its row ([`Object::Wire`]). Of an
+    /// unplaced connection the symbol it starts from.
     pub wires: Vec<(usize, u64)>,
+    /// An unplaced connection: the id of its definition point; 0 for a drawn one.
+    pub plan: u64,
     /// The tags of the devices its first connection starts from and leads to; empty when it joins
     /// no two devices.
     pub source: String,
@@ -194,6 +197,11 @@ impl WireUnit {
         Some(Value::Text(values[at].clone()))
     }
 
+    /// What names it to a command: its first wire, or the point of an unplaced one.
+    pub fn id(&self) -> u64 {
+        if self.plan != 0 { self.plan } else { self.wires[0].1 }
+    }
+
     /// The title of its row: the number, `–` without one, and the connection points.
     pub fn title(&self) -> String {
         if self.number.is_empty() {
@@ -204,7 +212,7 @@ impl WireUnit {
     }
 }
 
-/// The numbering units of the analysis `an` of `prj` that have wires, in the order of the kind: by
+/// The numbering units of the analysis `an` of `prj` that have wires and the unplaced connections, in the order of the kind: by
 /// number, then by the connection points.
 pub fn wire_units(prj: &Project, an: &Analysis) -> Vec<WireUnit> {
     let points = conndef::Index::all(prj);
@@ -246,9 +254,33 @@ pub fn wire_units(prj: &Project, an: &Analysis) -> Vec<WireUnit> {
                 class: of(|w| &w.class),
                 cable: of(|w| &w.cable),
                 page: prj.pages[first.0].name.clone(),
+                plan: 0,
             }
         })
         .collect();
+    // The unplaced connections, by the points that plan them.
+    let mut plans: HashMap<ConnectionKey, (u64, &ConnDef)> = HashMap::new();
+    for cd in prj.pages.iter().flat_map(|p| &p.conn_defs) {
+        if let Some((a, b)) = cd.planned() {
+            plans.entry(ConnectionKey::new(a.into(), b.into())).or_insert((cd.id, cd));
+        }
+    }
+    let unplaced = an.connections.iter().filter(|c| !plans.is_empty() && c.wires.is_empty()).filter_map(|c| plans.get(&c.key).map(|p| (c, p)));
+    units.extend(unplaced.map(|(c, &(plan, cd))| WireUnit {
+        number: c.number.clone(),
+        points: format!("{} – {}", pin_designation(prj, c.a), pin_designation(prj, c.b)),
+        name: c.net.clone(),
+        wires: vec![(c.a.page, prj.pages[c.a.page].symbols[c.a.sym].id)],
+        source: tag(c.a),
+        target: tag(c.b),
+        potential: c.potential.clone(),
+        color: c.color.clone(),
+        cross_section: c.cross_section.clone(),
+        class: cd.class.clone(),
+        cable: c.cable.clone(),
+        page: String::new(),
+        plan,
+    }));
     units.sort_by(|a, b| natural_cmp(&a.number, &b.number).then_with(|| natural_cmp(&a.points, &b.points)));
     units
 }
@@ -448,7 +480,7 @@ pub fn rows_with(prj: &Project, idx: &Index, an: Option<&Analysis>, checks: &Has
     let objects: Vec<(Object, Option<Box<Item>>)> = match def.root {
         ReportRoot::WireUnit => {
             let an = an.ok_or_else(|| tr("A view of numbering units needs the analysis of the project").to_string())?;
-            wire_units(prj, an).into_iter().map(|u| (Object::Wire(u.wires[0].1), item(Item::Unit(u)))).collect()
+            wire_units(prj, an).into_iter().map(|u| (Object::Wire(u.id()), item(Item::Unit(u)))).collect()
         }
         ReportRoot::Issue => {
             let an = an.ok_or_else(|| tr("A view of messages needs the check of the project").to_string())?;

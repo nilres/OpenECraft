@@ -1268,6 +1268,7 @@ Delete page	Seite löschen	Supprimer la page	Eliminar página
 Delete page {}? It holds 1 item.	Seite {} löschen? Sie enthält 1 Element.	Supprimer la page {} ? Elle contient 1 élément.	¿Eliminar la página {}? Contiene 1 elemento.
 Delete page {}? It holds {} items.	Seite {} löschen? Sie enthält {} Elemente.	Supprimer la page {} ? Elle contient {} éléments.	¿Eliminar la página {}? Contiene {} elementos.
 Delete parameter	Parameter löschen	Supprimer le paramètre	Eliminar parámetro
+Delete placement	Platzierung löschen	Supprimer le placement	Eliminar colocación
 Delete report definition	Auswertungsdefinition löschen	Supprimer la définition de rapport	Eliminar la definición de informe
 Delete request	Antrag löschen	Supprimer la demande	Eliminar solicitud
 Delete revision	Revision löschen	Supprimer la révision	Eliminar revisión
@@ -1295,6 +1296,7 @@ Delete the workspace {}?	Arbeitsbereich {} löschen?	Supprimer l'espace de trava
 Delete the {} checked parts?	Die {} angehakten Artikel löschen?	Supprimer les {} articles cochés ?	¿Eliminar los {} artículos marcados?
 Delete this view	Diese Ansicht löschen	Supprimer cette vue	Eliminar esta vista
 Delete this workspace	Diesen Arbeitsbereich löschen	Supprimer cet espace de travail	Eliminar este espacio de trabajo
+Delete unplaced connection	Unplatzierte Verbindung löschen	Supprimer la liaison non placée	Eliminar conexión sin colocar
 Delete variant	Variante löschen	Supprimer la variante	Eliminar variante
 Delete view (Del)	Ansicht löschen (Entf)	Supprimer la vue (Suppr)	Eliminar vista (Supr)
 Delete zone	Zone löschen	Supprimer la zone	Eliminar zona
@@ -1904,6 +1906,7 @@ From the start to the exit, in the floor plan of the building; in the lighting v
 From the supply	Ab Einspeisung	Depuis l'alimentation	Desde la alimentación
 From the top left corner of the drawing area	Von der linken oberen Ecke des Zeichenbereichs	Depuis le coin supérieur gauche de la zone de dessin	Desde la esquina superior izquierda del área de dibujo
 From – to	Von – bis	De – à	De – a
+From, e.g. -K1:A1	Von, z. B. -K1:A1	De, p. ex. -K1:A1	De, p. ej. -K1:A1
 From: {}	Aus: {}	Provenance : {}	Procede de: {}
 Front end	Oberfläche	Interface	Interfaz
 Front, top and bottom	Vorne, oben und unten	Avant, dessus et dessous	Frente, arriba y abajo
@@ -2806,6 +2809,7 @@ New terminal strip	Neue Klemmleiste	Nouveau bornier	Nueva regleta de bornes
 New terminal strip…	Neue Klemmleiste…	Nouveau bornier…	Nueva regleta de bornes…
 New title block	Neues Schriftfeld	Nouveau cartouche	Nuevo cajetín
 New token	Neues Token	Nouveau jeton	Nuevo token
+New unplaced connection	Neue unplatzierte Verbindung	Nouvelle liaison non placée	Nueva conexión sin colocar
 New zone	Neue Zone	Nouvelle zone	Nueva zona
 New, empty placement scheme	Neues, leeres Platzierungsschema	Nouveau schéma de placement vide	Nuevo esquema de colocación vacío
 Newer in the project	Neuer im Projekt	Plus récent dans le projet	Más reciente en el proyecto
@@ -5242,6 +5246,7 @@ The web version is updated on its server.	Die Webversion wird auf ihrem Server a
 The wire tool routes around symbols and other wires	Das Verbindungswerkzeug führt um Symbole und andere Verbindungen herum	L'outil fil contourne les symboles et les autres fils	La herramienta de cable rodea los símbolos y otros cables
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Die Leitungen hinter seinen Polen (1 zu 2, 3 zu 4, N zu N') erhalten das Potenzial davor mit dessen Farbe und Querschnitt: die Leitung hinter einem Leitungsschutzschalter ist weiterhin L1	Les fils après ses pôles (1 vers 2, 3 vers 4, N vers N') prennent le potentiel d'avant, avec sa couleur et sa section : le fil après un disjoncteur reste L1	Los hilos después de sus polos (1 a 2, 3 a 4, N a N') toman el potencial anterior, con su color y su sección: el hilo después de un interruptor automático sigue siendo L1
 The wires get the free cores of the cable in order (left to right)	Die Leitungen erhalten der Reihe nach (von links nach rechts) die freien Adern des Kabels	Les fils reçoivent dans l'ordre (de gauche à droite) les âmes libres du câble	Los hilos reciben en orden (de izquierda a derecha) los núcleos libres del cable
+The wires go; the connection stays unplaced with its values	Die Leitungen entfallen; die Verbindung bleibt unplatziert mit ihren Werten	Les fils disparaissent ; la liaison reste non placée avec ses valeurs	Los hilos desaparecen; la conexión queda sin colocar con sus valores
 The wires lie on the floor of the cable ducts, row on row; otherwise as high as they come through the walls	Die Leitungen liegen auf dem Boden der Kabelkanäle, Reihe auf Reihe; sonst so hoch, wie sie durch die Wände kommen	Les fils reposent au fond des goulottes, rangée sur rangée ; sinon à la hauteur où ils traversent les parois	Los hilos se apoyan en el fondo de las canaletas, fila sobre fila; si no, a la altura a la que atraviesan las paredes
 The wires of the connection take these values again	Die Verbindungsstücke übernehmen diese Werte erneut	Les fils de la liaison reprennent ces valeurs	Los cables de la conexión vuelven a tomar estos valores
 The wires of the drawing name this core: change it there	Die Leitungen der Zeichnung nennen diese Ader: dort ändern	Les fils du schéma nomment ce conducteur : modifiez-le là	Los hilos del dibujo nombran este conductor: cámbielo allí
@@ -5332,6 +5337,7 @@ To do	Offen	À faire	Pendiente
 To the bottom	Ganz nach unten	Tout en bas	Abajo del todo
 To the element selected first	Am zuerst gewählten Element	Sur l'élément sélectionné en premier	Respecto al primer elemento seleccionado
 To the top	Ganz nach oben	Tout en haut	Arriba del todo
+To, e.g. -X1:3	Nach, z. B. -X1:3	Vers, p. ex. -X1:3	A, p. ej. -X1:3
 Today	Heute	Aujourd'hui	Hoy
 Toggle corner direction while drawing wires	Eckrichtung beim Zeichnen von Leitungen umschalten	Changer le sens du coin pendant le tracé des fils	Cambiar la dirección de la esquina al dibujar hilos
 Toggle routing around symbols (wire tool)	Führung um Symbole ein / aus (Verbindungswerkzeug)	Activer / désactiver le contournement des symboles (outil fil)	Activar / desactivar el trazado alrededor de símbolos (herramienta de cable)
@@ -5411,6 +5417,7 @@ Unknown harness	Unbekannter Kabelbaum	Faisceau inconnu	Mazo desconocido
 Unlock all	Alle entsperren	Tout déverrouiller	Desbloquear todo
 Unpin from the top of the list	Nicht mehr oben in der Liste anheften	Ne plus épingler en haut de la liste	Dejar de fijar al principio de la lista
 Unplaced ({})	Nicht platziert ({})	Non placés ({})	No colocados ({})
+Unplaced: not drawn yet	Unplatziert: noch nicht gezeichnet	Non placée : pas encore dessinée	Sin colocar: aún no dibujada
 Unreadable property values	Nicht lesbare Eigenschaftswerte	Valeurs de propriétés illisibles	Valores de propiedades ilegibles
 Unused	Unbenutzt	Inutilisés	Sin usar
 Unused schemes: {}	Nicht verwendete Schemas: {}	Schémas inutilisés : {}	Esquemas sin usar: {}
