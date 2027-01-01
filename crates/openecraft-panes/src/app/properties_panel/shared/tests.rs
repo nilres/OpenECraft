@@ -78,6 +78,8 @@ fn one_entry_is_written_to_every_device_in_one_undo_step() {
     let mut kit = kit(&[11, 12, 13]);
     let ctx = egui::Context::default();
     let (rev, before) = (kit.session.history.rev, Project::clone(&kit.session.prj));
+    // The card of the functions stands in sight below a short one.
+    kit.grids.shared.devices.filter = "place".into();
     let texts = settle(&ctx, &mut kit);
     for title in ["Properties of 2 devices", "Properties of 3 functions"] {
         assert!(texts.iter().any(|(t, _)| t == title), "{title} is not among {texts:?}");
