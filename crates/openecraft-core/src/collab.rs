@@ -1294,11 +1294,7 @@ fn with_data(out: &mut Project, src: &Project) {
         standards,
         property_rows,
         extra,
-        next_id: _,
-        client: _,
-        id_floor: _,
-        symbol_cache: _,
-        function_places: _,
+        next_id: _, client: _, id_floor: _, symbol_cache: _, function_places: _,
     } = src;
     out.info = info.clone();
     out.sections = sections.clone();
