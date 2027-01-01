@@ -611,6 +611,13 @@ calque, et renvoie son ID ; `update_shape` modifie ses points et son stylo. `spl
 fait d'une polyligne ou d'un polygone la courbe lisse passant par ses points. Une forme est
 dessinée en trait mixte sur un calque de ce type de trait.
 
+**Cotations** (*Insertion › Cotation*) : outre les distances, *Rayon* et *Diamètre* prennent le centre, un point du
+cercle et la place du texte, dans le cercle ou dehors ; *Angle* prend le sommet, un point de chaque côté et la place de
+l'arc, qui mesure l'angle du côté où il se trouve. Les propriétés donnent à une cotation un *Préfixe* et un *Suffixe*
+autour de la valeur mesurée et ses *Extrémités de ligne* (flèche, trait oblique, point ou aucune). Ligne de commande /
+MCP : `list_dimensions`, `add_dimension` et `update_dimension` ; `add_dimension` avec plus de deux points dessine une
+chaîne, `continued` sur une ligne ou en `baseline` depuis le premier point.
+
 ## Croisements de fils et connexions en T
 
 Les fils qui se croisent sans connexion sont dessinés comme un simple croisement, ou le

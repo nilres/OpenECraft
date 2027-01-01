@@ -97,6 +97,7 @@ impl Tool {
     fn points(&self) -> Option<usize> {
         match self {
             Tool::Line | Tool::Rect | Tool::Circle | Tool::Ellipse | Tool::CableDef | Tool::DeviceBox | Tool::StructureBox => Some(2),
+            Tool::Dimension(DimKind::Angle) => Some(4),
             Tool::Arc | Tool::Sector | Tool::Dimension(_) => Some(3),
             _ => None,
         }
@@ -1457,6 +1458,8 @@ impl Editor {
             Tool::Sector => tr("Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish").to_string(),
             Tool::Polyline | Tool::Polygon => tr_fmt!("Click the corner points · double click, {} or right click ends the shape · Esc to finish", self.key(finish)),
             Tool::Spline => tr_fmt!("Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish", self.key(finish)),
+            Tool::Dimension(DimKind::Radius | DimKind::Diameter) => tr("Click the centre, a point on the circle, then the position of the text · Esc or right click to finish").to_string(),
+            Tool::Dimension(DimKind::Angle) => tr("Click the corner, a point on each leg, then the position of the arc · Esc or right click to finish").to_string(),
             Tool::Dimension(_) => tr("Click the two points to measure, then the position of the dimension line · Esc or right click to finish").to_string(),
             Tool::ConnDef => tr("Click on a wire: the point defines number, colour, cross-section and cable core of the connection · Esc or right click to finish").to_string(),
             Tool::Junction(JunctionKind::Tee) => tr_fmt!(
@@ -2834,13 +2837,12 @@ impl Editor {
             }
             Tool::Dimension(kind) => match self.pts.as_slice() {
                 [a] => g.line(*a, sn, render::SYMBOL_W * 0.7, Ink::Ghost, true),
-                [a, b] => {
-                    let (scale, unit, decimals) = openecraft_core::us::dimension_units(prj, graphics::page_scale(&prj.pages[page_i]));
-                    let mut dm = Dimension { kind, a: *a, b: *b, scale, unit: unit.into(), decimals, ..Default::default() };
-                    dm.offset = graphics::dim_offset_through(&dm, sn);
-                    render::draw_dimension(g, &dm, Ink::Ghost);
+                [a, b] if kind == DimKind::Angle => {
+                    g.line(*a, *b, render::SYMBOL_W * 0.7, Ink::Ghost, true);
+                    g.line(*a, sn, render::SYMBOL_W * 0.7, Ink::Ghost, true);
                 }
-                _ => {}
+                [_, ..] => render::draw_dimension(g, &dimension_through(prj, page_i, kind, &self.pts, sn), Ink::Ghost),
+                [] => {}
             },
             Tool::CableDef => {
                 if let Some(&a) = self.pts.first() {
@@ -3312,9 +3314,7 @@ impl Editor {
         match self.tool.clone() {
             Tool::Dimension(kind) => {
                 let layer = graphics::new_item_layer(prj, &active, graphics::GraphicKind::Dimension);
-                let (scale, unit, decimals) = openecraft_core::us::dimension_units(prj, graphics::page_scale(&prj.pages[page_i]));
-                let mut dm = Dimension { kind, a: pts[0], b: pts[1], layer, scale, unit: unit.into(), decimals, ..Default::default() };
-                dm.offset = graphics::dim_offset_through(&dm, pts[2]);
+                let mut dm = Dimension { layer, ..dimension_through(prj, page_i, kind, &pts, pts[pts.len() - 1]) };
                 if graphics::dim_length(&dm).abs() > 0.01 {
                     dm.id = prj.new_id();
                     prj.pages[page_i].graphics_mut().dimensions_mut().push(dm);
@@ -4309,6 +4309,15 @@ pub fn take_keys(ui: &egui::Ui, resp: &egui::Response) {
     }
 }
 
+
+/// The dimension of the points clicked on a page whose line, text or arc goes through `place`.
+fn dimension_through(prj: &Project, page_i: usize, kind: DimKind, pts: &[P], place: P) -> Dimension {
+    let (scale, unit, decimals) = openecraft_core::us::dimension_units(prj, graphics::page_scale(&prj.pages[page_i]));
+    let leg = if kind == DimKind::Angle { pts[2] - pts[0] } else { P::default() };
+    let mut dm = Dimension { kind, a: pts[0], b: pts[1], leg, scale, unit: unit.into(), decimals, ..Default::default() };
+    dm.offset = graphics::dim_offset_through(&dm, place);
+    dm
+}
 
 #[cfg(test)]
 mod tests;

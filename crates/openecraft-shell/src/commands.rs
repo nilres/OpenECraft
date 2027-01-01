@@ -128,6 +128,9 @@ pub enum Cmd {
     DimAligned,
     DimHorizontal,
     DimVertical,
+    DimRadius,
+    DimDiameter,
+    DimAngle,
     CommentTool,
     Markup,
     // Edit
@@ -574,6 +577,9 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::DimAligned
             | Cmd::DimHorizontal
             | Cmd::DimVertical
+            | Cmd::DimRadius
+            | Cmd::DimDiameter
+            | Cmd::DimAngle
             | Cmd::ModelViewSection
             | Cmd::ModelViewExplode
     )
@@ -613,6 +619,9 @@ pub fn draws(cmd: Cmd) -> bool {
             | Cmd::DimAligned
             | Cmd::DimHorizontal
             | Cmd::DimVertical
+            | Cmd::DimRadius
+            | Cmd::DimDiameter
+            | Cmd::DimAngle
     )
 }
 
@@ -867,6 +876,9 @@ pub static ALL: &[Def] = &[
     d(C::DimAligned, "dimension_aligned", tr_const!("Aligned"), I::Dimension),
     d(C::DimHorizontal, "dimension_horizontal", tr_const!("Horizontal"), I::Dimension),
     d(C::DimVertical, "dimension_vertical", tr_const!("Vertical"), I::Dimension),
+    d(C::DimRadius, "dimension_radius", tr_const!("Radius"), I::Dimension).tip(tr_const!("Dimension the radius of a circle or arc: its centre, a point on it, then where the text goes")),
+    d(C::DimDiameter, "dimension_diameter", tr_const!("Diameter"), I::Dimension).tip(tr_const!("Dimension the diameter of a circle: its centre, a point on it, then where the text goes")),
+    d(C::DimAngle, "dimension_angle", tr_const!("Angle"), I::Dimension).tip(tr_const!("Dimension the angle between two lines: their corner, a point on each, then where the arc goes")),
     d(C::CommentTool, "comment_tool", tr_const!("Comment"), I::Comment).tip(tr_const!("Place a comment on the page")),
     d(C::Markup, "markup", tr_const!("Markup"), I::Markup).menu().tip(tr_const!("Redline: to be changed · Greenline: changed as built")),
     // ---------------------------------------------------------------- edit

@@ -493,6 +493,27 @@ fn dimension_tool_takes_three_clicks() {
 }
 
 #[test]
+fn a_radius_takes_three_clicks_and_an_angle_four() {
+    let mut prj = Project::default();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Dimension(DimKind::Radius));
+    for q in [p(40.0, 40.0), p(60.0, 40.0), p(72.0, 40.0)] {
+        click(&mut ed, &ctx, &mut prj, 0, q);
+    }
+    let d = prj.pages[0].graphics().dimensions()[0].clone();
+    assert_eq!((openecraft_core::graphics::dim_text(&d), d.offset), ("R20".to_string(), 12.0));
+    ed.set_tool(Tool::Dimension(DimKind::Angle));
+    for q in [p(40.0, 80.0), p(80.0, 80.0), p(40.0, 120.0)] {
+        click(&mut ed, &ctx, &mut prj, 0, q);
+        assert_eq!(prj.pages[0].graphics().dimensions().len(), 1);
+    }
+    click(&mut ed, &ctx, &mut prj, 0, p(60.0, 100.0));
+    assert_eq!(openecraft_core::graphics::dim_text(&prj.pages[0].graphics().dimensions()[1]), "90°");
+}
+
+#[test]
 fn cable_definition_tool_makes_a_new_cable_for_every_line() {
     let mut prj = Project::default();
     for (i, x) in [40.0, 48.0, 80.0, 88.0, 96.0].into_iter().enumerate() {

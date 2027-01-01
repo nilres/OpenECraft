@@ -612,6 +612,13 @@ die ID zurück; `update_shape` ändert Punkte und Stift. `spline` macht aus eine
 oder einem Polygon die glatte Kurve durch die Punkte. Strichpunktiert zeichnet eine Form
 auf einer Ebene dieser Linienart.
 
+**Bemaßungen** (*Einfügen › Bemaßung*): außer Abständen nehmen *Radius* und *Durchmesser* den Mittelpunkt, einen
+Punkt auf dem Kreis und die Stelle des Textes, im Kreis oder außerhalb; *Winkel* nimmt den Scheitel, einen Punkt auf
+jedem Schenkel und die Stelle des Bogens, der den Winkel auf seiner Seite misst. Die Eigenschaften geben einer
+Bemaßung ein *Präfix* und ein *Suffix* um den gemessenen Wert und ihre *Linienenden* (Pfeil, Schrägstrich, Punkt oder
+keine). Befehlszeile / MCP: `list_dimensions`, `add_dimension` und `update_dimension`; `add_dimension` mit mehr als
+zwei Punkten zeichnet eine Kette, `continued` in einer Linie oder als `baseline` vom ersten Punkt aus.
+
 ## Leitungskreuzungen und T-Verbindungen
 
 Leitungen, die sich ohne Verbindung kreuzen, werden als einfache Kreuzung gezeichnet,
