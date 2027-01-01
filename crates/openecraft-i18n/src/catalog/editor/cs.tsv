@@ -761,6 +761,7 @@ Dark grey	Tmavě šedá
 Dark grid	Tmavý rastr
 Dash-dot	Čerchovaná
 Dashed	Čárkovaná
+Data entered by hand was replaced in {} macro boxes	Ručně zadaná data byla nahrazena v {} rámečcích maker
 Data of the project: {}	Data projektu: {}
 Day	Den
 Daylight	Denní světlo
@@ -2963,6 +2964,7 @@ Source and target	Zdroj a cíl
 Source and target of connections	Zdroj a cíl spojení
 Source language	Zdrojový jazyk
 Source or target	Zdroj nebo cíl
+Source project	Zdrojový projekt
 Space	Mezerník
 Space behind the door that devices must keep free (door-mounted devices, handles)	Prostor za dveřmi, který musí přístroje ponechat volný (přístroje montované do dveří, rukojeti)
 Space kept free of routes, or for one class only: click two corners	Prostor bez tras nebo jen pro jednu třídu: klikněte na dva rohy
@@ -3576,6 +3578,7 @@ Verify the project against it	Ověřit podle ní projekt
 Verify while reading	Ověřit při načítání
 Version history	Historie verzí
 Version {}	Verze {}
+Version, source and description of the macro	Verze, zdroj a popis makra
 Vertical	Svislá
 Vertical (mm, downwards)	Svisle (mm, dolů)
 Vertical centres	Svislé středy

@@ -1164,6 +1164,7 @@ Machine frame	Rám stroje
 Machine number	Číslo stroje
 Macro {} comes from standard {}, further down the list than {}	Makro {} pochází z normy {}, níže v seznamu než {}
 Macro {} has no variant {}	Makro {} nemá variantu {}
+Macro {} has version {} and version {} (page {})	Makro {} má verzi {} a verzi {} (stránka {})
 Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makro se od umístění tohoto rámečku změnilo. Nejprve aktualizujte rámeček
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projekt už nemá makro, ze kterého byl tento rámeček umístěn. Nejprve rámeček aktualizujte
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projekt už nemá makro, ze kterého byl tento rámeček umístěn. Aktualizace rámečku místo něj nakreslí makro normy {}

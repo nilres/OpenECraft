@@ -173,6 +173,7 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Ändrar namn, plats, storlek, typ eller artiklar för ett monteringsplan; det som är monterat på det följer med
 Changes the properties of a wire	Ändrar egenskaperna för en ledning
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Ändrar system, storlek och komponenter för en kapsling (sockel, sammanbyggda sidor, genomföringsplåt); förankrade objekt följer med
+Changes the version, the source and the description a macro box holds; what is not given stays. A macro generated from the box or saved from it gets them; an update of the box replaces them by those of its macro and lists what it replaced	Ändrar version, källa och beskrivning för en makroruta; det som inte anges stannar. Ett makro som genereras eller sparas från rutan får dem; en uppdatering av rutan ersätter dem med makrots och anger vad den ersatte
 Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	Ändrar värden för ett placerat makro på plats: dess symboler behåller sina apparatbeteckningar och ledningar. Listar vad som lades till, togs bort och skrevs över manuella ändringar. Nekas om en ledning utanför makrot skulle förlora sin anslutningspunkt
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Kontrollera endast meddelanden som godkänts som kontrollerade: de som fortfarande hittas finns kvar, de andra listas som lösta
 Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Kontrollschema endast för denna körning: ett av projektets efter namn eller ID, en kontrollschemafil eller dess JSON
@@ -312,6 +313,7 @@ Deletes a work area	Tar bort ett arbetsområde
 Deletes symbols, wires, texts and shapes	Tar bort symboler, ledningar, texter och former
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Tar bort rapportblocken på och under en strukturnivå med sidorna de genererade; fasta sidor från ett annat projekt finns kvar
 Depth in mm	Djup i mm
+Description of the macro	Makrots beskrivning
 Device boxes	Apparatboxar
 Device description id (empty: from the parts)	ID för enhetsbeskrivning (tomt: från artiklarna)
 Device description id of the head (list_device_descriptions)	ID för huvudenhetens enhetsbeskrivning (list_device_descriptions)

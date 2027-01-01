@@ -716,6 +716,7 @@ Project management	Správa projektů
 Project manager	Vedoucí projektu
 Project name	Název projektu
 Project properties	Vlastnosti projektu
+Project the macro was made in	Projekt, ve kterém makro vzniklo
 Properties	Vlastnosti
 Property	Vlastnost
 Prospective fault current at the origin (kA)	Předpokládaný poruchový proud v předávacím místě (kA)
@@ -874,6 +875,7 @@ Smallest illuminance	Nejmenší osvětlenost
 Solenoid not linked	Cívka není propojena
 Sort by	Seřadit podle
 Source	Zdroj
+Source of the macro, e.g. a drawing number	Zdroj makra, např. číslo výkresu
 Spare	Rezerva
 Stairs	Schodiště
 Stand-offs	Distanční sloupky
@@ -1034,6 +1036,7 @@ Value	Hodnota
 Variant	Varianta
 Variant of the macro (default: its first)	Varianta makra (výchozí: první)
 Version	Verze
+Version of the macro, e.g. 1.2	Verze makra, např. 1.2
 View	Zobrazení
 Viewer	Prohlížející
 Visual inspection	Prohlídka

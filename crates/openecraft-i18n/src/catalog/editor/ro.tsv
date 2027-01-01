@@ -761,6 +761,7 @@ Dark grey	Gri închis
 Dark grid	Grilă închisă
 Dash-dot	Linie-punct
 Dashed	Întrerupt
+Data entered by hand was replaced in {} macro boxes	Datele introduse manual au fost înlocuite în {} casete macro
 Data of the project: {}	Datele proiectului: {}
 Day	Zi
 Daylight	Lumină naturală
@@ -2963,6 +2964,7 @@ Source and target	Sursă și destinație
 Source and target of connections	Sursa și destinația conexiunilor
 Source language	Limbă sursă
 Source or target	Sursă sau destinație
+Source project	Proiect sursă
 Space	Spațiu
 Space behind the door that devices must keep free (door-mounted devices, handles)	Spațiul din spatele ușii pe care dispozitivele trebuie să îl lase liber (dispozitive montate în ușă, mânere)
 Space kept free of routes, or for one class only: click two corners	Spațiu păstrat liber de trasee sau rezervat unei singure clase: faceți clic pe două colțuri
@@ -3575,6 +3577,7 @@ Verify the project against it	Verificare proiect față de acesta
 Verify while reading	Validare la citire
 Version history	Istoricul versiunilor
 Version {}	Versiune {}
+Version, source and description of the macro	Versiunea, sursa și descrierea macro-ului
 Vertical	Vertical
 Vertical (mm, downwards)	Vertical (mm, în jos)
 Vertical centres	Centrele verticale

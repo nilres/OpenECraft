@@ -1646,6 +1646,7 @@ Machine number	Koneen numero
 Macro project	Makroprojekti
 Macro {} comes from standard {}, further down the list than {}	Makro {} tulee standardista {}, listassa alempana kuin {}
 Macro {} has no variant {}	Makrolla {} ei ole muunnelmaa {}
+Macro {} has version {} and version {} (page {})	Makrolla {} on versio {} ja versio {} (sivu {})
 Macro {} is defined as a page macro and as a window macro (page {})	Makro {} on määritetty sekä sivumakroksi että ikkunamakroksi (sivu {})
 Macro {} representation {} is defined twice (page {})	Makron {} esitystapa {} on määritetty kahdesti (sivu {})
 Macro {} variant {} is defined twice (page {})	Makron {} muunnelma {} on määritetty kahdesti (sivu {})

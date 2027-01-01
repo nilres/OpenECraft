@@ -173,6 +173,7 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Zmienia nazwę, położenie, rozmiar, rodzaj lub artykuły płaszczyzny montażowej; to, co jest na niej zamontowane, przesuwa się razem z nią
 Changes the properties of a wire	Zmienia właściwości przewodu
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Zmienia system, rozmiar i komponenty obudowy (cokół, szeregowane strony, płyta dławicowa); zakotwiczone elementy podążają za zmianą
+Changes the version, the source and the description a macro box holds; what is not given stays. A macro generated from the box or saved from it gets them; an update of the box replaces them by those of its macro and lists what it replaced	Zmienia wersję, źródło i opis ramki makra; to, czego nie podano, zostaje. Makro wygenerowane lub zapisane z ramki je otrzymuje; aktualizacja ramki zastępuje je danymi jej makra i podaje, co zastąpiła
 Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	Zmienia na miejscu wartości wstawionego makra: jego symbole zachowują oznaczenia aparatów i przewody. Wymienia, co dodano, usunięto i zapisano na zmianach wprowadzonych ręcznie. Odmowa, gdy przewód spoza makra straciłby swój punkt połączenia
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Sprawdź tylko komunikaty zaakceptowane jako sprawdzone: te nadal znalezione zostają, pozostałe są wymienione jako rozwiązane
 Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Schemat kontroli tylko dla tego przebiegu: schemat projektu według nazwy lub ID, plik schematu kontroli lub jego JSON
@@ -312,6 +313,7 @@ Deletes a work area	Usuwa obszar roboczy
 Deletes symbols, wires, texts and shapes	Usuwa symbole, przewody, teksty i kształty
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Usuwa bloki raportów na poziomie struktury i poniżej wraz ze stronami, które wygenerowały; stałe strony z innego projektu pozostają
 Depth in mm	Głębokość w mm
+Description of the macro	Opis makra
 Device boxes	Skrzynki urządzeń
 Device description id (empty: from the parts)	Identyfikator opisu urządzenia (puste: z artykułów)
 Device description id of the head (list_device_descriptions)	Identyfikator opisu urządzenia głowicy (list_device_descriptions)

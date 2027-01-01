@@ -1651,6 +1651,7 @@ Machine number	Maschinennummer	Numéro de machine	Número de máquina
 Macro project	Makroprojekt	Projet de macros	Proyecto de macros
 Macro {} comes from standard {}, further down the list than {}	Das Makro {} kommt aus der Norm {}, weiter unten in der Liste als {}	La macro {} vient de la norme {}, plus bas dans la liste que {}	La macro {} viene de la norma {}, más abajo en la lista que {}
 Macro {} has no variant {}	Makro {} hat keine Variante {}	La macro {} n'a pas de variante {}	La macro {} no tiene variante {}
+Macro {} has version {} and version {} (page {})	Makro {} hat die Version {} und die Version {} (Seite {})	La macro {} a la version {} et la version {} (page {})	La macro {} tiene la versión {} y la versión {} (página {})
 Macro {} is defined as a page macro and as a window macro (page {})	Makro {} ist als Seitenmakro und als Fenstermakro definiert (Seite {})	Macro {} définie comme macro de page et comme macro de fenêtre (page {})	Macro {} definida como macro de página y como macro de ventana (página {})
 Macro {} representation {} is defined twice (page {})	Makro {} Darstellungsart {} ist zweimal definiert (Seite {})	Macro {} type de représentation {} défini deux fois (page {})	Macro {} tipo de representación {} definido dos veces (página {})
 Macro {} variant {} is defined twice (page {})	Makro {} Variante {} ist zweimal definiert (Seite {})	Macro {} variante {} définie deux fois (page {})	Macro {} variante {} definida dos veces (página {})

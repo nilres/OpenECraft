@@ -1212,6 +1212,7 @@ Dark grid	Dunkles Raster	Grille foncée	Cuadrícula oscura
 Dash-dot	Strichpunkt	Trait mixte	Trazo y punto
 Dash-dot-dot	Strich-Punkt-Punkt	Trait double point	Trazo y dos puntos
 Dashed	Gestrichelt	Pointillé	Discontinuo
+Data entered by hand was replaced in {} macro boxes	Von Hand eingegebene Daten wurden in {} Makrokästen ersetzt	Des données saisies à la main ont été remplacées dans {} boîtes de macro	Se sustituyeron datos introducidos a mano en {} cajas de macro
 Data of the project: {}	Daten des Projekts: {}	Données du projet : {}	Datos del proyecto: {}
 Date format	Datumsformat	Format de date	Formato de fecha
 Day	Tag	Jour	Día
@@ -4438,6 +4439,7 @@ Source and target	Quelle und Ziel	Source et cible	Origen y destino
 Source and target of connections	Quelle und Ziel von Verbindungen	Source et cible des liaisons	Origen y destino de las conexiones
 Source language	Quellsprache	Langue source	Idioma de origen
 Source or target	Quelle oder Ziel	Source ou cible	Origen o destino
+Source project	Quellprojekt	Projet source	Proyecto de origen
 Source: {}	Quelle: {}	Source : {}	Origen: {}
 Space	Leertaste	Espace	Espacio
 Space behind the door that devices must keep free (door-mounted devices, handles)	Raum hinter der Tür, den Betriebsmittel freihalten müssen (Türeinbaugeräte, Griffe)	Espace derrière la porte à laisser libre (appareils en porte, poignées)	Espacio detrás de la puerta que los dispositivos deben dejar libre (dispositivos en puerta, manetas)
@@ -5478,6 +5480,7 @@ Verify while reading	Beim Einlesen prüfen	Vérifier à la lecture	Verificar al 
 Version and project page	Version und Projektseite	Version et page du projet	Versión y página del proyecto
 Version history	Versionsverlauf	Historique des versions	Historial de versiones
 Version {}	Version {}	Version {}	Versión {}
+Version, source and description of the macro	Version, Quelle und Beschreibung des Makros	Version, source et description de la macro	Versión, origen y descripción de la macro
 Vertical	Vertikal	Verticale	Vertical
 Vertical (mm, downwards)	Vertikal (mm, nach unten)	Vertical (mm, vers le bas)	Vertical (mm, hacia abajo)
 Vertical alignment	Vertikale Ausrichtung	Alignement vertical	Alineación vertical

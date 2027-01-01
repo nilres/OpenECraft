@@ -1165,6 +1165,7 @@ Machine frame	Machineframe
 Machine number	Machinenummer
 Macro {} comes from standard {}, further down the list than {}	Macro {} komt uit norm {}, verder omlaag in de lijst dan {}
 Macro {} has no variant {}	Macro {} heeft geen variant {}
+Macro {} has version {} and version {} (page {})	Macro {} heeft versie {} en versie {} (pagina {})
 Macro {}: the macro changed since this box was placed. Update the box first	Macro {}: de macro is gewijzigd sinds dit kader is geplaatst. Werk eerst het kader bij
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Macro {}: het project heeft de macro waaruit dit kader is geplaatst niet meer. Werk eerst het kader bij
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: het project heeft de macro waaruit dit kader is geplaatst niet meer. Bijwerken van het kader tekent in plaats daarvan die van norm {}

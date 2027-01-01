@@ -1111,6 +1111,7 @@ Machine frame	機械フレーム
 Machine number	機械番号
 Macro {} comes from standard {}, further down the list than {}	マクロ {} は規格 {} からのもので、リストで {} より下にあります
 Macro {} has no variant {}	マクロ {} にはバリアント {} がありません
+Macro {} has version {} and version {} (page {})	マクロ {} にバージョン {} とバージョン {} があります (ページ {})
 Macro {}: the macro changed since this box was placed. Update the box first	マクロ {}：このボックスの配置後にマクロが変更されました。先にボックスを更新してください
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	マクロ {}: この枠の配置元のマクロはプロジェクトにもうありません。先に枠を更新してください
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	マクロ {}: この枠の配置元のマクロはプロジェクトにもうありません。枠を更新すると、代わりに規格 {} のマクロが描かれます

@@ -4184,3 +4184,52 @@ fn the_items_of_a_macro_box_are_set_by_command() {
     let prj = s.project().unwrap();
     assert_eq!((prj.pages[1].macro_boxes.len(), prj.pages[1].symbols.len()), (0, before.pages[1].symbols.len()));
 }
+
+/// F12.4: a macro box states the version, the source and the description of its macro, which the macro made of it gets.
+#[test]
+fn the_data_of_a_macro_box_reach_the_macro_generated_from_it() {
+    let mut s = demo_session();
+    let page = s.project().unwrap().pages[1].clone();
+    let ids = [page.symbols[0].id, page.symbols[1].id];
+    run(&mut s, "set_properties", json!({"object": "project", "values": {"project.macro_project": "true"}})).unwrap();
+    let first = run(&mut s, "define_macro_box", json!({"page": page.name, "ids": [ids[0]], "name": "Motor", "version": "1.0", "description": "Direct on line"})).unwrap()["macro_box"].clone();
+    let second = run(&mut s, "define_macro_box", json!({"page": page.name, "ids": [ids[1]], "name": "Motor", "variant": "B", "reference": "D-17"})).unwrap()["macro_box"].clone();
+    let before = s.project().unwrap().clone();
+    let given = json!({"macro_box": first, "version": " 1.1 ", "source_project": "Standards"});
+    let (p, _) = setup();
+    step(&p, &before, "set_macro_box_data", given.clone(), true, &[page.id]);
+    let done = run(&mut s, "set_macro_box_data", given).unwrap();
+    assert_eq!((&done["version"], &done["source_project"], &done["description"]), (&json!("1.1"), &json!("Standards"), &json!("Direct on line")));
+    let listed = run(&mut s, "list_macro_boxes", json!({})).unwrap();
+    assert_eq!((&listed[0]["version"], &listed[0]["description"], &listed[1]["reference"]), (&json!("1.1"), &json!("Direct on line"), &json!("D-17")));
+    let lib: MacroLibrary = serde_json::from_value(run(&mut s, "generate_macros", json!({})).unwrap()["library"].clone()).unwrap();
+    let m = lib.get("Motor").unwrap();
+    // What one box leaves open another one of the macro says.
+    assert_eq!((m.data.version.as_str(), m.data.source_project.as_str(), m.data.reference.as_str(), m.description.as_str()), ("1.1", "Standards", "D-17", "Direct on line"));
+    // Two versions of one macro are refused.
+    run(&mut s, "set_macro_box_data", json!({"macro_box": second, "version": "2"})).unwrap();
+    let e = run(&mut s, "generate_macros", json!({})).unwrap_err();
+    assert!(e.contains("1.1") && e.contains("Motor"), "{e}");
+
+    assert!(run(&mut s, "set_macro_box_data", json!({"macro_box": 999_999, "version": "2"})).is_err());
+    s.project_mut().unwrap().pages[1].locked = true;
+    assert!(run(&mut s, "set_macro_box_data", json!({"macro_box": first, "version": "3"})).is_err());
+    s.project_mut().unwrap().pages[1].locked = false;
+    // A macro made of items has them too, and one with parameters is given others.
+    let made = run(&mut s, "make_macro", json!({"page": page.name, "ids": [ids[0]], "name": "Pump", "version": "3"})).unwrap()["macro"].clone();
+    assert_eq!(made["data"], json!({"version": "3"}));
+    let changed = run(&mut s, "define_macro", json!({"macro": made.to_string(), "version": "4", "reference": "D-18"})).unwrap();
+    assert_eq!(changed["macro"]["data"], json!({"version": "4", "reference": "D-18"}));
+}
+
+#[test]
+fn the_update_of_a_macro_lists_the_data_it_replaced() {
+    let mut s = demo_session();
+    let page = s.project().unwrap().pages[1].name.clone();
+    let macro_of = |version: &str| json!({"name": "A", "data": {"version": version}, "clip": {"symbols": [{"id": 1, "sym": "lamp", "tag": "-P90", "pins": ["1", "2"], "pos": {"x": 10, "y": 10}}]}}).to_string();
+    let placed = run(&mut s, "insert_macro", json!({"page": page, "macro": macro_of("1"), "x": 40, "y": 40})).unwrap()["macro_box"].clone();
+    run(&mut s, "set_macro_box_data", json!({"macro_box": placed, "version": "1a"})).unwrap();
+    let done = run(&mut s, "update_macro", json!({"macro": macro_of("2")})).unwrap();
+    assert_eq!((&done["updated"], &done["data_replaced"]), (&json!(1), &json!([{"macro_box": placed, "version": "1a", "description": ""}])), "{done}");
+    assert_eq!(s.project().unwrap().pages[1].macro_boxes[0].data.version, "2");
+}

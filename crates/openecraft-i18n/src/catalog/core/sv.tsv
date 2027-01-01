@@ -1165,6 +1165,7 @@ Machine frame	Maskinstativ
 Machine number	Maskinnummer
 Macro {} comes from standard {}, further down the list than {}	Makrot {} kommer från standarden {}, längre ner i listan än {}
 Macro {} has no variant {}	Makro {} har ingen variant {}
+Macro {} has version {} and version {} (page {})	Makrot {} har version {} och version {} (sida {})
 Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makrot har ändrats sedan rutan placerades. Uppdatera rutan först
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektet har inte längre det makro som den här rutan placerades från. Uppdatera rutan först
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektet har inte längre det makro som den här rutan placerades från. En uppdatering av rutan ritar i stället det i standarden {}

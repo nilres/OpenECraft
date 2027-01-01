@@ -760,6 +760,7 @@ Dark grey	Темно-сірий
 Dark grid	Темна сітка
 Dash-dot	Штрихпунктирна
 Dashed	Штрихова
+Data entered by hand was replaced in {} macro boxes	Введені вручну дані замінено в рамках макросів: {}
 Data of the project: {}	Дані проєкту: {}
 Day	День
 Daylight	Денне світло
@@ -2962,6 +2963,7 @@ Source and target	Джерело і ціль
 Source and target of connections	Джерело і ціль з'єднань
 Source language	Мова оригіналу
 Source or target	Джерело або ціль
+Source project	Вихідний проєкт
 Space	Пробіл
 Space behind the door that devices must keep free (door-mounted devices, handles)	Простір за дверима, який пристрої мають залишати вільним (пристрої на дверях, ручки)
 Space kept free of routes, or for one class only: click two corners	Простір, вільний від трас або лише для одного класу: клацніть два кути
@@ -3575,6 +3577,7 @@ Verify the project against it	Перевірити проєкт за ним
 Verify while reading	Перевіряти під час зчитування
 Version history	Історія версій
 Version {}	Версія {}
+Version, source and description of the macro	Версія, джерело та опис макросу
 Vertical	Вертикальний
 Vertical (mm, downwards)	По вертикалі (мм, донизу)
 Vertical centres	Вертикальні центри

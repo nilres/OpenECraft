@@ -173,6 +173,7 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Modifica il nome, la posizione, le dimensioni, il tipo o gli articoli di un piano di montaggio; ciò che vi è montato si sposta con esso
 Changes the properties of a wire	Modifica le proprietà di un conduttore
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Modifica sistema, dimensioni e componenti di un armadio (zoccolo, lati affiancati, piastra passacavi); gli elementi ancorati lo seguono
+Changes the version, the source and the description a macro box holds; what is not given stays. A macro generated from the box or saved from it gets them; an update of the box replaces them by those of its macro and lists what it replaced	Modifica la versione, la fonte e la descrizione di un riquadro macro; ciò che non è indicato resta. Una macro generata o salvata dal riquadro li riceve; un aggiornamento del riquadro li sostituisce con quelli della sua macro e indica che cosa ha sostituito
 Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	Modifica sul posto i valori di una macro posizionata: i suoi simboli mantengono le sigle dei dispositivi e i fili. Elenca ciò che è stato aggiunto, rimosso e scritto sopra modifiche fatte a mano. Rifiutato se un filo esterno alla macro perderebbe il suo punto di connessione
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Verificare solo i messaggi accettati come verificati: quelli ancora trovati restano, gli altri sono elencati come risolti
 Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Schema di verifica solo per questa esecuzione: uno del progetto per nome o ID, un file di schema di verifica o il suo JSON
@@ -312,6 +313,7 @@ Deletes a work area	Elimina un'area di lavoro
 Deletes symbols, wires, texts and shapes	Elimina simboli, conduttori, testi e forme
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Elimina i blocchi di report di un livello di struttura e dei livelli inferiori con le pagine che hanno generato; le pagine fisse di un altro progetto restano
 Depth in mm	Profondità in mm
+Description of the macro	Descrizione della macro
 Device boxes	Box dispositivi
 Device description id (empty: from the parts)	ID della descrizione dispositivo (vuoto: dagli articoli)
 Device description id of the head (list_device_descriptions)	ID della descrizione dispositivo della testa (list_device_descriptions)

@@ -1451,6 +1451,12 @@ macro, sacándolos de otra en la que estén (salvo que rodee a la caja), o los l
 `remove_macro_boxes` (`macro_box`, `name` o `all`) elimina cajas y deja sus elementos; devuelve los identificadores `removed` y
 cuántas se conservan en páginas liberadas o retenidas por una sección de trabajo (`locked`).
 
+`set_macro_box_data` (`macro_box`, `version`, `source_project`, `reference`, `description`) cambia los datos de una caja de macro; lo que no se
+indica se conserva, un valor vacío se quita. `define_macro_box`, `make_macro` y `define_macro` toman los mismos, `list_macro_boxes` los
+da. En el JSON de una macro están en `data` (`version`, `source_project`, `reference`), omitidos si están vacíos. Una caja está anticuada
+cuando su macro tiene otra `version`, si ambas tienen una. `update_macro` indica en `data_replaced` lo que se había introducido en las cajas
+(`macro_box` con los valores que tenía) y ahora es lo de la macro.
+
 `define_macro` toma también `components`, las macros que contiene una macro, en una matriz
 `items` con `key`, `macro`, `count`, `enable`, `values` y `structure`; `macro` tiene que ser
 entonces la biblioteca con sus macros, salvo que el proyecto las conserve.

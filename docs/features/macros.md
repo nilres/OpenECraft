@@ -49,6 +49,15 @@ is no longer set by its values nor reported as missing. What a box holds is what
 filters it by macro, page or state. Commands: `set_macro_box_items` (`macro_box`, `add`, `release`), and `remove_macro_boxes`
 (`macro_box`, `name` or `all`), which removes boxes and leaves their items, for a project that is to be handed over without them.
 
+**Data of a macro**: the card of a macro has its **Version**, **Source project** and **Source** (a drawing number, a data sheet). A macro
+box holds them with the description of its macro, so that they are known without the library too; the list **Macro boxes (n)** shows
+the version. A box whose macro has another version is *changed in the library*: the update writes the new data, and leaves the items
+when the content is the same. A box without a version, as all placed before the macro had one, is not reported for the version alone
+and gets it when it is updated or saved back. *Data* in the list changes those of one box: in a macro project the macro generated from it gets
+them, and saving the box back gives what was entered to its macro. An update replaces what was entered by what the macro states, and says so. Two boxes of
+one macro with different versions are refused when macros are generated. Commands: `set_macro_box_data` (`macro_box`, `version`,
+`source_project`, `reference`, `description`), and the same parameters of `define_macro_box`, `make_macro`, `define_macro` and `save_macro`.
+
 **3D macros** of the panel layout: an assembly inserted from a 3D macro remembers it.
 Saving a 3D macro again under its name (*Save as 3D macro…*)
 or a *Synchronize library* that changes it (*Update placed 3D macros*) gives every

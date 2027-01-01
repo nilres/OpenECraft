@@ -1364,6 +1364,12 @@ address where the macro has another one now). `set_symbol_inputs` refuses an inp
 in (unless that one is around the box), or releases them, and returns the `ids` it has then and how many `changed`. `remove_macro_boxes` (`macro_box`, `name` or `all`)
 removes boxes and leaves their items; it returns the ids `removed` and how many stay on released pages or pages a working section keeps (`locked`).
 
+`set_macro_box_data` (`macro_box`, `version`, `source_project`, `reference`, `description`) changes the data a macro box holds; what is not
+given stays, a blank one is taken out. `define_macro_box`, `make_macro` and `define_macro` take the same, `list_macro_boxes` gives them. In the
+JSON of a macro they are in `data` (`version`, `source_project`, `reference`), left out when empty. A box is outdated when its macro has
+another `version`, if both have one. `update_macro` lists in `data_replaced` what had been entered at the boxes (`macro_box` with the values
+it had) and is that of the macro now.
+
 `define_macro` also takes `components`, the macros a macro contains, in an `items` array
 with `key`, `macro`, `count`, `enable`, `values` and `structure`; `macro` then has to be the
 library with their macros, unless the project keeps them. `show_component_tree` resolves

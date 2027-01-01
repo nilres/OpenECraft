@@ -720,6 +720,7 @@ Project management	Zarządzanie projektami
 Project manager	Kierownik projektu
 Project name	Nazwa projektu
 Project properties	Właściwości projektu
+Project the macro was made in	Projekt, w którym powstało makro
 Properties	Właściwości
 Property	Właściwość
 Prospective fault current at the origin (kA)	Spodziewany prąd zwarciowy w złączu (kA)
@@ -878,6 +879,7 @@ Smallest illuminance	Najmniejsze natężenie oświetlenia
 Solenoid not linked	Cewka niepowiązana
 Sort by	Sortuj według
 Source	Źródło
+Source of the macro, e.g. a drawing number	Źródło makra, np. numer rysunku
 Spare	Rezerwa
 Stairs	Schody
 Stand-offs	Kołki dystansowe
@@ -1038,6 +1040,7 @@ Value	Wartość
 Variant	Wariant
 Variant of the macro (default: its first)	Wariant makra (domyślnie: pierwszy)
 Version	Wersja
+Version of the macro, e.g. 1.2	Wersja makra, np. 1.2
 View	Widok
 Viewer	Przeglądający
 Visual inspection	Oględziny

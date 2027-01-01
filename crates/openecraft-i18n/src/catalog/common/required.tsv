@@ -835,6 +835,7 @@ Project management	Projektverwaltung	Gestion de projets	Gestión de proyectos
 Project manager	Projektleiter	Chef de projet	Jefe de proyecto
 Project name	Projektname	Nom du projet	Nombre del proyecto
 Project properties	Projekteigenschaften	Propriétés du projet	Propiedades del proyecto
+Project the macro was made in	Projekt, in dem das Makro erstellt wurde	Projet dans lequel la macro a été créée	Proyecto en el que se creó la macro
 Properties	Eigenschaften	Propriétés	Propiedades
 Property	Eigenschaft	Propriété	Propiedad
 Propose to delete it	Zum Löschen vorschlagen	Proposer de le supprimer	Proponer su eliminación
@@ -1012,6 +1013,7 @@ Solenoid not linked	Magnetspule nicht verknüpft	Bobine non liée	Bobina no vinc
 Sort by	Sortieren nach	Trier par	Ordenar por
 Source	Quelle	Source	Origen
 Source discrepancies	Quellenabweichungen	Écarts entre sources	Discrepancias de fuentes
+Source of the macro, e.g. a drawing number	Quelle des Makros, z. B. eine Zeichnungsnummer	Source de la macro, p. ex. un numéro de plan	Origen de la macro, p. ej. un número de plano
 Sources	Quellen	Sources	Fuentes
 Spare	Reserve	Réserve	Reserva
 Stairs	Treppen	Escaliers	Escaleras
@@ -1214,6 +1216,7 @@ Variant	Variante	Variante	Variante
 Variant of the macro (default: its first)	Variante des Makros (Standard: seine erste)	Variante de la macro (par défaut : la première)	Variante de la macro (por defecto: la primera)
 Verified	Nachgewiesen	Vérifié	Verificado
 Version	Version	Version	Versión
+Version of the macro, e.g. 1.2	Version des Makros, z. B. 1.2	Version de la macro, p. ex. 1.2	Versión de la macro, p. ej. 1.2
 View	Ansicht	Affichage	Ver
 Viewer	Betrachter	Lecteur	Lector
 Visual inspection	Besichtigung	Examen visuel	Inspección visual

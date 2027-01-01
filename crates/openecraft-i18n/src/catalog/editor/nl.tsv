@@ -761,6 +761,7 @@ Dark grey	Donkergrijs
 Dark grid	Donker raster
 Dash-dot	Streep-punt
 Dashed	Gestreept
+Data entered by hand was replaced in {} macro boxes	Met de hand ingevoerde gegevens zijn vervangen in {} macrokaders
 Data of the project: {}	Gegevens van het project: {}
 Day	Dag
 Daylight	Daglicht
@@ -2963,6 +2964,7 @@ Source and target	Bron en doel
 Source and target of connections	Bron en doel van verbindingen
 Source language	Brontaal
 Source or target	Bron of doel
+Source project	Bronproject
 Space	Spatiebalk
 Space behind the door that devices must keep free (door-mounted devices, handles)	Ruimte achter de deur die apparaten vrij moeten houden (deurinbouwapparaten, handgrepen)
 Space kept free of routes, or for one class only: click two corners	Ruimte die vrij blijft van routes, of alleen voor één klasse is: klik op twee hoeken
@@ -3576,6 +3578,7 @@ Verify the project against it	Het project hiertegen verifiëren
 Verify while reading	Controleren tijdens het inlezen
 Version history	Versiegeschiedenis
 Version {}	Versie {}
+Version, source and description of the macro	Versie, bron en beschrijving van de macro
 Vertical	Verticaal
 Vertical (mm, downwards)	Verticaal (mm, omlaag)
 Vertical centres	Verticale middens

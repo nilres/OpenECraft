@@ -173,6 +173,7 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Wijzigt de naam, plaats, grootte, soort of artikelen van een montagevlak; wat erop gemonteerd is, gaat mee
 Changes the properties of a wire	Wijzigt de eigenschappen van een draad
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Wijzigt het systeem, het formaat en de componenten van een behuizing (sokkel, gekoppelde zijden, wartelplaat); verankerde elementen volgen
+Changes the version, the source and the description a macro box holds; what is not given stays. A macro generated from the box or saved from it gets them; an update of the box replaces them by those of its macro and lists what it replaced	Wijzigt de versie, de bron en de beschrijving van een macrokader; wat niet is opgegeven blijft. Een macro die uit het kader wordt gegenereerd of opgeslagen krijgt ze; een update van het kader vervangt ze door die van de macro en noemt wat is vervangen
 Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	Wijzigt waarden van een geplaatste macro ter plaatse: de symbolen behouden hun apparaatcoderingen en draden. Somt op wat is toegevoegd, verwijderd en over handmatige wijzigingen heen is geschreven. Geweigerd als een draad buiten de macro zijn aansluitpunt zou verliezen
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Alleen de als gecontroleerd geaccepteerde meldingen controleren: die nog gevonden worden blijven, de andere worden als opgelost vermeld
 Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Controleschema alleen voor deze controle: een van het project op naam of ID, een controleschemabestand of de JSON ervan
@@ -312,6 +313,7 @@ Deletes a work area	Verwijdert een werkgebied
 Deletes symbols, wires, texts and shapes	Verwijdert symbolen, draden, teksten en vormen
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Verwijdert de rapportblokken op en onder een structuurniveau met de pagina's die ze hebben gegenereerd; vaste pagina's uit een ander project blijven
 Depth in mm	Diepte in mm
+Description of the macro	Beschrijving van de macro
 Device boxes	Apparaatboxen
 Device description id (empty: from the parts)	Id van de apparaatbeschrijving (leeg: uit de artikelen)
 Device description id of the head (list_device_descriptions)	Id van de apparaatbeschrijving van de kop (list_device_descriptions)

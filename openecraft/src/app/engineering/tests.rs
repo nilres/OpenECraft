@@ -501,3 +501,30 @@ fn the_list_of_macro_boxes_stays_open_while_its_filter_is_typed() {
     assert!(p.frame(Vec::new(), &row("Pump")).is_empty());
     assert!(!p.frame(Vec::new(), &row("Lamp")).is_empty(), "the list is still open");
 }
+
+#[test]
+fn the_data_of_a_macro_box_are_changed_in_the_list() {
+    for released in [false, true] {
+        let ctx = egui::Context::default();
+        let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+        let mut prj = openecraft_core::sample::demo_project();
+        let (id, item) = (prj.new_id(), prj.pages[1].symbols[0].id);
+        let data = macros::MacroData { version: "1.0".into(), ..Default::default() };
+        prj.pages[1].macro_boxes.push(macro_boxes::MacroBox { id, name: "Pump".into(), items: vec![item], data, ..Default::default() });
+        prj.pages[1].locked = released;
+        app.replace_project(prj, None);
+        let mut p = Pane { ctx, app };
+        let version = |p: &Pane| p.app.session.prj.pages[1].macro_boxes[0].data.version.clone();
+        p.click("Macro boxes (1)");
+        p.click("Data");
+        p.click("1.0");
+        p.type_in("1.1");
+        p.click("Apply");
+        // Refused on a released page, the form keeps what was typed.
+        assert_eq!((version(&p).as_str(), p.app.eng.box_data.is_some()), if released { ("1.0", true) } else { ("1.1", false) });
+        if !released {
+            p.app.undo(1);
+            assert_eq!(version(&p), "1.0");
+        }
+    }
+}

@@ -761,6 +761,7 @@ Dark grey	Grigio scuro
 Dark grid	Griglia scura
 Dash-dot	Tratto-punto
 Dashed	Tratteggiato
+Data entered by hand was replaced in {} macro boxes	Dati inseriti a mano sostituiti in {} riquadri macro
 Data of the project: {}	Dati del progetto: {}
 Day	Giorno
 Daylight	Luce diurna
@@ -2963,6 +2964,7 @@ Source and target	Fonte e destinazione
 Source and target of connections	Fonte e destinazione delle connessioni
 Source language	Lingua di origine
 Source or target	Fonte o destinazione
+Source project	Progetto di origine
 Space	Barra spaziatrice
 Space behind the door that devices must keep free (door-mounted devices, handles)	Spazio dietro la porta che i dispositivi devono lasciare libero (dispositivi montati sulla porta, maniglie)
 Space kept free of routes, or for one class only: click two corners	Spazio lasciato libero da percorsi o riservato a una sola classe: fai clic su due angoli
@@ -3576,6 +3578,7 @@ Verify the project against it	Verifica il progetto rispetto a esso
 Verify while reading	Verifica durante la lettura
 Version history	Cronologia delle versioni
 Version {}	Versione {}
+Version, source and description of the macro	Versione, fonte e descrizione della macro
 Vertical	Verticale
 Vertical (mm, downwards)	Verticale (mm, verso il basso)
 Vertical centres	Centri verticali

@@ -761,6 +761,7 @@ Dark grey	Cinza-escuro
 Dark grid	Grade escura
 Dash-dot	Traço-ponto
 Dashed	Tracejado
+Data entered by hand was replaced in {} macro boxes	Dados inseridos à mão foram substituídos em {} caixas de macro
 Data of the project: {}	Dados do projeto: {}
 Day	Dia
 Daylight	Luz do dia
@@ -2963,6 +2964,7 @@ Source and target	Origem e destino
 Source and target of connections	Origem e destino das conexões
 Source language	Idioma de origem
 Source or target	Origem ou destino
+Source project	Projeto de origem
 Space	Espaço
 Space behind the door that devices must keep free (door-mounted devices, handles)	Espaço atrás da porta que os dispositivos devem manter livre (dispositivos montados na porta, manoplas)
 Space kept free of routes, or for one class only: click two corners	Espaço mantido livre de rotas ou apenas para uma classe: clique em dois cantos
@@ -3576,6 +3578,7 @@ Verify the project against it	Verificar o projeto com base nele
 Verify while reading	Verificar durante a leitura
 Version history	Histórico de versões
 Version {}	Versão {}
+Version, source and description of the macro	Versão, origem e descrição da macro
 Vertical	Vertical
 Vertical (mm, downwards)	Vertical (mm, para baixo)
 Vertical centres	Centros verticais

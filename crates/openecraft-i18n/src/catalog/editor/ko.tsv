@@ -740,6 +740,7 @@ Dark grey	어두운 회색
 Dark grid	어두운 그리드
 Dash-dot	일점쇄선
 Dashed	파선
+Data entered by hand was replaced in {} macro boxes	직접 입력한 데이터가 매크로 박스 {}개에서 교체되었습니다
 Data of the project: {}	프로젝트 데이터: {}
 Day	일
 Daylight	주광
@@ -2869,6 +2870,7 @@ Source and target	원본과 대상
 Source and target of connections	연결의 원본과 대상
 Source language	원본 언어
 Source or target	원본 또는 대상
+Source project	원본 프로젝트
 Space	Space
 Space behind the door that devices must keep free (door-mounted devices, handles)	장치가 비워 두어야 하는 도어 뒤 공간(도어 장착 장치, 손잡이)
 Space kept free of routes, or for one class only: click two corners	경로가 지나지 않도록 비워 두거나 한 클래스 전용으로 둘 공간: 두 모서리를 클릭하세요
@@ -3461,6 +3463,7 @@ Verify the project against it	이에 대해 프로젝트 검증
 Verify while reading	읽는 동안 검증
 Version history	버전 기록
 Version {}	버전 {}
+Version, source and description of the macro	매크로의 버전, 원본, 설명
 Vertical	수직
 Vertical (mm, downwards)	세로(mm, 아래쪽 방향)
 Vertical centres	세로 가운데

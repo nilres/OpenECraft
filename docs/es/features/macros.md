@@ -59,6 +59,16 @@ sustituye una actualización. El campo sobre la lista la filtra por macro, pági
 (`macro_box`, `add`, `release`) y `remove_macro_boxes` (`macro_box`, `name` o `all`), que elimina cajas y deja sus elementos, para un
 proyecto que se vaya a entregar sin ellas.
 
+**Datos de una macro**: la tarjeta de una macro tiene su **Versión**, su **Proyecto de origen** y su **Origen** (un número de plano, una hoja de
+datos). Una caja de macro los contiene con la descripción de su macro, de modo que se conocen también sin la biblioteca; la lista
+**Cajas de macro (n)** muestra la versión. Una caja cuya macro tiene otra versión está *modificada en la biblioteca*: la actualización
+escribe los datos nuevos y deja los elementos si el contenido es el mismo. Una caja sin versión, como todas las colocadas antes de que la macro
+tuviera una, no se indica solo por la versión y la recibe al actualizarla o guardarla de vuelta. *Datos* en la lista cambia los de una
+caja: en un proyecto de macros los recibe la macro generada a partir de ella, y guardar la caja de vuelta da a su macro lo introducido. Una
+actualización sustituye lo introducido por lo que indica la macro, y lo comunica. Dos cajas de una macro con versiones distintas se rechazan al
+generar las macros. Comandos: `set_macro_box_data` (`macro_box`, `version`, `source_project`, `reference`, `description`) y los mismos parámetros de
+`define_macro_box`, `make_macro`, `define_macro` y `save_macro`.
+
 **Macros 3D** de la disposición del armario: un conjunto insertado a partir de una macro
 3D la recuerda. Guardar de nuevo una macro 3D con su nombre (*Guardar como macro 3D…*) o un *Sincronizar biblioteca* que la cambia
 (*Actualizar las macros 3D colocadas*) da a cada uno de sus conjuntos los nuevos

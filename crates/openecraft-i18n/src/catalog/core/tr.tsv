@@ -1167,6 +1167,7 @@ Machine frame	Makine şasisi
 Machine number	Makine numarası
 Macro {} comes from standard {}, further down the list than {}	Makro {0}, listede {2} standardından daha aşağıdaki {1} standardından geliyor
 Macro {} has no variant {}	{0} makrosunun {1} varyantı yok
+Macro {} has version {} and version {} (page {})	{} makrosunun {} sürümü ve {} sürümü var (sayfa {})
 Macro {}: the macro changed since this box was placed. Update the box first	{} makrosu: bu kutu yerleştirildikten sonra makro değişti. Önce kutuyu güncelleyin
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projede bu kutunun yerleştirildiği makro artık yok. Önce kutuyu güncelleyin
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projede bu kutunun yerleştirildiği makro artık yok. Kutuyu güncellemek onun yerine {} standardındakini çizer

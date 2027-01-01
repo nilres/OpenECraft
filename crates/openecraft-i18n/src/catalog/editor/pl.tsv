@@ -761,6 +761,7 @@ Dark grey	Ciemnoszary
 Dark grid	Ciemna siatka
 Dash-dot	Kreska-kropka
 Dashed	Kreskowana
+Data entered by hand was replaced in {} macro boxes	Dane wprowadzone ręcznie zastąpiono w ramkach makr: {}
 Data of the project: {}	Dane projektu: {}
 Day	Dzień
 Daylight	Światło dzienne
@@ -2964,6 +2965,7 @@ Source and target	Źródło i cel
 Source and target of connections	Źródło i cel połączeń
 Source language	Język źródłowy
 Source or target	Źródło lub cel
+Source project	Projekt źródłowy
 Space	Spacja
 Space behind the door that devices must keep free (door-mounted devices, handles)	Przestrzeń za drzwiami, którą urządzenia muszą zostawić wolną (urządzenia montowane w drzwiach, uchwyty)
 Space kept free of routes, or for one class only: click two corners	Przestrzeń wolna od tras lub tylko dla jednej klasy: kliknij dwa narożniki
@@ -3578,6 +3580,7 @@ Verify the project against it	Weryfikuj projekt względem tego zestawu
 Verify while reading	Weryfikuj podczas wczytywania
 Version history	Historia wersji
 Version {}	Wersja {}
+Version, source and description of the macro	Wersja, źródło i opis makra
 Vertical	Pionowy
 Vertical (mm, downwards)	W pionie (mm, w dół)
 Vertical centres	Środki w pionie

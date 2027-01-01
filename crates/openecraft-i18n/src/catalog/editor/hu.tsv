@@ -762,6 +762,7 @@ Dark grey	Sötétszürke
 Dark grid	Sötét rács
 Dash-dot	Pontvonalas
 Dashed	Szaggatott
+Data entered by hand was replaced in {} macro boxes	Kézzel megadott adatok lecserélve {} makródobozban
 Data of the project: {}	A projekt adatai: {}
 Day	Nap
 Daylight	Nappali fény
@@ -2967,6 +2968,7 @@ Source and target	Forrás és cél
 Source and target of connections	Kapcsolatok forrása és célja
 Source language	Forrásnyelv
 Source or target	Forrás vagy cél
+Source project	Forrásprojekt
 Space	Szóköz
 Space behind the door that devices must keep free (door-mounted devices, handles)	Az ajtó mögötti tér, amelyet a készülékeknek szabadon kell hagyniuk (ajtóba szerelt készülékek, fogantyúk)
 Space kept free of routes, or for one class only: click two corners	Nyomvonalaktól mentesen tartott vagy egyetlen osztály számára fenntartott tér: kattintson két sarokra
@@ -3580,6 +3582,7 @@ Verify the project against it	A projekt ellenőrzése ez alapján
 Verify while reading	Ellenőrzés beolvasás közben
 Version history	Verziótörténet
 Version {}	Verzió {}
+Version, source and description of the macro	A makró verziója, forrása és leírása
 Vertical	Függőleges
 Vertical (mm, downwards)	Függőleges (mm, lefelé)
 Vertical centres	Függőleges középvonalak

@@ -780,6 +780,7 @@ Dark grey	Koyu gri
 Dark grid	Koyu ızgara
 Dash-dot	Çizgi-nokta
 Dashed	Kesik çizgili
+Data entered by hand was replaced in {} macro boxes	Elle girilen veriler {} makro kutusunda değiştirildi
 Data of the project: {}	Projenin verileri: {}
 Day	Gün
 Daylight	Gün ışığı
@@ -3049,6 +3050,7 @@ Source and target	Kaynak ve hedef
 Source and target of connections	Bağlantıların kaynağı ve hedefi
 Source language	Kaynak dil
 Source or target	Kaynak veya hedef
+Source project	Kaynak proje
 Space	Ara çubuğu
 Space behind the door that devices must keep free (door-mounted devices, handles)	Kapının arkasında cihazların boş bırakması gereken alan (kapıya monte cihazlar, kollar)
 Space kept free of routes, or for one class only: click two corners	Güzergâhlardan boş tutulan veya yalnızca bir sınıfa ayrılan alan: iki köşeye tıklayın
@@ -3693,6 +3695,7 @@ Verify the project against it	Projeyi buna göre doğrula
 Verify while reading	Okurken doğrula
 Version history	Sürüm geçmişi
 Version {}	Sürüm {}
+Version, source and description of the macro	Makronun sürümü, kaynağı ve açıklaması
 Vertical	Dikey
 Vertical (mm, downwards)	Dikey (mm, aşağı doğru)
 Vertical alignment	Dikey hizalama

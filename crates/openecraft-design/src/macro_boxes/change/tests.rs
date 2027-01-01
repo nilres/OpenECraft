@@ -1115,3 +1115,39 @@ fn an_update_stays_in_place_after_items_were_added_or_taken_out() {
     // What was taken out stays beside the new one, what was taken in is replaced.
     assert!(pg.symbols.iter().any(|s| s.id == corner) && pg.symbols.iter().all(|s| s.id != fuse));
 }
+
+/// F12.4: another version of a macro with parameters whose content is the same leaves the items and is the one the project keeps.
+#[test]
+fn another_version_of_a_macro_with_parameters_leaves_its_items() {
+    let mut m = outlet();
+    (m.data.version, m.description) = ("1".into(), "Outlet".into());
+    let (mut prj, _) = placed(&m, &[]);
+    prj.pages[0].texts[1].text = "By hand".into();
+    let (symbols, texts) = (prj.pages[0].symbols.clone(), prj.pages[0].texts.clone());
+    (m.data.version, m.description) = ("2".into(), "Outlet, new".into());
+    let lib = MacroLibrary { macros: vec![m], ..Default::default() };
+    assert_eq!(macro_boxes::state(&prj, &lib, &prj.pages[0].macro_boxes[0]), State::Outdated);
+    assert_eq!(macro_boxes::update(&mut prj, &lib).updated, 1);
+    let b = &prj.pages[0].macro_boxes[0];
+    assert_eq!((b.data.version.as_str(), b.description.as_str()), ("2", "Outlet, new"));
+    assert!(prj.pages[0].symbols == symbols && prj.pages[0].texts == texts);
+    assert_eq!(crate::macros::kept(&prj, "Socket").unwrap().data.version, "2");
+    assert_eq!(macro_boxes::state(&prj, &lib, b), State::Current);
+}
+
+#[test]
+fn the_description_of_a_box_is_that_of_its_variant() {
+    let mut m = lamps();
+    m.description = "Three".into();
+    let other = m.clip.clone();
+    m.set_variant("B", "Other".into(), other, String::new());
+    let (mut prj, id) = placed(&m, &[]);
+    let lib = MacroLibrary { macros: vec![m], ..Default::default() };
+    assert_eq!(prj.pages[0].macro_boxes[0].description, "Three");
+    macro_boxes::set_values_from(&mut prj, &lib, 0, id, &set(&[("variant", "B")])).unwrap();
+    assert_eq!(prj.pages[0].macro_boxes[0].description, "Other");
+    // One entered at the box stays.
+    macro_boxes::set_data(&mut prj, 0, id, Default::default(), "Mine".into()).unwrap();
+    macro_boxes::set_values_from(&mut prj, &lib, 0, id, &set(&[("variant", "")])).unwrap();
+    assert_eq!(prj.pages[0].macro_boxes[0].description, "Mine");
+}

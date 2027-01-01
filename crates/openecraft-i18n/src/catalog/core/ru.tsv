@@ -1162,6 +1162,7 @@ Machine frame	Станина машины
 Machine number	Номер машины
 Macro {} comes from standard {}, further down the list than {}	Макрос {} взят из стандарта {}, ниже по списку, чем {}
 Macro {} has no variant {}	У макроса {} нет варианта {}
+Macro {} has version {} and version {} (page {})	Макрос {} имеет версию {} и версию {} (страница {})
 Macro {}: the macro changed since this box was placed. Update the box first	Макрос {}: макрос изменился после размещения этой рамки. Сначала обновите рамку
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Макрос {}: в проекте больше нет макроса, из которого была размещена эта рамка. Сначала обновите рамку
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Макрос {}: в проекте больше нет макроса, из которого была размещена эта рамка. Обновление рамки начертит вместо него макрос стандарта {}

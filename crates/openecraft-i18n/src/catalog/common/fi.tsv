@@ -834,6 +834,7 @@ Project management	Projektinhallinta
 Project manager	Projektipäällikkö
 Project name	Projektin nimi
 Project properties	Projektin ominaisuudet
+Project the macro was made in	Projekti, jossa makro tehtiin
 Properties	Ominaisuudet
 Property	Ominaisuus
 Propose to delete it	Ehdota poistettavaksi
@@ -1010,6 +1011,7 @@ Solenoid not linked	Magneettikelaa ei linkitetty
 Sort by	Lajitteluperuste
 Source	Lähde
 Source discrepancies	Lähdepoikkeamat
+Source of the macro, e.g. a drawing number	Makron lähde, esim. piirustusnumero
 Sources	Lähteet
 Spare	Vara
 Stairs	Portaat
@@ -1210,6 +1212,7 @@ Variant	Muunnelma
 Variant of the macro (default: its first)	Makron muunnelma (oletus: ensimmäinen)
 Verified	Todennettu
 Version	Versio
+Version of the macro, e.g. 1.2	Makron versio, esim. 1.2
 View	Näytä
 Viewer	Katselija
 Visual inspection	Silmämääräinen tarkastus

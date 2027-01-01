@@ -761,6 +761,7 @@ Dark grey	Mørkegrå
 Dark grid	Mørkt gitter
 Dash-dot	Streg-punkt
 Dashed	Stiplet
+Data entered by hand was replaced in {} macro boxes	Data indtastet i hånden blev erstattet i {} makrobokse
 Data of the project: {}	Projektets data: {}
 Day	Dag
 Daylight	Dagslys
@@ -2963,6 +2964,7 @@ Source and target	Kilde og mål
 Source and target of connections	Kilde og mål for forbindelser
 Source language	Kildesprog
 Source or target	Kilde eller mål
+Source project	Kildeprojekt
 Space	Mellemrum
 Space behind the door that devices must keep free (door-mounted devices, handles)	Plads bag døren, som enheder skal holde fri (dørmonterede enheder, greb)
 Space kept free of routes, or for one class only: click two corners	Plads, der holdes fri for føringer eller kun til én klasse: Klik på to hjørner
@@ -3576,6 +3578,7 @@ Verify the project against it	Verificer projektet op imod det
 Verify while reading	Verificér under indlæsning
 Version history	Versionshistorik
 Version {}	Version {}
+Version, source and description of the macro	Makroens version, kilde og beskrivelse
 Vertical	Lodret
 Vertical (mm, downwards)	Lodret (mm, nedad)
 Vertical centres	Lodrette midter

@@ -169,6 +169,7 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	장착면의 이름, 위치, 크기, 종류 또는 부품을 변경합니다. 그 위에 장착된 것은 함께 이동합니다
 Changes the properties of a wire	전선의 속성을 변경합니다
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	외함의 시스템, 크기 및 구성 요소(받침대, 결합된 측면, 글랜드 플레이트)를 변경합니다. 앵커가 있는 항목이 따라갑니다
+Changes the version, the source and the description a macro box holds; what is not given stays. A macro generated from the box or saved from it gets them; an update of the box replaces them by those of its macro and lists what it replaced	매크로 박스의 버전, 원본, 설명을 변경합니다. 지정하지 않은 것은 유지됩니다. 박스에서 생성하거나 저장한 매크로가 이를 받습니다. 박스를 업데이트하면 매크로의 것으로 교체되고 교체된 내용이 표시됩니다
 Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	배치된 매크로의 값을 제자리에서 변경합니다. 심볼의 장치 태그와 전선은 유지됩니다. 추가, 제거 및 수동 변경을 덮어쓰기한 항목을 나열합니다. 매크로 외부의 전선이 연결점이 없어지게 되면 거부됩니다
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	확인됨으로 승인된 메시지만 검사: 여전히 발견되는 메시지는 남고 나머지는 해결됨으로 나열됩니다
 Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	이번 실행에만 쓰는 검사 스키마: 프로젝트의 스키마(이름 또는 ID), 검사 스키마 파일 또는 그 JSON
@@ -307,6 +308,7 @@ Deletes a work area	작업 영역을 삭제합니다
 Deletes symbols, wires, texts and shapes	심볼, 전선, 텍스트 및 도형을 삭제합니다
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	구조 수준과 그 하위의 보고서 블록을 생성한 페이지와 함께 삭제합니다. 다른 프로젝트에서 출력된 고정 페이지는 유지됩니다
 Depth in mm	깊이(mm)
+Description of the macro	매크로 설명
 Device boxes	장치 박스
 Device description id (empty: from the parts)	장치 설명 ID(비우면 부품에서)
 Device description id of the head (list_device_descriptions)	헤드의 장치 설명 ID(list_device_descriptions)

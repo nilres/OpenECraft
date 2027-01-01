@@ -739,6 +739,7 @@ Dark grey	深灰
 Dark grid	深色栅格
 Dash-dot	点划线
 Dashed	虚线
+Data entered by hand was replaced in {} macro boxes	已替换 {} 个宏边框中手动输入的数据
 Data of the project: {}	项目数据：{}
 Day	日
 Daylight	日光
@@ -2866,6 +2867,7 @@ Source and target	来源和目标
 Source and target of connections	连接的来源和目标
 Source language	源语言
 Source or target	来源或目标
+Source project	来源项目
 Space	空格键
 Space behind the door that devices must keep free (door-mounted devices, handles)	柜门后方设备必须保持空出的空间（柜门安装设备、把手）
 Space kept free of routes, or for one class only: click two corners	不允许布线或仅供一个类别使用的空间：单击两个角点
@@ -3459,6 +3461,7 @@ Verify the project against it	根据它验证项目
 Verify while reading	读取时校验
 Version history	版本历史
 Version {}	版本 {}
+Version, source and description of the macro	宏的版本、来源和描述
 Vertical	垂直
 Vertical (mm, downwards)	垂直（mm，向下）
 Vertical centres	垂直中心

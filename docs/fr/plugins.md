@@ -1451,6 +1451,12 @@ macro, en les retirant d'une autre où ils se trouvent (sauf si elle entoure la 
 (`changed`). `remove_macro_boxes` (`macro_box`, `name` ou `all`) supprime des boîtes et laisse leurs éléments ; elle renvoie les
 identifiants `removed` et combien restent sur des pages validées ou gardées par une section de travail (`locked`).
 
+`set_macro_box_data` (`macro_box`, `version`, `source_project`, `reference`, `description`) modifie les données d'une boîte de macro ; ce qui
+n'est pas indiqué reste, une valeur vide est retirée. `define_macro_box`, `make_macro` et `define_macro` prennent les mêmes,
+`list_macro_boxes` les donne. Dans le JSON d'une macro elles sont dans `data` (`version`, `source_project`, `reference`), omises si vides. Une
+boîte est obsolète quand sa macro a une autre `version`, si les deux en ont une. `update_macro` indique dans `data_replaced` ce qui avait
+été saisi dans les boîtes (`macro_box` avec les valeurs d'avant) et qui est maintenant celui de la macro.
+
 `define_macro` prend aussi `components`, les macros qu'une macro contient, dans un tableau
 `items` avec `key`, `macro`, `count`, `enable`, `values` et `structure` ; `macro` doit alors
 être la bibliothèque avec leurs macros, sauf si le projet les garde. `show_component_tree`

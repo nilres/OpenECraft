@@ -716,6 +716,7 @@ Project management	Gestione progetti
 Project manager	Capo progetto
 Project name	Nome progetto
 Project properties	Proprietà progetto
+Project the macro was made in	Progetto in cui è stata creata la macro
 Properties	Proprietà
 Property	Proprietà
 Prospective fault current at the origin (kA)	Corrente di guasto presunta all'origine (kA)
@@ -874,6 +875,7 @@ Smallest illuminance	Illuminamento minimo
 Solenoid not linked	Bobina non collegata
 Sort by	Ordina per
 Source	Fonte
+Source of the macro, e.g. a drawing number	Fonte della macro, ad es. un numero di disegno
 Spare	Riserva
 Stairs	Scale
 Stand-offs	Distanziali
@@ -1034,6 +1036,7 @@ Value	Valore
 Variant	Variante
 Variant of the macro (default: its first)	Variante della macro (predefinito: la prima)
 Version	Versione
+Version of the macro, e.g. 1.2	Versione della macro, ad es. 1.2
 View	Visualizza
 Viewer	Visualizzatore
 Visual inspection	Esame a vista

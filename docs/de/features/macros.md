@@ -60,6 +60,16 @@ Aktualisierung. Das Feld über der Liste filtert sie nach Makro, Seite oder Zust
 `add`, `release`) und `remove_macro_boxes` (`macro_box`, `name` oder `all`), das Kästen entfernt und ihre Elemente lässt, für ein
 Projekt, das ohne sie weitergegeben werden soll.
 
+**Daten eines Makros**: Die Karte eines Makros hat **Version**, **Quellprojekt** und **Quelle** (eine Zeichnungsnummer, ein Datenblatt). Ein
+Makrokasten hält sie mit der Beschreibung seines Makros, sodass sie auch ohne die Bibliothek bekannt sind; die Liste **Makrokästen (n)**
+zeigt die Version. Ein Kasten, dessen Makro eine andere Version hat, ist *in der Bibliothek geändert*: Die Aktualisierung schreibt die
+neuen Daten und lässt die Elemente stehen, wenn der Inhalt derselbe ist. Ein Kasten ohne Version, wie alle, die platziert wurden, bevor das Makro
+eine hatte, wird nicht allein wegen der Version gemeldet und erhält sie beim Aktualisieren oder Zurückspeichern. *Daten* in der Liste ändert
+die eines Kastens: In einem Makroprojekt erhält sie das daraus generierte Makro, und das Zurückspeichern gibt das Eingegebene seinem Makro. Eine
+Aktualisierung ersetzt das Eingegebene durch das, was das Makro angibt, und meldet es. Zwei Kästen eines Makros mit verschiedenen Versionen werden beim
+Generieren abgelehnt. Befehle: `set_macro_box_data` (`macro_box`, `version`, `source_project`, `reference`, `description`) und dieselben
+Parameter von `define_macro_box`, `make_macro`, `define_macro` und `save_macro`.
+
 **3D-Makros** des Aufbauplans: eine aus einem 3D-Makro eingefügte Baugruppe merkt sich
 das Makro. Wird ein 3D-Makro unter seinem Namen erneut gespeichert (*Als 3D-Makro
 speichern…*) oder durch *Bibliothek abgleichen*

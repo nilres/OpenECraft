@@ -1452,6 +1452,12 @@ aus einem anderen heraus, in dem sie sind (außer er liegt um den Kasten herum),
 geändert haben (`changed`). `remove_macro_boxes` (`macro_box`, `name` oder `all`) entfernt Kästen und lässt ihre Elemente; die Antwort
 nennt die Kennungen `removed` und wie viele auf freigegebenen oder von einem Arbeitsabschnitt gehaltenen Seiten bleiben (`locked`).
 
+`set_macro_box_data` (`macro_box`, `version`, `source_project`, `reference`, `description`) ändert die Daten eines Makrokastens; was nicht
+angegeben ist, bleibt, ein leerer Wert wird entfernt. `define_macro_box`, `make_macro` und `define_macro` nehmen dieselben,
+`list_macro_boxes` gibt sie aus. Im JSON eines Makros stehen sie in `data` (`version`, `source_project`, `reference`), leer weggelassen. Ein Kasten
+ist veraltet, wenn sein Makro eine andere `version` hat, sofern beide eine haben. `update_macro` nennt in `data_replaced`, was an den
+Kästen eingegeben war (`macro_box` mit den früheren Werten) und nun das des Makros ist.
+
 `define_macro` nimmt auch `components` an, die Makros, die ein Makro enthält, in einem
 `items`-Array mit `key`, `macro`, `count`, `enable`, `values` und `structure`; `macro` muss
 dann die Bibliothek mit deren Makros sein, wenn das Projekt sie nicht behält.

@@ -741,6 +741,7 @@ DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF �
 Dark grey	ダークグレー
 Dark grid	暗いグリッド
 Dashed	破線
+Data entered by hand was replaced in {} macro boxes	手入力したデータが {} 個のマクロボックスで置き換えられました
 Data of the project: {}	プロジェクトのデータ: {}
 Day	日
 Daylight	昼光
@@ -2872,6 +2873,7 @@ Source and target	ソースと接続先
 Source and target of connections	接続のソースと接続先
 Source language	ソース言語
 Source or target	ソースまたは接続先
+Source project	ソースプロジェクト
 Space	Space
 Space behind the door that devices must keep free (door-mounted devices, handles)	扉の裏側でデバイスが空けておく必要がある空間 (扉取付機器、ハンドル)
 Space kept free of routes, or for one class only: click two corners	ルートを通さない、または 1 つのクラス専用の空間: 2 つのコーナーをクリック
@@ -3465,6 +3467,7 @@ Verify the project against it	このルールセットでプロジェクトを�
 Verify while reading	読み込み時に検証
 Version history	バージョン履歴
 Version {}	バージョン {}
+Version, source and description of the macro	マクロのバージョン、ソース、説明
 Vertical	垂直
 Vertical (mm, downwards)	垂直 (mm、下方向)
 Vertical centres	垂直方向の中央

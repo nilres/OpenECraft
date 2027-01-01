@@ -761,6 +761,7 @@ Dark grey	Mörkgrå
 Dark grid	Mörkt rutnät
 Dash-dot	Streckprickad
 Dashed	Streckad
+Data entered by hand was replaced in {} macro boxes	Data som angetts för hand ersattes i {} makrorutor
 Data of the project: {}	Projektets data: {}
 Day	Dag
 Daylight	Dagsljus
@@ -2963,6 +2964,7 @@ Source and target	Källa och mål
 Source and target of connections	Källa och mål för förbindelser
 Source language	Källspråk
 Source or target	Källa eller mål
+Source project	Källprojekt
 Space	Blanksteg
 Space behind the door that devices must keep free (door-mounted devices, handles)	Utrymme bakom dörren som apparater måste hålla fritt (dörrmonterade apparater, handtag)
 Space kept free of routes, or for one class only: click two corners	Utrymme som hålls fritt från dragningar, eller endast för en klass: klicka på två hörn
@@ -3576,6 +3578,7 @@ Verify the project against it	Kontrollera projektet mot det
 Verify while reading	Verifiera vid inläsning
 Version history	Versionshistorik
 Version {}	Version {}
+Version, source and description of the macro	Makrots version, källa och beskrivning
 Vertical	Vertikal
 Vertical (mm, downwards)	Lodrätt (mm, nedåt)
 Vertical centres	Lodräta mittlinjer

@@ -1169,6 +1169,7 @@ Dark grid	Tumma ruudukko
 Dash-dot	Pistekatkoviiva
 Dash-dot-dot	Viiva-piste-piste
 Dashed	Katkoviiva
+Data entered by hand was replaced in {} macro boxes	Käsin syötetyt tiedot korvattiin {} makrolaatikossa
 Data of the project: {}	Projektin tiedot: {}
 Date format	Päivämäärämuoto
 Day	Päivä
@@ -4294,6 +4295,7 @@ Source and target	Lähde ja kohde
 Source and target of connections	Liitäntöjen lähde ja kohde
 Source language	Lähdekieli
 Source or target	Lähde tai kohde
+Source project	Lähdeprojekti
 Source: {}	Lähde: {}
 Space	Välilyönti
 Space behind the door that devices must keep free (door-mounted devices, handles)	Oven takana oleva tila, joka laitteiden on pidettävä vapaana (oveen asennettavat laitteet, kahvat)
@@ -5290,6 +5292,7 @@ Verify while reading	Validoi luettaessa
 Version and project page	Versio ja projektisivu
 Version history	Versiohistoria
 Version {}	Versio {}
+Version, source and description of the macro	Makron versio, lähde ja kuvaus
 Vertical	Pystysuora
 Vertical (mm, downwards)	Pystysuunnassa (mm, alaspäin)
 Vertical alignment	Pystytasaus

@@ -42,6 +42,11 @@ macro_rules! on_its_page {
 const JUNCTION_POLICY:Param=optional("junction_policy",Kind::Str,tr_const!("Wire junction policy: inherit, explicit or implicit"));
 const MACRO_OR_NAME: &str = tr_const!("Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name");
 const NAME_OF_MACRO: &str = tr_const!("Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first");
+/// What is stated of a macro besides its description, as `given_data` reads it.
+const MACRO_VERSION: Param = optional("version", Kind::Str, tr_const!("Version of the macro, e.g. 1.2"));
+const MACRO_PROJECT: Param = optional("source_project", Kind::Str, tr_const!("Project the macro was made in"));
+const MACRO_REFERENCE: Param = optional("reference", Kind::Str, tr_const!("Source of the macro, e.g. a drawing number"));
+const MACRO_DESCRIPTION: Param = optional("description", Kind::Str, tr_const!("Description of the macro"));
 const PLACEMENT_ID: Param = param("id", Kind::Int, tr_const!("Item id of the symbol (list_placements)"));
 const SHAPE_POINTS: &str = tr_const!("Points in mm, [[x, y], …], snapped to the grid: line, rectangle and ellipse their two ends or corners; circle, arc and sector the centre, then a point on the circle (the start of an arc); polyline two or more, polygon three or more");
 const SHAPE_RADIUS: Param = optional("radius", Kind::Num, tr_const!("Circles, arcs and sectors: radius in mm, towards their point (to the right of the centre without one)"));
@@ -184,6 +189,18 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| set_macro_box_items(p, a)),
     },
     CtxSpec {
+        name: "set_macro_box_data",
+        help: tr_const!("Changes the version, the source and the description a macro box holds; what is not given stays. A macro generated from the box or saved from it gets them; an update of the box replaces them by those of its macro and lists what it replaced"),
+        params: &[
+            param("macro_box", Kind::Int, tr_const!("Macro box id from insert_macro or list_macro_boxes")),
+            MACRO_DESCRIPTION,
+            MACRO_VERSION,
+            MACRO_PROJECT,
+            MACRO_REFERENCE,
+        ],
+        run: |c, a| c.edit(|p| set_macro_box_data(p, a)),
+    },
+    CtxSpec {
         name: "remove_macro_boxes",
         help: tr_const!("Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay"),
         params: &[
@@ -202,6 +219,9 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("name", Kind::Str, tr_const!("Macro name")),
             optional("category", Kind::Str, tr_const!("Category; \" / \" separates its levels, e.g. Motors / Star-delta")),
             optional("description", Kind::Str, tr_const!("Description (for a whole page: default the page description)")),
+            MACRO_VERSION,
+            MACRO_PROJECT,
+            MACRO_REFERENCE,
         ],
         run: |c, a| make_macro(c.project(), a),
     },
@@ -214,6 +234,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("name", Kind::Str, tr_const!("Macro name")),
             optional("variant", Kind::Str, tr_const!("Variant of the macro (default: its first)")),
             optional("representation", Kind::Str, tr_const!("Representation type: multi_line or single_line (default: that of the page)")),
+            MACRO_DESCRIPTION,
+            MACRO_VERSION,
+            MACRO_PROJECT,
+            MACRO_REFERENCE,
         ],
         run: |c, a| on_its_page!(c, a, define_macro_box),
     },
@@ -236,6 +260,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("components", Kind::Object, tr_const!("All macros it contains in an items array: key, macro (a name, or {name} of a parameter of the kind macro), count, enable, values and structure (identifiers by aspect), expressions over the parameters and index, the number of the component; macro then has to be the library with these macros, unless the project keeps them")),
             optional("children", Kind::Object, tr_const!("Keys of symbols and texts of a variant: key to id; null removes the key")),
             optional("variant", Kind::Str, tr_const!("Variant of the children (default: the first)")),
+            MACRO_DESCRIPTION,
+            MACRO_VERSION,
+            MACRO_PROJECT,
+            MACRO_REFERENCE,
         ],
         run: |c, a| define_macro(c.project(), a),
     },
@@ -2289,6 +2317,33 @@ fn set_macro_box_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "macro_box": id, "page": prj.pages[page].name, "changed": changed, "ids": items }))
 }
 
+/// Puts the version and source given in `a` into `data`; what is not given stays.
+fn given_data(a: &Args, data: &mut macros::MacroData) {
+    for (name, field) in data.fields_mut() {
+        if let Some(given) = a.str(name) {
+            *field = given.trim().to_string();
+        }
+    }
+}
+
+fn set_macro_box_data(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = a.int("macro_box").and_then(|id| u64::try_from(id).ok()).unwrap_or_default();
+    let found = prj.pages.iter().enumerate().find_map(|(page, pg)| Some((page, pg.macro_boxes.iter().find(|b| b.id == id)?)));
+    let (page, b) = found.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr("Unknown macro box").to_string()))?;
+    let (mut data, mut description) = (b.data.clone(), b.description.clone());
+    if !prj.drawn_by_hand(&prj.pages[page]) {
+        return Err(generated(prj, page));
+    }
+    placement_ops::released(prj, [page])?;
+    given_data(a, &mut data);
+    if let Some(given) = a.str("description") {
+        description = given.trim().to_string();
+    }
+    let out = json!({ "macro_box": id, "page": prj.pages[page].name, "version": data.version, "source_project": data.source_project, "reference": data.reference, "description": description });
+    macro_boxes::set_data(prj, page, id, data, description)?;
+    Ok(out)
+}
+
 fn remove_macro_boxes(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let name = a.str("name").map(str::trim).filter(|n| !n.is_empty());
     let one = a.int("macro_box").map(|id| u64::try_from(id).unwrap_or_default());
@@ -2328,7 +2383,7 @@ fn update_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let limits = openecraft_core::collab::held::read_only(prj);
     let (kept, left) = openecraft_core::collab::kept_boxes(prj, &lib, Some(&name), &[&limits]);
     let done = macro_boxes::update_except(prj, &lib, Some(&name), &kept);
-    let mut told = json!({ "macro": name, "standard": standard, "differences": differences, "updated": done.updated, "locked": done.locked, "refused": done.refused, "pages": done.pages, "kept_by_working_sections": done.held });
+    let mut told = json!({ "macro": name, "standard": standard, "differences": differences, "updated": done.updated, "locked": done.locked, "refused": done.refused, "pages": done.pages, "kept_by_working_sections": done.held, "data_replaced": done.data_replaced });
     if let Some((_, why)) = left {
         told["kept_because"] = why.into();
     }
@@ -2382,6 +2437,10 @@ fn define_macro(prj: &Project, a: &Args) -> Result<Value, String> {
     }
     if let Some(list) = macro_items(a, "components")? {
         m.components = list;
+    }
+    given_data(a, &mut m.data);
+    if let Some(d) = a.str("description") {
+        m.description = d.trim().to_string();
     }
     let wanted = a.str("variant").map(str::trim).filter(|v| !v.is_empty() && *v != m.main_variant()).map(str::to_string);
     let (clip, children) = match wanted {
@@ -2443,6 +2502,9 @@ fn define_macro_box(prj: &mut Project, a: &Args) -> Result<Value, String> {
     m.variant = a.str("variant").map(str::trim).filter(|v| *v != macros::FIRST_VARIANT).unwrap_or_default().to_string();
     m.representation = representation;
     let id = macro_boxes::record(prj, i, &m, &Default::default(), &ids);
+    let mut data = macros::MacroData::default();
+    given_data(a, &mut data);
+    macro_boxes::set_data(prj, i, id, data, a.str("description").unwrap_or_default().trim().to_string())?;
     Ok(json!({ "macro_box": id, "page": prj.pages[i].name, "macro": m.name, "variant": m.main_variant() }))
 }
 
@@ -2465,6 +2527,7 @@ fn make_macro(prj: &Project, a: &Args) -> Result<Value, String> {
     if let Some(d) = a.str("description") {
         m.description = d.to_string();
     }
+    given_data(a, &mut m.data);
     Ok(json!({ "macro": m, "kind": if m.kind == MacroKind::Page { "page" } else { "window" }, "placeholders": m.placeholders() }))
 }
 
