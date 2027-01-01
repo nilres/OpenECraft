@@ -324,6 +324,7 @@ Harness data	Data kabelového svazku
 Harness tag, e.g. -WH1	Označení kabelového svazku, např. -WH1
 Harness {} has no wires	Kabelový svazek {} nemá žádné vodiče
 Harnesses	Kabelové svazky
+Harnesses in the bill of materials	Kabelové svazky v kusovníku
 Heating	Topení
 Height	Výška
 Height above floor	Výška nad podlahou
@@ -839,7 +840,6 @@ Segment {} already exists	Segment {} již existuje
 Select	Vybrat
 Select a part in the tree or create a new one.	Vyberte artikl ve stromu nebo vytvořte nový.
 Selection list	Výběrový seznam
-Sensor	Snímač
 Sensors, switches, pushbuttons	Senzory, spínače, tlačítka
 Separator text	Oddělovací text
 Server	Server
@@ -847,6 +847,7 @@ Service space	Servisní prostor
 Settings	Nastavení
 Shape	Tvar
 Sheets	Listy
+Shield	Stínění
 Short-circuit current	Zkratový proud
 Short-circuit voltage	Napětí nakrátko
 Show history	Zobrazit historii

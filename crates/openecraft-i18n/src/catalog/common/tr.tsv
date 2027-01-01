@@ -325,6 +325,7 @@ Harness data	Kablo demeti verileri
 Harness tag, e.g. -WH1	Kablo demeti etiketi, ör. -WH1
 Harness {} has no wires	Kablo demeti {} içinde tel yok
 Harnesses	Kablo demetleri
+Harnesses in the bill of materials	Malzeme listesindeki kablo demetleri
 Heating	Isıtma
 Height	Yükseklik
 Height above floor	Zeminden yükseklik
@@ -840,7 +841,6 @@ Segment {} already exists	{} segmenti zaten var
 Select	Seç
 Select a part in the tree or create a new one.	Ağaçta bir parça seçin veya yeni bir parça oluşturun.
 Selection list	Seçim listesi
-Sensor	Sensör
 Sensors, switches, pushbuttons	Sensörler, şalterler, butonlar
 Separator text	Ayırıcı metin
 Server	Sunucu
@@ -848,6 +848,7 @@ Service space	Servis alanı
 Settings	Ayarlar
 Shape	Şekil
 Sheets	Paftalar
+Shield	Ekran
 Short-circuit current	Kısa devre akımı
 Short-circuit voltage	Kısa devre gerilimi
 Show history	Geçmişi göster

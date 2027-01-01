@@ -126,7 +126,7 @@ pub fn groups(prj: &Project, an: &Analysis, by: GroupBy) -> Vec<Group> {
         let (index, count) = held.unwrap_or_default();
         uses.entry(r.part.clone()).or_default().push(Use { tag: r.tag.clone(), id: r.row, index, quantity: r.quantity, count });
     }
-    let lines = bom_groups_of(prj, bill, &an.index, &an.wiring, &an.ends, &an.connections);
+    let lines = bom_groups_of(prj, bill, &an.index, an, &an.ends);
     let unknown = unknown_lengths(prj);
     let spelled = |part: &str| part.split_whitespace().collect::<String>().to_uppercase().to_lowercase();
     let mut spellings: BTreeMap<String, Vec<String>> = BTreeMap::new();
@@ -139,7 +139,7 @@ pub fn groups(prj: &Project, an: &Analysis, by: GroupBy) -> Vec<Group> {
         let uses = uses.remove(&part).unwrap_or_default();
         // The devices of the rows come first, each once for the rows that follow each other.
         let devices = uses.chunk_by(|a, b| a.tag == b.tag).count();
-        let mut line = Line { known: data.is_some(), quantity: g.qty, unknown_length: unknown.contains(&part), uses, components: g.components, ..Default::default() };
+        let mut line = Line { known: data.is_some(), quantity: g.qty, unknown_length: g.open || unknown.contains(&part), uses, components: g.components, ..Default::default() };
         if let Some(p) = data {
             line.type_number.clone_from(&p.type_number);
             line.description.clone_from(&p.description);

@@ -29,7 +29,7 @@ fn device(prj: &mut Project, tag: &str, part: &str, count: u32) {
 fn every_grouping_gives_the_quantities_of_the_report() {
     for prj in std::iter::once(sample::demo_project()).chain(sample::EXAMPLES.iter().take(4).map(|e| (e.build)())) {
         let an = builtin_analysis(&prj);
-        let main: BTreeMap<String, f32> = bom_groups(&prj, &an.index, &an.wiring, &an.ends, &an.connections).into_iter().map(|(p, g)| (p, g.qty)).collect();
+        let main: BTreeMap<String, f32> = bom_groups(&prj, &an.index, &an, &an.ends).into_iter().map(|(p, g)| (p, g.qty)).collect();
         assert!(!main.is_empty());
         // The report as it is printed names every one of the parts.
         let printed = cross_select::bom(&prj, &an);
