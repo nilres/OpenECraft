@@ -210,6 +210,14 @@ impl Engine {
             let into = stack.last_mut().expect("one step");
             into.ops.extend(last.ops);
             into.overwritten.extend(last.overwritten);
+            into.released.extend(last.released);
+        }
+    }
+
+    /// Notes that the newest undo step of `client` changed the released `pages` when it was made ([`Txn::released`]).
+    pub fn note_released(&mut self, client: ClientId, pages: Vec<u64>) {
+        if let Some(t) = self.undo.get_mut(&client).and_then(|s| s.last_mut()) {
+            t.released = pages;
         }
     }
 

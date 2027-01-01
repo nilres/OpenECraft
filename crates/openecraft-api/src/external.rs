@@ -976,6 +976,7 @@ pub const PROJECT_FEATURES: &[&str] = &[
     "connection_source_target",
     "plot_frame_numbering",
     "analysis_reads",
+    "item_numbers",
 ];
 
 /// Sends a request; `{"error": …}` becomes an error, of the kind its optional `code` names

@@ -209,7 +209,7 @@ fn stored_script() -> crate::model::scripts::Script {
 /// The kind of folder layout 28 (roadmap 3.7).
 fn numbering_scheme() -> crate::model::numbering_schemes::ItemScheme {
     use crate::model::numbering_schemes::{ItemScheme, Segment};
-    ItemScheme { kind: "symbol".into(), segments: vec![Segment { key: "plant".into(), name: "Plant".into(), step: 10 }, Segment { key: "symbol".into(), ..Segment::default() }] }
+    ItemScheme { kind: "symbol".into(), segments: vec![Segment { key: "plant".into(), name: "Plant".into(), step: 10 }, Segment { key: "symbol".into(), ..Segment::default() }], ..Default::default() }
 }
 
 /// The kind of folder layout 30 (roadmap 2.25).
