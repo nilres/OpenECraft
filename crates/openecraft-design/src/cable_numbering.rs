@@ -25,7 +25,7 @@ pub struct Options {
 
 impl Default for Options {
     fn default() -> Self {
-        Options { start: 1, step: 1, keep_existing: false, keep_letters: false, manual_first: false, by_ends: false, only: BTreeSet::new() }
+        Options { start: 1, step: 1, keep_existing: false, keep_letters: true, manual_first: false, by_ends: false, only: BTreeSet::new() }
     }
 }
 
