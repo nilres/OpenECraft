@@ -3184,6 +3184,7 @@ yellow	жёлтый
 {}: {} is not a number	{}: {} не является числом
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} не предназначен для настенного монтажа, установите его на рейку
 {}: {} is not one of its choices	{}: {} не входит в его варианты выбора
+{}: {} is too large (at most {})	{}: {} слишком велико (не более {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} находится на высоте {} … {} мм над полом, допустимо {} … {} мм
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg на {} превышают допустимую нагрузку {} kg
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} пропускает {} A²s при {} kA, система сборных шин {} выдерживает {} A²s

@@ -609,7 +609,11 @@ declare por tanto `"file": true` para un archivo con otro nombre y `"file": fals
 un texto que solo se llama así. Un anfitrión anterior ignora `file`.
 
 Un número fuera del rango de un número de coma flotante de 32 bits (unos ±3.4e38) se rechaza, a cualquier
-profundidad de un parámetro: la mayoría de los campos de un proyecto no podrían contenerlo.
+profundidad de un parámetro: la mayoría de los campos de un proyecto no podrían contenerlo. También,
+a cualquier profundidad, un número absurdo bajo un nombre que dice lo que mide: más de 1.000.000 en
+`count`, `columns` y `rows`, más de 1.000.000.000 en `start` y `step`, más allá de ±10.000.000 en
+tamaños y distancias (`width`, `length`, `distance`, …) y más allá de ±10.000.000.000 en posiciones
+(`x`, `y`, `z`, `points`, …). Un parámetro numérico que declara un `maximum` solo tiene ese.
 
 Un modelo de dispositivo de `device_models` son datos: los `symbols` (claves) que
 representa, el `kind` de la función como en las piezas (`Coil`, `Signal`, `No`, …), el

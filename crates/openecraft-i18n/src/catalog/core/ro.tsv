@@ -3185,6 +3185,7 @@ yellow	galben
 {}: {} is not a number	{}: {} nu este un număr
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} nu este destinat montajului pe perete, montați-l pe o șină
 {}: {} is not one of its choices	{}: {} nu este una dintre opțiunile sale de alegere
+{}: {} is too large (at most {})	{}: {} este prea mare (cel mult {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} este la {} … {} mm deasupra podelei, permis {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg pe {} depășesc sarcina sa de {} kg
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} lasă să treacă {} A²s la {} kA, sistemul de bare {} suportă {} A²s

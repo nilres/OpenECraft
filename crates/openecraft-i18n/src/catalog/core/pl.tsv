@@ -3215,6 +3215,7 @@ yellow	żółty
 {}: {} is not a number	{}: {} nie jest liczbą
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} nie jest przeznaczony do montażu naściennego, zamontuj go na szynie
 {}: {} is not one of its choices	{}: {} nie jest jedną z jego wartości do wyboru
+{}: {} is too large (at most {})	{}: {} jest za duże (najwyżej {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} znajduje się {} … {} mm nad podłogą, dopuszczalne {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg na {} przekracza jej nośność {} kg
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} przepuszcza {} A²s przy {} kA, system szyn zbiorczych {} wytrzymuje {} A²s

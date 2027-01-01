@@ -3060,6 +3060,7 @@ yellow	黄
 {}: {} is not a number	{}: {} は数値ではありません
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} は壁取付用ではありません。レールに取り付けてください
 {}: {} is not one of its choices	{}: {} は選択肢にありません
+{}: {} is too large (at most {})	{}: {} は大きすぎます (最大 {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} は床面から {} … {} mm です (許容 {} … {} mm)
 {}: {} kg on the {} exceed its load of {} kg	{0}: {2} 上の {1} kg は耐荷重 {3} kg を超えています
 {}: {} lies in a restricted placing area of the {}	{0}: {1} は {2} 上の配置禁止領域にあります

@@ -587,3 +587,17 @@ fn the_price_properties_are_in_the_chosen_currency_or_empty() {
     prj.parts[1].prices.insert("CHF".into(), ListPrice { price: 1.0, price_unit: 1 });
     assert_eq!(get(&prj, &device, "device.price"), "14");
 }
+
+/// A file may hold any count: the list of a device ends, and adding to the count does not overflow (#2794).
+#[test]
+fn an_absurd_count_of_a_file_lists_functions_up_to_a_limit() {
+    let mut db = PartsDb::default();
+    db.upsert(Part { number: "T.K".into(), functions: vec![FunctionTemplate::new(FnKind::No, "13 14")], ..Default::default() });
+    db.upsert(Part { number: "T.BARE".into(), ..Default::default() });
+    let mut prj = Project::default();
+    add_to_device(&mut prj, &db, "-K1", "T.BARE", u32::MAX);
+    add_to_device(&mut prj, &db, "-K1", "T.K", u32::MAX);
+    add_to_device(&mut prj, &db, "-K1", "T.K", 1);
+    assert_eq!(prj.devices["-K1"].parts[1].count, u32::MAX);
+    assert_eq!(available_functions(&prj, None, "-K1").len(), MAX_FUNCTIONS);
+}

@@ -3194,6 +3194,7 @@ yellow	giallo
 {}: {} is not a number	{}: {} non è un numero
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} non è previsto per il montaggio a parete, montarlo su una guida
 {}: {} is not one of its choices	{}: {} non è una delle sue scelte
+{}: {} is too large (at most {})	{}: {} è troppo grande (al massimo {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} è a {} … {} mm dal pavimento, consentiti {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg su {} superano il suo carico di {} kg
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} lascia passare {} A²s a {} kA, il sistema di sbarre {} sopporta {} A²s

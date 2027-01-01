@@ -3189,6 +3189,7 @@ yellow	gul
 {}: {} is not a number	{}: {} er ikke et tal
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} er ikke beregnet til vægmontage, monter den på en skinne
 {}: {} is not one of its choices	{}: {} er ikke en af dens valgmuligheder
+{}: {} is too large (at most {})	{}: {} er for stort (højst {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} er {} … {} mm over gulvet, tilladt {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg på {} overskrider dens bæreevne på {} kg
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} slipper {} A²s igennem ved {} kA, samleskinnesystemet {} tåler {} A²s

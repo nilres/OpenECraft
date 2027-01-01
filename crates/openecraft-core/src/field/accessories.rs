@@ -15,7 +15,7 @@ pub fn material(prj: &Project) -> Vec<(String, f32, Vec<String>)> {
     let mut m: BTreeMap<String, (f32, Vec<String>)> = BTreeMap::new();
     for a in prj.field.accessories.iter().filter(|a| !a.part.is_empty()) {
         let e = m.entry(a.part.clone()).or_default();
-        e.0 += (a.count.max(1) * a.ends()) as f32;
+        e.0 += a.count.max(1) as f32 * a.ends() as f32;
         if !e.1.iter().any(|c| *c == *a.cable) {
             e.1.push(a.cable.to_string());
         }

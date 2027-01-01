@@ -3183,6 +3183,7 @@ yellow	жовтий
 {}: {} is not a number	{}: {} не є числом
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} не призначений для настінного монтажу, встановіть його на рейку
 {}: {} is not one of its choices	{}: {} не є одним із його варіантів вибору
+{}: {} is too large (at most {})	{}: {} завелике (щонайбільше {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} розташовано на {} … {} мм над підлогою, допустимо {} … {} мм
 {}: {} kg on the {} exceed its load of {} kg	{}: {} кг на {} перевищують його допустиме навантаження {} кг
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} пропускає {} A²s при {} kA, система збірних шин {} витримує {} A²s

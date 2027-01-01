@@ -613,7 +613,12 @@ er sich nach dem Namen des Parameters (`path`, `output`, `folder`, `target`, `ba
 und `"file": false` für einen Text, der nur so heißt. Ein Host davor ignoriert `file`.
 
 Eine Zahl außerhalb des Bereichs einer 32-Bit-Gleitkommazahl (etwa ±3.4e38) wird in jeder Tiefe
-eines Parameters abgelehnt: Die meisten Felder eines Projekts könnten sie nicht aufnehmen.
+eines Parameters abgelehnt: Die meisten Felder eines Projekts könnten sie nicht aufnehmen. Ebenso,
+auch in jeder Tiefe, eine unsinnig große Zahl unter einem Namen, der sagt, was sie misst: über
+1.000.000 bei `count`, `columns` und `rows`, über 1.000.000.000 bei `start` und `step`, jenseits von
+±10.000.000 bei Größen und Abständen (`width`, `length`, `distance`, …) und jenseits von
+±10.000.000.000 bei Positionen (`x`, `y`, `z`, `points`, …). Für einen Zahlenparameter, der ein
+`maximum` angibt, gilt nur dieses.
 
 Ein Gerätemodell aus `device_models` besteht aus Daten: den `symbols` (Schlüssel), für
 die es steht, der `kind` der Funktion wie in den Artikeln (`Coil`, `Signal`, `No`, …),

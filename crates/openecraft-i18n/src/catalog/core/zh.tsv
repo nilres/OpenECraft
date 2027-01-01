@@ -3030,6 +3030,7 @@ yellow	黄色
 {}: {} is not a number	{}：{} 不是数字
 {}: {} is not made for wall mounting, mount it on a rail	{}：{} 不适合墙面安装，请安装在导轨上
 {}: {} is not one of its choices	{}：{} 不是其选项值之一
+{}: {} is too large (at most {})	{}：{} 过大（最大 {}）
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}：{} 离地 {} … {} mm，允许 {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{0}：{2} 上的 {1} kg 超过其承载能力 {3} kg
 {}: {} lies in a restricted placing area of the {}	{0}：{1} 位于 {2} 上的禁止放置区域内

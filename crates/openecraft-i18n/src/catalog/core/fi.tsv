@@ -5090,6 +5090,7 @@ yellow	keltainen
 {}: {} is on the roof of the room, but another room is above it	{}: {} on tilan katolla, mutta sen yläpuolella on toinen tila
 {}: {} is outside the rack units	{}: {} on räkkikorkeusyksiköiden ulkopuolella
 {}: {} is rated {} A, the rated conditional short-circuit current of the assembly holds for protective devices up to {} A	{}: kohteen {} mitoitusvirta on {} A, kojeiston ehdollinen mitoitusoikosulkuvirta pätee suojalaitteille enintään {} A
+{}: {} is too large (at most {})	{}: {} on liian suuri (enintään {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} on {} … {} mm lattian yläpuolella, sallittu {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg kohteessa {} ylittää sen kantavuuden {} kg
 {}: {} leads into no room	{}: {} ei johda mihinkään tilaan

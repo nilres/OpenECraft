@@ -3188,6 +3188,7 @@ yellow	žlutá
 {}: {} is not a number	{}: {} není číslo
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} není určen pro montáž na stěnu, namontujte jej na lištu
 {}: {} is not one of its choices	{}: {} není jednou z jeho možností výběru
+{}: {} is too large (at most {})	{}: {} je příliš velké (nejvýše {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} je {} … {} mm nad podlahou, povoleno {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg na {} překračuje nosnost {} kg
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} propouští {} A²s při {} kA, přípojnicový systém {} vydrží {} A²s

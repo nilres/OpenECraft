@@ -3195,6 +3195,7 @@ yellow	geel
 {}: {} is not a number	{}: {} is geen getal
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} is niet bedoeld voor wandmontage, monteer het op een rail
 {}: {} is not one of its choices	{}: {} is geen van de keuzes
+{}: {} is too large (at most {})	{}: {} is te groot (hoogstens {})
 {}: {} is {} … {} mm above the floor, allowed {} … {} mm	{}: {} ligt {} … {} mm boven de vloer, toegestaan {} … {} mm
 {}: {} kg on the {} exceed its load of {} kg	{}: {} kg op {} overschrijdt de draagkracht van {} kg
 {}: {} lets through {} A²s at {} kA, the busbar system {} withstands {} A²s	{}: {} laat {} A²s door bij {} kA, het railsysteem {} verdraagt {} A²s

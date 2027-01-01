@@ -1082,20 +1082,20 @@ fn a_step_that_brings_a_number_that_is_not_finite_is_refused_and_named() {
     let e = prj.layout.enclosures.iter().find(|e| !e.items.is_empty()).unwrap();
     let (cabinet, item) = (e.name.clone(), e.items[0].id);
     let (before, steps) = (prj.clone(), h.undo_steps());
-    // The drawing has finite numbers; those of the symbol, stretched to its width, are not.
+    // The drawing has finite numbers; those of the symbol, stretched to its width, would not be: the width is refused already.
     let svg = r#"<svg viewBox="0 0 10 10"><path d="M 0 0 L 0.01 0.005 L 0.005 0.005" stroke="black"/></svg>"#;
     let cases = [
         ("set_panel_item", json!({ "enclosure": cabinet, "id": item, "anchor_x": "start:inf" }), "layout.enclosures"),
         ("set_panel_item", json!({ "enclosure": cabinet, "id": item, "anchor_x": "start:1e39" }), "layout.enclosures"),
         ("place_accessory", json!({ "enclosure": cabinet, "part": "GEN.GLAND-M25", "face": "bottom", "anchor_x": "center:inf", "y": 60 }), "layout.enclosures"),
         ("set_room_outline", json!({ "room": "+ROOM1", "corners": "-3e38,0; 3e38,0; 3e38,6000; -3e38,6000" }), "layout."),
-        ("create_symbol_from_image", json!({ "name": "Far", "file": "far.svg", "data": svg, "width": 3e38 }), "symbols"),
+        ("create_symbol_from_image", json!({ "name": "Far", "file": "far.svg", "data": svg, "width": 3e38 }), "width: 3e+38 is too large"),
         ("stretch_cable", json!({}), "cables[0].length"),
         ("stretch_page", json!({}), "on page"),
     ];
     for (name, args, place) in cases {
         let e = run(&mut prj, &mut h, name, args.clone()).unwrap_err();
-        assert!(e.contains("not a finite number") && e.contains(place), "{name} {args}: {e}");
+        assert!((e.contains("not a finite number") || e.contains("too large")) && e.contains(place), "{name} {args}: {e}");
         assert!(prj == before && h.undo_steps() == steps, "{name}: nothing of it stays");
         let mut batch = DynamicBatch::begin(&mut h, &mut prj, EngineOrigin::Mcp, true, false);
         batch.step_command(&p, p.command("add_strip").unwrap(), json!({ "strip": "-X77" }).as_object().unwrap()).unwrap();
@@ -2884,4 +2884,66 @@ fn a_cancel_in_the_middle_ends_a_long_check() {
     // One page after the other: nothing more once it was told.
     let check = p.checks().find(|c| c.name == "readability").unwrap();
     assert_eq!(asked_until(&mut CheckQueries::default(), check, &prj, &an, 6).0, 7);
+}
+
+/// #2794: such a number was taken, and what counted or measured with it hung, ran out of memory or overflowed.
+#[test]
+fn an_absurd_number_is_refused_and_changes_nothing() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    prj.normalize();
+    let mut h = History::new(&prj);
+    let e = prj.layout.enclosures.iter().find(|e| !e.items.is_empty()).unwrap();
+    let (cabinet, item, cable, part) = (e.name.clone(), e.items[0].id, prj.cables[0].tag.clone(), prj.parts[0].number.clone());
+    let page = openecraft_core::structure::page_full_name(&prj.pages[0]);
+    let before = prj.clone();
+    let cases = [
+        ("add_device_part", json!({ "tag": "-K1", "part": part, "count": u32::MAX }), "count: 4294967295"),
+        ("add_enclosure", json!({ "name": "+FAR", "width": 1e30 }), "width: 1e+30"),
+        ("add_enclosure", json!({ "name": "+FAR", "width": 1e9 }), "width: 1000000000.0"),
+        ("set_panel_item", json!({ "enclosure": cabinet, "id": item, "y": 1e30 }), "y: 1e+30"),
+        // A text, which tells its number to the step only.
+        ("set_panel_item", json!({ "enclosure": cabinet, "id": item, "anchor_x": "start:1e30" }), "x: 1e30"),
+        ("set_cable_shield", json!({ "cable": cable, "diameter": 3.4e38 }), "diameter: 3.4e+38"),
+        ("field_add_accessory", json!({ "cable": cable, "kind": "gland", "count": u32::MAX }), "count: 4294967295"),
+        ("set_wire_numbering", json!({ "start": u32::MAX }), "between 0 and 1000000000"),
+        ("place_symbol", json!({ "page": page, "symbol": "coil", "x": 1e30, "y": 40 }), "x: 1e+30"),
+        ("routing_rules", json!({ "cut_wire": 3.4e38 }), "cut_wire: 3.4e+38"),
+    ];
+    for (name, args, said) in cases {
+        let e = p.run_txn(p.command(name).unwrap(), &mut h, &mut prj, EngineOrigin::Cli, true, args.as_object().unwrap()).unwrap_err();
+        assert!(e.contains(said) && (e.contains("is too large (at most ") || e.contains("must be between")), "{name} {args}: {e}");
+        assert_eq!(crate::kind_of(&e), if said == "x: 1e30" { crate::kind_of("") } else { crate::ErrorKind::OutOfRange }, "{name} {args}");
+        assert!(prj == before && h.undo_steps() == 0, "{name} {args}: nothing of it stays");
+    }
+}
+
+/// What a project holds from an older version opens, is counted, measured and routed, and can be corrected bit by bit.
+#[test]
+fn a_project_saved_with_absurd_numbers_opens_and_can_be_corrected() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut saved = demo_project();
+    saved.normalize();
+    let ei = saved.layout.enclosures.iter().position(|e| !e.items.is_empty()).unwrap();
+    let tag = saved.devices.iter().find(|(_, d)| !d.parts.is_empty()).unwrap().0.clone();
+    saved.layout.enclosures[ei].items[0].y = 1e30;
+    saved.devices.get_mut(&tag).unwrap().parts[0].count = u32::MAX;
+    (saved.wire_numbering.start, saved.wire_numbering.step) = (u32::MAX - 1, u32::MAX);
+    let mut prj = Project::read_json(&saved.to_json()).unwrap();
+    let (cabinet, item) = (prj.layout.enclosures[ei].name.clone(), prj.layout.enclosures[ei].items[0].id);
+    assert_eq!((prj.layout.enclosures[ei].items[0].y, prj.devices[&tag].parts[0].count), (1e30, u32::MAX));
+    let mut h = History::new(&prj);
+    for (name, args) in [
+        ("panel_thermal", json!({ "enclosure": cabinet })),
+        ("list_routing", json!({})),
+        ("renumber_wires", json!({ "overwrite_fixed": true })),
+        // Beside the absurd number, then the number itself.
+        ("set_panel_item", json!({ "enclosure": cabinet, "id": item, "x": 55 })),
+        ("set_panel_item", json!({ "enclosure": cabinet, "id": item, "y": 100 })),
+        ("set_device_part_quantity", json!({ "tag": tag, "index": 1, "count": 1 })),
+        ("set_wire_numbering", json!({ "start": 1, "step": 1 })),
+    ] {
+        p.run_txn(p.command(name).unwrap(), &mut h, &mut prj, EngineOrigin::Cli, true, args.as_object().unwrap()).unwrap_or_else(|e| panic!("{name} {args}: {e}"));
+    }
+    assert_eq!((prj.layout.enclosures[ei].items[0].y, prj.devices[&tag].parts[0].count, prj.wire_numbering.start), (100.0, 1, 1));
 }
