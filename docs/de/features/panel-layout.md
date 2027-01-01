@@ -460,10 +460,32 @@ Konfiguration für den Gehäusehersteller (`export_enclosure_configuration`) lis
 Flügel (`door_leaves`) und für alles auf der Tür seinen Flügel und seinen Platz darauf
 (`leaf`, `leaf_x`); der Import liest sie zurück.
 
+Ein Ausschnitt im Schaltschrankaufbau ist rechteckig, rund, ein Langloch, ein Sechseck oder ein
+Achteck (*Form* in seinen Eigenschaften). Ein Rechteck kann einen *Eckenradius* haben und jeder
+Ausschnitt außer einem runden eine *Drehung* um seine Mitte; Sechseck und Achteck erhalten ihre
+Größe als *Schlüsselweite*. Die Seite des Montageaufbaus, das Bohrbild, die NC-Daten und die
+Programme zeigen die Form; die 3D-Ansicht zeigt nur Breite und Höhe. Die Befehle sind
+`place_cutout` (nach der Mitte) und `set_panel_item` (`shape`, `diameter`, `angle`, `radius`).
+
 Gedrehte Ausschnitte und solche mit runden Ecken werden entlang ihrer Kontur gefräst, mit dem
 dicksten Werkzeug, das in die Ecken passt; eine Stanzmaschine nibbelt sie mit einem runden
 Stempel oder nimmt den rechteckigen Stempel der Größe. Ist jedes Werkzeug für den Eckenradius
 zu dick, sagen der Plan und die Prüfung, welchen Radius die Ecken erhalten.
+
+Für eine Maschine, die eine Zeichnung liest, legt der Befehl `nc_dxf_settings` fest, wie die
+NC-Daten der Bleche als DXF und DWG geschrieben werden (im Editor: *Plugins ›
+Plugin-Befehle*): die Ebene und die Farbe der Kontur, der Bohrungen, der Gewinde, der
+Schweißbolzen und der Ausschnitte (`hole_layer`, `hole_color`, …). Ein Ebenenname kann
+`{face}`, `{diameter}` und `{thread}` enthalten: `HOLE_D{diameter}` ergibt eine Ebene je
+Durchmesser. `limit_diameter` entscheidet, was gebohrt wird: runde Bohrungen und Ausschnitte
+bis zu ihm werden als Bohrungen geschrieben, größere als Ausschnitte, eine Gewindebohrung ist
+aber immer eine Bohrung. Eine Gewindebohrung erhält ihr Kernloch und ihren Nenndurchmesser
+oder nur eines davon, dann auf der Ebene der Gewinde (`thread_circle`). `file_name` nimmt
+`{project}`, `{enclosure}` und `{face}`; auch der Editor benennt die Dateien danach, die er
+speichert. Die Exporte sind `nc_dxf`, `nc_dwg` und `nc_csv` (`enclosure`, `face`) und `nc_zip`
+(`files=dxf`, `dwg` oder `csv`), der jedes Blech mit einer Bohrung oder einem Ausschnitt in
+eine ZIP-Datei schreibt. Abgerundete Ecken von Ausschnitten und die Enden von Langlöchern
+sind in DXF und DWG Bögen.
 
 ## Virtuelle Verdrahtung und Füllgrade der Kabelkanäle
 

@@ -453,10 +453,31 @@ configuration pour le fabricant de l'armoire (`export_enclosure_configuration`) 
 les vantaux (`door_leaves`) et, pour tout ce qui est sur la porte, son vantail et sa
 place sur lui (`leaf`, `leaf_x`) ; l'import les relit.
 
+Une découpe dans l'implantation est un rectangle, ronde, un trou oblong, un hexagone ou un octogone
+(*Forme* dans ses propriétés). Un rectangle peut avoir un *Rayon d'angle*, et toute découpe sauf
+une ronde une *Rotation* autour de son milieu ; un hexagone et un octogone prennent leur taille
+*Sur plats*. La page d'implantation, le plan de perçage, les données CN et les programmes
+montrent la forme ; la vue 3D ne montre que la largeur et la hauteur. Les commandes sont
+`place_cutout` (par son milieu) et `set_panel_item` (`shape`, `diameter`, `angle`, `radius`).
+
 Les découpes tournées et celles aux angles arrondis sont fraisées le long de leur contour,
 avec l'outil le plus épais qui entre dans les angles ; une poinçonneuse les grignote avec un
 poinçon rond ou prend le poinçon rectangulaire de la taille. Si chaque outil est trop épais
 pour le rayon d'angle, le plan et le contrôle disent quel rayon les angles reçoivent.
+
+Pour une machine qui lit un dessin, la commande `nc_dxf_settings` fixe la façon dont les
+données CN des tôles sont écrites en DXF et DWG (dans l'éditeur : *Plugins › Commandes de
+plugin*) : le calque et la couleur du contour, des perçages, des filetages, des goujons soudés
+et des découpes (`hole_layer`, `hole_color`, …). Un nom de calque peut contenir `{face}`,
+`{diameter}` et `{thread}` : `HOLE_D{diameter}` donne un calque par diamètre. `limit_diameter`
+décide de ce qui est percé : les perçages et découpes ronds jusqu'à ce diamètre sont écrits
+comme perçages, les plus grands comme découpes, mais un trou taraudé est toujours un perçage.
+Un trou taraudé reçoit son avant-trou et son diamètre nominal, ou un seul des deux, alors sur
+le calque des filetages (`thread_circle`). `file_name` accepte `{project}`, `{enclosure}` et
+`{face}` ; l'éditeur nomme aussi ainsi les fichiers qu'il enregistre. Les exports sont
+`nc_dxf`, `nc_dwg` et `nc_csv` (`enclosure`, `face`) et `nc_zip` (`files=dxf`, `dwg` ou
+`csv`), qui écrit chaque tôle avec un perçage ou une découpe dans un fichier ZIP. Les angles
+arrondis des découpes et les extrémités des trous oblongs sont des arcs en DXF et DWG.
 
 ## Câblage virtuel et taux de remplissage des goulottes
 

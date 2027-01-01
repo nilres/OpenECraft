@@ -55,6 +55,7 @@ A region has at most {} corners	領域の角は最大 {} 個です
 A region needs at least 3 corners	領域には少なくとも 3 つの角が必要です
 A room goes before or after another room	部屋は別の部屋の前か後ろにしか移動できません
 A room needs at least four walls	部屋には少なくとも4つの壁が必要です
+A round cutout has no turn and no corner radius	円形の切り欠きには回転と角の半径がありません
 A section number consists of letters and digits and does not start with 0	セクション番号は英字と数字からなり、0 で始まりません
 A section number must not be empty or contain a dot	セクション番号は空にできず、ドットを含めることもできません
 A task area is at least 100 mm wide and deep	作業領域は幅と奥行きが100 mm以上です
@@ -374,7 +375,6 @@ Contactor main contacts KM (GOST)	電磁接触器主接点 KM (GOST)
 Contactor main contacts MC (JIS)	電磁接触器主接点 MC (JIS)
 Contacts	接点
 Contacts of relays, contactors and timers	リレー、電磁接触器、タイマーの接点
-Contents	内容
 Continued on the next page	次のページに続く
 Contractor	請負業者
 Control cabinet	制御盤
@@ -432,6 +432,7 @@ Creation date	作成日
 Cross reference display	相互参照の表示
 Cross-section of the motor circuit	モーター回路の断面積
 Cross-section {} carries {} A, less than the {} A of {}	断面積 {0} の許容電流は {1} A で、{3} の {2} A より小さくなっています
+Cross-section {} carries {} A, less than the {} A of {} ({})	断面積 {0} の許容電流は {1} A で、{3} の {2} A より小さくなっています ({4})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	ページ {} の交差がその接続線と合いません：4方向すべてに接続線が必要で、その位置に接続点があってはなりません
 Cubic metre per hour	立方メートル/時
 Cubic metre per second	立方メートル/秒
@@ -859,6 +860,7 @@ Heating element three-phase	三相ヒーター素子
 Heating, ventilation and air conditioning	暖房、換気、空調
 Height of the room	部屋の高さ
 Hertz	ヘルツ
+Hexagon	6角形
 Hide the axis triad of the 3D view	3D ビューの座標軸を隠す
 High-risk task area	高リスク作業領域
 Higher-level product (-)	上位製品 (-)
@@ -872,6 +874,7 @@ Hip roof	寄棟屋根
 Hold-up time	停電保持時間
 Holding power	保持電力
 Holds both sides of a merge conflict of git	git のマージ競合の両側を含んでいます
+Holes	穴
 Horizontal, above the floor	水平、床上
 Horizontal, below the ceiling	水平、天井下
 Horn (NFPA)	ホーン (NFPA)
@@ -1292,6 +1295,8 @@ No blind is \"{}\": {}	ブラインド \"{}\" はありません: {}
 No connection between {} and {}	{} と {} の間に接続がありません
 No devices to add to the single-line diagram	単線結線図に追加するデバイスはありません
 No document embedded - choose a file in the page properties	ドキュメントが埋め込まれていません - ページプロパティでファイルを選択してください
+No enclosure has a hole or a cutout	穴や切り欠きのあるエンクロージャーがありません
+No enclosure in the panel layout yet.	盤レイアウトにエンクロージャーがまだありません。
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	ケーブルが出られる面にケーブルグランドの空きがありません：場所を空けるか、ケーブル引込みフランジを追加してください
 No furniture and no task area {}	家具も作業領域 {} もありません
 No identifying letter for the device tag.	デバイスタグの識別文字がありません。
@@ -1382,6 +1387,7 @@ Numbers (1, 2, 3)	数字 (1、2、3)
 OK, Not OK or Not applicable	OK、不合格、該当なし
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	オブジェクトは回路図、概要、図形のいずれかのページにのみコピーされます。ページ {} はそのいずれでもありません
 Observer {}	観測者 {}
+Octagon	8角形
 Office	オフィス
 Ohm	オーム
 Ohmmeter	抵抗計
@@ -1395,6 +1401,7 @@ One-way flow control valve	ワンウェイ流量制御弁
 Only a luminaire on the ceiling hangs below it	天井の照明器具だけが吊り下げられます
 Only a luminaire on the ceiling is moved on the floor plan	天井の照明器具だけが平面図上で移動します
 Only a place on the line of the rail takes an offset	距離を指定できるのはレールの線上の位置だけです
+Only a rectangular cutout has a corner radius	角の半径があるのは四角形の切り欠きだけです
 Only another enclosure can be bayed there	そこに連結できるのは別の筐体だけです
 Only devices are mounted on a rail	レールに取り付けられるのは機器だけです
 Only revisions that are not released can be submitted	提出できるのはリリースされていないリビジョンのみです
@@ -2032,6 +2039,7 @@ Slats are tilted by -90 to 90 degrees	スラットの傾きは -90～90度です
 Slats reflect 0 to less than 1 of the light	スラットの光の反射は0以上1未満です
 Sliding to the left	左引き（引き戸）
 Sliding to the right	右引き（引き戸）
+Slotted hole	長穴
 Smallest (lx)	最小 (lx)
 Smoke alarm	煙感知器
 Smoke detector	煙感知器
@@ -2232,6 +2240,7 @@ The connection point at {} has no name.	{} の接続ポイントに名前があ�
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	最初のリリース後のコンベヤ：リリース済みでロックされたリビジョン、その後にマークされた変更、赤線入りのレビューコメント、変更要求、承認ワークフロー中のリビジョン B、比較用のベースライン。
 The coordinates of the reference point must be numbers	基準点の座標は数値でなければなりません
 The coordinates of the reference point {} are not valid	基準点 {} の座標が無効です
+The corner radius is at most half the short side: {} mm	角の半径は短い辺の半分以下です: {} mm
 The corners of the plot boundary must be numbers	敷地境界の頂点は数値でなければなりません
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	敷地の昼光がある時刻に設定されていますが、その基準点には緯度と経度がありません: 太陽の位置を決められません
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	デモプロジェクト：PLC の入出力、レール、配線ダクト、扉機器を含む盤の配置図、扉ハーネス、モータケーブル。
@@ -2270,11 +2279,13 @@ The key {} is written more than once	キー {} が複数回書かれています
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	平面図で {} として描かれた機器の種類: 部屋では機器接続ボックスとして配置されます
 The labeling scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	ラベリングスキーム {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The last page cannot be deleted	最後のページは削除できません
+The layer {} has two colours	レイヤー {} に色が 2 つあります
 The letter code scheme needs a name	英字コードのスキームには名前が必要です
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	多段端子の段: 同じ番号の端子は順番に段に配置されました
 The library holds {} macros; name one	ライブラリには {} 個のマクロがあります。1 つを指定してください
 The light transmittance of a glass is above 0 and at most 1	ガラスの光透過率は0より大きく1以下です
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	オフィスフロアの照明: 用途付きのオープンプランのオフィス、廊下、会議室、独自の配光を持つ LED パネル、各用途が求める照度のために照明エリアが配置するフィールドとしてのダウンライト。レベルの照度マップ、部屋が求める値と達成した値のレポート、設備図の照明器具。
+The limit diameter is not a length	限界直径が長さではありません
 The lock {} was left by a program that stopped and was taken over	ロック {} は停止したプログラムが残したもので、引き継がれました
 The loop does not end within a cycle	ループが 1 サイクル内に終了しません
 The luminaire can hang 0 to {} mm below the ceiling	照明器具は天井から 0 ～ {} mm 下に吊り下げられます
@@ -2323,6 +2334,7 @@ The project folder holds a backup of {}: {}	プロジェクト フォルダー�
 The project folder is too large for the daily backup (more than {} MB)	プロジェクトフォルダーが大きすぎるため、日次バックアップを作成できません（{} MB を超えています）
 The project has no panel layout	プロジェクトに盤レイアウトがありません
 The project has no report blocks	プロジェクトにレポートブロックがありません
+The project has several enclosures: name one	プロジェクトに複数のエンクロージャーがあります: 1 つを指定してください
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	このプロジェクトはファイル形式 {} で、より新しいバージョンの OpenECraft で書き込まれています。このバージョン（{}）が開けるのはファイル形式 {} までです。開くには OpenECraft を更新してください。
 The project is in the older file format {}: upgrade it first	プロジェクトは古いファイル形式 {} です: 先にアップグレードしてください
 The project name must not contain these characters: {}	プロジェクト名に次の文字は使用できません: {}
@@ -2361,6 +2373,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The time of day is 0 to 24 hours	時刻は0～24時間です
 The time zone is -12 to 14 hours from UTC	タイムゾーンは UTC から -12～14 時間です
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	表題欄 {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
+The turn or the corner radius is not a number	回転または角の半径が数値ではありません
 The view {} has no input named {}	ビュー {} に {} という名前の入力はありません
 The wall zone and the distance of the points cannot be negative	壁際帯と点の間隔は負にできません
 The weather file has {} of the 8760 hours of a year	気象ファイルには1年の8760時間のうち {} 時間があります
@@ -2389,6 +2402,7 @@ This format needs a page	この形式にはページが必要です
 This is subproject {} of {}	これは {1} のサブプロジェクト {0} です
 This project is not a subproject	このプロジェクトはサブプロジェクトではありません
 Thousand circular mils	1000サーキュラーミル
+Threads	ねじ
 Through hole	貫通穴
 Through hole with nut	ナット付き貫通穴
 Through-beam receiver, 3-wire	透過形受光器 (3 線式)
@@ -2568,6 +2582,7 @@ Wattmeter, recording	記録電力計
 Wavemeter	波長計
 Wearing part	消耗部品
 Weld stud	溶接スタッド
+Weld studs	溶接スタッド
 Wetted material	接液部材質
 What dirt leaves of the daylight on the glass is above 0 and at most 1	ガラスの汚れが残す昼光は0より大きく1以下です
 What the floor plan sheets draw beside their rooms, such as legends and notes	平面図シートが部屋の横に描いているもの (凡例や注記など)
@@ -2612,6 +2627,7 @@ Wrong number of values for {}	{} の値の数が正しくありません
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	製造年
 Zener diode	ツェナーダイオード
+\"{}\" is not a file name	\"{}\" はファイル名ではありません
 above	上
 accepted	受理
 added	追加
@@ -2702,6 +2718,7 @@ pigtail {} mm	ピグテール {} mm
 pilot	パイロット
 pink	ピンク
 pressure	圧力
+rated current of the busbar {}	ブスバー {} の定格電流
 red	赤
 released	リリース済み
 rerouted (frozen route no longer possible)	再配線 (固定されたルートが使用できなくなりました)
@@ -2765,6 +2782,7 @@ yellow	黄
 {} from the right	{} (右から)
 {} frozen routes changed their length	{} 件の固定されたルートの長さが変わりました
 {} further placements repaired	{} 件の追加の配置を修復しました
+{} has an unknown placeholder. Known are: {}	{} に不明なプレースホルダーがあります。使えるもの: {}
 {} has neither a light distribution nor a luminous flux	{} には配光も光束もありません
 {} has no MTTFd, B10d, PL or PFHd	{} には MTTFd、B10d、PL、PFHd のいずれもありません
 {} has no door or window {}	{0} にドアまたは窓 {1} はありません
@@ -2884,6 +2902,7 @@ yellow	黄
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}、MPPトラッカー {}：ストリングは {} A を供給し、使用できる {} A を超えています（出力が制限されます）
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}、MPPトラッカー {}：ストリングの短絡電流は {} A に達し、許容値 {} A を超えています
 {}, {} m apart	{}、{} m 間隔
+{}, {}, installation method {}, {} × {}	{}、{}、敷設方法 {}、{} × {}
 {}: MTTFd {} years is below 3 years	{}: MTTFd {} 年が 3 年を下回っています
 {}: PV array {} covers a roof window	{}：PVアレイ {} が天窓を覆っています
 {}: PV array {} has {} modules, its device {} has {}	{}：PVアレイ {} のモジュールは {} 枚、その機器 {} では {} 枚
@@ -2894,6 +2913,8 @@ yellow	黄
 {}: PV arrays {} and {} lie over each other	{}：PVアレイ {} と {} が重なっています
 {}: \"{}\" is not one of {}	{}: 「{}」は {} のいずれでもありません
 {}: a TT system needs a residual current device	{}: TT 系統には漏電遮断器が必要です
+{}: a layer name has at most {} characters	{}: レイヤー名は最大 {} 文字です
+{}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: レイヤー名に使えるのは A から Z の文字、数字、記号 _ - $ . だけです
 {}: a shield is drawn, but the cable is set to have none	{}: シールドが描かれていますが、ケーブルはシールドなしに設定されています
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: 段付きの端子番号は set_terminal、端子の表、またはエディターのプロパティで設定します
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}：{} mm² の電線は太すぎます（接続ポイントは最大 {} mm²）
@@ -2966,6 +2987,7 @@ yellow	黄
 {}: none for this cross-section	{}：この断面積用はありません
 {}: not in the single-line diagram	{}: 単線結線図にありません
 {}: not placed in the panel layout	{}: 盤レイアウトに配置されていません
+{}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: 未検証、後方のブスバー {} の部品データに定格電流またはバーの寸法がありません
 {}: only a single-line or overview symbol can be a further placement	{}: 追加の配置にできるのは単線シンボルまたは概要シンボルだけです
 {}: only terminals on schematic pages have levels ({})	{}: 段があるのは回路図ページの端子だけです（{}）
 {}: open the project and save it before the folder is reorganised	{}: フォルダーを再編成する前にプロジェクトを開いて保存してください
@@ -3009,6 +3031,7 @@ yellow	黄
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: 端子 {} は床面から {} mm です。{} mm 以上必要です
 {}: the busbar {} of earth electrode {} does not exist	{0}：接地極 {2} のブスバー {1} は存在しません
 {}: the class {} has the letter code {} in {}	{}: クラス {} の英字コードは {} です ({})
+{}: the colour is a number from 1 to 255	{}: 色は 1 から 255 の数です
 {}: the constraint {} ({}) names an item or a point that does not exist	{}: 制約 {} ({}) は存在しない要素または点を指しています
 {}: the constraint {} ({}) of {} is off by {}	{}: 制約 {} ({})、{}: ずれ {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: {} の切り欠きが扉の左右の合わせ目にまたがっているため、手作業で加工します
@@ -3030,6 +3053,7 @@ yellow	黄
 {}: the history does not show that the project's state was made from the one in the master library ({}). Sending it overwrites that state for everyone	{}: プロジェクトの状態がマスターライブラリの状態 ({}) から作成されたことを履歴が示していません。送信するとすべてのユーザーのその状態が上書きされます
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: プロジェクトの履歴をすべて読み取ることができず、プロジェクトがこの項目を削除した可能性があります。選択した場合のみ取り込まれます
 {}: the labels of the two symbols differ	{}: 2 つのシンボルのラベルが異なります
+{}: the layer has no name	{}: レイヤーに名前がありません
 {}: the lightning protection has no earth electrode	{}：雷保護に接地極がありません
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}：雷保護には沿うべき壁がありません。建物に部屋も屋根もありません
 {}: the module {} of PV array {} has no electrical data	{0}：PVアレイ {2} のモジュール {1} には電気データがありません
@@ -3059,6 +3083,8 @@ yellow	黄
 {}: {} blocks the service space in front of {}	{}: {} が {} の前面のサービススペースをふさいでいます
 {}: {} cannot be made on {}	{}: {} は {} では加工できません
 {}: {} carries {} A, the load {} needs {} A	{0}: {1} の許容電流は {2} A ですが、負荷 {3} には {4} A が必要です
+{}: {} carries {} A, the load {} of {} A needs {} A ({})	{0}: {1} の許容電流は {2} A ですが、{4} A の負荷 {3} には {5} A が必要です ({6})
+{}: {} carries {} A, the loads {} of {} A together need {} A ({})	{0}: {1} の許容電流は {2} A ですが、合計 {4} A の負荷 {3} には {5} A が必要です ({6})
 {}: {} changed after it was mounted	{}: {} は取付後に変更されました
 {}: {} collides with {}	{}: {} が {} と干渉しています
 {}: {} down conductors, class {} needs {} round the building	{}：引下げ導線 {} 本、クラス {} では建物の周囲に {} 本必要です

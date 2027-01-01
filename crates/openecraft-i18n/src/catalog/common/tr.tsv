@@ -11,6 +11,7 @@
 3D routing	3D yönlendirme
 3D view	3B görünüm
 A connection class needs a name	Bir bağlantı sınıfının adı olmalıdır
+A cutout needs a width and a height	Kesim için genişlik ve yükseklik gerekir
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Bir armatür yalnızca ışık akısından hesaplanır: parçasına bir ışık dağılımı verin
 A motion named {} already exists	{} adlı bir hareket zaten var
 A routing path needs {} points at least	Bir yönlendirme yolu en az {} nokta gerektirir
@@ -148,6 +149,7 @@ Contact voltage UB (V)	Dokunma gerilimi UB (V)
 Contactor	Kontaktör
 Contacts bounce when they close	Kontaklar kapanırken sıçrar
 Content	İçerik
+Contents	İçerik
 Control	Kumanda
 Control voltage	Kumanda gerilimi
 Controller	Kontrolör
@@ -157,6 +159,7 @@ Copper bars	Bakır baralar
 Core	Damar
 Cores	Damarlar
 Corner	Köşe
+Corner radius	Köşe yarıçapı
 Cost of running closer than the segregation distance	Ayırma mesafesinden daha yakın geçmenin maliyeti
 Count	Adet
 Counterpart	Karşı parça
@@ -479,6 +482,7 @@ Name of the template	Şablonun adı
 Name of the title block	Antedin adı
 Net	Ağ
 Never	Hiçbir zaman
+New	Yeni
 New accessory list	Yeni aksesuar listesi
 New group	Yeni grup
 New installation	Yeni tesisat
@@ -496,6 +500,7 @@ No connection point {}	{} bağlantı noktası yok
 No connection {}	{} bağlantısı yok
 No core {} on cable {}	{1} kablosunda {0} damarı yok
 No device {}	{} cihazı yok
+No enclosure named {}	{} adlı pano yok
 No enclosure {}	{} panosu yok
 No escape route {}	Kaçış yolu {} yok
 No fixing {}	Sabitleme {} yok

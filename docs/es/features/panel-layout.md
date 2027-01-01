@@ -449,10 +449,31 @@ envolvente (`export_enclosure_configuration`) lista las hojas (`door_leaves`) y,
 todo lo que está en la puerta, su hoja y su posición en ella (`leaf`, `leaf_x`); la
 importación las vuelve a leer.
 
+Un recorte en el montaje es un rectángulo, redondo, un agujero rasgado, un hexágono o un octógono
+(*Forma* en sus propiedades). Un rectángulo puede tener un *Radio de esquina*, y todo recorte
+menos uno redondo un *Giro* alrededor de su centro; un hexágono y un octógono toman su medida
+*Entre caras*. La página de montaje, el patrón de taladrado, los datos NC y los programas
+muestran la forma; la vista 3D solo muestra el ancho y la altura. Las órdenes son
+`place_cutout` (por su centro) y `set_panel_item` (`shape`, `diameter`, `angle`, `radius`).
+
 Los recortes girados y los de esquinas redondeadas se fresan a lo largo de su contorno, con la
 herramienta más gruesa que entra en las esquinas; una punzonadora los mordisquea con un punzón
 redondo o toma el punzón rectangular del tamaño. Si todas las herramientas son demasiado
 gruesas para el radio de esquina, el plan y la comprobación dicen qué radio reciben.
+
+Para una máquina que lee un dibujo, el comando `nc_dxf_settings` fija cómo se escriben los
+datos CN de las chapas en DXF y DWG (en el editor: *Plugins › Comandos de plugin*): la capa y
+el color del contorno, los taladros, las roscas, los espárragos soldados y los recortes
+(`hole_layer`, `hole_color`, …). Un nombre de capa puede contener `{face}`, `{diameter}` y
+`{thread}`: `HOLE_D{diameter}` da una capa por diámetro. `limit_diameter` decide qué se
+taladra: los taladros y recortes redondos hasta ese diámetro se escriben como taladros, los
+mayores como recortes, pero un agujero roscado es siempre un taladro. Un agujero roscado
+recibe su taladro previo y su diámetro nominal, o solo uno de los dos, entonces en la capa de
+las roscas (`thread_circle`). `file_name` acepta `{project}`, `{enclosure}` y `{face}`; el
+editor también nombra así los archivos que guarda. Las exportaciones son `nc_dxf`, `nc_dwg` y
+`nc_csv` (`enclosure`, `face`) y `nc_zip` (`files=dxf`, `dwg` o `csv`), que escribe cada chapa
+con un taladro o un recorte en un archivo ZIP. Las esquinas redondeadas de los recortes y los
+extremos de los agujeros rasgados son arcos en DXF y DWG.
 
 ## Cableado virtual y grados de llenado de las canaletas
 

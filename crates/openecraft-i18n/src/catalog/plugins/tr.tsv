@@ -17,6 +17,7 @@ A page type key is lower case letters, digits and _: {}	Bir sayfa tipi anahtarı
 A page type that connects automatically must be analysed	Otomatik bağlayan bir sayfa tipi analiz edilmelidir
 A pipe run keeps its corners: remove it and add it anew	Bir boru güzergâhı köşelerini korur: kaldırıp yeniden ekleyin
 A report definition named {} exists already	{} adlı bir rapor tanımı zaten var
+A round cutout, a hexagon and an octagon have one size: give a diameter	Yuvarlak kesimin, altıgenin ve sekizgenin tek ölçüsü vardır: bir çap verin
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	Bir yönlendirme kuralı, içinden geçilecek veya kaçınılacak bir kablo kanalı, yönlendirme yolu veya kapı geçişi gerektirir
 A segment cannot be moved below itself	Bir segment kendi altına taşınamaz
 A segment needs two different nodes	Bir segment için iki farklı düğüm gerekli
@@ -105,6 +106,7 @@ Author (default: the signer of the project)	Yazar (varsayılan: projenin imzalay
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Otomatik donanım yapılandırması: CPU'lar ve bus kuplörleri için istasyonlar, bus sistemleri, kartların istasyonlara atanması, slotlar, başlangıç adresleri, nokta adresleri, IP adresleri ve hat topolojisi
 AutomationML content	AutomationML içeriği
 Back to the default rules first	Önce varsayılan kurallara dön
+Back to the default settings first	Önce varsayılan ayarlara dön
 Back to the default strategy first	Önce varsayılan stratejiye dön
 Back to the defaults first: no use, no required values	Önce varsayılanlara dön: kullanım yok, gerekli değer yok
 Back to the place above the project name	Proje adının üstündeki yere geri dön
@@ -189,6 +191,7 @@ Checks the project (errors, warnings, hints), or a part of it: pages, a structur
 Checks the project and explains its errors and warnings	Projeyi kontrol eder ve hatalarını ve uyarılarını açıklar
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Tel uçlarının nasıl sonlandırılacağını seçer: çıplak, yüksüklü veya sıkma pabuçlu; bir bağlantı noktasında, bir cihazın tüm bağlantı noktalarında veya yalnızca bir tel için
 Chosen value	Seçilen değer
+Circle of a tapped hole: both (tap drill as a hole, nominal diameter as a thread), core (only the tap drill) or nominal	Dişli deliğin dairesi: both (kılavuz deliği delik olarak, anma çapı diş olarak), core (yalnızca kılavuz deliği) veya nominal
 Class name	Sınıf adı
 Class name, e.g. Control 24 V	Sınıf adı, ör. Kumanda 24 V
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	Yıldırımdan korunma sisteminin sınıfı, 1 … 4 (I … IV; varsayılan III)
@@ -239,6 +242,7 @@ Core designation	Damar tanımı
 Core designation to put it before; without it: at the end	Önüne konacağı damarın tanımı; olmadan: sona
 Corner points in metres	Metre cinsinden köşe noktaları
 Corner points on the mounting plate in mm	mm cinsinden montaj plakası üzerindeki köşe noktaları
+Corner radius of a rectangular cutout in mm	Dikdörtgen kesimin mm cinsinden köşe yarıçapı
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Dış hattın köşeleri mm cinsinden, en az 3, ör. 0,0 100,0 100,80
 Correction of the time estimate	Süre tahmini düzeltmesi
 Cost of free air against ducts and routing paths	Kanallara ve yönlendirme yollarına göre serbest havanın maliyeti
@@ -267,7 +271,7 @@ Creates or replaces a report scheme	Bir rapor düzeni oluşturur veya değiştir
 Creator	Oluşturan
 Cross reference placed by hand: X offset from the insertion point in mm	Elle yerleştirilen çapraz referans: ekleme noktasından mm cinsinden X uzaklığı
 Cross reference placed by hand: Y offset from the insertion point in mm	Elle yerleştirilen çapraz referans: ekleme noktasından mm cinsinden Y uzaklığı
-Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {device}, {device.short}, {pin}, {label}	Kesinti noktalarının çapraz referans metni, yer tutucularla: {ref} (varsayılan), {page}, {column}, {device}, {device.short}, {pin}, {label}
+Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Kesinti noktalarının çapraz referans metni, yer tutucularla: {ref} (varsayılan), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Çapraz başvuru: saatin tersi yönde derece cinsinden dönüş (90 aşağıdan yukarı okunur); kaydırma olmadan dikey bir noktada 90 veya 270 metni iletken boyunca yerleştirir, başka bir açı onu çapası etrafında döndürür
 Cross section, e.g. 0.75 mm²	Kesit, ör. 0.75 mm²
 Cross section, e.g. 1.5 mm²	Kesit, ör. 1.5 mm²
@@ -282,6 +286,7 @@ Cut lengths of tubes rounded up to this step in mm	Tüplerin kesim uzunlukları 
 Cut lengths of wires rounded up to this step in mm	Tellerin kesim uzunlukları mm cinsinden bu adıma yuvarlanır
 Cut lengths rounded up to this step in metres	Kesim uzunlukları metre cinsinden bu adıma yukarı yuvarlanır
 Cut threads on the machine	Dişleri makinede aç
+Cuts an opening into a face of an enclosure: a rectangle, a round one, a slot, a hexagon or an octagon	Panonun bir yüzeyine açıklık keser: dikdörtgen, yuvarlak, oval delik, altıgen veya sekizgen
 Cutting allowance per tube end in mm	mm cinsinden tüp ucu başına kesme payı
 Cycle time in ms (default: 10)	ms cinsinden çevrim süresi (varsayılan: 10)
 Date (YYYY-MM-DD)	Tarih (YYYY-AA-GG)
@@ -349,6 +354,7 @@ Devices with parts that are phased out or discontinued, and their change to the 
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Cihazlar, teller, potansiyeller, kablolar, klemens şeritleri, PLC, pano, akışkan, elektriksel hesaplamalar, yapı ve çeviriler
 Diameter in mm	mm cinsinden çap
 Diameter of a hole at both ends (0: none)	Her iki uçtaki deliğin çapı (0: yok)
+Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	Yuvarlak kesimin çapı, altıgen veya sekizgenin anahtar ağzı, mm cinsinden
 Diameter of the conductors, mm (default 8)	İletkenlerin çapı, mm (varsayılan 8)
 Diameter of the rod, mm (default 16)	Çubuğun çapı, mm (varsayılan 16)
 Dimension id	Ölçünün kimliği
@@ -388,6 +394,7 @@ Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for a
 Draws a wire through two or more points	İki veya daha fazla noktadan geçen bir tel çizer
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Telleri şema sayfalarında ve PDF / SVG dışa aktarımında kendi renklerinde veya siyah çizer
 Draws wires between free connection points of symbols that face each other, and to the free arms of T-junctions and corners	Birbirine bakan sembollerin boş bağlantı noktaları arasına ve T parçalarıyla köşelerin boş kollarına tel çizer
+Drilling list of a sheet (CSV)	Bir sacın delik listesi (CSV)
 EMC classes of the cables (drive output, analogue, power, signal, shield) and the EMC problems	Kabloların EMC sınıfları (sürücü çıkışı, analog, güç, sinyal, ekran) ve EMC sorunları
 Each end of a dimension needs a place (x and y) or an item	Bir ölçünün her ucu için bir yer (x ve y) veya bir öğe gerekir
 Earth electrode: its name	Topraklama elektrodu: adı
@@ -402,6 +409,8 @@ Elements (Line, Rect, Text, Image) in mm from the top left corner of the title b
 Emergency lighting: escape routes, open areas and high-risk task areas	Acil aydınlatma: kaçış yolları, panik önleme alanları ve yüksek riskli görev alanları
 Enclosure (location, e.g. +CAB1)	Pano (konum, ör. +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	Ayarları değişecek pano (konum, ör. +CAB1)
+Enclosure (location, e.g. +CAB1; default: all)	Pano (konum, ör. +CAB1; varsayılan: tümü)
+Enclosure (location, e.g. +CAB1; default: the only one of the project)	Pano (konum, ör. +CAB1; varsayılan: projedeki tek pano)
 Enclosure it stands right of; empty to take it out of its line-up	Sağında durduğu pano; dizilimden çıkarmak için boş
 Enclosure name (all if missing)	Pano adı (verilmezse tümü)
 Enclosure or room it goes before or after	Önüne veya arkasına gideceği pano ya da oda
@@ -424,6 +433,7 @@ Explains the circuits and devices of a page	Bir sayfanın devrelerini ve cihazla
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Projeyi list_exports formatlarından birinde dışa aktarır; ikili formatlar (dwg, jt) için çıktı dosyası gerekir
 Fabric: the share of the light it lets through in all, 0 to 1	Kumaş: toplamda geçirdiği ışık payı, 0 ila 1
 Fabric: the share that is openings, where the light goes straight on, 0 up to the transmittance	Kumaş: ışığın düz geçtiği açıklıkların payı, 0'dan geçirgenliğe kadar
+Face (default: plate), door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door; plane1, plane2, ... for the sheets of the mounting planes	Yüzey: plate (varsayılan), door, left, right, rear, roof veya bottom; çift kanatlı kapının kanatları için door_left ve door_right; montaj düzlemlerinin sacları için plane1, plane2, ...
 Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	Düzlemin paralel olduğu yüzey: plate, left, right, rear, roof veya bottom (döner çerçeve: plate)
 Face with the points, the mounting plate by default	Noktaların bulunduğu yüzey, varsayılan montaj plakası
 Face: plate, door, left, right, rear, roof or bottom	Yüzey: plate, door, left, right, rear, roof veya bottom
@@ -433,6 +443,7 @@ Figure	Gösterge
 File to write (xlsx)	Yazılacak dosya (xlsx)
 Files cannot be read here: give the content instead	Burada dosya okunamaz: içeriği verin
 Files cannot be written here: leave out the path to get the content	Burada dosya yazılamaz: içeriği almak için yolu boş bırakın
+Files: dxf (default), dwg or csv	Dosyalar: dxf (varsayılan), dwg veya csv
 Filled shapes: with their outline (default true)	Dolu şekiller: dış çizgileriyle (varsayılan true)
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Tüm (filtrelenmiş) satırların bir sütunundaki metni bulur ve değiştirir; aranan metin yoksa sütun yeni değerle doldurulur
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Tüm projede metin arar: sayfalar, cihaz etiketleri, fonksiyon metinleri, serbest metinler, tel numaraları, klemensler, kablolar, parçalar, açıklamalar ve tanımlı özelliklerin değerleri
@@ -622,6 +633,7 @@ Item the second end follows, 0 for the face	İkinci ucun izlediği öğe, yüzey
 Item {} is in the panel layout: change it with set_panel_item or place_panel_device	{} öğesi pano yerleşiminde: set_panel_item veya place_panel_device ile değiştirin
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Seçili olarak çizilen öğeler, centre_view bunları gösterir (düzenleyicide: varsayılan olarak seçim)
 Items of these kinds belong to the plant or to this project, whatever the standard: a change of the list must not change parts, connections or data	Bu türlerdeki öğeler, standart ne olursa olsun tesise veya bu projeye aittir: listenin değiştirilmesi parçaları, bağlantıları veya verileri değiştirmemelidir
+Its colour (AutoCAD colour index, 1 to 255)	Rengi (AutoCAD renk dizini, 1 ile 255 arası)
 Its name	Adı
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Varsa yeni etiketin cihazıyla birleştirir: fonksiyonlar, parçalar ve veriler ona geçer (varsayılan kapalı)
 Jumper number	Köprü numarası
@@ -660,6 +672,11 @@ Largest difference between hole and tool, mm	Delik ile takım arasındaki en bü
 Latitude in degrees, north positive; give it with the longitude	Derece cinsinden enlem, kuzey pozitif; boylamla birlikte verin
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Dosyasız yılın derece cinsinden enlemi, kuzey pozitif; verilmezse: arsanınki (boylamla birlikte)
 Layer name	Katman adı
+Layer of the cutouts (placeholder {face})	Kesimlerin katmanı (yer tutucu {face})
+Layer of the holes (placeholders {face}, {diameter})	Deliklerin katmanı (yer tutucular {face}, {diameter})
+Layer of the outline of the sheet (placeholder {face})	Sacın dış hattının katmanı (yer tutucu {face})
+Layer of the threads (placeholders {face}, {diameter}, {thread})	Dişlerin katmanı (yer tutucular {face}, {diameter}, {thread})
+Layer of the weld studs (placeholders {face}, {diameter}, {thread})	Kaynak saplamalarının katmanı (yer tutucular {face}, {diameter}, {thread})
 Layer to put it before; without it: at the end	Önüne konacağı katman; olmadan: sona
 Layers not to print, separated by commas (* for all)	Yazdırılmayacak katmanlar, virgülle ayrılmış (* tümü için)
 Layers to hide, separated by commas (* for all)	Gizlenecek katmanlar, virgülle ayrılmış (* tümü için)
@@ -817,6 +834,8 @@ Measuring range or set point	Ölçüm aralığı veya ayar noktası
 Message code, e.g. wires.3f9a1c	Mesaj kodu, ör. wires.3f9a1c
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), x in mm	PV dizisinin bina planındaki ortası (arazi tipi: tesisteki), x, mm
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	PV dizisinin bina planındaki ortası (arazi tipi: tesisteki), z, mm
+Middle of the cutout from the left edge of the face in mm	Kesimin ortası, yüzeyin sol kenarından mm cinsinden
+Middle of the cutout from the top edge of the face in mm	Kesimin ortası, yüzeyin üst kenarından mm cinsinden
 Milling feed, mm/min	Frezeleme ilerlemesi, mm/dk
 Mirror the symbol	Sembolü yansıt
 Modification time of the linked file, seconds since 1970	İlişkilendirilmiş dosyanın değiştirilme zamanı, 1970'ten beri saniye
@@ -858,6 +877,9 @@ Moves the page before this page of its section (or of the section given)	Sayfay�
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Bölümü üst bölümünün (veya verilen üst bölümün) bu bölümünün önüne taşır; bölüm, numarası orada kullanılmıyorsa numarasını korur (yeniden numaralandırma: renumber_pages sections)
 Moves, turns or resizes a piece of furniture of a room, lifts it off the floor (a shelf on a wall) or changes its name or its reflectance	Bir odanın mobilya parçasını taşır, döndürür veya yeniden boyutlandırır, tabandan kaldırır (duvardaki bir raf) ya da adını veya yansıtma oranını değiştirir
 Moves, turns or resizes a task area of a room, or changes its name, its height, its use or the values it has to reach	Bir odanın görev alanını taşır, döndürür veya yeniden boyutlandırır ya da adını, yüksekliğini, kullanımını veya ulaşması gereken değerleri değiştirir
+NC data of a sheet (DWG)	Bir sacın NC verileri (DWG)
+NC data of a sheet (DXF)	Bir sacın NC verileri (DXF)
+NC data of all sheets (ZIP)	Tüm sacların NC verileri (ZIP)
 Nailboard layout of a harness: the branches from the common node to the connectors with length, direction, bundle diameter and pins, and the drawing scale	Bir kablo demetinin çivili tahta yerleşimi: ortak düğümden konnektörlere uzunluk, yön, demet çapı ve pinlerle dallar ve çizim ölçeği
 Name (default E1, E2, …)	Ad (varsayılan E1, E2, …)
 Name (default F1, F2, …)	Ad (varsayılan F1, F2, …)
@@ -876,6 +898,7 @@ Name of the check	Kontrolün adı
 Name of the checkpoint	Kontrol noktasının adı
 Name of the customer rule set to remove	Kaldırılacak müşteri kural setinin adı
 Name of the file with its extension (.ldt or .ies)	Dosyanın uzantısıyla birlikte adı (.ldt veya .ies)
+Name of the files without extension (placeholders {project}, {enclosure}, {face})	Dosyaların uzantısız adı (yer tutucular {project}, {enclosure}, {face})
 Name of the frame	Çerçevenin adı
 Name of the machine	Makinenin adı
 Name of the main earthing terminal	Ana topraklama barasının adı
@@ -940,7 +963,6 @@ No device group {}	{} cihaz grubu yok
 No dimension x1,y1,x2,y2 in mm: {}	mm olarak x1,y1,x2,y2 ölçüsü değil: {}
 No dimension {}	{} ölçüsü yok
 No earth electrode {} in building {}	{1} binasında {0} topraklama elektrodu yok
-No enclosure named {}	{} adlı pano yok
 No entry for {} and {}	{} ve {} için giriş yok
 No freestanding PV array {}	Arazi tipi PV dizisi {} yok
 No hose {}	{} hortumu yok
@@ -1031,6 +1053,8 @@ One end of the connection, e.g. -K1:13	Bağlantının bir ucu, örn. -K1:13
 One end, e.g. -K1:A1	Bir uç, ör. -K1:A1
 One row per printed label instead of a count	Sayı yerine yazdırılan her etiket için bir satır
 Only a cable duct can be closed or preferred	Yalnızca bir kablo kanalı kapatılabilir veya tercihli yapılabilir
+Only a cutout has a shape, a diameter, a turn and a corner radius	Yalnızca kesimin şekli, çapı, dönüşü ve köşe yarıçapı vardır
+Only a round cutout, a hexagon and an octagon have a diameter	Yalnızca yuvarlak kesimin, altıgenin ve sekizgenin çapı vardır
 Only a symbol can be copied under another key, that of a shipped symbol: {}	Yalnızca bir sembol başka bir anahtarla, programla gelen bir sembolün anahtarıyla kopyalanabilir: {}
 Only devices on these pages (names separated by commas)	Yalnızca bu sayfalardaki cihazlar (adlar virgülle ayrılmış)
 Only doors and windows open	Yalnızca kapılar ve pencereler açılır
@@ -1340,6 +1364,7 @@ Room {} exists already	Oda {} zaten var
 Room {} stands on no level of a building: an escape route belongs to a level	{} odası bir binanın hiçbir seviyesinde değil: bir kaçış yolu bir seviyeye aittir
 Rotation in degrees clockwise: 0, 90, 180 or 270	Saat yönünde derece cinsinden döndürme: 0, 90, 180 veya 270
 Rotation in degrees, counter-clockwise (90 reads from bottom to top)	Derece cinsinden dönüş, saat yönünün tersine (90 aşağıdan yukarıya okunur)
+Round holes and cutouts up to this diameter are holes, larger ones cutouts, mm (0: each as it is defined)	Bu çapa kadar yuvarlak delikler ve kesimler deliktir, daha büyükleri kesimdir, mm (0: her biri tanımlandığı gibi)
 Route the connections of moved items anew: shortest way with the fewest bends and crossings	Taşınan öğelerin bağlantılarını yeniden yönlendir: en az büküm ve kesişimle en kısa yol
 Route the wires in 3D as well (otherwise through the cable ducts)	Telleri de 3D olarak yönlendir (aksi halde kablo kanallarından)
 Routing rules, paths, reservations, frozen routes and cable shields	Güzergâh kuralları, yollar, rezervasyonlar, dondurulmuş güzergâhlar ve kablo ekranları
@@ -1408,6 +1433,7 @@ Sets what the views of a mounting layout page and their dimensions take without 
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Bir panodan çıkan ve boş rakor bulamayan kablonun kendi boyutunda bir rakor alıp almayacağını ayarlar: odadaki bir cihaz için tavana, saha veya duvara asılı bir pano için tabana (varsayılan olarak açık)
 Settings levels	Ayar düzeyleri
 Settings of the project resolved through the program default, company, workstation, user and project levels	Program varsayılanı, şirket, iş istasyonu, kullanıcı ve proje düzeyleri üzerinden belirlenen proje ayarları
+Shape of a cutout: rect, round, slot, hexagon or octagon	Kesimin şekli: rect, round, slot, hexagon veya octagon
 Share of the capacity kept free in percent	Yüzde olarak boş tutulan kapasite oranı
 Share of the opening that frame and bars take, 0 to less than 1	Çerçevenin ve kayıtların açıklıktan aldığı pay, 0 ila 1'den az
 Share of the wire's length from its start, 0 to 1	Başlangıçtan itibaren tel uzunluğunun payı, 0 ile 1 arası
@@ -1430,6 +1456,7 @@ Shows a table (devices, connections, terminals, cables, plugs, PLC, pages or par
 Shows a terminal strip: terminals in strip order with level, jumper and targets, the blocks on the rail and the jumpers	Bir klemens şeridini gösterir: şerit sırasına göre klemensler kat, köprü ve hedefleriyle, ray üzerindeki bloklar ve köprüler
 Shows how wires cross and connect on the pages and whether moving items routes their connections anew, and changes those given	Tellerin sayfalarda nasıl kesiştiğini ve birleştiğini ve taşınan öğelerin bağlantılarının yeniden yönlendirilip yönlendirilmediğini gösterir, verilen değerleri değiştirir
 Shows one group of a view: the groups below it with their number of objects and the objects directly in it	Bir görünümün bir grubunu gösterir: altındaki gruplar nesne sayılarıyla ve doğrudan içindeki nesneler
+Shows or changes how the NC data of the sheets is written as DXF and DWG: layers and their colours, limit diameter, circles of the threads and file name. Layer names may hold {face}, {diameter} and {thread}	Sacların NC verilerinin DXF ve DWG olarak nasıl yazıldığını gösterir veya değiştirir: katmanlar ve renkleri, sınır çapı, dişlerin daireleri ve dosya adı. Katman adları {face}, {diameter} ve {thread} içerebilir
 Shows or changes the machining strategy and which machine makes which face	İşleme stratejisini ve hangi makinenin hangi yüzeyi ürettiğini gösterir veya değiştirir
 Shows or changes the rules of copper bars; lengths in mm	Bakır bara kurallarını gösterir veya değiştirir; uzunluklar mm cinsinden
 Shows or changes the rules of the panel layout checks; values in mm (temperature in °C)	Pano yerleşimi kontrollerinin kurallarını gösterir veya değiştirir; değerler mm cinsinden (sıcaklık °C cinsinden)
@@ -1676,6 +1703,7 @@ The values are texts in the source language: the dictionary translates them and 
 The view has no dimension {}	Görünümün {} numaralı ölçüsü yok
 The view stands for itself: the scale and the enclosure of the others of its enclosure do not change with it	Görünüş tek başınadır: panosunun diğer görünüşlerinin ölçeği ve panosu onunla değişmez
 The view {} has no group {}	{} görünümünde {} grubu yok
+The walls of a room have doors and windows, no cutouts	Odanın duvarlarında kapı ve pencere bulunur, kesim bulunmaz
 The width factor must be from 0.1 to 10	Genişlik faktörü 0,1 ile 10 arasında olmalıdır
 The wire has no length	Bağlantının uzunluğu yok
 The wire that jumps: vertical or horizontal	Atlayan tel: vertical veya horizontal
@@ -1705,6 +1733,7 @@ Turn about the origin in degrees, counter-clockwise	Kökene göre derece cinsind
 Turn about the vertical in degrees, clockwise on the plan	Düşey eksen etrafında derece cinsinden dönüş, planda saat yönünde
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	Derece cinsinden dikey eksen etrafında dönüş, yukarıdan bakıldığında saat yönünün tersine (90: ön yüzler sağa bakar)
 Turn about the vertical in degrees: 0, 90, 180 or 270	Düşey eksen etrafında derece cinsinden dönüş: 0, 90, 180 veya 270
+Turn of a cutout about its middle in degrees, counter-clockwise	Kesimin ortası etrafında derece cinsinden dönüşü, saat yönünün tersine
 Two wires at a connection point share a twin ferrule	Bir bağlantı noktasındaki iki tel bir ikiz yüksüğü paylaşır
 Undoes the last change	Son değişikliği geri alır
 Unit the length is stated in: none (mm, not written), mm, cm, m, in; default: as the level above has it	Uzunluğun yazıldığı birim: none (mm, yazılmaz), mm, cm, m, in; default: bir üst düzeydeki gibi
@@ -1723,6 +1752,7 @@ Unknown bonding point: {}	Bilinmeyen kuşaklama noktası: {}
 Unknown bus system: {}	Bilinmeyen bus sistemi: {}
 Unknown cable: {}	Bilinmeyen kablo: {}
 Unknown check: {}	Bilinmeyen kontrol: {}
+Unknown circle {}: both, core or nominal	Bilinmeyen daire {}: both, core veya nominal
 Unknown class: {}	Bilinmeyen sınıf: {}
 Unknown column numbering: {}	Bilinmeyen sütun numaralandırması: {}
 Unknown connection end: {}	Bilinmeyen bağlantı ucu: {}
@@ -1768,6 +1798,7 @@ Unknown prompt: {}	Bilinmeyen istem: {}
 Unknown report scheme: {}	Bilinmeyen rapor düzeni: {}
 Unknown segment kind: {}	Bilinmeyen segment türü: {}
 Unknown separator: {}	Bilinmeyen ayırıcı: {}
+Unknown shape {}: rect, round, slot, hexagon or octagon	Bilinmeyen şekil {}: rect, round, slot, hexagon veya octagon
 Unknown shield ends: {}	Bilinmeyen ekran uçları: {}
 Unknown side of a rack: {} (front or rear)	Bilinmeyen rack tarafı: {} (front veya rear)
 Unknown side {} (socket or pin)	Bilinmeyen taraf {} (socket veya pin)

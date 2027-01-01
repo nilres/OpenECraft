@@ -400,10 +400,30 @@ is left to the hand. The configuration for the enclosure maker
 on the door, its leaf and its place across it (`leaf`, `leaf_x`); the import reads them
 back.
 
+A cutout in the panel layout is a rectangle, round, a slotted hole, a hexagon or an octagon (*Shape*
+in its properties). A rectangle may have a *Corner radius*, and every cutout but a round one a
+*Turn* about its middle; a hexagon and an octagon take their size *Across flats*. The mounting
+layout page, the drilling pattern, the NC data and the programs show the shape; the 3D view
+shows the width and height only. The commands are `place_cutout` (by its middle) and
+`set_panel_item` (`shape`, `diameter`, `angle`, `radius`).
+
 Turned cutouts and those with rounded corners are milled along their contour, with the
 thickest tool that gets into the corners; a punching machine nibbles them with a round
 punch, or takes the rectangular punch of the size. Where every tool is too thick for the
 corner radius, the plan and the check say which radius the corners get.
+
+For a machine that takes a drawing, the command `nc_dxf_settings` sets how the NC data of the
+sheets is written as DXF and DWG (in the editor: *Plugins › Plugin commands*): the layer and
+the colour of the outline, the holes, the threads, the weld studs and the cutouts
+(`hole_layer`, `hole_color`, …). A layer name may hold `{face}`, `{diameter}` and `{thread}`:
+`HOLE_D{diameter}` makes a layer per diameter. `limit_diameter` decides what is drilled: round
+holes and cutouts up to it are written as holes, larger ones as cutouts, but a tapped hole is
+always a hole. A tapped hole gets its tap drill and its nominal diameter, or only one of them,
+then on the layer of the threads (`thread_circle`). `file_name` takes `{project}`,
+`{enclosure}` and `{face}`; the editor names the files it saves by it too. The exports are
+`nc_dxf`, `nc_dwg` and `nc_csv` (`enclosure`, `face`) and `nc_zip` (`files=dxf`, `dwg` or
+`csv`), which writes every sheet with a hole or a cutout into one ZIP file. Rounded corners of
+cutouts and the ends of slots are arcs in the DXF and DWG.
 
 ## Virtual wiring and duct fill levels
 

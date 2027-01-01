@@ -1,6 +1,6 @@
 //! Data of `crate::manufacturing` that the project file holds (see `docs/architecture.md`).
 
-use super::panel::Face;
+use super::panel::{CutoutShape, Face};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use crate::geom::P;
@@ -25,6 +25,9 @@ pub struct Manufacturing {
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub bars: Vec<CopperBar>,
     pub bar_rules: BarRules,
+    /// How the sheets are written as DXF and DWG.
+    #[serde(skip_serializing_if = "NcDxf::is_default")]
+    pub nc_dxf: NcDxf,
     /// Jobs handed off to production.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub jobs: Vec<Job>,
@@ -154,6 +157,46 @@ pub struct Strategy {
     pub optimize: bool,
 }
 
+/// How the holes and cutouts of a sheet are written as DXF and DWG (`crate::production::nc_dxf`).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct NcDxf {
+    pub outline: NcLayer,
+    pub holes: NcLayer,
+    pub threads: NcLayer,
+    pub studs: NcLayer,
+    pub cutouts: NcLayer,
+    /// Round holes and cutouts up to this diameter are holes, larger ones cutouts, mm; 0: each as it is defined. A
+    /// tapped hole is always a hole.
+    pub limit_diameter: f32,
+    pub thread_circle: ThreadCircle,
+    /// Name of the files without extension, with the placeholders `{project}`, `{enclosure}` and `{face}`.
+    pub file_name: String,
+}
+
+/// A layer of the NC data.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct NcLayer {
+    /// With the placeholders `{face}`, `{diameter}` and `{thread}`.
+    pub name: String,
+    /// AutoCAD colour index, 1 to 255.
+    pub color: u8,
+}
+
+/// The circles a tapped hole gets.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ThreadCircle {
+    /// The tap drill on the layer of the holes, the nominal diameter on the layer of the threads.
+    #[default]
+    Both,
+    /// Only the tap drill, on the layer of the threads.
+    Core,
+    /// Only the nominal diameter, on the layer of the threads.
+    Nominal,
+}
+
 /// How openings without a matching single tool are made.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -277,9 +320,9 @@ pub enum OpKind {
     MillCircle { diameter: f32 },
     /// Contour milling of a rectangular opening.
     MillRect { w: f32, h: f32 },
-    /// Milling of a turned opening or one with rounded corners along its contour: `w` × `h`, turned by `angle` degrees
+    /// Milling of an opening that is no straight rectangle with sharp corners along its contour: `w` × `h`, turned by `angle` degrees
     /// counter-clockwise. The path is that of the centre of the tool, its first move the start.
-    MillContour { w: f32, h: f32, angle: f32, radius: f32, path: Vec<ContourMove> },
+    MillContour { shape: CutoutShape, w: f32, h: f32, angle: f32, radius: f32, path: Vec<ContourMove> },
     /// Weld stud: set by the stud welder, not on the machine.
     Stud { thread: String },
     /// The machine cannot make it.
@@ -403,9 +446,32 @@ impl Default for Manufacturing {
             strategy: Strategy::default(),
             bars: Vec::new(),
             bar_rules: BarRules::default(),
+            nc_dxf: NcDxf::default(),
             jobs: Vec::new(),
             feedback: Vec::new(),
         }
+    }
+}
+
+impl Default for NcDxf {
+    fn default() -> Self {
+        let layer = |name: &str, color| NcLayer { name: name.into(), color };
+        NcDxf {
+            outline: layer("{face}", 7),
+            holes: layer("HOLE_D{diameter}", 5),
+            threads: layer("THREAD", 3),
+            studs: layer("STUD_{thread}", 6),
+            cutouts: layer("CUTOUT", 1),
+            limit_diameter: 0.0,
+            thread_circle: ThreadCircle::Both,
+            file_name: "{face}{enclosure}".into(),
+        }
+    }
+}
+
+impl NcDxf {
+    pub fn is_default(&self) -> bool {
+        *self == NcDxf::default()
     }
 }
 
@@ -609,5 +675,21 @@ impl Method {
 
     pub fn from_key(s: &str) -> Option<Method> {
         [Method::Auto, Method::Contour].into_iter().find(|m| m.key() == s.trim())
+    }
+}
+
+impl ThreadCircle {
+    pub const ALL: [ThreadCircle; 3] = [ThreadCircle::Both, ThreadCircle::Core, ThreadCircle::Nominal];
+
+    pub fn key(self) -> &'static str {
+        match self {
+            ThreadCircle::Both => "both",
+            ThreadCircle::Core => "core",
+            ThreadCircle::Nominal => "nominal",
+        }
+    }
+
+    pub fn from_key(s: &str) -> Option<ThreadCircle> {
+        ThreadCircle::ALL.into_iter().find(|t| t.key() == s.trim())
     }
 }

@@ -48,6 +48,7 @@ A polyline needs at least two points	Murtoviiva tarvitsee vähintään kaksi pis
 A project table asks the global table of the same name for the values it does not list; without it a value it lacks stays as it is	Projektitaulukko kysyy samannimisestä yleisestä taulukosta arvot, joita se ei luettele; ilman tätä puuttuva arvo jää ennalleen
 A report definition named {} exists already	Raporttimääritys nimeltä {} on jo olemassa
 A room asks for a daylight factor it does not reach or has no window to the sky, or the place of the plot is missing for a calculation at a set moment. Fix: add or enlarge windows, lower the daylight factor asked for if the use of the room allows it, or enter latitude and longitude of the reference point.	Huone vaatii päivävalosuhteen, jota se ei saavuta, tai sillä ei ole ikkunaa taivaalle, tai tontin sijainti puuttuu tietyn ajankohdan laskentaa varten. Korjaus: lisää tai suurenna ikkunoita, laske vaadittua päivävalosuhdetta jos huoneen käyttö sallii sen, tai syötä vertailupisteen leveys- ja pituusaste.
+A round cutout, a hexagon and an octagon have one size: give a diameter	Pyöreällä aukolla, kuusikulmiolla ja kahdeksankulmiolla on yksi koko: anna halkaisija
 A routing rule applies to one of these: a wire, a potential, a class, all cables or all wires	Reitityssääntö koskee yhtä näistä: johtoa, potentiaalia, luokkaa, kaikkia kaapeleita tai kaikkia johtoja
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	Reitityssääntö tarvitsee johtokourun, reitityspolun tai oven ylityksen, jonka kautta kuljetaan tai jota vältetään
 A row needs a count of at least 1 and takes no label or pins: they are of one symbol	Rivi vaatii määrän vähintään 1 eikä ota label- tai pins-kenttiä: ne kuuluvat yhdelle symbolille
@@ -224,6 +225,7 @@ AutoCAD colour index (1 to 255) of the lines without a colour of their own; 0: n
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Automaattinen laitteistokokoonpano: asemat CPU:ille ja väyläliittimille, väyläjärjestelmät, kortit asemiin, korttipaikat, aloitusosoitteet, pisteiden osoitteet, IP-osoitteet ja linjatopologia
 AutomationML content	AutomationML-sisältö
 Back to the default rules first	Palauta ensin oletussäännöt
+Back to the default settings first	Ensin takaisin oletusasetuksiin
 Back to the default strategy first	Palauta ensin oletusstrategia
 Back to the defaults first: no use, no required values	Ensin takaisin oletuksiin: ei käyttötarkoitusta, ei vaadittuja arvoja
 Back to the place above the project name	Takaisin paikalleen projektin nimen yläpuolelle
@@ -350,6 +352,7 @@ Chooses how the changes since a revision are marked on the pages and in the expo
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Valitsee, miten johdinten päät päätetään: kuorittuna, pääteholkilla tai puristetulla kaapelikengällä; liitäntäpisteessä, laitteen kaikissa liitäntäpisteissä tai vain yhdelle johtimelle
 Chooses the length of the ferrule at a wire end, or shortens it; by default the longest one is taken that fits the opening of the connection point (8 mm deep where the part does not tell it)	Valitsee pääteholkin pituuden johdon päässä tai lyhentää sen; oletuksena otetaan pisin, joka mahtuu liitäntäpisteen aukkoon (8 mm syvä, jos osa ei ilmoita sitä)
 Chosen value	Valittu arvo
+Circle of a tapped hole: both (tap drill as a hole, nominal diameter as a thread), core (only the tap drill) or nominal	Kierrereiän ympyrä: both (esireikä reikänä, nimellishalkaisija kierteenä), core (vain esireikä) tai nominal
 Circles, arcs and sectors: radius in mm, towards their point (to the right of the centre without one)	Ympyrät, kaaret ja sektorit: säde millimetreinä niiden pisteen suuntaan (ilman pistettä keskipisteestä oikealle)
 Class name	Luokan nimi
 Class name, e.g. Control 24 V	Luokan nimi, esim. Ohjaus 24 V
@@ -444,6 +447,7 @@ Core designations separated by blanks, e.g. BN BK GY GNYE	Johdintunnukset välil
 Corner of the identifiers: top_left, top_right, bottom_left or bottom_right	Tunnusten kulma: top_left, top_right, bottom_left tai bottom_right
 Corner points in metres	Kulmapisteet metreinä
 Corner points on the mounting plate in mm	Kulmapisteet asennuslevyllä millimetreinä
+Corner radius of a rectangular cutout in mm	Suorakulmaisen aukon kulman säde millimetreinä
 Corners as x,z pairs in mm separated by semicolons, e.g. 0,0; 6000,0; 6000,6000; 3000,6000; 3000,3000; 0,3000	Kulmapisteet x,z-pareina millimetreinä puolipistein erotettuina, esim. 0,0; 6000,0; 6000,6000; 3000,6000; 3000,3000; 0,3000
 Corners of an outline that is no rectangle in mm, on the grid (instead of position and size)	Muun kuin suorakulmaisen ääriviivan kulmat millimetreinä ruudukossa (sijainnin ja koon sijaan)
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Ääriviivan kulmat millimetreinä, vähintään 3, esim. 0,0 100,0 100,80
@@ -491,7 +495,7 @@ Creates, renames or removes a configuration project, which groups PLC stations f
 Creator	Laatija
 Cross reference placed by hand: X offset from the insertion point in mm	Käsin sijoitettu ristiviittaus: X-siirtymä lisäyspisteestä mm
 Cross reference placed by hand: Y offset from the insertion point in mm	Käsin sijoitettu ristiviittaus: Y-siirtymä lisäyspisteestä mm
-Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {device}, {device.short}, {pin}, {label}	Katkospisteiden ristiviittauksen teksti paikkamerkein: {ref} (oletus), {page}, {column}, {device}, {device.short}, {pin}, {label}
+Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Katkospisteiden ristiviittauksen teksti paikkamerkein: {ref} (oletus), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Ristiviite: kierto asteina vastapäivään (90 luetaan alhaalta ylös); ilman siirtymiä 90 tai 270 pystysuoralla pisteellä asettaa tekstin johtimen suuntaan, muu kulma kiertää sen ankkurin ympäri
 Cross section, e.g. 0.75 mm²	Poikkipinta-ala, esim. 0.75 mm²
 Cross section, e.g. 1.5 mm²	Poikkipinta-ala, esim. 1.5 mm²
@@ -507,6 +511,7 @@ Cut lengths of tubes rounded up to this step in mm	Putkien katkaisupituudet pyö
 Cut lengths of wires rounded up to this step in mm	Johtojen katkaisupituudet pyöristetään ylöspäin tähän askeleeseen millimetreinä
 Cut lengths rounded up to this step in metres	Katkaisupituudet pyöristetään ylöspäin tähän askeleeseen metreinä
 Cut threads on the machine	Tee kierteet koneella
+Cuts an opening into a face of an enclosure: a rectangle, a round one, a slot, a hexagon or an octagon	Leikkaa aukon kotelon pintaan: suorakulmio, pyöreä, pitkä reikä, kuusikulmio tai kahdeksankulmio
 Cutting allowance per tube end in mm	Katkaisuvara putken päätä kohden millimetreinä
 Cycle time in ms (default: 10)	Kiertoaika millisekunteina (oletus: 10)
 Data length of the inputs in bits	Tulojen datapituus bitteinä
@@ -623,6 +628,7 @@ Devices with parts that are phased out or discontinued, and their change to the 
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Laitteet, johdot, potentiaalit, kaapelit, riviliitinrimat, PLC, kaappi, fluidi, sähkölaskelmat, rakenne ja käännökset
 Diameter in mm	Halkaisija millimetreinä
 Diameter of a hole at both ends (0: none)	Reiän halkaisija molemmissa päissä (0: ei reikää)
+Diameter of a round cutout, size across the flats of a hexagon or octagon, in mm	Pyöreän aukon halkaisija, kuusikulmion tai kahdeksankulmion avainväli, millimetreinä
 Diameter of the conductors, mm (default 8)	Johtimien halkaisija, mm (oletus 8)
 Diameter of the rod, mm (default 16)	Tangon halkaisija, mm (oletus 16)
 Dictionary entries of texts that are gone (default: true)	Sanakirjamerkinnät poistuneille teksteille (oletus: true)
@@ -688,6 +694,7 @@ Draws every placement of a symbol in the project with another symbol, each at it
 Draws the boundary of the plot, which all buildings have to stay inside (the check reports rooms, cabinets and roofs outside it), or renames the plot	Piirtää tontin rajan, jonka sisäpuolella kaikkien rakennusten on pysyttävä (tarkistus ilmoittaa sen ulkopuolella olevista huoneista, keskuskaapeista ja katoista), tai nimeää tontin uudelleen
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Piirtää johdot piirikaaviosivuilla ja PDF- / SVG-viennissä niiden värillä tai mustana
 Draws wires between free connection points of symbols that face each other, and to the free arms of T-junctions and corners	Piirtää johtimet toisiaan vastapäätä olevien symbolien vapaiden liitäntäpisteiden välille sekä T-haarojen ja kulmien vapaisiin haaroihin
+Drilling list of a sheet (CSV)	Levyn porausluettelo (CSV)
 Drilling pattern of the part the item is fitted with (patterns of the item); empty for the part's own	Osan porauskaavio, jolla kohde kiinnitetään (kohteen patterns); tyhjä käyttää osan omaa porauskaaviota
 Drive name; empty: takes the function out of the drive of the index	Käytön nimi; tyhjä: poistaa toiminnon indeksin mukaisesta käytöstä
 Drops a file collected into the project that no link names any more	Poistaa projektiin kerätyn tiedoston, johon mikään linkki ei enää viittaa
@@ -714,6 +721,8 @@ Enclosure (all if missing)	Kotelo (kaikki, jos puuttuu)
 Enclosure (location, e.g. +CAB1)	Kotelo (sijainti, esim. +CAB1)
 Enclosure (location, e.g. +CAB1) of the assembly whose ratings change; they are kept on the left enclosure of its line-up	Kotelon sijainti (esim. +CAB1) kokoonpanolle, jonka mitoitusarvot muuttuvat; arvot säilytetään rivityksen vasemmassa kotelossa
 Enclosure (location, e.g. +CAB1) whose settings change	Kotelo (sijainti, esim. +CAB1), jonka asetukset muuttuvat
+Enclosure (location, e.g. +CAB1; default: all)	Kotelo (sijainti, esim. +CAB1; oletus: kaikki)
+Enclosure (location, e.g. +CAB1; default: the only one of the project)	Kotelo (sijainti, esim. +CAB1; oletus: projektin ainoa)
 Enclosure climate, assembly ratings and electrical sizing	Kotelon ilmasto, keskusyhdistelmän mitoitusarvot ja sähköinen mitoitus
 Enclosure it stands right of; empty to take it out of its line-up	Kotelo, jonka oikealla puolella se on; tyhjä poistaa sen rivityksestä
 Enclosure name (all if missing)	Kotelon nimi (kaikki, jos puuttuu)
@@ -750,6 +759,7 @@ Export profile of the project, else of its master library (list_export_profiles)
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Vie projektin jossakin list_exports-komennon muodossa; binäärimuodot (dwg, jt) tarvitsevat tulostetiedoston
 Fabric: the share of the light it lets through in all, 0 to 1	Kangas: sen läpäisemän valon osuus kaikkiaan, 0–1
 Fabric: the share that is openings, where the light goes straight on, 0 up to the transmittance	Kangas: aukkojen osuus, joista valo menee suoraan läpi, 0 – läpäisykertoimeen asti
+Face (default: plate), door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door; plane1, plane2, ... for the sheets of the mounting planes	Pinta: plate (oletus), door, left, right, rear, roof tai bottom; door_left ja door_right pariovien lehdille; plane1, plane2, ... asennustasojen levyille
 Face of the enclosure the point lies on (plate, left, right, roof, bottom, door, …): x and y are from the left and the top of this face; points on the door lead a wire of a device there along it, the one nearest the hinge says at which height it crosses to the cabinet	Kotelon pinta, jolla piste sijaitsee (plate, left, right, roof, bottom, door, …): x ja y lasketaan tämän pinnan vasemmasta yläkulmasta; oven pisteet ohjaavat oven laitteen johtoa pitkin ovea, ja lähimpänä saranaa oleva määrää korkeuden, jolla se siirtyy kaappiin
 Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	Pinta, jonka kanssa taso on yhdensuuntainen: plate, left, right, rear, roof tai bottom (kääntökehys: plate)
 Face with the points, the mounting plate by default	Pinta, jolla pisteet ovat, oletuksena asennuslevy
@@ -761,6 +771,7 @@ File name of the picture (.png, .jpg, .svg, .dxf)	Kuvan tiedostonimi (.png, .jpg
 File to write (xlsx)	Kirjoitettava tiedosto (xlsx)
 Files cannot be read here: give the content instead	Täällä ei voi lukea tiedostoja: anna sisältö
 Files cannot be written here: leave out the path to get the content	Tiedostoja ei voi kirjoittaa tässä: jätä polku pois saadaksesi sisällön
+Files: dxf (default), dwg or csv	Tiedostot: dxf (oletus), dwg tai csv
 Fill the cable ducts from their floor up (otherwise the wires lie as high as they come through the walls)	Täytä johtokourut pohjasta ylöspäin (muuten johdot kulkevat niin korkealla kuin ne tulevat seinämien läpi)
 Filled shapes: with their outline (default true)	Täytetyt muodot: ääriviivoineen (oletus true)
 Fills lines of the project texts without a translation with the translations of a machine (an agent or a translation service), marked as machine-made until a person sets them	Täyttää projektin tekstien kääntämättömät rivit konekäännöksillä (agentin tai käännöspalvelun tekemillä) ja merkitsee ne konekäännetyiksi, kunnes ihminen asettaa ne
@@ -1115,6 +1126,7 @@ Item {} has no point {}	Elementillä {} ei ole pistettä {}
 Item {} is in the panel layout: change it with set_panel_item or place_panel_device	Kohde {} on keskuksen asettelussa: muuta sitä komennolla set_panel_item tai place_panel_device
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Valittuina piirretyt kohteet, jotka centre_view näyttää (editorissa: oletuksena valinta)
 Items of these kinds belong to the plant or to this project, whatever the standard: a change of the list must not change parts, connections or data	Näiden lajien kohteet kuuluvat laitokseen tai tähän projektiin standardista riippumatta: listan muutos ei saa muuttaa osia, liitäntöjä eikä tietoja
+Its colour (AutoCAD colour index, 1 to 255)	Sen väri (AutoCAD-väri-indeksi, 1–255)
 Its easting in the coordinate reference system in m	Sen itäkoordinaatti koordinaattijärjestelmässä metreinä
 Its height above sea level (datum of the coordinate reference system) in m	Sen korkeus merenpinnasta (koordinaattijärjestelmän korkeustaso) metreinä
 Its height above the ground level of the plant in mm	Sen korkeus laitoksen maanpinnan tasosta millimetreinä
@@ -1195,6 +1207,11 @@ Lay the wires between two connection points of one device through the cable duct
 Layer name	Tason nimi
 Layer name, as listed (empty: the default layer)	Tason nimi luettelon mukaisesti (tyhjä: oletustaso)
 Layer name, as listed (empty: the default layer); without it a new shape lands on the layer for new shapes and a changed one keeps its layer	Tason nimi luettelon mukaisesti (tyhjä: oletustaso); ilman sitä uusi muoto sijoittuu uusien muotojen tasolle ja muutettu muoto säilyttää tasonsa
+Layer of the cutouts (placeholder {face})	Aukkojen taso (paikkamerkki {face})
+Layer of the holes (placeholders {face}, {diameter})	Reikien taso (paikkamerkit {face}, {diameter})
+Layer of the outline of the sheet (placeholder {face})	Levyn ääriviivan taso (paikkamerkki {face})
+Layer of the threads (placeholders {face}, {diameter}, {thread})	Kierteiden taso (paikkamerkit {face}, {diameter}, {thread})
+Layer of the weld studs (placeholders {face}, {diameter}, {thread})	Hitsauspulttien taso (paikkamerkit {face}, {diameter}, {thread})
 Layer to put it before; without it: at the end	Taso, jonka eteen se sijoitetaan; ilman: loppuun
 Layers not to print, separated by commas (* for all)	Tasot, joita ei tulosteta, pilkuilla erotettuina (* kaikille)
 Layers to hide, separated by commas (* for all)	Piilotettavat tasot, pilkuilla erotettuina (* kaikille)
@@ -1476,6 +1493,8 @@ Message code, e.g. wires.3f9a1c, or the name of a check	Ilmoituskoodi, esim. wir
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), x in mm	Aurinkopaneelikentän keskikohta rakennuksen pohjapiirroksessa (maa-asennus: laitoksessa), x mm
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	Aurinkopaneelikentän keskikohta rakennuksen pohjapiirroksessa (maa-asennus: laitoksessa), z mm
 Middle of the crossing at the hinge, in mm from the top edge of the door	Ylityksen keskipiste saranalla, mm:nä oven yläreunasta
+Middle of the cutout from the left edge of the face in mm	Aukon keskipiste pinnan vasemmasta reunasta millimetreinä
+Middle of the cutout from the top edge of the face in mm	Aukon keskipiste pinnan yläreunasta millimetreinä
 Middle of the front edge of the lowest step in the floor plan of the building, x in mm	Alimman askelman etureunan keskikohta rakennuksen pohjapiirroksessa, x millimetreinä
 Middle of the front edge of the lowest step in the floor plan of the building, z in mm	Alimman askelman etureunan keskikohta rakennuksen pohjapiirroksessa, z millimetreinä
 Middle of the window in the floor plan of the building, x in mm	Ikkunan keskikohta rakennuksen pohjapiirroksessa, x millimetreinä
@@ -1551,6 +1570,9 @@ Moves, turns or resizes a stair, changes its kind or the levels it joins, rename
 Moves, turns or resizes a task area of a room, or changes its name, its height, its use or the values it has to reach	Siirtää, kääntää tai muuttaa tilan tehtäväalueen kokoa tai muuttaa sen nimeä, korkeutta, käyttötarkoitusta tai saavutettavia arvoja
 Moves, turns, renames or removes a building; its rooms move with it, removed they stay where they stand	Siirtää, kääntää, nimeää uudelleen tai poistaa rakennuksen; sen huoneet siirtyvät mukana, poistettaessa ne jäävät paikoilleen
 Moving a device leaves its lines and lists a warning per line instead of reconnecting them with corners	Laitteen siirtäminen jättää sen viivat paikoilleen ja luettelee varoituksen jokaisesta viivasta sen sijaan, että ne kytkettäisiin uudelleen kulmilla
+NC data of a sheet (DWG)	Levyn NC-tiedot (DWG)
+NC data of a sheet (DXF)	Levyn NC-tiedot (DXF)
+NC data of all sheets (ZIP)	Kaikkien levyjen NC-tiedot (ZIP)
 NFPA tables: current-carrying conductors in a raceway, cable or bundle (0: three for each bunched circuit)	NFPA-taulukot: virtaa johtavat johtimet johtokourussa, kaapelissa tai nipussa (0: kolme jokaiselle niputetulle virtapiirille)
 NFPA tables: single conductors in free air	NFPA-taulukot: yksittäiset johtimet vapaassa ilmassa
 NFPA tables: temperature rating of the terminals, 60, 75 or 90 °C (0: by the size of the conductor)	NFPA-taulukot: liittimien lämpötilaluokitus, 60, 75 tai 90 °C (0: johdinkoon mukaan)
@@ -1586,6 +1608,7 @@ Name of the configuration	Kokoonpanon nimi
 Name of the customer rule set to remove	Poistettavan asiakkaan sääntökokoelman nimi
 Name of the export profile	Vientiprofiilin nimi
 Name of the file with its extension (.ldt or .ies)	Tiedoston nimi päätteineen (.ldt tai .ies)
+Name of the files without extension (placeholders {project}, {enclosure}, {face})	Tiedostojen nimi ilman päätettä (paikkamerkit {project}, {enclosure}, {face})
 Name of the frame	Kehyksen nimi
 Name of the import scheme	Tuontikaavion nimi
 Name of the line type	Viivatyypin nimi
@@ -1702,7 +1725,6 @@ No device group {}	Ei laiteryhmää {}
 No dimension {}	Ei mitoitusta {}
 No door crossing {}	Ei oviylitystä {}
 No earth electrode {} in building {}	Ei maadoituselektrodia {} rakennuksessa {}
-No enclosure named {}	Ei koteloa nimeltä {}
 No entry for {} and {}	Ei merkintää kohteille {} ja {}
 No freestanding PV array {}	Ei maa-asennettua aurinkopaneelikenttää {}
 No grid operator profile {}	Verkkoyhtiöprofiilia {} ei ole
@@ -1861,7 +1883,9 @@ One pattern in mm, separated by spaces: above 0 a stroke, below 0 a gap, 0 a dot
 One row per printed label instead of a count	Yksi rivi tulostettua merkintäkilpeä kohden määrän sijaan
 Only a Git repository has versions to choose from	Vain Git-tietovarastolla on valittavia versioita
 Only a cable duct can be closed or preferred	Vain johtokouru voidaan sulkea tai asettaa suosituksi
+Only a cutout has a shape, a diameter, a turn and a corner radius	Vain aukolla on muoto, halkaisija, kierto ja kulman säde
 Only a point of a polyline, polygon or spline can be removed, and two points of an open one and three of a closed one stay	Vain murtoviivan, monikulmion tai splinin piste voidaan poistaa; avoimeen jää vähintään kaksi ja suljettuun kolme pistettä
+Only a round cutout, a hexagon and an octagon have a diameter	Vain pyöreällä aukolla, kuusikulmiolla ja kahdeksankulmiolla on halkaisija
 Only a symbol can be copied under another key, that of a shipped symbol: {}	Vain symbolin voi kopioida toisella avaimella, ohjelman mukana tulevan symbolin avaimella: {}
 Only align, distance and offset have an axis	Vain align-, distance- ja offset-rajoitteilla on akseli
 Only arcs and sectors have a start and an end angle	Vain kaarilla ja sektoreilla on alku- ja loppukulma
@@ -2427,6 +2451,7 @@ Rooms with cabinets, rails, cable ducts and pipe runs on walls and ceiling, wall
 Rotation in degrees clockwise: 0, 90, 180 or 270	Kierto asteina myötäpäivään: 0, 90, 180 tai 270
 Rotation in degrees clockwise: 0, 90, 180 or 270; without it a pump or valve on a pipe turns to its flow	Kierto asteina myötäpäivään: 0, 90, 180 tai 270; ilman sitä putkessa oleva pumppu tai venttiili kääntyy virtauksen suuntaan
 Rotation in degrees, counter-clockwise (90 reads from bottom to top)	Kierto asteina vastapäivään (90 luetaan alhaalta ylöspäin)
+Round holes and cutouts up to this diameter are holes, larger ones cutouts, mm (0: each as it is defined)	Pyöreät reiät ja aukot tähän halkaisijaan asti ovat reikiä, suuremmat aukkoja, mm (0: kukin niin kuin se on määritetty)
 Route the connections of moved items anew: shortest way with the fewest bends and crossings	Reititä siirrettyjen kohteiden yhteydet uudelleen: lyhin reitti vähimmillä mutkilla ja risteyksillä
 Route the wires in 3D as well (otherwise through the cable ducts)	Reititä myös johdot 3D:nä (muuten johtokourujen kautta)
 Routing rule {} lays a route by hand: change its control points instead	Reitityssääntö {} vetää reitin käsin: muuta sen sijaan sen ohjauspisteitä
@@ -2549,6 +2574,7 @@ Several configurations are named {}: give the id	Useilla kokoonpanoilla on nimi 
 Several groups on one page (per_group false): a group starts on a page only where at least this many of its rows, or all of them, fit; 0: the rows run on whatever their group	Useita ryhmiä samalla sivulla (per_group false): ryhmä alkaa sivulla vain, jos vähintään näin monta sen riviä tai kaikki niistä mahtuvat; 0: rivit jatkuvat ryhmästä riippumatta
 Several wires have the number {}: {}	Useilla johdoilla on numero {}: {}
 Shaft: its name	Kuilu: sen nimi
+Shape of a cutout: rect, round, slot, hexagon or octagon	Aukon muoto: rect, round, slot, hexagon tai octagon
 Share of the capacity kept free in percent	Vapaaksi jätettävä kapasiteetin osuus prosentteina
 Share of the opening that frame and bars take, 0 to less than 1	Karmin ja ristikkojen viemän aukon osuus, 0 – alle 1
 Share of the wire's length from its start, 0 to 1	Osuus johdon pituudesta alusta, 0:sta 1:een
@@ -2576,6 +2602,7 @@ Shows every entry of a list property as texts beside a symbol, one row per entry
 Shows how one wire, cable or tube runs: its way corner by corner on the faces and in the cable ducts, its control points, what it follows and what follows it, its length, and what the routing found wrong; also the faces and cable ducts of its enclosures its control points can lie on. Read it before laying the route with lay_route	Näyttää, miten yksi johto, kaapeli tai putki kulkee: sen reitin kulma kulmalta pinnoilla ja johtokouruissa, ohjauspisteet, mitä se seuraa ja mikä seuraa sitä, sen pituuden sekä reitityksen havaitsemat virheet; myös sen koteloiden pinnat ja johtokourut, joilla ohjauspisteet voivat sijaita. Lue tämä ennen reitin vetämistä komennolla lay_route
 Shows how wires cross and connect on the pages and whether moving items routes their connections anew, and changes those given	Näyttää, miten johtimet risteävät ja liittyvät sivuilla ja reititetäänkö siirrettyjen kohteiden yhteydet uudelleen, ja muuttaa annetut arvot
 Shows one group of a view: the groups below it with their number of objects and the objects directly in it	Näyttää näkymän yhden ryhmän: sen alla olevat ryhmät kohdemäärineen ja suoraan siinä olevat kohteet
+Shows or changes how the NC data of the sheets is written as DXF and DWG: layers and their colours, limit diameter, circles of the threads and file name. Layer names may hold {face}, {diameter} and {thread}	Näyttää tai muuttaa, miten levyjen NC-tiedot kirjoitetaan DXF- ja DWG-muotoon: tasot ja niiden värit, rajahalkaisija, kierteiden ympyrät ja tiedostonimi. Tasojen nimissä voi olla {face}, {diameter} ja {thread}
 Shows or changes the country, the grid operator and the site of the project and the module spaces of the distribution to keep free	Näyttää tai muuttaa projektin maan, verkkoyhtiön ja kohteen sekä vapaaksi jätettävät jakokeskuksen moduulipaikat
 Shows or changes the machining strategy and which machine makes which face	Näyttää tai muuttaa työstöstrategian ja sen, mikä kone valmistaa minkin pinnan
 Shows or changes the rules of copper bars; lengths in mm	Näyttää tai muuttaa kuparikiskojen säännöt; pituudet mm
@@ -3045,6 +3072,7 @@ The values and the texts that replace them, e.g. {\"PE\": \"green-yellow\"}	Arvo
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Arvot ovat lähdekielisiä tekstejä: sanasto kääntää ne ja missing_words luettelee ne (vain tekstiominaisuudet; pois jätettynä uudelleenmäärittely säilyttää merkinnän)
 The values to set by the name of the field; null removes a value, the others stay	Asetettavat arvot kentän nimen mukaan; null poistaa arvon, muut säilyvät
 The view {} has no group {}	Näkymässä {} ei ole ryhmää {}
+The walls of a room have doors and windows, no cutouts	Huoneen seinissä on ovia ja ikkunoita, ei aukkoja
 The width factor must be from 0.1 to 10	Leveyskertoimen on oltava 0,1–10
 The wire has no length	Yhteydellä ei ole pituutta
 The wire that jumps: vertical or horizontal	Hyppäävä johdin: vertical tai horizontal
@@ -3094,6 +3122,7 @@ Turn about the vertical in degrees, clockwise on the plan	Kierto pystyakselin ym
 Turn about the vertical in degrees, counter-clockwise seen from above	Kääntö pystyakselin ympäri asteina ylhäältä katsottuna vastapäivään
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	Kierto pystyakselin ympäri asteina, ylhäältä katsottuna vastapäivään (90: etupuolet osoittavat oikealle)
 Turn about the vertical in degrees: 0, 90, 180 or 270	Kierto pystyakselin ympäri asteina: 0, 90, 180 tai 270
+Turn of a cutout about its middle in degrees, counter-clockwise	Aukon kierto keskipisteensä ympäri asteina, vastapäivään
 Turns the value a property's format computes into the object's own value (one undo step); reset_property lets the format apply again	Muuttaa ominaisuuden muotoilun laskeman arvon kohteen omaksi arvoksi (yksi kumousaskel); reset_property palauttaa muotoilun jälleen käyttöön
 Two Bézier handle offsets from the wire ends in mm; empty to straighten	Kaksi Bezier-kahvasiirtymää johdinpäistä millimetreinä; tyhjä suoristaa
 Two points needed: the ends or the corners	Tarvitaan kaksi pistettä: päät tai kulmat
@@ -3122,6 +3151,7 @@ Unknown bus system: {}	Tuntematon väyläjärjestelmä: {}
 Unknown cable: {}	Tuntematon kaapeli: {}
 Unknown capability {}: the plugin needs a newer OpenECraft	Tuntematon oikeus {}: lisäosa tarvitsee uudemman OpenECraftin
 Unknown check: {}	Tuntematon tarkistus: {}
+Unknown circle {}: both, core or nominal	Tuntematon ympyrä {}: both, core tai nominal
 Unknown class: {}	Tuntematon luokka: {}
 Unknown colour code: {} (din, french, special)	Tuntematon värikoodi: {} (din, french, special)
 Unknown column numbering: {}	Tuntematon sarakkeiden numerointi: {}
@@ -3201,6 +3231,7 @@ Unknown setting {}: use ask, always or never	Tuntematon asetus {}: käytä arvoa
 Unknown setting: {} (all, suggest_safety or none)	Tuntematon asetus: {} (all, suggest_safety tai none)
 Unknown severity {}: give error or warning	Tuntematon vakavuus {}: anna error tai warning
 Unknown shape kind: {} (line, rectangle, circle, ellipse, arc, sector, polyline or polygon)	Tuntematon muototyyppi: {} (line, rectangle, circle, ellipse, arc, sector, polyline tai polygon)
+Unknown shape {}: rect, round, slot, hexagon or octagon	Tuntematon muoto {}: rect, round, slot, hexagon tai octagon
 Unknown shield ends: {}	Tuntemattomat suojavaipan päät: {}
 Unknown shield extent: {}	Tuntematon suojan laajuus: {}
 Unknown side of a rack: {} (front or rear)	Tuntematon räkin puoli: {} (front tai rear)
