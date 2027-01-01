@@ -266,6 +266,7 @@ Face	Yta
 Failed	Misslyckad
 Fastening	Fastsättning
 Favorites	Favoriter
+Ferrule	Ändhylsa
 Field	Fält
 Field cables	Fältkablar
 Field wiring	Fältkablage
@@ -436,7 +437,9 @@ Main	Huvud
 Main earthing busbar (device) it is connected to; empty: none	Huvudjordningsskena (apparat) som det är anslutet till; tom: ingen
 Main earthing terminal	Huvudjordningsskena
 Main equipotential bonding (Ω)	Huvudpotentialutjämning (Ω)
+Main function	Huvudfunktion
 Maintenance factor	Underhållsfaktor
+Manual	Handbok
 Manufacturer	Tillverkare
 Manufacturers	Tillverkare
 Manufacturing	Tillverkning
@@ -876,6 +879,7 @@ Stairs	Trappor
 Stand-offs	Distanser
 Standard	Standard
 Standards	Standarder
+Star source	Stjärnkälla
 Start	Start
 Started	Påbörjad
 State	Tillstånd

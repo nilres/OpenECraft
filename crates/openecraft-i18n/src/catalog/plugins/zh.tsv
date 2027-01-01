@@ -423,6 +423,7 @@ Finds and replaces text in a column of all (filtered) rows; without find the col
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	在整个项目中查找文本：页、设备标识符、功能文本、自由文本、线号、端子、电缆、部件、描述以及已定义属性的值
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	求出天花板上某部件所需的最小规则灯具阵列，使其达到所要求的照度，通过计算行列阵列：灯具数量、列数、行数及其间距 (mm)、房间平面图中的位置（x、z，单位 mm），以及房间由此得到的结果：平均和最暗点的维持照度 (lx)、均匀度、照度和均匀度是否达到、位于工作面上的光通量占比以及功率（W、W/m²）。墙上的灯具保留并计入。不做任何更改
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	查找可容纳布局的机柜系统最小标准尺寸并应用
+Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	查找车间标签或列表上的代码代表什么：按线号、连接点、设备或导线加工机列表中的 ID 查找已布导线，按设备标识或部件编号查找布局元件
 Fingerprint of the message as shown by check	消息的指纹（如 check 所示）
 First address of the subnet, e.g. 192.168.0.0	子网的第一个地址，例如 192.168.0.0
 First byte of the inputs (and outputs)	输入（及输出）的第一个字节
@@ -663,6 +664,9 @@ Left side bayed (no side panel)	左侧并柜（无侧板）
 Length added at each cable end in metres	每个电缆端的附加长度，单位为米
 Length added to each cable end in mm	加到每个电缆端的长度 (mm)
 Length from the node to the device in metres	节点到设备的长度，单位为米
+Length from which an edge of a cutout gets one holding tab, mm	开孔的边达到此长度时有一个连接点，mm
+Length from which an edge of a cutout gets three holding tabs, mm	开孔的边达到此长度时有三个连接点，mm
+Length from which an edge of a cutout gets two holding tabs, mm	开孔的边达到此长度时有两个连接点，mm
 Length in metres	长度，单位为米
 Length in metres (default from the node positions)	长度，单位为米（默认根据节点位置计算）
 Length in mm (action length)	长度 (mm)（操作 length）
@@ -1168,7 +1172,7 @@ Product (-) the region gives; empty = inherited	区域给出的产品 (-)；空 
 Product filter (-)	产品筛选 (-)
 Production status	生产状态
 Profile name, e.g. SAP	配置文件名称，例如 SAP
-Program format: iso, heidenhain, punch or csv	程序格式：iso, heidenhain, punch 或 csv
+Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	程序格式：iso, heidenhain, punch, csv 或 template（按机器的模板）
 Programs	程序
 Progress (%)	进度 (%)
 Project checks	项目检查
@@ -1541,6 +1545,7 @@ The key of the item; to unpin also the ID of the pin, as list_library_items give
 The kind of the item, e.g. part, symbol or title_block	项的类型，例如 part、symbol 或 title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	标记方案 {} 已选用于导出标记：此更改后项目的任何标准都不再有它
 The length must not be negative	长度不能为负数
+The lengths for one, two and three holding tabs must not fall	一个、两个和三个连接点的长度不能依次减小
 The library items of the project with their IDs and content hashes	项目的库条目及其 ID 和内容散列
 The line of a crossing is vertical or horizontal, not {}	交叉的直线为 vertical 或 horizontal，而不是 {}
 The linked file, relative to the project folder or absolute	关联文件，相对于项目文件夹或绝对路径
@@ -1564,6 +1569,7 @@ The plugin program failed: {}	插件程序失败：{}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	其中心线的点在房间平面图中的位置（x、z，单位 mm），从起点到出口；不给出：从房间中央到其门
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	电位穿过极（1 到 2、3 到 4、N 到 N'）：其后的导线采用其颜色和截面积；未指定时按功能模板
 The program as Structured Text	结构化文本形式的程序
+The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	程序格式的模板：先是设置，然后是包含行的段，例如 [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] 和 [footer]，占位符写在大括号中；留空：以 ISO 格式开始
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	要发送到的项目文件夹（或其清单）或库文件夹；默认：项目的主库 (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	项目没有检查方案 {}，也无法作为文件读取：{}
 The project has no letter codes: choose a scheme or set the codes of the classes	项目没有字母代码：请选择方案或设定各类别的代码
@@ -1578,6 +1584,7 @@ The report scheme {} is used by {}: after this change no standard of the project
 The report {} has no column with device tags	报表 {} 没有包含设备标识的列
 The rotation must be 0, 90, 180 or 270	旋转角度必须为 0、90、180 或 270
 The rung numbers start with the page name (page 20: 2001)	梯级编号以页名开头（第 20 页：2001）
+The scanned or typed code	读取或输入的代码
 The scheme names columns the report does not have: {}	方案指定了报表中没有的列：{}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	按顺序排列的分段：带有键 key（分段 points 会与条目的连接点比较）、显示名称 name（默认：该键的随附分段的名称）和新编号步长 step（默认 1）的对象
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	窗玻璃上污垢留下的日光占比，大于 0 至 1（默认 0.9）
@@ -1751,6 +1758,7 @@ Which line the position is on: top (first), middle or bottom (last)	位置所在
 Who accepted it	接受者
 Whole words only	仅全字匹配
 Width in mm	宽度 (mm)
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	将铣削开孔的工件固定在板材中的连接点宽度，mm；0：无
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	字母宽度与常规宽度之比，0.1 … 10（0.8：紧凑字体；默认 1）
 Width of the path in mm (default 50)	路径宽度 (mm)（默认 50）
 Width of the route in mm, 500 to 2000 (default 1000)	路线宽度，单位 mm，500 到 2000（默认 1000）

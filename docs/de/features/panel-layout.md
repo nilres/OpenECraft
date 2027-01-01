@@ -470,7 +470,10 @@ Größe, Gewinde und Bearbeitung; eine Bohrung mit glattem Durchmesser
 *Durchgangsbohrung*. Eine Seite *Bohrbild* eines Gehäuses (*Neue
 Bohrbild-Seite*, `add_page kind=drilling enclosure=+CAB1`) zeichnet seine Flächen mit
 ihren Bohrungen und Ausschnitten in einem Maßstab, bemaßt von dieser Ecke, daneben die
-Arten der Bohrungen und Ausschnitte mit ihrer Anzahl.
+Arten der Bohrungen und Ausschnitte mit ihrer Anzahl. Die Auswertung *Ausschnittlegende*
+(`cutout_legend`) listet nur die Ausschnitte, jeden mit seinem Buchstaben auf dieser Seite,
+seiner Form, seiner Mitte von der linken unteren Ecke der Fläche, seiner Breite und Höhe vor der
+Drehung, seinem Eckenradius, seiner Drehung und dem Element, für das er ist.
 
 Eine zweiflügelige Tür (siehe [Gehäusetür](#gehäusetür)) wird Flügel für Flügel
 gebohrt: Auswertung, Seite und *NC-Daten* nehmen jeden Flügel als eigenes Blech, bemaßt
@@ -502,6 +505,17 @@ dicksten Werkzeug, das in die Ecken passt; eine Stanzmaschine nibbelt sie mit ei
 Stempel oder nimmt den rechteckigen Stempel der Größe. Ist jedes Werkzeug für den Eckenradius
 zu dick, sagen der Plan und die Prüfung, welchen Radius die Ecken erhalten.
 
+Das Teil eines gefrästen Ausschnitts löst sich am Ende des Schnitts und kann das Werkzeug
+verklemmen. Die Strategie kann es mit Haltestegen im Blech halten: Geben Sie ihre Breite an und die
+Längen, ab denen eine Kante einen, zwei oder drei erhält
+(`machining_strategy tab_width=2 one_tab_from=100`). Das Werkzeug wird über jedem Steg abgehoben; er
+bleibt so dick wie das Blech und ist von Hand zu entfernen. Ein Viertel eines Kreises zählt als
+Kante. Hielten weniger als drei Stege ein Teil, erhält jede dieser Kanten einen mehr, damit es nicht
+kippt. Der Plan zählt die Stege (`tabs`) und nennt einen Ausschnitt, dessen Teil sie nicht halten
+können, weil es zu schmal ist, in Stücke zerfällt oder nur an einer Kante Stege hätte: Er wird ohne
+Stege geschnitten. Programme für Stanzmaschinen haben keine, und die CSV-Liste zählt sie nur: Eine
+Maschine, die sie liest, muss die Stege selbst stehen lassen.
+
 Für eine Maschine, die eine Zeichnung liest, legt der Befehl `nc_dxf_settings` fest, wie die
 NC-Daten der Bleche als DXF und DWG geschrieben werden (im Editor: *Plugins ›
 Plugin-Befehle*): die Ebene und die Farbe der Kontur, der Bohrungen, der Gewinde, der
@@ -523,7 +537,38 @@ Handarbeit. Die Strategie kann stattdessen das nächstkleinere oder nächstgrö�
 Gewindes und nicht für Ausschnitte. Die Ausnahmen einer Maschine sagen, welcher Bohrer oder runde
 Stempel runde Bohrungen und Ausschnitte eines Durchmessers macht
 (`set_cnc_machine id=drill_mill_iso exceptions="4.1 T4"`), auch ein Kernloch. Der Plan nennt jede
-Bohrung, die mit einer anderen Größe gemacht wird (`other_size` von `machining_plan`).
+Bohrung, die mit einer anderen Größe gemacht wird (`other_size` von `machining_plan`
+und jedes Programms im Fertigungspaket).
+
+Eine Maschine, deren Steuerung etwas anderes verlangt, erhält ein eigenes Programmformat
+(`set_cnc_machine dialect=template template="…"`), das mit dem ISO-Format als Beispiel beginnt. Die
+Vorlage ist ein Text: Einstellungen, dann ein Abschnitt mit Zeilen für jeden Schritt. Zeilen mit `#` vor
+dem ersten Abschnitt sind Kommentare; in einem Abschnitt kommt jede Zeile ins Programm.
+
+| Einstellungen | |
+| --- | --- |
+| `extension` | Endung der Dateien |
+| `decimals` | 2 bis 6, sonst 3 |
+| `trailing_zeros`, `whole_point`, `plus_sign` | `yes` oder `no`: `10.000`, `10.`, `+10` bei Koordinaten |
+| `line_end` | `lf` oder `crlf` |
+| `line_numbers`, `line_prefix` | Schritt der Zeilennummern (0: keine) und der Text davor |
+
+| Abschnitte | Platzhalter |
+| --- | --- |
+| alle | `{enclosure}`, `{sheet}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm unter dem Blech) |
+| `[header]`, `[footer]` | |
+| `[tool]`, `[drill_end]`, `[tap_end]`, `[mill_end]` | `{tool}`, `{tool_name}`, `{diameter}`, `{speed}`, `{feed}`, `{plunge}` |
+| `[drill]`, `[drill_next]`, `[punch]`, `[punch_turned]`, `[mill_start]`, `[line]`, `[mill_lift]` | die von `[tool]` und `{x}`, `{y}`, `{item}`, `{seq}` |
+| `[tap]`, `[tap_next]` | die von `[drill]` und `{thread}`, `{pitch}`, `{tap_feed}` |
+| `[arc_cw]`, `[arc_ccw]` | die von `[drill]` und die Mitte: `{i}`, `{j}` vom Anfang des Bogens aus oder `{cx}`, `{cy}` |
+| `[manual]` | `{x}`, `{y}`, `{item}`, `{seq}`, `{text}`: Arbeiten, die von Hand gemacht werden |
+
+`[mill_lift]` führt das Werkzeug über einen Haltesteg; ohne diesen Abschnitt endet der Schnitt und beginnt
+hinter dem Steg neu. Ein Platzhalter in Großbuchstaben schreibt seinen Wert groß, und `{{` ist eine
+Klammer. Wofür eine Vorlage keinen Abschnitt hat, das bleibt Handarbeit, und der Plan nennt es. Eine
+Vorlage mit einer unbekannten Einstellung, einem unbekannten Abschnitt oder Platzhalter, einer Bewegung
+ohne ihren Ort oder einem Bogen ohne seine Mitte wird abgelehnt. Nichts prüft, ob die Maschine die Zeilen
+versteht: Probieren Sie eine neue Vorlage zuerst ohne Werkstück aus.
 
 ## Virtuelle Verdrahtung und Füllgrade der Kabelkanäle
 

@@ -266,6 +266,7 @@ Face	Грань
 Failed	Збій
 Fastening	Кріплення
 Favorites	Вибране
+Ferrule	Наконечник
 Field	Поле
 Field cables	Польові кабелі
 Field wiring	Польовий монтаж
@@ -436,7 +437,9 @@ Main	Головн.
 Main earthing busbar (device) it is connected to; empty: none	Головна заземлювальна шина (пристрій), до якої він під'єднаний; порожньо: немає
 Main earthing terminal	Головна заземлювальна шина
 Main equipotential bonding (Ω)	Основне зрівнювання потенціалів (Ом)
+Main function	Головна функція
 Maintenance factor	Коефіцієнт обслуговування
+Manual	Посібник
 Manufacturer	Виробник
 Manufacturers	Виробники
 Manufacturing	Виготовлення
@@ -876,6 +879,7 @@ Stairs	Сходи
 Stand-offs	Дистанційні стійки
 Standard	Стандарт
 Standards	Стандарти
+Star source	Джерело зірки
 Start	Пуск
 Started	Розпочато
 State	Стан

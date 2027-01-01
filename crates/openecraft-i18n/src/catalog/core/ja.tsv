@@ -46,6 +46,7 @@ A page needs a name	ページには名前が必要です
 A page of the PDF file has no size or is too large	PDF ファイルのページにサイズがないか、大きすぎます
 A pair the current passes through joins connection point {} to itself	電流が通過するペアが接続ポイント {} を同じ接続ポイントにつないでいます
 A pipe run turns at right angles	配管ルートは直角に曲がります
+A place, a size or the feed is no usable number	位置、寸法または送りが使用できる数値ではありません
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	規格に基づく検証ではなく計画の補助です。昼光なしで、照明器具の配光と、その表面や家具が反射する光から求めた部屋の維持照度
 A plot boundary has at least three corners	敷地境界には少なくとも3つの頂点が必要です
 A port cannot be connected to itself	ポートを自分自身に接続することはできません
@@ -60,6 +61,7 @@ A section number consists of letters and digits and does not start with 0	セク
 A section number must not be empty or contain a dot	セクション番号は空にできず、ドットを含めることもできません
 A task area is at least 100 mm wide and deep	作業領域は幅と奥行きが100 mm以上です
 A task area lies between the floor and the ceiling at {} mm	作業領域は床と天井の間、{} mm の高さにあります
+A template writes programs of sheets, not of copper bars	テンプレートは板のプログラムを書き出します。銅バーには使えません
 A text of {} is closer than {} mm to a text of {}	{} のテキストが {} mm より近くにあります: {} のテキスト
 A text of {} is {} mm high, less than the least height of {} mm	{} のテキストの高さは {} mm で、下限の高さ {} mm 未満です
 A text of {} is {} mm high, less than {} mm	{} のテキストの高さは {} mm で、{} mm 未満です
@@ -416,6 +418,7 @@ Cores and cross-section	心線と断面積
 Cores used	使用心線
 Cores × cross-section	心線 × 断面積
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	ページ {} のコーナーがその接続線と合いません：2つの方向にそれぞれ1本の接続線が必要で、その位置に接続点があってはなりません
+Corner radius (mm)	角の半径 (mm)
 Corridor	廊下
 Counter contact NC	カウンター接点 b接点
 Counter contact NC, cam operated	カウンター接点 b接点 (カム操作)
@@ -430,6 +433,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	表紙、目次、機能と取付場所付きの回路図ページ、デバイスリスト、部品表、端子図、ケーブル図
 Create projects	プロジェクトの作成
 Creation date	作成日
+Cross fitting	クロス継手
 Cross reference display	相互参照の表示
 Cross-section of the motor circuit	モーター回路の断面積
 Cross-section {} carries {} A, less than the {} A of {}	断面積 {0} の許容電流は {1} A で、{3} の {2} A より小さくなっています
@@ -456,6 +460,7 @@ Customer phone	顧客の電話番号
 Customs tariff number	関税番号
 Cut length (m)	切断長 (m)
 Cut length (mm)	切断長 (mm)
+Cutout legend	切り欠き一覧
 Cylinder	シリンダー
 Cylinder, double-acting	シリンダー、複動
 Cylinder, single-acting	シリンダー、単動
@@ -604,6 +609,7 @@ Edit project data	プロジェクトデータの編集
 Edit the library	ライブラリの編集
 Efficiency	効率
 Efficiency class	効率クラス
+Elbow fitting	エルボ継手
 Electrical data	電気データ
 Electrical device	電気デバイス
 Electrical endurance (operating cycles)	電気的寿命 (開閉回数)
@@ -690,7 +696,6 @@ Fan 3-phase	三相ファン
 Fan 3-phase, 6 terminals	三相ファン (端子 6 個)
 Feeder 1	フィーダー 1
 Feeder 2	フィーダー 2
-Ferrule	フェルール
 Ferrule from	接続元側のフェルール
 Ferrule to	接続先側のフェルール
 Ferrule {} mm² {}	フェルール {} mm² {}
@@ -860,6 +865,7 @@ Heating (W)	ヒーター (W)
 Heating element	ヒーター素子
 Heating element three-phase	三相ヒーター素子
 Heating, ventilation and air conditioning	暖房、換気、空調
+Height (mm)	高さ (mm)
 Height of the room	部屋の高さ
 Hertz	ヘルツ
 Hexagon	6角形
@@ -1121,7 +1127,6 @@ Main contacts 3-pole NC	主接点 3 極 b接点
 Main contacts 3-pole, automatic tripping	主接点 3 極 (自動引き外し)
 Main contacts 4-pole	主接点 4 極
 Main distribution board	主分電盤
-Main function	主機能
 Main function with contact image	接点イメージ付きの主機能
 Main functions	主機能
 Main switch	主開閉器
@@ -1140,7 +1145,6 @@ Make the drawing on page {} a further placement of the function on page {}	ペ�
 Make the drawing on page {} a pair cross-reference of the function on page {}	ページ {} の図をページ {} の機能のペア相互参照にする
 Manage project access	プロジェクトへのアクセスの管理
 Manifold	マニホールド
-Manual	マニュアル
 Manual switch NC	手動スイッチ b接点
 Manual switch NC, latching	手動スイッチ b接点 (保持形)
 Manual switch NO	手動スイッチ a接点
@@ -2102,6 +2106,7 @@ Stop category	停止カテゴリ
 Storage temperature range	保管温度範囲
 Storeroom	倉庫
 Straight	直進
+Straight fitting	ストレート継手
 Straight through from {} to {}, across from {} to {} and from {} to {}	直進：{}から{}へ。横方向：{}から{}へ、{}から{}へ
 Strain relief	ストレインリリーフ
 Stretched	伸縮
@@ -2178,6 +2183,7 @@ Symbol {} of the standard {} has other connection points than the shipped one it
 Symbol {} of the standard {} joins its connection points in another way than the shipped one it replaces: the nets of its pages may differ	シンボル {}（規格 {}）の接続点のつなぎ方は、置き換える付属シンボルと異なります。配置ページのネットが変わる可能性があります
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	記号を、機器記号と接続点を属性として持つブロックではなく、個別の線とテキストとして出力
 Syntax error in the formula at {}	数式の {} に構文エラーがあります
+T fitting	T 継手
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	ページ {} のT分岐がその接続線と合いません：その方向に1本、横方向に2本の接続線が必要で、その位置に接続点があってはなりません
 Tabloid landscape	Tabloid 横
 Tachometer	回転計
@@ -2196,6 +2202,7 @@ Temperature sensor	温度センサー
 Temperature switch	温度スイッチ
 Temperature switch NC	温度スイッチ b接点
 Temperature switch NO (NFPA)	温度スイッチ a接点 (NFPA)
+Template, line {}: {}	テンプレート、{} 行目: {}
 Terminal XT (GB)	端子 XT (GB)
 Terminal XT (GOST)	端子 XT (GOST)
 Terminal block TB (JIS)	端子台 TB (JIS)
@@ -2278,6 +2285,7 @@ The function shown by {} is in an inactive option or outside this subproject	{} 
 The function shown by {} is not in the project	{} が示す機能はプロジェクトにありません
 The glare from the windows at the seat with the most: DGP {}, {}	最も条件の悪い席での窓からのグレア: DGP {}、{}
 The handle {} does not fit on the mounting point {}	基準点 {} は取付点 {} に取り付けできません
+The hole of the thread is not made on the machine	ねじの穴は機械で加工されません
 The illuminance outside is above 0	屋外照度は0より大きい値です
 The import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	インポートスキーム {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The inputs of a view need names of their own	ビューの入力にはそれぞれ固有の名前が必要です
@@ -2370,6 +2378,8 @@ The revision is not in review	このリビジョンはレビュー中ではあ�
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	選択されたリビジョンスタイルはプロジェクトのどの規格にもなくなり、適用されません。別のものを選択するか、ファイルを復元してください
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	列盤とポンプのある部屋: 盤の天板のケーブルグランドから給電されるポンプモーター、床置きのポンプとタンク、壁のボールバルブと圧力計、壁の配管ルートに沿って 3D で配線された水回路の DN25 配管。
 The scale must be greater than 0	尺度は 0 より大きくしてください
+The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	セクション [mill_lift] は {x} と {y} より前の行で工具を上げ、後の行で下げる必要があります
+The section [{}] needs the placeholders {}	セクション [{}] にはプレースホルダー {} が必要です
 The separator of join stays its first argument	join の区切り文字は最初の引数のままです
 The sides of the outline cross or touch each other	輪郭の辺が交差または接触しています
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	シミュレーションは {} s でステップ {} の途中で停止しました: 回路と PLC プログラムの計算が多すぎます。待ち時間を短くするか、PLC のサイクルを長くしてください
@@ -2380,6 +2390,9 @@ The symbol has no connection points.	シンボルに接続ポイントがあり�
 The symbol has no name.	シンボルに名前がありません。
 The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	シンボル {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The symbol {} would have other connection points than the one it replaces: missing {}; new {}. Give both the same designations and positions	シンボル {} の接続点が、置き換えるシンボルと異なります。不足: {}、新規: {}。両方に同じ名称と位置を指定してください
+The template has no section	テンプレートにセクションがありません
+The template is longer than {} characters	テンプレートが {} 文字を超えています
+The template of {} has no section [{}]	{} のテンプレートにセクション [{}] がありません
 The time of day is 0 to 24 hours	時刻は0～24時間です
 The time zone is -12 to 14 hours from UTC	タイムゾーンは UTC から -12～14 時間です
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	表題欄 {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
@@ -2482,6 +2495,7 @@ Tubes	チューブ
 Tubing	チューブ
 Tubing / piping list	チューブ / 配管リスト
 Tubing {}	チューブ {}
+Turn (°)	回転 (°)
 Turned once (quarter landing)	1 回曲がり (踊り場)
 Turned twice (two quarter landings)	2 回曲がり (2 つの踊り場)
 Twin ferrule	ツインフェルール
@@ -2638,7 +2652,10 @@ XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	製造年
 Zener diode	ツェナーダイオード
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	「{}」は例外ではありません。直径と工具を指定してください (例: 4.1 T4)
+\"{}\" is no setting	\"{}\" は設定ではありません
+\"{}\" is no value of {}	\"{}\" は {} の値ではありません
 \"{}\" is not a file name	\"{}\" はファイル名ではありません
+a brace has no counterpart	波かっこが対になっていません
 above	上
 accepted	受理
 added	追加
@@ -2745,7 +2762,11 @@ supply	供給
 terminals {} – {}	端子 {} – {}
 the definition of the library symbol has other connection points	ライブラリシンボルの定義の接続点が異なります
 the library symbol is not in the file	ライブラリシンボルがファイルにありません
+the line has a control character	行に制御文字が含まれています
 the macro names no library symbol for it	マクロにライブラリシンボルの指定がありません
+the section [{}] has no placeholder \"{}\"	セクション [{}] にプレースホルダー \"{}\" はありません
+the section [{}] is there twice	セクション [{}] が 2 回あります
+there is no section [{}]	セクション [{}] はありません
 this version cannot read the object	このバージョンではオブジェクトを読み込めません
 through cable passages into the neighbouring enclosure	ケーブル貫通口を通って隣のエンクロージャーへ
 turquoise	ターコイズ
@@ -2907,6 +2928,7 @@ yellow	黄
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} は扉へ配線されます: 経由点を通せません。経由点を削除してください。
 {} {}: bends closer than the bend radius ({} mm)	{} {}: 曲げが曲げ半径 ({} mm) より小さくなっています
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: 経由点の間に半径 {} mm で曲がる余地がありません。経由点なしで配線されます。経由点をもっと離してください。
+{} – nothing is made on it	{} – この機械では何も加工されません
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: 単線結線図では接続されていますが、回路図では接続されていません
 {}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}、MPPトラッカー {}：ストリングの電圧が異なります（{} V と {} V）
@@ -2943,6 +2965,7 @@ yellow	黄
 {}: category 4 needs a high DCavg and MTTFd	{}: カテゴリ 4 には高い DCavg と MTTFd が必要です
 {}: category {} needs a DCavg of at least 60 %	{}: カテゴリ {} には 60 % 以上の DCavg が必要です
 {}: category {} needs measures against common cause failure	{}: カテゴリ {} には共通原因故障に対する対策が必要です
+{}: characters of this name that could end a comment or a line are written as _ in the program	{}: この名前のうちコメントや行を終わらせる可能性のある文字は、プログラムでは _ と書かれます
 {}: column {} holds a formula without a value: {}	{}: 列 {} に値のない数式があります: {}
 {}: compression method not supported	{}: 圧縮方式はサポートされていません
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: シンボルの接続ポイント {} は配線されています。配線のない図だけがペア相互参照になれます
@@ -2965,6 +2988,7 @@ yellow	黄
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{0}: {1} での故障電流 {2} A では {3} s 以内に遮断されません ({4} A が必要)
 {}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: 機能定義 {} に接続ポイントに合うペアの指定がないため、電位はそこで止まります
 {}: function texts differ in the single-line diagram and the schematic	{}: 単線結線図と回路図で機能テキストが異なります
+{}: holding tabs of {} mm cannot hold the piece of this cutout, it comes loose	{}: {} mm の保持タブではこの切り欠きの部品を保持できず、部品が外れます
 {}: hole of {} is too close to the cutout of {} on the {}	{0}: {3} 上で {1} の穴が {2} の切り欠きに近すぎます
 {}: hole of {} on the {} lies in a restricted cut-out area	{0}: {2} 上の {1} の穴は切り欠き禁止領域にあります
 {}: hole Ø{} of {} on the {} is {} mm from the edge, at least {} mm required	{0}: {3} 上の {2} の穴 Ø{1} は端から {4} mm です。{5} mm 以上必要です
@@ -3108,6 +3132,7 @@ yellow	黄
 {}: {} is higher than the ceiling	{}: {} は天井より高いです
 {}: {} is inside the EMC clearance of {} ({} mm)	{}: {} が {} の EMC クリアランス ({} mm) 内にあります
 {}: {} is inside the ventilation clearance of {}	{}: {} が {} の換気クリアランス内にあります
+{}: {} is left to the hand: {}	{}: {} は手作業になります: {}
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {} は取付レール用ですが、取付板に直接取り付けられています
 {}: {} is not a number	{}: {} は数値ではありません
 {}: {} is not made for wall mounting, mount it on a rail	{}: {} は壁取付用ではありません。レールに取り付けてください

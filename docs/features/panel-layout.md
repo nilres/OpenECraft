@@ -408,7 +408,10 @@ of every face with its letter, its dimensions from the bottom left corner of the
 (`Mounting holes: Ø6: …`) where the plate takes tapped holes is a *Through hole*. A page *Drilling pattern* of an enclosure
 (*New drilling pattern page*, `add_page kind=drilling enclosure=+CAB1`) draws its faces
 with their holes and cutouts at one scale, dimensioned from that corner, with the kinds
-of holes and cutouts and their counts beside them.
+of holes and cutouts and their counts beside them. The report *Cutout legend* (`cutout_legend`)
+lists the cutouts alone, each with its letter on that page, its shape, its middle from the
+bottom left corner of the face, its width and height before it is turned, its corner radius,
+its turn and the item it is for.
 
 A double door (see [Enclosure door](#enclosure-door)) is drilled leaf by leaf: the
 report, the page and the *NC data* take each leaf as a sheet of its own, dimensioned
@@ -439,6 +442,16 @@ thickest tool that gets into the corners; a punching machine nibbles them with a
 punch, or takes the rectangular punch of the size. Where every tool is too thick for the
 corner radius, the plan and the check say which radius the corners get.
 
+A milled cutout comes loose at the end of its cut and can catch the tool. The strategy can keep the
+piece in the sheet with holding tabs: give their width, and the lengths from which an edge gets one,
+two or three (`machining_strategy tab_width=2 one_tab_from=100`). The tool is lifted over each tab,
+which stays as thick as the sheet and has to be removed by hand. A quarter of a circle counts as an
+edge. Where less than three tabs would hold a piece, each of these edges gets one more, so that the
+piece does not tilt. The plan counts the tabs (`tabs`) and names a cutout whose piece they cannot
+hold, because it is too narrow, falls into parts or has tabs on one edge only: it is cut without
+tabs. Programs for punching machines have none, and the CSV list only counts them: a machine that
+reads it has to leave the tabs itself.
+
 For a machine that takes a drawing, the command `nc_dxf_settings` sets how the NC data of the
 sheets is written as DXF and DWG (in the editor: *Plugins › Plugin commands*): the layer and
 the colour of the outline, the holes, the threads, the weld studs and the cutouts
@@ -457,7 +470,37 @@ strategy can take the next smaller or the next bigger tool instead
 (`machining_strategy next_tool=bigger next_limit=0.3`), but not for the tap drill of a thread and
 not for cutouts. The exceptions of a machine say which drill or round punch makes round holes and
 cutouts of a diameter (`set_cnc_machine id=drill_mill_iso exceptions="4.1 T4"`), a tap drill too.
-The plan names every hole made with another size (`other_size` of `machining_plan`).
+The plan names every hole made with another size (`other_size` of `machining_plan`
+and of each program in the manufacturing package).
+
+A machine whose control wants something else gets a program format of its own
+(`set_cnc_machine dialect=template template="…"`), which starts with the ISO format as an example. The
+template is a text: settings, then a section of lines for every step. Lines with `#` before the first
+section are comments; in a section every line is written to the program.
+
+| Settings | |
+| --- | --- |
+| `extension` | extension of the files |
+| `decimals` | 2 to 6, 3 by default |
+| `trailing_zeros`, `whole_point`, `plus_sign` | `yes` or `no`: `10.000`, `10.`, `+10` for coordinates |
+| `line_end` | `lf` or `crlf` |
+| `line_numbers`, `line_prefix` | step of the line numbers (0: none) and the text before them |
+
+| Sections | Placeholders |
+| --- | --- |
+| all | `{enclosure}`, `{sheet}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm below the sheet) |
+| `[header]`, `[footer]` | |
+| `[tool]`, `[drill_end]`, `[tap_end]`, `[mill_end]` | `{tool}`, `{tool_name}`, `{diameter}`, `{speed}`, `{feed}`, `{plunge}` |
+| `[drill]`, `[drill_next]`, `[punch]`, `[punch_turned]`, `[mill_start]`, `[line]`, `[mill_lift]` | those of `[tool]`, and `{x}`, `{y}`, `{item}`, `{seq}` |
+| `[tap]`, `[tap_next]` | those of `[drill]`, and `{thread}`, `{pitch}`, `{tap_feed}` |
+| `[arc_cw]`, `[arc_ccw]` | those of `[drill]`, and the centre: `{i}`, `{j}` from the start of the arc or `{cx}`, `{cy}` |
+| `[manual]` | `{x}`, `{y}`, `{item}`, `{seq}`, `{text}`: work that is done by hand |
+
+`[mill_lift]` leads the tool over a holding tab; without it the cut ends and starts again behind the tab.
+A placeholder in capitals writes its value in capitals, and `{{` is a brace. What a template has no
+section for is left to the hand, and the plan names it. A template with an unknown setting, section or
+placeholder, a move without its place or an arc without its centre is refused. Nothing checks whether the
+machine understands the lines: try a new template without a workpiece first.
 
 ## Virtual wiring and duct fill levels
 

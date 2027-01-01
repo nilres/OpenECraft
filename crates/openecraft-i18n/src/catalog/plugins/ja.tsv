@@ -423,6 +423,7 @@ Finds and replaces text in a column of all (filtered) rows; without find the col
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	プロジェクト全体でテキストを検索します: ページ、デバイスタグ、機能テキスト、フリーテキスト、電線番号、端子、ケーブル、部品、説明、定義済みプロパティの値
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	行と列のフィールドを計算して、求められた照度に達する、部屋の天井上の部品の最小の規則的な照明器具フィールドを求めます: 照明器具の数、列、行とその間隔(mm)、部屋の平面図での位置(x、z、mm)、そしてそれによる部屋の値: 維持照度の平均と最も暗い点(lx)、均斉度、照度と均斉度に達するか、作業面に届く光束の割合、電力(W、W/m²)。壁の照明器具はそのまま残り、含まれます。何も変更しません
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	レイアウトが収まるエンクロージャーシステムの最小標準サイズを検索して適用します
+Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	作業場のラベルやリストのコードが示すものを検索します: 電線は番号、接続点、デバイス、電線加工機用リストの ID で、盤のアイテムはデバイスタグまたは部品番号で検索します
 Fingerprint of the message as shown by check	check で表示されるメッセージのフィンガープリント
 First address of the subnet, e.g. 192.168.0.0	サブネットの先頭アドレス (例: 192.168.0.0)
 First byte of the inputs (and outputs)	入力 (および出力) の先頭バイト
@@ -663,6 +664,9 @@ Left side bayed (no side panel)	左側を連結 (側板なし)
 Length added at each cable end in metres	各ケーブル端に加算する長さ (m)
 Length added to each cable end in mm	各ケーブル端に加算する長さ (mm)
 Length from the node to the device in metres	ノードからデバイスまでの長さ (m)
+Length from which an edge of a cutout gets one holding tab, mm	切り欠きの辺に保持タブを 1 つ付ける長さ (mm)
+Length from which an edge of a cutout gets three holding tabs, mm	切り欠きの辺に保持タブを 3 つ付ける長さ (mm)
+Length from which an edge of a cutout gets two holding tabs, mm	切り欠きの辺に保持タブを 2 つ付ける長さ (mm)
 Length in metres	長さ (m)
 Length in metres (default from the node positions)	長さ (m) (既定はノード位置から算出)
 Length in mm (action length)	長さ (mm)（アクション length）
@@ -1168,7 +1172,7 @@ Product (-) the region gives; empty = inherited	領域が与える製品 (-)。�
 Product filter (-)	製品フィルター (-)
 Production status	製造状況
 Profile name, e.g. SAP	プロファイル名 (例: SAP)
-Program format: iso, heidenhain, punch or csv	プログラム形式: iso、heidenhain、punch または csv
+Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	プログラム形式: iso、heidenhain、punch、csv または template (機械のテンプレートに従う)
 Programs	プログラム
 Progress (%)	進捗 (%)
 Project checks	プロジェクトチェック
@@ -1541,6 +1545,7 @@ The key of the item; to unpin also the ID of the pin, as list_library_items give
 The kind of the item, e.g. part, symbol or title_block	項目の種類（例: part、symbol、title_block）
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	ラベリングスキーム {} はマーキングのエクスポート用に選択されています。この変更後はプロジェクトのどの規格にも存在しなくなります
 The length must not be negative	長さに負の値は指定できません
+The lengths for one, two and three holding tabs must not fall	保持タブ 1 つ、2 つ、3 つの長さは順に小さくできません
 The library items of the project with their IDs and content hashes	プロジェクトのライブラリ項目とその ID およびコンテンツハッシュ
 The line of a crossing is vertical or horizontal, not {}	交差の線は vertical または horizontal です。{} は無効です
 The linked file, relative to the project folder or absolute	リンクされたファイル、プロジェクトフォルダーからの相対パスまたは絶対パス
@@ -1564,6 +1569,7 @@ The plugin program failed: {}	プラグインプログラムが失敗しまし�
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	部屋の平面図(x、z、mm)での中心線の点、始点から出口まで。省略時: 部屋の中央からその扉まで
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	電位は極を通過します（1 から 2、3 から 4、N から N'）：その後の電線は色と断面積を引き継ぎます。指定しない場合は機能テンプレートに従います
 The program as Structured Text	ストラクチャードテキストのプログラム
+The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	プログラム形式のテンプレート: 設定に続いて、波かっこ内のプレースホルダーを含む行のセクション ([header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch]、[footer] など)。空の場合は ISO 形式から始めます
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	送信先のプロジェクトフォルダ (またはそのマニフェスト) またはライブラリフォルダ。既定: プロジェクトのマスターライブラリ (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	プロジェクトにチェックスキーム {} がなく、ファイルとしても読み取れません: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	プロジェクトに英字コードがありません。スキームを選ぶか、クラスのコードを設定してください
@@ -1578,6 +1584,7 @@ The report scheme {} is used by {}: after this change no standard of the project
 The report {} has no column with device tags	レポート {} にはデバイスタグの列がありません
 The rotation must be 0, 90, 180 or 270	回転は 0、90、180、270 のいずれかである必要があります
 The rung numbers start with the page name (page 20: 2001)	ラング番号はページ名で始まります (ページ 20: 2001)
+The scanned or typed code	入力されたコード
 The scheme names columns the report does not have: {}	スキームにレポートにない列が指定されています: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	順番どおりのセグメント: キー key (セグメント points は項目の接続点と比較されます)、表示名 name (既定: そのキーの同梱セグメントの名前)、新しい番号のステップ step (既定 1) を持つオブジェクト
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	窓のガラスに汚れが残す昼光の割合、0より大きく1まで(初期値 0.9)
@@ -1751,6 +1758,7 @@ Which line the position is on: top (first), middle or bottom (last)	位置に合
 Who accepted it	承認者
 Whole words only	単語単位のみ
 Width in mm	幅 (mm)
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	フライス加工した切り欠きの部品を板に保持するタブの幅 (mm)、0: なし
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	通常の幅に対する文字の幅、0.1 … 10（0.8：細い文字。既定 1）
 Width of the path in mm (default 50)	経路の幅 (mm、既定値 50)
 Width of the route in mm, 500 to 2000 (default 1000)	経路の幅(mm)、500～2000(初期値 1000)

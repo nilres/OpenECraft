@@ -12,7 +12,7 @@ use crate::params::{optional, param, Args, Kind, Param};
 use super::{add_ctx_commands, CtxSpec};
 use crate::{Ctx, Registry, Table};
 use crate::{Export, Info, Plugin, Text};
-use openecraft_core::manufacturing::{self as mf, bars, configurator, feedback, handoff, machines, nc_files, post, strategy, strategy::NextTool, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
+use openecraft_core::manufacturing::{self as mf, bars, configurator, feedback, handoff, machines, nc_files, post, strategy, strategy::NextTool, template, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
 use openecraft_core::model::Project;
 use openecraft_core::production::{self, nc_dxf, nc_dxf::{NcDxf, ThreadCircle}};
 use openecraft_core::panel::{self, Face};
@@ -109,7 +109,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("id", Kind::Str, tr_const!("Machine id (snake_case)")),
             optional("name", Kind::Str, tr_const!("Name of the machine")),
             optional("kind", Kind::Str, tr_const!("Kind: machining, punching or busbar")),
-            optional("dialect", Kind::Str, tr_const!("Program format: iso, heidenhain, punch or csv")),
+            optional("dialect", Kind::Str, tr_const!("Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)")),
+            optional("template", Kind::Str, tr_const!("The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from")).no_file(),
             optional("tools", Kind::Str, tr_const!("Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120")),
             optional("exceptions", Kind::Str, tr_const!("Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none")),
             optional("area_x", Kind::Num, tr_const!("Working area in x, mm")),
@@ -140,6 +141,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("optimize", Kind::Bool, tr_const!("Shortest path between the hits of a tool")),
             optional("next_tool", Kind::Str, tr_const!("Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)")),
             optional("next_limit", Kind::Num, tr_const!("Largest difference of the next tool from the hole, mm")),
+            optional("tab_width", Kind::Num, tr_const!("Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none")),
+            optional("one_tab_from", Kind::Num, tr_const!("Length from which an edge of a cutout gets one holding tab, mm")),
+            optional("two_tabs_from", Kind::Num, tr_const!("Length from which an edge of a cutout gets two holding tabs, mm")),
+            optional("three_tabs_from", Kind::Num, tr_const!("Length from which an edge of a cutout gets three holding tabs, mm")),
             optional("reset", Kind::Bool, tr_const!("Back to the default strategy first")),
         ],
         run: set_strategy,
@@ -350,6 +355,7 @@ fn machine_json(m: &Machine) -> Value {
         "max_thickness": m.max_thickness,
         "tools": machines::tools_text(&m.tools),
         "exceptions": machines::exceptions_text(&m.exceptions),
+        "template": m.template,
         "rapid": m.rapid,
         "feed": m.feed,
         "hit_time": m.hit_time,
@@ -400,7 +406,14 @@ fn set_machine(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = a.str("exceptions") {
             m.exceptions = machines::parse_exceptions(v)?;
         }
+        if let Some(v) = a.str("template") {
+            m.template = v.to_string();
+        }
+        if m.dialect == machines::Dialect::Template && m.template.trim().is_empty() {
+            m.template = template::EXAMPLE.into();
+        }
         machines::check_exceptions(&m)?;
+        template::check(&m)?;
         for (name, field) in [
             ("area_x", &mut m.area.0),
             ("area_y", &mut m.area.1),
@@ -439,6 +452,10 @@ fn strategy_json(prj: &Project) -> Value {
         "optimize": s.optimize,
         "next_tool": s.next_tool.key(),
         "next_limit": s.next_limit,
+        "tab_width": s.tab_width,
+        "one_tab_from": s.tabs_from[0],
+        "two_tabs_from": s.tabs_from[1],
+        "three_tabs_from": s.tabs_from[2],
     })
 }
 
@@ -488,6 +505,19 @@ fn set_strategy(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         if let Some(v) = num_in(a, "next_limit", 0.0, 5.0)? {
             s.next_limit = v;
+        }
+        // Thinner than 0.5 mm a tab holds nothing.
+        let thinnest = if a.num("tab_width") == Some(0.0) { 0.0 } else { 0.5 };
+        if let Some(v) = num_in(a, "tab_width", thinnest, 20.0)? {
+            s.tab_width = v;
+        }
+        for (key, from) in ["one_tab_from", "two_tabs_from", "three_tabs_from"].into_iter().zip(&mut s.tabs_from) {
+            if let Some(v) = num_in(a, key, 0.0, NO_MAX)? {
+                *from = v;
+            }
+        }
+        if !s.tabs_from.is_sorted() {
+            return Err(tr("The lengths for one, two and three holding tabs must not fall").to_string());
         }
         if let Some(v) = num_in(a, "drill_max", 0.0, NO_MAX)? {
             s.drill_max = v;
@@ -577,8 +607,10 @@ fn plan_json(prj: &Project, a: &Args, with_program: bool) -> Result<Value, Strin
         "time": strategy::duration(plan.time),
         "problems": plan.problems,
         "other_size": plan.other_size,
+        "tabs": plan.tabs(),
     });
     if with_program {
+        template::check(&m)?;
         v["file"] = post::file_name(&plan, &m).into();
         v["content"] = post::program(&plan, &m).into();
     } else {
@@ -849,7 +881,12 @@ fn operations_report(prj: &Project) -> Result<Table, String> {
     for enc in 0..prj.layout.enclosures.len() {
         for p in handoff::programs(prj, enc)? {
             let face = p.face.map(|face| panel::Sheet { face, leaf: p.leaf }.title(&prj.layout.enclosures[enc])).unwrap_or_else(|| tr("Copper bars").into());
-            let tools = p.content.lines().filter(|l| l.starts_with('T') || l.contains("TOOL CALL")).count();
+            let own = machines::find(prj, &p.machine).filter(|m| m.dialect == machines::Dialect::Template);
+            let tools = match p.face.zip(own) {
+                // The lines of a template do not tell what changes the tool.
+                Some((face, m)) => strategy::plan(prj, enc, panel::Sheet { face, leaf: p.leaf }, &m, &prj.layout.manufacturing.strategy).tool_changes,
+                None => p.content.lines().filter(|l| l.starts_with('T') || l.contains("TOOL CALL")).count(),
+            };
             t.push(vec![prj.layout.enclosures[enc].name.clone(), face.to_string(), p.machine, p.operations.to_string(), tools.to_string(), strategy::duration(p.time), p.problems.join("; ")], None);
         }
     }

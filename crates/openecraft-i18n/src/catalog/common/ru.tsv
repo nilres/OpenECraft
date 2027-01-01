@@ -266,6 +266,7 @@ Face	Поверхность
 Failed	Сбой
 Fastening	Крепление
 Favorites	Избранное
+Ferrule	Наконечник
 Field	Поле
 Field cables	Полевые кабели
 Field wiring	Полевой монтаж
@@ -436,7 +437,9 @@ Main	Главн.
 Main earthing busbar (device) it is connected to; empty: none	Главная заземляющая шина (устройство), к которой он подключён; пусто: нет
 Main earthing terminal	Главная заземляющая шина
 Main equipotential bonding (Ω)	Основная система уравнивания потенциалов (Ом)
+Main function	Главная функция
 Maintenance factor	Коэффициент эксплуатации
+Manual	Руководство
 Manufacturer	Производитель
 Manufacturers	Производители
 Manufacturing	Изготовление
@@ -876,6 +879,7 @@ Stairs	Лестницы
 Stand-offs	Дистанционные стойки
 Standard	Стандарт
 Standards	Стандарты
+Star source	Источник звезды
 Start	Начало
 Started	Начато
 State	Состояние

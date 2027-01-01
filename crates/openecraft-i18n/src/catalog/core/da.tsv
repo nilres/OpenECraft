@@ -50,6 +50,7 @@ A page needs a name	En side skal have et navn
 A page of the PDF file has no size or is too large	En side i PDF-filen har ingen størrelse eller er for stor
 A pair the current passes through joins connection point {} to itself	Et par, som strømmen løber igennem, forbinder tilslutningspunktet {} med sig selv
 A pipe run turns at right angles	Et rørtracé drejer i rette vinkler
+A place, a size or the feed is no usable number	En placering, et mål eller tilspændingen er ikke et brugbart tal
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Et planlægningshjælpemiddel, ikke en dokumentation efter en standard: rummets vedligeholdte belysningsstyrke ud fra lysfordelingerne for dets armaturer og det lys, dets flader og møbler reflekterer, uden dagslys
 A plot boundary has at least three corners	En grundgrænse har mindst tre hjørner
 A port cannot be connected to itself	En port kan ikke forbindes med sig selv
@@ -68,6 +69,7 @@ A segment of the operation journal cannot be read and stays: {}	Et segment af op
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	En squash-fletning, en revert eller endnu ikke flettede filer er i gang: fortryd det først (git reset --merge eller git revert --abort), og kør derefter resolve_client_clash
 A task area is at least 100 mm wide and deep	Et synsopgaveområde er mindst 100 mm bredt og dybt
 A task area lies between the floor and the ceiling at {} mm	Et synsopgaveområde ligger mellem gulvet og loftet i {} mm højde
+A template writes programs of sheets, not of copper bars	En skabelon skriver programmer til plader, ikke til kobberskinner
 A text of {} is closer than {} mm to a text of {}	En tekst fra {} er tættere end {} mm på en tekst fra {}
 A text of {} is {} mm high, less than the least height of {} mm	En tekst fra {} er {} mm høj, mindre end den laveste højde på {} mm
 A text of {} is {} mm high, less than {} mm	En tekst fra {} er {} mm høj, mindre end {} mm
@@ -443,6 +445,7 @@ Cores and cross-section	Ledere og tværsnit
 Cores used	Ledere i brug
 Cores × cross-section	Ledere × tværsnit
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Hjørnet på side {} passer ikke til sine ledere: det kræver en leder i hver af dets to retninger og intet tilslutningspunkt der
+Corner radius (mm)	Hjørneradius (mm)
 Corridor	Korridor
 Counter contact NC	Tællerkontakt, bryde
 Counter contact NC, cam operated	Tællerkontakt, bryde, kamaktiveret
@@ -457,6 +460,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Forside, indholdsfortegnelse, diagramsider med funktion og placering, enhedsliste, stykliste, klemme- og kabeldiagrammer
 Create projects	Opret projekter
 Creation date	Oprettelsesdato
+Cross fitting	Krydsfitting
 Cross reference display	Visning af krydsreferencer
 Cross-section of the motor circuit	Motorkredsens tværsnit
 Cross-section {} carries {} A, less than the {} A of {}	Tværsnittet {} kan bære {} A, mindre end de {} A for {}
@@ -484,6 +488,7 @@ Customer phone	Kundens telefon
 Customs tariff number	Toldtarifnummer
 Cut length (m)	Skærelængde (m)
 Cut length (mm)	Afkortningslængde (mm)
+Cutout legend	Udskæringsoversigt
 Cylinder	Cylinder
 Cylinder, double-acting	Cylinder, dobbeltvirkende
 Cylinder, single-acting	Cylinder, enkeltvirkende
@@ -635,6 +640,7 @@ Edit project data	Redigér projektdata
 Edit the library	Redigér biblioteket
 Efficiency	Virkningsgrad
 Efficiency class	Effektivitetsklasse
+Elbow fitting	Vinkelfitting
 Electrical data	Elektriske data
 Electrical device	Elektrisk enhed
 Electrical endurance (operating cycles)	Elektrisk levetid (koblingscyklusser)
@@ -723,7 +729,6 @@ Fan 3-phase	Ventilator 3-faset
 Fan 3-phase, 6 terminals	Ventilator 3-faset, 6 tilslutninger
 Feeder 1	Afgang 1
 Feeder 2	Afgang 2
-Ferrule	Terminalrør
 Ferrule from	Terminalrør fra
 Ferrule to	Terminalrør til
 Ferrule {} mm² {}	Terminalrør {} mm² {}
@@ -900,6 +905,7 @@ Heating (W)	Opvarmning (W)
 Heating element	Varmelegeme
 Heating element three-phase	Varmelegeme trefaset
 Heating, ventilation and air conditioning	Varme, ventilation og aircondition
+Height (mm)	Højde (mm)
 Height of the room	Rumhøjde
 Hertz	Hertz
 Hexagon	Sekskant
@@ -1175,7 +1181,6 @@ Main contacts 3-pole NC	Hovedkontakter 3-polet, bryde
 Main contacts 3-pole, automatic tripping	Hovedkontakter 3-polet, automatisk udløsning
 Main contacts 4-pole	Hovedkontakter 4-polet
 Main distribution board	Hovedtavle
-Main function	Hovedfunktion
 Main function with contact image	Hovedfunktion med kontaktbillede
 Main functions	Hovedfunktioner
 Main switch	Hovedafbryder
@@ -1195,7 +1200,6 @@ Make the drawing on page {} a pair cross-reference of the function on page {}	G�
 Maker's enclosure models	Producentens kapslingsmodeller
 Manage project access	Administrer projektadgang
 Manifold	Fordelerblok
-Manual	Manual
 Manual switch NC	Manuel afbryder, bryde
 Manual switch NC, latching	Manuel afbryder, bryde, låsende
 Manual switch NO	Manuel afbryder, slutte
@@ -2178,6 +2182,7 @@ Stop category	Stopkategori
 Storage temperature range	Opbevaringstemperaturområde
 Storeroom	Lagerrum
 Straight	Lige
+Straight fitting	Lige fitting
 Straight through from {} to {}, across from {} to {} and from {} to {}	Ligeud fra {} til {}, på tværs fra {} til {} og fra {} til {}
 Strain relief	Trækaflastning
 Stretched	Strakt
@@ -2256,6 +2261,7 @@ Symbol {} of the standard {} joins its connection points in another way than the
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symboler som enkelte linjer og tekster i stedet for blokke med enhedsbetegnelser og tilslutningspunkter som attributter
 Symbols {} and {} have the same item number {}	Symbolerne {} og {} har samme elementnummer {}
 Syntax error in the formula at {}	Syntaksfejl i formlen ved {}
+T fitting	T-fitting
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-stykket på side {} passer ikke til sine ledere: det kræver en leder i dets retning, to på tværs og intet tilslutningspunkt der
 Tabloid landscape	Tabloid liggende
 Tachometer	Omdrejningstæller
@@ -2274,6 +2280,7 @@ Temperature sensor	Temperatursensor
 Temperature switch	Temperaturafbryder
 Temperature switch NC	Termostat brydekontakt
 Temperature switch NO (NFPA)	Temperaturafbryder, slutte (NFPA)
+Template, line {}: {}	Skabelon, linje {}: {}
 Terminal XT (GB)	Klemme XT (GB)
 Terminal XT (GOST)	Klemme XT (GOST)
 Terminal block TB (JIS)	Klemrække TB (JIS)
@@ -2371,6 +2378,7 @@ The function shown by {} is in an inactive option or outside this subproject	Fun
 The function shown by {} is not in the project	Funktionen vist af {} er ikke i projektet
 The glare from the windows at the seat with the most: DGP {}, {}	Blændingen fra vinduerne på pladsen med den kraftigste: DGP {}, {}
 The handle {} does not fit on the mounting point {}	Grebspunktet {} passer ikke på monteringspunktet {}
+The hole of the thread is not made on the machine	Gevindets hul laves ikke på maskinen
 The illuminance outside is above 0	Belysningsstyrken udenfor er over 0
 The import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Importskemaet {} kommer fra standarden {}: for at ændre projektets eget skal du fjerne det fra standarden eller tage standarden ud af listen
 The index of the project names no file layout: it was not written by OpenECraft	Projektets indeks angiver intet fillayout: det er ikke skrevet af OpenECraft
@@ -2473,6 +2481,8 @@ The revision is not in review	Revisionen er ikke under gennemsyn
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Den valgte revisionsstil findes ikke længere i nogen standard i projektet og gælder ikke: vælg en anden, eller gendan dens fil
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Rummet med sammenbygningen og dens pumper: pumpemotorer forsynet gennem kabelforskruninger i skabenes tage, en pumpe og en tank på gulvet, kugleventiler og et manometer på væggen og vandkredsløbets DN25-rør ført i 3D langs et rørtracé på væggen.
 The scale must be greater than 0	Målestokken skal være større end 0
+The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Sektionen [mill_lift] skal løfte værktøjet på en linje før {x} og {y} og sænke det på en linje efter dem
+The section [{}] needs the placeholders {}	Sektionen [{}] skal have pladsholderne {}
 The separator of join stays its first argument	Separatoren for join forbliver dens første argument
 The sides of the outline cross or touch each other	Omridsets sider krydser eller rører hinanden
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simuleringen stoppede ved {} s i trinnet {}: kredsløbet og PLC-programmet har for meget at beregne. Vent kortere tid, eller giv PLC'en en længere cyklus
@@ -2484,6 +2494,9 @@ The symbol has no inputs	Symbolet har ingen indgange
 The symbol has no name.	Symbolet har intet navn.
 The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Symbolet {} kommer fra standarden {}: for at ændre projektets eget skal du fjerne det fra standarden eller tage standarden ud af listen
 The symbol {} would have other connection points than the one it replaces: missing {}; new {}. Give both the same designations and positions	Symbolet {} ville have andre tilslutningspunkter end det, det erstatter: mangler {}; nye {}. Giv begge de samme betegnelser og positioner
+The template has no section	Skabelonen har ingen sektion
+The template is longer than {} characters	Skabelonen er længere end {} tegn
+The template of {} has no section [{}]	Skabelonen for {} har ingen sektion [{}]
 The time of day is 0 to 24 hours	Klokkeslættet er 0 til 24 timer
 The time zone is -12 to 14 hours from UTC	Tidszonen er -12 til 14 timer fra UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tegningshovedet {} kommer fra standarden {}: for at ændre projektets eget skal du fjerne det fra standarden eller tage standarden ud af listen
@@ -2588,6 +2601,7 @@ Tubes	Slanger
 Tubing	Rør
 Tubing / piping list	Rør- / slangeliste
 Tubing {}	Rør {}
+Turn (°)	Drejning (°)
 Turned once (quarter landing)	Drejet én gang (kvartreposen)
 Turned twice (two quarter landings)	Drejet to gange (to kvartreposer)
 Twin ferrule	Dobbelt terminalrør
@@ -2745,7 +2759,10 @@ XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Byggeår
 Zener diode	Zenerdiode
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	\"{}\" er ikke en undtagelse: en diameter og et værktøj, f.eks. 4.1 T4
+\"{}\" is no setting	\"{}\" er ikke en indstilling
+\"{}\" is no value of {}	\"{}\" er ikke en værdi for {}
 \"{}\" is not a file name	\"{}\" er ikke et filnavn
+a brace has no counterpart	en krøllet parentes mangler sin modpart
 above	oven
 accepted	accepteret
 added	tilføjet
@@ -2853,7 +2870,11 @@ supply	forsyning
 terminals {} – {}	klemmer {} – {}
 the definition of the library symbol has other connection points	definitionen af bibliotekssymbolet har andre tilslutningspunkter
 the library symbol is not in the file	bibliotekssymbolet findes ikke i filen
+the line has a control character	linjen indeholder et styretegn
 the macro names no library symbol for it	makroen angiver intet bibliotekssymbol for det
+the section [{}] has no placeholder \"{}\"	sektionen [{}] har ingen pladsholder \"{}\"
+the section [{}] is there twice	sektionen [{}] findes to gange
+there is no section [{}]	der er ingen sektion [{}]
 this version cannot read the object	denne version kan ikke læse objektet
 through cable passages into the neighbouring enclosure	gennem kabelgennemføringer ind i nabokapslingen
 turquoise	turkis
@@ -3030,6 +3051,7 @@ yellow	gul
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} går til døren: den kan ikke føres gennem sine støttepunkter. Fjern dem.
 {} {}: bends closer than the bend radius ({} mm)	{} {}: bøjninger tættere end bøjningsradius ({} mm)
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: dens støttepunkter giver ikke plads til at bøje med radius {} mm. Den føres uden sine støttepunkter; flyt dem længere fra hinanden.
+{} – nothing is made on it	{} – der fremstilles intet på den
 {} – {}: connected in the single-line diagram but not in the schematic	{} – {}: forbundet i enstregsdiagrammet, men ikke i diagrammet
 {}, L = {}	{}, L = {}
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP-tracker {}: dens strenge har forskellig spænding ({} V og {} V)
@@ -3066,6 +3088,7 @@ yellow	gul
 {}: category 4 needs a high DCavg and MTTFd	{}: Kategori 4 kræver høj DCavg og MTTFd
 {}: category {} needs a DCavg of at least 60 %	{}: Kategori {} kræver en DCavg på mindst 60 %
 {}: category {} needs measures against common cause failure	{}: Kategori {} kræver foranstaltninger mod fejl af fælles årsag
+{}: characters of this name that could end a comment or a line are written as _ in the program	{}: tegn i dette navn, der kan afslutte en kommentar eller en linje, skrives som _ i programmet
 {}: column {} holds a formula without a value: {}	{}: Kolonnen {} indeholder en formel uden værdi: {}
 {}: compression method not supported	{}: komprimeringsmetoden understøttes ikke
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: symbolets tilslutningspunkter {} er forbundet; kun en tegning uden ledninger kan være en parkrydsreference
@@ -3088,6 +3111,7 @@ yellow	gul
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: Fejlstrømmen {} A ved {} udkobler ikke inden for {} s (kræver {} A)
 {}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: funktionsdefinitionen {} angiver ingen par, der passer til tilslutningspunkterne, potentialet stopper der
 {}: function texts differ in the single-line diagram and the schematic	{}: funktionsteksterne er forskellige i enstregsdiagrammet og diagrammet
+{}: holding tabs of {} mm cannot hold the piece of this cutout, it comes loose	{}: holdetapper på {} mm kan ikke holde stykket i denne udskæring, det løsner sig
 {}: hole of {} is too close to the cutout of {} on the {}	{}: hul for {} er for tæt på udskæringen for {} på {}
 {}: hole of {} on the {} lies in a restricted cut-out area	{}: hul for {} på {} ligger i et område, hvor der ikke må skæres ud
 {}: hole Ø{} of {} on the {} is {} mm from the edge, at least {} mm required	{}: hul Ø{} for {} på {} er {} mm fra kanten, mindst {} mm påkrævet
@@ -3236,6 +3260,7 @@ yellow	gul
 {}: {} is higher than the ceiling	{}: {} er højere end loftet
 {}: {} is inside the EMC clearance of {} ({} mm)	{}: {} ligger inden for EMC-afstanden for {} ({} mm)
 {}: {} is inside the ventilation clearance of {}	{}: {} ligger inden for ventilationsafstanden for {}
+{}: {} is left to the hand: {}	{}: {} overlades til håndarbejde: {}
 {}: {} is made for a mounting rail but sits directly on the plate	{}: {} er beregnet til en monteringsskinne, men sidder direkte på pladen
 {}: {} is made for busbar systems with {} mm centre distance, the bars it sits on are {} mm apart	{}: {} er lavet til skinnesystemer med {} mm centerafstand, skinnerne den sidder på ligger {} mm fra hinanden
 {}: {} is not a number	{}: {} er ikke et tal

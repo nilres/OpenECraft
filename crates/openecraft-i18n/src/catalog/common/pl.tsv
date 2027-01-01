@@ -270,6 +270,7 @@ Face	Powierzchnia
 Failed	Niepowodzenie
 Fastening	Mocowanie
 Favorites	Ulubione
+Ferrule	Tulejka kablowa
 Field	Pole
 Field cables	Kable obiektowe
 Field wiring	Okablowanie obiektowe
@@ -440,7 +441,9 @@ Main	Główny
 Main earthing busbar (device) it is connected to; empty: none	Główna szyna uziemiająca (urządzenie), do której jest podłączony; puste: brak
 Main earthing terminal	Główna szyna uziemiająca
 Main equipotential bonding (Ω)	Połączenia wyrównawcze główne (Ω)
+Main function	Funkcja główna
 Maintenance factor	Współczynnik utrzymania
+Manual	Instrukcja
 Manufacturer	Producent
 Manufacturers	Producenci
 Manufacturing	Produkcja
@@ -880,6 +883,7 @@ Stairs	Schody
 Stand-offs	Kołki dystansowe
 Standard	Norma
 Standards	Normy
+Star source	Źródło gwiazdy
 Start	Początek
 Started	Rozpoczęto
 State	Stan

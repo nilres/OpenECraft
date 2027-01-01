@@ -427,6 +427,7 @@ Finds and replaces text in a column of all (filtered) rows; without find the col
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Ищет текст во всём проекте: листы, обозначения устройств, тексты функций, свободные тексты, номера проводов, клеммы, кабели, изделия, описания и значения заданных свойств
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Находит наименьшее правильное поле светильников изделия на потолке помещения, достигающее требуемой освещённости, расчётом полей из рядов и столбцов: число светильников, столбцы, ряды и их шаг (mm), места в плане помещения (x, z в mm) и что получает помещение с ними: поддерживаемую освещённость в среднем и в самой тёмной точке (lx), равномерность, достигаются ли освещённость и равномерность, долю светового потока, попадающую на рабочую плоскость, и мощность (W, W/m²). Светильники на стенах остаются и учитываются. Ничего не изменяет
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Находит наименьший стандартный размер системы корпусов, вмещающий компоновку, и применяет его
+Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	Находит, что означает код на этикетке или в списке цеха: проложенные провода по номеру, точке подключения, устройству или ID из списков для станков обработки проводов и элементы шкафа по обозначению устройства или артикулу
 Fingerprint of the message as shown by check	Отпечаток сообщения, как показывает check
 First address of the subnet, e.g. 192.168.0.0	Первый адрес подсети, например 192.168.0.0
 First byte of the inputs (and outputs)	Первый байт входов (и выходов)
@@ -673,6 +674,9 @@ Left side bayed (no side panel)	Левая сторона пристыкован
 Length added at each cable end in metres	Запас на каждом конце кабеля в метрах
 Length added to each cable end in mm	Длина, прибавляемая к каждому концу кабеля, в мм
 Length from the node to the device in metres	Длина от узла до устройства в метрах
+Length from which an edge of a cutout gets one holding tab, mm	Длина, начиная с которой кромка выреза получает одну удерживающую перемычку, мм
+Length from which an edge of a cutout gets three holding tabs, mm	Длина, начиная с которой кромка выреза получает три удерживающие перемычки, мм
+Length from which an edge of a cutout gets two holding tabs, mm	Длина, начиная с которой кромка выреза получает две удерживающие перемычки, мм
 Length in metres	Длина в метрах
 Length in metres (default from the node positions)	Длина в метрах (по умолчанию по положениям узлов)
 Length in mm (action length)	Длина в мм (действие length)
@@ -1185,7 +1189,7 @@ Product (-) the region gives; empty = inherited	Изделие (-), задава
 Product filter (-)	Фильтр продукта (-)
 Production status	Состояние производства
 Profile name, e.g. SAP	Имя профиля, например SAP
-Program format: iso, heidenhain, punch or csv	Формат программы: iso, heidenhain, punch или csv
+Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)	Формат программы: iso, heidenhain, punch, csv или template (как указывает шаблон станка)
 Programs	Программы
 Progress (%)	Ход выполнения (%)
 Project checks	Проверки проекта
@@ -1563,6 +1567,7 @@ The key of the project in the record of this computer, under which the numbers g
 The kind of the item, e.g. part, symbol or title_block	Вид элемента, например part, symbol или title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Схема маркировки {} выбрана для экспорта маркировки: после этого изменения её не будет ни в одном стандарте проекта
 The length must not be negative	Длина не может быть отрицательной
+The lengths for one, two and three holding tabs must not fall	Длины для одной, двух и трёх удерживающих перемычек не должны уменьшаться
 The library items of the project with their IDs and content hashes	Элементы библиотеки проекта с их ID и хешами содержимого
 The line of a crossing is vertical or horizontal, not {}	Линия пересечения – vertical или horizontal, а не {}
 The linked file, relative to the project folder or absolute	Связанный файл, относительно папки проекта или абсолютный
@@ -1587,6 +1592,7 @@ The point is the active one of its safety channel pair	Точка являетс
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Точки его осевой линии в плане помещения (x, z в mm), от начала до выхода; без указания: от середины помещения до его двери
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Потенциал проходит через полюсы (1 к 2, 3 к 4, N к N'): провода после них получают его цвет и сечение; если не указано, как в шаблоне функции
 The program as Structured Text	Программа в виде структурированного текста
+The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Шаблон формата программы: настройки, затем разделы со строками, например [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] и [footer], с подстановками в фигурных скобках; пусто: формат ISO для начала
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Папка проекта (или её манифест) или папка библиотеки, в которую отправить; по умолчанию: основная библиотека проекта (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	В проекте нет схемы проверки {}, и её нельзя прочитать как файл: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	У проекта нет буквенных кодов: выберите систему или задайте коды классов
@@ -1603,6 +1609,7 @@ The report scheme {} is used by {}: after this change no standard of the project
 The report {} has no column with device tags	В отчёте {} нет столбца с обозначениями устройств
 The rotation must be 0, 90, 180 or 270	Поворот должен быть 0, 90, 180 или 270
 The rung numbers start with the page name (page 20: 2001)	Номера ступеней начинаются с имени листа (лист 20: 2001)
+The scanned or typed code	Отсканированный или введённый код
 The scheme names columns the report does not have: {}	Схема называет столбцы, которых нет в отчёте: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Сегменты по порядку: объекты с ключом key (сегмент points сравнивается с точками подключения элемента), отображаемым именем name (по умолчанию имя поставляемого сегмента с этим ключом) и шагом step новых номеров (по умолчанию 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Доля дневного света, которую загрязнение оставляет на стекле окон, больше 0 до 1 (по умолчанию 0.9)
@@ -1776,6 +1783,7 @@ Which line the position is on: top (first), middle or bottom (last)	На как�
 Who accepted it	Кто принял сообщение
 Whole words only	Только слова целиком
 Width in mm	Ширина в мм
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Ширина удерживающих перемычек, которые держат деталь фрезеруемого выреза в листе, мм; 0: нет
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Ширина букв относительно их обычной ширины, 0,1 … 10 (0,8: узкий шрифт; по умолчанию 1)
 Width of the path in mm (default 50)	Ширина пути в мм (по умолчанию 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Ширина пути в mm, от 500 до 2000 (по умолчанию 1000)

@@ -459,7 +459,10 @@ pasante*. Una página *Patrón de taladrado* de una
 envolvente (*Nueva página de patrón de taladrado*,
 `add_page kind=drilling enclosure=+CAB1`) dibuja sus caras con sus taladros y recortes a
 una misma escala, acotados desde esa esquina, y al lado los tipos de taladros y recortes
-con su número.
+con su número. El informe *Leyenda de recortes* (`cutout_legend`) lista solo los recortes, cada
+uno con su letra en esa página, su forma, su centro desde la esquina inferior izquierda de la
+cara, su ancho y su alto antes del giro, su radio de esquina, su giro y el elemento para el que
+es.
 
 Una puerta doble (ver [Puerta del armario](#puerta-del-armario)) se taladra hoja por
 hoja: el informe, la página y los *Datos CN* toman cada hoja como una chapa propia,
@@ -491,6 +494,17 @@ herramienta más gruesa que entra en las esquinas; una punzonadora los mordisque
 redondo o toma el punzón rectangular del tamaño. Si todas las herramientas son demasiado
 gruesas para el radio de esquina, el plan y la comprobación dicen qué radio reciben.
 
+La pieza de un recorte fresado se suelta al final del corte y puede atascar la herramienta. La
+estrategia puede mantenerla en la chapa con puentes de sujeción: indique su anchura y las longitudes
+a partir de las cuales un borde recibe uno, dos o tres
+(`machining_strategy tab_width=2 one_tab_from=100`). La herramienta se levanta sobre cada puente, que
+conserva el grosor de la chapa y se quita a mano. Un cuarto de círculo cuenta como un borde. Si menos
+de tres puentes sujetaran una pieza, cada uno de esos bordes recibe uno más, para que no se incline.
+El plan cuenta los puentes (`tabs`) y nombra un recorte cuya pieza no pueden sujetar, porque es
+demasiado estrecha, se divide en partes o solo tendría puentes en un borde: se corta sin puentes. Los
+programas de las punzonadoras no tienen ninguno, y la lista CSV solo los cuenta: una máquina que la
+lee debe dejar los puentes por sí misma.
+
 Para una máquina que lee un dibujo, el comando `nc_dxf_settings` fija cómo se escriben los
 datos CN de las chapas en DXF y DWG (en el editor: *Plugins › Comandos de plugin*): la capa y
 el color del contorno, los taladros, las roscas, los espárragos soldados y los recortes
@@ -511,7 +525,38 @@ manual. La estrategia puede tomar en su lugar la herramienta menor o mayor sigui
 rosca ni para los recortes. Las excepciones de una máquina dicen qué broca o punzón redondo hace
 los taladros y recortes redondos de un diámetro
 (`set_cnc_machine id=drill_mill_iso exceptions="4.1 T4"`), también un taladro previo. El plan
-nombra cada taladro hecho con otro tamaño (`other_size` de `machining_plan`).
+nombra cada taladro hecho con otro tamaño (`other_size` de `machining_plan`
+y de cada programa del paquete de fabricación).
+
+Una máquina cuyo control quiere otra cosa recibe un formato de programa propio
+(`set_cnc_machine dialect=template template="…"`), que empieza con el formato ISO como ejemplo. La
+plantilla es un texto: ajustes y después una sección de líneas para cada paso. Las líneas con `#` antes de
+la primera sección son comentarios; en una sección, cada línea se escribe en el programa.
+
+| Ajustes | |
+| --- | --- |
+| `extension` | extensión de los archivos |
+| `decimals` | de 2 a 6, 3 por defecto |
+| `trailing_zeros`, `whole_point`, `plus_sign` | `yes` o `no`: `10.000`, `10.`, `+10` para las coordenadas |
+| `line_end` | `lf` o `crlf` |
+| `line_numbers`, `line_prefix` | paso de los números de línea (0: ninguno) y el texto que los precede |
+
+| Secciones | Marcadores |
+| --- | --- |
+| todas | `{enclosure}`, `{sheet}`, `{width}`, `{height}`, `{thickness}`, `{depth}` (1 mm por debajo de la chapa) |
+| `[header]`, `[footer]` | |
+| `[tool]`, `[drill_end]`, `[tap_end]`, `[mill_end]` | `{tool}`, `{tool_name}`, `{diameter}`, `{speed}`, `{feed}`, `{plunge}` |
+| `[drill]`, `[drill_next]`, `[punch]`, `[punch_turned]`, `[mill_start]`, `[line]`, `[mill_lift]` | los de `[tool]`, y `{x}`, `{y}`, `{item}`, `{seq}` |
+| `[tap]`, `[tap_next]` | los de `[drill]`, y `{thread}`, `{pitch}`, `{tap_feed}` |
+| `[arc_cw]`, `[arc_ccw]` | los de `[drill]`, y el centro: `{i}`, `{j}` desde el inicio del arco o `{cx}`, `{cy}` |
+| `[manual]` | `{x}`, `{y}`, `{item}`, `{seq}`, `{text}`: el trabajo que se hace a mano |
+
+`[mill_lift]` lleva la herramienta por encima de un puente de sujeción; sin ella, el corte termina y
+vuelve a empezar detrás del puente. Un marcador en mayúsculas escribe su valor en mayúsculas, y `{{` es una
+llave. Aquello para lo que una plantilla no tiene sección se deja al trabajo manual, y el plan lo nombra.
+Una plantilla con un ajuste, una sección o un marcador desconocidos, un movimiento sin su posición o un
+arco sin su centro se rechaza. Nada comprueba si la máquina entiende las líneas: pruebe primero una
+plantilla nueva sin pieza.
 
 ## Cableado virtual y grados de llenado de las canaletas
 

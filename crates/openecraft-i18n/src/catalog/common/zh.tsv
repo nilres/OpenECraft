@@ -259,6 +259,7 @@ Face	面
 Failed	失败
 Fastening	紧固
 Favorites	收藏夹
+Ferrule	冷压端子
 Field	字段
 Field cables	现场电缆
 Field wiring	现场接线
@@ -428,7 +429,9 @@ Main	主
 Main earthing busbar (device) it is connected to; empty: none	所连接的总接地母线（设备）；空：无
 Main earthing terminal	总接地端子
 Main equipotential bonding (Ω)	总等电位联结 (Ω)
+Main function	主功能
 Maintenance factor	维护系数
+Manual	手册
 Manufacturer	制造商
 Manufacturers	制造商
 Manufacturing	制造
