@@ -630,7 +630,8 @@ pub fn opened_terminals(prj: &Project) -> impl Iterator<Item = (usize, &SymbolIn
 
 /// The nets as they are drawn: `nl`, the netlist of `prj` with the terminals bridged, with those open that are drawn
 /// open. The one place that decides who sees a terminal open: windows, lists of nets and potentials, terminal and
-/// connection reports ask for it. The calculations of protection, cable sizing, loads and short circuit do not: they
+/// connection reports ask for it, pane, export and report of one thing alike. What names something does not: the numbers
+/// and data of wires, the labels on the sheets and the tags of a PLC stay when a terminal is opened. The calculations of protection, cable sizing, loads and short circuit do not: they
 /// reckon with every terminal closed (roadmap F08.8).
 pub fn as_drawn<'a>(prj: &Project, nl: &'a Netlist) -> std::borrow::Cow<'a, Netlist> {
     match opened_terminals(prj).next() {

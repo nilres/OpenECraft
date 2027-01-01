@@ -120,9 +120,10 @@ points de raccordement* a deux points de serrage de chaque côté : un conducteu
 le plan de bornes nomme les deux conducteurs d'un côté.
 
 **Bornes ouvertes et fermées** (fenêtre des borniers, *Ouvrir les bornes* / *Fermer les bornes* pour les lignes marquées ; `set_terminals_open`) : une borne de
-sectionnement, de commutation ou à fusible peut être ouverte. Ses deux côtés sont alors des réseaux séparés : quand un fil est mis en évidence, dans les
-potentiels de la fenêtre des borniers, dans les rapports de potentiels, de connexions et de connecteurs et dans les définitions de rapport sur les réseaux, connexions,
-bornes et points API, et les numéros de fil ne la traversent pas. Le dessin la marque d'une croix, le plan de bornes de *(ouvert)* après le texte de fonction.
+sectionnement, de commutation ou à fusible peut être ouverte. Ses deux côtés sont alors des réseaux séparés : quand un fil est mis en évidence,
+dans les fenêtres des borniers, des connecteurs et de l'API, les tables, les brochages des connecteurs et les rapports et
+définitions de rapport sur les mêmes objets. **Ce qui nomme quelque chose reste** : les numéros de fil, les couleurs et les sections, le potentiel écrit à un fil sur la
+feuille et les variables d'un export API ne changent pas. La fenêtre des potentiels, la simulation, l'inspection et les fichiers d'échange voient la borne fermée. Le dessin la marque d'une croix, le plan de bornes de *(ouvert)* après le texte de fonction.
 **Les calculs la considèrent fermée**, comme en service : protection, dimensionnement des câbles, charges, court-circuit, sélectivité et circuits de
 l'installation. Leurs rapports nomment les bornes ouvertes dans une ligne à part, et le contrôle du projet liste chacune d'elles.
 

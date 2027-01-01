@@ -119,9 +119,10 @@ cada lado: un conductor en cada uno, el plano de bornas nombra los dos conductor
 lado.
 
 **Bornes abiertos y cerrados** (ventana de regletas, *Abrir los bornes* / *Cerrar los bornes* para las filas marcadas; `set_terminals_open`): un borne de
-seccionamiento, de conmutación o con fusible puede estar abierto. Sus dos lados son entonces redes separadas: al resaltar un hilo, en los potenciales de la
-ventana de regletas, en los informes de potenciales, conexiones y conectores y en las definiciones de informe sobre redes, conexiones, bornes y puntos de PLC, y los
-números de hilo no lo atraviesan. El dibujo lo marca con una cruz, el plano de bornes con *(abierto)* tras el texto de función.
+seccionamiento, de conmutación o con fusible puede estar abierto. Sus dos lados son entonces redes separadas: al resaltar un hilo,
+en las ventanas de regletas, conectores y PLC, las tablas, los pinouts de los conectores y los informes y definiciones de
+informe sobre lo mismo. **Lo que nombra algo se conserva**: los números de hilo, los colores y las secciones, el potencial escrito junto a un hilo en la hoja y las
+variables de una exportación de PLC no cambian. La ventana de potenciales, la simulación, la inspección y los archivos de intercambio ven el borne cerrado. El dibujo lo marca con una cruz, el plano de bornes con *(abierto)* tras el texto de función.
 **Los cálculos lo toman como cerrado**, como en servicio: protección, dimensionado de cables, cargas, cortocircuito, selectividad y los circuitos de
 la instalación. Sus informes nombran los bornes abiertos en una fila propia, y la comprobación del proyecto lista cada uno.
 
