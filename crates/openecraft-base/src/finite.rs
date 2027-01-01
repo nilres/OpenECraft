@@ -1,33 +1,33 @@
 //! Finds the numbers no file can hold: JSON has no NaN and no infinity, both are written as `null`, which no number
-//! field reads.
+//! field reads. The same walk finds the numbers beyond the limits of a project ([`crate::limits`]).
 
 use serde::ser::{self, Serialize};
 use std::fmt::{self, Display, Write};
 
 /// The path of the first number in `value` that is not finite (`pages[1].symbols[0].pos.x`), as the fields are written.
 pub fn first_not_finite<T: Serialize + ?Sized>(value: &T) -> Option<String> {
-    let mut look = Look { path: Vec::new(), found: Vec::new(), all: false, skip: &[], places: None };
+    let mut look = Look { path: Vec::new(), found: Vec::new(), all: false, skip: &[], places: None, beyond: None };
     _ = value.serialize(&mut look);
     look.found.pop()
 }
 
 /// The paths of all numbers in `value` that are not finite.
 pub fn all_not_finite<T: Serialize + ?Sized>(value: &T) -> Vec<String> {
-    let mut look = Look { path: Vec::new(), found: Vec::new(), all: true, skip: &[], places: None };
+    let mut look = Look { path: Vec::new(), found: Vec::new(), all: true, skip: &[], places: None, beyond: None };
     _ = value.serialize(&mut look);
     look.found
 }
 
 /// [`all_not_finite`], each with whether it is negative.
 pub fn all_not_finite_signed<T: Serialize + ?Sized>(value: &T) -> Vec<(String, bool)> {
-    let mut look = Look { path: Vec::new(), found: Vec::new(), all: true, skip: &[], places: Some(Vec::new()) };
+    let mut look = Look { path: Vec::new(), found: Vec::new(), all: true, skip: &[], places: Some(Vec::new()), beyond: None };
     _ = value.serialize(&mut look);
     look.found.into_iter().zip(look.places.unwrap_or_default().into_iter().map(|(_, negative)| negative)).collect()
 }
 
 /// [`all_not_finite`] without looking into the fields named `skip`, at whatever depth they stand.
 pub fn all_not_finite_beside<T: Serialize + ?Sized>(value: &T, skip: &'static [&'static str]) -> Vec<String> {
-    let mut look = Look { path: Vec::new(), found: Vec::new(), all: true, skip, places: None };
+    let mut look = Look { path: Vec::new(), found: Vec::new(), all: true, skip, places: None, beyond: None };
     _ = value.serialize(&mut look);
     look.found
 }
@@ -35,7 +35,7 @@ pub fn all_not_finite_beside<T: Serialize + ?Sized>(value: &T, skip: &'static [&
 /// `value` as JSON with a number too large for its field where one is not finite, which reads back as infinite through
 /// [`serde_json::Value`] with its sign; none when it has no such number or cannot be written.
 pub fn json_with_odd<T: Serialize + ?Sized>(value: &T) -> Option<serde_json::Value> {
-    let mut look = Look { path: Vec::new(), found: Vec::new(), all: true, skip: &[], places: Some(Vec::new()) };
+    let mut look = Look { path: Vec::new(), found: Vec::new(), all: true, skip: &[], places: Some(Vec::new()), beyond: None };
     value.serialize(&mut look).ok()?;
     let places = look.places.filter(|places| !places.is_empty())?;
     let mut json = serde_json::to_value(value).ok()?;
@@ -72,11 +72,48 @@ pub const TOO_LARGE: f64 = 1e300;
 pub fn first_brought<T: Serialize + ?Sized>(before: Option<&T>, after: &T) -> Option<String> {
     let first = first_not_finite(after)?;
     let Some(before) = before else { return Some(first) };
-    let mut had = all_not_finite(before).iter().map(|path| field_of(path)).collect::<Vec<_>>();
-    all_not_finite(after).into_iter().find(|path| {
+    let mut had = Had::of(&all_not_finite(before));
+    all_not_finite(after).into_iter().find(|path| !had.take(path))
+}
+
+/// A number beyond its limit ([`crate::limits`]).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Beyond {
+    pub path: String,
+    pub value: f64,
+    /// The largest amount its field takes.
+    pub most: f64,
+}
+
+/// The first number of `after` beyond its limit that `before` had not in such a field, as [`first_brought`].
+pub fn first_beyond<T: Serialize + ?Sized>(before: Option<&T>, after: &T) -> Option<Beyond> {
+    let found = all_beyond(after);
+    if found.is_empty() {
+        return None;
+    }
+    let mut had = Had::of(&before.map(all_beyond).unwrap_or_default().into_iter().map(|b| b.path).collect::<Vec<_>>());
+    found.into_iter().find(|b| !had.take(&b.path))
+}
+
+fn all_beyond<T: Serialize + ?Sized>(value: &T) -> Vec<Beyond> {
+    let mut look = Look { path: Vec::new(), found: Vec::new(), all: true, skip: &[], places: None, beyond: Some(Vec::new()) };
+    _ = value.serialize(&mut look);
+    look.beyond.unwrap_or_default()
+}
+
+/// The fields a value had odd numbers in, each as often as it had one.
+struct Had(Vec<String>);
+
+impl Had {
+    fn of(paths: &[String]) -> Had {
+        Had(paths.iter().map(|path| field_of(path)).collect())
+    }
+
+    /// Whether one of them stood in the field of `path`; it counts once.
+    fn take(&mut self, path: &str) -> bool {
         let field = field_of(path);
-        had.iter().position(|had| *had == field).map(|i| had.swap_remove(i)).is_none()
-    })
+        self.0.iter().position(|had| *had == field).map(|i| self.0.swap_remove(i)).is_some()
+    }
 }
 
 /// `path` without the places in its lists.
@@ -104,10 +141,16 @@ struct Look {
     skip: &'static [&'static str],
     /// The places found and whether the number is negative, where they are asked for.
     places: Option<Vec<(Vec<Step>, bool)>>,
+    /// The numbers beyond their limits, where these are asked for instead of those that are not finite.
+    beyond: Option<Vec<Beyond>>,
 }
 
 impl Look {
     fn number(&mut self, v: f64) -> Result<(), Stop> {
+        if self.beyond.is_some() {
+            self.limit(v);
+            return Ok(());
+        }
         if v.is_finite() {
             return Ok(());
         }
@@ -116,6 +159,19 @@ impl Look {
         }
         self.found.push(self.text());
         if self.all { Ok(()) } else { Err(Stop::Found) }
+    }
+
+    /// Notes `v` when it is beyond the limit of its field: the last name on the way to it (`points[3][0]`: `points`).
+    fn limit(&mut self, v: f64) {
+        let name = self.path.iter().rev().find_map(|step| match step {
+            Step::Field(name) => Some(*name),
+            Step::Key(name) => Some(name.as_str()),
+            Step::Index(_) => None,
+        });
+        if let Some(most) = name.and_then(|name| crate::limits::exceeded(name, v)) {
+            let path = self.text();
+            self.beyond.get_or_insert_default().push(Beyond { path, value: v, most });
+        }
     }
 
     fn text(&self) -> String {
@@ -187,8 +243,12 @@ impl<'a> ser::Serializer for &'a mut Look {
     type SerializeStructVariant = Items<'a>;
 
     nothing!(serialize_bool: bool, serialize_i8: i8, serialize_i16: i16, serialize_i32: i32, serialize_i64: i64, serialize_u8: u8,
-        serialize_u16: u16, serialize_u32: u32, serialize_u64: u64, serialize_char: char, serialize_str: &str, serialize_bytes: &[u8],
+        serialize_u16: u16, serialize_u64: u64, serialize_char: char, serialize_str: &str, serialize_bytes: &[u8],
         serialize_unit_struct: &'static str);
+
+    fn serialize_u32(self, v: u32) -> Result<(), Stop> {
+        self.number(f64::from(v))
+    }
 
     fn serialize_f32(self, v: f32) -> Result<(), Stop> {
         self.number(f64::from(v))

@@ -477,12 +477,16 @@ fn inspection_data_rows(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Row>
     out
 }
 
-/// A number typed into a cell (`1,5` or `1.5`; empty is 0).
-fn number(value: &str) -> Result<f32, String> {
+/// A price or length typed into a cell of `column` (`1,5` or `1.5`; empty is 0): not negative.
+fn amount(column: &'static str, value: &str) -> Result<f32, String> {
     if value.is_empty() {
         return Ok(0.0);
     }
-    value.replace(',', ".").parse::<f32>().ok().filter(|v| v.is_finite()).ok_or(()).map_err(|_| tr_fmt!("Not a number: {}", value))
+    let v = value.replace(',', ".").parse::<f32>().ok().filter(|v| v.is_finite()).ok_or_else(|| tr_fmt!("Not a number: {}", value))?;
+    if v < 0.0 {
+        return Err(tr_fmt!("{} must not be negative", tr(column)));
+    }
+    Ok(v.abs())
 }
 
 /// Sets a text field; whether it changed.
@@ -511,6 +515,7 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
     if !c.editable {
         return Err(tr_fmt!("Column {} cannot be changed", tr(c.name)));
     }
+    let name = c.name;
     let value = value.trim();
     match kind {
         TableKind::Devices => {
@@ -724,7 +729,7 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
                 2 => set_text(&mut c.cores, value),
                 3 => set_text(&mut c.cross_section, value),
                 4 => {
-                    let v = number(value)?;
+                    let v = amount(name, value)?;
                     let changed = (c.length - v).abs() > f32::EPSILON;
                     c.length = v;
                     changed
@@ -780,7 +785,7 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
                 3 => set_text(&mut part.supplier, value),
                 4 => set_text(&mut part.order_number, value),
                 5 => {
-                    let v = number(value)?;
+                    let v = amount(name, value)?;
                     let currency = if currency.is_empty() { part.currency.clone() } else { currency };
                     let changed = (part.price_in(&currency).unwrap_or_default().price - v).abs() > f32::EPSILON;
                     part.set_price_in(&currency, v);

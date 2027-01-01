@@ -369,6 +369,12 @@ fn sources_of_selv_pelv_and_separation() {
     let ss = sources(&k.prj);
     assert_eq!((ss[0].verdict, ss[0].result.measure.as_str()), (Verdict::Passed, "selv"));
     assert_eq!((ss[1].verdict, ss[1].failed.as_slice()), (Verdict::Failed, &["measure".to_string()][..]), "230 V is no PELV");
+    // The limit is one of the size of the voltage.
+    let supply = k.prj.parts.iter().position(|p| p.voltage == "230 V / 24 V DC").unwrap();
+    k.prj.parts[supply].voltage = "230 V / -220 V DC".into();
+    let ss = sources(&k.prj);
+    assert_eq!((ss[0].voltage, ss[0].verdict, ss[0].failed.as_slice()), (Some(220.0), Verdict::Failed, &["measure".to_string()][..]), "-220 V is no SELV");
+    k.prj.parts[supply].voltage = "230 V / 24 V DC".into();
     set_source(&mut k.prj, "-T2", SourceField::Measure, "Electrical separation").unwrap();
     set_source(&mut k.prj, "-T2", SourceField::InsulationVoltage, "250").unwrap();
     set_source(&mut k.prj, "-T2", SourceField::Insulation, "0.8").unwrap();

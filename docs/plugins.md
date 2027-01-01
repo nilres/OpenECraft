@@ -607,7 +607,11 @@ parameter (`path`, `output`, `folder`, `target`, `base`, `template`, …), so de
 only called like one. A host before it ignores `file`.
 
 A number beyond the range of a 32-bit float (about ±3.4e38) is refused, at any depth of a
-parameter: most fields of a project could not hold it.
+parameter: most fields of a project could not hold it. So is an absurd number under a name that
+tells what it measures, at any depth too: over 1,000,000 for `count`, `columns` and `rows`, over
+1,000,000,000 for `start` and `step`, beyond ±10,000,000 for sizes and distances (`width`,
+`length`, `distance`, …) and beyond ±10,000,000,000 for places (`x`, `y`, `z`, `points`, …). A
+number parameter that declares a `maximum` has only that one.
 
 A device model of `device_models` is data: the `symbols` (keys) it stands for, the
 `kind` of function as in the parts (`Coil`, `Signal`, `No`, …), the `drive` (`none`,

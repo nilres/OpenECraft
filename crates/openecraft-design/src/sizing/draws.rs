@@ -132,6 +132,10 @@ pub(super) struct Found<'a> {
     pub apart: BTreeSet<&'a str>,
     pub elsewhere: Vec<Draw<'a>>,
     pub unclear: bool,
+    /// The connections of the cable, from the end that feeds it to the other.
+    pub entered: HashSet<(PinRef, PinRef)>,
+    /// The connections of further cables the walk went over, in its direction.
+    pub crossed: HashSet<(PinRef, PinRef)>,
 }
 
 impl<'a> Found<'a> {
@@ -152,7 +156,7 @@ impl<'a> Found<'a> {
     }
 
     /// What counts on one core.
-    fn counted(&self, core: Core<'a>, value: impl Fn(&Draw<'a>, f32) -> f32) -> Vec<(&Draw<'a>, f32)> {
+    pub fn counted(&self, core: Core<'a>, value: impl Fn(&Draw<'a>, f32) -> f32) -> Vec<(&Draw<'a>, f32)> {
         let on = |outlet: bool| self.draws.iter().filter(move |d| d.outlet == outlet && !d.limit && d.cores.contains(&core));
         let mut counted: Vec<(&Draw, f32)> = on(false).map(|d| (d, d.current)).collect();
         let fixed: f32 = counted.iter().map(|x| x.1).sum();
@@ -237,6 +241,8 @@ impl<'a> Found<'a> {
         self.apart.extend(other.apart);
         add(&mut self.elsewhere, other.elsewhere);
         self.ahead.extend(other.ahead);
+        self.entered.extend(other.entered);
+        self.crossed.extend(other.crossed);
         add(&mut self.draws, other.draws);
         add(&mut self.limits, other.limits);
         add(&mut self.against, other.against);
@@ -323,6 +329,8 @@ pub(super) struct Search<'a> {
     /// The first cable of each designation.
     defined: HashMap<&'a str, &'a Cable>,
     joined: &'a Joined<'a>,
+    /// The connections of all cables, in both directions.
+    cabled: HashSet<(PinRef, PinRef)>,
     turned: &'a FeedSides,
     /// The tables of the NFPA the motors take their current from.
     us: Option<&'static Tables>,
@@ -343,6 +351,8 @@ pub(super) struct Search<'a> {
     apart: OnceCell<HashMap<PinRef, Vec<PinRef>>>,
     /// The loads at the other drawings of a terminal are looked for right now.
     aside: Cell<bool>,
+    /// The walk goes on behind protective devices ([`Search::behind_devices`]).
+    past: Cell<bool>,
     sources: OnceCell<Sources<'a>>,
     /// The symbols of each device.
     places: OnceCell<HashMap<&'a str, Vec<(usize, usize)>>>,
@@ -449,9 +459,18 @@ impl<'a> Search<'a> {
         prj.cables.iter().for_each(|c| _ = defined.entry(&c.tag).or_insert(c));
         let of_supplies = prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| &p.symbols).flat_map(|s| (0..s.pins.len()).filter(|&i| supply_minus(prj, s, i)).map(|i| (s.id, i)));
         let minus = of_supplies.filter_map(|at| nl.pin_net.get(&at).copied()).collect();
-        let mut out = Search { prj, cables, boxes, defined, joined, turned, us, nl, open, supplied: HashSet::new(), minus, mains: OnceCell::new(), by_page: OnceCell::new(), again: OnceCell::new(), apart: OnceCell::new(), aside: Cell::new(false), sources: OnceCell::new(), places: OnceCell::new(), within: RefCell::default(), fed: RefCell::default(), outlets: RefCell::default(), loads: RefCell::default(), last: RefCell::default(), ring: Cell::new(false) };
+        let cabled = conns.iter().filter(|c| !c.cable.is_empty()).flat_map(|c| [(c.a, c.b), (c.b, c.a)]).collect();
+        let mut out = Search { prj, cables, boxes, defined, joined, cabled, turned, us, nl, open, supplied: HashSet::new(), minus, mains: OnceCell::new(), by_page: OnceCell::new(), again: OnceCell::new(), apart: OnceCell::new(), aside: Cell::new(false), past: Cell::new(false), sources: OnceCell::new(), places: OnceCell::new(), within: RefCell::default(), fed: RefCell::default(), outlets: RefCell::default(), loads: RefCell::default(), last: RefCell::default(), ring: Cell::new(false) };
         out.supplied = open.nets.iter().enumerate().filter(|(_, n)| n.pins.iter().any(|p| out.feeds(*p))).map(|x| x.0).collect();
         out
+    }
+
+    /// [`Search::behind`] with the loads behind protective devices too.
+    pub fn behind_devices(&self, tag: &'a str, on: &[&'a Connection]) -> Found<'a> {
+        self.past.set(true);
+        let found = self.behind(tag, on);
+        self.past.set(false);
+        found
     }
 
     /// The loads behind the cable `tag` with the connections `on`.
@@ -478,7 +497,12 @@ impl<'a> Search<'a> {
         for c in &starts {
             let cut: Cut = on.iter().filter(|k| [(c.a, c.b), (c.b, c.a)].contains(&(k.a, k.b))).flat_map(|k| [(k.a, k.b), (k.b, k.a)]).collect();
             let core = self.core(c);
-            let side = |at: PinRef, fed: bool| self.walk(Start { at, other: if at == c.a { c.b } else { c.a }, cut: &cut, tag, core, fed });
+            let side = |at: PinRef, fed: bool| {
+                let other = if at == c.a { c.b } else { c.a };
+                let mut found = self.walk(Start { at, other, cut: &cut, tag, core, fed });
+                found.0.entered.insert((other, at));
+                found
+            };
             let drawn = self.drawn_side(c);
             let from = |p: PinRef| if drawn == Some(p) { Some(Feed { rated: None, neutral: false, known: true, protected: false }) } else { self.fed_from(p, &cut, c) };
             let (from_a, from_b) = (from(c.a), from(c.b));
@@ -504,6 +528,7 @@ impl<'a> Search<'a> {
                     // Fed from both sides it is not assumed.
                     both.assumed = !told;
                     both.undirected = known;
+                    (less.entered, less.crossed) = Default::default();
                     both.take(less);
                     (both, na || nb)
                 }
@@ -828,13 +853,17 @@ impl<'a> Search<'a> {
             step(1);
             let s = self.symbol(p);
             if is_box(self.prj, s) {
+                let known = cables.len();
                 if !boxes.contains(&s.tag.as_str()) && !self.junction_box(&s.tag, by, &mut cables, &mut todo) {
                     out.open.insert((Open::Behind, &s.tag));
                 }
+                // The cables that start there: their data tell the direction.
+                out.crossed.extend(cables[known..].iter().flat_map(|t| self.conns(t)).flat_map(|c| [(c.a, c.b), (c.b, c.a)]));
                 boxes.push(&s.tag);
                 continue;
             }
             self.joints(p, from.cut, &mut next);
+            out.crossed.extend(next.iter().map(|q| (p, *q)).filter(|(p, q)| self.cabled.contains(&(*p, *q)) && !seen.contains(q)));
             if let Some(on) = self.apart.get().and_then(|a| a.get(&p)).filter(|_| !self.aside.get()) {
                 apart.insert(&s.tag);
                 others.extend(on);
@@ -1109,7 +1138,7 @@ impl<'a> Search<'a> {
             if back {
                 return End::Nothing;
             }
-            if protective {
+            if protective && !self.past.get() {
                 return self.limit(s, p, by, from).map_or(End::Open(Open::Behind), End::Limit);
             }
             next.push(q);
@@ -1194,6 +1223,12 @@ impl<'a> Search<'a> {
     fn returns(&self, p: PinRef) -> bool {
         use crate::model::potentials::PotentialKind::{DcMinus, Pe, N};
         self.on_minus(p) || self.nl.pin_net.get(&(self.symbol(p).id, p.pin)).map(|&n| &self.nl.nets[n]).is_some_and(|n| matches!(crate::potentials::net_kind(self.prj, crate::potentials::common_name(self.prj, n).unwrap_or(&n.name)), N | DcMinus | Pe))
+    }
+
+    /// The connections are on three phases.
+    pub fn on_three_phases(&self, on: &[&Connection]) -> bool {
+        let mains = self.mains.get_or_init(|| crate::electrical::mains(self.prj, self.nl));
+        on.iter().filter_map(|c| mains.get(self.nl.pin_net.get(&(self.symbol(c.a).id, c.a.pin))?)).collect::<BTreeSet<_>>().len() >= 3
     }
 
     /// The phases a device is connected to: as the potentials tell, else three where three of its conductors are live.
@@ -1323,7 +1358,7 @@ impl<'a> Search<'a> {
     /// The voltage of the first potential on the cable `tag` that states one.
     pub fn potential(&self, tag: &str) -> Option<f32> {
         let of = self.cables.get(tag)?;
-        *of.potential.get_or_init(|| of.conns.iter().find_map(|c| self.prj.potential(&c.net).and_then(|d| parse_voltage(&d.voltage))))
+        *of.potential.get_or_init(|| of.conns.iter().find_map(|c| self.prj.potential(&c.net).and_then(|d| crate::units::voltage_size(&d.voltage))))
     }
 
     /// The connections of the cable `tag`.
@@ -1356,7 +1391,7 @@ pub(super) fn beyond(prj: &Project, s: &SymbolInst, p: PinRef) -> Vec<PinRef> {
 /// The voltage of a contactor that cannot be that of its contacts: main contacts are not made for 24 V.
 fn of_coil_alone(p: &Part) -> bool {
     let main = |k: FnKind| matches!(k, FnKind::MainContact | FnKind::MainContacts3 | FnKind::MainContacts4);
-    p.functions.iter().any(|f| main(f.kind)) && parse_voltage(&p.voltage).is_some_and(|u| [12.0, 24.0, 48.0].contains(&u))
+    p.functions.iter().any(|f| main(f.kind)) && crate::units::voltage_size(&p.voltage).is_some_and(|u| [12.0, 24.0, 48.0].contains(&u))
 }
 
 /// The other connection points of the symbol of `p`.
