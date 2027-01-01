@@ -716,7 +716,7 @@ Drops the stored 3D topology of a harness; it is derived from the panel layout a
 EMC classes of the cables (drive output, analogue, power, signal, shield) and the EMC problems	Kaapelien EMC-luokat (käytön lähtö, analoginen, teho, signaali, suojavaippa) ja EMC-ongelmat
 EPLAN project export XML (PXF)	EPLAN-projektiviennin XML (PXF)
 EPLAN window macro XML	EPLAN-ikkunamakron XML
-Each cable keeps its identifying letters; otherwise all take those of the project	Kukin kaapeli säilyttää tunnuskirjaimensa; muuten kaikki saavat projektin tunnuskirjaimet
+Each cable keeps its identifying letters (on unless given); off, all take those of the project	Kukin kaapeli säilyttää tunnuskirjaimensa (päällä, ellei toisin anneta); pois päältä kaikki saavat projektin tunnuskirjaimet
 Each end of a dimension needs a place (x and y) or an item	Mitoituksen kumpikin pää tarvitsee paikan (x ja y) tai kohteen
 Earth electrode: its name	Maadoituselektrodi: sen nimi
 Earth rod: its length, mm (default 3000)	Maadoitussauva: sen pituus, mm (oletus 3000)
