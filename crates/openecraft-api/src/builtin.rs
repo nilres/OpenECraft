@@ -348,7 +348,7 @@ pub const TYPED: &[&str] = &[
     "list_standards", "set_standards", "pin_library_item", "copy_library_item", "remove_library_item", "set_library_master", "set_library_follow", "resolve_library_item", "adopt_standard_keys", "adopt_us_conventions",
     "set_integration_profile", "list_foreign_keys", "set_foreign_key", "remove_foreign_key", "list_import_schemes", "set_import_scheme", "remove_import_scheme", "list_export_profiles", "set_export_profile", "remove_export_profile", "import_kicad_board", "import_kicad_symbols",
     "add_rack", "mount_in_rack",
-    "preplanning", "add_segment", "set_segment", "remove_segment", "plan_device", "remove_planned_device", "refine_planned_device", "create_planning_object", "set_planning_level", "refinement_diff", "apply_refinement_update", "save_segment_template", "apply_segment_template",
+    "preplanning", "add_segment", "set_segment", "remove_segment", "plan_device", "remove_planned_device", "refine_planned_device", "create_planning_object", "set_planning_level", "refinement_diff", "apply_refinement_update", "save_segment_template", "set_segment_template", "apply_segment_template",
     "enclosure_climate", "size_wires",
     "set_report_block", "generate_report_blocks", "set_report_scheme", "remove_report_block", "detach_report_pages", "define_report", "delete_report", "move_report_column", "set_report_page", "continue_report_page", "list_report_tree", "update_report_level", "delete_report_level",
     "use_successor_parts",

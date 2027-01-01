@@ -12,7 +12,7 @@ use openecraft_core::engine::{self, FieldValue, Op, Origin, TypedOp};
 use openecraft_core::index::Index;
 use openecraft_core::macros::{self, MacroKind, MacroLibrary};
 use openecraft_core::model::Project;
-use openecraft_core::preplanning::{self as pp, Preplanning, State};
+use openecraft_core::preplanning::{self as pp, Preplanning, SegmentTemplate, State};
 use openecraft_i18n::{tr, tr_fmt};
 use serde_json::{json, Value};
 
@@ -49,6 +49,8 @@ pub struct PreplanningOut {
 pub enum Action {
     /// Adds a segment below the segment (id; `None`: at the top level).
     AddSegment(Option<u64>),
+    /// Adds a segment below the segment (id) from the template (name), with its values and devices.
+    AddFromTemplate(u64, String),
     /// Removes the segment with everything below it.
     RemoveSegment(u64),
     /// Adds a planned device to the segment.
@@ -221,7 +223,11 @@ fn edit<R>(session: &mut Session, command: &str, f: impl FnOnce(&mut Project) ->
 /// Does what the user asked for in the pane and shows its message or why it was refused.
 pub fn preplanning_action(session: &mut Session, plugins: &Plugins, st: &mut PreplanningUi, macros: &MacroLibrary, action: Action) {
     let done = match action {
-        Action::AddSegment(parent) => add_segment(session, plugins, parent).map(|id| {
+        Action::AddSegment(parent) => add_segment(session, plugins, parent, None).map(|id| {
+            st.selected = Some(id);
+            String::new()
+        }),
+        Action::AddFromTemplate(parent, template) => add_segment(session, plugins, Some(parent), Some(&template)).map(|id| {
             st.selected = Some(id);
             String::new()
         }),
@@ -261,12 +267,16 @@ fn insert_macro(session: &mut Session, plugins: &Plugins, lib: &MacroLibrary, pa
     super::plugins_ui::run_named(session, plugins, "insert_macro", json!({ "segment": path, "macro": text }))
 }
 
-/// Adds a segment below `parent` (`None`: at the top level) with the first free name; gives its id.
-fn add_segment(session: &mut Session, plugins: &Plugins, parent: Option<u64>) -> Result<u64, String> {
+/// Adds a segment below `parent` (`None`: at the top level) with the first free name, from a `template` if one is
+/// named; gives its id.
+fn add_segment(session: &mut Session, plugins: &Plugins, parent: Option<u64>, template: Option<&str>) -> Result<u64, String> {
     let prj = &session.prj;
     let mut args = json!({});
     if let Some(p) = parent {
         args["parent"] = path_of(prj, p)?.into();
+    }
+    if let Some(t) = template {
+        args["template"] = t.into();
     }
     let parent = parent.unwrap_or(0);
     let taken = |n: &str| prj.preplanning.segments.iter().any(|s| s.parent == parent && s.name == n);
@@ -275,6 +285,40 @@ fn add_segment(session: &mut Session, plugins: &Plugins, parent: Option<u64>) ->
     command(session, plugins, "add_segment", args)?;
     // The command refuses a name the parent has already: the new segment is the one of that name.
     session.prj.preplanning.segments.iter().find(|s| s.parent == parent && s.name == name).map(|s| s.id).ok_or_else(|| tr("Unknown segment").into())
+}
+
+/// The values new segments made from the template start with.
+fn template_presets(t: &mut SegmentTemplate, edited: &mut Edited, ui: &mut egui::Ui) {
+    ui.weak(tr("Values of new segments made from this template"));
+    egui::Grid::new("pp_presets").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
+        let fields: [(&str, &str, fn(&str) -> String); 3] = [("description", tr("Description"), trimmed), ("function", tr("Function (=)"), unsigned), ("location", tr("Location (+)"), unsigned)];
+        for (key, title, norm) in fields {
+            ui.label(title);
+            let now = t.presets.get(key).cloned().unwrap_or_default();
+            if let Some(text) = edited.text(typed_text(ui, ("pp_preset", &t.name, key), &now, norm, "", 200.0)) {
+                preset(t, key, norm(&text));
+            }
+            ui.end_row();
+        }
+        ui.label(tr("Level of detail"));
+        let mut level: u32 = t.presets.get("level").and_then(|l| l.parse().ok()).unwrap_or_default();
+        let r = ui.add(egui::DragValue::new(&mut level).range(0..=99));
+        edited.widget(&r, false);
+        edited.done |= r.drag_stopped();
+        if r.changed() {
+            preset(t, "level", if level == 0 { String::new() } else { level.to_string() });
+        }
+        ui.end_row();
+    });
+}
+
+/// Sets the preset `key` of a template; an empty value is none.
+fn preset(t: &mut SegmentTemplate, key: &str, value: String) {
+    if value.is_empty() {
+        t.presets.remove(key);
+    } else {
+        t.presets.insert(key.into(), value);
+    }
 }
 
 /// Generates the pages of the segment `root` (`None`: of all segments) as one undo step; gives the message.
@@ -459,11 +503,18 @@ pub fn preplanning_segment(session: &Session, st: &mut PreplanningUi, lib: &Macr
                 if ui.add_enabled(templates.contains(&st.template), egui::Button::new(tr("Apply"))).clicked() {
                     actions.push(Action::ApplyTemplate(id, st.template.clone()));
                 }
+                let add = ui.add_enabled(templates.contains(&st.template), egui::Button::new(tr("New sub-segment from template")));
+                if add.on_hover_text(tr("Adds a segment below this one with the preset values and the devices of the template")).clicked() {
+                    actions.push(Action::AddFromTemplate(id, st.template.clone()));
+                }
                 ui.add(openecraft_ui::ui_kit::text_field(ui, &mut st.template, 120.0).hint_text(tr("name")));
                 if ui.add_enabled(!st.template.trim().is_empty(), egui::Button::new(tr("Save as template"))).clicked() {
                     actions.push(Action::SaveTemplate(id, st.template.clone()));
                 }
             });
+            if let Some(t) = pre.templates.iter_mut().find(|t| t.name == st.template) {
+                template_presets(t, edited, ui);
+            }
         });
         // The macros with a pre-planning representation (roadmap 4.2).
         let planned: Vec<&str> = available.iter().filter(|m| m.representation_keys().contains(&macros::PREPLANNING)).map(|m| m.name.as_str()).collect();
