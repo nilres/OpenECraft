@@ -637,7 +637,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("plugs", &["frame", "model", "netlist", "ops", "parts", "placement_ops", "potentials", "symbols", "text"]),
     ("pinout", &["geom", "issue", "line", "model", "netlist", "parts", "plugs", "potentials", "render", "structure", "svg", "symbols"]),
     // issue, shortest: the routing rules and the search of the ways through the bundle (roadmap 2.42)
-    ("harness", &["analysis", "geom", "issue", "model", "netlist", "panel", "plugs", "production", "routing3d", "shortest", "symbols"]),
+    // parts, settings: what its material is counted in, and what of it the bill of materials has (2.42)
+    ("harness", &["analysis", "geom", "issue", "model", "netlist", "panel", "parts", "plugs", "production", "routing3d", "settings", "shortest", "symbols"]),
     ("nailboard", &["analysis", "geom", "harness", "model", "render", "svg", "symbols"]),
     ("marking", &["index", "model", "netlist", "panel", "strips", "structure", "xlsx"]),
     // the sizes of the ports and fittings from the parts of the devices (roadmap F17.11)

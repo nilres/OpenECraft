@@ -316,6 +316,7 @@ Harness data	线束数据
 Harness tag, e.g. -WH1	线束标识符，例如 -WH1
 Harness {} has no wires	线束 {} 没有导线
 Harnesses	线束
+Harnesses in the bill of materials	物料清单中的线束
 Heating	加热
 Height	高度
 Height above floor	离地高度
