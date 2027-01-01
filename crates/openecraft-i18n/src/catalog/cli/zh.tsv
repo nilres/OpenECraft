@@ -321,6 +321,7 @@ Vault user name (signs in)	Vault 用户名（用于登录）
 What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	副本包含的内容：full（默认）、without_reports、header（仅表头数据）或 interactive（表头数据和交互式页）
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	写入的内容：oec（项目文件）、oecproj（单独文件夹中的项目文件夹）、oecp（单独文件夹中的拆分项目）或 oecz（归档）；默认：按输出的扩展名
 Who creates the project (Created by)	项目的创建者 (创建者)
+With --parts_database, the imports of projects and EPLAN symbols use the manufacturers of this parts folder or JSON parts database	使用 --parts_database 时，项目和 EPLAN 符号的导入使用此部件文件夹或 JSON 部件数据库中的制造商
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	计算项目模板在给定参数下的值（额定电流、设定范围、部件），无需新建项目
 Workspace file (JSON, exported by the editor)	工作区文件（JSON，由编辑器导出）
 Workspace file to take the workspaces of	要从中获取工作区的工作区文件

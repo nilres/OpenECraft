@@ -20,7 +20,9 @@ Los parámetros de un importador (`Registry::importer_with`) son lo que el usuar
 elegir: el editor los pide antes de la importación, la línea de comandos los toma como
 `--options`. Un importador puede decir además lo que hay que saber de un archivo antes
 de importarlo (`Registry::notes`): el editor muestra estas frases sobre los parámetros,
-la línea de comandos con `import_project --inspect`. El plugin integrado
+la línea de comandos con `import_project --inspect`. Un importador que declara un parámetro opcional `manufacturers` de
+tipo `object` recibe en él los fabricantes modificados de la base de datos de artículos en uso
+(`{ "ACME": "Acme Controls", "GE": null }`); a nadie se le pregunta por él. El plugin integrado
 `project_imports` lee los proyectos de Elektroplanung (`.epr`), las exportaciones de proyecto de EPLAN
 (`.epj`) y los dibujos de Visio (`.vsdx`, `.vdx`); con `.epr` nombra también las hojas que no caben en su página.
 

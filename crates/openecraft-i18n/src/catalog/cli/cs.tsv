@@ -334,6 +334,7 @@ Vault user name (signs in)	Uživatelské jméno Vault (přihlásí se)
 What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Co kopie obsahuje: full (výchozí), without_reports, header (pouze data záhlaví) nebo interactive (data záhlaví a interaktivní stránky)
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Co se zapisuje: oec (soubor projektu), oecproj (složka projektu ve vlastní složce), oecp (rozdělený projekt ve vlastní složce) nebo oecz (archiv); výchozí: podle přípony výstupu
 Who creates the project (Created by)	Kdo projekt vytváří (Vytvořil)
+With --parts_database, the imports of projects and EPLAN symbols use the manufacturers of this parts folder or JSON parts database	S --parts_database používají importy projektů a symbolů EPLAN výrobce z této složky dílů nebo databáze dílů JSON
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Vypočítá hodnoty šablony projektu pro zadané parametry (jmenovitý proud, rozsahy nastavení, artikly), aniž by založil projekt
 Workspace file (JSON, exported by the editor)	Soubor pracovních prostorů (JSON, exportovaný editorem)
 Workspace file to take the workspaces of	Soubor pracovních prostorů, jehož pracovní prostory se převezmou
