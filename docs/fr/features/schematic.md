@@ -355,6 +355,10 @@ nom, les fils et le point de connexion. *Selon la flèche* retire le type. Comma
 Sous le type, les propriétés montrent à quoi les points d'interruption renvoient et le
 changent, pour tout le projet (commande : `set_cross_references --interruptions`). Le type ne
 décide des renvois que dans une chaîne ; avec un autre choix, les propriétés le signalent.
+*Source en étoile* fait d'un nom une étoile, quoi que règle le projet : tous les autres points
+du nom renvoient à la source et la source à eux, si bien qu'un projet peut avoir des étoiles à
+côté de ses chaînes. De plusieurs sources, chacune renvoie aux points qui n'en sont pas.
+Commande : `set_star_source`.
 Avec plusieurs points sélectionnés, les propriétés donnent un nom à tous ou à chacun le
 sien (Entrée : le suivant). Commande : `rename_interruption_points`.
 

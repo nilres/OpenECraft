@@ -416,6 +416,7 @@ Cores and cross-section	心線と断面積
 Cores used	使用心線
 Cores × cross-section	心線 × 断面積
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	ページ {} のコーナーがその接続線と合いません：2つの方向にそれぞれ1本の接続線が必要で、その位置に接続点があってはなりません
+Corner radius (mm)	角の半径 (mm)
 Corridor	廊下
 Counter contact NC	カウンター接点 b接点
 Counter contact NC, cam operated	カウンター接点 b接点 (カム操作)
@@ -430,6 +431,7 @@ Cover sheet {} draws the built-in layout – {} ({} › {}, command edit_cover_l
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	表紙、目次、機能と取付場所付きの回路図ページ、デバイスリスト、部品表、端子図、ケーブル図
 Create projects	プロジェクトの作成
 Creation date	作成日
+Cross fitting	クロス継手
 Cross reference display	相互参照の表示
 Cross-section of the motor circuit	モーター回路の断面積
 Cross-section {} carries {} A, less than the {} A of {}	断面積 {0} の許容電流は {1} A で、{3} の {2} A より小さくなっています
@@ -456,6 +458,7 @@ Customer phone	顧客の電話番号
 Customs tariff number	関税番号
 Cut length (m)	切断長 (m)
 Cut length (mm)	切断長 (mm)
+Cutout legend	切り欠き一覧
 Cylinder	シリンダー
 Cylinder, double-acting	シリンダー、複動
 Cylinder, single-acting	シリンダー、単動
@@ -604,6 +607,7 @@ Edit project data	プロジェクトデータの編集
 Edit the library	ライブラリの編集
 Efficiency	効率
 Efficiency class	効率クラス
+Elbow fitting	エルボ継手
 Electrical data	電気データ
 Electrical device	電気デバイス
 Electrical endurance (operating cycles)	電気的寿命 (開閉回数)
@@ -690,7 +694,6 @@ Fan 3-phase	三相ファン
 Fan 3-phase, 6 terminals	三相ファン (端子 6 個)
 Feeder 1	フィーダー 1
 Feeder 2	フィーダー 2
-Ferrule	フェルール
 Ferrule from	接続元側のフェルール
 Ferrule to	接続先側のフェルール
 Ferrule {} mm² {}	フェルール {} mm² {}
@@ -860,6 +863,7 @@ Heating (W)	ヒーター (W)
 Heating element	ヒーター素子
 Heating element three-phase	三相ヒーター素子
 Heating, ventilation and air conditioning	暖房、換気、空調
+Height (mm)	高さ (mm)
 Height of the room	部屋の高さ
 Hertz	ヘルツ
 Hexagon	6角形
@@ -1121,7 +1125,6 @@ Main contacts 3-pole NC	主接点 3 極 b接点
 Main contacts 3-pole, automatic tripping	主接点 3 極 (自動引き外し)
 Main contacts 4-pole	主接点 4 極
 Main distribution board	主分電盤
-Main function	主機能
 Main function with contact image	接点イメージ付きの主機能
 Main functions	主機能
 Main switch	主開閉器
@@ -1140,7 +1143,6 @@ Make the drawing on page {} a further placement of the function on page {}	ペ�
 Make the drawing on page {} a pair cross-reference of the function on page {}	ページ {} の図をページ {} の機能のペア相互参照にする
 Manage project access	プロジェクトへのアクセスの管理
 Manifold	マニホールド
-Manual	マニュアル
 Manual switch NC	手動スイッチ b接点
 Manual switch NC, latching	手動スイッチ b接点 (保持形)
 Manual switch NO	手動スイッチ a接点
@@ -2098,6 +2100,7 @@ Stop category	停止カテゴリ
 Storage temperature range	保管温度範囲
 Storeroom	倉庫
 Straight	直進
+Straight fitting	ストレート継手
 Straight through from {} to {}, across from {} to {} and from {} to {}	直進：{}から{}へ。横方向：{}から{}へ、{}から{}へ
 Strain relief	ストレインリリーフ
 Stretched	伸縮
@@ -2174,6 +2177,7 @@ Symbol {} of the standard {} has other connection points than the shipped one it
 Symbol {} of the standard {} joins its connection points in another way than the shipped one it replaces: the nets of its pages may differ	シンボル {}（規格 {}）の接続点のつなぎ方は、置き換える付属シンボルと異なります。配置ページのネットが変わる可能性があります
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	記号を、機器記号と接続点を属性として持つブロックではなく、個別の線とテキストとして出力
 Syntax error in the formula at {}	数式の {} に構文エラーがあります
+T fitting	T 継手
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	ページ {} のT分岐がその接続線と合いません：その方向に1本、横方向に2本の接続線が必要で、その位置に接続点があってはなりません
 Tabloid landscape	Tabloid 横
 Tachometer	回転計
@@ -2478,6 +2482,7 @@ Tubes	チューブ
 Tubing	チューブ
 Tubing / piping list	チューブ / 配管リスト
 Tubing {}	チューブ {}
+Turn (°)	回転 (°)
 Turned once (quarter landing)	1 回曲がり (踊り場)
 Turned twice (two quarter landings)	2 回曲がり (2 つの踊り場)
 Twin ferrule	ツインフェルール
