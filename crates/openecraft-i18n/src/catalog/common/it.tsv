@@ -16,6 +16,7 @@ A luminaire is calculated from its luminous flux alone: give its part a light di
 A motion named {} already exists	Esiste già un movimento denominato {}
 A routing path needs {} points at least	Un percorso di instradamento richiede almeno {} punti
 A scenario named {} already exists	Esiste già uno scenario denominato {}
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Un secondo programma per ognuno che lascia ponticelli di tenuta: taglia solo questi ponticelli, una volta rimossi i pezzi
 A section cannot be moved into itself	Una sezione non può essere spostata in se stessa
 Above	Sopra
 Above {} V: no SELV or PELV	Oltre {} V: né SELV né PELV
@@ -160,6 +161,7 @@ Core	Anima
 Cores	Anime
 Corner	Angolo
 Corner radius	Raggio dell'angolo
+Correction of the time estimate	Correzione della stima dei tempi
 Cost of running closer than the segregation distance	Costo di un passaggio più vicino della distanza di separazione
 Count	Numero
 Counterpart	Controparte
@@ -173,6 +175,7 @@ Currency	Valuta
 Current	Corrente
 Current (A)	Corrente (A)
 Custom	Personalizzato
+Cut threads on the machine	Esegui le filettature sulla macchina
 Cutout	Apertura
 Cutouts	Forature
 DCavg (%)	DCavg (%)
@@ -316,6 +319,7 @@ Glare rating	Indice di abbagliamento
 Graphics	Grafica
 Grid	Griglia
 Group	Gruppo
+Group by	Raggruppa per
 Group the pages by structure	Raggruppa le pagine per struttura
 Groups	Gruppi
 Harness	Cablaggio
@@ -332,6 +336,7 @@ Highest short-circuit current	Corrente di cortocircuito massima
 History	Cronologia
 Hose no.	N. tubo flessibile
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Quanto è sbiadito il disegno, in percentuale verso la carta (0: nei suoi colori)
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Come si chiamano i programmi, senza estensione, con i segnaposto {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} e {number}; {number:4} ha quattro cifre; vuoto: {enclosure}_{sheet}
 IT system	Sistema IT
 Identifier	Identificatore
 Identifying letter	Lettera identificativa
@@ -383,6 +388,9 @@ Label	Etichetta
 Labeling scheme	Schema di marcatura
 Language	Lingua
 Languages	Lingue
+Larger round holes are milled, mm	I fori tondi più grandi vengono fresati, mm
+Largest difference between hole and tool, mm	Differenza massima tra foro e utensile, mm
+Largest difference of the next tool from the hole, mm	Differenza massima dell'utensile successivo dal foro, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Indice di abbagliamento (UGR) massimo ammesso, da 10 a 40; 0: quello dell'uso
 Largest illuminance	Illuminamento massimo
 Last change	Ultima modifica
@@ -398,6 +406,9 @@ Legal notice	Note legali
 Legal notice of the operator, disclaimer and privacy notice	Note legali del gestore, esclusione di responsabilità e informativa sulla privacy
 Length	Lunghezza
 Length counted for what runs along it, in mm (0: as drawn)	Lunghezza in mm contata per tutto ciò che vi passa (0: come disegnata)
+Length from which an edge of a cutout gets one holding tab, mm	Lunghezza a partire dalla quale un bordo di un taglio riceve un ponticello di tenuta, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Lunghezza a partire dalla quale un bordo di un taglio riceve tre ponticelli di tenuta, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Lunghezza a partire dalla quale un bordo di un taglio riceve due ponticelli di tenuta, mm
 Letter-code class	Classe del codice letterale
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Lettere dalla A alla Z, altri codici ammessi dopo | (QA|FC); vuoto: le lettere dei simboli
 Level	Livello
@@ -432,6 +443,8 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Flusso luminoso
 MTTFd (years)	MTTFd (anni)
 Machine	Macchina
+Machine of the copper bars	Macchina delle barre di rame
+Machine of the sheet metal faces	Macchina delle facce in lamiera
 Macro	Macro
 Macro name	Nome macro
 Macro of the library (default: its only macro)	Macro della libreria (predefinito: la sua unica macro)
@@ -458,6 +471,7 @@ Messages	Messaggi
 Metal carriers meeting at a node are connected	I supporti portacavi metallici che si incontrano in un nodo sono collegati
 Metre	Metro
 Millimetre	Millimetro
+Milling feed, mm/min	Avanzamento di fresatura, mm/min
 Minimum digits of the counter (leading zeros)	Numero minimo di cifre del contatore (zeri iniziali)
 Missing parameter: {}	Parametro mancante: {}
 Missing value for --{}	Valore mancante per --{}
@@ -490,6 +504,7 @@ Never	Mai
 New	Nuovo
 New accessory list	Nuovo elenco accessori
 New group	Nuovo gruppo
+New identifier	Nuovo identificatore
 New installation	Nuovo impianto
 New name	Nuovo nome
 New part number	Nuovo codice articolo
@@ -505,6 +520,7 @@ No connection point {}	Nessun punto di connessione {}
 No connection {}	Nessun collegamento {}
 No core {} on cable {}	Nessuna anima {} sul cavo {}
 No device {}	Nessun dispositivo {}
+No enclosure in the panel layout yet.	Nel layout del quadro non c'è ancora alcun armadio.
 No enclosure named {}	Nessun armadio denominato {}
 No enclosure {}	Nessun armadio {}
 No escape route {}	Nessuna via di fuga {}
@@ -553,6 +569,7 @@ No terminal strip {}	Nessuna morsettiera {}
 No terminal {} on strip {}	Nessun morsetto {} sulla morsettiera {}
 No title block named {}	Nessun cartiglio di nome {}
 No title block of the project named {}	Nessun cartiglio del progetto di nome {}
+No update scheme {}	Nessuno schema di aggiornamento {}
 No user defined property {}	Nessuna proprietà definita dall'utente {}
 No wire with id {}	Nessun conduttore con ID {}
 No workspace named {}	Nessuna area di lavoro di nome {}
@@ -588,6 +605,7 @@ Off	Disattivato
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Le versioni precedenti di OpenECraft, anche quelle dei colleghi, non possono aprire il progetto convertito.
 On	Attivato
 Only rows containing this text	Solo righe che contengono questo testo
+Only the boxes this update scheme takes	Solo i riquadri presi da questo schema di aggiornamento
 Only web and e-mail addresses (http, https, mailto) are links	Solo gli indirizzi web ed e-mail (http, https, mailto) sono link
 Only {} connected	Solo {} collegato
 Open	Aperto
@@ -597,6 +615,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft è fornito senza garanzia. I suoi calcoli e le sue verifiche supportano la progettazione; una persona qualificata deve verificare i risultati rispetto alle norme e ai regolamenti applicabili.
 Opening	Apertura
 Operating pressure	Pressione di esercizio
+Operations	Operazioni
 Option {}: {} is not one of its choices	Opzione {}: {} non è una delle sue scelte
 Order number	Codice d'ordine
 Orientation	Orientamento
@@ -608,6 +627,7 @@ Outline	Contorno
 Output	Uscita
 Output file; without it the content is returned	File di output; se omesso, viene restituito il contenuto
 Output voltage (V)	Tensione di uscita (V)
+Overlap of nibbling hits (0 … 0.9)	Sovrapposizione dei colpi di roditura (0 … 0.9)
 Overview	Panoramica
 Own item of the visual inspection	Voce propria dell'esame a vista
 PCT loop	Loop PCT
@@ -682,6 +702,7 @@ Plugs	Connettori
 Polarity	Polarità
 Poles	Poli
 Ports	Porte
+Pos	Pos.
 Position	Posizione
 Position switch, proximity sensor	Interruttore di posizione, sensore di prossimità
 Position switches	Interruttori di posizione
@@ -739,6 +760,7 @@ RCD trip time at 5 × IΔn (ms)	Tempo di intervento del differenziale a 5 × IΔ
 Rack	Rack
 Rail	Guida
 Range	Campo
+Rapid traverse, mm/min	Avanzamento rapido, mm/min
 Rated current	Corrente nominale
 Rated diversity factor	Fattore di contemporaneità nominale
 Rated power	Potenza nominale
@@ -849,6 +871,7 @@ Sheets	Fogli
 Shield	Schermo
 Short-circuit current	Corrente di cortocircuito
 Short-circuit voltage	Tensione di cortocircuito
+Shortest path between the hits of a tool	Percorso più breve tra i colpi di un utensile
 Show history	Mostra cronologia
 Show the logos of the catalogs	Mostra i loghi dei cataloghi
 Show the page that was open last in the reopened project	Mostra la pagina aperta per ultima nel progetto riaperto
@@ -975,11 +998,14 @@ The template has no parameter {}	Il modello non ha il parametro {}
 There is a connection symbol at this point already	C'è già un simbolo di collegamento in questo punto
 There is no room for the items side by side	Non c'è spazio per gli elementi affiancati
 Thermal	Termica
+Thickest sheet or bar, mm	Lamiera o barra più spessa, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Questa pagina non imposta cookie, non usa tracciamento e non carica nulla da altri server.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Filettature o diametri esterni degli attacchi di un articolo per fluidi, ad es. G1/4 o 8 mm: uno per tutti i punti di connessione, oppure uno per ciascuno nel loro ordine, separati da punto e virgola
 Thyristor, triac, transistor	Tiristore, triac, transistor
 Tightening torque	Coppia di serraggio
 Time	Tempo
+Time per drilling, punching or bending operation, s	Tempo per operazione di foratura, punzonatura o piegatura, s
+Time per tool change, s	Tempo per cambio utensile, s
 Title block	Cartiglio
 Title blocks	Cartigli
 To	A
@@ -1032,6 +1058,7 @@ Unknown symbol: {}	Simbolo sconosciuto: {}
 Unknown view: {}	Vista sconosciuta: {}
 Unplaced	Non posizionati
 Update	Aggiorna
+Update schemes of macros	Schemi di aggiornamento delle macro
 Upload	Carica
 Uploading {}…	Caricamento di {}…
 Use	Uso
@@ -1062,6 +1089,7 @@ White	Bianco
 Why the message is accepted	Perché il messaggio viene accettato
 Width	Larghezza
 Width and height must be greater than 0	Larghezza e altezza devono essere maggiori di 0
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Larghezza dei ponticelli di tenuta che trattengono nella lamiera il pezzo di un taglio fresato, mm; 0: nessuno
 Window	Finestra
 Wire	Conduttore
 Wire colour code {} is used {} times (wires, potentials, wire default)	Il codice colore del conduttore {} è usato {} volte (conduttori, potenziali, predefinito)

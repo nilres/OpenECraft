@@ -77,7 +77,6 @@ Function type {}	Тип функции {}
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Функции, которые предоставляет изделие. Используются для выбора устройства, зеркала контактов (резервные контакты), проверки проекта и назначения обозначений подключений. Обозначения перечисляются в порядке подключений символа через пробел.
 Further prices	Другие цены
 Generate from function template	Создать из шаблона функций
-Group by	Группировать по
 Hides this form and takes a screenshot of the window as it is now	Скрывает эту форму и делает снимок окна в его текущем виде
 How far a conductor is stripped for the clamp (0: not known)	На какую длину зачищается проводник для точки зажима (0: неизвестно)
 Identifying letter of devices using this part (K, Q, S …)	Буквенный код устройств с этим изделием (K, Q, S …)

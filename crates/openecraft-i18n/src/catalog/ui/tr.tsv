@@ -81,7 +81,6 @@ Function type {}	Fonksiyon tipi {}
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Parçanın sağladığı fonksiyonlar. Cihaz seçimi, kontak görüntüsü (yedek kontaklar), proje kontrolü ve bağlantı tanımlarının atanması için kullanılır. Tanımlar sembolün bağlantı sırasına göre, boşlukla ayrılarak listelenir.
 Further prices	Diğer fiyatlar
 Generate from function template	Fonksiyon şablonundan oluştur
-Group by	Gruplama ölçütü
 Hides this form and takes a screenshot of the window as it is now	Bu formu gizler ve pencerenin şimdiki halinin ekran görüntüsünü alır
 How far a conductor is stripped for the clamp (0: not known)	Bir iletkenin bağlantı yeri için ne kadar soyulduğu (0: bilinmiyor)
 Identifying letter of devices using this part (K, Q, S …)	Bu parçayı kullanan cihazların tanıtıcı harfi (K, Q, S …)

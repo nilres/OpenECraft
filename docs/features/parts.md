@@ -339,6 +339,28 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
   The part tree of the project parts marks the parts with open messages, and a click on the message in the
   Messages pane opens the part.
 
+The pane *Bill of materials* lists every part with its quantity as the report counts it, not
+grouped or by manufacturer, product group, structure or location of the devices. A click on a
+column title sorts it. A click on a part number shows its devices below the list: their
+quantity is changed there, the part replaced, and a click on the tag goes to the device on its
+page or in the panel layout. Cables, enclosures, wiring and marking material are named there
+without a quantity of their own to edit; a metered cable without a length counts as `?`. Part
+numbers that differ only in case or spaces name each other. Command: `list_bill_of_materials`.
+
+*Position numbers* in that pane gives every part a number that stays when parts are added or
+removed: with start, step, order and a count that begins again per manufacturer or product
+group. While numbers are there, *Keep the numbers given* is ticked and only the parts without one
+get the next; the number of a part that is no longer used is not given again. A single number is
+typed at its part below the table, and a number that another part has is told there. The report
+shows the numbers as position. A part without one has no position there, and the check
+`bill_numbers` names it, as well as a number given to several parts. Commands:
+`number_bill_of_materials`, `set_bill_position`, `remove_bill_positions`.
+
+*Parts without a device* in that pane shows, instead of the bill, the parts the project holds that
+no device, cable, harness or planned device and nothing in the panel layout uses. Drag one by its
+number onto a schematic page and it becomes a device there. Commands:
+`list_parts_without_device`, `place_part`.
+
 ## Import and export
 
 - **CSV** (`;` separated, header names) and **JSON**, import and export.

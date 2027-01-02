@@ -2,6 +2,7 @@
 (any)	(oricare)
 (missing main function)	(lipsește funcția principală)
 (no part)	(fără articol)
+- - closes a loop, not to scale	- - închide o buclă, nu la scară
 // branch not to scale	// ramificație nu este la scară
 1 · First circuit: push buttons and lamps	1 · Primul circuit: butoane și lămpi
 10 · Pump room	10 · Cameră de pompe
@@ -26,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Dulapuri de comandă alăturate
 9 · Electrical room	9 · Cameră electrică
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Un document PDF/A nu permite nici parolă, nici ieșire doar pentru citire
 A blind is lowered by 0 to 1 of its window	O jaluzea este coborâtă cu 0 până la 1 din fereastra sa
 A checkpoint needs a name	Un punct de control are nevoie de un nume
 A column of a view has only a header, a format and a width	O coloană a unei vizualizări are doar un antet, un format și o lățime
@@ -135,6 +137,7 @@ An enclosure cannot be its own template	O carcasă nu poate fi propriul șablon
 An enclosure or panel item shows a tag other than the name of its device	O carcasă sau un element de tablou afișează un identificator diferit de numele dispozitivului său
 An escape route has at least two points	O cale de evacuare are cel puțin două puncte
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	O cale de evacuare are între {} și {} mm lățime; una mai lată este o zonă anti-panică sau mai multe căi
+An export profile cannot keep a password: everyone who opens the project could read it	Un profil de export nu poate păstra o parolă: oricine deschide proiectul ar putea să o citească
 An observer has to stand in the floor plan of {}	Un observator trebuie să se afle în planul lui {}
 An option cannot hide all pages	O opțiune nu poate ascunde toate paginile
 An outline has 3 to {} corners, not {}	Un contur are între 3 și {} colțuri, nu {}
@@ -1178,6 +1181,7 @@ Macro {} has version {} and version {} (page {})	Macro-ul {} are versiunea {} ș
 Macro {}: the macro changed since this box was placed. Update the box first	Macro {}: macro-ul s-a schimbat de la plasarea acestei casete. Actualizați mai întâi caseta
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Macro {}: proiectul nu mai are macro-ul din care a fost plasată această casetă. Actualizați mai întâi caseta
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: proiectul nu mai are macro-ul din care a fost plasată această casetă. Actualizarea casetei desenează în locul lui pe cel al standardului {}
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Macro {}: schema de actualizare ia numai unele dintre casetele sale, iar proiectul păstrează un singur macro cu un nume. Actualizați toate casetele sale
 Macros {} and {} have the same item number {}	Macrocomenzile {} și {} au același număr de element {}
 Magnetic sensor	Senzor magnetic
 Magnetic trip current	Curent de declanșare electromagnetică
@@ -1349,6 +1353,7 @@ NO contact, on-delay KT (GOST)	Contact ND, temporizare la anclanșare KT (GOST)
 NO contact, on-delay TLR (JIS)	Contact ND, temporizare la anclanșare TLR (JIS)
 NO contact, timed closing (NFPA)	Contact ND, închidere temporizată (NFPA)
 Nailboard {}	Planșetă {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Numele fiecărui fișier cu substituenții indicatoarelor, / între foldere, de ex. {page.function}/{page.name} {page.description}; {prop:…} pentru orice proprietate a paginii sau a proiectului (implicit: numele complet al paginii)
 Name written as creator and editor	Nume scris ca autor și editor
 Names building level {}, which the files do not have	Numește nivelul {}, pe care fișierele nu îl au
 Names enclosure {}, which the files do not have	Numește carcasa {}, pe care fișierele nu o au
@@ -1372,7 +1377,6 @@ No connection between {} and {}	Nicio conexiune între {} și {}
 No devices to add to the single-line diagram	Niciun dispozitiv de adăugat în schema monofilară
 No document embedded - choose a file in the page properties	Niciun document încorporat - alegeți un fișier în proprietățile paginii
 No enclosure has a hole or a cutout	Nicio carcasă nu are o gaură sau un decupaj
-No enclosure in the panel layout yet.	Nu există încă nicio carcasă în amplasarea panoului.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Nu există loc liber pentru o presetupă pe fețele prin care poate ieși cablul: faceți loc sau adăugați o flanșă de intrare a cablurilor
 No furniture and no task area {}	Nicio piesă de mobilier și nicio zonă de lucru {}
 No identifying letter for the device tag.	Nicio literă de identificare pentru identificatorul de dispozitiv.
@@ -1435,6 +1439,7 @@ Not actuated	Neacționat
 Not an Excel workbook (.xlsx)	Nu este un registru de lucru Excel (.xlsx)
 Not connected	Neconectat
 Not found	Negăsit
+Not grouped	Negrupat
 Not in the single-line diagram	Nu este în schema monofilară
 Not of the form the reader takes: {}	Nu are forma pe care o acceptă cititorul: {}
 Not reached	Neatins
@@ -1620,6 +1625,7 @@ Page {}: its enclosure no longer exists	Pagina {}: carcasa sa nu mai există
 Page {}: mounting layout pages stay in the main project	Pagina {}: paginile planului de montaj rămân în proiectul principal
 Page {}: pages of the panel layout and of buildings stay in their project	Pagina {}: paginile amplasării în tablou și ale clădirilor rămân în proiectul lor
 Page {}: unknown symbol {}	Pagina {}: simbol necunoscut {}
+Pages as PDF documents (ZIP)	Pagini ca documente PDF (ZIP)
 Pages of subproject {} cannot be taken out again	Paginile subproiectului {} nu pot fi extrase din nou
 Panel 1	Tablou 1
 Panel 2	Tablou 2
@@ -1645,6 +1651,7 @@ Part note	Notă articol
 Part numbers	Numere de articol
 Part numbers that differ only in case	Numere de articol care diferă doar prin majuscule/minuscule
 Part {} contains itself: {}	Articolul {} se conține pe el însuși: {}
+Part {} has no position number in the bill of materials	Articolul {} nu are număr de poziție în lista de materiale
 Part {} is {} in the PLM system (used by {})	Articolul {} este {} în sistemul PLM (folosit de {})
 Partial	Parțial
 Partition {}	Perete despărțitor {}
@@ -1655,6 +1662,9 @@ Passing NO contact, both directions	Contact ND de trecere, în ambele sensuri
 Passing NO contact, on actuation	Contact ND de trecere, la acționare
 Passing NO contact, on release	Contact ND de trecere, la revenire
 Passive components	Componente pasive
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Parola cerută de cititor înainte de a deschide PDF-ul, cu litere, cifre și semne de pe tastatura engleză; fișierul este criptat cu AES-256 (nu cu pdfa)
+Per manufacturer	Pe producător
+Per product group	Pe grupă de produse
 Performance level (PL)	Nivel de performanță (PL)
 Permitted (s)	Permis (s)
 Phase (L)	Fază (L)
@@ -1709,8 +1719,9 @@ Pollution degree	Grad de poluare
 Port size	Dimensiune racord
 Port {} has more than {} cables	Portul {} are mai mult de {} cabluri
 Port {} is connected more than once	Portul {} este conectat de mai multe ori
-Pos	Poz.
 Position (mm)	Poziție (mm)
+Position number {} of the bill of materials is given to several parts: {}	Numărul de poziție {} din lista de materiale este atribuit mai multor articole: {}
+Position numbers of the bill of materials	Numerele de poziție ale listei de materiale
 Position of the main function	Poziția funcției principale
 Position switch NC	Limitator de cursă NÎ
 Position switch NC LS (JIS)	Limitator de cursă NÎ LS (JIS)
@@ -1987,6 +1998,8 @@ Row without a key not taken: {}	Rândul fără cheie nu a fost preluat: {}
 Row {} not found	Rândul {} nu a fost găsit
 Row {}: no job	Rândul {}: nicio comandă de lucru
 Row {}: unknown status {}	Rândul {}: stare necunoscută {}
+Row {}: {}	Rândul {}: {}
+Rows {} and {} have the same identifier {}	Rândurile {} și {} au același identificator {}
 Rule check {}	Verificarea regulii {}
 Rule checks	Verificări ale regulilor
 Rule set verification	Verificare conform seturilor de reguli
@@ -2080,6 +2093,7 @@ Setting range	Domeniu de reglaj
 Setting range of the motor protection switch	Domeniul de reglaj al întrerupătorului de protecție a motorului
 Setting {} takes a single value, not a list or an object: its value is left out	Setarea {} acceptă o singură valoare, nu o listă sau un obiect: valoarea ei este omisă
 Setting {} takes a whole number from {} to {}: {} is read as {}	Setarea {} acceptă un număr întreg de la {} la {}: {} se citește ca {}
+Several pages would have the same full name: {}. Rename or renumber them first	Mai multe pagini ar avea același nume complet: {}. Mai întâi redenumiți-le sau renumerotați-le
 Sheath colour	Culoarea mantalei
 Sheath material	Materialul mantalei
 Shed roof	Acoperiș într-o apă
@@ -2332,6 +2346,7 @@ The DXF file is incomplete: its end is missing	Fișierul DXF este incomplet: îi
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Documentul FreeCAD nu conține dispozitive din OpenECraft (obiecte cu proprietatea OEC_Tag)
 The ID {} ({}) is used more than once	ID-ul {} ({}) este folosit de mai multe ori
 The KiCad symbol library has no symbols	Biblioteca de simboluri KiCad nu conține simboluri
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF-ul poate fi citit, tipărit și copiat, dar nu modificat sau comentat; cititoarele respectă această regulă, nu este un lacăt (nu cu pdfa)
 The PDF has no pages that can be read	PDF-ul nu are pagini care pot fi citite
 The PLC has no input or output {}	PLC-ul nu are nicio intrare sau ieșire {}
 The SolidCraft design has no bodies	Proiectul SolidCraft nu are corpuri
@@ -2463,12 +2478,14 @@ The pages were changed after the submission; submit the revision again	Paginile 
 The pairs the current passes through name connection point {}, which the definition does not have	Perechile prin care trece curentul numesc punctul de conexiune {}, pe care definiția nu îl are
 The part numbers {} differ only in case	Numerele de articol {} diferă doar prin majuscule/minuscule
 The part {} belongs in {}	Articolul {} trebuie să fie în {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Parola unui PDF are cel mult 127 de litere, cifre și semne de pe tastatura engleză
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Schema desenează ecranul la alte capete decât cele indicate de cablu; lista de conexiuni urmează schema. Remediu: plasați un simbol de ecran de cablu la fiecare capăt la care este conectat ecranul sau modificați capetele ecranului cablului.
 The plot boundary crosses itself	Limita terenului se intersectează cu ea însăși
 The plot boundary encloses no area	Limita terenului nu înconjoară nicio suprafață
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Limita terenului nu este un poligon: se intersectează sau are mai puțin de trei colțuri
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Chenarul {} provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabelul stilurilor de plotare provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
+The position numbers would go beyond {}: choose a smaller start or step	Numerele de poziție ar depăși {}: alegeți un start sau un pas mai mic
 The program name is longer than {} characters	Numele programului are peste {} caractere
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Numele de program {} nu este un număr ca al primului program: setați cifre ca sfârșit (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Numele de program {} este ocupat, rezervat sau prea lung: programul se numește {}
@@ -2485,6 +2502,7 @@ The project has no report blocks	Proiectul nu are blocuri de raport
 The project has several enclosures: name one	Proiectul are mai multe carcase: indicați una
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Proiectul este în formatul de fișier {}, scris de o versiune mai nouă a OpenECraft; această versiune ({}) deschide formate de fișier până la {}. Actualizați OpenECraft pentru a-l deschide.
 The project is in the older file format {}: upgrade it first	Proiectul are formatul de fișier mai vechi {}: convertiți-l mai întâi
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	Proiectul ține numere de poziție pentru lista de materiale, dar un articol nu are niciunul sau mai multe articole îl au pe același, astfel că o listă care numește articolele după poziție este ambiguă. Remediu: numerotați articolele fără număr în panoul Listă de materiale sau schimbați acolo unul dintre numere.
 The project name must not contain these characters: {}	Numele proiectului nu trebuie să conțină aceste caractere: {}
 The project name must not end in a dot or a space	Numele proiectului nu trebuie să se termine cu punct sau spațiu
 The project name must not start with a dot	Numele proiectului nu trebuie să înceapă cu punct
@@ -2529,10 +2547,13 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Șablonul nu are nicio secțiune
 The template is longer than {} characters	Șablonul are peste {} caractere
 The template of {} has no section [{}]	Șablonul pentru {} nu are secțiunea [{}]
+The text to find must not be empty	Textul de căutat nu trebuie să fie gol
 The time of day is 0 to 24 hours	Ora zilei este între 0 și 24 de ore
 The time zone is -12 to 14 hours from UTC	Fusul orar este de la -12 la 14 ore față de UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Cartușul {} provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
 The turn or the corner radius is not a number	Rotirea sau raza de colț nu este un număr
+The update scheme needs a name	Schema de actualizare are nevoie de un nume
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schema de actualizare {} provine din norma {}: pentru a o modifica pe cea a proiectului, eliminați-o din normă sau scoateți norma din listă
 The view {} has no input named {}	Vizualizarea {} nu are nicio intrare numită {}
 The wall zone and the distance of the points cannot be negative	Zona de lângă pereți și distanța dintre puncte nu pot fi negative
 The weather file has {} of the 8760 hours of a year	Fișierul meteo are {} din cele 8760 de ore ale unui an
@@ -2682,6 +2703,7 @@ Unknown kind of furniture: {}	Tip de mobilier necunoscut: {}
 Unknown letter-code class: {}	Clasă a codului de litere necunoscută: {}
 Unknown mounting point: {}	Punct de montaj necunoscut: {}
 Unknown object: {}	Obiect necunoscut: {}
+Unknown placeholder {} in the file name	Substituent necunoscut {} în numele fișierului
 Unknown revision	Revizie necunoscută
 Unknown settings level: {}	Nivel de setări necunoscut: {}
 Unknown symbol '{}'	Simbol necunoscut '{}'
@@ -2789,6 +2811,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	În interiorul unui rând, independent
 Within a suite, wall mounted	În interiorul unui rând, montat pe perete
 Within a suite, wall mounted, roof covered	În interiorul unui rând, montat pe perete, cu partea superioară acoperită
+Without a node: {}	Fără nod: {}
 Word document	Document Word
 Working line	Conductă de lucru
 Workshop, fine work	Atelier, lucrări fine

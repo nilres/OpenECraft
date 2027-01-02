@@ -2,7 +2,9 @@
 //! from its connection point straight to the node of its device, along the segments and straight to the other connection
 //! point. The panel wiring takes these ways and lengths ([`crate::panel::RoutedWire::bundled`]). They are worked out from the
 //! harness, the connections, the placements and the routing rules, never from the wiring. A wire without such a way (an end at
-//! no node or out of reach, no way through the segments) and the cores of cables are laid by the panel.
+//! no node or out of reach, no way through the segments) is laid by the panel. A cable runs as a whole: its cores take the same
+//! segments and have one length, that of the longest; one whose cores end at
+//! different nodes or are not all in the harness is laid by the panel.
 
 use super::space::{self, Places};
 use super::{listed, rules, topology, Harness};
@@ -10,7 +12,7 @@ use crate::model::Project;
 use crate::netlist::{Connection, ConnectionKey};
 use crate::panel::{self, doors::leaf_index, DuctRun, Face, Layout};
 use openecraft_parts::vec3::{dist, sub, V3};
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 /// The way of a wire along the bundle of its harness.
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -31,6 +33,9 @@ pub type Routes = BTreeMap<ConnectionKey, Bundled>;
 
 /// How far (mm) from the door leaf a node mounted on nothing belongs to the door.
 const ON_DOOR: f32 = 2.0 * panel::DOOR_BUNDLE;
+
+/// A core of a cable with the nodes it runs between, the smaller one first; `None`: an end is at no node.
+type CoreAt = (ConnectionKey, Option<[usize; 2]>);
 
 /// The door leaf something is on: its enclosure and number; `None`: it is not on a door.
 type Leaf = Option<(usize, usize)>;
@@ -57,11 +62,14 @@ pub fn designed(h: &Harness) -> bool {
     h.space != 0 && !h.nodes.is_empty() && !h.tag.is_empty()
 }
 
-/// The ways of the wires of the harness `h` along its bundle; `conns`: the connections of the project.
+/// The ways of the wires of the harness `h` along its bundle; `conns`: the connections of the project, or those of the
+/// harness and of the cables in it.
 pub fn of(prj: &Project, conns: &[Connection], h: &Harness) -> Routes {
     let layout = &prj.layout;
     let Some(space) = space::space_of(layout, h).filter(|_| designed(h)) else { return Routes::new() };
-    let own: Vec<&Connection> = conns.iter().filter(|c| c.harness == h.tag && c.cable.is_empty() && c.joint.is_empty()).collect();
+    let own: Vec<&Connection> = conns.iter().filter(|c| c.harness == h.tag && c.joint.is_empty()).collect();
+    // Cables with a core that is not in the harness do not run in it.
+    let parted: HashSet<&str> = conns.iter().filter(|c| c.harness != h.tag && !c.cable.is_empty()).map(|c| c.cable.as_str()).collect();
     let ends: HashMap<ConnectionKey, &Connection> = own.iter().map(|c| (c.key, *c)).collect();
     let places = Places::new(prj, conns, &h.tag, space);
     let laid = places.laid(h);
@@ -82,6 +90,12 @@ pub fn of(prj: &Project, conns: &[Connection], h: &Harness) -> Routes {
         })
         .collect();
     let mut out = Routes::new();
+    // Of each cable its cores with the nodes they run between.
+    let mut cables: BTreeMap<&str, Vec<CoreAt>> = BTreeMap::new();
+    for w in wires.iter().filter(|w| !w.cable.is_empty()) {
+        let nodes = t.node_of(&w.from.0).zip(t.node_of(&w.to.0)).map(|(a, b)| [a.min(b), a.max(b)]);
+        cables.entry(&w.cable).or_default().push((w.key, nodes));
+    }
     for (w, route) in wires.iter().zip(&t.routes) {
         let (Some(route), Some(c)) = (route, ends.get(&w.key)) else { continue };
         let (Some(mut node), Some(last)) = (t.node_of(&w.from.0), t.node_of(&w.to.0)) else { continue };
@@ -105,6 +119,16 @@ pub fn of(prj: &Project, conns: &[Connection], h: &Harness) -> Routes {
         points.push(to);
         points.dedup_by(|a, b| dist(*a, *b) < 1e-3);
         out.insert(w.key, Bundled { harness: h.tag.clone(), space, points, length, runs });
+    }
+    for (cable, cores) in &cables {
+        let together = !parted.contains(cable) && cores.iter().all(|(k, nodes)| nodes.is_some() && *nodes == cores[0].1 && out.contains_key(k));
+        let length = cores.iter().filter_map(|(k, _)| out.get(k)).map(|b| b.length).fold(0.0, f32::max);
+        for (k, _) in cores {
+            match out.get_mut(k).filter(|_| together) {
+                Some(b) => b.length = length,
+                None => _ = out.remove(k),
+            }
+        }
     }
     out
 }
