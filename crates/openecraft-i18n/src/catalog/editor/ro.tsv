@@ -153,7 +153,9 @@ Active: a filter that is not active stays in the form and keeps every row	Activ:
 Actuators on the door	Elemente de acționare pe ușă
 Add I/O point texts	Adaugă textele unui punct I/O
 Add a command	Adăugare comandă
+Add a fixing here	Adaugă o fixare aici
 Add a level	Adăugați un nivel
+Add a protection	Adaugă o protecție
 Add a spare terminal	Adăugați o bornă de rezervă
 Add a standard	Adaugă un standard
 Add a target language to translate the project texts.	Adăugați o limbă țintă pentru a traduce textele proiectului.
@@ -844,6 +846,7 @@ Delete template	Ștergere șablon
 Delete the group	Ștergerea grupului
 Delete the layer; its items move to the default layer	Ștergeți stratul; elementele sale se mută pe stratul implicit
 Delete the property and all its values	Ștergerea proprietății și a tuturor valorilor sale
+Delete the segment	Șterge segmentul
 Delete the symbol {}?	Ștergeți simbolul {}?
 Delete this view	Ștergerea acestei vederi
 Delete this workspace	Ștergerea acestui spațiu de lucru
@@ -1212,6 +1215,7 @@ Fit page	Încadrare pagină
 Fits {}	Compatibil cu {}
 Fitted	Montat
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Încadrată în dreptunghi păstrând proporțiile (PNG, JPEG)
+Fixing {} added	Fixarea {} a fost adăugată
 Float	Detașare
 Floor	Podea
 Floor above ground	Pardoseală peste teren
@@ -1367,6 +1371,7 @@ Heights above floor (IEC 60204-1)	Înălțimi deasupra podelei (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Ținută apăsat la clic, mutare sau derulare. Ctrl este Cmd pe macOS.
 Help	Ajutor
 Hide PV modules	Ascunde modulele PV
+Hide harnesses	Ascunde cablajele
 Hide pane to edge	Ascunde panoul la margine
 Hide the Discord button (shown again in Settings › Appearance)	Ascunde butonul Discord (reafișat în Setări › Aspect)
 Hide the details, the buttons and the note	Ascunde detaliile, butoanele și nota
@@ -1543,6 +1548,7 @@ Its pages replace the pages taken out	Paginile sale înlocuiesc paginile extrase
 Its wires take their values from the potential or the project default again	Conductoarele ei preiau din nou valorile de la potențial sau de la valoarea implicită a proiectului
 Join collinear wires	Unire conductoare coliniare
 Join identifiers that get the same text	Unește identificatorii care primesc același text
+Join the segments here	Unește segmentele aici
 Joins	Leagă
 Joins the identifier that exists	Se unește cu identificatorul existent
 Joins wire pieces in a line where nothing else connects (current page)	Unește segmentele de conductor aflate pe o linie unde nu se conectează nimic altceva (pagina curentă)
@@ -1551,6 +1557,7 @@ Jumps over the other:	Sare peste celălalt:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Doze de derivație, doze de conectare pentru aparate fixe și detectoare de fum
 K, Q, MM …	K, Q, MM …
 Keep	Păstrează
+Keep a wire out of it	Ține un fir în afara lui
 Keep connections	Păstrează conexiunile
 Keep its content	Păstrează conținutul
 Keep on this page	Păstrează pe această pagină
@@ -1609,7 +1616,9 @@ Layout checks	Verificări de amplasare
 Layout properties	Proprietățile amplasării
 Layout space	Spațiu de montaj
 Layout spaces	Spații de montaj
+Lead a wire through it	Trece un fir prin el
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	Conduceți traseul printr-un punct de aici: trageți-l pentru a poza din nou conductorul, cablul sau tubul, păstrând raza de curbură și liber de orice
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Omite mănunchiurile cablajelor proiectate în vederea 3D: segmentele, protecțiile și fixările lor
 Leave out the ceilings of the rooms and the roofs in the 3D view	Omiteți tavanele încăperilor și acoperișurile în vederea 3D
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	În vizualizarea 3D omite capacele tuturor canalelor de cabluri: firele din ele se văd
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Omite modulele câmpurilor PV în vizualizarea 3D: se văd șinele, cârligele de acoperiș, suporturile, împământarea și cablarea
@@ -1925,6 +1934,7 @@ New scenario	Scenariu nou
 New schematic page	Pagină de schemă nouă
 New scheme	Schemă nouă
 New section	Secțiune nouă
+New segment to	Segment nou către
 New shaft	Puț nou
 New stair	Scară nouă
 New standard, e.g. acme	Standard nou, de ex. acme
@@ -2032,6 +2042,7 @@ No terminal strips: place terminals in a schematic first.	Fără șiruri de born
 No user symbols yet. Create one or copy a built-in symbol.	Încă nu există simboluri ale utilizatorului. Creați unul sau copiați un simbol integrat.
 No voltage: no source reaches this wire	Fără tensiune: nicio sursă nu ajunge la acest conductor
 Node	Nod
+Node {} and segment {} added	Nodul {} și segmentul {} au fost adăugate
 None – draw it with the redline / greenline tools of the toolbar.	Niciuna – desenați-le cu instrumentele redline / greenline din bara de instrumente.
 None – editing a page or the project data locks it.	Niciuna – editarea unei pagini sau a datelor proiectului le blochează.
 None: it stays dark	Niciuna: rămâne stins
@@ -2503,6 +2514,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Grupuri de proprietăți
 Property placement	Plasarea proprietăților
 Property removed with {} values	Proprietate eliminată împreună cu {} valori
+Protection {} added	Protecția {} a fost adăugată
 Publish	Publică
 Punch of the size, else contour	Poanson de mărimea respectivă, altfel contur
 Punching code	Cod de poansonare
@@ -2762,6 +2774,7 @@ Routing around symbols	Ocolirea simbolurilor
 Routing path	Cale de pozare
 Routing path {} – double-click or Enter to finish	Cale de pozare {} – dublu clic sau Enter pentru a termina
 Routing paths	Căi de pozare
+Routing rule set for the wire {}	Regulă de traseu setată pentru firul {}
 Routing the cables and wires again… the routes shown are from before the last change	Cablurile și conductoarele sunt retrasate… traseele afișate sunt de dinainte de ultima modificare
 Row	Rând
 Row distance	Distanța dintre rânduri
@@ -2890,8 +2903,11 @@ See-through PV modules	Module PV transparente
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Văzut pe fețele de cuplare; culorile sunt cele ale firelor și conductorilor de cablu la pini.
 Segment table	Tabelul segmentelor
 Segment {}	Segmentul {}
+Segment {} added	Segmentul {} a fost adăugat
+Segment {} deleted	Segmentul {} a fost șters
 Segment {} shares its id with another segment and cannot be changed here	Segmentul {} are același ID ca alt segment și nu poate fi modificat aici
 Segments	Segmente
+Segments joined to {}	Segmente unite în {}
 Segregation	Separare
 Segregation factor	Factor de separare
 Select / move (Esc)	Selectare / mutare (Esc)
@@ -3108,6 +3124,7 @@ Spline	Spline
 Split down	Împarte în jos
 Split project	Proiect divizat
 Split right	Împarte la dreapta
+Split the segment here	Împarte segmentul aici
 Stamp	Ștampilă
 Standard form of the report	Formularul standard al raportului
 Standard size	Dimensiune standard
