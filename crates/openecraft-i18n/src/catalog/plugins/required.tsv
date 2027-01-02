@@ -4076,8 +4076,8 @@ z of the foot of the rod in the floor plan of the building, mm	z des Fußes der 
 {} takes one of {}, not {}	{} nimmt einen von {}, nicht {}	{} prend l’un de {}, pas {}	{} admite uno de {}, no {}
 {} would be {} on page {}: place the function on a page of its structure	{} wäre {} auf Seite {}: die Funktion auf einer Seite ihrer Struktur platzieren	{} serait {} sur la page {} : placez la fonction sur une page de sa structure	{} sería {} en la página {}: coloque la función en una página de su estructura
 {} would stand outside the room {}	{} würde außerhalb des Raums {} stehen	{} se trouverait hors de la salle {}	{} quedaría fuera de la sala {}
-{}: none of its connections is drawn yet, so its devices are not known	{}: noch keine seiner Verbindungen ist gezeichnet, daher sind seine Geräte nicht bekannt	{} : aucune de ses liaisons n'est encore dessinée, ses appareils ne sont donc pas connus	{}: aún no se ha dibujado ninguna de sus conexiones, por lo que no se conocen sus aparatos
 {}: a list of texts is needed	{}: Eine Liste von Texten ist nötig	{} : une liste de textes est nécessaire	{}: se necesita una lista de textos
+{}: none of its connections is drawn yet, so its devices are not known	{}: noch keine seiner Verbindungen ist gezeichnet, daher sind seine Geräte nicht bekannt	{} : aucune de ses liaisons n'est encore dessinée, ses appareils ne sont donc pas connus	{}: aún no se ha dibujado ninguna de sus conexiones, por lo que no se conocen sus aparatos
 {}: part {} is being phased out	{}: Artikel {} läuft aus	{} : l'article {} est en fin de série	{}: el artículo {} está en retirada
 {}: part {} is being phased out, successor {}	{}: Artikel {} läuft aus, Nachfolger {}	{} : l'article {} est en fin de série, successeur {}	{}: el artículo {} está en retirada, sucesor {}
 {}: part {} is discontinued	{}: Artikel {} ist abgekündigt	{} : l'article {} est arrêté	{}: el artículo {} está descatalogado
