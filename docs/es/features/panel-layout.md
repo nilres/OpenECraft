@@ -464,6 +464,16 @@ de artículo (`Mounting holes: M5: 9,12; 69,72`) o dos taladros predeterminados;
 de taladro, recortes, los girados o redondeados como su contorno) o CSV (con el giro y el
 radio de esquina de cada recorte).
 
+Un artículo sin taladros de fijación, o sin recorte para la puerta, se taladra por
+suposición: dos taladros en esquinas opuestas, un recorte según su contorno (Ø 22,5 mm en
+aparatos de mando y señalización). La comprobación *Datos de taladrado* nombra estos
+elementos, y `machining_plan` y `cnc_program` los enumeran (`assumed`). *Mecanizado* en
+las propiedades de un elemento, desactivado (`set_panel_item machining=false`), omite sus
+taladros y recortes del patrón de taladrado y de los programas, para lo que se hace a mano
+o ya existe (`left_out` enumera el elemento). Sus tornillos siguen en la lista de
+materiales, la distribución de montaje sigue mostrando sus taladros y recortes, y las
+comprobaciones siguen contando sus distancias.
+
 Un carril de montaje siempre se atornilla o se remacha (*Fijación* en sus propiedades:
 agujero roscado, agujero pasante con tuerca, tuerca remachable, remache ciego o
 espárrago soldado; `set_panel_item fastening=rivet`): sus puntos de fijación están en los

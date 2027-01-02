@@ -57,6 +57,24 @@ fn drawing_writes_nothing_and_plans_the_sheets_once() {
     assert_eq!(st.sheets, planned);
 }
 
+/// F26.1: items without drilling data and items switched off are named, and then not every hole is made as drawn.
+#[test]
+fn assumed_and_switched_off_items_are_named() {
+    let mut prj = demo_project();
+    let texts = |prj: &Project| settled(&context(), &mut Session::new(prj.clone(), None), &mut MachiningUi::default());
+    let has = |texts: &[String], what: &str| texts.iter().any(|t| t.contains(what));
+    let before = texts(&prj);
+    let assumed = sheet_rows(&prj, 0).iter().flat_map(|r| r.programs.as_ref().unwrap()).any(|p| !p.assumed.is_empty());
+    assert_eq!(has(&before, "no drilling data"), assumed);
+    assert!(!has(&before, "switched off"));
+    let e = &mut prj.layout.enclosures[0];
+    e.items.iter_mut().for_each(|it| it.not_machined = true);
+    let name = panel::item_name(e, e.items[0].id);
+    let after = texts(&prj);
+    assert!(after.iter().any(|t| t.contains("switched off") && t.contains(&name)), "{after:?}");
+    assert!(!has(&after, "no drilling data") && !has(&after, "as drawn"), "{after:?}");
+}
+
 /// The hand-off fails as a whole; the pane names the face and still shows the others.
 #[test]
 fn a_machine_that_is_gone_stops_only_its_face() {

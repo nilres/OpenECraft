@@ -244,7 +244,9 @@ pub struct ViewParams<'a> {
     /// The text typed, by the name of its input.
     pub inputs: BTreeMap<String, String>,
     pub area: Option<&'a WorkArea>,
-    /// The object of the editor (the page open), shown whatever the work area.
+    /// The ids of the pages a page filter keeps; none: all pages.
+    pub pages: Option<&'a BTreeSet<u64>>,
+    /// The object of the editor (the page open), shown whatever the work area and the page filter.
     pub current: Option<Object>,
     /// The parts database, for the functions of the parts missing in the project (root `unplaced`).
     pub parts: Option<&'a PartsDb>,
@@ -570,6 +572,11 @@ pub fn tree(prj: &Project, def: &ViewDef, rows: &ViewRows, params: &ViewParams) 
     // The page of each row of a view of pages, by its place in the project.
     let at: HashMap<u64, usize> = if def.root == ReportRoot::Page { prj.pages.iter().enumerate().map(|(i, p)| (p.id, i)).collect() } else { HashMap::new() };
     let pages: Vec<usize> = rows.rows.iter().map(|r| if let Object::Page(id) = r.object { at.get(&id).copied().unwrap_or(usize::MAX) } else { usize::MAX }).collect();
+    let in_filter = |i: usize| match (&rows.rows[i].object, params.pages) {
+        (object, Some(_)) if params.current.as_ref() == Some(object) => true,
+        (Object::Page(id), Some(kept)) => kept.contains(id),
+        _ => true,
+    };
     let in_area = |i: usize| match (&rows.rows[i].object, params.area) {
         (_, None) => true,
         (object, _) if params.current.as_ref() == Some(object) => true,
@@ -577,7 +584,7 @@ pub fn tree(prj: &Project, def: &ViewDef, rows: &ViewRows, params: &ViewParams) 
         (Object::Page(_), Some(area)) => prj.pages.get(pages[i]).is_some_and(|p| area.shows_page(p)),
         _ => true,
     };
-    let kept = |i: usize| in_area(i) && wanted.iter().all(|(w, text)| rows.rows[i].search[*w].iter().any(|t| t.contains(text.as_str())));
+    let kept = |i: usize| in_area(i) && in_filter(i) && wanted.iter().all(|(w, text)| rows.rows[i].search[*w].iter().any(|t| t.contains(text.as_str())));
     let shown = (0..rows.rows.len()).filter(|&i| kept(i)).collect();
     let mut root = TreeNode::default();
     Grouping { prj, def, rows: &rows.rows, pages }.fill(&mut root, 0, shown);

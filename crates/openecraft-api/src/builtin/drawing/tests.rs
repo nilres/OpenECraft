@@ -4445,3 +4445,32 @@ fn what_is_no_function_of_a_device_is_not_kept_unplaced() {
     }
     assert_eq!(*s.project().unwrap(), before);
 }
+
+#[test]
+fn several_functions_leave_the_page_in_one_step_and_the_rest_stays_with_its_reason() {
+    let mut s = demo_session();
+    let before = s.project().unwrap().clone();
+    let page = before.pages.iter().find(|p| p.is_editable() && p.symbols.iter().any(|s| s.sym == "term") && p.symbols.iter().any(|s| s.sym == "coil")).or_else(|| before.pages.iter().find(|p| p.is_editable() && p.symbols.iter().any(|s| s.sym == "coil"))).unwrap();
+    let coils: Vec<u64> = page.symbols.iter().filter(|s| matches!(s.sym.as_str(), "coil" | "no") && !s.is_placement()).map(|s| s.id).take(3).collect();
+    assert!(coils.len() > 1);
+    let terminal = before.pages.iter().filter(|p| p.is_editable()).flat_map(|p| &p.symbols).find(|s| s.sym == "term").unwrap();
+    let mut ids = coils.clone();
+    ids.extend([terminal.id, 99_999_999]);
+    let done = run(&mut s, "unplace_function", json!({ "ids": ids })).unwrap();
+    let of = |v: &Value| v.as_array().unwrap().iter().map(|f| f["id"].as_u64().unwrap()).collect::<BTreeSet<_>>();
+    assert_eq!((of(&done["functions"]), of(&done["left"])), (coils.iter().copied().collect(), [terminal.id, 99_999_999].into()));
+    assert_eq!(done["left"][0]["tag"], json!(terminal.tag));
+    assert!(done["left"].as_array().unwrap().iter().all(|l| !l["reason"].as_str().unwrap().is_empty()));
+    let prj = s.project().unwrap();
+    let mut kept: Vec<_> = prj.unplaced_functions().map(|f| (f.id, f.tag.clone(), f.function_text.clone(), f.pins.clone())).collect();
+    let mut was: Vec<_> = page.symbols.iter().filter(|s| coils.contains(&s.id)).map(|f| (f.id, f.tag.clone(), f.function_text.clone(), f.pins.clone())).collect();
+    kept.sort();
+    was.sort();
+    assert_eq!(kept, was);
+    let mut s = with_project(before.clone());
+    let before = s.project().unwrap().clone();
+    // Nothing to keep, or nothing named: refused with the reason.
+    assert!(run(&mut s, "unplace_function", json!({ "ids": [terminal.id] })).unwrap_err().contains(&terminal.tag));
+    assert!(run(&mut s, "unplace_function", json!({})).is_err());
+    assert_eq!(*s.project().unwrap(), before);
+}

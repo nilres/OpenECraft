@@ -170,6 +170,7 @@ Changes an escape route: its name, its width, all its points, or one point that 
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	Переводит устройства с изделиями, снимаемыми или снятыми с производства, на изделия-преемники (преемники должны быть изделиями проекта)
 Changes name, description or structure of a page	Изменяет имя, описание или структуру листа
 Changes name, description, function, location or parent of a segment	Изменяет имя, описание, функциональное назначение, место установки или родительский сегмент сегмента
+Changes of single copies: [{page, name, description, function, location, …, document}]; page is the page in the source. The devices of a page move along with its structure	Изменения отдельных копий: [{page, name, description, function, location, …, document}]; page — лист в источнике. Устройства листа переходят вместе с его структурой
 Changes position, face, fastening or anchors of a panel item	Изменяет положение, поверхность, крепление или привязку элемента компоновки
 Changes project properties	Изменяет свойства проекта
 Changes the device, connection and terminal tables	Изменяет таблицы устройств, соединений и клемм
@@ -335,6 +336,7 @@ Device tag within the segment, e.g. -M1	Обозначение устройст�
 Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Обозначение устройства, например -K1; недостающие идентификаторы структуры берутся с листа или из рамки структуры в этой точке (-K1 на листе с +MP становится +MP-K1)
 Device tag: the accessories that can still be added to its parts	Обозначение устройства: принадлежности, которые ещё можно добавить к его изделиям
 Device tags (text)	Обозначения устройств (текст)
+Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complete with their structure	Обозначения устройств копий: {\"обозначение в источнике\": \"обозначение копии\"}, полные, со структурой
 Device tags of the members in slot order, separated by commas or blanks	Обозначения устройств участников в порядке мест через запятую или пробел
 Device {} already exists; with merge, {} joins it	Устройство {} уже существует; с merge {} объединяется с ним
 Device {} is not numbered: it is on a released page or not among the devices to number	Устройство {} не нумеруется: оно на выпущенном листе или не входит в число нумеруемых устройств
@@ -366,6 +368,7 @@ Distance of two numbers (default 1)	Расстояние между двумя �
 Distribute vertically (default horizontally)	Распределить по вертикали (по умолчанию по горизонтали)
 Distributes symbols, texts and graphics evenly between the first and the last one	Равномерно распределяет символы, тексты и графику между первым и последним
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Коэффициент одновременности нагрузок (0: IEC 61439-1, таблица 101)
+Document kind (&) of all copies; empty: none; left out: it stays	Вид документа (&) всех копий; пусто: нет; не указано: остаётся
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Вид документа (&) листа, например EFS (коды: list_structure); пусто: нет
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Двери и окна: left_in (по умолчанию, петли слева при виде изнутри, открывается внутрь помещения), right_in, left_out, right_out, slide_left или slide_right
 Draw a circuit	Нарисовать цепь
@@ -1061,6 +1064,7 @@ Only shows what would change	Только показывает, что изме�
 Only the area around the items, in the middle	Только область вокруг элементов, по центру
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Только устройства этой структуры и того, что ниже неё, напр. =A1, +L1 или =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Только устройства, вставленные для последующей нумерации (-K1?); все остальные сохраняют свои обозначения
+Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Дополнительное поле есть только у идентификаторов аспекта, но не у кодов аспекта листа
 Only the items of this kind, e.g. part, symbol or title_block	Только элементы этого вида, например part, symbol или title_block
 Only the items whose number starts with these segments, e.g. 1.10	Только элементы, номер которых начинается с этих сегментов, например, 1.10
 Only the objects of this work area	Только объекты этой рабочей области
@@ -1118,6 +1122,7 @@ Page template (list_page_templates) instead of kind	Шаблон листа (lis
 Page to move it to (default: its page)	Лист, на который переместить (по умолчанию: его лист)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Лист {} не может принять тип листа {}: он не основан на типе его вида ({})
 Page {} holds functions, which a graphic page type does not take: {}	Лист {} содержит функции, которые графический тип листа не принимает: {}
+Page {} is not among the pages to copy	Листа {} нет среди копируемых листов
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	Страницы, номер которых занят в новой структуре, получают там следующий свободный; без этого перемещение отклоняется (по умолчанию false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Листы с суффиксом (3.a) остаются подлистами предыдущего листа (по умолчанию true)
 Panel layout checks	Проверки компоновки шкафа
@@ -1391,7 +1396,7 @@ Sets how the terminals of a jumper are bridged	Задаёт способ сое�
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Задаёт оконцевание концов проводов без выбранного оконцевания: с наконечниками или без них, и с двойными наконечниками там, где два провода подключены к одной точке
 Sets or removes the position number of a part in the bill of materials and names the parts that have the same. As soon as one part has a number, the report shows no position for the parts without one	Задаёт или удаляет номер позиции изделия в спецификации и называет изделия с тем же номером. Как только у одного изделия есть номер, отчёт не показывает позицию для изделий без номера
 Sets property values of an object; an empty value removes it	Задаёт значения свойств объекта; пустое значение удаляет свойство
-Sets the aspects the pages use	Задаёт аспекты, используемые листами
+Sets the aspects the pages use and which of them only describe a page. Refused when two pages would then have one full name	Задаёт аспекты, используемые листами, и те из них, которые только описывают лист. Отклоняется, если после этого у двух листов было бы одно полное имя
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Задаёт код, который получают новые устройства класса буквенного кода (напр. реле KF, контактор QA); система становится собственной системой проекта, начиная с кодов выбранной ранее, и шаблон проекта передаёт её дальше
 Sets the collision class of a panel item (empty: automatic)	Задаёт класс коллизий элемента компоновки (пусто: автоматически)
 Sets the daylight of the plot for the lighting calculation: the illuminance under the open, overcast sky at which the rooms are calculated with their luminaires and the daylight together, and the illuminance outside that half of the daylight hours of a year reach at the place. With the second, a room whose use asks for daylight asks for the daylight factor that gives 300 lx at it; gives both values and that daylight factor	Задаёт дневной свет участка для расчёта освещения: освещённость под открытым пасмурным небом, при которой помещения рассчитываются со светильниками и дневным светом вместе, и освещённость снаружи, которой достигает половина светлых часов года в этом месте. С вторым помещение, назначение которого требует дневного света, требует коэффициент естественной освещённости, дающий при ней 300 lx; выдаёт оба значения и этот коэффициент естественной освещённости
@@ -1495,6 +1500,7 @@ Smallest inner radius as a multiple of the thickness	Минимальный вн
 Smallest room kept, m² (default 1; kept with the floor plan)	Наименьшее сохраняемое помещение, m² (по умолчанию 1; хранится с планом)
 Smallest web at cutouts	Минимальная перемычка у вырезов
 Smallest web between holes	Минимальная перемычка между отверстиями
+Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	Сортирует идентификаторы аспекта уровень за уровнем или коды аспекта листа; затем их снова можно перемещать вручную, и ничего не перенумеровывается
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Сортирует листы внутри разделов по их обозначению: по уровням дерева листов (без них по всем аспектам), по кодам аспекта листа в порядке их определения, затем по номеру листа
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Источник соединения: placement (конец, размещённый первым) или tag_order (конец, обозначение устройства которого идёт первым)
 Spare terminals at the end of the strip	Резервные клеммы в конце колодки
@@ -1525,6 +1531,7 @@ Structure of the target page: different (default), always or never	Структ�
 Subprojects, model options and the project data check	Подпроекты, опции модели и проверка данных проекта
 Suggest parts	Предложить изделия
 Suggests parts for the devices that have none	Предлагает изделия для устройств, у которых их нет
+Supplementary field: a second text beside the description; not for a code of a page aspect	Дополнительное поле: второй текст рядом с описанием; не для кода аспекта листа
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Питание (напряжение, тип системы заземления, токи короткого замыкания) и условия прокладки проводников; изменяет указанные значения
 Switch checks off, change message levels, accept messages as checked	Отключать проверки, изменять уровни сообщений, принимать сообщения как проверенные
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Включает или отключает проверку, задаёт уровень её сообщений или её категорию в схеме проверки, которую использует проект (имена, как показывает list_checks)
@@ -1627,6 +1634,7 @@ The library items of the project with their IDs and content hashes	Элемен�
 The line of a crossing is vertical or horizontal, not {}	Линия пересечения – vertical или horizontal, а не {}
 The linked file, relative to the project folder or absolute	Связанный файл, относительно папки проекта или абсолютный
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	Светильники на потолке помещения остаются и светят вместе с полем; без указания: поле занимает их место
+The machine makes its holes and cutouts (false: they are left out of the drilling pattern and the programs)	Станок делает отверстия и вырезы (false: они не входят в схему сверления и программы)
 The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	Макрос или библиотека макросов с ним (JSON); нужно для макроса без параметров, который проект не хранит
 The message text, kept for the list of accepted messages	Текст сообщения, сохраняемый для списка принятых сообщений
 The name must not be empty	Имя не может быть пустым
@@ -1638,6 +1646,7 @@ The number of cores must be from 1 to 60	Число жил должно быть
 The number of the first rung of the ladder (default 1)	Номер первой ступени лестницы (по умолчанию 1)
 The numbers given begin again elsewhere: leave restart out, or number all parts anew	Присвоенные номера начинаются заново в другом месте: не указывайте restart или пронумеруйте все изделия заново
 The ordered standards of the project that library items are looked up in, first match down to General	Упорядоченные стандарты проекта, в которых ищутся элементы библиотеки, от первого совпадения до General
+The pages do not use the aspect {}	Листы не используют аспект {}
 The pages to move (names separated by commas)	Перемещаемые страницы (имена через запятую)
 The plinth height must not be negative	Высота цоколя не может быть отрицательной
 The plot frame {} is in use	Рамка листа {} используется
@@ -1712,6 +1721,7 @@ There is another machine {} already: replace it, or give the new one another id	
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Тепловое моделирование монтажной панели: температуры воздуха, горячая точка, источники тепла и температура у каждого устройства
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Толщина наружных стен в mm, от 0 до 2000 (по умолчанию 300): проёмы окон так же глубоки
 This format needs an output file (path)	Для этого формата нужен выходной файл (path)
+Those of the aspects that only describe a page, separated by commas: they stay on the page and its devices inherit them, but its full name leaves them out (empty: all aspects name the page)	Те из аспектов, которые только описывают лист, через запятую: они остаются у листа, и его устройства их наследуют, но полное имя их опускает (пусто: лист именуют все аспекты)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Наклон модулей на плоской крыше или столов наземного поля в градусах
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	Время этого момента по часам места, часы от полуночи (13.5 — это 13:30)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Время по часам места, часы от полуночи (13.5 — это 13:30)
@@ -1906,6 +1916,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (держатель стержня на крыше) или concrete_base (на плоских крышах)
 horizontal, vertical or aligned (straight between the points, default)	horizontal, vertical или aligned (по прямой между точками, по умолчанию)
 hose, tube or pipe	hose, tube или pipe
+identifier (default) or description (those without one last)	identifier (идентификатор, по умолчанию) или description (описание; без описания — последними)
 identifiers, descriptions or both (default)	identifiers, descriptions или both (по умолчанию)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (машины, фазы BK) или iec60445 (фазы BN, BK, GY)
 json (default), csv or xlsx (Excel, needs path)	json (по умолчанию), csv или xlsx (Excel, требуется path)
@@ -1980,6 +1991,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {} is the name of a built-in view	{} — имя встроенного представления
 {} is the source language	{} – исходный язык
 {} must be 0 or one of {}	{} должно быть 0 или одним из значений {}
+{} must be a list of objects	{} должно быть списком объектов
 {} must be at least {}	{} должно быть не меньше {}
 {} must be between {} and {}	{} должно быть от {} до {}
 {} names several reference drawings; give its id	{} обозначает несколько опорных чертежей; укажите id

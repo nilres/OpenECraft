@@ -178,6 +178,7 @@ Changes an escape route: its name, its width, all its points, or one point that 
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	Üretimden kalkan veya üretimi durdurulan parçalara sahip cihazları halef parçalara geçirir (halefler proje parçası olmalıdır)
 Changes name, description or structure of a page	Bir sayfanın adını, açıklamasını veya yapısını değiştirir
 Changes name, description, function, location or parent of a segment	Bir segmentin adını, açıklamasını, fonksiyonunu, konumunu veya üst segmentini değiştirir
+Changes of single copies: [{page, name, description, function, location, …, document}]; page is the page in the source. The devices of a page move along with its structure	Tek tek kopyaların değişiklikleri: [{page, name, description, function, location, …, document}]; page kaynaktaki sayfadır. Bir sayfanın cihazları yapısıyla birlikte taşınır
 Changes or removes a dimension of a view of a mounting layout page: its points, line, text and colour (set_mounting_view --dimension adds one)	Montaj planı sayfasındaki bir görünümün ölçüsünü değiştirir veya kaldırır: noktaları, çizgisi, metni ve rengi (set_mounting_view --dimension yeni ölçü ekler)
 Changes position, face, fastening or anchors of a panel item	Bir pano öğesinin konumunu, yüzeyini, sabitlemesini veya ankrajlarını değiştirir
 Changes project properties	Proje özelliklerini değiştirir
@@ -357,6 +358,7 @@ Device tag within the segment, e.g. -M1	Segment içindeki cihaz etiketi, ör. -M
 Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Cihaz etiketi, ör. -K1; eksik yapı tanımlayıcıları sayfadan veya noktadaki yapı kutusundan alınır (+MP sayfasında -K1, +MP-K1 olur)
 Device tag: the accessories that can still be added to its parts	Cihaz etiketi: parçalarına hâlâ eklenebilecek aksesuarlar
 Device tags (text)	Cihaz etiketleri (metin)
+Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complete with their structure	Kopyaların cihaz etiketleri: {\"kaynaktaki etiket\": \"kopyanın etiketi\"}, yapılarıyla birlikte tam
 Device tags of the members in slot order, separated by commas or blanks	Yer sırasına göre, virgül veya boşlukla ayrılmış üyelerin cihaz etiketleri
 Device {} already exists; with merge, {} joins it	{} cihazı zaten var; merge ile {} ona katılır
 Device {} is not numbered: it is on a released page or not among the devices to number	{} cihazı numaralandırılmıyor: yayımlanmış bir sayfada veya numaralandırılacak cihazlar arasında değil
@@ -390,6 +392,7 @@ Distance of two numbers (default 1)	İki numara arasındaki fark (varsayılan 1)
 Distribute vertically (default horizontally)	Dikey dağıt (varsayılan yatay)
 Distributes symbols, texts and graphics evenly between the first and the last one	Sembolleri, metinleri ve grafikleri ilk ve son öğe arasında eşit olarak dağıtır
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Yüklerin eş zamanlılık faktörü (0: IEC 61439-1, tablo 101)
+Document kind (&) of all copies; empty: none; left out: it stays	Tüm kopyaların belge türü (&); boş: yok; verilmezse: aynı kalır
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Sayfanın belge türü (&), ör. EFS (kodlar: list_structure); boş: yok
 Doors and windows: left_in (default, hinged left seen from inside, opens into the room), right_in, left_out, right_out, slide_left or slide_right	Kapılar ve pencereler: left_in (varsayılan, içeriden bakıldığında menteşe solda, odaya açılır), right_in, left_out, right_out, slide_left veya slide_right
 Draw a circuit	Devre çiz
@@ -1115,6 +1118,7 @@ Only shows what would change	Yalnızca nelerin değişeceğini gösterir
 Only the area around the items, in the middle	Yalnızca öğelerin çevresindeki alan, ortada
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Yalnızca bu yapının ve altındakilerin cihazları, örn. =A1, +L1 veya =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Yalnızca sonra numaralandırmak için yapıştırılan cihazlar (-K1?); diğerlerinin tümü etiketlerini korur
+Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Yalnızca bir yönün tanımlayıcılarının ek alanı vardır, bir sayfa yönünün kodlarının yoktur
 Only the items of this kind, e.g. part, symbol or title_block	Yalnızca bu türdeki öğeler, ör. part, symbol veya title_block
 Only the items whose number starts with these segments, e.g. 1.10	Yalnızca numarası bu segmentlerle başlayan öğeler, ör. 1.10
 Only the nets of this potential, e.g. L1	Yalnızca bu potansiyelin ağları, örn. L1
@@ -1176,6 +1180,7 @@ Page to move it to (default: its page)	Taşınacağı sayfa (varsayılan: bulund
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	{} sayfası {} sayfa tipini alamaz: türünün tipine dayanmıyor ({})
 Page {} holds functions, which a graphic page type does not take: {}	{} sayfası, grafik sayfa tipinin kabul etmediği fonksiyonlar içeriyor: {}
 Page {} is no mounting layout	{} sayfası bir montaj yerleşimi değil
+Page {} is not among the pages to copy	Sayfa {} kopyalanacak sayfalar arasında değil
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	Numarası yeni yapıda kullanılan sayfalar orada sonraki boş numarayı alır; bu olmadan taşıma reddedilir (varsayılan false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Ekli sayfalar (3.a) önceki sayfanın alt sayfaları olarak kalır (varsayılan true)
 Panel layout checks	Pano yerleşimi kontrolleri
@@ -1460,7 +1465,7 @@ Sets how the terminals of a jumper are bridged	Bir köprünün klemenslerinin na
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Sonlandırması seçilmemiş tel uçlarının nasıl sonlandırılacağını belirler: yüksüklü veya çıplak, iki telin bir bağlantı noktasını paylaştığı yerlerde ikiz yüksüklü
 Sets or removes the position number of a part in the bill of materials and names the parts that have the same. As soon as one part has a number, the report shows no position for the parts without one	Malzeme listesindeki bir parçanın pozisyon numarasını ayarlar veya kaldırır ve aynı numaraya sahip parçaları bildirir. Bir parçanın numarası olduğu anda rapor, numarasız parçalar için pozisyon göstermez
 Sets property values of an object; an empty value removes it	Bir nesnenin özellik değerlerini ayarlar; boş değer onu kaldırır
-Sets the aspects the pages use	Sayfaların kullandığı yönleri ayarlar
+Sets the aspects the pages use and which of them only describe a page. Refused when two pages would then have one full name	Sayfaların kullandığı yönleri ve bunlardan hangilerinin yalnızca sayfayı açıkladığını ayarlar. Ardından iki sayfanın tam adı aynı olacaksa reddedilir
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Bir harf kodu sınıfının yeni cihazlarının aldığı kodu belirler (ör. röle KF, kontaktör QA); düzen, önceden seçilenin kodlarıyla başlayarak projenin kendi düzeni olur ve bir proje şablonu onu aktarır
 Sets the collision class of a panel item (empty: automatic)	Bir pano öğesinin çakışma sınıfını ayarlar (boş: otomatik)
 Sets the daylight of the plot for the lighting calculation: the illuminance under the open, overcast sky at which the rooms are calculated with their luminaires and the daylight together, and the illuminance outside that half of the daylight hours of a year reach at the place. With the second, a room whose use asks for daylight asks for the daylight factor that gives 300 lx at it; gives both values and that daylight factor	Aydınlatma hesaplaması için arsanın gün ışığını belirler: odaların armatürleri ve gün ışığıyla birlikte hesaplandığı açık, kapalı gökyüzü altındaki aydınlık şiddeti ve bir yılın gün ışığı saatlerinin yarısının yerinde ulaştığı dış aydınlık şiddeti. İkincisiyle, kullanımı gün ışığı isteyen bir oda, onda 300 lx veren gün ışığı faktörünü ister; her iki değeri ve bu gün ışığı faktörünü verir
@@ -1565,6 +1570,7 @@ Smallest inner radius as a multiple of the thickness	Kalınlığın katı olarak
 Smallest room kept, m² (default 1; kept with the floor plan)	Korunan en küçük oda, m² (varsayılan 1; kat planıyla saklanır)
 Smallest web at cutouts	Kesimlerdeki en küçük ara
 Smallest web between holes	Delikler arası en küçük ara
+Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	Bir yönün tanımlayıcılarını seviye seviye veya bir sayfa yönünün kodlarını sıralar; ardından yine elle taşınabilirler ve hiçbir şey yeniden numaralandırılmaz
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sayfaları bölümler içinde tanımlarına göre sıralar: sayfa ağacının seviyelerine göre (seviye yoksa tüm yönlere göre), bir sayfa yönünün kodlarına tanımlanma sırasıyla, ardından sayfa numarasına göre
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Bir bağlantının kaynağı: placement (ilk yerleştirilen uç) veya tag_order (cihaz etiketi önce gelen uç)
 Spare terminals at the end of the strip	Şeridin sonundaki yedek klemensler
@@ -1595,6 +1601,7 @@ Structure of the target page: different (default), always or never	Hedef sayfan�
 Subprojects, model options and the project data check	Alt projeler, model seçenekleri ve proje verisi kontrolü
 Suggest parts	Parça öner
 Suggests parts for the devices that have none	Parçası olmayan cihazlar için parça önerir
+Supplementary field: a second text beside the description; not for a code of a page aspect	Ek alan: açıklamanın yanında ikinci bir metin; bir sayfa yönünün kodu için değil
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Besleme (gerilim, topraklama sistemi, kısa devre akımları) ve iletkenlerin kurulum koşulları; verilen değerleri değiştirir
 Switch checks off, change message levels, accept messages as checked	Kontrolleri kapatın, mesaj seviyelerini değiştirin, mesajları kontrol edildi olarak kabul edin
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Bir kontrolü açar veya kapatır, projenin kullandığı kontrol şemasında mesajlarının seviyesini veya kategorisini ayarlar (adlar list_checks tarafından gösterildiği gibi)
@@ -1705,6 +1712,7 @@ The library items of the project with their IDs and content hashes	Projenin küt
 The line of a crossing is vertical or horizontal, not {}	Bir kesişmenin çizgisi vertical veya horizontal olur, {} değil
 The linked file, relative to the project folder or absolute	İlişkilendirilmiş dosya, proje klasörüne göre göreli veya mutlak
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	Odanın tavanındaki armatürler kalır ve alanla birlikte yanar; verilmezse: alan onların yerini alır
+The machine makes its holes and cutouts (false: they are left out of the drilling pattern and the programs)	Makine deliklerini ve kesimlerini yapar (false: delik şablonuna ve programlara alınmaz)
 The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	Makro ya da onu içeren bir makro kitaplığı (JSON); projenin saklamadığı, parametresiz bir makro için gereklidir
 The message text, kept for the list of accepted messages	Kabul edilen mesajlar listesi için saklanan mesaj metni
 The middle of the view on the page in mm from the top left corner of the drawing area: x,y	Görünüşün sayfadaki ortası, çizim alanının sol üst köşesinden mm olarak: x,y
@@ -1717,6 +1725,7 @@ The number of cores must be from 1 to 60	Damar sayısı 1 ile 60 arasında olmal
 The number of the first rung of the ladder (default 1)	Merdivenin ilk basamağının numarası (varsayılan 1)
 The numbers given begin again elsewhere: leave restart out, or number all parts anew	Verilen numaralar başka bir yerde yeniden başlıyor: restart parametresini vermeyin ya da tüm parçaları yeniden numaralandırın
 The ordered standards of the project that library items are looked up in, first match down to General	Kütüphane öğelerinin arandığı projenin sıralı standartları, ilk eşleşmeden General'e kadar
+The pages do not use the aspect {}	Sayfalar {} yönünü kullanmıyor
 The pages to move (names separated by commas)	Taşınacak sayfalar (adlar virgülle ayrılır)
 The plinth height must not be negative	Kaide yüksekliği negatif olamaz
 The plot frame {} is in use	Çizim çerçevesi {} kullanımda
@@ -1794,6 +1803,7 @@ There is another machine {} already: replace it, or give the new one another id	
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Montaj plakasının termik simülasyonu: hava sıcaklıkları, sıcak nokta, ısı kaynakları ve her cihazdaki sıcaklık
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Dış duvarların mm cinsinden kalınlığı, 0 ila 2000 (varsayılan 300): pencerelerin açıklıkları o kadar derindir
 This format needs an output file (path)	Bu biçim bir çıktı dosyası (path) gerektirir
+Those of the aspects that only describe a page, separated by commas: they stay on the page and its devices inherit them, but its full name leaves them out (empty: all aspects name the page)	Yönlerden yalnızca sayfayı açıklayanlar, virgülle ayrılmış: sayfada kalırlar ve sayfanın cihazları onları devralır, ancak tam adı onları içermez (boş: tüm yönler sayfayı adlandırır)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Düz çatıdaki modüllerin veya arazi tipi masaların eğimi, derece
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	O anın yerin saatlerindeki zamanı, geceyarısından itibaren saat (13.5, 13:30'dur)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Yerin saatlerindeki zaman, geceyarısından itibaren saat (13.5, 13:30'dur)
@@ -1995,6 +2005,7 @@ holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (çat�
 horizontal, vertical or aligned (straight between the points, default)	horizontal, vertical veya aligned (noktalar arasında düz, varsayılan)
 horizontal, vertical or aligned with its points	horizontal (yatay), vertical (dikey) veya aligned (noktalarıyla hizalı)
 hose, tube or pipe	hose, tube veya pipe
+identifier (default) or description (those without one last)	identifier (tanımlayıcı, varsayılan) veya description (açıklama; açıklaması olmayanlar en sonda)
 identifiers, descriptions or both (default)	identifiers, descriptions veya both (varsayılan)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (makineler, fazlar BK) veya iec60445 (fazlar BN, BK, GY)
 incoming, outgoing, or arrow: without a type, as the arrow points	incoming, outgoing veya arrow: tipsiz, okun gösterdiği gibi
@@ -2071,6 +2082,7 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {} is the name of a built-in view	{} yerleşik bir görünümün adıdır
 {} is the source language	{} kaynak dildir
 {} must be 0 or one of {}	{}, 0 veya {} değerlerinden biri olmalıdır
+{} must be a list of objects	{} bir nesne listesi olmalıdır
 {} must be at least {}	{} en az {} olmalıdır
 {} must be between {} and {}	{}, {} ile {} arasında olmalıdır
 {} names several reference drawings; give its id	{} birkaç referans çizimini adlandırıyor; kimliğini verin

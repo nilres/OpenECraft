@@ -149,7 +149,7 @@ fn add_document_page(s: &mut Session, a: &Args) -> Result<Value, String> {
         if let Some(d) = a.str("description") {
             prj.pages[i].description = d.into();
         }
-        let mut v = page_json(&prj.pages[i]);
+        let mut v = page_json(prj, &prj.pages[i]);
         v["bytes"] = json!(bytes.len());
         Ok(v)
     })

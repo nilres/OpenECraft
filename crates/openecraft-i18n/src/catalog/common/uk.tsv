@@ -11,6 +11,7 @@
 3D routing	3D-прокладання
 3D view	3D-вигляд
 A connection class needs a name	Класу з’єднання потрібна назва
+A copy replaces the page of the same name in its place; the devices drawn on that page keep their tags	Копія замінює сторінку з такою самою назвою на її місці; пристрої, накреслені на цій сторінці, зберігають позначення
 A cutout needs a width and a height	Вирізу потрібні ширина та висота
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Світильник розраховується лише за його світловим потоком: задайте його виробу світлорозподіл
 A motion named {} already exists	Рух із назвою {} вже існує
@@ -646,6 +647,7 @@ PVC (70 °C)	ПВХ (70 °C)
 Packaging quantity	Кількість в упаковці
 Page	Сторінка
 Page description	Опис сторінки
+Page name	Назва сторінки
 Page name as shown by list_pages	Назва сторінки, як її показує list_pages
 Page name as shown by list_pages (default: all pages)	Назва сторінки, як її показує list_pages (за замовчуванням: усі сторінки)
 Page name {} is used more than once: cross references are ambiguous	Назва сторінки {} використовується кілька разів: перехресні посилання неоднозначні
@@ -671,6 +673,7 @@ Part data is maintained in the parts management	Дані виробів веду
 Part number	Номер виробу
 Part number already exists	Номер виробу вже існує
 Part number of the luminaire	Номер виробу світильника
+Part numbers that differ only in case	Номери виробів, що відрізняються лише регістром
 Part picture	Зображення виробу
 Part {}	Виріб {}
 Partition	Розділювальна пластина
@@ -928,6 +931,7 @@ Subproject name	Назва підпроєкту
 Subsystem	Підсистема
 Successor	Наступник
 Summary	Короткий опис
+Supplementary field	Додаткове поле
 Supplier	Постачальник
 Supply	Постачання
 Supply system	Мережа живлення
@@ -965,6 +969,7 @@ The PLC plugin is switched off	Плагін ПЛК вимкнено
 The change could not be made an undo step and was not made	Зміну не вдалося зробити кроком скасування, і її не виконано
 The changes are listed as files only: {}	Зміни показано лише як файли: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Команди в їхньому порядку: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
+The copies get the next number after the highest one of their structure or section	Копії отримують наступний номер після найбільшого у своїй структурі або розділі
 The doors shown closed (otherwise they are left out and the inside shows)	Двері показано зачиненими (інакше їх пропущено і видно внутрішність)
 The first {} of {} rows	Перші {} з {} рядків
 The freestanding PV array {} stands outside the plot boundary	Наземне фотоелектричне поле {} стоїть за межею ділянки
@@ -1146,6 +1151,7 @@ yes	так
 {} changes of the operation journal were not in the files yet: they were replayed	Зміни журналу операцій, яких ще не було у файлах, застосовано повторно: {}
 {} circuits	Кіл: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} не встановлюється на підлогу: виберіть виріб із позначкою монтажу на підлогу
+{} errors, {} warnings	Помилок: {}, попереджень: {}
 {} exists already	{} вже існує
 {} exists already: pass overwrite to replace it	{} вже існує: вкажіть overwrite, щоб замінити
 {} is missing at this revision	{} відсутній у цій ревізії

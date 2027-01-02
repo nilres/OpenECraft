@@ -178,6 +178,8 @@ impl PageView {
 pub struct PagesEnv<'a> {
     /// The work area chosen.
     pub area: Option<structure::WorkArea>,
+    /// The ids of the pages the page filter keeps; none: all pages.
+    pub filter: Option<std::sync::Arc<std::collections::BTreeSet<u64>>>,
     /// The page shown is scrolled into view.
     pub scroll: bool,
     /// The locks and the working sections the pages show.
@@ -214,7 +216,7 @@ pub(super) struct PageTree<'a> {
 /// The Pages pane: the pages of the view `def`, marked with `marks`, those of switched-off options among them.
 pub fn pages_pane(session: &mut Session, plugins: &Plugins, def: openecraft_core::forms::ViewDef, marks: &mut PageMarks, off: &mut switched_off_ui::PageRows, env: &PagesEnv<'_>, ui: &mut egui::Ui) -> PagesOut {
     let list = PageList::of(&def);
-    let view = page_view(session, plugins, def, env.area.as_ref());
+    let view = page_view(session, plugins, def, env);
     let prj = &session.prj;
     off.follow(prj, prj.generation(), list.by_tree);
     let tree = PageTree { prj, page: session.page, marks, off, env, shown: Default::default() };
@@ -261,12 +263,12 @@ pub fn pages_pane(session: &mut Session, plugins: &Plugins, def: openecraft_core
     out
 }
 
-/// The view `def` of the pages, the page open shown whatever the work area.
-fn page_view(session: &mut Session, plugins: &Plugins, def: openecraft_core::forms::ViewDef, area: Option<&structure::WorkArea>) -> Result<PageView, String> {
+/// The view `def` of the pages, the page open shown whatever the work area and the page filter.
+fn page_view(session: &mut Session, plugins: &Plugins, def: openecraft_core::forms::ViewDef, env: &PagesEnv<'_>) -> Result<PageView, String> {
     let prj = &session.prj;
     let at: std::collections::HashMap<u64, usize> = prj.pages.iter().enumerate().map(|(i, p)| (p.id, i)).collect();
     let current = prj.pages.get(session.page).map(|p| openecraft_core::properties::Object::Page(p.id));
-    let params = openecraft_view::ViewParams { area, current, ..Default::default() };
+    let params = openecraft_view::ViewParams { area: env.area.as_ref(), pages: env.filter.as_deref(), current, ..Default::default() };
     let (tree, rows) = session.view(plugins, &def.name, &params)?;
     let pages = rows.rows.iter().map(|r| if let openecraft_core::properties::Object::Page(id) = r.object { at[&id] } else { usize::MAX }).collect();
     let error = rows.error.clone();
@@ -285,9 +287,9 @@ impl PageTree<'_> {
                 action = action.or(self.page_group(ui, view, c, probe));
             }
             let page = view.pages[row];
-            action = action.or(switched_off_ui::switched_off_rows(self.prj, self.env.hide_switched_off, if all { self.off.before(page) } else { &[] }, ui));
+            action = action.or(switched_off_ui::switched_off_rows(self.prj, self.env.hide_switched_off, if all && self.env.filter.is_none() { self.off.before(page) } else { &[] }, ui));
             action = action.or(self.page_row(ui, view, page, probe));
-            action = action.or(switched_off_ui::switched_off_rows(self.prj, self.env.hide_switched_off, if all { self.off.after(page) } else { &[] }, ui));
+            action = action.or(switched_off_ui::switched_off_rows(self.prj, self.env.hide_switched_off, if all && self.env.filter.is_none() { self.off.after(page) } else { &[] }, ui));
         }
         for c in children {
             action = action.or(self.page_group(ui, view, c, probe));
@@ -349,7 +351,7 @@ impl PageTree<'_> {
             TITLED.with(|n| n.set(n.get() + 1));
             openecraft_view::object_title(self.prj, &view.def, &openecraft_core::properties::Object::Page(pg.id), false)
         } else {
-            let name = if PageList::of(&view.def).by_tree { pg.name.clone() } else { structure::page_full_name(pg) };
+            let name = if PageList::of(&view.def).by_tree { pg.name.clone() } else { self.prj.page_full_name(pg) };
             format!("{name}   {}", pg.description)
         };
         text.append(&title, 0.0, style.clone());
@@ -400,6 +402,7 @@ impl PageTree<'_> {
                 (Cmd::DuplicatePage, copies),
                 (Cmd::CopyPages, copies),
                 (Cmd::PastePages, self.env.can_paste),
+                (Cmd::PastePagesAdapted, self.env.can_paste),
                 (Cmd::DeletePage, self.prj.pages.len() > 1 && !pg.locked && !self.env.limits.keeps(pg.id)),
             ];
             for (cmd, enabled) in commands {
