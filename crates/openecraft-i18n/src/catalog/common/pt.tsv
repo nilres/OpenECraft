@@ -319,6 +319,7 @@ Glare rating	Índice de ofuscamento
 Graphics	Gráficos
 Grid	Grade
 Group	Grupo
+Group by	Agrupar por
 Group the pages by structure	Agrupar as páginas por estrutura
 Groups	Grupos
 Harness	Chicote
@@ -503,6 +504,7 @@ Never	Nunca
 New	Novo
 New accessory list	Nova lista de acessórios
 New group	Novo grupo
+New identifier	Novo identificador
 New installation	Instalação nova
 New name	Novo nome
 New part number	Novo número de peça
@@ -567,6 +569,7 @@ No terminal strip {}	Nenhuma régua de bornes {}
 No terminal {} on strip {}	Nenhum borne {} na régua {}
 No title block named {}	Nenhum selo chamado {}
 No title block of the project named {}	Nenhum selo do projeto chamado {}
+No update scheme {}	Nenhum esquema de atualização {}
 No user defined property {}	Nenhuma propriedade definida pelo usuário {}
 No wire with id {}	Nenhum fio com o ID {}
 No workspace named {}	Nenhum espaço de trabalho chamado {}
@@ -602,6 +605,7 @@ Off	Desativado
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Versões anteriores do OpenECraft, inclusive as dos colegas, não conseguem abrir o projeto convertido.
 On	Ativado
 Only rows containing this text	Apenas linhas que contêm este texto
+Only the boxes this update scheme takes	Apenas as caixas que este esquema de atualização abrange
 Only web and e-mail addresses (http, https, mailto) are links	Somente endereços web e de e-mail (http, https, mailto) são links
 Only {} connected	Somente {} conectado
 Open	Aberto
@@ -698,6 +702,7 @@ Plugs	Plugues
 Polarity	Polaridade
 Poles	Polos
 Ports	Portas
+Pos	Pos.
 Position	Posição
 Position switch, proximity sensor	Chave de posição, sensor de proximidade
 Position switches	Chaves de posição
@@ -1052,6 +1057,7 @@ Unknown symbol: {}	Símbolo desconhecido: {}
 Unknown view: {}	Vista desconhecida: {}
 Unplaced	Não posicionados
 Update	Atualizar
+Update schemes of macros	Esquemas de atualização de macros
 Upload	Enviar
 Uploading {}…	Enviando {}…
 Use	Uso

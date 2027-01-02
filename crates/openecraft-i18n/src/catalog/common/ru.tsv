@@ -319,6 +319,7 @@ Glare rating	Оценка блескости
 Graphics	Графика
 Grid	Сетка
 Group	Группа
+Group by	Группировать по
 Group the pages by structure	Группировать листы по структуре
 Groups	Группы
 Harness	Жгут
@@ -503,6 +504,7 @@ Never	Никогда
 New	Создать
 New accessory list	Новый список принадлежностей
 New group	Новая группа
+New identifier	Новый идентификатор
 New installation	Новая установка
 New name	Новое имя
 New part number	Новый номер изделия
@@ -567,6 +569,7 @@ No terminal strip {}	Нет клеммной колодки {}
 No terminal {} on strip {}	Нет клеммы {} на колодке {}
 No title block named {}	Нет основной надписи с именем {}
 No title block of the project named {}	Нет основной надписи проекта с именем {}
+No update scheme {}	Нет схемы обновления {}
 No user defined property {}	Нет пользовательского свойства {}
 No wire with id {}	Нет провода с ID {}
 No workspace named {}	Нет рабочего пространства с именем {}
@@ -602,6 +605,7 @@ Off	Откл.
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Более старые версии OpenECraft, в том числе у коллег, не могут открыть преобразованный проект.
 On	Вкл.
 Only rows containing this text	Только строки с этим текстом
+Only the boxes this update scheme takes	Только рамки, которые берёт эта схема обновления
 Only web and e-mail addresses (http, https, mailto) are links	Ссылками могут быть только веб- и почтовые адреса (http, https, mailto)
 Only {} connected	Подключён только {}
 Open	Открытые
@@ -698,6 +702,7 @@ Plugs	Штекеры
 Polarity	Полярность
 Poles	Полюсы
 Ports	Порты
+Pos	Поз.
 Position	Позиция
 Position switch, proximity sensor	Позиционный выключатель, бесконтактный датчик
 Position switches	Позиционные выключатели
@@ -1052,6 +1057,7 @@ Unknown symbol: {}	Неизвестный символ: {}
 Unknown view: {}	Неизвестное представление: {}
 Unplaced	Неразмещённые
 Update	Обновить
+Update schemes of macros	Схемы обновления макросов
 Upload	Выгрузить
 Uploading {}…	Выгрузка {}…
 Use	Назначение
