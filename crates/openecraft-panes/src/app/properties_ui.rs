@@ -5,6 +5,7 @@ use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::table::{Column, Table, wrapped_cell_height};
 use openecraft_i18n::{tr, tr_fmt};
 use super::edit_copy;
+use super::property_editors_ui::{self, EditorState};
 use crate::session::Session;
 use openecraft_api::Plugins;
 use openecraft_core::block_format::{self, queries::Reader};
@@ -52,6 +53,8 @@ pub struct GridState {
     pub error: Option<String>,
     /// Unit symbol the value of a quantity property is shown and typed in, by value key.
     pub units: std::collections::HashMap<String, String>,
+    /// The property editor of a plugin that is open.
+    pub editor: EditorState,
 }
 
 #[derive(Default)]
@@ -993,7 +996,7 @@ pub fn anchor_combo(ui: &mut egui::Ui, id: impl std::hash::Hash + std::fmt::Debu
 
 // ----------------------------------------------------------------------- values
 
-pub fn values_tab(ui: &mut egui::Ui, values: Reader<'_>, st: &mut PropertiesUi, out: &mut Out) {
+pub fn values_tab(ui: &mut egui::Ui, (values, plugins): (Reader<'_>, &Plugins), st: &mut PropertiesUi, out: &mut Out) {
     let prj = values.prj;
     let stats = properties::statistics(prj);
     if !stats.is_empty() {
@@ -1040,7 +1043,7 @@ pub fn values_tab(ui: &mut egui::Ui, values: Reader<'_>, st: &mut PropertiesUi, 
     card(ui, |ui| match obj {
         Some(obj) if obj.exists(prj) => {
             egui::ScrollArea::vertical().id_salt("values_grid").auto_shrink([false, false]).show(ui, |ui| {
-                out.steps.extend(property_grid_edits(ui, values, &obj, &mut st.values_grid, "values").into_iter().map(|e| e.step(&obj)));
+                out.steps.extend(property_grid_edits(ui, (values, plugins), &obj, &mut st.values_grid, "values").into_iter().map(|e| e.step(&obj)));
             });
         }
         _ => {
@@ -1073,8 +1076,8 @@ impl GridEdit {
 }
 
 /// All properties of an object, grouped, with editors for the changeable ones; reads the project (block properties
-/// through `values`) and gives what the user asked for.
-pub fn property_grid_edits(ui: &mut egui::Ui, values: Reader<'_>, obj: &Object, st: &mut GridState, id_source: &str) -> Vec<GridEdit> {
+/// through `values`) and gives what the user asked for. The editors of `plugins` are offered at the fields.
+pub fn property_grid_edits(ui: &mut egui::Ui, (values, plugins): (Reader<'_>, &Plugins), obj: &Object, st: &mut GridState, id_source: &str) -> Vec<GridEdit> {
     let prj = values.prj;
     let mut edits = Vec::new();
     ui.horizontal_wrapped(|ui| {
@@ -1102,7 +1105,7 @@ pub fn property_grid_edits(ui: &mut egui::Ui, values: Reader<'_>, obj: &Object, 
         egui::CollapsingHeader::new(format!("{} ({})", g.title(), rows.len() + lists.chunk_by(|a, b| a.1.key == b.1.key).count())).id_salt((id_source, g)).open(if !f.is_empty() || st.filled { Some(true) } else { None }).default_open(open).show(ui, |ui| {
             egui::Grid::new((id_source, "grid", g)).num_columns(2).striped(true).show(ui, |ui| {
                 for (k, d) in rows {
-                    property_row(ui, values, obj, st, k, d, &mut edits);
+                    property_row(ui, (values, plugins), obj, st, k, d, &mut edits);
                     ui.end_row();
                 }
             });
@@ -1167,7 +1170,7 @@ fn link_button(ui: &mut egui::Ui, d: &PropDef, link: &str) {
     }
 }
 
-pub fn property_row(ui: &mut egui::Ui, values: Reader<'_>, obj: &Object, st: &mut GridState, k: &str, d: &PropDef, edits: &mut Vec<GridEdit>) {
+pub fn property_row(ui: &mut egui::Ui, (values, plugins): (Reader<'_>, &Plugins), obj: &Object, st: &mut GridState, k: &str, d: &PropDef, edits: &mut Vec<GridEdit>) {
     let prj = values.prj;
     let name = d.title_of(k);
     let hover = format!("{k}\n{}{}", d.ty.title(), if d.unit.is_empty() { String::new() } else { format!(", {}", d.unit) });
@@ -1295,24 +1298,14 @@ pub fn property_row(ui: &mut egui::Ui, values: Reader<'_>, obj: &Object, st: &mu
                 }
             }
         }
+        let field = property_editors_ui::Field { plugins, prj, objects: std::slice::from_ref(obj), key: k, def: d, value: &own };
+        commit = commit.take().or(property_editors_ui::buttons(ui, &mut st.editor, &field));
         link_button(ui, d, if own.is_empty() { &inherited } else { &own });
         if !d.unit.is_empty() && !matches!(d.ty, DataType::Bool | DataType::Choice) && d.unit_group().is_none() {
             ui.weak(&d.unit);
         }
-        if origin == Origin::Stored && !d.field {
-            if properties::overridden(prj, obj, k) {
-                let (value, level) = properties::inherited_origin(prj, obj, k).unwrap_or((String::new(), Origin::None));
-                let mut text = tr_fmt!("Overridden: inherited value is {}", d.format(&value));
-                if let Some(level) = origin_hint(level) {
-                    text = format!("{text}\n{level}");
-                }
-                ui.label(RichText::new("*").color(ui.visuals().warn_fg_color)).on_hover_text(text);
-                if icons::button(ui, Icon::Undo, tr("Reset to inherited")).clicked() {
-                    commit = Some(String::new());
-                }
-            } else if icons::button(ui, Icon::Delete, tr("Remove the value")).clicked() {
-                commit = Some(String::new());
-            }
+        if origin == Origin::Stored && !d.field && removes_own(ui, prj, obj, k, d) {
+            commit = Some(String::new());
         }
         if !d.format.is_empty() && origin == Origin::Model && failure.is_none() && d.editable() && icons::button(ui, Icon::Freeze, tr("Freeze the value of the format as a value of its own")).clicked() {
             freeze = true;
@@ -1324,6 +1317,20 @@ pub fn property_row(ui: &mut egui::Ui, values: Reader<'_>, obj: &Object, st: &mu
     if let Some(v) = commit {
         edits.push(GridEdit::Set(k.to_string(), v));
     }
+}
+
+/// The button that removes the value of its own, with the inherited one it hides; whether it was clicked.
+fn removes_own(ui: &mut egui::Ui, prj: &Project, obj: &Object, k: &str, d: &PropDef) -> bool {
+    if !properties::overridden(prj, obj, k) {
+        return icons::button(ui, Icon::Delete, tr("Remove the value")).clicked();
+    }
+    let (value, level) = properties::inherited_origin(prj, obj, k).unwrap_or((String::new(), Origin::None));
+    let mut text = tr_fmt!("Overridden: inherited value is {}", d.format(&value));
+    if let Some(level) = origin_hint(level) {
+        text = format!("{text}\n{level}");
+    }
+    ui.label(RichText::new("*").color(ui.visuals().warn_fg_color)).on_hover_text(text);
+    icons::button(ui, Icon::Undo, tr("Reset to inherited")).clicked()
 }
 
 /// The menu of a row's name: the value shown set for the whole project, or the project value cleared (roadmap 2.14).
@@ -1774,7 +1781,7 @@ pub fn property_db_pane(session: &mut Session, plugins: &Plugins, st: &mut Prope
             Tab::Definitions => definitions_tab(ui, prj, st, &mut out, commands),
             Tab::Functions => functions_tab(ui, prj, st, &mut out, commands),
             Tab::Schemes => schemes_tab(ui, prj, st, &mut out, commands),
-            Tab::Values => values_tab(ui, session.values(), st, &mut out),
+            Tab::Values => values_tab(ui, (session.values(), plugins), st, &mut out),
             Tab::Gallery => gallery_tab(ui, prj, &plugins.gallery().collect::<Vec<_>>(), st, &mut out, commands),
         }
     });

@@ -37,7 +37,9 @@ dessiné, par exemple `LBU` bleu clair pour le neutre et `DBU` bleu foncé pour 
 de commande DC ; ils sont acceptés partout où une couleur de fil l'est (fils, potentiels,
 valeur par défaut, deux couleurs telles que `WH/LBU`) et les listes de fils, les
 repères de fils et le marquage les affichent tels qu'ils sont écrits. Un code utilisé
-par des fils ou des potentiels ne peut pas être supprimé.
+par des fils ou des potentiels ne peut pas être supprimé. Les formats de rapport lisent le nom de la couleur sous
+`connection.color_name` (`list_connections` le donne aussi) : ceux de l'IEC 60757 sont traduits par le programme, ceux du projet par son
+dictionnaire.
 
 ## Classes de liaison
 
@@ -73,6 +75,12 @@ fil sélectionné peuvent être glissés en place et gardent leur décalage à p
 câbles et schéma de câbles, câbles dans la nomenclature selon leur longueur,
 vérifications des câbles inconnus, des conducteurs utilisés deux fois ou absents du
 câble.
+
+*Longueur supplémentaire des câbles de terrain* dans les propriétés d'un appareil s'ajoute à chaque câble de terrain qui se termine à
+cet appareil, une fois par extrémité, p. ex. pour le trajet dans une machine du dernier nœud au moteur. Elle vient en plus de la réserve et de la
+longueur dans l'armoire que les règles du *Câblage de terrain* donnent à chaque câble ; la longueur de coupe est arrondie ensuite.
+`field_plan` montre les deux extrémités sous `extra_m`. Une longueur négative est signalée et n'est pas ajoutée. Les câbles posés en 3D
+dans une armoire ne la lisent pas.
 
 **Réaffecter les conducteurs** dans le menu contextuel d'un câble du navigateur des câbles place ses
 liaisons sur des conducteurs qui conviennent : un conducteur de protection sur un conducteur de
@@ -224,7 +232,7 @@ liaison donnent des valeurs différentes, comme après la jonction de deux fils,
 plus près de la source de la liaison compte ; la vérification *Points de définition
 contradictoires* (`conflicting_definition_points`) signale la liaison une fois. Les
 propriétés du fil montrent d'où viennent le numéro et les
-valeurs des points. Un point placé sur aucune ligne par la
+valeurs des points. La *Description* d'un point est une remarque sur sa liaison, que les formats de rapport peuvent montrer. Un point placé sur aucune ligne par la
 commande `place_definition_point` planifie une liaison entre deux points de raccordement
 avant qu'elle soit dessinée ; la commande `list_connections` la liste avec les valeurs du point. Une fois la liaison dessinée, la
 vérification signale le point planifié, qu'elle ne lit plus. La
@@ -318,6 +326,13 @@ donnée), `add_corner` (bras d'après les fils présents, par exemple `down left
 les points de connexion en face, `update_connection_symbol`,
 `list_connection_symbols` (type, cheminement, liens et les fils de chacun).
 `autoconnect` prend aussi les identifiants de symboles de liaison.
+
+## Couper une section
+
+*Accueil › Couper la section* coupe la sélection en gardant ses liaisons : chaque fil qui quitte la section se termine à un
+point d'interruption portant le prochain numéro libre, et la section emporte un point du même numéro sur un fil court. Collée sur
+une autre page, elle est reliée comme avant, et chaque point renvoie à sa contrepartie. La commande `move_circuit_section` fait les deux en
+une étape, avec un `prefix` pour les numéros.
 
 ## Source et cible
 

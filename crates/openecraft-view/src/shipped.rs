@@ -50,6 +50,14 @@ pub fn shipped() -> Vec<ViewDef> {
         pages("pages", tr_const!("Pages by section"), LevelKey::Section),
         pages("pages_by_structure", tr_const!("Pages by structure"), LevelKey::PageTree),
         ViewDef {
+            name: "page_list".into(),
+            title: tr_const!("Page list").into(),
+            root: ReportRoot::Page,
+            // Without headers: the list shows the names of the properties.
+            columns: ["page.designation", "page.name", "page.description", "page.type"].map(|f| ReportColumn { format: f.into(), ..Default::default() }).to_vec(),
+            ..Default::default()
+        },
+        ViewDef {
             name: "connections".into(),
             title: tr_const!("Connections").into(),
             root: ReportRoot::WireUnit,
@@ -91,6 +99,15 @@ pub fn shipped() -> Vec<ViewDef> {
             title: tr_const!("Unplaced").into(),
             root: ReportRoot::Unplaced,
             levels: ["unplaced.kind", "unplaced.device"].map(|f| ViewLevel { by: LevelKey::Format(f.into()) }).to_vec(),
+            ..Default::default()
+        },
+        ViewDef {
+            name: "harness_items".into(),
+            title: tr_const!("Harnesses").into(),
+            root: ReportRoot::HarnessItem,
+            levels: ["harness.tag", "harness.kind"].map(|f| ViewLevel { by: LevelKey::Format(f.into()) }).to_vec(),
+            columns: vec![column(tr_const!("Name"), "harness.name"), column(tr_const!("Wire number"), "harness.number"), column(tr_const!("Colour"), "harness.color"), column(tr_const!("Cross-section"), "harness.cross_section"), column(tr_const!("Part number"), "harness.part"), column(tr_const!("Location"), "harness.location"), column(tr_const!("Description"), "harness.text")],
+            inputs: vec![ViewInput { name: "text".into(), label: tr_const!("Filter").into(), of: ["harness.tag", "harness.name", "harness.number", "harness.text", "harness.part", "harness.location"].map(String::from).to_vec() }],
             ..Default::default()
         },
     ]
