@@ -216,6 +216,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Udligningsleder {} h
 Bonding conductor {} – {} has no cross-section	Udligningsleder {} – {} har intet tværsnit
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Udligningsleder {} – {} har {} mm², mindst {} mm² er påkrævet
 Bonding {}	Potentialudligning {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Bogmærker efter sidetræet (structure, standard) eller i en gruppe pr. sidetype (page_type)
 Both ends	Begge ender
 Bounce time	Prelletid
 Brake (electromagnetic)	Bremse (elektromagnetisk)
@@ -744,6 +745,7 @@ Fail-safe	Fejlsikker
 Fan 1-phase	Ventilator 1-faset
 Fan 3-phase	Ventilator 3-faset
 Fan 3-phase, 6 terminals	Ventilator 3-faset, 6 tilslutninger
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Hurtig webvisning: et visningsprogram viser siderne i en PDF på en webserver uden først at indlæse hele filen
 Feeder 1	Afgang 1
 Feeder 2	Afgang 2
 Ferrule from	Terminalrør fra
@@ -2744,6 +2746,7 @@ Unknown kind of furniture: {}	Ukendt type møbel: {}
 Unknown letter-code class: {}	Ukendt bogstavkodeklasse: {}
 Unknown mounting point: {}	Ukendt monteringspunkt: {}
 Unknown object: {}	Ukendt objekt: {}
+Unknown order of the bookmarks: {}	Ukendt rækkefølge af bogmærkerne: {}
 Unknown placeholder {} in the file name	Ukendt pladsholder {} i filnavnet
 Unknown revision	Ukendt revision
 Unknown settings level: {}	Ukendt indstillingsniveau: {}
@@ -2752,6 +2755,7 @@ Unknown tool {}	Ukendt værktøj {}
 Unknown type {}	Ukendt type {}
 Unknown use of a room: {}	Ukendt anvendelse af et rum: {}
 Unknown variable {}	Ukendt variabel {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Ukendt zoom {}: keep, page eller 10 til 1600 procent
 Unused connection points	Ubenyttede tilslutningspunkter
 Upper limit of the setting range	Indstillingsområdets øvre grænse
 Upstream	Foranliggende
@@ -2817,6 +2821,7 @@ Wearing part	Sliddel
 Weld stud	Svejsebolt
 Weld studs	Svejsebolte
 Wetted material	Medieberørt materiale
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	Hvad et link til et sted på en side viser: keep (fremviserens zoom, standard), page (hele siden) eller en procentdel af tegningens størrelse, f.eks. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Det, snavs efterlader af dagslyset på glasset, er over 0 og højst 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Det, som plantegningsarkene tegner ved siden af deres rum, f.eks. signaturforklaringer og bemærkninger
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Hvor {} ledninger, der ender på en henvisning, fortsætter: ingen henvisning på det andet ark peger tilbage
