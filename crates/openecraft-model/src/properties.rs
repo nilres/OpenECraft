@@ -1341,7 +1341,7 @@ impl DerivedKind {
     /// A check of a definition takes the names from here.
     pub fn names(self) -> &'static [&'static str] {
         match self {
-            DerivedKind::Net => &["name", "named", "type", "kind", "voltage", "color", "cross_section", "connection_points", "pages"],
+            DerivedKind::Net => &["name", "named", "type", "kind", "voltage", "color", "cross_section", "connection_points", "pages", "frequency", "counter_potentials"],
             DerivedKind::PlcChannel => &[
                 "card", "address", "type", "function_text", "connected", "location", "symbolic", "data_type", "channel", "terminal", "station", "controller", "rack",
                 "slot", "byte", "bit",
@@ -1355,16 +1355,18 @@ impl DerivedKind {
             DerivedKind::Marker => &["material", "category", "category_code", "text", "count", "enclosure", "group"],
             DerivedKind::Connection => &[
                 "number", "potential", "from", "to", "page", "color", "cross_section", "cable", "core", "wire_type", "key", "from_device", "to_device", "to_page",
-                "harness", "route_traced",
+                "harness", "route_traced", "color_name", "description",
+                "net", "net_index", "kind", "administration", "part", "length", "from_termination", "to_termination", "from_termination_code", "to_termination_code", "from_strip", "to_strip", "from_end_part", "to_end_part",
+                "from_torque", "to_torque",
             ],
-            DerivedKind::Terminal => &["strip", "terminal", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page", "plc_address"],
+            DerivedKind::Terminal => &["strip", "terminal", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page", "plc_address", "listed"],
             DerivedKind::PlugPin => &["plug", "pin", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page", "plc_address"],
             DerivedKind::ConnectionPoint => &["device", "point", "function", "symbol", "target", "number", "cable", "core", "color", "cross_section", "page"],
             DerivedKind::CableCore => &[
                 "cable", "type", "length", "length_text", "source", "core", "target", "number", "potential", "cross_section", "reserve",
             ],
-            DerivedKind::TerminalStrip => &["strip", "description", "enclosure", "terminals", "spares", "connected", "jumpers", "length", "length_text", "parts", "pages"],
-            DerivedKind::StripElement => &["strip", "number", "element", "kind", "designation", "jumper", "part", "width", "width_text", "start", "end", "place"],
+            DerivedKind::TerminalStrip => &["strip", "description", "enclosure", "terminals", "spares", "connected", "jumpers", "length", "length_text", "parts", "pages", "listed"],
+            DerivedKind::StripElement => &["strip", "number", "element", "kind", "designation", "jumper", "part", "width", "width_text", "start", "end", "place", "listed"],
             DerivedKind::Safety => &["function", "subsystem", "kind", "category", "dc", "dc_text", "mttfd", "mttfd_text", "pfh", "pfh_text", "pl", "required", "result", "met", "missing", "verdict"],
             DerivedKind::RuleCheck => &["set", "rule", "checked", "violations", "items"],
             // The cells of the report in its order (the tests by the keys of their fields), then the data behind them.

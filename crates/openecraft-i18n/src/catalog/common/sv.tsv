@@ -41,6 +41,7 @@ Approve	Godkänn
 Approvers	Godkännare
 Archive	Arkiv
 Area	Område
+As drawn	Som ritad
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Som på alla webbplatser får servern som levererar sidan din enhets IP-adress för att kunna svara.
 Aspect	Aspekt
 At rest	I vila
@@ -109,6 +110,7 @@ Circuit breaker	Dvärgbrytare
 Circuits	Kretsar
 Class	Klass
 Classes	Klasser
+Classification	Klassificering
 Clear filters	Rensa filter
 Clearance bottom	Avstånd nedåt
 Clearance top	Avstånd uppåt
@@ -140,6 +142,7 @@ Connected to	Ansluten till
 Connecting…	Ansluter…
 Connection class	Förbindelseklass
 Connection class {} already exists	Förbindelseklassen {} finns redan
+Connection definition point	Förbindelsedefinitionspunkt
 Connection point	Anslutningspunkt
 Connection point {}	Anslutningspunkt {}
 Connection points	Anslutningspunkter
@@ -492,6 +495,7 @@ Mounting layout	Monteringslayout
 Mounting layout {}	Monteringslayout {}
 Mounting plate	Monteringsplåt
 Mounting rail	Monteringsskena
+Multi-line	Flerpolig
 NC contact	Brytande kontakt
 NO contact	Slutande kontakt
 Name	Namn
@@ -588,6 +592,7 @@ Not a title block file: {}	Inte en namnrutefil: {}
 Not a valid part: {}	Inte en giltig artikel: {}
 Not a valid rule set file: {}	Inte en giltig regelverksfil: {}
 Not applicable	Ej tillämplig
+Not imported	Inte importerat
 Not in the schematic	Inte i schemat
 Not passed	Underkänd
 Not placed	Inte placerad
@@ -602,6 +607,7 @@ Number of cables	Antal kablar
 Number of down conductors (0: as many as the class needs for the walls)	Antal nedledare (0: så många som klassen kräver för väggarna)
 Number the sections 1, 2, 3 … on every level first	Numrera först avsnitten 1, 2, 3 … på varje nivå
 Numbering schemes of the revision index	Numreringsscheman för revisionsindex
+Numbers the slots of the cards of a rack in the order of its table	Numrerar kortplatserna för korten i ett rack i den ordning de står i dess tabell
 OK	OK
 Object	Objekt
 Off	Av
@@ -675,12 +681,13 @@ Part data is maintained in the parts management	Artikeldata underhålls i artike
 Part number	Artikelnummer
 Part number already exists	Artikelnumret finns redan
 Part number of the luminaire	Armaturens artikelnummer
+Part numbers	Artikelnummer
 Part numbers that differ only in case	Artikelnummer som bara skiljer sig i versaler och gemener
 Part picture	Artikelbild
 Part {}	Artikel {}
 Partition	Skiljevägg
 Parts	Artiklar
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artiklar (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artiklar (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Godkänd
 Password	Lösenord
 Phase sequence	Fasföljd
@@ -901,6 +908,7 @@ Signed in with Cloudflare Access	Inloggad med Cloudflare Access
 Signed out	Utloggad
 Signing in…	Loggar in…
 Simulation	Simulering
+Single-line	Enlinje
 Single-line / multi-line	Enlinje / flerlinje
 Single-line diagram	Enlinjeschema
 Site	Tomt
@@ -975,14 +983,17 @@ The changes are listed as files only: {}	Ändringarna listas bara som filer: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Kommandona i sin ordning: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Kopiorna får nästa nummer efter det högsta i sin struktur eller sitt avsnitt
 The doors shown closed (otherwise they are left out and the inside shows)	Dörrarna visas stängda (annars utelämnas de och insidan syns)
+The drawing has more than {} objects	Ritningen har fler än {} objekt
 The first {} of {} rows	De första {} av {} rader
 The freestanding PV array {} stands outside the plot boundary	Det markmonterade solcellsfältet {} står utanför tomtgränsen
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Bländningen värderas vid antagna sittplatser: i ett rutnät, sittande, med blicken längs rummets båda axlar
 The glare rating UGR {} is above its limit of {}	Bländningsvärderingen UGR {} ligger över sitt gränsvärde på {}
 The identifier must not be empty	Beteckningen får inte vara tom
+The line crosses no wire	Linjen korsar ingen ledning
 The long side of the modules along the rows	Modulernas långsida längs raderna
 The macro needs a name	Makrot behöver ett namn
 The month is 1 to 12 and the day one of that month	Månaden är 1 till 12 och dagen en av den månadens dagar
+The numbering scheme needs a name	Numreringsschemat behöver ett namn
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Total bredd och höjd måttsatta (djupet i en vy uppifrån; inte i en isometrisk vy)
 The part number must not be empty	Artikelnumret får inte vara tomt
 The plugin Project management is switched off	Tillägget Projekthantering är avstängt
@@ -992,6 +1003,7 @@ The price refers to this many units	Priset avser så här många enheter
 The project changed: the simulation starts at rest again	Projektet har ändrats: simuleringen börjar om i vila
 The project has no circuits fed from the mains	Projektet har inga kretsar som matas från nätet
 The project has no collected file {}	Projektet har ingen insamlad fil {}
+The project has no numbering scheme {}	Projektet har inget numreringsschema {}
 The project is in no commit yet	Projektet finns inte i någon commit än
 The project is not a project folder or split project	Projektet är varken en projektmapp eller ett delat projekt
 The project name is empty	Projektnamnet är tomt
@@ -1012,6 +1024,7 @@ Thickest sheet or bar, mm	Tjockaste plåt eller skena, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Den här sidan sätter inga kakor, använder ingen spårning och läser inte in något från andra servrar.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gängor eller ytterdiametrar för portarna på en fluidartikel, t.ex. G1/4 eller 8 mm: en för alla anslutningspunkter, eller en för var och en i deras ordning, åtskilda med semikolon
 Thyristor, triac, transistor	Tyristor, triac, transistor
+Tightening torque	Åtdragningsmoment
 Time	Tid
 Time per drilling, punching or bending operation, s	Tid per borrning, stansning eller bockning, s
 Time per tool change, s	Tid per verktygsbyte, s
