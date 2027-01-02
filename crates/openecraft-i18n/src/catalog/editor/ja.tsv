@@ -1127,9 +1127,11 @@ Everything solid	すべて不透明
 Example projects	サンプルプロジェクト
 Example: {}	例: {}
 Exceptions	例外
+Exchange device tags	デバイスタグを交換
 Exchange log	交換ログ
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	グローバル部品データベース (openecraft-parts-server) と部品を交換するか、EPLAN Data Portal を読み取ります
 Exchange source and target	ソースと接続先を入れ替え
+Exchange tags	タグを交換
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	ERP、PDM、PLM、ECAD、MCAD、調達、電線加工機とのデータ交換
 Explain the selected items and how they are connected.	選択した項目と、それらの接続方法を説明してください。
 Explain this message of the project check and how to fix it: {}	プロジェクトチェックのこのメッセージと、その修正方法を説明してください: {}
@@ -3712,6 +3714,7 @@ Turns forward	正転中
 Turns in reverse	逆転中
 Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	選択したワイヤーの接続を反転します。ソースが接続先になり、端末処理は接続点に残ります
 Twin ferrules where two wires share a connection point	2本の電線が接続ポイントを共有する場合はツインフェルール
+Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections	ページで選択した 2 つのデバイスのタグを入れ替えます。機能、部品、データ、接続はそれぞれに残ります
 Two fingers	2 本指
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	2 枚の扉板、それぞれ外側の端にヒンジ。扉上の機器は中心の下にある扉板と一緒に動きます
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	ここで2本の接続線が直角に交わる必要があります。自動接続が有効なとき、その側に向き合う接続点がここへ配線されます。
@@ -4118,6 +4121,7 @@ x {}, z {}	x {}, z {}
 {} air-termination rods	突針 {} 本
 {} already exists on the project server.	{} はプロジェクトサーバーに既に存在します。
 {} and the shipped symbols	{} と付属のシンボル
+{} and {} exchanged their tags	{} と {} のタグを交換しました
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} はいずれもプロジェクトファイルではありません: プロジェクトファイル (.oec, .oecz) をドロップすると開きます。フォルダーはファイル › 開く で開きます
 {} are not projects: drop a project file or folder to open one	{} はいずれもプロジェクトではありません: プロジェクトファイルまたはフォルダーをドロップすると開きます
 {} at {}, {}	{}、{} 時 {}
@@ -4189,6 +4193,7 @@ x {}, z {}	x {}, z {}
 {} from {} to {} o'clock: {} lx	{} {} ～ {} 時: {} lx
 {} function texts copied	機能テキストを {} 件コピーしました
 {} generated pages in the project (one whose rule gives something else now is replaced, with the changes on it)	プロジェクト内の生成されたページ {} 件 (ルールの結果が変わったページは、ページ上の変更も含めて置き換えられます)
+{} gets the tag {}, and the other way round	{} のタグは {} になり、もう一方はその逆になります
 {} grants on the project	プロジェクトに対する付与 {} 件
 {} h	{} 時間
 {} h of sunshine, {} kWh/m² a year on the ground	日照 {} 時間、地面で年間 {} kWh/m²

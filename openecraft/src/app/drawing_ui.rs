@@ -221,6 +221,27 @@ impl App {
         }
     }
 
+    /// Exchanges the tags of the devices `a` and `b`; with functions on released pages the next revision is asked
+    /// for first. Gives whether the exchange was made or asked for.
+    pub(super) fn exchange_device_tags(&mut self, ctx: &egui::Context, a: &str, b: &str) -> bool {
+        let released = placement_ops::exchange_released(&self.session.prj, a, b);
+        let problem = placement_ops::exchange_problem(&self.session.prj, a, b);
+        if problem.is_none() && released.can_start_revision() && self.remote.shared.is_none() {
+            let (a, b) = (a.to_string(), b.to_string());
+            self.ask_next_revision("exchange_device_tags", released, move |prj| {
+                placement_ops::exchange_tags(prj, &a, &b);
+                openecraft_core::netlist::ends::align_routes(prj);
+                Ok(())
+            });
+            return true;
+        }
+        let done = self.named_step(ctx, "exchange_device_tags", serde_json::json!({ "tag": a, "other": b })).is_some();
+        if done {
+            self.notify_ok(ctx, tr_fmt!("{} and {} exchanged their tags", a, b));
+        }
+        done
+    }
+
     /// The symbols placed next are functions of the device `tag`; one without a symbol hangs at the
     /// pointer: the function kept with its data, else the symbol of its part.
     fn place_device(&mut self, ctx: &egui::Context, tag: &str) {
@@ -291,7 +312,9 @@ impl App {
         let mut asked = None;
         let mut renamed = None;
         let can_rename = self.plugins.command("rename_device").is_some();
+        let can_exchange = self.plugins.command("exchange_device_tags").is_some();
         let mut merge = false;
+        let mut exchange = false;
         let may_start = self.remote.shared.is_none();
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             ui.label(tr_fmt!("New tag for {}", old));
@@ -329,11 +352,18 @@ impl App {
                         done = true;
                     }
                 }
+                // The other answer to a tag in use: both devices stay.
+                if merge && can_exchange && placement_ops::exchange_problem(&self.session.prj, &old, new.trim()).is_none() && ui.button(tr("Exchange tags")).on_hover_text(tr_fmt!("{} gets the tag {}, and the other way round", new.trim(), old)).clicked() {
+                    exchange = true;
+                }
                 if ui.button(tr("Cancel")).clicked() {
                     done = true;
                 }
             });
         });
+        if exchange {
+            done = self.exchange_device_tags(ctx, &old, new.trim());
+        }
         // A rename that fails leaves the dialog open with what was typed.
         if let Some(text) = renamed {
             if !self.drawing_steps(ctx, vec![if merge { Step::MergeDevice(old.clone(), text) } else { Step::RenameDevice(old.clone(), text) }]).is_empty() {

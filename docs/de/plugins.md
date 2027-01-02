@@ -1661,6 +1661,10 @@ SPS-Karten oder Köpfe von SPS-Stationen werden nicht zusammengeführt, ebenso w
 Betriebsmittel, die beide Ergebnisse im Prüfprotokoll haben. Ohne `merge` wird ein vorhandenes
 Kennzeichen abgelehnt.
 
+`exchange_device_tags` tauscht die Kennzeichen zweier Betriebsmittel (`tag`, `other`) in einem Schritt: jedes
+behält ID, Funktionen, Artikel, Daten, Plätze und Verbindungen. Kabel und Kabelbäume sowie Betriebsmittel mit
+Funktionen auf freigegebenen Seiten werden abgelehnt.
+
 `create_devices` legt Betriebsmittel ohne Symbol an, die später platziert werden: `count` Stück (Standard 1)
 ab `tag`, dessen letzte Nummer weitergezählt wird und ihre führenden Nullen behält, jedes mit
 `description` und dem Hauptartikel `part`. Ohne `tag` gilt das nächste freie Kennzeichen, mit den

@@ -438,6 +438,7 @@ Escape route: its id as calculate_emergency_lighting shows it	Via di fuga: il su
 Every macro box of the project	Tutti i riquadri macro del progetto
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Scambia fonte e destinazione di una connessione in un solo passo; le terminazioni e gli altri dati di ogni estremità restano al suo punto di connessione
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Sostituisce il simbolo di un posizionamento con uno che ha lo stesso numero di punti di connessione; i dati e i conduttori restano. update_symbol ne accetta anche uno con un numero diverso
+Exchanges the tags of two devices as one step: each keeps its functions, parts, data, places and connections	Scambia le sigle di due dispositivi in un unico passaggio: ognuno mantiene funzioni, articoli, dati, posizioni e collegamenti
 Explain a page	Spiega una pagina
 Explains the circuits and devices of a page	Spiega i circuiti e i dispositivi di una pagina
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Esporta il progetto in un formato di list_exports; i formati binari (dwg, jt) richiedono un file di output
@@ -1624,6 +1625,7 @@ T-connections: dot, large_dot or none	Giunzioni a T: dot, large_dot o none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Pezzo a T: direzione del gambo; ponte: lato da cui arriva il collegamento (left, right, up o down)
 Tag new devices by the format (default off: letter & n)	Siglare i nuovi dispositivi secondo il formato (predefinito disattivato: letter & n)
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Sigla del primo dispositivo; il suo ultimo numero viene incrementato (predefinito: la prossima sigla libera con le lettere dell'articolo)
+Tag of the other device	Sigla dell'altro dispositivo
 Tag of the terminal strip, e.g. -X1	Sigla della morsettiera, ad es. -X1
 Tags of the devices that move it back	Sigle dei dispositivi che lo muovono all'indietro
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Sigle dei dispositivi che lo muovono in avanti finché sono attivati o funzionano, separate da spazi; un motore che ruota in marcia indietro lo muove all'indietro

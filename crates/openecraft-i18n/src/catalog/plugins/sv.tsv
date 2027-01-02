@@ -438,6 +438,7 @@ Escape route: its id as calculate_emergency_lighting shows it	Utrymningsväg: de
 Every macro box of the project	Alla makrorutor i projektet
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Byter källa och mål för en förbindelse i ett steg; avslutningarna och övriga data för varje ände stannar vid dess anslutningspunkt
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Byter symbolen för en placering mot en med samma antal anslutningspunkter; data och ledningar behålls. update_symbol tar även en med ett annat antal
+Exchanges the tags of two devices as one step: each keeps its functions, parts, data, places and connections	Byter två apparaters beteckningar i ett steg: var och en behåller sina funktioner, artiklar, data, platser och förbindningar
 Explain a page	Förklara en sida
 Explains the circuits and devices of a page	Förklarar kretsarna och apparaterna på en sida
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Exporterar projektet i ett format från list_exports; binära format (dwg, jt) kräver en utdatafil
@@ -1624,6 +1625,7 @@ T-connections: dot, large_dot or none	T-förbindelser: dot, large_dot eller none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-stycke: stammens riktning; brygga: sidan förbindelsen kommer från (left, right, up eller down)
 Tag new devices by the format (default off: letter & n)	Beteckna nya enheter enligt formatet (standard av: letter & n)
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Den första apparatens beteckning; dess sista nummer räknas vidare (standard: nästa lediga beteckning med artikelns bokstäver)
+Tag of the other device	Den andra apparatens beteckning
 Tag of the terminal strip, e.g. -X1	Plintradens beteckning, t.ex. -X1
 Tags of the devices that move it back	Beteckningar för apparaterna som flyttar den tillbaka
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Beteckningar för apparaterna som flyttar den framåt så länge de är på eller i drift, åtskilda med blanksteg; en motor som roterar bakåt flyttar den tillbaka

@@ -1158,9 +1158,11 @@ Everything solid	Minden átlátszatlan
 Example projects	Mintaprojektek
 Example: {}	Példa: {}
 Exceptions	Kivételek
+Exchange device tags	Készülékazonosítók felcserélése
 Exchange log	Csereprotokoll
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Alkatrészek cseréje egy globális alkatrész-adatbázissal (openecraft-parts-server) vagy az EPLAN Data Portal olvasása
 Exchange source and target	Forrás és cél felcserélése
+Exchange tags	Azonosítók felcserélése
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Adatcsere ERP, PDM, PLM, ECAD, MCAD, beszerzési rendszerekkel és huzalfeldolgozó automatákkal
 Explain the selected items and how they are connected.	Magyarázd el a kijelölt elemeket és azt, hogyan kapcsolódnak.
 Explain this message of the project check and how to fix it: {}	Magyarázd el a projektellenőrzés ezen üzenetét és a javítás módját: {}
@@ -3825,6 +3827,7 @@ Turns forward	Előre forog
 Turns in reverse	Hátrafelé forog
 Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	Megfordítja a kijelölt vezeték kapcsolatát: a forrása lesz a cél; a végződések a csatlakozási pontjaiknál maradnak
 Twin ferrules where two wires share a connection point	Iker érvéghüvelyek, ahol két vezeték osztozik egy csatlakozási ponton
+Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections	Az oldalon kijelölt két készülék átveszi egymás azonosítóját; mindkettő megtartja funkcióit, alkatrészeit, adatait és kapcsolatait
 Two fingers	Két ujj
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Két szárny, mindegyik a külső élén zsanérozva; az ajtón lévő eszközök a közepük alatti szárnnyal mozognak
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Itt két vezetéknek kell derékszögben találkoznia. Bekapcsolt automatikus csatlakoztatással a karjaival szemközti csatlakozási pontok hozzá vezetékeződnek.
@@ -4243,6 +4246,7 @@ x {}, z {}	x {}, z {}
 {} air-termination rods	{} felfogórúd
 {} already exists on the project server.	{} már létezik a projektszerveren.
 {} and the shipped symbols	{} és a mellékelt szimbólumok
+{} and {} exchanged their tags	{} és {} azonosítót cserélt
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{}: nem projektfájlok; megnyitáshoz húzzon ide egy projektfájlt (.oec, .oecz), mappát a Fájl › Megnyitás nyit meg
 {} are not projects: drop a project file or folder to open one	{}: nem projektek; megnyitáshoz húzzon ide egy projektfájlt vagy -mappát
 {} at {}, {}	{} ekkor: {}, {}
@@ -4316,6 +4320,7 @@ x {}, z {}	x {}, z {}
 {} from {} to {} o'clock: {} lx	{} {}–{} óra között: {} lx
 {} function texts copied	{} funkciószöveg másolva
 {} generated pages in the project (one whose rule gives something else now is replaced, with the changes on it)	{} generált oldal a projektben (az az oldal, amelynek szabálya most mást ad, a rajta végzett módosításokkal együtt lecserélődik)
+{} gets the tag {}, and the other way round	{} megkapja ezt az azonosítót: {}, és fordítva
 {} grants on the project	{} hozzárendelés a projekten
 {} h	{} h
 {} h of sunshine, {} kWh/m² a year on the ground	{} h napsütés, {} kWh/m² évente a talajon

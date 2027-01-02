@@ -438,6 +438,7 @@ Escape route: its id as calculate_emergency_lighting shows it	Úniková cesta: j
 Every macro box of the project	Všechny rámečky maker projektu
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Prohodí zdroj a cíl spojení v jednom kroku; zakončení a ostatní údaje každého konce zůstanou u jeho připojovacího bodu
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Vymění symbol umístění za jiný se stejným počtem přípojných bodů; data a vodiče zůstanou. update_symbol přijme i symbol s jiným počtem
+Exchanges the tags of two devices as one step: each keeps its functions, parts, data, places and connections	Vymění označení dvou přístrojů v jednom kroku: každý si ponechá své funkce, artikly, data, místa a spoje
 Explain a page	Vysvětlit stránku
 Explains the circuits and devices of a page	Vysvětlí obvody a přístroje stránky
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Exportuje projekt ve formátu z list_exports; binární formáty (dwg, jt) vyžadují výstupní soubor
@@ -1624,6 +1625,7 @@ T-connections: dot, large_dot or none	Spojení T: dot, large_dot nebo none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-kus: směr stopky; most: strana, odkud spojení přichází (left, right, up nebo down)
 Tag new devices by the format (default off: letter & n)	Označovat nová zařízení podle formátu (výchozí vypnuto: letter & n)
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Označení prvního přístroje; jeho poslední číslo se počítá dál (výchozí: další volné označení s písmeny artiklu)
+Tag of the other device	Označení druhého přístroje
 Tag of the terminal strip, e.g. -X1	Označení svorkovnice, např. -X1
 Tags of the devices that move it back	Označení přístrojů, které jím pohybují zpět
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Označení přístrojů, které jím pohybují vpřed, dokud jsou zapnuté nebo pracují, oddělená mezerami; motor s chodem vlevo jím pohybuje zpět

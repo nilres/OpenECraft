@@ -1157,9 +1157,11 @@ Everything solid	Wszystko nieprzezroczyste
 Example projects	Projekty przykładowe
 Example: {}	Przykład: {}
 Exceptions	Wyjątki
+Exchange device tags	Zamień oznaczenia urządzeń
 Exchange log	Dziennik wymiany
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Wymieniaj artykuły z globalną bazą danych artykułów (openecraft-parts-server) lub odczytuj EPLAN Data Portal
 Exchange source and target	Zamień źródło i cel
+Exchange tags	Zamień oznaczenia
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Wymiana z systemami ERP, PDM, PLM, ECAD, MCAD, zaopatrzeniem i automatami do obróbki przewodów
 Explain the selected items and how they are connected.	Wyjaśnij zaznaczone elementy i sposób ich połączenia.
 Explain this message of the project check and how to fix it: {}	Wyjaśnij ten komunikat kontroli projektu i jak to naprawić: {}
@@ -3827,6 +3829,7 @@ Turns forward	Obraca się w prawo
 Turns in reverse	Obraca się w lewo
 Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	Odwraca połączenie wybranego przewodu: jego źródło staje się celem; zakończenia pozostają przy swoich punktach przyłączenia
 Twin ferrules where two wires share a connection point	Tulejki podwójne tam, gdzie dwa przewody dzielą punkt połączenia
+Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections	Dwa urządzenia zaznaczone na stronie zamieniają się oznaczeniami; każde zachowuje swoje funkcje, artykuły, dane i połączenia
 Two fingers	Dwa palce
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Dwa skrzydła, każde na zawiasach przy zewnętrznej krawędzi; urządzenia na drzwiach poruszają się ze skrzydłem pod ich środkiem
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Tutaj muszą spotkać się dwa przewody pod kątem prostym. Przy włączonym automatycznym łączeniu punkty przyłączenia naprzeciw jego ramion są z nim łączone.
@@ -4248,6 +4251,7 @@ x {}, z {}	x {}, z {}
 {} air-termination rods	{} iglic odgromowych
 {} already exists on the project server.	{} już istnieje na serwerze projektów.
 {} and the shipped symbols	{} i dostarczone symbole
+{} and {} exchanged their tags	{} i {} zamieniły się oznaczeniami
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} nie są plikami projektu: upuść plik projektu (.oec, .oecz), aby go otworzyć; folder otwiera się przez Plik › Otwórz
 {} are not projects: drop a project file or folder to open one	{} nie są projektami: upuść plik lub folder projektu, aby go otworzyć
 {} at {}, {}	{} o {}, {}
@@ -4321,6 +4325,7 @@ x {}, z {}	x {}, z {}
 {} from {} to {} o'clock: {} lx	{} od {} do {}: {} lx
 {} function texts copied	Skopiowano teksty funkcji: {}
 {} generated pages in the project (one whose rule gives something else now is replaced, with the changes on it)	Wygenerowane strony w projekcie: {} (strona, której reguła daje teraz coś innego, zostanie zastąpiona wraz ze zmianami na niej)
+{} gets the tag {}, and the other way round	{} otrzymuje oznaczenie {} i odwrotnie
 {} grants on the project	Przydziały dla projektu: {}
 {} h	{} h
 {} h of sunshine, {} kWh/m² a year on the ground	{} h nasłonecznienia, {} kWh/m² w roku na gruncie

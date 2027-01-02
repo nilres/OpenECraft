@@ -1155,9 +1155,11 @@ Everything solid	Усе непрозоре
 Example projects	Приклади проєктів
 Example: {}	Приклад: {}
 Exceptions	Винятки
+Exchange device tags	Обміняти позначення пристроїв
 Exchange log	Журнал обміну
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Обмінюватися виробами з глобальною базою даних виробів (openecraft-parts-server) або читати EPLAN Data Portal
 Exchange source and target	Поміняти джерело і ціль
+Exchange tags	Обміняти позначення
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Обмін з ERP, PDM, PLM, ECAD, MCAD, закупівлями та автоматами обробки проводів
 Explain the selected items and how they are connected.	Поясни виділені елементи та як вони з'єднані.
 Explain this message of the project check and how to fix it: {}	Поясни це повідомлення перевірки проєкту і як його усунути: {}
@@ -3820,6 +3822,7 @@ Turns forward	Обертається в прямому напрямку
 Turns in reverse	Обертається у зворотному напрямку
 Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	Розвертає з'єднання вибраного проводу: його джерело стає ціллю; оконцювання залишаються біля своїх точок підключення
 Twin ferrules where two wires share a connection point	Подвійні наконечники там, де два проводи підключені до однієї точки
+Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections	Два пристрої, вибрані на сторінці, обмінюються позначеннями; кожен зберігає свої функції, вироби, дані та з'єднання
 Two fingers	Два пальці
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Дві стулки, кожна на завісах біля своєї зовнішньої кромки; прилади на дверях рухаються зі стулкою під їхньою серединою
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Тут мають сходитися два проводи під прямим кутом. За ввімкненого автоз'єднання точки підключення навпроти його плечей з'єднуються з ним.
@@ -4238,6 +4241,7 @@ x {}, z {}	x {}, z {}
 {} air-termination rods	Блискавкоприймальних стрижнів: {}
 {} already exists on the project server.	{} уже існує на сервері проєктів.
 {} and the shipped symbols	{} і символи з комплекту
+{} and {} exchanged their tags	{} і {} обмінялися позначеннями
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} не є файлами проєкту: перетягніть файл проєкту (.oec, .oecz), щоб відкрити його; папка відкривається через Файл › Відкрити
 {} are not projects: drop a project file or folder to open one	{} не є проєктами: перетягніть файл або папку проєкту, щоб відкрити його
 {} at {}, {}	{} о {}, {}
@@ -4311,6 +4315,7 @@ x {}, z {}	x {}, z {}
 {} from {} to {} o'clock: {} lx	{} з {} до {} год: {} lx
 {} function texts copied	Скопійовано текстів функцій: {}
 {} generated pages in the project (one whose rule gives something else now is replaced, with the changes on it)	Згенерованих сторінок у проєкті: {} (сторінку, правило якої тепер дає інший результат, буде замінено разом зі змінами на ній)
+{} gets the tag {}, and the other way round	{} отримує позначення {}, і навпаки
 {} grants on the project	Призначень для проєкту: {}
 {} h	{} h
 {} h of sunshine, {} kWh/m² a year on the ground	{} h сонячного сяйва, {} kWh/m² на рік на землі

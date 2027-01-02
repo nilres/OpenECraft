@@ -438,6 +438,7 @@ Escape route: its id as calculate_emergency_lighting shows it	Droga ewakuacyjna:
 Every macro box of the project	Wszystkie ramki makr projektu
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Zamienia źródło i cel połączenia w jednym kroku; zakończenia i inne dane każdego końca pozostają przy jego punkcie przyłączenia
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Wymienia symbol umieszczenia na inny o tej samej liczbie punktów połączeń; dane i przewody pozostają. update_symbol przyjmuje też symbol o innej liczbie
+Exchanges the tags of two devices as one step: each keeps its functions, parts, data, places and connections	Zamienia oznaczenia dwóch urządzeń w jednym kroku: każde zachowuje swoje funkcje, artykuły, dane, miejsca i połączenia
 Explain a page	Objaśnij stronę
 Explains the circuits and devices of a page	Objaśnia obwody i urządzenia strony
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Eksportuje projekt w formacie z list_exports; formaty binarne (dwg, jt) wymagają pliku wyjściowego
@@ -1625,6 +1626,7 @@ T-connections: dot, large_dot or none	Połączenia T: dot, large_dot lub none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Trójnik: kierunek trzonu; mostek: strona, z której wchodzi połączenie (left, right, up lub down)
 Tag new devices by the format (default off: letter & n)	Oznaczaj nowe urządzenia według formatu (domyślnie wyłączone: letter & n)
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Oznaczenie pierwszego urządzenia; jego ostatni numer jest liczony dalej (domyślnie: następne wolne oznaczenie z literami artykułu)
+Tag of the other device	Oznaczenie drugiego urządzenia
 Tag of the terminal strip, e.g. -X1	Oznaczenie listwy zaciskowej, np. -X1
 Tags of the devices that move it back	Oznaczenia urządzeń, które poruszają go do tyłu
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Oznaczenia urządzeń, które poruszają go do przodu, dopóki są włączone lub pracują, rozdzielone spacjami; silnik obracający się w lewo porusza go do tyłu
