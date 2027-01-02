@@ -168,6 +168,7 @@ Arms {} and {}	Armar {} och {}
 Assemblies that contain themselves	Sammansättningar som innehåller sig själva
 Asset number	Inventarienummer
 Assumed	Antaget
+At most {} pieces can be drawn at once	Högst {} delar kan ritas på en gång
 Author of the last revision	Författare till den senaste revisionen
 Autotransformer 1-phase	Autotransformator 1-fas
 Autotransformer 1-phase, adjustable	Autotransformator 1-fas, inställbar
@@ -3132,6 +3133,7 @@ yellow	gul
 {} is no luminaire for the ceiling	{} är ingen takarmatur
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} är inget namn på en ingång: små bokstäver, siffror och _, inte ett ord i formatspråket
 {} is no structure: enter it as =A1+CAB1	{} är ingen struktur: ange den som =A1+CAB1
+{} is no terminal: only a terminal can be drawn in pieces	{} är ingen plint: bara en plint kan ritas i delar
 {} is no valid library item of the kind {}: it was not applied	{} är inget giltigt biblioteksobjekt av typen {}: det tillämpades inte
 {} is no valid name: letters, digits and _, not starting with a digit	{} är inget giltigt namn: bokstäver, siffror och _, får inte börja med en siffra
 {} is not a busbar machine	{} är inte en skenbearbetningsmaskin
@@ -3397,6 +3399,7 @@ yellow	gul
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: åskskyddet har inga väggar att löpa längs: byggnaden har inga rum eller tak
 {}: the module {} of PV array {} has no electrical data	{}: modulen {} i solcellsfält {} har inga elektriska data
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: paren som strömmen passerar passar inte anslutningspunkterna i dess funktionsdefinition, beräkningarna stannar där
+{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces	{}: artikeln för plint {} anger ingen anslutningspunkt som inte redan är ritad; ange antalet delar
 {}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: projektet gick tillbaka till sitt läge ({}), eller historiken visar inte att källans gjordes av det. Det ersätts bara när du väljer objektet
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: märkströmmen \"{}\" som angetts för apparaten är inget tal över 0, beräkningarna tar artikelns
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: märkeffekten \"{}\" som angetts för apparaten är inget tal över 0, beräkningarna tar artikelns

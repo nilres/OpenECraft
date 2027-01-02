@@ -585,6 +585,7 @@ Click the ends of the inner walls; every click starts the next one, ends near a 
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Kliknij punkty, przez które przechodzi krzywa · dwuklik, {} lub prawy przycisk kończy splajn · Esc kończy
 Click to add a node of the route network	Kliknij, aby dodać węzeł sieci tras
 Click to add to the selected text.	Kliknij, aby dodać do zaznaczonego tekstu.
+Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Kliknij, aby narysować następną część · punkty połączeń jeszcze nienarysowane: {} · Esc kończy
 Click to insert · Esc cancel	Kliknij, aby wstawić · Esc anuluje
 Click to place a comment	Kliknij, aby umieścić komentarz
 Click to place the markup text	Kliknij, aby umieścić tekst adnotacji

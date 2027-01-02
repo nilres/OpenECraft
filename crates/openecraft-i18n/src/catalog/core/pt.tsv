@@ -167,6 +167,7 @@ Arms {} and {}	Braços {} e {}
 Assemblies that contain themselves	Conjuntos que contêm a si mesmos
 Asset number	Número do ativo
 Assumed	Presumido
+At most {} pieces can be drawn at once	No máximo {} partes podem ser desenhadas de uma vez
 Author of the last revision	Autor da última revisão
 Autotransformer 1-phase	Autotransformador monofásico
 Autotransformer 1-phase, adjustable	Autotransformador monofásico, ajustável
@@ -3132,6 +3133,7 @@ yellow	amarelo
 {} is no luminaire for the ceiling	{} não é uma luminária para o teto
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} não é um nome de entrada: letras minúsculas, dígitos e _, não uma palavra da linguagem de formato
 {} is no structure: enter it as =A1+CAB1	{} não é uma estrutura: introduza-a como =A1+CAB1
+{} is no terminal: only a terminal can be drawn in pieces	{} não é um borne: só um borne pode ser desenhado em partes
 {} is no valid library item of the kind {}: it was not applied	{} não é um item de biblioteca válido do tipo {}: não foi aplicado
 {} is no valid name: letters, digits and _, not starting with a digit	{} não é um nome válido: letras, dígitos e _, sem começar com um dígito
 {} is not a busbar machine	{} não é uma máquina de processamento de barramentos
@@ -3397,6 +3399,7 @@ yellow	amarelo
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: a proteção contra descargas atmosféricas não tem paredes para acompanhar: o edifício não tem ambientes nem telhados
 {}: the module {} of PV array {} has no electrical data	{}: o módulo {} do sistema fotovoltaico {} não tem dados elétricos
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: os pares pelos quais a corrente passa não correspondem aos pontos de conexão de sua definição de função, os cálculos param ali
+{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces	{}: a peça do borne {} não indica nenhum ponto de conexão que ainda não esteja desenhado; indique o número de partes
 {}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: o projeto voltou ao seu estado ({}), ou o histórico não mostra que o da origem foi feito a partir dele. Só é substituído quando escolhe o item
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: a corrente nominal \"{}\" definida para o dispositivo não é um número maior que 0, os cálculos usam a da sua peça
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: a potência nominal \"{}\" definida para o dispositivo não é um número maior que 0, os cálculos usam a da sua peça

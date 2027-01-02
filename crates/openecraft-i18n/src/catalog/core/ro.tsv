@@ -166,6 +166,7 @@ Arms {} and {}	Brațe {} și {}
 Assemblies that contain themselves	Ansambluri care se conțin pe ele însele
 Asset number	Număr de inventar
 Assumed	Presupus
+At most {} pieces can be drawn at once	Se pot desena cel mult {} părți odată
 Author of the last revision	Autorul ultimei revizii
 Autotransformer 1-phase	Autotransformator monofazat
 Autotransformer 1-phase, adjustable	Autotransformator monofazat, reglabil
@@ -3123,6 +3124,7 @@ yellow	galben
 {} is no luminaire for the ceiling	{} nu este un corp de iluminat de tavan
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} nu este un nume de intrare: litere mici, cifre și _, nu un cuvânt al limbajului de format
 {} is no structure: enter it as =A1+CAB1	{} nu este o structură: introduceți-o ca =A1+CAB1
+{} is no terminal: only a terminal can be drawn in pieces	{} nu este o bornă: doar o bornă poate fi desenată în părți
 {} is no valid library item of the kind {}: it was not applied	{} nu este un element de bibliotecă valid de tipul {}: nu a fost aplicat
 {} is no valid name: letters, digits and _, not starting with a digit	{} nu este un nume valid: litere, cifre și _, fără a începe cu o cifră
 {} is not a busbar machine	{} nu este o mașină de prelucrare a barelor
@@ -3388,6 +3390,7 @@ yellow	galben
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: protecția contra trăsnetului nu are pereți de-a lungul cărora să meargă: clădirea nu are încăperi sau acoperișuri
 {}: the module {} of PV array {} has no electrical data	{}: modulul {} al câmpului fotovoltaic {} nu are date electrice
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: perechile prin care trece curentul nu se potrivesc cu punctele de conexiune ale definiției sale de funcție, calculele se opresc acolo
+{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces	{}: articolul bornei {} nu numește niciun punct de conexiune care să nu fie deja desenat; indicați numărul de părți
 {}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: proiectul a revenit la starea sa ({}) sau istoricul nu arată că cea a sursei provine din ea. Se înlocuiește numai când alegeți elementul
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: curentul nominal \"{}\" setat pentru aparat nu este un număr mai mare decât 0, calculele îl iau pe cel al articolului
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: puterea nominală \"{}\" setată pentru aparat nu este un număr mai mare decât 0, calculele o iau pe cea a articolului

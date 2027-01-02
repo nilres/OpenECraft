@@ -601,6 +601,7 @@ Click the ends of the inner walls; every click starts the next one, ends near a 
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Eğrinin geçtiği noktalara tıklayın · çift tıklama, {} veya sağ tıklama spline'ı bitirir · Esc ile çıkın
 Click to add a node of the route network	Güzergâh ağına düğüm eklemek için tıklayın
 Click to add to the selected text.	Seçili metne eklemek için tıklayın.
+Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Sonraki bölümü çizmek için tıklayın · henüz çizilmemiş bağlantı noktaları: {} · Esc bitirir
 Click to insert · Esc cancel	Eklemek için tıklayın · Esc iptal
 Click to place a comment	Yorum yerleştirmek için tıklayın
 Click to place the markup text	Düzeltme metnini yerleştirmek için tıklayın

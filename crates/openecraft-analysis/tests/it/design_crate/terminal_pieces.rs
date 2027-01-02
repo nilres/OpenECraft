@@ -249,7 +249,7 @@ fn a_new_piece_takes_the_free_connection_points_of_the_part() {
         prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap().pins.clone()
     };
     assert_eq!([place(20.0), place(60.0), place(100.0)], [["c", "d"], ["e", ""], ["", ""]]);
-    assert!(strips::distributed::findings(&prj, "-X1").is_empty());
+    assert!(strips::distributed::findings(&prj, "-X1", &prj.pieces()).is_empty());
     let (plain, _, piece) = distributed();
     let s = plain.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == piece).unwrap();
     assert!(s.pins.iter().all(String::is_empty), "{:?}", s.pins);
@@ -261,7 +261,7 @@ fn a_point_drawn_twice_and_one_the_part_lacks_are_named() {
     let piece = placement_ops::place(&mut prj, x1, 0, "term", p(20.0, 200.0), 0, false).unwrap().id;
     let mut found = |pins: [&str; 2]| {
         prj.pages[0].symbols.iter_mut().find(|s| s.id == piece).unwrap().pins = pins.map(String::from).to_vec();
-        strips::distributed::findings(&prj, "-X1")
+        strips::distributed::findings(&prj, "-X1", &prj.pieces())
     };
     assert!(found(["c", "d"]).is_empty());
     let twice = found(["b", "c"]);
@@ -295,4 +295,21 @@ fn a_piece_with_points_of_its_own_has_clamps_of_its_own() {
     prj.pages[page].symbols.iter_mut().find(|s| s.id == piece).unwrap().pins = vec!["a".into(), "".into()];
     let hints = found(&prj, "terminal_clamps");
     assert!(hints.len() == 1 && hints[0].starts_with("-X1:1 (1): 3 wires at one clamp"), "{hints:?}");
+}
+
+/// As many pieces as the connection points of the part take, or as many as are asked for.
+#[test]
+fn a_terminal_is_distributed_until_all_its_points_are_drawn() {
+    let (mut prj, x1, _) = with_points("a b c d e f g");
+    let row = |i: usize| Ok(p(20.0 + 20.0 * i as f32, 200.0));
+    let made = placement_ops::distribute(&mut prj, x1, 0, None, row).unwrap();
+    let pins: Vec<Vec<String>> = made.iter().map(|m| prj.pages[0].symbols.iter().find(|s| s.id == m.id).unwrap().pins.clone()).collect();
+    assert_eq!(pins, [["c", "d"], ["e", "f"], ["g", ""]]);
+    assert!(strips::distributed::open_points(&prj, x1).is_empty() && strips::distributed::findings(&prj, "-X1", &prj.pieces()).is_empty());
+    assert!(placement_ops::distribute(&mut prj, x1, 0, None, row).is_err(), "nothing is left");
+    // A piece stands for its terminal; a number asks for more than the part names.
+    assert_eq!(placement_ops::distribute(&mut prj, made[0].id, 0, Some(2), |i| Ok(p(20.0 + 20.0 * i as f32, 240.0))).unwrap().len(), 2);
+    assert_eq!(strips::terminals(&prj, "-X1").len(), 1);
+    let k1 = prj.pages[0].symbols.iter().find(|s| s.tag == "-K1").unwrap().id;
+    assert!(placement_ops::distribute(&mut prj, k1, 0, Some(1), row).is_err());
 }

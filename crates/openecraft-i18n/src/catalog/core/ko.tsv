@@ -153,6 +153,7 @@ Areas filled with a colour of their own are filled in the colour of their line.	
 Arms {} and {}	가지 {}과(와) {}
 Asset number	자산 번호
 Assumed	가정됨
+At most {} pieces can be drawn at once	한 번에 그릴 수 있는 조각은 최대 {}개입니다
 Author of the last revision	마지막 개정 작성자
 Autotransformer 1-phase	단상 단권 변압기
 Autotransformer 1-phase, adjustable	단상 단권 변압기, 조정 가능
@@ -2990,6 +2991,7 @@ yellow	노랑
 {} is no cabinet: only cabinets have mounting planes	{}은(는) 외함이 아님: 외함에만 장착면이 있음
 {} is no luminaire for the ceiling	{}은(는) 천장용 조명기구가 아닙니다
 {} is no structure: enter it as =A1+CAB1	{}은(는) 구조가 아닙니다. =A1+CAB1 형식으로 입력하십시오
+{} is no terminal: only a terminal can be drawn in pieces	{}은(는) 단자가 아닙니다: 단자만 여러 조각으로 그릴 수 있습니다
 {} is no valid name: letters, digits and _, not starting with a digit	{}은(는) 올바른 이름이 아닙니다: 문자, 숫자 및 _만 사용할 수 있으며 숫자로 시작할 수 없습니다
 {} is not a busbar machine	{}은(는) 부스바 가공기가 아닙니다
 {} is not a column of the report	{}은(는) 보고서의 열이 아닙니다
@@ -3246,6 +3248,7 @@ yellow	노랑
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: 피뢰가 따라갈 벽이 없습니다: 건물에 방이나 지붕이 없습니다
 {}: the module {} of PV array {} has no electrical data	{0}: 태양광 어레이 {2}의 모듈 {1}에 전기 데이터가 없습니다
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: 전류가 통과하는 쌍이 기능 정의의 연결 지점과 맞지 않아 계산이 그곳에서 중단됩니다
+{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces	{}: 단자 {}의 부품에 아직 그려지지 않은 연결 지점이 지정되어 있지 않습니다. 조각 수를 지정하십시오
 {}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: 프로젝트가 해당 상태({})로 되돌아갔거나, 소스의 상태가 그 상태에서 만든 것임을 기록이 보여 주지 않습니다. 항목을 선택한 경우에만 바뀝니다
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: 장치에 설정된 정격 전류 \"{}\"이(가) 0보다 큰 숫자가 아니므로 계산에 부품의 값을 사용합니다
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: 장치에 설정된 정격 전력 \"{}\"이(가) 0보다 큰 숫자가 아니므로 계산에 부품의 값을 사용합니다
