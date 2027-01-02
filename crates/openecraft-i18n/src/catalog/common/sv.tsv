@@ -11,6 +11,7 @@
 3D routing	3D-dragning
 3D view	3D-vy
 A connection class needs a name	En förbindelseklass behöver ett namn
+A copy replaces the page of the same name in its place; the devices drawn on that page keep their tags	En kopia ersätter sidan med samma namn på dess plats; apparaterna som är ritade på den sidan behåller sina beteckningar
 A cutout needs a width and a height	Ett urtag behöver en bredd och en höjd
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	En armatur beräknas enbart utifrån sitt ljusflöde: ge dess artikel en ljusfördelning
 A motion named {} already exists	En rörelse med namnet {} finns redan
@@ -519,6 +520,7 @@ No circuit {}	Ingen krets {}
 No circuits found	Inga kretsar hittades
 No connection point {}	Ingen anslutningspunkt {}
 No connection {}	Ingen förbindelse {}
+No copper bar {}	Ingen kopparskena {}
 No core {} on cable {}	Ingen ledare {} i kabeln {}
 No device {}	Ingen apparat {}
 No enclosure in the panel layout yet.	Det finns ännu ingen kapsling i skåplayouten.
@@ -646,6 +648,7 @@ PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Förpackningsantal
 Page	Sida
 Page description	Sidbeskrivning
+Page name	Sidnamn
 Page name as shown by list_pages	Sidnamn som det visas av list_pages
 Page name as shown by list_pages (default: all pages)	Sidnamn som det visas av list_pages (standard: alla sidor)
 Page name {} is used more than once: cross references are ambiguous	Sidnamnet {} används mer än en gång: korsreferenserna är tvetydiga
@@ -671,6 +674,7 @@ Part data is maintained in the parts management	Artikeldata underhålls i artike
 Part number	Artikelnummer
 Part number already exists	Artikelnumret finns redan
 Part number of the luminaire	Armaturens artikelnummer
+Part numbers that differ only in case	Artikelnummer som bara skiljer sig i versaler och gemener
 Part picture	Artikelbild
 Part {}	Artikel {}
 Partition	Skiljevägg
@@ -705,6 +709,7 @@ Poles	Poler
 Ports	Portar
 Pos	Pos
 Position	Position
+Position number	Positionsnummer
 Position switch, proximity sensor	Lägesbrytare, närhetsgivare
 Position switches	Lägesbrytare
 Potential	Potential
@@ -928,6 +933,7 @@ Subproject name	Delprojektets namn
 Subsystem	Delsystem
 Successor	Efterföljare
 Summary	Sammanfattning
+Supplementary field	Tilläggsfält
 Supplier	Leverantör
 Supply	Försörjning
 Supply system	Matningsnät
@@ -965,6 +971,7 @@ The PLC plugin is switched off	PLC-pluginet är avstängt
 The change could not be made an undo step and was not made	Ändringen kunde inte bli ett ångra-steg och gjordes inte
 The changes are listed as files only: {}	Ändringarna listas bara som filer: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Kommandona i sin ordning: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
+The copies get the next number after the highest one of their structure or section	Kopiorna får nästa nummer efter det högsta i sin struktur eller sitt avsnitt
 The doors shown closed (otherwise they are left out and the inside shows)	Dörrarna visas stängda (annars utelämnas de och insidan syns)
 The first {} of {} rows	De första {} av {} rader
 The freestanding PV array {} stands outside the plot boundary	Det markmonterade solcellsfältet {} står utanför tomtgränsen
@@ -1035,6 +1042,7 @@ Unknown face: {}	Okänd yta: {}
 Unknown field: {}	Okänt fält: {}
 Unknown format: {}	Okänt format: {}
 Unknown function definition: {}	Okänd funktionsdefinition: {}
+Unknown handle: {}	Okänd greppunkt: {}
 Unknown kind of library item: {}	Okänd typ av biblioteksobjekt: {}
 Unknown kind of library item: {} (kinds: {})	Okänd typ av biblioteksobjekt: {} (typer: {})
 Unknown language: {}	Okänt språk: {}
@@ -1096,6 +1104,7 @@ Window	Fönster
 Wire	Ledning
 Wire colour code {} is used {} times (wires, potentials, wire default)	Ledarfärgskoden {} används {} gånger (ledare, potentialer, standard)
 Wire colours	Ledarfärger
+Wire list	Ledningslista
 Wire number	Ledningsnummer
 Wire numbering	Ledningsnumrering
 Wired	Inkopplad
@@ -1146,6 +1155,7 @@ yes	ja
 {} changes of the operation journal were not in the files yet: they were replayed	{} ändringar i operationsjournalen fanns ännu inte i filerna: de har tillämpats igen
 {} circuits	{} kretsar
 {} does not stand on the floor: choose a part marked for floor mounting	{} står inte på golvet: välj en artikel som är märkt för golvmontage
+{} errors, {} warnings	{} fel, {} varningar
 {} exists already	{} finns redan
 {} exists already: pass overwrite to replace it	{} finns redan: ange overwrite för att ersätta den
 {} is missing at this revision	{} saknas i denna revision
@@ -1161,6 +1171,7 @@ yes	ja
 {} parts	{} artiklar
 {} projects	{} projekt
 {} users	{} användare
+{} wires have no length yet: they are not in the list of new wires	{} ledningar har ingen längd än: de är inte med i listan över nya ledningar
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, tillsammans med ledaren till {}
 {}: {}	{}: {}

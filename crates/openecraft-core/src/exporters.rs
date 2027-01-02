@@ -130,7 +130,7 @@ pub fn text(f: impl Fn(&Project, &Analysis, &Args) -> Result<String, String> + S
 fn plc(charset: Charset, f: fn(&Project, &Netlist, &Charset) -> String) -> impl Fn(&Project, &Analysis, &Args) -> Result<Exported, String> + Send + Sync + 'static {
     move |prj, an, a| {
         let charset = crate::interchange::charset_of(a, charset.clone());
-        Ok(Exported { content: Export::Text(f(prj, &an.netlist, &charset)), changed: crate::plc::changed_tags(prj, &an.netlist, &charset) })
+        Ok(Exported { content: Export::Text(f(prj, &an.netlist, &charset)), changed: crate::plc::changed_tags(prj, &an.netlist, &charset), left_out: Vec::new() })
     }
 }
 
@@ -153,7 +153,7 @@ pub fn builtin() -> Vec<Exporter> {
     .exporter_with("plc_tia", tr_const!("PLC tag table for Siemens TIA Portal (Excel)"), "xlsx", true, vec![], |prj, an, a| {
         let charset = crate::interchange::charset_of(a, crate::plc::tia_charset());
         let content = Export::Binary(crate::xlsx::write(&[("PLC Tags".into(), crate::plc::tia_tags_in(prj, &an.netlist, &charset))]));
-        Ok(Exported { content, changed: crate::plc::changed_tags(prj, &an.netlist, &charset) })
+        Ok(Exported { content, changed: crate::plc::changed_tags(prj, &an.netlist, &charset), left_out: Vec::new() })
     })
     .accepts(crate::plc::tia_charset())
     .exporter_with("plc_rockwell", tr_const!("PLC tags for Rockwell Studio 5000 (CSV)"), "csv", false, vec![], plc(crate::plc::rockwell_charset(), crate::plc::rockwell_tags_in))

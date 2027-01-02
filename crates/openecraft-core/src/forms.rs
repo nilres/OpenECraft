@@ -393,7 +393,7 @@ pub fn height(form: &Form) -> f32 {
 }
 
 fn structure_description(prj: &Project, aspect: crate::structure::Aspect, id: &str) -> String {
-    prj.structures.entry(aspect, id).map(|e| e.description.clone()).unwrap_or_default()
+    prj.structures.entry(aspect, id).map(|e| prj.languages.shown(&e.description)).unwrap_or_default()
 }
 
 /// Value of one placeholder (without braces); `None` for unknown names.
@@ -411,7 +411,7 @@ pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
         "date" => info.date.clone(),
         "revision" => info.revision.clone(),
         "software" => "OpenECraft".into(),
-        "page" => crate::structure::page_full_name(page),
+        "page" => prj.page_full_name(page),
         "page.name" => page.name.clone(),
         "page.description" => langs.shown(&page.description),
         "page.structure" => crate::structure::page_structure(page),
@@ -421,7 +421,7 @@ pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
         "page.product" => page.product.clone(),
         "page.function.description" => structure_description(prj, crate::structure::Aspect::Function, &page.function),
         "page.location.description" => structure_description(prj, crate::structure::Aspect::Location, &page.location),
-        "page.designation" => crate::structure::page_designation(page),
+        "page.designation" => prj.page_designation(page),
         "page.type" => match page.kind {
             PageKind::Schematic => tr("Schematic"),
             PageKind::Cover => tr("Cover"),
@@ -444,8 +444,8 @@ pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
         "frame.column.last" => crate::frame::column_range(prj, page_i).1,
         "sheet" => (page_i + 1).to_string(),
         "sheets" => prj.pages.len().to_string(),
-        "page.previous" => page_i.checked_sub(1).map(|i| crate::structure::page_full_name(&prj.pages[i])).unwrap_or_default(),
-        "page.next" => prj.pages.get(page_i + 1).map(crate::structure::page_full_name).unwrap_or_default(),
+        "page.previous" => page_i.checked_sub(1).map(|i| prj.page_full_name(&prj.pages[i])).unwrap_or_default(),
+        "page.next" => prj.pages.get(page_i + 1).map(|pg| prj.page_full_name(pg)).unwrap_or_default(),
         "rev.name" => rev.map(|r| r.name.clone()).unwrap_or_default(),
         "rev.date" => rev.map(|r| r.date.clone()).unwrap_or_default(),
         "rev.author" => rev.map(|r| r.author.clone()).unwrap_or_default(),
@@ -456,7 +456,7 @@ pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
             Some(key) => prop_placeholder(prj, page, key),
             None => match name.strip_prefix("page.").map(|k| k.split_once('.').unwrap_or((k, ""))).and_then(|(k, rest)| Some((crate::structure::page_aspect(k).filter(|p| p.key == k)?, rest))) {
                 Some((kind, "")) => kind.of(page).to_string(),
-                Some((kind, "description")) => prj.structures.code_description(kind.key, kind.of(page)).to_string(),
+                Some((kind, "description")) => langs.shown(prj.structures.code_description(kind.key, kind.of(page))),
                 Some(_) => return None,
                 None => revision_placeholder(prj, name.strip_prefix("rev.")?)?,
             },

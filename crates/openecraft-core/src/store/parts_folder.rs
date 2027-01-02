@@ -18,7 +18,7 @@ use crate::model::Project;
 use crate::storage::canonical::{written, Node};
 use crate::storage::{canonical, library, part_file, split};
 use openecraft_parts::portal::{Attachment, AttachmentKind};
-use openecraft_parts::quality::{check_parts_with, Finding};
+use openecraft_parts::quality::{check_parts_with, library as whole, Finding};
 use openecraft_i18n::{tr_const, tr_fmt};
 use openecraft_parts::variant::{self, PartRecord};
 use openecraft_parts::{base64, natural_cmp, Manufacturers, Mesh3d, Part, Shared};
@@ -329,16 +329,29 @@ fn find_beside(fs: &dyn FileSystem, dir: &Path, stem: &str) -> Found {
 /// the shared catalogs of OpenECraft, which state their licence), with the manufacturers of the
 /// folder; a list that does not read is a finding too (`read`).
 pub fn check(fs: &dyn FileSystem, dir: &Path, shared: bool) -> Vec<FileFinding> {
-    let (makers, error) = match manufacturers(fs, dir) {
-        Ok(makers) => (makers, None),
-        Err(e) => (Manufacturers::default(), Some(e)),
-    };
-    let unread = error.map(|e| FileFinding {
-        file: MANUFACTURERS.into(),
-        number: String::new(),
-        finding: Finding::error("read", tr_const!("the file cannot be read: {}"), vec![e]),
-    });
+    let (makers, unread) = makers_of(fs, dir);
     unread.into_iter().chain(check_with(fs, dir, shared, &makers)).collect()
+}
+
+/// [`check`] for a folder that is a whole parts library: with the checks that need every part of it
+/// ([`whole::check_library`]), without those named in `without`.
+pub fn check_library(fs: &dyn FileSystem, dir: &Path, shared: bool, without: &BTreeSet<String>) -> Vec<FileFinding> {
+    let (makers, unread) = makers_of(fs, dir);
+    let Scan { files, parts, findings } = scan(fs, dir);
+    let found = whole::check_library(&parts, shared, &makers, without);
+    let of_parts = found.into_iter().map(|(i, finding)| FileFinding { file: files[i].clone(), number: parts[i].number.clone(), finding });
+    unread.into_iter().chain(findings).filter(|f| !without.contains(f.finding.check)).chain(of_parts).collect()
+}
+
+/// The manufacturers of the folder, and the finding for a list that does not read.
+fn makers_of(fs: &dyn FileSystem, dir: &Path) -> (Manufacturers, Option<FileFinding>) {
+    match manufacturers(fs, dir) {
+        Ok(makers) => (makers, None),
+        Err(e) => {
+            let finding = Finding::error("read", tr_const!("the file cannot be read: {}"), vec![e]);
+            (Manufacturers::default(), Some(FileFinding { file: MANUFACTURERS.into(), number: String::new(), finding }))
+        }
+    }
 }
 
 /// [`check`] with the manufacturers of the parts database the parts are to be in.

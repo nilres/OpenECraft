@@ -977,7 +977,7 @@ pub fn plc_action(session: &mut Session, plugins: &Plugins, state: &mut PlcUi, a
             let added = session.edit_typed(Origin::Editor, "set_station", |prj| {
                 let (id, next) = prj.peek_id();
                 let (mut hw, mut cards) = (prj.plc.clone(), prj.plc_cards.clone());
-                hw.stations.push(Station { id, name: name.clone(), device: "GEN.CPU-PN".into(), ..Default::default() });
+                hw.stations.push(Station { id, name: name.clone(), scheme: plc_hw::default_scheme(prj), device: "GEN.CPU-PN".into(), ..Default::default() });
                 hw.resolve_own_names();
                 hw.resolve_cards(&mut cards);
                 let mut ops = vec![TypedOp::set_field(FieldValue::next_id(prj.next_id), FieldValue::next_id(next)), plc_op(&prj.plc, hw)];
