@@ -622,9 +622,11 @@ fn external_exporters_declare_their_characters_and_list_the_changed_names() {
             Ok(match (req["method"].as_str().unwrap(), req["name"].as_str()) {
                 ("describe", _) => json!({ "exporters": [
                     { "name": "tag_list", "extension": "txt", "accepts": { "extra": "_", "max_len": 8 } },
-                    { "name": "plain_list", "extension": "txt" }
+                    { "name": "plain_list", "extension": "txt" },
+                    { "name": "all_languages", "extension": "txt", "own_languages": true, "params": [{ "name": "languages", "kind": "str", "required": false }] }
                 ] }),
                 ("export", Some("tag_list")) => json!({ "content": "Motor_1\n", "changed": [{ "from": "Motor 1", "to": "Motor_1" }] }),
+                ("export", Some("all_languages")) => json!({ "content": req["project"]["info"]["description"] }),
                 _ => json!({ "content": "Motor 1\n" }),
             })
         }),
@@ -649,6 +651,17 @@ fn external_exporters_declare_their_characters_and_list_the_changed_names() {
     assert_eq!(got, json!({ "content": "Motor_1\n", "changed": [{ "from": "Motor 1", "to": "Motor_1" }] }));
     let plain_args = json!({ "format": "plain_list" }).as_object().unwrap().clone();
     assert_eq!((answer.run)(&p, Some(&mut prj), &Args(&plain_args), &mut files).unwrap(), json!("Motor 1\n"));
+    // One that translates by itself gets the project as it is written once it is told the languages.
+    prj.languages.source = "en".into();
+    prj.languages.targets = vec!["de".into()];
+    prj.info.description = "Pump station".into();
+    prj.languages.set("Pump station", "de", "Pumpwerk");
+    let mut exported = |options: &str| {
+        let args = json!({ "format": "all_languages", "language": "de", "options": options }).as_object().unwrap().clone();
+        (answer.run)(&p, Some(&mut prj), &Args(&args), &mut files).unwrap()
+    };
+    assert_eq!(exported(""), json!("Pumpwerk"));
+    assert_eq!(exported("languages=de, en"), json!("Pump station"));
 }
 
 #[test]
@@ -1777,10 +1790,11 @@ fn every_kind_of_extension_is_open_to_external_plugins() {
         gallery: _,
         record_kinds: _,
         removal_checks: _,
+        property_editors: _,
     } = Default::default();
     let keys = [
         "commands", "operations", "checks", "reports", "report_source", "report_steps", "exporters", "importers", "mergers", "letter_schemes", "numbering_schemes", "views", "prompts",
-        "device_models", "plc_gateways", "ribbon", "panes", "symbols", "events", "translators", "gallery", "record_kinds", "before_removal",
+        "device_models", "plc_gateways", "ribbon", "panes", "symbols", "events", "translators", "gallery", "record_kinds", "before_removal", "property_editors",
     ];
     let docs = include_str!("../../../../docs/plugins.md");
     for key in keys {
@@ -2034,4 +2048,53 @@ fn an_import_leaves_out_what_does_not_read_and_takes_the_rest() {
         project["info"] = json!(5);
     });
     assert!(refused.unwrap_err().starts_with("Invalid answer of the plugin: "));
+}
+
+/// Roadmap F11.2: an external plugin offers the values of a property, as a list and with a dialog.
+#[test]
+fn property_editors_of_an_external_plugin_are_asked_about_the_objects() {
+    use openecraft_core::properties::Object;
+    let asked = Arc::new(Mutex::new(Vec::<Value>::new()));
+    let log = asked.clone();
+    let info = Info { id: "sites".into(), name: Text::Owned("Sites".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let plugin = External::new(info, Arc::new(move |req: &Value| {
+        log.lock().unwrap().push(req.clone());
+        match req["method"].as_str() {
+            Some("describe") => Ok(json!({ "property_editors": [
+                { "name": "site_list", "title": "Sites", "keys": ["device.mounting_site"] },
+                { "name": "site_dialog", "keys": ["device.mounting_site"], "dialog": true }
+            ] })),
+            Some("property_choices") => Ok(json!({ "choices": [{ "value": "H7", "title": "Hall 7" }, { "value": "H8" }] })),
+            Some("property_form") => Ok(json!({ "title": "Hall", "fields": [{ "name": "hall", "kind": "int", "required": true, "help": "Number of the hall" }] })),
+            Some("property_value") if req["fields"]["hall"] == 9 => Err("there is no hall 9".into()),
+            Some("property_value") if req["fields"]["hall"] == 0 => Ok(json!({})),
+            Some("property_value") => Ok(json!({ "value": format!("H{}", req["fields"]["hall"]) })),
+            m => Err(format!("unexpected {m:?}")),
+        }
+    }));
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&plugin, Origin::External("sites".into())).unwrap();
+    let prj = demo_project();
+    let objects = [Object::Device("-K1".into()), Object::Device("-K2".into())];
+    let ask = PropertyAsk { prj: &prj, objects: &objects, key: "device.mounting_site", value: "H1" };
+    let kind = |name: &str| p.property_editors().find(|e| e.name == name).unwrap().kind.clone();
+    let crate::PropertyEditorKind::Choices(run) = kind("site_list") else { panic!("a list") };
+    let offered: Vec<(String, String)> = run(&ask).unwrap().into_iter().map(|c| (c.value, c.title)).collect();
+    assert_eq!(offered, [("H7".to_string(), "Hall 7".to_string()), ("H8".to_string(), String::new())]);
+    let crate::PropertyEditorKind::Dialog { form, value } = kind("site_dialog") else { panic!("a dialog") };
+    let shown = form(&ask).unwrap();
+    assert_eq!((crate::params::text(&shown.title), &*shown.fields[0].name), ("Hall", "hall"));
+    let give = |hall: i64| value(&ask, &Args(json!({ "hall": hall }).as_object().unwrap()));
+    assert_eq!(give(3).unwrap(), "H3");
+    assert!(give(9).unwrap_err().contains("there is no hall 9"));
+    assert!(give(0).is_err(), "an answer without a value");
+    let asked = asked.lock().unwrap();
+    for request in asked.iter().filter(|r| r["method"] != "describe") {
+        assert_eq!(request["objects"], json!(["device:-K1", "device:-K2"]));
+        assert_eq!((request["key"].as_str(), request["value"].as_str()), (Some("device.mounting_site"), Some("H1")));
+        assert!(request["project"].is_object());
+    }
+    for method in EDITOR_METHODS {
+        assert_eq!(time_for(&json!({ "method": method }), TIMEOUT), EDITOR_TIMEOUT);
+    }
 }

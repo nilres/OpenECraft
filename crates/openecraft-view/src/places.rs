@@ -21,11 +21,11 @@ use openecraft_i18n::{tr, tr_fmt};
 use std::collections::{BTreeSet, HashMap};
 
 /// The value of a name among `names`, which stand in the order of `values`.
-fn named<const N: usize>(names: [&str; N], text: &str, values: [&dyn Fn() -> Value; N]) -> Option<Value> {
+pub(crate) fn named<const N: usize>(names: [&str; N], text: &str, values: [&dyn Fn() -> Value; N]) -> Option<Value> {
     names.iter().position(|n| *n == text.trim()).map(|i| values[i]())
 }
 
-fn text(s: &str) -> Value {
+pub(crate) fn text(s: &str) -> Value {
     Value::Text(s.to_string())
 }
 
@@ -163,7 +163,7 @@ impl PlcPoint {
 pub fn plc_points(prj: &Project, an: &Analysis) -> Vec<(PlcPoint, std::sync::Arc<CardPlace>)> {
     // Linked channels are read by the ids and tags of their symbols.
     let _kept = keep_device_symbols(prj);
-    let placed = plc::points(prj, &an.netlist).into_iter().map(|p| PlcPoint::Placed(Box::new(p)));
+    let placed = plc::points(prj, an.drawn(prj)).into_iter().map(|p| PlcPoint::Placed(Box::new(p)));
     let mut all: Vec<(AddressKey, PlcPoint)> = placed.chain(unplaced::plc_channels(prj).into_iter().map(PlcPoint::Free)).map(|p| (address_key(p.address()), p)).collect();
     let with: BTreeSet<&str> = all.iter().map(|(_, p)| p.card()).collect();
     let empty: Vec<PlcPoint> = plc::cards(prj).into_iter().filter(|c| !with.contains(c.as_str())).map(PlcPoint::Card).collect();
@@ -278,7 +278,7 @@ pub fn plug_contacts(prj: &Project, an: &Analysis) -> Vec<PlugContact> {
         let connected = [r.socket.as_str(), r.pin.as_str()].into_iter().filter(|s| !s.is_empty()).collect::<Vec<_>>().join(" | ");
         PlugContact { plug: plug.to_string(), label: r.label, connected, place: r.pins.first().map(|p| (p.page, p.id)), symbol: plugs::pin_symbol(r.open.unwrap_or_default()) }
     };
-    plugs::all_rows(prj, &an.netlist, &an.open).into_iter().flat_map(|(plug, rows)| rows.into_iter().map(move |r| contact(&plug, r)).collect::<Vec<_>>()).collect()
+    plugs::all_rows(prj, an.drawn(prj), &an.open).into_iter().flat_map(|(plug, rows)| rows.into_iter().map(move |r| contact(&plug, r)).collect::<Vec<_>>()).collect()
 }
 
 /// One side of a pin of a plug.
@@ -343,12 +343,12 @@ pub fn side_title(side: PinSide) -> &'static str {
 
 /// The sides of the pins of the plugs `keep` takes, plug by plug in plug order ([`plugs::sides`]).
 pub fn plug_sides(prj: &Project, an: &Analysis, keep: impl Fn(&str) -> bool) -> Vec<PlugSide> {
-    with_cores(prj, an, plugs::sides(prj, &an.netlist, &an.open, keep))
+    with_cores(prj, an, plugs::sides(prj, an.drawn(prj), &an.open, keep))
 }
 
 /// The sides of the pins of `plug` and of the plug coupled with it, those of one designation together.
 pub(crate) fn pair_sides(prj: &Project, an: &Analysis, plug: &str) -> Vec<PlugSide> {
-    with_cores(prj, an, plugs::pair_sides(prj, &an.netlist, &an.open, plug))
+    with_cores(prj, an, plugs::pair_sides(prj, an.drawn(prj), &an.open, plug))
 }
 
 fn with_cores(prj: &Project, an: &Analysis, rows: Vec<plugs::SideRow>) -> Vec<PlugSide> {
@@ -361,6 +361,8 @@ fn with_cores(prj: &Project, an: &Analysis, rows: Vec<plugs::SideRow>) -> Vec<Pl
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum UnplacedKind {
     PlcChannel,
+    /// A function the project keeps unplaced with its data.
+    Stored,
     /// A function of a part of a device, or a pin defined on a plug.
     Function,
     Potential,
@@ -371,6 +373,7 @@ impl UnplacedKind {
     pub fn key(self) -> &'static str {
         match self {
             UnplacedKind::PlcChannel => "plc_channel",
+            UnplacedKind::Stored => "stored",
             UnplacedKind::Function => "function",
             UnplacedKind::Potential => "potential",
         }
@@ -384,7 +387,7 @@ pub struct UnplacedRow {
     pub item: Unplaced,
 }
 
-/// The names a view of what is not placed reads: kind (`plc_channel`, `function`, `potential`),
+/// The names a view of what is not placed reads: kind (`plc_channel`, `stored`, `function`, `potential`),
 /// device, title, label (address, potential) and symbol.
 pub const UNPLACED_NAMES: [&str; 5] = ["unplaced.kind", "unplaced.device", "unplaced.title", "unplaced.label", "unplaced.symbol"];
 
@@ -401,6 +404,7 @@ impl UnplacedRow {
         let u = &self.item;
         match self.kind {
             UnplacedKind::PlcChannel => keys.object("plc", &u.tag, &u.label),
+            UnplacedKind::Stored => keys.object("stored", &u.tag, &u.id.to_string()),
             UnplacedKind::Function => keys.object("function", &u.tag, &format!("{} {}", u.symbol, if u.label.is_empty() { u.pins.join("-") } else { u.label.clone() })),
             UnplacedKind::Potential => keys.object("potential", &u.tag, &u.label),
         }
@@ -413,7 +417,7 @@ pub fn unplaced_rows(prj: &Project, db: Option<&PartsDb>) -> Vec<UnplacedRow> {
     // Linked channels are read by the ids and tags of their symbols.
     let _kept = keep_device_symbols(prj);
     let of = |kind, items: Vec<Unplaced>| items.into_iter().map(move |item| UnplacedRow { kind, item });
-    of(UnplacedKind::PlcChannel, unplaced::plc_channels(prj)).chain(of(UnplacedKind::Function, unplaced::device_functions(prj, db))).chain(of(UnplacedKind::Function, unplaced::plug_pins(prj))).chain(of(UnplacedKind::Potential, unplaced::potentials(prj))).collect()
+    of(UnplacedKind::PlcChannel, unplaced::plc_channels(prj)).chain(of(UnplacedKind::Stored, unplaced::stored(prj))).chain(of(UnplacedKind::Function, unplaced::device_functions(prj, db))).chain(of(UnplacedKind::Function, unplaced::plug_pins(prj))).chain(of(UnplacedKind::Potential, unplaced::potentials(prj))).collect()
 }
 
 /// Gives the objects of the rows of places by their keys ([`Object::Place`]); the second place of
