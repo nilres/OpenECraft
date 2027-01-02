@@ -123,11 +123,13 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 
 - The outline of a device box that is no rectangle and its texts in the scale of the page (`SymbolInst::outline`, `scale_texts`, F04.5).
 - A retired symbol (`UserSymbol::retired`, F05.4).
+- The functions a project keeps unplaced with their data (`ModelOptions::unplaced`, F04.12).
 
 **Parts**
 
 - The texts of a part per language, its prices per currency and the rule of a variant (`Part::descriptions`, `notes`, `prices`, `variant_rule`, roadmap 4.4).
 - The mounting points and the macro of a part (`MountingData::points`, `Part::native_macro`, roadmap 4.5).
+- The monitored parts of the project (`Project::monitored_parts`, F04.13).
 - The default and the removed symbol variants of a part (`Part::eplan_choices`).
 - The symbol of a function of a part and the mark of its default function (`FunctionTemplate::symbol`, `default`).
 - The copies of symbols a part carries (`Part::symbols`).
@@ -215,6 +217,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 
 - The dimensions on the faces of an enclosure (`Enclosure::face_dimensions`) and the units the panel layout is shown in (`Layout::units`, left out for mm).
 - The saved views of the 3D view (`Layout::views`).
+- A saved view can name the setting that leaves the harnesses out (`layout_hide_harnesses` in `LayoutView::shown`, roadmap 2.42), which a build that does not know it passes over.
 - A cutout can be a slotted hole, a hexagon or an octagon, have a corner radius and be turned (`PanelItem::cutout`, F16.10), left out for a rectangle along the axes and a round one, or have the outline of its own corners (`PanelItem::outline`), left out for every other shape; 0.1.8 would cut a rectangle and drop it on a save.
 
 **Manufacturing and wiring**

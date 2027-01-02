@@ -10,7 +10,7 @@ fn plugins() -> Plugins {
 
 /// The groups the pane drew before it drew the view: title, then the entries of each device.
 fn navigator_groups(prj: &Project, db: &PartsDb) -> Vec<(&'static str, Devices<Unplaced>)> {
-    let lists = [(tr("PLC channels"), unplaced::plc_channels(prj)), (tr("Functions of the parts"), device_functions(prj, db)), (tr("Defined potentials"), unplaced::potentials(prj))];
+    let lists = [(tr("Kept with their data"), unplaced::stored(prj)), (tr("PLC channels"), unplaced::plc_channels(prj)), (tr("Functions of the parts"), device_functions(prj, db)), (tr("Defined potentials"), unplaced::potentials(prj))];
     let grouped = |list: Vec<Unplaced>| {
         let mut tags: Vec<&String> = list.iter().map(|u| &u.tag).collect();
         tags.dedup();
@@ -28,7 +28,7 @@ fn device_functions(prj: &Project, db: &PartsDb) -> Vec<Unplaced> {
             let pins = f.pin_list();
             let Some(symbol) = unplaced::symbol_with_pins(f.kind, pins.len()) else { continue };
             let title = [f.kind.title(), &pins.join("-"), f.description.trim()].into_iter().filter(|t| !t.is_empty()).collect::<Vec<_>>().join(" ");
-            out.push(Unplaced { tag: tag.clone(), symbol, label: String::new(), pins, title });
+            out.push(Unplaced { tag: tag.clone(), symbol, label: String::new(), pins, title, id: 0 });
         }
     }
     out
@@ -47,7 +47,7 @@ fn update(pane: &mut UnplacedPane, s: &mut Session, db: &PartsDb) {
 #[test]
 fn the_pane_draws_the_groups_and_entries_of_before_on_every_sample_with_and_without_parts() {
     let samples: Vec<Project> = std::iter::once(sample::demo_project()).chain(sample::EXAMPLES.iter().map(|e| (e.build)())).collect();
-    let mut found = [0; 3];
+    let mut found = [0; 4];
     for db in [PartsDb::default(), PartsDb::new(Vec::new())] {
         for (i, prj) in samples.iter().enumerate() {
             let mut s = Session::new(prj.clone(), None);
@@ -61,7 +61,7 @@ fn the_pane_draws_the_groups_and_entries_of_before_on_every_sample_with_and_with
             }
         }
     }
-    assert!(found[0] > 5 && found[1] > 5, "the samples have entries: {found:?}");
+    assert!(found[1] > 5 && found[2] > 5, "the samples have entries: {found:?}");
 }
 
 #[test]
