@@ -24,6 +24,7 @@ Above {} V: no SELV or PELV	{} V 초과: SELV 또는 PELV 아님
 Access token	액세스 토큰
 Accessories	부속품
 Accessory	부속품
+Active	활성
 Actuated	작동됨
 Add	추가
 Add a PDF of all pages	모든 페이지의 PDF 추가
@@ -33,6 +34,7 @@ Add link	링크 추가
 Add to favorites	즐겨찾기에 추가
 Address	주소
 Administrator	관리자
+All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	모든 단어가 있어야 합니다. AND, OR, NOT은 대문자로, 텍스트는 따옴표로, * 와 ? 는 와일드카드
 Aluminium	알루미늄
 Ambient temperature	주위 온도
 Angle	각도
@@ -63,6 +65,7 @@ Breaking capacity	차단 용량
 Breaking capacity of {} below the fault current at the origin	{}의 차단 용량이 인입점의 고장 전류보다 낮음
 Bridge	브리지
 Buildings	건물
+Built-in	기본 제공
 Built-in scheme: copy it to change it.	기본 제공 스키마: 변경하려면 복사하세요.
 Bundles	번들
 Bus coupler	버스 커플러
@@ -121,6 +124,8 @@ Coil voltage	코일 전압
 Collision class	충돌 클래스
 Colour	색상
 Column	열
+Column numbering	열 번호 매기기
+Columns	열
 Comment	주석
 Commercial data	상업 데이터
 Compacting the database…	데이터베이스를 압축하는 중…
@@ -164,6 +169,7 @@ Corner radius	모서리 반경
 Correction of the time estimate	시간 추정 보정
 Cost of running closer than the segregation distance	분리 거리보다 가깝게 지나는 경우의 비용
 Count	개수
+Counterpart	상대 플러그
 Cover sheet	표지
 Created by	작성자
 Cross reference text	상호 참조 텍스트
@@ -198,6 +204,7 @@ Depth	깊이
 Descending	내림차순
 Description	설명
 Description (for a whole page: default the page description)	설명(페이지 전체: 기본값은 페이지 설명)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	생성된 페이지의 설명. {report}, {group}, {from}, {to}, {page}, {pages} 및 중괄호 안의 열 이름은 값으로 바뀝니다. 비어 있으면 보고서 제목과 그룹
 Designation	명칭
 Device	장치
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	모듈이 속한 장치(태양광 발전기); 그 부품이 자재 명세서에서 모듈을 셉니다
@@ -291,6 +298,7 @@ Fluid device groups	유체 장치 그룹
 Fluid netlist	유체 네트 목록
 Fluid power	유체 동력
 Format	형식
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	블록 적용 여부를 나타내는 프로젝트 형식, 예: project.name = \"Line 1\". 적용되지 않는 블록에는 페이지가 없습니다. 비어 있음: 적용
 Forms and frames	양식 및 프레임
 Frame	프레임
 Frequency	주파수
@@ -410,6 +418,7 @@ Length from which an edge of a cutout gets two holding tabs, mm	컷아웃 가장
 Letter-code class	문자 코드 클래스
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	A부터 Z까지의 문자, 추가로 허용되는 코드는 | 뒤에(QA|FC). 비우면: 기호의 문자
 Level	레벨
+Library	라이브러리
 Library items	라이브러리 항목
 Lifecycle	수명 주기
 Light	밝게
@@ -596,6 +605,7 @@ Note	참고
 Notes	메모
 Number	번호
 Number of cables	케이블 수
+Number of devices	장치 수
 Number of down conductors (0: as many as the class needs for the walls)	인하 도선 수 (0: 등급이 벽에 요구하는 만큼)
 Number the sections 1, 2, 3 … on every level first	먼저 각 수준의 구역에 1, 2, 3 … 번호 매기기
 Numbering schemes of the revision index	개정 번호의 번호 매기기 구성표
@@ -605,6 +615,7 @@ Object	개체
 Off	끄기
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	이전 버전의 OpenECraft에서는 동료가 사용하는 버전도 포함하여 변환된 프로젝트를 열 수 없습니다.
 On	켜기
+Only cables with a question mark in their tag get a number	태그에 물음표가 있는 케이블만 번호를 받습니다
 Only rows containing this text	이 텍스트가 포함된 행만
 Only the boxes this update scheme takes	이 업데이트 스키마가 선택하는 박스만
 Only web and e-mail addresses (http, https, mailto) are links	웹 주소와 이메일 주소(http, https, mailto)만 링크가 될 수 있습니다
@@ -617,6 +628,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Opening	개구부
 Operating pressure	작동 압력
 Operations	작업
+Option	옵션
 Option {}: {} is not one of its choices	옵션 {0}: {1}은(는) 선택 항목에 없습니다
 Order number	주문 번호
 Orientation	방향
@@ -839,6 +851,7 @@ Route	경로 설정
 Routing	배선 경로
 Routing rules	배선 경로 규칙
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	열 단위(위에서 아래, 그다음 오른쪽) 대신 행 단위(왼쪽에서 오른쪽, 그다음 아래)
+Rows	단
 Rows of modules (east-west: rows of pairs)	모듈 열 (동서 방향: 쌍의 열)
 Rule	규칙
 Rule set	규칙 세트
@@ -982,6 +995,7 @@ The macro needs a name	매크로에 이름이 필요합니다
 The month is 1 to 12 and the day one of that month	월은 1~12이고 일은 그 달의 날짜여야 합니다
 The numbering scheme needs a name	번호 체계에는 이름이 필요합니다
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	전체 폭과 높이 치수 표시(평면도에서는 깊이, 등각 뷰에서는 표시 안 함)
+The pages of a group take the function and location of its device tag instead of those of the block	그룹의 페이지는 블록의 값 대신 해당 기기 태그의 기능과 위치를 사용합니다
 The part number must not be empty	부품 번호는 비워 둘 수 없습니다
 The plugin Project management is switched off	플러그인 프로젝트 관리가 꺼져 있습니다
 The plugin Sheets is switched off	플러그인 시트가 꺼져 있습니다
@@ -1012,6 +1026,7 @@ Tightening torque	조임 토크
 Time	시간
 Time per drilling, punching or bending operation, s	드릴링, 펀칭 또는 굽힘 작업당 시간(s)
 Time per tool change, s	공구 교환당 시간(s)
+Title	제목
 Title block	표제란
 Title blocks	표제란
 To	끝
@@ -1155,6 +1170,7 @@ yes	예
 {} exists already	{}이(가) 이미 있습니다
 {} exists already: pass overwrite to replace it	{}이(가) 이미 있습니다. 바꾸려면 overwrite를 지정하세요
 {} is not a PNG or JPEG image	{}은(는) PNG 또는 JPEG 이미지가 아닙니다
+{} is not a language of the project	{}은(는) 프로젝트의 언어가 아닙니다
 {} is not a number	{}은(는) 숫자가 아닙니다
 {} is not defined	{}이(가) 정의되어 있지 않습니다
 {} is used by: {}	{}을(를) 사용하는 항목: {}
