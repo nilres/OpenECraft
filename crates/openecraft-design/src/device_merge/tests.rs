@@ -36,6 +36,17 @@ fn what_both_devices_have_is_listed() {
 }
 
 #[test]
+fn a_function_kept_unplaced_joins_too() {
+    let mut prj = project();
+    let coil = prj.pages[0].symbols.iter().find(|s| s.tag == "-K1").unwrap().id;
+    let before = conflicts(&prj, "-K1", "-K2");
+    placement_ops::unplace(&mut prj, coil).unwrap();
+    assert_eq!(conflicts(&prj, "-K1", "-K2"), before);
+    merge(&mut prj, "-K1", "-K2", &[]).unwrap();
+    assert_eq!(prj.unplaced_functions().map(|s| (s.id, s.tag.as_str())).collect::<Vec<_>>(), [(coil, "-K2")]);
+}
+
+#[test]
 fn a_value_chosen_is_taken_from_the_device_that_joins() {
     let mut prj = project();
     merge(&mut prj, "-K1", "-K2", &["device.note".into()]).unwrap();

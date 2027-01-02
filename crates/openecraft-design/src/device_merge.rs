@@ -25,7 +25,8 @@ pub enum Conflict {
 }
 
 fn functions<'a>(prj: &'a Project, tag: &'a str) -> impl Iterator<Item = &'a SymbolInst> {
-    prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| &p.symbols).filter(move |s| s.tag == tag && !s.is_placement() && !s.is_cable_symbol())
+    // The functions kept unplaced join the device with their data.
+    prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| &p.symbols).chain(prj.unplaced_functions()).filter(move |s| s.tag == tag && !s.is_placement() && !s.is_cable_symbol())
 }
 
 fn value(prj: &Project, tag: &str, key: &str) -> Option<String> {

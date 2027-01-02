@@ -891,6 +891,14 @@ glisser un dans la page (ou cliquez dessus, puis dans la page) pour le placer av
 repère, adresse et désignations. Commande :
 `list_unplaced`.
 
+*Retirer de la page* (menu contextuel d'un symbole) conserve une fonction d'un appareil dans l'onglet
+*Non placés*, sous *Conservées avec leurs données* : repère, texte de fonction, points de connexion,
+propriétés et id restent, et un clic ou un glisser replace la même fonction. Les bornes, broches et
+points API restent avec leur bornier, connecteur ou carte. Les propriétés d'une fonction conservée se modifient une fois
+qu'elle est placée. Supprimer un symbole supprime toujours sa
+fonction. Commandes : `unplace_function`, `place_unplaced_function`, `create_unplaced_function`,
+`delete_unplaced_function`.
+
 La commande `list_placements` liste où un appareil apparaît : ses symboles sur les pages et
 ses éléments dans l'implantation d'armoire, chacun avec son type de représentation
 (`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`, `layout_3d`), sa
