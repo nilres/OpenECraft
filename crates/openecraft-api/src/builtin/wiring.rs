@@ -300,7 +300,25 @@ fn harness_nailboard(prj: &Project, a: &Args) -> Result<Value, String> {
             json!({ "connector": b.device, "length": b.length.round(), "assumed": b.assumed, "angle": b.angle.round(), "diameter": (b.diameter * 10.0).round() / 10.0, "pins": pins })
         })
         .collect();
-    Ok(json!({ "harness": nb.tag, "wires": nb.wires, "diameter": (nb.diameter * 10.0).round() / 10.0, "scale": format!("1:{}", openecraft_core::nailboard::scale(&nb)), "branches": branches }))
+    let ((width, height), scale) = openecraft_core::nailboard::sheet(&nb);
+    let mut out = json!({ "harness": nb.tag, "wires": nb.wires, "diameter": (nb.diameter * 10.0).round() / 10.0, "scale": format!("1:{scale}"), "sheet": [width, height], "branches": branches });
+    if let Some(b) = &nb.bundle {
+        for (row, at) in out["branches"].as_array_mut().into_iter().flatten().zip(&b.at) {
+            row["node"] = json!(at.map(|i| b.nodes[i].as_str()).unwrap_or_default());
+        }
+        let share = |v: f32| (v * 1000.0).round() / 1000.0;
+        let segments: Vec<Value> = b
+            .segments
+            .iter()
+            .map(|s| {
+                let protections: Vec<Value> = s.protections.iter().map(|(name, from, to)| json!({ "name": name, "from": share(*from), "to": share(*to) })).collect();
+                let fixings: Vec<Value> = s.fixings.iter().map(|(name, at)| json!({ "name": name, "at": share(*at) })).collect();
+                json!({ "segment": s.name, "start": b.nodes[s.start], "end": b.nodes[s.end], "length": s.length.round(), "diameter": (s.diameter * 10.0).round() / 10.0, "angle": s.angle.round(), "closes_loop": s.loops, "protections": protections, "fixings": fixings })
+            })
+            .collect();
+        out["segments"] = json!(segments);
+    }
+    Ok(out)
 }
 
 fn scheme_json(prj: &Project, s: &marking::Scheme) -> Value {

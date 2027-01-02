@@ -13,11 +13,11 @@ A new page type needs the built-in type it is based on: {}	En ny sidetype skal h
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	Et nummereringsskema skal have segmenter, hver med sin egen nøgle og et trin på 1 eller mere
 A page type key is lower case letters, digits and _: {}	En sidetypenøgle består af små bogstaver, cifre og _: {}
 A page type that connects automatically must be analysed	En sidetype, der forbinder automatisk, skal analyseres
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	En adgangskode i indstillingerne må ikke begynde eller slutte med et mellemrum og ikke have et komma til sidst eller to i træk
 A pipe run keeps its corners: remove it and add it anew	Et rørtracé beholder sine hjørner: fjern det, og tilføj det igen
 A report definition named {} exists already	Der findes allerede en rapportdefinition med navnet {}
 A round cutout, a hexagon and an octagon have one size: give a diameter	En rund udskæring, en sekskant og en ottekant har én størrelse: angiv en diameter
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	En føringsregel kræver en kabelkanal, føringsvej eller dørovergang, der skal bruges eller undgås
-A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Et andet program til hvert program, der efterlader holdetapper: det skærer kun disse tapper, når stykkerne er brudt ud
 A segment cannot be moved below itself	Et segment kan ikke flyttes ind under sig selv
 A segment needs two different nodes	Et afsnit skal have to forskellige knuder
 A standard cannot hold {} yet: only {}	En standard kan endnu ikke indeholde {}: kun {}
@@ -136,6 +136,7 @@ Bus system {} exists already	Bussystemet {} findes allerede
 Busbar machine program (CSV)	Program til skinnebearbejdningsmaskine (CSV)
 CNC machine with its tools (JSON)	CNC-maskine med dens værktøjer (JSON)
 CNC operations	CNC-operationer
+CNC programs (ZIP)	CNC-programmer (ZIP)
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	CNC-programmer til bore-, fræse- og stansemaskiner, bukning af kobberskinner, kapslingskonfigurator, overdragelse til produktionen og tilbagemelding fra produktionen
 Cable tag (default: the next free -W)	Kabelbetegnelse (standard: den næste ledige -W)
 Cable tag, e.g. -W1	Kabelmærkning, f.eks. -W1
@@ -239,7 +240,6 @@ Corner points on the mounting plate in mm	Hjørnepunkter på monteringspladen i 
 Corner radius of a rectangular cutout in mm	Hjørneradius på en rektangulær udskæring i mm
 Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	Hjørner i en fri udskæring i mm fra et vilkårligt punkt, x mod højre og y nedad, f.eks. 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Omridsets hjørner i mm, mindst 3, f.eks. 0,0 100,0 100,80
-Correction of the time estimate	Korrektion af tidsestimatet
 Cost of free air against ducts and routing paths	Omkostning for fri luft i forhold til kanaler og føringsveje
 Counting step (default 1)	Tællertrin (standard 1)
 Covers fitted; false takes them off	Afdækninger monteret; false tager dem af
@@ -279,7 +279,6 @@ Cut lengths of cables rounded up to this step in mm	Afkortningslængder for kabl
 Cut lengths of tubes rounded up to this step in mm	Afkortningslængder for slanger rundet op til dette trin i mm
 Cut lengths of wires rounded up to this step in mm	Afkortningslængder for ledninger rundet op til dette trin i mm
 Cut lengths rounded up to this step in metres	Afkortningslængder rundet op til dette trin i meter
-Cut threads on the machine	Skær gevind på maskinen
 Cuts an opening into a face of an enclosure: a rectangle, a round one, a slot, a hexagon or an octagon	Skærer en åbning i en flade på en kapsling: rektangel, rund, langhul, sekskant eller ottekant
 Cutting allowance per tube end in mm	Skæretillæg pr. rørende i mm
 Cycle time in ms (default: 10)	Cyklustid i ms (standard: 10)
@@ -562,7 +561,6 @@ How far below the middle of the line the shield is drawn, in mm	Hvor langt under
 How far it hangs below the ceiling in mm (0: on the ceiling)	Hvor langt den hænger under loftet i mm (0: på loftet)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Hvor langt den er sænket fra vinduets overkant, 0 (oppe) til 1 (helt nede)
 How far right of the middle of the line the shield is drawn, in mm	Hvor langt til højre for linjens midte skærmen tegnes, i mm
-How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Hvad programmerne hedder, uden filtype, med pladsholderne {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} og {number}; {number:4} har fire cifre; tom: {enclosure}_{sheet}
 Hyperlink (URL)	Hyperlink (URL)
 ID of the routing path	Føringsvejens ID
 IP address or bus address	IP-adresse eller busadresse
@@ -666,9 +664,6 @@ Ladder: how many rungs the text numbers from its position down (1 to 999), {rung
 Landscape (true) or portrait (false)	Liggende (true) eller stående (false)
 Language of the project texts and reports (a project language, default the source language)	Sprog for projekttekster og rapporter (et projektsprog, standard er kildesproget)
 Language the project texts are written in, e.g. en	Sprog, som projektteksterne er skrevet på, f.eks. en
-Larger round holes are milled, mm	Større runde huller fræses, mm
-Largest difference between hole and tool, mm	Største forskel mellem hul og værktøj, mm
-Largest difference of the next tool from the hole, mm	Største afvigelse mellem det næste værktøj og hullet, mm
 Latitude in degrees, north positive; give it with the longitude	Breddegrad i grader, nord positiv; angiv den sammen med længdegraden
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Breddegrad for året uden fil i grader, nord positiv; uden: grundens (med længdegraden)
 Layer name	Lagnavn
@@ -693,9 +688,6 @@ Left side bayed (no side panel)	Venstre side sammenbygget (ingen sideplade)
 Length added at each cable end in metres	Længdetillæg ved hver kabelende i meter
 Length added to each cable end in mm	Længde, der lægges til hver kabelende, i mm
 Length from the node to the device in metres	Længde fra knuden til enheden i meter
-Length from which an edge of a cutout gets one holding tab, mm	Længde, fra hvilken en kant på en udskæring får én holdetap, mm
-Length from which an edge of a cutout gets three holding tabs, mm	Længde, fra hvilken en kant på en udskæring får tre holdetapper, mm
-Length from which an edge of a cutout gets two holding tabs, mm	Længde, fra hvilken en kant på en udskæring får to holdetapper, mm
 Length in metres	Længde i meter
 Length in metres (default from the node positions)	Længde i meter (standard ud fra knudernes positioner)
 Length in mm (action length)	Længde i mm (handlingen length)
@@ -814,8 +806,6 @@ Machine id (default: the machine of the sheets)	Maskin-id (standard: pladernes m
 Machine id (snake_case)	Maskine-id (snake_case)
 Machine id {} is not snake_case	Maskine-id {} er ikke snake_case
 Machine of that face (empty: the sheet machine)	Maskine til denne flade (tom: pladmaskinen)
-Machine of the copper bars	Maskine til kobberskinnerne
-Machine of the sheet metal faces	Maskine til pladefladerne
 Machine {} is in use	Maskine {} er i brug
 Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	Bibliotekets makro (standard: dets eneste makro) eller projektets; en makro, som projektets standarder har under dette navn, kommer først
 Macro that generates its schematic	Makro, der genererer dens diagram
@@ -837,7 +827,6 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	Midten af solcellefeltet i bygningens plantegning (jordmonteret: i anlægget), z i mm
 Middle of the cutout from the left edge of the face in mm	Midten af udskæringen fra fladens venstre kant i mm
 Middle of the cutout from the top edge of the face in mm	Midten af udskæringen fra fladens øverste kant i mm
-Milling feed, mm/min	Fræsetilspænding, mm/min
 Mirror the symbol	Spejl symbolet
 Modification time of the linked file, seconds since 1970	Ændringstidspunkt for den tilknyttede fil, sekunder siden 1970
 Month of the moment the daylight is shown at, 1 to 12; give it with the day	Måned for det tidspunkt, dagslyset vises på, 1 til 12; angiv den sammen med dagen
@@ -1075,7 +1064,6 @@ Only wires with this state: open, one_end, locked, wired, changed or problem	Kun
 Opaque background in the paper colour	Uigennemsigtig baggrund i papirfarven
 Openings: auto (punch of the size, else contour) or contour	Åbninger: auto (stempel i størrelsen, ellers kontur) eller contour
 Operating pressure in bar (0 = hose ratings are not checked)	Driftstryk i bar (0 = slangernes trykklasser kontrolleres ikke)
-Operations	Operationer
 Option name	Indstillingsnavn
 Option name, e.g. STARTER	Indstillingsnavn, f.eks. STARTER
 Option {} needs the form name=value	Option {} skal have formen navn=værdi
@@ -1092,7 +1080,6 @@ Outer diameter in mm, 0 = estimated	Udvendig diameter i mm, 0 = anslået
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Udvendige længder af de lige afsnit, mm, f.eks. 200, 150, 300
 Outlines on a page whose objects take their structure identifiers and property values	Omrids på en side, hvis objekter får deres strukturbetegnelser og egenskabsværdier
 Over a year the blinds of the room stay as they are set; without: they are lowered so in the hours in which the sun shines on the working plane, and raised in the others	Over et år forbliver rummets solafskærmning som indstillet; uden: den er sænket sådan i de timer, hvor solen skinner på arbejdsplanet, og hævet i de øvrige
-Overlap of nibbling hits (0 … 0.9)	Overlapning af niblingsslag (0 … 0.9)
 PCT loop {} already exists	PCT-sløjfen {} findes allerede
 PLC hardware: stations, cards, bus systems and port connections	PLC-hardware: stationer, kort, bussystemer og portforbindelser
 PLC program of the simulation	Simuleringens PLC-program
@@ -1245,7 +1232,6 @@ R/X ratio of the supply impedance	R/X-forhold for netimpedansen
 Rack number	Racknummer
 Rail id (action rail)	Skinne-id (handlingen rail)
 Rail id; the nearest rail on the face of the device by default	Skinnens id; som standard den nærmeste skinne på apparatets flade
-Rapid traverse, mm/min	Ilgang, mm/min
 Rated current of the supply in A (0: not limited)	Forsyningens mærkestrøm i A (0: ubegrænset)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Mærkeeffekt for den transformer, der forsyner nettet, i kVA (0: ingen, kortslutningsstrømmene er angivet)
 Rear left corner of the line-up in mm, to the right	Sammenbygningens bageste venstre hjørne i mm, mod højre
@@ -1414,7 +1400,6 @@ Short circuit, load, EMC and safety calculations, rule sets and project verifica
 Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices	Kortslutningsstrømme, brydeevner, udkoblingstider, kablernes kortslutningsstyrke og beskyttelsesenhedernes selektivitet
 Short-circuit power of the network upstream of the transformer in MVA (0: infinite)	Kortslutningseffekt for nettet før transformeren i MVA (0: uendelig)
 Short-circuit voltage of the transformer in %	Transformerens kortslutningsspænding i %
-Shortest path between the hits of a tool	Korteste vej mellem et værktøjs slag
 Shortest rail, duct or busbar	Korteste skinne, kanal eller samleskinne
 Shortest straight length next to a bend	Korteste lige længde ved siden af en bukning
 Show as \"Name: value\"	Vis som \"Navn: værdi\"
@@ -1682,14 +1667,11 @@ The wire that jumps: vertical or horizontal	Ledningen, der springer: vertical el
 The wrap width must not be negative	Ombrydningsbredden må ikke være negativ
 There is another machine {} already: replace it, or give the new one another id	Der er allerede en anden maskine {}: erstat den, eller giv den nye et andet id
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Termisk simulering af monteringspladen: lufttemperaturer, varmepunkt, varmekilder og temperaturen ved hver enhed
-Thickest sheet or bar, mm	Tykkeste plade eller skinne, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Ydervæggenes tykkelse i mm, 0 til 2000 (standard 300): vinduernes åbninger er lige så dybe
 This format needs an output file (path)	Dette format kræver en outputfil (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Hældning af modulerne på et fladt tag eller af jordmonterede borde i grader
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	Klokkeslæt for dette tidspunkt på stedets ure, timer fra midnat (13.5 er 13:30)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Klokkeslæt på stedets ure, timer fra midnat (13.5 er 13:30)
-Time per drilling, punching or bending operation, s	Tid pr. bore-, stanse- eller bukkeoperation, s
-Time per tool change, s	Tid pr. værktøjsskift, s
 Title block (list_title_blocks); empty = the project default	Tegningshoved (list_title_blocks); tom = projektets standard
 Title block of the pages with this frame that do not choose one; empty: the project default	Tegningshoved for sider med denne ramme, der ikke vælger et; tom: projektets standard
 Title block of the project (list_title_blocks)	Tegningshoved i projektet (list_title_blocks)
@@ -1823,7 +1805,6 @@ Which line the position is on: top (first), middle or bottom (last)	Hvilken linj
 Who accepted it	Hvem der har accepteret den
 Whole words only	Kun hele ord
 Width in mm	Bredde i mm
-Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Bredde af holdetapperne, der holder stykket i en fræset udskæring fast i pladen, mm; 0: ingen
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Bogstavernes bredde i forhold til deres sædvanlige bredde, 0,1 … 10 (0,8: smal skrift; standard 1)
 Width of the path in mm (default 50)	Vejens bredde i mm (standard 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Vejens bredde i mm, 500 til 2000 (standard 1000)

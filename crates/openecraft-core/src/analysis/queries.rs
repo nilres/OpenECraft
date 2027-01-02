@@ -538,7 +538,9 @@ type Designed = BTreeMap<String, u64>;
 
 fn harness_routes(db: &Db, id: u64) -> Result<Routes, Error> {
     let (h, conns) = (db.input::<u64, Harness>("harness", &id)?, db.input::<(), Conns>("conns", &())?);
-    let own: Vec<Connection> = conns.iter().filter(|c| c.harness == h.tag).cloned().collect();
+    // With the cores of its cables that are in no harness or another one.
+    let cables: BTreeSet<&str> = conns.iter().filter(|c| c.harness == h.tag && !c.cable.is_empty()).map(|c| c.cable.as_str()).collect();
+    let own: Vec<Connection> = conns.iter().filter(|c| c.harness == h.tag || cables.contains(c.cable.as_str())).cloned().collect();
     let mut prj = project(db, &device_pages(db, &own)?, Some(&|_| true))?;
     for ei in 0..prj.layout.enclosures.len() {
         add_rows(&mut prj, &*db.get(&ROWS_AT, ei as u64)?);
