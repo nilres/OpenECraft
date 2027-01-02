@@ -25,6 +25,7 @@ Above {} V: no SELV or PELV	{} V felett: sem SELV, sem PELV
 Access token	Hozzáférési token
 Accessories	Tartozékok
 Accessory	Tartozék
+Active	Aktív
 Actuated	Működtetve
 Add	Hozzáadás
 Add a PDF of all pages	PDF hozzáadása az összes oldalról
@@ -34,6 +35,7 @@ Add link	Hivatkozás hozzáadása
 Add to favorites	Hozzáadás a kedvencekhez
 Address	Cím
 Administrator	Rendszergazda
+All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Minden szónak szerepelnie kell; AND, OR és NOT nagybetűvel, szövegek idézőjelben, * és ? helyettesítő karakterként
 Aluminium	Alumínium
 Ambient temperature	Környezeti hőmérséklet
 Angle	Szög
@@ -66,6 +68,7 @@ Breaking capacity of {} below the fault current at the origin	{} megszakítóké
 Bridge	Híd
 Building	Épület
 Buildings	Épületek
+Built-in	Beépített
 Built-in scheme: copy it to change it.	Beépített séma: a módosításhoz másolja le.
 Bundles	Kötegek
 Bus coupler	Buszcsatoló
@@ -127,6 +130,8 @@ Coil voltage	Tekercsfeszültség
 Collision class	Ütközési osztály
 Colour	Szín
 Column	Oszlop
+Column numbering	Oszlopszámozás
+Columns	Oszlopok
 Comment	Megjegyzés
 Commercial data	Kereskedelmi adatok
 Compacting the database…	Az adatbázis tömörítése…
@@ -423,6 +428,7 @@ Length from which an edge of a cutout gets two holding tabs, mm	Az a hossz, amel
 Letter-code class	Betűkód-osztály
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Betűk A-tól Z-ig, további elfogadott kódok a | után (QA|FC); üres: a szimbólumok betűi
 Level	Szint
+Library	Könyvtár
 Library items	Könyvtárelemek
 Lifecycle	Életciklus
 Light	Világos
@@ -632,6 +638,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Opening	Nyílás
 Operating pressure	Üzemi nyomás
 Operations	Műveletek
+Option	Opció
 Option {}: {} is not one of its choices	{} opció: a(z) {} nem tartozik a választható értékei közé
 Order number	Rendelési szám
 Orientation	Tájolás
@@ -856,6 +863,7 @@ Route	Elvezetés
 Routing	Nyomvonalvezetés
 Routing rules	Nyomvonalvezetési szabályok
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Soronként (balról jobbra, majd lefelé) oszloponként (fentről lefelé, majd jobbra) helyett
+Rows	Sorok
 Rows of modules (east-west: rows of pairs)	Modulsorok (kelet-nyugat: párok sorai)
 Rule	Szabály
 Rule set	Szabálykészlet
@@ -1037,6 +1045,7 @@ Tightening torque	Meghúzási nyomaték
 Time	Idő
 Time per drilling, punching or bending operation, s	Idő fúrási, lyukasztási vagy hajlítási műveletenként, s
 Time per tool change, s	Idő szerszámcserénként, s
+Title	Cím
 Title block	Szövegmező
 Title blocks	Szövegmezők
 To	Cél

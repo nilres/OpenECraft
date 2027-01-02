@@ -70,6 +70,7 @@ A board designed in KiCad as a device box with a connection point for every pin 
 A box that shades the light and reflects it	Паралелепіпед, який затінює світло та відбиває його
 A bug report takes along what the import knows about the file; the file itself is not sent.	Повідомлення про помилку містить те, що імпорт знає про файл; сам файл не надсилається.
 A built-in machine is as it was again	Вбудований верстат знову такий, яким був
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	Накреслена вручну лінія визначення кабелю дає перетнутим з’єднанням відповідні жили цього кабелю. Новий кабель не отримує ні його виробу, ні типу. По проводах кабелю лінія продовжує цей кабель.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Кабельний ввід для кожного кабелю, що виходить із шафи й не знаходить вільного відповідного вводу
 A cable of the bus type for every connection without cable	Кабель шинного типу для кожного з’єднання без кабелю
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Кабель, що виходить із шафи й не знаходить вільного вводу, отримує ввід свого розміру: у даху для пристрою в приміщенні, у днищі для поля або шафи, що висить на стіні
@@ -151,7 +152,6 @@ Accept as checked	Прийняти як перевірене
 Accepted messages ({})	Прийняті повідомлення ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Прийняті повідомлення, які більше не знайдено, зникають; решта повідомлень лишається як є
 Across flats	Розмір під ключ
-Active	Активна
 Active: a filter that is not active stays in the form and keeps every row	Активний: неактивний фільтр залишається у формі та зберігає всі рядки
 Actuators on the door	Органи керування на дверцятах
 Add I/O point texts	Додати тексти точки вводу-виводу
@@ -530,6 +530,7 @@ Choices	Варіанти вибору
 Choices (separated by commas)	Варіанти вибору (через кому)
 Choose	Вибрати
 Choose a cabinet first: mounting planes divide its inside.	Спочатку виберіть шафу: монтажні площини ділять її внутрішній простір.
+Choose a cable part…	Вибрати кабельний виріб…
 Choose a fill first: a shape without a fill needs its outline	Спочатку виберіть заповнення: фігурі без заповнення потрібен контур
 Choose a model of the service	Виберіть модель служби
 Choose a part…	Вибрати виріб…
@@ -652,8 +653,6 @@ Colour, cross-section and wire type where the wire has none (Connections › Con
 Colours	Кольори
 Column / row strips	Смуги стовпців / рядків
 Column labels	Позначення стовпців
-Column numbering	Нумерація стовпців
-Columns	Стовпці
 Columns / rows	Стовпці / рядки
 Columns × rows	Стовпці × рядки
 Columns, filter, sort order and rows of the report pages	Стовпці, фільтр, порядок сортування та рядки сторінок звітів
@@ -744,6 +743,8 @@ Copy…	Копіювати…
 Core designations separated by blanks	Позначення жил, розділені пробілами
 Core labels placed by hand	Написи жил розміщено вручну
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Жили 1, 2, 3 … для перетнутих проводів, плюс GNYE
+Cores against the part: not verified, the part is unknown or states none	Жили відносно виробу: не перевірено, виріб невідомий або не вказує жил
+Cores of the part the cable does not have: {}	Жили виробу, яких немає в кабелі: {}
 Corner {}	Кут {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Кут: два проводи під прямим кутом; за ввімкненого автоз'єднання точки підключення навпроти його плечей з'єднуються з ним
 Correct the element in its field, or switch to the Text tab to drop it.	Виправте елемент у його полі або перейдіть на вкладку «Текст», щоб відкинути його.
@@ -1706,7 +1707,6 @@ Level {} added to building {}; new rooms go onto it	Поверх {} додано
 Level {} of building {}	Поверх {} будівлі {}
 Levels	Поверхи
 Levels of a block	Яруси блока
-Library	Бібліотека
 Library files changed by another program were applied ({}): {}	Застосовано файли бібліотеки, змінені іншою програмою ({}): {}
 Light grey	Світло-сірий
 Light grid	Світла сітка
@@ -2102,6 +2102,7 @@ No segments yet: draw them in the plant layout.	Ділянок ще немає: 
 No shortcut	Немає сполучення клавіш
 No signature	Без підпису
 No single-line symbols and no power devices in the schematic.	Немає однолінійних символів і силових пристроїв на схемі.
+No standard cable	Без стандартного кабелю
 No stations: add one or use the automatic configuration.	Немає станцій: додайте станцію або скористайтеся автоматичною конфігурацією.
 No string yet: the modules are not connected.	Стрингів ще немає: модулі не з'єднані.
 No subprojects were taken out of this project.	З цього проєкту не винесено жодного підпроєкту.
@@ -2117,6 +2118,7 @@ None – draw it with the redline / greenline tools of the toolbar.	Немає �
 None – editing a page or the project data locks it.	Немає – редагування сторінки або даних проєкту блокує їх.
 None: it stays dark	Немає: залишається темним
 None: no daylight comes into the room	Немає: денне світло не потрапляє в приміщення
+None: the cores are numbered	Немає: жили нумеруються
 None: the room is calculated empty	Немає: приміщення розраховується порожнім
 Normal	Звичайне
 Not a page template file: {}	Не файл шаблонів сторінок: {}
@@ -2135,6 +2137,7 @@ Not imported, as a standard of the project has them: {}	Не імпортова�
 Not imported, as the project has newer revisions of them: {}	Не імпортовано, бо проєкт має їх новіші ревізії: {}
 Not imported: {}	Не імпортовано: {}
 Not imported: {} objects	Не імпортовано об'єктів: {}
+Not in the project	Немає в проєкті
 Not in the project parts – synchronize in parts management	Немає у виробах проєкту – синхронізуйте в керуванні виробами
 Not known until the project is checked again	Невідомо, доки проєкт не буде перевірено знову
 Not led through its control points: see the messages	Не проходить через свої опорні точки: див. повідомлення
@@ -2304,7 +2307,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Відкрити…
 Operate	Привести в дію
 Operations / year	Циклів комутації / рік
-Option	Параметр
 Option {}	Параметр {}
 Optional	Необов'язковий
 Options	Параметри
@@ -2416,6 +2418,7 @@ Part prices	Ціни виробів
 Part selection from the parts database	Вибір виробу з бази даних виробів
 Part selection – {}	Вибір виробу – {}
 Part selection…	Вибір виробу…
+Part {} has no core of this designation	Виріб {} не має жили з таким позначенням
 Partly saved	Збережено частково
 Partly saved (revision {}). Not saved, locked or changed by another user: {}. Your version is kept in the Project server pane.	Частково збережено (ревізія {}). Не збережено, заблоковано або змінено іншим користувачем: {}. Вашу версію збережено на панелі «Сервер проєктів».
 Partly saved to the project server (revision {})	Частково збережено на сервері проєктів (ревізія {})
@@ -2889,7 +2892,6 @@ Row before the column	Рядок перед стовпцем
 Row distance	Відстань між рядами
 Row drawing	Креслення рядка
 Row labels	Позначення рядків
-Rows	Ряди
 Rows copied from a spreadsheet: the identifier in the first column, its description in the second	Рядки, скопійовані з електронної таблиці: позначення в першому стовпці, його опис у другому
 Rows of tables behind each other	Ряди столів один за одним
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Ряди похилих столів на стійках перед тим, що стоїть в установці, звернені вперед; перемістіть поле на його місце
@@ -3244,6 +3246,7 @@ Split project	Розділений проєкт
 Split right	Розділити праворуч
 Split the segment here	Розділити сегмент тут
 Stamp	Штамп
+Standard cable	Стандартний кабель
 Standard form of the report	Стандартна форма звіту
 Standard size	Стандартний розмір
 Standard symbols	Стандартні символи
@@ -3774,7 +3777,6 @@ Time zone	Часовий пояс
 Time: {} s	Час: {} s
 Timing diagram	Часова діаграма
 Timing diagram (SVG)	Часова діаграма (SVG)
-Title	Заголовок
 Title block by page type	Основний напис за типом сторінки
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Основний напис сторінок із цією рамкою, які не вибирають власний, наприклад вужчий для A4 книжкової
 Title blocks and report schemes (JSON, DXF, DWG, SVG)	Основні написи та схеми звітів (JSON, DXF, DWG, SVG)
@@ -4151,6 +4153,7 @@ none (pinned to {})	немає (закріплено за {})
 not defined	не визначено
 not in the P&ID	немає на P&ID
 not in the library	немає в бібліотеці
+not in the part	немає у виробі
 not in the schematic	немає на схемі
 not numbered	не пронумеровано
 not on it any more	більше не на ній

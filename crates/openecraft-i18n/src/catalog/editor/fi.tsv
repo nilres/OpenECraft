@@ -113,6 +113,7 @@ A branch, a tag or a commit	Haara, tunniste tai commit
 A bug report takes along what the import knows about the file; the file itself is not sent.	Virheilmoitus ottaa mukaan sen, mitä tuonti tietää tiedostosta; itse tiedostoa ei lähetetä.
 A building with one level at ground level, beside what stands in the plant	Rakennus, jossa on yksi kerros maanpinnan tasolla laitoksen muiden rakennusten vieressä
 A built-in machine is as it was again	Sisäänrakennettu kone palautuu ennalleen
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	Käsin piirretty kaapelimäärityksen viiva antaa ylittämilleen yhteyksille tämän kaapelin sopivat johtimet. Uusi kaapeli ei saa sen tuotetta eikä tyyppiä. Kaapelin johtojen yli piirrettynä viiva jatkaa kyseistä kaapelia.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Kaapeliläpivienti jokaiselle kaapelille, joka lähtee kotelosta eikä löydä sopivaa vapaata läpivientiä
 A cable of the bus type for every connection without cable	Väylätyypin kaapeli jokaiselle yhteydelle, jolla ei ole kaapelia
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kotelosta lähtevä kaapeli, joka ei löydä vapaata läpivientiä, saa kokoisensa läpiviennin: kattoon huoneessa olevalle laitteelle, pohjaan kentälle tai seinällä riippuvalle kotelolle
@@ -239,7 +240,6 @@ Accepted messages ({})	Hyväksytyt ilmoitukset ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Hyväksytyt ilmoitukset, joita ei enää löydy, katoavat; muut ilmoitukset pysyvät ennallaan
 Acquiring locks for the cable rename…	Haetaan lukituksia kaapelin uudelleennimeämistä varten…
 Across flats	Avainväli
-Active	Aktiivinen
 Active: a filter that is not active stays in the form and keeps every row	Aktiivinen: suodatin, joka ei ole aktiivinen, jää lomakkeeseen ja säilyttää kaikki rivit
 Actuators on the door	Oven käyttöelimet
 Add I/O point texts	Lisää I/O-pisteen tekstit
@@ -781,6 +781,7 @@ Choices (separated by commas)	Valinnat (pilkuin erotettuina)
 Choose	Valitse
 Choose a 19-inch rack first: 19-inch parts go on its rails.	Valitse ensin 19 tuuman laitekaappi: 19 tuuman osat sijoitetaan sen kiskoille.
 Choose a cabinet first: mounting planes divide its inside.	Valitse ensin kaappi: asennustasot jakavat sen sisätilan.
+Choose a cable part…	Valitse kaapelituote…
 Choose a file of another system, e.g. a device list, to see what importing it into the open project would change.	Valitse toisen järjestelmän tiedosto, esim. laiteluettelo, nähdäksesi mitä sen tuonti muuttaisi avoimessa projektissa.
 Choose a fill first: a shape without a fill needs its outline	Valitse ensin täyttö: täytötön muoto tarvitsee ääriviivansa
 Choose a model of the service	Valitse palvelun malli
@@ -977,9 +978,7 @@ Colours of the colour index only	Vain väri-indeksin värit
 Column / row strips	Sarake- / rivinauhat
 Column labels	Sarakkeiden merkinnät
 Column labels also at the bottom	Sarakemerkinnät myös alhaalla
-Column numbering	Sarakkeiden numerointi
 Column {}  Row {}	Sarake {}  Rivi {}
-Columns	Sarakkeet
 Columns / rows	Sarakkeet / rivit
 Columns not imported: {}	Sarakkeet, joita ei tuotu: {}
 Columns × rows	Sarakkeet × rivit
@@ -1128,6 +1127,8 @@ Copy…	Kopioi…
 Core designations separated by blanks	Johdinmerkinnät välilyönneillä erotettuina
 Core labels placed by hand	Johdinmerkinnät sijoitettu käsin
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Johtimet 1, 2, 3 … ristityille johdoille sekä GNYE
+Cores against the part: not verified, the part is unknown or states none	Johtimet verrattuna tuotteeseen: ei varmistettu, tuote on tuntematon tai ei ilmoita johtimia
+Cores of the part the cable does not have: {}	Tuotteen johtimet, joita kaapelissa ei ole: {}
 Corner {}	Kulma {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Kulma: kaksi johdinta suorassa kulmassa; automaattisen kytkennän ollessa päällä sen haaroja vastapäätä olevat liitäntäpisteet johdotetaan siihen
 Corners	Kulmat
@@ -2450,7 +2451,6 @@ Level {} added to building {}; new rooms go onto it	Kerros {0} lisätty rakennuk
 Level {} of building {}	Rakennuksen {1} kerros {0}
 Levels	Kerrokset
 Levels of a block	Lohkon kerrokset
-Library	Kirjasto
 Library files changed by another program were applied ({}): {}	Toisen ohjelman muuttamat kirjastotiedostot otettiin käyttöön ({}): {}
 Light grey	Vaaleanharmaa
 Light grid	Vaalea ruudukko
@@ -2989,6 +2989,7 @@ No signature	Ei allekirjoitusta
 No single-line symbols and no power devices in the schematic.	Ei yksinapaisia symboleita eikä tehopiirin laitteita piirikaaviossa.
 No socket outlets, switches, lights or heating elements behind the protective devices of the schematic yet.	Kytkentäkaavion suojalaitteiden takana ei ole vielä pistorasioita, kytkimiä, valaisimia tai lämmityselementtejä.
 No stair yet: stairs lead from the floor of one level up to the floor of another.	Ei vielä portaita: portaat johtavat yhden kerroksen lattiasta toisen kerroksen lattiaan.
+No standard cable	Ei vakiokaapelia
 No station	Ei asemaa
 No stations: add one or use the automatic configuration.	Ei asemia: lisää asema tai käytä automaattista kokoonpanoa.
 No string yet: the modules are not connected.	Ei vielä ketjua: moduuleja ei ole kytketty.
@@ -3011,6 +3012,7 @@ None: it stays dark	Ei mitään: se pysyy pimeänä
 None: national rules only	Ei mitään: vain kansalliset säännöt
 None: no daylight comes into the room	Ei mitään: tilaan ei tule päivänvaloa
 None: not into the schematic	Ei mitään: ei kytkentäkaavioon
+None: the cores are numbered	Ei mitään: johtimet numeroidaan
 None: the room is calculated empty	Ei mitään: tila lasketaan tyhjänä
 Normal	Normaali
 Not a file of the project: it goes into the commit with a tick only	Ei ole projektin tiedosto: sisällytetään committiin vain valittuna
@@ -3032,6 +3034,7 @@ Not imported, as the project has newer revisions of them: {}	Ei tuotu, koska pro
 Not imported: {}	Ei tuotu: {}
 Not imported: {} objects	Ei tuotu: {} objektia
 Not in the EPLAN master data: {}	Ei EPLAN-perustiedoissa: {}
+Not in the project	Ei projektissa
 Not in the project parts – synchronize in parts management	Ei projektin osissa – synkronoi osien hallinnassa
 Not known until the project is checked again	Ei tiedossa, ennen kuin projekti tarkistetaan uudelleen
 Not led through its control points: see the messages	Ei kulje ohjauspisteidensä kautta: katso viestit
@@ -3249,7 +3252,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Avaa…
 Operate	Käytä
 Operations / year	Kytkentäkerrat / vuosi
-Option	Vaihtoehto
 Option {}	Vaihtoehto {}
 Optional	Valinnainen
 Optional on this computer: the sign-in token is protected by the credential store of the system. Your password is never saved; the server expiry still applies.	Valinnainen tällä tietokoneella: kirjautumistunnusta suojaa järjestelmän tunnistetietojen säilö. Salasanaasi ei koskaan tallenneta; palvelimen voimassaoloaika on silti voimassa.
@@ -3400,6 +3402,7 @@ Part row {}	Osarivi {}
 Part selection from the parts database	Osan valinta osatietokannasta
 Part selection – {}	Osan valinta – {}
 Part selection…	Osan valinta…
+Part {} has no core of this designation	Tuotteessa {} ei ole johdinta tällä tunnuksella
 Partitions dividing the enclosure into compartments one above the other (IEC/TR 60890 factor d)	Välilevyt, jotka jakavat kotelon päällekkäisiin lokeroihin (IEC/TR 60890, kerroin d)
 Partly saved	Tallennettu osittain
 Partly saved (revision {}). Not saved, locked or changed by another user: {}. Your version is kept in the Project server pane.	Tallennettu osittain (revisio {}). Ei tallennettu, toinen käyttäjä on lukinnut tai muuttanut: {}. Versiosi säilyy Projektipalvelin-ruudussa.
@@ -4083,7 +4086,6 @@ Row labels	Rivien merkinnät
 Row labels also on the right	Rivimerkinnät myös oikealla
 Row separator	Rivin erotin
 Row step	Riviväli
-Rows	Rivit
 Rows copied from a spreadsheet: the identifier in the first column, its description in the second	Taulukkolaskennasta kopioidut rivit: tunnus ensimmäisessä sarakkeessa, sen kuvaus toisessa
 Rows of tables behind each other	Pöytärivit peräkkäin
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Kallistettujen pöytien rivejä paaluilla laitoksessa olevien kohteiden edessä, eteenpäin suunnattuina; siirrä se paikalleen
@@ -4571,6 +4573,7 @@ Split right	Jaa oikealle
 Split the segment here	Jaa osuus tässä
 Stacked	Allekkain
 Stamp	Leima
+Standard cable	Vakiokaapeli
 Standard form of the report	Raportin vakiolomake
 Standard size	Vakiokoko
 Standard symbols	Vakiosymbolit
@@ -5432,7 +5435,6 @@ Time zone	Aikavyöhyke
 Time: {} s	Aika: {} s
 Timing diagram	Ajoituskaavio
 Timing diagram (SVG)	Ajoituskaavio (SVG)
-Title	Otsikko
 Title bar	Otsikkopalkki
 Title block by page type	Nimiö sivutyypin mukaan
 Title block height (mm)	Nimiön korkeus (mm)
@@ -5531,7 +5533,6 @@ Unlock all	Avaa kaikkien lukitus
 Unpin from the top of the list	Irrota luettelon alusta
 Unplaced ({})	Sijoittamattomat ({})
 Unreadable property values	Lukukelvottomat ominaisuusarvot
-Unused	Käyttämätön
 Unused schemes: {}	Käyttämättömät mallit: {}
 Up	Ylös
 Update all	Päivitä kaikki
@@ -5940,6 +5941,7 @@ not compared with the documents	ei verrattu asiakirjoihin
 not defined	ei määritetty
 not in the P&ID	ei PI-kaaviossa
 not in the library	ei kirjastossa
+not in the part	ei tuotteessa
 not in the schematic	ei piirikaaviossa
 not merged	ei yhdistetty
 not numbered	ei numeroitu

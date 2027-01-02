@@ -69,6 +69,7 @@ A WASM plugin runs without access to files and the network. It is loaded from a 
 A box that shades the light and reflects it	빛을 가리고 반사하는 상자
 A bug report takes along what the import knows about the file; the file itself is not sent.	버그 신고에는 가져오기에서 확인한 파일 정보가 포함됩니다. 파일 자체는 전송되지 않습니다.
 A built-in machine is as it was again	기본 제공 기계는 원래 상태로 돌아갑니다
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	손으로 그린 케이블 정의선은 교차하는 연결에 이 케이블의 맞는 심선을 줍니다. 새 케이블은 부품도 유형도 가져오지 않습니다. 케이블의 전선 위에 그리면 그 케이블을 이어 갑니다.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	외함을 나가면서 받을 수 있는 빈 글랜드를 찾지 못한 케이블마다 케이블 글랜드 추가
 A cable of the bus type for every connection without cable	케이블이 없는 모든 연결에 버스 유형의 케이블
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	외함을 나가면서 빈 글랜드를 찾지 못한 케이블은 크기에 맞는 글랜드를 받습니다: 실내 기기는 천장면, 필드 또는 벽걸이 외함은 바닥면
@@ -150,7 +151,6 @@ Accept as checked	확인됨으로 승인
 Accepted messages ({})	승인된 메시지({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	더 이상 발견되지 않는 승인된 메시지는 사라지고 다른 메시지는 그대로 남습니다
 Across flats	맞변 거리
-Active	활성
 Active: a filter that is not active stays in the form and keeps every row	활성: 활성이 아닌 필터는 양식에 남고 모든 행을 표시합니다
 Actuators on the door	도어의 조작부
 Add I/O point texts	I/O 포인트 텍스트 추가
@@ -517,6 +517,7 @@ Choices	선택 항목
 Choices (separated by commas)	선택 항목(쉼표로 구분)
 Choose	선택
 Choose a cabinet first: mounting planes divide its inside.	먼저 외함을 선택하십시오: 장착면은 그 내부를 구분합니다.
+Choose a cable part…	케이블 부품 하나 선택…
 Choose a fill first: a shape without a fill needs its outline	먼저 채움을 선택하세요: 채움이 없는 도형에는 자획이 필요합니다
 Choose a model of the service	서비스의 모델 선택
 Choose a part…	부품 선택…
@@ -635,9 +636,7 @@ Colour, cross-section and wire type where the wire has none (Connections › Con
 Colours	색상
 Column / row strips	열 / 행 눈금
 Column labels	열 레이블
-Column numbering	열 번호 매기기
 Column {}  Row {}	열 {}  행 {}
-Columns	열
 Columns / rows	열 / 행
 Columns × rows	열 × 행
 Columns, filter, sort order and rows of the report pages	보고서 페이지의 열, 필터, 정렬 순서 및 행
@@ -726,6 +725,8 @@ Copy…	복사…
 Core designations separated by blanks	공백으로 구분된 심선 명칭
 Core labels placed by hand	수동으로 배치된 심선 레이블
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	교차된 전선에 심선 1, 2, 3 …, 그리고 GNYE
+Cores against the part: not verified, the part is unknown or states none	부품과 심선 비교: 확인되지 않음, 부품을 알 수 없거나 심선이 명시되지 않음
+Cores of the part the cable does not have: {}	부품에는 있으나 케이블에 없는 심선: {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	모서리: 직각으로 만나는 두 연결선. 자동 연결이 켜져 있으면 그 쪽을 마주하는 접속점이 여기에 배선됩니다
 Correct the element in its field, or switch to the Text tab to drop it.	필드에서 요소를 수정하거나 '텍스트' 탭으로 전환하여 버리십시오.
 Correct the tags in red to number the devices.	장치에 번호를 매기려면 빨간색 태그를 수정하세요.
@@ -1661,7 +1662,6 @@ Level of this kind of message	이 메시지 종류의 수준
 Level {} added to building {}; new rooms go onto it	건물 {1}에 층 {0}을(를) 추가했습니다. 새 실은 이 층에 놓입니다
 Level {} of building {}	건물 {1}의 {0}층
 Levels of a block	블록의 단
-Library	라이브러리
 Light grey	밝은 회색
 Light grid	밝은 그리드
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	조명 계산: 레벨의 방과 그 조명기구, 계산된 조도를 지도로 표시
@@ -2048,6 +2048,7 @@ No segments yet: draw them in the plant layout.	아직 구간이 없습니다. �
 No shortcut	바로 가기 키 없음
 No signature	서명 없음
 No single-line symbols and no power devices in the schematic.	회로도에 단선 심볼과 전력 장치가 없습니다.
+No standard cable	표준 케이블 없음
 No stations: add one or use the automatic configuration.	스테이션이 없습니다. 스테이션을 추가하거나 자동 구성을 사용하세요.
 No string yet: the modules are not connected.	아직 스트링이 없습니다: 모듈이 연결되지 않았습니다.
 No subprojects were taken out of this project.	이 프로젝트에서 반출된 하위 프로젝트가 없습니다.
@@ -2061,6 +2062,7 @@ None – draw it with the redline / greenline tools of the toolbar.	없음 – �
 None – editing a page or the project data locks it.	없음 – 페이지나 프로젝트 데이터를 편집하면 잠깁니다.
 None: it stays dark	없음: 어두운 상태로 남습니다
 None: no daylight comes into the room	없음: 방에 주광이 들어오지 않습니다
+None: the cores are numbered	없음: 심선에 번호를 매깁니다
 None: the room is calculated empty	없음: 방을 비운 상태로 계산합니다
 Not a page template file: {}	페이지 템플릿 파일이 아님: {}
 Not a point: type x y, @dx dy, @length<angle or !x y	점이 아닙니다: x y, @dx dy, @길이<각도 또는 !x y 를 입력
@@ -2076,6 +2078,7 @@ Not found: {}	찾을 수 없음: {}
 Not imported, as a standard of the project has them: {}	프로젝트의 표준에 있으므로 가져오지 않았습니다: {}
 Not imported, as the project has newer revisions of them: {}	프로젝트에 새 리비전이 있으므로 가져오지 않았습니다: {}
 Not imported: {}	가져오지 않음: {}
+Not in the project	프로젝트에 없음
 Not in the project parts – synchronize in parts management	프로젝트 부품에 없음 – 부품 관리에서 동기화하세요
 Not known until the project is checked again	프로젝트를 다시 검사할 때까지 알 수 없음
 Not led through its control points: see the messages	경유점을 지나지 않음: 메시지를 확인하십시오
@@ -2241,7 +2244,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	열기…
 Operate	조작
 Operations / year	동작 횟수 / 년
-Option	옵션
 Option {}	옵션 {}
 Optional	선택 사항
 Options	옵션
@@ -2351,6 +2353,7 @@ Part of this function	이 기능의 부품
 Part selection from the parts database	부품 데이터베이스에서 부품 선택
 Part selection – {}	부품 선택 – {}
 Part selection…	부품 선택…
+Part {} has no core of this designation	부품 {}에는 이 명칭의 심선이 없습니다
 Partly saved	일부 저장됨
 Partly saved (revision {}). Not saved, locked or changed by another user: {}. Your version is kept in the Project server pane.	일부 저장됨(개정 {}). 다른 사용자가 잠그거나 변경하여 저장되지 않음: {}. 내 버전은 프로젝트 서버 창에 보관됩니다.
 Partly saved to the project server (revision {})	프로젝트 서버에 일부 저장됨(개정 {})
@@ -2805,7 +2808,6 @@ Row before the column	열 앞에 행
 Row distance	열 간격
 Row drawing	행 도면
 Row labels	행 레이블
-Rows	단
 Rows copied from a spreadsheet: the identifier in the first column, its description in the second	스프레드시트에서 복사한 행: 첫 번째 열은 식별자, 두 번째 열은 설명
 Rows of tables behind each other	앞뒤로 놓인 가대 열
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	설비에 있는 것의 앞에, 말뚝 위에 기울어진 가대 열을 앞쪽을 향해 놓습니다; 제자리로 옮기십시오
@@ -3151,6 +3153,7 @@ Split project	분할 프로젝트
 Split right	오른쪽으로 분할
 Split the segment here	여기서 세그먼트 분할
 Stamp	도장
+Standard cable	표준 케이블
 Standard form of the report	보고서의 표준 양식
 Standard size	표준 크기
 Standard symbols	표준 기호
@@ -3662,7 +3665,6 @@ Time zone	시간대
 Time: {} s	시간: {} s
 Timing diagram	타임 차트
 Timing diagram (SVG)	타임 차트(SVG)
-Title	제목
 Title block by page type	페이지 유형별 표제란
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	이 프레임을 쓰고 표제란을 선택하지 않은 페이지의 표제란(예: A4 세로용 좁은 표제란)
 Title blocks and report schemes (JSON, DXF, DWG, SVG)	표제란 및 보고서 구성 (JSON, DXF, DWG, SVG)
@@ -4030,6 +4032,7 @@ none (pinned to {})	없음 ({}에 고정됨)
 not defined	정의되지 않음
 not in the P&ID	P&ID에 없음
 not in the library	라이브러리에 없음
+not in the part	부품에 없음
 not in the schematic	회로도에 없음
 not numbered	번호 없음
 not on it any more	더 이상 이 점에 있지 않음

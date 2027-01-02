@@ -429,7 +429,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "list_cable_cores",
-        help: tr_const!("Lists the cores of a cable with their ids, the connections they carry, spare marks and shields"),
+        help: tr_const!("Lists the cores of a cable with their ids, the connections they carry, spare marks and shields, and compares them with its part: in_part (null: the part states no cores) and missing, the cores of the part the cable does not have"),
         params: &[param("cable", Kind::Str, tr_const!("Cable tag"))],
         run: |c, a| list_cable_cores(c.project(), a),
     },
@@ -442,6 +442,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("connection", Kind::Str, tr_const!("Key of the connection as list_connections gives it; without it the core is freed")),
         ],
         run: assign_core,
+    },
+    CtxSpec {
+        name: "standard_cable",
+        help: tr_const!("Shows the standard cable of the project, or sets it: the connections crossed by a cable definition line drawn by hand get those of its cores that fit their kind, colour and cross-section. The new cable takes neither the part nor its type"),
+        params: &[optional("part", Kind::Str, tr_const!("Part number of a cable, which comes into the project; empty: no standard cable, the cores are numbered"))],
+        run: standard_cable,
     },
     CtxSpec {
         name: "reassign_cores",
@@ -1908,9 +1914,10 @@ fn no_core(core: &str, tag: &str) -> String {
 
 fn list_cable_cores(prj: &Project, a: &Args) -> Result<Value, String> {
     let c = &prj.cables[cable_index(prj, a.req("cable"))?];
-    let cores: Vec<Value> = c.core_list().iter().map(|name| {
+    let against = openecraft_core::line::against_part(prj, c);
+    let cores: Vec<Value> = c.core_list().iter().enumerate().map(|(i, name)| {
         let row = c.core_row(name);
-        json!({ "core": name, "id": row.map(|r| r.id), "connection": row.and_then(|r| r.connection).map(|k| k.to_string()), "spare": row.is_some_and(|r| r.spare),
+        json!({ "core": name, "id": row.map(|r| r.id), "connection": row.and_then(|r| r.connection).map(|k| k.to_string()), "spare": row.is_some_and(|r| r.spare), "in_part": against.as_ref().map(|a| a.in_part[i]),
                 "color": row.map_or("", |r| r.color.as_str()), "cross_section": row.map_or("", |r| r.cross_section.as_str()) })
     }).collect();
     let shields: Vec<Value> = c.shields.iter().map(|s| {
@@ -1918,7 +1925,7 @@ fn list_cable_cores(prj: &Project, a: &Args) -> Result<Value, String> {
         json!({ "id": s.id, "name": s.name, "extent": s.extent.key(), "cores": cores, "ends": s.ends.key() })
     }).collect();
     let lines: Vec<Value> = prj.pages.iter().flat_map(|p| p.cable_defs.iter().filter(|d| d.cable == c.tag).map(|d| json!({ "id": d.id, "page": p.name, "shield": d.shield, "shield_name": d.shield_name }))).collect();
-    Ok(json!({ "cable": c.tag, "media": c.media.key(), "cores": cores, "shields": shields, "lines": lines }))
+    Ok(json!({ "cable": c.tag, "media": c.media.key(), "part": c.part, "cores": cores, "missing": against.map(|a| a.missing), "shields": shields, "lines": lines }))
 }
 
 fn assign_core(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -2208,6 +2215,23 @@ fn generate_lines(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         return Ok(json!({ "cables": make_lines(&mut prj.clone(), &groups) }));
     }
     ctx.edit(|prj| Ok(json!({ "cables": make_lines(prj, &groups) })))
+}
+
+fn standard_cable(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let now = ctx.project().wire_settings.standard_cable.clone();
+    let number = a.value("part").and_then(Value::as_str).map_or(now.as_str(), str::trim).to_string();
+    if number != now {
+        ctx.edit(|prj| {
+            if !number.is_empty() && part_cores(&cable_part(prj, &number)?) == 0 {
+                return Err(tr_fmt!("Part {} states no cores", number));
+            }
+            prj.wire_settings.standard_cable = number.clone();
+            Ok(())
+        })?;
+    }
+    let found = core_rules::standard_cable(ctx.project());
+    let tech = |k: &str| found.as_ref().and_then(|p| p.tech_value(k)).unwrap_or_default();
+    Ok(json!({ "part": number, "found": found.is_some(), "cores": tech("Cores"), "cross_section": tech("Cross-section") }))
 }
 
 fn wiring_rules(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
