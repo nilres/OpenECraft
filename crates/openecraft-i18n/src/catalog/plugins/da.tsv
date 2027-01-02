@@ -1922,8 +1922,8 @@ controller, io_device, drive, hmi or other	controller, io_device, drive, hmi ell
 copper or aluminium	copper eller aluminium
 device (default), position, cross_section or number	device (standard), position, cross_section eller number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection eller inspection_data
-dx and dy are both 0: the functions would lie on each other	dx og dy er begge 0: funktionerne ville ligge oven på hinanden
 drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (standard): den angivne længde; free: længden af det frie rum, det ligger i; neighbour: længden af den nærmeste skinne, kanal eller samleskinnesystem i samme retning, med begge ender, hvis det ligger ved siden af
+dx and dy are both 0: the functions would lie on each other	dx og dy er begge 0: funktionerne ville ligge oven på hinanden
 error, warning, info, off, or default to take the change back	error, warning, info, off eller default for at fortryde ændringen
 false takes the acceptance back (default true)	false trækker accepten tilbage (standard true)
 foundation, ring or rod	foundation, ring eller rod

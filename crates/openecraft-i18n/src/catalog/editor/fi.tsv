@@ -765,7 +765,6 @@ Checklist with the wiring state	Tarkistuslista johdotuksen tilan kanssa
 Checkpoint {}	Tarkistuspiste {}
 Checkpoint {} created	Tarkistuspiste {} luotu
 Checkpoints ({})	Tarkistuspisteet ({})
-Checks every part the filter shows, for deleting them together	Valitsee kaikki suodattimen näyttämät osat yhdessä poistettavaksi
 Checks switched off and message levels as a file for other projects	Käytöstä poistetut tarkistukset ja ilmoitustasot tiedostona muita projekteja varten
 Checks the data of the project in the file and lists its check findings that this project does not have and the planning rules it violates. Neither project is changed.	Tarkistaa tiedoston projektin tiedot ja luettelee sen tarkistusilmoitukset, joita tässä projektissa ei ole, sekä suunnittelusäännöt, joita se rikkoo. Kumpikaan projekti ei muutu.
 Checks the project data (ids, references, device data, options, subprojects) together with the engineering checks.	Tarkistaa projektitiedot (tunnukset, viittaukset, laitetiedot, vaihtoehdot, aliprojektit) yhdessä suunnittelutarkistusten kanssa.
@@ -810,7 +809,6 @@ Circuits of a generic manifold	Yleisen jakotukin piirit
 Circuits of the schematic	Kaavion piirit
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Ukkossuojauksen luokka: alastulojohtimien väli, tasakattojen silmä ja suojakulma
 Class {}	Luokka {}
-Classification	Luokitus
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor ja muut agentit voivat käyttää editorissa avointa projektia Model Context Protocolin kautta. Siihen pääsevät vain tämän tietokoneen ohjelmat, joilla on tokeni.
 Claude subscription (Claude Code)	Claude-tilaus (Claude Code)
 Clear	Tyhjennä

@@ -30,6 +30,7 @@ pub mod links;
 pub mod logos;
 pub mod manufacturers;
 pub mod nav;
+pub mod part_areas;
 pub mod part_editor;
 pub mod pictures;
 pub mod portal;

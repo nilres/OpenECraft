@@ -1896,8 +1896,8 @@ controller, io_device, drive, hmi or other	controller、io_device、drive、hmi 
 copper or aluminium	copper 或 aluminium
 device (default), position, cross_section or number	device（默认）、position、cross_section 或 number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection 或 inspection_data
-dx and dy are both 0: the functions would lie on each other	dx 和 dy 均为 0：功能会互相重叠
 drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn（默认）：给定的长度；free：所在空闲空间的长度；neighbour：同方向最近的导轨、线槽或母线系统的长度，相邻时取其两端
+dx and dy are both 0: the functions would lie on each other	dx 和 dy 均为 0：功能会互相重叠
 error, warning, info, off, or default to take the change back	error, warning, info, off，或 default 以撤销更改
 false takes the acceptance back (default true)	false 撤销接受（默认 true）
 foundation, ring or rod	foundation、ring 或 rod

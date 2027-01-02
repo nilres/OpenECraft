@@ -2009,8 +2009,8 @@ controller, io_device, drive, hmi or other	controller, io_device, drive, hmi vey
 copper or aluminium	copper veya aluminium
 device (default), position, cross_section or number	device (varsayılan), position, cross_section veya number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection veya inspection_data
-dx and dy are both 0: the functions would lie on each other	dx ve dy ikisi de 0: fonksiyonlar üst üste gelirdi
 drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (varsayılan): verilen uzunluk; free: bulunduğu boş alanın uzunluğu; neighbour: aynı yöndeki en yakın ray, kanal veya bara sisteminin uzunluğu, yanındaysa iki ucuyla birlikte
+dx and dy are both 0: the functions would lie on each other	dx ve dy ikisi de 0: fonksiyonlar üst üste gelirdi
 error, warning, info, off, or default to take the change back	error, warning, info, off veya değişikliği geri almak için default
 false takes the acceptance back (default true)	false kabulü geri alır (varsayılan true)
 foundation, ring or rod	foundation, ring veya rod

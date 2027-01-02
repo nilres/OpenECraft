@@ -1922,8 +1922,8 @@ controller, io_device, drive, hmi or other	controller, io_device, drive, hmi o o
 copper or aluminium	copper o aluminium
 device (default), position, cross_section or number	device (predefinito), position, cross_section o number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection o inspection_data
-dx and dy are both 0: the functions would lie on each other	dx e dy sono entrambi 0: le funzioni sarebbero sovrapposte
 drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (predefinito): la lunghezza indicata; free: quella dello spazio libero in cui si trova; neighbour: quella della guida, canalina o sistema di sbarre più vicino nella stessa direzione, con entrambe le estremità se è accanto
+dx and dy are both 0: the functions would lie on each other	dx e dy sono entrambi 0: le funzioni sarebbero sovrapposte
 error, warning, info, off, or default to take the change back	error, warning, info, off o default per annullare la modifica
 false takes the acceptance back (default true)	false annulla l'accettazione (predefinito true)
 foundation, ring or rod	foundation, ring o rod

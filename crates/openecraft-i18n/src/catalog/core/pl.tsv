@@ -1683,7 +1683,6 @@ Part accessories	Akcesoria części
 Part description	Opis artykułu
 Part differs	Inny artykuł
 Part note	Uwaga do artykułu
-Part numbers	Numery artykułów
 Part {} contains itself: {}	Artykuł {} zawiera sam siebie: {}
 Part {} has no position number in the bill of materials	Artykuł {} nie ma numeru pozycji w zestawieniu materiałów
 Part {} is {} in the PLM system (used by {})	Artykuł {} ma w systemie PLM stan {} (używany przez {})
@@ -2845,6 +2844,7 @@ Wattmeter and varmeter, recording	Watomierz i waromierz rejestrujący
 Wattmeter, recording	Watomierz rejestrujący
 Wavemeter	Falomierz
 Wearing part	Część zużywająca się
+Weight (kg)	Masa (kg)
 Weld stud	Kołek do przyspawania
 Weld studs	Kołki do przyspawania
 Wetted material	Materiał w kontakcie z medium
