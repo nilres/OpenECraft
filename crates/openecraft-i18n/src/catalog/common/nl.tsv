@@ -77,6 +77,7 @@ CPU	CPU
 Cable	Kabel
 Cable clamp rail	Kabelopvangrail
 Cable core	Kabelader
+Cable cores	Kabeladers
 Cable definition	Kabeldefinitie
 Cable duct	Kabelgoot
 Cable overview	Kabeloverzicht
@@ -190,6 +191,8 @@ Custom	Aangepast
 Cut threads on the machine	Schroefdraad op de machine tappen
 Cutout	Uitsparing
 Cutouts	Uitsparingen
+DC +	DC +
+DC -	DC -
 DCavg (%)	DCavg (%)
 DWG drawing	DWG-tekening
 DXF drawing	DXF-tekening
@@ -212,10 +215,12 @@ Descending	Aflopend
 Description	Beschrijving
 Description (for a whole page: default the page description)	Beschrijving (voor een hele pagina: standaard de paginabeschrijving)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Omschrijving van de gegenereerde pagina's; {report}, {group}, {from}, {to}, {page}, {pages} en kolomnamen tussen accolades worden vervangen; leeg: de titel van het rapport met de groep
+Description of the macro	Beschrijving van de macro
 Designation	Benaming
 Device	Apparaat
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Apparaat (PV-generator) waartoe de modules behoren; zijn artikelen tellen ze dan in de stuklijst
 Device box	Apparaatbox
+Device boxes	Apparaatboxen
 Device connection point	Apparaataansluitpunt
 Device description	Apparaatbeschrijving
 Device tag	Apparaataanduiding
@@ -225,6 +230,7 @@ Device {}	Apparaat {}
 Device {} already exists	Apparaat {} bestaat al
 Devices	Apparaten
 Diameter (mm)	Diameter (mm)
+Digits	Cijfers
 Dimensions	Afmetingen
 Diode	Diode
 Direction	Richting
@@ -233,6 +239,7 @@ Discard changes	Wijzigingen verwerpen
 Discard the unsaved changes of {}?	De niet-opgeslagen wijzigingen van {} negeren?
 Disconnector, main switch	Scheidingsschakelaar, hoofdschakelaar
 Display	Weergave
+Do not show the numbers on the pages	Nummers niet op de pagina's tonen
 Document	Document
 Documentation	Documentatie
 Documents	Documenten
@@ -307,6 +314,7 @@ Fluid device groups	Vloeistoftechnische apparaatgroepen
 Fluid netlist	Fluïdumnetlijst
 Fluid power	Fluïdtechniek
 Format	Indeling
+Format (placeholders)	Indeling (tijdelijke aanduidingen)
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Formaat van het project dat zegt of het blok geldt, bijv. project.name = \"Line 1\"; een blok dat niet geldt heeft geen pagina's; leeg: het geldt
 Forms and frames	Formulieren en kaders
 Frame	Kader
@@ -329,6 +337,7 @@ General	Algemeen
 Generate	Genereren
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generatoraansluitkast (apparaat) waar de strings naartoe lopen, van daar een DC-hoofdkabel naar elke omvormer; leeg: geen
 Geometry	Geometrie
+Give a tag to be numbered later (-K1?)	Een later te nummeren aanduiding geven (-K1?)
 Gives up a subproject: its pages are unlocked again	Verwerpt een deelproject: de pagina's ervan worden weer ontgrendeld
 Gland plate	Wartelplaat
 Glare rating	Verblindingswaarde
@@ -398,11 +407,13 @@ Its MPP tracker (input), from 1	Zijn MPP-tracker (ingang), vanaf 1
 Job	Opdracht
 Join the Discord server	Word lid van de Discord-server
 Jumper	Brug
+Keep the tags	De aanduidingen behouden
 Key	Sleutel
 Key of the setting, e.g. project.warn_moved or warn_moved	Sleutel van de instelling, bijv. project.warn_moved of warn_moved
 Kind	Soort
 Label	Label
 Labeling scheme	Markeringsschema
+Labels placed on a wire still show them	Labels op een draad tonen ze nog steeds
 Language	Taal
 Languages	Talen
 Larger round holes are milled, mm	Grotere ronde gaten worden gefreesd, mm
@@ -416,6 +427,7 @@ Last changed by	Laatst gewijzigd door
 Layer	Laag
 Layers	Lagen
 Leave out checkpoints, release projects and wiring marks	Controlepunten, projecten van vrijgaven en bedradingsmarkeringen weglaten
+Leave the device without a tag	Het apparaat zonder aanduiding laten
 Left	Links
 Left side	Linkerzijde
 Legal and privacy	Juridisch en privacy
@@ -518,7 +530,9 @@ Name of the plot, e.g. the cadastral parcel	Naam van het perceel, bijv. het kada
 Name of the point, e.g. a survey point	Naam van het punt, bijv. een meetpunt
 Name of the template	Naam van de sjabloon
 Name of the title block	Naam van het titelblok
+Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Namen: letter (kenletters), n (teller), page, column en row (waar de hoofdfunctie staat), verbonden met &
 Net	Net
+Neutral (N)	Neutrale geleider (N)
 Never	Nooit
 New	Nieuw
 New accessory list	Nieuwe accessoirelijst
@@ -527,6 +541,7 @@ New identifier	Nieuwe aanduiding
 New installation	Nieuwe installatie
 New name	Nieuwe naam
 New part number	Nieuw artikelnummer
+New tags	Nieuwe aanduidingen
 Next	Volgende
 Next inspection	Volgende keuring
 Next page	Volgende pagina
@@ -553,6 +568,7 @@ No labeling scheme named {}	Geen markeringsschema met de naam {}
 No layer {}	Geen laag {}
 No machine {}	Geen machine {}
 No macro named {}	Geen macro met de naam {}
+No numbers for	Geen nummers voor
 No observer {}	Geen waarnemer {}
 No page named {}	Geen pagina met de naam {}
 No page with id {}	Geen pagina met de ID {}
@@ -595,6 +611,8 @@ No wire with id {}	Geen draad met id {}
 No workspace named {}	Geen werkruimte met de naam {}
 Nominal size	Nominale diameter
 None	Geen
+None chosen: all	Niets gekozen: alle
+None chosen: all; hoses and pipes stay	Niets gekozen: alle; slangen en leidingen blijven
 Not OK	Niet OK
 Not a check scheme: {}	Geen controleschema: {}
 Not a language code: {}	Geen taalcode: {}
@@ -620,17 +638,25 @@ Number	Nummer
 Number of cables	Aantal kabels
 Number of devices	Aantal apparaten
 Number of down conductors (0: as many as the class needs for the walls)	Aantal afleidingen (0: zoveel als de klasse voor de muren nodig heeft)
+Number the device	Het apparaat nummeren
 Number the sections 1, 2, 3 … on every level first	Eerst de secties op elk niveau nummeren met 1, 2, 3 …
 Numbering schemes of the revision index	Nummeringsschema's van de revisie-index
+Numbering schemes of wires and devices	Nummeringsschema's van draden en apparaten
 Numbers the slots of the cards of a rack in the order of its table	Nummert de sleuven van de kaarten van een rack in de volgorde van zijn tabel
 OK	OK
 Object	Object
 Off	Uit
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Oudere versies van OpenECraft, ook die van collega's, kunnen het geconverteerde project niet openen.
 On	Aan
+One number per connection (shared by its wires)	Eén nummer per verbinding (gedeeld door haar draden)
+One number per wire (between two connection points)	Eén nummer per draad (tussen twee aansluitpunten)
+Only at function definitions	Alleen bij functiedefinities
 Only cables with a question mark in their tag get a number	Alleen kabels met een vraagteken in hun aanduiding krijgen een nummer
+Only conductors	Alleen geleiders
 Only rows containing this text	Alleen rijen die deze tekst bevatten
 Only the boxes this update scheme takes	Alleen de kaders die dit updateschema neemt
+Only the wires the filter of this scheme keeps are numbered, the others keep their numbers	Alleen de draden die het filter van dit schema behoudt, worden genummerd; de andere houden hun nummers
+Only trades	Alleen vakgebieden
 Only web and e-mail addresses (http, https, mailto) are links	Alleen web- en e-mailadressen (http, https, mailto) zijn links
 Only {} connected	Alleen {} aangesloten
 Open	Open
@@ -671,6 +697,7 @@ PV array	PV-veld
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Verpakkingseenheid
 Page	Pagina
+Page / column (3.4.1)	Pagina / kolom (3.4.1)
 Page description	Paginabeschrijving
 Page name	Paginanaam
 Page name as shown by list_pages	Paginanaam zoals weergegeven door list_pages
@@ -709,6 +736,7 @@ Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artikelen (CSV, JSON, BMEca
 Passed	Goedgekeurd
 Password	Wachtwoord
 Paste	Plakken
+Phase (L)	Fasegeleider (L)
 Phase sequence	Fasevolgorde
 Phases	Fasen
 Phone	Telefoon
@@ -742,6 +770,7 @@ Position switch, proximity sensor	Positieschakelaar, naderingsschakelaar
 Position switches	Positieschakelaars
 Potential	Potentiaal
 Potential name	Potentiaalnaam
+Potential name (L1, +24V, otherwise counted)	Potentiaalnaam (L1, +24V, anders doorgeteld)
 Potential overview	Potentiaaloverzicht
 Potentials	Potentialen
 Power	Vermogen
@@ -751,6 +780,7 @@ Power supply	Voeding
 Power supply unit	Voeding
 Pre-planning	Voorplanning
 Preferred: the routing takes a longer way along it	Voorkeur: de routering neemt er een langere weg voor
+Prefix	Voorvoegsel
 Press	Pers
 Previous page	Vorige pagina
 Price	Prijs
@@ -782,6 +812,7 @@ Prospective fault current at the origin (kA)	Prospectieve foutstroom bij de oors
 Protection	Beveiliging
 Protective conductor (Ω)	Beschermingsleiding (Ω)
 Protective device	Beveiligingsapparaat
+Protective earth (PE)	Beschermingsaarde (PE)
 Protective measure	Beschermingsmaatregel
 Pump	Pomp
 Push button, switch	Drukknop, schakelaar
@@ -898,6 +929,7 @@ Select a part in the tree or create a new one.	Selecteer een artikel in de struc
 Selection list	Keuzelijst
 Sensors, switches, pushbuttons	Sensoren, schakelaars, drukknoppen
 Separator text	Scheidingstekst
+Sequential (1, 2, 3 …)	Doorlopend (1, 2, 3 …)
 Server	Server
 Service space	Serviceruimte
 Settings	Instellingen
@@ -917,6 +949,7 @@ Sign in with Cloudflare Access	Aanmelden met Cloudflare Access
 Sign in with Cloudflare Access in the web browser…	Aanmelden met Cloudflare Access in de webbrowser…
 Sign out	Afmelden
 Sign the report	Rapport ondertekenen
+Signal	Signaal
 Signal lamp	Signaallamp
 Signal range	Signaalbereik
 Signal type	Signaaltype
@@ -929,6 +962,7 @@ Signed in with Cloudflare Access	Aangemeld met Cloudflare Access
 Signed out	Afgemeld
 Signing in…	Aanmelden…
 Simulation	Simulatie
+Single wires	Losse draden
 Single-line	Eenlijnig
 Single-line / multi-line	Eenlijnig / meerlijnig
 Single-line diagram	Eenlijnschema
@@ -949,6 +983,7 @@ Standard	Norm
 Standards	Normen
 Star source	Sterbron
 Start	Begin
+Start at	Beginnen bij
 Started	Gestart
 State	Status
 Station	Station
@@ -980,6 +1015,7 @@ T-junction	T-stuk
 Table of contents	Inhoudsopgave
 Tables	Tabellen
 Tag	Aanduiding
+Tags to be numbered later (-K1?)	Later te nummeren aanduidingen (-K1?)
 Target	Doel
 Task area	Taakgebied
 Technical data	Technische gegevens
@@ -1136,6 +1172,8 @@ Warning	Waarschuwing
 Warnings	Waarschuwingen
 Weather file (EPW)	Weerbestand (EPW)
 Weight	Gewicht
+When a symbol is placed	Bij het plaatsen van een symbool
+When devices the project has already are pasted	Bij het plakken van apparaten die het project al heeft
 White	Wit
 Why the message is accepted	Waarom de melding is geaccepteerd
 Width	Breedte
@@ -1150,6 +1188,7 @@ Wire number	Draadnummer
 Wire numbering	Draadnummering
 Wired	Bedraad
 Wires	Draden
+Wires of harnesses	Draden van kabelbomen
 Wiring	Bedrading
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Hier wordt werk gedaan dat in het donker gevaarlijk is: het gebied behoudt in noodbedrijf een tiende van zijn verlichtingssterkte, minstens 15 lx
 Workflow bundles	Schemabundels

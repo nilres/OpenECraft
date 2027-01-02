@@ -65,6 +65,7 @@
 ? = not in the schematic yet	? = inte i schemat ännu
 A ? is the place of a number not given yet	Ett ? håller platsen för ett nummer som ännu inte är tilldelat
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	En DXF- eller DWG-ritning som grafik på den öppna sidan, i vald skala
+A DXF or DWG drawing becomes a macro	En DXF- eller DWG-ritning blir ett makro
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	En DXF eller DWG från en annan disciplin under ritningen: länkad till sin fil, sparad som en inbäddad kopia, placerad efter sitt ursprung
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Ett WASM-plugin körs utan åtkomst till filer och nätverket. Det läses in från en ZIP-fil med sin plugin.json och sin modul och behålls till nästa sessioner.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Ett kretskort konstruerat i KiCad som apparatbox med en anslutningspunkt för varje stift i dess kontaktdon, utifrån dess nätlista
@@ -970,7 +971,6 @@ Diameter / bends	Diameter / böjar
 Diameter of a round wire; 0: a flat strip 30 x 3.5 mm	Diameter på en rundtråd; 0: ett band 30 x 3,5 mm
 Diameter of the rod	Stavens diameter
 Dictionary for translators: one column per language	Ordlista för översättare: en kolumn per språk
-Digits	Siffror
 Dimension	Måttsättning
 Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Måttsätt höjden mellan två punkter på den visade ytan: klicka på båda, sedan där linjen ska ligga; en ände på en punkt av ett element följer det
 Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Måttsätt det raka avståndet mellan två punkter på den visade ytan: klicka på båda, sedan där linjen ska ligga; en ände på en punkt av ett element följer det
@@ -1131,6 +1131,7 @@ Edit harness	Redigera kabelstam
 Edit in table	Redigera i tabell
 Edit in table…	Redigera i tabell…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Redigeringsläge: dra byggnaderna till sina platser i situationsplanen och vrid dem; ett klick på ett rum öppnar det inte längre
+Edit schemes…	Redigera scheman…
 Edit several identifiers	Redigera flera beteckningar
 Edit template	Redigera mall
 Editable copy of this plot frame	Redigerbar kopia av den här ritningsramen
@@ -1392,7 +1393,6 @@ Generator junction box	Generatoranslutningslåda
 Generic	Generisk
 German zones (DIN 18015-3)	Tyska zoner (DIN 18015-3)
 Getting started	Kom igång
-Give a tag to be numbered later (-K1?)	Ge en beteckning som numreras senare (-K1?)
 Give new ID	Ge nytt ID
 Give these pages the next free numbers	Ge dessa sidor nästa lediga nummer
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Ger apparaterna vars bokstäver inte passar koden för sin klass (alla deras funktioner); en beteckning som är upptagen får nästa nummer
@@ -1674,7 +1674,6 @@ Keep the identifying letters of each cable	Behåll varje kabels identifieringsbo
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Behåll nyckeln i systemets autentiseringsarkiv; annars gäller den tills redigeraren stängs
 Keep the luminaires on the ceiling	Behåll armaturerna i taket
 Keep the numbers given	Behåll tilldelade nummer
-Keep the tags	Behåll beteckningarna
 Keep the terminal designations	Behåll plintbeteckningarna
 Keep the values	Behåll värdena
 Keep their part	Behåll deras artikel
@@ -1736,7 +1735,6 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Utelämna rumme
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Utelämna locken på alla kabelkanaler i 3D-vyn: ledarna i dem syns
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Utelämna solcellsfältens moduler i 3D-vyn: skenor, takkrokar, stativ, jordning och kablage syns
 Leave repeated values of the first column blank	Lämna upprepade värden i den första kolumnen tomma
-Leave the device without a tag	Lämna apparaten utan beteckning
 Left / top edge	Vänster / övre kant
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Lämnade som de är ({}): ingen plats, en kabelkanal tvärs över, eller något monterat på dem skulle hamna utanför änden
 Left button	Vänster knapp
@@ -1850,6 +1848,7 @@ Macro {} inserted as page {}	Makro {} infogat som sida {}
 Macro {} inserted as {} pages, the first is {}	Makro {} infogat som {} sidor, den första är {}
 Macro {} saved	Makro {} sparat
 Macro, page or state	Makro, sida eller tillstånd
+Macros (JSON, EMA, EDZ, DXF, DWG)	Makron (JSON, EMA, EDZ, DXF, DWG)
 Macros ({})	Makron ({})
 Macros inserted from now on are recorded as macro boxes.	Makron som infogas från och med nu registreras som makrorutor.
 Macros not read ({})	Ej lästa makron ({})
@@ -2007,7 +2006,6 @@ Named copy of this form, for report blocks	Namngiven kopia av det här formulär
 Names as its author	Anger som sin upphovsman
 Names of the programs	Programmens namn
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Namn: letter (identifieringsbokstäver), n (räknare), page, column och row (där enheten placeras), sammanfogade med &; pad_digits(page, 2) skriver sida 9 som 09. Utan n får en andra enhet på samma plats .2.
-Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Namn: letter (identifieringsbokstäver), n (räknare), page, column och row (där huvudfunktionen står), sammanfogade med &
 Navigators	Navigatorer
 Negated	Negerat
 Nested in {}	Kapslad i {}
@@ -2079,7 +2077,6 @@ New subsection	Nytt underavsnitt
 New swing frame	Ny svängram
 New symbol	Ny symbol
 New tag for {}	Ny beteckning för {}
-New tags	Nya beteckningar
 New terminal strip	Ny plintrad
 New terminal strip…	Ny plintrad…
 New title block	Nytt ritningshuvud
@@ -2146,7 +2143,6 @@ No macro box fits the filter.	Ingen makroruta passar filtret.
 No macros yet. Select items in a schematic and save them as a macro.	Inga makron ännu. Markera objekt i ett schema och spara dem som ett makro.
 No modules: plug in PLC cards of the schematic.	Inga moduler: sätt i PLC-kort från schemat.
 No neighbour to adopt the tag from; it keeps the one it had	Ingen granne att överta beteckningen från; den tidigare behålls
-No numbers for	Inga nummer för
 No option fits the filter.	Inget alternativ matchar filtret.
 No other cabinet in the project	Inget annat skåp i projektet
 No other symbol fits these placements	Ingen annan symbol passar dessa placeringar
@@ -2261,7 +2257,6 @@ Number of uses	Antal användningar
 Number pins	Numrera stift
 Number prefix	Nummerprefix
 Number terminals	Numrera plintar
-Number the device	Numrera apparaten
 Number the pages with every generation	Numrera sidorna vid varje generering
 Number the parts	Numrera artiklarna
 Number wires	Numrera ledningar
@@ -2659,7 +2654,6 @@ Power and current of the loads of the mains (motors, drives, heaters, power supp
 Power loss not covered by the parts (tech data Power loss: 7.5 W)	Effektförlust som inte täcks av artiklarna (tekniska data Power loss: 7.5 W)
 Power: {} W	Effekt: {} W
 Pre-planning (CSV, Excel)	Förplanering (CSV, Excel)
-Prefix	Prefix
 Prefix by the kind of the target page	Prefix efter målsidans typ
 Press a key…	Tryck på en tangent…
 Pressure: {} bar	Tryck: {} bar
@@ -3378,7 +3372,6 @@ Star a command in Plugin commands to pin it here	Markera ett kommando med stjär
 Star: the first point refers to all, the others to it	Stjärna: den första punkten hänvisar till alla, de andra till den
 Start again when the page structure changes	Börja om när sidstrukturen ändras
 Start angle	Startvinkel
-Start at	Börja vid
 Start byte	Startbyte
 Start of a move: Keep connections the other way round	Början av en flytt: Behåll anslutningar omvänt
 Start of the arc	Bågens början
@@ -3478,7 +3471,6 @@ Table import failed: {}	Tabellimporten misslyckades: {}
 Tablet mode	Surfplatteläge
 Tag field	Beteckningsfält
 Tag placed by hand	Beteckning placerad manuellt
-Tags to be numbered later (-K1?)	Beteckningar som numreras senare (-K1?)
 Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	Använd lediga nummer från startvärdet och uppåt; annars fortsätt efter det högsta numret bland det som inte numreras
 Take multi-line from the open page	Ta flerpolig från den öppna sidan
 Take off all plastic covers	Ta av alla plastkåpor
@@ -3743,6 +3735,7 @@ The plugin of wiring is switched off	Inkopplingens plugin är avstängt
 The plugin {} is switched off	Tillägget {} är avstängt
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	De plugins som behållits från tidigare sessioner kunde inte läsas. De lämnas som de är; plugins som läses in från en fil nu gäller bara för den här sessionen.
 The plugins of the last session are still being read. Try again in a moment.	Plugins från senaste sessionen läses fortfarande. Försök igen om en stund.
+The point of the drawing the macro hangs on the cursor by when it is inserted, from its top left corner	Punkten på ritningen som makrot hänger i vid markören när det infogas, från dess övre vänstra hörn
 The point of the page the macro hangs on the cursor by when it is inserted	Punkten på sidan som makrot hänger i vid markören när det infogas
 The point the handle is on; choosing one moves the item there	Punkten som greppunkten ligger på; ett val flyttar elementet dit
 The point the item is held by when it is moved or mounted	Punkten som elementet hålls i när det flyttas eller monteras
@@ -3775,7 +3768,6 @@ The project of the last session is now kept in the browser's file system.	Projek
 The project server does not answer: changes are not saved on it until the connection is back	Projektservern svarar inte: ändringar sparas inte där förrän anslutningen är tillbaka
 The project server has confirmed no save of this session yet	Projektservern har ännu inte bekräftat någon sparning i den här sessionen
 The project server {} could not open {}.	Projektservern {} kunde inte öppna {}.
-The project uses the schemes of {}	Projektet använder scheman från {}
 The project would be saved as {}. There is a project already, which would be replaced.	Projektet skulle sparas som {}. Där finns redan ett projekt, som skulle ersättas.
 The project's list; a change here gives the kind a list of its own.	Projektets lista; en ändring här ger slaget en egen lista.
 The project's own page templates as a file	Projektets egna sidmallar som en fil
@@ -4018,7 +4010,6 @@ Use for all	Använd för alla
 Use for all pages	Använd för alla sidor
 Use key	Använd nyckel
 Use main terminals	Använd huvudplintar
-Use schemes	Använd scheman
 Use the project's list	Använd projektets lista
 Use the title bar of the system	Använd systemets namnlist
 Used and unused	Använda och oanvända
@@ -4107,8 +4098,6 @@ Wheel and touch	Hjul och pekskärm
 Wheel: zoom · drag: move · click on a room: its floor plan	Hjul: zoom · dra: flytta · klicka på ett rum: dess planritning
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Hjul: zooma · dra: flytta · klicka på ett rum: dess planritning · dra ett hörn av tomtgränsen
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Hjul: zooma · högerklick: avbryt · grafik fäster mot 0,5 mm, anslutningspunkter mot 4 mm-rutnätet
-When a symbol is placed	När en symbol placeras
-When devices the project has already are pasted	När apparater som redan finns i projektet klistras in
 When it differs from the page	När den skiljer sig från sidan
 Where	Läge
 Where it is on its way; drag to put it there by hand	Var den befinner sig på sträckan; dra för att ställa den där manuellt

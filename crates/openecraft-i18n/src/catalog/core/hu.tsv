@@ -528,8 +528,6 @@ Cutout legend	Kivágások jegyzéke
 Cylinder	Henger
 Cylinder, double-acting	Henger, kettős működésű
 Cylinder, single-acting	Henger, egyszeres működésű
-DC +	DC +
-DC -	DC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	A DC vezérlőáramköröknek kéknek kell lenniük (IEC 60204-1, 13.2.4)
 DC/DC converter	DC/DC átalakító
 DGP {}	DGP {}
@@ -841,7 +839,6 @@ Fork terminal	Villás saru
 Form of the report {}: nothing fills in the placeholder {}	A jelentés űrlapja {}: semmi sem tölti ki a helyőrzőt: {}
 Form of the report {}: the report has no column {}	A jelentés űrlapja {}: a jelentésnek nincs ilyen oszlopa: {}
 Form {}	{} forma
-Format (placeholders)	Formátum (helyőrzők)
 Forms documentation	Űrlapdokumentáció
 Foundation earth electrode	Alapföldelő
 Frame size	Építési méret
@@ -1428,7 +1425,6 @@ Nesting level	Beágyazási szint
 Net {}	{} hálózat
 Nets	Hálózatok
 Network (m)	Hálózat (m)
-Neutral (N)	Nullavezető (N)
 Neutral and protective conductors identified	Nulla- és védővezetők jelölve
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	A nullavezetőknek világoskéknek kell lenniük (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	A szemrevételezés új saját pontja
@@ -1555,9 +1551,7 @@ Ohmmeter	Ellenállásmérő
 Oil resistant	Olajálló
 On another computer, not looked at	Másik számítógépen, nem vizsgálva
 One number per block	Blokkonként egy szám
-One number per connection (shared by its wires)	Összeköttetésenként egy szám (közös a vezetékeinek)
 One number per designation	Megnevezésenként egy szám
-One number per wire (between two connection points)	Vezetékenként egy szám (két csatlakozási pont között)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Egy kapcsolási rajz oldal +24V / 0V potenciálokkal, nyomógombokkal, választókapcsolóval, jelzőlámpákkal és biztosítóval; alkatrészek és anyagjegyzék.
 One schematic page, the potentials of IEC 60204-1	Egy kapcsolásirajz-oldal, az IEC 60204-1 szerinti potenciálok
 One-way flow control valve	Egyirányú fojtószelep
@@ -1679,7 +1673,6 @@ Pack downwards	Összetolás lefelé
 Pack to the left	Összetolás balra
 Pack to the right	Összetolás jobbra
 Pack upwards	Összetolás felfelé
-Page / column (3.4.1)	Oldal / oszlop (3.4.1)
 Page by page	Oldalanként egymás után
 Page designation	Oldaljelölés
 Page designation (=A1+CAB1&EFS)	Oldaljelölés (=A1+CAB1&EFS)
@@ -1747,7 +1740,6 @@ Per manufacturer	Gyártónként
 Per product group	Termékcsoportonként
 Performance level (PL)	Teljesítményszint (PL)
 Permitted (s)	Megengedett (s)
-Phase (L)	Fázisvezető (L)
 Phase meter	Fázisszögmérő
 Phase unbalance {} % above {} %	A(z) {} % fázisaszimmetria meghaladja a(z) {} %-ot
 Phase {}	{} fázis
@@ -1827,7 +1819,6 @@ Potential L3	L3 potenciál
 Potential N	N potenciál
 Potential PE	PE potenciál
 Potential definitions	Potenciáldefiníciók
-Potential name (L1, +24V, otherwise counted)	Potenciálnév (L1, +24V, egyébként sorszámozott)
 Potential {} defined {} times	A(z) {} potenciál {}-szor van definiálva
 Potentials / Connectors	Potenciálok / csatlakozók
 Potentials, interruption points	Potenciálok, megszakítási pontok
@@ -1903,7 +1894,6 @@ Protective conductor {} with wire colour {} (must be GNYE)	A(z) {} védővezető
 Protective conductors must be green-yellow (IEC 60204-1, 13.2.2)	A védővezetőknek zöld-sárgának kell lenniük (IEC 60204-1, 13.2.2)
 Protective devices	Védőkészülékek
 Protective earth	Védőföldelés
-Protective earth (PE)	Védővezető (PE)
 Protective earth terminal	Védőföldelő sorkapocs
 Protective hose	Védőtömlő
 Protective, earthing and bonding conductors present and adequate	Védő-, földelő- és egyenpotenciálú összekötő vezetők megvannak és megfelelők
@@ -2182,7 +2172,6 @@ Sensor and measurement	Érzékelés és mérés
 Sensor, measuring transducer	Érzékelő, mérőátalakító
 Sensors	Érzékelők
 Separator of the fields: semicolon (default), comma or tab	A mezők elválasztója: semicolon (pontosvessző, alapértelmezett), comma (vessző) vagy tab (tabulátor)
-Sequential (1, 2, 3 …)	Folyamatos (1, 2, 3 …)
 Serial number	Sorozatszám
 Service unit	Levegő-előkészítő egység
 Service unit (filter, regulator, lubricator)	Levegő-előkészítő egység (szűrő, szabályozó, olajozó)
@@ -2215,7 +2204,6 @@ Shut-off valve	Elzárószelep
 Side of the connection point designations	A csatlakozásmegnevezések oldala
 Side panel	Oldalfal
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
-Signal	Jel
 Signal and operating devices	Jelző- és kezelőkészülékek
 Signal devices	Jelzőkészülékek
 Signal name	Jelnév
@@ -2489,10 +2477,12 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	A konfiguráció nem JSON-objektum
 The connection point at {} has no name.	A(z) {} helyen lévő csatlakozási pontnak nincs neve.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	A szállítószalag az első kiadás után: kiadott és zárolt revízió, az azóta jelölt változások, ellenőrzési megjegyzések piros jelölésekkel, egy módosítási kérelem, a B revízió a jóváhagyási folyamatban és egy összehasonlítási alapállapot.
+The coordinates of the drawing are too large for a macro	A rajz koordinátái túl nagyok egy makróhoz
 The coordinates of the reference point must be numbers	A referenciapont koordinátáinak számoknak kell lenniük
 The coordinates of the reference point {} are not valid	A(z) {} referenciapont koordinátái érvénytelenek
 The corner radius is at most half the short side: {} mm	A sarokrádiusz legfeljebb a rövid oldal fele: {} mm
 The corners of the plot boundary must be numbers	A telekhatár sarkainak számoknak kell lenniük
+The counter has at most 9 digits	A számláló legfeljebb 9 jegyű
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	A telek nappali fénye egy időpontra van állítva, és a vonatkoztatási pontjának nincs szélessége és hosszúsága: a nap nem helyezhető el
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	A bemutató projekt: PLC be- és kimenetek, a szekrény elrendezése sínekkel, kábelcsatornákkal és ajtókészülékekkel, ajtókábelköteg és motorkábel.
 The device pages have the property {} twice	Az eszközök oldalain a(z) {} tulajdonság kétszer szerepel
@@ -2581,6 +2571,7 @@ The number of the simulation step is too large: {}	A szimulációs lépés szám
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	A revízióindexhez választott számozási séma már a projekt egyik szabványában sincs meg, és nem érvényes: válasszon másikat, vagy állítsa vissza a fájlját
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	A(z) {} fajta számozási sémája a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} fajta számozási sémája a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
+The numbering scheme of wires and devices {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A vezetékek és készülékek {} számozási sémája a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} számozási séma a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The operation journal cannot be written ({}): {}	A műveletnapló nem írható ({}): {}
 The operation journal stopped: its lines are not written	A műveletnapló leállt: a sorai nem íródnak ki
@@ -2664,6 +2655,7 @@ The row has no quantity	A sorban nincs mennyiség
 The row is for the part {}, the project has {} there	A sor a(z) {} alkatrészre vonatkozik, a projektben ott {} van
 The rows of the part have different position numbers: {}	Az alkatrész soraiban eltérő pozíciószámok vannak: {}
 The scale must be greater than 0	A méretaránynak 0-nál nagyobbnak kell lennie
+The scheme {} holds no settings of wires or devices, only a filter	A(z) {} séma nem tartalmaz vezeték- vagy készülékbeállítást, csak szűrőt
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	A [mill_lift] szakasznak az {x} és {y} előtti sorban fel kell emelnie a szerszámot, és az utánuk következő sorban le kell engednie
 The section [{}] needs the placeholders {}	A(z) [{}] szakasznak szüksége van ezekre a helyőrzőkre: {}
 The section needs a name	A szakasznak név kell
