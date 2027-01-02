@@ -106,7 +106,9 @@ const GENERAL_NAMED_KINDS: &[&str] = &[
     "crates/openecraft-design/src/interchange.rs",
     "crates/openecraft-design/src/macro_boxes/schemes.rs",
     "crates/openecraft-model/src/identity.rs",
+    "crates/openecraft-model/src/model/designation_schemes.rs",
     "crates/openecraft-model/src/model/member_numbering.rs",
+    "crates/openecraft-model/src/model/parts_import_scheme.rs",
     "crates/openecraft-model/src/model/standards.rs",
     // The rename of a property follows General and every standard.
     "crates/openecraft-model/src/schema.rs",
@@ -115,7 +117,7 @@ const GENERAL_NAMED_KINDS: &[&str] = &[
 
 #[test]
 fn kinds_chosen_by_name_are_read_through_the_standards() {
-    let fields = ["property_db.replacements", "marking.schemes", "integration.import_schemes", "integration.export_profiles", "prj.numbering_schemes", "prj.comparison_schemes", "prj.macro_update_schemes", "scheme_bundles.bundles", "prj.member_numberings"];
+    let fields = ["property_db.replacements", "marking.schemes", "integration.import_schemes", "integration.export_profiles", "prj.numbering_schemes", "prj.comparison_schemes", "prj.macro_update_schemes", "scheme_bundles.bundles", "prj.member_numberings", "prj.designation_schemes", "prj.parts_import_schemes"];
     let names = |text: &str| text.lines().any(|l| !l.trim_start().starts_with("//") && fields.iter().any(|f| l.contains(f)));
     let found: Vec<String> = all_rust_files()
         .iter()
@@ -599,7 +601,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // schema: the short name of a property, which a placeholder may say (F11.1)
     ("unused_items", &["block_format", "forms", "frame", "functions", "marking", "model", "preplanning", "properties", "schema"]),
     ("mounting", &["model"]),
-    ("wirenum", &["frame", "model", "netlist"]),
+    // functions: the filter of a numbering names function definitions (F25.3)
+    ("wirenum", &["frame", "functions", "model", "netlist"]),
     ("changes", &["engine", "model", "options"]),
     ("history", &["changes", "model", "engine"]),
     ("translation", &["model"]),
@@ -698,7 +701,11 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("snap_lines", &["geom", "model", "symbols"]),
     ("spatial", &["geom", "graphics", "model", "render"]),
     // cable_selection: what the connections of a cable need of its part (F09.9)
-    ("cable_selection", &["cablegen", "model", "netlist", "ops", "parts", "production", "sizing", "units"]),
+    ("cable_selection", &["cablegen", "model", "netlist", "ops", "parts", "production", "units"]),
+    // cable_ends: the ends of the connections of a cable, their devices and structure (F09.6)
+    ("cable_ends", &["model", "netlist", "structure", "symbols"]),
+    // cable_voltage: the rated voltage of a cable beside the potentials of its connections (F09.10)
+    ("cable_voltage", &["issue", "model", "netlist", "potentials", "units"]),
     // shield_symbol: the shields drawn at cable definition lines (F09.2)
     ("shield_symbol", &["cabledef", "issue", "model", "netlist", "shield_point"]),
     // cable_numbering: the devices the connections of a cable join (F09.8)
@@ -707,7 +714,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("core_rules", &["cabledef", "cablegen", "geom", "model", "netlist", "ops", "parts", "potentials", "production", "structure"]),
     ("cabledef", &["geom", "issue", "line", "model", "ops", "properties", "props", "structure"]),
     // cablegen: the devices, protective conductors and cross-sections of the connections a cable is made for (F09.7)
-    ("cablegen", &["cabledef", "geom", "model", "netlist", "ops", "potentials", "production", "strips", "structure"]),
+    ("cablegen", &["cable_ends", "cabledef", "geom", "model", "netlist", "ops", "potentials", "production", "strips", "structure"]),
     ("structure_boxes", &["device_boxes", "geom", "issue", "model", "ops", "structure", "symbols"]),
     ("structure_edit", &["model", "ops", "structure"]),
     ("conndef", &["geom", "issue", "line", "model", "netlist", "potentials", "wirenum"]),
@@ -718,7 +725,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // `settings`: whether a part placed or assigned brings its required accessories, one rule for every caller;
     // `uuid`: the keys of new accessory lists (F13.4).
     ("parts", &["model", "settings", "symbols", "uuid"]),
-    ("tables", &["electrical", "index", "inspection", "line", "model", "netlist", "ops", "panel", "parts", "plc", "plugs", "potentials", "properties", "schema", "sections", "sizing", "strips", "symbols", "wirenum", "xlsx"]),
+    ("tables", &["electrical", "index", "inspection", "interchange", "line", "model", "netlist", "ops", "panel", "params", "parts", "plc", "plugs", "potentials", "properties", "schema", "sections", "sizing", "strips", "symbols", "translation", "wirenum", "xlsx"]),
     ("revision", &["compare", "geom", "graphics", "line", "model", "netlist", "properties", "review", "settings", "structure"]),
     ("review", &["geom", "model", "render", "structure", "symbols", "text"]),
     ("branch", &["archive", "collab", "compare", "engine", "fsys", "model", "props", "storage", "structure"]),
@@ -726,6 +733,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // symlib: the names a parameter can have (2.24)
     ("config", &["line", "macro_boxes", "macro_class", "macros", "model", "ops", "sections", "structure", "symlib"]),
     ("macro_class", &["geom", "macros", "model", "ops", "placements", "properties", "schema", "symbol_inputs", "symlib"]),
+    // letter_codes: the letters of a device made from a part (F16.2)
+    ("part_devices", &["functions", "letter_codes", "model", "parts", "structure"]),
     ("part_macros", &["macros", "model", "ops", "panel", "parts"]),
     // macros: the baseline of a text of an EPLAN symbol that becomes a text of the page (2.49)
     ("macros", &["device_boxes", "draw", "geom", "line", "macro_boxes", "macro_class", "model", "ops", "properties", "symbols", "symlib"]),
@@ -752,9 +761,9 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // the issues of an analysis are an area a report can declare (`Area::Issues`, roadmap 2.4 E3);
     // settings: the area of the parts carries the currency of their prices (roadmap 4.4)
     ("report_queries", &["analysis", "ext", "field", "index", "issue", "model", "netlist", "panel", "parts", "production", "properties", "routing3d", "schema", "settings", "table"]),
-    ("exporters", &["analysis", "charset", "dxf", "ext", "harness", "interchange", "lighting", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "render", "revision", "structure", "svg", "table", "translation", "working_sections", "xlsx"]),
+    ("exporters", &["analysis", "charset", "dxf", "ext", "harness", "interchange", "lighting", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "render", "revision", "structure", "svg", "table", "tables", "translation", "working_sections", "xlsx"]),
     // 7 output and exchange formats
-    ("render", &["analysis", "block_format", "cabledef", "conndef", "cover", "device_boxes", "document", "draw", "electrofluid", "export3d", "format_lang", "forms", "frame", "geom", "graphics", "index", "installation", "interruption", "lighting", "macro_boxes", "manufacturing", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "properties", "props", "ref_drawing", "references", "report_blocks", "review", "revision", "schema", "settings", "structure", "structure_boxes", "symbols", "symlib", "table", "text", "text_height", "translation", "wirenum"]),
+    ("render", &["analysis", "block_format", "cabledef", "conndef", "cover", "device_boxes", "document", "draw", "electrofluid", "export3d", "format_lang", "forms", "frame", "geom", "graphics", "index", "installation", "interruption", "lighting", "macro_boxes", "manufacturing", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "properties", "props", "ref_drawing", "references", "report_blocks", "review", "revision", "routing3d", "schema", "settings", "structure", "structure_boxes", "symbols", "symlib", "table", "text", "text_height", "translation", "wirenum"]),
     ("plotstyle", &["analysis", "frame", "geom", "graphics", "model", "render", "symbols", "text"]),
     ("svg", &["analysis", "frame", "geom", "model", "ops", "plotstyle", "render", "symbols", "text", "text_height"]),
     ("pdf_comments", &["geom", "model", "pdf", "review"]),
@@ -767,7 +776,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("device_boxes", &["geom", "model", "ops", "structure", "symbols"]),
     ("preplanning", &["index", "issue", "macro_class", "macros", "model", "planning", "structure"]),
     ("dxf", &["analysis", "dxf_geometry", "dxf_header", "frame", "geom", "graphics", "model", "ref_drawing", "render", "symbols", "text", "text_height"]),
-    ("dxf_import", &["dxf", "dxf_geometry", "frame", "geom", "interchange", "model", "ops", "settings", "structure", "symbols", "symlib", "text"]),
+    ("dxf_import", &["dxf", "dxf_geometry", "frame", "geom", "graphics", "interchange", "model", "ops", "settings", "structure", "symbols", "symlib", "text"]),
     ("dxf_views", &["dxf_geometry", "geom", "parts", "symbols"]),
     ("ref_drawing", &["document", "dxf_geometry", "frame", "geom", "model", "symbols", "zip"]),
     ("dxf_geometry", &["draw", "dxf_header", "geom", "graphics", "model", "symbols", "symlib"]),

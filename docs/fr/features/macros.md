@@ -38,7 +38,7 @@ bibliothèque de macros. **Filtre…** trouve les macros par leur nom ; l'arbore
 groupe par catégorie, un dossier par niveau (`Motors / Star-delta`), les macros sans
 catégorie sous **(sans catégorie)**. **Enregistrer la sélection comme macro…** et
 **Enregistrer la page comme macro…** enregistrent depuis la page ouverte,
-**Bibliothèque** exporte la bibliothèque en JSON et importe des macros, et **Boîtes de
+**Bibliothèque** exporte la bibliothèque en JSON et importe des macros, aussi des dessins DXF et DWG, et **Boîtes de
 macro (n)** liste les boîtes de macro du projet avec leur état (à jour, modifiée dans la
 bibliothèque, absente de la bibliothèque) et des boutons pour en afficher, mettre à jour,
 réenregistrer ou retirer une. La carte de la macro sélectionnée modifie sa
@@ -95,6 +95,14 @@ plusieurs d'entre elles reste un seul et reçoit un nouveau repère là où le p
 dessin, n'a ni paramètres ni composants et ne laisse pas de boîte de macro : une mise à jour n'atteint donc pas ses pages. Les
 configurations, la préplanification et les types de représentation prennent des macros d'une page et le signalent. Une version
 d'OpenECraft qui ne connaît pas ces macros refuse un fichier de bibliothèque qui en contient une. Commandes : `pages` de `make_macro` et `save_macro`.
+
+**Macro à partir d'un dessin** : *Importer des macros…* prend aussi un fichier DXF ou DWG. Un dialogue montre la taille du dessin et prend
+l'échelle, la largeur ou la hauteur (1:1 sans changement) ; *Suivant* ouvre le dialogue *Enregistrer comme macro* avec le nom du fichier
+comme nom et comme source, où la poignée d'insertion est saisie en mm depuis le coin supérieur gauche du dessin. La macro contient les
+graphiques et les textes que lit *Importer un DXF / DWG comme page…*, sur les calques du dessin, les blocs comme graphiques ; l'insérer
+ajoute les calques qui manquent au projet. Un fichier devient une macro, non une par présentation, et un dessin de plus de 50 000 objets est refusé. En ligne de commande et par MCP :
+`macro_from_drawing --macros macros.json --path pump.dwg --name Pump --handle_x 10 --handle_y 5` (aussi `variant`, `category`,
+`description`, `version`, `source_project`, `reference` et `scale`).
 
 **Macros 3D** de l'implantation : un ensemble inséré à partir d'une macro 3D la retient.
 Enregistrer de nouveau une macro 3D sous son nom (*Enregistrer comme macro 3D…*) ou une *Synchroniser la bibliothèque* qui la modifie
@@ -425,6 +433,12 @@ avec un nouveau repère, nom ou numéro, devient un appareil sans symbole (il re
 tableau et peut être placé plus tard), un câble, une page après la page de la ligne
 précédente ou un article, avec les valeurs de ses cellules ; une ligne dont l'objet a été
 supprimé entre-temps est signalée et non appliquée. Le tout est une seule étape d'annulation.
+Un **schéma** (*Schéma* dans le tableau) choisit les colonnes affichées et écrites dans un fichier, leur ordre, des
+titres propres, un filtre et la langue du fichier ; les colonnes *informatives seulement* sont écrites, mais leur
+modification dans le fichier n'est pas appliquée. Le fichier est relu avec le schéma avec lequel il a été écrit. Un texte
+que le fichier contient dans une traduction n'est pas modifié par lui : cela se fait dans le dictionnaire. Un schéma est un
+profil d'exportation des exportations `table` (Excel) et `table_csv` : `export --profile List --path list.xlsx`, puis
+`table_import --table devices --path list.xlsx --scheme List`.
 Les tableaux de rapport s'exportent comme classeurs Excel depuis la
 fenêtre Rapports et avec `report --format xlsx --path …` (ligne d'en-tête en gras et
 figée avec filtre, nombres comme nombres, codes tels que `007` conservés comme texte).

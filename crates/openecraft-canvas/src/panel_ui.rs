@@ -12,6 +12,7 @@ use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::part_editor::PartDrag;
 use openecraft_ui::portal::group_text;
+use openecraft_ui::table::{Column, Table};
 use openecraft_ui::ui_kit;
 use openecraft_ui::row_menu::{self, Offered};
 use crate::commands::Cmd;
@@ -38,6 +39,7 @@ mod dimensions_ui;
 pub(crate) mod faces3d;
 mod gpu3d;
 mod instancing;
+mod links_ui;
 mod grips_ui;
 mod follow_ui;
 mod hand_ui;
@@ -585,19 +587,7 @@ fn checks_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize, findings: &[p
         }
         if !temps.is_empty() {
             egui::CollapsingHeader::new(tr("Air temperature at the devices")).id_salt("ptemps").show(ui, |ui| {
-                egui::Grid::new("ptemps_grid").striped(true).num_columns(3).show(ui, |ui| {
-                    for t in &temps {
-                        ui.label(RichText::new(&t.tag).monospace());
-                        let text = format!("{:.0} °C", t.temperature);
-                        if t.limit.is_some_and(|l| t.temperature > l) {
-                            ui.colored_label(crate::style::error(), text);
-                        } else {
-                            ui.label(text);
-                        }
-                        ui.label(t.limit.map(|l| tr_fmt!("max. {} °C", format!("{l:.0}"))).unwrap_or_default());
-                        ui.end_row();
-                    }
-                });
+                device_temps_table(ui, &temps);
             });
         }
         if findings.is_empty() {
@@ -725,6 +715,9 @@ pub struct PanelUi {
     pub show_fill: bool,
     /// The routing network is drawn over the mounting plate and in the 3D view.
     pub show_network: bool,
+    /// What is moved or placed has lines to the devices it is connected with.
+    pub show_links: bool,
+    links: std::cell::RefCell<Option<links_ui::Links>>,
     /// The next cable duct or routing path clicked becomes a step of a routing rule.
     rule_pick: Option<rules_ui::RulePick>,
     kept: rules_ui::Kept,
@@ -1084,6 +1077,8 @@ impl Default for PanelUi {
             prefs_3d: Prefs3d::default(),
             show_fill: true,
             show_network: false,
+            show_links: false,
+            links: Default::default(),
             rule_pick: None,
             kept: Default::default(),
             show_heat: false,
@@ -2329,6 +2324,8 @@ impl PanelUi {
             let mut pair = None;
             // A panel of the field grid: its plastic cover can be taken off.
             let insert = prj.layout.enclosures[ei].item(id).is_some_and(|it| panel::fit::is_insert(prj, it));
+            let part_size = prj.layout.enclosures[ei].item(id).and_then(|it| panel::size_from_part(prj, it));
+            let of_part = prj.layout.enclosures[ei].item(id).map(|it| panel::item_clearances(prj, &PanelItem { clearances: Default::default(), ..it.clone() })).unwrap_or_default();
             let e = &mut prj.layout.enclosures[ei];
             let Some(idx) = e.items.iter().position(|i| i.id == id) else {
                 self.selection.clear();
@@ -2395,8 +2392,18 @@ impl PanelUi {
                     ui.horizontal(|ui| {
                         ui.add(egui::DragValue::new(&mut it.w).speed(0.5).range(1.0..=5000.0).clamp_existing_to_range(false));
                         ui.add(egui::DragValue::new(&mut it.h).speed(0.5).range(1.0..=5000.0).clamp_existing_to_range(false));
+                        let by_hand = |size: &[f32; 3]| (0..3).any(|k| (size[k] - [it.w, it.h, it.d][k]).abs() > 0.05);
+                        if let Some(size) = part_size.filter(by_hand) {
+                            if ui.button(tr("Size of the part")).on_hover_text(tr("Width, height and depth of its part again")).clicked() {
+                                [it.w, it.h, it.d] = size;
+                                if it.seated_on_rail {
+                                    panel::snap_to_rail(e, &mut it);
+                                }
+                            }
+                        }
                     });
                     ui.end_row();
+                    place_row::clearance_row(ui, of_part, &mut it.clearances);
                     ui.label(tr("Mounted on"));
                     let before = it.face;
                     // Every face that takes items, with the sides of the mounting planes; an
@@ -2876,14 +2883,7 @@ impl PanelUi {
             panel::apply_anchors(e);
         }
         egui::CollapsingHeader::new(tr("Components (assembly)")).id_salt("components").show(ui, |ui| {
-            egui::Grid::new("pcomp").striped(true).num_columns(3).show(ui, |ui| {
-                for c in panel::components(e) {
-                    ui.label(c.role.title());
-                    ui.label(RichText::new(if c.part.is_empty() { tr("(included)") } else { &c.part }).monospace());
-                    ui.label(if c.count > 1 { format!("{} ×", c.count) } else { String::new() });
-                    ui.end_row();
-                }
-            });
+            enclosure_components_table(ui, e);
         });
         self.planes_section(ui, prj, ei);
         self.similar_section(ui, prj, ei);
@@ -3814,6 +3814,7 @@ impl PanelUi {
             Cmd::LayoutWires => self.show_wires,
             Cmd::LayoutDuctFill => self.show_fill,
             Cmd::LayoutNetwork => self.show_network,
+            Cmd::LayoutConnections => self.show_links,
             Cmd::LayoutHeat => self.show_heat,
             Cmd::LayoutLineup => self.show_lineup,
             Cmd::LayoutDoorOpen => self.door_open,
@@ -3851,6 +3852,7 @@ impl PanelUi {
             Cmd::LayoutWires => &mut self.show_wires,
             Cmd::LayoutDuctFill => &mut self.show_fill,
             Cmd::LayoutNetwork => &mut self.show_network,
+            Cmd::LayoutConnections => &mut self.show_links,
             Cmd::LayoutHeat => &mut self.show_heat,
             Cmd::LayoutDoorOpen => &mut self.door_open,
             Cmd::LayoutFramesOpen => &mut self.frames_open,
@@ -3876,7 +3878,7 @@ impl PanelUi {
         if self.in_room || self.site {
             &[C::LayoutWires, C::LayoutOpenDucts, C::LayoutHideFrontWalls, C::LayoutHideCeiling, C::LayoutOpenWalls, C::LayoutZones, C::LayoutHidePvModules, C::LayoutSeeThroughPv, C::LayoutHideHarnesses, C::LayoutBuilding, C::LayoutSite]
         } else {
-            &[C::LayoutDoorOpen, C::LayoutFramesOpen, C::LayoutWires, C::LayoutDuctFill, C::LayoutNetwork, C::LayoutHeat, C::LayoutOpenDucts, C::LayoutHideFrontWalls, C::LayoutHideHarnesses, C::LayoutLineup, C::LayoutSite]
+            &[C::LayoutDoorOpen, C::LayoutFramesOpen, C::LayoutWires, C::LayoutDuctFill, C::LayoutNetwork, C::LayoutConnections, C::LayoutHeat, C::LayoutOpenDucts, C::LayoutHideFrontWalls, C::LayoutHideHarnesses, C::LayoutLineup, C::LayoutSite]
         }
     }
 
@@ -5406,6 +5408,7 @@ impl PanelUi {
         // Previews
         let mut g = EguiDraw { painter: &painter, origin, zoom: self.zoom, pal: &pal, force: Some(Ink::Ghost), mirror, textures: None, links: Vec::new() };
         let (m, units) = (fm, prj.layout.units);
+        let mut placing = Vec::new();
         match (&self.tool, snapped, plate) {
             (Tool::RoutingPath, Some(sn), _) => {
                 let mut pts: Vec<Pos2> = self.path_points.iter().map(|q| to_screen(*q)).collect();
@@ -5472,12 +5475,14 @@ impl PanelUi {
                 let ghost = hung.as_ref().map_or_else(|| panel::device_preview(prj, e, tag, p(q.x - w / 2.0, q.y - h / 2.0), self.face), |h| h.items()[0].clone());
                 g.rect(p(ghost.x, ghost.y) + m, p(ghost.x + ghost.w, ghost.y + ghost.h) + m, 0.6, Ink::Ghost, false);
                 g.text(ghost.center() + m, tag, (w.min(h) * 0.22).clamp(3.0, 9.0), openecraft_core::symbols::Anchor::Center, render::VAnchor::Middle, Ink::Ghost);
+                placing.push(ghost);
             }
             (Tool::PlaceRow(tags), _, Some(q)) => {
                 for ghost in self.row_at(prj, ei, tags, q).items {
                     let r = ghost.rect();
                     g.rect(r.min + m, r.max + m, 0.6, Ink::Ghost, false);
                     g.text(r.center() + m, &ghost.tag, (ghost.w.min(ghost.h) * 0.22).clamp(3.0, 9.0), openecraft_core::symbols::Anchor::Center, render::VAnchor::Middle, Ink::Ghost);
+                    placing.push(ghost);
                 }
             }
             (Tool::Paste, _, Some(q)) => {
@@ -5491,6 +5496,7 @@ impl PanelUi {
             }
             _ => {}
         }
+        self.draw_links_2d(&painter, prj, an, ei, placing, &to_screen);
         let aim = self.draw_aim_2d(&painter, prj, ei, hung.as_ref(), &to_screen);
         if let Some(q) = plate {
             if self.start.is_none() && self.dimension_ends.is_empty() && self.grip_drag.is_none() && !resp.clicked() {
@@ -5878,6 +5884,121 @@ fn face_summary(items: &[&PanelItem]) -> String {
     .map(|(n, one, many)| if n == 1 { one.to_string() } else { many })
     .collect();
     if parts.is_empty() { tr("empty").to_string() } else { parts.join(", ") }
+}
+
+fn device_temps_table(ui: &mut egui::Ui, temps: &[panel::thermal::DeviceTemperature]) {
+    let rows: Vec<_> = temps
+        .iter()
+        .map(|t| {
+            let temp = format!("{:.0} °C", t.temperature);
+            let over = t.limit.is_some_and(|l| t.temperature > l);
+            let limit = t.limit.map(|l| tr_fmt!("max. {} °C", format!("{l:.0}"))).unwrap_or_default();
+            (t.tag.as_str(), temp, over, limit)
+        })
+        .collect();
+    let cols = [
+        Column::new("device", tr("Device")),
+        Column::new("temperature", tr("Temperature")),
+        Column::new("limit", tr("Limit")),
+    ];
+    let mut table = Table::new(ui, "ptemps_grid", &cols).max_height(200.0).scrolled();
+    if table.fit_all_requested() {
+        table.fit_all_content(ui, |col| -> Vec<&str> {
+            match col {
+                0 => rows.iter().take(500).map(|r| r.0).collect(),
+                1 => rows.iter().take(500).map(|r| r.1.as_str()).collect(),
+                _ => rows.iter().take(500).map(|r| r.3.as_str()).collect(),
+            }
+        });
+    } else if let Some(col) = table.auto_size_column() {
+        match col {
+            0 => table.fit_content(ui, col, rows.iter().map(|r| r.0)),
+            1 => table.fit_content(ui, col, rows.iter().map(|r| r.1.as_str())),
+            _ => table.fit_content(ui, col, rows.iter().map(|r| r.3.as_str())),
+        }
+    }
+    let mut order: Vec<usize> = (0..rows.len()).collect();
+    if let Some(sort) = table.sort() {
+        order.sort_by(|&a, &b| {
+            let cell = |i: usize| match sort.column {
+                0 => rows[i].0,
+                1 => rows[i].1.as_str(),
+                _ => rows[i].3.as_str(),
+            };
+            sort.compare(cell(a), cell(b))
+        });
+    }
+    table.show(ui, order.len(), |_, _| {}, |_, mut row| {
+        let r = &rows[order[row.index()]];
+        row.col(|ui| {
+            ui.label(RichText::new(r.0).monospace());
+        });
+        row.col(|ui| {
+            if r.2 {
+                ui.colored_label(crate::style::error(), &r.1);
+            } else {
+                ui.label(&r.1);
+            }
+        });
+        row.col(|ui| {
+            ui.label(&r.3);
+        });
+    });
+}
+
+fn enclosure_components_table(ui: &mut egui::Ui, e: &Enclosure) {
+    let rows: Vec<_> = panel::components(e)
+        .into_iter()
+        .map(|c| {
+            let part = if c.part.is_empty() { tr("(included)").to_string() } else { c.part };
+            let count = if c.count > 1 { format!("{} ×", c.count) } else { String::new() };
+            (c.role.title(), part, count)
+        })
+        .collect();
+    let cols = [
+        Column::new("component", tr("Kind")),
+        Column::new("part", tr("Part number")),
+        Column::new("count", tr("Count")),
+    ];
+    let mut table = Table::new(ui, "pcomp", &cols).max_height(220.0).scrolled();
+    if table.fit_all_requested() {
+        table.fit_all_content(ui, |col| -> Vec<&str> {
+            match col {
+                0 => rows.iter().take(500).map(|r| r.0).collect(),
+                1 => rows.iter().take(500).map(|r| r.1.as_str()).collect(),
+                _ => rows.iter().take(500).map(|r| r.2.as_str()).collect(),
+            }
+        });
+    } else if let Some(col) = table.auto_size_column() {
+        match col {
+            0 => table.fit_content(ui, col, rows.iter().map(|r| r.0)),
+            1 => table.fit_content(ui, col, rows.iter().map(|r| r.1.as_str())),
+            _ => table.fit_content(ui, col, rows.iter().map(|r| r.2.as_str())),
+        }
+    }
+    let mut order: Vec<usize> = (0..rows.len()).collect();
+    if let Some(sort) = table.sort() {
+        order.sort_by(|&a, &b| {
+            let cell = |i: usize| match sort.column {
+                0 => rows[i].0,
+                1 => rows[i].1.as_str(),
+                _ => rows[i].2.as_str(),
+            };
+            sort.compare(cell(a), cell(b))
+        });
+    }
+    table.show(ui, order.len(), |_, _| {}, |_, mut row| {
+        let r = &rows[order[row.index()]];
+        row.col(|ui| {
+            ui.label(r.0);
+        });
+        row.col(|ui| {
+            ui.label(RichText::new(&r.1).monospace());
+        });
+        row.col(|ui| {
+            ui.label(&r.2);
+        });
+    });
 }
 
 /// What a cut took from the panel layout ([`PanelUi::cut_items`]).
