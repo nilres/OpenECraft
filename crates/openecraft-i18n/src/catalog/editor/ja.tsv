@@ -2307,6 +2307,7 @@ Parts with functions: the device gets the part, its first function is placed.	�
 Parts without a device ({})	デバイスのない部品 ({})
 Parts: {}	部品: {}
 Paste	貼り付け
+Paste and keep tags	タグを維持して貼り付け
 Paste pages adapted	ページを調整して貼り付け
 Paste pages adapted…	ページを調整して貼り付け…
 Paste rows	行を貼り付け
@@ -3400,6 +3401,7 @@ The part of the placed symbol could not be assigned.	配置したシンボルの
 The part picture is no longer in the symbol	部品画像はもうシンボルにありません
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	部品データベースはすべてのプロジェクトで共有されます。部品はデバイスに割り当てられたときにプロジェクトにコピーされます。
 The parts take the project symbols their functions name along, for projects that lack them	部品は、機能が使うプロジェクトのシンボルを、それがないプロジェクトのために含みます
+The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	貼り付けた機能はデバイスタグを維持します。新しいデバイスにはならず、同じタグのデバイスに加わります
 The plane C0 of its light distribution turns with it	その配光の C0 面も一緒に回転します
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	パネルの樹脂カバー。外すとフレーム、レール、その奥の配線が見えます
 The plastic covers of all panels of the field grid of this enclosure	この筐体のフィールドグリッドの全パネルの樹脂カバー

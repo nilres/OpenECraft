@@ -343,6 +343,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Oznaczenia urządzeń członków w kolejności miejsc, oddzielone przecinkami lub spacjami
 Device {} already exists; with merge, {} joins it	Urządzenie {} już istnieje; z merge {} zostanie z nim połączone
 Device {} is not numbered: it is on a released page or not among the devices to number	Urządzenie {} nie jest numerowane: znajduje się na wydanej stronie lub nie należy do numerowanych urządzeń
+Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	Urządzenia, które projekt już zawiera: new (domyślnie; kopie są urządzeniami z własnymi oznaczeniami) lub keep (skopiowane funkcje dołączają do urządzenia o tym samym oznaczeniu)
 Devices with parts that are phased out or discontinued, and their change to the successors	Urządzenia z artykułami wycofywanymi lub wycofanymi oraz ich zamiana na następców
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Urządzenia, przewody, potencjały, kable, listwy zaciskowe, PLC, zabudowa szafy, technika płynowa, obliczenia elektryczne, struktura i tłumaczenia
 Diameter in mm	Średnica w mm
@@ -1123,6 +1124,7 @@ Page name (default: all pages)	Nazwa strony (domyślnie: wszystkie strony)
 Page name (default: next number)	Nazwa strony (domyślnie: następny numer)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Strona celu: full (domyślnie) lub local (numer w sekcji, jeśli obie strony są w tej samej sekcji)
 Page template (list_page_templates) instead of kind	Szablon strony (list_page_templates) zamiast kind
+Page the copies go to (default: the same page)	Strona, na którą trafiają kopie (domyślnie: ta sama strona)
 Page to move it to (default: its page)	Strona, na którą ma zostać przeniesiony (domyślnie: jego strona)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Strona {} nie może przyjąć typu strony {}: nie opiera się on na typie jej rodzaju ({})
 Page {} holds functions, which a graphic page type does not take: {}	Strona {} zawiera funkcje, których graficzny typ strony nie przyjmuje: {}

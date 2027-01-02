@@ -2372,6 +2372,7 @@ Parts with functions: the device gets the part, its first function is placed.	Ar
 Parts without a device ({})	Artikler uden enhed ({})
 Parts: {}	Artikler: {}
 Paste	Sæt ind
+Paste and keep tags	Indsæt og behold betegnelser
 Paste pages adapted	Indsæt sider tilpasset
 Paste pages adapted…	Indsæt sider tilpasset…
 Paste rows	Indsæt rækker
@@ -3506,6 +3507,7 @@ The part of the placed symbol could not be assigned.	Artiklen for det placerede 
 The part picture is no longer in the symbol	Artikelbilledet er ikke længere i symbolet
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Artikeldatabasen deles af alle projekter. Artikler kopieres til et projekt, når de tildeles en enhed.
 The parts take the project symbols their functions name along, for projects that lack them	Artiklerne tager de projektsymboler, som deres funktioner angiver, med til projekter, der mangler dem
+The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	De indsatte funktioner beholder deres enhedsmærkninger: De hører til enheden med samme betegnelse i stedet for at blive en ny
 The plane C0 of its light distribution turns with it	Planet C0 i dens lysfordeling drejer med
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Feltets plastafdækning; uden den ses rammen, skinnerne og ledningsføringen bag den
 The plastic covers of all panels of the field grid of this enclosure	Plastafdækningerne på alle felter i feltrasteret i denne kapsling

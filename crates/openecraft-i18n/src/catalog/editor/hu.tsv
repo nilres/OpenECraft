@@ -2375,6 +2375,7 @@ Parts with functions: the device gets the part, its first function is placed.	Fu
 Parts without a device ({})	Alkatrészek készülék nélkül ({})
 Parts: {}	Alkatrészek: {}
 Paste	Beillesztés
+Paste and keep tags	Beillesztés az azonosítók megtartásával
 Paste pages adapted	Oldalak beillesztése módosítva
 Paste pages adapted…	Oldalak beillesztése módosítva…
 Paste rows	Sorok beillesztése
@@ -3507,6 +3508,7 @@ The part of the placed symbol could not be assigned.	Az elhelyezett szimbólum a
 The part picture is no longer in the symbol	Az alkatrész képe már nincs a szimbólumban
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Az alkatrész-adatbázis minden projekt számára közös. Az alkatrészek akkor kerülnek be egy projektbe, amikor egy készülékhez rendelik őket.
 The parts take the project symbols their functions name along, for projects that lack them	Az alkatrészek magukkal viszik a funkcióik által megnevezett projektszimbólumokat azokba a projektekbe, amelyekből hiányoznak
+The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	A beillesztett funkciók megtartják a készülékazonosítójukat: az azonos azonosítójú készülékhez kerülnek, és nem alkotnak új készüléket
 The plane C0 of its light distribution turns with it	Fényeloszlásának C0 síkja vele együtt forog
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A mező műanyag burkolata; nélküle látszik a keret, a sínek és a mögötte lévő huzalozás
 The plastic covers of all panels of the field grid of this enclosure	A szekrény mezőrácsa összes mezőjének műanyag burkolata

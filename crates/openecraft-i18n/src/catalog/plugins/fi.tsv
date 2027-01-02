@@ -638,6 +638,7 @@ Device {} has a bus port {} already	Laitteella {} on jo väyläportti {}
 Device {} has no bus port {}	Laitteella {} ei ole väyläporttia {}
 Device {} is not numbered: it is on a released page or not among the devices to number	Laitetta {} ei numeroida: se on vapautetulla sivulla tai ei kuulu numeroitaviin laitteisiin
 Device {} is the station {}, which has ports of its own	Laite {} on asema {}, jolla on omat porttinsa
+Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	Laitteet, jotka ovat jo projektissa: new (oletus; kopiot ovat laitteita, joilla on omat tunnukset) tai keep (kopioidut toiminnot liittyvät laitteeseen, jolla on sama tunnus)
 Devices with parts that are phased out or discontinued, and their change to the successors	Laitteet, joiden osat ovat poistumassa tai poistuneet valikoimasta, ja niiden vaihto seuraajiin
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Laitteet, johdot, potentiaalit, kaapelit, riviliitinrimat, PLC, kaappi, fluidi, sähkölaskelmat, rakenne ja käännökset
 Diameter in mm	Halkaisija millimetreinä
@@ -2070,6 +2071,7 @@ Page of a report block: every group (board, strip …) on pages of its own, or a
 Page of a report block: pages added and removed with the rows after every change	Raporttilohkon sivu: sivuja lisätään ja poistetaan rivien mukaan jokaisen muutoksen jälkeen
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Kohteen sivu: full (oletus) tai local (numero osion sisällä, jos molemmat sivut ovat samassa osiossa)
 Page template (list_page_templates) instead of kind	Sivumalli (list_page_templates) kind-arvon sijaan
+Page the copies go to (default: the same page)	Sivu, jolle kopiot tulevat (oletus: sama sivu)
 Page to move it to (default: its page)	Sivu, jolle symboli siirretään (oletus: sen oma sivu)
 Page with the items (multi_line, single_line: a page; panel_2d: a mounting layout)	Sivu, jolla kohteet ovat (multi_line, single_line: sivu; panel_2d: asennuspiirustus)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Sivu {} ei voi ottaa sivutyyppiä {}: se ei perustu sivun lajin tyyppiin ({})

@@ -572,6 +572,12 @@ contextual de la selección, añade todo lo del mismo tipo en la página: los mi
 hilos, textos, formas de la misma clase; los elementos de una capa oculta o bloqueada quedan
 fuera. Comando: `set_properties` con `objects`.
 
+*Pegar* convierte los dispositivos copiados en nuevos con los siguientes identificadores
+libres. *Pegar conservando los identificadores* (`Shift+V`) los deja como están: las funciones
+se unen al dispositivo del mismo identificador, una función principal más como función
+auxiliar; los cables reciben en ambos casos identificadores propios. Comando: `copy_items` con
+`tags` y `to_page`.
+
 ## Textos
 
 Textos libres con giro (0 … 359°, p. ej. para leer hacia arriba a lo largo de una

@@ -122,3 +122,33 @@ fn typed_points() {
     assert_eq!(parse_point("@1 infinity", Some(p(0.0, 0.0))), None);
     assert_eq!(parse_point("@1e38 0", Some(p(f32::MAX, 0.0))), None, "an overflow too");
 }
+
+#[test]
+fn a_copy_that_keeps_the_tags_joins_the_device() {
+    let mut prj = crate::sample::demo_project();
+    let (page, coil) = prj.pages.iter().enumerate().find_map(|(i, pg)| Some((i, pg.symbols.iter().find(|s| s.tag == "-K1" && !s.auxiliary && crate::placements::draws_main(&prj, s))?.id))).unwrap();
+    let (tags, parts) = (prj.all_tags().len(), prj.devices["-K1"].clone());
+    let functions = |prj: &Project| prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.tag == "-K1").count();
+    let before = functions(&prj);
+    let to = prj.pages.len() - 1;
+    let mut kept = prj.clone();
+    let ids = copy_to(&mut kept, page, &BTreeSet::from([coil]), to, 2, p(5.0, 0.0), ops::PasteTags::Keep);
+    assert_eq!((functions(&kept), kept.all_tags().len()), (before + 2, tags), "no new device");
+    let copies: Vec<_> = kept.pages[to].symbols.iter().filter(|s| ids.contains(&s.id)).collect();
+    assert!(copies.len() == 2 && copies.iter().all(|s| s.auxiliary), "the device keeps its main function");
+    assert_eq!(kept.devices["-K1"].parts, parts.parts);
+    // Without it the copies are devices of their own, as before.
+    copy_to(&mut prj, page, &BTreeSet::from([coil]), to, 2, p(5.0, 0.0), ops::PasteTags::New);
+    assert_eq!((functions(&prj), prj.all_tags().len()), (before, tags + 2));
+}
+
+#[test]
+fn kept_tags_go_to_a_device_of_their_own_where_the_project_has_none() {
+    let prj = crate::sample::demo_project();
+    let (page, coil) = prj.pages.iter().enumerate().find_map(|(i, pg)| Some((i, pg.symbols.iter().find(|s| s.tag == "-K1" && !s.auxiliary && crate::placements::draws_main(&prj, s))?.id))).unwrap();
+    let clip = ops::copy_with_data(&prj, page, &BTreeSet::from([coil]));
+    let mut other = Project::default();
+    let ids = ops::paste_as(&mut other, 0, &clip, p(100.0, 100.0), ops::PasteTags::Keep).items;
+    let s = other.pages[0].symbols.iter().find(|s| ids.contains(&s.id)).unwrap();
+    assert!(s.tag.ends_with("-K1") && !s.auxiliary);
+}

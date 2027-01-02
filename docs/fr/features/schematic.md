@@ -578,6 +578,12 @@ tout ce qui est du même type sur la page : mêmes symboles, fils, textes, forme
 les éléments d'un calque masqué ou verrouillé sont laissés de côté. Commande : `set_properties`
 avec `objects`.
 
+*Coller* fait des appareils copiés de nouveaux appareils avec les prochains repères libres.
+*Coller en gardant les repères* (`Shift+V`) laisse les repères tels quels : les fonctions
+rejoignent l'appareil du même repère, une fonction principale de plus comme fonction
+auxiliaire ; les câbles reçoivent dans les deux cas leurs propres repères. Commande :
+`copy_items` avec `tags` et `to_page`.
+
 ## Textes
 
 Textes libres avec rotation (0 … 359°, par exemple lisibles vers le haut le long d'un
