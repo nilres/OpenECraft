@@ -131,7 +131,7 @@ fn svg_elements_units_and_paths() {
 
 #[test]
 fn number_lists() {
-    assert_eq!(numbers("10,20 -5-6 1e2 .5.5"), vec![10.0, 20.0, -5.0, -6.0, 100.0, 0.5, 0.5]);
+    assert_eq!(numbers::<f32>("10,20 -5-6 1e2 .5.5"), vec![10.0, 20.0, -5.0, -6.0, 100.0, 0.5, 0.5]);
 }
 
 fn close_2d(a: [f32; 2], b: [f32; 2]) -> bool {

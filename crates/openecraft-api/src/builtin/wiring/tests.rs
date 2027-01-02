@@ -550,3 +550,14 @@ fn a_wire_is_connected_end_by_end_and_locked() {
     assert_eq!((&list["wires"][0]["note"], &list["wires"][0]["before_lock"]), (&json!("waits for the fan"), &json!(null)));
     assert_eq!(run(&mut s, "mark_wire", json!({ "from": from, "to": to, "state": "to" })).unwrap()["status"], "wired");
 }
+
+#[test]
+fn the_next_wire_number_is_given_and_not_set() {
+    let mut s = new_session();
+    let wire = run(&mut s, "add_wire", json!({ "page": "1", "points": [[40, 40], [80, 40]] })).unwrap()["ids"][0].clone();
+    run(&mut s, "update_wire", json!({ "page": "1", "id": wire, "number": "101" })).unwrap();
+    let before = serde_json::to_value(s.project().unwrap()).unwrap();
+    assert_eq!(run(&mut s, "next_wire_number", json!({ "after": "101" })).unwrap()["number"], "102");
+    assert_eq!(run(&mut s, "next_wire_number", json!({})).unwrap()["number"], "1");
+    assert_eq!(serde_json::to_value(s.project().unwrap()).unwrap(), before);
+}
