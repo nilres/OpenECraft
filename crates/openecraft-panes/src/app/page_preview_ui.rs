@@ -167,7 +167,7 @@ impl PagePreviewUi {
         let mut error = None;
         match self.pictures.get(&page.id).map(|p| &p.image) {
             Some(Ok(texture)) => {
-                let size = texture.size_vec2();
+                let size = texture.resolution_vec2();
                 let sheet = Rect::from_center_size(room.center(), size * (room.size() / size).min_elem());
                 painter.image(texture.id(), sheet, Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
                 painter.rect_stroke(sheet, 0.0, border, StrokeKind::Outside);

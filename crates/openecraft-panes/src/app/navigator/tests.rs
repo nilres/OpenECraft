@@ -87,7 +87,12 @@ fn a_click_asks_for_the_page_and_ctrl_marks_it_in_the_pane() {
 /// The menu of a page is about the pages marked with it, that of a group about its pages.
 #[test]
 fn the_menus_show_the_selected_pages_apart() {
-    let pages = (1..=4).map(|n| Page { section: u64::from(n > 2) * 90, ..Page::new(n, &n.to_string(), &format!("Sheet {n}"), PageKind::Schematic) }).collect::<Vec<_>>().into();
+    let page = |n: u64| {
+        let mut page = Page::new(n, &n.to_string(), &format!("Sheet {n}"), PageKind::Schematic);
+        page.section = u64::from(n > 2) * 90;
+        page
+    };
+    let pages = (1..=4).map(page).collect::<Vec<_>>().into();
     let mut prj = Project { pages, ..Default::default() };
     prj.sections.push(openecraft_core::model::Section { id: 90, number: "7".into(), description: "Drives".into(), ..Default::default() });
     let (ctx, plugins, mut session) = (egui::Context::default(), Plugins::new(Vec::<String>::new()), Session::new(prj, None));
