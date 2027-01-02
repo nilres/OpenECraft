@@ -41,6 +41,8 @@ pub enum Step {
     AddLayer,
     /// The wires of the connection of the point at page row and id take its values again.
     ReapplyConnDef(usize, u64),
+    /// The values of the connections of these wires, as changed in the Connections pane.
+    Connections(Vec<u64>, conndef::Change),
     /// A connection definition point in the middle of the wire at page row and id.
     NewConnDef(usize, u64),
     /// The cable definition at page row and id takes the cable (a tag), and its crossed wires get cores of it.
@@ -280,6 +282,16 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
                 conndef::apply(prj, &open_net, page, id);
                 Ok(())
             })?;
+            Ok(Done::Nothing)
+        }
+        Step::Connections(wires, change) => {
+            let mut args = json!({ "wires": wires });
+            for (name, value) in [("number", change.number), ("color", change.color), ("cross_section", change.cross_section), ("class", change.class), ("description", change.description)] {
+                if let Some(v) = value {
+                    args[name] = json!(v);
+                }
+            }
+            run_named(session, plugins, "update_connections", args)?;
             Ok(Done::Nothing)
         }
         Step::NewConnDef(page, wire) => {

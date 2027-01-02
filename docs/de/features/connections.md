@@ -38,7 +38,8 @@ der IEC 60757, jeder mit seinem Namen und der Farbe, in der er gezeichnet wird, 
 gelten überall, wo eine Aderfarbe angegeben wird (Verbindungen, Potenziale, Vorgabe, zwei
 Farben wie `WH/LBU`), und Verbindungslisten, Verbindungsbeschriftungen und Markierung
 zeigen sie so, wie sie geschrieben sind. Ein Code, den Verbindungen oder Potenziale
-verwenden, kann nicht gelöscht werden.
+verwenden, kann nicht gelöscht werden. Auswertungsformate lesen den Namen der Farbe als `connection.color_name`
+(`list_connections` gibt ihn auch aus): die der IEC 60757 übersetzt das Programm, die des Projekts sein Wörterbuch.
 
 ## Verbindungsklassen
 
@@ -237,7 +238,7 @@ verschiedene Werte, wie nach dem Zusammenfassen zweier Leitungen, gilt der Punkt
 der Quelle der Verbindung; die Prüfung *Widersprüchliche Definitionspunkte*
 (`conflicting_definition_points`) meldet die Verbindung einmal. Die Eigenschaften der
 Leitung zeigen, woher die Nummer und die Werte der
-Punkte kommen. Ein Punkt, den der Befehl `place_definition_point`
+Punkte kommen. Die *Beschreibung* eines Punkts ist eine Bemerkung zu seiner Verbindung, die Auswertungsformate zeigen können. Ein Punkt, den der Befehl `place_definition_point`
 auf keine Linie setzt, plant eine Verbindung zwischen zwei Anschlüssen, bevor sie gezeichnet
 ist; der Befehl `list_connections` führt sie mit den Werten des Punkts. Ist die Verbindung gezeichnet, meldet die Prüfung den
 geplanten Punkt, den sie nicht mehr liest. Die Prüfung meldet
@@ -396,6 +397,13 @@ wenig Unterbrechungspunkte (die Leitung geht auf einer anderen Seite weiter). Di
 Leitungsliste nimmt die Nummer der Leitung zwischen ihren beiden Anschlüssen, und eine
 Nummer, die in die Eigenschaften einer Leitung eingetragen oder von einem
 Verbindungsdefinitionspunkt gesetzt wird, gilt nur für diese Leitung.
+
+Die Schaltfläche hinter dem Feld *Leitungsnummer* gibt die nächste freie Nummer: die letzten Ziffern der Nummer über alle
+verwendeten Nummern weitergezählt, bei leerem Feld die erste freie der Nummerierung (Befehl `next_wire_number`). Der Bereich *Verbindungen* listet
+die Verbindungen nach Nummer; *Ansicht wählen* in seinem Menü (`⋯`) gruppiert sie nach Quelle und Ziel, Potenzial, Klasse, Kabel oder Seite.
+Ein Klick wählt eine Verbindung und zeigt sie, Strg fügt weitere hinzu und Umschalt einen Bereich; Nummer, Farbe, Querschnitt, Klasse und Beschreibung über
+der Liste gehören zu den gewählten und werden für alle auf einmal geändert, auf ihren Definitionspunkten; eine Verbindung ohne Punkt
+erhält einen. Ein geleertes Feld entfernt den Wert wieder, sodass Klasse, Potenzial und Projekt gelten. Befehl: `update_connections`.
 
 ## Nummerierung
 

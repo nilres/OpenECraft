@@ -3,7 +3,7 @@
 //! the editor (4 mm on a page without a grid size of its own).
 
 use crate::builtin::common::*;
-use crate::params::{optional, param, Args, Kind, Param};
+use crate::params::{optional, optional_values, param, Args, Kind, Param};
 use crate::{Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 
@@ -1070,6 +1070,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("count", Kind::Int, tr_const!("Number of copies (default 1)")),
             param("dx", Kind::Num, tr_const!("Distance in X (mm)")),
             param("dy", Kind::Num, tr_const!("Distance in Y (mm)")),
+            optional("to_page", Kind::Str, tr_const!("Page the copies go to (default: the same page)")),
+            optional_values("tags", tr_const!("Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)"), &ops::PasteTags::KEYS),
         ],
         run: |c, a| c.edit(|p| copy_items(p, a)),
     },
@@ -1233,6 +1235,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU")),
             optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²")),
             CLASS,
+            optional("description", Kind::Str, tr_const!("Description")),
         ],
         run: |c, a| c.edit(|p| add_connection_definition(p, a)),
     },
@@ -1249,8 +1252,22 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU")),
             optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²")),
             CLASS,
+            optional("description", Kind::Str, tr_const!("Description")),
         ],
         run: |c, a| c.edit(|p| place_definition_point(p, a)),
+    },
+    CtxSpec {
+        name: "update_connections",
+        help: tr_const!("Changes the values given of connections, each named by one of its wires, as the Connections pane does: on their connection definition points, placing one where a connection has none; an empty value is taken off again"),
+        params: &[
+            param("wires", Kind::Ids, tr_const!("Ids of wires, one of each connection")),
+            optional("number", Kind::Str, tr_const!("Wire number, for one connection")),
+            optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU")),
+            optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²")),
+            CLASS,
+            optional("description", Kind::Str, tr_const!("Description")),
+        ],
+        run: |c, a| c.edit(|p| update_connections(p, a)),
     },
     CtxSpec {
         name: "add_t_junction",
@@ -2842,6 +2859,9 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }
     if !to.same(old) {
         routing::move_selection(prj, i, &BTreeSet::from([id]), to - old);
+        if tag.is_none() {
+            openecraft_core::adoption::after_move(prj, i, &BTreeSet::from([id]));
+        }
     }
     // Turned and mirrored with its wires.
     let s = prj.pages[i].symbols.iter().find(|x| x.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
@@ -2850,7 +2870,14 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let symbols = if a.value("scale").is_some() { prj.symbol_table() } else { symbols };
     // The function moves to the device of the tag with what is set on it (issue #1132).
     let retagged = match tag {
-        Some(tag) => placement_ops::retag(prj, id, &tag)?,
+        Some(tag) => {
+            let retagged = placement_ops::retag(prj, id, &tag)?;
+            // Also one that is the adopted one: typed, it stays.
+            if let Some(s) = prj.pages[i].symbols.iter_mut().find(|s| s.id == id) {
+                s.adopted = false;
+            }
+            retagged
+        }
         None => false,
     };
     let sym = prj.pages[i].symbols.iter_mut().find(|x| x.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
@@ -3714,7 +3741,12 @@ fn move_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
         prj.pages[i] = before;
         return Err(tr("The items would leave the page").to_string());
     }
-    Ok(json!({ "moved": sel.len(), "dx": d.x, "dy": d.y }))
+    let adopted = openecraft_core::adoption::after_move(prj, i, &sel);
+    let mut out = json!({ "moved": sel.len(), "dx": d.x, "dy": d.y });
+    if !adopted.is_empty() {
+        out["adopted"] = prj.pages[i].symbols.iter().filter(|s| adopted.contains(&s.id)).map(|s| json!({ "id": s.id, "tag": s.tag })).collect();
+    }
+    Ok(out)
 }
 
 fn move_wire_end(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -3922,9 +3954,11 @@ fn copy_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
         return Err(crate::coded(crate::ErrorKind::OutOfRange, tr("The number of copies must be between 1 and 100").to_string()));
     }
     let d = p(a.num("dx").unwrap_or_default(), a.num("dy").unwrap_or_default());
+    let to = a.str("to_page").map(str::trim).filter(|t| !t.is_empty()).map(|t| editable(prj, t)).transpose()?.unwrap_or(i);
+    let tags = a.str("tags").and_then(ops::PasteTags::from_key).unwrap_or_default();
     let before = prj.clone();
-    let ids = arrange::multiple_copy(prj, i, &sel, count as usize, d);
-    if !inside_page(prj, i) {
+    let ids = arrange::copy_to(prj, i, &sel, to, count as usize, d, tags);
+    if !inside_page(prj, to) {
         *prj = before;
         return Err(tr("The copies would leave the page").to_string());
     }
@@ -4109,6 +4143,47 @@ fn place_definition_point(prj: &mut Project, a: &Args) -> Result<Value, String> 
     define_point(prj, i, line, pos, a)
 }
 
+/// The values of `a` for several connections, checked.
+fn point_change(prj: &Project, a: &Args) -> Result<conndef::Change, String> {
+    Ok(conndef::Change {
+        number: a.str("number").map(|v| v.trim().to_string()),
+        color: a.str("color").map(|v| wire_color(prj, v)).transpose()?,
+        cross_section: a.str("cross_section").map(cross_section).transpose()?,
+        class: class_arg(prj, a)?,
+        description: a.str("description").map(str::to_string),
+    })
+}
+
+fn refuse_locked(prj: &Project, pages: impl Iterator<Item = usize>) -> Result<(), String> {
+    let mut locked: Vec<u64> = pages.map(|pi| &prj.pages[pi]).filter(|p| p.locked).map(|p| p.id).collect();
+    locked.sort_unstable();
+    locked.dedup();
+    if locked.is_empty() { Ok(()) } else { Err(openecraft_core::model::released::Refusal::of(prj, locked).refuse()) }
+}
+
+fn update_connections(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let change = point_change(prj, a)?;
+    let open = openecraft_core::netlist::Netlist::build(prj, false);
+    // One wire of each numbering unit.
+    let (mut units, mut seen): (Vec<openecraft_core::netlist::Net>, BTreeSet<u64>) = Default::default();
+    for id in a.ids("wires") {
+        if seen.contains(&id) {
+            continue;
+        }
+        let unit = openecraft_core::wirenum::unit_of_wire(prj, &open, id);
+        let unit = unit.filter(|u| !u.wires.is_empty()).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire with id {}", id)))?;
+        seen.extend(unit.wires.iter().map(|w| w.1));
+        units.push(unit);
+    }
+    if units.len() > 1 && change.number.is_some() {
+        return Err(tr("A wire number is given to one connection").to_string());
+    }
+    // A connection is changed on all its pages or not at all.
+    refuse_locked(prj, units.iter().flat_map(|u| &u.wires).filter_map(|w| open.net_of_wire(w.1)).flat_map(|n| &n.wires).map(|w| w.0))?;
+    let changed = units.iter().filter(|u| conndef::set_values(prj, &open, u.wires[0].1, &change)).count();
+    Ok(json!({ "connections": units.len(), "changed": changed }))
+}
+
 /// A point on no line for the connection from `from` to `to` (pre-planned, F06.8): it
 /// gives that connection its values while it is not drawn. A connection planned already
 /// keeps its point, which takes the values given.
@@ -4133,7 +4208,7 @@ fn plan_connection(prj: &mut Project, i: usize, a: &Args) -> Result<Value, Strin
             return Err(openecraft_core::model::released::Refusal::of(prj, [prj.pages[pi].id]).refuse());
         }
         let cd = prj.pages[pi].conn_defs.iter_mut().find(|c| same(c)).expect("found above");
-        for (name, field) in [("number", &mut cd.number), ("color", &mut cd.color), ("cross_section", &mut cd.cross_section)] {
+        for (name, field) in [("number", &mut cd.number), ("color", &mut cd.color), ("cross_section", &mut cd.cross_section), ("description", &mut cd.description)] {
             if a.str(name).is_some() {
                 *field = text(name);
             }
@@ -4147,7 +4222,7 @@ fn plan_connection(prj: &mut Project, i: usize, a: &Args) -> Result<Value, Strin
         return Ok(json!({ "id": cd.id, "wires_changed": 0 }));
     }
     let id = prj.new_id();
-    prj.pages[i].conn_defs.push(ConnDef { id, from: Some(from), to: Some(to), fixed, number: text("number"), color: text("color"), cross_section: text("cross_section"), class, ..Default::default() });
+    prj.pages[i].conn_defs.push(ConnDef { id, from: Some(from), to: Some(to), fixed, number: text("number"), color: text("color"), cross_section: text("cross_section"), description: text("description"), class, ..Default::default() });
     Ok(json!({ "id": id, "wires_changed": 0 }))
 }
 
@@ -4163,7 +4238,7 @@ fn define_point(prj: &mut Project, i: usize, line: u64, pos: P, a: &Args) -> Res
     if let Some(c) = class {
         cd.class = c;
     }
-    for (field, name) in [(&mut cd.number, "number"), (&mut cd.color, "color"), (&mut cd.cross_section, "cross_section")] {
+    for (field, name) in [(&mut cd.number, "number"), (&mut cd.color, "color"), (&mut cd.cross_section, "cross_section"), (&mut cd.description, "description")] {
         if let Some(v) = a.str(name) {
             *field = v.to_string();
         }

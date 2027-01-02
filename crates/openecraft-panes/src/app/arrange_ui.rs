@@ -103,6 +103,7 @@ pub fn arrange_step(session: &mut Session, step: Step) -> Result<Done, String> {
                 let items = present(prj, page, page_id, &items)?;
                 if !items.is_empty() {
                     routing::move_selection_keeping(prj, page, &items, p(by.0, by.1), keep);
+                    openecraft_core::adoption::after_move(prj, page, &items);
                     done = Done::Moved;
                 }
                 Ok(())

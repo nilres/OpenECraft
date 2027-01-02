@@ -57,6 +57,26 @@ pub fn class_values(c: &ConnectionClass) -> String {
     [&c.color, &c.cross_section, &c.wire_type].into_iter().filter(|v| !v.is_empty()).map(String::as_str).collect::<Vec<_>>().join("  ")
 }
 
+/// Connection class field of the values of connections: a menu of the classes of the project and none; what is no class is
+/// shown as it is.
+pub fn class_field(ui: &mut egui::Ui, value: &mut String, classes: &[ConnectionClass]) {
+    ui.label(tr("Connection class"));
+    let shown = if value.is_empty() { tr("(none)").to_string() } else { value.clone() };
+    egui::ComboBox::from_id_salt("connection_class").selected_text(shown).show_ui(ui, |ui| {
+        if ui.selectable_label(value.is_empty(), tr("(none)")).clicked() {
+            value.clear();
+        }
+        for c in classes {
+            if ui.selectable_label(*value == c.name, &c.name).on_hover_text(class_values(c)).clicked() {
+                value.clone_from(&c.name);
+            }
+        }
+    })
+    .response
+    .on_hover_text(tr("Colour, cross-section and wire type where the wire has none (Connections › Connection classes)"));
+    ui.end_row();
+}
+
 /// The fields the pane edits.
 pub struct Draft {
     pub potentials: Vec<PotentialDef>,

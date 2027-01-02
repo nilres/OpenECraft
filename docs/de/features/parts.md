@@ -388,6 +388,15 @@ genannt; ein Kabel nach Metern ohne Länge zählt als `?`. Artikelnummern, die s
 Groß- und Kleinschreibung oder Leerzeichen unterscheiden, nennen einander. Befehl:
 `list_bill_of_materials`.
 
+*Gruppieren nach* in diesem Bereich macht aus der Liste einen Baum: Wählen Sie Hersteller,
+Produktgruppe, Struktur oder Ort, mit *Dann nach…* weitere Ebenen (Ort, dann Hersteller) oder mit
+*➕ Eigenschaft* eine beliebige Eigenschaft des Artikels oder des Betriebsmittels, auch eigene.
+Jede Gruppe zeigt die Anzahl ihrer Zeilen und klappt mit einem Klick zu. Ein Artikel, den mehrere
+Gruppen brauchen, steht in jeder mit der dort verwendeten Menge; zusammen ergeben sie die
+Gesamtmenge. *Kein Wert* enthält, was keinen hat, etwa Kabel und Verdrahtungsmaterial, wenn die
+Betriebsmittel den Wert geben. Die Gruppierung bleibt für Sie erhalten, nicht im Projekt. Im
+Befehl nennt `group_by` die Ebenen: `location,manufacturer` oder `part.supplier`.
+
 *Positionsnummern* in diesem Bereich gibt jedem Artikel eine Nummer, die bleibt, wenn Artikel
 hinzukommen oder wegfallen: mit Start, Schrittweite, Reihenfolge und einer Zählung, die je
 Hersteller oder Produktgruppe neu beginnt. Solange es Nummern gibt, ist *Vergebene Nummern

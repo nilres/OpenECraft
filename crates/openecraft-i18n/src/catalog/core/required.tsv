@@ -254,6 +254,7 @@ Address {} is used by {} and {}	Adresse {} wird von {} und {} verwendet	L'adress
 Adhesive	Kleben	Collé	Adhesivo
 Adjustable output voltage	Einstellbare Ausgangsspannung	Tension de sortie réglable	Tensión de salida ajustable
 Administer the server	Server verwalten	Administrer le serveur	Administrar el servidor
+Adopted tag	Übernommenes Kennzeichen	Repère repris	Identificador adoptado
 Ae (m²)	Ae (m²)	Ae (m²)	Ae (m²)
 Air dryer	Drucklufttrockner	Sécheur d'air	Secador de aire
 Air outlet smaller than 1.1 times the inlet	Luftaustritt kleiner als das 1,1-Fache des Eintritts	Sortie d'air inférieure à 1,1 fois l'entrée	Salida de aire menor que 1,1 veces la entrada
@@ -679,6 +680,11 @@ Connection {}	Verbindung {}	Liaison {}	Conexión {}
 Connection {} has contradicting connection definition points	Verbindung {} hat widersprüchliche Verbindungsdefinitionspunkte	La liaison {} a des points de définition contradictoires	La conexión {} tiene puntos de definición contradictorios
 Connection {} is carried by {} cores	Verbindung {} wird von {} Adern geführt	La liaison {} est portée par {} conducteurs	La conexión {} la llevan {} conductores
 Connection {} is drawn: its planned definition point on page {} is not read	Verbindung {} ist gezeichnet: ihr geplanter Definitionspunkt auf Seite {} wird nicht gelesen	La liaison {} est dessinée : son point de définition planifié sur la page {} n'est pas lu	La conexión {} está dibujada: su punto de definición planificado en la página {} no se lee
+Connections by cable	Verbindungen nach Kabel	Liaisons par câble	Conexiones por cable
+Connections by class	Verbindungen nach Klasse	Liaisons par classe	Conexiones por clase
+Connections by page	Verbindungen nach Seite	Liaisons par page	Conexiones por página
+Connections by potential	Verbindungen nach Potenzial	Liaisons par potentiel	Conexiones por potencial
+Connections by source and target	Verbindungen nach Quelle und Ziel	Liaisons par source et cible	Conexiones por origen y destino
 Connections of the conductors	Verbindungen der Leiter	Connexions des conducteurs	Conexiones de los conductores
 Connector pin-outs and flat cables	Steckerbelegungen und Flachbandkabel	Brochages des connecteurs et câbles plats	Asignación de pines de conectores y cables planos
 Connector pin-outs: mating faces and pin tables (SVG)	Steckerbelegungen: Steckseiten und Pintabellen (SVG)	Brochages des connecteurs : faces d'accouplement et tableaux des broches (SVG)	Asignación de pines: caras de acoplamiento y tablas de pines (SVG)
@@ -1949,6 +1955,7 @@ No ferrule for {} at {} (wire to {})	Keine Aderendhülse für {} an {} (Leitung 
 No ferrule of the colour code set for the project takes the cross-section of a wire, so the ferrule is missing in the bill of materials. Fix: choose a colour code with that size, another termination of the wire end, or another cross-section.	Keine Aderendhülse des im Projekt eingestellten Farbcodes nimmt den Querschnitt einer Leitung auf, daher fehlt die Hülse in der Stückliste. Behebung: Einen Farbcode mit dieser Größe, eine andere Endenbehandlung der Leitung oder einen anderen Querschnitt wählen.	Aucun embout du code de couleurs choisi pour le projet ne convient à la section d'un fil : l'embout manque dans la nomenclature. Correction : choisir un code de couleurs avec cette taille, une autre terminaison du fil ou une autre section.	Ninguna puntera del código de colores del proyecto admite la sección de un hilo, así que la puntera falta en la lista de materiales. Corrección: elegir un código de colores con ese tamaño, otra terminación del hilo u otra sección.
 No ferrule of {} mm for {} mm²; there are: {}	Keine Aderendhülse mit {} mm für {} mm²; es gibt: {}	Pas d'embout de {} mm pour {} mm² ; il existe : {}	No hay puntera de {} mm para {} mm²; existen: {}
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Kein freier Platz für eine Kabelverschraubung auf den Flächen, durch die das Kabel austreten kann: Platz schaffen oder einen Kabeleinführungsflansch ergänzen	Pas de place libre pour un presse-étoupe sur les faces par lesquelles le câble peut sortir : faites de la place ou ajoutez une bride d'entrée de câbles	No hay sitio libre para un prensaestopas en las caras por las que puede salir el cable: haga sitio o añada una brida de entrada de cables
+No function with a tag to adopt lies in the search direction	In der Suchrichtung liegt keine Funktion, deren Kennzeichen übernommen werden kann	Aucune fonction dont le repère peut être repris ne se trouve dans le sens de recherche	En la dirección de búsqueda no hay ninguna función cuyo identificador se pueda adoptar
 No furniture and no task area {}	Kein Möbelstück und kein Bereich der Sehaufgabe {}	Aucun meuble ni zone de travail {}	Ningún mueble ni área de tarea {}
 No generated page, symbol or text with id {}	Keine erzeugte Seite, kein erzeugtes Symbol und kein erzeugter Text mit der ID {}	Aucune page, aucun symbole ni texte généré avec l'ID {}	Ninguna página, símbolo o texto generado con el ID {}
 No holes or cutouts in this enclosure	Keine Bohrungen oder Ausschnitte in diesem Gehäuse	Aucun perçage ni découpe dans cette enveloppe	No hay taladros ni recortes en esta envolvente
@@ -3675,6 +3682,7 @@ The outline of the region crosses itself	Der Umriss der Region kreuzt sich selbs
 The outline of the region encloses no area	Der Umriss der Region umschließt keine Fläche	Le contour de la région n'entoure aucune surface	El contorno de la región no encierra ninguna superficie
 The outline of the region is no closed area, so it cannot be told which devices lie in it. Fix: correct its corners, or delete the region and draw it again.	Der Umriss des Bereichs ist keine geschlossene Fläche, sodass sich nicht sagen lässt, welche Betriebsmittel darin liegen. Behebung: Seine Ecken berichtigen oder den Bereich löschen und neu zeichnen.	Le contour de la zone n'est pas une surface fermée ; on ne peut donc pas dire quels appareils s'y trouvent. Correction : corriger ses coins ou supprimer la zone et la redessiner.	El contorno de la zona no es una superficie cerrada, por lo que no se puede saber qué equipos hay en ella. Corrección: corregir sus esquinas o eliminar la zona y volver a dibujarla.
 The page has no ID	Die Seite hat keine ID	La page n'a pas d'ID	La página no tiene ID
+The page has no search direction for the adoption of tags	Die Seite hat keine Suchrichtung für die Übernahme von Kennzeichen	La page n'a pas de sens de recherche pour la reprise des repères	La página no tiene dirección de búsqueda para adoptar identificadores
 The page has something that was not generated	Die Seite enthält etwas, das nicht erzeugt wurde	La page contient quelque chose qui n'a pas été généré	La página contiene algo que no se generó
 The page needs a number	Die Seite braucht eine Nummer	La page a besoin d'un numéro	La página necesita un número
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Die Seite von {} ist voll: der nächste Schalter seiner Wechselschaltung muss auf derselben Seite gezeichnet werden	La page de {} est pleine : l'interrupteur suivant de son circuit va-et-vient doit être dessiné sur la même page	La página de {} está llena: el siguiente interruptor de su circuito conmutado debe dibujarse en la misma página
@@ -4553,6 +4561,7 @@ yellow	gelb	jaune	amarillo
 {} belongs inside join	{} gehört in join	{} doit se trouver dans join	{} debe estar dentro de join
 {} blocks of the drawing have this device tag	{} Blöcke der Zeichnung haben dieses Betriebsmittelkennzeichen	{} blocs du dessin ont ce repère d'appareil	{} bloques del dibujo tienen esta designación de dispositivo
 {} cables are defined by the cable definition lines; {} wires are their cores	{} Kabel werden durch die Kabeldefinitionslinien definiert; {} Leitungen sind ihre Adern	{} câbles sont définis par les lignes de définition de câble ; {} fils sont leurs conducteurs	{} cables están definidos por las líneas de definición de cable; {} hilos son sus conductores
+{} cannot adopt the tag of a neighbour	{} kann das Kennzeichen eines Nachbarn nicht übernehmen	{} ne peut pas reprendre le repère d'un voisin	{} no puede adoptar el identificador de un vecino
 {} cannot be changed	{} kann nicht geändert werden	{} ne peut pas être modifié	{} no se puede modificar
 {} cannot be changed for a single object	{} kann nicht für ein einzelnes Objekt geändert werden	{} ne peut pas être modifié pour un objet unique	{} no se puede cambiar para un objeto individual
 {} cannot be changed for the project	{} kann nicht für das Projekt geändert werden	{} ne peut pas être modifié pour le projet	{} no se puede cambiar para el proyecto
