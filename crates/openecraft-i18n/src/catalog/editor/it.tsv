@@ -3638,6 +3638,7 @@ The year of the room is calculated sky patch by sky patch	L'anno del locale vien
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	L'anno meteorologico del lotto: letto da un file meteo (EPW), composto da giorni tipici per il suo luogo oppure rimosso di nuovo
 Their places, sizes and busbars are set in the Buildings pane.	Posizioni, misure e barre si impostano nel pannello Edifici.
 Theme	Tema
+Then by…	Poi per…
 There are several planned devices {} in the segment: change the tag of one of them	Nel segmento ci sono più dispositivi pianificati {}: cambia la sigla di uno di essi
 There are several segments {}: rename one of them	Ci sono più segmenti {}: rinominane uno
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Questi aspetti restano sulla pagina e i suoi dispositivi li ereditano, ma il nome completo della pagina, i riferimenti incrociati e i numeri di pagina li omettono

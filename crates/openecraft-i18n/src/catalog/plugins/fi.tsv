@@ -3546,7 +3546,7 @@ mm, or degrees of an angle; what is measured now by default	mm tai kulman asteet
 mounted, problem or open	mounted, problem tai open
 never (a freed number is not given again) or fill_gaps (the lowest free number)	never (vapautunutta numeroa ei anneta uudelleen) tai fill_gaps (pienin vapaa numero)
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond tai accessory
-none (default), manufacturer, product_group, structure or location of the devices	none (oletus), manufacturer, product_group, laitteiden structure tai location
+none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (oletus), manufacturer, product_group, laitteiden structure tai location, tai osan tai laitteen ominaisuuden avain (part.supplier); useita tasoja pilkuin erotettuna, uloin ensin (location,manufacturer)
 none, offline, online, prevent, module, or default to take the change back	none, offline, online, prevent, module tai default muutoksen perumiseksi
 none, read_only (only imports, scripts and plugins change its values) or locked (nothing changes them); without it the protection stays as it is	none, read_only (vain tuonnit, skriptit ja laajennukset muuttavat sen arvoja) tai locked (mikään ei muuta niitä); ilman tätä suojaus pysyy ennallaan
 numbers or letters	numbers tai letters

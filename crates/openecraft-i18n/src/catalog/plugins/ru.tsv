@@ -1919,7 +1919,7 @@ main (default), supplementary or functional	main (по умолчанию), supp
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (десятичные дюймы) или fraction (дюймы с дробями до 1/16)
 mounted, problem or open	mounted, problem или open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond или accessory
-none (default), manufacturer, product_group, structure or location of the devices	none (по умолчанию), manufacturer, product_group, structure или location устройств
+none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (по умолчанию), manufacturer, product_group, structure или location устройств, или ключ свойства изделия или устройства (part.supplier); несколько уровней через запятую, внешний первым (location,manufacturer)
 numbers or letters	numbers или letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (на кровельных крюках), tilted (с наклоном) или east_west (восток-запад, плоские крыши); наземное поле: ground (на стойках)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (по умолчанию: номер один раз на раздел) или per_designation (&EFS/1 и &EMA/1)

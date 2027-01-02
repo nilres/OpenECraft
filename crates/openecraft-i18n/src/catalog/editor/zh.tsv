@@ -3519,6 +3519,7 @@ The year of the room is calculated sky patch by sky patch	房间的一年按天�
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	场地的气象年：从气象文件 (EPW) 读取、由其所在地的典型日合成，或再次移除
 Their places, sizes and busbars are set in the Buildings pane.	其位置、尺寸和母线在“建筑物”窗格中设置。
 Theme	主题
+Then by…	然后按…
 There are several planned devices {} in the segment: change the tag of one of them	规划段中有多个已规划设备 {}：请更改其中一个的位号
 There are several segments {}: rename one of them	有多个规划段 {}：请重命名其中一个
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	这些方面保留在页上并由其设备继承，但页的全名、交叉引用和页码中不包含它们

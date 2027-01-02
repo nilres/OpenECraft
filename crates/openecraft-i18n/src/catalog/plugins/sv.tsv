@@ -1920,7 +1920,7 @@ main (default), supplementary or functional	main (standard), supplementary eller
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (decimala tum) eller fraction (tum med bråk ned till 1/16)
 mounted, problem or open	mounted, problem eller open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond eller accessory
-none (default), manufacturer, product_group, structure or location of the devices	none (standard), manufacturer, product_group, structure eller location för apparaterna
+none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (standard), manufacturer, product_group, structure eller location för apparaterna, eller nyckeln till en egenskap hos artikeln eller apparaten (part.supplier); flera nivåer åtskilda med kommatecken, den yttersta först (location,manufacturer)
 numbers or letters	numbers eller letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (på takkrokar), tilted (lutat) eller east_west (öst-väst, platta tak); markmonterat: ground (på stolpar)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (standard: ett nummer en gång per avsnitt) eller per_designation (&EFS/1 och &EMA/1)

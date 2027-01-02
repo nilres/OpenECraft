@@ -3521,6 +3521,7 @@ The year of the room is calculated sky patch by sky patch	방의 연간 주광�
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	부지의 연간 기상: 기상 파일(EPW)에서 읽거나, 그 장소의 전형적인 날로 구성하거나, 다시 제거합니다
 Their places, sizes and busbars are set in the Buildings pane.	위치, 치수 및 부스바는 건물 창에서 설정합니다.
 Theme	테마
+Then by…	다음 기준…
 There are several planned devices {} in the segment: change the tag of one of them	세그먼트에 계획된 장치 {}이(가) 여러 개 있습니다. 그중 하나의 태그를 바꾸십시오
 There are several segments {}: rename one of them	세그먼트 {}이(가) 여러 개 있습니다. 그중 하나의 이름을 바꾸십시오
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	이 측면은 페이지에 남고 그 장치가 상속하지만 페이지의 전체 이름, 상호 참조, 페이지 번호에는 포함되지 않습니다

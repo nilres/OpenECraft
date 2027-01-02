@@ -3633,6 +3633,7 @@ The year of the room is calculated sky patch by sky patch	Anul încăperii se ca
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	Anul meteorologic al terenului: citit dintr-un fișier meteo (EPW), alcătuit din zile tipice pentru locul său sau eliminat din nou
 Their places, sizes and busbars are set in the Buildings pane.	Locurile, dimensiunile și barele lor se setează în panoul Clădiri.
 Theme	Temă
+Then by…	Apoi după…
 There are several planned devices {} in the segment: change the tag of one of them	În segment există mai multe dispozitive planificate {}: schimbați marcajul unuia dintre ele
 There are several segments {}: rename one of them	Există mai multe segmente {}: redenumiți unul dintre ele
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Aceste aspecte rămân pe pagină și dispozitivele ei le moștenesc, dar numele complet al paginii, referințele încrucișate și numerele de pagină le omit

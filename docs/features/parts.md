@@ -343,6 +343,14 @@ page or in the panel layout. Cables, enclosures, wiring and marking material are
 without a quantity of their own to edit; a metered cable without a length counts as `?`. Part
 numbers that differ only in case or spaces name each other. Command: `list_bill_of_materials`.
 
+*Group by* in that pane makes the list a tree: choose manufacturer, product group, structure or
+location, add further levels with *Then by…* (location, then manufacturer), or take any property
+of the part or the device with *➕ Property*, your own ones too. Each group shows the number of its
+rows and folds with a click. A part that several groups need stands in each with the quantity used
+there; together they are the total. *No value* holds what has none, such as cables and wiring
+material when the devices give the value. The grouping is kept for you, not in the project. In the
+command `group_by` names the levels: `location,manufacturer` or `part.supplier`.
+
 *Position numbers* in that pane gives every part a number that stays when parts are added or
 removed: with start, step, order and a count that begins again per manufacturer or product
 group. While numbers are there, *Keep the numbers given* is ticked and only the parts without one

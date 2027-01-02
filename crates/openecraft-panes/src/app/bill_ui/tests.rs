@@ -38,7 +38,7 @@ impl Kit {
             self.session.refresh(&self.plugins, false);
             self.draw(Vec::new());
             let now = self.session.prj.generation();
-            if self.bill().job.is_none() && self.session.analysis_current() && self.bill().of.is_some_and(|of| of.0 == now && of.2 == self.st.projects[&0].by) {
+            if self.bill().job.is_none() && self.session.analysis_current() && self.bill().of.clone().is_some_and(|of| of.0 == now && of.2 == self.st.projects[&0].by) {
                 self.draw(Vec::new());
                 return;
             }
@@ -84,11 +84,13 @@ fn line<'a>(bill: &'a Bill, part: &str) -> &'a Line {
 fn drawing_the_pane_writes_nothing_in_every_grouping() {
     let mut kit = Kit::new();
     let (rev, writes) = (kit.session.history.rev, kit.session.prj.writes());
-    for by in GroupBy::ALL {
-        kit.bill().by = by;
+    let several = vec![GroupBy::Location, GroupBy::Property("part.supplier".into()), GroupBy::Property("device.tag".into())];
+    for by in GroupBy::ALL.into_iter().map(|by| vec![by]).chain([several]) {
+        kit.bill().by.clone_from(&by);
         kit.settle();
         assert_eq!(kit.draw(Vec::new()).0, BillOut::default());
         assert!(!kit.bill().order.is_empty(), "{by:?}");
+        let by: Vec<GroupBy> = by.into_iter().filter(|b| *b != GroupBy::None).collect();
         assert_eq!(kit.bill().grouped, by);
     }
     assert_eq!((kit.session.history.rev, kit.session.prj.writes(), kit.session.has_open_ops()), (rev, writes, false));
@@ -99,7 +101,7 @@ fn drawing_the_pane_writes_nothing_in_every_grouping() {
 fn the_rows_stay_while_the_project_does_and_are_made_beside_the_window() {
     let mut kit = Kit::new();
     kit.settle();
-    let made = kit.bill().of;
+    let made = kit.bill().of.clone();
     for _ in 0..5 {
         kit.draw(Vec::new());
         assert!(kit.bill().job.is_none() && kit.bill().of == made);
@@ -155,7 +157,7 @@ fn a_quantity_typed_in_the_list_is_set_when_the_field_is_left() {
 fn the_menu_numbers_the_parts_and_keeps_the_numbers_given() {
     let mut kit = Kit::new();
     kit.settle();
-    assert!(!kit.bill().numbered && !Col::of(GroupBy::None, false).contains(&Col::Position));
+    assert!(!kit.bill().numbered && !Col::of(&[], false).contains(&Col::Position));
     let (before, rev) = (Project::clone(&kit.session.prj), kit.session.history.rev);
     kit.click("Position numbers");
     kit.click("Number the parts");
@@ -212,7 +214,7 @@ fn a_viewer_does_not_open_the_menu_of_the_position_numbers() {
 fn a_device_is_shown_and_its_part_replaced() {
     let mut kit = Kit::new();
     kit.bill().filter = "ZZ-1".into();
-    kit.bill().by = GroupBy::Location;
+    kit.bill().by = vec![GroupBy::Location];
     kit.settle();
     assert_eq!(kit.bill().order.len(), 2, "a line for each location");
     kit.bill().selected = Some(("+L2".into(), "ZZ-1".into()));
@@ -242,10 +244,10 @@ fn a_device_is_shown_and_its_part_replaced() {
 #[test]
 fn a_column_sorts_within_the_groups() {
     let mut kit = Kit::new();
-    kit.bill().by = GroupBy::Manufacturer;
+    kit.bill().by = vec![GroupBy::Manufacturer];
     kit.settle();
     let bill = kit.bill();
-    let cols = Col::of(GroupBy::Manufacturer, false);
+    let cols = Col::of(&[GroupBy::Manufacturer], false);
     assert!(!cols.contains(&Col::Manufacturer), "the group is the manufacturer");
     let column = cols.iter().position(|c| *c == Col::Quantity).unwrap();
     bill.sort_rows(&cols, Some(Sort { column, descending: true }));
@@ -314,4 +316,68 @@ fn a_part_without_a_device_is_listed_and_dragged_out_of_the_pane() {
     };
     assert_eq!(drag(false).as_deref(), Some("ZZ.SPARE-1"), "what a page takes");
     assert_eq!(drag(true), None, "a viewer places nothing");
+}
+
+/// The lines of the table: the title of a group, or a part.
+fn shown(bill: &Bill) -> Vec<String> {
+    bill.lines.iter().map(|&i| bill.rows.get(i).map_or_else(|| bill.text(i, Col::Group).trim().to_string(), |r| r.line.part.clone())).collect()
+}
+
+#[test]
+fn the_groups_are_a_tree_that_folds_and_a_quantity_is_edited_in_one() {
+    let mut kit = Kit::new();
+    kit.bill().filter = "zz-1".into();
+    kit.bill().by = vec![GroupBy::Property("part.number".into()), GroupBy::Location];
+    kit.settle();
+    let open = ["ZZ-1 (2)", "+L1 (1)", "ZZ-1", "+L2 (1)", "ZZ-1"];
+    assert_eq!(shown(kit.bill()), open);
+    kit.click("+L1 (1)");
+    kit.draw(Vec::new());
+    assert_eq!(shown(kit.bill()), ["ZZ-1 (2)", "+L1 (1)", "+L2 (1)", "ZZ-1"]);
+    // The row left is the one of the second location.
+    kit.bill().selected = Some(("ZZ-1 › +L2".into(), "ZZ-1".into()));
+    let (_, texts) = kit.draw(Vec::new());
+    let at = |text: &str, y: f32| texts.iter().find(|t| t.0 == text && (t.1.center().y - y).abs() < 6.0).expect("a cell").1.center();
+    // Below the cell of the table with the same text.
+    let tag = texts.iter().filter(|t| t.0 == "=A2+L2-Z1").map(|t| t.1.center()).max_by(|a, b| a.y.total_cmp(&b.y)).expect("its device is shown");
+    assert!(texts.iter().all(|t| t.0 != "=A1+L1-Z1"), "only the devices of the group");
+    let rev = kit.session.history.rev;
+    kit.type_at(at("3", tag.y), "8", rev);
+    assert_eq!((kit.count("=A1+L1-Z1"), kit.count("=A2+L2-Z1"), kit.session.history.rev), (2, 8, rev + 1));
+    kit.settle();
+    assert_eq!(shown(kit.bill()), ["ZZ-1 (2)", "+L1 (1)", "+L2 (1)", "ZZ-1"], "a group stays folded when the rows are made again");
+    let quantities: Vec<f32> = kit.bill().rows.iter().filter(|r| r.line.part == "ZZ-1").map(|r| r.line.quantity).collect();
+    assert_eq!(quantities, [2.0, 8.0]);
+    kit.click("ZZ-1 (2)");
+    kit.draw(Vec::new());
+    assert_eq!(shown(kit.bill()), ["ZZ-1 (2)"]);
+    // All of it, as by the key * on the group.
+    let ctx = kit.ctx.clone();
+    let id = kit.bill().nodes.iter().find(|n| n.title == "ZZ-1").unwrap().id;
+    kit.click("ZZ-1 (2)");
+    kit.bill().refold(&ctx, Some(id));
+    kit.draw(Vec::new());
+    assert_eq!(shown(kit.bill()), open);
+}
+
+#[test]
+fn the_grouping_is_chosen_by_level_and_kept_for_the_next_project() {
+    let mut kit = Kit::new();
+    kit.settle();
+    for pick in ["Not grouped", "Location", "Then by…", "Manufacturer"] {
+        // The columns have such a title too: the entry of the list is drawn last.
+        let Kit { session, plugins, st, ctx, .. } = &mut kit;
+        let mut draw = |ui: &mut egui::Ui| bill_pane(session, plugins, st, 0, false, &[], ui);
+        let (_, texts) = frame(ctx, Vec::new(), &mut draw);
+        let n = texts.iter().filter(|t| t.0.contains(pick)).count() - 1;
+        click_nth(ctx, pick, n, egui::PointerButton::Primary, NONE, &mut draw);
+        kit.draw(Vec::new());
+    }
+    let chosen = vec![GroupBy::Location, GroupBy::Manufacturer];
+    assert_eq!(kit.bill().by, chosen);
+    kit.settle();
+    assert!(kit.bill().nodes.iter().any(|n| n.depth == 1));
+    kit.st.forget_project(0);
+    kit.draw(Vec::new());
+    assert_eq!(kit.bill().by, chosen);
 }

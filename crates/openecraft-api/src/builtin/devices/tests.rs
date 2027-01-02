@@ -1456,7 +1456,21 @@ fn the_bill_of_materials_is_listed_in_groups_with_what_can_be_edited() {
     let now = run(&mut s, "list_bill_of_materials", json!({ "part": line["part"], "group_by": "manufacturer" })).unwrap();
     let found = now.as_array().unwrap().iter().flat_map(|g| g["parts"].as_array().unwrap()).find(|l| l["part"] == line["part"]).unwrap();
     assert_eq!(found["quantity"].as_f64().unwrap(), line["quantity"].as_f64().unwrap() + 2.0);
-    assert!(run(&mut s, "list_bill_of_materials", json!({ "group_by": "colour" })).is_err());
+    assert!(run(&mut s, "list_bill_of_materials", json!({ "group_by": "colour" })).unwrap_err().contains("colour"));
+}
+
+#[test]
+fn the_bill_of_materials_is_listed_in_several_levels_and_by_a_property() {
+    let mut s = demo_session();
+    let total = |listed: &Value| listed.as_array().unwrap().iter().flat_map(|g| g["parts"].as_array().unwrap()).map(|l| l["quantity"].as_f64().unwrap()).sum::<f64>();
+    let all = run(&mut s, "list_bill_of_materials", json!({ "group_by": "none" })).unwrap();
+    assert!(all[0]["group"] == "" && all[0]["path"].is_null(), "as before");
+    let one = run(&mut s, "list_bill_of_materials", json!({ "group_by": "part.manufacturer" })).unwrap();
+    assert_eq!(one, run(&mut s, "list_bill_of_materials", json!({ "group_by": "manufacturer" })).unwrap());
+    let two = run(&mut s, "list_bill_of_materials", json!({ "group_by": "location,device.tag" })).unwrap();
+    assert!(two.as_array().unwrap().iter().all(|g| g["path"].as_array().unwrap().len() == 2 && g["path"][1] == g["group"]));
+    assert!(two.as_array().unwrap().iter().any(|g| g["group"] == "-K1"), "{two}");
+    assert!((total(&two) - total(&all)).abs() < 0.05);
 }
 
 #[test]

@@ -3634,6 +3634,7 @@ The year of the room is calculated sky patch by sky patch	Rok místnosti se poč
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	Meteorologický rok pozemku: načtený ze souboru počasí (EPW), sestavený z typických dnů pro jeho místo, nebo opět odebraný
 Their places, sizes and busbars are set in the Buildings pane.	Jejich místa, rozměry a přípojnice se nastavují v panelu Budovy.
 Theme	Motiv
+Then by…	Potom podle…
 There are several planned devices {} in the segment: change the tag of one of them	V segmentu je několik plánovaných přístrojů {}: změňte označení jednoho z nich
 There are several segments {}: rename one of them	Existuje několik segmentů {}: jeden z nich přejmenujte
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Tyto aspekty zůstávají na stránce a její zařízení je dědí, ale úplný název stránky, křížové odkazy a čísla stránek je vynechávají

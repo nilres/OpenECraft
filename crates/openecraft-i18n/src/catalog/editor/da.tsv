@@ -3638,6 +3638,7 @@ The year of the room is calculated sky patch by sky patch	Rummets år beregnes h
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	Grundens vejrår: læst fra en vejrfil (EPW), sammensat af typiske dage for dens sted eller fjernet igen
 Their places, sizes and busbars are set in the Buildings pane.	Deres placeringer, mål og skinner indstilles i ruden Bygninger.
 Theme	Tema
+Then by…	Derefter efter…
 There are several planned devices {} in the segment: change the tag of one of them	Der er flere planlagte enheder {} i segmentet: ændr mærkningen af en af dem
 There are several segments {}: rename one of them	Der er flere segmenter {}: omdøb et af dem
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Disse aspekter bliver på siden, og dens enheder arver dem, men sidens fulde navn, krydsreferencer og sidenumre udelader dem

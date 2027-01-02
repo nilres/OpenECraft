@@ -394,6 +394,15 @@ matériel de câblage et de repérage y sont nommés sans quantité modifiable ;
 sans longueur compte comme `?`. Les numéros d'article qui ne diffèrent que par la casse ou les
 espaces se nomment entre eux. Commande : `list_bill_of_materials`.
 
+*Grouper par* dans ce volet fait de la liste un arbre : choisissez fabricant, groupe de produits,
+structure ou emplacement, ajoutez des niveaux avec *Puis par…* (emplacement, puis fabricant), ou
+prenez avec *➕ Propriété* une propriété quelconque de l'article ou de l'appareil, aussi les vôtres.
+Chaque groupe montre le nombre de ses lignes et se replie d'un clic. Un article dont plusieurs
+groupes ont besoin figure dans chacun avec la quantité qui y est utilisée ; ensemble elles font le
+total. *Aucune valeur* contient ce qui n'en a pas, comme les câbles et le matériel de câblage quand
+les appareils donnent la valeur. Le groupement est conservé pour vous, pas dans le projet. Dans la
+commande, `group_by` nomme les niveaux : `location,manufacturer` ou `part.supplier`.
+
 *Numéros de position* dans ce volet donne à chaque article un numéro qui reste quand des
 articles sont ajoutés ou supprimés : avec départ, pas, ordre et un comptage qui recommence par
 fabricant ou groupe de produits. Tant qu'il y a des numéros, *Conserver les numéros attribués* est

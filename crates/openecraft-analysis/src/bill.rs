@@ -1,6 +1,6 @@
 //! The bill of materials as data to look at and to edit (F13.13): its lines as the report counts them
 //! (`reports::bom_groups`), each with the part references of the devices behind it, grouped by the
-//! manufacturer, the product group or the structure.
+//! manufacturer, the product group, the structure or any property of the part or the device, in several levels.
 
 pub mod numbers;
 
@@ -9,13 +9,15 @@ use openecraft_core::analysis::Analysis;
 use openecraft_core::bill::{bill_of_parts, Scope};
 use openecraft_core::model::{natural_cmp, Project};
 use openecraft_core::parts::{shown, shown_part, Part};
+use openecraft_core::properties::{self, Object, ObjectClass};
 use openecraft_core::structure::{self, Aspect, Dt};
-use openecraft_i18n::{tr, tr_const};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use std::borrow::Cow;
+use std::cmp::Ordering;
 use std::collections::{BTreeMap, HashMap, HashSet};
 
 /// What the lines are grouped by.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub enum GroupBy {
     #[default]
     None,
@@ -25,30 +27,68 @@ pub enum GroupBy {
     Structure,
     /// The location of the devices (`+L1`).
     Location,
+    /// A property of the part or of the devices by its key (`part.supplier`).
+    Property(String),
 }
 
+/// What tells a property in [`GroupBy::key`] from the names of [`GroupBy::KEYS`]: one of the user may be called `location`.
+const PROPERTY: &str = "property:";
+
 impl GroupBy {
+    /// Those that are no property.
     pub const ALL: [GroupBy; 5] = [GroupBy::None, GroupBy::Manufacturer, GroupBy::ProductGroup, GroupBy::Structure, GroupBy::Location];
     /// Their names in commands, in the order of [`GroupBy::ALL`].
     pub const KEYS: [&'static str; 5] = ["none", "manufacturer", "product_group", "structure", "location"];
 
-    pub fn from_key(key: &str) -> Option<GroupBy> {
-        GroupBy::ALL.into_iter().zip(GroupBy::KEYS).find(|(_, k)| *k == key).map(|(g, _)| g)
+    /// The grouping `key` names: one of [`GroupBy::KEYS`], else a property of a part or a device `prj` knows.
+    pub fn from_key(prj: &Project, key: &str) -> Option<GroupBy> {
+        if let Some((by, _)) = GroupBy::ALL.into_iter().zip(GroupBy::KEYS).find(|(_, k)| *k == key) {
+            return Some(by);
+        }
+        let key = key.strip_prefix(PROPERTY).unwrap_or(key);
+        properties::valid_key(prj, key).filter(|d| matches!(d.class, ObjectClass::Part | ObjectClass::Device)).map(|_| GroupBy::Property(key.to_string()))
     }
 
-    pub fn title(self) -> &'static str {
+    /// The name [`GroupBy::from_key`] reads.
+    pub fn key(&self) -> String {
+        match self {
+            GroupBy::Property(key) => format!("{PROPERTY}{key}"),
+            _ => GroupBy::ALL.iter().zip(GroupBy::KEYS).find(|(by, _)| *by == self).map_or("", |(_, k)| k).to_string(),
+        }
+    }
+
+    pub fn title(&self, prj: &Project) -> String {
         tr(match self {
             GroupBy::None => tr_const!("Not grouped"),
             GroupBy::Manufacturer => tr_const!("Manufacturer"),
             GroupBy::ProductGroup => tr_const!("Product group"),
             GroupBy::Structure => tr_const!("Structure"),
             GroupBy::Location => tr_const!("Location"),
+            GroupBy::Property(key) => return properties::def(prj, key).map_or_else(|| key.clone(), |d| d.title_of(key)),
         })
+        .to_string()
     }
 
-    fn by_device(self) -> bool {
-        matches!(self, GroupBy::Structure | GroupBy::Location)
+    /// Whether the devices of a part give the value, which splits its line.
+    fn by_device(&self, prj: &Project) -> bool {
+        match self {
+            GroupBy::Structure | GroupBy::Location => true,
+            GroupBy::Property(key) => properties::def(prj, key).is_none_or(|d| d.class != ObjectClass::Part),
+            _ => false,
+        }
     }
+}
+
+/// The levels `text` names by their keys, separated by commas and the outermost first; `none` is no level.
+pub fn levels(prj: &Project, text: &str) -> Result<Vec<GroupBy>, String> {
+    let mut out = Vec::new();
+    for key in text.split(',').map(str::trim).filter(|k| !k.is_empty()) {
+        let by = GroupBy::from_key(prj, key).ok_or_else(|| tr_fmt!("Unknown property: {}", key))?;
+        if by != GroupBy::None && !out.contains(&by) {
+            out.push(by);
+        }
+    }
+    Ok(out)
 }
 
 /// A part reference of a device that a line counts.
@@ -126,9 +166,16 @@ pub fn amount(n: f32) -> String {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Group {
-    /// Empty when nothing is grouped or the lines have no value for it.
-    pub title: String,
+    /// Its value at each level, the outermost first; empty where the lines have none. No value when nothing is grouped.
+    pub path: Vec<String>,
     pub lines: Vec<Line>,
+}
+
+impl Group {
+    /// Its value at the innermost level; empty when nothing is grouped or the lines have no value for it.
+    pub fn title(&self) -> &str {
+        self.path.last().map_or("", String::as_str)
+    }
 }
 
 /// The parts of the bill of materials, each once. `an` is the analysis of `prj`.
@@ -136,10 +183,15 @@ pub fn parts(prj: &Project, an: &Analysis) -> Vec<String> {
     bom_groups(prj, &an.index, an, &an.ends).into_keys().collect()
 }
 
-/// The lines of the bill of materials in groups: the groups in natural order, the one without a title last, their lines
-/// in the order of the report once position numbers are given, else in natural order.
-/// The quantities of a part over all groups are those of the report. `an` is the analysis of `prj`.
+/// The lines of the bill of materials in groups of one level ([`nested`]). `an` is the analysis of `prj`.
 pub fn groups(prj: &Project, an: &Analysis, by: GroupBy) -> Vec<Group> {
+    nested(prj, an, &[by])
+}
+
+/// The lines of the bill of materials in the innermost groups of the levels `by`: at each level in natural order, the
+/// group without a value last, their lines in the order of the report once position numbers are given, else in natural
+/// order. The quantities of a part over all groups are those of the report. `an` is the analysis of `prj`.
+pub fn nested(prj: &Project, an: &Analysis, by: &[GroupBy]) -> Vec<Group> {
     let bill = bill_of_parts(prj, &an.index, Scope::Project);
     let mut uses: BTreeMap<String, Vec<Use>> = BTreeMap::new();
     for r in bill.iter().filter(|r| !r.is_component()) {
@@ -162,15 +214,18 @@ pub fn groups(prj: &Project, an: &Analysis, by: GroupBy) -> Vec<Group> {
     }
     let numbered = !prj.bill_numbers.is_empty();
     let rank: HashMap<String, usize> = if numbered { numbers::positions(prj, lines.keys()).into_iter().enumerate().map(|(i, (_, part))| (part.clone(), i)).collect() } else { HashMap::new() };
-    let mut out: BTreeMap<String, Vec<Line>> = BTreeMap::new();
+    let mut levels = Levels::new(prj, an, by);
+    // The devices are asked for their properties without a walk through the pages for each.
+    let _kept = levels.devices_asked().then(|| properties::keep_device_symbols(prj));
+    let mut out: BTreeMap<Vec<String>, Vec<Line>> = BTreeMap::new();
     for (part, g) in lines {
         let data = shown_part(prj, &part);
         let uses = uses.remove(&part).unwrap_or_default();
         // The devices of the rows come first, each once for the rows that follow each other.
         let devices = uses.chunk_by(|a, b| a.tag == b.tag).count();
         let mut line = Line { known: data.is_some(), quantity: g.qty, unknown_length: g.open || unknown.contains(&part), uses, components: g.components, ..Default::default() };
-        if let Some(p) = data {
-            line.describe(&p);
+        if let Some(p) = &data {
+            line.describe(p);
         }
         line.others = g.used.into_iter().skip(devices).collect();
         line.others.sort_by(|a, b| natural_cmp(a, b));
@@ -179,21 +234,18 @@ pub fn groups(prj: &Project, an: &Analysis, by: GroupBy) -> Vec<Group> {
         line.position = prj.bill_numbers.numbers.get(&part).copied();
         line.same_position = same.remove(&part).unwrap_or_default();
         line.part = part;
-        if !by.by_device() {
-            let title = match by {
-                GroupBy::Manufacturer => line.manufacturer.clone(),
-                GroupBy::ProductGroup => line.product_group.clone(),
-                _ => String::new(),
-            };
-            out.entry(title).or_default().push(line);
+        let path = levels.of_part(&line, data.as_deref());
+        if !levels.devices_asked() {
+            out.entry(path).or_default().push(line);
             continue;
         }
-        for (title, line) in split(prj, an, by, line) {
-            out.entry(title).or_default().push(line);
+        for (path, line) in split(&mut levels, path, line) {
+            out.entry(path).or_default().push(line);
         }
     }
-    let mut out: Vec<Group> = out.into_iter().map(|(title, lines)| Group { title, lines }).collect();
-    out.sort_by(|a, b| a.title.is_empty().cmp(&b.title.is_empty()).then_with(|| natural_cmp(&a.title, &b.title)));
+    let mut out: Vec<Group> = out.into_iter().map(|(path, lines)| Group { path, lines }).collect();
+    let by_value = |(a, b): (&String, &String)| a.is_empty().cmp(&b.is_empty()).then_with(|| natural_cmp(a, b));
+    out.sort_by(|a, b| a.path.iter().zip(&b.path).map(by_value).find(|o| o.is_ne()).unwrap_or(Ordering::Equal));
     for g in &mut out {
         g.lines.sort_by(|a, b| rank.get(&a.part).cmp(&rank.get(&b.part)).then_with(|| natural_cmp(&a.part, &b.part)));
     }
@@ -240,25 +292,79 @@ pub fn without_device(prj: &Project, bill: &[Group]) -> Vec<Line> {
     out
 }
 
-/// The line in one piece per structure of its devices; what no device needs stays in the piece without one.
-fn split(prj: &Project, an: &Analysis, by: GroupBy, line: Line) -> BTreeMap<String, Line> {
+/// The levels of a grouping with the values of the devices read so far.
+struct Levels<'a> {
+    prj: &'a Project,
+    an: &'a Analysis,
+    /// Each with whether the devices give its value.
+    by: Vec<(&'a GroupBy, bool)>,
+    /// By tag: the values of a device, empty at the levels the part gives.
+    devices: HashMap<String, Vec<String>>,
+}
+
+impl<'a> Levels<'a> {
+    fn new(prj: &'a Project, an: &'a Analysis, by: &'a [GroupBy]) -> Levels<'a> {
+        let by = by.iter().filter(|b| **b != GroupBy::None).map(|b| (b, b.by_device(prj))).collect();
+        Levels { prj, an, by, devices: HashMap::new() }
+    }
+
+    fn devices_asked(&self) -> bool {
+        self.by.iter().any(|(_, device)| *device)
+    }
+
+    /// The values of the part of `line` with the data `p`, empty at the levels its devices give.
+    fn of_part(&self, line: &Line, p: Option<&Part>) -> Vec<String> {
+        let value = |(by, device): &(&GroupBy, bool)| match by {
+            GroupBy::Manufacturer => line.manufacturer.clone(),
+            GroupBy::ProductGroup => line.product_group.clone(),
+            GroupBy::Property(key) if key == "part.number" => line.part.clone(),
+            GroupBy::Property(key) if !device => {
+                let text = p.map(|p| properties::part_field(p, key)).unwrap_or_default();
+                one_line(&properties::def(self.prj, key).map_or(text.clone(), |d| d.format(&text)))
+            }
+            _ => String::new(),
+        };
+        self.by.iter().map(value).collect()
+    }
+
+    /// The path of the group for the device `tag` with a part of the values `part`.
+    fn path(&mut self, part: &[String], tag: &str) -> Vec<String> {
+        if !self.devices.contains_key(tag) {
+            let value = |(by, device): &(&GroupBy, bool)| match by {
+                GroupBy::Structure | GroupBy::Location => place(self.prj, self.an, by, tag),
+                GroupBy::Property(key) if *device => one_line(&properties::display(self.prj, &Object::Device(tag.to_string()), key)),
+                _ => String::new(),
+            };
+            let values = self.by.iter().map(value).collect();
+            self.devices.insert(tag.to_string(), values);
+        }
+        part.iter().zip(&self.devices[tag]).map(|(part, device)| if part.is_empty() { device.clone() } else { part.clone() }).collect()
+    }
+}
+
+/// A value as the title of a group: on one line.
+fn one_line(text: &str) -> String {
+    text.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// The line in one piece per group of its devices. `part`: the values of its part; what no device needs stays in the
+/// piece with these alone.
+fn split(levels: &mut Levels, part: Vec<String>, line: Line) -> BTreeMap<Vec<String>, Line> {
     let total: f32 = line.quantity;
-    let mut out: BTreeMap<String, Line> = BTreeMap::new();
+    let mut out: BTreeMap<Vec<String>, Line> = BTreeMap::new();
     let data = Line { quantity: 0.0, unknown_length: false, uses: Vec::new(), others: Vec::new(), components: Vec::new(), ..line.clone() };
     let mut counted = 0.0;
     for u in line.uses {
-        let piece = out.entry(place(prj, an, by, &u.tag)).or_insert_with(|| data.clone());
+        let piece = out.entry(levels.path(&part, &u.tag)).or_insert_with(|| data.clone());
         piece.quantity += u.quantity;
         counted += u.quantity;
         piece.uses.push(u);
     }
-    if !line.others.is_empty() || out.is_empty() {
-        let piece = out.entry(String::new()).or_insert(data);
-        let rest = total - counted;
-        // Not the rounding of a sum.
-        if rest.abs() > 1e-3 {
-            piece.quantity += rest;
-        }
+    // Not the rounding of a sum.
+    let rest = Some(total - counted).filter(|r| r.abs() > 1e-3);
+    if !line.others.is_empty() || out.is_empty() || rest.is_some() {
+        let piece = out.entry(part).or_insert(data);
+        piece.quantity += rest.unwrap_or_default();
         piece.unknown_length = line.unknown_length;
         piece.others = line.others;
     }
@@ -269,7 +375,7 @@ fn split(prj: &Project, an: &Analysis, by: GroupBy, line: Line) -> BTreeMap<Stri
 }
 
 /// The structure or the location of a device: of its tag, completed by the structure around its first symbol.
-fn place(prj: &Project, an: &Analysis, by: GroupBy, tag: &str) -> String {
+fn place(prj: &Project, an: &Analysis, by: &GroupBy, tag: &str) -> String {
     let at = an.index.devices.get(tag).and_then(|d| d.mains.first().or_else(|| d.others.first()).or_else(|| d.auxs.first()).or_else(|| d.overviews.first()));
     let page = at.and_then(|l| Some((prj.pages.get(l.page)?, l.pos)));
     let dt = Dt::parse(&page.map_or_else(|| tag.to_string(), |(page, pos)| structure::complete_at(page, pos, tag)));

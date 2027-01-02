@@ -1894,7 +1894,7 @@ main (default), supplementary or functional	main（默认）, supplementary 或 
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm、in（小数英寸）或 fraction（带分数的英寸，精确到 1/16）
 mounted, problem or open	mounted, problem 或 open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond 或 accessory
-none (default), manufacturer, product_group, structure or location of the devices	none（默认）、manufacturer、product_group、设备的 structure 或 location
+none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none（默认）、manufacturer、product_group、设备的 structure 或 location，或部件或设备属性的键 (part.supplier)；多个层级用逗号分隔，最外层在前 (location,manufacturer)
 numbers or letters	numbers 或 letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel（在屋面挂钩上）、tilted（倾斜）或 east_west（东西向，平屋顶）；地面安装：ground（在立柱上）
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section（默认：每个分节编号一次）或 per_designation (&EFS/1 和 &EMA/1)

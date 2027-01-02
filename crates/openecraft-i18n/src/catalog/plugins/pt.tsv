@@ -1920,7 +1920,7 @@ main (default), supplementary or functional	main (padrão), supplementary ou fun
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (polegadas decimais) ou fraction (polegadas com frações até 1/16)
 mounted, problem or open	mounted, problem ou open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond ou accessory
-none (default), manufacturer, product_group, structure or location of the devices	none (padrão), manufacturer, product_group, structure ou location dos dispositivos
+none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (padrão), manufacturer, product_group, structure ou location dos dispositivos, ou a chave de uma propriedade do artigo ou do dispositivo (part.supplier); vários níveis separados por vírgulas, o mais externo primeiro (location,manufacturer)
 numbers or letters	numbers ou letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (sobre ganchos de telhado), tilted (inclinado) ou east_west (leste-oeste, telhados planos); no solo: ground (sobre estacas)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (padrão: um número uma vez por seção) ou per_designation (&EFS/1 e &EMA/1)

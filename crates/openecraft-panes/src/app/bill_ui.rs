@@ -1,17 +1,21 @@
-//! Bill of materials pane (F13.13): every part of the project with its quantity, grouped, with the devices
+//! Bill of materials pane (F13.13): every part of the project with its quantity, as a tree of groups, with the devices
 //! that need it; quantities and position numbers are changed and parts replaced from here. It also lists the parts
 //! of the project without a device, to drag onto a page.
 
+use super::devices_pane::header;
+use super::properties_ui::key_picker;
 use super::remote_ui::kept;
 use crate::jobs::Job;
 use crate::session::Session;
-use egui::RichText;
+use egui::collapsing_header::CollapsingState;
+use egui::{Id, RichText};
 use openecraft_analysis::bill::numbers::{restart_key, restart_title, Numbering, SortBy, MAX_NUMBER, MAX_STEP, RESTARTS};
-use openecraft_analysis::bill::{amount, groups, without_device, GroupBy, Line, Use};
+use openecraft_analysis::bill::{amount, nested, without_device, GroupBy, Line, Use};
 use openecraft_api::Plugins;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::collab::ReadOnly;
 use openecraft_core::model::Project;
+use openecraft_core::properties::ObjectClass;
 use openecraft_i18n::{lang, tr, tr_fmt, with_lang, Lang};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::part_editor::drag_row;
@@ -43,12 +47,27 @@ impl BillUi {
 }
 
 /// What the rows were made of: the state of the project, its analysis, the grouping and the language.
-type Of = (u64, u64, GroupBy, Lang);
+type Of = (u64, u64, Vec<GroupBy>, Lang);
 
-/// The lines of the bill and the parts of the project without a device.
+/// The lines of the bill, their groups and the parts of the project without a device.
 struct Made {
     rows: Vec<Row>,
+    nodes: Vec<Node>,
+    /// The levels of the grouping as the title of their column.
+    title: String,
     spare: Vec<Row>,
+}
+
+/// A group of the tree. They come as they are shown, each before the groups in it.
+struct Node {
+    /// Open or folded is kept under it.
+    id: Id,
+    depth: usize,
+    /// The group around it.
+    above: Option<usize>,
+    title: String,
+    /// The title with the number of its rows the filter keeps, indented for the width of its column.
+    label: String,
 }
 
 /// The key of the table: the grouping, and whether it has the column of the position numbers.
@@ -57,14 +76,17 @@ type TableKey = (&'static str, Option<usize>, bool);
 /// The bill of one project.
 #[derive(Default)]
 struct Bill {
-    by: GroupBy,
+    /// The levels of the grouping, the outermost first; none: not grouped.
+    by: Vec<GroupBy>,
     filter: String,
     rows: Vec<Row>,
+    nodes: Vec<Node>,
+    title: String,
     /// The parts without a device, and whether they are shown instead of the bill.
     spare: Vec<Row>,
     unplaced: bool,
     /// What `rows` are grouped by, until those of `by` are made.
-    grouped: GroupBy,
+    grouped: Vec<GroupBy>,
     /// Whether a row has a position number.
     numbered: bool,
     /// How the menu *Position numbers* gives them, and whether it gives those anew that are there.
@@ -76,6 +98,10 @@ struct Bill {
     /// The rows shown as they are sorted, and what this was made of.
     order: Vec<usize>,
     order_of: Option<(Option<Of>, String, Option<Sort>, bool)>,
+    /// The lines of the table: the rows of `order` in the open groups; from the number of the rows on, the groups.
+    lines: Vec<usize>,
+    /// `order` or what is folded changed since the lines were made.
+    stale: bool,
     /// The line whose devices are shown: title of the group and part.
     selected: Option<(String, String)>,
     /// The quantity being dragged: device, id of the part reference and value.
@@ -84,8 +110,9 @@ struct Bill {
 
 /// A line with the texts of its cells that are put together.
 struct Row {
-    /// The place of its group.
+    /// The place of its group among the nodes.
     at: usize,
+    /// The titles of its group and those around it.
     group: String,
     position: String,
     quantity: String,
@@ -111,15 +138,15 @@ impl Col {
     const SPARE: [Col; 4] = [Col::Part, Col::Type, Col::Manufacturer, Col::Description];
 
     /// The columns while the lines are grouped by `by`; that of the positions once there are numbers.
-    fn of(by: GroupBy, numbered: bool) -> Vec<Col> {
+    fn of(by: &[GroupBy], numbered: bool) -> Vec<Col> {
         let all = [Col::Group, Col::Position, Col::Quantity, Col::Unit, Col::Part, Col::Type, Col::Manufacturer, Col::Description, Col::Devices];
-        let left_out = |c: &Col| *c == Col::Group && by == GroupBy::None || *c == Col::Position && !numbered || *c == Col::Manufacturer && by == GroupBy::Manufacturer;
+        let left_out = |c: &Col| *c == Col::Group && by.is_empty() || *c == Col::Position && !numbered || *c == Col::Manufacturer && by.contains(&GroupBy::Manufacturer);
         all.into_iter().filter(|c| !left_out(c)).collect()
     }
 
-    fn column(self, by: GroupBy) -> Column {
+    fn column(self, group: &str) -> Column {
         match self {
-            Col::Group => Column::new("group", by.title()),
+            Col::Group => Column::new("group", group).min(110.0),
             Col::Position => Column::new("position", tr("Pos")).min(40.0),
             Col::Quantity => Column::new("quantity", tr("Quantity")).min(60.0),
             Col::Unit => Column::new("unit", tr("Unit")).min(40.0),
@@ -135,7 +162,8 @@ impl Col {
 impl Row {
     fn text(&self, col: Col) -> &str {
         match col {
-            Col::Group => &self.group,
+            // Its group is the line above.
+            Col::Group => "",
             Col::Position => &self.position,
             Col::Quantity => &self.quantity,
             Col::Unit => &self.line.unit,
@@ -158,12 +186,25 @@ fn listed<'a>(names: impl Iterator<Item = &'a str>) -> String {
     if more > 0 { format!("{text}, … (+{more})") } else { text }
 }
 
-fn made(prj: &Project, an: &Analysis, by: GroupBy) -> Made {
-    let groups = groups(prj, an, by);
+/// `root`: what the ids of the groups are made from.
+fn made(prj: &Project, an: &Analysis, by: &[GroupBy], root: Id) -> Made {
+    let groups = nested(prj, an, by);
     let spare = without_device(prj, &groups).into_iter().map(|line| Row { at: 0, group: String::new(), position: String::new(), quantity: String::new(), devices: String::new(), line }).collect();
     let mut rows = Vec::new();
-    for (at, g) in groups.into_iter().enumerate() {
-        let group = if g.title.is_empty() { tr("No value").to_string() } else { g.title };
+    let mut nodes: Vec<Node> = Vec::new();
+    // The values of the group before, each with its node.
+    let mut path: Vec<(String, usize)> = Vec::new();
+    for g in groups {
+        path.truncate(path.iter().zip(&g.path).take_while(|(before, value)| before.0 == **value).count());
+        for value in &g.path[path.len()..] {
+            let above = path.last().map(|p| p.1);
+            let id = above.map_or(root, |n| nodes[n].id).with(value);
+            let title = if value.is_empty() { tr("No value").to_string() } else { value.clone() };
+            nodes.push(Node { id, depth: path.len(), above, title, label: String::new() });
+            path.push((value.clone(), nodes.len() - 1));
+        }
+        let at = path.last().map_or(0, |p| p.1);
+        let group = path.iter().map(|p| nodes[p.1].title.as_str()).collect::<Vec<_>>().join(" › ");
         rows.extend(g.lines.into_iter().map(|line| Row {
             at,
             group: group.clone(),
@@ -173,34 +214,48 @@ fn made(prj: &Project, an: &Analysis, by: GroupBy) -> Made {
             line,
         }));
     }
-    Made { rows, spare }
+    Made { rows, nodes, title: by.iter().map(|b| b.title(prj)).collect::<Vec<_>>().join(" › "), spare }
+}
+
+/// Whether a group is open, as it is at first.
+fn is_open(ctx: &egui::Context, id: Id) -> bool {
+    CollapsingState::load_with_default_open(ctx, id, true).is_open()
+}
+
+/// Where the grouping chosen last is kept for the user, as the widths of the columns are.
+fn grouping_id() -> Id {
+    Id::unique("bill_grouping")
 }
 
 impl Bill {
     /// Takes the rows that are ready, and has new ones made beside the window when they are not of the project as it is
     /// now: one job at a time, not while the mouse is down or the project is ahead of its analysis. Until then the
     /// earlier rows stay. Answers whether the rows are those of now.
-    fn refresh(&mut self, ctx: &egui::Context, session: &Session) -> bool {
-        let done = self.job.as_ref().and_then(|(of, job)| Some((*of, job.take()?)));
+    fn refresh(&mut self, ctx: &egui::Context, session: &Session, project: u32) -> bool {
+        let done = self.job.as_ref().and_then(|(of, job)| Some((of.clone(), job.take()?)));
         if let Some((of, made)) = done {
-            (self.job, self.of) = (None, Some(of));
+            self.job = None;
             match made {
-                Ok(Made { rows, spare }) => {
+                Ok(Made { rows, nodes, title, spare }) => {
                     self.numbered = rows.iter().any(|r| r.line.position.is_some());
-                    (self.rows, self.spare, self.grouped, self.failed) = (rows, spare, of.2, None);
+                    (self.rows, self.nodes, self.title, self.spare) = (rows, nodes, title, spare);
+                    (self.grouped, self.failed) = (of.2.clone(), None);
                 }
                 Err(e) => self.failed = Some(e),
             }
+            self.of = Some(of);
         }
         let an = &session.analysis;
-        let of = (session.prj.generation(), an.id, self.by, lang());
-        if self.of == Some(of) {
+        let of = (session.prj.generation(), an.id, self.by.clone(), lang());
+        if self.of.as_ref() == Some(&of) {
             return true;
         }
         let settled = an.id != 0 && session.analysis_current() && !an.behind && !session.has_open_ops();
         if self.job.is_none() && settled && !ctx.input(|i| i.pointer.any_down()) {
             let (prj, an) = (Project::clone(&session.prj), an.copy());
-            let work = move || with_lang(of.3, || made(&prj, &an, of.2));
+            let (by, lang) = (self.by.clone(), of.3);
+            let root = Id::unique(("bill_group", project, by.iter().map(GroupBy::key).collect::<Vec<_>>()));
+            let work = move || with_lang(lang, || made(&prj, &an, &by, root));
             self.job = Some((of, Job::start(tr("Bill of materials").to_string(), ctx, work)));
         }
         false
@@ -208,7 +263,7 @@ impl Bill {
 
     /// Filters and sorts the rows anew when they, the filter or the sorting changed. The groups stay together.
     fn sort_rows(&mut self, cols: &[Col], sort: Option<Sort>) {
-        let of = (self.of, self.filter.clone(), sort, self.unplaced);
+        let of = (self.of.clone(), self.filter.clone(), sort, self.unplaced);
         if self.order_of.as_ref() == Some(&of) {
             return;
         }
@@ -222,22 +277,101 @@ impl Bill {
                 _ => rows[a].at.cmp(&rows[b].at).then_with(|| sort.compare(rows[a].text(col), rows[b].text(col))),
             });
         }
-        (self.order, self.order_of) = (order, Some(of));
+        (self.order, self.order_of, self.stale) = (order, Some(of), true);
+        if !self.in_groups() {
+            return;
+        }
+        let mut counts = vec![0; self.nodes.len()];
+        for &i in &self.order {
+            self.around(self.rows[i].at).for_each(|n| counts[n] += 1);
+        }
+        for (n, count) in self.nodes.iter_mut().zip(counts) {
+            n.label = format!("{}{} ({count})", "     ".repeat(n.depth + 1), n.title);
+        }
+    }
+
+    /// Whether the table is a tree now.
+    fn in_groups(&self) -> bool {
+        !self.unplaced && !self.nodes.is_empty()
+    }
+
+    /// The group `node` and those around it, the innermost first.
+    fn around(&self, node: usize) -> impl Iterator<Item = usize> + '_ {
+        std::iter::successors(Some(node), move |&n| self.nodes[n].above)
+    }
+
+    /// The lines of the table: each group before its first row, without what is in a folded one.
+    fn tree(&self, ctx: &egui::Context) -> Vec<usize> {
+        if !self.in_groups() {
+            return self.order.clone();
+        }
+        // Whether the rows of a group show.
+        let mut open: Vec<bool> = Vec::with_capacity(self.nodes.len());
+        for n in &self.nodes {
+            let shown = n.above.is_none_or(|above| open[above]);
+            open.push(shown && is_open(ctx, n.id));
+        }
+        let (mut out, mut begun) = (Vec::new(), vec![false; self.nodes.len()]);
+        for &i in &self.order {
+            let at = self.rows[i].at;
+            let new: Vec<usize> = self.around(at).take_while(|&n| !begun[n]).collect();
+            for n in new.into_iter().rev() {
+                begun[n] = true;
+                if self.nodes[n].above.is_none_or(|above| open[above]) {
+                    out.push(self.rows.len() + n);
+                }
+            }
+            if open[at] {
+                out.push(i);
+            }
+        }
+        out
+    }
+
+    /// A group was opened or folded; `all`: the groups in this one are to open too.
+    fn refold(&mut self, ctx: &egui::Context, all: Option<Id>) {
+        self.stale = true;
+        ctx.request_repaint();
+        let Some(at) = all.and_then(|id| self.nodes.iter().position(|n| n.id == id)) else { return };
+        let depth = self.nodes[at].depth;
+        for n in self.nodes[at + 1..].iter().take_while(|n| n.depth > depth) {
+            let mut state = CollapsingState::load_with_default_open(ctx, n.id, true);
+            state.set_open(true);
+            state.store(ctx);
+        }
     }
 
     /// The columns of what is shown and the key of its table, with the rows filtered and sorted for it.
     fn arrange(&mut self, ui: &egui::Ui) -> (Vec<Col>, Vec<Column>, TableKey) {
-        let cols = if self.unplaced { Col::SPARE.to_vec() } else { Col::of(self.grouped, self.numbered) };
-        let columns: Vec<Column> = cols.iter().map(|c| c.column(self.grouped)).collect();
-        let by = GroupBy::ALL.iter().position(|b| *b == self.grouped).filter(|_| !self.unplaced);
+        let cols = if self.unplaced { Col::SPARE.to_vec() } else { Col::of(&self.grouped, self.numbered) };
+        let columns: Vec<Column> = cols.iter().map(|c| c.column(&self.title)).collect();
+        // One set of widths for all groupings that are no quick pick.
+        let by = match self.grouped.as_slice() {
+            [] => 0,
+            [one] => GroupBy::ALL.iter().position(|b| b == one).unwrap_or(GroupBy::ALL.len()),
+            _ => GroupBy::ALL.len(),
+        };
+        let by = Some(by).filter(|_| !self.unplaced);
         let key = ("bill", by, self.numbered && !self.unplaced);
         self.sort_rows(&cols, Table::new(ui, key, &columns).sort());
+        if std::mem::take(&mut self.stale) {
+            self.lines = self.tree(ui.ctx());
+        }
         (cols, columns, key)
     }
 
     /// The rows [`Bill::order`] is of.
     fn shown(&self) -> &[Row] {
         if self.unplaced { &self.spare } else { &self.rows }
+    }
+
+    /// The text of a line of the table in a column.
+    fn text(&self, line: usize, col: Col) -> &str {
+        match self.shown().get(line) {
+            Some(row) => row.text(col),
+            None if col == Col::Group => &self.nodes[line - self.shown().len()].label,
+            None => "",
+        }
     }
 
     /// The selected line among those shown; grouped otherwise, the first of its part. A part without a device has nothing
@@ -308,9 +442,18 @@ enum Change {
 
 /// Draws the bill of the project in the window `project`. `sections`: the working sections that keep devices.
 pub fn bill_pane(session: &mut Session, plugins: &Plugins, st: &mut BillUi, project: u32, view_only: bool, sections: &[Arc<ReadOnly>], ui: &mut egui::Ui) -> BillOut {
-    let st = st.projects.entry(project).or_default();
+    let st = st.projects.entry(project).or_insert_with(|| {
+        let keys = ui.data_mut(|d| d.get_persisted::<Vec<String>>(grouping_id())).unwrap_or_default();
+        Bill { by: keys.iter().filter_map(|key| GroupBy::from_key(&session.prj, key)).collect(), ..Default::default() }
+    });
+    // A property of the user may be gone.
+    st.by.retain(|by| *by != GroupBy::None && GroupBy::from_key(&session.prj, &by.key()).is_some());
     let mut out = BillOut::default();
-    let current = st.refresh(ui.ctx(), session);
+    if grouping(ui, &mut st.by, &session.prj) {
+        let keys: Vec<String> = st.by.iter().map(GroupBy::key).collect();
+        ui.data_mut(|d| d.insert_persisted(grouping_id(), keys));
+    }
+    let current = st.refresh(ui.ctx(), session, project);
     st.arrange(ui);
     let can = Can::new(plugins, view_only, sections);
     if let Some((command, args)) = toolbar(ui, st, current, &can) {
@@ -338,8 +481,10 @@ pub fn bill_pane(session: &mut Session, plugins: &Plugins, st: &mut BillUi, proj
         st.dragged = None;
     }
     let table = Table::new(ui, key, &columns);
-    if let Some(i) = lines(ui, st, table, &cols, selected, &can, &mut out).filter(|_| !st.unplaced) {
-        st.selected = Some((st.rows[i].group.clone(), st.rows[i].line.part.clone()));
+    match lines(ui, st, table, &cols, selected, &can, &mut out) {
+        Some(Hit::Row(i)) if !st.unplaced => st.selected = Some((st.rows[i].group.clone(), st.rows[i].line.part.clone())),
+        Some(Hit::Fold(all)) => st.refold(ui.ctx(), all),
+        _ => {}
     }
     // The field shows what was set until the new rows are there.
     let set = match done {
@@ -355,17 +500,43 @@ pub fn bill_pane(session: &mut Session, plugins: &Plugins, st: &mut BillUi, proj
     out
 }
 
+/// The levels of the grouping: one of the usual ones at each, or a property; whether they were changed.
+fn grouping(ui: &mut egui::Ui, by: &mut Vec<GroupBy>, prj: &Project) -> bool {
+    let before = by.clone();
+    openecraft_ui::ui_kit::toolbar(ui, |ui| {
+        ui.horizontal_wrapped(|ui| {
+            ui.label(tr("Group by"));
+            for n in 0..=before.len() {
+                let now = before.get(n).unwrap_or(&GroupBy::None);
+                let text = if n > 0 && *now == GroupBy::None { tr("Then by…").to_string() } else { now.title(prj) };
+                egui::ComboBox::from_id_salt(("bill_by", n)).selected_text(text).show_ui(ui, |ui| {
+                    for pick in GroupBy::ALL.into_iter().filter(|p| p == now || !before.contains(p)) {
+                        let title = if n > 0 && pick == GroupBy::None { tr("Remove").to_string() } else { pick.title(prj) };
+                        // There is nothing to remove yet.
+                        if n > 0 && n == before.len() && pick == GroupBy::None || !ui.selectable_label(pick == *now, title).clicked() {
+                            continue;
+                        }
+                        match before.len() > n {
+                            true if pick == GroupBy::None => _ = by.remove(n),
+                            true => by[n] = pick,
+                            false if pick != GroupBy::None => by.push(pick),
+                            false => {}
+                        }
+                    }
+                });
+            }
+            let property = key_picker(ui, prj, &[ObjectClass::Device, ObjectClass::Part], false, tr("➕ Property")).map(GroupBy::Property);
+            by.extend(property.filter(|p| !before.contains(p)));
+        });
+    });
+    *by != before
+}
+
 /// The grouping, the filter and the menu of the position numbers; the command it asks for with its arguments.
 fn toolbar(ui: &mut egui::Ui, st: &mut Bill, current: bool, can: &Can<'_>) -> Option<(&'static str, Value)> {
     let mut asked = None;
     openecraft_ui::ui_kit::toolbar(ui, |ui| {
         ui.horizontal_wrapped(|ui| {
-            ui.label(tr("Group by"));
-            egui::ComboBox::from_id_salt("bill_by").selected_text(st.by.title()).show_ui(ui, |ui| {
-                for by in GroupBy::ALL {
-                    ui.selectable_value(&mut st.by, by, by.title());
-                }
-            });
             ui.add(egui::TextEdit::singleline(&mut st.filter).hint_text(tr("Filter")).desired_width(160.0));
             let button = egui::Button::new(tr("Position numbers"));
             let r = ui.add_enabled(can.number.is_none() && !st.rows.is_empty(), button).on_disabled_hover_text(can.number.as_deref().unwrap_or(tr("Nothing to show.")));
@@ -426,20 +597,37 @@ fn numbering_menu(ui: &mut egui::Ui, st: &mut Bill) -> Option<(&'static str, Val
     asked
 }
 
-/// The table of the lines; the one that was clicked.
-fn lines(ui: &mut egui::Ui, st: &Bill, mut table: Table<'_>, cols: &[Col], selected: Option<usize>, can: &Can<'_>, out: &mut BillOut) -> Option<usize> {
-    let texts = |col: usize| st.order.iter().take(500).map(|&i| st.shown()[i].text(cols[col])).collect::<Vec<&str>>();
+/// What was clicked in the table.
+enum Hit {
+    Row(usize),
+    /// A group, which is open now or folded; with its id, all groups in it are to open.
+    Fold(Option<Id>),
+}
+
+/// The table of the lines; what was clicked.
+fn lines(ui: &mut egui::Ui, st: &Bill, mut table: Table<'_>, cols: &[Col], selected: Option<usize>, can: &Can<'_>, out: &mut BillOut) -> Option<Hit> {
+    let texts = |col: usize| st.lines.iter().take(500).map(|&i| st.text(i, cols[col])).collect::<Vec<&str>>();
     if table.fit_all_requested() {
         table.fit_all_content(ui, texts);
     } else if let Some(col) = table.auto_size_column() {
         table.fit_content(ui, col, texts(col));
     }
-    let mut order = st.order.clone();
+    let mut order = st.lines.clone();
     table.hold_order(ui, &mut order);
     let mut clicked = None;
     table.show(ui, order.len(), |_, _| {}, |row_ui, mut row| {
         let i = order[row.index()];
-        let r = &st.shown()[i];
+        let Some(r) = st.shown().get(i) else {
+            let node = &st.nodes[i - st.shown().len()];
+            for &col in cols {
+                row.col(|ui| {
+                    if let Some(all) = (col == Col::Group).then(|| group_cell(ui, node)).flatten() {
+                        clicked = Some(Hit::Fold(all));
+                    }
+                });
+            }
+            return;
+        };
         row.set_selected(selected == Some(i));
         let menu = row_menu::begin(row_ui, ("bill", &r.group, &r.line.part));
         for &col in cols {
@@ -461,13 +649,23 @@ fn lines(ui: &mut egui::Ui, st: &Bill, mut table: Table<'_>, cols: &[Col], selec
                 }
                 let shown = if r.line.alike.is_empty() && r.line.same_position.is_empty() { RichText::new(text) } else { RichText::new(text).color(ui.visuals().warn_fg_color) };
                 if part_cell(ui.selectable_label(selected == Some(i), shown), &r.line, can, out) {
-                    clicked = Some(i);
+                    clicked = Some(Hit::Row(i));
                 }
             });
         }
         menu.end_at(row_ui, &[row.response().rect]);
     });
     clicked
+}
+
+/// The header of a group in its cell; `Some` when it was opened or folded, with its id to open all in it.
+fn group_cell(ui: &mut egui::Ui, node: &Node) -> Option<Option<Id>> {
+    let rect = ui.max_rect();
+    let rect = rect.with_min_x((rect.left() + node.depth as f32 * ui.spacing().indent).min(rect.right()));
+    let open = is_open(ui.ctx(), node.id);
+    let (r, changed) = header(ui, rect, node.id, open, true, RichText::new(node.label.trim_start()).strong().into());
+    r.on_hover_text(&node.title);
+    changed
 }
 
 /// The entries of the menu of a line and what its part number tells; whether it was clicked.

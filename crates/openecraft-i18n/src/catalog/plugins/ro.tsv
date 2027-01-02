@@ -1919,7 +1919,7 @@ main (default), supplementary or functional	main (implicit), supplementary sau f
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (inci zecimali) sau fraction (inci cu fracții până la 1/16)
 mounted, problem or open	mounted, problem sau open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond sau accessory
-none (default), manufacturer, product_group, structure or location of the devices	none (implicit), manufacturer, product_group, structure sau location ale dispozitivelor
+none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (implicit), manufacturer, product_group, structure sau location ale dispozitivelor, sau cheia unei proprietăți a articolului sau a dispozitivului (part.supplier); mai multe niveluri separate prin virgule, cel exterior primul (location,manufacturer)
 numbers or letters	numbers sau letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (pe cârlige de acoperiș), tilted (înclinat) sau east_west (est-vest, acoperișuri plate); la sol: ground (pe stâlpi)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (implicit: un număr o dată pe secțiune) sau per_designation (&EFS/1 și &EMA/1)

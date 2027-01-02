@@ -3525,6 +3525,7 @@ The year of the room is calculated sky patch by sky patch	部屋の年は天空�
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	敷地の年間気象: 気象ファイル(EPW)から読み込むか、その場所の典型的な日で作るか、再び取り除きます
 Their places, sizes and busbars are set in the Buildings pane.	位置、寸法、ブスバーは建物ペインで設定します。
 Theme	テーマ
+Then by…	次のレベル…
 There are several planned devices {} in the segment: change the tag of one of them	セグメントに計画済みデバイス {} が複数あります。いずれかのタグを変更してください
 There are several segments {}: rename one of them	セグメント {} が複数あります。いずれかの名前を変更してください
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	これらのアスペクトはページに残り、その機器に継承されますが、ページの完全名、相互参照、ページ番号には含まれません

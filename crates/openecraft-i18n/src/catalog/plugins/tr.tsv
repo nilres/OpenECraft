@@ -2009,7 +2009,7 @@ main (default), supplementary or functional	main (varsayılan), supplementary ve
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (ondalık inç) veya fraction (1/16'ya kadar kesirli inç)
 mounted, problem or open	mounted, problem veya open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond veya accessory
-none (default), manufacturer, product_group, structure or location of the devices	none (varsayılan), manufacturer, product_group, cihazların structure veya location değeri
+none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (varsayılan), manufacturer, product_group, cihazların structure veya location değeri ya da parçanın veya cihazın bir özelliğinin anahtarı (part.supplier); birden çok düzey virgülle ayrılır, en dıştaki önce (location,manufacturer)
 numbers or letters	numbers veya letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (çatı kancaları üzerinde), tilted (eğimli) veya east_west (doğu-batı, düz çatılar); arazi tipi: ground (direkler üzerinde)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (varsayılan: bölüm başına bir kez numara) veya per_designation (&EFS/1 ve &EMA/1)

@@ -1894,7 +1894,7 @@ main (default), supplementary or functional	main (既定)、supplementary また
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm、in（小数インチ）または fraction（1/16 までの分数インチ）
 mounted, problem or open	mounted、problem または open
 node, segment, place, outline, bond or accessory	node、segment、place、outline、bond または accessory
-none (default), manufacturer, product_group, structure or location of the devices	none (既定)、manufacturer、product_group、デバイスの structure または location
+none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (既定)、manufacturer、product_group、デバイスの structure または location、または部品かデバイスのプロパティのキー (part.supplier)。複数のレベルは外側から順にコンマで区切ります (location,manufacturer)
 numbers or letters	numbers または letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (屋根フック上)、tilted (傾斜) または east_west (東西、陸屋根)。野立て：ground (杭の上)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (既定: セクションごとに 1 回番号を付ける) または per_designation (&EFS/1 と &EMA/1)

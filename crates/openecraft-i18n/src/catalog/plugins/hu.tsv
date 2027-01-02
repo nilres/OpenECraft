@@ -1919,7 +1919,7 @@ main (default), supplementary or functional	main (alapértelmezett), supplementa
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (tizedes hüvelyk) vagy fraction (hüvelyk törtekkel 1/16-ig)
 mounted, problem or open	mounted, problem vagy open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond vagy accessory
-none (default), manufacturer, product_group, structure or location of the devices	none (alapértelmezett), manufacturer, product_group, a készülékek structure vagy location értéke
+none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (alapértelmezett), manufacturer, product_group, a készülékek structure vagy location értéke, vagy az alkatrész vagy a készülék egy tulajdonságának kulcsa (part.supplier); több szint vesszővel elválasztva, a legkülső elöl (location,manufacturer)
 numbers or letters	numbers vagy letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (tetőkampókon), tilted (döntve) vagy east_west (kelet-nyugat, lapostetők); szabadföldi: ground (oszlopokon)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (alapértelmezett: szakaszonként egyszer egy szám) vagy per_designation (&EFS/1 és &EMA/1)
