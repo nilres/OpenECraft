@@ -1313,7 +1313,7 @@ impl App {
                             *t = on.to_string();
                         }
                     } else {
-                        ui.add(egui::TextEdit::singleline(t).hint_text(text(&p.help)).desired_width(320.0));
+                        ui.add(egui::TextEdit::singleline(t).password(p.name == "password").hint_text(text(&p.help)).desired_width(320.0));
                     }
                     ui.end_row();
                 }
