@@ -66,7 +66,7 @@ ermittelt hat, ermittelt er neu.
 **Regeln für die Verdrahtungsreihenfolge**: *Verdrahtungsreihenfolge von Netzen* in *Verbindungen › Leitungskreuzungen…* (`wiring_rules`) sagt, wie ein Netz
 ohne gezeichnete Ziele verdrahtet wird. Es zählt die erste Regel für die Art und den Namen seines Potenzials: *Einer nach dem anderen* mit den kürzesten
 Leitungen, *Alle vom ersten* oder *Wie gezeichnet*, was das Netz lässt, wie es ist, etwa einen Sicherheitskreis, dessen Reihenfolge zur Auslegung gehört.
-*Erstes Betriebsmittel* nennt das Betriebsmittel, von dem es ausgeht, etwa die Schiene des Schutzleiters `-XPE*`; *Je Gehäuse* hält die Betriebsmittel eines
+*Erstes Betriebsmittel* nennt das Betriebsmittel, von dem es ausgeht, etwa die Schiene des Schutzleiters `-XPE*` (mit oder ohne seine Struktur); *Je Gehäuse* hält die Betriebsmittel eines
 Gehäuses zusammen, damit wenige Leitungen es verlassen. *Nach den Regeln* in *Verdrahtungsreihenfolge* wendet sie auf ein Netz an, `order_wiring` auf alle.
 Die Prüfung *Verdrahtungsreihenfolge von Netzen* meldet ein Netz, dessen Reihenfolge sich nicht ermitteln lässt, zum Beispiel weil ein Betriebsmittel nicht
 platziert ist. Eine einmal ermittelte Reihenfolge bleibt, wenn Betriebsmittel verschoben werden, bis sie neu ermittelt wird; auf einer freigegebenen Seite
