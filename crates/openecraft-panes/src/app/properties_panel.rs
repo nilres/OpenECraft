@@ -890,9 +890,11 @@ impl PropertiesState<'_> {
                             }
                             ui.end_row();
                         }
-                        if ops::search_direction(&self.session.prj, pi).is_some() && !linked && openecraft_core::adoption::can_adopt(&self.session.prj, pi, &s) {
+                        if (ops::search_direction(&self.session.prj, pi).is_some() || ops::SearchMode::of(&self.session.prj, &s) == ops::SearchMode::BoxesOnly) && !linked && openecraft_core::adoption::can_adopt(&self.session.prj, pi, &s) {
                             ui.label("");
-                            if s.adopted {
+                            if openecraft_core::adoption::finds_none(&self.session.prj, pi, &s) {
+                                ui.colored_label(crate::style::warning(), tr("No neighbour to adopt the tag from; it keeps the one it had"));
+                            } else if s.adopted {
                                 ui.weak(tr("Adopted from the neighbour")).on_hover_text(tr("The tag of the nearest function in the search direction; moved, it adopts again. A typed tag is its own and stays."));
                             } else if ui.small_button(tr("Adopt tag")).on_hover_text(tr("Takes the tag of the nearest function in the search direction, now and whenever it is moved")).clicked() {
                                 out.steps.push(Step::AdoptTag { symbol: s.id });
@@ -957,6 +959,16 @@ impl PropertiesState<'_> {
                         out.steps.push(Step::FunctionDefinition { symbol: s.id, key });
                     }
                     ui.end_row();
+                    if openecraft_core::functions::primary_partner(&self.session.prj, &s, 0).is_some() && self.session.prj.function_of(&s).conductor_can_pass() {
+                        ui.label(tr("Primary"));
+                        let mut passes = self.session.prj.function_of(&s).conductor_passes();
+                        let hint = tr("The conductor runs through the current transformer in one piece: the connection goes from the device before it to the device behind it, and no wire ends at P1 and P2");
+                        if ui.add_enabled(can_assign, egui::Checkbox::new(&mut passes, tr("The conductor passes through"))).on_hover_text(hint).changed() {
+                            let values = serde_json::json!({ openecraft_core::functions::CONDUCTOR_PASSES: if passes { "true" } else { "" } });
+                            out.steps.push(Step::Command { name: "set_properties", args: serde_json::json!({ "object": format!("function:{}", s.id), "values": values }) });
+                        }
+                        ui.end_row();
+                    }
                     if def.show_pin_labels {
                         ui.label(tr("Connection points"));
                         // Fixed rows of four: a wrapping row in a grid cell would overlap the

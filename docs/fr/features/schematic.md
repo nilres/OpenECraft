@@ -203,11 +203,14 @@ Dans la gestion de la structure, *Modifier plusieurs identificateurs* fait de m�
 montre d'abord ce qui change et ne réunit des identificateurs que si *Réunir les
 identificateurs qui reçoivent le même texte* est activé. Un renommage y a l'option *Avec
 les niveaux en dessous*.
+Dans le volet *Pages* groupé par structure, un clic droit sur un groupe (`=F1`, `+L1`, `&EFS`) propose *Renommer dans
+tout le projet* : la gestion des identificateurs de structure s'ouvre et le nouveau nom de l'identificateur peut être saisi aussitôt.
 
-**Textes et ordre des identificateurs.** Un identificateur a une description et un *Champ supplémentaire*, un second
+**Textes et ordre des identificateurs.** Un identificateur ou un code d'un aspect de page a une description et un *Champ supplémentaire*, un second
 texte (`define_structure --supplement`). Les deux sont traduits comme les autres textes du projet : dans un projet qui a
 des langues cibles, *Langue* au-dessus du tableau les montre et les modifie dans l'une d'elles (commande
-`set_translation`), et les mots manquants les citent. *Désignation d'origine* est le nom d'un identificateur avant son
+`set_translation`), et les mots manquants les citent. Les cartouches montrent le champ supplémentaire avec
+`{page.function.supplement}`, `{page.location.supplement}` et `{page.document.supplement}`. *Désignation d'origine* est le nom d'un identificateur avant son
 premier renommage ; les niveaux en dessous, qui ne font que suivre, gardent la leur. *Tri* met les identificateurs d'un
 aspect, niveau par niveau, ou les codes d'un aspect de page dans l'ordre de leur texte ou de leur description (commande
 `sort_structure`). Le tri se fait une fois : ils peuvent ensuite de nouveau être déplacés à la main.
@@ -909,7 +912,7 @@ d'armoire, en vue 2D et en vue 3D. Un clic y mène. Commande : `list_placements`
 
 Pages (au choix regroupées par structure avec les descriptions de la
 gestion des identificateurs de structure), appareils (sélectionner sur la page, placer
-d'autres fonctions, renommer), liaisons (filtrer, montrer, sélectionner, ajouter une
+d'autres fonctions, renommer, sélectionner un article), liaisons (filtrer, montrer, sélectionner, ajouter une
 définition de liaison), câbles (conducteurs dans leur ordre avec leurs fils, *Monter* / *Descendre*, définitions de câble,
 tracer une définition de câble), calques et le contrôle.
 L'onglet *Non placés* liste ce que les données du projet possèdent mais pas le schéma :
@@ -920,6 +923,13 @@ dans le projet qu'aucun point de connexion de potentiel ne porte encore ; faites
 glisser un dans la page (ou cliquez dessus, puis dans la page) pour le placer avec
 repère, adresse et désignations. Commande :
 `list_unplaced`.
+
+L'onglet *Appareils* liste aussi les appareils sans symbole, marqués *(sans symbole)* : ceux prévus
+à l'avance et ceux dont les symboles ont été supprimés alors que leurs données sont restées.
+*Nouvel appareil…* (le bouton de l'onglet et *Appareils › Appareils* du ruban) les crée avec repère, article et
+description, un seul ou une série dont le dernier numéro est incrémenté (`-K08`, `-K09`, `-K10`). Leur menu contextuel
+place l'appareil avec la fonction conservée avec ses données, sinon avec le symbole de son article, sélectionne un article ou supprime l'appareil avec
+ses données. Commandes : `create_devices`, `list_unplaced_devices`, `delete_device`.
 
 *Retirer de la page* (menu contextuel d'un symbole) conserve une fonction d'un appareil dans l'onglet
 *Non placés*, sous *Conservées avec leurs données* : repère, texte de fonction, points de connexion,

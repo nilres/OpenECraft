@@ -438,6 +438,14 @@ impl App {
                     self.show_pane(pane);
                 }
             }
+            T::PagePreview => {
+                let stamp = self.page_stamp();
+                match openecraft_panes::app::page_preview_ui::page_preview_pane(&self.session, &mut self.page_preview, &mut self.page_marks, stamp, ui) {
+                    navigator::PageAction::Goto(i) => self.goto_page(i, 0),
+                    navigator::PageAction::Properties(i) => self.page_props = Some(i),
+                    _ => {}
+                }
+            }
             T::PageProperties => {
                 let (folder, editable) = (self.ref_folder(), self.page_editable());
                 let read_only = self.page_read_only(self.session.page);
@@ -458,9 +466,16 @@ impl App {
             }
             T::Potentials => {
                 let sections = self.sections();
-                if super::potentials_ui::potentials_pane(&mut self.session, &sections, ui) {
+                let asked = super::potentials_ui::potentials_pane(&mut self.session, &sections, ui);
+                if asked.overview {
                     self.report_kind = ReportKind::PotentialList.into();
                     self.show_reports = true;
+                }
+                if let Some((page, id)) = asked.jump {
+                    self.goto(page, id);
+                }
+                if let Some(wire) = asked.track {
+                    self.follow_wire(&ui.ctx().clone(), Some(wire), openecraft_core::potentials::Extent::Potential);
                 }
             }
             T::ConnectionClasses => {
@@ -582,6 +597,7 @@ impl App {
             }
             T::Machining => {
                 self.machining_ui.selection = (self.session.page, self.editor.selection.clone());
+                self.machining_ui.items = self.panel_ui.selection.clone();
                 let out = super::machining_ui::machining_pane(&mut self.session, &self.plugins, &mut self.machining_ui, self.panel_ui.enclosure, ui);
                 self.machining_asked(ui.ctx(), out);
             }
@@ -1299,7 +1315,7 @@ impl App {
                 ui.separator();
             }
             if self.selected_tag().is_some() {
-                for c in [Cmd::RenameDevice, Cmd::PartSelection].into_iter().filter(|c| shown(*c)) {
+                for c in [Cmd::RenameDevice, Cmd::ExchangeDeviceTags, Cmd::PartSelection].into_iter().filter(|c| shown(*c)) {
                     self.cmd_button(ui, c);
                 }
                 // A device placed in a cabinet or room: there in the layout or in 3D.
