@@ -623,6 +623,7 @@ Code step	Kodetrin
 Codes of the classes	Klassernes koder
 Codes of the structure management	Strukturstyringens koder
 Collaboration	Samarbejde
+Collect connections	Saml forbindelser
 Collect texts from the project	Indsaml tekster fra projektet
 Collision classes	Kollisionsklasser
 Colour / cross-section	Farve / tværsnit
@@ -676,6 +677,7 @@ Connection points 1 and 2 are connected inside	Tilslutningspunkt 1 og 2 er forbu
 Connection:	Forbindelse:
 Connections ({})	Forbindelser ({})
 Connections / harness	Forbindelser / ledningsnet
+Connections added to the cable: {}.	Forbindelser føjet til kablet: {}.
 Connections of four or more wires always have a dot.	Forbindelser mellem fire eller flere ledninger har altid en prik.
 Connections whose two ends are both on selected wires	Forbindelser, hvis to ender begge ligger på markerede ledninger
 Connections without a defined potential	Forbindelser uden defineret potentiale
@@ -1972,6 +1974,7 @@ No cables defined.	Ingen kabler defineret.
 No cables yet. Draw a cable definition across wires or add a cable.	Endnu ingen kabler. Tegn en kabeldefinition hen over ledninger, eller tilføj et kabel.
 No change requests yet.	Endnu ingen ændringsanmodninger.
 No changes since revision {}.	Ingen ændringer siden revision {}.
+No connection fits a free core of the cable.	Ingen forbindelse passer til en fri leder i kablet.
 No data of other systems imported yet.	Der er endnu ikke importeret data fra andre systemer.
 No device has its main function in the box.	Ingen enhed har sin hovedfunktion i boksen.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Ingen enhed har monteringsdata endnu: tildel enhederne artikler med mål (Egenskaber › Artikler).
@@ -3588,6 +3591,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Deres placeringer
 Theme	Tema
 There are several planned devices {} in the segment: change the tag of one of them	Der er flere planlagte enheder {} i segmentet: ændr mærkningen af en af dem
 There are several segments {}: rename one of them	Der er flere segmenter {}: omdøb et af dem
+There is no other connection between the devices of the cable.	Der er ingen anden forbindelse mellem kablets apparater.
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Disse indstillinger kom med uden deres konfiguratorbetingelse, som målet ikke har eller ikke opfylder: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Disse artikler i projektet angiver symbolet. Uden det træder det indbyggede symbol for arten i stedet:
 These settings are edited in their panes:	Disse indstillinger redigeres i deres paneler:
@@ -3854,6 +3858,7 @@ Wires crossing without connection	Ledninger, der krydser uden forbindelse
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Ledere skal udgå herfra i alle fire retninger. Indtil da kædes forbindelsen i diagrammets rækkefølge.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Ledninger i en klasse overtager dens farve, tværsnit og ledningstype, medmindre de er sat på ledningen eller dens forbindelsesdefinitionspunkt; klassen forbinder dem aldrig.
 Wires of the connection	Forbindelsens ledere
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Ledninger uden kabel mellem de samme apparater som dette kabel får dets frie ledere, hver en der passer
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	Ledninger følger også de 3D-føringer, der tager højde for forhindringer, i stedet for kun kabelkanalerne på pladen
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	Ledninger uden egen farve eller eget tværsnit overtager dem fra potentialet for deres forbindelse; kabelledere bevarer kablets værdier.
 Wires, open cable ducts, walls in front and the other settings of Layout space › Show at a click	Ledninger, åbne kabelkanaler, vægge foran og de andre indstillinger i Monteringsrum › Vis med et klik

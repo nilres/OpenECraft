@@ -237,6 +237,7 @@ Connection point designation or number (1, 2, …)	Bağlantı noktası tanımı 
 Connection point designations separated by commas or blanks	Virgül veya boşlukla ayrılmış bağlantı noktası tanımları
 Connection point designations, comma separated, e.g. 13,14	Bağlantı noktası tanımları, virgülle ayrılmış, ör. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Bağlantı noktası, ör. -K1:13, veya bir cihaz, ör. -K1 (tüm bağlantı noktaları)
+Connection {} is on a cable or does not run between the devices of cable {}	{} bağlantısı bir kabloda veya {} kablosunun cihazları arasında değil
 Connector id (required unless removing)	Bağlayıcı kimliği (kaldırma dışında gerekli)
 Connects two connection points with wires routed around symbols and other wires	İki bağlantı noktasını sembollerin ve diğer tellerin etrafından yönlendirilen tellerle bağlar
 Constraints of the panel layout	Pano yerleşiminin kısıtları
@@ -459,6 +460,7 @@ Files: dxf (default), dwg or csv	Dosyalar: dxf (varsayılan), dwg veya csv
 Filled shapes: with their outline (default true)	Dolu şekiller: dış çizgileriyle (varsayılan true)
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Tüm (filtrelenmiş) satırların bir sütunundaki metni bulur ve değiştirir; aranan metin yoksa sütun yeni değerle doldurulur
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Tüm projede metin arar: sayfalar, cihaz etiketleri, fonksiyon metinleri, serbest metinler, tel numaraları, klemensler, kablolar, parçalar, açıklamalar ve tanımlı özelliklerin değerleri
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	Bir kablonun çizilmiş bağlantılarıyla aynı cihazlar arasında olan, kabloda olmayan bağlantıları bulur ve her birini reassign_cores kurallarına göre uygun boş bir damara koyar. Kablonun bağlantıları damarlarında kalır. Hiçbir boş damarın uymadığı bağlantıları belirtir; bunlar tek tel olarak kalır
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Sıra ve sütunlardan oluşan alanları hesaplayarak, bir odanın tavanında bir parçanın istenen aydınlık şiddetine ulaşan en küçük düzenli armatür alanını bulur: armatür sayısı, sütunlar, sıralar ve aralıkları (mm), odanın kat planındaki yerler (x, z mm cinsinden) ve odanın bunlarla elde ettiği: ortalama ve en karanlık noktadaki bakım değeri aydınlık şiddeti (lx), düzgünlük, aydınlık şiddetine ve düzgünlüğe ulaşılıp ulaşılmadığı, ışık akısının çalışma düzlemine düşen payı ve güç (W, W/m²). Duvarlardaki armatürler kalır ve hesaba katılır. Hiçbir şeyi değiştirmez
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Bir pano sisteminin yerleşimi alan en küçük standart boyutunu bulur ve uygular
 Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	Atölyedeki bir etiket veya liste üzerindeki kodun neyi gösterdiğini bulur: döşenmiş telleri numara, bağlantı noktası, cihaz veya tel makinesi listelerindeki kimliğe göre, pano öğelerini cihaz etiketi veya parça numarasına göre
@@ -1092,6 +1094,7 @@ Only doors and windows open	Yalnızca kapılar ve pencereler açılır
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Yalnızca bu türdeki sayfalar için: schematic, cover, report, mounting, overview, graphic veya document
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Yalnızca bu kütüphane öğesi türü için (ör. plot_frame): tek başına general ona yalnızca General verir, boş bir sıra onu projenin listesine geri döndürür
 Only lines without a translation into this language	Yalnızca bu dile çevirisi olmayan satırlar
+Only list the connections and their cores, change nothing	Yalnızca bağlantıları ve damarlarını listele, hiçbir şeyi değiştirme
 Only list the new tags, change nothing	Yalnızca yeni etiketleri listele, hiçbir şeyi değiştirme
 Only list what would be sent (default true); false sends it	Yalnızca nelerin gönderileceğini listele (varsayılan true); false gönderir
 Only list what would change	Yalnızca neyin değişeceğini listele
@@ -1121,6 +1124,7 @@ Only these items, as <kind>:<key> separated by commas (the names the answer list
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Yalnızca bu türler, virgülle ayrılmış: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	Yalnızca bu türler, virgülle ayrılmış: page, function_text, text, description
 Only these objects (ids of page items)	Yalnızca bu nesneler (sayfa öğelerinin kimlikleri)
+Only these of the connections found, keys separated by spaces; without it all of them	Bulunan bağlantılardan yalnızca bunlar, boşlukla ayrılmış anahtarlar; belirtilmezse tümü
 Only these pages (names separated by commas)	Yalnızca bu sayfalar (adlar virgülle ayrılmış)
 Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	Yalnızca bu yön: assignment (==), function (=), installation (++), location (+), other (#) veya product (-); varsayılan: tümü
 Only this block	Yalnızca bu blok
@@ -2056,6 +2060,7 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {} segments need {} bends	{} segment için {} büküm gerekli
 {} takes one of {}, not {}	{}, {} değerlerinden birini alır, {} değil
 {} would stand outside the room {}	{}, {} odasının dışında kalır
+{}: none of its connections is drawn yet, so its devices are not known	{}: bağlantılarından hiçbiri henüz çizilmedi, bu nedenle cihazları bilinmiyor
 {}: part {} is being phased out	{}: {} parçası üretimden kalkıyor
 {}: part {} is being phased out, successor {}	{}: {} parçası üretimden kalkıyor, halefi {}
 {}: part {} is discontinued	{}: {} parçasının üretimi durduruldu

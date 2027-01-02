@@ -639,6 +639,7 @@ Code step	Kod adımı
 Codes of the classes	Sınıfların kodları
 Codes of the structure management	Yapı yönetiminin kodları
 Collaboration	İş birliği
+Collect connections	Bağlantıları topla
 Collect texts from the project	Projeden metinleri topla
 Collision classes	Çakışma sınıfları
 Colour / cross-section	Renk / kesit
@@ -693,6 +694,7 @@ Connection points 1 and 2 are connected inside	Bağlantı noktaları 1 ve 2 içe
 Connection:	Bağlantı:
 Connections ({})	Bağlantılar ({})
 Connections / harness	Bağlantılar / kablo demeti
+Connections added to the cable: {}.	Kabloya eklenen bağlantılar: {}.
 Connections of four or more wires always have a dot.	Dört veya daha fazla telin bağlantılarında her zaman nokta bulunur.
 Connections whose two ends are both on selected wires	İki ucu da seçili teller üzerinde olan bağlantılar
 Connections without a defined potential	Tanımlı potansiyeli olmayan bağlantılar
@@ -2040,6 +2042,7 @@ No cables defined.	Tanımlı kablo yok.
 No cables yet. Draw a cable definition across wires or add a cable.	Henüz kablo yok. Tellerin üzerinden bir kablo tanımı çizin veya bir kablo ekleyin.
 No change requests yet.	Henüz değişiklik talebi yok.
 No changes since revision {}.	{} revizyonundan bu yana değişiklik yok.
+No connection fits a free core of the cable.	Hiçbir bağlantı kablonun boş bir damarına uymuyor.
 No data of other systems imported yet.	Henüz diğer sistemlerden veri içe aktarılmadı.
 No device has its main function in the box.	Hiçbir cihazın ana fonksiyonu kutuda değil.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Henüz hiçbir cihazın montaj verisi yok: cihazlara boyutları olan parçalar atayın (Özellikler › Parçalar).
@@ -3709,6 +3712,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Yerleri, ölçül
 Theme	Tema
 There are several planned devices {} in the segment: change the tag of one of them	Segmentte birden fazla {} planlanmış cihaz var: birinin etiketini değiştirin
 There are several segments {}: rename one of them	Birden fazla {} segmenti var: birini yeniden adlandırın
+There is no other connection between the devices of the cable.	Kablonun cihazları arasında başka bağlantı yok.
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Bu seçenekler, hedefte bulunmayan veya karşılanmayan yapılandırıcı koşulları olmadan kopyalandı: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Projenin bu parçaları sembolü belirtiyor. Sembol olmadan türün yerleşik sembolü onun yerini alır:
 These settings are edited in their panes:	Bu ayarlar kendi panellerinde düzenlenir:
@@ -3982,6 +3986,7 @@ Wires crossing without connection	Bağlantısız kesişen teller
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Buradan dört yöne de tel çıkmalı. O zamana kadar bağlantı şema sırasında zincirlenir.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Bir sınıfın telleri, telde veya bağlantı tanım noktasında ayarlanmamışsa sınıfın rengini, kesitini ve tel tipini alır; sınıf onları asla bağlamaz.
 Wires of the connection	Bağlantının telleri
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Bu kabloyla aynı cihazlar arasındaki kablosuz teller onun boş damarlarını alır, her biri uygun olanı
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	Teller de yalnızca plakadaki kablo kanalları yerine engelleri dikkate alan 3D güzergâhları kullanır
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	Kendi rengi veya kesiti olmayan teller bunları bağlantılarının potansiyelinden alır; kablo damarları kablonun değerlerini korur.
 Wires, open cable ducts, walls in front and the other settings of Layout space › Show at a click	Teller, açık kablo kanalları, öndeki duvarlar ve Montaj alanı › Göster altındaki diğer ayarlar tek tıklamayla

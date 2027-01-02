@@ -219,6 +219,7 @@ Connection point designation or number (1, 2, …)	连接点标识或编号 (1, 
 Connection point designations separated by commas or blanks	以逗号或空格分隔的连接点标识
 Connection point designations, comma separated, e.g. 13,14	连接点标识，以逗号分隔，例如 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	连接点，如 -K1:13，或设备，如 -K1（其所有连接点）
+Connection {} is on a cable or does not run between the devices of cable {}	连接 {} 已在电缆上，或不在电缆 {} 的设备之间
 Connector id (required unless removing)	接口 ID（除删除外必填）
 Connects two connection points with wires routed around symbols and other wires	用绕开符号和其他导线的导线连接两个连接点
 Constraints of the panel layout	柜体布局的约束
@@ -430,6 +431,7 @@ Files cannot be written here: leave out the path to get the content	此处无法
 Files: dxf (default), dwg or csv	文件：dxf（默认）、dwg 或 csv
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	在所有（已筛选）行的某一列中查找并替换文本；不指定查找内容时，用替换内容填充该列
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	在整个项目中查找文本：页、设备标识符、功能文本、自由文本、线号、端子、电缆、部件、描述以及已定义属性的值
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	查找与电缆已绘制连接位于相同设备之间且不属于电缆的连接，并按 reassign_cores 的规则将每个连接放到合适的空闲线芯上。电缆已有的连接保留在其线芯上。列出没有合适空闲线芯的连接，它们仍为单根导线
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	求出天花板上某部件所需的最小规则灯具阵列，使其达到所要求的照度，通过计算行列阵列：灯具数量、列数、行数及其间距 (mm)、房间平面图中的位置（x、z，单位 mm），以及房间由此得到的结果：平均和最暗点的维持照度 (lx)、均匀度、照度和均匀度是否达到、位于工作面上的光通量占比以及功率（W、W/m²）。墙上的灯具保留并计入。不做任何更改
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	查找可容纳布局的机柜系统最小标准尺寸并应用
 Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	查找车间标签或列表上的代码代表什么：按线号、连接点、设备或导线加工机列表中的 ID 查找已布导线，按设备标识或部件编号查找布局元件
@@ -1023,6 +1025,7 @@ Only doors and windows open	只有门和窗可以开启
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	仅用于此类型的页：schematic、cover、report、mounting、overview、graphic 或 document
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	仅针对此类库项（如 plot_frame）：只写 general 则仅用 General，留空则恢复使用项目的列表
 Only lines without a translation into this language	仅限未翻译为此语言的行
+Only list the connections and their cores, change nothing	仅列出连接及其线芯，不做任何更改
 Only list the new tags, change nothing	仅列出新标识符，不做任何更改
 Only list what would be sent (default true); false sends it	仅列出将发送的内容（默认 true）；false 表示发送
 Only list what would change	仅列出将更改的内容
@@ -1050,6 +1053,7 @@ Only these items, as <kind>:<key> separated by commas (the names the answer list
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	仅限这些类型，以逗号分隔：page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	仅限这些类型，以逗号分隔：page, function_text, text, description
 Only these objects (ids of page items)	仅这些对象（页元素的 ID）
+Only these of the connections found, keys separated by spaces; without it all of them	仅限找到的连接中的这些，键以空格分隔；不指定时为全部
 Only these pages (names separated by commas)	仅限这些页（名称以逗号分隔）
 Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	仅此方面：assignment (==)、function (=)、installation (++)、location (+)、other (#) 或 product (-)；默认：全部
 Only this block	仅此块
@@ -1939,6 +1943,7 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {} segments need {} bends	{} 个段需要 {} 个折弯
 {} takes one of {}, not {}	{} 接受 {} 之一，而不是 {}
 {} would stand outside the room {}	{} 将位于房间 {} 之外
+{}: none of its connections is drawn yet, so its devices are not known	{}：其连接尚未绘制，因此其设备未知
 {}: part {} is being phased out	{}：部件 {} 即将停产
 {}: part {} is being phased out, successor {}	{}：部件 {} 即将停产，后续产品 {}
 {}: part {} is discontinued	{}：部件 {} 已停产

@@ -223,6 +223,7 @@ Connection point designation or number (1, 2, …)	Aansluitbenaming of nummer (1
 Connection point designations separated by commas or blanks	Aansluitbenamingen gescheiden door komma's of spaties
 Connection point designations, comma separated, e.g. 13,14	Aansluitbenamingen, gescheiden door komma's, bijv. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Aansluitpunt, bijv. -K1:13, of een apparaat, bijv. -K1 (al zijn aansluitpunten)
+Connection {} is on a cable or does not run between the devices of cable {}	Verbinding {} zit op een kabel of loopt niet tussen de apparaten van kabel {}
 Connector id (required unless removing)	Connector-ID (vereist, behalve bij verwijderen)
 Connects two connection points with wires routed around symbols and other wires	Verbindt twee aansluitpunten met draden die om symbolen en andere draden heen worden gerouteerd
 Constraints of the panel layout	Voorwaarden van de kastindeling
@@ -435,6 +436,7 @@ Files cannot be written here: leave out the path to get the content	Bestanden ku
 Files: dxf (default), dwg or csv	Bestanden: dxf (standaard), dwg of csv
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Zoekt en vervangt tekst in een kolom van alle (gefilterde) rijen; zonder zoektekst wordt de kolom gevuld met de vervangende tekst
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Zoekt tekst in het hele project: pagina's, apparaataanduidingen, functieteksten, vrije teksten, draadnummers, klemmen, kabels, artikelen, beschrijvingen en de waarden van gedefinieerde eigenschappen
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	Zoekt de verbindingen zonder kabel die tussen dezelfde apparaten lopen als de getekende verbindingen van een kabel en zet elk op een passende vrije ader volgens de regels van reassign_cores. De verbindingen van de kabel blijven op hun aders. Noemt de verbindingen waarvoor geen vrije ader past; die blijven losse draden
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Zoekt het kleinste regelmatige veld van armaturen van een artikel op het plafond van een ruimte dat de gevraagde verlichtingssterkte haalt, door velden van rijen en kolommen te berekenen: het aantal armaturen, de kolommen, de rijen en hun afstand (mm), de plaatsen in de plattegrond van de ruimte (x, z in mm) en wat de ruimte ermee krijgt: de onderhoudsverlichtingssterkte gemiddeld en in het donkerste punt (lx), de gelijkmatigheid, of verlichtingssterkte en gelijkmatigheid worden gehaald, het aandeel van de lichtstroom dat op het werkvlak komt en het vermogen (W, W/m²). Armaturen aan de wanden blijven en tellen mee. Wijzigt niets
 Finds the smallest standard size of an enclosure system that holds the layout and applies it	Zoekt de kleinste standaardmaat van een behuizingssysteem die plaats biedt aan de lay-out en past deze toe
 Finds what a code on a label or list of the workshop stands for: routed wires by their number, connection point, device or ID of the lists for wire machines, and panel items by device tag or part number	Vindt waar een code op een label of lijst van de werkplaats voor staat: gelegde draden op nummer, aansluitpunt, apparaat of ID van de lijsten voor draadmachines, en elementen van de kast op apparaatcodering of artikelnummer
@@ -1039,6 +1041,7 @@ Only doors and windows open	Alleen deuren en ramen gaan open
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Alleen voor pagina's van dit type: schematic, cover, report, mounting, overview, graphic of document
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Alleen voor dit soort bibliotheekitem (bijv. plot_frame): alleen general geeft het alleen General, een lege volgorde brengt het terug naar de lijst van het project
 Only lines without a translation into this language	Alleen regels zonder vertaling in deze taal
+Only list the connections and their cores, change nothing	Alleen de verbindingen en hun aders tonen, niets wijzigen
 Only list the new tags, change nothing	Alleen de nieuwe aanduidingen weergeven, niets wijzigen
 Only list what would be sent (default true); false sends it	Alleen tonen wat zou worden verzonden (standaard true); false verzendt het
 Only list what would change	Alleen weergeven wat zou veranderen
@@ -1066,6 +1069,7 @@ Only these items, as <kind>:<key> separated by commas (the names the answer list
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Alleen deze soorten, gescheiden door komma's: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	Alleen deze soorten, gescheiden door komma's: page, function_text, text, description
 Only these objects (ids of page items)	Alleen deze objecten (ID's van pagina-elementen)
+Only these of the connections found, keys separated by spaces; without it all of them	Alleen deze van de gevonden verbindingen, sleutels gescheiden door spaties; zonder opgave alle
 Only these pages (names separated by commas)	Alleen deze pagina's (namen gescheiden door komma's)
 Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	Alleen dit aspect: assignment (==), function (=), installation (++), location (+), other (#) of product (-); standaard: alle
 Only this block	Alleen dit blok
@@ -1966,6 +1970,7 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {} segments need {} bends	{} segmenten hebben {} buigingen nodig
 {} takes one of {}, not {}	{} neemt een van {}, niet {}
 {} would stand outside the room {}	{} zou buiten ruimte {} staan
+{}: none of its connections is drawn yet, so its devices are not known	{}: nog geen van zijn verbindingen is getekend, dus zijn apparaten zijn niet bekend
 {}: part {} is being phased out	{}: artikel {} loopt uit
 {}: part {} is being phased out, successor {}	{}: artikel {} loopt uit, opvolger {}
 {}: part {} is discontinued	{}: artikel {} is niet meer leverbaar

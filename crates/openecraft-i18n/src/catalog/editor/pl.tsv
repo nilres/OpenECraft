@@ -623,6 +623,7 @@ Code step	Krok kodu
 Codes of the classes	Kody klas
 Codes of the structure management	Kody zarządzania strukturą
 Collaboration	Współpraca
+Collect connections	Zbierz połączenia
 Collect texts from the project	Zbierz teksty z projektu
 Collision classes	Klasy kolizji
 Colour / cross-section	Kolor / przekrój
@@ -676,6 +677,7 @@ Connection points 1 and 2 are connected inside	Punkty połączeń 1 i 2 są poł
 Connection:	Połączenie:
 Connections ({})	Połączenia ({})
 Connections / harness	Połączenia / wiązka
+Connections added to the cable: {}.	Połączenia dodane do kabla: {}.
 Connections of four or more wires always have a dot.	Połączenia czterech lub więcej przewodów zawsze mają kropkę.
 Connections whose two ends are both on selected wires	Połączenia, których oba końce leżą na zaznaczonych przewodach
 Connections without a defined potential	Połączenia bez zdefiniowanego potencjału
@@ -1973,6 +1975,7 @@ No cables defined.	Nie zdefiniowano kabli.
 No cables yet. Draw a cable definition across wires or add a cable.	Brak kabli. Narysuj definicję kabla przez przewody lub dodaj kabel.
 No change requests yet.	Brak wniosków o zmianę.
 No changes since revision {}.	Brak zmian od rewizji {}.
+No connection fits a free core of the cable.	Żadne połączenie nie pasuje do wolnej żyły kabla.
 No data of other systems imported yet.	Nie zaimportowano jeszcze danych innych systemów.
 No device has its main function in the box.	Żadne urządzenie nie ma funkcji głównej w ramce.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Żadne urządzenie nie ma jeszcze danych montażowych: przypisz urządzeniom artykuły z wymiarami (Właściwości › Artykuły).
@@ -3589,6 +3592,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Ich miejsca, wymi
 Theme	Motyw
 There are several planned devices {} in the segment: change the tag of one of them	W segmencie jest kilka zaplanowanych urządzeń {}: zmień oznaczenie jednego z nich
 There are several segments {}: rename one of them	Istnieje kilka segmentów {}: zmień nazwę jednego z nich
+There is no other connection between the devices of the cable.	Nie ma innego połączenia między urządzeniami kabla.
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Te opcje zostały skopiowane bez warunku konfiguratora, którego cel nie ma lub nie spełnia: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Te artykuły projektu wskazują ten symbol. Bez niego zastąpi go wbudowany symbol danego rodzaju:
 These settings are edited in their panes:	Te ustawienia edytuje się w ich panelach:
@@ -3856,6 +3860,7 @@ Wires crossing without connection	Przewody krzyżujące się bez połączenia
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Stąd muszą wychodzić przewody we wszystkich czterech kierunkach. Do tego czasu połączenie jest łączone w kolejności na schemacie.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Przewody klasy przejmują jej kolor, przekrój i typ przewodu, o ile nie są ustawione na przewodzie lub jego punkcie definicji połączenia; klasa nigdy ich nie łączy.
 Wires of the connection	Przewody połączenia
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Przewody bez kabla między tymi samymi urządzeniami co ten kabel otrzymują jego wolne żyły, każdy pasującą
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	Przewody również korzystają z tras 3D omijających przeszkody zamiast tylko z kanałów kablowych na płycie
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	Przewody bez własnego koloru lub przekroju przejmują je z potencjału swojego połączenia; żyły kabla zachowują wartości kabla.
 Wires, open cable ducts, walls in front and the other settings of Layout space › Show at a click	Przewody, otwarte korytka kablowe, ściany z przodu i inne ustawienia Przestrzeń montażowa › Pokaż jednym kliknięciem

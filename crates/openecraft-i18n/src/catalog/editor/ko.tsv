@@ -605,6 +605,7 @@ Code step	코드 단계
 Codes of the classes	클래스의 코드
 Codes of the structure management	구조 관리의 코드
 Collaboration	협업
+Collect connections	연결 모으기
 Collect texts from the project	프로젝트에서 텍스트 수집
 Collision classes	충돌 클래스
 Colour / cross-section	색상 / 단면적
@@ -657,6 +658,7 @@ Connection points 1 and 2 are connected inside	연결 지점 1과 2는 내부에
 Connection:	연결:
 Connections ({})	연결({})
 Connections / harness	연결 / 하네스
+Connections added to the cable: {}.	케이블에 추가된 연결: {}.
 Connections of four or more wires always have a dot.	네 개 이상의 전선 연결에는 항상 점이 표시됩니다.
 Connections whose two ends are both on selected wires	양쪽 끝이 모두 선택한 전선에 있는 연결
 Connections without a defined potential	정의된 전위가 없는 연결
@@ -1918,6 +1920,7 @@ No cables defined.	정의된 케이블이 없습니다.
 No cables yet. Draw a cable definition across wires or add a cable.	아직 케이블이 없습니다. 전선을 가로질러 케이블 정의를 그리거나 케이블을 추가하세요.
 No change requests yet.	아직 변경 요청이 없습니다.
 No changes since revision {}.	리비전 {} 이후 변경 사항 없음.
+No connection fits a free core of the cable.	케이블의 빈 심선에 맞는 연결이 없습니다.
 No data of other systems imported yet.	아직 가져온 다른 시스템의 데이터가 없습니다.
 No device has its main function in the box.	주 기능이 박스 안에 있는 장치가 없습니다.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	아직 장착 데이터가 있는 장치가 없습니다: 장치에 치수가 있는 부품을 할당하십시오(속성 › 부품).
@@ -3471,6 +3474,7 @@ Their places, sizes and busbars are set in the Buildings pane.	위치, 치수 �
 Theme	테마
 There are several planned devices {} in the segment: change the tag of one of them	세그먼트에 계획된 장치 {}이(가) 여러 개 있습니다. 그중 하나의 태그를 바꾸십시오
 There are several segments {}: rename one of them	세그먼트 {}이(가) 여러 개 있습니다. 그중 하나의 이름을 바꾸십시오
+There is no other connection between the devices of the cable.	케이블의 장치 사이에 다른 연결이 없습니다.
 These options came along without their configurator condition, which the target does not have or does not meet: {}	이 옵션은 구성기 조건 없이 복사되었습니다. 대상에 해당 조건이 없거나 조건을 충족하지 않습니다: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	프로젝트의 다음 부품이 이 심볼을 지정합니다. 삭제하면 종류의 기본 제공 심볼이 대신 사용됩니다:
 These settings are edited in their panes:	이 설정은 각 창에서 편집합니다:
@@ -3734,6 +3738,7 @@ Wires crossing without connection	연결 없이 교차하는 전선
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	여기에서 네 방향 모두로 연결선이 나가야 합니다. 그때까지 연결은 회로도 순서로 연결됩니다.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	클래스의 전선은 전선이나 연결 정의점에 설정되지 않은 경우 클래스의 색상, 단면적 및 전선 유형을 받습니다. 클래스는 전선을 연결하지 않습니다.
 Wires of the connection	연결의 전선
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	이 케이블과 같은 장치 사이에 있고 케이블에 속하지 않은 전선이 맞는 빈 심선을 받습니다
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	전선도 플레이트 위의 케이블 덕트만 사용하는 대신 장애물을 고려한 3D 경로를 사용합니다
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	고유 색상이나 단면적이 없는 전선은 연결의 전위에서 값을 가져옵니다. 케이블 심선은 케이블의 값을 유지합니다.
 Wires, open cable ducts, walls in front and the other settings of Layout space › Show at a click	전선, 열린 케이블 덕트, 앞쪽 벽 및 레이아웃 공간 › 표시 의 다른 설정을 한 번의 클릭으로

@@ -945,6 +945,7 @@ Code: {}	Koodi: {}
 Codes of the classes	Luokkien tunnukset
 Codes of the structure management	Rakennetunnusten hallinnan koodit
 Collaboration	Yhteistyö
+Collect connections	Kerää liitännät
 Collect texts from the project	Kerää tekstit projektista
 Collision classes	Törmäysluokat
 Colour / cross-section	Väri / poikkipinta-ala
@@ -1036,6 +1037,7 @@ Connection to the project server restored. The last save failed: save again.	Yht
 Connection:	Yhteys:
 Connections ({})	Yhteydet ({})
 Connections / harness	Yhteydet / johtosarja
+Connections added to the cable: {}.	Kaapeliin lisätyt liitännät: {}.
 Connections of four or more wires always have a dot.	Neljän tai useamman johtimen liitoksissa on aina piste.
 Connections of the circuits	Virtapiirien kytkennät
 Connections whose two ends are both on selected wires	Yhteydet, joiden molemmat päät ovat valituissa johdoissa
@@ -2825,6 +2827,7 @@ No clear placement found. Change the side or clearance, or move the labels indiv
 No computer was met yet.	Yhtään tietokonetta ei ole vielä tunnistettu.
 No conflicts of the operation journal are waiting.	Toimintolokissa ei ole odottavia ristiriitoja.
 No connection	Ei yhteyttä
+No connection fits a free core of the cable.	Mikään liitäntä ei sovi kaapelin vapaaseen johtimeen.
 No data of other systems imported yet.	Muiden järjestelmien tietoja ei ole vielä tuotu.
 No device has its main function in the box.	Minkään laitteen päätoiminto ei ole laatikossa.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Millään laitteella ei vielä ole asennustietoja: liitä laitteisiin osat, joilla on mitat (Ominaisuudet › Osat).
@@ -5219,6 +5222,7 @@ There are several projects in it. Open one:	Siinä on useita projekteja. Avaa yk
 There are several segments {}: rename one of them	Segmenttejä {} on useita: nimeä yksi niistä uudelleen
 There is already a working section named {}	Työosio nimeltä {} on jo olemassa
 There is no commit before this one	Ennen tätä committia ei ole aiempaa
+There is no other connection between the devices of the cable.	Kaapelin laitteiden välillä ei ole muita liitäntöjä.
 There is no project folder and no split project in it. The folder stays as it is	Siinä ei ole projektikansiota eikä jaettua projektia. Kansio pysyy ennallaan
 There is nothing to apply	Ei ole mitään käyttöönotettavaa
 There is nothing to import	Ei ole mitään tuotavaa
@@ -5584,6 +5588,7 @@ Wires crossing without connection	Ilman liitosta risteävät johtimet
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Tästä on lähdettävä johtimia kaikkiin neljään suuntaan. Siihen asti liitos ketjutetaan kaavion järjestyksessä.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Luokan johdot saavat sen värin, poikkipinta-alan ja johdintyypin, ellei niitä ole asetettu johdolle tai sen yhteyden määrityspisteeseen; luokka ei koskaan yhdistä niitä.
 Wires of the connection	Liitoksen johtimet
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Kaapelittomat johdot samojen laitteiden välillä kuin tämä kaapeli saavat sen vapaat johtimet, kukin sopivan
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	Myös johdot käyttävät esteet huomioivia 3D-reittejä pelkkien levyn johtokourujen sijaan
 Wires to the door run straight out of their connection points and in a loop round the hinge, with its real length; otherwise the loop counts as 150 mm. Wires led by hand always do	Oveen menevät johdot lähtevät suoraan liitäntäpisteistään ja kiertävät saranan lenkkinä sen todellisella pituudella; muuten lenkin pituudeksi lasketaan 150 mm. Käsin vedetyille johdoille tämä pätee aina
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	Johdot, joilla ei ole omaa väriä tai poikkipinta-alaa, saavat ne yhteytensä potentiaalista; kaapelin johtimet säilyttävät kaapelin arvot.
