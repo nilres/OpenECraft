@@ -2,11 +2,12 @@
 //! with their tools and controller dialects ([`machines`]), drilling, milling and
 //! punching strategies for the faces of an enclosure ([`strategy`], tool paths: [`contour`]), the programs of
 //! the machines ([`post`], or a format of their own: [`template`]), bending and drilling of copper bars with cut optimisation
-//! ([`bars`]), the exchange with enclosure-system configurators ([`configurator`]),
+//! ([`bars`], flat as DXF: [`bar_dxf`]), the exchange with enclosure-system configurators ([`configurator`]),
 //! the hand-off of manufacturing jobs to the machines ([`handoff`]) and the feedback
 //! of the panel production ([`feedback`]). The drilling pattern itself is in
 //! [`crate::production`], its files for other machines in [`nc_files`].
 
+pub mod bar_dxf;
 pub mod bars;
 pub mod configurator;
 pub mod contour;

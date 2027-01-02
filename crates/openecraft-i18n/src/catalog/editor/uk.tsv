@@ -87,6 +87,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Папка з одним невеликим файлом на кожну сторінку, пристрій і виріб замість одного файлу проєкту, для систем керування версіями, як-от git
 A format that gives true for the objects listed; empty: all of them	Формат, що дає істину для перелічених об'єктів; порожньо: усі
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Рама за дверима, що повертається на петлях: клацніть по шафі у 3D-вигляді (або по показаній поверхні), щоб установити її, потім перетягніть маркери, щоб перемістити
+A function drawn in {} shows its cross references to {}	Функція, накреслена в {}, показує свої перехресні посилання на {}
 A further view of the model beside the others, at the same scale	Ще один вигляд моделі поруч з іншими, у тому самому масштабі
 A grid size the page keeps as its own; (your grid size): the page uses yours	Крок сітки, який сторінка залишає за собою; (ваш крок сітки): сторінка використовує ваш
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Великий текст через кожну сторінку, наприклад ЧЕРНЕТКА, поки готується зміна; тексти приймають заповнювачі, порожньо: без штампа.
@@ -99,6 +100,7 @@ A mounting plane on stand-offs: click the mounting plate or a wall of the cabine
 A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	Ім’я, відоме серверу проєктів (користувач, що увійшов, або введене для нього ім’я користувача), підписує коментарі, позначки, затвердження та нові ревізії і порівнюється зі списком тих, хто затверджує. Без нього записується ім’я вище; без цього — ім’я облікового запису цього комп’ютера або автор проєкту.
 A new enclosure of the same part, bayed at this frame	Нова шафа того самого виробу, прибудована біля цієї рамки
 A new enclosure standing in this room	Новий корпус у цьому приміщенні
+A new page starts whenever the value of the column differs from that of the row above; sort the rows by it	Нова сторінка починається, коли значення стовпця відрізняється від значення в рядку вище; відсортуйте рядки за ним
 A new project	Новий проєкт
 A new release is downloaded in the background and installed when you close OpenECraft.	Нова версія завантажується у фоновому режимі й встановлюється під час закриття OpenECraft.
 A new release is downloaded in the background and replaces this installation; it is used from the next start.	Нова версія завантажується у фоновому режимі й замінює цю інсталяцію; вона використовується з наступного запуску.
@@ -152,7 +154,9 @@ Active: a filter that is not active stays in the form and keeps every row	Акт
 Actuators on the door	Органи керування на дверцятах
 Add I/O point texts	Додати тексти точки вводу-виводу
 Add a command	Додати команду
+Add a fixing here	Додати кріплення тут
 Add a level	Додати рівень
+Add a protection	Додати захист
 Add a spare terminal	Додати резервну клему
 Add a standard	Додати стандарт
 Add a target language to translate the project texts.	Додайте цільову мову, щоб перекладати тексти проєкту.
@@ -202,6 +206,7 @@ Adds the mounting planes, the area of the mounting plate and the settings of ite
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Додає заплановані пристрої макросу до сегмента; позначення, яке вже є в сегменті, пропускається
 Adds the project files and archives of a folder and its subfolders	Додає файли й архіви проєктів із папки та її вкладених папок
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Додає робочі простори з файлу, експортованого на цьому чи іншому комп'ютері; зайнята назва отримує номер
+Adds to the selection everything of the same type in the smallest structure box, region or device box around it	Додає до вибраного все того самого типу в найменшій рамці структури, області або блоці пристрою навколо нього
 Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …	Додає до вибраного все того самого типу на сторінці: ті самі символи, проводи, тексти, фігури …
 Adds up the prices per currency in the total row below the last row of the report	Підсумовує ціни за валютами в рядку підсумку під останнім рядком звіту
 Adds user defined properties, function definitions and schemes of a property library file	Додає користувацькі властивості, визначення функцій і схеми з файлу бібліотеки властивостей
@@ -222,6 +227,7 @@ Align	Вирівняти
 Aligned	Вирівняний
 Alignment	Вирівнювання
 All	Усі
+All aspects	Усі аспекти
 All bodies	Усі тіла
 All connections take the values of their connection definition points	Усі з’єднання беруть значення своїх точок визначення з’єднання
 All devices are numbered already.	Усі пристрої вже пронумеровано.
@@ -270,6 +276,7 @@ An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Відкритий електротехнічний САПР-редактор у дусі EPLAN Electric P8.
 Another enclosure or room has the same name: rename one of them to save the programs or hand them off	Інший корпус або приміщення має таке саме ім'я: перейменуйте один із них, щоб зберегти або передати програми
 Another gesture for the same function	Ще один жест для тієї ж функції
+Another identifier has this text: both become one	Інше позначення має цей текст: обидва стануть одним
 Another tab of the browser edits this project – read only	Цей проєкт редагується в іншій вкладці браузера – лише читання
 Another tab of the browser holds the folder	Папку зайняла інша вкладка браузера
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	Інший варіант наявного макросу з цією назвою (напр. B), вибирається під час вставлення
@@ -345,6 +352,7 @@ Automatic (from the potential definition)	Автоматично (з визна�
 Automatic ({})	Автоматично ({})
 Automatic accessories	Автоматичні аксесуари
 Automatic configuration	Автоматична конфігурація
+Automatic page names	Автоматичні назви сторінок
 Automatic placement	Автоматичне розміщення
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	Автоматично: як вирішує креслення; Ніколи: без перехресних посилань; Завжди: також ті, що показує сусідня функція того самого пристрою
 Automatic: {}	Автоматично: {}
@@ -415,6 +423,8 @@ Bus system	Шинна система
 Bus systems	Шинні системи
 Bus topology	Топологія шини
 Busbar systems in the duct and rail totals	Системи збірних шин у підсумках каналів і рейок
+By description	За описом
+By identifier	За позначенням
 By macro	За макросами
 By page	За сторінками
 By placement: the end placed first	За розміщенням: кінець, розміщений першим
@@ -457,6 +467,7 @@ Change project properties of the selected projects	Змінити властив
 Change request	Запит на зміну
 Change requests	Запити на зміни
 Change requests (CSV, JSON)	Запити на зміни (CSV, JSON)
+Change the identifiers	Змінити позначення
 Changed against the frozen routes:	Змінено відносно зафіксованих трас:
 Changed by another user before you got the lock	Змінено іншим користувачем до того, як ви отримали блокування
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	Тим часом змінено іншим користувачем: {}. Вашу версію збережено на панелі «Сервер проєктів».
@@ -529,7 +540,6 @@ Circuits of a generic manifold	Контури типового розподіл�
 Circuits of the schematic	Кола схеми
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Клас блискавкозахисту: відстань між струмовідводами, комірка плоских дахів і захисний кут
 Class {}	Клас {}
-Classification	Класифікація
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor та інші агенти можуть працювати з проєктом, відкритим у редакторі, через Model Context Protocol. Доступ мають лише програми на цьому комп'ютері, що мають токен.
 Clear	Очистити
 Clear the search	Очистити пошук
@@ -807,6 +817,7 @@ Default strategy	Типова стратегія
 Default values	Значення за замовчуванням
 Define	Визначити
 Define all used	Визначити всі використані
+Define the rows	Визначити рядки
 Defined potentials	Визначені потенціали
 Del	Del
 Delete PV array	Видалити фотоелектричне поле
@@ -839,6 +850,7 @@ Delete template	Видалити шаблон
 Delete the group	Видалити групу
 Delete the layer; its items move to the default layer	Видалити шар; його об’єкти переміщуються на стандартний шар
 Delete the property and all its values	Видалити властивість з усіма значеннями
+Delete the segment	Видалити сегмент
 Delete the symbol {}?	Видалити символ {}?
 Delete this view	Видалити цей вигляд
 Delete this workspace	Видалити цей робочий простір
@@ -879,6 +891,7 @@ Device numbering	Нумерація пристроїв
 Device numbering…	Нумерація пристроїв…
 Device properties	Властивості пристрою
 Device selection	Вибір пристрою
+Device tags ({} of {} change)	Позначення пристроїв (змінюється {} з {})
 Device tags, separated by commas	Позначення пристроїв через кому
 Device {} exists: {} joins it with its functions, parts and places.	Пристрій {} існує: {} об'єднується з ним разом із функціями, виробами й місцями.
 Device, terminal, wire and cable markers for marking software	Маркери пристроїв, клем, проводів і кабелів для програм маркування
@@ -892,6 +905,8 @@ Devices in the box: {}	Пристрої в рамці: {}
 Devices of a channel	Пристрої каналу
 Devices of {}	Пристрої {}
 Devices placed on the page get its structure; their tags are shown without it.	Пристрої, розміщені на сторінці, отримують її структуру; їхні позначення показано без неї.
+Devices placed: {}	Розміщено пристроїв: {}
+Devices placed: {}, no room here for {}	Розміщено пристроїв: {}, тут немає місця для {}
 Devices to place	Пристрої для розміщення
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Пристрої, головна функція яких знаходиться в рамці, отримують задані тут позначення; порожні аспекти успадковуються від сторінки або зовнішньої рамки.
 Devices, connections and terminals: filter, fill, find and replace, CSV	Пристрої, з’єднання та клеми: фільтрування, заповнення, пошук і заміна, CSV
@@ -961,6 +976,7 @@ Dot	Точка
 Double door	Двостулкові
 Double-click	Подвійне клацання
 Double-click on a device, a cable or a wire	Подвійне клацання на пристрої, кабелі або проводі
+Double-click to change the value	Двічі клацніть, щоб змінити значення
 Down conductors	Струмовідводи
 Download into database	Завантажити до бази даних
 Download project	Завантажити проєкт
@@ -1051,9 +1067,11 @@ Eaves	Карниз
 Edge length of the routing grid: smaller is finer and slower	Довжина ребра сітки прокладання: менше – точніше й повільніше
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Край, на якому навішені двері, вигляд спереду: 3D-вигляд відчиняє двері там, і проводи дверей проходять через нього
 Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Край, на якому навішено поворотну раму, вигляд спереду: там її проводи переходять до шафи
+Edit harness	Змінити джгут
 Edit in table	Редагувати в таблиці
 Edit in table…	Редагувати в таблиці…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Режим редагування: перетягуйте будівлі на їхні місця на ситуаційному плані й повертайте їх; клацання по приміщенню більше не відкриває його
+Edit several identifiers	Редагувати кілька позначень
 Edit template	Редагувати шаблон
 Editable copy of this plot frame	Редагована копія цієї рамки аркуша
 Editable copy of this title block	Редагована копія цього основного напису
@@ -1138,6 +1156,10 @@ Export library…	Експортувати бібліотеку…
 Export macros (JSON)…	Експортувати макроси (JSON)…
 Export marking (CSV)…	Експортувати маркування (CSV)…
 Export marking (Excel)…	Експортувати маркування (Excel)…
+Export profile	Профіль експорту
+Export profile {} deleted	Профіль експорту {} видалено
+Export profile {} saved	Профіль експорту {} збережено
+Export profile {} saved, without the password	Профіль експорту {} збережено, без пароля
 Export settings…	Експортувати параметри…
 Export symbol table (CSV)…	Експортувати таблицю символів (CSV)…
 Export the messages as CSV	Експортувати повідомлення як CSV
@@ -1175,11 +1197,13 @@ Fill:	Заповнення:
 Filled	Заповнений
 Filled arrow	Залита стрілка
 Filter by kind, key or standard	Фільтр за видом, ключем або стандартом
+Filter fails	Помилка фільтра
 Filter…	Фільтр…
 Find	Знайти
 Find a command	Знайти команду
 Find a command ({})	Знайти команду ({})
 Find a command…	Знайти команду…
+Find and replace	Знайти й замінити
 Find and replace in the whole project	Знайти й замінити в усьому проєкті
 Find results	Результати пошуку
 Find similar enclosures	Знайти схожі корпуси
@@ -1202,6 +1226,8 @@ Fit page	Умістити сторінку
 Fits {}	Підходить до {}
 Fitted	Встановлена
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Вписується в прямокутник зі збереженням пропорцій (PNG, JPEG)
+Fixing {} added	Кріплення {} додано
+Fixings	Кріплення
 Float	Відкріпити
 Floor	Днище
 Floor above ground	Підлога над землею
@@ -1255,6 +1281,7 @@ From the function definition	З визначення функції
 From the left end	Від лівого кінця
 From the light the surfaces of the room reflect to the eyes	За світлом, яке поверхні приміщення відбивають до очей
 From the part data	З даних виробу
+From the point clicked to where it goes, to the right and down	Від указаної точки до місця розміщення, праворуч і вниз
 From the standard {}: copy it to change it	Зі стандарту {}: скопіюйте, щоб змінити
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	Від початку до виходу, на плані будівлі; у вигляді освітлення їх перетягують, подвійний клік по шляху додає одну
 From the top left corner of the drawing area	Від лівого верхнього кута області креслення
@@ -1332,8 +1359,10 @@ Half down	Наполовину опущено
 Hand off as a job	Передати як завдання
 Handed off as job {}	Передано як завдання {}
 Handle	Точка захоплення
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Точка захоплення, зсув, центрування, повторення і довжина того, що розміщується. Попередній перегляд показує, що зробить клацання.
 Handle: {} · {}: next handle	Точка захоплення: {} · {}: наступна точка
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Апаратна конфігурація та змінні ПЛК для TIA Portal та інших засобів ПЛК
+Harness navigator	Навігатор джгутів
 Harness {} cannot be told from another one by its tag: rename it	Джгут {} не можна відрізнити від іншого за позначенням: перейменуйте його
 Harness {} has blanks around its tag: remove them	Навколо позначення джгута {} є пробіли: видаліть їх
 Head (CPU / coupler)	Головний модуль (CPU / з’єднувач)
@@ -1357,6 +1386,7 @@ Heights above floor (IEC 60204-1)	Висоти над підлогою (IEC 6020
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Утримується під час клацання, переміщення чи прокручування. Ctrl у macOS — Cmd.
 Help	Довідка
 Hide PV modules	Сховати модулі ФЕ
+Hide harnesses	Сховати джгути
 Hide pane to edge	Сховати панель до краю
 Hide the Discord button (shown again in Settings › Appearance)	Сховати кнопку Discord (повернути: Параметри › Вигляд інтерфейсу)
 Hide the details, the buttons and the note	Сховати подробиці, кнопки та нотатку
@@ -1375,6 +1405,7 @@ Holders on the walls	Тримачі на стінах
 Holding tabs	Утримувальні перемички
 Holds the time of the simulation; devices can still be operated	Зупиняє час симуляції; пристрої й далі можна приводити в дію
 Hole to sheet edge	Від отвору до краю листа
+Holes and cutouts by machine	Отвори та вирізи верстатом
 Holes without a tool of their size	Отвори без інструмента їхнього розміру
 Home	Основне
 Hook distance	Крок гаків
@@ -1461,11 +1492,13 @@ In emergency operation	В аварійному режимі
 In every section counting starts again after the section number (2.3.1).	У кожному розділі лічба починається знову після номера розділу (2.3.1).
 In half of the hours	У половині годин
 In one file with placeholders	В одному файлі із заповнювачами
+In parentheses	У дужках
 In review	На перевірці
 In strip order; PE and other non-numeric terminals keep their designation	У порядку колодки; PE та інші нечислові клеми зберігають своє позначення
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	У браузері працюють лише служби, які дозволяють запити з вебсторінок (Anthropic дозволяє; для Ollama задайте OLLAMA_ORIGINS).
 In the filtered rows	У відфільтрованих рядках
 In the middle of the first wire	Посередині першого проводу
+In the middle of the free space: between its neighbours, else on its rail or face	Посередині вільного місця: між сусідами, інакше на своїй рейці або поверхні
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Посередині переднього або правого схилу, на плоскому даху з нахилом вперед; перемістіть його на місце
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	У редакторі сторінок, редакторі символів, на плані приміщення та у вигляді поля; ніколи не друкується й не експортується
 In the project	У проєкті
@@ -1480,6 +1513,7 @@ Input bytes	Байти входів
 Input of the PLC	Вхід ПЛК
 Inputs	Входи
 Insert	Вставити
+Insert 1 page	Вставити 1 сторінку
 Insert a group of items (anchored items go to their place, the others where you click)	Вставити групу елементів (прив’язані – на своє місце, інші – туди, де ви клацнете)
 Insert as report page	Вставити як сторінку звіту
 Insert center	Центр вставлення
@@ -1489,6 +1523,8 @@ Insert mounting layout page	Вставити сторінку плану мон�
 Insert page	Вставити сторінку
 Insert placeholder…	Вставити заповнювач…
 Insert with	Вставити з
+Insert {} pages	Вставити сторінки: {}
+Inserted as	Вставляється як
 Inserted {}	Вставлено {}
 Inserts a point in the middle of the segment	Вставляє точку в середину сегмента
 Inside temperature	Внутрішня температура
@@ -1532,13 +1568,17 @@ Its pages and subsections go to the section above	Його сторінки та
 Its pages replace the pages taken out	Його сторінки замінюють винесені сторінки
 Its wires take their values from the potential or the project default again	Його проводи знову беруть значення від потенціалу або значення проєкту за замовчуванням
 Join collinear wires	Об’єднати колінеарні проводи
+Join identifiers that get the same text	Об'єднати позначення, що отримують однаковий текст
+Join the segments here	З’єднати сегменти тут
 Joins	З'єднує
+Joins the identifier that exists	Об'єднується з наявним позначенням
 Joins wire pieces in a line where nothing else connects (current page)	Об’єднує відрізки проводів на одній лінії, де більше нічого не підключено (поточна сторінка)
 Jumper {}	Перемичка {}
 Jumps over the other:	Перескакує через інший:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Відгалужувальні коробки, приєднувальні коробки для стаціонарних приладів і димові сповіщувачі
 K, Q, MM …	K, Q, MM …
 Keep	Залишити
+Keep a wire out of it	Не вести через нього провід
 Keep connections	Зберігати з'єднання
 Keep its content	Зберегти її вміст
 Keep on this page	Залишити на цій сторінці
@@ -1551,6 +1591,7 @@ Keep the values	Залишити значення
 Keep this route when recalculating, as long as it is still possible	Зберігати цю трасу під час перерахунку, доки це можливо
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Залишає сторінку на місці: перехресні посилання та переходи з навігаторів відкривають ціль на другій сторінці
 Keeps the rows that do not match the filter	Зберігає рядки, які не відповідають фільтру
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Зберігає налаштування під цією назвою замість налаштувань профілю з цією назвою; пароль ніколи не зберігається
 Kept changes	Збережені зміни
 Kept in the settings file of the user and used by every project.	Зберігається у файлі налаштувань користувача й використовується всіма проєктами.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Зберігаються у файлі налаштувань користувача. Проєкт може задати власну кількість кроків скасування; ім’я та нещодавні проєкти є налаштуваннями цього комп’ютера.
@@ -1596,7 +1637,9 @@ Layout checks	Перевірки компонування
 Layout properties	Властивості компонування
 Layout space	Монтажний простір
 Layout spaces	Монтажні простори
+Lead a wire through it	Провести провід через нього
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	Провести трасу через точку тут: перетягніть її, щоб заново прокласти провід, кабель або трубку зі збереженням радіуса згину й осторонь від усього
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Не показувати у 3D-вигляді спроєктовані джгути: їхні сегменти, захист і кріплення
 Leave out the ceilings of the rooms and the roofs in the 3D view	Не показувати стелі приміщень і дахи у 3D-виді
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	У 3D-вигляді не показувати кришки всіх кабельних каналів: дроти в них стає видно
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Не показувати модулі фотоелектричних полів у 3D-виді: видно рейки, покрівельні гаки, опори, заземлення й кабелі
@@ -1655,6 +1698,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Список для
 List projects	Показати проєкти
 Listening on {}	Прослуховування {}
+Lists and turns only the pages of a working section; the page open is always listed	Показує та гортає лише сторінки робочого розділу; відкрита сторінка завжди у списку
 Live	Під напругою
 Load WASM plugin…	Завантажити плагін WASM…
 Load losses	Втрати короткого замикання
@@ -1700,6 +1744,7 @@ Machined faces	Оброблювані грані
 Machines and tools	Верстати та інструменти
 Machining	Обробка
 Machining strategy	Стратегія обробки
+Machining switched off: {}	Обробку вимкнено: {}
 Macro boxes	Рамки макросів
 Macro boxes ({})	Рамки макросів ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Макрос збережено лише в проєкті: його закріплено за General, а в бібліотеці макросів є інший із цією назвою
@@ -1912,6 +1957,7 @@ New scenario	Новий сценарій
 New schematic page	Нова сторінка схеми
 New scheme	Нова схема
 New section	Новий розділ
+New segment to	Новий сегмент до
 New shaft	Нова шахта
 New stair	Нові сходи
 New standard, e.g. acme	Новий стандарт, напр. acme
@@ -2020,6 +2066,7 @@ No terminal strips: place terminals in a schematic first.	Немає клемн�
 No user symbols yet. Create one or copy a built-in symbol.	Символів користувача ще немає. Створіть символ або скопіюйте вбудований.
 No voltage: no source reaches this wire	Немає напруги: жодне джерело не досягає цього проводу
 Node	Вузол
+Node {} and segment {} added	Вузол {} і сегмент {} додано
 None – draw it with the redline / greenline tools of the toolbar.	Немає – малюйте її інструментами червоної / зеленої розмітки на панелі інструментів.
 None – editing a page or the project data locks it.	Немає – редагування сторінки або даних проєкту блокує їх.
 None: it stays dark	Немає: залишається темним
@@ -2064,6 +2111,7 @@ Nothing in the project refers to these items, but they are used by hand or take 
 Nothing is measured here	Тут нічого не вимірюється
 Nothing is ticked or followed until the history of the project can be read whole again: {}	Нічого не позначається й не береться автоматично, доки історію проєкту не вдасться знову прочитати повністю: {}
 Nothing left in this list.	У цьому списку нічого не залишилося.
+Nothing to change	Немає чого змінювати
 Nothing to machine: no item of the enclosure needs a hole or a cutout.	Обробляти нічого: жодному елементу корпусу не потрібні отвір або виріз.
 Nothing to send: the target has every library item of the project as it is.	Немає чого надсилати: цільова папка має кожен елемент бібліотеки проєкту в його поточному вигляді.
 Nothing to show	Нічого показати
@@ -2084,8 +2132,10 @@ Numbering	Нумерація
 Numbers removed from {} wires	Номери вилучено з проводів: {}
 Numeric	Числовий
 Observer	Спостерігач
+Of an identifier only the text of its own level is searched	У позначенні пошук іде лише в тексті його власного рівня
 Of the outer diameter, as laid fixed	Від зовнішнього діаметра, при стаціонарному прокладанні
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Від зовнішнього діаметра; труби згинаються відводами у півтора діаметра
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Вимк.: отвори та вирізи не входять до схеми свердління та програм верстатів, зроблені вручну або вже є
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Вимк.: протягом року погоди сонцезахист у години, коли сонце світить на робочу площину, залишається як задано, а в інші години піднятий. Увімк.: він залишається як задано протягом усього року
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Вимк.: годинники йдуть за часовим поясом, у якому лежить довгота ділянки. Увімк.: вводиться, на скільки вони випереджають UTC, з урахуванням літнього часу
 Offer it again	Пропонувати знову
@@ -2100,6 +2150,7 @@ On half of the working plane	На половині робочої площини
 On startup	Під час запуску
 On the centre line, straight from the luminaires that shine in emergency operation	На осьовій лінії, безпосередньо від світильників, які світять в аварійному режимі
 On the roof, joined to the air-termination conductors; move it to its place	На даху, з'єднаний з блискавкоприймальними провідниками; перемістіть його на місце
+On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	Увімкнено: A1.1 стає A3.1, коли A1 стає A3. Вимкнено: A1.1 залишається
 One category a line, shown first in this order	Одна категорія на рядок, показуються першими в цьому порядку
 One counter for different identifying letters (-K1, -KT2, -KA3)	Один лічильник для різних літерних кодів (-K1, -KT2, -KA3)
 One format per line: objects equal in all of them share a row	Один формат на рядок: об'єкти, однакові в усіх, ділять рядок
@@ -2111,6 +2162,7 @@ One row per label	Один рядок на кожну мітку
 One, two and three per edge from	Одна, дві й три на кромку від
 Only a join has separators	Роздільники є лише в join
 Only a project folder (.oecproj) has a project ID	ID проєкту має лише папка проєкту (.oecproj)
+Only describe the page	Лише описують сторінку
 Only devices on the current page	Лише пристрої на поточній сторінці
 Only frames no page uses can be deleted	Видаляти можна лише рамки, які не використовує жодна сторінка
 Only in the project	Лише в проєкті
@@ -2123,8 +2175,10 @@ Only plain holes: a thread keeps its tap drill, a cutout its size	Лише гл�
 Only rows that pass all filters are shown	Показано лише рядки, що відповідають усім фільтрам
 Only tags with a question mark (pasted to number later)	Лише позначення зі знаком питання (вставлені для пізнішої нумерації)
 Only the devices of a structure	Лише пристрої однієї структури
+Only the differing aspects of another page	Лише відмінні аспекти іншої сторінки
 Only the largest body	Лише найбільше тіло
 Only the selected devices ({})	Лише вибрані пристрої ({})
+Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported	Лише проводи, нові або змінені після останнього списку, з усіх джгутів і корпусів; після збереження вони позначаються як експортовані
 Only when filled	Лише якщо заповнено
 Only while the messages are of an earlier state and the project as it is now is analysed	Лише поки повідомлення стосуються попереднього стану, а проєкт у нинішньому вигляді проаналізовано
 Only within the structure	Лише в межах структури
@@ -2208,6 +2262,7 @@ Origin of the plant	Початок координат установки
 Origin x	Початкова точка x
 Origin y	Початкова точка y
 Origin z	Початкова точка z
+Original designation	Початкове позначення
 Other service (OpenAI compatible)	Інша служба (сумісна з OpenAI)
 Other values ({})	Інші значення ({})
 Otherwise from the plant layout, or next to the other line-ups	Інакше – за планом установки або поруч з іншими рядами
@@ -2235,6 +2290,7 @@ Own groups	Власні групи
 Own picture	Власне зображення
 Own place	Власне місце
 Own template	Власний шаблон
+P&I diagram	Схема P&I
 PCT loops (pre-planning)	Контури КВПіА (попереднє планування)
 PDF with comments	PDF з коментарями
 PDF {}	PDF {}
@@ -2266,6 +2322,7 @@ Page tree	Дерево сторінок
 Page {} (deleted)	Сторінка {} (видалено)
 Page {} ({})	Сторінка {} ({})
 Page {} belongs to option {}, which is switched off.	Сторінка {} належить до опції {}, яку вимкнено.
+Page {} cannot be replaced: working sections keep something on it	Сторінку {} не можна замінити: робочі розділи зберігають на ній частину вмісту
 Page {} cannot be told apart by its name, rename it first	Сторінку {} не можна відрізнити за назвою, спершу перейменуйте її
 Page {} is locked by {}: nothing can be copied onto it.	Сторінку {} заблоковано користувачем {}: на неї нічого не можна скопіювати.
 Page {} is now page {}	Сторінка {} тепер сторінка {}
@@ -2276,6 +2333,7 @@ Pages of the panel layout and of buildings stay in their project	Сторінк�
 Pages of the selected block	Сторінки вибраного блоку
 Pages sorted by designation	Сторінки відсортовані за позначенням
 Pages, panel layout and plans	Сторінки, компонування шафи та плани
+Pair cross-reference	Парне посилання
 Pair objects by	Зіставляти об'єкти за
 Paired objects: {}	Зіставлено об'єктів: {}
 Pairs in schematic order (1-2, 3-4 …)	Пари в порядку схеми (1-2, 3-4 …)
@@ -2314,6 +2372,10 @@ Parts with functions: the device gets the part, its first function is placed.	В
 Parts without a device ({})	Вироби без пристрою ({})
 Parts: {}	Вироби: {}
 Paste	Вставити з буфера
+Paste and keep tags	Вставити й зберегти позначення
+Paste pages adapted	Вставити сторінки зі змінами
+Paste pages adapted…	Вставити сторінки зі змінами…
+Paste rows	Вставити рядки
 Patches of sunlight	Плями сонячного світла
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Траса для кабелів, шлангів або проводів над панеллю: клацніть кути, подвійне клацання або Enter – завершити
 Path function text	Текст функції шляху
@@ -2360,9 +2422,11 @@ Place the georeferenced point everything is measured from	Розмістити �
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Розмістити геоприв'язану точку установки на генплані; її координати вводяться на панелі Будівлі, кожна точка вимірюється від неї
 Place the imported symbol	Розмістити імпортований символ
 Place with the mouse	Розмістити мишею
+Place {} devices in a row	Розмістити {} пристроїв у ряд
 Placed by hand	Розміщено вручну
 Placed by hand; choosing a side places them anew.	Розміщено вручну; вибір сторони розміщує їх заново.
 Placed here: {}	Розміщено тут: {}
+Placed {} of {}: no room for more	Розміщено {} з {}: більше немає місця
 Placed {}× in the project	Розміщено в проєкті {}×
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	Розміщено, не на схемі: захисний пристрій не вибрано (виділіть його та використайте «Додати на схему»)
 Placed, not in the schematic: {}	Розміщено, не на схемі: {}
@@ -2372,11 +2436,14 @@ Placeholders are filled, e.g. a link with {project} and {page}	Заповнюв�
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Заповнювачі на кшталт {MOTOR} у позначеннях, текстах і текстах функцій заповнюються під час вставлення.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Заповнювачі: {n} – лічильник (рахується для кожного значення решти тексту), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Без {n} з’єднання з однаковим текстом мають спільний номер.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Заповнювачі: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	Параметри розміщення
 Placement schemes	Схеми розміщення
 Placements: {} of {} checked	Розміщення: позначено {} з {}
 Places	Місця
+Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Розміщує одразу всі пристрої списку, кожен поруч із попереднім. Ctrl+клацання або Shift+клацання у списку вибирає деякі з них.
 Placing symbols	Розміщення символів
 Placing {}	Розміщення {}
+Placing {} devices in a row	Розміщення {} пристроїв у ряд
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Планувати пристрої в однолінійній схемі, генерувати схему й синхронізувати їх
 Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too.	Заплановані пристрої, уточнені до пристрою з їхніми значеннями, а також контейнери й сегменти, у яких більше нічого немає. Пристрої залишаються; заплановані потужність і напруга також видаляються.
 Plant layout	План установки
@@ -2411,7 +2478,6 @@ Port B	Порт B
 Portrait	Книжкова
 Position X {} mm, Y {} mm	Позиція X {} мм, Y {} мм
 Position in the parts list	Позиція в переліку елементів
-Position number	Номер позиції
 Position numbers	Номери позицій
 Position of the cursor	Положення курсору
 Position of the cursor from the base point	Положення курсора від базової точки
@@ -2431,6 +2497,7 @@ Power loss not covered by the parts (tech data Power loss: 7.5 W)	Втрати �
 Power: {} W	Потужність: {} W
 Pre-planning (CSV, Excel)	Попереднє планування (CSV, Excel)
 Prefix	Префікс
+Prefix by the kind of the target page	Префікс за видом цільової сторінки
 Press a key…	Натисніть клавішу…
 Pressure: {} bar	Тиск: {} bar
 Preview	Попередній перегляд
@@ -2487,6 +2554,8 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Групи властивостей
 Property placement	Розміщення властивостей
 Property removed with {} values	Властивість вилучено разом зі значеннями: {}
+Protection {} added	Захист {} додано
+Protections	Захист
 Publish	Опублікувати
 Punch of the size, else contour	Пуансон відповідного розміру, інакше контур
 Punching code	Код пробивання
@@ -2527,6 +2596,7 @@ Reading the reference drawing failed: {}	Не вдалося прочитати 
 Reading the reference drawings	Читання опорних креслень
 Reading {}	Читання {}
 Reads a new revision from another file and links that file	Читає нову ревізію з іншого файлу та зв’язує цей файл
+Reads the edited table and shows what it would change	Зчитує змінену таблицю й показує, що вона змінить
 Reads the linked file again: placement and the layers switched stay	Знову читає пов’язаний файл: розміщення та перемкнені шари зберігаються
 Reads the linked files of the reference drawings again; placement and the layers switched stay	Знову читає пов’язані файли опорних креслень; розміщення та перемкнені шари зберігаються
 Reads the year of weather of a place from a weather file (EPW): the sun and the sky of each of its 8760 hours	Зчитує рік погоди місця з файлу погоди (EPW): сонце та небо кожної з його 8760 годин
@@ -2619,7 +2689,7 @@ Rename in the whole project	Перейменувати в усьому проє�
 Rename property	Перейменувати властивість
 Renames the code on all pages	Перейменовує код на всіх сторінках
 Renames the devices (all their functions, also on other pages)	Перейменовує пристрої (усі їхні функції, також на інших сторінках)
-Renames the identifier and the levels below it on all pages and in all device tags	Перейменовує позначення та рівні під ним на всіх сторінках і в усіх позначеннях пристроїв
+Renames the identifier on all pages and in all device tags	Перейменовує позначення на всіх сторінках і в усіх позначеннях пристроїв
 Rename…	Перейменувати…
 Renumber 1 … n	Перенумерувати 1 … n
 Renumber contact	Перенумерувати контакт
@@ -2632,6 +2702,7 @@ Repairing the project folder	Виправлення папки проєкту
 Repeat	Повторити
 Replace	Замінити
 Replace all	Замінити все
+Replace pages of the same name	Замінювати сторінки з такою самою назвою
 Replace part…	Замінити виріб…
 Replace text	Замінити текст
 Replace the machine	Замінити верстат
@@ -2646,6 +2717,7 @@ Replaces the GEN.* parts in the database with the current example catalog (inclu
 Replaces the company library with the project's own title blocks, report schemes and plot frames (editors of the parts server)	Замінює бібліотеку компанії власними основними написами, схемами звітів і рамками проєкту (редактори сервера виробів)
 Replaces the content of the macro boxes whose macro changed in the library	Замінює вміст рамок макросів, макрос яких змінився в бібліотеці
 Replaces the current version with yours as a change you can undo; the next save stores it	Замінює поточну версію вашою як зміну, яку можна скасувати; наступне збереження запише її
+Replaces the page	Замінює сторінку
 Replaces the pages of this block	Замінює сторінки цього блоку
 Replaces the symbol of many placements throughout the project in one undo step: choose a placed symbol, check its placements and choose the symbol to draw them with.	Замінює символ багатьох розміщень в усьому проєкті за один крок скасування: виберіть розміщений символ, позначте його розміщення й виберіть символ, яким їх малювати.
 Reply	Відповісти
@@ -2746,12 +2818,15 @@ Routing around symbols	Обхід символів
 Routing path	Траса прокладання
 Routing path {} – double-click or Enter to finish	Траса прокладання {} – подвійне клацання або Enter – завершити
 Routing paths	Траси прокладання
+Routing rule set for the wire {}	Правило прокладання задано для проводу {}
 Routing the cables and wires again… the routes shown are from before the last change	Кабелі та проводи прокладаються заново… показано траси до останньої зміни
 Row	Рядок
+Row before the column	Рядок перед стовпцем
 Row distance	Відстань між рядами
 Row drawing	Креслення рядка
 Row labels	Позначення рядків
 Rows	Ряди
+Rows copied from a spreadsheet: the identifier in the first column, its description in the second	Рядки, скопійовані з електронної таблиці: позначення в першому стовпці, його опис у другому
 Rows of tables behind each other	Ряди столів один за одним
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Ряди похилих столів на стійках перед тим, що стоїть в установці, звернені вперед; перемістіть поле на його місце
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	Рядки на затверджених сторінках не можна змінити. Розрив рядка в тексті записується як \\n.
@@ -2796,11 +2871,14 @@ Save locally	Зберегти локально
 Save locally to {}	Зберегти локально в {}
 Save locally; {} on the project server stays unchanged	Зберегти локально; {} на сервері проєктів не зміниться
 Save machine…	Зберегти верстат…
+Save new wires…	Зберегти нові проводи…
 Save or cancel the changes to edit another property.	Збережіть або скасуйте зміни, щоб змінити іншу властивість.
 Save page as macro…	Зберегти сторінку як макрос…
 Save page as template	Зберегти сторінку як шаблон
 Save page as template…	Зберегти сторінку як шаблон…
 Save programs…	Зберегти програми…
+Save removal list…	Зберегти список на видалення…
+Save selected wires…	Зберегти вибрані проводи…
 Save selection as macro…	Зберегти виділене як макрос…
 Save shared projects to the project server automatically	Автоматично зберігати спільні проєкти на сервері проєктів
 Save the box content as the macro in the library	Зберегти вміст рамки як макрос у бібліотеці
@@ -2873,8 +2951,11 @@ See-through PV modules	Прозорі модулі ФЕ
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Вигляд з боку з'єднання; кольори відповідають проводам і жилам кабелів на контактах.
 Segment table	Таблиця сегментів
 Segment {}	Сегмент {}
+Segment {} added	Сегмент {} додано
+Segment {} deleted	Сегмент {} видалено
 Segment {} shares its id with another segment and cannot be changed here	Сегмент {} має той самий ID, що й інший сегмент, і його не можна змінити тут
 Segments	Ділянки
+Segments joined to {}	Сегменти з’єднано в {}
 Segregation	Розділення
 Segregation factor	Коефіцієнт розділення
 Select / move (Esc)	Вибрати / перемістити (Esc)
@@ -2901,6 +2982,7 @@ Select none	Зняти виділення
 Select objects on the page first	Спершу виділіть об'єкти на сторінці
 Select on this page	Вибрати на цій сторінці
 Select same type	Вибрати той самий тип
+Select same type in frame	Вибрати той самий тип у рамці
 Select the devices to number on the page.	Виберіть на сторінці пристрої для нумерації.
 Select wire	Вибрати провід
 Select wires on this page	Вибрати проводи на цій сторінці
@@ -3026,6 +3108,7 @@ Shows the rooms in emergency operation: the light on their floors straight from 
 Shows the rooms over the year of weather of the plot: at each point of their working planes the hours of the year in which the sun shines on it, the blinds raised	Показує приміщення протягом року погоди ділянки: у кожній точці їхніх робочих площин години року, у які сонце світить на неї, сонцезахист піднято
 Shows the rooms over the year of weather of the plot: at each point of their working planes the share in percent of the hours of use in which the daylight alone reaches the required illuminance	Показує приміщення протягом року погоди ділянки: у кожній точці їхніх робочих площин частку годин використання у відсотках, у які одне денне світло досягає потрібної освітленості
 Shows the rooms with their luminaires and the daylight together: the illuminance on their working planes at the illuminance outside of the plot under an overcast sky	Показує приміщення зі світильниками та денним світлом разом: освітленість на їхніх робочих площинах за зовнішньої освітленості ділянки під похмурим небом
+Shows the structure, names, descriptions and device tags of the copied pages to change them, before they are inserted after the current page	Показує структуру, назви, описи та позначення пристроїв скопійованих сторінок, щоб змінити їх перед вставленням після поточної сторінки
 Shows the task area in the lighting view	Показує зону зорової задачі у вигляді освітлення
 Shows the window in use full screen; F11 again ends it	Показує вікно, з яким ви працюєте, на весь екран; повторне F11 вимикає режим
 Side of the connection point designation that the automatic placement tries first; it turns with the symbol, and other texts or wires there still push the designation aside	Сторона позначення точки підключення, яку автоматичне розміщення пробує першою; вона повертається разом із символом, а інші тексти чи з'єднання там і далі зсувають позначення
@@ -3073,6 +3156,7 @@ Sort by designation	Сортувати за позначенням
 Sort by number	Сортувати за номером
 Sort order	Порядок сортування
 Sort pages by designation	Сортувати сторінки за позначенням
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Один раз сортує позначення кожного рівня; потім їх знову можна переміщувати вручну
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Сортує сторінки в межах їхніх розділів за позначенням: рівні дерева сторінок і порядок видів документів (керування структурою)
 Source and target	Джерело і ціль
 Source and target of connections	Джерело і ціль з'єднань
@@ -3091,6 +3175,7 @@ Spline	Сплайн
 Split down	Розділити донизу
 Split project	Розділений проєкт
 Split right	Розділити праворуч
+Split the segment here	Розділити сегмент тут
 Stamp	Штамп
 Standard form of the report	Стандартна форма звіту
 Standard size	Стандартний розмір
@@ -3137,8 +3222,10 @@ Structure box: draw a rectangle around an area whose devices take other function
 Structure identifiers (IEC 81346), templates and work areas	Структурні позначення (IEC 81346), шаблони та робочі області
 Structure in the box	Структура в рамці
 Structure management	Керування структурою
+Structure of the source	Структура джерела
 Structure of the target page	Структура цільової сторінки
 Structured Text (IEC 61131-3): the inputs and outputs of the PLC by their name or address, timers, counters and edges declared between VAR and END_VAR.	Структурований текст (IEC 61131-3): входи та виходи ПЛК за іменем або адресою; таймери, лічильники та детектори фронтів оголошуються між VAR і END_VAR.
+Structures, names, descriptions and tags as in the source again	Структури, назви, описи та позначення знову як у джерелі
 Style	Стиль
 Sub-segment	Підсегмент
 Submit again	Подати повторно
@@ -3219,6 +3306,7 @@ Take the room out of the building; it stays where it stands	Вивести пр�
 Take the selection into the macro box; an update of the box replaces it	Включити виділення до рамки макросу; оновлення рамки замінить його
 Take the selection out of the macro box; its items stay on the page	Вилучити виділення з рамки макросу; його елементи залишаються на сторінці
 Taken into the drawing: drawn faded	Перенесено в креслення: відображається блідо
+Taken out	Вийнято
 Taken over: {} mounting plates and planes, {} items changed	Перейнято монтажних панелей і площин: {}, змінено елементів: {}
 Takes over the layers of a settings scheme, e.g. exported from another project	Переймає шари зі схеми параметрів, напр. експортованої з іншого проєкту
 Takes the comments as function texts (matched by address)	Бере коментарі як тексти функцій (зіставлення за адресою)
@@ -3305,6 +3393,7 @@ The definition was changed meanwhile: Save replaces that version	Визначе�
 The description and the values of the existing device stay; only missing ones are filled in.	Опис і значення наявного пристрою залишаються; доповнюються лише відсутні.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Пристрій або відгалужувальна коробка кола, від якої йде кабель наступного пристрою: там коло розгалужується
 The devices do not fit onto the rail	Пристрої не вміщуються на рейці
+The devices of a page move along with its structure. An empty name takes the free name shown.	Пристрої сторінки переходять разом з її структурою. Порожня назва отримує показану вільну назву.
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Пристрої симуляції з їхнім станом, напругою та струмом, а також сценарії проєкту
 The dictionary is empty: collect the texts from the project.	Словник порожній: зберіть тексти з проєкту.
 The differences changed meanwhile	Відмінності тим часом змінилися
@@ -3319,6 +3408,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Корпус стоїть лівою стороною впритул до правої сторони вибраного; проводи проходять між ними через кабельні проходи
 The enclosures bayed with this one beside it, as they stand in the line-up	Шафи, приєднані до цієї, поруч із нею, як вони стоять у ряду
 The endpoint cannot start: {}	Кінцева точка не може запуститися: {}
+The export profile {} belongs to another export: choose another name	Профіль експорту {} належить до іншого експорту: виберіть іншу назву
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Поверхня шафи, до якої паралельний лист: його положення та відстань вимірюються на цій поверхні й від неї
 The file could not be imported as parts.	Не вдалося імпортувати файл як вироби.
 The file has settings this version does not know, they are left out: {}	У файлі є налаштування, невідомі цій версії, їх пропущено: {}
@@ -3363,6 +3453,7 @@ The list changed since it was shown	Список змінився відтоді
 The list changed since it was shown. Try again.	Список змінився з моменту показу. Повторіть спробу.
 The list changed since it was shown; nothing was changed.	Список змінився після показу; нічого не змінено.
 The list is not complete.	Список неповний.
+The list of the wires selected on the page shown, exported or not; they are not recorded as exported	Список проводів, вибраних на показаній сторінці, експортованих чи ні; вони не позначаються як експортовані
 The local recovery copy is of {}: your latest changes are not in it yet	Локальна копія відновлення від {}: ваших останніх змін у ній ще немає
 The lock was refused	Блокування відхилено
 The logo is fitted into this area keeping its aspect ratio	Логотип вписується в цю область зі збереженням пропорцій
@@ -3414,6 +3505,7 @@ The part of the placed symbol could not be assigned.	Не вдалося при�
 The part picture is no longer in the symbol	Зображення виробу більше немає в символі
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	База даних виробів спільна для всіх проєктів. Вироби копіюються в проєкт, коли їх призначають пристрою.
 The parts take the project symbols their functions name along, for projects that lack them	Вироби беруть із собою символи проєкту, вказані в їхніх функціях, для проєктів, де їх немає
+The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Вставлені функції зберігають позначення пристроїв: вони приєднуються до пристрою з тим самим позначенням, а не утворюють новий
 The plane C0 of its light distribution turns with it	Площина C0 його світлорозподілу повертається разом із ним
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Пластикова кришка панелі; без неї видно раму, рейки та проводку за нею
 The plastic covers of all panels of the field grid of this enclosure	Пластикові кришки всіх полів сітки полів цієї шафи
@@ -3475,6 +3567,7 @@ The project's own title blocks and report schemes	Власні основні н
 The properties of the open project; changing them locks the project data	Властивості відкритого проєкту; їх зміна блокує дані проєкту
 The properties of the selection in a window beside the page	Властивості виділеного у вікні поруч зі сторінкою
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Тим часом властивості було змінено на сервері проєктів. Перезавантаження покаже їх; введене вами буде замінено.
+The quantity of every device as a table to edit in a spreadsheet and import again	Кількість для кожного пристрою як таблиця для зміни в електронній таблиці та повторного імпорту
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Рейка або монтажна основа; її приладдя — гаки, затискачі та баласт
 The recalculation keeps frozen routes as long as they are still possible	Під час перерахунку зафіксовані траси зберігаються, доки це можливо
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Не вдалося відкрити копію відновлення останнього сеансу; вона зберігається, доки відкритий проєкт не зміниться.
@@ -3505,6 +3598,7 @@ The service answered with an error: {}	Служба відповіла поми�
 The service cannot be reached: {}	Служба недоступна: {}
 The service is busy or the limit of the account is reached ({}): {}	Служба зайнята або досягнуто ліміту облікового запису ({}): {}
 The service refused the key ({}): {}	Служба відхилила ключ ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Налаштування цього вікна, збережені в проєкті під назвою; Файл › Експорт і командний рядок виконують експорт із ними
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Частка денного світла, яку забруднення залишає на склі вікон: 0,9 для вікон, які миють, 1 для чистого скла
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Частка тканини, що є отворами: там світло йде прямо, а разом із ним і сонце
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Частка годин використання, у які одне денне світло досягає потрібної освітленості, у середньому по робочій площині
@@ -3550,14 +3644,17 @@ The wire tool routes around symbols and other wires	Інструмент «Пр�
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Проводи після його полюсів (1 до 2, 3 до 4, N до N') отримують потенціал перед ними, з його кольором і перерізом: провід після автоматичного вимикача залишається L1
 The wires get the free cores of the cable in order (left to right)	Проводи по черзі (зліва направо) отримують вільні жили кабелю
 The wires of the connection take these values again	Проводи з’єднання знову беруть ці значення
+The workshop has taken these wires out: they leave the removal list	Майстерня вийняла ці проводи: вони зникають зі списку на видалення
 The workspace file holds no workspace	Файл робочих просторів не містить жодного робочого простору
 The workspace of the command line could not be opened: {}	Не вдалося відкрити робочий простір із командного рядка: {}
 The year of the room is calculated sky patch by sky patch	Рік приміщення розраховується ділянка за ділянкою неба
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	Рік погоди ділянки: зчитаний із файлу погоди (EPW), складений із типових днів для її місця або знову вилучений
 Their places, sizes and busbars are set in the Buildings pane.	Їхні місця, розміри й шини задаються на панелі «Будівлі».
 Theme	Тема
+Then by…	Потім за…
 There are several planned devices {} in the segment: change the tag of one of them	У сегменті кілька запланованих пристроїв {}: змініть позначення одного з них
 There are several segments {}: rename one of them	Є кілька сегментів {}: перейменуйте один із них
+These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Ці аспекти залишаються на сторінці, і її пристрої їх успадковують, але повна назва сторінки, перехресні посилання та номери сторінок їх пропускають
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Ці опції скопійовано без умови конфігуратора, якої в цілі немає або яка там не виконується: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Ці вироби проєкту вказують цей символ. Без нього його замінить вбудований символ цього виду:
 These settings are edited in their panes:	Ці параметри змінюються в їхніх панелях:
@@ -3678,6 +3775,7 @@ Upload database ({})	Вивантажити базу даних ({})
 Upload selected part	Вивантажити вибраний виріб
 Upload the current project as a new shared project:	Вивантажити поточний проєкт як новий спільний проєкт:
 Upload to {}	Передати в {}
+Upper case	Великі літери
 Upstream part	Попередній виріб
 Use as my default	Використати як моє типове значення
 Use as project default	Використовувати як стандарт проєкту
@@ -3761,6 +3859,7 @@ What it may do	Що йому дозволено
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Для чого служать його пристрої (IEC 81346-2): дає їм літери схеми проєкту й дозволяє перевірці порівнювати їхні позначення
 What should be checked or changed?	Що слід перевірити або змінити?
 What the copy holds	Що містить копія
+What the identifier was called before it was renamed for the first time	Як називалося позначення до першого перейменування
 What the program told since it was started: messages, warnings and errors with their time	Що програма повідомила від запуску: повідомлення, попередження та помилки з їхнім часом
 What waited for the files of the project was not done: another project or branch is shown there now	Те, що очікувало на файли проєкту, не виконано: там тепер показано інший проєкт або іншу гілку
 What waited for the files of the project was not done: the window closes	Те, що очікувало на файли проєкту, не виконано: вікно закривається
@@ -3780,6 +3879,7 @@ Where the roof was clicked in the 3D view	Де у 3D-вигляді клацну
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Звідки береться структура пристрою: аспекти, що збігаються зі структурою навколо символу, успадковуються і змінюються, коли він переміщується в рамку структури або з неї; інші аспекти належать пристрою і зберігаються.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Де провід починається й закінчується: точка підключення з даних виробу, згенерована із шаблону функцій або центр пристрою, якщо жодна точка підключення не підходить
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Чи починаються стовпці заново на кожній сторінці, чи продовжуються сторінками проєкту або тієї самої структури
+Which representation types refer to each other	Які типи подання посилаються один на одного
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Поки інструмент чекає на точку: введіть її в мм як x y від базової точки, @dx dy або @довжина<кут від останньої точки чи !x y на сторінці; діє як клацання
 Who created the project on the project server and when; not the drawing author below	Хто і коли створив проєкт на сервері проєктів; це не автор креслення нижче
 Who deleted an object is shown once the changes are saved	Хто видалив об'єкт, показується після збереження змін
@@ -3820,6 +3920,7 @@ Wire {} – {}  {} mm	Провід {} – {}  {} мм
 Wires and potentials	Проводи та потенціали
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	Проводи між портами символів гідро-/пневмотехніки та P&ID є шлангами / трубопроводами: власні мережі, пронумеровані нумерацією проводів, наведені в переліку шлангів.
 Wires crossing without connection	Проводи, що перетинаються без з'єднання
+Wires for wire machines	Проводи для верстатів обробки проводів
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Звідси мають виходити проводи в усіх чотирьох напрямках. До того з'єднання вибудовується в порядку схеми.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Проводи класу беруть його колір, переріз і тип проводу, якщо їх не задано на проводі чи його точці визначення з’єднання; клас ніколи їх не з’єднує.
 Wires of the connection	Проводи з'єднання
@@ -3834,6 +3935,7 @@ With everything below it	З усім, що під ним
 With everything below it: =A1 takes the devices of =A1.P2 too	З усім, що нижче: =A1 охоплює і пристрої =A1.P2
 With its middle where the roof was clicked in the 3D view	Серединою там, де у 3D-вигляді клацнули по даху
 With the current pages; the approvals so far become void	З поточними сторінками; наявні погодження втрачають чинність
+With the levels below	З рівнями нижче
 With values only	Лише зі значеннями
 Withdraw	Відкликати
 Without a reference point the plant is measured from its origin, north towards the rear.	Без опорної точки установка вимірюється від початку координат, північ — назад.
@@ -3842,6 +3944,7 @@ Without bus system	Без шинної системи
 Without it, a report with no rows has no page. A block without groups always has one.	Без неї звіт без рядків не має сторінки. Блок без груп завжди має одну.
 Without picture	Без зображення
 Without power loss data: {}	Без даних про втрати потужності: {}
+Without the page on the same page	Без сторінки на тій самій сторінці
 Work area	Робоча область
 Work area {}	Робоча область {}
 Work areas	Робочі області
@@ -3898,6 +4001,7 @@ connection point (generated)	точка підключення (згенеров
 current	актуальний
 description	опис
 device centre	центр пристрою
+different	різні
 different: taking over replaces it	відрізняється: перенесення замінює його
 e.g. 1.5 mm²	напр. 1,5 мм²
 e.g. 400 V AC	напр. 400 V AC
@@ -4099,9 +4203,9 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} струмовідводів з контрольними з'єднаннями, {} м провідників
 {} entries in {}	Записів у {1}: {0}
 {} errors	Помилок: {}
-{} errors, {} warnings	Помилок: {}, попереджень: {}
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	Помилок: {}, попереджень: {}, приміток: {} у даних проєкту; інженерна перевірка: помилок: {}, попереджень: {}
 {} example catalog parts refreshed	Оновлено виробів прикладу каталогу: {}
+{} exported wires were deleted or changed	Видалені або змінені експортовані проводи: {}
 {} favorites added	Додано до вибраного: {}
 {} field wiring problems (see Check)	Проблем польового монтажу: {} (див. Перевірка)
 {} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	{} файлів проєкту змінилися з часу його останнього збереження тут (злиття?), і перевірка даних проєкту знайшла {} помилок: перевірте проєкт, щоб побачити та виправити їх
@@ -4120,6 +4224,7 @@ x {}, z {}	x {}, z {}
 {} has no page to copy the objects onto.	У {} немає сторінки, на яку можна скопіювати об’єкти.
 {} has tripped at {} A	{}: спрацювання за {} A
 {} has unsaved changes. Discard them?	У {} є незбережені зміни. Скасувати їх?
+{} identifiers changed, on {} pages and devices	Змінено позначень: {}, на сторінках і пристроях: {}
 {} imported into the parts database and added as enclosure {}	{} імпортовано до бази виробів і додано як корпус {}
 {} imported into the parts database and placed as {}	{} імпортовано до бази даних виробів і розміщено як {}
 {} in emergency operation	{} в аварійному режимі
@@ -4167,6 +4272,7 @@ x {}, z {}	x {}, z {}
 {} moved	{} переміщено
 {} names were taken there and were given new ones.	Назви ({}) там уже були зайняті й отримали нові.
 {} new texts in the dictionary	Нових текстів у словнику: {}
+{} new, {} changed, {} exported and unchanged	Нові: {}, змінені: {}, експортовані без змін: {}
 {} notes	Приміток: {}
 {} objects	Об’єктів: {}
 {} objects copied to {}	Об’єкти ({}) скопійовано до {}
@@ -4258,6 +4364,7 @@ x {}, z {}	x {}, z {}
 {} wire pieces joined	Об’єднано відрізків проводів: {}
 {} wires changed	Змінено проводів: {}
 {} wires numbered	Пронумеровано проводів: {}
+{} wires recorded as exported	Проводи, позначені як експортовані: {}
 {} wires, {} cables and {} tubes routed	Прокладено проводів: {}, кабелів: {} і шлангів: {}
 {} wires, {} – {} mm	Проводів: {}, {} – {} мм
 {} {} is led through its control points: {} mm	{} {} проходить через свої опорні точки: {} мм
@@ -4286,6 +4393,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: перетягнути для переміщення, R: повернути на 90°
 {}: holding tabs	{}: утримувальні перемички
 {}: made with a tool of another size: {}	{}: виготовлено інструментом іншого розміру: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: немає даних свердління, отвори або вирізи припущені: {}
 {}: no program: {}	{}: немає програми: {}
 {}: nothing to change	{}: нічого змінювати
 {}: pin {}	{}: контакт {}

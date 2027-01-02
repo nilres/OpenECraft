@@ -11,7 +11,7 @@ fn read(text: &str) -> Template {
 /// A plan of one operation with the mill of 6 mm on a sheet of 100 x 100 x 2 mm.
 fn plan(kind: OpKind, tabs: Vec<[f32; 2]>) -> Plan {
     let ops = vec![Operation { seq: 1, item: 7, tool: Some(31), pos: p(50.0, 50.0), kind, tabs, rework: false }];
-    Plan { enclosure: "+C1".into(), stem: "C1".into(), face: Face::Plate, leaf: None, sheet: "plate".into(), program: "C1_plate".into(), machine: String::new(), width: 100.0, height: 100.0, thickness: 2.0, ops, travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems: Vec::new(), other_size: Vec::new() }
+    Plan { enclosure: "+C1".into(), stem: "C1".into(), face: Face::Plate, leaf: None, sheet: "plate".into(), program: "C1_plate".into(), machine: String::new(), width: 100.0, height: 100.0, thickness: 2.0, ops, travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems: Vec::new(), other_size: Vec::new(), assumed: Vec::new(), left_out: Vec::new() }
 }
 
 fn written(template: &str, plan: &Plan) -> String {
