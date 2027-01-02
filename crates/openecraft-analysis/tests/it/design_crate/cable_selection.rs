@@ -1,4 +1,4 @@
-use openecraft_core::cable_selection::{apply, find, need, plan, Need, Open, Range};
+use openecraft_core::cable_selection::{apply, need, plan, Carried, Choices, Found, Need, Open, Range};
 use openecraft_core::cablegen::{self, Options};
 use openecraft_core::model::cable_selection::{CableChoice, CableSelection};
 use openecraft_core::model::potentials::{PotentialDef, PotentialKind};
@@ -13,6 +13,10 @@ fn part(prj: &mut Project, number: &str, cores: &str, section: &str, voltage: &s
 
 fn list(parts: &[(&str, f32)]) -> Vec<CableChoice> {
     parts.iter().map(|(part, max_voltage)| CableChoice { part: part.to_string(), max_voltage: *max_voltage }).collect()
+}
+
+fn find(prj: &Project, need: &Need, list: &[CableChoice]) -> Option<Found> {
+    Choices::of(prj, list).find(need)
 }
 
 fn drawn(prj: &Project) -> Vec<Connection> {
@@ -93,7 +97,7 @@ fn a_run_gives_the_parts_and_the_cores_keep_their_conductors() {
     let set = CableSelection { list: list(&[("PE_FIRST", 0.0)]), ..Default::default() };
     let conns = drawn(&prj);
     let tag = prj.cables[0].tag.clone();
-    let wanted = need(&prj, &conns, &prj.cables[0], 0, 0);
+    let wanted = need(&prj, &Carried::of(&prj, &conns), &prj.cables[0], 0, 0);
     assert_eq!((wanted.cores, wanted.protective), (3, 1));
     let run = plan(&prj, &conns, &set, &Range::default());
     assert_eq!(run.len(), 1);
@@ -119,14 +123,14 @@ fn the_need_takes_the_highest_voltage_and_the_spares_from_their_limit() {
     let mut prj = motor();
     let conns = drawn(&prj);
     let c = prj.cables[0].clone();
-    let open = need(&prj, &conns, &c, 2, 5);
+    let open = need(&prj, &Carried::of(&prj, &conns), &c, 2, 5);
     assert_eq!((open.spares, open.voltage, open.voltage_open), (0, None, true), "4 cores in use, spares from 5");
-    assert_eq!(need(&prj, &conns, &c, 2, 4).spares, 2);
+    assert_eq!(need(&prj, &Carried::of(&prj, &conns), &c, 2, 4).spares, 2);
     let names: Vec<String> = conns.iter().filter(|k| k.cable == c.tag).map(|k| k.net.clone()).collect();
     for (name, voltage) in names.iter().zip(["230 V AC", "400 V AC", "24 V DC", "24 V DC"]) {
         prj.potentials.push(PotentialDef { name: name.clone(), kind: PotentialKind::Other, voltage: voltage.into(), ..Default::default() });
     }
-    let known = need(&prj, &conns, &c, 0, 0);
+    let known = need(&prj, &Carried::of(&prj, &conns), &c, 0, 0);
     assert!(known.voltage.is_some_and(|v| v >= 230.0) && !known.voltage_open);
 }
 
@@ -143,7 +147,7 @@ fn a_phase_on_the_protective_core_counts_as_a_phase() {
         r.connection = match r.name.as_str() { "1" => pe, "GNYE" => phase, _ => r.connection };
     }
     let conns = drawn(&prj);
-    let wanted = need(&prj, &conns, &prj.cables[0], 0, 0);
+    let wanted = need(&prj, &Carried::of(&prj, &conns), &prj.cables[0], 0, 0);
     assert_eq!((wanted.cores, wanted.protective), (3, 1));
     let part = Part { number: "4G".into(), group: "Cables".into(), tech_data: "Cores: 1 2 3 GNYE".into(), ..Default::default() };
     let tag = prj.cables[0].tag.clone();
@@ -183,7 +187,7 @@ fn a_shield_core_carries_no_conductor() {
     let conns = drawn(&k.prj);
     cablegen::generate(&mut k.prj, &conns, &Options::default());
     let conns = drawn(&k.prj);
-    let wanted = need(&k.prj, &conns, &k.prj.cables[0], 0, 0);
+    let wanted = need(&k.prj, &Carried::of(&k.prj, &conns), &k.prj.cables[0], 0, 0);
     assert_eq!((wanted.cores, wanted.shields), (3, 0));
     assert_eq!(number(&k.prj, &wanted, &list(&[("TWO", 0.0)])), None, "a shield is no conductor");
     let found = find(&k.prj, &wanted, &list(&[("TWO", 0.0), ("THREE", 0.0)])).unwrap();
@@ -286,7 +290,7 @@ fn a_core_only_a_wire_names_is_in_use() {
     part(&mut k.prj, "FOUR", "BN BK GY GNYE", "1.5 mm²", "");
     part(&mut k.prj, "FIVE", "BN BK GY BU GNYE", "1.5 mm²", "");
     let conns = drawn(&k.prj);
-    let needs = need(&k.prj, &conns, &k.prj.cables[0], 0, 0);
+    let needs = need(&k.prj, &Carried::of(&k.prj, &conns), &k.prj.cables[0], 0, 0);
     assert_eq!((needs.cores, needs.protective), (4, 1));
     let found = find(&k.prj, &needs, &list(&[("FOUR", 0.0), ("FIVE", 0.0)])).unwrap().part;
     assert_eq!(found.number, "FIVE");

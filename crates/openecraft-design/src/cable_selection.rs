@@ -55,6 +55,15 @@ pub struct Found {
 struct Candidate<'a> {
     part: Cow<'a, Part>,
     voltage: f32,
+    cores: Cores,
+    section: Option<f32>,
+}
+
+impl<'a> Candidate<'a> {
+    fn of(part: Cow<'a, Part>, max_voltage: f32) -> Self {
+        let voltage = if max_voltage > 0.0 { max_voltage } else { crate::units::cable_rating(&part.voltage).unwrap_or(0.0) };
+        Candidate { voltage, cores: cores(&part), section: section(&part), part }
+    }
 }
 
 /// The cores of a part by what they may carry.
@@ -85,12 +94,36 @@ fn named<'a>(prj: &'a Project, tag: &'a str) -> impl Iterator<Item = ((usize, u6
     prj.pages.iter().enumerate().flat_map(|(i, pg)| pg.wires.iter().map(move |w| ((i, w.id), w))).filter(move |(_, w)| w.cable == tag && !w.core.is_empty())
 }
 
-/// The needs of the cable `c`; `conns`: the connections of the project.
-pub fn need(prj: &Project, conns: &[Connection], c: &Cable, spares: u32, spares_from: u32) -> Need {
-    let on: Vec<&Connection> = conns.iter().filter(|k| k.cable == c.tag && k.joint.is_empty()).collect();
+/// What the cables of a project carry, read once for all of them.
+pub struct Carried<'a> {
+    /// The connections of each cable.
+    conns: HashMap<&'a str, Vec<&'a Connection>>,
+    /// Its wires that name their core by themselves (page index, wire id).
+    wires: HashMap<&'a str, Vec<((usize, u64), &'a Wire)>>,
+}
+
+impl<'a> Carried<'a> {
+    /// `conns`: the connections of the project.
+    pub fn of(prj: &'a Project, conns: &'a [Connection]) -> Self {
+        let mut out = Carried { conns: HashMap::new(), wires: HashMap::new() };
+        for c in conns.iter().filter(|c| !c.cable.is_empty() && c.joint.is_empty()) {
+            out.conns.entry(&c.cable).or_default().push(c);
+        }
+        for (i, pg) in prj.pages.iter().enumerate() {
+            for w in pg.wires.iter().filter(|w| !w.cable.is_empty() && !w.core.is_empty()) {
+                out.wires.entry(&w.cable).or_default().push(((i, w.id), w));
+            }
+        }
+        out
+    }
+}
+
+/// The needs of the cable `c`.
+pub fn need(prj: &Project, carried: &Carried, c: &Cable, spares: u32, spares_from: u32) -> Need {
+    let on = carried.conns.get(c.tag.as_str()).map_or(&[][..], Vec::as_slice);
     // A core on two connections and a connection drawn twice count once.
     let mut used: BTreeMap<(String, Option<ConnectionKey>), Kind> = BTreeMap::new();
-    for k in &on {
+    for k in on {
         used.insert((k.core.clone(), k.core.is_empty().then_some(k.key)), kind_of(prj, k));
     }
     // A row whose connection is not drawn now keeps its core.
@@ -98,8 +131,8 @@ pub fn need(prj: &Project, conns: &[Connection], c: &Cable, spares: u32, spares_
         used.entry((r.name.clone(), None)).or_insert_with(|| core_kind(&r.name));
     }
     // So does a wire that names one no connection shows, e.g. one that leads nowhere.
-    for (at, w) in named(prj, &c.tag) {
-        let of = |k: &&&Connection| k.wires.contains(&at);
+    for (at, w) in carried.wires.get(c.tag.as_str()).into_iter().flatten() {
+        let of = |k: &&&Connection| k.wires.contains(at);
         used.entry((w.core.clone(), None)).or_insert_with(|| on.iter().find(of).map_or_else(|| core_kind(&w.core), |k| kind_of(prj, k)));
     }
     let of = |kind: Kind| used.values().filter(|k| **k == kind).count();
@@ -115,52 +148,64 @@ pub fn need(prj: &Project, conns: &[Connection], c: &Cable, spares: u32, spares_
     need
 }
 
-/// The part for `need` among the parts of `list` in their order; without a list the cable parts of
-/// the project and the catalog, the nearest cross-section and then the fewest cores first.
-pub fn find(prj: &Project, need: &Need, list: &[CableChoice]) -> Option<Found> {
-    let mut all: Vec<Candidate> = if list.is_empty() {
-        let mut parts: Vec<&Part> = crate::parts::group_choices(&prj.parts, None, "Cables");
-        parts.sort_by_key(|p| cores(p).all());
-        if need.cross_section.is_some() {
-            parts.retain(|p| section(p).is_some());
-            parts.sort_by(|p, q| section(p).unwrap_or_default().total_cmp(&section(q).unwrap_or_default()));
+/// The parts a run chooses from, read once for all its cables.
+pub struct Choices<'a> {
+    all: Vec<Candidate<'a>>,
+    /// They come from a list, whose order counts.
+    listed: bool,
+    /// An entry of the list has a highest voltage.
+    limited: bool,
+}
+
+impl<'a> Choices<'a> {
+    /// The parts of `list` in their order; without a list the cable parts of the project and the catalog.
+    pub fn of(prj: &'a Project, list: &[CableChoice]) -> Self {
+        let mut all: Vec<Candidate> = if list.is_empty() {
+            crate::parts::group_choices(&prj.parts, None, "Cables").into_iter().map(|p| Candidate::of(Cow::Borrowed(p), 0.0)).collect()
+        } else {
+            list.iter().filter_map(|c| Some(Candidate::of(crate::parts::find_part(prj, None, &c.part).filter(|p| p.group == "Cables")?, c.max_voltage))).collect()
+        };
+        if list.is_empty() {
+            all.sort_by_key(|c| c.cores.all());
         }
-        parts.into_iter().map(|part| Candidate { voltage: crate::units::cable_rating(&part.voltage).unwrap_or(0.0), part: Cow::Borrowed(part) }).collect()
-    } else {
-        list.iter().filter_map(|c| {
-            let part = crate::parts::find_part(prj, None, &c.part).filter(|p| p.group == "Cables")?;
-            let voltage = if c.max_voltage > 0.0 { c.max_voltage } else { crate::units::cable_rating(&part.voltage).unwrap_or(0.0) };
-            Some(Candidate { part, voltage })
-        }).collect()
-    };
-    all.retain(|c| {
-        let own = cores(&c.part);
-        // A shield without a core of its own takes a conductor.
-        let conductors = need.cores + need.shields.saturating_sub(own.shields);
-        // A protective or a shield core never carries another conductor.
-        own.conductors >= conductors && own.protective >= need.protective && own.conductors + own.protective >= (conductors + need.protective + need.spares).max(1)
-            // Never a thinner cable or one for a lower voltage than the one planned.
-            && need.cross_section.zip(section(&c.part)).is_none_or(|(planned, own)| own >= planned)
-            && (c.voltage <= 0.0 || need.voltage.is_none_or(|u| c.voltage >= u))
-    });
-    // Without a protective conductor a cable without one first.
-    if need.protective == 0 && all.iter().any(|c| cores(&c.part).protective == 0) {
-        all.retain(|c| cores(&c.part).protective == 0);
+        Choices { all, listed: !list.is_empty(), limited: list.iter().any(|c| c.max_voltage > 0.0) }
     }
-    // Of the voltages that suffice the lowest; one without a limit comes last.
-    if need.voltage.is_some() && list.iter().any(|c| c.max_voltage > 0.0) {
-        let rank = |c: &Candidate| if c.voltage > 0.0 { c.voltage } else { f32::MAX };
-        all.sort_by(|a, b| rank(a).total_cmp(&rank(b)));
+
+    /// The part for `need`; without a list the nearest cross-section and then the fewest cores first.
+    pub fn find(&self, need: &Need) -> Option<Found> {
+        let mut all: Vec<&Candidate> = self.all.iter().filter(|c| {
+            // A shield without a core of its own takes a conductor.
+            let conductors = need.cores + need.shields.saturating_sub(c.cores.shields);
+            // A protective or a shield core never carries another conductor.
+            c.cores.conductors >= conductors && c.cores.protective >= need.protective
+                && c.cores.conductors + c.cores.protective >= (conductors + need.protective + need.spares).max(1)
+                // Never a thinner cable or one for a lower voltage than the one planned.
+                && need.cross_section.zip(c.section).is_none_or(|(planned, own)| own >= planned)
+                && (c.voltage <= 0.0 || need.voltage.is_none_or(|u| c.voltage >= u))
+        }).collect();
+        if !self.listed && need.cross_section.is_some() {
+            all.retain(|c| c.section.is_some());
+            all.sort_by(|p, q| p.section.unwrap_or_default().total_cmp(&q.section.unwrap_or_default()));
+        }
+        // Without a protective conductor a cable without one first.
+        if need.protective == 0 && all.iter().any(|c| c.cores.protective == 0) {
+            all.retain(|c| c.cores.protective == 0);
+        }
+        // Of the voltages that suffice the lowest; one without a limit comes last.
+        if need.voltage.is_some() && self.limited {
+            let rank = |c: &Candidate| if c.voltage > 0.0 { c.voltage } else { f32::MAX };
+            all.sort_by(|a, b| rank(a).total_cmp(&rank(b)));
+        }
+        let c = all.first()?;
+        let mut open = BTreeSet::new();
+        if need.cross_section.is_none() || c.section.is_none() {
+            open.insert(Open::CrossSection);
+        }
+        if need.voltage.is_none() || need.voltage_open || c.voltage <= 0.0 {
+            open.insert(Open::Voltage);
+        }
+        Some(Found { part: c.part.clone().into_owned(), need: need.clone(), open })
     }
-    let c = all.into_iter().next()?;
-    let mut open = BTreeSet::new();
-    if need.cross_section.is_none() || section(&c.part).is_none() {
-        open.insert(Open::CrossSection);
-    }
-    if need.voltage.is_none() || need.voltage_open || c.voltage <= 0.0 {
-        open.insert(Open::Voltage);
-    }
-    Some(Found { part: c.part.into_owned(), need: need.clone(), open })
 }
 
 /// Gives the cable the part; its connections keep their cores where the part has them, a
@@ -273,8 +318,9 @@ pub fn released(prj: &Project, range: &Range) -> Vec<String> {
 /// The parts for the cables of `range` that carry a connection, except the [`released`] ones.
 pub fn plan(prj: &Project, conns: &[Connection], set: &CableSelection, range: &Range) -> Vec<Choice> {
     let fixed = crate::ops::released_cables(prj);
+    let (carried, choices) = (Carried::of(prj, conns), Choices::of(prj, &set.list));
     in_range(prj, range).filter(|c| !fixed.contains(&c.tag)).filter_map(|c| {
-        let need = need(prj, conns, c, set.spares, set.spares_from);
-        (need.used() > 0).then(|| Choice { tag: c.tag.clone(), found: find(prj, &need, &set.list), need })
+        let need = need(prj, &carried, c, set.spares, set.spares_from);
+        (need.used() > 0).then(|| Choice { tag: c.tag.clone(), found: choices.find(&need), need })
     }).collect()
 }
