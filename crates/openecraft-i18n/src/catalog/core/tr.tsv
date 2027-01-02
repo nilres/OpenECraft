@@ -530,8 +530,6 @@ Cutout legend	Kesim listesi
 Cylinder	Silindir
 Cylinder, double-acting	Silindir, çift etkili
 Cylinder, single-acting	Silindir, tek etkili
-DC +	DC +
-DC -	DC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	DC kumanda devreleri mavi olmalıdır (IEC 60204-1, 13.2.4)
 DC/DC converter	DC/DC dönüştürücü
 DGP {}	DGP {}
@@ -846,7 +844,6 @@ Fork terminal	Çatal kablo pabucu
 Form of the report {}: nothing fills in the placeholder {}	Rapor formu {}: {} yer tutucusunu hiçbir şey doldurmuyor
 Form of the report {}: the report has no column {}	Rapor formu {}: raporda {} sütunu yok
 Form {}	Form {}
-Format (placeholders)	Format (yer tutucular)
 Forms documentation	Form dokümantasyonu
 Foundation earth electrode	Temel topraklaması
 Frame size	Yapı boyutu
@@ -1433,7 +1430,6 @@ Nesting level	İç içe geçme düzeyi
 Net {}	Ağ {}
 Nets	Ağlar
 Network (m)	Ağ (m)
-Neutral (N)	Nötr (N)
 Neutral and protective conductors identified	Nötr ve koruma iletkenleri işaretli
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Nötr iletkenler açık mavi olmalıdır (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Gözle muayenenin yeni kendi maddesi
@@ -1560,9 +1556,7 @@ Ohmmeter	Ohmmetre
 Oil resistant	Yağa dayanıklı
 On another computer, not looked at	Başka bir bilgisayarda, bakılmadı
 One number per block	Blok başına bir numara
-One number per connection (shared by its wires)	Bağlantı başına bir numara (tellerinde ortak)
 One number per designation	Tanım başına bir numara
-One number per wire (between two connection points)	Tel başına bir numara (iki bağlantı noktası arasında)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	+24V / 0V potansiyelleri, butonlar, bir seçici anahtar, lambalar ve bir sigorta içeren tek şema sayfası; parçalar ve malzeme listesi.
 One schematic page, the potentials of IEC 60204-1	Tek şema sayfası, IEC 60204-1 potansiyelleri
 One-way flow control valve	Tek yönlü akış kontrol valfi
@@ -1687,7 +1681,6 @@ Pack downwards	Aşağı doğru yanaştır
 Pack to the left	Sola yanaştır
 Pack to the right	Sağa yanaştır
 Pack upwards	Yukarı doğru yanaştır
-Page / column (3.4.1)	Sayfa / sütun (3.4.1)
 Page by page	Sayfa sayfa
 Page designation	Sayfa tanımı
 Page designation (=A1+CAB1&EFS)	Sayfa tanımı (=A1+CAB1&EFS)
@@ -1755,7 +1748,6 @@ Per manufacturer	Üretici başına
 Per product group	Ürün grubu başına
 Performance level (PL)	Performans seviyesi (PL)
 Permitted (s)	İzin verilen (s)
-Phase (L)	Faz (L)
 Phase meter	Fazmetre
 Phase unbalance {} % above {} %	Faz dengesizliği %{}, %{} değerinin üzerinde
 Phase {}	Faz {}
@@ -1835,7 +1827,6 @@ Potential L3	Potansiyel L3
 Potential N	Potansiyel N
 Potential PE	Potansiyel PE
 Potential definitions	Potansiyel tanımları
-Potential name (L1, +24V, otherwise counted)	Potansiyel adı (L1, +24V, aksi halde sayılır)
 Potential {} defined {} times	Potansiyel {} {} kez tanımlandı
 Potentials / Connectors	Potansiyeller / Konnektörler
 Potentials, interruption points	Potansiyeller, kesme noktaları
@@ -1911,7 +1902,6 @@ Protective conductor {} with wire colour {} (must be GNYE)	{} koruma iletkeninin
 Protective conductors must be green-yellow (IEC 60204-1, 13.2.2)	Koruma iletkenleri yeşil-sarı olmalıdır (IEC 60204-1, 13.2.2)
 Protective devices	Koruma cihazları
 Protective earth	Koruma topraklaması
-Protective earth (PE)	Koruma iletkeni (PE)
 Protective earth terminal	Koruma iletkeni klemensi
 Protective hose	Koruma hortumu
 Protective, earthing and bonding conductors present and adequate	Koruma, topraklama ve kuşaklama iletkenleri mevcut ve yeterli
@@ -2190,7 +2180,6 @@ Sensor and measurement	Sensör ve ölçüm
 Sensor, measuring transducer	Sensör, ölçüm transdüseri
 Sensors	Sensörler
 Separator of the fields: semicolon (default), comma or tab	Alan ayırıcı: semicolon (noktalı virgül, varsayılan), comma (virgül) veya tab (sekme)
-Sequential (1, 2, 3 …)	Sıralı (1, 2, 3 …)
 Serial number	Seri numarası
 Service unit	Şartlandırıcı
 Service unit (filter, regulator, lubricator)	Şartlandırıcı (filtre, regülatör, yağlayıcı)
@@ -2224,7 +2213,6 @@ Shut-off valve	Kesme vanası
 Side of the connection point designations	Bağlantı noktası tanımlarının tarafı
 Side panel	Yan panel
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
-Signal	Sinyal
 Signal and operating devices	Sinyal ve kumanda cihazları
 Signal devices	Sinyal cihazları
 Signal name	Sinyal adı
@@ -2499,10 +2487,12 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	Yapılandırma bir JSON nesnesi değil
 The connection point at {} has no name.	{} konumundaki bağlantı noktasının adı yok.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	İlk yayından sonra konveyör: yayınlanmış ve kilitlenmiş bir revizyon, o zamandan beri işaretlenen değişiklikler, kırmızı işaretlemeli inceleme yorumları, bir değişiklik talebi, onay sürecindeki B revizyonu ve karşılaştırma için bir temel durum.
+The coordinates of the drawing are too large for a macro	Çizimin koordinatları bir makro için çok büyük
 The coordinates of the reference point must be numbers	Referans noktasının koordinatları sayı olmalıdır
 The coordinates of the reference point {} are not valid	{} referans noktasının koordinatları geçerli değil
 The corner radius is at most half the short side: {} mm	Köşe yarıçapı en fazla kısa kenarın yarısıdır: {} mm
 The corners of the plot boundary must be numbers	Arsa sınırının köşeleri sayı olmalıdır
+The counter has at most 9 digits	Sayaç en fazla 9 basamaklıdır
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Arsanın gün ışığı bir ana ayarlanmış ve referans noktasının enlemi ve boylamı yok: güneş konumlandırılamaz
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demo projesi: PLC giriş ve çıkışları, raylar, kablo kanalları ve kapı cihazlarıyla pano yerleşimi, kapı kablo demeti ve motor kablosu.
 The designation {} is in the list twice	{} tanımı listede iki kez var
@@ -2594,6 +2584,7 @@ The number of the simulation step is too large: {}	Simülasyon adımının sayı
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Revizyon dizini için seçilen numaralandırma şeması artık projenin hiçbir standardında yok ve geçerli değil: başka birini seçin veya dosyasını geri yükleyin
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	{0} türünün numaralandırma şeması, listede {2} standardından daha aşağıdaki {1} standardından geliyor
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	{} türünün numaralandırma şeması {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
+The numbering scheme of wires and devices {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tellerin ve cihazların {} numaralandırma şeması {} standardından geliyor: projenin kendi şemasını değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	{} numaralandırma şeması {} standardından geliyor: projenin kendi şemasını değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The operation journal cannot be written ({}): {}	İşlem günlüğü yazılamıyor ({}): {}
 The operation journal stopped: its lines are not written	İşlem günlüğü durdu: satırları yazılmıyor
@@ -2677,6 +2668,7 @@ The row has no quantity	Satırda miktar yok
 The row is for the part {}, the project has {} there	Satır {} parçası için, projede orada {} var
 The rows of the part have different position numbers: {}	Parçanın satırlarında farklı pozisyon numaraları var: {}
 The scale must be greater than 0	Ölçek 0’dan büyük olmalıdır
+The scheme {} holds no settings of wires or devices, only a filter	{} şeması tel veya cihaz ayarı içermiyor, yalnızca bir filtre içeriyor
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	[mill_lift] bölümü takımı {x} ve {y} öncesindeki bir satırda kaldırmalı, sonrasındaki bir satırda indirmelidir
 The section [{}] needs the placeholders {}	[{}] bölümü şu yer tutucuları gerektirir: {}
 The section needs a name	Bölümün bir ada ihtiyacı var

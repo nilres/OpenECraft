@@ -284,6 +284,9 @@ struct PageScan {
     /// (symbol index, symbol id, pin, node, fluid port, touches nothing else)
     pins: Vec<(usize, u64, usize, usize, bool, bool)>,
     connection_points: Vec<(u64, usize, usize)>,
+    /// (symbol index, symbol id, pin) where a conductor that runs through a device ([`passed`]) meets nothing, without those left
+    /// free on purpose.
+    passed_open: Vec<(usize, u64, usize)>,
     /// (wire id, node)
     wires: Vec<(u64, usize)>,
     /// (strip, terminal designation) -> node
@@ -323,13 +326,14 @@ impl PageScan {
             s.pins.get(pin).is_some_and(|d| s.values.unused_pins().split_whitespace().any(|u| u == d))
         };
         scan.unused = scan.pins.iter().filter(|p| p.5 && unused(p.0, p.2)).map(|p| (p.0, p.2)).collect();
+        scan.passed_open.retain(|(si, _, pin)| !unused(*si, *pin));
         scan
     }
 
     /// Whether a netlist joins this scan as it joins `now`: the same but for the tags and designations of devices, which
     /// only pin views join by ([`Views`]), and, with the sides of terminals apart, the terminals and plugs.
     fn joins_alike(&self, now: &PageScan, bridge_terminals: bool) -> bool {
-        let PageScan { nodes, pins, connection_points, wires, terminals, pieces, plug_pins, named, shown, device_pins: _, unused } = self;
+        let PageScan { nodes, pins, connection_points, wires, terminals, pieces, plug_pins, named, shown, device_pins: _, unused, passed_open } = self;
         *nodes == now.nodes
             && *pins == now.pins
             && *connection_points == now.connection_points
@@ -339,6 +343,7 @@ impl PageScan {
             && shown.len() == now.shown.len()
             && shown.iter().zip(&now.shown).all(|(a, b)| (a.sym, a.id, a.pin, a.node) == (b.sym, b.id, b.pin, b.node))
             && *unused == now.unused
+            && *passed_open == now.passed_open
     }
 
     /// The scan of a page whose wires join by the points they share; [`contacts::scan`] has the pages with rules of their own.
@@ -350,6 +355,7 @@ impl PageScan {
         let mut degree: HashMap<usize, usize> = HashMap::new();
         let mut pins = Vec::new();
         let mut wires = Vec::new();
+        let mut passed_pins = Vec::new();
         let mut scan = PageScan::default();
         let mut ends = wire_ends(page);
         // Crossings and bridges connect the wires passing through their point.
@@ -416,6 +422,7 @@ impl PageScan {
             for (x, y) in inner_links(&def, s, sides.joins(s)) {
                 uf.union(nodes[x], nodes[y]);
             }
+            passed_pins.extend(passages.iter().flat_map(|(a, b)| [*a, *b]).map(|i| (si, s.id, i, nodes[i])));
             if def.func == Func::Terminal && !nodes.is_empty() {
                 let base = bases.get(&s.block).filter(|(tag, _)| s.block != s.id && *tag == s.tag).map(|(_, label)| label.as_str());
                 scan.terminals.push(((s.tag.clone(), crate::model::terminal_blocks::key(s, base)), nodes[0]));
@@ -432,6 +439,7 @@ impl PageScan {
                 _ => {}
             }
         }
+        scan.passed_open = passed_pins.into_iter().filter(|(.., n)| degree.get(n).copied().unwrap_or(0) <= 1).map(|(si, id, i, _)| (si, id, i)).collect();
         // Local nodes: one per group of connected points.
         let mut local: HashMap<usize, usize> = HashMap::new();
         let mut node = |uf: &mut Uf, n: usize| {
@@ -816,6 +824,7 @@ impl Netlist {
                     nl.unconnected.push((*pi, sym_id, pin));
                 }
             }
+            nl.unconnected.extend(scan.passed_open.iter().map(|&(_, id, pin)| (*pi, id, pin)));
         }
         for (pi, scan, first) in &offsets {
             for v in &scan.shown {

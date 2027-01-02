@@ -531,8 +531,6 @@ Cutout legend	Legenda van uitsparingen
 Cylinder	Cilinder
 Cylinder, double-acting	Cilinder, dubbelwerkend
 Cylinder, single-acting	Cilinder, enkelwerkend
-DC +	DC +
-DC -	DC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	DC-stuurstroomkringen moeten bij voorkeur blauw zijn (IEC 60204-1, 13.2.4)
 DC/DC converter	DC/DC-omvormer
 DGP {}	DGP {}
@@ -844,7 +842,6 @@ Fork terminal	Vorkkabelschoen
 Form of the report {}: nothing fills in the placeholder {}	Formulier van het rapport {}: niets vult de plaatsaanduiding {}
 Form of the report {}: the report has no column {}	Formulier van het rapport {}: het rapport heeft geen kolom {}
 Form {}	Vorm {}
-Format (placeholders)	Indeling (tijdelijke aanduidingen)
 Forms documentation	Documentatie formulieren
 Foundation earth electrode	Funderingsaarde
 Frame size	Bouwgrootte
@@ -1433,7 +1430,6 @@ Nesting level	Nestingsniveau
 Net {}	Net {}
 Nets	Netten
 Network (m)	Net (m)
-Neutral (N)	Neutrale geleider (N)
 Neutral and protective conductors identified	Nul- en beschermingsleidingen gemarkeerd
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Neutrale geleiders moeten lichtblauw zijn (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Nieuw eigen punt van de visuele inspectie
@@ -1563,9 +1559,7 @@ Ohmmeter	Ohmmeter
 Oil resistant	Oliebestendig
 On another computer, not looked at	Op een andere computer, niet bekeken
 One number per block	Eén nummer per blok
-One number per connection (shared by its wires)	Eén nummer per verbinding (gedeeld door haar draden)
 One number per designation	Eén nummer per benaming
-One number per wire (between two connection points)	Eén nummer per draad (tussen twee aansluitpunten)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Eén schemapagina met de potentialen +24V / 0V, drukknoppen, een keuzeschakelaar, signaallampen en een zekering; artikelen en stuklijst.
 One schematic page, the potentials of IEC 60204-1	Eén schemapagina, de potentialen van IEC 60204-1
 One-way flow control valve	Smoorterugslagventiel
@@ -1687,7 +1681,6 @@ Pack downwards	Naar beneden aaneenschuiven
 Pack to the left	Naar links aaneenschuiven
 Pack to the right	Naar rechts aaneenschuiven
 Pack upwards	Naar boven aaneenschuiven
-Page / column (3.4.1)	Pagina / kolom (3.4.1)
 Page by page	Pagina voor pagina
 Page designation	Pagina-aanduiding
 Page designation (=A1+CAB1&EFS)	Pagina-aanduiding (=A1+CAB1&EFS)
@@ -1756,7 +1749,6 @@ Per manufacturer	Per fabrikant
 Per product group	Per productgroep
 Performance level (PL)	Performance level (PL)
 Permitted (s)	Toegestaan (s)
-Phase (L)	Fasegeleider (L)
 Phase meter	Fasehoekmeter
 Phase unbalance {} % above {} %	Fase-onbalans {} % boven {} %
 Phase {}	Fase {}
@@ -1836,7 +1828,6 @@ Potential L3	Potentiaal L3
 Potential N	Potentiaal N
 Potential PE	Potentiaal PE
 Potential definitions	Potentiaaldefinities
-Potential name (L1, +24V, otherwise counted)	Potentiaalnaam (L1, +24V, anders doorgeteld)
 Potential {} defined {} times	Potentiaal {} is {} keer gedefinieerd
 Potentials / Connectors	Potentialen / connectoren
 Potentials, interruption points	Potentialen, onderbrekingspunten
@@ -1912,7 +1903,6 @@ Protective conductor {} with wire colour {} (must be GNYE)	Beschermingsleiding {
 Protective conductors must be green-yellow (IEC 60204-1, 13.2.2)	Beschermingsleidingen moeten groen-geel zijn (IEC 60204-1, 13.2.2)
 Protective devices	Beveiligingsapparaten
 Protective earth	Beschermingsaarde
-Protective earth (PE)	Beschermingsaarde (PE)
 Protective earth terminal	Klem voor beschermingsaarde
 Protective hose	Beschermslang
 Protective, earthing and bonding conductors present and adequate	Beschermings-, aardings- en vereffeningsleidingen aanwezig en toereikend
@@ -2191,7 +2181,6 @@ Sensor and measurement	Sensoren en meting
 Sensor, measuring transducer	Sensor, meetomvormer
 Sensors	Sensoren
 Separator of the fields: semicolon (default), comma or tab	Scheidingsteken van de velden: semicolon (puntkomma, standaard), comma (komma) of tab
-Sequential (1, 2, 3 …)	Doorlopend (1, 2, 3 …)
 Serial number	Serienummer
 Service unit	Verzorgingseenheid
 Service unit (filter, regulator, lubricator)	Verzorgingseenheid (filter, regelaar, olienevelaar)
@@ -2224,7 +2213,6 @@ Shut-off valve	Afsluiter
 Side of the connection point designations	Zijde van de aansluitbenamingen
 Side panel	Zijwand
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
-Signal	Signaal
 Signal and operating devices	Meld- en bedieningsapparaten
 Signal devices	Meldapparaten
 Signal name	Signaalnaam
@@ -2502,10 +2490,12 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	De configuratie is geen JSON-object
 The connection point at {} has no name.	Het aansluitpunt op {} heeft geen naam.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	De transportband na de eerste vrijgave: een vrijgegeven en vergrendelde revisie, sindsdien gemarkeerde wijzigingen, reviewopmerkingen met redlining, een wijzigingsverzoek, revisie B in de goedkeuringsworkflow en een baseline om mee te vergelijken.
+The coordinates of the drawing are too large for a macro	De coördinaten van de tekening zijn te groot voor een macro
 The coordinates of the reference point must be numbers	De coördinaten van het referentiepunt moeten getallen zijn
 The coordinates of the reference point {} are not valid	De coördinaten van het referentiepunt {} zijn ongeldig
 The corner radius is at most half the short side: {} mm	De hoekradius is hoogstens de helft van de korte zijde: {} mm
 The corners of the plot boundary must be numbers	De hoeken van de perceelgrens moeten getallen zijn
+The counter has at most 9 digits	De teller heeft hoogstens 9 cijfers
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Het daglicht van het perceel is op een moment ingesteld en zijn referentiepunt heeft geen breedtegraad en lengtegraad: de zon kan niet worden geplaatst
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Het demoproject: PLC-in- en uitgangen, opbouwtekening van de kast met rails, kabelgoten en deurapparaten, deurkabelboom en motorkabel.
 The designation {} is in the list twice	De benaming {} staat twee keer in de lijst
@@ -2596,6 +2586,7 @@ The number of the simulation step is too large: {}	Het getal van de simulatiesta
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Het nummeringsschema dat voor de revisie-index is gekozen, staat in geen enkele norm van het project meer en geldt niet: kies een ander of herstel het bestand
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Het nummeringsschema van de soort {} komt uit norm {}, verder omlaag in de lijst dan {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het nummeringsschema van de soort {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
+The numbering scheme of wires and devices {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het nummeringsschema van draden en apparaten {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het nummeringsschema {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The operation journal cannot be written ({}): {}	Het bewerkingsjournaal kan niet worden geschreven ({}): {}
 The operation journal stopped: its lines are not written	Het bewerkingsjournaal is gestopt: de regels ervan worden niet geschreven
@@ -2679,6 +2670,7 @@ The row has no quantity	De rij heeft geen aantal
 The row is for the part {}, the project has {} there	De rij is voor het artikel {}, het project heeft daar {}
 The rows of the part have different position numbers: {}	De rijen van het artikel hebben verschillende positienummers: {}
 The scale must be greater than 0	De schaal moet groter zijn dan 0
+The scheme {} holds no settings of wires or devices, only a filter	Het schema {} bevat geen instellingen voor draden of apparaten, alleen een filter
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	De sectie [mill_lift] moet het gereedschap in een regel vóór {x} en {y} optillen en in een regel erna laten zakken
 The section [{}] needs the placeholders {}	De sectie [{}] heeft de plaatsaanduidingen {} nodig
 The section needs a name	De sectie heeft een naam nodig

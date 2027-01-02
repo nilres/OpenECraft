@@ -531,8 +531,6 @@ Cutout legend	Udskæringsoversigt
 Cylinder	Cylinder
 Cylinder, double-acting	Cylinder, dobbeltvirkende
 Cylinder, single-acting	Cylinder, enkeltvirkende
-DC +	DC +
-DC -	DC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	DC-styrekredse bør være blå (IEC 60204-1, 13.2.4)
 DC/DC converter	DC/DC-konverter
 DGP {}	DGP {}
@@ -844,7 +842,6 @@ Fork terminal	Gaffelkabelsko
 Form of the report {}: nothing fills in the placeholder {}	Formular for rapporten {}: intet udfylder pladsholderen {}
 Form of the report {}: the report has no column {}	Formular for rapporten {}: rapporten har ingen kolonne {}
 Form {}	Form {}
-Format (placeholders)	Format (pladsholdere)
 Forms documentation	Formulardokumentation
 Foundation earth electrode	Fundamentjord
 Frame size	Byggestørrelse
@@ -1434,7 +1431,6 @@ Nesting level	Indlejringsniveau
 Net {}	Net {}
 Nets	Net
 Network (m)	Net (m)
-Neutral (N)	Nulleder (N)
 Neutral and protective conductors identified	Nul- og beskyttelsesledere mærket
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Nulledere skal være lyseblå (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Nyt eget punkt i den visuelle kontrol
@@ -1561,9 +1557,7 @@ Ohmmeter	Ohmmeter
 Oil resistant	Oliebestandig
 On another computer, not looked at	På en anden computer, ikke undersøgt
 One number per block	Ét nummer pr. blok
-One number per connection (shared by its wires)	Ét nummer pr. forbindelse (fælles for dens ledninger)
 One number per designation	Ét nummer pr. betegnelse
-One number per wire (between two connection points)	Ét nummer pr. ledning (mellem to tilslutningspunkter)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Én diagramside med potentialerne +24V / 0V, trykknapper, en vælger, lamper og en sikring; artikler og styklisten.
 One schematic page, the potentials of IEC 60204-1	Én diagramside, potentialerne i IEC 60204-1
 One-way flow control valve	Envejs-strømningsventil
@@ -1685,7 +1679,6 @@ Pack downwards	Skub sammen nedad
 Pack to the left	Skub sammen mod venstre
 Pack to the right	Skub sammen mod højre
 Pack upwards	Skub sammen opad
-Page / column (3.4.1)	Side / kolonne (3.4.1)
 Page by page	Side for side
 Page designation	Sidebetegnelse
 Page designation (=A1+CAB1&EFS)	Sidebetegnelse (=A1+CAB1&EFS)
@@ -1754,7 +1747,6 @@ Per manufacturer	Pr. producent
 Per product group	Pr. produktgruppe
 Performance level (PL)	Performance level (PL)
 Permitted (s)	Tilladt (s)
-Phase (L)	Faseleder (L)
 Phase meter	Fasevinkelmåler
 Phase unbalance {} % above {} %	Faseubalance {} % over {} %
 Phase {}	Fase {}
@@ -1834,7 +1826,6 @@ Potential L3	Potentiale L3
 Potential N	Potentiale N
 Potential PE	Potentiale PE
 Potential definitions	Potentialdefinitioner
-Potential name (L1, +24V, otherwise counted)	Potentialenavn (L1, +24V, ellers nummereret)
 Potential {} defined {} times	Potentialet {} er defineret {} gange
 Potentials / Connectors	Potentialer / stik
 Potentials, interruption points	Potentialer, afbrydelsespunkter
@@ -1910,7 +1901,6 @@ Protective conductor {} with wire colour {} (must be GNYE)	Beskyttelseslederen {
 Protective conductors must be green-yellow (IEC 60204-1, 13.2.2)	Beskyttelsesledere skal være grøn-gule (IEC 60204-1, 13.2.2)
 Protective devices	Beskyttelsesudstyr
 Protective earth	Beskyttelsesjord
-Protective earth (PE)	Beskyttelsesleder (PE)
 Protective earth terminal	Beskyttelsesjordklemme
 Protective hose	Beskyttelsesslange
 Protective, earthing and bonding conductors present and adequate	Beskyttelses-, jordings- og udligningsledere til stede og tilstrækkelige
@@ -2189,7 +2179,6 @@ Sensor and measurement	Sensorer og måling
 Sensor, measuring transducer	Sensor, måletransducer
 Sensors	Sensorer
 Separator of the fields: semicolon (default), comma or tab	Feltseparator: semicolon (semikolon, standard), comma (komma) eller tab
-Sequential (1, 2, 3 …)	Fortløbende (1, 2, 3 …)
 Serial number	Serienummer
 Service unit	Behandlingsenhed
 Service unit (filter, regulator, lubricator)	Behandlingsenhed (filter, regulator, smøreapparat)
@@ -2222,7 +2211,6 @@ Shut-off valve	Afspærringsventil
 Side of the connection point designations	Side for tilslutningsbetegnelserne
 Side panel	Sidevæg
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
-Signal	Signal
 Signal and operating devices	Signal- og betjeningsenheder
 Signal devices	Signalenheder
 Signal name	Signalnavn
@@ -2497,10 +2485,12 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	Konfigurationen er ikke et JSON-objekt
 The connection point at {} has no name.	Tilslutningspunktet ved {} har intet navn.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Transportbåndet efter den første frigivelse: en frigivet og låst revision, ændringer markeret siden, gennemgangskommentarer med rødmarkering, en ændringsanmodning, revision B i godkendelsesforløbet og en baseline at sammenligne med.
+The coordinates of the drawing are too large for a macro	Tegningens koordinater er for store til en makro
 The coordinates of the reference point must be numbers	Referencepunktets koordinater skal være tal
 The coordinates of the reference point {} are not valid	Referencepunktets {} koordinater er ugyldige
 The corner radius is at most half the short side: {} mm	Hjørneradius er højst halvdelen af den korte side: {} mm
 The corners of the plot boundary must be numbers	Grundgrænsens hjørner skal være tal
+The counter has at most 9 digits	Tælleren har højst 9 cifre
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Grundens dagslys er sat til et tidspunkt, og dens referencepunkt har ingen breddegrad og længdegrad: solen kan ikke placeres
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demoprojektet: PLC-ind- og udgange, tavlelayout med skinner, kabelkanaler og dørkomponenter, dørkabelbundt og motorkabel.
 The designation {} is in the list twice	Betegnelsen {} står to gange på listen
@@ -2591,6 +2581,7 @@ The number of the simulation step is too large: {}	Tallet i simuleringstrinnet e
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Det nummereringsskema, der er valgt til revisionsindekset, findes ikke længere i nogen standard i projektet og gælder ikke: vælg et andet, eller gendan dets fil
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Nummereringsskemaet for typen {} kommer fra standarden {}, længere nede i listen end {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Nummereringsskemaet for typen {} kommer fra standarden {}: for at ændre projektets eget skal du fjerne det fra standarden eller tage standarden ud af listen
+The numbering scheme of wires and devices {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Nummereringsskemaet for ledninger og enheder {} kommer fra standarden {}: for at ændre projektets eget skal du fjerne det fra standarden eller tage standarden ud af listen
 The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Nummereringsskemaet {} kommer fra standarden {}: for at ændre projektets eget skal du fjerne det fra standarden eller tage standarden ud af listen
 The operation journal cannot be written ({}): {}	Operationsjournalen kan ikke skrives ({}): {}
 The operation journal stopped: its lines are not written	Operationsjournalen er stoppet: dens linjer skrives ikke
@@ -2674,6 +2665,7 @@ The row has no quantity	Rækken har intet antal
 The row is for the part {}, the project has {} there	Rækken gælder artiklen {}, projektet har {} der
 The rows of the part have different position numbers: {}	Artiklens rækker har forskellige positionsnumre: {}
 The scale must be greater than 0	Målestokken skal være større end 0
+The scheme {} holds no settings of wires or devices, only a filter	Skemaet {} indeholder ingen indstillinger for ledninger eller enheder, kun et filter
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Sektionen [mill_lift] skal løfte værktøjet på en linje før {x} og {y} og sænke det på en linje efter dem
 The section [{}] needs the placeholders {}	Sektionen [{}] skal have pladsholderne {}
 The section needs a name	Afsnittet skal have et navn
