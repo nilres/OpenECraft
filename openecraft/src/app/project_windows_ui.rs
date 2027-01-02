@@ -168,6 +168,8 @@ impl App {
                 self.assistant.programs.forget_project(n);
                 self.report_designer_ui.forget_project(n);
                 self.working_sections_ui.forget_project(n);
+                self.structure_ui.remove(&n);
+                self.bill_ui.forget_project(n);
                 self.forget_library_sync(n);
                 self.projects.close(n);
             }
