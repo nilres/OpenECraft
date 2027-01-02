@@ -4402,6 +4402,7 @@ Zener diode	Z-Diode	Diode Zener	Diodo Zener
 \"{}\" is not a file name	„{}“ ist kein Dateiname	« {} » n'est pas un nom de fichier	«{}» no es un nombre de archivo
 a TIA Portal export has neither devices nor connections	ein Export des TIA Portals hat weder Betriebsmittel noch Verbindungen	un export de TIA Portal n'a ni appareils ni connexions	una exportación de TIA Portal no tiene dispositivos ni conexiones
 a brace has no counterpart	eine geschweifte Klammer hat kein Gegenstück	une accolade n'a pas de pendant	una llave no tiene pareja
+a call of a block	ein Bausteinaufruf	un appel de bloc	una llamada a un bloque
 a class that is not known	Eine unbekannte Klasse	Une classe inconnue	Una clase desconocida
 a count that cannot be	Eine unmögliche Anzahl	Un nombre impossible	Un número imposible
 a face with a corner that is not there	Eine Fläche mit einer fehlenden Ecke	Une face avec un sommet manquant	Una cara con un vértice que falta
@@ -4411,11 +4412,11 @@ a packed section is too large	Ein gepackter Abschnitt ist zu groß	Une section c
 a part file with variants belongs in a parts folder, not in a project	eine Artikeldatei mit Varianten gehört in einen Artikelordner, nicht in ein Projekt	un fichier d'article avec variantes appartient à un dossier d'articles, pas à un projet	un archivo de artículo con variantes pertenece a una carpeta de artículos, no a un proyecto
 a reference to no class at {}	Ein Verweis auf keine Klasse bei {}	Une référence à aucune classe à {}	Una referencia a ninguna clase en {}
 a reference to no object at {}	Ein Verweis auf kein Objekt bei {}	Une référence à aucun objet à {}	Una referencia a ningún objeto en {}
+a rule keeps the order of the drawing	eine Regel behält die Reihenfolge der Zeichnung bei	une règle garde l'ordre du dessin	una regla conserva el orden del dibujo
 a table without row ids is not read	Eine Tabelle ohne Zeilennummern wird nicht gelesen	Une table sans numéros de ligne n'est pas lue	Una tabla sin números de fila no se lee
 a text that is too long	Ein zu langer Text	Un texte trop long	Un texto demasiado largo
 a texture without a size	Eine Textur ohne Größe	Une texture sans taille	Una textura sin tamaño
 a value of type {}	Ein Wert der unbekannten Art {}	Une valeur du type inconnu {}	Un valor del tipo desconocido {}
-a rule keeps the order of the drawing	eine Regel behält die Reihenfolge der Zeichnung bei	une règle garde l'ordre du dessin	una regla conserva el orden del dibujo
 above	oben	en haut	arriba
 accepted	angenommen	acceptée	aceptada
 accessory whose manufacturer the project does not say	Zubehör, dessen Hersteller das Projekt nicht nennt	accessoire dont le projet n'indique pas le fabricant	accesorio cuyo fabricante no indica el proyecto
@@ -4426,6 +4427,8 @@ actions without a step	Aktionen ohne Schritt	actions sans étape	acciones sin et
 added	hinzugefügt	ajouté	añadido
 all cables	alle Kabel	tous les câbles	todos los cables
 all wires	alle Drähte	tous les fils	todos los hilos
+an address in {} of type {}	eine Adresse in {} vom Typ {}	une adresse dans {} de type {}	una dirección en {} de tipo {}
+an operand of the kind {}	ein Operand der Art {}	un opérande du genre {}	un operando de la clase {}
 and {} more task areas	und {} weitere Bereiche der Sehaufgabe	et {} autres zones de travail	y {} áreas de tarea más
 another program wrote the file at the same time	ein anderes Programm hat die Datei gleichzeitig geschrieben	un autre programme a écrit le fichier en même temps	otro programa escribió el archivo al mismo tiempo
 another sender took over the lock	ein anderer Absender hat die Sperre übernommen	un autre expéditeur a repris le verrou	otro remitente tomó el bloqueo
@@ -4469,8 +4472,8 @@ cable with more cores than its type says	Kabel mit mehr Adern, als sein Typ angi
 cable without a name: numbered	Kabel ohne Namen: nummeriert	câble sans nom : numéroté	cable sin nombre: numerado
 cable without a tag	Kabel ohne Kennzeichen	câble sans repère	cable sin designación
 cable without a tag, given a name	Kabel ohne Kennzeichen, mit einem Namen versehen	câble sans repère, un nom lui a été donné	cable sin designación, se le dio un nombre
-catalogue of the project that cannot be read: parts without its values	nicht lesbarer Katalog des Projekts: Artikel ohne seine Werte	catalogue du projet illisible : articles sans ses valeurs	catálogo del proyecto no legible: artículos sin sus valores
 cables or harnesses run on it	Kabel oder Kabelbäume liegen darauf	des câbles ou des faisceaux y passent	hay cables o mazos en ella
+catalogue of the project that cannot be read: parts without its values	nicht lesbarer Katalog des Projekts: Artikel ohne seine Werte	catalogue du projet illisible : articles sans ses valeurs	catálogo del proyecto no legible: artículos sin sus valores
 changed	geändert	modifié	cambiado
 channel of a controller that is not placed in the source	Kanal einer Steuerung, der in der Quelle nicht platziert ist	canal d'un automate non placé dans la source	canal de un controlador no colocado en el origen
 channel of a controller with several sensors or actuators, without a symbolic address	Kanal einer Steuerung mit mehreren Sensoren oder Aktoren, ohne symbolische Adresse	canal d'un automate avec plusieurs capteurs ou actionneurs, sans adresse symbolique	canal de un controlador con varios sensores o actuadores, sin dirección simbólica
@@ -4717,9 +4720,10 @@ is none of	ist keines von	n'est aucun de	no es ninguno de
 is not	ist nicht	n'est pas	no es
 is not empty	ist nicht leer	n'est pas vide	no está vacío
 is one of	ist eines von	est l'un de	es uno de
+it has a wiring order	es hat eine Verdrahtungsreihenfolge	il a un ordre de câblage	tiene un orden de cableado
 it has neither a table of PLC tags nor a block of SimaticML	Darin ist weder eine Tabelle mit SPS-Variablen noch ein Baustein in SimaticML	Il n'y a ni table de variables API ni bloc SimaticML	No hay ni tabla de variables PLC ni bloque de SimaticML
 it is not a text in UTF-8	Es ist kein Text in UTF-8	Ce n'est pas un texte en UTF-8	No es un texto en UTF-8
-it has a wiring order	es hat eine Verdrahtungsreihenfolge	il a un ordre de câblage	tiene un orden de cableado
+its language	seine Sprache	son langage	su lenguaje
 its size cannot be read: write it alone and with its unit, as 14 AWG, 250 kcmil or 2.5 mm²	die Größe ist nicht lesbar: allein und mit Einheit schreiben, wie 14 AWG, 250 kcmil oder 2.5 mm²	sa taille est illisible : l'écrire seule et avec son unité, comme 14 AWG, 250 kcmil ou 2.5 mm²	su tamaño no se puede leer: escríbalo solo y con su unidad, como 14 AWG, 250 kcmil o 2.5 mm²
 its targets are drawn	seine Ziele sind gezeichnet	ses cibles sont dessinées	sus destinos están dibujados
 ivory	elfenbein	ivoire	marfil
@@ -4731,6 +4735,7 @@ jumper of a terminal strip left out: it would join nets the source keeps apart	B
 jumper that does not fit its strip, not made	Brücke, die nicht zu ihrer Leiste passt, nicht gebildet	pont ne convenant pas à son bornier, non créé	puente que no encaja en su regleta, no creado
 jumper to an arrow without a partner	Brücke zu einem Pfeil ohne Gegenstück	pont vers une flèche sans contrepartie	puente a una flecha sin contraparte
 jumper whose names stand for several terminals	Brücke, deren Namen für mehrere Klemmen stehen	pont dont les noms désignent plusieurs bornes	puente cuyos nombres designan varios bornes
+jumpers join its terminals	Brücken verbinden seine Klemmen	des ponts joignent ses bornes	unos puentes unen sus bornes
 jumps to a step that does not exist	Sprünge zu einem Schritt, den es nicht gibt	sauts vers une étape inexistante	saltos a una etapa que no existe
 kind of a potential that is not clear	unklare Art eines Potenzials	type d'un potentiel qui n'est pas clair	tipo de un potencial que no está claro
 kinds of elements of a linked drawing	Elementarten einer verknüpften Zeichnung	types d'éléments d'un dessin lié	tipos de elementos de un dibujo vinculado
@@ -4741,7 +4746,6 @@ layout space with several cabinets, taken as one enclosure	Bauraum mit mehreren 
 layout space without a 3D file	Bauraum ohne 3D-Datei	espace d'implantation sans fichier 3D	espacio de montaje sin archivo 3D
 layout space without parts	Bauraum ohne Artikel	espace d'implantation sans articles	espacio de montaje sin artículos
 layout without an enclosure: one as large as its parts	Aufbau ohne Gehäuse: eines so groß wie seine Teile	implantation sans enveloppe : une de la taille de ses éléments	disposición sin envolvente: una del tamaño de sus partes
-jumpers join its terminals	Brücken verbinden seine Klemmen	des ponts joignent ses bornes	unos puentes unen sus bornes
 leakage	Leck	fuite	fuga
 length of a cable in a unit that is not known	Kabellänge in unbekannter Einheit	longueur de câble dans une unité inconnue	longitud de cable en una unidad desconocida
 length of a cable that is no number: left empty	Kabellänge, die keine Zahl ist: leer gelassen	longueur de câble qui n'est pas un nombre : laissée vide	longitud de cable que no es un número: dejada vacía
@@ -4790,9 +4794,9 @@ no WSCAD package in the archive	Kein WSCAD-Paket im Archiv	Aucun paquet WSCAD da
 no WSCAD project in the archive (Database/WSCAD6.db is missing)	Kein WSCAD-Projekt im Archiv (Database/WSCAD6.db fehlt)	Aucun projet WSCAD dans l'archive (Database/WSCAD6.db manque)	Ningún proyecto de WSCAD en el archivo comprimido (falta Database/WSCAD6.db)
 no WSCAD project: Database/WSCAD6.db is missing	Kein WSCAD-Projekt: Database/WSCAD6.db fehlt	Pas un projet WSCAD : Database/WSCAD6.db manque	No es un proyecto de WSCAD: falta Database/WSCAD6.db
 no count at byte {}	Keine gültige Anzahl bei Byte {}	Pas de nombre valable à l'octet {}	No hay un número válido en el byte {}
+no device its rule puts first is on it	kein Betriebsmittel, das seine Regel an den Anfang setzt, liegt auf ihm	aucun appareil que sa règle met en premier n'est dessus	ningún aparato que su regla pone primero está en ella
 no drawing can be read: {}	Keine Zeichnung ist lesbar: {}	Aucun dessin n'est lisible : {}	Ningún dibujo es legible: {}
 no element of QElectroTech among the files	Kein Element von QElectroTech unter den Dateien	Aucun élément de QElectroTech parmi les fichiers	Ningún elemento de QElectroTech entre los archivos
-no device its rule puts first is on it	kein Betriebsmittel, das seine Regel an den Anfang setzt, liegt auf ihm	aucun appareil que sa règle met en premier n'est dessus	ningún aparato que su regla pone primero está en ella
 no free cable gland	keine freie Kabelverschraubung	aucun presse-étoupe libre	ningún prensaestopas libre
 no header	keine Kopfzeile	pas d'en-tête	sin encabezado
 no list	keine Liste	pas de liste	sin lista
@@ -4805,11 +4809,11 @@ no way through the installation zones	kein Weg durch die Installationszonen	aucu
 normal	normal	normale	normal
 not a WSCAD file	Keine WSCAD-Datei	Pas un fichier WSCAD	No es un archivo de WSCAD
 not a readable archive: {}	Kein lesbares Archiv: {}	Archive illisible : {}	Archivo comprimido no legible: {}
+not all its devices are placed where wires reach them	nicht alle seine Betriebsmittel sind platziert, wo Leitungen sie erreichen	tous ses appareils ne sont pas placés là où des fils les atteignent	no todos sus aparatos están colocados donde llegan los cables
 not an Access database	Keine Access-Datenbank	Pas une base de données Access	No es una base de datos de Access
 not an SQLite database	Keine SQLite-Datenbank	Pas une base de données SQLite	No es una base de datos SQLite
 not an sPlan 8 file	Keine Datei von sPlan 8	Pas un fichier sPlan 8	No es un archivo de sPlan 8
 not in the PLC program	nicht im SPS-Programm	absent du programme API	no está en el programa PLC
-not all its devices are placed where wires reach them	nicht alle seine Betriebsmittel sind platziert, wo Leitungen sie erreichen	tous ses appareils ne sont pas placés là où des fils les atteignent	no todos sus aparatos están colocados donde llegan los cables
 not in the panel layout	nicht im Schaltschrankaufbau	pas dans l'implantation	no está en el montaje del armario
 not in the same line-up or room	nicht in derselben Anreihung oder demselben Raum	pas dans la même juxtaposition ni la même salle	no está en la misma alineación ni en la misma sala
 not reached	nicht erreicht	non atteint	no alcanzado
@@ -5046,6 +5050,7 @@ the archive lacks {}	Im Archiv fehlt {}	Il manque {} dans l'archive	En el archiv
 the backup is not complete: {} is missing	Die Sicherung ist nicht vollständig: {} fehlt	La sauvegarde est incomplète : {} manque	La copia de seguridad está incompleta: falta {}
 the backup is not complete: {} of {} bytes; put all of its parts (.000.zw1, .001.zw1 …) into one ZIP file	Die Sicherung ist nicht vollständig: {} von {} Bytes; alle Teile (.000.zw1, .001.zw1 …) in eine ZIP-Datei legen	La sauvegarde est incomplète : {} octets sur {} ; mettez toutes ses parties (.000.zw1, .001.zw1 …) dans un seul fichier ZIP	La copia de seguridad está incompleta: {} de {} bytes; ponga todas sus partes (.000.zw1, .001.zw1 …) en un solo archivo ZIP
 the catalog cannot be read: {}	der Katalog kann nicht gelesen werden: {}	le catalogue ne peut pas être lu : {}	no se puede leer el catálogo: {}
+the constant {}	die Konstante {}	la constante {}	la constante {}
 the content is not UTF-8: {}	Der Inhalt ist kein UTF-8: {}	Le contenu n'est pas en UTF-8 : {}	El contenido no está en UTF-8: {}
 the data ends too early	Die Daten enden zu früh	Les données se terminent trop tôt	Los datos terminan demasiado pronto
 the database is damaged	Die Datenbank ist beschädigt	La base de données est endommagée	La base de datos está dañada
@@ -5081,6 +5086,7 @@ the page has no content	Die Seite hat keinen Inhalt	La page n'a pas de contenu	L
 the part '{}' cannot be written	der Artikel '{}' kann nicht geschrieben werden	l'article '{}' ne peut pas être écrit	el artículo '{}' no se puede escribir
 the part file names a file of the folder: the files of a part are found by its folder	die Artikeldatei nennt eine Datei des Ordners: die Dateien eines Artikels werden über seinen Ordner gefunden	le fichier d'article nomme un fichier du dossier : les fichiers d'un article sont trouvés par son dossier	el archivo del artículo nombra un archivo de la carpeta: los archivos de un artículo se encuentran por su carpeta
 the parts '{}' and '{}' would have the same file {}	die Artikel '{}' und '{}' hätten dieselbe Datei {}	les articles '{}' et '{}' auraient le même fichier {}	los artículos '{}' y '{}' tendrían el mismo archivo {}
+the parts of the project take more than {} MB	die Teile des Projekts belegen mehr als {} MB	les parties du projet occupent plus de {} Mo	las partes del proyecto ocupan más de {} MB
 the picture of the part '{}' is no base64	das Bild des Artikels '{}' ist kein Base64	l'image de l'article '{}' n'est pas en base64	la imagen del artículo '{}' no está en base64
 the picture of the part is no base64	das Bild des Artikels ist kein Base64	l'image de l'article n'est pas en base64	la imagen del artículo no está en base64
 the picture or the 3D model is in the part file: it belongs in a file beside it	das Bild oder das 3D-Modell steht in der Artikeldatei: es gehört in eine Datei daneben	l'image ou le modèle 3D est dans le fichier de l'article : il doit être dans un fichier à côté	la imagen o el modelo 3D está en el archivo del artículo: debe estar en un archivo al lado
@@ -5095,15 +5101,16 @@ the sizing tables the project names are not in this version	die im Projekt genan
 the symbol libraries (.sdb) have to be in one folder of the archive	Die Symbolbibliotheken (.sdb) müssen in einem Ordner des Archivs liegen	Les bibliothèques de symboles (.sdb) doivent être dans un seul dossier de l'archive	Las bibliotecas de símbolos (.sdb) deben estar en una sola carpeta del archivo comprimido
 the table of PLC tags as texts on sheets; the tags are variables of the PLC program	die Tabelle der SPS-Variablen als Texte auf Blättern; die Variablen stehen im SPS-Programm	la table des variables API en textes sur des feuilles ; les variables sont celles du programme API	la tabla de variables PLC como textos en hojas; las variables están en el programa PLC
 the variant {} of the file cannot be read: {}	die Variante {} der Datei kann nicht gelesen werden: {}	la variante {} du fichier ne peut pas être lue : {}	la variante {} del archivo no se puede leer: {}
+the whole network: {}	das ganze Netzwerk: {}	tout le réseau : {}	todo el segmento: {}
 there is no section [{}]	es gibt keinen Abschnitt [{}]	il n'y a pas de section [{}]	no hay ninguna sección [{}]
 this version cannot read the object	diese Version kann das Objekt nicht lesen	cette version ne peut pas lire l'objet	esta versión no puede leer el objeto
 through cable passages into the neighbouring enclosure	durch Kabeldurchführungen in den Nachbarschrank	par des passages de câbles vers l'armoire voisine	a través de pasos de cables al armario vecino
 title block template that is not in the project: the usual title block	Schriftfeldvorlage, die nicht im Projekt ist: das übliche Schriftfeld	modèle de cartouche absent du projet : le cartouche habituel	plantilla de cajetín que no está en el proyecto: el cajetín habitual
 title block that does not say what the project says: kept as it is drawn	Schriftfeld, das nicht sagt, was das Projekt sagt: wie gezeichnet behalten	cartouche ne disant pas la même chose que le projet : conservé tel que dessiné	cajetín que no dice lo mismo que el proyecto: conservado tal como está dibujado
+too many connection points	zu viele Anschlüsse	trop de points de raccordement	demasiados puntos de conexión
 transitions without a step after	Transitionen ohne Schritt danach	transitions sans étape après	transiciones sin etapa posterior
 transitions without a step before	Transitionen ohne Schritt davor	transitions sans étape avant	transiciones sin etapa anterior
 turned picture: placed upright	gedrehtes Bild: aufrecht eingesetzt	image tournée : placée droite	imagen girada: colocada derecha
-too many connection points	zu viele Anschlüsse	trop de points de raccordement	demasiados puntos de conexión
 turquoise	türkis	turquoise	turquesa
 two cables of one tag: one cable, its cores used twice	zwei Kabel mit demselben Kennzeichen: ein Kabel, seine Adern doppelt belegt	deux câbles de même repère : un seul câble, ses âmes utilisées deux fois	dos cables con la misma designación: un solo cable, sus núcleos usados dos veces
 type in the bill of the source only, at no device of the project: not in the bill of materials	Typ nur in der Stückliste der Quelle, an keinem Betriebsmittel des Projekts: nicht in der Stückliste	type présent seulement dans la nomenclature de la source, sur aucun appareil du projet : absent de la nomenclature	tipo solo en la lista de materiales del origen, en ningún dispositivo del proyecto: no está en la lista de materiales
@@ -5425,6 +5432,7 @@ yellow	gelb	jaune	amarillo
 {} needs a set or a list	{} braucht eine Menge oder eine Liste	{} requiert un ensemble ou une liste	{} necesita un conjunto o una lista
 {} nodes, segments, protections and fixings of harnesses given IDs	{} Knoten, Segmente, Schutzelemente und Befestigungen von Kabelbäumen mit IDs versehen	{} nœuds, segments, protections et fixations de faisceaux dotés d'identifiants	{} nodos, segmentos, protecciones y fijaciones de mazos de cables con ID asignado
 {} objects of a kind that is not known	{} Objekte einer unbekannten Art	{} objets d'un type inconnu	{} objetos de un tipo desconocido
+{} of type {}	{} vom Typ {}	{} de type {}	{} de tipo {}
 {} of {} is bound twice	{} von {} ist zweimal gebunden	{} de {} est lié deux fois	{} de {} está enlazada dos veces
 {} of {} passed	{} von {} bestanden	{} sur {} conformes	{} de {} aprobados
 {} of {} sheets do not fit the drawing area of their page	{} von {} Blättern passen nicht in die Zeichenfläche ihrer Seite	{} feuilles sur {} ne tiennent pas dans la zone de dessin de leur page	{} de {} hojas no caben en el área de dibujo de su página
@@ -5461,6 +5469,7 @@ yellow	gelb	jaune	amarillo
 {} single part assignments converted to part lists	{} einzelne Artikelzuordnungen in Artikellisten umgewandelt	{} affectations d'article unique converties en listes d'articles	{} asignaciones de artículo único convertidas en listas de artículos
 {} socket outlets, switches, lights and heating elements are not in the schematic	{} Steckdosen, Schalter, Leuchten und Heizelemente sind nicht im Schaltplan	{} prises, interrupteurs, luminaires et éléments chauffants ne sont pas dans le schéma	{} tomas de corriente, interruptores, luminarias y elementos calefactores no están en el esquema
 {} stands outside the plot boundary	{} steht außerhalb der Grundstücksgrenze	{} se trouve hors de la limite du terrain	{} está fuera del límite de la parcela
+{} statements that depend on it	{} davon abhängige Anweisungen	{} instructions qui en dépendent	{} instrucciones que dependen de ello
 {} stays on the door: set its control points there	{} bleibt auf der Tür: Setzen Sie die Stützpunkte dort	{} reste sur la porte : placez-y ses points de passage	{} se queda en la puerta: ponga allí sus puntos de paso
 {} structure identifiers of pages and structure boxes saved as row ids	{} Strukturkennzeichen von Seiten und Strukturboxen werden als Zeilen-IDs gespeichert	{} identifiants de structure des pages et des cadres de structure enregistrés comme identifiants de ligne	{} identificadores de estructura de páginas y cuadros de estructura guardados como identificadores de fila
 {} structure identifiers of report blocks and pre-planning saved as row ids	{} Strukturkennzeichen von Berichtsblöcken und der Vorplanung werden als Zeilen-IDs gespeichert	{} identifiants de structure des blocs de rapport et de la pré-planification enregistrés comme identifiants de ligne	{} identificadores de estructura de bloques de informe y de la planificación previa guardados como identificadores de fila
@@ -5503,6 +5512,7 @@ yellow	gelb	jaune	amarillo
 {} wires were drawn between the connection points that meet; the wires and wire numbers of the export were not read	{} Leitungen wurden zwischen den sich treffenden Anschlusspunkten gezeichnet; die Leitungen und Leitungsnummern des Exports wurden nicht gelesen	{} fils ont été tracés entre les points de connexion qui se rejoignent ; les fils et les numéros de fils de l'export n'ont pas été lus	{} cables se dibujaron entre los puntos de conexión que coinciden; los cables y los números de hilo de la exportación no se leyeron
 {} wiring marks belong to wires that no longer exist	{} Verdrahtungsmarkierungen gehören zu Drähten, die es nicht mehr gibt	{} marques de câblage appartiennent à des fils qui n'existent plus	{} marcas de cableado pertenecen a cables que ya no existen
 {} with an index that changes	{} mit einem veränderlichen Index	{} avec un indice variable	{} con un índice variable
+{} with the instance {} of another kind	{} mit der Instanz {} einer anderen Art	{} avec l'instance {} d'un autre type	{} con la instancia {} de otro tipo
 {} without device tag on page {}	{} ohne Betriebsmittelkennzeichen auf Seite {}	{} sans repère d'appareil sur la page {}	{} sin designación de dispositivo en la página {}
 {} would come into the working sections you may change ({})	{} käme in die Arbeitsabschnitte, die Sie ändern dürfen ({})	{} entrerait dans les sections de travail que vous pouvez modifier ({})	{} entraría en las secciones de trabajo que puede cambiar ({})
 {} would leave the working sections you may change ({})	{} würde die Arbeitsabschnitte verlassen, die Sie ändern dürfen ({})	{} quitterait les sections de travail que vous pouvez modifier ({})	{} saldría de las secciones de trabajo que puede cambiar ({})
@@ -5540,6 +5550,7 @@ yellow	gelb	jaune	amarillo
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-Tracker {}: die Strings erreichen einen Kurzschlussstrom von {} A, mehr als die {} A, die er verträgt	{}, tracker MPP {} : les chaînes atteignent un courant de court-circuit de {} A, plus que les {} A qu'il supporte	{}, seguidor MPP {}: los strings alcanzan una corriente de cortocircuito de {} A, más que los {} A que admite
 {}, numbers replaced since	{}, Zahlen seitdem ersetzt	{}, nombres remplacés depuis	{}, números sustituidos desde entonces
 {}, starting duty {} assumed	{}, Anlaufart {} angenommen	{}, service de démarrage {} supposé	{}, servicio de arranque {} supuesto
+{}, which changes its own inputs	{}, das seine eigenen Eingänge ändert	{}, qui modifie ses propres entrées	{}, que cambia sus propias entradas
 {}, {} m apart	{}, Abstand {} m	{}, espacés de {} m	{}, a {} m entre sí
 {}, {} meter places	{}, {} Zählerplätze	{}, {} emplacements de compteur	{}, {} puestos de contador
 {}, {} × {}	{}, {} × {}	{}, {} × {}	{}, {} × {}

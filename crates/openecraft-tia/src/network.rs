@@ -10,7 +10,7 @@ use crate::tags::Address;
 use crate::text;
 use crate::variables::{type_of, Scope, Variable, Variables};
 use openecraft_base::xml::Element;
-use openecraft_i18n::tr_fmt;
+use openecraft_i18n::{tr, tr_fmt};
 use std::collections::{HashMap, HashSet};
 
 /// Parts that are blocks of the program, each with an instance.
@@ -282,7 +282,7 @@ pub fn statements(graph: &Element, number: usize, around: &Around, vars: &mut Va
     let dropped = net.dropped;
     let mut open = net.open;
     if dropped > 0 {
-        open.push(format!("{dropped} statements that depend on it"));
+        open.push(tr_fmt!("{} statements that depend on it", dropped));
     }
     (net.out, open)
 }
@@ -382,7 +382,7 @@ impl<'a, 'v> Net<'a, 'v> {
             };
             let address = bits.zip(size).filter(|_| !area.is_empty()).map(|(b, size)| if size.is_empty() { format!("{area}{}.{}", b / 8, b % 8) } else { format!("{area}{size}{}", b / 8) });
             let Some(address) = address.and_then(|a| Address::read(&a)) else {
-                self.missing(format!("an address in {} of type {}", a.attr("Area").unwrap_or("?"), a.attr("Type").unwrap_or("?")));
+                self.missing(tr_fmt!("an address in {} of type {}", a.attr("Area").unwrap_or("?"), a.attr("Type").unwrap_or("?")));
                 return None;
             };
             return Some(self.vars.at(&address).unwrap_or_else(|| {
@@ -391,7 +391,7 @@ impl<'a, 'v> Net<'a, 'v> {
             }));
         }
         let Some(symbol) = operand.child("Symbol") else {
-            self.missing(format!("an operand of the kind {}", operand.attr("Scope").unwrap_or("?")));
+            self.missing(tr_fmt!("an operand of the kind {}", operand.attr("Scope").unwrap_or("?")));
             return None;
         };
         let path = match path(symbol) {
@@ -412,7 +412,7 @@ impl<'a, 'v> Net<'a, 'v> {
         });
         let v = &self.vars.all[i];
         if v.block || v.unknown.is_some() {
-            let what = format!("{path} of type {}", v.unknown.as_deref().or(v.kind).unwrap_or("?"));
+            let what = tr_fmt!("{} of type {}", path, v.unknown.as_deref().or(v.kind).unwrap_or("?"));
             self.missing(what);
             return None;
         }
@@ -429,7 +429,7 @@ impl<'a, 'v> Net<'a, 'v> {
                 self.constant(&value, kind)
             });
             if found.is_none() {
-                self.missing(format!("the constant {}", c.attr("Name").or(written).unwrap_or("?")));
+                self.missing(tr_fmt!("the constant {}", c.attr("Name").or(written).unwrap_or("?")));
             }
             return found;
         }
@@ -570,7 +570,7 @@ impl<'a, 'v> Net<'a, 'v> {
         }
         let changed = value.iter().chain(on).any(|v| self.stale(v));
         if changed {
-            self.missing(format!("{}, which changes its own inputs", self.parts[part].name));
+            self.missing(tr_fmt!("{}, which changes its own inputs", self.parts[part].name));
         }
         let Some(mut value) = value.filter(|_| !changed) else {
             self.dropped += operands.len();
@@ -626,7 +626,7 @@ impl<'a, 'v> Net<'a, 'v> {
             let scope = self.around.scope.filter(|_| local);
             let found = self.vars.find(scope, &name).filter(|i| self.vars.all[*i].kind == Some(kind));
             if found.is_none() {
-                self.missing(format!("{kind} with the instance {name} of another kind"));
+                self.missing(tr_fmt!("{} with the instance {} of another kind", kind, name));
             }
             return found;
         }
@@ -806,7 +806,7 @@ impl<'a, 'v> Net<'a, 'v> {
                 self.give(i, "out", value, None);
             }
             _ => {
-                self.missing(if name.is_empty() { "a call of a block".into() } else { name.to_owned() });
+                self.missing(if name.is_empty() { tr("a call of a block").into() } else { name.to_owned() });
                 self.dropped += self.operands.iter().filter(|(pin, _)| pin.0 == i).map(|(_, to)| to.len()).sum::<usize>();
             }
         }

@@ -11,6 +11,8 @@ use std::collections::{BTreeMap, HashMap};
 
 /// A part may hold others.
 const LEVELS: usize = 4;
+/// Bytes of all parts put in, each as often as it is named: a few files that name each other often would fill the memory.
+const MAX_PARTS: usize = 64 << 20;
 
 type Row = HashMap<String, String>;
 
@@ -26,8 +28,9 @@ pub(crate) fn document(bytes: &[u8]) -> Result<Element, String> {
     let files: HashMap<String, Vec<u8>> = read_zip(bytes)?.into_iter().collect();
     let project = files.get("project.xml").ok_or(tr("the archive holds no project.xml"))?;
     let mut root = xml(project)?;
+    let mut left = MAX_PARTS;
     for _ in 0..LEVELS {
-        if !put_parts(&mut root, &files)? {
+        if !put_parts(&mut root, &files, &mut left)? {
             break;
         }
     }
@@ -38,17 +41,18 @@ pub(crate) fn document(bytes: &[u8]) -> Result<Element, String> {
     Ok(root)
 }
 
-/// Puts the files in the place of what stands for them; whether there was any.
-fn put_parts(node: &mut Element, files: &HashMap<String, Vec<u8>>) -> Result<bool, String> {
+/// Puts the files in the place of what stands for them, up to `left` bytes; whether there was any.
+fn put_parts(node: &mut Element, files: &HashMap<String, Vec<u8>>, left: &mut usize) -> Result<bool, String> {
     let mut found = false;
     for child in &mut node.children {
         if child.name == "qetz-part" {
             let name = child.attr("file").unwrap_or_default();
             let part = files.get(name).ok_or_else(|| tr_fmt!("the archive lacks {}", name))?;
+            *left = left.checked_sub(part.len()).ok_or_else(|| tr_fmt!("the parts of the project take more than {} MB", MAX_PARTS >> 20))?;
             *child = xml(part)?;
             found = true;
         } else {
-            found |= put_parts(child, files)?;
+            found |= put_parts(child, files, left)?;
         }
     }
     Ok(found)
@@ -249,3 +253,6 @@ fn strip(row: &Row, terminals: &[Row], bridges: &[Row], ends: &[Row]) -> Element
     }
     Element { children: vec![data, layout], ..element("terminal_strip", &[], "") }
 }
+
+#[cfg(test)]
+mod tests;

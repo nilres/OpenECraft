@@ -30,7 +30,8 @@ fn loss(kind: LossKind, text: impl Into<String>, count: usize) -> Loss {
 /// The first of many, and how many there are more.
 fn some(all: &[String]) -> String {
     let more = all.len().saturating_sub(8);
-    all[..all.len() - more].join(", ") + &if more > 0 { format!(" and {more} more") } else { String::new() }
+    let first = all[..all.len() - more].join(", ");
+    if more > 0 { tr_fmt!("{} and {} more", first, more) } else { first }
 }
 
 impl Files {
@@ -193,7 +194,7 @@ fn overlapping(vars: &Variables) -> Vec<String> {
     let mut widest: Option<(u32, &str)> = None;
     for (from, to, text) in all {
         if let Some((end, other)) = widest.filter(|w| w.0 > from && w.1 != text) {
-            out.push(format!("{other} and {text}"));
+            out.push(tr_fmt!("{} and {}", other, text));
             widest = Some(if to > end { (to, text) } else { (end, other) });
         } else {
             widest = Some((to, text));
@@ -256,7 +257,7 @@ fn program(name: &str, tables: &Tables, all: &[Block], losses: &mut Vec<Loss>) -
                 body.extend(lines.into_iter().map(|text| Line { text, block: i, of: Some((i, k)) }));
                 left = rest;
             } else if !n.empty {
-                left.push(if n.language.is_empty() { "its language".to_owned() } else { n.language.clone() });
+                left.push(if n.language.is_empty() { tr("its language").to_owned() } else { n.language.clone() });
             }
             of_block.push(left);
         }
@@ -283,7 +284,7 @@ fn program(name: &str, tables: &Tables, all: &[Block], losses: &mut Vec<Loss>) -
         if !refused.insert(of) {
             break;
         }
-        open[of.0][of.1].push(format!("the whole network: {}", e.message));
+        open[of.0][of.1].push(tr_fmt!("the whole network: {}", e.message));
         for l in body.iter_mut().filter(|l| l.of == Some(of)) {
             *l = Line { text: comment(&l.text), block: l.block, of: None };
         }
