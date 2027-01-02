@@ -1400,6 +1400,7 @@ Holders on the walls	Podpěry na stěnách
 Holding tabs	Přídržné můstky
 Holds the time of the simulation; devices can still be operated	Zastaví čas simulace; přístroje lze dále ovládat
 Hole to sheet edge	Otvor od okraje plechu
+Holes and cutouts by machine	Otvory a výřezy strojem
 Holes without a tool of their size	Otvory bez nástroje své velikosti
 Home	Domů
 Hook distance	Vzdálenost háků
@@ -1737,6 +1738,7 @@ Machined faces	Obráběné plochy
 Machines and tools	Stroje a nástroje
 Machining	Obrábění
 Machining strategy	Strategie obrábění
+Machining switched off: {}	Obrábění vypnuto: {}
 Macro boxes	Rámečky maker
 Macro boxes ({})	Rámečky maker ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makro uloženo jen do projektu: je připnuto ke General a knihovna maker má jiné makro tohoto názvu
@@ -2126,6 +2128,7 @@ Observer	Pozorovatel
 Of an identifier only the text of its own level is searched	V identifikátoru se prohledává jen text jeho vlastní úrovně
 Of the outer diameter, as laid fixed	Vnějšího průměru, pevně uloženo
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Vnějšího průměru; trubky se ohýbají oblouky o jeden a půl průměru
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Vypnuto: jeho otvory a výřezy chybí ve vrtacím obrazci a v programech strojů, dělají se ručně nebo už existují
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Vypnuto: během meteorologického roku je stínění v hodinách, kdy slunce svítí na pracovní rovinu, podle nastavení a v ostatních zvednuté. Zapnuto: zůstává celý rok podle nastavení
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Vypnuto: hodiny jdou v časovém pásmu, v němž leží zeměpisná délka pozemku. Zapnuto: zadává se, o kolik předcházejí UTC, včetně letního času
 Offer it again	Nabídnout znovu
@@ -4181,7 +4184,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} svodů se zkušebními svorkami, {} m vodičů
 {} entries in {}	Položky v {1}: {0}
 {} errors	Chyby: {}
-{} errors, {} warnings	Chyby: {}, upozornění: {}
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	V datech projektu: chyby {}, upozornění {}, poznámky {}; inženýrská kontrola: chyby {}, upozornění {}
 {} example catalog parts refreshed	Aktualizováno artiklů ukázkového katalogu: {}
 {} exported wires were deleted or changed	Smazané nebo změněné exportované vodiče: {}
@@ -4372,6 +4374,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: přetáhnout pro přesun, R: otočit o 90°
 {}: holding tabs	{}: přídržné můstky
 {}: made with a tool of another size: {}	{}: vyrobeno nástrojem jiné velikosti: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: žádná data vrtání, otvory nebo výřezy jsou předpokládané: {}
 {}: no program: {}	{}: žádný program: {}
 {}: nothing to change	{}: není co měnit
 {}: pin {}	{}: pin {}

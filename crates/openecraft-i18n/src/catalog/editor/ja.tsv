@@ -1367,6 +1367,7 @@ Holders on the walls	壁の支持金具
 Holding tabs	保持タブ
 Holds the time of the simulation; devices can still be operated	シミュレーションの時間を止めます。デバイスは引き続き操作できます
 Hole to sheet edge	穴から板端まで
+Holes and cutouts by machine	穴と切り欠きを機械で加工
 Holes without a tool of their size	サイズに合う工具がない穴
 Home	ホーム
 Hook distance	フック間隔
@@ -1691,6 +1692,7 @@ Machined faces	加工する面
 Machines and tools	機械と工具
 Machining	加工
 Machining strategy	加工方針
+Machining switched off: {}	加工オフ: {}
 Macro boxes	マクロボックス
 Macro boxes ({})	マクロボックス ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	マクロはプロジェクトにのみ保存されました。General に固定されており、マクロライブラリには同じ名前の別のマクロがあります
@@ -2067,6 +2069,7 @@ Observer	観測者
 Of an identifier only the text of its own level is searched	識別子のうち、自身の階層のテキストだけを検索します
 Of the outer diameter, as laid fixed	外径の倍数、固定敷設時
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	外径の倍数。配管は直径の1.5倍のエルボで曲げられます
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	オフ: 穴と切り欠きは穴あけパターンと機械のプログラムから除かれます。手作業で加工するか、すでにあるものです
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	オフ: 年間気象では、太陽が作業面に当たる時間はブラインドは設定どおりで、それ以外は上げられます。オン: 年間を通して設定どおり
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	オフ: 時計は敷地の経度が属するタイムゾーンで動きます。オン: UTC との差を入力します(夏時間を含む)
 Offer it again	再び提示する
@@ -4058,7 +4061,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	試験用接続端子付き引下げ導線 {} 本、導体 {} m
 {} entries in {}	{1} 内のエントリ {0} 件
 {} errors	{} 件のエラー
-{} errors, {} warnings	エラー {} 件、警告 {} 件
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	プロジェクトデータ: エラー {} 件、警告 {} 件、注記 {} 件。エンジニアリングチェック: エラー {} 件、警告 {} 件
 {} example catalog parts refreshed	{} 個のサンプルカタログ部品を更新しました
 {} exported wires were deleted or changed	出力済みの電線 {} 本が削除または変更されました
@@ -4242,6 +4244,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}：ドラッグで移動、R：90° 回転
 {}: holding tabs	{}: 保持タブ
 {}: made with a tool of another size: {}	{}: 別のサイズの工具で加工: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: 穴あけデータがなく、穴または切り欠きは仮定です: {}
 {}: no program: {}	{}: プログラムなし: {}
 {}: nothing to change	{}: 変更なし
 {}: pin {}	{}: ピン {}

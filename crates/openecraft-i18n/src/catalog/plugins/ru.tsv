@@ -1625,6 +1625,7 @@ The library items of the project with their IDs and content hashes	Элемен�
 The line of a crossing is vertical or horizontal, not {}	Линия пересечения – vertical или horizontal, а не {}
 The linked file, relative to the project folder or absolute	Связанный файл, относительно папки проекта или абсолютный
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	Светильники на потолке помещения остаются и светят вместе с полем; без указания: поле занимает их место
+The machine makes its holes and cutouts (false: they are left out of the drilling pattern and the programs)	Станок делает отверстия и вырезы (false: они не входят в схему сверления и программы)
 The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	Макрос или библиотека макросов с ним (JSON); нужно для макроса без параметров, который проект не хранит
 The message text, kept for the list of accepted messages	Текст сообщения, сохраняемый для списка принятых сообщений
 The name must not be empty	Имя не может быть пустым

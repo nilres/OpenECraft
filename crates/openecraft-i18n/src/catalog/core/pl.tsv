@@ -34,6 +34,7 @@ A column of a view has only a header, a format and a width	Kolumna widoku ma tyl
 A corner of the region is no finite number	Narożnik obszaru nie jest liczbą skończoną
 A corner of the region lies more than {} mm from the origin	Narożnik obszaru leży dalej niż {} mm od początku układu
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Współczynnik światła dziennego mieści się między 0 a 100 %; 0 przyjmuje wartość dla przeznaczenia
+A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Aparat lub akcesorium jest przykręcone do blachy, ale jego artykuł nie podaje otworów montażowych, albo aparat jest w drzwiach, a jego artykuł nie podaje wycięcia. Wzór wierceń i programy maszyn zakładają wtedy dwa otwory w przeciwległych narożnikach lub wycięcie według obrysu (Ø 22.5 mm dla aparatów sterowniczych i sygnalizacyjnych), co może nie pasować. Rozwiązanie: wpisz otwory montażowe lub wycięcie artykułu z rysunku producenta albo wyłącz Obróbkę elementu i wykonaj je ręcznie.
 A device tag must not be empty	Oznaczenie urządzenia nie może być puste
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Tkanina przepuszcza od 0 do 1 światła, a jej otwory zajmują co najwyżej tyle
 A harness goes with the source harness, an enclosure with the source panel	Wiązka należy do źródła harness, obudowa do źródła panel
@@ -633,6 +634,7 @@ Drawing number	Numer rysunku
 Drill	Wiertło
 Drilling	Wiercenie
 Drilling and milling centre	Centrum wiertarsko-frezarskie
+Drilling data	Dane wiercenia
 Drive type	Rodzaj napędu
 Driven by	Napędzany przez
 Driven machine	Maszyna napędzana
@@ -1675,7 +1677,6 @@ Part description	Opis artykułu
 Part differs	Inny artykuł
 Part note	Uwaga do artykułu
 Part numbers	Numery artykułów
-Part numbers that differ only in case	Numery artykułów różniące się tylko wielkością liter
 Part {} contains itself: {}	Artykuł {} zawiera sam siebie: {}
 Part {} has no position number in the bill of materials	Artykuł {} nie ma numeru pozycji w zestawieniu materiałów
 Part {} is {} in the PLM system (used by {})	Artykuł {} ma w systemie PLM stan {} (używany przez {})
@@ -3274,6 +3275,7 @@ yellow	żółty
 {}: mounting planes {} and {} run into each other	{}: płaszczyzny montażowe {} i {} przenikają się
 {}: mounting problem {}: {}	{}: problem montażowy {}: {}
 {}: no consumption data for {}	{}: brak danych o poborze dla {}
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: brak danych wiercenia, otwory lub wycięcia na {} są założone: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: brak artykułu mostka dla mostka {} (dane techniczne Jumper artykułu zacisku)
 {}: no light	{}: brak światła
 {}: no part assigned	{}: nie przypisano artykułu

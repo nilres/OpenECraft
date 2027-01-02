@@ -1626,6 +1626,7 @@ The library items of the project with their IDs and content hashes	Projektets bi
 The line of a crossing is vertical or horizontal, not {}	En korsnings linje är vertical eller horizontal, inte {}
 The linked file, relative to the project folder or absolute	Den länkade filen, relativ till projektmappen eller absolut
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	Armaturerna i rummets tak finns kvar och lyser med fältet; utan: fältet tar deras plats
+The machine makes its holes and cutouts (false: they are left out of the drilling pattern and the programs)	Maskinen gör dess hål och urtag (false: de utelämnas ur borrmönstret och programmen)
 The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	Makrot, eller ett makrobibliotek med det (JSON); behövs för ett makro utan parametrar, som projektet inte behåller
 The message text, kept for the list of accepted messages	Meddelandetexten, som sparas för listan över godkända meddelanden
 The name must not be empty	Namnet får inte vara tomt

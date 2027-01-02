@@ -1455,6 +1455,7 @@ Holders on the walls	Duvarlardaki tutucular
 Holding tabs	Tutma köprüleri
 Holds the time of the simulation; devices can still be operated	Simülasyonun zamanını durdurur; cihazlara yine de kumanda edilebilir
 Hole to sheet edge	Delikten sac kenarına
+Holes and cutouts by machine	Delikler ve kesimler makineyle
 Holes without a tool of their size	Boyutunda takımı olmayan delikler
 Home	Giriş
 Hook distance	Kanca aralığı
@@ -1802,6 +1803,7 @@ Machined faces	İşlenen yüzeyler
 Machines and tools	Makineler ve takımlar
 Machining	İşleme
 Machining strategy	İşleme stratejisi
+Machining switched off: {}	İşleme kapalı: {}
 Macro boxes	Makro kutuları
 Macro boxes ({})	Makro kutuları ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makro yalnızca projeye kaydedildi: General'a sabitlenmiş ve makro kütüphanesinde bu adda başka bir makro var
@@ -2198,6 +2200,7 @@ Observer	Gözlemci
 Of an identifier only the text of its own level is searched	Bir tanımlayıcıda yalnızca kendi seviyesinin metni aranır
 Of the outer diameter, as laid fixed	Dış çapın katı, sabit döşemede
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Dış çapın katı; borular bir buçuk çaplık dirseklerle bükülür
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Kapalı: delikleri ve kesimleri delik şablonuna ve makinelerin programlarına alınmaz, elle yapılır veya zaten vardır
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Kapalı: bir hava durumu yılı boyunca güneşlikler, güneşin çalışma düzlemine vurduğu saatlerde ayarlandığı gibi, diğerlerinde kaldırılmış olur. Açık: tüm yıl ayarlandığı gibi kalırlar
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Kapalı: saatler arsanın boylamının içinde bulunduğu saat diliminde işler. Açık: UTC'den ne kadar ileride oldukları yazılır, yaz saati dahil
 Offer it again	Yeniden öner
@@ -4320,7 +4323,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	Ölçü klemensli {} iniş iletkeni, {} m iletken
 {} entries in {}	{1} içinde {0} giriş
 {} errors	{} hata
-{} errors, {} warnings	{} hata, {} uyarı
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	Proje verilerinde {} hata, {} uyarı, {} not; mühendislik kontrolü: {} hata, {} uyarı
 {} example catalog parts refreshed	{} örnek katalog parçası yenilendi
 {} exported wires were deleted or changed	{} dışa aktarılmış tel silindi veya değiştirildi
@@ -4512,6 +4514,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: taşımak için sürükle, R: 90° döndür
 {}: holding tabs	{}: tutma köprüleri
 {}: made with a tool of another size: {}	{}: başka boyutta bir takımla yapıldı: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: delme verisi yok, delikler veya kesimler varsayıldı: {}
 {}: no program: {}	{}: program yok: {}
 {}: nothing to change	{}: değiştirilecek bir şey yok
 {}: pin {}	{}: pin {}

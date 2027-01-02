@@ -1703,6 +1703,7 @@ The library items of the project with their IDs and content hashes	Projenin küt
 The line of a crossing is vertical or horizontal, not {}	Bir kesişmenin çizgisi vertical veya horizontal olur, {} değil
 The linked file, relative to the project folder or absolute	İlişkilendirilmiş dosya, proje klasörüne göre göreli veya mutlak
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	Odanın tavanındaki armatürler kalır ve alanla birlikte yanar; verilmezse: alan onların yerini alır
+The machine makes its holes and cutouts (false: they are left out of the drilling pattern and the programs)	Makine deliklerini ve kesimlerini yapar (false: delik şablonuna ve programlara alınmaz)
 The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	Makro ya da onu içeren bir makro kitaplığı (JSON); projenin saklamadığı, parametresiz bir makro için gereklidir
 The message text, kept for the list of accepted messages	Kabul edilen mesajlar listesi için saklanan mesaj metni
 The middle of the view on the page in mm from the top left corner of the drawing area: x,y	Görünüşün sayfadaki ortası, çizim alanının sol üst köşesinden mm olarak: x,y

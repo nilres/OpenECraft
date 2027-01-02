@@ -1364,6 +1364,7 @@ Holders on the walls	墙上的支架
 Holding tabs	连接点
 Holds the time of the simulation; devices can still be operated	挂起仿真时间；仍可操作设备
 Hole to sheet edge	孔到板边距离
+Holes and cutouts by machine	由机器加工孔和开孔
 Holes without a tool of their size	没有相应尺寸刀具的孔
 Home	开始
 Hook distance	挂钩间距
@@ -1688,6 +1689,7 @@ Machined faces	加工面
 Machines and tools	机器和刀具
 Machining	加工
 Machining strategy	加工策略
+Machining switched off: {}	加工已关闭：{}
 Macro boxes	宏边框
 Macro boxes ({})	宏边框 ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	宏仅保存到项目中：它已固定到 General，而宏库中有另一个同名的宏
@@ -2063,6 +2065,7 @@ Observer	观察者
 Of an identifier only the text of its own level is searched	标识符中只搜索其自身层级的文本
 Of the outer diameter, as laid fixed	外径的倍数，固定敷设
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	外径的倍数；管道用一倍半直径的弯头弯曲
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	关闭：其孔和开孔不计入钻孔图和机器程序，手工制作或已经存在
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	关：全年气象下，遮阳帘在阳光照到工作面的小时内按设定，其余时间升起。开：全年保持设定
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	关：时钟按场地经度所在的时区运行。开：输入其相对 UTC 提前的小时数，含夏令时
 Offer it again	重新提供
@@ -4051,7 +4054,6 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} 根带测试接头的引下线，{} m 导体
 {} entries in {}	{1} 中有 {0} 个条目
 {} errors	{} 个错误
-{} errors, {} warnings	{} 个错误，{} 个警告
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	项目数据中有 {} 个错误、{} 个警告、{} 个提示；工程检查：{} 个错误、{} 个警告
 {} example catalog parts refreshed	已刷新 {} 个示例目录部件
 {} exported wires were deleted or changed	{} 根已导出的导线被删除或更改
@@ -4235,6 +4237,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}：拖动以移动，R：旋转 90°
 {}: holding tabs	{}：连接点
 {}: made with a tool of another size: {}	{}：使用其他尺寸的刀具加工：{}
+{}: no drilling data, holes or cutouts are assumed: {}	{}：无钻孔数据，孔或开孔为假定值：{}
 {}: no program: {}	{}：没有程序：{}
 {}: nothing to change	{}：无需更改
 {}: pin {}	{}：引脚 {}

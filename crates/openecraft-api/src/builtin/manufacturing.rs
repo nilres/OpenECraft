@@ -729,6 +729,8 @@ fn plan_json(prj: &Project, a: &Args, with_program: bool) -> Result<Value, Strin
         "problems": plan.problems,
         "other_size": plan.other_size,
         "tabs": plan.tabs(),
+        "assumed": plan.assumed,
+        "left_out": plan.left_out,
     });
     if plan.is_rework() {
         v["rework"] = true.into();
