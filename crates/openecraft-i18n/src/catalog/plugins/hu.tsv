@@ -1599,6 +1599,7 @@ The library items of the project with their IDs and content hashes	A projekt kö
 The line of a crossing is vertical or horizontal, not {}	A kereszteződés vonala vertical vagy horizontal, nem {}
 The linked file, relative to the project folder or absolute	A kapcsolt fájl, a projektmappához képest relatív vagy abszolút
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	A helyiség mennyezetén lévő lámpatestek megmaradnak, és a mezővel együtt világítanak; megadás nélkül: a mező az ő helyükre lép
+The machine makes its holes and cutouts (false: they are left out of the drilling pattern and the programs)	A gép készíti a furatait és kivágásait (false: kimaradnak a furatképből és a programokból)
 The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	A makró vagy egy azt tartalmazó makrókönyvtár (JSON); paraméter nélküli makróhoz szükséges, amelyet a projekt nem őriz meg
 The message text, kept for the list of accepted messages	Az üzenet szövege, az elfogadott üzenetek listájához megőrizve
 The name must not be empty	A név nem lehet üres

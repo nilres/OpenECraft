@@ -1600,6 +1600,7 @@ The library items of the project with their IDs and content hashes	Položky knih
 The line of a crossing is vertical or horizontal, not {}	Čára křížení je vertical nebo horizontal, nikoli {}
 The linked file, relative to the project folder or absolute	Propojený soubor, relativní ke složce projektu nebo absolutní
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	Svítidla na stropě místnosti zůstávají a svítí spolu s polem; bez zadání: pole zaujme jejich místo
+The machine makes its holes and cutouts (false: they are left out of the drilling pattern and the programs)	Stroj dělá jeho otvory a výřezy (false: chybí ve vrtacím obrazci a v programech)
 The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	Makro nebo knihovna maker, která je obsahuje (JSON); potřebné pro makro bez parametrů, které projekt neuchovává
 The message text, kept for the list of accepted messages	Text hlášení, uchovaný pro seznam přijatých hlášení
 The name must not be empty	Název nesmí být prázdný

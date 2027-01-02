@@ -1600,6 +1600,7 @@ The library items of the project with their IDs and content hashes	De bibliothee
 The line of a crossing is vertical or horizontal, not {}	De lijn van een kruising is vertical of horizontal, niet {}
 The linked file, relative to the project folder or absolute	Het gekoppelde bestand, relatief aan de projectmap of absoluut
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	De armaturen op het plafond van de ruimte blijven en branden met het veld; zonder: het veld neemt hun plaats in
+The machine makes its holes and cutouts (false: they are left out of the drilling pattern and the programs)	De machine maakt de gaten en uitsparingen (false: ze ontbreken in het boorpatroon en de programma's)
 The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	De macro, of een macrobibliotheek met die macro (JSON); nodig voor een macro zonder parameters, die het project niet bewaart
 The message text, kept for the list of accepted messages	De meldingstekst, bewaard voor de lijst met geaccepteerde meldingen
 The name must not be empty	De naam mag niet leeg zijn

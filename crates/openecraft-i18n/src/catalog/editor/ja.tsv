@@ -1315,6 +1315,7 @@ Holders on the roof	屋根の支持金具
 Holders on the walls	壁の支持金具
 Holds the time of the simulation; devices can still be operated	シミュレーションの時間を止めます。デバイスは引き続き操作できます
 Hole to sheet edge	穴から板端まで
+Holes and cutouts by machine	穴と切り欠きを機械で加工
 Home	ホーム
 Hook distance	フック間隔
 Horizontal	水平
@@ -1617,6 +1618,7 @@ Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}	照�
 Luminaires: {} ({} × {}), {} lx on average, uniformity {}	照明器具: {} ({} × {})、平均 {} lx、均斉度 {}
 Luminance of the background	背景の輝度
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	この照明器具が独自の非常用ユニットで非常時に与える光束(部品の値に関わらず)。0: 部品の値による
+Machining	加工
 Macro boxes	マクロボックス
 Macro boxes ({})	マクロボックス ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	マクロはプロジェクトにのみ保存されました。General に固定されており、マクロライブラリには同じ名前の別のマクロがあります
@@ -1980,6 +1982,7 @@ Numeric	数値
 Observer	観測者
 Of the outer diameter, as laid fixed	外径の倍数、固定敷設時
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	外径の倍数。配管は直径の1.5倍のエルボで曲げられます
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	オフ: 穴と切り欠きは穴あけパターンと機械のプログラムから除かれます。手作業で加工するか、すでにあるものです
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	オフ: 年間気象では、太陽が作業面に当たる時間はブラインドは設定どおりで、それ以外は上げられます。オン: 年間を通して設定どおり
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	オフ: 時計は敷地の経度が属するタイムゾーンで動きます。オン: UTC との差を入力します(夏時間を含む)
 Offer it again	再び提示する

@@ -1577,6 +1577,7 @@ The library items of the project with their IDs and content hashes	项目的库�
 The line of a crossing is vertical or horizontal, not {}	交叉的直线为 vertical 或 horizontal，而不是 {}
 The linked file, relative to the project folder or absolute	关联文件，相对于项目文件夹或绝对路径
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	房间天花板上的灯具保留并与阵列一起发光；不选：阵列取代它们
+The machine makes its holes and cutouts (false: they are left out of the drilling pattern and the programs)	机器加工其孔和开孔（false：不计入钻孔图和程序）
 The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	宏或包含它的宏库（JSON）；没有参数的宏需要它，因为项目不保留这种宏
 The message text, kept for the list of accepted messages	消息文本，保留用于已接受消息列表
 The name must not be empty	名称不能为空

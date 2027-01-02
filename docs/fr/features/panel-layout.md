@@ -452,6 +452,16 @@ par armoire et par face en DXF ou DWG (contour, un calque par diamètre de trou,
 découpes, celles qui sont tournées ou arrondies par leur contour) ou CSV (avec la
 rotation et le rayon d'angle de chaque découpe).
 
+Un article sans trous de fixation, ou sans découpe pour la porte, est percé par
+supposition : deux trous dans des coins opposés, une découpe selon son contour (Ø 22,5 mm
+pour les appareils de commande et de signalisation). Le contrôle *Données de perçage*
+nomme ces éléments, et `machining_plan` et `cnc_program` les listent (`assumed`).
+*Usinage* dans les propriétés d'un élément, désactivé (`set_panel_item machining=false`),
+omet ses trous et découpes du plan de perçage et des programmes, pour ce qui est fait à la
+main ou déjà présent (`left_out` liste l'élément). Ses vis restent dans la nomenclature,
+le plan d'implantation montre toujours ses trous et découpes, et les contrôles comptent
+toujours leurs distances.
+
 Un rail de montage est toujours vissé ou riveté (*Fixation* dans ses propriétés : trou
 taraudé, trou de passage avec écrou, écrou à sertir, rivet aveugle ou goujon soudé ;
 `set_panel_item fastening=rivet`) : ses points de fixation se trouvent dans les trous

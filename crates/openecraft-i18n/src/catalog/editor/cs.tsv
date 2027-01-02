@@ -1348,6 +1348,7 @@ Holders on the roof	Podpěry na střeše
 Holders on the walls	Podpěry na stěnách
 Holds the time of the simulation; devices can still be operated	Zastaví čas simulace; přístroje lze dále ovládat
 Hole to sheet edge	Otvor od okraje plechu
+Holes and cutouts by machine	Otvory a výřezy strojem
 Home	Domů
 Hook distance	Vzdálenost háků
 Horizontal	Vodorovná
@@ -1663,6 +1664,7 @@ Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}	Svít
 Luminaires: {} ({} × {}), {} lx on average, uniformity {}	Svítidla: {} ({} × {}), {} lx v průměru, rovnoměrnost {}
 Luminance of the background	Jas pozadí
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	Světelný tok, který toto svítidlo dává v nouzovém provozu s vlastním nouzovým modulem bez ohledu na údaj jeho artiklu; 0: podle jeho artiklu
+Machining	Obrábění
 Macro boxes	Rámečky maker
 Macro boxes ({})	Rámečky maker ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makro uloženo jen do projektu: je připnuto ke General a knihovna maker má jiné makro tohoto názvu
@@ -2039,6 +2041,7 @@ Numeric	Číselný
 Observer	Pozorovatel
 Of the outer diameter, as laid fixed	Vnějšího průměru, pevně uloženo
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Vnějšího průměru; trubky se ohýbají oblouky o jeden a půl průměru
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Vypnuto: jeho otvory a výřezy chybí ve vrtacím obrazci a v programech strojů, dělají se ručně nebo už existují
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Vypnuto: během meteorologického roku je stínění v hodinách, kdy slunce svítí na pracovní rovinu, podle nastavení a v ostatních zvednuté. Zapnuto: zůstává celý rok podle nastavení
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Vypnuto: hodiny jdou v časovém pásmu, v němž leží zeměpisná délka pozemku. Zapnuto: zadává se, o kolik předcházejí UTC, včetně letního času
 Offer it again	Nabídnout znovu

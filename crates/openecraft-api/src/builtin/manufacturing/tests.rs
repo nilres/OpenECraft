@@ -602,3 +602,18 @@ fn the_holding_tabs_are_cut_by_a_second_program() {
     let list = list(&prj);
     assert!(list.iter().all(|x| !x.rework) && list[0].problems.iter().any(|t| t.contains("[rework]")), "{:?}", list[0].problems);
 }
+
+#[test]
+fn an_item_switched_off_is_left_out_of_the_program() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let args = json!({ "enclosure": "+CAB1", "face": "plate" });
+    let before = run(&p, &mut prj, "cnc_program", args.clone()).unwrap();
+    assert_eq!(before["left_out"], json!([]));
+    let id = prj.layout.enclosures.iter().find(|e| e.name == "+CAB1").unwrap().items.iter().find(|i| i.kind == panel::ItemKind::Rail).unwrap().id;
+    let item = run(&p, &mut prj, "set_panel_item", json!({ "enclosure": "+CAB1", "id": id, "machining": false })).unwrap();
+    assert_eq!(item["machining"], false);
+    let after = run(&p, &mut prj, "cnc_program", args).unwrap();
+    assert!(after["operations"].as_u64() < before["operations"].as_u64());
+    assert_eq!(after["left_out"].as_array().unwrap().len(), 1);
+}

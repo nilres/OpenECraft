@@ -1223,6 +1223,10 @@ pub struct PanelItem {
     /// turned); empty: the part's own holes and cutouts.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub pattern: String,
+    /// Left out of the drilling pattern and the programs of the machines: its holes and
+    /// cutouts are made by hand or are there already.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub not_machined: bool,
     /// Parametric position relative to the edges of its face.
     #[serde(skip_serializing_if = "Anchor::is_free")]
     pub anchor: Anchor,

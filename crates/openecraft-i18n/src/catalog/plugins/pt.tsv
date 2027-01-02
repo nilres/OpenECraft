@@ -1600,6 +1600,7 @@ The library items of the project with their IDs and content hashes	Os itens de b
 The line of a crossing is vertical or horizontal, not {}	A linha de um cruzamento é vertical ou horizontal, não {}
 The linked file, relative to the project folder or absolute	O arquivo vinculado, relativo à pasta do projeto ou absoluto
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	As luminárias no teto da sala permanecem e brilham com o campo; sem: o campo toma o lugar delas
+The machine makes its holes and cutouts (false: they are left out of the drilling pattern and the programs)	A máquina faz seus furos e recortes (false: são omitidos do padrão de furação e dos programas)
 The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	A macro, ou uma biblioteca de macros com ela (JSON); necessária para uma macro sem parâmetros, que o projeto não guarda
 The message text, kept for the list of accepted messages	O texto da mensagem, mantido para a lista de mensagens aceitas
 The name must not be empty	O nome não pode ficar vazio

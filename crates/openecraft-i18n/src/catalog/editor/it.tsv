@@ -1348,6 +1348,7 @@ Holders on the roof	Supporti sul tetto
 Holders on the walls	Supporti sui muri
 Holds the time of the simulation; devices can still be operated	Ferma il tempo della simulazione; i dispositivi possono ancora essere azionati
 Hole to sheet edge	Foro dal bordo della lamiera
+Holes and cutouts by machine	Fori e aperture a macchina
 Home	Home
 Hook distance	Distanza dei ganci
 Horizontal	Orizzontale
@@ -1663,6 +1664,7 @@ Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}	Appar
 Luminaires: {} ({} × {}), {} lx on average, uniformity {}	Apparecchi di illuminazione: {} ({} × {}), {} lx in media, uniformità {}
 Luminance of the background	Luminanza dello sfondo
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	Flusso luminoso fornito da questo apparecchio di illuminazione in funzionamento di emergenza con un proprio modulo di emergenza, indipendentemente da ciò che dice il suo articolo; 0: come dice il suo articolo
+Machining	Lavorazione
 Macro boxes	Riquadri macro
 Macro boxes ({})	Riquadri macro ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Macro salvata solo nel progetto: è fissata a General e la libreria macro ne ha un'altra con questo nome
@@ -2039,6 +2041,7 @@ Numeric	Numerico
 Observer	Osservatore
 Of the outer diameter, as laid fixed	Del diametro esterno, in posa fissa
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Del diametro esterno; le tubazioni sono curvate con curve di un diametro e mezzo
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Disattivato: i suoi fori e aperture sono omessi dallo schema di foratura e dai programmi delle macchine, fatti a mano o già presenti
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Disattivato: nell'arco di un anno meteorologico le schermature solari sono come impostate nelle ore in cui il sole illumina il piano di lavoro e alzate nelle altre. Attivato: restano come impostate tutto l'anno
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Disattivato: gli orologi seguono il fuso orario in cui si trova la longitudine del lotto. Attivato: viene digitato di quanto anticipano rispetto a UTC, ora legale inclusa
 Offer it again	Proponi di nuovo

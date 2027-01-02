@@ -1347,6 +1347,7 @@ Holders on the roof	Держатели на крыше
 Holders on the walls	Держатели на стенах
 Holds the time of the simulation; devices can still be operated	Останавливает время симуляции; устройства по-прежнему можно приводить в действие
 Hole to sheet edge	Отверстие до края листа
+Holes and cutouts by machine	Отверстия и вырезы на станке
 Home	Главная
 Hook distance	Шаг крюков
 Horizontal	Горизонтальный
@@ -1662,6 +1663,7 @@ Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}	Св�
 Luminaires: {} ({} × {}), {} lx on average, uniformity {}	Светильники: {} ({} × {}), {} lx в среднем, равномерность {}
 Luminance of the background	Яркость фона
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	Световой поток, который этот светильник даёт в аварийном режиме с собственным аварийным блоком, независимо от его изделия; 0: как у его изделия
+Machining	Обработка
 Macro boxes	Рамки макросов
 Macro boxes ({})	Рамки макросов ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Макрос сохранён только в проекте: он закреплён за General, а в библиотеке макросов есть другой с этим именем
@@ -2038,6 +2040,7 @@ Numeric	Числовой
 Observer	Наблюдатель
 Of the outer diameter, as laid fixed	От наружного диаметра, при стационарной прокладке
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	От наружного диаметра; трубы гнутся отводами в полтора диаметра
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Выкл.: отверстия и вырезы не входят в схему сверления и программы станков, сделаны вручную или уже есть
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Выкл.: за год погоды жалюзи остаются заданными в часы, когда солнце светит на рабочую плоскость, и подняты в остальные. Вкл.: они остаются заданными весь год
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Выкл.: часы идут по часовому поясу, в котором лежит долгота участка. Вкл.: вводится их опережение UTC, с учётом летнего времени
 Offer it again	Предлагать снова

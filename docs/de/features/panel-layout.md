@@ -458,6 +458,16 @@ Artikeldaten (`Mounting holes: M5: 9,12; 69,72`) oder zwei Standardbohrungen;
 Bohrungsdurchmesser, Ausschnitte, gedrehte oder gerundete als ihre Kontur) oder CSV
 (mit der Drehung und dem Eckenradius jedes Ausschnitts).
 
+Ein Artikel ohne Befestigungsbohrungen, oder ohne Ausschnitt für die Tür, wird nach
+Annahme gebohrt: zwei Bohrungen in gegenüberliegenden Ecken, ein Ausschnitt nach seinem
+Umriss (Ø 22,5 mm bei Befehls- und Meldegeräten). Die Prüfung *Bohrdaten* nennt diese
+Elemente, `machining_plan` und `cnc_program` listen sie auf (`assumed`). *Bearbeitung* in
+den Eigenschaften eines Elements, ausgeschaltet (`set_panel_item machining=false`), lässt
+seine Bohrungen und Ausschnitte im Bohrbild und in den Programmen weg, für das, was von
+Hand gemacht wird oder schon da ist (`left_out` nennt das Element). Seine Schrauben
+bleiben in der Stückliste, der Montageaufbau zeigt seine Bohrungen und Ausschnitte weiter,
+und die Prüfungen rechnen weiter mit ihren Abständen.
+
 Eine Tragschiene wird immer geschraubt oder genietet (*Befestigung* in ihren
 Eigenschaften: Gewindebohrung, Durchgangsbohrung mit Mutter, Einnietmutter, Blindniet
 oder Schweißbolzen; `set_panel_item fastening=rivet`): ihre Befestigungspunkte liegen in

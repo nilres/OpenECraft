@@ -1599,6 +1599,7 @@ The library items of the project with their IDs and content hashes	Elementele de
 The line of a crossing is vertical or horizontal, not {}	Linia unei încrucișări este vertical sau horizontal, nu {}
 The linked file, relative to the project folder or absolute	Fișierul legat, relativ la folderul proiectului sau absolut
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	Corpurile de iluminat de pe tavanul încăperii rămân și luminează împreună cu câmpul; fără: câmpul le ia locul
+The machine makes its holes and cutouts (false: they are left out of the drilling pattern and the programs)	Mașina face găurile și decupajele lui (false: lipsesc din șablonul de găurire și din programe)
 The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	Macro-ul sau o bibliotecă de macro-uri care îl conține (JSON); necesar pentru un macro fără parametri, pe care proiectul nu îl păstrează
 The message text, kept for the list of accepted messages	Textul mesajului, păstrat pentru lista mesajelor acceptate
 The name must not be empty	Numele nu poate fi gol

@@ -33,6 +33,7 @@ A column of a view has only a header, a format and a width	O coloană a unei viz
 A corner of the region is no finite number	Un colț al regiunii nu este un număr finit
 A corner of the region lies more than {} mm from the origin	Un colț al regiunii se află la mai mult de {} mm de origine
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Un factor de lumină naturală se află între 0 și 100 %; 0 preia pe cel al utilizării
+A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Un aparat sau accesoriu este înșurubat pe o tablă, dar articolul lui nu indică găuri de fixare, sau un aparat este în ușă și articolul lui nu indică un decupaj. Șablonul de găurire și programele mașinilor presupun atunci două găuri în colțuri opuse sau un decupaj după contur (Ø 22.5 mm pentru aparatele de comandă și semnalizare), care poate să nu se potrivească. Remediu: introduceți găurile de fixare sau decupajul articolului din desenul producătorului sau dezactivați Prelucrare pentru element și faceți-le manual.
 A device tag must not be empty	Marcajul echipamentului nu poate fi gol
 A fabric lets 0 to 1 of the light through, and its openings are at most that	O țesătură lasă să treacă 0 până la 1 din lumină, iar deschiderile ei sunt cel mult atât
 A harness or a cable accessory shows a tag other than the name of its device	Un cablaj sau un accesoriu de cablu afișează un identificator diferit de numele dispozitivului său
@@ -617,6 +618,7 @@ Drawing number	Număr desen
 Drill	Burghiu
 Drilling	Găurire
 Drilling and milling centre	Centru de găurire și frezare
+Drilling data	Date de găurire
 Drive type	Tip de transmisie
 Driven by	Antrenat de
 Driven machine	Mașină antrenată
@@ -3186,6 +3188,7 @@ yellow	galben
 {}: mounting planes {} and {} run into each other	{}: planurile de montaj {} și {} se intersectează
 {}: mounting problem {}: {}	{}: problemă de montaj {}: {}
 {}: no consumption data for {}	{}: nu există date de consum pentru {}
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: fără date de găurire, găurile sau decupajele pe {} sunt presupuse: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: niciun articol de punte pentru puntea {} (date tehnice Jumper ale articolului de bornă)
 {}: no light	{}: fără lumină
 {}: no part assigned	{}: niciun articol atribuit

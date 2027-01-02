@@ -1313,6 +1313,7 @@ Holders on the roof	지붕 위 지지대
 Holders on the walls	벽의 지지대
 Holds the time of the simulation; devices can still be operated	시뮬레이션 시간을 정지합니다. 장치는 계속 조작할 수 있습니다
 Hole to sheet edge	구멍과 판금 가장자리 간 거리
+Holes and cutouts by machine	구멍과 컷아웃를 기계로
 Home	홈
 Hook distance	후크 간격
 Horizontal	수평
@@ -1615,6 +1616,7 @@ Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}	조�
 Luminaires: {} ({} × {}), {} lx on average, uniformity {}	조명기구: {} ({} × {}), 평균 {} lx, 균제도 {}
 Luminance of the background	배경 휘도
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	이 조명기구가 자체 비상 유닛으로 비상 운전 시 내는 광속. 부품의 값과 무관; 0: 부품의 값을 따름
+Machining	가공
 Macro boxes	매크로 박스
 Macro boxes ({})	매크로 박스({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	매크로를 프로젝트에만 저장했습니다. General에 고정되어 있고 매크로 라이브러리에 같은 이름의 다른 매크로가 있습니다
@@ -1978,6 +1980,7 @@ Numeric	숫자
 Observer	관찰자
 Of the outer diameter, as laid fixed	외경의 배수, 고정 포설 시
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	외경의 배수. 배관은 직경 1.5배의 곡관으로 굽힘
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	끔: 구멍과 컷아웃이 드릴 패턴과 기계 프로그램에서 제외됩니다. 수동으로 만들거나 이미 있습니다
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	끔: 연간 기상에서 블라인드는 작업면에 햇빛이 드는 시간에 설정대로 내려가고 그 외에는 올라갑니다. 켬: 연중 설정대로 유지됩니다
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	끔: 시계는 부지 경도가 속한 시간대로 갑니다. 켬: UTC보다 얼마나 빠른지 직접 입력하며 서머타임이 포함됩니다
 Offer it again	다시 제안

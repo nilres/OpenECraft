@@ -1350,6 +1350,7 @@ Holders on the roof	Tartók a tetőn
 Holders on the walls	Tartók a falakon
 Holds the time of the simulation; devices can still be operated	Megállítja a szimuláció idejét; a készülékek továbbra is működtethetők
 Hole to sheet edge	Furat a lemezszéltől
+Holes and cutouts by machine	Furatok és kivágások géppel
 Home	Kezdőlap
 Hook distance	Kampótávolság
 Horizontal	Vízszintes
@@ -1665,6 +1666,7 @@ Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}	Lámp
 Luminaires: {} ({} × {}), {} lx on average, uniformity {}	Lámpatestek: {} ({} × {}), átlagosan {} lx, egyenletesség {}
 Luminance of the background	A háttér luminanciája
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	Fényáram, amelyet ez a lámpatest biztonsági üzemben saját biztonsági egységgel ad, bármit is mond az alkatrésze; 0: ahogy az alkatrésze mondja
+Machining	Megmunkálás
 Macro boxes	Makródobozok
 Macro boxes ({})	Makródobozok ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	A makró csak a projektbe lett mentve: a General szabványhoz van rögzítve, és a makrókönyvtárban másik ilyen nevű makró van
@@ -2043,6 +2045,7 @@ Numeric	Szám
 Observer	Megfigyelő
 Of the outer diameter, as laid fixed	A külső átmérő többszöröse, fix fektetésnél
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	A külső átmérő többszöröse; a csöveket másfél átmérőjű ívekkel hajlítják
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Ki: a furatai és kivágásai kimaradnak a furatképből és a gépek programjaiból, kézzel készülnek vagy már megvannak
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Ki: egy időjárási évben az árnyékolók azokban az órákban, amelyekben a nap a munkasíkra süt, a beállítás szerint vannak, a többiben felhúzva. Be: egész évben a beállítás szerint maradnak
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Ki: az órák abban az időzónában járnak, amelyben a telek hosszúsága fekszik. Be: azt írják be, mennyivel járnak az UTC előtt, a nyári időszámítást beleértve
 Offer it again	Újbóli felajánlás

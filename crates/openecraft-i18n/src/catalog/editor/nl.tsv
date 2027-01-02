@@ -1348,6 +1348,7 @@ Holders on the roof	Houders op het dak
 Holders on the walls	Houders aan de muren
 Holds the time of the simulation; devices can still be operated	Zet de tijd van de simulatie stil; apparaten kunnen nog steeds worden bediend
 Hole to sheet edge	Boring tot plaatrand
+Holes and cutouts by machine	Gaten en uitsparingen door de machine
 Home	Start
 Hook distance	Haakafstand
 Horizontal	Horizontaal
@@ -1663,6 +1664,7 @@ Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}	Armat
 Luminaires: {} ({} × {}), {} lx on average, uniformity {}	Armaturen: {} ({} × {}), {} lx gemiddeld, gelijkmatigheid {}
 Luminance of the background	Luminantie van de achtergrond
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	Lichtstroom die dit armatuur in noodbedrijf geeft met een eigen noodunit, wat zijn artikel ook zegt; 0: zoals zijn artikel zegt
+Machining	Bewerking
 Macro boxes	Macrokaders
 Macro boxes ({})	Macrokaders ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Macro alleen in het project opgeslagen: hij is vastgezet op General en de macrobibliotheek heeft een andere met deze naam
@@ -2039,6 +2041,7 @@ Numeric	Numeriek
 Observer	Waarnemer
 Of the outer diameter, as laid fixed	Van de buitendiameter, vast gelegd
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Van de buitendiameter; buizen worden gebogen met bochten van anderhalve diameter
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Uit: de gaten en uitsparingen ontbreken in het boorpatroon en de programma's van de machines, met de hand gemaakt of al aanwezig
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Uit: over een weerjaar is de zonwering zoals ingesteld in de uren waarin de zon op het werkvlak schijnt, en omhoog in de andere. Aan: ze blijft het hele jaar zoals ingesteld
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Uit: de klokken lopen in de tijdzone waarin de lengtegraad van het perceel ligt. Aan: hoeveel ze voorlopen op UTC wordt ingetypt, zomertijd meegerekend
 Offer it again	Opnieuw aanbieden

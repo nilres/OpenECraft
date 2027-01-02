@@ -2302,7 +2302,7 @@ impl PanelUi {
             let part = find(&it.part).map(|p| parts::variant::resolve(p, &find).into_owned());
             let (face_w, face_h) = e.face_size(it.face);
             let room_wall = e.is_room() && matches!(it.face, Face::Wall(_) | Face::Inner(..));
-            let room_height = e.height;
+            let (in_room, room_height) = (e.is_room(), e.height);
             // A door or window of a room: no part, class, anchors or turning.
             let opening = room_wall && it.kind == ItemKind::Cutout;
             // Doors and windows of a room are openings, not cutouts of a plate.
@@ -2551,6 +2551,14 @@ impl PanelUi {
                     })
                     .response
                     .on_hover_text(tr("The holes and cutouts the device is fitted with: its part's own or a further pattern of the part (rear connection, turned)"));
+                    ui.end_row();
+                }
+                if !in_room {
+                    ui.label(tr("Machining"));
+                    let mut on = !it.not_machined;
+                    if ui.checkbox(&mut on, tr("Holes and cutouts by machine")).on_hover_text(tr("Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already")).changed() {
+                        it.not_machined = !on;
+                    }
                     ui.end_row();
                 }
                 if !opening {

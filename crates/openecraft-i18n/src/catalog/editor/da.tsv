@@ -1348,6 +1348,7 @@ Holders on the roof	Holdere på taget
 Holders on the walls	Holdere på væggene
 Holds the time of the simulation; devices can still be operated	Standser simuleringens tid; enhederne kan stadig betjenes
 Hole to sheet edge	Hul til pladekant
+Holes and cutouts by machine	Huller og udskæringer med maskine
 Home	Hjem
 Hook distance	Krogafstand
 Horizontal	Vandret
@@ -1663,6 +1664,7 @@ Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}	Armat
 Luminaires: {} ({} × {}), {} lx on average, uniformity {}	Armaturer: {} ({} × {}), {} lx i middel, jævnhed {}
 Luminance of the background	Baggrundens luminans
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	Lysstrøm, som denne armatur giver i nøddrift med et eget nødlysmodul, uanset hvad dens artikel siger; 0: som dens artikel siger
+Machining	Bearbejdning
 Macro boxes	Makrobokse
 Macro boxes ({})	Makrobokse ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makroen er kun gemt i projektet: den er fastgjort til General, og makrobiblioteket har en anden med dette navn
@@ -2039,6 +2041,7 @@ Numeric	Tal
 Observer	Observatør
 Of the outer diameter, as laid fixed	Af den ydre diameter, fast forlagt
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Af den ydre diameter; rør bøjes med bøjninger på halvanden diameter
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Fra: dets huller og udskæringer udelades af boremønsteret og maskinernes programmer, laves i hånden eller findes allerede
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Fra: over et vejrår er solafskærmningen som indstillet i de timer, hvor solen skinner på arbejdsplanet, og hævet i de øvrige. Til: den forbliver som indstillet hele året
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Fra: urene går i den tidszone, grundens længdegrad ligger i. Til: det, de er foran UTC, indtastes, sommertid medregnet
 Offer it again	Tilbyd igen
