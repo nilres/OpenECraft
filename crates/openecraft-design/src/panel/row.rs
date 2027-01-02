@@ -75,7 +75,8 @@ fn laid(prj: &Project, e: &Enclosure, tags: &[String], moving: &[String], first:
         let along = carrier.and_then(|id| e.item(id)).filter(|c| c.kind.is_profile() && c.horizontal() == to.horizontal());
         if let (Some(first), Some(last)) = (out.first(), out.last()) {
             (it.x, it.y) = (first.x, first.y);
-            to.begin(&mut it, to.past(last, distance(prj, to, last, &it, gap)));
+            let start = to.past(last, distance(prj, to, last, &it, gap));
+            to.begin(&mut it, start);
             match along.filter(|c| c.kind == ItemKind::Rail) {
                 Some(rail) => it.seat_on(rail),
                 None => snap_to_rail(e, &mut it),
@@ -87,7 +88,8 @@ fn laid(prj: &Project, e: &Enclosure, tags: &[String], moving: &[String], first:
         }
         carried(e, &mut on, &it);
         while let Some(o) = others.iter().find(|o| meets(&on, &it, o)) {
-            to.begin(&mut it, to.past(o, distance(prj, to, o, &it, gap)));
+            let start = to.past(o, distance(prj, to, o, &it, gap));
+            to.begin(&mut it, start);
         }
         let mut seated = it.clone();
         snap_to_rail(e, &mut seated);
