@@ -100,7 +100,7 @@ pub static TABS: &[Tab] = &[
                 &[L(C::NewSchematicPage), S(C::NewPage), S(C::NewSubPage), S(C::NewSection), S(C::PageProperties), S(C::RenumberPages), S(C::SortPages), S(C::DuplicatePage), S(C::CopyPages), S(C::PastePages), S(C::DeletePage), S(C::MovePageUp), S(C::MovePageDown)],
             ),
             g("edit", tr_const!("Edit"), &[L(C::SelectTool), S(C::Undo), S(C::Redo), S(C::UndoRest), S(C::Delete), S(C::DeleteCompletely), S(C::Rotate), S(C::Mirror), S(C::BringToFront), S(C::BringForward), S(C::SendBackward), S(C::SendToBack), S(C::Align), S(C::Distribute), S(C::MoveBy)]),
-            g("find", tr_const!("Find"), &[L(C::Find), S(C::GoTo), S(C::CommandSearch), S(C::CommandLine), S(C::SelectAll)]),
+            g("find", tr_const!("Find"), &[L(C::Find), S(C::GoTo), S(C::CommandSearch), S(C::CommandLine), S(C::SelectAll), S(C::SelectSameType)]),
             g("navigators", tr_const!("Navigators"), &[S(C::PagesPane), S(C::DevicesPane), S(C::MessagesPane)]),
         ],
     },
@@ -193,7 +193,7 @@ pub static TABS: &[Tab] = &[
             g("terminals", tr_const!("Terminals"), &[L(C::TerminalStrips), S(C::NewTerminalStrip)]),
             g("plugs", tr_const!("Plugs"), &[L(C::Plugs)]),
             g("plc", tr_const!("PLC"), &[L(C::PlcOverview), S(C::PlcHardware)]),
-            g("parts", tr_const!("Parts"), &[L(C::PartSelection)]),
+            g("parts", tr_const!("Parts"), &[L(C::PartSelection), S(C::MonitoredParts)]),
             g("layout", tr_const!("Panel layout"), &[S(C::ShowInLayout), S(C::ShowIn3d)]),
             g("structure", tr_const!("Structure"), &[L(C::Structure)]),
             g("preplanning", tr_const!("Pre-planning"), &[L(C::Preplanning), S(C::SingleLine)]),
@@ -231,7 +231,7 @@ pub static TABS: &[Tab] = &[
             g("review", tr_const!("Review"), &[L(C::ReviewPane)]),
             g("languages", tr_const!("Languages"), &[L(C::ProjectLanguages), S(C::PdfInLanguage)]),
             g("options", tr_const!("Options"), &[L(C::Configurator)]),
-            g("tables", tr_const!("Tables"), &[L(C::TablesPane)]),
+            g("tables", tr_const!("Tables"), &[L(C::TablesPane), L(C::BillOfMaterials)]),
             g(
                 "management",
                 tr_const!("Management"),
@@ -307,10 +307,10 @@ pub static TABS: &[Tab] = &[
                 tr_const!("View"),
                 &[L(C::Layout3d), S(C::LayoutFloorPlan), S(C::LayoutFront), S(C::LayoutDoor), S(C::LayoutDoorInside), S(C::LayoutWalls), S(C::LayoutPlanes), S(C::LayoutFit), S(C::LayoutViews), S(C::ShowInSchematic)],
             ),
-            g("show", tr_const!("Show"), &[S(C::LayoutWires), S(C::LayoutDuctFill), S(C::LayoutNetwork), S(C::LayoutHeat), S(C::LayoutLineup), S(C::LayoutDoorOpen), S(C::LayoutFramesOpen), S(C::LayoutSite), S(C::LayoutBuilding), S(C::LayoutHideFrontWalls), S(C::LayoutHideCeiling), S(C::LayoutHidePvModules), S(C::LayoutSeeThroughPv), S(C::LayoutOpenDucts), S(C::LayoutSection), S(C::LayoutCoversOff), S(C::LayoutZones), S(C::LayoutPaperPlan), S(C::LayoutOpenWalls)])
+            g("show", tr_const!("Show"), &[S(C::LayoutWires), S(C::LayoutDuctFill), S(C::LayoutNetwork), S(C::LayoutHeat), S(C::LayoutLineup), S(C::LayoutDoorOpen), S(C::LayoutFramesOpen), S(C::LayoutSite), S(C::LayoutBuilding), S(C::LayoutHideFrontWalls), S(C::LayoutHideCeiling), S(C::LayoutHidePvModules), S(C::LayoutSeeThroughPv), S(C::LayoutHideHarnesses), S(C::LayoutOpenDucts), S(C::LayoutSection), S(C::LayoutCoversOff), S(C::LayoutZones), S(C::LayoutPaperPlan), S(C::LayoutOpenWalls)])
                 .icon(openecraft_ui::icons::Icon::Eye),
             g("site", tr_const!("Site"), &[S(C::LayoutPlotBoundary), S(C::LayoutReferencePoint), S(C::LayoutMeasure), S(C::LayoutMoveBuildings), S(C::LayoutEarthing)]),
-            g("production", tr_const!("Production"), &[L(C::LayoutNcData), S(C::LayoutReports), S(C::LayoutMountingPage), S(C::LayoutDrillingPage), S(C::LayoutModelViewPage), S(C::ModelViewSection), S(C::ModelViewExplode)]),
+            g("production", tr_const!("Production"), &[L(C::LayoutNcData), L(C::Machining), S(C::LayoutReports), S(C::LayoutMountingPage), S(C::LayoutDrillingPage), S(C::LayoutModelViewPage), S(C::ModelViewSection), S(C::ModelViewExplode)]),
         ],
     },
     Tab {
