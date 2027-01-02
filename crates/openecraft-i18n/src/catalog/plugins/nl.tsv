@@ -243,7 +243,6 @@ Connects two connection points with wires routed around symbols and other wires	
 Constraints of the panel layout	Voorwaarden van de kastindeling
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Kopieert een bibliotheekitem naar een andere norm dan General, zoals het project het nu oplost of uit een andere norm
 Copies function texts between the single-line diagram and the schematic where one side is empty	Kopieert functieteksten tussen het eenlijnschema en het schema waar één kant leeg is
-Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Kopieert elementen meerdere keren op een vaste afstand met de gegevens van hun apparaten (artikelen, kabels, klemmenstroken, PLC-kaarten); apparaten krijgen nieuwe aanduidingen, klemmen nieuwe nummers
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Kopieert elementen met de daarop gemonteerde elementen naar x / y op een vlak, ook van een andere behuizing; apparaten worden weggelaten (een apparaat wordt maar één keer geplaatst)
 Copies the translations of the system dictionary into the project dictionary for the lines missing in a target language	Neemt de vertalingen van het systeemwoordenboek over in het projectwoordenboek voor de regels die in een doeltaal ontbreken
 Copper bar cutting list	Zaaglijst koperrails
@@ -358,7 +357,8 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Apparaataanduidingen van de leden in plaatsvolgorde, gescheiden door komma's of spaties
 Device {} already exists; with merge, {} joins it	Apparaat {} bestaat al; met merge wordt {} ermee samengevoegd
 Device {} is not numbered: it is on a released page or not among the devices to number	Apparaat {} wordt niet genummerd: het staat op een vrijgegeven pagina of hoort niet bij de te nummeren apparaten
-Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Apparaten die het project al heeft: new (standaard; de kopieën zijn apparaten met eigen aanduidingen), keep (de gekopieerde functies komen bij het apparaat met dezelfde aanduiding) of later (eigen apparaten met een aanduiding zoals -K1? voor renumber_devices met only_open)
+Devices the project has already when they are pasted or copied: new (tags of their own, default), keep (the functions join the device of the same tag) or later (devices of their own with -K1?, to be numbered later)	Apparaten die het project al heeft wanneer ze worden geplakt of gekopieerd: new (eigen aanduidingen, standaard), keep (de functies komen bij het apparaat met dezelfde aanduiding) of later (eigen apparaten met -K1?, later te nummeren)
+Devices the project has already, by default as device_tags has it in paste: new (the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Apparaten die het project al heeft, standaard zoals paste van device_tags aangeeft: new (de kopieën zijn apparaten met eigen aanduidingen), keep (de gekopieerde functies komen bij het apparaat met dezelfde aanduiding) of later (eigen apparaten met een aanduiding zoals -K1? voor renumber_devices met only_open)
 Devices with parts that are phased out or discontinued, and their change to the successors	Apparaten met artikelen die uitlopen of niet meer leverbaar zijn, en hun omzetting naar de opvolgers
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Apparaten, draden, potentialen, kabels, klemmenstroken, PLC, kast, fluïdtechniek, elektrische berekeningen, structuur en vertalingen
 Diameter in mm	Diameter in mm
@@ -1963,6 +1963,7 @@ Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference,
 Unknown units: {} (mm, in or fraction)	Onbekende eenheden: {} (mm, in of fraction)
 Unknown usage {}: use used, unused or deprecated	Onbekend gebruik {}: gebruik used, unused of deprecated
 Unknown value for insertion: {} (number, later or empty)	Onbekende waarde voor insertion: {} (number, later of empty)
+Unknown value for paste: {} (new, keep or later)	Onbekende waarde voor paste: {} (new, keep of later)
 Unknown value for per: {} (connection or wire)	Onbekende waarde voor per: {} (connection of wire)
 Unknown vertical anchor: {}	Onbekend verticaal ankerpunt: {}
 Unknown way of opening: {}	Onbekende manier van openen: {}

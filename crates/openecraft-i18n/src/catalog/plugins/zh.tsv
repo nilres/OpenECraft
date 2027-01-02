@@ -239,7 +239,6 @@ Connects two connection points with wires routed around symbols and other wires	
 Constraints of the panel layout	柜体布局的约束
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	将库项复制到 General 以外的标准中，取项目当前解析到的版本或另一标准中的版本
 Copies function texts between the single-line diagram and the schematic where one side is empty	在单线图和原理图之间复制功能文本（仅当一侧为空时）
-Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	以固定距离多次复制元素及其设备的数据（部件、电缆、端子排、PLC 卡）；设备获得新标识符，端子获得新编号
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	将元素连同安装在其上的元素复制到某个面的 x / y 处，也可复制到其他机柜；设备会被省略（设备只放置一次）
 Copies the translations of the system dictionary into the project dictionary for the lines missing in a target language	将系统词典中的翻译复制到项目词典中，用于目标语言中缺少的行
 Copper bar cutting list	铜排下料清单
@@ -353,7 +352,8 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	成员的设备标识符，按位置顺序，以逗号或空格分隔
 Device {} already exists; with merge, {} joins it	设备 {} 已存在；使用 merge 可将 {} 并入其中
 Device {} is not numbered: it is on a released page or not among the devices to number	设备 {} 不会被编号：它位于已发布的页上，或不在要编号的设备之中
-Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	项目中已有的设备：new（默认；副本是具有自己标识符的设备）、keep（复制的功能归入具有相同标识符的设备）或 later（标识符如 -K1? 的独立设备，供 renumber_devices 配合 only_open 编号）
+Devices the project has already when they are pasted or copied: new (tags of their own, default), keep (the functions join the device of the same tag) or later (devices of their own with -K1?, to be numbered later)	粘贴或复制项目中已有的设备时：new（使用自己的新标识符，默认）、keep（功能归入具有相同标识符的设备）或 later（带 -K1? 的独立设备，稍后编号）
+Devices the project has already, by default as device_tags has it in paste: new (the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	项目中已有的设备，默认采用 device_tags 中 paste 的设置：new（副本是具有自己标识符的设备）、keep（复制的功能归入具有相同标识符的设备）或 later（标识符如 -K1? 的独立设备，供 renumber_devices 配合 only_open 编号）
 Devices with parts that are phased out or discontinued, and their change to the successors	使用即将停产或已停产部件的设备，以及其切换为后续部件的情况
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	设备、导线、电位、电缆、端子排、PLC、机柜、流体、电气计算、结构和翻译
 Diameter in mm	直径 (mm)
@@ -1937,6 +1937,7 @@ Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference,
 Unknown units: {} (mm, in or fraction)	未知单位：{}（mm、in 或 fraction）
 Unknown usage {}: use used, unused or deprecated	未知的使用状态 {}：请使用 used、unused 或 deprecated
 Unknown value for insertion: {} (number, later or empty)	insertion 的未知值：{}（number、later 或 empty）
+Unknown value for paste: {} (new, keep or later)	paste 的未知值：{}（new、keep 或 later）
 Unknown value for per: {} (connection or wire)	per 的未知值：{}（connection 或 wire）
 Unknown vertical anchor: {}	未知垂直锚点：{}
 Unknown way of opening: {}	未知的开启方式：{}

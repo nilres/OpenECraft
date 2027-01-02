@@ -693,6 +693,7 @@ Connection definition point: defines number, colour, cross-section and cable cor
 Connection point designations	连接点标识
 Connection points 1 and 2 are connected inside	连接点 1 和 2 在内部相连
 Connection points both have: {}	两者都有的连接点：{}
+Connection preview	连接预览
 Connection:	连接：
 Connections ({})	连接（{}）
 Connections / harness	连接 / 线束
@@ -729,11 +730,9 @@ Copies the saved workspaces, describes them, exports them one by one or puts a b
 Copies the selected projects into a folder, each stored as its original	将所选项目复制到一个文件夹，每个项目按其原始形式存储
 Copies the selection for the following I/O points of the card	为卡的后续 I/O 点复制所选内容
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	将页的选择（无选择时为当前页）以新 ID 复制到另一个已打开的项目，并按该项目的标准绘制；选择内容放到另一个项目窗口中显示的页（原理图页、概览页或图形页）上，位置与原页相同；也可以将页从页列表拖到另一个项目的窗口上。需要在单独的窗口中打开第二个项目（视图 › 窗口 › 在新窗口中打开项目…）
-Copies the selection several times; devices get new tags, terminals new numbers.	多次复制所选内容；设备获得新标识符，端子获得新编号。
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	将插件的符号复制到项目库中，由插入中心提供；之后项目无需插件即可绘制它们
 Copies to {}	复制到 {}
 Copper busbar system: click start and end point	铜母线系统：单击起点和终点
-Copy / cut / paste (devices get new tags)	复制 / 剪切 / 粘贴（设备获得新标识符）
 Copy as a new machine	复制为新机器
 Copy as new	复制为新项
 Copy built-in…	复制内置项…
@@ -919,6 +918,7 @@ Device properties	设备属性
 Device selection	设备选择
 Device tags ({} of {} change)	设备标识（{} / {} 个更改）
 Device tags, separated by commas	设备标识符，以逗号分隔
+Device tags…	设备标识符…
 Device {} exists: {} joins it with its functions, parts and places.	设备 {} 已存在：{} 将连同其功能、部件和位置并入该设备。
 Device {} with part {} placed in {}	设备 {0}（部件 {1}）已放入 {2}
 Device, terminal, wire and cable markers for marking software	用于标记软件的设备、端子、导线和电缆标记
@@ -1634,6 +1634,7 @@ Keep the identifying letters of each cable	保留每根电缆的标识字母
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	将密钥保存在系统的安全存储中；否则在编辑器关闭前有效
 Keep the luminaires on the ceiling	将灯具保留在天花板上
 Keep the numbers given	保留已分配的编号
+Keep the tags	保留标识符
 Keep the terminal designations	保留端子标识
 Keep the values	保留数值
 Keep their part	保留其部件
@@ -2026,6 +2027,7 @@ New sub-page	新建子页
 New subsection	新建子分节
 New swing frame	新建旋转框架
 New tag for {}	{} 的新标识符
+New tags	新标识符
 New terminal strip	新建端子排
 New terminal strip…	新建端子排…
 New title block	新标题栏
@@ -2465,6 +2467,8 @@ Paste pages adapted	调整后粘贴页
 Paste pages adapted…	调整后粘贴页…
 Paste rows	粘贴行
 Paste to number later	粘贴后稍后编号
+Paste with new tags	粘贴并使用新标识符
+Pasted devices the project has already get new tags, or what Device tags… sets for pasting	粘贴的设备如果在项目中已存在，将获得新标识符，或按“设备标识符…”中的粘贴设置处理
 Patches of sunlight	阳光斑
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	安装板上方电缆、管子或导线的路径：单击各拐点，双击或按 Enter 完成
 Path function text	路径功能文本
@@ -3372,6 +3376,7 @@ Table import failed: {}	表格导入失败：{}
 Tablet mode	平板模式
 Tag field	标识符字段
 Tag placed by hand	手动放置的标识符
+Tags to be numbered later (-K1?)	稍后编号的标识符 (-K1?)
 Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	从起始值起使用空闲编号；否则接在未编号部分的最大编号之后
 Take multi-line from the open page	从打开的页面获取多线
 Take off all plastic covers	拆下所有塑料盖板
@@ -3590,6 +3595,7 @@ The open project keeps its own number of undo steps: {}	打开的项目有自己
 The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	无法写入项目的操作日志，项目文件正在等待：等待您对最新文件格式的答复，或等待文件夹中的任务或合并结束。在此之前，更改仅保存在本程序的内存中。请保持程序打开；“保存”会说明文件在等待什么。
 The order of the terminals on the strip changes	端子排上端子的顺序会改变
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	查找项目库项的有序标准、各类型的列表，以及每个项及其标准和固定
+The other paste commands go before this setting.	其他粘贴命令优先于此设置。
 The page belongs to a switched-off option – read only	该页属于未激活的选项 – 只读
 The page has changed	页面已更改
 The page keeps this grid size; the other pages use yours	此页保留该栅格大小；其他页使用您的栅格大小
@@ -3605,6 +3611,7 @@ The part picture is no longer in the symbol	部件图片已不在符号中
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	部件数据库由所有项目共享。将部件分配给设备时，部件会被复制到项目中。
 The parts of {} have no open function to place	{} 的部件没有可放置的未用功能
 The parts take the project symbols their functions name along, for projects that lack them	部件会带上其功能所使用的项目符号，用于没有这些符号的项目
+The pasted devices are new ones with the next free tags, whatever the project sets for pasting	粘贴的设备是使用下一个可用标识符的新设备，不受项目粘贴设置的影响
 The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	粘贴的设备获得带问号的标识符 (-K1?)；由设备编号为其分配编号
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	粘贴的功能保留其设备标识符：它们归入具有相同标识符的设备，而不是成为新设备
 The plane C0 of its light distribution turns with it	其配光的 C0 平面随之转动
@@ -3985,6 +3992,7 @@ Wheel: zoom · drag: move · click on a room: its floor plan	滚轮：缩放 · 
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	滚轮：缩放 · 拖动：移动 · 单击房间：其平面图 · 拖动场地边界的角点
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	滚轮：缩放 · 右键单击：取消 · 图形捕捉到 0.5 mm，连接点捕捉到 4 mm 栅格
 When a symbol is placed	放置符号时
+When devices the project has already are pasted	粘贴项目中已有的设备时
 When it differs from the page	与该页不同时
 Where	位置
 Where it is on its way; drag to put it there by hand	它在行程中的位置；拖动可手动将其移到该处
@@ -3998,6 +4006,7 @@ Where the wire starts and ends: a connection point from the part data, one gener
 Where {} is used	{} 的使用位置
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	列是在每页重新开始，还是在项目或同一结构的页面上连续编号
 Which representation types refer to each other	哪些表示类型相互引用
+While a device is moved or placed, thin lines to the devices in the enclosure it is connected with	移动或放置设备时，用细线显示机柜中与其连接的设备
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	工具等待点时：以 mm 输入相对基点的 x y、相对上一点的 @dx dy 或 @长度<角度，或页面上的 !x y；效果同单击
 Who created the project on the project server and when; not the drawing author below	谁在何时在项目服务器上创建了该项目；不是下方的图纸作者
 Who deleted an object is shown once the changes are saved	保存更改后会显示是谁删除了对象

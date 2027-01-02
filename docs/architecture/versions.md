@@ -134,7 +134,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The mark of a symbol whose tag was adopted from its neighbour (`SymbolInst::adopted`, F04.4); without it the tag counts as typed.
 - Where a function looks for the tag it adopts (built-in property 568, `function.tag_search_direction`, F04.4); 0.1.8 keeps the value and does not read it.
 - A retired symbol (`UserSymbol::retired`, F05.4).
-- The tag a newly placed symbol gets (`DeviceTags::insertion`, F25.8), left out at its default.
+- The tags a newly placed symbol and a pasted device get (`DeviceTags::insertion`, `paste`, F25.8), left out at their default.
 - The functions a project keeps unplaced with their data (`ModelOptions::unplaced`, F04.12).
 - Whether a conductor runs through a current transformer in one piece (built-in property 569, `function.conductor_passes`, F06.10); 0.1.8 draws two connections.
 - Splices and line connectors, a function of a symbol of their own (`Func::Splice`, F06.10), which 0.1.8 cannot read, and the pairs of their connection points a conductor runs through uncut (built-in property 574, `function.continuous_points`).
@@ -281,6 +281,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The dimensions on the faces of an enclosure (`Enclosure::face_dimensions`) and the units the panel layout is shown in (`Layout::units`, left out for mm).
 - The saved views of the 3D view (`Layout::views`).
 - A saved view can name the setting that leaves the harnesses out (`layout_hide_harnesses` in `LayoutView::shown`, roadmap 2.42), which a build that does not know it passes over.
+- A saved view can name the setting that shows the connection preview (`layout_connection_preview` in `LayoutView::shown`, F16.2), which a build that does not know it passes over.
 - A cutout can be a slotted hole, a hexagon or an octagon, have a corner radius and be turned (`PanelItem::cutout`, F16.10), left out for a rectangle along the axes and a round one, or have the outline of its own corners (`PanelItem::outline`), left out for every other shape; 0.1.8 would cut a rectangle and drop it on a save.
 - An item whose holes and cutouts the machine does not make (`PanelItem::not_machined`, F26.1); 0.1.8 would make them and drop it on a save. The field is left out while the item has no setting of its own; false says that the machine makes them although the surface is made by hand.
 - The clearances of an item given by hand (`PanelItem::clearances`, F16.2), left out without one; 0.1.8 would check those of the part and drop them on a save.
