@@ -41,6 +41,7 @@ Approve	批准
 Approvers	审批人
 Archive	归档
 Area	区域
+As drawn	按绘制长度
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	与所有网站一样，提供本页面的服务器会收到您设备的 IP 地址以便作出响应。
 Aspect	方面
 At rest	初始状态
@@ -136,6 +137,7 @@ Connected to	连接到
 Connecting…	正在连接…
 Connection class	连接类别
 Connection class {} already exists	连接类别 {} 已存在
+Connection definition point	连接定义点
 Connection point	连接点
 Connection point {}	连接点 {}
 Connection points	连接点
@@ -485,6 +487,7 @@ Mounting layout	安装布局
 Mounting layout {}	安装布局 {}
 Mounting plate	安装板
 Mounting rail	安装导轨
+Multi-line	多线
 NC contact	常闭触点
 NO contact	常开触点
 Name	名称
@@ -580,6 +583,7 @@ Not a title block file: {}	不是标题栏文件：{}
 Not a valid part: {}	不是有效的部件：{}
 Not a valid rule set file: {}	不是有效的规则集文件：{}
 Not applicable	不适用
+Not imported	未导入
 Not in the schematic	不在原理图中
 Not passed	未通过
 Not placed	未放置
@@ -594,6 +598,7 @@ Number of cables	电缆数
 Number of down conductors (0: as many as the class needs for the walls)	引下线数量（0：按类别对墙体所需的数量）
 Number the sections 1, 2, 3 … on every level first	先在每一级将分节编号为 1, 2, 3 …
 Numbering schemes of the revision index	修订索引的编号方案
+Numbers the slots of the cards of a rack in the order of its table	按机架表格中的顺序为其卡件的插槽编号
 OK	OK
 Object	对象
 Off	关
@@ -672,7 +677,7 @@ Part picture	部件图片
 Part {}	部件 {}
 Partition	隔板
 Parts	部件
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	部件 (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	部件 (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	通过
 Password	密码
 Paste	粘贴
@@ -892,6 +897,7 @@ Signed in with Cloudflare Access	已使用 Cloudflare Access 登录
 Signed out	已注销
 Signing in…	正在登录…
 Simulation	仿真
+Single-line	单线
 Single-line / multi-line	单线 / 多线
 Single-line diagram	单线图
 Site	场地
@@ -968,9 +974,11 @@ The freestanding PV array {} stands outside the plot boundary	地面光伏阵列
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	眩光按假定座位评定：在网格上，坐姿，沿房间两轴方向看
 The glare rating UGR {} is above its limit of {}	眩光评级 UGR {} 超出其限值 {}
 The identifier must not be empty	标识符不能为空
+The line crosses no wire	该线未穿过任何导线
 The long side of the modules along the rows	组件长边沿行方向
 The macro needs a name	宏需要名称
 The month is 1 to 12 and the day one of that month	月份为 1 到 12，日期为该月中的一天
+The numbering scheme needs a name	编号方案需要名称
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	标注总宽度和总高度（顶视图中为深度；等轴测视图中不标注）
 The part number must not be empty	部件编号不能为空
 The plugin Project management is switched off	项目管理插件已关闭
@@ -980,6 +988,7 @@ The price refers to this many units	价格对应的单位数量
 The project changed: the simulation starts at rest again	项目已更改：仿真重新从初始状态开始
 The project has no circuits fed from the mains	项目中没有由电网供电的回路
 The project has no collected file {}	项目中没有已收集的文件 {}
+The project has no numbering scheme {}	项目中没有编号方案 {}
 The project name is empty	项目名称为空
 The reference drawing {} has no linked file	参考图纸 {} 没有关联文件
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	场地的参考点没有纬度和经度：无法确定太阳的位置
@@ -997,6 +1006,7 @@ Thickest sheet or bar, mm	最厚板材或铜排，mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	本页面不设置 Cookie，不使用跟踪，也不从其他服务器加载任何内容。
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	流体部件端口的螺纹或外径，例如 G1/4 或 8 mm：所有连接点共用一个，或按顺序为每个连接点各写一个，用分号分隔
 Thyristor, triac, transistor	晶闸管、双向晶闸管、晶体管
+Tightening torque	拧紧力矩
 Time	时间
 Time per drilling, punching or bending operation, s	每次钻孔、冲孔或折弯操作的时间，s
 Time per tool change, s	每次换刀时间，s

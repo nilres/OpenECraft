@@ -203,7 +203,7 @@ impl TableKind {
 }
 
 mod registry;
-pub use registry::{class_of, column_count, column_index, filter_rows, object_of, property_cell, property_cell_with, property_columns, rows_in, rows_with, PropColumn, ViewUnits};
+pub use registry::{cell_object, class_of, column_count, column_index, column_property, filter_rows, object_of, property_cell, property_cell_with, property_columns, rows_in, rows_with, PropColumn, ViewUnits};
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Row {
@@ -259,6 +259,9 @@ pub fn cored_for(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -
 #[allow(clippy::too_many_lines)]
 pub fn rows_of(prj: &Project, nl: &Netlist, open: &Netlist, connections: &[Connection], kind: TableKind) -> Vec<Row> {
     let mut out = Vec::new();
+    // What the lists of connections, pins and points show as connected; the inspection is of the closed circuits.
+    let drawn = matches!(kind, TableKind::Connections | TableKind::Terminals | TableKind::Plugs | TableKind::Plc).then(|| crate::netlist::as_drawn(prj, nl));
+    let nl = drawn.as_deref().unwrap_or(nl);
     match kind {
         TableKind::Devices => {
             let idx = Index::build(prj);
@@ -660,7 +663,7 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
             for &(pi, line) in net.wires.iter().filter(|_| matches!(column, 4..=7)) {
                 let pg = &mut prj.pages[pi];
                 let Some(w) = pg.wires.iter().find(|w| w.id == line) else { continue };
-                for c in pg.conn_defs.iter_mut().filter(|c| c.line == line && !c.hidden && c.lies_on(w)) {
+                for c in pg.conn_defs.iter_mut().filter(|c| c.line == line && !c.hidden && !c.number_only && c.lies_on(w)) {
                     if matches!(column, 6 | 7) {
                         let (cable, core) = given(w.cable.is_empty(), &c.cable, &c.core);
                         if c.cable != cable {
