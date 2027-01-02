@@ -12,9 +12,12 @@ use crate::params::{optional, param, Args, Kind, Param};
 use super::{add_ctx_commands, CtxSpec};
 use crate::{Ctx, Registry, Table};
 use crate::{Export, Info, Plugin, Text};
-use openecraft_core::manufacturing::{self as mf, bars, configurator, feedback, handoff, machine_file, machines, nc_files, post, program_names, strategy, strategy::NextTool, template, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
+use openecraft_core::manufacturing::{self as mf, bar_dxf, bars, configurator, feedback, handoff, machine_file, machines, nc_files, post, program_names, strategy, strategy::NextTool, template, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
 use openecraft_core::model::Project;
 use openecraft_core::production::{self, nc_dxf, nc_dxf::{NcDxf, ThreadCircle}};
+use openecraft_core::exporters::HARNESSES;
+use openecraft_formats::exporters::{source_of, WIRES, WIRES_IN};
+use openecraft_harness_formats::wire_record;
 use openecraft_core::panel::{self, Face};
 use openecraft_core::issue::{Issue, Severity};
 use openecraft_core::report_queries::Area;
@@ -60,9 +63,19 @@ impl Plugin for PanelManufacturing {
             .exporter("manufacturing_package", tr_const!("Manufacturing package (CNC programs, JSON)"), "json", |prj| {
                 serde_json::to_string_pretty(&handoff::package_all(prj)?).map_err(|e| e.to_string())
             })
+            .exporter_with("cnc_programs", tr_const!("CNC programs (ZIP)"), "zip", true, vec![optional("enclosure", Kind::Str, tr_const!("Enclosure (location, e.g. +CAB1; default: all)"))], |prj, _, a| {
+                Ok(Export::Binary(handoff::zip(prj, a.str("enclosure"))?))
+            })
             .exporter("copper_bar_program", tr_const!("Busbar machine program (CSV)"), "csv", |prj| {
                 let m = machines::get(prj, &prj.layout.manufacturing.bar_machine)?;
                 Ok(bars::program(prj, &m, None).0)
+            })
+            .exporter_with("copper_bar_dxf", tr_const!("Flat pattern of a copper bar (DXF)"), "dxf", false, vec![optional("bar", Kind::Str, tr_const!("Name or id of the copper bar (default: the only one of the project)"))], |prj, _, a| {
+                let bar = a.str("bar").map(str::trim).filter(|s| !s.is_empty());
+                Ok(Export::Text(bar_dxf::dxf(prj, bar_dxf::find(prj, bar)?)?))
+            })
+            .exporter_with("copper_bar_dxf_zip", tr_const!("Flat patterns of all copper bars (DXF, ZIP)"), "zip", true, vec![optional("enclosure", Kind::Str, tr_const!("Enclosure (location, e.g. +CAB1; default: all)"))], |prj, _, a| {
+                Ok(Export::Binary(bar_dxf::zip(prj, a.str("enclosure"))?))
             })
             .exporter_with("cnc_machine", tr_const!("CNC machine with its tools (JSON)"), "json", false, vec![optional("machine", Kind::Str, tr_const!("Machine id (default: the machine of the sheets)"))], |prj, _, a| {
                 let id = a.str("machine").map(str::trim).filter(|s| !s.is_empty()).unwrap_or(&prj.layout.manufacturing.sheet_machine);
@@ -307,6 +320,37 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: handoff_cmd,
     },
     CtxSpec {
+        name: "wire_export_status",
+        help: tr_const!("Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed"),
+        params: &[],
+        run: |c, _| wire_status(c.project()),
+    },
+    CtxSpec {
+        name: "mark_wires_exported",
+        help: tr_const!("Records the wires of a processing list as given to the wire machine, so that the next list with scope=new holds only what is new or changed"),
+        params: &[WIRES, HARNESSES, WIRES_IN, optional("date", Kind::Str, DATE)],
+        run: |ctx, a| {
+            ctx.edit(|prj| {
+                let an = openecraft_analysis::checked_analysis(prj);
+                let source = source_of(prj, a)?;
+                let n = wire_record::mark(prj, &an, source, a.str("date").unwrap_or(""))?;
+                Ok(json!({ "marked": n, "recorded": prj.layout.manufacturing.wire_exports.len() }))
+            })
+        },
+    },
+    CtxSpec {
+        name: "forget_exported_wires",
+        help: tr_const!("Takes the deleted and changed wires off the removal list, once the workshop has taken them out"),
+        params: &[optional("all", Kind::Bool, tr_const!("Forgets the whole record instead: every wire is new again"))],
+        run: |ctx, a| {
+            ctx.edit(|prj| {
+                let an = openecraft_analysis::checked_analysis(prj);
+                let n = wire_record::forget(prj, &an, a.flag("all"))?;
+                Ok(json!({ "forgotten": n, "recorded": prj.layout.manufacturing.wire_exports.len() }))
+            })
+        },
+    },
+    CtxSpec {
         name: "production_feedback",
         help: tr_const!("Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message"),
         params: &[param("text", Kind::Str, tr_const!("The feedback (CSV with header or JSON)"))],
@@ -405,7 +449,9 @@ fn set_machine(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         if a.flag("remove") {
             let m = &prj.layout.manufacturing;
-            if m.sheet_machine == id || m.bar_machine == id || m.face_machines.values().any(|x| *x == id) {
+            // Without its changes a built-in machine is still there for the faces it makes.
+            let built_in = machines::builtin().iter().any(|b| b.id == id);
+            if !built_in && (m.sheet_machine == id || m.bar_machine == id || m.face_machines.values().any(|x| *x == id)) {
                 return Err(tr_fmt!("Machine {} is in use", id));
             }
             let own = &mut prj.layout.manufacturing.machines;
@@ -946,6 +992,13 @@ fn handoff_cmd(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let (job, list) = handoff::release(prj, enc, a.str("date").unwrap_or(""))?;
         Ok(handoff::package(prj, Some(&job), &list))
     })
+}
+
+fn wire_status(prj: &Project) -> Result<Value, String> {
+    let an = openecraft_analysis::checked_analysis(prj);
+    let s = wire_record::status(prj, &an)?;
+    let removals: Vec<Value> = s.removals.iter().map(|(w, why)| json!({ "reason": why.key(), "wire": w.number, "cable": w.was_cable, "core": w.was_core, "from": w.was_from, "to": w.was_to, "cut_length_mm": w.cut_length, "exported": w.date, "id": w.id })).collect();
+    Ok(json!({ "new": s.new, "changed": s.changed, "exported": s.exported, "without_length": s.without_length, "removals": removals }))
 }
 
 fn status_json(prj: &Project) -> Vec<Value> {

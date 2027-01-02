@@ -16,12 +16,14 @@ use crate::ops::{self, Clip};
 use crate::routing;
 pub use crate::model::macro_box::{MacroBox, MadeBy};
 pub use change::{Changed, Keep, Overwritten};
+pub use schemes::Choice;
 use openecraft_i18n::{tr, tr_fmt};
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
 
 pub mod by_hand;
 mod change;
+pub mod schemes;
 
 /// FNV-1a fingerprint of a macro's content (its clip as JSON).
 pub fn fingerprint(clip: &Clip) -> u64 {
@@ -258,13 +260,15 @@ pub fn update_macro(prj: &mut Project, lib: &MacroLibrary, name: Option<&str>) -
     update_except(prj, lib, name, &BTreeSet::new())
 }
 
-/// [`update_macro`] leaving the boxes `held` as they are (their ids, or those of whole pages: locked by another
+/// [`update`] for the boxes of `choice` (of a macro, of an update scheme), leaving the boxes `held` as they are (their ids, or those of whole pages: locked by another
 /// user of a shared project), counted in [`Updated::held`]. With [`PROJECT`] among them the project does not take
-/// anew a macro whose boxes are all current.
-pub fn update_except(prj: &mut Project, lib: &MacroLibrary, name: Option<&str>, held: &BTreeSet<u64>) -> Updated {
+/// anew a macro whose boxes are all current. A macro whose boxes the scheme would part is refused ([`Choice::parted`]).
+pub fn update_except<'a>(prj: &mut Project, lib: &MacroLibrary, choice: impl Into<Choice<'a>>, held: &BTreeSet<u64>) -> Updated {
+    let choice = choice.into();
+    let parted = choice.parted(prj, lib);
     let mut res = Updated::default();
     let todo: Vec<(usize, u64)> =
-        all(prj).into_iter().filter(|(_, b)| name.is_none_or(|n| b.name == n) && state(prj, lib, b) != State::Current).map(|(i, b)| (i, b.id)).collect();
+        all(prj).into_iter().filter(|(i, b)| choice.takes(prj, lib, &prj.pages[*i], b) && state(prj, lib, b) != State::Current).map(|(i, b)| (i, b.id)).collect();
     let was = prj.component_classes.clone();
     for (pi, id) in todo {
         let Some(b) = prj.pages[pi].macro_boxes.iter().find(|b| b.id == id).cloned() else { continue };
@@ -280,6 +284,13 @@ pub fn update_except(prj: &mut Project, lib: &MacroLibrary, name: Option<&str>, 
         }
         if held.contains(&prj.pages[pi].id) || held.contains(&id) {
             res.held += 1;
+            continue;
+        }
+        if parted.contains(&b.name) {
+            let why = tr_fmt!("Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes", b.name);
+            if !res.refused.contains(&why) {
+                res.refused.push(why);
+            }
             continue;
         }
         match update_box(prj, lib, pi, &b, &m, &was, held) {
@@ -303,7 +314,7 @@ pub fn update_except(prj: &mut Project, lib: &MacroLibrary, name: Option<&str>, 
         return res;
     }
     // Not in place of one its standards decide on.
-    let taken = |m: &&Macro| name.is_none_or(|n| m.name == n) && crate::macros::kept(prj, &m.name).is_some() && crate::macros::of_standards(prj, &m.name).is_none();
+    let taken = |m: &&Macro| crate::macros::kept(prj, &m.name).is_some_and(|k| choice.takes_macro(k, m)) && crate::macros::of_standards(prj, &m.name).is_none();
     let mut newer = BTreeSet::new();
     for m in lib.macros.iter().filter(taken).collect::<Vec<_>>() {
         if all(prj).iter().all(|(_, b)| b.name != m.name || state(prj, lib, b) == State::Current) {

@@ -97,6 +97,20 @@ fn cross_reference_settings() {
     assert_eq!(x["contact_image_form"].as_str(), Some("cross"));
     assert!(run(&mut s, "set_cross_references", json!({ "contact_image_form": "table" })).is_err());
     assert_eq!(s.project().unwrap().xref.contact_image_form, openecraft_core::model::ContactImageForm::Cross);
+    // Roadmap F07.4: the format of the references.
+    let x = run(&mut s, "set_cross_references", json!({ "parentheses": true, "omit_same_page": true, "prefixes": { "overview": "O/", "report": null } })).unwrap();
+    assert_eq!((&x["parentheses"], &x["omit_same_page"], &x["row_first"], &x["differing_aspects"]), (&json!(true), &json!(true), &json!(false), &json!(false)));
+    assert_eq!(x["prefixes"], json!({ "overview": "O/" }));
+    assert!(run(&mut s, "set_cross_references", json!({ "prefixes": { "cellar": "x" } })).is_err());
+    assert!(run(&mut s, "set_cross_references", json!({ "prefixes": { "report": 1 } })).is_err());
+    assert_eq!(s.project().unwrap().xref.format.prefixes.len(), 1, "a refused setting changes nothing");
+    // Roadmap F07.1: the representation types that do not refer to each other.
+    let x = run(&mut s, "set_cross_references", json!({ "no_references": "single_line>multi_line, overview > multi_line, single_line>multi_line" })).unwrap();
+    assert_eq!(x["no_references"].as_str(), Some("single_line>multi_line,overview>multi_line"));
+    assert!(run(&mut s, "set_cross_references", json!({ "no_references": "single_line" })).is_err());
+    assert!(run(&mut s, "set_cross_references", json!({ "no_references": "single_line>panel_2d" })).is_err());
+    assert_eq!(s.project().unwrap().xref.unreferred.len(), 2, "a refused list changes nothing");
+    assert_eq!(run(&mut s, "set_cross_references", json!({ "no_references": "" })).unwrap()["no_references"].as_str(), Some(""));
 }
 
 #[test]
@@ -164,6 +178,15 @@ fn nailboard_of_the_demo_harness() {
     assert!(nb["branches"].as_array().unwrap().len() >= 2);
     assert!(nb["scale"].as_str().unwrap().starts_with("1:"));
     assert!(run(&mut s, "harness_nailboard", json!({ "harness": "-WH7" })).is_err());
+    assert!(nb.get("segments").is_none(), "a star");
+    // Changing a segment stores the topology, which the board follows then.
+    let t = run(&mut s, "harness_topology", json!({ "harness": "-WH1" })).unwrap();
+    let segment = t["segments"][0]["id"].as_str().unwrap().to_string();
+    run(&mut s, "set_harness_segment", json!({ "harness": "-WH1", "id": segment, "length": 777.0 })).unwrap();
+    let nb = run(&mut s, "harness_nailboard", json!({ "harness": "-WH1" })).unwrap();
+    let segments = nb["segments"].as_array().unwrap();
+    assert!(segments.iter().any(|x| x["segment"] == segment.as_str() && x["length"] == 777.0), "{nb}");
+    assert!(nb["branches"].as_array().unwrap().iter().all(|b| b["node"].as_str().is_some_and(|n| !n.is_empty())), "{nb}");
 }
 
 #[test]

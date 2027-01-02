@@ -189,6 +189,21 @@ commencent la structure d'une machine, d'une installation de procédé, d'une li
 fabrication, d'un réseau d'alimentation électrique ou d'un bâtiment avec des
 identifiants d'exemple.
 
+**Plusieurs identificateurs à la fois.** `rename_structure --levels_below false` renomme
+un identificateur et laisse les niveaux en dessous. `replace_in_structure` remplace un
+texte dans les identificateurs et leurs descriptions, `upper_case_structure` met les
+identificateurs en majuscules, et `paste_structure` définit des lignes copiées d'un
+tableur (identificateur, description) ; `--dry_run` liste seulement les changements. Les
+pages, les cadres de structure, les appareils, les câbles, les zones de travail et les blocs
+de rapport suivent, en une seule étape d'annulation. Un caractère non
+autorisé est refusé, et les identificateurs qui reçoivent le même texte n'en font plus
+qu'un seulement avec `--merge`. Un renommage qui donnerait à plusieurs pages le même nom
+complet est refusé et les nomme.
+Dans la gestion de la structure, *Modifier plusieurs identificateurs* fait de même : il
+montre d'abord ce qui change et ne réunit des identificateurs que si *Réunir les
+identificateurs qui reçoivent le même texte* est activé. Un renommage y a l'option *Avec
+les niveaux en dessous*.
+
 **Codes lettres.** *Gestion des identificateurs de structure › Codes lettres* choisit
 comment s'écrivent les lettres des repères d'appareil : IEC 81346-2:2009 avec une
 lettre (`-K1` relais, `-Q1` contacteur) ou deux lettres (`-KF1`, `-QA1`), IEC
@@ -290,6 +305,17 @@ propriétés `function.xref_display` et `device.xref_display`, qui prennent auss
 valeur de la définition de fonction ou du projet). *Jamais* omet aussi l'image de
 contacts d'une fonction principale et le renvoi d'un point d'interruption.
 Commandes : `set_cross_references --first_only`, `set_properties`.
+
+D'autres options écrivent les renvois *Entre parenthèses* (`(/3.4)`), avec la *Ligne avant la colonne* (`/3.B.4`),
+*Sans la page sur la même page* (`.4`) ou avec *Seulement les aspects différents d'une autre page* : sur une page de
+`=A1+CAB1`, une cible dans `=A1+CAB2` est alors `+CAB2/3.4`. *Préfixe selon le type de la page cible* donne aux
+renvois vers les vues d'ensemble, les rapports ou l'implantation d'armoire leur propre marque. Commandes :
+`set_cross_references --parentheses --row_first --omit_same_page --differing_aspects --prefixes`.
+
+*Quels types de représentation se renvoient l'un à l'autre* est un tableau des façons de dessiner une fonction : une
+case vide désactive les renvois des fonctions dessinées comme sa ligne (unifilaire, par exemple) vers celles
+dessinées comme sa colonne (multifilaire), dans ce sens seulement. Commande :
+`set_cross_references --no_references single_line>multi_line`.
 
 Les bobines et les relais thermiques dessinent leur image de contacts sous le symbole, à
 droite de ses points de connexion, de sorte qu'elle laisse libres les conducteurs de tous
@@ -524,6 +550,19 @@ position du curseur par rapport au point de base, et la vue suit le curseur quan
 quitte le volet de la page. Bouger ou appuyer la souris sur la page rend la page au
 pointeur ; F9 affiche ou masque le curseur. Les touches restent à un champ de texte qui a
 le clavier ; elles se changent dans *Fichier › Paramètres › Touches et gestes*.
+
+Quand plusieurs symboles sont sélectionnés, le volet *Propriétés* liste sous les autres cartes
+les propriétés que leurs appareils et leurs fonctions ont en commun, chaque liste avec un
+filtre et *Uniquement avec valeurs*. Une valeur partagée est montrée, *(plusieurs)* figure là
+où elles diffèrent, et une valeur héritée apparaît en pâle. Une saisie vaut pour tous en une
+seule étape d'annulation, ou pour aucun si l'un la refuse ; le bouton *Supprimer la valeur* à
+côté du champ supprime les valeurs de tous. Un champ vide ne change rien là où les valeurs
+diffèrent, et Échap abandonne ce qui a été tapé. Ce qui nomme un seul objet (désignation,
+numéro et étage de borne, adresse et voie API, conducteur) n'est pas listé. *Accueil ›
+Rechercher › Sélectionner le même type*, aussi dans le menu contextuel de la sélection, ajoute
+tout ce qui est du même type sur la page : mêmes symboles, fils, textes, formes du même genre ;
+les éléments d'un calque masqué ou verrouillé sont laissés de côté. Commande : `set_properties`
+avec `objects`.
 
 ## Textes
 
@@ -858,6 +897,14 @@ dans le projet qu'aucun point de connexion de potentiel ne porte encore ; faites
 glisser un dans la page (ou cliquez dessus, puis dans la page) pour le placer avec
 repère, adresse et désignations. Commande :
 `list_unplaced`.
+
+*Retirer de la page* (menu contextuel d'un symbole) conserve une fonction d'un appareil dans l'onglet
+*Non placés*, sous *Conservées avec leurs données* : repère, texte de fonction, points de connexion,
+propriétés et id restent, et un clic ou un glisser replace la même fonction. Les bornes, broches et
+points API restent avec leur bornier, connecteur ou carte. Les propriétés d'une fonction conservée se modifient une fois
+qu'elle est placée. Supprimer un symbole supprime toujours sa
+fonction. Commandes : `unplace_function`, `place_unplaced_function`, `create_unplaced_function`,
+`delete_unplaced_function`.
 
 La commande `list_placements` liste où un appareil apparaît : ses symboles sur les pages et
 ses éléments dans l'implantation d'armoire, chacun avec son type de représentation

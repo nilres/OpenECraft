@@ -68,6 +68,14 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   placer » avec leurs dimensions réelles issues des données d'articles (contacteur +
   bloc auxiliaire s'additionnent en profondeur, les borniers sont aussi longs que
   leurs bornes et leurs réserves) et accrochés sur les rails ; rotation, suppression.
+- Plusieurs appareils en une fois : Ctrl+clic ou Maj+clic les choisit dans la liste, *Placer
+  … appareils en rangée* prend tous ceux qu'elle montre (le filtre la réduit). Un clic pose
+  le premier et chaque autre à côté du précédent : dans la direction et avec l'*Écart*
+  réglés au-dessus de la vue (`R` tourne la direction), au-delà de ce qui gêne. Une rangée
+  suit le rail où se trouve le premier et finit avec lui ; à côté d'un rail elle finit avec
+  la face, et en travers de son rail elle n'a qu'un appareil. Ceux qui ne trouvent pas de
+  place restent à placer au clic suivant. Dans une salle, les appareils se placent un par un.
+  Commande : `place_devices_in_row`.
 - **Point d'accroche et point de montage.** Un élément glissé seul ou placé est tenu par l'un
   de ses points, le *point d'accroche* (rouge) : les bords et le milieu du clip de rail d'un
   appareil, les coins, les milieux des bords et le milieu de son dos, ou les perçages et les points d'accroche de son
@@ -590,6 +598,15 @@ chiffres, `-` et `_`, et il doit distinguer les armoires et les tôles. Si deux 
 avaient quand même le même nom, ou si Windows le réserve, une somme de contrôle est ajoutée et le plan
 le dit. Un numéro change quand une armoire ou une tôle est ajoutée ou supprimée avant lui. Un programme
 Heidenhain porte le même nom à l'intérieur, et un modèle l'a comme `{program}`.
+
+*Espace de montage › Usinage* ouvre l'usinage d'une armoire : chaque face usinée, chaque plan de montage
+et les barres de cuivre avec leur machine, leurs opérations, leur temps et leur programme CNC, et sous
+le tableau ce qui n'est pas fait comme dessiné, avec la raison. La machine d'une face se choisit dans le
+tableau. *Stratégie d'usinage* a les réglages de `machining_strategy`, *Machines et outils* les machines
+avec leurs outils, leurs exceptions, leur format de programme et leurs noms ; une machine modifiée est
+enregistrée avec *Appliquer*, en une seule étape d'annulation. L'icône d'une ligne enregistre son
+programme, *Enregistrer les programmes…* tous dans un fichier ZIP (l'export `cnc_programs`), et
+*Transmettre comme ordre* les enregistre comme ordre de fabrication.
 
 ## Câblage virtuel et taux de remplissage des goulottes
 

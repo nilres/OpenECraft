@@ -164,6 +164,18 @@ nothing is renumbered, and an identifier added later to a reordered level goes t
 use these aspects or letter codes are written in the file format 3. Templates start the structure of a machine, a process plant,
 a manufacturing line, a power supply system or a building with example identifiers.
 
+**Several identifiers at once.** `rename_structure --levels_below false` renames an
+identifier and leaves the levels below it. `replace_in_structure` replaces a text in
+the identifiers and their descriptions, `upper_case_structure` turns identifiers into
+upper case, and `paste_structure` defines rows copied from a spreadsheet (identifier,
+description); `--dry_run` only lists the changes. Pages, structure boxes, devices, cables,
+work areas and report blocks follow, in one undo step. A character that is not allowed is refused, and identifiers
+that get the same text become one only with `--merge`. A rename that would give several
+pages the same full name is refused and names them.
+In the structure management, *Edit several identifiers* does the same: it shows what
+changes before, and joins identifiers only when *Join identifiers that get the same text*
+is on. A rename there has the option *With the levels below*.
+
 **Letter codes.** *Structure management › Letter codes* chooses how the letters of
 the device tags are written: IEC 81346-2:2009 with one letter (`-K1` relay, `-Q1`
 contactor) or two letters (`-KF1`, `-QA1`), IEC 81346-2:2019 (`-SJ1` push button) or
@@ -255,6 +267,16 @@ without a value of its own takes its device's (the properties
 function definition or the project). *Never* also leaves out the contact image of a main
 function and the cross reference of an interruption point. Commands:
 `set_cross_references --first_only`, `set_properties`.
+
+Further switches write references *In parentheses* (`(/3.4)`), with the *Row before the column* (`/3.B.4`),
+*Without the page on the same page* (`.4`) or with *Only the differing aspects of another page*: on a page of
+`=A1+CAB1` a target in `=A1+CAB2` is then `+CAB2/3.4`. *Prefix by the kind of the target page* gives references to
+overviews, reports or the panel layout a mark of their own. Command:
+`set_cross_references --parentheses --row_first --omit_same_page --differing_aspects --prefixes`.
+
+*Which representation types refer to each other* is a table of the ways a function is drawn: a cleared box
+switches the cross references of functions drawn as its row (single-line, say) to those drawn as its column
+(multi-line) off, in that direction only. Command: `set_cross_references --no_references single_line>multi_line`.
 
 Coils and thermal overload relays draw their contact image below the symbol, right of
 its connection points, so that it stays clear of the conductors of all poles. *Contact
@@ -466,6 +488,17 @@ base point, and the view follows the cursor when it leaves the page pane. Moving
 pressing the mouse over the page gives the page back to the pointer; F9 shows or hides
 the cursor. The keys stay with a text field that has the keyboard; they can be changed in
 *File › Settings › Keys and gestures*.
+
+With several symbols selected, the *Properties* pane lists below the other cards the
+properties their devices and their functions have in common, each list with a filter and
+*With values only*. A value they share is shown, *(several)* stands where they differ, and an
+inherited value is shown pale. An entry goes to all of them as one undo step, or to none when
+one refuses it; the button *Remove the value* beside the field removes the values of all. An
+empty field changes nothing where the values differ, and Esc drops what was typed. What names
+a single object (designation, terminal number and level, PLC address and channel, core) is not
+listed. *Home › Find › Select same type*, also in the context menu of the selection, adds
+everything of the same type on the page: the same symbols, wires, texts, shapes of the same
+form; items on a hidden or locked layer are left out. Command: `set_properties` with `objects`.
 
 ## Texts
 
@@ -768,6 +801,12 @@ channels of PLC cards with a device description that have no input / output symb
 that no potential connection point carries yet; drag one into the page (or click it, then
 into the page) to place it with tag, address and designations. Command:
 `list_unplaced`.
+
+*Take off the page* (context menu of a symbol) keeps a function of a device in the *Unplaced* tab,
+under *Kept with their data*: tag, function text, connection points, properties and ID stay, and a
+click or a drag places the same function again. Terminals, plug pins and PLC points stay with their
+strip, plug or card. The properties of a kept function are edited once it is placed. Deleting a symbol still deletes its function. Commands: `unplace_function`,
+`place_unplaced_function`, `create_unplaced_function`, `delete_unplaced_function`.
 
 Where a device appears, the command `list_placements` lists: its symbols on the pages and
 its items in the panel layout, each with its representation type (`multi_line`,

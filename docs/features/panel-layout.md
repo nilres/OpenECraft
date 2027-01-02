@@ -60,6 +60,13 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   "devices to place" list with their real dimensions from the parts data (contactor +
   auxiliary block add up in depth, terminal strips are as long as their terminals and
   spares) and snapped onto rails; rotate, delete.
+- Several devices in one go: Ctrl+click or Shift+click chooses them in the list, *Place …
+  devices in a row* takes all it shows (the filter narrows it). One click puts the first one
+  down and each other one beside the one before it: in the direction and with the *Gap* set
+  above the view (`R` turns the direction), past what stands in the way. A row goes along the
+  rail the first one lies on and ends with it; beside a rail it ends with the face, and across
+  its rail it has only one device. Those that find no room stay to be placed with the next
+  click. In a room devices are placed one by one. Command: `place_devices_in_row`.
 - **Handle and mounting point.** An item dragged alone or placed is held by one of its
   points, the *handle* (red): the edges and the middle of the rail clip of a device, the
   corners, edge middles and middle of its back, or the drill holes and handles of its part. `A` takes the next
@@ -529,6 +536,14 @@ bars last); `{number:3}` has three digits. Beside them a name takes letters from
 same name, or Windows reserves it, a checksum is added and the plan names it. A number changes when an
 enclosure or a sheet before it is added or removed. A Heidenhain program holds the same name inside,
 and a template has it as `{program}`.
+
+*Layout space › Machining* opens the machining of an enclosure: every machined face, mounting plane
+and the copper bars with their machine, operations, time and CNC program, and below the table what is
+not made as drawn, with the reason. The machine of a face is chosen in the table. *Machining strategy*
+has the settings of `machining_strategy`, and *Machines and tools* the machines with their tools,
+exceptions, program format and names; a changed machine is stored with *Apply*, as one undo step. The
+icon of a row saves its program, *Save programs…* all of them in one ZIP file (the export
+`cnc_programs`), and *Hand off as a job* records them as a job of the production.
 
 ## Virtual wiring and duct fill levels
 

@@ -2,6 +2,7 @@
 (any)	(모두)
 (missing main function)	(주 기능 누락됨)
 (no part)	(부품 없음)
+- - closes a loop, not to scale	- - 루프를 닫음, 축척 아님
 // branch not to scale	// 분기가 실척이 아님
 1 · First circuit: push buttons and lamps	1 · 첫 번째 회로: 푸시 버튼과 표시등
 10 · Pump room	10 · 펌프실
@@ -23,6 +24,7 @@
 8 · Control cabinets in a line-up	8 · 나란히 배치된 제어반
 9 · Electrical room	9 · 전기실
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	PDF/A 문서에는 암호나 읽기 전용 출력을 사용할 수 없습니다
 A blind is lowered by 0 to 1 of its window	블라인드는 창문의 0~1만큼 내려집니다
 A checkpoint needs a name	체크포인트에는 이름이 필요합니다
 A column of a view has only a header, a format and a width	보기의 열에는 머리글, 형식 및 너비만 있습니다
@@ -31,6 +33,7 @@ A corner of the region lies more than {} mm from the origin	영역의 꼭짓점�
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	주광률은 0~100 % 사이입니다. 0은 용도의 값을 따릅니다
 A device tag must not be empty	장치 태그는 비워 둘 수 없습니다
 A fabric lets 0 to 1 of the light through, and its openings are at most that	직물은 빛의 0~1을 통과시키며, 개구부는 그 이하입니다
+A harness goes with the source harness, an enclosure with the source panel	하네스는 harness, 외함은 panel과 함께 지정합니다
 A harness or a cable accessory shows a tag other than the name of its device	하네스 또는 케이블 부속품이 장치 이름과 다른 태그를 표시합니다
 A let line is a variable, not an element	let 줄은 요소가 아니라 변수입니다
 A letter code has the letters A to Z only: {}	문자 코드에는 A부터 Z까지의 문자만 쓸 수 있습니다: {}
@@ -113,6 +116,7 @@ Align right	오른쪽 맞춤
 Align top	위쪽 맞춤
 All aspects (with product)	모든 측면(제품 포함)
 All devices of page {} are in the schematic already	{} 페이지의 모든 장치가 이미 회로도에 있습니다
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	연결된 파일이 프로젝트에 수집되지 않은 경우에도: 해당 파일은 제외됩니다 (기본값: 내보내기를 하지 않음)
 American wire gauge	미국 전선 규격(AWG)
 Ammeter	전류계
 Ammeter, reactive current	전류계, 무효 전류
@@ -124,6 +128,7 @@ An enclosure cannot be its own template	외함은 자신의 템플릿이 될 수
 An enclosure or panel item shows a tag other than the name of its device	외함 또는 패널 항목이 장치 이름과 다른 태그를 표시합니다
 An escape route has at least two points	피난 경로에는 점이 두 개 이상 있어야 합니다
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	피난 경로의 너비는 {}~{} mm입니다. 더 넓으면 개방 영역이거나 여러 경로입니다
+An export profile cannot keep a password: everyone who opens the project could read it	내보내기 프로필에는 암호를 저장할 수 없습니다. 프로젝트를 여는 모든 사람이 읽을 수 있습니다
 An observer has to stand in the floor plan of {}	관찰자는 {}의 평면도 안에 서 있어야 합니다
 An option cannot hide all pages	옵션으로 모든 페이지를 숨길 수는 없습니다
 An outline has 3 to {} corners, not {}	외곽선의 모서리는 3~{}개이며 {}개가 아닙니다
@@ -191,6 +196,7 @@ Bonding conductor {} refers to the unknown bonding point {}	본딩 도체 {}이(
 Bonding conductor {} – {} has no cross-section	본딩 도체 {} – {}에 단면적이 없습니다
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	본딩 도체 {} – {}의 단면적은 {} mm²이며, 최소 {} mm²가 필요합니다
 Bonding {}	등전위 본딩 {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	책갈피를 페이지 트리별(structure, 기본값) 또는 페이지 유형별 그룹(page_type)으로 정렬
 Both ends	양쪽 끝
 Bounce time	바운스 시간
 Brake (electromagnetic)	브레이크(전자식)
@@ -358,12 +364,14 @@ Conduit	전선관
 Connected	연결됨
 Connection definition point on page {} is not on a wire	페이지 {}의 연결 정의점이 전선 위에 있지 않습니다
 Connection list	연결 목록
+Connection path	연결 경로
 Connection point descriptions	연결 지점 설명
 Connection point {} is in more than one pair the current passes through	연결 지점 {}이(가) 전류가 통과하는 둘 이상의 쌍에 있습니다
 Connection point {} is not on the {} mm grid.	연결 지점 {0}이(가) {1}mm 그리드에 있지 않습니다.
 Connection point {} lies on another one.	연결 지점 {}이(가) 다른 연결 지점과 겹칩니다.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	페이지 {}의 연결 기호가 연결을 고리 모양으로 배선합니다: 연결의 기호가 장치에 필요한 것보다 많은 전선을 만듭니다
 Connection symbols	연결 기호
+Connection tracking	연결 추적
 Connection type	연결 유형
 Connection {}	연결 {}
 Connection {} has contradicting connection definition points	연결 {}에 서로 모순되는 연결 정의점이 있습니다
@@ -576,6 +584,7 @@ Door leaf {} (front view)	도어 날개 {}(정면도)
 Double socket outlet with PE	접지극 2구 콘센트
 Downstream	하위
 Downward shift of the connection point designations	연결 지점 명칭을 아래로 이동
+Downwards	아래로
 Drag chain	케이블 체인
 Drawing number	도면 번호
 Drill	드릴
@@ -641,6 +650,7 @@ Enclosure body	외함 본체
 Enclosure climate	외함 온도 관리
 Enclosure light	외함 조명
 Enclosure not found - choose another one in the page properties	외함을 찾을 수 없음 - 페이지 속성에서 다른 외함을 선택하세요
+Enclosure whose single wires are listed, e.g. +CAB1 (default: all)	단일 전선을 나열할 외함, 예: +CAB1 (기본값: 모두)
 Enclosures and panel items bound to the device of their tag	외함과 패널 항목을 태그의 장치에 연결했습니다
 Encoder	엔코더
 End bracket	엔드 브래킷
@@ -677,9 +687,11 @@ Escape route {}: {} m of it lie outside the rooms of its level or in furniture a
 Estimated	추정
 Every page and all data of the project	프로젝트의 모든 페이지와 모든 데이터
 Every page but the report pages; the report blocks stay to generate them again	보고서 페이지를 제외한 모든 페이지. 보고서 블록은 다시 생성할 수 있도록 유지됩니다
+Every wire of the list was exported already and has not changed since	목록의 모든 전선은 이미 내보내기되었으며 그 후 변경되지 않았습니다
 Excel workbook	Excel 통합 문서
 Exhaust {} open to the atmosphere (no silencer)	배기 {}이(가) 대기에 개방됨(소음기 없음)
 Explosion protection marking	방폭 표시
+Exported wires that were deleted or changed (CSV)	삭제되거나 변경된 내보낸 전선(CSV)
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	품목 마스터 데이터와 함께 부품 목록을 내보내고, ERP 번호, 가격, 재고 및 리드 타임을 가져옵니다
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	PCB 설계를 위해 장치와 점대점 연결을 내보내고, 구성 요소의 부품 할당과 설명을 가져옵니다
 Exports the engineering BOM (locations, devices, parts); imports item IDs, revisions and lifecycle states	엔지니어링 BOM(위치, 장치, 부품)을 내보내고, 품목 ID, 개정 및 수명 주기 상태를 가져옵니다
@@ -693,6 +705,7 @@ Fail-safe	페일 세이프
 Fan 1-phase	단상 팬
 Fan 3-phase	3상 팬
 Fan 3-phase, 6 terminals	3상 팬, 단자 6개
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	빠른 웹 보기: 전체 파일을 먼저 불러오지 않고 웹 서버에 있는 PDF의 페이지를 표시합니다
 Feeder 1	피더 1
 Feeder 2	피더 2
 Ferrule from	시작 쪽 페룰
@@ -780,6 +793,7 @@ Functional assignment (==)	기능 할당(==)
 Functional bonding	기능 등전위 본딩
 Furniture is at least 10 mm wide, deep and high	가구의 너비, 깊이, 높이는 최소 10 mm입니다
 Furniture stands between the floor and the ceiling at {} mm	가구는 바닥과 천장 사이 {} mm에 놓입니다
+Further part	기타 부품
 Further placement of	추가 배치의 기능
 Further reference designations	추가 참조 지정
 Fuse (NFPA)	퓨즈(NFPA)
@@ -1011,6 +1025,9 @@ Item ID	품목 ID
 Items from standards further down the list	목록 아래쪽 표준의 항목
 Items that no longer fit on their face: {}	더 이상 면에 맞지 않는 항목: {}
 Items without a counterpart in {}: {}	{}에 대응 항목이 없는 항목: {}
+Its material	해당 자재
+Its part and its material	해당 부품과 해당 자재
+Its part, without one its material	해당 부품, 부품이 없으면 해당 자재
 JIS (JIS C 0617)	JIS(JIS C 0617)
 Joule	줄
 Jumpers	점퍼
@@ -1070,6 +1087,7 @@ Limit switch NO (NFPA)	리밋 스위치 a접점(NFPA)
 Line reactor	라인 리액터
 Linear motor 3-phase	3상 리니어 모터
 Lines of the type {} are drawn dashed.	{} 유형의 선은 파선으로 그려집니다.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	프로젝트에 수집되지 않은 연결된 파일: {}. 먼저 수집하거나 해당 파일 없이 내보내세요 (skip_missing)
 List of values	값 목록
 Lists of devices outside the pages bound to the device of their tag	페이지 밖의 장치 목록을 태그의 장치에 연결했습니다
 Literal braces	중괄호(리터럴)
@@ -1106,6 +1124,7 @@ Macro {} has version {} and version {} (page {})	매크로 {}에 버전 {}와(�
 Macro {}: the macro changed since this box was placed. Update the box first	매크로 {}: 이 박스를 배치한 후 매크로가 변경되었습니다. 먼저 박스를 업데이트하세요
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	매크로 {}: 이 상자를 배치한 매크로가 프로젝트에 더 이상 없습니다. 먼저 상자를 업데이트하세요
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	매크로 {}: 이 상자를 배치한 매크로가 프로젝트에 더 이상 없습니다. 상자를 업데이트하면 대신 표준 {}의 매크로가 그려집니다
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	매크로 {}: 업데이트 스키마가 일부 박스만 선택하지만 프로젝트는 이름마다 매크로 하나만 유지합니다. 모든 박스를 업데이트하십시오
 Macros {} and {} have the same item number {}	매크로 {} 및 {}의 항목 번호가 같습니다: {}
 Magnetic sensor	자기 센서
 Magnetic trip current	순시 트립 전류
@@ -1274,6 +1293,7 @@ NO contact, on-delay KT (GOST)	a접점, 온 딜레이 KT(GOST)
 NO contact, on-delay TLR (JIS)	a접점, 온 딜레이 TLR(JIS)
 NO contact, timed closing (NFPA)	a접점, 지연 닫힘(NFPA)
 Nailboard {}	네일보드 {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	각 파일의 이름. 표제란의 자리 표시자 사용, 폴더 사이는 /, 예: {page.function}/{page.name} {page.description}; {prop:…}는 페이지 또는 프로젝트의 모든 속성 (기본값: 전체 페이지 이름)
 Name written as creator and editor	작성자와 편집자로 기록되는 이름
 Names building level {}, which the files do not have	파일에 없는 층 {}을(를) 가리킵니다
 Names enclosure {}, which the files do not have	파일에 없는 외함 {}을(를) 가리킵니다
@@ -1295,7 +1315,6 @@ No connection between {} and {}	{}와 {} 사이에 연결이 없습니다
 No devices to add to the single-line diagram	단선도에 추가할 장치가 없습니다
 No document embedded - choose a file in the page properties	포함된 문서 없음 - 페이지 속성에서 파일을 선택하세요
 No enclosure has a hole or a cutout	구멍이나 컷아웃이 있는 외함이 없습니다
-No enclosure in the panel layout yet.	패널 레이아웃에 아직 외함이 없습니다.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	케이블이 나갈 수 있는 면에 케이블 글랜드를 놓을 빈 자리가 없습니다: 자리를 만들거나 케이블 인입 플랜지를 추가하십시오
 No furniture and no task area {}	가구와 작업 영역 {} 없음
 No identifying letter for the device tag.	장치 태그의 식별 문자가 없습니다.
@@ -1312,12 +1331,14 @@ No option {}	옵션 {}이(가) 없습니다
 No page or page item with id {}	ID가 {}인 페이지 또는 페이지 항목이 없습니다
 No pin {} on plug {}	플러그 {1}에 핀 {0}이(가) 없습니다
 No plugs	플러그 없음
+No property of the file has the name of a property of the project: define one of that name, or assign them with map	파일의 어떤 속성도 프로젝트 속성의 이름과 같지 않습니다. 같은 이름의 속성을 정의하거나 map으로 할당하십시오
 No reference drawing {} on the page	페이지에 참조 도면 {}이(가) 없습니다
 No report block at or below {}	{} 이하에 보고서 블록이 없습니다
 No revision style with the ID {}	ID가 {}인 개정 스타일이 없습니다
 No revision style {}	리비전 스타일 {} 없음
 No room has luminaires or asks for light	조명기구가 있거나 빛이 요구되는 방이 없습니다
 No segment template named {}	이름이 {}인 세그먼트 템플릿이 없습니다
+No single wire is routed in the panel layout: place the devices and check the open wires	패널 레이아웃에 배선된 단일 전선이 없습니다: 기기를 배치하고 열린 전선을 확인하세요
 No subproject {}	하위 프로젝트 {}이(가) 없습니다
 No such page or level	해당 페이지 또는 층이 없습니다
 No such reference drawing on the page	페이지에 해당 참조 도면이 없습니다
@@ -1350,6 +1371,7 @@ Not actuated	작동 안 됨
 Not an Excel workbook (.xlsx)	Excel 통합 문서(.xlsx)가 아닙니다
 Not connected	연결되지 않음
 Not found	찾을 수 없음
+Not grouped	그룹화 안 함
 Not in the single-line diagram	단선도에 없음
 Not of the form the reader takes: {}	읽기가 받아들이는 형식이 아닙니다: {}
 Not reached	도달하지 못함
@@ -1471,6 +1493,7 @@ PCT loop {}: devices not in the schematic yet: {}	PCT 루프 {}: 아직 회로�
 PCT loops	PCT 루프
 PDF document	PDF 문서
 PDF document (bookmarks, linked cross references)	PDF 문서(책갈피, 링크된 상호 참조)
+PDF document with its linked documents (ZIP)	PDF 문서와 연결된 문서 (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM 문서 및 메타데이터(JSON)
 PE	PE
@@ -1532,6 +1555,7 @@ Page {}: its enclosure no longer exists	페이지 {}: 해당 외함이 더 이�
 Page {}: mounting layout pages stay in the main project	{} 페이지: 패널 레이아웃 페이지는 주 프로젝트에 남습니다
 Page {}: pages of the panel layout and of buildings stay in their project	{} 페이지: 패널 레이아웃 및 건물 페이지는 해당 프로젝트에 남습니다
 Page {}: unknown symbol {}	{} 페이지: 알 수 없는 심볼 {}
+Pages as PDF documents (ZIP)	페이지를 PDF 문서로 (ZIP)
 Pages of subproject {} cannot be taken out again	하위 프로젝트 {}의 페이지는 다시 반출할 수 없습니다
 Panel 1	패널 1
 Panel 2	패널 2
@@ -1555,6 +1579,7 @@ Part differs	부품이 다름
 Part note	부품 메모
 Part numbers	부품 번호
 Part numbers that differ only in case	대소문자만 다른 부품 번호
+Part {} has no position number in the bill of materials	부품 {}에 자재 명세서의 위치 번호가 없습니다
 Part {} is {} in the PLM system (used by {})	부품 {}은(는) PLM 시스템에서 {} 상태입니다({}에서 사용)
 Partial	부분
 Partition {}	격벽 {}
@@ -1564,6 +1589,9 @@ Passing NO contact, both directions	순간 a접점, 양방향
 Passing NO contact, on actuation	순간 a접점, 작동 시
 Passing NO contact, on release	순간 a접점, 복귀 시
 Passive components	수동 소자
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	PDF를 열기 전에 읽기 프로그램이 묻는 암호. 영어 키보드의 문자, 숫자, 기호 사용. 파일은 AES-256으로 암호화됨 (pdfa와 함께 사용 불가)
+Per manufacturer	제조업체별
+Per product group	제품 그룹별
 Performance level (PL)	성능 수준(PL)
 Permitted (s)	허용(s)
 Phase (L)	선도체(L)
@@ -1618,8 +1646,9 @@ Pollution degree	오염 등급
 Port size	포트 크기
 Port {} has more than {} cables	포트 {0}에 케이블이 {1}개를 초과합니다
 Port {} is connected more than once	포트 {}이(가) 두 번 이상 연결되어 있습니다
-Pos	위치
 Position (mm)	위치(mm)
+Position number {} of the bill of materials is given to several parts: {}	자재 명세서의 위치 번호 {}이(가) 여러 부품에 지정되어 있습니다: {}
+Position numbers of the bill of materials	자재 명세서의 위치 번호
 Position of the main function	주 기능의 위치
 Position switch NC	위치 스위치 b접점
 Position switch NC LS (JIS)	위치 스위치 b접점 LS(JIS)
@@ -1700,6 +1729,7 @@ Project property of the property database (by key)	속성 데이터베이스의 
 Project revision	프로젝트 개정
 Project symbols	프로젝트 심볼
 Proof test interval	보증 시험 주기
+Properties of an IFC file (.ifc)	IFC 파일의 속성 (.ifc)
 Prospective short-circuit current	추정 단락 전류
 Protection against electric shock: the measures and their components	감전 보호: 조치와 그 구성 요소
 Protection class	보호 클래스
@@ -1892,6 +1922,8 @@ Row without a key not taken: {}	키가 없는 행은 가져오지 않음: {}
 Row {} not found	행 {}을(를) 찾을 수 없음
 Row {}: no job	{}행: 작업 없음
 Row {}: unknown status {}	{}행: 알 수 없는 상태 {}
+Row {}: {}	{}행: {}
+Rows {} and {} have the same identifier {}	{}행과 {}행의 식별자가 같습니다: {}
 Rule check {}	규칙 검사 {}
 Rule checks	규칙 검사
 Rule set verification	규칙 세트 검증
@@ -1970,6 +2002,7 @@ Semiconductor contactor 3-pole	반도체 접촉기 3극
 Sending stopped and the master library was changed: {} cannot be written ({})	전송이 중지되었고 마스터 라이브러리가 변경되었습니다. {}에 쓸 수 없습니다({})
 Sensing distance	감지 거리
 Sensing principle	감지 원리
+Sensor	센서
 Sensor and measurement	센서 및 측정
 Sensor, measuring transducer	센서, 측정 변환기
 Sensors	센서
@@ -1982,6 +2015,8 @@ Setting range	설정 범위
 Setting range of the motor protection switch	모터 보호 스위치의 설정 범위
 Setting {} takes a single value, not a list or an object: its value is left out	설정 {}은(는) 목록이나 개체가 아닌 단일 값을 받습니다: 값은 생략됩니다
 Setting {} takes a whole number from {} to {}: {} is read as {}	설정 {}은(는) {}에서 {} 사이의 정수를 받습니다: {}은(는) {}(으)로 읽힙니다
+Several copper bars are named {}: use the id	이름이 {}인 동바가 여러 개 있습니다: ID를 사용하세요
+Several pages would have the same full name: {}. Rename or renumber them first	여러 페이지의 전체 이름이 같아집니다: {}. 먼저 페이지의 이름이나 번호를 바꾸세요
 Sheath colour	시스 색상
 Sheath material	시스 재질
 Shed roof	외쪽지붕
@@ -2092,6 +2127,7 @@ Station {} is not connected to bus {}	스테이션 {0}이(가) 버스 {1}에 연
 Station {}: bus system {} does not exist	스테이션 {0}: 버스 시스템 {1}이(가) 없습니다
 Steam	증기
 Steel, hot-dip galvanised	용융 아연 도금강
+Step no.	단계 번호
 Stock	재고
 Stock length (mm)	재고 길이(mm)
 Stop category	정지 범주
@@ -2217,6 +2253,7 @@ Terminal, square (CH)	사각 단자(CH)
 Termination (from)	마감(시작)
 Termination (to)	마감(끝)
 Text file	텍스트 파일
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	각 페이지 책갈피의 텍스트. 표제란의 자리 표시자 사용, 예: {sheet} {page.description}; {prop:…}는 페이지 또는 프로젝트의 모든 속성 (기본값: 전체 페이지 이름과 설명)
 Text sizes are heights of the capitals (ISO 3098)	텍스트 크기는 대문자 높이입니다 (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	기능에 다른 텍스트가 있어 추가 배치의 텍스트를 삭제했습니다: {}
 Texts of symbols that show a parameter of the placed symbol	배치된 심볼의 매개 변수를 표시하는 심볼 텍스트
@@ -2224,6 +2261,7 @@ The 3D macro {} comes from the standard {}: to change the project's own, remove 
 The DXF file contains nothing that can be imported	DXF 파일에 가져올 수 있는 내용이 없습니다
 The DXF file is incomplete: its end is missing	DXF 파일이 완전하지 않습니다: 끝이 없습니다
 The ID {} ({}) is used more than once	ID {} ({})이(가) 두 번 이상 사용되었습니다
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF를 읽고 인쇄하고 복사할 수 있지만 변경하거나 주석을 달 수 없음. 읽기 프로그램이 지키는 규칙이며 잠금은 아님 (pdfa와 함께 사용 불가)
 The PDF has no pages that can be read	PDF에 읽을 수 있는 페이지가 없습니다
 The PLC has no input or output {}	PLC에 입력 또는 출력 {}이(가) 없습니다
 The answer is OK, Not OK or Not applicable, not {}	답은 OK, 불합격 또는 해당 없음이어야 합니다. {}은(는) 아닙니다
@@ -2257,6 +2295,7 @@ The drawing of {} sheets is larger than the drawing area of the page: the option
 The embedded copy of the reference drawing is damaged	참조 도면의 포함된 사본이 손상되었습니다
 The embedded document {} is damaged	포함된 문서 {}이(가) 손상되었습니다
 The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Ø{}의 예외에는 드릴(펀칭기에서는 원형 펀치)이 필요합니다. T{}은(는) 해당하지 않습니다
+The export lacks the linked file {}: it is not collected in the project	내보내기에 연결된 파일 {}이(가) 없습니다. 프로젝트에 수집되지 않았습니다
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	내보내기 프로필 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	관찰자의 눈은 바닥에서 300 mm 이상, 천장 아래 {} mm에 있어야 합니다
 The file holds no symbols: export the symbol library itself in EPLAN	파일에 심볼이 없습니다. EPLAN에서 심볼 라이브러리 자체를 내보내십시오
@@ -2315,6 +2354,8 @@ The middle of the task area has to lie in the floor plan of {}	작업 영역의 
 The missing history of {} library items was added to the master library	라이브러리 항목 {}개의 누락된 기록이 마스터 라이브러리에 추가되었습니다
 The mounting plate of {} does not fit into {}	{}의 장착 플레이트가 {}에 맞지 않음
 The next free id is already in use	다음 사용 가능한 ID가 이미 사용 중입니다
+The node {} does not lie between two segments	노드 {}이(가) 두 세그먼트 사이에 있지 않습니다
+The node {} has connectors: its segments end there	노드 {}에 커넥터가 있어 세그먼트가 그곳에서 끝납니다
 The number of the simulation step is too large: {}	시뮬레이션 단계의 숫자가 너무 큽니다: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	개정 인덱스에 선택한 번호 매기기 구성표가 더 이상 프로젝트의 어느 표준에도 없어 적용되지 않습니다. 다른 것을 선택하거나 파일을 복원하십시오
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	종류 {}의 번호 체계는 표준 {}에서 왔으며, 목록에서 {}보다 아래에 있습니다
@@ -2337,12 +2378,14 @@ The pages were changed after the submission; submit the revision again	제출 �
 The pairs the current passes through name connection point {}, which the definition does not have	전류가 통과하는 쌍에 정의에 없는 연결 지점 {}이(가) 있습니다
 The part numbers {} differ only in case	부품 번호 {}은(는) 대소문자만 다릅니다
 The part {} belongs in {}	부품 {}은(는) {}에 있어야 합니다
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	PDF 암호는 영어 키보드의 문자, 숫자, 기호로 최대 127자입니다
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	도면의 실드 연결 끝이 케이블 설정과 다릅니다. 연결 목록은 도면을 따릅니다. 해결: 실드가 연결되는 각 끝에 케이블 실드 심볼을 배치하거나 케이블 실드의 끝 설정을 변경하세요.
 The plot boundary crosses itself	부지 경계가 자기 자신과 교차합니다
 The plot boundary encloses no area	부지 경계가 면적을 둘러싸지 않습니다
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	부지 경계가 다각형이 아닙니다: 자기 교차하거나 꼭짓점이 3개 미만입니다
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	플롯 프레임 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	플롯 스타일 테이블은 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
+The position numbers would go beyond {}: choose a smaller start or step	위치 번호가 {}을(를) 넘게 됩니다. 시작 또는 간격을 더 작게 선택하세요
 The program name is longer than {} characters	프로그램 이름이 {}자를 초과합니다
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	프로그램 이름 {}은(는) 첫 번째 프로그램의 이름과 같은 번호가 아닙니다. 끝을 숫자로 설정하십시오(rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	프로그램 이름 {}은(는) 이미 사용 중이거나 예약되었거나 너무 깁니다. 프로그램 이름은 {}입니다
@@ -2351,15 +2394,22 @@ The project does not have the macro {}: its macro library is needed to change th
 The project does not open: {}	프로젝트를 열 수 없습니다: {}
 The project folder holds a backup of {}: {}	프로젝트 폴더에 {}의 백업이 있습니다: {}
 The project folder is too large for the daily backup (more than {} MB)	프로젝트 폴더가 너무 커서 일일 백업을 만들 수 없습니다({} MB 초과)
+The project has no ID yet, by which its wires are recognised: save it first	프로젝트에 전선을 인식할 ID가 아직 없습니다: 먼저 저장하세요
+The project has no copper bars	프로젝트에 동바가 없습니다
+The project has no device of this tag	프로젝트에 이 기호의 장치가 없습니다
+The project has no linked files collected in it	프로젝트에 수집된 연결된 파일이 없습니다
 The project has no panel layout	프로젝트에 패널 레이아웃이 없습니다
 The project has no report blocks	프로젝트에 보고서 블록이 없습니다
+The project has several copper bars: name one	프로젝트에 동바가 여러 개 있습니다: 하나를 지정하세요
 The project has several enclosures: name one	프로젝트에 외함이 여러 개 있습니다: 하나를 지정하세요
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	이 프로젝트는 파일 형식 {}이며 더 새로운 버전의 OpenECraft로 작성되었습니다. 이 버전({})은 파일 형식 {}까지 열 수 있습니다. 열려면 OpenECraft를 업데이트하세요.
 The project is in the older file format {}: upgrade it first	프로젝트가 이전 파일 형식 {}입니다: 먼저 업그레이드하세요
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	프로젝트에 자재 명세서의 위치 번호가 있지만 번호가 없는 부품이 있거나 여러 부품의 번호가 같아서, 위치로 부품을 나타내는 목록이 모호합니다. 해결: 자재 명세서 창에서 번호가 없는 부품에 번호를 지정하거나 번호 중 하나를 변경하세요.
 The project name must not contain these characters: {}	프로젝트 이름에는 다음 문자를 사용할 수 없습니다: {}
 The project name must not end in a dot or a space	프로젝트 이름은 마침표나 공백으로 끝날 수 없습니다
 The project name must not start with a dot	프로젝트 이름은 마침표로 시작할 수 없습니다
 The property needs a name	속성에는 이름이 필요합니다
+The property of the file that holds the device tag, as Set.Name (default: that of an export of OpenECraft, else the tag or the name of the element)	장치 기호가 들어 있는 파일의 속성, Set.Name 형식 (기본값: OpenECraft 내보내기의 속성, 없으면 요소의 기호 또는 이름)
 The protective measure is SELV, PELV, electrical separation or none, not {}	보호 조치는 SELV, PELV, 전기적 분리 또는 없음이어야 합니다. {}은(는) 아닙니다
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	나란히 연결된 두 개의 자립형 외함에 설치된 펌프장: 부스바 시스템, 레일과 덕트, 도어 장치와 손잡이, 필터 팬, 조명, PE 바, 케이블 글랜드, 케이블 통로, 외함 기후 계산, 덕트 충전율 및 3D 라우팅.
 The record of the key {} has the ID {}	키 {}의 레코드 ID는 {}입니다
@@ -2383,6 +2433,7 @@ The scale must be greater than 0	축척은 0보다 커야 합니다
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	구역 [mill_lift]은(는) {x} 및 {y} 앞의 행에서 공구를 올리고 뒤의 행에서 내려야 합니다
 The section [{}] needs the placeholders {}	구역 [{}]에는 자리 표시자 {}이(가) 필요합니다
 The section needs a name	구역에는 이름이 필요합니다
+The segment {} has no length to split there	세그먼트 {}에는 그곳에서 분할할 길이가 없습니다
 The separator of join stays its first argument	join의 구분 기호는 첫 번째 인수로 유지됩니다
 The sides of the outline cross or touch each other	외곽선의 변이 서로 교차하거나 닿습니다
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	시뮬레이션이 {} s에서 단계 {} 중에 중단되었습니다: 회로와 PLC 프로그램이 계산할 것이 너무 많습니다. 더 짧게 기다리거나 PLC 사이클을 늘리세요
@@ -2396,10 +2447,13 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	템플릿에 구역이 없습니다
 The template is longer than {} characters	템플릿이 {}자를 초과합니다
 The template of {} has no section [{}]	{}의 템플릿에 구역 [{}]이(가) 없습니다
+The text to find must not be empty	찾을 텍스트는 비워 둘 수 없습니다
 The time of day is 0 to 24 hours	시각은 0~24시간입니다
 The time zone is -12 to 14 hours from UTC	시간대는 UTC 기준 -12~14시간입니다
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	표제란 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The turn or the corner radius is not a number	회전 또는 모서리 반경이 숫자가 아닙니다
+The update scheme needs a name	업데이트 스키마에는 이름이 필요합니다
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	업데이트 스키마 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 삭제하거나 표준을 목록에서 제거하십시오
 The view {} has no input named {}	보기 {}에 이름이 {}인 입력이 없습니다
 The wall zone and the distance of the points cannot be negative	벽 구역과 점 간격은 음수일 수 없습니다
 The weather file has {} of the 8760 hours of a year	기상 파일에는 한 해 8760시간 중 {}시간이 있습니다
@@ -2462,6 +2516,8 @@ Timer relay coil, on-delay	타이머 릴레이 코일, 온 딜레이
 Title block {} comes from standard {}, further down the list than {}	표제란 {}은(는) 표준 {}에서 왔으며, 목록에서 {}보다 아래에 있습니다
 Title blocks and report forms	표제란 및 보고서 양식
 To order	주문 필요
+To the left	왼쪽으로
+To the right	오른쪽으로
 Tonne	톤
 Tool number {} is used twice	공구 번호 {}이(가) 두 번 사용되었습니다
 Tool {} has no usable size	공구 {}에 사용할 수 있는 크기가 없습니다
@@ -2546,16 +2602,23 @@ Unknown kind of furniture: {}	알 수 없는 가구 종류: {}
 Unknown letter-code class: {}	알 수 없는 문자 코드 클래스: {}
 Unknown mounting point: {}	알 수 없는 장착점: {}
 Unknown object: {}	알 수 없는 개체: {}
+Unknown order of the bookmarks: {}	알 수 없는 책갈피 배열: {}
+Unknown placeholder {} in the file name	파일 이름에 알 수 없는 자리 표시자 {}이(가) 있습니다
+Unknown placeholder {} in the text of the bookmarks	책갈피 텍스트에 알 수 없는 자리 표시자 {}이(가) 있습니다
 Unknown revision	알 수 없는 개정
+Unknown scope {}, use all or new	알 수 없는 scope: {}, all 또는 new를 사용하세요
 Unknown settings level: {}	알 수 없는 설정 수준: {}
+Unknown source {}, use panel, harness or all	알 수 없는 source: {}, panel, harness 또는 all을 사용하세요
 Unknown symbol '{}'	알 수 없는 심볼 '{}'
 Unknown tool {}	알 수 없는 공구 {}
 Unknown type {}	알 수 없는 유형 {}
 Unknown use of a room: {}	알 수 없는 방의 용도: {}
 Unknown variable {}	알 수 없는 변수 {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	알 수 없는 확대/축소 {}: keep, page 또는 10~1600퍼센트
 Unused connection points	사용하지 않는 연결 지점
 Upper limit of the setting range	설정 범위의 상한
 Upstream	상위
+Upwards	위로
 User defined	사용자 정의
 User symbols	사용자 심볼
 Utilisation (%)	사용률(%)
@@ -2618,10 +2681,13 @@ Wearing part	소모품
 Weld stud	용접 스터드
 Weld studs	용접 스터드
 Wetted material	접액부 재질
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	페이지의 위치로 가는 링크가 표시하는 것: keep(뷰어의 배율, 기본값), page(전체 페이지) 또는 도면 크기의 백분율, 예: 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	유리의 오염이 남기는 주광은 0 초과 1 이하입니다
 What the floor plan sheets draw beside their rooms, such as legends and notes	평면도 시트가 방 옆에 그린 것, 예: 범례와 메모
 Where {} wires that end on a reference continue: no reference of the other sheet points back	참조에서 끝나는 전선 {}개가 이어지는 곳: 다른 시트에 되돌아오는 참조가 없습니다
+Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)	파일의 어떤 속성이 프로젝트의 어떤 속성을 채우는지: Set.Name=속성 키, 세미콜론으로 구분 (기본값: 프로젝트에 정의된 같은 이름의 속성)
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	다른 시트에서 어느 참조가 전선을 계속하는지: 참조 {}쌍을 순서대로 연결했습니다
+Which wires: all (default) or new, those no machine got yet or got otherwise (mark_wires_exported)	대상 전선: all(모두, 기본값) 또는 new(아직 어떤 기계에도 전달하지 않았거나 다르게 전달한 전선, mark_wires_exported)
 Who approved the last revision (review); {rev.2.approved_by}: the one before	마지막 개정 승인자(검토). {rev.2.approved_by}: 그 이전
 Whole drawing	전체 도면
 Width (mm)	너비(mm)
@@ -2631,6 +2697,7 @@ Wire colour GNYE is reserved for protective conductors ({})	전선 색상 GNYE�
 Wire colours and cross-sections	전선 색상 및 단면적
 Wire crossings and connections	전선 교차 및 연결
 Wire defaults	전선 기본값
+Wire end terminal	전선 단자
 Wire jumper	와이어 점퍼
 Wire list (panel routing)	전선 목록(패널 배선 경로)
 Wire marker	전선 마커
@@ -2640,6 +2707,7 @@ Wire refers to unknown connection class {}	연결이 알 수 없는 연결 클�
 Wire {} – {} changed after it was wired	전선 {} – {}이(가) 배선 후 변경되었습니다
 Wire {} – {} changed after one end of it was connected	전선 {} – {}이(가) 한쪽 끝을 연결한 후 변경되었습니다
 Wires at connection points	연결 지점의 전선
+Wires in the list: harness, panel (single wires of the panel layout) or all (default: harness, panel in a project without harnesses)	목록의 전선: harness, panel(패널 레이아웃의 단일 전선) 또는 all (기본값: harness, 하네스가 없는 프로젝트에서는 panel)
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	전선, 케이블 심볼, 연결 정의, 케이블 정의, 버스 연결, 필드 케이블을 태그의 케이블에 연결했습니다
 Wires, cables and tubes	전선, 케이블 및 튜브
 Wiring machine	전선 가공기
@@ -2651,6 +2719,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	열 중간, 독립형
 Within a suite, wall mounted	열 중간, 벽면 장착
 Within a suite, wall mounted, roof covered	열 중간, 벽면 장착, 지붕 덮음
+Without a node: {}	노드 없음: {}
 Word document	Word 문서
 Working line	작동 라인
 Workshop, fine work	작업장, 정밀 작업
@@ -2773,6 +2842,7 @@ suction	흡입
 supply	공급
 terminals {} – {}	단자 {} – {}
 the definition of the library symbol has other connection points	라이브러리 심볼의 정의에 다른 연결점이 있음
+the file does not state its unit, or one that is not read	파일에 단위가 없거나 읽지 않는 단위입니다
 the library symbol is not in the file	라이브러리 심볼이 파일에 없음
 the line has a control character	행에 제어 문자가 있습니다
 the macro names no library symbol for it	매크로에 라이브러리 심볼이 지정되어 있지 않음
@@ -2813,6 +2883,7 @@ yellow	노랑
 {} does not take these values	{}은(는) 이러한 값을 받지 않습니다
 {} does not take {} and {}	{}은(는) {} 및 {}을(를) 받지 않습니다
 {} duplicate ids renumbered	중복 ID {}개의 번호를 다시 매겼습니다
+{} elements have such properties and neither an ID nor a tag of a device	{}개 요소에 이러한 속성이 있지만 장치의 ID도 기호도 없습니다
 {} exists already: nothing was written over	{}이(가) 이미 있습니다: 아무것도 덮어쓰지 않았습니다
 {} expected at the end of the program	프로그램 끝에 {}이(가) 필요합니다
 {} expected instead of {}	{1} 대신 {0}이(가) 필요합니다
@@ -2826,9 +2897,11 @@ yellow	노랑
 {} from the right	{}(오른쪽에서)
 {} frozen routes changed their length	고정된 경로 {}개의 길이가 변경됨
 {} further placements repaired	추가 배치 {}개를 복구했습니다
+{} further values could not be taken	그 밖에 {}개 값을 가져올 수 없습니다
 {} has an unknown placeholder. Known are: {}	{}에 알 수 없는 자리 표시자가 있습니다. 사용 가능: {}
 {} has neither a light distribution nor a luminous flux	{}에 배광도 광속도 없습니다
 {} has no MTTFd, B10d, PL or PFHd	{}에 MTTFd, B10d, PL 또는 PFHd가 없습니다
+{} has no copper bars	{}에는 동바가 없습니다
 {} has no door or window {}	{0}에 문 또는 창 {1}이(가) 없습니다
 {} has no input or output {}	{}에 입력 또는 출력 {}이(가) 없습니다
 {} has no input {}	{}에 입력 {}이(가) 없습니다
@@ -2859,6 +2932,7 @@ yellow	노랑
 {} is joined with {}: the supply is grounded	{}이(가) {}와(과) 연결되어 있습니다: 전원이 접지되어 있습니다
 {} is neither the protective device nor a device of the circuit of {}	{}은(는) 보호 장치도 아니고 {} 회로의 장치도 아닙니다
 {} is no ID: an ID is a whole number of a client and a counter	{}은(는) ID가 아닙니다: ID는 클라이언트와 카운터로 이루어진 정수입니다
+{} is no assignment of the form Set.Name=property	{}은(는) Set.Name=속성 형식의 할당이 아닙니다
 {} is no cabinet: only cabinets have mounting planes	{}은(는) 외함이 아님: 외함에만 장착면이 있음
 {} is no luminaire for the ceiling	{}은(는) 천장용 조명기구가 아닙니다
 {} is no structure: enter it as =A1+CAB1	{}은(는) 구조가 아닙니다. =A1+CAB1 형식으로 입력하십시오
@@ -2905,6 +2979,7 @@ yellow	노랑
 {} placed properties converted to property keys	배치된 속성 {}개를 속성 키로 변환했습니다
 {} planned devices are not in the schematic yet	계획된 장치 {}개가 아직 회로도에 없습니다
 {} poles	{}극
+{} properties are lists, tables or other kinds that are not read	{}개 속성은 목록, 표 또는 읽지 않는 다른 종류입니다
 {} regions were left out: a region cannot belong to a model option	영역 {}개를 제외했습니다: 영역은 모델 옵션에 속할 수 없습니다
 {} report references converted to report names	보고서 참조 {}개를 보고서 이름으로 변환했습니다
 {} revision lines of library items could not be written to the history of the project folder and were given up	라이브러리 항목의 개정 줄 {}개를 프로젝트 폴더의 기록에 쓸 수 없어 버렸습니다

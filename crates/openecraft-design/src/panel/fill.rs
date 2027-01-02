@@ -176,7 +176,8 @@ pub fn duct_runs(wiring: &[RoutedWire], contents: &[DuctContent]) -> std::collec
                 through.entry((ei, r.duct)).or_default().insert(wi, diameter);
             }
         }
-        for (ei, r) in w.bundled.iter().flat_map(|b| &b.runs) {
+        // The cable of a core counts as a whole, with the contents.
+        for (ei, r) in w.bundled.iter().filter(|_| w.cable.is_empty()).flat_map(|b| &b.runs) {
             runs.entry((*ei, r.duct)).or_default().push(Stretch { from: r.from, to: r.to, area });
             through.entry((*ei, r.duct)).or_default().insert(wi, diameter);
         }

@@ -231,6 +231,11 @@ pub fn scheme_of(prj: &Project, card: &str) -> Scheme {
     station_of(prj, card).map(|s| s.scheme).unwrap_or_default()
 }
 
+/// The scheme a new station gets: the project's setting.
+pub fn default_scheme(prj: &Project) -> Scheme {
+    Scheme::parse(&crate::settings::resolve(prj, crate::settings::PLC_SCHEME).0).unwrap_or_default()
+}
+
 /// Address of channel `n` of a card in the scheme of its station.
 pub use crate::model::plc_hw::{card_address, sub_address, sub_word_address};
 
@@ -462,13 +467,15 @@ pub fn auto_configure(prj: &mut Project, cables: bool) -> AutoResult {
         let (kind, base) = if d.kind == ModuleKind::Cpu { (StationKind::Controller, "PLC") } else { (StationKind::IoDevice, "IO") };
         let name = next_name(prj, base);
         let id = prj.new_id();
-        prj.plc.stations.push(Station { id, name, kind, tag: tag.into(), device: d.id.clone(), ..Default::default() });
+        let scheme = default_scheme(prj);
+        prj.plc.stations.push(Station { id, name, kind, scheme, tag: tag.into(), device: d.id.clone(), ..Default::default() });
         res.stations += 1;
     }
     if prj.plc.stations.is_empty() && !cards.is_empty() {
         let name = next_name(prj, "PLC");
         let id = prj.new_id();
-        prj.plc.stations.push(Station { id, name, device: "GEN.CPU-PN".into(), ..Default::default() });
+        let scheme = default_scheme(prj);
+        prj.plc.stations.push(Station { id, name, scheme, device: "GEN.CPU-PN".into(), ..Default::default() });
         res.stations += 1;
     }
     if !prj.plc.stations.iter().any(|s| s.kind == StationKind::Controller) {

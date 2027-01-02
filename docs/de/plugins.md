@@ -140,6 +140,8 @@ ein Bibliotheksabgleich übernimmt sie aus der Stammbibliothek der Firma (`set_l
 `sync_library`), und auf der Kommandozeile finden `import_into` und `export` auch eines der Stammbibliothek, das dem
 Projekt fehlt (das des Projekts mit demselben Namen, sein eigenes oder das einer seiner Normen, hat Vorrang). Auch eine Norm des Projekts kann sie enthalten. Ein Ordner eines älteren
 Layouts hält sie bis zum nächsten Speichern in seinem Index.
+Ein leeres `style` oder `since` des Profils zählt (der eingebaute Stil, die letzte freigegebene Revision), ein leeres
+`page` bedeutet alle Seiten auch im Editor, der sonst die geöffnete Seite angibt; andere Optionen ohne Wert entfallen.
 
 Die Zeichnungsexporte PDF, SVG, HTML, DXF und DWG nehmen eine eigene Revisionsmarkierung:
 `style` (ein Revisionsstil des Projekts über seinen Namen; leer: der eingebaute) und `since`
@@ -273,7 +275,8 @@ die ohne Symbol, nach Station und Baugruppenträger, und eine Zeile für eine Ka
 `plug.potential`, `plug.core`, `plug.function_text`, `plug.location`, `plug.counterpart`, `plug.placed`) ist die Liste dieses Bereichs und gibt dem Steckerfenster seine Spalten, wobei Formeln wie ein `filter` diese Namen eines Objekts lesen können (`plug.side = "female" and plug.placed`), und `unplaced` (Wurzel
 `unplaced`: freie Kanäle, Funktionen der Artikel und definierte Potenziale ohne Symbol; `unplaced.kind`,
 `unplaced.device`, `unplaced.title`, `unplaced.label`, `unplaced.symbol`) die des Bereichs Nicht platziert und des
-Einfügezentrums; jede ihrer Zeilen ist das Objekt
+Einfügezentrums; `harness_items` (Wurzel `harness_item`: jeder Kabelbaum mit seinen Steckern, Leitungen, Schutzelementen, Befestigungen und Artikeln; `harness.tag`, `harness.kind`, `harness.name`, `harness.text`, `harness.part`, `harness.location`, `harness.number`, `harness.color`,
+`harness.cross_section`, `harness.length`, `harness.count`) ist die des Kabelbaum-Navigators, ihre Zeilen sind die Objekte `place:harness_<kind>:<tag>:<designation>`; jede ihrer Zeilen ist das Objekt
 `place:<kind>:<tag>:<designation>`, vor und nach dem Platzieren dasselbe. Ein Projekt
 hält eigene Ansichten (`forms.view_defs`), die `define_view` speichert und `delete_view`
 löscht; das Umbenennen einer Eigenschaft schreibt ihre Formate um, die sie lesen. `Plugins::views_of(&prj)` listet die Ansichten der Plugins, dann die des Projekts
@@ -508,7 +511,7 @@ CLI gibt einem älteren Editor diese Merkmale nicht.
 | `{"method": "events", "event": "changed", "since", "events": [{"revision", "pages", "enclosures", "areas", "everything", "steps", "objects"}]}` | beliebige Antwort; ein `error` kommt mit dem nächsten Ereignis, und die Ereignisse werden mit der nächsten Anfrage erneut gesendet |
 | `{"method": "before_removal", "name", "removed": {"<object>": [<id>, …]}, "project"}` | `{"refuse": "…"}`, wenn die Objekte nicht gelöscht werden dürfen, sonst etwas anderes |
 | `{"method": "apply", "name", "params": {…}, "project"}` | `{"records": [{"id", "kind", "fields": {…}}], "deleted_records": [<id>, …], "project": {…}, "result": <any JSON>}` – Änderungen an Datensätzen seiner Arten und, wenn es mehr geändert hat, das Projekt; alles optional |
-| `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content", "changed": [{"from", "to"}]}` (Text; `changed` optional: die Namen, die das Plugin geändert hat, weil das Ziel sie nicht annimmt, wie es `accepts` von `describe` angibt (`{"extra": "_", "replacement": "_", "unicode", "max_len", "no_leading_digit", "collapse"}`); die Frontends zeigen sie an; `params` enthält, was das Frontend übergeben hat: nach Konvention `page`, der Name einer Seite, und `file`, der Dateiname; `charset`, die Zeichen eines Exportprofils, an einen Exporter mit `accepts`) |
+| `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content", "changed": [{"from", "to"}], "left_out": ["…"]}` (Text; `changed` optional: die Namen, die das Plugin geändert hat, weil das Ziel sie nicht annimmt, wie es `accepts` von `describe` angibt (`{"extra": "_", "replacement": "_", "unicode", "max_len", "no_leading_digit", "collapse"}`); die Frontends zeigen sie an; `params` enthält, was das Frontend übergeben hat: nach Konvention `page`, der Name einer Seite, und `file`, der Dateiname; `charset`, die Zeichen eines Exportprofils, an einen Exporter mit `accepts`; `left_out` (optional) sagt in Sätzen, was der Datei fehlt, was die Frontends ebenfalls anzeigen) |
 | `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` ist der Inhalt der Datei, base64-kodiert; `left_out` (optional) sagt in Sätzen, was die Datei enthält und das Projekt nicht; ein Element einer Seite (oder eine Seite), das sich nicht lesen lässt, wird ausgelassen und ebenfalls dort genannt, ein Projekt, das sich ohne seine Seiten nicht lesen lässt, wird abgelehnt |
 | `{"method": "import_notes", "name", "data": "<base64>"}` | `{"notes": ["…"]}` – nur bei einem Importer, der mit `"notes": true` beschrieben ist: was über die Datei zu wissen ist, bevor sie importiert wird, in Sätzen; auf einen Satz können Zeilen mit Einzelheiten folgen (nach `\n`), die der Editor darunter auflistet |
 | `{"method": "merge", "name", "params": {…}, "data": "<base64>"}` | `{"system": "…", "records": [{"kind": "device", "foreign": "…", "key": "…", "fields": {"description": "…", "part": "…"}, "source": {"<column>": "…"}}], "left_out": ["…"]}` – nur an einen Merger gestellt, der unter `mergers` steht; `source` (optional): die Spalten des Datensatzes, wie die Datei sie nennt, von einem Importschema gelesen; `left_out` (optional) wie bei `import`; ein Datensatz, dessen `kind` nicht `device` ist, wird als mehrdeutig gelistet und nicht importiert |
@@ -1062,7 +1065,9 @@ Querschnitt des Kabels). `unused_cores` listet die Adern eines Kabels, die keine
 Reihenfolge; ohne sie die Kabelartikel mit mindestens dem Querschnitt des Kabels, der nächstliegende
 und dann die wenigsten Adern zuerst): den ersten mit genug Adern
 für die benutzten Adern und `spares`; eine Ader, deren Bezeichnung der Artikel nicht hat, nimmt
-eine freie. `generate_lines` erzeugt für jedes Gerätepaar, dessen Verbindungen kein Kabel haben,
+eine freie. `reassign_cores` legt die Verbindungen eines Kabels auf Adern ihrer Art, Farbe und ihres Querschnitts
+(`all`, `dry_run`) und nennt in `not_fitting` die, zu denen keine Ader passt. `generate_lines` erzeugt für jedes
+Gerätepaar, dessen Verbindungen kein Kabel haben,
 ein Kabel mit dem nächsten freien BMK und einer Ader je Verbindung (die angegebenen
 `connections`, sonst die zwischen Geräten verschiedener Einbauorte, die in keinem Kabelbaum sind), mit `dry_run`. Die Prüfung
 `core_count_mismatch` meldet ein Kabel, dessen Aderzahl von den Adern seines Artikels abweicht.
@@ -1136,7 +1141,7 @@ SPS-Kanäle (F10.2): `set_plc_point` setzt auch die Kanalbezeichnung eines Ansch
 
 Sicherheitskanäle, Versorgungsanschlüsse und Übernahme des Kennzeichens (F10.2): Die fehlersicheren Anschlüsse einer Karte (Signaltyp `F-DI` oder `F-DO` oder die Eigenschaft `plc.fail_safe`) mit gleicher Kanalbezeichnung sind ein Sicherheitskanalpaar, dessen einer Anschluss der aktive ist (`set_plc_point` `active`, die Eigenschaft `plc.active_channel`); `get_plc_points` gibt `fail_safe` und `active` aus. `terminal_strips_and_plc` meldet ein Paar ohne aktiven Anschluss oder mit mehreren; die Anschlüsse eines Paars teilen ihre symbolische Adresse, die kein anderer Anschluss und kein anderes Paar verwenden darf. Ein Versorgungsanschluss (`power_supply`) ohne eigene Kanalbezeichnung zeigt den Kanal des nächsten E/A-Anschlusses seiner Karte über ihm auf seiner Seite. Ein einzelner SPS-Anschluss übernimmt beim Platzieren die Karte der Gerätebox, in der er liegt, dann die des SPS-Symbols in der Suchrichtung der Seite (`page.search_direction`, `project.search_direction`), dann die zuletzt platzierte Karte.
 
-Symbolische Adressen (F10.6): Ein SPS-Anschluss hat drei symbolische Adressen. Die eingegebene (`symbolic` von `set_plc_point`, die Eigenschaft `plc.symbolic`) geht der ermittelten vor; angezeigt wird die eingegebene, sonst die ermittelte, und die Exporte der Symboltabelle, die SPS-Auswertungen und die Prüfung doppelt verwendeter symbolischer Adressen nehmen die angezeigte. Mit der Projekteinstellung `project.plc_symbolic_automatic` (`set_setting`) ermittelt die Zielverfolgung sie: das Kennzeichen des Geräts, zu dem die Verbindung des Anschlusses über Klemmen und Stecker führt, sonst die zuletzt erreichte Klemme oder den Stecker. Mit `project.plc_symbolic_fallback` erhält ein Anschluss, dessen Suche nichts findet, seine Adresse. `target_search: false` (die Eigenschaft `plc.no_target_search`) überspringt die Suche, sodass der Ersatz gilt. `get_plc_points` gibt `symbolic` (die angezeigte), `symbolic_entered` und `symbolic_determined` aus.
+Symbolische Adressen (F10.6): Ein SPS-Anschluss hat drei symbolische Adressen. Die eingegebene (`symbolic` von `set_plc_point`, die Eigenschaft `plc.symbolic`) geht der ermittelten vor; angezeigt wird die eingegebene, sonst die ermittelte, und die Exporte der Symboltabelle, die SPS-Auswertungen und die Prüfung doppelt verwendeter symbolischer Adressen nehmen die angezeigte. Mit der Projekteinstellung `project.plc_symbolic_automatic` (`set_setting`) ermittelt die Zielverfolgung sie: das Kennzeichen des Geräts, zu dem die Verbindung des Anschlusses über Klemmen und Stecker führt, sonst die zuletzt erreichte Klemme oder den Stecker. Mit `project.plc_symbolic_fallback` erhält ein Anschluss, dessen Suche nichts findet, seine Adresse. `target_search: false` (die Eigenschaft `plc.no_target_search`) überspringt die Suche, sodass der Ersatz gilt. `get_plc_points` gibt `symbolic` (die angezeigte), `symbolic_entered` und `symbolic_determined` aus. Ein Eingang sucht einen Sensor, Schalter oder Kontakt und übergeht Aktoren, ein Ausgang umgekehrt, außer `project.plc_targets_alike` ist eingeschaltet. Eine neue Station erhält das Adressschema aus `project.plc_scheme` (`siemens`, `iec` oder `rockwell`), wenn keines angegeben ist (F10.9). Der Editor zeigt diese Einstellungen unter *Einstellungen › SPS*. Eine symbolische Adresse kann in einem benutzerdefinierten Datentyp des SPS-Programms liegen: `udt_name` und `udt_type` von `set_plc_point` (die Eigenschaften `plc.udt_name` und `plc.udt_type`, ohne Punkt). `get_plc_points` gibt die ganze Adresse als `symbolic_full` aus (`Motor1.Start`); sie muss in ihrem Adressraum eindeutig sein und benennt die Variablen der Exporte.
 
 Adressbereiche (`areas` eines Moduls in `get_plc_hardware`, als `I0:16`: Eingänge oder Ausgänge, Anfangsbyte, Größe in Bit) werden aus den Anfangsbytes und der Beschreibung einer Karte abgeleitet. `set_plc_card` nimmt `areas`, um sie zu speichern, was auch die Anfangsbytes setzt; ein neues Anfangsbyte verschiebt gespeicherte Bereiche mit, und ein leerer Text kehrt zu den abgeleiteten zurück. `plc_hardware` meldet zwei Karten eines Adressraums, deren Bereiche ein Bit teilen. `terminal_strips_and_plc` meldet eine symbolische Adresse, die von mehr als einem Punkt eines Adressraums verwendet wird, ohne Rücksicht auf Groß- und Kleinschreibung.
 
@@ -1460,6 +1465,13 @@ angegeben ist, bleibt, ein leerer Wert wird entfernt. `define_macro_box`, `make_
 ist veraltet, wenn sein Makro eine andere `version` hat, sofern beide eine haben. `update_macro` nennt in `data_replaced`, was an den
 Kästen eingegeben war (`macro_box` mit den früheren Werten) und nun das des Makros ist.
 
+`set_macro_update_scheme` hält ein Schema der Makrokästen fest, die eine Aktualisierung nimmt (`macros`, `pages`: Listen von Namen mit `*` und
+`?`, leer: alle; `new_version`: nur Makros, die eine andere Version angeben als der Kasten), ein Bibliothekselement der Art
+`macro_update_scheme`; `list_macro_update_schemes` listet sie mit `boxes` auf, der Zahl der Kästen, auf die ihre Namen passen, und mit
+`unmatched`, den Namen, die nichts im Projekt hat. `update_macro` mit `scheme` aktualisiert nur die seiner Kästen, die das Schema nimmt.
+Das Projekt behält ein Makro mit Parametern je Namen: Nimmt das Schema nur einige seiner Kästen, wird keiner aktualisiert, und `refused`
+sagt es.
+
 `define_macro` nimmt auch `components` an, die Makros, die ein Makro enthält, in einem
 `items`-Array mit `key`, `macro`, `count`, `enable`, `values` und `structure`; `macro` muss
 dann die Bibliothek mit deren Makros sein, wenn das Projekt sie nicht behält.
@@ -1767,7 +1779,7 @@ Hosts, die `form_customization` bekannt geben, nehmen diese weiteren Felder von
 - Auswertungsformulare nehmen `totals` (unter der letzten Zeile summierte Spalten),
   `hide_sums` (lässt die Summen weg, die die Auswertung selbst bildet, die Preise der
   Stückliste je Währung; sonst nimmt ein Formular sie anstelle der eigenen Summenzeilen
-  der Auswertung in seine Summenzeile auf), `shade_rows` und `align` (`{column: "Left" | "Center" | "Right"}`) an; eingefrorene
+  der Auswertung in seine Summenzeile auf), `new_page` (Spalten, deren Wert eine neue Seite beginnt, wenn er sich ändert), `shade_rows` und `align` (`{column: "Left" | "Center" | "Right"}`) an; eingefrorene
   Berichtsseiten behalten sie in `totals`, `shade_rows` und `align` ihrer Tabelle.
 
 Befehle: `set_stamp`, `set_default_title_block` (`page_type`), `set_frame`
@@ -1894,7 +1906,7 @@ Der Befehl `field_edit_segment` (Plugin `field`; `segment` und wahlweise `a`, `b
 Projekts (Artikel, Symbole, Schriftfelder, Plotrahmen, Makros, Auswertungsschemata und die
 übrigen Arten, die ein Projektordner als Dateien von `library/` schreibt), jedes mit
 `standard` (`general` oder die Norm des Projekts, die es enthält), `kind`,
-`key`, `id` und `hash`. `kind` listet nur die Elemente einer Art: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `workflow_bundle`; ein
+`key`, `id` und `hash`. `kind` listet nur die Elemente einer Art: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `workflow_bundle`, `macro_update_scheme`; ein
 anderer Name ist ein Fehler, der diese aufzählt.
 
 `pin_library_revision` (`kind`, `key`; `unpin` nimmt es zurück) heftet ein Bibliothekselement
