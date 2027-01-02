@@ -4492,6 +4492,44 @@ fn several_functions_leave_the_page_in_one_step_and_the_rest_stays_with_its_reas
     assert_eq!(*s.project().unwrap(), before);
 }
 
+/// F06.10: with the conductor of a current transformer passing through, the connection goes from the device before it to
+/// the one behind it with one number, names the transformer, and the current still passes it.
+#[test]
+fn a_conductor_runs_through_a_current_transformer_in_one_piece() {
+    let mut s = new_session();
+    let mut place = |symbol: &str, y: i32, tag: &str| run(&mut s, "place_symbol", json!({ "page": "1", "symbol": symbol, "x": 100, "y": y, "tag": tag })).unwrap()["id"].as_u64().unwrap();
+    let (q, ct, k) = (place("cb1", 60, "-Q1"), place("ct", 100, "-T1"), place("coil", 140, "-K1"));
+    let at = |s: &Session, id: u64, pin: usize| {
+        let prj = s.project().unwrap();
+        let i = prj.pages[0].symbols.iter().find(|x| x.id == id).unwrap();
+        let q = prj.symbol(&i.sym).unwrap().pin_world(pin, i.pos, i.rot, i.mirror);
+        json!([q.x, q.y])
+    };
+    s.project_mut().unwrap().pages[0].wires.clear();
+    for (a, b) in [((q, 1), (ct, 0)), ((ct, 1), (k, 0))] {
+        let points = [at(&s, a.0, a.1), at(&s, b.0, b.1)];
+        run(&mut s, "add_wire", json!({ "page": "1", "points": points })).unwrap();
+    }
+    let listed = |s: &mut Session| run(s, "list_connections", json!({})).unwrap().as_array().unwrap().iter().map(|c| (c["from"]["symbol"].as_u64().unwrap(), c["to"]["symbol"].as_u64().unwrap(), c["feedthroughs"].clone())).collect::<Vec<_>>();
+    assert_eq!(listed(&mut s), [(q, ct, json!([])), (ct, k, json!([]))]);
+    run(&mut s, "set_properties", json!({ "object": format!("function:{ct}"), "values": { "function.conductor_passes": "true" } })).unwrap();
+    assert_eq!(listed(&mut s), [(q, k, json!(["-T1"]))]);
+    let per_wire = |s: &mut Session| {
+        let prj = s.project_mut().unwrap();
+        prj.wire_numbering.per = openecraft_core::model::NumberPer::Wire;
+        openecraft_core::wirenum::units(prj, &openecraft_core::netlist::Netlist::build(prj, false)).iter().filter(|u| !u.wires.is_empty()).count()
+    };
+    assert_eq!(per_wire(&mut s), 1, "one wire, one number");
+    // Only a current transformer offers the setting.
+    let can_pass = |id: u64| s.project().unwrap().pages[0].symbols.iter().find(|x| x.id == id).unwrap().conductor_can_pass();
+    assert_eq!([q, ct, k].map(can_pass), [false, true, false]);
+    // Neither side is reported as open, and the setting goes off again.
+    let an = Analysis::build(s.project().unwrap());
+    assert!(!an.open.pin_net.contains_key(&(ct, 0)) && an.open.pin_net.contains_key(&(ct, 2)), "only the secondary has connections");
+    run(&mut s, "set_properties", json!({ "object": format!("function:{ct}"), "values": { "function.conductor_passes": "" } })).unwrap();
+    assert_eq!((listed(&mut s).len(), per_wire(&mut s)), (2, 2));
+}
+
 /// F06.6: the description of a definition point is that of its connection, drawn or planned.
 #[test]
 fn a_definition_point_describes_its_connection() {
