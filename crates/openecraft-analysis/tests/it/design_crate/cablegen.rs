@@ -249,3 +249,13 @@ fn connections_that_end_on_a_released_page_are_left_as_they_are() {
     assert_eq!((gone.len(), stay.len()), (0, 2));
     assert_eq!(cablegen::keep(&mut with_cables, None), (Vec::new(), stay));
 }
+
+/// The connections of a large net share its wires; comparing them wire by wire took 54 s here.
+#[test]
+fn a_large_project_is_looked_through_quickly() {
+    let mut prj = openecraft_core::sample::bench_project(500, 1);
+    let conns = drawn(&prj);
+    let started = std::time::Instant::now();
+    cablegen::generate(&mut prj, &conns, &Options::default());
+    assert!(started.elapsed() < openecraft_base::timing::limit(std::time::Duration::from_secs(3)), "{:?}", started.elapsed());
+}
