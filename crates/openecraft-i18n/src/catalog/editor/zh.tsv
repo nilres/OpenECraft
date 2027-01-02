@@ -723,6 +723,8 @@ Copy…	复制…
 Core designations separated by blanks	以空格分隔的芯线标识
 Core labels placed by hand	手动放置的芯线标注
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	穿过的导线使用芯线 1、2、3 …，另加 GNYE
+Cores against the part: not verified, the part is unknown or states none	与部件的线芯对比：未验证，部件未知或未给出线芯
+Cores of the part the cable does not have: {}	部件有而电缆没有的线芯：{}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	拐角：两条直角相交的连接线；开启自动连接时，正对其分支的连接点会接到它上
 Correct the element in its field, or switch to the Text tab to drop it.	请在字段中更正该元素，或切换到“文本”选项卡以放弃它。
 Correct the tags in red to number the devices.	请更正红色的标识符，然后才能对设备编号。
@@ -2346,6 +2348,7 @@ Part of this function	此功能的部件
 Part selection from the parts database	从部件数据库中选择部件
 Part selection – {}	部件选择 – {}
 Part selection…	选择部件…
+Part {} has no core of this designation	部件 {} 没有此标识的线芯
 Partly saved	部分保存
 Partly saved (revision {}). Not saved, locked or changed by another user: {}. Your version is kept in the Project server pane.	已部分保存（修订 {}）。未保存，已被其他用户锁定或更改：{}。你的版本保留在项目服务器窗格中。
 Partly saved to the project server (revision {})	已部分保存到项目服务器（修订 {}）
@@ -4022,6 +4025,7 @@ none (pinned to {})	无（已固定到 {}）
 not defined	未定义
 not in the P&ID	不在 P&ID 中
 not in the library	不在库中
+not in the part	部件中没有
 not in the schematic	不在原理图中
 not numbered	未编号
 not on it any more	已不在该点上

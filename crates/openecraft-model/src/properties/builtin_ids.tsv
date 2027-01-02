@@ -566,4 +566,5 @@
 566	plc.udt_name
 567	plc.udt_type
 568	function.tag_search_direction
-569	cable.core_pairs
+569	function.conductor_passes
+570	cable.core_pairs

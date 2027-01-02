@@ -214,12 +214,12 @@ Column and row strips	Bande di colonne e righe
 Column mapping {field code: column name}	Mappatura delle colonne {codice campo: nome colonna}
 Column name, e.g. Description	Nome colonna, ad es. Description
 Column to move (its header)	Colonna da spostare (la sua intestazione)
-Column to move: Material, Category, Text, Count, Enclosure, Group, No	Colonna da spostare: Material, Category, Text, Count, Enclosure, Group, No
+Column to move: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	Colonna da spostare: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Column to put it before; without it: at the end	Colonna prima della quale inserirla; senza: alla fine
 Column {} is listed twice	La colonna {} è elencata due volte
 Columns of the pattern	Colonne della matrice
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	Colonne per pagina (page), proseguite sul progetto (project) o sulle pagine della stessa struttura (la chiave di un aspetto: function, location …)
-Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Colonne, separate da virgola: Material, Category, Text, Count, Enclosure, Group, No
+Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	Colonne, separate da virgola: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Comparison scheme	Schema di confronto
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	Dati di pianificazione completati: dispositivi pianificati perfezionati in un dispositivo che ha i loro valori, e i contenitori e segmenti che non contengono altro; vengono eliminate anche la loro potenza e tensione pianificate (predefinito: false)
 Conductive frame that needs equipotential bonding	Telaio conduttivo che deve essere incluso nel collegamento equipotenziale

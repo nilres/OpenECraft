@@ -744,6 +744,8 @@ Copy…	Kopiera…
 Core designations separated by blanks	Ledarbeteckningar åtskilda med blanksteg
 Core labels placed by hand	Ledarbeteckningar placerade manuellt
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Ledare 1, 2, 3 … för de korsade ledningarna, plus GNYE
+Cores against the part: not verified, the part is unknown or states none	Ledare mot artikeln: inte verifierat, artikeln är okänd eller anger inga
+Cores of the part the cable does not have: {}	Artikelns ledare som kabeln saknar: {}
 Corner {}	Hörn {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hörn: två ledare i rät vinkel; med automatisk anslutning på kopplas anslutningspunkter som är vända mot dess armar till det
 Correct the element in its field, or switch to the Text tab to drop it.	Rätta elementet i dess fält eller byt till fliken Text för att kasta det.
@@ -2416,6 +2418,7 @@ Part prices	Artikelpriser
 Part selection from the parts database	Artikelval från artikeldatabasen
 Part selection – {}	Artikelval – {}
 Part selection…	Artikelval…
+Part {} has no core of this designation	Artikel {} har ingen ledare med denna beteckning
 Partly saved	Delvis sparat
 Partly saved (revision {}). Not saved, locked or changed by another user: {}. Your version is kept in the Project server pane.	Delvis sparat (revision {}). Inte sparat, låst eller ändrat av en annan användare: {}. Din version sparas i fönstret Projektserver.
 Partly saved to the project server (revision {})	Delvis sparat på projektservern (revision {})
@@ -4151,6 +4154,7 @@ none (pinned to {})	ingen (fäst vid {})
 not defined	inte definierad
 not in the P&ID	inte i P&ID
 not in the library	inte i biblioteket
+not in the part	finns inte i artikeln
 not in the schematic	inte i schemat
 not numbered	inte numrerad
 not on it any more	ligger inte längre på den

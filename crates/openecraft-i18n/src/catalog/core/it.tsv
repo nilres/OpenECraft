@@ -2418,6 +2418,9 @@ Tessellation quality of imported 3D models	Qualità di tassellazione dei modelli
 Text file	File di testo
 Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Testo del segnalibro di ogni pagina con i segnaposto dei cartigli, ad es. {sheet} {page.description}; {prop:…} per qualsiasi proprietà della pagina o del progetto (predefinito: il nome completo della pagina e la descrizione)
 Text sizes are heights of the capitals (ISO 3098)	Le dimensioni dei testi sono altezze delle maiuscole (ISO 3098)
+Text the machine prints at the end of every wire (as text_from)	Testo che la macchina stampa alla fine di ogni filo (come text_from)
+Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	Testo che la macchina stampa all'inizio di ogni filo, ad es. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} e {section} rappresentano i valori del filo
+Text the machine prints between the ends of every wire (as text_from)	Testo che la macchina stampa tra le estremità di ogni filo (come text_from)
 Texts of further placements dropped, as their functions have others: {}	Testi di ulteriori posizionamenti eliminati, perché le loro funzioni ne hanno altri: {}
 Texts of symbols that show a parameter of the placed symbol	Testi di simboli che mostrano un parametro del simbolo posizionato
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	La macro 3D {} viene dalla norma {}: per modificare quella del progetto, rimuovila dalla norma o togli la norma dall'elenco
@@ -2816,6 +2819,7 @@ Unknown object: {}	Oggetto sconosciuto: {}
 Unknown order of the bookmarks: {}	Ordine dei segnalibri sconosciuto: {}
 Unknown page aspect: {}	Aspetto di pagina sconosciuto: {}
 Unknown placeholder {} in the file name	Segnaposto {} sconosciuto nel nome del file
+Unknown placeholder {} in the text of a wire, use {}	Segnaposto sconosciuto {} nel testo di un filo, usare {}
 Unknown placeholder {} in the text of the bookmarks	Segnaposto {} sconosciuto nel testo dei segnalibri
 Unknown revision	Revisione sconosciuta
 Unknown scope {}, use all or new	Ambito sconosciuto {}, usare all o new

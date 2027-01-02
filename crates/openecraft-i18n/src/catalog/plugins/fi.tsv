@@ -399,13 +399,13 @@ Column labels also below the drawing area	Sarakemerkinnät myös piirustusalueen
 Column mapping {field code: column name}	Sarakemääritys {kenttäkoodi: sarakkeen nimi}
 Column name, e.g. Description	Sarakkeen nimi, esim. Description
 Column to move (its header)	Siirrettävä sarake (sen otsikko)
-Column to move: Material, Category, Text, Count, Enclosure, Group, No	Siirrettävä sarake: Material, Category, Text, Count, Enclosure, Group, No
+Column to move: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	Siirrettävä sarake: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Column to put it before; without it: at the end	Sarake, jonka eteen se sijoitetaan; ilman: loppuun
 Column {} is listed twice	Sarake {} on lueteltu kahdesti
 Columns not shown, comma separated (their headers); empty: all shown	Piilotetut sarakkeet pilkuin erotettuina (otsikot); tyhjä: kaikki näytetään
 Columns of the pattern	Kuvion sarakkeet
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	Sarakkeet sivuittain (page), jatkuen projektissa (project) tai saman rakenteen sivuilla (aspektin avain: function, location …)
-Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Sarakkeet pilkuilla erotettuina: Material, Category, Text, Count, Enclosure, Group, No
+Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description	Sarakkeet pilkuilla erotettuina: Material, Category, Text, Count, Enclosure, Group, No, PartNumber, TypeNumber, OrderNumber, Manufacturer, Description
 Comma-separated up, right, down, left, all, or none	Pilkuin erotettuina: up, right, down, left, all tai none
 Compare the project settings too (default: as in the scheme it replaces, else true)	Vertaa myös projektiasetuksia (oletus: kuten korvattavassa mallissa, muuten true)
 Comparison scheme	Vertailukaavio
@@ -1385,7 +1385,7 @@ Lists the connection points of a symbol's function with their stable ids and log
 Lists the constraints between the items of an enclosure with what is measured now and whether they hold	Luettelee kotelon kohteiden väliset rajoitteet, nyt mitatun arvon sekä sen, täyttyvätkö rajoitteet
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Luettelee kuparikiskot oikaistuina: pituus, taivutukset järjestyksessä, reiät, ongelmat sekä leikkaus varastopituuksista
 Lists the cores of a cable that carry no connection, with their spare marks	Luettelee kaapelin johtimet, joissa ei ole kytkentää, sekä niiden varamerkinnät
-Lists the cores of a cable with their ids, the connections they carry, spare marks and shields	Luettelee kaapelin johtimet ID:ineen, niiden kuljettamat yhteydet, varamerkinnät ja suojat
+Lists the cores of a cable with their ids, the connections they carry, spare marks and shields, and compares them with its part: in_part (null: the part states no cores) and missing, the cores of the part the cable does not have	Luettelee kaapelin johtimet ID:ineen, niiden kuljettamat yhteydet, varamerkinnät ja suojat sekä vertaa niitä sen tuotteeseen: in_part (null: tuote ei ilmoita johtimia) ja missing, tuotteen johtimet, joita kaapelissa ei ole
 Lists the countries with national rules and the grid operators of a country; with a postcode or a town those that serve it	Luettelee maat kansallisine sääntöineen ja maan verkkoyhtiöt; postinumeron tai paikkakunnan kanssa sitä palvelevat yhtiöt
 Lists the crossings of the door leaves, where wires, cables and tubes cross the hinge, and what is wrong with them	Luettelee ovilehtien ylitykset, joissa johdot, kaapelit ja putket ylittävät saranan, sekä niissä olevat virheet
 Lists the device boxes of a page with their outline and their device connection points	Luettelee sivun laitelaatikot ääriviivoineen ja laitteen liitäntäpisteineen

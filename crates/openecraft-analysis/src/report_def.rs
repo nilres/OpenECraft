@@ -723,7 +723,7 @@ impl DerivedRows {
 
     /// The connections in the order of the connection list, each leading to the symbol at its source end: its cells
     /// there, its key (parallel cores share one), the devices of its ends, where its target end is drawn, its harness,
-    /// whether its wires are drawn from end to end, its place among those of its net and with `ends` how its ends are made and the
+    /// whether its wires are drawn from end to end, the devices its conductor runs through, its place among those of its net and with `ends` how its ends are made and the
     /// tightening torques of the clamps there.
     fn connections(prj: &Project, conns: &[Connection], ends: Option<&openecraft_core::production::Ends>) -> Self {
         let mut of_net: std::collections::HashMap<&str, usize> = std::collections::HashMap::new();
@@ -742,6 +742,7 @@ impl DerivedRows {
                     text_value(&c.harness),
                     Value::Bool(c.route_traced),
                     text_value(cables.get(c.cable.as_str()).map_or("", |cable| cable.pair_of(&c.core))),
+                    list_value(&c.feedthroughs),
                     text_value(&openecraft_core::potentials::Palette::of(prj).name(&c.color)),
                     text_value(&c.description),
                     text_value(&c.net),

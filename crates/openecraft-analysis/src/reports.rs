@@ -117,6 +117,7 @@ pub(crate) fn step_table(prj: &Project, an: &Analysis, kind: ReportKind) -> Tabl
         ReportKind::PlcCardOverview => overviews::plc_card_overview(prj, idx),
         ReportKind::TitlePage => overviews::title_page(prj),
         ReportKind::PlacedMacros => overviews::placed_macros(prj),
+        ReportKind::TerminalPoints => terminals::terminal_points(prj, netlist, open, conns),
         ReportKind::PlcAssignment
         | ReportKind::TubingList
         | ReportKind::PctLoops
@@ -209,6 +210,14 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
         ReportKind::KnxDevices => Some((vec![Pages, Rest, Parts], Arc::new(|rd: &Reader| Ok(knx_devices(&rd.view(&[Pages, Rest, Parts])))))),
         ReportKind::Lighting => layout_and_parts(openecraft_core::lighting::report::table),
         ReportKind::TerminalDiagram => Some((vec![PagesRead, Rest, Netlist, Open, Connections], Arc::new(|rd: &Reader| Ok(terminals::terminal_diagram_kept(rd))))),
+        // Its column "Location" counts the columns: a scope of its own, as for the connection list.
+        ReportKind::TerminalPoints => Some((
+            vec![Pages, Rest, Netlist, Open, Connections],
+            Arc::new(move |rd: &Reader| {
+                let prj = rd.view(&project);
+                Ok(openecraft_core::frame::with_column_offsets(&prj, || terminals::terminal_points(&prj, rd.netlist(), rd.open(), rd.connections())))
+            }),
+        )),
         ReportKind::CopperBars => layout_and_parts(copper_bars),
         ReportKind::CableSizing => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(cable_sizing(&rd.view(&project), rd.connections()))))),
         ReportKind::ElectroFluid => Some((vec![Pages, Rest, Index], Arc::new(move |rd: &Reader| Ok(fluid_reports::electro_fluid(&rd.view(&project), rd.index()))))),
@@ -354,6 +363,7 @@ pub fn keywords(k: ReportKind) -> &'static [&'static str] {
         K::FormsOverview => &["Title blocks", "Formulardokumentation"],
         K::FrameOverview => &["Sheet format", "Normblattdokumentation"],
         K::OptionsOverview => &["Variants", "Projektoptionen"],
+        K::TerminalPoints => &["Connection points", "Connection point-specific", "Anschlussbezogen", "Clamps"],
         K::ConnectionTracking => &["Signal path", "Trace", "Wire path", "Verbindungsverfolgung"],
         K::KnxDevices => &["KNX", "ETS", "Physical address", "Bus load", "Line coupler", "Physikalische Adresse", "Busspannungsversorgung"],
         K::DrillingPattern => &["Drilling plan", "Hole pattern", "Bohrbild", "NC"],

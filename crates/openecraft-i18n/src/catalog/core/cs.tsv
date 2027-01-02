@@ -2413,6 +2413,9 @@ Tessellation quality of imported 3D models	Kvalita teselace importovaných 3D mo
 Text file	Textový soubor
 Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Text záložky každé stránky se zástupnými symboly rohových razítek, např. {sheet} {page.description}; {prop:…} pro libovolnou vlastnost stránky nebo projektu (výchozí: úplný název stránky a popis)
 Text sizes are heights of the capitals (ISO 3098)	Velikosti textů jsou výšky velkých písmen (ISO 3098)
+Text the machine prints at the end of every wire (as text_from)	Text, který stroj tiskne na konec každého vodiče (jako text_from)
+Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	Text, který stroj tiskne na začátek každého vodiče, např. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} a {section} zastupují hodnoty vodiče
+Text the machine prints between the ends of every wire (as text_from)	Text, který stroj tiskne mezi konce každého vodiče (jako text_from)
 Texts of further placements dropped, as their functions have others: {}	Texty dalších umístění zahozeny, protože jejich funkce mají jiné: {}
 Texts of symbols that show a parameter of the placed symbol	Texty symbolů, které zobrazují parametr umístěného symbolu
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D makro {} pochází z normy {}: chcete-li změnit makro projektu, odeberte je z normy nebo odeberte normu ze seznamu
@@ -2808,6 +2811,7 @@ Unknown object: {}	Neznámý objekt: {}
 Unknown order of the bookmarks: {}	Neznámé uspořádání záložek: {}
 Unknown page aspect: {}	Neznámý aspekt stránky: {}
 Unknown placeholder {} in the file name	Neznámý zástupný symbol {} v názvu souboru
+Unknown placeholder {} in the text of a wire, use {}	Neznámý zástupný symbol {} v textu vodiče, použijte {}
 Unknown placeholder {} in the text of the bookmarks	Neznámý zástupný symbol {} v textu záložek
 Unknown revision	Neznámá revize
 Unknown scope {}, use all or new	Neznámý rozsah {}, použijte all nebo new

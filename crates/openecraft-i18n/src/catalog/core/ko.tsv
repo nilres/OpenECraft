@@ -2316,6 +2316,9 @@ Termination (to)	마감(끝)
 Text file	텍스트 파일
 Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	각 페이지 책갈피의 텍스트. 표제란의 자리 표시자 사용, 예: {sheet} {page.description}; {prop:…}는 페이지 또는 프로젝트의 모든 속성 (기본값: 전체 페이지 이름과 설명)
 Text sizes are heights of the capitals (ISO 3098)	텍스트 크기는 대문자 높이입니다 (ISO 3098)
+Text the machine prints at the end of every wire (as text_from)	기계가 각 전선의 끝에 인쇄하는 텍스트(text_from과 동일)
+Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	기계가 각 전선의 시작에 인쇄하는 텍스트, 예: {wire} {to}; {wire}, {from}, {to}, {harness}, {color} 및 {section}은 전선의 값을 나타냅니다
+Text the machine prints between the ends of every wire (as text_from)	기계가 각 전선의 양 끝 사이에 인쇄하는 텍스트(text_from과 동일)
 Texts of further placements dropped, as their functions have others: {}	기능에 다른 텍스트가 있어 추가 배치의 텍스트를 삭제했습니다: {}
 Texts of symbols that show a parameter of the placed symbol	배치된 심볼의 매개 변수를 표시하는 심볼 텍스트
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D 매크로 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
@@ -2683,6 +2686,7 @@ Unknown object: {}	알 수 없는 개체: {}
 Unknown order of the bookmarks: {}	알 수 없는 책갈피 배열: {}
 Unknown page aspect: {}	알 수 없는 페이지 측면: {}
 Unknown placeholder {} in the file name	파일 이름에 알 수 없는 자리 표시자 {}이(가) 있습니다
+Unknown placeholder {} in the text of a wire, use {}	전선 텍스트에 알 수 없는 자리 표시자 {}, 사용 가능: {}
 Unknown placeholder {} in the text of the bookmarks	책갈피 텍스트에 알 수 없는 자리 표시자 {}이(가) 있습니다
 Unknown revision	알 수 없는 개정
 Unknown scope {}, use all or new	알 수 없는 scope: {}, all 또는 new를 사용하세요

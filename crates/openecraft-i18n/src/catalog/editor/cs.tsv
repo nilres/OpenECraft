@@ -743,6 +743,8 @@ Copy…	Kopírovat…
 Core designations separated by blanks	Označení žil oddělená mezerami
 Core labels placed by hand	Popisy žil umístěny ručně
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Žíly 1, 2, 3 … pro překřížené vodiče, plus GNYE
+Cores against the part: not verified, the part is unknown or states none	Žíly oproti artiklu: neověřeno, artikl je neznámý nebo žádné neuvádí
+Cores of the part the cable does not have: {}	Žíly artiklu, které kabel nemá: {}
 Corner {}	Roh {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Roh: dva vodiče v pravém úhlu; při zapnutém automatickém spojování se k němu připojí připojovací body naproti jeho ramenům
 Correct the element in its field, or switch to the Text tab to drop it.	Opravte prvek v jeho poli, nebo jej zahoďte přepnutím na kartu Text.
@@ -2415,6 +2417,7 @@ Part prices	Ceny artiklů
 Part selection from the parts database	Výběr artiklu z databáze artiklů
 Part selection – {}	Výběr artiklu – {}
 Part selection…	Výběr artiklu…
+Part {} has no core of this designation	Artikl {} nemá žílu s tímto označením
 Partly saved	Uloženo částečně
 Partly saved (revision {}). Not saved, locked or changed by another user: {}. Your version is kept in the Project server pane.	Částečně uloženo (revize {}). Neuloženo, uzamčeno nebo změněno jiným uživatelem: {}. Vaše verze zůstává v podokně Projektový server.
 Partly saved to the project server (revision {})	Částečně uloženo na projektový server (revize {})
@@ -4147,6 +4150,7 @@ none (pinned to {})	žádná (připnuto k {})
 not defined	nedefinováno
 not in the P&ID	není v P&ID
 not in the library	není v knihovně
+not in the part	není v artiklu
 not in the schematic	není ve schématu
 not numbered	nečíslováno
 not on it any more	už na něm není

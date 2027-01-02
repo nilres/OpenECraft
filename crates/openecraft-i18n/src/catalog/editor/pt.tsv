@@ -743,6 +743,8 @@ Copy…	Copiar…
 Core designations separated by blanks	Designações das veias separadas por espaços
 Core labels placed by hand	Rótulos das veias posicionados manualmente
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Veias 1, 2, 3 … para os fios cruzados, mais GNYE
+Cores against the part: not verified, the part is unknown or states none	Condutores em relação à peça: não verificado, a peça é desconhecida ou não indica nenhum
+Cores of the part the cable does not have: {}	Condutores da peça que o cabo não tem: {}
 Corner {}	Canto {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Canto: dois fios em ângulo reto; com a autoconexão ativa, os pontos de conexão voltados para os seus braços são ligados a ele
 Correct the element in its field, or switch to the Text tab to drop it.	Corrija o elemento no seu campo ou mude para a guia Texto para descartá-lo.
@@ -2415,6 +2417,7 @@ Part prices	Preços dos artigos
 Part selection from the parts database	Seleção de peças do banco de dados de peças
 Part selection – {}	Seleção de peças – {}
 Part selection…	Seleção de peça…
+Part {} has no core of this designation	A peça {} não tem condutor com esta designação
 Partly saved	Salvo em parte
 Partly saved (revision {}). Not saved, locked or changed by another user: {}. Your version is kept in the Project server pane.	Salvo em parte (revisão {}). Não salvo, bloqueado ou alterado por outro usuário: {}. Sua versão fica guardada no painel Servidor de projetos.
 Partly saved to the project server (revision {})	Salvo em parte no servidor de projetos (revisão {})
@@ -4147,6 +4150,7 @@ none (pinned to {})	nenhuma (fixado em {})
 not defined	não definido
 not in the P&ID	não está no P&ID
 not in the library	não está na biblioteca
+not in the part	não está na peça
 not in the schematic	não está no esquema elétrico
 not numbered	não numerado
 not on it any more	não está mais nele

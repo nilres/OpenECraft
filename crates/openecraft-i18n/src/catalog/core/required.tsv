@@ -1129,6 +1129,8 @@ Exports the positions and sizes of the devices in the panel layout; imports posi
 Exports the project and page metadata with the revisions; imports document numbers, revisions and states	Exportiert die Projekt- und Seitenmetadaten mit den Revisionen; importiert Dokumentnummern, Revisionen und Status	Exporte les métadonnées du projet et des pages avec les révisions ; importe les numéros de document, révisions et états	Exporta los metadatos del proyecto y de las páginas con las revisiones; importa números de documento, revisiones y estados
 Exports the wires with cut length, stripping and ferrules for wire processing machines; imports the processing feedback as wiring marks	Exportiert die Drähte mit Schnittlänge, Abisolierung und Aderendhülsen für Drahtkonfektionierautomaten; importiert die Rückmeldung der Bearbeitung als Verdrahtungsmarkierungen	Exporte les fils avec longueur de coupe, dénudage et embouts pour les machines de traitement de fils ; importe le retour de traitement comme marques de câblage	Exporta los cables con longitud de corte, pelado y punteras para máquinas de procesado de cables; importa la respuesta del procesado como marcas de cableado
 Expression {}: {}	Ausdruck {}: {}	Expression {} : {}	Expresión {}: {}
+External cable	Externes Kabel	Câble externe	Cable externo
+External point	Externer Anschluss	Point externe	Punto externo
 External target	Externes Ziel	Cible externe	Destino externo
 External wired	Extern verdrahtet	Câblé externe	Cableado externo
 Extra length of field cables	Zusatzlänge der Feldkabel	Longueur supplémentaire des câbles de terrain	Longitud adicional de los cables de campo
@@ -1550,6 +1552,8 @@ Intermediate relay coil KA (GB)	Spule Hilfsrelais KA (GB)	Bobine de relais auxil
 Intermediate switch (installation)	Kreuzschalter (Installation)	Permutateur (installation)	Interruptor de cruce (instalación)
 Intermediate switch, manually operated	Kreuzschalter, handbetätigt	Permutateur, à commande manuelle	Conmutador de cruce, accionado manualmente
 Internal	Intern	Interne	Interno
+Internal cable	Internes Kabel	Câble interne	Cable interno
+Internal point	Interner Anschluss	Point interne	Punto interno
 Internal target	Internes Ziel	Cible interne	Destino interno
 Internal wired	Intern verdrahtet	Câblé interne	Cableado interno
 International foot	Fuß	Pied	Pie
@@ -3403,6 +3407,7 @@ Terminal box	Klemmenkasten	Boîte à bornes	Caja de bornes
 Terminal connection diagram	Klemmenanschlussplan	Plan de raccordement des bornes	Esquema de conexión de bornes
 Terminal data	Klemmendaten	Données de bornes	Datos de bornes
 Terminal description	Klemmenbeschreibung	Description de la borne	Descripción del borne
+Terminal diagram by connection point	Klemmenplan nach Anschlüssen	Plan de bornes par point de raccordement	Diagrama de bornes por punto de conexión
 Terminal diagrams	Klemmenpläne	Schémas de borniers	Esquemas de bornas
 Terminal line-up	Klemmenaufreihung	Alignement des bornes	Disposición de bornes
 Terminal marker	Klemmenmarkierer	Repère de borne	Marcador de borna
@@ -3429,6 +3434,9 @@ Text of a property	Text einer Eigenschaft	Texte d'une propriété	Texto de una p
 Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Text des Lesezeichens jeder Seite mit den Platzhaltern der Schriftfelder, z. B. {sheet} {page.description}; {prop:…} für jede Eigenschaft der Seite oder des Projekts (Standard: der vollständige Seitenname und die Beschreibung)	Texte du signet de chaque page avec les espaces réservés des cartouches, p. ex. {sheet} {page.description} ; {prop:…} pour toute propriété de la page ou du projet (par défaut : le nom complet de la page et la description)	Texto del marcador de cada página con los marcadores de los cajetines, p. ej. {sheet} {page.description}; {prop:…} para cualquier propiedad de la página o del proyecto (predeterminado: el nombre completo de la página y la descripción)
 Text of the connected device	Text des verbundenen Betriebsmittels	Texte de l'appareil raccordé	Texto del aparato conectado
 Text sizes are heights of the capitals (ISO 3098)	Textgrößen sind Höhen der Großbuchstaben (ISO 3098)	Les tailles des textes sont des hauteurs des majuscules (ISO 3098)	Los tamaños de los textos son alturas de las mayúsculas (ISO 3098)
+Text the machine prints at the end of every wire (as text_from)	Text, den der Automat am Ende jeder Leitung druckt (wie text_from)	Texte que la machine imprime à la fin de chaque fil (comme text_from)	Texto que la máquina imprime al final de cada hilo (como text_from)
+Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	Text, den der Automat am Anfang jeder Leitung druckt, z. B. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} und {section} stehen für die Werte der Leitung	Texte que la machine imprime au début de chaque fil, p. ex. {wire} {to} ; {wire}, {from}, {to}, {harness}, {color} et {section} représentent les valeurs du fil	Texto que la máquina imprime al principio de cada hilo, p. ej. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} y {section} representan los valores del hilo
+Text the machine prints between the ends of every wire (as text_from)	Text, den der Automat zwischen den Enden jeder Leitung druckt (wie text_from)	Texte que la machine imprime entre les extrémités de chaque fil (comme text_from)	Texto que la máquina imprime entre los extremos de cada hilo (como text_from)
 Texts of further placements dropped, as their functions have others: {}	Texte weiterer Platzierungen verworfen, da ihre Funktionen andere haben: {}	Textes de placements supplémentaires supprimés, car leurs fonctions en ont d'autres : {}	Textos de colocaciones adicionales descartados, porque sus funciones tienen otros: {}
 Texts of symbols that show a parameter of the placed symbol	Texte von Symbolen, die einen Parameter des gesetzten Symbols zeigen	Textes de symboles qui montrent un paramètre du symbole placé	Textos de símbolos que muestran un parámetro del símbolo colocado
 Texts of the project have no translation in one of its languages; pages and reports show them in the source language. Fix: translate the texts, or remove the language from the project languages.	Texte des Projekts haben in einer seiner Sprachen keine Übersetzung; Seiten und Auswertungen zeigen sie in der Ausgangssprache. Behebung: Die Texte übersetzen oder die Sprache aus den Projektsprachen entfernen.	Des textes du projet n'ont pas de traduction dans l'une de ses langues ; les pages et les rapports les montrent dans la langue source. Correction : traduire les textes, ou retirer la langue des langues du projet.	Hay textos del proyecto sin traducción en uno de sus idiomas; las páginas y los informes los muestran en el idioma de origen. Corrección: traducir los textos, o quitar el idioma de los idiomas del proyecto.
@@ -4283,6 +4291,7 @@ Unknown page aspect: {}	Unbekannter Seitenaspekt: {}	Aspect de page inconnu : {}
 Unknown paper format {}	Unbekanntes Papierformat {}	Format de papier inconnu {}	Formato de papel desconocido {}
 Unknown picture type {}, use {}	Unbekannter Bildtyp {}, möglich sind {}	Type d'image inconnu {}, utiliser {}	Tipo de imagen desconocido {}, use {}
 Unknown placeholder {} in the file name	Unbekannter Platzhalter {} im Dateinamen	Espace réservé {} inconnu dans le nom du fichier	Marcador {} desconocido en el nombre del archivo
+Unknown placeholder {} in the text of a wire, use {}	Unbekannter Platzhalter {} im Text einer Leitung, möglich sind {}	Paramètre inconnu {} dans le texte d'un fil, utilisez {}	Marcador desconocido {} en el texto de un hilo, use {}
 Unknown placeholder {} in the text of the bookmarks	Unbekannter Platzhalter {} im Text der Lesezeichen	Espace réservé {} inconnu dans le texte des signets	Marcador {} desconocido en el texto de los marcadores del PDF
 Unknown property {} in the format	Unbekannte Eigenschaft {} im Format	Propriété inconnue {} dans le format	Propiedad desconocida {} en el formato
 Unknown replacement table {} in the format	Unbekannte Ersetzungstabelle {} im Format	Table de remplacement {} inconnue dans le format	Tabla de sustitución {} desconocida en el formato

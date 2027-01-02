@@ -744,6 +744,8 @@ Copy…	Másolás…
 Core designations separated by blanks	Érmegnevezések szóközzel elválasztva
 Core labels placed by hand	Kézzel elhelyezett érfeliratok
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	1, 2, 3 … erek a keresztezett vezetékekhez, továbbá GNYE
+Cores against the part: not verified, the part is unknown or states none	Erek a cikkhez képest: nincs ellenőrizve, a cikk ismeretlen vagy nem ad meg ereket
+Cores of the part the cable does not have: {}	A cikk erei, amelyek a kábelből hiányoznak: {}
 Corner {}	{}. sarok
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Sarok: két vezeték derékszögben; bekapcsolt automatikus csatlakoztatással a karjaival szemközti csatlakozási pontok hozzá vezetékeződnek
 Correct the element in its field, or switch to the Text tab to drop it.	Javítsa az elemet a mezőjében, vagy váltson a Szöveg lapra az elvetéséhez.
@@ -2419,6 +2421,7 @@ Part prices	Cikkárak
 Part selection from the parts database	Alkatrész kiválasztása az alkatrész-adatbázisból
 Part selection – {}	Alkatrész kiválasztása – {}
 Part selection…	Alkatrész kiválasztása…
+Part {} has no core of this designation	A(z) {} cikknek nincs ilyen jelölésű ere
 Partly saved	Részben mentve
 Partly saved (revision {}). Not saved, locked or changed by another user: {}. Your version is kept in the Project server pane.	Részben mentve ({}. revízió). Nincs mentve, egy másik felhasználó zárolta vagy módosította: {}. Az Ön változata megmarad a Projektszerver panelen.
 Partly saved to the project server (revision {})	Részben mentve a projektszerverre ({}. revízió)
@@ -4151,6 +4154,7 @@ none (pinned to {})	nincs (rögzítve ehhez: {})
 not defined	nincs definiálva
 not in the P&ID	nincs a P&ID-ben
 not in the library	nincs a könyvtárban
+not in the part	nincs a cikkben
 not in the schematic	nincs a kapcsolási rajzon
 not numbered	nincs számozva
 not on it any more	már nincs rajta
