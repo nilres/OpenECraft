@@ -3322,7 +3322,6 @@ Symbols using it keep their placed properties	使用它的符号保留已放置�
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	符号、宏、设备和未放置的功能：搜索、收藏、最近使用
 Synchronize	同步
 Synchronize function texts	同步功能文本
-Synchronize project parts from database	从数据库同步项目部件
 T-connections	T 形连接
 Tab	制表符
 Table import failed: {}	表格导入失败：{}
@@ -3823,7 +3822,6 @@ Update scheme	更新方案
 Update {} changed macros	更新 {} 个已更改的宏
 Updates	更新
 Updates are looked for at every start of this installation ({})	此安装每次启动时都会检查更新（{}）
-Updates the project parts with the current database data	用当前数据库数据更新项目部件
 Upgrade	转换
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	将 {} 从文件格式 {} 转换为 {}？保存会覆盖原文件：不保留备份。
 Upgrade {} from file format {} to {}? The original is kept as {}.	将 {} 从文件格式 {} 转换为 {}？原文件保存为 {}。
