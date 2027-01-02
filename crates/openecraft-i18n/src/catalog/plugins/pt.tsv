@@ -242,6 +242,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Lista de corte de barras de cobre
 Core designation	Designação da veia
 Core designation to put it before; without it: at the end	Designação da veia antes da qual colocá-la; sem ela: no final
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Designações das veias separadas por espaços, p. ex. BN BK GY GNYE, ou o número de veias com a sua seção: 4x1.5, 4G1.5 (uma delas o condutor de proteção GNYE), 2x2x0.5 (pares)
 Corner points in metres	Pontos de canto em metros
 Corner points on the mounting plate in mm	Pontos de canto na placa de montagem em mm
 Corner radius of a rectangular cutout in mm	Raio do canto de um recorte retangular em mm
@@ -1140,7 +1141,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	Somente wire, cable ou tube
 Only wires with this state: open, one_end, locked, wired, changed or problem	Apenas fios com este estado: open, one_end, locked, wired, changed ou problem
 Opaque background in the paper colour	Plano de fundo opaco na cor do papel
+Open; false: closed again	Abertos; false: fechados novamente
 Openings: auto (punch of the size, else contour) or contour	Aberturas: auto (punção do tamanho, senão contorno) ou contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Abre ou fecha bornes seccionáveis, de comutação e com fusível de uma régua: os lados de um borne aberto são redes separadas no desenho, nas listas e nos relatórios de bornes; proteção, dimensionamento de cabos, cargas e curto-circuito são calculados com o borne fechado
 Operating pressure in bar (0 = hose ratings are not checked)	Pressão de operação em bar (0 = as especificações das mangueiras não são verificadas)
 Option name	Nome da opção
 Option name, e.g. STARTER	Nome da opção, por exemplo, STARTER

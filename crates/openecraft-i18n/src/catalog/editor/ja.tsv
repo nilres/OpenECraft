@@ -610,6 +610,7 @@ Close door	扉を閉じる
 Close page tab	ページタブを閉じる
 Close project	プロジェクトを閉じる
 Close shared project	共有プロジェクトを閉じる
+Close terminals	端子を閉じる
 Closed arrow	閉じた矢印
 Closed curve	閉じた曲線
 Closed segment	閉止された区間
@@ -2173,6 +2174,7 @@ Open project	プロジェクトを開く
 Open project in new window…	新しいウィンドウでプロジェクトを開く…
 Open project server	プロジェクトサーバーを開く
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Autodesk Vault からプロジェクトとファイルを開き、プロジェクト、エクスポート、3D モデルを Vault に格納します
+Open terminals	端子を開く
 Open the disk image	ディスクイメージを開く
 Open the project	プロジェクトを開く
 Open the selection: its properties, in the floor plan its face	選択を開く：プロパティ、平面図ではその面
@@ -2228,6 +2230,7 @@ Option	オプション
 Option {}	オプション {}
 Optional	任意
 Options	オプション
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	または心線数と断面積: 4x1.5、4G1.5 (保護導体を含む)、2x2x0.5 (対)
 Orbit direction	回転方向
 Orbit the 3D view	3D ビューを回転
 Order	順序
@@ -3554,6 +3557,7 @@ The share of the light the slats reflect	スラットが反射する光の割合
 The share of the opening its frame and bars take	枠と桟が占める開口部の割合
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	使用時間の少なくとも半分で昼光だけで足りる作業面の割合
 The side of {} is open	{} の側面は開放されています
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	開放端子の両側は、図面とリストでは別々のネットです。保護、ケーブルサイジング、負荷、短絡は端子を閉じた状態で計算します
 The standard {} has a macro of this name: that one is inserted.	規格 {} に同じ名前のマクロがあります。挿入されるのはそのマクロです。
 The standard {} has a template of this name: choose another name	規格 {} にこの名前のテンプレートがあります。別の名前を選んでください
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	保存の状態はステータスバーとプロジェクトサーバーのペインに表示されます: 保存済み、未保存、保存中、サーバー待ち、失敗、一部保存。ローカル復元コピーは別に保持されますが、プロジェクトサーバーへの保存ではありません。
@@ -3630,6 +3634,7 @@ Those the function templates of the parts name; a row without one stays as it is
 Three fingers	3 本指
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	ここで3本の接続線が交わる必要があります：1本はその方向に、2本は横方向に。それまでは接続は回路図の順序でつながれます。
 Three-phase short-circuit current at the supply point	電源供給点での三相短絡電流
+Tighten with {} Nm	{} Nm で締め付ける
 Tilt	傾斜角
 Time for the way	行程の時間
 Time span	時間範囲
@@ -4056,6 +4061,7 @@ x {}, z {}	x {}, z {}
 {} (missing)	{}（なし）
 {} (no such device)	{} (デバイスが存在しません)
 {} (not placed in the layout)	{} (レイアウトに配置されていません)
+{} (open)	{} (開放)
 {} (own list)	{}（独自のリスト）
 {} (pinned to {}, which does not have it)	{}（{} に固定、そこにはありません）
 {} (pinned)	{}（固定）
@@ -4329,6 +4335,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}：被覆除去 {} mm、{}
 {}: the daylight of every hour of the year	{}: 1年の各時間の昼光
 {}: the year of {}	{}: {} の年
+{}: tighten with {} Nm	{}: {} Nm で締め付ける
 {}: {} %, {} of {} items alike	{}: {} %、近い要素 {} / {}
 {}: {} addresses changed	{}: {} 個のアドレスを変更しました
 {}: {} changes in the open project (not saved yet)	{}: 開いているプロジェクトで {} 件の変更 (未保存)

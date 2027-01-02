@@ -458,7 +458,7 @@ Copper bar cutting list	Kuparikiskojen leikkuuluettelo
 Core designation	Johtimen nimitys
 Core designation to put it before; without it: at the end	Sen johtimen nimitys, jonka eteen se sijoitetaan; ilman: loppuun
 Core designations a group shield covers, separated by blanks	Ryhmäsuojan kattamat johdintunnukset välilyönnein erotettuina
-Core designations separated by blanks, e.g. BN BK GY GNYE	Johdintunnukset välilyönnein erotettuina, esim. BN BK GY GNYE
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Johdintunnukset välilyönnein erotettuina, esim. BN BK GY GNYE, tai johtimien määrä ja poikkipinta: 4x1.5, 4G1.5 (yksi niistä suojajohdin GNYE), 2x2x0.5 (parit)
 Corner of the identifiers: top_left, top_right, bottom_left or bottom_right	Tunnusten kulma: top_left, top_right, bottom_left tai bottom_right
 Corner points in metres	Kulmapisteet metreinä
 Corner points on the mounting plate in mm	Kulmapisteet asennuslevyllä millimetreinä
@@ -2068,7 +2068,9 @@ Opaque background in the colour of the paper	Peittävä tausta paperin värisen�
 Opaque background in the paper colour	Peittävä tausta paperin värillä
 Open assemblies support only the mounting face	Avoimet kokoonpanot tukevat vain asennuspintaa
 Open mounting assembly without enclosure walls	Avoin asennuskokoonpano ilman kotelon seiniä
+Open; false: closed again	Auki; false: jälleen kiinni
 Openings: auto (punch of the size, else contour) or contour	Aukot: auto (koon mukainen lävistin, muuten muoto) tai contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Avaa tai sulkee riviliitinriman erotus-, kytkin- ja sulakeliittimiä: avoimen puolet ovat piirustuksessa, luetteloissa ja riviliitinraporteissa erillisiä verkkoja; suojaus, kaapelimitoitus, kuormat ja oikosulku lasketaan liitin kiinni
 Operating pressure in bar (0 = hose ratings are not checked)	Käyttöpaine bareina (0 = letkujen painemitoitusta ei tarkisteta)
 Operator and value: =, !=, <, <=, >, >= or ~ (contains), e.g. "> 5 kW"; without it every object with a value	Operaattori ja arvo: =, !=, <, <=, >, >= tai ~ (sisältää), esim. "> 5 kW"; ilman tätä jokainen kohde, jolla on arvo
 Option name	Vaihtoehdon nimi

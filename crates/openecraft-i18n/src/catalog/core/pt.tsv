@@ -2,6 +2,7 @@
 (any)	(qualquer)
 (missing main function)	(função principal ausente)
 (no part)	(sem peça)
+(open)	(aberto)
 - - closes a loop, not to scale	- - fecha um laço, fora de escala
 // branch not to scale	// derivação fora de escala
 1 · First circuit: push buttons and lamps	1 · Primeiro circuito: botões e sinaleiros
@@ -295,6 +296,7 @@ Cable {} is a {} cable on a {} connection	O cabo {} é um cabo {} em uma conexã
 Cable {} is used for {} bus connections	O cabo {} é usado para {} conexões de barramento
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	O cabo {} precisa de um raio de curvatura de {} mm, a esteira porta-cabos {} tem {} mm
 Cables and wire numbers	Cabos e números de fio
+Calculated with these opened terminals closed: {}	Calculado com estes bornes abertos considerados fechados: {}
 Cam profile switch NC	Chave de came de perfil NF
 Cam profile switch NO	Chave de came de perfil NA
 Cam switch NC	Chave de came NF
@@ -2381,6 +2383,7 @@ Terminal strip {}	Régua de bornes {}
 Terminal strips and PLC addresses	Réguas de bornes e endereços de CLP
 Terminal {}	Borne {}
 Terminal {} is drawn with {} connection points, its template has {}	O borne {} está desenhado com {} pontos de conexão, o seu modelo tem {}
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	O borne {} está aberto: seus lados são redes separadas; proteção, dimensionamento de cabos, cargas e curto-circuito são calculados com o borne fechado
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	O borne {} da régua {} tem o artigo {} da sua área: altere o artigo da área no seu borne principal
 Terminal, square (CH)	Borne, quadrado (CH)
 Termination (from)	Terminação (de)
@@ -2673,7 +2676,6 @@ Through-beam sensor, 3-wire	Sensor de barreira, 3 fios
 Through-beam sensor, 4-wire	Sensor de barreira, 4 fios
 Through-beam transmitter	Emissor de barreira
 Thyristor	Tiristor
-Tightening torque	Torque de aperto
 Tilted on a flat roof	Inclinado em telhado plano
 Time a key point stays marked after the pointer left it	Tempo que um ponto-chave fica marcado depois que o ponteiro o deixa
 Time function	Função de tempo
@@ -3239,6 +3241,7 @@ yellow	amarelo
 {}: PV arrays {} and {} lie over each other	{}: os sistemas fotovoltaicos {} e {} sobrepõem-se
 {}: \"{}\" is not one of {}	{}: \"{}\" não é um de {}
 {}: a TT system needs a residual current device	{}: um sistema TT requer um dispositivo DR
+{}: a cable has 1 to {} cores	{}: um cabo tem de 1 a {} veias
 {}: a layer name has at most {} characters	{}: um nome de camada tem no máximo {} caracteres
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: um nome de camada tem somente letras de A a Z, dígitos e os caracteres _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: uma blindagem está desenhada, mas o cabo está definido sem blindagem
@@ -3261,6 +3264,7 @@ yellow	amarelo
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: os caracteres deste nome que poderiam terminar um comentário ou uma linha são escritos como _ no programa
 {}: column {} holds a formula without a value: {}	{}: a coluna {} contém uma fórmula sem valor: {}
 {}: compression method not supported	{}: método de compactação sem suporte
+{}: conductors of different cross-sections are entered as a list of cores	{}: condutores de seções diferentes são inseridos como lista de veias
 {}: connection point {} of terminal {} is drawn {} times	{}: o ponto de conexão {} do borne {} está desenhado {} vezes
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: os pontos de conexão {} do símbolo estão ligados; só um desenho sem fios pode ser uma referência cruzada de par
 {}: connection points {} used by {} functions (pages {})	{}: pontos de conexão {} usados por {} funções (páginas {})
@@ -3309,6 +3313,7 @@ yellow	amarelo
 {}: mounting planes {} and {} run into each other	{}: os planos de montagem {} e {} atravessam-se
 {}: mounting problem {}: {}	{}: problema de montagem {}: {}
 {}: no consumption data for {}	{}: nenhum dado de consumo para {}
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: sem seção, p. ex. 4x1.5 ou 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: sem dados de furação, furos ou recortes em {} são supostos: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: nenhuma peça de ponte para a ponte {} (dados técnicos Jumper da peça de borne)
 {}: no light	{}: sem luz
@@ -3360,6 +3365,7 @@ yellow	amarelo
 {}: symbol {} has not as many connection points as the terminal	{}: o símbolo {} não tem tantos pontos de conexão quanto o borne
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: o símbolo {} tem {} pontos de conexão, o símbolo desenhado tem {}
 {}: symbol {} is no function of this device	{}: o símbolo {} não é uma função deste dispositivo
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: o borne {} não pode ser aberto, seu tipo é {}; bornes seccionáveis, de comutação e com fusível podem
 {}: terminal {} does not stand next to its block {}	{}: o borne {} não está ao lado do seu bloco {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: o borne {} já existe; um segundo símbolo nesse nível seria o mesmo borne
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: o borne {} tem no arquivo do projeto um nível que não é de 1 a 9; conta como nenhum nível

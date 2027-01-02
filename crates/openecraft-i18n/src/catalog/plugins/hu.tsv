@@ -242,6 +242,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Rézsínek szabási listája
 Core designation	Ér megnevezése
 Core designation to put it before; without it: at the end	Annak az érnek a megnevezése, amely elé kerül; nélküle: a végére
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Érmegnevezések szóközzel elválasztva, pl. BN BK GY GNYE, vagy az erek száma a keresztmetszetükkel: 4x1.5, 4G1.5 (az egyik a GNYE védővezető), 2x2x0.5 (érpárok)
 Corner points in metres	Sarokpontok méterben
 Corner points on the mounting plate in mm	Sarokpontok a szerelőlapon mm-ben
 Corner radius of a rectangular cutout in mm	Téglalap alakú kivágás sarokrádiusza mm-ben
@@ -1139,7 +1140,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	Csak wire, cable vagy tube
 Only wires with this state: open, one_end, locked, wired, changed or problem	Csak az ilyen állapotú vezetékek: open, one_end, locked, wired, changed vagy problem
 Opaque background in the paper colour	Fedő háttér papírszínben
+Open; false: closed again	Nyitott; false: újra zárt
 Openings: auto (punch of the size, else contour) or contour	Nyílások: auto (méretnek megfelelő lyukasztó, különben kontúr) vagy contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Egy léc bontható, kapcsoló- és biztosítós sorkapcsait nyitja vagy zárja: a nyitottak oldalai a rajzban, a listákban és a sorkapocsjelentésekben külön hálózatok; a védelem, a kábelméretezés, a terhelések és a rövidzárlat zárt sorkapoccsal számolódnak
 Operating pressure in bar (0 = hose ratings are not checked)	Üzemi nyomás bar-ban (0 = a tömlők névleges nyomása nincs ellenőrizve)
 Option name	Opció neve
 Option name, e.g. STARTER	Opció neve, pl. STARTER

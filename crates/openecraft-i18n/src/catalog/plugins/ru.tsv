@@ -242,6 +242,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Карта раскроя медных шин
 Core designation	Обозначение жилы
 Core designation to put it before; without it: at the end	Обозначение жилы, перед которой её поставить; без него: в конец
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Обозначения жил через пробел, например BN BK GY GNYE, или число жил с их сечением: 4x1.5, 4G1.5 (одна из них — защитный проводник GNYE), 2x2x0.5 (пары)
 Corner points in metres	Угловые точки в метрах
 Corner points on the mounting plate in mm	Угловые точки на монтажной панели в мм
 Corner radius of a rectangular cutout in mm	Радиус угла прямоугольного выреза в мм
@@ -1139,7 +1140,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	Только wire, cable или tube
 Only wires with this state: open, one_end, locked, wired, changed or problem	Только провода с этим состоянием: open, one_end, locked, wired, changed или problem
 Opaque background in the paper colour	Непрозрачный фон цвета бумаги
+Open; false: closed again	Разомкнуть; false: снова замкнуть
 Openings: auto (punch of the size, else contour) or contour	Вырезы: auto (пуансон нужного размера, иначе контур) или contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Размыкает или замыкает разъединительные, коммутационные и предохранительные клеммы колодки: стороны разомкнутой клеммы — отдельные цепи на чертеже, в перечнях и отчётах по клеммам; защита, выбор сечения кабелей, нагрузки и короткое замыкание рассчитываются при замкнутой клемме
 Operating pressure in bar (0 = hose ratings are not checked)	Рабочее давление в bar (0 = номинальное давление шлангов не проверяется)
 Option name	Имя параметра
 Option name, e.g. STARTER	Имя параметра, например STARTER

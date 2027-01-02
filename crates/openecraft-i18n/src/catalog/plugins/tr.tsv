@@ -256,6 +256,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Bakır bara kesim listesi
 Core designation	Damar tanımı
 Core designation to put it before; without it: at the end	Önüne konacağı damarın tanımı; olmadan: sona
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Boşlukla ayrılmış damar tanımları, örn. BN BK GY GNYE, ya da kesitiyle birlikte damar sayısı: 4x1.5, 4G1.5 (biri koruma iletkeni GNYE), 2x2x0.5 (çiftler)
 Corner points in metres	Metre cinsinden köşe noktaları
 Corner points on the mounting plate in mm	mm cinsinden montaj plakası üzerindeki köşe noktaları
 Corner radius of a rectangular cutout in mm	Dikdörtgen kesimin mm cinsinden köşe yarıçapı
@@ -1196,7 +1197,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	Yalnızca wire, cable veya tube
 Only wires with this state: open, one_end, locked, wired, changed or problem	Yalnızca bu durumdaki teller: open, one_end, locked, wired, changed veya problem
 Opaque background in the paper colour	Kağıt renginde opak arka plan
+Open; false: closed again	Açık; false: yeniden kapalı
 Openings: auto (punch of the size, else contour) or contour	Açıklıklar: auto (boyuta uygun zımba, yoksa kontur) veya contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Bir klemens şeridinin ayırma, anahtarlama ve sigortalı klemenslerini açar veya kapatır: açık olanın iki tarafı çizimde, listelerde ve klemens raporlarında ayrı ağlardır; koruma, kablo boyutlandırma, yükler ve kısa devre klemens kapalıyken hesaplanır
 Operating pressure in bar (0 = hose ratings are not checked)	bar cinsinden çalışma basıncı (0 = hortum basınç sınıfları kontrol edilmez)
 Option name	Seçenek adı
 Option name, e.g. STARTER	Seçenek adı, ör. STARTER

@@ -2,6 +2,7 @@
 (any)	(valfri)
 (missing main function)	(huvudfunktion saknas)
 (no part)	(ingen artikel)
+(open)	(öppen)
 - - closes a loop, not to scale	- - sluter en slinga, ej skalenlig
 // branch not to scale	// gren inte i skala
 1 · First circuit: push buttons and lamps	1 · Första kretsen: tryckknappar och lampor
@@ -296,6 +297,7 @@ Cable {} is a {} cable on a {} connection	Kabel {} är en {}-kabel på en {}-ans
 Cable {} is used for {} bus connections	Kabel {} används för {} bussanslutningar
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} behöver en böjradie på {} mm, släpkedja {} har {} mm
 Cables and wire numbers	Kablar och ledningsnummer
+Calculated with these opened terminals closed: {}	Beräknat med dessa öppnade plintar slutna: {}
 Cam profile switch NC	Kurvbrytare, brytande
 Cam profile switch NO	Kurvbrytare, slutande
 Cam switch NC	Kambrytare, brytande
@@ -2383,6 +2385,7 @@ Terminal strip {}	Plintrad {}
 Terminal strips and PLC addresses	Plintrader och PLC-adresser
 Terminal {}	Plint {}
 Terminal {} is drawn with {} connection points, its template has {}	Plint {} är ritad med {} anslutningspunkter, dess funktionsmall har {}
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Plint {} är öppen: dess sidor är separata nät; skydd, kabeldimensionering, laster och kortslutning beräknas med den sluten
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Plint {} på plintraden {} har artikeln {} från sitt område: ändra områdets artikel vid dess huvudplint
 Terminal, square (CH)	Plint, kvadratisk (CH)
 Termination (from)	Avslutning (från)
@@ -2672,7 +2675,6 @@ Through-beam sensor, 3-wire	Envägsfotocell, 3-tråds
 Through-beam sensor, 4-wire	Envägsfotocell, 4-tråds
 Through-beam transmitter	Envägsfotocell, sändare
 Thyristor	Tyristor
-Tightening torque	Åtdragningsmoment
 Tilted on a flat roof	Lutat på platt tak
 Time a key point stays marked after the pointer left it	Tid som en nyckelpunkt förblir markerad efter att pekaren lämnat den
 Time function	Tidsfunktion
@@ -3239,6 +3241,7 @@ yellow	gul
 {}: PV arrays {} and {} lie over each other	{}: solcellsfälten {} och {} ligger över varandra
 {}: \"{}\" is not one of {}	{}: \"{}\" är inte ett av {}
 {}: a TT system needs a residual current device	{}: ett TT-system kräver en jordfelsbrytare
+{}: a cable has 1 to {} cores	{}: en kabel har 1 till {} ledare
 {}: a layer name has at most {} characters	{}: ett lagernamn har högst {} tecken
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: ett lagernamn har bara bokstäverna A till Z, siffror och tecknen _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: en skärm är ritad, men kabeln är inställd utan skärm
@@ -3261,6 +3264,7 @@ yellow	gul
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: tecken i det här namnet som kan avsluta en kommentar eller en rad skrivs som _ i programmet
 {}: column {} holds a formula without a value: {}	{}: kolumnen {} innehåller en formel utan värde: {}
 {}: compression method not supported	{}: komprimeringsmetoden stöds inte
+{}: conductors of different cross-sections are entered as a list of cores	{}: ledare med olika area anges som en lista med ledare
 {}: connection point {} of terminal {} is drawn {} times	{}: anslutningspunkt {} på plint {} är ritad {} gånger
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: symbolens anslutningspunkter {} är kopplade; bara en ritning utan ledningar kan vara en parkorsreferens
 {}: connection points {} used by {} functions (pages {})	{}: anslutningspunkter {} används av {} funktioner (sidor {})
@@ -3309,6 +3313,7 @@ yellow	gul
 {}: mounting planes {} and {} run into each other	{}: monteringsplanen {} och {} går in i varandra
 {}: mounting problem {}: {}	{}: monteringsproblem {}: {}
 {}: no consumption data for {}	{}: inga förbrukningsdata för {}
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: ingen ledararea, t.ex. 4x1.5 eller 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: inga borrdata, hål eller urtag på {} är antagna: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ingen bygelartikel för bygel {} (tekniska data Jumper för plintartikeln)
 {}: no light	{}: inget ljus
@@ -3360,6 +3365,7 @@ yellow	gul
 {}: symbol {} has not as many connection points as the terminal	{}: symbolen {} har inte lika många anslutningspunkter som plinten
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbol {} har {} anslutningspunkter, den ritade symbolen har {}
 {}: symbol {} is no function of this device	{}: symbolen {} är ingen funktion hos denna apparat
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: plint {} kan inte öppnas, dess typ är {}; frånskiljnings-, brytar- och säkringsplintar kan det
 {}: terminal {} does not stand next to its block {}	{}: plint {} står inte bredvid sitt block {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: plint {} finns redan; en andra symbol på den våningen vore samma plint
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: plint {} har i projektfilen en våning som inte är 1 till 9; den räknas som ingen våning

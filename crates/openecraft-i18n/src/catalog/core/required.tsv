@@ -2,6 +2,7 @@
 (any)	(beliebig)	(quelconque)	(cualquiera)
 (missing main function)	(Hauptfunktion fehlt)	(fonction principale manquante)	(falta la función principal)
 (no part)	(kein Artikel)	(pas d'article)	(sin pieza)
+(open)	(offen)	(ouvert)	(abierto)
 - - closes a loop, not to scale	- - schließt eine Schleife, nicht maßstäblich	- - ferme une boucle, pas à l'échelle	- - cierra un bucle, no a escala
 // branch not to scale	// Abzweig nicht maßstäblich	// branche pas à l'échelle	// rama no a escala
 1 · First circuit: push buttons and lamps	1 · Erster Stromkreis: Taster und Leuchten	1 · Premier circuit : boutons-poussoirs et voyants	1 · Primer circuito: pulsadores y pilotos
@@ -530,6 +531,7 @@ Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} braucht 
 Cable {}: its cores to {} are not laid, the devices are not in the enclosure its sheath ends in	Kabel {}: Die Adern zu {} sind nicht verlegt, die Geräte sind nicht in dem Gehäuse, in dem der Mantel endet	Câble {} : ses conducteurs vers {} ne sont pas posés, les appareils ne sont pas dans l'enveloppe où finit sa gaine	Cable {}: sus conductores hacia {} no están tendidos, los aparatos no están en el armario donde termina su cubierta
 Cables and wire numbers	Kabel und Leitungsnummern	Câbles et numéros de fils	Cables y números de hilo
 Cables, harnesses and enclosures	Kabel, Kabelbäume und Gehäuse	Câbles, faisceaux et enveloppes	Cables, mazos y envolventes
+Calculated with these opened terminals closed: {}	Gerechnet mit diesen geöffneten Klemmen als geschlossen: {}	Calculé avec ces bornes ouvertes considérées fermées : {}	Calculado con estos bornes abiertos como cerrados: {}
 Calculation, IEC/TR 60890 (10.10.4.3)	Berechnung, IEC/TR 60890 (10.10.4.3)	Calcul, IEC/TR 60890 (10.10.4.3)	Cálculo, IEC/TR 60890 (10.10.4.3)
 Cam profile switch NC	Kurvenschalter Öffner	Interrupteur à profil de came NF	Interruptor de perfil de leva NC
 Cam profile switch NO	Kurvenschalter Schließer	Interrupteur à profil de came NO	Interruptor de perfil de leva NA
@@ -3371,6 +3373,7 @@ Terminal with four connection points	Klemme mit vier Anschlusspunkten	Borne à q
 Terminal with four connection points, square (CH)	Klemme mit vier Anschlusspunkten, quadratisch (CH)	Borne à quatre points de raccordement, carrée (CH)	Borna con cuatro puntos de conexión, cuadrada (CH)
 Terminal {}	Klemme {}	Borne {}	Borne {}
 Terminal {} is drawn with {} connection points, its template has {}	Klemme {} ist mit {} Anschlüssen gezeichnet, ihre Funktionsvorlage hat {}	La borne {} est dessinée avec {} points de raccordement, son modèle de fonction en a {}	El borne {} está dibujado con {} puntos de conexión, su plantilla de función tiene {}
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Klemme {} ist offen: Ihre Seiten sind getrennte Netze; Schutz, Kabeldimensionierung, Lasten und Kurzschluss werden mit geschlossener Klemme gerechnet	La borne {} est ouverte : ses côtés sont des réseaux séparés ; protection, dimensionnement des câbles, charges et court-circuit sont calculés avec la borne fermée	El borne {} está abierto: sus lados son redes separadas; protección, dimensionado de cables, cargas y cortocircuito se calculan con el borne cerrado
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Klemme {} der Leiste {} hat den Artikel {} ihres Bereichs: den Artikel des Bereichs an seiner Hauptklemme ändern	La borne {} du bornier {} a l'article {} de sa zone : modifiez l'article de la zone à sa borne principale	El borne {} de la regleta {} tiene el artículo {} de su zona: cambie el artículo de la zona en su borne principal
 Terminal, square (CH)	Klemme, quadratisch (CH)	Borne, carrée (CH)	Borne, cuadrado (CH)
 Termination (from)	Abschluss (von)	Terminaison (de)	Terminación (desde)
@@ -4083,7 +4086,6 @@ Through-beam sensor, 3-wire	Einweg-Lichtschranke Sender und Empfänger, 3-Leiter
 Through-beam sensor, 4-wire	Einweg-Lichtschranke Sender und Empfänger, 4-Leiter	Barrière photoélectrique émetteur et récepteur, 4 fils	Barrera fotoeléctrica emisor y receptor, 4 hilos
 Through-beam transmitter	Einweg-Lichtschranke Sender	Émetteur de barrière photoélectrique	Emisor de barrera fotoeléctrica
 Thyristor	Thyristor	Thyristor	Tiristor
-Tightening torque	Anzugsdrehmoment	Couple de serrage	Par de apriete
 Tilted on a flat roof	Aufgeständert auf einem Flachdach	Incliné sur un toit plat	Inclinado en una cubierta plana
 Time a key point stays marked after the pointer left it	Dauer, die ein Fangpunkt markiert bleibt, nachdem der Zeiger ihn verlassen hat	Durée pendant laquelle un point clé reste marqué après le départ du pointeur	Tiempo que un punto clave sigue marcado después de que el puntero lo deja
 Time function	Zeitfunktion	Fonction de temporisation	Función de tiempo
@@ -4447,6 +4449,7 @@ added	hinzugefügt	ajouté	añadido
 all cables	alle Kabel	tous les câbles	todos los cables
 all wires	alle Drähte	tous les fils	todos los hilos
 an address in {} of type {}	eine Adresse in {} vom Typ {}	une adresse dans {} de type {}	una dirección en {} de tipo {}
+an end plate or end bracket lies between them	ein Abschlussdeckel oder ein Endhalter liegt dazwischen	un flasque d’extrémité ou une butée d’arrêt se trouve entre elles	hay una tapa final o un soporte final entre ellos
 an operand of the kind {}	ein Operand der Art {}	un opérande du genre {}	un operando de la clase {}
 and {} more task areas	und {} weitere Bereiche der Sehaufgabe	et {} autres zones de travail	y {} áreas de tarea más
 another program wrote the file at the same time	ein anderes Programm hat die Datei gleichzeitig geschrieben	un autre programme a écrit le fichier en même temps	otro programa escribió el archivo al mismo tiempo
@@ -4837,6 +4840,7 @@ not in the panel layout	nicht im Schaltschrankaufbau	pas dans l'implantation	no 
 not in the same line-up or room	nicht in derselben Anreihung oder demselben Raum	pas dans la même juxtaposition ni la même salle	no está en la misma alineación ni en la misma sala
 not reached	nicht erreicht	non atteint	no alcanzado
 not routed: {}	nicht verlegt: {}	non routé : {}	no tendido: {}
+not side by side: {} between them	nicht nebeneinander: {} dazwischen	pas côte à côte : {} entre elles	no están uno junto a otro: {} entre ellos
 number of a column that cannot be read, the usual one taken	nicht lesbare Spaltennummer, die übliche genommen	numéro de colonne illisible, le numéro habituel est retenu	número de columna no legible, tomado el habitual
 number of a connection that its conductor has another one for	Verbindungsnummer, zu der ihre Ader eine andere hat	numéro d'une connexion dont le conducteur en a un autre	número de una conexión cuyo conductor tiene otro
 number of conductors not stated	Anzahl der Leiter nicht angegeben	nombre de conducteurs non indiqué	número de conductores no indicado
@@ -4845,7 +4849,9 @@ object of a drawing that cannot be shown	Zeichnungsobjekt, das nicht dargestellt
 object whose symbol the file does not have	Objekt, dessen Symbol die Datei nicht hat	objet dont le fichier n'a pas le symbole	objeto cuyo símbolo no tiene el archivo
 object without a fluid or electrical connection point	Objekt ohne Fluid- oder Elektroanschluss	objet sans point de connexion fluidique ou électrique	objeto sin punto de conexión fluídico o eléctrico
 objects nested too deep at {}	Zu tief verschachtelte Objekte bei {}	Des objets trop imbriqués à {}	Objetos demasiado anidados en {}
+of different parts	verschiedene Artikel	d’articles différents	de artículos diferentes
 olive	oliv	olive	oliva
+on different levels	auf verschiedenen Etagen	à des étages différents	en niveles diferentes
 on page {}	auf Seite {}	sur la page {}	en la página {}
 on the door	auf der Tür	sur la porte	en la puerta
 on the left	links	à gauche	a la izquierda
@@ -5041,6 +5047,7 @@ terminal without a number, numbered by the importer	Klemme ohne Nummer, vom Impo
 terminal without a strip	Klemme ohne Leiste	borne sans bornier	borne sin regleta
 terminal without a strip: put into the strip -X?	Klemme ohne Leiste: in die Leiste -X? gesetzt	borne sans bornier : placée dans le bornier -X?	borne sin regleta: puesto en la regleta -X?
 terminal without a strip: that of its label taken	Klemme ohne Leiste: die ihrer Beschriftung genommen	borne sans bornier : celui de son étiquette est retenu	borne sin regleta: tomada la de su etiqueta
+terminal {} does not take this kind of jumper	Klemme {} nimmt diese Art Brücke nicht auf	la borne {} n’accepte pas ce type de pont	el borne {} no admite este tipo de puente
 terminals joined by a jumper and by a wire	Klemmen, die durch eine Brücke und eine Leitung verbunden sind	bornes reliées par un pont et par un fil	bornes unidos por un puente y por un hilo
 terminals not stated, by the size (NFPA 70, 110.14(C))	Anschlussklemmen nicht angegeben, nach der Leitergröße (NFPA 70, 110.14(C))	bornes non indiquées, selon la section (NFPA 70, 110.14(C))	bornes no indicados, según el tamaño (NFPA 70, 110.14(C))
 terminals without the name of a strip, named by the importer	Klemmen ohne Leistennamen, vom Import benannt	bornes sans nom de bornier, nommées par l'importation	bornes sin nombre de regleta, nombrados por la importación
@@ -5596,6 +5603,7 @@ yellow	gelb	jaune	amarillo
 {}: \"{}\" is not one of {}	{}: \"{}\" ist keiner von {}	{} : \"{}\" ne fait pas partie de {}	{}: \"{}\" no es uno de {}
 {}: a TT system needs a residual current device	{}: ein TT-System braucht eine Fehlerstrom-Schutzeinrichtung	{} : un schéma TT nécessite un dispositif différentiel	{}: un sistema TT necesita un dispositivo diferencial
 {}: a busbar system has no part, the size of its bars is not known	{}: Ein Sammelschienensystem hat keinen Artikel, die Größe seiner Schienen ist nicht bekannt	{} : un système de jeu de barres n'a pas d'article, la taille de ses barres n'est pas connue	{}: un sistema de barras no tiene artículo, no se conoce el tamaño de sus barras
+{}: a cable has 1 to {} cores	{}: ein Kabel hat 1 bis {} Adern	{} : un câble a de 1 à {} conducteurs	{}: un cable tiene de 1 a {} conductores
 {}: a further placement has the connection points of its function; these values would change them	{}: Eine weitere Platzierung hat die Anschlüsse ihrer Funktion; diese Werte würden sie ändern	{} : un placement supplémentaire a les points de connexion de sa fonction ; ces valeurs les modifieraient	{}: una colocación adicional tiene los puntos de conexión de su función; estos valores los cambiarían
 {}: a jumper joins no terminals of the strip	{}: eine Brücke verbindet keine Klemmen der Leiste	{} : un pont ne relie aucune borne du bornier	{}: un puente no une ningún borne de la regleta
 {}: a jumper of terminal {} ends at a terminal that is not on the strip	{}: eine Brücke der Klemme {} endet an einer Klemme, die nicht auf der Leiste ist	{} : un pont de la borne {} aboutit à une borne qui n'est pas sur le bornier	{}: un puente del borne {} termina en un borne que no está en la regleta
@@ -5636,6 +5644,7 @@ yellow	gelb	jaune	amarillo
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: Zeichen dieses Namens, die einen Kommentar oder eine Zeile beenden könnten, stehen im Programm als _	{} : les caractères de ce nom qui pourraient terminer un commentaire ou une ligne sont écrits _ dans le programme	{}: los caracteres de este nombre que podrían terminar un comentario o una línea se escriben como _ en el programa
 {}: column {} holds a formula without a value: {}	{}: Die Spalte {} enthält eine Formel ohne Wert: {}	{} : la colonne {} contient une formule sans valeur : {}	{}: la columna {} contiene una fórmula sin valor: {}
 {}: compression method not supported	{}: Kompressionsverfahren wird nicht unterstützt	{} : méthode de compression non prise en charge	{}: método de compresión no admitido
+{}: conductors of different cross-sections are entered as a list of cores	{}: Leiter verschiedener Querschnitte werden als Liste von Adern eingegeben	{} : des conducteurs de sections différentes se saisissent comme liste de conducteurs	{}: los conductores de secciones distintas se introducen como lista de conductores
 {}: connection point {} of terminal {} is drawn {} times	{}: Anschluss {} der Klemme {} ist {} Mal gezeichnet	{} : le point de raccordement {} de la borne {} est dessiné {} fois	{}: el punto de conexión {} del borne {} está dibujado {} veces
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: Anschlüsse {} des Symbols sind verbunden; nur eine Darstellung ohne Verbindungen kann ein Paarverweis sein	{} : les points de connexion {} du symbole sont câblés ; seul un dessin sans fils peut être une référence croisée de paire	{}: los puntos de conexión {} del símbolo están cableados; solo un dibujo sin cables puede ser una referencia cruzada de pareja
 {}: connection points {} used by {} functions (pages {})	{}: Anschlussbezeichnungen {} von {} Funktionen verwendet (Seiten {})	{} : points de connexion {} utilisés par {} fonctions (pages {})	{}: puntos de conexión {} usados por {} funciones (páginas {})
@@ -5715,6 +5724,7 @@ yellow	gelb	jaune	amarillo
 {}: mounting problem {}: {}	{}: Montageproblem {}: {}	{} : problème de montage {} : {}	{}: problema de montaje {}: {}
 {}: neither a rated short-time withstand current (Icw) nor a rated conditional short-circuit current (Icc) is declared	{}: Weder ein Bemessungskurzzeitstrom (Icw) noch ein bedingter Bemessungskurzschlussstrom (Icc) ist angegeben	{} : ni courant assigné de courte durée admissible (Icw) ni courant de court-circuit conditionnel assigné (Icc) n'est déclaré	{}: no se declara ni una corriente asignada de corta duración admisible (Icw) ni una corriente de cortocircuito condicional asignada (Icc)
 {}: no consumption data for {}	{}: keine Verbrauchsangaben für {}	{} : pas de consommation pour {}	{}: sin datos de consumo para {}
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: kein Querschnitt, z. B. 4x1.5 oder 4G1.5	{} : pas une section, p. ex. 4x1.5 ou 4G1.5	{}: no es una sección, p. ej. 4x1.5 o 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: keine Bohrdaten, Bohrungen oder Ausschnitte auf {} sind angenommen: {}	{} : pas de données de perçage, trous ou découpes sur {} supposés : {}	{}: sin datos de taladrado, taladros o recortes en {} supuestos: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: kein Brückenartikel für Brücke {} (technische Daten Jumper des Klemmenartikels)	{} : aucun article de pont pour le pont {} (données techniques Jumper de l'article de borne)	{}: ningún artículo de puente para el puente {} (datos técnicos Jumper del artículo de borna)
 {}: no light	{}: kein Licht	{} : pas de lumière	{}: sin luz
@@ -5878,6 +5888,7 @@ yellow	gelb	jaune	amarillo
 {}: symbol {} has not as many connection points as the terminal	{}: Symbol {} hat nicht so viele Anschlüsse wie die Klemme	{} : le symbole {} n'a pas autant de points de raccordement que la borne	{}: el símbolo {} no tiene tantos puntos de conexión como el borne
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: Symbol {} hat {} Anschlusspunkte, das gezeichnete Symbol hat {}	{} : le symbole {} a {} points de connexion, le symbole dessiné en a {}	{}: el símbolo {} tiene {} puntos de conexión, el símbolo dibujado tiene {}
 {}: symbol {} is no function of this device	{}: Symbol {} ist keine Funktion dieses Betriebsmittels	{} : le symbole {} n'est pas une fonction de cet appareil	{}: el símbolo {} no es una función de este dispositivo
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: Klemme {} kann nicht geöffnet werden, ihr Typ ist {}; möglich ist es bei Trenn-, Schalt- und Sicherungsklemmen	{} : la borne {} ne peut pas être ouverte, son type est {} ; les bornes de sectionnement, de commutation et à fusible le peuvent	{}: el borne {} no se puede abrir, su tipo es {}; los de seccionamiento, conmutación y con fusible sí
 {}: terminal {} connects points of different potential types: {}	{}: Klemme {} verbindet Anschlüsse verschiedener Potentialarten: {}	{} : la borne {} relie des points de types de potentiel différents : {}	{}: el borne {} une puntos de tipos de potencial distintos: {}
 {}: terminal {} does not stand next to its block {}	{}: Klemme {} steht nicht neben ihrem Block {}	{} : la borne {} n'est pas à côté de son bloc {}	{}: el borne {} no está junto a su bloque {}
 {}: terminal {} does not take jumpers of kind {}	{}: Klemme {} nimmt keine Brücken der Art {} auf	{} : la borne {} n'accepte pas les ponts de type {}	{}: el borne {} no admite puentes del tipo {}

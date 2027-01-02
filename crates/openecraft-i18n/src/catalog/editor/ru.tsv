@@ -623,6 +623,7 @@ Close door	Закрыть дверь
 Close page tab	Закрыть вкладку листа
 Close project	Закрыть проект
 Close shared project	Закрыть общий проект
+Close terminals	Замкнуть клеммы
 Closed arrow	Закрытая стрелка
 Closed curve	Замкнутая кривая
 Closed segment	Закрытый участок
@@ -2234,6 +2235,7 @@ Open project	Открыть проект
 Open project in new window…	Открыть проект в новом окне…
 Open project server	Открыть сервер проектов
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Открывать проекты и файлы из Autodesk Vault, помещать проект, экспорты и 3D-модели в хранилище
+Open terminals	Разомкнуть клеммы
 Open the disk image	Открыть образ диска
 Open the project	Открыть проект
 Open the selection: its properties, in the floor plan its face	Открыть выбранное: его свойства, на плане помещения его сторону
@@ -2289,6 +2291,7 @@ Option	Параметр
 Option {}	Параметр {}
 Optional	Необязательный
 Options	Параметры
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Или жилы и сечение: 4x1.5, 4G1.5 (с защитным проводником), 2x2x0.5 (пары)
 Orbit direction	Направление вращения
 Orbit the 3D view	Вращать 3D-вид
 Order	Порядок
@@ -3662,6 +3665,7 @@ The share of the light the slats reflect	Доля света, которую о�
 The share of the opening its frame and bars take	Доля проёма, которую занимают рама и переплёты
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Доля рабочей плоскости, где одного дневного света достаточно не менее чем в половине часов использования
 The side of {} is open	Сторона {} открыта
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	Стороны разомкнутой клеммы — отдельные цепи на чертеже и в перечнях; защита, выбор сечения кабелей, нагрузки и короткое замыкание рассчитываются при замкнутой клемме
 The standard {} has a macro of this name: that one is inserted.	В стандарте {} есть макрос с этим именем: вставляется он.
 The standard {} has a template of this name: choose another name	В стандарте {} есть шаблон с этим именем: выберите другое имя
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Состояние сохранения показано в строке состояния и на панели «Сервер проектов»: сохранено, ещё не сохранено, сохранение, ожидание сервера, сбой или сохранено частично. Локальная копия восстановления ведётся дополнительно; она не является сохранением на сервере проектов.
@@ -3738,6 +3742,7 @@ Those the function templates of the parts name; a row without one stays as it is
 Three fingers	Три пальца
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Здесь должны сходиться три провода: один в его направлении и два поперёк. До тех пор соединение выстраивается в порядке схемы.
 Three-phase short-circuit current at the supply point	Ток трёхфазного короткого замыкания в точке питания
+Tighten with {} Nm	Затянуть моментом {} Н·м
 Tilt	Наклон
 Time for the way	Время прохождения пути
 Time span	Интервал времени
@@ -4175,6 +4180,7 @@ x {}, z {}	x {}, z {}
 {} (missing)	{} (отсутствует)
 {} (no such device)	{} (нет такого устройства)
 {} (not placed in the layout)	{} (не размещено в компоновке)
+{} (open)	{} (разомкнута)
 {} (own list)	{} (собственный список)
 {} (pinned to {}, which does not have it)	{} (закреплён за {}, в котором его нет)
 {} (pinned)	{} (закреплён)
@@ -4458,6 +4464,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: зачистить {} мм, {}
 {}: the daylight of every hour of the year	{}: дневной свет каждого часа года
 {}: the year of {}	{}: год {}
+{}: tighten with {} Nm	{}: затянуть моментом {} Н·м
 {}: {} %, {} of {} items alike	{}: {} %, похожих элементов: {} из {}
 {}: {} addresses changed	{}: изменено адресов: {}
 {}: {} changes in the open project (not saved yet)	{}: изменений в открытом проекте: {} (ещё не сохранены)

@@ -242,6 +242,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Listă de debitare a barelor de cupru
 Core designation	Denumirea firului
 Core designation to put it before; without it: at the end	Denumirea firului înaintea căruia să fie plasat; fără: la sfârșit
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Denumirile firelor, separate prin spații, de ex. BN BK GY GNYE, sau numărul de fire cu secțiunea lor: 4x1.5, 4G1.5 (unul dintre ele conductorul de protecție GNYE), 2x2x0.5 (perechi)
 Corner points in metres	Puncte de colț în metri
 Corner points on the mounting plate in mm	Colțuri pe placa de montaj în mm
 Corner radius of a rectangular cutout in mm	Raza de colț a unui decupaj dreptunghiular în mm
@@ -1139,7 +1140,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	Doar wire, cable sau tube
 Only wires with this state: open, one_end, locked, wired, changed or problem	Doar conductoarele cu această stare: open, one_end, locked, wired, changed sau problem
 Opaque background in the paper colour	Fundal opac în culoarea hârtiei
+Open; false: closed again	Deschise; false: din nou închise
 Openings: auto (punch of the size, else contour) or contour	Decupaje: auto (poanson de mărimea respectivă, altfel contur) sau contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Deschide sau închide bornele cu separare, de comutare și cu siguranță fuzibilă ale unui șir: laturile uneia deschise sunt rețele separate în desen, în liste și în rapoartele de borne; protecția, dimensionarea cablurilor, sarcinile și scurtcircuitul se calculează cu borna închisă
 Operating pressure in bar (0 = hose ratings are not checked)	Presiune de lucru în bar (0 = presiunile nominale ale furtunurilor nu se verifică)
 Option name	Nume opțiune
 Option name, e.g. STARTER	Nume opțiune, de ex. STARTER

@@ -2,6 +2,7 @@
 (any)	(herhangi)
 (missing main function)	(ana fonksiyon eksik)
 (no part)	(parça yok)
+(open)	(açık)
 - - closes a loop, not to scale	- - bir döngüyü kapatır, ölçekli değil
 // branch not to scale	// dal ölçekli değil
 1 · First circuit: push buttons and lamps	1 · İlk devre: butonlar ve lambalar
@@ -295,6 +296,7 @@ Cable {} is a {} cable on a {} connection	Kablo {0}, bir {2} bağlantısında {1
 Cable {} is used for {} bus connections	Kablo {}, {} bus bağlantısı için kullanılıyor
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	{0} kablosu {1} mm bükülme yarıçapı gerektiriyor, {2} enerji zincirinde {3} mm var
 Cables and wire numbers	Kablolar ve tel numaraları
+Calculated with these opened terminals closed: {}	Şu açık klemensler kapalıymış gibi hesaplandı: {}
 Cam profile switch NC	Profil kam şalteri NK
 Cam profile switch NO	Profil kam şalteri NA
 Cam switch NC	Kam şalteri NK
@@ -2384,6 +2386,7 @@ Terminal strip {}	Klemens şeridi {}
 Terminal strips and PLC addresses	Klemens şeritleri ve PLC adresleri
 Terminal {}	Klemens {}
 Terminal {} is drawn with {} connection points, its template has {}	{} klemensi {} bağlantı noktasıyla çizilmiş, fonksiyon şablonunda {} tane var
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	{} klemensi açık: iki tarafı ayrı ağlardır; koruma, kablo boyutlandırma, yükler ve kısa devre klemens kapalıyken hesaplanır
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	{1} klemens dizisinin {0} klemensi, alanının {2} parçasına sahip: alanın parçasını ana klemensinde değiştirin
 Terminal, square (CH)	Klemens, kare (CH)
 Termination (from)	Sonlandırma (başlangıç)
@@ -2678,7 +2681,6 @@ Through-beam sensor, 3-wire	Karşılıklı tip sensör, 3 telli
 Through-beam sensor, 4-wire	Karşılıklı tip sensör, 4 telli
 Through-beam transmitter	Karşılıklı tip verici
 Thyristor	Tristör
-Tightening torque	Sıkma torku
 Tilted on a flat roof	Düz çatıda eğimli
 Time a key point stays marked after the pointer left it	İşaretçi ayrıldıktan sonra bir anahtar noktanın işaretli kaldığı süre
 Time function	Zaman fonksiyonu
@@ -3246,6 +3248,7 @@ yellow	sarı
 {}: PV arrays {} and {} lie over each other	{}: PV dizileri {} ve {} üst üste biniyor
 {}: \"{}\" is not one of {}	{}: \"{}\", {} değerlerinden biri değil
 {}: a TT system needs a residual current device	{}: TT sistemi bir kaçak akım koruma cihazı gerektirir
+{}: a cable has 1 to {} cores	{}: bir kabloda 1 ile {} arası damar bulunur
 {}: a layer name has at most {} characters	{}: katman adı en çok {} karakterdir
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: katman adında yalnızca A ile Z arası harfler, rakamlar ve _ - $ . karakterleri bulunur
 {}: a shield is drawn, but the cable is set to have none	{}: bir ekran çizilmiş, ancak kablo ekransız olarak ayarlı
@@ -3270,6 +3273,7 @@ yellow	sarı
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: bu adın bir yorumu veya satırı bitirebilecek karakterleri programda _ olarak yazılır
 {}: column {} holds a formula without a value: {}	{}: {} sütununda değeri olmayan bir formül var: {}
 {}: compression method not supported	{}: sıkıştırma yöntemi desteklenmiyor
+{}: conductors of different cross-sections are entered as a list of cores	{}: farklı kesitli iletkenler damar listesi olarak girilir
 {}: connection point {} of terminal {} is drawn {} times	{0}: {2} klemensinin {1} bağlantı noktası {3} kez çizilmiş
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: sembolün {} bağlantı noktaları kablolu; yalnızca kablosuz bir çizim çift çapraz referans olabilir
 {}: connection points {} used by {} functions (pages {})	{}: {} bağlantı noktaları {} fonksiyon tarafından kullanılıyor (sayfalar {})
@@ -3318,6 +3322,7 @@ yellow	sarı
 {}: mounting planes {} and {} run into each other	{}: {} ve {} montaj düzlemleri birbirinin içinden geçiyor
 {}: mounting problem {}: {}	{}: montaj sorunu {}: {}
 {}: no consumption data for {}	{}: {} için tüketim verisi yok
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: kesit yok, örn. 4x1.5 veya 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: delme verisi yok, {} üzerindeki delikler veya kesimler varsayıldı: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: {} köprüsü için köprü parçası yok (klemens parçasının Jumper teknik verisi)
 {}: no light	{}: ışık yok
@@ -3370,6 +3375,7 @@ yellow	sarı
 {}: symbol {} has not as many connection points as the terminal	{}: {} sembolünün klemens kadar bağlantı noktası yok
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: {} sembolünün {} bağlantı noktası var, çizili sembolün {}
 {}: symbol {} is no function of this device	{}: {} sembolü bu cihazın bir fonksiyonu değil
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: {} klemensi açılamaz, tipi {}; ayırma, anahtarlama ve sigortalı klemensler açılabilir
 {}: terminal {} does not stand next to its block {}	{}: {} klemensi {} bloğunun yanında değil
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: {} klemensi zaten var; o kattaki ikinci bir sembol aynı klemens olurdu
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: {} klemensinin proje dosyasındaki katı 1 ile 9 arasında değil; kat yok sayılır

@@ -2,6 +2,7 @@
 (any)	(будь-який)
 (missing main function)	(відсутня головна функція)
 (no part)	(без виробу)
+(open)	(розімкнена)
 - - closes a loop, not to scale	- - замикає петлю, не в масштабі
 // branch not to scale	// відгалуження не в масштабі
 1 · First circuit: push buttons and lamps	1 · Перше коло: кнопки та лампи
@@ -293,6 +294,7 @@ Cable {} is a {} cable on a {} connection	Кабель {} – це кабель 
 Cable {} is used for {} bus connections	Кабель {} використано для {} шинних з’єднань
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Кабель {} потребує радіуса згину {} мм, кабельний ланцюг {} має {} мм
 Cables and wire numbers	Кабелі та номери проводів
+Calculated with these opened terminals closed: {}	Розраховано так, ніби ці розімкнені клеми замкнені: {}
 Cam profile switch NC	Копірний вимикач, розмикальний
 Cam profile switch NO	Копірний вимикач, замикальний
 Cam switch NC	Кулачковий вимикач, розмикальний
@@ -2376,6 +2378,7 @@ Terminal strip {}	Клемна колодка {}
 Terminal strips and PLC addresses	Клемні колодки та адреси ПЛК
 Terminal {}	Клема {}
 Terminal {} is drawn with {} connection points, its template has {}	Клему {} намальовано з кількістю точок підключення {}, а в її шаблоні функцій їх {}
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Клема {} розімкнена: її боки — окремі кола; захист, вибір перерізу кабелів, навантаження та коротке замикання розраховуються із замкненою клемою
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Клема {} клемника {} має виріб {} своєї області: змініть виріб області біля її головної клеми
 Terminal, square (CH)	Клема, квадратна (CH)
 Termination (from)	Оконцювання (від)
@@ -2665,7 +2668,6 @@ Through-beam sensor, 3-wire	Однопроменевий датчик, 3-про�
 Through-beam sensor, 4-wire	Однопроменевий датчик, 4-провідний
 Through-beam transmitter	Однопроменевий датчик, передавач
 Thyristor	Тиристор
-Tightening torque	Момент затягування
 Tilted on a flat roof	З нахилом на плоскому даху
 Time a key point stays marked after the pointer left it	Час, протягом якого ключова точка залишається позначеною після відходу вказівника
 Time function	Функція часу
@@ -3228,6 +3230,7 @@ yellow	жовтий
 {}: PV arrays {} and {} lie over each other	{}: фотоелектричні поля {} і {} перекриваються
 {}: \"{}\" is not one of {}	{}: «{}» не входить до {}
 {}: a TT system needs a residual current device	{}: система TT потребує пристрою захисного вимкнення
+{}: a cable has 1 to {} cores	{}: у кабелі від 1 до {} жил
 {}: a layer name has at most {} characters	{}: назва шару містить не більше {} знаків
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: назва шару містить лише літери від A до Z, цифри та знаки _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: екран намальовано, але для кабелю задано відсутність екрана
@@ -3250,6 +3253,7 @@ yellow	жовтий
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: символи цієї назви, які могли б завершити коментар або рядок, записано в програмі як _
 {}: column {} holds a formula without a value: {}	{}: стовпець {} містить формулу без значення: {}
 {}: compression method not supported	{}: метод стиснення не підтримується
+{}: conductors of different cross-sections are entered as a list of cores	{}: провідники різних перерізів вводяться списком жил
 {}: connection point {} of terminal {} is drawn {} times	{}: точку підключення {} клеми {} накреслено кілька разів: {}
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: точки підключення {} символу під'єднано; парним перехресним посиланням може бути лише зображення без проводів
 {}: connection points {} used by {} functions (pages {})	{}: точки підключення {} використовуються {} функціями (сторінки {})
@@ -3298,6 +3302,7 @@ yellow	жовтий
 {}: mounting planes {} and {} run into each other	{}: монтажні площини {} і {} перетинаються
 {}: mounting problem {}: {}	{}: проблема монтажу {}: {}
 {}: no consumption data for {}	{}: немає даних про споживання для {}
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: немає перерізу, наприклад 4x1.5 або 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: немає даних свердління, отвори або вирізи на {} припущені: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: немає виробу перемички для перемички {} (технічні дані Jumper виробу клеми)
 {}: no light	{}: немає світла
@@ -3349,6 +3354,7 @@ yellow	жовтий
 {}: symbol {} has not as many connection points as the terminal	{}: символ {} має не стільки точок підключення, скільки клема
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: кількість точок підключення символу {} — {}, накресленого символу — {}
 {}: symbol {} is no function of this device	{}: символ {} не є функцією цього пристрою
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: клему {} не можна розімкнути, її тип — {}; це можливо для роз'єднувальних, комутаційних і запобіжникових клем
 {}: terminal {} does not stand next to its block {}	{}: клема {} стоїть не поруч зі своїм блоком {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: клема {} уже є; другий символ на цьому ярусі був би тією самою клемою
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: у клеми {} у файлі проєкту ярус не від 1 до 9; він вважається відсутнім

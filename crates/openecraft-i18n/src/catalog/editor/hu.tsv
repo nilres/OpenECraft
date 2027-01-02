@@ -624,6 +624,7 @@ Close door	Ajtó bezárása
 Close page tab	Oldallap bezárása
 Close project	Projekt bezárása
 Close shared project	Megosztott projekt bezárása
+Close terminals	Sorkapcsok zárása
 Closed arrow	Zárt nyíl
 Closed curve	Zárt görbe
 Closed segment	Lezárt szakasz
@@ -2239,6 +2240,7 @@ Open project	Projekt megnyitása
 Open project in new window…	Projekt megnyitása új ablakban…
 Open project server	Projektkiszolgáló megnyitása
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Projektek és fájlok megnyitása az Autodesk Vaultból, a projekt, exportok és 3D-modellek elhelyezése a vaultban
+Open terminals	Sorkapcsok nyitása
 Open the disk image	Lemezkép megnyitása
 Open the project	A projekt megnyitása
 Open the selection: its properties, in the floor plan its face	A kijelölés megnyitása: tulajdonságai, az alaprajzon a nézete
@@ -2294,6 +2296,7 @@ Option	Opció
 Option {}	Opció {}
 Optional	Választható
 Options	Opciók
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Vagy erek és keresztmetszet: 4x1.5, 4G1.5 (védővezetővel), 2x2x0.5 (érpárok)
 Orbit direction	Forgatási irány
 Orbit the 3D view	A 3D nézet forgatása
 Order	Sorrend
@@ -3667,6 +3670,7 @@ The share of the light the slats reflect	A fény hányada, amelyet a lamellák v
 The share of the opening its frame and bars take	A nyílás hányada, amelyet a kerete és a bordái elfoglalnak
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	A munkasík hányada, ahol a nappali fény egyedül a használati órák legalább felében elég
 The side of {} is open	{} oldala nyitott
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	A nyitott sorkapocs oldalai a rajzban és a listákban külön hálózatok; a védelem, a kábelméretezés, a terhelések és a rövidzárlat zárt sorkapoccsal számolódnak
 The standard {} has a macro of this name: that one is inserted.	A(z) {} szabványnak van ilyen nevű makrója: az kerül beszúrásra.
 The standard {} has a template of this name: choose another name	A(z) {} szabványban van ilyen nevű sablon: válasszon másik nevet
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	A mentés állapota az állapotsorban és a Projektszerver panelen látható: mentve, még nincs mentve, mentés folyamatban, várakozás a szerverre, sikertelen vagy részben mentve. A helyi helyreállítási másolat emellett készül; az nem mentés a projektszerverre.
@@ -3743,6 +3747,7 @@ Those the function templates of the parts name; a row without one stays as it is
 Three fingers	Három ujj
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Itt három vezetéknek kell találkoznia: egynek az irányában és kettőnek keresztben. Addig a kapcsolat a kapcsolási rajz sorrendjében fűződik.
 Three-phase short-circuit current at the supply point	Háromfázisú zárlati áram a betáplálási pontnál
+Tighten with {} Nm	Húzza meg {} Nm nyomatékkal
 Tilt	Dőlésszög
 Time for the way	Az út ideje
 Time span	Időtartam
@@ -4180,6 +4185,7 @@ x {}, z {}	x {}, z {}
 {} (missing)	{} (hiányzik)
 {} (no such device)	{} (nincs ilyen eszköz)
 {} (not placed in the layout)	{} (nincs elhelyezve az elrendezésben)
+{} (open)	{} (nyitott)
 {} (own list)	{} (saját lista)
 {} (pinned to {}, which does not have it)	{} (rögzítve ehhez: {}, amelyben nincs meg)
 {} (pinned)	{} (rögzítve)
@@ -4464,6 +4470,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: csupaszítás {} mm, {}
 {}: the daylight of every hour of the year	{}: a nappali fény az év minden órájára
 {}: the year of {}	{}: {} éve
+{}: tighten with {} Nm	{}: húzza meg {} Nm nyomatékkal
 {}: {} %, {} of {} items alike	{}: {} %, hasonló elemek: {} / {}
 {}: {} addresses changed	{}: {} cím módosítva
 {}: {} changes in the open project (not saved yet)	{}: {} módosítás a megnyitott projektben (még nincs mentve)

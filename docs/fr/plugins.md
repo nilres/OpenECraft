@@ -1821,7 +1821,7 @@ La commande commune `list_cross_references` renvoie pour chaque fonction `id`, `
 `tag`, le `text` multiligne et les `references` (`text`, page cible `page`, null pour les cibles
 manquantes, et `id`, le symbole vers lequel il mène, null pour un appareil fluidique lié). Une
 fonction dessinée plusieurs fois liste ses placements supplémentaires après les autres fonctions,
-par type de représentation (un de chaque avec `first_only`) ; un placement renvoie à sa fonction. Les filtres facultatifs `id` et `page` utilisent les identifiants de symbole
+par type de représentation (un de chaque avec `first_only`) ; un placement renvoie à sa fonction. Une ligne de définition de câble a aussi une ligne : son `id`, le `tag` de son câble et les lignes du câble sur d'autres pages. Les filtres facultatifs `id` et `page` utilisent les identifiants de symbole
 natifs et les noms de page.
 La propriété est aussi disponible par `get_properties` et les sélecteurs de propriétés ;
 `set_properties` rejette les tentatives de figer sa valeur calculée.

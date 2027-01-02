@@ -1822,7 +1822,7 @@ El comando compartido `list_cross_references` devuelve de cada función su `id`,
 `tag`, el `text` de varias líneas y las `references` (`text`, página de destino `page`, null para
 los destinos ausentes, e `id`, el símbolo al que lleva, null para un dispositivo de fluidos
 vinculado). Una función dibujada varias veces lista sus colocaciones adicionales después de las
-otras funciones, por tipo de representación (una de cada uno con `first_only`); una colocación remite a su función. Los filtros opcionales `id` y `page` usan identificadores nativos
+otras funciones, por tipo de representación (una de cada uno con `first_only`); una colocación remite a su función. Una línea de definición de cable tiene también una fila: su `id`, el `tag` de su cable y las líneas del cable en otras páginas. Los filtros opcionales `id` y `page` usan identificadores nativos
 de símbolo y nombres de página.
 La propiedad está disponible también mediante `get_properties` y los selectores de
 propiedades; `set_properties` rechaza los intentos de congelar su valor calculado.

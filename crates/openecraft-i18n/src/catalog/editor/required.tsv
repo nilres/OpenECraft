@@ -1001,6 +1001,7 @@ Close door	Tür schließen	Fermer la porte	Cerrar la puerta
 Close page tab	Seitenregisterkarte schließen	Fermer l'onglet de page	Cerrar la pestaña de página
 Close project	Projekt schließen	Fermer le projet	Cerrar el proyecto
 Close shared project	Gemeinsames Projekt schließen	Fermer le projet partagé	Cerrar el proyecto compartido
+Close terminals	Klemmen schließen	Fermer les bornes	Cerrar los bornes
 Closed arrow	Geschlossener Pfeil	Flèche fermée	Flecha cerrada
 Closed curve	Geschlossene Kurve	Courbe fermée	Curva cerrada
 Closed segment	Gesperrter Abschnitt	Tronçon bloqué	Tramo bloqueado
@@ -2611,6 +2612,7 @@ Line weight of the shapes without their own; 0 = the normal one	Linienstärke de
 Line width	Linienstärke	Épaisseur de ligne	Grosor de línea
 Line-up	Anreihung	Juxtaposition	Alineación
 Line-up and cable passages	Anreihung und Kabeldurchführungen	Juxtaposition et passages de câbles	Alineación y pasos de cables
+Lines drawn between terminals: {}	Zwischen Klemmen gezeichnete Linien: {}	Lignes dessinées entre bornes : {}	Líneas dibujadas entre bornes: {}
 Linked data	Verknüpfte Daten	Données liées	Datos vinculados
 Linked file	Verknüpfte Datei	Fichier lié	Archivo vinculado
 Linked to this request	Mit diesem Antrag verknüpft	Lié à cette demande	Vinculado a esta solicitud
@@ -2700,6 +2702,7 @@ Main part of the device	Hauptartikel des Betriebsmittels	Article principal du ma
 Main working window	Hauptarbeitsfenster	Fenêtre de travail principale	Ventana de trabajo principal
 Make an empty repository at GitHub or another server first, and enter its address here. Nothing is sent yet	Legen Sie zuerst ein leeres Repository bei GitHub oder auf einem anderen Server an und geben Sie hier seine Adresse ein. Es wird noch nichts gesendet	Créez d'abord un dépôt vide sur GitHub ou un autre serveur et saisissez ici son adresse. Rien n'est encore envoyé	Cree primero un repositorio vacío en GitHub u otro servidor e introduzca aquí su dirección. Todavía no se envía nada
 Make it mine	Zu meinem machen	Me l'approprier	Hacerlo mío
+Make jumpers of the lines	Linien zu Brücken machen	Faire des ponts de ces lignes	Convertir las líneas en puentes
 Make main terminals	Zu Hauptklemmen machen	En faire des bornes principales	Convertir en bornes principales
 Make ordinary terminals	Zu gewöhnlichen Klemmen machen	En faire des bornes ordinaires	Convertir en bornes ordinarios
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Eigene Auswertungen aus Formaten erstellen: Objekte, Filter, Gruppen, Sortierungen und Spalten, mit Vorschau	Créer vos propres rapports à partir de formats : objets, filtre, groupes, tris et colonnes, avec un aperçu	Crear informes propios a partir de formatos: objetos, filtro, grupos, ordenaciones y columnas, con vista previa
@@ -3081,6 +3084,7 @@ No inverter	Kein Wechselrichter	Pas d'onduleur	Sin inversor
 No jump: plain crossing, connections have dots	Kein Sprung: einfache Kreuzung, Verbindungen haben Punkte	Pas de saut : croisement simple, les jonctions ont des points	Sin salto: cruce simple, las uniones tienen puntos
 No library file was changed by another program	Keine Bibliotheksdatei wurde von einem anderen Programm geändert	Aucun fichier de bibliothèque n'a été modifié par un autre programme	Ningún archivo de biblioteca fue cambiado por otro programa
 No limit	Kein Grenzwert	Aucune limite	Sin límite
+No line can become a jumper	Keine Linie kann eine Brücke werden	Aucune ligne ne peut devenir un pont	Ninguna línea puede ser un puente
 No link of the project names a file by a path.	Kein Link des Projekts nennt eine Datei mit einem Pfad.	Aucun lien du projet ne nomme un fichier par un chemin.	Ningún enlace del proyecto nombra un archivo por una ruta.
 No local recovery copy of these changes has been written yet	Von diesen Änderungen wurde noch keine lokale Wiederherstellungskopie geschrieben	Aucune copie de récupération locale de ces modifications n'a encore été écrite	Aún no se ha escrito ninguna copia de recuperación local de estos cambios
 No longer in the project: take it out if it was wired	Nicht mehr im Projekt: ausbauen, falls verdrahtet	N'est plus dans le projet : le retirer s'il était câblé	Ya no está en el proyecto: retírelo si estaba cableado
@@ -3358,6 +3362,7 @@ Open project	Projekt öffnen	Ouvrir le projet	Abrir proyecto
 Open project in new window…	Projekt in neuem Fenster öffnen…	Ouvrir un projet dans une nouvelle fenêtre…	Abrir proyecto en una ventana nueva…
 Open project server	Projektserver öffnen	Ouvrir le serveur de projets	Abrir el servidor de proyectos
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Projekte und Dateien aus Autodesk Vault öffnen, das Projekt, Exporte und 3D-Modelle im Vault ablegen	Ouvrir des projets et fichiers depuis Autodesk Vault, placer le projet, les exports et les modèles 3D dans le Vault	Abrir proyectos y archivos de Autodesk Vault, colocar el proyecto, las exportaciones y los modelos 3D en el Vault
+Open terminals	Klemmen öffnen	Ouvrir les bornes	Abrir los bornes
 Open the disk image	Disk-Image öffnen	Ouvrir l'image disque	Abrir la imagen de disco
 Open the page of GitHub for the pull request	Seite von GitHub für den Pull Request öffnen	Ouvrir la page de GitHub pour la pull request	Abrir la página de GitHub para el pull request
 Open the project	Projekt öffnen	Ouvrir le projet	Abrir el proyecto
@@ -3421,6 +3426,7 @@ Optional	Optional	Facultative	Opcional
 Optional on this computer: the sign-in token is protected by the credential store of the system. Your password is never saved; the server expiry still applies.	Optional auf diesem Computer: Die Anmeldeinformationsverwaltung des Systems schützt den Anmeldetoken. Ihr Passwort wird nie gespeichert; die Ablaufzeit des Servers gilt weiterhin.	Facultatif sur cet ordinateur : le jeton de connexion est protégé par le gestionnaire d'identifiants du système. Votre mot de passe n'est jamais enregistré ; l'expiration définie par le serveur reste applicable.	Opcional en este equipo: el almacén de credenciales del sistema protege el token de sesión. Su contraseña nunca se guarda; la caducidad del servidor sigue vigente.
 Options	Optionen	Options	Opciones
 Options with new names: {}	Optionen mit neuen Namen: {}	Options avec de nouveaux noms : {}	Opciones con nombres nuevos: {}
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Oder Adern und Querschnitt: 4x1.5, 4G1.5 (mit Schutzleiter), 2x2x0.5 (Paare)	Ou conducteurs et section : 4x1.5, 4G1.5 (avec un conducteur de protection), 2x2x0.5 (paires)	O conductores y sección: 4x1.5, 4G1.5 (con conductor de protección), 2x2x0.5 (pares)
 Orbit direction	Drehrichtung	Sens de rotation	Dirección de giro
 Orbit the 3D view	3D-Ansicht drehen	Faire pivoter la vue 3D	Orbitar la vista 3D
 Order	Reihenfolge	Ordre	Orden
@@ -5578,6 +5584,7 @@ The share of the light the slats reflect	Der Anteil des Lichts, den die Lamellen
 The share of the opening its frame and bars take	Der Anteil der Öffnung, den sein Rahmen und seine Sprossen einnehmen	La part de l'ouverture que prennent son cadre et ses croisillons	La parte del hueco que ocupan su marco y sus travesaños
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Der Anteil der Nutzebene, auf dem das Tageslicht allein in mindestens der Hälfte der Nutzungsstunden reicht	La part du plan utile où la lumière du jour seule suffit pendant au moins la moitié des heures d'utilisation	La parte del plano de trabajo donde la luz diurna sola basta en al menos la mitad de las horas de uso
 The side of {} is open	Die Seite von {} ist offen	Le côté de {} est ouvert	El lado de {} está abierto
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	Die Seiten einer offenen Klemme sind in der Zeichnung und den Listen getrennte Netze; Schutz, Kabeldimensionierung, Lasten und Kurzschluss werden mit geschlossener Klemme gerechnet	Les côtés d'une borne ouverte sont des réseaux séparés dans le dessin et les listes ; protection, dimensionnement des câbles, charges et court-circuit sont calculés avec la borne fermée	Los lados de un borne abierto son redes separadas en el dibujo y las listas; protección, dimensionado de cables, cargas y cortocircuito se calculan con el borne cerrado
 The simulation is to start this program to reach a PLC outside it:	Die Simulation soll dieses Programm starten, um eine SPS außerhalb von ihr zu erreichen:	La simulation doit lancer ce programme pour atteindre un automate hors d'elle :	La simulación va a iniciar este programa para llegar a un PLC fuera de ella:
 The simulation is {} ms behind the clock	Die Simulation liegt {} ms hinter der Uhr	La simulation a {} ms de retard sur l'horloge	La simulación va {} ms por detrás del reloj
 The standard {} has a macro of this name: that one is inserted.	Die Norm {} hat ein Makro dieses Namens: Eingefügt wird dieses.	La norme {} a une macro de ce nom : c'est celle-ci qui est insérée.	La norma {} tiene una macro con este nombre: se inserta esa.
@@ -5707,6 +5714,7 @@ Three wires must meet here: one in its direction and two across. Until then the 
 Three-phase short-circuit current at the supply point	Dreipoliger Kurzschlussstrom am Einspeisepunkt	Courant de court-circuit triphasé au point d'alimentation	Corriente de cortocircuito trifásica en el punto de alimentación
 Through all levels; move it to its place in the building's floor plan	Durch alle Ebenen; an seinen Platz im Gebäudegrundriss schieben	À travers tous les niveaux ; déplacez-la à sa position dans le plan du bâtiment	A través de todos los niveles; muévalo a su posición en la planta del edificio
 Tick the rows to import	Hake die Zeilen an, die importiert werden sollen	Cochez les lignes à importer	Marque las filas que desea importar
+Tighten with {} Nm	Mit {} Nm anziehen	Serrer à {} Nm	Apretar con {} Nm
 Tilt	Neigung	Inclinaison	Inclinación
 Time for the way	Zeit für den Weg	Temps de la course	Tiempo del recorrido
 Time span	Zeitspanne	Période	Intervalo de tiempo
@@ -6126,6 +6134,7 @@ Zoom in in the 3D view (held)	In der 3D-Ansicht vergrößern (gedrückt halten)	
 Zoom out in the 3D view (held)	In der 3D-Ansicht verkleinern (gedrückt halten)	Dézoomer dans la vue 3D (maintenir)	Alejar la vista 3D (mantener pulsado)
 Zoom: 100% ≈ real size on a 96 dpi screen. Click fits the page.	Zoom: 100 % ≈ Originalgröße auf einem 96-dpi-Bildschirm. Klick passt die Seite ein.	Zoom : 100 % ≈ taille réelle sur un écran de 96 dpi. Un clic ajuste la page.	Zoom: 100 % ≈ tamaño real en una pantalla de 96 ppp. Un clic ajusta la página.
 Zoom: click fits the view.	Zoom: Klick passt die Ansicht ein.	Zoom : un clic ajuste la vue.	Zoom: un clic ajusta la vista.
+a jumper fits	eine Brücke passt	un pont convient	cabe un puente
 all	alle	toutes	todas
 all cards	alle Karten	toutes les cartes	todas las tarjetas
 all kinds without a list of their own	alle Arten ohne eigene Liste	tous les types sans liste propre	todos los tipos sin lista propia
@@ -6287,6 +6296,7 @@ slave contact; child symbol; secondary element	Nebenfunktion; Slave-Kontakt; Neb
 sloped ceiling from {} m	Dachschräge ab {} m	plafond rampant dès {} m	techo inclinado desde {} m
 some	einige	certaines	algunas
 sqrt, abs, round(x, digits), ceil, floor, min, max, if(condition, then, else), step(x, limit, value, …, otherwise); & joins texts	sqrt, abs, round(x, Stellen), ceil, floor, min, max, if(Bedingung, dann, sonst), step(x, Grenze, Wert, …, sonst); & verbindet Texte	sqrt, abs, round(x, chiffres), ceil, floor, min, max, if(condition, alors, sinon), step(x, limite, valeur, …, sinon) ; & joint des textes	sqrt, abs, round(x, cifras), ceil, floor, min, max, if(condición, entonces, si no), step(x, límite, valor, …, si no); & une textos
+stays a wire: {}	bleibt ein Draht: {}	reste un fil : {}	sigue siendo un hilo: {}
 taken over	übernommen	reprise	adoptada
 terminal block row; terminal rail; terminal row	Klemmenreihe; Klemmenblock; Reihenklemmen	rangée de bornes; bloc de bornes; barrette de bornes	fila de bornes; bloque de bornes; bornero
 the device before it	das Betriebsmittel davor	l'appareil précédent	el equipo anterior
@@ -6339,6 +6349,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {} (no such device)	{} (Gerät existiert nicht)	{} (appareil inexistant)	{} (el equipo no existe)
 {} (not placed in the layout)	{} (nicht im Aufbau platziert)	{} (non placé dans l'implantation)	{} (no colocado en el montaje)
 {} (older link)	{} (älterer Link)	{} (lien plus ancien)	{} (vínculo anterior)
+{} (open)	{} (offen)	{} (ouvert)	{} (abierto)
 {} (original kept as {})	{} (Original gespeichert als {})	{} (original conservé sous {})	{} (original guardado como {})
 {} (own list)	{} (eigene Liste)	{} (liste propre)	{} (lista propia)
 {} (pinned to {}, which does not have it)	{} (angeheftet an {}, die es nicht hat)	{} (épinglé à {}, qui ne l'a pas)	{} (fijado a {}, que no lo tiene)
@@ -6745,6 +6756,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {}: the daylight of every hour of the year	{}: das Tageslicht jeder Stunde des Jahres	{} : la lumière du jour de chaque heure de l'année	{}: la luz diurna de cada hora del año
 {}: the fields of this item cannot be compared, its kind keeps it in a record of the project	{}: Die Felder dieses Elements können nicht verglichen werden, seine Art hält es in einem Datensatz des Projekts	{} : les champs de cet élément ne peuvent pas être comparés, son type le garde dans un enregistrement du projet	{}: los campos de este elemento no se pueden comparar, su tipo lo guarda en un registro del proyecto
 {}: the year of {}	{}: das Jahr aus {}	{} : l'année de {}	{}: el año de {}
+{}: tighten with {} Nm	{}: mit {} Nm anziehen	{} : serrer à {} Nm	{}: apretar con {} Nm
 {}: {} %, {} of {} items alike	{}: {} %, {} von {} Elementen ähnlich	{} : {} %, {} éléments sur {} semblables	{}: {} %, {} de {} elementos parecidos
 {}: {} addresses changed	{}: {} Adressen geändert	{} : {} adresses modifiées	{}: {} direcciones cambiadas
 {}: {} becomes {}	{}: {} wird zu {}	{} : {} devient {}	{}: {} pasa a ser {}
@@ -6757,6 +6769,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {}: {} holes, {} cutouts	{}: {} Bohrungen, {} Ausschnitte	{} : {} perçages, {} découpes	{}: {} taladros, {} recortes
 {}: {} is on	{}: {} ist an	{} : {} est actif	{}: {} está activo
 {}: {} jumpers renumbered	{}: {} Brücken neu nummeriert	{} : {} ponts renumérotés	{}: {} puentes renumerados
+{}: {} lines are jumpers now	{}: {} Linien sind jetzt Brücken	{} : {} lignes sont maintenant des ponts	{}: {} líneas son ahora puentes
 {}: {} objects changed	{}: {} Objekte geändert	{} : {} objets modifiés	{}: {} objetos cambiados
 {}: {} of {}, Enter for the next one	{}: {} von {}, Enter für den nächsten	{} : {} sur {}, Entrée pour le suivant	{}: {} de {}, Intro para el siguiente
 {}: {} slots, ports {}	{}: {} Steckplätze, Ports {}	{} : {} emplacements, ports {}	{}: {} slots, puertos {}

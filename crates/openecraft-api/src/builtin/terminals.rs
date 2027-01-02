@@ -7,6 +7,7 @@ use crate::params::{optional, optional_values, param, param_values, Args, Kind, 
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
+use openecraft_core::drawn_jumpers;
 use openecraft_core::member_numbers::{self, Change, Conductor, Letters, Levels, Numbering, Sequence, MAX_NUMBER};
 use openecraft_core::model::member_numbering;
 use openecraft_core::member_order::{self, Move, SortBy};
@@ -202,6 +203,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_jumper_kind,
     },
     CtxSpec {
+        name: "jumpers_from_drawing",
+        help: tr_const!("Makes jumpers of the lines drawn between neighbouring terminals of a strip; what does not fit (not side by side, other levels, other parts, an end plate between) stays a wire and is listed with the reason"),
+        params: &[STRIP, optional_values("kind", tr_const!("saddle (default), plug_in or busbar"), &["saddle", "plug_in", "busbar"])],
+        run: jumpers_from_drawing,
+    },
+    CtxSpec {
         name: "set_strip",
         help: tr_const!("Sets the spare terminals of a strip and whether its accessories are added automatically"),
         params: &[
@@ -284,6 +291,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part"),
         params: &[STRIP, param("id", Kind::Int, tr_const!("Id of the main terminal (see get_strip)")).range(1, i64::MAX), optional("all", Kind::Bool, tr_const!("Also the terminal parts that do not fit, with the reason"))],
         run: |c, a| list_area_parts(c.project(), a),
+    },
+    CtxSpec {
+        name: "set_terminals_open",
+        help: tr_const!("Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed"),
+        params: &[STRIP, param("ids", Kind::Ids, tr_const!("Ids of the terminals (see get_strip)")), param("open", Kind::Bool, tr_const!("Open; false: closed again"))],
+        run: set_terminals_open,
     },
     CtxSpec {
         name: "number_terminals",
@@ -420,11 +433,11 @@ fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
         let places = r.terminal.as_ref().and_then(|t| drawn.get(&t.id)).into_iter().flatten();
         places.map(|&(page, sym)| json!({ "id": prj.pages[page].symbols[sym].id, "page": prj.pages[page].name })).collect()
     };
-    let terminals: Vec<Value> = strips::rows(prj, strip, &an.netlist, &an.open)
+    let terminals: Vec<Value> = strips::rows(prj, strip, an.drawn(prj), &an.open)
         .into_iter()
         .map(|r| {
             json!({
-                "terminal": r.label, "id": r.terminal.as_ref().map(|t| t.id), "key": r.terminal.as_ref().map(|t| t.key.clone()), "level": r.level, "jumper": r.jumper, "spare": r.terminal.is_none(), "unplaced_id": unplaced_id(&r), "type": r.terminal.as_ref().map(|t| strips::terminal_type(prj, &prj.pages[t.page].symbols[t.sym])), "external": r.external,
+                "terminal": r.label, "id": r.terminal.as_ref().map(|t| t.id), "key": r.terminal.as_ref().map(|t| t.key.clone()), "level": r.level, "jumper": r.jumper, "spare": r.terminal.is_none(), "unplaced_id": unplaced_id(&r), "type": r.terminal.as_ref().map(|t| strips::terminal_type(prj, &prj.pages[t.page].symbols[t.sym])), "open": r.terminal.as_ref().is_some_and(|t| prj.pages[t.page].symbols[t.sym].opened), "external": r.external,
                 "internal": r.internal, "potential": r.potential, "location": r.location, "function_text": r.function_text, "pieces": pieces(&r)
             })
         })
@@ -560,6 +573,22 @@ fn set_jumper_kind(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+fn jumpers_from_drawing(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let kind = JumperKind::ALL.into_iter().find(|k| Some(k.code()) == a.str("kind")).unwrap_or(JumperKind::Saddle);
+    ctx.edit(|prj| {
+        let strip = strip_tag(prj, a);
+        existing(prj, &strip)?;
+        let conns = Analysis::build(prj).connections;
+        let lines: Vec<Value> = drawn_jumpers::make(prj, &conns, &strip, kind)
+            .iter()
+            .map(|d| json!({ "terminals": [d.terminals[0].key, d.terminals[1].key], "jumper": d.why.is_none(), "reason": d.why.as_ref().map(|w| w.text()) }))
+            .collect();
+        let mut out = get_strip(prj, a)?;
+        out["drawn"] = json!(lines);
+        Ok(out)
+    })
+}
+
 /// The reports a list of their names gives.
 fn strip_reports(names: &str) -> Result<std::collections::BTreeSet<StripReport>, String> {
     let one = |name: &str| StripReport::ALL.into_iter().find(|r| r.report().name() == name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown report: {}", name)));
@@ -680,6 +709,15 @@ fn set_main_terminals(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         existing(prj, &strip)?;
         let main = a.value("main").and_then(Value::as_bool).unwrap_or(true);
         panel::refitting(prj, &strip, |prj| strips::areas::set_main(prj, &strip, &a.ids("ids"), main))?;
+        get_strip(prj, a)
+    })
+}
+
+fn set_terminals_open(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    edit_unreleased(ctx, |prj| {
+        let strip = strip_tag(prj, a);
+        existing(prj, &strip)?;
+        strips::set_opened(prj, &strip, &a.ids("ids"), a.flag("open"))?;
         get_strip(prj, a)
     })
 }

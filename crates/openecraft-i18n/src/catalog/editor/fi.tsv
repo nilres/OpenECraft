@@ -941,6 +941,7 @@ Close door	Sulje ovi
 Close page tab	Sulje sivuvälilehti
 Close project	Sulje projekti
 Close shared project	Sulje jaettu projekti
+Close terminals	Sulje riviliittimet
 Closed arrow	Suljettu nuoli
 Closed curve	Suljettu käyrä
 Closed segment	Suljettu osuus
@@ -3173,6 +3174,7 @@ Open project	Avaa projekti
 Open project in new window…	Avaa projekti uudessa ikkunassa…
 Open project server	Avaa projektipalvelin
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Avaa projekteja ja tiedostoja Autodesk Vaultista, tallenna projekti, viennit ja 3D-mallit Vaultiin
+Open terminals	Avaa riviliittimet
 Open the disk image	Avaa levykuva
 Open the page of GitHub for the pull request	Avaa pull requestin GitHub-sivu
 Open the project	Avaa projekti
@@ -3236,6 +3238,7 @@ Optional	Valinnainen
 Optional on this computer: the sign-in token is protected by the credential store of the system. Your password is never saved; the server expiry still applies.	Valinnainen tällä tietokoneella: kirjautumistunnusta suojaa järjestelmän tunnistetietojen säilö. Salasanaasi ei koskaan tallenneta; palvelimen voimassaoloaika on silti voimassa.
 Options	Vaihtoehdot
 Options with new names: {}	Uudelleennimetyt vaihtoehdot: {}
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Tai johtimet ja poikkipinta: 4x1.5, 4G1.5 (suojajohtimen kanssa), 2x2x0.5 (parit)
 Orbit direction	Kiertosuunta
 Orbit the 3D view	Kierrä 3D-näkymää
 Order	Järjestys
@@ -5277,6 +5280,7 @@ The share of the light the slats reflect	Lamellien heijastaman valon osuus
 The share of the opening its frame and bars take	Karmin ja ristikkojen viemän aukon osuus
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Työtason osuus, jolla pelkkä päivänvalo riittää vähintään puolella käyttötunneista
 The side of {} is open	Kohteen {} puoli on avoin
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	Avoimen riviliittimen puolet ovat piirustuksessa ja luetteloissa erillisiä verkkoja; suojaus, kaapelimitoitus, kuormat ja oikosulku lasketaan liitin kiinni
 The simulation is to start this program to reach a PLC outside it:	Simulaation tulee käynnistää tämä ohjelma tavoittaakseen ulkopuolisen PLC:n:
 The simulation is {} ms behind the clock	Simulaatio on {} ms jäljessä kelloa
 The standard {} has a macro of this name: that one is inserted.	Standardissa {} on tämänniminen makro: se lisätään.
@@ -5396,6 +5400,7 @@ Three wires must meet here: one in its direction and two across. Until then the 
 Three-phase short-circuit current at the supply point	Kolmivaiheinen oikosulkuvirta syöttöpisteessä
 Through all levels; move it to its place in the building's floor plan	Kaikkien kerrosten läpi; siirrä se paikalleen rakennuksen pohjapiirroksessa
 Tick the rows to import	Valitse tuotavat rivit
+Tighten with {} Nm	Kiristä momentilla {} Nm
 Tilt	Kallistus
 Time for the way	Matkaan kuluva aika
 Time span	Aikaväli
@@ -5990,6 +5995,7 @@ x {}, z {}	x {}, z {}
 {} (no such device)	{} (laitetta ei ole)
 {} (not placed in the layout)	{} (ei sijoitettu asennukseen)
 {} (older link)	{} (vanhempi linkki)
+{} (open)	{} (auki)
 {} (original kept as {})	{} (alkuperäinen säilytetty nimellä {})
 {} (own list)	{} (oma luettelo)
 {} (pinned to {}, which does not have it)	{} (kiinnitetty: {}, jossa sitä ei ole)
@@ -6384,6 +6390,7 @@ x {}, z {}	x {}, z {}
 {}: the daylight of every hour of the year	{}: päivänvalo vuoden jokaiselta tunnilta
 {}: the fields of this item cannot be compared, its kind keeps it in a record of the project	{}: tämän kohteen kenttiä ei voida verrata, sen laji säilyttää sen projektin tietueessa
 {}: the year of {}	{}: vuosi {}
+{}: tighten with {} Nm	{}: kiristä momentilla {} Nm
 {}: {} %, {} of {} items alike	{}: {} %, samankaltaisia kohteita: {} / {}
 {}: {} addresses changed	{}: {} osoitetta muutettu
 {}: {} becomes {}	{}: {} muuttuu arvoon {}

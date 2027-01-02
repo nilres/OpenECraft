@@ -521,6 +521,37 @@ fn a_part_that_is_no_terminal_is_refused_for_a_terminal() {
     assert_eq!(serde_json::to_value(s.project().unwrap()).unwrap(), before);
 }
 
+/// Roadmap F08.7: a line between two neighbours becomes a saddle jumper, one past another terminal stays a wire.
+#[test]
+fn lines_between_neighbours_become_jumpers() {
+    let mut s = new_session();
+    for (i, x) in [100, 120, 140, 160].into_iter().enumerate() {
+        run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "term", "x": x, "y": 100, "tag": "-X1", "label": (i + 1).to_string() })).unwrap();
+    }
+    run(&mut s, "add_wire", json!({ "page": "1", "points": [[100, 96], [100, 88], [120, 88], [120, 96]] })).unwrap();
+    run(&mut s, "add_wire", json!({ "page": "1", "points": [[120, 104], [120, 112], [160, 112], [160, 104]] })).unwrap();
+    let strip = run(&mut s, "jumpers_from_drawing", json!({ "strip": "-X1" })).unwrap();
+    assert_eq!(strip["jumper_links"], json!([{ "a": "1", "b": "2", "kind": "saddle" }]));
+    assert_eq!(strip["drawn"][0], json!({ "terminals": ["1", "2"], "jumper": true, "reason": null }));
+    assert_eq!((strip["drawn"][1]["terminals"].clone(), strip["drawn"][1]["jumper"].clone()), (json!(["2", "4"]), json!(false)));
+    assert!(strip["drawn"][1]["reason"].as_str().unwrap().contains('3'));
+    // One step that undoes.
+    let mut drawn = s.project().unwrap().clone();
+    drawn.strips.get_mut("-X1").unwrap().links.clear();
+    drawn.normalize();
+    crate::builtin::step_testing::step(&s.plugins, &drawn, "jumpers_from_drawing", json!({ "strip": "-X1" }), true, &[]);
+    // The line is that jumper now; the other one is still a wire.
+    let prj = s.project().unwrap();
+    let conns = openecraft_core::analysis::Analysis::build(prj).connections;
+    assert_eq!(conns.iter().filter(|c| c.joint == "saddle").count(), 1);
+    let again = run(&mut s, "jumpers_from_drawing", json!({ "strip": "-X1" })).unwrap();
+    assert_eq!(again["drawn"].as_array().unwrap().len(), 1);
+    // On different levels no saddle jumper fits.
+    run(&mut s, "set_terminal", json!({ "strip": "-X1", "terminal": "4", "level": 2 })).unwrap();
+    let levels = run(&mut s, "jumpers_from_drawing", json!({ "strip": "-X1", "kind": "plug_in" })).unwrap();
+    assert_eq!(levels["drawn"][0]["reason"], "on different levels");
+}
+
 /// Roadmap F08.2: the type of a terminal as entered, else of its symbol, else of its part, in `get_strip`.
 #[test]
 fn a_terminal_says_its_type() {
@@ -983,6 +1014,45 @@ fn the_part_of_an_area_is_chosen_from_those_that_fit() {
     assert_eq!((points(&after)[1].as_str(), points(&after)[2].as_str(), &points(&after)[3]), ("11 12", "21 22", &points(&prj)[3]));
     let out = run(&mut s, "set_area_part", args(true)).unwrap();
     assert_eq!(out["replaced"].as_array().unwrap().len(), 2);
+}
+
+/// Roadmap F08.8: an opened terminal parts the nets shown, while the calculations reckon with it closed and say so.
+#[test]
+fn an_opened_terminal_parts_the_nets_shown_and_not_the_calculations() {
+    use openecraft_core::model::ReportKind;
+    use openecraft_core::netlist::as_drawn;
+    let mut prj = openecraft_core::sample::demo_project();
+    let t = strips::terminals(&prj, "-X1").into_iter().find(|t| t.label == "1").unwrap();
+    prj.pages[t.page].symbols[t.sym].sym = "term_disc".into();
+    let mut s = with_project(prj);
+    let row = |strip: &Value| strip["terminals"].as_array().unwrap().iter().find(|r| r["id"] == t.id).unwrap().clone();
+    let closed = s.project().unwrap().clone();
+    let set = |s: &mut Session, id: u64, open: bool| run(s, "set_terminals_open", json!({ "strip": "-X1", "ids": [id], "open": open }));
+    let opened = set(&mut s, t.id, true).unwrap();
+    assert_eq!(row(&opened)["open"], true);
+    let prj = s.project().unwrap().clone();
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    let sides = |nl: &openecraft_core::netlist::Netlist| nl.pin_net[&(t.id, 0)] == nl.pin_net[&(t.id, 1)];
+    assert!(sides(&an.netlist) && !sides(an.drawn(&prj)) && !sides(&as_drawn(&prj, &an.netlist)));
+    // Every calculation has the rows it had, and one more that names the terminal.
+    let before = openecraft_analysis::builtin_analysis(&closed);
+    for kind in [ReportKind::ShortCircuit, ReportKind::Selectivity, ReportKind::LoadCalculation, ReportKind::PowerSupplyBudget, ReportKind::CableSizing, ReportKind::InstallationCircuits, ReportKind::BoardOverview] {
+        let (old, new) = (before.report(&closed, kind).unwrap(), an.report(&prj, kind).unwrap());
+        let (notes, rows): (Vec<_>, Vec<_>) = new.rows.iter().cloned().partition(|r| r[0].contains("closed: -X1:1"));
+        assert_eq!((notes.len(), &rows), (1, &old.rows), "{kind:?}");
+        assert_eq!(new.targets.len(), new.rows.len(), "{kind:?}");
+    }
+    let diagram = an.report(&prj, ReportKind::TerminalDiagram).unwrap();
+    assert!(diagram.rows.iter().any(|r| r[0] == "-X1" && r[1] == "1" && r[8].ends_with("(open)")), "{:?}", diagram.rows);
+    let said = |prj: &Project| openecraft_analysis::checked_analysis(prj).issues.iter().filter(|i| i.message().contains("-X1:1 is open")).count();
+    assert_eq!((said(&closed), said(&prj)), (0, 1));
+    // Only what can be opened is; closed again the project is as before.
+    let fixed = strips::terminals(&prj, "-X1").into_iter().find(|x| x.label == "2").unwrap().id;
+    assert!(set(&mut s, fixed, true).unwrap_err().contains("cannot be opened"));
+    set(&mut s, t.id, false).unwrap();
+    assert_eq!(*s.project().unwrap(), closed);
+    let p = crate::Plugins::new(Vec::<String>::new());
+    crate::builtin::step_testing::step(&p, &closed, "set_terminals_open", json!({ "strip": "-X1", "ids": [t.id], "open": true }), true, &[]);
 }
 
 /// Roadmap F08.9: the pieces of a terminal in a row, as one step; off the paper nothing is drawn.
