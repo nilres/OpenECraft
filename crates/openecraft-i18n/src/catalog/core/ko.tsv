@@ -3,6 +3,7 @@
 (missing main function)	(주 기능 누락됨)
 (no part)	(부품 없음)
 (open)	(열림)
+(part not in project – synchronize parts)	(프로젝트에 없는 부품 – 부품 동기화)
 - - closes a loop, not to scale	- - 루프를 닫음, 축척 아님
 // branch not to scale	// 분기가 실척이 아님
 1 · First circuit: push buttons and lamps	1 · 첫 번째 회로: 푸시 버튼과 표시등
@@ -35,6 +36,7 @@ A daylight factor lies between 0 and 100 %; 0 takes that of the use	주광률은
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	기기 또는 부속품이 판에 나사로 고정되어 있지만 부품에 장착 구멍이 없거나, 기기가 도어에 있지만 부품에 컷아웃이 없습니다. 이때 드릴 패턴과 기계 프로그램은 마주 보는 모서리의 구멍 두 개 또는 외형에 따른 컷아웃(조작 및 신호 기기는 Ø 22.5 mm)을 가정하며, 이는 맞지 않을 수 있습니다. 해결: 제조사 도면에서 부품의 장착 구멍 또는 컷아웃을 입력하거나, 항목의 가공을 끄고 수동으로 만드십시오.
 A device tag must not be empty	장치 태그는 비워 둘 수 없습니다
 A fabric lets 0 to 1 of the light through, and its openings are at most that	직물은 빛의 0~1을 통과시키며, 개구부는 그 이하입니다
+A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	기능은 검색 방향에 있는 이웃에서 태그를 가져오지만, 그곳에 이웃이 없거나 이웃의 태그가 바뀌었습니다. 기능은 이전 태그를 유지합니다. 해결: 장치 옆으로 이동하거나, 속성에서 태그를 가져오거나, 태그를 입력하여 자체 태그로 만드십시오.
 A harness goes with the source harness, an enclosure with the source panel	하네스는 harness, 외함은 panel과 함께 지정합니다
 A harness or a cable accessory shows a tag other than the name of its device	하네스 또는 케이블 부속품이 장치 이름과 다른 태그를 표시합니다
 A let line is a variable, not an element	let 줄은 요소가 아니라 변수입니다
@@ -97,6 +99,7 @@ Accessory {} refers to the unknown cable {}	부속품 {}이(가) 알 수 없는 
 Accumulator	어큐뮬레이터
 Accuracy	정확도
 Accuracy class	정확도 등급
+Across	가로질러
 Activate option {} first: it hides content of these pages	먼저 옵션 {}을(를) 활성화하세요. 이 옵션이 해당 페이지의 내용을 숨깁니다
 Activate option {} in the target project first	먼저 대상 프로젝트에서 옵션 {}을(를) 활성화하세요
 Active representation types	활성 표현 유형
@@ -110,6 +113,7 @@ Address {} is used by {} and {}	주소 {0}을(를) {1}와(과) {2}이(가) 사�
 Adhesive	접착
 Adjustable output voltage	조정 가능한 출력 전압
 Administer the server	서버 관리
+Adopted tags	가져온 태그
 Alarm limit H	경보 한계 H
 Alarm limit HH	경보 한계 HH
 Alarm limit L	경보 한계 L
@@ -151,6 +155,8 @@ Approvals	인증
 Approved by	승인자
 Areas filled with a colour of their own are filled in the colour of their line.	자체 색으로 채워진 영역은 선의 색으로 채워집니다.
 Arms {} and {}	가지 {}과(와) {}
+Assembly overview	어셈블리 개요
+Assembly part	어셈블리 부품
 Asset number	자산 번호
 Assumed	가정됨
 At most {} pieces can be drawn at once	한 번에 그릴 수 있는 조각은 최대 {}개입니다
@@ -204,6 +210,7 @@ Bonding {}	등전위 본딩 {}
 Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	책갈피를 페이지 트리별(structure, 기본값) 또는 페이지 유형별 그룹(page_type)으로 정렬
 Both ends	양쪽 끝
 Bounce time	바운스 시간
+Boxes only	장치 박스만
 Brake (electromagnetic)	브레이크(전자식)
 Brake torque	제동 토크
 Brake voltage	브레이크 전압
@@ -987,6 +994,7 @@ Inner wall {}, side {}	내벽 {}, {} 면
 Input delay	입력 지연
 Input voltage	입력 전압
 Inputs from	입력 출처
+Inputs used	사용된 입력
 Inrush current	돌입 전류
 Inside (°C)	내부(°C)
 Inside a square: a QR code with this content	정사각형 안: 이 내용의 QR 코드
@@ -1324,6 +1332,7 @@ Names structure identifier row {}, which the files do not have	파일에 없는 
 Names {}, which the files do not have	파일에 없는 {}을(를) 가리킵니다
 Needs the right {}	권한 {} 필요
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Excel 통합 문서(.xlsx)도 UTF-8 CSV 파일도 아닙니다
+Nesting level	중첩 수준
 Net {}	네트 {}
 Nets	네트
 Network (m)	네트워크(m)
@@ -1494,6 +1503,7 @@ Output power	출력 전력
 Output signal	출력 신호
 Output voltage	출력 전압
 Outputs to	출력 대상
+Outputs used	사용된 출력
 Outside	외부
 Outside the folder that may be used	사용할 수 있는 폴더 밖
 Outside the project folder	프로젝트 폴더 밖
@@ -1538,6 +1548,7 @@ PLC assignment list	PLC 할당 목록
 PLC card 8 digital inputs	PLC 카드 디지털 입력 8점
 PLC card 8 digital outputs	PLC 카드 디지털 출력 8점
 PLC card data of {} without PLC points	PLC 포인트가 없는 {}의 PLC 카드 데이터
+PLC card overview	PLC 카드 개요
 PLC card {} is not assigned to a station	PLC 카드 {}이(가) 스테이션에 지정되지 않았습니다
 PLC card {}: station {} does not exist	PLC 카드 {0}: 스테이션 {1}이(가) 없습니다
 PLC channel {}	PLC 채널 {}
@@ -1647,6 +1658,7 @@ Pin {} of plug {} has only the other side	플러그 {1}의 핀 {0}에는 반대�
 Pipe	배관
 Piston diameter	피스톤 직경
 Piston rod diameter	피스톤 로드 직경
+Placed macros	배치된 매크로
 Planned	계획됨
 Plant	플랜트
 Plant number	플랜트 번호
@@ -1807,6 +1819,7 @@ Pushbutton NO	푸시 버튼 a접점
 Pyramid roof	피라미드 지붕
 QR code	QR 코드
 Qty	수량
+Qty per assembly	어셈블리당 수량
 RCD {} mA	RCD {} mA
 Radian	라디안
 Radiation	방사선
@@ -1996,6 +2009,7 @@ Scenario step	시나리오 단계
 Schematic (multi-line)	회로도(복선)
 Schematic A4 portrait	회로도 A4 세로
 Screen fabric, 5 % open	스크린 직물, 5 % 개방
+Search direction of tag adoption	태그 가져오기의 검색 방향
 Second	초
 Second end only	두 번째 끝만
 Secondary voltage	2차 전압
@@ -2564,6 +2578,7 @@ Timer relay coil, off-delay	타이머 릴레이 코일, 오프 딜레이
 Timer relay coil, on-delay	타이머 릴레이 코일, 온 딜레이
 Title block {} comes from standard {}, further down the list than {}	표제란 {}은(는) 표준 {}에서 왔으며, 목록에서 {}보다 아래에 있습니다
 Title blocks and report forms	표제란 및 보고서 양식
+Title page	제목 페이지
 To order	주문 필요
 To the left	왼쪽으로
 To the right	오른쪽으로
@@ -3099,6 +3114,8 @@ yellow	노랑
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: {} mm² 전선이 연결 지점이 받는 것보다 작습니다 (최소 {} mm²)
 {}: accessory {} fits none of the device's parts	{}: 액세서리 {}은(는) 장치의 어떤 부품에도 맞지 않습니다
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: 조작부 {}이(가) 바닥에서 {} mm 높이에 있습니다. 권장 {} … {} mm
+{}: adopts its tag, but no function lies in its search direction; it keeps the tag it had	{}: 태그를 가져오지만 검색 방향에 기능이 없습니다. 이전 태그를 유지합니다
+{}: adopts its tag, but the function in its search direction is {} now	{}: 태그를 가져오지만 검색 방향의 기능은 이제 {}입니다
 {}: air-termination rod {} stands off the roofs	{}: 피뢰침 {}이(가) 지붕 밖에 있습니다
 {}: auxiliary function(s) without main function	{}: 주 기능 없는 보조 기능
 {}: block {} has no terminal on level {}	{}: 블록 {}의 단 {}에 단자가 없습니다

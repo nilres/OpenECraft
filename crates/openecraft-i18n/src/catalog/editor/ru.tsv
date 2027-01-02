@@ -1110,6 +1110,7 @@ Enclosures, devices to place and placed devices	Шкафы, устройства
 End	Конец
 End angle	Конечный угол
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Концевые держатели и концевые крышки из технических данных изделий клемм (End bracket, End plate)
+End of a move: adopted device tags stay as they are	Конец перемещения: перенятые обозначения устройств остаются как есть
 End of the arc	Конец дуги
 End point	Конечная точка
 Enter a user name: other users see it on your locks.	Введите имя пользователя: другие пользователи видят его на ваших блокировках.
@@ -1410,6 +1411,9 @@ Highest phase unbalance	Наибольшая несимметрия фаз
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Наибольшее напряжение (холостого хода при самой низкой температуре), среднее и наименьшее напряжение (при максимальной мощности при средней и самой высокой температуре), ток при максимальной мощности, пиковая мощность
 Highest: the lowest voltage	Наивысшая: наименьшее напряжение
 Highlight device	Выделить устройство
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Выделяет цепь выбранного провода на каждом листе до следующих точек подключения устройств и клемм; повторно — выключает
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Выделяет потенциал выбранного провода на каждом листе, далее через каждое устройство, которое его передаёт; повторно — выключает
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Выделяет сигнал выбранного провода на каждом листе, далее через клеммы и защитные устройства до коммутирующих контактов и нагрузок; повторно — выключает
 Hinge	Петля
 Hold the view	Удерживать вид
 Holder distance	Шаг держателей
@@ -1522,7 +1526,6 @@ Index	Индекс
 Indices	Индексы
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Первичная проверка (IEC 60364-6, DIN VDE 0100-600): заполнена по схеме, результаты вводятся здесь
 Inner walls	Внутренние стены
-Input bytes	Байты входов
 Input of the PLC	Вход ПЛК
 Inputs	Входы
 Insert	Вставка
@@ -2050,6 +2053,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	Нет рамок макросов, подходящих под фильтр.
 No macros yet. Select items in a schematic and save them as a macro.	Макросов пока нет. Выберите элементы на схеме и сохраните их как макрос.
 No modules: plug in PLC cards of the schematic.	Модулей нет: установите платы ПЛК со схемы.
+No neighbour to adopt the tag from; it keeps the one it had	Нет соседа, у которого можно перенять обозначение; остаётся прежнее
 No numbers for	Без номеров для
 No option fits the filter.	Нет опций, подходящих под фильтр.
 No other cabinet in the project	В проекте нет другого шкафа
@@ -2064,6 +2068,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	В технических данных изделия нет расположения контактов: контакты показаны в ряд (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No placement to replace is checked	Не отмечено ни одного размещения для замены
 No plugin adds a pane.	Ни один плагин не добавляет панель.
+No potential symbol is placed yet	Символы потенциалов ещё не размещены
 No problems found	Проблем не найдено
 No program: the outputs are what is set by hand.	Программы нет: выходы принимают значения, заданные вручную.
 No projects. Add a folder with project files.	Нет проектов. Добавьте папку с файлами проектов.
@@ -2303,7 +2308,6 @@ Outer walls	Наружные стены
 Outlets	Розетки
 Outlets, switches, heating	Розетки, выключатели, отопление
 Outlines	Контуры
-Output bytes	Байты выходов
 Output failed: {}	Ошибка вывода: {}
 Output of the PLC	Выход ПЛК
 Output to another project	Вывод в другой проект
@@ -2473,6 +2477,7 @@ Placement schemes	Схемы размещения
 Placements: {} of {} checked	Размещения: отмечено {} из {}
 Places	Места
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Размещает сразу все устройства списка, каждое рядом с предыдущим. Ctrl+щелчок или Shift+щелчок в списке выбирает некоторые из них.
+Places in the drawing	Места на чертеже
 Placing symbols	Размещение символов
 Placing {}	Размещение {}
 Placing {} devices in a row	Размещение {} устройств в ряд
@@ -3761,6 +3766,10 @@ Top right corner	Правый верхний угол
 Total row	Строка итога
 Total selectivity	Полная селективность
 Touch screen	Сенсорный экран
+Track net	Проследить цепь
+Track potential	Проследить потенциал
+Track signal	Проследить сигнал
+Tracked over {} wires on pages {}	Прослежено проводов: {}, листы: {}
 Transfer project parts to database	Передать изделия проекта в базу данных
 Translate the project texts; documentation per language	Перевод текстов проекта; документация на каждом языке
 Translate the values	Переводить значения
@@ -3839,9 +3848,7 @@ User / group	Пользователь / группа
 User defined property	Пользовательское свойство
 User names, separated by commas	Имена пользователей через запятую
 User setting: the page of the target in projects created with New project	Настройка пользователя: страница цели в проектах, созданных командой Новый проект
-Value set	Набор значений
 Value sets	Наборы значений
-Values	Значения
 Values (KEY=value; …)	Значения (KEY=значение; …)
 Values separated by commas	Значения через запятую
 Values without a property definition (free project properties, removed definitions)	Значения без определения свойства (свободные свойства проекта, удалённые определения)
@@ -4168,6 +4175,7 @@ x {}, z {}	x {}, z {}
 {} (locked by {})	{} (заблокировано пользователем {})
 {} (missing)	{} (отсутствует)
 {} (no such device)	{} (нет такого устройства)
+{} (not defined)	{} (не определён)
 {} (not placed in the layout)	{} (не размещено в компоновке)
 {} (open)	{} (разомкнута)
 {} (own list)	{} (собственный список)

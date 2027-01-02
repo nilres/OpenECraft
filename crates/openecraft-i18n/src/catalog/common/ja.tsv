@@ -349,6 +349,7 @@ Inch	インチ
 Incomplete	未完了
 Info	情報
 Input	入力
+Input bytes	入力バイト
 Insert after this page (default: at the end)	このページの後に挿入 (既定: 末尾)
 Inspection and test report	点検・試験報告書
 Inspector	点検者
@@ -625,6 +626,7 @@ Other aspect	その他のアスペクト
 Outer diameter	外径
 Outline	輪郭
 Output	出力
+Output bytes	出力バイト
 Output file; without it the content is returned	出力ファイル。指定しない場合は内容が返されます
 Output voltage (V)	出力電圧 (V)
 Overlap of nibbling hits (0 … 0.9)	ニブリングのヒットの重なり (0 … 0.9)
@@ -903,6 +905,7 @@ Site	敷地
 Site plan	敷地図
 Size	サイズ
 Slot	長穴
+Slot number	スロット番号
 Smallest illuminance	最小照度
 Solenoid not linked	ソレノイド未リンク
 Sort by	並べ替え
@@ -1016,6 +1019,7 @@ To check	要確認
 Tools	工具
 Top	上
 Total	合計
+Total quantity	合計数量
 Total weight	総重量
 Transformer	変圧器
 Tutorial	チュートリアル
@@ -1072,6 +1076,8 @@ User name	ユーザー名
 Users	ユーザー
 VAT ID	付加価値税番号
 Value	値
+Value set	値セット
+Values	値
 Variant	バリアント
 Variant of the macro (default: its first)	マクロのバリアント (既定: 最初のバリアント)
 Version	バージョン

@@ -3,6 +3,7 @@
 (missing main function)	(відсутня головна функція)
 (no part)	(без виробу)
 (open)	(розімкнена)
+(part not in project – synchronize parts)	(виробу немає в проєкті – синхронізуйте вироби)
 - - closes a loop, not to scale	- - замикає петлю, не в масштабі
 // branch not to scale	// відгалуження не в масштабі
 1 · First circuit: push buttons and lamps	1 · Перше коло: кнопки та лампи
@@ -38,6 +39,7 @@ A daylight factor lies between 0 and 100 %; 0 takes that of the use	Коефіц
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Пристрій або приладдя прикручено до листа, але у виробі не вказано кріпильні отвори, або пристрій стоїть у дверях, а у виробі не вказано виріз. Тоді схема свердління та програми верстатів припускають два отвори в протилежних кутах або виріз за контуром (Ø 22.5 мм для пристроїв керування та сигналізації), що може не підійти. Виправлення: введіть кріпильні отвори або виріз виробу за кресленням виробника або вимкніть для елемента параметр Обробка і зробіть їх вручну.
 A device tag must not be empty	Позначення пристрою не може бути порожнім
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Тканина пропускає від 0 до 1 світла, а її отвори становлять не більше цього
+A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	Функція переймає позначення в сусіда в напрямку пошуку, але там нікого немає, або сусід тепер має інше позначення. Функція зберігає попереднє позначення. Рішення: перемістіть її до її пристрою, перейміть позначення в її властивостях або введіть позначення, щоб воно стало власним.
 A harness goes with the source harness, an enclosure with the source panel	Джгут вказується з джерелом harness, корпус із джерелом panel
 A harness or a cable accessory shows a tag other than the name of its device	Джгут або аксесуар кабелю показує позначення, відмінне від імені свого пристрою
 A let line is a variable, not an element	Рядок let — це змінна, а не елемент
@@ -105,6 +107,7 @@ Accessory {} refers to the unknown cable {}	Аксесуар {} посилаєт
 Accumulator	Гідроакумулятор
 Accuracy	Точність
 Accuracy class	Клас точності
+Across	Поперек
 Activate option {} first: it hides content of these pages	Спочатку активуйте опцію {}: вона приховує вміст цих сторінок
 Activate option {} in the target project first	Спочатку активуйте опцію {} у цільовому проєкті
 Active channel of a safety pair	Активний канал пари безпеки
@@ -119,6 +122,7 @@ Address {} is used by {} and {}	Адресу {} використовують {} 
 Adhesive	Клей
 Adjustable output voltage	Регульована вихідна напруга
 Administer the server	Адмініструвати сервер
+Adopted tags	Перейняті позначення
 Alarm limit H	Межа тривоги H
 Alarm limit HH	Межа тривоги HH
 Alarm limit L	Межа тривоги L
@@ -163,6 +167,8 @@ Approvals	Допуски
 Approved by	Затвердив
 Areas filled with a colour of their own are filled in the colour of their line.	Області, залиті власним кольором, заливаються кольором своєї лінії.
 Arms {} and {}	Плечі {} і {}
+Assembly overview	Огляд збірок
+Assembly part	Виріб збірки
 Asset number	Інвентарний номер
 Assumed	Прийнято
 At most {} pieces can be drawn at once	За один раз можна накреслити не більше {} частин
@@ -219,6 +225,7 @@ Bonding {}	Вирівнювання потенціалів {}
 Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Закладки за деревом сторінок (structure, типово) або групою на кожен тип сторінки (page_type)
 Both ends	Обидва кінці
 Bounce time	Час брязкоту
+Boxes only	Лише блоки пристроїв
 Brake (electromagnetic)	Гальмо (електромагнітне)
 Brake torque	Гальмівний момент
 Brake voltage	Напруга гальма
@@ -1030,6 +1037,7 @@ Inner wall {}, side {}	Внутрішня стіна {}, сторона {}
 Input delay	Затримка входу
 Input voltage	Вхідна напруга
 Inputs from	Входи від
+Inputs used	Використано входів
 Inrush current	Пусковий струм
 Inside (°C)	Усередині (°C)
 Inside a square: a QR code with this content	Усередині квадрата: QR-код із цим вмістом
@@ -1395,6 +1403,7 @@ Names structure identifier row {}, which the files do not have	Посилаєт�
 Names {}, which the files do not have	Посилається на {}, якого немає у файлах
 Needs the right {}	Потрібне право {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Не є ні книгою Excel (.xlsx), ні файлом CSV в UTF-8
+Nesting level	Рівень вкладеності
 Net {}	Мережа {}
 Nets	Мережі
 Network (m)	Мережа (м)
@@ -1574,6 +1583,7 @@ Output power	Вихідна потужність
 Output signal	Вихідний сигнал
 Output voltage	Вихідна напруга
 Outputs to	Виходи до
+Outputs used	Використано виходів
 Outside	Поза межами
 Outside of wall {}	Зовнішній бік стіни {}
 Outside the folder that may be used	Поза дозволеною папкою
@@ -1620,6 +1630,7 @@ PLC assignment list	Список призначень ПЛК
 PLC card 8 digital inputs	Плата ПЛК, 8 дискретних входів
 PLC card 8 digital outputs	Плата ПЛК, 8 дискретних виходів
 PLC card data of {} without PLC points	Дані плати ПЛК {} без точок ПЛК
+PLC card overview	Огляд плат ПЛК
 PLC card {} is not assigned to a station	Плату ПЛК {} не призначено станції
 PLC card {}: station {} does not exist	Плата ПЛК {}: станція {} не існує
 PLC channel {}	Канал ПЛК {}
@@ -1732,6 +1743,7 @@ Pipe	Трубопровід
 Piston diameter	Діаметр поршня
 Piston rod diameter	Діаметр штока
 Placeholders and columns of the forms	Заповнювачі та стовпці форм
+Placed macros	Розміщені макроси
 Planned	Заплановано
 Plant	Установка
 Plant number	Номер установки
@@ -1895,6 +1907,7 @@ Pushbutton NO	Кнопка, замикальна
 Pyramid roof	Шатровий дах
 QR code	QR-код
 Qty	К-сть
+Qty per assembly	К-сть на збірку
 RCD {} mA	ПЗВ {} mA
 Radian	Радіан
 Radiation	Випромінювання
@@ -2089,6 +2102,7 @@ Schematic A4 portrait	Схема A4 книжкова
 Scheme {} of the report {}: nothing fills in the placeholder {}	Схема {} звіту {}: заповнювач {} нічим не заповнюється
 Scheme {} of the report {}: the report has no column {}	Схема {} звіту {}: у звіті немає стовпця {}
 Screen fabric, 5 % open	Тканина screen, 5 % відкрито
+Search direction of tag adoption	Напрямок пошуку для переймання позначення
 Second	Секунда
 Second end only	Лише другий кінець
 Secondary voltage	Вторинна напруга
@@ -2693,6 +2707,7 @@ Timer relay coil, on-delay	Котушка реле часу, із затримк
 Title block {} comes from standard {}, further down the list than {}	Основний напис {} походить зі стандарту {}, нижче у списку, ніж {}
 Title block {}: nothing fills in the placeholder {}	Основний напис {}: заповнювач {} нічим не заповнюється
 Title blocks and report forms	Основні написи та форми звітів
+Title page	Титульна сторінка
 To order	Замовити
 To the left	Ліворуч
 To the right	Праворуч
@@ -3242,6 +3257,8 @@ yellow	жовтий
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: провід {} мм² тонший, ніж приймає точка підключення (не менше {} мм²)
 {}: accessory {} fits none of the device's parts	{}: приладдя {} не підходить до жодного виробу пристрою
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: орган керування {} розташовано на {} мм над підлогою, рекомендовано {} … {} мм
+{}: adopts its tag, but no function lies in its search direction; it keeps the tag it had	{}: переймає позначення, але в напрямку пошуку немає жодної функції; зберігається попереднє позначення
+{}: adopts its tag, but the function in its search direction is {} now	{}: переймає позначення, але функція в напрямку пошуку тепер {}
 {}: air-termination rod {} stands off the roofs	{}: блискавкоприймальний стрижень {} стоїть поза дахами
 {}: auxiliary function(s) without main function	{}: допоміжні функції без головної функції
 {}: block {} has no terminal on level {}	{}: у блоці {} немає клеми на ярусі {}

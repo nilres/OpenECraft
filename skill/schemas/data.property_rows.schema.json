@@ -8707,6 +8707,30 @@
               "additionalProperties": false,
               "properties": {
                 "text": {
+                  "enum": [
+                    "Across",
+                    "Boxes only"
+                  ]
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Search direction of tag adoption",
+          "title": "function.tag_search_direction"
+        },
+        "0.569": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
                   "type": "string"
                 }
               },
@@ -8722,7 +8746,7 @@
           "description": "Report scheme",
           "title": "device.report_scheme"
         },
-        "0.569": {
+        "0.570": {
           "anyOf": [
             {
               "additionalProperties": false,

@@ -3,6 +3,7 @@
 (missing main function)	(päätoiminto puuttuu)
 (no part)	(ei osaa)
 (open)	(auki)
+(part not in project – synchronize parts)	(osa ei ole projektissa – synkronoi osat)
 - - closes a loop, not to scale	- - sulkee silmukan, ei mittakaavassa
 // branch not to scale	// haara ei mittakaavassa
 1 · First circuit: push buttons and lamps	1 · Ensimmäinen piiri: painikkeet ja merkkivalot
@@ -85,6 +86,7 @@ A folder per structure identifier of the page tree, e.g. =A1 with +CAB1 in it	Ka
 A function names the part of the device it belongs to, and that part was removed from the device. Fix: choose one of the present parts of the device for the function, or assign the part again.	Toiminto nimeää laitteen osan, johon se kuuluu, ja kyseinen osa on poistettu laitteesta. Korjaus: valitse toiminnolle jokin laitteen nykyisistä osista tai liitä osa uudelleen.
 A function of a part names a symbol that the project does not have, such as one of another project or a deleted one, or one with another number of connection points. The function is placed with the built-in symbol of its kind instead. Fix: choose another symbol for the function in the parts management, or bring the symbol into the project.	Osan toiminto viittaa symboliin, jota projektissa ei ole (esim. toisen projektin tai poistettu symboli) tai jossa on eri määrä liitäntäpisteitä. Toiminto sijoitetaan sen sijaan lajinsa sisäänrakennetulla symbolilla. Korjaus: valitse toiminnolle toinen symboli osien hallinnassa tai tuo symboli projektiin.
 A function of {} is protected: remove its protection to change or delete it	Kohteen {} toiminto on suojattu: poista suojaus muokataksesi tai poistaaksesi sen
+A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	Toiminto perii tunnuksensa naapurilta hakusuunnassa, mutta siellä ei ole ketään tai naapurilla on nyt toinen tunnus. Toiminto pitää entisen tunnuksensa. Korjaus: siirrä se laitteensa viereen, peri tunnus sen ominaisuuksissa tai kirjoita tunnus, jolloin se on toiminnon oma.
 A global replacement table has no next level to fall back to	Yleisellä korvaustaulukolla ei ole seuraavaa tasoa, johon siirtyä
 A harness does not fit the schematic or its own topology: a wire no longer exists, a segment or connector is at no node, a wire finds no way through the segments, or a bend is tighter than the bundle allows. Fix: assign the wires of the harness again, complete the segments and nodes, or widen the bend.	Johtosarja ei vastaa kytkentäkaaviota tai omaa topologiaansa: johtoa ei enää ole, segmentti tai liitin ei ole missään solmussa, johto ei löydä reittiä segmenttien läpi tai taivutus on tiukempi kuin nippu sallii. Korjaus: määritä johtosarjan johdot uudelleen, täydennä segmentit ja solmut tai loivenna taivutusta.
 A harness goes with the source harness, an enclosure with the source panel	Johtosarja kuuluu lähteeseen harness, kotelo lähteeseen panel
@@ -239,6 +241,7 @@ Accessory {} refers to the unknown cable {}	Tarvike {} viittaa tuntemattomaan ka
 Accumulator	Paineakku
 Accuracy	Tarkkuus
 Accuracy class	Tarkkuusluokka
+Across	Poikittain
 Activate option {} first: it hides content of these pages	Aktivoi ensin vaihtoehto {}: se piilottaa näiden sivujen sisältöä
 Activate option {} in the target project first	Aktivoi ensin vaihtoehto {} kohdeprojektissa
 Active channel of a safety pair	Turvaparin aktiivinen kanava
@@ -255,6 +258,7 @@ Address {} is used by {} and {}	Osoitetta {} käyttävät {} ja {}
 Adhesive	Liima
 Adjustable output voltage	Säädettävä lähtöjännite
 Administer the server	Hallinnoi palvelinta
+Adopted tags	Periytyneet tunnukset
 Ae (m²)	Ae (m²)
 Air dryer	Ilmankuivain
 Air outlet smaller than 1.1 times the inlet	Ilman ulostuloaukko on pienempi kuin 1,1 kertaa tuloaukko
@@ -335,6 +339,8 @@ Areas filled with a colour of their own are filled in the colour of their line.	
 Arms {} and {}	Haarat {} ja {}
 Assemblies that contain themselves	Kokoonpanot, jotka sisältävät itsensä
 Assembly	Kojeisto
+Assembly overview	Kokoonpanojen yleiskatsaus
+Assembly part	Kokoonpanon artikkeli
 Asset number	Omaisuusnumero
 Assigned part position	Määritetyn osan positio
 Assigned part position {} does not exist on this device	Määritetyn osan positiota {} ei ole tässä laitteessa
@@ -406,6 +412,7 @@ Bookmarks by the page tree (structure, the default) or in a group per page type 
 Both ends	Molemmat päät
 Both sides have commits of their own, and without the merge driver git would merge the files line by line: set up the repository first, then pull	Molemmilla puolilla on omia committeja, ja ilman yhdistämisajuria (merge driver) git yhdistäisi tiedostot rivi riviltä: määritä tietovarasto ensin, sitten tee pull
 Bounce time	Värähtelyaika
+Boxes only	Vain laitelaatikot
 Bracket	Kiinnike
 Braided sleeve	Punosletku
 Brake (electromagnetic)	Jarru (sähkömagneettinen)
@@ -1460,6 +1467,7 @@ Input delay	Tuloviive
 Input voltage	Tulojännite
 Inputs from	Tulot lähteestä
 Inputs of symbols	Symbolien syötteet
+Inputs used	Käytetyt tulot
 Inrush current	Kytkentävirtasysäys
 Inside (°C)	Sisällä (°C)
 Inside a square: a QR code with this content	Neliön sisällä: QR-koodi, jossa on tämä sisältö
@@ -1921,6 +1929,7 @@ Names structure identifier row {}, which the files do not have	Viittaa rakennetu
 Names {}, which the files do not have	Viittaa kohteeseen {}, jota tiedostoissa ei ole
 Needs the right {}	Vaatii oikeuden {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Ei Excel-työkirja (.xlsx) eikä CSV-tiedosto UTF-8-muodossa
+Nesting level	Sisäkkäisyystaso
 Net {}	Verkko {}
 Nets	Verkot
 Network (m)	Verkko (m)
@@ -2205,6 +2214,7 @@ Output power	Lähtöteho
 Output signal	Lähtösignaali
 Output voltage	Lähtöjännite
 Outputs to	Lähdöt kohteeseen
+Outputs used	Käytetyt lähdöt
 Outside	Ulkopuolella
 Outside lighting	Ulkovalaistus
 Outside of wall {}	Seinän {} ulkopuoli
@@ -2259,6 +2269,7 @@ PLC card 8 digital inputs	PLC-kortti 8 digitaalituloa
 PLC card 8 digital outputs	PLC-kortti 8 digitaalilähtöä
 PLC card data of {} without PLC points	PLC-kortin {} tiedot ilman PLC-liitäntöjä
 PLC card list	PLC-korttiluettelo
+PLC card overview	PLC-korttien yleiskatsaus
 PLC card {} is a CPU without a CPU name	PLC-kortti {} on CPU ilman CPU-nimeä
 PLC card {} is not assigned to a station	PLC-korttia {} ei ole määritetty asemaan
 PLC card {} is not on the rack of {}	PLC-kortti {} ei ole kohteen {} kehikossa
@@ -2472,6 +2483,7 @@ Pipe runs go on the walls, the ceiling or the floor inside the room	Putkireitit 
 Piston diameter	Männän halkaisija
 Piston rod diameter	Männänvarren halkaisija
 Placeholders and columns of the forms	Lomakkeiden paikkamerkit ja sarakkeet
+Placed macros	Sijoitetut makrot
 Planned	Suunniteltu
 Planning container	Suunnittelusäilö
 Plant	Laitos
@@ -2542,7 +2554,7 @@ Potential {} defined {} times	Potentiaali {} määritetty {} kertaa
 Potential {} has no definition (Connections › Potentials)	Potentiaalilla {} ei ole määrittelyä (Yhteydet › Potentiaalit)
 Potentials / Connectors	Potentiaalit / liittimet
 Potentials and the panel layout of the export were not imported yet	Viennin potentiaaleja ja keskussijoittelua ei ole vielä tuotu
-Potentials, interruption points	Potentiaalit, katkoskohdat
+Potentials, interruption points	Potentiaalit, katkospisteet
 Potentials, interruption points, junctions and graphics are only exchanged with symbols of their own kind	Potentiaalit, katkospisteet, liitospisteet ja grafiikka voidaan vaihtaa vain oman lajinsa symboleihin
 Potentiometer	Potentiometri
 Pound	Pauna
@@ -2665,6 +2677,7 @@ Pushbutton NO	Painike sulkeutuva
 Pyramid roof	Telttakatto
 QR code	QR-koodi
 Qty	Määrä
+Qty per assembly	Määrä kokoonpanoa kohti
 Quality of a JPG, 1 to 100 (default: 90)	JPG-kuvan laatu, 1–100 (oletus: 90)
 Quantity with unit	Suure yksikköineen
 Quick coupling (outlet)	Pikaliitin (lähtö)
@@ -2924,6 +2937,7 @@ Scheme {} of the report {}: nothing fills in the placeholder {}	Malli {} raporti
 Scheme {} of the report {}: the report has no column {}	Malli {} raportissa {}: raportissa ei ole saraketta {}
 Screen fabric, 5 % open	Kangaskaihdin, 5 % avoin
 Search direction of strip and tag adoption	Riviliitinriman ja tunnuksen periytymisen hakusuunta
+Search direction of tag adoption	Tunnuksen periytymisen hakusuunta
 Second	Sekunti
 Second end only	Vain toinen pää
 Secondary voltage	Toisiojännite
@@ -4000,6 +4014,7 @@ Timer relay coil, on-delay	Aikareleen kela, vetoviive
 Title block {} comes from standard {}, further down the list than {}	Nimiö {} tulee standardista {}, listassa alempana kuin {}
 Title block {}: nothing fills in the placeholder {}	Otsikkotaulu {}: mikään ei täytä paikkamerkkiä {}
 Title blocks and report forms	Nimiöt ja raporttilomakkeet
+Title page	Otsikkosivu
 To order	Tilattava
 To the left	Vasemmalle
 To the right	Oikealle
@@ -4927,6 +4942,8 @@ yellow	keltainen
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: {} mm²:n johto on ohuempi kuin liitäntäpiste ottaa (vähintään {} mm²)
 {}: accessory {} fits none of the device's parts	{}: lisävaruste {} ei sovi mihinkään laitteen osaan
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: käyttöelin {} on {} mm lattian yläpuolella, suositus {} … {} mm
+{}: adopts its tag, but no function lies in its search direction; it keeps the tag it had	{}: perii tunnuksensa, mutta sen hakusuunnassa ei ole toimintoa; se pitää entisen tunnuksensa
+{}: adopts its tag, but the function in its search direction is {} now	{}: perii tunnuksensa, mutta toiminto sen hakusuunnassa on nyt {}
 {}: air-termination rod {} stands off the roofs	{}: ukkosenjohdatintanko {} on kattojen ulkopuolella
 {}: auxiliary function(s) without main function	{}: aputoiminto(ja) ilman päätoimintoa
 {}: block {} has no terminal on level {}	{}: lohkossa {} ei ole riviliitintä kerroksessa {}

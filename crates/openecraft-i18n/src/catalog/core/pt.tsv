@@ -3,6 +3,7 @@
 (missing main function)	(função principal ausente)
 (no part)	(sem peça)
 (open)	(aberto)
+(part not in project – synchronize parts)	(artigo não está no projeto – sincronizar artigos)
 - - closes a loop, not to scale	- - fecha um laço, fora de escala
 // branch not to scale	// derivação fora de escala
 1 · First circuit: push buttons and lamps	1 · Primeiro circuito: botões e sinaleiros
@@ -38,6 +39,7 @@ A daylight factor lies between 0 and 100 %; 0 takes that of the use	Um fator de 
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Um dispositivo ou acessório está aparafusado a uma chapa, mas seu artigo não indica furos de fixação, ou um dispositivo está na porta e seu artigo não indica recorte. O padrão de furação e os programas das máquinas supõem então dois furos em cantos opostos, ou um recorte conforme o contorno (Ø 22.5 mm para dispositivos de comando e sinalização), que pode não servir. Correção: informe os furos de fixação ou o recorte do artigo conforme o desenho do fabricante, ou desative a Usinagem do item e faça-os à mão.
 A device tag must not be empty	A identificação do dispositivo não pode estar vazia
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Um tecido deixa passar 0 a 1 da luz, e suas aberturas são no máximo isso
+A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	Uma função assume sua identificação do vizinho na direção de busca, mas não há nenhum ali, ou o vizinho tem agora outra identificação. A função mantém a identificação que tinha. Solução: mova-a para junto do seu dispositivo, assuma a identificação nas suas propriedades ou digite a identificação para que seja própria.
 A harness goes with the source harness, an enclosure with the source panel	Um chicote vai com a origem harness, um gabinete com a origem panel
 A harness or a cable accessory shows a tag other than the name of its device	Um chicote ou acessório de cabo mostra um identificador diferente do nome do seu dispositivo
 A let line is a variable, not an element	Uma linha let é uma variável, não um elemento
@@ -105,6 +107,7 @@ Accessory {} refers to the unknown cable {}	O acessório {} faz referência ao c
 Accumulator	Acumulador
 Accuracy	Exatidão
 Accuracy class	Classe de exatidão
+Across	Transversal
 Activate option {} first: it hides content of these pages	Ative primeiro a opção {}: ela oculta conteúdo destas páginas
 Activate option {} in the target project first	Ative primeiro a opção {} no projeto de destino
 Active channel of a safety pair	Canal ativo de um par de segurança
@@ -119,6 +122,7 @@ Address {} is used by {} and {}	O endereço {} é usado por {} e {}
 Adhesive	Adesivo
 Adjustable output voltage	Tensão de saída ajustável
 Administer the server	Administrar o servidor
+Adopted tags	Identificações assumidas
 Alarm limit H	Limite de alarme H
 Alarm limit HH	Limite de alarme HH
 Alarm limit L	Limite de alarme L
@@ -165,6 +169,8 @@ Approved by	Liberado por
 Areas filled with a colour of their own are filled in the colour of their line.	Áreas preenchidas com uma cor própria são preenchidas com a cor da sua linha.
 Arms {} and {}	Braços {} e {}
 Assemblies that contain themselves	Conjuntos que contêm a si mesmos
+Assembly overview	Visão geral dos conjuntos
+Assembly part	Artigo do conjunto
 Asset number	Número do ativo
 Assumed	Presumido
 At most {} pieces can be drawn at once	No máximo {} partes podem ser desenhadas de uma vez
@@ -221,6 +227,7 @@ Bonding {}	Equipotencialização {}
 Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Marcadores segundo a árvore de páginas (structure, predefinição) ou num grupo por tipo de página (page_type)
 Both ends	Ambas as extremidades
 Bounce time	Tempo de repique
+Boxes only	Somente caixas de dispositivo
 Brake (electromagnetic)	Freio (eletromagnético)
 Brake torque	Torque de frenagem
 Brake voltage	Tensão do freio
@@ -1032,6 +1039,7 @@ Inner wall {}, side {}	Parede interna {}, lado {}
 Input delay	Atraso de entrada
 Input voltage	Tensão de entrada
 Inputs from	Entradas de
+Inputs used	Entradas usadas
 Inrush current	Corrente de partida
 Inside (°C)	Interna (°C)
 Inside a square: a QR code with this content	Dentro de um quadrado: um código QR com este conteúdo
@@ -1398,6 +1406,7 @@ Names structure identifier row {}, which the files do not have	Nomeia a linha {}
 Names {}, which the files do not have	Nomeia {}, que os arquivos não têm
 Needs the right {}	Requer o direito {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Não é uma pasta de trabalho do Excel (.xlsx) nem um arquivo CSV em UTF-8
+Nesting level	Nível de aninhamento
 Net {}	Rede {}
 Nets	Redes
 Network (m)	Rede (m)
@@ -1578,6 +1587,7 @@ Output power	Potência de saída
 Output signal	Sinal de saída
 Output voltage	Tensão de saída
 Outputs to	Saídas para
+Outputs used	Saídas usadas
 Outside	Fora
 Outside of wall {}	Lado externo da parede {}
 Outside the folder that may be used	Fora da pasta permitida
@@ -1624,6 +1634,7 @@ PLC assignment list	Lista de atribuição do CLP
 PLC card 8 digital inputs	Cartão de CLP 8 entradas digitais
 PLC card 8 digital outputs	Cartão de CLP 8 saídas digitais
 PLC card data of {} without PLC points	Dados de cartão de CLP de {} sem pontos de CLP
+PLC card overview	Visão geral dos cartões de CLP
 PLC card {} is not assigned to a station	O cartão de CLP {} não está atribuído a uma estação
 PLC card {}: station {} does not exist	Cartão de CLP {}: a estação {} não existe
 PLC channel {}	Canal de CLP {}
@@ -1737,6 +1748,7 @@ Pipe	Tubulação
 Piston diameter	Diâmetro do pistão
 Piston rod diameter	Diâmetro da haste do pistão
 Placeholders and columns of the forms	Marcadores e colunas dos formulários
+Placed macros	Macros posicionadas
 Planned	Planejado
 Plant	Planta
 Plant number	Número da planta
@@ -1900,6 +1912,7 @@ Pushbutton NO	Botão NA
 Pyramid roof	Telhado piramidal
 QR code	Código QR
 Qty	Qtd.
+Qty per assembly	Qtd. por conjunto
 RCD {} mA	DR {} mA
 Radian	Radiano
 Radiation	Radiação
@@ -2094,6 +2107,7 @@ Schematic A4 portrait	Esquema elétrico A4 retrato
 Scheme {} of the report {}: nothing fills in the placeholder {}	Esquema {} do relatório {}: nada preenche o marcador {}
 Scheme {} of the report {}: the report has no column {}	Esquema {} do relatório {}: o relatório não tem a coluna {}
 Screen fabric, 5 % open	Tecido screen, 5 % aberto
+Search direction of tag adoption	Direção de busca para assumir a identificação
 Second	Segundo
 Second end only	Somente a segunda extremidade
 Secondary voltage	Tensão secundária
@@ -2701,6 +2715,7 @@ Timer relay coil, on-delay	Bobina de relé temporizador, retardo na energizaçã
 Title block {} comes from standard {}, further down the list than {}	O selo {} vem da norma {}, mais abaixo na lista que {}
 Title block {}: nothing fills in the placeholder {}	Legenda {}: nada preenche o marcador {}
 Title blocks and report forms	Selos e formulários de relatório
+Title page	Página de título
 To order	A pedir
 To the left	Para a esquerda
 To the right	Para a direita
@@ -3253,6 +3268,8 @@ yellow	amarelo
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: um fio de {} mm² é mais fino do que o ponto de conexão aceita (no mínimo {} mm²)
 {}: accessory {} fits none of the device's parts	{}: o acessório {} não serve para nenhuma peça do dispositivo
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: o atuador {} está a {} mm acima do piso, recomendado {} … {} mm
+{}: adopts its tag, but no function lies in its search direction; it keeps the tag it had	{}: assume sua identificação, mas não há nenhuma função na sua direção de busca; mantém a identificação que tinha
+{}: adopts its tag, but the function in its search direction is {} now	{}: assume sua identificação, mas a função na sua direção de busca é agora {}
 {}: air-termination rod {} stands off the roofs	{}: o captor tipo haste {} está fora dos telhados
 {}: auxiliary function(s) without main function	{}: função(ões) auxiliar(es) sem função principal
 {}: block {} has no terminal on level {}	{}: o bloco {} não tem borne no nível {}

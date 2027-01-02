@@ -467,6 +467,7 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat pattern of a copper bar (DXF)	동바의 전개도 (DXF)
 Flat patterns of all copper bars (DXF, ZIP)	모든 동바의 전개도 (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	평지붕과 지상형: 모듈이 향하는 방향 (도), 위에서 보아 반시계 방향 (0: +z 방향)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	전선의 연결을 모든 페이지에서 추적합니다: 다음 연결점까지의 네트, 단자와 보호 장치를 거친 신호, 또는 개폐 장치도 거친 전위
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	심볼의 경우: 대신 그려질 기본 제공 심볼의 키(예: coil). 둘 다 같은 연결점이 필요합니다
 Forgets the whole record instead: every wire is new again	대신 전체 기록을 지웁니다: 모든 전선이 다시 새 전선이 됩니다
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	양식: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic(단자 및 케이블 다이어그램을 도면으로), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
@@ -497,6 +498,7 @@ Functional assignment (==) the box sets; empty = inherited	박스가 설정하�
 Functional assignment (==) the region gives; empty = inherited	영역이 주는 기능 할당(==). 비우면 상속
 Functional assignment aspect (==) of the page; the devices on the page move along	페이지의 기능 할당 측면(==). 페이지의 장치가 함께 이동합니다
 Functional assignment filter (==)	기능 할당 필터(==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	가져온 태그가 있는 기능은 새 이웃의 태그를 가져오지 않고 태그를 유지합니다
 Furniture: its id as list_lighting shows it	가구: list_lighting이 표시하는 ID
 Further device tags of the loop, separated by commas or blanks	쉼표나 공백으로 구분된 루프의 추가 장치 태그
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	name=value 형식의 추가 내보내기 매개 변수(쉼표로 구분, list_exports 참조, 예: harness=-WH1)
@@ -817,6 +819,7 @@ Lists what the circuit moves in the simulation: the motions of the project and t
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	조명 계산이 방에 대해 아는 것을 나열합니다: 용도, 요구 조도(lx), 균제도, 작업면, 반사율, 그리고 조명기구와 방 평면도에서의 위치(x, z, mm), 바닥에서의 높이, 광속(lm), 전력(W), 배광의 출처(file, flux: 광속만 알려짐, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	장치가 나타나는 위치를 나열합니다. 페이지의 심볼과 패널 레이아웃의 항목을 각각 표현 유형과 함께 보여 줍니다 (multi_line, single_line, overview, panel_2d, layout_3d …)
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	부속 부품이 외함에서 맞는 위치를 나열합니다: 계량기함 또는 분전반의 빈 열(부품 데이터 Fields 및 Rows), 외함을 연결하는 프레임용 측벽의 빈 개구부(부품 데이터 Opening 및 Side openings), 그것이 부속품인 외함의 면, 그 부품에 맞는 장치
+Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	각 전위가 도면의 어디에 있는지 나열합니다: 전위 기호와 중단점 및 상호 참조, 페이지, 전선
 Load losses of the transformer in W (0: typical)	변압기의 부하 손실(W, 0: 일반값)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	전원의 부하, 각 보호 장치의 부하, 부등률을 적용한 수요, 상 평형 및 전원 공급 장치 부하 예산
 Loads the potential definitions of a standard (replaces those of the same name)	표준의 전위 정의를 로드합니다(같은 이름의 정의를 교체)
@@ -1254,6 +1257,7 @@ Position {} / {} mm lies outside the page ({} x {} mm)	위치 {} / {} mm가 페�
 Potential definitions, wire defaults and wire colours	전위 정의, 전선 기본값 및 전선 색상
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	연결에 번호를 붙이지 않을 전위 종류(쉼표로 구분: l, n, pe, dc_plus, dc_minus, signal)
 Potential name, e.g. L1 or +24V	전위 이름(예: L1 또는 +24V)
+Potential name; left out: all	전위 이름. 생략 시: 모두
 Potential {} already exists	전위 {}이(가) 이미 있습니다
 Pre-planning (CSV)	사전 계획(CSV)
 Pre-planning (Excel)	사전 계획(Excel)
@@ -1528,7 +1532,6 @@ Slats: the share of the light they reflect, 0 to less than 1	슬랫: 반사하�
 Slats: their distance in mm	슬랫: 간격(mm)
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	슬랫: 기울기(도), 0 수평 ~ 90 바깥쪽 가장자리가 아래로 닫힘 (음수: 바깥쪽 가장자리가 위)
 Slats: their width in mm	슬랫: 너비(mm)
-Slot number	슬롯 번호
 Smallest bend radius in mm	최소 굽힘 반경(mm)
 Smallest distance in mm	최소 거리(mm)
 Smallest distance of holes from the sheet edge	구멍과 판금 가장자리 간 최소 거리
@@ -1817,6 +1820,7 @@ Unknown door hinge: {}	알 수 없는 힌지 쪽: {}
 Unknown door leaves: {}	알 수 없는 도어 날개: {}
 Unknown earth electrode: {}	알 수 없는 접지극: {}
 Unknown earthing system: {}	알 수 없는 접지 계통: {}
+Unknown extent {}: net, signal or potential	알 수 없는 범위 {}: net, signal 또는 potential
 Unknown face {}	알 수 없는 면 {}
 Unknown fastening: {}	알 수 없는 고정 방식: {}
 Unknown field object: {}	알 수 없는 필드 개체: {}
@@ -1981,6 +1985,7 @@ limit must be at least 1 and offset at least 0	limit은 1 이상, offset은 0 �
 main (default), supplementary or functional	main(기본값), supplementary 또는 functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in(소수 인치) 또는 fraction(1/16까지의 분수 인치)
 mounted, problem or open	mounted, problem 또는 open
+net, signal or potential (default)	net, signal 또는 potential(기본값)
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond 또는 accessory
 none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none(기본값), manufacturer, product_group, 장치의 structure 또는 location, 또는 부품이나 장치의 속성 키(part.supplier); 여러 레벨은 바깥쪽부터 쉼표로 구분(location,manufacturer)
 numbers or letters	numbers 또는 letters

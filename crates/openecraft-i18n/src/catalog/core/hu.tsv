@@ -3,6 +3,7 @@
 (missing main function)	(hiányzik a főfunkció)
 (no part)	(nincs alkatrész)
 (open)	(nyitott)
+(part not in project – synchronize parts)	(a cikk nincs a projektben – szinkronizálja a cikkeket)
 - - closes a loop, not to scale	- - hurkot zár, nem méretarányos
 // branch not to scale	// az elágazás nem méretarányos
 1 · First circuit: push buttons and lamps	1 · Első áramkör: nyomógombok és jelzőlámpák
@@ -38,6 +39,7 @@ A daylight factor lies between 0 and 100 %; 0 takes that of the use	A nappali f�
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Egy készülék vagy tartozék lemezre van csavarozva, de a cikke nem ad meg rögzítőfuratokat, vagy egy készülék az ajtóban van, és a cikke nem ad meg kivágást. A furatkép és a gépek programjai ekkor két furatot tételeznek fel az átellenes sarkokban, vagy a körvonala szerinti kivágást (Ø 22.5 mm a kezelő- és jelzőkészülékeknél), ami nem biztos, hogy illik. Javítás: adja meg a cikk rögzítőfuratait vagy kivágását a gyártó rajza alapján, vagy kapcsolja ki az elemnél a Megmunkálás beállítást, és készítse el kézzel.
 A device tag must not be empty	Az eszközazonosító nem lehet üres
 A fabric lets 0 to 1 of the light through, and its openings are at most that	A szövet a fény 0–1 részét engedi át, nyílásai legfeljebb ennyi
+A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	Egy funkció a keresési irányban lévő szomszédjától veszi át a jelölését, de ott nincs egy sem, vagy a szomszédnak most más jelölése van. A funkció megtartja a korábbi jelölését. Megoldás: helyezze a készüléke mellé, vegye át a jelölést a tulajdonságaiban, vagy írja be a jelölését, hogy a sajátja legyen.
 A harness goes with the source harness, an enclosure with the source panel	A kábelköteg a harness forráshoz, a szekrény a panel forráshoz tartozik
 A harness or a cable accessory shows a tag other than the name of its device	Egy kábelköteg vagy kábeltartozék a készüléke nevétől eltérő azonosítót mutat
 A let line is a variable, not an element	Egy let sor változó, nem elem
@@ -105,6 +107,7 @@ Accessory {} refers to the unknown cable {}	A(z) {} tartozék az ismeretlen {} k
 Accumulator	Hidraulikus tároló
 Accuracy	Pontosság
 Accuracy class	Pontossági osztály
+Across	Keresztben
 Activate option {} first: it hides content of these pages	Először aktiválja a(z) {} opciót: az elrejti ezeknek az oldalaknak a tartalmát
 Activate option {} in the target project first	Először aktiválja a(z) {} opciót a célprojektben
 Active channel of a safety pair	Biztonsági pár aktív csatornája
@@ -119,6 +122,7 @@ Address {} is used by {} and {}	A(z) {} címet {} és {} is használja
 Adhesive	Ragasztás
 Adjustable output voltage	Állítható kimeneti feszültség
 Administer the server	A szerver felügyelete
+Adopted tags	Átvett jelölések
 Alarm limit H	H riasztási határ
 Alarm limit HH	HH riasztási határ
 Alarm limit L	L riasztási határ
@@ -163,6 +167,8 @@ Approvals	Engedélyek
 Approved by	Jóváhagyta
 Areas filled with a colour of their own are filled in the colour of their line.	A saját színnel kitöltött területek a vonaluk színével lesznek kitöltve.
 Arms {} and {}	Karok {} és {}
+Assembly overview	Szerelvényáttekintés
+Assembly part	Szerelvény cikke
 Asset number	Eszköznyilvántartási szám
 Assumed	Feltételezett
 At most {} pieces can be drawn at once	Egyszerre legfeljebb {} rész rajzolható meg
@@ -219,6 +225,7 @@ Bonding {}	Potenciálkiegyenlítés {}
 Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Könyvjelzők az oldalfa szerint (structure, alapértelmezés) vagy oldaltípusonként csoportban (page_type)
 Both ends	Mindkét vég
 Bounce time	Pergési idő
+Boxes only	Csak eszközdobozok
 Brake (electromagnetic)	Fék (elektromágneses)
 Brake torque	Fékezőnyomaték
 Brake voltage	Fékfeszültség
@@ -1030,6 +1037,7 @@ Inner wall {}, side {}	{}. belső fal, {} oldal
 Input delay	Bemeneti késleltetés
 Input voltage	Bemeneti feszültség
 Inputs from	Bemenetek innen
+Inputs used	Használt bemenetek
 Inrush current	Bekapcsolási áram
 Inside (°C)	Belül (°C)
 Inside a square: a QR code with this content	Négyzeten belül: QR-kód ezzel a tartalommal
@@ -1395,6 +1403,7 @@ Names structure identifier row {}, which the files do not have	A fájlokban nem 
 Names {}, which the files do not have	A fájlokban nem szereplő {} elemre hivatkozik
 Needs the right {}	Szükséges jog: {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Sem Excel-munkafüzet (.xlsx), sem UTF-8 kódolású CSV-fájl
+Nesting level	Beágyazási szint
 Net {}	{} hálózat
 Nets	Hálózatok
 Network (m)	Hálózat (m)
@@ -1574,6 +1583,7 @@ Output power	Kimeneti teljesítmény
 Output signal	Kimeneti jel
 Output voltage	Kimeneti feszültség
 Outputs to	Kimenetek ide
+Outputs used	Használt kimenetek
 Outside	Kívül
 Outside of wall {}	{}. fal külső oldala
 Outside the folder that may be used	A használható mappán kívül
@@ -1620,6 +1630,7 @@ PLC assignment list	PLC-hozzárendelési lista
 PLC card 8 digital inputs	PLC-kártya, 8 digitális bemenet
 PLC card 8 digital outputs	PLC-kártya, 8 digitális kimenet
 PLC card data of {} without PLC points	{} PLC-kártyaadatai PLC-pontok nélkül
+PLC card overview	PLC-kártyák áttekintése
 PLC card {} is not assigned to a station	A(z) {} PLC-kártya nincs állomáshoz rendelve
 PLC card {}: station {} does not exist	{} PLC-kártya: a(z) {} állomás nem létezik
 PLC channel {}	{}. PLC-csatorna
@@ -1732,6 +1743,7 @@ Pipe	Csővezeték
 Piston diameter	Dugattyúátmérő
 Piston rod diameter	Dugattyúrúd-átmérő
 Placeholders and columns of the forms	Az űrlapok helyőrzői és oszlopai
+Placed macros	Elhelyezett makrók
 Planned	Tervezett
 Plant	Létesítmény
 Plant number	Létesítményszám
@@ -1895,6 +1907,7 @@ Pushbutton NO	Nyomógomb, záróérintkező
 Pyramid roof	Sátortető
 QR code	QR-kód
 Qty	Menny.
+Qty per assembly	Menny. szerelvényenként
 RCD {} mA	RCD {} mA
 Radian	Radián
 Radiation	Sugárzás
@@ -2089,6 +2102,7 @@ Schematic A4 portrait	Kapcsolási rajz, A4 álló
 Scheme {} of the report {}: nothing fills in the placeholder {}	Séma {}, jelentés {}: semmi sem tölti ki a helyőrzőt: {}
 Scheme {} of the report {}: the report has no column {}	Séma {}, jelentés {}: a jelentésnek nincs ilyen oszlopa: {}
 Screen fabric, 5 % open	Screen szövet, 5 % nyitott
+Search direction of tag adoption	A jelölés átvételének keresési iránya
 Second	Másodperc
 Second end only	Csak a második vég
 Secondary voltage	Szekunder feszültség
@@ -2693,6 +2707,7 @@ Timer relay coil, on-delay	Időrelé tekercse, meghúzáskésleltetett
 Title block {} comes from standard {}, further down the list than {}	A(z) {} szövegmező a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 Title block {}: nothing fills in the placeholder {}	Szövegmező {}: semmi sem tölti ki a helyőrzőt: {}
 Title blocks and report forms	Szövegmezők és kimutatás-űrlapok
+Title page	Címlap
 To order	Rendelendő
 To the left	Balra
 To the right	Jobbra
@@ -3242,6 +3257,8 @@ yellow	sárga
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: egy {} mm²-es vezeték vékonyabb, mint amit a csatlakozási pont befogad (legalább {} mm²)
 {}: accessory {} fits none of the device's parts	{}: a(z) {} tartozék a készülék egyik cikkéhez sem illeszkedik
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: a(z) {} kezelőelem {} mm-rel van a padló felett, ajánlott {} … {} mm
+{}: adopts its tag, but no function lies in its search direction; it keeps the tag it had	{}: átveszi a jelölését, de a keresési irányában nincs funkció; megtartja a korábbi jelölését
+{}: adopts its tag, but the function in its search direction is {} now	{}: átveszi a jelölését, de a keresési irányában lévő funkció most {}
 {}: air-termination rod {} stands off the roofs	{}: a(z) {} felfogórúd a tetőkön kívül áll
 {}: auxiliary function(s) without main function	{}: segédfunkció(k) főfunkció nélkül
 {}: block {} has no terminal on level {}	{}: a(z) {} blokkon nincs sorkapocs a(z) {}. szinten

@@ -358,6 +358,7 @@ Inch	Hüvelyk
 Incomplete	Hiányos
 Info	Tájékoztatás
 Input	Bemenet
+Input bytes	Bemeneti bájtok
 Insert after this page (default: at the end)	Beszúrás ezen oldal után (alapértelmezés: a végére)
 Inspection and test report	Ellenőrzési és vizsgálati jegyzőkönyv
 Inspector	Ellenőr
@@ -636,6 +637,7 @@ Other aspect	Egyéb aspektus
 Outer diameter	Külső átmérő
 Outline	Körvonal
 Output	Kimenet
+Output bytes	Kimeneti bájtok
 Output file; without it the content is returned	Kimeneti fájl; nélküle a tartalom visszaadásra kerül
 Output voltage (V)	Kimeneti feszültség (V)
 Overlap of nibbling hits (0 … 0.9)	A nibbelési ütések átfedése (0 … 0.9)
@@ -917,6 +919,7 @@ Site	Telek
 Site plan	Helyszínrajz
 Size	Méret
 Slot	Hasíték
+Slot number	Slot száma
 Smallest illuminance	Legkisebb megvilágítás
 Solenoid not linked	A mágnestekercs nincs kapcsolva
 Sort by	Rendezés
@@ -1036,6 +1039,7 @@ To check	Ellenőrizendő
 Tools	Szerszámok
 Top	Fent
 Total	Összesen
+Total quantity	Összmennyiség
 Total weight	Össztömeg
 Transformer	Transzformátor
 Tutorial	Oktatóanyag
@@ -1092,6 +1096,8 @@ User name	Felhasználónév
 Users	Felhasználók
 VAT ID	Közösségi adószám
 Value	Érték
+Value set	Értékkészlet
+Values	Értékek
 Variant	Változat
 Variant of the macro (default: its first)	A makró változata (alapértelmezés: az első)
 Version	Verzió
