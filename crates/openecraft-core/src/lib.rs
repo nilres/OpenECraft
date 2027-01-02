@@ -8,6 +8,7 @@ pub use openecraft_base::{
     cancel, charset, child, error_kind, finite, format_lang, formula, fsys, geom, issue, item_number, keywords, limits, parallel, params, phases, qr, raster, sexpr, sort_key, table, text_height, ttf, units, uuid, wallscan, xlsx, xml, zip,
 };
 pub use openecraft_design::{
+    adoption,
     beyond,
     bill,
     cabledef,
@@ -35,6 +36,8 @@ pub use openecraft_design::{
     macro_class,
     macros,
     manufacturing,
+    member_numbers,
+    member_order,
     netlist,
     ops,
     panel,
@@ -62,6 +65,7 @@ pub use openecraft_design::{
     structure_edit,
     symbol_inputs,
     terminal_gen,
+    terminal_join,
     tracking,
     wirenum,
 };

@@ -41,6 +41,7 @@ Approve	Godkend
 Approvers	Godkendere
 Archive	Arkiv
 Area	Område
+As drawn	Som tegnet
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Som på alle websteder modtager serveren, der leverer denne side, din enheds IP-adresse for at kunne svare.
 Aspect	Aspekt
 At rest	I hvile
@@ -492,6 +493,7 @@ Mounting layout	Monteringslayout
 Mounting layout {}	Monteringslayout {}
 Mounting plate	Monteringsplade
 Mounting rail	Monteringsskinne
+Multi-line	Flerpolet
 NC contact	Brydekontakt
 NO contact	Sluttekontakt
 Name	Navn
@@ -602,6 +604,7 @@ Number of cables	Antal kabler
 Number of down conductors (0: as many as the class needs for the walls)	Antal nedledere (0: så mange som klassen kræver for væggene)
 Number the sections 1, 2, 3 … on every level first	Nummerér først afsnittene 1, 2, 3 … på hvert niveau
 Numbering schemes of the revision index	Nummereringsskemaer for revisionsindekset
+Numbers the slots of the cards of a rack in the order of its table	Nummererer pladserne for kortene i et rack i den rækkefølge, de står i dets tabel
 OK	OK
 Object	Objekt
 Off	Fra
@@ -680,7 +683,7 @@ Part picture	Artikelbillede
 Part {}	Artikel {}
 Partition	Skillevæg
 Parts	Artikler
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikler (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artikler (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Godkendt
 Password	Adgangskode
 Phase sequence	Faserækkefølge
@@ -901,6 +904,7 @@ Signed in with Cloudflare Access	Logget ind med Cloudflare Access
 Signed out	Logget af
 Signing in…	Logger på…
 Simulation	Simulering
+Single-line	Enstreget
 Single-line / multi-line	Enstreget / flerstreget
 Single-line diagram	Enstregsdiagram
 Site	Grund
@@ -974,14 +978,17 @@ The changes are listed as files only: {}	Ændringerne vises kun som filer: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Kommandoerne i deres rækkefølge: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Kopierne får det næste nummer efter det højeste i deres struktur eller afsnit
 The doors shown closed (otherwise they are left out and the inside shows)	Dørene vist lukket (ellers udelades de, og indersiden ses)
+The drawing has more than {} objects	Tegningen har mere end {} objekter
 The first {} of {} rows	De første {} af {} rækker
 The freestanding PV array {} stands outside the plot boundary	Det jordmonterede solcellefelt {} står uden for grundgrænsen
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Blændingen vurderes på antagne siddepladser: i et gitter, siddende, med blik langs rummets to akser
 The glare rating UGR {} is above its limit of {}	Blændingsvurderingen UGR {} ligger over sin grænse på {}
 The identifier must not be empty	Betegnelsen må ikke være tom
+The line crosses no wire	Linjen krydser ingen ledning
 The long side of the modules along the rows	Modulernes lange side langs rækkerne
 The macro needs a name	Makroen skal have et navn
 The month is 1 to 12 and the day one of that month	Måneden er 1 til 12, og dagen en dag i denne måned
+The numbering scheme needs a name	Nummereringsskemaet skal have et navn
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Den samlede bredde og højde målsat (dybden i en visning ovenfra; ikke i en isometrisk visning)
 The part number must not be empty	Artikelnummeret må ikke være tomt
 The plugin Project management is switched off	Pluginet Projektstyring er slået fra
@@ -991,6 +998,7 @@ The price refers to this many units	Prisen gælder for dette antal enheder
 The project changed: the simulation starts at rest again	Projektet er ændret: simuleringen starter i hvile igen
 The project has no circuits fed from the mains	Projektet har ingen kredse forsynet fra nettet
 The project has no collected file {}	Projektet har ingen indsamlet fil {}
+The project has no numbering scheme {}	Projektet har intet nummereringsskema {}
 The project is in no commit yet	Projektet er endnu ikke i noget commit
 The project is not a project folder or split project	Projektet er hverken en projektmappe eller et opdelt projekt
 The project name is empty	Projektnavnet er tomt

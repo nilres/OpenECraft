@@ -4,6 +4,7 @@
 use openecraft_base::{cancel, charset, geom, issue, parallel, raster, table, units, wallscan, zip};
 use openecraft_model::{changes, devdesc, document, draw, engine, frame, functions, graphics, model, parts, placements, properties, props, representation, schema, sections, settings, structure, symbols, symlib, text};
 
+pub mod adoption;
 pub mod beyond;
 pub mod bill;
 pub mod cabledef;
@@ -32,6 +33,8 @@ pub mod macro_class;
 pub mod macros;
 pub mod part_macros;
 pub mod manufacturing;
+pub mod member_numbers;
+pub mod member_order;
 pub mod netlist;
 pub mod ops;
 pub mod panel;
@@ -54,6 +57,7 @@ pub mod shortest;
 pub mod shield_point;
 pub mod sizing;
 pub mod strips;
+pub mod terminal_join;
 pub mod structure_boxes;
 pub mod structure_edit;
 pub mod symbol_inputs;

@@ -4,7 +4,7 @@ use super::diagrams::{terminal_extras, ByPin, Phases, Wired};
 use super::kept::State;
 use super::{address_at, addresses_by_net, Addresses, Table};
 use openecraft_core::frame;
-use openecraft_core::model::{natural_cmp, Project};
+use openecraft_core::model::{natural_cmp, Project, StripReport, SymbolInst};
 use openecraft_core::netlist::{Connection, Netlist, PinRef};
 use openecraft_core::report_queries::Reader;
 use openecraft_core::strips::{self, ElementKind};
@@ -70,6 +70,10 @@ impl Diagram {
             return true;
         }
         let State { prj, netlist, open, connections, .. } = &self.state;
+        // A piece of a terminal brings the nets of another place, which the rows know nothing of.
+        if prj.pages.iter().any(|p| p.symbols.iter().any(SymbolInst::is_piece)) {
+            return false;
+        }
         let (nets, mut fed) = (changed.nets(open), self.phases.follow(prj, netlist, &changed));
         // The points of a card are found by its tag.
         let addresses = addresses_by_net(prj, netlist);
@@ -118,9 +122,10 @@ fn table(strips: &[StripRows]) -> Table {
     t
 }
 
-/// The rows of the strips `tags`, in their order. The pages, the nets and the connections are gone through once, not for
+/// The rows of the strips `tags` the diagram shows, in their order. The pages, the nets and the connections are gone through once, not for
 /// every strip and terminal.
-fn strip_rows(prj: &Project, (nl, open): (&Netlist, &Netlist), wired: &Wired, (phases, addresses): (&Phases, &Addresses), tags: Vec<String>) -> Vec<StripRows> {
+fn strip_rows(prj: &Project, (nl, open): (&Netlist, &Netlist), wired: &Wired, (phases, addresses): (&Phases, &Addresses), mut tags: Vec<String>) -> Vec<StripRows> {
+    tags.retain(|strip| prj.strip_listed(strip, StripReport::TerminalDiagram));
     let _kept = strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
     let mut targets = strips::NetTargets::new(prj, open);
     let mut out = Vec::with_capacity(tags.len());

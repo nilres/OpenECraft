@@ -1260,6 +1260,7 @@ fn with_data(out: &mut Project, src: &Project) {
         numbering_schemes,
         comparison_schemes,
         scheme_bundles,
+        member_numberings,
         collected_files,
         monitored_parts,
         component_classes,
@@ -1340,6 +1341,7 @@ fn with_data(out: &mut Project, src: &Project) {
     out.numbering_schemes = numbering_schemes.clone();
     out.comparison_schemes = comparison_schemes.clone();
     out.scheme_bundles = scheme_bundles.clone();
+    out.member_numberings = member_numberings.clone();
     out.collected_files = collected_files.clone();
     out.monitored_parts = monitored_parts.clone();
     out.component_classes = component_classes.clone();
@@ -1423,6 +1425,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         numbering_schemes,
         comparison_schemes,
         scheme_bundles,
+        member_numberings,
         collected_files,
         monitored_parts,
         component_classes,
@@ -1504,7 +1507,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *page_types == b.page_types
         && *scripts == b.scripts
         && *numbering_schemes == b.numbering_schemes
-        && *comparison_schemes == b.comparison_schemes
+        && (comparison_schemes, member_numberings) == (&b.comparison_schemes, &b.member_numberings)
         && *scheme_bundles == b.scheme_bundles
         && (collected_files, monitored_parts) == (&b.collected_files, &b.monitored_parts)
         && *component_classes == b.component_classes

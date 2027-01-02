@@ -180,9 +180,11 @@ fn project(db: &Db, pages: &BTreeSet<usize>, real: Option<&dyn Fn(usize) -> bool
     let empty = Arc::new(Page::default());
     let page = |i: usize| if pages.contains(&i) { Ok(Arc::clone(&*db.input::<u64, Arc<Page>>("symbols", &(i as u64))?)) } else { Ok(empty.clone()) };
     let mut held = (0..count(db, "pages")?).map(page).collect::<Result<Vec<_>, Error>>()?;
-    // An upper level of a terminal block stands where its base does (`panel::locate_symbol`), also one on another page.
+    // An upper level of a terminal block stands where its base does (`panel::locate_symbol`), also one on another page,
+    // and a piece of a distributed terminal where its terminal does.
     let ids: BTreeSet<u64> = held.iter().flat_map(|p| &p.symbols).map(|s| s.id).collect();
-    if held.iter().flat_map(|p| &p.symbols).any(|s| s.block != 0 && !ids.contains(&s.block)) {
+    let missing = |id: u64| id != 0 && !ids.contains(&id);
+    if held.iter().flat_map(|p| &p.symbols).any(|s| missing(s.block) || s.is_piece() && missing(s.function)) {
         for i in (0..held.len()).filter(|i| !pages.contains(i)) {
             held[i] = Arc::clone(&*db.input::<u64, Arc<Page>>("symbols", &(i as u64))?);
         }
@@ -395,6 +397,9 @@ fn wire_texts(db: &Db, chunk: u64) -> Result<Vec<WireText>, Error> {
     // `netlist::pin_designation`, the terminal at the bottom of a block found by its ID (`Project::terminal_key`).
     let text = |p: PinRef| -> Result<String, Error> {
         let s = symbol(p);
+        // A piece has the key of its terminal.
+        let terminal = if s.is_piece() { of_device(db, s, s.function)?.filter(|f| !f.is_placement()) } else { None };
+        let s = terminal.as_ref().unwrap_or(s);
         let on_block = s.block != 0 && s.block != s.id && s.own_level().is_some();
         let base = if on_block { of_device(db, s, s.block)? } else { None };
         let key = || crate::model::terminal_blocks::key(s, base.as_ref().map(|b| b.label.as_str()));
@@ -460,6 +465,9 @@ fn wire_conns(db: &Db, k: u64) -> Result<Wires, Error> {
             color: c.color.clone(),
             cross_section: c.cross_section.clone(),
             wire_type: String::new(),
+            part: String::new(),
+            length: 0.0,
+            description: String::new(),
             number: c.number.clone(),
             cable: c.cable.clone(),
             core: String::new(),
@@ -467,6 +475,7 @@ fn wire_conns(db: &Db, k: u64) -> Result<Wires, Error> {
             joint: c.joint,
             wires: Arc::new([]),
             route_traced: false,
+            planned: false,
         }
     });
     Ok((sub.collect(), at.iter().flat_map(|&n| [placed[n].0, placed[n].1]).flatten().collect()))

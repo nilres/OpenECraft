@@ -55,6 +55,9 @@ impl<'a> Keys<'a> {
 
     /// The key of terminal `s` of the project.
     pub fn key(&self, s: &SymbolInst) -> String {
+        // A piece has the key of its terminal.
+        let terminal = if s.is_piece() { self.symbols().get(&s.function).copied().filter(|f| !f.is_placement() && f.tag == s.tag) } else { None };
+        let s = terminal.unwrap_or(s);
         let on_block = s.block != 0 && s.block != s.id && s.own_level().is_some();
         let bottom = if on_block { self.symbols().get(&s.block).filter(|b| b.tag == s.tag) } else { None };
         key(s, bottom.map(|b| b.label.as_str()))

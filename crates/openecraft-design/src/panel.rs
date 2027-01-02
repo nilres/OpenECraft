@@ -55,6 +55,7 @@ pub mod rack;
 pub mod route_rules;
 pub mod crossings;
 pub mod separation;
+pub mod shorten;
 pub mod similar;
 pub mod roofs;
 pub mod solar;
@@ -2415,7 +2416,7 @@ pub fn links(table: &crate::symlib::Symbols, c: &Connection, sa: &crate::model::
     if same || bridged {
         return Links::Never;
     }
-    let terminal = |s: &crate::model::SymbolInst| table.get(&s.sym).is_some_and(|d| s.func(&d) == crate::symbols::Func::Terminal);
+    let terminal = |s: &crate::model::SymbolInst| s.is_piece() || table.get(&s.sym).is_some_and(|d| s.func(&d) == crate::symbols::Func::Terminal);
     if terminal(sa) && terminal(sb) { Links::Always } else { Links::Once }
 }
 
