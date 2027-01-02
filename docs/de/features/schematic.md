@@ -986,6 +986,12 @@ Wörterbuchs und *Nicht übersetzen*); `OEC-%0` steht für jede Nummer einer Rei
 Liste bleibt in jeder Sprache unverändert, auch wenn das Wörterbuch eine Übersetzung hat,
 wird nicht als fehlend gemeldet und geht an keine maschinelle Übersetzung.
 
+*Was übersetzt wird* im selben Fenster schaltet ganze Textarten ein und aus, etwa die
+Funktionstexte, die freien Texte oder eine übersetzte Eigenschaft, und die Texte auf Seiten eines
+Typs, etwa den Grafikseiten. Was nicht angehakt ist, bleibt auf den Seiten und in der Ausgabe
+jeder Sprache in der Quellsprache und wird nicht als fehlend gemeldet. Seine Übersetzungen
+bleiben im Wörterbuch.
+
 Ein Teil des Projekts wird über seine Seiten (oder einen Arbeitsabschnitt) im selben Fenster
 übersetzt: *Übersetzung ansehen* schlägt die offenen Texte im Systemwörterbuch nach, fragt den
 Übersetzer eines Plugins nach dem Rest und zeigt das Ergebnis; *Übernehmen* übernimmt es als

@@ -18,7 +18,7 @@ use openecraft_core::model::Project;
 use openecraft_core::page_tree::{self, Level};
 use openecraft_core::structure::{self, Aspect, PageAspectKind, PageNumbers, SortBy, Structures, PAGE_ASPECTS, TEMPLATES};
 use openecraft_core::structure_edit;
-use openecraft_core::translation::{self, language_name, Languages};
+use openecraft_core::translation::{self, extent, language_name, Languages};
 use egui::RichText;
 use serde_json::json;
 use std::collections::{BTreeSet, HashMap};
@@ -626,13 +626,17 @@ fn language_choice(ui: &mut egui::Ui, st: &mut StructureUi, langs: &Languages) -
 }
 
 /// A text of an identifier: the text itself to type in, or its translation into `lang` in the dictionary of the
-/// project. Gives the translation typed.
-fn text_cell(ui: &mut egui::Ui, text: &mut String, lang: Option<&str>, langs: &Languages) -> Option<String> {
+/// project, none where the kind of text `kind` is not translated. Gives the translation typed.
+fn text_cell(ui: &mut egui::Ui, text: &mut String, lang: Option<&str>, langs: &Languages, kind: &str) -> Option<String> {
     let w = ui.available_width().max(40.0);
     let Some(lang) = lang else {
         ui.add(egui::TextEdit::singleline(text).desired_width(w));
         return None;
     };
+    if langs.skip_texts.contains_key(kind) {
+        ui.add(egui::Label::new(RichText::new(text.as_str()).weak()).truncate());
+        return None;
+    }
     // The dictionary has an entry per line, and none for a text that is not translated.
     if !text.chars().any(char::is_alphabetic) || text.contains('\n') || langs.keeps(text) {
         ui.add(egui::Label::new(RichText::new(langs.translate(text, lang)).weak()).truncate());
@@ -917,7 +921,7 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
                         ui.push_id((aspect, id), |ui| {
                             match structures.segments.iter_mut().find(|e| e.defined && e.aspect == aspect && e.identifier == *id) {
                                 Some(e) => {
-                                    if let Some(typed) = text_cell(ui, &mut e.description, language.as_deref(), langs) {
+                                    if let Some(typed) = text_cell(ui, &mut e.description, language.as_deref(), langs, extent::IDENTIFIER_DESCRIPTION) {
                                         translated = Some((e.description.clone(), typed));
                                     }
                                 }
@@ -930,7 +934,7 @@ pub fn structure_pane(session: &mut Session, plugins: &Plugins, st: &mut Structu
                     row.col(|ui| {
                         ui.push_id((aspect, id, "supplement"), |ui| {
                             if let Some(e) = structures.segments.iter_mut().find(|e| e.defined && e.aspect == aspect && e.identifier == *id) {
-                                if let Some(typed) = text_cell(ui, &mut e.supplement, language.as_deref(), langs) {
+                                if let Some(typed) = text_cell(ui, &mut e.supplement, language.as_deref(), langs, extent::IDENTIFIER_SUPPLEMENT) {
                                     translated = Some((e.supplement.clone(), typed));
                                 }
                             }

@@ -5407,3 +5407,25 @@ yellow	gelb	jaune	amarillo
 Δt0.5 (K)	Δt0,5 (K)	Δt0,5 (K)	Δt0,5 (K)
 Δt1.0 (K)	Δt1,0 (K)	Δt1,0 (K)	Δt1,0 (K)
 … {} more rows: Page properties › Continue on following pages	… {} weitere Zeilen: Seiteneigenschaften › Auf Folgeseiten fortsetzen	… {} lignes de plus : Propriétés de la page › Continuer sur les pages suivantes	… {} filas más: Propiedades de la página › Continuar en las páginas siguientes
+Page descriptions	Seitenbeschreibungen	Descriptions des pages	Descripciones de páginas
+Free texts	Freie Texte	Textes libres	Textos libres
+Descriptions of devices	Beschreibungen der Betriebsmittel	Descriptions des appareils	Descripciones de dispositivos
+Descriptions of cables	Beschreibungen der Kabel	Descriptions des câbles	Descripciones de cables
+Descriptions of PLC cards	Beschreibungen der SPS-Karten	Descriptions des cartes API	Descripciones de tarjetas PLC
+Descriptions of harnesses	Beschreibungen der Kabelbäume	Descriptions des faisceaux	Descripciones de mazos de cables
+Descriptions of potentials	Beschreibungen der Potentiale	Descriptions des potentiels	Descripciones de potenciales
+Descriptions of control loops	Beschreibungen der PLT-Stellen	Descriptions des boucles de régulation	Descripciones de lazos de control
+Descriptions of revisions	Beschreibungen der Revisionen	Descriptions des révisions	Descripciones de revisiones
+Descriptions of structure identifiers	Beschreibungen der Strukturkennzeichen	Descriptions des identifiants de structure	Descripciones de identificadores de estructura
+Supplementary texts of structure identifiers	Zusatztexte der Strukturkennzeichen	Textes complémentaires des identifiants de structure	Textos complementarios de identificadores de estructura
+What is translated	Was übersetzt wird	Ce qui est traduit	Qué se traduce
+What is translated ({} switched off)	Was übersetzt wird ({} ausgeschaltet)	Ce qui est traduit ({} désactivés)	Qué se traduce ({} desactivados)
+What is not checked stays in the source language everywhere and is not listed as missing. Its translations stay in the dictionary.	Was nicht angehakt ist, bleibt überall in der Quellsprache und wird nicht als fehlend aufgeführt. Seine Übersetzungen bleiben im Wörterbuch.	Ce qui n’est pas coché reste partout dans la langue source et n’est pas signalé comme manquant. Ses traductions restent dans le dictionnaire.	Lo que no está marcado queda en todas partes en el idioma de origen y no aparece como pendiente. Sus traducciones se conservan en el diccionario.
+Texts on pages of the type	Texte auf Seiten des Typs	Textes sur les pages du type	Textos en páginas del tipo
+Name a kind of text or a page type	Eine Textart oder einen Seitentyp angeben	Indiquez un genre de texte ou un type de page	Indique una clase de texto o un tipo de página
+Unknown kind of text: {}	Unbekannte Textart: {}	Genre de texte inconnu : {}	Clase de texto desconocida: {}
+Lists the kinds of texts and the types of pages of the project and whether they are translated	Listet die Textarten und die Seitentypen des Projekts auf und ob sie übersetzt werden	Liste les genres de textes et les types de pages du projet et indique s’ils sont traduits	Lista las clases de textos y los tipos de páginas del proyecto y si se traducen
+Switches the translation of kinds of texts or of the texts on pages of a type on or off (translation_extent lists them): a text switched off stays as it is in every language, is no missing word and is not sent to a translator	Schaltet die Übersetzung von Textarten oder der Texte auf Seiten eines Typs ein oder aus (translation_extent listet sie auf): Ein ausgeschalteter Text bleibt in jeder Sprache, wie er ist, ist kein fehlendes Wort und geht an keinen Übersetzer	Active ou désactive la traduction de genres de textes ou des textes sur les pages d’un type (translation_extent les liste) : un texte désactivé reste tel quel dans chaque langue, n’est pas un mot manquant et n’est pas envoyé à un traducteur	Activa o desactiva la traducción de clases de textos o de los textos en páginas de un tipo (translation_extent las lista): un texto desactivado queda igual en todos los idiomas, no es una palabra pendiente y no se envía a un traductor
+Kinds of texts separated by commas or blanks, e.g. symbol.function_text, text.text	Textarten, durch Kommas oder Leerzeichen getrennt, z. B. symbol.function_text, text.text	Genres de textes séparés par des virgules ou des espaces, p. ex. symbol.function_text, text.text	Clases de textos separadas por comas o espacios, p. ej. symbol.function_text, text.text
+Keys of page types separated by commas or blanks, e.g. graphic, cover	Schlüssel von Seitentypen, durch Kommas oder Leerzeichen getrennt, z. B. graphic, cover	Clés de types de page séparées par des virgules ou des espaces, p. ex. graphic, cover	Claves de tipos de página separadas por comas o espacios, p. ej. graphic, cover
+Whether they are translated	Ob sie übersetzt werden	S’ils sont traduits	Si se traducen

@@ -12,6 +12,7 @@ use crate::params::Text;
 use crate::render::{Draw, Ink, VAnchor};
 use crate::table::{header_matches, Table};
 use crate::symbols::Anchor;
+use crate::translation::extent;
 use serde::{Deserialize, Serialize};
 use std::borrow::Cow;
 use std::collections::BTreeMap;
@@ -392,7 +393,7 @@ pub fn height(form: &Form) -> f32 {
 }
 
 fn structure_description(prj: &Project, aspect: crate::structure::Aspect, id: &str) -> String {
-    prj.structures.entry(aspect, id).map(|e| prj.languages.shown(&e.description)).unwrap_or_default()
+    prj.structures.entry(aspect, id).map(|e| extent::shown(prj, extent::IDENTIFIER_DESCRIPTION, None, &e.description)).unwrap_or_default()
 }
 
 /// Value of one placeholder (without braces); `None` for unknown names.
@@ -403,8 +404,8 @@ pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
     let langs = &prj.languages;
     let v = match name {
         "project" => info.name.clone(),
-        "project.description" => langs.shown(&info.description),
-        "project.description.line" => langs.one_line(&|l| langs.translate(&info.description, l).lines().collect::<Vec<_>>().join(" ")),
+        "project.description" => extent::shown(prj, extent::PROJECT_DESCRIPTION, None, &info.description),
+        "project.description.line" => langs.one_line(&|l| extent::translate(prj, extent::PROJECT_DESCRIPTION, None, &info.description, l).lines().collect::<Vec<_>>().join(" ")),
         "company" => info.company.clone(),
         "creator" => info.creator.clone(),
         "date" => info.date.clone(),
@@ -412,7 +413,7 @@ pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
         "software" => "OpenECraft".into(),
         "page" => prj.page_full_name(page),
         "page.name" => page.name.clone(),
-        "page.description" => langs.shown(&page.description),
+        "page.description" => extent::shown(prj, extent::PAGE_DESCRIPTION, Some(page), &page.description),
         "page.structure" => crate::structure::page_structure(page),
         "page.function" => page.function.clone(),
         "page.location" => page.location.clone(),
@@ -448,14 +449,14 @@ pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
         "rev.name" => rev.map(|r| r.name.clone()).unwrap_or_default(),
         "rev.date" => rev.map(|r| r.date.clone()).unwrap_or_default(),
         "rev.author" => rev.map(|r| r.author.clone()).unwrap_or_default(),
-        "rev.description" => rev.map(|r| langs.shown(&r.description)).unwrap_or_default(),
+        "rev.description" => rev.map(|r| extent::shown(prj, extent::REVISION_DESCRIPTION, None, &r.description)).unwrap_or_default(),
         "rev.status" => revision_status(prj),
         "rev.approved_by" | "rev.approved_date" => revision_placeholder(prj, &format!("1.{}", &name[4..]))?,
         _ => match name.strip_prefix("prop:") {
             Some(key) => prop_placeholder(prj, page, key),
             None => match name.strip_prefix("page.").map(|k| k.split_once('.').unwrap_or((k, ""))).and_then(|(k, rest)| Some((crate::structure::page_aspect(k).filter(|p| p.key == k)?, rest))) {
                 Some((kind, "")) => kind.of(page).to_string(),
-                Some((kind, "description")) => langs.shown(prj.structures.code_description(kind.key, kind.of(page))),
+                Some((kind, "description")) => extent::shown(prj, extent::IDENTIFIER_DESCRIPTION, None, prj.structures.code_description(kind.key, kind.of(page))),
                 Some(_) => return None,
                 None => revision_placeholder(prj, name.strip_prefix("rev.")?)?,
             },
@@ -477,7 +478,7 @@ fn revision_placeholder(prj: &Project, name: &str) -> Option<String> {
         "name" => v(|r| &r.name),
         "date" => v(|r| &r.date),
         "author" => v(|r| &r.author),
-        "description" => prj.languages.shown(&v(|r| &r.description)),
+        "description" => extent::shown(prj, extent::REVISION_DESCRIPTION, None, &v(|r| &r.description)),
         "approved_by" => i.map(|i| approvals(prj, i).0).unwrap_or_default(),
         "approved_date" => i.map(|i| approvals(prj, i).1).unwrap_or_default(),
         _ => return None,
@@ -549,8 +550,7 @@ fn prop_placeholder(prj: &Project, page: &crate::model::Page, key: &str) -> Stri
     let by_short = |class| if prj.info.properties.contains_key(key) { None } else { Schema::of(prj).by_short_name(class, key).ok().flatten() };
     let def = properties::valid_key(prj, key).or_else(|| by_short(ObjectClass::Project)).or_else(|| by_short(ObjectClass::Page));
     let shown = |d: &properties::PropDef, object: &Object| {
-        let value = properties::display(prj, object, &d.key);
-        if d.is_project_text() { prj.languages.shown(&value) } else { value }
+        crate::props::in_languages(prj, object, &d.key, properties::display(prj, object, &d.key))
     };
     match def {
         Some(d) if applies(d, ObjectClass::Project) => shown(d, &Object::Project),
