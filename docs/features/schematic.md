@@ -317,6 +317,12 @@ When the conductor comes in at several points of the next page, the outgoing poi
 lists them all, and each of them refers back to it. The first page refers on, the last
 back; points all on one page refer to each other.
 
+*Points with this name* in the *Display* tab of an interruption point lists the points of its name in their order, shows one with a
+click and moves them up and down: the order decides the pairs, the source of the star and the way of the chain. Without an
+order by hand it is the schematic order (*Schematic order* returns to it); a point placed later comes after the sorted
+ones. *Names* beside the name offers the names in use, those without a counterpart first. Commands:
+`list_interruption_points`, `sort_interruption_points`.
+
 The text of the cross reference is a pattern with placeholders, *Cross reference text*
 in the same dialog: `{ref}` the reference as above (the default), `{page}`,
 `{column}` and `{row}` of the counterpart, `{label}` its name, `{device}` the tag of the device the

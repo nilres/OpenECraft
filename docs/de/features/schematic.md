@@ -356,6 +356,12 @@ einer langen Liste. Kommt der Leiter auf der nächsten Seite an mehreren Punkten
 der abgehende Punkt sie alle, und jeder verweist auf ihn zurück. Die erste Seite verweist
 weiter, die letzte zurück; Punkte auf nur einer Seite verweisen aufeinander.
 
+*Punkte mit diesem Namen* im Reiter *Darstellung* eines Unterbrechungspunkts listet die Punkte seines Namens in ihrer Reihenfolge,
+zeigt einen mit einem Klick und verschiebt sie nach oben und unten: Die Reihenfolge entscheidet über die Paare, die Quelle des Sterns und
+den Weg der Kette. Ohne Reihenfolge von Hand gilt die des Schaltplans (*Schaltplanreihenfolge* kehrt zu ihr zurück); ein später
+gesetzter Punkt kommt nach den sortierten. *Namen* neben dem Namen bietet die verwendeten Namen an, die ohne Gegenstück zuerst. Befehle:
+`list_interruption_points`, `sort_interruption_points`.
+
 Der Text des Querverweises ist ein Muster mit Platzhaltern, *Querverweistext* im
 selben Dialog: `{ref}` der Querverweis wie oben (Standard), `{page}`, `{column}` und `{row}` des
 Gegenstücks, `{label}` sein Name, `{device}` das Kennzeichen des Betriebsmittels, das

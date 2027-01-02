@@ -358,6 +358,12 @@ liste. Si le conducteur arrive en plusieurs points de la page suivante, le point
 les cite tous et chacun renvoie à lui. La première page renvoie à la suite, la dernière
 en arrière ; des points sur une seule page renvoient les uns aux autres.
 
+*Points de ce nom* dans l'onglet *Affichage* d'un point d'interruption liste les points de son nom dans leur ordre, en montre un d'un
+clic et les déplace vers le haut et le bas : l'ordre décide des paires, de la source de l'étoile et du parcours de la chaîne. Sans ordre
+manuel, c'est l'ordre du schéma (*Ordre du schéma* y revient) ; un point placé plus tard vient après ceux
+triés. *Noms* à côté du nom propose les noms utilisés, ceux sans contrepartie d'abord. Commandes :
+`list_interruption_points`, `sort_interruption_points`.
+
 Le texte du renvoi est un modèle avec des espaces réservés, *Texte du renvoi* dans la
 même boîte de dialogue : `{ref}` le renvoi comme ci-dessus (par défaut), `{page}`,
 `{column}` et `{row}` de la contrepartie, `{label}` son nom, `{device}` le repère de l'appareil que

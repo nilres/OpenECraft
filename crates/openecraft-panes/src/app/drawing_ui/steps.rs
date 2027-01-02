@@ -62,6 +62,8 @@ pub enum Step {
     InterruptionMode(InterruptionMode),
     /// Interruption points given one name (page row, symbol rows and ids).
     InterruptionName(usize, Vec<(usize, u64)>, String),
+    /// The interruption points of a name in the order given, or with `true` in schematic order again.
+    InterruptionOrder(Vec<u64>, bool),
     /// The placement scheme (ID or name) placed again at the symbol with the id.
     ApplyScheme(u64, String),
     /// The properties placed at the symbol with the id saved as a scheme of the name.
@@ -349,6 +351,10 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
         Step::InterruptionName(page, rows, name) => {
             let ids = symbol_ids(&session.prj, page, &rows)?;
             run_named(session, plugins, "rename_interruption_points", json!({ "page": page_name(&session.prj, page)?, "ids": ids, "name": name }))?;
+            Ok(Done::Nothing)
+        }
+        Step::InterruptionOrder(ids, schematic) => {
+            run_named(session, plugins, "sort_interruption_points", json!({ "ids": ids, "schematic": schematic }))?;
             Ok(Done::Nothing)
         }
         Step::ApplyScheme(id, name) => {

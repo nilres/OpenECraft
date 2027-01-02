@@ -357,6 +357,12 @@ página siguiente, el punto saliente los nombra todos y cada uno remite a él. L
 página remite hacia delante, la última hacia atrás; los puntos de una sola página
 remiten entre sí.
 
+*Puntos con este nombre* en la pestaña *Presentación* de un punto de interrupción lista los puntos de su nombre en su orden, muestra uno con
+un clic y los mueve hacia arriba y hacia abajo: el orden decide los pares, el origen de la estrella y el recorrido de la cadena. Sin un
+orden manual es el del esquema (*Orden del esquema* vuelve a él); un punto colocado más tarde va después de los
+ordenados. *Nombres* junto al nombre ofrece los nombres en uso, primero los que no tienen contraparte. Comandos:
+`list_interruption_points`, `sort_interruption_points`.
+
 El texto de la referencia cruzada es un patrón con marcadores, *Texto de la referencia
 cruzada* en el mismo diálogo: `{ref}` la referencia como arriba (por defecto), `{page}`,
 `{column}` y `{row}` de la contraparte, `{label}` su nombre, `{device}` la designación del

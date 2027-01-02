@@ -1488,6 +1488,34 @@ fn a_wire_added_in_line_with_another_joins_it() {
     assert_eq!((wires[0].a.x, wires[0].b.x), (20.0, 100.0));
 }
 
+/// F06.11: the points of a name listed and put in another order.
+#[test]
+fn interruption_points_are_listed_and_sorted() {
+    let mut s = new_session();
+    s.project_mut().unwrap().xref.interruptions = InterruptionMode::Pairs;
+    let ids: Vec<u64> = [40, 80, 120, 160].map(|x| run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "intr", "x": x, "y": 80, "label": "L1" })).unwrap()["id"].as_u64().unwrap()).into();
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "intr", "x": 200, "y": 80, "label": "L2" })).unwrap();
+    let targets = |s: &mut Session| {
+        let list = run(s, "list_interruption_points", json!({ "name": "L1" })).unwrap();
+        assert_eq!(list.as_array().unwrap().len(), 1);
+        list[0]["points"].as_array().unwrap().iter().map(|p| (p["id"].as_u64().unwrap(), p["targets"][0].as_u64().unwrap())).collect::<Vec<_>>()
+    };
+    assert_eq!(targets(&mut s)[0], (ids[0], ids[1]));
+    let r = run(&mut s, "sort_interruption_points", json!({ "ids": [ids[0], ids[3]] })).unwrap();
+    assert_eq!((r["name"].as_str(), &r["order"]), (Some("L1"), &json!([ids[0], ids[3], ids[1], ids[2]])));
+    assert_eq!(targets(&mut s)[0], (ids[0], ids[3]));
+    run(&mut s, "sort_interruption_points", json!({ "ids": [ids[0]], "schematic": true })).unwrap();
+    assert_eq!(targets(&mut s)[0], (ids[0], ids[1]));
+    assert!(run(&mut s, "sort_interruption_points", json!({ "ids": [] })).is_err());
+    // A source of its own makes the name a star; its points stay in their order.
+    run(&mut s, "set_star_source", json!({ "page": "1", "ids": [ids[2]], "source": true })).unwrap();
+    run(&mut s, "sort_interruption_points", json!({ "ids": [ids[3], ids[0]] })).unwrap();
+    let list = run(&mut s, "list_interruption_points", json!({ "name": "L1" })).unwrap();
+    let source = list[0]["points"].as_array().unwrap().iter().find(|p| p["star_source"] == true).unwrap();
+    assert_eq!((source["id"].as_u64(), &source["targets"]), (Some(ids[2]), &json!([ids[3], ids[0], ids[1]])));
+    assert_eq!(run(&mut s, "list_interruption_points", json!({})).unwrap().as_array().unwrap().len(), 2);
+}
+
 #[test]
 fn interruption_texts_can_be_turned() {
     let mut s = new_session();

@@ -2544,7 +2544,8 @@ pub struct SymbolInst {
     pub level: Option<u8>,
     /// Terminals and plug pins: place among the terminals of the strip or the pins of the plug,
     /// a key of [`crate::sort_key`]; empty: by designation among the keyed ones
-    /// ([`terminal_order`], roadmap 2.21).
+    /// ([`terminal_order`], roadmap 2.21). Interruption points: place among those of the name, as
+    /// set by hand; empty: after the keyed ones, in schematic order (roadmap F06.11).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub sort_key: String,
     /// Terminals on an upper level: the hidden ID of the terminal whose block they stand on (0:
