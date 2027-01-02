@@ -201,6 +201,14 @@ antes lo que cambia y solo une identificadores si *Unir los identificadores que 
 mismo texto* está activado. Un cambio de nombre tiene allí la opción *Con los niveles
 inferiores*.
 
+**Textos y orden de los identificadores.** Un identificador tiene una descripción y un *Campo adicional*, un segundo
+texto (`define_structure --supplement`). Ambos se traducen como los demás textos del proyecto: en un proyecto con
+idiomas de destino, *Idioma* sobre la tabla los muestra y los edita en uno de ellos (comando `set_translation`), y las
+palabras que faltan los incluyen. *Designación original* es cómo se llamaba un identificador antes de su primer cambio
+de nombre; los niveles inferiores, que solo lo siguen, conservan la suya. *Ordenación* pone los identificadores de un
+aspecto, nivel por nivel, o los códigos de un aspecto de página en el orden de su texto o de su descripción (comando
+`sort_structure`). Ordena una vez: después se pueden volver a mover a mano.
+
 **Códigos de letras.** *Gestión de identificadores de estructura › Códigos de letras*
 elige cómo se escriben las letras de los identificadores de dispositivo: IEC
 81346-2:2009 con una letra (`-K1` relé, `-Q1` contactor) o dos letras (`-KF1`, `-QA1`),

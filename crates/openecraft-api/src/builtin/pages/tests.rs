@@ -384,6 +384,28 @@ fn duplicate_pages_copies_pages_with_new_names_and_tags_in_one_step() {
     assert!(p.run(p.command("duplicate_pages").unwrap(), &mut work, json!({ "pages": "" }).as_object().unwrap()).is_err());
 }
 
+/// F02.4: structure, name, description and tags of the copies are given with the command.
+#[test]
+fn duplicate_pages_takes_the_structure_and_names_of_the_copies() {
+    let (p, prj) = setup();
+    let i = prj.pages.iter().position(|pg| pg.symbols.len() > 2 && openecraft_core::transfer::copies(pg.kind)).unwrap();
+    let name = structure::page_full_name(&prj.pages[i]);
+    let run = |args: Value| {
+        let mut work = prj.clone();
+        p.run(p.command("duplicate_pages").unwrap(), &mut work, args.as_object().unwrap()).map(|_| work)
+    };
+    let made = run(json!({ "pages": name, "function": "=NEW", "adapt": [{ "page": name, "name": "77", "description": "Copy", "location": "FIELD", "document": "&EFS" }] })).unwrap();
+    let copy = &made.pages[i + 1];
+    assert_eq!((copy.function.as_str(), copy.location.as_str(), copy.name.as_str(), copy.description.as_str()), ("NEW", "FIELD", "77", "Copy"));
+    assert_eq!(copy.designation["document"], "EFS");
+    let tag = prj.pages[i].symbols.iter().map(|s| &s.tag).find(|t| t.contains("-K") || t.contains("-Q") || t.contains("-F")).unwrap();
+    let made = run(json!({ "pages": name, "tags": { tag: "=NEW-Z9" } })).unwrap();
+    assert!(made.pages[i + 1].symbols.iter().any(|s| s.tag == "=NEW-Z9"));
+    for wrong in [json!({ "pages": name, "function": "A B" }), json!({ "pages": name, "tags": { "-NONE": "-K1" } }), json!({ "pages": name, "adapt": [{ "page": "none", "name": "1" }] }), json!({ "pages": name, "adapt": ["1"] })] {
+        assert!(run(wrong.clone()).is_err(), "{wrong}");
+    }
+}
+
 /// #830: sections A, B, C, F, E (added out of order) with one page each.
 fn sections_added_out_of_order() -> crate::builtin::step_testing::Chain {
     let mut c = crate::builtin::step_testing::Chain::new(Project::default());

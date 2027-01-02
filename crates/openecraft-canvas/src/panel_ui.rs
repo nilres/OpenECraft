@@ -826,8 +826,8 @@ pub struct PanelUi {
     /// View the 3D camera glides to, and the camera as this frame left it.
     cam_goal: Option<(Orbit, Orbit)>,
     device_filter: String,
-    /// How several devices are placed in one go.
-    row_options: panel::row::RowOptions,
+    /// How something new is placed.
+    place_options: panel::placing::PlaceOptions,
     new_enclosure: Option<new_enclosure::NewEnclosure>,
     /// The search of the last new enclosure dialog, kept for the next one.
     enclosure_filter: Option<parts::EnclosureFilter>,
@@ -1133,7 +1133,7 @@ impl Default for PanelUi {
             cam: None,
             cam_goal: None,
             device_filter: String::new(),
-            row_options: Default::default(),
+            place_options: Default::default(),
             new_enclosure: None,
             enclosure_filter: None,
             fetch_part: None,
@@ -3735,6 +3735,7 @@ impl PanelUi {
                         self.choose_profile_part(kind, &picked);
                     }
                 }
+                self.place_options_button(ui, prj, ei);
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     ui.weak(&title).on_hover_text(tip);
                 });
@@ -5069,8 +5070,9 @@ impl PanelUi {
                             if kind == ItemKind::Busbar {
                                 parts::ensure_in_project(prj, db, openecraft_core::production::BUSBAR_HOLDER);
                             }
-                            let item = PanelItem { face: self.face, ..panel::new_profile(prj, kind, &part, a, sn) };
-                            prj.layout.enclosures[ei].items.push(item);
+                            let item = PanelItem { face: self.face, ..panel::profile_between(kind, &part, panel::profile(prj, kind, &part), a, sn) };
+                            let items = panel::placing::placed(prj, &prj.layout.enclosures[ei], item, self.options_here());
+                            self.place_repeated(prj, ei, items);
                         }
                         Some(_) => {}
                     }
@@ -5179,10 +5181,14 @@ impl PanelUi {
                     if db.get(&part).is_some() {
                         parts::ensure_in_project(prj, db, &part);
                     }
+                    // Once more, with the data of the part that is in the project now.
+                    let options = hung.as_ref().filter(|h| h.options.is_some()).and_then(|_| self.hang(prj, db, ei, self.face, q, self.zoom)?.options);
                     let probe = panel::new_accessory(prj, &part, self.face, p(0.0, 0.0));
                     let h = if self.in_room && self.face == Face::Bottom { probe.d } else { probe.h };
                     let at = hung.as_ref().map_or(p(q.x - probe.w / 2.0, q.y - h / 2.0), |h| h.at);
-                    if let Some(id) = panel::place_accessory(prj, ei, &part, self.face, at) {
+                    if let Some(items) = options {
+                        self.selection = self.place_repeated(prj, ei, items).into_iter().collect();
+                    } else if let Some(id) = panel::place_accessory(prj, ei, &part, self.face, at) {
                         if let Some(hung) = &hung {
                             self.mount_placed(prj, ei, id, hung);
                         }
@@ -5430,23 +5436,19 @@ impl PanelUi {
                 if let Some(a) = self.start {
                     let (kind, part) = self.profile_here().unwrap_or((ItemKind::Duct, panel::DUCT_PART.into()));
                     let pd = prj.parts.iter().find(|x| x.number == part).or_else(|| db.get(&part)).or_else(|| parts::catalog().iter().find(|x| x.number == part));
-                    let (pw, _) = panel::part_profile(kind, pd);
-                    let horizontal = (sn.x - a.x).abs() >= (sn.y - a.y).abs();
-                    let (r0, r1) = if horizontal {
-                        (p(a.x.min(sn.x), a.y - pw / 2.0), p(a.x.max(sn.x), a.y + pw / 2.0))
-                    } else {
-                        (p(a.x - pw / 2.0, a.y.min(sn.y)), p(a.x + pw / 2.0, a.y.max(sn.y)))
-                    };
-                    g.rect(r0 + m, r1 + m, 0.5, Ink::Ghost, false);
-                    let len = if horizontal { (sn.x - a.x).abs() } else { (sn.y - a.y).abs() };
-                    self.status = tr_fmt!("Length {}", units.length(len));
+                    let item = PanelItem { face: self.face, ..panel::profile_between(kind, &part, panel::part_profile(kind, pd), a, sn) };
+                    let ghosts = panel::placing::placed(prj, e, item, self.options_here());
+                    for r in ghosts.iter().map(PanelItem::rect) {
+                        g.rect(r.min + m, r.max + m, 0.5, Ink::Ghost, false);
+                    }
+                    self.status = tr_fmt!("Length {}", units.length(ghosts.first().map_or(0.0, PanelItem::length)));
                 }
                 let c = to_screen(sn);
                 painter.line_segment([c - vec2(8.0, 0.0), c + vec2(8.0, 0.0)], Stroke::new(1.0, pal.ghost));
                 painter.line_segment([c - vec2(0.0, 8.0), c + vec2(0.0, 8.0)], Stroke::new(1.0, pal.ghost));
             }
             (Tool::Accessory(_), ..) if hung.is_some() => {
-                if let Some(it) = hung.as_ref().map(|h| &h.item) {
+                for it in hung.iter().flat_map(|h| h.items()) {
                     g.rect(p(it.x, it.y) + m, p(it.x + it.w, it.y + it.h) + m, 0.6, Ink::Ghost, false);
                 }
             }
@@ -5458,7 +5460,7 @@ impl PanelUi {
             }
             (Tool::PlaceDevice(tag), _, Some(q)) => {
                 let (w, h) = panel::device_size(prj, tag).map(|s| (s.w, s.h)).unwrap_or((panel::DEFAULT_DEVICE.0, panel::DEFAULT_DEVICE.1));
-                let ghost = hung.as_ref().map_or_else(|| panel::device_preview(prj, e, tag, p(q.x - w / 2.0, q.y - h / 2.0), self.face), |h| h.item.clone());
+                let ghost = hung.as_ref().map_or_else(|| panel::device_preview(prj, e, tag, p(q.x - w / 2.0, q.y - h / 2.0), self.face), |h| h.items()[0].clone());
                 g.rect(p(ghost.x, ghost.y) + m, p(ghost.x + ghost.w, ghost.y + ghost.h) + m, 0.6, Ink::Ghost, false);
                 g.text(ghost.center() + m, tag, (w.min(h) * 0.22).clamp(3.0, 9.0), openecraft_core::symbols::Anchor::Center, render::VAnchor::Middle, Ink::Ghost);
             }

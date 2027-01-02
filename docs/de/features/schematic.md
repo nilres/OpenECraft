@@ -203,6 +203,14 @@ was sich ändert, und führt Kennzeichen nur zusammen, wenn *Kennzeichen mit gle
 Text zusammenführen* eingeschaltet ist. Eine Umbenennung hat dort die Option *Mit den
 Ebenen darunter*.
 
+**Texte und Reihenfolge der Kennzeichen.** Ein Kennzeichen hat eine Beschreibung und ein *Zusatzfeld*, einen
+zweiten Text (`define_structure --supplement`). Beide werden wie die anderen Texte des Projekts übersetzt: In einem
+Projekt mit Zielsprachen zeigt und ändert *Sprache* über der Tabelle sie in einer davon (Befehl `set_translation`),
+und die fehlenden Wörter führen sie auf. *Ursprüngliche Kennzeichnung* ist, wie ein Kennzeichen vor seiner ersten
+Umbenennung hieß; die Ebenen darunter, die nur folgen, behalten ihre eigene. *Sortierung* bringt die Kennzeichen
+eines Aspekts, Ebene für Ebene, oder die Codes eines Seitenaspekts in die Reihenfolge ihres Textes oder ihrer
+Beschreibung (Befehl `sort_structure`). Sie sortiert einmal: Danach lassen sie sich wieder von Hand verschieben.
+
 **Kennbuchstaben.** *Strukturkennzeichenverwaltung › Kennbuchstaben* legt fest, wie die
 Buchstaben der Betriebsmittelkennzeichen geschrieben werden: IEC 81346-2:2009 mit einem
 Buchstaben (`-K1` Relais, `-Q1` Schütz) oder zwei Buchstaben (`-KF1`, `-QA1`), IEC
