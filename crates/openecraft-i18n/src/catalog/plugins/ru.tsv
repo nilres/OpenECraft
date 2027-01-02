@@ -520,8 +520,8 @@ Give a device tag or a part number	Укажите обозначение уст�
 Give a macro box, the name of a macro or all	Укажите рамку макроса, имя макроса или все
 Give a macro or the name of one the project has	Укажите макрос или имя макроса проекта
 Give either a page or a building and a level	Укажите либо страницу, либо здание и уровень
-Give either ids or pages: a macro of several pages holds them whole	Укажите либо ids, либо pages: макрос из нескольких листов содержит их целиком
 Give either before or steps	Укажите либо before, либо steps
+Give either ids or pages: a macro of several pages holds them whole	Укажите либо ids, либо pages: макрос из нескольких листов содержит их целиком
 Give either view or definition	Укажите либо view, либо definition
 Give items to add or to release	Укажите элементы, которые нужно добавить или освободить
 Give only one of {}	Укажите только одно из {}

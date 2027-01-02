@@ -500,7 +500,7 @@ Functional assignment aspect (==) of the page; the devices on the page move alon
 Functional assignment filter (==)	機能割り当てフィルター (==)
 Furniture: its id as list_lighting shows it	家具: list_lighting が示す ID
 Further device tags of the loop, separated by commas or blanks	ループのその他のデバイスタグ (カンマまたはスペース区切り)
-Further pages for a macro of several pages, in the order they are inserted after page: page names separated by commas (not with ids)	複数ページのマクロの追加ページ（page の後に挿入する順）: カンマ区切りのページ名（ids とは併用不可）
+Further pages for a macro of several pages, in the order they are inserted after page: page names separated by commas (not with ids)	複数ページのマクロの追加ページ（page の後に挿入する順）: カンマ区切りのページ名（ids とは同時に使用不可）
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	エクスポートの追加パラメーター (名前=値、カンマ区切り、list_exports を参照) (例: harness=-WH1)
 Fuse overview	ヒューズ一覧
 Gap between devices side by side	横に並んだデバイス間の間隔
@@ -516,8 +516,8 @@ Give a device tag or a part number	機器記号または部品番号を指定し
 Give a macro box, the name of a macro or all	マクロボックス、マクロの名前、またはすべてを指定してください
 Give a macro or the name of one the project has	マクロ、またはプロジェクトにあるマクロの名前を指定してください
 Give either a page or a building and a level	ページ、または建物とレベルのどちらかを指定してください
-Give either ids or pages: a macro of several pages holds them whole	ids または pages のいずれかを指定してください。複数ページのマクロはページ全体を含みます
 Give either before or steps	before か steps のどちらかを指定してください
+Give either ids or pages: a macro of several pages holds them whole	ids または pages のいずれかを指定してください。複数ページのマクロはページ全体を含みます
 Give either view or definition	view または definition のどちらか一方を指定してください
 Give items to add or to release	追加または解除するアイテムを指定してください
 Give only one of {}	{} のうち 1 つだけを指定してください
