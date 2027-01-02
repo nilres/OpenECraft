@@ -11,17 +11,25 @@ referencias cruzadas y filas de informes en las que se puede hacer clic (los enl
 páginas omitidas se descartan); los textos más allá de Latin-1, como el polaco, el checo,
 el turco, el griego o el cirílico, se escriben con un subconjunto incrustado de la fuente
 Ubuntu, de modo que se pueden buscar y copiar, si se desea escalado a un formato de papel con margen (opciones de exportación
-`paper` y `margin`, p. ej. un proyecto A3 en A4; los comentarios se leen de vuelta en su lugar), **DXF** y **DWG**
+`paper` y `margin`, p. ej. un proyecto A3 en A4; los comentarios se leen de vuelta en su lugar), con enlaces que se
+abren con el zoom elegido (`zoom`: `page` o un porcentaje) y marcadores según el árbol de páginas o por tipo de página
+(`bookmarks`) con un texto a su elección (`bookmark_text`, p. ej. `{sheet} {page.description}`), si se desea de solo lectura
+(`read_only`: los lectores rechazan cambios y comentarios, una regla y no un cerrojo) o con una contraseña para abrirlo
+(`password`: cifrado con AES-256; un perfil de exportación guardado nunca la conserva) o para la
+vista rápida en la web (`fast_web_view`: un lector muestra las páginas de un archivo en un servidor web antes de cargarlo
+entero), **DXF** y **DWG**
 (AutoCAD 2004 en milímetros, el mismo dibujo: capas por tipo, tipos de línea continua y
 discontinua, el estilo de texto `OEC` en Arial) por página o todas las páginas una junto a otra, o como
 hojas (opción de exportación *Sheets*, `sheets`): una presentación del espacio papel por
 página, con el nombre de la página y su formato de papel, en un DXF o DWG de AutoCAD 2004,
 o las páginas elegidas como un archivo cada una en un archivo ZIP (`dxf_zip`, `dwg_zip`), con el
 nombre de la página, a petición en una carpeta por identificador de estructura del árbol de
-páginas (`folders`);
+páginas (`folders`) o con nombres propios
+(`file_name`, en cada archivo de páginas: los marcadores de los cajetines, `/` entre carpetas, p. ej.
+`{page.function}/{page.name} {page.description}`);
 cada símbolo es una referencia de bloque con su designación de dispositivo, su texto de
 función y sus designaciones de conexión como atributos (opción de exportación *Explode*,
-`explode`: líneas y textos sueltos en su lugar), SVG por página (`svg_zip`: las páginas elegidas como un archivo cada una en un archivo ZIP), páginas como imágenes (**PNG**, **JPG**, **BMP**, **GIF** o **TIFF**: `png`, `jpg`, `bmp`, `gif`, `tiff` una página, `png_zip` un archivo por página con su nombre, del tipo de archivo `type`; de 100 a
+`explode`: líneas y textos sueltos en su lugar), SVG o PDF por página (`svg_zip`, `pdf_zip`: las páginas elegidas como un archivo cada una en un archivo ZIP), páginas como imágenes (**PNG**, **JPG**, **BMP**, **GIF** o **TIFF**: `png`, `jpg`, `bmp`, `gif`, `tiff` una página, `png_zip` un archivo por página con su nombre, del tipo de archivo `type`; de 100 a
 10000 píxeles de ancho, en color, gris o blanco y negro; `depth`: 24 bits color, 8 bits gris o 1 bit, `quality` de un JPG), las páginas como dibujo de **Visio** (`vsdx`, una página del dibujo por página, cada símbolo un grupo con el nombre de su equipo, los repetidos colocados desde un patrón común; `explode`: formas sueltas; *Archivo › Importación* lee dibujos `.vsdx` y `.vdx` con sus patrones (plantillas) como páginas de esquema, `visio`), HTML imprimible, lista de hilos para producción (CSV con números de hilo,
 extremos, color, sección, longitud tendida, longitud de pelado y terminación de
 ambos extremos (puntera según DIN 46228-4, puntera doble, terminal de anillo, de
@@ -63,6 +71,12 @@ las capas del proyecto de las que vienen. Los archivos DWG de AutoCAD R12 … 20
 (y se escriben) con el crate [acadrust](https://crates.io/crates/acadrust), escrito en
 Rust puro, también en el navegador. Los archivos EDZ del EPLAN Data Portal se leen como artículos (véase [gestión de artículos](parts.md)); sus macros de ventana 2D se convierten en símbolos y sus macros 3D en los modelos 3D
 de los artículos.
+
+**Perfiles de exportación**: la fila *Perfil de exportación* de la ventana de exportación guarda sus ajustes en el
+proyecto con un nombre (*Guardar*), los vuelve a tomar de la lista y los elimina. *Archivo › Exportación* muestra los
+perfiles en *Perfiles de exportación del proyecto* y la línea de comandos ejecuta uno con
+`export --profile Customer --path plan.pdf`. Un perfil solo nombra una página si se indica otra distinta de la abierta;
+una página vacía significa todas las páginas. Una contraseña nunca se guarda.
 
 **Un dibujo en la página abierta** (*Insertar › Gráficos › DXF / DWG…*): un archivo DXF o DWG
 se coloca como una imagen, con el siguiente clic. Un diálogo muestra primero su tamaño y toma
