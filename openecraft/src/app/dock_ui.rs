@@ -563,6 +563,10 @@ impl App {
                     }
                 }
             }
+            T::Machining => {
+                let out = super::machining_ui::machining_pane(&mut self.session, &self.plugins, &mut self.machining_ui, self.panel_ui.enclosure, ui);
+                self.machining_asked(ui.ctx(), out);
+            }
             T::FieldWiring => {
                 let out = super::field_ui::field_pane(&mut self.session, &self.plugins, &mut self.field_ui, ui);
                 let ctx = ui.ctx().clone();
