@@ -83,6 +83,7 @@ Cable overview	Prezentare cabluri
 Cable tag	Identificator cablu
 Cable tag, e.g. -W20	Identificatorul cablului, de ex. -W20
 Cables	Cabluri
+Cables made by hand too	Și cablurile create manual
 Calculate	Calculați
 Calculating …	Se calculează …
 Cancel	Anulare
@@ -167,6 +168,7 @@ Controller	Controler
 Cooling	Răcire
 Copper	Cupru
 Copper bars	Bare de cupru
+Copy	Copiere
 Core	Fir
 Cores	Fire
 Corner	Colț
@@ -237,6 +239,7 @@ Documentation	Documentație
 Documents	Documente
 Done	Terminat
 Door	Ușă
+Door (inside)	Ușă (interior)
 Door cutout	Decupaj în ușă
 Download	Descărcare
 Download the report as an Excel workbook	Descarcă raportul ca registru Excel
@@ -319,6 +322,7 @@ Function definitions	Definiții de funcție
 Function template	Șablon de funcție
 Function test	Probă de funcționare
 Function text	Text de funcție
+Function texts	Texte de funcție
 Functional safety	Siguranță funcțională
 Functions	Funcții
 Fuse	Siguranță fuzibilă
@@ -704,6 +708,7 @@ Parts	Articole
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Articole (CSV, JSON, BMEcat, XML EPLAN, EDZ, AASX, ZIP)
 Passed	Admis
 Password	Parolă
+Paste	Lipire
 Phase sequence	Succesiunea fazelor
 Phases	Faze
 Phone	Telefon

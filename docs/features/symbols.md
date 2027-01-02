@@ -14,7 +14,7 @@ disconnectors, disconnectors and switch-disconnectors, circuit breakers, RCDs, m
 protection switches, overload relays, AC / DC / EC motors and fans, signal lamps,
 luminaires (L, N, PE), beacons, sirens, indicating, recording and integrating meters, current transformers,
 1- and 3-phase transformers (vector groups) and autotransformers, rectifiers and
-converters, terminals, PLC inputs/outputs, potentials, interruption points, and
+converters, terminals, splices and line connectors, PLC inputs/outputs, potentials, interruption points, and
 electronics: resistors, capacitors (also polarized), diodes, Zener and photodiodes, LEDs,
 NPN / PNP transistors, N-channel MOSFET, thyristor, triac, NTC thermistor,
 photoresistor, optocoupler and bridge rectifier.

@@ -17,7 +17,7 @@ interrupteurs-sectionneurs, disjoncteurs, DDR, disjoncteurs-moteurs, relais de s
 moteurs et ventilateurs AC / DC / EC, voyants de signalisation, luminaires (L, N, PE),
 balises, sirènes, appareils de mesure indicateurs, enregistreurs et intégrateurs,
 transformateurs de courant, transformateurs monophasés et triphasés (couplages) et
-autotransformateurs, redresseurs et convertisseurs, bornes, entrées/sorties API,
+autotransformateurs, redresseurs et convertisseurs, bornes, épissures et raccords de fil, entrées/sorties API,
 potentiels, points d'interruption, et électronique : résistances, condensateurs (aussi
 polarisés), diodes, diodes Zener et photodiodes, LED, transistors NPN / PNP, MOSFET à
 canal N, thyristor, triac, thermistance CTN, photorésistance, optocoupleur et pont

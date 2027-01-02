@@ -39,6 +39,7 @@
 0: that of the use	0: o do uso
 0: that of the use or of the room	0: o do uso ou da sala
 0: the slats lie flat; 90: closed, the outer edge down; below 0: the outer edge up	0: as lamelas ficam planas; 90: fechadas, com a borda externa para baixo; abaixo de 0: a borda externa para cima
+0: the voltage of the part, unlimited without one	0: a tensão da peça, ilimitada se não houver
 1 cable duct	1 canaleta
 1 connection drawn automatically	1 conexão desenhada automaticamente
 1 device	1 dispositivo
@@ -156,6 +157,7 @@ Across flats	Entre faces
 Active: a filter that is not active stays in the form and keeps every row	Ativo: um filtro que não está ativo fica no formulário e mantém todas as linhas
 Actuators on the door	Atuadores na porta
 Add I/O point texts	Adicionar textos de um ponto de E/S
+Add a cable part…	Adicionar uma peça de cabo…
 Add a command	Adicionar um comando
 Add a fixing here	Adicionar uma fixação aqui
 Add a level	Adicionar nível
@@ -553,6 +555,7 @@ Choose file…	Escolher arquivo…
 Choose image…	Escolher imagem…
 Choose pages	Escolher páginas
 Choose the building.	Escolha o edifício.
+Choose the part by hand only	Escolher a peça somente à mão
 Choose the symbol to draw instead	Escolha o símbolo a desenhar no lugar
 Choose the symbol to replace	Escolha o símbolo a substituir
 Chooses the pages whose structure starts with this	Escolhe as páginas cuja estrutura começa com isto
@@ -745,7 +748,7 @@ Copies the selection several times; devices get new tags, terminals new numbers.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Copia os símbolos dos plug-ins para a biblioteca do projeto, onde a Central de inserção os oferece; o projeto passa a desenhá-los sem os plug-ins
 Copies to {}	Copia para {}
 Copper busbar system: click start and end point	Sistema de barramentos de cobre: clique no ponto inicial e no ponto final
-Copy	Copiar
+Copy / cut / paste (devices get new tags)	Copiar / recortar / colar (os dispositivos recebem novos identificadores)
 Copy as a new machine	Copiar como nova máquina
 Copy as new	Copiar como novo
 Copy built-in…	Copiar integrado…
@@ -763,6 +766,7 @@ Core designations separated by blanks	Designações das veias separadas por espa
 Core labels placed by hand	Rótulos das veias posicionados manualmente
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Veias 1, 2, 3 … para os fios cruzados, mais GNYE
 Cores against the part: not verified, the part is unknown or states none	Condutores em relação à peça: não verificado, a peça é desconhecida ou não indica nenhum
+Cores needed	Condutores necessários
 Cores of the part the cable does not have: {}	Condutores da peça que o cabo não tem: {}
 Corner {}	Canto {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Canto: dois fios em ângulo reto; com a autoconexão ativa, os pontos de conexão voltados para os seus braços são ligados a ele
@@ -834,6 +838,7 @@ Dark grid	Grade escura
 Dash-dot	Traço-ponto
 Dashed	Tracejado
 Data entered by hand was replaced in {} macro boxes	Dados inseridos à mão foram substituídos em {} caixas de macro
+Data of the cable, its potentials or the part is missing, so this was not compared	Faltam dados do cabo, de seus potenciais ou da peça, por isso isto não foi comparado
 Data of the project: {}	Dados do projeto: {}
 Day	Dia
 Daylight	Luz do dia
@@ -1008,7 +1013,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	Também os concluídos
 Done.	Concluído.
 Door (front)	Porta (frente)
-Door (inside)	Porta (lado interno)
 Door NC data (DWG)	Dados CN da porta (DWG)
 Door NC data (DXF)	Dados CN da porta (DXF)
 Door clearance	Folga da porta
@@ -1095,6 +1099,7 @@ Duct fill	Ocupação da canaleta
 Duct fill limit	Limite de ocupação da canaleta
 Duplicate	Duplicar
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	P. ex., um para o motor e um para o freio; caso contrário, um cabo por par de dispositivos
+Each cable takes the first part of the list with enough cores for its connections and spares, never a thinner one or one for a lower voltage.	Cada cabo recebe a primeira peça da lista com condutores suficientes para suas conexões e reservas, nunca uma mais fina nem para uma tensão menor.
 Each click into the page places the next one; Esc ends it	Cada clique na página posiciona a próxima; Esc encerra
 Each device tag of the column links to its device on a report page	Cada identificação de dispositivo da coluna leva ao seu dispositivo em uma página de relatório
 Each example builds on the one before and shows more of the features.	Cada exemplo se baseia no anterior e mostra mais funções.
@@ -1347,7 +1352,6 @@ Full screen	Ecrã inteiro
 Fullest stretch	Trecho mais cheio
 Function properties	Propriedades da função
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Texto de função das funções nesta coluna que não têm um próprio (lista de dispositivos, diagramas de bornes, plugues e CLP)
-Function texts	Textos de função
 Function texts of the device…	Textos de função do dispositivo…
 Function texts of {}	Textos de função de {}
 Function {}	Função {}
@@ -2034,6 +2038,7 @@ New page	Nova página
 New page after the current one	Nova página após a atual
 New page from template	Nova página a partir de modelo
 New page in this section	Nova página nesta seção
+New page of type {}	Nova página do tipo {}
 New pages for every group (strip, plug, cable, device …)	Novas páginas para cada grupo (régua, plugue, cabo, dispositivo …)
 New partition	Nova divisória
 New plate on stand-offs	Nova placa sobre espaçadores
@@ -2099,6 +2104,7 @@ No blinds	Sem persianas
 No bus systems.	Nenhum sistema de barramento.
 No busbar	Sem barramento
 No cable passage to {}: wires to it are not routed	Nenhuma passagem de cabos para {}: os fios até ele não são roteados
+No cable to choose a part for.	Nenhum cabo para o qual escolher uma peça.
 No cables defined.	Nenhum cabo definido.
 No cables yet. Draw a cable definition across wires or add a cable.	Ainda não há cabos. Desenhe uma definição de cabo atravessando fios ou adicione um cabo.
 No change requests yet.	Ainda não há solicitações de alteração.
@@ -2138,6 +2144,7 @@ No other cabinet in the project	Nenhum outro armário no projeto
 No other symbol fits these placements	Nenhum outro símbolo se ajusta a estas colocações
 No panel items: place the devices in the panel layout.	Nenhum item do painel: posicione os dispositivos no layout do painel.
 No part matches.	Nenhuma peça corresponde.
+No part of the list fits	Nenhuma peça da lista serve
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Ainda não há peças marcadas para montagem no piso. Marque uma no gerenciamento de peças: editor de peças › Dados de montagem › Montagem no piso.
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	Ainda não há peças marcadas para montagem na parede. Marque uma no gerenciamento de peças: editor de peças › Dados de montagem › Montagem na parede.
 No parts of the product group Cables in the parts database.	Nenhuma peça do grupo de produtos Cabos no banco de dados de peças.
@@ -2513,7 +2520,6 @@ Parts store	Cadastro de peças
 Parts with functions: the device gets the part, its first function is placed.	Peças com funções: o dispositivo recebe a peça e sua primeira função é posicionada.
 Parts without a device ({})	Peças sem dispositivo ({})
 Parts: {}	Peças: {}
-Paste	Colar
 Paste and keep tags	Colar e manter identificadores
 Paste pages adapted	Colar páginas adaptadas
 Paste pages adapted…	Colar páginas adaptadas…
@@ -3136,6 +3142,9 @@ Select an item in the list or in the 3D view.	Selecione um item na lista ou na v
 Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Selecionar e arrastar elementos; as alças do selecionado mudam seu tamanho, a alça redonda o gira; Del exclui
 Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Selecione e arraste nós e contornos, os cantos de um contorno selecionado e sua alça redonda; arraste o fundo para deslocar, role para aplicar zoom
 Select assembly	Selecionar conjunto
+Select cable parts	Selecionar peças de cabo
+Select cable parts leaves this cable alone	Selecionar peças de cabo não altera este cabo
+Select cable parts…	Selecionar peças de cabo…
 Select device	Selecionar dispositivo
 Select none	Não selecionar nada
 Select objects on the page first	Selecione primeiro objetos na página
@@ -3335,6 +3344,7 @@ Source project	Projeto de origem
 Space	Espaço
 Space behind the door that devices must keep free (door-mounted devices, handles)	Espaço atrás da porta que os dispositivos devem manter livre (dispositivos montados na porta, manoplas)
 Space kept free of routes, or for one class only: click two corners	Espaço mantido livre de rotas ou apenas para uma classe: clique em dois cantos
+Spare cores	Condutores de reserva
 Spare terminal {} added to {}	Borne de reserva {} adicionado a {}
 Spare terminals	Bornes de reserva
 Special text	Texto especial
@@ -3635,6 +3645,7 @@ The linked file is not found; the embedded copy is drawn	O arquivo vinculado nã
 The list changed since it was shown	A lista mudou desde que foi exibida
 The list changed since it was shown. Try again.	A lista mudou desde que foi exibida. Tente novamente.
 The list changed since it was shown; nothing was changed.	A lista mudou desde que foi exibida; nada foi alterado.
+The list is empty: every cable part is taken, the nearest cross-section and then the fewest cores first.	A lista está vazia: toda peça de cabo é considerada, primeiro a seção mais próxima e depois o menor número de condutores.
 The list is not complete.	A lista não está completa.
 The list of the wires selected on the page shown, exported or not; they are not recorded as exported	A lista dos fios selecionados na página exibida, exportados ou não; eles não são registrados como exportados
 The local recovery copy is of {}: your latest changes are not in it yet	A cópia de recuperação local é de {}: as suas últimas alterações ainda não estão nela
@@ -3852,6 +3863,8 @@ The {} marked terminals of {}	Os {} bornes marcados de {}
 Their places, sizes and busbars are set in the Buildings pane.	Os seus lugares, medidas e barramentos são definidos no painel Edifícios.
 Theme	Tema
 Then by…	Depois por…
+Then choose their parts from the preselection list	Depois escolher suas peças na lista de pré-seleção
+Then number the generated cables	Depois numerar os cabos gerados
 There are several planned devices {} in the segment: change the tag of one of them	Há vários dispositivos planejados {} no segmento: altere a identificação de um deles
 There are several segments {}: rename one of them	Há vários segmentos {}: renomeie um deles
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Esses aspectos permanecem na página e seus dispositivos os herdam, mas o nome completo da página, as referências cruzadas e os números de página os omitem
@@ -4040,6 +4053,7 @@ Visible	Visível
 Voltage (line to line)	Tensão (entre fases)
 Voltage at maximum power	Tensão na potência máxima
 Voltage drop: {} V ({} %)	Queda de tensão: {} V ({} %)
+Voltage up to	Tensão até
 Voltage: {} V AC	Tensão: {} V CA
 Voltage: {} V DC	Tensão: {} V CC
 WASM plugin (ZIP)	Plug-in WASM (ZIP)
@@ -4251,6 +4265,7 @@ empty	vazia
 from the definition point on page {}	do ponto de definição na página {}
 from the parts	das peças
 from the wire	do fio
+from this many cores in use	a partir deste número de condutores em uso
 given	fixado
 horizontal	horizontal
 if	se
@@ -4342,6 +4357,7 @@ x {}, z {}	x {}, z {}
 {} (in development)	{} (em desenvolvimento)
 {} (locked by {})	{} (bloqueado por {})
 {} (missing)	{} (ausente)
+{} (new)	{} (novo)
 {} (no such device)	{} (dispositivo inexistente)
 {} (not defined)	{} (não definido)
 {} (not placed in the layout)	{} (não colocado no layout)
