@@ -59,6 +59,7 @@ Adds an image (e.g. the company logo) to a title block of the project; without a
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	为每个有房间且还没有页的楼层添加安装平面图页；页由房间绘制，在页上拖动的内容会在布局空间中移动
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	添加、更改或删除项目的标记方案，或选择用于标记导出的方案
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	添加或更改项目的机器（替换相同 ID 的内置机器）或将其删除
+Adds or changes a numbering scheme of terminals and pins, a library item: the rule number_terminals and number_plug_pins take with scheme. What is not given stays as in the scheme, in a new one as in a numbering 1 to n; nothing is renumbered. With remove it removes the scheme	添加或更改端子和引脚的编号方案（一种库条目）：number_terminals 和 number_plug_pins 通过 scheme 采用的规则。未给出的内容保持方案中原样，新方案则按 1 到 n 编号；不会重新编号任何内容。使用 remove 则删除该方案
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	添加或更改项目中基于内置类型的页类型；键与内置类型相同的类型取代它
 Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one	添加或更改宏更新方案（库项目）：更新所选取的宏边框的宏和页面；未给出的保持不变。名称中 * 代表任意字符，? 代表一个字符
 Adds the devices of a template to a segment	将模板中的设备添加到规划段
@@ -82,6 +83,7 @@ Also renumber terminal strips, plugs and PLC cards	同时重新编号端子排�
 Also renumber wires with a fixed number	同时为具有固定编号的导线重新编号
 Also send every item the master library does not have	同时发送主库中没有的所有条目
 Also the items of layers that are not printed	也包括不打印图层的对象
+Also the terminal parts that do not fit, with the reason	同时显示不适合的端子部件及原因
 Also what inactive project options switch off; these hits name their option	也包括未激活的项目选项所关闭的内容；这些结果会注明其选项
 Altitude of the site in m	安装地点海拔，单位 m
 Ambient temperature of the conductors in °C	导体的环境温度 (°C)
@@ -180,6 +182,7 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	更改安装平面的名称、位置、尺寸、类型或部件；安装在其上的内容随之移动
 Changes the properties of a wire	更改导线的属性
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	更改机柜的系统、尺寸和构件（底座、并柜侧、法兰板）；锚定的元素随之调整
+Changes the values given of connection definition points; their connections take them	更改连接定义点的指定值；其连接采用这些值
 Changes the version, the source and the description a macro box holds; what is not given stays. A macro generated from the box or saved from it gets them; an update of the box replaces them by those of its macro and lists what it replaced	更改宏边框的版本、来源和描述；未指定的保持不变。从边框生成或保存的宏会得到这些数据；更新边框会将其替换为宏的数据，并列出所替换的内容
 Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	就地更改已放置宏的值：其符号保留设备标识和导线。列出添加、删除以及覆盖手动更改的内容。如果宏外的导线会失去连接点，则拒绝
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	仅检查已接受为已检查的消息：仍找到的保留，其余列为已解决
@@ -236,6 +239,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	铜排下料清单
 Core designation	芯线标识
 Core designation to put it before; without it: at the end	要放在其前面的芯线标识；省略：放在末尾
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	以空格分隔的芯线标识，例如 BN BK GY GNYE，或芯线数和截面：4x1.5、4G1.5（其中一根为保护导线 GNYE）、2x2x0.5（线对）
 Corner points in metres	角点，单位为米
 Corner points on the mounting plate in mm	安装板上的拐点 (mm)
 Corner radius of a rectangular cutout in mm	矩形开孔的圆角半径 (mm)
@@ -320,6 +324,7 @@ Deletes symbols, wires, texts and shapes	删除符号、导线、文本和形状
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	删除某一结构层级及其下层的报表块及其生成的页面；从其他项目输出的固定页面保留
 Depth in mm	深度 (mm)
 Description of the macro	宏的描述
+Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	带字母的标识：skip（保持不变；默认）、keep（仅替换其第一个数字；连续且数字相同的标识保持同一个编号）或 replace（以编号取代）
 Device boxes	设备框
 Device description id (empty: from the parts)	设备描述 ID（空：取自部件）
 Device description id of the head (list_device_descriptions)	头模块的设备描述 ID (list_device_descriptions)
@@ -353,6 +358,7 @@ Dimension id	尺寸标注的 ID
 Direction of the stem: left, right, up or down (default: from the wires there)	主干方向：left、right、up 或 down（默认：按该处的连接线）
 Direction of view in degrees, clockwise on the plan: 0 looks along x	视线方向，单位为度，在平面图上顺时针：0 沿 x 方向看
 Distance between power and signal or fluid in mm	动力与信号或流体之间的距离 (mm)
+Distance between two numbers (default 1)	两个编号之间的间距（默认 1）
 Distance between two rungs in mm (1 to 500, default 20)	两个梯级的间距 (mm，1 到 500，默认 20)
 Distance from devices, rails and busbars in mm	与设备、导轨和母线的距离 (mm)
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	平屋顶或地面安装时的行间距，单位 mm（0：冬季无遮挡）
@@ -366,6 +372,8 @@ Distance of the border from the paper edge in mm	边框到纸张边缘的距离 
 Distance of the line from the first point in mm: above a horizontal, to the right of a vertical dimension where positive	线与第一点的距离（mm）：正值在水平标注上方、垂直标注右侧
 Distance of the points of the calculation in mm; 0: by the size of the room	计算点的间距，单位 mm；0：按房间大小
 Distance of two numbers (default 1)	两个编号的间隔(默认 1)
+Distance to the next piece downwards in mm (default 0)	到下一个部分的向下距离，单位 mm（默认 0）
+Distance to the next piece to the right in mm (default 20)	到下一个部分的向右距离，单位 mm（默认 20）
 Distribute vertically (default horizontally)	垂直分布（默认水平）
 Distributes symbols, texts and graphics evenly between the first and the last one	在第一个和最后一个之间均匀分布符号、文本和图形
 Diversity factor of the loads (0: IEC 61439-1, table 101)	负载的同时系数（0：IEC 61439-1，表 101）
@@ -380,9 +388,10 @@ Draw wires in their colour	按导线颜色绘制导线
 Draw wires to the connection points facing its free arms	向正对其空闲分支的连接点绘制连接线
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	图纸比例：页上每毫米对应的实际长度，例如 1 : 50 为 50（形状尺寸、新尺寸标注）
 Draws a circuit from a description on a new page	根据描述在新页上绘制回路
-Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	再次绘制设备的某个功能，例如以单线方式或在概览页上：新符号显示该功能的数据。仅以单线方式绘制的功能可由此获得其多线符号。表示类型由页和符号决定。如果指定 enclosure 而不是 page 和 symbol，则将主功能的设备放置到安装板布局中
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. A terminal drawn once more on a schematic page is a piece of it: wired there, joined to the terminal, and one terminal in the strip. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	再次绘制设备的某个功能，例如以单线方式或在概览页上：新符号显示该功能的数据。仅以单线方式绘制的功能可由此获得其多线符号。在原理图页上再次绘制的端子是该端子的一个部分：在该处接线，与端子相连，在端子排中算作一个端子。表示类型由页和符号决定。如果指定 enclosure 而不是 page 和 symbol，则将主功能的设备放置到安装板布局中
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	按预览显示的方式将页面绘制为 SVG；选项：黑白、以对象为中心、包含不打印图层的对象、不含交叉引用（默认均关闭）
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	绘制任意形状轮廓的区域：主功能位于其中的设备获得它的结构标识，而不是页的
+Draws a terminal in pieces in a row on a schematic page, each showing the next connection points of its part: as many as it takes until all are drawn, or count. Each piece is wired where it stands and joined to the terminal (see place_function)	在原理图页上将一个端子分成多个部分排成一行绘制，每个部分显示其部件的后续连接点：数量为绘制完所有连接点所需的数量，或 count。每个部分在其所在位置接线，并与端子相连（见 place_function）
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	在两个连接点之间绘制导线，例如从 -K1:A1 到 -S1:14（不明确的使用 #id:pin，电位使用名称，无标识的连接点使用 1、2…）
 Draws a wire through two or more points	绘制经过两个或多个点的导线
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	在原理图页和 PDF / SVG 导出中按导线颜色绘制导线，或以黑色绘制
@@ -459,8 +468,8 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat pattern of a copper bar (DXF)	铜排的展开图 (DXF)
 Flat patterns of all copper bars (DXF, ZIP)	所有铜排的展开图 (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	平屋顶和地面安装：组件朝向的方向，单位为度，从上方看逆时针（0：朝向 +z）
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	在所有页上跟踪导线的连接：其网络直到下一个连接点，其信号穿过端子和保护设备，或其电位也穿过开关设备
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	用于符号：被其替代绘制的内置符号的键，例如 coil；两者需要相同的连接点
-Forgets the manual order of the pins of a plug: they follow their designations	清除插头引脚的手动顺序：引脚按其标识排列
 Forgets the whole record instead: every wire is new again	改为清除整个记录：每根导线重新成为新导线
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	表格：title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic（以图形方式绘制的端子图和电缆图）, totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	设备名称的格式，格式语言的表达式：letter、n（计数器，单独或写为 pad(n, width)）、page、column 和 row 用 & 连接；默认为项目的标识格式（device_tags），否则为 letter & n
@@ -490,6 +499,7 @@ Functional assignment (==) the box sets; empty = inherited	结构框设置的功
 Functional assignment (==) the region gives; empty = inherited	区域给出的功能分配 (==)；空 = 继承
 Functional assignment aspect (==) of the page; the devices on the page move along	页的功能分配方面 (==)；页上的设备随之移动
 Functional assignment filter (==)	功能分配筛选 (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	具有获取的标识符的功能保留该标识符，而不获取新相邻功能的标识符
 Furniture: its id as list_lighting shows it	家具：其 id，如 list_lighting 所示
 Further device tags of the loop, separated by commas or blanks	回路的其他设备标识符，以逗号或空格分隔
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	导出的其他参数，格式为 name=value，以逗号分隔（参见 list_exports），例如 harness=-WH1
@@ -508,6 +518,7 @@ Give a macro box, the name of a macro or all	请指定一个宏边框、宏的�
 Give a macro or the name of one the project has	请给出宏，或项目中某个宏的名称
 Give connections, pages or devices, not several of them	请指定连接、页面或设备之一，不要同时指定多个
 Give either a page or a building and a level	请指定一个页，或一个建筑和一个楼层
+Give either before or steps	请指定 before 或 steps 之一
 Give either view or definition	请指定 view 或 definition 之一
 Give items to add or to release	请指定要添加或移出的元素
 Give only one of {}	仅提供 {} 中的一个
@@ -517,6 +528,7 @@ Give the latitude and the longitude: the reference point of the plot has none	�
 Give the length	请指定长度
 Give the month and the day together	请同时给出月份和日期
 Give the name and the text of the file, or remove	请给出文件的名称和文本，或删除
+Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)	将所占用功能模板的连接点标识设置给该区域的端子；replaced 列出原有标识（默认 false）
 Give the text of a weather file (epw), synthetic or remove	请给出气象文件 (epw) 的文本、synthetic，或删除
 Give the window (id) or the room	请给出窗 (id) 或房间
 Give values or a value set	请指定值或值集
@@ -528,6 +540,7 @@ Gives a cabinet the mounting planes, the area of the mounting plate and the sett
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	为页指定基于其类型的内置类型的页类型；含有功能的页不接受图形类型
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	为项目的部件指定其制造商的配光，来自 EULUMDAT (.ldt) 或 IES (.ies) 文件的文本，或将其移除；照明计算对使用该部件的每个灯具采用该配光
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	为墙上的窗或屋顶窗（或房间的每个窗）添加某一时刻日光用的遮阳帘，或更改其已有的遮阳帘：织物，含透光占比和开孔占比；或叶片，含其宽度、间距、倾角和反射率，以及降下的程度。新的遮阳帘一直降到底。窗上被遮阳帘覆盖的部分只按遮阳帘的方式让阳光和天空光通过，并将遮阳帘透过的其余光线散射入房间；计算采光系数时不含遮阳帘
+Gives the area that begins at a terminal a terminal part, which counts once and whose function templates the terminals of the area fill in strip order, never one of the next area; the terminal becomes a main terminal. get_strip lists the areas with the templates still open and the terminals without one	为从某端子开始的区域指定一个端子部件，该部件只计一次，区域内的端子按端子排顺序占用其功能模板，下一区域的端子绝不占用；该端子成为主端子。get_strip 列出各区域及其仍空闲的模板和没有模板的端子
 Gives the item numbers of the project's symbols or function definitions a numbering scheme of the project, a library item, in place of the shipped one; with remove the shipped scheme applies again. Changes no number: answers with the items whose number does not fit the scheme	为项目的符号或功能定义的条目编号指定项目的编号方案（一种库条目），代替随附的方案；使用 remove 时重新采用随附的方案。不更改任何编号：返回编号不符合方案的条目
 Gives the parts of the bill of materials position numbers that stay when parts are added or removed; the report shows them as position. Without only_missing every part is numbered anew	为物料清单的部件分配位置编号，添加或删除部件时编号保持不变；报表将其显示为位置。不带 only_missing 时为每个部件重新编号
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	为场地指定一年的气象，用于房间全年日光（calculate_daylight_year）：气象文件 (EPW) 的文本，含一年 8760 小时中每小时的太阳和天空辐射；若没有当地文件，则用某一纬度和经度下由晴天、多云和阴天组成的一年，它不代表任何地点的气象。一年中日光小时的一半所达到的照度成为场地的照度 (set_daylight)。给出场地的日光，含该地一年的位置、日照小时数以及它照到地面平面上的光线
@@ -585,6 +598,8 @@ Id of one terminal symbol (see get_strip): its level is set on that symbol alone
 Id of the cable, for cables that share the tag (old files)	电缆的 ID，用于共用标识的电缆（旧文件）
 Id of the door or window (as listed by list_rooms)	门或窗的 Id（如 list_rooms 所列）
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	安装所在元件的 ID，面为 0；默认为导轨，对于背面的固定点则为元件已在其上的元件
+Id of the main terminal (see get_strip)	主端子的 ID（见 get_strip）
+Id of the one to put them before, together; without it and without steps: at the end	将它们一起放在其前面的那一项的 ID；不指定它且不指定 steps 时：放到末尾
 Id of the panel item (from mounting_list)	布局元件的 ID（来自 mounting_list）
 Id of the path or reservation	路径或预留的 ID
 Id of the region	区域的 id
@@ -597,8 +612,16 @@ Identifier, e.g. A1 or CAB1	标识符，例如 A1 或 CAB1
 Ids of interruption points	中断点的 ID
 Ids of page items	页元素的 ID
 Ids of symbols and connection symbols (default: all symbols of the page)	符号和连接符号的 id（默认：页面上的所有符号）
+Ids of terminals of the blocks to split (see get_strip)	要拆分的端子块中端子的 ID（见 get_strip）
+Ids of the connection definition points	连接定义点的 ID
 Ids of the kept content (default: all of it)	保留内容的 id（默认：全部）
 Ids of the pages to move, instead of or beside their names	要移动的页面的 ID，代替名称或与名称并用
+Ids of the symbols of the pins to move (see get_plug)	要移动的插针的符号 ID（见 get_plug）
+Ids of the symbols of the pins to number (see get_plug); without them all	要编号的引脚的符号 ID（见 get_plug）；不指定则为全部
+Ids of the terminals (see get_strip)	端子的 ID（参见 get_strip）
+Ids of the terminals to join (see get_strip); a block joins with all its levels	要合并的端子的 ID（见 get_strip）；端子块连同其所有层一起合并
+Ids of the terminals to move (see get_strip)	要移动的端子的 ID（见 get_strip）
+Ids of the terminals to number (see get_strip); without them all	要编号的端子的 ID（见 get_strip）；不指定则为全部
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	灯具阵列须达到的工作面照度，单位 lx；不给出时：房间所要求的值
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	一年中日光小时的一半所达到的室外照度，单位 lx；0：未知
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	开阔阴天天空下的照度，单位 lx，大于 0（默认 10000）
@@ -614,6 +637,7 @@ Installation plan: the aspects of the device tags shown, comma separated (assign
 Installation site (++) the region gives; empty = inherited	区域给出的安装地点 (++)；空 = 继承
 Installation site aspect (++) of the page; the devices on the page move along	页的安装地点方面 (++)；页上的设备随之移动
 Installation site filter (++)	安装地点筛选 (++)
+Instead of before: each moves this many places on, negative towards the start, so that gaps between them stay	代替 before：每个向后移动这么多位置，负数表示向开头移动，使它们之间的空位保持不变
 Integration profiles and status	集成配置文件和状态
 Interruption point {} is not vertical: its texts already run along the conductor	中断点 {} 不是垂直的：其文本已沿导线排列
 Interruption points refer to: all (default), star, pairs or chain	中断点引用：all（默认）、star、pairs 或 chain
@@ -634,6 +658,7 @@ Item id of the function it shows; 0: a function of its own	其显示的功能的
 Item id of the symbol (list_placements)	符号的元素 ID (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	功能的符号或其某个放置的符号的元素 ID (list_placements)
 Item id of the symbol or the panel item (list_placements)	符号或安装板布局元素的元素 ID (list_placements)
+Item id of the terminal or of one of its pieces (get_strip)	端子或其某个部分的元素 ID（get_strip）
 Item ids	元素 ID
 Item ids to release from the box	要从边框移出的元素 id
 Item ids to take into the box	要加入边框的元素 id
@@ -646,6 +671,7 @@ Items of these kinds belong to the plant or to this project, whatever the standa
 Its colour (AutoCAD colour index, 1 to 255)	其颜色（AutoCAD 颜色索引，1 到 255）
 Its name	其名称
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	如果新标识的设备已存在，则与其合并：功能、部件和数据归入该设备（默认关闭）
+Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (ten terminals in fours give two blocks and two single ones); designations and jumpers stay	按端子排顺序将端子排的端子合并为多层端子：全部合并为一个，或按指定层数分组（10 个端子每组 4 个得到两个端子块和两个单层端子）；代号和跳线保持不变
 Jumper number	跳线编号
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	保持连接（默认）：相连的导线会随之伸缩，移动的导线保留在其端点所在的连接点和导线上；false 则断开它们
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	保持防护等级：使用换热器或冷却装置代替过滤风扇
@@ -704,6 +730,8 @@ Length in mm (action length)	长度 (mm)（操作 length）
 Length inside an enclosure per end in metres	每端在机柜内的长度，单位为米
 Length of a shield pigtail in mm	屏蔽辫线的长度 (mm)
 Letter-code class (list_letter_codes), e.g. relay	字母代码类别（list_letter_codes），例如 relay
+Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	块的层：designation（共用同一标识的层继续共用一个；默认）、block（整个块一个编号，因此在 letters=keep 时 7, 8a, 9b 变为 1, 1a, 1b）或 each（每层一个编号）
+Levels of each block; without it all terminals form one	每个端子块的层数；不指定时所有端子组成一个
 Library id or customer rule set name to no longer verify against	不再据以验证的库 ID 或客户规则集名称
 Library id or customer rule set name to verify against	要据以验证的库 ID 或客户规则集名称
 Light transmittance of the glass, above 0 up to 1	玻璃的透光率，大于 0 至 1
@@ -751,6 +779,7 @@ Lists the lines of the project texts without a translation, for each target lang
 Lists the macros placed on the pages (macro boxes) with macro, variant, placeholder values and number of items	列出页上放置的宏（宏边框）及其宏、变体、占位符值和元素数量
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	列出机柜的安装平面及其面、板和支座
 Lists the mounting points of an enclosure (faces, rails, mounting plates), the handles of the rail clips of its devices and the pairs items are mounted by, with places on the face; with id every handle and mounting point of that item	列出机柜的安装点（面、导轨、安装板）、其设备导轨卡扣的固定点以及安装元件所用的点对，并给出在面上的位置；指定 id 时列出该元件的所有固定点和安装点
+Lists the numbering schemes of terminals and pins of the project and its standards: the rule of each and the standard it comes from (general: the project's own)	列出项目及其标准的端子和引脚编号方案：每个方案的规则及其来源标准（general：项目自己的）
 Lists the numbering schemes of the library items: kind, segments, the levels of the tree and the standard of the open project the scheme comes from (general: the project's own, null: shipped)	列出库条目的编号方案：类型、分段、树的层级以及方案所来自的已打开项目的标准（general：项目自己的，null：随附的）
 Lists the page templates (built-in and the project's own)	列出页模板（内置的和项目自己的）
 Lists the page types: the built-in ones and those of the project, with their flags	列出页类型：内置的和项目的，以及它们的标志
@@ -779,6 +808,7 @@ Lists the structure management: aspects of the pages, defined and used identifie
 Lists the subprojects taken out of the project, or the project it was taken from	列出从项目中移出的子项目，或其来源项目
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	列出可放置的符号及其相对于插入点的连接点；已停用的符号仅在查询为其键或名称时列出
 Lists the ten cabinets of the project most similar to one, with a percentage from the size of the cabinet and the number, size, place and part of its items: templates for take_over_enclosure	列出项目中与某个机柜最相近的十个机柜，并给出由机柜尺寸以及其元素的数量、尺寸、位置和部件得出的百分比：take_over_enclosure 的模板
+Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part	列出项目和内置目录中适合从某端子到下一个主端子之间区域的端子部件：每个端子对应一个连接点足够的功能模板，PE 端子对应 PE；open 为仍空闲的部分。用于 set_area_part
 Lists the terminal strips with their number of terminals and length on the rail	列出端子排及其端子数量和在导轨上的长度
 Lists the terminations chosen for wire ends and the kinds there are	列出为导线端头选择的端接方式及可用类型
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	按文本模式的显示列出页面上符号、导线和电缆定义线的文本，包括空文本：字段名称、文本、以 mm 为单位的区域及其设置
@@ -791,6 +821,7 @@ Lists what the circuit moves in the simulation: the motions of the project and t
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	列出照明计算所知的房间信息：用途、要求照度 (lx)、均匀度、工作面、反射率，以及灯具在房间平面图中的位置（x、z，单位 mm）、距地面高度、光通量 (lm)、功率 (W) 和其配光的来源（file：文件，flux：仅知光通量，none：无）
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	列出设备出现的位置：页面上的符号和柜体布局中的项目，各附表示类型 (multi_line, single_line, overview, panel_2d, layout_3d …)
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	列出附件部件在机柜中适合的位置：电表箱或配电柜的空闲列（部件数据 Fields 和 Rows）、用于连接机柜的框架的侧壁空闲开口（部件数据 Opening 和 Side openings）、以其为附件的机柜的各面、其部件与之匹配的设备
+Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	列出每个电位在图纸中的位置：其电位符号和中断点及其交叉引用、其所在页和导线
 Load losses of the transformer in W (0: typical)	变压器负载损耗，单位 W（0：典型值）
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	电网的负载、每个保护设备的负载、按同时系数计算的需求、相平衡以及电源装置的负载预算
 Loads the potential definitions of a standard (replaces those of the same name)	加载某一标准的电位定义（替换同名定义）
@@ -822,9 +853,11 @@ Machine of that face (empty: the sheet machine)	该面的机器（留空：钣�
 Machine {} is in use	机器 {} 正在使用中
 Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	库中的宏（默认：库中仅有的宏）或项目的宏；项目标准中有该名称的宏时优先使用
 Macro that generates its schematic	生成其原理图的宏
+Main terminals (default); false: ordinary ones	主端子（默认）；false：普通端子
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	维护系数：灯具老化和表面脏污后剩余的光线占比，大于 0 至 1（默认 0.8）
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	将一个功能设为其设备的主功能：该设备的其他主功能符号变为辅助功能
 Makes pages or page items content of a project option	将页或页元素设为项目选项的内容
+Makes terminals of a strip main terminals, or ordinary ones again. A main terminal begins an area that reaches to the next main terminal: a device on the rail that can have a part of its own (set_area_part); an ordinary terminal gives up the part of its area. In a block only the first terminal can be one	将端子排的端子设为主端子，或重新设为普通端子。主端子开始一个延续到下一个主端子的区域：导轨上可以有自己部件的设备 (set_area_part)；普通端子则放弃其区域的部件。在一个块中只有第一个端子可以作为主端子
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	将插头引脚上的导线设为扁平电缆（排线）的芯线：引脚 n 对应芯线 n，与 IDC 连接器相同
 Manufacturer to prefer	优先制造商
 Manufacturing package (CNC programs, JSON)	制造包（CNC 程序，JSON）
@@ -870,6 +903,8 @@ Moves an enclosure or a room in the order of the tree of enclosures and rooms: b
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	移动导线的一端：该端离开原来连接的对象，并连接到所接触的对象；导线保持直角
 Moves or turns an observer of a room, or changes its name or the height of its eyes	移动或旋转房间的观察者，或更改其名称或眼睛高度
 Moves pages to another structure, e.g. another function or location, in one step	一步将页面移动到另一结构，例如另一功能或位置
+Moves several pins of a plug in one step: together before another one, or each some places on; nothing is renumbered	一步移动插头的多个插针：一起移到另一个之前，或各移动若干位置；不会重新编号
+Moves several terminals of a strip in one step: together before another one, or each some places on; blocks move as a whole and nothing is renumbered	一步移动端子排的多个端子：一起移到另一个之前，或各移动若干位置；端子块整体移动，不会重新编号
 Moves symbols, wires and texts; connected wire ends follow	移动符号、导线和文本；所连接的导线端会跟随移动
 Moves the page before this page of its section (or of the section given)	将页移到其分节（或指定分节）中此页之前
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	将分节移到其上级分节（或指定上级）中此分节之前；分节保留其编号，除非该编号在那里已被占用（重新编号用 renumber_pages sections）
@@ -952,6 +987,7 @@ No bus system {}	没有总线系统 {}
 No cable duct, routing path or door crossing {}	没有线槽、布线路径或柜门过线处 {}
 No comparison scheme {}	没有比较方案 {}
 No connection class {}	没有连接类别 {}
+No connection definition point {}	没有连接定义点 {}
 No connection point {} on this page	此页上没有连接点 {}
 No connection symbol with id {}	没有 id 为 {} 的连接符号
 No control point {}	没有控制点 {}
@@ -1016,15 +1052,20 @@ Number of cores of the cable (default: 3, three-phase 5)	电缆芯数（默认�
 Number of equal bars	相同铜排的数量
 Number of indexed values (0 = a single value)	索引值数量（0 = 单个值）
 Number of objects of the group to skip (default 0)	要跳过的组中对象数量（默认 0）
+Number of pieces (default: until all connection points of the part are drawn)	部分的数量（默认：直到部件的所有连接点都已绘制）
 Number of rows	行数
 Number of the control point along the route, from 1	控制点沿布线的编号，从 1 开始
 Number of the control point along the route, from 1 (all if missing)	控制点沿布线的编号，从 1 开始（缺省时为全部）
 Number of the point after which a new point at x, z is added	在其后于 x、z 处添加新点的点的编号
 Number of the point that goes to x, z (1: the start)	移至 x、z 的点的编号（1：起点）
 Number of the point that is taken out	被删除的点的编号
+Number only designations with a ?, the place of a number not given yet	仅为带 ? 的标识编号，? 表示尚未分配编号的位置
+Numbering scheme of the library whose rule applies (list_member_numberings); the other parameters given change it	库中应用其规则的编号方案 (list_member_numberings)；给出的其他参数会修改该规则
 Numbering schemes of the library items and the shipped items in number order	库条目的编号方案以及按编号排序的随附条目
 Numbers the pages with a start value and step; released pages keep their name	以起始值和步长对页编号；已发布页保留其名称
+Numbers the pins of a plug by rule, as number_terminals does for a strip; the pins of a coupled counterpart that mate with them take the same designations	按规则为插头的引脚编号，如同 number_terminals 对端子排的处理；与之对插的耦合对接插头引脚使用相同的标识
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	按端子排顺序将端子编号为 1 … n；PE 等非数字代号保持不变
+Numbers the terminals of a strip by rule: start, step, prefix and suffix, the sequence, and what becomes of letters, the levels of a block and N and PE terminals; jumpers, blocks and the order stay	按规则为端子排的端子编号：起始值、步长、前缀和后缀、顺序，以及字母、块的层、N 和 PE 端子的处理方式；跳线、块和排列顺序保持不变
 Numbers the wires by the numbering scheme of the project	按项目的编号方案为导线编号
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=值、OPTION!=值、OPTION=a|b，用 & 连接（空：始终）
 Object {} has no text field {}	对象 {} 没有文本字段 {}
@@ -1084,7 +1125,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	仅 wire、cable 或 tube
 Only wires with this state: open, one_end, locked, wired, changed or problem	仅限具有此状态的导线：open、one_end、locked、wired、changed 或 problem
 Opaque background in the paper colour	纸张颜色的不透明背景
+Open; false: closed again	断开；false：重新闭合
 Openings: auto (punch of the size, else contour) or contour	开口：auto（使用相应尺寸的冲头，否则轮廓加工）或 contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	断开或闭合端子排的隔离端子、开关端子和熔断器端子：断开端子的两侧在图纸、列表和端子报表中是独立的网络；保护、电缆选型、负载和短路按端子闭合计算
 Operating pressure in bar (0 = hose ratings are not checked)	工作压力 (bar)（0 = 不检查软管的额定压力）
 Option name	选项名称
 Option name, e.g. STARTER	选项名称，例如 STARTER
@@ -1129,6 +1172,7 @@ Parameter {} does not go with {}	参数 {} 不能与 {} 一起使用
 Parameters of the prompt	提示词参数
 Part lifecycle	部件生命周期
 Part number of a luminaire for the ceiling	天花板灯具的部件号
+Part number of a terminal part; empty: the area has the parts of the strip	端子部件的部件编号；留空：该区域使用端子排的部件
 Part number of the base	底板的部件编号
 Part number of the cable	电缆的部件编号
 Part number of the carrier (per metre)	电缆桥架的部件编号（每米）
@@ -1164,6 +1208,7 @@ Placeholder values KEY=value; KEY2=value (may use {OPTION})	占位符值 KEY=值
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	在四条连接线相交处放置桥接：连接从一侧进入并通往另外三侧，先到对侧，再到左 / 上侧，再到右 / 下侧
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	按导线 ID 及其从起点算起的长度比例在导线上放置连接定义点；连接采用其编号、颜色、截面积和连接类别
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	在导线上放置连接定义点；连接采用其编号、颜色、截面积和连接类别
+Places a connection definition point on every wire a line crosses, in order from its start; their connections take the colour, cross-section and connection class given	在一条线穿过的每根导线上按从起点开始的顺序放置连接定义点；其连接采用指定的颜色、截面积和连接类别
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	放置拐角：两条连接线在此直角相交，正对其分支的连接点会接到它上
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	在三条连接线相交处放置有向T型节点：它指定连接的两条导线从哪个设备出发（源）以及目标的顺序，而不是按原理图顺序
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	在两条连接线交叉处放置有向交叉：它连接二者，其直线的每一端先直通再横向接到一个分支
@@ -1214,6 +1259,7 @@ Position {} / {} mm lies outside the page ({} x {} mm)	位置 {} / {} mm 位于�
 Potential definitions, wire defaults and wire colours	电位定义、导线默认值和导线颜色
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	其连接不编号的电位类型，以逗号分隔（l, n, pe, dc_plus, dc_minus, signal）
 Potential name, e.g. L1 or +24V	电位名称，例如 L1 或 +24V
+Potential name; left out: all	电位名称；省略则为全部
 Potential {} already exists	电位 {} 已存在
 Pre-planning (CSV)	预规划 (CSV)
 Pre-planning (Excel)	预规划 (Excel)
@@ -1383,6 +1429,8 @@ Selectivity and back-up protection of device pairs from the manufacturers' table
 Sends library items of the project with their revisions to a master library (another project folder or library folder), which undo does not take back: lists what would be sent unless dry_run is false. Sent are the items newer in the project, a new one only when it is named or with new. An item newer in the master, changed on both sides or removed on a side is never written and listed with its case and both dates (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synchronize first (sync_library)	将项目的库条目连同其修订发送到主库（另一个项目文件夹或库文件夹），撤销操作无法收回：除非 dry_run 为 false，否则仅列出将发送的内容。发送项目中较新的条目，新条目仅在指定名称或使用 new 时发送。主库中较新、两侧均已更改或在一侧已删除的条目不会写入，而是连同其情况和两个日期一起列出 (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project)：请先同步 (sync_library)
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	将符号、文本、图片和形状置于同类其他对象之后
 Separator: semicolon, comma or tab	分隔符：semicolon, comma 或 tab
+Sequence of the numbers: order (that of the plug; default), page (page by page, left to right) or cable (by the cables and their cores)	编号的顺序：order（插头的顺序；默认）、page（逐页，从左到右）或 cable（按电缆及其芯线）
+Sequence of the numbers: order (that of the strip; default), page (page by page, left to right), level (the lowest level of all blocks first) or cable (by the external cables and their cores)	编号的顺序：order（端子排的顺序；默认）、page（逐页，从左到右）、level（先所有块的最低层）或 cable（按外部电缆及其芯线）
 Sequences of commands kept in the project, each a command of its own	保存在项目中的命令序列，每个都是一个命令
 Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	为项目设置一项设置；项目级别优先于用户、工作站和公司级别（project.reopen_last_project 等此计算机的设置除外）
 Sets how cross references are shown (only the given settings) and shows the settings	设置交叉引用的显示方式（仅设置给定的项）并显示设置
@@ -1486,7 +1534,6 @@ Slats: the share of the light they reflect, 0 to less than 1	叶片：其反射�
 Slats: their distance in mm	叶片：其间距，单位 mm
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	叶片：其倾角，单位为度，0 为平放，90 为关闭且外缘向下（负值：外缘向上）
 Slats: their width in mm	叶片：其宽度，单位 mm
-Slot number	插槽编号
 Smallest bend radius in mm	最小弯曲半径 (mm)
 Smallest distance in mm	最小距离，单位 mm
 Smallest distance of holes from the sheet edge	孔到板边的最小距离
@@ -1494,10 +1541,14 @@ Smallest inner radius as a multiple of the thickness	最小内半径为厚度的
 Smallest room kept, m² (default 1; kept with the floor plan)	保留的最小房间，m²（默认 1；随平面图保存）
 Smallest web at cutouts	开孔处最小筋宽
 Smallest web between holes	孔间最小筋宽
+Sort by the new designations; without it everything keeps its place	按新标识排序；否则一切保持原位
 Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	逐层级对方面的标识符排序，或对页方面的代码排序；之后仍可手动移动，不重新编号
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	在分节内按标识对页排序：按页树的层级（无层级时按所有方面）、按页方面代码的定义顺序，然后按页码
+Sorts the pins of a plug once by a criterion; without one by their designations, and the order made by hand is forgotten	按一个条件对插头的插针排序一次；未指定条件时按代号排序，并丢弃手动排定的顺序
+Sorts the terminals of a strip once by a criterion; the levels of a block stay together	按一个条件对端子排的端子排序一次；端子块的各层保持在一起
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	连接的来源：placement（先放置的一端）或 tag_order（设备标识在前的一端）
 Spare terminals at the end of the strip	端子排末端的备用端子
+Splits multi-level terminals of a strip into single terminals side by side	将端子排的多层端子拆分为并排的单层端子
 Springback in percent of the angle	回弹量，以角度的百分比表示
 Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	以逗号分隔的标准，先匹配者优先，如 acme, nfpa；留空：仅 General；名称以小写书写，仅含字母、数字、_ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	在标识（结构和文档类型）与前一页不同的每一页重新开始
@@ -1544,6 +1595,7 @@ Tag new devices by the format (default off: letter & n)	按格式为新设备编
 Tag of the terminal strip, e.g. -X1	端子排的标识符，例如 -X1
 Tags of the devices that move it back	使其后退的设备的标识符
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	接通或工作时使其前进的设备的标识符，以空格分隔；反转的电机使其后退
+Take free numbers from the start on (default); false: go on after the highest number of what is not numbered	从起始值起使用空闲编号（默认）；false：接在未编号部分的最大编号之后
 Take the blind away	移除遮阳帘
 Take the cut lengths over as cable lengths	将下料长度采用为电缆长度
 Take the light distribution away	移除配光
@@ -1570,6 +1622,10 @@ Terminal designation to put it before; without it: at the end	要放在其前面
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	端子代号，或层设在符号上的端子的键 (3@2)
 Terminal designations in strip order, separated by commas	按端子排顺序排列的端子代号，以逗号分隔
 Terminal order, levels, jumpers, spare terminals and accessories	端子顺序、层、跳线、备用端子和附件
+Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)	中性导体的端子或引脚：number（默认）、count（保持不变，并为每个空出一个编号）或 skip（保持不变且不占编号）
+Terminals or pins of a protective conductor: number (default), count or skip, as for n	保护导体的端子或引脚：number（默认）、count 或 skip，含义同 n
+Text after the number	编号后的文本
+Text before the number	编号前的文本
 Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition	list_text_fields 给出的文本字段名称：tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable 或 cable_definition
 Text height in mm (0: fitted to the page)	文字高度（毫米）（0：适应页面）
 Text height in mm (default 3.5)	文本高度 (mm)（默认 3.5）
@@ -1606,6 +1662,7 @@ The cycle time has to be between 1 and 10000 ms	周期时间必须在 1 到 1000
 The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced, harness_item), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	JSON 格式的定义，包含名称 (snake_case) 和标题：root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced, harness_item)、filter、levels (by: structure, type, page_tree, section, panel_layout 或 {\"format\": \"…\"})、leaf (对象标题的格式)、sorts (format, descending)、columns (header, format, width) 和 inputs (name, label, of: 搜索的格式)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	JSON 格式的定义，含名称 (snake_case) 和标题：root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load 或 assembly), filter, each, sorts (format, descending) 和 columns (header, format, width, optional, aggregate, tags, device_links), groups, total，code (list_report_steps 的步骤)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	JSON 格式的定义：root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load 或 assembly), filter, each, sorts (format, descending) 和 columns (header, format, width, optional, aggregate, tags, device_links), groups, total
+The designations the function templates of the parts name, for the terminals or pins that fill them; one without a name stays. Goes before the numbers	部件功能模板为占用它们的端子或引脚指定的标识；模板中未命名的保持不变。优先于编号
 The devices do not fit onto rail {}	设备无法放入导轨 {}
 The devices on the pages get the new structure too (default true)	页面上的设备也获得新结构（默认 true）
 The drawing as DXF text	DXF 文本形式的图纸
@@ -1614,6 +1671,7 @@ The feedback (CSV with header or JSON)	反馈（带标题行的 CSV 或 JSON）
 The fields of its dialog with their values	其对话框的字段及其值
 The file the new revision was read from, to link instead (default: the linked file stays)	读取新版本所用的文件，改为关联该文件（默认：保持关联文件不变）
 The first page number must not be negative	起始页码不能为负数
+The first terminal of a block is on its top level instead of the bottom	端子块的第一个端子位于最上层而不是最下层
 The format xlsx needs a path	xlsx 格式需要路径
 The group to show: its path from an earlier answer (default: the outermost groups)	要显示的组：先前结果中的 path（默认：最外层的组）
 The items of General are the project's own: edit them where they are	General 的项是项目自己的：请在其所在处编辑
@@ -1624,11 +1682,13 @@ The labeling scheme {} is chosen for the export of the markers: after this chang
 The length must not be negative	长度不能为负数
 The lengths for one, two and three holding tabs must not fall	一个、两个和三个连接点的长度不能依次减小
 The library items of the project with their IDs and content hashes	项目的库条目及其 ID 和内容散列
+The line needs a start and an end point	该线需要起点和终点
 The line of a crossing is vertical or horizontal, not {}	交叉的直线为 vertical 或 horizontal，而不是 {}
 The linked file, relative to the project folder or absolute	关联文件，相对于项目文件夹或绝对路径
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	房间天花板上的灯具保留并与阵列一起发光；不选：阵列取代它们
 The machine makes its holes and cutouts (false: they are left out of the drilling pattern and the programs)	机器加工其孔和开孔（false：不计入钻孔图和程序）
 The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	宏或包含它的宏库（JSON）；没有参数的宏需要它，因为项目不保留这种宏
+The main terminals divide the strip into areas with parts of their own (default); false: the strip is one device with its own parts	主端子将端子排划分为各有部件的区域（默认）；false：端子排是一个带自己部件的设备
 The message text, kept for the list of accepted messages	消息文本，保留用于已接受消息列表
 The name must not be empty	名称不能为空
 The name of a report definition must be snake_case: {}	报表定义的名称必须为 snake_case：{}
@@ -1641,6 +1701,7 @@ The numbers given begin again elsewhere: leave restart out, or number all parts 
 The ordered standards of the project that library items are looked up in, first match down to General	项目中查找库项的有序标准，从第一个匹配直到 General
 The pages do not use the aspect {}	页未使用方面 {}
 The pages to move (names separated by commas)	要移动的页面（名称以逗号分隔）
+The pieces would lie on one another: give dx or dy	各部分会相互重叠：请指定 dx 或 dy
 The plinth height must not be negative	底座高度不能为负数
 The plot frame {} is in use	图框 {} 正在使用中
 The plot frame {} is used by the pages {}: after this change no standard of the project would have it	图框 {} 被页 {} 使用：此更改后项目的标准中将不再有它
@@ -1761,6 +1822,7 @@ Unknown door hinge: {}	未知的铰链侧：{}
 Unknown door leaves: {}	未知的门扇：{}
 Unknown earth electrode: {}	未知接地极：{}
 Unknown earthing system: {}	未知接地系统：{}
+Unknown extent {}: net, signal or potential	未知范围 {}：net、signal 或 potential
 Unknown face {}	未知面 {}
 Unknown fastening: {}	未知紧固方式：{}
 Unknown field object: {}	未知现场对象：{}
@@ -1882,8 +1944,10 @@ Write the table to this file: an Excel workbook when its name ends in .xlsx, els
 Writes the text of a prompt of list_prompts for the project	为项目写出 list_prompts 中某个提示词的文本
 X of the point in mm from the left of the enclosure	点的 X，单位 mm，从机柜左侧起
 X position in mm	X 位置 (mm)
+X position of the first piece in mm	第一个部分的 X 位置，单位 mm
 Y of the point in mm from the top of the enclosure	点的 Y，单位 mm，从机柜顶部起
 Y position in mm (downwards)	Y 位置 (mm)（向下）
+Y position of the first piece in mm (downwards)	第一个部分的 Y 位置，单位 mm（向下）
 \"{}\" is no corner: two numbers with a comma, e.g. 60,40	“{}”不是角：用逗号分隔的两个数字，例如 60,40
 along needs the side auto	along 需要侧为 auto
 any, wires, cables or tubes	any、wires、cables 或 tubes
@@ -1896,6 +1960,8 @@ compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or 
 connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection（一个连接的所有导线使用一个编号）或 wire（两个连接点之间的每根导线都有自己的编号）
 controller, io_device, drive, hmi or other	controller、io_device、drive、hmi 或 other
 copper or aluminium	copper 或 aluminium
+designation (default), page (page by page, left to right), cable (by the cables and their cores) or numeric (by the first number)	designation（默认）、page（逐页，从左到右）、cable（按电缆及其芯线）或 numeric（按第一个数字）
+designation (forgets the order made by hand), page (page by page, left to right), cable (by the external cables and their cores), jumper (the terminals of a jumper side by side) or numeric (by the first number)	designation（丢弃手动排定的顺序）、page（逐页，从左到右）、cable（按外部电缆及其芯线）、jumper（同一跳线的端子并排放置）或 numeric（按第一个数字）
 device (default), position, cross_section or number	device（默认）、position、cross_section 或 number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection 或 inspection_data
 drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn（默认）：给定的长度；free：所在空闲空间的长度；neighbour：同方向最近的导轨、线槽或母线系统的长度，相邻时取其两端
@@ -1921,6 +1987,7 @@ limit must be at least 1 and offset at least 0	limit 必须至少为 1，offset 
 main (default), supplementary or functional	main（默认）, supplementary 或 functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm、in（小数英寸）或 fraction（带分数的英寸，精确到 1/16）
 mounted, problem or open	mounted, problem 或 open
+net, signal or potential (default)	net、signal 或 potential（默认）
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond 或 accessory
 none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none（默认）、manufacturer、product_group、设备的 structure 或 location，或部件或设备属性的键 (part.supplier)；多个层级用逗号分隔，最外层在前 (location,manufacturer)
 numbers or letters	numbers 或 letters

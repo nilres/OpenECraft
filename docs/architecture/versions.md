@@ -125,6 +125,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 
 - The outline of a device box that is no rectangle and its texts in the scale of the page (`SymbolInst::outline`, `scale_texts`, F04.5).
 - The mark of a symbol whose tag was adopted from its neighbour (`SymbolInst::adopted`, F04.4); without it the tag counts as typed.
+- Where a function looks for the tag it adopts (built-in property 568, `function.tag_search_direction`, F04.4); 0.1.8 keeps the value and does not read it.
 - A retired symbol (`UserSymbol::retired`, F05.4).
 - The functions a project keeps unplaced with their data (`ModelOptions::unplaced`, F04.12).
 
@@ -150,17 +151,29 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The definition of a plug and the plug pins a part of a device is on (`PlugData::definition`, `PartRef::pins`, F08.15).
 - The reports a terminal strip is left out of (`StripData::left_out`, F08.1).
 - The side of those pins (`PartRef::side`, F08.17).
+- The terminals drawn open (`SymbolInst::opened`, F08.8).
+- A further placement that is a piece of a distributed terminal (`SymbolInst::piece`, F08.9); 0.1.8 would also take the wires at a piece for open.
+- The numbering schemes of terminals and pins (`Project::member_numberings`, F08.13), a library kind of their own (folder layout 34, archive version 25).
+- The main terminals of a strip with the parts of their areas (`SymbolInst::area_start`, `area_part`, `StripData::no_main_terminals`, F08.5).
+- The designation a function template of a part gives the terminal that fills it (`FunctionTemplate::designation`, F08.13).
+- The stripping length and the tightening torque of a connection point (`ConnectionPoint::strip`, `min_torque`, `max_torque`, F06.15).
 
 **Connections and potentials**
 
 - The wire type, the part and the length a connection definition point gives (`ConnDef::wire_type`, `part`, `length`, F06.6).
+- A connection definition point can be for the wire number only (`ConnDef::number_only`, F06.5).
 - The wire type and the part of a potential and of the wire defaults, and the part of a connection class (`PotentialDef::wire_type`, `part`, `WireDefaults::wire_type`, `part`, `ConnectionClass::part`, F06.4).
 - Whether the wire defaults pass on through the potentials (`WireDefaults::through_potentials`, F06.4).
+- The wiring order of a net at a definition point on it (`ConnDef::order`, `star`, F06.13).
+- The rules for the wiring order of the nets (`WireSettings::wiring_rules`, F06.13) and whether an order was worked out by them (`ConnDef::worked_out`, F06.13).
+- The wiring order of every net a release keeps (`Revision::wiring`, F06.13).
+- The frequency of a potential and its counter potentials (`PotentialDef::frequency`, `counters`, F06.12).
 
 **Cables and routes**
 
 - The place of the texts of a cable definition line and the properties it shows (`CableDef::text_offset`, `shown`, [#2762](https://github.com/nilres/OpenECraft/issues/2762)).
 - The place of its shield (`CableDef::shield_offset`, [#2749](https://github.com/nilres/OpenECraft/issues/2749)).
+- The name of a drawn shield (`CableDef::shield_name`, F09.2).
 - The shield a cable shield symbol connects (`SymbolInst::shield`, [#2749](https://github.com/nilres/OpenECraft/issues/2749)).
 - The function text of a cable and its cores with cross-section (built-in properties 551 and 552, `cable.function_text`, `cable.size`, [#2762](https://github.com/nilres/OpenECraft/issues/2762)).
 - How the routes laid by hand lie (`RouteRule::way`).
@@ -193,7 +206,11 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The workflow bundles and the comparison and import scheme a project uses (`Project::scheme_bundles`, roadmap 2.53).
 - A filter of a report form can be negated or switched off (`RowFilter::negated`, `inactive`, F14.4); 0.1.8 would apply such a filter the plain way round and drop them on a save.
 - The columns of a report form that start a new page when their value changes (`ReportForm::new_page`, F14.4).
+- What an import of a project left out (the record `import_report` of `Project::import_sources`, roadmap 4.1); 0.1.8 keeps the record and does not show it.
 - A page can show the report *Cutout legend* (`ReportKind::CutoutLegend`, F26.7); 0.1.8 cannot read it.
+- A page can show the reports *Assembly overview* and *PLC card overview* (`ReportKind::AssemblyOverview`, `PlcCardOverview`, F14.1); 0.1.8 cannot read it.
+- A page can show the report *Title page* (`ReportKind::TitlePage`, F14.1); 0.1.8 cannot read it.
+- A page can show the report *Placed macros* (`ReportKind::PlacedMacros`, F14.1); 0.1.8 cannot read it.
 - A page can show the report *Connection tracking* (`ReportKind::ConnectionTracking`, F14.2); 0.1.8 cannot read it.
 - The position numbers of the bill of materials (`Project::bill_numbers`, F13.13).
 

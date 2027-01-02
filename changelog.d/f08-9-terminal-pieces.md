@@ -1,0 +1,1 @@
+- **Terminals drawn in pieces:** *Place in another representation* draws a terminal once more on any schematic page. The piece is wired there and joined to the terminal; the strip, the reports and the bill of materials have one terminal with the devices at all its pieces, and cross references lead between them (`place_function`, `pieces` of `get_strip`).

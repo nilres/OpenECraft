@@ -60,6 +60,7 @@ pub mod insert_center_ui;
 pub mod adapt_ui;
 pub mod navigator;
 pub mod plc_pane;
+pub mod member_numbers_ui;
 pub mod strips_pane;
 pub mod pane_views;
 pub mod unplaced_pane;

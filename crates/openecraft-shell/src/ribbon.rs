@@ -210,7 +210,7 @@ pub static TABS: &[Tab] = &[
             g("numbering", tr_const!("Numbering"), &[L(C::WireNumbering)]),
             g("ends", tr_const!("Source and target"), &[L(C::ExchangeConnectionEnds)]),
             g("cables", tr_const!("Cables"), &[L(C::CableEditor), L(C::GenerateCables), S(C::RenameCable), S(C::AlignCoreLabels)]),
-            g("potentials", tr_const!("Potentials"), &[L(C::Potentials), L(C::ConnectionClasses)]),
+            g("potentials", tr_const!("Potentials"), &[L(C::Potentials), L(C::ConnectionClasses), S(C::TrackNet), S(C::TrackSignal), S(C::TrackPotential)]),
             g("harnesses", tr_const!("Harnesses"), &[L(C::Harnesses), S(C::HarnessesPane)]),
             g("field", tr_const!("Field wiring"), &[L(C::FieldWiring)]),
             g("marking", tr_const!("Marking"), &[L(C::Marking)]),
