@@ -714,7 +714,6 @@ Copies the selection several times; devices get new tags, terminals new numbers.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Kopieert de symbolen van de plug-ins naar de projectbibliotheek, waar het Invoegcentrum ze aanbiedt; het project tekent ze daarna zonder de plug-ins
 Copies to {}	Kopieert naar {}
 Copper busbar system: click start and end point	Koperen stroomrailsysteem: klik op begin- en eindpunt
-Copy	Kopiëren
 Copy / cut / paste (devices get new tags)	Kopiëren / knippen / plakken (apparaten krijgen nieuwe aanduidingen)
 Copy as a new machine	Kopiëren als nieuwe machine
 Copy as new	Als nieuw kopiëren
@@ -2370,7 +2369,6 @@ Parts store	Artikelbestand
 Parts with functions: the device gets the part, its first function is placed.	Artikelen met functies: het apparaat krijgt het artikel, de eerste functie wordt geplaatst.
 Parts without a device ({})	Artikelen zonder apparaat ({})
 Parts: {}	Artikelen: {}
-Paste	Plakken
 Paste pages adapted	Pagina's aangepast plakken
 Paste pages adapted…	Pagina's aangepast plakken…
 Paste rows	Rijen plakken

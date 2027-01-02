@@ -714,7 +714,6 @@ Copies the selection several times; devices get new tags, terminals new numbers.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Kopierer plugins' symboler til projektbiblioteket, hvor Indsætningscenter tilbyder dem; projektet tegner dem derefter uden plugins
 Copies to {}	Kopierer til {}
 Copper busbar system: click start and end point	Kobbersamleskinnesystem: Klik på start- og slutpunkt
-Copy	Kopiér
 Copy / cut / paste (devices get new tags)	Kopiér / klip / sæt ind (enheder får nye mærkninger)
 Copy as a new machine	Kopiér som ny maskine
 Copy as new	Kopiér som ny
@@ -2370,7 +2369,6 @@ Parts store	Artikellager
 Parts with functions: the device gets the part, its first function is placed.	Artikler med funktioner: enheden får artiklen, dens første funktion placeres.
 Parts without a device ({})	Artikler uden enhed ({})
 Parts: {}	Artikler: {}
-Paste	Sæt ind
 Paste pages adapted	Indsæt sider tilpasset
 Paste pages adapted…	Indsæt sider tilpasset…
 Paste rows	Indsæt rækker

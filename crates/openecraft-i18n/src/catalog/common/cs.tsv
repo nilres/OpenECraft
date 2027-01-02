@@ -159,6 +159,7 @@ Controller	Řídicí systém
 Cooling	Chlazení
 Copper	Měď
 Copper bars	Měděné přípojnice
+Copy	Kopírovat
 Core	Žíla
 Cores	Žíly
 Corner	Roh
@@ -683,6 +684,7 @@ Parts	Artikly
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikly (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	Vyhovuje
 Password	Heslo
+Paste	Vložit ze schránky
 Phase sequence	Sled fází
 Phases	Fáze
 Phone	Telefon

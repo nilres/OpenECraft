@@ -696,7 +696,6 @@ Copies the selection several times; devices get new tags, terminals new numbers.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	プラグインのシンボルをプロジェクトライブラリにコピーし、挿入センターで提供します。以降、プロジェクトはプラグインなしで描画します
 Copies to {}	{} へコピーします
 Copper busbar system: click start and end point	銅ブスバーシステム: 始点と終点をクリック
-Copy	コピー
 Copy / cut / paste (devices get new tags)	コピー / 切り取り / 貼り付け (デバイスには新しいタグが付きます)
 Copy as a new machine	新しい機械としてコピー
 Copy as new	新規としてコピー
@@ -2305,7 +2304,6 @@ Parts store	部品ストア
 Parts with functions: the device gets the part, its first function is placed.	機能付きの部品: デバイスに部品が割り当てられ、最初の機能が配置されます。
 Parts without a device ({})	デバイスのない部品 ({})
 Parts: {}	部品: {}
-Paste	貼り付け
 Paste pages adapted	ページを調整して貼り付け
 Paste pages adapted…	ページを調整して貼り付け…
 Paste rows	行を貼り付け

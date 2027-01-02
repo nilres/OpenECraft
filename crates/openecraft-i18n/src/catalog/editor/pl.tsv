@@ -714,7 +714,6 @@ Copies the selection several times; devices get new tags, terminals new numbers.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Kopiuje symbole wtyczek do biblioteki projektu, gdzie oferuje je Centrum wstawiania; projekt rysuje je potem bez wtyczek
 Copies to {}	Kopiuje do {}
 Copper busbar system: click start and end point	Miedziany system szyn zbiorczych: kliknij punkt początkowy i końcowy
-Copy	Kopiuj
 Copy / cut / paste (devices get new tags)	Kopiuj / wytnij / wklej (urządzenia otrzymują nowe oznaczenia)
 Copy as a new machine	Kopiuj jako nową maszynę
 Copy as new	Kopiuj jako nowy
@@ -2371,7 +2370,6 @@ Parts store	Baza artykułów
 Parts with functions: the device gets the part, its first function is placed.	Artykuły z funkcjami: urządzenie otrzymuje artykuł, a jego pierwsza funkcja zostaje umieszczona.
 Parts without a device ({})	Artykuły bez urządzenia ({})
 Parts: {}	Artykuły: {}
-Paste	Wklej
 Paste pages adapted	Wklej strony z dostosowaniem
 Paste pages adapted…	Wklej strony z dostosowaniem…
 Paste rows	Wklej wiersze

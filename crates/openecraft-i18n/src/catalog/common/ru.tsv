@@ -159,6 +159,7 @@ Controller	Контроллер
 Cooling	Охлаждение
 Copper	Медь
 Copper bars	Медные шины
+Copy	Копировать
 Core	Жила
 Cores	Жилы
 Corner	Угол
@@ -683,6 +684,7 @@ Parts	Изделия
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Изделия (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	Пройдено
 Password	Пароль
+Paste	Вставить из буфера
 Phase sequence	Чередование фаз
 Phases	Фазы
 Phone	Телефон

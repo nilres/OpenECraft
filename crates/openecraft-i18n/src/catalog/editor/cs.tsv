@@ -713,7 +713,6 @@ Copies the selection several times; devices get new tags, terminals new numbers.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Zkopíruje symboly pluginů do knihovny projektu, kde je nabízí Centrum vkládání; projekt je pak kreslí bez pluginů
 Copies to {}	Zkopíruje do {}
 Copper busbar system: click start and end point	Měděný přípojnicový systém: klikněte na počáteční a koncový bod
-Copy	Kopírovat
 Copy / cut / paste (devices get new tags)	Kopírovat / vyjmout / vložit (přístroje dostanou nová označení)
 Copy as a new machine	Kopírovat jako nový stroj
 Copy as new	Kopírovat jako nové
@@ -2369,7 +2368,6 @@ Parts store	Kmen artiklů
 Parts with functions: the device gets the part, its first function is placed.	Artikly s funkcemi: přístroj dostane artikl, jeho první funkce se umístí.
 Parts without a device ({})	Artikly bez přístroje ({})
 Parts: {}	Artikly: {}
-Paste	Vložit ze schránky
 Paste pages adapted	Vložit stránky s úpravou
 Paste pages adapted…	Vložit stránky s úpravou…
 Paste rows	Vložit řádky

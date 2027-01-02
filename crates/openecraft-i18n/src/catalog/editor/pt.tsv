@@ -713,7 +713,6 @@ Copies the selection several times; devices get new tags, terminals new numbers.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Copia os símbolos dos plug-ins para a biblioteca do projeto, onde a Central de inserção os oferece; o projeto passa a desenhá-los sem os plug-ins
 Copies to {}	Copia para {}
 Copper busbar system: click start and end point	Sistema de barramentos de cobre: clique no ponto inicial e no ponto final
-Copy	Copiar
 Copy / cut / paste (devices get new tags)	Copiar / recortar / colar (os dispositivos recebem novos identificadores)
 Copy as a new machine	Copiar como nova máquina
 Copy as new	Copiar como novo
@@ -2369,7 +2368,6 @@ Parts store	Cadastro de peças
 Parts with functions: the device gets the part, its first function is placed.	Peças com funções: o dispositivo recebe a peça e sua primeira função é posicionada.
 Parts without a device ({})	Peças sem dispositivo ({})
 Parts: {}	Peças: {}
-Paste	Colar
 Paste pages adapted	Colar páginas adaptadas
 Paste pages adapted…	Colar páginas adaptadas…
 Paste rows	Colar linhas

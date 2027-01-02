@@ -367,6 +367,7 @@ Only catalogs without parts can be deleted	Nur Kataloge ohne Artikel können gel
 Only empty catalogs can be deleted	Nur leere Kataloge können gelöscht werden	Seuls les catalogues vides peuvent être supprimés	Solo se pueden eliminar catálogos vacíos
 Only local accounts	Nur lokale Konten	Comptes locaux uniquement	Solo cuentas locales
 Only their members sign in; empty: all users	Nur ihre Mitglieder melden sich an; leer: alle Benutzer	Seuls leurs membres se connectent ; vide : tous les utilisateurs	Solo sus miembros inician sesión; vacío: todos los usuarios
+Open a saved part without changes to take the data from and check the parts that get them	Einen gespeicherten Artikel ohne Änderungen öffnen, dessen Daten genommen werden, und die Artikel anhaken, die sie bekommen	Ouvrez un article enregistré sans modifications dont reprendre les données et cochez les articles qui les reçoivent	Abra un artículo guardado sin cambios del que tomar los datos y marque los artículos que los reciben
 Open sessions	Offene Sitzungen	Sessions ouvertes	Sesiones abiertas
 Open sessions: {}	Offene Sitzungen: {}	Sessions ouvertes : {}	Sesiones abiertas: {}
 OpenECraft data portal	OpenECraft Data Portal	Portail de données OpenECraft	Portal de datos de OpenECraft
@@ -762,6 +763,7 @@ unchanged if empty	unverändert, wenn leer	inchangé si vide	sin cambios si est�
 unexpected answer: {}	unerwartete Antwort: {}	réponse inattendue : {}	respuesta inesperada: {}
 you	Sie	vous	usted
 {} ({}, {})	{} ({}, {})	{} ({}, {})	{} ({}, {})
+{} checked parts stay as they are: you may not change them.	{} angehakte Artikel bleiben, wie sie sind: Sie dürfen sie nicht ändern.	{} articles cochés restent tels quels : vous n’avez pas le droit de les modifier.	{} artículos marcados quedan como están: no tiene permiso para cambiarlos.
 {} files skipped	{} Dateien übersprungen	{} fichiers ignorés	{} archivos omitidos
 {} has no checksum in SHA256SUMS	{} hat keine Prüfsumme in SHA256SUMS	{} n'a pas de somme de contrôle dans SHA256SUMS	{} no tiene suma de comprobación en SHA256SUMS
 {} imported, {} merged	{} importiert, {} zusammengeführt	{} importés, {} fusionnés	{} importados, {} fusionados
@@ -790,5 +792,3 @@ you	Sie	vous	usted
 ⬆ Upload file…	⬆ Datei hochladen…	⬆ Téléverser un fichier…	⬆ Subir archivo…
 ⬆ Upload parts file (CSV / JSON)…	⬆ Artikeldatei hochladen (CSV / JSON)…	⬆ Envoyer un fichier d'articles (CSV / JSON)…	⬆ Subir archivo de artículos (CSV / JSON)…
 🗑 Delete	🗑 Löschen	🗑 Supprimer	🗑 Eliminar
-Open a saved part without changes to take the data from and check the parts that get them	Einen gespeicherten Artikel ohne Änderungen öffnen, dessen Daten genommen werden, und die Artikel anhaken, die sie bekommen	Ouvrez un article enregistré sans modifications dont reprendre les données et cochez les articles qui les reçoivent	Abra un artículo guardado sin cambios del que tomar los datos y marque los artículos que los reciben
-{} checked parts stay as they are: you may not change them.	{} angehakte Artikel bleiben, wie sie sind: Sie dürfen sie nicht ändern.	{} articles cochés restent tels quels : vous n’avez pas le droit de les modifier.	{} artículos marcados quedan como están: no tiene permiso para cambiarlos.

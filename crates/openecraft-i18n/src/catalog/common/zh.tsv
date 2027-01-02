@@ -154,6 +154,7 @@ Controller	控制器
 Cooling	冷却
 Copper	铜
 Copper bars	铜排
+Copy	复制
 Core	芯线
 Cores	芯线
 Corner	角
@@ -674,6 +675,7 @@ Parts	部件
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	部件 (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	通过
 Password	密码
+Paste	粘贴
 Phase sequence	相序
 Phases	相
 Phone	电话

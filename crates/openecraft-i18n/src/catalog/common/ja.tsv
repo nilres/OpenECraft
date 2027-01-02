@@ -155,6 +155,7 @@ Controller	コントローラー
 Cooling	冷却
 Copper	銅
 Copper bars	銅バー
+Copy	コピー
 Core	心線
 Cores	心線
 Corner	コーナー
@@ -675,6 +676,7 @@ Parts	部品
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	部品 (CSV、JSON、BMEcat、EPLAN XML、EDZ、ZIP)
 Passed	合格
 Password	パスワード
+Paste	貼り付け
 Phase sequence	相順
 Phases	相
 Phone	電話

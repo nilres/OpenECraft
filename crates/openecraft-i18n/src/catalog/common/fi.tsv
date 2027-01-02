@@ -191,6 +191,7 @@ Controller	Ohjain
 Cooling	Jäähdytys
 Copper	Kupari
 Copper bars	Kuparikiskot
+Copy	Kopioi
 Core	Johdin
 Cores	Johtimet
 Corner	Kulma
@@ -807,6 +808,7 @@ Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Osat (CSV, JSON, BMEcat, EPLAN XM
 Parts of the project as saved filters, which exports and reports can be limited to	Projektin osiot tallennettuina suodattimina, joihin viennit ja raportit voidaan rajata
 Passed	Hyväksytty
 Password	Salasana
+Paste	Liitä
 Perpendicular	Kohtisuora
 Phase sequence	Vaihejärjestys
 Phases	Vaiheet

@@ -713,7 +713,6 @@ Copies the selection several times; devices get new tags, terminals new numbers.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Copiază simbolurile pluginurilor în biblioteca proiectului, unde Centrul de inserare le oferă; proiectul le desenează apoi fără pluginuri
 Copies to {}	Copiază în {}
 Copper busbar system: click start and end point	Sistem de bare colectoare din cupru: faceți clic pe punctul de start și pe cel final
-Copy	Copiere
 Copy / cut / paste (devices get new tags)	Copiere / decupare / lipire (dispozitivele primesc identificatori noi)
 Copy as a new machine	Copiază ca mașină nouă
 Copy as new	Copiere ca nou
@@ -2369,7 +2368,6 @@ Parts store	Catalog de articole
 Parts with functions: the device gets the part, its first function is placed.	Articole cu funcții: dispozitivul primește articolul, iar prima sa funcție este plasată.
 Parts without a device ({})	Articole fără dispozitiv ({})
 Parts: {}	Articole: {}
-Paste	Lipire
 Paste pages adapted	Lipire pagini adaptate
 Paste pages adapted…	Lipire pagini adaptate…
 Paste rows	Lipește rânduri

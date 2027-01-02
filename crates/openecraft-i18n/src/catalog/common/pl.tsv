@@ -159,6 +159,7 @@ Controller	Sterownik
 Cooling	Chłodzenie
 Copper	Miedź
 Copper bars	Szyny miedziane
+Copy	Kopiuj
 Core	Żyła
 Cores	Żyły
 Corner	Narożnik
@@ -687,6 +688,7 @@ Parts	Artykuły
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artykuły (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	Pozytywny
 Password	Hasło
+Paste	Wklej
 Phase sequence	Kolejność faz
 Phases	Fazy
 Phone	Telefon
