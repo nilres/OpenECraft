@@ -144,6 +144,7 @@ Accepted messages ({})	승인된 메시지({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	더 이상 발견되지 않는 승인된 메시지는 사라지고 다른 메시지는 그대로 남습니다
 Across flats	맞변 거리
 Active	활성
+Active: a filter that is not active stays in the form and keeps every row	활성: 활성이 아닌 필터는 양식에 남고 모든 행을 표시합니다
 Actuators on the door	도어의 조작부
 Add I/O point texts	I/O 포인트 텍스트 추가
 Add a command	명령 추가
@@ -1480,6 +1481,7 @@ Keep the luminaires on the ceiling	천장의 조명기구를 유지
 Keep the values	값 유지
 Keep this route when recalculating, as long as it is still possible	다시 계산할 때 가능한 한 이 경로를 유지
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	페이지를 그대로 유지합니다: 상호 참조와 탐색기에서의 이동은 대상을 두 번째 페이지에서 엽니다
+Keeps the rows that do not match the filter	필터와 일치하지 않는 행을 표시합니다
 Kept changes	보관된 변경 내용
 Kept in the settings file of the user and used by every project.	사용자의 설정 파일에 저장되며 모든 프로젝트에서 사용됩니다.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	사용자의 설정 파일에 저장됩니다. 프로젝트는 자체 실행 취소 단계 수를 설정할 수 있습니다. 이름과 최근 프로젝트는 이 컴퓨터의 설정입니다.
@@ -1770,6 +1772,7 @@ Names as its author	작성자로 표시된 이름
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	이름: letter(식별 문자), n(카운터), page, column 및 row(장치가 배치되는 위치)를 &로 연결; pad_digits(page, 2)는 페이지 9를 09로 씁니다. n이 없으면 같은 위치의 두 번째 장치는 .2를 받습니다.
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	이름: letter(식별 문자), n(카운터), page, column 및 row(주 기능의 위치)를 &로 연결
 Navigators	탐색기
+Negated	부정
 Neutral exchange file…	중립 교환 파일…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	항상 계산 제외: 고정 부품, 레일 스페이서, 부스바 홀더, 호스와 튜브
 New block	새 블록
@@ -2784,7 +2787,6 @@ Shade every second row	한 줄 걸러 음영
 Share of the capacity kept free for later additions	나중에 추가할 수 있도록 비워 두는 용량 비율
 Share of the working plane that has it	이를 만족하는 작업면의 비율
 Shared project {} – revision {}, user {}	공유 프로젝트 {} – 개정 {}, 사용자 {}
-Shield	차폐
 Shield pigtail	차폐 피그테일
 Shielded	차폐됨
 Shielded analogue cables	차폐된 아날로그 케이블

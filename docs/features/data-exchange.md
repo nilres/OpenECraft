@@ -198,6 +198,23 @@ openecraft-cli -p plant.oec integration_export --connector freecad --path plant.
 openecraft-cli -p plant.oec integration_import --connector freecad --path plant.FCStd --apply
 ```
 
+## Properties of an IFC file
+
+The property sets of an IFC file (`.ifc`, IFC2x3 to IFC4.3), such as a building model of another
+discipline, are read onto the devices of the open project: *File › Import › Import into open project*, on the
+command line and over MCP `import_into --merger ifc_properties`. The import preview shows every change
+first; it is applied as one undo step.
+
+- **Which device:** an element is found by its GlobalId, that of an export of OpenECraft or the one a former
+  import kept, so a device renamed since is found again. Only an unknown ID is matched by the tag or the name of
+  the element (or by the property the parameter `tag` names), and its ID is kept then. No device is created:
+  an element with a tag the project does not have is listed, others are only counted.
+- **Which property:** one of the file fills the property defined in the project with the same name. The
+  parameter `map` assigns others: `Pset_Motor.Efficiency=user.class`, several separated by semicolons.
+- **Values:** single values of the element and of its type, with their units. A number whose unit the file does not
+  state, or that is no SI unit, and a value the property does not accept are listed and not taken. Lists,
+  tables and quantity sets are not read, neither are geometry, spaces and cable routes.
+
 ## Projects of Elektroplanung
 
 Projects of the freeware program *Elektroplanung* (`.epr`) are opened as a project of
