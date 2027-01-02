@@ -2,7 +2,7 @@ use crate::dock::Pane;
 use openecraft_core::placement_ops;
 use openecraft_core::ops::{self, ClipExt};
 use openecraft_i18n::{tr, tr_fmt};
-use super::{App, LeftTab, Pane};
+use super::{App, LeftTab};
 use crate::editor::Tool;
 use openecraft_core::graphics::{self};
 use crate::io::Loaded;
