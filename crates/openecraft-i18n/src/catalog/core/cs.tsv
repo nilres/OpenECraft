@@ -530,8 +530,6 @@ Cutout legend	Legenda výřezů
 Cylinder	Válec
 Cylinder, double-acting	Válec, dvojčinný
 Cylinder, single-acting	Válec, jednočinný
-DC +	DC +
-DC -	DC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	Stejnosměrné řídicí obvody by měly být modré (IEC 60204-1, 13.2.4)
 DC/DC converter	Měnič DC/DC
 DGP {}	DGP {}
@@ -843,7 +841,6 @@ Fork terminal	Vidlicové oko
 Form of the report {}: nothing fills in the placeholder {}	Formulář sestavy {}: zástupný symbol {} nic nevyplňuje
 Form of the report {}: the report has no column {}	Formulář sestavy {}: sestava nemá sloupec {}
 Form {}	Forma {}
-Format (placeholders)	Formát (zástupné symboly)
 Forms documentation	Dokumentace formulářů
 Foundation earth electrode	Základový zemnič
 Frame size	Konstrukční velikost
@@ -1431,7 +1428,6 @@ Nesting level	Úroveň vnoření
 Net {}	Síť {}
 Nets	Sítě
 Network (m)	Síť (m)
-Neutral (N)	Střední vodič (N)
 Neutral and protective conductors identified	Nulové a ochranné vodiče označeny
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Střední vodiče musí být světle modré (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Nový vlastní bod prohlídky
@@ -1559,9 +1555,7 @@ Ohmmeter	Ohmmetr
 Oil resistant	Odolný proti oleji
 On another computer, not looked at	Na jiném počítači, nezkoumáno
 One number per block	Jedno číslo na blok
-One number per connection (shared by its wires)	Jedno číslo na spojení (společné pro jeho vodiče)
 One number per designation	Jedno číslo na označení
-One number per wire (between two connection points)	Jedno číslo na vodič (mezi dvěma přípojnými body)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Jedna stránka schématu s potenciály +24V / 0V, tlačítky, přepínačem, kontrolkami a pojistkou; díly a kusovník.
 One schematic page, the potentials of IEC 60204-1	Jedna stránka schématu, potenciály podle IEC 60204-1
 One-way flow control valve	Jednosměrný škrticí ventil
@@ -1683,7 +1677,6 @@ Pack downwards	Srazit dolů
 Pack to the left	Srazit doleva
 Pack to the right	Srazit doprava
 Pack upwards	Srazit nahoru
-Page / column (3.4.1)	Stránka / sloupec (3.4.1)
 Page by page	Stránka po stránce
 Page designation	Označení stránky
 Page designation (=A1+CAB1&EFS)	Označení stránky (=A1+CAB1&EFS)
@@ -1752,7 +1745,6 @@ Per manufacturer	Pro každého výrobce
 Per product group	Pro každou skupinu produktů
 Performance level (PL)	Úroveň vlastností (PL)
 Permitted (s)	Přípustné (s)
-Phase (L)	Fázový vodič (L)
 Phase meter	Fázoměr
 Phase unbalance {} % above {} %	Nesymetrie fází {} % nad {} %
 Phase {}	Fáze {}
@@ -1832,7 +1824,6 @@ Potential L3	Potenciál L3
 Potential N	Potenciál N
 Potential PE	Potenciál PE
 Potential definitions	Definice potenciálů
-Potential name (L1, +24V, otherwise counted)	Název potenciálu (L1, +24V, jinak číslovaný)
 Potential {} defined {} times	Potenciál {} je definován {}krát
 Potentials / Connectors	Potenciály / konektory
 Potentials, interruption points	Potenciály, body přerušení
@@ -1908,7 +1899,6 @@ Protective conductor {} with wire colour {} (must be GNYE)	Ochranný vodič {} s
 Protective conductors must be green-yellow (IEC 60204-1, 13.2.2)	Ochranné vodiče musí být zelenožluté (IEC 60204-1, 13.2.2)
 Protective devices	Ochranné přístroje
 Protective earth	Ochranné uzemnění
-Protective earth (PE)	Ochranný vodič (PE)
 Protective earth terminal	Svorka ochranného vodiče
 Protective hose	Ochranná hadice
 Protective, earthing and bonding conductors present and adequate	Ochranné, uzemňovací a pospojovací vodiče přítomny a vyhovující
@@ -2187,7 +2177,6 @@ Sensor and measurement	Senzorika a měření
 Sensor, measuring transducer	Snímač, měřicí převodník
 Sensors	Senzory
 Separator of the fields: semicolon (default), comma or tab	Oddělovač polí: semicolon (středník, výchozí), comma (čárka) nebo tab (tabulátor)
-Sequential (1, 2, 3 …)	Průběžně (1, 2, 3 …)
 Serial number	Sériové číslo
 Service unit	Jednotka úpravy vzduchu
 Service unit (filter, regulator, lubricator)	Úpravná jednotka (filtr, regulátor, maznice)
@@ -2220,7 +2209,6 @@ Shut-off valve	Uzavírací ventil
 Side of the connection point designations	Strana označení přípojných bodů
 Side panel	Bočnice
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
-Signal	Signál
 Signal and operating devices	Signalizační a ovládací přístroje
 Signal devices	Signalizační přístroje
 Signal name	Název signálu
@@ -2494,10 +2482,12 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	Konfigurace není objekt JSON
 The connection point at {} has no name.	Přípojný bod na {} nemá název.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Dopravník po prvním uvolnění: uvolněná a uzamčená revize, od té doby označené změny, komentáře z kontroly s červenými značkami, žádost o změnu, revize B ve schvalovacím procesu a základní stav k porovnání.
+The coordinates of the drawing are too large for a macro	Souřadnice výkresu jsou pro makro příliš velké
 The coordinates of the reference point must be numbers	Souřadnice referenčního bodu musí být čísla
 The coordinates of the reference point {} are not valid	Souřadnice referenčního bodu {} nejsou platné
 The corner radius is at most half the short side: {} mm	Poloměr rohu je nejvýše polovina kratší strany: {} mm
 The corners of the plot boundary must be numbers	Rohy hranice pozemku musí být čísla
+The counter has at most 9 digits	Čítač má nejvýše 9 číslic
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Denní světlo pozemku je nastaveno na okamžik a jeho vztažný bod nemá zeměpisnou šířku a délku: slunce nelze umístit
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Ukázkový projekt: vstupy a výstupy PLC, rozmístění skříně s lištami, kabelovými žlaby a přístroji ve dveřích, svazek dveří a kabel motoru.
 The device pages have the property {} twice	Stránky přístrojů mají vlastnost {} dvakrát
@@ -2586,6 +2576,7 @@ The number of the simulation step is too large: {}	Číslo v kroku simulace je p
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Schéma číslování zvolené pro index revize už není v žádné normě projektu a neplatí: zvolte jiné, nebo obnovte jeho soubor
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Schéma číslování druhu {} pochází z normy {}, níže v seznamu než {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schéma číslování druhu {} pochází z normy {}: chcete-li změnit schéma projektu, odeberte je z normy nebo odeberte normu ze seznamu
+The numbering scheme of wires and devices {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schéma číslování vodičů a přístrojů {} pochází z normy {}: chcete-li změnit schéma projektu, odeberte ho z normy nebo vyřaďte normu ze seznamu
 The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schéma číslování {} pochází z normy {}: chcete-li změnit schéma projektu, odeberte ho z normy nebo vyřaďte normu ze seznamu
 The operation journal cannot be written ({}): {}	Deník operací nelze zapsat ({}): {}
 The operation journal stopped: its lines are not written	Deník operací se zastavil: jeho řádky se nezapisují
@@ -2669,6 +2660,7 @@ The row has no quantity	Řádek nemá množství
 The row is for the part {}, the project has {} there	Řádek je pro artikl {}, projekt tam má {}
 The rows of the part have different position numbers: {}	Řádky artiklu mají různá čísla pozic: {}
 The scale must be greater than 0	Měřítko musí být větší než 0
+The scheme {} holds no settings of wires or devices, only a filter	Schéma {} neobsahuje nastavení vodičů ani přístrojů, jen filtr
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Sekce [mill_lift] musí nástroj zvednout na řádku před {x} a {y} a spustit na řádku za nimi
 The section [{}] needs the placeholders {}	Sekce [{}] potřebuje zástupné symboly {}
 The section needs a name	Oddíl potřebuje název

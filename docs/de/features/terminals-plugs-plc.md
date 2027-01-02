@@ -80,7 +80,7 @@ von ihnen steht daher in der Verbindungsliste als diese Brücke und wird nicht v
 abgelängt oder beschriftet, und eine Kette von Betriebsmitteln bekommt keinen zweiten
 Draht zu ihnen; eine Kabelader bleibt eine Ader. Ein Draht zwischen zwei Klemmen einer Leiste (eine Drahtbrücke oder eine Linie ohne Brücke) wird verdrahtet: Er steht mit seiner Länge in der Verdrahtungs-Checkliste, als Verbindung innerhalb der Leiste, die nicht durch die Kanäle gelegt wird. Befehle:
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_terminal_part`, `set_jumper_kind`, `jumpers_from_drawing`, `set_strip`,
-`move_terminal`, `set_terminals_open`, `move_terminals`, `sort_strip`, `join_terminals`, `split_terminals`, `optimize_terminals`, `set_main_terminals`, `set_area_part`, `list_area_parts`, `number_terminals`, `list_member_numberings`, `set_member_numbering`, `renumber_strip`, `renumber_jumpers`.
+`move_terminal`, `set_terminals_open`, `swap_terminal_sides`, `move_terminals`, `sort_strip`, `join_terminals`, `split_terminals`, `optimize_terminals`, `set_main_terminals`, `set_area_part`, `list_area_parts`, `number_terminals`, `list_member_numberings`, `set_member_numbering`, `renumber_strip`, `renumber_jumpers`.
 
 **Brücken aus der Zeichnung** (Leistenfenster, *Zwischen Klemmen gezeichnete Linien*): Eine Linie zwischen zwei Klemmen einer Leiste, die nebeneinander auf einer Etage stehen und denselben Artikel haben, wird mit *Linien zu Brücken machen* eine Sattelbrücke, eine Steckbrücke oder eine Sammelschiene (`jumpers_from_drawing`). Das Fenster nennt jede Linie, die ein Draht bleibt, und warum: andere Klemmen oder ein Abschlussdeckel dazwischen, verschiedene Etagen, verschiedene Artikel oder eine Klemme, die diese Art Brücke nicht aufnimmt. Die Linien bleiben in der Zeichnung und werden dann als diese Brücke geführt.
 
@@ -170,6 +170,12 @@ Option eingeschaltet und bevor die Verbindungen neu nummeriert wurden.
 Klemme ist im Klemmenplan und in den Klemmenverbindungen die externe. Bei einer Leiste, die
 zwischen den Geräten des Schaltschranks darüber und dem Feld darunter gezeichnet ist, ist es die
 untere.
+
+**Seiten von Klemmen tauschen** (Leistenfenster, *Seiten tauschen* für die markierten Zeilen;
+`swap_terminal_sides`): die externe und die interne Seite dieser Klemmen liegen umgekehrt, als ihre
+Leiste es sagt, z. B. bei einer Klemme, deren Feldkabel von der anderen Seite kommt. Der
+Klemmenplan, der Klemmenanschlussplan und die Reihenfolge nach externen Kabeln folgen, und das
+Fenster kennzeichnet eine solche Klemme. Ein zweites Mal macht es rückgängig; die Zeichnung bleibt.
 
 **Anschlussbezeichnungen** einer Klemme (z. B. `a` / `b`, `a` … `d` an der Klemme mit
 vier Anschlusspunkten) werden in *Eigenschaften › Anschlusspunkte* eingetragen und an den

@@ -615,6 +615,18 @@ d'interrogation (`-K1?`) et ne consomme aucun numéro. La numérotation des appa
 autres repères. D'ici là, le contrôle `open_tags` les nomme, ainsi que les câbles avec un tel
 repère. Commandes : `copy_items` avec `tags` `later`, `renumber_devices` avec `only_open`.
 
+*Repères des appareils…* fixe pour le projet ce que *Coller* et *Copie multiple…* font des appareils qu'il a
+déjà : de nouveaux repères (par défaut), garder les repères, ou des repères à numéroter plus tard. *Coller avec de
+nouveaux repères* et les deux commandes ci-dessus passent avant ce réglage. Commandes : `device_tags` avec `paste` ;
+`copy_items` sans `tags` le suit. Les macros ne le suivent pas : leurs appareils reçoivent toujours de
+nouveaux repères.
+
+La même boîte de dialogue désactive la numérotation automatique de groupes d'appareils : appareils généraux, appareils
+fluidiques, boîtes d'appareil, borniers, connecteurs et cartes API. Un appareil d'un tel groupe garde son repère lors
+du collage et en reçoit un à numéroter plus tard (`-K1?`) lors du placement. *Coller avec de nouveaux repères* et les
+repères choisis dans une commande passent avant. Commande : `device_tags` avec `not_numbered`
+(`general`, `fluid`, `boxes`, `terminals`, `plugs`, `plc`).
+
 ## Textes
 
 Textes libres avec rotation (0 … 359°, par exemple lisibles vers le haut le long d'un
