@@ -450,6 +450,7 @@ Bridge rectifier block	Brückengleichrichter (Block)	Pont redresseur (bloc)	Puen
 Bridge rectifier, form B	Brückengleichrichter, Form B	Pont redresseur, forme B	Puente rectificador, forma B
 Bridge rectifier, form C	Brückengleichrichter, Form C	Pont redresseur, forme C	Puente rectificador, forma C
 Bridge rectifier, form D	Brückengleichrichter, Form D	Pont redresseur, forme D	Puente rectificador, forma D
+Brought forward	Übertrag von der vorigen Seite	Report	Suma anterior
 Buffer tank with four nozzles	Pufferspeicher mit vier Anschlüssen	Ballon tampon à quatre piquages	Depósito de inercia con cuatro conexiones
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Die Grundrisse der Blätter als Gebäude mit Ebenen und Räumen im Layout aufbauen, mit ihren Türen und Geräten; ein solches Blatt wird die Installationsplanseite seiner Ebene	Construire les plans des feuilles comme un bâtiment avec niveaux et salles dans l'espace de montage, avec leurs portes et appareils ; une telle feuille devient la page de plan d'installation de son niveau	Construir los planos de las hojas como un edificio con niveles y salas en el espacio de montaje, con sus puertas y aparatos; una hoja así pasa a ser la página de plano de instalación de su nivel
 Building (levels and rooms as locations)	Gebäude (Geschosse und Räume als Orte)	Bâtiment (niveaux et pièces comme emplacements)	Edificio (plantas y salas como ubicaciones)
@@ -571,6 +572,7 @@ Capacitor	Kondensator	Condensateur	Condensador
 Capacitor (NFPA)	Kondensator (NFPA)	Condensateur (NFPA)	Condensador (NFPA)
 Capacitor, polarized	Kondensator, gepolt	Condensateur polarisé	Condensador polarizado
 Card supply	Kartenversorgung	Alimentation de carte	Alimentación de tarjeta
+Carried forward	Übertrag	À reporter	Suma y sigue
 Category tree of the part browser	Kategoriebaum der Artikelauswahl	Arborescence des catégories de l'explorateur d'articles	Árbol de categorías del explorador de artículos
 Ceiling	Decke	Plafond	Techo
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Zelltemperaturen: {} °C (U max), {} °C (U mittel), {} °C (U min)	Températures de cellule : {} °C (U max), {} °C (U moy.), {} °C (U min)	Temperaturas de célula: {} °C (U máx.), {} °C (U media), {} °C (U mín.)
@@ -4244,6 +4246,7 @@ Total length (m)	Gesamtlänge (m)	Longueur totale (m)	Longitud total (m)
 Total length (mm)	Gesamtlänge (mm)	Longueur totale (mm)	Longitud total (mm)
 Total of {} devices	Summe von {} Geräten	Total de {} appareils	Total de {} dispositivos
 Total price	Gesamtpreis	Prix total	Precio total
+Total {}	Summe {}	Total {}	Total {}
 Touch sensor, 2-wire	Berührungssensor, 2-Leiter	Capteur tactile, 2 fils	Sensor táctil, 2 hilos
 Touch sensor, 3-wire	Berührungssensor, 3-Leiter	Capteur tactile, 3 fils	Sensor táctil, 3 hilos
 Trade	Gewerk	Corps de métier	Disciplina

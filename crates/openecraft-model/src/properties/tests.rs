@@ -131,4 +131,9 @@ fn a_device_without_a_symbol_has_the_definition_of_its_part() {
     let of = |tag: &str| function_def(&prj, &Object::Device(tag.into())).map(|d| d.key.as_str());
     // The symbol of a device goes before its part.
     assert_eq!((of("-T1"), of("-K1"), of("-K9")), (Some("fn.vfd"), Some("fn.coil"), None));
+    // So does a function of it that is on no page.
+    let mut coil = prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| functions::of_symbol(&prj, s).is_some_and(|d| d.key == "fn.coil")).unwrap().clone();
+    coil.tag = "-T1".into();
+    prj.keep_unplaced(coil, 0);
+    assert_eq!(function_def(&prj, &Object::Device("-T1".into())).map(|d| d.key.as_str()), Some("fn.coil"));
 }

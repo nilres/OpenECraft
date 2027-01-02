@@ -247,6 +247,7 @@ Bridge rectifier block	Broensretter (blok)
 Bridge rectifier, form B	Broensretter, form B
 Bridge rectifier, form C	Broensretter, form C
 Bridge rectifier, form D	Broensretter, form D
+Brought forward	Overført fra forrige side
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Opbyg arkenes plantegninger som en bygning med etager og rum i monteringsrummet, med deres døre og apparater; et sådant ark bliver installationsplansiden for sin etage
 Building (levels and rooms as locations)	Bygning (etager og rum som placeringer)
 Building 1	Bygning 1
@@ -326,6 +327,7 @@ Capacitive sensor, 2-wire	Kapacitiv sensor, 2-leder
 Capacitive sensor, 3-wire	Kapacitiv sensor, 3-leder
 Capacitor	Kondensator
 Capacitor, polarized	Kondensator, polariseret
+Carried forward	Overført
 Category tree of the part browser	Kategoritræ i artikelbrowseren
 Ceiling	Loft
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Celletemperaturer: {} °C (U maks.), {} °C (U middel), {} °C (U min.)
@@ -2774,6 +2776,7 @@ Tool {} has no usable size	Værktøj {} har ingen brugbar størrelse
 Total length (m)	Samlet længde (m)
 Total length (mm)	Samlet længde (mm)
 Total price	Samlet pris
+Total {}	Sum {}
 Touch sensor, 2-wire	Berøringssensor, 2-leder
 Touch sensor, 3-wire	Berøringssensor, 3-leder
 Trade	Fagområde

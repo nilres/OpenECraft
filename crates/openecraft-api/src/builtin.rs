@@ -133,6 +133,7 @@ pub fn right(name: &str) -> Option<FunctionRight> {
         "import_bill_quantities" | "number_bill_of_materials" | "set_bill_position" | "remove_bill_positions" | "select_part" | "place_part_device" | "set_part_mounting" | "set_part_macro" | "set_part_function" | "copy_part_symbols" | "use_part_symbols" | "set_part_variant_default" | "remove_part_variant" | "select_variants" | "set_part_data" | "paste_part_data" | "apply_cable_part" | "select_line" | "set_harness_part" | "set_part_photometry" | "add_device_part" | "set_device_part_quantity" | "add_accessory" | "add_accessories" | "set_accessory_list" | "set_part_accessory" | "remove_part_accessory" | "replace_part" | "save_project_part" | "copy_project_part" | "delete_project_part" | "sync_project_parts" | "replace_device_part" | "remove_device_part" | "assign_part" | "define_plug" | "set_plug_contacts" => EditParts,
         "generate_meter_cabinet" | "generate_configuration" | "generate_lines" | "generate_from_specification" | "run_report_definition" | "continue_report_page" => Generate,
         "delete_generated_cables" | "keep_generated_cables" => Generate,
+        "select_cable_parts" => EditParts,
         // It may change the marking of revisions.
         "use_workflow_bundle" => Release,
         "set_revision_marking" | "edit_revision" | "delete_revision" | "lock_page" | "lock_pages" | openecraft_core::model::protection::SET_PROTECTION => Release,
@@ -373,7 +374,7 @@ pub const TYPED: &[&str] = &[
     "get_panel_points", "list_enclosures", "list_compartments", "fitting_places", "list_panel_macros", "similar_enclosures", "list_mounting_planes", "list_mounting_points", "list_constraints", "list_panel_dimensions", "list_layout_views",
     "standard_cable",
     "apply_cable_part", "routing_rules", "set_laying", "installation_zones", "add_routing_path", "edit_routing_path", "add_routing_reservation", "remove_routing_object",
-    "delete_generated_cables", "keep_generated_cables", "number_cables",
+    "delete_generated_cables", "keep_generated_cables", "number_cables", "cable_selection", "select_cable_parts",
     "list_route_rules", "add_route_rule", "edit_route_rule", "move_route_rule", "remove_route_rule",
     "list_door_crossings", "add_door_crossing", "edit_door_crossing", "remove_door_crossing",
     "freeze_routes", "show_route", "lay_route", "add_control_point", "move_control_point", "remove_control_point", "set_route_slant", "follow_route", "stack_route", "strip_cable", "set_cable_shield", "add_cable", "set_cable", "delete_cable", "move_cable_core", "list_cable_cores", "assign_core", "set_core_spare", "add_shield", "show_shield", "remove_shield", "set_shield_point", "set_core_values", "set_core_pairs", "unused_cores", "select_line", "generate_lines", "reassign_cores",
