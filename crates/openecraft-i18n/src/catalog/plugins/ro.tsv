@@ -135,6 +135,7 @@ Bonding point	Punct de legătură echipotențială
 Border around the text	Bordură în jurul textului
 Both classes are needed	Sunt necesare ambele clase
 Brings symbols, texts, pictures and shapes to the front of the others of their kind	Aduce simbolurile, textele, imaginile și formele în fața celorlalte de același fel
+Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text	Armonizează textele de funcție ale unui dispozitiv: dă tuturor funcțiilor sale de pe pagini un singur text sau câte unul funcțiilor indicate. Traducerile urmează textul
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Clădire (loc, de ex. +B1); fără clădire și acoperiș: un câmp la sol pe teren
 Building (location, e.g. +B1); without it: all buildings	Clădire (loc, de ex. +B1); fără: toate clădirile
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Clădirile instalației cu niveluri, puțuri, scări și acoperișuri cu câmpuri PV, prize de pământ și protecție contra trăsnetului, încăperi pe niveluri și legături între clădiri
@@ -353,7 +354,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Identificatorii de dispozitiv ai membrilor în ordinea locurilor, separați prin virgule sau spații
 Device {} already exists; with merge, {} joins it	Dispozitivul {} există deja; cu merge, {} se unește cu el
 Device {} is not numbered: it is on a released page or not among the devices to number	Dispozitivul {} nu este numerotat: se află pe o pagină aprobată sau nu este printre dispozitivele de numerotat
-Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	Dispozitivele pe care proiectul le are deja: new (implicit; copiile sunt dispozitive cu identificatori proprii) sau keep (funcțiile copiate se alătură dispozitivului cu același identificator)
+Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Dispozitivele pe care proiectul le are deja: new (implicit; copiile sunt dispozitive cu identificatori proprii), keep (funcțiile copiate se alătură dispozitivului cu același identificator) sau later (dispozitive separate cu un identificator precum -K1? pentru renumber_devices cu only_open)
 Devices with parts that are phased out or discontinued, and their change to the successors	Dispozitive cu articole în curs de retragere sau scoase din fabricație și trecerea lor la succesori
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Dispozitive, conductoare, potențiale, cabluri, șiruri de borne, PLC, tablou, tehnică fluidică, calcule electrice, structură și traduceri
 Diameter in mm	Diametru în mm
@@ -531,6 +532,7 @@ Give connections, pages or devices, not several of them	Indicați conexiuni, pag
 Give either a page or a building and a level	Indicați o pagină sau o clădire și un nivel
 Give either before or steps	Indicați fie before, fie steps
 Give either ids or pages: a macro of several pages holds them whole	Indicați fie ids, fie pages: un macro cu mai multe pagini le conține întregi
+Give either text or texts	Indicați fie text, fie texts
 Give either view or definition	Indicați fie view, fie definition
 Give items to add or to release	Indicați elemente de adăugat sau de eliberat
 Give only one of {}	Indicați doar unul dintre {}
@@ -775,7 +777,7 @@ Lists the CNC machines (built-in and of the project) with their tools and the ma
 Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status	Listează buclele AMC ale preplanificării și ale instrumentelor din P&ID cu dispozitivele lor și starea proiectării
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Listează piesele T, colțurile, încrucișările și punțile cu traseul lor și firele conexiunii lor
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Listează accesoriile care se potrivesc cu un articol sau cu articolele unui aparat și articolele cu care se potrivește un accesoriu (articole ale proiectului, cataloage integrate și incluse)
-Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it	Listează lista de materiale pe grupe: fiecare articol cu cantitatea, referințele de articol ale dispozitivelor care îl folosesc (reper cu indexul pentru set_device_part_quantity și id-ul pentru replace_device_part) și ce altceva are nevoie de el
+Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it; places: the enclosures, their items and the cables that hold the part, each with the command that gives it another part	Listează lista de materiale pe grupe: fiecare articol cu cantitatea, referințele de articol ale dispozitivelor care îl folosesc (reper cu indexul pentru set_device_part_quantity și id-ul pentru replace_device_part) și ce altceva are nevoie de el; places: carcasele, elementele lor și cablurile care au articolul, fiecare cu comanda care îi dă alt articol
 Lists the checks of the project check (built-in and of plugins) and whether they run	Listează verificările din verificarea proiectului (integrate și ale pluginurilor) și dacă rulează
 Lists the code steps of plugins a report definition can name (code): name and title	Listează pașii de cod ai pluginurilor pe care o definiție de raport îi poate numi (code): nume și titlu
 Lists the connection classes with the number of wires that refer to each	Listează clasele de conexiune cu numărul de conductoare care se referă la fiecare
@@ -794,6 +796,7 @@ Lists the fluid device groups (valve terminals, service units, manifolds) with t
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Listează dispozitivele de fluid cu bobine sau legături și dispozitivele electrice legate de ele
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	Listează rețelele de fluid: fiecare conductă cu tipul ei (presiune, lucru, retur, pilotare …), mediul, dimensiunea și porturile cu funcția lor
 Lists the function definitions with category, function template kind, letter, default symbol and usage	Listează definițiile de funcție cu categoria, tipul de șablon de funcție, litera, simbolul implicit și utilizarea
+Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text	Listează funcțiile de pe pagini ale unui dispozitiv cu textele lor: definiție, tip de reprezentare, denumire, puncte de conexiune și poziție; inherited este textul de funcție al căii afișat în lipsa unuia propriu, released arată că o pagină aprobată păstrează textul
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Listează furtunurile și conductele (conexiuni între porturi de fluid) cu mediul, diametrul nominal, culoarea și lungimea
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Listează elementele amplasării în tablou în ordinea de montaj, cu locul, dimensiunea, articolul și stadiul montajului
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Listează schemele de marcare pentru programele de marcare (integrate și ale proiectului) și pe cea selectată
@@ -1247,6 +1250,7 @@ Places a corner: two wires meet there at a right angle, and connection points fa
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Plasează o piesă T direcționată unde se întâlnesc trei fire: indică aparatul de la care pornesc cele două fire ale conexiunii (sursa) și ordinea țintelor lor, în locul ordinii din schemă
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Plasează o încrucișare direcționată unde două fire se încrucișează: le leagă, iar fiecare capăt al liniei sale este cablat întâi drept înainte, apoi spre un braț transversal
 Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Plasează un simbol pe o pagină ca funcție de sine stătătoare; place_function desenează încă o dată una existentă. Fără identificator se folosește următorul liber; contactele auxiliare primesc următoarele numere de contact libere ale dispozitivului lor
+Places all functions of a device its parts still have open in one step, one beside the other, each with its connection point designations; terminals, plug pins and PLC points stay with their strip, plug or card	Plasează într-un singur pas toate funcțiile unui dispozitiv pe care articolele sale le au încă deschise, una lângă alta, fiecare cu denumirile punctelor sale de conexiune; bornele, pinii conectorilor și punctele PLC rămân la regleta, conectorul sau cardul lor
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Plasează o carcasă (+CAB1), un dispozitiv (-M1) sau un loc al mașinii (+M1) la un nod al rețelei de trasee
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Plasează un accesoriu de carcasă (ventilator, filtru, presetupă, lampă, mâner, bară PE) pe o față
 Places of the group (0 = not limited)	Locurile grupului (0 = nelimitat)
@@ -1598,6 +1602,8 @@ State of the jobs handed off to production: progress, failures, rework, programs
 Station name (empty: unassigned)	Nume stație (gol: neatribuit)
 Station name, e.g. PLC1	Nume stație, de ex. PLC1
 Station {} exists already	Stația {} există deja
+Step downwards from one function to the next in mm (default 0)	Pas în jos de la o funcție la următoarea în mm (implicit 0)
+Step to the right from one function to the next in mm (default 24)	Pas la dreapta de la o funcție la următoarea în mm (implicit 24)
 Step {} of the batch ({}): {}	Pasul {} al lotului ({}): {}
 Step {} of the batch names no command	Pasul {} al lotului nu indică nicio comandă
 Step {} of the batch: its args must be a JSON object	Pasul {} al lotului: args trebuie să fie un obiect JSON
@@ -1719,6 +1725,9 @@ The file the new revision was read from, to link instead (default: the linked fi
 The first page number must not be negative	Primul număr de pagină nu trebuie să fie negativ
 The first terminal of a block is on its top level instead of the bottom	Prima bornă a unui bloc este pe nivelul de sus în loc de cel de jos
 The format xlsx needs a path	Formatul xlsx necesită o cale
+The function text of all functions of the device; those on released pages keep theirs	Textul tuturor funcțiilor dispozitivului; cele de pe paginile aprobate îl păstrează pe al lor
+The function texts are objects with id and text	Textele de funcție sunt obiecte cu id și text
+The function texts of single functions: objects with id (list_function_texts) and text	Textele funcțiilor individuale: obiecte cu id (list_function_texts) și text
 The group to show: its path from an earlier answer (default: the outermost groups)	Grupul de afișat: valoarea path dintr-un răspuns anterior (implicit: grupurile exterioare)
 The items of General are the project's own: edit them where they are	Elementele din General sunt ale proiectului: editați-le acolo unde sunt
 The items would leave the page	Elementele ar ieși din pagină
@@ -1726,6 +1735,7 @@ The key of the item; to unpin also the ID of the pin, as list_library_items give
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Cheia proiectului în registrul acestui calculator, sub care sunt notate numerele abandonate (implicit: proiectul căruia îi aparține ID-ul calculatorului)
 The kind of the item, e.g. part, symbol or title_block	Tipul elementului, de ex. part, symbol sau title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Schema de marcare {} este selectată pentru exportul marcării: după această modificare niciun standard al proiectului nu ar mai avea-o
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Lungimea este cunoscută, de ex. a unui cablu gata confecționat: planificarea traseelor nu o suprascrie
 The length must not be negative	Lungimea nu trebuie să fie negativă
 The lengths for one, two and three holding tabs must not fall	Lungimile pentru una, două și trei punți de fixare nu trebuie să scadă
 The library items of the project with their IDs and content hashes	Elementele de bibliotecă ale proiectului cu ID-urile și hash-urile de conținut
@@ -2017,6 +2027,8 @@ designation (forgets the order made by hand), page (page by page, left to right)
 device (default), position, cross_section or number	device (implicit), position, cross_section sau number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection sau inspection_data
 drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (implicit): lungimea dată; free: cea a spațiului liber în care se află; face: cea a feței sau a plăcii de montaj, de la margine la margine; neighbour: cea a celei mai apropiate șine, canal sau sistem de bare în aceeași direcție, cu ambele capete dacă este alături
+drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (implicit): lungimea dată; free: cea a spațiului liber în care se află; neighbour: cea a celei mai apropiate șine, canal sau sistem de bare în aceeași direcție, cu ambele capete dacă este alături
+dx and dy are both 0: the functions would lie on each other	dx și dy sunt ambele 0: funcțiile s-ar suprapune
 error, warning, info, off, or default to take the change back	error, warning, info, off sau default pentru a anula modificarea
 false takes the acceptance back (default true)	false anulează acceptarea (implicit true)
 foundation, ring or rod	foundation, ring sau rod

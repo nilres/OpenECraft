@@ -36,6 +36,7 @@ A column of a view has only a header, a format and a width	En kolumn i en vy har
 A corner of the region is no finite number	Ett hörn i området är inget ändligt tal
 A corner of the region lies more than {} mm from the origin	Ett hörn av området ligger mer än {} mm från origo
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	En dagsljusfaktor ligger mellan 0 och 100 %; 0 tar den för användningen
+A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	En apparat eller en kabel har en beteckning med frågetecken: den klistrades in för att numreras senare. Åtgärd: kör apparatnumreringen eller kabelnumreringen för beteckningarna med frågetecken, eller ange en beteckning manuellt.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	En apparat eller ett tillbehör är skruvat på en plåt, men dess artikel anger inga fästhål, eller så sitter en apparat i dörren och dess artikel anger inget urtag. Borrmönstret och maskinernas program antar då två hål i motsatta hörn, eller ett urtag efter konturen (Ø 22.5 mm för manöver- och signalapparater), vilket kanske inte passar. Åtgärd: ange artikelns fästhål eller urtag från tillverkarens ritning, eller stäng av Bearbetning för objektet och gör dem för hand.
 A device tag must not be empty	En apparatbeteckning får inte vara tom
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Ett tyg släpper igenom 0 till 1 av ljuset, och dess öppningar är högst så stora
@@ -304,6 +305,8 @@ Cable {} has several shields: give the id of one	Kabel {} har flera skärmar: an
 Cable {} is a {} cable on a {} connection	Kabel {} är en {}-kabel på en {}-anslutning
 Cable {} is used for {} bus connections	Kabel {} används för {} bussanslutningar
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} behöver en böjradie på {} mm, släpkedja {} har {} mm
+Cable {}: its length is marked as known, but none is entered	Kabel {}: längden är markerad som känd, men ingen är angiven
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Kabel {}: den kända längden {} m är kortare än de {} m som den planerade vägen kräver
 Cables and wire numbers	Kablar och ledningsnummer
 Calculated with these opened terminals closed: {}	Beräknat med dessa öppnade plintar slutna: {}
 Cam profile switch NC	Kurvbrytare, brytande
@@ -666,6 +669,7 @@ EPLAN symbol library (.esl, .epj)	EPLAN-symbolbibliotek (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP-artikelregister och stycklista (CSV)
 ETIM class	ETIM-klass
+Each one in the project counts once	Var och en i projektet räknas en gång
 Earth electrode	Jordelektrod
 Earth rod	Jordspett
 East-west on a flat roof	Öst-väst på platt tak
@@ -823,6 +827,9 @@ Fluid power and process	Fluidteknik och process
 Fluid power settings	Inställningar för fluidteknik
 Flush-mounted in the floor	Infälld i golvet
 Flush-mounted in the wall	Infälld i väggen
+Follows from the length of the cable	Följer av kabelns längd
+Follows from the length of the rail, duct or busbar in the panel layout	Följer av längden på skenan, kanalen eller samlingsskenan i skåplayouten
+Follows from the system, the size and the build of the enclosure	Följer av kapslingens system, storlek och utförande
 Foot switch NC	Fotbrytare, brytande
 Foot switch NO	Fotbrytare, slutande
 Foot switch NO (NFPA)	Fotbrytare, slutande (NFPA)
@@ -2391,6 +2398,7 @@ T fitting	T-koppling
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-stycket på sida {} passar inte sina ledare: det behöver en ledare i sin riktning, två tvärs över och ingen anslutningspunkt där
 Tabloid landscape	Tabloid liggande
 Tachometer	Varvtalsmätare
+Tags still to be numbered	Beteckningar som återstår att numrera
 Tank	Tank
 Tanks	Tankar
 Tap	Gängtapp
@@ -3075,6 +3083,7 @@ rerouted (frozen route no longer possible)	omdragen (fryst dragning inte längre
 resolved	löst
 return	retur
 routed	dragen
+routed, known length of {} m stays	förlagd, känd längd {} m behålls
 section {}	avsnitt {}
 shield clamp ({} mm away)	skärmklämma ({} mm bort)
 silver	silver
@@ -3187,6 +3196,7 @@ yellow	gul
 {} is no ID: an ID is a whole number of a client and a counter	{} är inget ID: ett ID är ett heltal av en klient och en räknare
 {} is no assignment of the form Set.Name=property	{} är ingen tilldelning av formen Set.Namn=egenskap
 {} is no cabinet: only cabinets have mounting planes	{} är inget skåp: bara skåp har monteringsplan
+{} is no function of {}	{} är ingen funktion i {}
 {} is no input of the symbol	{} är ingen ingång i symbolen
 {} is no longer there, another program renamed, moved or removed it: nothing was written	{} finns inte längre, ett annat program har bytt namn på, flyttat eller tagit bort det: inget skrevs
 {} is no luminaire for the ceiling	{} är ingen takarmatur
@@ -3215,6 +3225,7 @@ yellow	gul
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} är selektiv mot {} endast upp till {} A (kortslutningsström {} A)
 {} is short-circuited	{} är kortsluten
 {} is short-circuited through {}	{} är kortsluten via {}
+{} is still to be numbered	{} återstår att numrera
 {} is the archive of a project folder and is only read: import it as a project folder to change the project	{} är arkivet av en projektmapp och läses bara: importera det som projektmapp för att ändra projektet
 {} is used already	{} används redan
 {} is used before it is defined	{} används innan det definieras

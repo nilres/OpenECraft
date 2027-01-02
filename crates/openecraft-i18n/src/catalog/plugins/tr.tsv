@@ -143,6 +143,7 @@ Bonding point	Kuşaklama noktası
 Border around the text	Metnin etrafında kenarlık
 Both classes are needed	Her iki sınıf da gerekli
 Brings symbols, texts, pictures and shapes to the front of the others of their kind	Sembolleri, metinleri, resimleri ve şekilleri kendi türündeki diğerlerinin önüne getirir
+Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text	Bir cihazın fonksiyon metinlerini uyumlu hale getirir: sayfalardaki tüm fonksiyonlarına tek bir metin veya tek tek fonksiyonlara birer metin verir. Çeviriler metni izler
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Bina (konum, ör. +B1); bina ve çatı olmadan: arsada arazi tipi bir dizi
 Building (location, e.g. +B1); without it: all buildings	Bina (konum, örn. +B1); verilmezse: tüm binalar
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Katları, şaftları, merdivenleri ve PV dizili çatıları, topraklama elektrotları ve yıldırımdan korunması, katlardaki odaları ve binalar arası bağlantıları ile tesisin binaları
@@ -375,7 +376,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Yer sırasına göre, virgül veya boşlukla ayrılmış üyelerin cihaz etiketleri
 Device {} already exists; with merge, {} joins it	{} cihazı zaten var; merge ile {} ona katılır
 Device {} is not numbered: it is on a released page or not among the devices to number	{} cihazı numaralandırılmıyor: yayımlanmış bir sayfada veya numaralandırılacak cihazlar arasında değil
-Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	Projede zaten bulunan cihazlar: new (varsayılan; kopyalar kendi etiketleri olan cihazlardır) veya keep (kopyalanan fonksiyonlar aynı etiketli cihaza katılır)
+Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Projede zaten bulunan cihazlar: new (varsayılan; kopyalar kendi etiketleri olan cihazlardır), keep (kopyalanan fonksiyonlar aynı etiketli cihaza katılır) veya later (only_open ile renumber_devices için -K1? gibi bir etiketi olan ayrı cihazlar)
 Devices too small for their tag show a number of the legend (default: true); false: they show the tag itself, made to fit	Etiketi sığmayan cihazlar lejant numarası gösterir (varsayılan: true); false: etiketin kendisi sığacak boyda yazılır
 Devices with parts that are phased out or discontinued, and their change to the successors	Üretimden kalkan veya üretimi durdurulan parçalara sahip cihazlar ve bunların haleflere geçişi
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Cihazlar, teller, potansiyeller, kablolar, klemens şeritleri, PLC, pano, akışkan, elektriksel hesaplamalar, yapı ve çeviriler
@@ -557,6 +558,7 @@ Give connections, pages or devices, not several of them	Bağlantıları, sayfala
 Give either a page or a building and a level	Ya bir sayfa ya da bir bina ve bir seviye verin
 Give either before or steps	before ya da steps verin
 Give either ids or pages: a macro of several pages holds them whole	ids veya pages verin: birden çok sayfalı bir makro sayfaların tamamını içerir
+Give either text or texts	text veya texts verin
 Give either view or definition	view veya definition parametrelerinden yalnızca birini verin
 Give items to add or to release	Eklenecek veya çıkarılacak öğeleri verin
 Give only one of {}	{} içinden yalnızca birini verin
@@ -805,7 +807,7 @@ Lists the CNC machines (built-in and of the project) with their tools and the ma
 Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status	Ön planlamanın ve P&ID enstrümanlarının PCT döngülerini cihazları ve projelendirme durumlarıyla listeler
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	T parçalarını, köşeleri, kesişmeleri ve köprüleri yönlendirmeleri ve bağlantılarının telleriyle listeler
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Bir parçaya veya bir cihazın parçalarına uyan aksesuarları ve bir aksesuarın uyduğu parçaları listeler (proje parçaları, yerleşik ve birlikte gelen kataloglar)
-Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it	Malzeme listesini gruplar halinde listeler: her parça miktarıyla, onu kullanan cihazların parça başvuruları (set_device_part_quantity için dizinle ve replace_device_part için id ile etiket) ve başka neyin gereksindiği
+Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it; places: the enclosures, their items and the cables that hold the part, each with the command that gives it another part	Malzeme listesini gruplar halinde listeler: her parça miktarıyla, onu kullanan cihazların parça başvuruları (set_device_part_quantity için dizinle ve replace_device_part için id ile etiket) ve başka neyin gereksindiği; places: parçayı taşıyan panolar, öğeleri ve kablolar, her biri ona başka bir parça veren komutla
 Lists the checks of the project check (built-in and of plugins) and whether they run	Proje kontrolünün kontrollerini (yerleşik ve eklentilere ait) ve çalışıp çalışmadıklarını listeler
 Lists the code steps of plugins a report definition can name (code): name and title	Bir rapor tanımının adlandırabileceği eklentilerin kod adımlarını listeler (code): ad ve başlık
 Lists the connection classes with the number of wires that refer to each	Bağlantı sınıflarını, her birine başvuran tel sayısıyla listeler
@@ -825,6 +827,7 @@ Lists the fluid device groups (valve terminals, service units, manifolds) with t
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Solenoidli veya ilişkili akışkan cihazlarını ve bunlarla ilişkilendirilmiş elektrik cihazlarını listeler
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	Akışkan ağ listesini listeler: hat türü (basınç, çalışma, dönüş, pilot …), ortam, boyut ve fonksiyonlarıyla portlar ile her hortum hattı
 Lists the function definitions with category, function template kind, letter, default symbol and usage	Fonksiyon tanımlarını kategori, fonksiyon şablonu türü, kod harfi, varsayılan sembol ve kullanımla birlikte listeler
+Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text	Bir cihazın sayfalardaki fonksiyonlarını metinleriyle listeler: tanım, gösterim türü, ad, bağlantı noktaları ve konum; inherited, kendi metni yokken gösterilen yol fonksiyon metnidir, released yayımlanmış bir sayfanın metni koruduğunu belirtir
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Hortumları ve boruları (akışkan portları arasındaki bağlantılar) ortam, nominal çap, renk ve uzunlukla listeler
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Pano yerleşimindeki öğeleri montaj sırasına göre yer, boyut, parça ve montaj durumuyla birlikte listeler
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Etiketleme programları için etiketleme şemalarını (yerleşik ve projeye ait) ve seçili olanı listeler
@@ -1308,6 +1311,7 @@ Places a directed T-junction where three wires meet: it names the device the two
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	İki telin kesiştiği yere yönlü bir kesişme yerleştirir: onları bağlar ve çizgisinin her ucu önce düz, sonra enine bir kola bağlanır
 Places a mounting rail, a cable duct or a busbar system, as its part says, with a length on a face	Parçasına göre bir montaj rayını, kablo kanalını veya bara sistemini verilen uzunlukla bir yüzeye yerleştirir
 Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Bir sayfaya kendi başına bir fonksiyon olarak sembol yerleştirir; place_function var olan bir fonksiyonu bir kez daha çizer. Etiket verilmezse sonraki boş etiket kullanılır; yardımcı kontaklar cihazlarının sonraki boş kontak numaralarını alır
+Places all functions of a device its parts still have open in one step, one beside the other, each with its connection point designations; terminals, plug pins and PLC points stay with their strip, plug or card	Bir cihazın parçalarında hâlâ açık olan tüm fonksiyonlarını tek adımda yan yana, her birini bağlantı noktası adlarıyla yerleştirir; klemensler, fiş pinleri ve PLC noktaları kendi klemens sırasında, fişinde veya kartında kalır
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Saha güzergâh ağının bir düğümüne bir pano (+CAB1), bir cihaz (-M1) veya bir makine konumu (+M1) yerleştirir
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Bir yüzeye pano aksesuarı (fan, filtre, kablo rakoru, lamba, kol, PE barası) yerleştirir
 Places of the group (0 = not limited)	Grubun yerleri (0 = sınırsız)
@@ -1668,6 +1672,8 @@ State of the jobs handed off to production: progress, failures, rework, programs
 Station name (empty: unassigned)	İstasyon adı (boş: atanmamış)
 Station name, e.g. PLC1	İstasyon adı, ör. PLC1
 Station {} exists already	İstasyon {} zaten var
+Step downwards from one function to the next in mm (default 0)	Bir fonksiyondan diğerine aşağı doğru adım, mm (varsayılan 0)
+Step to the right from one function to the next in mm (default 24)	Bir fonksiyondan diğerine sağa doğru adım, mm (varsayılan 24)
 Step {} of the batch ({}): {}	Toplu işin {}. adımı ({}): {}
 Step {} of the batch names no command	Toplu işin {}. adımı bir komut belirtmiyor
 Step {} of the batch: its args must be a JSON object	Toplu işin {}. adımı: args bir JSON nesnesi olmalıdır
@@ -1797,6 +1803,9 @@ The file the new revision was read from, to link instead (default: the linked fi
 The first page number must not be negative	İlk sayfa numarası negatif olamaz
 The first terminal of a block is on its top level instead of the bottom	Bir bloğun ilk klemensi alt kat yerine en üst kattadır
 The format xlsx needs a path	xlsx formatı için bir yol gerekli
+The function text of all functions of the device; those on released pages keep theirs	Cihazın tüm fonksiyonlarının metni; yayımlanmış sayfalardakiler kendi metnini korur
+The function texts are objects with id and text	Fonksiyon metinleri id ve text içeren nesnelerdir
+The function texts of single functions: objects with id (list_function_texts) and text	Tek tek fonksiyonların metinleri: id (list_function_texts) ve text içeren nesneler
 The group to show: its path from an earlier answer (default: the outermost groups)	Gösterilecek grup: önceki bir yanıttaki path değeri (varsayılan: en dıştaki gruplar)
 The items of General are the project's own: edit them where they are	General öğeleri projenin kendisine aittir: onları bulundukları yerde düzenleyin
 The items would leave the page	Öğeler sayfanın dışına çıkar
@@ -1804,6 +1813,7 @@ The key of the item; to unpin also the ID of the pin, as list_library_items give
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Bırakılan numaraların kaydedildiği, bu bilgisayarın kaydındaki proje anahtarı (varsayılan: bilgisayar kimliğinin ait olduğu proje)
 The kind of the item, e.g. part, symbol or title_block	Öğenin türü, örn. part, symbol veya title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Etiketleme şeması {} işaretlemenin dışa aktarımı için seçili: bu değişiklikten sonra projenin hiçbir standardında bulunmaz
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Uzunluk biliniyor, örn. hazır bir kabloda: güzergâhların planlanması üzerine yazmaz
 The length must not be negative	Uzunluk negatif olamaz
 The lengths for one, two and three holding tabs must not fall	Bir, iki ve üç tutma köprüsü için uzunluklar azalmamalıdır
 The library items of the project with their IDs and content hashes	Projenin kütüphane öğeleri, kimlikleri ve içerik özetleriyle
@@ -2105,6 +2115,8 @@ designation (forgets the order made by hand), page (page by page, left to right)
 device (default), position, cross_section or number	device (varsayılan), position, cross_section veya number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection veya inspection_data
 drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (varsayılan): verilen uzunluk; free: bulunduğu boş alanın uzunluğu; face: yüzeyin veya montaj plakasının bir kenardan diğerine uzunluğu; neighbour: aynı yöndeki en yakın ray, kanal veya bara sisteminin uzunluğu, yanındaysa iki ucuyla birlikte
+drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (varsayılan): verilen uzunluk; free: bulunduğu boş alanın uzunluğu; neighbour: aynı yöndeki en yakın ray, kanal veya bara sisteminin uzunluğu, yanındaysa iki ucuyla birlikte
+dx and dy are both 0: the functions would lie on each other	dx ve dy ikisi de 0: fonksiyonlar üst üste gelirdi
 error, warning, info, off, or default to take the change back	error, warning, info, off veya değişikliği geri almak için default
 false takes the acceptance back (default true)	false kabulü geri alır (varsayılan true)
 foundation, ring or rod	foundation, ring veya rod
