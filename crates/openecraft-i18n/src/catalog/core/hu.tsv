@@ -1182,6 +1182,7 @@ Macro {} has version {} and version {} (page {})	A(z) {} makrónak {} és {} ver
 Macro {}: the macro changed since this box was placed. Update the box first	{} makró: a makró megváltozott a doboz elhelyezése óta. Előbb frissítse a dobozt
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	{} makró: a projektben már nincs meg az a makró, amelyből ezt a keretet elhelyezték. Először frissítse a keretet
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	{} makró: a projektben már nincs meg az a makró, amelyből ezt a keretet elhelyezték. A keret frissítése helyette a(z) {} szabvány makróját rajzolja meg
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	{} makró: a frissítési séma csak néhány dobozát választja ki, a projekt pedig nevenként egy makrót őriz meg. Frissítse az összes dobozát
 Macros {} and {} have the same item number {}	A(z) {} és {} makrónak azonos a tételszáma: {}
 Magnetic sensor	Mágneses érzékelő
 Magnetic trip current	Mágneses kioldóáram
@@ -1377,7 +1378,6 @@ No connection between {} and {}	Nincs kapcsolat {} és {} között
 No devices to add to the single-line diagram	Nincs az egyvonalas rajzhoz hozzáadandó készülék
 No document embedded - choose a file in the page properties	Nincs beágyazott dokumentum – válasszon fájlt az oldaltulajdonságokban
 No enclosure has a hole or a cutout	Egyik szekrényen sincs furat vagy kivágás
-No enclosure in the panel layout yet.	A szekrényelrendezésben még nincs szekrény.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Nincs szabad hely tömszelencének azokon az oldalakon, amelyeken a kábel kiléphet: csináljon helyet, vagy adjon hozzá kábelbevezető karimát
 No furniture and no task area {}	Nincs ilyen bútor és látási feladat területe: {}
 No identifying letter for the device tag.	Nincs kódbetű a készülékazonosítóhoz.
@@ -1440,6 +1440,7 @@ Not actuated	Nincs működtetve
 Not an Excel workbook (.xlsx)	Nem Excel-munkafüzet (.xlsx)
 Not connected	Nincs bekötve
 Not found	Nem található
+Not grouped	Nincs csoportosítva
 Not in the single-line diagram	Nincs az egyvonalas rajzon
 Not of the form the reader takes: {}	Nem az olvasó által elfogadott formájú: {}
 Not reached	Nincs elérve
@@ -1650,6 +1651,7 @@ Part differs	Eltérő alkatrész
 Part note	Alkatrész-megjegyzés
 Part numbers	Cikkszámok
 Part numbers that differ only in case	Csak kis- és nagybetűkben eltérő cikkszámok
+Part {} has no position number in the bill of materials	A(z) {} alkatrésznek nincs pozíciószáma az anyagjegyzékben
 Part {} is {} in the PLM system (used by {})	A(z) {} alkatrész állapota a PLM-rendszerben: {} (használja: {})
 Partial	Részleges
 Partition {}	Válaszfal {}
@@ -1661,6 +1663,8 @@ Passing NO contact, on actuation	Impulzus-záróérintkező, működtetéskor
 Passing NO contact, on release	Impulzus-záróérintkező, elengedéskor
 Passive components	Passzív alkatelemek
 Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Jelszó, amelyet az olvasóprogram a PDF megnyitása előtt kér, az angol billentyűzet betűiből, számjegyeiből és jeleiből; a fájl AES-256 titkosítású (pdfa mellett nem)
+Per manufacturer	Gyártónként
+Per product group	Termékcsoportonként
 Performance level (PL)	Teljesítményszint (PL)
 Permitted (s)	Megengedett (s)
 Phase (L)	Fázisvezető (L)
@@ -1715,8 +1719,9 @@ Pollution degree	Szennyezettségi fok
 Port size	Csatlakozóméret
 Port {} has more than {} cables	A(z) {} portnak több mint {} kábele van
 Port {} is connected more than once	A(z) {} port többször van csatlakoztatva
-Pos	Poz.
 Position (mm)	Pozíció (mm)
+Position number {} of the bill of materials is given to several parts: {}	Az anyagjegyzék {} pozíciószáma több alkatrészhez tartozik: {}
+Position numbers of the bill of materials	Az anyagjegyzék pozíciószámai
 Position of the main function	A főfunkció pozíciója
 Position switch NC	Helyzetkapcsoló, nyitóérintkező
 Position switch NC LS (JIS)	Helyzetkapcsoló, nyitóérintkező LS (JIS)
@@ -1993,6 +1998,8 @@ Row without a key not taken: {}	Kulcs nélküli sor kihagyva: {}
 Row {} not found	A(z) {} sor nem található
 Row {}: no job	{}. sor: nincs megbízás
 Row {}: unknown status {}	{}. sor: ismeretlen állapot: {}
+Row {}: {}	{}. sor: {}
+Rows {} and {} have the same identifier {}	A(z) {}. és {}. sornak ugyanaz az azonosítója: {}
 Rule check {}	{}. szabályellenőrzés
 Rule checks	Szabályellenőrzések
 Rule set verification	Ellenőrzés szabálykészletek alapján
@@ -2086,6 +2093,7 @@ Setting range	Beállítási tartomány
 Setting range of the motor protection switch	A motorvédő kapcsoló beállítási tartománya
 Setting {} takes a single value, not a list or an object: its value is left out	A(z) {} beállítás egyetlen értéket fogad, nem listát vagy objektumot: az értéke kimarad
 Setting {} takes a whole number from {} to {}: {} is read as {}	A(z) {} beállítás {} és {} közötti egész számot fogad: a(z) {} értékből {} lesz
+Several pages would have the same full name: {}. Rename or renumber them first	Több oldalnak ugyanaz lenne a teljes neve: {}. Előbb nevezze vagy számozza át őket
 Sheath colour	Köpeny színe
 Sheath material	Köpeny anyaga
 Shed roof	Félnyeregtető
@@ -2477,6 +2485,7 @@ The plot boundary encloses no area	A telekhatár nem zár körül területet
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	A telekhatár nem sokszög: önmagát metszi, vagy háromnál kevesebb sarka van
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} rajzkeret a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A nyomtatási stílustábla a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
+The position numbers would go beyond {}: choose a smaller start or step	A pozíciószámok meghaladnák ezt: {}; válasszon kisebb kezdést vagy lépésközt
 The program name is longer than {} characters	A programnév hosszabb {} karakternél
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	A(z) {} programnév nem szám, mint az első programé: adjon meg számjegyeket a végének (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	A(z) {} programnév foglalt, fenntartott vagy túl hosszú: a program neve {}
@@ -2493,6 +2502,7 @@ The project has no report blocks	A projektnek nincsenek kimutatásblokkjai
 The project has several enclosures: name one	A projektben több szekrény van: nevezzen meg egyet
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	A projekt {} fájlformátumú, az OpenECraft egy újabb verziója írta; ez a verzió ({}) legfeljebb a(z) {} fájlformátumot nyitja meg. Frissítse az OpenECraftot a megnyitásához.
 The project is in the older file format {}: upgrade it first	A projekt a régebbi {} fájlformátumú: előbb frissítse
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	A projekt pozíciószámokat tart az anyagjegyzékhez, de egy alkatrésznek nincs, vagy több alkatrésznek azonos van, ezért egy lista, amely pozíció szerint nevezi meg az alkatrészeket, nem egyértelmű. Javítás: számozza meg a szám nélküli alkatrészeket az Anyagjegyzék ablaktáblán, vagy módosítsa ott az egyik számot.
 The project name must not contain these characters: {}	A projekt neve nem tartalmazhatja ezeket a karaktereket: {}
 The project name must not end in a dot or a space	A projekt neve nem végződhet pontra vagy szóközre
 The project name must not start with a dot	A projekt neve nem kezdődhet ponttal
@@ -2537,10 +2547,13 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	A sablonnak nincs szakasza
 The template is longer than {} characters	A sablon hosszabb {} karakternél
 The template of {} has no section [{}]	A(z) {} sablonjának nincs [{}] szakasza
+The text to find must not be empty	A keresett szöveg nem lehet üres
 The time of day is 0 to 24 hours	A napszak 0–24 óra
 The time zone is -12 to 14 hours from UTC	Az időzóna -12–14 órával tér el az UTC-től
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} szövegmező a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The turn or the corner radius is not a number	Az elforgatás vagy a sarokrádiusz nem szám
+The update scheme needs a name	A frissítési sémának névre van szüksége
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} frissítési séma a(z) {} szabványból származik: a projekt saját sémájának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The view {} has no input named {}	A(z) {} nézetnek nincs {} nevű bevitele
 The wall zone and the distance of the points cannot be negative	A falzóna és a pontok távolsága nem lehet negatív
 The weather file has {} of the 8760 hours of a year	Az időjárási fájlban az év 8760 órájából {} van meg
