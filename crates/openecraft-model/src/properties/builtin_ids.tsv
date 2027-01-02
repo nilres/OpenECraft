@@ -569,3 +569,8 @@
 569	function.conductor_passes
 570	device.report_scheme
 571	cable.report_scheme
+572	project.tag_identifier_characters
+573	project.tag_letter_characters
+574	project.tag_counter_characters
+575	project.tag_prefix_digits
+576	project.tag_special_characters

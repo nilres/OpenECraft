@@ -537,6 +537,13 @@ ein Punkt, der von der letzten Seite weitergeht, noch keine Gegenstelle.
 Unterbrechungspunkte ohne Gegenstelle und nicht definierte Symbole meldet die Prüfung
 *Geräte und Anschlüsse*.
 
+**Syntax der Betriebsmittelkennzeichen** (`tag_syntax`). Einstellungen legen fest, welche
+Zeichen die Strukturkennzeichen, die Kennbuchstaben und der Zähler eines Kennzeichens haben dürfen, ob Ziffern vor
+den Kennbuchstaben stehen und welche weiteren Zeichen erlaubt sind (`project.tag_identifier_characters`, `project.tag_letter_characters`, `project.tag_counter_characters`,
+`project.tag_prefix_digits`, `project.tag_special_characters`).
+Ein Kennzeichen, das dagegen verstößt, wird bei der Eingabe Teil für Teil unter seinem Feld gemeldet und trotzdem
+übernommen; die Prüfung listet die vorhandenen. Ohne Einstellung wird nichts geprüft.
+
 **Normen** (Prüfung `standards`): Ein Projekt kann seine Plotrahmen, Schriftfelder,
 Berichtsformulare, Auswertungsschemata, Auswertungsdefinitionen, 3D-Makros, Seitenvorlagen, die Plotstiltabelle, globale
 Ersetzungstabellen, Beschriftungsschemata, Importschemata und Exportprofile in einer geordneten Liste von Normen vor General

@@ -465,6 +465,13 @@ those of the last as coming in, whatever their arrows, unless that page has poin
 directions: then one that goes on from the last page has no counterpart yet. Interruption points without a counterpart and
 symbols that are not defined are reported by the check *Devices and connection points*.
 
+**Syntax of the device tags** (`tag_syntax`). Settings say which characters the structure
+identifiers, the letters and the counter of a tag may have, whether digits stand before the letters, and
+which further characters are allowed (`project.tag_identifier_characters`, `project.tag_letter_characters`, `project.tag_counter_characters`,
+`project.tag_prefix_digits`, `project.tag_special_characters`).
+A tag typed against them is flagged part by part below its field and taken all the same; the check lists
+the tags there are. Without a setting nothing is checked.
+
 **Standards** (check `standards`): a project can look its plot frames, title blocks, report
 forms, report schemes, report definitions, 3D macros, page templates, plot style table, global replacement tables, labeling schemes, import
 schemes and export profiles up in an ordered list of standards in front of General

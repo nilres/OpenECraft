@@ -131,6 +131,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - A retired symbol (`UserSymbol::retired`, F05.4).
 - The functions a project keeps unplaced with their data (`ModelOptions::unplaced`, F04.12).
 - Whether a conductor runs through a current transformer in one piece (built-in property 569, `function.conductor_passes`, F06.10); 0.1.8 draws two connections.
+- The syntax rules of device tags (built-in properties 572 to 576, `project.tag_identifier_characters`, `project.tag_letter_characters`, `project.tag_counter_characters`, `project.tag_prefix_digits`, `project.tag_special_characters`, F04.6).
 
 **Parts**
 

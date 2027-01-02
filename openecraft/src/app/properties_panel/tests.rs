@@ -39,6 +39,25 @@ fn device_tag_note_reads_and_shows_the_project_notation() {
     assert!(note.contains("!B2-K1"), "{note}");
 }
 
+/// F04.6: the tag being typed is flagged part by part, read in the notation of the project.
+#[test]
+fn a_typed_tag_is_flagged_against_the_syntax_rules() {
+    let here = Dt { function: "A1".into(), ..Default::default() };
+    let mut n = Notation::default();
+    n.set(openecraft_core::structure::Aspect::Function, Some("!"), None);
+    let mut prj = Project::default();
+    let notes = |prj: &Project, typed: &str| tag_syntax_notes(prj, &n, typed, "=A1-k1", &here);
+    assert!(notes(&prj, "-k2x").is_empty(), "no rules, no notes");
+    for (key, value) in [(openecraft_core::tag_syntax::LETTERS, "Capitals and digits"), (openecraft_core::tag_syntax::COUNTER, "Digits only"), (openecraft_core::tag_syntax::IDENTIFIERS, "Capitals and digits")] {
+        openecraft_core::settings::set(&mut prj, key, value).unwrap();
+    }
+    assert!(notes(&prj, "!B2-K2").is_empty());
+    assert_eq!(notes(&prj, "-k2x").len(), 2, "the letters and the counter");
+    assert_eq!(notes(&prj, "!b2-K2").len(), 1, "the identifier");
+    // An empty or unchanged field shows what the tag of the device has.
+    assert_eq!((notes(&prj, "").len(), notes(&prj, "-k1").len()), (1, 1));
+}
+
 /// A stored tag holding a sign of the notation (an import) reads back as another tag:
 /// leaving the field without typing keeps it.
 #[test]

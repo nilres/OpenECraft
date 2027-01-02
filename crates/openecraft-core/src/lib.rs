@@ -110,6 +110,7 @@ pub use openecraft_model::{
     structure,
     symbols,
     symlib,
+    tag_syntax,
     text,
     text_sizes,
     translation,

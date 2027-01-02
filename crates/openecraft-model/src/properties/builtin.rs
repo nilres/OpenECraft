@@ -66,6 +66,9 @@ const SEARCH_DIRECTIONS: &[&str] = &["Left", "Right", "Up", "Down"];
 const PLC_SCHEMES: &[&str] = &["siemens", "iec", "rockwell"];
 /// Sides of the lead; beside a horizontal one left is above it and right below it.
 const PIN_LABEL_SIDES: &[&str] = &["Left", "Right"];
+/// The values of the syntax rules of device tags, read by `tag_syntax`.
+const TAG_CHARACTERS: &[&str] = &["Digits only", "Capitals and digits", "Letters and digits"];
+const TAG_PREFIX_DIGITS: &[&str] = &["Forbidden", "Required"];
 const FIELDBUS: &[&str] = &["PROFINET", "PROFIBUS DP", "EtherCAT", "EtherNet/IP", "Modbus TCP", "Modbus RTU", "CANopen", "DeviceNet", "IO-Link", "AS-Interface", "KNX"];
 
 pub(super) const ROWS: &[Row] = &[
@@ -691,4 +694,10 @@ pub(super) const ROWS: &[Row] = &[
     // The report scheme the pages of this device or cable take in a block with pages per group (F14.4).
     r("device.report_scheme", tr_const!("Report scheme"), Device, General, Text, ""),
     r("cable.report_scheme", tr_const!("Report scheme"), Cable, General, Text, ""),
+    // The syntax rules of device tags (F04.6, `tag_syntax`).
+    r("project.tag_identifier_characters", tr_const!("Identifier characters in tags"), Project, General, Choice, "").of(TAG_CHARACTERS).setting(),
+    r("project.tag_letter_characters", tr_const!("Letter characters in tags"), Project, General, Choice, "").of(TAG_CHARACTERS).setting(),
+    r("project.tag_counter_characters", tr_const!("Counter characters in tags"), Project, General, Choice, "").of(TAG_CHARACTERS).setting(),
+    r("project.tag_prefix_digits", tr_const!("Digits before the letters of tags"), Project, General, Choice, "").of(TAG_PREFIX_DIGITS).setting(),
+    r("project.tag_special_characters", tr_const!("Further characters allowed in tags"), Project, General, Text, "").setting(),
 ];
