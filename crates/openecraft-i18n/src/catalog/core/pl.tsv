@@ -131,6 +131,7 @@ Ampere-hour meter	Licznik amperogodzin
 An ID of client {}, which has no file {} ({} IDs of this client in the files)	ID klienta {}, który nie ma pliku {} (ID tego klienta w plikach: {})
 An accessory list needs a name	Lista akcesoriów musi mieć nazwę
 An address expected instead of {}	Oczekiwano adresu zamiast {}
+An enclosure cannot be its own template	Obudowa nie może być swoim własnym szablonem
 An enclosure or panel item shows a tag other than the name of its device	Obudowa lub element zabudowy pokazuje oznaczenie inne niż nazwa jego urządzenia
 An escape route has at least two points	Droga ewakuacyjna ma co najmniej dwa punkty
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Droga ewakuacyjna ma szerokość od {} do {} mm; szersza to strefa antypaniczna lub kilka dróg
@@ -386,12 +387,14 @@ Conduit	Rura instalacyjna
 Connected	Zajęte
 Connection definition point on page {} is not on a wire	Punkt definicji połączenia na stronie {} nie leży na przewodzie
 Connection list	Lista połączeń
+Connection path	Droga połączenia
 Connection point descriptions	Opisy punktów połączeń
 Connection point {} is in more than one pair the current passes through	Punkt połączenia {} występuje w więcej niż jednej parze, przez którą przepływa prąd
 Connection point {} is not on the {} mm grid.	Punkt połączenia {} nie leży na siatce {} mm.
 Connection point {} lies on another one.	Punkt połączenia {} leży na innym.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Symbol połączenia na stronie {} łączy swoje połączenie w pętlę: symbole połączenia dają mu więcej przewodów, niż potrzebują jego urządzenia
 Connection symbols	Symbole połączeń
+Connection tracking	Śledzenie połączeń
 Connection type	Rodzaj przyłącza
 Connection {}	Połączenie {}
 Connection {} has contradicting connection definition points	Połączenie {} ma sprzeczne punkty definicji połączenia
@@ -826,6 +829,7 @@ Functional assignment (==)	Przyporządkowanie funkcjonalne (==)
 Functional bonding	Połączenia wyrównawcze funkcjonalne
 Furniture is at least 10 mm wide, deep and high	Meble mają co najmniej 10 mm szerokości, głębokości i wysokości
 Furniture stands between the floor and the ceiling at {} mm	Meble stoją między podłogą a sufitem na wysokości {} mm
+Further part	Inny artykuł
 Further placement of	Kolejne umieszczenie
 Further reference designations	Dalsze oznaczenia referencyjne
 Fuse (NFPA)	Bezpiecznik (NFPA)
@@ -1068,6 +1072,11 @@ Item number {} of symbol {} does not fit the numbering scheme of symbols	Numer e
 Item number {} of symbol {} names {} connection points, the symbol has {}	Numer elementu {} symbolu {} podaje {} punktów przyłączeniowych, symbol ma {}
 Item numbers of the project's symbols and function definitions	Numery elementów symboli i definicji funkcji projektu
 Items from standards further down the list	Elementy z norm niżej na liście
+Items that no longer fit on their face: {}	Elementy, które nie mieszczą się już na swojej ścianie: {}
+Items without a counterpart in {}: {}	Elementy bez odpowiednika w {}: {}
+Its material	Ich materiał
+Its part and its material	Ich artykuł i ich materiał
+Its part, without one its material	Ich artykuł, a bez niego ich materiał
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Dżul
 Jumpers	Mostki
@@ -1313,6 +1322,8 @@ Mounting diameter	Średnica montażowa
 Mounting layout pages	Strony planu montażowego
 Mounting marks	Znaczniki montażu
 Mounting plane	Płaszczyzna montażowa
+Mounting plane {} does not fit into {}	Płaszczyzna montażowa {} nie mieści się w {}
+Mounting plane {} has another size than in {}: choose its part	Płaszczyzna montażowa {} ma inny rozmiar niż w {}: wybierz jej część
 Mounting position	Położenie montażowe
 Mounting rails go on the walls and the ceiling	Szyny montażowe montuje się na ścianach i suficie
 Mounting site	Miejsce zamocowania
@@ -1389,6 +1400,7 @@ No option {}	Brak opcji {}
 No page or page item with id {}	Brak strony lub elementu strony o identyfikatorze {}
 No pin {} on plug {}	Brak pinu {} we wtyku {}
 No plugs	Brak złączy
+No property of the file has the name of a property of the project: define one of that name, or assign them with map	Żadna właściwość pliku nie ma nazwy właściwości projektu: zdefiniuj właściwość o tej nazwie lub przypisz je za pomocą map
 No reference drawing {} on the page	Brak rysunku referencyjnego {} na stronie
 No report block at or below {}	Brak bloku raportów na poziomie {} lub poniżej
 No revision style with the ID {}	Brak stylu rewizji o identyfikatorze {}
@@ -1505,6 +1517,7 @@ Operator panel	Panel operatorski
 Option content {} is kept without a page: its page {} no longer exists	Zawartość opcji {} zachowano bez strony: jej strona {} już nie istnieje
 Option content {} is kept without a page: the project holds another state of it	Zawartość opcji {} zachowano bez strony: projekt zawiera jej inny stan
 Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	Grupa opcji {}: {} są aktywne jednocześnie, ale aktywna może być tylko jedna opcja grupy. Włącz ponownie jedną z nich, aby wyłączyć pozostałe
+Option {} has no section {}	Opcja {} nie ma sekcji {}
 Option {} is inactive: its content is hidden	Opcja {} jest nieaktywna: jej zawartość jest ukryta
 Option {}: {}	Opcja {}: {}
 Option {}: {} assigned objects no longer exist	Opcja {}: przypisane obiekty, które już nie istnieją: {}
@@ -1793,6 +1806,7 @@ Project property of the property database (by key)	Właściwość projektu z baz
 Project revision	Rewizja projektu
 Project symbols	Symbole projektu
 Proof test interval	Interwał testów okresowych
+Properties of an IFC file (.ifc)	Właściwości pliku IFC (.ifc)
 Prospective short-circuit current	Spodziewany prąd zwarciowy
 Protection against electric shock: the measures and their components	Ochrona przed porażeniem prądem elektrycznym: środki i ich elementy
 Protection class	Klasa ochronności
@@ -2066,6 +2080,7 @@ Semiconductor contactor 3-pole	Stycznik półprzewodnikowy 3-biegunowy
 Sending stopped and the master library was changed: {} cannot be written ({})	Wysyłanie zostało przerwane, a biblioteka główna została zmieniona: nie można zapisać {} ({})
 Sensing distance	Zasięg działania
 Sensing principle	Zasada detekcji
+Sensor	Czujnik
 Sensor and measurement	Czujniki i pomiary
 Sensor, measuring transducer	Czujnik, przetwornik pomiarowy
 Sensors	Czujniki
@@ -2195,6 +2210,7 @@ Station {} is not connected to bus {}	Stacja {} nie jest połączona z magistral
 Station {}: bus system {} does not exist	Stacja {}: system magistrali {} nie istnieje
 Steam	Para
 Steel, hot-dip galvanised	Stal ocynkowana ogniowo
+Step no.	Nr kroku
 Stock	Stan magazynowy
 Stock length (mm)	Długość handlowa (mm)
 Stop category	Kategoria zatrzymania
@@ -2440,6 +2456,7 @@ The middle of the furniture has to lie in the floor plan of {}	Środek mebla mus
 The middle of the item would not be on its support	Środek elementu nie leżałby na jego podporze
 The middle of the task area has to lie in the floor plan of {}	Środek obszaru zadania wzrokowego musi leżeć na rzucie {}
 The missing history of {} library items was added to the master library	Brakującą historię {} elementów biblioteki dodano do biblioteki głównej
+The mounting plate of {} does not fit into {}	Płyta montażowa z {} nie mieści się w {}
 The netlist has no component {} with connected pins	Lista połączeń nie zawiera komponentu {} z podłączonymi pinami
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Lista połączeń nie zawiera złączy (oznaczenia J, P, X, CN, TB): podaj komponenty, których piny są przyłączami płytki
 The next free id is already in use	Następny wolny identyfikator jest już zajęty
@@ -2472,6 +2489,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Ramka rysunku {} pochodzi z normy {}: aby zmienić ramkę projektu, usuń ją z normy lub usuń normę z listy
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabela stylów wydruku pochodzi z normy {}: aby zmienić tabelę projektu, usuń ją z normy lub usuń normę z listy
 The program name is longer than {} characters	Nazwa programu jest dłuższa niż {} znaków
+The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Nazwa programu {} nie jest numerem jak nazwa pierwszego programu: ustaw cyfry jako jej koniec (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Nazwa programu {} jest zajęta, zastrzeżona lub za długa: program nazywa się {}
 The project cannot be written as files: {}	Projektu nie można zapisać jako plików: {}
 The project cannot send its library items to its own folder	Projekt nie może wysłać swoich elementów biblioteki do własnego folderu
@@ -2480,6 +2498,7 @@ The project does not open: {}	Projekt się nie otwiera: {}
 The project file {} is missing	Brak pliku projektu {}
 The project folder holds a backup of {}: {}	Folder projektu zawiera kopię zapasową z {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Folder projektu jest za duży na codzienną kopię zapasową (ponad {} MB)
+The project has no device of this tag	Projekt nie ma urządzenia o tym oznaczeniu
 The project has no panel layout	Projekt nie ma zabudowy szafy
 The project has no report blocks	Projekt nie ma bloków raportów
 The project has several enclosures: name one	Projekt ma kilka obudów: podaj jedną
@@ -2490,6 +2509,7 @@ The project name must not end in a dot or a space	Nazwa projektu nie może końc
 The project name must not start with a dot	Nazwa projektu nie może zaczynać się od kropki
 The project was written by a newer version (file layout {})	Projekt został zapisany przez nowszą wersję (układ plików {})
 The property needs a name	Właściwość wymaga nazwy
+The property of the file that holds the device tag, as Set.Name (default: that of an export of OpenECraft, else the tag or the name of the element)	Właściwość pliku zawierająca oznaczenie urządzenia, jako Zestaw.Nazwa (domyślnie: z eksportu OpenECraft, w przeciwnym razie oznaczenie lub nazwa elementu)
 The protective measure is SELV, PELV, electrical separation or none, not {}	Środek ochrony to SELV, PELV, separacja elektryczna lub brak, nie {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Przepompownia zabudowana w dwóch szeregowanych szafach stojących: system szyn zbiorczych, szyny i korytka, urządzenia na drzwiach i uchwyty, wentylator z filtrem, oświetlenie, szyna PE, dławnice kablowe, przepust kablowy, obliczenia klimatyzacji, zapełnienie korytek i trasowanie 3D.
 The record of the key {} has the ID {}	Rekord klucza {} ma ID {}
@@ -2513,6 +2533,7 @@ The room of the line-up with its pumps: pump motors fed through cable glands in 
 The scale must be greater than 0	Skala musi być większa od 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Sekcja [mill_lift] musi podnieść narzędzie w wierszu przed {x} i {y} oraz opuścić je w wierszu po nich
 The section [{}] needs the placeholders {}	Sekcja [{}] wymaga symboli zastępczych {}
+The section needs a name	Sekcja musi mieć nazwę
 The separator of join stays its first argument	Separator funkcji join pozostaje jej pierwszym argumentem
 The sides of the outline cross or touch each other	Boki obrysu przecinają się lub stykają
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Symulacja zatrzymała się po {} s w kroku {}: obwód i program PLC mają zbyt wiele do obliczenia. Skróć czas oczekiwania albo ustaw dłuższy cykl PLC
@@ -2535,6 +2556,7 @@ The view {} has no input named {}	Widok {} nie ma pola o nazwie {}
 The wall zone and the distance of the points cannot be negative	Strefa przyścienna i odstęp między punktami nie mogą być ujemne
 The weather file has {} of the 8760 hours of a year	Plik pogodowy ma {} z 8760 godzin roku
 The weather file states no latitude and longitude	Plik pogodowy nie podaje szerokości ani długości geograficznej
+The wire {} – {} is locked: unlock it first	Przewód {} – {} jest zablokowany: najpierw go odblokuj
 The workbook has no sheet	Skoroszyt nie ma arkusza
 The working plane has to lie between the floor and the ceiling at {} mm	Płaszczyzna robocza musi leżeć między podłogą a sufitem na {} mm
 The year of weather does not hold the 8760 hours of a year	Rok pogodowy nie zawiera 8760 godzin roku
@@ -2561,6 +2583,7 @@ This computer keeps no record of its working copies	Ten komputer nie prowadzi re
 This format needs a page	Ten format wymaga strony
 This is no file of a CNC machine	To nie jest plik maszyny CNC
 This is subproject {} of {}	To jest podprojekt {} projektu {}
+This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	Ten program przecina mostki podtrzymujące: element, który jest jeszcze w blasze, odpada. Najpierw wyłam lub przytrzymaj elementy
 This project is not a subproject	Ten projekt nie jest podprojektem
 Thousand circular mils	Tysiąc circular mil
 Thread	Gwint
@@ -2755,6 +2778,7 @@ Wetted material	Materiał w kontakcie z medium
 What dirt leaves of the daylight on the glass is above 0 and at most 1	To, co zabrudzenie pozostawia ze światła dziennego na szybie, jest powyżej 0 i co najwyżej 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	To, co arkusze rzutów rysują obok swoich pomieszczeń, np. legendy i uwagi
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Gdzie biegną dalej przewody kończące się na odsyłaczu ({}): żaden odsyłacz drugiego arkusza nie wskazuje z powrotem
+Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)	Która właściwość pliku wypełnia którą właściwość projektu: Zestaw.Nazwa=klucz właściwości, oddzielone średnikami (domyślnie: właściwości o tej samej nazwie zdefiniowane w projekcie)
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Który odsyłacz kontynuuje przewód na drugim arkuszu: pary odsyłaczy połączone według kolejności: {}
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Kto zatwierdził ostatnią rewizję (przegląd); {rev.2.approved_by}: poprzednią
 Whole drawing	Cały rysunek
@@ -2765,6 +2789,7 @@ Wire colour GNYE is reserved for protective conductors ({})	Kolor przewodu GNYE 
 Wire colours and cross-sections	Kolory i przekroje przewodów
 Wire crossings and connections	Skrzyżowania i połączenia przewodów
 Wire defaults	Wartości domyślne przewodów
+Wire end terminal	Końcówka przewodu
 Wire jumper	Mostek przewodowy
 Wire list (panel routing)	Lista przewodów (prowadzenie w szafie)
 Wire marker	Oznacznik przewodu
@@ -2772,6 +2797,7 @@ Wire no.	Nr przewodu
 Wire number {} is used for {} different potentials	Numer przewodu {} jest używany dla {} różnych potencjałów
 Wire refers to unknown connection class {}	Połączenie odwołuje się do nieznanej klasy połączenia {}
 Wire {} – {} changed after it was wired	Przewód {} – {} został zmieniony po podłączeniu
+Wire {} – {} changed after one end of it was connected	Przewód {} – {} został zmieniony po podłączeniu jednego końca
 Wires at connection points	Przewody w punktach połączeń
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Przewody, symbole kabli, definicje połączeń, definicje kabli, połączenia magistrali i kable obiektowe powiązane z kablem swojego oznaczenia
 Wires, cables and tubes	Przewody, kable i węże
@@ -2795,6 +2821,7 @@ Wrong number of values for {}	Nieprawidłowa liczba wartości dla {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Rok produkcji
 Zener diode	Dioda Zenera
+\"{}\" cannot be the end of a program name: it takes 1 to {} letters from A to Z, digits, - and _	\"{}\" nie może być końcem nazwy programu: dozwolone jest od 1 do {} liter od A do Z, cyfr, - i _
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	„{}” nie jest wyjątkiem: średnica i narzędzie, np. 4.1 T4
 \"{}\" is no setting	\"{}\" nie jest ustawieniem
 \"{}\" is no value of {}	\"{}\" nie jest wartością {}
@@ -2906,6 +2933,7 @@ suction	ssanie
 supply	zasilanie
 terminals {} – {}	zaciski {} – {}
 the definition of the library symbol has other connection points	definicja symbolu z biblioteki ma inne punkty połączeń
+the file does not state its unit, or one that is not read	plik nie podaje jednostki lub podaje jednostkę, która nie jest odczytywana
 the library symbol is not in the file	symbolu z biblioteki nie ma w pliku
 the line has a control character	wiersz zawiera znak sterujący
 the macro names no library symbol for it	makro nie podaje dla niego symbolu z biblioteki
@@ -2949,6 +2977,7 @@ yellow	żółty
 {} does not take these values	{} nie przyjmuje tych wartości
 {} does not take {} and {}	{} nie przyjmuje {} i {}
 {} duplicate ids renumbered	Przenumerowano zduplikowane identyfikatory: {}
+{} elements have such properties and neither an ID nor a tag of a device	{} elementów ma takie właściwości, ale ani identyfikatora, ani oznaczenia urządzenia
 {} exists already: nothing was written over	{} już istnieje: niczego nie nadpisano
 {} expected at the end of the program	Na końcu programu oczekiwano {}
 {} expected instead of {}	Oczekiwano {} zamiast {}
@@ -2962,6 +2991,7 @@ yellow	żółty
 {} from the right	{} – widok z prawej
 {} frozen routes changed their length	Zamrożone trasy, które zmieniły długość: {}
 {} further placements repaired	Naprawione dodatkowe umieszczenia: {}
+{} further values could not be taken	{} dalszych wartości nie udało się przejąć
 {} has an unknown placeholder. Known are: {}	{} ma nieznany symbol zastępczy. Znane są: {}
 {} has neither a light distribution nor a luminous flux	{} nie ma ani rozsyłu światła, ani strumienia świetlnego
 {} has no MTTFd, B10d, PL or PFHd	{} nie ma MTTFd, B10d, PL ani PFHd
@@ -2999,6 +3029,7 @@ yellow	żółty
 {} is joined with {}: the supply is grounded	{} jest połączony z {}: zasilanie jest uziemione
 {} is neither the protective device nor a device of the circuit of {}	{} nie jest ani urządzeniem zabezpieczającym, ani urządzeniem obwodu {}
 {} is no ID: an ID is a whole number of a client and a counter	{} nie jest ID: ID to liczba całkowita złożona z klienta i licznika
+{} is no assignment of the form Set.Name=property	{} nie jest przypisaniem w postaci Zestaw.Nazwa=właściwość
 {} is no cabinet: only cabinets have mounting planes	{} nie jest szafą: tylko szafy mają płaszczyzny montażowe
 {} is no input of the symbol	{} nie jest wejściem symbolu
 {} is no longer there, another program renamed, moved or removed it: nothing was written	{} już nie istnieje, inny program zmienił nazwę, przeniósł lub usunął: nic nie zapisano
@@ -3049,6 +3080,7 @@ yellow	żółty
 {} placed properties converted to property keys	Przekonwertowano umieszczone właściwości na klucze właściwości: {}
 {} planned devices are not in the schematic yet	Zaplanowane urządzenia, których jeszcze nie ma na schemacie: {}
 {} poles	Bieguny: {}
+{} properties are lists, tables or other kinds that are not read	{} właściwości to listy, tabele lub inne rodzaje, które nie są odczytywane
 {} regions were left out: a region cannot belong to a model option	Pominięto obszary ({}): obszar nie może należeć do opcji modelu
 {} report references converted to report names	Przekonwertowano odwołania do raportów na nazwy raportów: {}
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} wierszy wersji elementów biblioteki nie udało się zapisać w historii folderu projektu i zostały porzucone
@@ -3183,6 +3215,8 @@ yellow	żółty
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: brak artykułu mostka dla mostka {} (dane techniczne Jumper artykułu zacisku)
 {}: no light	{}: brak światła
 {}: no part assigned	{}: nie przypisano artykułu
+{}: no second program can cut the holding tabs, its program format names no path	{}: żaden drugi program nie może przeciąć mostków podtrzymujących, format programu nie podaje toru
+{}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: żaden drugi program nie może przeciąć mostków podtrzymujących, szablon nie ma sekcji [rework] z wierszem zatrzymującym maszynę
 {}: no service space of {} mm in front of {} (the door is too close)	{}: brak przestrzeni serwisowej {} mm przed {} (drzwi są zbyt blisko)
 {}: none for this cross-section	{}: brak dla tego przekroju
 {}: not in the single-line diagram	{}: brak na schemacie jednokreskowym

@@ -614,6 +614,12 @@ fn report_blocks_and_schemes_are_set_and_generated_in_typed_steps_that_undo() {
     assert_eq!((scheme.forms.schemes.len(), scheme.forms.schemes[0].form.rows), (1, 2));
     let again = step(&p, &scheme, "set_report_scheme", json!({ "name": "Short", "kind": "cable-connections", "form": { "rows": 3 } }), true, &[]);
     assert_eq!((again.forms.schemes.len(), again.forms.schemes[0].form.rows), (1, 3), "replaced");
+    // A negated filter: no core of -W1 is left.
+    let filter = json!({ "column": "Cable", "op": "Equals", "value": "-W1", "negated": true });
+    let others = step(&p, &scheme, "set_report_scheme", json!({ "name": "Short", "kind": "cable_connections", "form": { "filters": [filter] } }), true, &[]);
+    let others = step(&p, &others, "set_report_block", json!({ "name": "Cables", "kind": "cable_connections", "scheme": "Short" }), true, &[]);
+    let others = step(&p, &others, "generate_report_blocks", json!({ "name": "Cables" }), true, &[]);
+    assert!(pages_of(&others, "Cables").is_empty(), "a page set per cable, and the project has only that one");
     let block = step(&p, &scheme, "set_report_block", json!({ "name": "Cables", "kind": "cable_connections", "scheme": "Short", "function": "=A1" }), true, &[]);
     assert_eq!((block.report_blocks[0].scheme.as_str(), block.report_blocks[0].function.as_str()), ("Short", "A1"));
     let both = step(&p, &block, "set_report_block", json!({ "name": "Devices", "kind": "device_list", "per_group": false }), true, &[]);
