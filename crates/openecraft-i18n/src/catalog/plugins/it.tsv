@@ -2,6 +2,7 @@
 . (default), empty for none or another character such as -	. (predefinito), vuoto per nessuno o un altro carattere come -
 1: from the left / upper arm straight to the other arm, then to the stem · 2: the same from the right / lower arm · 3: from the stem to the left / upper arm, then to the other · 4: from the stem to the right / lower arm first (default 3)	1: dal braccio sinistro / superiore dritto all'altro braccio, poi al gambo · 2: lo stesso dal braccio destro / inferiore · 3: dal gambo al braccio sinistro / superiore, poi all'altro · 4: dal gambo prima al braccio destro / inferiore (predefinito 3)
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: l'estremità superiore / sinistra della linea va trasversalmente al braccio destro / inferiore · 2: al braccio sinistro / superiore (predefinito 2)
+A break point has nothing to change	Un punto di taglio non ha nulla da modificare
 A cable definition needs a start and an end point	Una definizione cavo richiede un punto iniziale e un punto finale
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Una schermatura solare comune: screen, roller_blind, blackout, venetian_25 o louvres_80
 A connection needs two different connection points	Un collegamento richiede due punti di connessione diversi
@@ -503,6 +504,7 @@ Functional assignment (==) the box sets; empty = inherited	Assegnazione funziona
 Functional assignment (==) the region gives; empty = inherited	Assegnazione funzionale (==) data dalla regione; vuoto = ereditata
 Functional assignment aspect (==) of the page; the devices on the page move along	Aspetto assegnazione funzionale (==) della pagina; i dispositivi della pagina lo seguono
 Functional assignment filter (==)	Filtro assegnazione funzionale (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	Le funzioni con una sigla ripresa la mantengono invece di riprendere quella del nuovo vicino
 Furniture: its id as list_lighting shows it	Arredo: il suo id come lo mostra list_lighting
 Further device tags of the loop, separated by commas or blanks	Altre sigle dispositivo del loop, separate da virgole o spazi
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Altri parametri dell'esportazione come nome=valore, separati da virgola (vedi list_exports), ad es. harness=-WH1
@@ -1112,6 +1114,7 @@ Only schematic, overview and graphics pages keep a grid size	Solo le pagine di s
 Only shows the package, no job is recorded	Mostra solo il pacchetto, nessuna commessa viene registrata
 Only shows what would change	Mostra solo cosa cambierebbe
 Only the area around the items, in the middle	Solo l'area intorno agli elementi, al centro
+Only the blocks of this report, e.g. terminal_diagram	Solo i blocchi di questo report, ad es. terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Solo i dispositivi di questa struttura e di ciò che sta sotto, ad es. =A1, +L1 o =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Solo i dispositivi incollati per essere numerati dopo (-K1?); tutti gli altri mantengono le loro sigle
 Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Solo gli identificatori di un aspetto hanno un campo aggiuntivo, non i codici di un aspetto di pagina
@@ -1220,6 +1223,7 @@ Place of the second end on the face in mm, without other	Posizione della seconda
 Placed by hand: X offset of its first contact from the insertion point in mm	Posizionata manualmente: spostamento X del primo contatto dal punto di inserimento in mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Posizionata manualmente: spostamento Y del primo contatto dal punto di inserimento in mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Valori dei segnaposto KEY=valore; KEY2=valore (può usare {OPTION})
+Places a break point: automatic connections do not run across it, and a connection drawn through it is removed up to the next connection point or branch on both sides	Posiziona un punto di taglio: i collegamenti automatici non lo attraversano, e un collegamento disegnato attraverso di esso viene rimosso fino al successivo punto di connessione o derivazione su entrambi i lati
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Colloca un ponte dove si incontrano quattro conduttori: il collegamento entra da un lato e va agli altri tre, prima all'opposto, poi al sinistro / superiore, poi al destro / inferiore
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	Posiziona un punto di definizione collegamento su un conduttore tramite il suo ID e la frazione della sua lunghezza dall'inizio; il collegamento ne assume numero, colore, sezione e classe di collegamento
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Posiziona un punto di definizione collegamento su un conduttore; il collegamento ne assume numero, colore, sezione e classe di collegamento
@@ -1552,7 +1556,6 @@ Slats: the share of the light they reflect, 0 to less than 1	Lamelle: la quota d
 Slats: their distance in mm	Lamelle: la loro distanza in mm
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	Lamelle: la loro inclinazione in gradi, da 0 piatte a 90 chiuse con il bordo esterno in basso (negativo: il bordo esterno in alto)
 Slats: their width in mm	Lamelle: la loro larghezza in mm
-Slot number	Numero slot
 Smallest bend radius in mm	Raggio di curvatura minimo in mm
 Smallest distance in mm	Distanza minima in mm
 Smallest distance of holes from the sheet edge	Distanza minima dei fori dal bordo della lamiera

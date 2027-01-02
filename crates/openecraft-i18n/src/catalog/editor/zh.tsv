@@ -399,6 +399,7 @@ Bottom right	右下
 Bottom right corner	右下角
 Boundary	边界
 Boxes	接线盒
+Break point: automatic connections do not run across it; a connection drawn there is removed	断开点：自动连接不会穿过它；在此处绘制的连接将被删除
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	电网中每个保护设备的分断能力与短路电流的对比、其电路末端最小故障电流时的切断、电缆的短路耐受能力以及与上级设备的选择性。
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	桥接：四条连接线；连接从一侧进入并通往另外三侧，先到对侧
 Bring forward	上移一层
@@ -540,6 +541,7 @@ Clearance	间距
 Click	单击
 Click a text or a cross reference: follow its link	单击文本或交叉引用：打开其链接
 Click an element in the drawing to edit it.	单击图形中的元素以对其进行编辑。
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	在两个连接点之间单击：自动连接不会穿过断开点，在此处绘制的连接将被删除 · 按 Esc 或右键单击结束
 Click both ends of the diameter, then the side of the semicircle	点击直径的两端，然后点击半圆所在的一侧
 Click centre, then a point on the circle	单击圆心，然后单击圆上的一点
 Click in a room to place {}	点击房间以放置 {}
@@ -664,7 +666,6 @@ Connect an AI service…	连接 AI 服务…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	连接您选择的 AI 服务：Anthropic（Claude）、OpenAI、Google Gemini、Mistral、OpenRouter、此计算机上的模型（Ollama、LM Studio）或任何具有 OpenAI 接口的服务。
 Connected to:	连接到：
 Connection classes	连接类别列表
-Connection definition point	连接定义点
 Connection definition point: defines number, colour, cross-section and cable core of a connection	连接定义点：定义连接的编号、颜色、截面积和电缆芯线
 Connection point designations	连接点标识
 Connection points 1 and 2 are connected inside	连接点 1 和 2 在内部相连
@@ -943,6 +944,7 @@ Do the gesture…	请做出动作…
 Dock	停靠
 Dock pane	停靠窗格
 Document {} embedded ({})	已嵌入文档 {}（{}）
+Does not apply to this project	不适用于此项目
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	这次关闭 OpenECraft 时不安装已下载的更新；下次启动时会再次提供
 Does not offer this release of OpenECraft again; a newer one is offered as before	不再提供此 OpenECraft 版本；更新的版本仍会照常提供
 Done ones too	包括已完成的
@@ -1083,6 +1085,7 @@ Enclosures and rooms	机柜和房间
 Enclosures, devices to place and placed devices	机柜、待放置和已放置的设备
 End	结束
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	来自端子部件技术数据（End bracket、End plate）的终端固定件和终端盖板
+End of a move: adopted device tags stay as they are	移动结束：获取的设备标识符保持不变
 Enter a user name: other users see it on your locks.	输入用户名：其他用户会在你的锁定上看到该用户名。
 Enter coordinates	输入坐标
 Enter coordinates…	输入坐标…
@@ -1487,7 +1490,6 @@ Index	索引
 Indices	索引
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	初始检验（IEC 60364-6、DIN VDE 0100-600）：根据原理图填写，结果在此输入
 Inner walls	内墙
-Input bytes	输入字节
 Input of the PLC	PLC 的输入
 Inputs	输入
 Insert	插入
@@ -1526,6 +1528,7 @@ Invert the direction of panning by scrolling	反转滚动平移的方向
 Invert vertically	垂直反转
 Inverter or charge controller (devices with PV input data)	逆变器或充电控制器（带光伏输入数据的设备）
 Isolines	等值线
+It lies on a wire: the connection is not interrupted.	它位于导线上：连接未断开。
 It stands through the working plane: the points in it are no part of the plane	它穿过工作面：其中的点不属于该平面
 It takes the place of the bundled template of this name.	它将取代同名的内置模板。
 Items copied: {}	已复制的元素：{}
@@ -1999,6 +2002,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	没有符合筛选条件的宏边框。
 No macros yet. Select items in a schematic and save them as a macro.	尚无宏。在原理图中选择元素并将其另存为宏。
 No modules: plug in PLC cards of the schematic.	没有模块：请插入原理图中的 PLC 卡件。
+No neighbour to adopt the tag from; it keeps the one it had	没有可获取标识符的相邻功能；保留原有标识符
 No numbers for	不编号
 No option fits the filter.	没有符合筛选条件的选项。
 No other cabinet in the project	项目中没有其他机柜
@@ -2241,7 +2245,6 @@ Outer walls	外墙
 Outlets	插座
 Outlets, switches, heating	插座、开关、供暖
 Outlines	轮廓
-Output bytes	输出字节
 Output failed: {}	输出失败：{}
 Output of the PLC	PLC 的输出
 Output to another project	输出到另一个项目
@@ -3318,6 +3321,7 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	批注或标记已不在项目中
 The comparison scheme {} is not there any more	比较方案 {} 已不存在
 The connection runs from {} to {} now	连接现在从 {} 到 {}
+The connection was removed at the break point	断开点处的连接已删除
 The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	连接以图层的线型和线宽绘制，在不显示导线颜色的地方以图层的颜色绘制；隐藏图层不会隐藏这些连接
 The coordinates start from the page origin again	坐标重新从页面原点开始
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	副本根据项目服务器上保存的状态创建。其他用户尚未保存的更改不包含在内。会话、锁定和访问权限不会被复制；原项目保持不变。
@@ -3733,9 +3737,7 @@ Used on {} of {} pages	在 {} / {} 页上使用
 User / group	用户 / 组
 User defined property	用户定义属性
 User names, separated by commas	用户名，以逗号分隔
-Value set	值集
 Value sets	值集
-Values	值
 Values (KEY=value; …)	值（KEY=值; …）
 Values separated by commas	值以逗号分隔
 Values without a property definition (free project properties, removed definitions)	无属性定义的值（自由项目属性、已删除的定义）

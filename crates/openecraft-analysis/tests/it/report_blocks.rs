@@ -703,3 +703,26 @@ fn a_new_page_starts_where_a_column_of_the_form_changes() {
     assert!(grouped.iter().all(|t| makers(t).len() == 1));
     assert_eq!(grouped.concat().len(), one[0].len());
 }
+
+#[test]
+fn of_two_blocks_with_conditions_only_the_one_that_applies_has_pages() {
+    let mut prj = demo_project();
+    prj.info.name = "Line 1".into();
+    for (name, line) in [("One", "Line 1"), ("Two", "Line 2")] {
+        prj.report_blocks.push(ReportBlock { per_group: false, condition: format!("project.name = \"{line}\""), ..block(name, ReportKind::DeviceList) });
+    }
+    let pages = |prj: &Project| (report_pages(prj, Some("One")).len(), report_pages(prj, Some("Two")).len());
+    assert_eq!(generate_all(&mut prj).unwrap(), 1);
+    assert_eq!(pages(&prj), (1, 0));
+    // Another project: the block that applied is out of date and loses its pages.
+    prj.info.name = "Line 2".into();
+    assert_eq!(out_of_date_blocks(&prj, || openecraft_analysis::checked_analysis(&prj)), [Some(true), Some(true)]);
+    assert_eq!(generate_all(&mut prj).unwrap(), 1);
+    assert_eq!(pages(&prj), (0, 1));
+    assert_eq!(out_of_date_blocks(&prj, || openecraft_analysis::checked_analysis(&prj)), [Some(false), Some(false)]);
+    // One that fails says so and keeps the pages there are.
+    prj.report_blocks[1].condition = "project.name = ".into();
+    assert!(applies(&prj, &prj.report_blocks[1]).unwrap_err().contains("Two"));
+    assert!(generate_all(&mut prj).is_err());
+    assert_eq!(pages(&prj), (0, 1));
+}

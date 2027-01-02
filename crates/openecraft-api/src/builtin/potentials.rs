@@ -337,12 +337,12 @@ fn set_potential(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         let color = a.str("color").map(|v| wire_color(prj, v)).transpose()?;
         let cross = a.str("cross_section").map(cross_section).transpose()?;
+        let layer = line_layer_arg(prj, a)?;
         let frequency = a.num("frequency");
         if frequency.is_some_and(|f| !(0.0..=MAX_FREQUENCY).contains(&f)) {
             return Err(crate::coded(crate::ErrorKind::OutOfRange, tr_fmt!("The frequency of a potential is from 0 to {} Hz", MAX_FREQUENCY)));
         }
         let counters = a.value("counter_potentials").map(|v| counters(prj, &name, v)).transpose()?;
-        let layer = line_layer_arg(prj, a)?;
         let i = match prj.potentials.iter().position(|p| p.name == name) {
             Some(i) => i,
             None => {
