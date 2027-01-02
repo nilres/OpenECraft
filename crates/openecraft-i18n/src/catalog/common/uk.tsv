@@ -623,6 +623,7 @@ Object	Об’єкт
 Off	Вимк.
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Старіші версії OpenECraft, зокрема й у колег, не можуть відкрити перетворений проєкт.
 On	Увімк.
+Only cables with a question mark in their tag get a number	Номер отримують лише кабелі зі знаком питання в позначенні
 Only rows containing this text	Лише рядки з цим текстом
 Only the boxes this update scheme takes	Лише рамки, які бере ця схема оновлення
 Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	Лише групи за цими шаблонами, напр. -X* (через кому); порожньо: усі
@@ -715,6 +716,7 @@ Place	Місце
 Placed	Розміщено
 Placement	Розміщення
 Placement scheme	Схема розміщення
+Placement schemes	Схеми розміщення
 Plate on stand-offs	Панель на стійках
 Plate standoff	Стійка панелі
 Plinth	Цоколь
@@ -963,6 +965,7 @@ Supplier	Постачальник
 Supply	Постачання
 Supply system	Мережа живлення
 Swing frame	Поворотна рама
+Switched off	Вимкнені
 Symbol	Символ
 Symbol key	Ключ символу
 Symbol: {}	Символ: {}
@@ -1070,6 +1073,7 @@ Unknown command: {}	Невідома команда: {}
 Unknown connector: {}	Невідомий конектор: {}
 Unknown device: {}	Невідомий пристрій: {}
 Unknown enclosure system: {}	Невідома система корпусів: {}
+Unknown face {}	Невідома грань {}
 Unknown face: {}	Невідома грань: {}
 Unknown field: {}	Невідоме поле: {}
 Unknown format: {}	Невідомий формат: {}
@@ -1105,6 +1109,7 @@ Upload	Вивантажити
 Uploading {}…	Вивантаження {}…
 Use	Призначення
 Used	Використовується
+Used for	Використовується для
 User	Користувач
 User name	Ім’я користувача
 Users	Користувачі
@@ -1195,6 +1200,7 @@ yes	так
 {} exists already: pass overwrite to replace it	{} вже існує: вкажіть overwrite, щоб замінити
 {} is missing at this revision	{} відсутній у цій ревізії
 {} is not a PNG or JPEG image	{} не є зображенням PNG або JPEG
+{} is not a language of the project	{} не є мовою проєкту
 {} is not a number	{} не є числом
 {} is not defined	{} не визначено
 {} is used by: {}	{} використовується для: {}
@@ -1203,6 +1209,7 @@ yes	так
 {} mm	{} мм
 {} must not be negative	{} не може бути від'ємним
 {} on page {}	{} на сторінці {}
+{} pages	Сторінок: {}
 {} parts	Виробів: {}
 {} projects	Проєктів: {}
 {} users	Користувачів: {}

@@ -615,6 +615,7 @@ Object	개체
 Off	끄기
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	이전 버전의 OpenECraft에서는 동료가 사용하는 버전도 포함하여 변환된 프로젝트를 열 수 없습니다.
 On	켜기
+Only cables with a question mark in their tag get a number	태그에 물음표가 있는 케이블만 번호를 받습니다
 Only rows containing this text	이 텍스트가 포함된 행만
 Only the boxes this update scheme takes	이 업데이트 스키마가 선택하는 박스만
 Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	이 패턴과 일치하는 그룹만, 예: -X*(쉼표로 구분). 비어 있음: 모두
@@ -707,6 +708,7 @@ Place	자리
 Placed	배치됨
 Placement	배치
 Placement scheme	배치 스키마
+Placement schemes	배치 스키마
 Plate on stand-offs	스페이서 위의 판
 Plate standoff	판 스페이서
 Plinth	받침대
@@ -952,6 +954,7 @@ Supplier	공급업체
 Supply	공급
 Supply system	전원 계통
 Swing frame	회전 프레임
+Switched off	꺼짐
 Symbol	심볼
 Symbol key	심볼 키
 Symbol: {}	심볼: {}
@@ -1054,6 +1057,7 @@ Unknown command: {}	알 수 없는 명령: {}
 Unknown connector: {}	알 수 없는 커넥터: {}
 Unknown device: {}	알 수 없는 장치: {}
 Unknown enclosure system: {}	알 수 없는 외함 시스템: {}
+Unknown face {}	알 수 없는 면 {}
 Unknown face: {}	알 수 없는 면: {}
 Unknown field: {}	알 수 없는 필드: {}
 Unknown format: {}	알 수 없는 형식: {}
@@ -1089,6 +1093,7 @@ Upload	업로드
 Uploading {}…	{} 업로드 중…
 Use	용도
 Used	사용됨
+Used for	용도
 User	사용자
 User name	사용자 이름
 Users	사용자
@@ -1174,6 +1179,7 @@ yes	예
 {} exists already	{}이(가) 이미 있습니다
 {} exists already: pass overwrite to replace it	{}이(가) 이미 있습니다. 바꾸려면 overwrite를 지정하세요
 {} is not a PNG or JPEG image	{}은(는) PNG 또는 JPEG 이미지가 아닙니다
+{} is not a language of the project	{}은(는) 프로젝트의 언어가 아닙니다
 {} is not a number	{}은(는) 숫자가 아닙니다
 {} is not defined	{}이(가) 정의되어 있지 않습니다
 {} is used by: {}	{}을(를) 사용하는 항목: {}
@@ -1182,6 +1188,7 @@ yes	예
 {} mm	{} mm
 {} must not be negative	{}은(는) 음수일 수 없습니다
 {} on page {}	페이지 {1}의 {0}
+{} pages	페이지 {}개
 {} parts	부품 {}개
 {} projects	프로젝트 {}개
 {} users	사용자 {}개

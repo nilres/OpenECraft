@@ -70,7 +70,7 @@ impl App {
         if self.active_doc == Pane::LayoutView && matches!(cmd, Cmd::Cut | Cmd::Copy | Cmd::Paste) {
             return if cmd == Cmd::Paste { self.panel_ui.can_paste() } else { !self.panel_ui.selection.is_empty() };
         }
-        if self.active_doc == Pane::LayoutView && cmd == Cmd::PasteKeepTags {
+        if self.active_doc == Pane::LayoutView && matches!(cmd, Cmd::PasteKeepTags | Cmd::PasteNumberLater) {
             return false;
         }
         if cmd == Cmd::Delete && self.deletes_of_views() {
@@ -94,7 +94,7 @@ impl App {
             // The section is one of the page, not of the panel layout.
             Cmd::CutSection => has_sel && self.active_doc != Pane::LayoutView,
             Cmd::Cut | Cmd::Copy | Cmd::Delete | Cmd::Mirror | Cmd::BringToFront | Cmd::BringForward | Cmd::SendBackward | Cmd::SendToBack | Cmd::MoveBy | Cmd::MultipleCopy | Cmd::SaveSelectionAsMacro | Cmd::AutoConnectSelection => has_sel,
-            Cmd::Paste | Cmd::PasteKeepTags => self.editor.clip.as_ref().is_some_and(|clip| self.page_editable() || clip.only_graphics()),
+            Cmd::Paste | Cmd::PasteKeepTags | Cmd::PasteNumberLater => self.editor.clip.as_ref().is_some_and(|clip| self.page_editable() || clip.only_graphics()),
             Cmd::CopyToProject => self.active_doc != Pane::LayoutView && !self.copy_targets().is_empty() && self.copy_source_ok(),
             Cmd::AlignCoreLabels => self.core_label_definition().is_some(),
             Cmd::TrackNet | Cmd::TrackSignal | Cmd::TrackPotential => self.selected_wire().is_some() || self.editor.tracking.as_ref().map(|t| t.extent) == tracked_extent(cmd),
@@ -117,6 +117,7 @@ impl App {
             Cmd::PdfInLanguage => !self.session.prj.languages.targets.is_empty(),
             Cmd::UpdateReportBlocks => !self.session.prj.report_blocks.is_empty(),
             Cmd::RenameDevice => self.selected_tag().is_some_and(|tag| !self.name_outside(&tag)),
+            Cmd::FunctionTexts => !self.view_only() && self.plugins.command("set_function_texts").is_some() && self.selected_tag().is_some_and(|tag| !self.device_outside(&tag)),
             Cmd::ExchangeDeviceTags => !self.view_only() && self.plugins.command("exchange_device_tags").is_some() && self.two_selected_devices().is_some_and(|(a, b)| !self.name_outside(&a) && !self.name_outside(&b)),
             Cmd::PartSelection => self.selected_tag().is_some_and(|tag| !self.device_outside(&tag)),
             Cmd::EditSymbol => self.selected_symbol().is_some(),
@@ -126,7 +127,9 @@ impl App {
             Cmd::CopySymbolToProject => !self.view_only() && self.plugins.command("copy_symbol_to_project").is_some() && self.selected_builtin_symbol().is_some(),
             Cmd::ExchangeConnectionEnds => !self.view_only() && self.plugins.command("exchange_connection_ends").is_some() && self.selected_connection().is_some(),
             Cmd::RenameCable => self.selected_cable().is_some_and(|id| !self.cable_outside(id)) && self.page_unlocked() && !self.view_only() && self.can_rename_cable(),
+            Cmd::GenerateCables => !self.view_only() && self.plugins.command("generate_lines").is_some(),
             Cmd::NewDevice => !self.view_only() && self.plugins.command("create_devices").is_some(),
+            Cmd::NumberCables => !self.view_only() && !self.session.prj.cables.is_empty() && self.plugins.command("number_cables").is_some(),
             Cmd::NewTerminalStrip => !self.view_only(),
             Cmd::Git | Cmd::GitSetUp | Cmd::GitCommit | Cmd::GitSync | Cmd::GitBranches | Cmd::GitPullRequest | Cmd::GitClone => openecraft_ui::io::has_file_system(),
             Cmd::SyncLibrary => openecraft_ui::io::has_file_system() && !self.view_only(),
@@ -396,6 +399,7 @@ impl App {
             Cmd::CrossingTool => *tool == Tool::Junction(JunctionKind::Crossing),
             Cmd::BridgeTool => *tool == Tool::Junction(JunctionKind::Bridge),
             Cmd::BreakPointTool => *tool == Tool::Junction(JunctionKind::Break),
+            Cmd::DiagonalTool => *tool == Tool::Diagonal,
             Cmd::LineTool => *tool == Tool::Line,
             Cmd::RectTool => *tool == Tool::Rect,
             Cmd::DeviceBoxTool => *tool == Tool::DeviceBox,
@@ -897,11 +901,16 @@ impl App {
                     Err(e) => self.notify_error(ctx, e),
                 }
             }
-            Cmd::Paste | Cmd::PasteKeepTags => {
+            Cmd::Paste | Cmd::PasteKeepTags | Cmd::PasteNumberLater => {
                 if let Some(clip) = self.editor.clip.clone() {
                     let text = self.editor.clip_text.clone();
                     let at = self.editor.paste_at(&self.session.prj, page, &clip, &text);
-                    self.editor.selection = self.paste_items(page, &clip, at, if cmd == Cmd::PasteKeepTags { ops::PasteTags::Keep } else { ops::PasteTags::New });
+                    let tags = match cmd {
+                        Cmd::PasteKeepTags => ops::PasteTags::Keep,
+                        Cmd::PasteNumberLater => ops::PasteTags::Later,
+                        _ => ops::PasteTags::New,
+                    };
+                    self.editor.selection = self.paste_items(page, &clip, at, tags);
                     self.editor.set_tool(Tool::Select);
                     let n = self.editor.selection.len();
                     self.notify(ctx, super::counted(n, tr("1 object pasted"), tr_fmt!("{} objects pasted", n)));
@@ -931,6 +940,7 @@ impl App {
             Cmd::CopyPages => self.copy_pages(ctx),
             Cmd::PastePages => self.paste_pages(ctx),
             Cmd::PastePagesAdapted => self.open_adapt_pages(ctx),
+            Cmd::CopyPagesBetween => self.open_copy_between(),
             Cmd::SortPages => {
                 let id = self.session.prj.pages[page].id;
                 // A step on the pages by their place, as the command `sort_pages` does it: also for pages whose names or
@@ -1064,14 +1074,15 @@ impl App {
             Cmd::CrossingTool => self.set_tool(Tool::Junction(JunctionKind::Crossing)),
             Cmd::BridgeTool => self.set_tool(Tool::Junction(JunctionKind::Bridge)),
             Cmd::BreakPointTool => self.set_tool(Tool::Junction(JunctionKind::Break)),
+            Cmd::DiagonalTool => self.set_tool(Tool::Diagonal),
             Cmd::InterruptionPoint => self.set_tool(Tool::Place("intr")),
             Cmd::PotentialPoint => self.set_tool(Tool::Place("pot")),
             Cmd::DeviceBoxTool => self.set_tool(Tool::DeviceBox),
             Cmd::DeviceBoxOutlineTool => self.set_tool(Tool::DeviceBoxOutline),
             Cmd::DeviceConnectionTool => self.set_tool(Tool::Place(openecraft_core::symbols::DEVICE_POINT)),
             Cmd::InsertMacro => self.show_pane(Pane::Tool(ToolPane::Macros)),
-            Cmd::SaveSelectionAsMacro => self.save_as_macro(false),
-            Cmd::SavePageAsMacro => self.save_as_macro(true),
+            Cmd::SaveSelectionAsMacro => self.save_as_macro(ctx, false),
+            Cmd::SavePageAsMacro => self.save_as_macro(ctx, true),
             Cmd::GenerateMacros => self.generate_macros(ctx),
             Cmd::LineTool => self.set_tool(Tool::Line),
             Cmd::RectTool => self.set_tool(Tool::Rect),
@@ -1173,11 +1184,18 @@ impl App {
             Cmd::RenameCable => {
                 if let Some(id) = self.selected_cable() { self.open_cable_rename(id); }
             }
+            Cmd::FunctionTexts => {
+                if let Some(tag) = self.selected_tag() {
+                    self.function_texts = Some(super::function_texts_ui::Draft::new(&self.session, &tag));
+                }
+            }
+            Cmd::GenerateCables => self.open_cable_generation(),
             Cmd::ExchangeDeviceTags => {
                 if let Some((a, b)) = self.two_selected_devices() {
                     self.exchange_device_tags(ctx, &a, &b);
                 }
             }
+            Cmd::NumberCables => self.cable_numbering.show = true,
             Cmd::RenameDevice => {
                 if let Some(tag) = self.selected_tag() {
                     self.rename_device = Some((tag.clone(), tag));

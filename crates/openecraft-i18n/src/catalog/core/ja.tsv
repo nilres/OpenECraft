@@ -33,6 +33,7 @@ A column of a view has only a header, a format and a width	ビューの列には
 A corner of the region is no finite number	領域の角が有限の数ではありません
 A corner of the region lies more than {} mm from the origin	領域の角が原点から {} mm より離れています
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	昼光率は0～100 %です。0は用途の値になります
+A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	デバイスまたはケーブルのタグに「?」が付いています。後で番号を付けるために貼り付けられたものです。対処: 「?」の付いたタグに対してデバイスまたはケーブルの番号付けを実行するか、手動でタグを付けてください。
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	機器または付属品が板にねじ止めされているのに部品に取付穴の指定がないか、機器が扉にあるのに部品に切り欠きの指定がありません。その場合、穴あけパターンと機械のプログラムは対角の 2 つの穴、または外形に合わせた切り欠き (操作機器と表示機器は Ø 22.5 mm) を仮定しますが、合わないことがあります。対処: メーカーの図面から部品の取付穴または切り欠きを入力するか、その項目の加工をオフにして手作業で加工します。
 A device tag must not be empty	機器タグは空にできません
 A fabric lets 0 to 1 of the light through, and its openings are at most that	生地は光の0～1を通し、開口部はそれ以下です
@@ -283,6 +284,8 @@ Cable {} has several shields: give the id of one	ケーブル {} には複数の
 Cable {} is a {} cable on a {} connection	ケーブル {} は {} ケーブルですが、{} 接続に使用されています
 Cable {} is used for {} bus connections	ケーブル {} が {} 件のバス接続に使用されています
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	ケーブル {} には曲げ半径 {} mm が必要ですが、ケーブルキャリア {} は {} mm です
+Cable {}: its length is marked as known, but none is entered	ケーブル {}: 長さは既知に設定されていますが、入力されていません
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	ケーブル {}: 既知の長さ {} m は計画された経路の {} m より短いです
 Cables and wire numbers	ケーブルと電線番号
 Calculated with these opened terminals closed: {}	次の開放端子を閉じているとして計算: {}
 Cam profile switch NC	カムプロファイルスイッチ b接点
@@ -637,6 +640,7 @@ EPLAN symbol library (.esl, .epj)	EPLAN シンボルライブラリ (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP 品目マスターと部品表 (CSV)
 ETIM class	ETIM クラス
+Each one in the project counts once	プロジェクト内でそれぞれ1回数えます
 Earth electrode	接地極
 Earth rod	接地棒
 East-west on a flat roof	陸屋根に東西向き
@@ -715,6 +719,7 @@ Escape route {}: {} lx at the darkest point of its middle band in emergency oper
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	避難経路 {}: そのうち {} m はレベルの部屋の外か家具の中にあり、計算されません
 Estimated	推定
 Every label this often (default: as the scheme says)	各ラベルの回数 (既定: スキームに従う)
+Evenly spaced	等間隔
 Every page and all data of the project	プロジェクトのすべてのページとすべてのデータ
 Every page but the report pages; the report blocks stay to generate them again	レポートページ以外のすべてのページ。レポートブロックは再生成できるように残ります
 Every wire of the list was exported already and has not changed since	一覧の電線はすべて出力済みで、その後変更されていません
@@ -791,6 +796,9 @@ Fluid power and process	流体技術とプロセス
 Fluid power settings	流体動力の設定
 Flush-mounted in the floor	床内隠ぺい
 Flush-mounted in the wall	壁内隠ぺい
+Follows from the length of the cable	ケーブルの長さで決まります
+Follows from the length of the rail, duct or busbar in the panel layout	盤レイアウトのレール、ダクト、バスバーの長さで決まります
+Follows from the system, the size and the build of the enclosure	エンクロージャのシステム、サイズ、構成で決まります
 Foot switch NC	フットスイッチ b接点
 Foot switch NO	フットスイッチ a接点
 Foot switch NO (NFPA)	フットスイッチ a接点 (NFPA)
@@ -1171,6 +1179,7 @@ Machine number	機械番号
 Macro {} comes from standard {}, further down the list than {}	マクロ {} は規格 {} からのもので、リストで {} より下にあります
 Macro {} has no variant {}	マクロ {} にはバリアント {} がありません
 Macro {} has version {} and version {} (page {})	マクロ {} にバージョン {} とバージョン {} があります (ページ {})
+Macro {}: a macro of several pages cannot have parameters or components	マクロ {}: 複数ページのマクロにはパラメータやコンポーネントを設定できません
 Macro {}: the macro changed since this box was placed. Update the box first	マクロ {}：このボックスの配置後にマクロが変更されました。先にボックスを更新してください
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	マクロ {}: この枠の配置元のマクロはプロジェクトにもうありません。先に枠を更新してください
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	マクロ {}: この枠の配置元のマクロはプロジェクトにもうありません。枠を更新すると、代わりに規格 {} のマクロが描かれます
@@ -1471,6 +1480,7 @@ Observer {}	観測者 {}
 Octagon	8角形
 Of the free space	空きスペースに合わせる
 Of the nearest rail or duct	最も近いレールまたはダクトに合わせる
+Of the whole face	面全体に合わせる
 Office	オフィス
 Ohm	オーム
 Ohmmeter	抵抗計
@@ -1645,6 +1655,8 @@ Part differs	部品が異なります
 Part note	部品の備考
 Part {} has no position number in the bill of materials	部品 {} には部品表の位置番号がありません
 Part {} is {} in the PLM system (used by {})	部品 {} は PLM システムで {} です ({} で使用)
+Part {} names no connection points of a single terminal	部品 {} には単一の端子の接続ポイントの指定がありません
+Part {} names the designation of its terminal; all terminals that get it would be one	部品 {} は端子の名称を指定しています。この部品を割り当てた端子はすべて 1 つの端子になります
 Partial	部分的
 Partition {}	仕切り板 {}
 Partly cloudy sky	薄曇り
@@ -1801,7 +1813,9 @@ Project property of the property database (by key)	プロパティデータベ�
 Project revision	プロジェクトリビジョン
 Project symbols	プロジェクトシンボル
 Proof test interval	プルーフテスト間隔
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	機器のページに示すプロパティ。順序どおりに ; で区切り、名前またはプロパティキーで指定、= の後に独自の名前、例: device.description=用途（既定: 機器に設定されたもの）
 Properties of an IFC file (.ifc)	IFC ファイルのプロパティ (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	機器のページに示す各部品のプロパティ（device_properties と同様）、例: part.manufacturer; part.price（既定: 技術データ、価格と仕入先は除く）
 Prospective short-circuit current	推定短絡電流
 Protection against electric shock: the measures and their components	感電保護：保護方式とその構成要素
 Protection class	保護クラス
@@ -2044,6 +2058,7 @@ Search direction of tag adoption	記号の引き継ぎの検索方向
 Second	秒
 Second end only	第 2 端のみ
 Secondary voltage	二次電圧
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	機器のページの項目を順序どおりにコンマで区切って指定：properties, parts, placements（既定: すべて）
 Segment definitions	セグメント定義
 Segregation: {} run together with power conductors over {} mm	離隔: {} が動力導体と {} mm にわたって並走しています
 Selective up to (A)	選択遮断の上限 (A)
@@ -2115,6 +2130,7 @@ Short circuit between {} and {}	{} と {} の間が短絡しています
 Short circuit between {} and {} through {}	{} と {} の間が {} を経て短絡しています
 Shut-off valve	遮断弁
 Side of the connection point designations	接続ポイントの名称の側
+Side panel	側板
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	信号
 Signal and operating devices	表示機器と操作機器
@@ -2251,6 +2267,9 @@ Suitable for drag chains	ケーブルキャリア対応
 Sum	合計
 Sun {} h a year, {} h where it shines longest	日照 年間 {} 時間、最長で {} 時間
 Supplementary bonding	補助等電位ボンディング
+Supplementary field of the page's document kind (structure management)	ページの文書種別の補足フィールド (構造管理)
+Supplementary field of the page's function (structure management)	ページの機能の補足フィールド (構造管理)
+Supplementary field of the page's location (structure management)	ページの取付場所の補足フィールド (構造管理)
 Supplementary fields	補足フィールド
 Suppliers	仕入先
 Supply and metering	受電と計量
@@ -2298,6 +2317,7 @@ T fitting	T 継手
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	ページ {} のT分岐がその接続線と合いません：その方向に1本、横方向に2本の接続線が必要で、その位置に接続点があってはなりません
 Tabloid landscape	Tabloid 横
 Tachometer	回転計
+Tags still to be numbered	まだ番号が付いていないタグ
 Tank	タンク
 Tanks	タンク
 Tap	タップ
@@ -2380,6 +2400,7 @@ The corner radius is at most half the short side: {} mm	角の半径は短い辺
 The corners of the plot boundary must be numbers	敷地境界の頂点は数値でなければなりません
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	敷地の昼光がある時刻に設定されていますが、その基準点には緯度と経度がありません: 太陽の位置を決められません
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	デモプロジェクト：PLC の入出力、レール、配線ダクト、扉機器を含む盤の配置図、扉ハーネス、モータケーブル。
+The device pages have the property {} twice	機器のページにプロパティ {} が 2 回あります
 The drawing has more than {} points	図面の点が {} 個を超えています
 The drawing has no closed outline	図面に閉じた輪郭がありません
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} 枚のシートの図面がページの作図領域より大きい: フィットのオプションで縮小されます
@@ -2435,6 +2456,7 @@ The luminaire can hang 0 to {} mm below the ceiling	照明器具は天井から 
 The machine cannot be read: {}	機械を読み取れません: {}
 The macro box has no items left	マクロボックスにアイテムが残っていません
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	マクロ {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
+The macro {} holds several pages: it can only be inserted as pages	マクロ {} には複数のページが含まれています。ページとしてのみ挿入できます
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	部品のマクロ {} は規格 {} の別のマクロと同じ名前です。マクロ枠を更新すると、その図面が置き換えられます
 The maintenance factor is above 0 and at most 1	保守率は0より大きく1以下です
 The matching key {} cannot be computed for {}: {}	照合キー {} を {} について計算できません: {}
@@ -2536,6 +2558,7 @@ The section [mill_lift] has to lift the tool in a line before {x} and {y} and to
 The section [{}] needs the placeholders {}	セクション [{}] にはプレースホルダー {} が必要です
 The section needs a name	セクションには名前が必要です
 The segment {} has no length to split there	セグメント{}にはそこで分割できる長さがありません
+The selection has no hole or cutout to make	選択に加工する穴や開口がありません
 The separator of join stays its first argument	join の区切り文字は最初の引数のままです
 The sides of the outline cross or touch each other	輪郭の辺が交差または接触しています
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	シミュレーションは {} s でステップ {} の途中で停止しました: 回路と PLC プログラムの計算が多すぎます。待ち時間を短くするか、PLC のサイクルを長くしてください
@@ -2591,6 +2614,7 @@ This project is not a subproject	このプロジェクトはサブプロジェ�
 This quantity is counted by the program: change what it counts	この数量はプログラムが数えています: 数える対象を変更してください
 Thousand circular mils	1000サーキュラーミル
 Threads	ねじ
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	各シンボルに3つのリンク：左は機器の次の位置へ、右は前の位置へ、中央は主機能へ、主機能からは機器のページへ（device_pages 使用時）
 Through hole	貫通穴
 Through hole with nut	ナット付き貫通穴
 Through-beam receiver, 3-wire	透過形受光器 (3 線式)
@@ -2716,6 +2740,7 @@ Unknown placeholder {} in the text of a wire, use {}	電線のテキストに不
 Unknown placeholder {} in the text of the bookmarks	しおりの文字列に不明なプレースホルダー {} があります
 Unknown revision	不明なリビジョン
 Unknown scope {}, use all or new	不明な scope: {}。all または new を使用してください
+Unknown section of the device pages: {}, use properties, parts or placements	機器のページの不明な項目: {}、properties、parts、placements のいずれかを使用してください
 Unknown separator {}, use semicolon, comma or tab	不明な区切り: {}。semicolon、comma または tab を使用してください
 Unknown settings level: {}	不明な設定レベル: {}
 Unknown source {}, use panel, harness or all	不明な source: {}。panel、harness、all のいずれかを使用してください
@@ -2734,6 +2759,7 @@ User symbols	ユーザーシンボル
 Utilisation (%)	使用率 (%)
 Utilization category	使用カテゴリ
 Vacuum	真空
+Values set for the whole project	プロジェクト全体に設定された値
 Valve function	バルブ機能
 Valve terminal	バルブターミナル
 Valve, solenoid valve	バルブ、電磁弁
@@ -2910,6 +2936,12 @@ is none of	のいずれでもない
 is not	と等しくない
 is not empty	が空でない
 is one of	のいずれか
+it has the part of its area	領域の部品を使用しています
+it is a level of a multi-level terminal	多段端子の段です
+it is open	開放されています
+it is placed by itself in the panel layout	盤レイアウトに単独で配置されています
+its page is not evaluated	そのページは評価されません
+its part names no connection points; give a part or their number	部品に接続ポイントの指定がありません。部品または接続ポイントの数を指定してください
 leakage	ドレン
 low	低
 measuring	測定
@@ -2928,6 +2960,7 @@ on page {}	ページ {} 上
 on the door	扉上
 on the left	左
 on the right	右
+one drawing has {} connected connection points, the part has {}	1 つの図形に接続済みの接続ポイントが {} 個ありますが、部品には {} 個です
 orange	橙
 over the door hinge, direct	扉ヒンジ経由、直接
 over the door hinge, via cable ducts	扉ヒンジ経由、配線ダクト経由
@@ -2945,6 +2978,7 @@ rerouted (frozen route no longer possible)	再配線 (固定されたルート�
 resolved	解決済み
 return	戻り
 routed	配線済み
+routed, known length of {} m stays	配線済み、既知の長さ {} m を保持
 section {}	セクション {}
 shield clamp ({} mm away)	シールドクランプ ({} mm 先)
 silver	銀
@@ -2992,6 +3026,7 @@ yellow	黄
 {} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	{} は送信できません: マスターライブラリの別の項目がこのキーを使用しています (その項目も送信するか、この項目の名前を変更してください)
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	{} は送信できません: プロジェクトはこれを専用のファイルに保存していません (キーまたはファイル名が一意ではありません)
 {} cannot exchange its tag with itself	{} は自分自身とタグを交換できません
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	接続ポイントが {} 個接続されていますが、部品には {} 個です。名称を新しく付ける場合にのみ分割されます
 {} differences taken over	{} 件の相違点を反映しました
 {} does not take these values	{} はこれらの値を受け付けません
 {} does not take {} and {}	{} は {} と {} を受け付けません
@@ -3049,6 +3084,7 @@ yellow	黄
 {} is no ID: an ID is a whole number of a client and a counter	{} は ID ではありません: ID はクライアントとカウンターから成る整数です
 {} is no assignment of the form Set.Name=property	{} は Set.Name=プロパティ の形式の割り当てではありません
 {} is no cabinet: only cabinets have mounting planes	{} はエンクロージャーではありません: 取付面があるのはエンクロージャーだけです
+{} is no function of {}	{} は {} の機能ではありません
 {} is no luminaire for the ceiling	{} は天井用の照明器具ではありません
 {} is no structure: enter it as =A1+CAB1	{} は構造ではありません。=A1+CAB1 のように入力してください
 {} is no terminal: only a terminal can be drawn in pieces	{} は端子ではありません: 複数の部分に分けて描画できるのは端子だけです
@@ -3073,6 +3109,7 @@ yellow	黄
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} は {} に対して {} A までしか選択遮断されません (短絡電流 {} A)
 {} is short-circuited	{} が短絡しています
 {} is short-circuited through {}	{} が {} を経て短絡しています
+{} is still to be numbered	{} にはまだ番号が付いていません
 {} is the archive of a project folder and is only read: import it as a project folder to change the project	{} はプロジェクトフォルダーのアーカイブで、読み取り専用です。プロジェクトを変更するには、プロジェクトフォルダーとしてインポートしてください
 {} is used already	{} は既に使用されています
 {} is used before it is defined	{} は定義される前に使用されています
@@ -3235,6 +3272,8 @@ yellow	黄
 {}: no service space of {} mm in front of {} (the door is too close)	{0}: {2} の前面に {1} mm のサービススペースがありません (扉が近すぎます)
 {}: none for this cross-section	{}：この断面積用はありません
 {}: not in the single-line diagram	{}: 単線結線図にありません
+{}: not optimized, nothing is changed: a potential would be parted	{}: 最適化されず、何も変更されていません: 電位が分断されます
+{}: not optimized, nothing is changed: two potentials would be connected	{}: 最適化されず、何も変更されていません: 2 つの電位が接続されます
 {}: not placed in the panel layout	{}: 盤レイアウトに配置されていません
 {}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: 未検証、後方のブスバー {} の部品データに定格電流またはバーの寸法がありません
 {}: only a single-line or overview symbol can be a further placement	{}: 追加の配置にできるのは単線シンボルまたは概要シンボルだけです

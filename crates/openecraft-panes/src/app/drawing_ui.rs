@@ -672,6 +672,8 @@ fn rung_rows(ui: &mut egui::Ui, r: &mut frame::Rungs) {
 pub enum DeviceAction {
     Select,
     Place,
+    /// Its open functions, one click each.
+    PlaceAll,
     StopPlacing,
     Rename,
     SelectPart,
@@ -701,6 +703,9 @@ pub fn device_menu(ui: &mut egui::Ui, placing: bool, placed: bool, keeps: &MenuK
     };
     if item(ui, place, keeps.place).on_hover_text(hint).clicked() {
         a = Some(DeviceAction::Place);
+    }
+    if item(ui, tr("Place all open functions in sequence"), keeps.place).on_hover_text(tr("Each click into the page places the next one; Esc ends it")).clicked() {
+        a = Some(DeviceAction::PlaceAll);
     }
     if placing && ui.button(tr("Stop placing for this device")).clicked() {
         a = Some(DeviceAction::StopPlacing);
@@ -1667,6 +1672,7 @@ impl PropertiesState<'_> {
         let effective = structure::region_scope(pg, r).structure();
         let defs: Vec<(String, String, bool)> = properties::all_defs(prj)
             .filter(|d| d.inherit_from_region && properties::inherits_from_regions(d) && d.indices == 0)
+            .filter(|d| !d.deprecated || r.values.contains_key(&d.key))
             .map(|d| (d.key.clone(), d.title(), d.locked()))
             .collect();
         let before = r.clone();
@@ -1751,9 +1757,12 @@ impl PropertiesState<'_> {
             return;
         }
         let mut tool = Object::Junction(Box::new(j.clone()));
-        let (chosen, _) = self.attr_cards(ui, self.session.page, std::slice::from_ref(&tool), &[Attr::Dot(false)], None);
+        let (chosen, _) = self.attr_cards(ui, self.session.page, std::slice::from_ref(&tool), &[], None);
         attrs::visit(&mut tool, &attrs::On::default(), &mut super::attrs::take_from(&chosen));
         if let Object::Junction(new) = tool {
+            if new.dot != j.dot {
+                self.editor.dots = Some(new.dot);
+            }
             j = *new;
         }
         let keys = &self.editor.shortcuts;
