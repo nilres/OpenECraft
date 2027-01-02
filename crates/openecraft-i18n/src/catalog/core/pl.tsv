@@ -1737,6 +1737,8 @@ Part note	Uwaga do artykułu
 Part {} contains itself: {}	Artykuł {} zawiera sam siebie: {}
 Part {} has no position number in the bill of materials	Artykuł {} nie ma numeru pozycji w zestawieniu materiałów
 Part {} is {} in the PLM system (used by {})	Artykuł {} ma w systemie PLM stan {} (używany przez {})
+Part {} names no connection points of a single terminal	Artykuł {} nie podaje punktów połączeń pojedynczego zacisku
+Part {} names the designation of its terminal; all terminals that get it would be one	Artykuł {} podaje oznaczenie swojego zacisku; wszystkie zaciski, które go otrzymają, byłyby jednym
 Partial	Częściowa
 Partition {}	Przegroda {}
 Partly cloudy sky	Niebo częściowo zachmurzone
@@ -2887,6 +2889,7 @@ User-defined data type	Typ danych zdefiniowany przez użytkownika
 Utilisation (%)	Wykorzystanie (%)
 Utilization category	Kategoria użytkowania
 Vacuum	Próżnia
+Values set for the whole project	Wartości ustawione dla całego projektu
 Valve function	Funkcja zaworu
 Valve terminal	Wyspa zaworowa
 Valve, solenoid valve	Zawór, zawór elektromagnetyczny
@@ -3064,6 +3067,12 @@ is none of	nie jest żadnym z
 is not	nie jest
 is not empty	nie jest puste
 is one of	jest jednym z
+it has the part of its area	ma artykuł swojego obszaru
+it is a level of a multi-level terminal	jest piętrem zacisku wielopoziomowego
+it is open	jest otwarty
+it is placed by itself in the panel layout	jest umieszczony osobno w zabudowie szafy
+its page is not evaluated	jego strona nie jest analizowana
+its part names no connection points; give a part or their number	jego artykuł nie podaje punktów połączeń; podaj artykuł lub ich liczbę
 leakage	przeciek
 low	niski
 measuring	pomiar
@@ -3083,6 +3092,7 @@ on page {}	na stronie {}
 on the door	na drzwiach
 on the left	po lewej
 on the right	po prawej
+one drawing has {} connected connection points, the part has {}	jeden rysunek ma połączone punkty połączeń w liczbie {}, artykuł ma ich {}
 orange	pomarańczowy
 over the door hinge, direct	przez zawias drzwi, bezpośrednio
 over the door hinge, via cable ducts	przez zawias drzwi, kanałami kablowymi
@@ -3151,6 +3161,7 @@ yellow	żółty
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	Zmiany dziennika operacji sprzeczne ze zmianami wprowadzonymi w międzyczasie w plikach: {}; pliki zachowują swoje wartości
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	Zmiany dziennika operacji, których nie było jeszcze w plikach, zostały zastosowane ponownie do plików zmienionych w międzyczasie przez inny program: {}
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	Zmian całych pól w dzienniku operacji nie można zastosować ponownie, dziennik nie zawiera ich wartości: {}
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	połączone punkty połączeń: {}, artykuł ma ich {}; zacisk jest dzielony tylko wtedy, gdy oznaczenia są nadawane od nowa
 {} differences taken over	Przejęte różnice: {}
 {} does not take these values	{} nie przyjmuje tych wartości
 {} does not take {} and {}	{} nie przyjmuje {} i {}
@@ -3413,6 +3424,8 @@ yellow	żółty
 {}: no service space of {} mm in front of {} (the door is too close)	{}: brak przestrzeni serwisowej {} mm przed {} (drzwi są zbyt blisko)
 {}: none for this cross-section	{}: brak dla tego przekroju
 {}: not in the single-line diagram	{}: brak na schemacie jednokreskowym
+{}: not optimized, nothing is changed: a potential would be parted	{}: nie zoptymalizowano, nic nie zmieniono: potencjał zostałby rozdzielony
+{}: not optimized, nothing is changed: two potentials would be connected	{}: nie zoptymalizowano, nic nie zmieniono: dwa potencjały zostałyby połączone
 {}: not placed in the panel layout	{}: nie umieszczono w zabudowie szafy
 {}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: niezweryfikowane, w danych części szyny zbiorczej {} za nim brakuje prądu znamionowego lub wymiaru szyn
 {}: only a single-line or overview symbol can be a further placement	{}: dodatkowym umieszczeniem może być tylko symbol jednokreskowy lub przeglądowy
