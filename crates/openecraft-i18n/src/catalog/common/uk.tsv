@@ -11,6 +11,7 @@
 3D routing	3D-прокладання
 3D view	3D-вигляд
 A connection class needs a name	Класу з’єднання потрібна назва
+A copy replaces the page of the same name in its place; the devices drawn on that page keep their tags	Копія замінює сторінку з такою самою назвою на її місці; пристрої, накреслені на цій сторінці, зберігають позначення
 A cutout needs a width and a height	Вирізу потрібні ширина та висота
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Світильник розраховується лише за його світловим потоком: задайте його виробу світлорозподіл
 A motion named {} already exists	Рух із назвою {} вже існує
@@ -40,6 +41,7 @@ Approve	Погодити
 Approvers	Погоджувачі
 Archive	Архів
 Area	Область
+As drawn	Як накреслено
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Як і на будь-якому сайті, сервер, що віддає цю сторінку, отримує IP-адресу вашого пристрою, щоб відповісти.
 Aspect	Аспект
 At rest	У спокої
@@ -57,6 +59,7 @@ Bold	Жирний
 Bottom	Дно
 Bottom with removable gland plate	Дно зі знімною фланцевою панеллю
 Brake	Гальмо
+Break point	Точка розділення
 Breaking capacity	Відключальна здатність
 Breaking capacity of {} below the fault current at the origin	Комутаційна здатність {} нижча за струм КЗ на вводі
 Bridge	Міст
@@ -108,6 +111,7 @@ Circuit breaker	Автоматичний вимикач
 Circuits	Кола
 Class	Клас
 Classes	Класи
+Classification	Класифікація
 Clear filters	Скинути фільтри
 Clearance bottom	Відстань знизу
 Clearance top	Відстань згори
@@ -139,6 +143,7 @@ Connected to	Підключено до
 Connecting…	Підключення…
 Connection class	Клас з’єднання
 Connection class {} already exists	Клас з’єднання {} уже існує
+Connection definition point	Точка визначення з’єднання
 Connection point	Точка підключення
 Connection point {}	Точка підключення {}
 Connection points	Точки підключення
@@ -352,6 +357,7 @@ Inch	Дюйм
 Incomplete	Не завершено
 Info	Інформація
 Input	Вхід
+Input bytes	Байти входів
 Insert after this page (default: at the end)	Вставити після цієї сторінки (за замовчуванням: у кінці)
 Inspection and test report	Протокол огляду та випробувань
 Inspector	Перевіряючий
@@ -491,6 +497,7 @@ Mounting layout	План монтажу
 Mounting layout {}	План монтажу {}
 Mounting plate	Монтажна панель
 Mounting rail	Монтажна рейка
+Multi-line	Багатолінійна
 NC contact	Розмикальний контакт
 NO contact	Замикальний контакт
 Name	Назва
@@ -519,6 +526,7 @@ No circuit {}	Немає кола {}
 No circuits found	Кола не знайдено
 No connection point {}	Немає точки підключення {}
 No connection {}	Немає з’єднання {}
+No copper bar {}	Немає мідної шини {}
 No core {} on cable {}	Немає жили {} у кабелі {}
 No device {}	Немає пристрою {}
 No enclosure in the panel layout yet.	У компонуванні шафи ще немає корпусу.
@@ -586,6 +594,7 @@ Not a title block file: {}	Не файл основних написів: {}
 Not a valid part: {}	Недійсний виріб: {}
 Not a valid rule set file: {}	Недійсний файл набору правил: {}
 Not applicable	Не застосовується
+Not imported	Не імпортовано
 Not in the schematic	Немає на схемі
 Not passed	Не пройдено
 Not placed	Не розміщено
@@ -600,6 +609,7 @@ Number of cables	Кількість кабелів
 Number of down conductors (0: as many as the class needs for the walls)	Кількість струмовідводів (0: стільки, скільки потребує клас для стін)
 Number the sections 1, 2, 3 … on every level first	Спочатку пронумерувати розділи 1, 2, 3 … на кожному рівні
 Numbering schemes of the revision index	Схеми нумерації індексу ревізії
+Numbers the slots of the cards of a rack in the order of its table	Нумерує слоти плат стійки в порядку її таблиці
 OK	OK
 Object	Об’єкт
 Off	Вимк.
@@ -626,6 +636,7 @@ Other aspect	Інший аспект
 Outer diameter	Зовнішній діаметр
 Outline	Контур
 Output	Вихід
+Output bytes	Байти виходів
 Output file; without it the content is returned	Вихідний файл; без нього повертається вміст
 Output voltage (V)	Вихідна напруга (В)
 Overlap of nibbling hits (0 … 0.9)	Перекриття ударів висічки (0 … 0.9)
@@ -646,6 +657,7 @@ PVC (70 °C)	ПВХ (70 °C)
 Packaging quantity	Кількість в упаковці
 Page	Сторінка
 Page description	Опис сторінки
+Page name	Назва сторінки
 Page name as shown by list_pages	Назва сторінки, як її показує list_pages
 Page name as shown by list_pages (default: all pages)	Назва сторінки, як її показує list_pages (за замовчуванням: усі сторінки)
 Page name {} is used more than once: cross references are ambiguous	Назва сторінки {} використовується кілька разів: перехресні посилання неоднозначні
@@ -671,11 +683,13 @@ Part data is maintained in the parts management	Дані виробів веду
 Part number	Номер виробу
 Part number already exists	Номер виробу вже існує
 Part number of the luminaire	Номер виробу світильника
+Part numbers	Номери виробів
+Part numbers that differ only in case	Номери виробів, що відрізняються лише регістром
 Part picture	Зображення виробу
 Part {}	Виріб {}
 Partition	Розділювальна пластина
 Parts	Вироби
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Вироби (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Вироби (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Пройдено
 Password	Пароль
 Phase sequence	Чергування фаз
@@ -705,6 +719,7 @@ Poles	Полюси
 Ports	Порти
 Pos	Поз.
 Position	Положення
+Position number	Номер позиції
 Position switch, proximity sensor	Кінцевий вимикач, безконтактний датчик
 Position switches	Кінцеві вимикачі
 Potential	Потенціал
@@ -895,12 +910,14 @@ Signed in with Cloudflare Access	Виконано вхід через Cloudflare
 Signed out	Ви вийшли
 Signing in…	Вхід…
 Simulation	Симуляція
+Single-line	Однолінійна
 Single-line / multi-line	Однолінійна / багатолінійна
 Single-line diagram	Однолінійна схема
 Site	Ділянка
 Site plan	Генплан
 Size	Розмір
 Slot	Паз
+Slot number	Номер слота
 Smallest illuminance	Найменша освітленість
 Solenoid not linked	Котушку не пов’язано
 Sort by	Сортувати за
@@ -928,6 +945,7 @@ Subproject name	Назва підпроєкту
 Subsystem	Підсистема
 Successor	Наступник
 Summary	Короткий опис
+Supplementary field	Додаткове поле
 Supplier	Постачальник
 Supply	Постачання
 Supply system	Мережа живлення
@@ -965,15 +983,19 @@ The PLC plugin is switched off	Плагін ПЛК вимкнено
 The change could not be made an undo step and was not made	Зміну не вдалося зробити кроком скасування, і її не виконано
 The changes are listed as files only: {}	Зміни показано лише як файли: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Команди в їхньому порядку: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
+The copies get the next number after the highest one of their structure or section	Копії отримують наступний номер після найбільшого у своїй структурі або розділі
 The doors shown closed (otherwise they are left out and the inside shows)	Двері показано зачиненими (інакше їх пропущено і видно внутрішність)
+The drawing has more than {} objects	У кресленні понад {} об'єктів
 The first {} of {} rows	Перші {} з {} рядків
 The freestanding PV array {} stands outside the plot boundary	Наземне фотоелектричне поле {} стоїть за межею ділянки
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Засліплення оцінюється на припущених місцях: у сітці, сидячи, дивлячись уздовж обох осей приміщення
 The glare rating UGR {} is above its limit of {}	Оцінка засліплення UGR {} перевищує свою межу {}
 The identifier must not be empty	Позначення не може бути порожнім
+The line crosses no wire	Лінія не перетинає жодного проводу
 The long side of the modules along the rows	Довга сторона модулів уздовж рядів
 The macro needs a name	Макросу потрібна назва
 The month is 1 to 12 and the day one of that month	Місяць від 1 до 12, а день — один із днів цього місяця
+The numbering scheme needs a name	Схемі нумерації потрібна назва
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Габаритні ширина й висота з розмірами (глибина на вигляді згори; не на ізометричному вигляді)
 The part number must not be empty	Номер виробу не може бути порожнім
 The plugin Project management is switched off	Плагін «Керування проєктами» вимкнено
@@ -983,6 +1005,7 @@ The price refers to this many units	Ціна стосується такої к�
 The project changed: the simulation starts at rest again	Проєкт змінено: симуляція знову починається зі стану спокою
 The project has no circuits fed from the mains	У проєкті немає кіл, що живляться від мережі
 The project has no collected file {}	У проєкті немає зібраного файлу {}
+The project has no numbering scheme {}	У проєкті немає схеми нумерації {}
 The project is in no commit yet	Проєкту ще немає в жодному коміті
 The project is not a project folder or split project	Проєкт не є ні текою проєкту, ні розділеним проєктом
 The project name is empty	Назва проєкту порожня
@@ -1003,6 +1026,7 @@ Thickest sheet or bar, mm	Найбільша товщина листа або ш
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ця сторінка не встановлює файли cookie, не використовує відстеження й нічого не завантажує з інших серверів.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Різьби або зовнішні діаметри портів гідравлічного чи пневматичного виробу, наприклад G1/4 або 8 mm: один для всіх точок підключення або по одному для кожної в їхньому порядку, через крапку з комою
 Thyristor, triac, transistor	Тиристор, симістор, транзистор
+Tightening torque	Момент затягування
 Time	Час
 Time per drilling, punching or bending operation, s	Час на одну операцію свердління, пробивання чи згинання, с
 Time per tool change, s	Час на зміну інструмента, с
@@ -1013,6 +1037,7 @@ To check	Перевірити
 Tools	Інструменти
 Top	Угорі
 Total	Усього
+Total quantity	Загальна кількість
 Total weight	Загальна маса
 Transformer	Трансформатор
 Tutorial	Навчальний посібник
@@ -1034,6 +1059,7 @@ Unknown face: {}	Невідома грань: {}
 Unknown field: {}	Невідоме поле: {}
 Unknown format: {}	Невідомий формат: {}
 Unknown function definition: {}	Невідоме визначення функції: {}
+Unknown handle: {}	Невідома точка захоплення: {}
 Unknown kind of library item: {}	Невідомий вид елемента бібліотеки: {}
 Unknown kind of library item: {} (kinds: {})	Невідомий вид елемента бібліотеки: {} (види: {})
 Unknown language: {}	Невідома мова: {}
@@ -1068,6 +1094,8 @@ User name	Ім’я користувача
 Users	Користувачі
 VAT ID	Номер платника ПДВ
 Value	Значення
+Value set	Набір значень
+Values	Значення
 Variant	Варіант
 Variant of the macro (default: its first)	Варіант макросу (за замовчуванням: перший)
 Version	Версія
@@ -1094,6 +1122,7 @@ Window	Вікно
 Wire	Провід
 Wire colour code {} is used {} times (wires, potentials, wire default)	Код кольору проводу {} використано {} разів (проводи, потенціали, типовий)
 Wire colours	Кольори проводів
+Wire list	Перелік проводів
 Wire number	Номер проводу
 Wire numbering	Нумерація проводів
 Wired	Змонтовано
@@ -1144,6 +1173,7 @@ yes	так
 {} changes of the operation journal were not in the files yet: they were replayed	Зміни журналу операцій, яких ще не було у файлах, застосовано повторно: {}
 {} circuits	Кіл: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} не встановлюється на підлогу: виберіть виріб із позначкою монтажу на підлогу
+{} errors, {} warnings	Помилок: {}, попереджень: {}
 {} exists already	{} вже існує
 {} exists already: pass overwrite to replace it	{} вже існує: вкажіть overwrite, щоб замінити
 {} is missing at this revision	{} відсутній у цій ревізії
@@ -1159,6 +1189,7 @@ yes	так
 {} parts	Виробів: {}
 {} projects	Проєктів: {}
 {} users	Користувачів: {}
+{} wires have no length yet: they are not in the list of new wires	Проводи без довжини: {}; їх немає у списку нових проводів
 {} × {} × {} mm	{} × {} × {} мм
 {}, together with the wire to {}	{}, разом із проводом до {}
 {}: {}	{}: {}
