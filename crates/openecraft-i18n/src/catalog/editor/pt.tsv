@@ -1155,6 +1155,10 @@ Export library…	Exportar biblioteca…
 Export macros (JSON)…	Exportar macros (JSON)…
 Export marking (CSV)…	Exportar marcação (CSV)…
 Export marking (Excel)…	Exportar marcação (Excel)…
+Export profile	Perfil de exportação
+Export profile {} deleted	Perfil de exportação {} excluído
+Export profile {} saved	Perfil de exportação {} salvo
+Export profile {} saved, without the password	Perfil de exportação {} salvo, sem a senha
 Export settings…	Exportar configurações…
 Export symbol table (CSV)…	Exportar tabela de símbolos (CSV)…
 Export the messages as CSV	Exportar as mensagens como CSV
@@ -1575,6 +1579,7 @@ Keep the values	Manter os valores
 Keep this route when recalculating, as long as it is still possible	Manter esta rota ao recalcular, enquanto ainda for possível
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Mantém a página onde está: referências cruzadas e saltos dos navegadores abrem o destino em uma segunda página
 Keeps the rows that do not match the filter	Mantém as linhas que não correspondem ao filtro
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Guarda as configurações com este nome, em vez das que o perfil deste nome tem; uma senha nunca é guardada
 Kept changes	Alterações guardadas
 Kept in the settings file of the user and used by every project.	Guardado no arquivo de configurações do usuário e usado por todos os projetos.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Guardadas no arquivo de configurações do usuário. Um projeto pode definir seu próprio número de passos de desfazer; o nome e os projetos recentes são configurações deste computador.
@@ -3375,6 +3380,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	O gabinete fica com seu lado esquerdo encostado no lado direito do gabinete escolhido; os fios passam entre eles por passagens de cabos
 The enclosures bayed with this one beside it, as they stand in the line-up	Os invólucros acoplados a este ao seu lado, como estão na fila
 The endpoint cannot start: {}	O endpoint não pode iniciar: {}
+The export profile {} belongs to another export: choose another name	O perfil de exportação {} pertence a outra exportação: escolha outro nome
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	A face do armário à qual a chapa é paralela: sua posição e sua distância são medidas sobre essa face e a partir dela
 The file could not be imported as parts.	O arquivo não pôde ser importado como peças.
 The file has settings this version does not know, they are left out: {}	O arquivo tem configurações que esta versão não conhece; elas são omitidas: {}
@@ -3563,6 +3569,7 @@ The service answered with an error: {}	O serviço respondeu com um erro: {}
 The service cannot be reached: {}	Não é possível acessar o serviço: {}
 The service is busy or the limit of the account is reached ({}): {}	O serviço está ocupado ou o limite da conta foi atingido ({}): {}
 The service refused the key ({}): {}	O serviço recusou a chave ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	As configurações desta janela, guardadas no projeto com um nome; Arquivo › Exportação e a linha de comando executam a exportação com elas
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	A parcela da luz do dia que a sujeira deixa passar no vidro das janelas: 0,9 para janelas que são limpas, 1 para vidro limpo
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	A parcela do tecido que são aberturas: ali a luz passa direto, e o sol com ela
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	A parcela das horas de uso em que apenas a luz do dia atinge a iluminância exigida, em média sobre o plano de trabalho

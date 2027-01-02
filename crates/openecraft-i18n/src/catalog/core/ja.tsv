@@ -197,6 +197,7 @@ Bonding conductor {} refers to the unknown bonding point {}	ボンディング�
 Bonding conductor {} – {} has no cross-section	ボンディング導体 {} – {} に断面積がありません
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	ボンディング導体 {} – {} は {} mm² ですが、{} mm² 以上が必要です
 Bonding {}	等電位ボンディング {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	しおりをページツリー順（structure、既定）またはページタイプごとのグループ（page_type）で並べる
 Both ends	両端
 Bounce time	バウンス時間
 Brake (electromagnetic)	ブレーキ (電磁)
@@ -709,6 +710,7 @@ Fail-safe	フェールセーフ
 Fan 1-phase	単相ファン
 Fan 3-phase	三相ファン
 Fan 3-phase, 6 terminals	三相ファン (端子 6 個)
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	高速ウェブ表示：ファイル全体を読み込む前に、ウェブサーバー上の PDF のページを表示します
 Feeder 1	フィーダー 1
 Feeder 2	フィーダー 2
 Ferrule from	接続元側のフェルール
@@ -2632,6 +2634,7 @@ Unknown kind of furniture: {}	不明な家具の種類: {}
 Unknown letter-code class: {}	不明な英字コードのクラス: {}
 Unknown mounting point: {}	不明な取付点: {}
 Unknown object: {}	不明なオブジェクト: {}
+Unknown order of the bookmarks: {}	不明なしおりの並び: {}
 Unknown placeholder {} in the file name	ファイル名に不明なプレースホルダー {} があります
 Unknown revision	不明なリビジョン
 Unknown settings level: {}	不明な設定レベル: {}
@@ -2640,6 +2643,7 @@ Unknown tool {}	不明な工具 {}
 Unknown type {}	不明な型 {}
 Unknown use of a room: {}	不明な部屋の用途: {}
 Unknown variable {}	不明な変数 {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	不明なズーム {}: keep、page、または 10～1600 パーセント
 Unused connection points	未使用の接続ポイント
 Upper limit of the setting range	設定範囲の上限
 Upstream	上位
@@ -2705,6 +2709,7 @@ Wearing part	消耗部品
 Weld stud	溶接スタッド
 Weld studs	溶接スタッド
 Wetted material	接液部材質
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	ページ上の場所へのリンクの表示: keep（ビューアーのズーム、既定）、page（ページ全体）、または図面サイズに対する割合、例: 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	ガラスの汚れが残す昼光は0より大きく1以下です
 What the floor plan sheets draw beside their rooms, such as legends and notes	平面図シートが部屋の横に描いているもの (凡例や注記など)
 Where {} wires that end on a reference continue: no reference of the other sheet points back	参照で終わる {} 本の電線の続き: 他のシートに戻る参照がありません
