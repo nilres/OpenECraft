@@ -78,6 +78,12 @@ impl Paths {
                     paths.join(two[0], two[1], Some((page, w.id)));
                 }
             }
+            // A conductor that runs through a device goes on behind it.
+            for (a, b) in crate::netlist::junctions::passages(prj, &prj.pages[page]) {
+                if let (Some(&a), Some(&b)) = (points.get(&(page, a.key())), points.get(&(page, b.key()))) {
+                    paths.join(a, b, None);
+                }
+            }
             for (p, q) in pins {
                 let node = paths.node(&mut points, (page, q.key()));
                 paths.pins.push((p, node));
