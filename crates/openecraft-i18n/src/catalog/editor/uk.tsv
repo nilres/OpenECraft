@@ -209,6 +209,7 @@ Adds up the prices per currency in the total row below the last row of the repor
 Adds user defined properties, function definitions and schemes of a property library file	Додає користувацькі властивості, визначення функцій і схеми з файлу бібліотеки властивостей
 Affected pages ({})	Сторінки, яких це стосується ({})
 After the page (page 20: 2001)	За сторінкою (сторінка 20: 2001)
+After this row	Після цього рядка
 Agent	Агент
 Agents set up with the old token lose access	Агенти, налаштовані зі старим токеном, втрачають доступ
 Agents that start a program (Claude Desktop)	Агенти, що запускають програму (Claude Desktop)
@@ -1350,6 +1351,7 @@ Harness {} has blanks around its tag: remove them	Навколо позначе�
 Head (CPU / coupler)	Головний модуль (CPU / з’єднувач)
 Header	Заголовок
 Header row	Рядок заголовка
+Heading {}	Заголовок {}
 Headings	Заголовки
 Heat map	Теплова карта
 Heated to {} % of what trips it	Нагрів: {} % від порога спрацювання
@@ -2634,6 +2636,7 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Вилучає монтажну площину з усім, що на ній змонтовано
 Removes the option; its content stays in the project	Вилучає опцію; її вміст залишається в проєкті
 Removes the section; its objects stay in the option	Вилучає розділ; його об’єкти залишаються в опції
+Removes this drawing and those of the levels below it	Видаляє це креслення та креслення нижчих рівнів
 Rename	Перейменувати
 Rename device	Перейменувати пристрій
 Rename devices	Перейменувати пристрої
@@ -3177,6 +3180,7 @@ Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property ar
 Suggested texts	Запропоновані тексти
 Sum of the prices	Сума цін
 Sums the column in a row below the last row of the report	Підсумовує стовпець у рядку під останнім рядком звіту
+Sums {}	Суми {}
 Sun	Сонце
 Sun in the room on this day	Сонце в приміщенні цього дня
 Sun on the working plane	Сонце на робочій площині
@@ -3274,6 +3278,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Перевірити підключення
 Test joints	Контрольні з'єднання
 Text contrast	Контраст тексту
+Text of the heading or of the sums	Текст заголовка або сум
 Text offset	Зміщення тексту
 Text size	Розмір тексту
 Texts in the page scale	Тексти в масштабі сторінки
@@ -3338,6 +3343,8 @@ The disk image could not be opened	Не вдалося відкрити обра
 The distance must be a finite number	Відстань має бути скінченним числом
 The door seen from the front: door devices and cutouts	Двері спереду: пристрої на дверях і вирізи
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Двері зсередини (дзеркально): кабельні канали та монтаж проводів за дверима
+The drawing of the headings of this level; {heading} is their text. The first click adds it	Креслення заголовків цього рівня; {heading} — їхній текст. Перше клацання додає його
+The drawing of the subtotals of this level; the first one is that of the total and the carried sums too. The first click adds it	Креслення проміжних сум цього рівня; перше — також для підсумку й перенесених сум. Перше клацання додає його
 The drawing of this page cannot be read and is not saved until the file is repaired: {}	Креслення цієї сторінки не читається і не зберігається, доки файл не буде виправлено: {}
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Елемент малюється, лише якщо цей текст із заповнювачами не порожній, наприклад рядки таблиці змін
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Показана шафа чи приміщення (назва) та вигляд: сторона, план або 3D

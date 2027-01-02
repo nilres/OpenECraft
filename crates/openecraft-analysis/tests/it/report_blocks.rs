@@ -922,3 +922,47 @@ fn a_new_page_takes_the_heading_of_its_rows_with_it() {
         assert_eq!(t.marks.iter().filter(|m| m.kind == RowKind::Heading).count(), 1);
     }
 }
+
+/// The parts list by manufacturer drawn by an own form with rows of 6 mm, headings of 12 mm and sums.
+fn drawn_parts_form(rows: usize) -> ReportForm {
+    let mut layout = forms::starting_layout(&["Part number", "Qty"], &["Part number", "Qty"], &[3.0, 1.0], 160.0);
+    layout.headings = vec![forms::RowDrawing { step: Some(openecraft_core::geom::p(0.0, 12.0)), ..forms::starting_row(0, 160.0, 12.0, &[]) }];
+    layout.sums = vec![forms::starting_row(0, 160.0, 6.0, &[(120.0, "Qty")])];
+    ReportForm { totals: vec!["Qty".into()], headings: vec!["Manufacturer".into()], subtotals: true, carry: true, hide_sums: true, rows, layout: Some(layout), ..Default::default() }
+}
+
+#[test]
+fn a_drawn_form_draws_headings_and_sums_by_drawings_of_their_own() {
+    let prj = with_parts_list(drawn_parts_form(12));
+    let pages = tables_of(&prj, "Parts");
+    assert!(pages.len() > 1);
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let report = an.report(&prj, ReportKind::BillOfMaterials).unwrap();
+    let mut rows = 0;
+    for (i, t) in pages.iter().enumerate() {
+        // The heights of the rows: headings count twice; the total or the carried sums included.
+        let height: usize = t.marks.iter().map(|m| if m.kind == RowKind::Heading { 2 } else { 1 }).sum::<usize>() + usize::from(!t.totals.is_empty());
+        assert!(height <= 12, "page {i}: {height}");
+        rows += t.marks.iter().filter(|m| m.kind == RowKind::Row).count();
+        let first = t.marks.iter().position(|m| m.kind != RowKind::Sum).unwrap();
+        assert_eq!(t.marks[first].kind, RowKind::Heading, "the heading is repeated on page {i}");
+    }
+    assert_eq!(rows, report.rows.len() - report.sum_rows);
+    let svg: Vec<String> = block_pages_of(&prj, "Parts").into_iter().map(|i| page_svg(&prj, i)).collect();
+    assert!(svg.iter().any(|s| s.contains(">Manufacturer: Acme<")) && svg.iter().any(|s| s.contains(">Total Acme<")));
+    assert!(svg[0].contains(">Carried forward<") && svg[1].contains(">Brought forward<") && svg.last().unwrap().contains(">Total<"));
+}
+
+#[test]
+fn a_drawn_form_without_these_drawings_has_plain_rows() {
+    let mut form = drawn_parts_form(12);
+    let layout = form.layout.as_mut().unwrap();
+    (layout.headings, layout.sums) = (Vec::new(), Vec::new());
+    let json = serde_json::to_value(form.layout.as_ref().unwrap()).unwrap();
+    assert!(json.get("headings").is_none() && json.get("sums").is_none(), "older versions read the form");
+    let prj = with_parts_list(form);
+    for t in tables_of(&prj, "Parts") {
+        assert!(t.marks.is_empty() && t.totals.is_empty() && t.rows.len() <= 12);
+        assert!(t.rows.iter().all(|r| r.len() == t.keys.len()));
+    }
+}

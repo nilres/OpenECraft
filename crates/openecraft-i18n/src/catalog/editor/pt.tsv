@@ -209,6 +209,7 @@ Adds up the prices per currency in the total row below the last row of the repor
 Adds user defined properties, function definitions and schemes of a property library file	Adiciona propriedades definidas pelo usuário, definições de função e esquemas de um arquivo de biblioteca de propriedades
 Affected pages ({})	Páginas afetadas ({})
 After the page (page 20: 2001)	Conforme a página (página 20: 2001)
+After this row	Após esta linha
 Agent	Agente
 Agents set up with the old token lose access	Agentes configurados com o token antigo perdem o acesso
 Agents that start a program (Claude Desktop)	Agentes que iniciam um programa (Claude Desktop)
@@ -1351,6 +1352,7 @@ Harness {} has blanks around its tag: remove them	O chicote {} tem espaços em v
 Head (CPU / coupler)	Cabeçote (CPU / acoplador)
 Header	Cabeçalho
 Header row	Linha de cabeçalho
+Heading {}	Cabeçalho {}
 Headings	Cabeçalhos
 Heat map	Mapa de calor
 Heated to {} % of what trips it	Aquecido a {} % do disparo
@@ -2635,6 +2637,7 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Remove o plano de montagem com tudo o que está montado nele
 Removes the option; its content stays in the project	Remove a opção; seu conteúdo permanece no projeto
 Removes the section; its objects stay in the option	Remove a seção; seus objetos permanecem na opção
+Removes this drawing and those of the levels below it	Remove este desenho e os dos níveis inferiores
 Rename	Renomear
 Rename device	Renomear dispositivo
 Rename devices	Renomear dispositivos
@@ -3178,6 +3181,7 @@ Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property ar
 Suggested texts	Textos sugeridos
 Sum of the prices	Soma dos preços
 Sums the column in a row below the last row of the report	Soma a coluna em uma linha abaixo da última linha do relatório
+Sums {}	Somas {}
 Sun	Sol
 Sun in the room on this day	Sol na sala neste dia
 Sun on the working plane	Sol no plano de trabalho
@@ -3275,6 +3279,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Testar conexão
 Test joints	Conexões de medição
 Text contrast	Contraste do texto
+Text of the heading or of the sums	Texto do cabeçalho ou das somas
 Text offset	Deslocamento do texto
 Text size	Tamanho do texto
 Texts in the page scale	Textos na escala da página
@@ -3339,6 +3344,8 @@ The disk image could not be opened	Não foi possível abrir a imagem de disco
 The distance must be a finite number	A distância deve ser um número finito
 The door seen from the front: door devices and cutouts	A porta vista de frente: dispositivos da porta e recortes
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	A porta vista por dentro (espelhada): canaletas e a fiação atrás da porta
+The drawing of the headings of this level; {heading} is their text. The first click adds it	O desenho dos cabeçalhos deste nível; {heading} é o texto deles. O primeiro clique adiciona-o
+The drawing of the subtotals of this level; the first one is that of the total and the carried sums too. The first click adds it	O desenho dos subtotais deste nível; o primeiro é também o do total e das somas transportadas. O primeiro clique adiciona-o
 The drawing of this page cannot be read and is not saved until the file is repaired: {}	O desenho desta página não pode ser lido e não será salvo até que o arquivo seja reparado: {}
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	O elemento só é desenhado quando este texto com seus marcadores não está vazio, p. ex. as linhas de uma tabela de revisões
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	O armário ou a sala mostrados (o seu nome) e a sua vista: uma face, a planta ou 3D

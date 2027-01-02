@@ -52,7 +52,7 @@ pub struct FormsUi {
     /// Edited report scheme; empty: the report's form.
     pub scheme: String,
     /// Part of a drawn report form being edited: the row drawing (or the page graphics).
-    pub layout_row: bool,
+    pub layout_area: super::form_layout_ui::LayoutArea,
     /// Textures of the pictures in the previews.
     pub textures: Textures,
     /// The selected image element asks for a file.
@@ -1611,7 +1611,7 @@ fn report_form_tab(session: &mut Session, plugins: &Plugins, fu: &mut FormsUi, e
         if let Some(layout) = &mut form.layout {
             card(ui, |ui| {
                 let page = session.page.min(prj.pages.len().saturating_sub(1));
-                edit.and(super::form_layout_ui::layout_editor(ui, fu, prj, page, layout, &table, &kind_title));
+                edit.and(super::form_layout_ui::layout_editor(ui, fu, prj, page, layout, form.headings.len(), &table, &kind_title));
             });
             ui.add_space(6.0);
         }

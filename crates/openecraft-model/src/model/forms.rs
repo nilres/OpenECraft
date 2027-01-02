@@ -212,6 +212,43 @@ pub struct FormLayout {
     /// From one row to the next: downwards for lists, sideways to draw the rows
     /// side by side (e.g. terminals of a strip).
     pub step: P,
+    /// Drawn for the headings of the form ([`ReportForm::headings`]), outermost first; a level beyond them takes the
+    /// last. Its texts take `{heading}` and the columns, as in the first row below it. Empty: no headings.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub headings: Vec<RowDrawing>,
+    /// Drawn for the sums: the total row and the carried sums as level 0, the subtotals below the rows of each heading.
+    /// Their texts take `{heading}` (what is summed) and the summed columns. Empty: no sums.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub sums: Vec<RowDrawing>,
+}
+
+/// The drawing of a kind of row of a [`FormLayout`] besides the rows of the report.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RowDrawing {
+    /// Relative to the row's origin.
+    pub items: Vec<FormItem>,
+    /// To the origin of the row after it; none: as the rows of the report ([`FormLayout::step`]).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub step: Option<P>,
+}
+
+impl FormLayout {
+    /// The drawing of a heading or of sums of `level`; none: the form draws none.
+    pub fn drawing(&self, sum: bool, level: u8) -> Option<&RowDrawing> {
+        let list = if sum { &self.sums } else { &self.headings };
+        list.get(level as usize).or(list.last())
+    }
+
+    /// The drawings of all kinds of rows with that of the page.
+    pub fn drawings_mut(&mut self) -> impl Iterator<Item = &mut Vec<FormItem>> {
+        [&mut self.header, &mut self.row].into_iter().chain(self.headings.iter_mut().chain(&mut self.sums).map(|r| &mut r.items))
+    }
+
+    /// The elements of all drawings.
+    pub fn items(&self) -> impl Iterator<Item = &FormItem> {
+        self.header.iter().chain(&self.row).chain(self.headings.iter().chain(&self.sums).flat_map(|r| &r.items))
+    }
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]

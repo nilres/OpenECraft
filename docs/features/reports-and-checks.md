@@ -321,6 +321,13 @@ potential, function text and linked location; or each cable as a band with its c
 from end to end (potential, wire number, reserve cores dashed); the plug diagram as
 a housing with socket and pin half per pin; the PLC assignment as a module per card
 with the inputs coming in from the left and the outputs going out to the right.
+**Headings and sums of drawn forms**: with *Headings* in the report form, a drawn form takes
+a drawing for the headings of each level and one for the sums (*Heading 1*, *Sums 1* … beside
+*Page graphics* and *Row drawing*; the first click adds one to start from), each with its own
+distance to the row after it. `{heading}` is the text of the heading or of the sums, and the
+columns stand for the first row below a heading or for the sums. The first sums drawing is
+that of the total and of the carried sums too. A page takes as many rows as have room with
+the headings and sums. Without these drawings the form draws the rows alone.
 **Drawn forms**: any report (also those of plugins) can be drawn with an own form –
 graphics drawn once per page and a row drawing repeated for every row, downwards for
 lists or sideways (e.g. one terminal beside the other); its texts take the columns as

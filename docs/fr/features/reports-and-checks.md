@@ -358,6 +358,14 @@ l'autre (potentiel, numéro de fil, conducteurs de réserve en pointillé) ; le 
 connecteurs comme un boîtier avec une moitié douille et une moitié broche par broche ;
 l'affectation API comme un module par carte avec les entrées arrivant par la gauche et
 les sorties partant vers la droite.
+**Titres et sommes des formulaires dessinés** : avec *Titres* dans le formulaire de rapport,
+un formulaire dessiné prend un dessin pour les titres de chaque niveau et un pour les sommes
+(*Titre 1*, *Sommes 1* … à côté des graphiques de page et du dessin de ligne ; le premier
+clic en ajoute un pour commencer), chacun avec sa propre distance à la ligne suivante.
+`{heading}` est le texte du titre ou des sommes, et les colonnes représentent la première
+ligne sous un titre ou les sommes. Le premier dessin de sommes est aussi celui du total et
+des sommes reportées. Une page prend autant de lignes qu'il y a de place avec les titres et
+les sommes. Sans ces dessins, le formulaire ne dessine que les lignes.
 **Formulaires dessinés** : tout rapport (aussi ceux des plugins) peut être dessiné avec
 un formulaire personnel – des graphiques dessinés une fois par page et un dessin de ligne
 répété pour chaque ligne, vers le bas pour les listes ou latéralement (par exemple une

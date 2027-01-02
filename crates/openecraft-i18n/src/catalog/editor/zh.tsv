@@ -206,6 +206,7 @@ Adds up the prices per currency in the total row below the last row of the repor
 Adds user defined properties, function definitions and schemes of a property library file	添加属性库文件中的用户定义属性、功能定义和方案
 Affected pages ({})	受影响的页（{}）
 After the page (page 20: 2001)	按页编号（第 20 页：2001）
+After this row	此行之后
 Agent	智能体
 Agents set up with the old token lose access	使用旧令牌设置的智能体将失去访问权限
 Agents that start a program (Claude Desktop)	启动程序的智能体（Claude Desktop）
@@ -1315,6 +1316,7 @@ Harness {} has blanks around its tag: remove them	线束 {} 的标记前后有�
 Head (CPU / coupler)	头模块（CPU / 耦合器）
 Header	标题
 Header row	标题行
+Heading {}	标题 {}
 Headings	标题
 Heat map	热分布图
 Heated to {} % of what trips it	已发热至脱扣值的 {} %
@@ -2552,6 +2554,7 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	删除该安装平面及其上安装的所有内容
 Removes the option; its content stays in the project	删除该选项；其内容保留在项目中
 Removes the section; its objects stay in the option	移除分节；其对象保留在选项中
+Removes this drawing and those of the levels below it	移除此图形及其下级的图形
 Rename	重命名
 Rename device	重命名设备
 Rename devices	重命名设备
@@ -3078,6 +3081,7 @@ Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property ar
 Suggested texts	建议文字
 Sum of the prices	价格合计
 Sums the column in a row below the last row of the report	在报表最后一行下方的一行中对该列求和
+Sums {}	总和 {}
 Sun	太阳
 Sun in the room on this day	当天房间内的阳光
 Sun on the working plane	工作面上的阳光
@@ -3173,6 +3177,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	测试连接
 Test joints	测试接头
 Text contrast	文字对比度
+Text of the heading or of the sums	标题或总和的文本
 Text offset	文本偏移
 Text size	文本大小
 That project was changed while this question was open.	此问题打开期间，该项目已被更改。
@@ -3235,6 +3240,8 @@ The disk image could not be opened	无法打开磁盘映像
 The distance must be a finite number	距离必须是有限的数字
 The door seen from the front: door devices and cutouts	从正面看柜门：柜门设备和开孔
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	从内侧看柜门（镜像）：线槽和柜门后的接线
+The drawing of the headings of this level; {heading} is their text. The first click adds it	此级别标题的图形；{heading} 是其文本。第一次单击时添加
+The drawing of the subtotals of this level; the first one is that of the total and the carried sums too. The first click adds it	此级别小计的图形；第一个也用于合计和结转总和。第一次单击时添加
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	仅当此文字（含占位符）不为空时才绘制该元素，例如修订表的行
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	所显示的机柜或房间（其名称）及其视图：某个面、平面图或 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	该机柜的左侧紧靠所选机柜的右侧；导线通过电缆过孔在它们之间穿过

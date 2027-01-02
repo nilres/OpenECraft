@@ -15,6 +15,7 @@ add_comment	gap	reviews: no command writes comments; import_pdf_comments reads t
 add_config_option	command	set_option
 add_device_accessory	command	add_accessory
 add_form_element	command	set_title_block set_report_form set_report_scheme
+add_form_row_drawing	command	set_report_form set_report_scheme
 add_function_default	gap	define_function sets the defaults of the project's own definitions; not certain for built-in functions	crates/openecraft-panes/src/app/properties_ui.rs
 add_harness	command	create_harness
 add_installation_page	command	add_installation_plan_pages
@@ -142,6 +143,7 @@ remove_cable	command	delete_cable
 remove_config_option	command	delete_option
 remove_earth_electrode	command	set_earth_electrode
 remove_floor_plan	command	set_floor_plan
+remove_form_row_drawing	command	set_report_form set_report_scheme
 remove_function_default	gap	as add_function_default	crates/openecraft-panes/src/app/properties_ui.rs
 remove_harness	command	delete_harness
 remove_harness_fixing	command	set_harness_fixing

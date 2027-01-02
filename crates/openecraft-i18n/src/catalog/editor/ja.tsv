@@ -206,6 +206,7 @@ Adds up the prices per currency in the total row below the last row of the repor
 Adds user defined properties, function definitions and schemes of a property library file	プロパティライブラリファイルのユーザー定義プロパティ、機能定義、スキームを追加します
 Affected pages ({})	影響を受けるページ ({})
 After the page (page 20: 2001)	ページに続ける (ページ 20: 2001)
+After this row	この行の後
 Agent	エージェント
 Agents set up with the old token lose access	古いトークンで設定したエージェントはアクセスできなくなります
 Agents that start a program (Claude Desktop)	プログラムを起動するエージェント (Claude Desktop)
@@ -1318,6 +1319,7 @@ Harness {} has blanks around its tag: remove them	ハーネス {} のタグの�
 Head (CPU / coupler)	ヘッド (CPU / カプラー)
 Header	見出し
 Header row	ヘッダー行
+Heading {}	見出し {}
 Headings	見出し
 Heat map	ヒートマップ
 Heated to {} % of what trips it	トリップレベルの {} % まで加熱
@@ -2557,6 +2559,7 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	取付面を、取り付けられているものすべてと一緒に削除します
 Removes the option; its content stays in the project	オプションを削除します。その内容はプロジェクトに残ります
 Removes the section; its objects stay in the option	セクションを削除します。そのオブジェクトはオプションに残ります
+Removes this drawing and those of the levels below it	この図と下位レベルの図を削除します
 Rename	名前の変更
 Rename device	デバイス名を変更
 Rename devices	デバイス名を変更
@@ -3084,6 +3087,7 @@ Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property ar
 Suggested texts	推奨テキスト
 Sum of the prices	価格の合計
 Sums the column in a row below the last row of the report	レポートの最終行の下の行で列を合計します
+Sums {}	合計 {}
 Sun	太陽
 Sun in the room on this day	この日の部屋の日照
 Sun on the working plane	作業面への日照
@@ -3179,6 +3183,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	接続をテスト
 Test joints	試験用接続端子
 Text contrast	文字のコントラスト
+Text of the heading or of the sums	見出しまたは合計のテキスト
 Text offset	テキストのオフセット
 Text size	テキストサイズ
 That project was changed while this question was open.	この確認を表示している間に、そのプロジェクトが変更されました。
@@ -3241,6 +3246,8 @@ The disk image could not be opened	ディスクイメージを開けませんで
 The distance must be a finite number	距離は有限の数値でなければなりません
 The door seen from the front: door devices and cutouts	前面から見た扉: 扉取付機器と切り欠き
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	内側から見た扉 (左右反転): 配線ダクトと扉裏の配線
+The drawing of the headings of this level; {heading} is their text. The first click adds it	このレベルの見出しの図。{heading} はそのテキストです。最初のクリックで追加されます
+The drawing of the subtotals of this level; the first one is that of the total and the carried sums too. The first click adds it	このレベルの小計の図。最初のものは合計と繰越にも使われます。最初のクリックで追加されます
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	このプレースホルダー付きの文字が空でないときだけ要素を描きます（例: リビジョン表の行）
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	表示中の盤または部屋（その名前）とビュー：面、平面図、または 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	エンクロージャーの左側を選択したエンクロージャーの右側に接して設置します。電線はケーブル貫通口を通って両者の間を通ります
