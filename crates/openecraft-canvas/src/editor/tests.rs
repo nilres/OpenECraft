@@ -6017,6 +6017,33 @@ fn a_moved_shield_is_dragged_by_its_grip_and_clicked_at_its_outline() {
     assert_ne!(ed.hit(&before, 0, at), Some(def.id));
 }
 
+/// Each click on a wire asks for the core at the cursor; the key for the next variant goes on to the next core.
+#[test]
+fn the_cores_tool_asks_for_the_core_at_the_cursor() {
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 100, a: p(40.0, 40.0), b: p(40.0, 100.0), ..Default::default() });
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::CableCores);
+    (ed.cable_target, ed.cores) = ("-W1".into(), vec!["1".into(), "2".into()]);
+    assert!(ed.hint().contains("core 1 of cable -W1"), "{}", ed.hint());
+    let mut clicked = |ed: &mut Editor, q: P, m: Modifiers| {
+        let at = ed.w2s(SCREEN, q);
+        frame_with(ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(at)], m);
+        frame_with(ed, &ctx, &mut prj, 0, vec![Event::PointerButton { pos: at, button: PointerButton::Primary, pressed: true, modifiers: m }], m);
+        let out = frame_with(ed, &ctx, &mut prj, 0, vec![Event::PointerButton { pos: at, button: PointerButton::Primary, pressed: false, modifiers: m }], m);
+        frame_with(ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(at + vec2(300.0, 0.0))], m);
+        out
+    };
+    let req = clicked(&mut ed, p(40.0, 60.0), Modifiers::default()).place_core.unwrap();
+    assert_eq!((req.cable.as_str(), req.core.as_str(), req.at, req.replace), ("-W1", "1", p(40.0, 60.0), false));
+    assert!(clicked(&mut ed, p(40.0, 80.0), Modifiers::SHIFT).place_core.unwrap().replace);
+    let out = clicked(&mut ed, p(80.0, 60.0), Modifiers::default());
+    assert!(out.place_core.is_none() && out.message.is_some(), "no wire there");
+}
+
 #[test]
 fn a_cross_reference_of_a_cable_line_leads_to_the_line_on_the_other_page() {
     let mut prj = Project::default();

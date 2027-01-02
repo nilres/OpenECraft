@@ -453,7 +453,9 @@ Copper-bonded steel	銅覆鋼
 Copy ({}) of the archive of {}	{1} のアーカイブのコピー（{0}）
 Copy ({}) of the archive of {}: {}	{1} のアーカイブのコピー（{0}）：{2}
 Core {}	心線 {}
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	芯線 {} とこの接続は種類が異なります (導体、保護導体、シールド)
 Core {} occurs more than once on cable {}	ケーブル {1} に心線 {0} が複数あります
+Core {} of cable {} is not free	芯線 {} (ケーブル {}) は空いていません
 Cores and cross-section	心線と断面積
 Cores used	使用心線
 Cores × cross-section	心線 × 断面積
@@ -2391,6 +2393,8 @@ The comparison scheme {} has no usable matching key for the kind {}	比較スキ
 The condition of the report block {} fails: {}	レポートブロック {} の条件でエラー: {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	オプション {} と {} の条件がどちらも成立していますが、グループ {} で有効にできるオプションは 1 つだけです
 The configuration is not a JSON object	構成が JSON オブジェクトではありません
+The connection is a wire of harness {}	この接続はハーネス {} の電線です
+The connection is on core {} of cable {} already	この接続はすでに芯線 {} (ケーブル {}) にあります
 The connection point at {} has no name.	{} の接続ポイントに名前がありません。
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	最初のリリース後のコンベヤ：リリース済みでロックされたリビジョン、その後にマークされた変更、赤線入りのレビューコメント、変更要求、承認ワークフロー中のリビジョン B、比較用のベースライン。
 The coordinates of the drawing are too large for a macro	図面の座標が大きすぎてマクロにできません
@@ -3315,6 +3319,7 @@ yellow	黄
 {}: room {} stands outside the plot boundary	{}：部屋 {} が敷地境界の外にあります
 {}: routing path {} is full ({} % of its usable cross-section)	{}: 配線経路 {} が満杯です (有効断面積の {} %)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{0}: {2} での二重地絡電流 {1} A では {3} s 以内に遮断されません ({4} A 必要)
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: この電線には複数の接続が通っています。1 つの接続だけが使う部分を選んでください
 {}: shield {} is drawn at {} points, but its ends are set to: {}	{}: シールド {} は {} 点で描かれていますが、両端の設定は次のとおりです: {}
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: 単線シンボル「{}」が回路図 (「{}」) と一致しません
 {}: slot {} of rack {} is used by {} and {}	{0}: ラック {2} のスロット {1} が {3} と {4} で使用されています
@@ -3388,6 +3393,7 @@ yellow	黄
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} の厚さは {} mm ですが、{} は最大 {} mm までです
 {}: there is no letter-code class {}	{}: 英字コードのクラス {} はありません
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: 主機能の配置はこれだけです。set_main_function で主機能を別の機能に移すか、delete_device でデバイスを削除してください
+{}: this wire is part of no connection yet	{}: この電線はまだどの接続にも属していません
 {}: two terminals would be {}; number them first, so that every designation is there once	{}: 2 つの端子が {} になります。名称がそれぞれ 1 つだけになるように、先に番号を付けてください
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}：電圧降下を {} A で確認しました。これは {} と上流の保護機器の定格電流による最大電流です
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{0}: 電源から {1} までの電圧降下は確認されていません: 最大電流では {2} % で、{3} % を超えています

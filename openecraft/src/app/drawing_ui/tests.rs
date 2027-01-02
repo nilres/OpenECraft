@@ -543,6 +543,32 @@ fn a_merge_on_released_pages_asks_for_the_next_revision_first() {
 }
 
 #[test]
+fn cores_are_placed_one_by_one_from_the_cables_pane() {
+    use openecraft_panes::app::cables_pane::CablesOut;
+    let mut k = openecraft_core::testkit::Kit::new();
+    k.cable("-W1", "1 2", "1.5 mm²", 5.0);
+    for x in [60.0, 80.0] {
+        let (a, b) = (k.sym("term", x, 60.0, "-X1", &x.to_string()), k.sym("term", x, 150.0, "-X2", &x.to_string()));
+        k.wire_at((a, 1), (b, 0));
+    }
+    let (ctx, mut app) = opened_demo();
+    app.replace_project(k.prj, None);
+    let ask = || CablesOut { place_cores: Some("-W1".into()), ..Default::default() };
+    app.cables_asked(&ctx, ask());
+    assert_eq!((&app.editor.tool, app.editor.cores.join(" ").as_str()), (&Tool::CableCores, "1 2"));
+    let click = |core: &str, x: f32| crate::editor::PlaceCore { cable: "-W1".into(), core: core.into(), at: openecraft_core::geom::p(x, 100.0), replace: false };
+    let carried = |app: &App| app.session.prj.cable("-W1").unwrap().core_rows.iter().filter(|r| r.connection.is_some()).count();
+    app.place_core(&ctx, 0, click("1", 200.0));
+    assert_eq!((app.editor.cores.len(), carried(&app)), (2, 0), "no wire there: the core stays at the cursor");
+    app.place_core(&ctx, 0, click("1", 60.0));
+    assert_eq!((app.editor.cores.join(" ").as_str(), carried(&app)), ("2", 1));
+    app.place_core(&ctx, 0, click("2", 80.0));
+    assert_eq!((&app.editor.tool, carried(&app)), (&Tool::Select, 2));
+    app.session.undo();
+    assert_eq!(carried(&app), 1, "one step for each core");
+}
+
+#[test]
 fn a_symbol_taken_off_the_page_is_placed_again_from_the_unplaced_pane() {
     let (ctx, mut app) = opened_demo();
     let cmd = crate::commands::Cmd::UnplaceFunction;

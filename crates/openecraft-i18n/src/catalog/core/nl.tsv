@@ -481,7 +481,9 @@ Copper-bonded steel	Verkoperd staal
 Copy ({}) of the archive of {}	Kopie ({}) van het archief van {}
 Copy ({}) of the archive of {}: {}	Kopie ({}) van het archief van {}: {}
 Core {}	Ader {}
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	Ader {} en deze verbinding zijn niet van dezelfde soort (geleider, beschermingsleiding of scherm)
 Core {} occurs more than once on cable {}	Ader {} komt meer dan eens voor op kabel {}
+Core {} of cable {} is not free	Ader {} van kabel {} is niet vrij
 Cores and cross-section	Aders en doorsnede
 Cores used	Gebruikte aders
 Cores × cross-section	Aders × doorsnede
@@ -2493,6 +2495,8 @@ The computer ID does not belong to project {}	De computer-ID hoort niet bij proj
 The condition of the report block {} fails: {}	De voorwaarde van het rapportblok {} mislukt: {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Aan de voorwaarden van de opties {} en {} is allebei voldaan, maar slechts één optie van de groep {} kan actief zijn
 The configuration is not a JSON object	De configuratie is geen JSON-object
+The connection is a wire of harness {}	De verbinding is een draad van kabelboom {}
+The connection is on core {} of cable {} already	De verbinding zit al op ader {} van kabel {}
 The connection point at {} has no name.	Het aansluitpunt op {} heeft geen naam.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	De transportband na de eerste vrijgave: een vrijgegeven en vergrendelde revisie, sindsdien gemarkeerde wijzigingen, reviewopmerkingen met redlining, een wijzigingsverzoek, revisie B in de goedkeuringsworkflow en een baseline om mee te vergelijken.
 The coordinates of the drawing are too large for a macro	De coördinaten van de tekening zijn te groot voor een macro
@@ -3457,6 +3461,7 @@ yellow	geel
 {}: room {} stands outside the plot boundary	{}: ruimte {} staat buiten de perceelgrens
 {}: routing path {} is full ({} % of its usable cross-section)	{}: routeringspad {} is vol ({} % van de bruikbare doorsnede)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: dubbele foutstroom {} A bij {} schakelt niet af binnen {} s (vereist {} A)
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: over deze draad lopen meerdere verbindingen; neem een stuk draad dat er maar één gebruikt
 {}: shield {} is drawn at {} points, but its ends are set to: {}	{}: afscherming {} is op {} punten getekend, maar de uiteinden zijn ingesteld op: {}
 {}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: kortsluitstroom {} kA op het railsysteem {} boven zijn nominale kortstondig toelaatbare stroom {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: eenlijnig symbool '{}' komt niet overeen met het schema ('{}')
@@ -3534,6 +3539,7 @@ yellow	geel
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} is {} mm dik, {} verwerkt maximaal {} mm
 {}: there is no letter-code class {}	{}: er is geen lettercodeklasse {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: dit is de enige plaatsing van de hoofdfunctie; draag de rol over met set_main_function of verwijder het apparaat met delete_device
+{}: this wire is part of no connection yet	{}: deze draad hoort nog bij geen verbinding
 {}: two terminals would be {}; number them first, so that every designation is there once	{}: twee klemmen zouden {} zijn; nummer ze eerst, zodat elke benaming maar één keer voorkomt
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: spanningsval gecontroleerd met {} A, de hoogste stroom volgens de nominale stromen van {} en van de beveiliging ervoor
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: spanningsval van de voeding tot {} niet geverifieerd: {} % als de belastingen hun hoogste stroom opnemen, boven {} %

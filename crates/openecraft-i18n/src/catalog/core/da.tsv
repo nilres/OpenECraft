@@ -481,7 +481,9 @@ Copper-bonded steel	Forkobret stål
 Copy ({}) of the archive of {}	Kopi ({}) af arkivet fra {}
 Copy ({}) of the archive of {}: {}	Kopi ({}) af arkivet fra {}: {}
 Core {}	Leder {}
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	Leder {} og denne forbindelse er ikke af samme slags (leder, beskyttelsesleder eller skærm)
 Core {} occurs more than once on cable {}	Leder {} forekommer mere end én gang i kabel {}
+Core {} of cable {} is not free	Leder {} i kabel {} er ikke fri
 Cores and cross-section	Ledere og tværsnit
 Cores used	Ledere i brug
 Cores × cross-section	Ledere × tværsnit
@@ -2489,6 +2491,8 @@ The computer ID does not belong to project {}	Computer-ID'et hører ikke til pro
 The condition of the report block {} fails: {}	Betingelsen for rapportblokken {} mislykkes: {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Betingelserne for optionerne {} og {} er begge opfyldt, men kun én option i gruppen {} kan være aktiv
 The configuration is not a JSON object	Konfigurationen er ikke et JSON-objekt
+The connection is a wire of harness {}	Forbindelsen er en ledning i kabelbundtet {}
+The connection is on core {} of cable {} already	Forbindelsen er allerede på leder {} i kabel {}
 The connection point at {} has no name.	Tilslutningspunktet ved {} har intet navn.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Transportbåndet efter den første frigivelse: en frigivet og låst revision, ændringer markeret siden, gennemgangskommentarer med rødmarkering, en ændringsanmodning, revision B i godkendelsesforløbet og en baseline at sammenligne med.
 The coordinates of the drawing are too large for a macro	Tegningens koordinater er for store til en makro
@@ -3452,6 +3456,7 @@ yellow	gul
 {}: room {} stands outside the plot boundary	{}: rum {} står uden for grundgrænsen
 {}: routing path {} is full ({} % of its usable cross-section)	{}: Føringsvejen {} er fuld ({} % af dens anvendelige tværsnit)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: dobbeltfejlstrøm {} A ved {} afbryder ikke inden for {} s (kræver {} A)
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: flere forbindelser går gennem denne ledning; tag et stykke, som kun én bruger
 {}: shield {} is drawn at {} points, but its ends are set to: {}	{}: skærm {} er tegnet ved {} punkter, men dens ender er indstillet til: {}
 {}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: kortslutningsstrøm {} kA ved samleskinnesystemet {} over dets mærkekorttidsstrøm {} kA
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: det enstregede symbol '{}' passer ikke til diagrammet ('{}')
@@ -3529,6 +3534,7 @@ yellow	gul
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} er {} mm tyk, {} kan højst tage {} mm
 {}: there is no letter-code class {}	{}: der findes ingen bogstavkodeklasse {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: dette er den eneste placering af hovedfunktionen; flyt rollen med set_main_function, eller slet enheden med delete_device
+{}: this wire is part of no connection yet	{}: denne ledning hører endnu ikke til nogen forbindelse
 {}: two terminals would be {}; number them first, so that every designation is there once	{}: to klemmer ville være {}; nummerér dem først, så hver betegnelse kun findes én gang
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: spændingsfald kontrolleret med {} A, den højeste strøm efter mærkestrømmene for {} og beskyttelsesudstyret foran
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: spændingsfald fra forsyningen til {} ikke eftervist: {} %, hvis belastningerne trækker deres højeste strøm, over {} %

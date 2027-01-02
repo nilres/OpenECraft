@@ -242,6 +242,7 @@ All bodies	Tutti i corpi
 All cables are numbered already.	Tutti i cavi sono già numerati.
 All connections of the selected devices	Tutti i collegamenti dei dispositivi selezionati
 All connections take the values of their connection definition points	Tutti i collegamenti assumono i valori dei loro punti di definizione collegamento
+All cores of cable {} are placed	Tutti i conduttori del cavo {} sono posizionati
 All devices are numbered already.	Tutti i dispositivi sono già numerati.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Tutti i dispositivi tra queste altezze (11.2.1); 0 … 0 disattiva la verifica
 All devices fit	Tutti i dispositivi sono conformi
@@ -597,10 +598,12 @@ Click on a roof of building {}	Fare clic su un tetto dell'edificio {}
 Click on a wall	Fare clic su una parete
 Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish	Fai clic su un conduttore o trascina attraverso più conduttori: ogni punto definisce numero, colore, sezione e anima del cavo del suo collegamento · Esc o clic destro per terminare
 Click on a wire to place the connection definition point	Fai clic su un conduttore per posizionare il punto di definizione collegamento
+Click on a wire to place the core	Fare clic su un filo per posizionare il conduttore
 Click on the 4 mm grid	Fai clic sulla griglia da 4 mm
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Fare clic sulla piastra di montaggio, su una parete, sul tetto o sul fondo dell'armadio
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Fare clic sulla piastra di montaggio, su una parete, sul tetto o sul fondo: posiziona il piano di montaggio davanti · Esc: termina · trascina: orbita · rotellina: zoom
 Click on the wall: the part goes there at its mounting height	Fai clic sulla parete: il componente va lì alla sua altezza di montaggio
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Fare clic sul filo per il conduttore {} del cavo {} · {} conduttore successivo · Maiusc toglie il filo da un altro conduttore · Esc o clic destro per terminare
 Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	Fare clic o digitare il punto base a cui si riferiscono le coordinate (x y digitati dal punto base attuale, !x y sulla pagina) · Esc per annullare
 Click or window: add to the selection or take out of it	Clic o finestra: aggiungere alla selezione o toglierne
 Click start and end point	Fai clic sul punto iniziale e finale
@@ -613,6 +616,7 @@ Click the corners of the plot boundary · click the first one, double-click or E
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Fai clic sulle estremità delle pareti interne; ogni clic inizia la successiva, le estremità vicine a una parete vi si agganciano. Esc, Invio o un doppio clic terminano la catena, di nuovo Esc lo strumento.
 Click the point the macro is to hang on the cursor by · Esc or right click to cancel	Fai clic sul punto per cui la macro sarà agganciata al cursore · Esc o clic destro per annullare
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Fare clic sui punti per cui passa la curva · doppio clic, {} o clic destro completa la spline · Esc per terminare
+Click the wires one after the other: each takes the next free core of the cable	Fare clic sui fili uno dopo l'altro: ciascuno riceve il conduttore libero successivo del cavo
 Click to add a node of the route network	Fai clic per aggiungere un nodo della rete dei percorsi cavi
 Click to add to the selected text.	Fai clic per aggiungere al testo selezionato.
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Fare clic per disegnare la parte successiva · punti di connessione non ancora disegnati: {} · Esc per terminare
@@ -2592,6 +2596,7 @@ Place all open functions in sequence	Posiziona tutte le funzioni aperte in seque
 Place an enclosure, device or machine location at this node	Posiziona un armadio, un dispositivo o un luogo macchina su questo nodo
 Place connection definition point	Posiziona punto di definizione collegamento
 Place connection points	Posiziona punti di connessione
+Place cores one by one	Posiziona i conduttori uno per uno
 Place functions of this device	Posiziona le funzioni di questo dispositivo
 Place in another representation	Posiziona in un'altra rappresentazione
 Place in schematic	Posiziona nello schema

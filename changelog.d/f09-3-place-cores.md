@@ -1,0 +1,1 @@
+- **Place the cores of a cable one by one:** *Place cores one by one* in the context menu of a cable in the cable navigator puts its free cores on the wires you click, with the next core at the cursor; a protective core only goes on a protective conductor, and Shift takes a wire off the core it is on. On the command line and over MCP: `place_cable_core` (#2303).

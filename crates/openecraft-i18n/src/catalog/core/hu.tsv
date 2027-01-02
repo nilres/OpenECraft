@@ -478,7 +478,9 @@ Copper-bonded steel	Rézbevonatú acél
 Copy ({}) of the archive of {}	A(z) {1} napi archívum másolata ({0})
 Copy ({}) of the archive of {}: {}	A(z) {1} napi archívum másolata ({0}): {2}
 Core {}	{}. ér
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	A(z) {} ér és ez a kapcsolat nem azonos fajtájú (vezető, védővezető vagy árnyékolás)
 Core {} occurs more than once on cable {}	A(z) {} ér többször is előfordul a(z) {} kábelen
+Core {} of cable {} is not free	A(z) {} ér a(z) {} kábelben nem szabad
 Cores and cross-section	Erek és keresztmetszet
 Cores used	Felhasznált erek
 Cores × cross-section	Erek × keresztmetszet
@@ -2481,6 +2483,8 @@ The computer ID does not belong to project {}	A számítógép azonosítója nem
 The condition of the report block {} fails: {}	A(z) {} kimutatásblokk feltétele hibás: {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	A(z) {} és a(z) {} opció feltétele is teljesül, de a(z) {} csoportból csak egy opció lehet aktív
 The configuration is not a JSON object	A konfiguráció nem JSON-objektum
+The connection is a wire of harness {}	A kapcsolat a(z) {} kábelköteg vezetéke
+The connection is on core {} of cable {} already	A kapcsolat már a(z) {} éren van a(z) {} kábelben
 The connection point at {} has no name.	A(z) {} helyen lévő csatlakozási pontnak nincs neve.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	A szállítószalag az első kiadás után: kiadott és zárolt revízió, az azóta jelölt változások, ellenőrzési megjegyzések piros jelölésekkel, egy módosítási kérelem, a B revízió a jóváhagyási folyamatban és egy összehasonlítási alapállapot.
 The coordinates of the drawing are too large for a macro	A rajz koordinátái túl nagyok egy makróhoz
@@ -3441,6 +3445,7 @@ yellow	sárga
 {}: room {} stands outside the plot boundary	{}: a(z) {} helyiség a telekhatáron kívül áll
 {}: routing path {} is full ({} % of its usable cross-section)	{}: a(z) {} fektetési út megtelt (hasznos keresztmetszetének {} %-a)
 {}: second fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: a(z) {} A második hibaáram itt: {} nem kapcsol le {} s-on belül ({} A szükséges)
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: ezen a vezetéken több kapcsolat halad; válasszon olyan szakaszt, amelyet csak egy használ
 {}: shield {} is drawn at {} points, but its ends are set to: {}	{}: a(z) {} árnyékolás {} ponton van rajzolva, de a végeinek beállítása: {}
 {}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: {} kA zárlati áram a(z) {} gyűjtősínrendszeren, a névleges rövid idejű zárlatállósági áram ({} kA) felett
 {}: single-line symbol '{}' does not match the schematic ('{}')	{}: az egyvonalas szimbólum ('{}') nem egyezik a kapcsolási rajzzal ('{}')
@@ -3518,6 +3523,7 @@ yellow	sárga
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: a(z) {} {} mm vastag, {} legfeljebb {} mm-t fogad
 {}: there is no letter-code class {}	{}: nincs {} betűkód-osztály
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: ez a főfunkció egyetlen elhelyezése; helyezze át a szerepet a set_main_function paranccsal, vagy törölje a készüléket a delete_device paranccsal
+{}: this wire is part of no connection yet	{}: ez a vezeték még egyetlen kapcsolathoz sem tartozik
 {}: two terminals would be {}; number them first, so that every designation is there once	{}: két sorkapocs is {} lenne; először számozza meg őket, hogy minden megnevezés csak egyszer szerepeljen
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: feszültségesés ellenőrizve {} A árammal, a legnagyobbal a(z) {} és az előtte lévő védelmi készülék névleges árama szerint
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: a feszültségesés a betáplálástól eddig: {} nincs igazolva: {} %, ha a fogyasztók a legnagyobb áramukat veszik fel, több mint {} %

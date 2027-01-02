@@ -242,6 +242,7 @@ All bodies	Alla kroppar
 All cables are numbered already.	Alla kablar är redan numrerade.
 All connections of the selected devices	Alla förbindelser för de valda apparaterna
 All connections take the values of their connection definition points	Alla förbindelser får värdena från sina förbindelsedefinitionspunkter
+All cores of cable {} are placed	Alla ledare i kabel {} är placerade
 All devices are numbered already.	Alla apparater är redan numrerade.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Alla apparater mellan de här höjderna (11.2.1); 0 … 0 stänger av kontrollen
 All devices fit	Alla apparater passar
@@ -597,10 +598,12 @@ Click on a roof of building {}	Klicka på ett tak på byggnad {}
 Click on a wall	Klicka på en vägg
 Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish	Klicka på en ledning eller dra över flera: varje punkt anger nummer, färg, tvärsnitt och kabelledare för sin förbindelse · Esc eller högerklick avslutar
 Click on a wire to place the connection definition point	Klicka på en ledning för att placera förbindelsedefinitionspunkten
+Click on a wire to place the core	Klicka på en tråd för att placera ledaren
 Click on the 4 mm grid	Klicka på 4 mm-rutnätet
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Klicka på monteringsplåten, en vägg, taket eller botten i skåpet
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Klicka på monteringsplåten, en vägg, taket eller botten: placera monteringsplanet framför · Esc: avsluta · dra: rotera · hjul: zooma
 Click on the wall: the part goes there at its mounting height	Klicka på väggen: delen hamnar där på sin monteringshöjd
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Klicka på tråden för ledare {} i kabel {} · {} nästa ledare · Skift tar tråden från en annan ledare · Esc eller högerklick avslutar
 Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	Klicka eller skriv in baspunkten som koordinaterna visas i förhållande till (inskrivna x y från aktuell baspunkt, !x y på sidan) · Esc avbryter
 Click or window: add to the selection or take out of it	Klick eller fönster: lägg till i markeringen eller ta bort ur den
 Click start and end point	Klicka på start- och slutpunkt
@@ -613,6 +616,7 @@ Click the corners of the plot boundary · click the first one, double-click or E
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Klicka på innerväggarnas ändar; varje klick börjar nästa, ändar nära en vägg fäster mot den. Esc, Enter eller dubbelklick avslutar kedjan, Esc igen verktyget.
 Click the point the macro is to hang on the cursor by · Esc or right click to cancel	Klicka på punkten som makrot ska hänga i vid markören · Esc eller högerklick avbryter
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Klicka på punkterna som kurvan går genom · dubbelklick, {} eller högerklick avslutar splinen · Esc avslutar
+Click the wires one after the other: each takes the next free core of the cable	Klicka på trådarna en efter en: var och en får kabelns nästa lediga ledare
 Click to add a node of the route network	Klicka för att lägga till en nod i kabelvägsnätet
 Click to add to the selected text.	Klicka för att lägga till i den markerade texten.
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Klicka för att rita nästa del · anslutningspunkter som inte är ritade än: {} · Esc avslutar
@@ -2592,6 +2596,7 @@ Place all open functions in sequence	Placera alla öppna funktioner i följd
 Place an enclosure, device or machine location at this node	Placera en kapsling, apparat eller maskinplacering vid den här noden
 Place connection definition point	Placera förbindelsedefinitionspunkt
 Place connection points	Placera anslutningspunkter
+Place cores one by one	Placera ledare en i taget
 Place functions of this device	Placera funktioner för den här apparaten
 Place in another representation	Placera i en annan representation
 Place in schematic	Placera i schemat

@@ -242,6 +242,7 @@ All bodies	Všechna tělesa
 All cables are numbered already.	Všechny kabely už jsou očíslované.
 All connections of the selected devices	Všechna spojení vybraných přístrojů
 All connections take the values of their connection definition points	Všechna spojení převezmou hodnoty svých bodů definice spojení
+All cores of cable {} are placed	Všechny žíly kabelu {} jsou umístěny
 All devices are numbered already.	Všechny přístroje jsou již očíslovány.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Všechny přístroje mezi těmito výškami (11.2.1); 0 … 0 kontrolu vypne
 All devices fit	Všechny přístroje odpovídají
@@ -596,10 +597,12 @@ Click on a roof of building {}	Klikněte na střechu budovy {}
 Click on a wall	Klikněte na stěnu
 Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish	Klikněte na vodič nebo táhněte přes několik: každý bod určuje číslo, barvu, průřez a žílu kabelu svého spojení · Esc nebo pravé tlačítko ukončí
 Click on a wire to place the connection definition point	Kliknutím na vodič umístíte bod definice spojení
+Click on a wire to place the core	Klikněte na vodič pro umístění žíly
 Click on the 4 mm grid	Klikněte na rastr 4 mm
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Klikněte na montážní desku, stěnu, střechu nebo dno skříně
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Klikněte na montážní desku, stěnu, střechu nebo dno: umístit před ně montážní rovinu · Esc: ukončit · tažení: otáčení · kolečko: zoom
 Click on the wall: the part goes there at its mounting height	Klepněte na stěnu: díl se tam umístí ve své montážní výšce
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Klikněte na vodič pro žílu {} kabelu {} · {} další žíla · Shift sejme vodič z jiné žíly · Esc nebo pravé tlačítko ukončí
 Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	Klikněte nebo zadejte základní bod, ke kterému se souřadnice vztahují (zadané x y od aktuálního základního bodu, !x y na stránce) · Esc zruší
 Click or window: add to the selection or take out of it	Klepnutí nebo okno: přidat do výběru nebo z něj odebrat
 Click start and end point	Klikněte na počáteční a koncový bod
@@ -612,6 +615,7 @@ Click the corners of the plot boundary · click the first one, double-click or E
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Klikněte na konce vnitřních stěn; každé kliknutí začne další, konce u stěny se k ní přichytí. Esc, Enter nebo dvojklik ukončí řetěz, další Esc nástroj.
 Click the point the macro is to hang on the cursor by · Esc or right click to cancel	Klikněte na bod, za který bude makro viset na kurzoru · Esc nebo pravé tlačítko zruší
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Klikněte na body, kterými křivka prochází · dvojklik, {} nebo pravé tlačítko dokončí spline · Esc ukončí
+Click the wires one after the other: each takes the next free core of the cable	Klikejte na vodiče jeden po druhém: každý dostane další volnou žílu kabelu
 Click to add a node of the route network	Kliknutím přidáte uzel sítě tras
 Click to add to the selected text.	Kliknutím přidáte k vybranému textu.
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Kliknutím nakreslíte další část · dosud nenakreslené přípojné body: {} · Esc ukončí
@@ -2591,6 +2595,7 @@ Place all open functions in sequence	Umístit všechny volné funkce postupně
 Place an enclosure, device or machine location at this node	Umístit skříň, přístroj nebo umístění stroje do tohoto uzlu
 Place connection definition point	Umístit bod definice spojení
 Place connection points	Umístit připojovací body
+Place cores one by one	Umístit žíly po jedné
 Place functions of this device	Umístit funkce tohoto přístroje
 Place in another representation	Umístit v jiném zobrazení
 Place in schematic	Umístit ve schématu

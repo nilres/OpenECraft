@@ -218,6 +218,12 @@ core fits stays where it is and is named. Spare cores are left free.
 puts it on a core of that pair only, and `cable_cores` reports a core of another pair. `2`, `2.1` and `2.2` are one pair: the part behind the dot
 counts its cores. Left empty, any core will do.
 
+**Place cores one by one** in the same menu takes the free cores of a cable to the wires you click, one
+after the other. The core at the cursor is the next one, the key for the next variant goes on to the one after it.
+A protective core only goes on a protective conductor, a shield on a shield. A wire that is on a core already is
+left alone; with Shift held the click takes it off that core. Each click is one undo step, and the tool ends
+after the last core.
+
 **Collect connections** in the same menu finds the wires beside a cable: connections on no cable, in no
 harness and no jumper, that run between the same two devices as a drawn connection of the cable. Each gets
 a free core that fits by the rules above; the connections the cable has stay on their cores. A connection

@@ -461,6 +461,19 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: standard_cable,
     },
     CtxSpec {
+        name: "place_cable_core",
+        help: tr_const!("Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free"),
+        params: &[
+            PAGE,
+            param("x", Kind::Num, tr_const!("X position in mm")),
+            param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
+            param("cable", Kind::Str, tr_const!("Cable tag")),
+            optional("core", Kind::Str, tr_const!("Core designation")),
+            optional("replace", Kind::Bool, tr_const!("Take the connection off the core it is on; otherwise it is refused then")),
+        ],
+        run: place_cable_core,
+    },
+    CtxSpec {
         name: "reassign_cores",
         help: tr_const!("Puts the connections of a cable on its cores by rule: protective conductors on protective cores, shields on shields, and only cores that state the colour and cross-section a connection asks for. Names the connections no core fits, which stay where they are"),
         params: &[
@@ -2101,6 +2114,37 @@ fn assign_core(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         row.connection = key;
         let id = row.id;
         Ok(json!({ "cable": tag, "core": core.trim(), "id": id, "connection": key.map(|k| k.to_string()) }))
+    })
+}
+
+fn place_cable_core(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let tag = a.req("cable").to_string();
+    let cable = prj.cables[cable_index(prj, &tag)?].id;
+    let page = editable(prj, a.req("page"))?;
+    let (x, y) = (num_in(a, "x", f32::MIN, NO_MAX)?.unwrap_or_default(), num_in(a, "y", f32::MIN, NO_MAX)?.unwrap_or_default());
+    let wire = openecraft_core::conndef::wire_at(&prj.pages[page], openecraft_core::geom::p(x, y)).map(|w| w.id);
+    let wire = wire.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire at {} / {} mm", x, y)))?;
+    let conns = drawn(prj);
+    let mut free = core_rules::free_cores(prj, &conns, &tag);
+    let core = match a.str("core").map(str::trim).filter(|c| !c.is_empty()) {
+        Some(core) => core.to_string(),
+        None => free.first().cloned().ok_or_else(|| tr_fmt!("Cable {} has no free core", tag))?,
+    };
+    let one = core_rules::one(prj, &conns, &tag, &core, (page, wire), a.flag("replace"))?;
+    // The cable, and the one the connection leaves, on released pages.
+    let left = one.from.as_ref().and_then(|f| prj.cable(&f.0)).map(|c| c.id);
+    for id in [Some(cable), left].into_iter().flatten() {
+        let released = openecraft_core::ops::cable_released(prj, id);
+        if !released.is_empty() {
+            return Err(released.refuse());
+        }
+    }
+    free.retain(|c| *c != core);
+    let from = one.from.as_ref().map(|(cable, core)| json!({ "cable": cable, "core": core }));
+    ctx.edit(|prj| {
+        core_rules::put(prj, &tag, &one);
+        Ok(json!({ "cable": tag, "core": core, "connection": one.key.to_string(), "from": from, "free": free }))
     })
 }
 

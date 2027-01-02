@@ -1,5 +1,5 @@
 use openecraft_core::cabledef;
-use openecraft_core::core_rules::{alongside, apply, apply_new, draw, plan, plan_new, Misfit, Place};
+use openecraft_core::core_rules::{alongside, apply, apply_new, draw, free_cores, one, plan, plan_new, put, Misfit, Place};
 use openecraft_core::geom::p;
 use openecraft_core::model::*;
 use openecraft_core::netlist::{connections, Connection, Netlist};
@@ -307,4 +307,65 @@ fn only_connections_on_no_cable_between_the_same_devices_are_found() {
     let at = conns.iter().find(|c| c.key == third).map(|c| if prj.pages[0].symbols[c.a.sym].tag == "-X1" { c.a } else { c.b }).unwrap();
     prj.pages[0].symbols[at.sym].tag = "-X2".into();
     assert_eq!(found(&prj), 0);
+}
+
+/// The first wire at the point `point` of the motor.
+fn wire_to(prj: &Project, point: &str) -> (usize, u64) {
+    let conns = drawn(prj);
+    let c = conns.iter().find(|c| [c.a, c.b].iter().any(|at| prj.pages[0].symbols[at.sym].pins[at.pin] == point)).unwrap();
+    c.wires[0]
+}
+
+fn place(prj: &mut Project, core: &str, point: &str, replace: bool) -> Result<(), String> {
+    let one = one(prj, &drawn(prj), CABLE, core, wire_to(prj, point), replace)?;
+    put(prj, CABLE, &one);
+    Ok(())
+}
+
+/// F09.3: the cores of a cable go on the connections one by one, whatever their order in the drawing.
+#[test]
+fn cores_are_placed_one_by_one() {
+    let mut prj = motor("1 2 3 GNYE", "1.5 mm²", ["", "", "", ""]);
+    loose(&mut prj, &["U1", "V1", "W1", "PE"]);
+    let id = prj.new_id();
+    prj.cables[0].core_row_mut("3", || id).unwrap().spare = true;
+    let free = |prj: &Project| free_cores(prj, &drawn(prj), CABLE);
+    assert_eq!(free(&prj), ["1", "2", "GNYE"], "a spare core is not offered");
+    place(&mut prj, "2", "U1", false).unwrap();
+    place(&mut prj, "GNYE", "PE", false).unwrap();
+    assert_eq!(cores(&prj), [("PE", "GNYE"), ("U1", "2")].map(|(a, b)| (a.to_string(), b.to_string())));
+    assert_eq!(free(&prj), ["1"]);
+    assert!(place(&mut prj, "2", "V1", false).unwrap_err().contains("not free"));
+    assert!(place(&mut prj, "3", "V1", false).unwrap_err().contains("not free"));
+}
+
+#[test]
+fn a_core_placed_by_hand_keeps_to_its_kind() {
+    let mut prj = motor("1 GNYE", "1.5 mm²", ["", "", "", ""]);
+    loose(&mut prj, &["U1", "V1", "W1", "PE"]);
+    assert!(place(&mut prj, "1", "PE", true).unwrap_err().contains("same kind"));
+    assert!(place(&mut prj, "GNYE", "U1", true).unwrap_err().contains("same kind"));
+    assert!(cores(&prj).is_empty());
+}
+
+/// A connection on another core or another cable is only taken off it when asked.
+#[test]
+fn a_connection_leaves_its_core_only_when_replaced() {
+    let mut prj = motor("1 2 3 GNYE", "1.5 mm²", ["1", "2", "", ""]);
+    assert!(place(&mut prj, "3", "U1", false).unwrap_err().contains("core 1 of cable -W1"));
+    place(&mut prj, "3", "U1", true).unwrap();
+    assert!(free_cores(&prj, &drawn(&prj), CABLE).contains(&"1".to_string()));
+    // On a cable of its own, by the text of its wires and by a core row.
+    prj.cables.push(Cable { tag: "-W2".into(), cores: "7".into(), id: 9_000, ..Default::default() });
+    let (_, wire) = wire_to(&prj, "V1");
+    let key = drawn(&prj).iter().find(|c| c.wires.iter().any(|w| w.1 == wire)).unwrap().key;
+    prj.cables[0].core_rows.iter_mut().filter(|r| r.connection == Some(key)).for_each(|r| r.connection = None);
+    let id = prj.new_id();
+    prj.cables[1].core_row_mut("7", || id).unwrap().connection = Some(key);
+    prj.pages[0].wires.iter_mut().find(|w| w.id == wire).unwrap().set_cable("-W2");
+    assert!(place(&mut prj, "2", "V1", false).unwrap_err().contains("cable -W2"));
+    place(&mut prj, "2", "V1", true).unwrap();
+    let c = drawn(&prj).into_iter().find(|c| c.key == key).unwrap();
+    assert_eq!((c.cable.as_str(), c.core.as_str()), (CABLE, "2"));
+    assert!(prj.cables[1].core_row("7").unwrap().connection.is_none());
 }

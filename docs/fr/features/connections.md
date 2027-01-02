@@ -237,6 +237,12 @@ convient reste où il est et est nommé. Les conducteurs de réserve restent lib
 Réaffecter les conducteurs ne la met que sur un conducteur de cette paire, et `cable_cores` signale un conducteur d'une autre paire. `2`, `2.1` et `2.2`
 sont une seule paire : la partie après le point compte ses conducteurs. Si le champ est vide, tout conducteur convient.
 
+**Placer les conducteurs un par un** dans le même menu met les conducteurs libres d'un câble, l'un après
+l'autre, sur les fils que vous cliquez. Le conducteur au curseur est le suivant, la touche de la variante suivante
+passe à celui d'après. Un conducteur de protection ne va que sur une liaison de protection, un blindage sur un
+blindage. Un fil déjà sur un conducteur y reste ; avec Maj, le clic l'en retire. Chaque clic est une étape
+d'annulation, et l'outil se termine après le dernier conducteur.
+
 **Collecter les liaisons** dans le même menu trouve les fils à côté d'un câble : les liaisons qui ne sont sur
 aucun câble, dans aucun faisceau et ne sont pas des ponts, et qui relient les deux mêmes appareils qu'une
 liaison dessinée du câble. Chacune reçoit un conducteur libre qui convient selon les règles ci-dessus ; les

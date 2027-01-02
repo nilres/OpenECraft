@@ -238,6 +238,7 @@ All aspects	所有方面
 All cables are numbered already.	所有电缆均已编号。
 All connections of the selected devices	所选设备的所有连接
 All connections take the values of their connection definition points	所有连接采用其连接定义点的值
+All cores of cable {} are placed	电缆 {} 的所有线芯均已放置
 All devices are numbered already.	所有设备均已编号。
 All devices between these heights (11.2.1); 0 … 0 switches the check off	所有设备位于这些高度之间 (11.2.1)；0 … 0 关闭该检查
 All devices fit	所有设备均符合
@@ -581,10 +582,12 @@ Click on a roof of building {}	请单击建筑物 {} 的屋顶
 Click on a wall	请点击墙
 Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish	单击一根导线或拖过多根导线：每个点定义其连接的编号、颜色、截面积和电缆芯线 · 按 Esc 或右键单击结束
 Click on a wire to place the connection definition point	单击导线以放置连接定义点
+Click on a wire to place the core	单击导线以放置线芯
 Click on the 4 mm grid	在 4 mm 栅格上单击
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	单击机柜的安装板、侧壁、顶板或底板
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	单击安装板、侧壁、顶板或底板：在其前方放置安装平面 · Esc：结束 · 拖动：环绕 · 滚轮：缩放
 Click on the wall: the part goes there at its mounting height	单击墙壁：部件以其安装高度放在该处
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	单击线芯 {}（电缆 {}）的导线 · {} 下一根线芯 · Shift 将导线从其他线芯取下 · Esc 或右键结束
 Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	单击或输入坐标所参照的基点（输入的 x y 相对当前基点，!x y 为页面上的点） · Esc 取消
 Click or window: add to the selection or take out of it	单击或窗口：添加到所选内容或从中移除
 Click start and end point	单击起点和终点
@@ -597,6 +600,7 @@ Click the corners of the plot boundary · click the first one, double-click or E
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	单击内墙的端点；每次单击开始下一段，靠近墙的端点会吸附到墙上。Esc、Enter 或双击结束连续绘制，再按 Esc 退出工具。
 Click the point the macro is to hang on the cursor by · Esc or right click to cancel	单击宏挂在光标上的点 · Esc 或右键单击取消
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	点击曲线经过的点 · 双击、{} 或右键结束样条曲线 · Esc 结束
+Click the wires one after the other: each takes the next free core of the cable	依次单击导线：每根获得电缆的下一根空闲线芯
 Click to add a node of the route network	单击以添加布线网络的节点
 Click to add to the selected text.	单击以添加到所选文本。
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	单击以绘制下一个部分 · 尚未绘制的连接点：{} · Esc 结束
@@ -2521,6 +2525,7 @@ Place all open functions in sequence	依次放置所有未用功能
 Place an enclosure, device or machine location at this node	在此节点上放置机柜、设备或机器位置
 Place connection definition point	放置连接定义点
 Place connection points	放置连接点
+Place cores one by one	逐根放置线芯
 Place functions of this device	放置此设备的功能
 Place in another representation	以其他表示方式放置
 Place in schematic	放置到原理图中

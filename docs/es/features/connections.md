@@ -234,6 +234,12 @@ conductores de reserva quedan libres.
 Reasignar conductores solo la pone en un conductor de ese par, y `cable_cores` notifica un conductor de otro par. `2`, `2.1` y `2.2` son un solo par: la
 parte tras el punto cuenta sus conductores. Si el campo queda vacío, sirve cualquier conductor.
 
+**Colocar los conductores uno a uno** en el mismo menú lleva los conductores libres de un cable, uno tras
+otro, a los hilos en los que hace clic. El conductor junto al cursor es el siguiente; la tecla de la variante
+siguiente pasa al que viene después. Un conductor de protección solo va en una conexión de protección, una pantalla en
+una pantalla. Un hilo que ya está en un conductor se queda en él; con Mayús el clic lo quita de ese conductor. Cada clic
+es un paso de deshacer, y la herramienta termina tras el último conductor.
+
 **Recopilar conexiones** en el mismo menú encuentra los hilos junto a un cable: conexiones que no están en ningún
 cable ni mazo, que no son puentes y que unen los mismos dos aparatos que una conexión dibujada del cable. Cada
 una recibe un conductor libre que sirva según las reglas anteriores; las conexiones del cable siguen en sus

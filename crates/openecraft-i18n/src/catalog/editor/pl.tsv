@@ -242,6 +242,7 @@ All bodies	Wszystkie bryły
 All cables are numbered already.	Wszystkie kable są już ponumerowane.
 All connections of the selected devices	Wszystkie połączenia zaznaczonych urządzeń
 All connections take the values of their connection definition points	Wszystkie połączenia przejmują wartości swoich punktów definicji połączenia
+All cores of cable {} are placed	Wszystkie żyły kabla {} są umieszczone
 All devices are numbered already.	Wszystkie urządzenia są już ponumerowane.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Wszystkie urządzenia między tymi wysokościami (11.2.1); 0 … 0 wyłącza kontrolę
 All devices fit	Wszystkie urządzenia pasują
@@ -597,10 +598,12 @@ Click on a roof of building {}	Kliknij dach budynku {}
 Click on a wall	Kliknij ścianę
 Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish	Kliknij przewód lub przeciągnij przez kilka: każdy punkt określa numer, kolor, przekrój i żyłę kabla swojego połączenia · Esc lub prawy przycisk kończy
 Click on a wire to place the connection definition point	Kliknij przewód, aby umieścić punkt definicji połączenia
+Click on a wire to place the core	Kliknij przewód, aby umieścić żyłę
 Click on the 4 mm grid	Kliknij na siatce 4 mm
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Kliknij płytę montażową, ścianę, dach lub dno szafy
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Kliknij płytę montażową, ścianę, dach lub dno: umieść przed nimi płaszczyznę montażową · Esc: zakończ · przeciągnij: obrót · kółko: powiększenie
 Click on the wall: the part goes there at its mounting height	Kliknij na ścianę: element trafia tam na swoją wysokość montażu
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Kliknij przewód dla żyły {} kabla {} · {} następna żyła · Shift zdejmuje przewód z innej żyły · Esc lub prawy przycisk kończy
 Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	Kliknij lub wpisz punkt bazowy, względem którego pokazywane są współrzędne (wpisane x y od bieżącego punktu bazowego, !x y na stronie) · Esc anuluje
 Click or window: add to the selection or take out of it	Kliknięcie lub okno: dodanie do zaznaczenia lub usunięcie z niego
 Click start and end point	Kliknij punkt początkowy i końcowy
@@ -613,6 +616,7 @@ Click the corners of the plot boundary · click the first one, double-click or E
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Kliknij końce ścian wewnętrznych; każde kliknięcie zaczyna następną, końce blisko ściany przyciągają się do niej. Esc, Enter lub dwuklik kończy łańcuch, ponowne Esc narzędzie.
 Click the point the macro is to hang on the cursor by · Esc or right click to cancel	Kliknij punkt, za który makro ma być trzymane przy kursorze · Esc lub prawy przycisk anuluje
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Kliknij punkty, przez które przechodzi krzywa · dwuklik, {} lub prawy przycisk kończy splajn · Esc kończy
+Click the wires one after the other: each takes the next free core of the cable	Klikaj przewody jeden po drugim: każdy otrzymuje następną wolną żyłę kabla
 Click to add a node of the route network	Kliknij, aby dodać węzeł sieci tras
 Click to add to the selected text.	Kliknij, aby dodać do zaznaczonego tekstu.
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Kliknij, aby narysować następną część · punkty połączeń jeszcze nienarysowane: {} · Esc kończy
@@ -2593,6 +2597,7 @@ Place all open functions in sequence	Umieść wszystkie wolne funkcje po kolei
 Place an enclosure, device or machine location at this node	Umieść obudowę, urządzenie lub lokalizację maszyny w tym węźle
 Place connection definition point	Umieść punkt definicji połączenia
 Place connection points	Umieść punkty przyłączeniowe
+Place cores one by one	Umieść żyły pojedynczo
 Place functions of this device	Umieść funkcje tego urządzenia
 Place in another representation	Umieść w innej reprezentacji
 Place in schematic	Umieść na schemacie
