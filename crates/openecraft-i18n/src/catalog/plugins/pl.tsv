@@ -801,6 +801,7 @@ Lists the views (navigators and lists of objects, built-in, of plugins and of th
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Wyświetla listę tego, co obwód porusza w symulacji: ruchy projektu i ruchy utworzone dla siłowników schematu płynowego, z urządzeniami, które je poruszają, i ich łącznikami pozycyjnymi
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Wymienia, co obliczenia oświetlenia wiedzą o pomieszczeniach: przeznaczenie, wymagane natężenie oświetlenia (lx), równomierność, płaszczyznę roboczą, współczynniki odbicia oraz oprawy z ich miejscem na rzucie pomieszczenia (x, z w mm), wysokością nad podłogą, strumieniem świetlnym (lm), mocą (W) i pochodzeniem ich rozsyłu światła (file, flux: znany jest tylko strumień świetlny, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Wyświetla, gdzie występuje urządzenie: jego symbole na stronach i jego elementy w zabudowie szafy, każdy z typem reprezentacji (multi_line, single_line, overview, panel_2d, layout_3d …)
+Lists where a user property is used: the objects with a value of it, and the formats, library items, settings and revisions that name it	Podaje, gdzie używana jest właściwość użytkownika: obiekty z jej wartością oraz formaty, elementy biblioteki, ustawienia i rewizje, które ją wymieniają
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Wyświetla, gdzie część akcesoryjna pasuje w obudowie: wolne pola szafy licznikowej lub rozdzielczej (dane części Fields i Rows), wolne otwory w jej ścianach bocznych na ramkę łączącą obudowy (dane części Opening i Side openings), ściany obudowy, której jest akcesorium, urządzenia, do których części pasuje
 Load losses of the transformer in W (0: typical)	Straty obciążeniowe transformatora w W (0: typowe)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Odbiorniki sieci, obciążenie każdego urządzenia zabezpieczającego, zapotrzebowanie ze współczynnikiem jednoczesności, symetria faz i bilanse obciążenia zasilaczy
@@ -842,6 +843,7 @@ Manufacturing package (CNC programs, JSON)	Pakiet produkcyjny (programy CNC, JSO
 Markers, comma separated: device, terminal, wire, cable (empty: all)	Oznaczniki, rozdzielone przecinkami: device, terminal, wire, cable (puste: wszystkie)
 Marks a panel item as mounted or as a problem, or as open again	Oznacza element zabudowy jako zamontowany, jako problem lub ponownie jako otwarty
 Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	Oznacza poprowadzony przewód jako podłączony, podłączony na jednym końcu, zablokowany lub jako problem albo ponownie jako otwarty; przewód jest określany przez jego dwa końce
+Marks a user property as deprecated: its values stay and show, but it is no longer offered for new use	Oznacza właściwość użytkownika jako przestarzałą: jej wartości zostają i są widoczne, ale nie jest już proponowana do nowego użycia
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Materiał: galvanised_steel, stainless_steel, copper, copper_bonded_steel lub aluminium
 Maximum fill of a carrier in percent	Maksymalne wypełnienie nośnika kabli w procentach
 Maximum operating pressure in bar	Maksymalne ciśnienie robocze w bar
@@ -1317,7 +1319,7 @@ Removes a routing path or reservation	Usuwa ścieżkę prowadzenia lub rezerwacj
 Removes a segment with everything below it	Usuwa segment wraz z całą zawartością poniżej
 Removes a station; its cards stay unassigned, its bus connections are removed	Usuwa stację; jej karty pozostają nieprzypisane, jej połączenia magistrali są usuwane
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Usuwa symbol urządzenia. Jeśli zawiera on dane swojej funkcji, przejmuje je kolejne umieszczenie; jedyne umieszczenie funkcji głównej nie jest usuwane (delete_device usuwa urządzenie). Usuwa też urządzenie z zabudowy szafy
-Removes a user property with all its values and placements	Usuwa właściwość użytkownika wraz ze wszystkimi wartościami i umieszczeniami
+Removes a user property that nothing uses; one in use is refused, see find_property_uses	Usuwa właściwość użytkownika, której nic nie używa; używana jest odrzucana, zob. find_property_uses
 Removes all position numbers of the bill of materials; the report counts its lines again	Usuwa wszystkie numery pozycji zestawienia materiałów; raport znów liczy swoje wiersze
 Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	Usuwa ramki makr; ich elementy zostają na stronach i nie podążają już za makrem. Podaj jedną ramkę, nazwę makra lub wszystkie. Ramki stron wygenerowanych, zwolnionych i zablokowanych zostają
 Removes the bus connection of a port	Usuwa połączenie magistrali portu
@@ -1327,6 +1329,7 @@ Removes the machine from the project	Usuwa maszynę z projektu
 Removes the mounting marks of panel items that no longer exist	Usuwa znaczniki montażu elementów zabudowy, które już nie istnieją
 Removes the project's value, so the setting resolves from the level above	Usuwa wartość projektu, więc ustawienie pochodzi z poziomu wyżej
 Removes the rule	Usuwa regułę
+Removes the user properties that nothing in the project uses. Only lists them unless dry_run is false	Usuwa właściwości użytkownika, których nic w projekcie nie używa. Tylko je wypisuje, chyba że dry_run ma wartość false
 Removes the wiring marks of wires that no longer exist	Usuwa znaczniki okablowania przewodów, które już nie istnieją
 Rename the levels below it too (A1.1 with A1), the default; false: they stay	Zmień też nazwy niższych poziomów (A1.1 razem z A1), domyślnie; false: pozostają
 Renames a device with all its functions	Zmienia nazwę urządzenia wraz ze wszystkimi jego funkcjami
@@ -1837,6 +1840,7 @@ Unknown table: {}	Nieznana tabela: {}
 Unknown termination: {}	Nieznane zakończenie: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Nieznane pole tekstowe: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable lub cable_definition)
 Unknown units: {} (mm, in or fraction)	Nieznane jednostki: {} (mm, in lub fraction)
+Unknown usage {}: use used, unused or deprecated	Nieznane użycie {}: podaj used, unused lub deprecated
 Unknown value for per: {} (connection or wire)	Nieznana wartość dla per: {} (connection lub wire)
 Unknown vertical anchor: {}	Nieznane zakotwiczenie pionowe: {}
 Unknown way of opening: {}	Nieznany sposób otwierania: {}
@@ -1928,6 +1932,7 @@ devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or
 drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (domyślnie): podana długość; free: długość wolnego miejsca, w którym leży; neighbour: długość najbliższej szyny, kanału lub systemu szyn zbiorczych o tym samym kierunku, z oboma końcami, jeśli leży obok
 error, warning, info, off, or default to take the change back	error, warning, info, off lub default, aby cofnąć zmianę
 false takes the acceptance back (default true)	false cofa akceptację (domyślnie true)
+false takes the mark back (default: true)	false cofa oznaczenie (domyślnie: true)
 foundation, ring or rod	foundation, ring lub rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted lub middle_wall_mounted_covered
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker lub other
@@ -1972,6 +1977,7 @@ too long	za długa
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (domyślnie), ladder, trunking, conduit, drag_chain, buried lub free
 true: delete the pages and objects of the option too; it has to be switched off	true: usuń też strony i obiekty opcji; musi być wyłączona
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: obróć oba teksty wzdłuż przewodu punktu pionowego (wymaga strony auto, usuwa teksty ustawione ręcznie); false: znów poziomo
+used, unused or deprecated: only these user properties, each with the number of places that use it	used, unused lub deprecated: tylko te właściwości użytkownika, każda z liczbą miejsc, które jej używają
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit lub other
 wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired, from lub to (ten koniec jest podłączony), locked (na razie nie podłączać), unlocked, problem lub open
 x of the foot of the rod in the floor plan of the building, mm	x podstawy iglicy w rzucie budynku, mm
@@ -1997,6 +2003,7 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {} is already placed in enclosure {}: change its position with set_panel_item	{} jest już umieszczone w obudowie {}: zmień położenie za pomocą set_panel_item
 {} is ambiguous: use #id:pin	{} jest niejednoznaczny: użyj #id:pin
 {} is an enclosure already	{} jest już obudową
+{} is in use and cannot be removed. Number of places: {} ({})	{} jest w użyciu i nie można jej usunąć. Liczba miejsc: {} ({})
 {} is no EPLAN variant of part {} and no symbol of the project	{} nie jest wariantem EPLAN artykułu {} ani symbolem projektu
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} nie jest elementem biblioteki różniącym się od biblioteki głównej (nazwy mają postać <kind>:<key>, jak wypisuje je przebieg próbny)
 {} is no pair from>to of representation types	{} nie jest parą z>do rodzajów przedstawienia

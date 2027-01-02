@@ -850,7 +850,7 @@ Delete string	Ștergeți șirul
 Delete template	Ștergere șablon
 Delete the group	Ștergerea grupului
 Delete the layer; its items move to the default layer	Ștergeți stratul; elementele sale se mută pe stratul implicit
-Delete the property and all its values	Ștergerea proprietății și a tuturor valorilor sale
+Delete the property	Șterge proprietatea
 Delete the segment	Șterge segmentul
 Delete the symbol {}?	Ștergeți simbolul {}?
 Delete this view	Ștergerea acestei vederi
@@ -867,6 +867,7 @@ Deletes the report blocks at and below this level with the pages they generated	
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Șterge dispozitivele selectate din întregul proiect: funcțiile lor de pe toate paginile, locurile lor în dispunerea dulapului și în vederea 3D, datele lor de dispozitiv; o clemă selectată este ștearsă singură
 Deletes this copy of your changes for good	Șterge definitiv această copie a modificărilor dvs.
 Demo and example projects	Proiecte demonstrative și exemple
+Deprecated	Învechită
 Depth / mounted at	Adâncime / montat la
 Depth below the ground	Adâncime sub teren
 Depth from / to	Adâncime de la / până la
@@ -1125,6 +1126,7 @@ Every part of the project with its quantity and devices, by manufacturer, produc
 Every project without a value of its own takes this one	Fiecare proiect fără valoare proprie o preia pe aceasta
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Fiecare pornire începe fără proiect: proiecte recente, proiectele demonstrative și exemplele și tutorialul
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Fiecare instrument este un panou: trageți fila lui lângă pagină, la navigatoare sau afară ca fereastră.
+Every user property is in use	Toate proprietățile de utilizator sunt folosite
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Fiecare conductor dintre două puncte de conexiune primește propriul număr, de ex. pentru conductoare pretăiate: o conexiune de la A prin B la C primește două.
 Everything	Tot
 Everything solid	Totul opac
@@ -1208,6 +1210,7 @@ Find and replace in the whole project	Găsire și înlocuire în întregul proie
 Find results	Rezultatele căutării
 Find similar enclosures	Caută carcase asemănătoare
 Find unused library items	Caută elemente de bibliotecă nefolosite
+Find where used	Găsește utilizările
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Găsește elementele Vault ale articolelor proiectului după numărul elementului sau proprietatea Part Number și afișează modificările ID-ului de articol, reviziei și stării ciclului de viață pentru examinare
 Find…	Găsire…
 Fine	Fină
@@ -2083,6 +2086,7 @@ Not counted, cables without a weight or a route: {}	Nesocotite, cabluri fără g
 Not counted, single wires: {} ({} m routed)	Nesocotite, fire individuale: {} ({} m trasați)
 Not declared	Nedeclarată
 Not every setting of the settings files of this computer could be read	Nu toate setările din fișierele de setări ale acestui computer au putut fi citite
+Not for new use	Nu pentru utilizare nouă
 Not found: {}	Negăsit: {}
 Not imported, as a standard of the project has them: {}	Neimportate, deoarece un standard al proiectului le are: {}
 Not imported, as the project has newer revisions of them: {}	Neimportate, deoarece proiectul are revizii mai noi ale lor: {}
@@ -2116,6 +2120,7 @@ Nothing to send: the target has every library item of the project as it is.	Nimi
 Nothing to show	Nimic de afișat
 Nothing to show.	Nimic de afișat.
 Nothing to show: the other sections are hidden.	Nimic de afișat: celelalte secțiuni sunt ascunse.
+Nothing uses it	Nimic nu o folosește
 Nothing was taken over	Nu s-a preluat nimic
 Number contacts automatically (13/14, 21/22 …)	Numerotare automată a contactelor (13/14, 21/22 …)
 Number cores	Numerotare fire
@@ -2123,6 +2128,7 @@ Number devices	Numerotare dispozitive
 Number of points	Numărul de puncte
 Number of recently used entries	Numărul intrărilor folosite recent
 Number of rungs	Număr de trepte
+Number of uses	Număr de utilizări
 Number prefix	Prefix număr
 Number the parts	Numerotează articolele
 Number wires	Numerotare conductoare
@@ -2436,7 +2442,6 @@ Placeholders like {MOTOR} in tags, texts and function texts are filled in when i
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Substituenți: {n} contor (numărat pentru fiecare valoare a restului), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Fără {n}, conexiunile cu același text au același număr.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Substituenți: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement options	Opțiuni de plasare
-Placement schemes	Scheme de plasare
 Placements: {} of {} checked	Amplasări: {} din {} bifate
 Places	Locuri
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Plasează dintr-o dată toate aparatele din listă, fiecare lângă cel anterior. Ctrl+clic sau Shift+clic în listă alege câteva dintre ele.
@@ -2552,7 +2557,6 @@ Property definitions	Definiții de proprietăți
 Property definitions, function definitions, placement schemes and the values of all objects	Definiții de proprietăți, definiții de funcție, scheme de plasare și valorile tuturor obiectelor
 Property groups	Grupuri de proprietăți
 Property placement	Plasarea proprietăților
-Property removed with {} values	Proprietate eliminată împreună cu {} valori
 Protection {} added	Protecția {} a fost adăugată
 Protections	Protecții
 Publish	Publică
@@ -2680,6 +2684,7 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Elimină planul de montaj cu tot ce este montat pe el
 Removes the option; its content stays in the project	Elimină opțiunea; conținutul său rămâne în proiect
 Removes the section; its objects stay in the option	Elimină secțiunea; obiectele ei rămân în opțiune
+Removes the user properties nothing in the project uses, in one undo step: {}	Elimină într-un singur pas de anulare proprietățile de utilizator pe care nimic din proiect nu le folosește: {}
 Rename	Redenumire
 Rename device	Redenumire dispozitiv
 Rename devices	Redenumire dispozitive
@@ -3252,7 +3257,6 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Rabatează cadrele rabatabile în afara dulapului deschis sau înapoi: ce este montat pe un cadru se rotește cu el, firele lui până la balama
 Switch off the check \"{}\"	Dezactivare verificare \"{}\"
 Switch the option on	Activează opțiunea
-Switched off	Dezactivate
 Switched off for this installation ({})	Dezactivat pentru această instalare ({})
 Switched off on this computer ({})	Dezactivat pe acest computer ({})
 Switched on	Activate
@@ -3482,6 +3486,7 @@ The new symbol cuts {} wires	Noul simbol taie {} fire
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Următorul clic sau punct tastat devine punctul de bază al acestei pagini: bara de stare arată coordonatele față de el, iar x y tastate pornesc de la el; !x y tastează un punct al paginii
 The object belongs to option {}, which is switched off.	Obiectul aparține opțiunii {}, care este dezactivată.
 The object has changed in the meantime	Obiectul s-a schimbat între timp
+The objects with a value of it, and the formats, library items, settings and revisions that name it	Obiectele cu o valoare a ei și formatele, elementele de bibliotecă, setările și reviziile care o numesc
 The open project already has your version	Proiectul deschis are deja versiunea dvs.
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Proiectul deschis are modificări care nu sunt încă salvate pe serverul de proiecte. Veți fi întrebat dacă să fie salvate mai întâi; numai modificările salvate fac parte din copie.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Proiectul deschis este o copie locală de recuperare a acestui proiect. Modificările sale nu sunt pe serverul de proiecte și nu fac parte din copie.
@@ -3565,6 +3570,7 @@ The project's own title blocks and report schemes	Cartușele și schemele de rap
 The properties of the open project; changing them locks the project data	Proprietățile proiectului deschis; modificarea lor blochează datele proiectului
 The properties of the selection in a window beside the page	Proprietățile selecției într-o fereastră lângă pagină
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Între timp, proprietățile au fost modificate pe serverul de proiecte. Reîncărcarea le afișează; ce ați introdus este înlocuit.
+The property is in use; Find where used lists the places	Proprietatea este folosită; Găsește utilizările listează locurile
 The quantity of every device as a table to edit in a spreadsheet and import again	Cantitatea fiecărui dispozitiv ca tabel de editat într-o foaie de calcul și de importat din nou
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Șina sau baza de montaj; accesoriile ei sunt cârligele, clemele și balastul
 The recalculation keeps frozen routes as long as they are still possible	Recalcularea păstrează traseele fixate atât timp cât sunt încă posibile
@@ -3634,6 +3640,7 @@ The unified glare rating (UGR) of the luminaires at the seat where they glare mo
 The unified glare rating (UGR) of the luminaires the observer sees, as new	Indicele unificat de orbire (UGR) al corpurilor de iluminat pe care le vede observatorul, în stare nouă
 The update failed	Actualizarea a eșuat
 The values are texts in the source language: the dictionary translates them and the missing words list them	Valorile sunt texte în limba sursă: dicționarul le traduce și lista cuvintelor lipsă le afișează
+The values stay and show; the property is no longer offered where it has none	Valorile rămân și se afișează; proprietatea nu mai este oferită acolo unde nu are niciuna
 The vertical wire	Firul vertical
 The view keeps its angle, zoom and place while you go from one to the next	Vederea își păstrează unghiul, zoomul și locul când treceți de la unul la următorul
 The web version is updated on its server.	Versiunea web este actualizată pe serverul ei.
@@ -3782,12 +3789,14 @@ Use key	Folosește cheia
 Use schemes	Folosește schemele
 Use the project's list	Folosește lista proiectului
 Use the title bar of the system	Folosește bara de titlu a sistemului
+Used and unused	Folosite și nefolosite
 Used by {} pages	Utilizat de {} pagini
 Used on {} of {} pages	Utilizat pe {} din {} pagini
 User / group	Utilizator / grup
 User defined property	Proprietate definită de utilizator
 User names, separated by commas	Nume de utilizator, separate prin virgule
 User setting: the page of the target in projects created with New project	Setare de utilizator: pagina țintei în proiectele create cu Proiect nou
+Uses of the properties	Utilizările proprietăților
 Value set	Set de valori
 Value sets	Seturi de valori
 Values	Valori
@@ -3876,6 +3885,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Unde s-a dat clic pe acoperiș în vederea 3D
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	De unde provine structura dispozitivului: aspectele egale cu structura din jurul simbolului sunt moștenite și se schimbă când acesta este mutat într-o casetă de structură sau în afara ei; celelalte aspecte sunt ale dispozitivului și rămân.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Unde începe și se termină conductorul: un punct de conexiune din datele articolului, unul generat din șablonul de funcție sau centrul dispozitivului dacă niciun punct de conexiune nu corespunde
+Where {} is used	Unde este folosită {}
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Dacă coloanele reîncep pe fiecare pagină sau continuă pe paginile proiectului sau ale aceleiași structuri
 Which representation types refer to each other	Ce tipuri de reprezentare se referă unul la altul
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Cât timp un instrument așteaptă un punct: tastați-l în mm ca x y de la punctul de bază, @dx dy sau @lungime<unghi de la ultimul punct, ori !x y pe pagină; acționează ca un clic
@@ -4110,6 +4120,7 @@ x {}, z {}	x {}, z {}
 {} (copy {})	{} (copie {})
 {} (copy)	{} (copie)
 {} (default)	{} (implicit)
+{} (deprecated)	{} (învechită)
 {} (first column)	{} (prima coloană)
 {} (fixed page from another project)	{} (pagină fixă dintr-un alt proiect)
 {} (in development)	{} (în dezvoltare)
@@ -4220,6 +4231,7 @@ x {}, z {}	x {}, z {}
 {} h, at most {} h	{} h, cel mult {} h
 {} has no function with a symbol; assign it to a device in its properties	{} nu are nicio funcție cu simbol; atribuiți-l unui dispozitiv în proprietățile acestuia
 {} has no page to copy the objects onto.	{} nu are nicio pagină pe care să se copieze obiectele.
+{} has no place on a page	{} nu are loc pe nicio pagină
 {} has tripped at {} A	{} a declanșat la {} A
 {} has unsaved changes. Discard them?	{} are modificări nesalvate. Renunțați la ele?
 {} identifiers changed, on {} pages and devices	{} identificatori modificați, pe {} pagini și dispozitive

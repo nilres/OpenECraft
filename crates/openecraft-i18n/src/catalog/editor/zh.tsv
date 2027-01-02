@@ -825,7 +825,7 @@ Delete string	删除组串
 Delete template	删除模板
 Delete the group	删除组
 Delete the layer; its items move to the default layer	删除图层；其元素将移到默认图层
-Delete the property and all its values	删除该属性及其所有值
+Delete the property	删除属性
 Delete the segment	删除分段
 Delete the symbol {}?	删除符号 {}?
 Delete this view	删除此视图
@@ -842,6 +842,7 @@ Deletes the report blocks at and below this level with the pages they generated	
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	从整个项目中删除所选设备：它们在所有页面上的功能、在柜体布局和3D视图中的位置以及设备数据；所选端子单独删除
 Deletes this copy of your changes for good	永久删除你的更改的此副本
 Demo and example projects	演示和示例项目
+Deprecated	已弃用
 Depth / mounted at	深度 / 安装于
 Depth below the ground	地面以下深度
 Depth from / to	深度从 / 到
@@ -1094,6 +1095,7 @@ Every part of the project with its quantity and devices, by manufacturer, produc
 Every project without a value of its own takes this one	每个没有自己值的项目都采用此值
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	每次启动时不打开项目：最近的项目、演示和示例项目以及教程
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	每个工具都是一个窗格：将其选项卡拖到页面旁、导航器中或作为窗口拖出。
+Every user property is in use	所有用户属性都在使用
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	两个连接点之间的每根导线都有自己的编号，例如用于预切导线：从 A 经 B 到 C 的环接连接有两个编号。
 Everything	全部
 Everything solid	全部不透明
@@ -1175,6 +1177,7 @@ Find and replace in the whole project	在整个项目中查找和替换
 Find results	查找结果
 Find similar enclosures	查找相近的机柜
 Find unused library items	查找未使用的库项目
+Find where used	查找使用位置
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	按项编号或 Part Number 属性查找项目部件对应的 Vault 项，并显示物料 ID、修订和生命周期状态的更改以供审阅
 Find…	查找…
 Finish a wire, polyline, polygon or wall	完成导线、多段线、多边形或墙
@@ -2022,6 +2025,7 @@ Not connected yet: no device, no cable. Choose the protective device of its circ
 Not counted, cables without a weight or a route: {}	未计入，没有重量或路径的电缆：{}
 Not counted, single wires: {} ({} m routed)	未计入，单根导线：{}（已布线 {} m）
 Not every setting of the settings files of this computer could be read	这台计算机的设置文件中并非所有设置都能读取
+Not for new use	不用于新的使用
 Not found: {}	未找到：{}
 Not imported, as a standard of the project has them: {}	未导入，因为项目的某个标准已有：{}
 Not imported, as the project has newer revisions of them: {}	未导入，因为项目中已有较新的修订：{}
@@ -2054,6 +2058,7 @@ Nothing to send: the target has every library item of the project as it is.	没�
 Nothing to show	无可显示内容
 Nothing to show.	没有可显示的内容。
 Nothing to show: the other sections are hidden.	没有可显示的内容：其他分区已隐藏。
+Nothing uses it	未被使用
 Nothing was taken over	没有接受任何内容
 Number contacts automatically (13/14, 21/22 …)	自动为触点编号（13/14、21/22 …）
 Number cores	为芯线编号
@@ -2061,6 +2066,7 @@ Number devices	为设备编号
 Number of points	点数
 Number of recently used entries	最近使用条目的数量
 Number of rungs	梯级数
+Number of uses	使用次数
 Number prefix	编号前缀
 Number the parts	为部件编号
 Number wires	为导线编号
@@ -2365,7 +2371,6 @@ Placeholders like {MOTOR} in tags, texts and function texts are filled in when i
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	占位符：{n} 计数器（按其余文本的每个值分别计数）、{page}、{column}、{row}、{potential}、{kind}、{color}、{cross_section}。不含 {n} 时，文本相同的连接共用同一编号。
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	占位符: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement options	放置选项
-Placement schemes	放置方案
 Places	位置数
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	一次放置列表中的所有设备，每个位于前一个旁边。在列表中 Ctrl+单击或 Shift+单击可选择其中一些。
 Placing symbols	放置符号
@@ -2476,7 +2481,6 @@ Property definitions	属性定义
 Property definitions, function definitions, placement schemes and the values of all objects	属性定义、功能定义、放置方案以及所有对象的值
 Property groups	属性组
 Property placement	属性放置
-Property removed with {} values	已删除属性及其 {} 个值
 Protection {} added	已添加保护{}
 Protections	保护
 Publish	发布
@@ -2597,6 +2601,7 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	删除该安装平面及其上安装的所有内容
 Removes the option; its content stays in the project	删除该选项；其内容保留在项目中
 Removes the section; its objects stay in the option	移除分节；其对象保留在选项中
+Removes the user properties nothing in the project uses, in one undo step: {}	在一个撤消步骤中删除项目中未被使用的用户属性：{}
 Rename	重命名
 Rename device	重命名设备
 Rename devices	重命名设备
@@ -3152,7 +3157,6 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	将旋转框架从打开的机柜中转出或转回：安装在框架上的内容随之转动，其导线到铰链为止
 Switch off the check \"{}\"	关闭检查 \"{}\"
 Switch the option on	激活选项
-Switched off	未激活
 Switched off for this installation ({})	已为此安装关闭（{}）
 Switched off on this computer ({})	已在此计算机上关闭（{}）
 Switched on	已激活
@@ -3375,6 +3379,7 @@ The new symbol cuts {} wires	新符号切断 {} 条导线
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	下一次单击或输入的点成为本页的基点：状态栏显示相对于它的坐标，输入的 x y 从它开始；!x y 输入页面上的点
 The object belongs to option {}, which is switched off.	该对象属于未激活的选项 {}。
 The object has changed in the meantime	对象在此期间已更改
+The objects with a value of it, and the formats, library items, settings and revisions that name it	具有其值的对象，以及引用它的格式、库项目、设置和修订
 The open project already has your version	打开的项目已包含你的版本
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	打开的项目有尚未保存到项目服务器的更改。系统会询问是否先保存；只有已保存的更改才包含在副本中。
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	打开的项目是此项目的本地恢复副本。其更改不在项目服务器上，也不包含在副本中。
@@ -3452,6 +3457,7 @@ The project's own title blocks and report schemes	项目自己的标题栏和报
 The properties of the open project; changing them locks the project data	打开的项目的属性；更改它们会锁定项目数据
 The properties of the selection in a window beside the page	在页面旁的窗口中显示所选内容的属性
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	属性已在项目服务器上被更改。重新加载会显示它们；您输入的内容将被替换。
+The property is in use; Find where used lists the places	该属性正在使用；“查找使用位置”列出这些位置
 The quantity of every device as a table to edit in a spreadsheet and import again	将每个设备的数量导出为表格，可在电子表格中编辑并重新导入
 The rail or mounting base; its accessories are the hooks, clamps and ballast	导轨或安装底座；其附件为挂钩、压块和压载
 The recalculation keeps frozen routes as long as they are still possible	只要仍然可行，重新计算会保留冻结的布线
@@ -3520,6 +3526,7 @@ The unified glare rating (UGR) of the luminaires at the seat where they glare mo
 The unified glare rating (UGR) of the luminaires the observer sees, as new	观察者所见灯具的统一眩光评级 (UGR)，新灯具时
 The update failed	更新失败
 The values are texts in the source language: the dictionary translates them and the missing words list them	这些值是源语言的文本：词典翻译它们，缺失词列表显示它们
+The values stay and show; the property is no longer offered where it has none	值保留并显示；在没有值的地方不再提供该属性
 The vertical wire	垂直导线
 The view keeps its angle, zoom and place while you go from one to the next	从一个转到下一个时，视图保持其角度、缩放和位置
 The web version is updated on its server.	网页版在其服务器上更新。
@@ -3667,11 +3674,13 @@ Use key	使用密钥
 Use schemes	使用方案
 Use the project's list	使用项目的列表
 Use the title bar of the system	使用系统标题栏
+Used and unused	已使用和未使用
 Used by {} pages	由 {} 个页使用
 Used on {} of {} pages	在 {} / {} 页上使用
 User / group	用户 / 组
 User defined property	用户定义属性
 User names, separated by commas	用户名，以逗号分隔
+Uses of the properties	属性的使用
 Value set	值集
 Value sets	值集
 Values	值
@@ -3759,6 +3768,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	在 3D 视图中单击屋顶的位置
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	设备结构的来源：与符号周围结构相同的结构部分为继承，符号移入或移出结构框时随之改变；其他结构部分属于设备本身，保持不变。
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	导线的起点和终点：部件数据中的连接点、由功能模板生成的连接点，或在没有匹配的连接点时使用设备中心
+Where {} is used	{} 的使用位置
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	列是在每页重新开始，还是在项目或同一结构的页面上连续编号
 Which representation types refer to each other	哪些表示类型相互引用
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	工具等待点时：以 mm 输入相对基点的 x y、相对上一点的 @dx dy 或 @长度<角度，或页面上的 !x y；效果同单击
@@ -3984,6 +3994,7 @@ x {}, z {}	x {}, z {}
 {} (copy {})	{}（副本 {}）
 {} (copy)	{}（副本）
 {} (default)	{}（默认）
+{} (deprecated)	{}（已弃用）
 {} (first column)	{}（第一列）
 {} (fixed page from another project)	{}（来自其他项目的固定页面）
 {} (in development)	{}（开发中）
@@ -4091,6 +4102,7 @@ x {}, z {}	x {}, z {}
 {} h, at most {} h	{} h，至多 {} h
 {} has no function with a symbol; assign it to a device in its properties	{} 没有带符号的功能；请在设备属性中将其分配给设备
 {} has no page to copy the objects onto.	{} 中没有可供复制对象的页。
+{} has no place on a page	{} 不在任何页面上
 {} has tripped at {} A	{} 已在 {} A 时脱扣
 {} has unsaved changes. Discard them?	{} 有未保存的更改。是否放弃？
 {} identifiers changed, on {} pages and devices	已更改 {} 个标识符：{} 个页和设备

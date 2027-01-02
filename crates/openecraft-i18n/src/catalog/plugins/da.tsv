@@ -800,6 +800,7 @@ Lists the views (navigators and lists of objects, built-in, of plugins and of th
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Viser, hvad kredsløbet bevæger i simuleringen: projektets bevægelser og dem, der er dannet for fluidskemaets cylindre, med de enheder, der bevæger dem, og deres positionsafbrydere
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Viser, hvad belysningsberegningen ved om rummene: anvendelse, krævet belysningsstyrke (lx), jævnhed, arbejdsplan, reflektanser og armaturerne med deres placering i rummets plantegning (x, z i mm), højde over gulvet, lysstrøm (lm), effekt (W) og hvor deres lysfordeling kommer fra (file, flux: kun lysstrømmen er kendt, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Viser, hvor en enhed forekommer: dens symboler på sider og dens elementer i tavlelayoutet, hver med sin repræsentationstype (multi_line, single_line, overview, panel_2d, layout_3d …)
+Lists where a user property is used: the objects with a value of it, and the formats, library items, settings and revisions that name it	Viser, hvor en brugeregenskab bruges: objekterne med en værdi af den og de formater, bibliotekselementer, indstillinger og revisioner, der nævner den
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Viser, hvor en tilbehørsartikel passer i en kapsling: de frie felter i et måler- eller fordelingsskab (artikeldata Fields og Rows), de frie åbninger i dets sidevægge til en ramme, der forbinder kapslinger (artikeldata Opening og Side openings), siderne af kapslingen, den er tilbehør til, enhederne, hvis artikel den passer til
 Load losses of the transformer in W (0: typical)	Transformerens belastningstab i W (0: typisk)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Forsyningsnettets belastninger, belastningen af hver beskyttelsesenhed, behov med samtidighedsfaktoren, fasebalance og belastningsbudgetter for strømforsyninger
@@ -841,6 +842,7 @@ Manufacturing package (CNC programs, JSON)	Produktionspakke (CNC-programmer, JSO
 Markers, comma separated: device, terminal, wire, cable (empty: all)	Mærkater, kommasepareret: device, terminal, wire, cable (tom: alle)
 Marks a panel item as mounted or as a problem, or as open again	Markerer et layoutelement som monteret, som et problem eller som åbent igen
 Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	Markerer en ført ledning som trukket, tilsluttet i den ene ende, låst eller som et problem eller som åben igen; ledningen angives ved dens to ender
+Marks a user property as deprecated: its values stay and show, but it is no longer offered for new use	Markerer en brugeregenskab som forældet: dens værdier bliver og vises, men den tilbydes ikke længere til ny brug
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Materiale: galvanised_steel, stainless_steel, copper, copper_bonded_steel eller aluminium
 Maximum fill of a carrier in percent	Maksimal fyldning af en kabelbærer i procent
 Maximum operating pressure in bar	Maksimalt driftstryk i bar
@@ -1316,7 +1318,7 @@ Removes a routing path or reservation	Fjerner en føringsvej eller reservation
 Removes a segment with everything below it	Fjerner et segment med alt under det
 Removes a station; its cards stay unassigned, its bus connections are removed	Fjerner en station; dens kort forbliver utildelte, dens busforbindelser fjernes
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Fjerner et symbol for en enhed. Hvis det indeholder sin funktions data, overtager en yderligere placering dem; den eneste placering af en hovedfunktion fjernes ikke (delete_device sletter enheden). Den fjerner også en enhed fra tavlelayoutet
-Removes a user property with all its values and placements	Fjerner en brugeregenskab med alle dens værdier og placeringer
+Removes a user property that nothing uses; one in use is refused, see find_property_uses	Fjerner en brugeregenskab, som intet bruger; en, der er i brug, afvises, se find_property_uses
 Removes all position numbers of the bill of materials; the report counts its lines again	Fjerner alle positionsnumre i styklisten; rapporten tæller igen sine linjer
 Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	Fjerner makrobokse; deres elementer bliver på siderne og følger ikke længere makroen. Angiv én boks, navnet på en makro eller alle. Bokse på genererede, frigivne og låste sider bliver
 Removes the bus connection of a port	Fjerner busforbindelsen for en port
@@ -1326,6 +1328,7 @@ Removes the machine from the project	Fjerner maskinen fra projektet
 Removes the mounting marks of panel items that no longer exist	Fjerner monteringsmarkeringer for layoutelementer, der ikke længere findes
 Removes the project's value, so the setting resolves from the level above	Fjerner projektets værdi, så indstillingen kommer fra niveauet ovenover
 Removes the rule	Fjerner reglen
+Removes the user properties that nothing in the project uses. Only lists them unless dry_run is false	Fjerner de brugeregenskaber, som intet i projektet bruger. Viser dem kun, medmindre dry_run er false
 Removes the wiring marks of wires that no longer exist	Fjerner ledningsføringsmarkeringer for ledninger, der ikke længere findes
 Rename the levels below it too (A1.1 with A1), the default; false: they stay	Omdøb også niveauerne under den (A1.1 med A1), standard; false: de bliver
 Renames a device with all its functions	Omdøber en enhed med alle dens funktioner
@@ -1834,6 +1837,7 @@ Unknown table: {}	Ukendt tabel: {}
 Unknown termination: {}	Ukendt afslutning: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Ukendt tekstfelt: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable eller cable_definition)
 Unknown units: {} (mm, in or fraction)	Ukendte enheder: {} (mm, in eller fraction)
+Unknown usage {}: use used, unused or deprecated	Ukendt brug {}: angiv used, unused eller deprecated
 Unknown value for per: {} (connection or wire)	Ukendt værdi for per: {} (connection eller wire)
 Unknown vertical anchor: {}	Ukendt lodret anker: {}
 Unknown way of opening: {}	Ukendt måde at åbne på: {}
@@ -1925,6 +1929,7 @@ devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or
 drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (standard): den angivne længde; free: længden af det frie rum, det ligger i; neighbour: længden af den nærmeste skinne, kanal eller samleskinnesystem i samme retning, med begge ender, hvis det ligger ved siden af
 error, warning, info, off, or default to take the change back	error, warning, info, off eller default for at fortryde ændringen
 false takes the acceptance back (default true)	false trækker accepten tilbage (standard true)
+false takes the mark back (default: true)	false fjerner markeringen (standard: true)
 foundation, ring or rod	foundation, ring eller rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted eller middle_wall_mounted_covered
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker eller other
@@ -1969,6 +1974,7 @@ too long	for lang
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (standard), ladder, trunking, conduit, drag_chain, buried eller free
 true: delete the pages and objects of the option too; it has to be switched off	true: slet også optionens sider og objekter; den skal være slået fra
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: drej begge tekster langs lederen af et lodret punkt (kræver siden auto, fjerner håndplacerede tekster); false: vandret igen
+used, unused or deprecated: only these user properties, each with the number of places that use it	used, unused eller deprecated: kun disse brugeregenskaber, hver med antallet af steder, der bruger den
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit eller other
 wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired, from eller to (denne ende er tilsluttet), locked (skal ikke trækkes foreløbig), unlocked, problem eller open
 x of the foot of the rod in the floor plan of the building, mm	x for stangens fod i bygningens plan, mm
@@ -1994,6 +2000,7 @@ z of the foot of the rod in the floor plan of the building, mm	z for stangens fo
 {} is already placed in enclosure {}: change its position with set_panel_item	{} er allerede placeret i kapslingen {}: skift position med set_panel_item
 {} is ambiguous: use #id:pin	{} er tvetydig: Brug #id:pin
 {} is an enclosure already	{} er allerede en kapsling
+{} is in use and cannot be removed. Number of places: {} ({})	{} er i brug og kan ikke fjernes. Antal steder: {} ({})
 {} is no EPLAN variant of part {} and no symbol of the project	{} er hverken en EPLAN-variant af artiklen {} eller et symbol i projektet
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} er ikke et bibliotekselement, der afviger fra hovedbiblioteket (navne er <kind>:<key>, som prøvekørslen viser dem)
 {} is no pair from>to of representation types	{} er ikke et par fra>til af repræsentationstyper

@@ -799,6 +799,7 @@ Lists the views (navigators and lists of objects, built-in, of plugins and of th
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Выводит список того, что схема перемещает в симуляции: движения проекта и созданные для цилиндров схемы гидропневматики, с устройствами, которые их двигают, и их позиционными выключателями
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Перечисляет, что расчёт освещения знает о помещениях: назначение, требуемую освещённость (lx), равномерность, рабочую плоскость, коэффициенты отражения и светильники с их местом в плане помещения (x, z в mm), высотой над полом, световым потоком (lm), мощностью (W) и источником их светораспределения (file, flux: известен только световой поток, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Показывает, где встречается устройство: его символы на страницах и его элементы в компоновке шкафа, каждый с типом представления (multi_line, single_line, overview, panel_2d, layout_3d …)
+Lists where a user property is used: the objects with a value of it, and the formats, library items, settings and revisions that name it	Показывает, где используется пользовательское свойство: объекты с его значением, а также форматы, элементы библиотеки, настройки и ревизии, где оно названо
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Перечисляет, куда принадлежность подходит в корпусе: свободные поля счётчикового или распределительного шкафа (данные изделия Fields и Rows), свободные проёмы в его боковых стенках для рамки, соединяющей шкафы (данные изделия Opening и Side openings), стороны корпуса, принадлежностью которого она является, устройства, к изделию которых она подходит
 Load losses of the transformer in W (0: typical)	Потери короткого замыкания трансформатора в W (0: типовые)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Нагрузки сети, нагрузка каждого защитного устройства, расчётная нагрузка с коэффициентом одновременности, симметрия фаз и баланс нагрузки блоков питания
@@ -840,6 +841,7 @@ Manufacturing package (CNC programs, JSON)	Производственный па
 Markers, comma separated: device, terminal, wire, cable (empty: all)	Маркеры через запятую: device, terminal, wire, cable (пусто: все)
 Marks a panel item as mounted or as a problem, or as open again	Отмечает элемент компоновки как смонтированный, как проблемный или снова как открытый
 Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	Отмечает проложенный провод как смонтированный, подключённый с одного конца, заблокированный, как проблему или снова как открытый; провод задаётся двумя его концами
+Marks a user property as deprecated: its values stay and show, but it is no longer offered for new use	Помечает пользовательское свойство как устаревшее: его значения остаются и показываются, но для нового использования оно больше не предлагается
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Материал: galvanised_steel, stainless_steel, copper, copper_bonded_steel или aluminium
 Maximum fill of a carrier in percent	Максимальное заполнение кабельной конструкции в процентах
 Maximum operating pressure in bar	Максимальное рабочее давление в bar
@@ -1315,7 +1317,7 @@ Removes a routing path or reservation	Удаляет путь прокладки
 Removes a segment with everything below it	Удаляет сегмент со всем, что находится под ним
 Removes a station; its cards stay unassigned, its bus connections are removed	Удаляет станцию; её платы остаются без назначения, её шинные соединения удаляются
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Удаляет символ устройства. Если он содержит данные своей функции, их принимает дополнительное размещение; единственное размещение главной функции не удаляется (delete_device удаляет устройство). Также убирает устройство из компоновки шкафа
-Removes a user property with all its values and placements	Удаляет пользовательское свойство со всеми значениями и размещениями
+Removes a user property that nothing uses; one in use is refused, see find_property_uses	Удаляет пользовательское свойство, которое ничто не использует; используемое не удаляется, см. find_property_uses
 Removes all position numbers of the bill of materials; the report counts its lines again	Удаляет все номера позиций спецификации; отчёт снова считает свои строки
 Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	Удаляет рамки макросов; их элементы остаются на страницах и больше не следуют за макросом. Укажите одну рамку, имя макроса или все. Рамки созданных, выпущенных и заблокированных страниц остаются
 Removes the bus connection of a port	Удаляет шинное соединение порта
@@ -1325,6 +1327,7 @@ Removes the machine from the project	Удаляет станок из проек
 Removes the mounting marks of panel items that no longer exist	Удаляет отметки монтажа элементов компоновки, которых больше нет
 Removes the project's value, so the setting resolves from the level above	Удаляет значение проекта, и настройка берётся с уровня выше
 Removes the rule	Удаляет правило
+Removes the user properties that nothing in the project uses. Only lists them unless dry_run is false	Удаляет пользовательские свойства, которые ничто в проекте не использует. Только перечисляет их, если dry_run не равно false
 Removes the wiring marks of wires that no longer exist	Удаляет отметки монтажа проводов, которых больше нет
 Rename the levels below it too (A1.1 with A1), the default; false: they stay	Переименовать и уровни под ним (A1.1 вместе с A1), по умолчанию; false: они остаются
 Renames a device with all its functions	Переименовывает устройство со всеми его функциями
@@ -1833,6 +1836,7 @@ Unknown table: {}	Неизвестная таблица: {}
 Unknown termination: {}	Неизвестное оконцевание: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Неизвестное текстовое поле: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable или cable_definition)
 Unknown units: {} (mm, in or fraction)	Неизвестные единицы: {} (mm, in или fraction)
+Unknown usage {}: use used, unused or deprecated	Неизвестное использование {}: укажите used, unused или deprecated
 Unknown value for per: {} (connection or wire)	Неизвестное значение per: {} (connection или wire)
 Unknown vertical anchor: {}	Неизвестная вертикальная привязка: {}
 Unknown way of opening: {}	Неизвестный способ открывания: {}
@@ -1924,6 +1928,7 @@ devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or
 drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (по умолчанию): заданная длина; free: длина свободного места, где он находится; neighbour: длина ближайшей рейки, канала или шинной системы того же направления, с обоими концами, если она рядом
 error, warning, info, off, or default to take the change back	error, warning, info, off или default, чтобы отменить изменение
 false takes the acceptance back (default true)	false отменяет принятие (по умолчанию true)
+false takes the mark back (default: true)	false снимает пометку (по умолчанию: true)
 foundation, ring or rod	foundation, ring или rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted или middle_wall_mounted_covered
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker или other
@@ -1968,6 +1973,7 @@ too long	слишком длинная
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (по умолчанию), ladder, trunking, conduit, drag_chain, buried или free
 true: delete the pages and objects of the option too; it has to be switched off	true: удалить также листы и объекты опции; она должна быть отключена
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: повернуть оба текста вдоль проводника вертикальной точки (нужна сторона auto, убирает тексты, размещённые вручную); false: снова горизонтально
+used, unused or deprecated: only these user properties, each with the number of places that use it	used, unused или deprecated: только эти пользовательские свойства, каждое с числом мест, где оно используется
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit или other
 wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired, from или to (этот конец подключён), locked (пока не монтировать), unlocked, problem или open
 x of the foot of the rod in the floor plan of the building, mm	x основания стержня на плане здания, мм
@@ -1993,6 +1999,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {} is already placed in enclosure {}: change its position with set_panel_item	{} уже размещено в шкафу {}: измените положение с помощью set_panel_item
 {} is ambiguous: use #id:pin	{} неоднозначно: используйте #id:pin
 {} is an enclosure already	{} уже является корпусом
+{} is in use and cannot be removed. Number of places: {} ({})	{} используется и не может быть удалено. Число мест: {} ({})
 {} is no EPLAN variant of part {} and no symbol of the project	{} не является ни вариантом EPLAN изделия {}, ни символом проекта
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} не является элементом библиотеки, отличающимся от основной библиотеки (имена имеют вид <kind>:<key>, как их перечисляет пробный запуск)
 {} is no pair from>to of representation types	{} не является парой от>к типов представления

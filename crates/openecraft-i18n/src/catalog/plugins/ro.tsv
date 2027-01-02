@@ -799,6 +799,7 @@ Lists the views (navigators and lists of objects, built-in, of plugins and of th
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Listează ce mișcă circuitul în simulare: mișcările proiectului și cele create pentru cilindrii schemei fluidice, cu dispozitivele care le mișcă și limitatoarele lor de cursă
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Listează ce știe calculul iluminatului despre încăperi: utilizare, iluminare necesară (lx), uniformitate, plan util, factori de reflexie și corpurile de iluminat cu locul lor în planul încăperii (x, z în mm), înălțimea deasupra podelei, flux luminos (lm), putere (W) și proveniența distribuției lor luminoase (file, flux: se cunoaște doar fluxul luminos, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Listează unde apare un dispozitiv: simbolurile sale pe pagini și elementele sale în dispunerea tabloului, fiecare cu tipul de reprezentare (multi_line, single_line, overview, panel_2d, layout_3d …)
+Lists where a user property is used: the objects with a value of it, and the formats, library items, settings and revisions that name it	Listează unde este folosită o proprietate de utilizator: obiectele cu o valoare a ei și formatele, elementele de bibliotecă, setările și reviziile care o numesc
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Listează unde se potrivește o piesă accesorie într-o carcasă: câmpurile libere ale unui dulap de contoare sau de distribuție (datele piesei Fields și Rows), deschiderile libere din pereții laterali pentru un cadru care unește carcasele (datele piesei Opening și Side openings), fețele carcasei căreia îi este accesoriu, echipamentele la a căror piesă se potrivește
 Load losses of the transformer in W (0: typical)	Pierderile în sarcină ale transformatorului în W (0: tipice)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Consumatorii rețelei, sarcina fiecărui dispozitiv de protecție, necesarul cu factorul de simultaneitate, echilibrul fazelor și bilanțurile surselor de alimentare
@@ -840,6 +841,7 @@ Manufacturing package (CNC programs, JSON)	Pachet de fabricație (programe CNC, 
 Markers, comma separated: device, terminal, wire, cable (empty: all)	Marcaje, separate prin virgulă: device, terminal, wire, cable (gol: toate)
 Marks a panel item as mounted or as a problem, or as open again	Marchează un element de tablou ca montat, ca problemă sau din nou ca deschis
 Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	Marchează un conductor pozat ca cablat, conectat la un capăt, blocat sau ca problemă, ori din nou ca deschis; conductorul este dat prin cele două capete ale sale
+Marks a user property as deprecated: its values stay and show, but it is no longer offered for new use	Marchează o proprietate de utilizator ca învechită: valorile ei rămân și se afișează, dar nu mai este oferită pentru utilizare nouă
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel sau aluminium
 Maximum fill of a carrier in percent	Grad maxim de umplere a unui suport de cabluri în procente
 Maximum operating pressure in bar	Presiunea de lucru maximă în bar
@@ -1315,7 +1317,7 @@ Removes a routing path or reservation	Elimină o cale de pozare sau o rezervare
 Removes a segment with everything below it	Elimină un segment cu tot ce se află sub el
 Removes a station; its cards stay unassigned, its bus connections are removed	Elimină o stație; cardurile sale rămân neatribuite, conexiunile sale de magistrală sunt eliminate
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Elimină un simbol al unui dispozitiv. Dacă acesta conține datele funcției sale, o plasare suplimentară le preia; singura plasare a unei funcții principale nu se elimină (delete_device șterge dispozitivul). Elimină și un dispozitiv din amplasarea în tablou
-Removes a user property with all its values and placements	Elimină o proprietate de utilizator cu toate valorile și plasările sale
+Removes a user property that nothing uses; one in use is refused, see find_property_uses	Elimină o proprietate de utilizator pe care nimic nu o folosește; una folosită este refuzată, vezi find_property_uses
 Removes all position numbers of the bill of materials; the report counts its lines again	Elimină toate numerele de poziție din lista de materiale; raportul își numără din nou rândurile
 Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	Elimină casete macro; elementele lor rămân pe pagini și nu mai urmează macro-ul. Indicați o casetă, numele unui macro sau toate. Casetele paginilor generate, eliberate și blocate rămân
 Removes the bus connection of a port	Elimină conexiunea de magistrală a unui port
@@ -1325,6 +1327,7 @@ Removes the machine from the project	Elimină mașina din proiect
 Removes the mounting marks of panel items that no longer exist	Elimină marcajele de montare ale elementelor de tablou care nu mai există
 Removes the project's value, so the setting resolves from the level above	Elimină valoarea proiectului, astfel încât setarea provine de la nivelul de deasupra
 Removes the rule	Elimină regula
+Removes the user properties that nothing in the project uses. Only lists them unless dry_run is false	Elimină proprietățile de utilizator pe care nimic din proiect nu le folosește. Doar le listează, dacă dry_run nu este false
 Removes the wiring marks of wires that no longer exist	Elimină marcajele de cablare ale conductoarelor care nu mai există
 Rename the levels below it too (A1.1 with A1), the default; false: they stay	Redenumește și nivelurile de sub el (A1.1 odată cu A1), implicit; false: rămân
 Renames a device with all its functions	Redenumește un dispozitiv cu toate funcțiile sale
@@ -1833,6 +1836,7 @@ Unknown table: {}	Tabel necunoscut: {}
 Unknown termination: {}	Terminație necunoscută: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Câmp de text necunoscut: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable sau cable_definition)
 Unknown units: {} (mm, in or fraction)	Unități necunoscute: {} (mm, in sau fraction)
+Unknown usage {}: use used, unused or deprecated	Utilizare necunoscută {}: folosiți used, unused sau deprecated
 Unknown value for per: {} (connection or wire)	Valoare necunoscută pentru per: {} (connection sau wire)
 Unknown vertical anchor: {}	Ancoră verticală necunoscută: {}
 Unknown way of opening: {}	Mod de deschidere necunoscut: {}
@@ -1924,6 +1928,7 @@ devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or
 drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (implicit): lungimea dată; free: cea a spațiului liber în care se află; neighbour: cea a celei mai apropiate șine, canal sau sistem de bare în aceeași direcție, cu ambele capete dacă este alături
 error, warning, info, off, or default to take the change back	error, warning, info, off sau default pentru a anula modificarea
 false takes the acceptance back (default true)	false anulează acceptarea (implicit true)
+false takes the mark back (default: true)	false retrage marcajul (implicit: true)
 foundation, ring or rod	foundation, ring sau rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted sau middle_wall_mounted_covered
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker sau other
@@ -1968,6 +1973,7 @@ too long	prea lung
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (implicit), ladder, trunking, conduit, drag_chain, buried sau free
 true: delete the pages and objects of the option too; it has to be switched off	true: șterge și paginile și obiectele opțiunii; ea trebuie să fie dezactivată
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: rotește ambele texte de-a lungul conductorului unui punct vertical (necesită partea auto, elimină textele plasate manual); false: din nou orizontale
+used, unused or deprecated: only these user properties, each with the number of places that use it	used, unused sau deprecated: numai aceste proprietăți de utilizator, fiecare cu numărul de locuri care o folosesc
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit sau other
 wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired, from sau to (acest capăt este conectat), locked (nu se cablează deocamdată), unlocked, problem sau open
 x of the foot of the rod in the floor plan of the building, mm	x al bazei tijei în planul clădirii, mm
@@ -1993,6 +1999,7 @@ z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei 
 {} is already placed in enclosure {}: change its position with set_panel_item	{} este deja amplasat în dulapul {}: modificați poziția cu set_panel_item
 {} is ambiguous: use #id:pin	{} este ambiguu: folosiți #id:pin
 {} is an enclosure already	{} este deja o carcasă
+{} is in use and cannot be removed. Number of places: {} ({})	{} este folosită și nu poate fi eliminată. Număr de locuri: {} ({})
 {} is no EPLAN variant of part {} and no symbol of the project	{} nu este nici o variantă EPLAN a articolului {}, nici un simbol al proiectului
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} nu este un element de bibliotecă ce diferă de biblioteca principală (numele sunt <kind>:<key>, așa cum le listează rularea de probă)
 {} is no pair from>to of representation types	{} nu este o pereche de la>la de tipuri de reprezentare

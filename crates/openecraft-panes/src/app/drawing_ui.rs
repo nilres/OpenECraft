@@ -1350,6 +1350,7 @@ impl PropertiesState<'_> {
         let effective = structure::region_scope(pg, r).structure();
         let defs: Vec<(String, String, bool)> = properties::all_defs(prj)
             .filter(|d| d.inherit_from_region && properties::inherits_from_regions(d) && d.indices == 0)
+            .filter(|d| !d.deprecated || r.values.contains_key(&d.key))
             .map(|d| (d.key.clone(), d.title(), d.locked()))
             .collect();
         let before = r.clone();

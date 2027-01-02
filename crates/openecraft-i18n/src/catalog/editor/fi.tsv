@@ -1278,7 +1278,7 @@ Delete the group {}?	Poistetaanko ryhmä {}?
 Delete the layer; its items move to the default layer	Poista taso; sen kohteet siirtyvät oletustasolle
 Delete the line type; its shapes and layers keep the look older versions draw	Poista viivatyyppi; sen muodot ja tasot säilyttävät vanhempien versioiden piirtämän ulkoasun
 Delete the plug from the whole project: its symbols on all pages, its places in the panel layout and its parts	Poista pistoke koko projektista: sen symbolit kaikilta sivuilta, sen paikat kaappiasennuksessa ja sen osat
-Delete the property and all its values	Poista ominaisuus ja kaikki sen arvot
+Delete the property	Poista ominaisuus
 Delete the released revision {}? The pages it kept are lost; the project goes back to the revision before.	Poistetaanko julkaistu revisio {}? Sen säilyttämät sivut menetetään; projekti palaa edelliseen revisioon.
 Delete the segment	Poista osuus
 Delete the symbol {}?	Poistetaanko symboli {}?
@@ -1303,6 +1303,7 @@ Deletes this copy of your changes for good	Poistaa tämän muutostesi kopion pys
 Deleting the branch	Poistetaan haaraa
 Deleting the folder {}…	Poistetaan kansiota {}…
 Demo and example projects	Esittely- ja esimerkkiprojektit
+Deprecated	Vanhentunut
 Depth / mounted at	Syvyys / asennettu kohtaan
 Depth below the ground	Syvyys maanpinnan alla
 Depth from / to	Syvyys mistä / mihin
@@ -1654,6 +1655,7 @@ Every project without a value of its own takes this one	Jokainen projekti ilman 
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Jokainen käynnistys alkaa ilman projektia: viimeisimmät projektit, esittely- ja esimerkkiprojektit sekä opetusohjelma
 Every symbol of the project is placed	Jokainen projektin symboli on sijoitettu
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Jokainen työkalu on ruutu: vedä sen välilehti sivun viereen, navigaattoreihin tai ulos ikkunaksi.
+Every user property is in use	Kaikki käyttäjän ominaisuudet ovat käytössä
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Jokainen kahden liitäntäpisteen välinen johto saa oman numeronsa, esim. valmiiksi katkaistuja johtoja varten: A:sta B:n kautta C:hen kulkeva yhteys saa kaksi.
 Everyone who can see the repository sees it at once	Kaikki, jotka näkevät tietovaraston, näkevät sen heti
 Everything	Kaikki
@@ -1764,6 +1766,7 @@ Find results	Hakutulokset
 Find rooms	Tunnista tilat
 Find similar enclosures	Etsi samankaltaisia koteloita
 Find unused library items	Etsi käyttämättömät kirjaston kohteet
+Find where used	Etsi käyttöpaikat
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Etsii projektin osien Vault-nimikkeet nimikenumeron tai ominaisuuden Part Number perusteella ja näyttää nimikkeen ID:n, revision ja elinkaaren tilan muutokset tarkistettaviksi
 Finds the walls, doors, windows and rooms in the floor plan and shows them in the site plan	Tunnistaa seinät, ovet, ikkunat ja tilat pohjapiirroksesta ja näyttää ne asemapiirroksessa
 Find…	Etsi…
@@ -2979,6 +2982,7 @@ Not counted, cables without a weight or a route: {}	Ei laskettu, kaapelit ilman 
 Not counted, single wires: {} ({} m routed)	Ei laskettu, yksittäiset johtimet: {} ({} m reititetty)
 Not declared	Ei ilmoitettu
 Not every setting of the settings files of this computer could be read	Kaikkia tämän tietokoneen asetustiedostojen asetuksia ei voitu lukea
+Not for new use	Ei uuteen käyttöön
 Not found: {}	Ei löytynyt: {}
 Not imported, as a standard of the project has them: {}	Ei tuotu, koska projektin standardissa on ne: {}
 Not imported, as the project has newer revisions of them: {}	Ei tuotu, koska projektissa on niistä uudemmat revisiot: {}
@@ -3024,6 +3028,7 @@ Nothing to show	Ei näytettävää
 Nothing to show.	Ei näytettävää.
 Nothing to show: the other sections are hidden.	Ei näytettävää: muut osiot on piilotettu.
 Nothing to synchronize: the library of the project is up to date.	Ei synkronoitavaa: projektin kirjasto on ajan tasalla.
+Nothing uses it	Mikään ei käytä sitä
 Nothing was committed	Mitään ei commitoitu
 Nothing was committed in {}: open the project to see why	Kohteessa {} ei commitoitu mitään: avaa projekti nähdäksesi syyn
 Nothing was pushed to the remote or fetched from it yet: a wrong address can still be changed	Etävarastoon ei ole vielä lähetetty eikä sieltä noudettu mitään: virheellisen osoitteen voi vielä muuttaa
@@ -3036,6 +3041,7 @@ Number of objects	Objektien määrä
 Number of points	Pisteiden määrä
 Number of recently used entries	Viimeksi käytettyjen kohteiden määrä
 Number of rungs	Askelmien määrä
+Number of uses	Käyttöjen määrä
 Number prefix	Numeron etuliite
 Number the parts	Numeroi osat
 Number the rows as rungs	Numeroi rivit askelmina
@@ -3449,7 +3455,6 @@ Placeholders like {MOTOR} in tags, texts and function texts are filled in when i
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Paikkamerkit: {n} laskuri (lasketaan muun tekstin kunkin arvon mukaan), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Ilman merkkiä {n} saman tekstin yhteydet jakavat saman numeron.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Paikkamerkit: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement options	Sijoitusasetukset
-Placement schemes	Sijoitteluskeemat
 Placements: {} of {} checked	Sijoitukset: {}/{} valittu
 Places	Paikat
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Sijoittaa kaikki luettelon laitteet kerralla, kunkin edellisen viereen. Ctrl+napsautus tai Vaihto+napsautus luettelossa valitsee osan niistä.
@@ -3620,7 +3625,6 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Ominaisuusryhmät
 Property name shown	Ominaisuuden nimi näytetään
 Property placement	Ominaisuuksien sijoittelu
-Property removed with {} values	Ominaisuus ja sen {} arvoa poistettiin
 Property values no definition explains ({})	Ominaisuusarvot ilman määritystä ({})
 Property {} added	Ominaisuus {} lisätty
 Proposal	Ehdotus
@@ -3823,6 +3827,7 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Poistaa asennustason ja kaiken siihen asennetun
 Removes the option; its content stays in the project	Poistaa vaihtoehdon; sen sisältö jää projektiin
 Removes the section; its objects stay in the option	Poistaa osion; sen objektit jäävät vaihtoehtoon
+Removes the user properties nothing in the project uses, in one undo step: {}	Poistaa yhdessä kumottavassa vaiheessa käyttäjän ominaisuudet, joita mikään projektissa ei käytä: {}
 Removes what the project no longer uses and the accepted check messages no finding matches any more	Poistaa projektin käyttämättömät kohteet sekä hyväksytyt tarkistusviestit, joita vastaavaa havaintoa ei enää ole
 Removing the saved sign-in…	Poistetaan tallennettua kirjautumista…
 Removing the work tree	Poistetaan työhakemistoa
@@ -4610,7 +4615,6 @@ Swing the swing frames out of the open cabinet or back in: what is mounted on a 
 Switch off the check \"{}\"	Poista tarkistus \"{}\" käytöstä
 Switch the option on	Kytke vaihtoehto päälle
 Switch to it	Vaihda siihen
-Switched off	Pois päältä
 Switched off for this installation ({})	Poistettu käytöstä tässä asennuksessa ({})
 Switched off on this computer ({})	Poistettu käytöstä tässä tietokoneessa ({})
 Switched on	Päällä
@@ -5003,6 +5007,7 @@ The next point is placed with this type; placed points keep theirs · {} other t
 The next symbol is placed with this routing; placed symbols keep theirs · {} next routing · {} turns it	Seuraava symboli sijoitetaan tällä reitityksellä; sijoitetut symbolit säilyttävät omansa · {} seuraava reititys · {} kääntää sitä
 The object belongs to option {}, which is switched off.	Kohde kuuluu vaihtoehtoon {}, joka on kytketty pois.
 The object has changed in the meantime	Kohde on muuttunut sillä välin
+The objects with a value of it, and the formats, library items, settings and revisions that name it	Kohteet, joilla on sen arvo, sekä muodot, kirjaston kohteet, asetukset ja revisiot, jotka nimeävät sen
 The open project already has your version	Avoimessa projektissa on jo versiosi
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Avoimessa projektissa on muutoksia, joita ei ole vielä tallennettu projektipalvelimelle. Sinulta kysytään, tallennetaanko ne ensin; kopioon kuuluvat vain tallennetut muutokset.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Avoin projekti on tämän projektin paikallinen palautuskopio. Sen muutokset eivät ole projektipalvelimella eivätkä kuulu kopioon.
@@ -5151,6 +5156,7 @@ The project's own title blocks and report schemes	Projektin omat nimiöt ja rapo
 The properties of the open project; changing them locks the project data	Avoimen projektin ominaisuudet; niiden muuttaminen lukitsee projektin tiedot
 The properties of the selection in a window beside the page	Valinnan ominaisuudet ikkunassa sivun vieressä
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Ominaisuuksia on sillä välin muutettu projektipalvelimella. Lataa uudelleen näyttää ne; syöttämäsi tiedot korvataan.
+The property is in use; Find where used lists the places	Ominaisuus on käytössä; Etsi käyttöpaikat luettelee paikat
 The quantity of every device as a table to edit in a spreadsheet and import again	Jokaisen laitteen määrä taulukkona, jota voi muokata taulukkolaskennassa ja tuoda takaisin
 The quick fixes of all open messages of this kind in the project: one undo step	Kaikkien projektin tämänkaltaisten avointen viestien pikakorjaukset: yksi kumoamisaskel
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Kisko tai kiinnitysjalka; sen lisävarusteita ovat koukut, puristimet ja painolasti
@@ -5259,6 +5265,7 @@ The update failed	Päivitys epäonnistui
 The user is known, the computer was not met before. Compare the code if unsure.	Käyttäjä on tunnettu, tietokonetta ei ole kohdattu aiemmin. Vertaa koodia, jos olet epävarma.
 The users and computers met over a project folder on a share, with their keys, and the readers this computer lets in without asking: remove a key, a user or a reader	Jaetun kansion projektikansion kautta kohdatut käyttäjät ja tietokoneet avaimineen sekä lukijat, jotka tämä tietokone päästää sisään kysymättä: poista avain, käyttäjä tai lukija
 The values are texts in the source language: the dictionary translates them and the missing words list them	Arvot ovat lähdekielisiä tekstejä: sanasto kääntää ne ja puuttuvien sanojen luettelo näyttää ne
+The values stay and show; the property is no longer offered where it has none	Arvot säilyvät ja näkyvät; ominaisuutta ei enää tarjota siellä, missä sillä ei ole arvoa
 The values that exist together, each with its part. Without a combination every value can be inserted.	Yhdessä esiintyvät arvot, kukin osansa kanssa. Ilman yhdistelmää jokainen arvo voidaan syöttää.
 The vertical wire	Pystysuora johdin
 The view keeps its angle, zoom and place while you go from one to the next	Näkymä säilyttää kulman, zoomauksen ja paikan, kun siirryt yhdestä seuraavaan
@@ -5481,6 +5488,7 @@ Use saved sign-in	Käytä tallennettua kirjautumista
 Use schemes	Käytä kaavioita
 Use the project's list	Käytä projektin luetteloa
 Use the title bar of the system	Käytä järjestelmän otsikkopalkkia
+Used and unused	Käytetyt ja käyttämättömät
 Used by {} pages	Käytössä {} sivulla
 Used on {} of {} pages	Käytössä {} sivulla {} sivusta
 User / group	Käyttäjä / ryhmä
@@ -5488,6 +5496,7 @@ User defined property	Käyttäjän määrittämä ominaisuus
 User names, separated by commas	Käyttäjänimet pilkuin erotettuina
 User setting: the page of the target in projects created with New project	Käyttäjän asetus: kohteen sivu projekteissa, jotka luodaan komennolla Uusi projekti
 User, as it says:	Käyttäjä oman ilmoituksensa mukaan:
+Uses of the properties	Ominaisuuksien käyttö
 Value and unit	Arvo ja yksikkö
 Value of the journal	Toimintolokin arvo
 Value of the project	Projektin arvo
@@ -5599,6 +5608,7 @@ Where the roof was clicked in the 3D view	Kohta, jossa kattoa napsautettiin 3D-n
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Mistä laitteen rakenne tulee: symbolia ympäröivää rakennetta vastaavat aspektit peritään ja ne muuttuvat, kun symboli siirretään rakennelaatikkoon tai siitä pois; muut aspektit ovat laitteen omia ja säilyvät.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Mistä johto alkaa ja mihin se päättyy: liitäntäpiste osan tiedoista, toimintomallista luotu liitäntäpiste tai laitteen keskikohta, jos mikään liitäntäpiste ei vastaa
 Where two rules disagree, the higher one wins.	Jos kaksi sääntöä on ristiriidassa, ylempi voittaa.
+Where {} is used	Missä {} on käytössä
 Whether the chosen part is added to the device or replaces one of its parts	Lisätäänkö valittu osa laitteeseen vai korvaako se yhden sen osista
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Alkavatko sarakkeet alusta jokaisella sivulla vai jatkuvatko ne projektin tai saman rakenteen sivuilla
 Which columns of the file hold the device tag, the ID and the fields, and what happens to devices the file no longer names	Mitkä tiedoston sarakkeet sisältävät laitetunnuksen, tunnisteen ja kentät, ja mitä tapahtuu laitteille, joita tiedosto ei enää mainitse
@@ -5922,6 +5932,7 @@ x {}, z {}	x {}, z {}
 {} (copy {})	{} (kopio {})
 {} (copy)	{} (kopio)
 {} (default)	{} (oletus)
+{} (deprecated)	{} (vanhentunut)
 {} (first column)	{} (ensimmäinen sarake)
 {} (fixed page from another project)	{} (kiinteä sivu toisesta projektista)
 {} (fixed page)	{} (kiinteä sivu)
@@ -6067,6 +6078,7 @@ x {}, z {}	x {}, z {}
 {} h, at most {} h	{} h, enintään {} h
 {} has no function with a symbol; assign it to a device in its properties	Osalla {} ei ole symbolillista toimintoa; liitä se laitteeseen laitteen ominaisuuksissa
 {} has no page to copy the objects onto.	Kohteessa {} ei ole sivua, jolle objektit voisi kopioida.
+{} has no place on a page	{} ei ole millään sivulla
 {} has tripped at {} A	{} laukesi virralla {} A
 {} has unsaved changes. Discard them?	Kohteessa {} on tallentamattomia muutoksia. Hylätäänkö ne?
 {} has {} pages: choose one in the Buildings pane	Kohteella {} on {} sivua: valitse yksi Rakennukset-ruudussa
