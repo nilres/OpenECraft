@@ -25,6 +25,19 @@ Schrumpfschlauch auf (Teilen von) Segmenten, Clips, Kabelbinder, Tüllen und Hal
 Positionen; die Prüfung meldet unterbrochene Topologien und zu kleine Biegeradien;
 Export des Bündels in 3D (glTF, JT, SolidCraft).
 
+In einem Kabelbaum, der in einem Schrank liegt, läuft ein Kabel als Ganzes im Bündel: es
+zählt mit seinem Außendurchmesser, seine Adern haben eine Länge, und die Exporte nennen
+seinen Schirm.
+
+## Material
+
+Das Material eines Kabelbaums sind die Kontakte, Dichtungen und Blindstopfen seiner Enden, sein Schutz nach der
+abgedeckten Länge (in Metern, wenn der Artikel nach Metern verkauft wird), seine Befestigungen und seine weiteren
+Artikel. Die Stückliste führt den Artikel eines Kabelbaums oder das Material eines Kabelbaums ohne Artikel; die Auswahl
+*Kabelbäume in der Stückliste* im Kabelbaumfenster (Einstellung `project.harness_material`) macht daraus immer das
+Material oder beides. Eine Aderendhülse einer Leitung des Kabelbaums zählt zum Kabelbaum und nicht noch einmal zur
+Schaltschrankverdrahtung. Das Kabelbaumfenster und der Befehl `harness_material` listen das Material auf.
+
 ## KBL
 
 VDA 4964, Schema KBL 2.4 SR-1, in den Tests gegen das Schema geprüft: ein Container je
@@ -54,3 +67,12 @@ Steckverbindern, jeder so lang, wie es die Leitungslängen erfordern, und so dic
 sein Bündel, mit Nägeln, Astlängen und der Pintabelle jedes Steckverbinders, auf A3 im
 kleinsten Normmaßstab, der passt (Kabelbaumfenster › *Nagelbrett (SVG)…*, Exporter
 `nailboard`, Befehl `harness_nailboard`).
+
+Ein Kabelbaum mit gespeicherter Topologie wird mit dieser Topologie gezeichnet: jedes
+Segment in seiner eingestellten Länge und so dick wie die Leitungen darin, die Abzweige
+dort, wo sie das Bündel verlassen, ein Nagel an jedem Knoten, Schutzelemente und
+Befestigungen an ihrer Stelle und darunter mit ihren Teilen aufgelistet. Die Abzweige
+halten Abstand, die Richtungen sind also die des Bretts und nicht die im Schrank. Ein
+Segment, das eine Schleife schließt, ist eine gestrichelte Linie, eines, das für den
+Maßstab zu kurz ist, hat ein Bruchzeichen. Ein großes Bündel bekommt ein größeres Blatt,
+bis A0.
