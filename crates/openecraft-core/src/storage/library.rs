@@ -19,7 +19,8 @@
 //! out of the index (`scripts`, roadmap 2.44); a numbering scheme, keyed by the kind it numbers, out of the
 //! index (`numbering_schemes`, roadmap 3.7); a comparison scheme, keyed by its name, out of the index
 //! (`comparison_schemes`, roadmap 2.25); a macro with parameters, keyed by its name, too
-//! (`component_classes`, roadmap 2.49), and an update scheme of macros (`macro_update_schemes`, roadmap F12.5). The
+//! (`component_classes`, roadmap 2.49), an update scheme of macros (`macro_update_schemes`, roadmap F12.5),
+//! and an import scheme of parts (`parts_import_schemes`, roadmap F13.14). The
 //! file is written by `storage::canonical`, as the split files are: one property per
 //! line, the keys of the item in its own order, so that it is the same bytes under
 //! every save and merges as text. The order of the items
@@ -136,7 +137,7 @@ const PROPERTY_DB: &str = "data/property_db.json";
 const ONE: &str = "project";
 
 /// The kinds, with the names of `Project::library_keys`.
-const KINDS: [Kind; 34] = [
+const KINDS: [Kind; 35] = [
     Kind { name: "part", source: Source::List { folder: "parts", key: "number", nested: true }, read: None, traced: false },
     Kind { name: "symbol", source: Source::List { folder: "symbols", key: "key", nested: false }, read: None, traced: false },
     Kind { name: "title_block", source: Source::Whole { file: FORMS, field: "title_blocks", key: "name" }, read: Some(read::<crate::model::forms::Form> as Read), traced: false },
@@ -171,6 +172,7 @@ const KINDS: [Kind; 34] = [
     Kind { name: "macro_update_scheme", source: Source::Whole { file: INDEX, field: "macro_update_schemes", key: "name" }, read: Some(read::<crate::model::macro_box::MacroUpdateScheme> as Read), traced: false },
     Kind { name: "member_numbering", source: Source::Whole { file: INDEX, field: "member_numberings", key: "name" }, read: Some(read::<crate::model::member_numbering::MemberNumbering> as Read), traced: false },
     Kind { name: "designation_scheme", source: Source::Whole { file: INDEX, field: "designation_schemes", key: "name" }, read: Some(read::<crate::model::designation_schemes::DesignationScheme> as Read), traced: false },
+    Kind { name: "parts_import_scheme", source: Source::Whole { file: INDEX, field: "parts_import_schemes", key: "name" }, read: Some(read::<crate::model::parts_import_scheme::PartsImportScheme> as Read), traced: false },
 ];
 
 /// The kinds of a folder of layout 9 and before (the first slice of 3.4).
@@ -1224,6 +1226,7 @@ pub(crate) fn take_kind(out: &mut Project, from: &Project, kind: &str) {
         "macro_update_scheme" => out.macro_update_schemes = from.macro_update_schemes.clone(),
         "member_numbering" => out.member_numberings = from.member_numberings.clone(),
         "designation_scheme" => out.designation_schemes = from.designation_schemes.clone(),
+        "parts_import_scheme" => out.parts_import_schemes = from.parts_import_schemes.clone(),
         _ => {
             debug_assert!(false, "a library sync does not take the kind {kind}");
             return;

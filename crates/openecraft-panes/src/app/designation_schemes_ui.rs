@@ -5,7 +5,7 @@ use openecraft_core::functions;
 use openecraft_core::model::designation_schemes::{self as schemes, ConductorType, ConnectionFilter, DesignationScheme, Trade};
 use openecraft_core::model::Project;
 use openecraft_core::potentials::PotentialKind;
-use openecraft_i18n::tr;
+use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
 use serde_json::{json, Value};
 
@@ -107,6 +107,21 @@ pub fn filter_rows(ui: &mut egui::Ui, prj: &Project, filter: &mut ConnectionFilt
         });
     });
     ui.end_row();
+}
+
+/// The groups of the numbering in their order, with those whose device the project does not have; the pane *Schemes* edits them.
+pub fn groups_row(ui: &mut egui::Ui, prj: &Project) {
+    let numbering = &prj.wire_numbering;
+    if numbering.groups.is_empty() {
+        return;
+    }
+    let names: Vec<String> = numbering.groups.iter().enumerate().map(|(at, g)| g.title(at)).collect();
+    let hint = tr("Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again");
+    ui.label(tr_fmt!("Groups, in this order: {}", names.join(", "))).on_hover_text(hint);
+    let lost = numbering.without_device(prj);
+    if !lost.is_empty() {
+        ui.colored_label(crate::style::warning(), tr_fmt!("Groups by a device that is not in this project, which number nothing: {}", lost.join(", ")));
+    }
 }
 
 /// The scheme whose filter limits the next run; empty: all wires.

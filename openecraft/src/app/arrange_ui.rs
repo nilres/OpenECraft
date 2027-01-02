@@ -257,6 +257,19 @@ impl App {
         self.editor.insert_copies = Some((items, count));
     }
 
+    /// Copies of the selection hang at the pointer, one after the other, as a paste would put them; the clipboard stays.
+    pub(super) fn hang_duplicate(&mut self) {
+        let page = self.session.page;
+        let clip = openecraft_core::ops::copy_with_data(&self.session.prj, page, &self.editor.items(&self.session.prj, page));
+        if clip.is_empty() {
+            return;
+        }
+        self.set_tool(crate::editor::Tool::Insert);
+        self.editor.insert = Some(clip);
+        self.editor.insert_macro = None;
+        self.editor.insert_again = true;
+    }
+
     /// Copies the `items` of the page `count` times, each copy `by` further, after the question for their tags when
     /// the project asks.
     pub(super) fn multiple_copy(&mut self, ctx: &egui::Context, items: BTreeSet<u64>, count: usize, by: (f32, f32)) {

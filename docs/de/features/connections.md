@@ -149,6 +149,13 @@ platziert sie wieder automatisch. Berichte Kabelübersicht und
 Kabelplan, Kabel in der Stückliste nach Länge, Prüfungen auf unbekannte Kabel, Adern, die
 doppelt verwendet werden oder nicht im Kabel sind.
 
+Die *Bemessungsspannung* eines Kabels ist die seines Artikels oder die im Fenster *Kabel* eingetragene (`set_cable --voltage "300/500 V"`);
+von zwei Werten zählt der zwischen den Leitern. Die Wahl eines anderen Artikels, der eine Spannung nennt, löscht den Eintrag. Die Prüfung
+*Bemessungsspannung der Kabel* und der Kabelnavigator vergleichen sie mit den Spannungen der Potenziale, die das Kabel führt: eine
+höhere ist ein Fehler. Fehlende Daten gelten nie als gut: ohne Bemessungsspannung, mit einer Verbindung, deren Potenzial
+keine nennt, oder mit mehreren Phasen von 230 V, zwischen denen 400 V liegen können, lautet die Antwort nicht geprüft.
+`list_cable_voltages` listet den Vergleich.
+
 Das Filterfeld des Kabel-Navigators behält die Kabel, deren Kennzeichen, Typ, Artikel oder
 Beschreibung den Text enthält. *Ansicht wählen* im Bereichsmenü (`⋯`) bietet *Kabel nach Struktur*,
 *Kabel nach Typ* und *Kabel nach Artikel* an; dieselben Ansichten zeigt `run_view`, mit dem Text als Eingabe `text`.
@@ -241,7 +248,7 @@ einem Anschluss, den der Spleiß nicht hat.
 
 Eine von Hand gezeichnete Linie ohne Artikel nummeriert die Adern ihres neuen Kabels. Mit einem *Standardkabel* unter
 *Verbindungen › Leitungskreuzungen…* (`standard_cable --part GEN.CBL-5G2.5`) erhalten die gekreuzten Verbindungen die
-passenden Adern dieses Kabels mit seinem Querschnitt; das neue Kabel hat nur diese Adern und übernimmt weder den Artikel
+passenden Adern dieses Kabels mit seinem Querschnitt und den verseilten Paaren; das neue Kabel hat nur diese Adern und übernimmt weder den Artikel
 noch seinen Typ. Eine Verbindung, zu der keine Ader passt, erhält keine, und die Prüfung der Definitionslinie nennt sie.
 Über Leitungen eines Kabels gezeichnet, gehört die Linie zu diesem Kabel und gibt dessen freie Adern den anderen
 Verbindungen.
@@ -423,6 +430,10 @@ Punkt gelesen. Die Länge gilt für eine Verbindung: Auf Leitungen, die sich meh
 verwendet, und die Listen lassen die Länge leer. Die Befehle, die Definitionspunkte setzen oder ändern, und
 `update_connections` nehmen `wire_type`, `part` und `length`; `list_connections` und die Auswertungsformate
 `connection.wire_type`, `connection.part` und `connection.length` geben sie aus.
+
+Die **Gruppierung** einer Verbindung ist ein freier Text an ihrem Definitionspunkt, z. B. `Safety`. Eine Gruppe der
+Leitungsnummerierung kann alle Verbindungen mit einem Wert nehmen (siehe Leitungsnummerierung). Dieselben Befehle nehmen
+sie als `group`, und `list_connections` gibt sie aus.
 
 ## Verbindungssymbole: T-Stücke, Ecken, Kreuzungen und Brücken
 
@@ -660,6 +671,28 @@ importiertes Schema nummeriert genauso. Sie sind Bibliothekselemente: Eine Norm 
 Schema kann auch nur einen Filter enthalten: Neben *Leitungen nummerieren* gewählt (`renumber_wires --filter Control`),
 begrenzt er diesen Lauf, und alle anderen Verbindungen behalten ihre Nummern. Befehle: `list_designation_schemes`, `set_designation_scheme`, `use_designation_scheme`, `export_designation_scheme`,
 `import_designation_scheme`.
+
+**Gruppen der Leitungsnummerierung** nummerieren manche Verbindungen auf ihre eigene Weise. Sie stehen in einer
+Reihenfolge: Die erste Gruppe, die eine Verbindung nimmt, nummeriert sie, keine spätere tut es, und die Einstellungen der
+Nummerierung nummerieren den Rest. Eine Gruppe nimmt alle Verbindungen, die an SPS-Anschlüssen, die an einem
+Betriebsmittel oder die mit einem Wert der Gruppierung, jeweils begrenzt durch den Filter der Nummerierung und einen
+eigenen Filter. Sie hat ihre eigene Bezeichnung, ihr eigenes Präfix und ihren eigenen Zähler und ihren eigenen Umfang:
+eine Nummer für eine Verbindung, für jede Leitung oder für ein Potenzial. Ein **Unterzähler** zählt hinter der
+Bezeichnung, damit sich Verbindungen mit derselben unterscheiden (`24V.1`, `24V.2`); er beginnt für jedes Potenzial oder
+jede Seite neu oder zählt durch das Projekt. Die Gruppen gehören zu einem Schema: Das Fenster *Schemata* bearbeitet sie,
+und die Leitungsnummerierung nennt die verwendeten.
+
+Eine Gruppe nach Betriebsmittel behält die ID des Betriebsmittels und gilt daher auch nach einer Änderung des
+Kennzeichens. In einem anderen Projekt kann dieselbe ID einem anderen Betriebsmittel gehören: Dort nummeriert die Gruppe
+nichts, bis ihr Betriebsmittel neu gewählt ist, und das Fenster, die Leitungsnummerierung und die Befehle nennen sie
+(`groups_without_device`). Nach dem Kennzeichen suchen die Gruppen nie. *Speichern unter* und neue Projekte aus einer
+Vorlage nehmen sie mit. Auf der Kommandozeile nehmen `set_wire_numbering` und `set_designation_scheme` `groups`, mit dem
+Betriebsmittel nach seinem Kennzeichen:
+
+```json
+[{ "name": "Cards", "by": "plc", "prefix": "D" },
+ { "name": "Supply", "by": "device", "device": "-T1", "extent": "wire", "scheme": "Potential", "sub": { "scope": "potential" } }]
+```
 
 Die Betriebsmittelnummerierung nimmt alle Betriebsmittel, die auf der aktuellen Seite, die auf der Seite
 ausgewählten oder die einer Struktur mit allem darunter (`=A1` nimmt auch die Betriebsmittel von
