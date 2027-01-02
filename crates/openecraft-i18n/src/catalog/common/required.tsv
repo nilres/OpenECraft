@@ -23,6 +23,7 @@ A program has {} open: close it there first	Ein Programm hat {} geöffnet: Schli
 A route cannot follow itself	Eine Verlegung kann nicht sich selbst folgen	Un parcours ne peut pas se suivre lui-même	Un recorrido no puede seguirse a sí mismo
 A routing path needs {} points at least	Ein Verlegeweg braucht mindestens {} Punkte	Un chemin de routage nécessite au moins {} points	Una ruta de tendido necesita al menos {} puntos
 A scenario named {} already exists	Ein Szenario mit dem Namen {} existiert bereits	Un scénario nommé {} existe déjà	Ya existe un escenario llamado {}
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Ein zweites Programm zu jedem, das Haltestege stehen lässt: Es schneidet nur diese Stege, wenn die Teile herausgebrochen sind	Un second programme pour chacun qui laisse des attaches : il ne coupe que ces attaches, une fois les chutes enlevées	Un segundo programa para cada uno que deja puentes de sujeción: solo corta esos puentes, una vez sacadas las piezas
 A section cannot be moved into itself	Ein Abschnitt kann nicht in sich selbst verschoben werden	Une section ne peut pas être déplacée dans elle-même	Una sección no puede moverse dentro de sí misma
 Above	Oberhalb	Au-dessus	Arriba
 Above {} V: no SELV or PELV	Über {} V: keine SELV oder PELV	Au-delà de {} V : ni TBTS ni TBTP	Por encima de {} V: ni MBTS ni MBTP
@@ -193,6 +194,7 @@ Core	Ader	Âme	Núcleo
 Cores	Adern	Âmes	Núcleos
 Corner	Ecke	Coin	Esquina
 Corner radius	Eckenradius	Rayon d'angle	Radio de esquina
+Correction of the time estimate	Korrektur der Zeitschätzung	Correction de l'estimation du temps	Corrección de la estimación de tiempo
 Cost of running closer than the segregation distance	Kosten für einen Verlauf näher als der Trennabstand	Coût d'un passage plus proche que la distance de séparation	Coste de pasar más cerca que la distancia de separación
 Count	Anzahl	Nombre	Cantidad
 Count once for the whole device or terminal strip	Einmal für das gesamte Gerät oder die Klemmenleiste zählen	Compter une seule fois pour tout l’appareil ou bornier	Contar una vez para todo el dispositivo o regleta de bornes
@@ -208,6 +210,7 @@ Currency	Währung	Devise	Moneda
 Current	Strom	Courant	Corriente
 Current (A)	Strom (A)	Courant (A)	Corriente (A)
 Custom	Benutzerdefiniert	Personnalisé	Personalizado
+Cut threads on the machine	Gewinde auf der Maschine schneiden	Tarauder sur la machine	Roscar en la máquina
 Cutout	Ausschnitt	Découpe	Recorte
 Cutouts	Ausschnitte	Découpes	Recortes
 DCavg (%)	DCavg (%)	DCavg (%)	DCavg (%)
@@ -374,6 +377,7 @@ Graphics	Grafik	Graphiques	Gráficos
 Grid	Raster	Grille	Cuadrícula
 Grid operator	Netzbetreiber	Gestionnaire de réseau	Distribuidora
 Group	Gruppe	Groupe	Grupo
+Group by	Gruppieren nach	Grouper par	Agrupar por
 Group the pages by structure	Seiten nach Struktur gruppieren	Grouper les pages par structure	Agrupar las páginas por estructura
 Groups	Gruppen	Groupes	Grupos
 Harness	Kabelbaum	Faisceau	Mazo
@@ -393,6 +397,7 @@ Highest short-circuit current	Größter Kurzschlussstrom	Courant de court-circui
 History	Verlauf	Historique	Historial
 Hose no.	Schlauch-Nr.	N° flexible	N.º manguera
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Wie blass sie gezeichnet wird, Prozent zum Papier hin (0: in ihren eigenen Farben)	Atténuation du dessin, en pour cent vers le papier (0 : dans ses propres couleurs)	Lo atenuado que se dibuja, en porcentaje hacia el papel (0: en sus propios colores)
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Wie die Programme heißen, ohne Endung, mit den Platzhaltern {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} und {number}; {number:4} hat vier Stellen; leer: {enclosure}_{sheet}	Comment les programmes sont nommés, sans extension, avec les variables {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} et {number} ; {number:4} a quatre chiffres ; vide : {enclosure}_{sheet}	Cómo se llaman los programas, sin extensión, con los marcadores {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} y {number}; {number:4} tiene cuatro cifras; vacío: {enclosure}_{sheet}
 ID of the other system	ID des anderen Systems	ID de l'autre système	ID del otro sistema
 IT system	IT-System	Schéma IT	Esquema IT
 Identifier	Kennung	Identifiant	Identificador
@@ -457,6 +462,9 @@ Label	Beschriftung	Libellé	Etiqueta
 Labeling scheme	Beschriftungsschema	Schéma de repérage	Esquema de marcado
 Language	Sprache	Langue	Idioma
 Languages	Sprachen	Langues	Idiomas
+Larger round holes are milled, mm	Größere runde Löcher werden gefräst, mm	Les trous ronds plus grands sont fraisés, mm	Los agujeros redondos mayores se fresan, mm
+Largest difference between hole and tool, mm	Größte Abweichung zwischen Loch und Werkzeug, mm	Plus grand écart entre trou et outil, mm	Mayor diferencia entre agujero y herramienta, mm
+Largest difference of the next tool from the hole, mm	Größte Abweichung des nächsten Werkzeugs von der Bohrung, mm	Plus grand écart entre l'outil suivant et le perçage, mm	Mayor diferencia de la herramienta siguiente con el taladro, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Größte zulässige Blendungsbewertung (UGR), 10 bis 40; 0: die der Nutzung	Indice d'éblouissement (UGR) maximal admis, 10 à 40 ; 0 : celui de l'usage	Índice de deslumbramiento (UGR) máximo admitido, de 10 a 40; 0: el del uso
 Largest illuminance	Größte Beleuchtungsstärke	Éclairement maximal	Iluminancia máxima
 Last change	Letzte Änderung	Dernière modification	Último cambio
@@ -473,6 +481,9 @@ Legal notice	Impressum	Mentions légales	Aviso legal
 Legal notice of the operator, disclaimer and privacy notice	Impressum des Betreibers, Haftungsausschluss und Datenschutzerklärung	Mentions légales de l'exploitant, clause de non-responsabilité et déclaration de confidentialité	Aviso legal del operador, exención de responsabilidad y aviso de privacidad
 Length	Länge	Longueur	Longitud
 Length counted for what runs along it, in mm (0: as drawn)	Länge in mm, die für alles zählt, was darin verläuft (0: wie gezeichnet)	Longueur en mm comptée pour tout ce qui l'emprunte (0 : comme dessinée)	Longitud en mm que cuenta para todo lo que discurre por ella (0: como está dibujada)
+Length from which an edge of a cutout gets one holding tab, mm	Länge, ab der eine Kante eines Ausschnitts einen Haltesteg erhält, mm	Longueur à partir de laquelle un bord d'une découpe reçoit une attache, mm	Longitud a partir de la cual un borde de un recorte recibe un puente de sujeción, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Länge, ab der eine Kante eines Ausschnitts drei Haltestege erhält, mm	Longueur à partir de laquelle un bord d'une découpe reçoit trois attaches, mm	Longitud a partir de la cual un borde de un recorte recibe tres puentes de sujeción, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Länge, ab der eine Kante eines Ausschnitts zwei Haltestege erhält, mm	Longueur à partir de laquelle un bord d'une découpe reçoit deux attaches, mm	Longitud a partir de la cual un borde de un recorte recibe dos puentes de sujeción, mm
 Letter-code class	Kennbuchstabenklasse	Classe des codes lettres	Clase del código de letras
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Buchstaben A bis Z, weitere zulässige Kennbuchstaben nach | (QA|FC); leer: die Buchstaben der Symbole	Lettres A à Z, autres codes admis après | (QA|FC) ; vide : les lettres des symboles	Letras de la A a la Z, otros códigos admitidos tras | (QA|FC); vacío: las letras de los símbolos
 Level	Etage	Niveau	Nivel
@@ -513,6 +524,8 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Lichtstrom	Flux lumineux	Flujo luminoso
 MTTFd (years)	MTTFd (Jahre)	MTTFd (ans)	MTTFd (años)
 Machine	Maschine	Machine	Máquina
+Machine of the copper bars	Maschine der Kupferschienen	Machine des barres de cuivre	Máquina de las pletinas de cobre
+Machine of the sheet metal faces	Maschine der Blechflächen	Machine des faces en tôle	Máquina de las caras de chapa
 Macro	Makro	Macro	Macro
 Macro name	Makroname	Nom de la macro	Nombre de la macro
 Macro of the library (default: its only macro)	Makro der Bibliothek (Standard: ihr einziges Makro)	Macro de la bibliothèque (par défaut : sa seule macro)	Macro de la biblioteca (por defecto: su única macro)
@@ -544,6 +557,7 @@ Method	Verfahren	Méthode	Método
 Metre	Meter	Mètre	Metro
 Midpoint	Mittelpunkt	Milieu	Punto medio
 Millimetre	Millimeter	Millimètre	Milímetro
+Milling feed, mm/min	Fräsvorschub, mm/min	Avance de fraisage, mm/min	Avance de fresado, mm/min
 Miniature circuit breaker	Leitungsschutzschalter	Disjoncteur divisionnaire	Interruptor magnetotérmico
 Minimum digits of the counter (leading zeros)	Mindestanzahl Stellen des Zählers (führende Nullen)	Nombre minimal de chiffres du compteur (zéros en tête)	Número mínimo de dígitos del contador (ceros a la izquierda)
 Missing parameter: {}	Fehlender Parameter: {}	Paramètre manquant : {}	Falta el parámetro: {}
@@ -581,6 +595,7 @@ Never	Nie	Jamais	Nunca
 New	Neu	Nouveau	Nuevo
 New accessory list	Neue Zubehörliste	Nouvelle liste d'accessoires	Nueva lista de accesorios
 New group	Neue Gruppe	Nouveau groupe	Nuevo grupo
+New identifier	Neues Kennzeichen	Nouvel identificateur	Nuevo identificador
 New installation	Neuanlage	Installation neuve	Instalación nueva
 New name	Neuer Name	Nouveau nom	Nuevo nombre
 New part number	Neue Artikelnummer	Nouveau numéro d'article	Nuevo número de artículo
@@ -602,6 +617,7 @@ No core {} on cable {}	Keine Ader {} am Kabel {}	Aucun conducteur {} sur le câb
 No data folder on this computer to keep the answer in	Kein Datenordner auf diesem Rechner, um die Antwort zu speichern	Aucun dossier de données sur cet ordinateur pour garder la réponse	No hay carpeta de datos en este equipo para guardar la respuesta
 No device {}	Kein Betriebsmittel {}	Aucun appareil {}	No existe el equipo {}
 No editable symbol of this type was found	Kein bearbeitbares Symbol dieses Typs gefunden	Aucun symbole modifiable de ce type n'a été trouvé	No se encontró ningún símbolo editable de este tipo
+No enclosure in the panel layout yet.	Noch kein Gehäuse im Schaltschrankaufbau.	Pas encore d'enveloppe dans l'implantation.	Todavía no hay ninguna envolvente en el montaje.
 No enclosure named {}	Kein Gehäuse namens {}	Aucune armoire nommée {}	Ningún armario llamado {}
 No enclosure {}	Kein Gehäuse {}	Aucune armoire {}	No hay armario {}
 No escape route {}	Kein Rettungsweg {}	Pas de chemin d'évacuation {}	No hay ruta de evacuación {}
@@ -624,6 +640,7 @@ No observer {}	Kein Beobachter {}	Aucun observateur {}	Ningún observador {}
 No page named {}	Keine Seite mit dem Namen {}	Aucune page nommée {}	No hay ninguna página llamada {}
 No page with id {}	Keine Seite mit der ID {}	Aucune page avec l'ID {}	No hay ninguna página con el ID {}
 No page {}	Keine Seite {}	Aucune page {}	No hay página {}
+No part reference {} on device {}	Keine Artikelreferenz {} am Gerät {}	Aucune référence d'article {} sur l'appareil {}	No hay referencia de artículo {} en el dispositivo {}
 No part {}	Kein Artikel {}	Pas d'article {}	No hay artículo {}
 No part {} in the project	Kein Artikel {} im Projekt	Pas d'article {} dans le projet	No hay ningún artículo {} en el proyecto
 No parts found	Keine Artikel gefunden	Aucun article trouvé	No se encontraron artículos
@@ -659,6 +676,7 @@ No terminal strip {}	Keine Klemmleiste {}	Aucun bornier {}	Ninguna regleta {}
 No terminal {} on strip {}	Keine Klemme {} auf Leiste {}	Aucune borne {} sur le bornier {}	Ningún borne {} en la regleta {}
 No title block named {}	Kein Schriftfeld namens {}	Aucun cartouche nommé {}	No hay ningún cajetín llamado {}
 No title block of the project named {}	Kein Schriftfeld des Projekts namens {}	Aucun cartouche du projet nommé {}	No hay ningún cajetín del proyecto llamado {}
+No update scheme {}	Kein Aktualisierungsschema {}	Aucun schéma de mise à jour {}	Ningún esquema de actualización {}
 No user defined property {}	Keine benutzerdefinierte Eigenschaft {}	Aucune propriété utilisateur {}	No hay propiedad de usuario {}
 No wire with id {}	Keine Verbindung mit der ID {}	Aucun fil avec l'ID {}	Ningún cable con el ID {}
 No workspace named {}	Kein Arbeitsbereich namens {}	Aucun espace de travail nommé {}	No hay ningún espacio de trabajo llamado {}
@@ -703,6 +721,7 @@ On	Ein	Activé	Activado
 On the head station	Auf der Kopfstation	Sur la station de tête	En la estación de cabecera
 Only cables with a question mark in their tag get a number	Nur Kabel mit einem Fragezeichen im Kennzeichen erhalten eine Nummer	Seuls les câbles dont le repère contient un point d'interrogation reçoivent un numéro	Solo reciben número los cables con un signo de interrogación en su identificador
 Only rows containing this text	Nur Zeilen mit diesem Text	Seulement les lignes contenant ce texte	Solo filas que contienen este texto
+Only the boxes this update scheme takes	Nur die Kästen, die dieses Aktualisierungsschema nimmt	Seulement les boîtes que prend ce schéma de mise à jour	Solo las cajas que toma este esquema de actualización
 Only web and e-mail addresses (http, https, mailto) are links	Nur Web- und E-Mail-Adressen (http, https, mailto) sind Links	Seules les adresses web et e-mail (http, https, mailto) sont des liens	Solo las direcciones web y de correo (http, https, mailto) son enlaces
 Only {} connected	Nur {} angeschlossen	Seulement {} raccordé	Solo {} conectado
 Open	Offen	Ouvert	Pendiente
@@ -712,6 +731,7 @@ OpenECraft	OpenECraft	OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft wird ohne Gewährleistung bereitgestellt. Seine Berechnungen und Prüfungen unterstützen die Planung; eine Fachkraft muss die Ergebnisse anhand der geltenden Normen und Vorschriften prüfen.	OpenECraft est fourni sans garantie. Ses calculs et ses contrôles assistent l'étude ; une personne qualifiée doit vérifier les résultats au regard des normes et des règlements applicables.	OpenECraft se ofrece sin garantía. Sus cálculos y comprobaciones ayudan en el diseño; una persona cualificada debe verificar los resultados conforme a las normas y los reglamentos aplicables.
 Opening	Öffnung	Ouverture	Abertura
 Operating pressure	Betriebsdruck	Pression de service	Presión de servicio
+Operations	Arbeitsgänge	Opérations	Operaciones
 Option {}: {} is not one of its choices	Option {}: {} ist keiner ihrer Auswahlwerte	Option {} : {} ne fait pas partie de ses choix	Opción {}: {} no es una de sus opciones
 Order number	Bestellnummer	Référence de commande	Número de pedido
 Orientation	Ausrichtung	Orientation	Orientación
@@ -724,6 +744,7 @@ Outline	Kontur	Contour	Contorno
 Output	Ausgang	Sortie	Salida
 Output file; without it the content is returned	Ausgabedatei; ohne sie wird der Inhalt zurückgegeben	Fichier de sortie ; sans lui, le contenu est renvoyé	Archivo de salida; sin él se devuelve el contenido
 Output voltage (V)	Ausgangsspannung (V)	Tension de sortie (V)	Tensión de salida (V)
+Overlap of nibbling hits (0 … 0.9)	Überlappung der Nibbelhübe (0 … 0.9)	Recouvrement des coups de grignotage (0 … 0.9)	Solape de los golpes de roedura (0 … 0.9)
 Overview	Übersicht	Vue d'ensemble	Vista general
 Own item of the visual inspection	Eigener Punkt der Besichtigung	Point propre de l'examen visuel	Punto propio de la inspección visual
 PCT loop	PLT-Stelle	Boucle CCP	Lazo PCT
@@ -761,6 +782,7 @@ Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Seiten: Namen und Bere
 Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none	Paare von Anschlusspunkten, durch die der Strom fließt, z. B. 1:2 3:4 5:6 N:N' (ein direkter Energiezähler); leer: keine	Paires de points de connexion que le courant traverse, p. ex. 1:2 3:4 5:6 N:N' (un compteur d'énergie direct) ; vide : aucune	Pares de puntos de conexión por los que pasa la corriente, p. ej. 1:2 3:4 5:6 N:N' (un contador de energía directo); vacío: ninguno
 Panel layout	Schaltschrankaufbau	Implantation d'armoire	Diseño del armario
 Parameter {} has the wrong type	Parameter {} hat den falschen Typ	Le paramètre {} a un type incorrect	El parámetro {} tiene un tipo incorrecto
+Parameter {} must be {} (got {})	Parameter {} muss {} sein (erhalten: {})	Le paramètre {} doit être {} (reçu : {})	El parámetro {} debe ser {} (recibido: {})
 Parameters	Parameter	Paramètres	Parámetros
 Part	Artikel	Article	Artículo
 Part data	Artikeldaten	Données de l'article	Datos del artículo
@@ -804,6 +826,7 @@ Plugs	Stecker	Connecteurs	Conectores
 Polarity	Polarität	Polarité	Polaridad
 Poles	Pole	Pôles	Polos
 Ports	Ports	Ports	Puertos
+Pos	Pos	Pos	Pos
 Position	Position	Position	Posición
 Position switch, proximity sensor	Positionsschalter, Näherungssensor	Interrupteur de position, détecteur de proximité	Interruptor de posición, sensor de proximidad
 Position switches	Positionsschalter	Interrupteurs de position	Interruptores de posición
@@ -865,6 +888,7 @@ RCD trip time at 5 × IΔn (ms)	RCD-Auslösezeit bei 5 × IΔn (ms)	Temps de dé
 Rack	Baugruppenträger	Châssis	Bastidor
 Rail	Schiene	Rail	Carril
 Range	Bereich	Plage	Rango
+Rapid traverse, mm/min	Eilgang, mm/min	Avance rapide, mm/min	Avance rápido, mm/min
 Rated current	Bemessungsstrom	Courant assigné	Corriente nominal
 Rated diversity factor	Bemessungsbelastungsfaktor	Facteur de diversité assigné	Factor de simultaneidad nominal
 Rated power	Bemessungsleistung	Puissance assignée	Potencia nominal
@@ -991,6 +1015,7 @@ Sheets	Blätter	Feuilles	Hojas
 Shield	Schirm	Blindage	Pantalla
 Short-circuit current	Kurzschlussstrom	Courant de court-circuit	Corriente de cortocircuito
 Short-circuit voltage	Kurzschlussspannung	Tension de court-circuit	Tensión de cortocircuito
+Shortest path between the hits of a tool	Kürzester Weg zwischen den Hüben eines Werkzeugs	Chemin le plus court entre les coups d'un outil	Camino más corto entre los golpes de una herramienta
 Show accepted messages again when their text changes	Akzeptierte Meldungen wieder zeigen, wenn sich ihr Text ändert	Afficher de nouveau les messages acceptés quand leur texte change	Volver a mostrar los mensajes aceptados cuando cambia su texto
 Show history	Verlauf anzeigen	Afficher l'historique	Mostrar historial
 Show the logos of the catalogs	Logos der Kataloge anzeigen	Afficher les logos des catalogues	Mostrar los logotipos de los catálogos
@@ -1149,16 +1174,20 @@ There is no conflict {}	Es gibt keinen Konflikt {}	Il n'y a pas de conflit {}	No
 There is no room for the items side by side	Für die Elemente ist nebeneinander kein Platz	Il n'y a pas de place pour les éléments côte à côte	No hay sitio para los elementos uno al lado del otro
 There is no variant {}	Es gibt keine Variante {}	Il n'y a pas de variante {}	No hay ninguna variante {}
 Thermal	Thermik	Thermique	Térmica
+Thickest sheet or bar, mm	Dickstes Blech oder dickste Schiene, mm	Tôle ou barre la plus épaisse, mm	Chapa o pletina más gruesa, mm
 This cannot be undone.	Das kann nicht rückgängig gemacht werden.	Ceci ne peut pas être annulé.	Esto no se puede deshacer.
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Diese Seite setzt keine Cookies, verwendet kein Tracking und lädt nichts von anderen Servern.	Cette page ne dépose aucun cookie, n'utilise aucun traçage et ne charge rien depuis d'autres serveurs.	Esta página no usa cookies ni seguimiento y no carga nada de otros servidores.
 This text cannot be typed into	In diesen Text kann nicht geschrieben werden	Ce texte ne peut pas être saisi	En este texto no se puede escribir
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gewinde oder Außendurchmesser der Anschlüsse eines Fluidartikels, z. B. G1/4 oder 8 mm: einer für alle Anschlusspunkte oder je einer in ihrer Reihenfolge, durch Semikolons getrennt	Filetages ou diamètres extérieurs des orifices d'un article fluidique, p. ex. G1/4 ou 8 mm : un pour tous les points de connexion, ou un pour chacun dans leur ordre, séparés par des points-virgules	Roscas o diámetros exteriores de las conexiones de un artículo de fluidos, p. ej. G1/4 u 8 mm: uno para todos los puntos de conexión, o uno para cada uno en su orden, separados por punto y coma
 Thyristor, triac, transistor	Thyristor, Triac, Transistor	Thyristor, triac, transistor	Tiristor, triac, transistor
 Time	Zeit	Temps	Tiempo
+Time per drilling, punching or bending operation, s	Zeit pro Bohr-, Stanz- oder Biegevorgang, s	Temps par perçage, poinçonnage ou pliage, s	Tiempo por taladrado, punzonado o doblado, s
+Time per tool change, s	Zeit pro Werkzeugwechsel, s	Temps par changement d'outil, s	Tiempo por cambio de herramienta, s
 Title block	Schriftfeld	Cartouche	Cajetín
 Title blocks	Schriftfelder	Cartouches	Cajetines
 To	Nach	Vers	A
 To check	Zu prüfen	À vérifier	A comprobar
+Tool	Werkzeug	Outil	Herramienta
 Tools	Werkzeuge	Outils	Herramientas
 Top	Oben	Haut	Arriba
 Total	Gesamt	Total	Total
@@ -1183,6 +1212,7 @@ Unknown connector: {}	Unbekannter Konnektor: {}	Connecteur inconnu : {}	Conector
 Unknown device or part: {}	Unbekanntes Gerät oder unbekannter Artikel: {}	Appareil ou article inconnu : {}	Equipo o artículo desconocido: {}
 Unknown device: {}	Unbekanntes Gerät: {}	Appareil inconnu : {}	Equipo desconocido: {}
 Unknown enclosure system: {}	Unbekanntes Gehäusesystem: {}	Système d'armoire inconnu : {}	Sistema de armario desconocido: {}
+Unknown export: {}	Unbekannter Export: {}	Export inconnu : {}	Exportación desconocida: {}
 Unknown face: {}	Unbekannte Fläche: {}	Face inconnue : {}	Cara desconocida: {}
 Unknown field: {}	Unbekanntes Feld: {}	Champ inconnu : {}	Campo desconocido: {}
 Unknown format: {}	Unbekanntes Format: {}	Format inconnu : {}	Formato desconocido: {}
@@ -1215,6 +1245,7 @@ Unknown view: {}	Unbekannte Ansicht: {}	Vue inconnue : {}	Vista desconocida: {}
 Unplaced	Nicht platziert	Non placés	No colocados
 Unresolved placements ({})	Nicht aufgelöste Platzierungen ({})	Placements non résolus ({})	Colocaciones sin resolver ({})
 Update	Aktualisieren	Mettre à jour	Actualizar
+Update schemes of macros	Aktualisierungsschemata der Makros	Schémas de mise à jour des macros	Esquemas de actualización de macros
 Upload	Hochladen	Envoyer	Subir
 Uploading {}…	{} wird hochgeladen…	Envoi de {}…	Subiendo {}…
 Use	Nutzung	Usage	Uso
@@ -1250,6 +1281,7 @@ White	Weiß	Blanc	Blanco
 Why the message is accepted	Warum die Meldung akzeptiert ist	Pourquoi le message est accepté	Por qué se acepta el mensaje
 Width	Breite	Largeur	Ancho
 Width and height must be greater than 0	Breite und Höhe müssen größer als 0 sein	La largeur et la hauteur doivent être supérieures à 0	El ancho y la altura deben ser mayores que 0
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Breite der Haltestege, die das Teil eines gefrästen Ausschnitts im Blech halten, mm; 0: keine	Largeur des attaches qui retiennent la chute d'une découpe fraisée dans la tôle, mm ; 0 : aucune	Anchura de los puentes de sujeción que mantienen la pieza de un recorte fresado en la chapa, mm; 0: ninguno
 Window	Fenster	Fenêtre	Ventana
 Wire	Leitung	Fil	Hilo
 Wire colour code {} is used {} times (wires, potentials, wire default)	Aderfarbcode {} wird {}-mal verwendet (Verbindungen, Potenziale, Vorgabe)	Le code de couleur de fil {} est utilisé {} fois (fils, potentiels, valeur par défaut)	El código de color de hilo {} se usa {} veces (hilos, potenciales, valor por defecto)
