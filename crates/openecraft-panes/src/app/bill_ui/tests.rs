@@ -315,3 +315,18 @@ fn a_part_without_a_device_is_listed_and_dragged_out_of_the_pane() {
     assert_eq!(drag(false).as_deref(), Some("ZZ.SPARE-1"), "what a page takes");
     assert_eq!(drag(true), None, "a viewer places nothing");
 }
+
+#[test]
+fn the_table_to_edit_is_exported_and_only_an_editor_reads_it_back() {
+    let mut kit = Kit::new();
+    kit.settle();
+    assert_eq!(kit.click("Export CSV…").export, Some("bill_quantities_csv"));
+    assert_eq!(kit.click("Export Excel…").export, Some("bill_quantities_xlsx"));
+    assert!(kit.click("Import CSV / Excel…").import);
+    for name in ["bill_quantities_csv", "bill_quantities_xlsx"] {
+        assert!(kit.plugins.exporter(name).is_some(), "{name}");
+    }
+    kit.view_only = true;
+    assert_eq!(kit.click("Export CSV…").export, Some("bill_quantities_csv"));
+    assert!(!kit.click("Import CSV / Excel…").import, "a viewer changes nothing");
+}

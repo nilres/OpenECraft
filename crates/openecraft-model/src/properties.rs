@@ -1248,7 +1248,7 @@ pub enum Object {
     /// A place of a PLC card, a terminal strip or a plug, with or without a symbol: the kind, the tag and what the
     /// place is called there (`plc:-A1:I0.3`, `terminal:-X1:5`, `pin:-XP1:4`), so that a free channel keeps its key
     /// when it is placed; also a function of a part or a potential not placed yet (`function:-K1:no 13-14`,
-    /// `potential::+48V`). A view keys its rows so (roots `plc_point`, `strip_terminal`, `plug_contact`, `plug_side`, `unplaced`).
+    /// `potential::+48V`). A view keys its rows so (roots `plc_point`, `strip_terminal`, `plug_contact`, `plug_side`, `unplaced`, `harness_item`).
     /// It has no properties.
     Place(String),
     /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker, a connection, a terminal, a plug pin, a connection point, a core, a route, a bundle, a field cable, a bonding conductor or point, a row of the safety functions, a rule check, a circuit, source or item of the inspection and test report, a row of the load calculation or of a power supply, a switchgear assembly): its kind and its index among the rows of one
@@ -2729,8 +2729,8 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
             Some(match key {
                 "page.name" => pg.name.clone(),
                 "page.description" => pg.description.clone(),
-                "page.full_name" => format!("{}/{}", crate::structure::page_designation(pg), pg.name),
-                "page.designation" => crate::structure::page_designation(pg),
+                "page.full_name" => format!("{}/{}", prj.page_designation(pg), pg.name),
+                "page.designation" => prj.page_designation(pg),
                 "page.document" => pg.designation.get("document").cloned().unwrap_or_default(),
                 "page.document.description" => prj.structures.code_description("document", pg.designation.get("document").map_or("", String::as_str)).to_string(),
                 "page.local_name" => crate::sections::local_name(prj,page_i).to_owned(),
@@ -2985,7 +2985,7 @@ pub struct PositionsFrom<'a> {
 
 impl<'a> PositionsFrom<'a> {
     pub fn new(prj: &'a Project, from: usize) -> Self {
-        let here = (prj.xref.structure == crate::model::XrefStructure::Different).then(|| crate::structure::page_designation(&prj.pages[from]));
+        let here = (prj.xref.structure == crate::model::XrefStructure::Different).then(|| prj.page_designation(&prj.pages[from]));
         PositionsFrom { prj, from, here, frames: Default::default(), asked: false, names: None }
     }
 
@@ -2996,7 +2996,7 @@ impl<'a> PositionsFrom<'a> {
         let there = &prj.pages[page];
         let designation = match prj.xref.structure {
             XrefStructure::Never => None,
-            XrefStructure::Always | XrefStructure::Different => Some(crate::structure::page_designation(there)).filter(|d| self.here.as_ref() != Some(d)),
+            XrefStructure::Always | XrefStructure::Different => Some(prj.page_designation(there)).filter(|d| self.here.as_ref() != Some(d)),
         };
         let mut name = there.name.as_str();
         if prj.xref.page == XrefPage::LocalInSection && crate::sections::of_page(prj, page) == crate::sections::of_page(prj, self.from) {
@@ -3005,11 +3005,14 @@ impl<'a> PositionsFrom<'a> {
                 name = local;
             }
         }
-        let reference = crate::frame::cross_reference_in(prj, self.frames.of(prj, page), page, name, pos);
-        match designation {
-            Some(d) => d + &reference,
-            None => reference,
-        }
+        let reference = crate::frame::cross_reference_in(prj, self.frames.of(prj, page), page, name, pos, page == self.from);
+        let format = &prj.xref.format;
+        let text = match (designation, &self.here) {
+            (Some(d), Some(here)) if format.differing_aspects => crate::structure::differing_designation(&d, here) + &reference,
+            (Some(d), _) => d + &reference,
+            (None, _) => reference,
+        };
+        if format.parentheses { format!("({text})") } else { text }
     }
 
     /// Whether a page has the full name `name`.
@@ -3031,7 +3034,7 @@ fn short_position(prj: &Project, page: usize, s: &SymbolInst) -> String {
 }
 
 fn position(prj: &Project, page_i: usize, s: &SymbolInst) -> String {
-    format!("{}{}", crate::structure::page_designation(&prj.pages[page_i]), crate::frame::reference(prj, page_i, s.pos))
+    format!("{}{}", prj.page_designation(&prj.pages[page_i]), crate::frame::reference(prj, page_i, s.pos))
 }
 
 fn set_field(prj: &mut Project, obj: &Object, key: &str, v: &str) -> Result<(), String> {

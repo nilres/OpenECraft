@@ -199,6 +199,18 @@ de rapport suivent, en une seule étape d'annulation. Un caractère non
 autorisé est refusé, et les identificateurs qui reçoivent le même texte n'en font plus
 qu'un seulement avec `--merge`. Un renommage qui donnerait à plusieurs pages le même nom
 complet est refusé et les nomme.
+Dans la gestion de la structure, *Modifier plusieurs identificateurs* fait de même : il
+montre d'abord ce qui change et ne réunit des identificateurs que si *Réunir les
+identificateurs qui reçoivent le même texte* est activé. Un renommage y a l'option *Avec
+les niveaux en dessous*.
+
+**Textes et ordre des identificateurs.** Un identificateur a une description et un *Champ supplémentaire*, un second
+texte (`define_structure --supplement`). Les deux sont traduits comme les autres textes du projet : dans un projet qui a
+des langues cibles, *Langue* au-dessus du tableau les montre et les modifie dans l'une d'elles (commande
+`set_translation`), et les mots manquants les citent. *Désignation d'origine* est le nom d'un identificateur avant son
+premier renommage ; les niveaux en dessous, qui ne font que suivre, gardent la leur. *Tri* met les identificateurs d'un
+aspect, niveau par niveau, ou les codes d'un aspect de page dans l'ordre de leur texte ou de leur description (commande
+`sort_structure`). Le tri se fait une fois : ils peuvent ensuite de nouveau être déplacés à la main.
 
 **Codes lettres.** *Gestion des identificateurs de structure › Codes lettres* choisit
 comment s'écrivent les lettres des repères d'appareil : IEC 81346-2:2009 avec une
@@ -260,6 +272,12 @@ et `&EMA/1` existent tous deux, et *Trier les pages par désignation* range les 
 selon elle. Commandes : `define_structure` (aspect `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
 
+**Aspects qui ne font que décrire une page.** *Décrivent seulement la page* dans la gestion de la structure marque
+les aspects qui restent sur la page et dont ses appareils héritent, mais que son nom complet omet : avec
+l'emplacement marqué, la page 3 de `=F1+MC` est `=F1/3` dans les renvois, les rapports et les numéros de page.
+Tant que deux pages auraient alors un même nom complet, le changement est refusé et les nomme, dix au plus.
+Commande : `set_structure_aspects --describing`.
+
 ## Renvois en direct
 
 Les contacts montrent où se trouve leur bobine (`/3.4`), les bobines montrent une
@@ -301,6 +319,17 @@ propriétés `function.xref_display` et `device.xref_display`, qui prennent auss
 valeur de la définition de fonction ou du projet). *Jamais* omet aussi l'image de
 contacts d'une fonction principale et le renvoi d'un point d'interruption.
 Commandes : `set_cross_references --first_only`, `set_properties`.
+
+D'autres options écrivent les renvois *Entre parenthèses* (`(/3.4)`), avec la *Ligne avant la colonne* (`/3.B.4`),
+*Sans la page sur la même page* (`.4`) ou avec *Seulement les aspects différents d'une autre page* : sur une page de
+`=A1+CAB1`, une cible dans `=A1+CAB2` est alors `+CAB2/3.4`. *Préfixe selon le type de la page cible* donne aux
+renvois vers les vues d'ensemble, les rapports ou l'implantation d'armoire leur propre marque. Commandes :
+`set_cross_references --parentheses --row_first --omit_same_page --differing_aspects --prefixes`.
+
+*Quels types de représentation se renvoient l'un à l'autre* est un tableau des façons de dessiner une fonction : une
+case vide désactive les renvois des fonctions dessinées comme sa ligne (unifilaire, par exemple) vers celles
+dessinées comme sa colonne (multifilaire), dans ce sens seulement. Commande :
+`set_cross_references --no_references single_line>multi_line`.
 
 Les bobines et les relais thermiques dessinent leur image de contacts sous le symbole, à
 droite de ses points de connexion, de sorte qu'elle laisse libres les conducteurs de tous
@@ -882,6 +911,15 @@ dans le projet qu'aucun point de connexion de potentiel ne porte encore ; faites
 glisser un dans la page (ou cliquez dessus, puis dans la page) pour le placer avec
 repère, adresse et désignations. Commande :
 `list_unplaced`.
+
+*Retirer de la page* (menu contextuel d'un symbole) conserve une fonction d'un appareil dans l'onglet
+*Non placés*, sous *Conservées avec leurs données* : repère, texte de fonction, points de connexion,
+propriétés et id restent, et un clic ou un glisser replace la même fonction. Les bornes, broches et
+points API restent avec leur bornier, connecteur ou carte. Si plusieurs symboles sont sélectionnés, toutes leurs fonctions quittent la page en une étape ;
+ce qui ne peut pas être conservé y reste, toujours sélectionné ; pointer le message montre pourquoi. Les propriétés d'une fonction conservée se modifient une fois
+qu'elle est placée. Supprimer un symbole supprime toujours sa
+fonction. Commandes : `unplace_function`, `place_unplaced_function`, `create_unplaced_function`,
+`delete_unplaced_function`.
 
 La commande `list_placements` liste où un appareil apparaît : ses symboles sur les pages et
 ses éléments dans l'implantation d'armoire, chacun avec son type de représentation
