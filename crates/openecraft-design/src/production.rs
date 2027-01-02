@@ -1611,24 +1611,53 @@ pub fn choose_termination(prj: &mut Project, ends: &Ends, at: &str, to: &str, ki
     set_termination(prj, at, to, kind);
 }
 
+/// The wires and the twin ferrules counted elsewhere already ([`crate::harness::material`]).
+#[derive(Default)]
+pub struct Taken {
+    /// How many wires between two connection points, the smaller one first.
+    wires: HashMap<(String, String), usize>,
+    /// (connection point, far ends of both wires).
+    twins: HashSet<(String, String, String)>,
+}
+
+impl Taken {
+    pub fn wire(&mut self, from: &str, to: &str) {
+        *self.wires.entry(Self::pair(from, to)).or_default() += 1;
+    }
+
+    fn pair(a: &str, b: &str) -> (String, String) {
+        (a.min(b).to_string(), a.max(b).to_string())
+    }
+
+    /// Notes the twin ferrule of the end `at` of the wire to `to`; whether it was not noted yet (or has no other wire).
+    pub fn twin(&mut self, prj: &Project, ends: &Ends, at: &str, to: &str) -> bool {
+        let Some(tw) = ends.twin(prj, at, to) else { return true };
+        let (a, b) = if natural_cmp(to, &tw.with).is_le() { (to.to_string(), tw.with) } else { (tw.with, to.to_string()) };
+        self.twins.insert((at.to_string(), a, b))
+    }
+}
+
 /// Ferrules and terminals needed for the routed wires of the panel: (part, count); a
 /// twin ferrule is counted once for its two wires.
 pub fn terminal_material(prj: &Project, ends: &Ends, wiring: &[crate::panel::RoutedWire]) -> Vec<(String, usize)> {
+    terminal_material_beside(prj, ends, wiring, Taken::default())
+}
+
+/// [`terminal_material`] of the wires not in `taken`.
+pub fn terminal_material_beside(prj: &Project, ends: &Ends, wiring: &[crate::panel::RoutedWire], mut taken: Taken) -> Vec<(String, usize)> {
     let mut parts: Vec<(String, usize)> = Vec::new();
-    // The twin ferrules counted: (connection point, far ends of both wires).
-    let mut twins: HashSet<(String, String, String)> = HashSet::new();
     for w in wiring {
+        if !taken.wires.is_empty() {
+            if let Some(n) = taken.wires.get_mut(&Taken::pair(&w.from, &w.to)).filter(|n| **n > 0) {
+                *n -= 1;
+                continue;
+            }
+        }
         for (at, to) in [(&w.from, &w.to), (&w.to, &w.from)] {
             let Some(t) = ends.end(prj, at, to, &w.cross_section) else { continue };
             let part = t.part();
-            if part.is_empty() {
+            if part.is_empty() || (t.kind == Termination::TwinFerrule && !taken.twin(prj, ends, at, to)) {
                 continue;
-            }
-            if let Some(tw) = ends.twin(prj, at, to).filter(|_| t.kind == Termination::TwinFerrule) {
-                let pair = if natural_cmp(to, &tw.with).is_le() { (to.clone(), tw.with) } else { (tw.with, to.clone()) };
-                if !twins.insert((at.clone(), pair.0, pair.1)) {
-                    continue;
-                }
             }
             match parts.iter_mut().find(|x| x.0 == part) {
                 Some(x) => x.1 += 1,

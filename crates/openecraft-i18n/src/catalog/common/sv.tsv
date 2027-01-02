@@ -288,6 +288,7 @@ Floor plan	Planritning
 Fluid device	Fluidapparat
 Fluid device groups	Fluidapparatgrupper
 Fluid netlist	Fluidnätlista
+Fluid power	Fluidteknik
 Format	Format
 Forms and frames	Formulär och ramar
 Frame	Ram
@@ -322,6 +323,7 @@ Harness data	Kabelstamsdata
 Harness tag, e.g. -WH1	Kabelstammens beteckning, t.ex. -WH1
 Harness {} has no wires	Kabelstam {} har inga ledningar
 Harnesses	Kabelstammar
+Harnesses in the bill of materials	Kabelstammar i stycklistan
 Heating	Värme
 Height	Höjd
 Height above floor	Höjd över golv
@@ -587,6 +589,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	På
 Only rows containing this text	Endast rader som innehåller den här texten
 Only web and e-mail addresses (http, https, mailto) are links	Endast webb- och e-postadresser (http, https, mailto) är länkar
+Only {} connected	Endast {} ansluten
 Open	Öppen
 Open link	Öppna länk
 Open the dialogs again that were open at exit in the reopened project	Öppna dialogrutorna som var öppna vid avslut igen i det återöppnade projektet
@@ -717,6 +720,7 @@ Project management	Projekthantering
 Project manager	Projektledare
 Project name	Projektnamn
 Project properties	Projektegenskaper
+Project the macro was made in	Projektet som makrot skapades i
 Properties	Egenskaper
 Property	Egenskap
 Prospective fault current at the origin (kA)	Förväntad felström vid matningspunkten (kA)
@@ -829,12 +833,12 @@ Search	Sök
 Search parts	Sök artiklar
 Searching…	Söker…
 Section	Avsnitt
+Section of the option	Alternativets avsnitt
 Segment	Avsnitt
 Segment {} already exists	Segmentet {} finns redan
 Select	Markera
 Select a part in the tree or create a new one.	Välj en artikel i trädet eller skapa en ny.
 Selection list	Vallista
-Sensor	Givare
 Sensors, switches, pushbuttons	Givare, brytare, tryckknappar
 Separator text	Avgränsartext
 Server	Server
@@ -842,6 +846,7 @@ Service space	Serviceutrymme
 Settings	Inställningar
 Shape	Form
 Sheets	Blad
+Shield	Skärm
 Short-circuit current	Kortslutningsström
 Short-circuit voltage	Kortslutningsspänning
 Show history	Visa historik
@@ -876,6 +881,7 @@ Smallest illuminance	Minsta belysningsstyrka
 Solenoid not linked	Magnetspole inte länkad
 Sort by	Sortera efter
 Source	Källa
+Source of the macro, e.g. a drawing number	Makrots källa, t.ex. ett ritningsnummer
 Spare	Reserv
 Stairs	Trappor
 Stand-offs	Distanser
@@ -1038,6 +1044,7 @@ Value	Värde
 Variant	Variant
 Variant of the macro (default: its first)	Makrots variant (standard: den första)
 Version	Version
+Version of the macro, e.g. 1.2	Makrots version, t.ex. 1.2
 View	Visa
 Viewer	Visare
 Visual inspection	Okulär besiktning

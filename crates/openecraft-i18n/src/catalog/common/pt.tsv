@@ -288,6 +288,7 @@ Floor plan	Planta baixa
 Fluid device	Dispositivo de fluido
 Fluid device groups	Grupos de dispositivos de fluido
 Fluid netlist	Lista de redes de fluido
+Fluid power	Tecnologia de fluidos
 Format	Formato
 Forms and frames	Formulários e molduras
 Frame	Moldura
@@ -322,6 +323,7 @@ Harness data	Dados do chicote
 Harness tag, e.g. -WH1	Identificador do chicote, por exemplo, -WH1
 Harness {} has no wires	O chicote {} não tem fios
 Harnesses	Chicotes
+Harnesses in the bill of materials	Chicotes na lista de materiais
 Heating	Aquecimento
 Height	Altura
 Height above floor	Altura acima do piso
@@ -587,6 +589,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Ativado
 Only rows containing this text	Apenas linhas que contêm este texto
 Only web and e-mail addresses (http, https, mailto) are links	Somente endereços web e de e-mail (http, https, mailto) são links
+Only {} connected	Somente {} conectado
 Open	Aberto
 Open link	Abrir link
 Open the dialogs again that were open at exit in the reopened project	Reabrir no projeto reaberto as caixas de diálogo abertas ao sair
@@ -717,6 +720,7 @@ Project management	Gerenciamento de projetos
 Project manager	Gerente de projeto
 Project name	Nome do projeto
 Project properties	Propriedades do projeto
+Project the macro was made in	Projeto em que a macro foi criada
 Properties	Propriedades
 Property	Propriedade
 Prospective fault current at the origin (kA)	Corrente de falta presumida na origem (kA)
@@ -829,12 +833,12 @@ Search	Pesquisar
 Search parts	Pesquisar peças
 Searching…	Pesquisando…
 Section	Seção
+Section of the option	Seção da opção
 Segment	Trecho
 Segment {} already exists	O segmento {} já existe
 Select	Selecionar
 Select a part in the tree or create a new one.	Selecione uma peça na árvore ou crie uma nova.
 Selection list	Lista de seleção
-Sensor	Sensor
 Sensors, switches, pushbuttons	Sensores, chaves, botões
 Separator text	Texto separador
 Server	Servidor
@@ -842,6 +846,7 @@ Service space	Espaço de serviço
 Settings	Configurações
 Shape	Forma
 Sheets	Folhas
+Shield	Blindagem
 Short-circuit current	Corrente de curto-circuito
 Short-circuit voltage	Tensão de curto-circuito
 Show history	Mostrar histórico
@@ -876,6 +881,7 @@ Smallest illuminance	Menor iluminância
 Solenoid not linked	Solenoide não vinculado
 Sort by	Classificar por
 Source	Origem
+Source of the macro, e.g. a drawing number	Origem da macro, p. ex. um número de desenho
 Spare	Reserva
 Stairs	Escadas
 Stand-offs	Espaçadores
@@ -1038,6 +1044,7 @@ Value	Valor
 Variant	Variante
 Variant of the macro (default: its first)	Variante da macro (padrão: a primeira)
 Version	Versão
+Version of the macro, e.g. 1.2	Versão da macro, p. ex. 1.2
 View	Exibir
 Viewer	Visualizador
 Visual inspection	Inspeção visual
