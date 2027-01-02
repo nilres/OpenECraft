@@ -1149,6 +1149,10 @@ fn plug_diagram(prj: &Project, nl: &Netlist, open: &Netlist) -> Table {
 /// The connections in the order they are followed from device to device ([`openecraft_core::tracking`]), a way after the
 /// other: named by its first and its last connection point, with a number where ways share both.
 fn connection_tracking(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Table {
+    let drawn = openecraft_core::netlist::as_drawn(prj, nl);
+    let nl = &*drawn;
+    let drawn_connections = openecraft_core::netlist::connections_as_drawn(prj, conns);
+    let conns = &*drawn_connections;
     let mut t = Table::with_widths(&[
         (tr_const!("Connection path"), 1.8),
         (tr_const!("Step no."), 0.4),
