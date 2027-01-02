@@ -101,6 +101,7 @@ An overall dimension measures the whole view: it has no points and no direction	
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Eksen boyunca ankraj: free, start:<mm>, center:<mm>, end:<mm> veya stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Derece cinsinden açı, saat yönünün tersine
 Another machine id (snake_case) than the one of the file, to have both	İkisine de sahip olmak için dosyadakinden farklı bir makine kimliği (snake_case)
+Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	Bir özellik düzenleyicisine bir nesneyi sorar: sunduğu değerler, iletişim kutusunun alanları veya verilen alanların değeri. Hiçbir şeyi değiştirmez: değeri set_properties yazar
 Aspects separated by commas, e.g. function,location	Virgülle ayrılmış yönler, ör. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Virgülle ayrılmış yönler, ör. function,location,document (document: sayfa tanımındaki & belge türü; çıkarılırsa kodları kaldırılır)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Virgülle ayrılmış yönler, ör. function,location,document; boş: sayfa tanımı başına bir seviye
@@ -365,6 +366,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Yer sırasına göre, virgül veya boşlukla ayrılmış üyelerin cihaz etiketleri
 Device {} already exists; with merge, {} joins it	{} cihazı zaten var; merge ile {} ona katılır
 Device {} is not numbered: it is on a released page or not among the devices to number	{} cihazı numaralandırılmıyor: yayımlanmış bir sayfada veya numaralandırılacak cihazlar arasında değil
+Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	Projede zaten bulunan cihazlar: new (varsayılan; kopyalar kendi etiketleri olan cihazlardır) veya keep (kopyalanan fonksiyonlar aynı etiketli cihaza katılır)
 Devices too small for their tag show a number of the legend (default: true); false: they show the tag itself, made to fit	Etiketi sığmayan cihazlar lejant numarası gösterir (varsayılan: true); false: etiketin kendisi sığacak boyda yazılır
 Devices with parts that are phased out or discontinued, and their change to the successors	Üretimden kalkan veya üretimi durdurulan parçalara sahip cihazlar ve bunların haleflere geçişi
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Cihazlar, teller, potansiyeller, kablolar, klemens şeritleri, PLC, pano, akışkan, elektriksel hesaplamalar, yapı ve çeviriler
@@ -774,6 +776,7 @@ Lists the devices that have data but no symbol and no place in the panel layout,
 Lists the devices with cross references and assigned parts	Cihazları çapraz referansları ve atanmış parçalarıyla listeler
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Cihazları harf kodu sınıflarıyla (device.letter_class içinde cihaz için ayarlanan, sembolünden ya da parçasının ürün grubundan) ve harflerinin projenin şemasına uyup uymadığıyla listeler
 Lists the dimensions on the faces of an enclosure with what they measure	Bir panonun yüzeylerindeki ölçüleri ölçtükleri değerlerle listeler
+Lists the editors for the values of properties: the keys of their properties, and whether they have a dialog or offer values	Özellik değerlerinin düzenleyicilerini listeler: özelliklerinin anahtarları ve bir iletişim kutuları mı olduğu yoksa değer mi sundukları
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Panoları sistemi, bileşenleri (montaj grubu), yüzey başına öğeleri ve montaj gruplarıyla listeler
 Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	Dışa aktarımları listeler (yerleşik ve eklentilere ait): export için ad, başlık, dosya uzantısı ve parametreler
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	Akışkan cihaz gruplarını (valf adaları, şartlandırıcılar, manifoldlar) yer sırasına göre cihazlarıyla listeler
@@ -894,6 +897,7 @@ Mounting layout: writes the scale of the views (default: true)	Montaj planı: g�
 Mounting plane: its name or its number in the cabinet (1 is the first)	Montaj düzlemi: adı veya panodaki numarası (1 ilkidir)
 Mounting plate size as width and height; empty object restores the centred plate	Montaj plakası boyutu genişlik ve yükseklik olarak; boş nesne ortalanmış plakayı geri getirir
 Mounting point: line (anywhere along it, default), start (left or top end), center or end of a rail; top_left to bottom_right of the face or of the front of an item; hole1, hole2 … of an item	Montaj noktası: bir rayda line (herhangi bir yer, varsayılan), start (sol veya üst uç), center veya end; yüzeyde veya bir öğenin ön yüzünde top_left - bottom_right; bir öğede hole1, hole2 …
+Mounting sites the project uses	Projenin kullandığı montaj alanları
 Mounting size must contain a positive width and height	Montaj boyutu pozitif bir genişlik ve yükseklik içermelidir
 Mounts an item by a pair of points: its handle comes to lie on a mounting point of a rail, of the face or of another item (list_mounting_points)	Bir öğeyi bir nokta çiftiyle monte eder: tutma noktası bir rayın, yüzeyin veya başka bir öğenin montaj noktasının üzerine gelir (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Bir etiketleme şemasının bir sütununu başka bir sütunun önüne taşır; dışa aktarılan etiketleme bu sırayı izler
@@ -942,6 +946,7 @@ Name of the block	Bloğun adı
 Name of the check	Kontrolün adı
 Name of the checkpoint	Kontrol noktasının adı
 Name of the customer rule set to remove	Kaldırılacak müşteri kural setinin adı
+Name of the editor, see list_property_editors	Düzenleyicinin adı, bkz. list_property_editors
 Name of the file with its extension (.ldt or .ies)	Dosyanın uzantısıyla birlikte adı (.ldt veya .ies)
 Name of the files without extension (placeholders {project}, {enclosure}, {face})	Dosyaların uzantısız adı (yer tutucular {project}, {enclosure}, {face})
 Name of the frame	Çerçevenin adı
@@ -1029,6 +1034,7 @@ No plot frame named {}	{} adlı çizim çerçevesi yok
 No plugin offers a numbering scheme {} for the kind {}	Hiçbir eklenti {} numaralandırma şemasını {} türü için sunmuyor
 No potential definition {}	{} potansiyel tanımı yok
 No project function definition {}	{} proje fonksiyon tanımı yok
+No property editor {}	{} adlı özellik düzenleyicisi yok
 No reference drawing {}	{} referans çizimi yok
 No region with id {}	{} kimlikli bölge yok
 No region x,y,width,height in mm: {}	mm olarak x,y,genişlik,yükseklik bölgesi değil: {}
@@ -1180,6 +1186,7 @@ Page name (default: all pages)	Sayfa adı (varsayılan: tüm sayfalar)
 Page name (default: next number)	Sayfa adı (varsayılan: sonraki numara)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Hedefin sayfası: full (varsayılan) veya local (iki sayfa aynı bölümdeyse bölüm içindeki numara)
 Page template (list_page_templates) instead of kind	kind yerine sayfa şablonu (list_page_templates)
+Page the copies go to (default: the same page)	Kopyaların yerleştirileceği sayfa (varsayılan: aynı sayfa)
 Page to move it to (default: its page)	Taşınacağı sayfa (varsayılan: bulunduğu sayfa)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	{} sayfası {} sayfa tipini alamaz: türünün tipine dayanmıyor ({})
 Page {} holds functions, which a graphic page type does not take: {}	{} sayfası, grafik sayfa tipinin kabul etmediği fonksiyonlar içeriyor: {}
@@ -1705,6 +1712,7 @@ The drawing as DXF text	DXF metni olarak çizim
 The end: from or to	Uç: from veya to
 The face the view shows: plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a)	Görünüşün gösterdiği yüz: plate, door, left, right, rear, roof, bottom veya bir montaj düzleminin yüzü (plane1a)
 The feedback (CSV with header or JSON)	Geri bildirim (başlıklı CSV veya JSON)
+The fields of its dialog with their values	İletişim kutusunun alanları ve değerleri
 The file the new revision was read from, to link instead (default: the linked file stays)	Yeni revizyonun okunduğu dosya, onun yerine ilişkilendirilecek (varsayılan: ilişkilendirilmiş dosya kalır)
 The first page number must not be negative	İlk sayfa numarası negatif olamaz
 The format xlsx needs a path	xlsx formatı için bir yol gerekli
@@ -1757,6 +1765,7 @@ The project has no library item {} of the kind {}	Projede {} kütüphane öğesi
 The project has no numbering scheme of the kind {}	Projede {} türünün numaralandırma şeması yok
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Birleştirme tabanının projesi, bir proje dosyasının JSON'u olarak (yok: hiçbir şey paylaşılmadı)
 The project of the other side, as the JSON of a project file	Diğer tarafın projesi, bir proje dosyasının JSON'u olarak
+The property editor {} is not for {} of {}	{} özellik düzenleyicisi {} için değil ({})
 The reference drawing {} has no layer {}	{} referans çiziminde {} katmanı yok
 The reference point of the plot has no latitude and longitude: give both	Arsanın referans noktasının enlemi ve boylamı yok: ikisini de verin
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	Bir noktayı veya sembolü içeren bölgeler, en içteki önce, ve orada geçerli olan yapı
@@ -2031,7 +2040,7 @@ main (default), supplementary or functional	main (varsayılan), supplementary ve
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (ondalık inç) veya fraction (1/16'ya kadar kesirli inç)
 mounted, problem or open	mounted, problem veya open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond veya accessory
-none (default), manufacturer, product_group, structure or location of the devices	none (varsayılan), manufacturer, product_group, cihazların structure veya location değeri
+none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (varsayılan), manufacturer, product_group, cihazların structure veya location değeri ya da parçanın veya cihazın bir özelliğinin anahtarı (part.supplier); birden çok düzey virgülle ayrılır, en dıştaki önce (location,manufacturer)
 numbers or letters	numbers veya letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (çatı kancaları üzerinde), tilted (eğimli) veya east_west (doğu-batı, düz çatılar); arazi tipi: ground (direkler üzerinde)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (varsayılan: bölüm başına bir kez numara) veya per_designation (&EFS/1 ve &EMA/1)

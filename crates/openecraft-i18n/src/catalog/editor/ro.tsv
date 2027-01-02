@@ -206,6 +206,7 @@ Adds the mounting planes, the area of the mounting plate and the settings of ite
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Adaugă dispozitivele planificate ale macroului în segment; o etichetă pe care segmentul o are deja este omisă
 Adds the project files and archives of a folder and its subfolders	Adaugă fișierele de proiect și arhivele unui folder și ale subfolderelor sale
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Adaugă spațiile de lucru dintr-un fișier exportat pe acest calculator sau pe altul; un nume folosit primește un număr
+Adds to the selection everything of the same type in the smallest structure box, region or device box around it	Adaugă la selecție tot ce este de același tip în cea mai mică casetă de structură, regiune sau casetă de dispozitiv din jurul ei
 Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …	Adaugă la selecție tot ce este de același tip pe pagină: aceleași simboluri, fire, texte, forme …
 Adds up the prices per currency in the total row below the last row of the report	Adună prețurile pe monedă în rândul de total de sub ultimul rând al raportului
 Adds user defined properties, function definitions and schemes of a property library file	Adaugă proprietăți definite de utilizator, definiții de funcție și scheme dintr-un fișier de bibliotecă de proprietăți
@@ -2372,6 +2373,7 @@ Parts with functions: the device gets the part, its first function is placed.	Ar
 Parts without a device ({})	Articole fără dispozitiv ({})
 Parts: {}	Articole: {}
 Paste	Lipire
+Paste and keep tags	Lipire cu păstrarea identificatorilor
 Paste pages adapted	Lipire pagini adaptate
 Paste pages adapted…	Lipire pagini adaptate…
 Paste rows	Lipește rânduri
@@ -2981,6 +2983,7 @@ Select none	Deselectare totală
 Select objects on the page first	Selectați întâi obiecte pe pagină
 Select on this page	Selectare pe această pagină
 Select same type	Selectează același tip
+Select same type in frame	Selectează același tip în casetă
 Select the devices to number on the page.	Selectați pe pagină dispozitivele de numerotat.
 Select wire	Selectează firul
 Select wires on this page	Selectare conductoare pe această pagină
@@ -3504,6 +3507,7 @@ The part of the placed symbol could not be assigned.	Articolul simbolului plasat
 The part picture is no longer in the symbol	Imaginea articolului nu mai este în simbol
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Baza de date de articole este partajată de toate proiectele. Articolele se copiază într-un proiect atunci când sunt atribuite unui dispozitiv.
 The parts take the project symbols their functions name along, for projects that lack them	Articolele iau cu ele simbolurile de proiect pe care le numesc funcțiile lor, pentru proiectele care nu le au
+The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Funcțiile lipite își păstrează identificatorii de dispozitiv: se alătură dispozitivului cu același identificator în loc să formeze unul nou
 The plane C0 of its light distribution turns with it	Planul C0 al distribuției sale luminoase se rotește odată cu el
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Capacul din plastic al panoului; fără el se văd rama, șinele și cablajul din spatele lui
 The plastic covers of all panels of the field grid of this enclosure	Capacele din plastic ale tuturor câmpurilor grilei acestei carcase
@@ -3648,6 +3652,7 @@ The year of the room is calculated sky patch by sky patch	Anul încăperii se ca
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	Anul meteorologic al terenului: citit dintr-un fișier meteo (EPW), alcătuit din zile tipice pentru locul său sau eliminat din nou
 Their places, sizes and busbars are set in the Buildings pane.	Locurile, dimensiunile și barele lor se setează în panoul Clădiri.
 Theme	Temă
+Then by…	Apoi după…
 There are several planned devices {} in the segment: change the tag of one of them	În segment există mai multe dispozitive planificate {}: schimbați marcajul unuia dintre ele
 There are several segments {}: rename one of them	Există mai multe segmente {}: redenumiți unul dintre ele
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Aceste aspecte rămân pe pagină și dispozitivele ei le moștenesc, dar numele complet al paginii, referințele încrucișate și numerele de pagină le omit

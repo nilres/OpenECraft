@@ -396,6 +396,15 @@ sin cantidad propia que editar; un cable por metros sin longitud cuenta como `?`
 de artículo que solo difieren en mayúsculas o espacios se nombran entre sí. Comando:
 `list_bill_of_materials`.
 
+*Agrupar por* en ese panel convierte la lista en un árbol: elija fabricante, grupo de productos,
+estructura o ubicación, añada niveles con *Luego por…* (ubicación, luego fabricante) o tome con
+*➕ Propiedad* cualquier propiedad del artículo o del dispositivo, también las suyas. Cada grupo
+muestra el número de sus filas y se pliega con un clic. Un artículo que necesitan varios grupos
+está en cada uno con la cantidad usada allí; juntas dan el total. *Sin valor* contiene lo que no
+tiene ninguno, como los cables y el material de cableado cuando el valor lo dan los dispositivos.
+La agrupación se conserva para usted, no en el proyecto. En el comando, `group_by` nombra los
+niveles: `location,manufacturer` o `part.supplier`.
+
 *Números de posición* en ese panel da a cada artículo un número que se mantiene cuando se añaden
 o quitan artículos: con inicio, paso, orden y una cuenta que se reinicia por fabricante o grupo
 de productos. Mientras haya números, *Conservar los números asignados* está marcado y solo los

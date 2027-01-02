@@ -95,6 +95,7 @@ An outline needs {} points at least	Un contorno richiede almeno {} punti
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Ancoraggio lungo l'asse: free, start:<mm>, center:<mm>, end:<mm> o stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Angolo in gradi, in senso antiorario
 Another machine id (snake_case) than the one of the file, to have both	Un altro id della macchina (snake_case) rispetto a quello del file, per avere entrambe
+Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	Interroga un editor di proprietà su un oggetto: i valori che offre, i campi della sua finestra di dialogo o il valore dei campi indicati. Non modifica nulla: set_properties scrive il valore
 Aspects separated by commas, e.g. function,location	Aspetti separati da virgole, ad es. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspetti separati da virgole, ad es. function,location,document (document: il tipo di documento & della designazione della pagina; ometterlo rimuove i suoi codici)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspetti separati da virgole, ad es. function,location,document; vuoto: un livello per designazione di pagina
@@ -344,6 +345,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Sigle dispositivo dei membri nell'ordine dei posti, separate da virgole o spazi
 Device {} already exists; with merge, {} joins it	Il dispositivo {} esiste già; con merge, {} viene unito ad esso
 Device {} is not numbered: it is on a released page or not among the devices to number	Il dispositivo {} non viene numerato: è su una pagina rilasciata o non è tra i dispositivi da numerare
+Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	Dispositivi che il progetto ha già: new (predefinito; le copie sono dispositivi con sigle proprie) o keep (le funzioni copiate si uniscono al dispositivo con la stessa sigla)
 Devices with parts that are phased out or discontinued, and their change to the successors	Dispositivi con articoli in dismissione o fuori produzione e la loro conversione ai successori
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Dispositivi, conduttori, potenziali, cavi, morsettiere, PLC, quadro, fluidica, calcoli elettrici, struttura e traduzioni
 Diameter in mm	Diametro in mm
@@ -744,6 +746,7 @@ Lists the devices of the single-line diagram and the power devices of the schema
 Lists the devices with cross references and assigned parts	Elenca i dispositivi con i riferimenti incrociati e gli articoli assegnati
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Elenca i dispositivi con la loro classe di codice letterale (impostata per il dispositivo in device.letter_class, dal suo simbolo o dal gruppo prodotti del suo articolo) e indica se le loro lettere corrispondono allo schema del progetto
 Lists the dimensions on the faces of an enclosure with what they measure	Elenca le quote sulle facce di un armadio con quanto misurano
+Lists the editors for the values of properties: the keys of their properties, and whether they have a dialog or offer values	Elenca gli editor per i valori delle proprietà: le chiavi delle loro proprietà e se hanno una finestra di dialogo o offrono valori
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Elenca gli armadi con sistema, componenti (assieme), elementi per faccia e assiemi
 Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	Elenca le esportazioni (predefinite e dei plugin): nome per export, titolo, estensione del file e parametri
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	Elenca i gruppi di dispositivi fluidici (isole di valvole, gruppi trattamento aria, collettori) con i loro dispositivi nell'ordine dei posti
@@ -859,6 +862,7 @@ Mounting height above the floor in mm (default: that of the part)	Altezza di mon
 Mounting plane: its name or its number in the cabinet (1 is the first)	Piano di montaggio: il suo nome o il suo numero nell'armadio (1 è il primo)
 Mounting plate size as width and height; empty object restores the centred plate	Dimensioni della piastra di montaggio come larghezza e altezza; un oggetto vuoto ripristina la piastra centrata
 Mounting point: line (anywhere along it, default), start (left or top end), center or end of a rail; top_left to bottom_right of the face or of the front of an item; hole1, hole2 … of an item	Punto di montaggio: line (in qualsiasi posizione, predefinito), start (estremità sinistra o superiore), center o end di una guida; da top_left a bottom_right della faccia o del fronte di un elemento; hole1, hole2 … di un elemento
+Mounting sites the project uses	Siti di montaggio usati nel progetto
 Mounting size must contain a positive width and height	Le dimensioni di montaggio devono contenere larghezza e altezza positive
 Mounts an item by a pair of points: its handle comes to lie on a mounting point of a rail, of the face or of another item (list_mounting_points)	Monta un elemento con una coppia di punti: il suo punto di presa va su un punto di montaggio di una guida, della faccia o di un altro elemento (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Sposta una colonna di uno schema di marcatura prima di un'altra colonna; la marcatura esportata segue questo ordine
@@ -903,6 +907,7 @@ Name of the block	Nome del blocco
 Name of the check	Nome della verifica
 Name of the checkpoint	Nome del punto di controllo
 Name of the customer rule set to remove	Nome del set di regole del cliente da rimuovere
+Name of the editor, see list_property_editors	Nome dell'editor, vedi list_property_editors
 Name of the file with its extension (.ldt or .ies)	Nome del file con la sua estensione (.ldt o .ies)
 Name of the files without extension (placeholders {project}, {enclosure}, {face})	Nome dei file senza estensione (segnaposto {project}, {enclosure}, {face})
 Name of the frame	Nome della cornice
@@ -986,6 +991,7 @@ No plot frame named {}	Nessuna cornice di stampa denominata {}
 No plugin offers a numbering scheme {} for the kind {}	Nessun plugin offre uno schema di numerazione {} per il tipo {}
 No potential definition {}	Nessuna definizione di potenziale {}
 No project function definition {}	Nessuna definizione di funzione di progetto {}
+No property editor {}	Nessun editor di proprietà {}
 No reference drawing {}	Nessun disegno di riferimento {}
 No region with id {}	Nessuna regione con id {}
 No report definition named {}	Nessuna definizione di report con il nome {}
@@ -1124,6 +1130,7 @@ Page name (default: all pages)	Nome della pagina (predefinito: tutte le pagine)
 Page name (default: next number)	Nome pagina (predefinito: numero successivo)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Pagina della destinazione: full (predefinito) o local (numero nella sezione se entrambe le pagine sono nella stessa sezione)
 Page template (list_page_templates) instead of kind	Modello di pagina (list_page_templates) invece di kind
+Page the copies go to (default: the same page)	Pagina in cui vanno le copie (predefinito: la stessa pagina)
 Page to move it to (default: its page)	Pagina su cui spostarlo (predefinito: la sua pagina)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	La pagina {} non può assumere il tipo di pagina {}: non si basa sul tipo della sua specie ({})
 Page {} holds functions, which a graphic page type does not take: {}	La pagina {} contiene funzioni, che un tipo di pagina grafico non accetta: {}
@@ -1628,6 +1635,7 @@ The devices on the pages get the new structure too (default true)	Anche i dispos
 The drawing as DXF text	Il disegno come testo DXF
 The end: from or to	L'estremità: from o to
 The feedback (CSV with header or JSON)	Il riscontro (CSV con intestazione o JSON)
+The fields of its dialog with their values	I campi della sua finestra di dialogo con i loro valori
 The file the new revision was read from, to link instead (default: the linked file stays)	Il file da cui è stata letta la nuova revisione, da collegare al suo posto (predefinito: il file collegato resta)
 The first page number must not be negative	Il primo numero di pagina non deve essere negativo
 The format xlsx needs a path	Il formato xlsx richiede un percorso
@@ -1679,6 +1687,7 @@ The project has no library item {} of the kind {}	Il progetto non ha alcun eleme
 The project has no numbering scheme of the kind {}	Il progetto non ha uno schema di numerazione del tipo {}
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Il progetto della base di merge, come JSON di un file di progetto (nessuno: nulla era condiviso)
 The project of the other side, as the JSON of a project file	Il progetto dell'altro lato, come JSON di un file di progetto
+The property editor {} is not for {} of {}	L'editor di proprietà {} non è per {} di {}
 The reference drawing {} has no layer {}	Il disegno di riferimento {} non ha il livello {}
 The reference point of the plot has no latitude and longitude: give both	Il punto di riferimento del lotto non ha latitudine e longitudine: indicarle entrambe
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	Le regioni che contengono un punto o un simbolo, la più interna per prima, e la struttura in vigore lì
@@ -1942,7 +1951,7 @@ main (default), supplementary or functional	main (predefinito), supplementary o 
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (pollici decimali) o fraction (pollici con frazioni fino a 1/16)
 mounted, problem or open	mounted, problem o open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond o accessory
-none (default), manufacturer, product_group, structure or location of the devices	none (predefinito), manufacturer, product_group, structure o location dei dispositivi
+none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (predefinito), manufacturer, product_group, structure o location dei dispositivi, oppure la chiave di una proprietà dell'articolo o del dispositivo (part.supplier); più livelli separati da virgole, il più esterno per primo (location,manufacturer)
 numbers or letters	numbers o letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (su ganci da tetto), tilted (inclinato) o east_west (est-ovest, tetti piani); a terra: ground (su pali)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (predefinito: un numero una volta per sezione) o per_designation (&EFS/1 e &EMA/1)
