@@ -798,6 +798,7 @@ Choose a room first: floor-standing parts go on its floor.	Valitse ensin huone: 
 Choose a room first: outlets, switches and heating circuit manifolds go on its walls.	Valitse ensin tila: pistorasiat, kytkimet ja lämmityspiirien jakotukit sijoitetaan sen seinille.
 Choose a room first: wall-mounted parts go on its walls and ceiling.	Valitse ensin tila: seinäasenteiset osat sijoitetaan sen seinille ja kattoon.
 Choose a symbol in the Insert center: it gets the tag {}	Valitse symboli Lisäyskeskuksesta: se saa tunnuksen {}
+Choose an open project or a project file to copy pages from.	Valitse avoin projekti tai projektitiedosto, josta sivut kopioidaan.
 Choose another project	Valitse toinen projekti
 Choose file…	Valitse tiedosto…
 Choose folder…	Valitse kansio…
@@ -1125,6 +1126,8 @@ Copy into project and edit all {} placements	Kopioi projektiin ja muokkaa kaikki
 Copy of	Kopio projektista
 Copy of {} named	Kopio kohteesta {} nimellä
 Copy pages	Kopioi sivut
+Copy pages between projects	Kopioi sivuja projektien välillä
+Copy pages between projects…	Kopioi sivuja projektien välillä…
 Copy project	Kopioi projekti
 Copy project…	Kopioi projekti…
 Copy selected…	Kopioi valitut…
@@ -2451,6 +2454,7 @@ Legend	Selite
 Legend plates (door devices)	Nimikilvet (ovilaitteet)
 Length from the node to the device	Pituus solmusta laitteeseen
 Length inside an enclosure	Pituus kotelon sisällä
+Length known	Pituus tunnettu
 Length of a shield pigtail where there is no shield clamp	Suojavaipan punoksen pituus, jos suojavaipan kiinnitintä ei ole
 Length of the rod	Sauvan pituus
 Length of the wall; its end moves, the next wall with it	Seinän pituus; sen pää siirtyy ja seuraava seinä mukana
@@ -2511,6 +2515,7 @@ List only these pages	Luettele vain nämä sivut
 List projects	Luettele projektit
 Listening on {}	Kuuntelee osoitteessa {}
 Lists and turns only the pages of a working section; the page open is always listed	Luettelee ja selaa vain työosion sivut; avoin sivu on aina luettelossa
+Lists only the pages of a working section	Luettelee vain työosion sivut
 Lists the files that links of texts, properties and parts name by a path. Taken into the project, they are in its archives, backups and copies; the originals stay.	Listaa tiedostot, joihin tekstien, ominaisuuksien ja osien linkit viittaavat polulla. Projektiin otettuina ne sisältyvät sen arkistoihin, varmuuskopioihin ja kopioihin; alkuperäiset säilyvät.
 Lists the symbols, title blocks, plot frames, layers, schemes and other library items of the project that nothing in it refers to	Listaa projektin symbolit, nimiöt, piirustuskehykset, tasot, skeemat ja muut kirjastokohteet, joihin mikään projektissa ei viittaa
 Lists what Generate would do; nothing is changed	Listaa mitä Luo tekisi; mitään ei muuteta
@@ -3470,6 +3475,7 @@ Paste pages	Liitä sivut
 Paste pages adapted	Liitä sivut mukautettuina
 Paste pages adapted…	Liitä sivut mukautettuina…
 Paste rows	Liitä rivejä
+Paste to number later	Liitä myöhemmin numeroitavaksi
 Patches of sunlight	Auringonvalolaikut
 Path	Polku
 Path areas	Virtatiealueet
@@ -4382,6 +4388,7 @@ Settings taken over: {}	Asetukset otettiin käyttöön: {}
 Settings › Parts database switches back to it.	Kohdassa Asetukset › Osatietokanta voit vaihtaa takaisin siihen.
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Asetukset ja sitten osio rivejä ohjelman jokaiselle vaiheelle. Aaltosulkeissa olevat nimet korvataan; isoilla kirjaimilla myös teksti tulee isoilla.
 Settings…	Asetukset…
+Several are called {}: give each a name of its own first	Usealla on nimi {}: anna ensin jokaiselle oma nimi
 Several groups on one page: a group starts on a page only where this many of its rows, or all of them, fit; 0: the rows run on whatever their group	Useita ryhmiä yhdellä sivulla: ryhmä alkaa sivulla vain kohdassa, johon mahtuu vähintään näin monta sen riviä tai ne kaikki; 0: rivit jatkuvat ryhmästä riippumatta
 Several pages marked in the page list become one macro	Useat sivuluettelossa merkityt sivut muodostavat yhden makron
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Osoittimen alla on useita ikkunoita: napsauta sitä, johon objektit pudotetaan, ja vedä ne uudelleen.
@@ -4502,6 +4509,7 @@ Shows the observer in the lighting view	Näyttää tarkkailijan valaistusnäkym�
 Shows the page and the 3D view side by side in this workspace	Näyttää sivun ja 3D-näkymän rinnakkain tässä työtilassa
 Shows the page as a second page in a window of its own, to move to another monitor	Näyttää sivun toisena sivuna omassa ikkunassaan, jonka voi siirtää toiselle näytölle
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Näyttää sivun omassa ikkunassaan valintanauhan kanssa, siirrettäväksi toiselle näytölle; muokkaukset pysyvät pääikkunan tahdissa
+Shows the pages of another open project or of a project file beside those of this one; the pages chosen are copied with the structure, names and device tags you give them	Näyttää toisen avoimen projektin tai projektitiedoston sivut tämän projektin sivujen vieressä; valitut sivut kopioidaan niille antamallasi rakenteella, nimillä ja laitetunnuksilla
 Shows the pages that look different between two commits or branches, before and after	Näyttää sivut, jotka näyttävät erilaisilta kahden commitin tai haaran välillä, ennen ja jälkeen
 Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Näyttää viimeksi napsautetun paneelin (ominaisuudet, navigaattori, työkalu, …) omassa ikkunassaan, jonka voi siirtää toiselle näytölle; välilehden vetäminen ulos ikkunasta tekee saman
 Shows the project as this branch has it. The changes have to be committed, and the undo steps are those of that branch	Näyttää projektin sellaisena kuin se on tässä haarassa. Muutosten on oltava commitoituja, ja kumoamisaskeleet ovat kyseisen haaran omia
@@ -4767,7 +4775,6 @@ Synchronize	Synkronoi
 Synchronize function texts	Synkronoi toimintotekstit
 Synchronize library	Synkronoi kirjasto
 Synchronize library…	Synkronoi kirjasto…
-Synchronize project parts from database	Synkronoi projektin osat tietokannasta
 Synchronize with the master library	Synkronoi pääkirjaston kanssa
 Synchronizes the library items of the project from its master library or another project folder by their hashes and histories, with the fields each item changes: newer items are taken, older ones kept (desktop only)	Synkronoi projektin kirjastokohteet pääkirjastosta tai toisesta projektikansiosta tiivisteiden ja historian perusteella muuttuvine kenttineen: uudemmat otetaan käyttöön ja vanhemmat säilytetään (vain työpöytäversio)
 System {}: {} new, {} changed, {} unchanged, {} ambiguous	Järjestelmä {}: {} uutta, {} muuttunutta, {} muuttumatonta, {} moniselitteistä
@@ -4901,6 +4908,7 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	Avustaja haluaa muuttaa projektia: {}
 The band of 500 mm around the task area, as far as it lies in the room	500 mm:n kaista tehtäväalueen ympärillä, siltä osin kuin se on tilassa
 The block is not generated again and its pages keep the content they show now	Lohkoa ei luoda uudelleen, ja sen sivut säilyttävät nykyisen sisältönsä
+The body of {} follows from its system and size: choose the part of a maker, or change them in the panel layout	Kotelon {} runko seuraa järjestelmästä ja koosta: valitse valmistajan osa tai muuta niitä kaappiasennuksessa
 The branch at GitHub that gets the changes	GitHub-haara, johon muutokset tulevat
 The branch has the pull request #{} already, and no other one was made	Haaralla on jo pull request #{}, eikä uutta luotu
 The branch {} and the project changed the same values	Haara {} ja projekti muuttivat samoja arvoja
@@ -4963,6 +4971,7 @@ The connections are drawn with the line type and line weight of the layer, and w
 The control points of all wires, cables and tubes snap to these lines, the same on all faces of an enclosure; 0: none	Kaikkien johtojen, kaapeleiden ja putkien ohjauspisteet tarttuvat näihin viivoihin samalla tavoin kotelon kaikilla pinnoilla; 0: ei käytössä
 The conversion cannot be applied, the column is not imported: {}	Muunnosta ei voi käyttää, saraketta ei tuoda: {}
 The coordinates start from the page origin again	Koordinaatit alkavat taas sivun origosta
+The copies are inserted after page {}	Kopiot lisätään sivun {} jälkeen
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopio luodaan projektipalvelimelle tallennetusta tilasta. Muutokset, joita muut käyttäjät eivät ole vielä tallentaneet, eivät kuulu siihen. Istuntoja, lukituksia ja käyttöoikeuksia ei kopioida; alkuperäinen säilyy ennallaan.
 The copy keeps a finding that names the value until it is entered	Kopio säilyttää arvon nimeävän havainnon, kunnes se syötetään
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Viime istunnon kopiossa voi olla muutoksia, jotka puuttuvat korjatusta kansiosta: se pysyy avoinna, ja korjattu projekti avautuu omaan ikkunaansa.
@@ -5067,6 +5076,7 @@ The last changes are not in the files of the project: save it, then commit	Viime
 The last save failed: {}. Your changes are not saved on the project server.	Viimeisin tallennus epäonnistui: {}. Muutoksiasi ei ole tallennettu projektipalvelimelle.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Viimeisin tallennus epäonnistui: {}. Muutoksiasi ei ole tallennettu projektipalvelimelle; automaattinen tallennus yrittää uudelleen.
 The latest {} of {} changes	Viimeisimmät {} / {} muutoksesta
+The length entered stays: planning the routes does not write over it	Annettu pituus säilyy: reittien suunnittelu ei korvaa sitä
 The level of a building the room is on (Layout space › Buildings); it moves with the building and its level	Rakennuksen kerros, jossa tila sijaitsee (Asennustila › Rakennukset); se siirtyy rakennuksen ja kerroksen mukana
 The level whose rooms the lighting view shows, or all levels beside each other	Kerros, jonka tilat valaistusnäkymä näyttää, tai kaikki kerrokset vierekkäin
 The levels at which a value may be set: for the project, in a function definition, for a single object	Tasot, joilla arvo voidaan asettaa: projektille, toimintomäärityksessä tai yksittäiselle objektille
@@ -5182,6 +5192,7 @@ The parts folder could not be switched.	Osakansiota ei voitu vaihtaa.
 The parts folder is being read.	Osakansiota luetaan.
 The parts folders the parts database is kept in: switch, add a folder, start a new database	Osakansiot, joissa osatietokantaa säilytetään: vaihda, lisää kansio tai aloita uusi tietokanta
 The parts take the project symbols their functions name along, for projects that lack them	Osat vievät mukanaan projektin symbolit, jotka niiden toiminnot nimeävät, projekteihin, joista ne puuttuvat
+The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	Liitetyt laitteet saavat kysymysmerkilliset tunnukset (-K1?); laitteiden numerointi antaa niille numerot
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Liitetyt toiminnot säilyttävät laitetunnuksensa: ne liittyvät laitteeseen, jolla on sama tunnus, eivätkä muodosta uutta laitetta
 The picture cannot be read	Kuvaa ei voi lukea
 The plane C0 of its light distribution turns with it	Sen valonjaon taso C0 kääntyy mukana
@@ -5454,6 +5465,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Tämä sivu
 This page contains schematic content which is not evaluated on non-schematic pages.	Tämä sivu sisältää piirikaaviosisältöä, jota ei arvioida muilla kuin piirikaaviosivuilla.
 This page in the simulated state (SVG)	Tämä sivu simuloidussa tilassa (SVG)
+This place is no longer in the project	Tätä paikkaa ei enää ole projektissa
 This plugin is not started before you allow it. What it says about itself is not proven.	Tätä laajennusta ei käynnistetä, ennen kuin sallit sen. Sen itsestään antamia tietoja ei ole todistettu.
 This project folder looks like a copy of {}. Give it a new project ID?	Tämä projektikansio näyttää kopiolta kohteesta {}. Annetaanko sille uusi projektitunnus?
 This project has a stored script that is to run by itself after changes of the project:	Tässä projektissa on tallennettu skripti, joka suoritetaan automaattisesti projektin muutosten jälkeen:
@@ -5599,7 +5611,6 @@ Update to {}	Päivitä versioon {}
 Update {} changed macros	Päivitä {} muuttunutta makroa
 Updates	Päivitykset
 Updates are looked for at every start of this installation ({})	Päivityksiä haetaan tämän asennuksen jokaisella käynnistyksellä ({})
-Updates the project parts with the current database data	Päivittää projektin osat tietokannan nykyisillä tiedoilla
 Updating the 3D routing	Päivitetään 3D-reititystä
 Upgrade	Muunna
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Muunnetaanko {} tiedostomuodosta {} muotoon {}? Tallentaminen korvaa alkuperäisen: varmuuskopiota ei säilytetä.

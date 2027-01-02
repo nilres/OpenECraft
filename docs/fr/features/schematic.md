@@ -590,6 +590,12 @@ rejoignent l'appareil du même repère, une fonction principale de plus comme fo
 auxiliaire ; les câbles reçoivent dans les deux cas leurs propres repères. Commande :
 `copy_items` avec `tags` et `to_page`.
 
+*Coller, numéroter plus tard* donne aux appareils collés des repères avec un point
+d'interrogation (`-K1?`) et ne consomme aucun numéro. La numérotation des appareils avec
+*Seulement les repères avec un point d'interrogation* les numérote en une fois et laisse tous les
+autres repères. D'ici là, le contrôle `open_tags` les nomme, ainsi que les câbles avec un tel
+repère. Commandes : `copy_items` avec `tags` `later`, `renumber_devices` avec `only_open`.
+
 ## Textes
 
 Textes libres avec rotation (0 … 359°, par exemple lisibles vers le haut le long d'un

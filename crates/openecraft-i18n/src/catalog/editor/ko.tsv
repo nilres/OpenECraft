@@ -530,6 +530,7 @@ Choose a part…	부품 선택…
 Choose a revision, a checkpoint or a project file to compare the project with.	프로젝트와 비교할 개정, 체크포인트 또는 프로젝트 파일을 선택하세요.
 Choose a room first: floor-standing parts go on its floor.	먼저 방을 선택하십시오: 바닥 설치형 부품은 방 바닥에 설치합니다.
 Choose a symbol in the Insert center: it gets the tag {}	삽입 센터에서 기호를 선택하세요: 태그 {}이(가) 지정됩니다
+Choose an open project or a project file to copy pages from.	페이지를 복사할 열린 프로젝트 또는 프로젝트 파일을 선택하십시오.
 Choose another project	다른 프로젝트 선택
 Choose file…	파일 선택…
 Choose image…	이미지 선택…
@@ -725,6 +726,8 @@ Copy as a new machine	새 기계로 복사
 Copy as new	새로 복사
 Copy built-in…	기본 제공 항목 복사…
 Copy of	복사 원본
+Copy pages between projects	프로젝트 간 페이지 복사
+Copy pages between projects…	프로젝트 간 페이지 복사…
 Copy project	프로젝트 복사
 Copy project…	프로젝트 복사…
 Copy selected…	선택 항목 복사…
@@ -1671,6 +1674,7 @@ Left out when it is empty in every row	모든 행에서 비어 있으면 생략
 Legend plates (door devices)	명판(도어 장치)
 Length from the node to the device	노드에서 장치까지의 길이
 Length inside an enclosure	외함 내부 길이
+Length known	길이 알려짐
 Length of a shield pigtail where there is no shield clamp	차폐 클램프가 없는 곳의 차폐 피그테일 길이
 Length of the rod	접지봉 길이
 Length of wires that are not routed in the panel layout	패널 레이아웃에서 배선 경로가 지정되지 않은 전선의 길이
@@ -1713,6 +1717,7 @@ List only these pages	이 페이지만 목록에 표시
 List projects	프로젝트 나열
 Listening on {}	{}에서 수신 대기 중
 Lists and turns only the pages of a working section; the page open is always listed	작업 구역의 페이지만 표시하고 이동합니다. 열린 페이지는 항상 표시됩니다
+Lists only the pages of a working section	작업 구역의 페이지만 표시합니다
 Live	통전 중
 Load WASM plugin…	WASM 플러그인 불러오기…
 Load losses	부하 손실
@@ -2411,6 +2416,7 @@ Paste and keep tags	태그를 유지하여 붙여넣기
 Paste pages adapted	페이지를 조정하여 붙여넣기
 Paste pages adapted…	페이지를 조정하여 붙여넣기…
 Paste rows	행 붙여넣기
+Paste to number later	붙여넣고 나중에 번호 매기기
 Patches of sunlight	햇빛 얼룩
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	플레이트 위 케이블, 튜브 또는 전선의 경로: 모서리를 클릭하고, 두 번 클릭하거나 Enter로 완료
 Path function text	경로 기능 텍스트
@@ -3046,6 +3052,7 @@ Settings scheme (JSON)	설정 스키마(JSON)
 Settings taken over: {}	설정을 적용했습니다: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	설정 다음에 프로그램의 각 단계에 대한 줄 구역이 이어집니다. 중괄호 안의 이름은 바뀌며, 대문자로 쓰면 텍스트도 대문자가 됩니다.
 Settings…	설정…
+Several are called {}: give each a name of its own first	이름이 {}인 항목이 여러 개입니다: 먼저 각각 다른 이름을 지정하세요
 Several pages marked in the page list become one macro	페이지 목록에서 표시한 여러 페이지는 하나의 매크로가 됩니다
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	포인터 아래에 여러 창이 있습니다. 객체를 놓을 창을 클릭한 다음 다시 끌어 놓으십시오.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	포인터 아래에 여러 창이 있습니다. 페이지를 놓을 창을 클릭한 다음 페이지를 다시 끌어 놓으십시오.
@@ -3125,6 +3132,7 @@ Shows the observer in the lighting view	조명 보기에서 관찰자를 표시�
 Shows the page and the 3D view side by side in this workspace	이 작업 공간에서 페이지와 3D 보기를 나란히 표시합니다
 Shows the page as a second page in a window of its own, to move to another monitor	페이지를 두 번째 페이지로 별도 창에 표시하여 다른 모니터로 옮길 수 있습니다
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	페이지를 리본과 함께 별도 창에 표시하여 다른 모니터로 옮길 수 있습니다. 편집은 기본 창과 동기화됩니다
+Shows the pages of another open project or of a project file beside those of this one; the pages chosen are copied with the structure, names and device tags you give them	열려 있는 다른 프로젝트 또는 프로젝트 파일의 페이지를 이 프로젝트의 페이지 옆에 표시합니다. 선택한 페이지는 지정한 구조, 이름, 장치 태그로 복사됩니다
 Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	마지막으로 클릭한 패널(속성, 탐색기, 도구 등)을 별도 창에 표시하여 다른 모니터로 옮길 수 있습니다. 탭을 창 밖으로 끌어도 같습니다
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	프로젝트 서버에 저장된 속성을 표시합니다. 권한이 있고 아무도 프로젝트 데이터를 잠그지 않았으면 여기에서 변경합니다
 Shows the room in the lighting view	조명 보기에서 방을 표시합니다
@@ -3301,7 +3309,6 @@ Symbols using it keep their placed properties	이를 사용하는 심볼은 배�
 Symbols, macros, devices and unplaced functions: search, favorites, recently used	심볼, 매크로, 장치, 배치되지 않은 기능: 검색, 즐겨찾기, 최근 사용
 Synchronize	동기화
 Synchronize function texts	기능 텍스트 동기화
-Synchronize project parts from database	데이터베이스에서 프로젝트 부품 동기화
 T-connections	T 연결
 Tab	탭
 Table import failed: {}	표 가져오기 실패: {}
@@ -3382,6 +3389,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows, macOS) or for this session only; never in the settings or the project.	어시스턴트는 사용자가 연결한 AI 서비스를 사용자 자신의 키로 사용합니다. 키는 시스템 자격 증명 저장소(Windows, macOS)에 보관되거나 이 세션 동안만 유지되며, 설정이나 프로젝트에는 절대 저장되지 않습니다.
 The assistant wants to change the project: {}	어시스턴트가 프로젝트를 변경하려고 합니다: {}
 The band of 500 mm around the task area, as far as it lies in the room	작업 영역 둘레 500 mm 띠, 방 안에 있는 만큼
+The body of {} follows from its system and size: choose the part of a maker, or change them in the panel layout	{}의 본체는 시스템과 크기로 결정됩니다: 제조업체의 부품을 선택하거나 패널 레이아웃에서 변경하세요
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	브라우저가 프로젝트를 더 이상 저장할 수 없으며 다시 시도하지 않습니다. 변경 내용은 이 페이지의 메모리에만 있습니다. 페이지를 열어 두고 저장을 사용하십시오. 프로젝트가 파일로 다운로드됩니다.
 The browser keeps no settings file: the environment keeps the program default.	브라우저에는 설정 파일이 없습니다. 환경은 프로그램 기본값을 유지합니다.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	브라우저는 설정 파일을 보관하지 않습니다: 이름과 최근 프로젝트는 프로그램 기본값을 유지하고, 실행 취소 단계 수는 프로젝트 또는 프로그램 기본값에서 가져옵니다.
@@ -3404,6 +3412,7 @@ The connection runs from {} to {} now	이제 연결이 {}에서 {}(으)로 갑�
 The connection was removed at the break point	분리점의 연결을 제거했습니다
 The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	연결은 레이어의 선 종류와 선 두께로 그려지고, 전선 색상을 표시하지 않는 곳에서는 레이어의 색상으로 그려집니다. 레이어를 숨겨도 연결은 숨겨지지 않습니다
 The coordinates start from the page origin again	좌표가 다시 페이지 원점에서 시작합니다
+The copies are inserted after page {}	복사본은 페이지 {} 뒤에 삽입됩니다
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	사본은 프로젝트 서버에 저장된 상태로 만들어집니다. 다른 사용자가 아직 저장하지 않은 변경 내용은 포함되지 않습니다. 세션, 잠금 및 액세스 권한은 복사되지 않으며 원본은 그대로 유지됩니다.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	마지막 세션의 사본에는 복구된 폴더에 없는 변경 사항이 있을 수 있습니다. 사본은 열린 상태로 유지되고 복구된 프로젝트는 별도의 창에서 열립니다.
 The crossed wires get free cores of the cable in order	교차된 전선이 케이블의 빈 심선을 순서대로 받습니다
@@ -3466,6 +3475,7 @@ The key {} cannot be written in a format.	키 {}은(는) 형식에 쓸 수 없�
 The labeling scheme comes from the standard {}: copy it to change it	라벨링 스키마는 표준 {}에서 왔습니다. 변경하려면 복사하십시오
 The largest closed outline of a DXF or DWG drawing becomes the cutout	DXF 또는 DWG 도면의 가장 큰 닫힌 외곽선이 컷아웃이 됩니다
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	마지막 저장 실패: {}. 변경 내용이 프로젝트 서버에 저장되지 않았습니다. 자동 저장이 다시 시도합니다.
+The length entered stays: planning the routes does not write over it	입력한 길이는 유지됩니다: 경로 계획이 덮어쓰지 않습니다
 The level whose rooms the lighting view shows, or all levels beside each other	조명 보기가 방을 표시하는 레벨, 또는 모든 레벨을 나란히
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	구조별로 그룹화된 페이지의 레벨: 탐색기, PDF 책갈피, 목차 및 정렬. 레벨이 없으면 페이지는 전체 식별자별로 그룹화됩니다.
 The library in {} was read. It is shown once the open dialog is closed	{}의 라이브러리를 읽었습니다. 열려 있는 대화 상자를 닫으면 표시됩니다
@@ -3531,6 +3541,7 @@ The part of the placed symbol could not be assigned.	배치한 기호의 부품�
 The part picture is no longer in the symbol	부품 이미지가 더 이상 심볼에 없습니다
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	부품 데이터베이스는 모든 프로젝트가 공유합니다. 부품은 장치에 지정될 때 프로젝트로 복사됩니다.
 The parts take the project symbols their functions name along, for projects that lack them	부품은 기능이 사용하는 프로젝트 심볼을 해당 심볼이 없는 프로젝트를 위해 포함합니다
+The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	붙여넣은 장치에 물음표가 있는 태그(-K1?)가 부여됩니다. 번호는 장치 번호 지정에서 매깁니다
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	붙여넣은 기능은 장치 태그를 유지합니다. 새 장치가 되지 않고 같은 태그의 장치에 합쳐집니다
 The plane C0 of its light distribution turns with it	배광의 C0 평면이 함께 회전합니다
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	패널의 플라스틱 커버입니다. 없으면 프레임, 레일과 그 뒤의 배선이 보입니다
@@ -3696,6 +3707,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	이 페이지
 This page contains schematic content which is not evaluated on non-schematic pages.	이 페이지에는 회로도가 아닌 페이지에서는 평가되지 않는 회로도 내용이 있습니다.
 This page in the simulated state (SVG)	시뮬레이션 상태의 이 페이지(SVG)
+This place is no longer in the project	이 위치는 더 이상 프로젝트에 없습니다
 This plugin is not started before you allow it. What it says about itself is not proven.	이 플러그인은 허용하기 전에는 시작되지 않습니다. 플러그인이 자신에 대해 밝힌 내용은 증명되지 않았습니다.
 This project folder looks like a copy of {}. Give it a new project ID?	이 프로젝트 폴더는 {}의 복사본으로 보입니다. 새 프로젝트 ID를 부여할까요?
 This project has changed since the check	검사 이후 이 프로젝트가 변경되었습니다
@@ -3796,7 +3808,6 @@ Update scheme	업데이트 스키마
 Update {} changed macros	변경된 매크로 {}개 업데이트
 Updates	업데이트
 Updates are looked for at every start of this installation ({})	이 설치는 시작할 때마다 업데이트를 확인합니다({})
-Updates the project parts with the current database data	현재 데이터베이스 데이터로 프로젝트 부품을 업데이트합니다
 Upgrade	변환
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	{}을(를) 파일 형식 {}에서 {}(으)로 변환하시겠습니까? 저장하면 원본을 덮어씁니다: 백업이 보관되지 않습니다.
 Upgrade {} from file format {} to {}? The original is kept as {}.	{}을(를) 파일 형식 {}에서 {}(으)로 변환하시겠습니까? 원본은 {}(으)로 보관됩니다.

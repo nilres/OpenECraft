@@ -456,6 +456,7 @@ fn plan(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                     "extra_m": c.extra.map(|m| (f64::from(m) * 100.0).round() / 100.0),
                     "length_m": r1(c.length),
                     "cut_m": c.cut,
+                    "known_m": c.known,
                     "diameter_mm": r1(c.diameter),
                     "shielded": c.shielded,
                     "routed": c.routed(),
