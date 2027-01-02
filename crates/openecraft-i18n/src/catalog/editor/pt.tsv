@@ -4358,3 +4358,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista de tubos / tubulações
 🔎 Data portal	🔎 Portal de dados
 🗄 Parts database	🗄 Banco de dados de peças
+Collect connections	Reunir conexões
+Connections added to the cable: {}.	Conexões adicionadas ao cabo: {}.
+No connection fits a free core of the cable.	Nenhuma conexão serve a um condutor livre do cabo.
+There is no other connection between the devices of the cable.	Não há outra conexão entre os dispositivos do cabo.
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Fios sem cabo entre os mesmos dispositivos deste cabo recebem os condutores livres dele, cada um o que lhe serve

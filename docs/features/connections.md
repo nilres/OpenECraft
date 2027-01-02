@@ -77,6 +77,12 @@ states it too. A core without a cross-section is no answer to a connection that 
 Connections that fit stay; *Reassign all cores* takes them anew in the order of the drawing. What no
 core fits stays where it is and is named. Spare cores are left free.
 
+**Collect connections** in the same menu finds the wires beside a cable: connections on no cable, in no
+harness and no jumper, that run between the same two devices as a drawn connection of the cable. Each gets
+a free core that fits by the rules above; the connections the cable has stay on their cores. A connection
+that no free core fits stays a single wire and is named. It is one undo step, and one connection is taken
+off again by choosing *No connection* at its core.
+
 A line drawn by hand without a part numbers the cores of its new cable. With a *Standard cable* in *Connections ›
 Wire crossings…* (`standard_cable --part GEN.CBL-5G2.5`) the connections it crosses get those cores of that cable that
 fit them, with its cross-section; the new cable has only these cores and takes neither the part nor its type. A

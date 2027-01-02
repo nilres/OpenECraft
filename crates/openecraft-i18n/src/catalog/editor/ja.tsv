@@ -4228,3 +4228,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 チューブ / 配管リスト
 🔎 Data portal	🔎 データポータル
 🗄 Parts database	🗄 部品データベース
+Collect connections	接続を集める
+Connections added to the cable: {}.	ケーブルに追加した接続: {}。
+No connection fits a free core of the cable.	ケーブルの空き芯線に合う接続はありません。
+There is no other connection between the devices of the cable.	このケーブルの機器の間に他の接続はありません。
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	このケーブルと同じ機器の間にあるケーブルなしの電線に、合う空き芯線を割り当てます

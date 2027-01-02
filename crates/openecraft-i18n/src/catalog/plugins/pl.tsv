@@ -1974,3 +1974,8 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {}: part {} is discontinued	{}: artykuł {} jest wycofany
 {}: part {} is discontinued, successor {}	{}: artykuł {} jest wycofany, następca {}
 {}: the program to run is missing	{}: brak programu do uruchomienia
+Connection {} is on a cable or does not run between the devices of cable {}	Połączenie {} jest na kablu lub nie biegnie między urządzeniami kabla {}
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	Znajduje połączenia bez kabla biegnące między tymi samymi urządzeniami co narysowane połączenia kabla i umieszcza każde na pasującej wolnej żyle według reguł reassign_cores. Połączenia kabla pozostają na swoich żyłach. Podaje połączenia, do których nie pasuje żadna wolna żyła; pozostają pojedynczymi przewodami
+Only list the connections and their cores, change nothing	Tylko wyświetlić połączenia i ich żyły, nic nie zmieniać
+Only these of the connections found, keys separated by spaces; without it all of them	Tylko te ze znalezionych połączeń, klucze rozdzielone spacjami; bez podania wszystkie
+{}: none of its connections is drawn yet, so its devices are not known	{}: żadne z jego połączeń nie jest jeszcze narysowane, więc jego urządzenia nie są znane

@@ -4357,3 +4357,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Список труб / трубок
 🔎 Data portal	🔎 Портал данных
 🗄 Parts database	🗄 База данных изделий
+Collect connections	Собрать соединения
+Connections added to the cable: {}.	Добавлено соединений в кабель: {}.
+No connection fits a free core of the cable.	Ни одно соединение не подходит к свободной жиле кабеля.
+There is no other connection between the devices of the cable.	Других соединений между устройствами кабеля нет.
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Провода без кабеля между теми же устройствами, что и у этого кабеля, получают его свободные жилы, каждый подходящую

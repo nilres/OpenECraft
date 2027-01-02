@@ -82,6 +82,12 @@ conducteur sans section ne répond pas à une liaison qui en demande une. Les li
 restent ; *Réaffecter tous les conducteurs* les reprend dans l'ordre du dessin. Ce à quoi rien ne
 convient reste où il est et est nommé. Les conducteurs de réserve restent libres.
 
+**Collecter les liaisons** dans le même menu trouve les fils à côté d'un câble : les liaisons qui ne sont sur
+aucun câble, dans aucun faisceau et ne sont pas des ponts, et qui relient les deux mêmes appareils qu'une
+liaison dessinée du câble. Chacune reçoit un conducteur libre qui convient selon les règles ci-dessus ; les
+liaisons du câble restent sur leurs conducteurs. Une liaison à laquelle aucun conducteur libre ne convient reste
+un fil simple et est nommée. C'est une seule étape d'annulation, et *Aucune liaison* au conducteur en retire une.
+
 Une ligne tracée à la main sans article numérote les conducteurs de son nouveau câble. Avec un *Câble standard* dans
 *Liaisons › Croisements de fils…* (`standard_cable --part GEN.CBL-5G2.5`), les liaisons croisées reçoivent les conducteurs de ce câble
 qui leur conviennent, avec sa section ; le nouveau câble n'a que ces conducteurs et ne reprend ni l'article ni son type.

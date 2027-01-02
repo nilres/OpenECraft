@@ -4357,3 +4357,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Listă de tuburi / conducte
 🔎 Data portal	🔎 Portal de date
 🗄 Parts database	🗄 Bază de date de articole
+Collect connections	Colectează conexiunile
+Connections added to the cable: {}.	Conexiuni adăugate la cablu: {}.
+No connection fits a free core of the cable.	Nicio conexiune nu se potrivește unui conductor liber al cablului.
+There is no other connection between the devices of the cable.	Nu există altă conexiune între aparatele cablului.
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Firele fără cablu dintre aceleași aparate ca acest cablu primesc conductoarele lui libere, fiecare unul potrivit

@@ -1970,3 +1970,8 @@ z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei 
 {}: part {} is discontinued	{}: articolul {} este scos din fabricație
 {}: part {} is discontinued, successor {}	{}: articolul {} este scos din fabricație, succesor {}
 {}: the program to run is missing	{}: lipsește programul de executat
+Connection {} is on a cable or does not run between the devices of cable {}	Conexiunea {} este pe un cablu sau nu leagă aparatele cablului {}
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	Găsește conexiunile fără cablu dintre aceleași aparate ca și conexiunile desenate ale unui cablu și pune fiecare pe un conductor liber potrivit după regulile reassign_cores. Conexiunile cablului rămân pe conductoarele lor. Indică conexiunile pentru care niciun conductor liber nu se potrivește, care rămân fire simple
+Only list the connections and their cores, change nothing	Doar listează conexiunile și conductoarele lor, nu modifică nimic
+Only these of the connections found, keys separated by spaces; without it all of them	Doar acestea dintre conexiunile găsite, chei separate prin spații; fără indicare, toate
+{}: none of its connections is drawn yet, so its devices are not known	{}: niciuna dintre conexiunile sale nu este desenată încă, deci aparatele sale nu sunt cunoscute

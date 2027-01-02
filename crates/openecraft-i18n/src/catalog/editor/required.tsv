@@ -6560,3 +6560,8 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rohr- / Schlauchmaterialliste	📊 Liste des tubes / tuyauteries	📊 Lista de tubos / tuberías
 🔎 Data portal	🔎 Data Portal	🔎 Portail de données	🔎 Portal de datos
 🗄 Parts database	🗄 Artikeldatenbank	🗄 Base d'articles	🗄 Base de datos de artículos
+Collect connections	Verbindungen einsammeln	Collecter les liaisons	Recopilar conexiones
+Connections added to the cable: {}.	Dem Kabel hinzugefügte Verbindungen: {}.	Liaisons ajoutées au câble : {}.	Conexiones añadidas al cable: {}.
+No connection fits a free core of the cable.	Keine Verbindung passt zu einer freien Ader des Kabels.	Aucune liaison ne convient à un conducteur libre du câble.	Ninguna conexión encaja con un conductor libre del cable.
+There is no other connection between the devices of the cable.	Es gibt keine weitere Verbindung zwischen den Geräten des Kabels.	Il n'y a pas d'autre liaison entre les appareils du câble.	No hay otra conexión entre los aparatos del cable.
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Drähte ohne Kabel zwischen denselben Geräten wie dieses Kabel erhalten seine freien Adern, jeweils eine passende	Les fils sans câble entre les mêmes appareils que ce câble reçoivent ses conducteurs libres, chacun un qui convient	Los hilos sin cable entre los mismos aparatos que este cable reciben sus conductores libres, cada uno el que le sirva

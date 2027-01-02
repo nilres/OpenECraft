@@ -1068,7 +1068,7 @@ conexiones cruzadas, sin su artículo ni su tipo.
 `generate_lines` crea,
 para cada par de dispositivos cuyas conexiones no
 tienen cable, un cable con la siguiente identificación libre y un conductor por conexión (las
-`connections` dadas, si no las que unen dispositivos de ubicaciones distintas y no están en ningún mazo), con `dry_run`. La
+`connections` dadas, si no las que unen dispositivos de ubicaciones distintas y no están en ningún mazo), con `dry_run`. `collect_cable_connections` (`cable`, `connections`, `dry_run`) pone las conexiones sin cable entre los mismos aparatos que las dibujadas del cable en sus conductores libres según las mismas reglas: `collected` con el conductor de cada una, `not_fitting` como arriba. La
 comprobación `core_count_mismatch` informa de un cable cuyo número de conductores difiere de los
 que nombra su artículo.
 Una línea agrupa un medio (`media` de `add_cable` y `set_cable`: `cable`, `conduit`, `pipe`, `hose` o

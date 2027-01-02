@@ -4223,3 +4223,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 튜브 / 배관 목록
 🔎 Data portal	🔎 데이터 포털
 🗄 Parts database	🗄 부품 데이터베이스
+Collect connections	연결 모으기
+Connections added to the cable: {}.	케이블에 추가된 연결: {}.
+No connection fits a free core of the cable.	케이블의 빈 심선에 맞는 연결이 없습니다.
+There is no other connection between the devices of the cable.	케이블의 장치 사이에 다른 연결이 없습니다.
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	이 케이블과 같은 장치 사이에 있고 케이블에 속하지 않은 전선이 맞는 빈 심선을 받습니다

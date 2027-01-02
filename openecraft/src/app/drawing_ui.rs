@@ -183,8 +183,12 @@ impl App {
         }
         if let Some((name, args)) = out.command {
             let answer = self.named_step(ctx, name, args);
-            if let Some(answer) = answer.filter(|_| name == "reassign_cores") {
-                let text = openecraft_panes::app::cables_pane::reassigned(&self.session.prj, &self.session.analysis.connections, &answer);
+            let text = answer.and_then(|answer| match name {
+                "reassign_cores" => Some(openecraft_panes::app::cables_pane::reassigned(&self.session.prj, &self.session.analysis.connections, &answer)),
+                "collect_cable_connections" => Some(openecraft_panes::app::cables_pane::collected(&self.session.prj, &self.session.analysis.connections, &answer)),
+                _ => None,
+            });
+            if let Some(text) = text {
                 self.notify(ctx, text);
             }
         }

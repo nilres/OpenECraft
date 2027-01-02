@@ -4367,3 +4367,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista rur / przewodów rurowych
 🔎 Data portal	🔎 Portal danych
 🗄 Parts database	🗄 Baza danych artykułów
+Collect connections	Zbierz połączenia
+Connections added to the cable: {}.	Połączenia dodane do kabla: {}.
+No connection fits a free core of the cable.	Żadne połączenie nie pasuje do wolnej żyły kabla.
+There is no other connection between the devices of the cable.	Nie ma innego połączenia między urządzeniami kabla.
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Przewody bez kabla między tymi samymi urządzeniami co ten kabel otrzymują jego wolne żyły, każdy pasującą

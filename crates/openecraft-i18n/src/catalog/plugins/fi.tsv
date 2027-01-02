@@ -3669,3 +3669,8 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {}: part {} is discontinued, successor {}	{}: osa {} on poistunut valikoimasta, seuraaja {}
 {}: the program to run is missing	{}: suoritettava ohjelma puuttuu
 {}: {} is none of 60, 75 and 90 °C	{}: {} ei ole mikään arvoista 60, 75 tai 90 °C
+Connection {} is on a cable or does not run between the devices of cable {}	Liitäntä {} on kaapelissa tai ei kulje kaapelin {} laitteiden välillä
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	Etsii kaapelittomat liitännät, jotka kulkevat samojen laitteiden välillä kuin kaapelin piirretyt liitännät, ja asettaa kunkin sopivaan vapaaseen johtimeen komennon reassign_cores sääntöjen mukaan. Kaapelin liitännät pysyvät johtimissaan. Nimeää liitännät, joihin mikään vapaa johdin ei sovi; ne jäävät yksittäisiksi johdoiksi
+Only list the connections and their cores, change nothing	Luettele vain liitännät ja niiden johtimet, älä muuta mitään
+Only these of the connections found, keys separated by spaces; without it all of them	Vain nämä löydetyistä liitännöistä, avaimet välilyönnein erotettuina; ilman arvoa kaikki
+{}: none of its connections is drawn yet, so its devices are not known	{}: yhtään sen liitännöistä ei ole vielä piirretty, joten sen laitteita ei tunneta

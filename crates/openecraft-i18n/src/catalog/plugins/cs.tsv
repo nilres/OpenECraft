@@ -1971,3 +1971,8 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {}: part {} is discontinued	{}: výroba artiklu {} je ukončena
 {}: part {} is discontinued, successor {}	{}: výroba artiklu {} je ukončena, nástupce {}
 {}: the program to run is missing	{}: chybí program ke spuštění
+Connection {} is on a cable or does not run between the devices of cable {}	Spojení {} je na kabelu nebo nevede mezi přístroji kabelu {}
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	Najde spojení bez kabelu, která vedou mezi stejnými přístroji jako nakreslená spojení kabelu, a každé umístí na vhodnou volnou žílu podle pravidel reassign_cores. Spojení kabelu zůstávají na svých žílách. Uvede spojení, pro která se nehodí žádná volná žíla; zůstávají jednotlivými vodiči
+Only list the connections and their cores, change nothing	Pouze vypsat spojení a jejich žíly, nic neměnit
+Only these of the connections found, keys separated by spaces; without it all of them	Pouze tato z nalezených spojení, klíče oddělené mezerami; bez zadání všechna
+{}: none of its connections is drawn yet, so its devices are not known	{}: žádné z jeho spojení zatím není nakresleno, jeho přístroje proto nejsou známy

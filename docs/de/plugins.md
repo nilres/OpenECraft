@@ -1070,7 +1070,7 @@ Verbindungen gibt, ohne seinen Artikel und Typ.
 `generate_lines` erzeugt für jedes
 Gerätepaar, dessen Verbindungen kein Kabel haben,
 ein Kabel mit dem nächsten freien BMK und einer Ader je Verbindung (die angegebenen
-`connections`, sonst die zwischen Geräten verschiedener Einbauorte, die in keinem Kabelbaum sind), mit `dry_run`. Die Prüfung
+`connections`, sonst die zwischen Geräten verschiedener Einbauorte, die in keinem Kabelbaum sind), mit `dry_run`. `collect_cable_connections` (`cable`, `connections`, `dry_run`) legt die Verbindungen ohne Kabel, die zwischen denselben Geräten verlaufen wie die gezeichneten des Kabels, nach denselben Regeln auf seine freien Adern: `collected` mit der Ader jeder Verbindung, `not_fitting` wie oben. Die Prüfung
 `core_count_mismatch` meldet ein Kabel, dessen Aderzahl von den Adern seines Artikels abweicht.
 Eine Leitung bündelt ein Medium (`media` von `add_cable` und `set_cable`: `cable`, `conduit`, `pipe`, `hose`
 oder `busbar`). Die Adern einer Rohr- oder Schlauchleitung führen Schläuche, über den `key` von `list_hoses`,

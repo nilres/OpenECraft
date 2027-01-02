@@ -4498,3 +4498,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Tüp / boru listesi
 🔎 Data portal	🔎 Veri portalı
 🗄 Parts database	🗄 Parça veritabanı
+Collect connections	Bağlantıları topla
+Connections added to the cable: {}.	Kabloya eklenen bağlantılar: {}.
+No connection fits a free core of the cable.	Hiçbir bağlantı kablonun boş bir damarına uymuyor.
+There is no other connection between the devices of the cable.	Kablonun cihazları arasında başka bağlantı yok.
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Bu kabloyla aynı cihazlar arasındaki kablosuz teller onun boş damarlarını alır, her biri uygun olanı

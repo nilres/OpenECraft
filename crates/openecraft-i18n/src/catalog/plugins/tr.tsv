@@ -2061,3 +2061,8 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {}: part {} is discontinued	{}: {} parçasının üretimi durduruldu
 {}: part {} is discontinued, successor {}	{}: {} parçasının üretimi durduruldu, halefi {}
 {}: the program to run is missing	{}: çalıştırılacak program eksik
+Connection {} is on a cable or does not run between the devices of cable {}	{} bağlantısı bir kabloda veya {} kablosunun cihazları arasında değil
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	Bir kablonun çizilmiş bağlantılarıyla aynı cihazlar arasında olan, kabloda olmayan bağlantıları bulur ve her birini reassign_cores kurallarına göre uygun boş bir damara koyar. Kablonun bağlantıları damarlarında kalır. Hiçbir boş damarın uymadığı bağlantıları belirtir; bunlar tek tel olarak kalır
+Only list the connections and their cores, change nothing	Yalnızca bağlantıları ve damarlarını listele, hiçbir şeyi değiştirme
+Only these of the connections found, keys separated by spaces; without it all of them	Bulunan bağlantılardan yalnızca bunlar, boşlukla ayrılmış anahtarlar; belirtilmezse tümü
+{}: none of its connections is drawn yet, so its devices are not known	{}: bağlantılarından hiçbiri henüz çizilmedi, bu nedenle cihazları bilinmiyor

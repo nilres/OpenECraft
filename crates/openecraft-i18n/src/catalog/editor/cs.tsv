@@ -4358,3 +4358,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Seznam trubek / potrubí
 🔎 Data portal	🔎 Datový portál
 🗄 Parts database	🗄 Databáze artiklů
+Collect connections	Shromáždit spojení
+Connections added to the cable: {}.	Spojení přidaná ke kabelu: {}.
+No connection fits a free core of the cable.	Žádné spojení se nehodí na volnou žílu kabelu.
+There is no other connection between the devices of the cable.	Mezi přístroji kabelu není žádné další spojení.
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Vodiče bez kabelu mezi stejnými přístroji jako tento kabel dostanou jeho volné žíly, každý vhodnou

@@ -1971,3 +1971,8 @@ z of the foot of the rod in the floor plan of the building, mm	z do pé da haste
 {}: part {} is discontinued	{}: a peça {} foi descontinuada
 {}: part {} is discontinued, successor {}	{}: a peça {} foi descontinuada, sucessora {}
 {}: the program to run is missing	{}: o programa a executar está ausente
+Connection {} is on a cable or does not run between the devices of cable {}	A conexão {} está em um cabo ou não liga os dispositivos do cabo {}
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	Encontra as conexões sem cabo entre os mesmos dispositivos que as conexões desenhadas de um cabo e coloca cada uma em um condutor livre adequado segundo as regras de reassign_cores. As conexões do cabo permanecem nos seus condutores. Indica as conexões para as quais nenhum condutor livre serve, que continuam fios simples
+Only list the connections and their cores, change nothing	Apenas listar as conexões e seus condutores, nada alterar
+Only these of the connections found, keys separated by spaces; without it all of them	Apenas estas das conexões encontradas, chaves separadas por espaços; sem indicação, todas
+{}: none of its connections is drawn yet, so its devices are not known	{}: nenhuma das suas conexões está desenhada ainda, por isso os seus dispositivos não são conhecidos

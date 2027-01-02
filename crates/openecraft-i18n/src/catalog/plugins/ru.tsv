@@ -1970,3 +1970,8 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {}: part {} is discontinued	{}: изделие {} снято с производства
 {}: part {} is discontinued, successor {}	{}: изделие {} снято с производства, преемник {}
 {}: the program to run is missing	{}: отсутствует запускаемая программа
+Connection {} is on a cable or does not run between the devices of cable {}	Соединение {} находится на кабеле или не связывает устройства кабеля {}
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	Находит соединения без кабеля между теми же устройствами, что и начерченные соединения кабеля, и помещает каждое на подходящую свободную жилу по правилам reassign_cores. Соединения кабеля остаются на своих жилах. Называет соединения, для которых нет подходящей свободной жилы; они остаются отдельными проводами
+Only list the connections and their cores, change nothing	Только вывести соединения и их жилы, ничего не менять
+Only these of the connections found, keys separated by spaces; without it all of them	Только эти из найденных соединений, ключи через пробел; без указания все
+{}: none of its connections is drawn yet, so its devices are not known	{}: ни одно из его соединений ещё не начерчено, поэтому его устройства неизвестны

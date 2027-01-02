@@ -1944,3 +1944,8 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {}: part {} is discontinued	{}：部件 {} 已停产
 {}: part {} is discontinued, successor {}	{}：部件 {} 已停产，后续产品 {}
 {}: the program to run is missing	{}：缺少要运行的程序
+Connection {} is on a cable or does not run between the devices of cable {}	连接 {} 已在电缆上，或不在电缆 {} 的设备之间
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	查找与电缆已绘制连接位于相同设备之间且不属于电缆的连接，并按 reassign_cores 的规则将每个连接放到合适的空闲线芯上。电缆已有的连接保留在其线芯上。列出没有合适空闲线芯的连接，它们仍为单根导线
+Only list the connections and their cores, change nothing	仅列出连接及其线芯，不做任何更改
+Only these of the connections found, keys separated by spaces; without it all of them	仅限找到的连接中的这些，键以空格分隔；不指定时为全部
+{}: none of its connections is drawn yet, so its devices are not known	{}：其连接尚未绘制，因此其设备未知

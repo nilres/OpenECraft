@@ -1971,3 +1971,8 @@ z of the foot of the rod in the floor plan of the building, mm	z for stangens fo
 {}: part {} is discontinued	{}: artikel {} er udgået
 {}: part {} is discontinued, successor {}	{}: artikel {} er udgået, efterfølger {}
 {}: the program to run is missing	{}: programmet, der skal køres, mangler
+Connection {} is on a cable or does not run between the devices of cable {}	Forbindelsen {} er på et kabel eller går ikke mellem apparaterne for kabel {}
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	Finder forbindelser uden kabel, der går mellem de samme apparater som et kabels tegnede forbindelser, og lægger hver på en fri leder, der passer efter reglerne for reassign_cores. Kablets forbindelser bliver på deres ledere. Angiver de forbindelser, som ingen fri leder passer til; de forbliver enkelte ledninger
+Only list the connections and their cores, change nothing	Vis kun forbindelserne og deres ledere, ændr intet
+Only these of the connections found, keys separated by spaces; without it all of them	Kun disse af de fundne forbindelser, nøgler adskilt med mellemrum; uden angivelse alle
+{}: none of its connections is drawn yet, so its devices are not known	{}: ingen af dets forbindelser er tegnet endnu, så dets apparater er ikke kendt

@@ -4362,3 +4362,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rör- / slanglista
 🔎 Data portal	🔎 Dataportal
 🗄 Parts database	🗄 Artikeldatabas
+Collect connections	Samla förbindningar
+Connections added to the cable: {}.	Förbindningar som lagts till kabeln: {}.
+No connection fits a free core of the cable.	Ingen förbindning passar en ledig ledare i kabeln.
+There is no other connection between the devices of the cable.	Det finns ingen annan förbindning mellan kabelns apparater.
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Trådar utan kabel mellan samma apparater som denna kabel får dess lediga ledare, var och en en som passar

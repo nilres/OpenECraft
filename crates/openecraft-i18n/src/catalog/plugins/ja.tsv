@@ -1944,3 +1944,8 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {}: part {} is discontinued	{}: 部品 {} は生産終了です
 {}: part {} is discontinued, successor {}	{}: 部品 {} は生産終了です。後継品 {}
 {}: the program to run is missing	{}: 実行するプログラムがありません
+Connection {} is on a cable or does not run between the devices of cable {}	接続 {} はケーブル上にあるか、ケーブル {} の機器の間にありません
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	ケーブルの作図済みの接続と同じ機器の間にある、ケーブルなしの接続を見つけ、reassign_cores の規則に従って合う空き芯線に割り当てます。ケーブルの接続はその芯線のままです。合う空き芯線がない接続を示します。それらは単独の電線のままです
+Only list the connections and their cores, change nothing	接続とその芯線を一覧表示するだけで、何も変更しない
+Only these of the connections found, keys separated by spaces; without it all of them	見つかった接続のうちこれらのみ、キーは空白区切り。指定なしはすべて
+{}: none of its connections is drawn yet, so its devices are not known	{}: 接続がまだ 1 つも作図されていないため、機器が分かりません

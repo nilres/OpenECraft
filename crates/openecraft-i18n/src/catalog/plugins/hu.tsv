@@ -1970,3 +1970,8 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {}: part {} is discontinued	{}: a(z) {} alkatrész megszűnt
 {}: part {} is discontinued, successor {}	{}: a(z) {} alkatrész megszűnt, utódja: {}
 {}: the program to run is missing	{}: hiányzik a futtatandó program
+Connection {} is on a cable or does not run between the devices of cable {}	A(z) {} kapcsolat kábelen van, vagy nem a(z) {} kábel készülékei között fut
+Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires	Megkeresi a kábel nélküli kapcsolatokat, amelyek ugyanazon készülékek között futnak, mint egy kábel megrajzolt kapcsolatai, és mindegyiket megfelelő szabad érre teszi a reassign_cores szabályai szerint. A kábel kapcsolatai az ereiken maradnak. Megnevezi azokat, amelyekhez nincs megfelelő szabad ér; ezek önálló vezetékek maradnak
+Only list the connections and their cores, change nothing	Csak a kapcsolatok és ereik felsorolása, semmi sem változik
+Only these of the connections found, keys separated by spaces; without it all of them	Csak ezek a megtalált kapcsolatok közül, kulcsok szóközzel elválasztva; megadás nélkül mind
+{}: none of its connections is drawn yet, so its devices are not known	{}: egyik kapcsolata sincs még megrajzolva, ezért a készülékei nem ismertek

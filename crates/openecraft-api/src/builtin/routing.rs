@@ -442,6 +442,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: reassign_cores,
     },
     CtxSpec {
+        name: "collect_cable_connections",
+        help: tr_const!("Finds the connections on no cable that run between the same devices as the drawn connections of a cable and puts each on a free core that fits by the rules of reassign_cores. The connections the cable has stay on their cores. Names the connections no free core fits, which stay single wires"),
+        params: &[
+            param("cable", Kind::Str, tr_const!("Cable tag")),
+            optional("connections", Kind::Str, tr_const!("Only these of the connections found, keys separated by spaces; without it all of them")),
+            optional("dry_run", Kind::Bool, tr_const!("Only list the connections and their cores, change nothing")),
+        ],
+        run: collect_cable_connections,
+    },
+    CtxSpec {
         name: "set_core_spare",
         help: tr_const!("Marks a core of a cable as spare (reserved, not used) or clears the mark"),
         params: &[
@@ -1938,23 +1948,76 @@ fn reassign_cores(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             return Err(released.refuse());
         }
     }
-    let why = |m| match m {
-        core_rules::Misfit::Kind => "kind",
-        core_rules::Misfit::Color => "color",
-        core_rules::Misfit::CrossSection => "cross_section",
-        core_rules::Misfit::NoneFree => "none_free",
-    };
     let answer = json!({
         "cable": tag,
         "moved": plan.iter().filter(|p| p.moves()).map(|p| json!({ "connection": p.key.to_string(), "from": p.was, "core": p.core })).collect::<Vec<_>>(),
         "kept": plan.iter().filter(|p| !p.moves() && p.misfit.is_none()).count(),
-        "not_fitting": plan.iter().filter_map(|p| Some(json!({ "connection": p.key.to_string(), "core": p.core, "reason": why(p.misfit?) }))).collect::<Vec<_>>(),
+        "not_fitting": not_fitting(&plan),
     });
     if !moves || a.flag("dry_run") {
         return Ok(answer);
     }
     ctx.edit(|prj| {
         core_rules::apply(prj, &tag, &plan);
+        Ok(answer)
+    })
+}
+
+/// The connections of `plan` on no core that fits, with the reason.
+fn not_fitting(plan: &[core_rules::Place]) -> Vec<Value> {
+    let why = |m| match m {
+        core_rules::Misfit::Kind => "kind",
+        core_rules::Misfit::Color => "color",
+        core_rules::Misfit::CrossSection => "cross_section",
+        core_rules::Misfit::NoneFree => "none_free",
+    };
+    plan.iter().filter_map(|p| Some(json!({ "connection": p.key.to_string(), "core": p.core, "reason": why(p.misfit?) }))).collect()
+}
+
+fn collect_cable_connections(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let tag = a.req("cable").to_string();
+    let cable = &prj.cables[cable_index(prj, &tag)?];
+    if cable.media.is_fluid() {
+        return Err(tr_fmt!("Line {} carries hoses, not connections", tag));
+    }
+    let conns = drawn(prj);
+    if !conns.iter().any(|c| c.cable == tag) {
+        return Err(tr_fmt!("{}: none of its connections is drawn yet, so its devices are not known", tag));
+    }
+    let mut found = core_rules::alongside(prj, &conns, &tag);
+    if let Some(only) = a.str("connections").map(str::trim).filter(|t| !t.is_empty()) {
+        let mut keys = BTreeSet::new();
+        for text in only.split_whitespace() {
+            let key = drawn_key(&conns, text)?;
+            if !found.contains(&key) {
+                return Err(tr_fmt!("Connection {} is on a cable or does not run between the devices of cable {}", key, tag));
+            }
+            keys.insert(key);
+        }
+        found.retain(|k| keys.contains(k));
+    }
+    let plan = core_rules::plan_new(prj, &conns, &tag, &found);
+    let joining: Vec<&core_rules::Place> = plan.iter().filter(|p| p.moves()).collect();
+    let answer = json!({
+        "cable": tag,
+        "collected": joining.iter().map(|p| json!({ "connection": p.key.to_string(), "core": p.core })).collect::<Vec<_>>(),
+        "not_fitting": not_fitting(&plan),
+    });
+    if joining.is_empty() || a.flag("dry_run") {
+        return Ok(answer);
+    }
+    // Its pages, and those of the wires that become its cores.
+    let mut released = openecraft_core::ops::cable_released(prj, cable.id);
+    if released.is_empty() {
+        let pages = conns.iter().filter(|c| joining.iter().any(|p| p.key == c.key)).flat_map(|c| [c.a.page, c.b.page].into_iter().chain(c.wires.iter().map(|w| w.0)));
+        released = openecraft_core::model::released::Refusal::of(prj, pages.map(|i| prj.pages[i].id));
+    }
+    if !released.is_empty() {
+        return Err(released.refuse());
+    }
+    ctx.edit(|prj| {
+        core_rules::apply_new(prj, &conns, &tag, &plan);
         Ok(answer)
     })
 }

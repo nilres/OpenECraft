@@ -1022,7 +1022,7 @@ crosses, without its part and type.
 `generate_lines` makes a cable with the
 next free tag and one core per connection for each pair of devices whose connections have no
 cable (the `connections` given, else those between devices of different locations that are in no harness), with
-`dry_run`. The check `core_count_mismatch` reports a cable whose number of cores differs from
+`dry_run`. `collect_cable_connections` (`cable`, `connections`, `dry_run`) puts the connections on no cable that run between the same devices as the drawn ones of the cable on its free cores by the same rules: `collected` with the core of each, `not_fitting` as above. The check `core_count_mismatch` reports a cable whose number of cores differs from
 the cores its part names.
 A line bundles one medium (`media` of `add_cable` and `set_cable`: `cable`, `conduit`, `pipe`, `hose` or
 `busbar`). The cores of a pipe or hose line carry hoses, by the `key` of `list_hoses`, and refuse an electrical

@@ -6295,3 +6295,8 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Putki- / putkistoluettelo
 🔎 Data portal	🔎 Dataportaali
 🗄 Parts database	🗄 Osatietokanta
+Collect connections	Kerää liitännät
+Connections added to the cable: {}.	Kaapeliin lisätyt liitännät: {}.
+No connection fits a free core of the cable.	Mikään liitäntä ei sovi kaapelin vapaaseen johtimeen.
+There is no other connection between the devices of the cable.	Kaapelin laitteiden välillä ei ole muita liitäntöjä.
+Wires on no cable between the same devices as this cable get its free cores, each one that fits	Kaapelittomat johdot samojen laitteiden välillä kuin tämä kaapeli saavat sen vapaat johtimet, kukin sopivan

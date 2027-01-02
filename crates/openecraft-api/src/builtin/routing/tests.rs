@@ -250,6 +250,8 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("assign_core", json!({ "cable": "-W1", "core": "BK" }));
     c.step("reassign_cores", json!({ "cable": "-W1" }));
     c.step("standard_cable", json!({ "part": "GEN.CBL-5G2.5" }));
+    c.prj = a_wire_beside_the_cable();
+    c.step("collect_cable_connections", json!({ "cable": "-W1" }));
     c.covers(CTX_COMMANDS);
 }
 
@@ -1591,4 +1593,38 @@ fn a_drawn_line_takes_the_cores_of_the_standard_cable() {
     let cable = s.project().unwrap().cable(done["cable"].as_str().unwrap()).unwrap().clone();
     assert_eq!((cable.part.as_str(), cable.cable_type.as_str(), cable.cross_section.as_str(), cable.core_list().len()), ("", "", "2.5 mm²", 1));
     assert_eq!(run(&mut s, "standard_cable", json!({ "part": "" })).unwrap()["found"], false);
+}
+
+/// [`two_strips`] with a third wire between the strips that is on no cable.
+fn a_wire_beside_the_cable() -> Project {
+    let mut k = openecraft_core::testkit::Kit::new();
+    k.prj = two_strips();
+    let (a, b) = (k.sym("term", 100.0, 60.0, "-X1", "3"), k.sym("term", 100.0, 150.0, "-X2", "3"));
+    k.wire_at((a, 1), (b, 0));
+    k.prj
+}
+
+#[test]
+fn the_connections_beside_a_cable_are_collected_in_one_step() {
+    let mut s = crate::builtin::testing::with_project(a_wire_beside_the_cable());
+    let dry = run(&mut s, "collect_cable_connections", json!({ "cable": "-W1", "dry_run": true })).unwrap();
+    assert_eq!((dry["collected"].as_array().unwrap().len(), &dry["collected"][0]["core"], &dry["not_fitting"]), (1, &json!("3"), &json!([])));
+    let key = dry["collected"][0]["connection"].clone();
+    let carried = |s: &mut crate::builtin::testing::Session| run(s, "list_cable_cores", json!({ "cable": "-W1" })).unwrap()["cores"][2]["connection"].clone();
+    assert!(carried(&mut s).is_null(), "a dry run changes nothing");
+    assert_eq!(run(&mut s, "collect_cable_connections", json!({ "cable": "-W1", "connections": key })).unwrap(), dry);
+    assert_eq!(carried(&mut s), key);
+    assert!(run(&mut s, "collect_cable_connections", json!({ "cable": "-W1", "connections": key })).unwrap_err().contains("is on a cable"));
+    assert_eq!(run(&mut s, "collect_cable_connections", json!({ "cable": "-W1" })).unwrap()["collected"], json!([]));
+    run(&mut s, "add_cable", json!({ "tag": "-W2", "cores": "1 2" })).unwrap();
+    assert!(run(&mut s, "collect_cable_connections", json!({ "cable": "-W2" })).unwrap_err().contains("none of its connections is drawn"));
+}
+
+#[test]
+fn a_released_page_keeps_its_wires_out_of_the_cable() {
+    let mut prj = a_wire_beside_the_cable();
+    prj.pages[0].locked = true;
+    let mut s = crate::builtin::testing::with_project(prj);
+    run(&mut s, "collect_cable_connections", json!({ "cable": "-W1", "dry_run": true })).unwrap();
+    assert!(run(&mut s, "collect_cable_connections", json!({ "cable": "-W1" })).is_err());
 }
