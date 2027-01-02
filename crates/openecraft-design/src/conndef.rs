@@ -721,7 +721,8 @@ fn set_on(prj: &Project, net: &Net) -> ConnDef {
 /// Places the connection `id` (a wire of a drawn one, or the point of a planned one) at `pos` on the wire `line`: a new
 /// point there, or the one there already, gives the connection of that wire what is set on the connection. A planned one is drawn then and goes; a
 /// drawn one keeps its number and its length to itself. Nothing changes on a released page. A point for the number
-/// only that stands there takes the other values too then. Returns the point.
+/// only that stands there takes the other values too then, and one that gives more keeps them when a planned one for the
+/// number only is placed on it. Returns the point.
 pub fn place(prj: &mut Project, open: &Netlist, id: u64, page: usize, line: u64, pos: P) -> Result<u64, String> {
     let planned = prj.pages.iter().enumerate().find_map(|(pi, p)| p.conn_defs.iter().find(|c| c.id == id && c.planned().is_some()).map(|c| (pi, c.clone())));
     let there = open.net_of_wire(line).ok_or_else(|| tr_fmt!("No wire with id {}", line))?;
@@ -749,7 +750,8 @@ pub fn place(prj: &mut Project, open: &Netlist, id: u64, page: usize, line: u64,
             field.clone_from(value);
         }
     }
-    cd.number_only = planned.as_ref().is_some_and(|(_, c)| c.number_only);
+    // A point there that gives more keeps it.
+    cd.number_only = planned.as_ref().is_some_and(|(_, c)| c.number_only) && (at.is_none() || cd.number_only);
     if cd.number_only {
         cd.keep_number_only();
     } else {
