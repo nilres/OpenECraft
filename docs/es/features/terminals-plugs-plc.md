@@ -120,6 +120,13 @@ lado.
 
 **Hallazgos de una regleta**: la ventana de regletas lista lo que la comprobación del proyecto encontró sobre los bornes de la regleta, entre ello puentes y niveles que no encajan; un clic lleva al borne. Mientras los hallazgos son de un estado anterior, la ventana lo dice, y *Comprobar esta regleta* actualiza los de esta regleta. En la línea de comandos y MCP: `check` con `device` y la identificación de la regleta.
 
+**Tipo de un borne** (propiedad *Tipo de borne*: paso, seccionamiento, fusible, conmutación, diodo, PE, N …): la ventana de regletas lo tiene en la
+columna *Tipo* y `get_strip` como `type`. Si no se ha introducido ninguno, viene del símbolo (bornes PE, N, de seccionamiento y con fusible), si no de los datos técnicos
+`Terminal type` del artículo, y si no es un borne de paso. La comprobación de la regleta nombra también un borne cuyos puntos están unidos por dentro
+pero tienen tipos de potencial distintos (atributo `potential_type` de los puntos).
+
+**Dirección de PLC detrás de un borne o pin**: el plano de bornes y el plano de conectores tienen la columna *Dirección de PLC* con las direcciones de los puntos de PLC a los que lleva un borne o pin, también a través de otros bornes, puentes y conectores. La forma de tabla la muestra cuando el formulario de informe la nombra; las definiciones de informe sobre bornes y pines la tienen como `plc_address`. Los potenciales de alimentación no nombran ninguna dirección.
+
 **Mismo número de hilo a ambos lados** (ventana de la regleta, `set_strip same_number=true`):
 los bornes de la regleta son bornes de paso para los números de hilo. Al numerar las
 conexiones, los hilos a ambos lados de un borne reciben un solo número, el del primero de
