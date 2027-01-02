@@ -13,6 +13,11 @@ assignments follow renamed devices, missing connections are reported by the chec
 harness's field length) and end treatment, the harness window shows the connectors with
 their pin assignment and the bundle diameter.
 
+The *Harness navigator* (*Connections › Harness navigator*) lists the harnesses with their connectors, wires,
+protections, fixings and parts. A click on a row selects it on its page and in the panel layout; the wire or the
+connector selected on the page is marked in the list. *Edit harness* in the context menu of a harness opens its
+window. The rows are those of the view `harness_items`, which can be copied into the project and changed.
+
 ## 3D harness geometry
 
 Nodes and segments with centre curves derived from the 3D routes of the panel layout
@@ -66,6 +71,28 @@ formats of Komax (`wire_komax`, CSV), Schleuniger (`wire_schleuniger`, XML) and 
 Wire Terminal (`wire_rittal`, CSV); the plugin
 *Harnesses* edits topology, protections, fixings, end treatment and further parts from
 the command line and MCP.
+
+The single wires of a cabinet reach these four lists too: `source` chooses `harness`,
+`panel` (the wires routed in the panel layout that belong to no harness and are no cable
+core) or `all`, `enclosure` one cabinet. Without them the lists hold the harnesses, and the
+panel wires in a project without any. A wire that runs on into another cabinet is in the
+list of the one it starts in, so that it is cut once. The lengths are those of the panel
+routing, stripping lengths and ferrules those of the wire ends; of a twin ferrule the list
+names the part once, at the first of its two wires that is in the list. Connections the panel
+layout could not route have no length and are not listed: check the open wires first.
+
+**Only what is new:** the project can keep which wires the machine got. *Save new wires…* in
+*Layout space › Machining* saves the wires that are new or changed since the last list and
+records them (parameter `scope=new` of the four lists, then `mark_wires_exported`). A wire
+counts as changed when its number, colour, cross-section, cut length, stripping lengths,
+terminals or seals differ, not when a device is renamed. `wire_removals` lists the exported
+wires that are of no use any more: `deleted`, `changed` (the state made before) and
+`not_routed` (still connected, but without a way or a length now). A single wire that became
+a cable core, or a core that became a single wire, is changed too; the list names the cable
+and core it was. A wire without a length waits until it has one, and a copy of the project
+starts without the record. *Taken out*
+(`forget_exported_wires`) clears the deleted and changed ones, `wire_export_status` counts
+them all. The production wire list (`wire_list`) always holds every wire.
 
 ## Nailboard drawings
 

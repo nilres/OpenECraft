@@ -89,6 +89,18 @@ fn a_row_across_its_rail_has_one_device() {
 }
 
 #[test]
+fn a_device_with_its_clip_far_off_the_middle_does_not_snap_back_over_the_first() {
+    let (mut prj, tags) = project(2);
+    let mut tall = Part { number: "TALL".into(), width: 40.0, height: 200.0, depth: 60.0, ..Default::default() };
+    // The clip is 20 mm below its top: under the first device it is still in reach of the rail.
+    tall.mounting_data.rail.center_offset = -80.0;
+    prj.parts.push(tall);
+    prj.devices.insert(tags[1].clone(), DeviceData { parts: vec![PartRef { number: "TALL".into(), count: 1, ..Default::default() }], ..Default::default() });
+    let (ids, left) = place(&mut prj, &tags, (60.0, 80.0), End::Bottom, 0.0);
+    assert_eq!((xs(&prj, &ids), left), (vec![60.0], vec!["-K2".to_string()]));
+}
+
+#[test]
 fn a_device_placed_before_moves_into_the_row() {
     let (mut prj, tags) = project(2);
     let first = place(&mut prj, &tags[1..], (300.0, 400.0), End::Right, 0.0).0;
