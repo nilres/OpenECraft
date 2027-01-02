@@ -643,6 +643,7 @@ Downward shift of the connection point designations	Förskjutning av anslutnings
 Downwards	Nedåt
 Drag chain	Släpkedja
 Drawing number	Ritningsnummer
+Drawn	Ritad
 Drill	Borr
 Drilling	Borrning
 Drilling and milling centre	Borr- och fräscenter
@@ -826,8 +827,11 @@ Foot switch NO	Fotbrytare, slutande
 Foot switch NO (NFPA)	Fotbrytare, slutande (NFPA)
 Force	Kraft
 Fork terminal	Gaffelkabelsko
+Form of the report {}: nothing fills in the placeholder {}	Formulär för rapporten {}: inget fyller i platshållaren {}
+Form of the report {}: the report has no column {}	Formulär för rapporten {}: rapporten har ingen kolumn {}
 Form {}	Form {}
 Format (placeholders)	Format (platshållare)
+Forms documentation	Formulärdokumentation
 Foundation earth electrode	Grundjordtag
 Frame size	Byggstorlek
 Free	Fri
@@ -1141,6 +1145,7 @@ Labeling scheme {} comes from standard {}, further down the list than {}	Märkni
 Labeling schemes	Märkscheman
 Lamp voltage	Lampspänning
 Languages and dictionary	Språk och ordlista
+Languages of the project in the file, in this order, e.g. de, en: all pages once per language, each language with its bookmarks (default: the language of the export)	Projektets språk i filen, i denna ordning, t.ex. de, en: alla sidor en gång per språk, varje språk med sina bokmärken (standard: exportens språk)
 Larger than 20 MB	Större än 20 MB
 Last column of the page	Sidans sista kolumn
 Last edited by	Senast redigerad av
@@ -1259,6 +1264,7 @@ Manual switch NC, latching	Manuell brytare, brytande, låsande
 Manual switch NO	Manuell brytare, slutande
 Manual switch NO, latching	Manuell brytare, slutande, låsande
 Manufacturer's table	Tillverkarens tabell
+Manufacturers and suppliers	Tillverkare och leverantörer
 Manufacturing line (stations as levels)	Tillverkningslinje (stationer som nivåer)
 Mark at least two terminals to join	Markera minst två plintar att förena
 Mark at least {} terminals for {} levels	Markera minst {} plintar för {} våningar
@@ -1511,7 +1517,6 @@ Number of auxiliary functions	Antal hjälpfunktioner
 Number of changeover contacts	Antal växlande kontakter
 Number of columns of the plot frame	Antal kolumner i ritningsramen
 Number of cores	Antal ledare
-Number of devices	Antal apparater
 Number of functions	Antal funktioner
 Number of motor poles	Motorns poltal
 Number of pages	Antal sidor
@@ -1714,6 +1719,7 @@ Part {} is {} in the PLM system (used by {})	Artikel {} är {} i PLM-systemet (a
 Partial	Delvis
 Partition {}	Skiljevägg {}
 Partly cloudy sky	Delvis molnig himmel
+Parts list (per device)	Artikellista (per apparat)
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Artiklar behöver data om effektförlust för verifieringen av temperaturstegring (IEC 61439-1, 10.10)
 Pascal	Pascal
 Passing NO contact, both directions	Impulskontakt slutande, i båda riktningarna
@@ -1745,10 +1751,12 @@ Pin side	Stiftsida
 Pin side (male)	Stiftsida (hane)
 Pin terminal	Stiftkabelsko
 Pin {} of plug {} has only the other side	Stift {} på kontaktdonet {} har bara den andra sidan
+Pins	Stift
 Pipe	Rörledning
 Piston diameter	Kolvdiameter
 Piston rod diameter	Kolvstångsdiameter
 Placed macros	Placerade makron
+Placeholders and columns of the forms	Platshållare och kolumner i formulären
 Planned	Planerad
 Plant	Anläggning
 Plant number	Anläggningsnummer
@@ -1757,12 +1765,15 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Plast
 Plastic enclosure	Plastkapsling
 Plate {}	Plåt {}
+Plot frame documentation	Ritningsramdokumentation
 Plot frame of the page	Sidans ritningsram
 Plot frame {} comes from standard {}, further down the list than {}	Ritningsramen {} kommer från standarden {}, längre ner i listan än {}
+Plot frame {}: nothing fills in the placeholder {}	Ritningsram {}: inget fyller i platshållaren {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Kontaktdon med sina artiklar: en givare på M12 och en ventil på M8, en fläkt och dess termostat på GX16- och GX12-kontakter, en summer på en D-sub 9 och en manöverpanel på en flatkabel mellan två IDC-hylsor; kontaktfönstret visar stiftbeläggningen för varje kontakt på dess anslutningssidor med ledarnas färger.
 Plug data of {} without pins	Kontaktdonsdata för {} utan stift
 Plug female socket	Kontaktdon honhylsa
 Plug male pin	Kontaktdon hanstift
+Plug overview	Kontaktdonsöversikt
 Plug pin and socket	Kontaktdonsstift och hylsa
 Plug pin {}	Kontaktstift {}
 Plug pins	Kontaktstift
@@ -1858,12 +1869,15 @@ Program default	Programmets standard
 Project description	Projektbeskrivning
 Project description on one line	Projektbeskrivning på en rad
 Project number	Projektnummer
+Project options overview	Översikt över projektalternativ
 Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Projektegenskaper, inställningar, formulär, symboler och artiklar; en tom sida, inga apparater eller kablar
 Project property of the property database (by key)	Projektegenskap i egenskapsdatabasen (via nyckeln)
 Project revision	Projektrevision
 Project symbols	Projektsymboler
 Proof test interval	Intervall för återkommande provning
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Egenskaper för en apparat på dess sida i ordning, åtskilda med ;, efter namn eller egenskapsnyckel, var och en med eget namn efter =, t.ex. device.description=Syfte (standard: de som är angivna för apparaten)
 Properties of an IFC file (.ifc)	Egenskaper i en IFC-fil (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Egenskaper för varje artikel på en apparats sida (som device_properties), t.ex. part.manufacturer; part.price (standard: tekniska data, utan priser och leverantörer)
 Prospective short-circuit current	Förväntad kortslutningsström
 Protection against electric shock: the measures and their components	Skydd mot elchock: åtgärderna och deras delar
 Protection class	Skyddsklass
@@ -1978,11 +1992,13 @@ Replacement part number	Artikelnummer för ersättningsartikel
 Replacement table {} comes from standard {}, further down the list than {}	Ersättningstabellen {} kommer från standarden {}, längre ner i listan än {}
 Replacement tables	Ersättningstabeller
 Report block {} stays out of date: {}	Rapportblock {} förblir inaktuellt: {}
+Report definition	Rapportdefinition
 Report definition {} comes from standard {}, further down the list than {}	Rapportdefinitionen {} kommer från standarden {}, längre ner i listan än {}
 Report definitions	Rapportdefinitioner
 Report form	Rapportformulär
 Report kind	Rapporttyp
 Report pages	Rapportsidor
+Report scheme	Rapportschema
 Report scheme {} comes from standard {}, further down the list than {}	Rapportschemat {} kommer från standarden {}, längre ner i listan än {}
 Report schemes	Rapportscheman
 Report {} is not available: the plugin that provides it is not loaded	Rapporten {} är inte tillgänglig: insticksprogrammet som tillhandahåller den är inte inläst
@@ -2102,11 +2118,14 @@ Scenario	Scenario
 Scenario step	Scenariosteg
 Schematic (multi-line)	Kretsschema (flerlinje)
 Schematic A4 portrait	Kretsschema A4 stående
+Scheme {} of the report {}: nothing fills in the placeholder {}	Schema {} för rapporten {}: inget fyller i platshållaren {}
+Scheme {} of the report {}: the report has no column {}	Schema {} för rapporten {}: rapporten har ingen kolumn {}
 Screen fabric, 5 % open	Screentyg, 5 % öppet
 Search direction of tag adoption	Sökriktning för övertagande av beteckning
 Second	Sekund
 Second end only	Endast andra änden
 Secondary voltage	Sekundärspänning
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Avsnitt på apparaternas sidor i ordning, åtskilda med kommatecken: properties, parts, placements (standard: alla)
 Segment definitions	Segmentdefinitioner
 Segregation: {} run together with power conductors over {} mm	Separation: {} löper tillsammans med kraftledare över {} mm
 Selective up to (A)	Selektiv upp till (A)
@@ -2253,6 +2272,7 @@ Square metre	Kvadratmeter
 Square millimetre	Kvadratmillimeter
 Stainless steel	Rostfritt stål
 Stainless steel V4A	Rostfritt stål V4A
+Stamp: nothing fills in the placeholder {}	Stämpel: inget fyller i platshållaren {}
 Star	Stjärna
 Star contactor	Stjärnkontaktor
 Star time	Tid i stjärnkoppling
@@ -2351,6 +2371,7 @@ Switches, pushbuttons	Brytare, tryckknappar
 Switchgear assembly {}	Kopplingsutrustning {}
 Switching frequency	Kopplingsfrekvens
 Switching output	Kopplingsutgång
+Symbol overview	Symbolöversikt
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} hör inte till någon apparat: den är ingen placering av en funktion
 Symbol {} is no cable shield	Symbol {} är ingen kabelskärm
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	Symbolen {} i standarden {} har en annan funktion än den medföljande som den ersätter: näten på dess sidor kan vara andra
@@ -2407,6 +2428,9 @@ Tessellation quality of imported 3D models	Tessellationskvalitet för importerad
 Text file	Textfil
 Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Text på varje sidas bokmärke med ritningshuvudenas platshållare, t.ex. {sheet} {page.description}; {prop:…} för valfri egenskap hos sidan eller projektet (standard: sidans fullständiga namn och beskrivningen)
 Text sizes are heights of the capitals (ISO 3098)	Textstorlekar är versalhöjder (ISO 3098)
+Text the machine prints at the end of every wire (as text_from)	Text som maskinen skriver ut i slutet av varje ledare (som text_from)
+Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	Text som maskinen skriver ut i början av varje ledare, t.ex. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} och {section} står för ledarens värden
+Text the machine prints between the ends of every wire (as text_from)	Text som maskinen skriver ut mellan ändarna på varje ledare (som text_from)
 Texts of further placements dropped, as their functions have others: {}	Texter från ytterligare placeringar togs bort, eftersom deras funktioner har andra: {}
 Texts of symbols that show a parameter of the placed symbol	Texter i symboler som visar en parameter för den placerade symbolen
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-makrot {} kommer från standarden {}: för att ändra projektets eget, ta bort det från standarden eller ta bort standarden ur listan
@@ -2451,6 +2475,7 @@ The corner radius is at most half the short side: {} mm	Hörnradien är högst h
 The corners of the plot boundary must be numbers	Tomtgränsens hörn måste vara tal
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Tomtens dagsljus är inställt på en tidpunkt, och dess referenspunkt saknar latitud och longitud: solen kan inte placeras
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demoprojektet: PLC-in- och utgångar, skåplayout med skenor, kabelkanaler och dörrapparater, dörrkabelstam och motorkabel.
+The device pages have the property {} twice	Apparaternas sidor har egenskapen {} två gånger
 The drawing has more than one symbol (block OEC_SYMBOL)	Ritningen har mer än en symbol (block OEC_SYMBOL)
 The drawing has more than {} MB	Ritningen är större än {} MB
 The drawing has more than {} points	Ritningen har fler än {} punkter
@@ -2530,6 +2555,7 @@ The netlist has no connectors (references J, P, X, CN, TB): name the components 
 The next free id is already in use	Nästa lediga ID används redan
 The node {} does not lie between two segments	Noden {} ligger inte mellan två segment
 The node {} has connectors: its segments end there	Noden {} har kontaktdon: dess segment slutar där
+The number of devices must be between 1 and {}	Antalet apparater måste vara mellan 1 och {}
 The number of the simulation step is too large: {}	Talet i simuleringssteget är för stort: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Numreringsschemat som valts för revisionsindexet finns inte längre i någon standard i projektet och gäller inte: välj ett annat eller återställ dess fil
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Numreringsschemat för typen {} kommer från standarden {}, längre ner i listan än {}
@@ -2680,6 +2706,7 @@ This project is not a subproject	Det här projektet är inte ett delprojekt
 This quantity is counted by the program: change what it counts	Detta antal räknas av programmet: ändra det som räknas
 Thousand circular mils	Tusen circular mils
 Threads	Gängor
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Tre länkar på varje symbol: till vänster till nästa plats för dess apparat, till höger till föregående, i mitten till huvudfunktionen, därifrån till apparatens sida (med device_pages)
 Through hole	Genomgående hål
 Through hole with nut	Genomgående hål med mutter
 Through-beam receiver, 3-wire	Envägsfotocell, mottagare, 3-tråds
@@ -2707,6 +2734,7 @@ Timer coil, on-delay	Tidrelässpole, tillslagsfördröjd
 Timer relay coil, off-delay	Tidreläspole, frånslagsfördröjd
 Timer relay coil, on-delay	Tidreläspole, tillslagsfördröjd
 Title block {} comes from standard {}, further down the list than {}	Namnrutan {} kommer från standarden {}, längre ner i listan än {}
+Title block {}: nothing fills in the placeholder {}	Titelfält {}: inget fyller i platshållaren {}
 Title blocks and report forms	Namnrutor och rapportformulär
 Title page	Titelsida
 To order	Att beställa
@@ -2801,9 +2829,11 @@ Unknown object: {}	Okänt objekt: {}
 Unknown order of the bookmarks: {}	Okänd ordning för bokmärkena: {}
 Unknown page aspect: {}	Okänd sidaspekt: {}
 Unknown placeholder {} in the file name	Okänd platshållare {} i filnamnet
+Unknown placeholder {} in the text of a wire, use {}	Okänd platshållare {} i texten för en ledare, använd {}
 Unknown placeholder {} in the text of the bookmarks	Okänd platshållare {} i bokmärkenas text
 Unknown revision	Okänd revision
 Unknown scope {}, use all or new	Okänd omfattning {}, använd all eller new
+Unknown section of the device pages: {}, use properties, parts or placements	Okänt avsnitt på apparaternas sidor: {}, använd properties, parts eller placements
 Unknown separator {}, use semicolon, comma or tab	Okänd avgränsare {}, använd semicolon, comma eller tab
 Unknown settings level: {}	Okänd inställningsnivå: {}
 Unknown source {}, use panel, harness or all	Okänd källa {}, använd panel, harness eller all
@@ -3082,6 +3112,7 @@ yellow	gul
 {} cannot be sent: another item of the master library has its file {}	{} kan inte skickas: ett annat objekt i huvudbiblioteket har dess fil {}
 {} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	{} kan inte skickas: ett annat objekt i huvudbiblioteket har denna nyckel (skicka även det objektet, eller byt namn på detta)
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	{} kan inte skickas: projektet har det inte i en egen fil (dess nyckel eller filnamn är inte unikt)
+{} cannot exchange its tag with itself	{} kan inte byta beteckning med sig själv
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} ändringar i operationsjournalen står i konflikt med ändringar som gjorts i filerna under tiden: filerna behåller sina värden
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} ändringar i operationsjournalen fanns ännu inte i filerna: de har tillämpats igen på filerna som ett annat program har ändrat sedan dess
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} ändringar av hela fält i operationsjournalen kan inte tillämpas igen: journalen innehåller inte deras värden
@@ -3111,6 +3142,7 @@ yellow	gul
 {} has no door or window {}	{} har ingen dörr eller fönster {}
 {} has no input or output {}	{} har ingen ingång eller utgång {}
 {} has no input {}	{} har ingen ingång {}
+{} has no number at its end to count on	{} har inget nummer i slutet att räkna vidare på
 {} has no part {}	{} har ingen artikel {}
 {} has nothing to manufacture	{} har inget att tillverka
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} har projektet öppet med OpenECraft {} (anslutningsversion {}), det här programmet är OpenECraft {} (anslutningsversion {}): alla som delar mappen måste använda samma version
@@ -3124,6 +3156,7 @@ yellow	gul
 {} is a built-in scheme	{} är ett inbyggt schema
 {} is a busbar machine and makes no sheets	{} är en skenbearbetningsmaskin och tillverkar inga plåtar
 {} is a cable or a harness and cannot be merged with a device	{} är en kabel eller ett kablage och kan inte slås ihop med en apparat
+{} is a cable or a harness and cannot exchange its tag with a device	{} är en kabel eller en kabelstam och kan inte byta beteckning med en apparat
 {} is a colour code of IEC 60757	{} är en färgkod enligt IEC 60757
 {} is a further placement of a function with another device tag	{} är en ytterligare placering av en funktion med en annan apparatbeteckning
 {} is a further placement of a placement, not of a function	{} är en ytterligare placering av en placering, inte av en funktion
@@ -3332,6 +3365,7 @@ yellow	gul
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ingen bygelartikel för bygel {} (tekniska data Jumper för plintartikeln)
 {}: no light	{}: inget ljus
 {}: no part assigned	{}: ingen artikel tilldelad
+{}: no report has a scheme {}, so its pages take that of the report block	{}: ingen rapport har ett schema {}, så sidorna tar rapportblockets
 {}: no second program can cut the holding tabs, its program format names no path	{}: inget andra program kan skära hållflikarna, programformatet anger ingen bana
 {}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: inget andra program kan skära hållflikarna, mallen har inget avsnitt [rework] med en rad som stoppar maskinen
 {}: no service space of {} mm in front of {} (the door is too close)	{}: inget serviceutrymme på {} mm framför {} (dörren är för nära)
