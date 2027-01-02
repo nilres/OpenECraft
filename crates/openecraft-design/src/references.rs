@@ -87,6 +87,19 @@ pub fn clear_order(prj: &mut Project, name: &str) {
     }
 }
 
+/// The interruption points among `joined` came to their name as copies or by a new name: where the name has other points
+/// already they stand after the sorted ones, so that the pairs of those stay. A whole order that came along is kept.
+pub fn join_order(prj: &mut Project, joined: &std::collections::BTreeSet<u64>) {
+    if !prj.pages.iter().flat_map(|p| &p.symbols).any(|s| !s.sort_key.is_empty() && joined.contains(&s.id)) {
+        return;
+    }
+    let all = points(prj);
+    let taken: std::collections::HashSet<&str> = all.iter().filter(|(_, _, id, _)| !joined.contains(id)).map(|(.., name)| name.as_str()).collect();
+    for (page, i, _, _) in all.iter().filter(|(_, _, id, name)| joined.contains(id) && taken.contains(name.as_str())) {
+        write_key(prj, (*page, *i), "");
+    }
+}
+
 /// Writes the key of a symbol only when it differs: a page not written stays the one it is.
 fn write_key(prj: &mut Project, (page, i): (usize, usize), key: &str) {
     if prj.pages[page].symbols[i].sort_key != key {

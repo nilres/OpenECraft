@@ -514,7 +514,7 @@ fn fits(session: &Session) -> Result<(), String> {
 /// line, with its required accessories and the `accessories` (also lists) chosen with it; a device no longer in the
 /// project is refused.
 pub fn assign_part(session: &mut Session, db: &openecraft_core::parts::PartsDb, tag: &str, number: &str, accessories: &[String]) -> Result<(), String> {
-    if !session.prj.all_tags().iter().any(|t| t == tag) {
+    if !session.prj.all_tags().iter().any(|t| t == tag) && !session.prj.unplaced_tags().any(|t| t == tag) {
         return Err(tr_fmt!("No device {}", tag));
     }
     edit_copy(session, "assign_part", |prj| {
@@ -1227,6 +1227,8 @@ pub fn page_properties_pane(session: &mut Session, ref_folder: Option<&std::path
                 }).inner);
                 if matches!(pg.kind, PageKind::Mounting(_)) {
                     ui.add_enabled_ui(read_only.is_none(), |ui| mounting_views_ui::page_settings(ui, prj, pg, mounting_defaults));
+                } else if matches!(pg.kind, PageKind::Model(_)) {
+                    ui.add_enabled_ui(read_only.is_none(), |ui| model_views_ui::page_settings(ui, prj, pg, mounting_defaults));
                 }
                 if matches!(pg.kind, PageKind::Overview | PageKind::Graphic) || prj.own_cover_layout(pg) {
                     openecraft_ui::ui_kit::hairline(ui);

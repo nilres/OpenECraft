@@ -56,6 +56,7 @@ pub enum Cmd {
     Copy,
     Paste,
     PasteKeepTags,
+    PasteNumberLater,
     MultipleCopy,
     CopyToProject,
     NewSchematicPage,
@@ -73,6 +74,7 @@ pub enum Cmd {
     CopyPages,
     PastePages,
     PastePagesAdapted,
+    CopyPagesBetween,
     SavePageAsTemplate,
     Undo,
     Redo,
@@ -110,6 +112,8 @@ pub enum Cmd {
     CornerTool,
     CrossingTool,
     BridgeTool,
+    BreakPointTool,
+    DiagonalTool,
     InterruptionPoint,
     PotentialPoint,
     DeviceBoxTool,
@@ -165,7 +169,11 @@ pub enum Cmd {
     ActiveLayer,
     Properties,
     RenameDevice,
+    FunctionTexts,
+    ExchangeDeviceTags,
     RenameCable,
+    GenerateCables,
+    NumberCables,
     PartSelection,
     ShowInLayout,
     ShowIn3d,
@@ -204,6 +212,9 @@ pub enum Cmd {
     SwitchedOffOptions,
     WireColours,
     HighlightDevice,
+    TrackNet,
+    TrackSignal,
+    TrackPotential,
     Panes,
     WorkspaceSchematic,
     WorkspacePanel,
@@ -268,6 +279,7 @@ pub enum Cmd {
     PropertiesPane,
     ReportsPane,
     MonitoredParts,
+    PagePreview,
     TablesPane,
     BillOfMaterials,
     FindPane,
@@ -276,6 +288,7 @@ pub enum Cmd {
     ConnectionClasses,
     InterruptionPoints,
     TerminalStrips,
+    NewDevice,
     NewTerminalStrip,
     Plugs,
     PlcOverview,
@@ -435,6 +448,17 @@ pub enum Cmd {
     LayoutModelViewPage,
     ModelViewSection,
     ModelViewExplode,
+    ModelViewDoors,
+    ModelViewAdd,
+    ModelViewFrontTopBottom,
+    ModelViewDimension,
+    ModelViewAutomatic,
+    ModelViewDetail,
+    ModelViewCrop,
+    ModelViewTagLegend,
+    ModelViewTags,
+    ModelViewIndependent,
+    ModelViewTagHeight,
     MountingViewAdd,
     MountingViewDimension,
     MountingViewsAutomatic,
@@ -552,6 +576,7 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::CutSection
             | Cmd::Paste
             | Cmd::PasteKeepTags
+            | Cmd::PasteNumberLater
             | Cmd::ReplaceSymbol
             | Cmd::CopySymbolToProject
             | Cmd::Delete
@@ -583,6 +608,8 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::CornerTool
             | Cmd::CrossingTool
             | Cmd::BridgeTool
+            | Cmd::BreakPointTool
+            | Cmd::DiagonalTool
             | Cmd::InterruptionPoint
             | Cmd::PotentialPoint
             | Cmd::DeviceBoxTool
@@ -808,6 +835,8 @@ pub static ALL: &[Def] = &[
     d(C::PasteKeepTags, "paste_keep_tags", tr_const!("Paste and keep tags"), I::Paste)
         .keys("Shift+V")
         .tip(tr_const!("The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one")),
+    d(C::PasteNumberLater, "paste_number_later", tr_const!("Paste to number later"), I::Paste)
+        .tip(tr_const!("The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers")),
     d(C::MultipleCopy, "multiple_copy", tr_const!("Multiple copy…"), I::MultiCopy),
     d(C::CopyToProject, "copy_to_project", tr_const!("Copy to project"), I::Copy).menu()
         .tip(tr_const!("Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)")),
@@ -832,6 +861,8 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Inserts the copied pages after the current page (Ctrl+V in the page list): the copies get free page names and their devices new tags")),
     d(C::PastePagesAdapted, "paste_pages_adapted", tr_const!("Paste pages adapted…"), I::Paste)
         .tip(tr_const!("Shows the structure, names, descriptions and device tags of the copied pages to change them, before they are inserted after the current page")),
+    d(C::CopyPagesBetween, "copy_pages_between", tr_const!("Copy pages between projects…"), I::Copy)
+        .tip(tr_const!("Shows the pages of another open project or of a project file beside those of this one; the pages chosen are copied with the structure, names and device tags you give them")),
     d(C::SavePageAsTemplate, "save_page_as_template", tr_const!("Save page as template…"), I::Template),
     d(C::Undo, "undo", tr_const!("Undo"), I::Undo).keys("Ctrl+Z"),
     d(C::Redo, "redo", tr_const!("Redo"), I::Redo).keys("Ctrl+Y|Ctrl+Shift+Z"),
@@ -887,6 +918,10 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second")),
     d(C::BridgeTool, "bridge", tr_const!("Bridge"), I::Bridge)
         .tip(tr_const!("Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first")),
+    d(C::BreakPointTool, "break_point", tr_const!("Break point"), I::BreakPoint)
+        .tip(tr_const!("Break point: automatic connections do not run across it; a connection drawn there is removed")),
+    d(C::DiagonalTool, "diagonal_connection", tr_const!("Diagonal connection"), I::Diagonal)
+        .tip(tr_const!("A connection straight between two points, also at an angle, e.g. where two phases change places")),
     d(C::InterruptionPoint, "interruption_point", tr_const!("Interruption point"), I::Interruption),
     d(C::PotentialPoint, "potential_point", tr_const!("Potential"), I::Potential),
     d(C::DeviceBoxTool, "device_box", tr_const!("Device box"), I::DeviceBox)
@@ -965,6 +1000,10 @@ pub static ALL: &[Def] = &[
     d(C::ActiveLayer, "active_layer", tr_const!("Layer"), I::Layer).menu(),
     d(C::Properties, "properties", tr_const!("Properties…"), I::Properties).keys("F2").tip(tr_const!("The properties of the selection in a window beside the page")),
     d(C::RenameDevice, "rename_device", tr_const!("Rename device…"), I::Device),
+    d(C::FunctionTexts, "function_texts", tr_const!("Function texts of the device…"), I::PathText).tip(tr_const!("Lists the function texts of all functions of the selected device on the pages, and carries one over to the others")),
+    d(C::GenerateCables, "generate_cables", tr_const!("Generate cables…"), I::Cable),
+    d(C::ExchangeDeviceTags, "exchange_device_tags", tr_const!("Exchange device tags"), I::Device).tip(tr_const!("Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections")),
+    d(C::NumberCables, "number_cables", tr_const!("Number cables…"), I::Numbering),
     d(C::RenameCable, "rename_cable", tr_const!("Rename cable…"), I::CableDef),
     d(C::PartSelection, "part_selection", tr_const!("Part selection…"), I::Parts),
     d(C::GoTo, "go_to", tr_const!("Go to"), I::CrossRef).menu().tip(tr_const!("Every place of the selected device: its functions on the pages, its items in the panel layout")),
@@ -1030,6 +1069,15 @@ pub static ALL: &[Def] = &[
     d(C::HighlightDevice, "highlight_device", tr_const!("Highlight device"), I::Eye)
         .toggle()
         .tip(tr_const!("The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device")),
+    d(C::TrackNet, "track_net", tr_const!("Track net"), I::Wire)
+        .toggle()
+        .tip(tr_const!("Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off")),
+    d(C::TrackSignal, "track_signal", tr_const!("Track signal"), I::FollowRoute)
+        .toggle()
+        .tip(tr_const!("Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off")),
+    d(C::TrackPotential, "track_potential", tr_const!("Track potential"), I::Potential)
+        .toggle()
+        .tip(tr_const!("Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off")),
     d(C::Panes, "panes", tr_const!("Panes"), I::Panes).menu().tip(tr_const!("Show or hide panes; drag a tab to dock it elsewhere")),
     d(C::WorkspaceSchematic, "workspace_schematic", tr_const!("Schematic"), I::File).toggle(),
     d(C::WorkspacePanel, "workspace_panel", tr_const!("Panel layout"), I::Enclosure).toggle(),
@@ -1125,6 +1173,9 @@ pub static ALL: &[Def] = &[
         .tool(ToolPane::MonitoredParts)
         .tip(tr_const!("The parts the project is meant to use, with how many of each are allowed, used and left")),
     d(C::ReportsPane, "reports", tr_const!("Reports"), I::Report).tool(ToolPane::Reports),
+    d(C::PagePreview, "page_preview", tr_const!("Page preview"), I::Eye)
+        .tool(ToolPane::PagePreview)
+        .tip(tr_const!("Small pictures of the pages selected in the Pages pane; a double click opens one")),
     d(C::TablesPane, "edit_in_table", tr_const!("Edit in table"), I::Table)
         .tool(ToolPane::Tables)
         .tip(tr_const!("Devices, connections and terminals: filter, fill, find and replace, CSV")),
@@ -1141,6 +1192,7 @@ pub static ALL: &[Def] = &[
         .tool(ToolPane::InterruptionPoints)
         .tip(tr_const!("The names of the interruption points with their points in order, those without a counterpart, and a name to place again")),
     d(C::TerminalStrips, "terminal_strips", tr_const!("Terminal strips"), I::Terminal).tool(ToolPane::TerminalStrips),
+    d(C::NewDevice, "new_device", tr_const!("New device…"), I::Device).tip(tr_const!("Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later")),
     d(C::NewTerminalStrip, "new_terminal_strip", tr_const!("New terminal strip…"), I::Terminal).tip(tr_const!("A terminal strip without terminals: add spare terminals to it, or place terminals with its tag")),
     d(C::Plugs, "plugs", tr_const!("Plugs"), I::Plug).tool(ToolPane::Plugs),
     d(C::PlcOverview, "plc_overview", tr_const!("PLC overview"), I::Plc).tool(ToolPane::PlcOverview),
@@ -1478,6 +1530,29 @@ pub static ALL: &[Def] = &[
     d(C::LayoutModelViewPage, "layout_model_view_page", tr_const!("New model view page"), I::FileNew),
     d(C::ModelViewSection, "model_view_section", tr_const!("Section view on or off"), I::Cut).toggle(),
     d(C::ModelViewExplode, "model_view_explode", tr_const!("Exploded view on or off"), I::Distribute).toggle(),
+    d(C::ModelViewDoors, "model_view_doors", tr_const!("Doors closed"), I::Door)
+        .toggle()
+        .tip(tr_const!("The doors shown closed (otherwise they are left out and the inside shows)")),
+    d(C::ModelViewAdd, "model_view_add", tr_const!("Add view"), I::Plus)
+        .menu()
+        .tip(tr_const!("Adds a 3D view of an enclosure to the model view page: drag it to its place, click it for its settings in the Properties pane")),
+    d(C::ModelViewFrontTopBottom, "model_view_front_top_bottom", tr_const!("Front, top and bottom"), I::Grid)
+        .tip(tr_const!("The front on the left, the top above the bottom beside it; views placed by hand go back to the automatic places")),
+    d(C::ModelViewDimension, "model_view_dimension", tr_const!("Add dimension"), I::Dimension)
+        .toggle()
+        .tip(tr_const!("Dimensions the view selected on the model view page")),
+    d(C::ModelViewDetail, "model_view_detail", tr_const!("Add detail view"), I::Region)
+        .toggle()
+        .tip(tr_const!("Draw a rectangle on the view selected: this part is added as a new, larger view, framed with its letter")),
+    d(C::ModelViewCrop, "model_view_crop", tr_const!("Crop view"), I::Cut).toggle().tip(tr_const!("Draw a rectangle on the view selected: it shows only this part of the model")),
+    d(C::ModelViewTagHeight, "model_view_tag_height", tr_const!("Tag height"), I::Text).menu().tip(tr_const!("Text height of the device tags on the page (0: by the size of the device)")),
+    d(C::ModelViewTagLegend, "model_view_tag_legend", tr_const!("Legend"), I::Report).toggle().tip(tr_const!("Devices too small for their tag show a number, listed in a legend at the right; off: they show the tag itself, made to fit")),
+    d(C::ModelViewTags, "model_view_tags", tr_const!("Tags"), I::LabelField).toggle().tip(tr_const!("The device tags of the view selected, else of all views of the page")),
+    d(C::ModelViewIndependent, "model_view_independent", tr_const!("Independent"), I::Lock)
+        .toggle()
+        .tip(tr_const!("The views of an enclosure are dragged together and have one scale and enclosure; this one stands for itself")),
+    d(C::ModelViewAutomatic, "model_view_automatic", tr_const!("Automatic places"), I::Align)
+        .tip(tr_const!("The views side by side at one scale again; the places and scales set by hand are lost")),
     d(C::MountingViewAdd, "mounting_view_add", tr_const!("Add view"), I::Plus)
         .menu()
         .tip(tr_const!("Adds a view of a face to the mounting layout page: drag it to its place, click it for its settings in the Properties pane")),

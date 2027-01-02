@@ -70,7 +70,7 @@ impl App {
         if self.active_doc == Pane::LayoutView && matches!(cmd, Cmd::Cut | Cmd::Copy | Cmd::Paste) {
             return if cmd == Cmd::Paste { self.panel_ui.can_paste() } else { !self.panel_ui.selection.is_empty() };
         }
-        if self.active_doc == Pane::LayoutView && cmd == Cmd::PasteKeepTags {
+        if self.active_doc == Pane::LayoutView && matches!(cmd, Cmd::PasteKeepTags | Cmd::PasteNumberLater) {
             return false;
         }
         if cmd == Cmd::Delete && self.deletes_of_views() {
@@ -94,9 +94,10 @@ impl App {
             // The section is one of the page, not of the panel layout.
             Cmd::CutSection => has_sel && self.active_doc != Pane::LayoutView,
             Cmd::Cut | Cmd::Copy | Cmd::Delete | Cmd::Mirror | Cmd::BringToFront | Cmd::BringForward | Cmd::SendBackward | Cmd::SendToBack | Cmd::MoveBy | Cmd::MultipleCopy | Cmd::SaveSelectionAsMacro | Cmd::AutoConnectSelection => has_sel,
-            Cmd::Paste | Cmd::PasteKeepTags => self.editor.clip.as_ref().is_some_and(|clip| self.page_editable() || clip.only_graphics()),
+            Cmd::Paste | Cmd::PasteKeepTags | Cmd::PasteNumberLater => self.editor.clip.as_ref().is_some_and(|clip| self.page_editable() || clip.only_graphics()),
             Cmd::CopyToProject => self.active_doc != Pane::LayoutView && !self.copy_targets().is_empty() && self.copy_source_ok(),
             Cmd::AlignCoreLabels => self.core_label_definition().is_some(),
+            Cmd::TrackNet | Cmd::TrackSignal | Cmd::TrackPotential => self.selected_wire().is_some() || self.editor.tracking.as_ref().map(|t| t.extent) == tracked_extent(cmd),
             // The text mode selects texts of symbols and wires, not items.
             Cmd::SelectSameType => has_sel && !self.editor.text_mode,
             // shortcut: asked in every frame, so a big selection is not looked at; without a frame around it the command keeps it as it is.
@@ -116,6 +117,8 @@ impl App {
             Cmd::PdfInLanguage => !self.session.prj.languages.targets.is_empty(),
             Cmd::UpdateReportBlocks => !self.session.prj.report_blocks.is_empty(),
             Cmd::RenameDevice => self.selected_tag().is_some_and(|tag| !self.name_outside(&tag)),
+            Cmd::FunctionTexts => !self.view_only() && self.plugins.command("set_function_texts").is_some() && self.selected_tag().is_some_and(|tag| !self.device_outside(&tag)),
+            Cmd::ExchangeDeviceTags => !self.view_only() && self.plugins.command("exchange_device_tags").is_some() && self.two_selected_devices().is_some_and(|(a, b)| !self.name_outside(&a) && !self.name_outside(&b)),
             Cmd::PartSelection => self.selected_tag().is_some_and(|tag| !self.device_outside(&tag)),
             Cmd::EditSymbol => self.selected_symbol().is_some(),
             Cmd::ReplaceSymbol => !self.view_only() && self.plugins.command("update_symbol").is_some() && !self.replace_targets().is_empty(),
@@ -124,6 +127,9 @@ impl App {
             Cmd::CopySymbolToProject => !self.view_only() && self.plugins.command("copy_symbol_to_project").is_some() && self.selected_builtin_symbol().is_some(),
             Cmd::ExchangeConnectionEnds => !self.view_only() && self.plugins.command("exchange_connection_ends").is_some() && self.selected_connection().is_some(),
             Cmd::RenameCable => self.selected_cable().is_some_and(|id| !self.cable_outside(id)) && self.page_unlocked() && !self.view_only() && self.can_rename_cable(),
+            Cmd::GenerateCables => !self.view_only() && self.plugins.command("generate_lines").is_some(),
+            Cmd::NewDevice => !self.view_only() && self.plugins.command("create_devices").is_some(),
+            Cmd::NumberCables => !self.view_only() && !self.session.prj.cables.is_empty() && self.plugins.command("number_cables").is_some(),
             Cmd::NewTerminalStrip => !self.view_only(),
             Cmd::Git | Cmd::GitSetUp | Cmd::GitCommit | Cmd::GitSync | Cmd::GitBranches | Cmd::GitPullRequest | Cmd::GitClone => openecraft_ui::io::has_file_system(),
             Cmd::SyncLibrary => openecraft_ui::io::has_file_system() && !self.view_only(),
@@ -177,6 +183,9 @@ impl App {
             Cmd::MountingViewAdd | Cmd::MountingTags | Cmd::MountingTagLegend | Cmd::MountingTagHeight => self.mounting_views_open(),
             Cmd::MountingViewDimension | Cmd::MountingDetail | Cmd::MountingCrop | Cmd::MountingIndependent => self.mounting_views_open() && self.editor.selected_view(&self.session.prj, page).is_some(),
             Cmd::MountingViewsAutomatic => self.mounting_views_open() && !self.session.prj.pages[page].mounting_views.is_empty(),
+            Cmd::ModelViewAdd | Cmd::ModelViewFrontTopBottom | Cmd::ModelViewTags | Cmd::ModelViewTagLegend | Cmd::ModelViewTagHeight | Cmd::ModelViewDoors | Cmd::ModelViewSection | Cmd::ModelViewExplode => self.model_views_open(),
+            Cmd::ModelViewDimension | Cmd::ModelViewDetail | Cmd::ModelViewCrop | Cmd::ModelViewIndependent => self.model_views_open() && self.editor.selected_view(&self.session.prj, page).is_some(),
+            Cmd::ModelViewAutomatic => self.model_views_open() && !self.session.prj.pages[page].model.placed.is_empty(),
             Cmd::LayoutPlatePlane | Cmd::LayoutPartition | Cmd::LayoutBarrier | Cmd::LayoutSwingFrame => !self.panel_ui.in_room,
             Cmd::LayoutRouteAutomatically => self.panel_ui.route_selected() && self.panel_ui.view != crate::panel_ui::View::Plan,
             Cmd::LayoutRouteByHand | Cmd::LayoutFollowRoute => self.panel_ui.can_lay(),
@@ -232,14 +241,68 @@ impl App {
         self.session.prj.layout.enclosures.iter().find(|e| e.id == id)
     }
 
+    /// The enclosure of the 3D model view page shown.
+    pub(super) fn model_page(&self) -> Option<&openecraft_core::panel::Enclosure> {
+        let PageKind::Model(id) = self.session.prj.pages.get(self.session.page)?.kind else { return None };
+        self.session.prj.layout.enclosures.iter().find(|e| e.id == id)
+    }
+
     /// Whether the views of the page shown can be changed: a mounting layout page whose texts and graphics can be too.
     fn mounting_views_open(&self) -> bool {
         self.mounting_page().is_some() && self.page_takes_graphics()
     }
 
-    /// Whether Delete takes the view or the dimension selected on the mounting layout page shown.
+    /// Whether the views of the 3D model view page shown can be changed.
+    fn model_views_open(&self) -> bool {
+        self.model_page().is_some() && self.page_takes_graphics()
+    }
+
+    /// Whether Delete takes the view or the dimension selected on the mounting layout or model view page shown.
     pub(super) fn deletes_of_views(&self) -> bool {
-        self.active_doc == Pane::Page && !self.closed && self.editor.selection.is_empty() && self.mounting_views_open() && self.editor.selected_view(&self.session.prj, self.session.page).is_some()
+        self.active_doc == Pane::Page
+            && !self.closed
+            && self.editor.selection.is_empty()
+            && (self.mounting_views_open() || self.model_views_open())
+            && self.editor.selected_view(&self.session.prj, self.session.page).is_some()
+    }
+
+    /// A setting of the view selected on the 3D model view page shown, else of its first one.
+    fn model_view_state<T>(&self, of: impl Fn(&openecraft_core::model::ViewPlace) -> T) -> Option<T> {
+        let page = self.session.page;
+        let n = self.editor.selected_view(&self.session.prj, page).unwrap_or(0);
+        let pg = self.session.prj.pages.get(page)?;
+        openecraft_core::render::model_views::model_views(&self.session.prj, page).get(n).map(|v| of(&pg.model.defaults.applied_model(v)))
+    }
+
+    /// Changes the views selected on the 3D model view page shown, else all its views.
+    fn change_model_views(&mut self, change: impl Fn(&mut openecraft_core::model::ViewPlace)) -> Result<(), String> {
+        let page = self.session.page;
+        let selected = self.editor.selected_items(&self.session.prj, page);
+        step(&mut self.session, "set_model_view", |prj| {
+            let mut views = openecraft_core::render::model_views::model_views(prj, page);
+            views.iter_mut().enumerate().filter(|(i, _)| selected.is_empty() || selected.iter().any(|(n, _)| n == i)).for_each(|(_, v)| change(v));
+            prj.pages[page].model.placed = views;
+            Ok(())
+        })
+    }
+
+    /// Adds a 3D view of `dir` of the enclosure `id` to the model view page shown and selects it.
+    fn add_model_view(&mut self, id: u64, dir: openecraft_core::model::ViewDir, doors: bool) -> Result<(), String> {
+        use openecraft_core::render::model_views;
+        let page = self.session.page;
+        let Some(e) = self.session.prj.layout.enclosures.iter().find(|e| e.id == id).cloned() else { return Ok(()) };
+        step(&mut self.session, "set_model_view", |prj| {
+            let mut views = model_views::model_views(prj, page);
+            let kind = prj.pages[page].kind;
+            let mut next = model_views::next_model_view(prj, kind, &views, &e, dir);
+            next.doors = doors;
+            model_views::add(prj, kind, &prj.pages[page].model.defaults, &mut views, next);
+            prj.pages[page].model.placed = views;
+            Ok(())
+        })?;
+        let pg = &self.session.prj.pages[page];
+        self.editor.select_view(Some((pg.id, pg.model.placed.len() - 1)));
+        Ok(())
     }
 
     /// A setting of the view selected on the mounting layout page shown, else of its first one; none for a page without
@@ -264,14 +327,15 @@ impl App {
     }
 
     /// Adds a view of `face` of the enclosure `id` to the mounting layout page shown and selects it.
-    fn add_mounting_view(&mut self, id: u64, face: openecraft_core::panel::Face) -> Result<(), String> {
+    fn add_mounting_view(&mut self, id: u64, face: openecraft_core::panel::Face, door_inside: bool) -> Result<(), String> {
         use openecraft_core::render::{mounting_views, next_face_view};
         let page = self.session.page;
         let Some(e) = self.session.prj.layout.enclosures.iter().find(|e| e.id == id).cloned() else { return Ok(()) };
         step(&mut self.session, "set_mounting_view", |prj| {
             let mut views = mounting_views(prj, page);
             let kind = prj.pages[page].kind;
-            let next = next_face_view(prj, kind, &views, &e, face);
+            let mut next = next_face_view(prj, kind, &views, &e, face);
+            next.door_inside = door_inside;
             openecraft_core::render::face_views::add(prj, kind, &prj.pages[page].mounting_defaults, &mut views, next);
             prj.pages[page].mounting_views = views;
             Ok(())
@@ -296,9 +360,12 @@ impl App {
             && self.page_id().is_none_or(|id| !self.is_page_outside(id))
     }
 
-    /// Whether the page allows `cmd`: a mounting layout page takes the commands of texts and graphics only.
+    /// Whether the page allows `cmd`: mounting layout and model view pages take texts, graphics and their own commands.
     pub(super) fn may_change_page(&self, cmd: Cmd) -> bool {
-        !commands::changes_page(cmd) || self.page_editable() || (commands::draws(cmd) && self.page_takes_graphics())
+        !commands::changes_page(cmd)
+            || self.page_editable()
+            || (commands::draws(cmd) && self.page_takes_graphics())
+            || (matches!(cmd, Cmd::ModelViewSection | Cmd::ModelViewExplode) && self.model_views_open())
     }
 
     /// [`App::page_editable`] but for what working sections keep.
@@ -358,6 +425,7 @@ impl App {
             Cmd::SwitchedOffOptions => !self.shell.hide_switched_off,
             Cmd::WireColours => self.session.prj.wire_colors,
             Cmd::HighlightDevice => self.shell.highlight_device,
+            Cmd::TrackNet | Cmd::TrackSignal | Cmd::TrackPotential => self.editor.tracking.as_ref().map(|t| t.extent) == tracked_extent(cmd),
             Cmd::WorkspaceSchematic => self.workspace == Workspace::Schematic,
             Cmd::WorkspacePanel => self.workspace == Workspace::Panel,
             Cmd::WorkspaceWiring => self.workspace == Workspace::Wiring,
@@ -391,6 +459,8 @@ impl App {
             Cmd::CornerTool => *tool == Tool::Junction(JunctionKind::Corner),
             Cmd::CrossingTool => *tool == Tool::Junction(JunctionKind::Crossing),
             Cmd::BridgeTool => *tool == Tool::Junction(JunctionKind::Bridge),
+            Cmd::BreakPointTool => *tool == Tool::Junction(JunctionKind::Break),
+            Cmd::DiagonalTool => *tool == Tool::Diagonal,
             Cmd::LineTool => *tool == Tool::Line,
             Cmd::RectTool => *tool == Tool::Rect,
             Cmd::DeviceBoxTool => *tool == Tool::DeviceBox,
@@ -452,14 +522,21 @@ impl App {
             Cmd::TabletMode => self.shell.tablet(),
             Cmd::CrossSelect => self.shell.cross_select,
             Cmd::MainWorkingWindow => self.shell.windows.is_main(self.window_in_use()),
-            Cmd::MountingViewDimension => self.editor.measures_view(),
-            Cmd::MountingDetail => self.editor.picks_region() == Some(true),
-            Cmd::MountingCrop => self.editor.picks_region() == Some(false),
+            Cmd::MountingViewDimension => self.mounting_page().is_some() && self.editor.measures_view(),
+            Cmd::MountingDetail => self.mounting_page().is_some() && self.editor.picks_region() == Some(true),
+            Cmd::MountingCrop => self.mounting_page().is_some() && self.editor.picks_region() == Some(false),
             Cmd::MountingTags => self.mounting_page().is_some() && self.mounting_view_state(|v| !v.hide_tags).is_none_or(|shown| shown),
-            Cmd::MountingIndependent => self.editor.selected_view(&self.session.prj, self.session.page).is_some() && self.mounting_view_state(|v| v.independent) == Some(true),
+            Cmd::MountingIndependent => self.mounting_page().is_some() && self.editor.selected_view(&self.session.prj, self.session.page).is_some() && self.mounting_view_state(|v| v.independent) == Some(true),
             Cmd::MountingTagLegend => self.mounting_page().is_some() && self.mounting_view_state(|v| !v.own_tags).is_none_or(|numbers| numbers),
-            Cmd::ModelViewSection => self.session.prj.pages.get(self.session.page).is_some_and(|pg| matches!(pg.kind, PageKind::Model(_)) && pg.model.section.is_some()),
-            Cmd::ModelViewExplode => self.session.prj.pages.get(self.session.page).is_some_and(|pg| matches!(pg.kind, PageKind::Model(_)) && pg.model.explode != 0.0),
+            Cmd::ModelViewDimension => self.model_page().is_some() && self.editor.measures_view(),
+            Cmd::ModelViewDetail => self.model_page().is_some() && self.editor.picks_region() == Some(true),
+            Cmd::ModelViewCrop => self.model_page().is_some() && self.editor.picks_region() == Some(false),
+            Cmd::ModelViewTags => self.model_page().is_some() && self.model_view_state(|v| !v.hide_tags).is_none_or(|shown| shown),
+            Cmd::ModelViewIndependent => self.model_page().is_some() && self.editor.selected_view(&self.session.prj, self.session.page).is_some() && self.model_view_state(|v| v.independent) == Some(true),
+            Cmd::ModelViewTagLegend => self.model_page().is_some() && self.model_view_state(|v| !v.own_tags).is_none_or(|numbers| numbers),
+            Cmd::ModelViewSection => self.model_page().is_some() && self.model_view_state(|v| v.section.is_some()) == Some(true),
+            Cmd::ModelViewExplode => self.model_page().is_some() && self.model_view_state(|v| v.explode != 0.0) == Some(true),
+            Cmd::ModelViewDoors => self.model_page().is_some() && self.model_view_state(|v| v.doors) == Some(true),
             Cmd::ToggleLeftPanel => self.side_panels.is_edge_visible(&self.dock, crate::dock::Edge::Left),
             Cmd::ToggleBottomPanel => self.side_panels.is_edge_visible(&self.dock, crate::dock::Edge::Bottom),
             Cmd::ToggleRightPanel => self.side_panels.is_edge_visible(&self.dock, crate::dock::Edge::Right),
@@ -509,6 +586,15 @@ impl App {
             Target::Page { page, id } => self.goto(page, id),
             Target::Layout { enclosure, id, three_d } => self.show_layout_item(enclosure, id, three_d),
         }
+    }
+
+    /// The tags of the devices selected on the page, when they are exactly two.
+    pub(super) fn two_selected_devices(&self) -> Option<(String, String)> {
+        let prj = &self.session.prj;
+        let selected = prj.pages.get(self.session.page)?.symbols.iter().filter(|s| self.editor.selection.contains(&s.id) && !s.tag.is_empty() && prj.cable(&s.tag).is_none());
+        let mut tags = selected.map(|s| s.tag.clone()).collect::<std::collections::BTreeSet<_>>().into_iter();
+        let two = (tags.next()?, tags.next()?);
+        tags.next().is_none().then_some(two)
     }
 
     /// Draws a function once more as the canvas asks (Place in another representation), through the command
@@ -881,11 +967,16 @@ impl App {
                     Err(e) => self.notify_error(ctx, e),
                 }
             }
-            Cmd::Paste | Cmd::PasteKeepTags => {
+            Cmd::Paste | Cmd::PasteKeepTags | Cmd::PasteNumberLater => {
                 if let Some(clip) = self.editor.clip.clone() {
                     let text = self.editor.clip_text.clone();
                     let at = self.editor.paste_at(&self.session.prj, page, &clip, &text);
-                    self.editor.selection = self.paste_items(page, &clip, at, if cmd == Cmd::PasteKeepTags { ops::PasteTags::Keep } else { ops::PasteTags::New });
+                    let tags = match cmd {
+                        Cmd::PasteKeepTags => ops::PasteTags::Keep,
+                        Cmd::PasteNumberLater => ops::PasteTags::Later,
+                        _ => ops::PasteTags::New,
+                    };
+                    self.editor.selection = self.paste_items(page, &clip, at, tags);
                     self.editor.set_tool(Tool::Select);
                     let n = self.editor.selection.len();
                     self.notify(ctx, super::counted(n, tr("1 object pasted"), tr_fmt!("{} objects pasted", n)));
@@ -908,12 +999,14 @@ impl App {
                 self.io.open(ctx, Purpose::Document);
             }
             Cmd::NewSection => self.new_section(ctx),
+            Cmd::NewDevice => self.open_new_device(),
             Cmd::NewTerminalStrip => self.eng.new_strip = Some(openecraft_core::ops::next_strip_tag(&self.session.prj)),
             Cmd::RenumberPages => self.numbering_ui.show_pages = true,
             Cmd::DuplicatePage => self.duplicate_pages(ctx),
             Cmd::CopyPages => self.copy_pages(ctx),
             Cmd::PastePages => self.paste_pages(ctx),
             Cmd::PastePagesAdapted => self.open_adapt_pages(ctx),
+            Cmd::CopyPagesBetween => self.open_copy_between(),
             Cmd::SortPages => {
                 let id = self.session.prj.pages[page].id;
                 // A step on the pages by their place, as the command `sort_pages` does it: also for pages whose names or
@@ -953,6 +1046,17 @@ impl App {
                 }
             }
             Cmd::Delete if self.deletes_of_views() => {
+                if let Some(views) = self.editor.model_views_without_selected(&self.session.prj, page) {
+                    let changed = step(&mut self.session, "set_model_view", |prj| {
+                        prj.pages[page].model.placed = views;
+                        Ok(())
+                    });
+                    match changed {
+                        Ok(()) => self.editor.after_view_deleted(),
+                        Err(e) => self.notify_error(ctx, e),
+                    }
+                    return;
+                }
                 let Some(views) = self.editor.views_without_selected(&self.session.prj, page) else { return };
                 let changed = step(&mut self.session, "set_mounting_view", |prj| {
                     prj.pages[page].mounting_views = views;
@@ -1046,14 +1150,16 @@ impl App {
             Cmd::CornerTool => self.set_tool(Tool::Junction(JunctionKind::Corner)),
             Cmd::CrossingTool => self.set_tool(Tool::Junction(JunctionKind::Crossing)),
             Cmd::BridgeTool => self.set_tool(Tool::Junction(JunctionKind::Bridge)),
+            Cmd::BreakPointTool => self.set_tool(Tool::Junction(JunctionKind::Break)),
+            Cmd::DiagonalTool => self.set_tool(Tool::Diagonal),
             Cmd::InterruptionPoint => self.set_tool(Tool::Place("intr")),
             Cmd::PotentialPoint => self.set_tool(Tool::Place("pot")),
             Cmd::DeviceBoxTool => self.set_tool(Tool::DeviceBox),
             Cmd::DeviceBoxOutlineTool => self.set_tool(Tool::DeviceBoxOutline),
             Cmd::DeviceConnectionTool => self.set_tool(Tool::Place(openecraft_core::symbols::DEVICE_POINT)),
             Cmd::InsertMacro => self.show_pane(Pane::Tool(ToolPane::Macros)),
-            Cmd::SaveSelectionAsMacro => self.save_as_macro(false),
-            Cmd::SavePageAsMacro => self.save_as_macro(true),
+            Cmd::SaveSelectionAsMacro => self.save_as_macro(ctx, false),
+            Cmd::SavePageAsMacro => self.save_as_macro(ctx, true),
             Cmd::GenerateMacros => self.generate_macros(ctx),
             Cmd::LineTool => self.set_tool(Tool::Line),
             Cmd::RectTool => self.set_tool(Tool::Rect),
@@ -1155,6 +1261,18 @@ impl App {
             Cmd::RenameCable => {
                 if let Some(id) = self.selected_cable() { self.open_cable_rename(id); }
             }
+            Cmd::FunctionTexts => {
+                if let Some(tag) = self.selected_tag() {
+                    self.function_texts = Some(super::function_texts_ui::Draft::new(&self.session, &tag));
+                }
+            }
+            Cmd::GenerateCables => self.open_cable_generation(),
+            Cmd::ExchangeDeviceTags => {
+                if let Some((a, b)) = self.two_selected_devices() {
+                    self.exchange_device_tags(ctx, &a, &b);
+                }
+            }
+            Cmd::NumberCables => self.cable_numbering.show = true,
             Cmd::RenameDevice => {
                 if let Some(tag) = self.selected_tag() {
                     self.rename_device = Some((tag.clone(), tag));
@@ -1256,6 +1374,7 @@ impl App {
                 }
             }
             Cmd::HighlightDevice => self.shell.highlight_device = !self.shell.highlight_device,
+            Cmd::TrackNet | Cmd::TrackSignal | Cmd::TrackPotential => self.follow_connection(ctx, cmd),
             Cmd::WorkspaceSchematic => self.set_workspace(Workspace::Schematic),
             Cmd::WorkspacePanel => self.set_workspace(Workspace::Panel),
             Cmd::WorkspaceWiring => self.set_workspace(Workspace::Wiring),
@@ -1411,22 +1530,107 @@ impl App {
                 });
                 match enc {
                     Some(e) => {
-                        let changed = step(&mut self.session, "set_model_view", |prj| {
-                            let view = &mut prj.pages[page].model;
-                            if cmd == Cmd::ModelViewSection {
-                                // Cut through the middle and look at the inside from the right.
-                                view.section = if view.section.is_some() { None } else { Some(SectionPlane::through_middle(Axis3::X, &e)) };
+                        let selected = self.editor.selected_items(&self.session.prj, page);
+                        let has_placed = !self.session.prj.pages[page].model.placed.is_empty();
+                        let changed = if has_placed || selected.iter().any(|(n, _)| *n > 0) {
+                            let on = if cmd == Cmd::ModelViewSection {
+                                self.model_view_state(|v| v.section.is_some()) != Some(true)
                             } else {
-                                view.explode = if view.explode == 0.0 { 0.5 } else { 0.0 };
-                                view.explode_axis = Axis3::Z;
-                            }
-                            Ok(())
-                        });
+                                self.model_view_state(|v| v.explode != 0.0) != Some(true)
+                            };
+                            step(&mut self.session, "set_model_view", |prj| {
+                                let kind = prj.pages[page].kind;
+                                let mut views = openecraft_core::render::model_views::model_views(prj, page);
+                                for (_, v) in views.iter_mut().enumerate().filter(|(i, _)| selected.is_empty() || selected.iter().any(|(n, _)| n == i)) {
+                                    if cmd == Cmd::ModelViewSection {
+                                        let enc = openecraft_core::render::model_views::view_enclosure(prj, kind, v).unwrap_or(&e);
+                                        v.section = on.then(|| SectionPlane::through_middle(Axis3::X, enc));
+                                    } else {
+                                        v.explode = if on { 0.5 } else { 0.0 };
+                                        v.explode_axis = Axis3::Z;
+                                    }
+                                }
+                                prj.pages[page].model.placed = views;
+                                Ok(())
+                            })
+                        } else {
+                            step(&mut self.session, "set_model_view", |prj| {
+                                let view = &mut prj.pages[page].model;
+                                if cmd == Cmd::ModelViewSection {
+                                    view.section = if view.section.is_some() { None } else { Some(SectionPlane::through_middle(Axis3::X, &e)) };
+                                } else {
+                                    view.explode = if view.explode == 0.0 { 0.5 } else { 0.0 };
+                                    view.explode_axis = Axis3::Z;
+                                }
+                                Ok(())
+                            })
+                        };
                         if let Err(e) = changed {
                             self.notify_error(ctx, e);
                         }
                     }
                     None => self.notify(ctx, tr("Open a model view page first")),
+                }
+            }
+            Cmd::ModelViewDoors => {
+                let closed = self.model_view_state(|v| v.doors) != Some(true);
+                if let Err(e) = self.change_model_views(|v| v.doors = closed) {
+                    self.notify_error(ctx, e);
+                }
+            }
+            Cmd::ModelViewFrontTopBottom => {
+                let changed = step(&mut self.session, "set_model_view", |prj| {
+                    prj.pages[page].model.front_top_bottom();
+                    Ok(())
+                });
+                match changed {
+                    Ok(()) => self.editor.select_view(None),
+                    Err(e) => self.notify_error(ctx, e),
+                }
+            }
+            Cmd::ModelViewDimension => {
+                self.set_tool(Tool::Select);
+                self.editor.measure_view(&self.session.prj, page);
+            }
+            Cmd::ModelViewDetail | Cmd::ModelViewCrop => {
+                self.set_tool(Tool::Select);
+                self.editor.pick_region(&self.session.prj, page, cmd == Cmd::ModelViewDetail);
+            }
+            Cmd::ModelViewTags => {
+                let hide = self.model_view_state(|v| !v.hide_tags).is_none_or(|shown| shown);
+                if let Err(e) = self.change_model_views(|v| v.hide_tags = hide) {
+                    self.notify_error(ctx, e);
+                }
+            }
+            Cmd::ModelViewIndependent => {
+                let Some(n) = self.editor.selected_view(&self.session.prj, page) else { return };
+                let selected = self.editor.selected_items(&self.session.prj, page);
+                let changed = step(&mut self.session, "set_model_view", |prj| {
+                    let mut views = openecraft_core::render::model_views::model_views(prj, page);
+                    let on = !views[n].independent;
+                    for (i, _) in selected {
+                        openecraft_core::render::model_views::set_independent(prj, prj.pages[page].kind, &prj.pages[page].model.defaults, &mut views, i, on);
+                    }
+                    prj.pages[page].model.placed = views;
+                    Ok(())
+                });
+                if let Err(e) = changed {
+                    self.notify_error(ctx, e);
+                }
+            }
+            Cmd::ModelViewTagLegend => {
+                let own = self.model_view_state(|v| !v.own_tags).is_none_or(|numbers| numbers);
+                if let Err(e) = self.change_model_views(|v| v.own_tags = own) {
+                    self.notify_error(ctx, e);
+                }
+            }
+            Cmd::ModelViewAutomatic => {
+                let changed = step(&mut self.session, "set_model_view", |prj| {
+                    prj.pages[page].model.placed.clear();
+                    Ok(())
+                });
+                if let Err(e) = changed {
+                    self.notify_error(ctx, e);
                 }
             }
             Cmd::MountingViewDimension => {
@@ -1894,8 +2098,29 @@ impl App {
             Cmd::MountingViewAdd => {
                 let Some(kind) = self.session.prj.pages.get(page).map(|pg| pg.kind) else { return };
                 let add = openecraft_panes::app::mounting_views_ui::add_view_menu(ui, &self.session.prj, kind);
-                if let Some((id, face)) = add {
-                    if let Err(e) = self.add_mounting_view(id, face) {
+                if let Some((id, face, door_inside)) = add {
+                    if let Err(e) = self.add_mounting_view(id, face, door_inside) {
+                        self.notify_error(&ctx, e);
+                    }
+                }
+            }
+            Cmd::ModelViewTagHeight => {
+                let now = self.model_view_state(|v| v.tag_height).flatten().unwrap_or(0.0);
+                for h in [0.0, 1.5, 1.8, 2.5, 3.5, 5.0] {
+                    let title = if h == 0.0 { tr("Automatic").to_string() } else { format!("{h} mm") };
+                    if ui.selectable_label(now == h, title).clicked() {
+                        if let Err(e) = self.change_model_views(|v| v.tag_height = Some(h)) {
+                            self.notify_error(&ctx, e);
+                        }
+                        ui.close();
+                    }
+                }
+            }
+            Cmd::ModelViewAdd => {
+                let Some(kind) = self.session.prj.pages.get(page).map(|pg| pg.kind) else { return };
+                let add = openecraft_panes::app::model_views_ui::add_view_menu(ui, &self.session.prj, kind);
+                if let Some((id, dir, doors)) = add {
+                    if let Err(e) = self.add_model_view(id, dir, doors) {
                         self.notify_error(&ctx, e);
                     }
                 }
@@ -2188,6 +2413,34 @@ impl App {
         }
     }
 
+    /// The first wire of the selection.
+    fn selected_wire(&self) -> Option<u64> {
+        let page = self.session.prj.pages.get(self.session.page)?;
+        page.wires.iter().map(|w| w.id).find(|id| self.editor.selection.contains(id))
+    }
+
+    /// Follows the connection of the selected wire over the pages, on every page pane, and says
+    /// where it runs; the same command again on it, or without a wire, ends it.
+    fn follow_connection(&mut self, ctx: &egui::Context, cmd: Cmd) {
+        let Some(extent) = tracked_extent(cmd) else { return };
+        let was = self.editor.tracking.as_ref().filter(|t| t.extent == extent).map(|t| t.wire);
+        let wire = self.selected_wire().filter(|w| Some(*w) != was);
+        self.follow_wire(ctx, wire, extent);
+    }
+
+    /// Follows the connection of `wire` as far as `extent` says on every page pane; without a wire ends it.
+    pub(super) fn follow_wire(&mut self, ctx: &egui::Context, wire: Option<u64>, extent: openecraft_core::potentials::Extent) {
+        self.editor.tracking = wire.map(|w| crate::editor::Tracking::new(&self.session.prj, &self.session.analysis, w, extent));
+        if let Some(t) = &self.editor.tracking {
+            let pages: Vec<String> = t.pages().into_iter().filter_map(|p| self.session.prj.pages.get(p)).map(|pg| self.session.prj.page_full_name(pg)).collect();
+            let text = tr_fmt!("Tracked over {} wires on pages {}", t.wires.len(), pages.join(", "));
+            self.notify(ctx, text);
+        }
+        for slot in &mut self.views.slots {
+            slot.editor.tracking.clone_from(&self.editor.tracking);
+        }
+    }
+
     pub(super) fn close_page_tab(&mut self, id: u64) {
         if self.page_tabs.len() < 2 {
             return;
@@ -2202,6 +2455,17 @@ impl App {
                 self.turn_page(i, 0);
             }
         }
+    }
+}
+
+/// How far a tracking command follows a connection.
+fn tracked_extent(cmd: Cmd) -> Option<openecraft_core::potentials::Extent> {
+    use openecraft_core::potentials::Extent;
+    match cmd {
+        Cmd::TrackNet => Some(Extent::Net),
+        Cmd::TrackSignal => Some(Extent::Signal),
+        Cmd::TrackPotential => Some(Extent::Potential),
+        _ => None,
     }
 }
 

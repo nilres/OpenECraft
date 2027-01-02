@@ -536,6 +536,47 @@ fn the_model_view_commands_are_one_named_step_each() {
 }
 
 #[test]
+fn a_view_is_added_to_a_model_view_page_from_the_ribbon() {
+    use openecraft_core::model::ViewDir;
+    let mut prj = openecraft_core::sample::demo_project();
+    let id = prj.layout.enclosures[0].id;
+    let at = prj.pages.len();
+    let page = ops::add_page(&mut prj, PageKind::Model(id), at);
+    let (mut app, ctx) = app_with(prj);
+    app.session.page = page;
+    assert!(app.cmd_enabled(Cmd::ModelViewAdd) && !app.cmd_enabled(Cmd::ModelViewDimension));
+    one_named_step(&mut app, "set_model_view", |app| app.add_model_view(id, ViewDir::Top, false).unwrap());
+    let views = app.session.prj.pages[page].model.placed.clone();
+    assert!(views.len() > 1 && views.last().unwrap().dir == ViewDir::Top);
+    assert_eq!(app.editor.selected_view(&app.session.prj, page), Some(views.len() - 1));
+    app.exec(&ctx, Cmd::ModelViewDimension);
+    assert!(app.editor.measures_view());
+    one_named_step(&mut app, "set_model_view", |app| app.exec(&ctx, Cmd::ModelViewAutomatic));
+    assert!(app.session.prj.pages[page].model.placed.is_empty());
+    app.editor.view_selected = None;
+    one_named_step(&mut app, "set_model_view", |app| app.exec(&ctx, Cmd::ModelViewTagLegend));
+    assert!(app.session.prj.pages[page].model.placed.iter().all(|v| v.own_tags));
+    app.editor.view_selected = Some((app.session.prj.pages[page].id, 0));
+    app.exec(&ctx, Cmd::ModelViewDetail);
+    assert_eq!(app.editor.picks_region(), Some(true));
+    one_named_step(&mut app, "set_model_view", |app| app.exec(&ctx, Cmd::ModelViewTags));
+    assert!(app.session.prj.pages[page].model.placed[0].hide_tags && !app.command_state(Cmd::ModelViewTags).on);
+    one_named_step(&mut app, "set_model_view", |app| app.exec(&ctx, Cmd::ModelViewIndependent));
+    assert!(app.session.prj.pages[page].model.placed[0].independent && app.command_state(Cmd::ModelViewIndependent).on);
+    while !app.session.prj.pages[page].model.placed.is_empty() {
+        app.active_doc = Pane::Page;
+        app.editor.select_view(Some((app.session.prj.pages[page].id, 0)));
+        assert!(app.cmd_enabled(Cmd::Delete));
+        one_named_step(&mut app, "set_model_view", |app| app.exec(&ctx, Cmd::Delete));
+    }
+    assert!(!app.cmd_enabled(Cmd::Delete));
+    // New model view pages receive model_defaults, separate from mounting_defaults.
+    app.shell.model_defaults.tag_min = Some(1.5);
+    app.add_page(PageKind::Model(id));
+    assert_eq!(app.session.prj.pages[app.session.page].model.defaults.tag_min, Some(1.5));
+}
+
+#[test]
 fn a_view_is_added_to_a_mounting_layout_page_from_the_ribbon() {
     use openecraft_core::panel::Face;
     let prj = openecraft_core::sample::demo_project();
@@ -544,7 +585,7 @@ fn a_view_is_added_to_a_mounting_layout_page_from_the_ribbon() {
     app.session.page = page;
     assert!(app.cmd_enabled(Cmd::MountingViewAdd) && !app.cmd_enabled(Cmd::MountingViewDimension));
     let id = app.mounting_page().unwrap().id;
-    one_named_step(&mut app, "set_mounting_view", |app| app.add_mounting_view(id, Face::Roof).unwrap());
+    one_named_step(&mut app, "set_mounting_view", |app| app.add_mounting_view(id, Face::Roof, false).unwrap());
     let views = app.session.prj.pages[page].mounting_views.clone();
     assert!(views.len() > 1 && views.last().unwrap().face == Face::Roof, "beside the views the page showed");
     assert_eq!(app.editor.selected_view(&app.session.prj, page), Some(views.len() - 1));
@@ -684,6 +725,17 @@ fn pages_are_duplicated_copied_and_pasted_by_their_place() {
         assert_eq!(app.session.prj.pages[count].description, app.session.prj.pages[a].description, "{what}");
         assert_eq!(app.session.prj.pages[count + 1].description, app.session.prj.pages[b].description, "{what}");
     }
+}
+
+/// Issue #2024: a page the list does not show, opened for other pages, is no longer marked.
+#[test]
+fn a_list_of_chosen_pages_forgets_hidden_marks() {
+    let (mut app, _ctx) = app_with(openecraft_core::sample::demo_project());
+    let rows: Vec<usize> = (0..app.session.prj.pages.len()).collect();
+    app.page_marks.click(1, 0, app.page_stamp(), &rows, true, false);
+    assert_eq!(app.page_marks.chosen(0, rows.len(), app.page_stamp()), [0, 1]);
+    app.page_list.list_only(Some([app.session.prj.pages[2].id].into()));
+    assert_eq!(app.page_marks.chosen(0, rows.len(), app.page_stamp()), [0]);
 }
 
 /// Issue #2024: a working section limits Previous and Next page, and the pages it hides are no longer marked.
@@ -1077,6 +1129,23 @@ fn undo_the_rest_can_be_chosen_once_another_user_changed_a_part_of_the_last_step
     app.run(&ctx, Cmd::UndoRest);
     assert_eq!((app.session.prj.pages[0].name.as_str(), app.session.prj.pages[1].name.as_str()), ("Theirs", second.as_str()));
     assert!(!app.cmd_enabled(Cmd::UndoRest));
+}
+
+#[test]
+fn devices_pasted_to_number_later_have_a_question_mark_until_the_run() {
+    let (ctx, mut app) = crate::app::tests::opened_demo();
+    let (page, id) = app.session.prj.pages.iter().enumerate().find_map(|(i, p)| Some((i, p.symbols.iter().find(|s| s.tag == "-Q1")?.id))).unwrap();
+    app.active_doc = Pane::Page;
+    app.session.page = page;
+    app.editor.selection = std::collections::BTreeSet::from([id]);
+    app.exec(&ctx, Cmd::Copy);
+    let (rev, before) = (app.session.history.rev, app.session.prj.all_tags().len());
+    app.exec(&ctx, Cmd::PasteNumberLater);
+    let open = |app: &App| app.session.prj.all_tags().into_iter().filter(|t| openecraft_core::structure::is_open_tag(t)).count();
+    assert_eq!((app.session.history.rev, open(&app), app.session.prj.all_tags().len()), (rev + 1, 1, before + 1), "one undo step");
+    let how = openecraft_core::numbering::DeviceNumbering { only_open: true, ..Default::default() };
+    assert_eq!(openecraft_panes::app::numbering_ui::number_devices(&mut app.session, &app.plugins, &how), Ok(1));
+    assert_eq!((app.session.history.rev, open(&app)), (rev + 2, 0));
 }
 
 #[test]

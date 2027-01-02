@@ -26,6 +26,8 @@ pub mod assistant_ui;
 pub mod attrs;
 pub mod backstage;
 pub mod bill_ui;
+pub mod cable_numbering_ui;
+pub mod cablegen_ui;
 pub mod cables_pane;
 pub mod cables_ui;
 pub mod connections_pane;
@@ -46,23 +48,28 @@ pub mod dock_ui;
 pub mod edge_tabs_ui;
 pub mod monitored_ui;
 pub mod monitors_ui;
+pub mod model_views_ui;
 pub mod mounting_views_ui;
 pub mod page_views_ui;
 pub mod pane_windows_ui;
 pub mod project_windows_ui;
 pub mod files;
 pub mod find_ui;
+pub mod function_texts_ui;
 pub mod go_to_ui;
 pub mod help_pane;
 pub mod layout_panes;
 pub mod insert_center_ui;
 pub mod adapt_ui;
+pub mod copy_between_ui;
 pub mod navigator;
 pub mod plc_pane;
 pub mod member_numbers_ui;
 pub mod strips_pane;
 pub mod pane_views;
+pub mod terminal_optimize_ui;
 pub mod unplaced_pane;
+pub mod device_merge_ui;
 pub mod devices_pane;
 pub mod numbering_ui;
 pub mod properties_panel;
@@ -109,6 +116,7 @@ pub mod plugs_ui;
 pub mod tables_ui;
 pub mod page_filter_ui;
 pub mod page_list_ui;
+pub mod page_preview_ui;
 pub mod pages_ui;
 pub mod page_dnd;
 pub mod page_move_ui;
@@ -260,6 +268,8 @@ pub struct ShellState {
     pub updates: crate::updater::Policy,
     /// What new mounting layout pages get as their defaults (Settings › Mounting layout).
     pub mounting_defaults: openecraft_core::model::MountingDefaults,
+    /// What new 3D model view pages get as their defaults (Settings › Model view).
+    pub model_defaults: openecraft_core::model::MountingDefaults,
     /// The release the user skipped: a check at start passes it over.
     pub skipped_version: String,
     /// The title bar shows the button of the Discord server.
@@ -337,6 +347,7 @@ impl Default for ShellState {
             update_check: true,
             updates: crate::updater::Policy::default(),
             mounting_defaults: Default::default(),
+            model_defaults: Default::default(),
             skipped_version: String::new(),
             discord_button: true,
             system_title_bar: false,
@@ -430,6 +441,8 @@ pub enum Deferred {
     Focus(String, bool),
     /// An item of the panel layout shown there: enclosure, item id, in the 3D view.
     FocusItem(usize, u64, bool),
+    /// An enclosure shown in the panel layout.
+    FocusEnclosure(usize),
     /// A page shown (and an item on it selected) by a reference: where a frozen page sends it.
     Goto(usize, u64),
     /// A page shown in the page pane worked in, frozen or not; `true`: opened, not turned
