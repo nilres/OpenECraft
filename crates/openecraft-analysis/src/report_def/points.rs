@@ -85,10 +85,10 @@ pub(super) fn terminals(prj: &Project, conns: &[Connection], nl: &Netlist) -> De
     let address = addresses(prj, nl);
     let mut points = Points::new(DerivedKind::Terminal, prj, conns);
     for strip in openecraft_core::strips::strip_tags(prj) {
-        let below = prj.strips.get(&strip).is_some_and(|d| d.external_below);
         let listed = prj.strip_listed(&strip, StripReport::TerminalConnections);
         for term in openecraft_core::strips::terminals(prj, &strip) {
-            let def = prj.symbol(&prj.pages[term.page].symbols[term.sym].sym);
+            let symbol = &prj.pages[term.page].symbols[term.sym];
+            let (def, below) = (prj.symbol(&symbol.sym), openecraft_core::strips::external_below(prj, symbol));
             let side = |bottom: bool, side: Side| {
                 let pins = def.as_ref().map_or(vec![usize::from(bottom)], |d| d.side_pins(bottom));
                 pins.into_iter().map(move |pin| (PinRef { page: term.page, sym: term.sym, pin }, Some(side)))

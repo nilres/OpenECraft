@@ -856,12 +856,12 @@ pub fn rows(prj: &Project, strip: &str, nl: &Netlist, open: &Netlist) -> Vec<Row
 pub fn rows_of(strip: &str, nl: &Netlist, targets: &mut NetTargets) -> Vec<Row> {
     let (prj, open) = (targets.prj, targets.open);
     let data = prj.strips.get(strip).cloned().unwrap_or_default();
-    let external_below = data.external_below;
     let numbers = jumper_numbers(prj, strip);
     let mut out = Vec::new();
     let mut max = 0u32;
     for t in terminals(prj, strip) {
         let s = &prj.pages[t.page].symbols[t.sym];
+        let below = external_below(prj, s);
         max = max.max(t.label.parse().unwrap_or(0));
         let pieces = targets.pieces.get(&t.id).cloned().unwrap_or_default();
         // Every connection point of a side: a terminal can have two clamps on a side.
@@ -885,8 +885,8 @@ pub fn rows_of(strip: &str, nl: &Netlist, targets: &mut NetTargets) -> Vec<Row> 
             level: t.level,
             label: t.label.clone(),
             jumper: numbers.get(&t.key).copied().unwrap_or(0),
-            external: side(external_below),
-            internal: side(!external_below),
+            external: side(below),
+            internal: side(!below),
             potential: nl.pin_net.get(&(s.id, 0)).map(|&n| crate::potentials::name_at(prj, nl, n)).unwrap_or_default(),
             location: crate::frame::reference(prj, t.page, s.pos),
             function_text: crate::text::function_text(prj, t.page, s).replace('\n', " "),
@@ -1045,6 +1045,26 @@ pub fn set_opened(prj: &mut Project, strip: &str, ids: &[u64], opened: bool) -> 
     }
     for t in chosen {
         prj.pages[t.page].symbols[t.sym].opened = opened;
+    }
+    Ok(())
+}
+
+/// Whether the external side of the terminal `s` is the lower one: as its strip says, the other way round when its
+/// sides are swapped ([`SymbolInst::sides_swapped`]).
+pub fn external_below(prj: &Project, s: &SymbolInst) -> bool {
+    prj.strips.get(&s.tag).is_some_and(|d| d.external_below) != s.sides_swapped
+}
+
+/// Swaps the external and internal side of the terminals `ids` of `strip`, those of their pieces too; a second time takes
+/// it back. Refused, and nothing changes, for an id that is none of its terminals.
+pub fn swap_sides(prj: &mut Project, strip: &str, ids: &[u64]) -> Result<(), String> {
+    let list = terminals(prj, strip);
+    if let Some(id) = ids.iter().find(|id| !list.iter().any(|t| t.id == **id)) {
+        return Err(tr_fmt!("No terminal {} on strip {}", id, strip));
+    }
+    for t in list.iter().filter(|t| ids.contains(&t.id)) {
+        let s = &mut prj.pages[t.page].symbols[t.sym];
+        s.sides_swapped = !s.sides_swapped;
     }
     Ok(())
 }

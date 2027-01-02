@@ -18,6 +18,7 @@
 (repairable)	(reparierbar)	(réparable)	(reparable)
 (set in the program)	(im Programm eingestellt)	(défini dans le programme)	(definido en el programa)
 (set, type to replace)	(gesetzt, zum Ersetzen eingeben)	(défini, saisir pour remplacer)	(definida, escriba para reemplazarla)
+(sides swapped)	(Seiten getauscht)	(côtés inversés)	(lados intercambiados)
 (standard columns)	(Standardspalten)	(colonnes standard)	(columnas estándar)
 (top level)	(oberste Ebene)	(niveau supérieur)	(nivel superior)
 (unchanged)	(unverändert)	(inchangé)	(sin cambios)
@@ -4895,6 +4896,8 @@ Sunrise {}, sunset {}	Sonnenaufgang {}, Sonnenuntergang {}	Lever du soleil {}, c
 Supply and conditions	Einspeisung und Bedingungen	Alimentation et conditions	Alimentación y condiciones
 Surge protection	Überspannungsschutz	Protection contre les surtensions	Protección contra sobretensiones
 Surroundings	Umgebungsbereich	Zone environnante	Área circundante
+Swap sides	Seiten tauschen	Inverser les côtés	Intercambiar los lados
+Swaps the external and internal side of the marked terminals	Tauscht die externe und die interne Seite der markierten Klemmen	Inverse le côté externe et le côté interne des bornes marquées	Intercambia el lado externo y el interno de los bornes marcados
 Swing frames out	Schwenkrahmen ausgeschwenkt	Cadres pivotants sortis	Bastidores pivotantes fuera
 Swing the enclosure door open or shut (door devices and their wires move with it)	Gehäusetür auf- oder zuschwenken (Türgeräte und ihre Drähte schwenken mit)	Ouvrir ou fermer la porte de l'armoire (les appareils de porte et leurs fils pivotent avec elle)	Abrir o cerrar la puerta del armario (los equipos de la puerta y sus cables giran con ella)
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Die Schranktür auf- oder zuschwenken (Türgeräte und ihre Drähte bewegen sich mit); der Winkel steht im Menü eines Rechtsklicks	Ouvrir ou fermer la porte de l'armoire (les appareils de porte et leurs fils suivent) ; l'angle est dans le menu du clic droit	Abrir o cerrar la puerta del armario (los aparatos de la puerta y sus hilos se mueven con ella); el ángulo está en el menú del clic derecho
