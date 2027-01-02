@@ -1375,6 +1375,7 @@ Descriptions	Kuvaukset
 Deselect	Poista valinta
 Designation side	Merkinnän puoli
 Designations	Tunnukset
+Designations from a list	Nimitykset luettelosta
 Designations of the parts	Osien nimitykset
 Designations separated by blanks; empty: those of the symbol	Tunnukset välilyönnein erotettuina; tyhjä: symbolin tunnukset
 Designations with letters	Kirjaimia sisältävät nimitykset
@@ -3238,6 +3239,7 @@ On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	Päällä: A1.1 muuttu
 One KBL file (VDA 4964) per harness	Yksi KBL-tiedosto (VDA 4964) johtosarjaa kohden
 One category a line, shown first in this order	Yksi luokka riviä kohti, näytetään ensin tässä järjestyksessä
 One counter for different identifying letters (-K1, -KT2, -KA3)	Yksi laskuri eri tunnuskirjaimille (-K1, -KT2, -KA3)
+One designation per line	Yksi nimitys riviä kohti
 One format per line: objects equal in all of them share a row	Yksi muoto riviä kohti: kohteet, jotka ovat kaikissa samat, jakavat rivin
 One leaf	Yksi lehti
 One length for the rails, ducts and busbars selected	Yksi pituus valituille kiskoille, kouruille ja kokoojakiskoille
@@ -5113,6 +5115,7 @@ The files' values were kept	Tiedostojen arvot säilytettiin
 The finding is not among the messages shown: check the project again	Havainto ei ole näytettyjen viestien joukossa: tarkista projekti uudelleen
 The first hour	Ensimmäinen tunti
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Ensimmäinen päätoiminto ja laitelaatikko, ei luetteloa kaikista; päätoiminnon apukoskettimet luetellaan aina
+The first one goes to the first row that is numbered; rows after the last one stay as they are	Ensimmäisen saa ensimmäinen numeroitava rivi; viimeisen jälkeiset rivit säilyvät ennallaan
 The first rule that tells the two ends apart decides; without one the source of the first connection of the cable is that of the cable. Cable reports list the source first.	Ensimmäinen sääntö, joka erottaa päät toisistaan, ratkaisee; ilman sitä kaapelin lähde on sen ensimmäisen yhteyden lähde. Kaapeliraportit luettelevat lähteen ensin.
 The folder and its files stay where they are	Kansio ja sen tiedostot jäävät paikoilleen
 The folder holds no project folder (.oecproj file).	Kansiossa ei ole projektikansiota (.oecproj-tiedostoa).

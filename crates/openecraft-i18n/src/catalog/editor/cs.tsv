@@ -936,6 +936,7 @@ Descriptions	Popisy
 Deselect	Zrušit výběr
 Designation side	Strana označení
 Designations	Označení
+Designations from a list	Označení ze seznamu
 Designations of the parts	Označení z artiklů
 Designations separated by blanks; empty: those of the symbol	Označení oddělená mezerami; prázdné: označení symbolu
 Designations with letters	Označení s písmeny
@@ -2314,6 +2315,7 @@ On the roof, joined to the air-termination conductors; move it to its place	Na s
 On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	Zapnuto: z A1.1 bude A3.1, když se z A1 stane A3. Vypnuto: A1.1 zůstane
 One category a line, shown first in this order	Jedna kategorie na řádek, zobrazené jako první v tomto pořadí
 One counter for different identifying letters (-K1, -KT2, -KA3)	Jeden čítač pro různá identifikační písmena (-K1, -KT2, -KA3)
+One designation per line	Jedno označení na řádek
 One format per line: objects equal in all of them share a row	Jeden formát na řádek: objekty shodné ve všech sdílejí řádek
 One leaf	Jedno křídlo
 One length for the rails, ducts and busbars selected	Jedna délka pro vybrané lišty, kanály a přípojnice
@@ -3643,6 +3645,7 @@ The file could not be imported as parts.	Soubor se nepodařilo importovat jako a
 The file has settings this version does not know, they are left out: {}	Soubor obsahuje nastavení, která tato verze nezná, budou vynechána: {}
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Soubor nemá žádný z formátů, ze kterých se artikly načítají: CSV, JSON, BMEcat, EPLAN XML, EDZ nebo balíček ZIP konfigurátoru skříní.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	První hlavní funkce a box zařízení, ne seznam všech; pomocné kontakty hlavní funkce jsou vždy uvedeny
+The first one goes to the first row that is numbered; rows after the last one stay as they are	První dostane první číslovaný řádek; řádky za posledním zůstanou, jak jsou
 The first rule that tells the two ends apart decides; without one the source of the first connection of the cable is that of the cable. Cable reports list the source first.	Rozhoduje první pravidlo, které oba konce rozliší; bez něj je zdrojem kabelu zdroj jeho prvního spojení. Sestavy kabelů uvádějí zdroj jako první.
 The folder holds no project folder (.oecproj file).	Složka neobsahuje žádnou složku projektu (soubor .oecproj).
 The folder holds several project folders: choose the folder of one of them.	Složka obsahuje několik složek projektů: vyberte složku jednoho z nich.

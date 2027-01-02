@@ -43,20 +43,23 @@ fn parts(label: &str) -> (&str, &str, &str) {
 }
 
 /// The new designations of `items` in the sequence `order` (`None`: it stays). What stays keeps
-/// its designation to itself, and so do the designations `taken`: their numbers are left out.
-fn assign(items: &[Item], order: &[usize], taken: &[String], rule: &Numbering) -> Vec<Option<String>> {
+/// its designation to itself, and so do the designations `taken`: their numbers are left out, and a list of
+/// designations that has one of them is refused.
+fn assign(items: &[Item], order: &[usize], taken: &[String], rule: &Numbering) -> Result<Vec<Option<String>>, String> {
+    let listed = !rule.designations.is_empty();
+    let by_letters = if listed { Letters::Replace } else { rule.letters };
     // The designation without the prefix and suffix an earlier numbering gave it.
     let bare = |i: usize| {
         let label = items[i].label.as_str();
         label.strip_prefix(rule.prefix.as_str()).and_then(|l| l.strip_suffix(rule.suffix.as_str())).filter(|l| !l.is_empty()).unwrap_or(label)
     };
     let split: Vec<(&str, &str, &str)> = (0..items.len()).map(|i| parts(bare(i))).collect();
-    let letters = |i: usize| if rule.letters == Letters::Replace { ("", "") } else { (split[i].0, split[i].2) };
+    let letters = |i: usize| if by_letters == Letters::Replace { ("", "") } else { (split[i].0, split[i].2) };
     let numbered: Vec<bool> = (0..items.len())
         .map(|i| {
             let it = &items[i];
             let open = !rule.open_only || it.label.contains('?');
-            it.chosen && open && it.conductor == Conductor::Number && (rule.letters != Letters::Skip || letters(i) == ("", ""))
+            it.chosen && open && it.conductor == Conductor::Number && (by_letters != Letters::Skip || letters(i) == ("", ""))
         })
         .collect();
     // Two terminals have one designation only as levels of a block whose bottom one has it too.
@@ -79,7 +82,7 @@ fn assign(items: &[Item], order: &[usize], taken: &[String], rule: &Numbering) -
                 Levels::Designation => g.iter().any(|&m| items[m].block == items[i].block && items[m].label == items[i].label),
                 Levels::Each => false,
             };
-            let run = last && rule.levels != Levels::Each && rule.letters == Letters::Keep && !split[i].1.is_empty() && !split[i].1.contains('?') && g.last().is_some_and(|&m| split[m].1 == split[i].1);
+            let run = last && rule.levels != Levels::Each && by_letters == Letters::Keep && !split[i].1.is_empty() && !split[i].1.contains('?') && g.last().is_some_and(|&m| split[m].1 == split[i].1);
             (together || run) && g.iter().all(|&m| letters(m) != letters(i) || may_share(i, m))
         };
         let count = groups.len();
@@ -90,6 +93,20 @@ fn assign(items: &[Item], order: &[usize], taken: &[String], rule: &Numbering) -
     }
     let mut used: HashSet<String> = taken.iter().cloned().collect();
     used.extend((0..items.len()).filter(|&i| !numbered[i]).map(|i| items[i].label.clone()));
+    let mut out = vec![None; items.len()];
+    if listed {
+        // What the list has nothing for stays as it is.
+        used.extend(groups.iter().skip(rule.designations.len()).flatten().map(|&i| items[i].label.clone()));
+        for (group, new) in groups.iter().zip(&rule.designations).filter(|(g, _)| !g.is_empty()) {
+            if used.contains(new) {
+                return Err(tr_fmt!("The designation {} of the list is that of one that is not numbered", new));
+            }
+            for &i in group {
+                out[i] = Some(new.clone()).filter(|n| *n != items[i].label);
+            }
+        }
+        return Ok(out);
+    }
     let (step, mut number) = (u64::from(rule.step.max(1)), u64::from(rule.start));
     if !rule.fill_gaps {
         let highest = (0..items.len()).filter(|&i| !numbered[i]).filter_map(|i| split[i].1.parse::<u64>().ok()).filter(|n| *n <= u64::from(u32::MAX)).max();
@@ -97,7 +114,6 @@ fn assign(items: &[Item], order: &[usize], taken: &[String], rule: &Numbering) -
             number += ((h - number) / step + 1) * step;
         }
     }
-    let mut out = vec![None; items.len()];
     for group in &groups {
         let name = |number: u64, i: usize| rule.designation(number, letters(i).0, letters(i).1);
         while group.iter().any(|&i| used.contains(&name(number, i))) {
@@ -110,7 +126,7 @@ fn assign(items: &[Item], order: &[usize], taken: &[String], rule: &Numbering) -
         }
         number += step;
     }
-    out
+    Ok(out)
 }
 
 /// The designations `names` (`None`: none for it) for the `items` to be numbered. What stays keeps its designation to
@@ -232,7 +248,7 @@ pub fn plan_terminals(prj: &Project, nl: &Netlist, conns: &[Connection], strip: 
         .collect();
     let places: Vec<(usize, usize, u8)> = list.iter().map(|t| (t.page, t.sym, t.level)).collect();
     let taken: Vec<String> = strips::unplaced_terminals(prj, strip).into_iter().map(|t| t.label).collect();
-    let new = if rule.by_part { by_name(&items, strips::areas::designations(prj, strip), &taken, rule)? } else { assign(&items, &sequence(prj, conns, &places, rule.sequence), &taken, rule) };
+    let new = if rule.by_part { by_name(&items, strips::areas::designations(prj, strip), &taken, rule)? } else { assign(&items, &sequence(prj, conns, &places, rule.sequence), &taken, rule)? };
     Ok(list.into_iter().zip(new).filter_map(|(t, new)| new.map(|new| Change { symbols: vec![(t.page, t.sym, t.id)], old: t.label, new })).collect())
 }
 
@@ -302,7 +318,7 @@ pub fn plan_pins(prj: &Project, nl: &Netlist, conns: &[Connection], plug: &str, 
         let mut names = plugs::part_designations(prj, plug).into_iter();
         by_name(&items, items.iter().map(|_| names.next()).collect(), &taken, rule)?
     } else {
-        assign(&items, &sequence(prj, conns, &places, rule.sequence), &taken, rule)
+        assign(&items, &sequence(prj, conns, &places, rule.sequence), &taken, rule)?
     };
     Ok(pins.into_iter().zip(new).filter_map(|((old, all), new)| new.map(|new| Change { symbols: all.iter().map(|p| (p.page, p.sym, p.id)).collect(), old, new })).collect())
 }

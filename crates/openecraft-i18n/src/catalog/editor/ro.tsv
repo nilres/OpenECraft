@@ -936,6 +936,7 @@ Descriptions	Descrieri
 Deselect	Deselectare
 Designation side	Latura denumirii
 Designations	Denumiri
+Designations from a list	Denumiri dintr-o listă
 Designations of the parts	Denumirile articolelor
 Designations separated by blanks; empty: those of the symbol	Denumiri separate prin spații; gol: cele ale simbolului
 Designations with letters	Denumiri cu litere
@@ -2314,6 +2315,7 @@ On the roof, joined to the air-termination conductors; move it to its place	Pe a
 On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	Pornit: A1.1 devine A3.1 când A1 devine A3. Oprit: A1.1 rămâne
 One category a line, shown first in this order	O categorie pe linie, afișate primele în această ordine
 One counter for different identifying letters (-K1, -KT2, -KA3)	Un singur contor pentru litere de identificare diferite (-K1, -KT2, -KA3)
+One designation per line	O denumire pe rând
 One format per line: objects equal in all of them share a row	Un format pe linie: obiectele egale în toate împart un rând
 One leaf	Un canat
 One length for the rails, ducts and busbars selected	O singură lungime pentru șinele, canalele și barele colectoare selectate
@@ -3643,6 +3645,7 @@ The file could not be imported as parts.	Fișierul nu a putut fi importat ca art
 The file has settings this version does not know, they are left out: {}	Fișierul are setări pe care această versiune nu le cunoaște; sunt omise: {}
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Fișierul nu are niciunul dintre formatele din care se citesc articole: CSV, JSON, BMEcat, EPLAN XML, EDZ sau pachetul ZIP al unui configurator de carcase.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Prima funcție principală și casetă de dispozitiv, nu o listă a tuturor; contactele auxiliare ale unei funcții principale sunt listate mereu
+The first one goes to the first row that is numbered; rows after the last one stay as they are	Prima revine primului rând numerotat; rândurile de după ultima rămân cum sunt
 The first rule that tells the two ends apart decides; without one the source of the first connection of the cable is that of the cable. Cable reports list the source first.	Decide prima regulă care deosebește cele două capete; fără ea, sursa primei conexiuni a cablului este cea a cablului. Rapoartele de cabluri listează întâi sursa.
 The folder holds no project folder (.oecproj file).	Dosarul nu conține niciun dosar de proiect (fișier .oecproj).
 The folder holds several project folders: choose the folder of one of them.	Dosarul conține mai multe dosare de proiect: alegeți dosarul unuia dintre ele.

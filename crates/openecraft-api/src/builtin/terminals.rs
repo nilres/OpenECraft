@@ -50,6 +50,7 @@ pub(super) const NUMBER_OPEN: Param = optional("open_only", Kind::Bool, tr_const
 pub(super) const NUMBER_GAPS: Param = optional("fill_gaps", Kind::Bool, tr_const!("Take free numbers from the start on (default); false: go on after the highest number of what is not numbered"));
 pub(super) const NUMBER_SORT: Param = optional("sort", Kind::Bool, tr_const!("Sort by the new designations; without it everything keeps its place"));
 
+pub(super) const NUMBER_LIST: Param = optional("designations", Kind::Str, tr_const!("The designations themselves instead of numbers, separated by commas, e.g. U1,V1,W1,PE: the first goes to the first one numbered, those after the last stay; start, step, prefix, suffix, letters and fill_gaps say nothing then. Empty: numbers"));
 pub(super) const NUMBER_BY_PART: Param = optional("by_part", Kind::Bool, tr_const!("The designations the function templates of the parts name, for the terminals or pins that fill them; one without a name stays. Goes before the numbers"));
 pub(super) const NUMBER_SCHEME: Param = optional("scheme", Kind::Str, tr_const!("Numbering scheme of the library whose rule applies (list_member_numberings); the other parameters given change it"));
 
@@ -75,6 +76,9 @@ fn changed_rule(mut rule: Numbering, a: &Args) -> Result<Numbering, String> {
         if let Some(v) = a.str(key) {
             *field = v.trim().into();
         }
+    }
+    if let Some(v) = a.str("designations") {
+        rule.designations = Numbering::read_designations(v);
     }
     if let Some(v) = Sequence::ALL.into_iter().find(|v| a.str("sequence") == Some(v.key())) {
         rule.sequence = v;
@@ -352,6 +356,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             NUMBER_OPEN,
             NUMBER_GAPS,
             NUMBER_SORT,
+            NUMBER_LIST,
             NUMBER_BY_PART,
         ],
         run: number_terminals,
@@ -379,6 +384,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             NUMBER_OPEN,
             NUMBER_GAPS,
             NUMBER_SORT,
+            NUMBER_LIST,
             NUMBER_BY_PART,
             optional("remove", Kind::Bool, tr_const!("Remove the scheme instead")),
         ],

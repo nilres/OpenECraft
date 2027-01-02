@@ -937,6 +937,7 @@ Descriptions	Opisy
 Deselect	Usuń zaznaczenie
 Designation side	Strona oznaczenia
 Designations	Oznaczenia
+Designations from a list	Oznaczenia z listy
 Designations of the parts	Oznaczenia z artykułów
 Designations separated by blanks; empty: those of the symbol	Oznaczenia rozdzielone spacjami; puste: oznaczenia symbolu
 Designations with letters	Oznaczenia z literami
@@ -2316,6 +2317,7 @@ On the roof, joined to the air-termination conductors; move it to its place	Na d
 On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	Wł.: A1.1 staje się A3.1, gdy A1 staje się A3. Wył.: A1.1 pozostaje
 One category a line, shown first in this order	Jedna kategoria w wierszu, pokazywane najpierw w tej kolejności
 One counter for different identifying letters (-K1, -KT2, -KA3)	Jeden licznik dla różnych liter kodu (-K1, -KT2, -KA3)
+One designation per line	Jedno oznaczenie w wierszu
 One format per line: objects equal in all of them share a row	Jeden format na wiersz: obiekty równe we wszystkich dzielą wiersz
 One leaf	Jedno skrzydło
 One length for the rails, ducts and busbars selected	Jedna długość dla zaznaczonych szyn, kanałów i szyn zbiorczych
@@ -3648,6 +3650,7 @@ The file could not be imported as parts.	Pliku nie udało się zaimportować jak
 The file has settings this version does not know, they are left out: {}	Plik ma ustawienia, których ta wersja nie zna, zostają pominięte: {}
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Plik nie ma żadnego z formatów, z których odczytywane są artykuły: CSV, JSON, BMEcat, EPLAN XML, EDZ ani pakietu ZIP konfiguratora obudów.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Pierwsza funkcja główna i skrzynka urządzenia, nie lista wszystkich; styki pomocnicze funkcji głównej są zawsze wymienione
+The first one goes to the first row that is numbered; rows after the last one stay as they are	Pierwsze otrzymuje pierwszy numerowany wiersz; wiersze po ostatnim pozostają bez zmian
 The first rule that tells the two ends apart decides; without one the source of the first connection of the cable is that of the cable. Cable reports list the source first.	Decyduje pierwsza reguła, która rozróżnia oba końce; bez niej źródłem kabla jest źródło jego pierwszego połączenia. Raporty kabli podają źródło jako pierwsze.
 The folder holds no project folder (.oecproj file).	Folder nie zawiera folderu projektu (pliku .oecproj).
 The folder holds several project folders: choose the folder of one of them.	Folder zawiera kilka folderów projektów: wybierz folder jednego z nich.

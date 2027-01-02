@@ -967,6 +967,7 @@ Descriptions	Açıklamalar
 Deselect	Seçimi kaldır
 Designation side	Tanım tarafı
 Designations	Tanımlar
+Designations from a list	Listeden tanımlar
 Designations of the parts	Parçaların tanımları
 Designations separated by blanks; empty: those of the symbol	Boşlukla ayrılmış tanımlamalar; boş: sembolünkiler
 Designations with letters	Harfli tanımlar
@@ -2397,6 +2398,7 @@ On the roof, joined to the air-termination conductors; move it to its place	Çat
 On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	Açık: A1, A3 olunca A1.1, A3.1 olur. Kapalı: A1.1 kalır
 One category a line, shown first in this order	Satır başına bir kategori, bu sırayla önce gösterilir
 One counter for different identifying letters (-K1, -KT2, -KA3)	Farklı tanıtıcı harfler için tek sayaç (-K1, -KT2, -KA3)
+One designation per line	Her satırda bir tanım
 One format per line: objects equal in all of them share a row	Satır başına bir format: hepsinde eşit olan nesneler bir satırı paylaşır
 One leaf	Tek kanat
 One length for the rails, ducts and busbars selected	Seçili raylar, kanallar ve baralar için tek uzunluk
@@ -3766,6 +3768,7 @@ The file could not be imported as parts.	Dosya parça olarak içe aktarılamadı
 The file has settings this version does not know, they are left out: {}	Dosyada bu sürümün bilmediği ayarlar var, bunlar atlanıyor: {}
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Dosya, parçaların okunduğu biçimlerden hiçbiri değil: CSV, JSON, BMEcat, EPLAN XML, EDZ veya bir pano yapılandırıcısının ZIP paketi.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Tümünün listesi değil, ilk ana fonksiyon ve cihaz kutusu; bir ana fonksiyonun yardımcı kontakları her zaman listelenir
+The first one goes to the first row that is numbered; rows after the last one stay as they are	İlki, numaralandırılan ilk satıra verilir; sonuncudan sonraki satırlar olduğu gibi kalır
 The first rule that tells the two ends apart decides; without one the source of the first connection of the cable is that of the cable. Cable reports list the source first.	İki ucu birbirinden ayıran ilk kural belirler; yoksa kablonun ilk bağlantısının kaynağı kablonun kaynağıdır. Kablo raporları önce kaynağı listeler.
 The folder holds no project folder (.oecproj file).	Klasörde proje klasörü (.oecproj dosyası) yok.
 The folder holds several project folders: choose the folder of one of them.	Klasörde birden çok proje klasörü var: birinin klasörünü seçin.

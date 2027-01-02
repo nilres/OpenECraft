@@ -170,6 +170,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The terminals with swapped sides (`SymbolInst::sides_swapped`, F08.3).
 - A further placement that is a piece of a distributed terminal (`SymbolInst::piece`, F08.9); 0.1.8 would also take the wires at a piece for open.
 - The numbering schemes of terminals and pins (`Project::member_numberings`, F08.13), a library kind of their own (folder layout 34, archive version 25).
+- The list of designations such a numbering scheme can have (`Numbering::designations`, F08.13).
 - The numbering schemes of wires and devices (`Project::designation_schemes`, F25.3), a library kind of their own (folder layout 35, archive version 26), and the filter and the hidden numbers of the wire numbering (`WireNumbering::filter`, whose lists `trades`, `functions` and `conductors` are stored beside `skip_kinds`, and `WireNumbering::hidden`); 0.1.8 drops them, numbers every connection of the other kinds and shows the numbers.
 - The groups of the wire numbering (`WireNumbering::groups`, F25.4), in the project and in its schemes; 0.1.8 drops them and numbers all connections by the settings alone, in the next run.
 - The main terminals of a strip with the parts of their areas (`SymbolInst::area_start`, `area_part`, `StripData::no_main_terminals`, F08.5).

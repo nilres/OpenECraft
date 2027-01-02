@@ -194,3 +194,30 @@ fn the_strip_pane_makes_main_terminals_and_gives_an_area_its_part() {
     run(&mut session, &out.steps);
     assert!(mains(&session).is_empty() && session.prj.strips["-X1"].no_main_terminals);
 }
+
+/// Roadmap F08.13: the list of the card gives its designations; switched off, numbers are given again.
+#[test]
+fn the_card_numbers_by_a_list() {
+    let ctx = egui::Context::default();
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = openecraft_core::sample::demo_project();
+    let rule = Numbering { designations: Numbering::read_designations("U1,V1,W1"), ..Default::default() };
+    openecraft_core::model::member_numbering::set(&mut prj, openecraft_core::model::member_numbering::MemberNumbering { name: "Motor".into(), rule: rule.clone() }).unwrap();
+    let mut session = Session::new(prj, None);
+    session.refresh(&plugins, false);
+    let mut st = EngineeringUi { strip: "-X1".into(), ..Default::default() };
+    st.numbering.open = true;
+    let click = |session: &mut Session, st: &mut EngineeringUi, text: &'static str| crate::app::testkit::click(&ctx, text, Default::default(), &mut |ui| strips_pane(session, &plugins, st, true, &[], ui)).steps;
+    assert!(click(&mut session, &mut st, tr("Designations from a list")).is_empty());
+    assert_eq!(st.numbering.list.as_deref(), Some(""));
+    // With nothing in the list nothing is numbered, by numbers neither.
+    st.numbering.rule.start = 50;
+    assert!(click(&mut session, &mut st, tr("Assign numbers")).is_empty());
+    st.numbering.rule = rule;
+    let steps = click(&mut session, &mut st, tr("Assign numbers"));
+    let [step] = steps.as_slice() else { panic!("{steps:?}") };
+    engineering_step(&mut session, &plugins, &Default::default(), &mut Default::default(), step.clone()).unwrap();
+    assert_eq!(strips::terminals(&session.prj, "-X1").iter().map(|t| t.label.as_str()).collect::<Vec<_>>(), ["U1", "V1", "W1", "PE"]);
+    click(&mut session, &mut st, tr("Designations from a list"));
+    assert!(st.numbering.list.is_none() && st.numbering.rule.designations.is_empty());
+}
