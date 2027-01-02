@@ -4000,9 +4000,7 @@ Wheel and touch	ホイールとタッチ
 Wheel: zoom · drag: move · click on a room: its floor plan	ホイール：ズーム · ドラッグ：移動 · 部屋をクリック：その平面図
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	ホイール：ズーム · ドラッグ：移動 · 部屋をクリック：平面図 · 敷地境界の頂点をドラッグ
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	ホイール: ズーム · 右クリック: キャンセル · 図形は 0.5 mm、接続ポイントは 4 mm グリッドにスナップ
-When a symbol is placed	シンボルを配置するとき
 When devices are numbered again	デバイスの番号を付け直すとき
-When devices the project has already are pasted	プロジェクトに既にあるデバイスを貼り付けるとき
 When it differs from the page	ページと異なる場合
 Where	位置
 Where it is on its way; drag to put it there by hand	行程上の現在位置。ドラッグすると手動でその位置に移動できます

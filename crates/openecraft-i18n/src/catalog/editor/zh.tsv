@@ -3993,9 +3993,7 @@ Wheel and touch	滚轮和触摸
 Wheel: zoom · drag: move · click on a room: its floor plan	滚轮：缩放 · 拖动：移动 · 单击房间：其平面图
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	滚轮：缩放 · 拖动：移动 · 单击房间：其平面图 · 拖动场地边界的角点
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	滚轮：缩放 · 右键单击：取消 · 图形捕捉到 0.5 mm，连接点捕捉到 4 mm 栅格
-When a symbol is placed	放置符号时
 When devices are numbered again	设备重新编号时
-When devices the project has already are pasted	粘贴项目中已有的设备时
 When it differs from the page	与该页不同时
 Where	位置
 Where it is on its way; drag to put it there by hand	它在行程中的位置；拖动可手动将其移到该处

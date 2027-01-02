@@ -6204,7 +6204,6 @@ Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Mausrad: Zoom · Rechtsklick: abbrechen · Grafik rastet auf 0,5 mm ein, Anschlusspunkte auf das 4-mm-Raster	Molette : zoom · clic droit : annuler · les graphiques s'alignent sur 0,5 mm, les points de connexion sur la grille de 4 mm	Rueda: zoom · clic derecho: cancelar · los gráficos se ajustan a 0,5 mm, los puntos de conexión a la cuadrícula de 4 mm
 When another user changed a part of the last step: takes back what nobody else changed	Wenn ein anderer Benutzer einen Teil des letzten Schritts geändert hat: nimmt zurück, was sonst niemand geändert hat	Quand un autre utilisateur a modifié une partie de la dernière étape : annule ce que personne d'autre n'a modifié	Cuando otro usuario cambió una parte del último paso: deshace lo que nadie más cambió
 When devices are numbered again	Wenn Betriebsmittel neu nummeriert werden	Quand les appareils sont renumérotés	Al renumerar dispositivos
-When devices the project has already are pasted	Wenn Betriebsmittel, die das Projekt schon hat, eingefügt werden	Quand des appareils que le projet a déjà sont collés	Cuando se pegan dispositivos que el proyecto ya tiene
 When it differs from the page	Wenn sie von der Seite abweicht	Si elle diffère de la page	Si difiere de la página
 When {} is active	Wenn {} aktiv ist	Lorsque {} est actif	Cuando {} está activo
 Where	Lage	Emplacement	Ubicación

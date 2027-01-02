@@ -4257,9 +4257,7 @@ Wheel and touch	Tekerlek ve dokunma
 Wheel: zoom · drag: move · click on a room: its floor plan	Tekerlek: yakınlaştır · sürükle: kaydır · odaya tıkla: kat planı
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Tekerlek: yakınlaştır · sürükle: taşı · odaya tıkla: kat planı · arsa sınırının köşesini sürükle
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Tekerlek: yakınlaştır · sağ tık: iptal · grafikler 0,5 mm'ye, bağlantı noktaları 4 mm ızgaraya yaslanır
-When a symbol is placed	Bir sembol yerleştirildiğinde
 When devices are numbered again	Cihazlar yeniden numaralandığında
-When devices the project has already are pasted	Projede zaten bulunan cihazlar yapıştırıldığında
 When it differs from the page	Sayfadan farklı olduğunda
 When {} is active	{} aktifken
 Where	Konum

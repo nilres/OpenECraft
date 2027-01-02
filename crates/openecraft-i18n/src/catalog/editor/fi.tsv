@@ -5824,7 +5824,6 @@ Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Rulla: zoomaa · hiiren oikea painike: peruuta · grafiikka kohdistuu 0,5 mm:iin, liitäntäpisteet 4 mm:n ruudukkoon
 When another user changed a part of the last step: takes back what nobody else changed	Kun toinen käyttäjä on muuttanut osaa viimeisimmästä vaiheesta: kumoaa sen, mitä kukaan muu ei muuttanut
 When devices are numbered again	Kun laitteet numeroidaan uudelleen
-When devices the project has already are pasted	Kun liitetään laitteita, jotka ovat jo projektissa
 When it differs from the page	Kun se poikkeaa sivusta
 Where	Sijainti
 Where it is on its way; drag to put it there by hand	Missä kohdassa matkaa se on; aseta se käsin vetämällä

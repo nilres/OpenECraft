@@ -4115,9 +4115,7 @@ Wheel and touch	Görgő és érintés
 Wheel: zoom · drag: move · click on a room: its floor plan	Görgő: nagyítás · húzás: mozgatás · kattintás egy helyiségre: alaprajza
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Görgő: nagyítás · húzás: mozgatás · kattintás egy helyiségre: alaprajza · a telekhatár sarkának húzása
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Görgő: nagyítás · jobb kattintás: mégse · a grafika 0,5 mm-re, a csatlakozási pontok a 4 mm-es rácsra illeszkednek
-When a symbol is placed	Szimbólum elhelyezésekor
 When devices are numbered again	Az eszközök újraszámozásakor
-When devices the project has already are pasted	A projektben már meglévő készülékek beillesztésekor
 When it differs from the page	Ha eltér az oldaltól
 Where	Hely
 Where it is on its way; drag to put it there by hand	Hol tart az útján; húzással kézzel oda állítható
