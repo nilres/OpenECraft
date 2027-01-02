@@ -41,6 +41,7 @@ Approve	Goedkeuren
 Approvers	Goedkeurders
 Archive	Archief
 Area	Gebied
+As drawn	Zoals getekend
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Zoals bij elke website ontvangt de server die deze pagina levert het IP-adres van uw apparaat om te kunnen antwoorden.
 Aspect	Aspect
 At rest	In rust
@@ -109,6 +110,7 @@ Circuit breaker	Installatieautomaat
 Circuits	Stroomkringen
 Class	Klasse
 Classes	Klassen
+Classification	Classificatie
 Clear filters	Filters wissen
 Clearance bottom	Afstand onder
 Clearance top	Afstand boven
@@ -673,6 +675,7 @@ Part data is maintained in the parts management	Artikelgegevens worden in het ar
 Part number	Artikelnummer
 Part number already exists	Artikelnummer bestaat al
 Part number of the luminaire	Artikelnummer van het armatuur
+Part numbers	Artikelnummers
 Part numbers that differ only in case	Artikelnummers die alleen in hoofdletters verschillen
 Part picture	Artikelafbeelding
 Part {}	Artikel {}

@@ -41,6 +41,7 @@ Approve	批准
 Approvers	审批人
 Archive	归档
 Area	区域
+As drawn	按绘制长度
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	与所有网站一样，提供本页面的服务器会收到您设备的 IP 地址以便作出响应。
 Aspect	方面
 At rest	初始状态
@@ -105,6 +106,7 @@ Circuit breaker	断路器
 Circuits	回路
 Class	类别
 Classes	类别
+Classification	分类
 Clear filters	清除筛选器
 Clearance bottom	底部间距
 Clearance top	顶部间距
@@ -664,6 +666,7 @@ Part data is maintained in the parts management	部件数据在部件管理中�
 Part number	部件编号
 Part number already exists	部件编号已存在
 Part number of the luminaire	灯具的部件号
+Part numbers	部件编号
 Part numbers that differ only in case	仅大小写不同的部件编号
 Part picture	部件图片
 Part {}	部件 {}
