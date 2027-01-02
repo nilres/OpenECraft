@@ -144,6 +144,7 @@ An option cannot hide all pages	オプションですべてのページを非表
 An outline has 3 to {} corners, not {}	輪郭の角は 3 から {} 個です。{} 個ではありません
 Analog input module	アナログ入力モジュール
 Analog output module	アナログ出力モジュール
+Analysed: its symbols and wires give devices, connections and reports	解析対象: シンボルと配線から機器、接続、レポートが作成されます
 Analysis	分析
 Another program changed library items of the master library during the send: the contents before that are in {}	送信中に別のプログラムがマスターライブラリの項目を変更しました。変更前の内容は {} にあります
 Another section here has this number	ここにある別のセクションがこの番号を使っています
@@ -402,6 +403,7 @@ Connection {} is drawn: its planned definition point on page {} is not read	接�
 Connections of the conductors	導体の接続
 Connector pin-outs and flat cables	コネクタのピン配置とフラットケーブル
 Connector pin-outs: mating faces and pin tables (SVG)	コネクタのピン配置: 嵌合面とピン表 (SVG)
+Connects automatically: the connections are made from the drawing	自動接続: 図面から接続が作成されます
 Contact material	接点材質
 Contactor (single-line)	電磁接触器 (単線)
 Contactor at least (AC-3)	電磁接触器の最小定格 (AC-3)
@@ -613,6 +615,7 @@ Downward shift of the connection point designations	接続ポイントの名称�
 Downwards	下へ
 Drag chain	ケーブルキャリア
 Drawing number	図面番号
+Drawing only: takes no functions	図面のみ: 機能を配置できません
 Drawn	作図
 Drill	ドリル
 Drilling	穴あけ
@@ -1178,6 +1181,7 @@ Macro {}: the project no longer has the macro this box was placed from. Update t
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	マクロ {}: この枠の配置元のマクロはプロジェクトにもうありません。枠を更新すると、代わりに規格 {} のマクロが描かれます
 Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	マクロ {}: 更新スキームはそのボックスの一部だけを対象としますが、プロジェクトは名前ごとに 1 つのマクロを保持します。すべてのボックスを更新してください
 Macros {} and {} have the same item number {}	マクロ {} と {} の項目番号が同じです: {}
+Made from a report	レポートから作成
 Magnetic sensor	磁気センサー
 Magnetic trip current	瞬時引き外し電流
 Main bonding	主等電位ボンディング
@@ -1427,6 +1431,7 @@ Not a valid property library: {}	有効なプロパティライブラリでは�
 Not a wire colour code: {} (one to six letters, e.g. LBU)	電線色コードではありません: {} (1～6 文字の英字、例: LBU)
 Not actuated	非操作
 Not an Excel workbook (.xlsx)	Excel ブック (.xlsx) ではありません
+Not analysed: its symbols and wires give no connections	解析対象外: シンボルと配線から接続は作成されません
 Not connected	未接続
 Not found	見つかりません
 Not grouped	グループ化なし
@@ -1609,7 +1614,9 @@ Page property of the property database (by key)	プロパティデータベー�
 Page structure (=A1+CAB1)	ページ構造 (=A1+CAB1)
 Page types	ページタイプ
 Page {} already exists	ページ {} は既に存在します
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	ページ {0} はページタイプ {1} を取れません：その種類のタイプ ({2}) に基づいていません
 Page {} has no single-line symbols	ページ {} には単線シンボルがありません
+Page {} holds functions, which a graphic page type does not take: {}	ページ {} には、グラフィックページタイプが受け付けない機能があります：{}
 Page {} is locked	ページ {} はロックされています
 Page {} is no schematic, overview or graphics page: it takes no objects	ページ {} は回路図、概要、グラフィックのいずれのページでもないため、オブジェクトを配置できません
 Page {} is out in subproject {}: insert or discard the subproject first	ページ {} はサブプロジェクト {} に取り出されています: 先にサブプロジェクトを戻すか破棄してください
@@ -2870,6 +2877,7 @@ auto: {} (cable {})	自動: {} (ケーブル {})
 auto: {} (connection class {})	自動: {} (接続クラス {})
 auto: {} (potential {})	自動: {} (電位 {})
 auto: {} (project default)	自動: {} (プロジェクトの既定値)
+automatic	自動
 back-up {}	バックアップ {}
 bayed (open)	連結 (開放)
 below	下
@@ -2913,6 +2921,7 @@ in {}	{} 内
 in-line	インライン
 incl.	含む
 instead of {}	{} ではなく
+interactive	手動
 intolerable	耐えられない
 ip (kA)	ip (kA)
 is	と等しい

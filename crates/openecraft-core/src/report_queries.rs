@@ -570,6 +570,8 @@ fn index_reads_alike(a: &Index, b: &Index) -> bool {
         && a.interruptions.iter().zip(b.interruptions.iter()).all(|((x, a), (y, b))| x == y && same(a, b))
         && a.star_sources.len() == b.star_sources.len()
         && a.star_sources.iter().zip(b.star_sources.iter()).all(|((x, a), (y, b))| x == y && same(a, b))
+        && a.by_hand.len() == b.by_hand.len()
+        && a.by_hand.iter().zip(b.by_hand.iter()).all(|((x, a), (y, b))| x == y && a.len() == b.len() && a.iter().zip(b).all(|((a, k), (b, l))| k == l && (a.page, a.sym_id) == (b.page, b.sym_id)))
 }
 
 /// The project of [`Area::Rest`] as it was compared last, with the `id` of the analysis it was compared for.

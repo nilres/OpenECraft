@@ -1006,7 +1006,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	Și cele rezolvate
 Done.	Terminat.
 Door (front)	Ușă (față)
-Door (inside)	Ușă (interior)
 Door NC data (DWG)	Date NC ușă (DWG)
 Door NC data (DXF)	Date NC ușă (DXF)
 Door clearance	Distanță liberă față de ușă
@@ -1346,7 +1345,6 @@ Full screen	Ecran complet
 Fullest stretch	Porțiunea cea mai plină
 Function properties	Proprietăți funcție
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Textul de funcție al funcțiilor din această coloană care nu au unul propriu (listă de dispozitive, scheme de borne, de conectori și PLC)
-Function texts	Texte de funcție
 Function texts of the device…	Textele de funcție ale dispozitivului…
 Function texts of {}	Texte de funcție: {}
 Function {}	Funcția {}
@@ -2031,6 +2029,7 @@ New page	Pagină nouă
 New page after the current one	Pagină nouă după cea curentă
 New page from template	Pagină nouă din șablon
 New page in this section	Pagină nouă în această secțiune
+New page of type {}	Pagină nouă de tip {}
 New pages for every group (strip, plug, cable, device …)	Pagini noi pentru fiecare grupă (șir, conector, cablu, dispozitiv …)
 New partition	Perete despărțitor nou
 New plate on stand-offs	Placă nouă pe distanțiere

@@ -1006,7 +1006,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	Também os concluídos
 Done.	Concluído.
 Door (front)	Porta (frente)
-Door (inside)	Porta (lado interno)
 Door NC data (DWG)	Dados CN da porta (DWG)
 Door NC data (DXF)	Dados CN da porta (DXF)
 Door clearance	Folga da porta
@@ -1346,7 +1345,6 @@ Full screen	Ecrã inteiro
 Fullest stretch	Trecho mais cheio
 Function properties	Propriedades da função
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Texto de função das funções nesta coluna que não têm um próprio (lista de dispositivos, diagramas de bornes, plugues e CLP)
-Function texts	Textos de função
 Function texts of the device…	Textos de função do dispositivo…
 Function texts of {}	Textos de função de {}
 Function {}	Função {}
@@ -2031,6 +2029,7 @@ New page	Nova página
 New page after the current one	Nova página após a atual
 New page from template	Nova página a partir de modelo
 New page in this section	Nova página nesta seção
+New page of type {}	Nova página do tipo {}
 New pages for every group (strip, plug, cable, device …)	Novas páginas para cada grupo (régua, plugue, cabo, dispositivo …)
 New partition	Nova divisória
 New plate on stand-offs	Nova placa sobre espaçadores

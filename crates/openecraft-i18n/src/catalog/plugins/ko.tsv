@@ -101,9 +101,9 @@ Angle in degrees, counter-clockwise	각도(도), 시계 반대 방향
 Another machine id (snake_case) than the one of the file, to have both	둘 다 유지하기 위한 파일과 다른 기계 ID(snake_case)
 As list_designation_schemes shows it	list_designation_schemes가 보여 주는 형태
 Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	개체에 대해 속성 편집기에 묻습니다: 제공하는 값, 대화 상자의 필드 또는 지정한 필드의 값. 아무것도 변경하지 않습니다: 값은 set_properties가 씁니다
+Aspects and page_type separated by commas, e.g. page_type,function,location,document; empty: one level per page designation	쉼표로 구분된 측면과 page_type, 예: page_type,function,location,document, 비워 두면 페이지 식별자마다 한 레벨
 Aspects separated by commas, e.g. function,location	쉼표로 구분된 측면(예: function,location)
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	쉼표로 구분된 측면, 예: function,location,document(document: 페이지 식별자의 문서 종류 &, 생략하면 해당 코드가 제거됨)
-Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	쉼표로 구분된 측면, 예: function,location,document, 비워 두면 페이지 식별자마다 한 레벨
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	배치된 심볼에 기능 정의를 지정합니다(명칭과 스키마를 가져옴)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	장치에 부품을 지정합니다(프로젝트, 기본 제공 카탈로그 또는 부품 서버에서)
 Asynchronous motors add to the short-circuit current	비동기 모터가 단락 전류에 기여함
@@ -558,6 +558,7 @@ Gives a building a lightning protection system or changes it: its class, the num
 Gives a cabinet the mounting planes, the area of the mounting plate and the settings of items (fastening, drilling pattern, collision class, closed and preferred ducts) that another cabinet has and it lacks; no item is added, and what is left to do by hand is listed in open	다른 외함에 있고 이 외함에 없는 장착면, 장착 플레이트 영역, 항목 설정(고정 방식, 드릴 패턴, 충돌 클래스, 닫힘 및 우선 덕트)을 추가합니다. 항목은 추가되지 않으며 직접 해야 할 일은 open에 나열됩니다
 Gives a numbering scheme of wires and devices as the text of a file, which import_designation_scheme and the pane Schemes read into another project	전선과 기기의 번호 체계를 파일의 텍스트로 제공합니다. import_designation_scheme과 창 Schemes가 다른 프로젝트로 읽어 들입니다
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	페이지에 그 종류의 기본 제공 유형을 기반으로 한 유형을 지정합니다. 기능이 있는 페이지에는 그래픽 유형을 지정할 수 없습니다
+Gives a page template of the project a page type based on the built-in type of its kind, for the pages made from it; a graphic type is refused for a template with functions	프로젝트의 페이지 템플릿에 그 종류의 기본 제공 유형을 기반으로 한 페이지 유형을 지정하여 그 템플릿으로 만드는 페이지에 적용합니다. 기능이 있는 템플릿에는 그래픽 유형을 지정할 수 없습니다
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	프로젝트의 부품에 EULUMDAT(.ldt) 또는 IES(.ies) 파일 텍스트의 제조사 배광을 지정하거나 제거합니다. 조명 계산은 이 부품을 사용하는 모든 조명기구에 이를 사용합니다
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	벽 또는 지붕의 창문, 또는 방의 모든 창문에 특정 시점의 주광을 위한 블라인드를 지정하거나 기존 블라인드를 변경합니다: 빛의 투과 비율과 개구부 비율을 가진 직물, 또는 너비, 간격, 기울기, 반사율을 가진 슬랫, 그리고 내려간 정도. 새 블라인드는 끝까지 내려갑니다. 블라인드가 덮는 창문 부분은 블라인드를 통해서만 햇빛과 하늘빛을 통과시키며, 블라인드를 통과한 나머지는 방 안으로 산란시킵니다. 주광률은 블라인드 없이 계산됩니다
 Gives the area that begins at a terminal a terminal part, which counts once and whose function templates the terminals of the area fill in strip order, never one of the next area; the terminal becomes a main terminal. get_strip lists the areas with the templates still open and the terminals without one	단자에서 시작하는 영역에 단자 부품을 지정합니다. 이 부품은 한 번만 계수되며, 영역의 단자가 단자대 순서대로 그 기능 템플릿을 채우고 다음 영역의 단자는 채우지 않습니다. 해당 단자는 주 단자가 됩니다. get_strip은 영역별로 아직 비어 있는 템플릿과 템플릿이 없는 단자를 나열합니다
@@ -1203,8 +1204,6 @@ Page name (default: next number)	페이지 이름(기본값: 다음 번호)
 Page template (list_page_templates) instead of kind	kind 대신 페이지 템플릿(list_page_templates)
 Page the copies go to (default: the same page)	복사본을 넣을 페이지(기본값: 같은 페이지)
 Page to move it to (default: its page)	이동할 대상 페이지(기본값: 심볼이 있는 페이지)
-Page {} cannot take the page type {}: it is not based on the type of its kind ({})	페이지 {0}은(는) 페이지 유형 {1}을(를) 가질 수 없습니다: 그 종류의 유형({2})을 기반으로 하지 않습니다
-Page {} holds functions, which a graphic page type does not take: {}	페이지 {}에 그래픽 페이지 유형이 받지 않는 기능이 있습니다: {}
 Page {} is not among the pages to copy	페이지 {}은(는) 복사할 페이지에 없습니다
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	번호가 새 구조에서 사용 중인 페이지는 다음 빈 번호를 받습니다. 지정하지 않으면 이동이 거부됩니다(기본값 false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	접미사(3.a)가 있는 페이지는 이전 페이지의 하위 페이지로 유지(기본값 true)

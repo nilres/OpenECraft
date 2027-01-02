@@ -237,6 +237,7 @@ Documentation	ドキュメント
 Documents	ドキュメント
 Done	完了
 Door	扉
+Door (inside)	扉 (内側)
 Door cutout	扉の切り欠き
 Download	ダウンロード
 Download the report as an Excel workbook	レポートを Excel ブックとしてダウンロード
@@ -320,6 +321,7 @@ Function definitions	機能定義
 Function template	機能テンプレート
 Function test	動作試験
 Function text	機能テキスト
+Function texts	機能テキスト
 Functional safety	機能安全
 Functions	機能
 Fuse	ヒューズ

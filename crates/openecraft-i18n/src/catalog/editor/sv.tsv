@@ -1007,7 +1007,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	Även klara
 Done.	Klart.
 Door (front)	Dörr (framsida)
-Door (inside)	Dörr (insida)
 Door NC data (DWG)	NC-data för dörr (DWG)
 Door NC data (DXF)	NC-data för dörr (DXF)
 Door clearance	Dörrfrigång
@@ -1347,7 +1346,6 @@ Full screen	Helskärm
 Fullest stretch	Fullaste sträcka
 Function properties	Funktionsegenskaper
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Funktionstext för de funktioner i den här kolumnen som saknar egen (apparatlista, plint-, kontaktdons- och PLC-scheman)
-Function texts	Funktionstexter
 Function texts of the device…	Apparatens funktionstexter…
 Function texts of {}	Funktionstexter för {}
 Function {}	Funktion {}
@@ -2032,6 +2030,7 @@ New page	Ny sida
 New page after the current one	Ny sida efter den aktuella
 New page from template	Ny sida från mall
 New page in this section	Ny sida i detta avsnitt
+New page of type {}	Ny sida av typen {}
 New pages for every group (strip, plug, cable, device …)	Nya sidor för varje grupp (plintrad, kontaktdon, kabel, apparat …)
 New partition	Ny skiljevägg
 New plate on stand-offs	Ny plåt på distanser

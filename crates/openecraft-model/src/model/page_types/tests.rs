@@ -54,3 +54,34 @@ fn a_cover_sheet_with_its_own_layout_can_be_edited() {
     prj.pages.push(old);
     assert!(prj.page_editable(&prj.pages[3]));
 }
+
+#[test]
+fn types_are_put_in_the_order_of_their_names() {
+    let mut names = ["Übersicht", "Schaltplan", "berichte", "Zeichnung", "Typ 10", "Typ 2", "Bericht"];
+    names.sort_by(|a, b| cmp_titles(a, b));
+    assert_eq!(names, ["Bericht", "berichte", "Schaltplan", "Typ 2", "Typ 10", "Übersicht", "Zeichnung"]);
+}
+
+#[test]
+fn a_type_says_what_it_does() {
+    let hint = |key: &str| builtin(key).unwrap().hint();
+    assert_eq!(hint("schematic").lines().count(), 2, "{}", hint("schematic"));
+    assert!(hint("schematic").starts_with("Analysed") && hint("schematic").contains("Connects automatically"));
+    assert!(hint("report").starts_with("Not analysed") && hint("report").contains("Made from a report"));
+    assert!(hint("graphic").contains("Drawing only"));
+    assert_eq!((builtin("report").unwrap().origin.title(), builtin("schematic").unwrap().origin.title()), ("automatic", "interactive"));
+}
+
+#[test]
+fn a_page_takes_only_the_types_of_its_kind_and_a_graphic_one_only_without_functions() {
+    let own = |key: &str, graphic| PageType { key: key.into(), name: key.into(), base: "schematic".into(), graphic, ..Default::default() };
+    let prj = Project { page_types: vec![own("draft", false), own("sketch", true)], ..Default::default() };
+    let coil = [SymbolInst { id: 7, tag: "-K1".into(), ..Default::default() }];
+    assert_eq!(prj.type_key_for(PageKind::Schematic, "draft", "1", &coil).as_deref(), Ok("draft"));
+    assert_eq!(prj.type_key_for(PageKind::Schematic, "schematic", "1", &coil).as_deref(), Ok(""), "the built-in type is stored as none");
+    assert_eq!(prj.type_key_for(PageKind::Schematic, "sketch", "1", &[]).as_deref(), Ok("sketch"));
+    assert!(prj.type_key_for(PageKind::Schematic, "sketch", "1", &coil).unwrap_err().contains("functions"));
+    assert!(prj.type_key_for(PageKind::Overview, "draft", "1", &[]).unwrap_err().contains("not based"));
+    assert_eq!(prj.all_page_types().len(), BUILTIN.len() + 2);
+    assert_eq!((prj.page_type_title("draft"), prj.page_type_title("schematic")), ("draft".to_string(), "Schematic".to_string()));
+}
