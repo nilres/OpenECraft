@@ -379,6 +379,10 @@ den Weg der Kette. Ohne Reihenfolge von Hand gilt die des Schaltplans (*Schaltpl
 gesetzter Punkt kommt nach den sortierten. *Namen* neben dem Namen bietet die verwendeten Namen an, die ohne Gegenstück zuerst. Befehle:
 `list_interruption_points`, `sort_interruption_points`.
 
+Der Bereich *Unterbrechungspunkte* (*Verbindungen › Navigatoren*) listet alle Namen mit ihren Punkten in der Reihenfolge: worauf jeder verweist,
+die Punkte ohne Gegenstück (auch nur diese Namen), und dasselbe Verschieben nach oben und unten. Der Knopf neben einem Namen platziert mit
+dem nächsten Klick auf die Seite einen weiteren Punkt mit ihm.
+
 Der Text des Querverweises ist ein Muster mit Platzhaltern, *Querverweistext* im
 selben Dialog: `{ref}` der Querverweis wie oben (Standard), `{page}`, `{column}` und `{row}` des
 Gegenstücks, `{label}` sein Name, `{device}` das Kennzeichen des Betriebsmittels, das

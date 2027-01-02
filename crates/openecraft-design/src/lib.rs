@@ -68,6 +68,7 @@ pub mod sizing;
 pub mod shield_symbol;
 pub mod strips;
 pub mod terminal_join;
+pub mod terminal_sides;
 pub mod structure_boxes;
 pub mod structure_edit;
 pub mod symbol_inputs;

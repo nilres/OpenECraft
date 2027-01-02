@@ -2091,7 +2091,6 @@ Only name the part, change nothing	Nimeää vain osan eikä muuta mitään
 Only name the parts, change nothing	Nimeä vain tuotteet, älä muuta mitään
 Only pages, functions and devices can be protected: {}	Vain sivuja, toimintoja ja laitteita voidaan suojata: {}
 Only polylines, polygons and splines take more points	Vain murtoviivoihin, monikulmioihin ja splineihin voidaan lisätä pisteitä
-Only rows containing this text, or rows whose property satisfies a comparison such as power > 2 kW	Vain rivit, jotka sisältävät tämän tekstin tai joiden ominaisuus toteuttaa vertailun, kuten power > 2 kW
 Only schematic, overview and graphics pages keep a grid size	Vain piirikaavio-, yleiskatsaus- ja grafiikkasivut säilyttävät ruudukon koon
 Only shows the package, no job is recorded	Näyttää vain paketin, työtä ei kirjata
 Only shows what would change	Näyttää vain, mikä muuttuisi
@@ -3570,7 +3569,6 @@ Unknown source {} (use manual or automatic)	Tuntematon lähde {} (käytä arvoa 
 Unknown state: {}	Tuntematon tila: {}
 Unknown station kind: {}	Tuntematon asematyyppi: {}
 Unknown surface {}	Tuntematon pintatyyppi {}
-Unknown table: {}	Tuntematon taulukko: {}
 Unknown termination: {}	Tuntematon pääte: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Tuntematon tekstikenttä: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable tai cable_definition)
 Unknown translator: {}	Tuntematon kääntäjä: {}

@@ -403,6 +403,8 @@ Colour of selected objects	Kleur van geselecteerde objecten
 Column Segment is missing	Kolom Segment ontbreekt
 Column of the main function	Kolom van de hoofdfunctie
 Column {} cannot be changed	Kolom {} kan niet worden gewijzigd
+Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	Kolommen in hun volgorde, gescheiden door ;, op naam of eigenschapssleutel, elk met een eigen kop na = (standaard: alle kolommen)
+Columns that only inform, separated by ;: a change of them in the file is not applied	Kolommen alleen ter informatie, gescheiden door ;: een wijziging in het bestand wordt niet toegepast
 Commercial kitchen	Grootkeuken
 Commissioning date	Inbedrijfstellingsdatum
 Communication	Communicatie
@@ -1442,6 +1444,7 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Neutrale geleiders m
 New own item of the visual inspection	Nieuw eigen punt van de visuele inspectie
 No blind is \"{}\": {}	Geen zonwering is \"{}\": {}
 No client number is left for this working copy	Er is geen clientnummer meer vrij voor deze werkkopie
+No column of the file belongs to the table: read a file written with a scheme with that scheme	Geen kolom van het bestand hoort bij de tabel: lees een met een schema geschreven bestand met dat schema in
 No connection between {} and {}	Geen verbinding tussen {} en {}
 No devices to add to the single-line diagram	Geen apparaten om aan het eenlijnschema toe te voegen
 No document embedded - choose a file in the page properties	Geen document ingesloten - kies een bestand in de pagina-eigenschappen
@@ -2407,6 +2410,8 @@ Symbols {} and {} have the same item number {}	Symbolen {} en {} hebben hetzelfd
 Syntax error in the formula at {}	Syntaxisfout in de formule bij {}
 T fitting	T-fitting
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Het T-stuk op pagina {} past niet bij zijn draden: het heeft één draad in zijn richting, twee dwars en geen aansluitpunt daar nodig
+Table to edit in a spreadsheet (CSV), columns by a scheme	Tabel om in een spreadsheet te bewerken (CSV), kolommen volgens een schema
+Table to edit in a spreadsheet (Excel), columns by a scheme	Tabel om in een spreadsheet te bewerken (Excel), kolommen volgens een schema
 Tabloid landscape	Tabloid liggend
 Tachometer	Toerenteller
 Tags still to be numbered	Nog te nummeren aanduidingen
@@ -2685,6 +2690,7 @@ The row has no quantity	De rij heeft geen aantal
 The row is for the part {}, the project has {} there	De rij is voor het artikel {}, het project heeft daar {}
 The rows of the part have different position numbers: {}	De rijen van het artikel hebben verschillende positienummers: {}
 The scale must be greater than 0	De schaal moet groter zijn dan 0
+The scheme has the column {} twice	Het schema heeft de kolom {} twee keer
 The scheme has too many rules or a text that is too long	Het schema heeft te veel regels of een te lange tekst
 The scheme {} holds no settings of wires or devices, only a filter	Het schema {} bevat geen instellingen voor draden of apparaten, alleen een filter
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	De sectie [mill_lift] moet het gereedschap in een regel vóór {x} en {y} optillen en in een regel erna laten zakken
@@ -2838,6 +2844,7 @@ Twin ferrule with (from)	Dubbele adereindhuls met (van)
 Twin ferrule with (to)	Dubbele adereindhuls met (naar)
 Twin ferrule {} mm² {}	Dubbele adereindhuls {} mm² {}
 Twin ferrules	Dubbele adereindhulzen
+Two columns of the scheme have the heading {}	Twee kolommen van het schema hebben de kop {}
 Two connection points are named {}.	Twee aansluitpunten heten {}.
 Two connection symbols on page {} lie on the same point	Twee verbindingssymbolen op pagina {} liggen op hetzelfde punt
 Two devices of this run would get the tag {}	Twee apparaten van deze nummering zouden de aanduiding {} krijgen
@@ -3038,6 +3045,7 @@ coding key	codeernok
 contains	bevat
 cooling unit {} W	koelaggregaat {} W
 cut from {} to {} poles	ingekort van {} naar {} polen
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (standaard), connections, terminals, cables, plugs, plc, pages, parts, inspection of inspection_data
 direct (no ducts)	direct (geen goten)
 disturbing	storend
 does not contain	bevat niet
@@ -3379,6 +3387,7 @@ yellow	geel
 {}: category {} needs measures against common cause failure	{}: categorie {} vereist maatregelen tegen uitval door een gemeenschappelijke oorzaak
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: tekens van deze naam die een opmerking of een regel kunnen beëindigen, staan als _ in het programma
 {}: column {} holds a formula without a value: {}	{}: kolom {} bevat een formule zonder waarde: {}
+{}: column {} is a translation: change it in the dictionary of the project	{}: kolom {} is een vertaling: wijzig die in het woordenboek van het project
 {}: compression method not supported	{}: compressiemethode wordt niet ondersteund
 {}: conductors of different cross-sections are entered as a list of cores	{}: geleiders met verschillende doorsneden worden als lijst van aders ingevoerd
 {}: connection point {} of terminal {} is drawn {} times	{}: aansluitpunt {} van klem {} is {} keer getekend

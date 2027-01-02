@@ -79,6 +79,7 @@ A cable for each symbol of a device	Een kabel voor elk symbool van een apparaat
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Een kabelwartel voor elke kabel die een kast verlaat en geen vrije wartel vindt die hem opneemt
 A cable of the bus type for every connection without cable	Een kabel van het bustype voor elke verbinding zonder kabel
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Een kabel die een kast verlaat en geen vrije wartel vindt, krijgt er een van zijn maat: in het dak voor een apparaat in de ruimte, in de bodem voor het veld of een aan de wand hangende kast
+A change of this column in the file is not applied	Een wijziging van deze kolom in het bestand wordt niet toegepast
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Een gewijzigde code maakt het schema tot het eigen schema van het project; een projectsjabloon geeft het door. Apparaten behouden hun aanduiding tot ze worden hernoemd.
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Een controlepunt bewaart het hele project (pagina's, apparaten, artikelen, instellingen) zonder een revisie vrij te geven. Bij het vrijgeven van een revisie wordt het ook bewaard.
 A comparison scheme pairs the objects of projects without a common history by their names and properties. Nothing can be taken over then.	Een vergelijkingsschema koppelt de objecten van projecten zonder gemeenschappelijke geschiedenis op naam en eigenschappen. Er kan dan niets worden overgenomen.
@@ -97,6 +98,7 @@ A frame behind the door that swings out on its hinges: click the cabinet in the 
 A function drawn in {} shows its cross references to {}	Een functie getekend in {} toont haar kruisverwijzingen naar {}
 A further view of the model beside the others, at the same scale	Nog een aanzicht van het model naast de andere, op dezelfde schaal
 A grid size the page keeps as its own; (your grid size): the page uses yours	Een rastergrootte die de pagina als eigen bewaart; (je rastergrootte): de pagina gebruikt die van jou
+A heading cannot contain {}: {}	Een kop mag geen {} bevatten: {}
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Een grote tekst over elke pagina, bijv. CONCEPT terwijl een revisie wordt voorbereid; teksten nemen plaatshouders, leeg: geen stempel.
 A level on top of the highest one	Een verdieping boven de hoogste
 A local file opens locally, a server project is opened on the project server again	Een lokaal bestand opent lokaal, een serverproject wordt opnieuw op de projectserver geopend
@@ -1459,6 +1461,7 @@ Harness {} has blanks around its tag: remove them	Kabelboom {} heeft spaties ron
 Head (CPU / coupler)	Kop (CPU / koppelaar)
 Header	Kop
 Header row	Koprij
+Heading in the file	Kop in het bestand
 Headings	Koppen
 Heat map	Warmtekaart
 Heated to {} % of what trips it	Opgewarmd tot {} % van de uitschakelgrens
@@ -2328,6 +2331,7 @@ Only designations with ?	Alleen benamingen met ?
 Only devices on the current page	Alleen apparaten op de huidige pagina
 Only frames no page uses can be deleted	Alleen kaders die door geen enkele pagina worden gebruikt, kunnen worden verwijderd
 Only in the project	Alleen in het project
+Only informs	Alleen ter informatie
 Only messages of the current page	Alleen meldingen van de huidige pagina
 Only of the same function category	Alleen van dezelfde functiecategorie
 Only on pages of these types (none ticked: on all)	Alleen op pagina's van deze typen (geen aangevinkt: op alle)
@@ -3593,6 +3597,7 @@ The check warns about cable ducts filled above this level	De controle waarschuwt
 The checkpoints changed meanwhile	De controlepunten zijn intussen gewijzigd
 The checks keep the distances between classes and let classes overlap as set in Layout checks	De controles houden de afstanden tussen klassen aan en laten klassen overlappen zoals ingesteld in Lay-outcontroles
 The column holds device tags	De kolom bevat apparaataanduidingen
+The columns shown and written to a file, their order and the language of the file; a file is read back with the scheme it was written with	De kolommen die worden getoond en naar een bestand geschreven, hun volgorde en de taal van het bestand; een bestand wordt ingelezen met het schema waarmee het is geschreven
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	De opdrachten van alle plugins per plugin, met zoeken; de ster zet een opdracht vast op het tabblad Plugins
 The comment or markup is no longer in the project	De opmerking of markering staat niet meer in het project
 The comparison scheme {} is not there any more	Het vergelijkingsschema {} bestaat niet meer
@@ -3833,6 +3838,7 @@ The rooms of the level side by side; click the level again for all of the plant	
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	De ruimtes met de gevraagde en gehaalde verlichtingssterkte en gelijkmatigheid; een klik toont de ruimte
 The same position number: {}	Hetzelfde positienummer: {}
 The scheme has this rule already	Het schema heeft deze regel al
+The scheme needs a column	Het schema heeft een kolom nodig
 The second fault is checked at the line-to-earth voltage	De dubbele fout wordt gecontroleerd met de spanning fase–aarde
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Het geselecteerde apparaat wordt op alle pagina's gemarkeerd: een spoel met al zijn contacten, de andere functies van het apparaat
 The selected devices side by side on the selected rail, from its left end	De geselecteerde apparaten naast elkaar op de geselecteerde rail, vanaf het linkeruiteinde

@@ -79,6 +79,7 @@ A cable for each symbol of a device	Um cabo para cada símbolo de um dispositivo
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Um prensa-cabo para cada cabo que sai de um invólucro e não encontra prensa-cabo livre que o aceite
 A cable of the bus type for every connection without cable	Um cabo do tipo do barramento para cada conexão sem cabo
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Um cabo que sai de um invólucro e não encontra prensa-cabo livre recebe um do seu tamanho: no teto para um dispositivo na sala, no fundo para o campo ou um invólucro pendurado na parede
+A change of this column in the file is not applied	Uma alteração desta coluna no ficheiro não é aplicada
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Um código alterado torna o esquema o próprio do projeto; um modelo de projeto o transmite. Os dispositivos mantêm a sua identificação até serem renomeados.
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Um ponto de verificação guarda o projeto inteiro (páginas, dispositivos, peças, configurações) sem liberar uma revisão. A liberação de uma revisão também o guarda.
 A comparison scheme pairs the objects of projects without a common history by their names and properties. Nothing can be taken over then.	Um esquema de comparação associa os objetos de projetos sem histórico comum pelos nomes e propriedades. Nesse caso, nada pode ser adotado.
@@ -97,6 +98,7 @@ A frame behind the door that swings out on its hinges: click the cabinet in the 
 A function drawn in {} shows its cross references to {}	Uma função desenhada em {} mostra suas referências cruzadas para {}
 A further view of the model beside the others, at the same scale	Outra vista do modelo ao lado das demais, na mesma escala
 A grid size the page keeps as its own; (your grid size): the page uses yours	Um tamanho de grade que a página mantém como próprio; (seu tamanho de grade): a página usa o seu tamanho de grade geral
+A heading cannot contain {}: {}	Um cabeçalho não pode conter {}: {}
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Um texto grande em cada página, p. ex. RASCUNHO enquanto uma revisão é preparada; os textos aceitam marcadores, vazio: sem carimbo.
 A level on top of the highest one	Um piso acima do mais alto
 A local file opens locally, a server project is opened on the project server again	Um arquivo local abre localmente, um projeto do servidor é reaberto no servidor de projetos
@@ -1458,6 +1460,7 @@ Harness {} has blanks around its tag: remove them	O chicote {} tem espaços em v
 Head (CPU / coupler)	Cabeçote (CPU / acoplador)
 Header	Cabeçalho
 Header row	Linha de cabeçalho
+Heading in the file	Cabeçalho no ficheiro
 Headings	Cabeçalhos
 Heat map	Mapa de calor
 Heated to {} % of what trips it	Aquecido a {} % do disparo
@@ -2327,6 +2330,7 @@ Only designations with ?	Somente designações com ?
 Only devices on the current page	Somente dispositivos na página atual
 Only frames no page uses can be deleted	Somente molduras que nenhuma página usa podem ser excluídas
 Only in the project	Somente no projeto
+Only informs	Apenas informativa
 Only messages of the current page	Somente mensagens da página atual
 Only of the same function category	Somente da mesma categoria de função
 Only on pages of these types (none ticked: on all)	Somente em páginas destes tipos (nenhum marcado: em todas)
@@ -3589,6 +3593,7 @@ The check warns about cable ducts filled above this level	A verificação avisa 
 The checkpoints changed meanwhile	Os pontos de verificação mudaram entretanto
 The checks keep the distances between classes and let classes overlap as set in Layout checks	As verificações mantêm as distâncias entre classes e permitem que classes se sobreponham conforme definido em Verificações de layout
 The column holds device tags	A coluna contém identificadores de dispositivo
+The columns shown and written to a file, their order and the language of the file; a file is read back with the scheme it was written with	As colunas mostradas e escritas num ficheiro, a sua ordem e o idioma do ficheiro; um ficheiro é relido com o esquema com que foi escrito
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Os comandos de todos os plug-ins por plug-in, com pesquisa; a estrela fixa um comando na guia Plug-ins
 The comment or markup is no longer in the project	O comentário ou a marcação não está mais no projeto
 The comparison scheme {} is not there any more	O esquema de comparação {} já não existe
@@ -3829,6 +3834,7 @@ The rooms of the level side by side; click the level again for all of the plant	
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	As salas com a iluminância e a uniformidade exigidas e atingidas; um clique mostra a sala
 The same position number: {}	O mesmo número de posição: {}
 The scheme has this rule already	O esquema já tem esta regra
+The scheme needs a column	O esquema precisa de uma coluna
 The second fault is checked at the line-to-earth voltage	A segunda falta é verificada com a tensão fase-terra
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	O dispositivo selecionado é destacado em todas as páginas: uma bobina com todos os seus contatos, as demais funções do dispositivo
 The selected devices side by side on the selected rail, from its left end	Os dispositivos selecionados lado a lado no trilho selecionado, a partir de sua extremidade esquerda

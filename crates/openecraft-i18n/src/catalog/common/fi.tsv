@@ -48,6 +48,7 @@ All connections of the filter	Kaikki suodattimen yhteydet
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Kaikkien sanojen on löydyttävä; AND, OR ja NOT isoin kirjaimin, tekstit lainausmerkeissä, * ja ? jokerimerkkeinä
 Aluminium	Alumiini
 Ambient temperature	Ympäristön lämpötila
+An export profile needs a name	Vientiprofiililla on oltava nimi
 Angle	Kulma
 Another accessory list has the name {}	Toisella lisävarusteluettelolla on nimi {}
 Another program keeps changing the files of the project: the changes made here are in the operation journal and go into the files once it stops	Toinen ohjelma muuttaa jatkuvasti projektin tiedostoja: täällä tehdyt muutokset ovat toimintolokissa ja siirtyvät tiedostoihin, kun se lopettaa
@@ -803,6 +804,7 @@ Only cables with a question mark in their tag get a number	Vain kaapelit, joiden
 Only conductors	Vain johtimet
 Only list what the import would change (default: true)	Luettele vain, mitä tuonti muuttaisi (oletus: true)
 Only rows containing this text	Vain rivit, jotka sisältävät tämän tekstin
+Only rows containing this text, or rows whose property satisfies a comparison such as power > 2 kW	Vain rivit, jotka sisältävät tämän tekstin tai joiden ominaisuus toteuttaa vertailun, kuten power > 2 kW
 Only the boxes this update scheme takes	Vain laatikot, jotka tämä päivityskaavio ottaa
 Only the wires the filter of this scheme keeps are numbered, the others keep their numbers	Vain tämän kaavan suodattimen säilyttämät johdot numeroidaan, muut pitävät numeronsa
 Only trades	Vain alat
@@ -1242,6 +1244,7 @@ The copies get the next number after the highest one of their structure or secti
 The doors shown closed (otherwise they are left out and the inside shows)	Ovet näytetään suljettuina (muuten ne jätetään pois ja sisäpuoli näkyy)
 The drawing has more than {} objects	Piirustuksessa on yli {} objektia
 The first number with a text has no counter: 24V, 24V.2, 24V.3	Ensimmäisessä numerossa, jolla on tietty teksti, ei ole laskuria: 24V, 24V.2, 24V.3
+The export profile {} is no scheme of a table	Vientiprofiili {} ei ole taulukon kaavio
 The first {} of {} rows	Ensimmäiset {} riviä {} rivistä
 The freestanding PV array {} stands outside the plot boundary	Maa-asennettu aurinkopaneelikenttä {} on tontin rajan ulkopuolella
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Häikäisyä arvioidaan oletetuilla istumapaikoilla: ruudukossa, istuen, tilan molempia akseleita pitkin katsoen
@@ -1371,6 +1374,7 @@ Unknown segment: {}	Tuntematon osuus: {}
 Unknown setting: {}	Tuntematon asetus: {}
 Unknown symbol {}	Tuntematon symboli {}
 Unknown symbol: {}	Tuntematon symboli: {}
+Unknown table: {}	Tuntematon taulukko: {}
 Unknown user symbol: {}	Tuntematon käyttäjäsymboli: {}
 Unknown view: {}	Tuntematon näkymä: {}
 Unplaced	Sijoittamattomat

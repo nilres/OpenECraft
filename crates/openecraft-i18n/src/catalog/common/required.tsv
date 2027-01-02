@@ -49,6 +49,7 @@ All connections of the filter	Alle Verbindungen des Filters	Toutes les liaisons 
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Alle Wörter müssen vorkommen; AND, OR und NOT in Großbuchstaben, Texte in Anführungszeichen, * und ? als Platzhalter	Tous les mots doivent être trouvés ; AND, OR et NOT en majuscules, textes entre guillemets, * et ? comme jokers	Deben encontrarse todas las palabras; AND, OR y NOT en mayúsculas, textos entre comillas, * y ? como comodines
 Aluminium	Aluminium	Aluminium	Aluminio
 Ambient temperature	Umgebungstemperatur	Température ambiante	Temperatura ambiente
+An export profile needs a name	Ein Exportprofil braucht einen Namen	Un profil d'exportation a besoin d'un nom	Un perfil de exportación necesita un nombre
 Angle	Winkel	Angle	Ángulo
 Another accessory list has the name {}	Eine andere Zubehörliste hat den Namen {}	Une autre liste d'accessoires porte le nom {}	Otra lista de accesorios tiene el nombre {}
 Another program keeps changing the files of the project: the changes made here are in the operation journal and go into the files once it stops	Ein anderes Programm ändert die Dateien des Projekts immer weiter: Die hier gemachten Änderungen sind im Operationsjournal und kommen in die Dateien, sobald es aufhört	Un autre programme ne cesse de modifier les fichiers du projet : les modifications faites ici sont dans le journal des transactions et iront dans les fichiers dès qu'il s'arrêtera	Otro programa sigue cambiando los archivos del proyecto: los cambios hechos aquí están en el diario de operaciones y pasarán a los archivos en cuanto se detenga
@@ -822,6 +823,7 @@ Only cables with a question mark in their tag get a number	Nur Kabel mit einem F
 Only conductors	Nur Leiter	Seulement les conducteurs	Solo conductores
 Only list what the import would change (default: true)	Nur auflisten, was der Import ändern würde (Standard: true)	Lister seulement ce que l'import modifierait (par défaut : true)	Solo listar lo que cambiaría la importación (por defecto: true)
 Only rows containing this text	Nur Zeilen mit diesem Text	Seulement les lignes contenant ce texte	Solo filas que contienen este texto
+Only rows containing this text, or rows whose property satisfies a comparison such as power > 2 kW	Nur Zeilen mit diesem Text oder Zeilen, deren Eigenschaft einen Vergleich wie power > 2 kW erfüllt	Seulement les lignes contenant ce texte ou dont la propriété satisfait une comparaison comme power > 2 kW	Solo filas que contienen este texto o cuya propiedad cumple una comparación como power > 2 kW
 Only the boxes this update scheme takes	Nur die Kästen, die dieses Aktualisierungsschema nimmt	Seulement les boîtes que prend ce schéma de mise à jour	Solo las cajas que toma este esquema de actualización
 Only the values that differ	Nur die Werte, die sich unterscheiden	Seulement les valeurs qui diffèrent	Solo los valores que difieren
 Only the wires the filter of this scheme keeps are numbered, the others keep their numbers	Nur die Leitungen, die der Filter dieses Schemas behält, werden nummeriert, die anderen behalten ihre Nummern	Seuls les fils que le filtre de ce schéma retient sont numérotés, les autres gardent leurs numéros	Solo se numeran los hilos que conserva el filtro de este esquema, los demás conservan sus números
@@ -1273,6 +1275,7 @@ The door and its devices dashed over the mounting plate	Die Tür und ihre Betrie
 The doors shown closed (otherwise they are left out and the inside shows)	Die Türen geschlossen gezeigt (sonst werden sie weggelassen und das Innere ist zu sehen)	Les portes montrées fermées (sinon elles sont omises et l'intérieur est visible)	Las puertas mostradas cerradas (si no, se omiten y se ve el interior)
 The drawing has more than {} objects	Die Zeichnung hat mehr als {} Objekte	Le dessin a plus de {} objets	El dibujo tiene más de {} objetos
 The first number with a text has no counter: 24V, 24V.2, 24V.3	Die erste Nummer mit einem Text hat keinen Zähler: 24V, 24V.2, 24V.3	Le premier numéro avec un texte n'a pas de compteur : 24V, 24V.2, 24V.3	El primer número con un texto no tiene contador: 24V, 24V.2, 24V.3
+The export profile {} is no scheme of a table	Das Exportprofil {} ist kein Schema einer Tabelle	Le profil d'exportation {} n'est pas un schéma de tableau	El perfil de exportación {} no es un esquema de una tabla
 The first {} of {} rows	Die ersten {} von {} Zeilen	Les {} premières lignes sur {}	Las primeras {} de {} filas
 The freestanding PV array {} stands outside the plot boundary	Die Freiflächenanlage {} steht außerhalb der Grundstücksgrenze	Le champ au sol {} se trouve hors de la limite du terrain	El campo sobre suelo {} está fuera del límite de la parcela
 The front on the left, the top above the bottom beside it; views placed by hand go back to the automatic places	Links die Vorderansicht, daneben die Ansicht von oben über der von unten; von Hand platzierte Ansichten gehen an ihre automatischen Plätze zurück	L'avant à gauche, à côté le dessus au-dessus du dessous ; ces vues placées à la main reviennent à leur place automatique	El frente a la izquierda y, al lado, la vista de arriba sobre la de abajo; las vistas colocadas a mano vuelven a su lugar automático
@@ -1406,6 +1409,7 @@ Unknown segment: {}	Unbekannter Abschnitt: {}	Tronçon inconnu : {}	Tramo descon
 Unknown setting: {}	Unbekannte Einstellung: {}	Réglage inconnu : {}	Ajuste desconocido: {}
 Unknown symbol {}	Unbekanntes Symbol {}	Symbole inconnu {}	Símbolo desconocido {}
 Unknown symbol: {}	Unbekanntes Symbol: {}	Symbole inconnu : {}	Símbolo desconocido: {}
+Unknown table: {}	Unbekannte Tabelle: {}	Tableau inconnu : {}	Tabla desconocida: {}
 Unknown user symbol: {}	Unbekanntes Benutzersymbol: {}	Symbole utilisateur inconnu : {}	Símbolo de usuario desconocido: {}
 Unknown view: {}	Unbekannte Ansicht: {}	Vue inconnue : {}	Vista desconocida: {}
 Unplaced	Nicht platziert	Non placés	No colocados

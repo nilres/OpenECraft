@@ -268,6 +268,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The parameter `device_filter` of the PDF exports in an export profile (F21.8); 0.1.8 treats it in the same way.
 - The parameter `jump_chain` of the PDF exports in an export profile (F21.8); 0.1.8 treats it in the same way.
 - The parameters `device_areas`, `device_properties` and `part_properties` of the PDF exports in an export profile (F21.8); 0.1.8 treats them in the same way.
+- The exports `table` and `table_csv` of an export profile, the schemes of the tables edited in a spreadsheet, with `table`, `columns`, `information` and `filter` (F21.1); 0.1.8 treats them in the same way.
 
 **Checks, safety and sizing**
 

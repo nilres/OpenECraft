@@ -1077,6 +1077,7 @@ The copies get the next number after the highest one of their structure or secti
 The doors shown closed (otherwise they are left out and the inside shows)	Le porte mostrate chiuse (altrimenti sono omesse e si vede l'interno)
 The drawing has more than {} objects	Il disegno ha più di {} oggetti
 The first number with a text has no counter: 24V, 24V.2, 24V.3	Il primo numero con un testo non ha contatore: 24V, 24V.2, 24V.3
+The export profile {} is no scheme of a table	Il profilo di esportazione {} non è uno schema di una tabella
 The first {} of {} rows	Le prime {} di {} righe
 The freestanding PV array {} stands outside the plot boundary	Il campo FV a terra {} è fuori dal confine del lotto
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	L'abbagliamento viene valutato in posti a sedere ipotizzati: su una griglia, da seduti, guardando lungo entrambi gli assi del locale
@@ -1177,6 +1178,7 @@ Unknown segment: {}	Tratto sconosciuto: {}
 Unknown setting: {}	Impostazione sconosciuta: {}
 Unknown symbol {}	Simbolo sconosciuto {}
 Unknown symbol: {}	Simbolo sconosciuto: {}
+Unknown table: {}	Tabella sconosciuta: {}
 Unknown view: {}	Vista sconosciuta: {}
 Unplaced	Non posizionati
 Update	Aggiorna
