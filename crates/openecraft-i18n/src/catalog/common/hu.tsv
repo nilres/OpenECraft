@@ -17,6 +17,7 @@ A luminaire is calculated from its luminous flux alone: give its part a light di
 A motion named {} already exists	Már létezik {} nevű mozgás
 A routing path needs {} points at least	A fektetési úthoz legalább {} pont szükséges
 A scenario named {} already exists	Már létezik {} nevű forgatókönyv
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Egy második program minden olyanhoz, amely tartóhidakat hagy: csak ezeket a hidakat vágja le, miután a darabokat kitörték
 A section cannot be moved into itself	Egy szakasz nem helyezhető át önmagába
 Above	Felül
 Above {} V: no SELV or PELV	{} V felett: sem SELV, sem PELV
@@ -165,6 +166,7 @@ Core	Ér
 Cores	Erek
 Corner	Sarok
 Corner radius	Sarokrádiusz
+Correction of the time estimate	Az időbecslés korrekciója
 Cost of running closer than the segregation distance	Az elkülönítési távolságnál közelebbi vezetés költsége
 Count	Darabszám
 Counterpart	Ellendarab
@@ -178,6 +180,7 @@ Currency	Pénznem
 Current	Áram
 Current (A)	Áram (A)
 Custom	Egyéni
+Cut threads on the machine	Menetvágás a gépen
 Cutout	Kivágás
 Cutouts	Kivágások
 DCavg (%)	DCavg (%)
@@ -323,6 +326,7 @@ Glare rating	Káprázási érték
 Graphics	Grafika
 Grid	Rács
 Group	Csoport
+Group by	Csoportosítás e szerint
 Group the pages by structure	Oldalak csoportosítása struktúra szerint
 Groups	Csoportok
 Harness	Kábelköteg
@@ -339,6 +343,7 @@ Highest short-circuit current	Legnagyobb zárlati áram
 History	Előzmények
 Hose no.	Tömlőszám
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Mennyire halványan rajzolódik, százalékban a papír felé (0: a saját színeivel)
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	A programok neve kiterjesztés nélkül, ezekkel a helyőrzőkkel: {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} és {number}; {number:4} négy számjegyű; üres: {enclosure}_{sheet}
 IT system	IT-rendszer
 Identifier	Azonosító
 Identifying letter	Kódbetű
@@ -390,6 +395,9 @@ Label	Felirat
 Labeling scheme	Feliratozási séma
 Language	Nyelv
 Languages	Nyelvek
+Larger round holes are milled, mm	Az ennél nagyobb kerek furatok marással készülnek, mm
+Largest difference between hole and tool, mm	A furat és a szerszám közötti legnagyobb eltérés, mm
+Largest difference of the next tool from the hole, mm	A következő szerszám legnagyobb eltérése a furattól, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Legnagyobb megengedett káprázási érték (UGR), 10–40; 0: a használaté
 Largest illuminance	Legnagyobb megvilágítás
 Last change	Utolsó módosítás
@@ -405,6 +413,9 @@ Legal notice	Impresszum
 Legal notice of the operator, disclaimer and privacy notice	Az üzemeltető impresszuma, felelősségkizárás és adatvédelmi tájékoztató
 Length	Hossz
 Length counted for what runs along it, in mm (0: as drawn)	A rajta haladó összes vezetéknél számított hossz mm-ben (0: a rajz szerint)
+Length from which an edge of a cutout gets one holding tab, mm	Az a hossz, amelytől a kivágás éle egy tartóhidat kap, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Az a hossz, amelytől a kivágás éle három tartóhidat kap, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Az a hossz, amelytől a kivágás éle két tartóhidat kap, mm
 Letter-code class	Betűkód-osztály
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Betűk A-tól Z-ig, további elfogadott kódok a | után (QA|FC); üres: a szimbólumok betűi
 Level	Szint
@@ -440,6 +451,8 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Fényáram
 MTTFd (years)	MTTFd (év)
 Machine	Gép
+Machine of the copper bars	A rézsínek gépe
+Machine of the sheet metal faces	A lemezfelületek gépe
 Macro	Makró
 Macro name	Makrónév
 Macro of the library (default: its only macro)	A könyvtár makrója (alapértelmezés: egyetlen makrója)
@@ -466,6 +479,7 @@ Messages	Üzenetek
 Metal carriers meeting at a node are connected	Az egy csomópontban találkozó fém kábeltartók össze vannak kötve
 Metre	Méter
 Millimetre	Milliméter
+Milling feed, mm/min	Marási előtolás, mm/min
 Minimum digits of the counter (leading zeros)	A számláló minimális számjegyszáma (vezető nullák)
 Missing parameter: {}	Hiányzó paraméter: {}
 Missing value for --{}	Hiányzó érték: --{}
@@ -498,6 +512,7 @@ Never	Soha
 New	Új
 New accessory list	Új tartozéklista
 New group	Új csoport
+New identifier	Új azonosító
 New installation	Új létesítés
 New name	Új név
 New part number	Új cikkszám
@@ -513,6 +528,7 @@ No connection point {}	Nincs {} csatlakozási pont
 No connection {}	Nincs {} összeköttetés
 No core {} on cable {}	Nincs {} ér a(z) {} kábelen
 No device {}	Nincs {} készülék
+No enclosure in the panel layout yet.	A szekrényelrendezésben még nincs szekrény.
 No enclosure named {}	Nincs {} nevű szekrény
 No enclosure {}	Nincs {} szekrény
 No escape route {}	Nincs ilyen menekülési útvonal: {}
@@ -561,6 +577,7 @@ No terminal strip {}	Nincs ilyen sorkapocsléc: {}
 No terminal {} on strip {}	Nincs {} sorkapocs a(z) {} lécen
 No title block named {}	Nincs {} nevű szövegmező
 No title block of the project named {}	A projektben nincs {} nevű szövegmező
+No update scheme {}	Nincs ilyen frissítési séma: {}
 No user defined property {}	Nincs ilyen felhasználói tulajdonság: {}
 No wire with id {}	Nincs {} azonosítójú vezeték
 No workspace named {}	Nincs ilyen nevű munkaterület: {}
@@ -596,6 +613,7 @@ Off	Ki
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Az OpenECraft régebbi verziói, a kollégáké is, nem tudják megnyitni az átalakított projektet.
 On	Be
 Only rows containing this text	Csak az ezt a szöveget tartalmazó sorok
+Only the boxes this update scheme takes	Csak azok a dobozok, amelyeket ez a frissítési séma kiválaszt
 Only web and e-mail addresses (http, https, mailto) are links	Csak webes és e-mail-címek (http, https, mailto) lehetnek hivatkozások
 Only {} connected	Csak {} van bekötve
 Open	Nyitott
@@ -605,6 +623,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	Az OpenECraft garancia nélkül érhető el. Számításai és ellenőrzései a tervezést segítik; az eredményeket szakképzett személynek kell ellenőriznie a vonatkozó szabványok és előírások szerint.
 Opening	Nyílás
 Operating pressure	Üzemi nyomás
+Operations	Műveletek
 Option	Opció
 Option {}: {} is not one of its choices	{} opció: a(z) {} nem tartozik a választható értékei közé
 Order number	Rendelési szám
@@ -617,6 +636,7 @@ Outline	Körvonal
 Output	Kimenet
 Output file; without it the content is returned	Kimeneti fájl; nélküle a tartalom visszaadásra kerül
 Output voltage (V)	Kimeneti feszültség (V)
+Overlap of nibbling hits (0 … 0.9)	A nibbelési ütések átfedése (0 … 0.9)
 Overview	Áttekintés
 Own item of the visual inspection	A szemrevételezés saját pontja
 PCT loop	PCT-kör
@@ -691,6 +711,7 @@ Plugs	Csatlakozódugók
 Polarity	Polaritás
 Poles	Pólusok
 Ports	Portok
+Pos	Poz.
 Position	Pozíció
 Position switch, proximity sensor	Helyzetkapcsoló, közelítéskapcsoló
 Position switches	Helyzetkapcsolók
@@ -748,6 +769,7 @@ RCD trip time at 5 × IΔn (ms)	Áram-védőkapcsoló kioldási ideje 5 × IΔn-
 Rack	Modultartó
 Rail	Sín
 Range	Tartomány
+Rapid traverse, mm/min	Gyorsjárat, mm/min
 Rated current	Névleges áram
 Rated diversity factor	Névleges egyidejűségi tényező
 Rated power	Névleges teljesítmény
@@ -860,6 +882,7 @@ Sheets	Rajzlapok
 Shield	Árnyékolás
 Short-circuit current	Rövidzárlati áram
 Short-circuit voltage	Rövidzárási feszültség
+Shortest path between the hits of a tool	Egy szerszám ütései közötti legrövidebb út
 Show history	Előzmények megjelenítése
 Show the logos of the catalogs	A katalógusok logóinak megjelenítése
 Show the page that was open last in the reopened project	Az újra megnyitott projektben a legutóbb nyitva lévő oldal megjelenítése
@@ -986,10 +1009,13 @@ The template has no parameter {}	A sablonnak nincs {} paramétere
 There is a connection symbol at this point already	Ezen a ponton már van kapcsolati szimbólum
 There is no room for the items side by side	Az elemek nem férnek el egymás mellett
 Thermal	Hőtechnika
+Thickest sheet or bar, mm	Legvastagabb lemez vagy sín, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ez az oldal nem használ sütiket, nem alkalmaz nyomkövetést, és semmit sem tölt be más szerverekről.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Egy fluidtechnikai cikk csatlakozóinak menetei vagy külső átmérői, pl. G1/4 vagy 8 mm: egy az összes csatlakozási ponthoz, vagy mindegyikhez egy a sorrendjükben, pontosvesszővel elválasztva
 Thyristor, triac, transistor	Tirisztor, triac, tranzisztor
 Time	Idő
+Time per drilling, punching or bending operation, s	Idő fúrási, lyukasztási vagy hajlítási műveletenként, s
+Time per tool change, s	Idő szerszámcserénként, s
 Title	Cím
 Title block	Szövegmező
 Title blocks	Szövegmezők
@@ -1043,6 +1069,7 @@ Unknown symbol: {}	Ismeretlen szimbólum: {}
 Unknown view: {}	Ismeretlen nézet: {}
 Unplaced	Nincs elhelyezve
 Update	Frissítés
+Update schemes of macros	Makrók frissítési sémái
 Upload	Feltöltés
 Uploading {}…	{} feltöltése…
 Use	Használat
@@ -1073,6 +1100,7 @@ White	Fehér
 Why the message is accepted	Miért fogadták el az üzenetet
 Width	Szélesség
 Width and height must be greater than 0	A szélességnek és a magasságnak 0-nál nagyobbnak kell lennie
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	A mart kivágás darabját a lemezben tartó hidak szélessége, mm; 0: nincs
 Window	Ablak
 Wire	Vezeték
 Wire colour code {} is used {} times (wires, potentials, wire default)	A(z) {} érszínkód {} alkalommal használt (vezetékek, potenciálok, alapértelmezés)

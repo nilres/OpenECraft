@@ -28,6 +28,7 @@
 8 · Control cabinets in a line-up	8 · Quadri elettrici affiancati
 9 · Electrical room	9 · Locale elettrico
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Un documento PDF/A non ammette né password né uscita in sola lettura
 A blind is lowered by 0 to 1 of its window	Una schermatura solare è abbassata da 0 a 1 della sua finestra
 A checkpoint needs a name	Un punto di controllo richiede un nome
 A column of a view has only a header, a format and a width	Una colonna di una vista ha solo un'intestazione, un formato e una larghezza
@@ -137,6 +138,7 @@ An enclosure cannot be its own template	Un armadio non può essere il modello di
 An enclosure or panel item shows a tag other than the name of its device	Un armadio o elemento del layout mostra una sigla diversa dal nome del suo dispositivo
 An escape route has at least two points	Una via di fuga ha almeno due punti
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Una via di fuga è larga da {} a {} mm; una più larga è un'area antipanico o più vie
+An export profile cannot keep a password: everyone who opens the project could read it	Un profilo di esportazione non può conservare una password: chiunque apra il progetto potrebbe leggerla
 An observer has to stand in the floor plan of {}	Un osservatore deve trovarsi nella pianta di {}
 An option cannot hide all pages	Un'opzione non può nascondere tutte le pagine
 An outline has 3 to {} corners, not {}	Un contorno ha da 3 a {} vertici, non {}
@@ -1184,6 +1186,7 @@ Macro {} has version {} and version {} (page {})	La macro {} ha la versione {} e
 Macro {}: the macro changed since this box was placed. Update the box first	Macro {}: la macro è cambiata da quando questo riquadro è stato posizionato. Aggiornare prima il riquadro
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Macro {}: il progetto non ha più la macro da cui è stato inserito questo riquadro. Aggiorna prima il riquadro
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: il progetto non ha più la macro da cui è stato inserito questo riquadro. L'aggiornamento del riquadro disegna al suo posto quella della norma {}
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Macro {}: lo schema di aggiornamento prende solo alcuni dei suoi riquadri, e il progetto conserva una sola macro per nome. Aggiornare tutti i suoi riquadri
 Macros {} and {} have the same item number {}	Le macro {} e {} hanno lo stesso numero di elemento {}
 Magnetic sensor	Sensore magnetico
 Magnetic trip current	Corrente di intervento magnetico
@@ -1356,6 +1359,7 @@ NO contact, on-delay KT (GOST)	Contatto NA, ritardato all'eccitazione KT (GOST)
 NO contact, on-delay TLR (JIS)	Contatto NA, ritardato all'eccitazione TLR (JIS)
 NO contact, timed closing (NFPA)	Contatto NA, chiusura ritardata (NFPA)
 Nailboard {}	Tavola chiodata {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Nome di ogni file con i segnaposto dei cartigli, / tra le cartelle, ad es. {page.function}/{page.name} {page.description}; {prop:…} per qualsiasi proprietà della pagina o del progetto (predefinito: il nome completo della pagina)
 Name written as creator and editor	Nome scritto come autore e redattore
 Names building level {}, which the files do not have	Nomina il piano {}, che i file non hanno
 Names enclosure {}, which the files do not have	Nomina l'armadio {}, che i file non hanno
@@ -1379,7 +1383,6 @@ No connection between {} and {}	Nessuna connessione tra {} e {}
 No devices to add to the single-line diagram	Nessun dispositivo da aggiungere allo schema unifilare
 No document embedded - choose a file in the page properties	Nessun documento incorporato - scegli un file nelle proprietà della pagina
 No enclosure has a hole or a cutout	Nessun armadio ha un foro o un ritaglio
-No enclosure in the panel layout yet.	Nel layout del quadro non c'è ancora alcun armadio.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Nessun posto libero per un pressacavo sulle facce da cui il cavo può uscire: fare spazio o aggiungere una flangia di ingresso cavi
 No furniture and no task area {}	Nessun arredo e nessuna area del compito visivo {}
 No identifying letter for the device tag.	Nessuna lettera identificativa per la sigla dispositivo.
@@ -1442,6 +1445,7 @@ Not actuated	Non azionato
 Not an Excel workbook (.xlsx)	Non è una cartella di lavoro Excel (.xlsx)
 Not connected	Non collegato
 Not found	Non trovato
+Not grouped	Non raggruppato
 Not in the single-line diagram	Non nello schema unifilare
 Not of the form the reader takes: {}	Non ha la forma che il lettore accetta: {}
 Not reached	Non raggiunto
@@ -1628,6 +1632,7 @@ Page {}: its enclosure no longer exists	Pagina {}: il relativo armadio non esist
 Page {}: mounting layout pages stay in the main project	Pagina {}: le pagine del layout di montaggio restano nel progetto principale
 Page {}: pages of the panel layout and of buildings stay in their project	Pagina {}: le pagine del layout del quadro e degli edifici restano nel loro progetto
 Page {}: unknown symbol {}	Pagina {}: simbolo sconosciuto {}
+Pages as PDF documents (ZIP)	Pagine come documenti PDF (ZIP)
 Pages of subproject {} cannot be taken out again	Le pagine del sottoprogetto {} non possono essere estratte di nuovo
 Panel 1	Quadro 1
 Panel 2	Quadro 2
@@ -1653,6 +1658,7 @@ Part note	Nota articolo
 Part numbers	Codici articolo
 Part numbers that differ only in case	Codici articolo che differiscono solo per maiuscole e minuscole
 Part {} contains itself: {}	L'articolo {} contiene se stesso: {}
+Part {} has no position number in the bill of materials	L'articolo {} non ha un numero di posizione nella distinta base
 Part {} is {} in the PLM system (used by {})	L'articolo {} è {} nel sistema PLM (utilizzato da {})
 Partial	Parziale
 Partition {}	Divisorio {}
@@ -1664,6 +1670,9 @@ Passing NO contact, both directions	Contatto NA a impulso, in entrambe le direzi
 Passing NO contact, on actuation	Contatto NA a impulso, all'azionamento
 Passing NO contact, on release	Contatto NA a impulso, al rilascio
 Passive components	Componenti passivi
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Password che il lettore chiede prima di aprire il PDF, con lettere, cifre e segni della tastiera inglese; il file è cifrato con AES-256 (non con pdfa)
+Per manufacturer	Per produttore
+Per product group	Per gruppo di prodotti
 Performance level (PL)	Performance Level (PL)
 Permitted (s)	Ammesso (s)
 Phase (L)	Fase (L)
@@ -1721,8 +1730,9 @@ Pollution degree	Grado di inquinamento
 Port size	Dimensione dell'attacco
 Port {} has more than {} cables	La porta {} ha più di {} cavi
 Port {} is connected more than once	La porta {} è collegata più volte
-Pos	Pos.
 Position (mm)	Posizione (mm)
+Position number {} of the bill of materials is given to several parts: {}	Il numero di posizione {} della distinta base è assegnato a più articoli: {}
+Position numbers of the bill of materials	Numeri di posizione della distinta base
 Position of the main function	Posizione della funzione principale
 Position switch NC	Interruttore di posizione NC
 Position switch NC LS (JIS)	Interruttore di posizione NC LS (JIS)
@@ -2002,6 +2012,8 @@ Row without a key not taken: {}	Riga senza chiave non acquisita: {}
 Row {} not found	Riga {} non trovata
 Row {}: no job	Riga {}: nessuna commessa
 Row {}: unknown status {}	Riga {}: stato sconosciuto {}
+Row {}: {}	Riga {}: {}
+Rows {} and {} have the same identifier {}	Le righe {} e {} hanno lo stesso identificatore {}
 Rule check {}	Controllo della regola {}
 Rule checks	Controlli delle regole
 Rule set verification	Verifica rispetto ai set di regole
@@ -2095,6 +2107,7 @@ Setting range	Campo di regolazione
 Setting range of the motor protection switch	Campo di regolazione del salvamotore
 Setting {} takes a single value, not a list or an object: its value is left out	L'impostazione {} accetta un solo valore, non un elenco né un oggetto: il valore viene omesso
 Setting {} takes a whole number from {} to {}: {} is read as {}	L'impostazione {} accetta un numero intero da {} a {}: {} viene letto come {}
+Several pages would have the same full name: {}. Rename or renumber them first	Più pagine avrebbero lo stesso nome completo: {}. Prima rinominarle o rinumerarle
 Sheath colour	Colore della guaina
 Sheath material	Materiale della guaina
 Shed roof	Tetto a una falda
@@ -2348,6 +2361,7 @@ The DXF file is incomplete: its end is missing	Il file DXF è incompleto: manca 
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Il documento FreeCAD non contiene dispositivi di OpenECraft (oggetti con la proprietà OEC_Tag)
 The ID {} ({}) is used more than once	L'ID {} ({}) è usato più di una volta
 The KiCad symbol library has no symbols	La libreria di simboli KiCad non contiene simboli
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	Il PDF si può leggere, stampare e copiare ma non modificare o commentare; i lettori rispettano questa regola, non è un lucchetto (non con pdfa)
 The PDF has no pages that can be read	Il PDF non ha pagine leggibili
 The PLC has no input or output {}	Il PLC non ha alcun ingresso o uscita {}
 The SolidCraft design has no bodies	Il progetto SolidCraft non contiene corpi
@@ -2482,12 +2496,14 @@ The pages were changed after the submission; submit the revision again	Le pagine
 The pairs the current passes through name connection point {}, which the definition does not have	Le coppie attraversate dalla corrente nominano il punto di connessione {}, che la definizione non ha
 The part numbers {} differ only in case	I codici articolo {} differiscono solo per maiuscole e minuscole
 The part {} belongs in {}	L'articolo {} va in {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	La password di un PDF ha fino a 127 lettere, cifre e segni della tastiera inglese
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Lo schema disegna lo schermo a estremità diverse da quelle indicate dal cavo; la lista dei collegamenti segue lo schema. Rimedio: posizionare un simbolo schermo del cavo a ogni estremità in cui lo schermo è collegato, oppure modificare le estremità dello schermo del cavo.
 The plot boundary crosses itself	Il confine del lotto si interseca
 The plot boundary encloses no area	Il confine del lotto non racchiude alcuna superficie
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Il confine del lotto non è un poligono: si interseca o ha meno di tre vertici
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	La cornice di stampa {} viene dalla norma {}: per modificare quella del progetto, rimuovila dalla norma o togli la norma dall'elenco
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	La tabella degli stili di stampa viene dalla norma {}: per modificare quella del progetto, rimuovila dalla norma o togli la norma dall'elenco
+The position numbers would go beyond {}: choose a smaller start or step	I numeri di posizione supererebbero {}: scegliere un inizio o un passo più piccolo
 The program name is longer than {} characters	Il nome del programma supera i {} caratteri
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Il nome di programma {} non è un numero come quello del primo programma: impostare delle cifre come fine (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Il nome del programma {} è occupato, riservato o troppo lungo: il programma si chiama {}
@@ -2504,6 +2520,7 @@ The project has no report blocks	Il progetto non ha blocchi di report
 The project has several enclosures: name one	Il progetto ha più armadi: indicarne uno
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Il progetto è nel formato di file {}, scritto da una versione più recente di OpenECraft; questa versione ({}) apre i formati di file fino a {}. Aggiorna OpenECraft per aprirlo.
 The project is in the older file format {}: upgrade it first	Il progetto è nel vecchio formato di file {}: convertilo prima
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	Il progetto tiene numeri di posizione per la distinta base, ma un articolo non ne ha o più articoli hanno lo stesso, quindi un elenco che indica gli articoli per posizione è ambiguo. Rimedio: numerare gli articoli senza numero nel riquadro Distinta base, o cambiarvi uno dei numeri.
 The project name must not contain these characters: {}	Il nome del progetto non deve contenere questi caratteri: {}
 The project name must not end in a dot or a space	Il nome del progetto non deve terminare con un punto o uno spazio
 The project name must not start with a dot	Il nome del progetto non deve iniziare con un punto
@@ -2548,10 +2565,13 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Il modello non ha nessuna sezione
 The template is longer than {} characters	Il modello supera i {} caratteri
 The template of {} has no section [{}]	Il modello di {} non ha la sezione [{}]
+The text to find must not be empty	Il testo da trovare non deve essere vuoto
 The time of day is 0 to 24 hours	L'ora del giorno va da 0 a 24 ore
 The time zone is -12 to 14 hours from UTC	Il fuso orario va da -12 a 14 ore rispetto a UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Il cartiglio {} viene dalla norma {}: per modificare quello del progetto, rimuovilo dalla norma o togli la norma dall'elenco
 The turn or the corner radius is not a number	La rotazione o il raggio dell'angolo non è un numero
+The update scheme needs a name	Lo schema di aggiornamento ha bisogno di un nome
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Lo schema di aggiornamento {} viene dalla norma {}: per modificare quello del progetto, rimuoverlo dalla norma o togliere la norma dall'elenco
 The view {} has no input named {}	La vista {} non ha nessun input di nome {}
 The wall zone and the distance of the points cannot be negative	La zona perimetrale e la distanza dei punti non possono essere negative
 The weather file has {} of the 8760 hours of a year	Il file meteo contiene {} delle 8760 ore di un anno
@@ -2702,6 +2722,7 @@ Unknown kind of furniture: {}	Tipo di arredo sconosciuto: {}
 Unknown letter-code class: {}	Classe del codice letterale sconosciuta: {}
 Unknown mounting point: {}	Punto di montaggio sconosciuto: {}
 Unknown object: {}	Oggetto sconosciuto: {}
+Unknown placeholder {} in the file name	Segnaposto {} sconosciuto nel nome del file
 Unknown revision	Revisione sconosciuta
 Unknown settings level: {}	Livello di impostazioni sconosciuto: {}
 Unknown symbol '{}'	Simbolo sconosciuto '{}'

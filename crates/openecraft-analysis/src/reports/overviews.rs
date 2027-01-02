@@ -62,6 +62,7 @@ pub(super) fn parts_list(prj: &Project, idx: &Index, an: &dyn Wired, ends: &Ends
         (tr_const!("Assembly"), 1.4),
     ]);
     t.device_link_columns = vec![0];
+    t.other_tag_columns = vec![0];
     let missing = Part { description: tr("(part not in project – synchronize parts)").into(), ..Default::default() };
     let used = used_parts(prj, idx, an, ends);
     // Each part is looked up once, however many devices have it.
@@ -116,6 +117,7 @@ pub(super) fn plug_overview(prj: &Project, nl: &Netlist, open: &Netlist) -> Tabl
         (tr_const!("Parts"), 1.6),
         (tr_const!("Pages"), 1.0),
     ]);
+    t.other_tag_columns = vec![0, 5];
     for (plug, rows) in plugs::all_rows(prj, nl, open) {
         let connected = rows.iter().filter(|r| !r.socket.is_empty() || !r.pin.is_empty()).count();
         let unused = rows.iter().filter(|r| r.pins.is_empty()).count();
@@ -271,8 +273,7 @@ pub(super) fn options_overview(prj: &Project) -> Table {
     if prj.model_options.options.is_empty() {
         return t;
     }
-    // Read once for all options: the pages, and where each object is, a page itself before what is on it.
-    let whole: BTreeSet<u64> = prj.whole_pages().map(|pg| pg.id).collect();
+    // Read once for all options: where each object is, a page itself before what is on it.
     let mut at: HashMap<u64, (usize, u64)> = HashMap::new();
     for (i, pg) in prj.pages.iter().enumerate() {
         at.entry(pg.id).or_insert((i, 0));
@@ -280,8 +281,7 @@ pub(super) fn options_overview(prj: &Project) -> Table {
             at.entry(id).or_insert((i, id));
         }
     }
-    for o in &prj.model_options.options {
-        let pages = o.members.iter().filter(|id| whole.contains(id)).count();
+    for (o, pages) in prj.model_options.options.iter().zip(options::page_counts(prj)) {
         let active = if o.active { tr("Yes") } else { tr("No") };
         // The first page with something of it, at the page itself where that belongs to it; none while it is switched off.
         let target = o.members.iter().filter_map(|id| at.get(id)).min().copied();

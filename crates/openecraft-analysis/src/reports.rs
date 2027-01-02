@@ -756,8 +756,13 @@ fn add_components(to: &mut Vec<(String, f32)>, components: impl IntoIterator<Ite
 /// their assemblies from the bill of parts (roadmap 2.22), then harnesses, cables, field, layout,
 /// wiring and marking material, whose assemblies are expanded the same way.
 pub(crate) fn bom_groups(prj: &Project, idx: &Index, an: &dyn openecraft_core::harness::Wired, ends: &openecraft_core::production::Ends) -> BTreeMap<String, BomGroup> {
+    bom_groups_of(prj, openecraft_core::bill::bill_of_parts(prj, idx, openecraft_core::bill::Scope::Project), idx, an, ends)
+}
+
+/// [`bom_groups`] with the bill of parts read already. In [`BomGroup::used`] the devices of its rows come first.
+pub(crate) fn bom_groups_of(prj: &Project, bill: Vec<openecraft_core::bill::BillRow>, idx: &Index, an: &dyn openecraft_core::harness::Wired, ends: &openecraft_core::production::Ends) -> BTreeMap<String, BomGroup> {
     let mut groups: BTreeMap<String, BomGroup> = BTreeMap::new();
-    for r in openecraft_core::bill::bill_of_parts(prj, idx, openecraft_core::bill::Scope::Project) {
+    for r in bill {
         match r.within.first() {
             Some(top) => add_components(&mut groups.entry(top.clone()).or_default().components, [(r.part, r.quantity)]),
             None => {
@@ -837,6 +842,16 @@ fn loose_material(prj: &Project, idx: &Index, an: &dyn openecraft_core::harness:
     out
 }
 
+/// The parts of metered cables without a length: how much of them is needed is not known.
+pub(crate) fn unknown_lengths(prj: &Project) -> BTreeSet<&String> {
+    prj.cables
+        .iter()
+        .filter(|c| !c.part.is_empty() && !(c.length.is_finite() && c.length > 0.0))
+        .filter(|c| openecraft_core::parts::find_part(prj, None, &c.part).is_some_and(|p| p.quantity_unit == "m"))
+        .map(|c| &c.part)
+        .collect()
+}
+
 /// The part data the forms of the bill of materials name (its standard form and its schemes)
 /// that are not columns of its own, in the order they are named.
 fn bom_part_columns(prj: &Project, own: &[Text]) -> Vec<&'static openecraft_core::properties::PropDef> {
@@ -878,19 +893,15 @@ fn bom(prj: &Project, idx: &Index, an: &dyn openecraft_core::harness::Wired, end
     }
     let part_cells = |p: &Part| extra.iter().map(|d| openecraft_core::properties::part_field(p, &d.key)).collect::<Vec<_>>();
     let groups = bom_groups(prj, idx, an, ends);
-    // Metered cable without a length: its quantity is not known.
-    let unknown_lengths: BTreeSet<&String> = prj
-        .cables
-        .iter()
-        .filter(|c| !c.part.is_empty() && !(c.length.is_finite() && c.length > 0.0))
-        .filter(|c| openecraft_core::parts::find_part(prj, None, &c.part).is_some_and(|p| p.quantity_unit == "m"))
-        .map(|c| &c.part)
-        .collect();
+    let unknown_lengths = unknown_lengths(prj);
     // Wiring and mounting material may come straight from the built-in catalog.
     let cuts = panel::cut_pieces(prj);
     // Totals per currency: prices in different currencies are never added up.
     let mut sums: BTreeMap<String, (f32, bool)> = BTreeMap::new();
-    for (i, (part, BomGroup { qty, open, used: tags, components })) in groups.iter().enumerate() {
+    for (pos, part) in crate::bill::numbers::positions(prj, groups.keys()) {
+        let BomGroup { qty, open, used: tags, components } = &groups[part];
+        // A part without a position number has none for what is below it either.
+        let below = |k: usize| if pos.is_empty() { String::new() } else { format!("{pos}.{k}") };
         let pd = openecraft_core::parts::shown_part(prj, part).map(std::borrow::Cow::into_owned).unwrap_or_else(|| Part {
             description: "(part not in project – synchronize parts)".into(),
             currency: Some(openecraft_core::parts::currency(prj)).filter(|c| !c.is_empty()).unwrap_or(Part::default().currency),
@@ -912,7 +923,7 @@ fn bom(prj: &Project, idx: &Index, an: &dyn openecraft_core::harness::Wired, end
         let cells = part_cells(&pd);
         t.push(
             [vec![
-                (i + 1).to_string(),
+                pos.clone(),
                 uncertain(if qty.fract() == 0.0 { format!("{qty:.0}") } else { format!("{qty:.2}") }, *qty == 0.0),
                 pd.quantity_unit.clone(),
                 part.clone(),
@@ -932,7 +943,7 @@ fn bom(prj: &Project, idx: &Index, an: &dyn openecraft_core::harness::Wired, end
             let cells = part_cells(&sd);
             t.push(
                 [vec![
-                    format!("{}.{}", i + 1, k + 1),
+                    below(k + 1),
                     uncertain(if n.fract() == 0.0 { format!("{n:.0}") } else { format!("{n:.2}") }, *qty == 0.0),
                     sd.quantity_unit.clone(),
                     sub.clone(),
@@ -951,7 +962,7 @@ fn bom(prj: &Project, idx: &Index, an: &dyn openecraft_core::harness::Wired, end
         for (k, (_, enclosure, length, n)) in cuts.iter().filter(|c| &c.0 == part).enumerate() {
             t.push(
                 [vec![
-                    format!("{}.{}", i + 1, first_cut + k),
+                    below(first_cut + k),
                     n.to_string(),
                     tr("pcs").to_string(),
                     String::new(),

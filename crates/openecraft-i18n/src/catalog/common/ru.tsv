@@ -16,6 +16,7 @@ A luminaire is calculated from its luminous flux alone: give its part a light di
 A motion named {} already exists	Движение с именем {} уже существует
 A routing path needs {} points at least	Пути прокладки нужно не менее {} точек
 A scenario named {} already exists	Сценарий с именем {} уже существует
+A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Вторая программа к каждой, которая оставляет удерживающие перемычки: она срезает только эти перемычки, когда детали выломаны
 A section cannot be moved into itself	Раздел нельзя переместить в самого себя
 Above	Сверху
 Above {} V: no SELV or PELV	Выше {} В: не БСНН и не ЗСНН
@@ -164,6 +165,7 @@ Core	Жила
 Cores	Жилы
 Corner	Угол
 Corner radius	Радиус угла
+Correction of the time estimate	Поправка оценки времени
 Cost of running closer than the segregation distance	Штраф за прохождение ближе расстояния разделения
 Count	Количество
 Counterpart	Ответная часть
@@ -177,6 +179,7 @@ Currency	Валюта
 Current	Ток
 Current (A)	Ток (A)
 Custom	Пользовательский
+Cut threads on the machine	Нарезать резьбу на станке
 Cutout	Вырез
 Cutouts	Вырезы
 DCavg (%)	DCavg (%)
@@ -320,6 +323,7 @@ Glare rating	Оценка блескости
 Graphics	Графика
 Grid	Сетка
 Group	Группа
+Group by	Группировать по
 Group the pages by structure	Группировать листы по структуре
 Groups	Группы
 Harness	Жгут
@@ -336,6 +340,7 @@ Highest short-circuit current	Наибольший ток короткого з�
 History	История
 Hose no.	№ шланга
 How faint it is drawn, per cent towards the paper (0: in its own colours)	Насколько блёкло он рисуется, в процентах в сторону бумаги (0: в собственных цветах)
+How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Как называются программы, без расширения, с подстановками {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} и {number}; {number:4} — четыре цифры; пусто: {enclosure}_{sheet}
 IT system	Система IT
 Identifier	Идентификатор
 Identifying letter	Буквенный код
@@ -387,6 +392,9 @@ Label	Надпись
 Labeling scheme	Схема маркировки
 Language	Язык
 Languages	Языки
+Larger round holes are milled, mm	Круглые отверстия большего размера фрезеруются, мм
+Largest difference between hole and tool, mm	Максимальная разница между отверстием и инструментом, мм
+Largest difference of the next tool from the hole, mm	Максимальная разница между ближайшим инструментом и отверстием, мм
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Наибольшая допустимая оценка блескости (UGR), от 10 до 40; 0: как у назначения
 Largest illuminance	Наибольшая освещённость
 Last change	Последнее изменение
@@ -402,6 +410,9 @@ Legal notice	Выходные данные
 Legal notice of the operator, disclaimer and privacy notice	Выходные данные оператора, отказ от ответственности и уведомление о конфиденциальности
 Length	Длина
 Length counted for what runs along it, in mm (0: as drawn)	Длина в мм, учитываемая для всего, что по нему проложено (0: как начерчено)
+Length from which an edge of a cutout gets one holding tab, mm	Длина, начиная с которой кромка выреза получает одну удерживающую перемычку, мм
+Length from which an edge of a cutout gets three holding tabs, mm	Длина, начиная с которой кромка выреза получает три удерживающие перемычки, мм
+Length from which an edge of a cutout gets two holding tabs, mm	Длина, начиная с которой кромка выреза получает две удерживающие перемычки, мм
 Letter-code class	Класс буквенного кода
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Буквы от A до Z, другие допустимые коды после | (QA|FC); пусто: буквы символов
 Level	Уровень
@@ -437,6 +448,8 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Световой поток
 MTTFd (years)	MTTFd (лет)
 Machine	Машина
+Machine of the copper bars	Станок для медных шин
+Machine of the sheet metal faces	Станок для листовых поверхностей
 Macro	Макрос
 Macro name	Имя макроса
 Macro of the library (default: its only macro)	Макрос библиотеки (по умолчанию: её единственный макрос)
@@ -463,6 +476,7 @@ Messages	Сообщения
 Metal carriers meeting at a node are connected	Металлические кабельные конструкции, сходящиеся в узле, соединены
 Metre	Метр
 Millimetre	Миллиметр
+Milling feed, mm/min	Подача при фрезеровании, мм/мин
 Minimum digits of the counter (leading zeros)	Минимальное число разрядов счётчика (ведущие нули)
 Missing parameter: {}	Отсутствует параметр: {}
 Missing value for --{}	Отсутствует значение для --{}
@@ -495,6 +509,7 @@ Never	Никогда
 New	Создать
 New accessory list	Новый список принадлежностей
 New group	Новая группа
+New identifier	Новый идентификатор
 New installation	Новая установка
 New name	Новое имя
 New part number	Новый номер изделия
@@ -510,6 +525,7 @@ No connection point {}	Нет точки подключения {}
 No connection {}	Нет соединения {}
 No core {} on cable {}	Нет жилы {} в кабеле {}
 No device {}	Нет устройства {}
+No enclosure in the panel layout yet.	В компоновке шкафа ещё нет корпуса.
 No enclosure named {}	Нет корпуса с именем {}
 No enclosure {}	Нет корпуса {}
 No escape route {}	Нет эвакуационного пути {}
@@ -558,6 +574,7 @@ No terminal strip {}	Нет клеммной колодки {}
 No terminal {} on strip {}	Нет клеммы {} на колодке {}
 No title block named {}	Нет основной надписи с именем {}
 No title block of the project named {}	Нет основной надписи проекта с именем {}
+No update scheme {}	Нет схемы обновления {}
 No user defined property {}	Нет пользовательского свойства {}
 No wire with id {}	Нет провода с ID {}
 No workspace named {}	Нет рабочего пространства с именем {}
@@ -593,6 +610,7 @@ Off	Откл.
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Более старые версии OpenECraft, в том числе у коллег, не могут открыть преобразованный проект.
 On	Вкл.
 Only rows containing this text	Только строки с этим текстом
+Only the boxes this update scheme takes	Только рамки, которые берёт эта схема обновления
 Only web and e-mail addresses (http, https, mailto) are links	Ссылками могут быть только веб- и почтовые адреса (http, https, mailto)
 Only {} connected	Подключён только {}
 Open	Открытые
@@ -602,6 +620,7 @@ OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft предоставляется без гарантий. Его расчёты и проверки помогают при проектировании; квалифицированный специалист должен проверить результаты на соответствие действующим стандартам и нормам.
 Opening	Проём
 Operating pressure	Рабочее давление
+Operations	Операции
 Option	Параметр
 Option {}: {} is not one of its choices	Параметр {}: {} не входит в его варианты выбора
 Order number	Номер для заказа
@@ -614,6 +633,7 @@ Outline	Контур
 Output	Выход
 Output file; without it the content is returned	Выходной файл; без него возвращается содержимое
 Output voltage (V)	Выходное напряжение (В)
+Overlap of nibbling hits (0 … 0.9)	Перекрытие ударов высечки (0 … 0.9)
 Overview	Обзор
 Own item of the visual inspection	Собственный пункт осмотра
 PCT loop	Контур КИПиА
@@ -688,6 +708,7 @@ Plugs	Штекеры
 Polarity	Полярность
 Poles	Полюсы
 Ports	Порты
+Pos	Поз.
 Position	Позиция
 Position switch, proximity sensor	Позиционный выключатель, бесконтактный датчик
 Position switches	Позиционные выключатели
@@ -745,6 +766,7 @@ RCD trip time at 5 × IΔn (ms)	Время срабатывания УЗО пр�
 Rack	Стойка
 Rail	Рейка
 Range	Диапазон
+Rapid traverse, mm/min	Ускоренный ход, мм/мин
 Rated current	Номинальный ток
 Rated diversity factor	Номинальный коэффициент разновременности
 Rated power	Номинальная мощность
@@ -856,6 +878,7 @@ Sheets	Оформление листов
 Shield	Экран
 Short-circuit current	Ток короткого замыкания
 Short-circuit voltage	Напряжение короткого замыкания
+Shortest path between the hits of a tool	Кратчайший путь между ударами инструмента
 Show history	Показать историю
 Show the logos of the catalogs	Показывать логотипы каталогов
 Show the page that was open last in the reopened project	Показывать в снова открытом проекте страницу, открытую последней
@@ -982,10 +1005,13 @@ The template has no parameter {}	У шаблона нет параметра {}
 There is a connection symbol at this point already	В этой точке уже есть символ соединения
 There is no room for the items side by side	Нет места, чтобы разместить элементы рядом
 Thermal	Тепловой режим
+Thickest sheet or bar, mm	Максимальная толщина листа или шины, мм
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Эта страница не устанавливает файлы cookie, не использует отслеживание и ничего не загружает с других серверов.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Резьбы или наружные диаметры портов гидравлического или пневматического изделия, например G1/4 или 8 mm: один для всех точек подключения или по одному для каждой в их порядке, через точку с запятой
 Thyristor, triac, transistor	Тиристор, симистор, транзистор
 Time	Время
+Time per drilling, punching or bending operation, s	Время на операцию сверления, пробивки или гибки, s
+Time per tool change, s	Время на смену инструмента, s
 Title	Заголовок
 Title block	Основная надпись
 Title blocks	Основные надписи
@@ -1039,6 +1065,7 @@ Unknown symbol: {}	Неизвестный символ: {}
 Unknown view: {}	Неизвестное представление: {}
 Unplaced	Неразмещённые
 Update	Обновить
+Update schemes of macros	Схемы обновления макросов
 Upload	Выгрузить
 Uploading {}…	Выгрузка {}…
 Use	Назначение
@@ -1069,6 +1096,7 @@ White	Белый
 Why the message is accepted	Причина принятия сообщения
 Width	Ширина
 Width and height must be greater than 0	Ширина и высота должны быть больше 0
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Ширина удерживающих перемычек, которые держат деталь фрезеруемого выреза в листе, мм; 0: нет
 Window	Окно
 Wire	Провод
 Wire colour code {} is used {} times (wires, potentials, wire default)	Код цвета провода {} используется {} раз (провода, потенциалы, по умолчанию)

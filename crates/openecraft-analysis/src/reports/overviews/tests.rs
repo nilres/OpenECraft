@@ -127,10 +127,13 @@ fn the_options_overview_keeps_the_options_switched_off() {
     options::define(&mut prj, "Heater", "Heating of the cabinet", "").unwrap();
     let (page, symbol) = (prj.pages[0].id, prj.pages[1].symbols[0].id);
     options::assign(&mut prj, "Heater", &[page, symbol]).unwrap();
+    let each = |prj: &Project| prj.model_options.options.iter().map(|o| options::page_count(prj, o)).collect::<Vec<_>>();
+    assert_eq!(options::page_counts(&prj), each(&prj));
     let t = report(&prj, ReportKind::OptionsOverview);
     assert_eq!(t.header_texts(), ["Option", "Description", "Condition", "Active", "Pages", "Elements"]);
     assert_eq!(t.rows, [["Heater", "Heating of the cabinet", "", "Yes", "1", "1"]]);
     options::set_active(&mut prj, "Heater", false).unwrap();
+    assert_eq!((options::page_counts(&prj), each(&prj)), (vec![1], vec![1]));
     let t = report(&prj, ReportKind::OptionsOverview);
     assert_eq!(t.rows, [["Heater", "Heating of the cabinet", "", "No", "1", "1"]]);
 }
