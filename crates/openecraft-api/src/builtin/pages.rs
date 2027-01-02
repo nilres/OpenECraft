@@ -574,6 +574,8 @@ fn list_pages(prj: &Project, a: &Args) -> Result<Value, String> {
     let shown = |i: usize, pg: &Page| area.is_none_or(|w| w.shows_page(pg)) && section.as_ref().is_none_or(|s| s.binary_search(&i).is_ok());
     let pages = prj.pages.iter().enumerate().filter(|(i, pg)| shown(*i, pg)).map(|(i, pg)| {
         let mut v = page_json(prj, pg);
+        v["type"] = prj.page_type_key(pg).into();
+        v["analysed"] = prj.analysed(pg).into();
         v["section"] = sections::full_number(prj, sections::of_page(prj, i)).into();
         v["symbols"] = pg.symbols.len().into();
         v["wires"] = pg.wires.len().into();
@@ -1774,8 +1776,7 @@ fn page_type_json(t: &page_types::PageType) -> Value {
 }
 
 fn list_page_types(prj: &Project) -> Value {
-    let builtin = page_types::BUILTIN.iter().filter_map(|(k, ..)| page_types::builtin(k)).filter(|b| !prj.page_types.iter().any(|t| t.key == b.key));
-    Value::Array(builtin.chain(prj.page_types.iter().cloned()).map(|t| page_type_json(&t)).collect())
+    Value::Array(prj.all_page_types().iter().map(page_type_json).collect())
 }
 
 fn define_page_type(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -1788,6 +1789,7 @@ fn define_page_type(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
         // Pages of a removed type take the built-in type of their kind.
         prj.whole_pages_mut_if(|p| p.type_key == key).for_each(|p| p.type_key.clear());
+        prj.page_templates.iter_mut().filter(|t| t.type_key == key).for_each(|t| t.type_key.clear());
         return Ok(json!({ "removed": key }));
     }
     if key.is_empty() || !key.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_') {
@@ -1831,10 +1833,10 @@ fn define_page_type(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let turns_graphic = t.graphic && !prj.page_types.iter().find(|x| x.key == key).cloned().or(builtin).is_some_and(|x| x.graphic);
     for page in prj.pages.iter().filter(|p| prj.page_type(p).key == key) {
         if page_types::key_of(page.kind) != t.base_key() {
-            return Err(not_based(page, key));
+            return Err(page_types::not_based(&page.name, page.kind, key));
         }
         if turns_graphic {
-            refuse_functions(page)?;
+            page_types::refuse_functions(&page.name, &page.symbols)?;
         }
     }
     let shown = page_type_json(&t);
@@ -1845,31 +1847,12 @@ fn define_page_type(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(shown)
 }
 
-fn not_based(page: &Page, key: &str) -> String {
-    tr_fmt!("Page {} cannot take the page type {}: it is not based on the type of its kind ({})", page.name, key, page_types::key_of(page.kind))
-}
-
-/// Refuses a page that holds functions, for a graphic type.
-fn refuse_functions(page: &Page) -> Result<(), String> {
-    let functions: Vec<String> = page.symbols.iter().filter(|s| s.device.id().is_some() || !s.tag.is_empty()).map(|s| s.id.to_string()).collect();
-    if functions.is_empty() {
-        return Ok(());
-    }
-    Err(tr_fmt!("Page {} holds functions, which a graphic page type does not take: {}", page.name, functions.join(", ")))
-}
-
 fn set_page_type(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let prj = ctx.project();
     let i = page_index(prj, a.req("page"))?;
     let key = a.req("type").trim();
     let page = &prj.pages[i];
-    let Some(t) = prj.page_types_for(page.kind).into_iter().find(|t| t.key == key) else {
-        return Err(not_based(page, key));
-    };
-    if t.graphic {
-        refuse_functions(page)?;
-    }
-    let stored = if key == page_types::key_of(page.kind) { String::new() } else { key.to_string() };
+    let stored = prj.type_key_for(page.kind, key, &page.name, &page.symbols)?;
     let name = page.name.clone();
     ctx.edit(|p| {
         p.pages[i].type_key = stored;

@@ -271,6 +271,19 @@ modo que existan `&EFS/1` y `&EMA/1`, y *Ordenar páginas por designación* orde
 páginas según ella. Comandos: `define_structure` (aspecto `document`), `set_page --document`,
 `set_page_tree`, `sort_pages`.
 
+El *Tipo de página* también puede ser un nivel del árbol de páginas, solo o debajo de la estructura
+(`set_page_tree`, nivel `page_type`). Los grupos llevan los nombres de los tipos; la ordenación de las
+páginas y el índice omiten este nivel.
+
+Donde se elige un tipo de página (el menú de una nueva página, las propiedades de la página y la pestaña
+*Plantillas de página*), los tipos están en orden alfabético, cada uno con la marca *interactivo* o
+*automático*. La descripción emergente dice qué hace un tipo: si sus páginas se analizan, conectan
+automáticamente, se crean a partir de un informe o solo contienen un dibujo. Los tipos del proyecto
+(comando `define_page_type`) están entre los integrados: todos para una nueva página, los basados en el
+tipo de su clase para una página o una plantilla de página. Una plantilla de página conserva su tipo para
+las páginas creadas con ella (comando `set_page_template_type`). `list_pages` da el tipo de cada página e
+indica si la página se analiza.
+
 **Aspectos que solo describen una página.** *Solo describen la página* en la gestión de la estructura marca los
 aspectos que permanecen en la página y que heredan sus dispositivos, pero que su nombre completo omite: con la
 ubicación marcada, la página 3 de `=F1+MC` es `=F1/3` en las referencias cruzadas, los informes y los números de
