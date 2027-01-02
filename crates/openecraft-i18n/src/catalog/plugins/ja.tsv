@@ -448,9 +448,12 @@ Fits the plastic covers of all panels of the field grid of an enclosure, or of e
 Fix the errors	エラーを修正
 Fixes the errors of the project check one after the other	プロジェクトチェックのエラーを 1 つずつ修正します
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	カンマ区切りのフラグ：analysed, autoconnect, report, graphic, planning, topology
+Flat pattern of a copper bar (DXF)	銅バーの展開図 (DXF)
+Flat patterns of all copper bars (DXF, ZIP)	すべての銅バーの展開図 (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	陸屋根と野立て：モジュールが向く方向 (度)、上から見て反時計回り (0：+z 方向)
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	シンボルの場合: 代わりに描画される付属シンボルのキー（例: coil）。両方に同じ接続点が必要です
 Forgets the manual order of the pins of a plug: they follow their designations	プラグのピンの手動の順序を破棄します。ピンは名称の順に並びます
+Forgets the whole record instead: every wire is new again	代わりに記録をすべて消去します: すべての電線が再び新規になります
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	フォーム: title、columns、rows、filters [{column, op, value, negated, inactive}]、sort [{column, descending}]、group、blank_repeats、widths、text_size、graphic (端子図とケーブル図を図面として出力), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	デバイス名の形式、フォーマット言語の式：letter、n（カウンター、単独または pad(n, width)）、page、column と row を & で連結。既定はプロジェクトのタグ形式（device_tags）、なければ letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	デバイス名の形式、フォーマット言語の式：letter、n（カウンター、単独または pad(n, width)）、page、column と row を & で連結。例：letter & pad_digits(page, 2) & \".\" & column & row は -Q09.2B
@@ -459,6 +462,7 @@ Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, rou
 Foundation earth electrode: how far inside the outer walls (default 100), ring: how far outside them (default 1000), mm	基礎接地極：外壁の内側への距離 (既定 100)、環状：外側への距離 (既定 1000)、mm
 Foundation earth electrode: its largest mesh, mm (default 20000)	基礎接地極：最大の網目、mm (既定 20000)
 Frame to start from when the frame is new (default: A3 landscape)	新しい図枠の場合の元になる図枠 (既定: A3 landscape)
+Free space between two devices in mm (0 by default)	2 つの機器の間の空き (mm、既定は 0)
 Free space in front of every device on the plate	取付板上の各デバイスの前面の空きスペース
 Freestanding PV arrays stand on posts (mounting ground)	野立てPVアレイは杭の上に立ちます (取付 ground)
 Freestanding: height of the lower edge of the modules above the ground in mm (default 800)	野立て：地面からのモジュール下端の高さ (mm) (既定 800)
@@ -897,6 +901,7 @@ Name of the segment	セグメントの名前
 Name of the title block (with page_type: empty removes the choice)	表題欄の名前（page_type と一緒の場合: 空で選択を削除）
 Name of the view definition	ビュー定義の名前
 Name of the work area	作業領域の名前
+Name or id of the copper bar (default: the only one of the project)	銅バーの名前または ID (既定: プロジェクトに 1 つだけある銅バー)
 Name or id; the tag for places	名前または ID (配置の場合はタグ)
 Name placed by hand: X offset from the insertion point in mm	手動で配置した名前：挿入点からの X オフセット（mm）
 Name placed by hand: Y offset from the insertion point in mm	手動で配置した名前：挿入点からの Y オフセット（mm）
@@ -933,7 +938,6 @@ No connection class {}	接続クラス {} はありません
 No connection point {} on this page	このページに接続ポイント {} はありません
 No connection symbol with id {}	id {} の接続シンボルはありません
 No control point {}	経由点 {} はありません
-No copper bar {}	銅バー {} がありません
 No device description {}	デバイス記述 {} はありません
 No device group {}	デバイスグループ {} はありません
 No dimension {}	寸法 {} はありません
@@ -1222,6 +1226,7 @@ Puts a piece of furniture into a room for the lighting calculation: a box that s
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	保護機器用のコンセント、スイッチ、照明、ヒーター素子、ジャンクションボックスまたは機器接続ボックスを設備の一点で部屋に配置し（天井灯はその天井に、その他は取付高さで最も近い壁に。部屋の外では最も近い壁の外側に）、回路図にも追加します：回路の設備ページに新しい機器を作り、前の機器または指定した機器からケーブルを引きます。保護機器なしでは部屋にのみ配置します（情報・アンテナコンセント、煙感知器）
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	部屋に観測者を置きます: ある場所で、目の高さと視線の向きを持ち、照明器具のグレア(UGR)が評価される人。観測者のいない部屋は、部屋の両軸方向を向くグリッド上の想定した席で評価されます
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	ページなしで保持されているプロジェクトオプションの内容 (check_project_data が示します) をページに配置し、保持されているページはその後に配置します。無効なオプションの内容はそこでもオフのままです
+Puts several devices of the schematic into an enclosure in one go, in the order of tags, each beside the one before it: along the rail the first one lies on, else on the face. What stands in the way is passed over, devices placed before move, and those that find no room stay as they are and are listed in left	回路図の複数の機器を tags の順に一度に盤へ配置し、それぞれを前の機器の隣に置きます。最初の機器があるレールに沿って、なければ面の上に並べます。途中にあるものは避け、配置済みの機器は移動し、場所がない機器はそのまま残り left に示されます
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	求められた照度に達する部品の最小の規則的な照明器具フィールド(estimate_luminaires 参照)を、そこにある照明器具の代わりに部屋の天井に置きます。フィールドと置かれた項目を返します
 Quantity (default 1)	数量 (既定値 1)
 Quantity per end (default 1)	端ごとの数量 (既定 1)
@@ -1233,6 +1238,7 @@ Rated current of the supply in A (0: not limited)	電源供給の定格電流 (A
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	電源を供給する変圧器の定格容量 (kVA) (0: なし、短絡電流を指定)
 Rear left corner of the line-up in mm, to the right	列盤の左後隅 (mm、右方向)
 Rear left corner of the line-up in mm, towards the front	列盤の左後隅 (mm、前方向)
+Records the wires of a processing list as given to the wire machine, so that the next list with scope=new holds only what is new or changed	加工一覧の電線を電線加工機に渡したものとして記録し、次の scope=new の一覧が新規と変更のみになるようにします
 Redoes the last undone change	最後に元に戻した変更をやり直します
 Reference drawing: its id, or its name if no other has it	参照図面：その ID、または他に同じ名前がなければ名前
 Reflectance of its surfaces, 0 to 1	表面の反射率、0～1
@@ -1431,6 +1437,7 @@ Shows the rules of the field cable planning and changes those given	フィール
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	プロジェクトチェックの設定 (オフにしたチェック、変更したメッセージレベル、承認したメッセージ) を表示します
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	プロジェクトの規格を順に、個別の種類のリスト、固定された項目、各規格が含む項目数とともに表示します
 Shows which standard a key of a library item resolves from and which standards have it	ライブラリ項目のキーがどの規格から解決されるか、どの規格にあるかを表示します
+Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	電線加工機に渡した電線を表示します: その後の新規と変更の数、および削除または変更された出力済みの電線
 Side of the plug the cable leaves: socket or pin (default: socket)	ケーブルが出るプラグの側: socket または pin (既定: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	部品を取り付けるラックの側: front (既定) または rear (後ろのレール)
 Side the connection comes from: left, right, up or down (default up)	接続が入ってくる側：left、right、up または down（既定 up）
@@ -1525,6 +1532,7 @@ Takes items of the page into a macro box, out of another one they are in unless 
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	エンクロージャーメーカーのコンフィギュレーターで構成したエンクロージャー (JSON) を取り込みます: システム、サイズ、コンポーネント、付属品、切り欠き
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	製造からのフィードバック (CSV または JSON) を取り込みます: ジョブ、プログラム、工程、アイテム、ステータス、偏差、時間、メッセージ
 Takes pages or page items out of their project option (hidden content is shown again)	ページまたはページアイテムをプロジェクトオプションから外します (非表示の内容が再表示されます)
+Takes the deleted and changed wires off the removal list, once the workshop has taken them out	作業場が取り外した後、削除および変更された電線を取り外し一覧から消します
 Takes the pin back: a sync offers newer copies of the item again	固定を解除します：同期は再び項目の新しいコピーを提示します
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	テキストサイズが大文字の高さ (ISO 3098) になる前に作成されたプロジェクトのテキストサイズを引き継ぎます: scale は印刷される高さを保ち、scale_round はそれを 0.1 mm に丸め、keep は数値をそのままにします (テキストは約 11 % 大きく印刷されます)
 Target language code	ターゲット言語コード
@@ -1662,6 +1670,7 @@ The value; empty removes the project's value	値。空にするとプロジェ�
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	値はソース言語のテキストです：辞書が翻訳し、missing_words が一覧表示します（テキストプロパティのみ。省略すると再定義でフラグが保持されます）
 The view {} has no group {}	ビュー {} にグループ {} はありません
 The walls of a room have doors and windows, no cutouts	部屋の壁にあるのはドアと窓で、切り欠きはありません
+The way the row goes: right (default), left, top or bottom	列の方向: right (既定)、left、top または bottom
 The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	set_report_scheme が受け取る形式のフォーム全体。描画フォームには layout を付けます。省略すると組み込みフォームに戻ります
 The width factor must be from 0.1 to 10	幅係数は 0.1 から 10 の間でなければなりません
 The wire has no length	接続に長さがありません

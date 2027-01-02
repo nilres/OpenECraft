@@ -903,6 +903,8 @@ Devices in the box: {}	Apparater i rutan: {}
 Devices of a channel	Apparater i en kanal
 Devices of {}	Enheter för {}
 Devices placed on the page get its structure; their tags are shown without it.	Apparater som placeras på sidan får dess struktur; deras beteckningar visas utan den.
+Devices placed: {}	Placerade apparater: {}
+Devices placed: {}, no room here for {}	Placerade apparater: {}, ingen plats här för {}
 Devices to place	Apparater att placera
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Apparater vars huvudfunktion ligger i rutan får beteckningarna som anges här; tomma aspekter ärvs från sidan eller en omgivande ruta.
 Devices, connections and terminals: filter, fill, find and replace, CSV	Apparater, förbindelser och plintar: filtrera, fyll, sök och ersätt, CSV
@@ -2156,6 +2158,7 @@ Only the devices of a structure	Endast apparaterna i en struktur
 Only the differing aspects of another page	Endast de avvikande aspekterna för en annan sida
 Only the largest body	Endast den största kroppen
 Only the selected devices ({})	Endast de valda apparaterna ({})
+Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported	Bara de ledningar som är nya eller ändrade sedan den senaste listan, från alla kabelstammar och kapslingar; när de har sparats registreras de som exporterade
 Only when filled	Endast om ifylld
 Only while the messages are of an earlier state and the project as it is now is analysed	Endast medan meddelandena hör till ett tidigare tillstånd och projektet som det är nu är analyserat
 Only within the structure	Endast inom strukturen
@@ -2394,6 +2397,7 @@ Place the georeferenced point everything is measured from	Placera den georeferer
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Placera anläggningens georefererade punkt i situationsplanen; dess koordinater anges i panelen Byggnader, varje punkt mäts sedan från den
 Place the imported symbol	Placera den importerade symbolen
 Place with the mouse	Placera med musen
+Place {} devices in a row	Placera {} apparater i rad
 Placed by hand	Placerad manuellt
 Placed by hand; choosing a side places them anew.	Placerade manuellt; att välja en sida placerar dem på nytt.
 Placed here: {}	Placerat här: {}
@@ -2409,8 +2413,10 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Placeringsscheman
 Placements: {} of {} checked	Placeringar: {} av {} markerade
 Places	Platser
+Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Placerar alla apparater i listan på en gång, var och en bredvid den föregående. Ctrl+klick eller Skift+klick i listan väljer några av dem.
 Placing symbols	Placera symboler
 Placing {}	Placerar {}
+Placing {} devices in a row	Placerar {} apparater i rad
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Planera apparater i enlinjeschemat, generera kretsschemat och håll båda synkroniserade
 Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too.	Planerade enheter som har förfinats till en enhet med deras värden, och de behållare och segment som inte innehåller något annat. Enheterna blir kvar; den planerade effekten och spänningen försvinner också.
 Plant layout	Anläggningslayout
@@ -2835,11 +2841,13 @@ Save locally	Spara lokalt
 Save locally to {}	Spara lokalt i {}
 Save locally; {} on the project server stays unchanged	Spara lokalt; {} på projektservern förblir oförändrat
 Save machine…	Spara maskin…
+Save new wires…	Spara nya ledningar…
 Save or cancel the changes to edit another property.	Spara eller avbryt ändringarna för att redigera en annan egenskap.
 Save page as macro…	Spara sida som makro…
 Save page as template	Spara sida som mall
 Save page as template…	Spara sida som mall…
 Save programs…	Spara program…
+Save removal list…	Spara borttagningslista…
 Save selection as macro…	Spara markering som makro…
 Save shared projects to the project server automatically	Spara delade projekt automatiskt på projektservern
 Save the box content as the macro in the library	Spara rutans innehåll som makrot i biblioteket
@@ -3265,6 +3273,7 @@ Take the room out of the building; it stays where it stands	Ta ut rummet ur bygg
 Take the selection into the macro box; an update of the box replaces it	Ta in markeringen i makrorutan; en uppdatering av rutan ersätter den
 Take the selection out of the macro box; its items stay on the page	Ta ut markeringen ur makrorutan; dess objekt stannar på sidan
 Taken into the drawing: drawn faded	Överförd till ritningen: ritas blekt
+Taken out	Uttagna
 Taken over: {} mounting plates and planes, {} items changed	Övertaget: {} monteringsplåtar och monteringsplan, {} objekt ändrade
 Takes over the layers of a settings scheme, e.g. exported from another project	Tar över lagren från ett inställningsschema, t.ex. exporterat från ett annat projekt
 Takes the comments as function texts (matched by address)	Hämtar kommentarerna som funktionstexter (matchas via adress)
@@ -3598,6 +3607,7 @@ The wire tool routes around symbols and other wires	Ledningsverktyget drar runt 
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Ledningarna efter dess poler (1 till 2, 3 till 4, N till N') får potentialen före dem, med dess färg och tvärsnitt: ledningen efter en dvärgbrytare är fortfarande L1
 The wires get the free cores of the cable in order (left to right)	Ledningarna får kabelns lediga ledare i ordning (från vänster till höger)
 The wires of the connection take these values again	Förbindelsens ledningar får de här värdena igen
+The workshop has taken these wires out: they leave the removal list	Verkstaden har tagit ut dessa ledningar: de lämnar borttagningslistan
 The workspace file holds no workspace	Filen med arbetsytor innehåller ingen arbetsyta
 The workspace of the command line could not be opened: {}	Arbetsytan från kommandoraden kunde inte öppnas: {}
 The year of the room is calculated sky patch by sky patch	Rummets år beräknas himmelsruta för himmelsruta
@@ -3870,6 +3880,7 @@ Wire {} – {}  {} mm	Ledning {} – {}  {} mm
 Wires and potentials	Ledningar och potentialer
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	Ledningar mellan portarna på fluidteknik- och P&ID-symboler är slangar / rör: egna nät, numrerade med ledningsnumreringen, listade i slanglistan.
 Wires crossing without connection	Ledningar som korsar utan förbindelse
+Wires for wire machines	Ledningar för ledningsmaskiner
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Ledare måste utgå härifrån i alla fyra riktningar. Till dess kedjas förbindelsen i schemats ordning.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Ledningar i en klass får dess färg, tvärsnitt och ledningstyp om de inte är satta på ledningen eller dess förbindelsedefinitionspunkt; klassen förbinder dem aldrig.
 Wires of the connection	Förbindelsens ledare
@@ -4154,6 +4165,7 @@ x {}, z {}	x {}, z {}
 {} errors, {} warnings	{} fel, {} varningar
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} fel, {} varningar, {} anmärkningar i projektdata; teknisk kontroll: {} fel, {} varningar
 {} example catalog parts refreshed	{} artiklar i exempelkatalogen uppdaterade
+{} exported wires were deleted or changed	{} exporterade ledningar har tagits bort eller ändrats
 {} favorites added	{} favoriter tillagda
 {} field wiring problems (see Check)	{} problem i fältkablaget (se Kontroll)
 {} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	{} filer i projektet har ändrats sedan det senast sparades här (en sammanslagning?) och kontrollen av projektdata hittade {} fel: verifiera projektet för att se och reparera dem
@@ -4220,6 +4232,7 @@ x {}, z {}	x {}, z {}
 {} moved	{} flyttad
 {} names were taken there and were given new ones.	{} namn var redan upptagna där och fick nya.
 {} new texts in the dictionary	{} nya texter i ordlistan
+{} new, {} changed, {} exported and unchanged	{} nya, {} ändrade, {} exporterade och oförändrade
 {} notes	{} anmärkningar
 {} objects	{} objekt
 {} objects copied to {}	{} objekt kopierade till {}
@@ -4311,6 +4324,7 @@ x {}, z {}	x {}, z {}
 {} wire pieces joined	{} ledningsdelar sammanslagna
 {} wires changed	{} ledningar ändrade
 {} wires numbered	{} ledningar numrerade
+{} wires recorded as exported	{} ledningar registrerade som exporterade
 {} wires, {} cables and {} tubes routed	{} ledningar, {} kablar och {} slangar dragna
 {} wires, {} – {} mm	{} ledningar, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} dras genom sina stödpunkter: {} mm

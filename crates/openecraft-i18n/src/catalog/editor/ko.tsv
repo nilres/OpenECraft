@@ -876,6 +876,8 @@ Devices go back to the devices to place	장치는 배치할 장치로 돌아갑�
 Devices in the box: {}	박스 내 장치: {}
 Devices of a channel	채널의 장치
 Devices placed on the page get its structure; their tags are shown without it.	페이지에 배치된 장치는 페이지의 구조를 상속하며, 태그는 구조 없이 표시됩니다.
+Devices placed: {}	배치한 장치: {}
+Devices placed: {}, no room here for {}	배치한 장치: {}, 여기에는 {}개를 놓을 자리가 없습니다
 Devices to place	배치할 장치
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	주 기능이 박스 안에 있는 장치는 여기에서 설정한 식별자를 가집니다. 비어 있는 측면은 페이지 또는 바깥 박스에서 상속됩니다.
 Devices, connections and terminals: filter, fill, find and replace, CSV	장치, 연결 및 단자: 필터, 채우기, 찾기 및 바꾸기, CSV
@@ -2091,6 +2093,7 @@ Only tags with a question mark (pasted to number later)	물음표가 있는 태�
 Only the devices of a structure	한 구조의 장치만
 Only the differing aspects of another page	다른 페이지의 다른 측면만
 Only the selected devices ({})	선택한 장치만 ({})
+Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported	모든 하네스와 외함에서 마지막 목록 이후 새로 추가되거나 변경된 전선만. 저장하면 내보낸 것으로 기록됩니다
 Only when filled	채워진 경우에만
 Only while the messages are of an earlier state and the project as it is now is analysed	메시지가 이전 상태의 것이고 프로젝트의 현재 상태가 분석된 경우에만
 Only within the structure	이 구조 안에서만
@@ -2324,6 +2327,7 @@ Place the georeferenced point everything is measured from	모든 측정의 기�
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	설비의 지리 참조점을 배치도에 배치합니다. 좌표는 건물 창에 입력하며 모든 점은 이 점에서 측정됩니다
 Place the imported symbol	가져온 심볼 배치
 Place with the mouse	마우스로 배치
+Place {} devices in a row	장치 {}개를 한 줄로 배치
 Placed by hand	수동 배치
 Placed by hand; choosing a side places them anew.	수동으로 배치됨. 방향을 선택하면 다시 배치됩니다.
 Placed here: {}	여기에 배치됨: {}
@@ -2338,8 +2342,10 @@ Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {ro
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	자리 표시자: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement schemes	배치 스키마
 Places	자리
+Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	목록의 모든 장치를 한 번에 각각 앞 장치 옆에 배치합니다. 목록에서 Ctrl+클릭 또는 Shift+클릭하면 일부를 선택합니다.
 Placing symbols	심볼 배치
 Placing {}	{} 배치 중
+Placing {} devices in a row	장치 {}개를 한 줄로 배치 중
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	단선도에서 장치를 계획하고, 회로도를 생성하며 둘을 동기화합니다
 Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too.	값을 가진 장치로 구체화된 계획 장치와 다른 내용이 없는 컨테이너 및 세그먼트입니다. 장치는 남고 계획된 전력과 전압도 제거됩니다.
 Plant layout	플랜트 레이아웃
@@ -2749,11 +2755,13 @@ Save locally	로컬에 저장
 Save locally to {}	로컬의 {}에 저장
 Save locally; {} on the project server stays unchanged	로컬에 저장. 프로젝트 서버의 {}은(는) 변경되지 않습니다
 Save machine…	기계 저장…
+Save new wires…	새 전선 저장…
 Save or cancel the changes to edit another property.	다른 속성을 편집하려면 변경 내용을 저장하거나 취소하십시오.
 Save page as macro…	페이지를 매크로로 저장…
 Save page as template	페이지를 템플릿으로 저장
 Save page as template…	페이지를 템플릿으로 저장…
 Save programs…	프로그램 저장…
+Save removal list…	제거 목록 저장…
 Save selection as macro…	선택 항목을 매크로로 저장…
 Save shared projects to the project server automatically	공유 프로젝트를 프로젝트 서버에 자동으로 저장
 Save the box content as the macro in the library	박스 내용을 라이브러리에 매크로로 저장
@@ -3162,6 +3170,7 @@ Take the room out of the building; it stays where it stands	방을 건물에서 
 Take the selection into the macro box; an update of the box replaces it	선택을 매크로 박스에 넣습니다. 박스를 업데이트하면 교체됩니다
 Take the selection out of the macro box; its items stay on the page	선택을 매크로 박스에서 제거합니다. 항목은 페이지에 남습니다
 Taken into the drawing: drawn faded	도면에 반영됨: 흐리게 표시
+Taken out	제거됨
 Taken over: {} mounting plates and planes, {} items changed	적용됨: 장착 플레이트와 장착면 {}개, 변경된 항목 {}개
 Takes over the layers of a settings scheme, e.g. exported from another project	설정 스키마의 레이어를 가져옵니다(예: 다른 프로젝트에서 내보낸 스키마)
 Takes the comments as function texts (matched by address)	주석을 기능 텍스트로 가져옵니다(주소로 매칭)
@@ -3481,6 +3490,7 @@ The wire is as it was before it was locked	전선이 잠금 전 상태로 돌아
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	극 뒤의 전선(1에서 2, 3에서 4, N에서 N')은 앞의 전위를 색상 및 단면적과 함께 이어받습니다: 차단기 뒤의 전선은 여전히 L1입니다
 The wires get the free cores of the cable in order (left to right)	전선은 케이블의 빈 심선을 순서대로(왼쪽에서 오른쪽) 받습니다
 The wires of the connection take these values again	연결의 전선이 이 값을 다시 받습니다
+The workshop has taken these wires out: they leave the removal list	작업장에서 이 전선을 제거했습니다: 제거 목록에서 빠집니다
 The workspace file holds no workspace	작업 공간 파일에 작업 공간이 없습니다
 The workspace of the command line could not be opened: {}	명령줄의 작업 공간을 열 수 없습니다: {}
 The year of the room is calculated sky patch by sky patch	방의 연간 주광은 하늘 패치별로 계산됩니다
@@ -3750,6 +3760,7 @@ Wire {} – {}  {} mm	전선 {} – {}  {} mm
 Wires and potentials	전선과 전위
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	유체 동력 심볼과 P&ID 심볼의 포트 사이의 전선은 호스 / 배관입니다: 고유 네트이며, 전선 번호 지정으로 번호가 매겨지고 호스 목록에 나열됩니다.
 Wires crossing without connection	연결 없이 교차하는 전선
+Wires for wire machines	전선 가공 기계용 전선
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	여기에서 네 방향 모두로 연결선이 나가야 합니다. 그때까지 연결은 회로도 순서로 연결됩니다.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	클래스의 전선은 전선이나 연결 정의점에 설정되지 않은 경우 클래스의 색상, 단면적 및 전선 유형을 받습니다. 클래스는 전선을 연결하지 않습니다.
 Wires of the connection	연결의 전선
@@ -4023,6 +4034,7 @@ x {}, z {}	x {}, z {}
 {} errors, {} warnings	오류 {}개, 경고 {}개
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	프로젝트 데이터: 오류 {}개, 경고 {}개, 참고 {}개, 엔지니어링 검사: 오류 {}개, 경고 {}개
 {} example catalog parts refreshed	예제 카탈로그 부품 {}개 새로 고침
+{} exported wires were deleted or changed	내보낸 전선 {}개가 삭제되거나 변경되었습니다
 {} favorites added	즐겨찾기 {}개 추가됨
 {} field wiring problems (see Check)	필드 배선 문제 {}개(검사 참조)
 {} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	여기에서 마지막으로 저장한 이후 프로젝트 파일 {}개가 변경되었고(병합?) 프로젝트 데이터 검사에서 오류 {}개가 발견되었습니다. 프로젝트를 검증하여 확인하고 복구하십시오
@@ -4084,6 +4096,7 @@ x {}, z {}	x {}, z {}
 {} moved	{}을(를) 이동했습니다
 {} names were taken there and were given new ones.	{}개의 이름이 대상에서 이미 사용 중이어서 새 이름을 받았습니다.
 {} new texts in the dictionary	사전의 새 텍스트 {}개
+{} new, {} changed, {} exported and unchanged	새 전선 {}, 변경 {}, 내보낸 후 변경 없음 {}
 {} notes	참고 {}개
 {} objects	개체 {}개
 {} objects copied to {}	개체 {}개를 {}에 복사했습니다
@@ -4172,6 +4185,7 @@ x {}, z {}	x {}, z {}
 {} wire pieces joined	전선 조각 {}개 결합됨
 {} wires changed	전선 {}개 변경됨
 {} wires numbered	전선 {}개 번호 지정됨
+{} wires recorded as exported	전선 {}개를 내보낸 것으로 기록했습니다
 {} wires, {} cables and {} tubes routed	전선 {}개, 케이블 {}개, 튜브 {}개 배선 경로 지정됨
 {} wires, {} – {} mm	전선 {}개, {} – {} mm
 {} {} is led through its control points: {} mm	{} {}이(가) 경유점을 지남: {} mm

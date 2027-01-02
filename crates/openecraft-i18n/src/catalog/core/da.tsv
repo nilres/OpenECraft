@@ -36,6 +36,7 @@ A corner of the region lies more than {} mm from the origin	Et hjørne af områd
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	En dagslysfaktor ligger mellem 0 og 100 %; 0 bruger den for anvendelsen
 A device tag must not be empty	En komponentbetegnelse må ikke være tom
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Et stof lader 0 til 1 af lyset passere, og dets åbninger udgør højst så meget
+A harness goes with the source harness, an enclosure with the source panel	Et ledningsnet hører til kilden harness, en kapsling til kilden panel
 A harness or a cable accessory shows a tag other than the name of its device	Et ledningsnet eller et kabeltilbehør viser en anden betegnelse end navnet på sin enhed
 A let line is a variable, not an element	En let-linje er en variabel, ikke et element
 A letter code has the letters A to Z only: {}	En bogstavkode har kun bogstaverne A til Z: {}
@@ -617,6 +618,7 @@ Door leaf {} (front view)	Dørfløj {} (frontvisning)
 Double socket outlet with PE	Dobbelt stikkontakt med jord
 Downstream	Efterfølgende
 Downward shift of the connection point designations	Forskydning af tilslutningsbetegnelserne nedad
+Downwards	Nedad
 Drag chain	Slæbekæde
 Drawing number	Tegningsnummer
 Drill	Bor
@@ -682,6 +684,7 @@ Enclosure body	Kapslingskrop
 Enclosure climate	Kapslingsklimatisering
 Enclosure light	Tavlelampe
 Enclosure not found - choose another one in the page properties	Kapslingen blev ikke fundet - vælg en anden i sideegenskaberne
+Enclosure whose single wires are listed, e.g. +CAB1 (default: all)	Kapsling, hvis enkelte ledninger vises, f.eks. +CAB1 (standard: alle)
 Enclosures and panel items bound to the device of their tag	Kapslinger og layoutelementer bundet til enheden for deres betegnelse
 Encoder	Encoder
 End bracket	Endeholder
@@ -718,9 +721,11 @@ Escape route {}: {} m of it lie outside the rooms of its level or in furniture a
 Estimated	Estimeret
 Every page and all data of the project	Alle sider og alle data i projektet
 Every page but the report pages; the report blocks stay to generate them again	Alle sider undtagen rapportsiderne; rapportblokkene bliver, så de kan genereres igen
+Every wire of the list was exported already and has not changed since	Hver ledning på listen er allerede eksporteret og er ikke ændret siden
 Excel workbook	Excel-projektmappe
 Exhaust {} open to the atmosphere (no silencer)	Udluftningen {} er åben mod atmosfæren (ingen lyddæmper)
 Explosion protection marking	Ex-mærkning
+Exported wires that were deleted or changed (CSV)	Eksporterede ledninger, der er slettet eller ændret (CSV)
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	Eksporterer styklisten med varestamdataene; importerer ERP-numre, priser, lagerbeholdning og leveringstider
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	Eksporterer enhederne og punkt-til-punkt-forbindelserne til printkortdesign; importerer artikeltildelinger og beskrivelser af komponenterne
 Exports the devices and potentials as a KiCad netlist for the PCB editor; imports part numbers and descriptions from a KiCad netlist or bill of materials (CSV)	Eksporterer enhederne og potentialerne som KiCad-netliste til printkorteditoren; importerer artikelnumre og beskrivelser fra en KiCad-netliste eller -stykliste (CSV)
@@ -1405,6 +1410,7 @@ No revision style with the ID {}	Ingen revisionsstil med ID {}
 No revision style {}	Ingen revisionsstil {}
 No room has luminaires or asks for light	Intet rum har armaturer eller kræver lys
 No segment template named {}	Ingen segmentskabelon med navnet {}
+No single wire is routed in the panel layout: place the devices and check the open wires	Ingen enkelt ledning er trukket i tavlelayoutet: placer apparaterne og kontrollér de åbne ledninger
 No subproject {}	Intet delprojekt {}
 No such page or level	Ingen sådan side eller etage
 No such reference drawing on the page	Ingen sådan referencetegning på siden
@@ -2098,6 +2104,7 @@ Setting range	Indstillingsområde
 Setting range of the motor protection switch	Motorværnets indstillingsområde
 Setting {} takes a single value, not a list or an object: its value is left out	Indstillingen {} tager én værdi, ikke en liste eller et objekt: dens værdi udelades
 Setting {} takes a whole number from {} to {}: {} is read as {}	Indstillingen {} tager et heltal fra {} til {}: {} læses som {}
+Several copper bars are named {}: use the id	Flere kobberskinner hedder {}: brug ID'et
 Several pages would have the same full name: {}. Rename or renumber them first	Flere sider ville få samme fulde navn: {}. Omdøb eller omnummerér dem først
 Sheath colour	Kappefarve
 Sheath material	Kappemateriale
@@ -2505,9 +2512,12 @@ The project does not open: {}	Projektet kan ikke åbnes: {}
 The project file {} is missing	Projektfilen {} mangler
 The project folder holds a backup of {}: {}	Projektmappen indeholder en sikkerhedskopi fra {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Projektmappen er for stor til den daglige sikkerhedskopi (mere end {} MB)
+The project has no ID yet, by which its wires are recognised: save it first	Projektet har endnu intet ID, som dets ledninger genkendes på: gem det først
+The project has no copper bars	Projektet har ingen kobberskinner
 The project has no device of this tag	Projektet har ingen enhed med denne betegnelse
 The project has no panel layout	Projektet har intet tavlelayout
 The project has no report blocks	Projektet har ingen rapportblokke
+The project has several copper bars: name one	Projektet har flere kobberskinner: angiv en
 The project has several enclosures: name one	Projektet har flere kapslinger: angiv en
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projektet har filformat {}, skrevet af en nyere version af OpenECraft; denne version ({}) åbner filformater op til {}. Opdater OpenECraft for at åbne det.
 The project is in the older file format {}: upgrade it first	Projektet har det ældre filformat {}: opgrader det først
@@ -2629,6 +2639,8 @@ Timer relay coil, on-delay	Spole til tidsrelæ, tiltrækningsforsinket
 Title block {} comes from standard {}, further down the list than {}	Tegningshovedet {} kommer fra standarden {}, længere nede i listen end {}
 Title blocks and report forms	Tegningshoveder og rapportformularer
 To order	Skal bestilles
+To the left	Til venstre
+To the right	Til højre
 Tonne	Ton
 Tool number {} is used twice	Værktøjsnummer {} bruges to gange
 Tool {} has no usable size	Værktøj {} har ingen brugbar størrelse
@@ -2717,7 +2729,9 @@ Unknown order of the bookmarks: {}	Ukendt rækkefølge af bogmærkerne: {}
 Unknown placeholder {} in the file name	Ukendt pladsholder {} i filnavnet
 Unknown placeholder {} in the text of the bookmarks	Ukendt pladsholder {} i bogmærkernes tekst
 Unknown revision	Ukendt revision
+Unknown scope {}, use all or new	Ukendt omfang {}, brug all eller new
 Unknown settings level: {}	Ukendt indstillingsniveau: {}
+Unknown source {}, use panel, harness or all	Ukendt kilde {}, brug panel, harness eller all
 Unknown symbol '{}'	Ukendt symbol '{}'
 Unknown tool {}	Ukendt værktøj {}
 Unknown type {}	Ukendt type {}
@@ -2727,6 +2741,7 @@ Unknown zoom {}: keep, page or 10 to 1600 percent	Ukendt zoom {}: keep, page ell
 Unused connection points	Ubenyttede tilslutningspunkter
 Upper limit of the setting range	Indstillingsområdets øvre grænse
 Upstream	Foranliggende
+Upwards	Opad
 User defined	Brugerdefineret
 User symbols	Brugersymboler
 Utilisation (%)	Udnyttelse (%)
@@ -2795,6 +2810,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	De
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Hvor {} ledninger, der ender på en henvisning, fortsætter: ingen henvisning på det andet ark peger tilbage
 Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)	Hvilken egenskab i filen der udfylder hvilken egenskab i projektet: Sæt.Navn=egenskabens nøgle, adskilt af semikolon (standard: egenskaberne med samme navn, der er defineret i projektet)
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Hvilken henvisning der fortsætter en ledning på det andet ark: {} par af henvisninger er forbundet i deres rækkefølge
+Which wires: all (default) or new, those no machine got yet or got otherwise (mark_wires_exported)	Hvilke ledninger: all (alle, standard) eller new, dem ingen maskine har fået endnu eller har fået anderledes (mark_wires_exported)
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Hvem der godkendte den seneste revision (gennemgang); {rev.2.approved_by}: den før
 Whole drawing	Hele tegningen
 Width (mm)	Bredde (mm)
@@ -2814,6 +2830,7 @@ Wire refers to unknown connection class {}	Forbindelsen henviser til den ukendte
 Wire {} – {} changed after it was wired	Ledningen {} – {} blev ændret, efter at den blev trukket
 Wire {} – {} changed after one end of it was connected	Ledningen {} – {} blev ændret, efter at den ene ende blev tilsluttet
 Wires at connection points	Ledninger ved tilslutningspunkter
+Wires in the list: harness, panel (single wires of the panel layout) or all (default: harness, panel in a project without harnesses)	Ledninger på listen: harness, panel (enkelte ledninger i tavlelayoutet) eller all (standard: harness, panel i et projekt uden ledningsnet)
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Ledninger, kabelsymboler, forbindelsesdefinitioner, kabeldefinitioner, busforbindelser og feltkabler bundet til kablet for deres betegnelse
 Wires, cables and tubes	Ledninger, kabler og slanger
 Wiring machine	Ledningsbearbejdningsmaskine
@@ -3011,6 +3028,7 @@ yellow	gul
 {} has an unknown placeholder. Known are: {}	{} har en ukendt pladsholder. Kendte er: {}
 {} has neither a light distribution nor a luminous flux	{} har hverken lysfordeling eller lysstrøm
 {} has no MTTFd, B10d, PL or PFHd	{} har hverken MTTFd, B10d, PL eller PFHd
+{} has no copper bars	{} har ingen kobberskinner
 {} has no door or window {}	{} har ingen dør eller vindue {}
 {} has no input or output {}	{} har ingen indgang eller udgang {}
 {} has no input {}	{} har ingen indgang {}

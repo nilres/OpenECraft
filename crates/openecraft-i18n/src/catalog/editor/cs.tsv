@@ -902,6 +902,8 @@ Devices in the box: {}	Přístroje v rámečku: {}
 Devices of a channel	Přístroje kanálu
 Devices of {}	Zařízení {}
 Devices placed on the page get its structure; their tags are shown without it.	Přístroje umístěné na stránce převezmou její strukturu; jejich označení se zobrazují bez ní.
+Devices placed: {}	Umístěné přístroje: {}
+Devices placed: {}, no room here for {}	Umístěné přístroje: {}, není zde místo pro {}
 Devices to place	Přístroje k umístění
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Přístroje, jejichž hlavní funkce leží v rámečku, dostanou zde nastavené identifikátory; prázdné aspekty se dědí ze stránky nebo z obklopujícího rámečku.
 Devices, connections and terminals: filter, fill, find and replace, CSV	Přístroje, spojení a svorky: filtrovat, vyplnit, najít a nahradit, CSV
@@ -2155,6 +2157,7 @@ Only the devices of a structure	Pouze přístroje jedné struktury
 Only the differing aspects of another page	Jen odlišné aspekty jiné stránky
 Only the largest body	Jen největší těleso
 Only the selected devices ({})	Pouze vybrané přístroje ({})
+Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported	Jen vodiče, které jsou od posledního seznamu nové nebo změněné, ze všech kabelových svazků a skříní; po uložení se zaznamenají jako exportované
 Only when filled	Jen když je vyplněno
 Only while the messages are of an earlier state and the project as it is now is analysed	Jen dokud jsou hlášení z dřívějšího stavu a projekt v nynější podobě je analyzován
 Only within the structure	Pouze v rámci struktury
@@ -2393,6 +2396,7 @@ Place the georeferenced point everything is measured from	Umístit georeferencov
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Umístěte georeferencovaný bod zařízení do situačního plánu; jeho souřadnice se zadávají v panelu Budovy, každý bod se pak měří od něj
 Place the imported symbol	Umístit importovaný symbol
 Place with the mouse	Umístit myší
+Place {} devices in a row	Umístit {} přístrojů v řadě
 Placed by hand	Umístěno ručně
 Placed by hand; choosing a side places them anew.	Umístěno ručně; volba strany je umístí znovu.
 Placed here: {}	Zde umístěno: {}
@@ -2408,8 +2412,10 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Schémata umístění
 Placements: {} of {} checked	Umístění: zaškrtnuto {} z {}
 Places	Místa
+Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Umístí najednou všechny přístroje v seznamu, každý vedle předchozího. Ctrl+klik nebo Shift+klik v seznamu vybere některé z nich.
 Placing symbols	Umístění symbolů
 Placing {}	Umísťování {}
+Placing {} devices in a row	Umísťování {} přístrojů v řadě
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Plánovat přístroje v jednopólovém schématu, generovat schéma zapojení a udržovat obě synchronizovaná
 Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too.	Plánované přístroje zpřesněné na přístroj, který má jejich hodnoty, a kontejnery a segmenty, v nichž nic jiného není. Přístroje zůstanou; plánovaný výkon a napětí se odstraní také.
 Plant layout	Dispozice zařízení
@@ -2834,11 +2840,13 @@ Save locally	Uložit místně
 Save locally to {}	Uložit místně do {}
 Save locally; {} on the project server stays unchanged	Uložit místně; {} na serveru projektů zůstane beze změny
 Save machine…	Uložit stroj…
+Save new wires…	Uložit nové vodiče…
 Save or cancel the changes to edit another property.	Uložte nebo zrušte změny, abyste mohli upravit jinou vlastnost.
 Save page as macro…	Uložit stránku jako makro…
 Save page as template	Uložit stránku jako šablonu
 Save page as template…	Uložit stránku jako šablonu…
 Save programs…	Uložit programy…
+Save removal list…	Uložit seznam k odstranění…
 Save selection as macro…	Uložit výběr jako makro…
 Save shared projects to the project server automatically	Automaticky ukládat sdílené projekty na projektový server
 Save the box content as the macro in the library	Uložit obsah rámečku jako makro do knihovny
@@ -3261,6 +3269,7 @@ Take the room out of the building; it stays where it stands	Vyjmout místnost z 
 Take the selection into the macro box; an update of the box replaces it	Zahrnout výběr do rámečku makra; aktualizace rámečku ho nahradí
 Take the selection out of the macro box; its items stay on the page	Vyjmout výběr z rámečku makra; jeho prvky zůstanou na stránce
 Taken into the drawing: drawn faded	Převzato do výkresu: zobrazeno vybledle
+Taken out	Vyjmuto
 Taken over: {} mounting plates and planes, {} items changed	Převzaté montážní desky a roviny: {}, změněné prvky: {}
 Takes over the layers of a settings scheme, e.g. exported from another project	Převezme vrstvy ze schématu nastavení, např. exportovaného z jiného projektu
 Takes the comments as function texts (matched by address)	Převezme komentáře jako texty funkcí (přiřazené podle adresy)
@@ -3594,6 +3603,7 @@ The wire tool routes around symbols and other wires	Nástroj pro vodiče vede vo
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Vodiče za jeho póly (1 do 2, 3 do 4, N do N') přebírají potenciál před nimi, s jeho barvou a průřezem: vodič za jističem je stále L1
 The wires get the free cores of the cable in order (left to right)	Vodiče dostanou postupně (zleva doprava) volné žíly kabelu
 The wires of the connection take these values again	Vodiče spojení znovu převezmou tyto hodnoty
+The workshop has taken these wires out: they leave the removal list	Dílna tyto vodiče vyjmula: zmizí ze seznamu k odstranění
 The workspace file holds no workspace	Soubor pracovních prostorů neobsahuje žádný pracovní prostor
 The workspace of the command line could not be opened: {}	Pracovní prostor z příkazového řádku nelze otevřít: {}
 The year of the room is calculated sky patch by sky patch	Rok místnosti se počítá pole oblohy po poli oblohy
@@ -3866,6 +3876,7 @@ Wire {} – {}  {} mm	Vodič {} – {}  {} mm
 Wires and potentials	Vodiče a potenciály
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	Vodiče mezi přípoji symbolů tekutinových mechanismů a P&ID jsou hadice / potrubí: vlastní sítě, číslované číslováním vodičů, uvedené v seznamu hadic.
 Wires crossing without connection	Vodiče křížící se bez spojení
+Wires for wire machines	Vodiče pro stroje na vodiče
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Odtud musí vycházet vodiče ve všech čtyřech směrech. Do té doby je spojení řetězeno v pořadí ve schématu.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Vodiče třídy převezmou její barvu, průřez a typ vodiče, pokud nejsou nastaveny na vodiči nebo jeho bodu definice spojení; třída je nikdy nespojí.
 Wires of the connection	Vodiče spojení
@@ -4150,6 +4161,7 @@ x {}, z {}	x {}, z {}
 {} errors, {} warnings	Chyby: {}, upozornění: {}
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	V datech projektu: chyby {}, upozornění {}, poznámky {}; inženýrská kontrola: chyby {}, upozornění {}
 {} example catalog parts refreshed	Aktualizováno artiklů ukázkového katalogu: {}
+{} exported wires were deleted or changed	Smazané nebo změněné exportované vodiče: {}
 {} favorites added	Přidáno oblíbených: {}
 {} field wiring problems (see Check)	{} problémů polní kabeláže (viz Kontrola)
 {} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	{} souborů projektu se změnilo od jeho posledního uložení zde (sloučení?) a kontrola dat projektu našla {} chyb: ověřte projekt, abyste je viděli a opravili
@@ -4216,6 +4228,7 @@ x {}, z {}	x {}, z {}
 {} moved	{} přesunuto
 {} names were taken there and were given new ones.	Názvy ({}) tam již byly použity a dostaly nové.
 {} new texts in the dictionary	Nové texty ve slovníku: {}
+{} new, {} changed, {} exported and unchanged	Nové: {}, změněné: {}, exportované a beze změny: {}
 {} notes	Poznámky: {}
 {} objects	Objekty: {}
 {} objects copied to {}	Objekty ({}) zkopírovány do {}
@@ -4307,6 +4320,7 @@ x {}, z {}	x {}, z {}
 {} wire pieces joined	Sloučeno úseků vodičů: {}
 {} wires changed	Změněno vodičů: {}
 {} wires numbered	Očíslováno vodičů: {}
+{} wires recorded as exported	Vodiče zaznamenané jako exportované: {}
 {} wires, {} cables and {} tubes routed	Vedeno vodičů: {}, kabelů: {} a trubek: {}
 {} wires, {} – {} mm	Vodiče: {}, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} vede přes své průchozí body: {} mm

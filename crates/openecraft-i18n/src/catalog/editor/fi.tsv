@@ -1338,7 +1338,6 @@ Device numbering…	Laitteiden numerointi…
 Device of the system not in the file	Järjestelmän laite puuttuu tiedostosta
 Device properties	Laitteen ominaisuudet
 Device selection	Laitevalinta
-Device tags	Laitetunnukset
 Device tags, separated by commas	Laitetunnukset pilkuin erotettuina
 Device tags…	Laitetunnukset…
 Device {} exists: {} joins it with its functions, parts and places.	Laite {} on olemassa: {} yhdistetään siihen toimintoineen, osineen ja paikkoineen.
@@ -1357,6 +1356,8 @@ Devices of the second channel	Toisen kanavan laitteet
 Devices of {}	Laitteet: {}
 Devices on a wall sit on a mounting rail; parts marked for wall mounting go directly on the wall (Layout space › Insert › Wall-mounted part).	Seinällä olevat laitteet sijaitsevat asennuskiskolla; seinäasennukseen merkityt osat asennetaan suoraan seinälle (Asennustila › Lisää › Seinäasenteinen osa).
 Devices placed on the page get its structure; their tags are shown without it.	Sivulle sijoitetut laitteet saavat sen rakenteen; niiden tunnukset näytetään ilman sitä.
+Devices placed: {}	Sijoitettuja laitteita: {}
+Devices placed: {}, no room here for {}	Sijoitettuja laitteita: {}, tässä ei ole tilaa: {}
 Devices that stay, as their data was changed by hand: {}	Laitteet, jotka säilyvät käsin muokattujen tietojensa vuoksi: {}
 Devices to place	Sijoitettavat laitteet
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Laitteet, joiden päätoiminto on laatikossa, saavat tässä asetetut tunnukset; tyhjät aspektit peritään sivulta tai ympäröivästä laatikosta.
@@ -3092,6 +3093,7 @@ Only the devices wired directly (with cable and core)	Vain suoraan johdotetut la
 Only the differing aspects of another page	Vain toisen sivun poikkeavat aspektit
 Only the largest body	Vain suurin kappale
 Only the selected devices ({})	Vain valitut laitteet ({})
+Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported	Vain johdot, jotka ovat uusia tai muuttuneet edellisen luettelon jälkeen, kaikista johtosarjoista ja koteloista; tallennuksen jälkeen ne merkitään viedyiksi
 Only when filled	Vain kun täytetty
 Only while the messages are of an earlier state and the project as it is now is analysed	Vain kun ilmoitukset ovat aiemmasta tilasta ja projekti nykyisessä muodossaan on analysoitu
 Only with {} connection points	Vain {} liitäntäpisteellä
@@ -3408,6 +3410,7 @@ Place the georeferenced point of the plant in the site plan; its coordinates go 
 Place the imported symbol	Sijoita tuotu symboli
 Place the part	Sijoita osa
 Place with the mouse	Sijoita hiirellä
+Place {} devices in a row	Sijoita {} laitetta riviin
 Placed by hand	Sijoitettu käsin
 Placed by hand; choosing a side places them anew.	Sijoitettu käsin; puolen valinta sijoittaa ne uudelleen.
 Placed here: {}	Sijoitettu tähän: {}
@@ -3423,10 +3426,12 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Sijoitteluskeemat
 Placements: {} of {} checked	Sijoitukset: {}/{} valittu
 Places	Paikat
+Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Sijoittaa kaikki luettelon laitteet kerralla, kunkin edellisen viereen. Ctrl+napsautus tai Vaihto+napsautus luettelossa valitsee osan niistä.
 Places the devices not placed yet one after the other: a click in the site plan below for each	Sijoittaa vielä sijoittamattomat laitteet yksi kerrallaan: yksi napsautus alla olevaan asemapiirrokseen kullekin
 Places the texts of every entry of the list, one row per entry; texts placed already stay where they are	Sijoittaa luettelon jokaisen tietueen tekstit, yhden rivin tietuetta kohden; jo sijoitetut tekstit pysyvät paikoillaan
 Placing symbols	Symbolien sijoittaminen
 Placing {}	Sijoitetaan {}
+Placing {} devices in a row	Sijoitetaan {} laitetta riviin
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Suunnittele laitteet yksinapaisessa kaaviossa, luo piirikaavio ja pidä molemmat synkronoituina
 Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too.	Suunnitellut laitteet, jotka on tarkennettu niiden arvot sisältäväksi laitteeksi, sekä säiliöt ja segmentit, joissa ei ole muuta. Laitteet säilyvät; myös suunniteltu teho ja jännite poistuvat.
 Planning object	Suunnitteluobjekti
@@ -4038,11 +4043,13 @@ Save locally	Tallenna paikallisesti
 Save locally to {}	Tallenna paikallisesti kohteeseen {}
 Save locally; {} on the project server stays unchanged	Tallenna paikallisesti; {} projektipalvelimella pysyy ennallaan
 Save machine…	Tallenna kone…
+Save new wires…	Tallenna uudet johdot…
 Save or cancel the changes to edit another property.	Tallenna tai peruuta muutokset muokataksesi toista ominaisuutta.
 Save page as macro…	Tallenna sivu makrona…
 Save page as template	Tallenna sivu mallina
 Save page as template…	Tallenna sivu mallina…
 Save programs…	Tallenna ohjelmat…
+Save removal list…	Tallenna poistoluettelo…
 Save scheme	Tallenna malli
 Save selection as macro…	Tallenna valinta makrona…
 Save shared projects to the project server automatically	Tallenna jaetut projektit projektipalvelimelle automaattisesti
@@ -4650,6 +4657,7 @@ Take what the project changed since into the branch as one undo step; the branch
 Take with these sides	Ota näillä puolilla
 Take {} files into the project ({})	Ota {} tiedostoa projektiin ({})
 Taken into the drawing: drawn faded	Viety piirustukseen: piirretään haaleana
+Taken out	Poistettu kaapista
 Taken over: {} mounting plates and planes, {} items changed	Käyttöön otettuja asennuslevyjä ja -tasoja: {}, muutettuja kohteita: {}
 Takes over the layers of a settings scheme, e.g. exported from another project	Ottaa käyttöön asetusskeeman tasot, esim. toisesta projektista viedyn
 Takes the comments as function texts (matched by address)	Ottaa kommentit toimintoteksteiksi (kohdistetaan osoitteen mukaan)
@@ -5226,6 +5234,7 @@ The wires of the drawing name this core: change it there	Piirustuksen johdot nim
 The work tree of the repository itself is not removed	Itse tietovaraston työhakemistoa ei poisteta
 The workflow there differs from the one of this version and was kept: {}	Siellä oleva työnkulku eroaa tämän version työnkulusta ja säilytettiin: {}
 The workflow was written: {}	Työnkulku kirjoitettiin: {}
+The workshop has taken these wires out: they leave the removal list	Verstas on ottanut nämä johdot pois: ne poistuvat poistoluettelosta
 The workspace file holds no workspace	Työtilatiedostossa ei ole työtilaa
 The workspace of the command line could not be opened: {}	Komentoriviltä annettua työtilaa ei voitu avata: {}
 The year of the room is calculated sky patch by sky patch	Tilan vuosi lasketaan taivaanlaikku kerrallaan
@@ -5600,6 +5609,7 @@ Wires and potentials	Johtimet ja potentiaalit
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	Fluidivoima- ja PI-symbolien porttien väliset johdot ovat letkuja / putkia: omat verkkonsa, numeroidaan johtojen numeroinnilla, luetellaan letkuluettelossa.
 Wires between two connection points of one device, also of a terminal strip placed as a whole, run through the cable ducts like all others; otherwise from point to point at the device	Yhden laitteen, myös kokonaisena sijoitetun riviliitinriman, kahden liitäntäpisteen väliset johdot kulkevat johtokanavissa kuten muutkin; muuten pisteestä pisteeseen laitteen luona
 Wires crossing without connection	Ilman liitosta risteävät johtimet
+Wires for wire machines	Johdot johdinkoneille
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Tästä on lähdettävä johtimia kaikkiin neljään suuntaan. Siihen asti liitos ketjutetaan kaavion järjestyksessä.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Luokan johdot saavat sen värin, poikkipinta-alan ja johdintyypin, ellei niitä ole asetettu johdolle tai sen yhteyden määrityspisteeseen; luokka ei koskaan yhdistä niitä.
 Wires of the connection	Liitoksen johtimet
@@ -5992,6 +6002,7 @@ x {}, z {}	x {}, z {}
 {} errors, {} warnings	{} virhettä, {} varoitusta
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} virhettä, {} varoitusta, {} huomautusta projektitiedoissa; suunnittelutarkistus: {} virhettä, {} varoitusta
 {} example catalog parts refreshed	{} esimerkkiluettelon osaa päivitetty
+{} exported wires were deleted or changed	{} vietyä johtoa on poistettu tai muutettu
 {} favorites added	Suosikkeja lisätty: {}
 {} field wiring problems (see Check)	{} kenttäjohdotuksen ongelmaa (katso Tarkistus)
 {} files have conflicts and keep the side of this branch for now:	{} tiedostossa on ristiriitoja, ja niissä säilytetään toistaiseksi tämän haaran versio:
@@ -6093,6 +6104,7 @@ x {}, z {}	x {}, z {}
 {} moved	{} siirretty
 {} names were taken there and were given new ones.	{} nimeä oli siellä jo käytössä, ja ne saivat uudet.
 {} new texts in the dictionary	{} uutta tekstiä sanakirjassa
+{} new, {} changed, {} exported and unchanged	{} uutta, {} muutettua, {} vietyä ja muuttumatonta
 {} nodes, {} segments, {} m bundle	{} solmua, {} segmenttiä, {} m nippua
 {} notes	Huomautuksia: {}
 {} objects	{} objektia
@@ -6217,6 +6229,7 @@ x {}, z {}	x {}, z {}
 {} wire pieces joined	{} johdonpalaa yhdistetty
 {} wires changed	{} johtoa muutettu
 {} wires numbered	{} johtoa numeroitu
+{} wires recorded as exported	{} johtoa merkitty viedyiksi
 {} wires, {} cables and {} tubes routed	{} johtoa, {} kaapelia ja {} putkea reititetty
 {} wires, {} – {} mm	{} johtoa, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} kulkee ohjauspisteidensä kautta: {} mm
