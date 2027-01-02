@@ -602,3 +602,14 @@ fn list_pages_says_the_type_of_each_page_and_whether_it_is_analysed() {
     let typed = step(&p, &defined, "set_page_type", json!({ "page": name, "type": "draft" }), true, &[prj.pages[i].id]);
     assert_eq!(listed(&typed), (json!("draft"), json!(false)));
 }
+
+#[test]
+fn list_cross_references_names_the_other_lines_of_a_cable() {
+    let (p, mut prj) = setup();
+    for (page, id) in [(0, 9001), (1, 9002)] {
+        prj.pages[page].cable_defs.push(openecraft_core::model::CableDef { id, a: openecraft_core::geom::p(60., 100.), b: openecraft_core::geom::p(100., 100.), cable: "-W77".into(), ..Default::default() });
+    }
+    let rows = p.run(p.command("list_cross_references").unwrap(), &mut prj, json!({ "id": 9001 }).as_object().unwrap()).unwrap();
+    assert_eq!(rows.as_array().unwrap().len(), 1);
+    assert_eq!((rows[0]["tag"].as_str(), rows[0]["references"][0]["id"].as_u64()), (Some("-W77"), Some(9002)));
+}
