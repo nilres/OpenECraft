@@ -156,6 +156,7 @@ An option cannot hide all pages	Un'opzione non può nascondere tutte le pagine
 An outline has 3 to {} corners, not {}	Un contorno ha da 3 a {} vertici, non {}
 Analog input module	Modulo di ingressi analogici
 Analog output module	Modulo di uscite analogiche
+Analysed: its symbols and wires give devices, connections and reports	Analizzata: i suoi simboli e fili danno dispositivi, collegamenti e report
 Analysis	Analisi
 Another program changed library items of the master library during the send: the contents before that are in {}	Un altro programma ha modificato elementi della libreria master durante l'invio: i contenuti precedenti sono in {}
 Another program is writing the project folder {} and does not finish: nothing was written. Try again	Un altro programma sta scrivendo la cartella di progetto {} e non termina: non è stato scritto nulla. Riprovare
@@ -246,6 +247,7 @@ Bridge rectifier block	Raddrizzatore a ponte (blocco)
 Bridge rectifier, form B	Raddrizzatore a ponte, forma B
 Bridge rectifier, form C	Raddrizzatore a ponte, forma C
 Bridge rectifier, form D	Raddrizzatore a ponte, forma D
+Brought forward	Riporto
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Costruire le piante dei fogli come edificio con livelli e locali nello spazio di montaggio, con le loro porte e i loro apparecchi; un tale foglio diventa la pagina del piano di installazione del suo livello
 Building (levels and rooms as locations)	Edificio (piani e locali come luoghi)
 Building 1	Edificio 1
@@ -325,6 +327,7 @@ Capacitive sensor, 2-wire	Sensore capacitivo, 2 fili
 Capacitive sensor, 3-wire	Sensore capacitivo, 3 fili
 Capacitor	Condensatore
 Capacitor, polarized	Condensatore, polarizzato
+Carried forward	Da riportare
 Category tree of the part browser	Albero delle categorie del browser degli articoli
 Ceiling	Soffitto
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperature di cella: {} °C (U max), {} °C (U media), {} °C (U min)
@@ -430,6 +433,7 @@ Connection {} is drawn: its planned definition point on page {} is not read	Il c
 Connections of the conductors	Connessioni dei conduttori
 Connector pin-outs and flat cables	Piedinature dei connettori e cavi piatti
 Connector pin-outs: mating faces and pin tables (SVG)	Piedinature dei connettori: facce di accoppiamento e tabelle dei pin (SVG)
+Connects automatically: the connections are made from the drawing	Collega automaticamente: i collegamenti si ricavano dal disegno
 Contact material	Materiale dei contatti
 Contactor (single-line)	Contattore (unifilare)
 Contactor at least (AC-3)	Contattore almeno (AC-3)
@@ -647,6 +651,7 @@ Downward shift of the connection point designations	Spostamento delle designazio
 Downwards	Verso il basso
 Drag chain	Catena portacavi
 Drawing number	Numero disegno
+Drawing only: takes no functions	Solo disegno: non accetta funzioni
 Drawn	Disegnato
 Drill	Punta
 Drilling	Foratura
@@ -1239,6 +1244,7 @@ Macro {}: the project no longer has the macro this box was placed from. Update t
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: il progetto non ha più la macro da cui è stato inserito questo riquadro. L'aggiornamento del riquadro disegna al suo posto quella della norma {}
 Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Macro {}: lo schema di aggiornamento prende solo alcuni dei suoi riquadri, e il progetto conserva una sola macro per nome. Aggiornare tutti i suoi riquadri
 Macros {} and {} have the same item number {}	Le macro {} e {} hanno lo stesso numero di elemento {}
+Made from a report	Creata da un report
 Magnetic sensor	Sensore magnetico
 Magnetic trip current	Corrente di intervento magnetico
 Main bonding	Collegamento equipotenziale principale
@@ -1502,6 +1508,7 @@ Not a valid property library: {}	Non è una libreria di proprietà valida: {}
 Not a wire colour code: {} (one to six letters, e.g. LBU)	Non è un codice colore del conduttore: {} (da una a sei lettere, ad es. LBU)
 Not actuated	Non azionato
 Not an Excel workbook (.xlsx)	Non è una cartella di lavoro Excel (.xlsx)
+Not analysed: its symbols and wires give no connections	Non analizzata: i suoi simboli e fili non danno collegamenti
 Not connected	Non collegato
 Not found	Non trovato
 Not grouped	Non raggruppato
@@ -1691,7 +1698,9 @@ Page property of the property database (by key)	Proprietà di pagina del databas
 Page structure (=A1+CAB1)	Struttura pagina (=A1+CAB1)
 Page types	Tipi di pagina
 Page {} already exists	La pagina {} esiste già
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	La pagina {} non può assumere il tipo di pagina {}: non si basa sul tipo della sua specie ({})
 Page {} has no single-line symbols	La pagina {} non ha simboli unifilari
+Page {} holds functions, which a graphic page type does not take: {}	La pagina {} contiene funzioni, che un tipo di pagina grafico non accetta: {}
 Page {} is locked	La pagina {} è bloccata
 Page {} is no schematic, overview or graphics page: it takes no objects	La pagina {} non è una pagina di schema, di panoramica o di grafica: non accetta oggetti
 Page {} is out in subproject {}: insert or discard the subproject first	La pagina {} è fuori nel sottoprogetto {}: reinserisci o scarta prima il sottoprogetto
@@ -2771,6 +2780,7 @@ Tool {} has no usable size	L'utensile {} non ha una misura utilizzabile
 Total length (m)	Lunghezza totale (m)
 Total length (mm)	Lunghezza totale (mm)
 Total price	Prezzo totale
+Total {}	Totale {}
 Touch sensor, 2-wire	Sensore a sfioramento, 2 fili
 Touch sensor, 3-wire	Sensore a sfioramento, 3 fili
 Trade	Disciplina
@@ -3003,6 +3013,7 @@ auto: {} (cable {})	auto: {} (cavo {})
 auto: {} (connection class {})	auto: {} (classe di collegamento {})
 auto: {} (potential {})	auto: {} (potenziale {})
 auto: {} (project default)	auto: {} (predefinito del progetto)
+automatic	automatico
 back-up {}	back-up {}
 bayed (open)	affiancato (aperto)
 below	sotto
@@ -3046,6 +3057,7 @@ in {}	in {}
 in-line	passante
 incl.	incl.
 instead of {}	invece di {}
+interactive	interattivo
 intolerable	intollerabile
 ip (kA)	ip (kA)
 is	è
@@ -3258,6 +3270,7 @@ yellow	giallo
 {} lx, at most {} : 1	{} lx, al massimo {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, uniformità {}, UGR al massimo {}
 {} lx, uniformity {}, UGR {}	{} lx, uniformità {}, UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} non dà un dispositivo: è un accessorio, o il suo gruppo di prodotti non dice nulla sulla sua funzione
 {} min {} s	{} min {} s
 {} mm above the floor	{} mm dal pavimento
 {} mounting marks belong to items that no longer exist	{} contrassegni di montaggio appartengono a elementi che non esistono più

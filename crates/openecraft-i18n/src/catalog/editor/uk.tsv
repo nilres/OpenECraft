@@ -39,6 +39,7 @@
 0: that of the use	0: значення призначення
 0: that of the use or of the room	0: значення призначення або приміщення
 0: the slats lie flat; 90: closed, the outer edge down; below 0: the outer edge up	0: ламелі лежать горизонтально; 90: закриті, зовнішній край донизу; нижче 0: зовнішній край догори
+0: the voltage of the part, unlimited without one	0: напруга виробу, без неї не обмежено
 1 cable duct	1 кабельний канал
 1 connection drawn automatically	Автоматично намальовано з’єднань: 1
 1 device	1 пристрій
@@ -156,6 +157,7 @@ Across flats	Розмір під ключ
 Active: a filter that is not active stays in the form and keeps every row	Активний: неактивний фільтр залишається у формі та зберігає всі рядки
 Actuators on the door	Органи керування на дверцятах
 Add I/O point texts	Додати тексти точки вводу-виводу
+Add a cable part…	Додати кабельний виріб…
 Add a command	Додати команду
 Add a fixing here	Додати кріплення тут
 Add a level	Додати рівень
@@ -170,6 +172,7 @@ Add filter	Додати фільтр
 Add folder…	Додати папку…
 Add furniture	Додати меблі
 Add group	Додати групу
+Add heading	Додати заголовок
 Add missing parts of the example catalog	Додати відсутні вироби з прикладу каталогу
 Add observer	Додати спостерігача
 Add pane	Додати панель
@@ -476,6 +479,7 @@ Cancel / select tool / clear selection	Скасувати / вибрати ін�
 Cannot be recovered	Неможливо відновити
 Cards without station: {}	Плати без станції: {}
 Carries this function text over to all other functions of the device	Переносить цей текст функції на всі інші функції пристрою
+Carry the sums over to the next page	Переносити суми на наступну сторінку
 Cell temperatures of the strings	Температури елементів ланцюжків
 Centre	Центр
 Centre on horizontal axis	Центрувати на горизонтальній осі
@@ -553,6 +557,7 @@ Choose file…	Вибрати файл…
 Choose image…	Вибрати зображення…
 Choose pages	Вибрати сторінки
 Choose the building.	Виберіть будівлю.
+Choose the part by hand only	Вибирати виріб лише вручну
 Choose the symbol to draw instead	Виберіть символ, який буде намальовано замість нього
 Choose the symbol to replace	Виберіть символ, який буде замінено
 Chooses the pages whose structure starts with this	Вибирає сторінки, структура яких починається з цього
@@ -566,6 +571,7 @@ Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the projec
 Clear	Очистити
 Clear the search	Очистити пошук
 Clearance	Відступ
+Clearances of the part	Відстані виробу
 Click	Клацання
 Click a text or a cross reference: follow its link	Клацання по тексту або перехресному посиланню: перейти за його посиланням
 Click an element in the drawing to edit it.	Клацніть елемент на кресленні, щоб редагувати його.
@@ -744,7 +750,6 @@ Copies the selection several times; devices get new tags, terminals new numbers.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Копіює символи плагінів до бібліотеки проєкту, де їх пропонує Центр вставлення; потім проєкт малює їх без плагінів
 Copies to {}	Копіює до {}
 Copper busbar system: click start and end point	Система мідних збірних шин: клацніть початкову й кінцеву точки
-Copy	Копіювати
 Copy / cut / paste (devices get new tags)	Копіювати / вирізати / вставити (пристрої отримують нові позначення)
 Copy as a new machine	Копіювати як новий верстат
 Copy as new	Копіювати як новий
@@ -763,6 +768,7 @@ Core designations separated by blanks	Позначення жил, розділ�
 Core labels placed by hand	Написи жил розміщено вручну
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Жили 1, 2, 3 … для перетнутих проводів, плюс GNYE
 Cores against the part: not verified, the part is unknown or states none	Жили відносно виробу: не перевірено, виріб невідомий або не вказує жил
+Cores needed	Потрібно жил
 Cores of the part the cable does not have: {}	Жили виробу, яких немає в кабелі: {}
 Corner {}	Кут {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Кут: два проводи під прямим кутом; за ввімкненого автоз'єднання точки підключення навпроти його плечей з'єднуються з ним
@@ -834,6 +840,7 @@ Dark grid	Темна сітка
 Dash-dot	Штрихпунктирна
 Dashed	Штрихова
 Data entered by hand was replaced in {} macro boxes	Введені вручну дані замінено в рамках макросів: {}
+Data of the cable, its potentials or the part is missing, so this was not compared	Бракує даних кабелю, його потенціалів або виробу, тому порівняння не виконано
 Data of the project: {}	Дані проєкту: {}
 Day	День
 Daylight	Денне світло
@@ -936,6 +943,7 @@ Device selection	Вибір пристрою
 Device tags ({} of {} change)	Позначення пристроїв (змінюється {} з {})
 Device tags, separated by commas	Позначення пристроїв через кому
 Device {} exists: {} joins it with its functions, parts and places.	Пристрій {} існує: {} об'єднується з ним разом із функціями, виробами й місцями.
+Device {} with part {} placed in {}	Пристрій {} з виробом {} розміщено в {}
 Device, terminal, wire and cable markers for marking software	Маркери пристроїв, клем, проводів і кабелів для програм маркування
 Devices ({})	Пристрої ({})
 Devices are not copied: a device is placed once.	Пристрої не копіюються: пристрій розміщується один раз.
@@ -1007,7 +1015,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	Також виконані
 Done.	Готово.
 Door (front)	Двері (спереду)
-Door (inside)	Двері (зсередини)
 Door NC data (DWG)	Дані ЧПК дверцят (DWG)
 Door NC data (DXF)	Дані ЧПК дверей (DXF)
 Door clearance	Вільний простір дверей
@@ -1088,12 +1095,14 @@ Drop between two buildings to move it there	Відпустіть між двом
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	Відпустіть між двома рядками, щоб перемістити туди корпус; корпус у ряду переміщується в межах ряду або разом із ним
 Drop between two rows to move the room there, onto a level to put it on that level	Відпустіть між двома рядками, щоб перемістити туди приміщення, на поверсі — щоб поставити його на цей поверх
 Drop {} here	Відпустіть {} тут
+Drop {} here as a new device	Відпустіть {} тут як новий пристрій
 Drop {} onto one of the highlighted places	Відпустіть {} на одне з виділених місць
 Drop {} onto {} to add it to the device	Відпустіть {} на {}, щоб додати до пристрою
 Duct fill	Заповнення каналу
 Duct fill limit	Межа заповнення каналу
 Duplicate	Дублювати
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Напр., один для двигуна й один для його гальма; інакше один кабель на пару пристроїв
+Each cable takes the first part of the list with enough cores for its connections and spares, never a thinner one or one for a lower voltage.	Кожен кабель отримує перший виріб списку, у якому досить жил для з’єднань і резерву, але не тонший і не на меншу напругу.
 Each click into the page places the next one; Esc ends it	Кожне клацання на сторінці розміщує наступну; Esc завершує
 Each device tag of the column links to its device on a report page	Кожне позначення пристрою в стовпці веде до його пристрою на сторінці звіту
 Each example builds on the one before and shows more of the features.	Кожен приклад ґрунтується на попередньому та показує більше функцій.
@@ -1170,6 +1179,7 @@ Every file the repair changes is copied beside the project folder first. All oth
 Every hole and cutout is made as drawn.	Кожен отвір і кожен виріз виготовляються за кресленням.
 Every item of the scope that meets the conditions must meet the requirement.	Кожен елемент області, що відповідає умовам, має відповідати вимозі.
 Every library item that can be judged is used.	Усі елементи бібліотеки, які можна оцінити, використовуються.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	Кожне нове значення стовпця стоїть у заголовку над своїми рядками, перший стовпець зовнішній; рядки сортуються за ними
 Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Кожен виріб проєкту з кількістю та пристроями, за виробником, групою виробів або структурою: зміна кількості, заміна виробів
 Every project without a value of its own takes this one	Кожен проєкт без власного значення бере це
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Кожен запуск починається без проєкту: останні проєкти, демонстраційний проєкт і приклади та навчальний посібник
@@ -1315,6 +1325,7 @@ Frame of all pages that do not choose one	Рамка всіх сторінок, 
 Free air	Вільне прокладання
 Free air factor	Коефіцієнт вільного прокладання
 Free space in front of every device on the plate up to the door; parts add theirs (Service space)	Вільний простір перед кожним пристроєм на панелі до дверцят; вироби додають власний (Service space)
+Free space round the item, kept by the checks and by what is placed beside it: that of its part, or given by hand	Вільне місце навколо елемента, якого дотримуються перевірки й те, що розміщується поруч: за виробом або задане вручну
 Freestanding	Наземне
 Freestanding PV array {}	Наземне фотоелектричне поле {}
 Freestanding PV array {} placed; click for the next one · Esc: stop	Наземне фотоелектричне поле {} розміщено; клацніть для наступного · Esc: стоп
@@ -1346,7 +1357,6 @@ Full screen	Повноекранний режим
 Fullest stretch	Найбільш заповнена ділянка
 Function properties	Властивості функції
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Текст функції для функцій у цьому стовпці, які не мають власного (перелік пристроїв, схеми клем, штекерів і ПЛК)
-Function texts	Тексти функцій
 Function texts of the device…	Тексти функцій пристрою…
 Function texts of {}	Тексти функцій: {}
 Function {}	Функція {}
@@ -1420,7 +1430,7 @@ Half down	Наполовину опущено
 Hand off as a job	Передати як завдання
 Handed off as job {}	Передано як завдання {}
 Handle	Точка захоплення
-Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Точка захоплення, зсув, центрування, повторення і довжина того, що розміщується. Попередній перегляд показує, що зробить клацання.
+Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Точка захоплення, зсув, відстані, центрування, повторення і довжина того, що розміщується. Попередній перегляд показує, що зробить клацання.
 Handle: {} · {}: next handle	Точка захоплення: {} · {}: наступна точка
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Апаратна конфігурація та змінні ПЛК для TIA Portal та інших засобів ПЛК
 Harness navigator	Навігатор джгутів
@@ -1429,6 +1439,7 @@ Harness {} has blanks around its tag: remove them	Навколо позначе�
 Head (CPU / coupler)	Головний модуль (CPU / з’єднувач)
 Header	Заголовок
 Header row	Рядок заголовка
+Headings	Заголовки
 Heat map	Теплова карта
 Heated to {} % of what trips it	Нагрів: {} % від порога спрацювання
 Heating elements, heating circuit manifolds and control boxes	Нагрівальні елементи, розподільники опалення та регулювальні коробки
@@ -2032,6 +2043,7 @@ New page	Нова сторінка
 New page after the current one	Нова сторінка після поточної
 New page from template	Нова сторінка із шаблону
 New page in this section	Нова сторінка в цьому розділі
+New page of type {}	Нова сторінка типу {}
 New pages for every group (strip, plug, cable, device …)	Нові сторінки для кожної групи (колодка, штекер, кабель, пристрій …)
 New partition	Нова перегородка
 New plate on stand-offs	Нова панель на стійках
@@ -2096,6 +2108,7 @@ No blinds	Без сонцезахисту
 No bus systems.	Немає шинних систем.
 No busbar	Без шини
 No cable passage to {}: wires to it are not routed	Немає кабельного проходу до {}: проводи до нього не прокладаються
+No cable to choose a part for.	Немає кабелю, для якого треба вибрати виріб.
 No cables defined.	Кабелі не визначено.
 No cables yet. Draw a cable definition across wires or add a cable.	Кабелів ще немає. Намалюйте визначення кабелю через проводи або додайте кабель.
 No change requests yet.	Запитів на зміни ще немає.
@@ -2135,6 +2148,7 @@ No other cabinet in the project	У проєкті немає іншої шафи
 No other symbol fits these placements	Жоден інший символ не підходить для цих розміщень
 No panel items: place the devices in the panel layout.	Немає елементів компонування: розмістіть пристрої в компонуванні шафи.
 No part matches.	Немає відповідних виробів.
+No part of the list fits	Жоден виріб списку не підходить
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Ще немає виробів із позначкою монтажу на підлогу. Позначте виріб у керуванні виробами: редактор виробів › Дані монтажу › Монтаж на підлогу.
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	Ще немає виробів із позначкою настінного монтажу. Позначте виріб у керуванні виробами: редактор виробів › Дані монтажу › Настінний монтаж.
 No parts of the product group Cables in the parts database.	У базі даних виробів немає виробів групи продуктів «Кабелі».
@@ -2510,7 +2524,6 @@ Parts store	Довідник виробів
 Parts with functions: the device gets the part, its first function is placed.	Вироби з функціями: пристрій отримує виріб, його перша функція розміщується.
 Parts without a device ({})	Вироби без пристрою ({})
 Parts: {}	Вироби: {}
-Paste	Вставити з буфера
 Paste and keep tags	Вставити й зберегти позначення
 Paste pages adapted	Вставити сторінки зі змінами
 Paste pages adapted…	Вставити сторінки зі змінами…
@@ -3131,6 +3144,9 @@ Select an item in the list or in the 3D view.	Виберіть елемент у
 Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Вибирайте й перетягуйте елементи; маркери вибраного змінюють його розмір, круглий маркер повертає його; Del видаляє
 Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Вибирайте й перетягуйте вузли та контури, кути вибраного контуру та його круглий маркер; перетягніть фон для панорамування, прокручуйте для масштабування
 Select assembly	Вибрати збірку
+Select cable parts	Вибрати кабельні вироби
+Select cable parts leaves this cable alone	Команда «Вибрати кабельні вироби» не чіпає цей кабель
+Select cable parts…	Вибрати кабельні вироби…
 Select device	Вибрати пристрій
 Select none	Зняти виділення
 Select objects on the page first	Спершу виділіть об'єкти на сторінці
@@ -3294,6 +3310,7 @@ Simulation: click a push button or a switch to operate it, with Shift a push but
 Single step	Один крок
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Однолінійні символи для силових пристроїв схеми, які їх ще не мають, на новій оглядовій сторінці
 Site plan, building {}	Ситуаційний план, будівля {}
+Size of the part	Розмір виробу
 Size {} × {} mm	Розмір {} × {} мм
 Sizes at the scale of the page, {}	Розміри в масштабі сторінки, {}
 Skip	Пропустити
@@ -3330,6 +3347,7 @@ Source project	Вихідний проєкт
 Space	Пробіл
 Space behind the door that devices must keep free (door-mounted devices, handles)	Простір за дверима, який пристрої мають залишати вільним (пристрої на дверях, ручки)
 Space kept free of routes, or for one class only: click two corners	Простір, вільний від трас або лише для одного класу: клацніть два кути
+Spare cores	Резервні жили
 Spare terminal {} added to {}	Резервну клему {} додано до {}
 Spare terminals	Резервні клеми
 Special text	Спеціальний текст
@@ -3403,6 +3421,7 @@ Subproject saved as {}: its pages are locked until it is inserted	Підпроє
 Subproject {} inserted: {} pages replaced by {}	Підпроєкт {} вставлено: {} сторінок замінено на {}
 Subprojects	Підпроєкти
 Subsystem {}	Підсистема {}
+Subtotals	Проміжні суми
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Наприклад, =A1+CAB1 або =A*, разом із нижчими рівнями. Вироби, переклади, набори властивостей і коди сторінок не мають місця в структурі й тому залишаються.
 Suffix	Суфікс
 Suggested texts	Запропоновані тексти
@@ -3629,6 +3648,7 @@ The linked file is not found; the embedded copy is drawn	Пов’язаний �
 The list changed since it was shown	Список змінився відтоді, як його було показано
 The list changed since it was shown. Try again.	Список змінився з моменту показу. Повторіть спробу.
 The list changed since it was shown; nothing was changed.	Список змінився після показу; нічого не змінено.
+The list is empty: every cable part is taken, the nearest cross-section and then the fewest cores first.	Список порожній: береться будь-який кабельний виріб, спершу найближчий переріз, потім найменше жил.
 The list is not complete.	Список неповний.
 The list of the wires selected on the page shown, exported or not; they are not recorded as exported	Список проводів, вибраних на показаній сторінці, експортованих чи ні; вони не позначаються як експортовані
 The local recovery copy is of {}: your latest changes are not in it yet	Локальна копія відновлення від {}: ваших останніх змін у ній ще немає
@@ -3806,6 +3826,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Стани пристроїв і значення в точках вимірювання за часом симуляції
 The status bar counts the coordinates in steps of the grid instead of mm	Рядок стану рахує координати в кроках сітки замість мм
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Крок клавіш зі стрілками, що переміщують виділення або клавіатурний курсор: крок сітки або власний крок
+The sums of the total row below the rows of every heading	Суми підсумкового рядка під рядками кожного заголовка
+The sums so far below the last row of a page that continues and above the first row of the next one	Суми до цього місця під останнім рядком сторінки з продовженням і над першим рядком наступної
 The sun does not rise or set on this day	Цього дня сонце не сходить і не заходить
 The sun is below the horizon	Сонце під горизонтом
 The sun is seen from a seat	Сонце видно з місця
@@ -3844,6 +3866,8 @@ The {} marked terminals of {}	Позначені клеми ({}) колодки 
 Their places, sizes and busbars are set in the Buildings pane.	Їхні місця, розміри й шини задаються на панелі «Будівлі».
 Theme	Тема
 Then by…	Потім за…
+Then choose their parts from the preselection list	Потім вибрати їхні вироби зі списку попереднього вибору
+Then number the generated cables	Потім пронумерувати створені кабелі
 There are several planned devices {} in the segment: change the tag of one of them	У сегменті кілька запланованих пристроїв {}: змініть позначення одного з них
 There are several segments {}: rename one of them	Є кілька сегментів {}: перейменуйте один із них
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Ці аспекти залишаються на сторінці, і її пристрої їх успадковують, але повна назва сторінки, перехресні посилання та номери сторінок їх пропускають
@@ -4032,6 +4056,7 @@ Visible	Видимий
 Voltage (line to line)	Напруга (лінійна)
 Voltage at maximum power	Напруга за максимальної потужності
 Voltage drop: {} V ({} %)	Спад напруги: {} V ({} %)
+Voltage up to	Напруга до
 Voltage: {} V AC	Напруга: {} V AC
 Voltage: {} V DC	Напруга: {} V DC
 WASM plugin (ZIP)	Плагін WASM (ZIP)
@@ -4104,6 +4129,7 @@ Width × depth	Ширина × глибина
 Width × height	Ширина × висота
 Width × height (mm)	Ширина × висота (мм)
 Width × height × depth	Ширина × висота × глибина
+Width, height and depth of its part again	Знову ширина, висота й глибина виробу
 Window {}	Вікно {}
 Windows	Вікна
 Windows of the room	Вікна приміщення
@@ -4242,6 +4268,7 @@ empty	порожньо
 from the definition point on page {}	з точки визначення на сторінці {}
 from the parts	з виробів
 from the wire	з проводу
+from this many cores in use	починаючи з такої кількості зайнятих жил
 given	задана
 horizontal	горизонтально
 if	якщо
@@ -4333,6 +4360,7 @@ x {}, z {}	x {}, z {}
 {} (in development)	{} (у розробці)
 {} (locked by {})	{} (заблоковано користувачем {})
 {} (missing)	{} (відсутня)
+{} (new)	{} (новий)
 {} (no such device)	{} (немає такого пристрою)
 {} (not defined)	{} (не визначено)
 {} (not placed in the layout)	{} (не розміщено в компонуванні)
