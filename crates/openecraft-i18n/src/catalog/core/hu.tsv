@@ -244,6 +244,7 @@ Bridge rectifier block	Hídegyenirányító (blokk)
 Bridge rectifier, form B	Hídegyenirányító, B forma
 Bridge rectifier, form C	Hídegyenirányító, C forma
 Bridge rectifier, form D	Hídegyenirányító, D forma
+Brought forward	Áthozat
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	A lapok alaprajzainak felépítése épületként, szintekkel és helyiségekkel a szerelési térben, ajtóikkal és készülékeikkel; az ilyen lap a szintje telepítési terv oldala lesz
 Building (levels and rooms as locations)	Épület (szintek és helyiségek mint szerelési helyek)
 Building 1	1. épület
@@ -323,6 +324,7 @@ Capacitive sensor, 2-wire	Kapacitív érzékelő, 2 vezetékes
 Capacitive sensor, 3-wire	Kapacitív érzékelő, 3 vezetékes
 Capacitor	Kondenzátor
 Capacitor, polarized	Kondenzátor, polarizált
+Carried forward	Átvitel
 Category tree of the part browser	Az alkatrészböngésző kategóriafája
 Ceiling	Mennyezet
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Cellahőmérsékletek: {} °C (U max.), {} °C (U átl.), {} °C (U min.)
@@ -2766,6 +2768,7 @@ Tool {} has no usable size	A(z) {} szerszámnak nincs használható mérete
 Total length (m)	Teljes hossz (m)
 Total length (mm)	Teljes hossz (mm)
 Total price	Összár
+Total {}	Összesen {}
 Touch sensor, 2-wire	Érintésérzékelő, 2 vezetékes
 Touch sensor, 3-wire	Érintésérzékelő, 3 vezetékes
 Trade	Szakág
@@ -3251,6 +3254,7 @@ yellow	sárga
 {} lx, at most {} : 1	{} lx, legfeljebb {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, egyenletesség {}, UGR legfeljebb {}
 {} lx, uniformity {}, UGR {}	{} lx, egyenletesség {}, UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} nem ad készüléket: tartozék, vagy a termékcsoportja nem mond semmit a funkciójáról
 {} min {} s	{} perc {} mp
 {} mm above the floor	{} mm a padló felett
 {} mounting marks belong to items that no longer exist	{} szerelési jelölés már nem létező elemekhez tartozik

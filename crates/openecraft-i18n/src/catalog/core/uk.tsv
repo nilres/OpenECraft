@@ -244,6 +244,7 @@ Bridge rectifier block	Мостовий випрямляч (блок)
 Bridge rectifier, form B	Мостовий випрямляч, форма B
 Bridge rectifier, form C	Мостовий випрямляч, форма C
 Bridge rectifier, form D	Мостовий випрямляч, форма D
+Brought forward	Перенесено
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Побудувати плани приміщень з аркушів як будівлю з рівнями та приміщеннями в монтажному просторі, з їхніми дверима та пристроями; такий аркуш стає сторінкою плану інсталяції свого рівня
 Building (levels and rooms as locations)	Будівля (поверхи та приміщення як розташування)
 Building 1	Будівля 1
@@ -323,6 +324,7 @@ Capacitive sensor, 2-wire	Ємнісний датчик, 2-провідний
 Capacitive sensor, 3-wire	Ємнісний датчик, 3-провідний
 Capacitor	Конденсатор
 Capacitor, polarized	Конденсатор, полярний
+Carried forward	До перенесення
 Category tree of the part browser	Дерево категорій оглядача виробів
 Ceiling	Стеля
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Температури елементів: {} °C (U макс.), {} °C (U середн.), {} °C (U мін.)
@@ -2766,6 +2768,7 @@ Tool {} has no usable size	Інструмент {} не має придатно�
 Total length (m)	Загальна довжина (м)
 Total length (mm)	Загальна довжина (мм)
 Total price	Загальна ціна
+Total {}	Разом {}
 Touch sensor, 2-wire	Сенсорний датчик, 2-провідний
 Touch sensor, 3-wire	Сенсорний датчик, 3-провідний
 Trade	Розділ
@@ -3251,6 +3254,7 @@ yellow	жовтий
 {} lx, at most {} : 1	{} lx, не більше {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, рівномірність {}, UGR не більше {}
 {} lx, uniformity {}, UGR {}	{} lx, рівномірність {}, UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} не утворює пристрій: це приладдя, або група виробів нічого не каже про його функцію
 {} min {} s	{} хв {} с
 {} mm above the floor	{} mm над підлогою
 {} mounting marks belong to items that no longer exist	Позначок встановлення, що належать елементам, яких більше не існує: {}
