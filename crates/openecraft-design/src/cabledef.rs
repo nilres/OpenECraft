@@ -24,36 +24,10 @@ impl AssignmentPlan {
     }
 }
 
-fn cross(a: P, b: P) -> f32 {
-    a.x * b.y - a.y * b.x
-}
-
-/// Parameter (0..1 along `a`–`b`) where the segment `c`–`d` crosses it.
-pub(crate) fn crossing(a: P, b: P, c: P, d: P) -> Option<f32> {
-    let r = b - a;
-    let s = d - c;
-    let den = cross(r, s);
-    if den.abs() < 1e-9 {
-        return None;
-    }
-    let t = cross(c - a, s) / den;
-    let u = cross(c - a, r) / den;
-    ((0.0..=1.0).contains(&t) && (0.0..=1.0).contains(&u)).then_some(t)
-}
-
 /// First intersection measured along the definition line, with the corresponding
-/// parameter on the sheet wire. A wire can appear only once in a cable definition.
+/// parameter on the sheet wire ([`Wire::crossed_by`]). A wire can appear only once in a cable definition.
 pub fn wire_crossing(w: &Wire, a: P, b: P) -> Option<(f32, f32)> {
-    if w.bend.is_none() {
-        return Some((crossing(a,b,w.a,w.b)?, crossing(w.a,w.b,a,b)?));
-    }
-    let points = w.drawn_points();
-    let segments = (points.len() - 1) as f32;
-    points.windows(2).enumerate().filter_map(|(i, s)| {
-        let line_t = crossing(a, b, s[0], s[1])?;
-        let local_t = crossing(s[0], s[1], a, b)?;
-        Some((line_t, (i as f32 + local_t) / segments))
-    }).min_by(|left, right| left.0.total_cmp(&right.0))
+    w.crossed_by(a, b)
 }
 
 /// Wires of the page crossed by the line `a`–`b`, in order from `a`.

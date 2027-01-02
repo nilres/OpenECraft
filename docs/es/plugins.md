@@ -1047,6 +1047,11 @@ ya no existe lo informa `orphan_definition_point`. Planificar de nuevo la misma 
 su punto; un punto planificado cuya conexión está dibujada lo informa
 `conflicting_definition_points`. La numeración automática no da su número a
 otra conexión.
+`place_definition_points` (`page`, una línea de dos `points`, sin ajustar a la cuadrícula) coloca un punto en cada hilo
+que cruza la línea y responde `ids`, `points` (`id`, `line`, `x`, `y`) y `wires_changed`; un punto
+que ya está allí se reutiliza. `update_definition_points` (`page`, `ids`) cambia solo los valores indicados.
+Con `number_only`, un punto da solo el número de su conexión (`ConnDef.number_only`): los comandos que lo colocan o lo cambian le quitan
+sus otros valores y rechazan otros nuevos; los hilos conservan los suyos.
 Los conductores de un cable llevan conexiones por su clave (hoja de ruta 2.29): `assign_core`
 (`cable`, `core`, `connection` como la `key` de `list_connections`; sin ella, el conductor
 queda libre) rechaza una conexión que lleva otro conductor, `set_core_spare` marca un

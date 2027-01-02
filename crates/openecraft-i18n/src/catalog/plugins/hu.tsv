@@ -183,6 +183,7 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Módosítja a szerelősík nevét, helyét, méretét, fajtáját vagy cikkeit; ami rá van szerelve, vele együtt mozog
 Changes the properties of a wire	Módosítja egy vezeték tulajdonságait
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Módosítja egy szekrény rendszerét, méretét és alkotóelemeit (lábazat, sorolt oldalak, kábelbevezető lemez); a horgonyzott elemek követik
+Changes the values given of connection definition points; their connections take them	Módosítja az összeköttetés-definíciós pontok megadott értékeit; az összeköttetéseik átveszik ezeket
 Changes the version, the source and the description a macro box holds; what is not given stays. A macro generated from the box or saved from it gets them; an update of the box replaces them by those of its macro and lists what it replaced	Módosítja egy makródoboz verzióját, forrását és leírását; ami nincs megadva, megmarad. A dobozból generált vagy mentett makró megkapja őket; a doboz frissítése a makró adataira cseréli őket, és megadja, mit cserélt le
 Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	Helyben módosítja egy elhelyezett makró értékeit: szimbólumai megtartják készülékjelölésüket és vezetékeiket. Felsorolja, mi került hozzá, mi tűnt el, és mi írta felül a kézi módosításokat. Elutasítva, ha egy makrón kívüli vezeték elveszítené a csatlakozási pontját
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Csak az ellenőrzöttként elfogadott üzenetek ellenőrzése: a még megtaláltak maradnak, a többi megoldottként szerepel
@@ -601,6 +602,7 @@ Identifier, e.g. A1 or CAB1	Azonosító, pl. A1 vagy CAB1
 Ids of interruption points	Megszakítási pontok azonosítói
 Ids of page items	Oldalelemek azonosítói
 Ids of symbols and connection symbols (default: all symbols of the page)	Szimbólumok és kapcsolati szimbólumok azonosítói (alapértelmezés: a lap minden szimbóluma)
+Ids of the connection definition points	Az összeköttetés-definíciós pontok azonosítói
 Ids of the kept content (default: all of it)	A megőrzött tartalom azonosítói (alapértelmezés: az összes)
 Ids of the pages to move, instead of or beside their names	Az áthelyezendő oldalak azonosítói, a nevek helyett vagy mellett
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	A mezőnek elérendő megvilágítás a munkasíkon lx-ben; megadás nélkül: amit a helyiség előír
@@ -965,6 +967,7 @@ No cable duct, routing path or door crossing {}	Nincs {} kábelcsatorna, fektet�
 No checkpoint {}	Nincs ellenőrzőpont: {}
 No comparison scheme {}	Nincs ilyen összehasonlítási séma: {}
 No connection class {}	Nincs {} összeköttetési osztály
+No connection definition point {}	Nincs {} összeköttetés-definíciós pont
 No connection point {} on this page	Nincs {} csatlakozási pont ezen az oldalon
 No connection symbol with id {}	Nincs {} azonosítójú kapcsolati szimbólum
 No control point {}	Nincs támpont: {}
@@ -1179,6 +1182,7 @@ Placeholder values KEY=value; KEY2=value (may use {OPTION})	Helyőrzőértékek 
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Hidat helyez el, ahol négy vezeték találkozik: a kapcsolat egy oldalon érkezik, és a három másikhoz megy, először a szemköztihez, majd a balhoz / felsőhöz, majd a jobbhoz / alsóhoz
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	Összeköttetés-definíciós pontot helyez el egy vezetéken annak azonosítója és a kezdetétől mért hosszaránya alapján; az összeköttetés átveszi a számát, színét, keresztmetszetét és összeköttetési osztályát
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Összeköttetés-definíciós pontot helyez el egy vezetéken; az összeköttetés átveszi a számát, színét, keresztmetszetét és összeköttetési osztályát
+Places a connection definition point on every wire a line crosses, in order from its start; their connections take the colour, cross-section and connection class given	Összeköttetés-definíciós pontot helyez el minden vezetéken, amelyet egy vonal keresztez, a kezdetétől számított sorrendben; az összeköttetéseik átveszik a megadott színt, keresztmetszetet és összeköttetési osztályt
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	Sarkot helyez el: ott két vezeték derékszögben találkozik, és a karjaival szemközti csatlakozási pontok hozzá vezetékeződnek
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Irányított T-elemet helyez el, ahol három vezeték találkozik: megadja, melyik készülékből indul a kapcsolat két vezetéke (a forrás), és a céljaik sorrendjét a kapcsolási rajz sorrendje helyett
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Irányított kereszteződést helyez el, ahol két vezeték keresztezi egymást: összeköti őket, és vonalának mindkét vége először egyenesen, majd egy keresztágba vezetékeződik
@@ -1645,6 +1649,7 @@ The labeling scheme {} is chosen for the export of the markers: after this chang
 The length must not be negative	A hossz nem lehet negatív
 The lengths for one, two and three holding tabs must not fall	Az egy, két és három tartóhídhoz tartozó hosszak nem csökkenhetnek
 The library items of the project with their IDs and content hashes	A projekt könyvtárelemei azonosítóikkal és tartalom-hash-eikkel
+The line needs a start and an end point	A vonalnak kezdő- és végpontra van szüksége
 The line of a crossing is vertical or horizontal, not {}	A kereszteződés vonala vertical vagy horizontal, nem {}
 The linked file, relative to the project folder or absolute	A kapcsolt fájl, a projektmappához képest relatív vagy abszolút
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	A helyiség mennyezetén lévő lámpatestek megmaradnak, és a mezővel együtt világítanak; megadás nélkül: a mező az ő helyükre lép

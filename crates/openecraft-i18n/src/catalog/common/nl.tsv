@@ -980,6 +980,7 @@ The freestanding PV array {} stands outside the plot boundary	Het vrijstaande PV
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	De verblinding wordt beoordeeld op aangenomen zitplaatsen: op een raster, zittend, kijkend langs beide assen van de ruimte
 The glare rating UGR {} is above its limit of {}	De verblindingswaarde UGR {} ligt boven zijn limiet van {}
 The identifier must not be empty	De aanduiding mag niet leeg zijn
+The line crosses no wire	De lijn kruist geen draad
 The long side of the modules along the rows	De lange zijde van de modules langs de rijen
 The macro needs a name	De macro heeft een naam nodig
 The month is 1 to 12 and the day one of that month	De maand is 1 tot 12 en de dag een dag van die maand

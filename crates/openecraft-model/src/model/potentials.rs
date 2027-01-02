@@ -40,6 +40,13 @@ pub struct ColorCode {
     pub rgb: [u8; 3],
 }
 
+/// The highest frequency a potential can be given, in Hz.
+pub const MAX_FREQUENCY: f32 = 100_000.0;
+
+fn is_zero(v: &f32) -> bool {
+    *v == 0.0
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
 #[serde(default)]
 pub struct PotentialDef {
@@ -48,6 +55,13 @@ pub struct PotentialDef {
     pub kind: PotentialKind,
     /// e.g. "400 V AC".
     pub voltage: String,
+    /// In Hz; 0: not set.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub frequency: f32,
+    /// The potentials a consumer on this one may also be connected to (`N`, `L2`, `L3` for `L1`). Empty: not stated,
+    /// nothing is checked.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub counters: Vec<String>,
     /// Wire colour (IEC 60757 code, e.g. "BK", or one of [`WireDefaults::colors`]).
     pub color: String,
     /// e.g. "2.5 mm²".
@@ -175,6 +189,13 @@ impl Preset {
     }
 }
 
+/// Gives the counter potentials of `potentials` that name the potential `old` its new name.
+pub fn rename_counters(potentials: &mut [PotentialDef], old: &str, new: &str) {
+    if !old.is_empty() {
+        potentials.iter_mut().flat_map(|d| &mut d.counters).filter(|c| *c == old).for_each(|c| *c = new.to_string());
+    }
+}
+
 impl Project {
     pub fn potential(&self, name: &str) -> Option<&PotentialDef> {
         self.potentials.iter().find(|p| p.name == name)
@@ -236,8 +257,8 @@ impl Project {
     pub fn apply_preset(&mut self, preset: Preset) {
         for d in preset.defs() {
             match self.potentials.iter_mut().find(|p| p.name == d.name) {
-                // It names no wire type and no part: those stay.
-                Some(p) => *p = PotentialDef { wire_type: std::mem::take(&mut p.wire_type), part: std::mem::take(&mut p.part), ..d },
+                // It names nothing else: that stays.
+                Some(p) => *p = PotentialDef { frequency: p.frequency, counters: std::mem::take(&mut p.counters), wire_type: std::mem::take(&mut p.wire_type), part: std::mem::take(&mut p.part), ..d },
                 None => self.potentials.push(d),
             }
         }
