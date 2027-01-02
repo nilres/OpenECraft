@@ -206,6 +206,8 @@ pub fn visit(object: &mut Object, on: &On<'_>, f: &mut dyn FnMut(&mut Attr)) {
             field!(f, WireType, w.wire_type);
             field!(f, Class, w.class);
         }
+        // One for the number only holds no other value.
+        Object::ConnDef(c) if c.number_only => {}
         Object::ConnDef(c) => {
             field!(f, WireColor, c.color);
             field!(f, CrossSection, c.cross_section);
