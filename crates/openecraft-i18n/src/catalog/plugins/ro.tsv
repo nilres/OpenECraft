@@ -1214,6 +1214,7 @@ Part of the key or name	Parte din cheie sau din nume
 Part of the rod (empty: the one of its material and diameter)	Articolul tijei (gol: cel după materialul și diametrul ei)
 Part {} has no function with a symbol	Articolul {} nu are nicio funcție cu simbol
 Part {} has no symbol variant {} that can be used	Articolul {} nu are o variantă de simbol {} care poate fi folosită
+Part {} states no cores	Articolul {} nu indică niciun conductor
 Parts phased out or discontinued	Articole în curs de retragere sau scoase din fabricație
 Pass ids or pages	Indicați ID-uri sau pagini
 Path function text: function text of the functions in its column that have none	Text de funcție de cale: textul de funcție al funcțiilor din coloana sa care nu au unul

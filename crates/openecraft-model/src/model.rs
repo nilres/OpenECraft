@@ -4156,6 +4156,9 @@ pub struct WireSettings {
     /// sources) decides: the drawing overrides it (`netlist::ends`).
     #[serde(skip_serializing_if = "is_zero")]
     pub source_by: SourceBy,
+    /// The part whose cores the wires crossed by a definition line drawn by hand get (empty: numbered cores).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub standard_cable: String,
     /// How nets without drawn targets are wired when the software works out their order: the first rule for a net counts.
     #[serde(skip_serializing_if = "wiring_rules::WiringRules::is_empty")]
     pub wiring_rules: wiring_rules::WiringRules,

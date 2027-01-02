@@ -1215,6 +1215,7 @@ Part of the key or name	Parte da chave ou do nome
 Part of the rod (empty: the one of its material and diameter)	Peça da haste (vazio: a do seu material e diâmetro)
 Part {} has no function with a symbol	A peça {} não tem função com símbolo
 Part {} has no symbol variant {} that can be used	A peça {} não tem nenhuma variante de símbolo {} que possa ser usada
+Part {} states no cores	A peça {} não indica condutores
 Parts phased out or discontinued	Peças em descontinuação ou descontinuadas
 Pass ids or pages	Informe IDs ou páginas
 Path function text: function text of the functions in its column that have none	Texto de função do caminho: texto de função das funções em sua coluna que não têm um

@@ -695,7 +695,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // shield_symbol: the shields drawn at cable definition lines (F09.2)
     ("shield_symbol", &["cabledef", "issue", "model", "netlist", "shield_point"]),
     // core_rules: what a connection asks of its cable core (F09.4)
-    ("core_rules", &["cabledef", "model", "netlist", "potentials", "production"]),
+    ("core_rules", &["cabledef", "geom", "model", "netlist", "ops", "parts", "potentials", "production", "structure"]),
     ("cabledef", &["geom", "issue", "line", "model", "ops", "properties", "props", "structure"]),
     ("structure_boxes", &["device_boxes", "geom", "issue", "model", "ops", "structure", "symbols"]),
     ("structure_edit", &["model", "ops", "structure"]),

@@ -69,6 +69,7 @@ A WASM plugin runs without access to files and the network. It is loaded from a 
 A box that shades the light and reflects it	一个遮挡并反射光线的长方体
 A bug report takes along what the import knows about the file; the file itself is not sent.	错误报告会附上导入时获知的文件信息；文件本身不会发送。
 A built-in machine is as it was again	内置机器恢复原样
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	手动绘制的电缆定义线会为其穿过的连接分配此电缆中合适的线芯。新电缆不采用其部件和类型。画在某电缆的导线上时，该线延续该电缆。
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	为每根离开机柜且找不到可容纳它的空闲密封接头的电缆添加一个电缆密封接头
 A cable of the bus type for every connection without cable	为每个没有电缆的连接创建一根总线类型的电缆
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	离开机柜且找不到空闲密封接头的电缆会获得一个与其尺寸相符的密封接头：房间内的设备装在顶部，现场设备或挂墙机柜装在底部
@@ -515,6 +516,7 @@ Choices	选项值
 Choices (separated by commas)	选项值（以逗号分隔）
 Choose	选择
 Choose a cabinet first: mounting planes divide its inside.	请先选择一个机柜：安装平面划分其内部。
+Choose a cable part…	选择一个电缆部件…
 Choose a fill first: a shape without a fill needs its outline	请先选择填充：没有填充的形状需要描边
 Choose a model of the service	选择服务的模型
 Choose a part…	选择部件…
@@ -2040,6 +2042,7 @@ No segments yet: draw them in the plant layout.	尚无布线段：请在工厂�
 No shortcut	无快捷方式
 No signature	无签名
 No single-line symbols and no power devices in the schematic.	原理图中没有单线符号，也没有动力设备。
+No standard cable	无标准电缆
 No stations: add one or use the automatic configuration.	没有站：请添加一个站或使用自动组态。
 No string yet: the modules are not connected.	尚无组串：组件未连接。
 No subprojects were taken out of this project.	尚未从此项目中移出任何子项目。
@@ -2053,6 +2056,7 @@ None – draw it with the redline / greenline tools of the toolbar.	无 – 使�
 None – editing a page or the project data locks it.	无 – 编辑页或项目数据时会将其锁定。
 None: it stays dark	无：保持不亮
 None: no daylight comes into the room	无：房间没有日光进入
+None: the cores are numbered	无：线芯按编号
 None: the room is calculated empty	无：房间按空房间计算
 Not a page template file: {}	不是页模板文件：{}
 Not a point: type x y, @dx dy, @length<angle or !x y	不是点：请输入 x y、@dx dy、@长度<角度 或 !x y
@@ -2068,6 +2072,7 @@ Not found: {}	未找到：{}
 Not imported, as a standard of the project has them: {}	未导入，因为项目的某个标准已有：{}
 Not imported, as the project has newer revisions of them: {}	未导入，因为项目中已有较新的修订：{}
 Not imported: {}	未导入：{}
+Not in the project	不在项目中
 Not in the project parts – synchronize in parts management	不在项目部件中 – 请在部件管理中同步
 Not known until the project is checked again	在再次检查项目之前未知
 Not led through its control points: see the messages	未经过其控制点：请查看消息
@@ -3140,6 +3145,7 @@ Split project	拆分项目
 Split right	向右拆分
 Split the segment here	在此拆分分段
 Stamp	水印
+Standard cable	标准电缆
 Standard form of the report	报表的标准表单
 Standard size	标准尺寸
 Standard symbols	标准符号

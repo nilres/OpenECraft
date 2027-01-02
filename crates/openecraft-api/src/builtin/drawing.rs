@@ -4224,7 +4224,15 @@ fn assignment_json(plan: &cabledef::AssignmentPlan) -> Value {
 
 fn preview_cable_definition(prj: &Project, a: &Args) -> Result<Value, String> {
     let (i, from, to) = cable_definition_input(prj, a)?;
-    Ok(assignment_json(&cabledef::plan(prj, i, from, to, a.str("cable").unwrap_or_default())))
+    let cable = a.str("cable").unwrap_or_default();
+    if prj.cable(cable).is_none() && openecraft_core::core_rules::standard_cable(prj).is_some() {
+        // The cores of the standard cable go by its rules: what the line would give on a copy.
+        let mut copy = prj.clone();
+        let id = openecraft_core::core_rules::draw(&mut copy, i, [from, to], cable);
+        let tag = copy.pages[i].cable_defs.iter().find(|c| c.id == id).map(|c| c.cable.clone()).unwrap_or_default();
+        return Ok(assignment_json(&cabledef::plan(&copy, i, from, to, &tag)));
+    }
+    Ok(assignment_json(&cabledef::plan(prj, i, from, to, cable)))
 }
 
 fn apply_cable_definition(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -4242,7 +4250,7 @@ fn add_cable_definition(prj: &mut Project, a: &Args) -> Result<Value, String> {
     editable(prj, a.req("page"))?;
     let (i, from, to) = cable_definition_input(prj, a)?;
     let cable = a.str("cable").unwrap_or_default();
-    let id = cabledef::add(prj, i, from, to, cable);
+    let id = openecraft_core::core_rules::draw(prj, i, [from, to], cable);
     let def = prj.pages[i].cable_defs.iter().find(|c| c.id == id).cloned().unwrap_or_default();
     // The core each wire shows: its row's (plan 2.29 PR 3b-2), else its own field.
     let shown = if def.cable.is_empty() { Vec::new() } else { openecraft_core::line::cores_of(prj, &def.cable) };

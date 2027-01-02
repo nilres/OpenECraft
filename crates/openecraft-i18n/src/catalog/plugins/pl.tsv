@@ -1216,6 +1216,7 @@ Part of the key or name	Część klucza lub nazwy
 Part of the rod (empty: the one of its material and diameter)	Część iglicy (puste: ta z jej materiału i średnicy)
 Part {} has no function with a symbol	Artykuł {} nie ma funkcji z symbolem
 Part {} has no symbol variant {} that can be used	Artykuł {} nie ma wariantu symbolu {}, którego można użyć
+Part {} states no cores	Artykuł {} nie podaje żył
 Parts phased out or discontinued	Artykuły wycofywane lub wycofane
 Pass ids or pages	Podaj identyfikatory lub strony
 Path function text: function text of the functions in its column that have none	Tekst funkcji ścieżki: tekst funkcji dla funkcji w jego kolumnie, które nie mają własnego

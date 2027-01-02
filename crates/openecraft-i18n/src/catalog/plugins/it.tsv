@@ -1215,6 +1215,7 @@ Part of the key or name	Parte della chiave o del nome
 Part of the rod (empty: the one of its material and diameter)	Articolo dell'asta (vuoto: quello del suo materiale e diametro)
 Part {} has no function with a symbol	L'articolo {} non ha funzioni con simbolo
 Part {} has no symbol variant {} that can be used	L'articolo {} non ha una variante di simbolo {} utilizzabile
+Part {} states no cores	L'articolo {} non indica conduttori
 Parts phased out or discontinued	Articoli in dismissione o fuori produzione
 Pass ids or pages	Indica ID o pagine
 Path function text: function text of the functions in its column that have none	Testo di funzione del percorso: testo di funzione delle funzioni nella sua colonna che non ne hanno uno

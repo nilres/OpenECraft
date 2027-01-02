@@ -444,6 +444,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: assign_core,
     },
     CtxSpec {
+        name: "standard_cable",
+        help: tr_const!("Shows the standard cable of the project, or sets it: the connections crossed by a cable definition line drawn by hand get those of its cores that fit their kind, colour and cross-section. The new cable takes neither the part nor its type"),
+        params: &[optional("part", Kind::Str, tr_const!("Part number of a cable, which comes into the project; empty: no standard cable, the cores are numbered"))],
+        run: standard_cable,
+    },
+    CtxSpec {
         name: "reassign_cores",
         help: tr_const!("Puts the connections of a cable on its cores by rule: protective conductors on protective cores, shields on shields, and only cores that state the colour and cross-section a connection asks for. Names the connections no core fits, which stay where they are"),
         params: &[
@@ -2240,6 +2246,23 @@ fn generate_lines(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         return Ok(json!({ "cables": make_lines(&mut prj.clone(), &groups) }));
     }
     ctx.edit(|prj| Ok(json!({ "cables": make_lines(prj, &groups) })))
+}
+
+fn standard_cable(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let now = ctx.project().wire_settings.standard_cable.clone();
+    let number = a.value("part").and_then(Value::as_str).map_or(now.as_str(), str::trim).to_string();
+    if number != now {
+        ctx.edit(|prj| {
+            if !number.is_empty() && part_cores(&cable_part(prj, &number)?) == 0 {
+                return Err(tr_fmt!("Part {} states no cores", number));
+            }
+            prj.wire_settings.standard_cable = number.clone();
+            Ok(())
+        })?;
+    }
+    let found = core_rules::standard_cable(ctx.project());
+    let tech = |k: &str| found.as_ref().and_then(|p| p.tech_value(k)).unwrap_or_default();
+    Ok(json!({ "part": number, "found": found.is_some(), "cores": tech("Cores"), "cross_section": tech("Cross-section") }))
 }
 
 fn wiring_rules(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

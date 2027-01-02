@@ -113,6 +113,7 @@ A branch, a tag or a commit	Haara, tunniste tai commit
 A bug report takes along what the import knows about the file; the file itself is not sent.	Virheilmoitus ottaa mukaan sen, mitä tuonti tietää tiedostosta; itse tiedostoa ei lähetetä.
 A building with one level at ground level, beside what stands in the plant	Rakennus, jossa on yksi kerros maanpinnan tasolla laitoksen muiden rakennusten vieressä
 A built-in machine is as it was again	Sisäänrakennettu kone palautuu ennalleen
+A cable definition line drawn by hand gives the connections it crosses those cores of this cable that fit them. The new cable takes neither its part nor its type. Over wires of a cable, the line continues that cable.	Käsin piirretty kaapelimäärityksen viiva antaa ylittämilleen yhteyksille tämän kaapelin sopivat johtimet. Uusi kaapeli ei saa sen tuotetta eikä tyyppiä. Kaapelin johtojen yli piirrettynä viiva jatkaa kyseistä kaapelia.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Kaapeliläpivienti jokaiselle kaapelille, joka lähtee kotelosta eikä löydä sopivaa vapaata läpivientiä
 A cable of the bus type for every connection without cable	Väylätyypin kaapeli jokaiselle yhteydelle, jolla ei ole kaapelia
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kotelosta lähtevä kaapeli, joka ei löydä vapaata läpivientiä, saa kokoisensa läpiviennin: kattoon huoneessa olevalle laitteelle, pohjaan kentälle tai seinällä riippuvalle kotelolle
@@ -780,6 +781,7 @@ Choices (separated by commas)	Valinnat (pilkuin erotettuina)
 Choose	Valitse
 Choose a 19-inch rack first: 19-inch parts go on its rails.	Valitse ensin 19 tuuman laitekaappi: 19 tuuman osat sijoitetaan sen kiskoille.
 Choose a cabinet first: mounting planes divide its inside.	Valitse ensin kaappi: asennustasot jakavat sen sisätilan.
+Choose a cable part…	Valitse kaapelituote…
 Choose a file of another system, e.g. a device list, to see what importing it into the open project would change.	Valitse toisen järjestelmän tiedosto, esim. laiteluettelo, nähdäksesi mitä sen tuonti muuttaisi avoimessa projektissa.
 Choose a fill first: a shape without a fill needs its outline	Valitse ensin täyttö: täytötön muoto tarvitsee ääriviivansa
 Choose a model of the service	Valitse palvelun malli
@@ -2983,6 +2985,7 @@ No signature	Ei allekirjoitusta
 No single-line symbols and no power devices in the schematic.	Ei yksinapaisia symboleita eikä tehopiirin laitteita piirikaaviossa.
 No socket outlets, switches, lights or heating elements behind the protective devices of the schematic yet.	Kytkentäkaavion suojalaitteiden takana ei ole vielä pistorasioita, kytkimiä, valaisimia tai lämmityselementtejä.
 No stair yet: stairs lead from the floor of one level up to the floor of another.	Ei vielä portaita: portaat johtavat yhden kerroksen lattiasta toisen kerroksen lattiaan.
+No standard cable	Ei vakiokaapelia
 No station	Ei asemaa
 No stations: add one or use the automatic configuration.	Ei asemia: lisää asema tai käytä automaattista kokoonpanoa.
 No string yet: the modules are not connected.	Ei vielä ketjua: moduuleja ei ole kytketty.
@@ -3005,6 +3008,7 @@ None: it stays dark	Ei mitään: se pysyy pimeänä
 None: national rules only	Ei mitään: vain kansalliset säännöt
 None: no daylight comes into the room	Ei mitään: tilaan ei tule päivänvaloa
 None: not into the schematic	Ei mitään: ei kytkentäkaavioon
+None: the cores are numbered	Ei mitään: johtimet numeroidaan
 None: the room is calculated empty	Ei mitään: tila lasketaan tyhjänä
 Normal	Normaali
 Not a file of the project: it goes into the commit with a tick only	Ei ole projektin tiedosto: sisällytetään committiin vain valittuna
@@ -3026,6 +3030,7 @@ Not imported, as the project has newer revisions of them: {}	Ei tuotu, koska pro
 Not imported: {}	Ei tuotu: {}
 Not imported: {} objects	Ei tuotu: {} objektia
 Not in the EPLAN master data: {}	Ei EPLAN-perustiedoissa: {}
+Not in the project	Ei projektissa
 Not in the project parts – synchronize in parts management	Ei projektin osissa – synkronoi osien hallinnassa
 Not known until the project is checked again	Ei tiedossa, ennen kuin projekti tarkistetaan uudelleen
 Not led through its control points: see the messages	Ei kulje ohjauspisteidensä kautta: katso viestit
@@ -4563,6 +4568,7 @@ Split right	Jaa oikealle
 Split the segment here	Jaa osuus tässä
 Stacked	Allekkain
 Stamp	Leima
+Standard cable	Vakiokaapeli
 Standard form of the report	Raportin vakiolomake
 Standard size	Vakiokoko
 Standard symbols	Vakiosymbolit

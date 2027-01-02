@@ -1214,6 +1214,7 @@ Part of the key or name	A kulcs vagy a név része
 Part of the rod (empty: the one of its material and diameter)	A rúd alkatrésze (üres: az anyagának és átmérőjének megfelelő)
 Part {} has no function with a symbol	A(z) {} alkatrésznek nincs szimbólummal rendelkező funkciója
 Part {} has no symbol variant {} that can be used	A(z) {} alkatrésznek nincs használható {} szimbólumváltozata
+Part {} states no cores	A(z) {} cikk nem ad meg ereket
 Parts phased out or discontinued	Kifutó vagy megszűnt alkatrészek
 Pass ids or pages	Adjon meg azonosítókat vagy oldalakat
 Path function text: function text of the functions in its column that have none	Áramút-funkciószöveg: az oszlopában lévő, saját funkciószöveggel nem rendelkező funkciók funkciószövege

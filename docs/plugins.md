@@ -1030,6 +1030,8 @@ the part of a cable from a preselection list (`parts`, in order; without it the 
 with at least the cross-section of the cable, the nearest one and then the fewest cores first): the first with enough cores for the cores in use and `spares`; a
 core whose designation the part lacks takes a free one. `reassign_cores` puts the connections of a cable on cores
 of their kind, colour and cross-section (`all`, `dry_run`) and names in `not_fitting` those no core fits.
+`standard_cable` (`part`; empty: none) shows and sets the cable whose cores `add_cable_definition` gives the connections it
+crosses, without its part and type.
 `generate_lines` makes a cable with the
 next free tag and one core per connection for each pair of devices whose connections have no
 cable (the `connections` given, else those between devices of different locations that are in no harness), with

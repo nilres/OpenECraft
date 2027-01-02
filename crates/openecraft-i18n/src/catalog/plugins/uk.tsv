@@ -1214,6 +1214,7 @@ Part of the key or name	Частина ключа або назви
 Part of the rod (empty: the one of its material and diameter)	Виріб стрижня (порожньо: за його матеріалом і діаметром)
 Part {} has no function with a symbol	Виріб {} не має функції із символом
 Part {} has no symbol variant {} that can be used	Виріб {} не має варіанта символу {}, який можна використати
+Part {} states no cores	Виріб {} не вказує жил
 Parts phased out or discontinued	Вироби, що знімаються або зняті з виробництва
 Pass ids or pages	Укажіть ідентифікатори або сторінки
 Path function text: function text of the functions in its column that have none	Текст функції шляху: текст функції для функцій у його стовпці, які не мають власного

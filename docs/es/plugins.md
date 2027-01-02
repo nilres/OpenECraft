@@ -1076,7 +1076,9 @@ ella los artículos de cable con al menos la sección del cable, primero la más
 menos conductores): el primero con suficientes
 conductores para los conductores en uso y `spares`; un conductor cuya designación no tiene el
 artículo toma una libre. `reassign_cores` pone las conexiones de un cable en conductores de su tipo, color y
-sección (`all`, `dry_run`) e indica en `not_fitting` aquellas para las que no sirve ninguno. `generate_lines` crea,
+sección (`all`, `dry_run`) e indica en `not_fitting` aquellas para las que no sirve ninguno. `standard_cable` (`part`; vacío: ninguno) muestra y define el cable cuyos conductores da `add_cable_definition` a las
+conexiones cruzadas, sin su artículo ni su tipo.
+`generate_lines` crea,
 para cada par de dispositivos cuyas conexiones no
 tienen cable, un cable con la siguiente identificación libre y un conductor por conexión (las
 `connections` dadas, si no las que unen dispositivos de ubicaciones distintas y no están en ningún mazo), con `dry_run`. La
