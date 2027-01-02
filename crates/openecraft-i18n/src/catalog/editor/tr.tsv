@@ -65,6 +65,7 @@
 ? = not in the schematic yet	? = henüz şemada değil
 A ? is the place of a number not given yet	? henüz verilmemiş bir numaranın yeridir
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Açık sayfada grafik olarak bir DXF veya DWG çizimi, seçilen ölçekte
+A DXF or DWG drawing becomes a macro	Bir DXF veya DWG çizimi makro olur
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Çizimin altında başka bir disiplinin DXF veya DWG dosyası: dosyasına bağlı, gömülü kopya olarak saklanır, köken noktasına göre yerleştirilir
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Bir WASM eklentisi dosyalara ve ağa erişmeden çalışır. plugin.json dosyasını ve modülünü içeren bir ZIP dosyasından yüklenir ve sonraki oturumlar için saklanır.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	KiCad'de tasarlanmış bir kart, net listesine göre, konnektörlerinin her pini için bir bağlantı noktası olan cihaz kutusu olarak
@@ -729,6 +730,7 @@ Connection definition point: defines number, colour, cross-section and cable cor
 Connection point designations	Bağlantı noktası tanımları
 Connection points 1 and 2 are connected inside	Bağlantı noktaları 1 ve 2 içeriden bağlı
 Connection points both have: {}	İkisinde de bulunan bağlantı noktaları: {}
+Connection preview	Bağlantı önizlemesi
 Connection:	Bağlantı:
 Connections ({})	Bağlantılar ({})
 Connections / harness	Bağlantılar / kablo demeti
@@ -767,11 +769,9 @@ Copies the saved workspaces, describes them, exports them one by one or puts a b
 Copies the selected projects into a folder, each stored as its original	Seçili projeleri bir klasöre kopyalar, her biri orijinali gibi saklanır
 Copies the selection for the following I/O points of the card	Seçimi kartın sonraki G/Ç noktaları için kopyalar
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Sayfanın seçimini, seçim yoksa geçerli sayfayı, yeni kimliklerle başka bir açık projeye o projenin standardında çizerek kopyalar; seçim, diğer projenin penceresinde gösterilen sayfaya (şema, genel bakış veya grafik sayfası) kendi sayfasındaki yerine konur; bir sayfa, sayfa listesinden diğer projenin penceresine de sürüklenebilir. Kendi penceresinde açık ikinci bir proje gerektirir (Görünüm › Pencereler › Projeyi yeni pencerede aç…)
-Copies the selection several times; devices get new tags, terminals new numbers.	Seçimi birkaç kez kopyalar; cihazlar yeni etiketler, klemensler yeni numaralar alır.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Eklentilerin sembollerini, Ekleme merkezinin sunduğu proje kitaplığına kopyalar; proje bunları ardından eklentiler olmadan çizer
 Copies to {}	{} projesine kopyalar
 Copper busbar system: click start and end point	Bakır bara sistemi: başlangıç ve bitiş noktasına tıklayın
-Copy / cut / paste (devices get new tags)	Kopyala / kes / yapıştır (cihazlar yeni etiket alır)
 Copy as a new machine	Yeni makine olarak kopyala
 Copy as new	Yeni olarak kopyala
 Copy built-in…	Yerleşik olanı kopyala…
@@ -975,6 +975,7 @@ Device properties	Cihaz özellikleri
 Device selection	Cihaz seçimi
 Device tags ({} of {} change)	Cihaz etiketleri (değişen {} / {})
 Device tags, separated by commas	Virgülle ayrılmış cihaz etiketleri
+Device tags…	Cihaz etiketleri…
 Device {} exists: {} joins it with its functions, parts and places.	{} cihazı var: {} fonksiyonları, parçaları ve yerleriyle ona katılır.
 Device {} with part {} placed in {}	{} cihazı, {} parçasıyla {} içine yerleştirildi
 Device, terminal, wire and cable markers for marking software	İşaretleme yazılımı için cihaz, klemens, tel ve kablo işaretleri
@@ -1448,7 +1449,6 @@ Generator junction box	Jeneratör bağlantı kutusu
 Generic	Genel
 German zones (DIN 18015-3)	Alman bölgeleri (DIN 18015-3)
 Getting started	Başlarken
-Give a tag to be numbered later (-K1?)	Sonra numaralandırılacak bir etiket ver (-K1?)
 Give new ID	Yeni kimlik ver
 Give these pages the next free numbers	Bu sayfalara sonraki boş numaraları ver
 Gives all of them the style shown here	Hepsine burada görünen stili verir
@@ -1801,7 +1801,6 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	3D görünümde
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	3B görünümde tüm kablo kanallarının kapaklarını gösterme: içlerindeki teller görünür
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D görünümde PV dizilerinin modüllerini gösterme: raylar, çatı kancaları, montaj ayakları, topraklama ve kablolama görünür
 Leave repeated values of the first column blank	İlk sütunun yinelenen değerlerini boş bırak
-Leave the device without a tag	Cihazı etiketsiz bırak
 Left / top edge	Sol / üst kenar
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Olduğu gibi bırakıldı ({}): yer yok, üzerinden bir kablo kanalı geçiyor veya üzerine monte edilen bir öğe ucun dışında kalırdı
 Left button	Sol düğme
@@ -1921,6 +1920,7 @@ Macro {} inserted as page {}	{} makrosu {} sayfası olarak eklendi
 Macro {} inserted as {} pages, the first is {}	{} makrosu {} sayfa olarak eklendi, ilki {}
 Macro {} saved	{} makrosu kaydedildi
 Macro, page or state	Makro, sayfa veya durum
+Macros (JSON, EMA, EDZ, DXF, DWG)	Makrolar (JSON, EMA, EDZ, DXF, DWG)
 Macros ({})	Makrolar ({})
 Macros inserted from now on are recorded as macro boxes.	Bundan sonra eklenen makrolar makro kutuları olarak kaydedilir.
 Macros not read ({})	Okunamayan makrolar ({})
@@ -2338,7 +2338,6 @@ Number of uses	Kullanım sayısı
 Number pins	Pinleri numaralandır
 Number prefix	Numara öneki
 Number terminals	Klemensleri numaralandır
-Number the device	Cihazı numaralandır
 Number the pages with every generation	Sayfaları her oluşturmada numaralandır
 Number the parts	Parçaları numaralandır
 Number wires	Telleri numaralandır
@@ -2615,6 +2614,8 @@ Paste pages adapted	Sayfaları uyarlayarak yapıştır
 Paste pages adapted…	Sayfaları uyarlayarak yapıştır…
 Paste rows	Satır yapıştır
 Paste to number later	Sonra numaralandırmak için yapıştır
+Paste with new tags	Yeni etiketlerle yapıştır
+Pasted devices the project has already get new tags, or what Device tags… sets for pasting	Yapıştırılan cihazlar projede zaten varsa yeni etiketler alır veya Cihaz etiketleri… içinde yapıştırma için ayarlanan uygulanır
 Patches of sunlight	Güneş lekeleri
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Plaka üzerinde kablolar, tüpler veya teller için yol: köşelere tıklayın, bitirmek için çift tıklayın veya Enter'a basın
 Path function text	Yol fonksiyon metni
@@ -3818,6 +3819,7 @@ The open symbol has objects: import the drawing as a new symbol or append it to 
 The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	Projenin işlem günlüğü yazılamıyor ve projenin dosyaları bekliyor: en yeni dosya biçimiyle ilgili yanıtınızı ya da klasördeki bir işin veya birleştirmenin bitmesini. O zamana kadar değişiklikler yalnızca bu programın belleğinde. Programı açık tutun; Kaydet, dosyaların neyi beklediğini söyler.
 The order of the terminals on the strip changes	Şeritteki klemenslerin sırası değişiyor
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	Projenin kütüphane öğelerinin arandığı sıralı standartlar, tek tek türlerin listeleri ve standardı ile sabitlemesiyle her öğe
+The other paste commands go before this setting.	Diğer yapıştırma komutları bu ayardan önceliklidir.
 The page belongs to a switched-off option – read only	Sayfa kapalı bir seçeneğe ait – salt okunur
 The page has changed	Sayfa değişti
 The page has the defaults of the program again	Sayfa yeniden program varsayılanlarını alır
@@ -3834,6 +3836,7 @@ The part picture is no longer in the symbol	Parça resmi artık sembolde değil
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Parça veritabanı tüm projeler tarafından paylaşılır. Parçalar bir cihaza atandığında projeye kopyalanır.
 The parts of {} have no open function to place	{} parçalarının yerleştirilecek açık fonksiyonu yok
 The parts take the project symbols their functions name along, for projects that lack them	Parçalar, fonksiyonlarının belirttiği proje sembollerini, bunların bulunmadığı projeler için yanlarında götürür
+The pasted devices are new ones with the next free tags, whatever the project sets for pasting	Projede yapıştırma için ne ayarlanmış olursa olsun, yapıştırılan cihazlar sonraki boş etiketleri alan yeni cihazlardır
 The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	Yapıştırılan cihazlar soru işaretli etiketler alır (-K1?); numaralarını cihaz numaralandırma verir
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Yapıştırılan fonksiyonlar cihaz etiketlerini korur: yeni bir cihaz olmak yerine aynı etiketli cihaza katılırlar
 The plane C0 of its light distribution turns with it	Işık dağılımının C0 düzlemi onunla birlikte döner
@@ -3858,6 +3861,7 @@ The plugin of wiring is switched off	Kablolama eklentisi kapalı
 The plugin {} is switched off	{} eklentisi kapalı
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Önceki oturumlardan saklanan eklentiler okunamadı. Oldukları gibi bırakılırlar; şimdi dosyadan yüklenen eklentiler yalnızca bu oturum içindir.
 The plugins of the last session are still being read. Try again in a moment.	Son oturumun eklentileri hâlâ okunuyor. Biraz sonra yeniden deneyin.
+The point of the drawing the macro hangs on the cursor by when it is inserted, from its top left corner	Makronun eklenirken imlece takıldığı çizim noktası, çizimin sol üst köşesinden
 The point of the page the macro hangs on the cursor by when it is inserted	Makronun eklenirken imlece takıldığı sayfa noktası
 The point the handle is on; choosing one moves the item there	Tutma noktasının üzerinde bulunduğu nokta; birini seçmek öğeyi oraya taşır
 The point the item is held by when it is moved or mounted	Öğenin taşınırken veya monte edilirken tutulduğu nokta
@@ -4236,7 +4240,6 @@ Wheel and touch	Tekerlek ve dokunma
 Wheel: zoom · drag: move · click on a room: its floor plan	Tekerlek: yakınlaştır · sürükle: kaydır · odaya tıkla: kat planı
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Tekerlek: yakınlaştır · sürükle: taşı · odaya tıkla: kat planı · arsa sınırının köşesini sürükle
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Tekerlek: yakınlaştır · sağ tık: iptal · grafikler 0,5 mm'ye, bağlantı noktaları 4 mm ızgaraya yaslanır
-When a symbol is placed	Bir sembol yerleştirildiğinde
 When it differs from the page	Sayfadan farklı olduğunda
 When {} is active	{} aktifken
 Where	Konum
@@ -4251,6 +4254,7 @@ Where the wire starts and ends: a connection point from the part data, one gener
 Where {} is used	{} nerede kullanılıyor
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Sütunların her sayfada yeniden mi başladığı yoksa projenin veya aynı yapının sayfaları boyunca mı devam ettiği
 Which representation types refer to each other	Hangi gösterim türleri birbirine başvurur
+While a device is moved or placed, thin lines to the devices in the enclosure it is connected with	Bir cihaz taşınırken veya yerleştirilirken, panodaki bağlı olduğu cihazlara ince çizgiler
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Bir araç nokta beklerken: mm cinsinden temel noktadan x y, son noktadan @dx dy veya @uzunluk<açı ya da sayfada !x y yazın; tıklama gibi davranır
 Who created the project on the project server and when; not the drawing author below	Projeyi proje sunucusunda kimin ne zaman oluşturduğu; aşağıdaki çizim yazarı değildir
 Who deleted an object is shown once the changes are saved	Bir nesneyi kimin sildiği, değişiklikler kaydedildiğinde gösterilir

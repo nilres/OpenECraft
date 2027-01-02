@@ -216,10 +216,12 @@ Descending	Csökkenő
 Description	Leírás
 Description (for a whole page: default the page description)	Leírás (teljes oldalnál: alapértelmezés az oldalleírás)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	A létrehozott oldalak leírása; {report}, {group}, {from}, {to}, {page}, {pages} és a kapcsos zárójelbe tett oszlopnevek helyére az értékük kerül; üres: a kimutatás címe a csoporttal
+Description of the macro	A makró leírása
 Designation	Megnevezés
 Device	Készülék
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Eszköz (PV-generátor), amelyhez a modulok tartoznak; alkatrészei ekkor számolják őket az anyagjegyzékben
 Device box	Eszközdoboz
+Device boxes	Eszközdobozok
 Device connection point	Eszköz csatlakozási pontja
 Device description	Eszközleírás
 Device tag	Készülékazonosító
@@ -338,6 +340,7 @@ General	Általános
 Generate	Generálás
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generátor csatlakozódoboz (eszköz), amelyhez a stringek futnak, onnan egy DC fővezeték minden inverterhez; üres: nincs
 Geometry	Geometria
+Give a tag to be numbered later (-K1?)	Később számozandó azonosító adása (-K1?)
 Gives up a subproject: its pages are unlocked again	Elvet egy alprojektet: oldalai zárolása feloldódik
 Gland plate	Kábelbevezető lemez
 Glare rating	Káprázási érték
@@ -407,6 +410,7 @@ Its MPP tracker (input), from 1	Az MPP-követője (bemenet), 1-től
 Job	Megbízás
 Join the Discord server	Csatlakozz a Discord-szerverhez
 Jumper	Áthidalás
+Keep the tags	Azonosítók megtartása
 Key	Kulcs
 Key of the setting, e.g. project.warn_moved or warn_moved	A beállítás kulcsa, pl. project.warn_moved vagy warn_moved
 Kind	Fajta
@@ -426,6 +430,7 @@ Last changed by	Utoljára módosította
 Layer	Réteg
 Layers	Rétegek
 Leave out checkpoints, release projects and wiring marks	Az ellenőrzőpontok, kiadási projektek és huzalozási jelölések kihagyása
+Leave the device without a tag	A készülék azonosító nélkül hagyása
 Left	Bal
 Left side	Bal oldal
 Legal and privacy	Jogi információk és adatvédelem
@@ -539,6 +544,7 @@ New identifier	Új azonosító
 New installation	Új létesítés
 New name	Új név
 New part number	Új cikkszám
+New tags	Új azonosítók
 Next	Következő
 Next inspection	Következő felülvizsgálat
 Next page	Következő oldal
@@ -634,6 +640,7 @@ Number	Szám
 Number of cables	Kábelek száma
 Number of devices	Készülékek száma
 Number of down conductors (0: as many as the class needs for the walls)	A levezetők száma (0: annyi, amennyit az osztály a falakhoz megkövetel)
+Number the device	A készülék számozása
 Number the sections 1, 2, 3 … on every level first	Először a szakaszok számozása 1, 2, 3 … minden szinten
 Numbering schemes of the revision index	A revízióindex számozási sémái
 Numbering schemes of wires and devices	Vezetékek és készülékek számozási sémái
@@ -1011,6 +1018,7 @@ T-junction	T-elem
 Table of contents	Tartalomjegyzék
 Tables	Táblázatok
 Tag	Azonosító
+Tags to be numbered later (-K1?)	Később számozandó azonosítók (-K1?)
 Target	Cél
 Task area	Látási feladat területe
 Technical data	Műszaki adatok
@@ -1168,6 +1176,8 @@ Warning	Figyelmeztetés
 Warnings	Figyelmeztetések
 Weather file (EPW)	Időjárási fájl (EPW)
 Weight	Tömeg
+When a symbol is placed	Szimbólum elhelyezésekor
+When devices the project has already are pasted	A projektben már meglévő készülékek beillesztésekor
 White	Fehér
 Why the message is accepted	Miért fogadták el az üzenetet
 Width	Szélesség

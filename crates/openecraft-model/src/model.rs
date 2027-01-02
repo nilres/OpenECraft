@@ -2942,6 +2942,10 @@ pub struct SymbolInst {
     /// shows nets sees it open; the calculations reckon with it closed (roadmap F08.8, `netlist::as_drawn`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub opened: bool,
+    /// Terminals: external and internal side are the other way round than its strip says
+    /// ([`StripData::external_below`], roadmap F08.3).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub sides_swapped: bool,
     /// Terminals: a main terminal, which begins an area of its strip that reaches to the next one (roadmap F08.5,
     /// `strips::areas`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -3276,6 +3280,7 @@ impl Default for SymbolInst {
             sort_key: String::new(),
             block: 0,
             opened: false,
+            sides_swapped: false,
             piece: false,
             area_start: false,
             area_part: String::new(),
@@ -5221,6 +5226,9 @@ pub struct ConnDef {
     /// Layer whose colour, line type and line weight the connection is drawn with.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub layer: String,
+    /// Pair index of the cable cores the connection may be on ([`Cable::pair_of`]); empty: any.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub pair: String,
     /// Cable and core of the wire it sits on.
     #[serde(skip_serializing_if = "String::is_empty", serialize_with = "device_ref::pair::first", deserialize_with = "device_ref::pair::read_first")]
     pub cable: String,

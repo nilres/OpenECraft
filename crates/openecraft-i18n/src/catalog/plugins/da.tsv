@@ -246,7 +246,6 @@ Connects two connection points with wires routed around symbols and other wires	
 Constraints of the panel layout	Betingelser for tavlelayoutet
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Kopierer et bibliotekselement til en anden standard end General, som projektet finder det nu eller fra en anden standard
 Copies function texts between the single-line diagram and the schematic where one side is empty	Kopierer funktionstekster mellem enstregsdiagrammet og diagrammet, hvor den ene side er tom
-Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Kopierer elementer flere gange med en fast afstand med dataene for deres enheder (artikler, kabler, klemrækker, PLC-kort); enheder får nye betegnelser, klemmer nye numre
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Kopierer elementer med de elementer, der er monteret på dem, til x / y på en flade, også i en anden kapsling; enheder udelades (en enhed placeres kun én gang)
 Copies the translations of the system dictionary into the project dictionary for the lines missing in a target language	Kopierer oversættelserne fra systemordbogen til projektets ordbog for de linjer, der mangler på et målsprog
 Copper bar cutting list	Tilskæringsliste for kobberskinner
@@ -339,9 +338,7 @@ Deletes symbols, wires, texts and shapes	Sletter symboler, ledninger, tekster og
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Sletter rapportblokkene på og under et strukturniveau med de sider, de har genereret; faste sider fra et andet projekt bliver
 Depth in mm	Dybde i mm
 Description of each device	Beskrivelse af hver enhed
-Description of the macro	Makroens beskrivelse
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Betegnelser med bogstaver: skip (de bliver; standard), keep (kun deres første nummer erstattes; dem, der følger efter hinanden med samme nummer, beholder et fælles) eller replace (nummeret træder i stedet)
-Device boxes	Enhedsbokse
 Device description id (empty: from the parts)	Id for enhedsbeskrivelse (tom: fra artiklerne)
 Device description id of the head (list_device_descriptions)	Id for hovedets enhedsbeskrivelse (list_device_descriptions)
 Device group {} already exists	Enhedsgruppen {} findes allerede
@@ -361,7 +358,8 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Medlemmernes enhedsmærkninger i pladsrækkefølge, adskilt af kommaer eller mellemrum
 Device {} already exists; with merge, {} joins it	Enheden {} findes allerede; med merge lægges {} sammen med den
 Device {} is not numbered: it is on a released page or not among the devices to number	Enheden {} nummereres ikke: den er på en frigivet side eller hører ikke til de enheder, der nummereres
-Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Enheder, som projektet allerede har: new (standard; kopierne er enheder med egne betegnelser), keep (de kopierede funktioner hører til enheden med samme betegnelse) eller later (selvstændige enheder med en betegnelse som -K1? til renumber_devices med only_open)
+Devices the project has already when they are pasted or copied: new (tags of their own, default), keep (the functions join the device of the same tag) or later (devices of their own with -K1?, to be numbered later)	Enheder, som projektet allerede har, når de indsættes eller kopieres: new (egne betegnelser, standard), keep (funktionerne hører til enheden med samme betegnelse) eller later (selvstændige enheder med -K1?, som nummereres senere)
+Devices the project has already, by default as device_tags has it in paste: new (the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Enheder, som projektet allerede har, som standard efter paste i device_tags: new (kopierne er enheder med egne betegnelser), keep (de kopierede funktioner hører til enheden med samme betegnelse) eller later (selvstændige enheder med en betegnelse som -K1? til renumber_devices med only_open)
 Devices with parts that are phased out or discontinued, and their change to the successors	Enheder med artikler, der udfases eller er udgået, og deres skift til efterfølgerne
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Enheder, ledninger, potentialer, kabler, klemrækker, PLC, tavle, fluid, elektriske beregninger, struktur og oversættelser
 Diameter in mm	Diameter i mm
@@ -1985,6 +1983,7 @@ Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference,
 Unknown units: {} (mm, in or fraction)	Ukendte enheder: {} (mm, in eller fraction)
 Unknown usage {}: use used, unused or deprecated	Ukendt brug {}: angiv used, unused eller deprecated
 Unknown value for insertion: {} (number, later or empty)	Ukendt værdi for insertion: {} (number, later eller empty)
+Unknown value for paste: {} (new, keep or later)	Ukendt værdi for paste: {} (new, keep eller later)
 Unknown value for per: {} (connection or wire)	Ukendt værdi for per: {} (connection eller wire)
 Unknown vertical anchor: {}	Ukendt lodret anker: {}
 Unknown way of opening: {}	Ukendt måde at åbne på: {}

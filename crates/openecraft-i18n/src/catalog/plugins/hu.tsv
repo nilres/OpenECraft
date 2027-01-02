@@ -246,7 +246,6 @@ Connects two connection points with wires routed around symbols and other wires	
 Constraints of the panel layout	A szekrényelrendezés kényszerei
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Egy könyvtárelemet a General-tól eltérő szabványba másol, ahogy a projekt most feloldja, vagy egy másik szabványból
 Copies function texts between the single-line diagram and the schematic where one side is empty	Funkciószövegeket másol az egyvonalas rajz és a kapcsolási rajz között, ahol az egyik oldal üres
-Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Többször lemásolja az elemeket rögzített távolságra a készülékeik adataival (cikkek, kábelek, sorkapocslécek, PLC-kártyák); a készülékek új azonosítót, a sorkapcsok új számot kapnak
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Elemeket másol a rájuk szerelt elemekkel együtt egy felület x / y pontjára, másik szekrénybe is; a készülékek kimaradnak (egy készüléket csak egyszer lehet elhelyezni)
 Copies the translations of the system dictionary into the project dictionary for the lines missing in a target language	Átmásolja a rendszerszótár fordításait a projektszótárba azokhoz a sorokhoz, amelyek egy célnyelven hiányoznak
 Copper bar cutting list	Rézsínek szabási listája
@@ -338,9 +337,7 @@ Deletes symbols, wires, texts and shapes	Szimbólumokat, vezetékeket, szövegek
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Törli a kimutatásblokkokat egy struktúraszinten és alatta az általuk létrehozott oldalakkal együtt; a másik projektből származó rögzített oldalak megmaradnak
 Depth in mm	Mélység mm-ben
 Description of each device	Az egyes készülékek leírása
-Description of the macro	A makró leírása
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Betűs megnevezések: skip (megmaradnak; alapértelmezett), keep (csak az első számuk cserélődik; az egymás után azonos számúak közös számot tartanak meg) vagy replace (a szám lép a helyükre)
-Device boxes	Eszközdobozok
 Device description id (empty: from the parts)	Eszközleírás-azonosító (üres: az alkatrészekből)
 Device description id of the head (list_device_descriptions)	A fejegység eszközleírás-azonosítója (list_device_descriptions)
 Device group {} already exists	A(z) {} készülékcsoport már létezik
@@ -360,7 +357,8 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	A tagok készülékazonosítói helysorrendben, vesszővel vagy szóközzel elválasztva
 Device {} already exists; with merge, {} joins it	A(z) {} készülék már létezik; a merge kapcsolóval {} összevonható vele
 Device {} is not numbered: it is on a released page or not among the devices to number	A(z) {} készülék nem kap számot: kiadott oldalon van, vagy nem tartozik a számozandó készülékek közé
-Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	A projektben már meglévő készülékek: new (alapértelmezett; a másolatok saját azonosítójú készülékek), keep (a másolt funkciók az azonos azonosítójú készülékhez kerülnek) vagy later (önálló készülékek például -K1? azonosítóval, a renumber_devices parancshoz, only_open mellett)
+Devices the project has already when they are pasted or copied: new (tags of their own, default), keep (the functions join the device of the same tag) or later (devices of their own with -K1?, to be numbered later)	A projektben már meglévő készülékek beillesztéskor vagy másoláskor: new (saját azonosítók, alapértelmezett), keep (a funkciók az azonos azonosítójú készülékhez kerülnek) vagy later (önálló készülékek -K1? azonosítóval, későbbi számozásra)
+Devices the project has already, by default as device_tags has it in paste: new (the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	A projektben már meglévő készülékek, alapértelmezés szerint a device_tags paste értéke alapján: new (a másolatok saját azonosítójú készülékek), keep (a másolt funkciók az azonos azonosítójú készülékhez kerülnek) vagy later (önálló készülékek például -K1? azonosítóval, a renumber_devices parancshoz, only_open mellett)
 Devices with parts that are phased out or discontinued, and their change to the successors	Kifutó vagy megszűnt alkatrészeket használó készülékek és átállításuk az utódokra
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Készülékek, vezetékek, potenciálok, kábelek, sorkapocslécek, PLC, szekrény, fluid, villamos számítások, struktúra és fordítások
 Diameter in mm	Átmérő mm-ben
@@ -1984,6 +1982,7 @@ Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference,
 Unknown units: {} (mm, in or fraction)	Ismeretlen mértékegység: {} (mm, in vagy fraction)
 Unknown usage {}: use used, unused or deprecated	Ismeretlen használat: {}; adjon meg used, unused vagy deprecated értéket
 Unknown value for insertion: {} (number, later or empty)	Ismeretlen insertion érték: {} (number, later vagy empty)
+Unknown value for paste: {} (new, keep or later)	Ismeretlen paste érték: {} (new, keep vagy later)
 Unknown value for per: {} (connection or wire)	Ismeretlen per érték: {} (connection vagy wire)
 Unknown vertical anchor: {}	Ismeretlen függőleges horgony: {}
 Unknown way of opening: {}	Ismeretlen nyitási mód: {}

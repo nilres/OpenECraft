@@ -65,6 +65,7 @@
 ? = not in the schematic yet	? = non ancora nello schema
 A ? is the place of a number not given yet	Un ? indica il posto di un numero non ancora assegnato
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Un disegno DXF o DWG come grafica nella pagina aperta, nella scala scelta
+A DXF or DWG drawing becomes a macro	Un disegno DXF o DWG diventa una macro
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Un DXF o DWG di un altro settore sotto il disegno: collegato al suo file, conservato come copia incorporata, posizionato dalla sua origine
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Un plugin WASM funziona senza accesso ai file e alla rete. Viene caricato da un file ZIP con il suo plugin.json e il suo modulo e viene conservato per le prossime sessioni.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Una scheda progettata in KiCad come box dispositivo con un punto di connessione per ogni pin dei suoi connettori, dalla sua netlist
@@ -711,6 +712,7 @@ Connection definition point: defines number, colour, cross-section and cable cor
 Connection point designations	Designazioni dei punti di connessione
 Connection points 1 and 2 are connected inside	I punti di connessione 1 e 2 sono collegati internamente
 Connection points both have: {}	Punti di connessione presenti in entrambi: {}
+Connection preview	Anteprima dei collegamenti
 Connection:	Collegamento:
 Connections ({})	Collegamenti ({})
 Connections / harness	Collegamenti / cablaggio
@@ -748,11 +750,9 @@ Copies the saved workspaces, describes them, exports them one by one or puts a b
 Copies the selected projects into a folder, each stored as its original	Copia i progetti selezionati in una cartella, ciascuno salvato come il suo originale
 Copies the selection for the following I/O points of the card	Copia la selezione per i punti I/O successivi della scheda
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Copia la selezione della pagina, o in assenza di selezione la pagina corrente, in un altro progetto aperto con nuovi ID, disegnata secondo lo standard di quel progetto; la selezione va sulla pagina mostrata nella finestra dell'altro progetto (una pagina di schema, panoramica o grafica), nella stessa posizione che aveva sulla sua pagina; una pagina può anche essere trascinata dall'elenco delle pagine sulla finestra dell'altro progetto. Richiede un secondo progetto in una finestra propria (Visualizza › Finestre › Apri progetto in una nuova finestra…)
-Copies the selection several times; devices get new tags, terminals new numbers.	Copia la selezione più volte; i dispositivi ricevono nuove sigle, i morsetti nuovi numeri.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Copia i simboli dei plugin nella libreria del progetto, dove il Centro di inserimento li offre; il progetto li disegna poi senza i plugin
 Copies to {}	Copia in {}
 Copper busbar system: click start and end point	Sistema di sbarre in rame: fai clic sul punto iniziale e finale
-Copy / cut / paste (devices get new tags)	Copia / taglia / incolla (i dispositivi ricevono nuove sigle)
 Copy as a new machine	Copia come nuova macchina
 Copy as new	Copia come nuovo
 Copy built-in…	Copia integrato…
@@ -944,6 +944,7 @@ Device properties	Proprietà del dispositivo
 Device selection	Selezione dispositivi
 Device tags ({} of {} change)	Sigle dei dispositivi ({} su {} cambiano)
 Device tags, separated by commas	Sigle dispositivo, separate da virgole
+Device tags…	Sigle dispositivo…
 Device {} exists: {} joins it with its functions, parts and places.	Il dispositivo {} esiste: {} viene unito ad esso con funzioni, articoli e posizioni.
 Device {} with part {} placed in {}	Dispositivo {} con l'articolo {} posizionato in {}
 Device, terminal, wire and cable markers for marking software	Marcatori per dispositivi, morsetti, conduttori e cavi per software di marcatura
@@ -1392,7 +1393,6 @@ Generator junction box	Quadro di campo
 Generic	Generico
 German zones (DIN 18015-3)	Zone tedesche (DIN 18015-3)
 Getting started	Primi passi
-Give a tag to be numbered later (-K1?)	Assegna una sigla da numerare dopo (-K1?)
 Give new ID	Assegna nuovo ID
 Give these pages the next free numbers	Assegna a queste pagine i prossimi numeri liberi
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Assegna ai dispositivi le cui lettere non sono conformi il codice della loro classe (tutte le loro funzioni); una sigla già occupata riceve il numero successivo
@@ -1735,7 +1735,6 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Ometti i soffit
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Nella vista 3D omette i coperchi di tutte le canaline: i fili al loro interno sono visibili
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Omettere i moduli dei campi FV nella vista 3D: si vedono binari, ganci da tetto, supporti, messa a terra e cablaggio
 Leave repeated values of the first column blank	Lascia vuoti i valori ripetuti della prima colonna
-Leave the device without a tag	Lascia il dispositivo senza sigla
 Left / top edge	Bordo sinistro / superiore
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Lasciati invariati ({}): manca lo spazio, una canalina li attraversa o qualcosa montato su di essi sarebbe oltre l'estremità
 Left button	Tasto sinistro
@@ -1849,6 +1848,7 @@ Macro {} inserted as page {}	Macro {} inserita come pagina {}
 Macro {} inserted as {} pages, the first is {}	Macro {} inserita come {} pagine, la prima è {}
 Macro {} saved	Macro {} salvata
 Macro, page or state	Macro, pagina o stato
+Macros (JSON, EMA, EDZ, DXF, DWG)	Macro (JSON, EMA, EDZ, DXF, DWG)
 Macros ({})	Macro ({})
 Macros inserted from now on are recorded as macro boxes.	Le macro inserite d'ora in poi vengono registrate come riquadri macro.
 Macros not read ({})	Macro non lette ({})
@@ -2257,7 +2257,6 @@ Number of uses	Numero di usi
 Number pins	Numera pin
 Number prefix	Prefisso numero
 Number terminals	Numera morsetti
-Number the device	Numera il dispositivo
 Number the pages with every generation	Numerare le pagine a ogni generazione
 Number the parts	Numera gli articoli
 Number wires	Numera conduttori
@@ -2529,6 +2528,8 @@ Paste pages adapted	Incolla pagine adattate
 Paste pages adapted…	Incolla pagine adattate…
 Paste rows	Incolla righe
 Paste to number later	Incolla per numerare dopo
+Paste with new tags	Incolla con nuove sigle
+Pasted devices the project has already get new tags, or what Device tags… sets for pasting	I dispositivi incollati che il progetto ha già ricevono nuove sigle, oppure ciò che Sigle dispositivo… imposta per incollare
 Patches of sunlight	Macchie di sole
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Percorso per cavi, tubi o conduttori sopra la piastra: fai clic sugli angoli, doppio clic o Enter per terminare
 Path function text	Testo di funzione del percorso
@@ -3693,6 +3694,7 @@ The open symbol has objects: import the drawing as a new symbol or append it to 
 The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	Il giornale delle operazioni del progetto non può essere scritto e i file del progetto attendono: la risposta sul formato di file più recente, oppure la fine di un'attività o di un'unione nella cartella. Fino ad allora le modifiche sono solo nella memoria di questo programma. Lasciarlo aperto; Salva dice che cosa attendono i file.
 The order of the terminals on the strip changes	L'ordine dei morsetti sulla morsettiera cambia
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	Le norme ordinate in cui si cercano gli elementi di libreria del progetto, gli elenchi dei singoli tipi e ogni elemento con la sua norma e il suo blocco
+The other paste commands go before this setting.	Gli altri comandi per incollare hanno la precedenza su questa impostazione.
 The page belongs to a switched-off option – read only	La pagina appartiene a un'opzione disattivata – sola lettura
 The page has changed	La pagina è cambiata
 The page keeps this grid size; the other pages use yours	La pagina mantiene questa dimensione della griglia; le altre pagine usano la tua
@@ -3708,6 +3710,7 @@ The part picture is no longer in the symbol	L'immagine dell'articolo non è più
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Il database articoli è condiviso da tutti i progetti. Gli articoli vengono copiati in un progetto quando vengono assegnati a un dispositivo.
 The parts of {} have no open function to place	Gli articoli di {} non hanno funzioni aperte da posizionare
 The parts take the project symbols their functions name along, for projects that lack them	Gli articoli portano i simboli del progetto indicati dalle loro funzioni, per i progetti che non li hanno
+The pasted devices are new ones with the next free tags, whatever the project sets for pasting	I dispositivi incollati sono nuovi, con le prossime sigle libere, qualunque cosa il progetto imposti per incollare
 The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	I dispositivi incollati ricevono sigle con un punto interrogativo (-K1?); la numerazione dei dispositivi assegna loro i numeri
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Le funzioni incollate mantengono le loro sigle dispositivo: si uniscono al dispositivo con la stessa sigla invece di formarne uno nuovo
 The plane C0 of its light distribution turns with it	Il piano C0 della sua distribuzione luminosa ruota con esso
@@ -3732,6 +3735,7 @@ The plugin of wiring is switched off	Il plugin della cablatura è disattivato
 The plugin {} is switched off	Il plugin {} è disattivato
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Impossibile leggere i plugin conservati dalle sessioni precedenti. Restano come sono; i plugin caricati ora da un file valgono solo per questa sessione.
 The plugins of the last session are still being read. Try again in a moment.	I plugin dell'ultima sessione sono ancora in lettura. Riprova tra un momento.
+The point of the drawing the macro hangs on the cursor by when it is inserted, from its top left corner	Il punto del disegno per cui la macro è agganciata al cursore durante l'inserimento, dal suo angolo superiore sinistro
 The point of the page the macro hangs on the cursor by when it is inserted	Il punto della pagina per cui la macro è agganciata al cursore durante l'inserimento
 The point the handle is on; choosing one moves the item there	Il punto su cui si trova il punto di presa; sceglierne uno sposta lì l'elemento
 The point the item is held by when it is moved or mounted	Il punto per cui l'elemento è tenuto quando viene spostato o montato
@@ -4094,7 +4098,6 @@ Wheel and touch	Rotella e tocco
 Wheel: zoom · drag: move · click on a room: its floor plan	Rotella: zoom · trascinare: spostare · clic su un locale: la sua pianta
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Rotellina: zoom · trascina: sposta · clic su un locale: la sua pianta · trascina un vertice del confine del lotto
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Rotellina: zoom · clic destro: annulla · la grafica si aggancia a 0,5 mm, i punti di connessione alla griglia da 4 mm
-When a symbol is placed	Quando si posiziona un simbolo
 When it differs from the page	Se differisce dalla pagina
 Where	Posizione
 Where it is on its way; drag to put it there by hand	Dove si trova lungo la corsa; trascina per portarlo lì a mano
@@ -4108,6 +4111,7 @@ Where the wire starts and ends: a connection point from the part data, one gener
 Where {} is used	Dove è usata {}
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Se le colonne ricominciano a ogni pagina o proseguono sulle pagine del progetto o della stessa struttura
 Which representation types refer to each other	Quali tipi di rappresentazione si riferiscono l'uno all'altro
+While a device is moved or placed, thin lines to the devices in the enclosure it is connected with	Mentre un dispositivo viene spostato o posizionato, linee sottili verso i dispositivi del quadro a cui è collegato
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Mentre uno strumento attende un punto: digitarlo in mm come x y dal punto base, @dx dy o @lunghezza<angolo dall'ultimo punto, oppure !x y sulla pagina; agisce come un clic
 Who created the project on the project server and when; not the drawing author below	Chi ha creato il progetto sul server di progetto e quando; non è l'autore del disegno qui sotto
 Who deleted an object is shown once the changes are saved	Chi ha eliminato un oggetto viene mostrato dopo il salvataggio delle modifiche

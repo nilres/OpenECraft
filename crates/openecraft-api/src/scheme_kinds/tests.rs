@@ -15,7 +15,7 @@ fn sample(k: &SchemeKind) -> Value {
             let filter = json!({ "skip_kinds": ["Pe", "DcPlus"], "trades": ["electrical", "process"], "functions": ["fn.no"], "conductors": ["wire", "bundle"] });
             let mut wires = json!({ "per": "Wire", "scheme": "Format", "format": "{page}.{n}", "prefix": "W", "start": 5, "step": 2, "digits": 3, "hidden": true });
             wires.as_object_mut().unwrap().extend(filter.as_object().unwrap().clone());
-            let devices = json!({ "by_format": true, "format": "letter & page & n", "letters": { "Q": "letter & n" }, "start": 3, "step": 2, "reuse": "fill_gaps" });
+            let devices = json!({ "by_format": true, "format": "letter & page & n", "letters": { "Q": "letter & n" }, "start": 3, "step": 2, "reuse": "fill_gaps", "insertion": "later", "paste": "keep", "not_numbered": ["terminals", "plc"] });
             json!({ "name": "Plant", "description": "Power", "wires": wires, "devices": devices, "filter": filter })
         }
         other => panic!("no sample of {other}"),

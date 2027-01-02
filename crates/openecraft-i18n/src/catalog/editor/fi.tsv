@@ -104,6 +104,7 @@
 ? = not in the schematic yet	? = ei vielä piirikaaviossa
 A ? is the place of a number not given yet	? varaa paikan numerolle, jota ei ole vielä annettu
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	DXF- tai DWG-piirustus grafiikkana avoimella sivulla, valitussa mittakaavassa
+A DXF or DWG drawing becomes a macro	DXF- tai DWG-piirustuksesta tulee makro
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Toisen alan DXF- tai DWG-tiedosto piirustuksen alla: linkitetty tiedostoonsa, tallennettu upotettuna kopiona, sijoitettu origonsa mukaan
 A PLC on its own clock runs in real time.	Omalla kellollaan toimiva PLC käy reaaliajassa.
 A PLC outside the simulation runs it: the program shown here is not the one running.	Simulaation ulkopuolinen PLC suorittaa sitä: tässä näkyvä ohjelma ei ole suorituksessa oleva ohjelma.
@@ -1066,6 +1067,7 @@ Connection points 1 and 2 are connected inside	Liitäntäpisteet 1 ja 2 on yhdis
 Connection points both have: {}	Molemmissa olevat liitäntäpisteet: {}
 Connection points not on the new symbol, their wires stay open: {}	Liitäntäpisteet, joita uudessa symbolissa ei ole; niiden johtimet jäävät avoimiksi: {}
 Connection points shown	Näytetyt liitäntäpisteet
+Connection preview	Yhteyksien esikatselu
 Connection to the project server restored	Yhteys projektipalvelimeen palautui
 Connection to the project server restored. The last save failed: save again.	Yhteys projektipalvelimeen palautui. Viimeisin tallennus epäonnistui: tallenna uudelleen.
 Connection:	Yhteys:
@@ -1122,12 +1124,10 @@ Copies the selected projects into a folder, each stored as its original	Kopioi v
 Copies the selection for the following I/O points of the card	Kopioi valinnan kortin seuraaville I/O-pisteille
 Copies the selection for the following entries of the list	Kopioi valinnan luettelon seuraaville riveille
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Kopioi sivun valinnan, tai ilman valintaa nykyisen sivun, toiseen avoimeen projektiin uusin tunnistein ja piirtää sen kyseisen projektin standardin mukaan; valinta sijoitetaan toisen projektin ikkunassa näkyvälle sivulle (piirikaavio-, yleiskatsaus- tai grafiikkasivulle) samaan kohtaan kuin omalla sivullaan; sivun voi myös vetää sivuluettelosta toisen projektin ikkunaan. Edellyttää toista projektia omassa ikkunassaan (Näytä › Ikkunat › Avaa projekti uudessa ikkunassa…)
-Copies the selection several times; devices get new tags, terminals new numbers.	Kopioi valinnan useita kertoja; laitteet saavat uudet tunnukset, riviliittimet uudet numerot.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Kopioi laajennusten symbolit projektikirjastoon, jossa Lisäyskeskus tarjoaa ne; projekti piirtää ne sitten ilman laajennuksia
 Copies the view shown into the project, where the command define_view changes it, and shows the copy	Kopioi näytetyn näkymän projektiin, jossa komento define_view muuttaa sitä, ja näyttää kopion
 Copies to {}	Kopioi kohteeseen {}
 Copper busbar system: click start and end point	Kuparinen kokoojakiskojärjestelmä: napsauta alku- ja loppupistettä
-Copy / cut / paste (devices get new tags)	Kopioi / leikkaa / liitä (laitteet saavat uudet tunnukset)
 Copy as a new machine	Kopioi uudeksi koneeksi
 Copy as new	Kopioi uutena
 Copy built-in…	Kopioi sisäinen…
@@ -2015,7 +2015,6 @@ Git takes the hooks from another folder than its own (core.hooksPath), where not
 Git works in the desktop editor only	Git toimii vain työpöytäeditorissa
 Git would run programs that this repository names itself when it reads the changes. The state is shown once you allow them:	Git suorittaisi muutoksia lukiessaan ohjelmia, jotka tämä tietovarasto itse nimeää. Tila näytetään, kun sallit ne:
 GitHub's command line program gh is not installed on this computer. With it the pull request is made here, with its checks and page pictures	GitHubin komentoriviohjelma gh ei ole asennettuna tähän tietokoneeseen. Sen avulla pull request luodaan täältä tarkistuksineen ja sivukuvineen
-Give a tag to be numbered later (-K1?)	Anna myöhemmin numeroitava tunnus (-K1?)
 Give new ID	Anna uusi tunnus
 Give the distance of the two points above	Anna yllä olevien kahden pisteen välinen etäisyys
 Give these pages the next free numbers	Anna näille sivuille seuraavat vapaat numerot
@@ -2464,7 +2463,6 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Jätä aurinkopaneelikenttien moduulit pois 3D-näkymästä: kiskot, kattokoukut, telineet, maadoitus ja kaapelointi näkyvät
 Leave out the walls between the eye and the inside of the room or enclosure in the 3D view	Jätä katsojan ja tilan tai kotelon sisäosan väliset seinät pois 3D-näkymästä
 Leave repeated values of the first column blank	Jätä ensimmäisen sarakkeen toistuvat arvot tyhjiksi
-Leave the device without a tag	Jätä laite ilman tunnusta
 Led by routing rule {}, {}	Reitityssäännön {} ohjaama, {}
 Led by the control points of {}, which is gone	Kohteen {} ohjauspisteiden ohjaama (kohde on poistettu)
 Left / top edge	Vasen / yläreuna
@@ -2609,7 +2607,7 @@ Macro {} inserted as page {}	Makro {} lisätty sivuksi {}
 Macro {} inserted as {} pages, the first is {}	Makro {} lisätty {} sivuna, ensimmäinen on {}
 Macro {} saved	Makro {} tallennettu
 Macro, page or state	Makro, sivu tai tila
-Macros (JSON, EMA, EDZ)	Makrot (JSON, EMA, EDZ)
+Macros (JSON, EMA, EDZ, DXF, DWG)	Makrot (JSON, EMA, EDZ, DXF, DWG)
 Macros ({})	Makrot ({})
 Macros inserted from now on are recorded as macro boxes.	Tästä lähtien lisätyt makrot tallennetaan makrolaatikoina.
 Macros not read ({})	Lukematta jääneet makrot ({})
@@ -3166,7 +3164,6 @@ Number of uses	Käyttöjen määrä
 Number pins	Numeroi nastat
 Number prefix	Numeron etuliite
 Number terminals	Numeroi riviliittimet
-Number the device	Numeroi laite
 Number the pages with every generation	Numeroi sivut jokaisella luontikerralla
 Number the parts	Numeroi osat
 Number the rows as rungs	Numeroi rivit askelmina
@@ -3518,6 +3515,8 @@ Paste pages adapted	Liitä sivut mukautettuina
 Paste pages adapted…	Liitä sivut mukautettuina…
 Paste rows	Liitä rivejä
 Paste to number later	Liitä myöhemmin numeroitavaksi
+Paste with new tags	Liitä uusin tunnuksin
+Pasted devices the project has already get new tags, or what Device tags… sets for pasting	Liitetyt laitteet, jotka ovat jo projektissa, saavat uudet tunnukset tai sen, mitä Laitetunnukset… määrittää liittämiselle
 Patches of sunlight	Auringonvalolaikut
 Path	Polku
 Path areas	Virtatiealueet
@@ -5215,6 +5214,7 @@ The other branch deleted it, this one changed it	Toinen haara poisti sen, tämä
 The other branch: {}	Toinen haara: {}
 The other computer shows the same code. Comparing it is optional.	Toinen tietokone näyttää saman koodin. Sen vertaaminen on valinnaista.
 The other parts and the accessories are listed for the whole strip.	Muut osat ja lisävarusteet on lueteltu koko riviliitinriman yhteydessä.
+The other paste commands go before this setting.	Muut liittämiskomennot ohittavat tämän asetuksen.
 The page belongs to a switched-off option – read only	Sivu kuuluu pois kytkettyyn vaihtoehtoon – vain luku
 The page has changed	Sivu on muuttunut
 The page is centred on the rooms ticked; what does not fit is cut off at the edge. None ticked: the whole level.	Sivu keskitetään valittuihin tiloihin; reunan yli jäävä osa rajautuu pois. Ei valintoja: koko kerros.
@@ -5246,6 +5246,7 @@ The parts folder is being read.	Osakansiota luetaan.
 The parts folders the parts database is kept in: switch, add a folder, start a new database	Osakansiot, joissa osatietokantaa säilytetään: vaihda, lisää kansio tai aloita uusi tietokanta
 The parts of {} have no open function to place	Laitteen {} osilla ei ole avointa toimintoa sijoitettavaksi
 The parts take the project symbols their functions name along, for projects that lack them	Osat vievät mukanaan projektin symbolit, jotka niiden toiminnot nimeävät, projekteihin, joista ne puuttuvat
+The pasted devices are new ones with the next free tags, whatever the project sets for pasting	Liitetyt laitteet ovat uusia ja saavat seuraavat vapaat tunnukset riippumatta siitä, mitä projekti määrittää liittämiselle
 The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	Liitetyt laitteet saavat kysymysmerkilliset tunnukset (-K1?); laitteiden numerointi antaa niille numerot
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Liitetyt toiminnot säilyttävät laitetunnuksensa: ne liittyvät laitteeseen, jolla on sama tunnus, eivätkä muodosta uutta laitetta
 The picture cannot be read	Kuvaa ei voi lukea
@@ -5274,6 +5275,7 @@ The plugin of wiring is switched off	Johdotuksen laajennus on poistettu käytös
 The plugin {} is switched off	Lisäosa {} on poistettu käytöstä
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Aiemmista istunnoista säilytettyjä laajennuksia ei voitu lukea. Ne jätetään ennalleen; nyt tiedostosta ladatut laajennukset ovat vain tätä istuntoa varten.
 The plugins of the last session are still being read. Try again in a moment.	Viime istunnon laajennuksia luetaan vielä. Yritä hetken kuluttua uudelleen.
+The point of the drawing the macro hangs on the cursor by when it is inserted, from its top left corner	Piirustuksen piste, josta makro riippuu osoittimessa lisättäessä, sen vasemmasta yläkulmasta
 The point of the page the macro hangs on the cursor by when it is inserted	Sivun piste, josta makro riippuu osoittimessa lisättäessä
 The point the handle is on; choosing one moves the item there	Piste, jolla tartuntapiste on; valinta siirtää osan siihen
 The point the item is held by when it is moved or mounted	Piste, josta osaa pidetään kiinni siirrettäessä tai asennettaessa
@@ -5803,7 +5805,6 @@ Wheel source	Vierityslähde
 Wheel: zoom · drag: move · click on a room: its floor plan	Rulla: zoomaa · vedä: siirrä · napsauta huonetta: sen pohjapiirros
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Rulla: zoomaus · vedä: siirrä · napsauta tilaa: sen pohjapiirros · vedä tontin rajan kulmaa
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Rulla: zoomaa · hiiren oikea painike: peruuta · grafiikka kohdistuu 0,5 mm:iin, liitäntäpisteet 4 mm:n ruudukkoon
-When a symbol is placed	Kun symboli sijoitetaan
 When another user changed a part of the last step: takes back what nobody else changed	Kun toinen käyttäjä on muuttanut osaa viimeisimmästä vaiheesta: kumoaa sen, mitä kukaan muu ei muuttanut
 When it differs from the page	Kun se poikkeaa sivusta
 Where	Sijainti
@@ -5821,6 +5822,7 @@ Whether the chosen part is added to the device or replaces one of its parts	Lis�
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Alkavatko sarakkeet alusta jokaisella sivulla vai jatkuvatko ne projektin tai saman rakenteen sivuilla
 Which columns of the file hold the device tag, the ID and the fields, and what happens to devices the file no longer names	Mitkä tiedoston sarakkeet sisältävät laitetunnuksen, tunnisteen ja kentät, ja mitä tapahtuu laitteille, joita tiedosto ei enää mainitse
 Which representation types refer to each other	Mitkä esitystyypit viittaavat toisiinsa
+While a device is moved or placed, thin lines to the devices in the enclosure it is connected with	Kun laitetta siirretään tai sijoitetaan, ohuet viivat kotelon laitteisiin, joihin se on yhdistetty
 While a route is laid by hand the next stretches run straight at any angle instead of in right angles, otherwise the stretch to the control point selected does	Kun reittiä vedetään käsin, seuraavat osuudet kulkevat suorina missä tahansa kulmassa suorien kulmien sijaan; muuten osuus valittuun ohjauspisteeseen kulkee niin
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Kun työkalu odottaa pistettä: kirjoita se millimetreinä x y peruspisteestä, @dx dy tai @pituus<kulma viimeisestä pisteestä tai !x y sivulla; toimii kuin napsautus
 Who changed what and when: the history of the project folder by author, object, page and revision	Kuka muutti mitä ja milloin: projektikansion historia tekijän, kohteen, sivun ja revision mukaan

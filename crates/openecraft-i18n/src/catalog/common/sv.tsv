@@ -215,10 +215,12 @@ Descending	Fallande
 Description	Beskrivning
 Description (for a whole page: default the page description)	Beskrivning (för en hel sida: standard är sidbeskrivningen)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Beskrivning av de genererade sidorna; {report}, {group}, {from}, {to}, {page}, {pages} och kolumnnamn inom klamrar ersätts; tomt: rapportens titel med gruppen
+Description of the macro	Makrots beskrivning
 Designation	Beteckning
 Device	Apparat
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Enhet (solcellsgenerator) som modulerna tillhör; dess artiklar räknar dem då i materiallistan
 Device box	Apparatbox
+Device boxes	Apparatboxar
 Device connection point	Apparatanslutningspunkt
 Device description	Enhetsbeskrivning
 Device tag	Apparatbeteckning
@@ -335,6 +337,7 @@ General	Allmänt
 Generate	Generera
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generatoranslutningslåda (apparat) som strängarna går till, därifrån en DC-huvudkabel till varje växelriktare; tom: ingen
 Geometry	Geometri
+Give a tag to be numbered later (-K1?)	Ge en beteckning som numreras senare (-K1?)
 Gives up a subproject: its pages are unlocked again	Överger ett delprojekt: dess sidor låses upp igen
 Gland plate	Genomföringsplåt
 Glare rating	Bländningsvärdering
@@ -404,6 +407,7 @@ Its MPP tracker (input), from 1	Dess MPP-spårare (ingång), från 1
 Job	Order
 Join the Discord server	Gå med i Discord-servern
 Jumper	Bygel
+Keep the tags	Behåll beteckningarna
 Key	Nyckel
 Key of the setting, e.g. project.warn_moved or warn_moved	Inställningens nyckel, t.ex. project.warn_moved eller warn_moved
 Kind	Typ
@@ -423,6 +427,7 @@ Last changed by	Senast ändrad av
 Layer	Lager
 Layers	Lager
 Leave out checkpoints, release projects and wiring marks	Utelämna kontrollpunkter, frisläppningars projekt och inkopplingsmarkeringar
+Leave the device without a tag	Lämna apparaten utan beteckning
 Left	Vänster
 Left side	Vänster sida
 Legal and privacy	Juridisk information och integritet
@@ -536,6 +541,7 @@ New identifier	Ny beteckning
 New installation	Ny installation
 New name	Nytt namn
 New part number	Nytt artikelnummer
+New tags	Nya beteckningar
 Next	Nästa
 Next inspection	Nästa besiktning
 Next page	Nästa sida
@@ -631,6 +637,7 @@ Number	Nummer
 Number of cables	Antal kablar
 Number of devices	Antal apparater
 Number of down conductors (0: as many as the class needs for the walls)	Antal nedledare (0: så många som klassen kräver för väggarna)
+Number the device	Numrera apparaten
 Number the sections 1, 2, 3 … on every level first	Numrera först avsnitten 1, 2, 3 … på varje nivå
 Numbering schemes of the revision index	Numreringsscheman för revisionsindex
 Numbering schemes of wires and devices	Numreringsscheman för ledningar och apparater
@@ -1007,6 +1014,7 @@ T-junction	T-stycke
 Table of contents	Innehållsförteckning
 Tables	Tabeller
 Tag	Beteckning
+Tags to be numbered later (-K1?)	Beteckningar som numreras senare (-K1?)
 Target	Mål
 Task area	Synuppgiftsområde
 Technical data	Tekniska data
@@ -1164,6 +1172,8 @@ Warning	Varning
 Warnings	Varningar
 Weather file (EPW)	Väderfil (EPW)
 Weight	Vikt
+When a symbol is placed	När en symbol placeras
+When devices the project has already are pasted	När apparater som redan finns i projektet klistras in
 White	Vit
 Why the message is accepted	Varför meddelandet godkänns
 Width	Bredd

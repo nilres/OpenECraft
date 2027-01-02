@@ -166,6 +166,15 @@ const WIRES: &[Field] = &[
     ONLY_FUNCTIONS,
     ONLY_CONDUCTORS,
 ];
+/// The groups of devices (`allocation::DeviceGroup`).
+const GROUPS: &[Choice] = &[
+    ("general", tr_const!("General devices")),
+    ("fluid", tr_const!("Fluid devices")),
+    ("boxes", tr_const!("Device boxes")),
+    ("terminals", tr_const!("Terminal strips")),
+    ("plugs", tr_const!("Plugs")),
+    ("plc", tr_const!("PLC cards")),
+];
 const DEVICES: &[Field] = &[
     field("by_format", tr_const!("Tag new devices by format"), tr_const!("Off: identifying letters and a counter per structure (-K1, -K2)."), Edit::Flag),
     field("format", tr_const!("Format"), tr_const!("Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &"), Edit::Text),
@@ -173,6 +182,19 @@ const DEVICES: &[Field] = &[
     field("start", tr_const!("Start at"), "", Edit::Count(1)),
     field("step", tr_const!("Step"), "", Edit::Count(1)),
     field("reuse", tr_const!("Numbers of deleted devices"), "", Edit::Choice(&[("never", tr_const!("A number once given is not given again")), ("fill_gaps", tr_const!("Fill the gaps of deleted devices"))])),
+    field(
+        "insertion",
+        tr_const!("When a symbol is placed"),
+        "",
+        Edit::Choice(&[("number", tr_const!("Number the device")), ("later", tr_const!("Give a tag to be numbered later (-K1?)")), ("empty", tr_const!("Leave the device without a tag"))]),
+    ),
+    field(
+        "paste",
+        tr_const!("When devices the project has already are pasted"),
+        "",
+        Edit::Choice(&[("new", tr_const!("New tags")), ("keep", tr_const!("Keep the tags")), ("later", tr_const!("Tags to be numbered later (-K1?)"))]),
+    ),
+    field("not_numbered", tr_const!("No numbers for"), "", Edit::Choices(GROUPS)),
 ];
 
 /// The schemes a workflow bundle can name (`workflow_bundle::SCHEMES`).
