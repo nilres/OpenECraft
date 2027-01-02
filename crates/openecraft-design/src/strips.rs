@@ -8,6 +8,8 @@ use crate::netlist::{PinRef, pin_designation, Netlist};
 use crate::parts::FnKind;
 use crate::symbols::Func;
 
+pub mod area_parts;
+pub mod areas;
 pub mod own_parts;
 
 /// A terminal of a strip as placed in the schematic.
@@ -109,6 +111,8 @@ pub fn terminals(prj: &Project, strip: &str) -> Vec<Terminal> {
 
 /// What the pages say of one strip: whether it is one ([`is_strip`]) and its [`terminals`].
 struct KeptStrip {
+    /// What [`areas::part_of`] gives its terminals, by their ids; empty without areas with a part.
+    area_parts: std::collections::HashMap<u64, String>,
     is_strip: bool,
     terminals: Vec<Terminal>,
 }
@@ -168,7 +172,12 @@ pub fn keep_strips<'a>(prj: &'a Project, tags: &std::collections::BTreeSet<&str>
     let mut strips = std::collections::HashMap::new();
     for tag in tags.iter().copied() {
         let (main, terminal) = funcs.get(tag).copied().unwrap_or_default();
-        strips.insert(tag.to_string(), KeptStrip { is_strip: !main && (terminal || has_spares(prj, tag)), terminals: lists.remove(tag).unwrap_or_default() });
+        strips.insert(tag.to_string(), KeptStrip { is_strip: !main && (terminal || has_spares(prj, tag)), terminals: lists.remove(tag).unwrap_or_default(), area_parts: Default::default() });
+    }
+    let with_area: std::collections::BTreeSet<&str> = areas::with_parts(prj).map(String::as_str).filter(|t| tags.contains(t)).collect();
+    for tag in with_area {
+        let kept = strips.get_mut(tag).expect("a tag of the list");
+        kept.area_parts = areas::covered(prj, tag, &kept.terminals).into_iter().map(|(id, c)| (id, c.part)).collect();
     }
     let kept = StripsOf { project: prj, strips };
     KeptStrips { before: KEPT_STRIPS.with(|k| k.borrow_mut().replace(kept)), _project: std::marker::PhantomData }
@@ -210,7 +219,7 @@ fn sort_terminals(prj: &Project, v: &mut Vec<Terminal>) {
 
 /// Gives the symbols `order` (in their new order) the keys after a move of the `moved` ones
 /// ([`terminal_order::keys_after_move`]): a keyed symbol that did not move keeps its key.
-fn store_order(prj: &mut Project, order: &[(usize, usize)], moved: &[bool]) {
+pub(crate) fn store_order(prj: &mut Project, order: &[(usize, usize)], moved: &[bool]) {
     let keys: Vec<String> = order.iter().map(|&(p, s)| prj.pages[p].symbols[s].sort_key.clone()).collect();
     for (&(p, s), key) in order.iter().zip(terminal_order::keys_after_move(&keys, moved)) {
         prj.pages[p].symbols[s].sort_key = key;
@@ -400,6 +409,18 @@ fn base_of(prj: &Project, list: &[Terminal], i: usize) -> Option<u64> {
     (base != t.id).then_some(base)
 }
 
+/// The index in `list` (the [`terminals`] of a strip) of the terminal at the bottom of the block
+/// each stands on; its own for one that stands on none.
+pub fn block_bases(prj: &Project, list: &[Terminal]) -> Vec<usize> {
+    (0..list.len()).map(|i| base_of(prj, list, i).and_then(|id| list.iter().position(|t| t.id == id)).unwrap_or(i)).collect()
+}
+
+/// Gives the terminals of `list` that have no key one, so that they keep this order whatever
+/// their designations become.
+pub fn keep_order(prj: &mut Project, list: &[Terminal]) {
+    store_order(prj, &list.iter().map(|t| (t.page, t.sym)).collect::<Vec<_>>(), &vec![false; list.len()]);
+}
+
 /// The block symbol `(page, sym)` of `list` goes on when it gets an upper level (0: one of its
 /// own) with designation `label`: the one it stands on, else that of the first other terminal
 /// with that designation, else (`before`, as the terminal strip window sets a level) that of
@@ -459,6 +480,9 @@ fn apply_change(prj: &mut Project, strip: &str, symbols: &[(usize, usize)], labe
         s.label = label.to_string();
         s.level = level;
         s.block = block;
+    }
+    if level.is_some() {
+        areas::settle(prj, strip);
     }
 }
 
@@ -927,8 +951,15 @@ fn own_part<'a>(prj: &'a Project, s: &SymbolInst) -> Option<std::borrow::Cow<'a,
     part_by_number(prj, number)
 }
 
-/// The part of terminal symbol `s`: its own, else that of its strip.
+/// The part of terminal symbol `s`: that of its area ([`areas`]), else its own, else that of its strip.
 pub fn part_of_terminal<'a>(prj: &'a Project, s: &SymbolInst) -> Option<std::borrow::Cow<'a, Part>> {
+    match areas::part_of(prj, s) {
+        Some(number) => part_by_number(prj, &number),
+        None => part_outside_areas(prj, s),
+    }
+}
+
+fn part_outside_areas<'a>(prj: &'a Project, s: &SymbolInst) -> Option<std::borrow::Cow<'a, Part>> {
     own_part(prj, s).or_else(|| terminal_part(prj, &s.tag, is_pe_symbol(prj, &s.sym)))
 }
 
@@ -1015,6 +1046,10 @@ pub struct Element {
     /// No terminal of the schematic on level 1 of the block, only on its upper levels
     /// (levels set on the symbols): the designation of `kind` names the block alone.
     pub bottom_free: bool,
+    /// The main terminal whose area gives the block its part ([`areas`]); `None`: the part is one of the strip.
+    pub area: Option<u64>,
+    /// The part is the one of a block before it, which one device of several blocks is counted with.
+    pub further: bool,
 }
 
 impl Element {
@@ -1049,7 +1084,7 @@ pub fn part_levels(part: &Part) -> u8 {
 fn accessory(prj: &Project, terminal_part: &str, key: &str, kind: ElementKind, default_width: f32) -> Option<Element> {
     let number = part_by_number(prj, terminal_part)?.tech_value(key)?.trim().to_string();
     let width = part_by_number(prj, &number).and_then(|p| p.size()).map(|s| s[0]).unwrap_or(default_width);
-    Some(Element { kind, part: number, width, levels: Vec::new(), bottom_free: false })
+    Some(Element { kind, part: number, width, levels: Vec::new(), bottom_free: false, area: None, further: false })
 }
 
 /// Product group of end bracket parts.
@@ -1074,7 +1109,7 @@ pub fn strip_layout(prj: &Project, strip: &str) -> Vec<Element> {
         return terminals;
     }
     let own = strip_end_bracket(prj, strip)
-        .map(|p| Element { kind: ElementKind::EndBracket, part: p.number.clone(), width: p.size().map(|s| s[0]).unwrap_or(END_BRACKET_WIDTH), levels: Vec::new(), bottom_free: false });
+        .map(|p| Element { kind: ElementKind::EndBracket, part: p.number.clone(), width: p.size().map(|s| s[0]).unwrap_or(END_BRACKET_WIDTH), levels: Vec::new(), bottom_free: false, area: None, further: false });
     let bracket = |part: &str| own.clone().or_else(|| accessory(prj, part, "End bracket", ElementKind::EndBracket, END_BRACKET_WIDTH));
     let mut out: Vec<Element> = bracket(&terminals[0].part).into_iter().collect();
     for (i, e) in terminals.iter().enumerate() {
@@ -1105,10 +1140,11 @@ fn terminal_elements(prj: &Project, strip: &str) -> Vec<Element> {
 fn terminal_blocks(prj: &Project, strip: &str) -> (Vec<Element>, Vec<u64>) {
     let element = |kind, part: Option<std::borrow::Cow<'_, Part>>| {
         let width = part.as_ref().and_then(|p| p.size()).map(|s| s[0]).unwrap_or(TERMINAL_WIDTH);
-        Element { kind, part: part.map(|p| p.number.clone()).unwrap_or_default(), width, levels: Vec::new(), bottom_free: false }
+        Element { kind, part: part.map(|p| p.number.clone()).unwrap_or_default(), width, levels: Vec::new(), bottom_free: false, area: None, further: false }
     };
     let list = terminals(prj, strip);
     let on: Vec<Option<u64>> = (0..list.len()).map(|i| base_of(prj, &list, i)).collect();
+    let covered = areas::covered(prj, strip, &list);
     let mut out: Vec<Element> = Vec::new();
     // The terminal at the bottom of each block of `out`.
     let mut bases: Vec<u64> = Vec::new();
@@ -1116,7 +1152,7 @@ fn terminal_blocks(prj: &Project, strip: &str) -> (Vec<Element>, Vec<u64>) {
     for (t, _) in list.iter().zip(&on).filter(|(_, b)| b.is_none()) {
         let symbol = &prj.pages[t.page].symbols[t.sym];
         max = max.max(t.label.parse().unwrap_or(0));
-        let part = part_of_terminal(prj, symbol);
+        let part = part_outside_areas(prj, symbol);
         bases.push(t.id);
         if t.level > 1 {
             let mut block = element(ElementKind::Terminal(t.label.clone()), part);
@@ -1142,11 +1178,33 @@ fn terminal_blocks(prj: &Project, strip: &str) -> (Vec<Element>, Vec<u64>) {
             }
         }
     }
+    parts_of_areas(prj, &covered, &bases, &mut out);
     let spares = prj.strips.get(strip).map(|d| d.spares).unwrap_or(0);
     for i in 1..=spares {
         out.push(element(ElementKind::Spare((max + i).to_string()), terminal_part(prj, strip, false)));
     }
     (out, bases)
+}
+
+/// Gives the blocks `out`, whose lowest terminals are `bases`, the parts of their areas. A part of several terminals is
+/// one device over its blocks, which share its width.
+fn parts_of_areas(prj: &Project, covered: &std::collections::HashMap<u64, areas::Covered>, bases: &[u64], out: &mut [Element]) {
+    if covered.is_empty() {
+        return;
+    }
+    for (e, c) in out.iter_mut().zip(bases).filter_map(|(e, id)| Some((e, covered.get(id)?))) {
+        (e.area, e.width) = (Some(c.main), TERMINAL_WIDTH);
+        e.part.clone_from(&c.part);
+    }
+    let mains: std::collections::BTreeSet<u64> = out.iter().filter(|e| !e.part.is_empty()).filter_map(|e| e.area).collect();
+    for main in mains {
+        let mut of: Vec<&mut Element> = out.iter_mut().filter(|e| e.area == Some(main) && !e.part.is_empty()).collect();
+        let width = part_by_number(prj, &of[0].part).and_then(|p| p.size()).map_or(TERMINAL_WIDTH * of.len() as f32, |s| s[0]);
+        let share = width / of.len() as f32;
+        for (i, e) in of.iter_mut().enumerate() {
+            (e.width, e.further) = (share, i > 0);
+        }
+    }
 }
 
 /// Why a jumper cannot be fitted as planned.
@@ -1361,8 +1419,10 @@ pub fn level_findings(prj: &Project, strip: &str) -> Vec<(String, Vec<u64>)> {
         let ElementKind::Terminal(label) = &e.kind else { continue };
         let block = || list.iter().filter(|t| e.designations().contains(&t.key.as_str())).map(|t| t.id).collect::<Vec<_>>();
         let top = e.levels.iter().map(|(l, _)| *l).max().unwrap_or(1);
-        let has = part_by_number(prj, &e.part).map_or(1, |p| part_levels(&p));
-        if top > has {
+        let own = |p: &Part| if e.area.is_some() { areas::templates(p).min(usize::from(u8::MAX)) as u8 } else { part_levels(p) };
+        let has = part_by_number(prj, &e.part).map_or(1, |p| own(&p));
+        // A block the part of its area has no template for is named by the findings of the areas.
+        if top > has && (e.area.is_none() || !e.part.is_empty()) {
             v.push((tr_fmt!("{}: terminal {} uses {} levels, its part {} has {}", strip, label, top, e.part, has), block()));
         }
         let mut taken: Vec<u8> = if e.bottom_free { Vec::new() } else { vec![1] };
@@ -1397,6 +1457,7 @@ pub fn level_findings(prj: &Project, strip: &str) -> Vec<(String, Vec<u64>)> {
             v.push((tr_fmt!("{}: terminal {} does not stand next to its block {}", strip, t.key, list[b].key), vec![t.id, list[b].id]));
         }
     }
+    v.extend(areas::findings(prj, strip));
     v
 }
 
@@ -1678,7 +1739,7 @@ fn undrawn_panel_terminals(prj: &Project, tag: &str, number: &str, layout: &[Ele
 
 /// How many terminals of strip `tag` with the blocks `layout` have the part `number`.
 fn uses(prj: &Project, tag: &str, number: &str, layout: &[Element]) -> usize {
-    layout.iter().filter(|e| matches!(e.kind, ElementKind::Terminal(_) | ElementKind::Spare(_)) && e.part == number).count() + undrawn_panel_terminals(prj, tag, number, layout)
+    layout.iter().filter(|e| matches!(e.kind, ElementKind::Terminal(_) | ElementKind::Spare(_)) && e.area.is_none() && e.part == number).count() + undrawn_panel_terminals(prj, tag, number, layout)
 }
 
 /// The parts a device is made of and how many of each, as the bill of materials counts
@@ -1693,7 +1754,7 @@ pub fn device_parts(prj: &Project, tag: &str, strip: bool, physical: &dyn Fn(&st
 /// [`device_parts`] with the id of the part reference each comes from, 0 for the end brackets,
 /// end plates and jumpers of a terminal strip.
 pub fn device_part_rows(prj: &Project, tag: &str, strip: bool, physical: &dyn Fn(&str) -> bool) -> Vec<(u64, String, f32)> {
-    let Some(data) = prj.devices.get(tag) else { return Vec::new() };
+    let rows = prj.devices.get(tag).map(|d| d.parts.as_slice()).unwrap_or_default();
     let mut out: Vec<(u64, String, f32)> = Vec::new();
     let layout = if strip { strip_layout(prj, tag) } else { Vec::new() };
     let jumpers = if strip { strip_jumpers(prj, tag) } else { Vec::new() };
@@ -1703,7 +1764,10 @@ pub fn device_part_rows(prj: &Project, tag: &str, strip: bool, physical: &dyn Fn
         out.push((0, j.part.clone(), j.length / 1000.0));
     }
     out.extend(accessories.iter().map(|p| (0, p.to_string(), 1.0)));
-    for r in data.parts.iter().filter(|r| r.quantity() > 0) {
+    // The parts of the areas, one each.
+    let of_areas = layout.iter().filter(|e| e.area.is_some() && !e.further && !e.part.is_empty() && !physical(&e.part));
+    out.extend(of_areas.map(|e| (0, e.part.clone(), 1.0)));
+    for r in rows.iter().filter(|r| r.quantity() > 0) {
         if !r.total && physical(&r.number) {
             continue;
         }
@@ -1735,7 +1799,7 @@ pub fn unused_terminal_parts(prj: &Project, tag: &str) -> Vec<(u64, String)> {
         return Vec::new();
     }
     let rows = device_part_rows(prj, tag, true, &|_| false);
-    data.parts.iter().filter(counted).filter(|r| !rows.iter().any(|(_, part, _)| *part == r.number)).map(|r| (r.id, r.number.clone())).collect()
+    data.parts.iter().filter(counted).filter(|r| !rows.iter().any(|(row, part, _)| *row == r.id && *part == r.number)).map(|r| (r.id, r.number.clone())).collect()
 }
 
 /// Whether an item stands for device `tag` as a whole, not for one terminal or one of its parts.
@@ -1796,7 +1860,8 @@ pub fn parts_in(prj: &Project, e: &crate::model::panel::Enclosure, tag: &str) ->
     let parts = device_part_rows(prj, tag, true, &|_| false)
         .into_iter()
         .map(|(row, part, qty)| {
-            let share = share(Some(&part)).filter(|_| row != 0).unwrap_or(rest);
+            let of_area = layout.iter().any(|b| b.area.is_some() && b.part == part);
+            let share = share(Some(&part)).filter(|_| row != 0 || of_area).unwrap_or(rest);
             (part, qty * share)
         })
         .filter(|(_, qty)| *qty > 0.0)

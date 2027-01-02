@@ -586,3 +586,78 @@ fn cables_are_grouped_by_the_structure_of_their_tags() {
     at.sort_by_key(|a| a.1);
     assert_eq!(at, [("1:=A1+L1".to_string(), 0), ("1:=A1+L2".to_string(), 1), ("1:".to_string(), 2)]);
 }
+
+/// F06.7: every connection stands under its source and target, its potential, class, cable and page.
+#[test]
+fn connections_are_grouped_by_what_they_are() {
+    let mut prj = sample::demo_project();
+    let (page, wire) = prj.pages.iter().enumerate().find_map(|(i, p)| p.wires.first().map(|w| (i, w.id))).unwrap();
+    prj.pages[page].wires.iter_mut().find(|w| w.id == wire).unwrap().class = "Safety".into();
+    let (an, idx) = (Analysis::build(&prj), Index::build(&prj));
+    let units = wire_units(&prj, &an);
+    for (name, of) in [
+        ("connections_by_device", (|u| &u.source) as fn(&WireUnit) -> &String),
+        ("connections_by_potential", |u| &u.potential),
+        ("connections_by_class", |u| &u.class),
+        ("connections_by_cable", |u| &u.cable),
+        ("connections_by_page", |u| &u.page),
+    ] {
+        let def = view(name);
+        let found = rows_in(&prj, &idx, Some(&an), &def).unwrap();
+        assert!(found.error.is_none(), "{name}: {:?}", found.error);
+        assert_eq!(found.rows.len(), units.len(), "{name}");
+        let root = tree(&prj, &def, &found, &ViewParams::default()).unwrap();
+        assert_eq!(root.count, units.len(), "{name}");
+        assert!(root.children.iter().any(|c| c.title != tr("(none)")), "{name} groups");
+        for (row, unit) in found.rows.iter().zip(&units) {
+            assert_eq!(&row.keys[0], std::slice::from_ref(of(unit)), "{name}");
+        }
+    }
+    // What a unit shows is what the connection list gives for the same wires.
+    let c = an.connections.iter().find(|c| !c.wires.is_empty() && !c.potential.is_empty()).unwrap();
+    let unit = units.iter().find(|u| u.wires.contains(&c.wires[0])).unwrap();
+    assert_eq!(unit.potential, c.potential);
+}
+
+/// F06.8: a connection planned and not drawn is listed under its devices.
+#[test]
+fn unplaced_connections_are_listed_too() {
+    let mut prj = sample::demo_project();
+    let drawn = wire_units(&prj, &Analysis::build(&prj)).len();
+    let pins = |tag: &str| prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.tag == tag).map(|s| s.id).unwrap();
+    let tags: Vec<String> = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.sym == "lamp").map(|s| s.tag.clone()).collect();
+    let (a, b) = (pins(&tags[0]), pins(&tags[1]));
+    use openecraft_core::model::connection::PinKey;
+    prj.pages[0].conn_defs.push(ConnDef { id: 999_999, from: Some(PinKey(a, 0)), to: Some(PinKey(b, 1)), number: "U1".into(), ..Default::default() });
+    let units = wire_units(&prj, &Analysis::build(&prj));
+    assert_eq!(units.len(), drawn + 1);
+    let u = units.iter().find(|u| u.plan != 0).unwrap();
+    assert_eq!((u.id(), u.number.as_str(), u.source.as_str(), u.target.as_str()), (999_999, "U1", tags[0].as_str(), tags[1].as_str()));
+}
+
+/// Pages of two structures with the same name are two groups.
+#[test]
+fn connections_of_pages_named_alike_stand_apart() {
+    let mut prj = sample::demo_project();
+    let wired: Vec<usize> = (0..prj.pages.len()).filter(|&i| !prj.pages[i].wires.is_empty()).take(2).collect();
+    for (&i, location) in wired.iter().zip(["S1", "S2"]) {
+        prj.pages[i].name = "77".into();
+        prj.pages[i].location = location.into();
+    }
+    let an = Analysis::build(&prj);
+    let pages: BTreeSet<String> = wire_units(&prj, &an).into_iter().filter(|u| wired.contains(&u.wires[0].0)).map(|u| u.page).collect();
+    assert_eq!(pages, wired.iter().map(|&i| prj.page_full_name(&prj.pages[i])).collect());
+    assert_eq!(pages.len(), 2);
+}
+
+#[test]
+fn a_page_filter_limits_the_pages_but_not_the_one_open() {
+    let prj = sample::demo_project();
+    let def = view("pages");
+    let all = rows(&prj, &Index::build(&prj), &def).unwrap();
+    let kept = BTreeSet::from([prj.pages[1].id]);
+    let shown = |current: Option<Object>| tree(&prj, &def, &all, &ViewParams { pages: Some(&kept), current, ..Default::default() }).unwrap().count;
+    assert_eq!(shown(None), 1);
+    assert_eq!(shown(Some(Object::Page(prj.pages[0].id))), 2);
+    assert_eq!(shown(Some(Object::Page(prj.pages[1].id))), 1);
+}

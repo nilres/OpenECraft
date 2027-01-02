@@ -16,7 +16,7 @@ use openecraft_core::properties::Object;
 use openecraft_core::model::connection::ConnectionKey;
 use openecraft_core::model::line::{Shield, ShieldExtent};
 use openecraft_core::netlist::{self, Connection};
-use openecraft_core::{ops, structure};
+use openecraft_core::ops;
 use serde_json::{json, Value};
 use openecraft_view::ViewParams;
 use std::sync::Arc;
@@ -185,7 +185,7 @@ impl CablesPane {
                             }
                             let pages = &prj.pages;
                             let mut link = |ui: &mut egui::Ui, (core, pi, wid): &(String, usize, u64)| {
-                                if ui.link(tr_fmt!("{}  ›  page {}", core, structure::page_full_name(&pages[*pi]))).clicked() {
+                                if ui.link(tr_fmt!("{}  ›  page {}", core, prj.page_full_name(&pages[*pi]))).clicked() {
                                     out.jump = Some((*pi, *wid));
                                 }
                             };
@@ -223,7 +223,7 @@ impl CablesPane {
                             let defs = defs.get_or_init(|| pages.iter().enumerate().flat_map(|(pi, pg)| pg.cable_defs.iter().map(move |d| (d.cable.as_str(), pi, d.id))).collect());
                             for (_, pi, id) in defs.iter().filter(|d| d.0 == c.tag) {
                                 let menu = row_menu::begin(ui, ("definition", id));
-                                let page = structure::page_full_name(&pages[*pi]);
+                                let page = prj.page_full_name(&pages[*pi]);
                                 if ui.link(tr_fmt!("Cable definition on page {}", page)).offered(tr("Show")).clicked() {
                                     out.jump = Some((*pi, *id));
                                 }

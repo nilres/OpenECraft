@@ -13,7 +13,7 @@ el turco, el griego o el cirílico, se escriben con un subconjunto incrustado de
 Ubuntu, de modo que se pueden buscar y copiar, si se desea escalado a un formato de papel con margen (opciones de exportación
 `paper` y `margin`, p. ej. un proyecto A3 en A4; los comentarios se leen de vuelta en su lugar), con enlaces que se
 abren con el zoom elegido (`zoom`: `page` o un porcentaje) y marcadores según el árbol de páginas o por tipo de página
-(`bookmarks`), si se desea de solo lectura
+(`bookmarks`) con un texto a su elección (`bookmark_text`, p. ej. `{sheet} {page.description}`), si se desea de solo lectura
 (`read_only`: los lectores rechazan cambios y comentarios, una regla y no un cerrojo) o con una contraseña para abrirlo
 (`password`: cifrado con AES-256; un perfil de exportación guardado nunca la conserva) o para la
 vista rápida en la web (`fast_web_view`: un lector muestra las páginas de un archivo en un servidor web antes de cargarlo
@@ -77,6 +77,12 @@ proyecto con un nombre (*Guardar*), los vuelve a tomar de la lista y los elimina
 perfiles en *Perfiles de exportación del proyecto* y la línea de comandos ejecuta uno con
 `export --profile Customer --path plan.pdf`. Un perfil solo nombra una página si se indica otra distinta de la abierta;
 una página vacía significa todas las páginas. Una contraseña nunca se guarda.
+
+Los archivos que nombran los enlaces del proyecto acompañan a la exportación *Documento PDF con sus documentos enlazados (ZIP)*
+(`pdf_documents`): el PDF y junto a él una carpeta `documents` con los archivos recopilados en el proyecto
+(`collect_referenced_files`), a los que llevan los enlaces de los textos; los archivos del disco no se leen. Si hay archivos
+enlazados sin recopilar, la exportación los nombra y no crea ningún archivo; con `skip_missing` los omite y dice cuáles. Una
+contraseña protege el PDF, no los documentos que están junto a él.
 
 **Un dibujo en la página abierta** (*Insertar › Gráficos › DXF / DWG…*): un archivo DXF o DWG
 se coloca como una imagen, con el siguiente clic. Un diálogo muestra primero su tamaño y toma
@@ -304,6 +310,44 @@ hoja (`M 1:50`), si no 1 : 50, o `plan_scale`. Las paredes oblicuas reciben esqu
 Una puerta o pared dibujada hasta a un milímetro de su pared se coloca sobre ella. El
 diálogo de la importación dice cuántas hojas son planos y cuántas salas, puertas y
 aparatos contiene cada una.
+
+## Proyectos de otros programas CAD
+
+Los proyectos de estos programas se abren como proyectos propios: *Archivo › Importar ›
+Importar proyecto de otro programa…*, *Archivo › Abrir* o `import_project` en la línea de
+comandos. El archivo se lee directamente; no se necesita el otro programa.
+
+| Programa | Archivos |
+| --- | --- |
+| EPLAN Electric P8 | copia de seguridad del proyecto (`.zw1`), archivo de exportación (`.epdz`), exportación AutomationML (`.aml`), exportación del proyecto con sus bibliotecas de símbolos (`.epj` y las carpetas `.sdb` en un archivo ZIP) |
+| WSCAD | copia de seguridad del proyecto (`.wsPRAX`), carpeta del proyecto (archivo ZIP), una sola página como dibujo (`.wsELD`, `.wsCBD` y otros) |
+| AutoCAD Electrical | el archivo de proyecto con sus dibujos (`.wdp` y `.dwg` en un archivo ZIP) |
+| SEE Electrical | proyecto (`.sep`) |
+| sPlan 8 | dibujo (`.spl8`) |
+| QElectroTech | proyecto (`.qet`, `.qetz`), elemento (`.elmt`), varios elementos (archivo ZIP) |
+| KiCad | esquema (`.kicad_sch`), la carpeta del proyecto con todas sus hojas (archivo ZIP) |
+| FluidSIM | circuito (`.circ`), varios circuitos de una instalación (archivo ZIP) |
+| TIA Portal | tablas de variables PLC (`.xlsx`, `.xml`) y bloques en KOP y FUP (`.xml`), un archivo o un archivo ZIP |
+
+Las páginas llegan con sus símbolos, hilos, potenciales, puntos de interrupción, bornes,
+cables, direcciones PLC y artículos, en la medida en que el archivo los contiene. Los
+símbolos que el programa no tiene pasan a ser símbolos del proyecto con el dibujo del
+origen.
+
+**Qué está conectado.** Una conexión viene de lo que dice el archivo: de su lista de
+conexiones si la tiene, si no, del dibujo según las reglas del programa del que procede.
+Si con eso queda abierto, no se une nada, y el mensaje tras la importación lo dice: un hilo
+que falta se ve, uno falso no. El mensaje nombra todo lo que el proyecto no contiene como
+el origen, con los lugares: lo que falta, lo que es solo dibujo, lo que no estaba claro.
+`openecraft-cli import_project` escribe la misma lista.
+
+**TIA Portal.** Las variables y los bloques pasan a ser el programa PLC del proyecto. El
+mensaje nombra los segmentos que el programa no puede contener.
+
+```bash
+openecraft-cli -p plant.oec import_project --path backup.zw1
+openecraft-cli -p board.oec import_project --path kicad-project.zip
+```
 
 ## Proyectos de una exportación de EPLAN
 
