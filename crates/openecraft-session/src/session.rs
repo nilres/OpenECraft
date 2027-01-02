@@ -2383,7 +2383,7 @@ impl Session {
         let saved = !self.dirty();
         self.rebase(|p| {
             let mut p = p.clone();
-            p.info.id.clone_from(&id);
+            p.set_id(id.clone());
             p
         });
         if saved {
