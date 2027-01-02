@@ -79,6 +79,24 @@ struct Found<'a> {
     fits_along: bool,
 }
 
+impl Found<'_> {
+    /// Takes another hole at the same place in, so that the bolts of both go through.
+    fn join(&mut self, other: &Found) {
+        let ends = |h: &BarHole| {
+            let half = h.slot.max(h.diameter) / 2.0;
+            (h.at - half, h.at + half)
+        };
+        let ((a0, a1), (b0, b1)) = (ends(&self.hole), ends(&other.hole));
+        self.copies |= other.copies;
+        if b0 >= a0 - SAME && b1 <= a1 + SAME {
+            return;
+        }
+        let (start, end) = (a0.min(b0), a1.max(b1));
+        (self.hole.at, self.hole.slot) = ((start + end) / 2.0, end - start);
+        self.room = [self.room[0].min(other.room[0]), self.room[1].min(other.room[1])];
+    }
+}
+
 /// The own holes of the placed bars by enclosure, for the enclosures with a bar that takes holes over: made once for all
 /// bars that are asked about.
 pub struct Neighbours<'a> {
@@ -119,13 +137,16 @@ impl<'a> Neighbours<'a> {
         // The largest of several holes at one place first: it lets all their bolts through.
         found.sort_by(|a, b| b.hole.diameter.total_cmp(&a.hole.diameter).then(a.hole.segment.cmp(&b.hole.segment)).then(a.hole.at.total_cmp(&b.hole.at)).then(a.hole.across.total_cmp(&b.hole.across)));
         let own = own_holes(bar, self.rules);
-        let (mut taken, mut refused): (Vec<Found>, Vec<Found>) = Default::default();
+        let mut joined: Vec<Found> = Vec::new();
         for f in found {
-            if own.iter().any(|o| same_place(o, &f.hole)) {
-                continue;
+            match joined.iter_mut().find(|j| j.fits_along && f.fits_along && same_place(&j.hole, &f.hole)) {
+                Some(j) => j.join(&f),
+                None => joined.push(f),
             }
-            if let Some(t) = taken.iter_mut().find(|t| same_place(&t.hole, &f.hole)) {
-                t.copies |= f.copies;
+        }
+        let (mut taken, mut refused): (Vec<Found>, Vec<Found>) = Default::default();
+        for f in joined {
+            if own.iter().any(|o| same_place(o, &f.hole)) {
                 continue;
             }
             if refused.iter().any(|r| r.from == f.from && same_place(&r.hole, &f.hole)) {

@@ -97,6 +97,22 @@ fn a_slot_is_taken_over_along_the_bar_only() {
 }
 
 #[test]
+fn a_slot_and_a_round_hole_at_one_place_become_a_slot_for_both() {
+    // The round one in a further bar on the other side.
+    let slot = BarHole { slot: 20.0, ..hole(0, 50.0, 0.0, 9.0) };
+    let back = CopperBar { holes: vec![hole(0, 30.0, 0.0, 11.0)], ..bar(3, "BACK", 200.0, [120.0, 300.0, 12.5]) };
+    let mut prj = project(vec![main_bar(vec![slot]), tap([120.0, 300.0, 7.5]), back]);
+    let holes = |prj: &Project| inherited_drilling(prj, &prj.layout.manufacturing.bars[1]).holes.iter().map(|h| (h.hole.at, h.hole.diameter, h.hole.slot)).collect::<Vec<_>>();
+    assert_eq!(holes(&prj), [(30.0, 11.0, 20.0)]);
+    // A slot across the bar cannot become part of it: it is told.
+    let bars = &mut prj.layout.manufacturing.bars;
+    bars[0].place.as_mut().unwrap().at = [150.0, 250.0, 2.5];
+    (bars[0].place.as_mut().unwrap().along, bars[0].place.as_mut().unwrap().across) = ([0.0, 1.0, 0.0], [1.0, 0.0, 0.0]);
+    assert_eq!(holes(&prj), [(30.0, 11.0, 0.0)]);
+    assert_eq!(problems(&prj), ["Copper bar TAP: slot 9 x 20 mm of copper bar MAIN is not taken over, it does not run along the bar (segment 1, 30 mm)"]);
+}
+
+#[test]
 fn a_hole_behind_a_bend_lies_on_the_flat_bar_where_it_is_drilled() {
     let prj = bent(62.5);
     // 62.5 mm from the outside of the first leg, which lies on the plate.
