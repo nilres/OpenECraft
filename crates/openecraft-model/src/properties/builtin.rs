@@ -66,6 +66,9 @@ const SEARCH_DIRECTIONS: &[&str] = &["Left", "Right", "Up", "Down"];
 const PLC_SCHEMES: &[&str] = &["siemens", "iec", "rockwell"];
 /// Sides of the lead; beside a horizontal one left is above it and right below it.
 const PIN_LABEL_SIDES: &[&str] = &["Left", "Right"];
+/// The values of the syntax rules of device tags, read by `tag_syntax`.
+const TAG_CHARACTERS: &[&str] = &["Digits only", "Capitals and digits", "Letters and digits"];
+const TAG_PREFIX_DIGITS: &[&str] = &["Forbidden", "Required"];
 const FIELDBUS: &[&str] = &["PROFINET", "PROFIBUS DP", "EtherCAT", "EtherNet/IP", "Modbus TCP", "Modbus RTU", "CANopen", "DeviceNet", "IO-Link", "AS-Interface", "KNX"];
 
 pub(super) const ROWS: &[Row] = &[
@@ -679,4 +682,10 @@ pub(super) const ROWS: &[Row] = &[
     // F10.9 (E-10-092): what target tracking takes as a target, and the address scheme of new stations.
     r("project.plc_targets_alike", tr_const!("Target tracking treats sensors and actuators alike"), Project, General, Bool, "").setting(),
     r("project.plc_scheme", tr_const!("Address scheme of new PLC stations"), Project, General, Choice, "").of(PLC_SCHEMES).setting(),
+    // The syntax rules of device tags (F04.6, `tag_syntax`).
+    r("project.tag_identifier_characters", tr_const!("Identifier characters in tags"), Project, General, Choice, "").of(TAG_CHARACTERS).setting(),
+    r("project.tag_letter_characters", tr_const!("Letter characters in tags"), Project, General, Choice, "").of(TAG_CHARACTERS).setting(),
+    r("project.tag_counter_characters", tr_const!("Counter characters in tags"), Project, General, Choice, "").of(TAG_CHARACTERS).setting(),
+    r("project.tag_prefix_digits", tr_const!("Digits before the letters of tags"), Project, General, Choice, "").of(TAG_PREFIX_DIGITS).setting(),
+    r("project.tag_special_characters", tr_const!("Further characters allowed in tags"), Project, General, Text, "").setting(),
 ];

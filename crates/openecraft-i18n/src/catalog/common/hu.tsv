@@ -309,6 +309,7 @@ Function definitions	Funkciódefiníciók
 Function template	Funkciósablon
 Function test	Működéspróba
 Function text	Funkciószöveg
+Functional assignment (==)	Funkcionális hozzárendelés (==)
 Functional safety	Funkcionális biztonság
 Functions	Funkciók
 Fuse	Biztosító
@@ -360,6 +361,7 @@ Inspector	Ellenőr
 Install	Telepítés
 Installation	Felállítás
 Installation site	Telepítési hely
+Installation site (++)	Telepítési hely (++)
 Installer	Kivitelező
 Insulating floors and walls (kΩ)	Szigetelő padlók és falak (kΩ)
 Insulation	Szigetelés
@@ -625,6 +627,7 @@ Orientation	Tájolás
 Origin	Eredet
 Other	Egyéb
 Other aspect	Egyéb aspektus
+Other aspect (#)	Egyéb aspektus (#)
 Outer diameter	Külső átmérő
 Outline	Körvonal
 Output	Kimenet

@@ -821,7 +821,6 @@ Function of the page	Функциональное назначение лист�
 Function text shown	Отображаемый текст функции
 Function, installation site and location	Функциональное назначение, объект установки и место установки
 Functional assignment	Функциональная принадлежность
-Functional assignment (==)	Функциональная принадлежность (==)
 Functional bonding	Функциональное уравнивание потенциалов
 Furniture is at least 10 mm wide, deep and high	Мебель имеет ширину, глубину и высоту не менее 10 mm
 Furniture stands between the floor and the ceiling at {} mm	Мебель стоит между полом и потолком на {} mm
@@ -1023,7 +1022,6 @@ Installation devices	Электроустановочные изделия
 Installation method	Способ прокладки
 Installation of {}	Электроустановка {}
 Installation plan (IEC 60617-11)	План электроустановки (IEC 60617-11)
-Installation site (++)	Установка (++)
 Installation site and location	Объект установки и место установки
 Installation site of the page	Объект установки листа
 Installation switch	Электроустановочный выключатель
@@ -1520,7 +1518,6 @@ Optocoupler	Оптрон
 Order numbers	Номера для заказа
 Order status	Статус заказа
 Ordered	Заказано
-Other aspect (#)	Прочий аспект (#)
 Other bus device	Прочий абонент шины
 Other module	Прочий модуль
 Other properties	Прочие свойства

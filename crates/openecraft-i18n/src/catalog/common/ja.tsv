@@ -300,6 +300,7 @@ Function definitions	機能定義
 Function template	機能テンプレート
 Function test	動作試験
 Function text	機能テキスト
+Functional assignment (==)	機能割り当て (==)
 Functional safety	機能安全
 Functions	機能
 Fuse	ヒューズ
@@ -351,6 +352,7 @@ Inspector	点検者
 Install	インストール
 Installation	設置方法
 Installation site	設置場所
+Installation site (++)	設置場所 (++)
 Installer	施工者
 Insulating floors and walls (kΩ)	絶縁性の床と壁 (kΩ)
 Insulation	絶縁
@@ -614,6 +616,7 @@ Orientation	向き
 Origin	発生元
 Other	その他
 Other aspect	その他のアスペクト
+Other aspect (#)	その他のアスペクト (#)
 Outer diameter	外径
 Outline	輪郭
 Output	出力

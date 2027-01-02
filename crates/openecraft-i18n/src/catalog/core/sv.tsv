@@ -824,7 +824,6 @@ Function of the page	Sidans funktion
 Function text shown	Visad funktionstext
 Function, installation site and location	Funktion, uppställningsplats och placering
 Functional assignment	Funktionell tillordning
-Functional assignment (==)	Funktionell tillordning (==)
 Functional bonding	Funktionspotentialutjämning
 Furniture is at least 10 mm wide, deep and high	Möbler är minst 10 mm breda, djupa och höga
 Furniture stands between the floor and the ceiling at {} mm	Möbler står mellan golvet och taket på {} mm
@@ -1026,7 +1025,6 @@ Installation devices	Installationsapparater
 Installation method	Förläggningssätt
 Installation of {}	Installation av {}
 Installation plan (IEC 60617-11)	Installationsritning (IEC 60617-11)
-Installation site (++)	Uppställningsplats (++)
 Installation site and location	Uppställningsplats och placering
 Installation site of the page	Sidans uppställningsplats
 Installation switch	Installationsströmställare
@@ -1523,7 +1521,6 @@ Optocoupler	Optokopplare
 Order numbers	Beställningsnummer
 Order status	Beställningsstatus
 Ordered	Beställd
-Other aspect (#)	Annan aspekt (#)
 Other bus device	Annan bussenhet
 Other module	Annan modul
 Other properties	Övriga egenskaper

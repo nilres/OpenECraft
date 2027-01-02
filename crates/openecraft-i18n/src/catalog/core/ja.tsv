@@ -785,7 +785,6 @@ Function of the page	ページの機能
 Function text shown	表示される機能テキスト
 Function, installation site and location	機能、設置場所、取付場所
 Functional assignment	機能割り当て
-Functional assignment (==)	機能割り当て (==)
 Functional bonding	機能等電位ボンディング
 Furniture is at least 10 mm wide, deep and high	家具は幅、奥行き、高さが10 mm以上です
 Furniture stands between the floor and the ceiling at {} mm	家具は床と天井の間、{} mm の高さに置かれます
@@ -983,7 +982,6 @@ Installation device	設置機器
 Installation devices	設置機器
 Installation method	敷設方法
 Installation plan (IEC 60617-11)	屋内配線図 (IEC 60617-11)
-Installation site (++)	設置場所 (++)
 Installation site and location	設置場所と取付場所
 Installation site of the page	ページの設置場所
 Installation switch	屋内配線用スイッチ
@@ -1455,7 +1453,6 @@ Optocoupler	フォトカプラー
 Order numbers	注文番号
 Order status	発注状況
 Ordered	発注済み
-Other aspect (#)	その他のアスペクト (#)
 Other bus device	その他のバス機器
 Other module	その他のモジュール
 Other properties	その他のプロパティ

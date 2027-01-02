@@ -444,6 +444,16 @@ après la dernière page n'a alors pas encore de correspondant. Les points
 d'interruption sans correspondant et les symboles non définis sont signalés par la
 vérification *Appareils et points de connexion*.
 
+**Syntaxe des repères d'appareil** (`tag_syntax`). Des paramètres fixent les caractères
+des identifiants de structure, des lettres et du compteur d'un repère, si des chiffres précèdent les lettres, et
+les autres caractères autorisés (`project.tag_identifier_characters`, `project.tag_letter_characters`, `project.tag_counter_characters`,
+`project.tag_prefix_digits`, `project.tag_special_characters`).
+Un repère saisi qui ne les respecte pas est signalé partie par partie sous son champ et repris quand même ; la
+vérification liste ceux qui existent. Sans paramètre, rien n'est vérifié.
+*Parties du repère…* à côté du champ ouvre une boîte de dialogue avec un champ par partie : les identifiants de
+structure et, pour l'appareil et les appareils supérieurs, les chiffres, les lettres, le compteur et le sous-compteur. Ce qui ne
+respecte pas les règles est indiqué sur la ligne de sa partie. Les scripts changent des parties avec `change_tag_parts`.
+
 **Normes** (vérification `standards`) : un projet peut chercher ses cadres, cartouches,
 formulaires, schémas et définitions de rapport, macros 3D, modèles de page, sa table de styles de tracé, ses tables de
 remplacement globales, schémas de repérage, schémas d'importation et profils d'exportation dans une liste ordonnée de normes placées

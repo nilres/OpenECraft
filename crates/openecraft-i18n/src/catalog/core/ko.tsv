@@ -783,7 +783,6 @@ Function of the page	페이지 기능
 Function text shown	표시되는 기능 텍스트
 Function, installation site and location	기능, 설치 장소 및 위치
 Functional assignment	기능 할당
-Functional assignment (==)	기능 할당(==)
 Functional bonding	기능 등전위 본딩
 Furniture is at least 10 mm wide, deep and high	가구의 너비, 깊이, 높이는 최소 10 mm입니다
 Furniture stands between the floor and the ceiling at {} mm	가구는 바닥과 천장 사이 {} mm에 놓입니다
@@ -981,7 +980,6 @@ Installation device	설치 장치
 Installation devices	설치 장치
 Installation method	포설 방법
 Installation plan (IEC 60617-11)	옥내 배선도(IEC 60617-11)
-Installation site (++)	설치 장소 (++)
 Installation site and location	설치 장소 및 위치
 Installation site of the page	페이지의 설치 장소
 Installation switch	옥내 배선 스위치
@@ -1441,7 +1439,6 @@ Optocoupler	포토커플러
 Order numbers	주문 번호
 Order status	주문 상태
 Ordered	주문됨
-Other aspect (#)	기타 측면(#)
 Other bus device	기타 버스 장치
 Other module	기타 모듈
 Other properties	기타 속성

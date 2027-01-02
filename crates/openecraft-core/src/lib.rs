@@ -60,6 +60,7 @@ pub use openecraft_design::{
     structure_boxes,
     structure_edit,
     symbol_inputs,
+    tag_form,
     tracking,
     wirenum,
 };
@@ -103,6 +104,8 @@ pub use openecraft_model::{
     structure,
     symbols,
     symlib,
+    tag_parts,
+    tag_syntax,
     text,
     text_sizes,
     translation,

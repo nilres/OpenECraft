@@ -139,3 +139,16 @@ fn the_menus_of_a_minimized_ribbon_open_and_stay() {
     ribbon_frame(&mut app, &ctx, width, Vec::new());
     assert!(!egui::Popup::is_any_open(&ctx) && app.ribbon.tips.is_none());
 }
+
+/// The panel buttons at the right end of the tab row took the clicks on the last tab of a narrow window.
+#[test]
+fn no_button_lies_over_the_tabs_of_a_narrow_window() {
+    for width in [900.0, 950.0, 1000.0, 1100.0, 1300.0] {
+        let (mut app, ctx) = app(Vec::new());
+        app.workspace = Workspace::Panel;
+        app.ribbon.tab = TabId::Home;
+        app.shell.ribbon_minimized = true;
+        click(&mut app, &ctx, width, tr(ribbon::tab(TabId::LayoutSpace).title));
+        assert_eq!(app.ribbon.tab, TabId::LayoutSpace, "the tab is clicked at {width}");
+    }
+}

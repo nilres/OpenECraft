@@ -90,6 +90,7 @@ pub mod integration_ui;
 pub mod languages_ui;
 pub mod lighting_ui;
 pub mod config_ui;
+pub mod tag_parts_ui;
 pub mod templates_ui;
 pub mod wizard_ui;
 pub mod drawing_ui;

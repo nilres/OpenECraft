@@ -1190,7 +1190,6 @@ Function of the page	Sivun toiminto
 Function text shown	Näytetty toimintoteksti
 Function, installation site and location	Toiminto, asennuspaikka ja sijainti
 Functional assignment	Toiminnallinen kohdistus
-Functional assignment (==)	Toiminnallinen kohdistus (==)
 Functional bonding	Toiminnallinen potentiaalintasaus
 Functions of a device	Laitteen toiminnot
 Functions placed	Sijoitetut toiminnot
@@ -1458,7 +1457,6 @@ Installation of {}	Asennus: {}
 Installation plan	Asennussuunnitelma
 Installation plan (IEC 60617-11)	Asennuskaavio (IEC 60617-11)
 Installation plan {}	Asennussuunnitelma {}
-Installation site (++)	Asennuspaikka (++)
 Installation site and location	Asennuspaikka ja sijainti
 Installation site of the page	Sivun asennuspaikka
 Installation switch	Asennuskytkin
@@ -2148,7 +2146,6 @@ Optocoupler	Optoerotin
 Order numbers	Tilausnumerot
 Order status	Tilauksen tila
 Ordered	Tilattu
-Other aspect (#)	Muu aspekti (#)
 Other bus device	Muu väylälaite
 Other module	Muu moduuli
 Other properties	Muut ominaisuudet

@@ -441,6 +441,16 @@ entrantes, sea cual sea su flecha, salvo si esa página tiene puntos de ambos se
 que sigue desde la última página aún no tiene contraparte. Los puntos de interrupción sin contraparte y los símbolos no definidos los
 notifica la comprobación *Dispositivos y puntos de conexión*.
 
+**Sintaxis de los identificadores de dispositivo** (`tag_syntax`). Unos ajustes fijan
+qué caracteres pueden tener los identificadores de estructura, las letras y el contador de un identificador, si hay
+cifras antes de las letras y qué otros caracteres se permiten (`project.tag_identifier_characters`, `project.tag_letter_characters`, `project.tag_counter_characters`,
+`project.tag_prefix_digits`, `project.tag_special_characters`).
+Un identificador escrito que los incumple se señala parte por parte bajo su campo y se acepta igualmente; la
+comprobación enumera los existentes. Sin ajustes no se comprueba nada.
+*Partes del identificador…* junto al campo abre un diálogo con un campo para cada parte: los identificadores de
+estructura y, para el dispositivo y los dispositivos superiores, las cifras, las letras, el contador y el subcontador. Lo que
+incumple las reglas se indica en la fila de su parte. Los scripts cambian partes con `change_tag_parts`.
+
 **Normas** (comprobación `standards`): un proyecto puede buscar sus marcos, cajetines,
 formularios, esquemas y definiciones de informe, macros 3D, plantillas de página, su tabla de estilos de trazado, tablas de
 sustitución globales, esquemas de marcado, esquemas de importación y perfiles de exportación en una lista ordenada de normas

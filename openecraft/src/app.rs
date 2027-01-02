@@ -84,6 +84,7 @@ mod integration_ui;
 mod languages_ui;
 mod machining_ui;
 mod config_ui;
+mod tag_parts_ui;
 mod templates_ui;
 mod transfer_ui;
 mod wizard_ui;
@@ -205,6 +206,8 @@ pub struct App {
     /// Rename device dialog: old tag and the tag entered.
     rename_device: Option<(String, String)>,
     rename_cable: Option<cable_rename::Draft>,
+    /// The dialog with the parts of a tag.
+    tag_parts: Option<tag_parts_ui::Draft>,
     /// The picker of Replace symbol, while it is open.
     replace_symbol: Option<replace_symbol::Picker>,
     /// The pane Bulk replace symbols.
@@ -780,6 +783,7 @@ impl App {
             report_filter: String::new(),
             rename_device: None,
             rename_cable: None,
+            tag_parts: None,
             replace_symbol: None,
             bulk_replace: Default::default(),
             format: None,
@@ -1726,6 +1730,7 @@ impl App {
     fn leave_project_state(&mut self) {
         self.drop_waiting();
         self.rename_cable = None;
+        self.tag_parts = None;
         self.replace_symbol = None;
         self.forms_ui.forget_typed(self.current);
         self.report_designer_ui.forget_project(self.current);
@@ -1766,6 +1771,7 @@ impl App {
         openecraft_ui::row_menu::close_all();
         self.drop_waiting();
         self.rename_cable = None;
+        self.tag_parts = None;
         self.replace_symbol = None;
         self.bulk_replace = Default::default();
         self.forms_ui.forget_typed(self.current);

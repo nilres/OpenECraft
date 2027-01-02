@@ -527,6 +527,7 @@ Capacitive sensor, 3-wire	Kapazitiver Sensor, 3-Leiter	Capteur capacitif, 3 fils
 Capacitor	Kondensator	Condensateur	Condensador
 Capacitor (NFPA)	Kondensator (NFPA)	Condensateur (NFPA)	Condensador (NFPA)
 Capacitor, polarized	Kondensator, gepolt	Condensateur polarisé	Condensador polarizado
+Capitals and digits	Großbuchstaben und Ziffern	Majuscules et chiffres	Mayúsculas y cifras
 Card supply	Kartenversorgung	Alimentation de carte	Alimentación de tarjeta
 Category tree of the part browser	Kategoriebaum der Artikelauswahl	Arborescence des catégories de l'explorateur d'articles	Árbol de categorías del explorador de artículos
 Ceiling	Decke	Plafond	Techo
@@ -735,10 +736,12 @@ Corner on page {} does not fit its wires: it needs one wire in each of its two d
 Corner radius (mm)	Eckenradius (mm)	Rayon d'angle (mm)	Radio de esquina (mm)
 Corridor	Korridor	Couloir	Pasillo
 Corrugated tube	Wellrohr	Gaine annelée	Tubo corrugado
+Counter characters in tags	Zähler im Kennzeichen: erlaubte Zeichen	Compteur des repères : caractères autorisés	Contador de los identificadores: caracteres permitidos
 Counter contact NC	Zählerkontakt Öffner	Contact NF de compteur	Contacto NC de contador
 Counter contact NC, cam operated	Zählerkontakt Öffner, nockenbetätigt	Contact NF de compteur, à came	Contacto NC de contador, accionado por leva
 Counter contact NO	Zählerkontakt Schließer	Contact NO de compteur	Contacto NA de contador
 Counter contact NO, cam operated	Zählerkontakt Schließer, nockenbetätigt	Contact NO de compteur, à came	Contacto NA de contador, accionado por leva
+Counter of the tag	Zähler des Kennzeichens	Compteur du repère	Contador del identificador
 Counter switch NC	Zählschalter Öffner	Commutateur de comptage NF	Interruptor de conteo NC
 Counter switch NO	Zählschalter Schließer	Commutateur de comptage NO	Interruptor de conteo NA
 Country of origin	Ursprungsland	Pays d'origine	País de origen
@@ -893,6 +896,10 @@ Digital input / output module	Digitalein-/-ausgabebaugruppe	Module d'entrées / 
 Digital input module	Digitaleingabebaugruppe	Module d'entrées TOR	Módulo de entradas digitales
 Digital input/output module	Digitalein-/-ausgabebaugruppe	Module d'entrées/sorties TOR	Módulo de entradas/salidas digitales
 Digital output module	Digitalausgabebaugruppe	Module de sorties TOR	Módulo de salidas digitales
+Digits are missing before the letters	Vor den Kennbuchstaben fehlen Ziffern	Il manque des chiffres avant les lettres	Faltan cifras antes de las letras
+Digits before the letters need letters after them	Nach den Ziffern vor den Kennbuchstaben fehlen die Kennbuchstaben	Les chiffres avant les lettres doivent être suivis de lettres	Las cifras antes de las letras necesitan letras después
+Digits before the letters of tags	Ziffern vor den Kennbuchstaben	Chiffres avant les lettres des repères	Cifras antes de las letras de los identificadores
+Digits only	Nur Ziffern	Chiffres seulement	Solo cifras
 Dimmer (installation)	Dimmer (Installation)	Variateur (installation)	Regulador (instalación)
 Diodes and LEDs	Dioden und LEDs	Diodes et LED	Diodos y LED
 Directional valve	Wegeventil	Distributeur	Válvula distribuidora
@@ -1158,6 +1165,7 @@ Foot switch NC	Fußschalter Öffner	Interrupteur à pédale NF	Interruptor de pe
 Foot switch NC (NFPA)	Fußschalter Öffner (NFPA)	Interrupteur à pied NF (NFPA)	Interruptor de pie NC (NFPA)
 Foot switch NO	Fußschalter Schließer	Interrupteur à pédale NO	Interruptor de pedal NA
 Foot switch NO (NFPA)	Fußschalter Schließer (NFPA)	Interrupteur à pied NO (NFPA)	Interruptor de pie NA (NFPA)
+Forbidden	Verboten	Interdit	Prohibido
 Force	Kraft	Force	Fuerza
 Foreign keys	Fremdschlüssel	Clés étrangères	Claves externas
 Fork terminal	Gabelkabelschuh	Cosse à fourche	Terminal de horquilla
@@ -1197,12 +1205,12 @@ Function of the page	Funktion der Seite	Fonction de la page	Función de la pági
 Function text shown	Angezeigter Funktionstext	Texte de fonction affiché	Texto de función mostrado
 Function, installation site and location	Funktion, Aufstellungsort und Ort	Fonction, lieu d'installation et emplacement	Función, lugar de instalación y ubicación
 Functional assignment	Funktionale Zuordnung	Affectation fonctionnelle	Asignación funcional
-Functional assignment (==)	Funktionale Zuordnung (==)	Affectation fonctionnelle (==)	Asignación funcional (==)
 Functional bonding	Funktionspotentialausgleich	Liaison équipotentielle fonctionnelle	Conexión equipotencial funcional
 Functions of a device	Funktionen eines Betriebsmittels	Fonctions d'un appareil	Funciones de un aparato
 Functions placed	Platzierte Funktionen	Fonctions placées	Funciones colocadas
 Furniture is at least 10 mm wide, deep and high	Möbel sind mindestens 10 mm breit, tief und hoch	Un meuble a au moins 10 mm de largeur, de profondeur et de hauteur	Un mueble tiene al menos 10 mm de ancho, de profundidad y de altura
 Furniture stands between the floor and the ceiling at {} mm	Möbel stehen zwischen dem Boden und der Decke in {} mm Höhe	Un meuble se trouve entre le sol et le plafond à {} mm	Un mueble está entre el suelo y el techo a {} mm
+Further characters allowed in tags	Weitere erlaubte Zeichen im Kennzeichen	Autres caractères autorisés dans les repères	Otros caracteres permitidos en los identificadores
 Further part	Weiterer Artikel	Autre article	Otro artículo
 Further placement of	Weitere Platzierung von	Placement supplémentaire de	Colocación adicional de
 Further reference designations	Weitere Referenzkennzeichen	Autres désignations de référence	Otras designaciones de referencia
@@ -1407,6 +1415,7 @@ IP address	IP-Adresse	Adresse IP	Dirección IP
 Icc (kA)	Icc (kA)	Icc (kA)	Icc (kA)
 Icw (kA)	Icw (kA)	Icw (kA)	Icw (kA)
 Id {} is used more than once	Die ID {} wird mehrfach verwendet	L'ID {} est utilisé plusieurs fois	El ID {} se usa más de una vez
+Identifier characters in tags	Strukturkennzeichen: erlaubte Zeichen	Caractères des identifiants dans les repères	Caracteres de los identificadores de estructura en los identificadores
 Ik max (A)	Ik max (A)	Ik max (A)	Ik máx (A)
 Ik max (kA)	Ik max (kA)	Ik max (kA)	Ik máx (kA)
 Ik1 min (A)	Ik1 min (A)	Ik1 min (A)	Ik1 mín (A)
@@ -1467,7 +1476,6 @@ Installation of {}	Installation von {}	Installation de {}	Instalación de {}
 Installation plan	Installationsplan	Plan d'installation	Plano de instalación
 Installation plan (IEC 60617-11)	Installationsplan (IEC 60617-11)	Plan d'installation (IEC 60617-11)	Plano de instalación (IEC 60617-11)
 Installation plan {}	Installationsplan {}	Plan d'installation {}	Plano de instalación {}
-Installation site (++)	Anlage (++)	Site d'installation (++)	Emplazamiento (++)
 Installation site and location	Aufstellungsort und Ort	Lieu d'installation et emplacement	Lugar de instalación y ubicación
 Installation site of the page	Aufstellungsort der Seite	Lieu d'installation de la page	Lugar de instalación de la página
 Installation switch	Installationsschalter	Interrupteur d'installation	Interruptor de instalación
@@ -1599,11 +1607,14 @@ Legend plate text	Schildtext	Texte de l'étiquette	Texto de la placa
 Length (m)	Länge (m)	Longueur (m)	Longitud (m)
 Length (mm)	Länge (mm)	Longueur (mm)	Longitud (mm)
 Length known (not calculated)	Länge bekannt (nicht berechnet)	Longueur connue (non calculée)	Longitud conocida (no calculada)
+Letter characters in tags	Kennbuchstaben: erlaubte Zeichen	Lettres des repères : caractères autorisés	Letras de los identificadores: caracteres permitidos
 Letter codes of the device tags	Kennbuchstaben der Betriebsmittelkennzeichen	Codes lettres des repères d'appareil	Códigos de letras de los identificadores de dispositivo
 Letter codes of the project	Kennbuchstaben des Projekts	Codes lettres du projet	Códigos de letras del proyecto
 Letter landscape	Letter quer	Letter paysage	Letter horizontal
 Letters (A, B, C)	Buchstaben (A, B, C)	Lettres (A, B, C)	Letras (A, B, C)
+Letters and digits	Buchstaben und Ziffern	Lettres et chiffres	Letras y cifras
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Buchstaben vor IEC 81346: -K1 Relais und Schütz, -H1 Meldeleuchte, -V1 Diode, -Y1 Magnetventil	Lettres d'avant l'IEC 81346 : -K1 relais et contacteur, -H1 témoin d'avertissement, -V1 diode, -Y1 électrovanne	Letras anteriores a la IEC 81346: -K1 relé y contactor, -H1 luz de aviso, -V1 diodo, -Y1 electroválvula
+Letters of the tag	Kennbuchstaben	Lettres du repère	Letras del identificador
 Level not found - choose another one in the page properties	Ebene nicht gefunden – in den Seiteneigenschaften eine andere wählen	Niveau introuvable - choisissez-en un autre dans les propriétés de la page	Nivel no encontrado: elija otro en las propiedades de la página
 Level sensor	Füllstandssensor	Capteur de niveau	Sensor de nivel
 Level switch	Füllstandsschalter	Détecteur de niveau	Interruptor de nivel
@@ -1926,6 +1937,7 @@ No damaged file was found, but the project does not open: {}	Es wurde keine besc
 No device box with this id on the page	Keine Gerätebox mit dieser ID auf der Seite	Aucune boîte d'appareil avec cet ID sur la page	No hay ninguna caja de dispositivo con este ID en la página
 No device connection point with this id on the page	Kein Geräteanschlusspunkt mit dieser ID auf der Seite	Aucun point de connexion d'appareil avec cet ID sur la page	No hay ningún punto de conexión del dispositivo con este ID en la página
 No devices to add to the single-line diagram	Keine Geräte, die in den Übersichtsschaltplan aufzunehmen sind	Aucun appareil à ajouter au schéma unifilaire	No hay equipos que añadir al esquema unifilar
+No digits may stand before the letters	Vor den Kennbuchstaben dürfen keine Ziffern stehen	Aucun chiffre ne doit précéder les lettres	No puede haber cifras antes de las letras
 No document embedded - choose a file in the page properties	Kein Dokument eingebettet - Datei in den Seiteneigenschaften wählen	Aucun document intégré - choisissez un fichier dans les propriétés de la page	Ningún documento incrustado - elija un archivo en las propiedades de la página
 No enclosure has a hole or a cutout	Kein Gehäuse hat eine Bohrung oder einen Ausschnitt	Aucune enveloppe n'a de perçage ni de découpe	Ninguna envolvente tiene un taladro ni un recorte
 No enclosure: an open assembly	Kein Gehäuse: eine offene Schaltgerätekombination	Pas d'enveloppe : un ensemble ouvert	Sin envolvente: un conjunto abierto
@@ -2166,7 +2178,6 @@ Optocoupler	Optokoppler	Optocoupleur	Optoacoplador
 Order numbers	Bestellnummern	Références de commande	Números de pedido
 Order status	Bestellstatus	État de commande	Estado del pedido
 Ordered	Bestellt	Commandé	Pedido
-Other aspect (#)	Sonstiger Aspekt (#)	Autre aspect (#)	Otro aspecto (#)
 Other bus device	Sonstiger Busteilnehmer	Autre appareil de bus	Otro dispositivo de bus
 Other module	Sonstige Baugruppe	Autre module	Otro módulo
 Other properties	Weitere Eigenschaften	Autres propriétés	Otras propiedades
@@ -3204,6 +3215,7 @@ Switching	Schaltklemme	Commutation	Conmutación
 Switching frequency	Schalthäufigkeit	Fréquence de manœuvre	Frecuencia de maniobras
 Switching output	Schaltausgang	Sortie de commutation	Salida de conmutación
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} gehört zu keinem Betriebsmittel: es ist keine Platzierung einer Funktion	Le symbole {} n'appartient à aucun appareil : ce n'est pas un placement d'une fonction	El símbolo {} no pertenece a ningún dispositivo: no es una colocación de una función
+Symbol {} has no device tag	Symbol {} hat kein Betriebsmittelkennzeichen	Le symbole {} n'a pas de repère d'appareil	El símbolo {} no tiene identificador de dispositivo
 Symbol {} is drawn as in standard {}, which comes after {} in the list of symbols or is not in it	Symbol {} wird wie in der Norm {} gezeichnet, die in der Liste der Symbole nach {} kommt oder nicht in ihr steht	Le symbole {} est dessiné comme dans la norme {}, qui vient après {} dans la liste des symboles ou n'y figure pas	El símbolo {} se dibuja como en la norma {}, que va después de {} en la lista de símbolos o no está en ella
 Symbol {} is no cable shield	Symbol {} ist kein Kabelschirm	Le symbole {} n'est pas un blindage de câble	El símbolo {} no es una pantalla de cable
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	Symbol {} der Norm {} hat eine andere Funktion als das mitgelieferte, das es ersetzt: Die Netze seiner Seiten können andere sein	Le symbole {} de la norme {} a une autre fonction que le symbole fourni qu'il remplace : les réseaux de ses pages peuvent différer	El símbolo {} de la norma {} tiene otra función que el incluido al que sustituye: las redes de sus páginas pueden ser otras
@@ -3216,6 +3228,7 @@ Symbols bound to the device of their tag	Symbole an das Betriebsmittel ihres Ken
 Symbols of part functions	Symbole der Artikelfunktionen	Symboles des fonctions d'articles	Símbolos de las funciones de artículos
 Symbols {} and {} have the same item number {}	Die Symbole {} und {} haben dieselbe Elementnummer {}	Les symboles {} et {} ont le même numéro d'élément {}	Los símbolos {} y {} tienen el mismo número de elemento {}
 Syntax error in the formula at {}	Syntaxfehler in der Formel bei {}	Erreur de syntaxe dans la formule à {}	Error de sintaxis en la fórmula en {}
+Syntax of the device tags	Syntax der Betriebsmittelkennzeichen	Syntaxe des repères d'appareil	Sintaxis de los identificadores de dispositivo
 System whose IDs the file gets, e.g. erp (default: openecraft, the IDs of this project, to import the file again after it was edited elsewhere)	System, dessen IDs die Datei erhält, z. B. erp (Standard: openecraft, die IDs dieses Projekts, um die Datei nach dem Bearbeiten an anderer Stelle wieder zu importieren)	Système dont le fichier reçoit les ID, p. ex. erp (par défaut : openecraft, les ID de ce projet, pour réimporter le fichier après l'avoir modifié ailleurs)	Sistema cuyos ID recibe el archivo, p. ej. erp (predeterminado: openecraft, los ID de este proyecto, para volver a importar el archivo tras editarlo en otro lugar)
 T fitting	T-Verschraubung	Raccord en T	Racor en T
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-Stück auf Seite {} passt nicht zu seinen Verbindungslinien: es braucht eine Linie in seiner Richtung, zwei quer dazu und keinen Anschlusspunkt dort	La pièce en T en page {} ne correspond pas à ses fils : il lui faut un fil dans sa direction, deux en travers et aucun point de connexion à cet endroit	La pieza en T en la página {} no se ajusta a sus cables: necesita un cable en su dirección, dos transversales y ningún punto de conexión allí
@@ -3732,6 +3745,7 @@ The project name must not contain these characters: {}	Der Projektname darf dies
 The project name must not end in a dot or a space	Der Projektname darf nicht auf einen Punkt oder ein Leerzeichen enden	Le nom du projet ne doit pas se terminer par un point ou une espace	El nombre del proyecto no debe terminar en un punto o un espacio
 The project name must not start with a dot	Der Projektname darf nicht mit einem Punkt beginnen	Le nom du projet ne doit pas commencer par un point	El nombre del proyecto no debe empezar por un punto
 The project places old keys of several standards: {}	Das Projekt setzt alte Schlüssel mehrerer Normen: {}	Le projet place d'anciennes clés de plusieurs normes : {}	El proyecto coloca claves antiguas de varias normas: {}
+The project says which characters the parts of a device tag may have, and a tag has others, such as a small letter or a sign. Fix: rename the device, allow the characters in the settings of the tag syntax, or accept the message where the tag has to stay.	Das Projekt legt fest, welche Zeichen die Teile eines Kennzeichens haben dürfen, und ein Kennzeichen hat andere, etwa einen Kleinbuchstaben oder ein Sonderzeichen. Abhilfe: das Betriebsmittel umbenennen, die Zeichen in den Einstellungen der Kennzeichensyntax erlauben oder die Meldung akzeptieren, wo das Kennzeichen bleiben muss.	Le projet fixe les caractères des parties d'un repère, et un repère en a d'autres, comme une minuscule ou un signe. Solution : renommer l'appareil, autoriser les caractères dans les paramètres de la syntaxe des repères, ou accepter le message là où le repère doit rester.	El proyecto fija qué caracteres pueden tener las partes de un identificador, y un identificador tiene otros, como una minúscula o un signo. Solución: cambiar el nombre del dispositivo, permitir los caracteres en los ajustes de la sintaxis de identificadores o aceptar el mensaje donde el identificador deba quedarse.
 The project that was in the folder is kept as {}	Das Projekt, das im Ordner war, bleibt erhalten als {}	Le projet qui était dans le dossier est conservé sous {}	El proyecto que estaba en la carpeta se conserva como {}
 The project uses an item (a symbol, title block, form, plot frame or scheme) from a standard that is not the first one in its list to have such an item, a scheme chosen in the project is in none of its standards any more, a symbol of a standard differs from the shipped one it replaces in more than the drawing, or symbols show other texts than their property arrangement. Fix: replace the item by that of the standard further up or change the order of the standards; choose another scheme or restore its file; compare the symbol with the shipped one and check its wires; place the arrangement again.	Das Projekt verwendet ein Element (Symbol, Schriftfeld, Formular, Plotrahmen oder Schema) aus einer Norm, die in seiner Liste nicht die erste mit einem solchen Element ist, ein im Projekt gewähltes Schema steht in keiner seiner Normen mehr, ein Symbol einer Norm weicht in mehr als der Zeichnung vom mitgelieferten ab, das es ersetzt, oder Symbole zeigen andere Texte als ihre Eigenschaftsanordnung. Behebung: Das Element durch das der weiter oben stehenden Norm ersetzen oder die Reihenfolge der Normen ändern; ein anderes Schema wählen oder dessen Datei wiederherstellen; das Symbol mit dem mitgelieferten vergleichen und seine Leitungen prüfen; die Anordnung erneut platzieren.	Le projet utilise un élément (symbole, cartouche, formulaire, cadre ou schéma) d'une norme qui n'est pas la première de sa liste à en avoir un, un schéma choisi dans le projet ne figure plus dans aucune de ses normes, un symbole d'une norme diffère par plus que le dessin de celui fourni qu'il remplace, ou des symboles affichent d'autres textes que leur disposition de propriétés. Correction : remplacer l'élément par celui de la norme placée plus haut ou modifier l'ordre des normes ; choisir un autre schéma ou restaurer son fichier ; comparer le symbole à celui fourni et vérifier ses fils ; placer de nouveau la disposition.	El proyecto usa un elemento (símbolo, cajetín, formulario, marco o esquema) de una norma que no es la primera de su lista que tiene uno, un esquema elegido en el proyecto ya no está en ninguna de sus normas, un símbolo de una norma difiere en algo más que el dibujo del incluido al que sustituye, o hay símbolos que muestran otros textos que su disposición de propiedades. Corrección: sustituir el elemento por el de la norma que está más arriba o cambiar el orden de las normas; elegir otro esquema o restaurar su archivo; comparar el símbolo con el incluido y comprobar sus hilos; volver a colocar la disposición.
 The project was written by a newer version (file layout {})	Das Projekt wurde von einer neueren Version geschrieben (Dateilayout {})	Le projet a été écrit par une version plus récente (structure de fichiers {})	El proyecto fue escrito por una versión más reciente (estructura de archivos {})
@@ -3834,6 +3848,8 @@ The symbol {} would have its connection points in another order than the one it 
 The symbol {} would have other connection points than the one it replaces: missing {}; new {}. Give both the same designations and positions	Das Symbol {} hätte andere Anschlusspunkte als das, das es ersetzt: es fehlen {}; neu sind {}. Geben Sie beiden dieselben Bezeichnungen und Positionen	Le symbole {} aurait d'autres points de connexion que celui qu'il remplace : manquants {} ; nouveaux {}. Donnez aux deux les mêmes désignations et positions	El símbolo {} tendría otros puntos de conexión que el que sustituye: faltan {}; nuevos {}. Dé a ambos las mismas designaciones y posiciones
 The table must be a list of pairs	Die Tabelle muss eine Liste von Paaren sein	La table doit être une liste de paires	La tabla debe ser una lista de pares
 The table must be the name of a table or a list of pairs	Die Tabelle muss der Name einer Tabelle oder eine Liste von Paaren sein	La table doit être le nom d'une table ou une liste de paires	La tabla debe ser el nombre de una tabla o una lista de pares
+The tag has no letters	Das Kennzeichen hat keine Kennbuchstaben	Le repère n'a pas de lettres	El identificador no tiene letras
+The tag needs letters or a counter	Das Kennzeichen braucht Kennbuchstaben oder einen Zähler	Le repère doit avoir des lettres ou un compteur	El identificador necesita letras o un contador
 The tag of a device, cable or harness is not made of a structure and a name as the project writes them, so it is kept as it was typed and does not follow a change of the structure. Fix: write the tag with its structure identifiers and name in the order of the project; if it is meant to be so, nothing has to be done.	Das Kennzeichen eines Betriebsmittels, Kabels oder Kabelbaums besteht nicht aus Struktur und Name, wie das Projekt sie schreibt. Es bleibt daher wie eingegeben und folgt keiner Änderung der Struktur. Behebung: Das Kennzeichen mit Strukturkennzeichen und Name in der Reihenfolge des Projekts schreiben; ist es so gewollt, ist nichts zu tun.	Le repère d'un appareil, d'un câble ou d'un faisceau n'est pas formé d'une structure et d'un nom comme le projet les écrit : il est gardé tel que saisi et ne suit pas une modification de la structure. Correction : écrire le repère avec ses identificateurs de structure et son nom dans l'ordre du projet ; si c'est voulu, rien à faire.	El identificador de un aparato, cable o mazo no se compone de estructura y nombre como los escribe el proyecto, así que se conserva como se escribió y no sigue un cambio de la estructura. Corrección: escribir el identificador con sus identificadores de estructura y su nombre en el orden del proyecto; si se quiere así, no hay que hacer nada.
 The tag of the device names another structure than the box or region it is drawn in. Fix: give the device the structure of the box, or move it out of the box.	Das Kennzeichen des Betriebsmittels nennt eine andere Struktur als der Kasten oder Bereich, in dem es gezeichnet ist. Behebung: Dem Betriebsmittel die Struktur des Kastens geben oder es aus dem Kasten verschieben.	Le repère de l'appareil nomme une autre structure que la boîte ou la zone où il est dessiné. Correction : donner à l'appareil la structure de la boîte ou le sortir de la boîte.	El identificador del equipo nombra otra estructura que la caja o zona en la que está dibujado. Corrección: dar al equipo la estructura de la caja o sacarlo de ella.
 The tags of the devices the signal of a function leads to, through terminals, plugs and interruption points	Die Kennzeichen der Betriebsmittel, zu denen das Signal einer Funktion führt, durch Klemmen, Stecker und Abbruchstellen	Les repères des appareils auxquels mène le signal d'une fonction, à travers les bornes, les connecteurs et les points d'interruption	Las identificaciones de los aparatos a los que lleva la señal de una función, a través de bornes, conectores y puntos de interrupción
@@ -4835,6 +4851,7 @@ yellow	gelb	jaune	amarillo
 {} {}: its control points leave no room to bend with its radius of {} mm. It is laid without its control points; move them further apart.	{} {}: seine Stützpunkte lassen keinen Platz, mit seinem Radius von {} mm zu biegen. Verlegt ohne seine Stützpunkte; die Stützpunkte weiter auseinander schieben.	{} {} : ses points de passage ne laissent pas la place de se courber avec son rayon de {} mm. Posé sans ses points de passage ; écartez-les davantage.	{} {}: sus puntos de paso no dejan sitio para curvarse con su radio de {} mm. Se tiende sin sus puntos de paso; sepárelos más.
 {} {}: meter wiring {} mm² below {} mm² ({})	{} {}: Zählerverdrahtung {} mm² unter {} mm² ({})	{} {} : câblage du compteur {} mm² inférieur à {} mm² ({})	{} {}: cableado del contador {} mm² inferior a {} mm² ({})
 {} {}: no room for additional devices (RfZ) of {} mm ({})	{} {}: kein Raum für Zusatzanwendungen (RfZ) von {} mm ({})	{} {} : pas d'espace pour appareils supplémentaires (RfZ) de {} mm ({})	{} {}: sin espacio para aparatos adicionales (RfZ) de {} mm ({})
+{} {}: not allowed: {}	{} {}: nicht erlaubt: {}	{} {} : non autorisé : {}	{} {}: no permitido: {}
 {} {}: the panel is made for {}, the supply is {}	{} {}: das Feld ist für {} ausgelegt, die Einspeisung ist {}	{} {} : le panneau est prévu pour {}, l'alimentation est en {}	{} {}: el panel está hecho para {}, la alimentación es {}
 {} {}: the stretch to control point {} finds no free way with two bends at most: the automatic routing lays it. Add or move a control point, or let the stretch run slanted.	{} {}: Das Teilstück zum Stützpunkt {} findet keinen freien Weg mit höchstens zwei Bögen, die automatische Verlegung verlegt es. Fügen Sie einen Stützpunkt hinzu, verschieben Sie einen, oder lassen Sie das Teilstück schräg laufen.	{} {} : le tronçon jusqu'au point de passage {} ne trouve pas de chemin libre avec deux courbures au plus : le routage automatique le pose. Ajoutez ou déplacez un point de passage, ou faites passer le tronçon en biais.	{} {}: el tramo hasta el punto de paso {} no encuentra un camino libre con dos curvas como máximo: lo tiende el enrutado automático. Añada o mueva un punto de paso, o deje que el tramo vaya inclinado.
 {} {}: the stretch to control point {} goes a long way round: on the short one the bends at its ends have no room for the bend radius of {} mm. Move the control point or add one.	{} {}: Das Teilstück zum Stützpunkt {} macht einen Umweg: Auf dem kurzen Weg haben die Bögen an seinen Enden keinen Platz für den Biegeradius von {} mm. Verschieben Sie den Stützpunkt oder fügen Sie einen hinzu.	{} {} : le tronçon jusqu'au point de passage {} fait un détour : sur le chemin court, les courbures à ses extrémités n'ont pas la place pour le rayon de courbure de {} mm. Déplacez le point de passage ou ajoutez-en un.	{} {}: el tramo hasta el punto de paso {} da un rodeo: en el camino corto, las curvas de sus extremos no tienen sitio para el radio de curvatura de {} mm. Mueva el punto de paso o añada uno.
@@ -4877,6 +4894,7 @@ yellow	gelb	jaune	amarillo
 {}: a jumper of terminal {} ends at a terminal that is not on the strip	{}: eine Brücke der Klemme {} endet an einer Klemme, die nicht auf der Leiste ist	{} : un pont de la borne {} aboutit à une borne qui n'est pas sur le bornier	{}: un puente del borne {} termina en un borne que no está en la regleta
 {}: a layer name has at most {} characters	{}: Ein Ebenenname hat höchstens {} Zeichen	{} : un nom de calque a au plus {} caractères	{}: un nombre de capa tiene como máximo {} caracteres
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: Ein Ebenenname hat nur Buchstaben A bis Z, Ziffern und die Zeichen _ - $ .	{} : un nom de calque n'a que des lettres de A à Z, des chiffres et les caractères _ - $ .	{}: un nombre de capa solo tiene letras de la A a la Z, cifras y los caracteres _ - $ .
+{}: a part has characters of another one: digits before the letters, letters without digits, a counter that starts with a digit	{}: Ein Teil enthält Zeichen eines anderen: Ziffern vor den Kennbuchstaben, Kennbuchstaben ohne Ziffern, ein Zähler, der mit einer Ziffer beginnt	{} : une partie contient des caractères d'une autre : chiffres avant les lettres, lettres sans chiffres, compteur commençant par un chiffre	{}: una parte tiene caracteres de otra: cifras antes de las letras, letras sin cifras, un contador que empieza por una cifra
 {}: a roof window of roof {} lies across a ridge, a hip or the edge of the roof	{}: ein Dachfenster von Dach {} liegt über einem First, einem Grat oder dem Dachrand	{} : une fenêtre du toit {} chevauche un faîtage, une arête ou le bord du toit	{}: una ventana de la cubierta {} cruza una cumbrera, una lima o el borde de la cubierta
 {}: a roof window of roof {} lies outside the roof	{}: ein Dachfenster von Dach {} liegt außerhalb des Dachs	{} : une fenêtre du toit {} se trouve hors du toit	{}: una ventana de la cubierta {} queda fuera de la cubierta
 {}: a shield is drawn, but the cable is set to have none	{}: Ein Schirm ist gezeichnet, aber für das Kabel ist kein Schirm eingestellt	{} : un blindage est dessiné, mais le câble est réglé sans blindage	{}: hay una pantalla dibujada, pero el cable está configurado sin pantalla
@@ -5223,6 +5241,7 @@ yellow	gelb	jaune	amarillo
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: die Strings der PV-Anlage {} verschalten {} Module, die Anlage hat {}	{} : les chaînes du champ photovoltaïque {} raccordent {} modules, le champ en a {}	{}: los strings del campo fotovoltaico {} conectan {} módulos, el campo tiene {}
 {}: the supply delivers {} A, above the rated current of the assembly {} A, and no protective device limits it	{}: Die Einspeisung liefert {} A, mehr als der Bemessungsstrom der Schaltgerätekombination {} A, und keine Schutzeinrichtung begrenzt ihn	{} : l'alimentation fournit {} A, au-dessus du courant assigné de l'ensemble {} A, et aucun dispositif de protection ne le limite	{}: la alimentación suministra {} A, por encima de la corriente asignada del conjunto {} A, y ningún dispositivo de protección la limita
 {}: the symbol is the function of further placements	{}: das Symbol ist die Funktion weiterer Platzierungen	{} : le symbole est la fonction de placements supplémentaires	{}: el símbolo es la función de colocaciones adicionales
+{}: the tag is against the syntax rules of the project: {}	{}: Das Kennzeichen verstößt gegen die Syntaxregeln des Projekts: {}	{} : le repère ne respecte pas les règles de syntaxe du projet : {}	{}: el identificador incumple las reglas de sintaxis del proyecto: {}
 {}: the temperature rise must be verified by test ({})	{}: Die Erwärmung muss durch Prüfung nachgewiesen werden ({})	{} : l'échauffement doit être vérifié par essai ({})	{}: el calentamiento debe verificarse mediante ensayo ({})
 {}: the terminals {} and {} of different functional units are both in compartment {}: form {} separates them	{}: Die Anschlüsse {} und {} verschiedener Funktionseinheiten sind beide in Abteil {}: Form {} trennt sie	{} : les bornes {} et {} d’unités fonctionnelles différentes sont toutes deux dans le compartiment {} : la forme {} les sépare	{}: los bornes {} y {} de unidades funcionales distintas están ambos en el compartimento {}: la forma {} los separa
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) ist größer als der Arbeitsbereich von {}	{} : {} ({} x {} mm) est plus grand que la zone de travail de {}	{}: {} ({} x {} mm) es mayor que el área de trabajo de {}

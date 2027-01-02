@@ -81,6 +81,8 @@ pub struct PropertiesOut {
     pub rename_cable: Option<u64>,
     /// The dialog to rename a device opens with the new tag.
     pub rename_device: Option<(String, String)>,
+    /// The dialog with the parts of the tag of the symbol with the id opens.
+    pub tag_parts: Option<u64>,
     /// The picker of Replace symbol opens.
     pub replace_symbol: Option<super::replace_symbol::Picker>,
     /// The device is shown in the panel layout.
@@ -194,6 +196,16 @@ pub fn tag_note_of(n: &openecraft_core::structure::notation::Notation, typed: &s
         TagEdit::Move(tag) if idx.devices.contains_key(&tag) => Some((tr_fmt!("Moves this function to the existing device {}", n.show(&tag)), false)),
         TagEdit::Move(tag) => Some((tr_fmt!("Moves this function to the new device {}", n.show(&tag)), false)),
     }
+}
+
+/// What the tag `typed` in the field, or `current` while nothing else is typed, has against the syntax rules of the
+/// project, part by part.
+pub fn tag_syntax_notes(prj: &Project, n: &openecraft_core::structure::notation::Notation, typed: &str, current: &str, here: &Dt) -> Vec<String> {
+    let tag = match typed_tag_edit(n, typed, current, here, false) {
+        TagEdit::Move(tag) => tag,
+        TagEdit::Keep => current.to_string(),
+    };
+    openecraft_core::tag_syntax::Rules::of(prj).faults(&tag).into_iter().map(|f| f.reason).collect()
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -798,6 +810,8 @@ impl PropertiesState<'_> {
                 (a.format(&v), from)
             })
             .collect();
+        // A cable symbol has the tag of its cable.
+        let mut syntax_notes = if s.is_cable_symbol() { Vec::new() } else { tag_syntax_notes(&self.session.prj, &Default::default(), "", &s.tag, &Dt::default()) };
         let mut tag_note: Option<(String, bool)> = None;
         // A device box takes its connection points to another device.
         let box_points = if device_boxes::is_box(&s) { device_boxes::points_of(&self.session.prj, &self.session.prj.pages[pi], s.id) } else { Vec::new() };
@@ -848,6 +862,9 @@ impl PropertiesState<'_> {
                                         edited.pins[0] = designation;
                                     }
                                 }
+                                if r.has_focus() && !s.is_cable_symbol() {
+                                    syntax_notes = tag_syntax_notes(&self.session.prj, &notation, &entered(&typed).0, &edited.tag, &here);
+                                }
                                 tag_note = if r.has_focus() { tag_note_of(&notation, &entered(&typed).0, &edited.tag, &here, idx) } else { None };
                                 if r.has_focus() {
                                     ui.data_mut(|d| d.insert_temp(key, typed));
@@ -870,6 +887,11 @@ impl PropertiesState<'_> {
                                 })
                                 .response
                                 .on_hover_text(tr("Assign to existing device"));
+                                let known = self.plugins.command("change_tag_parts").is_some();
+                                // The tag of a cable symbol is the cable's.
+                                if !s.is_cable_symbol() && ui.add_enabled(known, egui::Button::new(tr("Parts of the tag…"))).on_hover_text(tr("The structure identifiers, letters and counters of the tag, each in a field of its own")).on_disabled_hover_text(tr("The plugin of this command is switched off")).clicked() {
+                                    self.asked.tag_parts = Some(s.id);
+                                }
                             });
                         });
                         ui.end_row();
@@ -880,6 +902,12 @@ impl PropertiesState<'_> {
                             } else {
                                 ui.weak(text);
                             }
+                            ui.end_row();
+                        }
+                        // The syntax rules of the project, part by part: the typed tag is taken all the same.
+                        for note in syntax_notes {
+                            ui.label("");
+                            ui.colored_label(crate::style::warning(), note);
                             ui.end_row();
                         }
                         if !sources.is_empty() {

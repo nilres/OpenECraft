@@ -562,3 +562,8 @@
 562	project.harness_material
 563	project.plc_targets_alike
 564	project.plc_scheme
+565	project.tag_identifier_characters
+566	project.tag_letter_characters
+567	project.tag_counter_characters
+568	project.tag_prefix_digits
+569	project.tag_special_characters

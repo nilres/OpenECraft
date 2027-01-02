@@ -123,6 +123,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 
 - The outline of a device box that is no rectangle and its texts in the scale of the page (`SymbolInst::outline`, `scale_texts`, F04.5).
 - A retired symbol (`UserSymbol::retired`, F05.4).
+- The syntax rules of device tags (built-in properties 565 to 569, `project.tag_identifier_characters`, `project.tag_letter_characters`, `project.tag_counter_characters`, `project.tag_prefix_digits`, `project.tag_special_characters`, F04.6).
 
 **Parts**
 

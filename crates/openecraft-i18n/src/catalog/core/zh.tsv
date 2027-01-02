@@ -780,7 +780,6 @@ Function of the page	页的功能
 Function text shown	显示的功能文本
 Function, installation site and location	功能、安装地点和位置
 Functional assignment	功能分配
-Functional assignment (==)	功能分配 (==)
 Functional bonding	功能等电位联结
 Furniture is at least 10 mm wide, deep and high	家具的宽度、深度和高度至少为 10 mm
 Furniture stands between the floor and the ceiling at {} mm	家具位于地面与天花板之间，高度为 {} mm
@@ -978,7 +977,6 @@ Installation device	安装电器
 Installation devices	安装电器
 Installation method	敷设方式
 Installation plan (IEC 60617-11)	安装平面图 (IEC 60617-11)
-Installation site (++)	安装地点 (++)
 Installation site and location	安装地点和位置
 Installation site of the page	页的安装地点
 Installation switch	安装开关
@@ -1433,7 +1431,6 @@ Optocoupler	光耦合器
 Order numbers	订货号
 Order status	订单状态
 Ordered	已订购
-Other aspect (#)	其他方面 (#)
 Other bus device	其他总线设备
 Other module	其他模块
 Other properties	其他属性
