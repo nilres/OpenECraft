@@ -673,6 +673,7 @@ Conductive frame	Cadru conductor
 Conflicts	Conflicte
 Connect an AI service in the settings first.	Conectați mai întâi un serviciu IA în setări.
 Connect an AI service…	Conectare serviciu IA…
+Connect free cores to free terminals	Conectează conductoarele libere la cleme libere
 Connect free cores to spare terminals	Conectează conductoarele libere la cleme de rezervă
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Conectați serviciul IA ales: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, un model pe acest computer (Ollama, LM Studio) sau orice serviciu cu interfața OpenAI.
 Connected to:	Conectat la:
@@ -736,6 +737,7 @@ Copy…	Copiere…
 Core designations separated by blanks	Denumirile firelor, separate prin spații
 Core labels placed by hand	Etichetele firelor plasate manual
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Fire 1, 2, 3 … pentru conductoarele intersectate, plus GNYE
+Cores connected to free terminals: {}.	Conductoare conectate la cleme libere: {}.
 Cores connected: {}, new spare terminals: {}.	Conductoare conectate: {}, cleme de rezervă noi: {}.
 Corner {}	Colțul {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Colț: două fire în unghi drept; cu conectarea automată activă, punctele de conexiune aflate în fața brațelor sale sunt cablate la el
@@ -1057,6 +1059,7 @@ Duplicate	Duplicare
 Each device tag of the column links to its device on a report page	Fiecare marcaj de dispozitiv din coloană trimite la dispozitivul său pe o pagină de raport
 Each example builds on the one before and shows more of the features.	Fiecare exemplu se bazează pe cel anterior și arată mai multe funcții.
 Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Fiecare conductor liber primește o nouă clemă de rezervă pe ambele șiruri de cleme ale cablului, de plasat mai târziu
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Fiecare conductor liber merge pe ambele șiruri la o clemă care nu este încă pe nicio pagină și la care nu este conectat nimic
 Each point-to-point connection can belong to a harness	Fiecare conexiune punct la punct poate aparține unui cablaj
 Each request can still be taken back with one undo or Restore	Fiecare cerere poate fi în continuare anulată cu o singură anulare sau cu Restaurare
 Earlier in the order of the pages	Mai devreme în ordinea paginilor
@@ -2014,6 +2017,7 @@ No fault	Fără defect
 No field cables: place the enclosures and field devices at nodes of the route network.	Niciun cablu de câmp: plasați carcasele și dispozitivele de câmp la nodurile rețelei de trasee.
 No filter fans: an air/air heat exchanger or a cooling unit	Fără ventilatoare cu filtru: un schimbător de căldură aer/aer sau un agregat de răcire
 No free place is left for {} in this enclosure	Nu mai este niciun loc liber pentru {} în această carcasă
+No free terminal of their kind on both strips for the cores {}	Nicio clemă liberă de tipul lor pe ambele șiruri pentru conductoarele {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Încă niciun câmp PV la sol: rânduri de mese înclinate pe stâlpi bătuți pe teren.
 No gesture	Niciun gest
 No harnesses defined.	Nu sunt definite cablaje.
@@ -4423,7 +4427,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Listă de tuburi / conducte
 🔎 Data portal	🔎 Portal de date
 🗄 Parts database	🗄 Bază de date de articole
-Connect free cores to free terminals	Conectează conductoarele libere la cleme libere
-Cores connected to free terminals: {}.	Conductoare conectate la cleme libere: {}.
-Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Fiecare conductor liber merge pe ambele șiruri la o clemă care nu este încă pe nicio pagină și la care nu este conectat nimic
-No free terminal of their kind on both strips for the cores {}	Nicio clemă liberă de tipul lor pe ambele șiruri pentru conductoarele {}

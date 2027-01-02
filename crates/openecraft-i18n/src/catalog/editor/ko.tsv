@@ -655,6 +655,7 @@ Conductive frame	도전성 프레임
 Conflicts	충돌
 Connect an AI service in the settings first.	먼저 설정에서 AI 서비스를 연결하십시오.
 Connect an AI service…	AI 서비스 연결…
+Connect free cores to free terminals	빈 심선을 빈 단자에 연결
 Connect free cores to spare terminals	빈 심선을 예비 단자에 연결
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	원하는 AI 서비스를 연결하십시오: Anthropic(Claude), OpenAI, Google Gemini, Mistral, OpenRouter, 이 컴퓨터의 모델(Ollama, LM Studio) 또는 OpenAI 인터페이스를 갖춘 모든 서비스.
 Connected to:	연결 대상:
@@ -717,6 +718,7 @@ Copy…	복사…
 Core designations separated by blanks	공백으로 구분된 심선 명칭
 Core labels placed by hand	수동으로 배치된 심선 레이블
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	교차된 전선에 심선 1, 2, 3 …, 그리고 GNYE
+Cores connected to free terminals: {}.	빈 단자에 연결된 심선: {}.
 Cores connected: {}, new spare terminals: {}.	연결된 심선: {}, 새 예비 단자: {}.
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	모서리: 직각으로 만나는 두 연결선. 자동 연결이 켜져 있으면 그 쪽을 마주하는 접속점이 여기에 배선됩니다
 Correct the element in its field, or switch to the Text tab to drop it.	필드에서 요소를 수정하거나 '텍스트' 탭으로 전환하여 버리십시오.
@@ -1029,6 +1031,7 @@ Duplicate	복제
 Each device tag of the column links to its device on a report page	열의 각 장치 태그는 보고서 페이지에서 해당 장치로 연결됩니다
 Each example builds on the one before and shows more of the features.	각 예제는 이전 예제를 기반으로 더 많은 기능을 표시합니다.
 Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	빈 심선마다 케이블의 두 단자대에 새 예비 단자가 생기며 나중에 배치합니다
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	빈 심선마다 두 단자대에서 아직 어느 페이지에도 없고 아무것도 연결되지 않은 단자에 연결합니다
 Each point-to-point connection can belong to a harness	각 점대점 연결은 하네스에 속할 수 있습니다
 Each request can still be taken back with one undo or Restore	각 요청은 실행 취소 한 번이나 복원으로 되돌릴 수 있습니다
 Earlier in the order of the pages	페이지 순서에서 앞으로
@@ -1961,6 +1964,7 @@ No fault	고장 없음
 No field cables: place the enclosures and field devices at nodes of the route network.	필드 케이블이 없습니다. 외함과 필드 장치를 경로 네트워크의 노드에 배치하세요.
 No filter fans: an air/air heat exchanger or a cooling unit	필터 팬 없음: 공기/공기 열교환기 또는 냉각 장치
 No free place is left for {} in this enclosure	이 외함에는 {}을(를) 놓을 빈 자리가 더 이상 없습니다
+No free terminal of their kind on both strips for the cores {}	두 단자대에 다음 심선의 종류에 맞는 빈 단자가 없습니다: {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	아직 지상형 태양광 어레이가 없습니다: 부지의 항타 말뚝 위에 기울어진 가대 열.
 No gesture	제스처 없음
 No harnesses defined.	정의된 하네스가 없습니다.
@@ -4289,7 +4293,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 튜브 / 배관 목록
 🔎 Data portal	🔎 데이터 포털
 🗄 Parts database	🗄 부품 데이터베이스
-Connect free cores to free terminals	빈 심선을 빈 단자에 연결
-Cores connected to free terminals: {}.	빈 단자에 연결된 심선: {}.
-Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	빈 심선마다 두 단자대에서 아직 어느 페이지에도 없고 아무것도 연결되지 않은 단자에 연결합니다
-No free terminal of their kind on both strips for the cores {}	두 단자대에 다음 심선의 종류에 맞는 빈 단자가 없습니다: {}

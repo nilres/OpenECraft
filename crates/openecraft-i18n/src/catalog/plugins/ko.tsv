@@ -1232,6 +1232,7 @@ Property values the objects inside take while they have none of their own (prope
 Property {} is not inherited from regions	속성 {}은(는) 영역에서 상속되지 않습니다
 Property {} needs a text or a number	속성 {}에는 텍스트나 숫자가 필요합니다
 Put in front of the numbers, e.g. W	번호 앞에 붙는 문자(예: W)
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	새 단자를 만드는 대신 단자대에서 아직 어느 페이지에도 없고 아무것도 연결되지 않은 단자에 심선을 연결합니다. without_terminal은 남은 심선을 표시합니다
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	회로도의 장치를 외함에 넣습니다(취부판, 그 위의 레일 또는 문): 크기는 부품에서 가져오고 맞는 레일에 장착합니다. 이전에 다른 곳에 배치된 경우 이동합니다
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	다른 공종의 도면을 DXF 텍스트로 주어 페이지 또는 층 아래에 참조 도면으로 놓습니다(add_reference_drawing 도구는 DXF 또는 DWG 파일에서 읽습니다)
 Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	페이지의 한 점에 있는 전선의 연결에 케이블의 빈 심선을 놓습니다. 첫 번째 빈 심선 또는 지정한 심선입니다. 보호 심선은 보호 도체에만, 차폐는 차폐에만 놓입니다. 아직 비어 있는 심선을 알려 줍니다
@@ -1974,4 +1975,3 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {}: part {} is discontinued	{}: 부품 {}이(가) 단종되었습니다
 {}: part {} is discontinued, successor {}	{}: 부품 {}이(가) 단종되었습니다. 후속 제품 {}
 {}: the program to run is missing	{}: 실행할 프로그램이 없습니다
-Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	새 단자를 만드는 대신 단자대에서 아직 어느 페이지에도 없고 아무것도 연결되지 않은 단자에 심선을 연결합니다. without_terminal은 남은 심선을 표시합니다

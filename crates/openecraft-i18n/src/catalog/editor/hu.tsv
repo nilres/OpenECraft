@@ -674,6 +674,7 @@ Conductive frame	Vezetőképes váz
 Conflicts	Ütközések
 Connect an AI service in the settings first.	Előbb csatlakoztasson egy MI-szolgáltatást a beállításokban.
 Connect an AI service…	MI-szolgáltatás csatlakoztatása…
+Connect free cores to free terminals	Szabad erek bekötése szabad kapcsokra
 Connect free cores to spare terminals	Szabad erek bekötése tartalék kapcsokra
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Csatlakoztassa a választott MI-szolgáltatást: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, egy modell ezen a számítógépen (Ollama, LM Studio) vagy bármely szolgáltatás OpenAI-felülettel.
 Connected to:	Csatlakoztatva ehhez:
@@ -737,6 +738,7 @@ Copy…	Másolás…
 Core designations separated by blanks	Érmegnevezések szóközzel elválasztva
 Core labels placed by hand	Kézzel elhelyezett érfeliratok
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	1, 2, 3 … erek a keresztezett vezetékekhez, továbbá GNYE
+Cores connected to free terminals: {}.	Szabad kapcsokra bekötött erek: {}.
 Cores connected: {}, new spare terminals: {}.	Bekötött erek: {}, új tartalék kapcsok: {}.
 Corner {}	{}. sarok
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Sarok: két vezeték derékszögben; bekapcsolt automatikus csatlakoztatással a karjaival szemközti csatlakozási pontok hozzá vezetékeződnek
@@ -1059,6 +1061,7 @@ EPLAN master data: {}	EPLAN-törzsadatok: {}
 Each device tag of the column links to its device on a report page	Az oszlop minden eszközjele egy jelentésoldalon az eszközére mutat
 Each example builds on the one before and shows more of the features.	Minden példa az előzőre épül, és több funkciót mutat be.
 Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Minden szabad ér új tartalék kapcsot kap a kábel mindkét sorkapcsán, későbbi elhelyezésre
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Minden szabad ér mindkét sorkapcson olyan kapocsra kerül, amely még egyetlen oldalon sincs, és amelyre semmi sincs bekötve
 Each point-to-point connection can belong to a harness	Minden pont-pont összeköttetés tartozhat egy kábelköteghez
 Each request can still be taken back with one undo or Restore	Minden kérés továbbra is visszavonható egyetlen visszavonással vagy a Visszaállítással
 Earlier in the order of the pages	Előbbre az oldalak sorrendjében
@@ -2017,6 +2020,7 @@ No fault	Nincs hiba
 No field cables: place the enclosures and field devices at nodes of the route network.	Nincsenek terepi kábelek: helyezze el a szekrényeket és a terepi készülékeket a nyomvonalhálózat csomópontjain.
 No filter fans: an air/air heat exchanger or a cooling unit	Nincsenek szűrős ventilátorok: levegő/levegő hőcserélő vagy hűtőkészülék
 No free place is left for {} in this enclosure	Ebben a szekrényben nem maradt szabad hely a(z) {} számára
+No free terminal of their kind on both strips for the cores {}	Mindkét sorkapcson nincs a fajtájuknak megfelelő szabad kapocs a következő erekhez: {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Még nincs szabadföldi PV-mező: döntött asztalok sorai vert oszlopokon a telken.
 No gesture	Nincs kézmozdulat
 No harnesses defined.	Nincsenek definiált kábelkötegek.
@@ -4429,7 +4433,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Cső- / tömlőanyag-lista
 🔎 Data portal	🔎 Adatportál
 🗄 Parts database	🗄 Alkatrész-adatbázis
-Connect free cores to free terminals	Szabad erek bekötése szabad kapcsokra
-Cores connected to free terminals: {}.	Szabad kapcsokra bekötött erek: {}.
-Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Minden szabad ér mindkét sorkapcson olyan kapocsra kerül, amely még egyetlen oldalon sincs, és amelyre semmi sincs bekötve
-No free terminal of their kind on both strips for the cores {}	Mindkét sorkapcson nincs a fajtájuknak megfelelő szabad kapocs a következő erekhez: {}

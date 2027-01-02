@@ -691,6 +691,7 @@ Conductive frame	İletken şasi
 Conflicts	Çakışmalar
 Connect an AI service in the settings first.	Önce ayarlarda bir yapay zeka hizmeti bağlayın.
 Connect an AI service…	Yapay zeka hizmeti bağla…
+Connect free cores to free terminals	Boş damarları boş klemenslere bağla
 Connect free cores to spare terminals	Boş damarları yedek klemenslere bağla
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Seçtiğiniz yapay zeka hizmetini bağlayın: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, bu bilgisayardaki bir model (Ollama, LM Studio) veya OpenAI arayüzüne sahip herhangi bir hizmet.
 Connected to:	Şuna bağlı:
@@ -756,6 +757,7 @@ Copy…	Kopyala…
 Core designations separated by blanks	Boşlukla ayrılmış damar tanımları
 Core labels placed by hand	Damar etiketleri elle yerleştirildi
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Kesişen teller için 1, 2, 3 … damarları, artı GNYE
+Cores connected to free terminals: {}.	Boş klemenslere bağlanan damarlar: {}.
 Cores connected: {}, new spare terminals: {}.	Bağlanan damarlar: {}, yeni yedek klemensler: {}.
 Corner {}	Köşe {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Köşe: dik açılı iki tel; otomatik bağlama açıkken kollarına bakan bağlantı noktaları ona bağlanır
@@ -1100,6 +1102,7 @@ Duplicate	Çoğalt
 Each device tag of the column links to its device on a report page	Sütundaki her cihaz etiketi bir rapor sayfasında cihazına bağlanır
 Each example builds on the one before and shows more of the features.	Her örnek bir öncekinin üzerine kurulur ve özelliklerin daha fazlasını gösterir.
 Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Her boş damar, kablonun iki klemens dizisinde de daha sonra yerleştirilecek yeni bir yedek klemens alır
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Her boş damar, iki dizide de henüz hiçbir sayfada olmayan ve hiçbir şeyin bağlı olmadığı bir klemense gider
 Each point-to-point connection can belong to a harness	Her noktadan noktaya bağlantı bir kablo demetine ait olabilir
 Each request can still be taken back with one undo or Restore	Her istek yine de tek bir geri alma veya Geri yükle ile geri alınabilir
 Earlier in the order of the pages	Sayfa sırasında daha önce
@@ -2083,6 +2086,7 @@ No fault	Arıza yok
 No field cables: place the enclosures and field devices at nodes of the route network.	Saha kablosu yok: panoları ve saha cihazlarını güzergâh ağının düğümlerine yerleştirin.
 No filter fans: an air/air heat exchanger or a cooling unit	Filtreli fan yok: hava/hava ısı eşanjörü veya soğutma ünitesi
 No free place is left for {} in this enclosure	Bu panoda {} için boş yer kalmadı
+No free terminal of their kind on both strips for the cores {}	Şu damarlar için iki dizide de kendi türünde boş klemens yok: {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Henüz arazi tipi PV dizisi yok: arsada çakma direkler üzerinde eğimli masa sıraları.
 No gesture	Hareket yok
 No harnesses defined.	Tanımlı kablo demeti yok.
@@ -4564,7 +4568,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Tüp / boru listesi
 🔎 Data portal	🔎 Veri portalı
 🗄 Parts database	🗄 Parça veritabanı
-Connect free cores to free terminals	Boş damarları boş klemenslere bağla
-Cores connected to free terminals: {}.	Boş klemenslere bağlanan damarlar: {}.
-Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Her boş damar, iki dizide de henüz hiçbir sayfada olmayan ve hiçbir şeyin bağlı olmadığı bir klemense gider
-No free terminal of their kind on both strips for the cores {}	Şu damarlar için iki dizide de kendi türünde boş klemens yok: {}

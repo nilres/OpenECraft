@@ -674,6 +674,7 @@ Conductive frame	Geleidend frame
 Conflicts	Conflicten
 Connect an AI service in the settings first.	Verbind eerst een AI-dienst in de instellingen.
 Connect an AI service…	AI-dienst verbinden…
+Connect free cores to free terminals	Vrije aders op vrije klemmen aansluiten
 Connect free cores to spare terminals	Vrije aders op reserveklemmen aansluiten
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Verbind de AI-dienst van uw keuze: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, een model op deze computer (Ollama, LM Studio) of elke dienst met de OpenAI-interface.
 Connected to:	Verbonden met:
@@ -737,6 +738,7 @@ Copy…	Kopiëren…
 Core designations separated by blanks	Aderbenamingen, gescheiden door spaties
 Core labels placed by hand	Aderopschriften handmatig geplaatst
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Aders 1, 2, 3 … voor de gekruiste draden, plus GNYE
+Cores connected to free terminals: {}.	Op vrije klemmen aangesloten aders: {}.
 Cores connected: {}, new spare terminals: {}.	Aangesloten aders: {}, nieuwe reserveklemmen: {}.
 Corner {}	Hoek {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hoek: twee draden in een rechte hoek; met Auto-connect aan worden aansluitpunten tegenover zijn armen ermee verbonden
@@ -1058,6 +1060,7 @@ Duplicate	Dupliceren
 Each device tag of the column links to its device on a report page	Elke apparaatcode van de kolom verwijst op een rapportpagina naar zijn apparaat
 Each example builds on the one before and shows more of the features.	Elk voorbeeld bouwt voort op het vorige en toont meer van de functies.
 Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Elke vrije ader krijgt op beide klemmenstroken van de kabel een nieuwe reserveklem, later te plaatsen
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Elke vrije ader komt op beide stroken op een klem die nog op geen pagina staat en waarop niets is aangesloten
 Each point-to-point connection can belong to a harness	Elke punt-tot-puntverbinding kan bij een kabelboom horen
 Each request can still be taken back with one undo or Restore	Elke aanvraag kan nog steeds met één keer ongedaan maken of Herstellen worden teruggedraaid
 Earlier in the order of the pages	Eerder in de volgorde van de pagina's
@@ -2015,6 +2018,7 @@ No fault	Geen fout
 No field cables: place the enclosures and field devices at nodes of the route network.	Geen veldkabels: plaats de behuizingen en veldapparaten bij knooppunten van het tracénetwerk.
 No filter fans: an air/air heat exchanger or a cooling unit	Geen filterventilatoren: een lucht/lucht-warmtewisselaar of een koelaggregaat
 No free place is left for {} in this enclosure	Er is geen vrije plaats meer voor {} in deze behuizing
+No free terminal of their kind on both strips for the cores {}	Geen vrije klem van hun soort op beide stroken voor de aders {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Nog geen vrijstaand PV-veld: rijen schuine tafels op geheide palen op het perceel.
 No gesture	Geen gebaar
 No harnesses defined.	Geen kabelbomen gedefinieerd.
@@ -4428,7 +4432,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Buis- / leidinglijst
 🔎 Data portal	🔎 Dataportaal
 🗄 Parts database	🗄 Artikeldatabase
-Connect free cores to free terminals	Vrije aders op vrije klemmen aansluiten
-Cores connected to free terminals: {}.	Op vrije klemmen aangesloten aders: {}.
-Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Elke vrije ader komt op beide stroken op een klem die nog op geen pagina staat en waarop niets is aangesloten
-No free terminal of their kind on both strips for the cores {}	Geen vrije klem van hun soort op beide stroken voor de aders {}

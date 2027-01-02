@@ -674,6 +674,7 @@ Conductive frame	Rama przewodząca
 Conflicts	Konflikty
 Connect an AI service in the settings first.	Najpierw połącz usługę AI w ustawieniach.
 Connect an AI service…	Połącz usługę AI…
+Connect free cores to free terminals	Podłącz wolne żyły do wolnych zacisków
 Connect free cores to spare terminals	Podłącz wolne żyły do zacisków rezerwowych
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Połącz wybraną usługę AI: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, model na tym komputerze (Ollama, LM Studio) lub dowolną usługę z interfejsem OpenAI.
 Connected to:	Połączono z:
@@ -737,6 +738,7 @@ Copy…	Kopiuj…
 Core designations separated by blanks	Oznaczenia żył oddzielone spacjami
 Core labels placed by hand	Opisy żył umieszczone ręcznie
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Żyły 1, 2, 3 … dla przeciętych przewodów oraz GNYE
+Cores connected to free terminals: {}.	Żyły podłączone do wolnych zacisków: {}.
 Cores connected: {}, new spare terminals: {}.	Podłączone żyły: {}, nowe zaciski rezerwowe: {}.
 Corner {}	Narożnik {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Narożnik: dwa przewody pod kątem prostym; przy włączonym automatycznym łączeniu punkty przyłączenia naprzeciw jego ramion są z nim łączone
@@ -1058,6 +1060,7 @@ Duplicate	Duplikuj
 Each device tag of the column links to its device on a report page	Każde oznaczenie urządzenia w kolumnie prowadzi do jego urządzenia na stronie raportu
 Each example builds on the one before and shows more of the features.	Każdy przykład opiera się na poprzednim i pokazuje więcej funkcji.
 Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Każda wolna żyła otrzymuje na obu listwach zaciskowych kabla nowy zacisk rezerwowy, do późniejszego umieszczenia
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Każda wolna żyła trafia na obu listwach na zacisk, który nie jest jeszcze na żadnej stronie i do którego nic nie jest podłączone
 Each point-to-point connection can belong to a harness	Każde połączenie punkt-punkt może należeć do wiązki
 Each request can still be taken back with one undo or Restore	Każde żądanie można nadal wycofać jednym cofnięciem lub przyciskiem Przywróć
 Earlier in the order of the pages	Wcześniej w kolejności stron
@@ -2016,6 +2019,7 @@ No fault	Brak usterki
 No field cables: place the enclosures and field devices at nodes of the route network.	Brak kabli obiektowych: umieść obudowy i urządzenia obiektowe w węzłach sieci tras.
 No filter fans: an air/air heat exchanger or a cooling unit	Bez wentylatorów z filtrem: wymiennik ciepła powietrze/powietrze lub chłodziarka
 No free place is left for {} in this enclosure	W tej obudowie nie ma już wolnego miejsca na {}
+No free terminal of their kind on both strips for the cores {}	Brak wolnego zacisku ich rodzaju na obu listwach dla żył {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Jeszcze brak naziemnego pola PV: rzędy pochylonych stołów na wbijanych słupach na działce.
 No gesture	Brak gestu
 No harnesses defined.	Nie zdefiniowano wiązek.
@@ -4433,7 +4437,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista rur / przewodów rurowych
 🔎 Data portal	🔎 Portal danych
 🗄 Parts database	🗄 Baza danych artykułów
-Connect free cores to free terminals	Podłącz wolne żyły do wolnych zacisków
-Cores connected to free terminals: {}.	Żyły podłączone do wolnych zacisków: {}.
-Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Każda wolna żyła trafia na obu listwach na zacisk, który nie jest jeszcze na żadnej stronie i do którego nic nie jest podłączone
-No free terminal of their kind on both strips for the cores {}	Brak wolnego zacisku ich rodzaju na obu listwach dla żył {}

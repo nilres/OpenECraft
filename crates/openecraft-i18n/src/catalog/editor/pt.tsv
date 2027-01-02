@@ -673,6 +673,7 @@ Conductive frame	Estrutura condutora
 Conflicts	Conflitos
 Connect an AI service in the settings first.	Primeiro conecte um serviço de IA nas configurações.
 Connect an AI service…	Conectar um serviço de IA…
+Connect free cores to free terminals	Conectar condutores livres a bornes livres
 Connect free cores to spare terminals	Conectar condutores livres a bornes de reserva
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Conecte o serviço de IA de sua escolha: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, um modelo neste computador (Ollama, LM Studio) ou qualquer serviço com a interface da OpenAI.
 Connected to:	Conectado a:
@@ -736,6 +737,7 @@ Copy…	Copiar…
 Core designations separated by blanks	Designações das veias separadas por espaços
 Core labels placed by hand	Rótulos das veias posicionados manualmente
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Veias 1, 2, 3 … para os fios cruzados, mais GNYE
+Cores connected to free terminals: {}.	Condutores conectados a bornes livres: {}.
 Cores connected: {}, new spare terminals: {}.	Condutores conectados: {}, novos bornes de reserva: {}.
 Corner {}	Canto {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Canto: dois fios em ângulo reto; com a autoconexão ativa, os pontos de conexão voltados para os seus braços são ligados a ele
@@ -1057,6 +1059,7 @@ Duplicate	Duplicar
 Each device tag of the column links to its device on a report page	Cada identificação de dispositivo da coluna leva ao seu dispositivo em uma página de relatório
 Each example builds on the one before and shows more of the features.	Cada exemplo se baseia no anterior e mostra mais funções.
 Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Cada condutor livre recebe um novo borne de reserva nas duas réguas de bornes do cabo, a posicionar mais tarde
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Cada condutor livre vai para um borne das duas réguas que ainda não está em nenhuma página e ao qual nada está conectado
 Each point-to-point connection can belong to a harness	Cada conexão ponto a ponto pode pertencer a um chicote
 Each request can still be taken back with one undo or Restore	Cada solicitação ainda pode ser desfeita com um desfazer ou Restaurar
 Earlier in the order of the pages	Antes na ordem das páginas
@@ -2014,6 +2017,7 @@ No fault	Sem falha
 No field cables: place the enclosures and field devices at nodes of the route network.	Nenhum cabo de campo: posicione os gabinetes e dispositivos de campo em nós da rede de rotas.
 No filter fans: an air/air heat exchanger or a cooling unit	Sem ventiladores com filtro: um trocador de calor ar/ar ou uma unidade de resfriamento
 No free place is left for {} in this enclosure	Não resta nenhum lugar livre para {} neste gabinete
+No free terminal of their kind on both strips for the cores {}	Nenhum borne livre do seu tipo nas duas réguas para os condutores {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Ainda nenhum arranjo FV no solo: fileiras de mesas inclinadas sobre estacas cravadas no terreno.
 No gesture	Nenhum gesto
 No harnesses defined.	Nenhum chicote definido.
@@ -4424,7 +4428,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista de tubos / tubulações
 🔎 Data portal	🔎 Portal de dados
 🗄 Parts database	🗄 Banco de dados de peças
-Connect free cores to free terminals	Conectar condutores livres a bornes livres
-Cores connected to free terminals: {}.	Condutores conectados a bornes livres: {}.
-Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Cada condutor livre vai para um borne das duas réguas que ainda não está em nenhuma página e ao qual nada está conectado
-No free terminal of their kind on both strips for the cores {}	Nenhum borne livre do seu tipo nas duas réguas para os condutores {}

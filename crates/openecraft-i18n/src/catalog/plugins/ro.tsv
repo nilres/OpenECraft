@@ -1249,6 +1249,7 @@ Property values the objects inside take while they have none of their own (prope
 Property {} is not inherited from regions	Proprietatea {} nu se moștenește de la regiuni
 Property {} needs a text or a number	Proprietatea {} necesită un text sau un număr
 Put in front of the numbers, e.g. W	Plasat în fața numerelor, de ex. W
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Pune conductoarele pe cleme ale șirurilor care nu sunt încă pe nicio pagină și la care nu este conectat nimic, în loc să creeze altele noi; without_terminal indică conductoarele rămase
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Pune un aparat din schemă într-o carcasă (pe placa de montaj, pe o șină de pe ea sau pe ușă): dimensiunea sa din articolul său, fixat pe o șină pe care încape; plasat anterior în altă parte, este mutat
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Plasează un desen al altei specialități, dat ca text DXF, sub o pagină sau un nivel ca desen de referință (instrumentul add_reference_drawing îl citește dintr-un fișier DXF sau DWG)
 Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Pune un conductor liber al unui cablu pe conexiunea firului dintr-un punct al unei pagini: primul liber sau cel indicat. Un conductor de protecție merge doar pe o conexiune de protecție, un ecran pe un ecran. Răspunde cu conductoarele încă libere
@@ -2000,4 +2001,3 @@ z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei 
 {}: part {} is discontinued	{}: articolul {} este scos din fabricație
 {}: part {} is discontinued, successor {}	{}: articolul {} este scos din fabricație, succesor {}
 {}: the program to run is missing	{}: lipsește programul de executat
-Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Pune conductoarele pe cleme ale șirurilor care nu sunt încă pe nicio pagină și la care nu este conectat nimic, în loc să creeze altele noi; without_terminal indică conductoarele rămase

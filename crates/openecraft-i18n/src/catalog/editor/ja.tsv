@@ -657,6 +657,7 @@ Conductive frame	導電性フレーム
 Conflicts	競合
 Connect an AI service in the settings first.	まず設定で AI サービスを接続してください。
 Connect an AI service…	AI サービスを接続…
+Connect free cores to free terminals	空き芯線を空き端子に接続
 Connect free cores to spare terminals	空き芯線を予備端子に接続
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	任意の AI サービスを接続します: Anthropic (Claude)、OpenAI、Google Gemini、Mistral、OpenRouter、このコンピューター上のモデル (Ollama、LM Studio)、または OpenAI インターフェースを持つ任意のサービス。
 Connected to:	接続先:
@@ -719,6 +720,7 @@ Copy…	コピー…
 Core designations separated by blanks	スペース区切りの心線名称
 Core labels placed by hand	手動で配置した心線ラベル
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	横切った電線に心線 1、2、3 …、さらに GNYE
+Cores connected to free terminals: {}.	空き端子に接続した芯線: {}。
 Cores connected: {}, new spare terminals: {}.	接続した芯線: {}、新しい予備端子: {}。
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	コーナー：直角に交わる2本の接続線。自動接続が有効なとき、その側に向き合う接続点がここへ配線されます
 Correct the element in its field, or switch to the Text tab to drop it.	フィールドで要素を修正するか、「テキスト」タブに切り替えて破棄してください。
@@ -1031,6 +1033,7 @@ Duplicate	複製
 Each device tag of the column links to its device on a report page	列の各機器タグはレポートページでその機器にリンクします
 Each example builds on the one before and shows more of the features.	各サンプルは前のものを基にしており、より多くの機能を示します。
 Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	空き芯線ごとに、ケーブルの両方の端子台に新しい予備端子が付きます。後で配置します
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	空き芯線ごとに、両方の端子台で、まだどのページにもなく何も接続されていない端子に接続します
 Each point-to-point connection can belong to a harness	各ポイントツーポイント接続は 1 つのハーネスに属することができます
 Each request can still be taken back with one undo or Restore	各リクエストは、1 回の元に戻すまたは「復元」で取り消せます
 Earlier in the order of the pages	ページの順序で前へ
@@ -1963,6 +1966,7 @@ No fault	故障なし
 No field cables: place the enclosures and field devices at nodes of the route network.	フィールドケーブルがありません。エンクロージャーとフィールドデバイスをルートネットワークのノードに配置してください。
 No filter fans: an air/air heat exchanger or a cooling unit	フィルターファンなし: 空気/空気熱交換器またはクーラー
 No free place is left for {} in this enclosure	このエンクロージャーには {} を置く空き場所がもうありません
+No free terminal of their kind on both strips for the cores {}	次の芯線に合う種類の空き端子が両方の端子台にありません: {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	野立てPVアレイはまだありません。敷地上の打込み杭に傾斜した架台を列に並べます。
 No gesture	ジェスチャーなし
 No harnesses defined.	ハーネスが定義されていません。
@@ -4294,7 +4298,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 チューブ / 配管リスト
 🔎 Data portal	🔎 データポータル
 🗄 Parts database	🗄 部品データベース
-Connect free cores to free terminals	空き芯線を空き端子に接続
-Cores connected to free terminals: {}.	空き端子に接続した芯線: {}。
-Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	空き芯線ごとに、両方の端子台で、まだどのページにもなく何も接続されていない端子に接続します
-No free terminal of their kind on both strips for the cores {}	次の芯線に合う種類の空き端子が両方の端子台にありません: {}

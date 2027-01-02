@@ -1251,6 +1251,7 @@ Property values the objects inside take while they have none of their own (prope
 Property {} is not inherited from regions	Właściwość {} nie jest dziedziczona z obszarów
 Property {} needs a text or a number	Właściwość {} wymaga tekstu lub liczby
 Put in front of the numbers, e.g. W	Umieszczane przed numerami, np. W
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Umieścić żyły na zaciskach listew, które nie są jeszcze na żadnej stronie i do których nic nie jest podłączone, zamiast tworzyć nowe; without_terminal podaje pozostałe żyły
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Umieszcza urządzenie ze schematu w obudowie (na płycie montażowej, na szynie na niej lub na drzwiach): jego rozmiar z jego artykułu, zatrzaśnięte na pasującej szynie; wcześniej umieszczone gdzie indziej, zostaje przesunięte
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Umieszcza rysunek innej branży, podany jako tekst DXF, pod stroną lub poziomem jako rysunek referencyjny (narzędzie add_reference_drawing wczytuje go z pliku DXF lub DWG)
 Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Umieszcza wolną żyłę kabla na połączeniu przewodu w punkcie strony: pierwszą wolną lub podaną. Żyła ochronna trafia tylko na przewód ochronny, ekran na ekran. Odpowiada żyłami, które są jeszcze wolne
@@ -2004,4 +2005,3 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {}: part {} is discontinued	{}: artykuł {} jest wycofany
 {}: part {} is discontinued, successor {}	{}: artykuł {} jest wycofany, następca {}
 {}: the program to run is missing	{}: brak programu do uruchomienia
-Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Umieścić żyły na zaciskach listew, które nie są jeszcze na żadnej stronie i do których nic nie jest podłączone, zamiast tworzyć nowe; without_terminal podaje pozostałe żyły

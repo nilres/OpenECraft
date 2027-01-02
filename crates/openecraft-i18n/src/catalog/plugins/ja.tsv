@@ -1232,6 +1232,7 @@ Property values the objects inside take while they have none of their own (prope
 Property {} is not inherited from regions	プロパティ {} は領域から継承されません
 Property {} needs a text or a number	プロパティ {} にはテキストまたは数値が必要です
 Put in front of the numbers, e.g. W	番号の前に付ける文字 (例: W)
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	新しい端子を作成する代わりに、端子台のまだどのページにもなく何も接続されていない端子に芯線を接続します。without_terminal は残りの芯線を示します
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	回路図の機器を盤に入れます（取付板、その上のレール、または扉）：サイズは部品から取り、合うレールにはめ込みます。以前に別の場所に配置されていた場合は移動します
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	他の工種の図面を DXF テキストで渡し、ページまたはレベルの下に参照図面として置きます（ツール add_reference_drawing は DXF または DWG ファイルから読み込みます）
 Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	ページ上の点にある電線の接続に、ケーブルの空き芯線を割り当てます。最初の空き芯線または指定した芯線です。保護芯線は保護導体のみ、シールドはシールドのみに割り当てます。まだ空いている芯線を返します
@@ -1974,4 +1975,3 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {}: part {} is discontinued	{}: 部品 {} は生産終了です
 {}: part {} is discontinued, successor {}	{}: 部品 {} は生産終了です。後継品 {}
 {}: the program to run is missing	{}: 実行するプログラムがありません
-Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	新しい端子を作成する代わりに、端子台のまだどのページにもなく何も接続されていない端子に芯線を接続します。without_terminal は残りの芯線を示します

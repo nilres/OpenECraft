@@ -672,6 +672,7 @@ Conductive frame	Проводящая конструкция
 Conflicts	Конфликты
 Connect an AI service in the settings first.	Сначала подключите ИИ-службу в настройках.
 Connect an AI service…	Подключить ИИ-службу…
+Connect free cores to free terminals	Подключить свободные жилы к свободным клеммам
 Connect free cores to spare terminals	Подключить свободные жилы к резервным клеммам
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Подключите ИИ-службу на ваш выбор: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, модель на этом компьютере (Ollama, LM Studio) или любую службу с интерфейсом OpenAI.
 Connected to:	Соединено с:
@@ -735,6 +736,7 @@ Copy…	Копировать…
 Core designations separated by blanks	Обозначения жил через пробел
 Core labels placed by hand	Надписи жил размещены вручную
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Жилы 1, 2, 3 … для пересекаемых проводов, плюс GNYE
+Cores connected to free terminals: {}.	Жил подключено к свободным клеммам: {}.
 Cores connected: {}, new spare terminals: {}.	Подключено жил: {}, новых резервных клемм: {}.
 Corner {}	Угол {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Угол: два провода под прямым углом; при включённом автосоединении точки подключения напротив его плеч соединяются с ним
@@ -1056,6 +1058,7 @@ Duplicate	Дублировать
 Each device tag of the column links to its device on a report page	Каждое обозначение устройства в столбце ведёт к его устройству на странице отчёта
 Each example builds on the one before and shows more of the features.	Каждый пример основан на предыдущем и показывает больше функций.
 Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Каждая свободная жила получает новую резервную клемму на обеих колодках кабеля, размещаемую позже
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Каждая свободная жила подключается на обеих колодках к клемме, которой ещё нет ни на одной странице и к которой ничего не подключено
 Each point-to-point connection can belong to a harness	Каждое соединение «точка – точка» может входить в жгут
 Each request can still be taken back with one undo or Restore	Каждый запрос по-прежнему можно отменить одной отменой или кнопкой «Восстановить»
 Earlier in the order of the pages	Раньше в порядке листов
@@ -2013,6 +2016,7 @@ No fault	Нет неисправности
 No field cables: place the enclosures and field devices at nodes of the route network.	Нет полевых кабелей: разместите корпуса и полевые устройства в узлах сети трасс.
 No filter fans: an air/air heat exchanger or a cooling unit	Без вентиляторов с фильтром: теплообменник воздух/воздух или холодильный агрегат
 No free place is left for {} in this enclosure	В этом корпусе больше нет свободного места для {}
+No free terminal of their kind on both strips for the cores {}	На обеих колодках нет свободной клеммы нужного вида для жил {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Наземного фотоэлектрического поля ещё нет: ряды наклонных столов на забивных стойках на участке.
 No gesture	Без жеста
 No harnesses defined.	Жгуты не определены.
@@ -4423,7 +4427,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Список труб / трубок
 🔎 Data portal	🔎 Портал данных
 🗄 Parts database	🗄 База данных изделий
-Connect free cores to free terminals	Подключить свободные жилы к свободным клеммам
-Cores connected to free terminals: {}.	Жил подключено к свободным клеммам: {}.
-Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Каждая свободная жила подключается на обеих колодках к клемме, которой ещё нет ни на одной странице и к которой ничего не подключено
-No free terminal of their kind on both strips for the cores {}	На обеих колодках нет свободной клеммы нужного вида для жил {}

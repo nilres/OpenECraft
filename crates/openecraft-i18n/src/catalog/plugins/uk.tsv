@@ -1249,6 +1249,7 @@ Property values the objects inside take while they have none of their own (prope
 Property {} is not inherited from regions	Властивість {} не успадковується від областей
 Property {} needs a text or a number	Властивості {} потрібен текст або число
 Put in front of the numbers, e.g. W	Додається перед номерами, напр. W
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Під'єднати жили до клем колодок, яких ще немає на жодній сторінці і до яких нічого не під'єднано, замість створення нових; without_terminal називає решту жил
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Розміщує пристрій схеми в шафі (на монтажній панелі, на рейці на ній або на дверцятах): його розмір за виробом, защіпнутий на рейку, що підходить; розміщений раніше в іншому місці переміщується
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Розміщує креслення іншого фаху, подане як текст DXF, під сторінкою або поверхом як опорне креслення (інструмент add_reference_drawing читає його з файлу DXF або DWG)
 Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Розміщує вільну жилу кабелю на з'єднанні проводу в точці сторінки: першу вільну або вказану. Захисна жила йде лише на захисний провідник, екран на екран. Відповідає жилами, які ще вільні
@@ -2000,4 +2001,3 @@ z of the foot of the rod in the floor plan of the building, mm	z основи с
 {}: part {} is discontinued	{}: виріб {} знято з виробництва
 {}: part {} is discontinued, successor {}	{}: виріб {} знято з виробництва, наступник {}
 {}: the program to run is missing	{}: відсутня програма для запуску
-Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Під'єднати жили до клем колодок, яких ще немає на жодній сторінці і до яких нічого не під'єднано, замість створення нових; without_terminal називає решту жил
