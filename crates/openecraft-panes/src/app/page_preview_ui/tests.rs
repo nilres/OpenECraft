@@ -115,6 +115,8 @@ fn a_picture_is_kept_until_its_page_draws_something_else() {
     let (drawings, textures) = ([1, 2].map(|p| kit.drawing(p)), |kit: &Kit| [1, 2].map(|p| kit.st.pictures[&p].image.as_ref().unwrap().id()));
     let before = textures(&kit);
     kit.session.prj.test_edit().pages[1].texts.push(TextItem { id: 900, text: "New".into(), pos: openecraft_core::geom::p(100.0, 100.0), ..Default::default() });
+    // The pane waits for the end of a step.
+    kit.session.commit(true);
     kit.drawn();
     let after = textures(&kit);
     assert_eq!((kit.drawing(1), after[0]), (drawings[0], before[0]), "the page that did not change keeps its picture");
