@@ -145,5 +145,25 @@ pub fn place_devices(prj: &mut Project, enc: usize, items: Vec<panel::PanelItem>
     (ids, around)
 }
 
+/// Puts the accessories, rails, cable ducts or busbars `items` ([`panel::placing::placed`]) into the enclosure `enc`, an
+/// accessory with the further items of its 3D macro. Gives the ids of the items and those of the further ones.
+pub fn place_items(prj: &mut Project, enc: usize, items: Vec<panel::PanelItem>) -> (Vec<u64>, Vec<u64>) {
+    let (mut ids, mut around) = (Vec::new(), Vec::new());
+    for mut it in items {
+        it.id = prj.new_id();
+        let accessory = it.kind == panel::ItemKind::Accessory;
+        if accessory {
+            // A frame that joins two enclosures goes into the nearest opening made for it.
+            panel::fit::into_opening(prj, enc, &mut it);
+        }
+        let id = panel::fit::add_panel(prj, enc, it);
+        ids.push(id);
+        if accessory {
+            around.extend(place_panel_items(prj, enc, id));
+        }
+    }
+    (ids, around)
+}
+
 #[cfg(test)]
 mod tests;

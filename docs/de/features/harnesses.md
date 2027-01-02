@@ -104,12 +104,20 @@ hat, und eine Kopie des Projekts beginnt ohne diese Aufzeichnung. *Ausgebaut*
 (`forget_exported_wires`) entfernt die gelöschten und geänderten, `wire_export_status` zählt
 alle. Die Produktions-Leitungsliste (`wire_list`) enthält immer jede Leitung.
 
+**Nur die ausgewählten Leitungen:** *Ausgewählte Leitungen speichern…* an derselben Stelle
+speichert die Liste der Leitungen, die auf der angezeigten Seite ausgewählt sind; der
+Parameter `wires` benennt sie in den vier Listen. Als exportiert vermerkt werden sie nicht.
+Die allgemeine Liste nennt außerdem das Bündel jeder Leitung, die Richtung, in der sie ihre
+Enden verlässt, und die Kabelkanäle und Verlegewege, durch die sie läuft, und nimmt ein
+anderes Trennzeichen und einen anderen Zeichensatz (`separator`, `encoding`).
+
 **Texte auf den Leitungen:** Ein Automat, der auf die Leitungen druckt, bekommt je einen Text für Anfang, Ende und Mitte
 jeder Leitung (`text_from`, `text_to`, `text_middle` der Listen für Komax, Schleuniger und Rittal). `{wire}`, `{from}`,
 `{to}`, `{harness}`, `{color}` und `{section}` stehen für die Werte der Leitung: `{wire} {to}` druckt ihre Nummer und ihr
 Ziel. Die Liste hat dann die Spalten `TextFrom`, `TextTo` und `TextMiddle`; ein Exportprofil behält die Texte je Automat.
-Eine Einzelleitung eines Schaltschranks hat kein `{harness}`. *Neue Leitungen speichern…* schreibt die Liste ohne Texte:
-stattdessen mit `scope=new` und den Texten exportieren, danach `mark_wires_exported`.
+Eine Einzelleitung eines Schaltschranks hat kein `{harness}`. *Neue Leitungen speichern…* und *Ausgewählte
+Leitungen speichern…* schreiben die Liste ohne Texte: stattdessen mit `scope=new` oder `wires` und den Texten
+exportieren, nach `scope=new` dann `mark_wires_exported`.
 
 ## Nagelbrettzeichnungen
 

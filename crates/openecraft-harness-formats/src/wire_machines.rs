@@ -157,6 +157,8 @@ fn named(rows: Vec<Vec<String>>, charset: Option<&Charset>, texts: Texts) -> (Ve
         .map(|(i, mut r)| {
             let name = if r[HARNESS].is_empty() { (i + 1).to_string() } else { format!("{}-{}", r[HARNESS], i + 1) };
             let printed = (!texts.is_empty()).then(|| texts.of(&r));
+            // The columns behind the ID are of the general list only.
+            r.truncate(ID + 1);
             for f in [HARNESS, WIRE, FROM, TO, MARKING] {
                 r[f] = map(&r[f], true);
             }

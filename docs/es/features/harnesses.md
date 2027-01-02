@@ -99,12 +99,20 @@ proyecto empieza sin este registro. *Retirados* (`forget_exported_wires`) quita 
 y modificados, `wire_export_status` los cuenta todos. La lista de hilos de producción
 (`wire_list`) contiene siempre todos los hilos.
 
+**Solo los hilos seleccionados:** *Guardar hilos seleccionados…* en el mismo lugar guarda la
+lista de los hilos seleccionados en la página mostrada; el parámetro `wires` los nombra en
+las cuatro listas. No se registran como exportados. La lista general indica además el haz de
+cada hilo, la dirección en la que sale de sus extremos y las canaletas y las rutas de
+tendido por las que pasa, y admite otro separador y otro juego de caracteres (`separator`,
+`encoding`).
+
 **Textos en los hilos:** una máquina que imprime en los hilos recibe un texto para el principio, el final y el centro de
 cada hilo (`text_from`, `text_to`, `text_middle` de las listas para Komax, Schleuniger y Rittal). `{wire}`, `{from}`,
 `{to}`, `{harness}`, `{color}` y `{section}` representan los valores del hilo: `{wire} {to}` imprime su número y su destino.
 La lista tiene entonces las columnas `TextFrom`, `TextTo` y `TextMiddle`; un perfil de exportación guarda los textos de una máquina.
-Un hilo suelto de un armario no tiene `{harness}`. *Guardar hilos nuevos…* escribe la lista sin textos: expórtela en su
-lugar con `scope=new` y los textos, después `mark_wires_exported`.
+Un hilo suelto de un armario no tiene `{harness}`. *Guardar hilos nuevos…* y *Guardar hilos seleccionados…* escriben
+la lista sin textos: expórtela en su lugar con `scope=new` o `wires` y los textos, tras `scope=new` después
+`mark_wires_exported`.
 
 ## Planos de clavos
 

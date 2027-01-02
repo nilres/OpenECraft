@@ -204,6 +204,14 @@ montre d'abord ce qui change et ne réunit des identificateurs que si *Réunir l
 identificateurs qui reçoivent le même texte* est activé. Un renommage y a l'option *Avec
 les niveaux en dessous*.
 
+**Textes et ordre des identificateurs.** Un identificateur a une description et un *Champ supplémentaire*, un second
+texte (`define_structure --supplement`). Les deux sont traduits comme les autres textes du projet : dans un projet qui a
+des langues cibles, *Langue* au-dessus du tableau les montre et les modifie dans l'une d'elles (commande
+`set_translation`), et les mots manquants les citent. *Désignation d'origine* est le nom d'un identificateur avant son
+premier renommage ; les niveaux en dessous, qui ne font que suivre, gardent la leur. *Tri* met les identificateurs d'un
+aspect, niveau par niveau, ou les codes d'un aspect de page dans l'ordre de leur texte ou de leur description (commande
+`sort_structure`). Le tri se fait une fois : ils peuvent ensuite de nouveau être déplacés à la main.
+
 **Codes lettres.** *Gestion des identificateurs de structure › Codes lettres* choisit
 comment s'écrivent les lettres des repères d'appareil : IEC 81346-2:2009 avec une
 lettre (`-K1` relais, `-Q1` contacteur) ou deux lettres (`-KF1`, `-QA1`), IEC
@@ -263,6 +271,12 @@ par niveau) ; les numéros de page peuvent compter par désignation, de sorte qu
 et `&EMA/1` existent tous deux, et *Trier les pages par désignation* range les pages
 selon elle. Commandes : `define_structure` (aspect `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
+
+**Aspects qui ne font que décrire une page.** *Décrivent seulement la page* dans la gestion de la structure marque
+les aspects qui restent sur la page et dont ses appareils héritent, mais que son nom complet omet : avec
+l'emplacement marqué, la page 3 de `=F1+MC` est `=F1/3` dans les renvois, les rapports et les numéros de page.
+Tant que deux pages auraient alors un même nom complet, le changement est refusé et les nomme, dix au plus.
+Commande : `set_structure_aspects --describing`.
 
 ## Renvois en direct
 
@@ -901,7 +915,8 @@ repère, adresse et désignations. Commande :
 *Retirer de la page* (menu contextuel d'un symbole) conserve une fonction d'un appareil dans l'onglet
 *Non placés*, sous *Conservées avec leurs données* : repère, texte de fonction, points de connexion,
 propriétés et id restent, et un clic ou un glisser replace la même fonction. Les bornes, broches et
-points API restent avec leur bornier, connecteur ou carte. Les propriétés d'une fonction conservée se modifient une fois
+points API restent avec leur bornier, connecteur ou carte. Si plusieurs symboles sont sélectionnés, toutes leurs fonctions quittent la page en une étape ;
+ce qui ne peut pas être conservé y reste, toujours sélectionné ; pointer le message montre pourquoi. Les propriétés d'une fonction conservée se modifient une fois
 qu'elle est placée. Supprimer un symbole supprime toujours sa
 fonction. Commandes : `unplace_function`, `place_unplaced_function`, `create_unplaced_function`,
 `delete_unplaced_function`.

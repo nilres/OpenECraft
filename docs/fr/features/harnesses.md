@@ -104,12 +104,20 @@ commence sans ce relevé. *Retirés* (`forget_exported_wires`)
 enlève les supprimés et les modifiés, `wire_export_status` les compte tous. La liste de fils
 de production (`wire_list`) contient toujours chaque fil.
 
+**Seulement les fils sélectionnés :** *Enregistrer les fils sélectionnés…* au même endroit
+enregistre la liste des fils sélectionnés sur la page affichée ; le paramètre `wires` les
+désigne dans les quatre listes. Ils ne sont pas notés comme exportés. La liste générale
+indique aussi le faisceau de chaque fil, la direction dans laquelle il quitte ses extrémités
+ainsi que les goulottes et les chemins de routage qu'il emprunte, et accepte un autre
+séparateur et un autre jeu de caractères (`separator`, `encoding`).
+
 **Textes sur les fils :** une machine qui imprime sur les fils reçoit un texte pour le début, la fin et le milieu de chaque
 fil (`text_from`, `text_to`, `text_middle` des listes pour Komax, Schleuniger et Rittal). `{wire}`, `{from}`, `{to}`,
 `{harness}`, `{color}` et `{section}` représentent les valeurs du fil : `{wire} {to}` imprime son numéro et sa destination.
 La liste a alors les colonnes `TextFrom`, `TextTo` et `TextMiddle` ; un profil d'exportation garde les textes d'une machine.
-Un fil simple d'une armoire n'a pas de `{harness}`. *Enregistrer les nouveaux fils…* écrit la liste sans textes :
-exportez-la plutôt avec `scope=new` et les textes, puis `mark_wires_exported`.
+Un fil simple d'une armoire n'a pas de `{harness}`. *Enregistrer les nouveaux fils…* et *Enregistrer les fils
+sélectionnés…* écrivent la liste sans textes : exportez-la plutôt avec `scope=new` ou `wires` et les textes, après
+`scope=new` puis `mark_wires_exported`.
 
 ## Plans de clouage
 

@@ -94,12 +94,18 @@ starts without the record. *Taken out*
 (`forget_exported_wires`) clears the deleted and changed ones, `wire_export_status` counts
 them all. The production wire list (`wire_list`) always holds every wire.
 
+**Only the wires selected:** *Save selected wires…* in the same place saves the list of the
+wires selected on the page shown; parameter `wires` names them in the four lists. They are not
+recorded as exported. The general list also names the bundle of each wire, the direction it
+leaves its ends in and the ducts and routing paths it runs through, and takes another
+separator and character set (`separator`, `encoding`).
+
 **Texts on the wires:** a machine that prints on the wires gets a text for the start, the end and the middle of each
 wire (`text_from`, `text_to`, `text_middle` of the lists for Komax, Schleuniger and Rittal). `{wire}`, `{from}`, `{to}`,
 `{harness}`, `{color}` and `{section}` stand for the values of the wire: `{wire} {to}` prints its number and where it goes.
 The list then has the columns `TextFrom`, `TextTo` and `TextMiddle`; an export profile keeps the texts for a machine.
-A single wire of a cabinet has no `{harness}`. *Save new wires…* writes the list without texts: export it with `scope=new`
-and the texts instead, then `mark_wires_exported`.
+A single wire of a cabinet has no `{harness}`. *Save new wires…* and *Save selected wires…* write the list without
+texts: export it with `scope=new` or `wires` and the texts instead, after `scope=new` then `mark_wires_exported`.
 
 ## Nailboard drawings
 

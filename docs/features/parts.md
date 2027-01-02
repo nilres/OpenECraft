@@ -352,6 +352,15 @@ shows the numbers as position. A part without one has no position there, and the
 `bill_numbers` names it, as well as a number given to several parts. Commands:
 `number_bill_of_materials`, `set_bill_position`, `remove_bill_positions`.
 
+*Export CSV…* and *Export Excel…* in that pane write the quantities as a table to edit: a row for
+each part of each device with an ID that finds it again. *Import CSV / Excel…* reads the edited
+table and first shows what it would change; rows that cannot be taken are listed with the reason.
+What is applied is one undo step. The columns `quantity` and `position` are read back, and the
+position number counts for the part in all its rows. Columns may be moved or added; a row that is
+missing and an empty position change nothing. Rows with `no` under `editable` are counted by the
+program, such as cables, enclosures and wiring. Exports: `bill_quantities_csv`,
+`bill_quantities_xlsx`; command: `import_bill_quantities`.
+
 *Parts without a device* in that pane shows, instead of the bill, the parts the project holds that
 no device, cable, harness or planned device and nothing in the panel layout uses. Drag one by its
 number onto a schematic page and it becomes a device there. Commands:
@@ -366,6 +375,8 @@ often than allowed and notes what is still to be used. The list changes neither 
 project uses without being on the list can be dragged onto a page as well. *Import CSV / Excel* reads entries from a CSV file or an
 Excel workbook with the columns `Part`, `Allowed`, `Section` and `Description`, added to the list or in its place;
 the export writes them with the quantities used and remaining. A row that cannot be read refuses the file.
+*By product group* lists the parts, those used without being on the list too, by top group and product group in the order
+of their item numbers; without it they stand in the order they were entered.
 Commands: `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part`; of the command line
 `import_monitored_parts`; exports `monitored_parts_csv` and `monitored_parts_xlsx`.
 
