@@ -451,6 +451,8 @@ Fits the plastic covers of all panels of the field grid of an enclosure, or of e
 Fix the errors	Ret fejlene
 Fixes the errors of the project check one after the other	Retter projektkontrollens fejl én efter én
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Flag adskilt med kommaer: analysed, autoconnect, report, graphic, planning, topology
+Flat pattern of a copper bar (DXF)	Udfoldning af en kobberskinne (DXF)
+Flat patterns of all copper bars (DXF, ZIP)	Udfoldninger af alle kobberskinner (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Flade tage og jordmonteret: retning, modulerne vender mod, i grader, mod uret set ovenfra (0: mod +z)
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	For et symbol: nøglen til det medfølgende symbol, det tegnes i stedet for, f.eks. coil; begge skal have de samme tilslutningspunkter
 Forgets the manual order of the pins of a plug: they follow their designations	Glemmer den manuelle rækkefølge af benene i et stik: de følger deres betegnelser
@@ -909,6 +911,7 @@ Name of the segment	Segmentets navn
 Name of the title block (with page_type: empty removes the choice)	Tegningshovedets navn (med page_type: tom fjerner valget)
 Name of the view definition	Visningsdefinitionens navn
 Name of the work area	Arbejdsområdets navn
+Name or id of the copper bar (default: the only one of the project)	Navn eller ID på kobberskinnen (standard: den eneste i projektet)
 Name or id; the tag for places	Navn eller id; betegnelsen for placeringer
 Name placed by hand: X offset from the insertion point in mm	Navn placeret manuelt: X-forskydning fra indsætningspunktet i mm
 Name placed by hand: Y offset from the insertion point in mm	Navn placeret manuelt: Y-forskydning fra indsætningspunktet i mm
@@ -946,7 +949,6 @@ No connection class {}	Ingen forbindelsesklasse {}
 No connection point {} on this page	Intet tilslutningspunkt {} på denne side
 No connection symbol with id {}	Intet forbindelsessymbol med id {}
 No control point {}	Intet støttepunkt {}
-No copper bar {}	Ingen kobberskinne {}
 No device description {}	Ingen enhedsbeskrivelse {}
 No device group {}	Ingen enhedsgruppe {}
 No dimension {}	Ingen målsætning {}
