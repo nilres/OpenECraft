@@ -1792,7 +1792,8 @@ fn the_connections_follow_what_a_group_by_wire_takes() {
     let mut q = NetQueries::default();
     assert_same(&prj, &mut q, "before");
     let device = Some(GroupDevice::of(&prj, "-Q1").unwrap());
-    let edits: [(&str, Box<dyn Fn(&mut Project)>); 5] = [
+    type Edit = Box<dyn Fn(&mut Project)>;
+    let edits: [(&str, Edit); 5] = [
         ("a group", Box::new(move |prj| prj.wire_numbering.groups = vec![NumberGroup { by: GroupBy::Device, device: device.clone(), extent: Extent::Wire, ..Default::default() }])),
         ("numbered", Box::new(|prj| {
             let (open, bridged) = (Netlist::build(prj, false), Netlist::build(prj, true));
