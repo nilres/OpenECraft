@@ -321,6 +321,44 @@ porte ou un mur dessiné jusqu'à un millimètre à côté de son mur est posé 
 boîte de dialogue de l'import dit combien de feuilles sont des plans et combien de
 salles, de portes et d'appareils chacune contient.
 
+## Projets d'autres logiciels de CAO
+
+Les projets de ces logiciels s'ouvrent comme des projets à part entière : *Fichier ›
+Importer › Importer un projet d'un autre logiciel…*, *Fichier › Ouvrir*, ou
+`import_project` en ligne de commande. Le fichier est lu directement ; l'autre logiciel
+n'est pas nécessaire.
+
+| Logiciel | Fichiers |
+| --- | --- |
+| EPLAN Electric P8 | sauvegarde de projet (`.zw1`), archive d'export (`.epdz`), export AutomationML (`.aml`), export de projet avec ses bibliothèques de symboles (`.epj` et les dossiers `.sdb` dans un fichier ZIP) |
+| WSCAD | sauvegarde de projet (`.wsPRAX`), dossier de projet (fichier ZIP), une seule page comme dessin (`.wsELD`, `.wsCBD` et autres) |
+| AutoCAD Electrical | le fichier de projet avec ses dessins (`.wdp` et `.dwg` dans un fichier ZIP) |
+| SEE Electrical | projet (`.sep`) |
+| sPlan 8 | dessin (`.spl8`) |
+| QElectroTech | projet (`.qet`, `.qetz`), élément (`.elmt`), plusieurs éléments (fichier ZIP) |
+| KiCad | schéma (`.kicad_sch`), le dossier du projet avec toutes ses feuilles (fichier ZIP) |
+| FluidSIM | circuit (`.circ`), plusieurs circuits d'une installation (fichier ZIP) |
+| TIA Portal | tables de variables API (`.xlsx`, `.xml`) et blocs en CONT et LOG (`.xml`), un fichier ou un fichier ZIP |
+
+Les pages arrivent avec leurs symboles, fils, potentiels, points d'interruption, bornes,
+câbles, adresses API et articles, dans la mesure où le fichier les contient. Les symboles
+que le programme n'a pas deviennent des symboles du projet avec le dessin de la source.
+
+**Ce qui est relié.** Une connexion vient de ce que dit le fichier : de sa liste de
+connexions s'il en a une, sinon du dessin selon les règles du logiciel d'origine. Si cela
+ne suffit pas, rien n'est relié, et le message après l'import le dit : un fil manquant se
+voit, un fil faux ne se voit pas. Le message cite tout ce que le projet ne contient pas
+comme la source, avec les endroits : ce qui manque, ce qui n'est que dessin, ce qui n'était
+pas clair. `openecraft-cli import_project` écrit la même liste.
+
+**TIA Portal.** Les variables et les blocs deviennent le programme API du projet. Le
+message cite les réseaux que le programme ne peut pas reprendre.
+
+```bash
+openecraft-cli -p plant.oec import_project --path backup.zw1
+openecraft-cli -p board.oec import_project --path kicad-project.zip
+```
+
 ## Projets d'un export EPLAN
 
 Un export de projet d'EPLAN (`.epj`, le format PXF, racine de type `Project`) s'ouvre comme
@@ -351,6 +389,13 @@ qu'il a omis : les pages de chaque sorte et celles qu'il n'a pas pu lire (une pa
 n'arrête pas l'import), les placements dont il ne peut pas dessiner le symbole, les repères de
 connexion, espaces réservés et reports et les enregistrements qu'il n'a pas compris. Les
 potentiels ne sont pas encore importés.
+
+Le rapport *Rapport d'importation* (*Rapports*, `report --kind import_report` en ligne de commande)
+énumère le tout un par un et reste dans le projet : chaque page omise, chaque symbole, appareil, câble et
+point de connexion ou de potentiel avec sa page et son ID dans le fichier, chaque propriété que l'import
+ne lit pas (par son numéro, avec sa fréquence et sa première valeur, si bien qu'un texte de fonction
+perdu se remarque) et les enregistrements hors des pages par leur nom. Une ligne mène à son objet ou à
+sa page. Les attributs des enregistrements eux-mêmes ne sont pas listés.
 
 Les nombres devant le numéro de page d'un identifiant de page (`1 2:5`) ne sont pas des textes de
 structure, et l'export ne les relie pas aux textes ; la structure des pages n'est donc pas

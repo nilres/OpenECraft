@@ -2325,6 +2325,23 @@ fn connections_of_one_key_read_their_own_rows() {
     assert_eq!(run(&prj, &an, &def).unwrap().rows, [["1:0-2:0", "OG", "OG", "true"], ["1:0-2:0", "WH", "WH", "true"]]);
 }
 
+/// F06.15: a format of a connection gives the tightening torque its parts tell for the clamps at its ends, nothing for a
+/// clamp nothing is known of.
+#[test]
+fn a_connection_gives_the_torque_of_its_clamps() {
+    let mut prj = demo_project();
+    let mut part = openecraft_core::panel::part_by_number(&prj, &prj.devices["-K1"].parts[0].number).unwrap().into_owned();
+    part.connection_points = part.connection_points_or_default().0;
+    part.connection_points.iter_mut().for_each(|c| (c.min_torque, c.max_torque) = (0.8, 1.2));
+    prj.parts.retain(|p| p.number != part.number);
+    prj.parts.push(part);
+    let an = Analysis::build(&prj);
+    let def = ReportDef { columns: ["from", "from_torque", "to", "to_torque"].map(|f| col("X", f, 1.0)).to_vec(), ..connection_list() };
+    let rows = run(&prj, &an, &def).unwrap().rows;
+    let torque = |at: &str| rows.iter().flat_map(|r| [(&r[0], &r[1]), (&r[2], &r[3])]).find(|(p, _)| *p == at).map(|(_, t)| t.as_str());
+    assert_eq!((torque("-K1:A1"), torque("-K1:53")), (Some("0.8 – 1.2"), Some("")), "{rows:?}");
+}
+
 #[test]
 fn the_data_of_a_connection_is_shown_as_typed_and_says_whether_it_is_drawn() {
     let prj = demo_project();
@@ -2640,4 +2657,16 @@ fn connections_are_filtered_by_kind_and_administration() {
         assert_eq!(c(kind.code(), "", &[], false), (name, "jumper"));
     }
     assert_eq!(c(JumperKind::RAIL, "", &[], false), ("rail", "jumper"));
+}
+
+/// F06.12: a net gives the frequency and the counter potentials of its potential.
+#[test]
+fn a_net_gives_the_frequency_and_the_counter_potentials() {
+    let mut prj = demo_project();
+    let l1 = prj.potentials.iter_mut().find(|p| p.name == "L1").unwrap();
+    (l1.frequency, l1.counters) = (50.0, vec!["N".into(), "L2".into()]);
+    let an = Analysis::build(&prj);
+    let def = ReportDef { root: ReportRoot::Net, filter: "name = \"L1\"".into(), columns: ["frequency", "counter_potentials"].map(|f| col("X", f, 1.0)).to_vec(), ..ReportDef::default() };
+    let rows = run(&prj, &an, &def).unwrap().rows;
+    assert_eq!(rows, [["50 Hz", "N, L2"]]);
 }
