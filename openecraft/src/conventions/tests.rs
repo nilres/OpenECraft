@@ -104,6 +104,7 @@ const GENERAL_NAMED_KINDS: &[&str] = &[
     "crates/openecraft-core/src/storage/merge.rs",
     "crates/openecraft-core/src/unused_items.rs",
     "crates/openecraft-design/src/interchange.rs",
+    "crates/openecraft-design/src/macro_boxes/schemes.rs",
     "crates/openecraft-model/src/identity.rs",
     "crates/openecraft-model/src/model/standards.rs",
     // The rename of a property follows General and every standard.
@@ -113,7 +114,7 @@ const GENERAL_NAMED_KINDS: &[&str] = &[
 
 #[test]
 fn kinds_chosen_by_name_are_read_through_the_standards() {
-    let fields = ["property_db.replacements", "marking.schemes", "integration.import_schemes", "integration.export_profiles", "prj.numbering_schemes", "prj.comparison_schemes", "scheme_bundles.bundles"];
+    let fields = ["property_db.replacements", "marking.schemes", "integration.import_schemes", "integration.export_profiles", "prj.numbering_schemes", "prj.comparison_schemes", "prj.macro_update_schemes", "scheme_bundles.bundles"];
     let names = |text: &str| text.lines().any(|l| !l.trim_start().starts_with("//") && fields.iter().any(|f| l.contains(f)));
     let found: Vec<String> = all_rust_files()
         .iter()
@@ -649,8 +650,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("references", &["frame", "functions", "index", "model", "netlist", "properties", "representation", "structure", "symbols"]),
     ("electrofluid", &["fluid", "index", "issue", "model", "references", "structure", "symbols"]),
     ("process", &["index", "model", "symbols"]),
-    ("plc", &["charset", "frame", "model", "netlist", "parts", "plc_hw", "settings", "symbols", "symlib", "text"]),
-    ("plc_hw", &["devdesc", "issue", "model", "ops", "parts", "plc", "properties"]),
+    ("plc", &["charset", "frame", "letter_codes", "model", "netlist", "parts", "plc_hw", "settings", "symbols", "symlib", "text"]),
+    ("plc_hw", &["devdesc", "issue", "model", "ops", "parts", "plc", "properties", "settings"]),
     ("devdesc", &["model", "parts", "xml"]),
     ("lighting", &["installation", "issue", "loads", "model", "panel", "parallel", "parts", "table"]),
     ("installation", &["electrical", "frame", "functions", "geom", "issue", "letter_codes", "loads", "model", "netlist", "ops", "panel", "parts", "protection", "ratings", "rules", "shortcircuit", "sizing", "symbols"]),
@@ -678,6 +679,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("spatial", &["geom", "graphics", "model", "render"]),
     ("cabledef", &["geom", "issue", "line", "model", "ops", "properties", "props", "structure"]),
     ("structure_boxes", &["device_boxes", "geom", "issue", "model", "ops", "structure", "symbols"]),
+    ("structure_edit", &["model", "ops", "structure"]),
     ("conndef", &["geom", "issue", "line", "model", "netlist", "potentials", "wirenum"]),
     ("line", &["model", "netlist", "potentials"]),
     ("wiring", &["model", "panel", "production"]),

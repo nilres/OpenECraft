@@ -1180,6 +1180,7 @@ Macro {} has version {} and version {} (page {})	Макрос {} має верс
 Macro {}: the macro changed since this box was placed. Update the box first	Макрос {}: макрос змінився після розміщення цієї рамки. Спочатку оновіть рамку
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Макрос {}: у проєкті більше немає макросу, з якого було розміщено цю рамку. Спочатку оновіть рамку
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Макрос {}: у проєкті більше немає макросу, з якого було розміщено цю рамку. Оновлення рамки накреслить замість нього макрос стандарту {}
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Макрос {}: схема оновлення бере лише деякі його рамки, а проєкт зберігає один макрос із кожною назвою. Оновіть усі його рамки
 Macros {} and {} have the same item number {}	Макроси {} і {} мають однаковий номер елемента {}
 Magnetic sensor	Магнітний датчик
 Magnetic trip current	Струм електромагнітного розчеплення
@@ -1375,7 +1376,6 @@ No connection between {} and {}	Немає з'єднання між {} і {}
 No devices to add to the single-line diagram	Немає пристроїв для додавання до однолінійної схеми
 No document embedded - choose a file in the page properties	Документ не вбудовано – виберіть файл у властивостях сторінки
 No enclosure has a hole or a cutout	Жоден корпус не має отвору або вирізу
-No enclosure in the panel layout yet.	У компонуванні шафи ще немає корпусу.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Немає вільного місця для кабельного вводу на сторонах, через які може вийти кабель: звільніть місце або додайте фланець кабельного вводу
 No furniture and no task area {}	Немає ні меблів, ні зони зорової задачі {}
 No identifying letter for the device tag.	Немає літерного коду для позначення пристрою.
@@ -1438,6 +1438,7 @@ Not actuated	Не задіяно
 Not an Excel workbook (.xlsx)	Не є книгою Excel (.xlsx)
 Not connected	Не підключено
 Not found	Не знайдено
+Not grouped	Без групування
 Not in the single-line diagram	Немає в однолінійній схемі
 Not of the form the reader takes: {}	Не тієї форми, яку приймає читання: {}
 Not reached	Не досягнуто
@@ -1648,6 +1649,7 @@ Part differs	Виріб відрізняється
 Part note	Примітка до виробу
 Part numbers	Номери виробів
 Part numbers that differ only in case	Номери виробів, що відрізняються лише регістром
+Part {} has no position number in the bill of materials	Виріб {} не має номера позиції у специфікації
 Part {} is {} in the PLM system (used by {})	Виріб {} у системі PLM має стан {} (використовується в {})
 Partial	Часткова
 Partition {}	Перегородка {}
@@ -1659,6 +1661,8 @@ Passing NO contact, on actuation	Імпульсний замикальний к�
 Passing NO contact, on release	Імпульсний замикальний контакт, під час відпускання
 Passive components	Пасивні компоненти
 Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Пароль, який програма читання запитує перед відкриттям PDF, з літер, цифр і знаків англійської клавіатури; файл шифрується AES-256 (не з pdfa)
+Per manufacturer	За виробниками
+Per product group	За групами продуктів
 Performance level (PL)	Рівень ефективності (PL)
 Permitted (s)	Допустимо (s)
 Phase (L)	Фазний провідник (L)
@@ -1713,8 +1717,9 @@ Pollution degree	Ступінь забруднення
 Port size	Розмір приєднання
 Port {} has more than {} cables	Порт {} має понад {} кабелів
 Port {} is connected more than once	Порт {} підключено кілька разів
-Pos	Поз.
 Position (mm)	Положення (мм)
+Position number {} of the bill of materials is given to several parts: {}	Номер позиції {} специфікації надано кільком виробам: {}
+Position numbers of the bill of materials	Номери позицій специфікації
 Position of the main function	Позиція основної функції
 Position switch NC	Кінцевий вимикач, розмикальний
 Position switch NC LS (JIS)	Кінцевий вимикач, розмикальний LS (JIS)
@@ -1991,6 +1996,8 @@ Row without a key not taken: {}	Рядок без ключа не прийнят
 Row {} not found	Рядок {} не знайдено
 Row {}: no job	Рядок {}: немає завдання
 Row {}: unknown status {}	Рядок {}: невідомий стан {}
+Row {}: {}	Рядок {}: {}
+Rows {} and {} have the same identifier {}	Рядки {} і {} мають те саме позначення {}
 Rule check {}	Перевірка правила {}
 Rule checks	Перевірки правил
 Rule set verification	Перевірка за наборами правил
@@ -2084,6 +2091,7 @@ Setting range	Діапазон налаштування
 Setting range of the motor protection switch	Діапазон налаштування автоматичного вимикача захисту двигуна
 Setting {} takes a single value, not a list or an object: its value is left out	Налаштування {} приймає одне значення, а не список чи об’єкт: його значення пропускається
 Setting {} takes a whole number from {} to {}: {} is read as {}	Налаштування {} приймає ціле число від {} до {}: {} читається як {}
+Several pages would have the same full name: {}. Rename or renumber them first	Кілька сторінок мали б однакову повну назву: {}. Спочатку перейменуйте або перенумеруйте їх
 Sheath colour	Колір оболонки
 Sheath material	Матеріал оболонки
 Shed roof	Односхилий дах
@@ -2475,6 +2483,7 @@ The plot boundary encloses no area	Межа ділянки не охоплює �
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Межа ділянки не є багатокутником: вона перетинає сама себе або має менше трьох кутів
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Рамка аркуша {} походить зі стандарту {}: щоб змінити рамку проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Таблиця стилів друку походить зі стандарту {}: щоб змінити таблицю проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
+The position numbers would go beyond {}: choose a smaller start or step	Номери позицій перевищили б {}: виберіть менший початок або менший крок
 The program name is longer than {} characters	Назва програми довша за {} символів
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Назва програми {} не є номером, як назва першої програми: задайте цифри як її кінець (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Назва програми {} зайнята, зарезервована або задовга: програма називається {}
@@ -2491,6 +2500,7 @@ The project has no report blocks	У проєкті немає блоків зв�
 The project has several enclosures: name one	У проєкті кілька корпусів: вкажіть один
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Проєкт збережено у форматі файлу {} новішою версією OpenECraft; ця версія ({}) відкриває формати файлів до {}. Оновіть OpenECraft, щоб відкрити його.
 The project is in the older file format {}: upgrade it first	Проєкт має застарілий формат файлу {}: спочатку перетворіть його
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	Проєкт веде номери позицій специфікації, але якийсь виріб його не має або кілька виробів мають однаковий, тому список, що називає вироби за позицією, неоднозначний. Виправлення: пронумеруйте вироби без номера на панелі «Специфікація» або змініть там один із номерів.
 The project name must not contain these characters: {}	Назва проєкту не повинна містити ці символи: {}
 The project name must not end in a dot or a space	Назва проєкту не повинна закінчуватися крапкою або пробілом
 The project name must not start with a dot	Назва проєкту не повинна починатися з крапки
@@ -2535,10 +2545,13 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	У шаблоні немає жодного розділу
 The template is longer than {} characters	Шаблон довший за {} символів
 The template of {} has no section [{}]	У шаблоні верстата {} немає розділу [{}]
+The text to find must not be empty	Шуканий текст не має бути порожнім
 The time of day is 0 to 24 hours	Час доби становить від 0 до 24 годин
 The time zone is -12 to 14 hours from UTC	Часовий пояс становить від -12 до 14 годин відносно UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Основний напис {} походить зі стандарту {}: щоб змінити напис проєкту, вилучіть його зі стандарту або приберіть стандарт зі списку
 The turn or the corner radius is not a number	Поворот або радіус кута не є числом
+The update scheme needs a name	Схемі оновлення потрібна назва
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Схема оновлення {} походить зі стандарту {}: щоб змінити власну схему проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
 The view {} has no input named {}	У поданні {} немає поля введення з назвою {}
 The wall zone and the distance of the points cannot be negative	Пристінна зона та відстань між точками не можуть бути від’ємними
 The weather file has {} of the 8760 hours of a year	Файл погоди має {} із 8760 годин року

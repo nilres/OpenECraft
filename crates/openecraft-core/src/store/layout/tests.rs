@@ -655,7 +655,7 @@ fn a_folder_of_layout_31_opens_and_is_raised_by_the_next_save() {
     read.sync_library_ids(&prj);
     old.save(&read).unwrap();
     let new = ProjectFolder::open(&path).unwrap();
-    assert_eq!(new.manifest.layout, 32);
+    assert_eq!(new.manifest.layout, FOLDER_LAYOUT);
     assert!(new.load().unwrap().project == read && library_files(&dir).iter().any(|f| f.starts_with("library/general/workflow_bundle/")));
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
