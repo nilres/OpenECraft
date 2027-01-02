@@ -470,6 +470,7 @@ Cable ends	Kábelvégek
 Cable from	Kábel innen
 Cable markers	Kábeljelölők
 Cable passage to {}	Kábelátvezetés ehhez: {}
+Cable {} made, connections on its cores: {}.	A(z) {} kábel létrehozva, kapcsolatok az erein: {}.
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	A kábelek és csövek nyomvonala a háttérben újra készül; addig a 3D nézet a korábbi nyomvonalakat mutatja.
 Cables and tubes	Kábelek és csövek
 Cables between the same devices one after another	Az azonos eszközök közötti kábelek egymás után
@@ -616,6 +617,7 @@ Click the corners of the plot boundary · click the first one, double-click or E
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Kattintson a belső falak végeire; minden kattintás a következőt kezdi, a fal közelében lévő végek a falhoz illeszkednek. Esc, Enter vagy dupla kattintás befejezi a láncot, újabb Esc az eszközt.
 Click the point the macro is to hang on the cursor by · Esc or right click to cancel	Kattintson arra a pontra, amelynél a makró a kurzorhoz kapcsolódik · Esc vagy jobb kattintás: mégse
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Kattintson a pontokra, amelyeken a görbe áthalad · dupla kattintás, {} vagy jobb kattintás lezárja a spline-t · Esc a befejezéshez
+Click the wires for the cores left: {}	Kattintson a vezetékekre a megmaradt erekhez: {}
 Click the wires one after the other: each takes the next free core of the cable	Kattintson egymás után a vezetékekre: mindegyik a kábel következő szabad erét kapja
 Click to add a node of the route network	Kattintson a nyomvonalhálózat egy csomópontjának hozzáadásához
 Click to add to the selected text.	Kattintson a kijelölt szöveghez való hozzáadáshoz.
@@ -1080,6 +1082,7 @@ Draw connections between facing connection points when symbols are placed or mov
 Draw inner walls	Belső falak rajzolása
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	A telekhatár megrajzolása a helyszínrajzon: kattintson a sarkokra, lezáráshoz az elsőre vagy nyomja meg az Entert; minden épületnek belül kell maradnia
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	A telekhatár megrajzolása a helyszínrajzon; minden épületnek belül kell maradnia
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Húzza a(z) {} kábel definíciós vonalát a vezetékein keresztül; a megmaradt erek ezután egyenként helyezhetők el · Esc vagy jobb kattintás a befejezéshez
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Rajzolja meg saját maga az oldalt: grafika minden oldalhoz és egy sorrajz, amely minden sornál ismétlődik; a szövegek az oszlopokat helyőrzőként használják
 Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Rajzolja a T-elem három vezetékét hozzá, vagy kapcsolja be az automatikus csatlakoztatást, és helyezze szabad csatlakozási pontokkal szembe
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Rajzolja a sarok két vezetékét hozzá, vagy kapcsolja be az automatikus csatlakoztatást, és helyezze szabad csatlakozási pontokkal szembe

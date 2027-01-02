@@ -890,6 +890,8 @@ pub struct Editor {
     pub autoroute: bool,
     /// Cable of new cable definition lines; empty = a new cable.
     pub cable_target: String,
+    /// The part of the new cable whose definition line [`Tool::CableDef`] draws next (its number).
+    pub cable_part: Option<String>,
     /// The cores of [`Editor::cable_target`] still to place with [`Tool::CableCores`]; the first is at the cursor.
     pub cores: Vec<String>,
     pub core_label_preview: Vec<render::CoreLabel>,
@@ -1196,6 +1198,7 @@ impl Default for Editor {
             shortcuts: Default::default(),
             gestures: Default::default(),
             cable_target: String::new(),
+            cable_part: None,
             cores: Vec::new(),
             core_label_preview: Vec::new(),
             core_label_preview_page: None,
@@ -1338,6 +1341,8 @@ pub struct CanvasOutput {
     /// A function to draw once more (Place in another representation): the application runs
     /// the command `place_function`.
     pub place_function: Option<PlaceFunction>,
+    /// The definition line of a new cable of a part: the application makes the step `insert_cable_part`.
+    pub insert_cable: Option<InsertCable>,
     /// An unplaced function to place with its data: the application runs the command `place_unplaced_function`.
     pub place_stored: Option<PlaceFunction>,
     /// Multiple copy placed with the mouse.
@@ -1346,6 +1351,13 @@ pub struct CanvasOutput {
     pub place_core: Option<PlaceCore>,
     /// The canvas with the select tool, for the context menu.
     pub response: Option<egui::Response>,
+}
+
+/// The line drawn for [`Editor::cable_part`].
+#[derive(Clone, Debug, PartialEq)]
+pub struct InsertCable {
+    pub part: String,
+    pub points: [P; 2],
 }
 
 /// A click of [`Tool::CableCores`].
@@ -1484,6 +1496,7 @@ impl Editor {
         self.place_stored = None;
         self.place_part = None;
         self.insert_copies = None;
+        self.cable_part = None;
         self.insert_again = false;
         self.pts.clear();
         self.coords.picking_base = false;
@@ -1577,6 +1590,7 @@ impl Editor {
                 "Click where four wires meet: the bridge leads the connection from one side to the three others, the opposite side first · {} turns it · Esc or right click to finish",
                 self.cmd_key(Cmd::Rotate)
             ),
+            Tool::CableDef if self.cable_part.is_some() => tr_fmt!("Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish", self.cable_part.as_deref().unwrap_or_default()),
             Tool::Junction(JunctionKind::Break) => tr("Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish").to_string(),
             Tool::CableDef if self.cable_target.is_empty() => tr("Draw a line across the wires that are cores of a new cable · Esc or right click to finish").to_string(),
             Tool::CableDef => tr_fmt!("Draw a line across the wires that are cores of cable {} · Esc or right click to finish", self.cable_target),
@@ -3633,6 +3647,9 @@ impl Editor {
                     prj.pages[page_i].structure_boxes.push(b);
                     out.open_properties = true;
                 }
+            }
+            Tool::CableDef if self.cable_part.is_some() => {
+                out.insert_cable = self.cable_part.clone().map(|part| InsertCable { part, points: [pts[0], pts[1]] });
             }
             Tool::CableDef => {
                 let id = openecraft_core::core_rules::draw(prj, page_i, [pts[0], pts[1]], &self.cable_target);

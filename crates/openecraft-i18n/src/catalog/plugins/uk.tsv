@@ -921,6 +921,7 @@ Main terminals (default); false: ordinary ones	Головні клеми (тип
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Коефіцієнт обслуговування: частка світла, що залишається зі старішими лампами та забрудненими поверхнями, понад 0 до 1 (типово 0,8)
 Makes a device of a part that has no symbol in the schematic and puts it into an enclosure: it has the function definition of the product group of its part, and the next free tag of its letters without a tag given	Створює пристрій із виробу без символу на схемі й ставить його в шафу: він має визначення функції групи виробів, а без заданого позначення — наступне вільне позначення своїх літер
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	Робить функцію головною функцією її пристрою: інші його символи головної функції стають допоміжними
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Створює новий кабель за виробом і проводить його лінію визначення через проводи: перетнуті з'єднання отримують відповідні жили за правилами reassign_cores, з'єднання іншого кабелю або джгута зберігають те, що мають. Решту жил розмістіть за допомогою place_cable_core
 Makes pages or page items content of a project option	Робить сторінки або елементи сторінок вмістом опції проєкту
 Makes terminals of a strip main terminals, or ordinary ones again. A main terminal begins an area that reaches to the next main terminal: a device on the rail that can have a part of its own (set_area_part); an ordinary terminal gives up the part of its area. In a block only the first terminal can be one	Робить клеми колодки головними або знову звичайними. Головна клема починає область, яка сягає наступної головної клеми: апарат на рейці, що може мати власний виріб (set_area_part); звичайна клема відмовляється від виробу своєї області. У блоці головною може бути лише перша клема
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Робить проводи на контактах роз'єму жилами плоского кабелю (шлейфу): контакт n отримує жилу n, як у роз'ємів IDC
@@ -1710,6 +1711,7 @@ Tag new devices by the format (default off: letter & n)	Позначати но�
 Tag of the device it joins	Позначення пристрою, до якого приєднується
 Tag of the device that joins	Позначення пристрою, що приєднується
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Позначення першого пристрою; його останній номер лічиться далі (типово: наступне вільне позначення з літерами виробу)
+Tag of the new cable; the next free one without it	Позначення нового кабелю; без нього — наступне вільне
 Tag of the other device	Позначення іншого пристрою
 Tag of the terminal strip, e.g. -X1	Позначення клемної колодки, напр. -X1
 Tags of new devices	Позначення нових пристроїв
@@ -1776,8 +1778,6 @@ The arms of a corner are one vertical and one horizontal direction, e.g. down le
 The beginning of the name of the classification system the class is taken from. Empty: ECLASS, else the first a product has	Початок назви системи класифікації, з якої береться клас. Порожньо: ECLASS, інакше перша у продукту
 The boxes of the macro of this name	Рамки макросу з цією назвою
 The cabinet to take over from: its name, or its id from similar_enclosures	Шафа, з якої переймають: її назва або її id із similar_enclosures
-The cable definition line crosses no wire	Лінія визначення кабелю не перетинає жодного проводу
-The cable definition line has no length	Лінія визначення кабелю не має довжини
 The cable has an overall shield	Кабель має загальний екран
 The catalog has no part {}	У каталозі немає виробу {}
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Симуляція кіл: кнопки, реле, лампи та двигуни з їхніми напругами і струмами, сценарії з очікуваннями

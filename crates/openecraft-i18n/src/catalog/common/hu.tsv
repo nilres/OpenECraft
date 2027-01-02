@@ -1054,6 +1054,8 @@ Text height in mm	Szövegmagasság mm-ben
 Text to find	Keresendő szöveg
 Texts	Szövegek
 The PLC plugin is switched off	A PLC-bővítmény ki van kapcsolva
+The cable definition line crosses no wire	A kábeldefiníciós vonal nem keresztez vezetéket
+The cable definition line has no length	A kábeldefiníciós vonalnak nincs hossza
 The catalog cannot be read: {}	A katalógus nem olvasható: {}
 The change could not be made an undo step and was not made	A módosításból nem lehetett visszavonási lépés, ezért nem történt meg
 The changes are listed as files only: {}	A módosítások csak fájlokként szerepelnek: {}

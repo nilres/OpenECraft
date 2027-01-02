@@ -921,6 +921,7 @@ Main terminals (default); false: ordinary ones	Fő sorkapcsok (alapértelmezett)
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Karbantartási tényező: a fény azon hányada, amely elöregedett lámpákkal és szennyezett felületekkel megmarad, 0 fölött 1-ig (alapérték 0,8)
 Makes a device of a part that has no symbol in the schematic and puts it into an enclosure: it has the function definition of the product group of its part, and the next free tag of its letters without a tag given	Készüléket készít egy olyan cikkből, amelynek nincs szimbóluma a kapcsolási rajzon, és egy szekrénybe teszi: a cikke termékcsoportjának funkciódefinícióját kapja, megadott jelölés nélkül pedig a betűinek következő szabad jelölését
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	Egy funkciót a készüléke főfunkciójává tesz: a készülék többi főfunkció-szimbóluma segédfunkcióvá válik
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Új kábelt hoz létre egy cikkből, és definíciós vonalát a vezetékeken keresztül húzza meg: a keresztezett kapcsolatok a reassign_cores szabályai szerint megfelelő ereket kapnak, a más kábelhez vagy kábelköteghez tartozók megtartják a sajátjukat. A megmaradt ereket a place_cable_core paranccsal helyezze el
 Makes pages or page items content of a project option	Oldalakat vagy oldalelemeket egy projektopció tartalmává tesz
 Makes terminals of a strip main terminals, or ordinary ones again. A main terminal begins an area that reaches to the next main terminal: a device on the rail that can have a part of its own (set_area_part); an ordinary terminal gives up the part of its area. In a block only the first terminal can be one	Egy léc sorkapcsait fő sorkapcsokká vagy újra közönségessé teszi. A fő sorkapocs egy tartományt kezd, amely a következő fő sorkapocsig tart: a sínen lévő készülék, amelynek saját alkatrésze lehet (set_area_part); a közönséges sorkapocs lemond a tartománya alkatrészéről. Egy blokkban csak az első sorkapocs lehet ilyen
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	A csatlakozó lábain lévő vezetékeket szalagkábel ereivé teszi: az n. láb az n. eret kapja, mint az IDC csatlakozóknál
@@ -1710,6 +1711,7 @@ Tag new devices by the format (default off: letter & n)	Új eszközök jelölés
 Tag of the device it joins	Annak a készüléknek az azonosítója, amelyhez csatlakozik
 Tag of the device that joins	A csatlakozó készülék azonosítója
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Az első készülék azonosítója; az utolsó száma folytatódik (alapértelmezés: a következő szabad azonosító az alkatrész betűivel)
+Tag of the new cable; the next free one without it	Az új kábel jele; nélküle a következő szabad
 Tag of the other device	A másik készülék azonosítója
 Tag of the terminal strip, e.g. -X1	A sorkapocsléc azonosítója, pl. -X1
 Tags of new devices	Új készülékek jelölései
@@ -1776,8 +1778,6 @@ The arms of a corner are one vertical and one horizontal direction, e.g. down le
 The beginning of the name of the classification system the class is taken from. Empty: ECLASS, else the first a product has	Annak az osztályozási rendszernek a neve (vagy annak eleje), amelyből az osztály származik. Üres: ECLASS, különben a termék első rendszere
 The boxes of the macro of this name	Az ilyen nevű makró dobozai
 The cabinet to take over from: its name, or its id from similar_enclosures	A szekrény, amelyből az átvétel történik: a neve vagy a similar_enclosures szerinti id
-The cable definition line crosses no wire	A kábeldefiníciós vonal nem keresztez vezetéket
-The cable definition line has no length	A kábeldefiníciós vonalnak nincs hossza
 The cable has an overall shield	A kábel teljes árnyékolással rendelkezik
 The catalog has no part {}	A katalógusban nincs {} cikk
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Az áramkörök szimulálva: nyomógombok, relék, jelzőlámpák és motorok feszültségeikkel és áramaikkal, forgatókönyvek elvárásokkal

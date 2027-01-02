@@ -470,6 +470,7 @@ Cable ends	Kabeländar
 Cable from	Kabel från
 Cable markers	Kabelmärkningar
 Cable passage to {}	Kabelgenomföring till {}
+Cable {} made, connections on its cores: {}.	Kabel {} skapad, förbindningar på dess ledare: {}.
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kablar och rör dras om i bakgrunden; tills dess visar 3D-vyn deras tidigare dragningar.
 Cables and tubes	Kablar och slangar
 Cables between the same devices one after another	Kablar mellan samma apparater efter varandra
@@ -616,6 +617,7 @@ Click the corners of the plot boundary · click the first one, double-click or E
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Klicka på innerväggarnas ändar; varje klick börjar nästa, ändar nära en vägg fäster mot den. Esc, Enter eller dubbelklick avslutar kedjan, Esc igen verktyget.
 Click the point the macro is to hang on the cursor by · Esc or right click to cancel	Klicka på punkten som makrot ska hänga i vid markören · Esc eller högerklick avbryter
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Klicka på punkterna som kurvan går genom · dubbelklick, {} eller högerklick avslutar splinen · Esc avslutar
+Click the wires for the cores left: {}	Klicka på ledningarna för de ledare som är kvar: {}
 Click the wires one after the other: each takes the next free core of the cable	Klicka på trådarna en efter en: var och en får kabelns nästa lediga ledare
 Click to add a node of the route network	Klicka för att lägga till en nod i kabelvägsnätet
 Click to add to the selected text.	Klicka för att lägga till i den markerade texten.
@@ -1080,6 +1082,7 @@ Draw connections between facing connection points when symbols are placed or mov
 Draw inner walls	Rita innerväggar
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Rita tomtgränsen i situationsplanen: klicka på hörnen, på det första eller tryck Enter för att stänga; alla byggnader måste ligga innanför
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Rita tomtgränsen i situationsplanen; alla byggnader måste ligga innanför
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Dra definitionslinjen för kabel {} över dess ledningar; ledarna som är kvar placeras sedan en i taget · Esc eller högerklick avslutar
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Rita sidan själv: grafik för varje sida och en radritning som upprepas för varje rad; texter använder kolumnerna som platshållare
 Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Rita T-styckets tre ledare till det, eller slå på automatisk anslutning och placera det vänt mot fria anslutningspunkter
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Rita hörnets två ledare till det, eller slå på automatisk anslutning och placera det vänt mot fria anslutningspunkter

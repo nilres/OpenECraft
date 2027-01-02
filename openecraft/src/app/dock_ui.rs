@@ -1173,6 +1173,9 @@ impl App {
         if let Some(req) = out.place_function {
             self.place_function(&ctx, req);
         }
+        if let Some(req) = out.insert_cable {
+            self.insert_cable(&ctx, page, req);
+        }
         if let Some(req) = out.place_core {
             self.place_core(&ctx, page, req);
         }

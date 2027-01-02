@@ -921,6 +921,7 @@ Main terminals (default); false: ordinary ones	Borne principale (implicit); fals
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Factor de mentenanță: ponderea luminii care rămâne cu lămpi îmbătrânite și suprafețe murdare, peste 0 până la 1 (implicit 0,8)
 Makes a device of a part that has no symbol in the schematic and puts it into an enclosure: it has the function definition of the product group of its part, and the next free tag of its letters without a tag given	Creează un dispozitiv dintr-un articol fără simbol în schemă și îl pune într-un dulap: are definiția funcției grupei de produse a articolului său și, fără un marcaj dat, următorul liber al literelor sale
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	Face dintr-o funcție funcția principală a dispozitivului ei: celelalte simboluri de funcție principală ale acestuia devin auxiliare
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Creează un cablu nou dintr-un articol și îi trasează linia de definire peste fire: conexiunile intersectate primesc conductoarele potrivite după regulile reassign_cores, cele ale altui cablu sau cablaj păstrează ce au. Plasați conductoarele rămase cu place_cable_core
 Makes pages or page items content of a project option	Face din pagini sau elemente de pagină conținutul unei opțiuni de proiect
 Makes terminals of a strip main terminals, or ordinary ones again. A main terminal begins an area that reaches to the next main terminal: a device on the rail that can have a part of its own (set_area_part); an ordinary terminal gives up the part of its area. In a block only the first terminal can be one	Transformă bornele unui șir în borne principale sau din nou în borne obișnuite. O bornă principală începe o zonă care ajunge până la următoarea bornă principală: un aparat pe șină care poate avea un articol propriu (set_area_part); o bornă obișnuită renunță la articolul zonei sale. Într-un bloc, doar prima bornă poate fi principală
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Face din firele de la pinii unui conector conductorii unui cablu plat (panglică): pinul n primește conductorul n, ca la conectorii IDC
@@ -1710,6 +1711,7 @@ Tag new devices by the format (default off: letter & n)	Marchează dispozitivele
 Tag of the device it joins	Identificatorul dispozitivului la care se alătură
 Tag of the device that joins	Identificatorul dispozitivului care se alătură
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Identificatorul primului dispozitiv; ultimul său număr este continuat (implicit: următorul identificator liber cu literele articolului)
+Tag of the new cable; the next free one without it	Eticheta noului cablu; fără ea, următoarea liberă
 Tag of the other device	Identificatorul celuilalt dispozitiv
 Tag of the terminal strip, e.g. -X1	Identificatorul șirului de borne, de ex. -X1
 Tags of new devices	Etichetele dispozitivelor noi
@@ -1776,8 +1778,6 @@ The arms of a corner are one vertical and one horizontal direction, e.g. down le
 The beginning of the name of the classification system the class is taken from. Empty: ECLASS, else the first a product has	Începutul numelui sistemului de clasificare din care se ia clasa. Gol: ECLASS, altfel primul al unui produs
 The boxes of the macro of this name	Casetele macro-ului cu acest nume
 The cabinet to take over from: its name, or its id from similar_enclosures	Dulapul din care se preia: numele lui sau id-ul lui din similar_enclosures
-The cable definition line crosses no wire	Linia de definire a cablului nu intersectează niciun conductor
-The cable definition line has no length	Linia de definire a cablului nu are lungime
 The cable has an overall shield	Cablul are un ecran general
 The catalog has no part {}	Catalogul nu are articolul {}
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Circuitele simulate: butoane, relee, lămpi și motoare cu tensiunile și curenții lor, scenarii cu așteptări

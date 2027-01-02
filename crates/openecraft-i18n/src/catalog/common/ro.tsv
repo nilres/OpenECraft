@@ -1050,6 +1050,8 @@ Text height in mm	Înălțimea textului în mm
 Text to find	Text de căutat
 Texts	Texte
 The PLC plugin is switched off	Pluginul PLC este dezactivat
+The cable definition line crosses no wire	Linia de definire a cablului nu intersectează niciun conductor
+The cable definition line has no length	Linia de definire a cablului nu are lungime
 The catalog cannot be read: {}	Catalogul nu poate fi citit: {}
 The change could not be made an undo step and was not made	Modificarea nu a putut deveni un pas de anulare și nu a fost făcută
 The changes are listed as files only: {}	Modificările sunt listate doar ca fișiere: {}

@@ -921,6 +921,7 @@ Main terminals (default); false: ordinary ones	Главные клеммы (по
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Коэффициент эксплуатации: доля света, остающаяся при состарившихся лампах и загрязнённых поверхностях, больше 0 до 1 (по умолчанию 0.8)
 Makes a device of a part that has no symbol in the schematic and puts it into an enclosure: it has the function definition of the product group of its part, and the next free tag of its letters without a tag given	Создаёт устройство из изделия без символа на схеме и помещает его в шкаф: оно получает определение функции группы изделий, а без заданного обозначения — следующее свободное обозначение своих букв
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	Делает функцию главной функцией её устройства: другие его символы главной функции становятся вспомогательными
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Создаёт новый кабель по изделию и проводит его линию определения через провода: пересечённые соединения получают подходящие жилы по правилам reassign_cores, соединения другого кабеля или жгута сохраняют то, что имеют. Оставшиеся жилы разместите с помощью place_cable_core
 Makes pages or page items content of a project option	Делает листы или элементы листов содержимым опции проекта
 Makes terminals of a strip main terminals, or ordinary ones again. A main terminal begins an area that reaches to the next main terminal: a device on the rail that can have a part of its own (set_area_part); an ordinary terminal gives up the part of its area. In a block only the first terminal can be one	Делает клеммы колодки главными или снова обычными. Главная клемма начинает область, которая доходит до следующей главной клеммы: аппарат на рейке, у которого может быть собственное изделие (set_area_part); обычная клемма отказывается от изделия своей области. В блоке главной может быть только первая клемма
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Делает провода на контактах разъёма жилами плоского кабеля (шлейфа): контакт n получает жилу n, как у разъёмов IDC
@@ -1710,6 +1711,7 @@ Tag new devices by the format (default off: letter & n)	Обозначать н�
 Tag of the device it joins	Обозначение устройства, к которому присоединяется
 Tag of the device that joins	Обозначение присоединяемого устройства
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Обозначение первого устройства; его последний номер считается дальше (по умолчанию: следующее свободное обозначение с буквами изделия)
+Tag of the new cable; the next free one without it	Обозначение нового кабеля; без него — следующее свободное
 Tag of the other device	Обозначение другого устройства
 Tag of the terminal strip, e.g. -X1	Обозначение клеммной колодки, например -X1
 Tags of new devices	Обозначения новых устройств
@@ -1776,8 +1778,6 @@ The arms of a corner are one vertical and one horizontal direction, e.g. down le
 The beginning of the name of the classification system the class is taken from. Empty: ECLASS, else the first a product has	Начало имени системы классификации, из которой берётся класс. Пусто: ECLASS, иначе первая у продукта
 The boxes of the macro of this name	Рамки макроса с этим именем
 The cabinet to take over from: its name, or its id from similar_enclosures	Шкаф, у которого перенимают: его имя или его id из similar_enclosures
-The cable definition line crosses no wire	Линия определения кабеля не пересекает ни одного провода
-The cable definition line has no length	Линия определения кабеля не имеет длины
 The cable has an overall shield	У кабеля общий экран
 The catalog has no part {}	В каталоге нет изделия {}
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Симуляция цепей: кнопки, реле, лампы и двигатели с их напряжениями и токами, сценарии с ожиданиями

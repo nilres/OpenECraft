@@ -910,6 +910,7 @@ Main terminals (default); false: ordinary ones	주 단자(기본값). false: 일
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	보수율: 노후한 램프와 더러워진 표면에서 남는 빛의 비율, 0 초과 1 이하 (기본값 0.8)
 Makes a device of a part that has no symbol in the schematic and puts it into an enclosure: it has the function definition of the product group of its part, and the next free tag of its letters without a tag given	회로도에 심볼이 없는 부품으로 장치를 만들어 외함에 배치합니다. 부품의 제품 그룹에 맞는 기능 정의를 가지며, 태그를 지정하지 않으면 해당 문자의 다음 빈 태그를 받습니다
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	기능을 해당 장치의 주 기능으로 만듭니다. 장치의 다른 주 기능 심볼은 보조 기능이 됩니다
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	부품으로 새 케이블을 만들고 전선을 가로질러 정의선을 그립니다. 교차한 연결은 reassign_cores 규칙에 따라 맞는 심선을 받고, 다른 케이블이나 하네스의 연결은 그대로 유지됩니다. 남은 심선은 place_cable_core로 배치합니다
 Makes pages or page items content of a project option	페이지 또는 페이지 항목을 프로젝트 옵션의 내용으로 지정합니다
 Makes terminals of a strip main terminals, or ordinary ones again. A main terminal begins an area that reaches to the next main terminal: a device on the rail that can have a part of its own (set_area_part); an ordinary terminal gives up the part of its area. In a block only the first terminal can be one	단자대의 단자를 주 단자로 지정하거나 다시 일반 단자로 지정합니다. 주 단자는 다음 주 단자까지 이어지는 영역의 시작이며, 자체 부품을 가질 수 있는 레일 위의 장치입니다(set_area_part). 일반 단자는 해당 영역의 부품을 내놓습니다. 블록에서는 첫 번째 단자만 주 단자가 될 수 있습니다
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	플러그 핀의 전선을 리본 케이블의 심선으로 만듭니다: IDC 커넥터처럼 핀 n에 심선 n
@@ -1691,6 +1692,7 @@ Tag new devices by the format (default off: letter & n)	새 장치에 형식으�
 Tag of the device it joins	결합 대상 장치의 태그
 Tag of the device that joins	결합되는 장치의 태그
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	첫 번째 장치의 태그. 마지막 번호가 이어집니다(기본값: 부품의 문자로 된 다음 빈 태그)
+Tag of the new cable; the next free one without it	새 케이블의 태그. 지정하지 않으면 다음 빈 태그
 Tag of the other device	다른 장치의 태그
 Tag of the terminal strip, e.g. -X1	단자대의 태그(예: -X1)
 Tags of new devices	새 기기의 식별 기호
@@ -1756,8 +1758,6 @@ The arms of a corner are one vertical and one horizontal direction, e.g. down le
 The beginning of the name of the classification system the class is taken from. Empty: ECLASS, else the first a product has	클래스를 가져올 분류 체계 이름의 시작 부분. 비어 있음: ECLASS, 없으면 제품의 첫 번째 분류 체계
 The boxes of the macro of this name	이 이름의 매크로 박스
 The cabinet to take over from: its name, or its id from similar_enclosures	적용할 원본 외함: 이름 또는 similar_enclosures의 id
-The cable definition line crosses no wire	케이블 정의 선이 어떤 전선과도 교차하지 않습니다
-The cable definition line has no length	케이블 정의 선의 길이가 없습니다
 The cable has an overall shield	케이블에 전체 차폐가 있음
 The catalog has no part {}	카탈로그에 부품 {}이(가) 없습니다
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	회로 시뮬레이션: 푸시 버튼, 릴레이, 램프 및 모터와 그 전압·전류, 예상 결과가 있는 시나리오

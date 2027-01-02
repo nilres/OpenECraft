@@ -910,6 +910,7 @@ Main terminals (default); false: ordinary ones	主端子 (既定)。false: 通�
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	保守率: ランプの劣化と表面の汚れの後に残る光の割合、0より大きく1まで(初期値 0.8)
 Makes a device of a part that has no symbol in the schematic and puts it into an enclosure: it has the function definition of the product group of its part, and the next free tag of its letters without a tag given	回路図にシンボルのない部品からデバイスを作成し、盤に配置します。部品の製品グループの機能定義を持ち、タグの指定がなければ、その文字の次の空いているタグになります
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	機能をそのデバイスの主機能にします。デバイスの他の主機能のシンボルは補助機能になります
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	部品から新しいケーブルを作成し、電線を横切る定義線を描画します。横切った接続には reassign_cores の規則に従って合う芯線が付き、他のケーブルやハーネスの接続はそのままです。残りの芯線は place_cable_core で配置します
 Makes pages or page items content of a project option	ページまたはページアイテムをプロジェクトオプションの内容にします
 Makes terminals of a strip main terminals, or ordinary ones again. A main terminal begins an area that reaches to the next main terminal: a device on the rail that can have a part of its own (set_area_part); an ordinary terminal gives up the part of its area. In a block only the first terminal can be one	端子台の端子を主端子にするか、通常の端子に戻します。主端子は次の主端子まで続く領域の始まりで、独自の部品を持てるレール上のデバイスです (set_area_part)。通常の端子にすると領域の部品は外れます。ブロックでは最初の端子だけを主端子にできます
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	プラグのピンの電線をフラットケーブルの心線にします: IDC コネクタと同様にピン n に心線 n
@@ -1691,6 +1692,7 @@ Tag new devices by the format (default off: letter & n)	新しいデバイスに
 Tag of the device it joins	結合先のデバイスのタグ
 Tag of the device that joins	結合するデバイスのタグ
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	最初のデバイスのタグ。末尾の番号から連番になります (既定値: 部品の文字による次の空きタグ)
+Tag of the new cable; the next free one without it	新しいケーブルの記号。指定しない場合は次の空き記号
 Tag of the other device	もう一方のデバイスのタグ
 Tag of the terminal strip, e.g. -X1	端子台のタグ (例: -X1)
 Tags of new devices	新しい機器の識別記号
@@ -1756,8 +1758,6 @@ The arms of a corner are one vertical and one horizontal direction, e.g. down le
 The beginning of the name of the classification system the class is taken from. Empty: ECLASS, else the first a product has	クラスを取得する分類システムの名前の先頭部分。空: ECLASS、なければ製品の最初のシステム
 The boxes of the macro of this name	この名前のマクロのボックス
 The cabinet to take over from: its name, or its id from similar_enclosures	適用元のエンクロージャー: 名前、または similar_enclosures の id
-The cable definition line crosses no wire	ケーブル定義線がどの電線とも交差していません
-The cable definition line has no length	ケーブル定義線に長さがありません
 The cable has an overall shield	ケーブルに一括シールドがある
 The catalog has no part {}	カタログに部品 {} がありません
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	回路のシミュレーション: 押しボタン、リレー、ランプ、モーターとその電圧・電流、期待値付きのシナリオ

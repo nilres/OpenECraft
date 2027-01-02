@@ -1050,6 +1050,8 @@ Text height in mm	Výška textu v mm
 Text to find	Hledaný text
 Texts	Texty
 The PLC plugin is switched off	Plugin PLC je vypnutý
+The cable definition line crosses no wire	Čára definice kabelu nekříží žádný vodič
+The cable definition line has no length	Čára definice kabelu nemá délku
 The catalog cannot be read: {}	Katalog nelze přečíst: {}
 The change could not be made an undo step and was not made	Změna se nemohla stát krokem zpět a nebyla provedena
 The changes are listed as files only: {}	Změny jsou uvedeny jen jako soubory: {}

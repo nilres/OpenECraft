@@ -1050,6 +1050,8 @@ Text height in mm	Altura do texto em mm
 Text to find	Texto a localizar
 Texts	Textos
 The PLC plugin is switched off	O plug-in CLP está desativado
+The cable definition line crosses no wire	A linha de definição de cabo não cruza nenhum fio
+The cable definition line has no length	A linha de definição de cabo não tem comprimento
 The catalog cannot be read: {}	Não é possível ler o catálogo: {}
 The change could not be made an undo step and was not made	A alteração não pôde virar uma etapa de desfazer e não foi feita
 The changes are listed as files only: {}	As alterações são listadas apenas como arquivos: {}

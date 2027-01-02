@@ -1103,7 +1103,9 @@ touche. Les câbles montrés sur des pages libérées restent (`released`), et l
 d'elles sont seulement comptées (`connections_on_released_pages`).
 `number_cables` donne aux câbles de nouveaux repères dans l'ordre du dessin, par structure et lettres repères
 (`start`, `step`, `keep_existing` : seulement les repères avec un point d'interrogation, `keep_letters` : activé sauf `false`,
-`manual_first`, `by_ends`, `cables`, `dry_run`) ; les câbles des pages libérées gardent le leur (`released`). `place_cable_core` (`page`, `x`, `y`, `cable`, `core`, `replace`) met un conducteur libre, le premier ou celui nommé, sur
+`manual_first`, `by_ends`, `cables`, `dry_run`) ; les câbles des pages libérées gardent le leur (`released`). `insert_cable_part` (`page`, `points`, `part`, `cable`) crée un nouveau câble d'un article avec sa ligne de définition :
+`cores` liste les liaisons avec leur conducteur, `not_fitting` celles sans, `free` les conducteurs restants.
+`place_cable_core` (`page`, `x`, `y`, `cable`, `core`, `replace`) met un conducteur libre, le premier ou celui nommé, sur
 la liaison du fil en un point et répond avec les conducteurs encore libres (`free`) ; `from` est le conducteur que la
 liaison a quitté.
 `collect_cable_connections` (`cable`, `connections`, `dry_run`) met les liaisons sans câble entre les mêmes appareils que les liaisons dessinées du câble sur ses conducteurs libres selon les mêmes règles : `collected` avec le conducteur de chacune, `not_fitting` comme ci-dessus.

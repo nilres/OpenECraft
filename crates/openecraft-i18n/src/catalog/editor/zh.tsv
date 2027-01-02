@@ -457,6 +457,7 @@ Cable ends	电缆端头
 Cable from	电缆来自
 Cable markers	电缆标记
 Cable passage to {}	到 {} 的电缆过孔
+Cable {} made, connections on its cores: {}.	已创建电缆 {}，其线芯上的连接：{}。
 Cables and tubes	电缆和管子
 Cables between the same devices one after another	相同设备之间的电缆连续编号
 Cables made by hand before the generated ones	手动创建的电缆排在自动生成的电缆之前
@@ -600,6 +601,7 @@ Click the corners of the plot boundary · click the first one, double-click or E
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	单击内墙的端点；每次单击开始下一段，靠近墙的端点会吸附到墙上。Esc、Enter 或双击结束连续绘制，再按 Esc 退出工具。
 Click the point the macro is to hang on the cursor by · Esc or right click to cancel	单击宏挂在光标上的点 · Esc 或右键单击取消
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	点击曲线经过的点 · 双击、{} 或右键结束样条曲线 · Esc 结束
+Click the wires for the cores left: {}	单击导线以放置剩余线芯：{}
 Click the wires one after the other: each takes the next free core of the cable	依次单击导线：每根获得电缆的下一根空闲线芯
 Click to add a node of the route network	单击以添加布线网络的节点
 Click to add to the selected text.	单击以添加到所选文本。
@@ -1052,6 +1054,7 @@ Draw connections between facing connection points when symbols are placed or mov
 Draw inner walls	绘制内墙
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	在总平面图中绘制场地边界：单击其角点，单击第一个或按 Enter 闭合；所有建筑必须位于其内
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	在总平面图中绘制场地边界；所有建筑必须位于其内
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	在导线上绘制电缆 {} 的定义线；剩余线芯随后逐一放置 · 按 Esc 或单击右键结束
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	自行绘制页：每页的图形，以及每行重复的行图形；文本将列用作占位符
 Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	将T型节点的三条连接线画到此处，或开启自动连接并将其放在正对空闲连接点的位置
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	将拐角的两条连接线画到此处，或开启自动连接并将其放在正对空闲连接点的位置

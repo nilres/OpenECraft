@@ -922,6 +922,7 @@ Main terminals (default); false: ordinary ones	Hlavní svorky (výchozí); false
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Udržovací činitel: podíl světla, který zbývá při zestárlých zdrojích a znečištěných plochách, nad 0 až po 1 (výchozí 0,8)
 Makes a device of a part that has no symbol in the schematic and puts it into an enclosure: it has the function definition of the product group of its part, and the next free tag of its letters without a tag given	Vytvoří z dílu bez symbolu ve schématu přístroj a vloží ho do rozváděče: má definici funkce skupiny výrobků svého dílu a bez zadaného označení další volné označení svých písmen
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	Učiní funkci hlavní funkcí jejího přístroje: jeho ostatní symboly hlavní funkce se stanou pomocnými
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Vytvoří nový kabel artiklu a nakreslí jeho definiční čáru přes vodiče: překřížená spojení dostanou vhodné žíly podle pravidel reassign_cores, spojení jiného kabelu nebo svazku si ponechají, co mají. Zbylé žíly umístěte pomocí place_cable_core
 Makes pages or page items content of a project option	Udělá ze stránek nebo prvků stránek obsah projektové volby
 Makes terminals of a strip main terminals, or ordinary ones again. A main terminal begins an area that reaches to the next main terminal: a device on the rail that can have a part of its own (set_area_part); an ordinary terminal gives up the part of its area. In a block only the first terminal can be one	Udělá ze svorek svorkovnice hlavní svorky, nebo z nich opět běžné. Hlavní svorka začíná oblast, která sahá po další hlavní svorku: přístroj na liště, který může mít vlastní artikl (set_area_part); běžná svorka se vzdá artiklu své oblasti. V bloku jí může být jen první svorka
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Udělá z vodičů na pinech konektoru žíly plochého kabelu: pin n dostane žílu n, jako u konektorů IDC
@@ -1711,6 +1712,7 @@ Tag new devices by the format (default off: letter & n)	Označovat nová zaříz
 Tag of the device it joins	Označení přístroje, ke kterému se připojuje
 Tag of the device that joins	Označení přístroje, který se připojuje
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Označení prvního přístroje; jeho poslední číslo se počítá dál (výchozí: další volné označení s písmeny artiklu)
+Tag of the new cable; the next free one without it	Označení nového kabelu; bez něj další volné
 Tag of the other device	Označení druhého přístroje
 Tag of the terminal strip, e.g. -X1	Označení svorkovnice, např. -X1
 Tags of new devices	Označení nových přístrojů
@@ -1777,8 +1779,6 @@ The arms of a corner are one vertical and one horizontal direction, e.g. down le
 The beginning of the name of the classification system the class is taken from. Empty: ECLASS, else the first a product has	Začátek názvu klasifikačního systému, z něhož se bere třída. Prázdné: ECLASS, jinak první, který produkt má
 The boxes of the macro of this name	Rámečky makra s tímto názvem
 The cabinet to take over from: its name, or its id from similar_enclosures	Rozváděč, ze kterého se přebírá: jeho název nebo jeho id ze similar_enclosures
-The cable definition line crosses no wire	Čára definice kabelu nekříží žádný vodič
-The cable definition line has no length	Čára definice kabelu nemá délku
 The cable has an overall shield	Kabel má celkové stínění
 The catalog has no part {}	Katalog nemá artikl {}
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Simulované obvody: tlačítka, relé, kontrolky a motory s jejich napětími a proudy, scénáře s očekáváními

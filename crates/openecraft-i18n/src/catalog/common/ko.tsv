@@ -1039,6 +1039,8 @@ Text height in mm	텍스트 높이(mm)
 Text to find	찾을 텍스트
 Texts	텍스트
 The PLC plugin is switched off	PLC 플러그인이 꺼져 있습니다
+The cable definition line crosses no wire	케이블 정의 선이 어떤 전선과도 교차하지 않습니다
+The cable definition line has no length	케이블 정의 선의 길이가 없습니다
 The catalog cannot be read: {}	카탈로그를 읽을 수 없습니다: {}
 The change could not be made an undo step and was not made	이 변경을 실행 취소 단계로 만들 수 없어 적용하지 않았습니다
 The classes cannot be read: {}	클래스를 읽을 수 없습니다: {}

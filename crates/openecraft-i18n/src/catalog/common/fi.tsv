@@ -1214,6 +1214,8 @@ The PE terminals contact the mounting rail: connected with each other and with t
 The PLC plugin is switched off	PLC-laajennus on poistettu käytöstä
 The branch has no commit yet: commit first, then push	Haarassa ei ole vielä yhtään committia: committaa ensin, sitten tee push
 The branch has no upstream branch yet: push it first	Haaralla ei ole vielä upstream-haaraa: tee sille ensin push
+The cable definition line crosses no wire	Kaapelimäärittelyviiva ei leikkaa yhtään johdinta
+The cable definition line has no length	Kaapelimäärittelyviivalla ei ole pituutta
 The catalog cannot be read: {}	Luetteloa ei voi lukea: {}
 The change could not be made an undo step and was not made	Muutoksesta ei voitu tehdä kumoamisvaihetta, eikä sitä tehty
 The change gives objects ids that repeat	Muutos antaa objekteille päällekkäisiä tunnisteita

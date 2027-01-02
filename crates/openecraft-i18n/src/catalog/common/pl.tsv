@@ -1054,6 +1054,8 @@ Text height in mm	Wysokość tekstu w mm
 Text to find	Tekst do znalezienia
 Texts	Teksty
 The PLC plugin is switched off	Wtyczka PLC jest wyłączona
+The cable definition line crosses no wire	Linia definicji kabla nie przecina żadnego przewodu
+The cable definition line has no length	Linia definicji kabla nie ma długości
 The catalog cannot be read: {}	Nie można odczytać katalogu: {}
 The change could not be made an undo step and was not made	Zmiana nie mogła zostać krokiem cofania i nie została wykonana
 The changes are listed as files only: {}	Zmiany są wymienione tylko jako pliki: {}

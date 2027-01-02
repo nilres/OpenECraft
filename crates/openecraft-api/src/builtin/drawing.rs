@@ -4325,7 +4325,7 @@ fn align_core_labels(prj: &mut Project, a: &Args) -> Result<Value, String> {
 }
 
 /// The ends of a cable definition line on page `i`, which must cross a wire.
-fn cable_line(prj: &Project, i: usize, a: &Args) -> Result<(P, P), String> {
+pub(super) fn cable_line(prj: &Project, i: usize, a: &Args) -> Result<(P, P), String> {
     let pts = raw_points(a, "points");
     let [[x0, y0], [x1, y1]] = pts.as_slice() else {
         return Err(tr("A cable definition needs a start and an end point").to_string());

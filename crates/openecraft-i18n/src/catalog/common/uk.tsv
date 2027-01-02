@@ -1050,6 +1050,8 @@ Text height in mm	Висота тексту в мм
 Text to find	Текст для пошуку
 Texts	Тексти
 The PLC plugin is switched off	Плагін ПЛК вимкнено
+The cable definition line crosses no wire	Лінія визначення кабелю не перетинає жодного проводу
+The cable definition line has no length	Лінія визначення кабелю не має довжини
 The catalog cannot be read: {}	Не вдається прочитати каталог: {}
 The change could not be made an undo step and was not made	Зміну не вдалося зробити кроком скасування, і її не виконано
 The changes are listed as files only: {}	Зміни показано лише як файли: {}

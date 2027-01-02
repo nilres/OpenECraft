@@ -922,6 +922,7 @@ Main terminals (default); false: ordinary ones	Hoofdklemmen (standaard); false: 
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Onderhoudsfactor: het aandeel van het licht dat overblijft bij verouderde lampen en vuile oppervlakken, boven 0 tot 1 (standaard 0,8)
 Makes a device of a part that has no symbol in the schematic and puts it into an enclosure: it has the function definition of the product group of its part, and the next free tag of its letters without a tag given	Maakt een apparaat van een artikel zonder symbool in het schema en zet het in een kast: het heeft de functiedefinitie van de productgroep van zijn artikel en zonder opgegeven codering de volgende vrije van zijn letters
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	Maakt een functie de hoofdfunctie van haar apparaat: de andere symbolen van een hoofdfunctie van het apparaat worden hulpfuncties
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Maakt een nieuwe kabel van een artikel en trekt zijn definitielijn over draden: de gekruiste verbindingen krijgen volgens de regels van reassign_cores de passende aders, die van een andere kabel of kabelboom houden wat ze hebben. Plaats de overgebleven aders met place_cable_core
 Makes pages or page items content of a project option	Maakt pagina's of pagina-elementen tot inhoud van een projectoptie
 Makes terminals of a strip main terminals, or ordinary ones again. A main terminal begins an area that reaches to the next main terminal: a device on the rail that can have a part of its own (set_area_part); an ordinary terminal gives up the part of its area. In a block only the first terminal can be one	Maakt klemmen van een strook tot hoofdklemmen, of weer tot gewone. Een hoofdklem begint een gebied dat tot de volgende hoofdklem reikt: een apparaat op de rail dat een eigen artikel kan hebben (set_area_part); een gewone klem geeft het artikel van haar gebied op. In een blok kan alleen de eerste klem er een zijn
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Maakt de draden aan de pinnen van een connector aders van een platte (lint)kabel: pin n krijgt ader n, zoals bij IDC-connectoren
@@ -1711,6 +1712,7 @@ Tag new devices by the format (default off: letter & n)	Nieuwe apparaten volgens
 Tag of the device it joins	Aanduiding van het apparaat waar het bij komt
 Tag of the device that joins	Aanduiding van het apparaat dat erbij komt
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Aanduiding van het eerste apparaat; het laatste nummer wordt doorgeteld (standaard: de volgende vrije aanduiding met de letters van het artikel)
+Tag of the new cable; the next free one without it	Codering van de nieuwe kabel; zonder opgave de eerstvolgende vrije
 Tag of the other device	Aanduiding van het andere apparaat
 Tag of the terminal strip, e.g. -X1	Aanduiding van de klemmenstrook, bijv. -X1
 Tags of new devices	Codes van nieuwe apparaten
@@ -1777,8 +1779,6 @@ The arms of a corner are one vertical and one horizontal direction, e.g. down le
 The beginning of the name of the classification system the class is taken from. Empty: ECLASS, else the first a product has	Het begin van de naam van het classificatiesysteem waaruit de klasse komt. Leeg: ECLASS, anders het eerste van een product
 The boxes of the macro of this name	De kaders van de macro met deze naam
 The cabinet to take over from: its name, or its id from similar_enclosures	De kast waarvan wordt overgenomen: de naam, of de id uit similar_enclosures
-The cable definition line crosses no wire	De kabeldefinitielijn kruist geen draad
-The cable definition line has no length	De kabeldefinitielijn heeft geen lengte
 The cable has an overall shield	De kabel heeft een totale afscherming
 The catalog has no part {}	De catalogus heeft geen artikel {}
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	De schakelingen gesimuleerd: drukknoppen, relais, lampen en motoren met hun spanningen en stromen, scenario's met verwachtingen

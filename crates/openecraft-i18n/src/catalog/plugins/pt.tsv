@@ -922,6 +922,7 @@ Main terminals (default); false: ordinary ones	Bornes principais (padrão); fals
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Fator de manutenção: a parcela da luz que resta com lâmpadas envelhecidas e superfícies sujas, acima de 0 até 1 (padrão 0,8)
 Makes a device of a part that has no symbol in the schematic and puts it into an enclosure: it has the function definition of the product group of its part, and the next free tag of its letters without a tag given	Cria um dispositivo a partir de uma peça sem símbolo no esquema e o coloca em um painel: ele tem a definição de função do grupo de produtos da sua peça e, sem identificação informada, a próxima livre das suas letras
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	Torna uma função a função principal do seu dispositivo: os outros símbolos de função principal dele passam a ser auxiliares
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Cria um novo cabo de um artigo e traça a sua linha de definição através de fios: as conexões cruzadas recebem os condutores adequados segundo as regras de reassign_cores, as de outro cabo ou chicote mantêm o que têm. Posicione os condutores restantes com place_cable_core
 Makes pages or page items content of a project option	Torna páginas ou itens de página conteúdo de uma opção de projeto
 Makes terminals of a strip main terminals, or ordinary ones again. A main terminal begins an area that reaches to the next main terminal: a device on the rail that can have a part of its own (set_area_part); an ordinary terminal gives up the part of its area. In a block only the first terminal can be one	Torna os bornes de uma régua bornes principais, ou comuns novamente. Um borne principal inicia uma área que vai até o próximo borne principal: um dispositivo no trilho que pode ter uma peça própria (set_area_part); um borne comum abre mão da peça da sua área. Em um bloco, somente o primeiro borne pode ser um
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Torna os fios nos pinos de um conector condutores de um cabo plano (flat): o pino n recebe o condutor n, como nos conectores IDC
@@ -1711,6 +1712,7 @@ Tag new devices by the format (default off: letter & n)	Identificar novos dispos
 Tag of the device it joins	Identificador do dispositivo ao qual se une
 Tag of the device that joins	Identificador do dispositivo que se une
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Identificador do primeiro dispositivo; seu último número continua a contagem (padrão: o próximo identificador livre com as letras da peça)
+Tag of the new cable; the next free one without it	Identificador do novo cabo; sem ele, o próximo livre
 Tag of the other device	Identificador do outro dispositivo
 Tag of the terminal strip, e.g. -X1	Identificador da régua de bornes, por exemplo, -X1
 Tags of new devices	Identificadores de novos dispositivos
@@ -1777,8 +1779,6 @@ The arms of a corner are one vertical and one horizontal direction, e.g. down le
 The beginning of the name of the classification system the class is taken from. Empty: ECLASS, else the first a product has	O início do nome do sistema de classificação de onde vem a classe. Vazio: ECLASS, senão o primeiro de um produto
 The boxes of the macro of this name	As caixas da macro com este nome
 The cabinet to take over from: its name, or its id from similar_enclosures	O armário do qual se adota: o seu nome ou o seu id de similar_enclosures
-The cable definition line crosses no wire	A linha de definição de cabo não cruza nenhum fio
-The cable definition line has no length	A linha de definição de cabo não tem comprimento
 The cable has an overall shield	O cabo tem uma blindagem geral
 The catalog has no part {}	O catálogo não tem a peça {}
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Os circuitos simulados: botões, relés, lâmpadas e motores com suas tensões e correntes, cenários com expectativas

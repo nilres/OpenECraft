@@ -1040,6 +1040,8 @@ Text height in mm	テキストの高さ (mm)
 Text to find	検索するテキスト
 Texts	テキスト
 The PLC plugin is switched off	PLCのプラグインがオフになっています
+The cable definition line crosses no wire	ケーブル定義線がどの電線とも交差していません
+The cable definition line has no length	ケーブル定義線に長さがありません
 The catalog cannot be read: {}	カタログを読み込めません: {}
 The change could not be made an undo step and was not made	この変更は元に戻すステップにできなかったため、実行されませんでした
 The classes cannot be read: {}	クラスを読み込めません: {}

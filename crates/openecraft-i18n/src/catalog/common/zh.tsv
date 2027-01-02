@@ -1039,6 +1039,8 @@ Text height in mm	文本高度 (mm)
 Text to find	要查找的文本
 Texts	文本
 The PLC plugin is switched off	PLC 插件已关闭
+The cable definition line crosses no wire	电缆定义线未穿过任何导线
+The cable definition line has no length	电缆定义线没有长度
 The catalog cannot be read: {}	无法读取目录：{}
 The change could not be made an undo step and was not made	无法将此更改记录为撤销步骤，因此未执行
 The classes cannot be read: {}	无法读取类别：{}

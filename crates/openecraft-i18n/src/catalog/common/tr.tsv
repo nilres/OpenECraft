@@ -1052,6 +1052,8 @@ Text height in mm	mm cinsinden metin yüksekliği
 Text to find	Aranacak metin
 Texts	Metinler
 The PLC plugin is switched off	PLC eklentisi kapalı
+The cable definition line crosses no wire	Kablo tanımlama çizgisi hiçbir teli kesmiyor
+The cable definition line has no length	Kablo tanımlama çizgisinin uzunluğu yok
 The catalog cannot be read: {}	Katalog okunamıyor: {}
 The change could not be made an undo step and was not made	Değişiklik bir geri alma adımı yapılamadı ve uygulanmadı
 The changes are listed as files only: {}	Değişiklikler yalnızca dosya olarak listelenir: {}

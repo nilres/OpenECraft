@@ -910,6 +910,7 @@ Main terminals (default); false: ordinary ones	主端子（默认）；false：�
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	维护系数：灯具老化和表面脏污后剩余的光线占比，大于 0 至 1（默认 0.8）
 Makes a device of a part that has no symbol in the schematic and puts it into an enclosure: it has the function definition of the product group of its part, and the next free tag of its letters without a tag given	用原理图中没有符号的部件创建设备并放入机柜：它具有其部件产品组的功能定义，未指定标识时使用其字母的下一个空闲标识
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	将一个功能设为其设备的主功能：该设备的其他主功能符号变为辅助功能
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	用一个部件创建新电缆，并在导线上绘制其定义线：穿过的连接按 reassign_cores 的规则获得合适的线芯，属于其他电缆或线束的连接保持不变。剩余线芯用 place_cable_core 放置
 Makes pages or page items content of a project option	将页或页元素设为项目选项的内容
 Makes terminals of a strip main terminals, or ordinary ones again. A main terminal begins an area that reaches to the next main terminal: a device on the rail that can have a part of its own (set_area_part); an ordinary terminal gives up the part of its area. In a block only the first terminal can be one	将端子排的端子设为主端子，或重新设为普通端子。主端子开始一个延续到下一个主端子的区域：导轨上可以有自己部件的设备 (set_area_part)；普通端子则放弃其区域的部件。在一个块中只有第一个端子可以作为主端子
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	将插头引脚上的导线设为扁平电缆（排线）的芯线：引脚 n 对应芯线 n，与 IDC 连接器相同
@@ -1691,6 +1692,7 @@ Tag new devices by the format (default off: letter & n)	按格式为新设备编
 Tag of the device it joins	并入的目标设备的标识符
 Tag of the device that joins	要并入的设备的标识符
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	第一个设备的标识符；其末尾编号将继续计数（默认：按部件字母的下一个空闲标识符）
+Tag of the new cable; the next free one without it	新电缆的标识；不指定则使用下一个空闲标识
 Tag of the other device	另一个设备的标识符
 Tag of the terminal strip, e.g. -X1	端子排的标识符，例如 -X1
 Tags of new devices	新设备的标识
@@ -1756,8 +1758,6 @@ The arms of a corner are one vertical and one horizontal direction, e.g. down le
 The beginning of the name of the classification system the class is taken from. Empty: ECLASS, else the first a product has	类别所属分类系统名称的开头。空：ECLASS，否则为产品的第一个系统
 The boxes of the macro of this name	具有此名称的宏的边框
 The cabinet to take over from: its name, or its id from similar_enclosures	要从中接受的机柜：其名称，或 similar_enclosures 给出的 id
-The cable definition line crosses no wire	电缆定义线未穿过任何导线
-The cable definition line has no length	电缆定义线没有长度
 The cable has an overall shield	电缆有总屏蔽
 The catalog has no part {}	目录中没有部件 {}
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	电路仿真：按钮、继电器、指示灯和电机及其电压和电流，带预期的场景

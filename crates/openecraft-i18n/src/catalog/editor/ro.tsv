@@ -469,6 +469,7 @@ Cable ends	Capetele cablului
 Cable from	Cablu de la
 Cable markers	Marcaje de cablu
 Cable passage to {}	Trecere de cabluri spre {}
+Cable {} made, connections on its cores: {}.	Cablul {} a fost creat, conexiuni pe conductoarele sale: {}.
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Cablurile și țevile sunt pozate din nou în fundal; până atunci vederea 3D arată traseele anterioare.
 Cables and tubes	Cabluri și tuburi
 Cables between the same devices one after another	Cablurile între aceleași aparate unul după altul
@@ -615,6 +616,7 @@ Click the corners of the plot boundary · click the first one, double-click or E
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Faceți clic pe capetele pereților interiori; fiecare clic îl începe pe următorul, capetele de lângă un perete se lipesc de el. Esc, Enter sau un dublu clic încheie lanțul, încă un Esc instrumentul.
 Click the point the macro is to hang on the cursor by · Esc or right click to cancel	Clic pe punctul de care macro-ul va fi ținut la cursor · Esc sau clic dreapta anulează
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Faceți clic pe punctele prin care trece curba · dublu clic, {} sau clic dreapta încheie spline-ul · Esc pentru a termina
+Click the wires for the cores left: {}	Faceți clic pe fire pentru conductoarele rămase: {}
 Click the wires one after the other: each takes the next free core of the cable	Faceți clic pe fire unul după altul: fiecare primește următorul conductor liber al cablului
 Click to add a node of the route network	Faceți clic pentru a adăuga un nod al rețelei de trasee
 Click to add to the selected text.	Faceți clic pentru a adăuga la textul selectat.
@@ -1079,6 +1081,7 @@ Draw connections between facing connection points when symbols are placed or mov
 Draw inner walls	Desenează pereți interiori
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Desenați limita terenului în planul de situație: clic pe colțuri, pe primul sau apăsați Enter pentru a închide; toate clădirile trebuie să rămână în interior
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Desenați limita terenului în planul de situație; toate clădirile trebuie să rămână în interior
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Trasați linia de definire a cablului {} peste firele sale; conductoarele rămase se plasează apoi unul câte unul · Esc sau clic dreapta pentru a termina
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Desenați pagina singur: grafică pentru fiecare pagină și un desen de rând repetat pentru fiecare rând; textele preiau coloanele ca substituenți
 Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Desenați cele trei fire ale piesei T până la ea, sau activați conectarea automată și plasați-o în fața unor puncte de conexiune libere
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Desenați cele două fire ale colțului până la el, sau activați conectarea automată și plasați-l în fața unor puncte de conexiune libere

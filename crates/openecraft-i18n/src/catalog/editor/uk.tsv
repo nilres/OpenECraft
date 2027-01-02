@@ -469,6 +469,7 @@ Cable ends	Кінці кабелю
 Cable from	Кабель від
 Cable markers	Маркери кабелів
 Cable passage to {}	Кабельний прохід до {}
+Cable {} made, connections on its cores: {}.	Кабель {} створено, з'єднань на його жилах: {}.
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Кабелі та труби прокладаються заново у фоновому режимі; доти 3D-вигляд показує їхні попередні траси.
 Cables and tubes	Кабелі та шланги
 Cables between the same devices one after another	Кабелі між тими самими пристроями поспіль
@@ -615,6 +616,7 @@ Click the corners of the plot boundary · click the first one, double-click or E
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Клацайте кінці внутрішніх стін; кожне клацання починає наступну, кінці біля стіни прилипають до неї. Esc, Enter або подвійне клацання завершують ланцюжок, повторний Esc — інструмент.
 Click the point the macro is to hang on the cursor by · Esc or right click to cancel	Клацніть точку, за яку макрос триматиметься на курсорі · Esc або права кнопка – скасувати
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Клацніть точки, через які проходить крива · подвійне клацання, {} або правий клік завершує сплайн · Esc для завершення
+Click the wires for the cores left: {}	Клацніть проводи для решти жил: {}
 Click the wires one after the other: each takes the next free core of the cable	Клацайте проводи один за одним: кожен отримує наступну вільну жилу кабелю
 Click to add a node of the route network	Клацніть, щоб додати вузол мережі трас
 Click to add to the selected text.	Клацніть, щоб додати до вибраного тексту.
@@ -1078,6 +1080,7 @@ Draw connections between facing connection points when symbols are placed or mov
 Draw inner walls	Малювати внутрішні стіни
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Намалювати межу ділянки на генплані: клацайте по кутах, по першому або Enter, щоб замкнути; усі будівлі мають залишатися всередині
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Намалювати межу ділянки на генплані; усі будівлі мають залишатися всередині неї
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Проведіть лінію визначення кабелю {} через його проводи; решту жил потім розміщують по одній · Esc або права кнопка — завершити
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Накресліть сторінку самостійно: графіка для кожної сторінки та креслення рядка, що повторюється для кожного рядка; тексти використовують стовпці як заповнювачі
 Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Проведіть до Т-подібного вузла його три проводи або ввімкніть автоз'єднання і поставте його навпроти вільних точок підключення
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Проведіть до кута його два проводи або ввімкніть автоз'єднання і поставте його навпроти вільних точок підключення

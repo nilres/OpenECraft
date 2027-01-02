@@ -265,6 +265,8 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("number_cables", json!({ "start": 10 }));
     c.step("standard_cable", json!({ "part": "GEN.CBL-5G2.5" }));
     c.prj = a_wire_beside_the_cable();
+    c.step("insert_cable_part", json!({ "page": "1", "points": [[90, 100], [110, 100]], "part": "GEN.CBL-5G2.5" }));
+    c.prj = a_wire_beside_the_cable();
     c.step("place_cable_core", json!({ "page": "1", "x": 100, "y": 100, "cable": "-W1" }));
     c.prj = a_wire_beside_the_cable();
     c.step("collect_cable_connections", json!({ "cable": "-W1" }));
@@ -1920,6 +1922,25 @@ fn a_core_is_put_on_the_wire_at_a_point() {
     assert_eq!((&done["core"], &done["free"], &done["from"]), (&json!("3"), &json!(["GNYE"]), &Value::Null));
     let cores = run(&mut s, "list_cable_cores", json!({ "cable": "-W1" })).unwrap();
     assert_eq!(cores["cores"][2]["connection"], done["connection"]);
+}
+
+#[test]
+fn a_cable_part_is_inserted_across_the_wires() {
+    let mut s = crate::builtin::testing::with_project(a_wire_beside_the_cable());
+    let args = |more: Value| {
+        let mut args = json!({ "page": "1", "points": [[50, 100], [110, 100]], "part": "GEN.CBL-5G2.5" });
+        args.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        args
+    };
+    run(&mut s, "insert_cable_part", args(json!({ "part": "GEN.NONE" }))).unwrap_err();
+    assert!(run(&mut s, "insert_cable_part", args(json!({ "cable": "-W1" }))).unwrap_err().contains("already exists"));
+    assert!(run(&mut s, "insert_cable_part", args(json!({ "points": [[200, 10], [210, 10]] }))).unwrap_err().contains("crosses no wire"));
+    // Two of the three wires are on -W1 and stay there.
+    let done = run(&mut s, "insert_cable_part", args(json!({ "cable": "-W9" }))).unwrap();
+    assert_eq!((done["cable"].as_str(), done["cores"].as_array().unwrap().len(), done["free"].as_array().unwrap().len()), (Some("-W9"), 1, 4));
+    let prj = s.project().unwrap();
+    assert!(prj.parts.iter().any(|p| p.number == "GEN.CBL-5G2.5"));
+    assert_eq!((prj.cable("-W9").unwrap().part.as_str(), prj.pages[0].cable_defs.len()), ("GEN.CBL-5G2.5", 1));
 }
 
 /// F09.10: the commands take the cores as a notation; a cross-section given with it wins.

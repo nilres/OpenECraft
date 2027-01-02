@@ -923,6 +923,7 @@ Main terminals (default); false: ordinary ones	Zaciski główne (domyślnie); fa
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Współczynnik utrzymania: udział światła, który pozostaje przy zestarzałych lampach i zabrudzonych powierzchniach, powyżej 0 do 1 (domyślnie 0,8)
 Makes a device of a part that has no symbol in the schematic and puts it into an enclosure: it has the function definition of the product group of its part, and the next free tag of its letters without a tag given	Tworzy urządzenie z artykułu bez symbolu na schemacie i umieszcza je w szafie: ma definicję funkcji grupy produktów swojego artykułu, a bez podanego oznaczenia następne wolne oznaczenie swoich liter
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	Ustawia funkcję jako funkcję główną jej urządzenia: pozostałe jego symbole funkcji głównej stają się pomocnicze
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Tworzy nowy kabel artykułu i rysuje jego linię definicji przez przewody: przecięte połączenia otrzymują pasujące żyły według reguł reassign_cores, a połączenia innego kabla lub wiązki zachowują to, co mają. Pozostałe żyły umieść za pomocą place_cable_core
 Makes pages or page items content of a project option	Dodaje strony lub elementy stron do zawartości opcji projektu
 Makes terminals of a strip main terminals, or ordinary ones again. A main terminal begins an area that reaches to the next main terminal: a device on the rail that can have a part of its own (set_area_part); an ordinary terminal gives up the part of its area. In a block only the first terminal can be one	Zmienia zaciski listwy w zaciski główne lub z powrotem w zwykłe. Zacisk główny rozpoczyna obszar sięgający do następnego zacisku głównego: urządzenie na szynie, które może mieć własny artykuł (set_area_part); zwykły zacisk rezygnuje z artykułu swojego obszaru. W bloku może nim być tylko pierwszy zacisk
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Czyni przewody na pinach złącza żyłami kabla płaskiego (taśmy): pin n dostaje żyłę n, jak w złączach IDC
@@ -1712,6 +1713,7 @@ Tag new devices by the format (default off: letter & n)	Oznaczaj nowe urządzeni
 Tag of the device it joins	Oznaczenie urządzenia, do którego dołącza
 Tag of the device that joins	Oznaczenie dołączającego urządzenia
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Oznaczenie pierwszego urządzenia; jego ostatni numer jest liczony dalej (domyślnie: następne wolne oznaczenie z literami artykułu)
+Tag of the new cable; the next free one without it	Oznaczenie nowego kabla; bez niego następne wolne
 Tag of the other device	Oznaczenie drugiego urządzenia
 Tag of the terminal strip, e.g. -X1	Oznaczenie listwy zaciskowej, np. -X1
 Tags of new devices	Oznaczenia nowych urządzeń
@@ -1778,8 +1780,6 @@ The arms of a corner are one vertical and one horizontal direction, e.g. down le
 The beginning of the name of the classification system the class is taken from. Empty: ECLASS, else the first a product has	Początek nazwy systemu klasyfikacji, z którego pochodzi klasa. Puste: ECLASS, w przeciwnym razie pierwszy, który ma produkt
 The boxes of the macro of this name	Ramki makra o tej nazwie
 The cabinet to take over from: its name, or its id from similar_enclosures	Szafa, z której się przejmuje: jej nazwa lub id z similar_enclosures
-The cable definition line crosses no wire	Linia definicji kabla nie przecina żadnego przewodu
-The cable definition line has no length	Linia definicji kabla nie ma długości
 The cable has an overall shield	Kabel ma ekran ogólny
 The catalog has no part {}	Katalog nie ma artykułu {}
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Symulowane obwody: przyciski, przekaźniki, lampki i silniki z ich napięciami i prądami, scenariusze z oczekiwaniami

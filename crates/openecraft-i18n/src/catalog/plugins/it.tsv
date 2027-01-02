@@ -922,6 +922,7 @@ Main terminals (default); false: ordinary ones	Morsetti principali (predefinito)
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Fattore di manutenzione: la quota di luce che resta con lampade invecchiate e superfici sporche, superiore a 0 fino a 1 (predefinito 0,8)
 Makes a device of a part that has no symbol in the schematic and puts it into an enclosure: it has the function definition of the product group of its part, and the next free tag of its letters without a tag given	Crea un dispositivo da un articolo senza simbolo nello schema e lo mette in un quadro: ha la definizione di funzione del gruppo di prodotti del suo articolo e, senza una sigla indicata, la prossima libera delle sue lettere
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	Rende una funzione la funzione principale del suo dispositivo: gli altri suoi simboli di funzione principale diventano ausiliari
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Crea un nuovo cavo di un articolo e ne traccia la linea di definizione attraverso i fili: i collegamenti incrociati ricevono i conduttori adatti secondo le regole di reassign_cores, quelli di un altro cavo o cablaggio mantengono ciò che hanno. Posizionare i conduttori rimasti con place_cable_core
 Makes pages or page items content of a project option	Rende pagine o elementi di pagina contenuto di un'opzione di progetto
 Makes terminals of a strip main terminals, or ordinary ones again. A main terminal begins an area that reaches to the next main terminal: a device on the rail that can have a part of its own (set_area_part); an ordinary terminal gives up the part of its area. In a block only the first terminal can be one	Rende i morsetti di una morsettiera morsetti principali, o di nuovo ordinari. Un morsetto principale inizia un’area che arriva fino al morsetto principale successivo: un apparecchio sulla guida che può avere un proprio articolo (set_area_part); un morsetto ordinario rinuncia all’articolo della sua area. In un blocco può esserlo solo il primo morsetto
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Rende i fili ai pin di un connettore conduttori di un cavo piatto: il pin n riceve il conduttore n, come sui connettori IDC
@@ -1711,6 +1712,7 @@ Tag new devices by the format (default off: letter & n)	Siglare i nuovi disposit
 Tag of the device it joins	Sigla del dispositivo a cui si unisce
 Tag of the device that joins	Sigla del dispositivo che si unisce
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Sigla del primo dispositivo; il suo ultimo numero viene incrementato (predefinito: la prossima sigla libera con le lettere dell'articolo)
+Tag of the new cable; the next free one without it	Sigla del nuovo cavo; senza, la prossima libera
 Tag of the other device	Sigla dell'altro dispositivo
 Tag of the terminal strip, e.g. -X1	Sigla della morsettiera, ad es. -X1
 Tags of new devices	Sigle dei nuovi dispositivi
@@ -1777,8 +1779,6 @@ The arms of a corner are one vertical and one horizontal direction, e.g. down le
 The beginning of the name of the classification system the class is taken from. Empty: ECLASS, else the first a product has	L'inizio del nome del sistema di classificazione da cui si prende la classe. Vuoto: ECLASS, altrimenti il primo di un prodotto
 The boxes of the macro of this name	I riquadri della macro con questo nome
 The cabinet to take over from: its name, or its id from similar_enclosures	L'armadio da cui riprendere: il suo nome o il suo id da similar_enclosures
-The cable definition line crosses no wire	La linea di definizione cavo non incrocia alcun conduttore
-The cable definition line has no length	La linea di definizione cavo non ha lunghezza
 The cable has an overall shield	Il cavo ha uno schermo complessivo
 The catalog has no part {}	Il catalogo non ha l'articolo {}
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	I circuiti simulati: pulsanti, relè, lampade e motori con le loro tensioni e correnti, scenari con attese

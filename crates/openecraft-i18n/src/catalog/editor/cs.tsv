@@ -469,6 +469,7 @@ Cable ends	Konce kabelu
 Cable from	Kabel od
 Cable markers	Štítky kabelů
 Cable passage to {}	Kabelová průchodka do {}
+Cable {} made, connections on its cores: {}.	Kabel {} vytvořen, spojení na jeho žilách: {}.
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kabely a potrubí se v pozadí vedou znovu; do té doby 3D pohled ukazuje jejich dřívější trasy.
 Cables and tubes	Kabely a hadice
 Cables between the same devices one after another	Kabely mezi stejnými přístroji za sebou
@@ -615,6 +616,7 @@ Click the corners of the plot boundary · click the first one, double-click or E
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Klikněte na konce vnitřních stěn; každé kliknutí začne další, konce u stěny se k ní přichytí. Esc, Enter nebo dvojklik ukončí řetěz, další Esc nástroj.
 Click the point the macro is to hang on the cursor by · Esc or right click to cancel	Klikněte na bod, za který bude makro viset na kurzoru · Esc nebo pravé tlačítko zruší
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Klikněte na body, kterými křivka prochází · dvojklik, {} nebo pravé tlačítko dokončí spline · Esc ukončí
+Click the wires for the cores left: {}	Klikněte na vodiče pro zbylé žíly: {}
 Click the wires one after the other: each takes the next free core of the cable	Klikejte na vodiče jeden po druhém: každý dostane další volnou žílu kabelu
 Click to add a node of the route network	Kliknutím přidáte uzel sítě tras
 Click to add to the selected text.	Kliknutím přidáte k vybranému textu.
@@ -1079,6 +1081,7 @@ Draw connections between facing connection points when symbols are placed or mov
 Draw inner walls	Kreslit vnitřní stěny
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Nakreslete hranici pozemku v situačním plánu: klikněte na rohy, na první nebo stiskněte Enter pro uzavření; všechny budovy musí zůstat uvnitř
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Nakreslete hranici pozemku v situačním plánu; všechny budovy musí zůstat uvnitř
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Veďte definiční čáru kabelu {} přes jeho vodiče; zbylé žíly se poté umístí jednu po druhé · Esc nebo pravé tlačítko ukončí
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Nakreslete stránku sami: grafika pro každou stránku a kresba řádku opakovaná pro každý řádek; texty přebírají sloupce jako zástupné symboly
 Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Nakreslete k T-kusu jeho tři vodiče, nebo zapněte automatické propojení a umístěte ho naproti volným připojovacím bodům
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Nakreslete k rohu jeho dva vodiče, nebo zapněte automatické spojování a umístěte ho naproti volným připojovacím bodům

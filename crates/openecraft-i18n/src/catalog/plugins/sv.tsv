@@ -922,6 +922,7 @@ Main terminals (default); false: ordinary ones	Huvudplintar (standard); false: v
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Underhållsfaktor: den andel av ljuset som återstår med åldrade lampor och smutsiga ytor, över 0 upp till 1 (standard 0,8)
 Makes a device of a part that has no symbol in the schematic and puts it into an enclosure: it has the function definition of the product group of its part, and the next free tag of its letters without a tag given	Gör en apparat av en artikel utan symbol i schemat och sätter den i ett skåp: den har funktionsdefinitionen för sin artikels produktgrupp och utan angiven beteckning nästa lediga med sina bokstäver
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	Gör en funktion till huvudfunktion för sin apparat: apparatens andra symboler för en huvudfunktion blir hjälpfunktioner
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Skapar en ny kabel av en artikel och drar dess definitionslinje över ledningar: de korsade förbindningarna får de ledare som passar enligt reglerna för reassign_cores, de i en annan kabel eller ett kablage behåller vad de har. Placera ledarna som är kvar med place_cable_core
 Makes pages or page items content of a project option	Gör sidor eller sidobjekt till innehåll i ett projektalternativ
 Makes terminals of a strip main terminals, or ordinary ones again. A main terminal begins an area that reaches to the next main terminal: a device on the rail that can have a part of its own (set_area_part); an ordinary terminal gives up the part of its area. In a block only the first terminal can be one	Gör plintar i en plintrad till huvudplintar, eller till vanliga igen. En huvudplint inleder ett område som sträcker sig till nästa huvudplint: en apparat på skenan som kan ha en egen artikel (set_area_part); en vanlig plint lämnar ifrån sig sitt områdes artikel. I ett block kan bara den första plinten vara det
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Gör ledarna vid en kontakts stift till ledare i en flatkabel: stift n får ledare n, som på IDC-kontakter
@@ -1711,6 +1712,7 @@ Tag new devices by the format (default off: letter & n)	Beteckna nya enheter enl
 Tag of the device it joins	Beteckning för apparaten den ansluts till
 Tag of the device that joins	Beteckning för apparaten som ansluts
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Den första apparatens beteckning; dess sista nummer räknas vidare (standard: nästa lediga beteckning med artikelns bokstäver)
+Tag of the new cable; the next free one without it	Beteckning på den nya kabeln; utan den nästa lediga
 Tag of the other device	Den andra apparatens beteckning
 Tag of the terminal strip, e.g. -X1	Plintradens beteckning, t.ex. -X1
 Tags of new devices	Beteckningar för nya apparater
@@ -1777,8 +1779,6 @@ The arms of a corner are one vertical and one horizontal direction, e.g. down le
 The beginning of the name of the classification system the class is taken from. Empty: ECLASS, else the first a product has	Början av namnet på klassificeringssystemet som klassen tas från. Tomt: ECLASS, annars det första hos en produkt
 The boxes of the macro of this name	Rutorna för makrot med detta namn
 The cabinet to take over from: its name, or its id from similar_enclosures	Skåpet att ta över från: dess namn, eller dess id från similar_enclosures
-The cable definition line crosses no wire	Kabeldefinitionslinjen korsar ingen ledning
-The cable definition line has no length	Kabeldefinitionslinjen har ingen längd
 The cable has an overall shield	Kabeln har en totalskärm
 The catalog has no part {}	Katalogen har ingen artikel {}
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Kretsarna simulerade: tryckknappar, reläer, lampor och motorer med sina spänningar och strömmar, scenarier med förväntningar

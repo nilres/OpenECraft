@@ -458,6 +458,7 @@ Cable ends	케이블 끝단
 Cable from	케이블 시작점
 Cable markers	케이블 마커
 Cable passage to {}	{}(으)로의 케이블 통로
+Cable {} made, connections on its cores: {}.	케이블 {} 생성됨, 심선의 연결: {}.
 Cables and tubes	케이블 및 튜브
 Cables between the same devices one after another	같은 장치 사이의 케이블은 연달아
 Cables made by hand before the generated ones	수동으로 만든 케이블을 생성된 케이블보다 먼저
@@ -600,6 +601,7 @@ Click the corners of the plot boundary · click the first one, double-click or E
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	내벽의 끝점을 클릭하십시오. 클릭할 때마다 다음 내벽이 시작되며, 벽 근처의 끝점은 벽에 맞춰집니다. Esc, Enter 또는 두 번 클릭으로 연속 그리기를 끝내고, Esc를 한 번 더 누르면 도구가 끝납니다.
 Click the point the macro is to hang on the cursor by · Esc or right click to cancel	매크로가 커서에 걸릴 점을 클릭 · Esc 또는 오른쪽 클릭으로 취소
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	곡선이 지나는 점을 클릭 · 더블 클릭, {} 또는 오른쪽 클릭으로 스플라인 완료 · Esc로 종료
+Click the wires for the cores left: {}	남은 심선을 놓을 전선을 클릭하십시오: {}
 Click the wires one after the other: each takes the next free core of the cable	전선을 차례로 클릭하면 각각 케이블의 다음 빈 심선을 받습니다
 Click to add a node of the route network	클릭하여 경로 네트워크의 노드 추가
 Click to add to the selected text.	선택한 텍스트에 추가하려면 클릭하세요.
@@ -1052,6 +1054,7 @@ Draw connections between facing connection points when symbols are placed or mov
 Draw inner walls	내벽 그리기
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	배치도에 부지 경계를 그립니다: 꼭짓점을 클릭하고 첫 번째를 클릭하거나 Enter로 닫습니다. 모든 건물은 그 안에 있어야 합니다
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	배치도에 부지 경계를 그립니다. 모든 건물은 그 안에 있어야 합니다
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	케이블 {}의 정의선을 전선을 가로질러 그리십시오. 남은 심선은 그 후 하나하나 배치합니다 · Esc 또는 오른쪽 클릭으로 종료
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	페이지를 직접 그립니다: 모든 페이지에 표시할 그래픽과 각 행마다 반복되는 행 도면. 텍스트는 열을 자리 표시자로 사용합니다
 Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	T분기점의 세 연결선을 여기까지 그리거나, 자동 연결을 켜고 빈 접속점을 마주하는 위치에 배치하십시오
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	모서리의 두 연결선을 여기까지 그리거나, 자동 연결을 켜고 빈 접속점을 마주하는 위치에 배치하십시오
