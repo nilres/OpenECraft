@@ -4411,6 +4411,10 @@ fn the_existing_connections_of_a_long_net_are_listed_in_proportion() {
     let connections = vec![openecraft_core::netlist::Connection { wires, ..like }; MANY as usize];
     let start = std::time::Instant::now();
     assert_eq!(existing(prj, &connections, 1).len(), MANY as usize, "the wire is on none of them");
+    // A wire of the long net itself: as many connections are its own.
+    let other = openecraft_core::netlist::Connection { wires: [(0, 1)].into(), ..connections[0].clone() };
+    let both = [connections, vec![other; MANY as usize]].concat();
+    assert_eq!(existing(prj, &both, 1_000_001).len(), MANY as usize);
     let time = start.elapsed();
     assert!(time < openecraft_base::timing::limit(std::time::Duration::from_secs(1)), "{time:?}");
 }
