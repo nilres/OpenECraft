@@ -184,6 +184,10 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 
 - An export profile can name exports and parameters that came after 0.1.8 (`ExportProfile::exporter`, `options`); 0.1.8 keeps them on a save, but refuses to run such a profile, as it does not know them: the export `pdf_zip`, the parameter `file_name` of the exports with a file per page, and `folders` where it is new (F21.7).
 - The parameter `read_only` of the PDF exports in an export profile (F21.7); 0.1.8 treats it in the same way.
+- The options `page`, `since` and `style` of an export profile can be empty (F21.7); 0.1.8 keeps them until the profile is changed there.
+- The parameter `fast_web_view` of the PDF export in an export profile (F21.7); 0.1.8 treats it in the same way.
+- The parameters `zoom` and `bookmarks` of the PDF export in an export profile (F21.7); 0.1.8 treats them in the same way.
+- The parameter `bookmark_text` of the PDF export in an export profile (F21.7); 0.1.8 treats it in the same way.
 
 **Checks, safety and sizing**
 
@@ -207,6 +211,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 
 - The dimensions on the faces of an enclosure (`Enclosure::face_dimensions`) and the units the panel layout is shown in (`Layout::units`, left out for mm).
 - The saved views of the 3D view (`Layout::views`).
+- A saved view can name the setting that leaves the harnesses out (`layout_hide_harnesses` in `LayoutView::shown`, roadmap 2.42), which a build that does not know it passes over.
 - A cutout can be a slotted hole, a hexagon or an octagon, have a corner radius and be turned (`PanelItem::cutout`, F16.10), left out for a rectangle along the axes and a round one, or have the outline of its own corners (`PanelItem::outline`), left out for every other shape; 0.1.8 would cut a rectangle and drop it on a save.
 
 **Manufacturing and wiring**

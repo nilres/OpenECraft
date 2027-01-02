@@ -153,7 +153,9 @@ Active: a filter that is not active stays in the form and keeps every row	Activ:
 Actuators on the door	Elemente de acționare pe ușă
 Add I/O point texts	Adaugă textele unui punct I/O
 Add a command	Adăugare comandă
+Add a fixing here	Adaugă o fixare aici
 Add a level	Adăugați un nivel
+Add a protection	Adaugă o protecție
 Add a spare terminal	Adăugați o bornă de rezervă
 Add a standard	Adaugă un standard
 Add a target language to translate the project texts.	Adăugați o limbă țintă pentru a traduce textele proiectului.
@@ -845,6 +847,7 @@ Delete template	Ștergere șablon
 Delete the group	Ștergerea grupului
 Delete the layer; its items move to the default layer	Ștergeți stratul; elementele sale se mută pe stratul implicit
 Delete the property and all its values	Ștergerea proprietății și a tuturor valorilor sale
+Delete the segment	Șterge segmentul
 Delete the symbol {}?	Ștergeți simbolul {}?
 Delete this view	Ștergerea acestei vederi
 Delete this workspace	Ștergerea acestui spațiu de lucru
@@ -1144,6 +1147,10 @@ Export library…	Export bibliotecă…
 Export macros (JSON)…	Export macro-uri (JSON)…
 Export marking (CSV)…	Export marcare (CSV)…
 Export marking (Excel)…	Export marcare (Excel)…
+Export profile	Profil de export
+Export profile {} deleted	Profilul de export {} a fost șters
+Export profile {} saved	Profilul de export {} a fost salvat
+Export profile {} saved, without the password	Profilul de export {} a fost salvat, fără parolă
 Export settings…	Export setări…
 Export symbol table (CSV)…	Export tabel de simboluri (CSV)…
 Export the messages as CSV	Export mesaje ca CSV
@@ -1209,6 +1216,7 @@ Fit page	Încadrare pagină
 Fits {}	Compatibil cu {}
 Fitted	Montat
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Încadrată în dreptunghi păstrând proporțiile (PNG, JPEG)
+Fixing {} added	Fixarea {} a fost adăugată
 Float	Detașare
 Floor	Podea
 Floor above ground	Pardoseală peste teren
@@ -1364,6 +1372,7 @@ Heights above floor (IEC 60204-1)	Înălțimi deasupra podelei (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Ținută apăsat la clic, mutare sau derulare. Ctrl este Cmd pe macOS.
 Help	Ajutor
 Hide PV modules	Ascunde modulele PV
+Hide harnesses	Ascunde cablajele
 Hide pane to edge	Ascunde panoul la margine
 Hide the Discord button (shown again in Settings › Appearance)	Ascunde butonul Discord (reafișat în Setări › Aspect)
 Hide the details, the buttons and the note	Ascunde detaliile, butoanele și nota
@@ -1540,6 +1549,7 @@ Its pages replace the pages taken out	Paginile sale înlocuiesc paginile extrase
 Its wires take their values from the potential or the project default again	Conductoarele ei preiau din nou valorile de la potențial sau de la valoarea implicită a proiectului
 Join collinear wires	Unire conductoare coliniare
 Join identifiers that get the same text	Unește identificatorii care primesc același text
+Join the segments here	Unește segmentele aici
 Joins	Leagă
 Joins the identifier that exists	Se unește cu identificatorul existent
 Joins wire pieces in a line where nothing else connects (current page)	Unește segmentele de conductor aflate pe o linie unde nu se conectează nimic altceva (pagina curentă)
@@ -1548,6 +1558,7 @@ Jumps over the other:	Sare peste celălalt:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Doze de derivație, doze de conectare pentru aparate fixe și detectoare de fum
 K, Q, MM …	K, Q, MM …
 Keep	Păstrează
+Keep a wire out of it	Ține un fir în afara lui
 Keep connections	Păstrează conexiunile
 Keep its content	Păstrează conținutul
 Keep on this page	Păstrează pe această pagină
@@ -1560,6 +1571,7 @@ Keep the values	Păstrează valorile
 Keep this route when recalculating, as long as it is still possible	Păstrarea acestui traseu la recalculare, atât timp cât este încă posibil
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Păstrează pagina pe loc: referințele încrucișate și salturile din navigatoare își deschid ținta într-o a doua pagină
 Keeps the rows that do not match the filter	Păstrează rândurile care nu corespund filtrului
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Păstrează setările sub acest nume, în locul celor pe care le are profilul cu acest nume; o parolă nu este păstrată niciodată
 Kept changes	Modificări păstrate
 Kept in the settings file of the user and used by every project.	Păstrat în fișierul de setări al utilizatorului și folosit de fiecare proiect.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Păstrate în fișierul de setări al utilizatorului. Un proiect își poate stabili propriul număr de pași de anulare; numele și proiectele recente sunt setări ale acestui calculator.
@@ -1605,7 +1617,9 @@ Layout checks	Verificări de amplasare
 Layout properties	Proprietățile amplasării
 Layout space	Spațiu de montaj
 Layout spaces	Spații de montaj
+Lead a wire through it	Trece un fir prin el
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	Conduceți traseul printr-un punct de aici: trageți-l pentru a poza din nou conductorul, cablul sau tubul, păstrând raza de curbură și liber de orice
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Omite mănunchiurile cablajelor proiectate în vederea 3D: segmentele, protecțiile și fixările lor
 Leave out the ceilings of the rooms and the roofs in the 3D view	Omiteți tavanele încăperilor și acoperișurile în vederea 3D
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	În vizualizarea 3D omite capacele tuturor canalelor de cabluri: firele din ele se văd
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Omite modulele câmpurilor PV în vizualizarea 3D: se văd șinele, cârligele de acoperiș, suporturile, împământarea și cablarea
@@ -1921,6 +1935,7 @@ New scenario	Scenariu nou
 New schematic page	Pagină de schemă nouă
 New scheme	Schemă nouă
 New section	Secțiune nouă
+New segment to	Segment nou către
 New shaft	Puț nou
 New stair	Scară nouă
 New standard, e.g. acme	Standard nou, de ex. acme
@@ -2028,6 +2043,7 @@ No terminal strips: place terminals in a schematic first.	Fără șiruri de born
 No user symbols yet. Create one or copy a built-in symbol.	Încă nu există simboluri ale utilizatorului. Creați unul sau copiați un simbol integrat.
 No voltage: no source reaches this wire	Fără tensiune: nicio sursă nu ajunge la acest conductor
 Node	Nod
+Node {} and segment {} added	Nodul {} și segmentul {} au fost adăugate
 None – draw it with the redline / greenline tools of the toolbar.	Niciuna – desenați-le cu instrumentele redline / greenline din bara de instrumente.
 None – editing a page or the project data locks it.	Niciuna – editarea unei pagini sau a datelor proiectului le blochează.
 None: it stays dark	Niciuna: rămâne stins
@@ -2499,6 +2515,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Grupuri de proprietăți
 Property placement	Plasarea proprietăților
 Property removed with {} values	Proprietate eliminată împreună cu {} valori
+Protection {} added	Protecția {} a fost adăugată
 Publish	Publică
 Punch of the size, else contour	Poanson de mărimea respectivă, altfel contur
 Punching code	Cod de poansonare
@@ -2758,6 +2775,7 @@ Routing around symbols	Ocolirea simbolurilor
 Routing path	Cale de pozare
 Routing path {} – double-click or Enter to finish	Cale de pozare {} – dublu clic sau Enter pentru a termina
 Routing paths	Căi de pozare
+Routing rule set for the wire {}	Regulă de traseu setată pentru firul {}
 Routing the cables and wires again… the routes shown are from before the last change	Cablurile și conductoarele sunt retrasate… traseele afișate sunt de dinainte de ultima modificare
 Row	Rând
 Row distance	Distanța dintre rânduri
@@ -2886,8 +2904,11 @@ See-through PV modules	Module PV transparente
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Văzut pe fețele de cuplare; culorile sunt cele ale firelor și conductorilor de cablu la pini.
 Segment table	Tabelul segmentelor
 Segment {}	Segmentul {}
+Segment {} added	Segmentul {} a fost adăugat
+Segment {} deleted	Segmentul {} a fost șters
 Segment {} shares its id with another segment and cannot be changed here	Segmentul {} are același ID ca alt segment și nu poate fi modificat aici
 Segments	Segmente
+Segments joined to {}	Segmente unite în {}
 Segregation	Separare
 Segregation factor	Factor de separare
 Select / move (Esc)	Selectare / mutare (Esc)
@@ -3104,6 +3125,7 @@ Spline	Spline
 Split down	Împarte în jos
 Split project	Proiect divizat
 Split right	Împarte la dreapta
+Split the segment here	Împarte segmentul aici
 Stamp	Ștampilă
 Standard form of the report	Formularul standard al raportului
 Standard size	Dimensiune standard
@@ -3332,6 +3354,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Carcasa stă cu partea stângă lipită de partea dreaptă a celei alese; conductoarele trec între ele prin treceri de cabluri
 The enclosures bayed with this one beside it, as they stand in the line-up	Carcasele alăturate acesteia lângă ea, așa cum stau în rând
 The endpoint cannot start: {}	Punctul final nu poate porni: {}
+The export profile {} belongs to another export: choose another name	Profilul de export {} aparține altui export: alegeți alt nume
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Fața dulapului cu care tabla este paralelă: poziția și distanța ei se măsoară pe această față și de la ea
 The file could not be imported as parts.	Fișierul nu a putut fi importat ca articole.
 The file has settings this version does not know, they are left out: {}	Fișierul are setări pe care această versiune nu le cunoaște; sunt omise: {}
@@ -3517,6 +3540,7 @@ The service answered with an error: {}	Serviciul a răspuns cu o eroare: {}
 The service cannot be reached: {}	Serviciul nu poate fi accesat: {}
 The service is busy or the limit of the account is reached ({}): {}	Serviciul este ocupat sau limita contului a fost atinsă ({}): {}
 The service refused the key ({}): {}	Serviciul a refuzat cheia ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Setările acestei ferestre, păstrate în proiect sub un nume; Fișier › Export și linia de comandă rulează exportul cu ele
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Ponderea luminii naturale pe care o lasă murdăria de pe sticla ferestrelor: 0,9 pentru ferestre care sunt curățate, 1 pentru sticlă curată
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Ponderea țesăturii alcătuită din deschideri: acolo lumina trece drept înainte, și soarele odată cu ea
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Ponderea orelor de utilizare în care lumina naturală singură atinge iluminarea necesară, în medie pe planul util
