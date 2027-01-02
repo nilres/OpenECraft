@@ -792,7 +792,7 @@ pub(crate) fn bom_groups_of(prj: &Project, bill: Vec<openecraft_core::bill::Bill
         add(&part, n as f32, &mut std::iter::once("wiring".to_string()));
     }
     // The single wires whose definition points name a part.
-    for (part, m) in openecraft_core::production::wire_material(prj, an.connections(), an.wiring()) {
+    for (part, m) in openecraft_core::harness::material::wire_material(prj, an.connections(), an.wiring()) {
         add(&part, m.quantity, &mut std::iter::once("wiring".to_string()));
         if m.unknown {
             open.insert(part);
