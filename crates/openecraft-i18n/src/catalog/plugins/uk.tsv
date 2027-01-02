@@ -8,6 +8,7 @@ A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Тип
 A connection needs two different connection points	З'єднанню потрібні дві різні точки підключення
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Залежність задає, як два елементи шафи розташовані один відносно одного. Елементи можна зсунути: самі вони за нею не рухаються. Рішення: поверніть елементи на місце, змініть значення залежності або видаліть її.
 A copper bar needs at least one segment	Мідній шині потрібна щонайменше одна ділянка
+A device cannot join itself	Пристрій не можна об'єднати із самим собою
 A mounting plane cannot be parallel to {}	Монтажна площина не може бути паралельна до {}
 A new formula {} needs its formula	Новій формулі {} потрібен вираз
 A new page type needs the built-in type it is based on: {}	Новому типу сторінки потрібен вбудований тип, на якому він ґрунтується: {}
@@ -64,10 +65,12 @@ Adds an installation plan page for every level with rooms that has none yet; the
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Додає або змінює схему маркування проєкту, вилучає її або вибирає схему для експорту маркування
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Додає або змінює верстат проєкту (вбудований верстат з тим самим ідентифікатором замінюється) або вилучає його
 Adds or changes a numbering scheme of terminals and pins, a library item: the rule number_terminals and number_plug_pins take with scheme. What is not given stays as in the scheme, in a new one as in a numbering 1 to n; nothing is renumbered. With remove it removes the scheme	Додає або змінює схему нумерації клем і контактів, елемент бібліотеки: правило, яке number_terminals і number_plug_pins беруть зі scheme. Що не задано, залишається як у схемі, у новій — як при нумерації від 1 до n; нічого не перенумеровується. З remove схема вилучається
+Adds or changes a numbering scheme of wires and devices, a library item; what is not given stays. It holds the wire numbering, the tags of new devices, a filter for runs of renumber_wires, or several of them. The project numbers by a copy: use_designation_scheme takes it	Додає або змінює схему нумерації проводів і пристроїв, елемент бібліотеки; не вказане залишається. Вона містить нумерацію проводів, позначення нових пристроїв, фільтр для запусків renumber_wires або кілька з них. Проєкт нумерує за копією: її бере use_designation_scheme
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Додає або змінює тип сторінки проєкту на основі вбудованого; тип із ключем вбудованого займає його місце
 Adds or changes a parts import scheme, a library item; what is not given stays. The next catalog of a supplier it names is imported with it	Додає або змінює схему імпорту виробів, елемент бібліотеки; що не вказано, залишається. Наступний каталог постачальника, якого вона називає, імпортується з нею
 Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one	Додає або змінює схему оновлення макросів, елемент бібліотеки: макроси та сторінки, рамки макросів яких бере оновлення; що не вказано, залишається. У назвах * замінює будь-які символи, а ? один символ
 Adds the devices of a template to a segment	Додає пристрої шаблону до сегмента
+Adds the numbering scheme of a file of export_designation_scheme or the pane Schemes to the project, in place of the one of its name	Додає до проєкту схему нумерації з файлу export_designation_scheme або панелі Schemes замість однойменної
 Adds the outline of a machine, building or area to the plant layout	Додає контур машини, будівлі або зони до плану установки
 Adds the symbols of a KiCad symbol library to the symbols of the project; symbols read before are replaced	Додає символи бібліотеки символів KiCad до символів проєкту; раніше зчитані символи замінюються
 Adds, replaces or removes a profile: a connector with the column names the other system uses	Додає, замінює або вилучає профіль: конектор із назвами стовпців, які використовує інша система
@@ -82,6 +85,7 @@ Allowed classes, comma separated: power, control, signal, fluid (empty: all)	Д�
 Allowed values separated by commas (empty: any value)	Допустимі значення через кому (порожньо: будь-яке значення)
 Also create a bus cable for every connection without cable	Також створити шинний кабель для кожного з’єднання без кабелю
 Also give the daylight autonomy and the hours of sun at every point of the grid	Також вивести автономність за денним світлом і години сонця в кожній точці сітки
+Also give the devices without a tag one (their main functions on schematic pages), with only_open too	Надати позначення й пристроям, які його не мають (їхнім головним функціям на сторінках схем), також з only_open
 Also give the illuminance at every point of the grid	Також вивести освітленість у кожній точці сітки
 Also properties without a value	Також властивості без значення
 Also remove entries the project no longer uses	Також вилучити записи, які проєкт більше не використовує
@@ -100,6 +104,7 @@ An outline needs {} points at least	Контуру потрібно щонайм
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Прив’язка вздовж осі: free, start:<mm>, center:<mm>, end:<mm> або stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Кут у градусах, проти годинникової стрілки
 Another machine id (snake_case) than the one of the file, to have both	Інший ідентифікатор верстата (snake_case), ніж у файлі, щоб мати обидва
+As list_designation_schemes shows it	Як показує list_designation_schemes
 Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	Запитує редактор властивостей про об'єкт: запропоновані значення, поля його діалогу або значення вказаних полів. Нічого не змінює: значення записує set_properties
 Aspects separated by commas, e.g. function,location	Аспекти через кому, напр. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Аспекти через кому, напр. function,location,document (document: вид документа & у позначенні сторінки; без нього його коди видаляються)
@@ -137,6 +142,7 @@ Bonding point	Точка підключення вирівнювання пот�
 Border around the text	Обрамлення навколо тексту
 Both classes are needed	Потрібні обидва класи
 Brings symbols, texts, pictures and shapes to the front of the others of their kind	Переміщує символи, тексти, зображення та фігури на передній план відносно інших того ж виду
+Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text	Узгоджує тексти функцій пристрою: дає всім його функціям на сторінках один текст або окремим функціям по одному. Переклади йдуть за текстом
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Будівля (місце, напр. +B1); без будівлі й даху: наземне поле на ділянці
 Building (location, e.g. +B1); without it: all buildings	Будівля (місце, наприклад +B1); без неї: усі будівлі
 Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, earth electrodes and lightning protection, rooms on the levels and links between buildings	Будівлі установки з рівнями, шахтами, сходами й дахами з фотоелектричними полями, заземлювачами та блискавкозахистом, приміщеннями на рівнях і зв'язками між будівлями
@@ -237,6 +243,7 @@ Connection point designation or number (1, 2, …)	Позначення точк
 Connection point designations separated by commas or blanks	Позначення точок підключення, розділені комами або пробілами
 Connection point designations, comma separated, e.g. 13,14	Позначення точок підключення через кому, напр. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Точка підключення, напр. -K1:13, або пристрій, напр. -K1 (усі його точки підключення)
+Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Точки підключення зберігають свої позначення, і лише підключені без позначення отримують його (типово); false: усі присвоюються заново, а в точок, до яких нічого не підключено, видаляються
 Connector id (required unless removing)	Ідентифікатор конектора (обов’язковий, крім вилучення)
 Connects two connection points with wires routed around symbols and other wires	З’єднує дві точки підключення проводами, прокладеними в обхід символів та інших проводів
 Constraints of the panel layout	Залежності компонування шафи
@@ -463,6 +470,7 @@ File to write (xlsx)	Файл для запису (xlsx)
 Files cannot be read here: give the content instead	Тут не можна читати файли: вкажіть вміст
 Files cannot be written here: leave out the path to get the content	Тут не можна записувати файли: не вказуйте шлях, щоб отримати вміст
 Files: dxf (default), dwg or csv	Файли: dxf (типово), dwg або csv
+Filter of a run	Фільтр запуску
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Знаходить і замінює текст у стовпці всіх (відфільтрованих) рядків; без тексту пошуку стовпець заповнюється заміною
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Шукає текст в усьому проєкті: сторінки, позначення пристроїв, тексти функцій, вільні тексти, номери проводів, клеми, кабелі, вироби, описи та значення визначених властивостей
 Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing	Знаходить найменше регулярне поле світильників виробу на стелі приміщення, яке досягає потрібної освітленості, розраховуючи поля з рядків і стовпців: кількість світильників, стовпці, рядки та їхній крок (mm), місця на плані приміщення (x, z у mm) і що приміщення отримує з ними: підтримувану освітленість у середньому та в найтемнішій точці (lx), рівномірність, чи досягаються освітленість і рівномірність, частку світлового потоку, що потрапляє на робочу площину, і потужність (W, W/m²). Світильники на стінах залишаються й враховуються. Нічого не змінює
@@ -491,6 +499,7 @@ Form: title, columns, rows, filters [{column, op, value, negated, inactive}], so
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Формат імені пристрою, вираз мови форматів: letter, n (лічильник, окремо або як pad(n, width)), page, column і row, з'єднані знаком &; за замовчуванням формат позначень проєкту (device_tags), інакше letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	Формат імені пристрою, вираз мови форматів: letter, n (лічильник, окремо або як pad(n, width)), page, column і row, з'єднані знаком &; наприклад, letter & pad_digits(page, 2) & \".\" & column & row дає -Q09.2B
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	Формат для схеми format: {n} (лічильник), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
+Formats per identifying letter	Формати за літерними кодами
 Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, round, ceil, floor, min, max, if, step	Формула: числа, \"тексти\", назви, + - * / ^, порівняння, & і sqrt, abs, round, ceil, floor, min, max, if, step
 Foundation earth electrode: how far inside the outer walls (default 100), ring: how far outside them (default 1000), mm	Фундаментний заземлювач: наскільки всередині зовнішніх стін (типово 100), кільцевий: наскільки зовні (типово 1000), мм
 Foundation earth electrode: its largest mesh, mm (default 20000)	Фундаментний заземлювач: його найбільша комірка, мм (типово 20000)
@@ -537,6 +546,7 @@ Give connections, pages or devices, not several of them	Вкажіть з’єд
 Give either a page or a building and a level	Вкажіть або сторінку, або будівлю та поверх
 Give either before or steps	Вкажіть або before, або steps
 Give either ids or pages: a macro of several pages holds them whole	Вкажіть або ids, або pages: макрос із кількох сторінок містить їх повністю
+Give either text or texts	Вкажіть або text, або texts
 Give either view or definition	Вкажіть або view, або definition
 Give items to add or to release	Укажіть елементи, які слід додати або звільнити
 Give only one of {}	Вкажіть лише одне з {}
@@ -557,6 +567,7 @@ Give x and z together	Вкажіть x і z разом
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	Вкажіть x і z з номером однієї точки: точки, яку переміщують, або точки, після якої додають нову
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Дає будівлі блискавкозахист або змінює його: клас, кількість струмовідводів і виріб провідників; блискавкоприймальні провідники на гребенях і ребрах (сітка на плоских дахах), струмовідводи з контрольними з'єднаннями до заземлювачів; або видаляє його
 Gives a cabinet the mounting planes, the area of the mounting plate and the settings of items (fastening, drilling pattern, collision class, closed and preferred ducts) that another cabinet has and it lacks; no item is added, and what is left to do by hand is listed in open	Дає шафі монтажні площини, площу монтажної панелі та налаштування елементів (кріплення, схема свердління, клас колізій, закриті й пріоритетні короби), які має інша шафа і яких бракує їй; елементи не додаються, а те, що залишається зробити вручну, вказано в open
+Gives a numbering scheme of wires and devices as the text of a file, which import_designation_scheme and the pane Schemes read into another project	Дає схему нумерації проводів і пристроїв як текст файлу, який import_designation_scheme і панель Schemes читають в інший проєкт
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	Надає сторінці тип на основі вбудованого типу її виду; графічний тип для сторінки з функціями відхиляється
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Задає виробу проєкту світлорозподіл його виробника з тексту файлу EULUMDAT (.ldt) або IES (.ies) або забирає його; розрахунок освітлення використовує його для кожного світильника з цим виробом
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	Задає вікну в стіні або вікну в даху – або кожному вікну приміщення – сонцезахист для денного світла в момент часу або змінює наявний: тканину з часткою світла, яку вона пропускає, і часткою, що є отворами, або ламелі з їхньою шириною, відстанню, нахилом і коефіцієнтом відбиття, і наскільки він опущений. Новий сонцезахист повністю опущений. Частина вікна, яку закриває його сонцезахист, пропускає сонце та небо лише так, як це робить сонцезахист, і розсіює в приміщення решту того, що пропускає сонцезахист; коефіцієнт денного світла розраховується без сонцезахисту
@@ -640,6 +651,7 @@ Ids of the pages to move, instead of or beside their names	ID сторінок �
 Ids of the symbols of the pins to move (see get_plug)	Id символів контактів, що переміщуються (див. get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id символів контактів для нумерації (див. get_plug); без них — усі
 Ids of the terminals (see get_strip)	Ідентифікатори клем (див. get_strip)
+Ids of the terminals or pieces to optimise (see get_strip), also of terminals drawn once; without them all of the strip that are drawn in pieces	ID клем або частин для оптимізації (див. get_strip), зокрема клем, накреслених один раз; без них усі клеми колодки, накреслені частинами
 Ids of the terminals to join (see get_strip); a block joins with all its levels	Id клем для об'єднання (див. get_strip); блок об'єднується з усіма своїми ярусами
 Ids of the terminals to move (see get_strip)	Id клем, що переміщуються (див. get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id клем для нумерації (див. get_strip); без них — усі
@@ -759,6 +771,7 @@ Length in metres (default from the node positions)	Довжина в метра�
 Length in mm (action length)	Довжина в мм (дія length)
 Length inside an enclosure per end in metres	Довжина всередині шафи на кожен кінець у метрах
 Length of a shield pigtail in mm	Довжина косички екрана в мм
+Lets the project number by a copy of a numbering scheme: its wire numbering, its settings for the tags of new devices or both. Numbers and tags that exist stay until the next run	Проєкт нумерує за копією схеми нумерації: за її нумерацією проводів, її налаштуваннями позначень нових пристроїв або за обома. Наявні номери й позначення залишаються до наступного запуску
 Letter-code class (list_letter_codes), e.g. relay	Клас літерного коду (list_letter_codes), напр. relay
 Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	Яруси блока: designation (яруси зі спільним позначенням і далі мають спільне; типово), block (один номер на блок: 7, 8a, 9b з letters=keep стають 1, 1a, 1b) або each (номер для кожного ярусу)
 Levels of each block; without it all terminals form one	Кількість ярусів кожного блока; без неї всі клеми утворюють один
@@ -802,6 +815,7 @@ Lists the fluid device groups (valve terminals, service units, manifolds) with t
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Перелічує гідропневматичні пристрої з котушками або зв’язками та пов’язані з ними електричні пристрої
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	Показує список гідропневматичних мереж: кожна лінія шланга з видом лінії (напірна, робоча, злив, керування …), середовищем, розміром і портами з їхньою функцією
 Lists the function definitions with category, function template kind, letter, default symbol and usage	Перелічує визначення функцій із категорією, видом шаблону функцій, літерним кодом, символом за замовчуванням і використанням
+Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text	Виводить функції пристрою на сторінках з їхніми текстами: визначення, вид подання, позначення, точки підключення та положення; inherited — текст функції шляху, що показується без власного, released означає, що затверджена сторінка зберігає текст
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Перелічує шланги й трубопроводи (з’єднання між портами гідро-/пневмотехніки) із середовищем, номінальним розміром, кольором і довжиною
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Перелічує елементи компонування шафи в порядку монтажу з місцем, розміром, виробом і станом монтажу
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Перелічує схеми маркування для програм маркування (вбудовані та проєкту) і вибрану схему
@@ -813,6 +827,7 @@ Lists the mounting planes of the cabinets with their faces, sheets and stand-off
 Lists the mounting points of an enclosure (faces, rails, mounting plates), the handles of the rail clips of its devices and the pairs items are mounted by, with places on the face; with id every handle and mounting point of that item	Показує точки монтажу шафи (поверхні, рейки, монтажні плати), точки захоплення рейкових кріплень її пристроїв і пари, якими змонтовано елементи, з їхнім місцем на поверхні; з id усі точки захоплення й монтажу цього елемента
 Lists the numbering schemes of terminals and pins of the project and its standards: the rule of each and the standard it comes from (general: the project's own)	Виводить схеми нумерації клем і контактів проєкту та його стандартів: правило кожної і стандарт, з якого вона походить (general: власна схема проєкту)
 Lists the numbering schemes of the library items: kind, segments, the levels of the tree and the standard of the open project the scheme comes from (general: the project's own, null: shipped)	Перелічує схеми нумерації елементів бібліотеки: вид, сегменти, рівні дерева й стандарт відкритого проєкту, з якого походить схема (general: власна схема проєкту, null: постачена)
+Lists the numbering schemes of wires and devices with what each holds, whether the project numbers by it (in_use), the function definitions its filters name and the project does not have, and the standard it comes from (general: the project's own)	Перелічує схеми нумерації проводів і пристроїв: що містить кожна, чи нумерує за нею проєкт (in_use), визначення функцій, які називають її фільтри і яких немає у проєкті, та стандарт, з якого вона походить (general: власний проєкту)
 Lists the page templates (built-in and the project's own)	Перелічує шаблони сторінок (вбудовані та власні шаблони проєкту)
 Lists the page types: the built-in ones and those of the project, with their flags	Виводить типи сторінок: вбудовані та типи проєкту, з їхніми ознаками
 Lists the pages of the project	Перелічує сторінки проєкту
@@ -850,9 +865,11 @@ Lists the translation dictionary of the project texts (source line and translati
 Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	Перелічує схеми оновлення макросів: які рамки макросів беруть update_macro і update_macro_boxes зі схемою, скільком рамкам відповідають її назви, назви, яких у проєкті ніщо не має, і стандарт, з якого вона походить (general: власна схема проєкту)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	Перелічує призначення, які може мати приміщення для розрахунку освітлення, з освітленістю (lx), рівномірністю та межею оцінки засліплення (UGR), які вимагає кожне
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	Виводить подання (навігатори та списки об'єктів, вбудовані, з плагінів і з проєкту): назва для run_view, заголовок і поля введення
+Lists what does not go together when a device joins another one (rename_device with merge): different values of a property, two main parts or main functions, connection point designations both have. Changes nothing	Показує, що не поєднується, коли пристрій приєднується до іншого (rename_device з merge): різні значення властивості, два головні вироби або дві головні функції, позначення точок підключення, які мають обидва. Нічого не змінює
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Перелічує те, що схема переміщує в симуляції: рухи проєкту та створені для циліндрів гідропневматичної схеми, з пристроями, які їх рухають, та їхніми кінцевими вимикачами
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Перелічує, що розрахунок освітлення знає про приміщення: призначення, потрібну освітленість (lx), рівномірність, робочу площину, коефіцієнти відбиття та світильники з їхнім місцем на плані приміщення (x, z у mm), висотою над підлогою, світловим потоком (lm), потужністю (W) і походженням їхнього світлорозподілу (file, flux: відомий лише світловий потік, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Показує, де трапляється пристрій: його символи на сторінках і його елементи в компонуванні шафи, кожен із типом подання (multi_line, single_line, overview, panel_2d, layout_3d …)
+Lists where a user property is used: the objects with a value of it, and the formats, library items, settings and revisions that name it	Показує, де використовується властивість користувача: об'єкти з її значенням, а також формати, елементи бібліотеки, налаштування та ревізії, де її названо
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Перелічує, куди приладдя підходить у корпусі: вільні поля лічильникової або розподільної шафи (дані виробу Fields і Rows), вільні отвори в його бічних стінках для рамки, що з'єднує шафи (дані виробу Opening і Side openings), сторони корпусу, приладдям якого воно є, пристрої, до виробу яких воно підходить
 Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	Перелічує, де на кресленні розташований кожен потенціал: його символи потенціалу й точки розриву з перехресними посиланнями, його сторінки та проводи
 Load losses of the transformer in W (0: typical)	Втрати короткого замикання трансформатора у W (0: типові)
@@ -897,6 +914,7 @@ Manufacturing package (CNC programs, JSON)	Виробничий пакет (пр
 Markers, comma separated: device, terminal, wire, cable (empty: all)	Маркери через кому: device, terminal, wire, cable (порожньо: усі)
 Marks a panel item as mounted or as a problem, or as open again	Позначає елемент компонування як встановлений, як проблемний або знову як відкритий
 Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	Позначає прокладений провід як змонтований, підключений з одного кінця, заблокований, як проблему або знову як відкритий; провід задається двома кінцями
+Marks a user property as deprecated: its values stay and show, but it is no longer offered for new use	Позначає властивість користувача як застарілу: її значення залишаються й показуються, але для нового використання вона більше не пропонується
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Матеріал: galvanised_steel, stainless_steel, copper, copper_bonded_steel або aluminium
 Maximum fill of a carrier in percent	Максимальне заповнення кабельної конструкції у відсотках
 Maximum operating pressure in bar	Максимальний робочий тиск у bar
@@ -957,6 +975,8 @@ Name in the list of templates	Назва у списку шаблонів
 Name of a revision or checkpoint of the project to compare with instead	Назва ревізії або контрольної точки проєкту, з якою потрібно порівняти замість цього
 Name of a scenario of the project to play	Назва сценарію проєкту для відтворення
 Name of a scheme a plugin offers for the kind (offered of list_numbering_schemes), copied into the project in place of segments	Назва схеми, яку плагін пропонує для виду (offered у list_numbering_schemes); копіюється в проєкт замість segments
+Name of a scheme of list_designation_schemes: only the wires its filter keeps are numbered, the others keep their numbers	Назва схеми з list_designation_schemes: нумеруються лише проводи, які залишає її фільтр, решта зберігає свої номери
+Name of a scheme to start a new one from	Назва схеми, з якої починається нова
 Name of the assembly	Назва збірки
 Name of the bar, e.g. L1 -Q1	Назва шини, напр. L1 -Q1
 Name of the block	Назва блоку
@@ -1087,6 +1107,7 @@ Note, e.g. what the problem is	Примітка, напр. у чому поля�
 Nothing to copy: devices are placed once	Нічого копіювати: пристрої розміщуються лише один раз
 Nothing to remove: {} {}	Нічого вилучати: {} {}
 Number of columns	Кількість стовпців
+Number of connection points of a terminal whose part names none	Кількість точок підключення клеми, виріб якої їх не називає
 Number of copies (default 1)	Кількість копій (за замовчуванням 1)
 Number of cores of the cable (default: 3, three-phase 5)	Кількість жил кабелю (за замовчуванням: 3, трифазний 5)
 Number of devices (default 1)	Кількість пристроїв (типово 1)
@@ -1103,6 +1124,8 @@ Number of the point that is taken out	Номер точки, яка вилуча
 Number only designations with a ?, the place of a number not given yet	Нумерувати лише позначення з ?, який стоїть на місці ще не присвоєного номера
 Numbering scheme of the library whose rule applies (list_member_numberings); the other parameters given change it	Схема нумерації з бібліотеки, правило якої застосовується (list_member_numberings); інші задані параметри змінюють його
 Numbering schemes of the library items and the shipped items in number order	Схеми нумерації елементів бібліотеки й постачені елементи в порядку номерів
+Numbers	Номери
+Numbers of deleted devices	Номери видалених пристроїв
 Numbers the pages with a start value and step; released pages keep their name	Нумерує сторінки з початковим значенням і кроком; затверджені сторінки зберігають назву
 Numbers the pins of a plug by rule, as number_terminals does for a strip; the pins of a coupled counterpart that mate with them take the same designations	Нумерує контакти штекера за правилом, як number_terminals робить це для колодки; контакти з'єднаної відповідної частини, що стикуються з ними, отримують ті самі позначення
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Нумерує клеми колодки 1 … n у порядку колодки; нечислові позначення, як-от PE, зберігаються
@@ -1124,6 +1147,8 @@ Only a cable duct can be closed or preferred	Закрити або зробит�
 Only a cutout has a shape, a diameter, a turn and a corner radius	Форму, діаметр, поворот і радіус кута має лише виріз
 Only a round cutout, a hexagon and an octagon have a diameter	Діаметр мають лише круглий виріз, шестикутник і восьмикутник
 Only a symbol can be copied under another key, that of a shipped symbol: {}	Під іншим ключем, ключем символу з комплекту, можна скопіювати лише символ: {}
+Only connections at a function with one of these function definitions get a number: the keys of list_function_definitions (empty: all)	Номер отримують лише з'єднання біля функції з одним із цих визначень функцій: ключі list_function_definitions (порожньо: усі)
+Only connections carried by these get a number, separated by commas: wire (single wires), cable (cable cores), bundle (wires of harnesses); hoses and pipes stay (empty: all)	Номер отримують лише з'єднання, виконані ними, через кому: wire (окремі проводи), cable (жили кабелів), bundle (проводи джгутів); шланги й труби залишаються (порожньо: усі)
 Only devices on these pages (names separated by commas)	Лише пристрої на цих сторінках (назви через кому)
 Only doors and windows open	Відчиняються лише двері та вікна
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Лише для сторінок цього типу: schematic, cover, report, mounting, overview, graphic або document
@@ -1133,15 +1158,18 @@ Only list the new tags, change nothing	Лише перелічити нові п
 Only list what the import would bring (default: false)	Лише перелічити, що дав би імпорт (за замовчуванням: false)
 Only list what would be sent (default true); false sends it	Лише перелічити, що було б надіслано (типово true); false надсилає
 Only list what would change	Лише перелічити, що змінилося б
+Only lists what would change, nothing is changed	Лише перелічує, що змінилося б, нічого не змінюється
 Only macros that state another version than the box	Лише макроси, які вказують іншу версію, ніж рамка
 Only macros with another version	Лише макроси з іншою версією
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Лише вимірювальні прилади, загальні функції та функції, що передають потенціал, задають пари точок підключення
 Only schematic, overview and graphics pages keep a grid size	Крок сітки зберігають лише сторінки схем, оглядові та графічні сторінки
 Only shows the package, no job is recorded	Лише показує пакет, завдання не реєструється
 Only shows what would change	Лише показує, що буде змінено
+Only terminals of one designation are put together and none is taken apart (default); false: all that are connected are collected anew and numbered, by scheme if it is given	Об'єднуються лише клеми з одним позначенням, і жодна не розділяється (типово); false: усі з'єднані збираються заново та нумеруються, за scheme, якщо вказано
 Only the area around the items, in the middle	Лише область навколо елементів, посередині
 Only the blocks of this report, e.g. terminal_diagram	Лише блоки цього звіту, наприклад terminal_diagram
 Only the classes with this text in the name or at the beginning of the code, of every level	Лише класи з цим текстом у назві або на початку коду, з усіх рівнів
+Only the connections of these trades get a number, separated by commas (electrical, fluid, process; empty: all)	Номер отримують лише з'єднання цих розділів, через кому (electrical, fluid, process; порожньо: усі)
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Лише пристрої цієї структури і того, що нижче неї, напр. =A1, +L1 або =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Лише пристрої, вставлені для пізнішої нумерації (-K1?); усі інші зберігають свої позначення
 Only the holes and cutouts of these items, separated by commas: device tags or item ids (default: all)	Лише отвори та вирізи цих елементів через кому: позначення пристроїв або ідентифікатори елементів (типово: усі)
@@ -1175,6 +1203,7 @@ Open; false: closed again	Розімкнути; false: знову замкнут
 Openings: auto (punch of the size, else contour) or contour	Вирізи: auto (пуансон відповідного розміру, інакше контур) або contour
 Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Розмикає або замикає роз'єднувальні, комутаційні та запобіжникові клеми колодки: боки розімкненої клеми — окремі кола на кресленні, в переліках і звітах про клеми; захист, вибір перерізу кабелів, навантаження та коротке замикання розраховуються із замкненою клемою
 Operating pressure in bar (0 = hose ratings are not checked)	Робочий тиск у bar (0 = номінальний тиск шлангів не перевіряється)
+Optimises the terminals of a strip that are drawn in pieces: drawings connected with one another are collected into complete terminals, until as many connection points are connected as the part has, and these get the designations of the part. No potential is parted: a terminal taken apart gets a jumper. What cannot take part stays as it is and is listed under left_out with the reason	Оптимізує клеми колодки, накреслені частинами: з'єднані між собою зображення збираються в повні клеми, доки не буде підключено стільки точок, скільки має виріб, і вони отримують позначення виробу. Жоден потенціал не розділяється: розділена клема отримує перемичку. Те, що не може брати участь, залишається як є та вказується в left_out із причиною
 Option name	Назва параметра
 Option name, e.g. STARTER	Назва параметра, напр. STARTER
 Option {} needs the form name=value	Для опції {} потрібна форма назва=значення
@@ -1262,6 +1291,7 @@ Places a corner: two wires meet there at a right angle, and connection points fa
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Ставить спрямований Т-подібний вузол, де сходяться три проводи: він задає пристрій, від якого йдуть два проводи з'єднання (джерело), і порядок їхніх цілей замість порядку на схемі
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Ставить спрямоване перехрестя, де перехрещуються два проводи: воно з'єднує їх, і кожен кінець його лінії з'єднується спочатку прямо, потім з одним плечем упоперек
 Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Розміщує символ на сторінці як окрему функцію; place_function креслить наявну ще раз. Без позначення використовується наступне вільне; допоміжні контакти отримують наступні вільні номери контактів свого пристрою
+Places all functions of a device its parts still have open in one step, one beside the other, each with its connection point designations; terminals, plug pins and PLC points stay with their strip, plug or card	Розміщує за один крок усі функції пристрою, ще відкриті в його виробах, поруч одна з одною, кожну з її позначеннями точок підключення; клеми, контакти роз'ємів і точки ПЛК залишаються біля своєї колодки, роз'єму або плати
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Розміщує шафу (+CAB1), пристрій (-M1) або місце на машині (+M1) у вузлі мережі трас
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Розміщує аксесуар корпусу (вентилятор, фільтр, кабельний ввід, світильник, ручку, шину PE) на грані
 Places of the group (0 = not limited)	Місця групи (0 = без обмеження)
@@ -1348,6 +1378,7 @@ Puts an observer into a room: someone whose glare from the luminaires is rated (
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	Розміщує вміст опцій проєкту, збережений без сторінки (його називає check_project_data), на сторінці, а збережену сторінку — після неї; вміст неактивної опції залишається там вимкненим
 Puts several devices of the schematic into an enclosure in one go, in the order of tags, each beside the one before it: along the rail the first one lies on, else on the face. What stands in the way is passed over, devices placed before move, and those that find no room stay as they are and are listed in left	Розміщує одразу кілька пристроїв схеми в шафі в порядку tags, кожен поруч із попереднім: уздовж рейки, на якій стоїть перший, інакше на поверхні. Те, що заважає, пропускається, уже розміщені пристрої переміщуються, а ті, яким немає місця, лишаються як є і перелічені в left
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Ставить на стелю приміщення найменше регулярне поле світильників виробу, яке досягає потрібної освітленості (див. estimate_luminaires), замість світильників, що там висять; виводить поле та розміщені елементи
+Puts the terminals that are connected with one another side by side on the strip (default: the order stays); not on a strip whose areas have parts	Ставить з'єднані між собою клеми поруч на колодці (типово: порядок зберігається); не на колодці, області якої мають вироби
 Quantities of the bill of materials (.csv, .xlsx)	Кількості зі специфікації (.csv, .xlsx)
 Quantity (default 1)	Кількість (за замовчуванням 1)
 Quantity per end (default 1)	Кількість на кінець (за замовчуванням 1)
@@ -1400,7 +1431,7 @@ Removes a routing path or reservation	Вилучає трасу проклада
 Removes a segment with everything below it	Вилучає сегмент з усім, що під ним
 Removes a station; its cards stay unassigned, its bus connections are removed	Вилучає станцію; її плати залишаються непризначеними, її шинні з’єднання вилучаються
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Видаляє символ пристрою. Якщо він містить дані своєї функції, їх переймає додаткове розміщення; єдине розміщення головної функції не видаляється (delete_device видаляє пристрій). Також прибирає пристрій із компонування шафи
-Removes a user property with all its values and placements	Вилучає властивість користувача з усіма значеннями та розміщеннями
+Removes a user property that nothing uses; one in use is refused, see find_property_uses	Видаляє властивість користувача, яку ніщо не використовує; використовувана не видаляється, див. find_property_uses
 Removes all position numbers of the bill of materials; the report counts its lines again	Видаляє всі номери позицій специфікації; звіт знову рахує свої рядки
 Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	Видаляє рамки макросів; їхні елементи залишаються на сторінках і більше не слідують за макросом. Укажіть одну рамку, назву макросу або всі. Рамки згенерованих, випущених і заблокованих сторінок залишаються
 Removes the bus connection of a port	Вилучає шинне з’єднання порту
@@ -1410,6 +1441,7 @@ Removes the machine from the project	Вилучає верстат із проє
 Removes the mounting marks of panel items that no longer exist	Вилучає позначки монтажу елементів компонування, яких більше не існує
 Removes the project's value, so the setting resolves from the level above	Видаляє значення проєкту, і налаштування береться з рівня вище
 Removes the rule	Вилучає правило
+Removes the user properties that nothing in the project uses. Only lists them unless dry_run is false	Видаляє властивості користувача, які ніщо в проєкті не використовує. Лише перелічує їх, якщо dry_run не дорівнює false
 Removes the wiring marks of wires that no longer exist	Вилучає позначки монтажу проводів, яких більше не існує
 Rename the levels below it too (A1.1 with A1), the default; false: they stay	Перейменувати й рівні під ним (A1.1 разом з A1), типово; false: вони залишаються
 Renames a device with all its functions	Перейменовує пристрій з усіма його функціями
@@ -1617,6 +1649,8 @@ State of the jobs handed off to production: progress, failures, rework, programs
 Station name (empty: unassigned)	Назва станції (порожньо: без призначення)
 Station name, e.g. PLC1	Назва станції, напр. PLC1
 Station {} exists already	Станція {} вже існує
+Step downwards from one function to the next in mm (default 0)	Крок униз від однієї функції до наступної в мм (типово 0)
+Step to the right from one function to the next in mm (default 24)	Крок праворуч від однієї функції до наступної в мм (типово 24)
 Step {} of the batch ({}): {}	Крок {} пакета ({}): {}
 Step {} of the batch names no command	Крок {} пакета не називає команду
 Step {} of the batch: its args must be a JSON object	Крок {} пакета: його args мають бути об'єктом JSON
@@ -1652,9 +1686,12 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Си�
 T-connections: dot, large_dot or none	T-з'єднання: dot, large_dot або none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Т-подібний вузол: напрямок ніжки; міст: бік, з якого надходить з'єднання (left, right, up або down)
 Tag new devices by the format (default off: letter & n)	Позначати нові пристрої за форматом (за замовчуванням вимкнено: letter & n)
+Tag of the device it joins	Позначення пристрою, до якого приєднується
+Tag of the device that joins	Позначення пристрою, що приєднується
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Позначення першого пристрою; його останній номер лічиться далі (типово: наступне вільне позначення з літерами виробу)
 Tag of the other device	Позначення іншого пристрою
 Tag of the terminal strip, e.g. -X1	Позначення клемної колодки, напр. -X1
+Tags of new devices	Позначення нових пристроїв
 Tags of the devices that move it back	Позначення пристроїв, які рухають його назад
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Позначення пристроїв, які рухають його вперед, поки вони ввімкнені або працюють, через пробіл; двигун, що обертається у зворотному напрямку, рухає його назад
 Take free numbers from the start on (default); false: go on after the highest number of what is not numbered	Брати вільні номери від початкового (типово); false: продовжувати після найбільшого номера того, що не нумерується
@@ -1676,6 +1713,7 @@ Takes the deleted and changed wires off the removal list, once the workshop has 
 Takes the item's own setting of machining off: made by machine or by hand as its surface (machining_strategy by_hand)	Знімає власне налаштування обробки елемента: на верстаті або вручну, як його поверхня (machining_strategy by_hand)
 Takes the pin back: a sync offers newer copies of the item again	Знімає закріплення: синхронізація знову пропонує новіші копії елемента
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Переводить розміри текстів проєкту, створеного до того, як вони стали висотами великих літер (ISO 3098): scale зберігає висоту під час друку, scale_round округлює її до 0,1 мм, keep залишає числа (тексти друкуються приблизно на 11 % більшими)
+Takes what the project numbers by now into the scheme: wires (wire numbering), devices (tags of new devices) or both	Бере до схеми те, за чим проєкт нумерує зараз: wires (нумерація проводів), devices (позначення нових пристроїв) або both (обидва)
 Target language code	Код цільової мови
 Target languages separated by commas or blanks, e.g. de, fr	Цільові мови, розділені комами або пробілами, напр. de, fr
 Task area: its id as list_lighting shows it	Зона зорової задачі: її id, як його показує list_lighting
@@ -1685,6 +1723,10 @@ Terminal designation to put it before; without it: at the end	Позначенн
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Позначення клеми або ключ клеми на ярусі, заданому на символі (3@2)
 Terminal designations in strip order, separated by commas	Позначення клем у порядку колодки через кому
 Terminal order, levels, jumpers, spare terminals and accessories	Порядок клем, яруси, перемички, резервні клеми та аксесуари
+Terminal part for the N terminals	Виріб клеми для клем N
+Terminal part for the PE terminals	Виріб клеми для клем PE
+Terminal part for the shield terminals	Виріб клеми для клем екрана
+Terminal part for the terminals that are no N, PE or shield terminals; without it they keep theirs	Виріб клеми для клем, які не є клемами N, PE або екрана; без нього вони зберігають свій
 Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)	Клеми або контакти нейтрального провідника: number (типово), count (вони залишаються, і для кожного один номер пропускається) або skip (вони залишаються і не займають номера)
 Terminals or pins of a protective conductor: number (default), count or skip, as for n	Клеми або контакти захисного провідника: number (типово), count або skip, як для n
 Text after the number	Текст після номера
@@ -1724,6 +1766,7 @@ The code or the description of the feature in the catalog	Код або опис
 The configuration (JSON)	Конфігурація (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Точки підключення символу {} ({}) не збігаються з точками жодної функції виробу {} ({})
 The content of the BMEcat catalog	Вміст каталогу BMEcat
+The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	З'єднання, які охоплює запуск за назвою схеми: skip_kinds (пропущені види потенціалів: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (ключі визначень функцій) і conductors (wire, cable, bundle), кожне списком, порожньо: усі. Без нього фільтр її нумерації проводів
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	Вміст файлу CSV зі стовпцями id, part_number, quantity і, щоб змінити також позиції, position
 The content of the file (JSON)	Вміст файлу (JSON)
 The copies would leave the page	Копії вийшли б за межі сторінки
@@ -1746,11 +1789,15 @@ The first page number must not be negative	Перший номер сторін�
 The first part of the part numbers. Empty: made of the name of the manufacturer	Перша частина номерів виробів. Порожньо: утворюється з назви виробника
 The first terminal of a block is on its top level instead of the bottom	Перша клема блока розташована на верхньому ярусі, а не на нижньому
 The format xlsx needs a path	Для формату xlsx потрібен шлях
+The function text of all functions of the device; those on released pages keep theirs	Текст усіх функцій пристрою; функції на затверджених сторінках зберігають свій
+The function texts are objects with id and text	Тексти функцій — це об'єкти з id і text
+The function texts of single functions: objects with id (list_function_texts) and text	Тексти окремих функцій: об'єкти з id (list_function_texts) і text
 The group to show: its path from an earlier answer (default: the outermost groups)	Група для показу: її path з попередньої відповіді (типово: найбільш зовнішні групи)
 The items of General are the project's own: edit them where they are	Елементи General належать самому проєкту: редагуйте їх там, де вони є
 The items would leave the page	Елементи вийшли б за межі сторінки
 The key of the item; to unpin also the ID of the pin, as list_library_items gives it	Ключ елемента; для відкріплення також ID закріплення, як його видає list_library_items
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Ключ проєкту в записі цього комп'ютера, під яким позначаються віддані номери (типово: проєкт, якому належить ID комп'ютера)
+The keys of the function definitions, one per line; empty: all	Ключі визначень функцій, по одному в рядку; порожньо: усі
 The kind of the item, e.g. part, symbol or title_block	Вид елемента, наприклад part, symbol або title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Схему маркування {} вибрано для експорту маркування: після цієї зміни її не матиме жоден стандарт проєкту
 The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Довжина відома, наприклад у готового кабелю: планування трас її не перезаписує
@@ -1797,6 +1844,7 @@ The project has no check scheme {}, and it cannot be read as a file: {}	У пр�
 The project has no letter codes: choose a scheme or set the codes of the classes	Проєкт не має літерних кодів: виберіть систему або задайте коди класів
 The project has no library item {} of the kind {}	У проєкті немає елемента бібліотеки {} виду {}
 The project has no numbering scheme of the kind {}	У проєкті немає схеми нумерації виду {}
+The project numbers by a copy of this scheme; numbers and tags that exist stay until the next run	Проєкт нумерує за копією цієї схеми; наявні номери й позначення залишаються до наступного запуску
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Проєкт бази злиття у вигляді JSON файлу проєкту (немає: нічого спільного не було)
 The project of the other side, as the JSON of a project file	Проєкт іншої сторони у вигляді JSON файлу проєкту
 The property editor {} is not for {} of {}	Редактор властивостей {} не призначений для {} об'єкта {}
@@ -1813,6 +1861,7 @@ The rows, one identifier per line; without a second column a known description s
 The rung numbers start with the page name (page 20: 2001)	Номери щаблів починаються з назви сторінки (сторінка 20: 2001)
 The scanned or typed code	Відсканований або введений код
 The scheme names columns the report does not have: {}	Схема називає стовпці, яких немає у звіті: {}
+The scheme {} holds no filter of wires	Схема {} не містить фільтра проводів
 The second program instead, which cuts only the holding tabs that the first one leaves	Натомість друга програма, яка зрізає лише утримувальні перемички, залишені першою
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Сегменти за порядком: об'єкти з ключем key (сегмент points порівнюється з точками підключення елемента), показуваною назвою name (типово назва постаченого сегмента з цим ключем) і кроком step нових номерів (типово 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Частка денного світла, яку забруднення залишає на склі вікон, понад 0 до 1 (типово 0,9)
@@ -1828,6 +1877,7 @@ The straight line of a crossing: vertical or horizontal (default vertical)	Пр�
 The suppliers whose catalogs are imported with the scheme by themselves, with * and ?. Empty: every catalog no other scheme names	Постачальники, каталоги яких самі імпортуються з цією схемою, з * і ?. Порожньо: кожен каталог, який не називає інша схема
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Символ {} використовують сторінки {}: після цієї зміни його не мав би жоден стандарт проєкту
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Символ {} стандарту {} постачається з програмою: скопіюйте його до проєкту (copy_symbol_to_project), змініть копію та скопіюйте її до стандарту з as = {}
+The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)	Позначення символу, розміщеного без зазначення позначення: number (наступне, типово), later (-K1?, для пізнішої нумерації) або empty (без позначення; клеми, штекери, плати ПЛК, блоки пристроїв і розміщені вироби однаково нумеруються)
 The text has no ladder rungs: give rungs	Текст не має щаблів драбинної схеми: задайте rungs
 The text height must be at least 0.5 mm	Висота тексту має бути щонайменше 0,5 мм
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	Текст, введений у кожне поле введення подання, за назвою поля, наприклад {\"text\": \"K1\"}
@@ -1955,6 +2005,8 @@ Unknown table: {}	Невідома таблиця: {}
 Unknown termination: {}	Невідоме оконцювання: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Невідоме текстове поле: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable або cable_definition)
 Unknown units: {} (mm, in or fraction)	Невідомі одиниці: {} (mm, in або fraction)
+Unknown usage {}: use used, unused or deprecated	Невідоме використання {}: вкажіть used, unused або deprecated
+Unknown value for insertion: {} (number, later or empty)	Невідоме значення insertion: {} (number, later або empty)
 Unknown value for per: {} (connection or wire)	Невідоме значення per: {} (connection або wire)
 Unknown vertical anchor: {}	Невідома вертикальна прив’язка: {}
 Unknown way of opening: {}	Невідомий спосіб відчинення: {}
@@ -1962,6 +2014,8 @@ Unknown wire colour {} (IEC 60757: {})	Невідомий колір прово�
 Unknown wire colour {} (IEC 60757: {}; project: {})	Невідомий колір проводу {} (IEC 60757: {}; проєкт: {})
 Unknown wire end: {} (from or to)	Невідомий кінець проводу: {} (from або to)
 Use of the room: a key of list_lighting_uses (office, corridor, living, …); empty: none	Призначення приміщення: ключ list_lighting_uses (office, corridor, living, …); порожнє: немає
+Use scheme	Використати схему
+Use schemes	Використати схеми
 Use this scheme for the marking export	Використовувати цю схему для експорту маркування
 Used (mm)	Використано (мм)
 User defined properties (name: value; an empty value removes it)	Користувацькі властивості (назва: значення; порожнє значення вилучає властивість)
@@ -2019,7 +2073,9 @@ Wires crossing without connection: none, arc, bridge or gap	Проводи, що
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Проводи, затонкі для свого захисного пристрою, і спад напруги кабелів (IEC 60204-1)
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	За line 0: точка підключення, до якої веде з'єднання, <id символу>:<індекс виводу>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	За line 0: точка підключення, від якої йде з'єднання, <id символу>:<індекс виводу>
+With merge: the keys of the properties (list_merge_conflicts) whose values are taken from the device that joins, in place of those of the existing one	З merge: ключі властивостей (list_merge_conflicts), значення яких беруться з пристрою, що приєднується, замість значень наявного
 With pages for every group: one page without rows while no group has any (default false)	Зі сторінками для кожної групи: одна сторінка без рядків, поки в жодній групі їх немає (за замовчуванням false)
+With sort_connected also the PE terminals (default: they stay where they are)	Із sort_connected також клеми PE (типово: вони залишаються на своїх місцях)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	За structure different лише відмінні аспекти цільової сторінки: +CAB2/3.4 (типово false)
 With the daylight factor of every point of the grid	З коефіцієнтом денного світла кожної точки сітки
 Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	Слова в ключі або назві, усі; також з AND, OR і NOT між ними та текстами в лапках
@@ -2052,8 +2108,11 @@ designation (forgets the order made by hand), page (page by page, left to right)
 device (default), position, cross_section or number	device (за замовчуванням), position, cross_section або number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection або inspection_data
 drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (типово): задана довжина; free: довжина вільного місця, де він розташований; face: довжина поверхні або монтажної панелі від краю до краю; neighbour: довжина найближчої рейки, каналу або шинної системи того самого напрямку, з обома кінцями, якщо вона поруч
+drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (типово): задана довжина; free: довжина вільного місця, де він розташований; neighbour: довжина найближчої рейки, каналу або шинної системи того самого напрямку, з обома кінцями, якщо вона поруч
+dx and dy are both 0: the functions would lie on each other	dx і dy обидва дорівнюють 0: функції лежали б одна на одній
 error, warning, info, off, or default to take the change back	error, warning, info, off або default, щоб скасувати зміну
 false takes the acceptance back (default true)	false скасовує прийняття (за замовчуванням true)
+false takes the mark back (default: true)	false знімає позначку (типово: true)
 foundation, ring or rod	foundation, ring або rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted або middle_wall_mounted_covered
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker або other
@@ -2070,6 +2129,7 @@ left, center, right, top, middle or bottom	left, center, right, top, middle аб
 left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (поруч один з одним до цього кінця), fit (рейки, кабельні канали та збірні шини з обох кінців до найближчого каналу або краю), fit_left, fit_right, fit_top, fit_bottom (лише з цього кінця), length (одна довжина для всіх; fit і length повертають refused, ідентифікатори залишених без змін), rotate, rail або pattern
 left, right, above or below in the symbol's own orientation, or auto	left, right, above або below у власній орієнтації символу чи auto
 left, right, above or below on the page, or auto (default)	left, right, above або below на сторінці чи auto (за замовчуванням)
+letter = format, one per line, e.g. Q = letter & page & column	літера = формат, по одному в рядку, напр. Q = letter & page & column
 limit must be at least 1 and offset at least 0	limit має бути не менше 1, а offset не менше 0
 main (default), supplementary or functional	main (за замовчуванням), supplementary або functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (десяткові дюйми) або fraction (дюйми з дробами до 1/16)
@@ -2093,12 +2153,15 @@ scale, scale_round or keep	scale, scale_round або keep
 sequential, page_column, potential or format	sequential, page_column, potential або format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium або plastic
 source, target or none	source (джерело), target (ціль) або none (немає)
+take is a list of property keys	take — це список ключів властивостей
+take needs merge	для take потрібен merge
 text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text, multiline, integer, number, bool, choice, date, link або quantity (за замовчуванням text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt або it
 too long	задовга
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (за замовчуванням), ladder, trunking, conduit, drag_chain, buried або free
 true: delete the pages and objects of the option too; it has to be switched off	true: видалити також сторінки та об’єкти опції; вона має бути вимкнена
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: повернути обидва тексти вздовж провідника вертикальної точки (потрібна сторона auto, прибирає вручну розміщені тексти); false: знову горизонтально
+used, unused or deprecated: only these user properties, each with the number of places that use it	used, unused або deprecated: лише ці властивості користувача, кожна з кількістю місць, де вона використовується
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit або other
 wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired, from або to (цей кінець підключено), locked (поки не монтувати), unlocked, problem або open
 x of the foot of the rod in the floor plan of the building, mm	x основи стрижня на плані будівлі, мм
@@ -2124,6 +2187,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основи с
 {} is already placed in enclosure {}: change its position with set_panel_item	{} вже розміщено в шафі {}: змініть положення за допомогою set_panel_item
 {} is ambiguous: use #id:pin	{} неоднозначне: використайте #id:pin
 {} is an enclosure already	{} уже є корпусом
+{} is in use and cannot be removed. Number of places: {} ({})	{} використовується, її не можна видалити. Кількість місць: {} ({})
 {} is no EPLAN variant of part {} and no symbol of the project	{} не є ні варіантом EPLAN виробу {}, ні символом проєкту
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} не є елементом бібліотеки, що відрізняється від основної бібліотеки (імена мають вигляд <kind>:<key>, як їх перелічує пробний запуск)
 {} is no pair from>to of representation types	{} не є парою від>до типів подання

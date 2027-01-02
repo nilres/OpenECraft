@@ -627,6 +627,15 @@ Texte. Auch die Texte eines Symbols haben einen Breitenfaktor, einzustellen in d
 Eigenschaften des Symboleditors. Befehlszeile /
 MCP: `add_text`, `update_text`.
 
+*Betriebsmittel umbenennen…* auf ein vergebenes Kennzeichen bietet an, die beiden Betriebsmittel zusammenzuführen, und listet, was
+nicht zusammenpasst: verschiedene Werte, mit der Wahl dessen, der bleibt, zwei Hauptartikel oder Hauptfunktionen und
+Anschlusspunkte, die beide haben. Kommandozeile / MCP: `list_merge_conflicts`, `rename_device` mit `merge` und `take`.
+
+*Funktionstexte des Betriebsmittels…* (*Betriebsmittel* oder das Menü eines gewählten Symbols) listet alle Funktionen eines
+Betriebsmittels auf den Seiten mit ihren Funktionstexten. *Für alle übernehmen* überträgt einen Text samt
+Übersetzungen auf die anderen; *Übernehmen* trägt das Bearbeitete in einem Schritt ein. Eine Funktion auf einer
+freigegebenen Seite behält ihren Text. Kommandozeile / MCP: `list_function_texts`, `set_function_texts`.
+
 ## Schaltplangrafik
 
 Linien, Rechtecke, Kreise, Ellipsen, Bögen, Kreissektoren (*Einfügen › Grafik › Kreissektor*:
@@ -943,6 +952,12 @@ mit Kennzeichen, Artikel und Beschreibung an, eines oder eine Reihe, deren letzt
 `-K10`). Ihr Kontextmenü platziert das Betriebsmittel mit der Funktion, die mit ihren Daten aufbewahrt ist, sonst mit dem Symbol seines Artikels, wählt einen
 Artikel oder löscht das Betriebsmittel mit seinen Daten.
 Befehle: `create_devices`, `list_unplaced_devices`, `delete_device`.
+
+*Alle offenen Funktionen nacheinander platzieren* (Kontextmenü eines Betriebsmittels) und *Alle
+nacheinander platzieren* (an einem Betriebsmittel der Registerkarte *Nicht platziert*, auch für die freien
+Kanäle einer SPS-Karte) platzieren mit jedem Klick eine Funktion, zuerst die mit ihren Daten aufbewahrten, mit Kennzeichen und Bezeichnungen;
+Esc beendet es, der Rest bleibt nicht platziert. Mit *Alle Funktionen eines Betriebsmittels platzieren*
+im Menü des Einfügezentrums geht ein von dort platziertes Betriebsmittel mit seinen weiteren Funktionen weiter.
 
 *Von der Seite nehmen* (Kontextmenü eines Symbols) bewahrt eine Funktion eines Betriebsmittels in der
 Registerkarte *Nicht platziert* unter *Mit ihren Daten aufbewahrt* auf: Kennzeichen, Funktionstext,

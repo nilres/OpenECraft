@@ -36,7 +36,7 @@ A column of a view has only a header, a format and a width	En kolumn i en vy har
 A corner of the region is no finite number	Ett hörn i området är inget ändligt tal
 A corner of the region lies more than {} mm from the origin	Ett hörn av området ligger mer än {} mm från origo
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	En dagsljusfaktor ligger mellan 0 och 100 %; 0 tar den för användningen
-A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	En apparat eller en kabel har en beteckning med frågetecken: den klistrades in för att numreras senare. Åtgärd: kör apparatnumreringen eller kabelnumreringen för beteckningarna med frågetecken, eller ange en beteckning manuellt.
+A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	En apparat eller en kabel har en beteckning med frågetecken, eller en apparat saknar beteckning: den placerades eller klistrades in för att numreras senare, och ingen rapport tar upp en apparat utan beteckning. Åtgärd: kör apparatnumreringen eller kabelnumreringen för dem, eller ange en beteckning manuellt.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	En apparat eller ett tillbehör är skruvat på en plåt, men dess artikel anger inga fästhål, eller så sitter en apparat i dörren och dess artikel anger inget urtag. Borrmönstret och maskinernas program antar då två hål i motsatta hörn, eller ett urtag efter konturen (Ø 22.5 mm för manöver- och signalapparater), vilket kanske inte passar. Åtgärd: ange artikelns fästhål eller urtag från tillverkarens ritning, eller stäng av Bearbetning för objektet och gör dem för hand.
 A device tag must not be empty	En apparatbeteckning får inte vara tom
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Ett tyg släpper igenom 0 till 1 av ljuset, och dess öppningar är högst så stora
@@ -54,6 +54,7 @@ A luminaire turns in steps of 90°	En armatur vrids i steg om 90°
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	En sammanslagning, rebase eller cherry-pick pågår: avbryt den först (git merge --abort, git rebase --abort eller git cherry-pick --abort) och kör sedan resolve_client_clash
 A name expected at the end of the program	Ett namn förväntas i slutet av programmet
 A name expected instead of {}	Ett namn förväntas i stället för {}
+A new row needs a value in the column {}	En ny rad behöver ett värde i kolumnen {}
 A number for every level	Ett nummer för varje våning
 A page named {} already exists	Det finns redan en sida med namnet {}
 A page needs a name	En sida behöver ett namn
@@ -527,8 +528,6 @@ Cutout legend	Urtagsförteckning
 Cylinder	Cylinder
 Cylinder, double-acting	Cylinder, dubbelverkande
 Cylinder, single-acting	Cylinder, enkelverkande
-DC +	DC +
-DC -	DC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	DC-styrkretsar bör vara blå (IEC 60204-1, 13.2.4)
 DC/DC converter	DC/DC-omvandlare
 DGP {}	DGP {}
@@ -839,7 +838,6 @@ Fork terminal	Gaffelkabelsko
 Form of the report {}: nothing fills in the placeholder {}	Formulär för rapporten {}: inget fyller i platshållaren {}
 Form of the report {}: the report has no column {}	Formulär för rapporten {}: rapporten har ingen kolumn {}
 Form {}	Form {}
-Format (placeholders)	Format (platshållare)
 Forms documentation	Formulärdokumentation
 Foundation earth electrode	Grundjordtag
 Frame size	Byggstorlek
@@ -1428,7 +1426,6 @@ Nesting level	Kapslingsnivå
 Net {}	Nät {}
 Nets	Nät
 Network (m)	Nät (m)
-Neutral (N)	Neutralledare (N)
 Neutral and protective conductors identified	Neutral- och skyddsledare märkta
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Neutralledare måste vara ljusblå (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Ny egen punkt i den okulära besiktningen
@@ -1554,9 +1551,7 @@ Ohmmeter	Ohmmeter
 Oil resistant	Oljebeständig
 On another computer, not looked at	På en annan dator, inte undersökt
 One number per block	Ett nummer per block
-One number per connection (shared by its wires)	Ett nummer per förbindelse (gemensamt för dess ledningar)
 One number per designation	Ett nummer per beteckning
-One number per wire (between two connection points)	Ett nummer per ledning (mellan två anslutningspunkter)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	En schemasida med potentialerna +24V / 0V, tryckknappar, en väljare, lampor och en säkring; artiklar och stycklista.
 One schematic page, the potentials of IEC 60204-1	En schemasida, potentialerna enligt IEC 60204-1
 One-way flow control valve	Strypbackventil
@@ -1678,7 +1673,6 @@ Pack downwards	Skjut ihop nedåt
 Pack to the left	Skjut ihop åt vänster
 Pack to the right	Skjut ihop åt höger
 Pack upwards	Skjut ihop uppåt
-Page / column (3.4.1)	Sida / kolumn (3.4.1)
 Page by page	Sida för sida
 Page designation	Sidbeteckning
 Page designation (=A1+CAB1&EFS)	Sidbeteckning (=A1+CAB1&EFS)
@@ -1689,6 +1683,7 @@ Page order	Sidordning
 Page property of the property database (by key)	Sidegenskap i egenskapsdatabasen (via nyckeln)
 Page structure (=A1+CAB1)	Sidstruktur (=A1+CAB1)
 Page types	Sidtyper
+Page {} already exists	Sidan {} finns redan
 Page {} has no single-line symbols	Sidan {} har inga enlinjesymboler
 Page {} is locked	Sida {} är låst
 Page {} is no schematic, overview or graphics page: it takes no objects	Sida {} är ingen schema-, översikts- eller grafiksida: den tar inte emot objekt
@@ -1727,6 +1722,8 @@ Part note	Artikelanmärkning
 Part {} contains itself: {}	Artikeln {} innehåller sig själv: {}
 Part {} has no position number in the bill of materials	Artikel {} har inget positionsnummer i stycklistan
 Part {} is {} in the PLM system (used by {})	Artikel {} är {} i PLM-systemet (används av {})
+Part {} names no connection points of a single terminal	Artikeln {} anger inga anslutningspunkter för en enskild plint
+Part {} names the designation of its terminal; all terminals that get it would be one	Artikeln {} anger beteckningen på sin plint; alla plintar som får den skulle bli en enda
 Partial	Delvis
 Partition {}	Skiljevägg {}
 Partly cloudy sky	Delvis molnig himmel
@@ -1742,7 +1739,6 @@ Per manufacturer	Per tillverkare
 Per product group	Per produktgrupp
 Performance level (PL)	Prestandanivå (PL)
 Permitted (s)	Tillåten (s)
-Phase (L)	Fasledare (L)
 Phase meter	Fasvinkelmätare
 Phase unbalance {} % above {} %	Fasobalans {} % över {} %
 Phase {}	Fas {}
@@ -1822,7 +1818,6 @@ Potential L3	Potential L3
 Potential N	Potential N
 Potential PE	Potential PE
 Potential definitions	Potentialdefinitioner
-Potential name (L1, +24V, otherwise counted)	Potentialnamn (L1, +24V, annars räknat)
 Potential {} defined {} times	Potential {} definierad {} gånger
 Potentials / Connectors	Potentialer / kontaktdon
 Potentials, interruption points	Potentialer, brytpunkter
@@ -1898,7 +1893,6 @@ Protective conductor {} with wire colour {} (must be GNYE)	Skyddsledare {} med l
 Protective conductors must be green-yellow (IEC 60204-1, 13.2.2)	Skyddsledare måste vara grön-gula (IEC 60204-1, 13.2.2)
 Protective devices	Skyddsanordningar
 Protective earth	Skyddsjord
-Protective earth (PE)	Skyddsledare (PE)
 Protective earth terminal	Skyddsjordplint
 Protective hose	Skyddsslang
 Protective, earthing and bonding conductors present and adequate	Skydds-, jordnings- och potentialutjämningsledare finns och är tillräckliga
@@ -2179,7 +2173,6 @@ Sensor and measurement	Givare och mätning
 Sensor, measuring transducer	Givare, mätomvandlare
 Sensors	Givare
 Separator of the fields: semicolon (default), comma or tab	Fältavgränsare: semicolon (semikolon, standard), comma (komma) eller tab
-Sequential (1, 2, 3 …)	Löpande (1, 2, 3 …)
 Serial number	Serienummer
 Service unit	Luftberedningsaggregat
 Service unit (filter, regulator, lubricator)	Luftberedningsenhet (filter, regulator, dimsmörjare)
@@ -2212,7 +2205,6 @@ Shut-off valve	Avstängningsventil
 Side of the connection point designations	Sida för anslutningspunktsbeteckningarna
 Side panel	Sidovägg
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
-Signal	Signal
 Signal and operating devices	Signal- och manöverdon
 Signal devices	Signaldon
 Signal name	Signalnamn
@@ -2490,6 +2482,7 @@ The coordinates of the reference point must be numbers	Referenspunktens koordina
 The coordinates of the reference point {} are not valid	Referenspunktens {} koordinater är ogiltiga
 The corner radius is at most half the short side: {} mm	Hörnradien är högst halva kortsidan: {} mm
 The corners of the plot boundary must be numbers	Tomtgränsens hörn måste vara tal
+The counter has at most 9 digits	Räknaren har högst 9 siffror
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Tomtens dagsljus är inställt på en tidpunkt, och dess referenspunkt saknar latitud och longitud: solen kan inte placeras
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demoprojektet: PLC-in- och utgångar, skåplayout med skenor, kabelkanaler och dörrapparater, dörrkabelstam och motorkabel.
 The device pages have the property {} twice	Apparaternas sidor har egenskapen {} två gånger
@@ -2664,6 +2657,7 @@ The row is for the part {}, the project has {} there	Raden gäller artikeln {}, 
 The rows of the part have different position numbers: {}	Artikelns rader har olika positionsnummer: {}
 The scale must be greater than 0	Skalan måste vara större än 0
 The scheme has too many rules or a text that is too long	Schemat har för många regler eller en för lång text
+The scheme {} holds no settings of wires or devices, only a filter	Schemat {} innehåller inga inställningar för ledningar eller apparater, bara ett filter
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Avsnittet [mill_lift] måste lyfta verktyget på en rad före {x} och {y} och sänka det på en rad efter dem
 The section [{}] needs the placeholders {}	Avsnittet [{}] behöver platshållarna {}
 The section needs a name	Avsnittet behöver ett namn
@@ -2875,6 +2869,7 @@ User-defined data type	Användardefinierad datatyp
 Utilisation (%)	Utnyttjande (%)
 Utilization category	Brukskategori
 Vacuum	Vakuum
+Values set for the whole project	Värden satta för hela projektet
 Valve function	Ventilfunktion
 Valve terminal	Ventilterminal
 Valve, solenoid valve	Ventil, magnetventil
@@ -3052,6 +3047,12 @@ is none of	är ingen av
 is not	är inte
 is not empty	är inte tom
 is one of	är en av
+it has the part of its area	den har artikeln för sitt område
+it is a level of a multi-level terminal	den är en våning i en våningsplint
+it is open	den är öppen
+it is placed by itself in the panel layout	den är placerad för sig i skåplayouten
+its page is not evaluated	dess sida utvärderas inte
+its part names no connection points; give a part or their number	dess artikel anger inga anslutningspunkter; ange en artikel eller deras antal
 leakage	läckage
 low	låg
 measuring	mät
@@ -3071,6 +3072,7 @@ on page {}	på sida {}
 on the door	på dörren
 on the left	till vänster
 on the right	till höger
+one drawing has {} connected connection points, the part has {}	en ritad del har {} anslutna anslutningspunkter, artikeln har {}
 orange	orange
 over the door hinge, direct	över dörrgångjärnet, direkt
 over the door hinge, via cable ducts	över dörrgångjärnet, via kabelkanaler
@@ -3128,6 +3130,7 @@ yellow	gul
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} och {} är båda en kopplingsplint, ett kontaktdon eller ett PLC-kort och kan inte slås ihop
 {} and {} are not selective	{} och {} är inte selektiva
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} och {} har båda resultat i besiktnings- och provningsprotokollet; ta först bort resultaten för den ena
+{} and {} have no different values of {}	{} och {} har inga olika värden för {}
 {} and {} join more than one connection	{} och {} förenar mer än en förbindelse
 {} cannot be changed	{} kan inte ändras
 {} cannot be removed	{} kan inte tas bort
@@ -3139,6 +3142,7 @@ yellow	gul
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} ändringar i operationsjournalen står i konflikt med ändringar som gjorts i filerna under tiden: filerna behåller sina värden
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} ändringar i operationsjournalen fanns ännu inte i filerna: de har tillämpats igen på filerna som ett annat program har ändrat sedan dess
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} ändringar av hela fält i operationsjournalen kan inte tillämpas igen: journalen innehåller inte deras värden
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	{} anslutningspunkter är anslutna, artikeln har {}; den delas bara upp när beteckningarna ges på nytt
 {} differences taken over	{} skillnader överförda
 {} does not take these values	{} accepterar inte dessa värden
 {} does not take {} and {}	{} accepterar inte {} och {}
@@ -3162,11 +3166,13 @@ yellow	gul
 {} has neither a light distribution nor a luminous flux	{} har varken ljusfördelning eller ljusflöde
 {} has no MTTFd, B10d, PL or PFHd	{} har varken MTTFd, B10d, PL eller PFHd
 {} has no copper bars	{} har inga kopparskenor
+{} has no device tag	{} har ingen apparatbeteckning
 {} has no door or window {}	{} har ingen dörr eller fönster {}
 {} has no input or output {}	{} har ingen ingång eller utgång {}
 {} has no input {}	{} har ingen ingång {}
 {} has no number at its end to count on	{} har inget nummer i slutet att räkna vidare på
 {} has no part {}	{} har ingen artikel {}
+{} has no symbol for a function text	{} har ingen symbol för en funktionstext
 {} has nothing to manufacture	{} har inget att tillverka
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} har projektet öppet med OpenECraft {} (anslutningsversion {}), det här programmet är OpenECraft {} (anslutningsversion {}): alla som delar mappen måste använda samma version
 {} has three phases: it needs a three-phase protective device	{} har tre faser: det behöver ett trefasigt skyddsdon
@@ -3201,6 +3207,7 @@ yellow	gul
 {} is no ID: an ID is a whole number of a client and a counter	{} är inget ID: ett ID är ett heltal av en klient och en räknare
 {} is no assignment of the form Set.Name=property	{} är ingen tilldelning av formen Set.Namn=egenskap
 {} is no cabinet: only cabinets have mounting planes	{} är inget skåp: bara skåp har monteringsplan
+{} is no function of {}	{} är ingen funktion i {}
 {} is no input of the symbol	{} är ingen ingång i symbolen
 {} is no longer there, another program renamed, moved or removed it: nothing was written	{} finns inte längre, ett annat program har bytt namn på, flyttat eller tagit bort det: inget skrevs
 {} is no luminaire for the ceiling	{} är ingen takarmatur
@@ -3313,6 +3320,7 @@ yellow	gul
 {}: a cable has 1 to {} cores	{}: en kabel har 1 till {} ledare
 {}: a layer name has at most {} characters	{}: ett lagernamn har högst {} tecken
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: ett lagernamn har bara bokstäverna A till Z, siffror och tecknen _ - $ .
+{}: a new row cannot make a page of the type {}	{}: en ny rad kan inte skapa en sida av typen {}
 {}: a shield is drawn, but the cable is set to have none	{}: en skärm är ritad, men kabeln är inställd utan skärm
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: ett plintnummer med våning sätts med set_terminal, plinttabellen eller redigerarens egenskaper
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: en ledning på {} mm² är grövre än anslutningspunkten tar (högst {} mm²)
@@ -3395,6 +3403,8 @@ yellow	gul
 {}: no service space of {} mm in front of {} (the door is too close)	{}: inget serviceutrymme på {} mm framför {} (dörren är för nära)
 {}: none for this cross-section	{}: ingen för denna area
 {}: not in the single-line diagram	{}: inte i enlinjeschemat
+{}: not optimized, nothing is changed: a potential would be parted	{}: inte optimerad, inget har ändrats: en potential skulle delas
+{}: not optimized, nothing is changed: two potentials would be connected	{}: inte optimerad, inget har ändrats: två potentialer skulle förbindas
 {}: not placed in the panel layout	{}: inte placerad i skåplayouten
 {}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: inte verifierat, i artikeldata för samlingsskenan {} bakom saknas märkströmmen eller skenstorleken
 {}: only a single-line or overview symbol can be a further placement	{}: bara en enlinjesymbol eller översiktssymbol kan vara en ytterligare placering

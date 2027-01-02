@@ -17,6 +17,8 @@ use serde::Serialize;
 use serde_json::Value;
 use std::collections::{BTreeMap, HashSet};
 
+pub mod property_uses;
+
 /// The kinds whose use the project records: a page, an object, a format or a setting names the item.
 pub const JUDGED: [&str; 15] = [
     "symbol",
@@ -38,8 +40,8 @@ pub const JUDGED: [&str; 15] = [
 
 /// The kinds a person starts by hand, which leaves no trace of the item in the project: one nothing
 /// mentions may be in use all the same. It stays and is named.
-pub const BY_HAND: [&str; 14] =
-    ["macro", "component_class", "page_template", "report_form", "report_definition", "view_definition", "import_scheme", "export_profile", "script", "comparison_scheme", "workflow_bundle", "macro_update_scheme", "member_numbering", "parts_import_scheme"];
+pub const BY_HAND: [&str; 15] =
+    ["macro", "component_class", "page_template", "report_form", "report_definition", "view_definition", "import_scheme", "export_profile", "script", "comparison_scheme", "workflow_bundle", "macro_update_scheme", "member_numbering", "designation_scheme", "parts_import_scheme"];
 
 /// The kinds this module leaves alone: [`crate::maintenance::compress`] judges the parts, the property
 /// arrangements and the dictionary; the plot style table is in effect for every page, a numbering scheme for
@@ -114,6 +116,7 @@ pub fn title(kind: &str) -> &'static str {
         "workflow_bundle" => tr("Workflow bundles"),
         "macro_update_scheme" => tr("Update schemes of macros"),
         "member_numbering" => tr("Numbering schemes of terminals and pins"),
+        "designation_scheme" => tr("Numbering schemes of wires and devices"),
         "parts_import_scheme" => tr("Import schemes of parts"),
         _ => tr("Library items"),
     }
@@ -152,6 +155,11 @@ impl List<'_> {
     }
 }
 
+/// What a placeholder in a text says for the property `key` by its short name: `prop:area` for `user.area`.
+fn placeholder(key: &str) -> String {
+    format!("prop:{}", crate::schema::short_name(key))
+}
+
 /// The items of the kinds judged here and of those used by hand, in the order of the project.
 fn items(prj: &Project) -> Result<Vec<Item>, String> {
     let mut l = List { prj, items: Vec::new() };
@@ -166,7 +174,7 @@ fn items(prj: &Project) -> Result<Vec<Item>, String> {
     for x in &db.properties {
         // Values name the property by its ID, formats by its key or its names.
         let id = serde_json::to_value(x.id).ok().and_then(|v| v.as_str().map(str::to_string)).filter(|_| !x.id.is_none()).unwrap_or_default();
-        l.add("property", &x.key, &[&id, &x.name, &x.display_name], properties::builtin_def(&x.key).is_some(), x)?;
+        l.add("property", &x.key, &[&id, &x.name, &x.display_name, &placeholder(&x.key)], properties::builtin_def(&x.key).is_some(), x)?;
     }
     db.replacements.iter().try_for_each(|x| l.add("table", &x.name, &[], false, x))?;
     prj.layers.iter().try_for_each(|x| l.add("layer", &x.name, &[], false, x))?;
@@ -196,6 +204,7 @@ fn items(prj: &Project) -> Result<Vec<Item>, String> {
     prj.scheme_bundles.bundles.iter().try_for_each(|x| l.add("workflow_bundle", &x.name, &[], false, x))?;
     prj.macro_update_schemes.iter().try_for_each(|x| l.add("macro_update_scheme", &x.name, &[], false, x))?;
     prj.member_numberings.iter().try_for_each(|x| l.add("member_numbering", &x.name, &[], false, x))?;
+    prj.designation_schemes.iter().try_for_each(|x| l.add("designation_scheme", &x.name, &[], false, x))?;
     prj.parts_import_schemes.iter().try_for_each(|x| l.add("parts_import_scheme", &x.name, &[], false, x))?;
     Ok(l.items)
 }
@@ -232,6 +241,7 @@ fn without_items(prj: &mut Project) {
     prj.scheme_bundles.bundles.clear();
     prj.macro_update_schemes.clear();
     prj.member_numberings.clear();
+    prj.designation_schemes.clear();
     prj.parts_import_schemes.clear();
 }
 
@@ -308,8 +318,13 @@ fn unescaped(text: &str) -> String {
 /// Whether `text` holds `name` as a word of its own. The keys of symbols have words joined by `-`
 /// (`user:motor-2` is not `user:motor`).
 fn holds(text: &str, name: &str, dashes: bool) -> bool {
-    let word = |c: char| c.is_alphanumeric() || c == '_' || (dashes && c == '-');
-    text.match_indices(name).any(|(at, _)| {
+    places(text, name, dashes).next().is_some()
+}
+
+/// Where `text` holds `name` as a word of its own ([`holds`]).
+fn places<'t>(text: &'t str, name: &'t str, dashes: bool) -> impl Iterator<Item = usize> + 't {
+    let word = move |c: char| c.is_alphanumeric() || c == '_' || (dashes && c == '-');
+    text.match_indices(name).map(|(at, _)| at).filter(move |&at| {
         let (before, after) = (text[..at].chars().next_back(), text[at + name.len()..].chars().next());
         let open = |edge: Option<char>, beside: Option<char>| !(edge.is_some_and(word) && beside.is_some_and(word));
         open(name.chars().next(), before) && open(name.chars().next_back(), after)
@@ -341,6 +356,12 @@ pub fn plan(prj: &Project, wanted: &dyn Fn(&str) -> bool) -> Result<Plan, String
     drawings_read(|| {
         let mut texts = Texts::default();
         texts.project(prj)?;
+        // A format may name a property by its short name alone; what a property reads is followed from its definition.
+        for (place, id) in property_uses::formats(prj) {
+            if let Some(d) = prj.property_db.properties.iter().find(|d| d.id == id && place.user != property_uses::User::Item("property")) {
+                texts.text(&d.key);
+            }
+        }
         items.iter().filter(|i| i.active).for_each(|i| {
             i.names.iter().for_each(|n| texts.text(n));
         });
@@ -403,6 +424,7 @@ pub fn remove(prj: &mut Project, wanted: &dyn Fn(&str) -> bool) -> Result<Plan, 
             "labeling_scheme" => prj.marking.schemes.retain(|x| !gone(&x.name)),
             "page_type" => prj.page_types.retain(|x| !gone(&x.key)),
             "member_numbering" => prj.member_numberings.retain(|x| !gone(&x.name)),
+            "designation_scheme" => prj.designation_schemes.retain(|x| !gone(&x.name)),
             "parts_import_scheme" => prj.parts_import_schemes.retain(|x| !gone(&x.name)),
             "check_scheme" => prj.check_settings.schemes.retain(|x| !gone(&x.name)),
             "revision_style" => prj.revision_marking.styles.retain(|x| !gone(&x.name)),

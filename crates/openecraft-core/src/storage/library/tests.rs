@@ -110,6 +110,7 @@ fn with_every_kind() -> Project {
     prj.numbering_schemes.push(numbering_scheme());
     prj.comparison_schemes.push(comparison_scheme());
     prj.member_numberings.push(member_numbering());
+    prj.designation_schemes.push(designation_scheme());
     prj.parts_import_schemes.push(parts_import_scheme());
     prj.component_classes.push(socket_macro().into());
     prj.scheme_bundles.bundles.push(bundle());
@@ -222,7 +223,13 @@ fn member_numbering() -> crate::model::member_numbering::MemberNumbering {
     MemberNumbering { name: "Motor terminals".into(), rule: Numbering { start: 10, letters: Letters::Keep, ..Default::default() } }
 }
 
-/// The kind of folder layout 35 (roadmap F13.14).
+/// The kind of folder layout 35 (roadmap F25.3).
+fn designation_scheme() -> crate::model::designation_schemes::DesignationScheme {
+    let wires = crate::model::WireNumbering { prefix: "W".into(), ..Default::default() };
+    crate::model::designation_schemes::DesignationScheme { name: "Power wires".into(), wires: Some(wires), ..Default::default() }
+}
+
+/// The kind of folder layout 36 (roadmap F13.14).
 fn parts_import_scheme() -> crate::model::parts_import_scheme::PartsImportScheme {
     crate::model::parts_import_scheme::PartsImportScheme { name: "Sample catalogs".into(), prefix: "SMP".into(), ..Default::default() }
 }
@@ -1078,6 +1085,7 @@ fn the_files_of_layout_19_hold_the_import_schemes_and_export_profiles_in_the_int
     without.library_ids.remove("numbering_scheme");
     without.library_ids.remove("comparison_scheme");
     without.library_ids.remove("member_numbering");
+    without.library_ids.remove("designation_scheme");
     without.library_ids.remove("parts_import_scheme");
     without.library_ids.remove("component_class");
     without.library_ids.remove("workflow_bundle");
@@ -1206,6 +1214,7 @@ fn the_files_of_layout_10_hold_the_labeling_schemes_in_the_marking_settings() {
     without.library_ids.remove("numbering_scheme");
     without.library_ids.remove("comparison_scheme");
     without.library_ids.remove("member_numbering");
+    without.library_ids.remove("designation_scheme");
     without.library_ids.remove("parts_import_scheme");
     without.library_ids.remove("component_class");
     without.library_ids.remove("workflow_bundle");
@@ -1880,6 +1889,20 @@ fn a_numbering_scheme_of_terminals_is_a_file_of_its_own_that_leaves_the_index() 
 }
 
 #[test]
+fn a_numbering_scheme_of_wires_is_a_file_of_its_own_that_leaves_the_index() {
+    let prj = with_every_kind();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    let envelope: Envelope = serde_json::from_slice(&files[&item_path("designation_scheme", "Power wires")]).unwrap();
+    assert_eq!((envelope.kind.as_str(), envelope.key.as_str()), ("designation_scheme", "Power wires"));
+    assert!(!String::from_utf8_lossy(&files[INDEX]).contains("Power wires"));
+    let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&files)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    assert_eq!((&read.designation_schemes, &read.library_ids["designation_scheme"]), (&prj.designation_schemes, &prj.library_ids["designation_scheme"]));
+}
+
+#[test]
 fn an_import_scheme_of_parts_is_a_file_of_its_own_that_leaves_the_index() {
     let prj = with_every_kind();
     let mut files = storage::split(&prj).unwrap();
@@ -1898,7 +1921,7 @@ fn an_import_scheme_of_parts_is_a_file_of_its_own_that_leaves_the_index() {
 fn a_project_without_a_numbering_comparison_or_update_scheme_writes_none() {
     let mut files = storage::split(&crate::sample::demo_project()).unwrap();
     extract(&mut files).unwrap();
-    for kind in ["numbering_scheme", "comparison_scheme", "macro_update_scheme", "member_numbering", "parts_import_scheme"] {
+    for kind in ["numbering_scheme", "comparison_scheme", "macro_update_scheme", "member_numbering", "designation_scheme", "parts_import_scheme"] {
         assert!(files.iter().all(|(path, content)| !path.contains(kind) && !String::from_utf8_lossy(content).contains(&format!("{kind}s"))), "{kind}");
     }
 }

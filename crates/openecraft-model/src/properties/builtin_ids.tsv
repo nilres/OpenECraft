@@ -570,5 +570,6 @@
 570	device.report_scheme
 571	cable.report_scheme
 572	project.junctions_as_dots
-573	part.class
-574	part.class_name
+573	cable.core_pairs
+574	part.class
+575	part.class_name

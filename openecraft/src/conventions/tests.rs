@@ -106,6 +106,7 @@ const GENERAL_NAMED_KINDS: &[&str] = &[
     "crates/openecraft-design/src/interchange.rs",
     "crates/openecraft-design/src/macro_boxes/schemes.rs",
     "crates/openecraft-model/src/identity.rs",
+    "crates/openecraft-model/src/model/designation_schemes.rs",
     "crates/openecraft-model/src/model/member_numbering.rs",
     "crates/openecraft-model/src/model/parts_import_scheme.rs",
     "crates/openecraft-model/src/model/standards.rs",
@@ -116,7 +117,7 @@ const GENERAL_NAMED_KINDS: &[&str] = &[
 
 #[test]
 fn kinds_chosen_by_name_are_read_through_the_standards() {
-    let fields = ["property_db.replacements", "marking.schemes", "integration.import_schemes", "integration.export_profiles", "prj.numbering_schemes", "prj.comparison_schemes", "prj.macro_update_schemes", "scheme_bundles.bundles", "prj.member_numberings", "prj.parts_import_schemes"];
+    let fields = ["property_db.replacements", "marking.schemes", "integration.import_schemes", "integration.export_profiles", "prj.numbering_schemes", "prj.comparison_schemes", "prj.macro_update_schemes", "scheme_bundles.bundles", "prj.member_numberings", "prj.designation_schemes", "prj.parts_import_schemes"];
     let names = |text: &str| text.lines().any(|l| !l.trim_start().starts_with("//") && fields.iter().any(|f| l.contains(f)));
     let found: Vec<String> = all_rust_files()
         .iter()
@@ -591,13 +592,17 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("dxf_header", &[]),
     // settings: which path function text a kind of function takes (F02.13)
     ("text", &["frame", "geom", "model", "settings", "symbols", "text_height"]),
-    ("numbering", &["allocation", "frame", "index", "model", "ops", "sections", "structure"]),
+    ("numbering", &["allocation", "frame", "geom", "index", "letter_codes", "model", "ops", "placements", "sections", "structure"]),
     ("arrange", &["adoption", "geom", "model", "ops", "routing", "symlib"]),
     ("search", &["format_lang", "model", "options", "properties", "schema", "structure", "symbols"]),
+    ("device_merge", &["model", "placement_ops", "properties", "symbols"]),
     ("unplaced", &["index", "letter_codes", "model", "ops", "parts", "plc", "plc_hw", "plugs", "symbols"]),
-    ("unused_items", &["block_format", "forms", "frame", "functions", "marking", "model", "preplanning", "properties"]),
+    ("function_texts", &["frame", "functions", "model", "properties", "representation", "structure"]),
+    // schema: the short name of a property, which a placeholder may say (F11.1)
+    ("unused_items", &["block_format", "forms", "frame", "functions", "marking", "model", "preplanning", "properties", "schema"]),
     ("mounting", &["model"]),
-    ("wirenum", &["frame", "model", "netlist"]),
+    // functions: the filter of a numbering names function definitions (F25.3)
+    ("wirenum", &["frame", "functions", "model", "netlist"]),
     ("changes", &["engine", "model", "options"]),
     ("history", &["changes", "model", "engine"]),
     ("translation", &["model"]),
@@ -714,7 +719,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // `settings`: whether a part placed or assigned brings its required accessories, one rule for every caller;
     // `uuid`: the keys of new accessory lists (F13.4).
     ("parts", &["model", "settings", "symbols", "uuid"]),
-    ("tables", &["electrical", "index", "inspection", "line", "model", "netlist", "ops", "panel", "parts", "plc", "plugs", "potentials", "properties", "schema", "sizing", "strips", "symbols", "wirenum", "xlsx"]),
+    ("tables", &["electrical", "index", "inspection", "line", "model", "netlist", "ops", "panel", "parts", "plc", "plugs", "potentials", "properties", "schema", "sections", "sizing", "strips", "symbols", "wirenum", "xlsx"]),
     ("revision", &["compare", "geom", "graphics", "line", "model", "netlist", "properties", "review", "settings", "structure"]),
     ("review", &["geom", "model", "render", "structure", "symbols", "text"]),
     ("branch", &["archive", "collab", "compare", "engine", "fsys", "model", "props", "storage", "structure"]),
@@ -2176,6 +2181,7 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
         ("crates/openecraft-model/src/model/macro_box.rs", "the box of a generated page is switched off with its items"),
         ("crates/openecraft-model/src/model/options.rs", "the lists themselves"),
         ("crates/openecraft-model/src/model/page_graphics.rs", "the drawings of all pages"),
+        ("crates/openecraft-core/src/tables.rs", "a device that is switched off is not unplaced"),
         ("crates/openecraft-model/src/model/potentials.rs", "connection classes follow a rename"),
         ("crates/openecraft-model/src/model/region.rs", "the identifiers of all structure boxes"),
         ("crates/openecraft-model/src/model/report_blocks.rs", "the pages of a report block"),

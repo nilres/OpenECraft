@@ -157,9 +157,14 @@ que el cable no tiene pantalla y de un conductor cruzado que la pantalla no cubr
 añade el conductor.
 Los conductores de un cable se introducen como designaciones separadas por espacios (`BN BK GY GNYE`) o en
 notación abreviada: `4x1.5` da los conductores 1 a 4 de 1,5 mm², `4G1.5` tres conductores y el conductor de
-protección GNYE, `2x2x0.5` dos pares, `3x14 AWG` un tamaño en AWG y `4G` solo los conductores. Los hilos
+protección GNYE, `2x2x0.5` dos pares trenzados, `3x14 AWG` un tamaño en AWG y `4G` solo los conductores. Los hilos
 siguen en los conductores de su lugar. Intro o salir del campo toma los conductores; una notación que no da
 un cable (`3x120+70`, `0x1.5`) se rechaza con el motivo. `add_cable` y `set_cable` toman lo mismo en `cores`.
+
+**Pares de conductores** en el menú contextual de un cable del navegador de cables dice qué conductores están trenzados entre sí: por pares o en cuadretes en estrella, en el
+orden de los conductores, sin el conductor de protección. Escribir los conductores como `2x2x0.5` también lo hace, igual que un
+artículo de cable cuyos datos los nombran (`Core pairs: 1 1 2 2`). La propiedad *Pares de conductores* del cable admite cualquier otra
+división. Cada conductor muestra su par en el navegador, y la comprobación `cable_cores` notifica un par de un solo conductor.
 
 *Longitud adicional de los cables de campo* en las propiedades de un aparato se suma a cada cable de campo que termina en él, una vez por
 extremo, p. ej. para el recorrido dentro de una máquina desde el último nodo hasta el motor. Se añade a la reserva y a la longitud dentro del armario
@@ -570,6 +575,24 @@ contado por cada valor del resto), dígitos y paso del contador, y tipos de pote
 no reciben número (p. ej. PE). Comandos: `renumber_devices`, `renumber_pages`,
 `set_wire_numbering`.
 
+**Los filtros de la numeración de hilos** dicen qué conexiones reciben un número: ninguna de ciertos tipos de
+potencial, solo las de ciertos oficios (electrotecnia, técnica de fluidos, ingeniería de procesos), solo las que están
+en una función con una de las definiciones de función elegidas, solo las que llevan hilos sueltos, conductores de cable
+o hilos de mazos. Una conexión excluida pierde un número automático; uno puesto a mano se conserva. *No mostrar los
+números en las páginas* deja los números solo en las listas; las etiquetas colocadas en un hilo los siguen mostrando.
+`set_wire_numbering` acepta `skip_kinds`, `trades`, `functions`, `conductors` y `hidden`.
+
+**Los esquemas de numeración de hilos y dispositivos** guardan estos ajustes con un nombre: *Guardar esquema* en la
+numeración de hilos y en *Identificadores de los equipos…* guarda según qué numera ahora el proyecto, y la lista de al
+lado toma un esquema. El proyecto numera según una copia: un esquema cambiado más tarde no cambia nada hasta que se
+toma de nuevo; los números e identificadores existentes se quedan hasta la próxima ejecución. Un esquema contiene la
+numeración de hilos, los identificadores de los dispositivos nuevos con sus formatos por letra de código, o ambos. El
+panel *Esquemas* edita, copia, exporta e importa esquemas; un esquema importado en otro proyecto numera igual. Son
+elementos de biblioteca: una norma del proyecto puede aportarlos. Un esquema también puede contener solo un filtro:
+elegido junto a *Numerar hilos* (`renumber_wires --filter Control`), limita esa ejecución, y todas las demás
+conexiones conservan sus números. Comandos: `list_designation_schemes`, `set_designation_scheme`, `use_designation_scheme`, `export_designation_scheme`,
+`import_designation_scheme`.
+
 La numeración de dispositivos toma todos los dispositivos, los de la página actual, los seleccionados en la
 página o los de una estructura con todo lo que hay debajo (`=A1` toma también los dispositivos de
 `=A1.P2`). *Solo identificadores con signo de interrogación* numera los dispositivos que se numeran después
@@ -599,3 +622,12 @@ formato y vuelve a ajustar las designaciones a sus lugares. Un número ya asigna
 vuelve a asignar, salvo que se elija *Rellenar los huecos de dispositivos borrados*;
 cada designación asignada automáticamente queda marcada en el historial. Comandos:
 `device_tags`, `next_device_tag`.
+
+*Al colocar un símbolo* elige entre un número, un identificador para numerar después (`-K1?`, no se gasta
+ningún número) y ningún identificador. Sin identificador, un dispositivo y sus contactos quedan sin nombre;
+bornes, conectores, tarjetas PLC, cajas de dispositivo y artículos colocados reciben siempre uno, igual que
+un símbolo cuyo identificador se ha escrito. *Numeración de dispositivos…* con *También los dispositivos
+sin identificador* numera las funciones principales sin identificador de las páginas de esquema; los
+contactos sin identificador siguen sin él, pues no se conoce su dispositivo. Hasta entonces, la
+comprobación `open_tags` nombra estos dispositivos. Comandos: `device_tags` con `insertion`,
+`renumber_devices` con `untagged`.

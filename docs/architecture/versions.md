@@ -130,6 +130,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The mark of a symbol whose tag was adopted from its neighbour (`SymbolInst::adopted`, F04.4); without it the tag counts as typed.
 - Where a function looks for the tag it adopts (built-in property 568, `function.tag_search_direction`, F04.4); 0.1.8 keeps the value and does not read it.
 - A retired symbol (`UserSymbol::retired`, F05.4).
+- The tag a newly placed symbol gets (`DeviceTags::insertion`, F25.8), left out at its default.
 - The functions a project keeps unplaced with their data (`ModelOptions::unplaced`, F04.12).
 - Whether a conductor runs through a current transformer in one piece (built-in property 569, `function.conductor_passes`, F06.10); 0.1.8 draws two connections.
 
@@ -142,7 +143,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The symbol of a function of a part and the mark of its default function (`FunctionTemplate::symbol`, `default`).
 - The copies of symbols a part carries (`Part::symbols`).
 - The class of a part in a classification system (`Part::class`, built-in properties 573 and 574, `part.class`, `part.class_name`, F13.14).
-- The import schemes of parts (`Project::parts_import_schemes`, F13.14), a library kind of their own (folder layout 35, archive version 26).
+- The import schemes of parts (`Project::parts_import_schemes`, F13.14), a library kind of their own (folder layout 36, archive version 27).
 
 **Interruption points**
 
@@ -162,6 +163,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The terminals drawn open (`SymbolInst::opened`, F08.8).
 - A further placement that is a piece of a distributed terminal (`SymbolInst::piece`, F08.9); 0.1.8 would also take the wires at a piece for open.
 - The numbering schemes of terminals and pins (`Project::member_numberings`, F08.13), a library kind of their own (folder layout 34, archive version 25).
+- The numbering schemes of wires and devices (`Project::designation_schemes`, F25.3), a library kind of their own (folder layout 35, archive version 26), and the filter and the hidden numbers of the wire numbering (`WireNumbering::filter`, whose lists `trades`, `functions` and `conductors` are stored beside `skip_kinds`, and `WireNumbering::hidden`); 0.1.8 drops them, numbers every connection of the other kinds and shows the numbers.
 - The main terminals of a strip with the parts of their areas (`SymbolInst::area_start`, `area_part`, `StripData::no_main_terminals`, F08.5).
 - The designation a function template of a part gives the terminal that fills it (`FunctionTemplate::designation`, F08.13).
 - The stripping length and the tightening torque of a connection point (`ConnectionPoint::strip`, `min_torque`, `max_torque`, F06.15).
@@ -184,6 +186,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The name of a drawn shield (`CableDef::shield_name`, F09.2).
 - The shield a cable shield symbol connects (`SymbolInst::shield`, [#2749](https://github.com/nilres/OpenECraft/issues/2749)).
 - The function text of a cable and its cores with cross-section (built-in properties 551 and 552, `cable.function_text`, `cable.size`, [#2762](https://github.com/nilres/OpenECraft/issues/2762)).
+- Which cores of a cable are twisted with each other (built-in property 573, `cable.core_pairs`, `Cable::core_pairs`, F06.6).
 - The standard cable whose cores a definition line drawn by hand gives (`WireSettings::standard_cable`, F09.10).
 - How the routes laid by hand lie (`RouteRule::way`).
 - Which cables the cable generation made (`Cable::generated`, F09.7).

@@ -77,6 +77,7 @@ CPU	CPU
 Cable	Kabel
 Cable clamp rail	Kabelfästskena
 Cable core	Kabelledare
+Cable cores	Kabelledare
 Cable definition	Kabeldefinition
 Cable duct	Kabelkanal
 Cable overview	Kabelöversikt
@@ -171,6 +172,7 @@ Controller	Styrenhet
 Cooling	Kylning
 Copper	Koppar
 Copper bars	Kopparskenor
+Copy	Kopiera
 Core	Ledare
 Cores	Ledare
 Corner	Hörn
@@ -192,6 +194,8 @@ Custom	Anpassad
 Cut threads on the machine	Skär gängor i maskinen
 Cutout	Urtag
 Cutouts	Urtag
+DC +	DC +
+DC -	DC -
 DCavg (%)	DCavg (%)
 DWG drawing	DWG-ritning
 DXF drawing	DXF-ritning
@@ -227,6 +231,7 @@ Device {}	Apparat {}
 Device {} already exists	Apparat {} finns redan
 Devices	Apparater
 Diameter (mm)	Diameter (mm)
+Digits	Siffror
 Dimensions	Mått
 Diode	Diod
 Direction	Riktning
@@ -235,6 +240,7 @@ Discard changes	Släng ändringarna
 Discard the unsaved changes of {}?	Vill du ignorera de osparade ändringarna i {}?
 Disconnector, main switch	Frånskiljare, huvudbrytare
 Display	Visning
+Do not show the numbers on the pages	Visa inte numren på sidorna
 Document	Dokument
 Documentation	Dokumentation
 Documents	Dokument
@@ -308,6 +314,7 @@ Fluid device groups	Fluidapparatgrupper
 Fluid netlist	Fluidnätlista
 Fluid power	Fluidteknik
 Format	Format
+Format (placeholders)	Format (platshållare)
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Projektformat som säger om blocket gäller, t.ex. project.name = \"Line 1\"; ett block som inte gäller har inga sidor; tomt: det gäller
 Forms and frames	Formulär och ramar
 Frame	Ram
@@ -404,6 +411,7 @@ Key of the setting, e.g. project.warn_moved or warn_moved	Inställningens nyckel
 Kind	Typ
 Label	Etikett
 Labeling scheme	Märkningsschema
+Labels placed on a wire still show them	Etiketter på en ledning visar dem fortfarande
 Language	Språk
 Languages	Språk
 Larger round holes are milled, mm	Större runda hål fräses, mm
@@ -519,7 +527,9 @@ Name of the plot, e.g. the cadastral parcel	Tomtens namn, t.ex. fastighetsbeteck
 Name of the point, e.g. a survey point	Punktens namn, t.ex. en mätpunkt
 Name of the template	Mallens namn
 Name of the title block	Namnrutans namn
+Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Namn: letter (identifieringsbokstäver), n (räknare), page, column och row (där huvudfunktionen står), sammanfogade med &
 Net	Nät
+Neutral (N)	Neutralledare (N)
 Never	Aldrig
 New	Ny
 New accessory list	Ny tillbehörslista
@@ -554,6 +564,7 @@ No labeling scheme named {}	Inget märkningsschema med namnet {}
 No layer {}	Inget lager {}
 No machine {}	Ingen maskin {}
 No macro named {}	Inget makro med namnet {}
+No numbers for	Inga nummer för
 No observer {}	Ingen observatör {}
 No page named {}	Ingen sida med namnet {}
 No page with id {}	Ingen sida med ID {}
@@ -596,6 +607,8 @@ No wire with id {}	Ingen ledning med ID {}
 No workspace named {}	Ingen arbetsyta med namnet {}
 Nominal size	Nominell storlek
 None	Inga
+None chosen: all	Inget valt: alla
+None chosen: all; hoses and pipes stay	Inget valt: alla; slangar och rör blir kvar
 Not OK	Inte OK
 Not a check scheme: {}	Inte ett kontrollschema: {}
 Not a language code: {}	Inte en språkkod: {}
@@ -622,15 +635,22 @@ Number of devices	Antal apparater
 Number of down conductors (0: as many as the class needs for the walls)	Antal nedledare (0: så många som klassen kräver för väggarna)
 Number the sections 1, 2, 3 … on every level first	Numrera först avsnitten 1, 2, 3 … på varje nivå
 Numbering schemes of the revision index	Numreringsscheman för revisionsindex
+Numbering schemes of wires and devices	Numreringsscheman för ledningar och apparater
 Numbers the slots of the cards of a rack in the order of its table	Numrerar kortplatserna för korten i ett rack i den ordning de står i dess tabell
 OK	OK
 Object	Objekt
 Off	Av
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Äldre versioner av OpenECraft, även kollegors, kan inte öppna det konverterade projektet.
 On	På
+One number per connection (shared by its wires)	Ett nummer per förbindelse (gemensamt för dess ledningar)
+One number per wire (between two connection points)	Ett nummer per ledning (mellan två anslutningspunkter)
+Only at function definitions	Endast vid funktionsdefinitioner
 Only cables with a question mark in their tag get a number	Endast kablar med ett frågetecken i beteckningen får ett nummer
+Only conductors	Endast ledare
 Only rows containing this text	Endast rader som innehåller den här texten
 Only the boxes this update scheme takes	Endast de rutor som detta uppdateringsschema tar
+Only the wires the filter of this scheme keeps are numbered, the others keep their numbers	Endast ledningar som schemats filter behåller numreras, de andra behåller sina nummer
+Only trades	Endast discipliner
 Only web and e-mail addresses (http, https, mailto) are links	Endast webb- och e-postadresser (http, https, mailto) är länkar
 Only {} connected	Endast {} ansluten
 Open	Öppen
@@ -671,6 +691,7 @@ PV array	Solcellsfält
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Förpackningsantal
 Page	Sida
+Page / column (3.4.1)	Sida / kolumn (3.4.1)
 Page description	Sidbeskrivning
 Page name	Sidnamn
 Page name as shown by list_pages	Sidnamn som det visas av list_pages
@@ -702,11 +723,14 @@ Part numbers	Artikelnummer
 Part numbers that differ only in case	Artikelnummer som bara skiljer sig i versaler och gemener
 Part picture	Artikelbild
 Part {}	Artikel {}
+Part {} exists already	Artikeln {} finns redan
 Partition	Skiljevägg
 Parts	Artiklar
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artiklar (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Godkänd
 Password	Lösenord
+Paste	Klistra in
+Phase (L)	Fasledare (L)
 Phase sequence	Fasföljd
 Phases	Faser
 Phone	Telefon
@@ -719,6 +743,7 @@ Place	Plats
 Placed	Placerad
 Placement	Placering
 Placement scheme	Placeringsschema
+Placement schemes	Placeringsscheman
 Plate on stand-offs	Plåt på distanser
 Plate standoff	Plåtdistans
 Plinth	Sockel
@@ -739,6 +764,7 @@ Position switch, proximity sensor	Lägesbrytare, närhetsgivare
 Position switches	Lägesbrytare
 Potential	Potential
 Potential name	Potentialnamn
+Potential name (L1, +24V, otherwise counted)	Potentialnamn (L1, +24V, annars räknat)
 Potential overview	Potentialöversikt
 Potentials	Potentialer
 Power	Effekt
@@ -780,6 +806,7 @@ Prospective fault current at the origin (kA)	Förväntad felström vid matningsp
 Protection	Skydd
 Protective conductor (Ω)	Skyddsledare (Ω)
 Protective device	Skyddsdon
+Protective earth (PE)	Skyddsledare (PE)
 Protective measure	Skyddsåtgärd
 Pump	Pump
 Push button, switch	Tryckknapp, brytare
@@ -896,6 +923,7 @@ Select a part in the tree or create a new one.	Välj en artikel i trädet eller 
 Selection list	Vallista
 Sensors, switches, pushbuttons	Givare, brytare, tryckknappar
 Separator text	Avgränsartext
+Sequential (1, 2, 3 …)	Löpande (1, 2, 3 …)
 Server	Server
 Service space	Serviceutrymme
 Settings	Inställningar
@@ -915,6 +943,7 @@ Sign in with Cloudflare Access	Logga in med Cloudflare Access
 Sign in with Cloudflare Access in the web browser…	Inloggning med Cloudflare Access i webbläsaren…
 Sign out	Logga ut
 Sign the report	Signera protokollet
+Signal	Signal
 Signal lamp	Signallampa
 Signal range	Signalområde
 Signal type	Signaltyp
@@ -927,6 +956,7 @@ Signed in with Cloudflare Access	Inloggad med Cloudflare Access
 Signed out	Utloggad
 Signing in…	Loggar in…
 Simulation	Simulering
+Single wires	Enskilda ledningar
 Single-line	Enlinje
 Single-line / multi-line	Enlinje / flerlinje
 Single-line diagram	Enlinjeschema
@@ -947,6 +977,7 @@ Standard	Standard
 Standards	Standarder
 Star source	Stjärnkälla
 Start	Start
+Start at	Börja vid
 Started	Påbörjad
 State	Tillstånd
 Station	Station
@@ -968,6 +999,7 @@ Suppliers	Leverantörer
 Supply	Försörjning
 Supply system	Matningsnät
 Swing frame	Svängram
+Switched off	Avstängda
 Symbol	Symbol
 Symbol key	Symbolnyckel
 Symbol: {}	Symbol: {}
@@ -1153,6 +1185,7 @@ Wire number	Ledningsnummer
 Wire numbering	Ledningsnumrering
 Wired	Inkopplad
 Wires	Ledningar
+Wires of harnesses	Ledningar i kabelstammar
 Wiring	Inkoppling
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Arbete som är farligt i mörker utförs där: området behåller en tiondel av sin belysningsstyrka, minst 15 lx, vid nöddrift
 Workflow bundles	Schemapaket

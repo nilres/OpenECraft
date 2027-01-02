@@ -26,6 +26,7 @@ A connection needs two different connection points	Yhteys tarvitsee kaksi eri li
 A constraint relates two different items	Rajoite yhdistää kaksi eri elementtiä
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Ehto kertoo, miten kaapin kaksi osaa sijaitsevat toisiinsa nähden. Osia voi siirtää: mikään ei seuraa itsestään. Korjaus: siirrä osat takaisin, muuta ehdon arvoa tai poista ehto.
 A copper bar needs at least one segment	Kuparikisko tarvitsee vähintään yhden osuuden
+A device cannot join itself	Laitetta ei voi yhdistää itseensä
 A distance is not negative	Etäisyys ei voi olla negatiivinen
 A frame has at most 60 path areas per direction	Piirustuskehyksessä voi olla enintään 60 virtatiealuetta suuntaa kohden
 A harness needs a tag	Johdinsarja tarvitsee tunnuksen
@@ -148,6 +149,7 @@ Adds or changes a labeling scheme of the project, removes it, or selects the sch
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Lisää tai muuttaa projektin koneen (samalla ID:llä oleva sisäinen kone korvataan) tai poistaa sen
 Adds or changes a node of the stored topology (the derived one is stored first), or removes it	Lisää tai muuttaa tallennetun topologian solmun (johdettu tallennetaan ensin) tai poistaa sen
 Adds or changes a numbering scheme of terminals and pins, a library item: the rule number_terminals and number_plug_pins take with scheme. What is not given stays as in the scheme, in a new one as in a numbering 1 to n; nothing is renumbered. With remove it removes the scheme	Lisää tai muuttaa riviliittimien ja nastojen numerointikaavan, kirjaston nimikkeen: säännön, jota number_terminals ja number_plug_pins käyttävät parametrilla scheme. Antamatta jätetty pysyy kuten kaavassa, uudessa kuten numeroinnissa 1–n; mitään ei numeroida uudelleen. Parametrilla remove kaava poistetaan
+Adds or changes a numbering scheme of wires and devices, a library item; what is not given stays. It holds the wire numbering, the tags of new devices, a filter for runs of renumber_wires, or several of them. The project numbers by a copy: use_designation_scheme takes it	Lisää johtojen ja laitteiden numerointikaavan, kirjaston kohteen, tai muuttaa sitä; antamatta jätetty säilyy. Se sisältää johtojen numeroinnin, uusien laitteiden tunnukset, suodattimen komennon renumber_wires ajoille tai useita näistä. Projekti numeroi kopion mukaan: use_designation_scheme ottaa sen käyttöön
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Lisää tai muuttaa projektin sivutyyppiä, joka perustuu sisäänrakennettuun; sisäänrakennetun avaimella oleva tyyppi korvaa sen
 Adds or changes a parts import scheme, a library item; what is not given stays. The next catalog of a supplier it names is imported with it	Lisää osien tuontimallin tai muuttaa sitä, kirjaston kohde; mitä ei anneta, säilyy. Sen nimeämän toimittajan seuraava luettelo tuodaan sillä
 Adds or changes a segment of the stored topology (the derived one is stored first), or removes it	Lisää tai muuttaa tallennetun topologian osuuden (johdettu tallennetaan ensin) tai poistaa sen
@@ -157,6 +159,7 @@ Adds or replaces a comparison scheme of the project, a library item: how the obj
 Adds or replaces a numbering scheme of the revision index, a library item: separators (fixed text) and one counter, numeric or counting through the characters given (with A, K and S: A, K, S, AA, AK), with a minimum width and a filler; with remove it removes the scheme of the name	Lisää tai korvaa revisioindeksin numerointikaavan, kirjastokohteen: erottimet (kiinteä teksti) ja yksi laskuri, numeerinen tai annettuja merkkejä läpikäyvä (merkeillä A, K ja S: A, K, S, AA, AK), vähimmäisleveydellä ja täytemerkillä; parametrilla remove poistaa nimellä annetun kaavan
 Adds pins to the definition of a plug; without designations those of the function definitions of its housings it lacks	Lisää nastoja pistoliittimen määritykseen; ilman tunnuksia lisätään ne, jotka puuttuvat sen runkojen toimintomäärityksistä
 Adds the devices of a template to a segment	Lisää mallin laitteet segmenttiin
+Adds the numbering scheme of a file of export_designation_scheme or the pane Schemes to the project, in place of the one of its name	Lisää projektiin numerointikaavan tiedostosta, jonka export_designation_scheme tai ruutu Schemes on tehnyt, samannimisen tilalle
 Adds the outline of a machine, building or area to the plant layout	Lisää koneen, rakennuksen tai alueen ääriviivan laitoksen sijoituskuvaan
 Adds the required accessories the parts of a device lack, each as an accessory of the part that requires it	Lisää laitteen osilta puuttuvat pakolliset tarvikkeet kunkin ne vaativan osan tarvikkeiksi
 Adds the symbols of a KiCad symbol library to the symbols of the project; symbols read before are replaced	Lisää KiCad-symbolikirjaston symbolit projektin symboleihin; aiemmin luetut symbolit korvataan
@@ -186,6 +189,7 @@ Allowed values separated by commas (empty: any value)	Sallitut arvot pilkuin ero
 Along and across must be at right angles	Pitkittäis- ja poikittaissuunnan on oltava suorassa kulmassa
 Also create a bus cable for every connection without cable	Luo myös väyläkaapeli jokaiselle yhteydelle, jolla ei ole kaapelia
 Also give the daylight autonomy and the hours of sun at every point of the grid	Anna myös päivänvaloautonomia ja aurinkotunnit ruudukon jokaisessa pisteessä
+Also give the devices without a tag one (their main functions on schematic pages), with only_open too	Anna tunnus myös laitteille, joilla ei ole tunnusta (niiden päätoiminnoille piirikaaviosivuilla), myös kun only_open on käytössä
 Also give the illuminance at every point of the grid	Anna myös valaistusvoimakkuus ruudukon jokaisessa pisteessä
 Also properties without a value	Myös ominaisuudet ilman arvoa
 Also remove entries the project no longer uses	Poista myös merkinnät, joita projekti ei enää käytä
@@ -220,6 +224,7 @@ Arcs and sectors need a sweep other than 0	Kaaret ja sektorit tarvitsevat nollas
 Arcs and sectors: angle in degrees, counter-clockwise from the start (negative: clockwise)	Kaaret ja sektorit: kulma asteina vastapäivään alkupisteestä (negatiivinen: myötäpäivään)
 Arrow at the end: none, open, closed or filled	Nuoli lopussa: none, open, closed tai filled
 Arrow at the start: none, open, closed or filled	Nuoli alussa: none, open, closed tai filled
+As list_designation_schemes shows it	Kuten list_designation_schemes sen näyttää
 Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	Kysyy ominaisuusmuokkaimelta objektista: sen tarjoamat arvot, sen valintaikkunan kentät tai annettujen kenttien arvon. Ei muuta mitään: set_properties kirjoittaa arvon
 Aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tags	Näytettävät laitetunnusten aspektit pilkuin erotettuina (assignment, function, installation, location, other, product tai ==, =, ++, +, #, -); all: täydelliset tunnukset
 Aspects separated by commas, e.g. function,location	Aspektit pilkuin erotettuina, esim. function,location
@@ -269,6 +274,7 @@ Bonding point	Potentiaalintasauksen liitäntäpiste
 Border around the text	Reunus tekstin ympärillä
 Both classes are needed	Molemmat luokat tarvitaan
 Brings symbols, texts, pictures and shapes to the front of the others of their kind	Tuo symbolit, tekstit, kuvat ja muodot muiden samanlaisten eteen
+Brings the function texts of a device into line: gives all its functions on the pages one text, or single functions one each. The translations follow the text	Yhdenmukaistaa laitteen toimintotekstit: antaa kaikille sen sivuilla oleville toiminnoille yhden tekstin tai yksittäisille toiminnoille omansa. Käännökset seuraavat tekstiä
 Building (location, e.g. +B1); without building and roof: a freestanding array on the plot	Rakennus (sijainti, esim. +B1); ilman rakennusta ja kattoa: maa-asennettu kenttä tontilla
 Building (location, e.g. +B1); without it: all buildings	Rakennus (sijainti, esim. +B1); ilman: kaikki rakennukset
 Building of an installation plan page	Asennussuunnitelmasivun rakennus
@@ -443,6 +449,7 @@ Connection point, e.g. -K1:13	Liitäntäpiste, esim. -K1:13
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Liitäntäpiste, esim. -K1:13, tai laite, esim. -K1 (kaikki sen liitäntäpisteet)
 Connection point: its designation, or #id for its stable id	Liitäntäpiste: sen tunnus tai #id sen pysyvälle tunnisteelle
 Connection points as name:x,y separated by semicolons, in mm from the top left corner, y downwards	Liitäntäpisteet muodossa nimi:x,y puolipistein erotettuina, mm vasemmasta yläkulmasta, y alaspäin
+Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Liitäntäpisteet säilyttävät tunnuksensa, ja vain kytketyt pisteet, joilla ei ole tunnusta, saavat sellaisen (oletus); false: kaikki annetaan uudelleen, ja kytkemättömien pisteiden tunnukset tyhjennetään
 Connection {} is already carried by core {} of cable {}	Yhteys {0} kulkee jo kaapelin {2} johtimessa {1}
 Connections separated by semicolons, each by its two ends (-S1:13|-K1:A1) or by the key of list_connections	Kytkennät puolipisteellä erotettuina, kukin molemmilla päillään (-S1:13|-K1:A1) tai list_connections-avaimella
 Connector id (required unless removing)	Konnektorin ID (pakollinen, paitsi poistettaessa)
@@ -822,6 +829,7 @@ Files: dxf (default), dwg or csv	Tiedostot: dxf (oletus), dwg tai csv
 Fill the cable ducts from their floor up (otherwise the wires lie as high as they come through the walls)	Täytä johtokourut pohjasta ylöspäin (muuten johdot kulkevat niin korkealla kuin ne tulevat seinämien läpi)
 Filled shapes: with their outline (default true)	Täytetyt muodot: ääriviivoineen (oletus true)
 Fills lines of the project texts without a translation with the translations of a machine (an agent or a translation service), marked as machine-made until a person sets them	Täyttää projektin tekstien kääntämättömät rivit konekäännöksillä (agentin tai käännöspalvelun tekemillä) ja merkitsee ne konekäännetyiksi, kunnes ihminen asettaa ne
+Filter of a run	Ajon suodatin
 Finds and replaces text in a column of all (filtered) rows; without find the column is filled with the replacement	Etsii ja korvaa tekstiä kaikkien (suodatettujen) rivien sarakkeessa; ilman hakutekstiä sarake täytetään korvaavalla tekstillä
 Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties	Etsii tekstiä koko projektista: sivut, laitetunnukset, toimintotekstit, vapaat tekstit, johtonumerot, riviliittimet, kaapelit, osat, kuvaukset ja määriteltyjen ominaisuuksien arvot
 Finds the objects whose property path has a value, or one that satisfies a comparison such as > 5 kW	Etsii kohteet, joiden ominaisuuspolulla on arvo tai joiden arvo toteuttaa vertailun, kuten > 5 kW
@@ -866,6 +874,7 @@ Format of the device name, an expression of the format language: letter, n (coun
 Format of the identifying letters of letter; empty: the general format	Parametrin letter tunnuskirjainten muoto; tyhjä: yleinen muoto
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	Skeeman format muoto: {n} (laskuri), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
 Format that computes the value (a block property); an empty text removes it, without it a format stays as it is. A value set at an allowed override level wins over it	Muotoilu, joka laskee arvon (lohko-ominaisuus); tyhjä teksti poistaa sen, ilman arvoa muotoilu jää ennalleen. Sallitulla ohitustasolla asetettu arvo ohittaa sen
+Formats per identifying letter	Muodot tunnuskirjaimittain
 Formboard length, mm (0: length of the centre curve)	Asennustaulupituus, mm (0: keskilinjan pituus)
 Former name of the parameter revision	Parametrin revision entinen nimi
 Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, round, ceil, floor, min, max, if, step	Kaava: luvut, \"tekstit\", nimet, + - * / ^, vertailut, & sekä sqrt, abs, round, ceil, floor, min, max, if, step
@@ -934,6 +943,7 @@ Give either a page or a segment	Anna joko sivu tai segmentti
 Give either before or steps	Anna joko before tai steps
 Give either ids or pages: a macro of several pages holds them whole	Anna joko ids tai pages: usean sivun makro sisältää ne kokonaan
 Give either instance or macro, name and values	Anna joko instance tai macro, name ja values
+Give either text or texts	Anna joko text tai texts
 Give either view or definition	Anna joko view tai definition
 Give either {} or {}	Anna joko {} tai {}
 Give items to add or to release	Anna lisättävät tai vapautettavat kohteet
@@ -964,6 +974,7 @@ Give x and z together	Anna x ja z yhdessä
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	Anna x ja z sekä yhden pisteen numero: siirrettävä piste tai piste, jonka jälkeen uusi lisätään
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Antaa rakennukselle ukkossuojauksen tai muuttaa sitä: luokka, alastulojohtimien määrä ja johtimien osa; sieppausjohtimet harjoilla ja taitteilla (silmukka tasakatoilla), alastulojohtimet mittausliitoksin maadoituselektrodeille; tai poistaa sen
 Gives a cabinet the mounting planes, the area of the mounting plate and the settings of items (fastening, drilling pattern, collision class, closed and preferred ducts) that another cabinet has and it lacks; no item is added, and what is left to do by hand is listed in open	Antaa kaapille asennustasot, asennuslevyn alueen ja kohteiden asetukset (kiinnitys, porauskuvio, törmäysluokka, suljetut ja suositut kourut), jotka toisella kaapilla on ja jotka siltä puuttuvat; yhtään kohdetta ei lisätä, ja käsin tehtäväksi jäävä luetellaan kentässä open
+Gives a numbering scheme of wires and devices as the text of a file, which import_designation_scheme and the pane Schemes read into another project	Antaa johtojen ja laitteiden numerointikaavan tiedoston tekstinä, jonka import_designation_scheme ja ruutu Schemes lukevat toiseen projektiin
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	Antaa sivulle tyypin, joka perustuu sen lajin sisäänrakennettuun tyyppiin; graafinen tyyppi hylätään sivulle, jolla on toimintoja
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Antaa projektin osalle valmistajansa valonjaon EULUMDAT-tiedoston (.ldt) tai IES-tiedoston (.ies) tekstistä tai poistaa sen; valaistuslaskenta käyttää sitä jokaiselle tämän osan valaisimelle
 Gives a part of the project the macros of its maker: place_part draws its schematic macro, and the items of its 3D macro come with it into an enclosure; without either it takes them away	Antaa projektin osalle valmistajan makrot: place_part piirtää sen kytkentäkaaviomakron, ja sen 3D-makron elementit tulevat mukana koteloon; ilman kumpaakaan ne poistetaan
@@ -1121,6 +1132,7 @@ Ids of the symbols of the pins to number (see get_plug); without them all	Numero
 Ids of the symbols that take its settings	Niiden symbolien tunnukset (ID), jotka ottavat sen asetukset
 Ids of the terminal symbols (see get_strip), in place of or beside their designations	Riviliitinsymbolien tunnukset (katso get_strip) niiden merkintöjen sijaan tai ohella
 Ids of the terminals (see get_strip)	Liittimien tunnukset (ks. get_strip)
+Ids of the terminals or pieces to optimise (see get_strip), also of terminals drawn once; without them all of the strip that are drawn in pieces	Optimoitavien riviliittimien tai palojen tunnukset (katso get_strip), myös kerran piirrettyjen riviliittimien; ilman niitä kaikki riman paloina piirretyt
 Ids of the terminals to join (see get_strip); a block joins with all its levels	Yhdistettävien riviliittimien tunnukset (katso get_strip); lohko liittyy mukaan kaikkine kerroksineen
 Ids of the terminals to move (see get_strip)	Siirrettävien riviliittimien tunnukset (katso get_strip)
 Ids of the terminals to number (see get_strip); without them all	Numeroitavien riviliittimien id:t (katso get_strip); ilman niitä kaikki
@@ -1348,6 +1360,7 @@ Length of wires that are not routed in the panel layout, m	Kaappiasennuksessa re
 Length up the slope in mm	Pituus lappeen suuntaan millimetreinä
 Length up the slope in mm (default 1180)	Pituus lappeen suuntaan millimetreinä (oletus 1180)
 Lets a stretch of a route laid by hand run straight at any angle, or in right angles again	Antaa käsin vedetyn reitin osan kulkea suorana missä tahansa kulmassa tai jälleen suorakulmaisesti
+Lets the project number by a copy of a numbering scheme: its wire numbering, its settings for the tags of new devices or both. Numbers and tags that exist stay until the next run	Saa projektin numeroimaan numerointikaavan kopion mukaan: sen johtojen numerointi, sen uusien laitteiden tunnusten asetukset tai molemmat. Olemassa olevat numerot ja tunnukset säilyvät seuraavaan ajoon
 Lets the project use a check scheme (empty name: none, every check as it is)	Ottaa tarkistuskaavion käyttöön projektissa (tyhjä nimi: ei mitään, jokainen tarkistus jää ennalleen)
 Letter-code class (list_letter_codes), e.g. relay	Kirjaintunnuksen luokka (list_letter_codes), esim. relay
 Level it leads up to (default the next one above)	Kerros, johon se johtaa ylös (oletus seuraava ylempi)
@@ -1433,6 +1446,7 @@ Lists the fluid devices with solenoids or links and the electrical devices linke
 Lists the fluid netlist: each hose line with its line kind (pressure, working, return, pilot …), medium, size and the ports with their function	Luettelee fluidiverkkoluettelon: jokainen letkulinja linjatyyppeineen (paine, työ, paluu, ohjaus …), väliaineineen, kokoineen ja portteineen toimintoineen
 Lists the function definitions with category, function template kind, letter, default symbol and usage	Luettelee toimintomäärittelyt sekä niiden luokan, toimintomallin lajin, tunnuskirjaimen, oletussymbolin ja käytön
 Lists the function templates of a device's parts that no placed function fills, each with its number among the templates of the parts	Luettelee laitteen osien toimintomallit, joita mikään sijoitettu toiminto ei täytä, kunkin järjestyksellään osien mallien joukossa
+Lists the functions of a device on the pages with their function texts: definition, representation type, designation, connection points and position; inherited is the path function text shown without one, released tells that a released page keeps the text	Luettelee laitteen sivuilla olevat toiminnot teksteineen: määrittely, esitystyyppi, merkintä, liitäntäpisteet ja sijainti; inherited on polun toimintoteksti, joka näytetään ilman omaa tekstiä, released kertoo, että vapautettu sivu säilyttää tekstin
 Lists the functions of a part of the project in their order: number, kind, connection points, description, the symbol each names and which one is marked as the default; and the copies of project symbols the part carries, with their origin	Listaa projektin osan toiminnot järjestyksessä: numero, laji, liitäntäpisteet, kuvaus, kunkin nimeämä symboli ja mikä niistä on merkitty oletukseksi; sekä projektin symbolien kopiot, jotka osa sisältää, ja niiden alkuperä
 Lists the harnesses with wires, connectors, wire length, bundle diameter and where their 3D topology comes from	Luettelee johtosarjat johtimineen, liittimineen, johdinpituuksineen, nipun halkaisijoineen ja 3D-topologian lähteineen
 Lists the hoses and pipes (connections between fluid ports) with medium, nominal size, colour and length	Luettelee letkut ja putket (fluidiporttien väliset yhteydet) väliaineineen, nimelliskokoineen, väreineen ja pituuksineen
@@ -1452,6 +1466,7 @@ Lists the mounting planes of the cabinets with their faces, sheets and stand-off
 Lists the mounting points of an enclosure (faces, rails, mounting plates), the handles of the rail clips of its devices and the pairs items are mounted by, with places on the face; with id every handle and mounting point of that item	Luettelee kotelon asennuspisteet (pinnat, kiskot, asennuslevyt), laitteiden kiskokiinnikkeiden tartuntapisteet ja parit, joilla osat on asennettu, paikkoineen pinnalla; id:llä kaikki kyseisen osan tartunta- ja asennuspisteet
 Lists the numbering schemes of terminals and pins of the project and its standards: the rule of each and the standard it comes from (general: the project's own)	Luettelee projektin ja sen standardien riviliittimien ja nastojen numerointikaavat: kunkin säännön ja standardin, josta se tulee (general: projektin oma)
 Lists the numbering schemes of the library items: kind, segments, the levels of the tree and the standard of the open project the scheme comes from (general: the project's own, null: shipped)	Luettelee kirjaston nimikkeiden numerointikaaviot: laji, segmentit, puun tasot ja avoimen projektin standardi, josta kaavio tulee (general: projektin oma, null: toimitettu)
+Lists the numbering schemes of wires and devices with what each holds, whether the project numbers by it (in_use), the function definitions its filters name and the project does not have, and the standard it comes from (general: the project's own)	Luettelee johtojen ja laitteiden numerointikaavat: mitä kukin sisältää, numeroiko projekti sen mukaan (in_use), toimintomäärittelyt, jotka sen suodattimet nimeävät ja joita projektissa ei ole, ja standardin, josta se tulee (general: projektin oma)
 Lists the objects deleted since another state of the project in a project folder, by id: each with its page, and the time, author, client, session, front end and command of its deletion from the history of the folder (null when the history does not tell); compares with a revision or checkpoint by name, the last released revision when nothing is named, or with an earlier copy of the project given as JSON. A revision that keeps only its pages gives pages_only true: deleted devices, cables, harnesses and enclosures are then not listed. A deleted page stands for what was on it; parts, potentials and connection classes have no id and are left out	Luettelee objektit, jotka on poistettu projektikansion toisen tilan jälkeen, tunnisteen mukaan: jokaisesta sivu sekä poiston aika, tekijä, asiakasohjelma, istunto, käyttöliittymä ja komento kansion historiasta (null, jos historia ei kerro sitä); vertaa nimettyyn revisioon tai tarkistuspisteeseen, viimeisimpään julkaistuun revisioon ilman nimeä tai JSON-muodossa annettuun projektin aiempaan kopioon. Vain sivunsa säilyttävä revisio palauttaa pages_only true: poistettuja laitteita, kaapeleita, johtosarjoja ja koteloita ei tällöin luetella. Poistettu sivu edustaa kaikkea sillä ollutta; osilla, potentiaaleilla ja kytkentäluokilla ei ole tunnistetta, joten ne jätetään pois
 Lists the page sections in tree order; the page names start with the section number	Luettelee sivuosioita puujärjestyksessä; sivujen nimet alkavat osion numerolla
 Lists the page templates (built-in and the project's own)	Luettelee sivumallit (sisäiset ja projektin omat)
@@ -1517,9 +1532,11 @@ Lists the views (navigators and lists of objects, built-in, of plugins and of th
 Lists the working sections of the project with their filters, the number of their objects, their pages and the sections they overlap	Luettelee projektin työosiot suodattimineen, objektimäärineen, sivuineen ja osioineen, joiden kanssa ne menevät päällekkäin
 Lists what changed from another state of the project to this one, by object id: added, removed, changed and moved objects, one entry per changed property; devices pair by their id, so a renamed device is changed. Compares with a revision or checkpoint of the project or with another project	Luettelee muutokset projektin toisesta tilasta tähän tilaan kohteen ID:n mukaan: lisätyt, poistetut, muutetut ja siirretyt kohteet, yksi merkintä muutettua ominaisuutta kohden; laitteet yhdistetään ID:n perusteella, joten uudelleennimetty laite näkyy muutettuna. Vertaa projektin revisioon, tarkistuspisteeseen tai toiseen projektiin
 Lists what changed since a revision: the changed items of each page and, for a revision that keeps the whole project (a release or a checkpoint), the changed devices, strips, cables, parts and settings. Without a name it is the last released revision	Luettelee muutokset revisiosta alkaen: kunkin sivun muutetut kohteet sekä koko projektin säilyttävässä revisiossa (julkaisu tai tarkistuspiste) muutetut laitteet, riviliitinrimat, kaapelit, osat ja asetukset. Ilman nimeä verrataan viimeisimpään julkaistuun revisioon
+Lists what does not go together when a device joins another one (rename_device with merge): different values of a property, two main parts or main functions, connection point designations both have. Changes nothing	Luettelee, mikä ei sovi yhteen, kun laite liittyy toiseen (rename_device ja merge): ominaisuuden eri arvot, kaksi pääosaa tai päätoimintoa, molemmissa olevat liitäntäpistemerkinnät. Ei muuta mitään
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Luettelee, mitä virtapiiri liikuttaa simulaatiossa: projektin liikkeet ja fluidikaavion sylintereille luodut liikkeet sekä niitä liikuttavat laitteet ja niiden asentokytkimet
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Luettelee, mitä valaistuslaskenta tietää tiloista: käyttötarkoituksen, vaaditun valaistusvoimakkuuden (lx), tasaisuuden, työtason, heijastuskertoimet sekä valaisimet paikkoineen tilan pohjapiirroksessa (x, z mm:nä), korkeuden lattiasta, valovirran (lm), tehon (W) ja sen, mistä niiden valonjako tulee (file: tiedosto, flux: vain valovirta tiedossa, none: ei mitään)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Luettelee, missä laite esiintyy: sen symbolit sivuilla ja sen kohteet keskuksen asettelussa, kukin esitystyyppeineen (multi_line, single_line, overview, panel_2d, layout_3d …)
+Lists where a user property is used: the objects with a value of it, and the formats, library items, settings and revisions that name it	Luettelee, missä käyttäjän ominaisuutta käytetään: kohteet, joilla on sen arvo, sekä muodot, kirjaston kohteet, asetukset ja revisiot, jotka nimeävät sen
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Luettelee, mihin lisävarusteosa sopii kotelossa: mittari- tai jakokeskuksen vapaat kentät (osatiedot Fields ja Rows), sen sivuseinien vapaat aukot koteloita yhdistävälle kehykselle (osatiedot Opening ja Side openings), kotelon sivut, jonka lisävaruste se on, laitteet, joiden osaan se sopii
 Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	Luettelee, missä kukin potentiaali on piirustuksessa: sen potentiaalisymbolit ja katkospisteet ristiviittauksineen, sen sivut ja johtimet
 Lists, changes and deletes pages and page sections	Luettelee, muuttaa ja poistaa sivuja ja sivuosioita
@@ -1592,6 +1609,7 @@ Markers, comma separated: device, terminal, wire, cable (empty: all)	Merkinnät 
 Marks a core of a cable as spare (reserved, not used) or clears the mark	Merkitsee kaapelin johtimen varajohtimeksi (varattu, ei käytössä) tai poistaa merkinnän
 Marks a panel item as mounted or as a problem, or as open again	Merkitsee asennusosan asennetuksi tai ongelmaksi tai jälleen avoimeksi
 Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	Merkitsee reititetyn johdon johdotetuksi, yhdestä päästä kytketyksi, lukituksi tai ongelmaksi tai jälleen avoimeksi; johto annetaan sen kahden pään avulla
+Marks a user property as deprecated: its values stay and show, but it is no longer offered for new use	Merkitsee käyttäjän ominaisuuden vanhentuneeksi: sen arvot säilyvät ja näkyvät, mutta sitä ei enää tarjota uuteen käyttöön
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Materiaali: galvanised_steel, stainless_steel, copper, copper_bonded_steel tai aluminium
 Maximum fill of a carrier in percent	Kannattimen suurin täyttöaste prosentteina
 Maximum operating pressure in bar	Suurin käyttöpaine bareina
@@ -1710,6 +1728,8 @@ Name of a revision or checkpoint of the project to compare with instead	Projekti
 Name of a revision or checkpoint of the project to use as the reference instead	Projektin revision tai tarkistuspisteen nimi, jota käytetään vertailukohtana
 Name of a scenario of the project to play	Toistettavan projektin skenaarion nimi
 Name of a scheme a plugin offers for the kind (offered of list_numbering_schemes), copied into the project in place of segments	Laajennuksen lajille tarjoaman kaavion nimi (list_numbering_schemes: offered), kopioidaan projektiin segments-arvon sijaan
+Name of a scheme of list_designation_schemes: only the wires its filter keeps are numbered, the others keep their numbers	Kaavan nimi komennosta list_designation_schemes: vain sen suodattimen säilyttämät johdot numeroidaan, muut pitävät numeronsa
+Name of a scheme to start a new one from	Kaavan nimi, josta uusi aloitetaan
 Name of a segment, tag of any other object (default: the name of the definition)	Segmentin nimi, minkä tahansa muun objektin tunnus (oletus: määrityksen nimi)
 Name of the assembly	Kokoonpanon nimi
 Name of the bar, e.g. L1 -Q1	Kiskon nimi, esim. L1 -Q1
@@ -1949,6 +1969,7 @@ Note; empty removes that of the language	Huomautus; tyhjä poistaa kyseisen kiel
 Nothing to copy: devices are placed once	Ei kopioitavaa: laitteet sijoitetaan vain kerran
 Nothing to remove: {} {}	Ei poistettavaa: {} {}
 Number of columns	Sarakkeiden määrä
+Number of connection points of a terminal whose part names none	Liitäntäpisteiden määrä riviliittimelle, jonka osa ei nimeä yhtään
 Number of copies (default 1)	Kopioiden määrä (oletus 1)
 Number of cores of the cable (default: 3, three-phase 5)	Kaapelin johdinten määrä (oletus: 3, kolmivaiheinen 5)
 Number of cores to leave free	Vapaaksi jätettävien johtimien määrä
@@ -1977,6 +1998,8 @@ Number only designations with a ?, the place of a number not given yet	Numeroi v
 Number within the parent (default: the next free one)	Numero yläosion sisällä (oletus: seuraava vapaa)
 Numbering scheme of the library whose rule applies (list_member_numberings); the other parameters given change it	Kirjaston numerointikaava, jonka sääntö on voimassa (list_member_numberings); muut annetut parametrit muuttavat sitä
 Numbering schemes of the library items and the shipped items in number order	Kirjaston nimikkeiden numerointikaaviot ja toimitetut nimikkeet numerojärjestyksessä
+Numbers	Numerot
+Numbers of deleted devices	Poistettujen laitteiden numerot
 Numbers the individual addresses of the KNX devices of a line in schematic order: the devices without an address, with all also those of the line; power supplies get the line	Numeroi linjan KNX-laitteiden yksilölliset osoitteet piirikaaviojärjestyksessä: osoitteettomat laitteet, ja parametrilla all myös kaikki linjan laitteet; teholähteet saavat linjan
 Numbers the pages with a start value and step; released pages keep their name	Numeroi sivut alkuarvolla ja askeleella; vapautetut sivut säilyttävät nimensä
 Numbers the pins of a plug by rule, as number_terminals does for a strip; the pins of a coupled counterpart that mate with them take the same designations	Numeroi pistoliittimen nastat säännön mukaan, kuten number_terminals tekee riviliitinrimalle; kytketyn vastakappaleen nastat, jotka liittyvät niihin, saavat samat nimitykset
@@ -2017,6 +2040,8 @@ Only align, distance and offset have an axis	Vain align-, distance- ja offset-ra
 Only arcs and sectors have a start and an end angle	Vain kaarilla ja sektoreilla on alku- ja loppukulma
 Only circuit breakers have a residual current release of their own	Vain johdonsuojakatkaisijoilla voi olla oma vikavirtalaukaisin
 Only closed shapes can be filled	Vain suljetut muodot voidaan täyttää
+Only connections at a function with one of these function definitions get a number: the keys of list_function_definitions (empty: all)	Vain yhteydet toiminnossa, jolla on jokin näistä toimintomäärittelyistä, saavat numeron: komennon list_function_definitions avaimet (tyhjä: kaikki)
+Only connections carried by these get a number, separated by commas: wire (single wires), cable (cable cores), bundle (wires of harnesses); hoses and pipes stay (empty: all)	Vain näiden kuljettamat yhteydet saavat numeron, pilkuilla erotettuina: wire (yksittäiset johdot), cable (kaapelien johtimet), bundle (johtosarjojen johdot); letkut ja putket säilyvät (tyhjä: kaikki)
 Only connections drawn on these pages (names, comma separated)	Vain näille sivuille piirretyt yhteydet (nimet pilkuin erotettuina)
 Only devices on these pages (names separated by commas)	Vain näiden sivujen laitteet (nimet pilkuilla erotettuina)
 Only distance, offset and angle have a value	Vain distance-, offset- ja angle-rajoitteilla on arvo
@@ -2036,6 +2061,7 @@ Only list what the update would change	Luettelee vain, mitä päivitys muuttaisi
 Only list what would be removed (default: true)	Luettele vain, mitä poistettaisiin (oletus: true)
 Only list what would be sent (default true); false sends it	Luettele vain, mitä lähetettäisiin (oletus true); false lähettää
 Only list what would change	Luettele vain, mikä muuttuisi
+Only lists what would change, nothing is changed	Luettelee vain, mikä muuttuisi; mitään ei muuteta
 Only macros that state another version than the box	Vain makrot, jotka ilmoittavat toisen version kuin laatikko
 Only macros with another version	Vain makrot, joilla on toinen versio
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Vain mittarit, yleiset toiminnot ja potentiaalin eteenpäin välittävät toiminnot ilmoittavat liitäntäpistepareja
@@ -2046,6 +2072,7 @@ Only rows containing this text, or rows whose property satisfies a comparison su
 Only schematic, overview and graphics pages keep a grid size	Vain piirikaavio-, yleiskatsaus- ja grafiikkasivut säilyttävät ruudukon koon
 Only shows the package, no job is recorded	Näyttää vain paketin, työtä ei kirjata
 Only shows what would change	Näyttää vain, mikä muuttuisi
+Only terminals of one designation are put together and none is taken apart (default); false: all that are connected are collected anew and numbered, by scheme if it is given	Vain samannimiset riviliittimet yhdistetään eikä yhtäkään jaeta (oletus); false: kaikki toisiinsa kytketyt kootaan uudelleen ja numeroidaan, parametrin scheme mukaan, jos se on annettu
 Only the area around the items, in the middle	Vain kohteita ympäröivä alue, keskellä
 Only the blocks of this report, e.g. terminal_diagram	Vain tämän raportin lohkot, esim. terminal_diagram
 Only the blocks that are out of date, without those that have a locked or protected page (named in the answer); as the last step of a batch it brings the reports up to date with it	Vain vanhentuneet lohkot ilman niitä, joilla on lukittu tai suojattu sivu (nimetään vastauksessa); eräajon viimeisenä vaiheena tämä päivittää raportit ajan tasalle
@@ -2059,6 +2086,7 @@ Only the changes that touch the object of this ID	Vain muutokset, jotka koskevat
 Only the changes up to this time, its end included (UTC, as since)	Vain muutokset tähän ajankohtaan saakka, sen loppu mukaan lukien (UTC, kuten since)
 Only the circuit of this protective device	Vain tämän suojalaitteen virtapiiri
 Only the classes with this text in the name or at the beginning of the code, of every level	Vain luokat, joiden nimessä tai koodin alussa on tämä teksti, kaikilta tasoilta
+Only the connections of these trades get a number, separated by commas (electrical, fluid, process; empty: all)	Vain näiden alojen yhteydet saavat numeron, pilkuilla erotettuina (electrical, fluid, process; tyhjä: kaikki)
 Only the devices not placed yet	Vain vielä sijoittamattomat laitteet
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Vain tämän rakenteen ja sen alla olevien laitteet, esim. =A1, +L1 tai =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Vain myöhemmin numeroitaviksi liitetyt laitteet (-K1?); kaikki muut säilyttävät tunnuksensa
@@ -2114,6 +2142,7 @@ Openings: auto (punch of the size, else contour) or contour	Aukot: auto (koon mu
 Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Avaa tai sulkee riviliitinriman erotus-, kytkin- ja sulakeliittimiä: avoimen puolet ovat piirustuksessa, luetteloissa ja riviliitinraporteissa erillisiä verkkoja; suojaus, kaapelimitoitus, kuormat ja oikosulku lasketaan liitin kiinni
 Operating pressure in bar (0 = hose ratings are not checked)	Käyttöpaine bareina (0 = letkujen painemitoitusta ei tarkisteta)
 Operator and value: =, !=, <, <=, >, >= or ~ (contains), e.g. "> 5 kW"; without it every object with a value	Operaattori ja arvo: =, !=, <, <=, >, >= tai ~ (sisältää), esim. "> 5 kW"; ilman tätä jokainen kohde, jolla on arvo
+Optimises the terminals of a strip that are drawn in pieces: drawings connected with one another are collected into complete terminals, until as many connection points are connected as the part has, and these get the designations of the part. No potential is parted: a terminal taken apart gets a jumper. What cannot take part stays as it is and is listed under left_out with the reason	Optimoi riman paloina piirretyt riviliittimet: toisiinsa kytketyt piirrokset kootaan kokonaisiksi riviliittimiksi, kunnes kytkettyjä liitäntäpisteitä on yhtä monta kuin osassa, ja ne saavat osan tunnukset. Yhtään potentiaalia ei katkaista: jaettu riviliitin saa sillan. Se, mikä ei voi olla mukana, pysyy ennallaan ja luetellaan syineen kohdassa left_out
 Option name	Vaihtoehdon nimi
 Option name, e.g. STARTER	Vaihtoehdon nimi, esim. STARTER
 Option {} needs the form name=value	Valitsin {} vaatii muodon nimi=arvo
@@ -2272,6 +2301,7 @@ Places a part on a page: the symbol of its main function with its connection poi
 Places a row of so many symbols, each with the next tag, terminal or contact number; a tag names the strip or the device of contacts. The answer lists them as symbols. Not with label or pins; autoconnect joins them	Sijoittaa rivin annetun määrän symboleja, jokaiselle seuraava tunnus, riviliitin- tai kosketinnumero; tunnus nimeää riviliitinryhmän tai koskettimien laitteen. Vastaus luettelee ne kentässä symbols. Ei yhdessä parametrien label tai pins kanssa; autoconnect yhdistää ne
 Places a socket outlet, switch, light or heating element of a circuit of the schematic in a room at a point of the plant like place_installation (one placed before moves), or makes an item placed without a device tag that device	Sijoittaa piirikaavion virtapiirin pistorasian, kytkimen, valaisimen tai lämmityselementin huoneeseen laitoksen pisteeseen kuten place_installation (aiemmin sijoitettu siirtyy), tai tekee ilman laitetunnusta sijoitetusta kohteesta kyseisen laitteen
 Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Sijoittaa symbolin sivulle omana toimintonaan; place_function piirtää olemassa olevan toiminnon vielä kerran. Ilman tunnusta käytetään seuraavaa vapaata; apukoskettimet saavat laitteensa seuraavat vapaat kosketinnumerot
+Places all functions of a device its parts still have open in one step, one beside the other, each with its connection point designations; terminals, plug pins and PLC points stay with their strip, plug or card	Sijoittaa yhdessä vaiheessa laitteen kaikki toiminnot, jotka sen osilla on vielä avoinna, vierekkäin, kunkin liitäntäpistemerkintöineen; liittimet, pistokkeiden nastat ja PLC-pisteet pysyvät riviliittimessään, pistokkeessaan tai kortissaan
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Sijoittaa kotelon (+CAB1), laitteen (-M1) tai koneen sijainnin (+M1) reittiverkon solmuun
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Sijoittaa kotelon tarvikkeen (tuuletin, suodatin, kaapeliläpivienti, valaisin, kahva, PE-kisko) pinnalle
 Places an explicit mounting plate in a cabinet or open assembly	Sijoittaa eksplisiittisen asennuslevyn keskuskaappiin tai avoimeen kokoonpanoon
@@ -2413,6 +2443,7 @@ Puts several devices of the schematic into an enclosure in one go, in the order 
 Puts the built-in layout of a cover sheet on the page as texts and a box to edit, move or delete like any other (their values special texts that follow the project) and switches the built-in layout off (page property page.cover_layout)	Lisää kansilehden sisäänrakennetun asettelun sivulle teksteinä ja kehyksenä, joita voi muokata, siirtää ja poistaa kuten muitakin (niiden arvot projektia seuraavina erikoisteksteinä), ja kytkee sisäänrakennetun asettelun pois päältä (sivun ominaisuus page.cover_layout)
 Puts the display languages of a text on one line with this text between them, e.g. \" / \"; empty: one below the other	Asettaa tekstin näyttökielet samalle riville tämä teksti välissään, esim. \" / \"; tyhjä: allekkain
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Sijoittaa tilan katolle osan pienimmän säännöllisen valaisinkentän, joka saavuttaa vaaditun valaistusvoimakkuuden (katso estimate_luminaires), siellä roikkuvien valaisimien tilalle; antaa kentän ja sijoitetut nimikkeet
+Puts the terminals that are connected with one another side by side on the strip (default: the order stays); not on a strip whose areas have parts	Asettaa toisiinsa kytketyt riviliittimet rimassa vierekkäin (oletus: järjestys säilyy); ei rimassa, jonka alueilla on osia
 Quantities of the bill of materials (.csv, .xlsx)	Osaluettelon määrät (.csv, .xlsx)
 Quantity (default 1)	Määrä (oletus 1)
 Quantity per end (default 1)	Määrä päätä kohden (oletus 1)
@@ -2516,7 +2547,7 @@ Removes a shield of a cable	Poistaa kaapelin suojan
 Removes a station; its cards stay unassigned, its bus connections are removed	Poistaa aseman; sen kortit jäävät määrittämättä, sen väyläyhteydet poistetaan
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Poistaa laitteen symbolin. Jos symbolissa ovat toimintonsa tiedot, lisäsijoitus ottaa ne itselleen; päätoiminnon ainoaa sijoitusta ei poisteta (delete_device poistaa laitteen). Poistaa myös laitteen kaappiasennuksesta
 Removes a target language with all its translations from the project; the lines in the source language stay in the dictionary	Poistaa kohdekielen ja kaikki sen käännökset projektista; lähdekielen rivit säilyvät sanakirjassa
-Removes a user property with all its values and placements	Poistaa käyttäjän ominaisuuden kaikkine arvoineen ja sijoitteluineen
+Removes a user property that nothing uses; one in use is refused, see find_property_uses	Poistaa käyttäjän ominaisuuden, jota mikään ei käytä; käytössä oleva hylätään, katso find_property_uses
 Removes all position numbers of the bill of materials; the report counts its lines again	Poistaa kaikki osaluettelon positionumerot; raportti laskee taas rivinsä
 Removes an export profile from the project	Poistaa vientiprofiilin projektista
 Removes an import scheme from the project	Poistaa tuontikaavion projektista
@@ -2535,6 +2566,7 @@ Removes the project's value, so the setting resolves from the level above	Poista
 Removes the property values kept at levels their definitions no longer allow, in one undo step (the check values_at_disallowed_levels lists them)	Poistaa ominaisuusarvot tasoilta, joita niiden määritykset eivät enää salli, yhtenä kumoamisvaiheena (tarkistus values_at_disallowed_levels luettelee ne)
 Removes the rule	Poistaa säännön
 Removes the subdevice	Poistaa alilaitteen
+Removes the user properties that nothing in the project uses. Only lists them unless dry_run is false	Poistaa käyttäjän ominaisuudet, joita mikään projektissa ei käytä. Vain luettelee ne, ellei dry_run ole false
 Removes the value of an object so that the inherited one shows again	Poistaa kohteen arvon, jotta peritty arvo näkyy jälleen
 Removes the view (not the first one)	Poistaa näkymän (ei ensimmäistä)
 Removes the wiring marks of wires that no longer exist	Poistaa johdotusmerkinnät johdoista, joita ei enää ole
@@ -2865,6 +2897,8 @@ State of the jobs handed off to production: progress, failures, rework, programs
 Station name (empty: unassigned)	Aseman nimi (tyhjä: määrittämätön)
 Station name, e.g. PLC1	Aseman nimi, esim. PLC1
 Station {} exists already	Asema {} on jo olemassa
+Step downwards from one function to the next in mm (default 0)	Askel alaspäin toiminnosta seuraavaan, mm (oletus 0)
+Step to the right from one function to the next in mm (default 24)	Askel oikealle toiminnosta seuraavaan, mm (oletus 24)
 Step {} of the batch ({}): {}	Erän vaihe {} ({}): {}
 Step {} of the batch names no command	Erän vaihe {} ei nimeä komentoa
 Step {} of the batch: its args must be a JSON object	Erän vaihe {}: sen args-arvon on oltava JSON-objekti
@@ -2931,10 +2965,13 @@ TT system: earth resistance RA of the exposed parts in Ω (0: not given)	TT-jär
 Tag new devices by the format (default off: letter & n)	Tunnista uudet laitteet muodon mukaan (oletuksena pois: letter & n)
 Tag of the container in the segment the object goes into	Segmentissä olevan säilön tunnus, johon objekti sijoitetaan
 Tag of the counterpart plug, e.g. -X11	Vastaliittimen laitetunnus, esim. -X11
+Tag of the device it joins	Sen laitteen tunnus, johon liitytään
+Tag of the device that joins	Liittyvän laitteen tunnus
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Ensimmäisen laitteen tunnus; sen viimeistä numeroa jatketaan (oletus: seuraava vapaa tunnus osan kirjaimilla)
 Tag of the other device	Toisen laitteen tunnus
 Tag of the planning object (empty: the segment)	Suunnitteluobjektin tunnus (tyhjä: segmentti)
 Tag of the terminal strip, e.g. -X1	Riviliitinriman tunnus, esim. -X1
+Tags of new devices	Uusien laitteiden tunnukset
 Tags of the devices that move it back	Sitä takaisin liikuttavien laitteiden tunnukset
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Niiden laitteiden tunnukset, jotka liikuttavat sitä eteenpäin ollessaan päällä tai toiminnassa, välilyönneillä erotettuina; taaksepäin pyörivä moottori liikuttaa sitä takaisin
 Take free numbers from the start on (default); false: go on after the highest number of what is not numbered	Käytä vapaat numerot aloitusarvosta alkaen (oletus); false: jatka numeroimatta jäävien suurimman numeron jälkeen
@@ -2966,6 +3003,7 @@ Takes the pin back: a sync offers newer copies of the item again	Poistaa kiinnit
 Takes the text of a property at a symbol from its placement scheme again, undoing the changes made at the symbol (a text the scheme does not place is removed)	Ottaa symbolissa olevan ominaisuuden tekstin uudelleen sen sijoituskaaviosta ja kumoaa symbolissa tehdyt muutokset (teksti, jota kaavio ei sijoita, poistetaan)
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Ottaa käyttöön tekstikoot projektista, joka on tehty ennen kuin ne olivat versaalikorkeuksia (ISO 3098): scale säilyttää tulostetun korkeuden, scale_round pyöristää sen 0,1 mm:iin, keep jättää luvut (tekstit tulostuvat noin 11 % suurempina)
 Takes up the US conventions: lengths in inches, the NFPA symbols in front of the other standards and the ladder frame of 11 x 17 in (rungs numbered after the page) for the pages that choose no frame	Ottaa käyttöön US-käytännöt: pituudet tuumina, NFPA-symbolit ennen muita standardeja ja 11 x 17 in tikapuukehys (askelmat numeroitu sivun mukaan) sivuille, joille ei valita muuta kehystä
+Takes what the project numbers by now into the scheme: wires (wire numbering), devices (tags of new devices) or both	Ottaa kaavaan sen, minkä mukaan projekti nyt numeroi: wires (johtojen numerointi), devices (uusien laitteiden tunnukset) tai both (molemmat)
 Target language code	Kohdekielen koodi
 Target language code (default: every target language)	Kohdekielen koodi (oletus: jokainen kohdekieli)
 Target languages separated by commas or blanks, e.g. de, fr	Kohdekielet pilkuilla tai välilyönneillä erotettuina, esim. de, fr
@@ -2981,6 +3019,10 @@ Terminal designations in strip order, separated by commas	Riviliittimien nimityk
 Terminal designations separated by commas, or the keys of terminals on a level set on their symbols (3@2)	Riviliitinmerkinnät pilkuilla erotettuina tai niiden symboleihin asetetulla tasolla olevien riviliittimien avaimet (3@2)
 Terminal diagram: only the devices wired directly to each terminal, with cable and core (the default); false: every device of its potential	Riviliitinkaavio: vain suoraan kuhunkin riviliittimeen johdotetut laitteet kaapeleineen ja johtimineen (oletus); false: kaikki sen potentiaalin laitteet
 Terminal order, levels, jumpers, spare terminals and accessories	Riviliittimien järjestys, kerrokset, sillat, varariviliittimet ja tarvikkeet
+Terminal part for the N terminals	Riviliitinosa N-riviliittimille
+Terminal part for the PE terminals	Riviliitinosa PE-riviliittimille
+Terminal part for the shield terminals	Riviliitinosa suojavaipan riviliittimille
+Terminal part for the terminals that are no N, PE or shield terminals; without it they keep theirs	Riviliitinosa riviliittimille, jotka eivät ole N-, PE- tai suojavaipan riviliittimiä; ilman sitä ne säilyttävät omansa
 Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)	Nollajohtimen riviliittimet tai nastat: number (oletus), count (ne säilyvät, ja kutakin kohti jätetään yksi numero väliin) tai skip (ne säilyvät eivätkä vie numeroa)
 Terminals or pins of a protective conductor: number (default), count or skip, as for n	Suojajohtimen riviliittimet tai nastat: number (oletus), count tai skip, kuten n
 Text after the number	Teksti numeron jälkeen
@@ -3053,6 +3095,7 @@ The command line of the plugin leaves its folder, where the signature does not r
 The comparison scheme {} is the one the project uses: after this change no standard of the project would have it	Vertailumalli {} on projektin käytössä: tämän muutoksen jälkeen sitä ei olisi missään projektin standardissa
 The configuration (JSON)	Konfiguraatio (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Symbolin {} liitäntäpisteet ({}) eivät ole osan {} minkään toiminnon liitäntäpisteet ({})
+The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	Yhteydet, jotka kaavan nimellä tehty ajo kattaa: skip_kinds (pois jätetyt potentiaalilajit: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (toimintomäärittelyjen avaimet) ja conductors (wire, cable, bundle), kukin luettelona, tyhjä: kaikki. Ilman sitä kaavan johtojen numeroinnin suodatin
 The connections of these devices to other ones, also within one location (tags, comma separated)	Näiden laitteiden yhteydet muihin, myös saman sijainnin sisällä (tunnukset pilkuin erotettuina)
 The constraint needs a second item	Rajoite tarvitsee toisen kohteen
 The contact image cannot be turned	Kosketinpeiliä ei voi kääntää
@@ -3097,6 +3140,9 @@ The folder {} was not made by an installation and is not replaced	Kansiota {} ei
 The format xlsx needs a path	Muoto xlsx vaatii polun
 The format, e.g. join(\" / \", name, device.rated_voltage)	Muotoilu, esim. join(\" / \", name, device.rated_voltage)
 The frame has no ladder rungs: give ladder true	Kehyksessä ei ole tikapuukaavion askelmia: anna ladder true
+The function text of all functions of the device; those on released pages keep theirs	Laitteen kaikkien toimintojen teksti; vapautetuilla sivuilla olevat säilyttävät omansa
+The function texts are objects with id and text	Toimintotekstit ovat objekteja, joissa on id ja text
+The function texts of single functions: objects with id (list_function_texts) and text	Yksittäisten toimintojen tekstit: objektit, joissa on id (list_function_texts) ja text
 The gallery has no property {}	Galleriassa ei ole ominaisuutta {}
 The graphic draws the conductors in the colours of IEC 60445; without, black as printed	Grafiikka piirtää johtimet IEC 60445 -väreillä; ilman tätä mustana tulosteen mukaisesti
 The grid operator profiles the project brings along as JSON, or all of them	Projektin mukana tulevat verkkoyhtiöprofiilit JSON-muodossa tai kaikki profiilit
@@ -3109,6 +3155,7 @@ The items would leave the page	Kohteet joutuisivat sivun ulkopuolelle
 The key of one item (with kind): its revisions	Yhden kohteen avain (parametrin kind kanssa): sen revisiot
 The key of the item; to unpin also the ID of the pin, as list_library_items gives it	Kohteen avain; irrotettaessa myös kiinnityksen tunnus, kuten list_library_items sen antaa
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Projektin avain tämän tietokoneen tietueessa, jonka alle luovutetut numerot kirjataan (oletus: projekti, johon tietokoneen tunnus kuuluu)
+The keys of the function definitions, one per line; empty: all	Toimintomäärittelyjen avaimet, yksi rivillä; tyhjä: kaikki
 The kind of the item, e.g. part, symbol or title_block	Kohteen laji, esim. part, symbol tai title_block
 The kinds must include the class {}	Lajien on sisällettävä luokka {}
 The kinds of object compared: objects with kind (page, device, function, cable or part), keys (matching keys tried in order: objects with format, and within to pair only inside the paired page or device), properties (the keys of the properties compared) and added_removed (whether an object only one project has counts, default true); left out: those of the scheme it replaces, else of the shipped one	Vertailtavat objektityypit: objektit, joissa on kind (page, device, function, cable tai part), keys (järjestyksessä kokeiltavat täsmäysavaimet: objektit kentällä format sekä within parituksen rajaamiseksi paritetun sivun tai laitteen sisälle), properties (vertailtavien ominaisuuksien avaimet) ja added_removed (lasketaanko vain toisessa projektissa oleva objekti, oletus true); jätetty pois: korvattavan mallin asetukset, muuten mukana toimitetun
@@ -3213,6 +3260,7 @@ The project has no master library to follow: set it first (set_library_master)	P
 The project has no numbering scheme of the kind {}	Projektilla ei ole lajin {} numerointikaaviota
 The project has no standard {}: put it into the list first (set_standards)	Projektilla ei ole standardia {}: lisää se ensin luetteloon (set_standards)
 The project has no unresolved EPLAN symbols: give the symbols to read, or refresh to read its definitions again	Projektissa ei ole ratkaisemattomia EPLAN-symboleita: anna luettavat symbolit tai käytä refresh-asetusta määritysten lukemiseksi uudelleen
+The project numbers by a copy of this scheme; numbers and tags that exist stay until the next run	Projekti numeroi tämän kaavan kopion mukaan; olemassa olevat numerot ja tunnukset säilyvät seuraavaan ajoon
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Yhdistämiskannan projekti projektitiedoston JSON-muodossa (ei mitään: mitään ei jaettu)
 The project of the other side, as the JSON of a project file	Toisen puolen projekti projektitiedoston JSON-muodossa
 The property arrangement {} is used by symbols of the project: after this change no standard of the project would have it	Projektin symbolit käyttävät ominaisuusasettelua {}: tämän muutoksen jälkeen sitä ei olisi missään projektin standardissa
@@ -3243,6 +3291,7 @@ The rung numbers start with the page name (page 20: 2001)	Askelmanumerot alkavat
 The scanned or typed code	Skannattu tai kirjoitettu koodi
 The scheme as JSON: name, system, key and id (each column and convert), fields (each field description or part, column and convert), missing (leave, mark or delete); convert is an expression of the format language over value, the text of the column, e.g. upper(trim(value))	Kaavio JSON-muodossa: name, system, key ja id (kukin column ja convert), fields (kukin field description tai part, column ja convert), missing (leave, mark tai delete); convert on muotokielen lauseke arvosta value, sarakkeen tekstistä, esim. upper(trim(value))
 The scheme names columns the report does not have: {}	Malli nimeää sarakkeita, joita raportissa ei ole: {}
+The scheme {} holds no filter of wires	Kaavassa {} ei ole johtojen suodatinta
 The script {} has no steps	Skriptissä {} ei ole vaiheita
 The script {} runs after an unknown kind of change or object: {}	Skripti {} suoritetaan tuntemattoman muutos- tai objektityypin jälkeen: {}
 The script {} runs after changes: its parameter {} needs a default	Skripti {} suoritetaan muutosten jälkeen: sen parametri {} tarvitsee oletusarvon
@@ -3278,6 +3327,7 @@ The stretch to the point runs straight at any angle, not in right angles	Osuus p
 The suppliers whose catalogs are imported with the scheme by themselves, with * and ?. Empty: every catalog no other scheme names	Toimittajat, joiden luettelot tuodaan mallilla itsestään; * ja ? sallittu. Tyhjä: jokainen luettelo, jota mikään muu malli ei nimeä
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Symbolia {} käyttävät sivut {}: tämän muutoksen jälkeen millään projektin standardilla ei olisi sitä
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Symboli {} standardissa {} tulee ohjelman mukana: kopioi se projektiin (copy_symbol_to_project), muuta kopiota ja kopioi se standardiin arvolla as = {}
+The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)	Ilman annettua tunnusta sijoitetun symbolin tunnus: number (seuraava, oletus), later (-K1?, numeroidaan myöhemmin) tai empty (ei tunnusta; riviliittimet, pistoliittimet, PLC-kortit, laitelaatikot ja sijoitetut osat numeroidaan silti)
 The temperatures must rise from t_min over t_mean to t_max	Lämpötilojen on noustava arvosta t_min arvon t_mean kautta arvoon t_max
 The text has no ladder rungs: give rungs	Tekstissä ei ole tikapuun askelmia: anna rungs
 The text height must be at least 0.5 mm	Tekstin korkeuden on oltava vähintään 0,5 mm
@@ -3487,7 +3537,9 @@ Unknown translator: {}	Tuntematon kääntäjä: {}
 Unknown turn: {}	Tuntematon kääntösuunta: {}
 Unknown type of check: {}	Tuntematon tarkistuksen tyyppi: {}
 Unknown units: {} (mm, in or fraction)	Tuntemattomat yksiköt: {} (mm, in tai fraction)
+Unknown usage {}: use used, unused or deprecated	Tuntematon käyttö {}: anna used, unused tai deprecated
 Unknown usage: {}	Tuntematon käyttötapa: {}
+Unknown value for insertion: {} (number, later or empty)	Tuntematon arvo parametrille insertion: {} (number, later tai empty)
 Unknown value for per: {} (connection or wire)	Tuntematon per-arvo: {} (connection tai wire)
 Unknown value for reuse: {} (never or fill_gaps)	Tuntematon arvo parametrille reuse: {} (never tai fill_gaps)
 Unknown value {} for {}	Tuntematon arvo {} parametrille {}
@@ -3501,6 +3553,8 @@ Unknown wire junction policy: {}	Tuntematon johtimien haaroitussääntö: {}
 Unknown zone kind: {}	Tuntematon vyöhykelaji: {}
 Updates every placement of a 3D macro (the assemblies inserted from it) to its current items: each keeps its place and the devices placed in it; lists the enclosures	Päivittää jokaisen 3D-makron sijoituksen (siitä lisätyt kokoonpanot) sen nykyisiin kohteisiin: kukin säilyttää paikkansa ja siihen sijoitetut laitteet; luettelee kotelot
 Use of the room: a key of list_lighting_uses (office, corridor, living, …); empty: none	Tilan käyttötarkoitus: list_lighting_uses-avain (office, corridor, living, …); tyhjä: ei mitään
+Use scheme	Käytä kaavaa
+Use schemes	Käytä kaavioita
 Use this scheme for the marking export	Käytä tätä skeemaa merkintöjen viennissä
 Used (mm)	Käytetty (mm)
 User defined properties (name: value; an empty value removes it)	Käyttäjän määrittämät ominaisuudet (nimi: arvo; tyhjä arvo poistaa sen)
@@ -3600,8 +3654,10 @@ Wires crossing without connection: none, arc, bridge or gap	Ilman liitosta riste
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Suojalaitteelleen liian ohuet johdot ja kaapelien jännitteenalenema (IEC 60204-1)
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	Kun line on 0: liitäntäpiste, johon yhteys johtaa, <symbolin tunnus>:<nastan indeksi>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Kun line on 0: liitäntäpiste, josta yhteys lähtee, <symbolin tunnus>:<nastan indeksi>
+With merge: the keys of the properties (list_merge_conflicts) whose values are taken from the device that joins, in place of those of the existing one	Kun merge: niiden ominaisuuksien avaimet (list_merge_conflicts), joiden arvot otetaan liittyvältä laitteelta olemassa olevan arvojen sijaan
 With pages for every group: one page without rows while no group has any (default false)	Kun joka ryhmällä on omat sivut: yksi sivu ilman rivejä, kun missään ryhmässä ei ole rivejä (oletus false)
 With property: operator and value in a unit of the property instead of the text, e.g. \"> 2 kW\"	Parametrin property kanssa: operaattori ja arvo ominaisuuden yksikössä tekstin sijaan, esim. \"> 2 kW\"
+With sort_connected also the PE terminals (default: they stay where they are)	Valinnalla sort_connected myös PE-riviliittimet (oletus: ne pysyvät paikoillaan)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	Kun structure on different, vain kohdesivun poikkeavat aspektit: +CAB2/3.4 (oletus false)
 With the daylight factor of every point of the grid	Ruudukon jokaisen pisteen päivänvalokertoimen kanssa
 With the way of each corner by corner, as show_route gives it	Kunkin reitti kulma kulmalta siten kuin show_route sen antaa
@@ -3669,11 +3725,14 @@ device (default), position, cross_section or number	device (oletus), position, c
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection tai inspection_data
 door, window, penetration or entry	door (ovi), window (ikkuna), penetration (seinäläpivienti) tai entry (rakennusläpivienti)
 drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (oletus): annettu pituus; free: sen vapaan tilan pituus, jossa se on; face: pinnan tai asennuslevyn pituus reunasta reunaan; neighbour: lähimmän samansuuntaisen kiskon, kanavan tai kokoojakiskoston pituus, vieressä olevan molemmat päät
+drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (oletus): annettu pituus; free: sen vapaan tilan pituus, jossa se on; neighbour: lähimmän samansuuntaisen kiskon, kanavan tai kokoojakiskoston pituus, vieressä olevan molemmat päät
+dx and dy are both 0: the functions would lie on each other	dx ja dy ovat molemmat 0: toiminnot olisivat päällekkäin
 each point is an object with x and y	jokainen piste on objekti, jossa on x ja y
 error or warning: the command fails when a message of this severity or a higher one is open, with the result as JSON on the last line (for scripts and CI)	error tai warning: komento epäonnistuu, kun tämän tai korkeamman vakavuusasteen ilmoitus on avoinna, ja tulos tulostetaan JSON-muodossa viimeiselle riville (skripteille ja CI:lle)
 error, warning, info, off, or default to take the change back	error, warning, info, off tai default muutoksen perumiseksi
 false offers it again (default: true)	false tarjoaa sitä jälleen (oletus: true)
 false takes the acceptance back (default true)	false peruu hyväksynnän (oletus true)
+false takes the mark back (default: true)	false poistaa merkinnän (oletus: true)
 fix takes one item	fix ottaa yhden kohteen
 flat, shed, gable, hip or pyramid	flat, shed, gable, hip tai pyramid
 font, width_factor, bold, italic, underline, color, layer, hidden, size, angle, dx, dy	font, width_factor, bold, italic, underline, color, layer, hidden, size, angle, dx, dy
@@ -3701,6 +3760,7 @@ left, center, right, top, middle or bottom	left, center, right, top, middle tai 
 left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (vierekkäin tätä päätä kohti), fit (kiskot, johtokourut ja kokoojakiskot molemmista päistä lähimpään kouruun tai reunaan), fit_left, fit_right, fit_top, fit_bottom (vain tästä päästä), length (yksi pituus kaikille; fit ja length palauttavat kentän refused, ennalleen jätettyjen tunnisteet), rotate, rail tai pattern
 left, right, above or below in the symbol's own orientation, or auto	left, right, above tai below symbolin omassa suunnassa, tai auto
 left, right, above or below on the page, or auto (default)	left, right, above tai below sivulla, tai auto (oletus)
+letter = format, one per line, e.g. Q = letter & page & column	kirjain = muoto, yksi rivillä, esim. Q = letter & page & column
 limit must be at least 1 and offset at least 0	limit on oltava vähintään 1 ja offset vähintään 0
 main (default), supplementary or functional	main (oletus), supplementary tai functional
 manual (default) or automatic: an automatic change never removes a manual protection	manual (oletus) tai automatic: automaattinen muutos ei koskaan poista manuaalista suojausta
@@ -3743,6 +3803,8 @@ sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel,
 source, target or none	source (lähde), target (kohde) tai none (ei mitään)
 straight, quarter_landing, two_quarter_landings, half_landing or spiral	straight, quarter_landing, two_quarter_landings, half_landing tai spiral
 surface, wall, floor or default	surface, wall, floor tai default
+take is a list of property keys	take on luettelo ominaisuusavaimista
+take needs merge	take edellyttää mergeä
 tape, tube, corrugated_tube, sleeve or heat_shrink	tape, tube, corrugated_tube, sleeve tai heat_shrink
 text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text, multiline, integer, number, bool, choice, date, link tai quantity (oletus text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt tai it
@@ -3753,6 +3815,7 @@ true makes the change, false dismisses it	true tekee muutoksen, false hylkää s
 true: delete the pages and objects of the option too; it has to be switched off	true: poista myös vaihtoehdon sivut ja objektit; sen on oltava pois kytketty
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: käännä molemmat tekstit pystysuoran pisteen johtimen suuntaan (vaatii sivun auto, poistaa käsin sijoitetut tekstit); false: taas vaakasuoraan
 up or down: swaps place and number with the neighbouring section	up tai down: vaihtaa paikkaa ja numeroa viereisen osion kanssa
+used, unused or deprecated: only these user properties, each with the number of places that use it	used, unused tai deprecated: vain nämä käyttäjän ominaisuudet, kukin sitä käyttävien paikkojen määrän kanssa
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit tai other
 wall1, wall2, …, inner1a, inner1b, … (as listed by list_rooms)	wall1, wall2, …, inner1a, inner1b, … (komennon list_rooms luettelemina)
 wall1, wall2, …, inner1a, inner1b, … (as listed by list_rooms), ceiling or floor; outside1, outside2, … (the outside of a wall) or rooftop	wall1, wall2, …, inner1a, inner1b, … (komennon list_rooms luettelemina), ceiling tai floor; outside1, outside2, … (seinän ulkopuoli) tai rooftop
@@ -3806,6 +3869,7 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {} is ambiguous: use #id:pin	{} on moniselitteinen: käytä muotoa #id:pin
 {} is an enclosure already	{} on jo kotelo
 {} is docked to property {}: dock it elsewhere first	{} on telakoitu ominaisuuteen {}: telakoi se ensin muualle
+{} is in use and cannot be removed. Number of places: {} ({})	{} on käytössä, eikä sitä voi poistaa. Paikkojen määrä: {} ({})
 {} is no EPLAN variant of part {} and no symbol of the project	{} ei ole osan {} EPLAN-variantti eikä projektin symboli
 {} is no command that can be suggested	{} ei ole ehdotettavissa oleva komento
 {} is no distance in mm	{} ei ole etäisyys mm:nä

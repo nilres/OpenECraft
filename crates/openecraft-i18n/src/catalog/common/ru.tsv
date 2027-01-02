@@ -77,6 +77,7 @@ CPU	CPU
 Cable	Кабель
 Cable clamp rail	Шина крепления кабелей
 Cable core	Жила кабеля
+Cable cores	Жилы кабелей
 Cable definition	Определение кабеля
 Cable duct	Кабельный канал
 Cable overview	Обзор кабелей
@@ -171,6 +172,7 @@ Controller	Контроллер
 Cooling	Охлаждение
 Copper	Медь
 Copper bars	Медные шины
+Copy	Копировать
 Core	Жила
 Cores	Жилы
 Corner	Угол
@@ -192,6 +194,8 @@ Custom	Пользовательский
 Cut threads on the machine	Нарезать резьбу на станке
 Cutout	Вырез
 Cutouts	Вырезы
+DC +	DC +
+DC -	DC -
 DCavg (%)	DCavg (%)
 DWG drawing	Чертёж DWG
 DXF drawing	Чертёж DXF
@@ -227,6 +231,7 @@ Device {}	Устройство {}
 Device {} already exists	Устройство {} уже существует
 Devices	Устройства
 Diameter (mm)	Диаметр (мм)
+Digits	Разряды
 Dimensions	Размеры
 Diode	Диод
 Direction	Направление
@@ -235,6 +240,7 @@ Discard changes	Отменить изменения
 Discard the unsaved changes of {}?	Отменить несохранённые изменения {}?
 Disconnector, main switch	Разъединитель, главный выключатель
 Display	Отображение
+Do not show the numbers on the pages	Не показывать номера на страницах
 Document	Документ
 Documentation	Документация
 Documents	Документы
@@ -308,6 +314,7 @@ Fluid device groups	Группы устройств гидропневматик
 Fluid netlist	Список цепей гидропневматики
 Fluid power	Гидропневматика
 Format	Формат
+Format (placeholders)	Формат (заполнители)
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Формат проекта, который говорит, действует ли блок, например project.name = \"Line 1\"; у недействующего блока нет страниц; пусто: действует
 Forms and frames	Формы и рамки
 Frame	Рамка
@@ -404,6 +411,7 @@ Key of the setting, e.g. project.warn_moved or warn_moved	Ключ настро�
 Kind	Вид
 Label	Надпись
 Labeling scheme	Схема маркировки
+Labels placed on a wire still show them	Надписи на проводе по-прежнему показывают их
 Language	Язык
 Languages	Языки
 Larger round holes are milled, mm	Круглые отверстия большего размера фрезеруются, мм
@@ -519,7 +527,9 @@ Name of the plot, e.g. the cadastral parcel	Название участка, н�
 Name of the point, e.g. a survey point	Название точки, напр. геодезический пункт
 Name of the template	Имя шаблона
 Name of the title block	Имя основной надписи
+Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Имена: letter (буквенный код), n (счётчик), page, column и row (место главной функции), соединённые знаком &
 Net	Цепь
+Neutral (N)	Нейтральный проводник (N)
 Never	Никогда
 New	Создать
 New accessory list	Новый список принадлежностей
@@ -554,6 +564,7 @@ No labeling scheme named {}	Нет схемы маркировки с имене
 No layer {}	Нет слоя {}
 No machine {}	Нет станка {}
 No macro named {}	Нет макроса с именем {}
+No numbers for	Без номеров для
 No observer {}	Нет наблюдателя {}
 No page named {}	Нет листа с именем {}
 No page with id {}	Нет листа с идентификатором {}
@@ -596,6 +607,8 @@ No wire with id {}	Нет провода с ID {}
 No workspace named {}	Нет рабочего пространства с именем {}
 Nominal size	Условный проход
 None	Нет
+None chosen: all	Ничего не выбрано: все
+None chosen: all; hoses and pipes stay	Ничего не выбрано: все; шланги и трубы остаются
 Not OK	Не OK
 Not a check scheme: {}	Не схема проверки: {}
 Not a language code: {}	Не код языка: {}
@@ -622,15 +635,22 @@ Number of devices	Число устройств
 Number of down conductors (0: as many as the class needs for the walls)	Число токоотводов (0: столько, сколько требует класс для стен)
 Number the sections 1, 2, 3 … on every level first	Сначала пронумеровать разделы 1, 2, 3 … на каждом уровне
 Numbering schemes of the revision index	Схемы нумерации индекса ревизии
+Numbering schemes of wires and devices	Схемы нумерации проводов и устройств
 Numbers the slots of the cards of a rack in the order of its table	Нумерует слоты плат стойки в порядке её таблицы
 OK	OK
 Object	Объект
 Off	Откл.
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Более старые версии OpenECraft, в том числе у коллег, не могут открыть преобразованный проект.
 On	Вкл.
+One number per connection (shared by its wires)	Один номер на соединение (общий для его проводов)
+One number per wire (between two connection points)	Один номер на провод (между двумя точками подключения)
+Only at function definitions	Только у определений функций
 Only cables with a question mark in their tag get a number	Номер получают только кабели с вопросительным знаком в обозначении
+Only conductors	Только проводники
 Only rows containing this text	Только строки с этим текстом
 Only the boxes this update scheme takes	Только рамки, которые берёт эта схема обновления
+Only the wires the filter of this scheme keeps are numbered, the others keep their numbers	Нумеруются только провода, которые оставляет фильтр этой схемы, остальные сохраняют свои номера
+Only trades	Только разделы
 Only web and e-mail addresses (http, https, mailto) are links	Ссылками могут быть только веб- и почтовые адреса (http, https, mailto)
 Only {} connected	Подключён только {}
 Open	Открытые
@@ -671,6 +691,7 @@ PV array	Фотоэлектрическое поле
 PVC (70 °C)	ПВХ (70 °C)
 Packaging quantity	Количество в упаковке
 Page	Лист
+Page / column (3.4.1)	Лист / столбец (3.4.1)
 Page description	Описание листа
 Page name	Имя листа
 Page name as shown by list_pages	Имя листа, как его показывает list_pages
@@ -702,11 +723,14 @@ Part numbers	Номера изделий
 Part numbers that differ only in case	Номера изделий, различающиеся только регистром
 Part picture	Изображение изделия
 Part {}	Изделие {}
+Part {} exists already	Изделие {} уже существует
 Partition	Разделительная пластина
 Parts	Изделия
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Изделия (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Пройдено
 Password	Пароль
+Paste	Вставить из буфера
+Phase (L)	Фазный проводник (L)
 Phase sequence	Чередование фаз
 Phases	Фазы
 Phone	Телефон
@@ -719,6 +743,7 @@ Place	Место
 Placed	Размещено
 Placement	Размещение
 Placement scheme	Схема размещения
+Placement schemes	Схемы размещения
 Plate on stand-offs	Панель на стойках
 Plate standoff	Стойка панели
 Plinth	Цоколь
@@ -739,6 +764,7 @@ Position switch, proximity sensor	Позиционный выключатель,
 Position switches	Позиционные выключатели
 Potential	Потенциал
 Potential name	Имя потенциала
+Potential name (L1, +24V, otherwise counted)	Имя потенциала (L1, +24V, иначе по счёту)
 Potential overview	Обзор потенциалов
 Potentials	Потенциалы
 Power	Мощность
@@ -780,6 +806,7 @@ Prospective fault current at the origin (kA)	Ожидаемый ток КЗ на
 Protection	Защита
 Protective conductor (Ω)	Защитный проводник (Ом)
 Protective device	Защитное устройство
+Protective earth (PE)	Защитный проводник (PE)
 Protective measure	Мера защиты
 Pump	Насос
 Push button, switch	Кнопка, выключатель
@@ -896,6 +923,7 @@ Select a part in the tree or create a new one.	Выберите изделие �
 Selection list	Список выбора
 Sensors, switches, pushbuttons	Датчики, выключатели, кнопки
 Separator text	Текст-разделитель
+Sequential (1, 2, 3 …)	Последовательно (1, 2, 3 …)
 Server	Сервер
 Service space	Зона обслуживания
 Settings	Настройки
@@ -915,6 +943,7 @@ Sign in with Cloudflare Access	Войти через Cloudflare Access
 Sign in with Cloudflare Access in the web browser…	Вход через Cloudflare Access в веб-браузере…
 Sign out	Выйти
 Sign the report	Подписать протокол
+Signal	Сигнал
 Signal lamp	Сигнальная лампа
 Signal range	Диапазон сигнала
 Signal type	Тип сигнала
@@ -927,6 +956,7 @@ Signed in with Cloudflare Access	Выполнен вход через Cloudflare
 Signed out	Выход выполнен
 Signing in…	Вход…
 Simulation	Симуляция
+Single wires	Отдельные провода
 Single-line	Однолинейный
 Single-line / multi-line	Однолинейная / многолинейная
 Single-line diagram	Однолинейная схема
@@ -947,6 +977,7 @@ Standard	Стандарт
 Standards	Стандарты
 Star source	Источник звезды
 Start	Начало
+Start at	Начать с
 Started	Начато
 State	Состояние
 Station	Станция
@@ -968,6 +999,7 @@ Suppliers	Поставщики
 Supply	Снабжение
 Supply system	Питающая сеть
 Swing frame	Поворотная рама
+Switched off	Отключённые
 Symbol	Символ
 Symbol key	Ключ символа
 Symbol: {}	Символ: {}
@@ -1153,6 +1185,7 @@ Wire number	Номер провода
 Wire numbering	Нумерация проводов
 Wired	Смонтирован
 Wires	Провода
+Wires of harnesses	Провода жгутов
 Wiring	Монтаж проводов
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Там выполняется работа, опасная в темноте: зона сохраняет в аварийном режиме десятую часть своей освещённости, не менее 15 lx
 Workflow bundles	Наборы схем

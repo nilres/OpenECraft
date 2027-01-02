@@ -77,6 +77,7 @@ CPU	CPU
 Cable	Kabel
 Cable clamp rail	Kabelaflastningsskinne
 Cable core	Kabelleder
+Cable cores	Kabelledere
 Cable definition	Kabeldefinition
 Cable duct	Kabelkanal
 Cable overview	Kabeloversigt
@@ -171,6 +172,7 @@ Controller	Controller
 Cooling	Køling
 Copper	Kobber
 Copper bars	Kobberskinner
+Copy	Kopiér
 Core	Leder
 Cores	Ledere
 Corner	Hjørne
@@ -192,6 +194,8 @@ Custom	Brugerdefineret
 Cut threads on the machine	Skær gevind på maskinen
 Cutout	Udskæring
 Cutouts	Udskæringer
+DC +	DC +
+DC -	DC -
 DCavg (%)	DCavg (%)
 DWG drawing	DWG-tegning
 DXF drawing	DXF-tegning
@@ -227,6 +231,7 @@ Device {}	Enhed {}
 Device {} already exists	Enheden {} findes allerede
 Devices	Enheder
 Diameter (mm)	Diameter (mm)
+Digits	Cifre
 Dimensions	Dimensioner
 Diode	Diode
 Direction	Retning
@@ -235,6 +240,7 @@ Discard changes	Kassér ændringerne
 Discard the unsaved changes of {}?	Vil du kassere de ikke-gemte ændringer af {}?
 Disconnector, main switch	Adskiller, hovedafbryder
 Display	Visning
+Do not show the numbers on the pages	Vis ikke numrene på siderne
 Document	Dokument
 Documentation	Dokumentation
 Documents	Dokumenter
@@ -308,6 +314,7 @@ Fluid device groups	Fluidenhedsgrupper
 Fluid netlist	Fluidnetliste
 Fluid power	Fluidteknik
 Format	Format
+Format (placeholders)	Format (pladsholdere)
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Projektformat, der siger, om blokken gælder, f.eks. project.name = \"Line 1\"; en blok, der ikke gælder, har ingen sider; tom: den gælder
 Forms and frames	Formularer og rammer
 Frame	Ramme
@@ -404,6 +411,7 @@ Key of the setting, e.g. project.warn_moved or warn_moved	Indstillingens nøgle,
 Kind	Type
 Label	Etiket
 Labeling scheme	Mærkningsskema
+Labels placed on a wire still show them	Etiketter placeret på en ledning viser dem stadig
 Language	Sprog
 Languages	Sprog
 Larger round holes are milled, mm	Større runde huller fræses, mm
@@ -519,7 +527,9 @@ Name of the plot, e.g. the cadastral parcel	Grundens navn, f.eks. matriklen
 Name of the point, e.g. a survey point	Punktets navn, f.eks. et målepunkt
 Name of the template	Skabelonens navn
 Name of the title block	Tegningshovedets navn
+Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Navne: letter (kendingsbogstaver), n (tæller), page, column og row (hvor hovedfunktionen står), forbundet med &
 Net	Net
+Neutral (N)	Nulleder (N)
 Never	Aldrig
 New	Ny
 New accessory list	Ny tilbehørsliste
@@ -554,6 +564,7 @@ No labeling scheme named {}	Intet mærkningsskema med navnet {}
 No layer {}	Intet lag {}
 No machine {}	Ingen maskine {}
 No macro named {}	Ingen makro med navnet {}
+No numbers for	Ingen numre for
 No observer {}	Ingen observatør {}
 No page named {}	Ingen side med navnet {}
 No page with id {}	Ingen side med id {}
@@ -596,6 +607,8 @@ No wire with id {}	Ingen ledning med id {}
 No workspace named {}	Der er intet arbejdsområde med navnet {}
 Nominal size	Nominel størrelse
 None	Ingen
+None chosen: all	Ingen valgt: alle
+None chosen: all; hoses and pipes stay	Ingen valgt: alle; slanger og rør bliver
 Not OK	Ikke OK
 Not a check scheme: {}	Ikke et kontrolskema: {}
 Not a language code: {}	Ikke en sprogkode: {}
@@ -622,15 +635,22 @@ Number of devices	Antal enheder
 Number of down conductors (0: as many as the class needs for the walls)	Antal nedledere (0: så mange som klassen kræver for væggene)
 Number the sections 1, 2, 3 … on every level first	Nummerér først afsnittene 1, 2, 3 … på hvert niveau
 Numbering schemes of the revision index	Nummereringsskemaer for revisionsindekset
+Numbering schemes of wires and devices	Nummereringsskemaer for ledninger og enheder
 Numbers the slots of the cards of a rack in the order of its table	Nummererer pladserne for kortene i et rack i den rækkefølge, de står i dets tabel
 OK	OK
 Object	Objekt
 Off	Fra
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Ældre versioner af OpenECraft, også kollegers, kan ikke åbne det konverterede projekt.
 On	Til
+One number per connection (shared by its wires)	Ét nummer pr. forbindelse (fælles for dens ledninger)
+One number per wire (between two connection points)	Ét nummer pr. ledning (mellem to tilslutningspunkter)
+Only at function definitions	Kun ved funktionsdefinitioner
 Only cables with a question mark in their tag get a number	Kun kabler med et spørgsmålstegn i mærkningen får et nummer
+Only conductors	Kun ledere
 Only rows containing this text	Kun rækker, der indeholder denne tekst
 Only the boxes this update scheme takes	Kun de bokse, som dette opdateringsskema tager
+Only the wires the filter of this scheme keeps are numbered, the others keep their numbers	Kun de ledninger, som skemaets filter beholder, nummereres; de andre beholder deres numre
+Only trades	Kun fag
 Only web and e-mail addresses (http, https, mailto) are links	Kun web- og e-mailadresser (http, https, mailto) er links
 Only {} connected	Kun {} tilsluttet
 Open	Åben
@@ -671,6 +691,7 @@ PV array	Solcelleanlæg
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Pakningsstørrelse
 Page	Side
+Page / column (3.4.1)	Side / kolonne (3.4.1)
 Page description	Sidebeskrivelse
 Page name	Sidenavn
 Page name as shown by list_pages	Sidenavn som vist af list_pages
@@ -702,11 +723,14 @@ Part numbers	Artikelnumre
 Part numbers that differ only in case	Artikelnumre, der kun adskiller sig ved store og små bogstaver
 Part picture	Artikelbillede
 Part {}	Artikel {}
+Part {} exists already	Artiklen {} findes allerede
 Partition	Skillevæg
 Parts	Artikler
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artikler (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Godkendt
 Password	Adgangskode
+Paste	Sæt ind
+Phase (L)	Faseleder (L)
 Phase sequence	Faserækkefølge
 Phases	Faser
 Phone	Telefon
@@ -719,6 +743,7 @@ Place	Plads
 Placed	Placeret
 Placement	Placering
 Placement scheme	Placeringsskema
+Placement schemes	Placeringsskemaer
 Plate on stand-offs	Plade på afstandsbolte
 Plate standoff	Pladeafstandsbolt
 Plinth	Sokkel
@@ -739,6 +764,7 @@ Position switch, proximity sensor	Positionsafbryder, nærhedsføler
 Position switches	Positionsafbrydere
 Potential	Potentiale
 Potential name	Potentialenavn
+Potential name (L1, +24V, otherwise counted)	Potentialenavn (L1, +24V, ellers nummereret)
 Potential overview	Potentialeoversigt
 Potentials	Potentialer
 Power	Effekt
@@ -780,6 +806,7 @@ Prospective fault current at the origin (kA)	Forventet fejlstrøm ved forsynings
 Protection	Beskyttelse
 Protective conductor (Ω)	Beskyttelsesleder (Ω)
 Protective device	Beskyttelsesenhed
+Protective earth (PE)	Beskyttelsesleder (PE)
 Protective measure	Beskyttelsesforanstaltning
 Pump	Pumpe
 Push button, switch	Trykknap, afbryder
@@ -896,6 +923,7 @@ Select a part in the tree or create a new one.	Vælg en artikel i træet, eller 
 Selection list	Valgliste
 Sensors, switches, pushbuttons	Sensorer, afbrydere, trykknapper
 Separator text	Skilletekst
+Sequential (1, 2, 3 …)	Fortløbende (1, 2, 3 …)
 Server	Server
 Service space	Serviceområde
 Settings	Indstillinger
@@ -915,6 +943,7 @@ Sign in with Cloudflare Access	Log ind med Cloudflare Access
 Sign in with Cloudflare Access in the web browser…	Login med Cloudflare Access i webbrowseren…
 Sign out	Log af
 Sign the report	Underskriv rapporten
+Signal	Signal
 Signal lamp	Signallampe
 Signal range	Signalområde
 Signal type	Signaltype
@@ -927,6 +956,7 @@ Signed in with Cloudflare Access	Logget ind med Cloudflare Access
 Signed out	Logget af
 Signing in…	Logger på…
 Simulation	Simulering
+Single wires	Enkeltledninger
 Single-line	Enstreget
 Single-line / multi-line	Enstreget / flerstreget
 Single-line diagram	Enstregsdiagram
@@ -947,6 +977,7 @@ Standard	Standard
 Standards	Standarder
 Star source	Stjernekilde
 Start	Start
+Start at	Start ved
 Started	Startet
 State	Tilstand
 Station	Station
@@ -968,6 +999,7 @@ Suppliers	Leverandører
 Supply	Forsyning
 Supply system	Forsyningsnet
 Swing frame	Svingramme
+Switched off	Slukket
 Symbol	Symbol
 Symbol key	Symbolnøgle
 Symbol: {}	Symbol: {}
@@ -1152,6 +1184,7 @@ Wire number	Ledningsnummer
 Wire numbering	Ledningsnummerering
 Wired	Trukket
 Wires	Ledninger
+Wires of harnesses	Ledninger i ledningsnet
 Wiring	Ledningsføring
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Der udføres arbejde, som er farligt i mørke: området bevarer en tiendedel af sin belysningsstyrke, mindst 15 lx, i nøddrift
 Workflow bundles	Skemapakker

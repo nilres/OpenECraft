@@ -2,7 +2,7 @@
 //! down to General. The project's own fields (`forms.frames`, `forms.title_blocks`, `forms.reports`,
 //! `forms.schemes`, `forms.report_defs`, `layout.macros`, `page_templates`, `plot_table`, `property_db.replacements`,
 //! `marking.schemes`, `integration.import_schemes`, `integration.export_profiles`, `numbering_schemes`, `comparison_schemes`, `scheme_bundles.bundles`,
-//! `component_classes`, `macro_update_schemes`, `member_numberings`, `parts_import_schemes`) are the items of General;
+//! `component_classes`, `macro_update_schemes`, `member_numberings`, `designation_schemes`, `parts_import_schemes`) are the items of General;
 //! [`Standards::libraries`] holds
 //! those of the other standards. Every lookup of an item of a kind a standard can hold
 //! ([`HELD`]) walks the list ([`Project::resolve_with`]): the kind's own list if it has one,
@@ -23,6 +23,7 @@ use super::graphics::PlotTable;
 use super::integration::{ExportProfile, ImportScheme};
 use super::comparison::ComparisonScheme;
 use super::macro_box::MacroUpdateScheme;
+use super::designation_schemes::DesignationScheme;
 use super::member_numbering::MemberNumbering;
 use super::parts_import_scheme::PartsImportScheme;
 use super::numbering_schemes::ItemScheme;
@@ -54,7 +55,7 @@ pub const GENERAL: &str = "general";
 pub const ONE: &str = "project";
 
 /// The kinds of library items, as `Project::library_keys` and the library files name them.
-pub const KINDS: [&str; 34] = [
+pub const KINDS: [&str; 35] = [
     "part",
     "symbol",
     "title_block",
@@ -88,6 +89,7 @@ pub const KINDS: [&str; 34] = [
     "workflow_bundle",
     "macro_update_scheme",
     "member_numbering",
+    "designation_scheme",
     "parts_import_scheme",
 ];
 
@@ -409,6 +411,12 @@ impl Item for WorkflowBundle {
 }
 
 impl Item for MacroUpdateScheme {
+    fn key(&self) -> Cow<'_, str> {
+        Cow::Borrowed(&self.name)
+    }
+}
+
+impl Item for DesignationScheme {
     fn key(&self) -> Cow<'_, str> {
         Cow::Borrowed(&self.name)
     }
@@ -736,6 +744,7 @@ held_kinds! {
     "workflow_bundle" workflow_bundle: Vec<WorkflowBundle> = |p| &p.scheme_bundles.bundles;
     "macro_update_scheme" macro_update_scheme: Vec<MacroUpdateScheme> = |p| &p.macro_update_schemes;
     "member_numbering" member_numbering: Vec<MemberNumbering> = |p| &p.member_numberings;
+    "designation_scheme" designation_scheme: Vec<DesignationScheme> = |p| &p.designation_schemes;
     "parts_import_scheme" parts_import_scheme: Vec<PartsImportScheme> = |p| &p.parts_import_schemes;
 }
 
@@ -858,6 +867,7 @@ impl Project {
             "property_scheme" => tr_fmt!("The property arrangement {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
             "check_scheme" => tr_fmt!("The check scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
             "symbol" => tr_fmt!("The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
+            "member_numbering" | "designation_scheme" => tr_fmt!("The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
             "member_numbering" => tr_fmt!("The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
             "parts_import_scheme" => tr_fmt!("The parts import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
             "component_class" => tr_fmt!("The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
@@ -1145,6 +1155,11 @@ impl Project {
     /// The update scheme `name` of macros of the project's standards.
     pub fn library_macro_update_scheme(&self, name: &str) -> Option<&MacroUpdateScheme> {
         self.resolve_with("macro_update_scheme", name, |s| s.macro_update_scheme.iter().find(|x| x.name == name))
+    }
+
+    /// The numbering scheme `name` of wires or devices of the project's standards.
+    pub fn library_designation_scheme(&self, name: &str) -> Option<&DesignationScheme> {
+        self.resolve_with("designation_scheme", name, |s| s.designation_scheme.iter().find(|x| x.name == name))
     }
 
     /// The numbering rule `name` of terminals and pins of the project's standards.

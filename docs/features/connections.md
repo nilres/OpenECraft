@@ -147,9 +147,14 @@ takes no core off the shield. The check of cable cores reports a name the cable 
 shield does not cover; `show_shield` with the same name adds the core.
 The cores of a cable are typed as designations separated by blanks (`BN BK GY GNYE`) or as a
 notation: `4x1.5` gives the cores 1 to 4 of 1.5 mm², `4G1.5` three cores and the protective conductor
-GNYE, `2x2x0.5` two pairs, `3x14 AWG` a size in AWG, and `4G` the cores alone. The wires stay on the
+GNYE, `2x2x0.5` two twisted pairs, `3x14 AWG` a size in AWG, and `4G` the cores alone. The wires stay on the
 cores at their place. Enter or leaving the field takes the cores; a notation that gives no cable
 (`3x120+70`, `0x1.5`) is refused with the reason. `add_cable` and `set_cable` take the same in `cores`.
+
+**Core pairs** in the context menu of a cable in the cable navigator says which cores are twisted with each other: in pairs or in star quads, in the order of the
+cores, without the protective conductor. Entering the cores as `2x2x0.5` does it too, and so does a cable part whose data names them
+(`Core pairs: 1 1 2 2`). The property *Core pairs* of the cable takes any other division. Each core shows its pair in the
+navigator, and the check `cable_cores` reports a pair with a single core.
 
 *Extra length of field cables* in the properties of a device adds its length to every field cable that ends at the device, once per
 end, e.g. for the way inside a machine from the last node to the motor. It comes on top of the reserve and the length inside an enclosure
@@ -525,6 +530,23 @@ numbering gets a *Format* scheme with placeholders (`{page}`, `{column}`, `{row}
 value of the rest), counter digits and step, and potential kinds that get no number
 (e.g. PE). Commands: `renumber_devices`, `renumber_pages`, `set_wire_numbering`.
 
+**Filters of the wire numbering** say which connections get a number: none of chosen potential kinds, only those of
+chosen trades (electrical engineering, fluid power, process engineering), only those at a function with one of the
+chosen function definitions, only those carried by single wires, cable cores or wires of harnesses. A connection that
+is left out loses an automatic number; one set by hand stays. *Do not show the numbers on the pages* keeps the numbers
+in the lists only; labels placed on a wire still show them. `set_wire_numbering` takes `skip_kinds`, `trades`,
+`functions`, `conductors` and `hidden`.
+
+**Numbering schemes of wires and devices** keep these settings by a name: *Save scheme* in the wire numbering and in
+*Device tags…* stores what the project numbers by now, and the list beside it takes a scheme. The project numbers by a
+copy, so a scheme changed later changes nothing until it is taken again; numbers and tags that exist stay until the
+next run. A scheme holds the wire numbering, the tags of new devices with their formats per identifying letter, or
+both. The pane *Schemes* edits, copies, exports and imports schemes; a scheme imported into another project numbers
+the same way. They are library items: a standard of the project can bring them. A scheme can also hold a filter alone:
+chosen beside *Number wires* (`renumber_wires --filter Control`), it limits that run, and all other connections keep
+their numbers. Commands: `list_designation_schemes`, `set_designation_scheme`, `use_designation_scheme`, `export_designation_scheme`,
+`import_designation_scheme`.
+
 The device numbering takes all devices, those on the current page, the devices selected on the page or
 those of a structure with everything below it (`=A1` also takes the devices of `=A1.P2`). *Only tags with
 a question mark* numbers the devices to be numbered later (`-K1?`) and leaves all others. *One counter for
@@ -551,3 +573,10 @@ numbering…* starts from the same format and brings the tags in line with their
 again. Numbers once given are not given again unless *Fill the gaps of deleted devices*
 is chosen; every tag given automatically is marked in the history. Commands:
 `device_tags`, `next_device_tag`.
+
+*When a symbol is placed* chooses between a number, a tag to be numbered later (`-K1?`, no number is used
+up) and no tag. Without a tag a device and its contacts stay unnamed; terminals, plugs, PLC cards, device
+boxes and placed parts always get one, and so does a symbol whose tag was typed. *Device numbering…* with
+*Devices without a tag too* numbers the main functions without a tag on the schematic pages; contacts
+without one keep none, as their device is not known. Until then the check `open_tags` names these
+devices. Commands: `device_tags` with `insertion`, `renumber_devices` with `untagged`.
