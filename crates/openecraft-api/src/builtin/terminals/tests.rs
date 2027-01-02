@@ -1203,7 +1203,9 @@ fn an_accessory_stands_beside_a_terminal_on_no_page_yet() {
     let at = shown.iter().position(|e| e == "+GEN.TB-END").unwrap();
     assert_eq!(shown[at - 1], "2", "{shown:?}");
     let id = strips::all_terminals(s.project().unwrap(), "-X90")[1].id;
-    run(&mut s, "place_unplaced_function", json!({ "id": id, "page": "1", "x": 100, "y": 100 })).unwrap();
+    let page = strips::terminals(s.project().unwrap(), "-X1")[0].page + 1;
+    run(&mut s, "place_unplaced_function", json!({ "id": id, "page": page.to_string(), "x": 100, "y": 100 })).unwrap();
+    assert_eq!(strips::terminals(s.project().unwrap(), "-X90").len(), 1);
     let strip = run(&mut s, "get_strip", json!({ "strip": "-X90" })).unwrap();
     assert_eq!(strip["accessories"][0]["terminal"], "2");
 }
