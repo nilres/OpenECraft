@@ -852,6 +852,7 @@ Lists the views (navigators and lists of objects, built-in, of plugins and of th
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Felsorolja, mit mozgat az áramkör a szimulációban: a projekt mozgásait és a fluidterv hengereihez létrehozottakat, az őket mozgató készülékekkel és a helyzetkapcsolóikkal
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Felsorolja, mit tud a világításszámítás a helyiségekről: használat, előírt megvilágítás (lx), egyenletesség, munkasík, reflexiós tényezők, és a lámpatestek a helyiség alaprajzán lévő helyükkel (x, z mm-ben), a padló feletti magassággal, fényárammal (lm), teljesítménnyel (W) és a fényeloszlásuk eredetével (file, flux: csak a fényáram ismert, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Felsorolja, hol jelenik meg egy készülék: szimbólumai az oldalakon és elemei a szekrényelrendezésben, mindegyik az ábrázolástípusával (multi_line, single_line, overview, panel_2d, layout_3d …)
+Lists where a user property is used: the objects with a value of it, and the formats, library items, settings and revisions that name it	Felsorolja, hol használatos egy felhasználói tulajdonság: az értékével rendelkező objektumokat, valamint az azt megnevező formátumokat, könyvtári elemeket, beállításokat és revíziókat
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Felsorolja, hová illik egy tartozék a szekrényben: a mérő- vagy elosztószekrény szabad mezői (Fields és Rows alkatrészadat), oldalfalainak szabad nyílásai a szekrényeket összekötő kerethez (Opening és Side openings alkatrészadat), annak a szekrénynek az oldalai, amelynek tartozéka, az eszközök, amelyek alkatrészéhez illik
 Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	Felsorolja, hol van az egyes potenciál a rajzon: a potenciálszimbólumait és megszakítási pontjait a kereszthivatkozásaikkal, az oldalait és a vezetékeit
 Load losses of the transformer in W (0: typical)	A transzformátor rövidzárási veszteségei W-ban (0: tipikus)
@@ -896,6 +897,7 @@ Manufacturing package (CNC programs, JSON)	Gyártási csomag (CNC-programok, JSO
 Markers, comma separated: device, terminal, wire, cable (empty: all)	Jelölők, vesszővel elválasztva: device, terminal, wire, cable (üres: mind)
 Marks a panel item as mounted or as a problem, or as open again	Egy elrendezési elemet felszereltként, problémásként vagy ismét nyitottként jelöl meg
 Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	Egy fektetett vezetéket bekötöttként, egyik végén bekötöttként, zároltként, problémásként vagy ismét nyitottként jelöl meg; a vezetéket a két vége adja meg
+Marks a user property as deprecated: its values stay and show, but it is no longer offered for new use	Elavultnak jelöl egy felhasználói tulajdonságot: értékei megmaradnak és látszanak, de új használatra már nem kínálja fel
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Anyag: galvanised_steel, stainless_steel, copper, copper_bonded_steel vagy aluminium
 Maximum fill of a carrier in percent	Kábeltartó maximális telítettsége százalékban
 Maximum operating pressure in bar	Maximális üzemi nyomás bar-ban
@@ -1398,7 +1400,7 @@ Removes a routing path or reservation	Eltávolít egy fektetési utat vagy fogla
 Removes a segment with everything below it	Eltávolít egy szegmenst mindazzal együtt, ami alatta van
 Removes a station; its cards stay unassigned, its bus connections are removed	Eltávolít egy állomást; a kártyái hozzárendelés nélkül maradnak, a buszkapcsolatai törlődnek
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Eltávolítja egy készülék szimbólumát. Ha az a funkciója adatait hordozza, egy további elhelyezés veszi át azokat; a főfunkció egyetlen elhelyezése nem távolítható el (a delete_device törli a készüléket). Készüléket a szekrényelrendezésből is eltávolít
-Removes a user property with all its values and placements	Eltávolít egy felhasználói tulajdonságot az összes értékével és elhelyezésével együtt
+Removes a user property that nothing uses; one in use is refused, see find_property_uses	Eltávolít egy felhasználói tulajdonságot, amelyet semmi sem használ; a használatban lévőt elutasítja, lásd find_property_uses
 Removes all position numbers of the bill of materials; the report counts its lines again	Eltávolítja az anyagjegyzék összes pozíciószámát; a jelentés újra a sorait számolja
 Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	Makródobozokat távolít el; elemeik az oldalakon maradnak, és már nem követik a makrót. Adjon meg egy dobozt, egy makró nevét vagy az összeset. A generált, kiadott és zárolt oldalak dobozai megmaradnak
 Removes the bus connection of a port	Eltávolítja egy port buszkapcsolatát
@@ -1408,6 +1410,7 @@ Removes the machine from the project	Eltávolítja a gépet a projektből
 Removes the mounting marks of panel items that no longer exist	Eltávolítja a már nem létező elrendezési elemek szerelési jelöléseit
 Removes the project's value, so the setting resolves from the level above	Eltávolítja a projekt értékét, így a beállítás a fölötte lévő szintről származik
 Removes the rule	Eltávolítja a szabályt
+Removes the user properties that nothing in the project uses. Only lists them unless dry_run is false	Eltávolítja azokat a felhasználói tulajdonságokat, amelyeket a projektben semmi sem használ. Csak felsorolja őket, hacsak a dry_run nem false
 Removes the wiring marks of wires that no longer exist	Eltávolítja a már nem létező vezetékek huzalozási jelöléseit
 Rename the levels below it too (A1.1 with A1), the default; false: they stay	Az alsóbb szinteket is átnevezi (A1.1 az A1-gyel együtt), ez az alapértelmezés; false: maradnak
 Renames a device with all its functions	Átnevez egy készüléket az összes funkciójával együtt
@@ -1951,6 +1954,7 @@ Unknown table: {}	Ismeretlen táblázat: {}
 Unknown termination: {}	Ismeretlen lezárás: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Ismeretlen szövegmező: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable vagy cable_definition)
 Unknown units: {} (mm, in or fraction)	Ismeretlen mértékegység: {} (mm, in vagy fraction)
+Unknown usage {}: use used, unused or deprecated	Ismeretlen használat: {}; adjon meg used, unused vagy deprecated értéket
 Unknown value for per: {} (connection or wire)	Ismeretlen per érték: {} (connection vagy wire)
 Unknown vertical anchor: {}	Ismeretlen függőleges horgony: {}
 Unknown way of opening: {}	Ismeretlen nyitási mód: {}
@@ -2050,6 +2054,7 @@ drawn (default): the length given; free: that of the free space it is in; neighb
 dx and dy are both 0: the functions would lie on each other	dx és dy egyaránt 0: a funkciók egymáson lennének
 error, warning, info, off, or default to take the change back	error, warning, info, off, vagy default a módosítás visszavonásához
 false takes the acceptance back (default true)	false visszavonja az elfogadást (alapértelmezés: true)
+false takes the mark back (default: true)	false visszavonja a jelölést (alapérték: true)
 foundation, ring or rod	foundation, ring vagy rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted vagy middle_wall_mounted_covered
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker vagy other
@@ -2095,6 +2100,7 @@ too long	túl hosszú
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (alapértelmezett), ladder, trunking, conduit, drag_chain, buried vagy free
 true: delete the pages and objects of the option too; it has to be switched off	true: az opció oldalait és objektumait is törli; az opciónak kikapcsolva kell lennie
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: mindkét szöveg elforgatása a függőleges pont vezetője mentén (auto oldalt igényel, eldobja a kézzel elhelyezett szövegeket); false: ismét vízszintes
+used, unused or deprecated: only these user properties, each with the number of places that use it	used, unused vagy deprecated: csak ezek a felhasználói tulajdonságok, mindegyik az azt használó helyek számával
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit vagy other
 wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired, from vagy to (ez a vég be van kötve), locked (egyelőre nem kell bekötni), unlocked, problem vagy open
 x of the foot of the rod in the floor plan of the building, mm	A rúd talppontjának x koordinátája az épület alaprajzán, mm
@@ -2120,6 +2126,7 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {} is already placed in enclosure {}: change its position with set_panel_item	{} már el van helyezve a(z) {} szekrényben: a helyzetét a set_panel_item paranccsal módosítsa
 {} is ambiguous: use #id:pin	{} nem egyértelmű: használja a #id:pin formát
 {} is an enclosure already	A(z) {} már szekrény
+{} is in use and cannot be removed. Number of places: {} ({})	{} használatban van, nem távolítható el. Helyek száma: {} ({})
 {} is no EPLAN variant of part {} and no symbol of the project	{} nem EPLAN-változata a(z) {} alkatrésznek, és nem is a projekt szimbóluma
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} nem olyan könyvtárelem, amely eltér a törzskönyvtártól (a nevek <kind>:<key> alakúak, ahogy a próbafutás felsorolja)
 {} is no pair from>to of representation types	{} nem ábrázolástípusok honnan>hova párja

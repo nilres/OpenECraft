@@ -889,7 +889,7 @@ Delete string	Удалить цепочку
 Delete template	Удалить шаблон
 Delete the group	Удалить группу
 Delete the layer; its items move to the default layer	Удалить слой; его объекты переносятся на слой по умолчанию
-Delete the property and all its values	Удалить свойство со всеми значениями
+Delete the property	Удалить свойство
 Delete the segment	Удалить сегмент
 Delete the symbol {}?	Удалить символ {}?
 Delete this view	Удалить этот вид
@@ -906,6 +906,7 @@ Deletes the report blocks at and below this level with the pages they generated	
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Удаляет выбранные устройства из всего проекта: их функции на всех страницах, их места в компоновке шкафа и в 3D-виде, их данные устройства; выбранная клемма удаляется отдельно
 Deletes this copy of your changes for good	Окончательно удаляет эту копию ваших изменений
 Demo and example projects	Демонстрационный проект и примеры проектов
+Deprecated	Устарело
 Depth / mounted at	Глубина / монтаж на
 Depth below the ground	Глубина под землёй
 Depth from / to	Глубина от / до
@@ -1173,6 +1174,7 @@ Every part of the project with its quantity and devices, by manufacturer, produc
 Every project without a value of its own takes this one	Каждый проект без собственного значения берёт это
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Каждый запуск начинается без проекта: последние проекты, демонстрационный проект и примеры и учебник
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Каждый инструмент — это панель: перетащите её вкладку рядом с листом, к навигаторам или наружу как окно.
+Every user property is in use	Все пользовательские свойства используются
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Каждый провод между двумя точками подключения получает собственный номер, например для заранее нарезанных проводов: соединение от A через B к C получает два.
 Everything	Всё
 Everything solid	Всё непрозрачное
@@ -1259,6 +1261,7 @@ Find and replace in the whole project	Найти и заменить во всё
 Find results	Результаты поиска
 Find similar enclosures	Найти похожие корпуса
 Find unused library items	Найти неиспользуемые элементы библиотеки
+Find where used	Найти использования
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Ищет элементы Vault для изделий проекта по номеру элемента или свойству Part Number и показывает изменения ID позиции, ревизии и состояния жизненного цикла для проверки
 Find…	Найти…
 Fine	Точное
@@ -2183,6 +2186,7 @@ Not counted, cables without a weight or a route: {}	Не учтены, кабе�
 Not counted, single wires: {} ({} m routed)	Не учтены, одиночные провода: {} ({} м проложено)
 Not declared	Не указана
 Not every setting of the settings files of this computer could be read	Не все настройки из файлов настроек этого компьютера удалось прочитать
+Not for new use	Не для нового использования
 Not found: {}	Не найдено: {}
 Not imported, as a standard of the project has them: {}	Не импортировано, так как они есть в стандарте проекта: {}
 Not imported, as the project has newer revisions of them: {}	Не импортировано, так как в проекте есть их более новые ревизии: {}
@@ -2220,6 +2224,7 @@ Nothing to send: the target has every library item of the project as it is.	Не
 Nothing to show	Нет данных для отображения
 Nothing to show.	Нечего показать.
 Nothing to show: the other sections are hidden.	Нечего показать: остальные разделы скрыты.
+Nothing uses it	Нигде не используется
 Nothing was taken over	Ничего не перенято
 Number by rule…	Нумеровать по правилу…
 Number cables	Пронумеровать кабели
@@ -2230,6 +2235,7 @@ Number devices	Пронумеровать устройства
 Number of points	Количество точек
 Number of recently used entries	Число недавно использованных записей
 Number of rungs	Число ступеней
+Number of uses	Число использований
 Number pins	Нумеровать контакты
 Number prefix	Префикс номера
 Number terminals	Нумеровать клеммы
@@ -2570,7 +2576,6 @@ Placeholders like {MOTOR} in tags, texts and function texts are filled in when i
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Заполнители: {n} счётчик (отдельно для каждого значения остального текста), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Без {n} соединения с одинаковым текстом получают общий номер.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Заполнители: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement options	Параметры размещения
-Placement schemes	Схемы размещения
 Placements: {} of {} checked	Размещения: отмечено {} из {}
 Places	Места
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Размещает сразу все устройства списка, каждое рядом с предыдущим. Ctrl+щелчок или Shift+щелчок в списке выбирает некоторые из них.
@@ -2689,7 +2694,6 @@ Property definitions	Определения свойств
 Property definitions, function definitions, placement schemes and the values of all objects	Определения свойств, определения функций, схемы размещения и значения всех объектов
 Property groups	Группы свойств
 Property placement	Размещение свойств
-Property removed with {} values	Свойство удалено, значений: {}
 Protection {} added	Защита {} добавлена
 Protections	Защита
 Protective conductor (PE)	Защитный проводник (PE)
@@ -2823,6 +2827,7 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Удаляет монтажную плоскость со всем, что на ней смонтировано
 Removes the option; its content stays in the project	Удаляет опцию; её содержимое остаётся в проекте
 Removes the section; its objects stay in the option	Удаляет раздел; его объекты остаются в опции
+Removes the user properties nothing in the project uses, in one undo step: {}	Удаляет одним шагом отмены пользовательские свойства, которые ничто в проекте не использует: {}
 Rename	Переименовать
 Rename device	Переименовать устройство
 Rename devices	Переименовать устройства
@@ -3413,7 +3418,6 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Повернуть поворотные рамы из открытого шкафа или обратно: всё, что смонтировано на раме, поворачивается с ней, её провода — до петли
 Switch off the check \"{}\"	Отключить проверку «{}»
 Switch the option on	Включить опцию
-Switched off	Отключённые
 Switched off for this installation ({})	Отключено для этой установки ({})
 Switched off on this computer ({})	Отключено на этом компьютере ({})
 Switched on	Включённые
@@ -3653,6 +3657,7 @@ The next click or typed point becomes the base point of this page: the status ba
 The number at the end of the tag is counted on	Номер в конце обозначения считается дальше
 The object belongs to option {}, which is switched off.	Объект относится к опции {}, которая отключена.
 The object has changed in the meantime	Объект тем временем изменился
+The objects with a value of it, and the formats, library items, settings and revisions that name it	Объекты с его значением, а также форматы, элементы библиотеки, настройки и ревизии, где оно названо
 The open project already has your version	Открытый проект уже содержит вашу версию
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	В открытом проекте есть изменения, ещё не сохранённые на сервере проектов. Вас спросят, сохранить ли их сначала; в копию входят только сохранённые изменения.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Открытый проект — локальная копия восстановления этого проекта. Его изменений нет на сервере проектов, и в копию они не входят.
@@ -3742,6 +3747,7 @@ The project's own title blocks and report schemes	Собственные осн�
 The properties of the open project; changing them locks the project data	Свойства открытого проекта; их изменение блокирует данные проекта
 The properties of the selection in a window beside the page	Свойства выделенного в окне рядом с листом
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Тем временем свойства были изменены на сервере проектов. Перезагрузка покажет их; введённое вами будет заменено.
+The property is in use; Find where used lists the places	Свойство используется; «Найти использования» показывает места
 The quantity of every device as a table to edit in a spreadsheet and import again	Количество для каждого устройства в виде таблицы для изменения в электронной таблице и повторного импорта
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Рейка или монтажное основание; его принадлежности — крюки, зажимы и балласт
 The recalculation keeps frozen routes as long as they are still possible	При пересчёте зафиксированные трассы сохраняются, пока это возможно
@@ -3815,6 +3821,7 @@ The unified glare rating (UGR) of the luminaires at the seat where they glare mo
 The unified glare rating (UGR) of the luminaires the observer sees, as new	Унифицированная оценка блескости (UGR) светильников, которые видит наблюдатель, как новая
 The update failed	Не удалось выполнить обновление
 The values are texts in the source language: the dictionary translates them and the missing words list them	Значения — тексты на исходном языке: словарь переводит их, а список недостающих слов показывает их
+The values stay and show; the property is no longer offered where it has none	Значения остаются и показываются; там, где значения нет, свойство больше не предлагается
 The vertical wire	Вертикальный провод
 The view keeps its angle, zoom and place while you go from one to the next	Вид сохраняет угол, масштаб и место при переходе от одного к следующему
 The web version is updated on its server.	Веб-версия обновляется на своём сервере.
@@ -3973,12 +3980,14 @@ Use main terminals	Использовать главные клеммы
 Use schemes	Использовать схемы
 Use the project's list	Использовать список проекта
 Use the title bar of the system	Использовать заголовок окна системы
+Used and unused	Используемые и неиспользуемые
 Used by {} pages	Используется листами: {}
 Used on {} of {} pages	Используется на {} из {} листов
 User / group	Пользователь / группа
 User defined property	Пользовательское свойство
 User names, separated by commas	Имена пользователей через запятую
 User setting: the page of the target in projects created with New project	Настройка пользователя: страница цели в проектах, созданных командой Новый проект
+Uses of the properties	Использование свойств
 Value sets	Наборы значений
 Values (KEY=value; …)	Значения (KEY=значение; …)
 Values separated by commas	Значения через запятую
@@ -4065,6 +4074,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Где в 3D-виде щёлкнули по крыше
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Откуда берётся структура устройства: аспекты, равные структуре вокруг символа, наследуются и меняются при перемещении в рамку структуры или из неё; остальные аспекты принадлежат устройству и сохраняются.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Где провод начинается и заканчивается: точка подключения из данных изделия, точка, созданная из шаблона функций, или центр устройства, если ни одна точка подключения не подходит
+Where {} is used	Где используется {}
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Начинаются ли столбцы заново на каждой странице или продолжаются по страницам проекта или одной структуры
 Which representation types refer to each other	Какие типы представления ссылаются друг на друга
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Пока инструмент ждёт точку: введите её в мм как x y от базовой точки, @dx dy или @длина<угол от последней точки либо !x y на странице; действует как щелчок
@@ -4310,6 +4320,7 @@ x {}, z {}	x {}, z {}
 {} (copy {})	{} (копия {})
 {} (copy)	{} (копия)
 {} (default)	{} (по умолчанию)
+{} (deprecated)	{} (устарело)
 {} (first column)	{} (первый столбец)
 {} (fixed page from another project)	{} (фиксированная страница из другого проекта)
 {} (in development)	{} (в разработке)
@@ -4424,6 +4435,7 @@ x {}, z {}	x {}, z {}
 {} h, at most {} h	{} h, не более {} h
 {} has no function with a symbol; assign it to a device in its properties	У {} нет функции с символом; назначьте его устройству в свойствах устройства
 {} has no page to copy the objects onto.	В {} нет листа, на который можно скопировать объекты.
+{} has no place on a page	{} не размещено ни на одной странице
 {} has tripped at {} A	{}: срабатывание при {} A
 {} has unsaved changes. Discard them?	В {} есть несохранённые изменения. Отменить их?
 {} identifiers changed, on {} pages and devices	Изменено идентификаторов: {}, на листах и устройствах: {}

@@ -841,6 +841,7 @@ Lists the views (navigators and lists of objects, built-in, of plugins and of th
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	시뮬레이션에서 회로가 움직이는 대상을 나열합니다: 프로젝트의 모션과 유체 회로도의 실린더용으로 만들어진 모션, 이를 움직이는 장치 및 위치 스위치
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	조명 계산이 방에 대해 아는 것을 나열합니다: 용도, 요구 조도(lx), 균제도, 작업면, 반사율, 그리고 조명기구와 방 평면도에서의 위치(x, z, mm), 바닥에서의 높이, 광속(lm), 전력(W), 배광의 출처(file, flux: 광속만 알려짐, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	장치가 나타나는 위치를 나열합니다. 페이지의 심볼과 패널 레이아웃의 항목을 각각 표현 유형과 함께 보여 줍니다 (multi_line, single_line, overview, panel_2d, layout_3d …)
+Lists where a user property is used: the objects with a value of it, and the formats, library items, settings and revisions that name it	사용자 속성이 사용되는 위치를 나열합니다: 그 값을 가진 개체와 그것을 참조하는 형식, 라이브러리 항목, 설정 및 리비전
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	부속 부품이 외함에서 맞는 위치를 나열합니다: 계량기함 또는 분전반의 빈 열(부품 데이터 Fields 및 Rows), 외함을 연결하는 프레임용 측벽의 빈 개구부(부품 데이터 Opening 및 Side openings), 그것이 부속품인 외함의 면, 그 부품에 맞는 장치
 Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	각 전위가 도면의 어디에 있는지 나열합니다: 전위 기호와 중단점 및 상호 참조, 페이지, 전선
 Load losses of the transformer in W (0: typical)	변압기의 부하 손실(W, 0: 일반값)
@@ -885,6 +886,7 @@ Manufacturing package (CNC programs, JSON)	제조 패키지(CNC 프로그램, JS
 Markers, comma separated: device, terminal, wire, cable (empty: all)	마커(쉼표로 구분): device, terminal, wire, cable(비워 두면 모두)
 Marks a panel item as mounted or as a problem, or as open again	패널 항목을 장착됨, 문제 또는 다시 미완료로 표시합니다
 Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	배선 경로가 지정된 전선을 배선 완료, 한쪽 끝만 연결됨, 잠김, 문제 또는 다시 미완료로 표시합니다. 전선은 양쪽 끝으로 지정합니다
+Marks a user property as deprecated: its values stay and show, but it is no longer offered for new use	사용자 속성을 사용 중단으로 표시합니다: 값은 남아 표시되지만 새로 사용할 때는 더 이상 제공되지 않습니다
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	재질: galvanised_steel, stainless_steel, copper, copper_bonded_steel 또는 aluminium
 Maximum fill of a carrier in percent	케이블 지지대의 최대 충전율(%)
 Maximum operating pressure in bar	최대 작동 압력(bar)
@@ -1380,7 +1382,7 @@ Removes a routing path or reservation	배선 경로 또는 예약을 제거합�
 Removes a segment with everything below it	세그먼트와 그 아래의 모든 항목을 제거합니다
 Removes a station; its cards stay unassigned, its bus connections are removed	스테이션을 제거합니다. 해당 카드는 지정되지 않은 상태로 남고 버스 연결은 제거됩니다
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	장치의 심볼을 제거합니다. 심볼이 기능의 데이터를 가지고 있으면 추가 배치가 데이터를 넘겨받습니다. 주 기능의 유일한 배치는 제거되지 않습니다(delete_device는 장치를 삭제합니다). 패널 레이아웃에서 장치를 제거할 수도 있습니다
-Removes a user property with all its values and placements	사용자 속성을 모든 값 및 배치와 함께 제거합니다
+Removes a user property that nothing uses; one in use is refused, see find_property_uses	아무것도 사용하지 않는 사용자 속성을 제거합니다. 사용 중인 것은 거부됩니다. find_property_uses 참조
 Removes all position numbers of the bill of materials; the report counts its lines again	자재 명세서의 모든 위치 번호를 제거합니다. 보고서는 다시 줄을 셉니다
 Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	매크로 박스를 제거합니다. 항목은 페이지에 남고 더 이상 매크로를 따르지 않습니다. 박스 하나, 매크로 이름 또는 전체를 지정하세요. 생성된 페이지, 릴리스된 페이지, 잠긴 페이지의 박스는 유지됩니다
 Removes the bus connection of a port	포트의 버스 연결을 제거합니다
@@ -1390,6 +1392,7 @@ Removes the machine from the project	프로젝트에서 기계를 제거합니�
 Removes the mounting marks of panel items that no longer exist	더 이상 없는 패널 항목의 장착 표시를 제거합니다
 Removes the project's value, so the setting resolves from the level above	프로젝트의 값을 제거하여 설정이 위 수준에서 정해지게 합니다
 Removes the rule	규칙을 제거합니다
+Removes the user properties that nothing in the project uses. Only lists them unless dry_run is false	프로젝트에서 아무것도 사용하지 않는 사용자 속성을 제거합니다. dry_run이 false가 아니면 나열만 합니다
 Removes the wiring marks of wires that no longer exist	더 이상 없는 전선의 배선 작업 표시를 제거합니다
 Rename the levels below it too (A1.1 with A1), the default; false: they stay	하위 레벨의 이름도 바꿉니다(A1과 함께 A1.1). 기본값입니다. false: 그대로 둡니다
 Renames a device with all its functions	장치의 이름을 모든 기능과 함께 변경합니다
@@ -1926,6 +1929,7 @@ Unknown table: {}	알 수 없는 표: {}
 Unknown termination: {}	알 수 없는 마감 방식: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	알 수 없는 텍스트 필드: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable 또는 cable_definition)
 Unknown units: {} (mm, in or fraction)	알 수 없는 단위: {}(mm, in 또는 fraction)
+Unknown usage {}: use used, unused or deprecated	알 수 없는 사용 상태 {}: used, unused 또는 deprecated를 사용하십시오
 Unknown value for per: {} (connection or wire)	per의 알 수 없는 값: {} (connection 또는 wire)
 Unknown vertical anchor: {}	알 수 없는 세로 앵커: {}
 Unknown way of opening: {}	알 수 없는 열림 방식: {}
@@ -2025,6 +2029,7 @@ drawn (default): the length given; free: that of the free space it is in; neighb
 dx and dy are both 0: the functions would lie on each other	dx와 dy가 모두 0입니다: 기능이 서로 겹칩니다
 error, warning, info, off, or default to take the change back	error, warning, info, off 또는 변경을 되돌리려면 default
 false takes the acceptance back (default true)	false이면 승인을 취소합니다(기본값 true)
+false takes the mark back (default: true)	false이면 표시를 해제합니다(기본값: true)
 foundation, ring or rod	foundation, ring 또는 rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted 또는 middle_wall_mounted_covered
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker 또는 other
@@ -2070,6 +2075,7 @@ too long	너무 김
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray(기본값), ladder, trunking, conduit, drag_chain, buried 또는 free
 true: delete the pages and objects of the option too; it has to be switched off	true: 옵션의 페이지와 개체도 삭제합니다. 옵션이 꺼져 있어야 합니다
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: 수직 점의 도체를 따라 두 텍스트를 회전 (측면이 auto여야 하며 수동 배치 텍스트는 삭제). false: 다시 수평
+used, unused or deprecated: only these user properties, each with the number of places that use it	used, unused 또는 deprecated: 이 사용자 속성만, 각각 사용하는 위치의 수와 함께
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit 또는 other
 wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired, from 또는 to (이 끝이 연결됨), locked (지금은 배선하지 않음), unlocked, problem 또는 open
 x of the foot of the rod in the floor plan of the building, mm	건물 평면도에서 피뢰침 밑동의 x, mm
@@ -2094,6 +2100,7 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {} is already placed in enclosure {}: change its position with set_panel_item	{}은(는) 이미 외함 {}에 배치되어 있습니다: set_panel_item으로 위치를 변경하세요
 {} is ambiguous: use #id:pin	{}이(가) 모호합니다. #id:pin을 사용하세요
 {} is an enclosure already	{}은(는) 이미 외함입니다
+{} is in use and cannot be removed. Number of places: {} ({})	{}은(는) 사용 중이므로 제거할 수 없습니다. 위치 수: {} ({})
 {} is no EPLAN variant of part {} and no symbol of the project	{}은(는) 부품 {}의 EPLAN 변형도 프로젝트 기호도 아닙니다
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{}은(는) 마스터 라이브러리와 다른 라이브러리 항목이 아닙니다 (이름은 dry_run이 나열하는 <kind>:<key>)
 {} is no pair from>to of representation types	{}은(는) 표현 유형의 출발>도착 쌍이 아닙니다

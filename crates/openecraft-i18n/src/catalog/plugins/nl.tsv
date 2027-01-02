@@ -853,6 +853,7 @@ Lists the views (navigators and lists of objects, built-in, of plugins and of th
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Toont wat de schakeling in de simulatie beweegt: de bewegingen van het project en de bewegingen die voor de cilinders van het fluïdschema zijn aangemaakt, met de apparaten die ze bewegen en hun positieschakelaars
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Somt op wat de verlichtingsberekening van de ruimtes weet: gebruik, vereiste verlichtingssterkte (lx), gelijkmatigheid, werkvlak, reflectiefactoren en de armaturen met hun plaats in de plattegrond van de ruimte (x, z in mm), hoogte boven de vloer, lichtstroom (lm), vermogen (W) en waar hun lichtverdeling vandaan komt (file, flux: alleen de lichtstroom is bekend, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Toont waar een apparaat voorkomt: zijn symbolen op pagina's en zijn elementen in de kastopbouw, elk met zijn weergavetype (multi_line, single_line, overview, panel_2d, layout_3d …)
+Lists where a user property is used: the objects with a value of it, and the formats, library items, settings and revisions that name it	Toont waar een gebruikerseigenschap wordt gebruikt: de objecten met een waarde ervan, en de formaten, bibliotheekitems, instellingen en revisies die haar noemen
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Geeft aan waar een toebehorenartikel in een behuizing past: de vrije velden van een meter- of verdeelkast (artikelgegevens Fields en Rows), de vrije openingen in de zijwanden voor een frame dat behuizingen verbindt (artikelgegevens Opening en Side openings), de zijden van de behuizing waarvan het toebehoren is, de apparaten bij wier artikel het past
 Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	Geeft aan waar elke potentiaal in de tekening staat: haar potentiaalsymbolen en onderbrekingspunten met hun kruisverwijzingen, haar pagina's en haar draden
 Load losses of the transformer in W (0: typical)	Kortsluitverliezen van de transformator in W (0: typisch)
@@ -897,6 +898,7 @@ Manufacturing package (CNC programs, JSON)	Productiepakket (CNC-programma's, JSO
 Markers, comma separated: device, terminal, wire, cable (empty: all)	Markeringen, gescheiden door komma's: device, terminal, wire, cable (leeg: alle)
 Marks a panel item as mounted or as a problem, or as open again	Markeert een element als gemonteerd of als probleem, of weer als open
 Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	Markeert een gerouteerde draad als bedraad, aan één uiteinde aangesloten, vergrendeld of als probleem, of weer als open; de draad wordt opgegeven met zijn twee uiteinden
+Marks a user property as deprecated: its values stay and show, but it is no longer offered for new use	Markeert een gebruikerseigenschap als verouderd: haar waarden blijven en worden getoond, maar ze wordt niet meer aangeboden voor nieuw gebruik
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Materiaal: galvanised_steel, stainless_steel, copper, copper_bonded_steel of aluminium
 Maximum fill of a carrier in percent	Maximale vulling van een kabeldrager in procent
 Maximum operating pressure in bar	Maximale werkdruk in bar
@@ -1399,7 +1401,7 @@ Removes a routing path or reservation	Verwijdert een routeringspad of reserverin
 Removes a segment with everything below it	Verwijdert een segment met alles eronder
 Removes a station; its cards stay unassigned, its bus connections are removed	Verwijdert een station; de kaarten ervan blijven niet-toegewezen, de busverbindingen worden verwijderd
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Verwijdert een symbool van een apparaat. Als het de gegevens van zijn functie bevat, neemt een extra plaatsing die over; de enige plaatsing van een hoofdfunctie wordt niet verwijderd (delete_device verwijdert het apparaat). Verwijdert ook een apparaat uit de kastlay-out
-Removes a user property with all its values and placements	Verwijdert een gebruikerseigenschap met alle waarden en plaatsingen
+Removes a user property that nothing uses; one in use is refused, see find_property_uses	Verwijdert een gebruikerseigenschap die nergens wordt gebruikt; een gebruikte wordt geweigerd, zie find_property_uses
 Removes all position numbers of the bill of materials; the report counts its lines again	Verwijdert alle positienummers van de stuklijst; het rapport telt zijn regels weer
 Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	Verwijdert macrokaders; hun elementen blijven op de pagina's en volgen de macro niet meer. Geef één kader, de naam van een macro of alle op. Kaders van gegenereerde, vrijgegeven en vergrendelde pagina's blijven
 Removes the bus connection of a port	Verwijdert de busverbinding van een poort
@@ -1409,6 +1411,7 @@ Removes the machine from the project	Verwijdert de machine uit het project
 Removes the mounting marks of panel items that no longer exist	Verwijdert de montagemarkeringen van elementen die niet meer bestaan
 Removes the project's value, so the setting resolves from the level above	Verwijdert de waarde van het project, zodat de instelling uit het niveau erboven volgt
 Removes the rule	Verwijdert de regel
+Removes the user properties that nothing in the project uses. Only lists them unless dry_run is false	Verwijdert de gebruikerseigenschappen die niets in het project gebruikt. Toont ze alleen, tenzij dry_run false is
 Removes the wiring marks of wires that no longer exist	Verwijdert de bedradingsmarkeringen van draden die niet meer bestaan
 Rename the levels below it too (A1.1 with A1), the default; false: they stay	Ook de onderliggende niveaus hernoemen (A1.1 met A1), de standaard; false: ze blijven
 Renames a device with all its functions	Hernoemt een apparaat met al zijn functies
@@ -1952,6 +1955,7 @@ Unknown table: {}	Onbekende tabel: {}
 Unknown termination: {}	Onbekende afwerking: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Onbekend tekstveld: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable of cable_definition)
 Unknown units: {} (mm, in or fraction)	Onbekende eenheden: {} (mm, in of fraction)
+Unknown usage {}: use used, unused or deprecated	Onbekend gebruik {}: gebruik used, unused of deprecated
 Unknown value for per: {} (connection or wire)	Onbekende waarde voor per: {} (connection of wire)
 Unknown vertical anchor: {}	Onbekend verticaal ankerpunt: {}
 Unknown way of opening: {}	Onbekende manier van openen: {}
@@ -2051,6 +2055,7 @@ drawn (default): the length given; free: that of the free space it is in; neighb
 dx and dy are both 0: the functions would lie on each other	dx en dy zijn beide 0: de functies zouden op elkaar liggen
 error, warning, info, off, or default to take the change back	error, warning, info, off, of default om de wijziging ongedaan te maken
 false takes the acceptance back (default true)	false trekt de acceptatie in (standaard true)
+false takes the mark back (default: true)	false neemt de markering terug (standaard: true)
 foundation, ring or rod	foundation, ring of rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted of middle_wall_mounted_covered
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker of other
@@ -2096,6 +2101,7 @@ too long	te lang
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (standaard), ladder, trunking, conduit, drag_chain, buried of free
 true: delete the pages and objects of the option too; it has to be switched off	true: ook de pagina's en objecten van de optie verwijderen; ze moet uitgeschakeld zijn
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: beide teksten langs de geleider van een verticaal punt draaien (vereist de zijde auto, verwijdert met de hand geplaatste teksten); false: weer horizontaal
+used, unused or deprecated: only these user properties, each with the number of places that use it	used, unused of deprecated: alleen deze gebruikerseigenschappen, elk met het aantal plaatsen dat ze gebruikt
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit of other
 wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired, from of to (dit uiteinde is aangesloten), locked (voorlopig niet bedraden), unlocked, problem of open
 x of the foot of the rod in the floor plan of the building, mm	x van de voet van de staaf in de plattegrond van het gebouw, mm
@@ -2121,6 +2127,7 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {} is already placed in enclosure {}: change its position with set_panel_item	{} is al geplaatst in behuizing {}: wijzig de positie met set_panel_item
 {} is ambiguous: use #id:pin	{} is dubbelzinnig: gebruik #id:pin
 {} is an enclosure already	{} is al een behuizing
+{} is in use and cannot be removed. Number of places: {} ({})	{} is in gebruik en kan niet worden verwijderd. Aantal plaatsen: {} ({})
 {} is no EPLAN variant of part {} and no symbol of the project	{} is geen EPLAN-variant van artikel {} en geen symbool van het project
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} is geen bibliotheekitem dat van de hoofdbibliotheek verschilt (namen zijn <kind>:<key>, zoals de proefrun ze toont)
 {} is no pair from>to of representation types	{} is geen paar van>naar van weergavetypen

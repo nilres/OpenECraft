@@ -891,7 +891,7 @@ Delete string	Elimina stringa
 Delete template	Elimina modello
 Delete the group	Elimina il gruppo
 Delete the layer; its items move to the default layer	Elimina il livello; i suoi elementi passano al livello predefinito
-Delete the property and all its values	Elimina la proprietà e tutti i suoi valori
+Delete the property	Elimina la proprietà
 Delete the segment	Elimina il segmento
 Delete the symbol {}?	Eliminare il simbolo {}?
 Delete this view	Elimina questa vista
@@ -908,6 +908,7 @@ Deletes the report blocks at and below this level with the pages they generated	
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Elimina i dispositivi selezionati dall'intero progetto: le loro funzioni su tutte le pagine, le loro posizioni nel layout del quadro e nella vista 3D, i loro dati dispositivo; un morsetto selezionato viene eliminato da solo
 Deletes this copy of your changes for good	Elimina definitivamente questa copia delle tue modifiche
 Demo and example projects	Progetti dimostrativi e di esempio
+Deprecated	Obsoleta
 Depth / mounted at	Profondità / montato a
 Depth below the ground	Profondità sotto il terreno
 Depth from / to	Profondità da / a
@@ -1175,6 +1176,7 @@ Every part of the project with its quantity and devices, by manufacturer, produc
 Every project without a value of its own takes this one	Ogni progetto senza un valore proprio usa questo
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Ogni avvio inizia senza progetto: progetti recenti, i progetti dimostrativi e di esempio e il tutorial
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Ogni strumento è un riquadro: trascina la sua scheda accanto alla pagina, nei navigatori o fuori come finestra.
+Every user property is in use	Tutte le proprietà utente sono in uso
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Ogni conduttore tra due punti di connessione riceve un proprio numero, ad es. per conduttori pretagliati: un collegamento da A attraverso B a C ne riceve due.
 Everything	Tutto
 Everything solid	Tutto opaco
@@ -1261,6 +1263,7 @@ Find and replace in the whole project	Trova e sostituisci in tutto il progetto
 Find results	Risultati della ricerca
 Find similar enclosures	Cerca armadi simili
 Find unused library items	Trova elementi di libreria non usati
+Find where used	Trova dove è usata
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Cerca gli elementi di Vault degli articoli del progetto tramite il numero dell'elemento o la proprietà Part Number e mostra le modifiche di ID elemento, revisione e stato del ciclo di vita per il riesame
 Find…	Trova…
 Fine	Fine
@@ -2185,6 +2188,7 @@ Not counted, cables without a weight or a route: {}	Non contati, cavi senza peso
 Not counted, single wires: {} ({} m routed)	Non contati, fili singoli: {} ({} m tracciati)
 Not declared	Non dichiarata
 Not every setting of the settings files of this computer could be read	Non è stato possibile leggere tutte le impostazioni dei file di impostazioni di questo computer
+Not for new use	Non per un nuovo uso
 Not found: {}	Non trovato: {}
 Not imported, as a standard of the project has them: {}	Non importati, perché una norma del progetto li contiene: {}
 Not imported, as the project has newer revisions of them: {}	Non importati, perché il progetto ne ha revisioni più recenti: {}
@@ -2222,6 +2226,7 @@ Nothing to send: the target has every library item of the project as it is.	Nien
 Nothing to show	Niente da visualizzare
 Nothing to show.	Niente da mostrare.
 Nothing to show: the other sections are hidden.	Niente da mostrare: le altre sezioni sono nascoste.
+Nothing uses it	Nulla la usa
 Nothing was taken over	Non è stato ripreso nulla
 Number by rule…	Numera secondo una regola…
 Number cables	Numera cavi
@@ -2232,6 +2237,7 @@ Number devices	Numera dispositivi
 Number of points	Numero di punti
 Number of recently used entries	Numero di voci usate di recente
 Number of rungs	Numero di pioli
+Number of uses	Numero di usi
 Number pins	Numera pin
 Number prefix	Prefisso numero
 Number terminals	Numera morsetti
@@ -2572,7 +2578,6 @@ Placeholders like {MOTOR} in tags, texts and function texts are filled in when i
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Segnaposto: {n} contatore (conteggiato per ogni valore del resto), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Senza {n} i collegamenti con lo stesso testo condividono il numero.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Segnaposto: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement options	Opzioni di posizionamento
-Placement schemes	Schemi di posizionamento
 Placements: {} of {} checked	Posizionamenti: {} di {} selezionati
 Places	Posti
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Posiziona in una volta tutti gli apparecchi elencati, ciascuno accanto al precedente. Ctrl+clic o Maiusc+clic nell'elenco ne sceglie alcuni.
@@ -2691,7 +2696,6 @@ Property definitions	Definizioni delle proprietà
 Property definitions, function definitions, placement schemes and the values of all objects	Definizioni delle proprietà, definizioni di funzione, schemi di posizionamento e i valori di tutti gli oggetti
 Property groups	Gruppi di proprietà
 Property placement	Posizionamento proprietà
-Property removed with {} values	Proprietà rimossa con {} valori
 Protection {} added	Protezione {} aggiunta
 Protections	Protezioni
 Protective conductor (PE)	Conduttore di protezione (PE)
@@ -2825,6 +2829,7 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Rimuove il piano di montaggio con tutto ciò che vi è montato
 Removes the option; its content stays in the project	Rimuove l'opzione; il suo contenuto resta nel progetto
 Removes the section; its objects stay in the option	Rimuove la sezione; i suoi oggetti restano nell'opzione
+Removes the user properties nothing in the project uses, in one undo step: {}	Rimuove in un solo passo di annullamento le proprietà utente che nulla nel progetto usa: {}
 Rename	Rinomina
 Rename device	Rinomina dispositivo
 Rename devices	Rinomina dispositivi
@@ -3417,7 +3422,6 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Ruotare i telai girevoli fuori dall'armadio aperto o di nuovo dentro: ciò che è montato su un telaio ruota con esso, i suoi fili fino alla cerniera
 Switch off the check \"{}\"	Disattiva la verifica \"{}\"
 Switch the option on	Attiva l'opzione
-Switched off	Disattivate
 Switched off for this installation ({})	Disattivato per questa installazione ({})
 Switched off on this computer ({})	Disattivato su questo computer ({})
 Switched on	Attivate
@@ -3658,6 +3662,7 @@ The next click or typed point becomes the base point of this page: the status ba
 The number at the end of the tag is counted on	Il numero alla fine della sigla viene incrementato
 The object belongs to option {}, which is switched off.	L'oggetto appartiene all'opzione {}, che è disattivata.
 The object has changed in the meantime	L'oggetto è stato modificato nel frattempo
+The objects with a value of it, and the formats, library items, settings and revisions that name it	Gli oggetti con un suo valore e i formati, gli elementi di libreria, le impostazioni e le revisioni che la nominano
 The open project already has your version	Il progetto aperto ha già la tua versione
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Il progetto aperto contiene modifiche non ancora salvate sul server di progetto. Ti verrà chiesto se salvarle prima; solo le modifiche salvate fanno parte della copia.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Il progetto aperto è una copia di ripristino locale di questo progetto. Le sue modifiche non sono sul server di progetto e non fanno parte della copia.
@@ -3747,6 +3752,7 @@ The project's own title blocks and report schemes	I cartigli e gli schemi di rep
 The properties of the open project; changing them locks the project data	Le proprietà del progetto aperto; modificarle blocca i dati del progetto
 The properties of the selection in a window beside the page	Le proprietà della selezione in una finestra accanto alla pagina
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Nel frattempo le proprietà sono state modificate sul server di progetto. Ricarica le mostra; i tuoi inserimenti vengono sostituiti.
+The property is in use; Find where used lists the places	La proprietà è in uso; Trova dove è usata elenca i punti
 The quantity of every device as a table to edit in a spreadsheet and import again	La quantità di ogni dispositivo come tabella da modificare in un foglio di calcolo e importare di nuovo
 The rail or mounting base; its accessories are the hooks, clamps and ballast	La guida o la base di montaggio; i suoi accessori sono ganci, morsetti e zavorra
 The recalculation keeps frozen routes as long as they are still possible	Il ricalcolo mantiene i percorsi congelati finché sono ancora possibili
@@ -3820,6 +3826,7 @@ The unified glare rating (UGR) of the luminaires at the seat where they glare mo
 The unified glare rating (UGR) of the luminaires the observer sees, as new	L'indice unificato di abbagliamento (UGR) degli apparecchi di illuminazione che l'osservatore vede, allo stato nuovo
 The update failed	L'aggiornamento non è riuscito
 The values are texts in the source language: the dictionary translates them and the missing words list them	I valori sono testi nella lingua di origine: il dizionario li traduce e l'elenco delle parole mancanti li mostra
+The values stay and show; the property is no longer offered where it has none	I valori restano e si vedono; la proprietà non è più offerta dove non ne ha
 The vertical wire	Il filo verticale
 The view keeps its angle, zoom and place while you go from one to the next	La vista mantiene angolo, zoom e posizione mentre si passa da uno al successivo
 The web version is updated on its server.	La versione web viene aggiornata sul suo server.
@@ -3978,12 +3985,14 @@ Use main terminals	Usa morsetti principali
 Use schemes	Usa schemi
 Use the project's list	Usa l'elenco del progetto
 Use the title bar of the system	Usa la barra del titolo del sistema
+Used and unused	Usate e non usate
 Used by {} pages	Utilizzata da {} pagine
 Used on {} of {} pages	Utilizzato in {} di {} pagine
 User / group	Utente / gruppo
 User defined property	Proprietà definita dall'utente
 User names, separated by commas	Nomi utente, separati da virgole
 User setting: the page of the target in projects created with New project	Impostazione utente: la pagina della destinazione nei progetti creati con Nuovo progetto
+Uses of the properties	Usi delle proprietà
 Value sets	Set di valori
 Values (KEY=value; …)	Valori (KEY=valore; …)
 Values separated by commas	Valori separati da virgole
@@ -4070,6 +4079,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Dove è stato cliccato il tetto nella vista 3D
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Da dove proviene la struttura del dispositivo: gli aspetti uguali alla struttura intorno al simbolo sono ereditati e seguono quando entra o esce da un riquadro di struttura; gli altri aspetti sono propri del dispositivo e restano.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Dove il conduttore inizia e finisce: un punto di connessione dai dati dell'articolo, uno generato dal modello di funzione o il centro del dispositivo se nessun punto di connessione corrisponde
+Where {} is used	Dove è usata {}
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Se le colonne ricominciano a ogni pagina o proseguono sulle pagine del progetto o della stessa struttura
 Which representation types refer to each other	Quali tipi di rappresentazione si riferiscono l'uno all'altro
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Mentre uno strumento attende un punto: digitarlo in mm come x y dal punto base, @dx dy o @lunghezza<angolo dall'ultimo punto, oppure !x y sulla pagina; agisce come un clic
@@ -4315,6 +4325,7 @@ x {}, z {}	x {}, z {}
 {} (copy {})	{} (copia {})
 {} (copy)	{} (copia)
 {} (default)	{} (predefinito)
+{} (deprecated)	{} (obsoleta)
 {} (first column)	{} (prima colonna)
 {} (fixed page from another project)	{} (pagina fissa di un altro progetto)
 {} (in development)	{} (in sviluppo)
@@ -4429,6 +4440,7 @@ x {}, z {}	x {}, z {}
 {} h, at most {} h	{} h, al massimo {} h
 {} has no function with a symbol; assign it to a device in its properties	{} non ha funzioni con simbolo; assegnalo a un dispositivo nelle sue proprietà
 {} has no page to copy the objects onto.	{} non ha alcuna pagina su cui copiare gli oggetti.
+{} has no place on a page	{} non ha un posto su una pagina
 {} has tripped at {} A	{} è intervenuto a {} A
 {} has unsaved changes. Discard them?	{} ha modifiche non salvate. Scartarle?
 {} identifiers changed, on {} pages and devices	{} identificatori modificati, su {} pagine e dispositivi

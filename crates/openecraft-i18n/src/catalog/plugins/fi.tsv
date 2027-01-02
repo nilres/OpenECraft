@@ -1519,6 +1519,7 @@ Lists what changed since a revision: the changed items of each page and, for a r
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Luettelee, mitä virtapiiri liikuttaa simulaatiossa: projektin liikkeet ja fluidikaavion sylintereille luodut liikkeet sekä niitä liikuttavat laitteet ja niiden asentokytkimet
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Luettelee, mitä valaistuslaskenta tietää tiloista: käyttötarkoituksen, vaaditun valaistusvoimakkuuden (lx), tasaisuuden, työtason, heijastuskertoimet sekä valaisimet paikkoineen tilan pohjapiirroksessa (x, z mm:nä), korkeuden lattiasta, valovirran (lm), tehon (W) ja sen, mistä niiden valonjako tulee (file: tiedosto, flux: vain valovirta tiedossa, none: ei mitään)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Luettelee, missä laite esiintyy: sen symbolit sivuilla ja sen kohteet keskuksen asettelussa, kukin esitystyyppeineen (multi_line, single_line, overview, panel_2d, layout_3d …)
+Lists where a user property is used: the objects with a value of it, and the formats, library items, settings and revisions that name it	Luettelee, missä käyttäjän ominaisuutta käytetään: kohteet, joilla on sen arvo, sekä muodot, kirjaston kohteet, asetukset ja revisiot, jotka nimeävät sen
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Luettelee, mihin lisävarusteosa sopii kotelossa: mittari- tai jakokeskuksen vapaat kentät (osatiedot Fields ja Rows), sen sivuseinien vapaat aukot koteloita yhdistävälle kehykselle (osatiedot Opening ja Side openings), kotelon sivut, jonka lisävaruste se on, laitteet, joiden osaan se sopii
 Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	Luettelee, missä kukin potentiaali on piirustuksessa: sen potentiaalisymbolit ja katkospisteet ristiviittauksineen, sen sivut ja johtimet
 Lists, changes and deletes pages and page sections	Luettelee, muuttaa ja poistaa sivuja ja sivuosioita
@@ -1591,6 +1592,7 @@ Markers, comma separated: device, terminal, wire, cable (empty: all)	Merkinnät 
 Marks a core of a cable as spare (reserved, not used) or clears the mark	Merkitsee kaapelin johtimen varajohtimeksi (varattu, ei käytössä) tai poistaa merkinnän
 Marks a panel item as mounted or as a problem, or as open again	Merkitsee asennusosan asennetuksi tai ongelmaksi tai jälleen avoimeksi
 Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	Merkitsee reititetyn johdon johdotetuksi, yhdestä päästä kytketyksi, lukituksi tai ongelmaksi tai jälleen avoimeksi; johto annetaan sen kahden pään avulla
+Marks a user property as deprecated: its values stay and show, but it is no longer offered for new use	Merkitsee käyttäjän ominaisuuden vanhentuneeksi: sen arvot säilyvät ja näkyvät, mutta sitä ei enää tarjota uuteen käyttöön
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Materiaali: galvanised_steel, stainless_steel, copper, copper_bonded_steel tai aluminium
 Maximum fill of a carrier in percent	Kannattimen suurin täyttöaste prosentteina
 Maximum operating pressure in bar	Suurin käyttöpaine bareina
@@ -2515,7 +2517,7 @@ Removes a shield of a cable	Poistaa kaapelin suojan
 Removes a station; its cards stay unassigned, its bus connections are removed	Poistaa aseman; sen kortit jäävät määrittämättä, sen väyläyhteydet poistetaan
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Poistaa laitteen symbolin. Jos symbolissa ovat toimintonsa tiedot, lisäsijoitus ottaa ne itselleen; päätoiminnon ainoaa sijoitusta ei poisteta (delete_device poistaa laitteen). Poistaa myös laitteen kaappiasennuksesta
 Removes a target language with all its translations from the project; the lines in the source language stay in the dictionary	Poistaa kohdekielen ja kaikki sen käännökset projektista; lähdekielen rivit säilyvät sanakirjassa
-Removes a user property with all its values and placements	Poistaa käyttäjän ominaisuuden kaikkine arvoineen ja sijoitteluineen
+Removes a user property that nothing uses; one in use is refused, see find_property_uses	Poistaa käyttäjän ominaisuuden, jota mikään ei käytä; käytössä oleva hylätään, katso find_property_uses
 Removes all position numbers of the bill of materials; the report counts its lines again	Poistaa kaikki osaluettelon positionumerot; raportti laskee taas rivinsä
 Removes an export profile from the project	Poistaa vientiprofiilin projektista
 Removes an import scheme from the project	Poistaa tuontikaavion projektista
@@ -2534,6 +2536,7 @@ Removes the project's value, so the setting resolves from the level above	Poista
 Removes the property values kept at levels their definitions no longer allow, in one undo step (the check values_at_disallowed_levels lists them)	Poistaa ominaisuusarvot tasoilta, joita niiden määritykset eivät enää salli, yhtenä kumoamisvaiheena (tarkistus values_at_disallowed_levels luettelee ne)
 Removes the rule	Poistaa säännön
 Removes the subdevice	Poistaa alilaitteen
+Removes the user properties that nothing in the project uses. Only lists them unless dry_run is false	Poistaa käyttäjän ominaisuudet, joita mikään projektissa ei käytä. Vain luettelee ne, ellei dry_run ole false
 Removes the value of an object so that the inherited one shows again	Poistaa kohteen arvon, jotta peritty arvo näkyy jälleen
 Removes the view (not the first one)	Poistaa näkymän (ei ensimmäistä)
 Removes the wiring marks of wires that no longer exist	Poistaa johdotusmerkinnät johdoista, joita ei enää ole
@@ -3484,6 +3487,7 @@ Unknown translator: {}	Tuntematon kääntäjä: {}
 Unknown turn: {}	Tuntematon kääntösuunta: {}
 Unknown type of check: {}	Tuntematon tarkistuksen tyyppi: {}
 Unknown units: {} (mm, in or fraction)	Tuntemattomat yksiköt: {} (mm, in tai fraction)
+Unknown usage {}: use used, unused or deprecated	Tuntematon käyttö {}: anna used, unused tai deprecated
 Unknown usage: {}	Tuntematon käyttötapa: {}
 Unknown value for per: {} (connection or wire)	Tuntematon per-arvo: {} (connection tai wire)
 Unknown value for reuse: {} (never or fill_gaps)	Tuntematon arvo parametrille reuse: {} (never tai fill_gaps)
@@ -3671,6 +3675,7 @@ error or warning: the command fails when a message of this severity or a higher 
 error, warning, info, off, or default to take the change back	error, warning, info, off tai default muutoksen perumiseksi
 false offers it again (default: true)	false tarjoaa sitä jälleen (oletus: true)
 false takes the acceptance back (default true)	false peruu hyväksynnän (oletus true)
+false takes the mark back (default: true)	false poistaa merkinnän (oletus: true)
 fix takes one item	fix ottaa yhden kohteen
 flat, shed, gable, hip or pyramid	flat, shed, gable, hip tai pyramid
 font, width_factor, bold, italic, underline, color, layer, hidden, size, angle, dx, dy	font, width_factor, bold, italic, underline, color, layer, hidden, size, angle, dx, dy
@@ -3750,6 +3755,7 @@ true makes the change, false dismisses it	true tekee muutoksen, false hylkää s
 true: delete the pages and objects of the option too; it has to be switched off	true: poista myös vaihtoehdon sivut ja objektit; sen on oltava pois kytketty
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: käännä molemmat tekstit pystysuoran pisteen johtimen suuntaan (vaatii sivun auto, poistaa käsin sijoitetut tekstit); false: taas vaakasuoraan
 up or down: swaps place and number with the neighbouring section	up tai down: vaihtaa paikkaa ja numeroa viereisen osion kanssa
+used, unused or deprecated: only these user properties, each with the number of places that use it	used, unused tai deprecated: vain nämä käyttäjän ominaisuudet, kukin sitä käyttävien paikkojen määrän kanssa
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit tai other
 wall1, wall2, …, inner1a, inner1b, … (as listed by list_rooms)	wall1, wall2, …, inner1a, inner1b, … (komennon list_rooms luettelemina)
 wall1, wall2, …, inner1a, inner1b, … (as listed by list_rooms), ceiling or floor; outside1, outside2, … (the outside of a wall) or rooftop	wall1, wall2, …, inner1a, inner1b, … (komennon list_rooms luettelemina), ceiling tai floor; outside1, outside2, … (seinän ulkopuoli) tai rooftop
@@ -3803,6 +3809,7 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {} is ambiguous: use #id:pin	{} on moniselitteinen: käytä muotoa #id:pin
 {} is an enclosure already	{} on jo kotelo
 {} is docked to property {}: dock it elsewhere first	{} on telakoitu ominaisuuteen {}: telakoi se ensin muualle
+{} is in use and cannot be removed. Number of places: {} ({})	{} on käytössä, eikä sitä voi poistaa. Paikkojen määrä: {} ({})
 {} is no EPLAN variant of part {} and no symbol of the project	{} ei ole osan {} EPLAN-variantti eikä projektin symboli
 {} is no command that can be suggested	{} ei ole ehdotettavissa oleva komento
 {} is no distance in mm	{} ei ole etäisyys mm:nä
