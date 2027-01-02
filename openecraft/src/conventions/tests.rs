@@ -665,6 +665,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("sizing", &["beyond", "cancel", "conductors", "electrical", "functions", "issue", "model", "netlist", "parts", "potentials", "production", "properties", "ratings", "rules", "symbols", "units", "wirenum"]),
     ("inspection", &["electrical", "functions", "model", "netlist", "parts", "production", "properties", "protection", "rules", "shortcircuit", "sizing", "table", "units", "xlsx"]),
     ("assembly", &["electrical", "issue", "loads", "model", "netlist", "panel", "protection", "shortcircuit", "sizing", "table"]),
+    ("section_cut", &["geom", "model", "ops", "symbols"]),
     // beyond: the cables in series behind a protective device
     ("beyond", &["geom", "model", "netlist", "strips", "symbols"]),
     ("shortcircuit", &["beyond", "cancel", "electrical", "issue", "loads", "model", "netlist", "panel", "parts", "production", "protection", "ratings", "rules", "sizing"]),
@@ -702,7 +703,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("macros", &["device_boxes", "draw", "geom", "line", "macro_boxes", "macro_class", "model", "ops", "properties", "symbols", "symlib"]),
     ("page_templates", &["model", "ops", "structure"]),
     ("subproject", &["model", "objectid", "options", "placements", "properties", "schema", "structure", "symlib"]),
-    ("transfer", &["forms", "frame", "geom", "graphics", "model", "ops", "options", "placements", "properties", "ref_drawing", "schema", "sections", "structure", "subproject", "symlib"]),
+    ("transfer", &["device_boxes", "error_kind", "forms", "frame", "geom", "graphics", "model", "ops", "options", "placements", "properties", "ref_drawing", "schema", "sections", "structure", "subproject", "symlib"]),
     ("graphics", &["document", "geom", "model", "text"]),
     ("grips", &["cabledef", "device_boxes", "geom", "graphics", "model", "symbols"]),
     ("text_fields", &["field", "forms", "geom", "index", "interruption", "line", "model", "netlist", "panel", "potentials", "properties", "props", "render", "symbols", "tables", "text_height"]),
@@ -748,8 +749,12 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("export3d", &["document", "model", "panel", "parts", "solidcraft"]),
     ("modelview", &["export3d", "model"]),
     ("kbl", &["analysis", "harness", "model", "netlist", "parts", "plugs", "production", "routing3d", "xml", "zip"]),
-    ("harness_export", &["analysis", "export3d", "harness", "model", "plugs", "production"]),
-    ("wire_machines", &["analysis", "charset", "harness_export", "model", "xml"]),
+    ("harness_export", &["analysis", "export3d", "harness", "model", "plugs", "production", "wire_way"]),
+    ("wire_machines", &["analysis", "charset", "harness_export", "model", "wire_record", "xml"]),
+    // wire_record: which wires of the processing list the machines got (F26.8)
+    ("wire_record", &["analysis", "harness", "harness_export", "model", "netlist"]),
+    // wire_way: how a wire of the list runs: bundles, directions, ducts and paths (F26.8)
+    ("wire_way", &["analysis", "harness", "model", "panel", "routing3d"]),
     ("aml", &["devdesc", "interchange", "model", "netlist", "objectid", "parts", "plc", "plc_hw", "xml"]),
     ("kicad", &["analysis", "device_boxes", "draw", "frame", "geom", "model", "netlist", "ops", "parts", "sexpr", "symbols", "symlib"]),
     ("symbol_svg", &["dxf", "dxf_geometry", "geom", "graphics", "model", "render", "symbols", "symlib", "text", "text_height"]),
@@ -830,10 +835,10 @@ fn base_modules_respect_their_rules() {
 const FORMATS_RULES: &[(&str, &[&str])] = &[
     ("eplan_symbols", &["charset"]),
     ("export3d", &["analysis", "document", "export3d", "harness_export", "lighting", "model", "panel", "parts", "render", "sample", "solidcraft"]),
-    ("exporters", &["analysis", "charset", "crate::export3d", "crate::page_files", "crate::page_image", "dxf", "exporters", "ext", "frame", "model", "page_select", "params", "ref_drawing", "render", "svg"]),
+    ("exporters", &["analysis", "charset", "collected_files", "crate::export3d", "crate::page_files", "crate::page_image", "dxf", "exporters", "ext", "frame", "model", "page_select", "params", "ref_drawing", "render", "svg"]),
     ("ifc_properties", &["analysis", "params", "tables"]),
     ("importers", &["crate::eplan_symbols", "crate::ifc_properties", "exporters"]),
-    ("page_files", &["forms", "frame", "model", "page_tree", "projects", "properties", "structure", "zip"]),
+    ("page_files", &["collected_files", "forms", "frame", "model", "page_tree", "projects", "properties", "structure", "zip"]),
     ("page_image", &["analysis", "crate::page_files", "model", "plotstyle", "svg"]),
     ("simulation", &["analysis", "model", "simulation"]),
 ];
@@ -2119,6 +2124,7 @@ fn switched_off_content_is_read_by_the_listed_files_alone() {
         ("crates/openecraft-core/src/storage.rs", "the files of a project"),
         ("crates/openecraft-core/src/subproject.rs", "a subproject takes it along"),
         ("crates/openecraft-core/src/transfer.rs", "a copied page takes it along"),
+        ("crates/openecraft-core/src/transfer/adapt.rs", "the data of a device with a switched-off function stays when its page is replaced"),
         ("crates/openecraft-core/src/verify.rs", "the integrity of all data"),
         ("crates/openecraft-design/src/conndef.rs", "an end that is switched off is no orphan"),
         ("crates/openecraft-design/src/interchange.rs", "ids in use"),

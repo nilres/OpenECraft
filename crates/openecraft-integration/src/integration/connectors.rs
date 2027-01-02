@@ -229,7 +229,7 @@ fn documents(prj: &Project) -> Vec<Row> {
         .map(|(p, link)| {
             let link = link.cloned().unwrap_or_default();
             vec![
-                (Field::Document, crate::structure::page_full_name(p)),
+                (Field::Document, prj.page_full_name(p)),
                 (Field::Description, p.description.clone()),
                 (Field::State, link.state),
                 (Field::DocumentNumber, link.number),

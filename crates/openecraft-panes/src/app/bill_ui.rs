@@ -259,6 +259,10 @@ pub struct BillOut {
     pub show: Option<String>,
     /// Open the part selection for the device, to replace the part.
     pub replace: Option<(String, String)>,
+    /// Run this export: the table to edit.
+    pub export: Option<&'static str>,
+    /// Ask for the edited table, to show what it would change.
+    pub import: bool,
     pub error: Option<String>,
 }
 
@@ -271,6 +275,9 @@ struct Can<'a> {
     number: Option<String>,
     /// Why no part may be placed.
     place: Option<String>,
+    /// Why the table to edit cannot be written, or not read back.
+    export: Option<String>,
+    import: Option<String>,
     sections: &'a [Arc<ReadOnly>],
 }
 
@@ -282,7 +289,8 @@ impl<'a> Can<'a> {
             None => Some(tr("The plugin Devices is switched off").to_string()),
             Some(c) => plugins.missing_right(c).map(openecraft_core::collab::needs),
         };
-        Can { quantity: why("set_device_part_quantity"), replace: why("replace_device_part"), number: why("set_bill_position"), place: why("place_part"), sections }
+        let export = plugins.exporter("bill_quantities_csv").is_none().then(|| tr("The plugin Devices is switched off").to_string());
+        Can { quantity: why("set_device_part_quantity"), replace: why("replace_device_part"), number: why("set_bill_position"), place: why("place_part"), export, import: why("import_bill_quantities"), sections }
     }
 
     fn device(&self, tag: &str) -> Option<&str> {
@@ -313,7 +321,7 @@ pub fn bill_pane(session: &mut Session, plugins: &Plugins, st: &mut BillUi, proj
     let current = st.refresh(ui.ctx(), session);
     st.arrange(ui);
     let can = Can::new(plugins, view_only, sections);
-    if let Some((command, args)) = toolbar(ui, st, current, &can) {
+    if let Some((command, args)) = toolbar(ui, st, current, &can, &mut out) {
         out.error = super::plugins_ui::run_named(session, plugins, command, args).err();
     }
     // The toolbar may have changed what is shown.
@@ -355,8 +363,9 @@ pub fn bill_pane(session: &mut Session, plugins: &Plugins, st: &mut BillUi, proj
     out
 }
 
-/// The grouping, the filter and the menu of the position numbers; the command it asks for with its arguments.
-fn toolbar(ui: &mut egui::Ui, st: &mut Bill, current: bool, can: &Can<'_>) -> Option<(&'static str, Value)> {
+/// The grouping, the filter, the menu of the position numbers and the table to edit; the command it asks for with its
+/// arguments.
+fn toolbar(ui: &mut egui::Ui, st: &mut Bill, current: bool, can: &Can<'_>, out: &mut BillOut) -> Option<(&'static str, Value)> {
     let mut asked = None;
     openecraft_ui::ui_kit::toolbar(ui, |ui| {
         ui.horizontal_wrapped(|ui| {
@@ -372,6 +381,16 @@ fn toolbar(ui: &mut egui::Ui, st: &mut Bill, current: bool, can: &Can<'_>) -> Op
             egui::Popup::menu(&r).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| asked = numbering_menu(ui, st));
             let text = tr_fmt!("Parts without a device ({})", st.spare.len());
             ui.add_enabled_ui(st.unplaced || !st.spare.is_empty(), |ui| _ = ui.toggle_value(&mut st.unplaced, text));
+            let hint = tr("The quantity of every device as a table to edit in a spreadsheet and import again");
+            for (text, name) in [(tr("Export CSV…"), "bill_quantities_csv"), (tr("Export Excel…"), "bill_quantities_xlsx")] {
+                let r = ui.add_enabled(can.export.is_none() && !st.rows.is_empty(), egui::Button::new(text));
+                if r.on_hover_text(hint).on_disabled_hover_text(can.export.as_deref().unwrap_or(tr("Nothing to show."))).clicked() {
+                    out.export = Some(name);
+                }
+            }
+            let r = ui.add_enabled(can.import.is_none(), egui::Button::new(tr("Import CSV / Excel…")));
+            let hint = tr("Reads the edited table and shows what it would change");
+            out.import |= r.on_hover_text(hint).on_disabled_hover_text(can.import.as_deref().unwrap_or_default()).clicked();
             ui.weak(tr_fmt!("{} of {} rows", st.order.len(), st.shown().len()));
             if !current {
                 ui.spinner();

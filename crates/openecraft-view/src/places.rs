@@ -21,11 +21,11 @@ use openecraft_i18n::{tr, tr_fmt};
 use std::collections::{BTreeSet, HashMap};
 
 /// The value of a name among `names`, which stand in the order of `values`.
-fn named<const N: usize>(names: [&str; N], text: &str, values: [&dyn Fn() -> Value; N]) -> Option<Value> {
+pub(crate) fn named<const N: usize>(names: [&str; N], text: &str, values: [&dyn Fn() -> Value; N]) -> Option<Value> {
     names.iter().position(|n| *n == text.trim()).map(|i| values[i]())
 }
 
-fn text(s: &str) -> Value {
+pub(crate) fn text(s: &str) -> Value {
     Value::Text(s.to_string())
 }
 
