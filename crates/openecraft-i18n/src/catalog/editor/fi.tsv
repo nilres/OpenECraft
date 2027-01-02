@@ -1628,6 +1628,7 @@ End	Loppu
 End angle	Loppukulma
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Päätypidikkeet ja päätylevyt riviliitinosien teknisistä tiedoista (End bracket, End plate)
 End editing	Lopeta muokkaus
+End of a move: adopted device tags stay as they are	Siirron loppu: periytyneet laitetunnukset pysyvät ennallaan
 End of the arc	Kaaren loppu
 End point	Loppupiste
 End treatment of the connectors	Liittimien päänkäsittely
@@ -2202,7 +2203,6 @@ Indices	Indeksit
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Käyttöönottotarkastus (IEC 60364-6, DIN VDE 0100-600): täytetty kaaviosta, tulokset syötetään tähän
 Inner walls	Väliseinät
 Input bits	Tulobitit
-Input bytes	Tulotavut
 Input of the PLC	PLC:n tulo
 Inputs	Tulot
 Inputs ({})	Syötteet ({})
@@ -2919,6 +2919,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	Mikään makrolaatikko ei vastaa suodatinta.
 No macros yet. Select items in a schematic and save them as a macro.	Ei vielä makroja. Valitse kohteita piirikaaviossa ja tallenna ne makrona.
 No modules: plug in PLC cards of the schematic.	Ei moduuleja: asenna piirikaavion PLC-kortteja.
+No neighbour to adopt the tag from; it keeps the one it had	Ei naapuria, jolta tunnuksen voisi periä; entinen säilyy
 No numbers for	Ei numeroita kohteille
 No object of this project gives a text for it	Mikään tämän projektin objekti ei tuota sille tekstiä
 No option fits the filter.	Mikään vaihtoehto ei vastaa suodatinta.
@@ -3265,7 +3266,6 @@ Outlets	Pistorasiat
 Outlets, switches, heating	Rasiat, kytkimet, lämmitys
 Outlines	Ääriviivat
 Output bits	Lähtöbitit
-Output bytes	Lähtötavut
 Output failed: {}	Tulostus epäonnistui: {}
 Output of the PLC	PLC:n lähtö
 Output to another project	Tulostus toiseen projektiin
@@ -5429,7 +5429,6 @@ Top left corner	Vasen yläkulma
 Top level	Ylin taso
 Top right	Oikea yläkulma
 Top right corner	Oikea yläkulma
-Total quantity	Kokonaismäärä
 Total row	Summarivi
 Total selectivity	Täydellinen selektiivisyys
 Touch screen	Kosketusnäyttö
@@ -5551,9 +5550,7 @@ User, as it says:	Käyttäjä oman ilmoituksensa mukaan:
 Value and unit	Arvo ja yksikkö
 Value of the journal	Toimintolokin arvo
 Value of the project	Projektin arvo
-Value set	Arvojoukko
 Value sets	Arvojoukot
-Values	Arvot
 Values (KEY=value; …)	Arvot (KEY=arvo; …)
 Values may be set for	Arvot voidaan asettaa kohteille
 Values only you can tell	Arvot, jotka vain sinä voit ilmoittaa

@@ -5866,6 +5866,22 @@ fn a_dragged_terminal_adopts_the_strip_where_it_is_dropped() {
 }
 
 #[test]
+fn shift_at_the_drop_keeps_the_tag_of_a_dragged_terminal() {
+    let mut prj = Project::default();
+    for (id, tag, x, y) in [(1, "-X1", 40.0, 40.0), (2, "-X2", 40.0, 120.0), (7, "-X1", 100.0, 40.0)] {
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "term".into(), tag: tag.into(), label: id.to_string(), pos: p(x, y), adopted: id == 7, ..Default::default() });
+    }
+    prj.fix_next_id();
+    openecraft_core::settings::set(&mut prj, openecraft_core::settings::SEARCH_DIRECTION, "Left").unwrap();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    drag_with(&mut ed, &ctx, &mut prj, 0, p(100.0, 40.0), p(100.0, 120.0), Modifiers::SHIFT);
+    let s = prj.pages[0].symbols.iter().find(|s| s.id == 7).unwrap();
+    assert_eq!((s.pos.y, s.tag.as_str(), s.adopted), (120.0, "-X1", false));
+}
+
+#[test]
 fn a_tracked_connection_ends_with_its_project() {
     let prj = demo_project();
     let an = Analysis::build(&prj);

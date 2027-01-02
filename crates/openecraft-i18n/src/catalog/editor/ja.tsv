@@ -1084,6 +1084,7 @@ Enclosures and rooms	筐体と部屋
 Enclosures, devices to place and placed devices	筐体、配置するデバイスと配置済みのデバイス
 End	終点
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	端子部品の技術データ (End bracket、End plate) からのエンドクランプとエンドカバー
+End of a move: adopted device tags stay as they are	移動の終了: 引き継いだ機器記号はそのまま残ります
 Enter a user name: other users see it on your locks.	ユーザー名を入力してください: 他のユーザーにはロックにこの名前が表示されます。
 Enter coordinates	座標を入力
 Enter coordinates…	座標を入力…
@@ -1490,7 +1491,6 @@ Index	インデックス
 Indices	インデックス
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	初回点検 (IEC 60364-6、DIN VDE 0100-600): 回路図から入力され、結果はここに入力します
 Inner walls	内壁
-Input bytes	入力バイト
 Input of the PLC	PLC の入力
 Inputs	入力
 Insert	挿入
@@ -2003,6 +2003,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	フィルターに一致するマクロボックスはありません。
 No macros yet. Select items in a schematic and save them as a macro.	マクロはまだありません。回路図で要素を選択し、マクロとして保存してください。
 No modules: plug in PLC cards of the schematic.	モジュールがありません: 回路図の PLC カードを装着してください。
+No neighbour to adopt the tag from; it keeps the one it had	記号を引き継ぐ隣がありません。以前の記号を保持します
 No numbers for	番号を付けない対象
 No option fits the filter.	フィルターに一致するオプションはありません。
 No other cabinet in the project	プロジェクトに他のエンクロージャーはありません
@@ -2246,7 +2247,6 @@ Outer walls	外壁
 Outlets	コンセント
 Outlets, switches, heating	コンセント、スイッチ、暖房
 Outlines	輪郭
-Output bytes	出力バイト
 Output failed: {}	出力に失敗しました: {}
 Output of the PLC	PLC の出力
 Output to another project	別のプロジェクトに出力
@@ -3739,9 +3739,7 @@ Used on {} of {} pages	{} / {} ページで使用
 User / group	ユーザー / グループ
 User defined property	ユーザー定義プロパティ
 User names, separated by commas	ユーザー名 (カンマ区切り)
-Value set	値セット
 Value sets	値セット
-Values	値
 Values (KEY=value; …)	値 (KEY=値; …)
 Values separated by commas	カンマ区切りの値
 Values without a property definition (free project properties, removed definitions)	プロパティ定義のない値 (フリーのプロジェクトプロパティ、削除された定義)

@@ -126,6 +126,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 
 - The outline of a device box that is no rectangle and its texts in the scale of the page (`SymbolInst::outline`, `scale_texts`, F04.5).
 - The mark of a symbol whose tag was adopted from its neighbour (`SymbolInst::adopted`, F04.4); without it the tag counts as typed.
+- Where a function looks for the tag it adopts (built-in property 568, `function.tag_search_direction`, F04.4); 0.1.8 keeps the value and does not read it.
 - A retired symbol (`UserSymbol::retired`, F05.4).
 - The functions a project keeps unplaced with their data (`ModelOptions::unplaced`, F04.12).
 
@@ -206,6 +207,9 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The columns of a report form that start a new page when their value changes (`ReportForm::new_page`, F14.4).
 - What an import of a project left out (the record `import_report` of `Project::import_sources`, roadmap 4.1); 0.1.8 keeps the record and does not show it.
 - A page can show the report *Cutout legend* (`ReportKind::CutoutLegend`, F26.7); 0.1.8 cannot read it.
+- A page can show the reports *Assembly overview* and *PLC card overview* (`ReportKind::AssemblyOverview`, `PlcCardOverview`, F14.1); 0.1.8 cannot read it.
+- A page can show the report *Title page* (`ReportKind::TitlePage`, F14.1); 0.1.8 cannot read it.
+- A page can show the report *Placed macros* (`ReportKind::PlacedMacros`, F14.1); 0.1.8 cannot read it.
 - A page can show the report *Connection tracking* (`ReportKind::ConnectionTracking`, F14.2); 0.1.8 cannot read it.
 - The position numbers of the bill of materials (`Project::bill_numbers`, F13.13).
 

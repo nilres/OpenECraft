@@ -502,6 +502,7 @@ Functional assignment (==) the box sets; empty = inherited	Alocarea funcțional�
 Functional assignment (==) the region gives; empty = inherited	Alocarea funcțională (==) dată de regiune; gol = moștenită
 Functional assignment aspect (==) of the page; the devices on the page move along	Aspectul de alocare funcțională (==) al paginii; dispozitivele de pe pagină se mută odată cu ea
 Functional assignment filter (==)	Filtru de alocare funcțională (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	Funcțiile cu o etichetă preluată o păstrează în loc să o preia pe cea a noului vecin
 Furniture: its id as list_lighting shows it	Piesă de mobilier: id-ul ei așa cum îl arată list_lighting
 Further device tags of the loop, separated by commas or blanks	Alți identificatori de dispozitiv ai buclei, separați prin virgule sau spații
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Alți parametri ai exportului ca nume=valoare, separați prin virgulă (vezi list_exports), de ex. harness=-WH1
@@ -1551,7 +1552,6 @@ Slats: the share of the light they reflect, 0 to less than 1	Lamele: ponderea lu
 Slats: their distance in mm	Lamele: distanța dintre ele în mm
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	Lamele: înclinarea lor în grade, de la 0 orizontale până la 90 închise cu muchia exterioară în jos (negativ: muchia exterioară în sus)
 Slats: their width in mm	Lamele: lățimea lor în mm
-Slot number	Număr slot
 Smallest bend radius in mm	Raza de curbură minimă în mm
 Smallest distance in mm	Cea mai mică distanță în mm
 Smallest distance of holes from the sheet edge	Cea mai mică distanță a găurilor față de marginea tablei

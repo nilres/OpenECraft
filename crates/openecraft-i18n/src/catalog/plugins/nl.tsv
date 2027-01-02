@@ -503,6 +503,7 @@ Functional assignment (==) the box sets; empty = inherited	Functionele toewijzin
 Functional assignment (==) the region gives; empty = inherited	Functionele toewijzing (==) die het gebied geeft; leeg = geërfd
 Functional assignment aspect (==) of the page; the devices on the page move along	Aspect functionele toewijzing (==) van de pagina; de apparaten op de pagina gaan mee
 Functional assignment filter (==)	Filter functionele toewijzing (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	Functies met een overgenomen codering houden die in plaats van die van hun nieuwe buur over te nemen
 Furniture: its id as list_lighting shows it	Meubilair: zijn id zoals list_lighting het toont
 Further device tags of the loop, separated by commas or blanks	Verdere apparaataanduidingen van de lus, gescheiden door komma's of spaties
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Verdere parameters van de export als naam=waarde, gescheiden door komma's (zie list_exports), bijv. harness=-WH1
@@ -1552,7 +1553,6 @@ Slats: the share of the light they reflect, 0 to less than 1	Lamellen: het aande
 Slats: their distance in mm	Lamellen: hun afstand in mm
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	Lamellen: hun kanteling in graden, 0 vlak tot 90 gesloten met de buitenrand omlaag (negatief: de buitenrand omhoog)
 Slats: their width in mm	Lamellen: hun breedte in mm
-Slot number	Slotnummer
 Smallest bend radius in mm	Kleinste buigradius in mm
 Smallest distance in mm	Kleinste afstand in mm
 Smallest distance of holes from the sheet edge	Kleinste afstand van boringen tot de plaatrand

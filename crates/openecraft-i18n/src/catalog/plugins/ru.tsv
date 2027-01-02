@@ -502,6 +502,7 @@ Functional assignment (==) the box sets; empty = inherited	Функционал�
 Functional assignment (==) the region gives; empty = inherited	Функциональная принадлежность (==), задаваемая областью; пусто = наследуется
 Functional assignment aspect (==) of the page; the devices on the page move along	Аспект функциональной принадлежности (==) листа; устройства на листе перемещаются вместе с ним
 Functional assignment filter (==)	Фильтр функциональной принадлежности (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	Функции с перенятым обозначением сохраняют его и не перенимают обозначение нового соседа
 Furniture: its id as list_lighting shows it	Мебель: её id, как его показывает list_lighting
 Further device tags of the loop, separated by commas or blanks	Другие обозначения устройств контура через запятую или пробел
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Дополнительные параметры экспорта в виде имя=значение через запятую (см. list_exports), например harness=-WH1
@@ -1551,7 +1552,6 @@ Slats: the share of the light they reflect, 0 to less than 1	Ламели: до�
 Slats: their distance in mm	Ламели: их расстояние в mm
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	Ламели: их наклон в градусах, от 0 плоско до 90 закрыто наружным краем вниз (отрицательный: наружным краем вверх)
 Slats: their width in mm	Ламели: их ширина в mm
-Slot number	Номер слота
 Smallest bend radius in mm	Наименьший радиус изгиба в мм
 Smallest distance in mm	Минимальное расстояние в мм
 Smallest distance of holes from the sheet edge	Минимальное расстояние от отверстий до края листа

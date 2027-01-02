@@ -348,6 +348,7 @@ Inch	英寸
 Incomplete	不完整
 Info	信息
 Input	输入
+Input bytes	输入字节
 Insert after this page (default: at the end)	在此页之后插入（默认：在末尾）
 Inspection and test report	检验和测试报告
 Inspector	检验员
@@ -624,6 +625,7 @@ Other aspect	其他方面
 Outer diameter	外径
 Outline	轮廓
 Output	输出
+Output bytes	输出字节
 Output file; without it the content is returned	输出文件；如果不指定，则返回内容
 Output voltage (V)	输出电压 (V)
 Overlap of nibbling hits (0 … 0.9)	步冲冲程的重叠率 (0 … 0.9)
@@ -902,6 +904,7 @@ Site	场地
 Site plan	场地平面图
 Size	大小
 Slot	槽
+Slot number	插槽编号
 Smallest illuminance	最小照度
 Solenoid not linked	电磁线圈未关联
 Sort by	排序方式
@@ -1015,6 +1018,7 @@ To check	待检查
 Tools	刀具
 Top	顶部
 Total	合计
+Total quantity	总数量
 Total weight	总重量
 Transformer	变压器
 Tutorial	教程
@@ -1071,6 +1075,8 @@ User name	用户名
 Users	用户
 VAT ID	增值税号
 Value	值
+Value set	值集
+Values	值
 Variant	变体
 Variant of the macro (default: its first)	宏的变体（默认：第一个）
 Version	版本

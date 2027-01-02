@@ -1082,6 +1082,7 @@ Enclosures and rooms	외함 및 실
 Enclosures, devices to place and placed devices	외함, 배치할 장치와 배치된 장치
 End	끝
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	단자 부품의 기술 데이터(End bracket, End plate)에서 가져온 엔드 브래킷과 엔드 플레이트
+End of a move: adopted device tags stay as they are	이동 끝: 가져온 장치 태그가 그대로 유지됩니다
 Enter a user name: other users see it on your locks.	사용자 이름을 입력하세요. 다른 사용자가 내 잠금에서 이 이름을 봅니다.
 Enter coordinates	좌표 입력
 Enter coordinates…	좌표 입력…
@@ -1488,7 +1489,6 @@ Index	인덱스
 Indices	인덱스
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	최초 검사 (IEC 60364-6, DIN VDE 0100-600): 회로도에서 채워지고 결과는 여기에 입력합니다
 Inner walls	내벽
-Input bytes	입력 바이트
 Input of the PLC	PLC의 입력
 Inputs	입력
 Insert	삽입
@@ -2001,6 +2001,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	필터에 맞는 매크로 박스가 없습니다.
 No macros yet. Select items in a schematic and save them as a macro.	아직 매크로가 없습니다. 회로도에서 항목을 선택하고 매크로로 저장하세요.
 No modules: plug in PLC cards of the schematic.	모듈이 없습니다. 회로도의 PLC 카드를 장착하세요.
+No neighbour to adopt the tag from; it keeps the one it had	태그를 가져올 이웃이 없습니다. 이전 태그를 유지합니다
 No numbers for	번호를 붙이지 않을 대상
 No option fits the filter.	필터와 일치하는 옵션이 없습니다.
 No other cabinet in the project	프로젝트에 다른 외함이 없음
@@ -2244,7 +2245,6 @@ Outer walls	외벽
 Outlets	콘센트
 Outlets, switches, heating	콘센트, 스위치, 난방
 Outlines	외곽선
-Output bytes	출력 바이트
 Output failed: {}	출력 실패: {}
 Output of the PLC	PLC의 출력
 Output to another project	다른 프로젝트로 출력
@@ -3735,9 +3735,7 @@ Used on {} of {} pages	{1}개 페이지 중 {0}개에서 사용됨
 User / group	사용자 / 그룹
 User defined property	사용자 정의 속성
 User names, separated by commas	쉼표로 구분된 사용자 이름
-Value set	값 세트
 Value sets	값 세트
-Values	값
 Values (KEY=value; …)	값(KEY=값; …)
 Values separated by commas	쉼표로 구분된 값
 Values without a property definition (free project properties, removed definitions)	속성 정의가 없는 값(자유 프로젝트 속성, 제거된 정의)

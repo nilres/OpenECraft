@@ -498,6 +498,7 @@ Functional assignment (==) the box sets; empty = inherited	ボックスが設定
 Functional assignment (==) the region gives; empty = inherited	領域が与える機能割り当て (==)。空 = 継承
 Functional assignment aspect (==) of the page; the devices on the page move along	ページの機能割り当てアスペクト (==)。ページ上のデバイスも一緒に移動します
 Functional assignment filter (==)	機能割り当てフィルター (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	引き継いだ記号を持つ機能は、新しい隣の記号を引き継がずにその記号を保持します
 Furniture: its id as list_lighting shows it	家具: list_lighting が示す ID
 Further device tags of the loop, separated by commas or blanks	ループのその他のデバイスタグ (カンマまたはスペース区切り)
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	エクスポートの追加パラメーター (名前=値、カンマ区切り、list_exports を参照) (例: harness=-WH1)
@@ -1532,7 +1533,6 @@ Slats: the share of the light they reflect, 0 to less than 1	スラット: 反�
 Slats: their distance in mm	スラット: 間隔(mm)
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	スラット: 傾き(度)、0は水平、90は外縁が下で閉じる(負: 外縁が上)
 Slats: their width in mm	スラット: 幅(mm)
-Slot number	スロット番号
 Smallest bend radius in mm	最小曲げ半径 (mm)
 Smallest distance in mm	最小距離 (mm)
 Smallest distance of holes from the sheet edge	穴から板端までの最小距離

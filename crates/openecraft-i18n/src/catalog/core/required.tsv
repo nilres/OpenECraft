@@ -3,6 +3,7 @@
 (missing main function)	(Hauptfunktion fehlt)	(fonction principale manquante)	(falta la función principal)
 (no part)	(kein Artikel)	(pas d'article)	(sin pieza)
 (open)	(offen)	(ouvert)	(abierto)
+(part not in project – synchronize parts)	(Artikel nicht im Projekt – Artikel abgleichen)	(article absent du projet – synchroniser les articles)	(artículo no incluido en el proyecto: sincronizar artículos)
 - - closes a loop, not to scale	- - schließt eine Schleife, nicht maßstäblich	- - ferme une boucle, pas à l'échelle	- - cierra un bucle, no a escala
 // branch not to scale	// Abzweig nicht maßstäblich	// branche pas à l'échelle	// rama no a escala
 1 · First circuit: push buttons and lamps	1 · Erster Stromkreis: Taster und Leuchten	1 · Premier circuit : boutons-poussoirs et voyants	1 · Primer circuito: pulsadores y pilotos
@@ -93,6 +94,7 @@ A folder per structure identifier of the page tree, e.g. =A1 with +CAB1 in it	Ei
 A function names the part of the device it belongs to, and that part was removed from the device. Fix: choose one of the present parts of the device for the function, or assign the part again.	Eine Funktion nennt den Artikel des Betriebsmittels, zu dem sie gehört, und dieser Artikel wurde vom Betriebsmittel entfernt. Behebung: Für die Funktion einen der vorhandenen Artikel des Betriebsmittels wählen oder den Artikel wieder zuweisen.	Une fonction nomme l'article de l'appareil auquel elle appartient, et cet article a été retiré de l'appareil. Correction : choisir pour la fonction l'un des articles actuels de l'appareil ou réaffecter l'article.	Una función nombra el artículo del equipo al que pertenece, y ese artículo se quitó del equipo. Corrección: elegir para la función uno de los artículos actuales del equipo o volver a asignar el artículo.
 A function of a part names a symbol that the project does not have, such as one of another project or a deleted one, or one with another number of connection points. The function is placed with the built-in symbol of its kind instead. Fix: choose another symbol for the function in the parts management, or bring the symbol into the project.	Eine Funktion eines Artikels nennt ein Symbol, das das Projekt nicht hat, etwa das eines anderen Projekts oder ein gelöschtes, oder eines mit einer anderen Zahl von Anschlüssen. Die Funktion wird stattdessen mit dem eingebauten Symbol ihrer Art platziert. Abhilfe: in der Artikelverwaltung ein anderes Symbol für die Funktion wählen oder das Symbol in das Projekt bringen.	Une fonction d'un article nomme un symbole que le projet n'a pas, par exemple celui d'un autre projet ou un symbole supprimé, ou un symbole avec un autre nombre de points de connexion. La fonction est placée à la place avec le symbole intégré de son type. Correction : choisir un autre symbole pour la fonction dans la gestion des articles, ou apporter le symbole dans le projet.	Una función de un artículo nombra un símbolo que el proyecto no tiene, como el de otro proyecto o uno eliminado, o uno con otro número de puntos de conexión. La función se coloca en su lugar con el símbolo integrado de su tipo. Solución: elegir otro símbolo para la función en la gestión de artículos, o llevar el símbolo al proyecto.
 A function of {} is protected: remove its protection to change or delete it	Eine Funktion von {} ist geschützt: Heben Sie den Schutz auf, um sie zu ändern oder zu löschen	Une fonction de {} est protégée : retirez sa protection pour la modifier ou la supprimer	Una función de {} está protegida: quite su protección para cambiarla o borrarla
+A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	Eine Funktion übernimmt ihr Kennzeichen vom Nachbarn in der Suchrichtung, aber dort liegt keiner, oder der Nachbar hat jetzt ein anderes Kennzeichen. Die Funktion behält ihr bisheriges. Abhilfe: sie neben ihr Betriebsmittel verschieben, in ihren Eigenschaften Kennzeichen übernehmen wählen oder ihr Kennzeichen eingeben, damit es ihr eigenes ist.	Une fonction reprend le repère de son voisin dans le sens de recherche, mais il n'y en a pas, ou le voisin a maintenant un autre repère. La fonction garde le repère qu'elle avait. Solution : la déplacer à côté de son appareil, utiliser Reprendre le repère dans ses propriétés, ou saisir son repère pour qu'il lui soit propre.	Una función toma el identificador de su vecino en la dirección de búsqueda, pero no hay ninguno o el vecino tiene ahora otro identificador. La función conserva el que tenía. Solución: moverla junto a su dispositivo, usar Adoptar identificador en sus propiedades o escribir su identificador para que sea propio.
 A global replacement table has no next level to fall back to	Eine globale Ersetzungstabelle hat keine nächste Ebene, auf die sie zurückfallen könnte	Une table de remplacement globale n'a pas de niveau suivant vers lequel se replier	Una tabla de sustitución global no tiene un nivel siguiente al que recurrir
 A harness does not fit the schematic or its own topology: a wire no longer exists, a segment or connector is at no node, a wire finds no way through the segments, or a bend is tighter than the bundle allows. Fix: assign the wires of the harness again, complete the segments and nodes, or widen the bend.	Ein Kabelbaum passt nicht zum Schaltplan oder zu seiner eigenen Topologie: Eine Leitung existiert nicht mehr, ein Segment oder Stecker liegt an keinem Knoten, eine Leitung findet keinen Weg durch die Segmente, oder eine Biegung ist enger, als das Bündel erlaubt. Behebung: Die Leitungen des Kabelbaums neu zuordnen, Segmente und Knoten ergänzen oder die Biegung weiten.	Un faisceau ne correspond pas au schéma ou à sa propre topologie : un fil n'existe plus, un segment ou un connecteur n'est à aucun nœud, un fil ne trouve pas de chemin par les segments, ou une courbure est plus serrée que le toron ne le permet. Correction : réaffecter les fils du faisceau, compléter les segments et les nœuds ou élargir la courbure.	Un mazo no encaja con el esquema o con su propia topología: un hilo ya no existe, un segmento o conector no está en ningún nodo, un hilo no encuentra camino por los segmentos, o una curva es más cerrada de lo que permite el haz. Corrección: volver a asignar los hilos del mazo, completar segmentos y nodos o abrir la curva.
 A harness goes with the source harness, an enclosure with the source panel	Ein Kabelbaum gehört zur Quelle harness, ein Gehäuse zur Quelle panel	Un faisceau va avec la source harness, une armoire avec la source panel	Un mazo va con la fuente harness, un armario con la fuente panel
@@ -250,6 +252,7 @@ Accessory {} refers to the unknown cable {}	Zubehör {} verweist auf das unbekan
 Accumulator	Hydrospeicher	Accumulateur	Acumulador
 Accuracy	Genauigkeit	Précision	Precisión
 Accuracy class	Genauigkeitsklasse	Classe de précision	Clase de precisión
+Across	Quer	En travers	Transversal
 Activate option {} first: it hides content of these pages	Aktivieren Sie zuerst die Option {}: Sie blendet Inhalt dieser Seiten aus	Activez d'abord l'option {} : elle masque du contenu de ces pages	Active primero la opción {}: oculta contenido de estas páginas
 Activate option {} in the target project first	Aktivieren Sie zuerst die Option {} im Zielprojekt	Activez d'abord l'option {} dans le projet cible	Active primero la opción {} en el proyecto de destino
 Active channel of a safety pair	Aktiver Kanal eines Sicherheitskanalpaars	Canal actif d'une paire de canaux de sécurité	Canal activo de un par de canales de seguridad
@@ -268,6 +271,7 @@ Adhesive	Kleben	Collé	Adhesivo
 Adjustable output voltage	Einstellbare Ausgangsspannung	Tension de sortie réglable	Tensión de salida ajustable
 Administer the server	Server verwalten	Administrer le serveur	Administrar el servidor
 Adopted tag	Übernommenes Kennzeichen	Repère repris	Identificador adoptado
+Adopted tags	Übernommene Kennzeichen	Repères repris	Identificadores adoptados
 Ae (m²)	Ae (m²)	Ae (m²)	Ae (m²)
 Air dryer	Drucklufttrockner	Sécheur d'air	Secador de aire
 Air outlet smaller than 1.1 times the inlet	Luftaustritt kleiner als das 1,1-Fache des Eintritts	Sortie d'air inférieure à 1,1 fois l'entrée	Salida de aire menor que 1,1 veces la entrada
@@ -349,6 +353,8 @@ Areas filled with a colour of their own are filled in the colour of their line.	
 Arms {} and {}	Arme {} und {}	Bras {} et {}	Brazos {} y {}
 Assemblies that contain themselves	Baugruppen, die sich selbst enthalten	Ensembles qui se contiennent eux-mêmes	Conjuntos que se contienen a sí mismos
 Assembly	Schaltgerätekombination	Ensemble	Conjunto
+Assembly overview	Baugruppenübersicht	Vue d'ensemble des ensembles	Resumen de conjuntos
+Assembly part	Baugruppen-Artikel	Article de l'ensemble	Artículo del conjunto
 Asset number	Anlagennummer	Numéro d'inventaire	Número de activo
 Assigned part position	Position des zugeordneten Artikels	Position de la pièce affectée	Posición de la pieza asignada
 Assigned part position {} does not exist on this device	Die Position {} des zugeordneten Artikels ist an diesem Gerät nicht vorhanden	La position {} de pièce affectée n’existe pas sur cet appareil	La posición {} de pieza asignada no existe en este dispositivo
@@ -420,6 +426,7 @@ Bookmarks by the page tree (structure, the default) or in a group per page type 
 Both ends	Beide Enden	Les deux extrémités	Ambos extremos
 Both sides have commits of their own, and without the merge driver git would merge the files line by line: set up the repository first, then pull	Beide Seiten haben eigene Commits, und ohne den Merge-Treiber würde git die Dateien Zeile für Zeile zusammenführen: Richten Sie zuerst das Repository ein, dann machen Sie den Pull	Les deux côtés ont leurs propres commits, et sans le pilote de fusion git fusionnerait les fichiers ligne par ligne : configurez d'abord le dépôt, puis faites le pull	Ambos lados tienen commits propios y, sin el controlador de fusión, git fusionaría los archivos línea por línea: configure primero el repositorio y después haga pull
 Bounce time	Prellzeit	Temps de rebond	Tiempo de rebote
+Boxes only	Nur Geräteboxen	Boîtes d'appareil seules	Solo cajas de dispositivo
 Bracket	Halter	Support	Soporte
 Braided sleeve	Geflechtschlauch	Gaine tressée	Funda trenzada
 Brake (electromagnetic)	Bremse (elektromagnetisch)	Frein (électromagnétique)	Freno (electromagnético)
@@ -1503,6 +1510,7 @@ Input delay	Eingangsverzögerung	Retard d'entrée	Retardo de entrada
 Input voltage	Eingangsspannung	Tension d'entrée	Tensión de entrada
 Inputs from	Eingänge von	Entrées de	Entradas de
 Inputs of symbols	Eingaben von Symbolen	Entrées des symboles	Entradas de símbolos
+Inputs used	Benutzte Eingänge	Entrées utilisées	Entradas usadas
 Inrush current	Einschaltstrom	Courant d'appel	Corriente de arranque
 Inside (°C)	Innen (°C)	Intérieur (°C)	Interior (°C)
 Inside a square: a QR code with this content	In einem Quadrat: ein QR-Code mit diesem Inhalt	Dans un carré : un code QR avec ce contenu	Dentro de un cuadrado: un código QR con este contenido
@@ -1974,6 +1982,7 @@ Nearest above in the column	Nächster darüber in der Spalte	Le plus proche au-d
 Nearest below in the column	Nächster darunter in der Spalte	Le plus proche au-dessous dans la colonne	El más cercano por debajo en la columna
 Needs the right {}	Benötigt das Recht {}	Nécessite le droit {}	Requiere el derecho {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Weder eine Excel-Arbeitsmappe (.xlsx) noch eine CSV-Datei in UTF-8	Ni un classeur Excel (.xlsx) ni un fichier CSV en UTF-8	Ni un libro de Excel (.xlsx) ni un archivo CSV en UTF-8
+Nesting level	Verschachtelung	Niveau d'imbrication	Nivel de anidamiento
 Net {}	Netz {}	Réseau {}	Red {}
 Net {} changed since its release: {} connection points are gone, {} are new	Das Netz {} hat sich seit seiner Freigabe geändert: {} Anschlüsse fehlen, {} sind neu	Le réseau {} a changé depuis sa validation : {} points de raccordement ont disparu, {} sont nouveaux	La red {} ha cambiado desde su liberación: faltan {} puntos de conexión, {} son nuevos
 Net {} has more than one wiring order: this one does not count	Das Netz {} hat mehr als eine Verdrahtungsreihenfolge: diese zählt nicht	Le réseau {} a plus d'un ordre de câblage : celui-ci ne compte pas	La red {} tiene más de un orden de cableado: este no cuenta
@@ -2270,6 +2279,7 @@ Output power	Ausgangsleistung	Puissance de sortie	Potencia de salida
 Output signal	Ausgangssignal	Signal de sortie	Señal de salida
 Output voltage	Ausgangsspannung	Tension de sortie	Tensión de salida
 Outputs to	Ausgänge an	Sorties vers	Salidas a
+Outputs used	Benutzte Ausgänge	Sorties utilisées	Salidas usadas
 Outside	Außerhalb	À l'extérieur	Fuera
 Outside lighting	Außenbeleuchtung	Éclairage extérieur	Iluminación exterior
 Outside of wall {}	Außenseite Wand {}	Face extérieure du mur {}	Exterior del muro {}
@@ -2327,6 +2337,7 @@ PLC card 8 digital inputs	SPS-Karte 8 digitale Eingänge	Carte API 8 entrées nu
 PLC card 8 digital outputs	SPS-Karte 8 digitale Ausgänge	Carte API 8 sorties numériques	Tarjeta PLC 8 salidas digitales
 PLC card data of {} without PLC points	SPS-Kartendaten von {} ohne SPS-Anschlüsse	Données de la carte API {} sans points API	Datos de la tarjeta PLC {} sin puntos PLC
 PLC card list	SPS-Kartenliste	Liste des cartes API	Lista de tarjetas PLC
+PLC card overview	SPS-Kartenübersicht	Vue d'ensemble des cartes API	Resumen de tarjetas PLC
 PLC card without an address in the source	SPS-Karte ohne Adresse in der Quelle	carte API sans adresse dans la source	tarjeta PLC sin dirección en el origen
 PLC card {} is a CPU without a CPU name	SPS-Karte {} ist eine CPU ohne CPU-Namen	La carte API {} est une CPU sans nom de CPU	La tarjeta PLC {} es una CPU sin nombre de CPU
 PLC card {} is not assigned to a station	SPS-Karte {} ist keiner Station zugeordnet	La carte automate {} n'est affectée à aucune station	La tarjeta PLC {} no está asignada a ninguna estación
@@ -2559,6 +2570,7 @@ Pipe connection (in / out)	Rohranschluss (Zu- / Ablauf)	Raccordement de tuyauter
 Pipe runs go on the walls, the ceiling or the floor inside the room	Rohrtrassen liegen an Wänden, Decke oder Boden im Raum	Les chemins de tuyauterie se posent sur les murs, le plafond ou le sol à l'intérieur de la pièce	Los recorridos de tubería van en las paredes, el techo o el suelo dentro de la sala
 Piston diameter	Kolbendurchmesser	Diamètre du piston	Diámetro del pistón
 Piston rod diameter	Kolbenstangendurchmesser	Diamètre de la tige de piston	Diámetro del vástago
+Placed macros	Platzierte Makros	Macros placées	Macros colocadas
 Placeholder object	Platzhalterobjekt	Objet de substitution	Objeto comodín
 Planned	Geplant	Planifiée	Planificado
 Planning container	Planungscontainer	Conteneur de planification	Contenedor de planificación
@@ -2757,6 +2769,7 @@ Pyramid roof	Zeltdach	Toit en pavillon	Cubierta piramidal
 QElectroTech project or element (.qet, .qetz, .elmt)	QElectroTech-Projekt oder -Bauteil (.qet, .qetz, .elmt)	Projet ou élément QElectroTech (.qet, .qetz, .elmt)	Proyecto o elemento de QElectroTech (.qet, .qetz, .elmt)
 QR code	QR-Code	Code QR	Código QR
 Qty	Menge	Qté	Cant.
+Qty per assembly	Menge je Baugruppe	Qté par ensemble	Cant. por conjunto
 Quality of a JPG, 1 to 100 (default: 90)	Qualität eines JPG, 1 bis 100 (Standard: 90)	Qualité d'un JPG, de 1 à 100 (par défaut : 90)	Calidad de un JPG, de 1 a 100 (por defecto: 90)
 Quantity with unit	Größe mit Einheit	Grandeur avec unité	Magnitud con unidad
 Quick coupling (outlet)	Schnellkupplung (Entnahmestelle)	Raccord rapide (prise)	Acoplamiento rápido (toma)
@@ -3019,6 +3032,7 @@ Schematic (multi-line)	Schaltplan (mehrpolig)	Schéma (multifilaire)	Esquema (mu
 Schematic A4 portrait	Schaltplan A4 hoch	Schéma A4 portrait	Esquema A4 vertical
 Screen fabric, 5 % open	Screen-Gewebe, 5 % offen	Toile screen, 5 % d'ouverture	Tejido screen, 5 % de apertura
 Search direction of strip and tag adoption	Suchrichtung der Übernahme von Klemmenleiste und Kennzeichen	Sens de recherche de la reprise du bornier et du repère	Dirección de búsqueda de la adopción de regleta y identificador
+Search direction of tag adoption	Suchrichtung der Kennzeichenübernahme	Sens de recherche de la reprise du repère	Dirección de búsqueda de la adopción del identificador
 Second	Sekunde	Seconde	Segundo
 Second end only	Nur zweites Ende	Seconde extrémité seulement	Solo el segundo extremo
 Secondary voltage	Sekundärspannung	Tension secondaire	Tensión secundaria
@@ -4128,6 +4142,7 @@ Timer relay coil, off-delay	Spule Zeitrelais, rückfallverzögert	Bobine de rela
 Timer relay coil, on-delay	Spule Zeitrelais, anzugsverzögert	Bobine de relais temporisé, retardé à l'appel	Bobina de relé temporizado, retardo a la conexión
 Title block {} comes from standard {}, further down the list than {}	Schriftfeld {} kommt aus der Norm {}, weiter unten in der Liste als {}	Le cartouche {} vient de la norme {}, plus bas dans la liste que {}	El cajetín {} viene de la norma {}, más abajo en la lista que {}
 Title blocks and report forms	Schriftfelder und Auswertungsformulare	Cartouches et formulaires de rapports	Cajetines y formularios de informes
+Title page	Titelblatt	Page de titre	Página de título
 To order	Zu bestellen	À commander	A pedir
 To the left	Nach links	Vers la gauche	Hacia la izquierda
 To the right	Nach rechts	Vers la droite	Hacia la derecha
@@ -5637,6 +5652,8 @@ yellow	gelb	jaune	amarillo
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: Ein Leiter mit {} mm² ist dünner, als der Anschluss aufnimmt (mindestens {} mm²)	{} : un fil de {} mm² est plus fin que ce qu'accepte le point de connexion (au moins {} mm²)	{}: un cable de {} mm² es más fino de lo que admite el punto de conexión (al menos {} mm²)
 {}: accessory {} fits none of the device's parts	{}: Zubehör {} passt zu keinem Artikel des Geräts	{} : l'accessoire {} ne convient à aucun article de l'appareil	{}: el accesorio {} no es compatible con ningún artículo del equipo
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: Bedienteil {} liegt {} mm über dem Boden, empfohlen {} … {} mm	{} : l'organe de commande {} est à {} mm au-dessus du sol, recommandé {} … {} mm	{}: el actuador {} está a {} mm sobre el suelo, recomendado {} … {} mm
+{}: adopts its tag, but no function lies in its search direction; it keeps the tag it had	{}: übernimmt sein Kennzeichen, aber in seiner Suchrichtung liegt keine Funktion; es behält sein bisheriges Kennzeichen	{} : reprend son repère, mais aucune fonction ne se trouve dans son sens de recherche ; il garde le repère qu'il avait	{}: adopta su identificador, pero no hay ninguna función en su dirección de búsqueda; conserva el que tenía
+{}: adopts its tag, but the function in its search direction is {} now	{}: übernimmt sein Kennzeichen, aber die Funktion in seiner Suchrichtung ist jetzt {}	{} : reprend son repère, mais la fonction dans son sens de recherche est maintenant {}	{}: adopta su identificador, pero la función en su dirección de búsqueda es ahora {}
 {}: air-termination rod {} stands off the roofs	{}: Fangstange {} steht neben den Dächern	{} : la tige captrice {} est hors des toits	{}: la punta captadora {} está fuera de los tejados
 {}: auxiliary function(s) without main function	{}: Hilfsfunktion(en) ohne Hauptfunktion	{} : fonction(s) auxiliaire(s) sans fonction principale	{}: función(es) auxiliar(es) sin función principal
 {}: block {} has no terminal on level {}	{}: Block {} hat keine Klemme auf Etage {}	{} : le bloc {} n'a pas de borne à l'étage {}	{}: el bloque {} no tiene borne en el nivel {}

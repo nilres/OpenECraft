@@ -356,6 +356,7 @@ Inch	İnç
 Incomplete	Eksik
 Info	Bilgi
 Input	Giriş
+Input bytes	Giriş baytları
 Insert after this page (default: at the end)	Bu sayfadan sonra ekle (varsayılan: sona)
 Inspection and test report	Muayene ve test raporu
 Inspector	Muayene eden
@@ -634,6 +635,7 @@ Other aspect	Diğer yön
 Outer diameter	Dış çap
 Outline	Dış hat
 Output	Çıkış
+Output bytes	Çıkış baytları
 Output file; without it the content is returned	Çıktı dosyası; verilmezse içerik döndürülür
 Output voltage (V)	Çıkış gerilimi (V)
 Overlap of nibbling hits (0 … 0.9)	Nibbling vuruşlarının bindirmesi (0 … 0.9)
@@ -915,6 +917,7 @@ Site	Arsa
 Site plan	Vaziyet planı
 Size	Boyut
 Slot	Yuva
+Slot number	Slot numarası
 Smallest illuminance	En küçük aydınlık şiddeti
 Solenoid not linked	Solenoid ilişkilendirilmemiş
 Sort by	Sıralama ölçütü
@@ -1036,6 +1039,7 @@ To check	Kontrol edilecek
 Tools	Takımlar
 Top	Üst
 Total	Genel toplam
+Total quantity	Toplam miktar
 Total weight	Toplam ağırlık
 Transformer	Transformatör
 Tutorial	Eğitim
@@ -1092,6 +1096,8 @@ User name	Kullanıcı adı
 Users	Kullanıcılar
 VAT ID	KDV numarası
 Value	Değer
+Value set	Değer kümesi
+Values	Değerler
 Variant	Varyant
 Variant of the macro (default: its first)	Makronun varyantı (varsayılan: ilki)
 Version	Sürüm

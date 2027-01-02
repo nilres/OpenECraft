@@ -1156,6 +1156,7 @@ Enclosures, devices to place and placed devices	Kabinler, yerleştirilecek ve ye
 End	Bitiş
 End angle	Bitiş açısı
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Klemens parçalarının teknik verilerinden klemens stoperleri ve uç kapakları (End bracket, End plate)
+End of a move: adopted device tags stay as they are	Taşımanın sonu: alınan cihaz etiketleri olduğu gibi kalır
 End of the arc	Yayın sonu
 End point	Bitiş noktası
 Enter a user name: other users see it on your locks.	Bir kullanıcı adı girin: diğer kullanıcılar bunu kilitlerinizde görür.
@@ -1584,7 +1585,6 @@ Index	Dizin
 Indices	İndeksler
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	İlk doğrulama (IEC 60364-6, DIN VDE 0100-600): şemadan doldurulur, sonuçlar buraya girilir
 Inner walls	İç duvarlar
-Input bytes	Giriş baytları
 Input of the PLC	PLC girişi
 Inputs	Girişler
 Insert	Ekle
@@ -2123,6 +2123,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	Filtreye uyan makro kutusu yok.
 No macros yet. Select items in a schematic and save them as a macro.	Henüz makro yok. Bir şemada öğeleri seçin ve makro olarak kaydedin.
 No modules: plug in PLC cards of the schematic.	Modül yok: şemadaki PLC kartlarını takın.
+No neighbour to adopt the tag from; it keeps the one it had	Etiketin alınabileceği komşu yok; önceki etiket korunur
 No numbers for	Numara verilmeyecekler
 No option fits the filter.	Filtreye uyan seçenek yok.
 No other cabinet in the project	Projede başka pano yok
@@ -2381,7 +2382,6 @@ Outer walls	Dış duvarlar
 Outlets	Prizler
 Outlets, switches, heating	Prizler, anahtarlar, ısıtma
 Outlines	Dış hatlar
-Output bytes	Çıkış baytları
 Output failed: {}	Çıktı başarısız oldu: {}
 Output of the PLC	PLC çıkışı
 Output to another project	Başka bir projeye çıktı
@@ -3977,9 +3977,7 @@ User / group	Kullanıcı / grup
 User defined property	Kullanıcı tanımlı özellik
 User names, separated by commas	Virgülle ayrılmış kullanıcı adları
 User setting: the page of the target in projects created with New project	Kullanıcı ayarı: Yeni proje ile oluşturulan projelerde hedefin sayfası
-Value set	Değer kümesi
 Value sets	Değer kümeleri
-Values	Değerler
 Values (KEY=value; …)	Değerler (KEY=değer; …)
 Values separated by commas	Virgülle ayrılmış değerler
 Values without a property definition (free project properties, removed definitions)	Özellik tanımı olmayan değerler (serbest proje özellikleri, kaldırılmış tanımlar)
