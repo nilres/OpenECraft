@@ -1753,7 +1753,7 @@ impl App {
         self.working_sections_ui.forget_project(self.current);
         self.page_filter.forget();
         self.page_list = Default::default();
-        self.page_preview = Default::default();
+        *self.page_preview = Default::default();
         self.structure_ui.remove(&self.current);
         self.bill_ui.forget_project(self.current);
         self.review_ui.forget_project();
@@ -1798,7 +1798,7 @@ impl App {
         self.working_sections_ui.forget_project(self.current);
         self.page_filter.forget();
         self.page_list = Default::default();
-        self.page_preview = Default::default();
+        *self.page_preview = Default::default();
         self.adapt_pages.take_if(|(project, _)| *project == self.current);
         self.structure_ui.remove(&self.current);
         self.bill_ui.forget_project(self.current);
