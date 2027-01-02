@@ -198,6 +198,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - A point without sensor / actuator search and the settings of target tracking of symbolic addresses (built-in properties 546 to 548, `plc.no_target_search`, `project.plc_symbolic_automatic`, `project.plc_symbolic_fallback`, F10.6 PR 1).
 - What target tracking takes as a target and the address scheme of new PLC stations (built-in properties 563 and 564, `project.plc_targets_alike`, `project.plc_scheme`, F10.9 PR 2).
 - The user-defined data type a symbolic address is in (built-in properties 566 and 567, `plc.udt_name`, `plc.udt_type`, F10.6 PR 2).
+- The free symbolic addresses of a PLC card (`PlcCard::free_addresses`, F10.6 PR 3).
 
 **Macros, options and generated pages**
 

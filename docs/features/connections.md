@@ -211,6 +211,11 @@ fit them, with its cross-section; the new cable has only these cores and takes n
 connection no core fits gets none, and the check of the definition line names it. Drawn over wires of a cable, the line
 is one of that cable and gives its free cores to the other connections.
 
+*Length known* in the context menu of a cable in the cable navigator (`set_cable --cable -W1 --length 12 --fixed_length true`) keeps
+the length you entered, e.g. that of a ready-made cable: *Take over cut lengths* of the *Field wiring* (`field_plan --apply true`)
+and *Write cable lengths* of the building installation leave it alone. The check *Field wiring* reports a known length that is
+shorter than the planned route with its drops and reserves, and a cable marked this way without a length.
+
 ## Connection and cable definitions
 
 Cable core labels keep clear of the definition line and their wire automatically.
