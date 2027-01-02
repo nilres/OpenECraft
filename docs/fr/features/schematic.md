@@ -189,6 +189,21 @@ commencent la structure d'une machine, d'une installation de procédé, d'une li
 fabrication, d'un réseau d'alimentation électrique ou d'un bâtiment avec des
 identifiants d'exemple.
 
+**Plusieurs identificateurs à la fois.** `rename_structure --levels_below false` renomme
+un identificateur et laisse les niveaux en dessous. `replace_in_structure` remplace un
+texte dans les identificateurs et leurs descriptions, `upper_case_structure` met les
+identificateurs en majuscules, et `paste_structure` définit des lignes copiées d'un
+tableur (identificateur, description) ; `--dry_run` liste seulement les changements. Les
+pages, les cadres de structure, les appareils, les câbles, les zones de travail et les blocs
+de rapport suivent, en une seule étape d'annulation. Un caractère non
+autorisé est refusé, et les identificateurs qui reçoivent le même texte n'en font plus
+qu'un seulement avec `--merge`. Un renommage qui donnerait à plusieurs pages le même nom
+complet est refusé et les nomme.
+Dans la gestion de la structure, *Modifier plusieurs identificateurs* fait de même : il
+montre d'abord ce qui change et ne réunit des identificateurs que si *Réunir les
+identificateurs qui reçoivent le même texte* est activé. Un renommage y a l'option *Avec
+les niveaux en dessous*.
+
 **Codes lettres.** *Gestion des identificateurs de structure › Codes lettres* choisit
 comment s'écrivent les lettres des repères d'appareil : IEC 81346-2:2009 avec une
 lettre (`-K1` relais, `-Q1` contacteur) ou deux lettres (`-KF1`, `-QA1`), IEC
@@ -525,6 +540,19 @@ quitte le volet de la page. Bouger ou appuyer la souris sur la page rend la page
 pointeur ; F9 affiche ou masque le curseur. Les touches restent à un champ de texte qui a
 le clavier ; elles se changent dans *Fichier › Paramètres › Touches et gestes*.
 
+Quand plusieurs symboles sont sélectionnés, le volet *Propriétés* liste sous les autres cartes
+les propriétés que leurs appareils et leurs fonctions ont en commun, chaque liste avec un
+filtre et *Uniquement avec valeurs*. Une valeur partagée est montrée, *(plusieurs)* figure là
+où elles diffèrent, et une valeur héritée apparaît en pâle. Une saisie vaut pour tous en une
+seule étape d'annulation, ou pour aucun si l'un la refuse ; le bouton *Supprimer la valeur* à
+côté du champ supprime les valeurs de tous. Un champ vide ne change rien là où les valeurs
+diffèrent, et Échap abandonne ce qui a été tapé. Ce qui nomme un seul objet (désignation,
+numéro et étage de borne, adresse et voie API, conducteur) n'est pas listé. *Accueil ›
+Rechercher › Sélectionner le même type*, aussi dans le menu contextuel de la sélection, ajoute
+tout ce qui est du même type sur la page : mêmes symboles, fils, textes, formes du même genre ;
+les éléments d'un calque masqué ou verrouillé sont laissés de côté. Commande : `set_properties`
+avec `objects`.
+
 ## Textes
 
 Textes libres avec rotation (0 … 359°, par exemple lisibles vers le haut le long d'un
@@ -831,6 +859,17 @@ fils, bornes et broches, câbles, numéros d'article, descriptions) avec les opt
 casse et de mots entiers, saute aux résultats et remplace du texte dans les textes
 libres, les textes de fonction et les descriptions (les pages validées restent telles
 quelles). Commandes : `find`, `replace_text`.
+
+Le texte est lu tel qu'il est écrit, avec des caractères génériques (`*` des caractères
+quelconques sauf l'espace, `?` un seul : `M1*` trouve `-M1` et `-M12`, pas `-KM1`) ou comme une
+expression régulière, dont le premier groupe est `$1` dans le remplacement. *Seulement la page
+actuelle* et *Dans la structure* (`=A1+L1` : appareils, bornes et câbles selon leur repère, le
+reste selon sa page) limitent la recherche et le remplacement. Les potentiels et les macros
+placées se trouvent par leur nom.
+
+*Aller à* (*Accueil › Rechercher*, aussi d'un clic droit sur un appareil) liste tous les endroits
+de l'appareil sélectionné : ses fonctions sur les pages et ses éléments dans l'implantation
+d'armoire, en vue 2D et en vue 3D. Un clic y mène. Commande : `list_placements`.
 
 ## Navigateurs
 

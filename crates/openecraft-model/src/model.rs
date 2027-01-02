@@ -37,6 +37,7 @@ pub mod page_types;
 pub mod records;
 pub mod numbering_schemes;
 pub mod scripts;
+pub mod bill_numbers;
 pub mod graphics;
 pub mod potentials;
 pub mod checks;
@@ -73,6 +74,7 @@ pub mod released;
 pub mod protection;
 pub mod compare;
 pub mod comparison;
+pub mod workflow_bundle;
 pub mod connection;
 pub mod line;
 pub mod properties;
@@ -208,6 +210,16 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// roadmap F26.2), left out at their default, which 0.1.8 would drop on a save.
 /// The numbering schemes can hold the order of the tree ([`numbering_schemes::ItemScheme::order`], roadmap 3.7), left out
 /// when nothing was moved, which 0.1.8 would drop on a save.
+/// A project option can be a choice of a group ([`options::ModelOption::group`], roadmap F12.6) and have sections
+/// ([`options::ModelOption::sections`]), left out when it is of none and has none, which 0.1.8 would drop on a save.
+/// A macro can have a version and a source ([`macros::MacroData`]), and a macro box holds them with the description of its
+/// macro ([`macro_box::MacroBox::data`], roadmap F12.4), left out where there are none, which 0.1.8 would drop on a save.
+/// The parts can have position numbers of the bill of materials ([`Project::bill_numbers`], roadmap F13.13), left out
+/// where none are given, which 0.1.8 would drop on a save.
+/// A project can have workflow bundles and the comparison and import scheme it uses ([`workflow_bundle::SchemeBundles`],
+/// roadmap 2.53), left out where there are none, which 0.1.8 would drop on a save.
+/// The project can have update schemes of macros ([`macro_box::MacroUpdateScheme`], roadmap F12.5), left out where there are
+/// none, which 0.1.8 would drop on a save.
 /// 2026.12.28 writes numbers as the IDs of the nodes, segments, protections and fixings of harnesses and in what refers to
 /// them (roadmap 2.42), where the builds before read texts. Reading an older file gives them ([`harness::Harness`]).
 ///
@@ -365,6 +377,9 @@ pub struct Project {
     /// (`openecraft_core::compare::matching::scheme`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub comparison_schemes: Vec<comparison::ComparisonScheme>,
+    /// The workflow bundles of the project (roadmap 2.53) and the comparison and import scheme it uses.
+    #[serde(skip_serializing_if = "workflow_bundle::SchemeBundles::is_default")]
+    pub scheme_bundles: workflow_bundle::SchemeBundles,
     /// The files collected from the links of the project (roadmap 3.23), each name once: a link `document:<name>`
     /// means the one of that name (`openecraft_core::collected_files`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -374,6 +389,12 @@ pub struct Project {
     /// can contain ([`config::ConfigInstance`]), with parameters or not.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub component_classes: Vec<openecraft_parts::Shared<macros::Macro>>,
+    /// Which placed macros an update takes, kept by a name (roadmap F12.5).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub macro_update_schemes: Vec<macro_box::MacroUpdateScheme>,
+    /// The position numbers of the bill of materials (roadmap F13.13).
+    #[serde(skip_serializing_if = "bill_numbers::BillNumbers::is_empty")]
+    pub bill_numbers: bill_numbers::BillNumbers,
     /// The kinds of the records of plugins (roadmap 2.47), by their key `<plugin>.<name>`.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub record_kinds: BTreeMap<String, records::RecordKind>,
@@ -496,7 +517,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, collected_files, component_classes, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, scheme_bundles, collected_files, component_classes, macro_update_schemes, bill_numbers, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -540,8 +561,11 @@ impl Project {
             scripts: scripts.clone(),
             numbering_schemes: numbering_schemes.clone(),
             comparison_schemes: comparison_schemes.clone(),
+            scheme_bundles: scheme_bundles.clone(),
             collected_files: collected_files.clone(),
             component_classes: component_classes.clone(),
+            macro_update_schemes: macro_update_schemes.clone(),
+            bill_numbers: bill_numbers.clone(),
             record_kinds: record_kinds.clone(),
             records: records.clone(),
             layers: layers.clone(),
@@ -626,8 +650,11 @@ impl Default for Project {
             scripts: Vec::new(),
             numbering_schemes: Vec::new(),
             comparison_schemes: Vec::new(),
+            scheme_bundles: Default::default(),
             collected_files: Vec::new(),
             component_classes: Vec::new(),
+            macro_update_schemes: Vec::new(),
+            bill_numbers: Default::default(),
             record_kinds: Default::default(),
             records: Default::default(),
             layers: Vec::new(),
@@ -864,10 +891,11 @@ pub enum ReportKind {
     AssemblyRatings,
     /// The KNX devices with their individual addresses, lines and bus current.
     KnxDevices,
+    ConnectionTracking,
 }
 
 impl ReportKind {
-    pub const ALL: [ReportKind; 58] = [
+    pub const ALL: [ReportKind; 59] = [
         ReportKind::TableOfContents,
         ReportKind::StructureOverview,
         ReportKind::DeviceList,
@@ -926,6 +954,7 @@ impl ReportKind {
         ReportKind::BoardOverview,
         ReportKind::AssemblyRatings,
         ReportKind::KnxDevices,
+        ReportKind::ConnectionTracking,
     ];
 
     /// English catalog key of the title.
@@ -989,6 +1018,7 @@ impl ReportKind {
             ReportKind::CopperBars => tr_const!("Copper bars"),
             ReportKind::AssemblyRatings => tr_const!("Assembly ratings (IEC 61439)"),
             ReportKind::KnxDevices => tr_const!("KNX devices (individual addresses, bus current)"),
+            ReportKind::ConnectionTracking => tr_const!("Connection tracking"),
         }
     }
 
@@ -1058,6 +1088,7 @@ impl ReportKind {
             ReportKind::CopperBars => "copper_bars",
             ReportKind::AssemblyRatings => "assembly_ratings",
             ReportKind::KnxDevices => "knx_devices",
+            ReportKind::ConnectionTracking => "connection_tracking",
         }
     }
 

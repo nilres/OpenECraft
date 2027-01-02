@@ -13,6 +13,7 @@ A new page type needs the built-in type it is based on: {}	Een nieuw paginatype 
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	Een nummeringsschema heeft segmenten nodig, elk met een eigen sleutel en een stap van 1 of meer
 A page type key is lower case letters, digits and _: {}	Een sleutel van een paginatype bestaat uit kleine letters, cijfers en _: {}
 A page type that connects automatically must be analysed	Een paginatype dat automatisch verbindt, moet geanalyseerd worden
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	Een wachtwoord in de opties mag niet met een spatie beginnen of eindigen en geen komma aan het einde of twee komma's achter elkaar hebben
 A pipe run keeps its corners: remove it and add it anew	Een leidingtracé behoudt zijn hoeken: verwijder het en voeg het opnieuw toe
 A report definition named {} exists already	Er bestaat al een rapportdefinitie met de naam {}
 A round cutout, a hexagon and an octagon have one size: give a diameter	Een ronde uitsparing, een zeshoek en een achthoek hebben één maat: geef een diameter op
@@ -28,7 +29,7 @@ A {} has no {}; it takes {}	{} heeft geen {}; het neemt {}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0, A1, A2, A3, A4, Letter, Legal, Tabloid of custom
 Accepts a message as checked, so that it is no longer counted until it changes	Accepteert een melding als gecontroleerd, zodat deze niet meer wordt meegeteld totdat deze verandert
 Accessory part number, e.g. GEN.GLAND-M25	Artikelnummer van het toebehoren, bijv. GEN.GLAND-M25
-Activates (shows) or deactivates (hides) the content of a project option	Activeert (toont) of deactiveert (verbergt) de inhoud van een projectoptie
+Activates (shows) or deactivates (hides) the content of a project option; activating one of a group deactivates the others of the group	Activeert (toont) of deactiveert (verbergt) de inhoud van een projectoptie; een optie van een groep activeren deactiveert de andere van de groep
 Additional power loss in W	Extra vermogensverlies in W
 Address scheme: siemens, iec or rockwell	Adresschema: siemens, iec of rockwell
 Adds a PV array to a roof: rows of modules on rails and roof hooks parallel to a slope, or on a flat roof tilted or east-west on ballasted mounting bases; without x and z in the middle of the front or right slope. Without building and roof a freestanding array on the plot: rows of tilted tables on rammed posts, without x and z in front of what stands in the plant. The modules and the mounting material go into the bill of materials	Voegt een PV-veld aan een dak toe: rijen modules op rails en dakhaken evenwijdig aan een dakvlak, of op een plat dak schuin of oost-west op geballaste montagevoeten; zonder x en z in het midden van het voorste of rechter dakvlak. Zonder gebouw en dak een vrijstaand veld op het perceel: rijen schuine tafels op geheide palen, zonder x en z vóór wat er in de installatie staat. De modules en het montagemateriaal komen in de stuklijst
@@ -42,7 +43,7 @@ Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrie
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Voegt een knooppunt van het tracénetwerk toe (aftakking, doorvoer, punt waar een behuizing of apparaat wordt bereikt)
 Adds a page	Voegt een pagina toe
 Adds a planned device to a segment or changes it	Voegt een gepland apparaat aan een segment toe of wijzigt het
-Adds a project option or changes its description and condition	Voegt een projectoptie toe of wijzigt de beschrijving en voorwaarde ervan
+Adds a project option or changes its description, condition and group; what is not given stays	Voegt een projectoptie toe of wijzigt de beschrijving, voorwaarde en groep ervan; wat niet is opgegeven, blijft
 Adds a routing path (cable tray, tube guide) over the mounting plate that routes prefer	Voegt boven de montageplaat een routeringspad toe (kabelgoot, slanggeleiding) dat routes bij voorkeur volgen
 Adds a segment below another one (or at the top)	Voegt een segment toe onder een ander segment (of bovenaan)
 Adds a segment of the field route network between two nodes: cable tray, ladder, trunking, conduit, drag chain, buried or free run	Voegt een segment van het tracénetwerk toe tussen twee knooppunten: kabelbaan, kabelladder, kabelgoot, installatiebuis, sleepketting, ondergronds of vrij
@@ -60,6 +61,7 @@ Adds an installation plan page for every level with rooms that has none yet; the
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Voegt een markeringsschema aan het project toe of wijzigt het, verwijdert het, of selecteert het schema dat voor de markeringsexport wordt gebruikt
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Voegt een machine van het project toe of wijzigt deze (een ingebouwde machine met dezelfde ID wordt vervangen), of verwijdert deze
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Voegt een paginatype van het project toe op basis van een ingebouwd type of wijzigt het; een type met de sleutel van een ingebouwd type neemt diens plaats in
+Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one	Voegt een updateschema van macro's toe of wijzigt het, een bibliotheekelement: de macro's en de pagina's waarvan een update de macrokaders neemt; wat niet is opgegeven, blijft. In de namen staat * voor willekeurige tekens en ? voor één
 Adds the devices of a template to a segment	Voegt de apparaten van een sjabloon toe aan een segment
 Adds the outline of a machine, building or area to the plant layout	Voegt de contour van een machine, gebouw of zone toe aan de installatielay-out
 Adds the symbols of a KiCad symbol library to the symbols of the project; symbols read before are replaced	Voegt de symbolen van een KiCad-symboolbibliotheek toe aan de symbolen van het project; eerder ingelezen symbolen worden vervangen
@@ -135,6 +137,7 @@ Bus system {} exists already	Bussysteem {} bestaat al
 Busbar machine program (CSV)	Programma van de railbewerkingsmachine (CSV)
 CNC machine with its tools (JSON)	CNC-machine met haar gereedschappen (JSON)
 CNC operations	CNC-bewerkingen
+CNC programs (ZIP)	CNC-programma's (ZIP)
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	CNC-programma's voor boor-, frees- en ponsmachines, koperrail buigen, behuizingsconfigurator, overdracht aan de productie en productieterugmelding
 Cable tag (default: the next free -W)	Kabelcode (standaard: de volgende vrije -W)
 Cable tag, e.g. -W1	Kabelaanduiding, bijv. -W1
@@ -175,6 +178,8 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Wijzigt de naam, plaats, grootte, soort of artikelen van een montagevlak; wat erop gemonteerd is, gaat mee
 Changes the properties of a wire	Wijzigt de eigenschappen van een draad
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Wijzigt het systeem, het formaat en de componenten van een behuizing (sokkel, gekoppelde zijden, wartelplaat); verankerde elementen volgen
+Changes the version, the source and the description a macro box holds; what is not given stays. A macro generated from the box or saved from it gets them; an update of the box replaces them by those of its macro and lists what it replaced	Wijzigt de versie, de bron en de beschrijving van een macrokader; wat niet is opgegeven blijft. Een macro die uit het kader wordt gegenereerd of opgeslagen krijgt ze; een update van het kader vervangt ze door die van de macro en noemt wat is vervangen
+Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	Wijzigt waarden van een geplaatste macro ter plaatse: de symbolen behouden hun apparaatcoderingen en draden. Somt op wat is toegevoegd, verwijderd en over handmatige wijzigingen heen is geschreven. Geweigerd als een draad buiten de macro zijn aansluitpunt zou verliezen
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Alleen de als gecontroleerd geaccepteerde meldingen controleren: die nog gevonden worden blijven, de andere worden als opgelost vermeld
 Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Controleschema alleen voor deze controle: een van het project op naam of ID, een controleschemabestand of de JSON ervan
 Check the entire project whatever the scope says	Het hele project controleren, ongeacht het bereik
@@ -206,7 +211,7 @@ Column {} is listed twice	Kolom {} staat er twee keer in
 Columns of the pattern	Kolommen van het patroon
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	Kolommen per pagina (page), doorlopend over het project (project) of over de pagina's van dezelfde structuur (de sleutel van een aspect: function, location …)
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Kolommen, gescheiden door komma's: Material, Category, Text, Count, Enclosure, Group, No
-Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Vergelijkingsschema voor een project zonder gemeenschappelijke geschiedenis: objecten worden gekoppeld via zijn koppelsleutels, niet via ID (standard: het meegeleverde schema)
+Comparison scheme	Vergelijkingsschema
 Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	Voltooide planningsgegevens: geplande apparaten die zijn verfijnd tot een apparaat met hun waarden, en de containers en segmenten waar verder niets in zit; ook hun geplande vermogen en spanning verdwijnen (standaard: false)
 Conductive frame that needs equipotential bonding	Geleidend frame dat in de potentiaalvereffening moet worden opgenomen
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	Configuratie van een behuizing voor de configurator van de behuizingsfabrikant: systeem, maat, componenten, toebehoren en bewerking
@@ -235,7 +240,6 @@ Corner points on the mounting plate in mm	Hoekpunten op de montageplaat in mm
 Corner radius of a rectangular cutout in mm	Hoekradius van een rechthoekige uitsparing in mm
 Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	Hoeken van een vrije uitsparing in mm vanaf een willekeurig punt, x naar rechts en y naar beneden, bijv. 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Hoeken van de omtrek in mm, minstens 3, bijv. 0,0 100,0 100,80
-Correction of the time estimate	Correctie van de tijdschatting
 Cost of free air against ducts and routing paths	Kosten van vrij in de lucht ten opzichte van goten en routeringspaden
 Counting step (default 1)	Telstap (standaard 1)
 Covers fitted; false takes them off	Afdekkingen aangebracht; false neemt ze af
@@ -275,7 +279,6 @@ Cut lengths of cables rounded up to this step in mm	Snijlengtes van kabels naar 
 Cut lengths of tubes rounded up to this step in mm	Snijlengtes van slangen naar boven afgerond op deze stap in mm
 Cut lengths of wires rounded up to this step in mm	Snijlengtes van draden naar boven afgerond op deze stap in mm
 Cut lengths rounded up to this step in metres	Snijlengten naar boven afgerond op deze stapgrootte in meter
-Cut threads on the machine	Schroefdraad op de machine tappen
 Cuts an opening into a face of an enclosure: a rectangle, a round one, a slot, a hexagon or an octagon	Snijdt een opening in een vlak van een behuizing: rechthoek, rond, sleufgat, zeshoek of achthoek
 Cutting allowance per tube end in mm	Snijtoeslag per buiseinde in mm
 Cycle time in ms (default: 10)	Cyclustijd in ms (standaard: 10)
@@ -292,6 +295,7 @@ Defines a reusable project function definition or changes it	Definieert een herb
 Defines a structure identifier or a code of a page aspect (document kind) or changes its description	Definieert een structuuraanduiding of een code van een pagina-aspect (documentsoort) of wijzigt de beschrijving ervan
 Defines a user property or changes it	Definieert een gebruikerseigenschap of wijzigt deze
 Defines all identifiers in use and / or removes the definitions nobody uses	Definieert alle gebruikte aanduidingen en / of verwijdert de definities die niemand gebruikt
+Defines structure identifiers from rows copied from a spreadsheet: identifier, tab, description	Definieert structuuraanduidingen uit rijen die uit een spreadsheet zijn gekopieerd: aanduiding, tab, beschrijving
 Definition to start from	Uitgangsdefinitie
 Deletes a PCT loop of the pre-planning	Verwijdert een PCT-lus van de voorplanning
 Deletes a cable; its wires stay and lose cable and core	Verwijdert een kabel; de draden blijven en verliezen kabel en ader
@@ -314,6 +318,7 @@ Deletes a work area	Verwijdert een werkgebied
 Deletes symbols, wires, texts and shapes	Verwijdert symbolen, draden, teksten en vormen
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Verwijdert de rapportblokken op en onder een structuurniveau met de pagina's die ze hebben gegenereerd; vaste pagina's uit een ander project blijven
 Depth in mm	Diepte in mm
+Description of the macro	Beschrijving van de macro
 Device boxes	Apparaatboxen
 Device description id (empty: from the parts)	Id van de apparaatbeschrijving (leeg: uit de artikelen)
 Device description id of the head (list_device_descriptions)	Id van de apparaatbeschrijving van de kop (list_device_descriptions)
@@ -357,6 +362,7 @@ Distance of devices to the plate edge	Afstand van apparaten tot de plaatrand
 Distance of the border from the paper edge in mm	Afstand van de rand tot de papierrand in mm
 Distance of the line from the first point in mm: above a horizontal, to the right of a vertical dimension where positive	Afstand van de lijn tot het eerste punt in mm: positief boven een horizontale, rechts van een verticale maat
 Distance of the points of the calculation in mm; 0: by the size of the room	Afstand van de punten van de berekening in mm; 0: naar de grootte van de ruimte
+Distance of two numbers (default 1)	Afstand tussen twee nummers (standaard 1)
 Distribute vertically (default horizontally)	Verticaal verdelen (standaard horizontaal)
 Distributes symbols, texts and graphics evenly between the first and the last one	Verdeelt symbolen, teksten en grafiek gelijkmatig tussen de eerste en de laatste
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Gelijktijdigheidsfactor van de belastingen (0: IEC 61439-1, tabel 101)
@@ -409,6 +415,7 @@ End brackets and end plates from the tech data of the terminal parts	Eindsteunen
 End holes from the bar end as a multiple of the width	Eindboringen vanaf het railuiteinde als veelvoud van de breedte
 End: device tag and connection point, e.g. -S1:14	Einde: apparaataanduiding en aansluitpunt, bijv. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Vluchtroute: zijn id zoals calculate_emergency_lighting het toont
+Every macro box of the project	Alle macrokaders van het project
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Verwisselt bron en doel van een verbinding in één stap; de afwerkingen en de andere gegevens van elk uiteinde blijven bij zijn aansluitpunt
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Vervangt het symbool van een plaatsing door een symbool met hetzelfde aantal aansluitpunten; de gegevens en de draden blijven behouden. update_symbol accepteert ook een symbool met een ander aantal
 Explain a page	Pagina uitleggen
@@ -438,6 +445,7 @@ First byte of the inputs (and outputs)	Eerste byte van de ingangen (en uitgangen
 First byte of the outputs if it differs; -1 removes it	Eerste byte van de uitgangen als die afwijkt; -1 verwijdert deze
 First counter value (default 1)	Eerste tellerwaarde (standaard 1)
 First give the devices whose letters do not fit the project's letter codes the code of their class (-K3 to -QA3, with all their functions)	Geef eerst de apparaten waarvan de letters niet bij de lettercodes van het project passen de code van hun klasse (-K3 naar -QA3, met al hun functies)
+First number (default 1)	Eerste nummer (standaard 1)
 First page number (default 1)	Eerste paginanummer (standaard 1)
 First row with the column names	Eerste rij met de kolomnamen
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Brengt de kunststof afdekkingen van alle velden van het veldraster van een behuizing, of van elke behuizing, aan of neemt ze allemaal af
@@ -447,7 +455,7 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Platte daken en vrijstaand: richting waarin de modules wijzen in graden, tegen de klok in van bovenaf gezien (0: naar +z)
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Voor een symbool: de sleutel van het meegeleverde symbool in plaats waarvan het wordt getekend, bijv. coil; beide moeten dezelfde aansluitpunten hebben
 Forgets the manual order of the pins of a plug: they follow their designations	Vergeet de handmatige volgorde van de pinnen van een stekker: ze volgen hun aanduidingen
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formulier: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (klem- en kabelschema's als tekening), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
+Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Formulier: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (klem- en kabelschema's als tekening), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Formaat van de apparaatnaam, een expressie van de formaattaal: letter, n (teller, alleen of als pad(n, width)), page, column en row verbonden met &; standaard het aanduidingsformaat van het project (device_tags), anders letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	Formaat van de apparaatnaam, een expressie van de formaattaal: letter, n (teller, alleen of als pad(n, width)), page, column en row verbonden met &; bijv. letter & pad_digits(page, 2) & \".\" & column & row geeft -Q09.2B
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	Indeling van het schema format: {n} (teller), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
@@ -487,9 +495,11 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Genereert de pagina's van de rapportblokken op en onder een structuurniveau opnieuw; de andere blokken en vaste pagina's blijven zoals ze zijn
 Generates the program of the busbar machine: cuts, punched holes and bends	Genereert het programma van de railbewerkingsmachine: snedes, geponste gaten en buigingen
 Give a device tag or a part number	Geef een apparaataanduiding of een artikelnummer op
+Give a macro box, the name of a macro or all	Geef een macrokader, de naam van een macro of alle op
 Give a macro or the name of one the project has	Geef een macro of de naam van een macro van het project op
 Give either a page or a building and a level	Geef een pagina of een gebouw en een niveau op
 Give either view or definition	Geef view of definition op, niet beide
+Give items to add or to release	Geef elementen op om toe te voegen of vrij te geven
 Give only one of {}	Geef slechts een van {} op
 Give the corners of the outline or a drawing, not both	Geef de hoeken van de contour of een tekening op, niet beide
 Give the latitude and the longitude together	Geef de breedtegraad en de lengtegraad samen op
@@ -500,18 +510,22 @@ Give the name and the text of the file, or remove	Geef de naam en de tekst van h
 Give the segments or the scheme of a plugin, not both	Geef de segmenten of het schema van een plugin op, niet beide
 Give the text of a weather file (epw), synthetic or remove	Geef de tekst van een weerbestand (epw), synthetisch of verwijder
 Give the window (id) or the room	Geef het raam (id) of de ruimte op
+Give values or a value set	Geef waarden of een waardenset op
 Give x and y or a symbol	Geef x en y of een symbool op
 Give x and z together	Geef x en z samen op
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	Geef x en z op met het nummer van één punt: het punt dat wordt verplaatst of het punt waarna een nieuw wordt toegevoegd
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Geeft een gebouw een bliksembeveiliging of wijzigt die: de klasse, het aantal afleidingen en het artikel van de geleiders; opvanggeleiders op de nokken en hoekkepers (een maas op platte daken), afleidingen met meetverbindingen naar de aardelektroden; of verwijdert die
+Gives a cabinet the mounting planes, the area of the mounting plate and the settings of items (fastening, drilling pattern, collision class, closed and preferred ducts) that another cabinet has and it lacks; no item is added, and what is left to do by hand is listed in open	Geeft een kast de montagevlakken, het oppervlak van de montageplaat en de instellingen van elementen (bevestiging, boorpatroon, botsingsklasse, afgesloten en voorkeurskabelgoten) die een andere kast heeft en die zij mist; er komt geen element bij en wat met de hand te doen blijft, staat in open
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	Geeft een pagina een type op basis van het ingebouwde type van haar soort; een grafisch type wordt geweigerd voor een pagina met functies
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Geeft een artikel van het project de lichtverdeling van zijn fabrikant uit de tekst van een EULUMDAT-bestand (.ldt) of IES-bestand (.ies), of neemt die weg; de verlichtingsberekening gebruikt die voor elk armatuur met dit artikel
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	Geeft een raam in een wand of een dakraam – of elk raam van een ruimte – een zonwering voor het daglicht op een moment, of wijzigt die die het heeft: een doek met het aandeel van het licht dat het doorlaat en het aandeel dat openingen zijn, of lamellen met hun breedte, afstand, kanteling en reflectiefactor, en hoe ver die is neergelaten. Een nieuwe zonwering is helemaal omlaag. Het deel van een raam dat de zonwering bedekt laat zon en hemel alleen door zoals de zonwering dat doet en verstrooit de rest van wat de zonwering doorlaat in de ruimte; de daglichtfactor wordt zonder zonwering berekend
 Gives the item numbers of the project's symbols or function definitions a numbering scheme of the project, a library item, in place of the shipped one; with remove the shipped scheme applies again. Changes no number: answers with the items whose number does not fit the scheme	Geeft de itemnummers van de symbolen of functiedefinities van het project een nummeringsschema van het project, een bibliotheekitem, in plaats van het meegeleverde; met remove geldt het meegeleverde weer. Wijzigt geen nummer: het antwoord noemt de items waarvan het nummer niet in het schema past
+Gives the parts of the bill of materials position numbers that stay when parts are added or removed; the report shows them as position. Without only_missing every part is numbered anew	Geeft de artikelen van de stuklijst positienummers die blijven wanneer artikelen worden toegevoegd of verwijderd; het rapport toont ze als positie. Zonder only_missing wordt elk artikel opnieuw genummerd
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	Geeft het perceel een weerjaar voor het daglicht van de ruimtes over een jaar (calculate_daylight_year): de tekst van een weerbestand (EPW) met de straling van zon en hemel in elk van de 8760 uren van een jaar, of, waar geen bestand van de plaats beschikbaar is, een jaar samengesteld uit heldere, half bewolkte en bewolkte dagen op een breedtegraad en een lengtegraad, dat het weer van geen enkele plaats is. De verlichtingssterkte die de helft van de daglichturen van het jaar haalt wordt die van het perceel (set_daylight). Geeft het daglicht van het perceel met de plaats van het jaar, zijn zonuren en wat het een vlak op de grond toestuurt
 Greatest distance of the conductor holders, mm (default 1000)	Grootste afstand van de geleiderhouders, mm (standaard 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Grootste afstand van de dakhaken langs een rail (vrijstaand: van de palen langs een tafel) in mm
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Rastergrootte van de pagina in mm, een van de rastergroottes van de editor (Beeld › Rastergrootte), waarop de editor en de opdrachten op die pagina vangen (alleen schema-, overzichts- en grafische pagina's); 0: geen eigen, in de editor geldt de rastergrootte van de gebruiker, in de opdrachten 4 mm
+Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	Groep opties waarvan er maar één actief kan zijn, bijv. Voltage (leeg: geen); is een andere ervan actief, dan wordt de optie uitgeschakeld
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Groepeert elementen tot een samenstel dat samen wordt geselecteerd en verplaatst; zonder naam verlaten de elementen hun samenstellen
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Te genereren groepen, jokertekens toegestaan (-X*, -W1); leeg: alle
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Grijppunt van het element: start (linker- of bovenrand), center (standaard) of end van de railclip van een apparaat; top_left, top, top_right, left, middle, right, bottom_left, bottom of bottom_right van de achterkant; hole1, hole2 … voor de boorgaten van het artikel
@@ -551,7 +565,6 @@ How far below the middle of the line the shield is drawn, in mm	Hoe ver onder he
 How far it hangs below the ceiling in mm (0: on the ceiling)	Hoe ver het onder het plafond hangt in mm (0: op het plafond)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Hoe ver het is neergelaten vanaf de bovenkant van het raam, 0 (omhoog) tot 1 (helemaal omlaag)
 How far right of the middle of the line the shield is drawn, in mm	Hoe ver rechts van het midden van de lijn de afscherming wordt getekend, in mm
-How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Hoe de programma's heten, zonder extensie, met de plaatsaanduidingen {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} en {number}; {number:4} heeft vier cijfers; leeg: {enclosure}_{sheet}
 Hyperlink (URL)	Hyperlink (URL)
 ID of the routing path	ID van het routeringspad
 IP address or bus address	IP-adres of busadres
@@ -612,6 +625,8 @@ Item id of the symbol (list_placements)	Element-id van het symbool (list_placeme
 Item id of the symbol of the function or of one of its placements (list_placements)	Element-id van het symbool van de functie of van een van haar plaatsingen (list_placements)
 Item id of the symbol or the panel item (list_placements)	Element-id van het symbool of van het element in de kastlay-out (list_placements)
 Item ids	Element-id's
+Item ids to release from the box	Id's van de elementen die uit het kader gaan
+Item ids to take into the box	Id's van de elementen die in het kader komen
 Item numbers	Itemnummers
 Item the first end follows, 0 for the face	Element dat het eerste uiteinde volgt, 0 voor het vlak
 Item the second end follows, 0 for the face	Element dat het tweede uiteinde volgt, 0 voor het vlak
@@ -624,6 +639,7 @@ Join the device of the new tag when it exists: functions, parts and data go to i
 Jumper number	Brugnummer
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Verbindingen behouden (standaard): aangesloten draden rekken mee, verplaatste draden blijven op de aansluitpunten en draden waar ze eindigen; false maakt ze los
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Beschermingsgraad behouden: warmtewisselaar of koelaggregaat in plaats van filterventilatoren
+Keep the numbers given and number only the parts without one	De toegekende nummers behouden en alleen de artikelen zonder nummer nummeren
 Keep the position as given instead of rounding it to the grid of the page	De positie laten zoals opgegeven in plaats van op het raster van de pagina af te ronden
 Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	Bewaart het hele project als controlepunt: vermeld en vergeleken met de revisies, zonder er een vrij te geven, pagina's te vergrendelen of een revisie-index te bezetten; met discard verwijdert het het controlepunt met die naam. Geeft de controlepunten weer
 Key figures of the project and a list of its device tags	Kengetallen van het project en een lijst van de apparaataanduidingen
@@ -652,9 +668,6 @@ Ladder: how many rungs the text numbers from its position down (1 to 999), {rung
 Landscape (true) or portrait (false)	Liggend (true) of staand (false)
 Language of the project texts and reports (a project language, default the source language)	Taal van de projectteksten en rapporten (een projecttaal, standaard de brontaal)
 Language the project texts are written in, e.g. en	Taal waarin de projectteksten zijn geschreven, bijv. en
-Larger round holes are milled, mm	Grotere ronde gaten worden gefreesd, mm
-Largest difference between hole and tool, mm	Grootste verschil tussen gat en gereedschap, mm
-Largest difference of the next tool from the hole, mm	Grootste verschil tussen het volgende gereedschap en het gat, mm
 Latitude in degrees, north positive; give it with the longitude	Breedtegraad in graden, noord positief; geef die samen met de lengtegraad op
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Breedtegraad van het jaar zonder bestand in graden, noord positief; zonder: die van het perceel (met de lengtegraad)
 Layer name	Laagnaam
@@ -679,9 +692,6 @@ Left side bayed (no side panel)	Linkerzijde gekoppeld (geen zijwand)
 Length added at each cable end in metres	Toeslag per kabeleinde in meter
 Length added to each cable end in mm	Lengte die aan elk kabeleinde wordt toegevoegd, in mm
 Length from the node to the device in metres	Lengte van het knooppunt tot het apparaat in meter
-Length from which an edge of a cutout gets one holding tab, mm	Lengte vanaf waar een rand van een uitsparing één bevestigingsbrug krijgt, mm
-Length from which an edge of a cutout gets three holding tabs, mm	Lengte vanaf waar een rand van een uitsparing drie bevestigingsbruggen krijgt, mm
-Length from which an edge of a cutout gets two holding tabs, mm	Lengte vanaf waar een rand van een uitsparing twee bevestigingsbruggen krijgt, mm
 Length in metres	Lengte in meter
 Length in metres (default from the node positions)	Lengte in meter (standaard uit de knooppuntposities)
 Length in mm (action length)	Lengte in mm (actie length)
@@ -708,6 +718,7 @@ Lists the CNC machines (built-in and of the project) with their tools and the ma
 Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status	Geeft een lijst van de PCT-lussen van de voorplanning en van de P&ID-instrumenten met hun apparaten en engineeringstatus
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Toont de T-stukken, hoeken, kruisingen en bruggen met hun routering en de draden van hun verbinding
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Toont het toebehoren dat past op een artikel of de artikelen van een apparaat, en de artikelen waarop een toebehoren past (projectartikelen, ingebouwde en meegeleverde catalogi)
+Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it	Geeft de stuklijst in groepen: elk artikel met aantal, de artikelverwijzingen van de apparaten erachter (code met de index voor set_device_part_quantity en de id voor replace_device_part) en wat het verder nodig heeft
 Lists the checks of the project check (built-in and of plugins) and whether they run	Toont de controles van de projectcontrole (ingebouwd en van plugins) en of ze worden uitgevoerd
 Lists the code steps of plugins a report definition can name (code): name and title	Toont de codestappen van plugins die een rapportdefinitie kan noemen (code): naam en titel
 Lists the connection classes with the number of wires that refer to each	Toont de verbindingsklassen met het aantal draden dat naar elk ervan verwijst
@@ -738,6 +749,7 @@ Lists the numbering schemes of the library items: kind, segments, the levels of 
 Lists the page templates (built-in and the project's own)	Geeft een lijst van de paginasjablonen (ingebouwd en die van het project)
 Lists the page types: the built-in ones and those of the project, with their flags	Toont de paginatypes: de ingebouwde en die van het project, met hun kenmerken
 Lists the pages of the project	Geeft een lijst van de pagina's van het project
+Lists the parts of the project that no device, cable, harness or planned device and nothing in the panel layout uses; place_part places one on a page as a new device	Toont de artikelen van het project die geen apparaat, kabel, kabelboom of gepland apparaat en niets in de kastopbouw gebruikt; place_part plaatst er een op een pagina als nieuw apparaat
 Lists the placement schemes with their properties and the number of symbols using them	Toont de plaatsingsschema's met hun eigenschappen en het aantal symbolen dat ze gebruikt
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Geeft een lijst van de plotkaders (papierformaat, afdrukstand, kolommen en rijen) en de projectstandaard
 Lists the plugs with the number of pins used, the pin count of their parts and the parts	Geeft een lijst van de stekkers met het aantal gebruikte pennen, het aantal polen van hun artikelen en de artikelen
@@ -760,11 +772,13 @@ Lists the source and target languages of the project texts with the number of un
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Geeft het structuurbeheer weer: aspecten van de pagina's, gedefinieerde en gebruikte aanduidingen, werkgebieden
 Lists the subprojects taken out of the project, or the project it was taken from	Toont de uit het project afgesplitste deelprojecten, of het project waaruit het is afgesplitst
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	Geeft een lijst van de symbolen die voor plaatsing worden aangeboden, met hun aansluitpunten ten opzichte van het invoegpunt; een ingetrokken symbool alleen als de zoekopdracht de sleutel of naam ervan is
+Lists the ten cabinets of the project most similar to one, with a percentage from the size of the cabinet and the number, size, place and part of its items: templates for take_over_enclosure	Geeft een lijst van de tien kasten van het project die het meest op een kast lijken, met een percentage uit de grootte van de kast en het aantal, de grootte, de plaats en het onderdeel van haar elementen: sjablonen voor take_over_enclosure
 Lists the terminal strips with their number of terminals and length on the rail	Toont de klemmenstroken met hun aantal klemmen en lengte op de rail
 Lists the terminations chosen for wire ends and the kinds there are	Toont de gekozen afwerkingen van draadeinden en de beschikbare soorten
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Geeft de teksten van de symbolen, draden en kabeldefinitielijnen van een pagina zoals de tekstmodus ze toont, ook lege: de veldnaam, de tekst, het gebied in mm en de instellingen
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Toont de titelblokken (ingebouwde en die van het project) met hun elementen, de projectstandaard en de plaatshouders
 Lists the translation dictionary of the project texts (source line and translations)	Geeft een lijst van het vertaalwoordenboek van de projectteksten (bronregel en vertalingen)
+Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	Geeft de updateschema's van macro's: welke macrokaders update_macro en update_macro_boxes met een schema nemen, op hoeveel kaders de namen passen, de namen die niets in het project heeft en de norm waaruit het komt (general: dat van het project)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	Somt de gebruiken op die een ruimte voor de verlichtingsberekening kan hebben, met de verlichtingssterkte (lx), de gelijkmatigheid en de limiet van de verblindingswaarde (UGR) die elk vraagt
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	Toont de weergaven (navigators en lijsten van objecten, ingebouwd, van plugins en van het project): naam voor run_view, titel en invoeren
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Toont wat de schakeling in de simulatie beweegt: de bewegingen van het project en de bewegingen die voor de cilinders van het fluïdschema zijn aangemaakt, met de apparaten die ze bewegen en hun positieschakelaars
@@ -799,8 +813,6 @@ Machine id (default: the machine of the sheets)	Machine-id (standaard: de machin
 Machine id (snake_case)	Machine-ID (snake_case)
 Machine id {} is not snake_case	Machine-ID {} is geen snake_case
 Machine of that face (empty: the sheet machine)	Machine van dat vlak (leeg: de plaatmachine)
-Machine of the copper bars	Machine van de koperrails
-Machine of the sheet metal faces	Machine van de plaatvlakken
 Machine {} is in use	Machine {} is in gebruik
 Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	Macro van de bibliotheek (standaard: de enige macro) of van het project; een macro die de normen van het project onder deze naam hebben, gaat voor
 Macro that generates its schematic	Macro die het schema ervan genereert
@@ -812,7 +824,7 @@ Manufacturer to prefer	Voorkeursfabrikant
 Manufacturing package (CNC programs, JSON)	Productiepakket (CNC-programma's, JSON)
 Markers, comma separated: device, terminal, wire, cable (empty: all)	Markeringen, gescheiden door komma's: device, terminal, wire, cable (leeg: alle)
 Marks a panel item as mounted or as a problem, or as open again	Markeert een element als gemonteerd of als probleem, of weer als open
-Marks a routed wire as wired or as a problem, or as open again; the wire is given by its two ends	Markeert een gerouteerde draad als bedraad of als probleem, of weer als open; de draad wordt opgegeven met zijn twee uiteinden
+Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	Markeert een gerouteerde draad als bedraad, aan één uiteinde aangesloten, vergrendeld of als probleem, of weer als open; de draad wordt opgegeven met zijn twee uiteinden
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Materiaal: galvanised_steel, stainless_steel, copper, copper_bonded_steel of aluminium
 Maximum fill of a carrier in percent	Maximale vulling van een kabeldrager in procent
 Maximum operating pressure in bar	Maximale werkdruk in bar
@@ -822,7 +834,6 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	Midden van het PV-veld in de plattegrond van het gebouw (vrijstaand: in de installatie), z in mm
 Middle of the cutout from the left edge of the face in mm	Midden van de uitsparing vanaf de linkerrand van het vlak in mm
 Middle of the cutout from the top edge of the face in mm	Midden van de uitsparing vanaf de bovenrand van het vlak in mm
-Milling feed, mm/min	Freesvoeding, mm/min
 Mirror the symbol	Het symbool spiegelen
 Modification time of the linked file, seconds since 1970	Wijzigingstijd van het gekoppelde bestand, seconden sinds 1970
 Month of the moment the daylight is shown at, 1 to 12; give it with the day	Maand van het moment waarop het daglicht wordt getoond, 1 tot 12; geef die samen met de dag op
@@ -907,19 +918,22 @@ Name, e.g. light blue	Naam, bijv. lichtblauw
 Name, e.g. the location +M1	Naam, bijv. de plaats +M1
 Name, parameters, formulas and page conditions of a project template	Naam, parameters, formules en paginavoorwaarden van een projectsjabloon
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Naam: draaiing in graden tegen de klok in (90 leest van onder naar boven); zonder verschuivingen legt 90 of 270 op een verticaal punt de tekst langs de geleider, een andere hoek draait hem om zijn anker
+Names of the macros, e.g. [\"Drive*\"] (empty: every macro)	Namen van de macro's, bijv. [\"Drive*\"] (leeg: elke macro)
+Names of the pages, with their structure or without (empty: every page)	Namen van de pagina's, met hun structuur of zonder (leeg: elke pagina)
 Native macro JSON, or a macro library (JSON) with the macro given by name	Native macro als JSON, of een macrobibliotheek (JSON) met de macro opgegeven op naam
 Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name	Native macro als JSON, of een macrobibliotheek (JSON) met de macro opgegeven op naam; zonder opgave de macro die het project onder die naam heeft
 Navigators and lists of objects as definitions	Navigators en lijsten van objecten als definities
 New corners of the outline in mm	Nieuwe hoeken van de omtrek in mm
 New device tag	Nieuwe apparaataanduiding
-New identifier	Nieuwe aanduiding
 New identifier of the pages at this aspect of the structure; empty: none; left out: it stays	Nieuwe aanduiding van de pagina's bij dit aspect van de structuur; leeg: geen; weggelaten: blijft
 New name (the wires of the class keep it)	Nieuwe naam (de draden van de klasse behouden die)
+New name of the section (without it the section is dissolved)	Nieuwe naam van de sectie (zonder naam wordt de sectie opgeheven)
 New name of the title block	Nieuwe naam van het titelblok
 New page name	Nieuwe paginanaam
 New pages for every value of the group column (default true)	Nieuwe pagina's voor elke waarde van de groeperingskolom (standaard true)
 New parent segment (empty: top level)	Nieuw bovenliggend segment (leeg: hoogste niveau)
 New report block {} needs a kind	Nieuw rapportblok {} heeft een kind nodig
+New text; empty: the text found is removed	Nieuwe tekst; leeg: de gevonden tekst wordt verwijderd
 New value	Nieuwe waarde
 No PCT loop {}	Geen PCT-lus {}
 No air-termination rod {} on building {}	Geen opvangstaaf {} op gebouw {}
@@ -1015,6 +1029,7 @@ On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined 
 One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	Eén teller voor de apparaten met verschillende kenletters (-K1, -KT2, -KA3) in plaats van één per letter
 One end of the connection, e.g. -K1:13	Eén uiteinde van de verbinding, bijv. -K1:13
 One end, e.g. -K1:A1	Eén uiteinde, bijv. -K1:A1
+One name per line; * stands for any characters, ? for one. Empty: all	Eén naam per regel; * staat voor willekeurige tekens, ? voor één. Leeg: alle
 One row per printed label instead of a count	Eén rij per afgedrukt label in plaats van een aantal
 Only a cable duct can be closed or preferred	Alleen een kabelgoot kan worden afgesloten of de voorkeur krijgen
 Only a cutout has a shape, a diameter, a turn and a corner radius	Alleen een uitsparing heeft een vorm, een diameter, een draaiing en een hoekradius
@@ -1027,6 +1042,9 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	Alleen regels zonder vertaling in deze taal
 Only list the new tags, change nothing	Alleen de nieuwe aanduidingen weergeven, niets wijzigen
 Only list what would be sent (default true); false sends it	Alleen tonen wat zou worden verzonden (standaard true); false verzendt het
+Only list what would change	Alleen weergeven wat zou veranderen
+Only macros that state another version than the box	Alleen macro's die een andere versie vermelden dan het kader
+Only macros with another version	Alleen macro's met een andere versie
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Alleen meters, generieke functies en functies die het potentiaal doorgeven geven paren aansluitpunten op
 Only schematic, overview and graphics pages keep a grid size	Alleen schema-, overzichts- en grafische pagina's bewaren een rastergrootte
 Only shows the package, no job is recorded	Toont alleen het pakket, er wordt geen opdracht vastgelegd
@@ -1039,26 +1057,27 @@ Only the items whose number starts with these segments, e.g. 1.10	Alleen de item
 Only the objects of this work area	Alleen de objecten van dit werkgebied
 Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	Alleen de pagina's van dit structuurknooppunt, bijv. =A1, +L1 of =A1+L1
 Only the pages of this work area (list_structure)	Alleen de pagina's van dit werkgebied (list_structure)
+Only the parts with this text in number, type, description or manufacturer	Alleen de artikelen met deze tekst in nummer, type, omschrijving of fabrikant
 Only the settings that come from this level: default, company, workstation, user or project	Alleen de instellingen die van dit niveau komen: default, company, workstation, user of project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Alleen de symbolen van dit apparaat of de kabeldefinities van deze kabel (de tag)
 Only the texts of this symbol, wire or cable definition line	Alleen de teksten van dit symbool, deze draad of deze kabeldefinitielijn
 Only these devices (tags separated by commas)	Alleen deze apparaten (aanduidingen gescheiden door komma's)
 Only these identifying letters (separated by commas, e.g. K,Q)	Alleen deze kenletters (gescheiden door komma's, bijv. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Alleen deze items, als <kind>:<key> gescheiden door komma's (de namen die het antwoord toont). Een item met uncertain wordt alleen verzonden als het hier wordt genoemd: de geschiedenis toont niet dat zijn toestand uit die van de hoofdbibliotheek is gemaakt, die het verzenden voor iedereen overschrijft
-Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Alleen deze soorten, gescheiden door komma's: page, device, function_text, text, wire_number, terminal, cable, part, description, property
+Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Alleen deze soorten, gescheiden door komma's: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
 Only these kinds, separated by commas: page, function_text, text, description	Alleen deze soorten, gescheiden door komma's: page, function_text, text, description
 Only these objects (ids of page items)	Alleen deze objecten (ID's van pagina-elementen)
 Only these pages (names separated by commas)	Alleen deze pagina's (namen gescheiden door komma's)
+Only this aspect: assignment (==), function (=), installation (++), location (+), other (#) or product (-); default: all of them	Alleen dit aspect: assignment (==), function (=), installation (++), location (+), other (#) of product (-); standaard: alle
 Only this block	Alleen dit blok
 Only this part number	Alleen dit artikelnummer
 Only those of this page	Alleen die van deze pagina
 Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, planning data and property values of pages, symbols, devices and cables; parts, translations, property arrangements and page codes have no place in the structure and stay	Alleen wat binnen deze structuur ligt, bijvoorbeeld =A1+CAB1 of =A*: aanduidingen, planningsgegevens en eigenschapswaarden van pagina's, symbolen, apparaten en kabels; artikelen, vertalingen, eigenschapsindelingen en paginacodes hebben geen plaats in de structuur en blijven
 Only wire, cable or tube	Alleen wire, cable of tube
-Only wires with this state: open, wired, changed or problem	Alleen draden met deze status: open, wired, changed of problem
+Only wires with this state: open, one_end, locked, wired, changed or problem	Alleen draden met deze status: open, one_end, locked, wired, changed of problem
 Opaque background in the paper colour	Dekkende achtergrond in de papierkleur
 Openings: auto (punch of the size, else contour) or contour	Uitsparingen: auto (stempel van de maat, anders contour) of contour
 Operating pressure in bar (0 = hose ratings are not checked)	Werkdruk in bar (0 = drukklassen van de slangen worden niet gecontroleerd)
-Operations	Bewerkingen
 Option name	Optienaam
 Option name, e.g. STARTER	Optienaam, bijv. STARTER
 Option {} needs the form name=value	Optie {} vereist de vorm naam=waarde
@@ -1075,7 +1094,6 @@ Outer diameter in mm, 0 = estimated	Buitendiameter in mm, 0 = geschat
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Buitenmaten van de rechte segmenten, mm, bijv. 200, 150, 300
 Outlines on a page whose objects take their structure identifiers and property values	Omtrekken op een pagina waarvan de objecten hun structuuraanduidingen en eigenschapswaarden krijgen
 Over a year the blinds of the room stay as they are set; without: they are lowered so in the hours in which the sun shines on the working plane, and raised in the others	Over een jaar blijft de zonwering van de ruimte zoals ingesteld; zonder: ze wordt zo neergelaten in de uren waarin de zon op het werkvlak schijnt, en omhoog in de andere
-Overlap of nibbling hits (0 … 0.9)	Overlapping van de nibbelslagen (0 … 0.9)
 PCT loop {} already exists	PCT-lus {} bestaat al
 PLC hardware: stations, cards, bus systems and port connections	PLC-hardware: stations, kaarten, bussystemen en poortverbindingen
 PLC program of the simulation	PLC-programma van de simulatie
@@ -1227,7 +1245,6 @@ R/X ratio of the supply impedance	R/X-verhouding van de netimpedantie
 Rack number	Racknummer
 Rail id (action rail)	Rail-id (actie rail)
 Rail id; the nearest rail on the face of the device by default	ID van de rail; standaard de dichtstbijzijnde rail op het vlak van het apparaat
-Rapid traverse, mm/min	IJlgang, mm/min
 Rated current of the supply in A (0: not limited)	Nominale stroom van de voeding in A (0: onbeperkt)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Nominaal vermogen van de voedende transformator in kVA (0: geen, de kortsluitstromen zijn opgegeven)
 Rear left corner of the line-up in mm, to the right	Linkerachterhoek van de kastrij in mm, naar rechts
@@ -1262,7 +1279,7 @@ Removes a node (with its segments and places), segment, place, outline, bonding 
 Removes a parameter or formula of the template	Verwijdert een parameter of formule van de sjabloon
 Removes a planned device from a segment	Verwijdert een gepland apparaat uit een segment
 Removes a project function definition; its symbols go back to their built-in one	Verwijdert een projectfunctiedefinitie; de symbolen ervan krijgen weer hun ingebouwde definitie
-Removes a project option; its content stays in the project	Verwijdert een projectoptie; de inhoud ervan blijft in het project
+Removes a project option; its content stays in the project, or is deleted with a switched-off option (content)	Verwijdert een projectoptie; de inhoud ervan blijft in het project of wordt met een uitgeschakelde optie verwijderd (content)
 Removes a reference drawing from its page or level	Verwijdert een referentietekening van zijn pagina of niveau
 Removes a report block; the pages it generated stay	Verwijdert een rapportblok; de gegenereerde pagina's blijven behouden
 Removes a routing path or reservation	Verwijdert een routeringspad of reservering
@@ -1270,6 +1287,8 @@ Removes a segment with everything below it	Verwijdert een segment met alles eron
 Removes a station; its cards stay unassigned, its bus connections are removed	Verwijdert een station; de kaarten ervan blijven niet-toegewezen, de busverbindingen worden verwijderd
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Verwijdert een symbool van een apparaat. Als het de gegevens van zijn functie bevat, neemt een extra plaatsing die over; de enige plaatsing van een hoofdfunctie wordt niet verwijderd (delete_device verwijdert het apparaat). Verwijdert ook een apparaat uit de kastlay-out
 Removes a user property with all its values and placements	Verwijdert een gebruikerseigenschap met alle waarden en plaatsingen
+Removes all position numbers of the bill of materials; the report counts its lines again	Verwijdert alle positienummers van de stuklijst; het rapport telt zijn regels weer
+Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	Verwijdert macrokaders; hun elementen blijven op de pagina's en volgen de macro niet meer. Geef één kader, de naam van een macro of alle op. Kaders van gegenereerde, vrijgegeven en vergrendelde pagina's blijven
 Removes the bus connection of a port	Verwijdert de busverbinding van een poort
 Removes the bus system with its connections	Verwijdert het bussysteem met de verbindingen ervan
 Removes the definition of a structure identifier (pages and devices keep it)	Verwijdert de definitie van een structuuraanduiding (pagina's en apparaten behouden deze)
@@ -1278,15 +1297,18 @@ Removes the mounting marks of panel items that no longer exist	Verwijdert de mon
 Removes the project's value, so the setting resolves from the level above	Verwijdert de waarde van het project, zodat de instelling uit het niveau erboven volgt
 Removes the rule	Verwijdert de regel
 Removes the wiring marks of wires that no longer exist	Verwijdert de bedradingsmarkeringen van draden die niet meer bestaan
+Rename the levels below it too (A1.1 with A1), the default; false: they stay	Ook de onderliggende niveaus hernoemen (A1.1 met A1), de standaard; false: ze blijven
 Renames a device with all its functions	Hernoemt een apparaat met al zijn functies
 Renames a layer together with the layer of its items	Hernoemt een laag samen met de laag van de elementen ervan
 Renames a line type of the line-type table; the shapes, layers, page templates, macros and revision styles that use it keep it	Hernoemt een lijntype van de lijntypetabel; de vormen, lagen, paginasjablonen, macro's en revisiestijlen die het gebruiken, behouden het
+Renames a section of a project option (into one that exists: both become one) or dissolves it; its objects stay in the option	Hernoemt een sectie van een projectoptie (naar een bestaande: beide worden één) of heft ze op; de objecten ervan blijven in de optie
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Hernoemt een structuuraanduiding in het hele project: pagina's, apparaten, kabels, definitie en werkgebieden
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Hernoemt een titelblok van het project; pagina's, paginasjablonen, plotkaders en paginatypen die het kozen volgen
 Renames the bus system	Hernoemt het bussysteem
 Renames the station	Hernoemt het station
 Repair the repairable findings	Herstelbare bevindingen herstellen
 Replacement	Vervanging
+Replaces a text in the structure identifiers and their descriptions, in the whole project	Vervangt een tekst in de structuuraanduidingen en hun beschrijvingen, in het hele project
 Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay	Vervangt tekst in vrije teksten, functieteksten, pagina-, apparaat- en kabelbeschrijvingen van het hele project; vrijgegeven pagina's blijven ongewijzigd
 Replaces the drawing of a reference drawing by a new revision given as DXF text: placement and the layers switched stay (the tool reload_reference_drawings reads the linked files)	Vervangt de tekening van een referentietekening door een nieuwe revisie als DXF-tekst: plaatsing en geschakelde lagen blijven behouden (het hulpmiddel reload_reference_drawings leest de gekoppelde bestanden)
 Replaces the machine of the same id, which is refused otherwise	Vervangt de machine met hetzelfde id, wat anders wordt geweigerd
@@ -1294,6 +1316,7 @@ Report blocks and report schemes	Rapportblokken en rapportschema's
 Report name as shown by list_reports	Rapportnaam zoals weergegeven door list_reports
 Report scheme: its filter, sort order and columns	Rapportschema: het filter, de sorteervolgorde en de kolommen ervan
 Report scheme; empty: the form of the report	Rapportschema; leeg: het formulier van het rapport
+Report the form belongs to	Rapport waar het formulier bij hoort
 Report the scheme belongs to	Rapport waartoe het schema behoort
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Rapport, bijv. terminal_diagram, terminal_lineup, cable_connections (vereist voor een nieuw blok)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Vereiste verlichtingssterkte op het taakgebied in lx; 0: die van zijn gebruik of van de ruimte
@@ -1337,6 +1360,7 @@ Saves the properties placed at a symbol as a placement scheme	Slaat de bij een s
 Saw cut	Zaagsnede
 Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a level)	Schaal 1 : n: millimeter van de tekening per millimeter van de pagina (1 onder een niveau)
 Seconds for the whole way (default: 1)	Seconden voor de hele weg (standaard: 1)
+Section of the option that takes them, made when it is new; empty: no section (default: they stay in theirs)	Sectie van de optie die ze opneemt, wordt gemaakt als ze nieuw is; leeg: geen sectie (standaard: ze blijven in de hunne)
 Segment name or id	Naam of ID van segment
 Segment path, e.g. Plant/Area 1	Segmentpad, bijv. Plant/Area 1
 Segments not to use, comma separated	Niet te gebruiken segmenten, gescheiden door komma's
@@ -1351,6 +1375,7 @@ Sets a setting for the project; the project level wins over user, workstation an
 Sets how cross references are shown (only the given settings) and shows the settings	Stelt in hoe kruisverwijzingen worden weergegeven (alleen de opgegeven instellingen) en toont de instellingen
 Sets how the terminals of a jumper are bridged	Stelt in hoe de klemmen van een brug worden doorverbonden
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Bepaalt hoe draadeinden zonder gekozen afwerking worden afgewerkt: met adereindhulzen of blank, en met dubbele adereindhulzen waar twee draden een aansluitpunt delen
+Sets or removes the position number of a part in the bill of materials and names the parts that have the same. As soon as one part has a number, the report shows no position for the parts without one	Stelt het positienummer van een artikel in de stuklijst in of verwijdert het en noemt de artikelen met hetzelfde nummer. Zodra één artikel een nummer heeft, toont het rapport geen positie voor de artikelen zonder
 Sets property values of an object; an empty value removes it	Stelt eigenschapswaarden van een object in; een lege waarde verwijdert de waarde
 Sets the aspects the pages use	Stelt de aspecten in die de pagina's gebruiken
 Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on	Stelt de code in die nieuwe apparaten van een lettercodeklasse krijgen (bijv. relais KF, magneetschakelaar QA); het schema wordt het eigen schema van het project, uitgaande van de codes van het eerder gekozen schema, en een projectsjabloon geeft het door
@@ -1372,6 +1397,7 @@ Sets the side the automatic placement tries first for the designation of a user 
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	Stelt de brontaal van de projectteksten en de doeltalen in (ISO 639-1-codes)
 Sets the spare terminals of a strip and whether its accessories are added automatically	Stelt de reserveklemmen van een strook in en of de toebehoren ervan automatisch worden toegevoegd
 Sets the stamp drawn across all pages by the state of the revision workflow (e.g. DRAFT); without parameters it shows the stamp	Stelt de stempel in die volgens de status van de revisieworkflow over alle pagina's wordt getekend (bijv. CONCEPT); zonder parameters toont het de stempel
+Sets the standard form of a report, which its pages and blocks without a scheme use	Stelt het standaardformulier van een rapport in, dat zijn pagina's en blokken zonder schema gebruiken
 Sets the standards of the project in their order; General always comes last and may only be named there	Stelt de normen van het project in hun volgorde in; General komt altijd als laatste en mag alleen daar genoemd worden
 Sets the title block of all pages that do not choose one, or of the pages of one type	Stelt het titelblok in van alle pagina's die er geen kiezen, of van de pagina's van één type
 Sets the translation of a line of the project texts (empty removes it)	Stelt de vertaling in van een regel van de projectteksten (leeg verwijdert deze)
@@ -1382,6 +1408,7 @@ Sets what the lighting calculation knows of a room: its use or a required illumi
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Stelt in of een kabel die een kast verlaat en geen vrije wartel vindt, er een van zijn maat krijgt: in het dak voor een apparaat in de ruimte, in de bodem voor het veld of een aan de wand hangende kast (standaard aan)
 Settings levels	Instellingenniveaus
 Settings of the project resolved through the program default, company, workstation, user and project levels	Instellingen van het project, bepaald via de niveaus programmastandaard, bedrijf, werkplek, gebruiker en project
+Several objects instead of object, each written as object: all of them get the values or none	Meerdere objecten in plaats van object, elk geschreven als object: alle krijgen de waarden of geen
 Shape of a cutout: rect, round, slot, hexagon or octagon (a free one by outline or dxf)	Vorm van een uitsparing: rect, round, slot, hexagon of octagon (een vrije via outline of dxf)
 Share of the capacity kept free in percent	Deel van de capaciteit dat vrij blijft, in procent
 Share of the opening that frame and bars take, 0 to less than 1	Aandeel van de opening dat kozijn en roedes innemen, 0 tot minder dan 1
@@ -1393,7 +1420,6 @@ Short circuit, load, EMC and safety calculations, rule sets and project verifica
 Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices	Kortsluitstromen, uitschakelvermogens, uitschakeltijden, kortsluitvastheid van de kabels en selectiviteit van de beveiligingsapparaten
 Short-circuit power of the network upstream of the transformer in MVA (0: infinite)	Kortsluitvermogen van het net vóór de transformator in MVA (0: oneindig)
 Short-circuit voltage of the transformer in %	Kortsluitspanning van de transformator in %
-Shortest path between the hits of a tool	Kortste weg tussen de slagen van een gereedschap
 Shortest rail, duct or busbar	Kortste rail, goot of stroomrail
 Shortest straight length next to a bend	Kortste rechte lengte naast een buiging
 Show as \"Name: value\"	Weergeven als \"Naam: waarde\"
@@ -1512,6 +1538,7 @@ Takes a task area out of its room	Haalt een taakgebied uit zijn ruimte
 Takes a text of a symbol, wire or cable definition line back to its automatic place and settings; without a field only the places of the tag, the label or name, the cross reference and the texts of the graphics of a symbol	Zet een tekst van een symbool, draad of kabeldefinitielijn terug op de automatische plaats en instellingen; zonder veld alleen de plaatsen van de codering, de aanduiding of naam, de kruisverwijzing en de teksten van de grafiek van een symbool
 Takes an escape route off its level	Haalt een vluchtroute van zijn niveau
 Takes an observer out of its room	Haalt een waarnemer uit zijn ruimte
+Takes items of the page into a macro box, out of another one they are in unless that is around the box, or releases them from it; nothing moves on the page. An update of the box replaces the items it has then	Neemt elementen van de pagina op in een macrokader, uit een ander waarin ze zitten tenzij dat om het kader heen ligt, of geeft ze eruit vrij; op de pagina verschuift niets. Een update van het kader vervangt de elementen die het dan heeft
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Neemt een in de configurator van de behuizingsfabrikant geconfigureerde behuizing over (JSON): systeem, maat, componenten, toebehoren en uitsparingen
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Neemt terugmeldingen van de productie over (CSV of JSON): opdracht, programma, bewerking, element, status, afwijkingen, tijd, melding
 Takes pages or page items out of their project option (hidden content is shown again)	Haalt pagina's of pagina-elementen uit hun projectoptie (verborgen inhoud wordt weer weergegeven)
@@ -1535,6 +1562,7 @@ Text in the line or a translation	Tekst in de regel of een vertaling
 Text of a DXF drawing whose largest closed outline is the cutout (lines, arcs, polylines and circles, in the unit of the drawing)	Tekst van een DXF-tekening waarvan de grootste gesloten contour de uitsparing is (lijnen, bogen, polylijnen en cirkels, in de eenheid van de tekening)
 Text of the file	Tekst van het bestand
 Text to find; empty: fill	Te zoeken tekst; leeg: vullen
+Text to find; of an identifier only the text of its own level is searched	Te zoeken tekst; van een aanduiding wordt alleen de tekst van het eigen niveau doorzocht
 Text when everything is released, e.g. AS BUILT	Tekst als alles is vrijgegeven, bijv. ZOALS GEBOUWD
 Text when the revision is approved but not released	Tekst als de revisie is goedgekeurd maar niet vrijgegeven
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	Tekst zolang een revisie een concept is of nog niets is vrijgegeven (plaatshouders toegestaan; leeg: geen)
@@ -1543,6 +1571,8 @@ Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Tekst;
 The ID this computer has in the project, as its entry in the client table holds it	De ID die deze computer in het project heeft, zoals zijn regel in de clienttabel die bevat
 The archive has no {}	Het archief bevat geen {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	De armen van een hoek zijn een verticale en een horizontale richting, bv. down left, niet {}
+The boxes of the macro of this name	De kaders van de macro met deze naam
+The cabinet to take over from: its name, or its id from similar_enclosures	De kast waarvan wordt overgenomen: de naam, of de id uit similar_enclosures
 The cable definition line crosses no wire	De kabeldefinitielijn kruist geen draad
 The cable definition line has no length	De kabeldefinitielijn heeft geen lengte
 The cable has an overall shield	De kabel heeft een totale afscherming
@@ -1581,6 +1611,7 @@ The library items of the project with their IDs and content hashes	De bibliothee
 The line of a crossing is vertical or horizontal, not {}	De lijn van een kruising is vertical of horizontal, niet {}
 The linked file, relative to the project folder or absolute	Het gekoppelde bestand, relatief aan de projectmap of absoluut
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	De armaturen op het plafond van de ruimte blijven en branden met het veld; zonder: het veld neemt hun plaats in
+The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	De macro, of een macrobibliotheek met die macro (JSON); nodig voor een macro zonder parameters, die het project niet bewaart
 The message text, kept for the list of accepted messages	De meldingstekst, bewaard voor de lijst met geaccepteerde meldingen
 The name must not be empty	De naam mag niet leeg zijn
 The name of a report definition must be snake_case: {}	De naam van een rapportdefinitie moet snake_case zijn: {}
@@ -1589,6 +1620,7 @@ The name of that file	De naam van dat bestand
 The number of copies must be between 1 and 100	Het aantal kopieën moet tussen 1 en 100 liggen
 The number of cores must be from 1 to 60	Het aantal aders moet tussen 1 en 60 liggen
 The number of the first rung of the ladder (default 1)	Het nummer van de eerste rung van de ladder (standaard 1)
+The numbers given begin again elsewhere: leave restart out, or number all parts anew	De toegekende nummers beginnen elders opnieuw: laat restart weg of nummer alle artikelen opnieuw
 The ordered standards of the project that library items are looked up in, first match down to General	De geordende normen van het project waarin bibliotheekitems worden gezocht, eerste treffer tot aan General
 The pages to move (names separated by commas)	De te verplaatsen pagina's (namen gescheiden door komma's)
 The plinth height must not be negative	De sokkelhoogte mag niet negatief zijn
@@ -1599,9 +1631,12 @@ The plugin program did not answer within {} s and was stopped	Het pluginprogramm
 The plugin program failed: {}	Het pluginprogramma is mislukt: {}
 The point is the active one of its safety channel pair	Het punt is het actieve van zijn veiligheidskanaalpaar
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	De punten van zijn hartlijn in de plattegrond van de ruimte (x, z in mm), van het begin tot de uitgang; zonder: van het midden van de ruimte tot zijn deur
+The position number; left out it is removed	Het positienummer; weggelaten wordt het verwijderd
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Het potentiaal loopt door de polen (1 naar 2, 3 naar 4, N naar N'): de draden erna krijgen zijn kleur en doorsnede; zonder opgave zoals het functiesjabloon het heeft
 The program as Structured Text	Het programma als gestructureerde tekst
 The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from	Het sjabloon van de programma-indeling: instellingen, daarna secties met regels zoals [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] en [footer] met plaatsaanduidingen tussen accolades; leeg: de ISO-indeling als begin
+The program of this sheet leaves no holding tabs	Het programma van deze plaat laat geen bevestigingsbruggen staan
+The project does not have these schemes: {}	Het project heeft deze schema's niet: {}
 The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	De projectmap (of haar manifest) of bibliotheekmap waarnaar wordt verzonden; standaard: de hoofdbibliotheek van het project (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Het project heeft geen controleschema {}, en het kan niet als bestand worden gelezen: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Het project heeft geen lettercodes: kies een schema of stel de codes van de klassen in
@@ -1617,9 +1652,11 @@ The report definition {} is used by {}: after this change no standard of the pro
 The report scheme {} is used by {}: after this change no standard of the project would have it	Het rapportschema {} wordt gebruikt door {}: na deze wijziging zou geen norm van het project het hebben
 The report {} has no column with device tags	Het rapport {} heeft geen kolom met apparaataanduidingen
 The rotation must be 0, 90, 180 or 270	De draaiing moet 0, 90, 180 of 270 zijn
+The rows, one identifier per line; without a second column a known description stays	De rijen, één aanduiding per regel; zonder tweede kolom blijft een bekende beschrijving staan
 The rung numbers start with the page name (page 20: 2001)	De rungnummers beginnen met de paginanaam (pagina 20: 2001)
 The scanned or typed code	De gescande of getypte code
 The scheme names columns the report does not have: {}	Het schema noemt kolommen die het rapport niet heeft: {}
+The second program instead, which cuts only the holding tabs that the first one leaves	In plaats daarvan het tweede programma, dat alleen de bevestigingsbruggen snijdt die het eerste laat staan
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	De segmenten in hun volgorde: objecten met een sleutel key (een segment points wordt vergeleken met de aansluitpunten van het item), een getoonde naam name (standaard: die van het meegeleverde segment met de sleutel) en de stap step van nieuwe nummers (standaard 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Het aandeel van het daglicht dat vuil op het glas van de ramen overlaat, boven 0 tot 1 (standaard 0,9)
 The share of the wire's length must be from 0 to 1	Het aandeel van de draadlengte moet tussen 0 en 1 liggen
@@ -1647,20 +1684,18 @@ The value; empty removes the project's value	De waarde; leeg verwijdert de waard
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	De waarden zijn teksten in de brontaal: het woordenboek vertaalt ze en missing_words toont ze (alleen teksteigenschappen; weggelaten houdt een herdefinitie de markering)
 The view {} has no group {}	De weergave {} heeft geen groep {}
 The walls of a room have doors and windows, no cutouts	De muren van een ruimte hebben deuren en ramen, geen uitsparingen
+The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	Het hele formulier zoals set_report_scheme het neemt, met layout voor een getekend; zonder krijgt het rapport zijn ingebouwde formulier terug
 The width factor must be from 0.1 to 10	De breedtefactor moet tussen 0,1 en 10 liggen
 The wire has no length	De verbinding heeft geen lengte
 The wire that jumps: vertical or horizontal	De draad die springt: vertical of horizontal
 The wrap width must not be negative	De terugloopbreedte mag niet negatief zijn
 There is another machine {} already: replace it, or give the new one another id	Er is al een andere machine {}: vervang die of geef de nieuwe een ander id
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Thermische simulatie van de montageplaat: luchttemperaturen, hotspot, warmtebronnen en de temperatuur bij elk apparaat
-Thickest sheet or bar, mm	Dikste plaat of rail, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Dikte van de buitenwanden in mm, 0 tot 2000 (standaard 300): de openingen van de ramen zijn even diep
 This format needs an output file (path)	Deze indeling heeft een uitvoerbestand nodig (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Hellingshoek van de modules op een plat dak of van vrijstaande tafels in graden
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	Tijd van dat moment op de klokken van de plaats, uren vanaf middernacht (13,5 is 13:30)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Tijd op de klokken van de plaats, uren vanaf middernacht (13,5 is 13:30)
-Time per drilling, punching or bending operation, s	Tijd per boor-, pons- of buigbewerking, s
-Time per tool change, s	Tijd per gereedschapswissel, s
 Title block (list_title_blocks); empty = the project default	Titelblok (list_title_blocks); leeg = de projectstandaard
 Title block of the pages with this frame that do not choose one; empty: the project default	Titelblok van de pagina's met dit kader die er geen kiezen; leeg: de projectstandaard
 Title block of the project (list_title_blocks)	Titelblok van het project (list_title_blocks)
@@ -1678,6 +1713,7 @@ Turn about the vertical in degrees, clockwise on the plan	Draaiing om de vertica
 Turn about the vertical in degrees, counter-clockwise seen from above (90: the fronts face to the right)	Draaiing om de verticale as in graden, van boven gezien linksom (90: de fronten wijzen naar rechts)
 Turn about the vertical in degrees: 0, 90, 180 or 270	Draaiing om de verticaal in graden: 0, 90, 180 of 270
 Turn of a cutout about its middle in degrees, counter-clockwise	Draaiing van een uitsparing om haar midden in graden, tegen de klok in
+Turns the structure identifiers into upper case, in the whole project	Zet de structuuraanduidingen om in hoofdletters, in het hele project
 Two wires at a connection point share a twin ferrule	Twee draden op een aansluitpunt delen een dubbele adereindhuls
 Undoes the last change	Maakt de laatste wijziging ongedaan
 Unit, e.g. A	Eenheid, bijv. A
@@ -1779,12 +1815,15 @@ What it is made of: fabric or slats	Waarvan het is gemaakt: fabric of slats
 What it is: motor, valve, sensor, …	Wat het is: motor, ventiel, sensor, …
 What the circuit is to do, e.g. a motor starter with overload relay	Wat de stroomkring moet doen, bijv. een motorstarter met overbelastingsrelais
 What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude	Hoeveel de klokken voorlopen op UTC in uren; zonder: die van het perceel, anders die van de lengtegraad
+What the name of that second program ends with (default: _rework)	Waarmee de naam van dat tweede programma eindigt (standaard: _rework)
+What the parts are sorted by before: part_number (default), type_number, manufacturer or description	Waarop de artikelen vooraf worden gesorteerd: part_number (standaard), type_number, manufacturer of description
 What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)	Hoeveel die klokken voorlopen op UTC in uren, zomertijd meegerekend (-12 tot 14)
 Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)	Waar contactspiegels worden getekend: symbol (onder het symbool, standaard) of bottom (onder aan de pagina)
 Where its middle goes in the floor plan of the room, mm along x (with z)	Waar zijn midden in de plattegrond van de ruimte komt, mm langs x (met z)
 Where its middle goes in the floor plan of the room, mm along z (with x)	Waar zijn midden in de plattegrond van de ruimte komt, mm langs z (met x)
 Where the drawing's origin lies: x in mm of the page (of the building under a level)	Waar de oorsprong van de tekening ligt: x in mm van de pagina (van het gebouw onder een niveau)
 Where the drawing's origin lies: y in mm of the page, down (z of the building under a level)	Waar de oorsprong van de tekening ligt: y in mm van de pagina, omlaag (z van het gebouw onder een niveau)
+Where the numbers begin again: never (default), manufacturer or product_group; with only_missing as they were given	Waar de nummers opnieuw beginnen: never (standaard), manufacturer of product_group; met only_missing zoals ze zijn toegekend
 Where the observer is in the floor plan of the room, mm along x (with z)	Waar de waarnemer in de plattegrond van de ruimte is, mm langs x (met z)
 Where the observer is in the floor plan of the room, mm along z (with x)	Waar de waarnemer in de plattegrond van de ruimte is, mm langs z (met x)
 Where the point goes in the floor plan of the building, mm along x (with z)	Waar het punt in de plattegrond van het gebouw komt, mm langs x (met z)
@@ -1793,7 +1832,6 @@ Which line the position is on: top (first), middle or bottom (last)	Op welke reg
 Who accepted it	Wie de melding heeft geaccepteerd
 Whole words only	Alleen hele woorden
 Width in mm	Breedte in mm
-Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Breedte van de bevestigingsbruggen die het stuk van een gefreesde uitsparing in de plaat houden, mm; 0: geen
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Breedte van de letters ten opzichte van hun gewone breedte, 0,1 … 10 (0,8: smalle letters; standaard 1)
 Width of the path in mm (default 50)	Breedte van het pad in mm (standaard 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Breedte van de route in mm, 500 tot 2000 (standaard 1000)
@@ -1847,6 +1885,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (een staafhouder op het dak) of concrete_base (op platte daken)
 horizontal, vertical or aligned (straight between the points, default)	horizontal, vertical of aligned (recht tussen de punten, standaard)
 hose, tube or pipe	hose, tube of pipe
+identifiers, descriptions or both (default)	identifiers, descriptions of both (standaard)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (machines, fasegeleiders BK) of iec60445 (fasegeleiders BN, BK, GY)
 json (default), csv or xlsx (Excel, needs path)	json (standaard), csv of xlsx (Excel, vereist path)
 keepout (default), power, control, signal or fluid	keepout (standaard), power, control, signal of fluid
@@ -1860,6 +1899,7 @@ main (default), supplementary or functional	main (standaard), supplementary of f
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (decimale inches) of fraction (inches met breuken tot 1/16)
 mounted, problem or open	mounted, problem of open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond of accessory
+none (default), manufacturer, product_group, structure or location of the devices	none (standaard), manufacturer, product_group, structure of location van de apparaten
 numbers or letters	numbers of letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (op dakhaken), tilted (schuin) of east_west (oost-west, platte daken); vrijstaand: ground (op palen)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (standaard: een nummer eenmaal per sectie) of per_designation (&EFS/1 en &EMA/1)
@@ -1880,11 +1920,13 @@ text, multiline, integer, number, bool, choice, date, link or quantity (default 
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt of it
 too long	te lang
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (standaard), ladder, trunking, conduit, drag_chain, buried of free
+true: delete the pages and objects of the option too; it has to be switched off	true: ook de pagina's en objecten van de optie verwijderen; ze moet uitgeschakeld zijn
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: beide teksten langs de geleider van een verticaal punt draaien (vereist de zijde auto, verwijdert met de hand geplaatste teksten); false: weer horizontaal
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit of other
-wired, problem or open	wired, problem of open
+wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired, from of to (dit uiteinde is aangesloten), locked (voorlopig niet bedraden), unlocked, problem of open
 x of the foot of the rod in the floor plan of the building, mm	x van de voet van de staaf in de plattegrond van het gebouw, mm
 z of the foot of the rod in the floor plan of the building, mm	z van de voet van de staaf in de plattegrond van het gebouw, mm
+{} (holding tabs)	{} (bevestigingsbruggen)
 {} and {} are both ends of one function: the wire would short-circuit it	{} en {} zijn beide uiteinden van één functie: de draad zou die kortsluiten
 {} and {} are needed together	{} en {} zijn samen vereist
 {} cannot be bayed to itself	{} kan niet aan zichzelf worden gekoppeld
@@ -1919,6 +1961,7 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {} must be at least {}	{} moet minstens {} zijn
 {} must be between {} and {}	{} moet tussen {} en {} liggen
 {} names several reference drawings; give its id	{} noemt meerdere referentietekeningen; geef zijn id op
+{} needs a list of names	{} heeft een lijst met namen nodig
 {} of job {} changed since the hand-off	{} van opdracht {} is gewijzigd sinds de overdracht
 {} segments need {} bends	{} segmenten hebben {} buigingen nodig
 {} takes one of {}, not {}	{} neemt een van {}, niet {}

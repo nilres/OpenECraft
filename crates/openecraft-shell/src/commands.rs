@@ -90,6 +90,7 @@ pub enum Cmd {
     CommandSearch,
     CommandLine,
     SelectAll,
+    SelectSameType,
     SelectTool,
     // Insert
     SpecialText,
@@ -165,6 +166,7 @@ pub enum Cmd {
     ShowInLayout,
     ShowIn3d,
     ShowInSchematic,
+    GoTo,
     CrossSelect,
     // View
     FitPage,
@@ -179,6 +181,9 @@ pub enum Cmd {
     PreviousPane,
     HidePane,
     DockPane,
+    ToggleLeftPanel,
+    ToggleBottomPanel,
+    ToggleRightPanel,
     NextOpenPane,
     PreviousOpenPane,
     NextTab,
@@ -258,6 +263,7 @@ pub enum Cmd {
     PropertiesPane,
     ReportsPane,
     TablesPane,
+    BillOfMaterials,
     FindPane,
     CableEditor,
     Potentials,
@@ -413,6 +419,7 @@ pub enum Cmd {
     LayoutViews,
     LayoutSection,
     LayoutNcData,
+    Machining,
     LayoutReports,
     LayoutMountingPage,
     LayoutDrillingPage,
@@ -488,6 +495,9 @@ const WITHOUT_PROJECT: &[Cmd] = &[
     Cmd::TextContrast,
     Cmd::Language,
     Cmd::MinimizeRibbon,
+    Cmd::ToggleLeftPanel,
+    Cmd::ToggleBottomPanel,
+    Cmd::ToggleRightPanel,
     Cmd::Shortcuts,
     Cmd::CustomizeRibbon,
     Cmd::ManageWorkspaces,
@@ -830,6 +840,7 @@ pub static ALL: &[Def] = &[
     d(C::CommandSearch, "command_search", tr_const!("Find a command…"), I::Find).keys("Ctrl+Shift+P|F3").tip(tr_const!("Every command of the editor and of the plugins by name")),
     d(C::CommandLine, "command_line", tr_const!("Command line"), I::Keyboard).keys("Ctrl+Shift+K").tip(tr_const!("Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter")),
     d(C::SelectAll, "select_all", tr_const!("Select all"), I::SelectAll).keys("Ctrl+A").canvas(),
+    d(C::SelectSameType, "select_same_type", tr_const!("Select same type"), I::SelectAll).tip(tr_const!("Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …")),
     d(C::SelectTool, "select_tool", tr_const!("Select"), I::Select).tip(tr_const!("Select / move (Esc)")),
     // ---------------------------------------------------------------- insert
     d(C::SpecialText, "special_text", tr_const!("Special text"), I::SpecialText)
@@ -937,6 +948,7 @@ pub static ALL: &[Def] = &[
     d(C::RenameDevice, "rename_device", tr_const!("Rename device…"), I::Device),
     d(C::RenameCable, "rename_cable", tr_const!("Rename cable…"), I::CableDef),
     d(C::PartSelection, "part_selection", tr_const!("Part selection…"), I::Parts),
+    d(C::GoTo, "go_to", tr_const!("Go to"), I::CrossRef).menu().tip(tr_const!("Every place of the selected device: its functions on the pages, its items in the panel layout")),
     d(C::ShowInLayout, "show_in_layout", tr_const!("Show in panel layout"), I::Enclosure).tip(tr_const!("The selected device in the layout of its cabinet or room")),
     d(C::ShowIn3d, "show_in_3d", tr_const!("Show in 3D view"), I::Cube).keys("Ctrl+Shift+D").tip(tr_const!("The selected device in the 3D view of its cabinet or room, seen from close by")),
     d(C::ShowInSchematic, "show_in_schematic", tr_const!("Show in schematic"), I::SchematicPage)
@@ -961,6 +973,18 @@ pub static ALL: &[Def] = &[
     d(C::PreviousPane, "previous_pane", tr_const!("Previous pane"), I::Panes).keys("Shift+F6"),
     d(C::HidePane, "hide_pane", tr_const!("Hide pane to edge"), I::ChevronLeft).tip(tr_const!("Hides the active pane to a tab on its edge of the window; the pane shows while the pointer is over the tab")),
     d(C::DockPane, "dock_pane", tr_const!("Dock pane"), I::Pin).tip(tr_const!("Puts a pane hidden to an edge back into the workspace")),
+    d(C::ToggleLeftPanel, "toggle_left_panel", tr_const!("Left panel"), I::PanelLeft)
+        .toggle()
+        .keys("Ctrl+B")
+        .tip(tr_const!("Shows or hides the left side panel")),
+    d(C::ToggleBottomPanel, "toggle_bottom_panel", tr_const!("Bottom panel"), I::PanelBottom)
+        .toggle()
+        .keys("Ctrl+J")
+        .tip(tr_const!("Shows or hides the bottom panel")),
+    d(C::ToggleRightPanel, "toggle_right_panel", tr_const!("Right panel"), I::PanelRight)
+        .toggle()
+        .keys("Ctrl+Alt+B")
+        .tip(tr_const!("Shows or hides the right side panel")),
     d(C::NextOpenPane, "next_open_pane", tr_const!("Next open pane"), I::Panes)
         .keys("Ctrl+F6")
         .tip(tr_const!("Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge")),
@@ -1081,6 +1105,9 @@ pub static ALL: &[Def] = &[
     d(C::TablesPane, "edit_in_table", tr_const!("Edit in table"), I::Table)
         .tool(ToolPane::Tables)
         .tip(tr_const!("Devices, connections and terminals: filter, fill, find and replace, CSV")),
+    d(C::BillOfMaterials, "bill_of_materials", tr_const!("Bill of materials"), I::Parts)
+        .tool(ToolPane::BillOfMaterials)
+        .tip(tr_const!("Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts")),
     d(C::FindPane, "find_results", tr_const!("Find results"), I::Find).tool(ToolPane::Find),
     d(C::CableEditor, "cables", tr_const!("Cables"), I::Cable).tool(ToolPane::Cables),
     d(C::Potentials, "potentials", tr_const!("Potentials"), I::Potential).tool(ToolPane::Potentials),
@@ -1412,6 +1439,9 @@ pub static ALL: &[Def] = &[
     d(C::LayoutSection, "layout_section", tr_const!("Section in 3D"), I::Cut).toggle().tip(tr_const!("Cut the 3D view open at a plane: what lies beyond it is left out")),
     d(C::LayoutViews, "layout_views", tr_const!("Saved views"), I::Eye).menu().tip(tr_const!("Views of the 3D view kept in the project: the direction, the place and what is shown")),
     d(C::LayoutNcData, "layout_nc_data", tr_const!("NC data"), I::Drill).menu().tip(tr_const!("Drilling pattern of the face shown as DXF, DWG or CSV")),
+    d(C::Machining, "machining", tr_const!("Machining"), I::Settings)
+        .tool(ToolPane::Machining)
+        .tip(tr_const!("The machine of every sheet of an enclosure with its operations and time, what is left out and why, the tools of the machines and the CNC programs to save")),
     d(C::LayoutReports, "layout_reports", tr_const!("Panel wiring report"), I::Report),
     d(C::LayoutMountingPage, "layout_mounting_page", tr_const!("New mounting layout page"), I::FileNew),
     d(C::LayoutDrillingPage, "layout_drilling_page", tr_const!("New drilling pattern page"), I::FileNew),

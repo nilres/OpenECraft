@@ -97,12 +97,14 @@ const GENERAL_NAMED_KINDS: &[&str] = &[
     "crates/openecraft-api/src/builtin/management.rs",
     "crates/openecraft-api/src/builtin/numbering.rs",
     "crates/openecraft-api/src/builtin/wiring.rs",
+    "crates/openecraft-api/src/builtin/workflow_bundles.rs",
     // The order of the tree is written to General's scheme.
     "crates/openecraft-core/src/item_numbers.rs",
     "crates/openecraft-core/src/storage/library.rs",
     "crates/openecraft-core/src/storage/merge.rs",
     "crates/openecraft-core/src/unused_items.rs",
     "crates/openecraft-design/src/interchange.rs",
+    "crates/openecraft-design/src/macro_boxes/schemes.rs",
     "crates/openecraft-model/src/identity.rs",
     "crates/openecraft-model/src/model/standards.rs",
     // The rename of a property follows General and every standard.
@@ -112,7 +114,7 @@ const GENERAL_NAMED_KINDS: &[&str] = &[
 
 #[test]
 fn kinds_chosen_by_name_are_read_through_the_standards() {
-    let fields = ["property_db.replacements", "marking.schemes", "integration.import_schemes", "integration.export_profiles", "prj.numbering_schemes", "prj.comparison_schemes"];
+    let fields = ["property_db.replacements", "marking.schemes", "integration.import_schemes", "integration.export_profiles", "prj.numbering_schemes", "prj.comparison_schemes", "prj.macro_update_schemes", "scheme_bundles.bundles"];
     let names = |text: &str| text.lines().any(|l| !l.trim_start().starts_with("//") && fields.iter().any(|f| l.contains(f)));
     let found: Vec<String> = all_rust_files()
         .iter()
@@ -574,7 +576,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("text", &["frame", "geom", "model", "settings", "symbols", "text_height"]),
     ("numbering", &["allocation", "frame", "index", "model", "ops", "sections", "structure"]),
     ("arrange", &["geom", "model", "ops", "routing", "symlib"]),
-    ("search", &["model", "properties", "schema", "symbols"]),
+    ("search", &["format_lang", "model", "options", "properties", "schema", "structure", "symbols"]),
     ("unplaced", &["model", "parts", "plc", "plc_hw", "plugs", "symbols"]),
     ("unused_items", &["block_format", "forms", "frame", "functions", "marking", "model", "preplanning", "properties"]),
     ("mounting", &["model"]),
@@ -591,6 +593,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // what the planning tree and the compressing of a project share (roadmap 3.23)
     ("planning", &["model", "structure"]),
     ("potentials", &["functions", "model", "netlist", "units", "wirenum"]),
+    ("tracking", &["functions", "model", "netlist", "parts", "potentials", "symbols"]),
     ("functions", &["model", "parts", "properties", "props", "symbols", "symlib"]),
     ("item_schemes", &["functions", "item_number", "model", "symbols"]),
     // text: device.shown_function_text is the function text a page shows (3.20, E6).
@@ -636,7 +639,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("plugs", &["frame", "model", "netlist", "ops", "parts", "placement_ops", "potentials", "symbols", "text"]),
     ("pinout", &["geom", "issue", "line", "model", "netlist", "parts", "plugs", "potentials", "render", "structure", "svg", "symbols"]),
     // issue, shortest: the routing rules and the search of the ways through the bundle (roadmap 2.42)
-    ("harness", &["analysis", "geom", "issue", "model", "netlist", "panel", "plugs", "production", "routing3d", "shortest", "symbols"]),
+    // parts, settings: what its material is counted in, and what of it the bill of materials has (2.42)
+    ("harness", &["analysis", "geom", "issue", "model", "netlist", "panel", "parts", "plugs", "production", "routing3d", "settings", "shortest", "symbols"]),
     ("nailboard", &["analysis", "geom", "harness", "model", "render", "svg", "symbols"]),
     ("marking", &["index", "model", "netlist", "panel", "strips", "structure", "xlsx"]),
     // the sizes of the ports and fittings from the parts of the devices (roadmap F17.11)
@@ -645,8 +649,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("references", &["frame", "functions", "index", "model", "netlist", "properties", "representation", "structure", "symbols"]),
     ("electrofluid", &["fluid", "index", "issue", "model", "references", "structure", "symbols"]),
     ("process", &["index", "model", "symbols"]),
-    ("plc", &["charset", "frame", "model", "netlist", "parts", "plc_hw", "settings", "symbols", "symlib", "text"]),
-    ("plc_hw", &["devdesc", "issue", "model", "ops", "parts", "plc", "properties"]),
+    ("plc", &["charset", "frame", "letter_codes", "model", "netlist", "parts", "plc_hw", "settings", "symbols", "symlib", "text"]),
+    ("plc_hw", &["devdesc", "issue", "model", "ops", "parts", "plc", "properties", "settings"]),
     ("devdesc", &["model", "parts", "xml"]),
     ("lighting", &["installation", "issue", "loads", "model", "panel", "parallel", "parts", "table"]),
     ("installation", &["electrical", "frame", "functions", "geom", "issue", "letter_codes", "loads", "model", "netlist", "ops", "panel", "parts", "protection", "ratings", "rules", "shortcircuit", "sizing", "symbols"]),
@@ -672,8 +676,11 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("simulation", &["analysis", "cancel", "electrical", "electrofluid", "fluid", "functions", "geom", "issue", "loads", "model", "netlist", "params", "parts", "plc", "potentials", "production", "properties", "protection", "ratings", "render", "sizing", "svg", "symbols", "table", "units", "wirenum"]),
     ("snap_lines", &["geom", "model", "symbols"]),
     ("spatial", &["geom", "graphics", "model", "render"]),
+    // core_rules: what a connection asks of its cable core (F09.4)
+    ("core_rules", &["model", "netlist", "potentials", "production"]),
     ("cabledef", &["geom", "issue", "line", "model", "ops", "properties", "props", "structure"]),
     ("structure_boxes", &["device_boxes", "geom", "issue", "model", "ops", "structure", "symbols"]),
+    ("structure_edit", &["model", "ops", "structure"]),
     ("conndef", &["geom", "issue", "line", "model", "netlist", "potentials", "wirenum"]),
     ("line", &["model", "netlist", "potentials"]),
     ("wiring", &["model", "panel", "production"]),
@@ -824,8 +831,9 @@ const FORMATS_RULES: &[(&str, &[&str])] = &[
     ("eplan_symbols", &["charset"]),
     ("export3d", &["analysis", "document", "export3d", "harness_export", "lighting", "model", "panel", "parts", "render", "sample", "solidcraft"]),
     ("exporters", &["analysis", "charset", "crate::export3d", "crate::page_files", "crate::page_image", "dxf", "exporters", "ext", "frame", "model", "page_select", "params", "ref_drawing", "render", "svg"]),
-    ("importers", &["crate::eplan_symbols", "exporters"]),
-    ("page_files", &["model", "page_tree", "projects", "structure", "zip"]),
+    ("ifc_properties", &["analysis", "params", "tables"]),
+    ("importers", &["crate::eplan_symbols", "crate::ifc_properties", "exporters"]),
+    ("page_files", &["forms", "frame", "model", "page_tree", "projects", "properties", "structure", "zip"]),
     ("page_image", &["analysis", "crate::page_files", "model", "plotstyle", "svg"]),
     ("simulation", &["analysis", "model", "simulation"]),
 ];

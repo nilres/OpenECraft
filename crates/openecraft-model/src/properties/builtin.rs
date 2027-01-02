@@ -62,6 +62,8 @@ const AC_DC: &[&str] = &["AC", "DC", "AC/DC"];
 const IP: &[&str] = &["IP00", "IP20", "IP40", "IP44", "IP54", "IP55", "IP65", "IP66", "IP67", "IP68", "IP69K"];
 const POLLUTION: &[&str] = &["1", "2", "3", "4"];
 const SEARCH_DIRECTIONS: &[&str] = &["Left", "Right", "Up", "Down"];
+/// The keys of [`crate::model::plc_hw::Scheme`].
+const PLC_SCHEMES: &[&str] = &["siemens", "iec", "rockwell"];
 /// Sides of the lead; beside a horizontal one left is above it and right below it.
 const PIN_LABEL_SIDES: &[&str] = &["Left", "Right"];
 const FIELDBUS: &[&str] = &["PROFINET", "PROFIBUS DP", "EtherCAT", "EtherNet/IP", "Modbus TCP", "Modbus RTU", "CANopen", "DeviceNet", "IO-Link", "AS-Interface", "KNX"];
@@ -468,7 +470,7 @@ pub(super) const ROWS: &[Row] = &[
     r("terminal.strip", tr_const!("Terminal strip"), Terminal, General, Text, "").ro(),
     r("terminal.number", tr_const!("Terminal number"), Terminal, General, Text, "").field(),
     r("terminal.description", tr_const!("Terminal description"), Terminal, General, Text, ""),
-    r("terminal.type", tr_const!("Terminal type"), Terminal, General, Choice, "").of(&["Feed-through", "PE", "N", "Disconnect", "Fuse", "Sensor", "Actuator", "Multi-level", "Shield"]),
+    r("terminal.type", tr_const!("Terminal type"), Terminal, General, Choice, "").of(&["Feed-through", "PE", "N", "Disconnect", "Fuse", "Sensor", "Actuator", "Multi-level", "Shield", "Switching", "Diode"]),
     r("terminal.level", tr_const!("Level"), Terminal, General, Integer, ""),
     r("terminal.sort", tr_const!("Sort code"), Terminal, General, Integer, ""),
     r("terminal.spare", tr_const!("Spare terminal"), Terminal, General, Bool, ""),
@@ -672,4 +674,9 @@ pub(super) const ROWS: &[Row] = &[
     r("project.path_text_plc", tr_const!("Path function text of PLC connection points"), Project, General, Choice, "").of(&crate::text::PathSearch::KEYS).setting(),
     // An interruption point all others of its name refer to (F07.3).
     r("function.star_source", tr_const!("Star source"), Function, General, Bool, ""),
+    // What the bill of materials has of a harness (2.42).
+    r("project.harness_material", tr_const!("Harnesses in the bill of materials"), Project, General, Choice, "").of(&crate::settings::HarnessMaterial::KEYS).setting(),
+    // F10.9 (E-10-092): what target tracking takes as a target, and the address scheme of new stations.
+    r("project.plc_targets_alike", tr_const!("Target tracking treats sensors and actuators alike"), Project, General, Bool, "").setting(),
+    r("project.plc_scheme", tr_const!("Address scheme of new PLC stations"), Project, General, Choice, "").of(PLC_SCHEMES).setting(),
 ];

@@ -13,16 +13,24 @@ avec des signets par page, des références croisées et des lignes de rapport c
 tels que le polonais, le tchèque, le turc, le grec ou le cyrillique sont écrits avec
 un sous-ensemble incorporé de la police Ubuntu, avec recherche et copie possibles, sur demande mis à l'échelle d'un format de papier avec une marge (options
 d'export `paper` et `margin`, p. ex. un projet A3 sur A4 ; les commentaires sont relus à leur place),
+avec des liens qui s'ouvrent au zoom choisi (`zoom` : `page` ou un pourcentage) et des signets selon l'arborescence des
+pages ou par type de page (`bookmarks`),
+sur demande en lecture seule (`read_only` : les lecteurs refusent les modifications et les commentaires, une règle et non un
+verrou) ou avec un mot de passe pour l'ouvrir (`password` : chiffré en AES-256 ; un profil d'export enregistré ne le garde jamais)
+ou pour l'affichage web rapide (`fast_web_view` : un lecteur montre les pages d'un fichier sur un serveur web avant de l'avoir
+chargé en entier),
 **DXF** et **DWG** (AutoCAD 2004 en millimètres, le même dessin : calques par type,
 types de ligne continu et tireté, le style de texte `OEC` en Arial) par page ou
 toutes les pages côte à côte, ou en feuilles (option d'export *Sheets*, `sheets`) : une
 présentation de l'espace papier par page, nommée d'après la page, avec son format de
 papier, dans un DXF ou un DWG d'AutoCAD 2004, ou les pages choisies en un fichier chacune dans une
 archive ZIP (`dxf_zip`, `dwg_zip`), nommé d'après la page, sur demande dans un dossier par
-identifiant de structure de l'arborescence des pages (`folders`) ; chaque symbole est une référence de bloc
+identifiant de structure de l'arborescence des pages (`folders`) ou avec des noms au choix
+(`file_name`, dans chaque archive de pages : les espaces réservés des cartouches, `/` entre les dossiers, p. ex.
+`{page.function}/{page.name} {page.description}`) ; chaque symbole est une référence de bloc
 avec son repère d'appareil, son texte de fonction et ses désignations de connexion en
 attributs (option d'export *Explode*, `explode` : des lignes et des textes isolés à la
-place), SVG par page (`svg_zip` : les pages choisies, un fichier chacune, dans une archive ZIP), pages en images (**PNG**, **JPG**, **BMP**, **GIF** ou **TIFF** : `png`, `jpg`, `bmp`, `gif`, `tiff` une page, `png_zip` un fichier par page à son nom, du type de fichier `type` ; de 100 à 10000
+place), SVG ou PDF par page (`svg_zip`, `pdf_zip` : les pages choisies, un fichier chacune, dans une archive ZIP), pages en images (**PNG**, **JPG**, **BMP**, **GIF** ou **TIFF** : `png`, `jpg`, `bmp`, `gif`, `tiff` une page, `png_zip` un fichier par page à son nom, du type de fichier `type` ; de 100 à 10000
 pixels de large, en couleur, en gris ou en noir et blanc ; `depth` : 24 bits couleur, 8 bits gris ou 1 bit, `quality` d'un JPG), les pages en dessin **Visio** (`vsdx`, une page du dessin par page, chaque symbole un groupe au nom de son appareil, les symboles répétés placés depuis un modèle commun ; `explode` : formes isolées ; *Fichier › Import* lit les dessins `.vsdx` et `.vdx` avec leurs modèles (gabarits) comme pages de schéma, `visio`), HTML imprimable, liste de fils pour la
 production (CSV avec numéros de fil, extrémités, couleur, section, longueur routée,
 longueur de dénudage et terminaison des deux extrémités (embout selon DIN 46228-4,
@@ -68,6 +76,12 @@ projet dont ils viennent. Les fichiers DWG d'AutoCAD R12 … 2018 sont
 lus (et écrits) avec la crate en pur Rust [acadrust](https://crates.io/crates/acadrust),
 également dans le navigateur. Les fichiers EDZ de l'EPLAN Data Portal sont lus comme articles (voir [gestion des articles](parts.md)) ; leurs macros de fenêtre 2D deviennent des symboles et leurs macros 3D les
 modèles 3D des articles.
+
+**Profils d'exportation** : la ligne *Profil d'exportation* de la fenêtre d'export conserve ses réglages dans le projet
+sous un nom (*Enregistrer*), les reprend depuis la liste et les supprime. *Fichier › Export* énumère les profils sous
+*Profils d'exportation du projet* et la ligne de commande en exécute un avec `export --profile Customer --path plan.pdf`.
+Un profil ne nomme une page que si une autre que la page ouverte est saisie ; une page laissée vide signifie toutes les
+pages. Un mot de passe n'est jamais conservé.
 
 **Un dessin sur la page ouverte** (*Insertion › Graphiques › DXF / DWG…*) : un fichier DXF ou
 DWG se place comme une image, au clic suivant. Une boîte de dialogue montre d'abord sa taille
@@ -225,6 +239,23 @@ openecraft-cli -p plant.oec export --format kicad_symbols --path plant.kicad_sym
 openecraft-cli -p plant.oec integration_export --connector freecad --path plant.FCMacro
 openecraft-cli -p plant.oec integration_import --connector freecad --path plant.FCStd --apply
 ```
+
+## Propriétés d'un fichier IFC
+
+Les jeux de propriétés d'un fichier IFC (`.ifc`, IFC2x3 à IFC4.3), par exemple une maquette de bâtiment d'un
+autre corps d'état, sont lus sur les appareils du projet ouvert : *Fichier › Import › Importer dans le projet ouvert*, en ligne
+de commande et par MCP `import_into --merger ifc_properties`. L'aperçu de l'import montre d'abord chaque
+modification ; elle est appliquée en une seule étape annulable.
+
+- **Quel appareil :** un élément est trouvé par son GlobalId, celui d'un export d'OpenECraft ou celui qu'un
+  import précédent a conservé, si bien qu'un appareil renommé depuis est retrouvé. Seul un ID inconnu est associé par le repère ou le
+  nom de l'élément (ou par la propriété que nomme le paramètre `tag`), et son ID est alors conservé. Aucun appareil n'est créé :
+  un élément dont le projet n'a pas le repère est listé, les autres sont seulement comptés.
+- **Quelle propriété :** une propriété du fichier remplit celle du même nom définie dans le projet. Le
+  paramètre `map` en affecte d'autres : `Pset_Motor.Efficiency=user.class`, plusieurs séparées par des points-virgules.
+- **Valeurs :** les valeurs simples de l'élément et de son type, avec leurs unités. Un nombre dont le fichier n'indique
+  pas l'unité, ou dont l'unité n'est pas SI, et une valeur que la propriété n'accepte pas sont listés et non repris. Les listes,
+  les tableaux et les jeux de quantités ne sont pas lus, ni la géométrie, les espaces et les cheminements de câbles.
 
 ## Projets d'Elektroplanung
 
