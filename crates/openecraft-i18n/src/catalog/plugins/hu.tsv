@@ -94,6 +94,7 @@ An outline needs {} points at least	A körvonalhoz legalább {} pont szükséges
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Horgony a tengely mentén: free, start:<mm>, center:<mm>, end:<mm> vagy stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Szög fokban, az óramutatóval ellentétesen
 Another machine id (snake_case) than the one of the file, to have both	A fájlétól eltérő gépazonosító (snake_case), hogy mindkettő meglegyen
+Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	Egy tulajdonságszerkesztőt kérdez egy objektumról: a kínált értékeket, a párbeszédablaka mezőit vagy a megadott mezők értékét. Semmit sem módosít: az értéket a set_properties írja be
 Aspects separated by commas, e.g. function,location	Aspektusok vesszővel elválasztva, pl. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspektusok vesszővel elválasztva, pl. function,location,document (document: az oldaljelölés & dokumentumfajtája; elhagyása eltávolítja a kódjait)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspektusok vesszővel elválasztva, pl. function,location,document; üres: oldaljelölésenként egy szint
@@ -258,7 +259,7 @@ Creates or changes a formula of the template: a value worked out from the parame
 Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	Létrehozza vagy módosítja a szimuláció egy mozgását: valami, amit az áramkör mozgat (henger, szán, munkadarab egy szállítószalagon, szint), az azt mozgató készülékek és az út egy szakaszán működtetett helyzetkapcsolók; egy henger azonosítóját viselő mozgás felváltja a hengerhez létrehozottat
 Creates or changes a parameter of the template: a value asked for when a project is started from it, filling {NAME} in the texts of the project	Létrehozza vagy módosítja a sablon egy paraméterét: olyan érték, amelyet a program a sablonból induló projektnél lekérdez, és amely kitölti a {NAME} helyőrzőt a projekt szövegeiben
 Creates or changes a plot frame of the project (built-in frames are copied under a new name)	Létrehozza vagy módosítja a projekt egy rajzkeretét (a beépített keretek új néven másolódnak)
-Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Potenciáldefiníciót hoz létre vagy módosít; a vezetékei átveszik a színt és a keresztmetszetet, hacsak nincs a vezetéken beállítva
+Creates or changes a potential definition; its wires take the colour, cross-section, wire type and part unless set on the wire or its connection class	Potenciáldefiníciót hoz létre vagy módosít; a vezetékei átveszik a színt, a keresztmetszetet, a vezetéktípust és az alkatrészt, hacsak nincs a vezetéken vagy a összeköttetési osztályán beállítva
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Kimutatásblokkot (együtt generált kimutatásoldalak, pl. lécenként egy sorkapocsterv) hoz létre vagy módosít
 Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Szimulációs forgatókönyvet hoz létre vagy módosít: lépések, amelyek készülékeket működtetnek, időt hagynak eltelni, és megadják, mi az elvárt; a projektellenőrzés lejátssza a forgatókönyveket, és jelzi, ami eltér az elvárttól
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Létrehozza vagy módosítja a projekt egyik szövegmezőjét (a beépítetteket új néven másolja)
@@ -342,6 +343,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	A tagok készülékazonosítói helysorrendben, vesszővel vagy szóközzel elválasztva
 Device {} already exists; with merge, {} joins it	A(z) {} készülék már létezik; a merge kapcsolóval {} összevonható vele
 Device {} is not numbered: it is on a released page or not among the devices to number	A(z) {} készülék nem kap számot: kiadott oldalon van, vagy nem tartozik a számozandó készülékek közé
+Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	A projektben már meglévő készülékek: new (alapértelmezett; a másolatok saját azonosítójú készülékek) vagy keep (a másolt funkciók az azonos azonosítójú készülékhez kerülnek)
 Devices with parts that are phased out or discontinued, and their change to the successors	Kifutó vagy megszűnt alkatrészeket használó készülékek és átállításuk az utódokra
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Készülékek, vezetékek, potenciálok, kábelek, sorkapocslécek, PLC, szekrény, fluid, villamos számítások, struktúra és fordítások
 Diameter in mm	Átmérő mm-ben
@@ -742,6 +744,7 @@ Lists the devices of the single-line diagram and the power devices of the schema
 Lists the devices with cross references and assigned parts	Felsorolja a készülékeket kereszthivatkozásokkal és hozzárendelt alkatrészekkel
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Listázza a készülékeket a betűkód-osztályukkal (a készülékhez a device.letter_class tulajdonságban beállítva, a szimbólumából vagy az alkatrésze termékcsoportjából), és hogy a betűik illeszkednek-e a projekt sémájához
 Lists the dimensions on the faces of an enclosure with what they measure	Felsorolja egy szekrény felületeinek méretezéseit a mért értékekkel
+Lists the editors for the values of properties: the keys of their properties, and whether they have a dialog or offer values	Felsorolja a tulajdonságértékek szerkesztőit: tulajdonságaik kulcsait, és hogy van-e párbeszédablakuk, vagy értékeket kínálnak
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Felsorolja a szekrényeket a rendszerükkel, alkotóelemeikkel (szerelvény), felületenkénti elemeikkel és szerelvényeikkel
 Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	Felsorolja az exportokat (beépítetteket és a bővítményekét): név az export számára, cím, fájlkiterjesztés és paraméterek
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	Felsorolja a fluid-készülékcsoportokat (szelepszigetek, levegő-előkészítő egységek, elosztóblokkok) a készülékeikkel helysorrendben
@@ -856,6 +859,7 @@ Mounting height above the floor in mm (default: that of the part)	Szerelési mag
 Mounting plane: its name or its number in the cabinet (1 is the first)	Szerelősík: a neve vagy a száma a szekrényben (1 az első)
 Mounting plate size as width and height; empty object restores the centred plate	A szerelőlap mérete szélességként és magasságként; üres objektum visszaállítja a középre helyezett lapot
 Mounting point: line (anywhere along it, default), start (left or top end), center or end of a rail; top_left to bottom_right of the face or of the front of an item; hole1, hole2 … of an item	Szerelési pont: line (bárhol, alapértelmezett), start (bal vagy felső vég), center vagy end egy sínen; top_left – bottom_right a felületen vagy egy elem előlapján; hole1, hole2 … egy elemen
+Mounting sites the project uses	A projektben használt beépítési helyek
 Mounting size must contain a positive width and height	A szerelési méretnek pozitív szélességet és magasságot kell tartalmaznia
 Mounts an item by a pair of points: its handle comes to lie on a mounting point of a rail, of the face or of another item (list_mounting_points)	Elemet szerel fel pontpárral: a fogópontja egy sín, a felület vagy egy másik elem szerelési pontjára kerül (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Egy feliratozási séma oszlopát egy másik oszlop elé helyezi; az exportált feliratozás ezt a sorrendet követi
@@ -900,6 +904,7 @@ Name of the block	A blokk neve
 Name of the check	Az ellenőrzés neve
 Name of the checkpoint	Az ellenőrzőpont neve
 Name of the customer rule set to remove	Az eltávolítandó ügyfél-szabálykészlet neve
+Name of the editor, see list_property_editors	A szerkesztő neve, lásd list_property_editors
 Name of the file with its extension (.ldt or .ies)	A fájl neve a kiterjesztésével (.ldt vagy .ies)
 Name of the files without extension (placeholders {project}, {enclosure}, {face})	A fájlok neve kiterjesztés nélkül (helyőrzők: {project}, {enclosure}, {face})
 Name of the frame	A keret neve
@@ -983,6 +988,7 @@ No plot frame named {}	Nincs {} nevű rajzkeret
 No plugin offers a numbering scheme {} for the kind {}	Egyetlen bővítmény sem kínál {} számozási sémát a(z) {} fajtához
 No potential definition {}	Nincs {} potenciáldefiníció
 No project function definition {}	Nincs ilyen projektfunkció-definíció: {}
+No property editor {}	Nincs ilyen tulajdonságszerkesztő: {}
 No reference drawing {}	Nincs {} referenciarajz
 No region with id {}	Nincs tartomány ezzel az azonosítóval: {}
 No report definition named {}	Nincs {} nevű kimutatásdefiníció
@@ -1121,6 +1127,7 @@ Page name (default: all pages)	Lapnév (alapértelmezés: minden lap)
 Page name (default: next number)	Oldalnév (alapértelmezés: következő szám)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	A cél oldala: full (alapértelmezett) vagy local (szakaszon belüli szám, ha mindkét oldal ugyanabban a szakaszban van)
 Page template (list_page_templates) instead of kind	Oldalsablon (list_page_templates) a kind helyett
+Page the copies go to (default: the same page)	Az oldal, amelyre a másolatok kerülnek (alapértelmezett: ugyanaz az oldal)
 Page to move it to (default: its page)	Az oldal, ahová át kell helyezni (alapértelmezés: a saját oldala)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	A(z) {} oldal nem veheti fel a(z) {} oldaltípust: nem a fajtája típusán alapul ({})
 Page {} holds functions, which a graphic page type does not take: {}	A(z) {} oldal funkciókat tartalmaz, amelyeket grafikus oldaltípus nem fogad: {}
@@ -1425,7 +1432,7 @@ Sets the standards of the project in their order; General always comes last and 
 Sets the title block of all pages that do not choose one, or of the pages of one type	Beállítja a szövegmezőt minden olyan oldalon, amely nem választ, vagy egy típus oldalain
 Sets the translation of a line of the project texts (empty removes it)	Beállítja a projektszövegek egy sorának fordítását (üres érték eltávolítja)
 Sets the units the panel layout shows its sizes and dimensions in; all values stay stored and entered in mm	Beállítja, milyen mértékegységben mutatja az elrendezés a méreteket és méretezéseket; minden érték továbbra is mm-ben tárolódik és adandó meg
-Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Beállítja a definiált potenciál nélküli hálózatok érszínét és keresztmetszetét (üres = nincs)
+Sets the wire colour, cross-section, wire type and part of nets without a defined potential (empty = none)	Beállítja a definiált potenciál nélküli hálózatok érszínét, keresztmetszetét, vezetéktípusát és alkatrészét (üres = nincs)
 Sets what stands between the section and the page number in page names (C.1, C1, C-1); the names of the pages follow	Megadja, mi áll az oldalnevekben a szakasz és az oldalszám között (C.1, C1, C-1); az oldalak neve is változik
 Sets what the lighting calculation knows of a room: its use or a required illuminance, the working plane, the reflectances of ceiling, walls and floor and the maintenance factor	Beállítja, mit tud a világításszámítás egy helyiségről: a használatát vagy egy előírt megvilágítást, a munkasíkot, a mennyezet, a falak és a padló reflexiós tényezőit és a karbantartási tényezőt
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Beállítja, hogy a szekrényből kilépő kábel, amely nem talál szabad tömszelencét, kapjon-e a méretének megfelelőt: a tetőbe a helyiségben lévő készülékhez, a fenékbe a terephez vagy a falon függő szekrénynél (alapértelmezetten be)
@@ -1623,6 +1630,7 @@ The devices on the pages get the new structure too (default true)	Az oldalakon l
 The drawing as DXF text	A rajz DXF-szövegként
 The end: from or to	A vég: from vagy to
 The feedback (CSV with header or JSON)	A visszajelzés (CSV fejléccel vagy JSON)
+The fields of its dialog with their values	A párbeszédablakának mezői az értékeikkel
 The file the new revision was read from, to link instead (default: the linked file stays)	A fájl, amelyből az új változatot beolvasták, hogy ezt kapcsolja helyette (alapértelmezés: a kapcsolt fájl marad)
 The first page number must not be negative	Az első oldalszám nem lehet negatív
 The format xlsx needs a path	Az xlsx formátumhoz elérési út szükséges
@@ -1674,6 +1682,7 @@ The project has no library item {} of the kind {}	A projektben nincs {} könyvt�
 The project has no numbering scheme of the kind {}	A projektnek nincs számozási sémája a(z) {} fajtához
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Az egyesítési alap projektje egy projektfájl JSON-jaként (nincs: semmi sem volt közös)
 The project of the other side, as the JSON of a project file	A másik oldal projektje egy projektfájl JSON-jaként
+The property editor {} is not for {} of {}	A(z) {} tulajdonságszerkesztő nem használható ehhez: {} ({})
 The reference drawing {} has no layer {}	A(z) {} referenciarajznak nincs {} rétege
 The reference point of the plot has no latitude and longitude: give both	A telek vonatkoztatási pontjának nincs szélessége és hosszúsága: adja meg mindkettőt
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	Egy pontot vagy szimbólumot tartalmazó tartományok, a legbelső elöl, és az ott érvényes struktúra

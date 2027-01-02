@@ -1467,6 +1467,39 @@ fn devices_are_numbered_by_scope_in_a_group_and_with_tags_of_their_own() {
     }
 }
 
+/// F04.4: a moved function adopts the tag of its new neighbour in the step of the move.
+#[test]
+fn a_moved_function_adopts_its_tag_again_by_every_command_that_moves_it() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    let (p, _) = setup();
+    let mut prj = Project::new_default();
+    let page = prj.pages[0].id;
+    for (tag, y) in [("-X1", 40.0), ("-X2", 120.0)] {
+        let id = prj.new_id();
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "term".into(), tag: tag.into(), label: "1".into(), pos: openecraft_core::geom::p(40.0, y), ..Default::default() });
+    }
+    prj.sync_device_ids();
+    let prj = step(&p, &prj, "set_setting", json!({ "key": "search_direction", "value": "Left" }), true, &[]);
+    let prj = step(&p, &prj, "place_symbol", json!({ "page": "1", "symbol": "term", "x": 80, "y": 40 }), true, &[page]);
+    let id = prj.pages[0].symbols.last().unwrap().id;
+    let of = |prj: &Project| prj.pages[0].symbols.iter().find(|s| s.id == id).map(|s| (s.tag.clone(), s.adopted)).unwrap();
+    assert_eq!(of(&prj), ("-X1".into(), true));
+    for (command, args) in [
+        ("move_items", json!({ "page": "1", "ids": [id], "dx": 0, "dy": 80 })),
+        ("update_symbol", json!({ "page": "1", "id": id, "y": 120 })),
+        ("move_placement", json!({ "id": id, "page": "1", "x": 80, "y": 120 })),
+    ] {
+        assert_eq!(of(&step(&p, &prj, command, args, true, &[page])), ("-X2".into(), true), "{command}");
+    }
+    let typed = step(&p, &prj, "update_symbol", json!({ "page": "1", "id": id, "tag": "-X1" }), true, &[page]);
+    assert_eq!(of(&typed), ("-X1".into(), false), "typed, the same tag is its own");
+    let moved = step(&p, &typed, "move_items", json!({ "page": "1", "ids": [id], "dx": 0, "dy": 80 }), true, &[page]);
+    assert_eq!(of(&moved), ("-X1".into(), false));
+    let adopted = step(&p, &moved, "adopt_device_tag", json!({ "id": id }), true, &[page]);
+    assert_eq!(of(&adopted), ("-X2".into(), true));
+    refused(&p, &prj, "adopt_device_tag", json!({ "id": prj.pages[0].symbols[0].id }));
+}
+
 #[test]
 fn the_bill_of_materials_is_listed_in_groups_with_what_can_be_edited() {
     let mut s = demo_session();

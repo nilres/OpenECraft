@@ -94,6 +94,7 @@ An outline needs {} points at least	Et omrids skal have mindst {} punkter
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Anker langs aksen: free, start:<mm>, center:<mm>, end:<mm> eller stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Vinkel i grader, mod uret
 Another machine id (snake_case) than the one of the file, to have both	Et andet maskin-id (snake_case) end filens, for at have begge
+Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	Spørger en egenskabseditor om et objekt: de værdier, den tilbyder, felterne i dens dialog eller værdien af de angivne felter. Ændrer intet: set_properties skriver værdien
 Aspects separated by commas, e.g. function,location	Aspekter adskilt af kommaer, f.eks. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspekter adskilt af kommaer, f.eks. function,location,document (document: dokumenttypen & i sidebetegnelsen; udelades den, fjernes dens koder)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspekter adskilt af kommaer, f.eks. function,location,document; tom: ét niveau pr. sidebetegnelse
@@ -258,7 +259,7 @@ Creates or changes a formula of the template: a value worked out from the parame
 Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	Opretter eller ændrer en bevægelse i simuleringen: noget, kredsløbet bevæger (en cylinder, en slæde, et emne på et transportbånd, et niveau), de enheder, der bevæger det, og de positionsafbrydere, der er aktiveret på en del af vejen; en bevægelse med en cylinders mærkning erstatter den, der er dannet for cylinderen
 Creates or changes a parameter of the template: a value asked for when a project is started from it, filling {NAME} in the texts of the project	Opretter eller ændrer en parameter i skabelonen: en værdi, der efterspørges, når et projekt startes fra den, og udfylder {NAME} i projektets tekster
 Creates or changes a plot frame of the project (built-in frames are copied under a new name)	Opretter eller ændrer en plotramme i projektet (indbyggede rammer kopieres under et nyt navn)
-Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Opretter eller ændrer en potentialedefinition; dens ledninger overtager farve og tværsnit, medmindre de er angivet på ledningen
+Creates or changes a potential definition; its wires take the colour, cross-section, wire type and part unless set on the wire or its connection class	Opretter eller ændrer en potentialedefinition; dens ledninger overtager farve, tværsnit, ledningstype og artikel, medmindre de er angivet på ledningen eller dens forbindelsesklasse
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Opretter eller ændrer en rapportblok (rapportsider, der genereres samlet, f.eks. ét klemdiagram pr. klemrække)
 Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Opretter eller ændrer et simuleringsscenarie: trin, der betjener enheder, lader tiden gå og angiver, hvad der forventes; projektkontrollen afspiller scenarierne og melder det, de ikke forventede
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Opretter eller ændrer et tegningshoved i projektet (indbyggede kopieres under et nyt navn)
@@ -343,6 +344,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Medlemmernes enhedsmærkninger i pladsrækkefølge, adskilt af kommaer eller mellemrum
 Device {} already exists; with merge, {} joins it	Enheden {} findes allerede; med merge lægges {} sammen med den
 Device {} is not numbered: it is on a released page or not among the devices to number	Enheden {} nummereres ikke: den er på en frigivet side eller hører ikke til de enheder, der nummereres
+Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	Enheder, som projektet allerede har: new (standard; kopierne er enheder med egne betegnelser) eller keep (de kopierede funktioner hører til enheden med samme betegnelse)
 Devices with parts that are phased out or discontinued, and their change to the successors	Enheder med artikler, der udfases eller er udgået, og deres skift til efterfølgerne
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Enheder, ledninger, potentialer, kabler, klemrækker, PLC, tavle, fluid, elektriske beregninger, struktur og oversættelser
 Diameter in mm	Diameter i mm
@@ -743,6 +745,7 @@ Lists the devices of the single-line diagram and the power devices of the schema
 Lists the devices with cross references and assigned parts	Viser enhederne med krydsreferencer og tildelte artikler
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Viser enhederne med deres bogstavkodeklasse (angivet for enheden i device.letter_class, fra dens symbol eller fra produktgruppen for dens artikel), og om deres bogstaver passer til projektets skema
 Lists the dimensions on the faces of an enclosure with what they measure	Viser målsætningerne på et skabs flader med det, de måler
+Lists the editors for the values of properties: the keys of their properties, and whether they have a dialog or offer values	Viser editorerne til værdier af egenskaber: nøglerne til deres egenskaber, og om de har en dialog eller tilbyder værdier
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Viser kapslingerne med deres system, komponenter (samling), elementer pr. flade og samlinger
 Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	Viser eksporterne (indbyggede og fra plugins): navn til export, titel, filtypenavn og parametre
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	Viser fluidenhedsgrupperne (ventiløer, behandlingsenheder, fordelerblokke) med deres enheder i pladsrækkefølge
@@ -857,6 +860,7 @@ Mounting height above the floor in mm (default: that of the part)	Monteringshøj
 Mounting plane: its name or its number in the cabinet (1 is the first)	Monteringsplan: dets navn eller dets nummer i skabet (1 er det første)
 Mounting plate size as width and height; empty object restores the centred plate	Monteringspladens størrelse som bredde og højde; et tomt objekt gendanner den centrerede plade
 Mounting point: line (anywhere along it, default), start (left or top end), center or end of a rail; top_left to bottom_right of the face or of the front of an item; hole1, hole2 … of an item	Monteringspunkt: line (hvor som helst, standard), start (venstre eller øverste ende), center eller end på en skinne; top_left til bottom_right på fladen eller forsiden af et element; hole1, hole2 … på et element
+Mounting sites the project uses	Monteringssteder, som projektet bruger
 Mounting size must contain a positive width and height	Monteringsstørrelsen skal indeholde en positiv bredde og højde
 Mounts an item by a pair of points: its handle comes to lie on a mounting point of a rail, of the face or of another item (list_mounting_points)	Monterer et element med et punktpar: dets grebspunkt kommer til at ligge på et monteringspunkt på en skinne, fladen eller et andet element (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Flytter en kolonne i et mærkningsskema foran en anden kolonne; den eksporterede mærkning følger denne rækkefølge
@@ -901,6 +905,7 @@ Name of the block	Blokkens navn
 Name of the check	Kontrollens navn
 Name of the checkpoint	Kontrolpunktets navn
 Name of the customer rule set to remove	Navn på det kunderegelsæt, der skal fjernes
+Name of the editor, see list_property_editors	Navn på editoren, se list_property_editors
 Name of the file with its extension (.ldt or .ies)	Filens navn med dens endelse (.ldt eller .ies)
 Name of the files without extension (placeholders {project}, {enclosure}, {face})	Filernes navn uden endelse (pladsholdere {project}, {enclosure}, {face})
 Name of the frame	Rammens navn
@@ -984,6 +989,7 @@ No plot frame named {}	Ingen plotramme med navnet {}
 No plugin offers a numbering scheme {} for the kind {}	Intet plugin tilbyder nummereringsskemaet {} for typen {}
 No potential definition {}	Ingen potentialedefinition {}
 No project function definition {}	Ingen funktionsdefinition {} i projektet
+No property editor {}	Ingen egenskabseditor {}
 No reference drawing {}	Ingen referencetegning {}
 No region with id {}	Intet område med id {}
 No report definition named {}	Ingen rapportdefinition med navnet {}
@@ -1122,6 +1128,7 @@ Page name (default: all pages)	Sidenavn (standard: alle sider)
 Page name (default: next number)	Sidenavn (standard: næste nummer)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Målets side: full (standard) eller local (nummer i afsnittet, hvis begge sider er i samme afsnit)
 Page template (list_page_templates) instead of kind	Sideskabelon (list_page_templates) i stedet for kind
+Page the copies go to (default: the same page)	Side, som kopierne kommer på (standard: den samme side)
 Page to move it to (default: its page)	Side, det skal flyttes til (standard: dets side)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Side {} kan ikke tage sidetypen {}: den bygger ikke på typen for sidens art ({})
 Page {} holds functions, which a graphic page type does not take: {}	Side {} indeholder funktioner, som en grafisk sidetype ikke tager: {}
@@ -1426,7 +1433,7 @@ Sets the standards of the project in their order; General always comes last and 
 Sets the title block of all pages that do not choose one, or of the pages of one type	Angiver tegningshovedet for alle sider, der ikke vælger et, eller for siderne af én type
 Sets the translation of a line of the project texts (empty removes it)	Angiver oversættelsen af en linje i projektteksterne (tom fjerner den)
 Sets the units the panel layout shows its sizes and dimensions in; all values stay stored and entered in mm	Angiver de enheder, som layoutet viser mål og målsætninger i; alle værdier gemmes og indtastes fortsat i mm
-Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Angiver ledningsfarve og tværsnit for net uden defineret potentiale (tom = ingen)
+Sets the wire colour, cross-section, wire type and part of nets without a defined potential (empty = none)	Angiver farve, tværsnit, type og artikel for ledninger i net uden defineret potentiale (tom = ingen)
 Sets what stands between the section and the page number in page names (C.1, C1, C-1); the names of the pages follow	Angiver, hvad der står mellem afsnit og sidenummer i sidenavne (C.1, C1, C-1); sidernes navne følger med
 Sets what the lighting calculation knows of a room: its use or a required illuminance, the working plane, the reflectances of ceiling, walls and floor and the maintenance factor	Fastsætter, hvad belysningsberegningen ved om et rum: dets anvendelse eller en krævet belysningsstyrke, arbejdsplanet, reflektanserne for loft, vægge og gulv og vedligeholdelsesfaktoren
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Angiver, om et kabel, der forlader et skab og ikke finder nogen ledig forskruning, får en i sin størrelse: i taget for en enhed i rummet, i bunden for feltet eller et skab, der hænger på væggen (slået til som standard)
@@ -1624,6 +1631,7 @@ The devices on the pages get the new structure too (default true)	Apparaterne p�
 The drawing as DXF text	Tegningen som DXF-tekst
 The end: from or to	Enden: from eller to
 The feedback (CSV with header or JSON)	Tilbagemeldingen (CSV med overskriftsrække eller JSON)
+The fields of its dialog with their values	Felterne i dens dialog med deres værdier
 The file the new revision was read from, to link instead (default: the linked file stays)	Filen, den nye revision blev læst fra, som skal knyttes i stedet (standard: den tilknyttede fil bevares)
 The first page number must not be negative	Første sidenummer må ikke være negativt
 The format xlsx needs a path	Formatet xlsx kræver en sti
@@ -1675,6 +1683,7 @@ The project has no library item {} of the kind {}	Projektet har intet biblioteks
 The project has no numbering scheme of the kind {}	Projektet har intet nummereringsskema for typen {}
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Fletningsbasens projekt som JSON for en projektfil (intet: intet blev delt)
 The project of the other side, as the JSON of a project file	Den anden sides projekt som JSON for en projektfil
+The property editor {} is not for {} of {}	Egenskabseditoren {} er ikke til {} for {}
 The reference drawing {} has no layer {}	Referencetegningen {} har intet lag {}
 The reference point of the plot has no latitude and longitude: give both	Grundens referencepunkt har ingen breddegrad og længdegrad: angiv begge
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	Områderne, der indeholder et punkt eller et symbol, det inderste først, og den struktur, der gælder der

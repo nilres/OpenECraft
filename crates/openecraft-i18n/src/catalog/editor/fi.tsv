@@ -317,6 +317,7 @@ Adds the pins of the function definitions of the housing that the plug lacks	Lis
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Lisää makron suunnitellut laitteet segmenttiin; tunnus, joka segmentillä jo on, jätetään pois
 Adds the project files and archives of a folder and its subfolders	Lisää kansion ja sen alikansioiden projektitiedostot ja arkistot
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Lisää tällä tai toisella tietokoneella viedyn tiedoston työtilat; käytössä oleva nimi saa numeron
+Adds to the selection everything of the same type in the smallest structure box, region or device box around it	Lisää valintaan kaiken samantyyppisen pienimmästä sitä ympäröivästä rakennelaatikosta, alueesta tai laitelaatikosta
 Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …	Lisää valintaan kaiken samantyyppisen sivulta: samat symbolit, johtimet, tekstit, muodot …
 Adds up the prices per currency in the total row below the last row of the report	Laskee hinnat yhteen valuutoittain summariville raportin viimeisen rivin alle
 Adds user defined properties, function definitions and schemes of a property library file	Lisää ominaisuuskirjastotiedoston käyttäjän määrittämät ominaisuudet, toimintomäärittelyt ja skeemat
@@ -3363,6 +3364,7 @@ Parts with functions: the device gets the part, its first function is placed.	Os
 Parts without a device ({})	Osat ilman laitetta ({})
 Parts: {}	Osat: {}
 Paste	Liitä
+Paste and keep tags	Liitä ja säilytä tunnukset
 Paste pages	Liitä sivut
 Paste pages adapted	Liitä sivut mukautettuina
 Paste pages adapted…	Liitä sivut mukautettuina…
@@ -4204,6 +4206,7 @@ Select objects on the page first	Valitse ensin kohteita sivulta
 Select on this page	Valitse tällä sivulla
 Select one object on the page	Valitse yksi objekti sivulta
 Select same type	Valitse sama tyyppi
+Select same type in frame	Valitse sama tyyppi kehyksessä
 Select the devices to number on the page.	Valitse sivulta numeroitavat laitteet.
 Select the next one to follow	Valitse seuraava seurattava
 Select the one to follow	Valitse seurattava
@@ -5050,6 +5053,7 @@ The parts folder could not be switched.	Osakansiota ei voitu vaihtaa.
 The parts folder is being read.	Osakansiota luetaan.
 The parts folders the parts database is kept in: switch, add a folder, start a new database	Osakansiot, joissa osatietokantaa säilytetään: vaihda, lisää kansio tai aloita uusi tietokanta
 The parts take the project symbols their functions name along, for projects that lack them	Osat vievät mukanaan projektin symbolit, jotka niiden toiminnot nimeävät, projekteihin, joista ne puuttuvat
+The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Liitetyt toiminnot säilyttävät laitetunnuksensa: ne liittyvät laitteeseen, jolla on sama tunnus, eivätkä muodosta uutta laitetta
 The picture cannot be read	Kuvaa ei voi lukea
 The plane C0 of its light distribution turns with it	Sen valonjaon taso C0 kääntyy mukana
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Kentän muovisuojus; ilman sitä näkyvät runko, kiskot ja niiden takana oleva johdotus
