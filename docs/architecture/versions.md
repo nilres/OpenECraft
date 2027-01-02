@@ -134,7 +134,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The mark of a symbol whose tag was adopted from its neighbour (`SymbolInst::adopted`, F04.4); without it the tag counts as typed.
 - Where a function looks for the tag it adopts (built-in property 568, `function.tag_search_direction`, F04.4); 0.1.8 keeps the value and does not read it.
 - A retired symbol (`UserSymbol::retired`, F05.4).
-- The tags a newly placed symbol and a pasted device get (`DeviceTags::insertion`, `paste`, F25.8), left out at their default.
+- The tags a newly placed symbol and a pasted device get (`DeviceTags::insertion`, `paste`) and the groups of devices that get no number (`not_numbered`), whether copies count the number before the letters (`paste_prefix`, F25.8), left out at their default.
 - What tags keep when they are numbered again and the signs pages show before them (`DeviceTags::keep_prefix`, `keep_letters`, `signs`, F25.7), left out at their defaults. 0.1.8 reads a format with `alpha(n)` or a filler as none and numbers by letters and counter.
 - The functions a project keeps unplaced with their data (`ModelOptions::unplaced`, F04.12).
 - Whether a conductor runs through a current transformer in one piece (built-in property 569, `function.conductor_passes`, F06.10); 0.1.8 draws two connections.
@@ -223,6 +223,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - What a user took out of the generated set (`MacroBox::detached`, roadmap 2.24).
 - The configurations of the project (`Configuration::instances`) and the components of a macro (`Macro::components`), both roadmap 2.24.
 - A macro can have a version, a source project and a source (`Macro::data`), and a macro box holds them with the description of its macro and the names of what was entered at the box (`MacroBox::data`, `description`, `data_typed`, F12.4).
+- A macro keeps the layers its graphics are on (`Clip::layers`, F12.1), left out when empty. 0.1.8 ignores them: the graphics keep the names of their layers, which are then new layers with default settings where it inserts the macro.
 - A macro can hold several pages (`Macro::pages`, `MacroVariant::pages`, F12.1), and its kind is then `Pages` (`MacroKind`), which a build without them does not read: it refuses the file, also a macro library file, instead of dropping the further pages. The editor stores such macros apart from the others of its library (`macro_pages` beside `macros`), so that 0.1.8 still reads those and keeps these.
 - A project option can be a choice of a group (`ModelOption::group`, F12.6) and have sections (`ModelOption::sections`, F12.6).
 - The update schemes of macros (`Project::macro_update_schemes`, F12.5), a library kind of their own (folder layout 33, archive version 24).

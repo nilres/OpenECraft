@@ -472,6 +472,17 @@ fn the_wires_are_numbered_by_trade_function_definition_and_conductor() {
 }
 
 #[test]
+fn a_number_is_not_carried_over_to_connections_the_filter_leaves_out() {
+    use openecraft_core::model::designation_schemes::{ConnectionFilter, Trade};
+    let mut prj = demo_project();
+    let (open, bridged) = nets(&prj);
+    let from = numbered(&open).iter().map(|net| number_of(&prj, net)).find(|n| !n.is_empty()).unwrap();
+    assert!(!carried(&prj, &open, &bridged, &from, "X1", None).0.is_empty());
+    prj.wire_numbering.filter = ConnectionFilter { trades: vec![Trade::Fluid], ..Default::default() };
+    assert!(carried(&prj, &open, &bridged, &from, "X1", None).0.is_empty());
+}
+
+#[test]
 fn hidden_numbers_stay_on_the_connections_and_off_the_pages() {
     let mut prj = demo_project();
     let (open, _) = nets(&prj);

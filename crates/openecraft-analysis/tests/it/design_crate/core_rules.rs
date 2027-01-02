@@ -195,6 +195,21 @@ fn a_line_takes_the_fitting_cores_of_the_standard_cable() {
     assert!(cabledef::problems(&prj).is_empty());
 }
 
+/// F06.6: the cores bring their pairs along; one whose pair got no other connection is in none.
+#[test]
+fn the_cores_of_the_standard_cable_keep_their_pairs() {
+    let drawn = |cores: &str, core_pairs: &str| {
+        let mut prj = bare_motor(cores);
+        prj.parts.iter_mut().filter(|p| p.number == "STD").for_each(|p| p.tech_data += &format!("\nCore pairs: {core_pairs}"));
+        draw(&mut prj, 0, across(), CABLE);
+        let c = prj.cable(CABLE).unwrap();
+        c.core_list().iter().map(|n| (n.clone(), c.pair_of(n).to_string())).collect::<Vec<_>>()
+    };
+    let named = |list: &[(&str, &str)]| list.iter().map(|(c, p)| (c.to_string(), p.to_string())).collect::<Vec<_>>();
+    assert_eq!(drawn("GNYE WH BN GN YE", "- 1 1 2 2"), named(&[("GNYE", ""), ("WH", "1"), ("BN", "1"), ("GN", "")]));
+    assert_eq!(drawn("WH BN GN YE GNYE", "1 1 1"), named(&[("WH", "1"), ("BN", "1"), ("GN", "1"), ("GNYE", "")]));
+}
+
 /// Without a protective core the protective conductor stays without a core, and the check names the line.
 #[test]
 fn a_connection_the_standard_cable_has_no_core_for_stays_open() {

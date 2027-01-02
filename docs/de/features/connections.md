@@ -241,7 +241,7 @@ einem Anschluss, den der Spleiß nicht hat.
 
 Eine von Hand gezeichnete Linie ohne Artikel nummeriert die Adern ihres neuen Kabels. Mit einem *Standardkabel* unter
 *Verbindungen › Leitungskreuzungen…* (`standard_cable --part GEN.CBL-5G2.5`) erhalten die gekreuzten Verbindungen die
-passenden Adern dieses Kabels mit seinem Querschnitt; das neue Kabel hat nur diese Adern und übernimmt weder den Artikel
+passenden Adern dieses Kabels mit seinem Querschnitt und den verseilten Paaren; das neue Kabel hat nur diese Adern und übernimmt weder den Artikel
 noch seinen Typ. Eine Verbindung, zu der keine Ader passt, erhält keine, und die Prüfung der Definitionslinie nennt sie.
 Über Leitungen eines Kabels gezeichnet, gehört die Linie zu diesem Kabel und gibt dessen freie Adern den anderen
 Verbindungen.
@@ -601,6 +601,8 @@ die Verbindungen nach Nummer; *Ansicht wählen* in seinem Menü (`⋯`) gruppier
 Ein Klick wählt eine Verbindung und zeigt sie, Strg fügt weitere hinzu und Umschalt einen Bereich; Nummer, Farbe, Querschnitt, Klasse und Beschreibung über
 der Liste gehören zu den gewählten und werden für alle auf einmal geändert, auf ihren Definitionspunkten; eine Verbindung ohne Punkt
 erhält einen. Ein geleertes Feld entfernt den Wert wieder, sodass Klasse, Potenzial und Projekt gelten. Befehl: `update_connections`.
+Nachdem dort eine Leitungsnummer geändert wurde, bietet der Bereich an, die neue auch den anderen Verbindungen zu geben, die noch die alte haben
+(Befehl `carry_over_wire_number`); Verbindungen auf freigegebenen Seiten und die, die der Filter der Leitungsnummerierung auslässt, behalten ihre.
 **Unplatzierte Verbindungen** verbinden zwei Anschlüsse ohne Zeichnung: *Neue unplatzierte Verbindung* im Bereich oder
 `add_unplaced_connection`. Der Bereich zeigt sie kursiv, und die Listen und Auswertungen enthalten sie. Die später zwischen den zwei Anschlüssen
 gezeichnete Verbindung übernimmt ihre Werte, und die unplatzierte entfällt. *Platzierung löschen* im Menü einer gezeichneten Verbindung entfernt ihre Leitungen und

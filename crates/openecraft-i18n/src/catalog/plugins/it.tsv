@@ -342,9 +342,8 @@ Deletes symbols, wires, texts and shapes	Elimina simboli, conduttori, testi e fo
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Elimina i blocchi di report di un livello di struttura e dei livelli inferiori con le pagine che hanno generato; le pagine fisse di un altro progetto restano
 Depth in mm	Profondità in mm
 Description of each device	Descrizione di ciascun dispositivo
-Description of the macro	Descrizione della macro
+Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	Designazioni del primo morsetto, separate da virgole, prima il livello inferiore (1, 1a, 1b, 1PE): il loro primo numero viene incrementato a ogni morsetto successivo; una con PE è un morsetto di terra. Un intervallo alla fine indica quanti al posto di count (1,1a,1b,1PE,2-4PE o 1-6)
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Designazioni con lettere: skip (restano; predefinito), keep (viene sostituito solo il loro primo numero; quelle consecutive con lo stesso numero mantengono un solo numero) o replace (il numero ne prende il posto)
-Device boxes	Box dispositivi
 Device description id (empty: from the parts)	ID della descrizione dispositivo (vuoto: dagli articoli)
 Device description id of the head (list_device_descriptions)	ID della descrizione dispositivo della testa (list_device_descriptions)
 Device group {} already exists	Il gruppo di dispositivi {} esiste già
@@ -449,6 +448,7 @@ End brackets and end plates from the tech data of the terminal parts	Fermi termi
 End holes from the bar end as a multiple of the width	Fori di estremità dall'estremità della barra come multiplo della larghezza
 End: device tag and connection point, e.g. -S1:14	Fine: sigla dispositivo e punto di connessione, ad es. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Via di fuga: il suo id come lo mostra calculate_emergency_lighting
+Every designation is a terminal of its own instead of a level of one terminal	Ogni designazione è un morsetto a sé invece di un livello di un morsetto
 Every macro box of the project	Tutti i riquadri macro del progetto
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Scambia fonte e destinazione di una connessione in un solo passo; le terminazioni e gli altri dati di ogni estremità restano al suo punto di connessione
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Sostituisce il simbolo di un posizionamento con uno che ha lo stesso numero di punti di connessione; i dati e i conduttori restano. update_symbol ne accetta anche uno con un numero diverso
@@ -538,6 +538,7 @@ Gap in mm between the devices on the rail or the items packed, or before the duc
 General always comes last: {}	General viene sempre per ultima: {}
 Generates a report as table	Genera un report come tabella
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Genera uno schema unifilare dei dispositivi di potenza dello schema che non ne hanno ancora uno, su una nuova pagina panoramica dopo una pagina
+Generates terminals from a numbering pattern without placing them, on a new strip where there is none of this tag; each is placed later with place_unplaced_function or from the Strips / plugs navigator and stays the same terminal	Genera morsetti secondo uno schema di numerazione senza posizionarli, su una nuova morsettiera se non ne esiste una con questa sigla; ognuno viene posizionato in seguito con place_unplaced_function o dal navigatore Morsettiere / connettori e resta lo stesso morsetto
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	Genera il programma CNC di una faccia per la sua macchina (codice G ISO, Heidenhain, codice di punzonatura o CSV)
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Genera lo schema multifilare (simboli di potenza, conduttori, bobine dei contattori) per i simboli unifilari di una pagina su una nuova pagina successiva
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Genera di nuovo le pagine dei blocchi di report di un livello di struttura e dei livelli inferiori; gli altri blocchi e le pagine fisse restano come sono
@@ -570,8 +571,8 @@ Give x and z together	Indicare insieme x e z
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	Indicare x e z con il numero di un punto: il punto da spostare o il punto dopo il quale ne viene aggiunto uno nuovo
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Dà a un edificio un sistema di protezione contro i fulmini o lo modifica: la classe, il numero di calate e l'articolo dei conduttori; conduttori di captazione sui colmi e sulle displuviali (una maglia sui tetti piani), calate con giunti di misura verso i dispersori; o lo rimuove
 Gives a cabinet the mounting planes, the area of the mounting plate and the settings of items (fastening, drilling pattern, collision class, closed and preferred ducts) that another cabinet has and it lacks; no item is added, and what is left to do by hand is listed in open	Dà a un armadio i piani di montaggio, l'area della piastra di montaggio e le impostazioni degli elementi (fissaggio, schema di foratura, classe di collisione, canaline bloccate e preferite) che un altro armadio ha e che gli mancano; nessun elemento viene aggiunto e ciò che resta da fare a mano è elencato in open
-Gives a numbering scheme of wires and devices as the text of a file, which import_designation_scheme and the pane Schemes read into another project	Fornisce uno schema di numerazione di conduttori e dispositivi come testo di un file, che import_designation_scheme e il riquadro Schemes leggono in un altro progetto
 Gives a device or accessory the width, height and depth of its part again	Ridà a un dispositivo o accessorio la larghezza, l'altezza e la profondità del suo articolo
+Gives a numbering scheme of wires and devices as the text of a file, which import_designation_scheme and the pane Schemes read into another project	Fornisce uno schema di numerazione di conduttori e dispositivi come testo di un file, che import_designation_scheme e il riquadro Schemes leggono in un altro progetto
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	Assegna a una pagina un tipo basato sul tipo predefinito della sua specie; un tipo grafico è rifiutato per una pagina con funzioni
 Gives a page template of the project a page type based on the built-in type of its kind, for the pages made from it; a graphic type is refused for a template with functions	Assegna a un modello di pagina del progetto un tipo di pagina basato sul tipo predefinito della sua specie, per le pagine create da esso; un tipo grafico è rifiutato per un modello con funzioni
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Assegna a un articolo del progetto la distribuzione luminosa del suo produttore dal testo di un file EULUMDAT (.ldt) o IES (.ies), oppure la rimuove; il calcolo dell'illuminazione la usa per ogni apparecchio di illuminazione con questo articolo
@@ -625,6 +626,7 @@ How far it hangs below the ceiling in mm (0: on the ceiling)	Distanza di sospens
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Di quanto è abbassata dal bordo superiore della finestra, da 0 (alzata) a 1 (completamente abbassata)
 How far right of the middle of the line the shield is drawn, in mm	Distanza a destra dal centro della linea a cui è disegnato lo schermo, in mm
 How many are placed (1 by default); those that find no room are left out	Quanti vengono posizionati (1 per impostazione predefinita); quelli che non trovano posto sono omessi
+How many terminals with these designations (1 without it)	Quanti morsetti con queste designazioni (1 se non indicato)
 Hyperlink (URL)	Collegamento ipertestuale (URL)
 ID of the routing path	ID del percorso di instradamento
 IP address or bus address	Indirizzo IP o indirizzo bus
@@ -1160,6 +1162,7 @@ Only lines without a translation into this language	Solo righe senza traduzione 
 Only list the new tags, change nothing	Elenca solo le nuove sigle, non modificare nulla
 Only list what would be sent (default true); false sends it	Elenca solo ciò che verrebbe inviato (predefinito true); false lo invia
 Only list what would change	Elenca solo ciò che cambierebbe
+Only lists the designations, nothing is changed	Elenca solo le designazioni, non viene modificato nulla
 Only lists what would change, nothing is changed	Elenca solo ciò che cambierebbe, nulla viene modificato
 Only macros that state another version than the box	Solo macro che indicano una versione diversa da quella del riquadro
 Only macros with another version	Solo macro con un'altra versione

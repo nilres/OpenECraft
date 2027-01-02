@@ -222,7 +222,7 @@ the splice lacks.
 
 A line drawn by hand without a part numbers the cores of its new cable. With a *Standard cable* in *Connections ›
 Wire crossings…* (`standard_cable --part GEN.CBL-5G2.5`) the connections it crosses get those cores of that cable that
-fit them, with its cross-section; the new cable has only these cores and takes neither the part nor its type. A
+fit them, with its cross-section and the twisted pairs; the new cable has only these cores and takes neither the part nor its type. A
 connection no core fits gets none, and the check of the definition line names it. Drawn over wires of a cable, the line
 is one of that cable and gives its free cores to the other connections.
 
@@ -529,6 +529,8 @@ connections by number; *Choose view* in its menu (`⋯`) groups them by source a
 A click chooses a connection and shows it, Ctrl adds others and Shift a range; number, colour, cross-section, class and description above
 the list belong to the chosen ones and are changed for all of them at once, on their definition points; a connection without a point
 gets one. An emptied field takes the value off again, so that class, potential and project count. Command: `update_connections`.
+After a wire number changed there, the pane offers to give the new one to the other connections that still have the old one (command
+`carry_over_wire_number`); connections on released pages and those the filter of the wire numbering leaves out keep theirs.
 **Unplaced connections** join two connection points without a drawing: *New unplaced connection* in the pane, or
 `add_unplaced_connection`. The pane shows them in italics, and the lists and reports contain them. The connection drawn between the two
 points later takes over their values, and the unplaced one is gone. *Delete placement* in the menu of a drawn connection takes its wires away and

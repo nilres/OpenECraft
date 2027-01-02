@@ -213,6 +213,7 @@ Beacon, rotating	Проблисковий маяк
 Bedroom	Спальня
 Belongs to	Належить до
 Bends	Згини
+Between 1 and {} terminals can be generated at once	За один раз можна створити від 1 до {} клем
 Between section and page number: nothing or one character that is no letter, digit, blank or /	Між розділом і номером сторінки: нічого або один символ, що не є літерою, цифрою, пробілом чи /
 Bimetal switch NC	Біметалевий вимикач, розмикальний
 Bimetal switch NO	Біметалевий вимикач, замикальний
@@ -923,6 +924,8 @@ Generic digital module 8 inputs / 8 outputs	Універсальний диск�
 Generic digital output module 16 channels	Універсальний модуль дискретних виходів, 16 каналів
 Generic digital output module 8 channels	Універсальний модуль дискретних виходів, 8 каналів
 Generic function	Загальна функція
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Вкажіть принаймні одне позначення, наприклад 1 або 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	Вкажіть або діапазон, або кількість клем
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	Засліплення не оцінюється: світильник має світну поверхню понад 1,5 m², більшу, ніж та, для якої призначена оцінка
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	Засліплення не оцінюється: світильник має світну поверхню менше 0,005 m², меншу, ніж та, для якої призначена оцінка
 Glare is not rated: a luminaire lights the room by way of the ceiling	Засліплення не оцінюється: світильник освітлює приміщення через стелю
@@ -2480,6 +2483,7 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	Конфігурація не є об’єктом JSON
 The connection point at {} has no name.	Точка підключення в {} не має назви.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Конвеєр після першого випуску: випущена та заблокована ревізія, позначені відтоді зміни, коментарі перевірки з червоними позначками, запит на зміну, ревізія B у процесі погодження та базова версія для порівняння.
+The coordinates of the drawing are too large for a macro	Координати креслення завеликі для макросу
 The coordinates of the reference point must be numbers	Координати опорної точки мають бути числами
 The coordinates of the reference point {} are not valid	Координати опорної точки {} недійсні
 The corner radius is at most half the short side: {} mm	Радіус кута не більший за половину короткої сторони: {} мм
@@ -2573,6 +2577,7 @@ The node {} does not lie between two segments	Вузол {} не лежить м
 The node {} has connectors: its segments end there	Вузол {} має з’єднувачі: його сегменти там закінчуються
 The number of devices must be between 1 and {}	Кількість пристроїв має бути від 1 до {}
 The number of the simulation step is too large: {}	Завелике число в кроці симуляції: {}
+The number of {} is too large to count up	Номер у {} завеликий для збільшення
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Схеми нумерації, вибраної для індексу ревізії, більше немає в жодному стандарті проєкту, і вона не діє: виберіть іншу або відновіть її файл
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Схема нумерації виду {} походить зі стандарту {}, нижче у списку, ніж {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Схема нумерації виду {} походить зі стандарту {}: щоб змінити схему проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
@@ -3126,6 +3131,7 @@ yellow	жовтий
 {} % on half of the working plane	{} % на половині робочої площини
 {} % on half of the working plane: {} lx at {} lx outside	{} % на половині робочої площини: {} lx за {} lx зовні
 {} (multi-line)	{} (багатолінійна)
+{} (not placed)	{} (не розміщено)
 {} (rear)	{} (ззаду)
 {} (routed)	{} (прокладено)
 {} (set on another wire of this connection)	{} (задано на іншому проводі цього з’єднання)
@@ -3177,6 +3183,7 @@ yellow	жовтий
 {} has no input or output {}	{} не має входу або виходу {}
 {} has no input {}	{} не має входу {}
 {} has no number at its end to count on	{} не має в кінці номера для продовження лічби
+{} has no number to count up	У {} немає номера для збільшення
 {} has no part {}	У {} немає виробу {}
 {} has no symbol for a function text	{} не має символу для тексту функції
 {} has nothing to manufacture	{} не має що виготовляти
@@ -3462,6 +3469,7 @@ yellow	жовтий
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: клема {} стоїть на блоці клеми, якої немає на колодці
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: клема {} стоїть на блоці клеми {}, але в іншій області
 {}: terminal {} uses {} levels, its part {} has {}	{}: клема {} використовує ярусів: {}, її виріб {} має {}
+{}: terminal {} would be there twice	{}: клема {} була б там двічі
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: клеми {} розташовано на {} мм над підлогою, потрібно щонайменше {} мм
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: 3D-модель {} має розмір {} мм, корпус {} мм: вона не використовується, 3D-вигляд показує прості стінки
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: система збірних шин з {} шинами з'єднує {} провідники ({}): коротке замикання
@@ -3491,6 +3499,7 @@ yellow	жовтий
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: історію проєкту не вдається прочитати повністю, і проєкт міг видалити цей елемент. Його буде взято, лише якщо ви його виберете
 {}: the labels of the two symbols differ	{}: мітки двох символів різняться
 {}: the layer has no name	{}: шар не має назви
+{}: the level comes from the place in the pattern, not from the designation	{}: рівень визначається місцем у шаблоні, а не позначенням
 {}: the lightning protection has no earth electrode	{}: у блискавкозахисту немає заземлювача
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: блискавкозахист не має стін, уздовж яких проходить: у будівлі немає приміщень і дахів
 {}: the module {} of PV array {} has no electrical data	{}: модуль {} фотоелектричного поля {} не має електричних даних

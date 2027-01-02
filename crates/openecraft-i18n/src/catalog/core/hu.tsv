@@ -213,6 +213,7 @@ Beacon, rotating	Forgófényes jelzőlámpa
 Bedroom	Hálószoba
 Belongs to	Hozzátartozik
 Bends	Hajlítások
+Between 1 and {} terminals can be generated at once	Egyszerre 1 és {} közötti számú kapocs hozható létre
 Between section and page number: nothing or one character that is no letter, digit, blank or /	A szakasz és az oldalszám között: semmi, vagy egy karakter, amely nem betű, számjegy, szóköz és nem /
 Bimetal switch NC	Bimetál kapcsoló, nyitóérintkező
 Bimetal switch NO	Bimetál kapcsoló, záróérintkező
@@ -923,6 +924,8 @@ Generic digital module 8 inputs / 8 outputs	Általános digitális modul, 8 beme
 Generic digital output module 16 channels	Általános digitális kimeneti modul, 16 csatorna
 Generic digital output module 8 channels	Általános digitális kimeneti modul, 8 csatorna
 Generic function	Általános funkció
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Adjon meg legalább egy jelölést, pl. 1 vagy 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	Tartományt vagy a kapcsok számát adja meg, ne mindkettőt
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	A káprázás nincs értékelve: egy lámpatest fényes felülete 1,5 m² fölött van, nagyobb annál, amelyre az értékelés készült
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	A káprázás nincs értékelve: egy lámpatest fényes felülete 0,005 m² alatt van, kisebb annál, amelyre az értékelés készült
 Glare is not rated: a luminaire lights the room by way of the ceiling	A káprázás nincs értékelve: egy lámpatest a mennyezeten át világítja meg a helyiséget
@@ -2480,6 +2483,7 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	A konfiguráció nem JSON-objektum
 The connection point at {} has no name.	A(z) {} helyen lévő csatlakozási pontnak nincs neve.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	A szállítószalag az első kiadás után: kiadott és zárolt revízió, az azóta jelölt változások, ellenőrzési megjegyzések piros jelölésekkel, egy módosítási kérelem, a B revízió a jóváhagyási folyamatban és egy összehasonlítási alapállapot.
+The coordinates of the drawing are too large for a macro	A rajz koordinátái túl nagyok egy makróhoz
 The coordinates of the reference point must be numbers	A referenciapont koordinátáinak számoknak kell lenniük
 The coordinates of the reference point {} are not valid	A(z) {} referenciapont koordinátái érvénytelenek
 The corner radius is at most half the short side: {} mm	A sarokrádiusz legfeljebb a rövid oldal fele: {} mm
@@ -2573,6 +2577,7 @@ The node {} does not lie between two segments	A(z) {} csomópont nem két szakas
 The node {} has connectors: its segments end there	A(z) {} csomópontnak csatlakozói vannak: szakaszai ott végződnek
 The number of devices must be between 1 and {}	A készülékek számának 1 és {} között kell lennie
 The number of the simulation step is too large: {}	A szimulációs lépés száma túl nagy: {}
+The number of {} is too large to count up	A(z) {} száma túl nagy a növeléshez
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	A revízióindexhez választott számozási séma már a projekt egyik szabványában sincs meg, és nem érvényes: válasszon másikat, vagy állítsa vissza a fájlját
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	A(z) {} fajta számozási sémája a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} fajta számozási sémája a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
@@ -3126,6 +3131,7 @@ yellow	sárga
 {} % on half of the working plane	{} % a munkasík felén
 {} % on half of the working plane: {} lx at {} lx outside	{} % a munkasík felén: {} lx {} lx kinti megvilágításnál
 {} (multi-line)	{} (többvonalas)
+{} (not placed)	{} (nincs elhelyezve)
 {} (rear)	{} (hátul)
 {} (routed)	{} (fektetve)
 {} (set on another wire of this connection)	{} (az összeköttetés egy másik vezetékén beállítva)
@@ -3177,6 +3183,7 @@ yellow	sárga
 {} has no input or output {}	{}: nincs {} bemenet vagy kimenet
 {} has no input {}	{}: nincs {} bemenet
 {} has no number at its end to count on	{} végén nincs folytatható szám
+{} has no number to count up	A(z) {} nem tartalmaz növelhető számot
 {} has no part {}	{} nem tartalmazza a(z) {} alkatrészt
 {} has no symbol for a function text	{} nem rendelkezik szimbólummal a funkciószöveghez
 {} has nothing to manufacture	{} esetén nincs mit gyártani
@@ -3462,6 +3469,7 @@ yellow	sárga
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: a(z) {} sorkapocs olyan sorkapocs blokkján áll, amely nincs a lécen
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: a(z) {} sorkapocs a(z) {} sorkapocs blokkján van, de másik tartományban
 {}: terminal {} uses {} levels, its part {} has {}	{}: a(z) {} sorkapocs {} szintet használ, a(z) {} alkatrésze {} szintes
+{}: terminal {} would be there twice	{}: a(z) {} kapocs kétszer szerepelne
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: a(z) {} sorkapcsok {} mm-rel vannak a padló felett, legalább {} mm szükséges
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: {} 3D-modellje {} mm, a szekrény {} mm: nincs használva, a 3D-nézet egyszerű falakat mutat
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: a(z) {} sínes gyűjtősín-rendszer {} vezetőt köt össze ({}): rövidzárlat
@@ -3491,6 +3499,7 @@ yellow	sárga
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: a projekt előzményei nem olvashatók teljesen, és lehet, hogy a projekt eltávolította az elemet. Csak akkor kerül átvételre, ha kiválasztja
 {}: the labels of the two symbols differ	{}: a két szimbólum felirata eltér
 {}: the layer has no name	{}: a rétegnek nincs neve
+{}: the level comes from the place in the pattern, not from the designation	{}: a szintet a mintában elfoglalt hely adja, nem a jelölés
 {}: the lightning protection has no earth electrode	{}: a villámvédelemnek nincs földelője
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: a villámvédelemnek nincsenek falai, amelyek mentén futhatna: az épületnek nincsenek helyiségei vagy tetői
 {}: the module {} of PV array {} has no electrical data	{0}: a(z) {2} PV-mező {1} moduljának nincsenek elektromos adatai

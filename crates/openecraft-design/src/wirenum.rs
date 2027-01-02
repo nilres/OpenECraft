@@ -656,6 +656,35 @@ pub fn next_free(prj: &Project, open: &Netlist, after: &str) -> String {
     }
 }
 
+/// The number of a connection before and after a run.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Change {
+    /// Its wires (page index, wire ID).
+    pub wires: Vec<(usize, u64)>,
+    pub old: String,
+    pub new: String,
+}
+
+/// The wires of the pages `pages`, for the scope of a run: a connection that goes on on another
+/// page belongs to both.
+pub fn wires_on_pages(prj: &Project, pages: &[usize]) -> HashSet<u64> {
+    pages.iter().filter_map(|&i| prj.pages.get(i)).flat_map(|pg| pg.wires.iter().map(|w| w.id)).collect()
+}
+
+/// The connections that have the number `from` and would take `to` when it is carried over after a change by hand
+/// (roadmap F06.7), those of the wires `wires` only when given; and how many keep it because a wire of theirs is on a
+/// released page. Connections the filter of the numbering leaves out are left alone.
+pub fn carried(prj: &Project, open: &Netlist, bridged: &Netlist, from: &str, to: &str, wires: Option<&HashSet<u64>>) -> (Vec<Change>, usize) {
+    let points = crate::model::connection::Index::all(prj);
+    let chosen = Chosen::new(prj, &prj.wire_numbering.filter, bridged);
+    // A loose wire has no connection point for the filter to judge by.
+    let skipped = |net: &Net| !net.pins.is_empty() && !chosen.keeps(net);
+    let units = units(prj, open);
+    let found = units.iter().filter(|u| wires.is_none_or(|ids| u.wires.iter().any(|w| ids.contains(&w.1))) && number_in(prj, &points, u) == from && !skipped(u));
+    let (released, free): (Vec<_>, Vec<_>) = found.partition(|u| u.wires.iter().any(|w| prj.pages[w.0].locked));
+    (free.into_iter().map(|u| Change { wires: u.wires.clone(), old: from.to_string(), new: to.to_string() }).collect(), released.len())
+}
+
 /// Sets the number of a connection, by hand when `fixed`: on its definition points, placing
 /// one where it has none ([`crate::model::connection::set_number`]).
 pub fn set(prj: &mut Project, net: &Net, number: &str, fixed: bool) {
