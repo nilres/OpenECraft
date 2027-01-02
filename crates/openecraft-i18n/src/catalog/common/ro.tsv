@@ -623,6 +623,7 @@ Object	Obiect
 Off	Dezactivat
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Versiunile mai vechi ale OpenECraft, inclusiv cele ale colegilor, nu pot deschide proiectul convertit.
 On	Activat
+Only cables with a question mark in their tag get a number	Doar cablurile cu un semn de întrebare în identificator primesc un număr
 Only rows containing this text	Doar rândurile care conțin acest text
 Only the boxes this update scheme takes	Numai casetele pe care le ia această schemă de actualizare
 Only web and e-mail addresses (http, https, mailto) are links	Doar adresele web și de e-mail (http, https, mailto) sunt linkuri
@@ -713,6 +714,7 @@ Place	Loc
 Placed	Plasat
 Placement	Plasare
 Placement scheme	Schemă de plasare
+Placement schemes	Scheme de plasare
 Plate on stand-offs	Placă pe distanțiere
 Plate standoff	Distanțier de placă
 Plinth	Soclu
@@ -960,6 +962,7 @@ Supplier	Furnizor
 Supply	Alimentare
 Supply system	Rețea de alimentare
 Swing frame	Cadru rabatabil
+Switched off	Dezactivate
 Symbol	Simbol
 Symbol key	Cheie simbol
 Symbol: {}	Simbol: {}
@@ -1067,6 +1070,7 @@ Unknown command: {}	Comandă necunoscută: {}
 Unknown connector: {}	Conector necunoscut: {}
 Unknown device: {}	Aparat necunoscut: {}
 Unknown enclosure system: {}	Sistem de carcase necunoscut: {}
+Unknown face {}	Față necunoscută {}
 Unknown face: {}	Față necunoscută: {}
 Unknown field: {}	Câmp necunoscut: {}
 Unknown format: {}	Format necunoscut: {}
@@ -1102,6 +1106,7 @@ Upload	Încărcare
 Uploading {}…	Se încarcă {}…
 Use	Utilizare
 Used	Utilizat
+Used for	Folosit pentru
 User	Utilizator
 User name	Nume de utilizator
 Users	Utilizatori
@@ -1191,6 +1196,7 @@ yes	da
 {} exists already: pass overwrite to replace it	{} există deja: indicați overwrite pentru a-l înlocui
 {} is missing at this revision	{} lipsește din această revizie
 {} is not a PNG or JPEG image	{} nu este o imagine PNG sau JPEG
+{} is not a language of the project	{} nu este o limbă a proiectului
 {} is not a number	{} nu este un număr
 {} is not defined	{} nu este definit
 {} is used by: {}	{} este folosit de: {}
@@ -1199,6 +1205,7 @@ yes	da
 {} mm	{} mm
 {} must not be negative	{} nu trebuie să fie negativ
 {} on page {}	{} pe pagina {}
+{} pages	Pagini: {}
 {} parts	{} articole
 {} projects	{} proiecte
 {} users	{} utilizatori

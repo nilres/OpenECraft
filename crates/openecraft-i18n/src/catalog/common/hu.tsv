@@ -626,6 +626,7 @@ Object	Objektum
 Off	Ki
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Az OpenECraft régebbi verziói, a kollégáké is, nem tudják megnyitni az átalakított projektet.
 On	Be
+Only cables with a question mark in their tag get a number	Csak a kérdőjelet tartalmazó azonosítójú kábelek kapnak számot
 Only rows containing this text	Csak az ezt a szöveget tartalmazó sorok
 Only the boxes this update scheme takes	Csak azok a dobozok, amelyeket ez a frissítési séma kiválaszt
 Only web and e-mail addresses (http, https, mailto) are links	Csak webes és e-mail-címek (http, https, mailto) lehetnek hivatkozások
@@ -716,6 +717,7 @@ Place	Hely
 Placed	Elhelyezve
 Placement	Elhelyezés
 Placement scheme	Elhelyezési séma
+Placement schemes	Elhelyezési sémák
 Plate on stand-offs	Lap távtartókon
 Plate standoff	Laptávtartó
 Plinth	Lábazat
@@ -964,6 +966,7 @@ Supplier	Szállító
 Supply	Ellátás
 Supply system	Tápláló hálózat
 Swing frame	Lengőkeret
+Switched off	Kikapcsolva
 Symbol	Szimbólum
 Symbol key	Szimbólumkulcs
 Symbol: {}	Szimbólum: {}
@@ -1071,6 +1074,7 @@ Unknown command: {}	Ismeretlen parancs: {}
 Unknown connector: {}	Ismeretlen összekötő: {}
 Unknown device: {}	Ismeretlen készülék: {}
 Unknown enclosure system: {}	Ismeretlen szekrényrendszer: {}
+Unknown face {}	Ismeretlen felület: {}
 Unknown face: {}	Ismeretlen felület: {}
 Unknown field: {}	Ismeretlen mező: {}
 Unknown format: {}	Ismeretlen formátum: {}
@@ -1106,6 +1110,7 @@ Upload	Feltöltés
 Uploading {}…	{} feltöltése…
 Use	Használat
 Used	Használatban
+Used for	Felhasználás
 User	Felhasználó
 User name	Felhasználónév
 Users	Felhasználók
@@ -1195,6 +1200,7 @@ yes	igen
 {} exists already: pass overwrite to replace it	{} már létezik: a cseréhez adja meg az overwrite paramétert
 {} is missing at this revision	{} hiányzik ebből a revízióból
 {} is not a PNG or JPEG image	{} nem PNG- vagy JPEG-kép
+{} is not a language of the project	{} nem a projekt nyelve
 {} is not a number	A(z) {} nem szám
 {} is not defined	{} nincs definiálva
 {} is used by: {}	{} használja: {}
@@ -1203,6 +1209,7 @@ yes	igen
 {} mm	{} mm
 {} must not be negative	A(z) {} nem lehet negatív
 {} on page {}	{}, a(z) {}. oldalon
+{} pages	{} oldal
 {} parts	{} alkatrész
 {} projects	{} projekt
 {} users	{} felhasználó

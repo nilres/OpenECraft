@@ -200,6 +200,7 @@ Cooling	Kühlung	Refroidissement	Refrigeración
 Copper	Kupfer	Cuivre	Cobre
 Copper bars	Kupferschienen	Barres de cuivre	Pletinas de cobre
 Core	Ader	Âme	Núcleo
+Core pairs	Aderpaare	Paires de conducteurs	Pares de conductores
 Cores	Adern	Âmes	Núcleos
 Corner	Ecke	Coin	Esquina
 Corner radius	Eckenradius	Rayon d'angle	Radio de esquina
@@ -746,6 +747,7 @@ Off	Aus	Désactivé	Desactivado
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Ältere Versionen von OpenECraft, auch die von Kollegen, können das konvertierte Projekt nicht öffnen.	Les versions antérieures d'OpenECraft, y compris celles de vos collègues, ne peuvent pas ouvrir le projet converti.	Las versiones anteriores de OpenECraft, también las de sus compañeros, no pueden abrir el proyecto convertido.
 On	Ein	Activé	Activado
 On the head station	Auf der Kopfstation	Sur la station de tête	En la estación de cabecera
+Only cables with a question mark in their tag get a number	Nur Kabel mit einem Fragezeichen im Kennzeichen erhalten eine Nummer	Seuls les câbles dont le repère contient un point d'interrogation reçoivent un numéro	Solo reciben número los cables con un signo de interrogación en su identificador
 Only list what the import would change (default: true)	Nur auflisten, was der Import ändern würde (Standard: true)	Lister seulement ce que l'import modifierait (par défaut : true)	Solo listar lo que cambiaría la importación (por defecto: true)
 Only rows containing this text	Nur Zeilen mit diesem Text	Seulement les lignes contenant ce texte	Solo filas que contienen este texto
 Only the boxes this update scheme takes	Nur die Kästen, die dieses Aktualisierungsschema nimmt	Seulement les boîtes que prend ce schéma de mise à jour	Solo las cajas que toma este esquema de actualización
@@ -805,6 +807,7 @@ Page to put it under	Seite, unter die sie gelegt wird	Page sous laquelle le plac
 Page type	Seitentyp	Type de page	Tipo de página
 Page {}	Seite {}	Page {}	Página {}
 Page {} is generated and cannot be edited	Seite {} wird erzeugt und kann nicht bearbeitet werden	La page {} est générée et ne peut pas être modifiée	La página {} se genera y no se puede editar
+Page {} is no drawing	Seite {} ist keine Zeichnung	La page {} n'est pas un dessin	La página {} no es un dibujo
 Page {} is no report page	Seite {} ist keine Berichtsseite	La page {} n'est pas une page de rapport	La página {} no es una página de informe
 Page {} of {}	Seite {} von {}	Page {} sur {}	Página {} de {}
 Page {}: {}	Seite {}: {}	Page {} : {}	Página {}: {}
@@ -848,6 +851,7 @@ Placed	Platziert	Placé	Colocado
 Placed wire labels	Platzierte Aderbeschriftungen	Étiquettes de fils placées	Etiquetas de cables colocadas
 Placement	Platzierung	Placement	Ubicación
 Placement scheme	Platzierungsschema	Schéma de placement	Esquema de colocación
+Placement schemes	Platzierungsschemata	Schémas de placement	Esquemas de colocación
 Plan symbol	Plansymbol	Symbole de plan	Símbolo de plano
 Plate on stand-offs	Platte auf Abstandsbolzen	Plaque sur entretoises	Placa sobre separadores
 Plate standoff	Plattenabstandsbolzen	Entretoise de plaque	Separador de placa
@@ -1123,6 +1127,7 @@ Supply	Versorgung	Approvisionnement	Suministro
 Supply system	Netz	Réseau d'alimentation	Red de alimentación
 Surge arrester	Überspannungsableiter	Parafoudre	Descargador de sobretensiones
 Swing frame	Schwenkrahmen	Cadre pivotant	Bastidor pivotante
+Switched off	Ausgeschaltet	Désactivées	Desactivadas
 Symbol	Symbol	Symbole	Símbolo
 Symbol key	Symbolschlüssel	Clé du symbole	Clave del símbolo
 Symbol: {}	Symbol: {}	Symbole : {}	Símbolo: {}
@@ -1266,6 +1271,7 @@ Unknown device or part: {}	Unbekanntes Gerät oder unbekannter Artikel: {}	Appar
 Unknown device: {}	Unbekanntes Gerät: {}	Appareil inconnu : {}	Equipo desconocido: {}
 Unknown enclosure system: {}	Unbekanntes Gehäusesystem: {}	Système d'armoire inconnu : {}	Sistema de armario desconocido: {}
 Unknown export: {}	Unbekannter Export: {}	Export inconnu : {}	Exportación desconocida: {}
+Unknown face {}	Unbekannte Fläche {}	Face inconnue {}	Cara desconocida {}
 Unknown face: {}	Unbekannte Fläche: {}	Face inconnue : {}	Cara desconocida: {}
 Unknown field: {}	Unbekanntes Feld: {}	Champ inconnu : {}	Campo desconocido: {}
 Unknown format: {}	Unbekanntes Format: {}	Format inconnu : {}	Formato desconocido: {}
@@ -1306,6 +1312,7 @@ Upload	Hochladen	Envoyer	Subir
 Uploading {}…	{} wird hochgeladen…	Envoi de {}…	Subiendo {}…
 Use	Nutzung	Usage	Uso
 Used	Verwendet	Utilisé	Usado
+Used for	Verwendet für	Utilisé pour	Se usa para
 User	Benutzer	Utilisateur	Usuario
 User name	Benutzername	Nom d'utilisateur	Nombre de usuario
 Users	Benutzer	Utilisateurs	Usuarios
@@ -1424,6 +1431,7 @@ yes	ja	oui	sí
 {} is no name of a parameter: lowercase letters, digits and _, not part and not a word of the format language	{} ist kein Name eines Parameters: Kleinbuchstaben, Ziffern und _, nicht part und kein Wort der Formatsprache	{} n'est pas un nom de paramètre : lettres minuscules, chiffres et _, ni part ni un mot du langage de format	{} no es un nombre de parámetro: letras minúsculas, dígitos y _, ni part ni una palabra del lenguaje de formato
 {} is no parameter of the macro	{} ist kein Parameter des Makros	{} n'est pas un paramètre de la macro	{} no es un parámetro de la macro
 {} is not a PNG or JPEG image	{} ist kein PNG- oder JPEG-Bild	{} n'est pas une image PNG ou JPEG	{} no es una imagen PNG o JPEG
+{} is not a language of the project	{} ist keine Sprache des Projekts	{} n'est pas une langue du projet	{} no es un idioma del proyecto
 {} is not a number	{} ist keine Zahl	{} n'est pas un nombre	{} no es un número
 {} is not a room	{} ist kein Raum	{} n'est pas une salle	{} no es una sala
 {} is not a target language of the project	{} ist keine Zielsprache des Projekts	{} n'est pas une langue cible du projet	{} no es un idioma de destino del proyecto
@@ -1436,6 +1444,7 @@ yes	ja	oui	sí
 {} more in the check settings	{} weitere in den Prüfeinstellungen	{} de plus dans les réglages de vérification	{} más en los ajustes de comprobación
 {} must not be negative	{} darf nicht negativ sein	{} ne doit pas être négatif	{} no debe ser negativo
 {} on page {}	{} auf Seite {}	{} sur la page {}	{} en la página {}
+{} pages	{} Seiten	{} pages	{} páginas
 {} parts	{} Artikel	{} articles	{} artículos
 {} projects	{} Projekte	{} projets	{} proyectos
 {} users	{} Benutzer	{} utilisateurs	{} usuarios

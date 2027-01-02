@@ -623,6 +623,7 @@ Object	Object
 Off	Uit
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Oudere versies van OpenECraft, ook die van collega's, kunnen het geconverteerde project niet openen.
 On	Aan
+Only cables with a question mark in their tag get a number	Alleen kabels met een vraagteken in hun aanduiding krijgen een nummer
 Only rows containing this text	Alleen rijen die deze tekst bevatten
 Only the boxes this update scheme takes	Alleen de kaders die dit updateschema neemt
 Only web and e-mail addresses (http, https, mailto) are links	Alleen web- en e-mailadressen (http, https, mailto) zijn links
@@ -713,6 +714,7 @@ Place	Plaats
 Placed	Geplaatst
 Placement	Plaatsing
 Placement scheme	Plaatsingsschema
+Placement schemes	Plaatsingsschema's
 Plate on stand-offs	Plaat op afstandsbouten
 Plate standoff	Afstandsbout voor plaat
 Plinth	Sokkel
@@ -960,6 +962,7 @@ Supplier	Leverancier
 Supply	Voorziening
 Supply system	Voedingsnet
 Swing frame	Zwenkframe
+Switched off	Uitgeschakeld
 Symbol	Symbool
 Symbol key	Symboolsleutel
 Symbol: {}	Symbool: {}
@@ -1066,6 +1069,7 @@ Unknown command: {}	Onbekende opdracht: {}
 Unknown connector: {}	Onbekende connector: {}
 Unknown device: {}	Onbekend apparaat: {}
 Unknown enclosure system: {}	Onbekend behuizingssysteem: {}
+Unknown face {}	Onbekend vlak {}
 Unknown face: {}	Onbekend vlak: {}
 Unknown field: {}	Onbekend veld: {}
 Unknown format: {}	Onbekende indeling: {}
@@ -1101,6 +1105,7 @@ Upload	Uploaden
 Uploading {}…	{} uploaden…
 Use	Gebruik
 Used	Gebruikt
+Used for	Gebruikt voor
 User	Gebruiker
 User name	Gebruikersnaam
 Users	Gebruikers
@@ -1190,6 +1195,7 @@ yes	ja
 {} exists already: pass overwrite to replace it	{} bestaat al: geef overwrite op om het te vervangen
 {} is missing at this revision	{} ontbreekt in deze revisie
 {} is not a PNG or JPEG image	{} is geen PNG- of JPEG-afbeelding
+{} is not a language of the project	{} is geen taal van het project
 {} is not a number	{} is geen getal
 {} is not defined	{} is niet gedefinieerd
 {} is used by: {}	{} wordt gebruikt door: {}
@@ -1198,6 +1204,7 @@ yes	ja
 {} mm	{} mm
 {} must not be negative	{} mag niet negatief zijn
 {} on page {}	{} op pagina {}
+{} pages	{} pagina's
 {} parts	{} artikelen
 {} projects	{} projecten
 {} users	{} gebruikers
