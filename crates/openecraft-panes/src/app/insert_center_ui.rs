@@ -10,7 +10,7 @@ use crate::insert_center::{CatalogCache, CatalogNode, Entry, InsertCenter, RECEN
 use openecraft_canvas::{dropped, panel_ui::drop_line};
 use openecraft_core::item_number::ItemNumber;
 use openecraft_core::macro_class::MacroClassExt;
-use openecraft_core::macros::{self, Macro, MacroKind, MacroLibrary};
+use openecraft_core::macros::{self, Macro, MacroLibrary};
 use openecraft_core::parts::PartsDb;
 use openecraft_core::properties::PropDef;
 use openecraft_core::symlib::ema;
@@ -124,7 +124,7 @@ pub enum Step {
 
 /// What a [`Step`] gives back.
 pub enum Done {
-    /// The page macro is the page with the index.
+    /// The page macro is the page with the index, and those after it if it has several.
     Page(usize),
     /// A window macro is ready to be placed.
     Window,
@@ -147,8 +147,8 @@ pub fn insert_center_step(session: &mut Session, step: Step) -> Result<Done, Str
                 let missing = macros::import_properties(prj, &m, true);
                 done = if !missing.is_empty() {
                     Done::Missing(missing)
-                } else if m.kind == MacroKind::Page {
-                    Done::Page(macros::insert_page(prj, after, &m, &values)?)
+                } else if m.is_page() {
+                    Done::Page(macros::insert_pages(prj, after, &m, &values)?.start)
                 } else {
                     m.placed(prj, &values)?;
                     Done::Window
@@ -165,13 +165,13 @@ pub fn insert_center_step(session: &mut Session, step: Step) -> Result<Done, Str
         Step::InsertPage(after, m, values, accept) => {
             let mut at = 0;
             edit_copy(session, "insert_macro", |prj| {
-                if m.kind != MacroKind::Page {
+                if !m.is_page() {
                     return Err(tr_fmt!("The macro {} does not hold a whole page", m.name));
                 }
                 if accept {
                     macros::accept_properties(prj, &m);
                 }
-                at = macros::insert_page(prj, after, &m, &values)?;
+                at = macros::insert_pages(prj, after, &m, &values)?.start;
                 Ok(())
             })?;
             Ok(Done::Page(at))

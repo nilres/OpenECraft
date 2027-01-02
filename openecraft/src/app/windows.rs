@@ -202,6 +202,7 @@ impl App {
         self.import_kept_window(ctx);
         self.drawing_insert_ask(ctx);
         self.page_move_window(ctx);
+        self.copy_between_window(ctx);
         self.adapt_pages_window(ctx);
         self.pick_folder_window(ctx);
         self.remove_layout_window(ctx);
@@ -906,6 +907,7 @@ impl App {
         self.rename_device_window(ctx);
         self.rename_cable_window(ctx);
         self.cable_generation_window(ctx);
+        self.cable_numbering_window(ctx);
         self.replace_symbol_window(ctx);
         self.format_window(ctx);
         self.released_window(ctx);

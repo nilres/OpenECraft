@@ -233,6 +233,7 @@ Alignment	Aliniere
 All	Toate
 All aspects	Toate aspectele
 All bodies	Toate corpurile
+All cables are numbered already.	Toate cablurile sunt deja numerotate.
 All connections of the selected devices	Toate conexiunile aparatelor selectate
 All connections take the values of their connection definition points	Toate conexiunile preiau valorile punctelor lor de definire a conexiunii
 All devices are numbered already.	Toate dispozitivele sunt deja numerotate.
@@ -319,6 +320,7 @@ As all sheet metal faces	Ca toate fețele din tablă
 As defined by the check	Așa cum este definit de verificare
 As files beside the drawing	Ca fișiere lângă desen
 As in the project	Ca în proiect
+As its surface	Ca suprafața sa
 As set all year	Așa cum sunt setate, tot anul
 As set for the device	Conform dispozitivului
 As set for the project	Conform setării proiectului
@@ -459,6 +461,8 @@ Cable markers	Marcaje de cablu
 Cable passage to {}	Trecere de cabluri spre {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Cablurile și țevile sunt pozate din nou în fundal; până atunci vederea 3D arată traseele anterioare.
 Cables and tubes	Cabluri și tuburi
+Cables between the same devices one after another	Cablurile între aceleași aparate unul după altul
+Cables made by hand before the generated ones	Cablurile create manual înaintea celor generate
 Cables…	Cabluri…
 Calculate in the Lighting tab starts the calculation again	Calculați în fila Iluminat pornește din nou calculul
 Calculating the daylight of a year	Se calculează lumina naturală a unui an
@@ -540,6 +544,7 @@ Choose a part…	Alegeți un articol…
 Choose a revision, a checkpoint or a project file to compare the project with.	Alegeți o revizie, un punct de control sau un fișier de proiect cu care să comparați proiectul.
 Choose a room first: floor-standing parts go on its floor.	Alegeți mai întâi o încăpere: articolele care stau pe pardoseală se pun pe pardoseala ei.
 Choose a symbol in the Insert center: it gets the tag {}	Alegeți un simbol în Centrul de inserare: primește identificatorul {}
+Choose an open project or a project file to copy pages from.	Alegeți un proiect deschis sau un fișier de proiect din care se copiază pagini.
 Choose another project	Alege alt proiect
 Choose file…	Alegere fișier…
 Choose image…	Alege imaginea…
@@ -589,6 +594,7 @@ Click the corner points; double click, Enter, right click or a click on its firs
 Click the corners of a machine or building, double-click to finish	Faceți clic pe colțurile unei mașini sau ale unei clădiri, dublu clic pentru a termina
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Faceți clic pe colțurile limitei terenului · clic pe primul, dublu clic sau Enter: închidere · Backspace: înapoi · Esc: oprire
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Faceți clic pe capetele pereților interiori; fiecare clic îl începe pe următorul, capetele de lângă un perete se lipesc de el. Esc, Enter sau un dublu clic încheie lanțul, încă un Esc instrumentul.
+Click the point the macro is to hang on the cursor by · Esc or right click to cancel	Clic pe punctul de care macro-ul va fi ținut la cursor · Esc sau clic dreapta anulează
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Faceți clic pe punctele prin care trece curba · dublu clic, {} sau clic dreapta încheie spline-ul · Esc pentru a termina
 Click to add a node of the route network	Faceți clic pentru a adăuga un nod al rețelei de trasee
 Click to add to the selected text.	Faceți clic pentru a adăuga la textul selectat.
@@ -740,6 +746,8 @@ Copy as a new machine	Copiază ca mașină nouă
 Copy as new	Copiere ca nou
 Copy built-in…	Copiere element integrat…
 Copy of	Copie a
+Copy pages between projects	Copiere pagini între proiecte
+Copy pages between projects…	Copiere pagini între proiecte…
 Copy project	Copiere proiect
 Copy project…	Copiere proiect…
 Copy selected…	Copiere selecție…
@@ -1450,6 +1458,8 @@ Holding tabs	Punți de fixare
 Holds the time of the simulation; devices can still be operated	Oprește timpul simulării; dispozitivele pot fi acționate în continuare
 Hole to sheet edge	Gaură față de marginea tablei
 Holes and cutouts by machine	Găuri și decupaje cu mașina
+Holes of horizontal rails and ducts counted from	Găurile șinelor și canalelor orizontale numărate de la
+Holes of vertical rails and ducts counted from	Găurile șinelor și canalelor verticale numărate de la
 Holes without a tool of their size	Găuri fără o sculă de mărimea lor
 Home	Pornire
 Hook distance	Distanța cârligelor
@@ -1569,6 +1579,7 @@ Insert with	Inserare cu
 Insert {} pages	Inserează pagini: {}
 Inserted as	Inserată ca
 Inserted {}	Inserat {}
+Insertion handle	Punct de prindere
 Inserts a point in the middle of the segment	Inserează un punct la mijlocul segmentului
 Inside temperature	Temperatură interioară
 Inside without cooling	Interior fără răcire
@@ -1628,10 +1639,12 @@ Keep a wire out of it	Ține un fir în afara lui
 Keep as manual cable	Păstrează ca un cablu manual
 Keep as manual cables	Păstrează ca și cabluri manuale
 Keep connections	Păstrează conexiunile
+Keep existing cable tags	Păstrează identificatorii de cablu existenți
 Keep its content	Păstrează conținutul
 Keep on this page	Păstrează pe această pagină
 Keep sub-pages (3.a, 3.1) with the page before	Păstrarea subpaginilor (3.a, 3.1) cu pagina anterioară
 Keep the degree of protection	Menținerea gradului de protecție
+Keep the identifying letters of each cable	Păstrează literele de identificare ale fiecărui cablu
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Păstrează cheia în depozitul de acreditări al sistemului; altfel rămâne valabilă până la închiderea editorului
 Keep the luminaires on the ceiling	Păstrare corpuri de iluminat pe tavan
 Keep the numbers given	Păstrează numerele atribuite
@@ -1746,9 +1759,11 @@ Linked to this request	Legat de această cerere
 Links between buildings	Legături între clădiri
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Leagă electrovalvele de bobina cu același număr (-QM3 › -MB3) și copiază textele de funcție
 List for	Lista pentru
+List only these pages	Listează doar aceste pagini
 List projects	Listare proiecte
 Listening on {}	Ascultă pe {}
 Lists and turns only the pages of a working section; the page open is always listed	Listează și parcurge doar paginile unei secțiuni de lucru; pagina deschisă este mereu în listă
+Lists only the pages of a working section	Listează doar paginile unei secțiuni de lucru
 Live	Sub tensiune
 Load WASM plugin…	Încarcă plugin WASM…
 Load losses	Pierderi în sarcină
@@ -1800,6 +1815,7 @@ Macro boxes ({})	Casete macro ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Macro salvat doar în proiect: este fixat la General, iar biblioteca de macro-uri are altul cu acest nume
 Macro saved to the library	Macro salvat în bibliotecă
 Macro {} inserted as page {}	Macro-ul {} a fost inserat ca pagina {}
+Macro {} inserted as {} pages, the first is {}	Macro-ul {} a fost inserat, număr de pagini: {}, prima este {}
 Macro {} saved	Macro-ul {} a fost salvat
 Macro, page or state	Macro, pagină sau stare
 Macros ({})	Macro-uri ({})
@@ -1807,6 +1823,8 @@ Macros inserted from now on are recorded as macro boxes.	Macro-urile inserate de
 Macros not read ({})	Macro-uri necitite ({})
 Macros placed on the pages (not printed)	Macro-uri plasate pe pagini (netipărite)
 Macro…	Macro…
+Made by hand, as the machining strategy says: {}	Făcut manual, cum spune strategia de prelucrare: {}
+Made by machine	Făcut de mașină
 Main earthing busbar	Bara principală de împământare
 Main part of the device	Articolul principal al echipamentului
 Main working window	Fereastra de lucru principală
@@ -2187,6 +2205,8 @@ Nothing to show.	Nimic de afișat.
 Nothing to show: the other sections are hidden.	Nimic de afișat: celelalte secțiuni sunt ascunse.
 Nothing was taken over	Nu s-a preluat nimic
 Number by rule…	Numerotare după regulă…
+Number cables	Numerotează cablurile
+Number cables…	Numerotează cablurile…
 Number contacts automatically (13/14, 21/22 …)	Numerotare automată a contactelor (13/14, 21/22 …)
 Number cores	Numerotare fire
 Number devices	Numerotare dispozitive
@@ -2202,6 +2222,7 @@ Number wires	Numerotare conductoare
 Number within the section if the target is in the same section	Număr în secțiune dacă ținta este în aceeași secțiune
 Numbering	Numerotare
 Numbers removed from {} wires	Numerele au fost eliminate de la {} conductoare
+Numbers the cables per structure and identifying letters in the order of the drawing.	Numerotează cablurile pe structură și litere de identificare, în ordinea desenului.
 Numeric	Numeric
 Observer	Observator
 Of an identifier only the text of its own level is searched	Într-un identificator se caută doar în textul propriului nivel
@@ -2210,6 +2231,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	Di
 Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Dezactivat: găurile și decupajele lui lipsesc din șablonul de găurire și din programele mașinilor, făcute manual sau deja existente
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Dezactivat: pe un an meteorologic, jaluzelele sunt așa cum sunt setate în orele în care soarele luminează planul util și ridicate în celelalte. Activat: rămân așa cum sunt setate tot anul
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Dezactivat: ceasurile merg în fusul orar în care se află longitudinea terenului. Activat: avansul lor față de UTC este introdus, cu ora de vară inclusă
+Off: the holes and cutouts of these surfaces are left out of the drilling pattern and the programs, unless an item says otherwise	Oprit: găurile și decupajele acestor suprafețe sunt omise din schema de găurire și din programe, dacă un element nu spune altceva
 Offer it again	Oferă din nou
 Offset for every group	Decalaj pentru fiecare grup
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Decalajul de la un rând la următorul: în jos pentru liste, lateral pentru rânduri alăturate
@@ -2393,6 +2415,7 @@ Page name / number	Nume / număr pagină
 Page numbers	Numere de pagină
 Page numbers count	Numerotarea paginilor
 Page of the target	Pagina țintei
+Page preview	Previzualizare pagini
 Page properties…	Proprietăți pagină…
 Page template {} saved	Șablonul de pagină {} a fost salvat
 Page templates (JSON) from another project	Șabloane de pagină (JSON) din alt proiect
@@ -2587,6 +2610,7 @@ Prefix by the kind of the target page	Prefix după tipul paginii țintă
 Press a key…	Apăsați o tastă…
 Pressure: {} bar	Presiune: {} bar
 Preview	Previzualizare
+Preview these pages	Previzualizează aceste pagini
 Previous item	Elementul anterior
 Previous open pane	Panoul deschis anterior
 Previous page tab	Fila de pagină anterioară
@@ -2604,6 +2628,7 @@ Production wire list and bill of materials	Listă de conductoare pentru producț
 Profile name	Nume profil
 Profiles	Profiluri
 Program format	Formatul programului
+Programs with only the holes and cutouts of the items selected in the panel layout, in one ZIP file	Programe doar cu găurile și decupajele elementelor selectate în dispunerea dulapului, într-un fișier ZIP
 Project (stays unless chosen)	Proiect (rămâne dacă nu este ales)
 Project access	Acces la proiect
 Project and user settings in one dialog	Setările proiectului și ale utilizatorului într-un singur dialog
@@ -2967,11 +2992,13 @@ Save page as template	Salvare pagină ca șablon
 Save page as template…	Salvare pagină ca șablon…
 Save programs…	Salvează programele…
 Save removal list…	Salvare listă de eliminare…
+Save selected items…	Salvează elementele selectate…
 Save selected wires…	Salvare conductoare selectate…
 Save selection as macro…	Salvare selecție ca macro…
 Save shared projects to the project server automatically	Salvează automat proiectele partajate pe serverul de proiecte
 Save the box content as the macro in the library	Salvarea conținutului casetei ca macro în bibliotecă
 Save this program	Salvează acest program
+Save ticked faces…	Salvează fețele bifate…
 Save to project server	Salvare pe serverul de proiecte
 Save to project server: {}	Salvează pe serverul de proiecte: {}
 Save to project server: {} – the connection is lost, saving tries again	Salvează pe serverul de proiecte: {} – conexiunea s-a pierdut, salvarea încearcă din nou
@@ -3071,12 +3098,14 @@ Select device	Selectare dispozitiv
 Select none	Deselectare totală
 Select objects on the page first	Selectați întâi obiecte pe pagină
 Select on this page	Selectare pe această pagină
+Select pages in the Pages pane with Ctrl+click or Shift+click, or choose Preview these pages in the menu of a page or group	Selectați pagini în panoul Pagini cu Ctrl+clic sau Shift+clic ori alegeți Previzualizează aceste pagini din meniul unei pagini sau al unui grup
 Select part…	Selectează articolul…
 Select same type	Selectează același tip
 Select same type in frame	Selectează același tip în casetă
 Select the devices to number on the page.	Selectați pe pagină dispozitivele de numerotat.
 Select wire	Selectează firul
 Select wires on this page	Selectare conductoare pe această pagină
+Selected pages: {}	Pagini selectate: {}
 Selection ({})	Selecție ({})
 Selection: {}	Selecție: {}
 Selective up to (kA)	Selectiv până la (kA)
@@ -3101,6 +3130,7 @@ Servers	Servere
 Service space in front	Spațiu de service în față
 Session log	Jurnalul sesiunii
 Set base point	Setați punctul de bază
+Set by a click	Setare cu un clic
 Set by hand	Setare manuală
 Set length	Lungime impusă
 Set the cable lengths to the planned cut lengths	Setați lungimile cablurilor la lungimile de tăiere planificate
@@ -3112,6 +3142,7 @@ Settings scheme (JSON)	Schemă de setări (JSON)
 Settings taken over: {}	Setări preluate: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Setări, apoi o secțiune de linii pentru fiecare pas al unui program. Numele dintre acolade sunt înlocuite; cu majuscule, și textul devine astfel.
 Settings…	Setări…
+Several pages marked in the page list become one macro	Mai multe pagini marcate în lista de pagini devin un singur macro
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Sub indicator se află mai multe ferestre: faceți clic pe cea în care să plasați obiectele și trageți-le din nou.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Sub indicator se află mai multe ferestre: faceți clic pe cea în care să plasați pagina și trageți din nou pagina.
 Shade every second row	Umbrește fiecare al doilea rând
@@ -3132,6 +3163,7 @@ Shortest profile	Cel mai scurt profil
 Show	Afișare
 Show a row of buttons for the view settings at the top of the 3D view	Afișează un rând de butoane pentru setările de vizualizare în partea de sus a vizualizării 3D
 Show all enclosures side by side at their places in the room	Afișați toate carcasele una lângă alta, la locurile lor din încăpere
+Show all pages	Afișează toate paginile
 Show all sections	Afișează toate secțiunile
 Show as list	Afișare ca listă
 Show as tiles	Afișare ca dale
@@ -3190,6 +3222,7 @@ Shows the observer in the lighting view	Afișează observatorul în vizualizarea
 Shows the page and the 3D view side by side in this workspace	Afișează pagina și vederea 3D una lângă alta în acest spațiu de lucru
 Shows the page as a second page in a window of its own, to move to another monitor	Afișează pagina ca a doua pagină într-o fereastră proprie, de mutat pe alt monitor
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Afișează pagina într-o fereastră proprie cu panglica, de mutat pe alt monitor; modificările rămân în pas cu fereastra principală
+Shows the pages of another open project or of a project file beside those of this one; the pages chosen are copied with the structure, names and device tags you give them	Arată paginile altui proiect deschis sau ale unui fișier de proiect lângă cele ale acestuia; paginile alese se copiază cu structura, numele și identificatorii aparatelor pe care le dați
 Shows the pane clicked last (properties, a navigator, a tool, …) in a window of its own, to move to another monitor; dragging its tab out of the window does the same	Afișează ultimul panou pe care s-a făcut clic (proprietăți, un navigator, un instrument, …) într-o fereastră proprie, de mutat pe alt monitor; tragerea filei sale în afara ferestrei face același lucru
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Afișează proprietățile salvate pe serverul de proiecte; le modificați aici dacă aveți dreptul și nimeni nu a blocat datele proiectului
 Shows the room in the lighting view	Afișează încăperea în vizualizarea iluminatului
@@ -3231,6 +3264,7 @@ Slat distance	Distanța dintre lamele
 Slat width	Lățimea lamelelor
 Slot depth	Adâncimea șlițului
 Slots	Sloturi
+Small pictures of the pages selected in the Pages pane; a double click opens one	Imagini mici ale paginilor selectate în panoul Pagini; un dublu clic deschide una
 Small points	Puncte mici
 Smallest	Cea mai mică
 Smallest cross-section of control circuits	Cea mai mică secțiune a circuitelor de comandă
@@ -3409,6 +3443,7 @@ Taken over: {} mounting plates and planes, {} items changed	Preluate: {} plăci 
 Takes over the layers of a settings scheme, e.g. exported from another project	Preia straturile dintr-o schemă de setări, de ex. exportată din alt proiect
 Takes the comments as function texts (matched by address)	Preia comentariile ca texte de funcție (asociate după adresă)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Preia denumirile punctelor de conexiune ale tuturor funcțiilor acestui dispozitiv din șabloanele de funcție ale articolelor sale
+Takes the item's own setting off: made as the machining strategy says of its surface	Elimină setarea proprie elementului: făcut așa cum spune strategia de prelucrare despre suprafața sa
 Takes the point out of the route	Elimină punctul de pe cale
 Takes the rights of the role away, whatever other grants give	Retrage drepturile rolului, indiferent de ce acordă alte atribuiri
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Alege drumul cu cea mai mică pondere: lungimea în pași de grilă, 1,2 pe cot și 1,5 pe fir încrucișat. Dezactivat: firele se întind și își păstrează colțurile.
@@ -3476,6 +3511,7 @@ The connection runs from {} to {} now	Conexiunea merge acum de la {} la {}
 The connection was removed at the break point	Conexiunea din punctul de separare a fost eliminată
 The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	Conexiunile sunt desenate cu tipul și grosimea de linie ale stratului și cu culoarea lui acolo unde nu arată o culoare de conductor; ascunderea stratului nu le ascunde
 The coordinates start from the page origin again	Coordonatele pornesc din nou de la originea paginii
+The copies are inserted after page {}	Copiile se inserează după pagina {}
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Copia este creată din starea salvată pe serverul de proiecte. Modificările pe care alți utilizatori nu le-au salvat încă nu fac parte din ea. Sesiunile, blocările și drepturile de acces nu se copiază; originalul rămâne așa cum este.
 The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Copia ultimei sesiuni poate conține modificări care lipsesc din dosarul reparat: rămâne deschisă, iar proiectul reparat se deschide într-o fereastră proprie.
 The crossed wires get free cores of the cable in order	Conductoarele intersectate primesc pe rând fire libere ale cablului
@@ -3630,6 +3666,7 @@ The plugin of wiring is switched off	Pluginul cablării este dezactivat
 The plugin {} is switched off	Pluginul {} este dezactivat
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Pluginurile păstrate din sesiunile anterioare nu au putut fi citite. Rămân așa cum sunt; pluginurile încărcate acum dintr-un fișier sunt doar pentru această sesiune.
 The plugins of the last session are still being read. Try again in a moment.	Pluginurile ultimei sesiuni sunt încă în curs de citire. Încercați din nou peste un moment.
+The point of the page the macro hangs on the cursor by when it is inserted	Punctul paginii de care macro-ul este ținut la cursor la inserare
 The point the handle is on; choosing one moves the item there	Punctul pe care se află punctul de prindere; alegerea unuia mută elementul acolo
 The point the item is held by when it is moved or mounted	Punctul de care este ținut elementul când este mutat sau montat
 The point's coordinates in the coordinate reference system	Coordonatele punctului în sistemul de coordonate de referință
@@ -4213,6 +4250,7 @@ vertical	vertical
 with bus cables	cu cabluri de magistrală
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y de la punctul de bază · @dx dy sau @lungime<unghi de la ultimul punct · !x y pe pagină (mereu mm, și în unități de grilă; grade în sens antiorar) · Enter în câmpul gol încheie forma
+x {} mm, y {} mm	x {} mm, y {} mm
 x {}, z {}	x {}, z {}
 {rung} in the text is the number of the rung.	{rung} în text este numărul treptei.
 {}   {} m east, {} m north of the reference point	{}   {} m est, {} m nord de punctul de referință
@@ -4551,6 +4589,7 @@ x {}, z {}	x {}, z {}
 ➕ Image	➕ Imagine
 ➕ Insert (click into the page)	➕ Inserare (faceți clic în pagină)
 ➕ Insert as new page	➕ Inserare ca pagină nouă
+➕ Insert as new pages	➕ Inserare ca pagini noi
 ➕ Label	➕ Etichetă
 ➕ Line	➕ Linie
 ➕ Place property	➕ Plasare proprietate

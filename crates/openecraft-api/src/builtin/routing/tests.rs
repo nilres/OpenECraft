@@ -257,6 +257,7 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("delete_cable", json!({ "cable": "-W5" }));
     c.step("assign_core", json!({ "cable": "-W1", "core": "BK" }));
     c.step("reassign_cores", json!({ "cable": "-W1" }));
+    c.step("number_cables", json!({ "start": 10 }));
     c.step("standard_cable", json!({ "part": "GEN.CBL-5G2.5" }));
 
     c.prj = coils_out_of_order().0;

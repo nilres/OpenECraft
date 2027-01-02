@@ -200,11 +200,14 @@ En la gestión de la estructura, *Editar varios identificadores* hace lo mismo: 
 antes lo que cambia y solo une identificadores si *Unir los identificadores que reciben el
 mismo texto* está activado. Un cambio de nombre tiene allí la opción *Con los niveles
 inferiores*.
+En el panel *Páginas* agrupado por estructura, un clic derecho en un grupo (`=F1`, `+L1`, `&EFS`) ofrece *Renombrar en todo el
+proyecto*: se abre la gestión de identificadores de estructura y se puede escribir enseguida el nuevo nombre del identificador.
 
-**Textos y orden de los identificadores.** Un identificador tiene una descripción y un *Campo adicional*, un segundo
+**Textos y orden de los identificadores.** Un identificador o un código de un aspecto de página tiene una descripción y un *Campo adicional*, un segundo
 texto (`define_structure --supplement`). Ambos se traducen como los demás textos del proyecto: en un proyecto con
 idiomas de destino, *Idioma* sobre la tabla los muestra y los edita en uno de ellos (comando `set_translation`), y las
-palabras que faltan los incluyen. *Designación original* es cómo se llamaba un identificador antes de su primer cambio
+palabras que faltan los incluyen. Los cajetines muestran el campo adicional con `{page.function.supplement}`,
+`{page.location.supplement}` y `{page.document.supplement}`. *Designación original* es cómo se llamaba un identificador antes de su primer cambio
 de nombre; los niveles inferiores, que solo lo siguen, conservan la suya. *Ordenación* pone los identificadores de un
 aspecto, nivel por nivel, o los códigos de un aspecto de página en el orden de su texto o de su descripción (comando
 `sort_structure`). Ordena una vez: después se pueden volver a mover a mano.

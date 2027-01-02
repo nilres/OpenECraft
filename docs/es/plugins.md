@@ -646,7 +646,7 @@ petición.
 Un comando que responde con un error deja el proyecto sin cambios, también en el editor y
 en el servidor MCP.
 
-Los identificadores de estructura están en forma de texto en `project.structures` (`entries` por aspecto, como en un archivo de plantilla de estructura), sin los ids ocultos de sus niveles. El host traslada los ids al proyecto con el que responde un comando, por aspecto e identificador; un proyecto devuelto con filas `segments` también funciona. Una entrada puede tener una `sort_key`, el lugar manual del identificador entre los de su nivel (`move_structure`): opcional, caracteres en base 62 (`0-9A-Za-z`) que no terminan en `0`, comparados en simple orden de bytes (`"10"` va antes que `"2"`); los identificadores con clave van antes que los que no la tienen, que siguen por texto, y un nivel con una clave que rompe estas reglas recibe claves nuevas en su siguiente movimiento. Un plugin que omite las claves conserva el orden que tenía el host. Una entrada también puede tener un `supplement`, el campo adicional junto a la descripción; si falta o está vacío, queda como lo tiene el host. `API_VERSION` no cambia.
+Los identificadores de estructura están en forma de texto en `project.structures` (`entries` por aspecto, como en un archivo de plantilla de estructura), sin los ids ocultos de sus niveles. El host traslada los ids al proyecto con el que responde un comando, por aspecto e identificador; un proyecto devuelto con filas `segments` también funciona. Una entrada puede tener una `sort_key`, el lugar manual del identificador entre los de su nivel (`move_structure`): opcional, caracteres en base 62 (`0-9A-Za-z`) que no terminan en `0`, comparados en simple orden de bytes (`"10"` va antes que `"2"`); los identificadores con clave van antes que los que no la tienen, que siguen por texto, y un nivel con una clave que rompe estas reglas recibe claves nuevas en su siguiente movimiento. Un plugin que omite las claves conserva el orden que tenía el host. Una entrada también puede tener un `supplement`, el campo adicional junto a la descripción; si falta o está vacío, queda como lo tiene el host. Lo mismo vale para los códigos de un aspecto de página (`page_aspects[].entries[]`). `API_VERSION` no cambia.
 
 Los dispositivos y los cables se nombran por sus designaciones en el proyecto que recibe un plugin: un símbolo, un hilo, una definición de conexión o de cable, una envolvente, un elemento de montaje, un extremo de mazo, un accesorio de cable o una tabla auxiliar contiene la designación de su dispositivo o cable (un punto de conexión `tag:pin`), y las tablas `devices`, `strips`, `plugs` y `plc_cards`, los tendidos de las rutas y los enlaces de fluidos tienen como clave la designación. La forma por id en la que los archivos de proyecto los guardan desde el formato 2026.12.27 (`{"id": 17}`, `~17`) nunca llega a un plugin; los ids ocultos siguen en `device_ids`. El host vincula los textos del proyecto con el que responde un comando a los dispositivos y cables de esas designaciones. `API_VERSION` sigue igual.
 
@@ -1091,7 +1091,10 @@ estos dispositivos, `per_function` crea un cable por símbolo de un dispositivo.
 creó la anterior (`generated` en `list_cables`) y conserva su identificación, artículo y longitud;
 `delete_generated_cables` lo elimina y `keep_generated_cables` lo convierte en un cable manual, que ninguna ejecución
 toca. Los cables que se muestran en páginas liberadas se quedan (`released`), y las conexiones que terminan en una de
-ellas solo se cuentan (`connections_on_released_pages`). La comprobación `core_count_mismatch` informa de un cable cuyo número de conductores difiere de los
+ellas solo se cuentan (`connections_on_released_pages`).
+`number_cables` da a los cables nuevas identificaciones en el orden del dibujo, por estructura y letras
+identificativas (`start`, `step`, `keep_existing`: solo las que tienen un signo de interrogación, `keep_letters`: activado salvo `false`,
+`manual_first`, `by_ends`, `cables`, `dry_run`); los cables de páginas liberadas conservan la suya (`released`). La comprobación `core_count_mismatch` informa de un cable cuyo número de conductores difiere de los
 que nombra su artículo.
 Una línea agrupa un medio (`media` de `add_cable` y `set_cable`: `cable`, `conduit`, `pipe`, `hose` o
 `busbar`). Los conductores de una tubería o línea de mangueras llevan mangueras, por la `key` de `list_hoses`,
@@ -1440,7 +1443,11 @@ también para la copia de un proyecto que no tiene norma ni fijación para ella)
 colocarla en el editor; una macro de una página entera se inserta como página nueva tras `page`
 (`page` de la respuesta). `make_macro` devuelve la macro de elementos de una página
 (`ids`) o de la página entera con las definiciones de símbolos, dispositivos, cables y
-artículos que usa, sin cambiar el proyecto.
+artículos que usa, sin cambiar el proyecto. `handle_x` y `handle_y` (mm en esa página, ambos o ninguno) fijan su punto de agarre, el que
+queda en `x` / `y`; la macro lo guarda en `clip.anchor`, que falta si no hay ninguno. `pages` (nombres de página
+separados por comas, no con `ids`) hace una macro de `page` y esas páginas: su `kind` es `Pages`, y `pages` contiene las siguientes (`clip`,
+`page_description`, `representation`), cuyos datos de proyecto están en el `clip` de la primera. `insert_macro` las inserta todas y las
+nombra en `pages`, sin caja de macro.
 
 Una macro puede contener varios tipos de representación (`representations`):
 multifilar (sus propios elementos si `representation` no nombra otro tipo), unifilar,

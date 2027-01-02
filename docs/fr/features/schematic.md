@@ -203,11 +203,14 @@ Dans la gestion de la structure, *Modifier plusieurs identificateurs* fait de m�
 montre d'abord ce qui change et ne réunit des identificateurs que si *Réunir les
 identificateurs qui reçoivent le même texte* est activé. Un renommage y a l'option *Avec
 les niveaux en dessous*.
+Dans le volet *Pages* groupé par structure, un clic droit sur un groupe (`=F1`, `+L1`, `&EFS`) propose *Renommer dans
+tout le projet* : la gestion des identificateurs de structure s'ouvre et le nouveau nom de l'identificateur peut être saisi aussitôt.
 
-**Textes et ordre des identificateurs.** Un identificateur a une description et un *Champ supplémentaire*, un second
+**Textes et ordre des identificateurs.** Un identificateur ou un code d'un aspect de page a une description et un *Champ supplémentaire*, un second
 texte (`define_structure --supplement`). Les deux sont traduits comme les autres textes du projet : dans un projet qui a
 des langues cibles, *Langue* au-dessus du tableau les montre et les modifie dans l'une d'elles (commande
-`set_translation`), et les mots manquants les citent. *Désignation d'origine* est le nom d'un identificateur avant son
+`set_translation`), et les mots manquants les citent. Les cartouches montrent le champ supplémentaire avec
+`{page.function.supplement}`, `{page.location.supplement}` et `{page.document.supplement}`. *Désignation d'origine* est le nom d'un identificateur avant son
 premier renommage ; les niveaux en dessous, qui ne font que suivre, gardent la leur. *Tri* met les identificateurs d'un
 aspect, niveau par niveau, ou les codes d'un aspect de page dans l'ordre de leur texte ou de leur description (commande
 `sort_structure`). Le tri se fait une fois : ils peuvent ensuite de nouveau être déplacés à la main.

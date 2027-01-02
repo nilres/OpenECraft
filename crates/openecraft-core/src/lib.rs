@@ -11,6 +11,7 @@ pub use openecraft_design::{
     adoption,
     beyond,
     bill,
+    cable_numbering,
     cabledef,
     cablegen,
     climate,
