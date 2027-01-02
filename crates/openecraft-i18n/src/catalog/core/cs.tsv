@@ -27,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Rozvaděče v řadě
 9 · Electrical room	9 · Elektrická místnost
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Dokument PDF/A nepřipouští heslo ani výstup jen pro čtení
 A blind is lowered by 0 to 1 of its window	Stínění je spuštěno o 0 až 1 svého okna
 A checkpoint needs a name	Kontrolní bod potřebuje název
 A column of a view has only a header, a format and a width	Sloupec pohledu má jen záhlaví, formát a šířku
@@ -136,6 +137,7 @@ An enclosure cannot be its own template	Skříň nemůže být svou vlastní ša
 An enclosure or panel item shows a tag other than the name of its device	Skříň nebo prvek rozváděče zobrazuje jiné označení než název svého přístroje
 An escape route has at least two points	Úniková cesta má alespoň dva body
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Úniková cesta je široká {} až {} mm; širší je protipanická oblast nebo několik cest
+An export profile cannot keep a password: everyone who opens the project could read it	Profil exportu nemůže uchovávat heslo: mohl by si ho přečíst každý, kdo projekt otevře
 An observer has to stand in the floor plan of {}	Pozorovatel musí stát v půdorysu místnosti {}
 An option cannot hide all pages	Volba nemůže skrýt všechny stránky
 An outline has 3 to {} corners, not {}	Obrys má 3 až {} rohů, ne {}
@@ -1351,6 +1353,7 @@ NO contact, on-delay KT (GOST)	Spínací kontakt, zpožděný přítah KT (GOST)
 NO contact, on-delay TLR (JIS)	Spínací kontakt, zpožděný přítah TLR (JIS)
 NO contact, timed closing (NFPA)	Spínací kontakt, zpožděné sepnutí (NFPA)
 Nailboard {}	Formovací deska {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Název každého souboru se zástupnými symboly rohových razítek, / mezi složkami, např. {page.function}/{page.name} {page.description}; {prop:…} pro libovolnou vlastnost stránky nebo projektu (výchozí: úplný název stránky)
 Name written as creator and editor	Jméno zapisované jako autor a editor
 Names building level {}, which the files do not have	Odkazuje na podlaží {}, které soubory nemají
 Names enclosure {}, which the files do not have	Odkazuje na skříň {}, kterou soubory nemají
@@ -1622,6 +1625,7 @@ Page {}: its enclosure no longer exists	Stránka {}: její skříň již neexist
 Page {}: mounting layout pages stay in the main project	Stránka {}: stránky montážního plánu zůstávají v hlavním projektu
 Page {}: pages of the panel layout and of buildings stay in their project	Stránka {}: stránky rozvržení rozváděče a budov zůstávají ve svém projektu
 Page {}: unknown symbol {}	Stránka {}: neznámý symbol {}
+Pages as PDF documents (ZIP)	Stránky jako dokumenty PDF (ZIP)
 Pages of subproject {} cannot be taken out again	Stránky podprojektu {} nelze znovu vyčlenit
 Panel 1	Rozváděč 1
 Panel 2	Rozváděč 2
@@ -1657,6 +1661,7 @@ Passing NO contact, both directions	Průchozí spínací kontakt, v obou směrec
 Passing NO contact, on actuation	Průchozí spínací kontakt, při ovládání
 Passing NO contact, on release	Průchozí spínací kontakt, při uvolnění
 Passive components	Pasivní součástky
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Heslo, na které se prohlížeč zeptá před otevřením PDF, z písmen, číslic a znaků anglické klávesnice; soubor je šifrován pomocí AES-256 (ne s pdfa)
 Performance level (PL)	Úroveň vlastností (PL)
 Permitted (s)	Přípustné (s)
 Phase (L)	Fázový vodič (L)
@@ -2334,6 +2339,7 @@ The DXF file is incomplete: its end is missing	Soubor DXF je neúplný: chybí j
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Dokument FreeCAD neobsahuje žádné přístroje z OpenECraft (objekty s vlastností OEC_Tag)
 The ID {} ({}) is used more than once	ID {} ({}) je použito víckrát
 The KiCad symbol library has no symbols	Knihovna symbolů KiCad neobsahuje žádné symboly
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF lze číst, tisknout a kopírovat, ale ne měnit ani komentovat; prohlížeče toto pravidlo dodržují, není to zámek (ne s pdfa)
 The PDF has no pages that can be read	PDF nemá žádné čitelné stránky
 The PLC has no input or output {}	PLC nemá vstup ani výstup {}
 The SolidCraft design has no bodies	Návrh SolidCraft neobsahuje žádná tělesa
@@ -2465,6 +2471,7 @@ The pages were changed after the submission; submit the revision again	Stránky 
 The pairs the current passes through name connection point {}, which the definition does not have	Páry, kterými prochází proud, uvádějí přípojný bod {}, který definice nemá
 The part numbers {} differ only in case	Čísla artiklů {} se liší jen velikostí písmen
 The part {} belongs in {}	Artikl {} patří do {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Heslo PDF má nejvýše 127 písmen, číslic a znaků anglické klávesnice
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Schéma kreslí stínění na jiných koncích, než uvádí kabel; seznam spojení se řídí schématem. Náprava: umístěte symbol stínění kabelu na každý konec, kde je stínění připojeno, nebo změňte konce stínění kabelu.
 The plot boundary crosses itself	Hranice pozemku protíná sama sebe
 The plot boundary encloses no area	Hranice pozemku neohraničuje žádnou plochu
@@ -2685,6 +2692,7 @@ Unknown kind of furniture: {}	Neznámý druh nábytku: {}
 Unknown letter-code class: {}	Neznámá třída písmenného kódu: {}
 Unknown mounting point: {}	Neznámý montážní bod: {}
 Unknown object: {}	Neznámý objekt: {}
+Unknown placeholder {} in the file name	Neznámý zástupný symbol {} v názvu souboru
 Unknown revision	Neznámá revize
 Unknown settings level: {}	Neznámá úroveň nastavení: {}
 Unknown symbol '{}'	Neznámý symbol '{}'

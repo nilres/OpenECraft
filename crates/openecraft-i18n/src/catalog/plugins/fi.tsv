@@ -42,6 +42,7 @@ A numbering scheme needs segments, each with a key of its own and a step of 1 or
 A numbering scheme of the revision index needs a name	Revisioindeksin numerointikaava tarvitsee nimen
 A page type key is lower case letters, digits and _: {}	Sivutyypin avaimessa on pieniä kirjaimia, numeroita ja _: {}
 A page type that connects automatically must be analysed	Automaattisesti yhdistävä sivutyyppi on analysoitava
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	Asetuksissa annettu salasana ei saa alkaa eikä päättyä välilyöntiin, eikä siinä saa olla pilkkua lopussa tai kahta peräkkäin
 A pipe run keeps its corners: remove it and add it anew	Putkireitti säilyttää kulmansa: poista se ja lisää se uudelleen
 A polygon needs at least three points	Monikulmio tarvitsee vähintään kolme pistettä
 A polyline needs at least two points	Murtoviiva tarvitsee vähintään kaksi pistettä
