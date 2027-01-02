@@ -156,6 +156,7 @@ An option cannot hide all pages	Opcja nie może ukryć wszystkich stron
 An outline has 3 to {} corners, not {}	Obrys ma od 3 do {} narożników, nie {}
 Analog input module	Moduł wejść analogowych
 Analog output module	Moduł wyjść analogowych
+Analysed: its symbols and wires give devices, connections and reports	Analizowana: jej symbole i przewody dają urządzenia, połączenia i raporty
 Analysis	Analiza
 Another program changed library items of the master library during the send: the contents before that are in {}	Inny program zmienił elementy biblioteki głównej podczas wysyłania: wcześniejsza zawartość jest w {}
 Another program is writing the project folder {} and does not finish: nothing was written. Try again	Inny program zapisuje folder projektu {} i nie kończy: nic nie zapisano. Spróbuj ponownie
@@ -247,6 +248,7 @@ Bridge rectifier block	Prostownik mostkowy (blok)
 Bridge rectifier, form B	Prostownik mostkowy, forma B
 Bridge rectifier, form C	Prostownik mostkowy, forma C
 Bridge rectifier, form D	Prostownik mostkowy, forma D
+Brought forward	Z przeniesienia
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Zbuduj rzuty z arkuszy jako budynek z poziomami i pomieszczeniami w przestrzeni montażowej, z ich drzwiami i urządzeniami; taki arkusz staje się stroną planu instalacji swojego poziomu
 Building (levels and rooms as locations)	Budynek (kondygnacje i pomieszczenia jako miejsca montażu)
 Building 1	Budynek 1
@@ -327,6 +329,7 @@ Capacitive sensor, 2-wire	Czujnik pojemnościowy, 2-przewodowy
 Capacitive sensor, 3-wire	Czujnik pojemnościowy, 3-przewodowy
 Capacitor	Kondensator
 Capacitor, polarized	Kondensator, spolaryzowany
+Carried forward	Do przeniesienia
 Category tree of the part browser	Drzewo kategorii przeglądarki artykułów
 Ceiling	Sufit
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperatury ogniw: {} °C (U maks.), {} °C (U śr.), {} °C (U min.)
@@ -433,6 +436,7 @@ Connection {} is drawn: its planned definition point on page {} is not read	Poł
 Connections of the conductors	Połączenia przewodów
 Connector pin-outs and flat cables	Rozkłady pinów złączy i kable płaskie
 Connector pin-outs: mating faces and pin tables (SVG)	Rozkłady pinów złączy: strony styku i tabele pinów (SVG)
+Connects automatically: the connections are made from the drawing	Łączy automatycznie: połączenia powstają z rysunku
 Contact material	Materiał styków
 Contactor (single-line)	Stycznik (jednokreskowy)
 Contactor at least (AC-3)	Stycznik co najmniej (AC-3)
@@ -654,6 +658,7 @@ Downward shift of the connection point designations	Przesunięcie oznaczeń punk
 Downwards	W dół
 Drag chain	Prowadnik kablowy
 Drawing number	Numer rysunku
+Drawing only: takes no functions	Tylko rysunek: nie przyjmuje funkcji
 Drawn	Rysowany
 Drill	Wiertło
 Drilling	Wiercenie
@@ -1247,6 +1252,7 @@ Macro {}: the project no longer has the macro this box was placed from. Update t
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projekt nie ma już makra, z którego umieszczono tę ramkę. Aktualizacja ramki narysuje zamiast niego makro normy {}
 Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Makro {}: schemat aktualizacji obejmuje tylko niektóre z jego ramek, a projekt przechowuje jedno makro o danej nazwie. Zaktualizuj wszystkie jego ramki
 Macros {} and {} have the same item number {}	Makra {} i {} mają ten sam numer elementu {}
+Made from a report	Utworzona z raportu
 Magnetic sensor	Czujnik magnetyczny
 Magnetic trip current	Prąd wyzwalania elektromagnetycznego
 Main bonding	Połączenia wyrównawcze ochronne główne
@@ -1511,6 +1517,7 @@ Not a valid property library: {}	To nie jest prawidłowa biblioteka właściwoś
 Not a wire colour code: {} (one to six letters, e.g. LBU)	To nie jest kod koloru przewodu: {} (od jednej do sześciu liter, np. LBU)
 Not actuated	Nieprzełączony
 Not an Excel workbook (.xlsx)	To nie jest skoroszyt programu Excel (.xlsx)
+Not analysed: its symbols and wires give no connections	Nieanalizowana: jej symbole i przewody nie dają połączeń
 Not connected	Niepodłączony
 Not found	Nie znaleziono
 Not grouped	Bez grupowania
@@ -1700,8 +1707,10 @@ Page property of the property database (by key)	Właściwość strony z bazy dan
 Page structure (=A1+CAB1)	Struktura strony (=A1+CAB1)
 Page types	Typy stron
 Page {} already exists	Strona {} już istnieje
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Strona {} nie może przyjąć typu strony {}: nie opiera się on na typie jej rodzaju ({})
 Page {} has no single-line symbols	Strona {} nie zawiera symboli jednokreskowych
 Page {} has two PDM document links, the older one by its name is kept apart	Strona {} ma dwa powiązania dokumentu PDM, starsze (po nazwie) jest przechowywane osobno
+Page {} holds functions, which a graphic page type does not take: {}	Strona {} zawiera funkcje, których graficzny typ strony nie przyjmuje: {}
 Page {} is locked	Strona {} jest zablokowana
 Page {} is no schematic, overview or graphics page: it takes no objects	Strona {} nie jest stroną schematu, przeglądu ani grafiki: nie przyjmuje obiektów
 Page {} is out in subproject {}: insert or discard the subproject first	Strona {} jest wydzielona do podprojektu {}: najpierw wstaw podprojekt z powrotem lub go odrzuć
@@ -2784,6 +2793,7 @@ Tool {} has no usable size	Narzędzie {} nie ma użytecznego wymiaru
 Total length (m)	Długość całkowita (m)
 Total length (mm)	Długość całkowita (mm)
 Total price	Cena całkowita
+Total {}	Suma {}
 Touch sensor, 2-wire	Czujnik dotykowy, 2-przewodowy
 Touch sensor, 3-wire	Czujnik dotykowy, 3-przewodowy
 Trade	Branża
@@ -3016,6 +3026,7 @@ auto: {} (cable {})	auto: {} (kabel {})
 auto: {} (connection class {})	auto: {} (klasa połączenia {})
 auto: {} (potential {})	auto: {} (potencjał {})
 auto: {} (project default)	auto: {} (domyślne projektu)
+automatic	automatyczny
 back-up {}	ochrona wsteczna {}
 bayed (open)	szeregowana (otwarta)
 below	u dołu
@@ -3059,6 +3070,7 @@ in {}	w {}
 in-line	przelotowe
 incl.	w tym
 instead of {}	zamiast {}
+interactive	interaktywny
 intolerable	nieznośne
 ip (kA)	ip (kA)
 is	jest
@@ -3270,6 +3282,7 @@ yellow	żółty
 {} lx, at most {} : 1	{} lx, co najwyżej {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, równomierność {}, UGR co najwyżej {}
 {} lx, uniformity {}, UGR {}	{} lx, równomierność {}, UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} nie tworzy urządzenia: to akcesorium albo jego grupa produktów nic nie mówi o jego funkcji
 {} min {} s	{} min {} s
 {} mm above the floor	{} mm nad podłogą
 {} mounting marks belong to items that no longer exist	Znaczniki montażu należące do elementów, które już nie istnieją: {}

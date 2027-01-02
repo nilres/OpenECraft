@@ -286,15 +286,15 @@ fn check_page_numbers(prj: &Project) -> Vec<Issue> {
 /// name has no point that comes in (goes out) there, so that it refers to points of its own direction
 /// ([`openecraft_core::index::chain_targets`]).
 fn check_interruption_directions(prj: &Project, idx: &Index) -> Vec<Issue> {
-    use openecraft_core::index::chain_targets;
+    use openecraft_core::index::{chain_pages, chain_targets};
     if prj.xref.interruptions != InterruptionMode::Chain {
         return Vec::new();
     }
     let mut v = Vec::new();
-    for (_, locs) in idx.interruptions.iter().filter(|(name, _)| !idx.star_sources.contains_key(*name)) {
-        let mut all = locs.clone();
-        all.sort_by_key(|l| l.order(prj));
-        let (first, last) = (all[0].page, all[all.len() - 1].page);
+    for name in idx.interruptions.keys().filter(|name| !idx.star_sources.contains_key(*name)) {
+        let all = idx.interruption_points(prj, name);
+        let pages = chain_pages(&all);
+        let (first, last) = (pages[0], pages[pages.len() - 1]);
         if first == last {
             continue;
         }
@@ -320,7 +320,7 @@ fn check_interruption_directions(prj: &Project, idx: &Index) -> Vec<Issue> {
             let (there, other_way) = chain_targets(prj, &all, at);
             if let Some(t) = there.first().filter(|_| !other_way) {
                 let page = &prj.pages[t.page].name;
-                let found = if t.page > l.page {
+                let found = if pages.iter().position(|p| *p == t.page) > pages.iter().position(|p| *p == l.page) {
                     openecraft_core::issue!(Severity::Warning, target, "Interruption point '{}' goes on at page {}, where no point of its name comes in", s.label, page)
                 } else {
                     openecraft_core::issue!(Severity::Warning, target, "Interruption point '{}' comes from page {}, where no point of its name goes out", s.label, page)
@@ -851,7 +851,8 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
             // A point that goes on from the last page, or comes in on the first; one set to that is a finding of `interruption_directions`.
             let set = |l: &openecraft_core::index::Loc| prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id).is_some_and(|s| openecraft_core::references::chain_direction(prj, s).is_some());
             // The points between always have a page before and after them: a potential runs over every page.
-            let (first, last) = locs.iter().fold((usize::MAX, 0), |(a, b), l| (a.min(l.page), b.max(l.page)));
+            let pages = openecraft_core::index::chain_pages(&idx.interruption_points(prj, name));
+            let (first, last) = (pages[0], pages[pages.len() - 1]);
             for l in locs.iter().filter(|l| (l.page == first || l.page == last) && !set(l) && idx.interruption_targets(prj, name, l.sym_id).is_empty()) {
                 v.push(openecraft_core::issue!(Severity::Warning, Some((l.page, l.sym_id)), "Interruption point '{}' has no counterpart", label).discriminated(""));
             }
@@ -1154,8 +1155,13 @@ fn poles_of_one_device(prj: &Project, tag: &str, mains: &[openecraft_core::index
 fn check_layout(prj: &Project) -> Vec<Issue> {
     let mut v = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
-        // A mounting layout page can show further enclosures in its views.
-        let views = pg.mounting_views.iter().filter(|_| matches!(pg.kind, PageKind::Mounting(_))).filter_map(|x| x.enclosure);
+        // A mounting layout or model view page can show further enclosures in its views.
+        let views = pg
+            .mounting_views
+            .iter()
+            .filter(|_| matches!(pg.kind, PageKind::Mounting(_)))
+            .filter_map(|x| x.enclosure)
+            .chain(pg.model.placed.iter().filter(|_| matches!(pg.kind, PageKind::Model(_))).filter_map(|x| x.enclosure));
         let shown: BTreeSet<u64> = pg.kind.enclosure().into_iter().chain(views).collect();
         for id in shown {
             if !prj.layout.enclosures.iter().any(|e| e.id == id) {

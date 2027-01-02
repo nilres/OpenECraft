@@ -10,7 +10,7 @@ use std::collections::{HashMap, HashSet};
 /// How the files are named.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Naming<'a> {
-    /// In a folder per structure identifier of the page tree.
+    /// In a folder per structure identifier and page type of the page tree.
     pub folders: bool,
     /// A text with the placeholders of title blocks (`{page.name} {page.description}`), `/` between folders; empty: the
     /// name of the page.
@@ -117,14 +117,14 @@ fn names(prj: &Project, pages: &[usize], ext: &str, naming: Naming) -> Vec<Strin
 /// say the whole designation, else the full name.
 fn place(prj: &Project, levels: &[Level], groups: &[Group], above: &str, placed: &mut HashMap<usize, (String, String)>) {
     for group in groups {
-        let own = group.level.map_or_else(|| group.id.clone(), |level| level.format(&group.id));
+        let own = match group.level {
+            None => group.id.clone(),
+            Some(Level::Type) => page_tree::title(prj, group),
+            Some(level) => level.format(&group.id),
+        };
         let folder = if own.is_empty() { above.to_string() } else { format!("{above}{}/", projects::file_stem(&own)) };
         for &page in &group.pages {
-            let page_of = &prj.pages[page];
-            // Whatever the order of the levels; without levels a group is a whole designation.
-            let whole = levels.is_empty() || Level::all().into_iter().all(|l| levels.contains(&l) || l.of(page_of).is_empty());
-            let stem = if whole { page_of.name.clone() } else { prj.page_full_name(page_of) };
-            placed.insert(page, (folder.clone(), stem));
+            placed.insert(page, (folder.clone(), page_tree::name_in(prj, levels, &prj.pages[page])));
         }
         place(prj, levels, &group.children, &folder, placed);
     }

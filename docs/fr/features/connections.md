@@ -31,6 +31,9 @@ et le PE dans d'autres couleurs, les valeurs manuelles qui diffèrent de la déf
 les potentiels sans définition. *Affichage › Couleurs des fils* (enregistré avec le
 projet) dessine les fils dans leur couleur sur le schéma et dans l'export PDF / SVG ; les
 fils bicolores tels que GNYE sont dessinés en pointillé dans leur seconde couleur.
+Les conducteurs des câbles sont dessinés dans la couleur du conducteur. *Couleur des conducteurs des câbles* dans *Liaisons ›
+Croisements de fils…* (`set_wire_colors --cores potential`) les dessine dans la couleur de leur potentiel ; une couleur
+définie sur le fil lui-même l'emporte, et les rapports gardent la couleur du conducteur.
 Les *codes de couleur du projet* (dans la même fenêtre, ou `set_wire_color_code`)
 complètent ceux de l'IEC 60757, chacun avec son nom et la couleur dans laquelle il est
 dessiné, par exemple `LBU` bleu clair pour le neutre et `DBU` bleu foncé pour les circuits
@@ -144,6 +147,10 @@ câbles et schéma de câbles, câbles dans la nomenclature selon leur longueur,
 vérifications des câbles inconnus, des conducteurs utilisés deux fois ou absents du
 câble.
 
+Le champ de filtre du navigateur des câbles garde les câbles dont le repère, le type, l'article ou la
+description contient le texte. *Choisir la vue* dans le menu du volet (`⋯`) propose *Câbles par structure*,
+*Câbles par type* et *Câbles par article* ; `run_view` affiche les mêmes vues, avec le texte comme entrée `text`.
+
 Pour un câble avec article, le navigateur de câbles compare les conducteurs à ceux que l'article indique : un conducteur
 marqué *absent de l'article* n'existe pas dans l'article, et une ligne sous les conducteurs nomme ceux de l'article qui
 manquent au câble. Si l'article est inconnu ou n'indique aucun conducteur, la ligne dit que rien n'a été vérifié.
@@ -193,6 +200,17 @@ des nouveaux repères. *Conserver les repères de câble existants* ne numérote
 repère contient un point d'interrogation (`-W?`). Chaque câble garde ses lettres tant que
 *Conserver les lettres repères de chaque câble* est activé. Les câbles des pages libérées gardent leur repère et
 sont nommés.
+
+**Choisir les articles de câble…** dans *Liaisons › Câbles* donne aux câbles générés (ou à tous) un
+article : le premier de la liste de présélection qui a assez de conducteurs pour les liaisons et les
+conducteurs de réserve. Un conducteur de protection demande un conducteur vert-jaune, et aucun autre
+n'y est placé. Un article n'est jamais plus fin que le câble prévu, ni pour une tension plus basse que
+celle de ses potentiels ; parmi plusieurs tensions, la plus basse qui suffit est prise. Ce qui ne peut
+pas être comparé faute de données est indiqué sous *Non vérifié*. La liste, les conducteurs de réserve
+et la tension de chaque entrée appartiennent au projet ; sans liste, chaque câble est candidat.
+*Choisir l'article à la main seulement* dans le navigateur des câbles exclut un câble de la sélection.
+*Générer des câbles…* peut numéroter les câbles et choisir leurs articles dans la même étape.
+Les câbles des pages libérées gardent leur article et sont nommés.
 
 **Réaffecter les conducteurs** dans le menu contextuel d'un câble du navigateur des câbles place ses
 liaisons sur des conducteurs qui conviennent : un conducteur de protection sur un conducteur de

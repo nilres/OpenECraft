@@ -1800,28 +1800,7 @@ pub fn paste(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> BTreeSet<u
     paste_mapped(prj, page_i, clip, at).items
 }
 
-/// The tags of pasted devices the target has already.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub enum PasteTags {
-    /// They are devices of their own with the next free tags.
-    #[default]
-    New,
-    /// They keep their tags: the functions join the device of the target, whose main function, parts
-    /// and data stay; a pasted main function of it is an auxiliary one. Cables get tags of their own
-    /// all the same, as a core is there only once.
-    Keep,
-    /// They are devices of their own with a tag to be numbered later: a free number and `?`
-    /// (`-K1?`, [`crate::structure::is_open_tag`]). No counter moves on.
-    Later,
-}
-
-impl PasteTags {
-    pub const KEYS: [&'static str; 3] = ["new", "keep", "later"];
-
-    pub fn from_key(key: &str) -> Option<PasteTags> {
-        [PasteTags::New, PasteTags::Keep, PasteTags::Later].into_iter().zip(PasteTags::KEYS).find(|(_, k)| *k == key).map(|(t, _)| t)
-    }
-}
+pub use crate::model::allocation::PasteTags;
 
 /// What [`paste_mapped`] added: the new items, their ids by the ids of the clip, and the device,
 /// plug and cable tags the target used already, in the structure of the target page,
@@ -2030,6 +2009,9 @@ fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool,
         symbols_out.push(s.id);
     }
     link_pasted(prj, page_i, &new_ids, &symbols_out);
+    if !moved {
+        crate::references::join_order(prj, &symbols_out.iter().copied().collect());
+    }
     let copied = |old: u64| new_ids.iter().rev().find(|(from, _)| *from == old).map(|(_, to)| *to);
     crate::model::terminal_blocks::remap(prj.pages[page_i].symbols.iter_mut().filter(|s| symbols_out.contains(&s.id)), copied);
     // A clip cut from this project: the harness wires of its symbols go with them (the symbols they name are gone).
@@ -2799,10 +2781,7 @@ pub fn remap_cable_cores(prj:&mut Project,tag:&str,old:&[String])->usize {
         let Some(i)=place.or((!free.is_empty()).then_some(0)) else {break};
         map.insert(core.clone(),free.remove(i).clone());
     }
-    let mut changed=0;
-    for w in prj.pages.iter_mut().filter(|page|page.wires.iter().any(|w|w.cable==tag && map.contains_key(&w.core))).flat_map(|page|&mut page.wires).filter(|w|w.cable==tag) {
-        if let Some(core)=map.get(&w.core) {w.core=core.clone();changed+=1;}
-    }
+    let mut changed=rename_wire_cores(prj,tag,&map);
     if let Some(cable)=prj.cables.iter_mut().find(|c|c.tag==tag) {
         for (from,to) in &map {
             let Some(at)=cable.core_rows.iter().position(|r|r.name==*from && r.connection.is_some()) else {continue};
@@ -2813,6 +2792,17 @@ pub fn remap_cable_cores(prj:&mut Project,tag:&str,old:&[String])->usize {
             }
             changed+=1;
         }
+    }
+    changed
+}
+
+/// Gives the wires of cable `tag` that name a core of `map` the core it stands for, all at once, so that two
+/// can be exchanged. Returns the number of wires changed.
+pub(crate) fn rename_wire_cores(prj:&mut Project,tag:&str,map:&HashMap<String,String>)->usize {
+    let mut changed=0;
+    // Looked at first: a page written to is no longer shared.
+    for w in prj.pages.iter_mut().filter(|page|page.wires.iter().any(|w|w.cable==tag && map.contains_key(&w.core))).flat_map(|page|&mut page.wires).filter(|w|w.cable==tag) {
+        if let Some(core)=map.get(&w.core) {w.core=core.clone();changed+=1;}
     }
     changed
 }
