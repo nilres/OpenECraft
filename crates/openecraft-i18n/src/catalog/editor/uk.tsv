@@ -1624,6 +1624,7 @@ Left out when it is empty in every row	Пропускається, якщо по
 Legend plates (door devices)	Таблички з написами (пристрої на дверях)
 Length from the node to the device	Довжина від вузла до пристрою
 Length inside an enclosure	Довжина всередині шафи
+Length known	Довжина відома
 Length of a shield pigtail where there is no shield clamp	Довжина косички екрана там, де немає затискача екрана
 Length of the rod	Довжина заземлювача
 Length of wires that are not routed in the panel layout	Довжина проводів, не прокладених у компонуванні шафи
@@ -3369,6 +3370,7 @@ The key {} cannot be written in a format.	Ключ {} не можна запис
 The labeling scheme comes from the standard {}: copy it to change it	Схема маркування походить зі стандарту {}: скопіюйте її, щоб змінити
 The largest closed outline of a DXF or DWG drawing becomes the cutout	Найбільший замкнений контур креслення DXF або DWG стає вирізом
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Останнє збереження не вдалося: {}. Ваші зміни не збережено на сервері проєктів; автоматичне збереження повторить спробу.
+The length entered stays: planning the routes does not write over it	Введена довжина зберігається: планування трас її не перезаписує
 The level whose rooms the lighting view shows, or all levels beside each other	Рівень, приміщення якого показує вигляд освітлення, або всі рівні поряд
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Рівні сторінок, згрупованих за структурою: навігатор, закладки PDF, зміст і сортування. Без рівнів сторінки групуються за повним позначенням.
 The library in {} was read. It is shown once the open dialog is closed	Бібліотеку в {} прочитано. Її буде показано після закриття відкритого діалогового вікна
@@ -4351,5 +4353,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Перелік труб / шлангів
 🔎 Data portal	🔎 Портал даних
 🗄 Parts database	🗄 База даних виробів
-Length known	Довжина відома
-The length entered stays: planning the routes does not write over it	Введена довжина зберігається: планування трас її не перезаписує

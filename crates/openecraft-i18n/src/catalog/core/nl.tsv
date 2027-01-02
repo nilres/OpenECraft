@@ -284,6 +284,8 @@ Cable {} has several shields: give the id of one	Kabel {} heeft meerdere afscher
 Cable {} is a {} cable on a {} connection	Kabel {} is een {}-kabel op een {}-verbinding
 Cable {} is used for {} bus connections	Kabel {} wordt gebruikt voor {} busverbindingen
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} heeft een buigradius van {} mm nodig, sleepketting {} heeft {} mm
+Cable {}: its length is marked as known, but none is entered	Kabel {}: de lengte is als bekend gemarkeerd, maar er is geen ingevuld
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Kabel {}: de bekende lengte van {} m is korter dan de {} m van de geplande route
 Cables and wire numbers	Kabels en draadnummers
 Cam profile switch NC	Curveschakelaar verbreekcontact
 Cam profile switch NO	Curveschakelaar maakcontact
@@ -2942,6 +2944,7 @@ rerouted (frozen route no longer possible)	opnieuw gerouteerd (bevroren route ni
 resolved	opgelost
 return	retour
 routed	gerouteerd
+routed, known length of {} m stays	gelegd, bekende lengte van {} m blijft
 section {}	sectie {}
 shield clamp ({} mm away)	afschermingsklem ({} mm verwijderd)
 silver	zilver
@@ -3389,6 +3392,3 @@ yellow	geel
 {}{} is {} mm off its position (tolerance {} mm)	{}{} wijkt {} mm af van zijn positie (tolerantie {} mm)
 ~ length assumed: no wire of the connector has a length	~ lengte aangenomen: geen draad van de connector heeft een lengte
 Ø{} has two exceptions	Ø{} heeft twee uitzonderingen
-Cable {}: its length is marked as known, but none is entered	Kabel {}: de lengte is als bekend gemarkeerd, maar er is geen ingevuld
-Cable {}: the known length of {} m is shorter than the {} m of its planned route	Kabel {}: de bekende lengte van {} m is korter dan de {} m van de geplande route
-routed, known length of {} m stays	gelegd, bekende lengte van {} m blijft

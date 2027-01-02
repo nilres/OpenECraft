@@ -1604,6 +1604,7 @@ The key of the item; to unpin also the ID of the pin, as list_library_items give
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Projektets nyckel i den här datorns register, under vilken uppgivna nummer antecknas (standard: projektet som dator-ID:t hör till)
 The kind of the item, e.g. part, symbol or title_block	Objektets typ, t.ex. part, symbol eller title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Märkningsschemat {} är valt för exporten av märkningen: efter denna ändring skulle ingen standard i projektet ha det
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Längden är känd, t.ex. för en färdig kabel: planeringen av vägarna skriver inte över den
 The length must not be negative	Längden får inte vara negativ
 The lengths for one, two and three holding tabs must not fall	Längderna för en, två och tre hållflikar får inte minska
 The library items of the project with their IDs and content hashes	Projektets biblioteksobjekt med deras ID:n och innehållshashar
@@ -1970,4 +1971,3 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {}: part {} is discontinued	{}: artikel {} har utgått
 {}: part {} is discontinued, successor {}	{}: artikel {} har utgått, efterföljare {}
 {}: the program to run is missing	{}: programmet som ska köras saknas
-The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Längden är känd, t.ex. för en färdig kabel: planeringen av vägarna skriver inte över den

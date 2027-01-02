@@ -282,6 +282,8 @@ Cable {} has several shields: give the id of one	Cablul {} are mai multe ecrane:
 Cable {} is a {} cable on a {} connection	Cablul {} este un cablu {} pe o conexiune {}
 Cable {} is used for {} bus connections	Cablul {} este folosit pentru {} conexiuni de magistrală
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Cablul {} necesită o rază de curbură de {} mm, lanțul portcablu {} are {} mm
+Cable {}: its length is marked as known, but none is entered	Cablul {}: lungimea este marcată ca fiind cunoscută, dar nu este introdusă
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Cablul {}: lungimea cunoscută de {} m este mai mică decât cei {} m ai traseului planificat
 Cables and wire numbers	Cabluri și numere de conductor
 Cam profile switch NC	Comutator cu profil de camă NÎ
 Cam profile switch NO	Comutator cu profil de camă ND
@@ -2933,6 +2935,7 @@ rerouted (frozen route no longer possible)	repozat (traseul fixat nu mai este po
 resolved	rezolvat
 return	retur
 routed	pozat
+routed, known length of {} m stays	pozat, lungimea cunoscută de {} m rămâne
 section {}	secțiunea {}
 shield clamp ({} mm away)	clemă de ecran (la {} mm)
 silver	argintiu
@@ -3377,6 +3380,3 @@ yellow	galben
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se abate cu {} mm de la poziția sa (toleranță {} mm)
 ~ length assumed: no wire of the connector has a length	~ lungime presupusă: niciun conductor al conectorului nu are lungime
 Ø{} has two exceptions	Ø{} are două excepții
-Cable {}: its length is marked as known, but none is entered	Cablul {}: lungimea este marcată ca fiind cunoscută, dar nu este introdusă
-Cable {}: the known length of {} m is shorter than the {} m of its planned route	Cablul {}: lungimea cunoscută de {} m este mai mică decât cei {} m ai traseului planificat
-routed, known length of {} m stays	pozat, lungimea cunoscută de {} m rămâne

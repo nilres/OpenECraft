@@ -1604,6 +1604,7 @@ The key of the item; to unpin also the ID of the pin, as list_library_items give
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	De sleutel van het project in het register van deze computer, waaronder de opgegeven nummers worden vastgelegd (standaard: het project waartoe de computer-ID behoort)
 The kind of the item, e.g. part, symbol or title_block	De soort van het element, bijv. part, symbol of title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Het markeringsschema {} is gekozen voor de export van de markering: na deze wijziging zou geen norm van het project het hebben
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	De lengte is bekend, bijv. van een kant-en-klare kabel: het plannen van de routes overschrijft die niet
 The length must not be negative	De lengte mag niet negatief zijn
 The lengths for one, two and three holding tabs must not fall	De lengtes voor één, twee en drie bevestigingsbruggen mogen niet kleiner worden
 The library items of the project with their IDs and content hashes	De bibliotheekitems van het project met hun ID's en inhoudshashes
@@ -1970,4 +1971,3 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {}: part {} is discontinued	{}: artikel {} is niet meer leverbaar
 {}: part {} is discontinued, successor {}	{}: artikel {} is niet meer leverbaar, opvolger {}
 {}: the program to run is missing	{}: het uit te voeren programma ontbreekt
-The length is known, e.g. of a ready-made cable: planning the routes does not write over it	De lengte is bekend, bijv. van een kant-en-klare kabel: het plannen van de routes overschrijft die niet

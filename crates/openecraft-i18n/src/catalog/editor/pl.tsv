@@ -1627,6 +1627,7 @@ Left out when it is empty in every row	Pomijana, gdy jest pusta w każdym wiersz
 Legend plates (door devices)	Tabliczki opisowe (urządzenia na drzwiach)
 Length from the node to the device	Długość od węzła do urządzenia
 Length inside an enclosure	Długość wewnątrz obudowy
+Length known	Długość znana
 Length of a shield pigtail where there is no shield clamp	Długość pigtailu ekranu tam, gdzie nie ma zacisku ekranu
 Length of the rod	Długość uziomu
 Length of wires that are not routed in the panel layout	Długość przewodów, które nie są poprowadzone w zabudowie szafy
@@ -3375,6 +3376,7 @@ The key {} cannot be written in a format.	Klucza {} nie można zapisać w formac
 The labeling scheme comes from the standard {}: copy it to change it	Schemat oznaczania pochodzi z normy {}: skopiuj go, aby go zmienić
 The largest closed outline of a DXF or DWG drawing becomes the cutout	Największy zamknięty obrys rysunku DXF lub DWG staje się wycięciem
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Ostatni zapis nie powiódł się: {}. Twoje zmiany nie są zapisane na serwerze projektów; automatyczny zapis ponowi próbę.
+The length entered stays: planning the routes does not write over it	Podana długość pozostaje: planowanie tras jej nie nadpisuje
 The level whose rooms the lighting view shows, or all levels beside each other	Poziom, którego pomieszczenia pokazuje widok oświetlenia, lub wszystkie poziomy obok siebie
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Poziomy stron pogrupowanych według struktury: nawigator, zakładki PDF, spis treści i sortowanie. Bez poziomów strony są grupowane według całego oznaczenia.
 The library in {} was read. It is shown once the open dialog is closed	Biblioteka w {} została odczytana. Zostanie pokazana po zamknięciu otwartego okna dialogowego
@@ -4361,5 +4363,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista rur / przewodów rurowych
 🔎 Data portal	🔎 Portal danych
 🗄 Parts database	🗄 Baza danych artykułów
-Length known	Długość znana
-The length entered stays: planning the routes does not write over it	Podana długość pozostaje: planowanie tras jej nie nadpisuje

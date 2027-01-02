@@ -281,6 +281,8 @@ Cable {} has several shields: give the id of one	A(z) {} kábelnek több árnyé
 Cable {} is a {} cable on a {} connection	A(z) {} kábel {}-kábel egy {}-kapcsolaton
 Cable {} is used for {} bus connections	A(z) {} kábelt {} buszkapcsolathoz használják
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	A(z) {} kábelhez {} mm hajlítási sugár szükséges, a(z) {} energialáncé {} mm
+Cable {}: its length is marked as known, but none is entered	{} kábel: a hossza ismertként van megjelölve, de nincs megadva
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	{} kábel: az ismert {} m hossz rövidebb, mint a tervezett útvonal {} m hossza
 Cables and wire numbers	Kábelek és vezetékszámok
 Cam profile switch NC	Vezérlőpályás kapcsoló, nyitóérintkező
 Cam profile switch NO	Vezérlőpályás kapcsoló, záróérintkező
@@ -2931,6 +2933,7 @@ rerouted (frozen route no longer possible)	újrafektetve (a rögzített nyomvona
 resolved	megoldva
 return	visszafolyó
 routed	fektetve
+routed, known length of {} m stays	lefektetve, az ismert {} m hossz megmarad
 section {}	{}. szakasz
 shield clamp ({} mm away)	árnyékolásbilincs ({} mm-re)
 silver	ezüst
@@ -3375,6 +3378,3 @@ yellow	sárga
 {}{} is {} mm off its position (tolerance {} mm)	{}{} {} mm-rel eltér a pozíciójától (tűrés {} mm)
 ~ length assumed: no wire of the connector has a length	~ feltételezett hossz: a csatlakozó egyik erének sincs hossza
 Ø{} has two exceptions	A(z) Ø{} átmérőnek két kivétele van
-Cable {}: its length is marked as known, but none is entered	{} kábel: a hossza ismertként van megjelölve, de nincs megadva
-Cable {}: the known length of {} m is shorter than the {} m of its planned route	{} kábel: az ismert {} m hossz rövidebb, mint a tervezett útvonal {} m hossza
-routed, known length of {} m stays	lefektetve, az ismert {} m hossz megmarad

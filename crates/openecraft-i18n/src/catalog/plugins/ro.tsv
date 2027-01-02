@@ -1603,6 +1603,7 @@ The key of the item; to unpin also the ID of the pin, as list_library_items give
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Cheia proiectului în registrul acestui calculator, sub care sunt notate numerele abandonate (implicit: proiectul căruia îi aparține ID-ul calculatorului)
 The kind of the item, e.g. part, symbol or title_block	Tipul elementului, de ex. part, symbol sau title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Schema de marcare {} este selectată pentru exportul marcării: după această modificare niciun standard al proiectului nu ar mai avea-o
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Lungimea este cunoscută, de ex. a unui cablu gata confecționat: planificarea traseelor nu o suprascrie
 The length must not be negative	Lungimea nu trebuie să fie negativă
 The lengths for one, two and three holding tabs must not fall	Lungimile pentru una, două și trei punți de fixare nu trebuie să scadă
 The library items of the project with their IDs and content hashes	Elementele de bibliotecă ale proiectului cu ID-urile și hash-urile de conținut
@@ -1969,4 +1970,3 @@ z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei 
 {}: part {} is discontinued	{}: articolul {} este scos din fabricație
 {}: part {} is discontinued, successor {}	{}: articolul {} este scos din fabricație, succesor {}
 {}: the program to run is missing	{}: lipsește programul de executat
-The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Lungimea este cunoscută, de ex. a unui cablu gata confecționat: planificarea traseelor nu o suprascrie

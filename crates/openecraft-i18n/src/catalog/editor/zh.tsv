@@ -1580,6 +1580,7 @@ Left out when it is empty in every row	若在每一行中均为空则省略
 Legend plates (door devices)	铭牌（柜门设备）
 Length from the node to the device	节点到设备的长度
 Length inside an enclosure	机柜内长度
+Length known	长度已知
 Length of a shield pigtail where there is no shield clamp	没有屏蔽夹时屏蔽辫线的长度
 Length of the rod	接地极长度
 Length of wires that are not routed in the panel layout	未在安装板布局中布线的导线长度
@@ -3263,6 +3264,7 @@ The key {} cannot be written in a format.	键 {} 无法写入格式。
 The labeling scheme comes from the standard {}: copy it to change it	标记方案来自标准 {}：复制后才能更改
 The largest closed outline of a DXF or DWG drawing becomes the cutout	DXF 或 DWG 图纸中最大的封闭轮廓成为开孔
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	上次保存失败：{}。您的更改未保存到项目服务器；自动保存将重试。
+The length entered stays: planning the routes does not write over it	保留输入的长度：规划路径时不会覆盖
 The level whose rooms the lighting view shows, or all levels beside each other	照明视图显示其房间的楼层，或并排显示所有楼层
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	按结构分组的页的层级：导航器、PDF 书签、目录和排序。没有层级时，页按其完整标识分组。
 The library in {} was read. It is shown once the open dialog is closed	已读取 {} 中的库。关闭当前打开的对话框后将显示它
@@ -4215,5 +4217,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 管材 / 管道列表
 🔎 Data portal	🔎 数据门户
 🗄 Parts database	🗄 部件数据库
-Length known	长度已知
-The length entered stays: planning the routes does not write over it	保留输入的长度：规划路径时不会覆盖

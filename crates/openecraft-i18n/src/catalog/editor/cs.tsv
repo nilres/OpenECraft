@@ -1625,6 +1625,7 @@ Left out when it is empty in every row	Vynechán, je-li prázdný v každém ř�
 Legend plates (door devices)	Popisné štítky (přístroje ve dveřích)
 Length from the node to the device	Délka od uzlu k přístroji
 Length inside an enclosure	Délka uvnitř skříně
+Length known	Délka známá
 Length of a shield pigtail where there is no shield clamp	Délka pigtailu stínění tam, kde není svorka stínění
 Length of the rod	Délka zemniče
 Length of wires that are not routed in the panel layout	Délka vodičů, které nejsou vedeny v rozvržení rozváděče
@@ -3370,6 +3371,7 @@ The key {} cannot be written in a format.	Klíč {} nelze zapsat do formátu.
 The labeling scheme comes from the standard {}: copy it to change it	Schéma popisování pochází z normy {}: chcete-li je změnit, zkopírujte je
 The largest closed outline of a DXF or DWG drawing becomes the cutout	Největší uzavřený obrys výkresu DXF nebo DWG se stane výřezem
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Poslední uložení se nezdařilo: {}. Vaše změny nejsou uloženy na projektovém serveru; automatické ukládání to zkusí znovu.
+The length entered stays: planning the routes does not write over it	Zadaná délka zůstává: plánování tras ji nepřepíše
 The level whose rooms the lighting view shows, or all levels beside each other	Podlaží, jehož místnosti zobrazení osvětlení ukazuje, nebo všechna podlaží vedle sebe
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Úrovně stránek seskupených podle struktury: navigátor, záložky PDF, obsah a řazení. Bez úrovní se stránky seskupují podle celého označení.
 The library in {} was read. It is shown once the open dialog is closed	Knihovna v {} byla načtena. Zobrazí se po zavření otevřeného dialogu
@@ -4352,5 +4354,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Seznam trubek / potrubí
 🔎 Data portal	🔎 Datový portál
 🗄 Parts database	🗄 Databáze artiklů
-Length known	Délka známá
-The length entered stays: planning the routes does not write over it	Zadaná délka zůstává: plánování tras ji nepřepíše

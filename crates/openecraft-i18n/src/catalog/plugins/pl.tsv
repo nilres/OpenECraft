@@ -1605,6 +1605,7 @@ The key of the item; to unpin also the ID of the pin, as list_library_items give
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Klucz projektu w rejestrze tego komputera, pod którym zapisywane są porzucone numery (domyślnie: projekt, do którego należy identyfikator komputera)
 The kind of the item, e.g. part, symbol or title_block	Rodzaj elementu, np. part, symbol lub title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Schemat oznaczania {} jest wybrany do eksportu oznaczeń: po tej zmianie nie miałaby go żadna norma projektu
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Długość jest znana, np. gotowego kabla: planowanie tras jej nie nadpisuje
 The length must not be negative	Długość nie może być ujemna
 The lengths for one, two and three holding tabs must not fall	Długości dla jednego, dwóch i trzech mostków podtrzymujących nie mogą maleć
 The library items of the project with their IDs and content hashes	Elementy biblioteki projektu z ich identyfikatorami i skrótami zawartości
@@ -1973,4 +1974,3 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {}: part {} is discontinued	{}: artykuł {} jest wycofany
 {}: part {} is discontinued, successor {}	{}: artykuł {} jest wycofany, następca {}
 {}: the program to run is missing	{}: brak programu do uruchomienia
-The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Długość jest znana, np. gotowego kabla: planowanie tras jej nie nadpisuje

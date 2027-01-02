@@ -1625,6 +1625,7 @@ Left out when it is empty in every row	Omitida quando está vazia em todas as li
 Legend plates (door devices)	Plaquetas de identificação (dispositivos da porta)
 Length from the node to the device	Comprimento do nó até o dispositivo
 Length inside an enclosure	Comprimento dentro de um gabinete
+Length known	Comprimento conhecido
 Length of a shield pigtail where there is no shield clamp	Comprimento de um rabicho da blindagem onde não há braçadeira de blindagem
 Length of the rod	Comprimento da haste
 Length of wires that are not routed in the panel layout	Comprimento dos fios que não estão roteados no layout do painel
@@ -3370,6 +3371,7 @@ The key {} cannot be written in a format.	A chave {} não pode ser escrita em um
 The labeling scheme comes from the standard {}: copy it to change it	O esquema de etiquetagem vem da norma {}: copie-o para alterá-lo
 The largest closed outline of a DXF or DWG drawing becomes the cutout	O maior contorno fechado de um desenho DXF ou DWG passa a ser o recorte
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	O último salvamento falhou: {}. As suas alterações não estão salvas no servidor de projetos; o salvamento automático tenta novamente.
+The length entered stays: planning the routes does not write over it	O comprimento informado é mantido: o planejamento dos percursos não o sobrescreve
 The level whose rooms the lighting view shows, or all levels beside each other	O nível cujas salas a vista de iluminação mostra, ou todos os níveis lado a lado
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Os níveis das páginas agrupadas por estrutura: navegador, marcadores PDF, sumário e ordenação. Sem níveis, as páginas são agrupadas por sua designação completa.
 The library in {} was read. It is shown once the open dialog is closed	A biblioteca em {} foi lida. Será mostrada quando a caixa de diálogo aberta for fechada
@@ -4352,5 +4354,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista de tubos / tubulações
 🔎 Data portal	🔎 Portal de dados
 🗄 Parts database	🗄 Banco de dados de peças
-Length known	Comprimento conhecido
-The length entered stays: planning the routes does not write over it	O comprimento informado é mantido: o planejamento dos percursos não o sobrescreve

@@ -1687,6 +1687,7 @@ Legend plates	Etiket plakaları
 Legend plates (door devices)	Tanıtım plakaları (kapı cihazları)
 Length from the node to the device	Düğümden cihaza uzunluk
 Length inside an enclosure	Pano içi uzunluk
+Length known	Uzunluk biliniyor
 Length of a shield pigtail where there is no shield clamp	Ekran kelepçesi olmayan yerlerde ekran pigtail uzunluğu
 Length of the arrows or strokes on the page; arrows that do not fit stand outside	Okların veya çizgilerin sayfadaki uzunluğu; sığmayan oklar dışarıda durur
 Length of the rod	Kazığın uzunluğu
@@ -3483,6 +3484,7 @@ The labels under the devices with their property Legend plate text	Cihazların a
 The largest closed outline of a DXF or DWG drawing becomes the cutout	Bir DXF veya DWG çiziminin en büyük kapalı dış hattı kesim olur
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Son kayıt başarısız oldu: {}. Değişiklikleriniz proje sunucusuna kaydedilmedi; otomatik kayıt yeniden dener.
 The legend of the numbers stands at the right edge again	Numaraların lejantı yeniden sağ kenarda durur
+The length entered stays: planning the routes does not write over it	Girilen uzunluk korunur: güzergâhların planlanması üzerine yazmaz
 The level whose rooms the lighting view shows, or all levels beside each other	Aydınlatma görünümünün odalarını gösterdiği seviye veya tüm seviyeler yan yana
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Yapıya göre gruplanmış sayfaların seviyeleri: gezgin, PDF yer işaretleri, içindekiler ve sıralama. Seviye yoksa sayfalar tam tanımlarına göre gruplanır.
 The library in {} was read. It is shown once the open dialog is closed	{} içindeki kitaplık okundu. Açık iletişim kutusu kapatılınca gösterilir
@@ -4492,5 +4494,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Tüp / boru listesi
 🔎 Data portal	🔎 Veri portalı
 🗄 Parts database	🗄 Parça veritabanı
-Length known	Uzunluk biliniyor
-The length entered stays: planning the routes does not write over it	Girilen uzunluk korunur: güzergâhların planlanması üzerine yazmaz

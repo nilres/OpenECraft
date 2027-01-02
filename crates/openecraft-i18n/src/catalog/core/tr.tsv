@@ -283,6 +283,8 @@ Cable {} has several shields: give the id of one	{} kablosunun birden çok ekran
 Cable {} is a {} cable on a {} connection	Kablo {0}, bir {2} bağlantısında {1} kablosu
 Cable {} is used for {} bus connections	Kablo {}, {} bus bağlantısı için kullanılıyor
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	{0} kablosu {1} mm bükülme yarıçapı gerektiriyor, {2} enerji zincirinde {3} mm var
+Cable {}: its length is marked as known, but none is entered	Kablo {}: uzunluğu biliniyor olarak işaretli, ancak girilmemiş
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Kablo {}: bilinen {} m uzunluk, planlanan güzergâhın {} m uzunluğundan kısa
 Cables and wire numbers	Kablolar ve tel numaraları
 Cam profile switch NC	Profil kam şalteri NK
 Cam profile switch NO	Profil kam şalteri NA
@@ -2945,6 +2947,7 @@ rerouted (frozen route no longer possible)	yeniden yönlendirildi (dondurulmuş 
 resolved	çözüldü
 return	dönüş
 routed	yönlendirildi
+routed, known length of {} m stays	döşendi, bilinen {} m uzunluk korunur
 section {}	bölüm {}
 shield clamp ({} mm away)	ekran kelepçesi ({} mm uzakta)
 silver	gümüş
@@ -3396,6 +3399,3 @@ yellow	sarı
 {}{} is {} mm off its position (tolerance {} mm)	{}{} konumundan {} mm sapıyor (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ uzunluk varsayıldı: konnektörün hiçbir telinin uzunluğu yok
 Ø{} has two exceptions	Ø{} için iki istisna var
-Cable {}: its length is marked as known, but none is entered	Kablo {}: uzunluğu biliniyor olarak işaretli, ancak girilmemiş
-Cable {}: the known length of {} m is shorter than the {} m of its planned route	Kablo {}: bilinen {} m uzunluk, planlanan güzergâhın {} m uzunluğundan kısa
-routed, known length of {} m stays	döşendi, bilinen {} m uzunluk korunur

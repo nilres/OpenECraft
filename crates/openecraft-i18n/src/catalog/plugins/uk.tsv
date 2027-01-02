@@ -1603,6 +1603,7 @@ The key of the item; to unpin also the ID of the pin, as list_library_items give
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Ключ проєкту в записі цього комп'ютера, під яким позначаються віддані номери (типово: проєкт, якому належить ID комп'ютера)
 The kind of the item, e.g. part, symbol or title_block	Вид елемента, наприклад part, symbol або title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Схему маркування {} вибрано для експорту маркування: після цієї зміни її не матиме жоден стандарт проєкту
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Довжина відома, наприклад у готового кабелю: планування трас її не перезаписує
 The length must not be negative	Довжина не може бути від'ємною
 The lengths for one, two and three holding tabs must not fall	Довжини для однієї, двох і трьох утримувальних перемичок не повинні зменшуватися
 The library items of the project with their IDs and content hashes	Елементи бібліотеки проєкту з їхніми ID та хешами вмісту
@@ -1969,4 +1970,3 @@ z of the foot of the rod in the floor plan of the building, mm	z основи с
 {}: part {} is discontinued	{}: виріб {} знято з виробництва
 {}: part {} is discontinued, successor {}	{}: виріб {} знято з виробництва, наступник {}
 {}: the program to run is missing	{}: відсутня програма для запуску
-The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Довжина відома, наприклад у готового кабелю: планування трас її не перезаписує

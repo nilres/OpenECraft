@@ -1627,6 +1627,7 @@ Left out when it is empty in every row	Kimarad, ha minden sorban üres
 Legend plates (door devices)	Feliratos táblák (ajtókészülékek)
 Length from the node to the device	Hossz a csomóponttól a készülékig
 Length inside an enclosure	Hossz a szekrényen belül
+Length known	Hossz ismert
 Length of a shield pigtail where there is no shield clamp	Az árnyékolás-pigtail hossza ott, ahol nincs árnyékolásbilincs
 Length of the rod	A rúdföldelő hossza
 Length of wires that are not routed in the panel layout	A szekrényelrendezésben nem vezetett vezetékek hossza
@@ -3375,6 +3376,7 @@ The key {} cannot be written in a format.	A(z) {} kulcs nem írható formátumba
 The labeling scheme comes from the standard {}: copy it to change it	A feliratozási séma a(z) {} szabványból származik: a módosításhoz másolja le
 The largest closed outline of a DXF or DWG drawing becomes the cutout	Egy DXF- vagy DWG-rajz legnagyobb zárt körvonala lesz a kivágás
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Az utolsó mentés sikertelen volt: {}. A módosításai nincsenek mentve a projektszerverre; az automatikus mentés újra megpróbálja.
+The length entered stays: planning the routes does not write over it	A megadott hossz megmarad: az útvonalak tervezése nem írja felül
 The level whose rooms the lighting view shows, or all levels beside each other	A szint, amelynek helyiségeit a világítási nézet mutatja, vagy az összes szint egymás mellett
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	A struktúra szerint csoportosított oldalak szintjei: navigátor, PDF-könyvjelzők, tartalomjegyzék és rendezés. Szintek nélkül az oldalak a teljes jelölésük szerint csoportosulnak.
 The library in {} was read. It is shown once the open dialog is closed	A(z) {} helyen lévő könyvtár beolvasása kész. A nyitott párbeszédablak bezárása után jelenik meg
@@ -4357,5 +4359,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Cső- / tömlőanyag-lista
 🔎 Data portal	🔎 Adatportál
 🗄 Parts database	🗄 Alkatrész-adatbázis
-Length known	Hossz ismert
-The length entered stays: planning the routes does not write over it	A megadott hossz megmarad: az útvonalak tervezése nem írja felül

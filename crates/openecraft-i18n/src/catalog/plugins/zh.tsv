@@ -1581,6 +1581,7 @@ The items would leave the page	这些元素将移出页面
 The key of the item; to unpin also the ID of the pin, as list_library_items gives it	项的键；取消固定时也可以是固定的 ID，如 list_library_items 所给出
 The kind of the item, e.g. part, symbol or title_block	项的类型，例如 part、symbol 或 title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	标记方案 {} 已选用于导出标记：此更改后项目的任何标准都不再有它
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	长度已知，例如预制电缆：规划路径时不会覆盖
 The length must not be negative	长度不能为负数
 The lengths for one, two and three holding tabs must not fall	一个、两个和三个连接点的长度不能依次减小
 The library items of the project with their IDs and content hashes	项目的库条目及其 ID 和内容散列
@@ -1943,4 +1944,3 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {}: part {} is discontinued	{}：部件 {} 已停产
 {}: part {} is discontinued, successor {}	{}：部件 {} 已停产，后续产品 {}
 {}: the program to run is missing	{}：缺少要运行的程序
-The length is known, e.g. of a ready-made cable: planning the routes does not write over it	长度已知，例如预制电缆：规划路径时不会覆盖

@@ -283,6 +283,8 @@ Cable {} has several shields: give the id of one	O cabo {} tem várias blindagen
 Cable {} is a {} cable on a {} connection	O cabo {} é um cabo {} em uma conexão {}
 Cable {} is used for {} bus connections	O cabo {} é usado para {} conexões de barramento
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	O cabo {} precisa de um raio de curvatura de {} mm, a esteira porta-cabos {} tem {} mm
+Cable {}: its length is marked as known, but none is entered	Cabo {}: o comprimento está marcado como conhecido, mas nenhum foi informado
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Cabo {}: o comprimento conhecido de {} m é menor que os {} m do seu percurso planejado
 Cables and wire numbers	Cabos e números de fio
 Cam profile switch NC	Chave de came de perfil NF
 Cam profile switch NO	Chave de came de perfil NA
@@ -2939,6 +2941,7 @@ rerouted (frozen route no longer possible)	roteado novamente (a rota congelada n
 resolved	resolvido
 return	retorno
 routed	roteado
+routed, known length of {} m stays	roteado, o comprimento conhecido de {} m é mantido
 section {}	seção {}
 shield clamp ({} mm away)	braçadeira de blindagem (a {} mm)
 silver	prateado
@@ -3386,6 +3389,3 @@ yellow	amarelo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} está deslocado {} mm de sua posição (tolerância {} mm)
 ~ length assumed: no wire of the connector has a length	~ comprimento presumido: nenhum fio do conector tem comprimento
 Ø{} has two exceptions	Ø{} tem duas exceções
-Cable {}: its length is marked as known, but none is entered	Cabo {}: o comprimento está marcado como conhecido, mas nenhum foi informado
-Cable {}: the known length of {} m is shorter than the {} m of its planned route	Cabo {}: o comprimento conhecido de {} m é menor que os {} m do seu percurso planejado
-routed, known length of {} m stays	roteado, o comprimento conhecido de {} m é mantido

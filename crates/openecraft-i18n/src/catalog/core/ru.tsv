@@ -281,6 +281,8 @@ Cable {} has several shields: give the id of one	У кабеля {} нескол
 Cable {} is a {} cable on a {} connection	Кабель {} – кабель {} на соединении {}
 Cable {} is used for {} bus connections	Кабель {} используется для нескольких шинных соединений ({})
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Кабелю {} требуется радиус изгиба {} мм, у кабельной цепи {} – {} мм
+Cable {}: its length is marked as known, but none is entered	Кабель {}: длина отмечена как известная, но не указана
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Кабель {}: известная длина {} м меньше {} м его запланированной трассы
 Cables and wire numbers	Кабели и номера проводов
 Cam profile switch NC	Выключатель с профильным кулачком, размыкающий контакт
 Cam profile switch NO	Выключатель с профильным кулачком, замыкающий контакт
@@ -2932,6 +2934,7 @@ rerouted (frozen route no longer possible)	проложено заново (за
 resolved	решено
 return	возврат
 routed	проложено
+routed, known length of {} m stays	проложен, известная длина {} м сохраняется
 section {}	раздел {}
 shield clamp ({} mm away)	экранный зажим ({} мм)
 silver	серебристый
@@ -3376,6 +3379,3 @@ yellow	жёлтый
 {}{} is {} mm off its position (tolerance {} mm)	{}{} смещён на {} мм от своего положения (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ длина принята условно: ни у одного провода разъёма нет длины
 Ø{} has two exceptions	Для Ø{} задано два исключения
-Cable {}: its length is marked as known, but none is entered	Кабель {}: длина отмечена как известная, но не указана
-Cable {}: the known length of {} m is shorter than the {} m of its planned route	Кабель {}: известная длина {} м меньше {} м его запланированной трассы
-routed, known length of {} m stays	проложен, известная длина {} м сохраняется

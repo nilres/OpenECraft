@@ -1604,6 +1604,7 @@ The key of the item; to unpin also the ID of the pin, as list_library_items give
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Klíč projektu v záznamu tohoto počítače, pod kterým se zapisují opuštěná čísla (výchozí: projekt, ke kterému patří ID počítače)
 The kind of the item, e.g. part, symbol or title_block	Druh položky, např. part, symbol nebo title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Schéma popisování {} je vybráno pro export značení: po této změně by je neměla žádná norma projektu
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Délka je známá, např. u hotového kabelu: plánování tras ji nepřepíše
 The length must not be negative	Délka nesmí být záporná
 The lengths for one, two and three holding tabs must not fall	Délky pro jeden, dva a tři přídržné můstky se nesmějí zmenšovat
 The library items of the project with their IDs and content hashes	Položky knihovny projektu s jejich ID a hashi obsahu
@@ -1970,4 +1971,3 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {}: part {} is discontinued	{}: výroba artiklu {} je ukončena
 {}: part {} is discontinued, successor {}	{}: výroba artiklu {} je ukončena, nástupce {}
 {}: the program to run is missing	{}: chybí program ke spuštění
-The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Délka je známá, např. u hotového kabelu: plánování tras ji nepřepíše

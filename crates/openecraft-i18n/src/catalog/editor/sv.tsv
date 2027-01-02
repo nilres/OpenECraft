@@ -1626,6 +1626,7 @@ Left out when it is empty in every row	Utelämnas när den är tom i varje rad
 Legend plates (door devices)	Märkskyltar (dörrapparater)
 Length from the node to the device	Längd från noden till apparaten
 Length inside an enclosure	Längd inne i en kapsling
+Length known	Längden känd
 Length of a shield pigtail where there is no shield clamp	Längd på en skärm-pigtail där det inte finns någon skärmklämma
 Length of the rod	Spettets längd
 Length of wires that are not routed in the panel layout	Längd på ledningar som inte är dragna i skåplayouten
@@ -3374,6 +3375,7 @@ The key {} cannot be written in a format.	Nyckeln {} kan inte skrivas i ett form
 The labeling scheme comes from the standard {}: copy it to change it	Märkningsschemat kommer från standarden {}: kopiera det för att ändra det
 The largest closed outline of a DXF or DWG drawing becomes the cutout	Den största slutna konturen i en DXF- eller DWG-ritning blir urtaget
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Den senaste sparningen misslyckades: {}. Dina ändringar är inte sparade på projektservern; den automatiska sparningen försöker igen.
+The length entered stays: planning the routes does not write over it	Den angivna längden behålls: planeringen av vägarna skriver inte över den
 The level whose rooms the lighting view shows, or all levels beside each other	Nivån vars rum belysningsvyn visar, eller alla nivåer bredvid varandra
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Nivåerna för sidorna grupperade efter struktur: navigator, PDF-bokmärken, innehållsförteckning och sortering. Utan nivåer grupperas sidorna efter hela sin beteckning.
 The library in {} was read. It is shown once the open dialog is closed	Biblioteket i {} har lästs. Det visas när den öppna dialogrutan har stängts
@@ -4356,5 +4358,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rör- / slanglista
 🔎 Data portal	🔎 Dataportal
 🗄 Parts database	🗄 Artikeldatabas
-Length known	Längden känd
-The length entered stays: planning the routes does not write over it	Den angivna längden behålls: planeringen av vägarna skriver inte över den

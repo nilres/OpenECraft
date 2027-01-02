@@ -1624,6 +1624,7 @@ Left out when it is empty in every row	Опускается, если пуст �
 Legend plates (door devices)	Шильдики (устройства на двери)
 Length from the node to the device	Длина от узла до устройства
 Length inside an enclosure	Длина внутри корпуса
+Length known	Длина известна
 Length of a shield pigtail where there is no shield clamp	Длина косички экрана там, где нет экранного зажима
 Length of the rod	Длина заземлителя
 Length of wires that are not routed in the panel layout	Длина проводов, не проложенных в компоновке шкафа
@@ -3369,6 +3370,7 @@ The key {} cannot be written in a format.	Ключ {} нельзя записа�
 The labeling scheme comes from the standard {}: copy it to change it	Схема маркировки взята из стандарта {}: чтобы изменить, скопируйте её
 The largest closed outline of a DXF or DWG drawing becomes the cutout	Самый большой замкнутый контур чертежа DXF или DWG становится вырезом
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Последнее сохранение не удалось: {}. Ваши изменения не сохранены на сервере проектов; автоматическое сохранение повторит попытку.
+The length entered stays: planning the routes does not write over it	Введённая длина сохраняется: планирование трасс её не перезаписывает
 The level whose rooms the lighting view shows, or all levels beside each other	Уровень, помещения которого показывает вид освещения, или все уровни рядом
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Уровни листов, сгруппированных по структуре: навигатор, закладки PDF, содержание и сортировка. Без уровней листы группируются по полному обозначению.
 The library in {} was read. It is shown once the open dialog is closed	Библиотека в {} прочитана. Она появится после закрытия открытого диалога
@@ -4351,5 +4353,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Список труб / трубок
 🔎 Data portal	🔎 Портал данных
 🗄 Parts database	🗄 База данных изделий
-Length known	Длина известна
-The length entered stays: planning the routes does not write over it	Введённая длина сохраняется: планирование трасс её не перезаписывает

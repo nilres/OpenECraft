@@ -1681,6 +1681,7 @@ The key of the item; to unpin also the ID of the pin, as list_library_items give
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Bırakılan numaraların kaydedildiği, bu bilgisayarın kaydındaki proje anahtarı (varsayılan: bilgisayar kimliğinin ait olduğu proje)
 The kind of the item, e.g. part, symbol or title_block	Öğenin türü, örn. part, symbol veya title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	Etiketleme şeması {} işaretlemenin dışa aktarımı için seçili: bu değişiklikten sonra projenin hiçbir standardında bulunmaz
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Uzunluk biliniyor, örn. hazır bir kabloda: güzergâhların planlanması üzerine yazmaz
 The length must not be negative	Uzunluk negatif olamaz
 The lengths for one, two and three holding tabs must not fall	Bir, iki ve üç tutma köprüsü için uzunluklar azalmamalıdır
 The library items of the project with their IDs and content hashes	Projenin kütüphane öğeleri, kimlikleri ve içerik özetleriyle
@@ -2060,4 +2061,3 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {}: part {} is discontinued	{}: {} parçasının üretimi durduruldu
 {}: part {} is discontinued, successor {}	{}: {} parçasının üretimi durduruldu, halefi {}
 {}: the program to run is missing	{}: çalıştırılacak program eksik
-The length is known, e.g. of a ready-made cable: planning the routes does not write over it	Uzunluk biliniyor, örn. hazır bir kabloda: güzergâhların planlanması üzerine yazmaz

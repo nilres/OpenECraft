@@ -261,6 +261,8 @@ Cable {} has several shields: give the id of one	ケーブル {} には複数の
 Cable {} is a {} cable on a {} connection	ケーブル {} は {} ケーブルですが、{} 接続に使用されています
 Cable {} is used for {} bus connections	ケーブル {} が {} 件のバス接続に使用されています
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	ケーブル {} には曲げ半径 {} mm が必要ですが、ケーブルキャリア {} は {} mm です
+Cable {}: its length is marked as known, but none is entered	ケーブル {}: 長さは既知に設定されていますが、入力されていません
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	ケーブル {}: 既知の長さ {} m は計画された経路の {} m より短いです
 Cables and wire numbers	ケーブルと電線番号
 Cam profile switch NC	カムプロファイルスイッチ b接点
 Cam profile switch NO	カムプロファイルスイッチ a接点
@@ -2826,6 +2828,7 @@ rerouted (frozen route no longer possible)	再配線 (固定されたルート�
 resolved	解決済み
 return	戻り
 routed	配線済み
+routed, known length of {} m stays	配線済み、既知の長さ {} m を保持
 section {}	セクション {}
 shield clamp ({} mm away)	シールドクランプ ({} mm 先)
 silver	銀
@@ -3250,6 +3253,3 @@ yellow	黄
 {}{} is {} mm off its position (tolerance {} mm)	{}{} は位置から {} mm ずれています (許容差 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 長さは推定値: コネクターのどの電線にも長さがありません
 Ø{} has two exceptions	Ø{} の例外が 2 つあります
-Cable {}: its length is marked as known, but none is entered	ケーブル {}: 長さは既知に設定されていますが、入力されていません
-Cable {}: the known length of {} m is shorter than the {} m of its planned route	ケーブル {}: 既知の長さ {} m は計画された経路の {} m より短いです
-routed, known length of {} m stays	配線済み、既知の長さ {} m を保持

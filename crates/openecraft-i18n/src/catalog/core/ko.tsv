@@ -262,6 +262,8 @@ Cable {} has several shields: give the id of one	케이블 {}에 실드가 여�
 Cable {} is a {} cable on a {} connection	케이블 {0}은(는) {2} 연결에 사용된 {1} 케이블입니다
 Cable {} is used for {} bus connections	케이블 {0}이(가) 버스 연결 {1}개에 사용됨
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	케이블 {}에는 {} mm의 굽힘 반경이 필요하지만 케이블 체인 {}은(는) {} mm입니다
+Cable {}: its length is marked as known, but none is entered	케이블 {}: 길이가 알려진 것으로 표시되었지만 입력되지 않았습니다
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	케이블 {}: 알려진 길이 {} m가 계획된 경로의 {} m보다 짧습니다
 Cables and wire numbers	케이블 및 전선 번호
 Cam profile switch NC	캠 프로파일 스위치 b접점
 Cam profile switch NO	캠 프로파일 스위치 a접점
@@ -2807,6 +2809,7 @@ rerouted (frozen route no longer possible)	경로 재지정됨(고정된 경로�
 resolved	해결됨
 return	리턴
 routed	배선 경로 지정됨
+routed, known length of {} m stays	배선됨, 알려진 길이 {} m 유지
 section {}	구역 {}
 shield clamp ({} mm away)	차폐 클램프({} mm 떨어짐)
 silver	은색
@@ -3230,6 +3233,3 @@ yellow	노랑
 {}{} is {} mm off its position (tolerance {} mm)	{}{}이(가) 위치에서 {} mm 벗어났습니다(허용 오차 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 길이 가정됨: 커넥터의 어떤 전선에도 길이가 없습니다
 Ø{} has two exceptions	Ø{}에 예외가 두 개 있습니다
-Cable {}: its length is marked as known, but none is entered	케이블 {}: 길이가 알려진 것으로 표시되었지만 입력되지 않았습니다
-Cable {}: the known length of {} m is shorter than the {} m of its planned route	케이블 {}: 알려진 길이 {} m가 계획된 경로의 {} m보다 짧습니다
-routed, known length of {} m stays	배선됨, 알려진 길이 {} m 유지

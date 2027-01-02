@@ -504,6 +504,8 @@ Cable {} is used for {} bus connections	Kabel {} wird für {} Busverbindungen ve
 Cable {} is {} mm thick, the slots of the cable duct it runs through are {} mm wide: strip its sheath in the duct, or break fingers out.	Das Kabel {} ist {} mm dick, die Schlitze des Kabelkanals, durch die es läuft, sind {} mm breit: im Kanal abmanteln oder Finger ausbrechen.	Le câble {} a {} mm d'épaisseur, les fentes de la goulotte qu'il traverse ont {} mm de large : dégainez-le dans la goulotte ou cassez des doigts.	El cable {} tiene {} mm de grosor y las ranuras de la canaleta por las que pasa {} mm de ancho: quite la cubierta en la canaleta o rompa lengüetas.
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} braucht einen Biegeradius von {} mm, Energiekette {} hat {} mm	Le câble {} nécessite un rayon de courbure de {} mm, la chaîne {} a {} mm	El cable {} necesita un radio de curvatura de {} mm, la cadena {} tiene {} mm
 Cable {}: its cores to {} are not laid, the devices are not in the enclosure its sheath ends in	Kabel {}: Die Adern zu {} sind nicht verlegt, die Geräte sind nicht in dem Gehäuse, in dem der Mantel endet	Câble {} : ses conducteurs vers {} ne sont pas posés, les appareils ne sont pas dans l'enveloppe où finit sa gaine	Cable {}: sus conductores hacia {} no están tendidos, los aparatos no están en el armario donde termina su cubierta
+Cable {}: its length is marked as known, but none is entered	Kabel {}: Die Länge ist als bekannt markiert, aber keine eingetragen	Câble {} : sa longueur est marquée comme connue, mais aucune n'est saisie	Cable {}: su longitud está marcada como conocida, pero no se ha introducido ninguna
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Kabel {}: Die bekannte Länge von {} m ist kürzer als die {} m seines geplanten Wegs	Câble {} : la longueur connue de {} m est inférieure aux {} m de son cheminement planifié	Cable {}: la longitud conocida de {} m es menor que los {} m de su recorrido planificado
 Cables and wire numbers	Kabel und Leitungsnummern	Câbles et numéros de fils	Cables y números de hilo
 Cables, harnesses and enclosures	Kabel, Kabelbäume und Gehäuse	Câbles, faisceaux et enveloppes	Cables, mazos y envolventes
 Calculation, IEC/TR 60890 (10.10.4.3)	Berechnung, IEC/TR 60890 (10.10.4.3)	Calcul, IEC/TR 60890 (10.10.4.3)	Cálculo, IEC/TR 60890 (10.10.4.3)
@@ -4401,6 +4403,7 @@ rerouted (frozen route no longer possible)	neu verlegt (eingefrorene Verlegung n
 resolved	erledigt	résolu	resuelto
 return	Rücklauf	retour	retorno
 routed	verlegt	routé	tendido
+routed, known length of {} m stays	verlegt, bekannte Länge von {} m bleibt	routé, la longueur connue de {} m reste	tendido, se conserva la longitud conocida de {} m
 routing path {} ({})	Verlegeweg {} ({})	chemin de routage {} ({})	ruta de tendido {} ({})
 section at {} = {} mm	Schnitt bei {} = {} mm	coupe à {} = {} mm	corte en {} = {} mm
 section {}	Abschnitt {}	section {}	sección {}
@@ -5336,6 +5339,3 @@ yellow	gelb	jaune	amarillo
 Δt0.5 (K)	Δt0,5 (K)	Δt0,5 (K)	Δt0,5 (K)
 Δt1.0 (K)	Δt1,0 (K)	Δt1,0 (K)	Δt1,0 (K)
 … {} more rows: Page properties › Continue on following pages	… {} weitere Zeilen: Seiteneigenschaften › Auf Folgeseiten fortsetzen	… {} lignes de plus : Propriétés de la page › Continuer sur les pages suivantes	… {} filas más: Propiedades de la página › Continuar en las páginas siguientes
-Cable {}: its length is marked as known, but none is entered	Kabel {}: Die Länge ist als bekannt markiert, aber keine eingetragen	Câble {} : sa longueur est marquée comme connue, mais aucune n'est saisie	Cable {}: su longitud está marcada como conocida, pero no se ha introducido ninguna
-Cable {}: the known length of {} m is shorter than the {} m of its planned route	Kabel {}: Die bekannte Länge von {} m ist kürzer als die {} m seines geplanten Wegs	Câble {} : la longueur connue de {} m est inférieure aux {} m de son cheminement planifié	Cable {}: la longitud conocida de {} m es menor que los {} m de su recorrido planificado
-routed, known length of {} m stays	verlegt, bekannte Länge von {} m bleibt	routé, la longueur connue de {} m reste	tendido, se conserva la longitud conocida de {} m

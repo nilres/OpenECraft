@@ -284,6 +284,8 @@ Cable {} has several shields: give the id of one	Il cavo {} ha più schermi: ind
 Cable {} is a {} cable on a {} connection	Il cavo {} è un cavo {} su un collegamento {}
 Cable {} is used for {} bus connections	Il cavo {} è usato per {} collegamenti bus
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Il cavo {} richiede un raggio di curvatura di {} mm, la catena portacavi {} ha {} mm
+Cable {}: its length is marked as known, but none is entered	Cavo {}: la lunghezza è contrassegnata come nota, ma non ne è inserita nessuna
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Cavo {}: la lunghezza nota di {} m è inferiore ai {} m del suo percorso pianificato
 Cables and wire numbers	Cavi e numeri conduttore
 Cam profile switch NC	Interruttore a profilo di camma NC
 Cam profile switch NO	Interruttore a profilo di camma NA
@@ -2941,6 +2943,7 @@ rerouted (frozen route no longer possible)	reinstradato (percorso congelato non 
 resolved	risolto
 return	ritorno
 routed	instradato
+routed, known length of {} m stays	posato, la lunghezza nota di {} m resta
 section {}	sezione {}
 shield clamp ({} mm away)	fascetta di schermatura (a {} mm)
 silver	argento
@@ -3388,6 +3391,3 @@ yellow	giallo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} si discosta di {} mm dalla sua posizione (tolleranza {} mm)
 ~ length assumed: no wire of the connector has a length	~ lunghezza ipotizzata: nessun conduttore del connettore ha una lunghezza
 Ø{} has two exceptions	Ø{} ha due eccezioni
-Cable {}: its length is marked as known, but none is entered	Cavo {}: la lunghezza è contrassegnata come nota, ma non ne è inserita nessuna
-Cable {}: the known length of {} m is shorter than the {} m of its planned route	Cavo {}: la lunghezza nota di {} m è inferiore ai {} m del suo percorso pianificato
-routed, known length of {} m stays	posato, la lunghezza nota di {} m resta

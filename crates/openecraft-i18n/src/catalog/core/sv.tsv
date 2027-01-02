@@ -284,6 +284,8 @@ Cable {} has several shields: give the id of one	Kabel {} har flera skärmar: an
 Cable {} is a {} cable on a {} connection	Kabel {} är en {}-kabel på en {}-anslutning
 Cable {} is used for {} bus connections	Kabel {} används för {} bussanslutningar
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} behöver en böjradie på {} mm, släpkedja {} har {} mm
+Cable {}: its length is marked as known, but none is entered	Kabel {}: längden är markerad som känd, men ingen är angiven
+Cable {}: the known length of {} m is shorter than the {} m of its planned route	Kabel {}: den kända längden {} m är kortare än de {} m som den planerade vägen kräver
 Cables and wire numbers	Kablar och ledningsnummer
 Cam profile switch NC	Kurvbrytare, brytande
 Cam profile switch NO	Kurvbrytare, slutande
@@ -2937,6 +2939,7 @@ rerouted (frozen route no longer possible)	omdragen (fryst dragning inte längre
 resolved	löst
 return	retur
 routed	dragen
+routed, known length of {} m stays	förlagd, känd längd {} m behålls
 section {}	avsnitt {}
 shield clamp ({} mm away)	skärmklämma ({} mm bort)
 silver	silver
@@ -3384,6 +3387,3 @@ yellow	gul
 {}{} is {} mm off its position (tolerance {} mm)	{}{} avviker {} mm från sin position (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ längd antagen: ingen ledning i kontaktdonet har en längd
 Ø{} has two exceptions	Ø{} har två undantag
-Cable {}: its length is marked as known, but none is entered	Kabel {}: längden är markerad som känd, men ingen är angiven
-Cable {}: the known length of {} m is shorter than the {} m of its planned route	Kabel {}: den kända längden {} m är kortare än de {} m som den planerade vägen kräver
-routed, known length of {} m stays	förlagd, känd längd {} m behålls

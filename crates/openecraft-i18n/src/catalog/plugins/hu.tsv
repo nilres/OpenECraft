@@ -1603,6 +1603,7 @@ The key of the item; to unpin also the ID of the pin, as list_library_items give
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	A projekt kulcsa a számítógép nyilvántartásában, amely alatt a feladott számokat rögzítik (alapértelmezés: a projekt, amelyhez a számítógép azonosítója tartozik)
 The kind of the item, e.g. part, symbol or title_block	Az elem fajtája, pl. part, symbol vagy title_block
 The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it	A(z) {} feliratozási séma van kiválasztva a jelölések exportálásához: a módosítás után a projekt egyik szabványában sem lenne meg
+The length is known, e.g. of a ready-made cable: planning the routes does not write over it	A hossz ismert, pl. egy készre szerelt kábelé: az útvonalak tervezése nem írja felül
 The length must not be negative	A hossz nem lehet negatív
 The lengths for one, two and three holding tabs must not fall	Az egy, két és három tartóhídhoz tartozó hosszak nem csökkenhetnek
 The library items of the project with their IDs and content hashes	A projekt könyvtárelemei azonosítóikkal és tartalom-hash-eikkel
@@ -1969,4 +1970,3 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {}: part {} is discontinued	{}: a(z) {} alkatrész megszűnt
 {}: part {} is discontinued, successor {}	{}: a(z) {} alkatrész megszűnt, utódja: {}
 {}: the program to run is missing	{}: hiányzik a futtatandó program
-The length is known, e.g. of a ready-made cable: planning the routes does not write over it	A hossz ismert, pl. egy készre szerelt kábelé: az útvonalak tervezése nem írja felül
