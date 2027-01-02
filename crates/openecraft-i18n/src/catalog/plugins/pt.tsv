@@ -579,8 +579,8 @@ How far below the middle of the line the shield is drawn, in mm	Distância abaix
 How far it hangs below the ceiling in mm (0: on the ceiling)	Quanto ela fica suspensa abaixo do teto em mm (0: no teto)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Quanto está abaixada a partir da borda superior da janela, 0 (levantada) a 1 (totalmente abaixada)
 How far right of the middle of the line the shield is drawn, in mm	Distância à direita do meio da linha em que a blindagem é desenhada, em mm
-How many terminals with these designations (1 without it)	Quantos bornes com estas designações (1 se não informado)
 How many are placed (1 by default); those that find no room are left out	Quantos são posicionados (padrão 1); os que não encontram espaço são omitidos
+How many terminals with these designations (1 without it)	Quantos bornes com estas designações (1 se não informado)
 Hyperlink (URL)	Hiperlink (URL)
 ID of the routing path	ID do caminho de roteamento
 IP address or bus address	Endereço IP ou endereço de barramento

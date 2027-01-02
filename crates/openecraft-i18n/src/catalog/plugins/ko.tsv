@@ -573,8 +573,8 @@ How far below the middle of the line the shield is drawn, in mm	차폐를 선의
 How far it hangs below the ceiling in mm (0: on the ceiling)	천장 아래로 매달린 정도(mm) (0: 천장에 붙음)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	창문 위쪽 가장자리에서 내려간 정도, 0(위) ~ 1(끝까지 아래)
 How far right of the middle of the line the shield is drawn, in mm	차폐를 선의 중앙에서 오른쪽으로 얼마나 떨어져 그릴지 (mm)
-How many terminals with these designations (1 without it)	이 명칭의 단자 수(지정하지 않으면 1)
 How many are placed (1 by default); those that find no room are left out	배치할 개수(기본값 1). 자리가 없는 것은 생략
+How many terminals with these designations (1 without it)	이 명칭의 단자 수(지정하지 않으면 1)
 Hyperlink (URL)	하이퍼링크(URL)
 ID of the routing path	배선 경로의 ID
 IP address or bus address	IP 주소 또는 버스 주소

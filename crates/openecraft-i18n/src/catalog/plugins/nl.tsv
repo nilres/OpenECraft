@@ -579,8 +579,8 @@ How far below the middle of the line the shield is drawn, in mm	Hoe ver onder he
 How far it hangs below the ceiling in mm (0: on the ceiling)	Hoe ver het onder het plafond hangt in mm (0: op het plafond)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Hoe ver het is neergelaten vanaf de bovenkant van het raam, 0 (omhoog) tot 1 (helemaal omlaag)
 How far right of the middle of the line the shield is drawn, in mm	Hoe ver rechts van het midden van de lijn de afscherming wordt getekend, in mm
-How many terminals with these designations (1 without it)	Hoeveel klemmen met deze aanduidingen (1 zonder opgave)
 How many are placed (1 by default); those that find no room are left out	Hoeveel er worden geplaatst (standaard 1); wat geen plaats vindt, vervalt
+How many terminals with these designations (1 without it)	Hoeveel klemmen met deze aanduidingen (1 zonder opgave)
 Hyperlink (URL)	Hyperlink (URL)
 ID of the routing path	ID van het routeringspad
 IP address or bus address	IP-adres of busadres

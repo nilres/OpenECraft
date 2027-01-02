@@ -578,8 +578,8 @@ How far below the middle of the line the shield is drawn, in mm	Cât de departe 
 How far it hangs below the ceiling in mm (0: on the ceiling)	Cât de jos este suspendat sub tavan, în mm (0: pe tavan)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Cât de mult este coborâtă de la muchia superioară a ferestrei, de la 0 (sus) la 1 (complet coborâtă)
 How far right of the middle of the line the shield is drawn, in mm	Cât de departe la dreapta mijlocului liniei se desenează ecranul, în mm
-How many terminals with these designations (1 without it)	Câte cleme cu aceste denumiri (1 dacă nu se indică)
 How many are placed (1 by default); those that find no room are left out	Câte se plasează (implicit 1); cele care nu au loc sunt omise
+How many terminals with these designations (1 without it)	Câte cleme cu aceste denumiri (1 dacă nu se indică)
 Hyperlink (URL)	Hyperlink (URL)
 ID of the routing path	ID-ul căii de pozare
 IP address or bus address	Adresă IP sau adresă de magistrală

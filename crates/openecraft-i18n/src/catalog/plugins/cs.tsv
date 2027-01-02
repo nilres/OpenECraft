@@ -579,8 +579,8 @@ How far below the middle of the line the shield is drawn, in mm	Jak daleko pod s
 How far it hangs below the ceiling in mm (0: on the ceiling)	Jak hluboko visí pod stropem v mm (0: na stropě)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Jak daleko je spuštěno od horní hrany okna, 0 (nahoře) až 1 (zcela dole)
 How far right of the middle of the line the shield is drawn, in mm	Jak daleko vpravo od středu čáry se kreslí stínění, v mm
-How many terminals with these designations (1 without it)	Kolik svorek s těmito označeními (bez zadání 1)
 How many are placed (1 by default); those that find no room are left out	Kolik se jich umístí (výchozí 1); ty, pro které není místo, se vynechají
+How many terminals with these designations (1 without it)	Kolik svorek s těmito označeními (bez zadání 1)
 Hyperlink (URL)	Hypertextový odkaz (URL)
 ID of the routing path	ID trasy vedení
 IP address or bus address	Adresa IP nebo adresa na sběrnici

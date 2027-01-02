@@ -573,8 +573,8 @@ How far below the middle of the line the shield is drawn, in mm	屏蔽到线中�
 How far it hangs below the ceiling in mm (0: on the ceiling)	其在天花板下悬挂的距离，单位 mm（0：在天花板上）
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	从窗上缘降下的距离，0（升起）到 1（一直降到底）
 How far right of the middle of the line the shield is drawn, in mm	屏蔽到线中点右侧的距离，单位 mm
-How many terminals with these designations (1 without it)	具有这些名称的端子数量（不指定时为 1）
 How many are placed (1 by default); those that find no room are left out	放置的数量（默认 1）；没有空间的将被省略
+How many terminals with these designations (1 without it)	具有这些名称的端子数量（不指定时为 1）
 Hyperlink (URL)	超链接 (URL)
 ID of the routing path	布线路径的 ID
 IP address or bus address	IP 地址或总线地址

@@ -579,8 +579,8 @@ How far below the middle of the line the shield is drawn, in mm	Hur långt under
 How far it hangs below the ceiling in mm (0: on the ceiling)	Hur långt den hänger under taket i mm (0: i taket)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Hur långt det är neddraget från fönstrets överkant, 0 (uppe) till 1 (helt nere)
 How far right of the middle of the line the shield is drawn, in mm	Hur långt till höger om linjens mitt skärmen ritas, i mm
-How many terminals with these designations (1 without it)	Hur många plintar med dessa beteckningar (1 om inget anges)
 How many are placed (1 by default); those that find no room are left out	Hur många som placeras (standard 1); de som inte får plats utelämnas
+How many terminals with these designations (1 without it)	Hur många plintar med dessa beteckningar (1 om inget anges)
 Hyperlink (URL)	Hyperlänk (URL)
 ID of the routing path	Dragningsvägens ID
 IP address or bus address	IP-adress eller bussadress

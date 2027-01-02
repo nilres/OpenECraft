@@ -579,8 +579,8 @@ How far below the middle of the line the shield is drawn, in mm	Distanza sotto i
 How far it hangs below the ceiling in mm (0: on the ceiling)	Distanza di sospensione sotto il soffitto in mm (0: a soffitto)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Di quanto è abbassata dal bordo superiore della finestra, da 0 (alzata) a 1 (completamente abbassata)
 How far right of the middle of the line the shield is drawn, in mm	Distanza a destra dal centro della linea a cui è disegnato lo schermo, in mm
-How many terminals with these designations (1 without it)	Quanti morsetti con queste designazioni (1 se non indicato)
 How many are placed (1 by default); those that find no room are left out	Quanti vengono posizionati (1 per impostazione predefinita); quelli che non trovano posto sono omessi
+How many terminals with these designations (1 without it)	Quanti morsetti con queste designazioni (1 se non indicato)
 Hyperlink (URL)	Collegamento ipertestuale (URL)
 ID of the routing path	ID del percorso di instradamento
 IP address or bus address	Indirizzo IP o indirizzo bus

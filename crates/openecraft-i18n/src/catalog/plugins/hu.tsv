@@ -578,8 +578,8 @@ How far below the middle of the line the shield is drawn, in mm	Milyen messze a 
 How far it hangs below the ceiling in mm (0: on the ceiling)	Milyen messze lóg a mennyezet alatt mm-ben (0: a mennyezeten)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Milyen messze van leengedve az ablak felső szélétől, 0 (fent) – 1 (teljesen lent)
 How far right of the middle of the line the shield is drawn, in mm	Milyen messze jobbra a vonal közepétől rajzolódik az árnyékolás, mm-ben
-How many terminals with these designations (1 without it)	Hány kapocs ezekkel a jelölésekkel (megadás nélkül 1)
 How many are placed (1 by default); those that find no room are left out	Hány darab kerül elhelyezésre (alapértelmezés: 1); amelyiknek nincs hely, az kimarad
+How many terminals with these designations (1 without it)	Hány kapocs ezekkel a jelölésekkel (megadás nélkül 1)
 Hyperlink (URL)	Hivatkozás (URL)
 ID of the routing path	A fektetési út azonosítója
 IP address or bus address	IP-cím vagy buszcím

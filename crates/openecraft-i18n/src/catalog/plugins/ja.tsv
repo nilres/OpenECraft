@@ -573,8 +573,8 @@ How far below the middle of the line the shield is drawn, in mm	シールドを�
 How far it hangs below the ceiling in mm (0: on the ceiling)	天井からどれだけ下がるか(mm)(0: 天井に付く)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	窓の上端からどこまで下ろすか、0(上げた状態)～1(いっぱいまで下げた状態)
 How far right of the middle of the line the shield is drawn, in mm	シールドを線の中央から右へどれだけ離して描くか (mm)
-How many terminals with these designations (1 without it)	これらの名称の端子の数 (指定なしは 1)
 How many are placed (1 by default); those that find no room are left out	配置する数 (既定は 1)。場所がないものは省略
+How many terminals with these designations (1 without it)	これらの名称の端子の数 (指定なしは 1)
 Hyperlink (URL)	ハイパーリンク (URL)
 ID of the routing path	配線経路の ID
 IP address or bus address	IP アドレスまたはバスアドレス

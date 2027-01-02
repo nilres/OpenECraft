@@ -605,8 +605,8 @@ How far below the middle of the line the shield is drawn, in mm	Ekranın çizgin
 How far it hangs below the ceiling in mm (0: on the ceiling)	Tavanın mm cinsinden ne kadar altında asılı olduğu (0: tavanda)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Pencerenin üst kenarından ne kadar indirildiği, 0 (yukarıda) ila 1 (tamamen aşağıda)
 How far right of the middle of the line the shield is drawn, in mm	Ekranın çizginin ortasından ne kadar sağda çizileceği, mm
-How many terminals with these designations (1 without it)	Bu tanımlarla kaç klemens (belirtilmezse 1)
 How many are placed (1 by default); those that find no room are left out	Kaç tane yerleştirileceği (varsayılan 1); yer bulamayanlar atlanır
+How many terminals with these designations (1 without it)	Bu tanımlarla kaç klemens (belirtilmezse 1)
 Hyperlink (URL)	Köprü (URL)
 ID of the routing path	Yönlendirme yolunun kimliği
 IP address or bus address	IP adresi veya bus adresi

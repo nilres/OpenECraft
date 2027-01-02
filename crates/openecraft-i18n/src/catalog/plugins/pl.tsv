@@ -580,8 +580,8 @@ How far below the middle of the line the shield is drawn, in mm	Jak daleko poni�
 How far it hangs below the ceiling in mm (0: on the ceiling)	Jak nisko wisi pod sufitem w mm (0: przy suficie)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Jak nisko jest opuszczona od górnej krawędzi okna, od 0 (podniesiona) do 1 (całkowicie opuszczona)
 How far right of the middle of the line the shield is drawn, in mm	Jak daleko na prawo od środka linii rysowany jest ekran, w mm
-How many terminals with these designations (1 without it)	Ile zacisków z tymi oznaczeniami (bez podania 1)
 How many are placed (1 by default); those that find no room are left out	Ile sztuk umieścić (domyślnie 1); te, dla których brak miejsca, są pomijane
+How many terminals with these designations (1 without it)	Ile zacisków z tymi oznaczeniami (bez podania 1)
 Hyperlink (URL)	Hiperłącze (URL)
 ID of the routing path	ID ścieżki prowadzenia
 IP address or bus address	Adres IP lub adres magistrali

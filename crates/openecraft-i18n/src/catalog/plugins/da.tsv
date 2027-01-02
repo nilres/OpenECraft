@@ -579,8 +579,8 @@ How far below the middle of the line the shield is drawn, in mm	Hvor langt under
 How far it hangs below the ceiling in mm (0: on the ceiling)	Hvor langt den hænger under loftet i mm (0: på loftet)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Hvor langt den er sænket fra vinduets overkant, 0 (oppe) til 1 (helt nede)
 How far right of the middle of the line the shield is drawn, in mm	Hvor langt til højre for linjens midte skærmen tegnes, i mm
-How many terminals with these designations (1 without it)	Hvor mange klemmer med disse betegnelser (1 uden angivelse)
 How many are placed (1 by default); those that find no room are left out	Hvor mange der placeres (standard 1); dem uden plads udelades
+How many terminals with these designations (1 without it)	Hvor mange klemmer med disse betegnelser (1 uden angivelse)
 Hyperlink (URL)	Hyperlink (URL)
 ID of the routing path	Føringsvejens ID
 IP address or bus address	IP-adresse eller busadresse
