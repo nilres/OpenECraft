@@ -19,7 +19,7 @@ use openecraft_core::render::{self, Draw, Ink};
 use openecraft_core::netlist::{junctions, pin_designation, PinRef};
 use openecraft_core::parts::PartsDb;
 use openecraft_core::unplaced::{self, NewDevices};
-use openecraft_core::{conndef, forms, properties, props, references, structure, translation};
+use openecraft_core::{conndef, forms, potentials, properties, props, references, structure, translation};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::row_menu::{self, Offered};
 use openecraft_ui::table::{Column, Table};
@@ -1253,6 +1253,72 @@ pub fn drawing_steps(session: &mut Session, plugins: &Plugins, steps: Vec<Step>,
     made
 }
 
+/// The connections [`conndef::existing`] offers a wire, for an analysis.
+type ExistingList = (u64, u64, std::sync::Arc<Vec<conndef::Existing>>);
+
+/// A menu of the connections whose data the connection of the wire `wire` can take, those between its own connection points
+/// first; gives the one chosen, by its id for [`conndef::place`].
+pub fn existing_connection(ui: &mut egui::Ui, session: &Session, wire: u64) -> Option<u64> {
+    let mut chosen = None;
+    ui.menu_button(tr("Data of an existing connection"), |ui| {
+        let (key, typed) = (egui::Id::unique("existing_connections"), egui::Id::unique("existing_connections_filter"));
+        let kept = ui.data(|d| d.get_temp::<ExistingList>(key)).filter(|o| o.0 == session.analysis.id && o.1 == wire);
+        let all = kept.map_or_else(|| std::sync::Arc::new(conndef::existing(&session.prj, &session.analysis.connections, wire)), |o| o.2);
+        let mut filter = ui.data(|d| d.get_temp::<String>(typed)).unwrap_or_default();
+        ui.add(egui::TextEdit::singleline(&mut filter).hint_text(tr("Filter connections…")).desired_width(300.0));
+        let words = filter.to_lowercase();
+        let title = |e: &conndef::Existing| {
+            let data = [&e.number, &e.color, &e.cross_section].into_iter().filter(|v| !v.is_empty()).map(String::as_str).collect::<Vec<_>>().join(" · ");
+            format!("{} – {}  {data}", e.ends[0], e.ends[1])
+        };
+        let shown: Vec<(&conndef::Existing, String)> = all.iter().map(|e| (e, title(e))).filter(|(_, t)| t.to_lowercase().contains(&words)).collect();
+        if shown.is_empty() {
+            ui.weak(tr("(no entries)"));
+        }
+        let row = ui.spacing().interact_size.y;
+        egui::ScrollArea::vertical().max_height(320.0).show_rows(ui, row, shown.len(), |ui, range| {
+            for (e, title) in &shown[range] {
+                let text = RichText::new(title.trim_end()).monospace();
+                let text = match e.fit {
+                    conndef::Fit::Both => text.strong(),
+                    _ if e.planned => text.italics(),
+                    _ => text,
+                };
+                let r = ui.button(text);
+                let r = match e.fit {
+                    conndef::Fit::Both => r.on_hover_text(tr("Between the same two connection points")),
+                    conndef::Fit::One => r.on_hover_text(tr("One connection point in common")),
+                    _ => r,
+                };
+                let r = if e.planned { r.on_hover_text(tr("Unplaced: not drawn yet")) } else { r };
+                if r.clicked() {
+                    chosen = Some(e.id);
+                    ui.close();
+                }
+            }
+        });
+        ui.data_mut(|d| {
+            d.insert_temp(key, (session.analysis.id, wire, all.clone()));
+            d.insert_temp(typed, filter);
+        });
+    })
+    .response
+    .on_hover_text(tr("This connection takes what is set on another one. An unplaced connection is drawn then; a drawn one keeps its number and its length."));
+    chosen
+}
+
+/// The wire type and the part the wire `wire` has, with where they come from, looked for once per analysis: a potential runs
+/// over many pages.
+fn wire_data(ui: &egui::Ui, session: &Session, wire: u64) -> potentials::WireData {
+    let (id, now) = (egui::Id::unique("wire_data"), (session.analysis.id, wire));
+    if let Some((_, known)) = ui.data(|d| d.get_temp::<((u64, u64), potentials::WireData)>(id)).filter(|k| k.0 == now) {
+        return known;
+    }
+    let found = potentials::data_of_wire(&session.prj, &session.analysis.netlist, &session.analysis.open, wire);
+    ui.data_mut(|d| d.insert_temp(id, (now, found.clone())));
+    found
+}
+
 impl PropertiesState<'_> {
     /// Runs the steps of a frame ([`drawing_steps`]), their messages for the window.
     pub fn drawing_steps(&mut self, steps: Vec<Step>) -> Vec<Done> {
@@ -1621,7 +1687,10 @@ impl PropertiesState<'_> {
         let mut cd = before.clone();
         egui::Grid::new("cdprops").num_columns(2).show(ui, |ui| {
             ui.label(tr("Wire number"));
-            ui.add(egui::TextEdit::singleline(&mut cd.number).hint_text(tr("not numbered")).desired_width(90.0));
+            ui.horizontal(|ui| {
+                ui.add(egui::TextEdit::singleline(&mut cd.number).hint_text(tr("not numbered")).desired_width(90.0));
+                super::properties_panel::next_number_button(ui, &self.session.prj, &self.session.analysis.open, &mut cd.number);
+            });
             ui.end_row();
             ui.label(tr("Cable"));
             let shown = if cd.cable.is_empty() { "(none)".to_string() } else { cd.cable.clone() };
@@ -1647,12 +1716,23 @@ impl PropertiesState<'_> {
                 });
                 ui.end_row();
             }
+            ui.label(tr("Part"));
+            let data = on_wire.map(|w| wire_data(ui, self.session, w)).unwrap_or_default();
+            ui.add(egui::TextEdit::singleline(&mut cd.part).hint_text(potentials::WireProps::hint(&data.part, &data.part_source))).on_hover_text(tr("Part number of the wire"));
+            ui.end_row();
+            ui.label(tr("Length"));
+            ui.add(egui::DragValue::new(&mut cd.length).speed(0.1).range(0.0..=conndef::MAX_LENGTH).clamp_existing_to_range(false).max_decimals(3).suffix(" m")).on_hover_text(tr("Length of the connection in metres (0: not set)"));
+            ui.end_row();
             ui.label(tr("Description"));
             ui.text_edit_singleline(&mut cd.description);
             ui.end_row();
         });
+        let taken = on_wire.and_then(|w| Some((existing_connection(ui, self.session, w)?, w)));
         let reapply = ui.button(tr("Apply to the connection")).on_hover_text(tr("The wires of the connection take these values again")).clicked();
         let mut steps = Vec::new();
+        if let Some((connection, line)) = taken {
+            steps.push(Step::UseConnection { connection, page: pi, line, t: before.t });
+        }
         if !same(&cd, &before) {
             steps.push(Step::OpenConnDef { page: pi, before: Box::new(before), after: Box::new(cd) });
         }

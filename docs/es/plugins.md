@@ -259,8 +259,8 @@ conserva los objetos en los que uno de sus formatos (`of`) lo contiene. El plugi
 `project_views` aporta `devices_by_structure` y `devices_by_type`, para las páginas
 `pages` y `pages_by_structure` (niveles `section`, `page_tree` y `panel_layout`), la tabla `page_list`, y `connections` y `cables`. La raíz
 `wire_unit` lista las unidades de numeración de las conexiones, a partir del análisis; una unidad es
-el objeto `wire:<id>` de su primer hilo y sus formatos leen `wire.number`, `wire.points` y
-`wire.name`. Las vistas `messages` (raíz `issue`: los mensajes de la comprobación por la categoría de su
+el objeto `wire:<id>` de su primer hilo y sus formatos leen `wire.number`, `wire.points`,
+`wire.name`, `wire.source`, `wire.target` (los dispositivos de su primera conexión), `wire.potential`, `wire.color`, `wire.cross_section`, `wire.class`, `wire.cable` y `wire.page`. Las vistas `messages` (raíz `issue`: los mensajes de la comprobación por la categoría de su
 comprobación, cada uno el objeto `issue:<key>` de su hallazgo; nombres `issue.severity`, `issue.check`,
 `issue.message`, `issue.code`, `issue.page`, `issue.object`, `issue.category`, `issue.accepted`) y `comments`
 (raíz `comment`: los comentarios de la revisión, `comment:<id>`; nombres `comment.number`, `comment.status`,
@@ -1018,7 +1018,7 @@ rechaza).
 
 La característica `physical_wire_routes` anuncia el seguimiento de conductores con
 conocimiento de los contactos.
-`list_connections` incluye `route_traced`, `color_name`, `description` y `wires` (identificador nativo de página e
+`list_connections` incluye `route_traced`, `kind`, `administration`, `part`, `length`, `color_name`, `description` y `wires` (identificador nativo de página e
 identificador de hilo).
 Cada conexión tiene además una `key`, sus dos puntos de conexión ordenados, escrita
 `<id de símbolo>:<pin>-<id de símbolo>:<pin>` (índice del pin desde 0): intercambiar los
@@ -2097,7 +2097,7 @@ tenga que deducirlos de las páginas:
       "key": "12:0-34:1",
       "from": { "page": 0, "symbol": 12, "pin": 0, "device": "-K1", "designation": "-K1:A1" },
       "to": { "page": 0, "symbol": 34, "pin": 1, "device": "-X1", "designation": "-X1:3" },
-      "net": "L1", "potential": "L1", "number": "17", "color": "BK", "cross_section": "1.5", "wire_type": "", "description": "",
+      "net": "L1", "potential": "L1", "number": "17", "color": "BK", "cross_section": "1.5", "wire_type": "", "part": "", "length": 0.0, "description": "",
       "cable": "", "core": "", "harness": "", "joint": "", "route_traced": true,
       "wires": [{ "page": 0, "id": 56 }] }],
     "nets": [{

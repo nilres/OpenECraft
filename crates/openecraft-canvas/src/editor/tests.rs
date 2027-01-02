@@ -1122,6 +1122,31 @@ fn typed_points_place_connection_definitions() {
     assert_eq!(ed.tool, Tool::ConnDef, "the tool stays for the next point");
 }
 
+/// F06.8: connections chosen in their pane go onto the wires clicked, one after the other.
+#[test]
+fn chosen_connections_are_placed_on_the_wires_clicked() {
+    let mut prj = Project::default();
+    for (i, y) in [40.0, 60.0, 80.0, 100.0, 120.0].into_iter().enumerate() {
+        let color = ["RD", "BU", "BK", "", ""][i];
+        prj.pages[0].wires.push(Wire { id: i as u64 + 1, a: p(40.0, y), b: p(120.0, y), color: color.into(), ..Default::default() });
+    }
+    prj.next_id = prj.next_id.max(100);
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.place_connections(vec![1]);
+    click(&mut ed, &ctx, &mut prj, 0, p(80.0, 140.0));
+    assert!(prj.pages[0].conn_defs.is_empty() && ed.tool == Tool::ConnDef, "beside a wire it waits");
+    click(&mut ed, &ctx, &mut prj, 0, p(80.0, 100.0));
+    assert_eq!((prj.pages[0].wires[3].color.as_str(), ed.tool.clone()), ("RD", Tool::Select));
+    ed.place_connections(vec![2, 3]);
+    click(&mut ed, &ctx, &mut prj, 0, p(100.0, 100.0));
+    assert_eq!(ed.tool, Tool::ConnDef, "one more to place");
+    click(&mut ed, &ctx, &mut prj, 0, p(100.0, 120.0));
+    assert_eq!([3, 4].map(|i: usize| prj.pages[0].wires[i].color.clone()), ["RD", "BK"], "the point placed first counts on");
+    assert_eq!((prj.pages[0].conn_defs.len(), ed.selection.len(), ed.tool.clone()), (3, 1, Tool::Select));
+}
+
 #[test]
 fn texts_are_placed_one_after_the_other() {
     let mut prj = Project::default();
