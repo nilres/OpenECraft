@@ -142,8 +142,8 @@ pub struct Change {
     pub part: Option<String>,
     /// In metres; 0 takes it off.
     pub length: Option<f32>,
-    pub pair: Option<String>,
     pub layer: Option<String>,
+    pub pair: Option<String>,
     pub description: Option<String>,
     /// Whether the points give the number of their connections only ([`ConnDef::number_only`]).
     pub number_only: Option<bool>,
@@ -163,8 +163,8 @@ impl Change {
             (&mut cd.class, &self.class),
             (&mut cd.wire_type, &self.wire_type),
             (&mut cd.part, &self.part),
-            (&mut cd.pair, &self.pair),
             (&mut cd.layer, &self.layer),
+            (&mut cd.pair, &self.pair),
             (&mut cd.description, &self.description),
         ] {
             if let Some(v) = value {

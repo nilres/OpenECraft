@@ -411,6 +411,7 @@ Bottom right	Jobb alsó
 Bottom right corner	Jobb alsó sarok
 Boundary	Határ
 Boxes	Dobozok
+Break point: automatic connections do not run across it; a connection drawn there is removed	Töréspont: az automatikus összeköttetések nem haladnak át rajta; az ott rajzolt összeköttetés törlődik
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Megszakítóképesség a zárlati árammal szemben a hálózat minden védőkészülékénél, lekapcsolás a legkisebb hibaáramnál az áramkör végén, a kábelek zárlati szilárdsága és szelektivitás az előtte kapcsolt készülékkel.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Híd: négy vezeték; a kapcsolat egy oldalon érkezik, és a három másikhoz megy, először a szemköztihez
 Bring forward	Előrébb hozás
@@ -556,6 +557,7 @@ Clearance	Szabad tér
 Click	Kattintás
 Click a text or a cross reference: follow its link	Kattintás egy szövegre vagy kereszthivatkozásra: hivatkozásának követése
 Click an element in the drawing to edit it.	Kattintson a rajz egy elemére a szerkesztéséhez.
+Click between two connection points: no automatic connection runs across the break point, one drawn there is removed · Esc or right click to finish	Kattintson két csatlakozási pont közé: a törésponton nem halad át automatikus összeköttetés, az ott rajzolt törlődik · Esc vagy jobb kattintás a befejezéshez
 Click both ends of the diameter, then the side of the semicircle	Kattintson az átmérő két végére, majd a félkör oldalára
 Click centre, then a point on the circle	Kattintson a középpontra, majd a kör egy pontjára
 Click in a room to place {}	Kattintson egy helyiségbe {} elhelyezéséhez
@@ -684,7 +686,6 @@ Connect an AI service…	MI-szolgáltatás csatlakoztatása…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Csatlakoztassa a választott MI-szolgáltatást: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, egy modell ezen a számítógépen (Ollama, LM Studio) vagy bármely szolgáltatás OpenAI-felülettel.
 Connected to:	Csatlakoztatva ehhez:
 Connection classes	Összeköttetési osztályok
-Connection definition point	Összeköttetés-definíciós pont
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Összeköttetés-definíciós pont: meghatározza egy összeköttetés számát, színét, keresztmetszetét és kábelerét
 Connection point designations	Csatlakozásmegnevezések
 Connection points 1 and 2 are connected inside	Az 1. és 2. csatlakozási pont belül össze van kötve
@@ -971,6 +972,7 @@ Do the gesture…	Végezze el a kézmozdulatot…
 Dock	Rögzítés
 Dock pane	Panel rögzítése
 Document {} embedded ({})	A(z) {} dokumentum beágyazva ({})
+Does not apply to this project	Nem vonatkozik erre a projektre
 Does not install the downloaded update when you close OpenECraft this time; it is offered again at the next start	Nem telepíti a letöltött frissítést, amikor most bezárja az OpenECraftot; a következő indításkor újra felajánlja
 Does not offer this release of OpenECraft again; a newer one is offered as before	Nem ajánlja fel újra az OpenECraft ezen verzióját; egy újabbat a korábbiak szerint felajánl
 Done ones too	A befejezettek is
@@ -1114,6 +1116,7 @@ Enclosures, devices to place and placed devices	Szekrények, elhelyezendő és e
 End	Vég
 End angle	Végszög
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Végbakok és zárófedelek a sorkapocs-alkatrészek műszaki adataiból (End bracket, End plate)
+End of a move: adopted device tags stay as they are	Áthelyezés vége: az átvett eszközjelölések változatlanok maradnak
 End of the arc	Az ív vége
 End point	Végpont
 Enter a user name: other users see it on your locks.	Adjon meg egy felhasználónevet: a többi felhasználó ezt látja az Ön zárolásain.
@@ -1528,7 +1531,6 @@ Index	Index
 Indices	Indexek
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Első ellenőrzés (IEC 60364-6, DIN VDE 0100-600): a kapcsolási rajzból kitöltve, az eredmények itt rögzítve
 Inner walls	Belső falak
-Input bytes	Bemeneti bájtok
 Input of the PLC	A PLC bemenete
 Inputs	Bemenetek
 Insert	Beszúrás
@@ -1569,6 +1571,7 @@ Invert the direction of panning by scrolling	A görgetéssel való mozgatás ir�
 Invert vertically	Függőleges megfordítás
 Inverter or charge controller (devices with PV input data)	Inverter vagy töltésszabályozó (PV-bemeneti adatokkal rendelkező eszközök)
 Isolines	Izovonalak
+It lies on a wire: the connection is not interrupted.	Egy vezetéken van: az összeköttetés nincs megszakítva.
 It stands through the working plane: the points in it are no part of the plane	A munkasíkon áthaladva áll: a benne lévő pontok nem tartoznak a síkhoz
 It takes the place of the bundled template of this name.	Az ilyen nevű mellékelt sablon helyébe lép.
 Items copied: {}	Másolt elemek: {}
@@ -2057,6 +2060,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	Egyetlen makródoboz sem felel meg a szűrőnek.
 No macros yet. Select items in a schematic and save them as a macro.	Még nincsenek makrók. Jelöljön ki elemeket egy kapcsolási rajzon, és mentse őket makróként.
 No modules: plug in PLC cards of the schematic.	Nincsenek modulok: helyezze be a kapcsolási rajz PLC-kártyáit.
+No neighbour to adopt the tag from; it keeps the one it had	Nincs szomszéd, amelytől a jelölés átvehető; a korábbi megmarad
 No numbers for	Nincs szám ezekhez:
 No option fits the filter.	Egy opció sem felel meg a szűrőnek.
 No other cabinet in the project	Nincs másik szekrény a projektben
@@ -2312,7 +2316,6 @@ Outer walls	Külső falak
 Outlets	Aljzatok
 Outlets, switches, heating	Aljzatok, kapcsolók, fűtés
 Outlines	Körvonalak
-Output bytes	Kimeneti bájtok
 Output failed: {}	Sikertelen kiadás: {}
 Output of the PLC	A PLC kimenete
 Output to another project	Kiadás másik projektbe
@@ -3427,6 +3430,7 @@ The commands of all plugins by plugin, with a search; the star pins a command to
 The comment or markup is no longer in the project	A megjegyzés vagy a jelölés már nincs a projektben
 The comparison scheme {} is not there any more	A(z) {} összehasonlítási séma már nem létezik
 The connection runs from {} to {} now	A kapcsolat most innen: {}, ide: {}
+The connection was removed at the break point	A töréspontnál az összeköttetés törölve lett
 The connections are drawn with the line type and line weight of the layer, and with its colour where they show no wire colour; hiding the layer does not hide them	Az összeköttetések a réteg vonaltípusával és vonalvastagságával rajzolódnak, és a színével ott, ahol nem mutatnak érszínt; a réteg elrejtése nem rejti el őket
 The coordinates start from the page origin again	A koordináták ismét a lap origójától indulnak
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	A másolat a projektszerveren mentett állapotból készül. Azok a módosítások, amelyeket más felhasználók még nem mentettek, nem részei. A munkamenetek, zárolások és hozzáférési jogok nem másolódnak; az eredeti változatlan marad.
@@ -3854,9 +3858,7 @@ User / group	Felhasználó / csoport
 User defined property	Felhasználó által definiált tulajdonság
 User names, separated by commas	Felhasználónevek vesszővel elválasztva
 User setting: the page of the target in projects created with New project	Felhasználói beállítás: a cél oldala az Új projekt paranccsal létrehozott projektekben
-Value set	Értékkészlet
 Value sets	Értékkészletek
-Values	Értékek
 Values (KEY=value; …)	Értékek (KEY=érték; …)
 Values separated by commas	Vesszővel elválasztott értékek
 Values without a property definition (free project properties, removed definitions)	Tulajdonságdefiníció nélküli értékek (szabad projekttulajdonságok, eltávolított definíciók)
