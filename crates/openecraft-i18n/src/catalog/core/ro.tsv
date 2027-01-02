@@ -3342,6 +3342,7 @@ yellow	galben
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: cadrul rabatabil {} nu se poate rabata în afară: marginea lui liberă ar lovi partea laterală a dulapului
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: cadrul rabatabil {} nu se poate rabata în afară: {} de pe spatele lui ar lovi partea laterală a dulapului
 {}: symbol {} draws no main function; exchange the symbol first	{}: simbolul {} nu desenează o funcție principală; înlocuiți mai întâi simbolul
+{}: symbol {} has not as many connection points as the terminal	{}: simbolul {} nu are tot atâtea puncte de conexiune ca borna
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: numărul de puncte de conexiune al simbolului {} este {}, al simbolului desenat este {}
 {}: symbol {} is no function of this device	{}: simbolul {} nu este o funcție a acestui dispozitiv
 {}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: borna {} nu poate fi deschisă, tipul ei este {}; se pot deschide bornele cu separare, de comutare și cu siguranță fuzibilă
@@ -3393,6 +3394,7 @@ yellow	galben
 {}: the station has no port {}	{}: stația nu are portul {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: șirurile câmpului fotovoltaic {} conectează {} module, câmpul are {}
 {}: the symbol is the function of further placements	{}: simbolul este funcția unor plasări suplimentare
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}: borna însăși este pe pagina {}, care nu este evaluată; o parte are nevoie de ea pe o pagină de schemă
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) este mai mare decât zona de lucru a {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} are grosimea de {} mm, {} acceptă cel mult {} mm
 {}: there is no letter-code class {}	{}: nu există clasa de cod de litere {}

@@ -3345,6 +3345,7 @@ yellow	žlutá
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: výklopný rám {} se nemůže vyklopit: jeho volný okraj by narazil do boku rozváděče
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: výklopný rám {} se nemůže vyklopit: {} na jeho zadní straně by narazil do boku rozváděče
 {}: symbol {} draws no main function; exchange the symbol first	{}: symbol {} nekreslí hlavní funkci; nejprve symbol vyměňte
+{}: symbol {} has not as many connection points as the terminal	{}: symbol {} nemá tolik přípojných bodů jako svorka
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: počet přípojných bodů symbolu {} je {}, nakreslený symbol jich má {}
 {}: symbol {} is no function of this device	{}: symbol {} není funkcí tohoto přístroje
 {}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: svorku {} nelze otevřít, její typ je {}; otevřít lze odpojovací, spínací a pojistkové svorky
@@ -3396,6 +3397,7 @@ yellow	žlutá
 {}: the station has no port {}	{}: stanice nemá port {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: stringy FV pole {} spojují {} modulů, pole má {}
 {}: the symbol is the function of further placements	{}: symbol je funkcí dalších umístění
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}: samotná svorka je na stránce {}, která se nevyhodnocuje; část vyžaduje, aby byla na stránce schématu
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) je větší než pracovní prostor {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} má tloušťku {} mm, {} zpracuje nejvýše {} mm
 {}: there is no letter-code class {}	{}: třída písmenného kódu {} neexistuje
