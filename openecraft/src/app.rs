@@ -1818,6 +1818,7 @@ impl App {
         self.eng.optimize.take_if(|o| o.project.is_none_or(|n| n == self.current));
         self.monitored_ui = Default::default();
         self.replace_symbol = None;
+        self.numbering_ui.paste = None;
         self.bulk_replace = Default::default();
         self.forms_ui.forget_typed(self.current);
         self.report_designer_ui.forget_project(self.current);

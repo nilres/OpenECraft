@@ -433,6 +433,7 @@ Altitude	Aufstellungshöhe	Altitude	Altitud
 Always	Immer	Toujours	Siempre
 Always allow	Immer erlauben	Toujours autoriser	Permitir siempre
 Always allowed:	Immer erlaubt:	Toujours autorisé :	Siempre permitido:
+Always paste this way in this project	In diesem Projekt immer so einfügen	Toujours coller ainsi dans ce projet	Pegar siempre así en este proyecto
 Always the contour	Immer die Kontur	Toujours le contour	Siempre el contorno
 Always there	Immer da	Toujours présent	Siempre presente
 Ambiguous	Nicht eindeutig	Ambigu	Ambiguo
@@ -527,6 +528,7 @@ As the rules say ({})	Wie die Regeln sagen ({})	Selon les règles ({})	Según la
 Ask	Fragen	Demander	Preguntar
 Ask GitHub again	GitHub erneut fragen	Interroger GitHub à nouveau	Preguntar otra vez a GitHub
 Ask again before this change	Vor dieser Änderung wieder fragen	Redemander avant cette modification	Volver a preguntar antes de este cambio
+Ask at each paste, with this choice first	Bei jedem Einfügen fragen, mit dieser Auswahl zuerst	Demander à chaque collage, avec ce choix en premier	Preguntar en cada pegado, con esta opción primero
 Ask or tell the assistant… # names a page or device, / a prompt	Fragen Sie den Assistenten oder geben Sie ihm einen Auftrag… # nennt eine Seite oder ein Gerät, / einen Prompt	Posez une question ou donnez une tâche à l'assistant… # désigne une page ou un appareil, / une invite	Pregunte o encargue algo al asistente… # nombra una página o un equipo, / una instrucción
 Ask other users on Discord	Andere Anwender auf Discord fragen	Demander aux autres utilisateurs sur Discord	Preguntar a otros usuarios en Discord
 Ask the AI assistant	KI-Assistenten fragen	Demander à l'assistant IA	Preguntar al asistente de IA
@@ -1479,6 +1481,7 @@ Device selection	Gerätewahl	Sélection d'appareil	Selección de dispositivo
 Device tags ({} of {} change)	BMK ({} von {} ändern sich)	Repères des appareils ({} sur {} changent)	Identificadores de los equipos (cambian {} de {})
 Device tags, separated by commas	Gerätekennzeichen, durch Kommas getrennt	Repères d'appareils, séparés par des virgules	Identificadores de dispositivos, separados por comas
 Device tags…	Betriebsmittelkennzeichen…	Repères des appareils…	Identificadores de los equipos…
+Device tags… switches the question on again.	Betriebsmittelkennzeichen… schaltet die Frage wieder ein.	Repères des appareils… réactive la question.	Identificadores de los equipos… vuelve a activar la pregunta.
 Device {} exists: {} joins it with its functions, parts and places.	Betriebsmittel {} existiert: {} wird mit Funktionen, Artikeln und Plätzen mit ihm zusammengeführt.	L'appareil {} existe : {} le rejoint avec ses fonctions, articles et emplacements.	El equipo {} existe: {} se une a él con sus funciones, artículos y ubicaciones.
 Device, terminal, wire and cable markers for marking software	Betriebsmittel-, Klemmen-, Leitungs- und Kabelmarkierer für Beschriftungssoftware	Repères d'appareils, de bornes, de fils et de câbles pour logiciel de marquage	Marcadores de equipos, bornas, cables y mangueras para software de marcado
 Device: the box is the device. Extension: more connection points of a device placed elsewhere. Pin view: shows connection points the device already has; wires drawn here connect to them	Betriebsmittel: Die Box ist das Betriebsmittel. Erweiterung: weitere Anschlusspunkte eines anderswo platzierten Betriebsmittels. Anschlussansicht: zeigt vorhandene Anschlusspunkte des Betriebsmittels; hier gezeichnete Leitungen sind mit ihnen verbunden	Appareil : la boîte est l'appareil. Extension : autres points de connexion d'un appareil placé ailleurs. Vue de connexions : montre des points de connexion existants de l'appareil ; les fils dessinés ici y sont reliés	Dispositivo: la caja es el dispositivo. Extensión: más puntos de conexión de un dispositivo colocado en otro lugar. Vista de conexiones: muestra puntos de conexión existentes del dispositivo; los cables dibujados aquí se conectan a ellos
@@ -5101,6 +5104,7 @@ Tag new devices by format	Neue Betriebsmittel nach Format kennzeichnen	Repérer 
 Tag of the device that comes first, e.g. -X1 or -XPE*; empty: the one with the shortest wires	Kennzeichen des Betriebsmittels, das zuerst kommt, z. B. -X1 oder -XPE*; leer: das mit den kürzesten Leitungen	Repère de l'appareil qui vient en premier, p. ex. -X1 ou -XPE* ; vide : celui aux fils les plus courts	Identificador del aparato que va primero, p. ej. -X1 o -XPE*; vacío: el de los hilos más cortos
 Tag placed by hand	Kennzeichen von Hand platziert	Repère placé manuellement	Identificación colocada a mano
 Tags	Kennzeichen	Repères	Identificadores
+Tags of the pasted devices	Kennzeichen der eingefügten Betriebsmittel	Repères des appareils collés	Identificadores de los dispositivos pegados
 Tags shown as	BMK anzeigen als	Repères affichés	Identificadores mostrados como
 Tags to be numbered later (-K1?)	Später zu nummerierende Kennzeichen (-K1?)	Repères à numéroter plus tard (-K1?)	Identificadores para numerar después (-K1?)
 Take	Übernehmen	Reprendre	Tomar

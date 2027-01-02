@@ -1122,6 +1122,7 @@ impl App {
         self.editor.full_crosshair = self.shell.full_crosshair;
         self.editor.dynamic.on = self.shell.dynamic_input;
         self.editor.show_switched_off = !self.shell.hide_switched_off;
+        self.editor.can_ask_paste = true;
         self.simulation_on_page(page);
         self.drag_objects_to_project(&ctx);
         let (out, failure) = page_pane(&mut self.session, &mut self.editor, &mut self.page_copy, idx, ui);
@@ -1142,6 +1143,9 @@ impl App {
         }
         if let Some(msg) = out.message {
             self.notify(&ctx, msg);
+        }
+        if out.ask_paste {
+            self.run(&ctx, Cmd::Paste);
         }
         if let Some(id) = out.faint_item {
             self.switched_off_ui.offer = ctx.pointer_interact_pos().map(|at| (id, at + egui::vec2(12.0, 12.0)));

@@ -10,6 +10,41 @@ impl App {
     pub(super) fn numbering_windows(&mut self, ctx: &egui::Context) {
         self.device_numbering_window(ctx);
         self.page_numbering_window(ctx);
+        self.paste_question_window(ctx);
+    }
+
+    /// The question at a paste: which tags the pasted devices get.
+    fn paste_question_window(&mut self, ctx: &egui::Context) {
+        let Some(mut question) = self.numbering_ui.paste.take() else { return };
+        let (window, esc) = self.dialogs.window(ctx, tr("Tags of the pasted devices"), "paste_question", None);
+        let mut open = !esc;
+        let mut answer = None;
+        window.open(&mut open).resizable(false).show(ctx, |ui| answer = question.ui(ui));
+        match answer {
+            Some(true) => self.answer_paste(ctx, &question),
+            None if open => self.numbering_ui.paste = Some(question),
+            _ => {}
+        }
+    }
+
+    /// Pastes as answered on the page the paste was asked for; nothing when that page is gone.
+    pub(super) fn answer_paste(&mut self, ctx: &egui::Context, question: &PasteQuestion) {
+        let Some(page) = self.session.prj.pages.iter().position(|p| p.id == question.page) else { return };
+        if question.always {
+            if let Err(e) = always_paste(&mut self.session, question.tags) {
+                self.notify_error(ctx, e);
+                return;
+            }
+        }
+        if page != self.session.page {
+            self.goto_page(page, 0);
+        }
+        let rule = question.rule();
+        match question.what.clone() {
+            Asked::Clip { clip, at } => self.paste_clip(ctx, page, &clip, at, rule),
+            Asked::Copies { items, count, by } if self.page_takes_graphics() => self.multiple_copy_as(ctx, page, items, count, by, rule),
+            Asked::Copies { .. } => {}
+        }
     }
 
     /// Opens the device numbering: the run starts from the format new devices get their tags by.
@@ -168,6 +203,7 @@ impl App {
             for tags in PasteTags::ALL {
                 ui.radio_value(&mut t.draft.paste, tags, openecraft_panes::app::numbering_ui::paste_tags_name(tags));
             }
+            ui.checkbox(&mut t.draft.paste_ask, tr("Ask at each paste, with this choice first"));
             ui.label(RichText::new(tr("The other paste commands go before this setting.")).weak());
             openecraft_ui::ui_kit::hairline(ui);
             ui.checkbox(&mut t.draft.paste_prefix, tr("Count the number in front of the letters (-2K5 becomes -3K5)"));

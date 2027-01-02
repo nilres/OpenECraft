@@ -2,6 +2,8 @@ use std::collections::BTreeSet;
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
 use crate::commands::Cmd;
+use super::numbering_ui::{Asked, PasteQuestion};
+use openecraft_core::ops;
 pub(crate) use openecraft_panes::app::arrange_ui::*;
 
 impl App {
@@ -255,11 +257,22 @@ impl App {
         self.editor.insert_copies = Some((items, count));
     }
 
-    /// Copies the `items` of the page `count` times, each copy `by` further, and selects the copies.
+    /// Copies the `items` of the page `count` times, each copy `by` further, after the question for their tags when
+    /// the project asks.
     pub(super) fn multiple_copy(&mut self, ctx: &egui::Context, items: BTreeSet<u64>, count: usize, by: (f32, f32)) {
-        let page = self.session.page;
+        let (prj, page) = (&self.session.prj, self.session.page);
+        if ops::asks_for_tags(prj, &ops::copy_with_data(prj, page, &items)) {
+            self.numbering_ui.paste = Some(PasteQuestion::new(prj, page, Asked::Copies { items, count, by }));
+        } else {
+            let tags = prj.device_tags.paste_rule();
+            self.multiple_copy_as(ctx, page, items, count, by, tags);
+        }
+    }
+
+    /// Copies the items with the tags as `tags` says and selects the copies.
+    pub(super) fn multiple_copy_as(&mut self, ctx: &egui::Context, page: usize, items: BTreeSet<u64>, count: usize, by: (f32, f32), tags: ops::PasteRule) {
         let page_id = self.session.prj.pages[page].id;
-        match arrange_step(&mut self.session, Step::MultipleCopy { page, page_id, items, count, by }) {
+        match arrange_step(&mut self.session, Step::MultipleCopy { page, page_id, items, count, by, tags }) {
             Ok(Done::Copied(ids)) => {
                 self.notify(ctx, if ids.len() == 1 { tr("1 item copied").to_string() } else { tr_fmt!("{} items copied", ids.len()) });
                 self.editor.selection = ids;
