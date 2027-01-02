@@ -36,6 +36,7 @@ A corner of the region lies more than {} mm from the origin	Et hjørne af områd
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	En dagslysfaktor ligger mellem 0 og 100 %; 0 bruger den for anvendelsen
 A device tag must not be empty	En komponentbetegnelse må ikke være tom
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Et stof lader 0 til 1 af lyset passere, og dets åbninger udgør højst så meget
+A harness goes with the source harness, an enclosure with the source panel	Et ledningsnet hører til kilden harness, en kapsling til kilden panel
 A harness or a cable accessory shows a tag other than the name of its device	Et ledningsnet eller et kabeltilbehør viser en anden betegnelse end navnet på sin enhed
 A let line is a variable, not an element	En let-linje er en variabel, ikke et element
 A letter code has the letters A to Z only: {}	En bogstavkode har kun bogstaverne A til Z: {}
@@ -680,6 +681,7 @@ Enclosure body	Kapslingskrop
 Enclosure climate	Kapslingsklimatisering
 Enclosure light	Tavlelampe
 Enclosure not found - choose another one in the page properties	Kapslingen blev ikke fundet - vælg en anden i sideegenskaberne
+Enclosure whose single wires are listed, e.g. +CAB1 (default: all)	Kapsling, hvis enkelte ledninger vises, f.eks. +CAB1 (standard: alle)
 Enclosures and panel items bound to the device of their tag	Kapslinger og layoutelementer bundet til enheden for deres betegnelse
 Encoder	Encoder
 End bracket	Endeholder
@@ -1402,6 +1404,7 @@ No revision style with the ID {}	Ingen revisionsstil med ID {}
 No revision style {}	Ingen revisionsstil {}
 No room has luminaires or asks for light	Intet rum har armaturer eller kræver lys
 No segment template named {}	Ingen segmentskabelon med navnet {}
+No single wire is routed in the panel layout: place the devices and check the open wires	Ingen enkelt ledning er trukket i tavlelayoutet: placer apparaterne og kontrollér de åbne ledninger
 No subproject {}	Intet delprojekt {}
 No such page or level	Ingen sådan side eller etage
 No such reference drawing on the page	Ingen sådan referencetegning på siden
@@ -2695,6 +2698,7 @@ Unknown object: {}	Ukendt objekt: {}
 Unknown placeholder {} in the file name	Ukendt pladsholder {} i filnavnet
 Unknown revision	Ukendt revision
 Unknown settings level: {}	Ukendt indstillingsniveau: {}
+Unknown source {}, use panel, harness or all	Ukendt kilde {}, brug panel, harness eller all
 Unknown symbol '{}'	Ukendt symbol '{}'
 Unknown tool {}	Ukendt værktøj {}
 Unknown type {}	Ukendt type {}
@@ -2789,6 +2793,7 @@ Wire refers to unknown connection class {}	Forbindelsen henviser til den ukendte
 Wire {} – {} changed after it was wired	Ledningen {} – {} blev ændret, efter at den blev trukket
 Wire {} – {} changed after one end of it was connected	Ledningen {} – {} blev ændret, efter at den ene ende blev tilsluttet
 Wires at connection points	Ledninger ved tilslutningspunkter
+Wires in the list: harness, panel (single wires of the panel layout) or all (default: harness, panel in a project without harnesses)	Ledninger på listen: harness, panel (enkelte ledninger i tavlelayoutet) eller all (standard: harness, panel i et projekt uden ledningsnet)
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Ledninger, kabelsymboler, forbindelsesdefinitioner, kabeldefinitioner, busforbindelser og feltkabler bundet til kablet for deres betegnelse
 Wires, cables and tubes	Ledninger, kabler og slanger
 Wiring machine	Ledningsbearbejdningsmaskine

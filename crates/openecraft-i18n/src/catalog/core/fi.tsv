@@ -85,6 +85,7 @@ A function of a part names a symbol that the project does not have, such as one 
 A function of {} is protected: remove its protection to change or delete it	Kohteen {} toiminto on suojattu: poista suojaus muokataksesi tai poistaaksesi sen
 A global replacement table has no next level to fall back to	Yleisellä korvaustaulukolla ei ole seuraavaa tasoa, johon siirtyä
 A harness does not fit the schematic or its own topology: a wire no longer exists, a segment or connector is at no node, a wire finds no way through the segments, or a bend is tighter than the bundle allows. Fix: assign the wires of the harness again, complete the segments and nodes, or widen the bend.	Johtosarja ei vastaa kytkentäkaaviota tai omaa topologiaansa: johtoa ei enää ole, segmentti tai liitin ei ole missään solmussa, johto ei löydä reittiä segmenttien läpi tai taivutus on tiukempi kuin nippu sallii. Korjaus: määritä johtosarjan johdot uudelleen, täydennä segmentit ja solmut tai loivenna taivutusta.
+A harness goes with the source harness, an enclosure with the source panel	Johtosarja kuuluu lähteeseen harness, kotelo lähteeseen panel
 A harness or a cable accessory shows a tag other than the name of its device	Johtosarja tai kaapelitarvike näyttää muun tunnuksen kuin laitteensa nimen
 A jumper of a terminal strip joins no terminals, ends at one that is not on the strip or does not fit the terminal, or a PLC address or symbolic address is used more than once. Fix: set the jumper again in the strip window, and give each PLC point an address of its own.	Riviliitinriman silta ei yhdistä riviliittimiä, päättyy riman ulkopuoliseen riviliittimeen tai ei sovi riviliittimeen, tai PLC-osoite tai symbolinen osoite on käytössä useammin kuin kerran. Korjaus: aseta silta uudelleen rimaikkunassa ja anna jokaiselle PLC-pisteelle oma osoite.
 A jumper of the strip does not join its terminals as it is stored: one of its ends is gone, it runs in a circle, or the terminal does not take this kind. Fix: remove the jumper in the strip window and set it again.	Riman silta ei yhdistä riviliittimiään tallennetulla tavalla: toinen sen päistä puuttuu, se kulkee kehässä tai riviliitin ei hyväksy tätä tyyppiä. Korjaus: poista silta rimaikkunassa ja aseta se uudelleen.
@@ -1013,6 +1014,7 @@ Enclosure body	Kotelon runko
 Enclosure climate	Kotelon ilmastointi
 Enclosure light	Kotelon valaisin
 Enclosure not found - choose another one in the page properties	Koteloa ei löydy - valitse toinen sivun ominaisuuksissa
+Enclosure whose single wires are listed, e.g. +CAB1 (default: all)	Kotelo, jonka yksittäiset johtimet luetellaan, esim. +CAB1 (oletus: kaikki)
 Enclosures and panel items bound to the device of their tag	Kotelot ja asennusosat sidottu tunnuksensa laitteeseen
 Encoder	Enkooderi
 Encrypted PDF files cannot be read	Salattuja PDF-tiedostoja ei voi lukea
@@ -1965,6 +1967,7 @@ No rooms found in the floor plan	Pohjapiirroksesta ei löytynyt tiloja
 No rooms on this level	Tässä kerroksessa ei ole tiloja
 No segment template named {}	Segmenttimallia nimeltä {} ei ole
 No simulation scenario tests that {} starts and stops as intended	Mikään simulaatioskenaario ei testaa, että {} käynnistyy ja pysähtyy tarkoitetulla tavalla
+No single wire is routed in the panel layout: place the devices and check the open wires	Kaappiasennuksessa ei ole reititetty yhtään yksittäistä johdinta: sijoita laitteet ja tarkista avoimet johdot
 No subproject {}	Aliprojektia {} ei ole
 No such inner wall	Tällaista väliseinää ei ole
 No such page or level	Sellaista sivua tai kerrosta ei ole
@@ -4039,6 +4042,7 @@ Unknown property {} in the format	Tuntematon ominaisuus {} muotoilussa
 Unknown replacement table {} in the format	Tuntematon korvaustaulukko {} muotoilussa
 Unknown revision	Tuntematon revisio
 Unknown settings level: {}	Tuntematon asetustaso: {}
+Unknown source {}, use panel, harness or all	Tuntematon lähde {}, käytä panel, harness tai all
 Unknown symbol	Tuntematon symboli
 Unknown symbol '{}'	Tuntematon symboli '{}'
 Unknown tool {}	Tuntematon työkalu {}
@@ -4173,6 +4177,7 @@ Wire {} – {} changed after one end of it was connected	Johtoa {} – {} on muu
 Wires at connection points	Johdot liitäntäpisteissä
 Wires at terminal clamps	Johtimet riviliittimien liitäntäkohdissa
 Wires from the door into another enclosure cannot follow a route or be followed	Ovesta toiseen koteloon kulkevat johdot eivät voi seurata reittiä eikä niitä voi seurata
+Wires in the list: harness, panel (single wires of the panel layout) or all (default: harness, panel in a project without harnesses)	Luettelon johdot: harness, panel (kaappiasennuksen yksittäiset johtimet) tai all (oletus: harness, panel projektissa ilman johtosarjoja)
 Wires join potentials that must not touch, such as L1 and N, without a load between them. Fix: follow the connection from the potentials named and remove or move the wire that joins them.	Johdot yhdistävät potentiaaleja, jotka eivät saa koskettaa toisiaan, kuten L1 ja N, ilman kuormaa niiden välissä. Korjaus: seuraa yhteyttä mainituista potentiaaleista ja poista tai siirrä ne yhdistävä johto.
 Wires that are electrically one connection, also through a feed-through terminal, carry different numbers. Fix: number the wires again, or give them the same number by hand.	Johdoilla, jotka muodostavat sähköisesti yhden yhteyden, myös läpivientiriviliittimen kautta, on eri numerot. Korjaus: numeroi johdot uudelleen tai anna niille sama numero käsin.
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Johdot, kaapelisymbolit, yhteysmäärittelyt, kaapelimäärittelyt, väyläyhteydet ja kenttäkaapelit sidottu tunnuksensa kaapeliin

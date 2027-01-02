@@ -36,6 +36,7 @@ A corner of the region lies more than {} mm from the origin	Угол облас�
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Коэффициент естественной освещённости лежит между 0 и 100 %; 0 берёт значение назначения
 A device tag must not be empty	Обозначение устройства не может быть пустым
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Ткань пропускает от 0 до 1 света, а её отверстия составляют не больше этой доли
+A harness goes with the source harness, an enclosure with the source panel	Жгут указывается с источником harness, корпус с источником panel
 A harness or a cable accessory shows a tag other than the name of its device	Жгут или принадлежность кабеля показывает обозначение, отличное от имени своего устройства
 A let line is a variable, not an element	Строка let — это переменная, а не элемент
 A letter code has the letters A to Z only: {}	Буквенный код содержит только буквы от A до Z: {}
@@ -678,6 +679,7 @@ Enclosure body	Корпус шкафа
 Enclosure climate	Климат корпуса
 Enclosure light	Светильник шкафа
 Enclosure not found - choose another one in the page properties	Корпус не найден – выберите другой в свойствах листа
+Enclosure whose single wires are listed, e.g. +CAB1 (default: all)	Корпус, одиночные провода которого перечисляются, например +CAB1 (по умолчанию: все)
 Enclosures and panel items bound to the device of their tag	Корпуса и элементы компоновки привязаны к устройству своего обозначения
 Encoder	Энкодер
 End bracket	Концевой держатель
@@ -1399,6 +1401,7 @@ No revision style with the ID {}	Нет стиля ревизии с ID {}
 No revision style {}	Нет стиля ревизии {}
 No room has luminaires or asks for light	Ни у одного помещения нет светильников или требований к свету
 No segment template named {}	Нет шаблона сегмента с именем {}
+No single wire is routed in the panel layout: place the devices and check the open wires	В компоновке шкафа не проложен ни один одиночный провод: разместите устройства и проверьте открытые провода
 No subproject {}	Нет подпроекта {}
 No such page or level	Нет такой страницы или такого уровня
 No such reference drawing on the page	Нет такого опорного чертежа на странице
@@ -2693,6 +2696,7 @@ Unknown object: {}	Неизвестный объект: {}
 Unknown placeholder {} in the file name	Неизвестный заполнитель {} в имени файла
 Unknown revision	Неизвестная ревизия
 Unknown settings level: {}	Неизвестный уровень настроек: {}
+Unknown source {}, use panel, harness or all	Неизвестный источник {}, используйте panel, harness или all
 Unknown symbol '{}'	Неизвестный символ '{}'
 Unknown tool {}	Неизвестный инструмент {}
 Unknown type {}	Неизвестный тип {}
@@ -2787,6 +2791,7 @@ Wire refers to unknown connection class {}	Соединение ссылаетс
 Wire {} – {} changed after it was wired	Провод {} – {} изменён после монтажа
 Wire {} – {} changed after one end of it was connected	Провод {} – {} изменён после подключения одного конца
 Wires at connection points	Провода в точках подключения
+Wires in the list: harness, panel (single wires of the panel layout) or all (default: harness, panel in a project without harnesses)	Провода в списке: harness, panel (одиночные провода компоновки шкафа) или all (по умолчанию: harness, в проекте без жгутов panel)
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Провода, символы кабелей, определения соединений, определения кабелей, шинные соединения и полевые кабели привязаны к кабелю своего обозначения
 Wires, cables and tubes	Провода, кабели и трубки
 Wiring machine	Автомат обработки проводов

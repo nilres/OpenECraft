@@ -33,6 +33,7 @@ A corner of the region lies more than {} mm from the origin	区域的一个角�
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	采光系数介于 0 和 100 % 之间；0 采用用途的值
 A device tag must not be empty	设备标识不能为空
 A fabric lets 0 to 1 of the light through, and its openings are at most that	织物透过 0 到 1 的光，其开孔至多为该值
+A harness goes with the source harness, an enclosure with the source panel	线束与来源 harness 一起使用，机柜与来源 panel 一起使用
 A harness or a cable accessory shows a tag other than the name of its device	线束或电缆附件显示的标识符与其设备名称不同
 A let line is a variable, not an element	let 行是变量，不是元素
 A letter code has the letters A to Z only: {}	字母代码只能包含字母 A 到 Z：{}
@@ -644,6 +645,7 @@ Enclosure body	柜体
 Enclosure climate	机柜温控
 Enclosure light	机柜照明灯
 Enclosure not found - choose another one in the page properties	未找到机柜 - 请在页属性中选择其他机柜
+Enclosure whose single wires are listed, e.g. +CAB1 (default: all)	列出其单根导线的机柜，例如 +CAB1（默认：全部）
 Enclosures and panel items bound to the device of their tag	机柜和布局元件已关联到其标识符对应的设备
 Encoder	编码器
 End bracket	终端固定件
@@ -1321,6 +1323,7 @@ No revision style with the ID {}	没有 ID 为 {} 的修订样式
 No revision style {}	没有修订样式 {}
 No room has luminaires or asks for light	没有房间含有灯具或要求光线
 No segment template named {}	没有名为 {} 的规划段模板
+No single wire is routed in the panel layout: place the devices and check the open wires	安装板布局中没有已布线的单根导线：请放置设备并检查未布线的导线
 No subproject {}	子项目 {} 不存在
 No such page or level	没有这样的页或楼层
 No such reference drawing on the page	页上没有这样的参考图纸
@@ -2560,6 +2563,7 @@ Unknown object: {}	未知对象：{}
 Unknown placeholder {} in the file name	文件名中有未知的占位符 {}
 Unknown revision	未知修订
 Unknown settings level: {}	未知的设置级别：{}
+Unknown source {}, use panel, harness or all	未知来源 {}，请使用 panel、harness 或 all
 Unknown symbol '{}'	未知符号“{}”
 Unknown tool {}	未知刀具 {}
 Unknown type {}	未知类型 {}
@@ -2652,6 +2656,7 @@ Wire refers to unknown connection class {}	连接引用了未知的连接类别 
 Wire {} – {} changed after it was wired	导线 {} – {} 在接线后已更改
 Wire {} – {} changed after one end of it was connected	导线 {} – {} 在一端连接后已更改
 Wires at connection points	连接点处的导线
+Wires in the list: harness, panel (single wires of the panel layout) or all (default: harness, panel in a project without harnesses)	列表中的导线：harness、panel（安装板布局的单根导线）或 all（默认：harness，没有线束的项目为 panel）
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	导线、电缆符号、连接定义、电缆定义、总线连接和现场电缆已关联到其标识符对应的电缆
 Wires, cables and tubes	导线、电缆和管子
 Wiring machine	导线加工机

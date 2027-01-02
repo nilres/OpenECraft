@@ -36,6 +36,7 @@ A corner of the region lies more than {} mm from the origin	Roh oblasti leží d
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Činitel denní osvětlenosti leží mezi 0 a 100 %; 0 převezme hodnotu využití
 A device tag must not be empty	Označení zařízení nesmí být prázdné
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Tkanina propouští 0 až 1 světla a její otvory jsou nanejvýš tak velké
+A harness goes with the source harness, an enclosure with the source panel	Kabelový svazek patří ke zdroji harness, skříň ke zdroji panel
 A harness or a cable accessory shows a tag other than the name of its device	Kabelový svazek nebo příslušenství kabelu zobrazuje jiné označení než název svého přístroje
 A let line is a variable, not an element	Řádek let je proměnná, ne prvek
 A letter code has the letters A to Z only: {}	Písmenný kód obsahuje jen písmena A až Z: {}
@@ -680,6 +681,7 @@ Enclosure body	Tělo skříně
 Enclosure climate	Klimatizace skříně
 Enclosure light	Svítidlo rozváděče
 Enclosure not found - choose another one in the page properties	Skříň nenalezena - ve vlastnostech stránky vyberte jinou
+Enclosure whose single wires are listed, e.g. +CAB1 (default: all)	Skříň, jejíž jednotlivé vodiče se vypíší, např. +CAB1 (výchozí: všechny)
 Enclosures and panel items bound to the device of their tag	Skříně a prvky rozváděče svázány s přístrojem svého označení
 Encoder	Snímač
 End bracket	Koncová příchytka
@@ -1401,6 +1403,7 @@ No revision style with the ID {}	Žádný styl revize s ID {}
 No revision style {}	Žádný styl revize {}
 No room has luminaires or asks for light	Žádná místnost nemá svítidla ani nepožaduje světlo
 No segment template named {}	Žádná šablona segmentu s názvem {}
+No single wire is routed in the panel layout: place the devices and check the open wires	V rozvržení rozváděče není veden žádný jednotlivý vodič: umístěte přístroje a zkontrolujte otevřené vodiče
 No subproject {}	Žádný podprojekt {}
 No such page or level	Taková stránka ani hladina neexistuje
 No such reference drawing on the page	Takový referenční výkres na stránce neexistuje
@@ -2695,6 +2698,7 @@ Unknown object: {}	Neznámý objekt: {}
 Unknown placeholder {} in the file name	Neznámý zástupný symbol {} v názvu souboru
 Unknown revision	Neznámá revize
 Unknown settings level: {}	Neznámá úroveň nastavení: {}
+Unknown source {}, use panel, harness or all	Neznámý zdroj {}, použijte panel, harness nebo all
 Unknown symbol '{}'	Neznámý symbol '{}'
 Unknown tool {}	Neznámý nástroj {}
 Unknown type {}	Neznámý typ {}
@@ -2789,6 +2793,7 @@ Wire refers to unknown connection class {}	Spoj odkazuje na neznámou třídu sp
 Wire {} – {} changed after it was wired	Vodič {} – {} byl po zapojení změněn
 Wire {} – {} changed after one end of it was connected	Vodič {} – {} byl změněn po připojení jednoho konce
 Wires at connection points	Vodiče na přípojných bodech
+Wires in the list: harness, panel (single wires of the panel layout) or all (default: harness, panel in a project without harnesses)	Vodiče v seznamu: harness, panel (jednotlivé vodiče rozvržení rozváděče) nebo all (výchozí: harness, v projektu bez kabelových svazků panel)
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Vodiče, symboly kabelů, definice spojení, definice kabelů, spojení sběrnice a polní kabely svázány s kabelem svého označení
 Wires, cables and tubes	Vodiče, kabely a trubky
 Wiring machine	Automat na zpracování vodičů

@@ -36,6 +36,7 @@ A corner of the region lies more than {} mm from the origin	Un vertice della reg
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Un fattore di luce diurna è compreso tra 0 e 100 %; 0 prende quello dell'uso
 A device tag must not be empty	La sigla del dispositivo non deve essere vuota
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Un tessuto lascia passare da 0 a 1 della luce e le sue aperture sono al massimo pari a tale valore
+A harness goes with the source harness, an enclosure with the source panel	Un cablaggio va con la sorgente harness, un armadio con la sorgente panel
 A harness or a cable accessory shows a tag other than the name of its device	Un cablaggio o un accessorio di cavo mostra una sigla diversa dal nome del suo dispositivo
 A let line is a variable, not an element	Una riga let è una variabile, non un elemento
 A letter code has the letters A to Z only: {}	Un codice letterale contiene solo le lettere dalla A alla Z: {}
@@ -680,6 +681,7 @@ Enclosure body	Corpo dell'armadio
 Enclosure climate	Climatizzazione armadio
 Enclosure light	Lampada per armadio
 Enclosure not found - choose another one in the page properties	Armadio non trovato - scegline un altro nelle proprietà della pagina
+Enclosure whose single wires are listed, e.g. +CAB1 (default: all)	Armadio i cui fili singoli vengono elencati, ad es. +CAB1 (predefinito: tutti)
 Enclosures and panel items bound to the device of their tag	Armadi ed elementi del layout collegati al dispositivo della loro sigla
 Encoder	Encoder
 End bracket	Supporto terminale
@@ -1402,6 +1404,7 @@ No revision style with the ID {}	Nessuno stile di revisione con ID {}
 No revision style {}	Nessuno stile di revisione {}
 No room has luminaires or asks for light	Nessun locale ha apparecchi di illuminazione o richiede luce
 No segment template named {}	Nessun modello di segmento denominato {}
+No single wire is routed in the panel layout: place the devices and check the open wires	Nessun filo singolo è instradato nel layout del quadro: posizionare i dispositivi e controllare i fili aperti
 No subproject {}	Nessun sottoprogetto {}
 No such page or level	Pagina o piano inesistente
 No such reference drawing on the page	Nessun disegno di riferimento di questo tipo nella pagina
@@ -2700,6 +2703,7 @@ Unknown object: {}	Oggetto sconosciuto: {}
 Unknown placeholder {} in the file name	Segnaposto {} sconosciuto nel nome del file
 Unknown revision	Revisione sconosciuta
 Unknown settings level: {}	Livello di impostazioni sconosciuto: {}
+Unknown source {}, use panel, harness or all	Sorgente sconosciuta {}, usare panel, harness o all
 Unknown symbol '{}'	Simbolo sconosciuto '{}'
 Unknown tool {}	Utensile sconosciuto {}
 Unknown type {}	Tipo sconosciuto {}
@@ -2794,6 +2798,7 @@ Wire refers to unknown connection class {}	Il collegamento fa riferimento alla c
 Wire {} – {} changed after it was wired	Il conduttore {} – {} è stato modificato dopo la cablatura
 Wire {} – {} changed after one end of it was connected	Il conduttore {} – {} è stato modificato dopo il collegamento di una sua estremità
 Wires at connection points	Conduttori ai punti di connessione
+Wires in the list: harness, panel (single wires of the panel layout) or all (default: harness, panel in a project without harnesses)	Fili nell'elenco: harness, panel (fili singoli del layout del quadro) o all (predefinito: harness, panel in un progetto senza cablaggi)
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Conduttori, simboli di cavo, definizioni di collegamento, definizioni di cavo, collegamenti bus e cavi di campo collegati al cavo della loro sigla
 Wires, cables and tubes	Conduttori, cavi e tubi
 Wiring machine	Macchina per la lavorazione dei conduttori

@@ -36,6 +36,7 @@ A corner of the region lies more than {} mm from the origin	A tartomány egyik s
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	A nappali fénytényező 0 és 100 % között van; a 0 a használat értékét veszi
 A device tag must not be empty	Az eszközazonosító nem lehet üres
 A fabric lets 0 to 1 of the light through, and its openings are at most that	A szövet a fény 0–1 részét engedi át, nyílásai legfeljebb ennyi
+A harness goes with the source harness, an enclosure with the source panel	A kábelköteg a harness forráshoz, a szekrény a panel forráshoz tartozik
 A harness or a cable accessory shows a tag other than the name of its device	Egy kábelköteg vagy kábeltartozék a készüléke nevétől eltérő azonosítót mutat
 A let line is a variable, not an element	Egy let sor változó, nem elem
 A letter code has the letters A to Z only: {}	A betűkód csak A és Z közötti betűkből állhat: {}
@@ -678,6 +679,7 @@ Enclosure body	Szekrénytest
 Enclosure climate	Szekrényklimatizálás
 Enclosure light	Szekrényvilágítás
 Enclosure not found - choose another one in the page properties	A szekrény nem található – válasszon másikat az oldaltulajdonságokban
+Enclosure whose single wires are listed, e.g. +CAB1 (default: all)	Szekrény, amelynek egyes vezetékei a listába kerülnek, pl. +CAB1 (alapértelmezés: mind)
 Enclosures and panel items bound to the device of their tag	Szekrények és elrendezési elemek az azonosítójuk készülékéhez kötve
 Encoder	Jeladó
 End bracket	Végbak
@@ -1399,6 +1401,7 @@ No revision style with the ID {}	Nincs {} azonosítójú revíziós stílus
 No revision style {}	Nincs {} revízióstílus
 No room has luminaires or asks for light	Egyetlen helyiségnek sincs lámpatestje, és egyik sem kér fényt
 No segment template named {}	Nincs ilyen nevű szegmenssablon: {}
+No single wire is routed in the panel layout: place the devices and check the open wires	A szekrényelrendezésben nincs vezetve egyetlen egyes vezeték sem: helyezze el a készülékeket, és ellenőrizze a nyitott vezetékeket
 No subproject {}	Nincs ilyen alprojekt: {}
 No such page or level	Nincs ilyen oldal vagy szint
 No such reference drawing on the page	Nincs ilyen referenciarajz az oldalon
@@ -2692,6 +2695,7 @@ Unknown object: {}	Ismeretlen objektum: {}
 Unknown placeholder {} in the file name	Ismeretlen helyőrző a fájlnévben: {}
 Unknown revision	Ismeretlen revízió
 Unknown settings level: {}	Ismeretlen beállítási szint: {}
+Unknown source {}, use panel, harness or all	Ismeretlen forrás: {}, használja ezt: panel, harness vagy all
 Unknown symbol '{}'	Ismeretlen szimbólum: '{}'
 Unknown tool {}	Ismeretlen szerszám: {}
 Unknown type {}	Ismeretlen típus: {}
@@ -2786,6 +2790,7 @@ Wire refers to unknown connection class {}	Az összeköttetés ismeretlen össze
 Wire {} – {} changed after it was wired	A(z) {} – {} vezeték a bekötése után módosult
 Wire {} – {} changed after one end of it was connected	A(z) {} – {} vezeték az egyik végének bekötése után módosult
 Wires at connection points	Vezetékek a csatlakozási pontokon
+Wires in the list: harness, panel (single wires of the panel layout) or all (default: harness, panel in a project without harnesses)	A lista vezetékei: harness, panel (a szekrényelrendezés egyes vezetékei) vagy all (alapértelmezés: harness, kábelköteg nélküli projektben panel)
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Vezetékek, kábelszimbólumok, összeköttetés-definíciók, kábeldefiníciók, buszkapcsolatok és terepi kábelek az azonosítójuk kábeléhez kötve
 Wires, cables and tubes	Vezetékek, kábelek és csövek
 Wiring machine	Huzalfeldolgozó automata

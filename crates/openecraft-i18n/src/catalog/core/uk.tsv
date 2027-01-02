@@ -36,6 +36,7 @@ A corner of the region lies more than {} mm from the origin	Кут област�
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Коефіцієнт денного світла лежить між 0 і 100 %; 0 бере значення призначення
 A device tag must not be empty	Позначення пристрою не може бути порожнім
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Тканина пропускає від 0 до 1 світла, а її отвори становлять не більше цього
+A harness goes with the source harness, an enclosure with the source panel	Джгут вказується з джерелом harness, корпус із джерелом panel
 A harness or a cable accessory shows a tag other than the name of its device	Джгут або аксесуар кабелю показує позначення, відмінне від імені свого пристрою
 A let line is a variable, not an element	Рядок let — це змінна, а не елемент
 A letter code has the letters A to Z only: {}	Літерний код містить лише літери від A до Z: {}
@@ -678,6 +679,7 @@ Enclosure body	Корпус (основа)
 Enclosure climate	Тепловий режим корпусу
 Enclosure light	Світильник шафи
 Enclosure not found - choose another one in the page properties	Корпус не знайдено – виберіть інший у властивостях сторінки
+Enclosure whose single wires are listed, e.g. +CAB1 (default: all)	Корпус, одиночні проводи якого перелічуються, наприклад +CAB1 (типово: усі)
 Enclosures and panel items bound to the device of their tag	Корпуси та елементи компонування прив’язано до пристрою свого позначення
 Encoder	Енкодер
 End bracket	Кінцевий фіксатор
@@ -1399,6 +1401,7 @@ No revision style with the ID {}	Немає стилю ревізії з ID {}
 No revision style {}	Немає стилю ревізії {}
 No room has luminaires or asks for light	Жодне приміщення не має світильників і не вимагає світла
 No segment template named {}	Немає шаблону сегмента з назвою {}
+No single wire is routed in the panel layout: place the devices and check the open wires	У компонуванні шафи не прокладено жодного одиночного проводу: розмістіть пристрої та перевірте відкриті проводи
 No subproject {}	Немає підпроєкту {}
 No such page or level	Немає такої сторінки або такого поверху
 No such reference drawing on the page	Немає такого опорного креслення на сторінці
@@ -2692,6 +2695,7 @@ Unknown object: {}	Невідомий об’єкт: {}
 Unknown placeholder {} in the file name	Невідомий заповнювач {} в імені файлу
 Unknown revision	Невідома ревізія
 Unknown settings level: {}	Невідомий рівень налаштувань: {}
+Unknown source {}, use panel, harness or all	Невідоме джерело {}, використовуйте panel, harness або all
 Unknown symbol '{}'	Невідомий символ '{}'
 Unknown tool {}	Невідомий інструмент {}
 Unknown type {}	Невідомий тип {}
@@ -2786,6 +2790,7 @@ Wire refers to unknown connection class {}	З’єднання посилаєт�
 Wire {} – {} changed after it was wired	Провід {} – {} змінено після монтажу
 Wire {} – {} changed after one end of it was connected	Провід {} – {} змінено після підключення одного кінця
 Wires at connection points	Проводи в точках підключення
+Wires in the list: harness, panel (single wires of the panel layout) or all (default: harness, panel in a project without harnesses)	Проводи у списку: harness, panel (одиночні проводи компонування шафи) або all (типово: harness, у проєкті без джгутів panel)
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Проводи, символи кабелів, визначення з’єднань, визначення кабелів, шинні з’єднання і польові кабелі прив’язано до кабелю свого позначення
 Wires, cables and tubes	Проводи, кабелі та шланги
 Wiring machine	Автомат обробки проводів

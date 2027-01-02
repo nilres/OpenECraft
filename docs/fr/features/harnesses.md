@@ -61,6 +61,16 @@ coupe, longueurs de dénudage, contacts et joints), aussi aux formats de Komax
 topologie, les protections, les fixations, le traitement d'extrémité et les autres
 pièces depuis la ligne de commande et MCP.
 
+Les fils simples d'une armoire entrent aussi dans ces quatre listes : `source` choisit
+`harness`, `panel` (les fils routés dans l'implantation d'armoire qui n'appartiennent à aucun
+faisceau et ne sont pas des conducteurs de câble) ou `all`, `enclosure` une armoire. Sans
+eux, les listes contiennent les faisceaux, et les fils d'armoire dans un projet qui n'en a
+pas. Un fil qui continue dans une autre armoire figure dans la liste de celle où il commence :
+il n'est donc coupé qu'une fois. Les longueurs sont celles du routage, les longueurs de
+dénudage et les embouts ceux des extrémités ; d'un embout double, la liste nomme l'article une
+fois, au premier de ses deux fils qui y figure. Les liaisons que l'implantation n'a pas pu
+router n'ont pas de longueur et n'y figurent pas : vérifiez d'abord les fils ouverts.
+
 ## Plans de clouage
 
 Planches à l'échelle : le toron sous forme de branches allant d'un noeud commun aux
