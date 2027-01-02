@@ -393,14 +393,14 @@ fn a_layer_is_given_to_the_connections_by_command() {
     assert_eq!(run(&mut s, "set_potential", json!({ "name": "L1", "line_layer": "Power" })).unwrap()["line_layer"], "Power");
     assert_eq!(run(&mut s, "set_potential", json!({ "name": "L1", "line_layer": "nope" })).unwrap_err(), "No layer nope");
     assert_eq!(run(&mut s, "set_potential", json!({ "name": "L1", "line_layer": "" })).unwrap()["line_layer"], "");
-    run(&mut s, "add_wire", json!({ "page": "1", "points": [[40, 40], [80, 40]] })).unwrap();
+    let wire = run(&mut s, "add_wire", json!({ "page": "1", "points": [[40, 40], [80, 40]] })).unwrap()["ids"][0].clone();
     let given = |s: &Session| s.project().unwrap().pages[0].conn_defs.iter().map(|c| c.layer.clone()).collect::<Vec<_>>();
     let ids = run(&mut s, "place_definition_points", json!({ "page": "1", "points": [[60, 30], [60, 50]], "line_layer": "Power" })).unwrap()["ids"].clone();
     assert_eq!(given(&s), ["Power"]);
     assert!(run(&mut s, "update_definition_points", json!({ "page": "1", "ids": ids, "line_layer": "nope" })).is_err());
     run(&mut s, "update_definition_points", json!({ "page": "1", "ids": ids, "line_layer": "" })).unwrap();
     assert_eq!(given(&s), [""]);
-    run(&mut s, "place_definition_point", json!({ "page": "1", "line": 0, "t": 0.2, "line_layer": "Power" })).unwrap();
+    run(&mut s, "place_definition_point", json!({ "page": "1", "line": wire, "t": 0.2, "line_layer": "Power" })).unwrap();
     assert_eq!(given(&s), ["", "Power"]);
 }
 
