@@ -356,3 +356,53 @@ fn the_defaults_pass_on_through_the_potentials_by_command() {
     assert!(run(&mut s, "set_wire_defaults", json!({ "color": "BU" })).unwrap().get("connections_changed").is_none());
     assert!(through(&mut s), "left as it is when not named");
 }
+
+/// F06.12: frequency and counter potentials by command; an unknown potential and the potential itself are refused.
+#[test]
+fn a_potential_states_its_frequency_and_counter_potentials() {
+    let mut s = new_session();
+    let set = run(&mut s, "set_potential", json!({ "name": "L1", "frequency": 50, "counter_potentials": ["N", "L2", "N"] })).unwrap();
+    assert_eq!((&set["frequency"], &set["counter_potentials"]), (&json!(50.0), &json!(["N", "L2"])));
+    for wrong in [json!(["nope"]), json!(["L1"])] {
+        assert!(run(&mut s, "set_potential", json!({ "name": "L1", "counter_potentials": wrong })).is_err());
+    }
+    assert!(run(&mut s, "set_potential", json!({ "name": "L1", "frequency": -1 })).is_err());
+    run(&mut s, "set_potential", json!({ "name": "N", "new_name": "N1" })).unwrap();
+    assert_eq!(s.project().unwrap().potential("L1").unwrap().counters, ["N1", "L2"], "renamed there too");
+    assert_eq!(run(&mut s, "set_potential", json!({ "name": "L1", "counter_potentials": [] })).unwrap()["counter_potentials"], json!([]));
+}
+
+/// F06.12: the command names the places of a potential, and refuses a name that is none.
+#[test]
+fn the_places_of_a_potential_are_listed() {
+    let mut s = demo_session();
+    let all = run(&mut s, "list_potential_places", json!({})).unwrap();
+    let drawn = all.as_array().unwrap().iter().find(|p| !p["symbols"].as_array().unwrap().is_empty()).expect("a potential symbol in the demo").clone();
+    assert!(!drawn["pages"].as_array().unwrap().is_empty() && !drawn["wires"].as_array().unwrap().is_empty(), "{drawn}");
+    assert!(drawn["symbols"][0]["reference"].as_str().unwrap().starts_with('/'), "{drawn}");
+    let one = run(&mut s, "list_potential_places", json!({ "name": drawn["name"] })).unwrap();
+    assert_eq!(one, json!([drawn]));
+    assert_eq!(run(&mut s, "list_potential_places", json!({ "name": "nope" })).unwrap_err(), "No potential nope");
+}
+
+/// F06.6: a potential and a definition point take a layer of the project, and no other name.
+#[test]
+fn a_layer_is_given_to_the_connections_by_command() {
+    let mut s = new_session();
+    s.project_mut().unwrap().layers.push(openecraft_core::graphics::Layer::new("Power"));
+    assert_eq!(run(&mut s, "set_potential", json!({ "name": "L1", "line_layer": "Power" })).unwrap()["line_layer"], "Power");
+    assert_eq!(run(&mut s, "set_potential", json!({ "name": "L1", "line_layer": "nope" })).unwrap_err(), "No layer nope");
+    assert_eq!(run(&mut s, "set_potential", json!({ "name": "L1", "line_layer": "" })).unwrap()["line_layer"], "");
+    let wire = run(&mut s, "add_wire", json!({ "page": "1", "points": [[40, 40], [80, 40]] })).unwrap()["ids"][0].clone();
+    let given = |s: &Session| s.project().unwrap().pages[0].conn_defs.iter().map(|c| c.layer.clone()).collect::<Vec<_>>();
+    let ids = run(&mut s, "place_definition_points", json!({ "page": "1", "points": [[60, 30], [60, 50]], "line_layer": "Power" })).unwrap()["ids"].clone();
+    assert_eq!(given(&s), ["Power"]);
+    assert!(run(&mut s, "update_definition_points", json!({ "page": "1", "ids": ids, "line_layer": "nope" })).is_err());
+    run(&mut s, "update_definition_points", json!({ "page": "1", "ids": ids, "line_layer": "" })).unwrap();
+    assert_eq!(given(&s), [""]);
+    run(&mut s, "place_definition_point", json!({ "page": "1", "line": wire, "t": 0.2, "line_layer": "Power" })).unwrap();
+    assert_eq!(given(&s), ["", "Power"]);
+    // Joined in one point, the layer stays.
+    run(&mut s, "merge_definition_points", json!({ "wires": [wire] })).unwrap();
+    assert_eq!(given(&s), ["Power"]);
+}

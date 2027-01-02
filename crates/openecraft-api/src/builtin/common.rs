@@ -1,8 +1,8 @@
 //! Helpers shared by the built-in commands and the tools of the command line: pages by
 //! name, JSON of pages and symbols, reports by name.
 
-use crate::params::{param, Args, Kind, Param};
-use crate::Plugins;
+use crate::params::{optional, param, Args, Kind, Param};
+use crate::{Ctx, Plugins};
 use openecraft_core::geom::P;
 use openecraft_core::model::*;
 use openecraft_core::structure;
@@ -12,6 +12,19 @@ use serde_json::{json, Value};
 
 pub const PAGE: Param = param("page", Kind::Str, tr_const!("Page name as shown by list_pages"));
 pub const SECTION: Param = param("section", Kind::Str, tr_const!("Section number as shown by list_sections, e.g. 2.3"));
+
+pub const LINE_LAYER: Param = optional("line_layer", Kind::Str, tr_const!("Layer whose colour, line type and line weight the connections are drawn with (empty = none)"));
+
+/// The layer the parameter `line_layer` names when given: one of the project or empty.
+pub fn line_layer_arg(prj: &Project, a: &Args) -> Result<Option<String>, String> {
+    let Some(v) = a.str("line_layer").map(str::trim) else { return Ok(None) };
+    if !v.is_empty() {
+        if let Some(e) = openecraft_core::graphics::layer_problem(prj, v) {
+            return Err(crate::coded(crate::ErrorKind::NotFound, e));
+        }
+    }
+    Ok(Some(v.to_string()))
+}
 
 /// `DeviceList` → `device_list`.
 pub fn snake(debug: impl std::fmt::Debug) -> String {
@@ -160,6 +173,17 @@ pub fn drawable(prj: &Project, name: &str) -> Result<usize, String> {
 pub fn generated(prj: &Project, i: usize) -> String {
     let page = &prj.pages[i];
     crate::coded(crate::ErrorKind::Locked, prj.built_in_cover_hint(page).unwrap_or_else(|| tr_fmt!("Page {} is generated and cannot be edited", page.name)))
+}
+
+/// [`Ctx::edit`] for a command that goes through the whole project: one that would change released pages is refused with
+/// those, so that `start_revision` can start the next revision for them.
+pub fn edit_unreleased<R>(ctx: &mut Ctx, f: impl FnOnce(&mut Project) -> Result<R, String>) -> Result<R, String> {
+    let released: Vec<_> = ctx.project().pages.as_arcs().iter().filter(|pg| pg.locked).cloned().collect();
+    ctx.edit(|prj| {
+        let out = f(prj)?;
+        let changed: Vec<u64> = prj.pages.as_arcs().iter().filter(|pg| released.iter().any(|old| old.id == pg.id && !std::sync::Arc::ptr_eq(old, pg) && old != *pg)).map(|pg| pg.id).collect();
+        if changed.is_empty() { Ok(out) } else { Err(openecraft_core::model::released::Refusal::of(prj, changed).refuse()) }
+    })
 }
 
 /// A colour written `#RRGGBB` (the `#` may be left out).

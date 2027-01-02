@@ -97,6 +97,7 @@ impl App {
             Cmd::Paste | Cmd::PasteKeepTags => self.editor.clip.as_ref().is_some_and(|clip| self.page_editable() || clip.only_graphics()),
             Cmd::CopyToProject => self.active_doc != Pane::LayoutView && !self.copy_targets().is_empty() && self.copy_source_ok(),
             Cmd::AlignCoreLabels => self.core_label_definition().is_some(),
+            Cmd::TrackNet | Cmd::TrackSignal | Cmd::TrackPotential => self.selected_wire().is_some() || self.editor.tracking.as_ref().map(|t| t.extent) == tracked_extent(cmd),
             // The text mode selects texts of symbols and wires, not items.
             Cmd::SelectSameType => has_sel && !self.editor.text_mode,
             // shortcut: asked in every frame, so a big selection is not looked at; without a frame around it the command keeps it as it is.
@@ -116,6 +117,7 @@ impl App {
             Cmd::PdfInLanguage => !self.session.prj.languages.targets.is_empty(),
             Cmd::UpdateReportBlocks => !self.session.prj.report_blocks.is_empty(),
             Cmd::RenameDevice => self.selected_tag().is_some_and(|tag| !self.name_outside(&tag)),
+            Cmd::ExchangeDeviceTags => !self.view_only() && self.plugins.command("exchange_device_tags").is_some() && self.two_selected_devices().is_some_and(|(a, b)| !self.name_outside(&a) && !self.name_outside(&b)),
             Cmd::PartSelection => self.selected_tag().is_some_and(|tag| !self.device_outside(&tag)),
             Cmd::EditSymbol => self.selected_symbol().is_some(),
             Cmd::ReplaceSymbol => !self.view_only() && self.plugins.command("update_symbol").is_some() && !self.replace_targets().is_empty(),
@@ -124,6 +126,9 @@ impl App {
             Cmd::CopySymbolToProject => !self.view_only() && self.plugins.command("copy_symbol_to_project").is_some() && self.selected_builtin_symbol().is_some(),
             Cmd::ExchangeConnectionEnds => !self.view_only() && self.plugins.command("exchange_connection_ends").is_some() && self.selected_connection().is_some(),
             Cmd::RenameCable => self.selected_cable().is_some_and(|id| !self.cable_outside(id)) && self.page_unlocked() && !self.view_only() && self.can_rename_cable(),
+            Cmd::GenerateCables => !self.view_only() && self.plugins.command("generate_lines").is_some(),
+            Cmd::NewDevice => !self.view_only() && self.plugins.command("create_devices").is_some(),
+            Cmd::NumberCables => !self.view_only() && !self.session.prj.cables.is_empty() && self.plugins.command("number_cables").is_some(),
             Cmd::NewTerminalStrip => !self.view_only(),
             Cmd::Git | Cmd::GitSetUp | Cmd::GitCommit | Cmd::GitSync | Cmd::GitBranches | Cmd::GitPullRequest | Cmd::GitClone => openecraft_ui::io::has_file_system(),
             Cmd::SyncLibrary => openecraft_ui::io::has_file_system() && !self.view_only(),
@@ -358,6 +363,7 @@ impl App {
             Cmd::SwitchedOffOptions => !self.shell.hide_switched_off,
             Cmd::WireColours => self.session.prj.wire_colors,
             Cmd::HighlightDevice => self.shell.highlight_device,
+            Cmd::TrackNet | Cmd::TrackSignal | Cmd::TrackPotential => self.editor.tracking.as_ref().map(|t| t.extent) == tracked_extent(cmd),
             Cmd::WorkspaceSchematic => self.workspace == Workspace::Schematic,
             Cmd::WorkspacePanel => self.workspace == Workspace::Panel,
             Cmd::WorkspaceWiring => self.workspace == Workspace::Wiring,
@@ -391,6 +397,7 @@ impl App {
             Cmd::CornerTool => *tool == Tool::Junction(JunctionKind::Corner),
             Cmd::CrossingTool => *tool == Tool::Junction(JunctionKind::Crossing),
             Cmd::BridgeTool => *tool == Tool::Junction(JunctionKind::Bridge),
+            Cmd::BreakPointTool => *tool == Tool::Junction(JunctionKind::Break),
             Cmd::LineTool => *tool == Tool::Line,
             Cmd::RectTool => *tool == Tool::Rect,
             Cmd::DeviceBoxTool => *tool == Tool::DeviceBox,
@@ -511,6 +518,15 @@ impl App {
         }
     }
 
+    /// The tags of the devices selected on the page, when they are exactly two.
+    pub(super) fn two_selected_devices(&self) -> Option<(String, String)> {
+        let prj = &self.session.prj;
+        let selected = prj.pages.get(self.session.page)?.symbols.iter().filter(|s| self.editor.selection.contains(&s.id) && !s.tag.is_empty() && prj.cable(&s.tag).is_none());
+        let mut tags = selected.map(|s| s.tag.clone()).collect::<std::collections::BTreeSet<_>>().into_iter();
+        let two = (tags.next()?, tags.next()?);
+        tags.next().is_none().then_some(two)
+    }
+
     /// Draws a function once more as the canvas asks (Place in another representation), through the command
     /// `place_function`, so that its refusals and its plugin apply as on the command line.
     pub(super) fn place_function(&mut self, ctx: &egui::Context, req: crate::editor::PlaceFunction) {
@@ -528,6 +544,7 @@ impl App {
                 if let Some(n) = v["wires_cut"].as_u64().filter(|n| *n > 0) {
                     self.notify(ctx, tr_fmt!("The new symbol cuts {} wires", n));
                 }
+                self.place_next_piece(ctx, &req);
             }
             Err(e) => self.notify_error(ctx, e),
         }
@@ -543,6 +560,19 @@ impl App {
                 self.editor.selection = [id].into();
             }
         }
+    }
+
+    /// Keeps the tool after a piece of a terminal while its part has connection points that nothing shows yet, so that each
+    /// further click draws the next piece; Esc ends it.
+    fn place_next_piece(&mut self, ctx: &egui::Context, req: &crate::editor::PlaceFunction) {
+        let prj = &self.session.prj;
+        let piece = prj.pages[req.page].symbols.iter().rev().find(|s| self.editor.selection.contains(&s.id)).filter(|s| s.is_piece());
+        let Some(terminal) = piece.map(|s| s.function) else { return };
+        let left = openecraft_core::strips::distributed::open_points(prj, terminal);
+        let Some(key) = prj.symbol(&req.symbol).map(|d| d.key).filter(|_| !left.is_empty()) else { return };
+        self.set_tool(Tool::Place(key));
+        self.editor.place_function = Some(terminal);
+        self.notify(ctx, tr_fmt!("Click to draw the next piece · connection points not drawn yet: {} · Esc to finish", left.join(", ")));
     }
 
     /// The other user of a shared project who holds a page `req` would change beside the one clicked: a function drawn
@@ -894,6 +924,7 @@ impl App {
                 self.io.open(ctx, Purpose::Document);
             }
             Cmd::NewSection => self.new_section(ctx),
+            Cmd::NewDevice => self.open_new_device(),
             Cmd::NewTerminalStrip => self.eng.new_strip = Some(openecraft_core::ops::next_strip_tag(&self.session.prj)),
             Cmd::RenumberPages => self.numbering_ui.show_pages = true,
             Cmd::DuplicatePage => self.duplicate_pages(ctx),
@@ -1032,14 +1063,15 @@ impl App {
             Cmd::CornerTool => self.set_tool(Tool::Junction(JunctionKind::Corner)),
             Cmd::CrossingTool => self.set_tool(Tool::Junction(JunctionKind::Crossing)),
             Cmd::BridgeTool => self.set_tool(Tool::Junction(JunctionKind::Bridge)),
+            Cmd::BreakPointTool => self.set_tool(Tool::Junction(JunctionKind::Break)),
             Cmd::InterruptionPoint => self.set_tool(Tool::Place("intr")),
             Cmd::PotentialPoint => self.set_tool(Tool::Place("pot")),
             Cmd::DeviceBoxTool => self.set_tool(Tool::DeviceBox),
             Cmd::DeviceBoxOutlineTool => self.set_tool(Tool::DeviceBoxOutline),
             Cmd::DeviceConnectionTool => self.set_tool(Tool::Place(openecraft_core::symbols::DEVICE_POINT)),
             Cmd::InsertMacro => self.show_pane(Pane::Tool(ToolPane::Macros)),
-            Cmd::SaveSelectionAsMacro => self.save_as_macro(false),
-            Cmd::SavePageAsMacro => self.save_as_macro(true),
+            Cmd::SaveSelectionAsMacro => self.save_as_macro(ctx, false),
+            Cmd::SavePageAsMacro => self.save_as_macro(ctx, true),
             Cmd::GenerateMacros => self.generate_macros(ctx),
             Cmd::LineTool => self.set_tool(Tool::Line),
             Cmd::RectTool => self.set_tool(Tool::Rect),
@@ -1141,6 +1173,13 @@ impl App {
             Cmd::RenameCable => {
                 if let Some(id) = self.selected_cable() { self.open_cable_rename(id); }
             }
+            Cmd::GenerateCables => self.open_cable_generation(),
+            Cmd::ExchangeDeviceTags => {
+                if let Some((a, b)) = self.two_selected_devices() {
+                    self.exchange_device_tags(ctx, &a, &b);
+                }
+            }
+            Cmd::NumberCables => self.cable_numbering.show = true,
             Cmd::RenameDevice => {
                 if let Some(tag) = self.selected_tag() {
                     self.rename_device = Some((tag.clone(), tag));
@@ -1242,6 +1281,7 @@ impl App {
                 }
             }
             Cmd::HighlightDevice => self.shell.highlight_device = !self.shell.highlight_device,
+            Cmd::TrackNet | Cmd::TrackSignal | Cmd::TrackPotential => self.follow_connection(ctx, cmd),
             Cmd::WorkspaceSchematic => self.set_workspace(Workspace::Schematic),
             Cmd::WorkspacePanel => self.set_workspace(Workspace::Panel),
             Cmd::WorkspaceWiring => self.set_workspace(Workspace::Wiring),
@@ -2174,6 +2214,34 @@ impl App {
         }
     }
 
+    /// The first wire of the selection.
+    fn selected_wire(&self) -> Option<u64> {
+        let page = self.session.prj.pages.get(self.session.page)?;
+        page.wires.iter().map(|w| w.id).find(|id| self.editor.selection.contains(id))
+    }
+
+    /// Follows the connection of the selected wire over the pages, on every page pane, and says
+    /// where it runs; the same command again on it, or without a wire, ends it.
+    fn follow_connection(&mut self, ctx: &egui::Context, cmd: Cmd) {
+        let Some(extent) = tracked_extent(cmd) else { return };
+        let was = self.editor.tracking.as_ref().filter(|t| t.extent == extent).map(|t| t.wire);
+        let wire = self.selected_wire().filter(|w| Some(*w) != was);
+        self.follow_wire(ctx, wire, extent);
+    }
+
+    /// Follows the connection of `wire` as far as `extent` says on every page pane; without a wire ends it.
+    pub(super) fn follow_wire(&mut self, ctx: &egui::Context, wire: Option<u64>, extent: openecraft_core::potentials::Extent) {
+        self.editor.tracking = wire.map(|w| crate::editor::Tracking::new(&self.session.prj, &self.session.analysis, w, extent));
+        if let Some(t) = &self.editor.tracking {
+            let pages: Vec<String> = t.pages().into_iter().filter_map(|p| self.session.prj.pages.get(p)).map(|pg| self.session.prj.page_full_name(pg)).collect();
+            let text = tr_fmt!("Tracked over {} wires on pages {}", t.wires.len(), pages.join(", "));
+            self.notify(ctx, text);
+        }
+        for slot in &mut self.views.slots {
+            slot.editor.tracking.clone_from(&self.editor.tracking);
+        }
+    }
+
     pub(super) fn close_page_tab(&mut self, id: u64) {
         if self.page_tabs.len() < 2 {
             return;
@@ -2188,6 +2256,17 @@ impl App {
                 self.turn_page(i, 0);
             }
         }
+    }
+}
+
+/// How far a tracking command follows a connection.
+fn tracked_extent(cmd: Cmd) -> Option<openecraft_core::potentials::Extent> {
+    use openecraft_core::potentials::Extent;
+    match cmd {
+        Cmd::TrackNet => Some(Extent::Net),
+        Cmd::TrackSignal => Some(Extent::Signal),
+        Cmd::TrackPotential => Some(Extent::Potential),
+        _ => None,
     }
 }
 
