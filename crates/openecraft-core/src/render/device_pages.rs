@@ -88,7 +88,7 @@ fn places(e: &crate::index::DeviceEntry) -> [(&'static str, &[Loc]); 5] {
     ]
 }
 
-fn lines_of(prj: &Project, tag: &str, e: &crate::index::DeviceEntry, sel: &[usize]) -> Vec<Line> {
+fn lines_of(prj: &Project, tag: &str, e: &crate::index::DeviceEntry, on: &HashSet<usize>) -> Vec<Line> {
     let mut out = vec![Line::Heading(tr("Properties").into())];
     let device = Object::Device(tag.to_string());
     // What follows from the parts and the places stands in their lists; the price is no matter of the document.
@@ -114,7 +114,7 @@ fn lines_of(prj: &Project, tag: &str, e: &crate::index::DeviceEntry, sel: &[usiz
             // What tells it from the others there: the number of a terminal, the address of a channel, the connection points.
             let own = |key| properties::get(prj, &Object::Function(l.sym_id), key);
             let value = [l.reference(prj), own("function.label"), own("function.pins"), page.description.clone()].into_iter().filter(|t| !t.is_empty()).collect::<Vec<_>>().join("   ");
-            row(&mut out, if i == 0 { role } else { "" }, &value, sel.contains(&l.page).then_some((l.page, l.pos)));
+            row(&mut out, if i == 0 { role } else { "" }, &value, on.contains(&l.page).then_some((l.page, l.pos)));
         }
     }
     out
@@ -122,12 +122,19 @@ fn lines_of(prj: &Project, tag: &str, e: &crate::index::DeviceEntry, sel: &[usiz
 
 /// The devices drawn on the pages `sel` whose tag matches `filter` ([`crate::report_blocks::matches`]; empty: all), in the order of their tags.
 pub fn devices<'a>(an: &'a Analysis, sel: &'a [usize], filter: &'a str) -> impl Iterator<Item = &'a String> {
-    let drawn = |e: &crate::index::DeviceEntry| places(e).iter().any(|(_, locs)| locs.iter().any(|l| sel.contains(&l.page)));
+    let on: HashSet<usize> = sel.iter().copied().collect();
+    let drawn = move |e: &crate::index::DeviceEntry| places(e).iter().any(|(_, locs)| locs.iter().any(|l| on.contains(&l.page)));
     an.index.sorted_tags().into_iter().filter(move |tag| !tag.is_empty() && crate::report_blocks::matches(filter, tag) && drawn(&an.index.devices[*tag]))
 }
 
 /// The pages of the [`devices`] of `sel` and `filter`.
 pub fn pages(prj: &Project, an: &Analysis, sel: &[usize], filter: &str) -> Vec<DevicePage> {
+    // Every place names its column.
+    crate::frame::with_column_offsets(prj, || pages_of(prj, an, sel, filter))
+}
+
+fn pages_of(prj: &Project, an: &Analysis, sel: &[usize], filter: &str) -> Vec<DevicePage> {
+    let on: HashSet<usize> = sel.iter().copied().collect();
     let mut out = Vec::new();
     // Every device and function is asked for its properties.
     let _kept = properties::keep_device_symbols(prj);
@@ -135,7 +142,7 @@ pub fn pages(prj: &Project, an: &Analysis, sel: &[usize], filter: &str) -> Vec<D
     for tag in devices(an, sel, filter) {
         let e = &an.index.devices[tag];
         let (mut nth, mut used, mut page) = (0, 0.0, Vec::new());
-        let mut lines = lines_of(prj, tag, e, sel).into_iter().peekable();
+        let mut lines = lines_of(prj, tag, e, &on).into_iter().peekable();
         while let Some(line) = lines.next() {
             // A heading stays with its first row.
             let after = if matches!(line, Line::Heading(_)) { lines.peek().map_or(0.0, Line::height) } else { 0.0 };

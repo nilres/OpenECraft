@@ -240,6 +240,23 @@ openecraft-cli -p plant.oec integration_export --connector freecad --path plant.
 openecraft-cli -p plant.oec integration_import --connector freecad --path plant.FCStd --apply
 ```
 
+## Eigenschaften einer IFC-Datei
+
+Die Eigenschaftssätze einer IFC-Datei (`.ifc`, IFC2x3 bis IFC4.3), etwa eines Gebäudemodells eines anderen
+Gewerks, werden auf die Betriebsmittel des offenen Projekts gelesen: *Datei › Import › In offenes Projekt importieren*, auf der
+Befehlszeile und über MCP `import_into --merger ifc_properties`. Die Importvorschau zeigt zuerst jede
+Änderung; angewendet wird sie als ein Schritt, der sich rückgängig machen lässt.
+
+- **Welches Betriebsmittel:** Ein Element wird über seine GlobalId gefunden, die eines Exports von OpenECraft oder die, die ein
+  früherer Import behalten hat, sodass ein inzwischen umbenanntes Betriebsmittel wiedergefunden wird. Nur eine unbekannte ID wird über das
+  Kennzeichen oder den Namen des Elements zugeordnet (oder über die Eigenschaft, die der Parameter `tag` nennt); ihre ID wird dann behalten. Es wird kein Betriebsmittel angelegt:
+  Ein Element mit einem Kennzeichen, das das Projekt nicht hat, wird aufgeführt, andere werden nur gezählt.
+- **Welche Eigenschaft:** Eine der Datei füllt die im Projekt definierte Eigenschaft gleichen Namens. Der
+  Parameter `map` ordnet andere zu: `Pset_Motor.Efficiency=user.class`, mehrere durch Semikolons getrennt.
+- **Werte:** Einzelwerte des Elements und seines Typs mit ihren Einheiten. Eine Zahl, deren Einheit die Datei nicht
+  nennt oder die keine SI-Einheit ist, und ein Wert, den die Eigenschaft nicht annimmt, werden aufgeführt und nicht übernommen. Listen,
+  Tabellen und Mengensätze werden nicht gelesen, ebenso wenig Geometrie, Räume und Kabelwege.
+
 ## Projekte von Elektroplanung
 
 Projekte des Freeware-Programms *Elektroplanung* (`.epr`) werden als eigenes Projekt
