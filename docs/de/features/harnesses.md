@@ -14,6 +14,12 @@ Schaltschrankaufbau verlegt oder die im Kabelbaum eingetragene Länge) und Enden
 Kabelbaumfenster zeigt die Steckverbinder mit ihrer Pinbelegung und den
 Bündeldurchmesser.
 
+Der *Kabelbaum-Navigator* (*Verbindungen › Kabelbaum-Navigator*) listet die Kabelbäume mit ihren Steckern,
+Leitungen, Schutzelementen, Befestigungen und Artikeln auf. Ein Klick auf eine Zeile wählt sie auf ihrer Seite und im
+Schaltschrankaufbau aus; die auf der Seite ausgewählte Leitung oder der ausgewählte Stecker ist in der Liste markiert.
+*Kabelbaum bearbeiten* im Kontextmenü eines Kabelbaums öffnet sein Fenster. Die Zeilen sind die der Ansicht
+`harness_items`, die ins Projekt kopiert und geändert werden kann.
+
 ## 3D-Kabelbaumgeometrie
 
 Knoten und Segmente mit Mittellinien, abgeleitet aus den 3D-Verlegungen des
@@ -24,6 +30,19 @@ Segment hat seinen Bündeldurchmesser; Band, Schläuche, Wellrohre, Geflechtschl
 Schrumpfschlauch auf (Teilen von) Segmenten, Clips, Kabelbinder, Tüllen und Halter an
 Positionen; die Prüfung meldet unterbrochene Topologien und zu kleine Biegeradien;
 Export des Bündels in 3D (glTF, JT, SolidCraft).
+
+Die 3D-Ansicht des Schaltschrankaufbaus zeigt die Bündel der Kabelbäume mit gespeicherter
+Topologie: ihre Segmente so dick wie ihr Bündel, mit den Schutz- und
+Befestigungselementen darauf. Ein Klick auf ein Segment zeigt seine Länge, seinen
+Durchmesser, was darauf sitzt und seine Leitungen; eine gewählte Leitung markiert die
+Segmente, durch die sie läuft. *Anzeigen › Kabelbäume ausblenden* lässt die Bündel weg.
+
+Das gewählte Segment zeigt Griffe: ein Knoten oder ein Punkt seiner Kurve wird gezogen,
+auch auf die Montagepunkte einer Platte oder eines Objekts; ein Knoten auf einem Gerät
+geht mit dem Gerät. Das Kontextmenü teilt das Segment am Zeiger, verbindet zwei an einem
+Knoten, zeichnet ein neues von einem Knoten aus, fügt eine Befestigung oder einen Schutz
+hinzu, schließt oder löscht das Segment und führt eine Leitung hindurch oder hält sie
+fern (eine Verlegungsregel).
 
 In einem Kabelbaum, der in einem Schrank liegt, läuft ein Kabel als Ganzes im Bündel: es
 zählt mit seinem Außendurchmesser, seine Adern haben eine Länge, und die Exporte nennen

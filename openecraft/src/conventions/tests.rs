@@ -665,6 +665,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("sizing", &["beyond", "cancel", "conductors", "electrical", "functions", "issue", "model", "netlist", "parts", "potentials", "production", "properties", "ratings", "rules", "symbols", "units", "wirenum"]),
     ("inspection", &["electrical", "functions", "model", "netlist", "parts", "production", "properties", "protection", "rules", "shortcircuit", "sizing", "table", "units", "xlsx"]),
     ("assembly", &["electrical", "issue", "loads", "model", "netlist", "panel", "protection", "shortcircuit", "sizing", "table"]),
+    ("section_cut", &["geom", "model", "ops", "symbols"]),
     // beyond: the cables in series behind a protective device
     ("beyond", &["geom", "model", "netlist", "strips", "symbols"]),
     ("shortcircuit", &["beyond", "cancel", "electrical", "issue", "loads", "model", "netlist", "panel", "parts", "production", "protection", "ratings", "rules", "sizing"]),
@@ -729,7 +730,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("plotstyle", &["analysis", "frame", "geom", "graphics", "model", "render", "symbols", "text"]),
     ("svg", &["analysis", "frame", "geom", "model", "ops", "plotstyle", "render", "symbols", "text", "text_height"]),
     ("pdf_comments", &["geom", "model", "pdf", "review"]),
-    ("pdf", &["analysis", "document", "frame", "geom", "model", "page_tree", "plotstyle", "render", "structure", "symbols", "text", "text_height", "ttf"]),
+    ("pdf", &["analysis", "document", "forms", "frame", "geom", "model", "page_tree", "plotstyle", "render", "structure", "symbols", "text", "text_height", "ttf"]),
     ("dwg", &["analysis", "dxf", "dxf_import", "frame", "interchange", "model", "panel", "production", "structure"]),
     ("page_select", &["model", "structure"]),
     ("working_sections", &["analysis", "block_format", "ext", "format_lang", "forms", "model", "netlist", "properties", "table"]),
@@ -834,10 +835,10 @@ fn base_modules_respect_their_rules() {
 const FORMATS_RULES: &[(&str, &[&str])] = &[
     ("eplan_symbols", &["charset"]),
     ("export3d", &["analysis", "document", "export3d", "harness_export", "lighting", "model", "panel", "parts", "render", "sample", "solidcraft"]),
-    ("exporters", &["analysis", "charset", "crate::export3d", "crate::page_files", "crate::page_image", "dxf", "exporters", "ext", "frame", "model", "page_select", "params", "ref_drawing", "render", "svg"]),
+    ("exporters", &["analysis", "charset", "collected_files", "crate::export3d", "crate::page_files", "crate::page_image", "dxf", "exporters", "ext", "frame", "model", "page_select", "params", "ref_drawing", "render", "svg"]),
     ("ifc_properties", &["analysis", "params", "tables"]),
     ("importers", &["crate::eplan_symbols", "crate::ifc_properties", "exporters"]),
-    ("page_files", &["forms", "frame", "model", "page_tree", "projects", "properties", "structure", "zip"]),
+    ("page_files", &["collected_files", "forms", "frame", "model", "page_tree", "projects", "properties", "structure", "zip"]),
     ("page_image", &["analysis", "crate::page_files", "model", "plotstyle", "svg"]),
     ("simulation", &["analysis", "model", "simulation"]),
 ];

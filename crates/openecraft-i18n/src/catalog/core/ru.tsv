@@ -126,6 +126,7 @@ Align top	Выровнять по верхнему краю
 All aspects (with product)	Все аспекты (с изделием)
 All devices of page {} are in the schematic already	Все устройства листа {} уже есть на схеме
 All symbols of the library instead of those the project uses	Все символы библиотеки вместо тех, что используются в проекте
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Также если связанные файлы не собраны в проекте: они пропускаются (по умолчанию: экспорт отклоняется)
 American wire gauge	Американский калибр проводов (AWG)
 Ammeter	Амперметр
 Ammeter, reactive current	Амперметр реактивного тока
@@ -616,6 +617,7 @@ Door leaf {} (front view)	Створка двери {} (вид спереди)
 Double socket outlet with PE	Двойная розетка с заземляющим контактом
 Downstream	Нижестоящий
 Downward shift of the connection point designations	Сдвиг обозначений точек подключения вниз
+Downwards	Вниз
 Drag chain	Кабельная цепь
 Drawing number	Номер чертежа
 Drill	Сверло
@@ -1151,6 +1153,7 @@ Limit switch NO (NFPA)	Концевой выключатель, замыкающ
 Line reactor	Сетевой дроссель
 Linear motor 3-phase	Линейный двигатель трёхфазный
 Lines of the type {} are drawn dashed.	Линии типа {} рисуются штриховыми.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	Связанные файлы, не собранные в проекте: {}. Сначала соберите их или экспортируйте без них (skip_missing)
 List of values	Список значений
 Lists of devices outside the pages bound to the device of their tag	Списки устройств вне страниц привязаны к устройству своего обозначения
 Literal braces	Фигурные скобки (буквально)
@@ -1574,6 +1577,7 @@ PCT loop {}: devices not in the schematic yet: {}	Контур КИПиА {}: у
 PCT loops	Контуры КИПиА
 PDF document	Документ PDF
 PDF document (bookmarks, linked cross references)	Документ PDF (закладки, связанные перекрёстные ссылки)
+PDF document with its linked documents (ZIP)	Документ PDF со связанными документами (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	Документы и метаданные PDM (JSON)
 PE	PE
@@ -2103,6 +2107,7 @@ Setting range	Диапазон уставок
 Setting range of the motor protection switch	Диапазон уставок автомата защиты двигателя
 Setting {} takes a single value, not a list or an object: its value is left out	Настройка {} принимает одно значение, а не список или объект: её значение пропускается
 Setting {} takes a whole number from {} to {}: {} is read as {}	Настройка {} принимает целое число от {} до {}: {} читается как {}
+Several copper bars are named {}: use the id	Несколько медных шин имеют имя {}: используйте ID
 Several pages would have the same full name: {}. Rename or renumber them first	У нескольких листов было бы одинаковое полное имя: {}. Сначала переименуйте или перенумеруйте их
 Sheath colour	Цвет оболочки
 Sheath material	Материал оболочки
@@ -2347,6 +2352,7 @@ Termination (from)	Оконцевание (от)
 Termination (to)	Оконцевание (до)
 Tessellation quality of imported 3D models	Качество тесселяции импортированных 3D-моделей
 Text file	Текстовый файл
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Текст закладки каждой страницы с заполнителями основных надписей, напр. {sheet} {page.description}; {prop:…} для любого свойства страницы или проекта (по умолчанию: полное имя страницы и описание)
 Text sizes are heights of the capitals (ISO 3098)	Размеры текстов являются высотами прописных букв (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Тексты дополнительных размещений удалены, так как у их функций другие: {}
 Texts of symbols that show a parameter of the placed symbol	Тексты символов, показывающие параметр размещённого символа
@@ -2401,6 +2407,7 @@ The drawing refers to the block {}, which it does not define	Чертёж ссы
 The embedded copy of the reference drawing is damaged	Встроенная копия опорного чертежа повреждена
 The embedded document {} is damaged	Встроенный документ {} повреждён
 The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Для исключения Ø{} нужно сверло, на координатно-пробивном прессе – круглый пуансон: T{} им не является
+The export lacks the linked file {}: it is not collected in the project	В экспорте отсутствует связанный файл {}: он не собран в проекте
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Профиль экспорта {} взят из стандарта {}: чтобы изменить профиль проекта, удалите его из стандарта или уберите стандарт из списка
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Глаза наблюдателя находятся не менее чем в 300 mm над полом и ниже потолка на {} mm
 The file holds no symbols: export the symbol library itself in EPLAN	Файл не содержит символов: экспортируйте в EPLAN саму библиотеку символов
@@ -2466,6 +2473,8 @@ The mounting plate of {} does not fit into {}	Монтажная панель и
 The netlist has no component {} with connected pins	В списке цепей нет компонента {} с подключёнными контактами
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	В списке цепей нет разъёмов (обозначения J, P, X, CN, TB): укажите компоненты, контакты которых являются подключениями платы
 The next free id is already in use	Следующий свободный идентификатор уже занят
+The node {} does not lie between two segments	Узел {} не лежит между двумя сегментами
+The node {} has connectors: its segments end there	У узла {} есть соединители: его сегменты там заканчиваются
 The number of the simulation step is too large: {}	Слишком большое число в шаге симуляции: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Схемы нумерации, выбранной для индекса ревизии, больше нет ни в одном стандарте проекта, и она не действует: выберите другую или восстановите её файл
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Схема нумерации вида {} взята из стандарта {}, ниже по списку, чем {}
@@ -2507,9 +2516,12 @@ The project file {} is missing	Файл проекта {} отсутствует
 The project folder holds a backup of {}: {}	В папке проекта есть резервная копия от {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Папка проекта слишком велика для ежедневной резервной копии (более {} МБ)
 The project has no ID yet, by which its wires are recognised: save it first	У проекта ещё нет ID, по которому узнаются его провода: сначала сохраните его
+The project has no copper bars	В проекте нет медных шин
 The project has no device of this tag	В проекте нет устройства с этим обозначением
+The project has no linked files collected in it	В проекте нет собранных связанных файлов
 The project has no panel layout	В проекте нет компоновки шкафа
 The project has no report blocks	В проекте нет блоков отчётов
+The project has several copper bars: name one	В проекте несколько медных шин: укажите одну
 The project has several enclosures: name one	В проекте несколько корпусов: укажите один
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Проект сохранён в формате файла {} более новой версией OpenECraft; эта версия ({}) открывает форматы файлов до {}. Обновите OpenECraft, чтобы открыть его.
 The project is in the older file format {}: upgrade it first	Проект имеет устаревший формат файла {}: сначала преобразуйте его
@@ -2544,6 +2556,7 @@ The scale must be greater than 0	Масштаб должен быть больш
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Раздел [mill_lift] должен поднять инструмент в строке перед {x} и {y} и опустить его в строке после них
 The section [{}] needs the placeholders {}	Разделу [{}] нужны подстановки {}
 The section needs a name	Разделу нужно имя
+The segment {} has no length to split there	У сегмента {} там нет длины для разделения
 The separator of join stays its first argument	Разделитель join остаётся его первым аргументом
 The sides of the outline cross or touch each other	Стороны контура пересекаются или касаются друг друга
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Симуляция остановилась на {} с в шаге {}: схеме и программе ПЛК нужно слишком много вычислений. Задайте меньшее ожидание или более длинный цикл ПЛК
@@ -2630,6 +2643,8 @@ Timer relay coil, on-delay	Катушка реле времени, с задер
 Title block {} comes from standard {}, further down the list than {}	Основная надпись {} взята из стандарта {}, ниже по списку, чем {}
 Title blocks and report forms	Основные надписи и формы отчётов
 To order	Заказать
+To the left	Влево
+To the right	Вправо
 Tonne	Тонна
 Tool number {} is used twice	Номер инструмента {} используется дважды
 Tool {} has no usable size	У инструмента {} нет пригодного размера
@@ -2718,6 +2733,7 @@ Unknown mounting point: {}	Неизвестная точка монтажа: {}
 Unknown object: {}	Неизвестный объект: {}
 Unknown order of the bookmarks: {}	Неизвестный порядок закладок: {}
 Unknown placeholder {} in the file name	Неизвестный заполнитель {} в имени файла
+Unknown placeholder {} in the text of the bookmarks	Неизвестный заполнитель {} в тексте закладок
 Unknown revision	Неизвестная ревизия
 Unknown scope {}, use all or new	Неизвестный объём {}, используйте all или new
 Unknown separator {}, use semicolon, comma or tab	Неизвестный разделитель {}, используйте semicolon, comma или tab
@@ -2732,6 +2748,7 @@ Unknown zoom {}: keep, page or 10 to 1600 percent	Неизвестный мас�
 Unused connection points	Неиспользуемые точки подключения
 Upper limit of the setting range	Верхняя граница диапазона уставок
 Upstream	Вышестоящий
+Upwards	Вверх
 User defined	Пользовательский
 User symbols	Пользовательские символы
 Utilisation (%)	Загрузка (%)
@@ -3019,6 +3036,7 @@ yellow	жёлтый
 {} has an unknown placeholder. Known are: {}	{} содержит неизвестный заполнитель. Известны: {}
 {} has neither a light distribution nor a luminous flux	У {} нет ни светораспределения, ни светового потока
 {} has no MTTFd, B10d, PL or PFHd	У {} нет MTTFd, B10d, PL или PFHd
+{} has no copper bars	{}: нет медных шин
 {} has no door or window {}	У {} нет двери или окна {}
 {} has no input or output {}	У {} нет входа или выхода {}
 {} has no input {}	У {} нет входа {}

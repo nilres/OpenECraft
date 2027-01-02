@@ -14,6 +14,11 @@ conexiones que faltan. El informe *Datos de mazos* enumera sus hilos con la long
 los extremos; la ventana de mazos muestra los conectores con su asignación de pines y el
 diámetro del haz.
 
+El *Navegador de mazos* (*Conexiones › Navegador de mazos*) enumera los mazos con sus conectores, hilos,
+protecciones, fijaciones y artículos. Un clic en una fila la selecciona en su página y en la disposición del armario;
+el hilo o el conector seleccionado en la página queda marcado en la lista. *Editar mazo* en el menú contextual de un
+mazo abre su ventana. Las filas son las de la vista `harness_items`, que puede copiarse al proyecto y modificarse.
+
 ## Geometría 3D del mazo
 
 Nodos y segmentos con curvas de eje derivadas de los recorridos 3D del diseño del armario
@@ -24,6 +29,18 @@ haz; cinta, tubos, tubos corrugados, fundas y termorretráctil sobre (partes de)
 segmentos, clips, bridas, pasacables y soportes en posiciones concretas; la comprobación
 notifica las topologías rotas y los radios de curvatura demasiado pequeños; exportación
 del haz en 3D (glTF, JT, SolidCraft).
+
+La vista 3D del diseño del armario muestra los haces de los mazos con topología guardada:
+sus segmentos con el grosor de su haz, con sus protecciones y fijaciones. Un clic en un
+segmento muestra su longitud, su diámetro, lo que lleva encima y sus hilos; un hilo
+elegido marca los segmentos por los que pasa. *Mostrar › Ocultar los mazos* omite los
+haces.
+
+El segmento elegido muestra tiradores: un nodo o un punto de su curva se arrastra, también
+a los puntos de montaje de una placa o de un elemento; un nodo sobre un dispositivo va con
+el dispositivo. El menú contextual divide el segmento en el puntero, une dos en un nodo,
+dibuja uno nuevo desde un nodo, añade una fijación o una protección, cierra o elimina el
+segmento y pasa un hilo por él o lo mantiene fuera (una regla de tendido).
 
 En un mazo colocado en un armario, un cable va en el mazo como un todo: cuenta con su
 diámetro exterior, sus conductores tienen una sola longitud y las exportaciones indican su

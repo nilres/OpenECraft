@@ -14,6 +14,12 @@ la longueur (routée dans l'implantation d'armoire ou longueur de terrain du fai
 et le traitement d'extrémité, la fenêtre des faisceaux montre les connecteurs avec
 leur brochage et le diamètre du toron.
 
+Le *Navigateur de faisceaux* (*Liaisons › Navigateur de faisceaux*) liste les faisceaux avec leurs connecteurs, fils,
+protections, fixations et articles. Un clic sur une ligne la sélectionne sur sa page et dans l'implantation de
+l'armoire ; le fil ou le connecteur sélectionné sur la page est marqué dans la liste. *Modifier le faisceau* dans le
+menu contextuel d'un faisceau ouvre sa fenêtre. Les lignes sont celles de la vue `harness_items`, qui peut être copiée
+dans le projet et modifiée.
+
 ## Géométrie 3D du faisceau
 
 Noeuds et segments avec des courbes médianes dérivées des parcours 3D de
@@ -24,6 +30,19 @@ les segments, chaque segment a son diamètre de toron ; ruban, tubes, gaines ann
 gaines et gaines thermorétractables sur (des parties de) segments, clips, colliers,
 passe-fils et supports à des emplacements ; le contrôle signale les topologies
 rompues et les rayons de courbure trop petits ; export du toron en 3D (glTF, JT, SolidCraft).
+
+La vue 3D de l'implantation d'armoire montre les torons des faisceaux dont la topologie est
+enregistrée : leurs segments à l'épaisseur de leur toron, avec leurs protections et
+fixations. Un clic sur un segment montre sa longueur, son diamètre, ce qui s'y trouve et
+ses fils ; un fil choisi marque les segments qu'il parcourt. *Afficher › Masquer les
+faisceaux* omet les torons.
+
+Le segment choisi montre des poignées : un nœud ou un point de sa courbe se déplace à la
+souris, aussi sur les points de montage d'une platine ou d'un élément ; un nœud sur un
+appareil suit l'appareil. Le menu contextuel divise le segment sous le pointeur, en joint
+deux à un nœud, en trace un nouveau depuis un nœud, ajoute une fixation ou une
+protection, ferme ou supprime le segment et y fait passer un fil ou l'en écarte (une
+règle de routage).
 
 Dans un faisceau placé dans une armoire, un câble passe dans le faisceau comme un tout : il
 compte avec son diamètre extérieur, ses conducteurs ont une seule longueur et les exports

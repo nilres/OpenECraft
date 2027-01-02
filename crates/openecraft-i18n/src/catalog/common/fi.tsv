@@ -243,6 +243,7 @@ Device description	Laitekuvaus
 Device name only	Vain laitenimi
 Device tag	Laitetunnus
 Device tag of the board (default: the next free one)	Piirilevyn laitetunnus (oletus: seuraava vapaa)
+Device tags	Laitetunnukset
 Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	Laite, johon telineen maadoitusjohdin kulkee (maadoitus- tai potentiaalintasauskisko); tyhjä: ei mitään
 Device {}	Laite {}
 Device {} already exists	Laite {} on jo olemassa
@@ -611,6 +612,7 @@ No circuit {}	Ei virtapiiriä {}
 No circuits found	Virtapiirejä ei löytynyt
 No connection point {}	Ei liitäntäpistettä {}
 No connection {}	Ei yhteyttä {}
+No copper bar {}	Kuparikiskoa {} ei ole
 No core {} on cable {}	Kaapelissa {1} ei ole johdinta {0}
 No data folder on this computer to keep the answer in	Tällä tietokoneella ei ole datakansiota vastauksen tallentamiseen
 No device {}	Ei laitetta {}
@@ -633,6 +635,7 @@ No level {} in {}	Kerrosta {} ei löydy kohteesta {}
 No line type {}	Viivatyyppiä {} ei löydy
 No machine {}	Konetta {} ei ole
 No macro named {}	Ei makroa nimeltä {}
+No node {}	Solmua {} ei ole
 No numbering scheme of the revision index {}	Revisioindeksin numerointikaavaa {} ei löydy
 No observer {}	Ei tarkkailijaa {}
 No page named {}	Ei sivua nimeltä {}

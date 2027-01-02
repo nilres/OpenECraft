@@ -243,6 +243,7 @@ the `Specified_…` occurrences of assembly parts.
 | `store_harness_topology`, `clear_harness_topology` | store the derived topology for editing, drop it |
 | `place_harness`, `release_harness` | lay the harness out in an enclosure (`enclosure`), take it out again |
 | `set_harness_node`, `set_harness_segment` | add, change or remove nodes and segments (stores the derived topology first); no wire is laid through a segment that is `closed` |
+| `split_harness_segment`, `join_harness_segments` | split a segment at a `location` (gives the new `node` and `segment`), join the two segments at a `node` |
 | `set_harness_protection`, `set_harness_fixing` | protections and fixings |
 | `set_harness_end` | terminal, seal, cavity plug, stripping length and KBL usage of a connector or pin |
 | `set_harness_part` | accessories, co-pack parts, assemblies, components |

@@ -13,6 +13,11 @@ assignments follow renamed devices, missing connections are reported by the chec
 harness's field length) and end treatment, the harness window shows the connectors with
 their pin assignment and the bundle diameter.
 
+The *Harness navigator* (*Connections › Harness navigator*) lists the harnesses with their connectors, wires,
+protections, fixings and parts. A click on a row selects it on its page and in the panel layout; the wire or the
+connector selected on the page is marked in the list. *Edit harness* in the context menu of a harness opens its
+window. The rows are those of the view `harness_items`, which can be copied into the project and changed.
+
 ## 3D harness geometry
 
 Nodes and segments with centre curves derived from the 3D routes of the panel layout
@@ -22,6 +27,17 @@ through the segments, each segment has its bundle diameter; tape, tubes, corruga
 tubes, sleeves and heat shrink on (parts of) segments, clips, cable ties, grommets and
 brackets at locations; the check reports broken topologies and too small bend radii;
 export of the bundle in 3D (glTF, JT, SolidCraft).
+
+The 3D view of the panel layout shows the bundles of the harnesses with a stored topology:
+their segments as thick as their bundle, with the protections and fixings on them. A
+click on a segment shows its length, its diameter, what is on it and its wires; a wire
+chosen marks the segments it runs through. *Show › Hide harnesses* leaves the bundles out.
+
+The segment chosen shows handles: a node or a point of its curve is dragged, also onto the
+mounting points of a plate or an item; a node on a device goes with the device. The
+context menu splits the segment at the pointer, joins two at a node, draws a new one
+from a node, adds a fixing or a protection, closes or deletes the segment and leads a wire
+through it or keeps it out (a routing rule).
 
 In a harness laid out in an enclosure a cable runs in the bundle as a whole: it counts
 with its own outer diameter, its cores have one length, and the exports name its shield.

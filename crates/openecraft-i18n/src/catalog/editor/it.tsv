@@ -87,6 +87,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Una cartella con un piccolo file per pagina, dispositivo e articolo invece di un unico file di progetto, per il controllo di versione come git
 A format that gives true for the objects listed; empty: all of them	Un formato che dà vero per gli oggetti elencati; vuoto: tutti
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Telaio dietro la porta che ruota sulle cerniere: fare clic sull'armadio nella vista 3D (o sulla faccia mostrata) per inserirlo, quindi trascinare le maniglie per spostarlo
+A function drawn in {} shows its cross references to {}	Una funzione disegnata in {} mostra i suoi riferimenti incrociati a {}
 A further view of the model beside the others, at the same scale	Un'ulteriore vista del modello accanto alle altre, alla stessa scala
 A grid size the page keeps as its own; (your grid size): the page uses yours	Una dimensione della griglia che la pagina mantiene come propria; (la tua dimensione della griglia): la pagina usa la tua
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Un grande testo su ogni pagina, ad es. BOZZA mentre si prepara una revisione; i testi accettano segnaposto, vuoto: nessun timbro.
@@ -153,7 +154,9 @@ Active: a filter that is not active stays in the form and keeps every row	Attivo
 Actuators on the door	Attuatori sulla porta
 Add I/O point texts	Aggiungi i testi di un punto I/O
 Add a command	Aggiungi un comando
+Add a fixing here	Aggiungi un fissaggio qui
 Add a level	Aggiungi livello
+Add a protection	Aggiungi una protezione
 Add a spare terminal	Aggiungi un morsetto di riserva
 Add a standard	Aggiungi una norma
 Add a target language to translate the project texts.	Aggiungi una lingua di destinazione per tradurre i testi del progetto.
@@ -846,6 +849,7 @@ Delete template	Elimina modello
 Delete the group	Elimina il gruppo
 Delete the layer; its items move to the default layer	Elimina il livello; i suoi elementi passano al livello predefinito
 Delete the property and all its values	Elimina la proprietà e tutti i suoi valori
+Delete the segment	Elimina il segmento
 Delete the symbol {}?	Eliminare il simbolo {}?
 Delete this view	Elimina questa vista
 Delete this workspace	Elimina questa area di lavoro
@@ -899,6 +903,8 @@ Devices in the box: {}	Dispositivi nel riquadro: {}
 Devices of a channel	Dispositivi di un canale
 Devices of {}	Dispositivi di {}
 Devices placed on the page get its structure; their tags are shown without it.	I dispositivi posizionati sulla pagina ne ricevono la struttura; le loro sigle vengono mostrate senza di essa.
+Devices placed: {}	Apparecchi posizionati: {}
+Devices placed: {}, no room here for {}	Apparecchi posizionati: {}, qui non c'è posto per {}
 Devices to place	Dispositivi da posizionare
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	I dispositivi la cui funzione principale si trova nel riquadro prendono gli identificatori impostati qui; gli aspetti vuoti vengono ereditati dalla pagina o da un riquadro circostante.
 Devices, connections and terminals: filter, fill, find and replace, CSV	Dispositivi, collegamenti e morsetti: filtra, compila, trova e sostituisci, CSV
@@ -1058,6 +1064,7 @@ Eaves	Gronda
 Edge length of the routing grid: smaller is finer and slower	Lato della griglia di instradamento: più piccolo è più fine e più lento
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Bordo su cui è incernierata la porta, visto dal davanti: la vista 3D apre la porta lì e i fili della porta passano da lì
 Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Bordo su cui il telaio girevole è incernierato, visto da davanti: lì i suoi fili passano all'armadio
+Edit harness	Modifica cablaggio
 Edit in table	Modifica in tabella
 Edit in table…	Modifica in tabella…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Modalità modifica: trascinare gli edifici al loro posto nella planimetria e ruotarli; un clic su un locale non lo apre più
@@ -1214,6 +1221,8 @@ Fit page	Adatta pagina
 Fits {}	Compatibile con {}
 Fitted	Montata
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Adattata al rettangolo mantenendo le proporzioni (PNG, JPEG)
+Fixing {} added	Fissaggio {} aggiunto
+Fixings	Fissaggi
 Float	Sgancia
 Floor	Fondo
 Floor above ground	Pavimento sopra il terreno
@@ -1346,6 +1355,7 @@ Handed off as job {}	Consegnato come commessa {}
 Handle	Punto di presa
 Handle: {} · {}: next handle	Punto di presa: {} · {}: punto successivo
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configurazione hardware e variabili PLC per TIA Portal e altri strumenti PLC
+Harness navigator	Navigatore cablaggi
 Harness {} cannot be told from another one by its tag: rename it	Il cablaggio {} non si distingue da un altro per la sua sigla: rinominalo
 Harness {} has blanks around its tag: remove them	Il cablaggio {} ha spazi intorno alla sigla: rimuoverli
 Head (CPU / coupler)	Testa (CPU / accoppiatore)
@@ -1369,6 +1379,7 @@ Heights above floor (IEC 60204-1)	Altezze dal pavimento (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Tenuto premuto mentre si fa clic, si sposta o si scorre. Ctrl è Cmd su macOS.
 Help	Guida
 Hide PV modules	Nascondi moduli FV
+Hide harnesses	Nascondi cablaggi
 Hide pane to edge	Nascondi riquadro sul bordo
 Hide the Discord button (shown again in Settings › Appearance)	Nascondi il pulsante Discord (di nuovo visibile in Impostazioni › Aspetto)
 Hide the details, the buttons and the note	Nascondi i dettagli, i pulsanti e la nota
@@ -1473,6 +1484,7 @@ In emergency operation	In funzionamento di emergenza
 In every section counting starts again after the section number (2.3.1).	In ogni sezione il conteggio ricomincia dopo il numero della sezione (2.3.1).
 In half of the hours	Nella metà delle ore
 In one file with placeholders	In un unico file con segnaposto
+In parentheses	Tra parentesi
 In review	In revisione
 In strip order; PE and other non-numeric terminals keep their designation	Nell'ordine della morsettiera; PE e gli altri morsetti non numerici mantengono la loro designazione
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	Nel browser funzionano solo i servizi che accettano richieste da pagine web (Anthropic sì; per Ollama imposta OLLAMA_ORIGINS).
@@ -1545,6 +1557,7 @@ Its pages replace the pages taken out	Le sue pagine sostituiscono le pagine estr
 Its wires take their values from the potential or the project default again	I suoi conduttori riprendono i valori dal potenziale o dal valore predefinito del progetto
 Join collinear wires	Unisci conduttori allineati
 Join identifiers that get the same text	Unisci gli identificatori che ricevono lo stesso testo
+Join the segments here	Unisci i segmenti qui
 Joins	Collega
 Joins the identifier that exists	Si unisce all'identificatore esistente
 Joins wire pieces in a line where nothing else connects (current page)	Unisce i tratti di conduttore in linea dove non è collegato nient'altro (pagina corrente)
@@ -1553,6 +1566,7 @@ Jumps over the other:	Salta sopra l'altro:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Scatole di derivazione, scatole di collegamento per apparecchi fissi e rilevatori di fumo
 K, Q, MM …	K, Q, MM …
 Keep	Mantieni
+Keep a wire out of it	Tieni fuori un filo
 Keep connections	Mantieni collegamenti
 Keep its content	Conserva il contenuto
 Keep on this page	Mantieni su questa pagina
@@ -1611,7 +1625,9 @@ Layout checks	Verifiche del layout
 Layout properties	Proprietà del layout
 Layout space	Spazio di montaggio
 Layout spaces	Spazi di montaggio
+Lead a wire through it	Fai passare un filo
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	Far passare il percorso per un punto qui: trascinarlo per reinstradare il conduttore, il cavo o il tubo, mantenendo il raggio di curvatura e libero da tutto
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Omettere i fasci dei cablaggi progettati nella vista 3D: i loro segmenti, protezioni e fissaggi
 Leave out the ceilings of the rooms and the roofs in the 3D view	Ometti i soffitti dei locali e i tetti nella vista 3D
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Nella vista 3D omette i coperchi di tutte le canaline: i fili al loro interno sono visibili
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Omettere i moduli dei campi FV nella vista 3D: si vedono binari, ganci da tetto, supporti, messa a terra e cablaggio
@@ -1927,6 +1943,7 @@ New scenario	Nuovo scenario
 New schematic page	Nuova pagina di schema
 New scheme	Nuovo schema
 New section	Nuova sezione
+New segment to	Nuovo segmento verso
 New shaft	Nuovo cavedio
 New stair	Nuova scala
 New standard, e.g. acme	Nuova norma, ad es. acme
@@ -2034,6 +2051,7 @@ No terminal strips: place terminals in a schematic first.	Nessuna morsettiera: p
 No user symbols yet. Create one or copy a built-in symbol.	Ancora nessun simbolo utente. Creane uno o copia un simbolo integrato.
 No voltage: no source reaches this wire	Nessuna tensione: nessuna sorgente raggiunge questo conduttore
 Node	Nodo
+Node {} and segment {} added	Nodo {} e segmento {} aggiunti
 None – draw it with the redline / greenline tools of the toolbar.	Nessuna – disegnale con gli strumenti redline / greenline della barra degli strumenti.
 None – editing a page or the project data locks it.	Nessuno – la modifica di una pagina o dei dati del progetto la blocca.
 None: it stays dark	Nessuno: resta spento
@@ -2140,6 +2158,7 @@ Only plain holes: a thread keeps its tap drill, a cutout its size	Solo fori lisc
 Only rows that pass all filters are shown	Vengono mostrate solo le righe che soddisfano tutti i filtri
 Only tags with a question mark (pasted to number later)	Solo sigle con un punto interrogativo (incollate per numerarle dopo)
 Only the devices of a structure	Solo i dispositivi di una struttura
+Only the differing aspects of another page	Solo gli aspetti diversi di un'altra pagina
 Only the largest body	Solo il corpo più grande
 Only the selected devices ({})	Solo i dispositivi selezionati ({})
 Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported	Solo i fili nuovi o modificati dall'ultimo elenco, di tutti i cablaggi e armadi; una volta salvati vengono registrati come esportati
@@ -2253,6 +2272,7 @@ Own groups	Gruppi propri
 Own picture	Immagine propria
 Own place	Posizione propria
 Own template	Modello proprio
+P&I diagram	Schema P&I
 PCT loops (pre-planning)	Loop PCT (preprogettazione)
 PDF with comments	PDF con commenti
 PDF {}	PDF {}
@@ -2294,6 +2314,7 @@ Pages of the panel layout and of buildings stay in their project	Le pagine del l
 Pages of the selected block	Pagine del blocco selezionato
 Pages sorted by designation	Pagine ordinate per designazione
 Pages, panel layout and plans	Pagine, layout del quadro e piante
+Pair cross-reference	Riferimento a coppia
 Pair objects by	Abbina gli oggetti per
 Paired objects: {}	Oggetti abbinati: {}
 Pairs in schematic order (1-2, 3-4 …)	Coppie nell'ordine dello schema (1-2, 3-4 …)
@@ -2379,6 +2400,7 @@ Place the georeferenced point everything is measured from	Posiziona il punto geo
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Posiziona il punto georeferenziato dell'impianto nella planimetria; le sue coordinate vanno nel riquadro Edifici, ogni punto si misura da esso
 Place the imported symbol	Posiziona il simbolo importato
 Place with the mouse	Posiziona con il mouse
+Place {} devices in a row	Posiziona {} apparecchi in fila
 Placed by hand	Posizionato a mano
 Placed by hand; choosing a side places them anew.	Posizionati manualmente; scegliere un lato li posiziona di nuovo.
 Placed here: {}	Posizionato qui: {}
@@ -2394,8 +2416,10 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Schemi di posizionamento
 Placements: {} of {} checked	Posizionamenti: {} di {} selezionati
 Places	Posti
+Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Posiziona in una volta tutti gli apparecchi elencati, ciascuno accanto al precedente. Ctrl+clic o Maiusc+clic nell'elenco ne sceglie alcuni.
 Placing symbols	Posizionare simboli
 Placing {}	Posizionamento di {}
+Placing {} devices in a row	Posizionamento di {} apparecchi in fila
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Pianifica i dispositivi nello schema unifilare, genera lo schema e mantieni entrambi sincronizzati
 Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too.	Dispositivi pianificati perfezionati in un dispositivo che ha i loro valori, e i contenitori e segmenti che non contengono altro. I dispositivi restano; vengono eliminate anche la potenza e la tensione pianificate.
 Plant layout	Layout dell'impianto
@@ -2450,6 +2474,7 @@ Power loss not covered by the parts (tech data Power loss: 7.5 W)	Potenza dissip
 Power: {} W	Potenza: {} W
 Pre-planning (CSV, Excel)	Preprogettazione (CSV, Excel)
 Prefix	Prefisso
+Prefix by the kind of the target page	Prefisso secondo il tipo della pagina di destinazione
 Press a key…	Premi un tasto…
 Pressure: {} bar	Pressione: {} bar
 Preview	Anteprima
@@ -2506,6 +2531,8 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Gruppi di proprietà
 Property placement	Posizionamento proprietà
 Property removed with {} values	Proprietà rimossa con {} valori
+Protection {} added	Protezione {} aggiunta
+Protections	Protezioni
 Publish	Pubblica
 Punch of the size, else contour	Punzone della dimensione, altrimenti contorno
 Punching code	Codice di punzonatura
@@ -2765,8 +2792,10 @@ Routing around symbols	Instradamento attorno ai simboli
 Routing path	Percorso di instradamento
 Routing path {} – double-click or Enter to finish	Percorso di instradamento {} – doppio clic o Enter per terminare
 Routing paths	Percorsi di instradamento
+Routing rule set for the wire {}	Regola di posa impostata per il filo {}
 Routing the cables and wires again… the routes shown are from before the last change	Nuovo instradamento di cavi e conduttori… i percorsi mostrati sono di prima dell'ultima modifica
 Row	Riga
+Row before the column	Riga prima della colonna
 Row distance	Distanza tra le file
 Row drawing	Disegno di riga
 Row labels	Etichette righe
@@ -2896,8 +2925,11 @@ See-through PV modules	Moduli FV trasparenti
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Vista sulle facce di accoppiamento; i colori sono quelli dei fili e dei conduttori del cavo ai pin.
 Segment table	Tabella dei segmenti
 Segment {}	Segmento {}
+Segment {} added	Segmento {} aggiunto
+Segment {} deleted	Segmento {} eliminato
 Segment {} shares its id with another segment and cannot be changed here	Il segmento {} ha lo stesso ID di un altro segmento e non può essere modificato qui
 Segments	Tratti
+Segments joined to {}	Segmenti uniti in {}
 Segregation	Separazione
 Segregation factor	Fattore di separazione
 Select / move (Esc)	Seleziona / sposta (Esc)
@@ -3114,6 +3146,7 @@ Spline	Spline
 Split down	Dividi in basso
 Split project	Progetto suddiviso
 Split right	Dividi a destra
+Split the segment here	Dividi il segmento qui
 Stamp	Timbro
 Standard form of the report	Modulo standard del report
 Standard size	Dimensione standard
@@ -3812,6 +3845,7 @@ Where the roof was clicked in the 3D view	Dove è stato cliccato il tetto nella 
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Da dove proviene la struttura del dispositivo: gli aspetti uguali alla struttura intorno al simbolo sono ereditati e seguono quando entra o esce da un riquadro di struttura; gli altri aspetti sono propri del dispositivo e restano.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Dove il conduttore inizia e finisce: un punto di connessione dai dati dell'articolo, uno generato dal modello di funzione o il centro del dispositivo se nessun punto di connessione corrisponde
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Se le colonne ricominciano a ogni pagina o proseguono sulle pagine del progetto o della stessa struttura
+Which representation types refer to each other	Quali tipi di rappresentazione si riferiscono l'uno all'altro
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Mentre uno strumento attende un punto: digitarlo in mm come x y dal punto base, @dx dy o @lunghezza<angolo dall'ultimo punto, oppure !x y sulla pagina; agisce come un clic
 Who created the project on the project server and when; not the drawing author below	Chi ha creato il progetto sul server di progetto e quando; non è l'autore del disegno qui sotto
 Who deleted an object is shown once the changes are saved	Chi ha eliminato un oggetto viene mostrato dopo il salvataggio delle modifiche
@@ -3876,6 +3910,7 @@ Without bus system	Senza sistema bus
 Without it, a report with no rows has no page. A block without groups always has one.	Senza, un report senza righe non ha pagina. Un blocco senza gruppi ne ha sempre una.
 Without picture	Senza immagine
 Without power loss data: {}	Senza dati di potenza dissipata: {}
+Without the page on the same page	Senza la pagina sulla stessa pagina
 Work area	Area di lavoro
 Work area {}	Area di lavoro {}
 Work areas	Aree di lavoro

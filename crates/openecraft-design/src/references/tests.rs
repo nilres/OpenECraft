@@ -309,6 +309,24 @@ fn only_the_first_reference_per_representation_type_is_shown_when_set() {
     assert_eq!(refs(&prj, 0, &coil, &prj.pages[0].symbols[0]), 2);
 }
 
+/// Roadmap F07.1: the first reference is the first of those the project lets the function refer to.
+#[test]
+fn the_first_reference_skips_representation_types_switched_off() {
+    let mut prj = circuit();
+    prj.symbols.push(UserSymbol { key: "user:process".into(), func: Func::Main { mirror: false }, category: Some(crate::symbols::Category::Process), ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 3, sym: "user:process".into(), tag: "-K1".into(), pos: p(20., 40.), ..Default::default() });
+    prj.xref.first_only = true;
+    let refs = |prj: &Project| {
+        let s = &prj.pages[1].symbols[0];
+        of_symbol(prj, &Index::build(prj), 1, &prj.symbol(&s.sym).unwrap(), s).iter().map(|r| r.sym_id).collect::<Vec<_>>()
+    };
+    assert_eq!(refs(&prj), [3]);
+    prj.xref.unreferred = vec![("multi_line".into(), "pid".into())];
+    assert_eq!(refs(&prj), [1]);
+    prj.xref.unreferred.push(("multi_line".into(), "multi_line".into()));
+    assert!(refs(&prj).is_empty(), "none, and no missing one either");
+}
+
 #[test]
 fn a_function_outside_the_plot_frame_is_referred_to_without_column() {
     let mut prj = contactor(&[("no", &["13", "14"], 60.)]);

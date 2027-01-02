@@ -126,6 +126,7 @@ Align top	Alinhar acima
 All aspects (with product)	Todos os aspectos (com produto)
 All devices of page {} are in the schematic already	Todos os dispositivos da página {} já estão no esquema elétrico
 All symbols of the library instead of those the project uses	Todos os símbolos da biblioteca em vez dos que o projeto usa
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Também quando arquivos vinculados não estão coletados no projeto: eles são omitidos (padrão: a exportação é recusada)
 American wire gauge	Bitola americana de fios (AWG)
 Ammeter	Amperímetro
 Ammeter, reactive current	Amperímetro, corrente reativa
@@ -618,6 +619,7 @@ Door leaf {} (front view)	Folha da porta {} (vista frontal)
 Double socket outlet with PE	Tomada dupla com PE
 Downstream	A jusante
 Downward shift of the connection point designations	Deslocamento das designações dos pontos de conexão para baixo
+Downwards	Para baixo
 Drag chain	Esteira porta-cabos
 Drawing number	Número do desenho
 Drill	Broca
@@ -1154,6 +1156,7 @@ Limit switch NO (NFPA)	Chave fim de curso NA (NFPA)
 Line reactor	Reator de linha
 Linear motor 3-phase	Motor linear trifásico
 Lines of the type {} are drawn dashed.	Linhas do tipo {} são desenhadas tracejadas.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	Arquivos vinculados que não estão coletados no projeto: {}. Colete-os primeiro ou exporte sem eles (skip_missing)
 List of values	Lista de valores
 Lists of devices outside the pages bound to the device of their tag	Listas de dispositivos fora das páginas vinculadas ao dispositivo de sua identificação
 Literal braces	Chaves literais
@@ -1577,6 +1580,7 @@ PCT loop {}: devices not in the schematic yet: {}	Malha de instrumentação {}: 
 PCT loops	Malhas de instrumentação
 PDF document	Documento PDF
 PDF document (bookmarks, linked cross references)	Documento PDF (marcadores, referências cruzadas vinculadas)
+PDF document with its linked documents (ZIP)	Documento PDF com seus documentos vinculados (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	Documentos e metadados do PDM (JSON)
 PE	PE
@@ -2107,6 +2111,7 @@ Setting range	Faixa de ajuste
 Setting range of the motor protection switch	Faixa de ajuste do disjuntor-motor
 Setting {} takes a single value, not a list or an object: its value is left out	A configuração {} aceita um único valor, não uma lista nem um objeto: o valor é omitido
 Setting {} takes a whole number from {} to {}: {} is read as {}	A configuração {} aceita um número inteiro de {} a {}: {} é lido como {}
+Several copper bars are named {}: use the id	Várias barras de cobre se chamam {}: use o ID
 Several pages would have the same full name: {}. Rename or renumber them first	Várias páginas teriam o mesmo nome completo: {}. Renomeie ou renumere-as primeiro
 Sheath colour	Cor da capa
 Sheath material	Material da capa
@@ -2351,6 +2356,7 @@ Termination (from)	Terminação (de)
 Termination (to)	Terminação (para)
 Tessellation quality of imported 3D models	Qualidade de tesselação dos modelos 3D importados
 Text file	Arquivo de texto
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Texto do marcador de cada página com os marcadores das legendas, p. ex. {sheet} {page.description}; {prop:…} para qualquer propriedade da página ou do projeto (padrão: o nome completo da página e a descrição)
 Text sizes are heights of the capitals (ISO 3098)	Os tamanhos dos textos são alturas das maiúsculas (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Textos de posicionamentos adicionais descartados, pois suas funções têm outros: {}
 Texts of symbols that show a parameter of the placed symbol	Textos de símbolos que mostram um parâmetro do símbolo colocado
@@ -2408,6 +2414,7 @@ The drawing refers to the block {}, which it does not define	O desenho se refere
 The embedded copy of the reference drawing is damaged	A cópia incorporada do desenho de referência está danificada
 The embedded document {} is damaged	O documento incorporado {} está danificado
 The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	A exceção para Ø{} precisa de uma broca, em uma puncionadeira de um punção redondo: T{} não é
+The export lacks the linked file {}: it is not collected in the project	Falta na exportação o arquivo vinculado {}: ele não está coletado no projeto
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O perfil de exportação {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Os olhos de um observador ficam pelo menos 300 mm acima do piso e abaixo do teto, a {} mm
 The file holds no symbols: export the symbol library itself in EPLAN	O arquivo não contém símbolos: exporte no EPLAN a própria biblioteca de símbolos
@@ -2473,6 +2480,8 @@ The mounting plate of {} does not fit into {}	A placa de montagem de {} não cab
 The netlist has no component {} with connected pins	A netlist não tem nenhum componente {} com pinos conectados
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A netlist não tem conectores (referências J, P, X, CN, TB): indique os componentes cujos pinos são as conexões da placa
 The next free id is already in use	O próximo ID livre já está em uso
+The node {} does not lie between two segments	O nó {} não fica entre dois segmentos
+The node {} has connectors: its segments end there	O nó {} tem conectores: seus segmentos terminam ali
 The number of the simulation step is too large: {}	O número do passo da simulação é grande demais: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	O esquema de numeração escolhido para o índice de revisão já não está em nenhuma norma do projeto e não se aplica: escolha outro ou restaure o seu ficheiro
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	O esquema de numeração do tipo {} vem da norma {}, mais abaixo na lista que {}
@@ -2514,9 +2523,12 @@ The project file {} is missing	O arquivo de projeto {} está faltando
 The project folder holds a backup of {}: {}	A pasta do projeto contém um backup de {}: {}
 The project folder is too large for the daily backup (more than {} MB)	A pasta do projeto é grande demais para o backup diário (mais de {} MB)
 The project has no ID yet, by which its wires are recognised: save it first	O projeto ainda não tem um ID pelo qual seus fios são reconhecidos: salve-o primeiro
+The project has no copper bars	O projeto não tem barras de cobre
 The project has no device of this tag	O projeto não tem nenhum dispositivo com esta identificação
+The project has no linked files collected in it	O projeto não tem arquivos vinculados coletados
 The project has no panel layout	O projeto não tem layout do painel
 The project has no report blocks	O projeto não tem blocos de relatório
+The project has several copper bars: name one	O projeto tem várias barras de cobre: indique uma
 The project has several enclosures: name one	O projeto tem vários gabinetes: indique um
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	O projeto está no formato de arquivo {}, gravado por uma versão mais recente do OpenECraft; esta versão ({}) abre formatos de arquivo até {}. Atualize o OpenECraft para abri-lo.
 The project is in the older file format {}: upgrade it first	O projeto está no formato de arquivo antigo {}: converta-o primeiro
@@ -2551,6 +2563,7 @@ The scale must be greater than 0	A escala deve ser maior que 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	A seção [mill_lift] deve levantar a ferramenta em uma linha antes de {x} e {y} e baixá-la em uma linha depois
 The section [{}] needs the placeholders {}	A seção [{}] precisa dos marcadores {}
 The section needs a name	A seção precisa de um nome
+The segment {} has no length to split there	O segmento {} não tem comprimento para dividir ali
 The separator of join stays its first argument	O separador de join continua sendo seu primeiro argumento
 The sides of the outline cross or touch each other	Os lados do contorno se cruzam ou se tocam
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	A simulação parou em {} s no passo {}: o circuito e o programa do CLP têm coisas demais para calcular. Espere menos tempo ou dê ao CLP um ciclo mais longo
@@ -2637,6 +2650,8 @@ Timer relay coil, on-delay	Bobina de relé temporizador, retardo na energizaçã
 Title block {} comes from standard {}, further down the list than {}	O selo {} vem da norma {}, mais abaixo na lista que {}
 Title blocks and report forms	Selos e formulários de relatório
 To order	A pedir
+To the left	Para a esquerda
+To the right	Para a direita
 Tonne	Tonelada
 Tool number {} is used twice	O número de ferramenta {} é usado duas vezes
 Tool {} has no usable size	A ferramenta {} não tem um tamanho utilizável
@@ -2725,6 +2740,7 @@ Unknown mounting point: {}	Ponto de montagem desconhecido: {}
 Unknown object: {}	Objeto desconhecido: {}
 Unknown order of the bookmarks: {}	Ordem dos marcadores desconhecida: {}
 Unknown placeholder {} in the file name	Marcador {} desconhecido no nome do arquivo
+Unknown placeholder {} in the text of the bookmarks	Marcador {} desconhecido no texto dos marcadores do PDF
 Unknown revision	Revisão desconhecida
 Unknown scope {}, use all or new	Escopo desconhecido {}, use all ou new
 Unknown separator {}, use semicolon, comma or tab	Separador desconhecido {}, use semicolon, comma ou tab
@@ -2739,6 +2755,7 @@ Unknown zoom {}: keep, page or 10 to 1600 percent	Zoom desconhecido {}: keep, pa
 Unused connection points	Pontos de conexão não utilizados
 Upper limit of the setting range	Limite superior da faixa de ajuste
 Upstream	A montante
+Upwards	Para cima
 User defined	Definido pelo usuário
 User symbols	Símbolos do usuário
 Utilisation (%)	Utilização (%)
@@ -3026,6 +3043,7 @@ yellow	amarelo
 {} has an unknown placeholder. Known are: {}	{} tem um marcador desconhecido. Os conhecidos são: {}
 {} has neither a light distribution nor a luminous flux	{} não tem distribuição luminosa nem fluxo luminoso
 {} has no MTTFd, B10d, PL or PFHd	{} não tem MTTFd, B10d, PL nem PFHd
+{} has no copper bars	{} não tem barras de cobre
 {} has no door or window {}	{} não tem porta nem janela {}
 {} has no input or output {}	{} não tem nenhuma entrada ou saída {}
 {} has no input {}	{} não tem nenhuma entrada {}
