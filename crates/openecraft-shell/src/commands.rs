@@ -204,6 +204,9 @@ pub enum Cmd {
     SwitchedOffOptions,
     WireColours,
     HighlightDevice,
+    TrackNet,
+    TrackSignal,
+    TrackPotential,
     Panes,
     WorkspaceSchematic,
     WorkspacePanel,
@@ -1029,6 +1032,15 @@ pub static ALL: &[Def] = &[
     d(C::HighlightDevice, "highlight_device", tr_const!("Highlight device"), I::Eye)
         .toggle()
         .tip(tr_const!("The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device")),
+    d(C::TrackNet, "track_net", tr_const!("Track net"), I::Wire)
+        .toggle()
+        .tip(tr_const!("Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off")),
+    d(C::TrackSignal, "track_signal", tr_const!("Track signal"), I::FollowRoute)
+        .toggle()
+        .tip(tr_const!("Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off")),
+    d(C::TrackPotential, "track_potential", tr_const!("Track potential"), I::Potential)
+        .toggle()
+        .tip(tr_const!("Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off")),
     d(C::Panes, "panes", tr_const!("Panes"), I::Panes).menu().tip(tr_const!("Show or hide panes; drag a tab to dock it elsewhere")),
     d(C::WorkspaceSchematic, "workspace_schematic", tr_const!("Schematic"), I::File).toggle(),
     d(C::WorkspacePanel, "workspace_panel", tr_const!("Panel layout"), I::Enclosure).toggle(),

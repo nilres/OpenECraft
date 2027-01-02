@@ -106,6 +106,7 @@ const GENERAL_NAMED_KINDS: &[&str] = &[
     "crates/openecraft-design/src/interchange.rs",
     "crates/openecraft-design/src/macro_boxes/schemes.rs",
     "crates/openecraft-model/src/identity.rs",
+    "crates/openecraft-model/src/model/member_numbering.rs",
     "crates/openecraft-model/src/model/standards.rs",
     // The rename of a property follows General and every standard.
     "crates/openecraft-model/src/schema.rs",
@@ -114,7 +115,7 @@ const GENERAL_NAMED_KINDS: &[&str] = &[
 
 #[test]
 fn kinds_chosen_by_name_are_read_through_the_standards() {
-    let fields = ["property_db.replacements", "marking.schemes", "integration.import_schemes", "integration.export_profiles", "prj.numbering_schemes", "prj.comparison_schemes", "prj.macro_update_schemes", "scheme_bundles.bundles"];
+    let fields = ["property_db.replacements", "marking.schemes", "integration.import_schemes", "integration.export_profiles", "prj.numbering_schemes", "prj.comparison_schemes", "prj.macro_update_schemes", "scheme_bundles.bundles", "prj.member_numberings"];
     let names = |text: &str| text.lines().any(|l| !l.trim_start().starts_with("//") && fields.iter().any(|f| l.contains(f)));
     let found: Vec<String> = all_rust_files()
         .iter()
@@ -427,6 +428,19 @@ fn unit_tests_are_in_separate_files() {
     assert!(violations.is_empty(), "test layout violations (see AGENTS.md):\n{}", violations.join("\n"));
 }
 
+/// The readers of other CAD programs. They fill a model of their own (`openecraft_import::model` and the tables of the
+/// file), whose fields partly have the names of those of the project; the guards of these fields do not mean them. What
+/// becomes of it in the project is written by `openecraft-import/src/output`, which every guard checks.
+const READERS: [&str; 9] = [
+    "crates/openecraft-acade/", "crates/openecraft-eplan/", "crates/openecraft-fluidsim/", "crates/openecraft-kicad/src/kicad/sch",
+    "crates/openecraft-qet/", "crates/openecraft-see/", "crates/openecraft-splan/", "crates/openecraft-tia/", "crates/openecraft-wscad/",
+];
+
+fn fills_its_own_model(path: &Path) -> bool {
+    let path = display(path).replace('\\', "/");
+    READERS.iter().any(|r| path.starts_with(r))
+}
+
 /// Every `tests.rs` belongs to a module file next to its directory (`foo.rs` + `foo/tests.rs`).
 #[test]
 fn test_files_belong_to_a_module() {
@@ -678,6 +692,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("simulation", &["analysis", "cancel", "electrical", "electrofluid", "fluid", "functions", "geom", "issue", "loads", "model", "netlist", "params", "parts", "plc", "potentials", "production", "properties", "protection", "ratings", "render", "sizing", "svg", "symbols", "table", "units", "wirenum"]),
     ("snap_lines", &["geom", "model", "symbols"]),
     ("spatial", &["geom", "graphics", "model", "render"]),
+    // shield_symbol: the shields drawn at cable definition lines (F09.2)
+    ("shield_symbol", &["cabledef", "issue", "model", "netlist", "shield_point"]),
     // core_rules: what a connection asks of its cable core (F09.4)
     ("core_rules", &["model", "netlist", "potentials", "production"]),
     ("cabledef", &["geom", "issue", "line", "model", "ops", "properties", "props", "structure"]),
@@ -744,7 +760,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("dxf_views", &["dxf_geometry", "geom", "parts", "symbols"]),
     ("ref_drawing", &["document", "dxf_geometry", "frame", "geom", "model", "symbols", "zip"]),
     ("dxf_geometry", &["draw", "dxf_header", "geom", "graphics", "model", "symbols", "symlib"]),
-    ("epj", &["cabledef", "frame", "geom", "line", "macros", "model", "ops", "parts", "routing", "structure", "symbols", "symlib"]),
+    ("epj", &["cabledef", "frame", "geom", "interchange", "line", "macros", "model", "ops", "parts", "routing", "structure", "symbols", "symlib"]),
     ("epr", &["frame", "geom", "installation", "model", "panel", "structure", "symbols", "symlib"]),
     ("visio", &["analysis", "frame", "geom", "model", "ops", "plotstyle", "render", "structure", "symbols", "xml", "zip"]),
     ("export3d", &["document", "model", "panel", "parts", "solidcraft"]),
@@ -757,7 +773,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // wire_way: how a wire of the list runs: bundles, directions, ducts and paths (F26.8)
     ("wire_way", &["analysis", "harness", "model", "panel", "routing3d"]),
     ("aml", &["devdesc", "interchange", "model", "netlist", "objectid", "parts", "plc", "plc_hw", "xml"]),
-    ("kicad", &["analysis", "device_boxes", "draw", "frame", "geom", "model", "netlist", "ops", "parts", "sexpr", "symbols", "symlib"]),
+    ("kicad", &["analysis", "device_boxes", "draw", "frame", "geom", "model", "netlist", "ops", "parts", "sexpr", "symbols", "symlib", "zip"]),
     ("symbol_svg", &["dxf", "dxf_geometry", "geom", "graphics", "model", "render", "symbols", "symlib", "text", "text_height"]),
     ("title_block_svg", &["dxf_geometry", "forms", "frame", "geom", "graphics", "model", "render", "symbol_svg", "symbols", "text"]),
     ("symbol_image", &["geom", "graphics", "model", "symbol_svg", "symbols", "symlib"]),
@@ -838,7 +854,7 @@ const FORMATS_RULES: &[(&str, &[&str])] = &[
     ("export3d", &["analysis", "document", "export3d", "harness_export", "lighting", "model", "panel", "parts", "render", "sample", "solidcraft"]),
     ("exporters", &["analysis", "charset", "collected_files", "crate::export3d", "crate::page_files", "crate::page_image", "dxf", "exporters", "ext", "frame", "model", "page_select", "params", "ref_drawing", "render", "svg"]),
     ("ifc_properties", &["analysis", "params", "tables"]),
-    ("importers", &["crate::eplan_symbols", "crate::ifc_properties", "exporters"]),
+    ("importers", &["crate::eplan_symbols", "crate::ifc_properties", "exporters", "zip"]),
     ("page_files", &["collected_files", "forms", "frame", "model", "page_tree", "projects", "properties", "structure", "zip"]),
     ("page_image", &["analysis", "crate::page_files", "model", "plotstyle", "svg"]),
     ("simulation", &["analysis", "model", "simulation"]),
@@ -1355,7 +1371,7 @@ fn in_assigned_tuple(line: &str, start: usize, end: usize) -> bool {
 fn tag_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
     let found: BTreeMap<String, usize> = all_rust_files()
         .into_iter()
-        .filter(|p| !is_test_file(p))
+        .filter(|p| !is_test_file(p) && !fills_its_own_model(p))
         .map(|p| (display(&p), tag_text_writes(&std::fs::read_to_string(&p).unwrap())))
         .filter(|(_, n)| *n > 0)
         .collect();
@@ -1379,7 +1395,7 @@ const CABLE_TEXT_WRITES: &str = include_str!("cable_text.txt");
 fn cable_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
     let found: BTreeMap<String, usize> = all_rust_files()
         .into_iter()
-        .filter(|p| !is_test_file(p))
+        .filter(|p| !is_test_file(p) && !fills_its_own_model(p))
         .map(|p| (display(&p), field_text_writes(&std::fs::read_to_string(&p).unwrap(), ".cable", true)))
         .filter(|(_, n)| *n > 0)
         .collect();
@@ -1402,7 +1418,7 @@ const CORE_TEXT_WRITES: &str = include_str!("core_text.txt");
 fn core_texts_are_not_written_beyond_the_list() {
     let found: BTreeMap<String, usize> = all_rust_files()
         .into_iter()
-        .filter(|p| !is_test_file(p))
+        .filter(|p| !is_test_file(p) && !fills_its_own_model(p))
         .map(|p| (display(&p), field_text_writes(&std::fs::read_to_string(&p).unwrap(), ".core", true)))
         .filter(|(_, n)| *n > 0)
         .collect();
@@ -1420,7 +1436,7 @@ const SHIELD_TEXT_WRITES: &str = include_str!("shield_text.txt");
 fn cable_shields_are_not_written_beyond_the_list() {
     let found: BTreeMap<String, usize> = all_rust_files()
         .into_iter()
-        .filter(|p| !is_test_file(p))
+        .filter(|p| !is_test_file(p) && !fills_its_own_model(p))
         .map(|p| {
             let text = std::fs::read_to_string(&p).unwrap();
             (display(&p), field_text_writes(&text, ".shielded", true) + field_text_writes(&text, ".shield_ends", true))
@@ -1496,7 +1512,7 @@ fn reaches_harness_holders(text: &str) -> bool {
 fn harness_device_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
     let found: BTreeMap<String, usize> = all_rust_files()
         .into_iter()
-        .filter(|p| !is_test_file(p))
+        .filter(|p| !is_test_file(p) && !fills_its_own_model(p))
         .filter_map(|p| {
             let text = std::fs::read_to_string(&p).unwrap();
             reaches_harness_holders(&text).then(|| (display(&p), field_text_writes(&text, ".device", true) + field_text_writes(&text, ".at", true)))
@@ -1654,7 +1670,7 @@ fn graphics_field_problems(found: &BTreeMap<String, usize>, listed: &BTreeMap<St
 fn drawn_fields_of_pages_are_reached_through_the_accessors_and_the_rest_is_on_the_list() {
     let found: BTreeMap<String, usize> = all_rust_files()
         .into_iter()
-        .filter(|p| !is_test_file(p))
+        .filter(|p| !is_test_file(p) && !fills_its_own_model(p))
         .map(|p| (display(&p), graphics_field_uses(&std::fs::read_to_string(&p).unwrap())))
         .filter(|(_, n)| *n > 0)
         .collect();
@@ -1983,7 +1999,7 @@ fn function_field_problems(found: &BTreeMap<String, usize>, listed: &BTreeMap<St
 fn function_data_is_read_at_the_function_and_the_rest_is_on_the_list() {
     let found: BTreeMap<String, usize> = all_rust_files()
         .into_iter()
-        .filter(|p| !is_test_file(p))
+        .filter(|p| !is_test_file(p) && !fills_its_own_model(p))
         .map(|p| (display(&p), function_field_uses(&std::fs::read_to_string(&p).unwrap())))
         .filter(|(_, n)| *n > 0)
         .collect();
@@ -2023,7 +2039,9 @@ fn overviews_are_asked_of_the_placed_symbol() {
 /// the row with `order:` or `levels:`.
 #[test]
 fn the_order_of_strips_and_plugs_is_read_by_the_upgrade_alone() {
-    const UPGRADE: [&str; 5] = [
+    const UPGRADE: [&str; 6] = [
+        // the strips as the file has them, brought to the present form with the project
+        "crates/openecraft-import/src/output/records.rs",
         "crates/openecraft-model/src/model.rs",
         "crates/openecraft-model/src/model/ops.rs",
         "crates/openecraft-model/src/model/terminal_order.rs",
@@ -2032,7 +2050,7 @@ fn the_order_of_strips_and_plugs_is_read_by_the_upgrade_alone() {
     ];
     let problems: Vec<String> = all_rust_files()
         .into_iter()
-        .filter(|p| !is_test_file(p) && !UPGRADE.contains(&display(p).as_str()))
+        .filter(|p| !is_test_file(p) && !fills_its_own_model(p) && !UPGRADE.contains(&display(p).as_str()))
         .flat_map(|p| {
             let text = std::fs::read_to_string(&p).unwrap();
             text.lines().enumerate().filter(|(_, l)| reads_strip_order(&code_of(l))).map(|(i, _)| format!("{}:{}", display(&p), i + 1)).collect::<Vec<_>>()
@@ -2057,10 +2075,10 @@ fn reads_strip_order(code: &str) -> bool {
 /// are read where they are upgraded alone.
 #[test]
 fn the_jumpers_by_number_are_read_by_the_upgrade_alone() {
-    const UPGRADE: [&str; 3] = ["crates/openecraft-model/src/model/jumper_links.rs", "crates/openecraft-model/src/model/terminal_blocks.rs", "crates/openecraft-design/src/macros.rs"];
+    const UPGRADE: [&str; 4] = ["crates/openecraft-import/src/output/records.rs", "crates/openecraft-model/src/model/jumper_links.rs", "crates/openecraft-model/src/model/terminal_blocks.rs", "crates/openecraft-design/src/macros.rs"];
     let problems: Vec<String> = all_rust_files()
         .into_iter()
-        .filter(|p| !is_test_file(p) && !UPGRADE.contains(&display(p).as_str()))
+        .filter(|p| !is_test_file(p) && !fills_its_own_model(p) && !UPGRADE.contains(&display(p).as_str()))
         .flat_map(|p| {
             let text = std::fs::read_to_string(&p).unwrap();
             text.lines().enumerate().filter(|(_, l)| reads_jumper_numbers(&code_of(l))).map(|(i, _)| format!("{}:{}", display(&p), i + 1)).collect::<Vec<_>>()
