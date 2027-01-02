@@ -96,8 +96,13 @@ impl Paths {
                     paths.next.push(Vec::new());
                     paths.next.len() - 1
                 });
-                if !paths.next[hub].iter().any(|n| n.0 == node) {
-                    paths.join(hub, node, None);
+                // The conductor that runs through a splice uncut has no connection point of the net on it.
+                let s = &prj.pages[p.page].symbols[p.sym];
+                let uncut = prj.symbol(&s.sym).filter(|d| d.func == Func::Splice).map_or_else(Vec::new, |d| s.passages(&d).into_iter().map(|(a, _)| d.pin_world(a, s.pos, s.rot, s.mirror)).collect());
+                for node in uncut.iter().filter_map(|q| points.get(&(p.page, q.key())).copied()).chain([node]) {
+                    if !paths.next[hub].iter().any(|n| n.0 == node) {
+                        paths.join(hub, node, None);
+                    }
                 }
             }
         }
