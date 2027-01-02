@@ -1,11 +1,17 @@
 use openecraft_core::production::*;
 // uses of the module
-use openecraft_core::panel::EnclosureExt;
-use openecraft_core::geom::p;
-use openecraft_core::model::Project;
-use openecraft_core::panel::{Enclosure, Face, ItemKind, PanelItem, PanelRotation, Sheet};
-use openecraft_core::parts::{Cutout, Part, PlacedCutout};
-use openecraft_core::model::panel::{FerruleCode, Termination};
+use openecraft_core::panel::EnclosureExt;
+
+use openecraft_core::geom::p;
+
+use openecraft_core::model::Project;
+
+use openecraft_core::panel::{Enclosure, Face, ItemKind, PanelItem, PanelRotation, Sheet};
+
+use openecraft_core::parts::{Cutout, Part, PlacedCutout};
+
+use openecraft_core::model::panel::{FerruleCode, Termination};
+
 use openecraft_core::panel::collisions;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::sample::demo_project;
@@ -761,6 +767,11 @@ fn a_clamp_says_how_far_a_conductor_is_stripped() {
     choose_termination(&mut prj, &ends, &w.from, &w.to, Some(Termination::Ferrule));
     assert_eq!((end(&prj).part(), end(&prj).strip), ("GEN.FER-1.5-10".to_string(), 10.0));
     choose_termination(&mut prj, &ends, &w.from, &w.to, Some(Termination::Bare));
+    assert_eq!(end(&prj).strip, 10.0);
+    // A length set by hand wins over the clamp, until it is taken off.
+    openecraft_core::production::set_strip(&mut prj, &ends, &w.from, &w.to, 14.0).unwrap();
+    assert_eq!((end(&prj).kind, end(&prj).strip), (Termination::Bare, 14.0));
+    openecraft_core::production::set_strip(&mut prj, &ends, &w.from, &w.to, 0.0).unwrap();
     assert_eq!(end(&prj).strip, 10.0);
 }
 
