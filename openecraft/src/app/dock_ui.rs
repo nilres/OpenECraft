@@ -488,6 +488,22 @@ impl App {
                     self.goto(page, id);
                 }
             }
+            T::MonitoredParts => {
+                let out = openecraft_panes::app::monitored_ui::monitored_pane(&mut self.session, &self.plugins, &mut self.monitored_ui, ui);
+                let ctx = ui.ctx().clone();
+                if let Some(e) = out.error {
+                    self.notify_error(&ctx, e);
+                }
+                if let Some(part) = out.place {
+                    self.pick_up_part(&ctx, part);
+                }
+                if let Some(replace) = out.import {
+                    self.io.open(&ctx, Purpose::MonitoredParts(replace));
+                }
+                if let Some((name, filter, bytes)) = out.export {
+                    self.export_bytes(&ctx, name, filter, &bytes);
+                }
+            }
             T::Plugs => {
                 let sections = self.sections();
                 let out = super::plugs_ui::plugs_pane(&mut self.session, &self.plugins, &mut self.shell.pane_views, &mut self.plugs_ui, &sections, ui);
