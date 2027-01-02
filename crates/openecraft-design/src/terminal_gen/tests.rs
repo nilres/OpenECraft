@@ -56,3 +56,28 @@ fn a_range_says_how_many_terminals() {
     assert_eq!(blocks("1-", 1, true).unwrap(), [["1-"]]);
     assert_eq!(blocks("9-7", 1, true).unwrap(), [["9-7"]]);
 }
+
+/// Strips kept for a report give the same terminals, also when the bottom of a block is on a page; the markers count them.
+#[test]
+fn kept_strips_and_the_markers_know_the_terminals_on_no_page() {
+    let mut prj = Project::default();
+    prj.pages.push(Default::default());
+    generate(&mut prj, "-X1", &Pattern::read("1, 1", 1, true).unwrap()).unwrap_err();
+    generate(&mut prj, "-X1", &Pattern::read("1, 1a, 1PE", 3, false).unwrap()).unwrap();
+    generate(&mut prj, "-X2", &Pattern::read("5", 2, false).unwrap()).unwrap();
+    let bottom = strips::unplaced_terminals(&prj, "-X1").iter().find(|t| t.label == "2").unwrap().id;
+    let placed = prj.take_unplaced(bottom).unwrap();
+    prj.pages[0].symbols.push(placed);
+    let read = |prj: &Project| ["-X1", "-X2"].map(|s| (strips::terminals(prj, s), strips::unplaced_terminals(prj, s), strips::all_terminals(prj, s)));
+    let alone = read(&prj);
+    assert_eq!([&alone[0].1, &alone[1].1].map(Vec::len), [8, 2]);
+    assert!(alone.iter().flat_map(|s| &s.2).all(|t| strips::symbol_of(&prj, t).id == t.id));
+    let kept = strips::keep_strips(&prj, &["-X1", "-X2"].into());
+    assert_eq!(read(&prj), alone);
+    drop(kept);
+    let marked = strips::marked_terminals(&prj);
+    for strip in ["-X1", "-X2"] {
+        let on_rail = strips::strip_layout(&prj, strip).iter().filter(|e| matches!(e.kind, strips::ElementKind::Terminal(_) | strips::ElementKind::Spare(_))).count();
+        assert_eq!(marked[strip], on_rail, "{strip}");
+    }
+}
