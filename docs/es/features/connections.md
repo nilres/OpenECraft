@@ -246,6 +246,15 @@ del aparato anterior al posterior, con un número, una longitud y dos extremos d
 y la protección pasan como antes. `list_connections` y los formatos de informe nombran los transformadores que atraviesa una conexión (`feedthroughs`), para
 quien cablea según la lista; donde varias conexiones comparten los hilos de una red, no se nombra ninguno. Sin el ajuste, los hilos terminan en P1 y P2.
 
+**Conectar los conductores libres a bornes de reserva** en el mismo menú sirve para un cable entre dos regletas
+de bornes del que no todos los conductores están dibujados. Cada conductor libre recibe un nuevo borne de reserva
+al final de ambas regletas, numerado a partir del número más alto, y queda conectado entre ellos; un conductor de
+protección recibe bornes de tierra. Una conexión del cable tiene que estar dibujada de regleta a regleta: indica
+qué regletas y qué lado de los bornes. Los nuevos bornes no están todavía en ninguna página. Las regletas de bornes
+y el diagrama de cables los muestran, y un borne colocado más tarde conserva su conductor. Un conductor de pantalla
+libre queda libre y se indica, porque no hay borne de pantalla. Al borrar uno de los bornes, su conductor queda
+libre.
+
 **Empalmes y conectores de hilo** (símbolos *Empalme*, *Empalme, cuatro conexiones* y *Conector de hilo* entre los bornes) son aparatos con identificador y
 artículos. Cada hilo termina en ellos y es una conexión propia, mientras que el potencial pasa, a diferencia de una pieza en T, que solo dice cómo está
 cableada una red. *Conexiones continuas* en las propiedades de un empalme (`function.continuous_points`, p. ej. `1:2`, o `1:2 3:4` con cuatro conexiones)

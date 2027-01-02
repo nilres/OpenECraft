@@ -654,7 +654,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("routing3d", &["engine", "fluid", "geom", "harness", "issue", "model", "netlist", "panel", "parallel", "parts", "plc_hw", "potentials", "production"]),
     ("field", &["geom", "issue", "model", "netlist", "panel", "parts", "production", "render", "routing3d", "shortest", "structure", "svg", "symbols"]),
     // strips, plugs, tables: the potential shown, passed on through poles (`potentials::potential_at`)
-    ("strips", &["frame", "model", "netlist", "parts", "potentials", "symbols", "text"]),
+    // strips: the cable cores on terminals that are on no page yet (F09.3)
+    ("strips", &["frame", "line", "model", "netlist", "parts", "potentials", "symbols", "text"]),
     // the bill of parts: the parts of the devices as the bill of materials counts them (roadmap 2.22)
     ("bill", &["index", "model", "panel", "parts", "strips", "symbols"]),
     // plugs: the tag of a new plug and the released pages of a renamed pin (F08.15)
@@ -712,6 +713,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("cable_numbering", &["geom", "letter_codes", "model", "netlist", "ops", "structure"]),
     // core_rules: what a connection asks of its cable core (F09.4)
     ("core_rules", &["cabledef", "cablegen", "geom", "model", "netlist", "ops", "parts", "potentials", "production", "structure"]),
+    // spare_ends: spare terminals at both ends of the free cores of a cable (F09.3)
+    ("spare_ends", &["core_rules", "line", "model", "netlist", "panel", "strips", "terminal_gen"]),
     ("cabledef", &["geom", "issue", "line", "model", "ops", "properties", "props", "structure"]),
     // cablegen: the devices, protective conductors and cross-sections of the connections a cable is made for (F09.7)
     ("cablegen", &["cable_ends", "cabledef", "geom", "model", "netlist", "ops", "potentials", "production", "strips", "structure"]),

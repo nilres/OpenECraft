@@ -713,6 +713,7 @@ Conductive frame	Струмопровідна рама
 Conflicts	Конфлікти
 Connect an AI service in the settings first.	Спочатку підключіть ШІ-службу в параметрах.
 Connect an AI service…	Підключити ШІ-службу…
+Connect free cores to spare terminals	Під'єднати вільні жили до резервних клем
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Підключіть ШІ-службу на ваш вибір: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, модель на цьому комп'ютері (Ollama, LM Studio) або будь-яку службу з інтерфейсом OpenAI.
 Connected to:	Підключено до:
 Connection classes	Класи з’єднань
@@ -778,6 +779,7 @@ Core designations separated by blanks	Позначення жил, розділ�
 Core labels placed by hand	Написи жил розміщено вручну
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Жили 1, 2, 3 … для перетнутих проводів, плюс GNYE
 Cores against the part: not verified, the part is unknown or states none	Жили відносно виробу: не перевірено, виріб невідомий або не вказує жил
+Cores connected: {}, new spare terminals: {}.	Під'єднано жил: {}, нових резервних клем: {}.
 Cores needed	Потрібно жил
 Cores of the part the cable does not have: {}	Жили виробу, яких немає в кабелі: {}
 Corner {}	Кут {}
@@ -1118,6 +1120,7 @@ Each cable takes the first part of the list with enough cores for its connection
 Each click into the page places the next one; Esc ends it	Кожне клацання на сторінці розміщує наступну; Esc завершує
 Each device tag of the column links to its device on a report page	Кожне позначення пристрою в стовпці веде до його пристрою на сторінці звіту
 Each example builds on the one before and shows more of the features.	Кожен приклад ґрунтується на попередньому та показує більше функцій.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Кожна вільна жила отримує нову резервну клему на обох колодках кабелю, яку розміщують пізніше
 Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	Кожна група нумерує свої з’єднання по-своєму, налаштування тут нумерують решту. Щоб змінити групи, збережіть схему, відредагуйте її та застосуйте знову
 Each point-to-point connection can belong to a harness	Кожне з’єднання «точка–точка» може належати до джгута
 Each request can still be taken back with one undo or Restore	Кожен запит і надалі можна скасувати одним скасуванням або кнопкою «Відновити»
@@ -3232,6 +3235,7 @@ Shafts	Шахти
 Share of the capacity kept free for later additions	Частка місткості, що залишається вільною для подальших доповнень
 Share of the working plane that has it	Частка робочої площини, яка його має
 Shared project {} – revision {}, user {}	Спільний проєкт {} – ревізія {}, користувач {}
+Shield cores left free: {}	Жили екрана, що лишилися вільними: {}
 Shield pigtail	Косичка екрана
 Shield terminals	Клеми екрана
 Shielded	Екранований
@@ -3578,6 +3582,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	Браузер не зберігає файл налаштувань: середовище зберігає типові значення програми.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Браузер не зберігає файл налаштувань: ім’я та нещодавні проєкти зберігають значення програми за замовчуванням; кількість кроків скасування береться з проєкту або зі значення програми за замовчуванням.
 The browser's file system cannot be used	Файлову систему браузера не можна використати
+The cable has no free core to connect.	Кабель не має вільних жил для під'єднання.
 The cable whose shield this symbol connects	Кабель, екран якого під'єднує цей символ
 The cables are still being routed: their weight may change	Кабелі ще прокладаються: їхня маса може змінитися
 The change request is gone	Запиту на зміни більше немає

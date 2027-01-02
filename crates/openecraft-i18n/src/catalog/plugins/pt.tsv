@@ -247,6 +247,7 @@ Connection point designations, comma separated, e.g. 13,14	Designações dos pon
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Ponto de conexão, p. ex. -K1:13, ou um dispositivo, p. ex. -K1 (todos os seus pontos de conexão)
 Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Os pontos de conexão mantêm suas designações e só os conectados sem designação recebem uma (padrão); false: todas são atribuídas de novo, as dos pontos aos quais nada está conectado são apagadas
 Connector id (required unless removing)	ID do conector (obrigatório, exceto ao remover)
+Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	Conecta os condutores livres de um cabo entre duas réguas de bornes: cada um recebe um novo borne de reserva nas duas réguas, ainda em nenhuma página, e um condutor de proteção um borne de terra. Indica os condutores de blindagem livres, que continuam livres
 Connects two connection points with wires routed around symbols and other wires	Conecta dois pontos de conexão com fios roteados em torno de símbolos e outros fios
 Constraints of the panel layout	Restrições do layout do painel
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Copia um item de biblioteca para uma norma diferente de General, como o projeto o resolve agora ou a partir de outra norma
@@ -1171,6 +1172,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Apenas para este tipo de item de biblioteca (p. ex. plot_frame): general sozinho dá-lhe só General, uma ordem vazia devolve-o à lista do projeto
 Only lines without a translation into this language	Apenas linhas sem tradução para este idioma
 Only list the new tags, change nothing	Somente listar os novos identificadores, não alterar nada
+Only list the terminals, change nothing	Apenas listar os bornes, nada alterar
 Only list what the import would bring (default: false)	Listar apenas o que a importação traria (padrão: false)
 Only list what would be sent (default true); false sends it	Somente listar o que seria enviado (padrão true); false envia
 Only list what would change	Apenas listar o que mudaria

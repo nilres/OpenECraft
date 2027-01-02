@@ -715,6 +715,7 @@ Conductive frame	Rama przewodząca
 Conflicts	Konflikty
 Connect an AI service in the settings first.	Najpierw połącz usługę AI w ustawieniach.
 Connect an AI service…	Połącz usługę AI…
+Connect free cores to spare terminals	Podłącz wolne żyły do zacisków rezerwowych
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Połącz wybraną usługę AI: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, model na tym komputerze (Ollama, LM Studio) lub dowolną usługę z interfejsem OpenAI.
 Connected to:	Połączono z:
 Connection classes	Klasy połączeń
@@ -780,6 +781,7 @@ Core designations separated by blanks	Oznaczenia żył oddzielone spacjami
 Core labels placed by hand	Opisy żył umieszczone ręcznie
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Żyły 1, 2, 3 … dla przeciętych przewodów oraz GNYE
 Cores against the part: not verified, the part is unknown or states none	Żyły względem artykułu: nie sprawdzono, artykuł jest nieznany lub nie podaje żył
+Cores connected: {}, new spare terminals: {}.	Podłączone żyły: {}, nowe zaciski rezerwowe: {}.
 Cores needed	Potrzebne żyły
 Cores of the part the cable does not have: {}	Żyły artykułu, których kabel nie ma: {}
 Corner {}	Narożnik {}
@@ -1120,6 +1122,7 @@ Each cable takes the first part of the list with enough cores for its connection
 Each click into the page places the next one; Esc ends it	Każde kliknięcie na stronie umieszcza następną; Esc kończy
 Each device tag of the column links to its device on a report page	Każde oznaczenie urządzenia w kolumnie prowadzi do jego urządzenia na stronie raportu
 Each example builds on the one before and shows more of the features.	Każdy przykład opiera się na poprzednim i pokazuje więcej funkcji.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Każda wolna żyła otrzymuje na obu listwach zaciskowych kabla nowy zacisk rezerwowy, do późniejszego umieszczenia
 Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	Każda grupa numeruje na swój sposób połączenia, które obejmuje, a ustawienia tutaj numerują resztę. Aby zmienić grupy, zapisz schemat, edytuj go i użyj ponownie
 Each point-to-point connection can belong to a harness	Każde połączenie punkt-punkt może należeć do wiązki
 Each request can still be taken back with one undo or Restore	Każde żądanie można nadal wycofać jednym cofnięciem lub przyciskiem Przywróć
@@ -3235,6 +3238,7 @@ Shafts	Szyby
 Share of the capacity kept free for later additions	Część pojemności pozostawiona wolna na późniejsze rozbudowy
 Share of the working plane that has it	Udział płaszczyzny roboczej, który je ma
 Shared project {} – revision {}, user {}	Projekt współdzielony {} – rewizja {}, użytkownik {}
+Shield cores left free: {}	Żyły ekranu pozostawione wolne: {}
 Shield pigtail	Pigtail ekranu
 Shield terminals	Zaciski ekranu
 Shielded	Ekranowany
@@ -3584,6 +3588,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	Przeglądarka nie ma pliku ustawień: środowisko zachowuje ustawienie domyślne programu.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Przeglądarka nie przechowuje pliku ustawień: nazwa i ostatnie projekty zachowują wartość domyślną programu; liczba kroków cofania pochodzi z projektu lub z wartości domyślnej programu.
 The browser's file system cannot be used	Nie można użyć systemu plików przeglądarki
+The cable has no free core to connect.	Kabel nie ma wolnej żyły do podłączenia.
 The cable whose shield this symbol connects	Kabel, którego ekran podłącza ten symbol
 The cables are still being routed: their weight may change	Trasy kabli są jeszcze wyznaczane: ich masa może się zmienić
 The change request is gone	Wniosek o zmianę już nie istnieje

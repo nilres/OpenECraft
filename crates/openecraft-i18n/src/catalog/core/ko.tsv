@@ -3210,6 +3210,7 @@ yellow	노랑
 {}: auxiliary function(s) without main function	{}: 주 기능 없는 보조 기능
 {}: block {} has no terminal on level {}	{}: 블록 {}의 단 {}에 단자가 없습니다
 {}: block {} has two terminals on level {}	{}: 블록 {}의 단 {}에 단자가 두 개 있습니다
+{}: both ends are on the strip {}	{}: 양쪽 끝이 모두 단자대 {}에 있습니다
 {}: breaking capacity {} kA below the short-circuit current {} kA	{0}: 차단 용량 {1} kA가 단락 전류 {2} kA보다 작음
 {}: cable duct at {} mm filled {} % (limit {} %)	{0}: {1} mm 위치의 케이블 덕트 충전율 {2} %(한계 {3} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{0}: {1} mm 위치의 케이블 덕트가 너무 작습니다: 전선 {2}개를 나란히 배선할 수 없습니다
@@ -3250,6 +3251,7 @@ yellow	노랑
 {}: holes of {} and {} on the {} are too close ({} mm web, at least {} mm)	{0}: {3}에 있는 {1}과(와) {2}의 구멍이 너무 가깝습니다(웹 {4} mm, 최소 {5} mm)
 {}: hot spot of about {} °C at x = {} mm, y = {} mm of the mounting plate (inside temperature at most {} °C)	{}: 약 {} °C의 핫스팟이 장착 플레이트의 x = {} mm, y = {} mm 위치에 있습니다(내부 온도 최대 {} °C)
 {}: invalid value \"{}\" ({})	{}: 잘못된 값 \"{}\"({})
+{}: its cores run between several pairs of terminal strips	{}: 심선이 여러 단자대 쌍 사이에 연결되어 있습니다
 {}: jumper {} connects terminals of different parts	{}: 점퍼 {}이(가) 서로 다른 부품의 단자를 연결합니다
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: 점퍼 {}이(가) 서로 다른 단의 단자를 연결합니다. 와이어 점퍼를 사용하세요
 {}: jumper {} crosses an end plate or end bracket	{}: 점퍼 {}이(가) 엔드 플레이트 또는 엔드 브래킷을 가로지릅니다
@@ -3270,6 +3272,7 @@ yellow	노랑
 {}: mounting planes {} and {} run into each other	{}: 장착면 {}와(과) {}이(가) 서로 교차함
 {}: mounting problem {}: {}	{}: 장착 문제 {}: {}
 {}: no consumption data for {}	{0}: {1}의 소비 데이터 없음
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: 아직 두 단자대를 연결하는 심선이 없습니다. 먼저 케이블의 연결을 하나 그리십시오
 {}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: 단면적이 없습니다. 예: 4x1.5 또는 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: 드릴링 데이터 없음, {}의 구멍 또는 컷아웃는 가정값: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{0}: 점퍼 {1}에 대한 점퍼 부품 없음(단자 부품의 기술 데이터 Jumper)

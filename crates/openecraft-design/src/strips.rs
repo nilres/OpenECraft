@@ -890,13 +890,21 @@ pub struct NetTargets<'a> {
     open: &'a Netlist,
     /// By net: the designations in order.
     nets: std::collections::HashMap<usize, Vec<Named>>,
+    /// By the ID of a terminal on no page yet: its connection points with what the cable cores on them lead to.
+    cores: std::collections::HashMap<u64, Vec<(usize, String)>>,
     /// The pieces of the distributed terminals (page, symbol index), by the id of the terminal.
     pieces: std::collections::HashMap<u64, Vec<(usize, usize)>>,
 }
 
 impl<'a> NetTargets<'a> {
     pub fn new(prj: &'a Project, open: &'a Netlist) -> Self {
-        NetTargets { prj, open, nets: std::collections::HashMap::new(), pieces: prj.pieces() }
+        let mut cores: std::collections::HashMap<u64, Vec<(usize, String)>> = std::collections::HashMap::new();
+        for c in crate::line::unplaced(prj) {
+            for ((id, pin), to) in [(c.ends[0], &c.names[1]), (c.ends[1], &c.names[0])] {
+                cores.entry(id).or_default().push((pin, to.clone()));
+            }
+        }
+        NetTargets { prj, open, nets: std::collections::HashMap::new(), cores, pieces: prj.pieces() }
     }
 
     /// The connection points on `net`, without those of the symbol `exclude`.
@@ -985,7 +993,14 @@ pub fn rows_of(strip: &str, nl: &Netlist, targets: &mut NetTargets) -> Vec<Row> 
     };
     for t in unplaced_terminals(prj, strip) {
         max = max.max(t.label.parse().unwrap_or(0));
-        out.push(spare(t.key, t.level));
+        // What the cable cores on it lead to, on the side of their connection point.
+        let symbol = symbol_of(prj, &t);
+        let (outside, bottom) = (external_below(prj, symbol), prj.symbol(&symbol.sym).map(|d| d.side_pins(true)).unwrap_or_default());
+        let side = |below: bool| {
+            let on = targets.cores.get(&t.id).map_or(&[][..], Vec::as_slice);
+            on.iter().filter(|(pin, _)| bottom.contains(pin) == below).map(|(_, to)| to.as_str()).collect::<Vec<_>>().join(", ")
+        };
+        out.push(Row { external: side(outside), internal: side(!outside), ..spare(t.key.clone(), t.level) });
     }
     out.extend((1..=data.spares).map(|i| spare((max + i).to_string(), 1)));
     out

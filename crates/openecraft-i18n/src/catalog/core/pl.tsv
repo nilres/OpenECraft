@@ -3381,6 +3381,7 @@ yellow	żółty
 {}: auxiliary function(s) without main function	{}: funkcje pomocnicze bez funkcji głównej
 {}: block {} has no terminal on level {}	{}: blok {} nie ma zacisku na piętrze {}
 {}: block {} has two terminals on level {}	{}: blok {} ma dwa zaciski na piętrze {}
+{}: both ends are on the strip {}	{}: oba końce są na listwie {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: zdolność wyłączania {} kA poniżej prądu zwarciowego {} kA
 {}: busbar {} passes terminals {} without them: a busbar touches every terminal it lies on (two busbars, or the terminals elsewhere)	{}: szyna zbiorcza {} przechodzi nad zaciskami {}, które do niej nie należą: szyna zbiorcza styka się z każdym zaciskiem, na którym leży (dwie szyny zbiorcze albo zaciski w innym miejscu)
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: kanał kablowy na {} mm wypełniony w {} % (wartość graniczna {} %)
@@ -3427,6 +3428,7 @@ yellow	żółty
 {}: holes of {} and {} on the {} are too close ({} mm web, at least {} mm)	{}: otwory elementów {} i {} na {} są zbyt blisko siebie (mostek {} mm, co najmniej {} mm)
 {}: hot spot of about {} °C at x = {} mm, y = {} mm of the mounting plate (inside temperature at most {} °C)	{}: gorący punkt ok. {} °C przy x = {} mm, y = {} mm płyty montażowej (temperatura wewnętrzna maks. {} °C)
 {}: invalid value \"{}\" ({})	{}: nieprawidłowa wartość \"{}\" ({})
+{}: its cores run between several pairs of terminal strips	{}: żyły łączą kilka par listew zaciskowych
 {}: jumper {} connects terminals of different parts	{}: mostek {} łączy zaciski różnych artykułów
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: mostek {} łączy zaciski na różnych piętrach; użyj mostka przewodowego
 {}: jumper {} crosses an end plate or end bracket	{}: mostek {} przechodzi przez pokrywę końcową lub uchwyt końcowy
@@ -3447,6 +3449,7 @@ yellow	żółty
 {}: mounting planes {} and {} run into each other	{}: płaszczyzny montażowe {} i {} przenikają się
 {}: mounting problem {}: {}	{}: problem montażowy {}: {}
 {}: no consumption data for {}	{}: brak danych o poborze dla {}
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: żadna żyła nie łączy jeszcze dwóch listew zaciskowych; najpierw narysuj jedno połączenie kabla
 {}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: brak przekroju, np. 4x1.5 lub 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: brak danych wiercenia, otwory lub wycięcia na {} są założone: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: brak artykułu mostka dla mostka {} (dane techniczne Jumper artykułu zacisku)

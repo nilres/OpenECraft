@@ -3369,6 +3369,7 @@ yellow	geel
 {}: auxiliary function(s) without main function	{}: hulpfunctie(s) zonder hoofdfunctie
 {}: block {} has no terminal on level {}	{}: blok {} heeft geen klem op etage {}
 {}: block {} has two terminals on level {}	{}: blok {} heeft twee klemmen op etage {}
+{}: both ends are on the strip {}	{}: beide uiteinden zitten op de strook {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: uitschakelvermogen {} kA lager dan de kortsluitstroom {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: kabelgoot bij {} mm voor {} % gevuld (grenswaarde {} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: kabelgoot bij {} mm te klein: de {} draden kunnen niet naast elkaar worden gelegd
@@ -3409,6 +3410,7 @@ yellow	geel
 {}: holes of {} and {} on the {} are too close ({} mm web, at least {} mm)	{}: boringen van {} en {} op {} liggen te dicht bij elkaar ({} mm brug, minimaal {} mm)
 {}: hot spot of about {} °C at x = {} mm, y = {} mm of the mounting plate (inside temperature at most {} °C)	{}: hotspot van ongeveer {} °C bij x = {} mm, y = {} mm van de montageplaat (binnentemperatuur maximaal {} °C)
 {}: invalid value \"{}\" ({})	{}: ongeldige waarde \"{}\" ({})
+{}: its cores run between several pairs of terminal strips	{}: de aders lopen tussen meerdere paren klemmenstroken
 {}: jumper {} connects terminals of different parts	{}: brug {} verbindt klemmen van verschillende artikelen
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: brug {} verbindt klemmen op verschillende etages; gebruik een draadbrug
 {}: jumper {} crosses an end plate or end bracket	{}: brug {} gaat over een afdekplaat of eindsteun
@@ -3429,6 +3431,7 @@ yellow	geel
 {}: mounting planes {} and {} run into each other	{}: de montagevlakken {} en {} doorsnijden elkaar
 {}: mounting problem {}: {}	{}: montageprobleem {}: {}
 {}: no consumption data for {}	{}: geen verbruiksgegevens voor {}
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: nog geen ader verbindt twee klemmenstroken; teken eerst één verbinding van de kabel
 {}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: geen doorsnede, bijv. 4x1.5 of 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: geen boorgegevens, gaten of uitsparingen op {} zijn aangenomen: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: geen brugartikel voor brug {} (technische gegevens Jumper van het klemartikel)

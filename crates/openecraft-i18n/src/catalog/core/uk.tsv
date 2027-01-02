@@ -3353,6 +3353,7 @@ yellow	жовтий
 {}: auxiliary function(s) without main function	{}: допоміжні функції без головної функції
 {}: block {} has no terminal on level {}	{}: у блоці {} немає клеми на ярусі {}
 {}: block {} has two terminals on level {}	{}: у блоці {} дві клеми на ярусі {}
+{}: both ends are on the strip {}	{}: обидва кінці на клемній колодці {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: відключна здатність {} kA менша за струм короткого замикання {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: кабельний канал на {} мм заповнено на {} % (межа {} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: кабельний канал на {} мм замалий: його {} проводів не можна прокласти поруч
@@ -3393,6 +3394,7 @@ yellow	жовтий
 {}: holes of {} and {} on the {} are too close ({} mm web, at least {} mm)	{}: отвори {} і {} на {} розташовано надто близько (перемичка {} мм, щонайменше {} мм)
 {}: hot spot of about {} °C at x = {} mm, y = {} mm of the mounting plate (inside temperature at most {} °C)	{}: гаряча точка приблизно {} °C при x = {} мм, y = {} мм монтажної панелі (внутрішня температура не більше {} °C)
 {}: invalid value \"{}\" ({})	{}: недійсне значення «{}» ({})
+{}: its cores run between several pairs of terminal strips	{}: жили з'єднують кілька пар клемних колодок
 {}: jumper {} connects terminals of different parts	{}: перемичка {} з’єднує клеми різних виробів
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: перемичка {} з’єднує клеми на різних ярусах; використайте дротову перемичку
 {}: jumper {} crosses an end plate or end bracket	{}: перемичка {} перетинає кінцеву кришку або кінцевий фіксатор
@@ -3413,6 +3415,7 @@ yellow	жовтий
 {}: mounting planes {} and {} run into each other	{}: монтажні площини {} і {} перетинаються
 {}: mounting problem {}: {}	{}: проблема монтажу {}: {}
 {}: no consumption data for {}	{}: немає даних про споживання для {}
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: жодна жила ще не з'єднує дві клемні колодки; спочатку накресліть одне з'єднання кабелю
 {}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: немає перерізу, наприклад 4x1.5 або 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: немає даних свердління, отвори або вирізи на {} припущені: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: немає виробу перемички для перемички {} (технічні дані Jumper виробу клеми)

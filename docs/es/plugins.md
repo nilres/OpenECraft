@@ -1105,7 +1105,11 @@ artículos de los cables generados (`cables`, `manual`: también los creados a m
 `cable_end_rules` muestra y establece las reglas que dicen qué extremo de un cable es su origen (`rules`: objetos con
 `by`, uno de `terminal`, `structure`, `letters` y `tag`, `letters` y `end`; `default`); `set_cable` con
 `exchange_ends` da la vuelta a un cable, y `list_cables` indica los aparatos en su `source` y `target`.
-`generate_lines` numera y elige en el mismo paso con `number` y `select`. La comprobación `core_count_mismatch` informa de un cable cuyo número de conductores difiere de los
+`generate_lines` numera y elige en el mismo paso con `number` y `select`.
+`connect_spare_cores` (`cable`, `dry_run`) da a cada conductor
+libre de un cable entre dos regletas de bornes un nuevo borne de reserva en ambas, aún en ninguna página; los lista en `connected` y los
+conductores de pantalla libres en `shields_left`, y `list_cable_cores` nombra los bornes en `spare_terminals`.
+La comprobación `core_count_mismatch` informa de un cable cuyo número de conductores difiere de los
 que nombra su artículo.
 `cable_length_unit` (`unit`: `m` o `ft`) muestra y establece la unidad en que la ventana *Cables* y los informes de cables muestran las longitudes; los comandos toman y dan metros.
 `voltage` de `add_cable` y `set_cable` es la tensión nominal de un cable; `list_cable_voltages` la compara con los potenciales de sus conexiones (`status`: `pass`, `fail`, `not_verified`), igual que la comprobación `cable_voltage`.

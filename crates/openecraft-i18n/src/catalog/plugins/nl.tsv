@@ -247,6 +247,7 @@ Connection point designations, comma separated, e.g. 13,14	Aansluitbenamingen, g
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Aansluitpunt, bijv. -K1:13, of een apparaat, bijv. -K1 (al zijn aansluitpunten)
 Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Aansluitpunten behouden hun benamingen en alleen verbonden aansluitpunten zonder benaming krijgen er een (standaard); false: alle worden opnieuw toegekend, die van aansluitpunten waarop niets is aangesloten worden gewist
 Connector id (required unless removing)	Connector-ID (vereist, behalve bij verwijderen)
+Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	Sluit de vrije aders van een kabel tussen twee klemmenstroken aan: elk krijgt op beide stroken een nieuwe reserveklem, nog op geen pagina, een beschermingsader een aardklem. Noemt de vrije schermaders, die vrij blijven
 Connects two connection points with wires routed around symbols and other wires	Verbindt twee aansluitpunten met draden die om symbolen en andere draden heen worden gerouteerd
 Constraints of the panel layout	Voorwaarden van de kastindeling
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Kopieert een bibliotheekitem naar een andere norm dan General, zoals het project het nu oplost of uit een andere norm
@@ -1171,6 +1172,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Alleen voor dit soort bibliotheekitem (bijv. plot_frame): alleen general geeft het alleen General, een lege volgorde brengt het terug naar de lijst van het project
 Only lines without a translation into this language	Alleen regels zonder vertaling in deze taal
 Only list the new tags, change nothing	Alleen de nieuwe aanduidingen weergeven, niets wijzigen
+Only list the terminals, change nothing	Alleen de klemmen tonen, niets wijzigen
 Only list what the import would bring (default: false)	Alleen vermelden wat de import zou brengen (standaard: false)
 Only list what would be sent (default true); false sends it	Alleen tonen wat zou worden verzonden (standaard true); false verzendt het
 Only list what would change	Alleen weergeven wat zou veranderen

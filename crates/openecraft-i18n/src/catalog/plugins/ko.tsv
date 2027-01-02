@@ -243,6 +243,7 @@ Connection point designations, comma separated, e.g. 13,14	쉼표로 구분된 �
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	연결점(예: -K1:13) 또는 장치(예: -K1, 모든 연결점)
 Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	연결 지점은 명칭을 유지하고 명칭이 없는 연결된 지점에만 명칭을 지정합니다(기본값). false: 모두 새로 지정하고, 아무것도 연결되지 않은 지점의 명칭은 지웁니다
 Connector id (required unless removing)	커넥터 ID(제거하는 경우 외에는 필수)
+Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	두 단자대 사이 케이블의 빈 심선을 연결합니다. 각 심선은 양쪽 단자대에 아직 어느 페이지에도 없는 새 예비 단자를 받고, 보호 심선은 보호 접지 단자를 받습니다. 비어 있는 차폐 심선을 표시합니다
 Connects two connection points with wires routed around symbols and other wires	심볼과 다른 전선을 우회하는 경로의 전선으로 두 연결 지점을 연결합니다
 Constraints of the panel layout	패널 배치의 구속
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	라이브러리 항목을 General이 아닌 표준으로 복사합니다. 프로젝트가 지금 찾는 것 또는 다른 표준의 것을 사용합니다
@@ -1155,6 +1156,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	이 라이브러리 항목 종류에만 해당 (예: plot_frame): general만 쓰면 General만, 빈 순서는 프로젝트 목록으로 되돌립니다
 Only lines without a translation into this language	이 언어로 번역되지 않은 줄만
 Only list the new tags, change nothing	새 태그만 나열하고 아무것도 변경하지 않음
+Only list the terminals, change nothing	단자만 나열하고 아무것도 변경하지 않음
 Only list what the import would bring (default: false)	가져올 내용만 나열 (기본값: false)
 Only list what would be sent (default true); false sends it	보낼 내용만 나열 (기본값 true); false이면 보냅니다
 Only list what would change	변경될 내용만 나열

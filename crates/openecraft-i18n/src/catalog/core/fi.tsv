@@ -5035,6 +5035,7 @@ yellow	keltainen
 {}: auxiliary function(s) without main function	{}: aputoiminto(ja) ilman päätoimintoa
 {}: block {} has no terminal on level {}	{}: lohkossa {} ei ole riviliitintä kerroksessa {}
 {}: block {} has two terminals on level {}	{}: lohkossa {} on kaksi riviliitintä kerroksessa {}
+{}: both ends are on the strip {}	{}: molemmat päät ovat riviliittimessä {}
 {}: both sides added a different object under this ID, the merge keeps ours	{}: molemmat puolet lisäsivät eri objektin tällä tunnisteella, yhdistäminen säilyttää omamme
 {}: both sides changed different properties of it, the merge takes both	{}: molemmat puolet muuttivat sen eri ominaisuuksia, yhdistäminen ottaa molemmat
 {}: both sides changed it differently, the merge keeps our value	{}: molemmat puolet muuttivat sitä eri tavalla, yhdistäminen säilyttää oman arvomme
@@ -5110,6 +5111,7 @@ yellow	keltainen
 {}: individual address {} is given to {} too	{}: yksilöllinen osoite {} on annettu myös kohteelle {}
 {}: inner wall {}: {}	{}: väliseinä {}: {}
 {}: invalid value \"{}\" ({})	{}: virheellinen arvo \"{}\" ({})
+{}: its cores run between several pairs of terminal strips	{}: johtimet kulkevat useiden riviliitinparien välillä
 {}: its devices together reach no performance level	{}: sen laitteet yhdessä eivät saavuta suoritustasoa
 {}: its socket outlets count once, with the largest, and at most with what the protective device in front leaves beside the other loads	{}: sen pistorasiat lasketaan kerran, suurimman mukaan, ja enintään sen verran mitä edeltävä suojalaite jättää muiden kuormien jälkeen
 {}: jumper {} connects terminals of different parts	{}: silta {} yhdistää eri osien riviliittimiä
@@ -5139,6 +5141,7 @@ yellow	keltainen
 {}: mounting problem {}: {}	{}: asennusongelma {}: {}
 {}: neither a rated short-time withstand current (Icw) nor a rated conditional short-circuit current (Icc) is declared	{}: lyhytaikaista mitoituskestovirtaa (Icw) eikä ehdollista mitoitusoikosulkuvirtaa (Icc) ole ilmoitettu
 {}: no consumption data for {}	{}: ei kulutustietoja kohteelle {}
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: mikään johdin ei vielä yhdistä kahta riviliitintä; piirrä ensin yksi kaapelin liitäntä
 {}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: poikkipinta puuttuu, esim. 4x1.5 tai 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: ei poraustietoja, reiät tai aukot pinnalla {} ovat oletettuja: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: sillalle {} ei ole siltaosaa (riviliitinosan tekninen tieto Jumper)

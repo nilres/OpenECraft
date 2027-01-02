@@ -1057,7 +1057,11 @@ parts of the generated cables from it (`cables`, `manual`: those made by hand to
 `cable_end_rules` shows and sets the rules that say which end of a cable is its source (`rules`: objects with
 `by`, one of `terminal`, `structure`, `letters` and `tag`, `letters` and `end`; `default`); `set_cable` with
 `exchange_ends` turns one cable round, and `list_cables` gives the devices at its `source` and `target`.
-`generate_lines` numbers and selects in the same step with `number` and `select`. The check `core_count_mismatch` reports a cable whose number of cores differs from
+`generate_lines` numbers and selects in the same step with `number` and `select`.
+`connect_spare_cores` (`cable`, `dry_run`) gives every free
+core of a cable between two terminal strips a new spare terminal on both, on no page yet; it lists them in `connected`
+and the free shield cores in `shields_left`, and `list_cable_cores` names the terminals in `spare_terminals`.
+The check `core_count_mismatch` reports a cable whose number of cores differs from
 the cores its part names.
 `cable_length_unit` (`unit`: `m` or `ft`) shows and sets the unit the window *Cables* and the reports of cables show lengths in; commands take and give metres.
 `voltage` of `add_cable` and `set_cable` is the rated voltage of a cable; `list_cable_voltages` compares it with the potentials of its connections (`status`: `pass`, `fail`, `not_verified`), and so does the check `cable_voltage`.

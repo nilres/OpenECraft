@@ -3369,6 +3369,7 @@ yellow	giallo
 {}: auxiliary function(s) without main function	{}: funzioni ausiliarie senza funzione principale
 {}: block {} has no terminal on level {}	{}: il blocco {} non ha morsetti al livello {}
 {}: block {} has two terminals on level {}	{}: il blocco {} ha due morsetti al livello {}
+{}: both ends are on the strip {}	{}: entrambe le estremità sono sulla morsettiera {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: potere di interruzione {} kA inferiore alla corrente di cortocircuito {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: canalina a {} mm riempita al {} % (limite {} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: canalina a {} mm troppo piccola: i suoi {} fili non possono essere posati uno accanto all'altro
@@ -3409,6 +3410,7 @@ yellow	giallo
 {}: holes of {} and {} on the {} are too close ({} mm web, at least {} mm)	{}: i fori di {} e {} su {} sono troppo vicini ({} mm di nervatura, almeno {} mm)
 {}: hot spot of about {} °C at x = {} mm, y = {} mm of the mounting plate (inside temperature at most {} °C)	{}: punto caldo di circa {} °C a x = {} mm, y = {} mm della piastra di montaggio (temperatura interna al massimo {} °C)
 {}: invalid value \"{}\" ({})	{}: valore non valido \"{}\" ({})
+{}: its cores run between several pairs of terminal strips	{}: i conduttori collegano più coppie di morsettiere
 {}: jumper {} connects terminals of different parts	{}: il ponticello {} collega morsetti di articoli diversi
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: il ponticello {} collega morsetti su livelli diversi; usa un ponticello a filo
 {}: jumper {} crosses an end plate or end bracket	{}: il ponticello {} attraversa un coperchio terminale o un supporto terminale
@@ -3429,6 +3431,7 @@ yellow	giallo
 {}: mounting planes {} and {} run into each other	{}: i piani di montaggio {} e {} si attraversano
 {}: mounting problem {}: {}	{}: problema di montaggio {}: {}
 {}: no consumption data for {}	{}: nessun dato di consumo per {}
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: nessun conduttore collega ancora due morsettiere; disegnare prima un collegamento del cavo
 {}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: manca la sezione, ad es. 4x1.5 o 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: nessun dato di foratura, fori o aperture su {} presunti: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: nessun articolo ponticello per il ponticello {} (dati tecnici Jumper dell'articolo morsetto)

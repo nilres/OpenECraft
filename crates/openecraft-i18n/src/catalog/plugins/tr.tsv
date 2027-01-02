@@ -264,6 +264,7 @@ Connection point designations, comma separated, e.g. 13,14	Bağlantı noktası t
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Bağlantı noktası, ör. -K1:13, veya bir cihaz, ör. -K1 (tüm bağlantı noktaları)
 Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Bağlantı noktaları tanımlarını korur ve yalnızca tanımı olmayan bağlı noktalar tanım alır (varsayılan); false: tümü yeniden verilir, hiçbir şeyin bağlı olmadığı noktaların tanımları silinir
 Connector id (required unless removing)	Bağlayıcı kimliği (kaldırma dışında gerekli)
+Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	İki klemens dizisi arasındaki bir kablonun boş damarlarını bağlar: her biri iki dizide de henüz hiçbir sayfada olmayan yeni bir yedek klemens, koruma damarı ise koruyucu topraklama klemensi alır. Boş kalan ekran damarlarını belirtir
 Connects two connection points with wires routed around symbols and other wires	İki bağlantı noktasını sembollerin ve diğer tellerin etrafından yönlendirilen tellerle bağlar
 Constraints of the panel layout	Pano yerleşiminin kısıtları
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Bir kütüphane öğesini, projenin şu an çözdüğü haliyle veya başka bir standarttan, General dışındaki bir standarda kopyalar
@@ -1232,6 +1233,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Yalnızca bu kütüphane öğesi türü için (ör. plot_frame): tek başına general ona yalnızca General verir, boş bir sıra onu projenin listesine geri döndürür
 Only lines without a translation into this language	Yalnızca bu dile çevirisi olmayan satırlar
 Only list the new tags, change nothing	Yalnızca yeni etiketleri listele, hiçbir şeyi değiştirme
+Only list the terminals, change nothing	Yalnızca klemensleri listele, hiçbir şeyi değiştirme
 Only list what the import would bring (default: false)	Yalnızca içe aktarmanın getireceklerini listele (varsayılan: false)
 Only list what would be sent (default true); false sends it	Yalnızca nelerin gönderileceğini listele (varsayılan true); false gönderir
 Only list what would change	Yalnızca neyin değişeceğini listele

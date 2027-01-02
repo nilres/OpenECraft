@@ -3355,6 +3355,7 @@ yellow	galben
 {}: auxiliary function(s) without main function	{}: funcție (funcții) auxiliară (auxiliare) fără funcție principală
 {}: block {} has no terminal on level {}	{}: blocul {} nu are bornă pe nivelul {}
 {}: block {} has two terminals on level {}	{}: blocul {} are două borne pe nivelul {}
+{}: both ends are on the strip {}	{}: ambele capete sunt pe șirul de cleme {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: capacitatea de rupere {} kA este sub curentul de scurtcircuit {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: canalul de cablu la {} mm este umplut {} % (limită {} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: canalul de cablu la {} mm este prea mic: cele {} fire ale sale nu pot fi pozate unul lângă altul
@@ -3395,6 +3396,7 @@ yellow	galben
 {}: holes of {} and {} on the {} are too close ({} mm web, at least {} mm)	{}: găurile {} și {} pe {} sunt prea apropiate (punte de material de {} mm, cel puțin {} mm)
 {}: hot spot of about {} °C at x = {} mm, y = {} mm of the mounting plate (inside temperature at most {} °C)	{}: punct fierbinte de aproximativ {} °C la x = {} mm, y = {} mm pe placa de montaj (temperatura interioară cel mult {} °C)
 {}: invalid value \"{}\" ({})	{}: valoare nevalidă \"{}\" ({})
+{}: its cores run between several pairs of terminal strips	{}: conductoarele leagă mai multe perechi de șiruri de cleme
 {}: jumper {} connects terminals of different parts	{}: puntea {} conectează borne ale unor articole diferite
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: puntea {} conectează borne de pe niveluri diferite; folosiți o punte din conductor
 {}: jumper {} crosses an end plate or end bracket	{}: puntea {} traversează o placă de capăt sau un opritor de capăt
@@ -3415,6 +3417,7 @@ yellow	galben
 {}: mounting planes {} and {} run into each other	{}: planurile de montaj {} și {} se intersectează
 {}: mounting problem {}: {}	{}: problemă de montaj {}: {}
 {}: no consumption data for {}	{}: nu există date de consum pentru {}
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: niciun conductor nu leagă încă două șiruri de cleme; desenați mai întâi o conexiune a cablului
 {}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: lipsește secțiunea, de ex. 4x1.5 sau 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: fără date de găurire, găurile sau decupajele pe {} sunt presupuse: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: niciun articol de punte pentru puntea {} (date tehnice Jumper ale articolului de bornă)

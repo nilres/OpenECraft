@@ -456,6 +456,7 @@ Connection {} is already carried by core {} of cable {}	Yhteys {0} kulkee jo kaa
 Connections separated by semicolons, each by its two ends (-S1:13|-K1:A1) or by the key of list_connections	Kytkennät puolipisteellä erotettuina, kukin molemmilla päillään (-S1:13|-K1:A1) tai list_connections-avaimella
 Connector id (required unless removing)	Konnektorin ID (pakollinen, paitsi poistettaessa)
 Connects modules of a PV array as a string: modules in series, strings of this kind in parallel, on an MPP tracker of an inverter or charge controller; without series the modules no string takes yet, without inverter the first device with PV input data	Kytkee aurinkopaneelikentän moduulit paneeliketjuksi: moduulit sarjaan, tämän tyyppiset paneeliketjut rinnan, invertterin tai lataussäätimen MPP-seuraajaan; ilman series-arvoa moduulit joita mikään paneeliketju ei vielä käytä, ilman inverter-arvoa ensimmäinen laite jolla on PV-tulotiedot
+Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	Kytkee kahden riviliittimen välisen kaapelin vapaat johtimet: jokainen saa molempiin uuden varaliittimen, joka ei ole vielä millään sivulla, suojajohdin suojamaaliittimen. Nimeää vapaat suojavaipan johtimet, jotka jäävät vapaiksi
 Connects two connection points with wires routed around symbols and other wires	Yhdistää kaksi liitäntäpistettä johdoilla, jotka reititetään symbolien ja muiden johtojen ympäri
 Connects two ports of stations or devices with a network cable; connections already on these ports are replaced	Yhdistää asemien tai laitteiden kaksi porttia verkkokaapelilla; näiden porttien aiemmat kytkennät korvataan
 Constraint id (list_constraints)	Rajoitteen tunnus (list_constraints)
@@ -2072,6 +2073,7 @@ Only lines without a translation into this language	Vain rivit, joilla ei ole k�
 Only lines, arcs, polylines and open splines take arrows	Vain viivat, kaaret, murtoviivat ja avoimet splinit tukevat nuolia
 Only list the cables it would make, change nothing	Luettelee vain luotavat kaapelit eikä muuta mitään
 Only list the new tags, change nothing	Luettele vain uudet tunnukset, älä muuta mitään
+Only list the terminals, change nothing	Luettele vain liittimet, älä muuta mitään
 Only list the translations, change nothing	Luettelee vain käännökset eikä muuta mitään
 Only list what a run would do, change nothing	Listaa vain mitä ajo tekisi, älä muuta mitään
 Only list what the import would bring (default: false)	Luettele vain, mitä tuonti toisi (oletus: false)

@@ -259,6 +259,15 @@ noch seinen Typ. Eine Verbindung, zu der keine Ader passt, erhält keine, und di
 Über Leitungen eines Kabels gezeichnet, gehört die Linie zu diesem Kabel und gibt dessen freie Adern den anderen
 Verbindungen.
 
+**Freie Adern an Reserveklemmen anschließen** im selben Menü ist für ein Kabel zwischen zwei
+Klemmenleisten, von dem nicht jede Ader gezeichnet ist. Jede freie Ader erhält am Ende beider Leisten eine
+neue Reserveklemme, ab der höchsten Nummer weitergezählt, und wird dazwischen angeschlossen; eine
+Schutzleiterader erhält Schutzleiterklemmen. Eine Verbindung des Kabels muss von Leiste zu Leiste gezeichnet
+sein: Sie sagt, welche Leisten und welche Seite der Klemmen. Die neuen Klemmen sind noch auf keiner Seite. Die
+Klemmenleisten und der Kabelplan zeigen sie, und eine später platzierte Klemme behält ihre Ader. Eine freie
+Schirmader bleibt frei und wird genannt, da es keine Schirmklemme gibt. Wird eine der Klemmen gelöscht, ist
+ihre Ader wieder frei.
+
 *Länge bekannt* im Kontextmenü eines Kabels im Kabelnavigator (`set_cable --cable -W1 --length 12 --fixed_length true`) behält
 die eingetragene Länge, z. B. die eines fertig gekauften Kabels: *Schnittlängen übernehmen* der *Feldverdrahtung*
 (`field_plan --apply true`) und *Kabellängen schreiben* der Gebäudeinstallation lassen sie stehen. Die Prüfung *Feldverdrahtung* meldet eine

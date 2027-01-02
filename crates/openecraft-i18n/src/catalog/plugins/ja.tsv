@@ -243,6 +243,7 @@ Connection point designations, comma separated, e.g. 13,14	接続ポイントの
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	接続点（例：-K1:13）または機器（例：-K1、そのすべての接続点）
 Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	接続ポイントの名称を維持し、名称のない接続済みの接続ポイントにのみ名称を付けます (既定)。false: すべて新しく付け、何も接続されていない接続ポイントの名称は消去します
 Connector id (required unless removing)	コネクター ID (削除時以外は必須)
+Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	2 つの端子台の間のケーブルの空き芯線を接続します。それぞれ両方の端子台に、まだどのページにもない新しい予備端子が付き、保護芯線には保護接地端子が付きます。空きのままのシールド芯線を示します
 Connects two connection points with wires routed around symbols and other wires	シンボルや他の電線を回避するルートの電線で 2 つの接続ポイントを接続します
 Constraints of the panel layout	盤レイアウトの制約
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	ライブラリ項目を General 以外の規格へコピーします。プロジェクトが今解決しているもの、または別の規格のものを使います
@@ -1155,6 +1156,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	このライブラリ項目の種類のみ (例: plot_frame)。general だけなら General のみ、空の順序ならプロジェクトのリストに戻ります
 Only lines without a translation into this language	この言語への翻訳がない行のみ
 Only list the new tags, change nothing	新しいタグを一覧表示するだけで何も変更しない
+Only list the terminals, change nothing	端子を一覧表示するだけで、何も変更しない
 Only list what the import would bring (default: false)	インポートの内容を一覧表示するだけ (既定: false)
 Only list what would be sent (default true); false sends it	送信される内容を一覧表示するだけ (既定は true)。false で送信します
 Only list what would change	変更される内容の一覧表示のみ

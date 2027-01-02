@@ -695,6 +695,7 @@ Conductive frame	导电框架
 Conflicts	冲突
 Connect an AI service in the settings first.	请先在设置中连接 AI 服务。
 Connect an AI service…	连接 AI 服务…
+Connect free cores to spare terminals	将空闲线芯连接到备用端子
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	连接您选择的 AI 服务：Anthropic（Claude）、OpenAI、Google Gemini、Mistral、OpenRouter、此计算机上的模型（Ollama、LM Studio）或任何具有 OpenAI 接口的服务。
 Connected to:	连接到：
 Connection classes	连接类别列表
@@ -759,6 +760,7 @@ Core designations separated by blanks	以空格分隔的芯线标识
 Core labels placed by hand	手动放置的芯线标注
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	穿过的导线使用芯线 1、2、3 …，另加 GNYE
 Cores against the part: not verified, the part is unknown or states none	与部件的线芯对比：未验证，部件未知或未给出线芯
+Cores connected: {}, new spare terminals: {}.	已连接的线芯：{}，新的备用端子：{}。
 Cores needed	所需线芯
 Cores of the part the cable does not have: {}	部件有而电缆没有的线芯：{}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	拐角：两条直角相交的连接线；开启自动连接时，正对其分支的连接点会接到它上
@@ -1091,6 +1093,7 @@ Each cable takes the first part of the list with enough cores for its connection
 Each click into the page places the next one; Esc ends it	每次在页面中单击放置下一个；Esc 结束
 Each device tag of the column links to its device on a report page	该列的每个设备标识在报表页上链接到其设备
 Each example builds on the one before and shows more of the features.	每个示例都以前一个为起点，并展示更多功能。
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	每根空闲线芯在电缆的两个端子排上各得到一个新的备用端子，稍后放置
 Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	每个组按自己的方式为其连接编号，其余连接按此处的设置编号。要更改组，请保存方案，编辑后再次使用
 Each point-to-point connection can belong to a harness	每个点对点连接都可以属于一个线束
 Each request can still be taken back with one undo or Restore	每个请求仍可通过一次撤销或“恢复”撤回
@@ -3139,6 +3142,7 @@ Shade every second row	隔行加底色
 Share of the capacity kept free for later additions	为日后扩展保留的容量比例
 Share of the working plane that has it	具备该值的工作面占比
 Shared project {} – revision {}, user {}	共享项目 {} – 修订 {}，用户 {}
+Shield cores left free: {}	仍然空闲的屏蔽线芯：{}
 Shield pigtail	屏蔽辫线
 Shield terminals	屏蔽端子
 Shielded	带屏蔽
@@ -3475,6 +3479,7 @@ The body of {} follows from its system and size: choose the part of a maker, or 
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	浏览器无法再保存项目，也不会重试：更改仅保存在本页面的内存中。请保持页面打开，并使用“保存”，它会将项目下载为文件。
 The browser keeps no settings file: the environment keeps the program default.	浏览器没有设置文件：环境保持程序默认值。
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	浏览器不保存设置文件：名称和最近的项目保持程序默认值；撤销步数来自项目或程序默认值。
+The cable has no free core to connect.	该电缆没有可连接的空闲线芯。
 The cable whose shield this symbol connects	此符号连接其屏蔽的电缆
 The cables are still being routed: their weight may change	电缆仍在布线：其重量可能改变
 The change request is gone	变更请求已不存在

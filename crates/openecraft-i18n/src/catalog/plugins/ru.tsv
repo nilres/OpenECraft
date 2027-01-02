@@ -247,6 +247,7 @@ Connection point designations, comma separated, e.g. 13,14	Обозначени�
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Точка подключения, напр. -K1:13, или устройство, напр. -K1 (все его точки подключения)
 Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Точки подключения сохраняют свои обозначения, и только подключённые без обозначения получают его (по умолчанию); false: все присваиваются заново, а у точек, к которым ничего не подключено, удаляются
 Connector id (required unless removing)	ID коннектора (обязательно, кроме удаления)
+Connects the free cores of a cable between two terminal strips: each gets a new spare terminal on both strips, on no page yet, a protective core a protective earth terminal. Names the free shield cores, which stay free	Подключает свободные жилы кабеля между двумя клеммными колодками: каждая получает новую резервную клемму на обеих, пока ни на одной странице, защитная жила — клемму защитного заземления. Называет свободные жилы экрана, которые остаются свободными
 Connects two connection points with wires routed around symbols and other wires	Соединяет две точки подключения проводами в обход символов и других проводов
 Constraints of the panel layout	Зависимости компоновки шкафа
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Копирует элемент библиотеки в стандарт, отличный от General, как его сейчас находит проект, или из другого стандарта
@@ -1170,6 +1171,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Только для этого вида элементов библиотеки (напр. plot_frame): только general даёт ему только General, пустой порядок возвращает его к списку проекта
 Only lines without a translation into this language	Только строки без перевода на этот язык
 Only list the new tags, change nothing	Только вывести новые обозначения, ничего не изменять
+Only list the terminals, change nothing	Только вывести клеммы, ничего не менять
 Only list what the import would bring (default: false)	Только перечислить, что дал бы импорт (по умолчанию: false)
 Only list what would be sent (default true); false sends it	Только перечислить, что было бы отправлено (по умолчанию true); false отправляет
 Only list what would change	Только перечислить, что изменилось бы

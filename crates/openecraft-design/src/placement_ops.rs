@@ -571,6 +571,10 @@ pub fn delete_unplaced(prj: &mut Project, id: u64) -> Result<String, String> {
         }
     }
     prj.take_unplaced(id);
+    // A cable core that ended there is free again.
+    for r in prj.cables.iter_mut().flat_map(|c| &mut c.core_rows).filter(|r| r.connection.is_some_and(|k| k.ends().iter().any(|e| e.0 == id))) {
+        r.connection = None;
+    }
     prj.property_rows.remove_where(|o| o == id);
     Ok(tag)
 }

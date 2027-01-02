@@ -1063,6 +1063,7 @@ Conflicts of the operation journal	Toimintolokin ristiriidat
 Conflicts without a side: {}	Ristiriidat ilman valittua puolta: {}
 Connect an AI service in the settings first.	Yhdistä ensin tekoälypalvelu asetuksissa.
 Connect an AI service…	Yhdistä tekoälypalvelu…
+Connect free cores to spare terminals	Kytke vapaat johtimet varaliittimiin
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Yhdistä valitsemasi tekoälypalvelu: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, tämän tietokoneen malli (Ollama, LM Studio) tai mikä tahansa palvelu, jossa on OpenAI-rajapinta.
 Connected to the project server	Yhdistetty projektipalvelimeen
 Connected to:	Yhdistetty kohteeseen:
@@ -1161,6 +1162,7 @@ Core designations separated by blanks	Johdinmerkinnät välilyönneillä erotett
 Core labels placed by hand	Johdinmerkinnät sijoitettu käsin
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Johtimet 1, 2, 3 … ristityille johdoille sekä GNYE
 Cores against the part: not verified, the part is unknown or states none	Johtimet verrattuna tuotteeseen: ei varmistettu, tuote on tuntematon tai ei ilmoita johtimia
+Cores connected: {}, new spare terminals: {}.	Kytketyt johtimet: {}, uudet varaliittimet: {}.
 Cores needed	Tarvittavat johtimet
 Cores of the part the cable does not have: {}	Tuotteen johtimet, joita kaapelissa ei ole: {}
 Corner {}	Kulma {}
@@ -1620,6 +1622,7 @@ Each click into the page places the next one; Esc ends it	Jokainen napsautus siv
 Each cycle of the simulation is one cycle of the PLC: the simulation waits for it	Jokainen simulaation kierto on yksi PLC:n kierto: simulaatio odottaa sitä
 Each device tag of the column links to its device on a report page	Sarakkeen jokainen laitetunnus linkittää laitteeseensa raporttisivulla
 Each example builds on the one before and shows more of the features.	Jokainen esimerkki rakentuu edellisen päälle ja näyttää enemmän toiminnoista.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Jokainen vapaa johdin saa uuden varaliittimen kaapelin molempiin riviliittimiin, sijoitetaan myöhemmin
 Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	Jokainen ryhmä numeroi ottamansa yhteydet omalla tavallaan, tämän kohdan asetukset numeroivat loput. Muuta ryhmiä tallentamalla kaava, muokkaamalla sitä ja ottamalla se uudelleen käyttöön
 Each point-to-point connection can belong to a harness	Jokainen pisteestä pisteeseen -yhteys voi kuulua johtosarjaan
 Each request can still be taken back with one undo or Restore	Jokaisen pyynnön voi edelleen perua yhdellä kumoamisella tai Palauta-toiminnolla
@@ -4480,6 +4483,7 @@ Share of the working plane that has it	Sen työtason osuus, jolla se on
 Shared project {} – revision {}, user {}	Jaettu projekti {} – revisio {}, käyttäjä {}
 Sheath up to the device	Vaippa laitteeseen asti
 Sheet	Piirustuslehti
+Shield cores left free: {}	Vapaiksi jätetyt suojavaipan johtimet: {}
 Shield pigtail	Suojavaipan punos
 Shield terminals	Suojavaipan riviliittimet
 Shielded	Suojavaipallinen
@@ -5013,6 +5017,7 @@ The bundle moves with the enclosure, and its connectors stand where their device
 The bundle with protections, fixings and connectors in 3D	Johdinnippu suojauksineen, kiinnityksineen ja liittimineen 3D:nä
 The cable changed while this dialog was open. Reopen it to rename the cable.	Kaapeli muuttui tämän valintaikkunan ollessa auki. Avaa ikkuna uudelleen nimetäksesi kaapelin uudelleen.
 The cable ends here; from here on its cores run one by one to their connection points, through the slots of the cable ducts too	Kaapeli päättyy tähän; tästä eteenpäin sen johtimet kulkevat yksitellen liitäntäpisteisiinsä, myös johtokourujen aukkojen kautta
+The cable has no free core to connect.	Kaapelissa ei ole kytkettävää vapaata johdinta.
 The cable whose shield this symbol connects	Kaapeli, jonka suojan tämä symboli liittää
 The cables are still being routed: their weight may change	Kaapeleita reititetään vielä: niiden paino voi muuttua
 The canvas shows the symbol with these values; what is not there is faint and can still be selected	Piirtoalue näyttää symbolin näillä arvoilla; poissa olevat elementit näkyvät haaleina ja ne voidaan silti valita

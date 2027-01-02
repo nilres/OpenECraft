@@ -1107,7 +1107,11 @@ fehlender Daten nicht verglichen wurde. Ein Kabel mit `manual_part` (`set_cable`
 `cable_end_rules` zeigt und setzt die Regeln, die sagen, welches Ende eines Kabels seine Quelle ist (`rules`:
 Objekte mit `by`, einem von `terminal`, `structure`, `letters` und `tag`, `letters` und `end`; `default`);
 `set_cable` mit `exchange_ends` dreht ein Kabel um, und `list_cables` nennt die Betriebsmittel an `source` und `target`.
-`generate_lines` nummeriert und wählt im selben Schritt mit `number` und `select`. Die Prüfung
+`generate_lines` nummeriert und wählt im selben Schritt mit `number` und `select`.
+`connect_spare_cores` (`cable`, `dry_run`) gibt jeder
+freien Ader eines Kabels zwischen zwei Klemmenleisten auf beiden eine neue Reserveklemme, noch auf keiner Seite; der Befehl listet
+sie in `connected` und die freien Schirmadern in `shields_left`, und `list_cable_cores` nennt die Klemmen in `spare_terminals`.
+Die Prüfung
 `core_count_mismatch` meldet ein Kabel, dessen Aderzahl von den Adern seines Artikels abweicht.
 `cable_length_unit` (`unit`: `m` oder `ft`) zeigt und setzt die Einheit, in der das Fenster *Kabel* und die Kabelauswertungen Längen zeigen; die Befehle nehmen und liefern Meter.
 `voltage` von `add_cable` und `set_cable` ist die Bemessungsspannung eines Kabels; `list_cable_voltages` vergleicht sie mit den Potenzialen seiner Verbindungen (`status`: `pass`, `fail`, `not_verified`), ebenso die Prüfung `cable_voltage`.

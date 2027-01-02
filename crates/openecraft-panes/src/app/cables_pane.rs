@@ -33,6 +33,8 @@ struct Drawn {
     named: std::collections::HashSet<(String, String)>,
     /// Its hoses with their ends, which the cores of hose and pipe lines carry ([`hose_labels`]).
     hoses: Vec<(ConnectionKey, String)>,
+    /// The cores on terminals that are on no page yet, with their ends.
+    unplaced: Vec<(ConnectionKey, String)>,
     /// The rated voltage of the cables beside what they carry.
     volts: std::collections::HashMap<String, CableVoltage>,
     /// The cores of the cables with a part beside those of the part ([`line::against_part`]).
@@ -163,6 +165,7 @@ impl CablesPane {
         if self.wires_of != state {
             (self.wires, self.wires_of) = (openecraft_core::render::cable_wires(prj, &session.analysis.connections), state);
             self.drawn.named = named_cores(prj);
+            self.drawn.unplaced = openecraft_core::line::unplaced(prj).into_iter().map(|u| (u.key, u.names.join(" - "))).collect();
             self.drawn.volts = cable_voltage::cables(prj, &session.analysis.connections).into_iter().map(|v| (v.tag.clone(), v)).collect();
             self.drawn.parts = prj.cables.iter().filter(|c| !c.part.is_empty() && c.media.is_cable()).map(|c| (c.tag.clone(), line::against_part(prj, c))).collect();
             // A netlist older than the project can name what is gone: the hoses stay until it is current.
@@ -210,7 +213,10 @@ impl CablesPane {
                                     if ui.add_enabled_ui(row.is_none() && ops::core_step(&list, i, false).is_some(), |ui| icons::button(ui, Icon::ChevronDown, tr("Move down"))).inner.clicked() {
                                         out.moved = Some((c.tag.clone(), i, false));
                                     }
-                                    if !used.iter().any(|u| &u.0 == core) {
+                                    let spare_ends = c.core_row(core).and_then(|r| r.connection).is_some_and(|k| drawn.unplaced.iter().any(|u| u.0 == k));
+                                    if spare_ends {
+                                        ui.weak(core.as_str());
+                                    } else if !used.iter().any(|u| &u.0 == core) {
                                         ui.weak(tr_fmt!("{}  (free)", core));
                                     } else if rows[i].is_empty() {
                                         // A designation the cable has again: its wires are listed at the first one.
@@ -259,14 +265,8 @@ impl CablesPane {
                                 out.command = Some(("keep_generated_cables", json!({ "cables": c.tag })));
                                 ui.close();
                             }
-                            for (all, text, hint) in [
-                                (false, tr("Reassign cores"), tr("Protective conductors on protective cores, shields on shields, colour and cross-section as the wires ask; cores that fit stay")),
-                                (true, tr("Reassign all cores"), tr("The same rules, all cores anew in the order of the drawing")),
-                            ] {
-                                if !c.media.is_fluid() && ui.add_enabled(can.cores, egui::Button::new(text)).on_hover_text(hint).clicked() {
-                                    out.command = Some(("reassign_cores", json!({ "cable": c.tag, "all": all })));
-                                    ui.close();
-                                }
+                            if !c.media.is_fluid() {
+                                core_steps(ui, c, can.cores, &mut out.command);
                             }
                             let mut known = c.length_known(prj);
                             if ui.add_enabled(can.cores, egui::Checkbox::new(&mut known, tr("Length known"))).on_hover_text(tr("The length entered stays: planning the routes does not write over it")).clicked() {
@@ -288,6 +288,24 @@ impl CablesPane {
             }
         });
         out
+    }
+}
+
+/// The steps of the context menu that put connections on the cores of the cable `c`.
+fn core_steps(ui: &mut egui::Ui, c: &Cable, enabled: bool, command: &mut Option<(&'static str, Value)>) {
+    for (all, text, hint) in [
+        (false, tr("Reassign cores"), tr("Protective conductors on protective cores, shields on shields, colour and cross-section as the wires ask; cores that fit stay")),
+        (true, tr("Reassign all cores"), tr("The same rules, all cores anew in the order of the drawing")),
+    ] {
+        if ui.add_enabled(enabled, egui::Button::new(text)).on_hover_text(hint).clicked() {
+            *command = Some(("reassign_cores", json!({ "cable": c.tag, "all": all })));
+            ui.close();
+        }
+    }
+    let hint = tr("Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later");
+    if ui.add_enabled(enabled, egui::Button::new(tr("Connect free cores to spare terminals"))).on_hover_text(hint).clicked() {
+        *command = Some(("connect_spare_cores", json!({ "cable": c.tag })));
+        ui.close();
     }
 }
 
@@ -319,7 +337,7 @@ fn core_row(
         return;
     }
     let carried = row.and_then(|r| r.connection);
-    let label = |k: ConnectionKey| connection_label(prj, connections, k).or_else(|| drawn.hoses.iter().find(|h| h.0 == k).map(|h| h.1.clone()));
+    let label = |k: ConnectionKey| connection_label(prj, connections, k).or_else(|| drawn.hoses.iter().chain(&drawn.unplaced).find(|h| h.0 == k).map(|h| h.1.clone()));
     let shown = carried.map_or_else(|| tr("No connection").to_string(), |k| label(k).unwrap_or_else(|| k.to_string()));
     egui::ComboBox::from_id_salt(("core_connection", &c.tag, core)).selected_text(shown).show_ui(ui, |ui| {
         if ui.selectable_label(carried.is_none(), tr("No connection")).clicked() {
@@ -429,6 +447,19 @@ pub fn reassigned(prj: &Project, connections: &[Connection], answer: &Value) -> 
     for line in open {
         text.push('\n');
         text.push_str(&line);
+    }
+    text
+}
+
+/// What `connect_spare_cores` answered, as the editor tells it.
+pub fn spares_connected(answer: &Value) -> String {
+    let list = |key: &str| answer[key].as_array().cloned().unwrap_or_default();
+    let (cores, shields) = (list("connected").len(), list("shields_left"));
+    let mut text = if cores == 0 { tr("The cable has no free core to connect.").to_string() } else { tr_fmt!("Cores connected: {}, new spare terminals: {}.", cores, 2 * cores) };
+    if !shields.is_empty() {
+        let names: Vec<&str> = shields.iter().filter_map(Value::as_str).collect();
+        text.push('\n');
+        text.push_str(&tr_fmt!("Shield cores left free: {}", names.join(" ")));
     }
     text
 }

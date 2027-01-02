@@ -191,6 +191,15 @@ fn a_core_of_a_hose_line_is_offered_hoses() {
     assert!(hose_choices(&s.prj, &hoses, "-H1", "2").iter().all(|h| h.0 != key), "another core carries it");
 }
 
+#[test]
+fn the_message_of_spare_cores_names_what_stays_free() {
+    openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || {
+        let answer = json!({ "connected": [{ "core": "3" }, { "core": "4" }], "shields_left": ["SH"] });
+        assert_eq!(spares_connected(&answer), "Cores connected: 2, new spare terminals: 4.\nShield cores left free: SH");
+        assert_eq!(spares_connected(&json!({ "connected": [], "shields_left": [] })), "The cable has no free core to connect.");
+    });
+}
+
 /// F09.10: missing data reads as not verified, never as enough.
 #[test]
 fn the_pane_says_whether_the_rated_voltage_suffices() {

@@ -65,6 +65,7 @@ pub mod shortcircuit;
 pub mod shortest;
 pub mod shield_point;
 pub mod sizing;
+pub mod spare_ends;
 pub mod shield_symbol;
 pub mod strips;
 pub mod terminal_join;

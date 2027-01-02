@@ -3354,6 +3354,7 @@ yellow	жёлтый
 {}: auxiliary function(s) without main function	{}: вспомогательные функции без главной функции
 {}: block {} has no terminal on level {}	{}: в блоке {} нет клеммы на ярусе {}
 {}: block {} has two terminals on level {}	{}: в блоке {} две клеммы на ярусе {}
+{}: both ends are on the strip {}	{}: оба конца на клеммной колодке {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: отключающая способность {} kA ниже тока короткого замыкания {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: кабельный канал на {} мм заполнен на {} % (предел {} %)
 {}: cable duct at {} mm too small: its {} wires cannot be routed side by side	{}: кабельный канал на {} мм слишком мал: его {} проводов нельзя проложить рядом друг с другом
@@ -3394,6 +3395,7 @@ yellow	жёлтый
 {}: holes of {} and {} on the {} are too close ({} mm web, at least {} mm)	{}: отверстия {} и {} на {} расположены слишком близко (перемычка {} мм, требуется не менее {} мм)
 {}: hot spot of about {} °C at x = {} mm, y = {} mm of the mounting plate (inside temperature at most {} °C)	{}: горячая точка около {} °C при x = {} мм, y = {} мм монтажной панели (внутренняя температура не более {} °C)
 {}: invalid value \"{}\" ({})	{}: недопустимое значение «{}» ({})
+{}: its cores run between several pairs of terminal strips	{}: жилы соединяют несколько пар клеммных колодок
 {}: jumper {} connects terminals of different parts	{}: перемычка {} соединяет клеммы разных изделий
 {}: jumper {} connects terminals on different levels; use a wire jumper	{}: перемычка {} соединяет клеммы на разных ярусах; используйте проволочную перемычку
 {}: jumper {} crosses an end plate or end bracket	{}: перемычка {} пересекает концевую крышку или концевой держатель
@@ -3414,6 +3416,7 @@ yellow	жёлтый
 {}: mounting planes {} and {} run into each other	{}: монтажные плоскости {} и {} пересекаются
 {}: mounting problem {}: {}	{}: проблема монтажа {}: {}
 {}: no consumption data for {}	{}: нет данных о потреблении для {}
+{}: no core connects two terminal strips yet; draw one connection of the cable first	{}: ни одна жила ещё не соединяет две клеммные колодки; сначала начертите одно соединение кабеля
 {}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: нет сечения, например 4x1.5 или 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: нет данных сверления, отверстия или вырезы на {} предположены: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: нет изделия перемычки для перемычки {} (технические данные Jumper изделия клеммы)

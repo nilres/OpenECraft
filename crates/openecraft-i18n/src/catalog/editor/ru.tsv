@@ -713,6 +713,7 @@ Conductive frame	Проводящая конструкция
 Conflicts	Конфликты
 Connect an AI service in the settings first.	Сначала подключите ИИ-службу в настройках.
 Connect an AI service…	Подключить ИИ-службу…
+Connect free cores to spare terminals	Подключить свободные жилы к резервным клеммам
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Подключите ИИ-службу на ваш выбор: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, модель на этом компьютере (Ollama, LM Studio) или любую службу с интерфейсом OpenAI.
 Connected to:	Соединено с:
 Connection classes	Классы соединений
@@ -778,6 +779,7 @@ Core designations separated by blanks	Обозначения жил через �
 Core labels placed by hand	Надписи жил размещены вручную
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Жилы 1, 2, 3 … для пересекаемых проводов, плюс GNYE
 Cores against the part: not verified, the part is unknown or states none	Жилы относительно изделия: не проверено, изделие неизвестно или не указывает жил
+Cores connected: {}, new spare terminals: {}.	Подключено жил: {}, новых резервных клемм: {}.
 Cores needed	Нужно жил
 Cores of the part the cable does not have: {}	Жилы изделия, которых нет у кабеля: {}
 Corner {}	Угол {}
@@ -1118,6 +1120,7 @@ Each cable takes the first part of the list with enough cores for its connection
 Each click into the page places the next one; Esc ends it	Каждый щелчок по странице размещает следующую; Esc завершает
 Each device tag of the column links to its device on a report page	Каждое обозначение устройства в столбце ведёт к его устройству на странице отчёта
 Each example builds on the one before and shows more of the features.	Каждый пример основан на предыдущем и показывает больше функций.
+Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Каждая свободная жила получает новую резервную клемму на обеих колодках кабеля, размещаемую позже
 Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	Каждая группа нумерует свои соединения по-своему, настройки здесь нумеруют остальные. Чтобы изменить группы, сохраните схему, отредактируйте её и примените снова
 Each point-to-point connection can belong to a harness	Каждое соединение «точка – точка» может входить в жгут
 Each request can still be taken back with one undo or Restore	Каждый запрос по-прежнему можно отменить одной отменой или кнопкой «Восстановить»
@@ -3232,6 +3235,7 @@ Shafts	Шахты
 Share of the capacity kept free for later additions	Доля ёмкости, оставляемая свободной для последующих дополнений
 Share of the working plane that has it	Доля рабочей плоскости, которая его имеет
 Shared project {} – revision {}, user {}	Общий проект {} – ревизия {}, пользователь {}
+Shield cores left free: {}	Жилы экрана, оставшиеся свободными: {}
 Shield pigtail	Косичка экрана
 Shield terminals	Клеммы экрана
 Shielded	Экранированный
@@ -3578,6 +3582,7 @@ The browser cannot store the project any more, and it is not tried again: the ch
 The browser keeps no settings file: the environment keeps the program default.	Браузер не хранит файл настроек: среда сохраняет значения программы по умолчанию.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Браузер не хранит файл настроек: имя и последние проекты сохраняют значение программы по умолчанию; число шагов отмены берётся из проекта или из значения программы по умолчанию.
 The browser's file system cannot be used	Файловую систему браузера нельзя использовать
+The cable has no free core to connect.	У кабеля нет свободных жил для подключения.
 The cable whose shield this symbol connects	Кабель, экран которого подключает этот символ
 The cables are still being routed: their weight may change	Кабели ещё прокладываются: их масса может измениться
 The change request is gone	Запроса на изменение больше нет
