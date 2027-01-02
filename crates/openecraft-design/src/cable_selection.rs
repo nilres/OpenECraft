@@ -90,16 +90,19 @@ fn section(p: &Part) -> Option<f32> {
 }
 
 /// The wires of the cable `tag` (page index, wire id) that name their core by themselves.
-fn named<'a>(prj: &'a Project, tag: &'a str) -> impl Iterator<Item = ((usize, u64), &'a Wire)> {
+fn named<'a>(prj: &'a Project, tag: &'a str) -> impl Iterator<Item = PlacedWire<'a>> {
     prj.pages.iter().enumerate().flat_map(|(i, pg)| pg.wires.iter().map(move |w| ((i, w.id), w))).filter(move |(_, w)| w.cable == tag && !w.core.is_empty())
 }
+
+/// A wire with its place: page index, wire id.
+type PlacedWire<'a> = ((usize, u64), &'a Wire);
 
 /// What the cables of a project carry, read once for all of them.
 pub struct Carried<'a> {
     /// The connections of each cable.
     conns: HashMap<&'a str, Vec<&'a Connection>>,
-    /// Its wires that name their core by themselves (page index, wire id).
-    wires: HashMap<&'a str, Vec<((usize, u64), &'a Wire)>>,
+    /// Its wires that name their core by themselves.
+    wires: HashMap<&'a str, Vec<PlacedWire<'a>>>,
 }
 
 impl<'a> Carried<'a> {
