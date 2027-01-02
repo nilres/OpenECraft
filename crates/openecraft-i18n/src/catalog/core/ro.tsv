@@ -3,6 +3,7 @@
 (missing main function)	(lipsește funcția principală)
 (no part)	(fără articol)
 (part not in project – synchronize parts)	(articolul nu este în proiect – sincronizați articolele)
+- - closes a loop, not to scale	- - închide o buclă, nu la scară
 // branch not to scale	// ramificație nu este la scară
 1 · First circuit: push buttons and lamps	1 · Primul circuit: butoane și lămpi
 10 · Pump room	10 · Cameră de pompe
@@ -132,6 +133,7 @@ Ampere-hour meter	Contor de amperi-oră
 An ID of client {}, which has no file {} ({} IDs of this client in the files)	Un ID al clientului {}, care nu are fișierul {} ({} ID-uri ale acestui client în fișiere)
 An accessory list needs a name	O listă de accesorii are nevoie de un nume
 An address expected instead of {}	Se așteaptă o adresă în loc de {}
+An enclosure cannot be its own template	O carcasă nu poate fi propriul șablon
 An enclosure or panel item shows a tag other than the name of its device	O carcasă sau un element de tablou afișează un identificator diferit de numele dispozitivului său
 An escape route has at least two points	O cale de evacuare are cel puțin două puncte
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	O cale de evacuare are între {} și {} mm lățime; una mai lată este o zonă anti-panică sau mai multe căi
@@ -385,12 +387,14 @@ Conduit	Tub de protecție
 Connected	Ocupat
 Connection definition point on page {} is not on a wire	Punctul de definire a conexiunii de pe pagina {} nu se află pe un conductor
 Connection list	Listă de conexiuni
+Connection path	Traseul conexiunii
 Connection point descriptions	Descrieri ale punctelor de conexiune
 Connection point {} is in more than one pair the current passes through	Punctul de conexiune {} apare în mai multe perechi prin care trece curentul
 Connection point {} is not on the {} mm grid.	Punctul de conexiune {} nu se află pe grila de {} mm.
 Connection point {} lies on another one.	Punctul de conexiune {} se suprapune peste altul.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Simbolul de conexiune de pe pagina {} cablează conexiunea sa în buclă: simbolurile conexiunii îi dau mai multe fire decât au nevoie aparatele sale
 Connection symbols	Simboluri de conexiune
+Connection tracking	Urmărirea conexiunilor
 Connection type	Tip de conexiune
 Connection {}	Conexiunea {}
 Connection {} has contradicting connection definition points	Conexiunea {} are puncte de definire a conexiunii contradictorii
@@ -821,6 +825,7 @@ Functional assignment (==)	Alocare funcțională (==)
 Functional bonding	Legătură echipotențială funcțională
 Furniture is at least 10 mm wide, deep and high	Mobilierul are cel puțin 10 mm lățime, adâncime și înălțime
 Furniture stands between the floor and the ceiling at {} mm	Mobilierul se află între podea și tavan, la {} mm
+Further part	Alt articol
 Further placement of	Plasare suplimentară a
 Further reference designations	Alte denumiri de referință
 Fuse (NFPA)	Siguranță fuzibilă (NFPA)
@@ -1062,6 +1067,11 @@ Item number {} of symbol {} does not fit the numbering scheme of symbols	Număru
 Item number {} of symbol {} names {} connection points, the symbol has {}	Numărul de element {} al simbolului {} indică {} puncte de conexiune, simbolul are {}
 Item numbers of the project's symbols and function definitions	Numerele de element ale simbolurilor și definițiilor de funcție ale proiectului
 Items from standards further down the list	Elemente din standarde mai jos în listă
+Items that no longer fit on their face: {}	Elemente care nu mai încap pe fața lor: {}
+Items without a counterpart in {}: {}	Elemente fără corespondent în {}: {}
+Its material	Materialul lor
+Its part and its material	Articolul și materialul lor
+Its part, without one its material	Articolul lor, fără articol materialul lor
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Punți
@@ -1307,6 +1317,8 @@ Mounting diameter	Diametru de montare
 Mounting layout pages	Pagini ale planului de montaj
 Mounting marks	Marcaje de montaj
 Mounting plane	Plan de montaj
+Mounting plane {} does not fit into {}	Planul de montaj {} nu încape în {}
+Mounting plane {} has another size than in {}: choose its part	Planul de montaj {} are altă dimensiune decât în {}: alegeți piesa lui
 Mounting position	Poziție de montare
 Mounting rails go on the walls and the ceiling	Șinele de montaj se pun pe pereți și pe tavan
 Mounting site	Locul montării
@@ -1383,6 +1395,7 @@ No option {}	Nu există opțiunea {}
 No page or page item with id {}	Nu există nicio pagină sau element de pagină cu ID-ul {}
 No pin {} on plug {}	Niciun pin {} pe conectorul {}
 No plugs	Niciun conector
+No property of the file has the name of a property of the project: define one of that name, or assign them with map	Nicio proprietate a fișierului nu are numele unei proprietăți a proiectului: definiți una cu acest nume sau atribuiți-le cu map
 No reference drawing {} on the page	Niciun desen de referință {} pe pagină
 No report block at or below {}	Niciun bloc de raport pe sau sub {}
 No revision style with the ID {}	Niciun stil de revizie cu ID-ul {}
@@ -1498,6 +1511,7 @@ Operator panel	Panou de operare
 Option content {} is kept without a page: its page {} no longer exists	Conținutul de opțiune {} este păstrat fără pagină: pagina sa {} nu mai există
 Option content {} is kept without a page: the project holds another state of it	Conținutul de opțiune {} este păstrat fără pagină: proiectul conține o altă stare a lui
 Option group {}: {} are active together, but only one option of a group can be. Switch one of them on again to switch the others off	Grupul de opțiuni {}: {} sunt active împreună, dar numai o opțiune a unui grup poate fi activă. Activați din nou una dintre ele pentru a le dezactiva pe celelalte
+Option {} has no section {}	Opțiunea {} nu are secțiunea {}
 Option {} is inactive: its content is hidden	Opțiunea {} este inactivă: conținutul său este ascuns
 Option {}: {}	Opțiunea {}: {}
 Option {}: {} assigned objects no longer exist	Opțiunea {}: {} obiecte atribuite nu mai există
@@ -1787,6 +1801,7 @@ Project property of the property database (by key)	Proprietate de proiect din ba
 Project revision	Revizia proiectului
 Project symbols	Simbolurile proiectului
 Proof test interval	Interval de testare periodică
+Properties of an IFC file (.ifc)	Proprietățile unui fișier IFC (.ifc)
 Prospective short-circuit current	Curent de scurtcircuit prezumat
 Protection against electric shock: the measures and their components	Protecție împotriva șocului electric: măsurile și componentele lor
 Protection class	Clasă de protecție
@@ -2061,6 +2076,7 @@ Semiconductor contactor 3-pole	Contactor semiconductor tripolar
 Sending stopped and the master library was changed: {} cannot be written ({})	Trimiterea s-a oprit și biblioteca principală a fost modificată: {} nu poate fi scris ({})
 Sensing distance	Distanță de detecție
 Sensing principle	Principiu de detecție
+Sensor	Senzor
 Sensor and measurement	Senzori și măsurare
 Sensor, measuring transducer	Senzor, traductor de măsură
 Sensors	Senzori
@@ -2187,6 +2203,7 @@ Station {} is not connected to bus {}	Stația {} nu este conectată la magistral
 Station {}: bus system {} does not exist	Stația {}: sistemul de magistrală {} nu există
 Steam	Abur
 Steel, hot-dip galvanised	Oțel zincat la cald
+Step no.	Nr. pas
 Stock	Stoc
 Stock length (mm)	Lungime de stoc (mm)
 Stop category	Categorie de oprire
@@ -2429,6 +2446,7 @@ The middle of the furniture has to lie in the floor plan of {}	Mijlocul mobilier
 The middle of the item would not be on its support	Mijlocul elementului nu ar fi pe suportul său
 The middle of the task area has to lie in the floor plan of {}	Mijlocul zonei de lucru trebuie să se afle în planul lui {}
 The missing history of {} library items was added to the master library	Istoricul lipsă al {} elemente de bibliotecă a fost adăugat în biblioteca principală
+The mounting plate of {} does not fit into {}	Placa de montaj din {} nu încape în {}
 The netlist has no component {} with connected pins	Lista de conexiuni nu are nicio componentă {} cu pini conectați
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Lista de conexiuni nu are conectori (referințe J, P, X, CN, TB): indicați componentele ai căror pini sunt conexiunile plăcii
 The next free id is already in use	Următorul ID liber este deja utilizat
@@ -2461,6 +2479,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Chenarul {} provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabelul stilurilor de plotare provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
 The program name is longer than {} characters	Numele programului are peste {} caractere
+The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Numele de program {} nu este un număr ca al primului program: setați cifre ca sfârșit (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Numele de program {} este ocupat, rezervat sau prea lung: programul se numește {}
 The project cannot be written as files: {}	Proiectul nu poate fi scris ca fișiere: {}
 The project cannot send its library items to its own folder	Proiectul nu își poate trimite elementele de bibliotecă în propriul folder
@@ -2469,6 +2488,7 @@ The project does not open: {}	Proiectul nu se deschide: {}
 The project file {} is missing	Fișierul de proiect {} lipsește
 The project folder holds a backup of {}: {}	Folderul proiectului conține o copie de rezervă din {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Folderul proiectului este prea mare pentru copia de rezervă zilnică (peste {} MB)
+The project has no device of this tag	Proiectul nu are niciun aparat cu acest reper
 The project has no panel layout	Proiectul nu are amplasare în tablou
 The project has no report blocks	Proiectul nu are blocuri de raport
 The project has several enclosures: name one	Proiectul are mai multe carcase: indicați una
@@ -2479,6 +2499,7 @@ The project name must not end in a dot or a space	Numele proiectului nu trebuie 
 The project name must not start with a dot	Numele proiectului nu trebuie să înceapă cu punct
 The project was written by a newer version (file layout {})	Proiectul a fost scris de o versiune mai nouă (structura fișierelor {})
 The property needs a name	Proprietatea necesită un nume
+The property of the file that holds the device tag, as Set.Name (default: that of an export of OpenECraft, else the tag or the name of the element)	Proprietatea fișierului care conține reperul aparatului, ca Set.Nume (implicit: cea a unui export OpenECraft, altfel reperul sau numele elementului)
 The protective measure is SELV, PELV, electrical separation or none, not {}	Măsura de protecție este SELV, PELV, separare electrică sau niciuna, nu {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Stația de pompare montată în două dulapuri de podea alăturate: sistem de bare, șine și canale de cablu, aparate pe ușă și mânere, ventilator cu filtru, iluminat, bară PE, presetupe, o trecere de cabluri, calculul climatizării, gradul de umplere al canalelor și rutare 3D.
 The record of the key {} has the ID {}	Înregistrarea cheii {} are ID-ul {}
@@ -2502,6 +2523,7 @@ The room of the line-up with its pumps: pump motors fed through cable glands in 
 The scale must be greater than 0	Scara trebuie să fie mai mare decât 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Secțiunea [mill_lift] trebuie să ridice scula într-o linie înainte de {x} și {y} și să o coboare într-o linie după ele
 The section [{}] needs the placeholders {}	Secțiunea [{}] are nevoie de substituenții {}
+The section needs a name	Secțiunea are nevoie de un nume
 The separator of join stays its first argument	Separatorul lui join rămâne primul său argument
 The sides of the outline cross or touch each other	Laturile conturului se intersectează sau se ating
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simularea s-a oprit la {} s în pasul {}: circuitul și programul PLC au prea mult de calculat. Așteptați mai puțin sau dați PLC-ului un ciclu mai lung
@@ -2524,6 +2546,7 @@ The view {} has no input named {}	Vizualizarea {} nu are nicio intrare numită {
 The wall zone and the distance of the points cannot be negative	Zona de lângă pereți și distanța dintre puncte nu pot fi negative
 The weather file has {} of the 8760 hours of a year	Fișierul meteo are {} din cele 8760 de ore ale unui an
 The weather file states no latitude and longitude	Fișierul meteo nu indică latitudine și longitudine
+The wire {} – {} is locked: unlock it first	Conductorul {} – {} este blocat: deblocați-l mai întâi
 The workbook has no sheet	Registrul de lucru nu are nicio foaie
 The working plane has to lie between the floor and the ceiling at {} mm	Planul util trebuie să se afle între podea și tavan, la {} mm
 The year of weather does not hold the 8760 hours of a year	Anul meteorologic nu conține cele 8760 de ore ale unui an
@@ -2550,6 +2573,7 @@ This computer keeps no record of its working copies	Acest calculator nu ține ev
 This format needs a page	Acest format necesită o pagină
 This is no file of a CNC machine	Acesta nu este fișierul unei mașini CNC
 This is subproject {} of {}	Acesta este subproiectul {} al {}
+This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	Acest program taie punțile de fixare: o piesă care este încă în tablă se desprinde. Scoateți sau fixați mai întâi piesele
 This project is not a subproject	Acest proiect nu este un subproiect
 Thousand circular mils	O mie de circular mil
 Threads	Filete
@@ -2743,6 +2767,7 @@ Wetted material	Material în contact cu mediul
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Ce lasă murdăria din lumina naturală pe sticlă este peste 0 și cel mult 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Ce desenează foile de plan lângă încăperile lor, de exemplu legende și note
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Unde continuă {} conductoare care se termină pe o trimitere: nicio trimitere de pe cealaltă foaie nu indică înapoi
+Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)	Care proprietate a fișierului completează care proprietate a proiectului: Set.Nume=cheia proprietății, separate prin punct și virgulă (implicit: proprietățile cu același nume definite în proiect)
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Ce trimitere continuă un conductor pe cealaltă foaie: {} perechi de trimiteri au fost unite în ordinea lor
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Cine a aprobat ultima revizie (verificare); {rev.2.approved_by}: pe cea dinainte
 Whole drawing	Desenul întreg
@@ -2753,6 +2778,7 @@ Wire colour GNYE is reserved for protective conductors ({})	Culoarea de conducto
 Wire colours and cross-sections	Culori de conductor și secțiuni
 Wire crossings and connections	Încrucișări și joncțiuni ale firelor
 Wire defaults	Valori implicite ale conductoarelor
+Wire end terminal	Terminal de conductor
 Wire jumper	Punte din conductor
 Wire list (panel routing)	Listă de conductoare (pozare în tablou)
 Wire marker	Marcaj de conductor
@@ -2760,6 +2786,7 @@ Wire no.	Nr. conductor
 Wire number {} is used for {} different potentials	Numărul de conductor {} este folosit pentru {} potențiale diferite
 Wire refers to unknown connection class {}	Conexiunea se referă la clasa de conexiune necunoscută {}
 Wire {} – {} changed after it was wired	Conductorul {} – {} a fost modificat după cablare
+Wire {} – {} changed after one end of it was connected	Conductorul {} – {} a fost modificat după conectarea unui capăt
 Wires at connection points	Conductoare la punctele de conexiune
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Conductoare, simboluri de cablu, definiții de conexiune, definiții de cablu, conexiuni de magistrală și cabluri de câmp legate de cablul identificatorului lor
 Wires, cables and tubes	Conductoare, cabluri și tuburi
@@ -2772,6 +2799,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	În interiorul unui rând, independent
 Within a suite, wall mounted	În interiorul unui rând, montat pe perete
 Within a suite, wall mounted, roof covered	În interiorul unui rând, montat pe perete, cu partea superioară acoperită
+Without a node: {}	Fără nod: {}
 Word document	Document Word
 Working line	Conductă de lucru
 Workshop, fine work	Atelier, lucrări fine
@@ -2783,6 +2811,7 @@ Wrong number of values for {}	Număr greșit de valori pentru {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	An de fabricație
 Zener diode	Diodă Zener
+\"{}\" cannot be the end of a program name: it takes 1 to {} letters from A to Z, digits, - and _	\"{}\" nu poate fi sfârșitul unui nume de program: acceptă de la 1 la {} litere de la A la Z, cifre, - și _
 \"{}\" is no exception: a diameter and a tool, e.g. 4.1 T4	„{}” nu este o excepție: un diametru și o sculă, de ex. 4.1 T4
 \"{}\" is no setting	\"{}\" nu este o setare
 \"{}\" is no value of {}	\"{}\" nu este o valoare pentru {}
@@ -2894,6 +2923,7 @@ suction	aspirație
 supply	alimentare
 terminals {} – {}	bornele {} – {}
 the definition of the library symbol has other connection points	definiția simbolului din bibliotecă are alte puncte de conexiune
+the file does not state its unit, or one that is not read	fișierul nu indică unitatea sau indică una care nu se citește
 the library symbol is not in the file	simbolul din bibliotecă nu este în fișier
 the line has a control character	linia conține un caracter de control
 the macro names no library symbol for it	macroul nu indică niciun simbol din bibliotecă pentru acesta
@@ -2937,6 +2967,7 @@ yellow	galben
 {} does not take these values	{} nu acceptă aceste valori
 {} does not take {} and {}	{} nu acceptă {} și {}
 {} duplicate ids renumbered	{} ID-uri duplicate renumerotate
+{} elements have such properties and neither an ID nor a tag of a device	{} elemente au astfel de proprietăți, dar nici ID-ul, nici reperul unui aparat
 {} exists already: nothing was written over	{} există deja: nu a fost suprascris nimic
 {} expected at the end of the program	Se așteaptă {} la sfârșitul programului
 {} expected instead of {}	Se așteaptă {} în loc de {}
@@ -2950,6 +2981,7 @@ yellow	galben
 {} from the right	{} văzut din dreapta
 {} frozen routes changed their length	{} trasee fixate și-au modificat lungimea
 {} further placements repaired	{} plasări suplimentare reparate
+{} further values could not be taken	{} alte valori nu au putut fi preluate
 {} has an unknown placeholder. Known are: {}	{} are un substituent necunoscut. Cunoscuți sunt: {}
 {} has neither a light distribution nor a luminous flux	{} nu are nici distribuție luminoasă, nici flux luminos
 {} has no MTTFd, B10d, PL or PFHd	{} nu are MTTFd, B10d, PL sau PFHd
@@ -2986,6 +3018,7 @@ yellow	galben
 {} is joined with {}: the supply is grounded	{} este legat la {}: alimentarea este legată la pământ
 {} is neither the protective device nor a device of the circuit of {}	{} nu este nici dispozitivul de protecție, nici un aparat al circuitului lui {}
 {} is no ID: an ID is a whole number of a client and a counter	{} nu este un ID: un ID este un număr întreg format dintr-un client și un contor
+{} is no assignment of the form Set.Name=property	{} nu este o atribuire de forma Set.Nume=proprietate
 {} is no cabinet: only cabinets have mounting planes	{} nu este un dulap: numai dulapurile au planuri de montaj
 {} is no input of the symbol	{} nu este o intrare a simbolului
 {} is no luminaire for the ceiling	{} nu este un corp de iluminat de tavan
@@ -3035,6 +3068,7 @@ yellow	galben
 {} placed properties converted to property keys	{} proprietăți plasate convertite în chei de proprietate
 {} planned devices are not in the schematic yet	{} dispozitive planificate nu sunt încă în schemă
 {} poles	{} poli
+{} properties are lists, tables or other kinds that are not read	{} proprietăți sunt liste, tabele sau alte tipuri care nu se citesc
 {} regions were left out: a region cannot belong to a model option	Regiuni omise: {}; o regiune nu poate aparține unei opțiuni de model
 {} report references converted to report names	{} referințe de raport convertite în nume de raport
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} linii de revizie ale elementelor de bibliotecă nu au putut fi scrise în istoricul dosarului de proiect și au fost abandonate
@@ -3163,6 +3197,8 @@ yellow	galben
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: niciun articol de punte pentru puntea {} (date tehnice Jumper ale articolului de bornă)
 {}: no light	{}: fără lumină
 {}: no part assigned	{}: niciun articol atribuit
+{}: no second program can cut the holding tabs, its program format names no path	{}: niciun al doilea program nu poate tăia punțile de fixare, formatul programului nu indică niciun traseu
+{}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: niciun al doilea program nu poate tăia punțile de fixare, șablonul nu are o secțiune [rework] cu o linie care oprește mașina
 {}: no service space of {} mm in front of {} (the door is too close)	{}: nu există spațiu de service de {} mm în fața {} (ușa este prea aproape)
 {}: none for this cross-section	{}: niciunul pentru această secțiune
 {}: not in the single-line diagram	{}: nu este în schema monofilară
