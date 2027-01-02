@@ -90,6 +90,7 @@ pub enum Cmd {
     CommandSearch,
     CommandLine,
     SelectAll,
+    SelectSameType,
     SelectTool,
     // Insert
     SpecialText,
@@ -265,6 +266,7 @@ pub enum Cmd {
     PropertiesPane,
     ReportsPane,
     TablesPane,
+    BillOfMaterials,
     FindPane,
     CableEditor,
     Potentials,
@@ -841,6 +843,7 @@ pub static ALL: &[Def] = &[
     d(C::CommandSearch, "command_search", tr_const!("Find a command…"), I::Find).keys("Ctrl+Shift+P|F3").tip(tr_const!("Every command of the editor and of the plugins by name")),
     d(C::CommandLine, "command_line", tr_const!("Command line"), I::Keyboard).keys("Ctrl+Shift+K").tip(tr_const!("Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter")),
     d(C::SelectAll, "select_all", tr_const!("Select all"), I::SelectAll).keys("Ctrl+A").canvas(),
+    d(C::SelectSameType, "select_same_type", tr_const!("Select same type"), I::SelectAll).tip(tr_const!("Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …")),
     d(C::SelectTool, "select_tool", tr_const!("Select"), I::Select).tip(tr_const!("Select / move (Esc)")),
     // ---------------------------------------------------------------- insert
     d(C::SpecialText, "special_text", tr_const!("Special text"), I::SpecialText)
@@ -1114,6 +1117,9 @@ pub static ALL: &[Def] = &[
     d(C::TablesPane, "edit_in_table", tr_const!("Edit in table"), I::Table)
         .tool(ToolPane::Tables)
         .tip(tr_const!("Devices, connections and terminals: filter, fill, find and replace, CSV")),
+    d(C::BillOfMaterials, "bill_of_materials", tr_const!("Bill of materials"), I::Parts)
+        .tool(ToolPane::BillOfMaterials)
+        .tip(tr_const!("Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts")),
     d(C::FindPane, "find_results", tr_const!("Find results"), I::Find).tool(ToolPane::Find),
     d(C::CableEditor, "cables", tr_const!("Cables"), I::Cable).tool(ToolPane::Cables),
     d(C::Potentials, "potentials", tr_const!("Potentials"), I::Potential).tool(ToolPane::Potentials),

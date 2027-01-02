@@ -82,6 +82,7 @@ impl App {
                         Node::Wires => self.wires_body(ui),
                         Node::Checks => self.check_settings_body(ui),
                         Node::Marking => self.marking_body(ui),
+                        Node::Plc => self.plc_settings(ui),
                         Node::Scheme => self.scheme_settings(ui),
                         Node::ProjectTools => self.project_tool_links(ui),
                         Node::Appearance => self.appearance_settings(ui),
@@ -222,6 +223,59 @@ impl App {
                 }
             });
             ui.weak(tr("For the designations placed automatically: Left is above and Right below a horizontal lead. A page can have its own values among its properties; a designation placed by hand or shifted at its symbol stays where it is."));
+        });
+        for (key, value) in write {
+            if let Err(e) = super::plugins_ui::run_named(&mut self.session, &self.plugins, "set_setting", serde_json::json!({ "key": key, "value": value })) {
+                self.notify_error(&ui.ctx().clone(), e);
+            }
+        }
+    }
+
+    /// The general PLC settings of the project (F10.9, E-10-092); a change is a command of the registry, one undo step.
+    fn plc_settings(&mut self, ui: &mut egui::Ui) {
+        use openecraft_core::plc_hw::{default_scheme, Scheme};
+        use openecraft_core::settings::{self, SettingLevel, PLC_SCHEME, PLC_SYMBOLIC_AUTOMATIC, PLC_SYMBOLIC_FALLBACK, PLC_TARGETS_ALIKE};
+        let mut write: Vec<(&str, String)> = Vec::new();
+        let origin = |ui: &mut egui::Ui, key: &'static str, level: SettingLevel, write: &mut Vec<(&str, String)>| {
+            ui.weak(origin_text(level));
+            if ui.add_enabled(level == SettingLevel::Project, egui::Button::new(tr("Reset to level above"))).clicked() {
+                write.push((key, String::new()));
+            }
+            ui.end_row();
+        };
+        let title = |key| settings::def(key).map(|d| d.title()).unwrap_or_default();
+        ui_kit::card(ui, |ui| {
+            ui_kit::card_header(ui, tr("Symbolic addresses"));
+            let tracking = settings::get_bool(&self.session.prj, PLC_SYMBOLIC_AUTOMATIC);
+            egui::Grid::new("plc_symbolic_settings").num_columns(3).spacing([12.0, 6.0]).show(ui, |ui| {
+                for key in [PLC_SYMBOLIC_AUTOMATIC, PLC_SYMBOLIC_FALLBACK, PLC_TARGETS_ALIKE] {
+                    let (value, level) = settings::resolve(&self.session.prj, key);
+                    let mut on = value == "true";
+                    // The other two only change what target tracking finds.
+                    if ui.add_enabled(tracking || key == PLC_SYMBOLIC_AUTOMATIC, egui::Checkbox::new(&mut on, title(key))).changed() {
+                        write.push((key, on.to_string()));
+                    }
+                    origin(ui, key, level, &mut write);
+                }
+            });
+            ui.weak(tr("An input looks for a sensor, switch or contact, an output for an actuator, lamp or coil. Treated alike, either takes the first device it finds."));
+        });
+        ui_kit::card(ui, |ui| {
+            ui_kit::card_header(ui, tr("Stations"));
+            egui::Grid::new("plc_station_settings").num_columns(4).spacing([12.0, 6.0]).show(ui, |ui| {
+                let level = settings::resolve(&self.session.prj, PLC_SCHEME).1;
+                let now = default_scheme(&self.session.prj);
+                ui.label(title(PLC_SCHEME));
+                egui::ComboBox::from_id_salt(PLC_SCHEME).selected_text(now.title()).show_ui(ui, |ui| {
+                    for s in Scheme::ALL {
+                        if ui.selectable_label(s == now, s.title()).clicked() && s != now {
+                            write.push((PLC_SCHEME, s.key().to_string()));
+                        }
+                    }
+                });
+                origin(ui, PLC_SCHEME, level, &mut write);
+            });
+            ui.weak(tr("Stations that exist keep their address scheme."));
         });
         for (key, value) in write {
             if let Err(e) = super::plugins_ui::run_named(&mut self.session, &self.plugins, "set_setting", serde_json::json!({ "key": key, "value": value })) {
