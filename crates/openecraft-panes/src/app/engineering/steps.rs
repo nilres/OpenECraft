@@ -53,9 +53,9 @@ impl Material {
 #[derive(Clone, Debug, PartialEq)]
 pub enum Step {
     /// The macro boxes whose macro changed in the library take its new content: those of
-    /// the macro `name`, of every macro without one; the boxes `held` (their ids, or those of pages locked by
+    /// the macro `name`, of every macro without one, and of the update scheme `scheme`; the boxes `held` (their ids, or those of pages locked by
     /// another user of a shared project) stay as they are, `outside` of them for working sections.
-    UpdateBoxes { name: Option<String>, held: std::collections::BTreeSet<u64>, outside: Option<Outside> },
+    UpdateBoxes { name: Option<String>, scheme: Option<macro_box::MacroUpdateScheme>, held: std::collections::BTreeSet<u64>, outside: Option<Outside> },
     /// The content of the box is saved as its macro in the library.
     SaveBox(BoxAt),
     /// The box is removed (its items stay).
@@ -226,10 +226,10 @@ pub fn engineering_step(session: &mut Session, plugins: &Plugins, parts_db: &Par
     let terminals = |plugins: &Plugins| if terminals_on(plugins) { Ok(()) } else { Err(terminals_off()) };
     let wiring = |plugins: &Plugins| if wiring_on(plugins) { Ok(()) } else { Err(wiring_off().to_string()) };
     match step {
-        Step::UpdateBoxes { name, held, outside } => {
+        Step::UpdateBoxes { name, scheme, held, outside } => {
             let mut done = macro_boxes::Updated::default();
             edit_copy(session, "update_macro_boxes", |prj| {
-                done = macro_boxes::update_except(prj, lib, name.as_deref(), &held);
+                done = macro_boxes::update_except(prj, lib, macro_boxes::Choice { name: name.as_deref(), scheme: scheme.as_ref() }, &held);
                 Ok(())
             })?;
             let mut msg = tr_fmt!("{} macro boxes updated", done.updated);

@@ -9,7 +9,7 @@ use crate::production::{sheets, SheetExt};
 use openecraft_i18n::{tr, tr_fmt};
 
 /// The format of a machine without one of its own: `CAB1_plate`.
-const DEFAULT: &str = "{enclosure}_{sheet}";
+pub const DEFAULT: &str = "{enclosure}_{sheet}";
 /// What a format may hold. A number takes a width: `{number:4}` is `0001`.
 const PLACEHOLDERS: [&str; 6] = ["project", "revision", "enclosure", "sheet", "enclosure_number", "number"];
 const WIDEST: usize = 8;

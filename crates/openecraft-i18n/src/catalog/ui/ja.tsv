@@ -72,7 +72,6 @@ Front cutouts	前面の切り欠き
 Function type {}	機能タイプ {}
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	部品が提供する機能。デバイスの選択、接点イメージ (予備接点)、プロジェクトチェック、接続名称の割り当てに使用されます。名称はシンボルの接続順にスペース区切りで記載します。
 Generate from function template	機能テンプレートから生成
-Group by	グループ化
 Hides this form and takes a screenshot of the window as it is now	このフォームを隠し、現在のウィンドウのスクリーンショットを撮ります
 Identifying letter of devices using this part (K, Q, S …)	この部品を使用するデバイスの識別文字 (K、Q、S …)
 Import LDT / IES…	LDT / IES を読み込み…

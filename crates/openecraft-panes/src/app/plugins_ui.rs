@@ -514,7 +514,8 @@ pub fn prefill(params: &[Param], page: Option<&str>, selection: &[u64]) -> Vec<S
 pub fn form_args(params: &[Param], texts: &[String]) -> Result<Map<String, Value>, String> {
     let mut out = Map::new();
     for (p, t) in params.iter().zip(texts) {
-        if t.trim().is_empty() {
+        // A password of spaces is one: without it the file would be open to everyone.
+        if t.is_empty() || t.trim().is_empty() && p.name != "password" {
             continue;
         }
         let v = p.kind.parse(t).ok_or_else(|| tr_fmt!("Parameter {} has the wrong type", p.name))?;

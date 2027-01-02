@@ -1217,6 +1217,7 @@ fn data_clone(prj: &Project) -> Project {
 
 /// Sets the project-wide data of `out` to that of `src` (all but pages, review and
 /// `next_id`).
+#[allow(clippy::too_many_lines)] // two lines for every field of the project
 fn with_data(out: &mut Project, src: &Project) {
     let Project {
         info,
@@ -1262,6 +1263,8 @@ fn with_data(out: &mut Project, src: &Project) {
         member_numberings,
         collected_files,
         component_classes,
+        macro_update_schemes,
+        bill_numbers,
         record_kinds,
         records,
         layers,
@@ -1340,6 +1343,8 @@ fn with_data(out: &mut Project, src: &Project) {
     out.member_numberings = member_numberings.clone();
     out.collected_files = collected_files.clone();
     out.component_classes = component_classes.clone();
+    out.macro_update_schemes = macro_update_schemes.clone();
+    out.bill_numbers = bill_numbers.clone();
     out.record_kinds = record_kinds.clone();
     out.records = records.clone();
     out.layers = layers.clone();
@@ -1374,6 +1379,7 @@ fn with_data(out: &mut Project, src: &Project) {
 /// Project-wide data equal (all but page contents, property rows, review and `next_id`; the page
 /// list counts); a cable length or a frame measure that is not a number equals itself.
 /// The review needs no lock, its records are merged one by one.
+#[allow(clippy::too_many_lines)] // two lines for every field of the project
 fn same_data(a: &Project, b: &Project) -> bool {
     let Project {
         info,
@@ -1420,6 +1426,8 @@ fn same_data(a: &Project, b: &Project) -> bool {
         member_numberings,
         collected_files,
         component_classes,
+        macro_update_schemes,
+        bill_numbers,
         record_kinds,
         records,
         layers,
@@ -1500,6 +1508,8 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *scheme_bundles == b.scheme_bundles
         && *collected_files == b.collected_files
         && *component_classes == b.component_classes
+        && *macro_update_schemes == b.macro_update_schemes
+        && *bill_numbers == b.bill_numbers
         && *record_kinds == b.record_kinds
         && *records == b.records
         && *layers == b.layers

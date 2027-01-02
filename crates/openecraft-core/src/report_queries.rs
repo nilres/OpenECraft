@@ -105,6 +105,7 @@ fn rest(prj: &Project) -> Project {
     r.collected_files.clear();
     r.scheme_bundles = Default::default();
     r.component_classes.clear();
+    r.macro_update_schemes.clear();
     r.info = Default::default();
     keep_currency(&mut r, prj);
     keep_path_text_rules(&mut r, prj);
@@ -112,7 +113,7 @@ fn rest(prj: &Project) -> Project {
     // The frames give the columns of a cross reference (`frame::reference`).
     r.forms = crate::model::forms::Forms { frames: std::mem::take(&mut r.forms.frames), default_frame: std::mem::take(&mut r.forms.default_frame), ..Default::default() };
     // The standards hold items of the kinds left out here too.
-    r.standards.forget(&["title_block", "report_form", "report_scheme", "report_definition", "numbering_scheme", "comparison_scheme", "workflow_bundle", "check_scheme", "revision_style", "revision_index_scheme", "component_class", "member_numbering"]);
+    r.standards.forget(&["title_block", "report_form", "report_scheme", "report_definition", "numbering_scheme", "comparison_scheme", "workflow_bundle", "check_scheme", "revision_style", "revision_index_scheme", "component_class", "macro_update_scheme", "member_numbering"]);
     r.report_blocks.clear();
     r.revisions.clear();
     r.review = Default::default();
