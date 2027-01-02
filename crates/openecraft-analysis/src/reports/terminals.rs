@@ -2,7 +2,7 @@
 
 use super::diagrams::{terminal_extras, ByPin, Phases, Wired};
 use super::kept::State;
-use super::Table;
+use super::{address_at, addresses_by_net, Addresses, Table};
 use openecraft_core::frame;
 use openecraft_core::model::{natural_cmp, Project};
 use openecraft_core::netlist::{as_drawn, opened_terminals, Connection, Netlist, PinRef};
@@ -11,6 +11,9 @@ use openecraft_core::strips::{self, ElementKind};
 use openecraft_core::symbols::Func;
 use openecraft_i18n::{tr, tr_const};
 use std::collections::{BTreeSet, HashSet};
+
+/// The columns of the diagram.
+const COLUMNS: usize = 14;
 
 /// A row and where it leads.
 type Row = (Vec<String>, Option<(usize, u64)>);
@@ -21,7 +24,7 @@ struct StripRows {
     rows: Vec<Row>,
     /// The nets with the terminal sides apart whose connection points are named.
     nets: HashSet<usize>,
-    /// The nets whose phase is the conductor of a terminal.
+    /// The nets whose phase is the conductor of a terminal and whose PLC address it names.
     fed: HashSet<usize>,
     /// The symbols (page, place) at the other end of a connection.
     ends: HashSet<(usize, usize)>,
@@ -32,6 +35,7 @@ struct Diagram {
     state: State,
     by_pin: ByPin,
     phases: Phases,
+    addresses: Addresses,
     strips: Vec<StripRows>,
 }
 
@@ -47,19 +51,19 @@ pub(super) fn terminal_diagram_kept(rd: &Reader) -> Table {
 
 pub(super) fn terminal_diagram(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection]) -> Table {
     let nl = &*as_drawn(prj, nl);
-    let (by_pin, phases) = (ByPin::new(conns), Phases::new(prj, nl));
-    table(&strip_rows(prj, (nl, open), &Wired { conns, by_pin: &by_pin }, &phases, strips::strip_tags(prj)))
+    let (by_pin, phases, addresses) = (ByPin::new(conns), Phases::new(prj, nl), addresses_by_net(prj, nl));
+    table(&strip_rows(prj, (nl, open), &Wired { conns, by_pin: &by_pin }, (&phases, &addresses), strips::strip_tags(prj)))
 }
 
 impl Diagram {
     fn new(state: State) -> Diagram {
         let State { prj, netlist, open, connections, .. } = &state;
         let nl = as_drawn(prj, netlist);
-        let (by_pin, phases) = (ByPin::new(connections), Phases::new(prj, &nl));
-        let made = || strip_rows(prj, (&nl, open), &Wired { conns: connections, by_pin: &by_pin }, &phases, strips::strip_tags(prj));
+        let (by_pin, phases, addresses) = (ByPin::new(connections), Phases::new(prj, netlist), addresses_by_net(prj, &nl));
+        let made = || strip_rows(prj, (&nl, open), &Wired { conns: connections, by_pin: &by_pin }, (&phases, &addresses), strips::strip_tags(prj));
         let strips = frame::with_column_offsets(prj, made);
         drop(nl);
-        Diagram { state, by_pin, phases, strips }
+        Diagram { state, by_pin, phases, addresses, strips }
     }
 
     /// Goes on to the project of now; `false` when it has to be made anew.
@@ -73,7 +77,11 @@ impl Diagram {
         if opened_terminals(prj).next().is_some() {
             return false;
         }
-        let (nets, fed) = (changed.nets(open), self.phases.follow(prj, netlist, &changed));
+        let (nets, mut fed) = (changed.nets(open), self.phases.follow(prj, netlist, &changed));
+        // The points of a card are found by its tag.
+        let addresses = addresses_by_net(prj, netlist);
+        fed.extend(addresses.keys().chain(self.addresses.keys()).filter(|net| addresses.get(net) != self.addresses.get(net)));
+        self.addresses = addresses;
         self.strips.retain(|s| !changed.tags.contains(&s.strip));
         let shows = |s: &StripRows| !s.nets.is_disjoint(&nets) || !s.fed.is_disjoint(&fed) || !s.ends.is_disjoint(&changed.named);
         // The strips with a changed tag that there are now, as `strips::strip_tags` finds them.
@@ -86,7 +94,7 @@ impl Diagram {
         }
         self.strips.retain(|s| !again.contains(&s.strip));
         let wired = Wired { conns: connections, by_pin: &self.by_pin };
-        let made = frame::with_column_offsets(prj, || strip_rows(prj, (netlist, open), &wired, &self.phases, again.into_iter().collect()));
+        let made = frame::with_column_offsets(prj, || strip_rows(prj, (netlist, open), &wired, (&self.phases, &self.addresses), again.into_iter().collect()));
         self.strips.extend(made);
         self.strips.sort_by(|a, b| natural_cmp(&a.strip, &b.strip));
         true
@@ -108,6 +116,7 @@ fn table(strips: &[StripRows]) -> Table {
         (tr_const!("Conductor kind"), 0.5),
         (tr_const!("External wired"), 2.0),
         (tr_const!("Internal wired"), 2.0),
+        (tr_const!("PLC address"), 0.8),
     ]);
     t.other_tag_columns = vec![0, 4, 5, 11, 12];
     for (row, target) in strips.iter().flat_map(|s| &s.rows) {
@@ -118,7 +127,7 @@ fn table(strips: &[StripRows]) -> Table {
 
 /// The rows of the strips `tags`, in their order. The pages, the nets and the connections are gone through once, not for
 /// every strip and terminal.
-fn strip_rows(prj: &Project, (nl, open): (&Netlist, &Netlist), wired: &Wired, phases: &Phases, tags: Vec<String>) -> Vec<StripRows> {
+fn strip_rows(prj: &Project, (nl, open): (&Netlist, &Netlist), wired: &Wired, (phases, addresses): (&Phases, &Addresses), tags: Vec<String>) -> Vec<StripRows> {
     let _kept = strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
     let mut targets = strips::NetTargets::new(prj, open);
     let mut out = Vec::with_capacity(tags.len());
@@ -135,7 +144,7 @@ fn strip_rows(prj: &Project, (nl, open): (&Netlist, &Netlist), wired: &Wired, ph
         for e in strips::strip_layout(prj, strip) {
             let accessory = |title: &str| {
                 let mut v = vec![strip.clone(), title.to_string(), String::new(), String::new(), e.part.clone()];
-                v.resize(13, String::new());
+                v.resize(COLUMNS, String::new());
                 v
             };
             match &e.kind {
@@ -150,9 +159,10 @@ fn strip_rows(prj: &Project, (nl, open): (&Netlist, &Netlist), wired: &Wired, ph
                         let name = r.terminal.as_ref().map_or(r.label.clone(), |t| t.key.clone());
                         let phase = r.terminal.as_ref().and_then(|t| nl.pin_net.get(&(t.id, 0))).and_then(|n| phases.by_net.get(n)).map(String::as_str);
                         let [kind, conductor, ext_wired, int_wired] = terminal_extras(prj, wired, strip, &r, &strip_jumpers, phase);
+                        let address = r.terminal.as_ref().map(|t| address_at(addresses, nl, t.id)).unwrap_or_default();
                         let open_mark = r.terminal.as_ref().is_some_and(|t| prj.pages[t.page].symbols[t.sym].opened).then(|| tr("(open)"));
                         let function_text = [r.function_text.as_str(), open_mark.unwrap_or_default()].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join(" ");
-                        push(vec![strip.clone(), name, level, jumper, r.external, r.internal, r.potential, r.location, function_text, kind, conductor, ext_wired, int_wired], target);
+                        push(vec![strip.clone(), name, level, jumper, r.external, r.internal, r.potential, r.location, function_text, kind, conductor, ext_wired, int_wired, address], target);
                     }
                 }
                 ElementKind::EndBracket => push(accessory(tr("End bracket")), None),
@@ -163,7 +173,7 @@ fn strip_rows(prj: &Project, (nl, open): (&Netlist, &Netlist), wired: &Wired, ph
         for j in strip_jumpers {
             let level = if j.level > 1 { j.level.to_string() } else { String::new() };
             let mut row = vec![strip.clone(), strips::jumper_kind_title(j.kind).into(), level, j.number.to_string(), j.part.clone(), j.length_text(), String::new(), j.broken_text(), j.span_text()];
-            row.resize(13, String::new());
+            row.resize(COLUMNS, String::new());
             push(row, None);
         }
         out.push(read);

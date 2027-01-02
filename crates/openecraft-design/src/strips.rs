@@ -1001,6 +1001,59 @@ pub fn terminal_type(prj: &Project, s: &SymbolInst) -> &'static str {
     prj.function_of(s).own(prj, "terminal.type").and_then(|t| known(&t)).or_else(by_symbol).or_else(by_part).unwrap_or(TERMINAL_TYPES[0])
 }
 
+/// The potential types (attribute `potential_type`) of the connection points of terminal `s` that are connected inside
+/// it, where they differ.
+fn mixed_potentials(prj: &Project, s: &SymbolInst) -> Option<String> {
+    let def = prj.symbol(&s.sym)?;
+    let s = prj.function_of(s);
+    // The points connected with each other have one number.
+    let mut group: Vec<usize> = (0..def.pins.len()).collect();
+    for &(a, b) in &def.bridges {
+        let (keep, gone) = (*group.get(a)?, *group.get(b)?);
+        group.iter_mut().filter(|g| **g == gone).for_each(|g| *g = keep);
+    }
+    let types = |of: usize| -> std::collections::BTreeSet<String> {
+        let points = (0..group.len()).filter(|&pin| group[pin] == of);
+        points.filter_map(|pin| s.point_value(&def, pin, "potential_type")).map(|t| t.trim().to_string()).filter(|t| !t.is_empty()).collect()
+    };
+    let mixed = (0..group.len()).map(types).find(|t| t.len() > 1)?;
+    Some(mixed.into_iter().collect::<Vec<_>>().join(", "))
+}
+
+/// The choices of the property `terminal.type`, which a part can name as `Terminal type`.
+pub const TERMINAL_TYPES: [&str; 11] = [
+    tr_const!("Feed-through"),
+    tr_const!("PE"),
+    tr_const!("N"),
+    tr_const!("Disconnect"),
+    tr_const!("Fuse"),
+    tr_const!("Sensor"),
+    tr_const!("Actuator"),
+    tr_const!("Multi-level"),
+    tr_const!("Shield"),
+    tr_const!("Switching"),
+    tr_const!("Diode"),
+];
+
+/// What kind of terminal `s` is (one of [`TERMINAL_TYPES`]): as entered, else as its symbol shows, else as its part says,
+/// else a feed-through terminal.
+pub fn terminal_type(prj: &Project, s: &SymbolInst) -> &'static str {
+    let known = |t: &str| TERMINAL_TYPES.into_iter().find(|k| k.eq_ignore_ascii_case(t.trim()));
+    let by_symbol = || match prj.origin_symbol(&s.sym) {
+        PE_SYMBOL => Some("PE"),
+        "term_n" => Some("N"),
+        "term_disc" => Some("Disconnect"),
+        "term_fuse" => Some("Fuse"),
+        _ => None,
+    };
+    let by_part = || {
+        let part = own_part(prj, prj.function_of(s)).or_else(|| terminal_part(prj, &s.tag, false))?;
+        // A strip with nothing but a PE part gives that one to every terminal.
+        part.data_value("Terminal type").and_then(|t| known(&t)).filter(|t| *t != "PE")
+    };
+    prj.function_of(s).own(prj, "terminal.type").and_then(|t| known(&t)).or_else(by_symbol).or_else(by_part).unwrap_or(TERMINAL_TYPES[0])
+}
+
 /// Opens or closes the terminals `ids` of `strip` ([`SymbolInst::opened`]). Refused, and nothing changes, for one that
 /// cannot be opened by its [`terminal_type`].
 pub fn set_opened(prj: &mut Project, strip: &str, ids: &[u64], opened: bool) -> Result<(), String> {
