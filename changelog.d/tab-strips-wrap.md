@@ -1,0 +1,1 @@
+- **Tabs in a narrow pane:** tabs and filters that do not fit the width of a pane begin the next row. They were cut off without a scroll bar, such as *All* in the wiring checklist.

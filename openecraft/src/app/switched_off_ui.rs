@@ -7,7 +7,7 @@ impl App {
     /// Shows the switched-off page `id` in a window; the page worked in stays.
     pub(super) fn open_switched_off_page(&mut self, id: u64) {
         let prj = &self.session.prj;
-        self.switched_off_ui.page = OffPage::open(prj, prj.generation(), id, &self.editor);
+        self.switched_off_ui.page = OffPage::open(prj, prj.generation(), id, &self.editor).map(Box::new);
     }
 
     pub(super) fn switched_off_windows(&mut self, ctx: &egui::Context) {
