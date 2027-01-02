@@ -262,7 +262,7 @@ impl Project {
         missing.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| natural_cmp(&a.1, &b.1)));
         for (aspect, identifier) in missing {
             let id = self.new_id();
-            self.structures.segments.push(StructureSegment { id, aspect, identifier, description: String::new(), defined: false, sort_key: String::new() });
+            self.structures.segments.push(StructureSegment::new(id, aspect, identifier));
         }
         self.structures.sort();
         let rekeyed = self.numbering.key_by_ids(&self.structures);

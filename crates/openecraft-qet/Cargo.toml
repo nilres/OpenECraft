@@ -1,0 +1,13 @@
+[package]
+name = "openecraft-qet"
+version.workspace = true
+edition = "2021"
+description = "QElectroTech import for openecraft-core: projects (.qet, .qetz) and elements (.elmt)"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+base64 = { workspace = true }
+openecraft-core = { path = "../openecraft-core" }
+openecraft-i18n = { path = "../openecraft-i18n" }
+openecraft-import = { path = "../openecraft-import" }
+serde_json = { workspace = true }

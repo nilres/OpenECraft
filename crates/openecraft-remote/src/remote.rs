@@ -1049,7 +1049,7 @@ impl Remote {
         match target {
             Target::Project => tr("the project data (page list, devices, settings)").into(),
             Target::Page(id) => match prj.pages.iter().find(|p| p.id == id) {
-                Some(p) => tr_fmt!("page {}", openecraft_core::structure::page_full_name(p)),
+                Some(p) => tr_fmt!("page {}", prj.page_full_name(p)),
                 None => tr_fmt!("page {}", id),
             },
         }

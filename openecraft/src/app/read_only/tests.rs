@@ -319,7 +319,7 @@ fn filling_many_rows_leaves_out_the_kept_ones() {
     // Filled from the pane: one step, with what stayed told.
     let mut st = openecraft_panes::app::tables_ui::TablesUi { column: 2, replace: "Filled".into(), ..Default::default() };
     let steps = app.session.history.undo_steps();
-    let out = crate::app::test_steps::click(&ctx, "Fill", |ui| openecraft_panes::app::tables_ui::tables_pane(&mut app.session, &mut st, &sections, ui));
+    let out = crate::app::test_steps::click(&ctx, "Fill", |ui| openecraft_panes::app::tables_ui::tables_pane(&mut app.session, &app.plugins, &mut st, &sections, ui));
     assert!(out.notices.contains(&told), "{:?}", out.notices);
     assert_eq!(app.session.history.undo_steps(), steps + 1);
     let description = |tag: &str| app.session.prj.devices.get(tag).map_or("", |d| d.description.as_str());

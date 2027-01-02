@@ -323,7 +323,7 @@ fn scope_bar(session: &Session, st: &mut LanguagesUi, ui: &mut egui::Ui) -> Scop
         ui.add(egui::TextEdit::singleline(&mut st.pages).hint_text(tr("all, or e.g. 1-3, 5")).desired_width(120.0));
         if let Some(page) = session.prj.pages.get(session.page) {
             if ui.button(tr("This page")).clicked() {
-                st.pages = openecraft_core::structure::page_full_name(page);
+                st.pages = session.prj.page_full_name(page);
             }
         }
         ui.label(tr("Working section"));
