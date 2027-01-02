@@ -10,6 +10,7 @@ use crate::symbols::Func;
 
 pub mod area_parts;
 pub mod areas;
+pub mod distributed;
 pub mod own_parts;
 
 /// A terminal of a strip as placed in the schematic.
@@ -1486,6 +1487,7 @@ pub fn level_findings(prj: &Project, strip: &str) -> Vec<(String, Vec<u64>)> {
         }
     }
     v.extend(areas::findings(prj, strip));
+    v.extend(distributed::findings(prj, strip));
     v
 }
 
