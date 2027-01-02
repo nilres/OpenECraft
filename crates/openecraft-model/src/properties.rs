@@ -2410,6 +2410,54 @@ pub fn keys_of<'a>(prj: &'a Project, obj: &Object, relevant: bool, filled: bool)
     out
 }
 
+/// A property several objects have in common ([`shared`]).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Shared<'a> {
+    pub key: String,
+    pub def: &'a PropDef,
+    /// The value of its own each of them has, as stored (empty: none has one); `None` where they differ.
+    pub own: Option<String>,
+    /// One of them has a value of its own.
+    pub any: bool,
+    /// The value in effect, an inherited one too, as shown; `None` where it differs.
+    pub shown: Option<String>,
+}
+
+/// The properties that name one object or its place, so that several never get the same value.
+const NAMING: [&str; 10] = [
+    "function.label",
+    "function.cable_core",
+    "function.plc_address",
+    "function.plc_symbol",
+    "terminal.number",
+    "terminal.level",
+    "plc.address",
+    "plc.symbolic",
+    "plc.channel",
+    "plc.channel_designation",
+];
+
+/// The properties all of `objects` have and that can be changed there, in the order of the definitions. Lists and what
+/// names one object ([`NAMING`]) are left out.
+pub fn shared<'a>(prj: &'a Project, objects: &[Object]) -> Vec<Shared<'a>> {
+    let Some((first, rest)) = objects.split_first() else { return Vec::new() };
+    let _kept = keep_device_symbols(prj);
+    let fits = |d: &PropDef| d.class != ObjectClass::Part && !d.setting && !d.is_list() && d.editable() && (d.field || d.allows(OverrideLevel::Object)) && !NAMING.contains(&d.key.as_str());
+    let mut keys: Vec<(String, &PropDef)> = keys_of(prj, first, true, false).into_iter().filter(|(_, d)| fits(d)).collect();
+    for o in rest {
+        let has: std::collections::HashSet<String> = keys_of(prj, o, true, false).into_iter().map(|(k, _)| k).collect();
+        keys.retain(|(k, _)| has.contains(k));
+    }
+    let same = |values: &[String]| values.iter().all(|v| *v == values[0]).then(|| values[0].clone());
+    keys.into_iter()
+        .map(|(key, def)| {
+            let values: Vec<String> = objects.iter().map(|o| get(prj, o, &key)).collect();
+            let own = if def.field { values.clone() } else { objects.iter().map(|o| stored(prj, o, &key).unwrap_or_default().into_owned()).collect() };
+            Shared { any: own.iter().any(|v| !v.is_empty()), own: same(&own), shown: same(&values).map(|v| def.format(&v)), key, def }
+        })
+        .collect()
+}
+
 /// Stored values of the object whose keys are not defined (e.g. from a library
 /// that was removed).
 pub fn undefined_values(prj: &Project, obj: &Object) -> Vec<(String, String)> {

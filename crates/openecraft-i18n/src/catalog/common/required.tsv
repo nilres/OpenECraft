@@ -377,6 +377,7 @@ Graphics	Grafik	Graphiques	Gráficos
 Grid	Raster	Grille	Cuadrícula
 Grid operator	Netzbetreiber	Gestionnaire de réseau	Distribuidora
 Group	Gruppe	Groupe	Grupo
+Group by	Gruppieren nach	Grouper par	Agrupar por
 Group the pages by structure	Seiten nach Struktur gruppieren	Grouper les pages par structure	Agrupar las páginas por estructura
 Groups	Gruppen	Groupes	Grupos
 Harness	Kabelbaum	Faisceau	Mazo
@@ -596,6 +597,7 @@ Never	Nie	Jamais	Nunca
 New	Neu	Nouveau	Nuevo
 New accessory list	Neue Zubehörliste	Nouvelle liste d'accessoires	Nueva lista de accesorios
 New group	Neue Gruppe	Nouveau groupe	Nuevo grupo
+New identifier	Neues Kennzeichen	Nouvel identificateur	Nuevo identificador
 New installation	Neuanlage	Installation neuve	Instalación nueva
 New name	Neuer Name	Nouveau nom	Nuevo nombre
 New part number	Neue Artikelnummer	Nouveau numéro d'article	Nuevo número de artículo
@@ -640,6 +642,7 @@ No observer {}	Kein Beobachter {}	Aucun observateur {}	Ningún observador {}
 No page named {}	Keine Seite mit dem Namen {}	Aucune page nommée {}	No hay ninguna página llamada {}
 No page with id {}	Keine Seite mit der ID {}	Aucune page avec l'ID {}	No hay ninguna página con el ID {}
 No page {}	Keine Seite {}	Aucune page {}	No hay página {}
+No part reference {} on device {}	Keine Artikelreferenz {} am Gerät {}	Aucune référence d'article {} sur l'appareil {}	No hay referencia de artículo {} en el dispositivo {}
 No part {}	Kein Artikel {}	Pas d'article {}	No hay artículo {}
 No part {} in the project	Kein Artikel {} im Projekt	Pas d'article {} dans le projet	No hay ningún artículo {} en el proyecto
 No parts found	Keine Artikel gefunden	Aucun article trouvé	No se encontraron artículos
@@ -675,6 +678,7 @@ No terminal strip {}	Keine Klemmleiste {}	Aucun bornier {}	Ninguna regleta {}
 No terminal {} on strip {}	Keine Klemme {} auf Leiste {}	Aucune borne {} sur le bornier {}	Ningún borne {} en la regleta {}
 No title block named {}	Kein Schriftfeld namens {}	Aucun cartouche nommé {}	No hay ningún cajetín llamado {}
 No title block of the project named {}	Kein Schriftfeld des Projekts namens {}	Aucun cartouche du projet nommé {}	No hay ningún cajetín del proyecto llamado {}
+No update scheme {}	Kein Aktualisierungsschema {}	Aucun schéma de mise à jour {}	Ningún esquema de actualización {}
 No user defined property {}	Keine benutzerdefinierte Eigenschaft {}	Aucune propriété utilisateur {}	No hay propiedad de usuario {}
 No wire with id {}	Keine Verbindung mit der ID {}	Aucun fil avec l'ID {}	Ningún cable con el ID {}
 No workspace named {}	Kein Arbeitsbereich namens {}	Aucun espace de travail nommé {}	No hay ningún espacio de trabajo llamado {}
@@ -718,6 +722,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Ein	Activé	Activado
 On the head station	Auf der Kopfstation	Sur la station de tête	En la estación de cabecera
 Only rows containing this text	Nur Zeilen mit diesem Text	Seulement les lignes contenant ce texte	Solo filas que contienen este texto
+Only the boxes this update scheme takes	Nur die Kästen, die dieses Aktualisierungsschema nimmt	Seulement les boîtes que prend ce schéma de mise à jour	Solo las cajas que toma este esquema de actualización
 Only web and e-mail addresses (http, https, mailto) are links	Nur Web- und E-Mail-Adressen (http, https, mailto) sind Links	Seules les adresses web et e-mail (http, https, mailto) sont des liens	Solo las direcciones web y de correo (http, https, mailto) son enlaces
 Only {} connected	Nur {} angeschlossen	Seulement {} raccordé	Solo {} conectado
 Open	Offen	Ouvert	Pendiente
@@ -778,6 +783,7 @@ Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Seiten: Namen und Bere
 Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none	Paare von Anschlusspunkten, durch die der Strom fließt, z. B. 1:2 3:4 5:6 N:N' (ein direkter Energiezähler); leer: keine	Paires de points de connexion que le courant traverse, p. ex. 1:2 3:4 5:6 N:N' (un compteur d'énergie direct) ; vide : aucune	Pares de puntos de conexión por los que pasa la corriente, p. ej. 1:2 3:4 5:6 N:N' (un contador de energía directo); vacío: ninguno
 Panel layout	Schaltschrankaufbau	Implantation d'armoire	Diseño del armario
 Parameter {} has the wrong type	Parameter {} hat den falschen Typ	Le paramètre {} a un type incorrect	El parámetro {} tiene un tipo incorrecto
+Parameter {} must be {} (got {})	Parameter {} muss {} sein (erhalten: {})	Le paramètre {} doit être {} (reçu : {})	El parámetro {} debe ser {} (recibido: {})
 Parameters	Parameter	Paramètres	Parámetros
 Part	Artikel	Article	Artículo
 Part data	Artikeldaten	Données de l'article	Datos del artículo
@@ -822,6 +828,7 @@ Plugs	Stecker	Connecteurs	Conectores
 Polarity	Polarität	Polarité	Polaridad
 Poles	Pole	Pôles	Polos
 Ports	Ports	Ports	Puertos
+Pos	Pos	Pos	Pos
 Position	Position	Position	Posición
 Position switch, proximity sensor	Positionsschalter, Näherungssensor	Interrupteur de position, détecteur de proximité	Interruptor de posición, sensor de proximidad
 Position switches	Positionsschalter	Interrupteurs de position	Interruptores de posición
@@ -1241,6 +1248,7 @@ Unknown view: {}	Unbekannte Ansicht: {}	Vue inconnue : {}	Vista desconocida: {}
 Unplaced	Nicht platziert	Non placés	No colocados
 Unresolved placements ({})	Nicht aufgelöste Platzierungen ({})	Placements non résolus ({})	Colocaciones sin resolver ({})
 Update	Aktualisieren	Mettre à jour	Actualizar
+Update schemes of macros	Aktualisierungsschemata der Makros	Schémas de mise à jour des macros	Esquemas de actualización de macros
 Upload	Hochladen	Envoyer	Subir
 Uploading {}…	{} wird hochgeladen…	Envoi de {}…	Subiendo {}…
 Use	Nutzung	Usage	Uso

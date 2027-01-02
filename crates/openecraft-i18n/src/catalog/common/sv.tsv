@@ -319,6 +319,7 @@ Glare rating	Bländningsvärdering
 Graphics	Grafik
 Grid	Rutnät
 Group	Grupp
+Group by	Gruppera efter
 Group the pages by structure	Gruppera sidorna efter struktur
 Groups	Grupper
 Harness	Kabelstam
@@ -503,6 +504,7 @@ Never	Aldrig
 New	Ny
 New accessory list	Ny tillbehörslista
 New group	Ny grupp
+New identifier	Ny beteckning
 New installation	Ny installation
 New name	Nytt namn
 New part number	Nytt artikelnummer
@@ -567,6 +569,7 @@ No terminal strip {}	Ingen plintrad {}
 No terminal {} on strip {}	Ingen plint {} på plintraden {}
 No title block named {}	Ingen namnruta med namnet {}
 No title block of the project named {}	Ingen namnruta i projektet med namnet {}
+No update scheme {}	Inget uppdateringsschema {}
 No user defined property {}	Ingen användardefinierad egenskap {}
 No wire with id {}	Ingen ledning med ID {}
 No workspace named {}	Ingen arbetsyta med namnet {}
@@ -602,6 +605,7 @@ Off	Av
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Äldre versioner av OpenECraft, även kollegors, kan inte öppna det konverterade projektet.
 On	På
 Only rows containing this text	Endast rader som innehåller den här texten
+Only the boxes this update scheme takes	Endast de rutor som detta uppdateringsschema tar
 Only web and e-mail addresses (http, https, mailto) are links	Endast webb- och e-postadresser (http, https, mailto) är länkar
 Only {} connected	Endast {} ansluten
 Open	Öppen
@@ -698,6 +702,7 @@ Plugs	Kontaktdon
 Polarity	Polaritet
 Poles	Poler
 Ports	Portar
+Pos	Pos
 Position	Position
 Position switch, proximity sensor	Lägesbrytare, närhetsgivare
 Position switches	Lägesbrytare
@@ -1052,6 +1057,7 @@ Unknown symbol: {}	Okänd symbol: {}
 Unknown view: {}	Okänd vy: {}
 Unplaced	Oplacerade
 Update	Uppdatera
+Update schemes of macros	Uppdateringsscheman för makron
 Upload	Ladda upp
 Uploading {}…	Laddar upp {}…
 Use	Användning
