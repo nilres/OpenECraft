@@ -386,8 +386,8 @@ La ordenación cambia la vista, no los datos del proyecto.
 
 **Edición en tablas** (*Datos de proyecto › Editar en tabla…*): dispositivos
 (identificador, texto de función, descripción, artículo), conexiones (número de hilo,
-color, sección, cable, conductor), bornes (regleta, número, texto de función), los artículos del proyecto (textos, números, precio,
-valores eléctricos, tamaño, peso) y el informe de inspección y ensayo (los resultados, una fila por circuito; sus datos y la
+color, sección, cable, conductor), bornes (regleta, número, texto de función) y el
+informe de inspección y ensayo (los resultados, una fila por circuito; sus datos y la
 inspección visual, una fila por valor) como
 filas; filtrar, editar las celdas en su sitio, rellenar una
 columna o buscar y reemplazar en las filas filtradas; exportación / importación CSV para
@@ -395,6 +395,7 @@ cambios en una hoja de cálculo (filas por clave, solo se aplican las celdas cam
 las filas añadidas sin clave no se aplican y se nombran);
 las filas de páginas liberadas quedan sin cambios. Renombrar un dispositivo se lleva
 consigo sus datos de regleta, de conector y de tarjeta de PLC.
+Los artículos del proyecto son una tabla propia: textos, números, precio, valores eléctricos, tamaño y peso.
 El viaje de ida y vuelta funciona también con archivos **Excel** (`.xlsx`: exportar,
 cambiar, importar), y sin el editor: `table_get --table devices --path devices.xlsx`
 escribe una tabla, `table_import` aplica el archivo cambiado (CSV o Excel, reconocido por

@@ -396,8 +396,7 @@ zeichnen nur sichtbare Zeilen. Die Sortierung ändert die Ansicht, nicht die Pro
 **Bearbeiten in Tabellen** (*Projektdaten › In Tabelle bearbeiten…*): Betriebsmittel
 (Kennzeichen, Funktionstext,
 Beschreibung, Artikel), Verbindungen (Verbindungsnummer, Farbe, Querschnitt, Kabel, Ader),
-Klemmen (Leiste, Nummer, Funktionstext), die Projektartikel (Texte, Nummern, Preis, elektrische
-Werte, Größe, Gewicht) und das Prüfprotokoll (die
+Klemmen (Leiste, Nummer, Funktionstext) und das Prüfprotokoll (die
 Ergebnisse, eine Zeile je Stromkreis; seine Daten und die Besichtigung, eine Zeile je
 Wert) als
 Zeilen; filtern, Zellen direkt bearbeiten, eine
@@ -408,6 +407,7 @@ hinzugefügte Zeilen ohne Schlüssel werden nicht übernommen und genannt);
 Zeilen auf freigegebenen Seiten
 bleiben unverändert. Das Umbenennen eines Betriebsmittels nimmt seine Leisten-, Stecker-
 und SPS-Kartendaten mit.
+Die Projektartikel sind eine eigene Tabelle: Texte, Nummern, Preis, elektrische Werte, Größe und Gewicht.
 Der Hin- und Rückweg funktioniert auch mit **Excel**-Dateien (`.xlsx`: exportieren,
 ändern, importieren) und ohne den Editor: `table_get --table devices --path devices.xlsx`
 schreibt eine Tabelle, `table_import` übernimmt die geänderte Datei (CSV oder Excel, am
