@@ -501,6 +501,15 @@ main ou déjà présent (`left_out` liste l'élément). Ses vis restent dans la 
 le plan d'implantation montre toujours ses trous et découpes, et les contrôles comptent
 toujours leurs distances.
 
+La surface donne la valeur de départ : *Fait par la machine* sous *Stratégie d'usinage* du
+volet *Usinage* (`machining_strategy by_hand=side_panel,bottom`) a la plaque de montage, la
+porte, la paroi latérale, la paroi arrière, le toit, le fond, la séparation, le cadre pivotant
+et la barrière, d'abord tous faits par la machine. Le réglage propre à l'élément l'emporte, et
+*Comme sa surface* (`machining_preset=true`) le retire. Les perçages des rails et des goulottes
+sont répartis régulièrement entre les deux extrémités. Comptés depuis un côté du projet
+(`horizontal_from=left` ou `right`, `vertical_from=top` ou `bottom`), ils gardent l'écart
+complet depuis cette extrémité.
+
 Un rail de montage est toujours vissé ou riveté (*Fixation* dans ses propriétés : trou
 taraudé, trou de passage avec écrou, écrou à sertir, rivet aveugle ou goujon soudé ;
 `set_panel_item fastening=rivet`) : ses points de fixation se trouvent dans les trous
@@ -582,6 +591,11 @@ le calque des filetages (`thread_circle`). `file_name` accepte `{project}`, `{en
 `csv`), qui écrit chaque tôle avec un perçage ou une découpe dans un fichier ZIP. Les angles
 arrondis des découpes et les extrémités des trous oblongs sont des arcs en DXF et DWG.
 
+`nc_zip` et les programmes (`cnc_programs`) prennent aussi une sélection : `faces=door,left`
+pour quelques tôles et `items=-K1,-K2` (repères ou identifiants) pour les seuls perçages et
+découpes de quelques éléments, d'une armoire ou de tout le projet. Les barres de cuivre ne font
+partie d'aucune sélection.
+
 Un perçage sans foret ou poinçon de sa taille est fraisé ou grignoté, ou laissé au travail
 manuel. La stratégie peut prendre à la place l'outil plus petit ou plus grand suivant
 (`machining_strategy next_tool=bigger next_limit=0.3`), mais pas pour l'avant-trou d'un filetage
@@ -646,7 +660,9 @@ le tableau ce qui n'est pas fait comme dessiné, avec la raison. La machine d'un
 tableau. *Stratégie d'usinage* a les réglages de `machining_strategy`, *Machines et outils* les machines
 avec leurs outils, leurs exceptions, leur format de programme et leurs noms ; une machine modifiée est
 enregistrée avec *Appliquer*, en une seule étape d'annulation. L'icône d'une ligne enregistre son
-programme, *Enregistrer les programmes…* tous dans un fichier ZIP (l'export `cnc_programs`), et
+programme, *Enregistrer les programmes…* tous dans un fichier ZIP (l'export `cnc_programs`),
+*Enregistrer les faces cochées…* ceux des lignes cochées, *Enregistrer les éléments sélectionnés…* des
+programmes avec seulement les éléments sélectionnés dans l'implantation, et
 *Transmettre comme ordre* les enregistre comme ordre de fabrication.
 
 ## Câblage virtuel et taux de remplissage des goulottes

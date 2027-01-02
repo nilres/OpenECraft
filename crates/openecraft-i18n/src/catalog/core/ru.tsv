@@ -740,6 +740,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Эвакуационный путь {}: {} lx в самой тёмной точке его средней полосы в аварийном режиме, требуется {} lx
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Эвакуационный путь {}: {} m его лежат вне помещений его уровня или в мебели и не рассчитываются
 Estimated	Оценено
+Evenly spaced	Равномерно
 Every page and all data of the project	Все листы и все данные проекта
 Every page but the report pages; the report blocks stay to generate them again	Все листы, кроме листов отчётов; блоки отчётов остаются, чтобы сформировать их заново
 Every wire of the list was exported already and has not changed since	Каждый провод списка уже экспортирован и с тех пор не изменился
@@ -1219,6 +1220,7 @@ Machine number	Номер машины
 Macro {} comes from standard {}, further down the list than {}	Макрос {} взят из стандарта {}, ниже по списку, чем {}
 Macro {} has no variant {}	У макроса {} нет варианта {}
 Macro {} has version {} and version {} (page {})	Макрос {} имеет версию {} и версию {} (страница {})
+Macro {}: a macro of several pages cannot have parameters or components	Макрос {}: макрос из нескольких листов не может иметь параметров или компонентов
 Macro {}: the macro changed since this box was placed. Update the box first	Макрос {}: макрос изменился после размещения этой рамки. Сначала обновите рамку
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Макрос {}: в проекте больше нет макроса, из которого была размещена эта рамка. Сначала обновите рамку
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Макрос {}: в проекте больше нет макроса, из которого была размещена эта рамка. Обновление рамки начертит вместо него макрос стандарта {}
@@ -2192,6 +2194,7 @@ Short circuit between {} and {}	Короткое замыкание между {
 Short circuit between {} and {} through {}	Короткое замыкание между {} и {} через {}
 Shut-off valve	Запорный клапан
 Side of the connection point designations	Сторона обозначений точек подключения
+Side panel	Боковая стенка
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Сигнал
 Signal and operating devices	Сигнальные устройства и органы управления
@@ -2331,6 +2334,9 @@ Suitable for drag chains	Для кабельных цепей
 Sum	Сумма
 Sun {} h a year, {} h where it shines longest	Солнце {} h в год, {} h там, где оно светит дольше всего
 Supplementary bonding	Дополнительное уравнивание потенциалов
+Supplementary field of the page's document kind (structure management)	Дополнительное поле вида документа листа (управление структурой)
+Supplementary field of the page's function (structure management)	Дополнительное поле функционального назначения листа (управление структурой)
+Supplementary field of the page's location (structure management)	Дополнительное поле места установки листа (управление структурой)
 Supplementary fields	Дополнительные поля
 Suppliers	Поставщики
 Supply and metering	Электроснабжение и учёт
@@ -2534,6 +2540,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Светильник мож�
 The machine cannot be read: {}	Не удаётся прочитать станок: {}
 The macro box has no items left	В рамке макроса не осталось элементов
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Макрос {} взят из стандарта {}: чтобы изменить макрос проекта, удалите его из стандарта или уберите стандарт из списка
+The macro {} holds several pages: it can only be inserted as pages	Макрос {} содержит несколько листов: его можно вставить только как листы
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Макрос {} изделия называется так же, как другой макрос в стандарте {}: обновление рамок макросов заменит его чертёж
 The maintenance factor is above 0 and at most 1	Коэффициент эксплуатации больше 0 и не более 1
 The matching key {} cannot be computed for {}: {}	Ключ сопоставления {} не удаётся вычислить для {}: {}
@@ -2641,6 +2648,7 @@ The section [mill_lift] has to lift the tool in a line before {x} and {y} and to
 The section [{}] needs the placeholders {}	Разделу [{}] нужны подстановки {}
 The section needs a name	Разделу нужно имя
 The segment {} has no length to split there	У сегмента {} там нет длины для разделения
+The selection has no hole or cutout to make	В выборе нет отверстий и вырезов для изготовления
 The separator of join stays its first argument	Разделитель join остаётся его первым аргументом
 The sides of the outline cross or touch each other	Стороны контура пересекаются или касаются друг друга
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Симуляция остановилась на {} с в шаге {}: схеме и программе ПЛК нужно слишком много вычислений. Задайте меньшее ожидание или более длинный цикл ПЛК

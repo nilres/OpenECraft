@@ -475,6 +475,7 @@ As all sheet metal faces	Kuten kaikki levypinnat
 As defined by the check	Tarkistuksen määrittämä
 As files beside the drawing	Tiedostoina piirustuksen vieressä
 As in the project	Kuten projektissa
+As its surface	Kuten sen pinta
 As set all year	Kuten asetettu koko vuoden
 As set for the device	Laitteen asetuksen mukaan
 As set for the project	Projektin asetuksen mukaan
@@ -890,6 +891,7 @@ Click the ends of the inner walls; every click starts the next one, ends near a 
 Click the first point	Napsauta ensimmäistä pistettä
 Click the next point	Napsauta seuraavaa pistettä
 Click the one that is to follow	Napsauta sitä, jonka on määrä seurata
+Click the point the macro is to hang on the cursor by · Esc or right click to cancel	Napsauta pistettä, josta makro riippuu osoittimessa · Esc tai oikea napsautus peruuttaa
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Napsauta pisteet, joiden kautta käyrä kulkee · kaksoisnapsautus, {} tai oikea napsautus päättää splinin · Esc lopettaa
 Click the route it is laid beside: it goes along when that one changes	Napsauta reittiä, jonka viereen se asetetaan: se kulkee mukana, kun kyseinen reitti muuttuu
 Click the two points to measure, then the position of the dimension line · Esc or right click to finish	Napsauta kaksi mitattavaa pistettä ja sitten mittaviivan sijainti · Esc tai oikea napsautus lopettaa
@@ -2103,6 +2105,8 @@ Holds the program at its next step until you resume it	Pysäyttää ohjelman seu
 Holds the time of the simulation; devices can still be operated	Pysäyttää simulaation ajan; laitteita voi edelleen käyttää
 Hole to sheet edge	Reiän etäisyys levyn reunasta
 Holes and cutouts by machine	Reiät ja aukot koneella
+Holes of horizontal rails and ducts counted from	Vaakasuorien kiskojen ja kourujen reiät lasketaan puolelta
+Holes of vertical rails and ducts counted from	Pystysuorien kiskojen ja kourujen reiät lasketaan puolelta
 Holes without a tool of their size	Reiät, joiden koolle ei ole työkalua
 Home	Aloitus
 Hook distance	Koukkujen väli
@@ -2251,6 +2255,7 @@ Insert without	Lisää ilman
 Insert {} pages	Lisää {} sivua
 Inserted as	Lisätään nimellä
 Inserted {}	Liitetty {}
+Insertion handle	Lisäyskahva
 Insertion point	Lisäyspiste
 Inserts a point in the middle of the segment	Lisää pisteen segmentin keskelle
 Inserts the copied pages after the current page (Ctrl+V in the page list): the copies get free page names and their devices new tags	Lisää kopioidut sivut nykyisen sivun jälkeen (Ctrl+V sivuluettelossa): kopiot saavat vapaat sivunimet ja niiden laitteet uudet laitetunnukset
@@ -2502,6 +2507,7 @@ Links between buildings	Rakennusten väliset yhteydet
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Linkittää magneettiventtiilit samanumeroiseen kelaan (-QM3 › -MB3) ja kopioi toimintotekstit
 List a warning per line instead of reconnecting moved devices	Listaa varoitus jokaisesta viivasta siirrettyjen laitteiden uudelleenkytkemisen sijaan
 List for	Luettelo:
+List only these pages	Luettele vain nämä sivut
 List projects	Luettele projektit
 Listening on {}	Kuuntelee osoitteessa {}
 Lists and turns only the pages of a working section; the page open is always listed	Luettelee ja selaa vain työosion sivut; avoin sivu on aina luettelossa
@@ -2569,6 +2575,7 @@ Macro boxes ({})	Makrolaatikot ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makro tallennettiin vain projektiin: se on kiinnitetty kohteeseen General, ja makrokirjastossa on toinen samanniminen
 Macro saved to the library	Makro tallennettiin kirjastoon
 Macro {} inserted as page {}	Makro {} lisätty sivuksi {}
+Macro {} inserted as {} pages, the first is {}	Makro {} lisätty {} sivuna, ensimmäinen on {}
 Macro {} saved	Makro {} tallennettu
 Macro, page or state	Makro, sivu tai tila
 Macros (JSON, EMA, EDZ)	Makrot (JSON, EMA, EDZ)
@@ -2577,6 +2584,8 @@ Macros inserted from now on are recorded as macro boxes.	Tästä lähtien lisät
 Macros not read ({})	Lukematta jääneet makrot ({})
 Macros placed on the pages (not printed)	Sivuille sijoitetut makrot (ei tulosteta)
 Macro…	Makro…
+Made by hand, as the machining strategy says: {}	Tehdään käsin, kuten koneistusstrategia sanoo: {}
+Made by machine	Tehdään koneella
 Made the pull request #{}	Luotiin pull request #{}
 Main earthing busbar	Päämaadoituskisko
 Main part of the device	Laitteen pääosa
@@ -3140,6 +3149,7 @@ Off: no triangle with the revision index, also where the revision style puts one
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Pois: säävuoden aikana kaihtimet ovat asetetulla tavalla tunteina, jolloin aurinko paistaa työtasolle, ja nostettuina muina aikoina. Päällä: ne pysyvät asetettuina koko vuoden
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Pois: kellot käyvät aikavyöhykkeellä, jolla tontin pituusaste sijaitsee. Päällä: kirjoitetaan, kuinka paljon ne ovat UTC:n edellä, kesäaika mukaan lukien
 Off: the colour of the revision style's mark, else the highlight colour	Pois: revisiotyylin merkinnän väri, muuten korostusväri
+Off: the holes and cutouts of these surfaces are left out of the drilling pattern and the programs, unless an item says otherwise	Pois: näiden pintojen reiät ja aukot jätetään pois porauskuviosta ja ohjelmista, ellei kohde sano muuta
 Offer it again	Tarjoa uudelleen
 Offset	Siirtymä
 Offset for every group	Siirtymä jokaiselle ryhmälle
@@ -3372,6 +3382,7 @@ Page numbers count	Sivunumerointi
 Page of the report block {}	Raporttilohkon {} sivu
 Page of the target	Kohteen sivu
 Page pictures	Sivukuvat
+Page preview	Sivujen esikatselu
 Page properties…	Sivun ominaisuudet…
 Page template {} saved	Sivumalli {} tallennettu
 Page templates (JSON) from another project	Sivumallit (JSON) toisesta projektista
@@ -3630,6 +3641,7 @@ Pressure: {} bar	Paine: {} bar
 Preview	Esikatselu
 Preview at {}	Esikatselu kohdassa {}
 Preview only. Applying replaces the manual positions of these core labels.	Vain esikatselu. Käyttöönotto korvaa näiden johdinmerkintöjen manuaaliset sijainnit.
+Preview these pages	Esikatsele näitä sivuja
 Preview translation	Esikatsele käännöstä
 Preview: {}	Esikatselu: {}
 Previous hash	Edellinen tiiviste
@@ -3656,6 +3668,7 @@ Program of the AI agent	Tekoälyagentin ohjelma
 Programs and AI agents	Ohjelmat ja tekoälyagentit
 Programs and AI agents and the check settings: {}	Ohjelmat, tekoälyagentit ja tarkistusasetukset: {}
 Programs in your own git settings (git config --global) are used	Omien Git-asetustesi (git config --global) ohjelmia käytetään
+Programs with only the holes and cutouts of the items selected in the panel layout, in one ZIP file	Ohjelmat, joissa on vain kaapin layoutissa valittujen kohteiden reiät ja aukot, yhdessä ZIP-tiedostossa
 Project (newer)	Projekti (uudempi)
 Project (stays unless chosen)	Projekti (säilyy, ellei valita)
 Project access	Projektin käyttöoikeudet
@@ -4175,11 +4188,13 @@ Save page as template…	Tallenna sivu mallina…
 Save programs…	Tallenna ohjelmat…
 Save removal list…	Tallenna poistoluettelo…
 Save scheme	Tallenna malli
+Save selected items…	Tallenna valitut kohteet…
 Save selected wires…	Tallenna valitut johdot…
 Save selection as macro…	Tallenna valinta makrona…
 Save shared projects to the project server automatically	Tallenna jaetut projektit projektipalvelimelle automaattisesti
 Save the box content as the macro in the library	Tallenna laatikon sisältö makrona kirjastoon
 Save this program	Tallenna tämä ohjelma
+Save ticked faces…	Tallenna rastitetut pinnat…
 Save to project server	Tallenna projektipalvelimelle
 Save to project server: {}	Tallenna projektipalvelimelle: {}
 Save to project server: {} – not available, keep working on a local copy	Tallennus projektipalvelimelle: {} – ei saatavilla, jatka työskentelyä paikallisella kopiolla
@@ -4301,6 +4316,7 @@ Select none	Poista valinnat
 Select objects on the page first	Valitse ensin kohteita sivulta
 Select on this page	Valitse tällä sivulla
 Select one object on the page	Valitse yksi objekti sivulta
+Select pages in the Pages pane with Ctrl+click or Shift+click, or choose Preview these pages in the menu of a page or group	Valitse sivuja Sivut-paneelissa Ctrl+napsautuksella tai Vaihto+napsautuksella tai valitse sivun tai ryhmän valikosta Esikatsele näitä sivuja
 Select part…	Valitse osa…
 Select same type	Valitse sama tyyppi
 Select same type in frame	Valitse sama tyyppi kehyksessä
@@ -4311,6 +4327,7 @@ Select wire	Valitse johdin
 Select wires on this page	Valitse johdot tällä sivulla
 Selected object	Valittu objekti
 Selected objects: {}	Valitut objektit: {}
+Selected pages: {}	Valitut sivut: {}
 Selected terminals ({})	Valitut riviliittimet ({})
 Selection ({})	Valinta ({})
 Selection: {}	Valinta: {}
@@ -4340,6 +4357,7 @@ Service fuse	Liittymäsulake
 Service space in front	Huoltotila edessä
 Session log	Istuntoloki
 Set base point	Aseta peruspiste
+Set by a click	Aseta napsauttamalla
 Set by hand	Aseta käsin
 Set for the project	Asetettu projektille
 Set length	Asetettu pituus
@@ -4365,6 +4383,7 @@ Settings › Parts database switches back to it.	Kohdassa Asetukset › Osatieto
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Asetukset ja sitten osio rivejä ohjelman jokaiselle vaiheelle. Aaltosulkeissa olevat nimet korvataan; isoilla kirjaimilla myös teksti tulee isoilla.
 Settings…	Asetukset…
 Several groups on one page: a group starts on a page only where this many of its rows, or all of them, fit; 0: the rows run on whatever their group	Useita ryhmiä yhdellä sivulla: ryhmä alkaa sivulla vain kohdassa, johon mahtuu vähintään näin monta sen riviä tai ne kaikki; 0: rivit jatkuvat ryhmästä riippumatta
+Several pages marked in the page list become one macro	Useat sivuluettelossa merkityt sivut muodostavat yhden makron
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Osoittimen alla on useita ikkunoita: napsauta sitä, johon objektit pudotetaan, ja vedä ne uudelleen.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Osoittimen alla on useita ikkunoita: napsauta sitä, johon sivu pudotetaan, ja vedä sivu uudelleen.
 Shade every second row	Varjosta joka toinen rivi
@@ -4393,6 +4412,7 @@ Show a branch first	Näytä ensin haara
 Show a row of buttons for the view settings at the top of the 3D view	Näytä näkymäasetusten painikerivi 3D-näkymän yläreunassa
 Show all duct covers	Näytä kaikki johtokourujen kannet
 Show all enclosures side by side at their places in the room	Näytä kaikki kotelot vierekkäin paikoillaan huoneessa
+Show all pages	Näytä kaikki sivut
 Show all sections	Näytä kaikki osiot
 Show and equip this face	Näytä ja kalusta tämä pinta
 Show as list	Näytä luettelona
@@ -4548,6 +4568,7 @@ Slat distance	Lamellien väli
 Slat width	Lamellien leveys
 Slot depth	Uran syvyys
 Slots	Korttipaikat
+Small pictures of the pages selected in the Pages pane; a double click opens one	Pienet kuvat Sivut-paneelissa valituista sivuista; kaksoisnapsautus avaa sivun
 Small points	Pienet pisteet
 Smallest	Pienin
 Smallest and largest value as min..max, either side may be left out; a quantity in SI units (W, V, m, …)	Pienin ja suurin arvo muodossa min..max, kumpi tahansa puoli voidaan jättää pois; suure SI-yksiköissä (W, V, m, …)
@@ -4802,6 +4823,7 @@ Taken over: {} mounting plates and planes, {} items changed	Käyttöön otettuja
 Takes over the layers of a settings scheme, e.g. exported from another project	Ottaa käyttöön asetusskeeman tasot, esim. toisesta projektista viedyn
 Takes the comments as function texts (matched by address)	Ottaa kommentit toimintoteksteiksi (kohdistetaan osoitteen mukaan)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Ottaa tämän laitteen kaikkien toimintojen liitäntäpisteiden merkinnät sen osien toimintomalleista
+Takes the item's own setting off: made as the machining strategy says of its surface	Poistaa kohteen oman asetuksen: tehdään niin kuin koneistusstrategia sanoo sen pinnasta
 Takes the journal's value wherever it can be taken	Ottaa toimintolokin arvon käyttöön kaikkialla, missä se on mahdollista
 Takes the journal's values chosen as one step that can be undone and keeps the files' values of the others	Ottaa valitut toimintolokin arvot käyttöön yhtenä kumottavana askeleena ja säilyttää muiden osalta tiedostojen arvot
 Takes the parts of their own off these terminals	Poistaa näiltä riviliittimiltä niiden omat osat
@@ -5187,6 +5209,7 @@ The plugin of wiring is switched off	Johdotuksen laajennus on poistettu käytös
 The plugin {} is switched off	Lisäosa {} on poistettu käytöstä
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Aiemmista istunnoista säilytettyjä laajennuksia ei voitu lukea. Ne jätetään ennalleen; nyt tiedostosta ladatut laajennukset ovat vain tätä istuntoa varten.
 The plugins of the last session are still being read. Try again in a moment.	Viime istunnon laajennuksia luetaan vielä. Yritä hetken kuluttua uudelleen.
+The point of the page the macro hangs on the cursor by when it is inserted	Sivun piste, josta makro riippuu osoittimessa lisättäessä
 The point the handle is on; choosing one moves the item there	Piste, jolla tartuntapiste on; valinta siirtää osan siihen
 The point the item is held by when it is moved or mounted	Piste, josta osaa pidetään kiinni siirrettäessä tai asennettaessa
 The point's coordinates in the coordinate reference system	Pisteen koordinaatit koordinaattijärjestelmässä
@@ -6026,6 +6049,7 @@ wires and graphics changed by hand ({})	käsin muutetut johdot ja grafiikat ({})
 with bus cables	väyläkaapeleineen
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y peruspisteestä · @dx dy tai @pituus<kulma viimeisestä pisteestä · !x y sivulla (aina mm, myös ruudukon yksiköissä; astetta vastapäivään) · Enter tyhjässä kentässä päättää muodon
+x {} mm, y {} mm	x {} mm, y {} mm
 x {} mm, z {} mm	x {} mm, z {} mm
 x {}, z {}	x {}, z {}
 {rung} in the text is the number of the rung.	{rung} tekstissä on askelman numero.
@@ -6490,6 +6514,7 @@ x {}, z {}	x {}, z {}
 ➕ Image	➕ Kuva
 ➕ Insert (click into the page)	➕ Lisää (napsauta sivua)
 ➕ Insert as new page	➕ Lisää uutena sivuna
+➕ Insert as new pages	➕ Lisää uusina sivuina
 ➕ Label	➕ Merkintä
 ➕ Line	➕ Viiva
 ➕ Place property	➕ Sijoita ominaisuus

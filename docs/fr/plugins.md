@@ -652,7 +652,7 @@ requête ne suit.
 Une commande qui répond par une erreur laisse le projet inchangé, dans l'éditeur et le
 serveur MCP aussi.
 
-Les identifiants de structure sont sous forme de texte dans `project.structures` (`entries` par aspect, comme dans un fichier modèle de structure), sans les identifiants cachés de leurs niveaux. L'hôte reporte les identifiants sur le projet que renvoie une commande, par aspect et identifiant ; un projet renvoyé avec des lignes `segments` fonctionne aussi. Une entrée peut avoir une `sort_key`, la place manuelle de l'identifiant parmi ceux de son niveau (`move_structure`) : facultative, en caractères base 62 (`0-9A-Za-z`) ne finissant pas par `0`, comparée dans le simple ordre des octets (`"10"` vient avant `"2"`) ; les identifiants avec une clé viennent avant ceux sans clé, qui suivent par texte, et un niveau dont une clé enfreint ces règles reçoit de nouvelles clés à son prochain déplacement. Un plugin qui omet les clés garde l'ordre qu'avait l'hôte. Une entrée peut aussi avoir un `supplement`, le champ supplémentaire à côté de la description ; absent ou vide, il reste celui de l'hôte. `API_VERSION` reste inchangé.
+Les identifiants de structure sont sous forme de texte dans `project.structures` (`entries` par aspect, comme dans un fichier modèle de structure), sans les identifiants cachés de leurs niveaux. L'hôte reporte les identifiants sur le projet que renvoie une commande, par aspect et identifiant ; un projet renvoyé avec des lignes `segments` fonctionne aussi. Une entrée peut avoir une `sort_key`, la place manuelle de l'identifiant parmi ceux de son niveau (`move_structure`) : facultative, en caractères base 62 (`0-9A-Za-z`) ne finissant pas par `0`, comparée dans le simple ordre des octets (`"10"` vient avant `"2"`) ; les identifiants avec une clé viennent avant ceux sans clé, qui suivent par texte, et un niveau dont une clé enfreint ces règles reçoit de nouvelles clés à son prochain déplacement. Un plugin qui omet les clés garde l'ordre qu'avait l'hôte. Une entrée peut aussi avoir un `supplement`, le champ supplémentaire à côté de la description ; absent ou vide, il reste celui de l'hôte. Il en va de même des codes d'un aspect de page (`page_aspects[].entries[]`). `API_VERSION` reste inchangé.
 
 Les appareils et les câbles sont nommés par leurs repères dans le projet que reçoit un plugin : un symbole, un fil, une définition de liaison ou de câble, une enveloppe, un élément de montage, une extrémité de faisceau, un accessoire de câble ou une table annexe contient le repère de son appareil ou de son câble (un point de connexion `tag:pin`), et les tables `devices`, `strips`, `plugs` et `plc_cards`, les poses des cheminements et les liaisons fluides sont indexées par repère. La forme par identifiant dans laquelle les fichiers de projet les enregistrent depuis le format 2026.12.27 (`{"id": 17}`, `~17`) n'atteint jamais un plugin ; les identifiants cachés restent dans `device_ids`. L'hôte lie les textes du projet que renvoie une commande aux appareils et câbles de ces repères. `API_VERSION` reste la même.
 
@@ -1442,7 +1442,11 @@ choisit la macro, qui peut être omise quand la bibliothèque n'en contient qu'u
 comme lors de son placement dans l'éditeur ; une macro d'une page entière est insérée comme nouvelle
 page après `page` (`page` de la réponse). `make_macro` renvoie la macro d'éléments d'une
 page (`ids`) ou de la page entière avec les définitions de symboles, appareils, câbles et
-articles qu'elle utilise, sans modifier le projet.
+articles qu'elle utilise, sans modifier le projet. `handle_x` et `handle_y` (mm sur cette page, les deux ou aucun) définissent sa poignée
+d'insertion, le point placé en `x` / `y` ; la macro la garde dans `clip.anchor`, absent sans poignée. `pages` (noms de pages séparés par des
+virgules, pas avec `ids`) fait une macro de `page` et de ces pages : son `kind` est `Pages`, et `pages` contient les suivantes (`clip`,
+`page_description`, `representation`), dont les données de projet sont dans le `clip` de la première. `insert_macro` les insère toutes et
+les nomme dans `pages`, sans boîte de macro.
 
 Une macro peut contenir plusieurs types de représentation (`representations`) :
 multifilaire (ses propres éléments si `representation` ne nomme pas un autre type),

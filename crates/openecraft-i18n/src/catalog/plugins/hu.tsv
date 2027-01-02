@@ -91,6 +91,7 @@ Also the terminal parts that do not fit, with the reason	A nem illő sorkapocs-a
 Also what inactive project options switch off; these hits name their option	Az is, amit az inaktív projektopciók kikapcsolnak; ezek a találatok megnevezik az opciójukat
 Altitude of the site in m	A telepítési hely tengerszint feletti magassága m-ben
 Ambient temperature of the conductors in °C	A vezetők környezeti hőmérséklete °C-ban
+An insertion handle has both handle_x and handle_y and is for a macro of items of a page	A beszúrási fogópontnak handle_x és handle_y értéke is van, és egy oldal elemeiből álló makróhoz való
 An object without a value of its own takes the value of the innermost region that contains it and has one	A saját érték nélküli objektum az őt tartalmazó legbelső olyan tartomány értékét kapja, amelynek van értéke
 An outline is the shape and the size of the cutout	A körvonal a kivágás alakja és mérete
 An outline needs {} points at least	A körvonalhoz legalább {} pont szükséges
@@ -515,6 +516,7 @@ Functional assignment filter (==)	Funkcionálishozzárendelés-szűrő (==)
 Functions with an adopted tag keep it instead of adopting that of their new neighbour	Az átvett jelölésű funkciók megtartják azt, és nem veszik át az új szomszédjukét
 Furniture: its id as list_lighting shows it	Bútor: azonosítója, ahogy a list_lighting mutatja
 Further device tags of the loop, separated by commas or blanks	A kör további készülékazonosítói vesszővel vagy szóközzel elválasztva
+Further pages for a macro of several pages, in the order they are inserted after page: page names separated by commas (not with ids)	További oldalak egy több oldalas makróhoz, a page utáni beszúrás sorrendjében: oldalnevek vesszővel elválasztva (ids nélkül)
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Az export további paraméterei név=érték formában, vesszővel elválasztva (lásd list_exports), pl. harness=-WH1
 Fuse overview	Biztosítékáttekintés
 Gap between devices side by side	Egymás melletti készülékek közötti távolság
@@ -532,6 +534,7 @@ Give a macro or the name of one the project has	Adjon meg egy makrót vagy a pro
 Give connections, pages or devices, not several of them	Összeköttetéseket, oldalakat vagy eszközöket adjon meg, ne többet közülük
 Give either a page or a building and a level	Adjon meg egy oldalt, vagy egy épületet és egy szintet
 Give either before or steps	Vagy a before, vagy a steps értéket adja meg
+Give either ids or pages: a macro of several pages holds them whole	Adja meg az ids vagy a pages értékét: a több oldalas makró teljes oldalakat tartalmaz
 Give either view or definition	Adja meg vagy a view, vagy a definition paramétert
 Give items to add or to release	Adja meg a felveendő vagy elengedendő elemeket
 Give only one of {}	Csak egyet adjon meg ezek közül: {}
@@ -647,6 +650,8 @@ In the middle of the free space there, between its neighbours, else on its rail 
 Inner height in mm (0 = no limit)	Belső magasság mm-ben (0 = korlátlan)
 Inner radius as a multiple of the thickness	Belső sugár a vastagság többszöröseként
 Inner width in mm (0 = no limit)	Belső szélesség mm-ben (0 = korlátlan)
+Insertion handle, the point of the page that comes to x and y when the macro is inserted: x in mm (default: the top left corner of the items)	Beszúrási fogópont, az oldal azon pontja, amely a makró beszúrásakor az x és y helyre kerül: x mm-ben (alapértelmezés: az elemek bal felső sarka)
+Insertion handle: y in mm, downwards	Beszúrási fogópont: y mm-ben, lefelé
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	3D-makrót szúr be szerelvényként: a horgonyzott elemeket a helyükre, a többit a felületen lévő x / y ponthoz képest
 Inserts a native macro with its symbol definitions: on a page as a macro box, or as a new page after it if it holds a whole page	Natív makrót szúr be a szimbólumdefinícióival: egy oldalra makródobozként, vagy új oldalként utána, ha teljes oldalt tartalmaz
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Installációs terv: a megjelenített készülékazonosító-aspektusok vesszővel elválasztva (assignment, function, installation, location, other, product vagy ==, =, ++, +, #, -); all: a teljes azonosító
@@ -1132,7 +1137,7 @@ Only the area around the items, in the middle	Csak az elemek körüli terület, 
 Only the blocks of this report, e.g. terminal_diagram	Csak e kimutatás blokkjai, pl. terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Csak ennek a struktúrának és az alatta lévőknek a készülékei, pl. =A1, +L1 vagy =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Csak a későbbi számozásra beillesztett készülékek (-K1?); az összes többi megtartja az azonosítóját
-Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Csak egy aspektus azonosítóinak van kiegészítő mezője, egy oldalaspektus kódjainak nincs
+Only the holes and cutouts of these items, separated by commas: device tags or item ids (default: all)	Csak ezeknek az elemeknek a furatai és kivágásai, vesszővel elválasztva: készülékjelölések vagy elemazonosítók (alapértelmezés: mind)
 Only the items of this kind, e.g. part, symbol or title_block	Csak az ilyen fajtájú elemek, pl. part, symbol vagy title_block
 Only the items whose number starts with these segments, e.g. 1.10	Csak azok az elemek, amelyek száma ezekkel a szegmensekkel kezdődik, pl. 1.10
 Only the objects of this work area	Csak ennek a munkaterületnek az objektumai
@@ -1143,6 +1148,7 @@ Only the settings that come from this level: default, company, workstation, user
 Only the symbols of this device or the cable definitions of this cable (its tag)	Csak ennek az eszköznek a szimbólumai vagy ennek a kábelnek a kábeldefiníciói (a jelölése)
 Only the texts of this symbol, wire or cable definition line	Csak ennek a szimbólumnak, vezetéknek vagy kábeldefiníciós vonalnak a szövegei
 Only these devices (tags separated by commas)	Csak ezek a készülékek (vesszővel elválasztott azonosítók)
+Only these faces, separated by commas: plate, door, left, right, rear, roof or bottom; door_left, door_right, plane1, plane2, ... for single sheets (default: all)	Csak ezek a felületek, vesszővel elválasztva: plate, door, left, right, rear, roof, bottom; door_left, door_right, plane1, plane2, ... az egyes lemezekhez (alapértelmezés: mind)
 Only these identifying letters (separated by commas, e.g. K,Q)	Csak ezek a kódbetűk (vesszővel elválasztva, pl. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Csak ezek az elemek, <kind>:<key> alakban, vesszővel elválasztva (a válaszban felsorolt nevek). Az uncertain jelölésű elem csak akkor kerül elküldésre, ha itt szerepel: az előzmények nem mutatják, hogy az állapota a törzskönyvtárban lévőből készült, amelyet a küldés mindenkinél felülír
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Csak ezek a típusok, vesszővel elválasztva: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
@@ -1548,6 +1554,8 @@ Shows the settings of the project check: checks switched off, changed message le
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Megjeleníti a projekt szabványait sorrendjükben, az egyes fajták listáit, a rögzített elemeket és hogy az egyes szabványok hány elemet tartalmaznak
 Shows which standard a key of a library item resolves from and which standards have it	Megmutatja, melyik szabványból oldódik fel egy könyvtárelem kulcsa, és mely szabványokban van meg
 Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	Megmutatja, mely vezetékeket kapták meg a vezetékfeldolgozó gépek: hány új vagy módosult azóta, és mely exportált vezetékeket töröltek vagy módosítottak
+Side from which the holes of the horizontal mounting rails and cable ducts are counted: left, right or even (evenly spaced between both ends)	Oldal, ahonnan a vízszintes sínek és kábelcsatornák furatait számolják: left (bal), right (jobb) vagy even (egyenletesen a két vég között)
+Side from which the holes of the vertical mounting rails and cable ducts are counted: top, bottom or even (evenly spaced between both ends)	Oldal, ahonnan a függőleges sínek és kábelcsatornák furatait számolják: top (fent), bottom (lent) vagy even (egyenletesen a két vég között)
 Side of the plug the cable leaves: socket or pin (default: socket)	A csatlakozó oldala, ahol a kábel kilép: socket vagy pin (alapértelmezés: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	A rack oldala, ahonnan az alkatrészt szerelik: front (alapértelmezett) vagy rear (a hátsó profilokra)
 Side the connection comes from: left, right, up or down (default up)	Az oldal, ahonnan a kapcsolat érkezik: left, right, up vagy down (alapértelmezés up)
@@ -1615,8 +1623,9 @@ Structure of the target page: different (default), always or never	A céloldal s
 Subprojects, model options and the project data check	Alprojektek, modellopciók és a projektadatok ellenőrzése
 Suggest parts	Alkatrészek javaslása
 Suggests parts for the devices that have none	Alkatrészt javasol azoknak a készülékeknek, amelyeknek nincs
-Supplementary field: a second text beside the description; not for a code of a page aspect	Kiegészítő mező: második szöveg a leírás mellett; oldalaspektus kódjához nem
+Supplementary field: a second text beside the description	Kiegészítő mező: második szöveg a leírás mellett
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Betáplálás (feszültség, földelési rendszer, zárlati áramok) és a vezetők fektetési feltételei; módosítja a megadott értékeket
+Surfaces whose holes and cutouts are made by hand, unless an item says otherwise, separated by commas: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; empty: none	Felületek, amelyek furatai és kivágásai kézzel készülnek, ha egy elem mást nem mond, vesszővel elválasztva: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; üres: egyik sem
 Switch checks off, change message levels, accept messages as checked	Ellenőrzések kikapcsolása, üzenetszintek módosítása, üzenetek elfogadása ellenőrzöttként
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Be- vagy kikapcsol egy ellenőrzést, beállítja üzeneteinek szintjét vagy kategóriáját a projekt által használt ellenőrzési sémában (nevek a list_checks szerint)
 Switches the project options with a condition by the configurator options	A feltétellel rendelkező projektopciókat a konfigurátoropciók szerint kapcsolja
@@ -1653,6 +1662,7 @@ Takes over feedback of the production (CSV or JSON): job, program, operation, it
 Takes pages or page items out of their project option (hidden content is shown again)	Oldalakat vagy oldalelemeket vesz ki a projektopciójukból (a rejtett tartalom újra megjelenik)
 Takes the clearances given by hand away: those of the part apply again	Törli a kézzel megadott szabad tereket: ismét a cikké érvényes
 Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Leveszi a törölt és módosult vezetékeket az eltávolítási listáról, miután a műhely kiszerelte őket
+Takes the item's own setting of machining off: made by machine or by hand as its surface (machining_strategy by_hand)	Törli az elem saját megmunkálási beállítását: géppel vagy kézzel készül, mint a felülete (machining_strategy by_hand)
 Takes the pin back: a sync offers newer copies of the item again	Feloldja a rögzítést: a szinkronizálás ismét felajánlja az elem újabb másolatait
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Átveszi egy olyan projekt szövegméreteit, amely azelőtt készült, hogy ezek a nagybetűk magasságai lettek volna (ISO 3098): a scale megtartja a nyomtatott magasságot, a scale_round 0,1 mm-re kerekíti, a keep meghagyja a számokat (a szövegek kb. 11 %-kal nagyobban nyomtatódnak)
 Target language code	Célnyelv kódja
@@ -1872,7 +1882,6 @@ Unknown door leaves: {}	Ismeretlen ajtószárnyak: {}
 Unknown earth electrode: {}	Ismeretlen földelő: {}
 Unknown earthing system: {}	Ismeretlen földelési rendszer: {}
 Unknown extent {}: net, signal or potential	Ismeretlen kiterjedés: {}: net, signal vagy potential
-Unknown face {}	Ismeretlen felület: {}
 Unknown fastening: {}	Ismeretlen rögzítés: {}
 Unknown field object: {}	Ismeretlen terepi objektum: {}
 Unknown group kind: {}	Ismeretlen csoportfajta: {}
@@ -1912,11 +1921,13 @@ Unknown separator: {}	Ismeretlen elválasztó: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Ismeretlen alak: {}: rect, round, slot, hexagon vagy octagon
 Unknown shield ends: {}	Ismeretlen árnyékolásvégek: {}
 Unknown side of a rack: {} (front or rear)	Ismeretlen rackoldal: {} (front vagy rear)
+Unknown side {}	Ismeretlen oldal: {}
 Unknown side {} (socket or pin)	Ismeretlen oldal: {} (socket vagy pin)
 Unknown side: {}	Ismeretlen oldal: {}
 Unknown source rule: {}	Ismeretlen forrásszabály: {}
 Unknown state: {}	Ismeretlen állapot: {}
 Unknown station kind: {}	Ismeretlen állomásfajta: {}
+Unknown surface {}	Ismeretlen felülettípus: {}
 Unknown table: {}	Ismeretlen táblázat: {}
 Unknown termination: {}	Ismeretlen lezárás: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Ismeretlen szövegmező: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable vagy cable_definition)

@@ -320,6 +320,7 @@ As all sheet metal faces	Jak wszystkie powierzchnie blaszane
 As defined by the check	Zgodnie z definicją kontroli
 As files beside the drawing	Jako pliki obok rysunku
 As in the project	Jak w projekcie
+As its surface	Jak jego powierzchnia
 As set all year	Jak ustawiono przez cały rok
 As set for the device	Jak ustawiono dla urządzenia
 As set for the project	Jak ustawiono dla projektu
@@ -593,6 +594,7 @@ Click the corner points; double click, Enter, right click or a click on its firs
 Click the corners of a machine or building, double-click to finish	Kliknij narożniki maszyny lub budynku, kliknij dwukrotnie, aby zakończyć
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Kliknij narożniki granicy działki · kliknij pierwszy, kliknij dwukrotnie lub Enter: zamknij · Backspace: cofnij · Esc: zakończ
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Kliknij końce ścian wewnętrznych; każde kliknięcie zaczyna następną, końce blisko ściany przyciągają się do niej. Esc, Enter lub dwuklik kończy łańcuch, ponowne Esc narzędzie.
+Click the point the macro is to hang on the cursor by · Esc or right click to cancel	Kliknij punkt, za który makro ma być trzymane przy kursorze · Esc lub prawy przycisk anuluje
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Kliknij punkty, przez które przechodzi krzywa · dwuklik, {} lub prawy przycisk kończy splajn · Esc kończy
 Click to add a node of the route network	Kliknij, aby dodać węzeł sieci tras
 Click to add to the selected text.	Kliknij, aby dodać do zaznaczonego tekstu.
@@ -1456,6 +1458,8 @@ Holding tabs	Mostki podtrzymujące
 Holds the time of the simulation; devices can still be operated	Zatrzymuje czas symulacji; urządzenia można nadal przełączać
 Hole to sheet edge	Otwór od krawędzi blachy
 Holes and cutouts by machine	Otwory i wycięcia maszynowo
+Holes of horizontal rails and ducts counted from	Otwory poziomych szyn i korytek liczone od
+Holes of vertical rails and ducts counted from	Otwory pionowych szyn i korytek liczone od
 Holes without a tool of their size	Otwory bez narzędzia o ich rozmiarze
 Home	Narzędzia główne
 Hook distance	Odstęp haków
@@ -1575,6 +1579,7 @@ Insert with	Wstaw z
 Insert {} pages	Wstaw strony: {}
 Inserted as	Wstawiana jako
 Inserted {}	Wstawiono {}
+Insertion handle	Uchwyt wstawiania
 Inserts a point in the middle of the segment	Wstawia punkt w środku segmentu
 Inside temperature	Temperatura wewnętrzna
 Inside without cooling	Wewnątrz bez chłodzenia
@@ -1754,6 +1759,7 @@ Linked to this request	Powiązane z tym wnioskiem
 Links between buildings	Połączenia między budynkami
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Wiąże zawory elektromagnetyczne z cewką o tym samym numerze (-QM3 › -MB3) i kopiuje teksty funkcji
 List for	Lista dla
+List only these pages	Pokaż na liście tylko te strony
 List projects	Wyświetl projekty
 Listening on {}	Nasłuchuje na {}
 Lists and turns only the pages of a working section; the page open is always listed	Wyświetla i przegląda tylko strony sekcji roboczej; otwarta strona jest zawsze na liście
@@ -1808,6 +1814,7 @@ Macro boxes ({})	Ramki makr ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makro zapisano tylko w projekcie: jest przypięte do General, a biblioteka makr ma inne o tej nazwie
 Macro saved to the library	Zapisano makro w bibliotece
 Macro {} inserted as page {}	Makro {} wstawiono jako stronę {}
+Macro {} inserted as {} pages, the first is {}	Makro {} wstawiono, liczba stron: {}, pierwsza to {}
 Macro {} saved	Zapisano makro {}
 Macro, page or state	Makro, strona lub stan
 Macros ({})	Makra ({})
@@ -1815,6 +1822,8 @@ Macros inserted from now on are recorded as macro boxes.	Makra wstawiane od tera
 Macros not read ({})	Nieodczytane makra ({})
 Macros placed on the pages (not printed)	Makra umieszczone na stronach (niedrukowane)
 Macro…	Makro…
+Made by hand, as the machining strategy says: {}	Wykonywane ręcznie, jak mówi strategia obróbki: {}
+Made by machine	Wykonywane maszynowo
 Main earthing busbar	Główna szyna uziemiająca
 Main part of the device	Główny artykuł urządzenia
 Main working window	Główne okno robocze
@@ -2221,6 +2230,7 @@ Of the outer diameter; pipes are bent with elbows of one and a half diameters	Ś
 Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Wyłączone: otwory i wycięcia są pominięte we wzorze wierceń i programach maszyn, wykonane ręcznie lub już istnieją
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Wył.: w ciągu roku pogodowego osłony są tak, jak ustawiono, w godzinach, w których słońce świeci na płaszczyznę roboczą, a w pozostałych podniesione. Wł.: pozostają tak, jak ustawiono, przez cały rok
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Wył.: zegary chodzą w strefie czasowej, w której leży długość geograficzna działki. Wł.: wpisuje się, o ile wyprzedzają UTC, wliczając czas letni
+Off: the holes and cutouts of these surfaces are left out of the drilling pattern and the programs, unless an item says otherwise	Wyłączone: otwory i wycięcia tych powierzchni są pominięte w szablonie wiercenia i programach, chyba że element mówi inaczej
 Offer it again	Proponuj ponownie
 Offset for every group	Przesunięcie dla każdej grupy
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Przesunięcie od jednego wiersza do następnego: w dół dla list, w bok dla wierszy obok siebie
@@ -2404,6 +2414,7 @@ Page name / number	Nazwa / numer strony
 Page numbers	Numery stron
 Page numbers count	Numeracja stron
 Page of the target	Strona celu
+Page preview	Podgląd stron
 Page properties…	Właściwości strony…
 Page template {} saved	Zapisano szablon strony {}
 Page templates (JSON) from another project	Szablony stron (JSON) z innego projektu
@@ -2595,6 +2606,7 @@ Prefix by the kind of the target page	Prefiks według rodzaju strony docelowej
 Press a key…	Naciśnij klawisz…
 Pressure: {} bar	Ciśnienie: {} bar
 Preview	Podgląd
+Preview these pages	Podgląd tych stron
 Previous item	Poprzedni element
 Previous open pane	Poprzedni otwarty panel
 Previous page tab	Poprzednia karta strony
@@ -2612,6 +2624,7 @@ Production wire list and bill of materials	Produkcyjna lista przewodów i zestaw
 Profile name	Nazwa profilu
 Profiles	Profile
 Program format	Format programu
+Programs with only the holes and cutouts of the items selected in the panel layout, in one ZIP file	Programy tylko z otworami i wycięciami elementów wybranych w zabudowie szafy, w jednym pliku ZIP
 Project (stays unless chosen)	Projekt (zostaje, jeśli nie wybrano)
 Project access	Dostęp do projektu
 Project and user settings in one dialog	Ustawienia projektu i użytkownika w jednym oknie dialogowym
@@ -2975,11 +2988,13 @@ Save page as template	Zapisz stronę jako szablon
 Save page as template…	Zapisz stronę jako szablon…
 Save programs…	Zapisz programy…
 Save removal list…	Zapisz listę do usunięcia…
+Save selected items…	Zapisz wybrane elementy…
 Save selected wires…	Zapisz zaznaczone przewody…
 Save selection as macro…	Zapisz zaznaczenie jako makro…
 Save shared projects to the project server automatically	Zapisuj projekty współdzielone na serwerze projektów automatycznie
 Save the box content as the macro in the library	Zapisz zawartość ramki jako makro w bibliotece
 Save this program	Zapisz ten program
+Save ticked faces…	Zapisz zaznaczone powierzchnie…
 Save to project server	Zapisz na serwerze projektów
 Save to project server: {}	Zapisz na serwerze projektów: {}
 Save to project server: {} – the connection is lost, saving tries again	Zapisz na serwerze projektów: {} – połączenie zostało utracone, zapis spróbuje ponownie
@@ -3079,12 +3094,14 @@ Select device	Wybierz urządzenie
 Select none	Nie zaznaczaj niczego
 Select objects on the page first	Najpierw zaznacz obiekty na stronie
 Select on this page	Zaznacz na tej stronie
+Select pages in the Pages pane with Ctrl+click or Shift+click, or choose Preview these pages in the menu of a page or group	Wybierz strony w panelu Strony, klikając z klawiszem Ctrl lub Shift, albo wybierz Podgląd tych stron w menu strony lub grupy
 Select part…	Wybierz artykuł…
 Select same type	Zaznacz ten sam typ
 Select same type in frame	Zaznacz ten sam typ w ramce
 Select the devices to number on the page.	Wybierz na stronie urządzenia do ponumerowania.
 Select wire	Wybierz przewód
 Select wires on this page	Zaznacz przewody na tej stronie
+Selected pages: {}	Wybrane strony: {}
 Selection ({})	Zaznaczenie ({})
 Selection: {}	Zaznaczenie: {}
 Selective up to (kA)	Selektywny do (kA)
@@ -3109,6 +3126,7 @@ Servers	Serwery
 Service space in front	Przestrzeń serwisowa z przodu
 Session log	Dziennik sesji
 Set base point	Ustaw punkt bazowy
+Set by a click	Ustaw kliknięciem
 Set by hand	Ustaw ręcznie
 Set length	Zadana długość
 Set the cable lengths to the planned cut lengths	Ustaw długości kabli na zaplanowane długości cięcia
@@ -3120,6 +3138,7 @@ Settings scheme (JSON)	Schemat ustawień (JSON)
 Settings taken over: {}	Przejęto ustawienia: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Ustawienia, a potem sekcja wierszy dla każdego kroku programu. Nazwy w nawiasach klamrowych są zastępowane; wielkimi literami zapisywany jest wtedy także tekst.
 Settings…	Ustawienia…
+Several pages marked in the page list become one macro	Kilka stron zaznaczonych na liście stron tworzy jedno makro
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Pod wskaźnikiem znajduje się kilka okien: kliknij to, do którego mają trafić obiekty, i przeciągnij je ponownie.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Pod wskaźnikiem znajduje się kilka okien: kliknij to, do którego ma trafić strona, i przeciągnij stronę ponownie.
 Shade every second row	Cieniuj co drugi wiersz
@@ -3140,6 +3159,7 @@ Shortest profile	Najkrótszy profil
 Show	Pokaż
 Show a row of buttons for the view settings at the top of the 3D view	Pokaż rząd przycisków ustawień widoku u góry widoku 3D
 Show all enclosures side by side at their places in the room	Pokaż wszystkie obudowy obok siebie w ich miejscach w pomieszczeniu
+Show all pages	Pokaż wszystkie strony
 Show all sections	Pokaż wszystkie sekcje
 Show as list	Pokaż jako listę
 Show as tiles	Pokaż jako kafelki
@@ -3240,6 +3260,7 @@ Slat distance	Odstęp lamel
 Slat width	Szerokość lamel
 Slot depth	Głębokość bruzdy
 Slots	Gniazda
+Small pictures of the pages selected in the Pages pane; a double click opens one	Małe obrazy stron wybranych w panelu Strony; dwukrotne kliknięcie otwiera stronę
 Small points	Małe punkty
 Smallest	Najmniejsza
 Smallest cross-section of control circuits	Najmniejszy przekrój obwodów sterowania
@@ -3421,6 +3442,7 @@ Taken over: {} mounting plates and planes, {} items changed	Przejęto płyty i p
 Takes over the layers of a settings scheme, e.g. exported from another project	Przejmuje warstwy ze schematu ustawień, np. wyeksportowanego z innego projektu
 Takes the comments as function texts (matched by address)	Przejmuje komentarze jako teksty funkcji (przyporządkowane według adresu)
 Takes the connection point designations of all functions of this device from the function templates of its parts	Przejmuje oznaczenia punktów połączeń wszystkich funkcji tego urządzenia z szablonów funkcji jego artykułów
+Takes the item's own setting off: made as the machining strategy says of its surface	Usuwa własne ustawienie elementu: wykonany tak, jak strategia obróbki mówi o jego powierzchni
 Takes the point out of the route	Usuwa punkt z drogi
 Takes the rights of the role away, whatever other grants give	Odbiera uprawnienia roli niezależnie od tego, co dają inne przydziały
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Wybiera drogę o najmniejszej wadze: jej długość w krokach siatki, 1,2 za załamanie i 1,5 za skrzyżowany przewód. Wyłączone: przewody się rozciągają i zachowują narożniki.
@@ -3642,6 +3664,7 @@ The plugin of wiring is switched off	Wtyczka okablowania jest wyłączona
 The plugin {} is switched off	Wtyczka {} jest wyłączona
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Nie można odczytać wtyczek zachowanych z wcześniejszych sesji. Pozostają bez zmian; wtyczki wczytane teraz z pliku są tylko na tę sesję.
 The plugins of the last session are still being read. Try again in a moment.	Wtyczki z ostatniej sesji są jeszcze odczytywane. Spróbuj ponownie za chwilę.
+The point of the page the macro hangs on the cursor by when it is inserted	Punkt strony, za który makro jest trzymane przy kursorze podczas wstawiania
 The point the handle is on; choosing one moves the item there	Punkt, na którym leży punkt chwytu; wybór przesuwa tam element
 The point the item is held by when it is moved or mounted	Punkt, za który element jest trzymany podczas przesuwania lub montażu
 The point's coordinates in the coordinate reference system	Współrzędne punktu w układzie odniesienia współrzędnych
@@ -4227,6 +4250,7 @@ vertical	pionowo
 with bus cables	z kablami magistrali
 x y	x y
 x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y od punktu bazowego · @dx dy lub @długość<kąt od ostatniego punktu · !x y na stronie (zawsze mm, także w jednostkach siatki; stopnie przeciwnie do ruchu wskazówek zegara) · Enter w pustym polu kończy kształt
+x {} mm, y {} mm	x {} mm, y {} mm
 x {}, z {}	x {}, z {}
 {rung} in the text is the number of the rung.	{rung} w tekście to numer szczebla.
 {}   {} m east, {} m north of the reference point	{}   {} m na wschód, {} m na północ od punktu odniesienia
@@ -4568,6 +4592,7 @@ x {}, z {}	x {}, z {}
 ➕ Image	➕ Obraz
 ➕ Insert (click into the page)	➕ Wstaw (kliknij na stronie)
 ➕ Insert as new page	➕ Wstaw jako nową stronę
+➕ Insert as new pages	➕ Wstaw jako nowe strony
 ➕ Label	➕ Etykieta
 ➕ Line	➕ Linia
 ➕ Place property	➕ Umieść właściwość
