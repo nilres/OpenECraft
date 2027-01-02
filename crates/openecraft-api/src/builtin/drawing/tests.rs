@@ -4883,28 +4883,6 @@ fn the_wiring_order_goes_with_a_copy_of_its_devices() {
     assert!(orders[1].iter().all(|id| !orders[0].contains(id) && prj.pages[0].symbols.iter().any(|s| s.id == *id)), "{orders:?}");
 }
 
-/// F06.6: the commands of the definition points set the pair a connection asks for, and the list gives it.
-#[test]
-fn a_definition_point_names_the_pair_of_its_connection() {
-    let mut s = new_session();
-    for (symbol, tag, y) in [("no", "-S1", 40), ("coil", "-K1", 80)] {
-        run(&mut s, "place_symbol", json!({ "page": "1", "symbol": symbol, "x": 100, "y": y, "tag": tag })).unwrap();
-    }
-    let wire = run(&mut s, "add_wire", json!({ "page": "1", "points": [[100, 44], [100, 76]] })).unwrap()["ids"][0].clone();
-    let asked = |s: &mut Session| run(s, "list_connections", json!({})).unwrap()[0]["pair_asked"].clone();
-    assert_eq!(asked(&mut s), "");
-    let id = run(&mut s, "place_definition_point", json!({ "page": "1", "line": wire, "t": 0.5, "pair": "2" })).unwrap()["id"].clone();
-    assert_eq!(asked(&mut s), "2");
-    run(&mut s, "update_connections", json!({ "wires": [wire], "pair": "3" })).unwrap();
-    assert_eq!(asked(&mut s), "3");
-    for wrong in ["1 2", "-"] {
-        assert!(run(&mut s, "update_definition_points", json!({ "page": "1", "ids": [id], "pair": wrong })).unwrap_err().contains("one word"));
-    }
-    run(&mut s, "update_definition_points", json!({ "page": "1", "ids": [id], "pair": "" })).unwrap();
-    assert_eq!(asked(&mut s), "");
-    assert!(run(&mut s, "update_definition_points", json!({ "page": "1", "ids": [id], "number_only": true, "pair": "2" })).is_err());
-}
-
 /// F06.5: a definition point for the number only gives its connection nothing else and refuses other values; those of
 /// the connection, its cable core too, stay as they are, and a list writes them to another point.
 #[test]

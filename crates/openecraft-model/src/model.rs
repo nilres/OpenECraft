@@ -4883,9 +4883,6 @@ pub struct ConnDef {
     /// Layer whose colour, line type and line weight the connection is drawn with.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub layer: String,
-    /// Pair index of the cable cores the connection may be on ([`Cable::pair_of`]); empty: any.
-    #[serde(skip_serializing_if = "String::is_empty")]
-    pub pair: String,
     /// Cable and core of the wire it sits on.
     #[serde(skip_serializing_if = "String::is_empty", serialize_with = "device_ref::pair::first", deserialize_with = "device_ref::pair::read_first")]
     pub cable: String,
