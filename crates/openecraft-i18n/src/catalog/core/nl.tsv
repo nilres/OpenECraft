@@ -36,6 +36,7 @@ A corner of the region lies more than {} mm from the origin	Een hoek van het geb
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Een daglichtfactor ligt tussen 0 en 100 %; 0 neemt die van het gebruik
 A device tag must not be empty	Een apparaatcode mag niet leeg zijn
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Een doek laat 0 tot 1 van het licht door, en zijn openingen zijn hoogstens zo groot
+A harness goes with the source harness, an enclosure with the source panel	Een kabelboom hoort bij de bron harness, een behuizing bij de bron panel
 A harness or a cable accessory shows a tag other than the name of its device	Een kabelboom of kabeltoebehoren toont een andere aanduiding dan de naam van zijn apparaat
 A let line is a variable, not an element	Een let-regel is een variabele, geen element
 A letter code has the letters A to Z only: {}	Een lettercode bevat alleen de letters A tot en met Z: {}
@@ -618,6 +619,7 @@ Door leaf {} (front view)	Deurvleugel {} (vooraanzicht)
 Double socket outlet with PE	Dubbele wandcontactdoos met randaarde
 Downstream	Nageschakeld
 Downward shift of the connection point designations	Verschuiving van de aansluitbenamingen naar beneden
+Downwards	Naar beneden
 Drag chain	Sleepketting
 Drawing number	Tekeningnummer
 Drill	Boor
@@ -683,6 +685,7 @@ Enclosure body	Behuizingslichaam
 Enclosure climate	Klimaatbeheersing van de behuizing
 Enclosure light	Kastverlichting
 Enclosure not found - choose another one in the page properties	Behuizing niet gevonden - kies een andere in de pagina-eigenschappen
+Enclosure whose single wires are listed, e.g. +CAB1 (default: all)	Behuizing waarvan de losse draden worden vermeld, bijv. +CAB1 (standaard: alle)
 Enclosures and panel items bound to the device of their tag	Behuizingen en elementen gekoppeld aan het apparaat van hun aanduiding
 Encoder	Encoder
 End bracket	Eindsteun
@@ -719,9 +722,11 @@ Escape route {}: {} m of it lie outside the rooms of its level or in furniture a
 Estimated	Geschat
 Every page and all data of the project	Alle pagina's en alle gegevens van het project
 Every page but the report pages; the report blocks stay to generate them again	Alle pagina's behalve de rapportpagina's; de rapportblokken blijven om ze opnieuw te genereren
+Every wire of the list was exported already and has not changed since	Elke draad van de lijst is al geëxporteerd en sindsdien niet gewijzigd
 Excel workbook	Excel-werkmap
 Exhaust {} open to the atmosphere (no silencer)	Ontluchting {} open naar de atmosfeer (geen geluiddemper)
 Explosion protection marking	Ex-markering
+Exported wires that were deleted or changed (CSV)	Geëxporteerde draden die zijn verwijderd of gewijzigd (CSV)
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	Exporteert de stuklijst met de artikelstamgegevens; importeert ERP-nummers, prijzen, voorraad en levertijden
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	Exporteert de apparaten en punt-tot-puntverbindingen voor printplaatontwerp; importeert artikeltoewijzingen en beschrijvingen van de componenten
 Exports the devices and potentials as a KiCad netlist for the PCB editor; imports part numbers and descriptions from a KiCad netlist or bill of materials (CSV)	Exporteert de apparaten en potentialen als KiCad-netlijst voor de printplaateditor; importeert artikelnummers en beschrijvingen uit een KiCad-netlijst of -stuklijst (CSV)
@@ -1361,6 +1366,7 @@ NO contact, on-delay TLR (JIS)	Maakcontact, opkomvertraagd TLR (JIS)
 NO contact, timed closing (NFPA)	Maakcontact, vertraagd sluitend (NFPA)
 Nailboard {}	Spijkerbord {}
 Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Naam van elk bestand met de plaatshouders van titelblokken, / tussen mappen, bijv. {page.function}/{page.name} {page.description}; {prop:…} voor elke eigenschap van de pagina of het project (standaard: de volledige paginanaam)
+Name of the user-defined data type	Naam van het door de gebruiker gedefinieerde gegevenstype
 Name written as creator and editor	Naam die als maker en bewerker wordt geschreven
 Names building level {}, which the files do not have	Noemt verdieping {}, die de bestanden niet hebben
 Names enclosure {}, which the files do not have	Noemt behuizing {}, die de bestanden niet hebben
@@ -1407,6 +1413,7 @@ No revision style with the ID {}	Geen revisiestijl met ID {}
 No revision style {}	Geen revisiestijl {}
 No room has luminaires or asks for light	Geen enkele ruimte heeft armaturen of vraagt licht
 No segment template named {}	Geen segmentsjabloon met de naam {}
+No single wire is routed in the panel layout: place the devices and check the open wires	In de kastlay-out is geen losse draad gerouteerd: plaats de apparaten en controleer de open draden
 No subproject {}	Geen deelproject {}
 No such page or level	Geen zodanige pagina of dergelijk niveau
 No such reference drawing on the page	Geen zodanige referentietekening op de pagina
@@ -2104,6 +2111,7 @@ Setting range	Instelbereik
 Setting range of the motor protection switch	Instelbereik van de motorbeveiligingsschakelaar
 Setting {} takes a single value, not a list or an object: its value is left out	Instelling {} neemt één waarde, geen lijst of object: de waarde wordt weggelaten
 Setting {} takes a whole number from {} to {}: {} is read as {}	Instelling {} neemt een geheel getal van {} tot {}: {} wordt gelezen als {}
+Several copper bars are named {}: use the id	Meerdere koperrails heten {}: gebruik de ID
 Several pages would have the same full name: {}. Rename or renumber them first	Meerdere pagina's zouden dezelfde volledige naam krijgen: {}. Hernoem of hernummer ze eerst
 Sheath colour	Kleur mantel
 Sheath material	Materiaal mantel
@@ -2515,10 +2523,13 @@ The project does not open: {}	Het project gaat niet open: {}
 The project file {} is missing	Het projectbestand {} ontbreekt
 The project folder holds a backup of {}: {}	De projectmap bevat een back-up van {}: {}
 The project folder is too large for the daily backup (more than {} MB)	De projectmap is te groot voor de dagelijkse back-up (meer dan {} MB)
+The project has no ID yet, by which its wires are recognised: save it first	Het project heeft nog geen ID waaraan zijn draden worden herkend: sla het eerst op
+The project has no copper bars	Het project heeft geen koperrails
 The project has no device of this tag	Het project heeft geen apparaat met deze code
 The project has no linked files collected in it	In het project zijn geen gekoppelde bestanden verzameld
 The project has no panel layout	Het project heeft geen kastlay-out
 The project has no report blocks	Het project heeft geen rapportblokken
+The project has several copper bars: name one	Het project heeft meerdere koperrails: noem er een
 The project has several enclosures: name one	Het project heeft meerdere behuizingen: noem er een
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Het project heeft bestandsformaat {}, geschreven door een nieuwere versie van OpenECraft; deze versie ({}) opent bestandsformaten tot en met {}. Werk OpenECraft bij om het te openen.
 The project is in the older file format {}: upgrade it first	Het project heeft het oudere bestandsformaat {}: converteer het eerst
@@ -2640,6 +2651,8 @@ Timer relay coil, on-delay	Spoel tijdrelais, opkomvertraagd
 Title block {} comes from standard {}, further down the list than {}	Titelblok {} komt uit norm {}, verder omlaag in de lijst dan {}
 Title blocks and report forms	Titelblokken en rapportformulieren
 To order	Te bestellen
+To the left	Naar links
+To the right	Naar rechts
 Tonne	Ton
 Tool number {} is used twice	Gereedschapsnummer {} is twee keer gebruikt
 Tool {} has no usable size	Gereedschap {} heeft geen bruikbare maat
@@ -2729,7 +2742,9 @@ Unknown order of the bookmarks: {}	Onbekende volgorde van de bladwijzers: {}
 Unknown placeholder {} in the file name	Onbekende plaatshouder {} in de bestandsnaam
 Unknown placeholder {} in the text of the bookmarks	Onbekende plaatshouder {} in de tekst van de bladwijzers
 Unknown revision	Onbekende revisie
+Unknown scope {}, use all or new	Onbekend bereik {}, gebruik all of new
 Unknown settings level: {}	Onbekend instellingenniveau: {}
+Unknown source {}, use panel, harness or all	Onbekende bron {}, gebruik panel, harness of all
 Unknown symbol '{}'	Onbekend symbool '{}'
 Unknown tool {}	Onbekend gereedschap {}
 Unknown type {}	Onbekend type {}
@@ -2739,8 +2754,10 @@ Unknown zoom {}: keep, page or 10 to 1600 percent	Onbekende zoom {}: keep, page 
 Unused connection points	Ongebruikte aansluitpunten
 Upper limit of the setting range	Bovengrens van het instelbereik
 Upstream	Voorgeschakeld
+Upwards	Naar boven
 User defined	Door de gebruiker gedefinieerd
 User symbols	Gebruikerssymbolen
+User-defined data type	Door de gebruiker gedefinieerd gegevenstype
 Utilisation (%)	Benutting (%)
 Utilization category	Gebruikscategorie
 Vacuum	Vacuüm
@@ -2807,6 +2824,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	Wa
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Waar {} draden die op een verwijzing eindigen verdergaan: geen verwijzing van het andere blad wijst terug
 Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)	Welke eigenschap van het bestand welke eigenschap van het project vult: Set.Naam=sleutel van de eigenschap, gescheiden door puntkomma's (standaard: de eigenschappen met dezelfde naam in het project)
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Welke verwijzing een draad op het andere blad voortzet: {} paren verwijzingen zijn in hun volgorde verbonden
+Which wires: all (default) or new, those no machine got yet or got otherwise (mark_wires_exported)	Welke draden: all (alle, standaard) of new, die nog geen machine heeft gekregen of anders heeft gekregen (mark_wires_exported)
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Wie de laatste revisie goedkeurde (beoordeling); {rev.2.approved_by}: die daarvoor
 Whole drawing	Hele tekening
 Width (mm)	Breedte (mm)
@@ -2826,6 +2844,7 @@ Wire refers to unknown connection class {}	Verbinding verwijst naar de onbekende
 Wire {} – {} changed after it was wired	Draad {} – {} is gewijzigd nadat deze is bedraad
 Wire {} – {} changed after one end of it was connected	Draad {} – {} is gewijzigd nadat één uiteinde is aangesloten
 Wires at connection points	Draden op aansluitpunten
+Wires in the list: harness, panel (single wires of the panel layout) or all (default: harness, panel in a project without harnesses)	Draden in de lijst: harness, panel (losse draden van de kastlay-out) of all (standaard: harness, panel in een project zonder kabelbomen)
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Draden, kabelsymbolen, verbindingsdefinities, kabeldefinities, busverbindingen en veldkabels gekoppeld aan de kabel van hun aanduiding
 Wires, cables and tubes	Draden, kabels en slangen
 Wiring machine	Draadbewerkingsmachine
@@ -3023,6 +3042,7 @@ yellow	geel
 {} has an unknown placeholder. Known are: {}	{} heeft een onbekende plaatshouder. Bekend zijn: {}
 {} has neither a light distribution nor a luminous flux	{} heeft noch een lichtverdeling noch een lichtstroom
 {} has no MTTFd, B10d, PL or PFHd	{} heeft geen MTTFd, B10d, PL of PFHd
+{} has no copper bars	{} heeft geen koperrails
 {} has no door or window {}	{} heeft geen deur of raam {}
 {} has no input or output {}	{} heeft geen ingang of uitgang {}
 {} has no input {}	{} heeft geen ingang {}
