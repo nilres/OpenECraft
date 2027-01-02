@@ -2322,6 +2322,23 @@ fn connections_of_one_key_read_their_own_rows() {
     assert_eq!(run(&prj, &an, &def).unwrap().rows, [["1:0-2:0", "OG", "OG", "true"], ["1:0-2:0", "WH", "WH", "true"]]);
 }
 
+/// F06.15: a format of a connection gives the tightening torque its parts tell for the clamps at its ends, nothing for a
+/// clamp nothing is known of.
+#[test]
+fn a_connection_gives_the_torque_of_its_clamps() {
+    let mut prj = demo_project();
+    let mut part = openecraft_core::panel::part_by_number(&prj, &prj.devices["-K1"].parts[0].number).unwrap().into_owned();
+    part.connection_points = part.connection_points_or_default().0;
+    part.connection_points.iter_mut().for_each(|c| (c.min_torque, c.max_torque) = (0.8, 1.2));
+    prj.parts.retain(|p| p.number != part.number);
+    prj.parts.push(part);
+    let an = Analysis::build(&prj);
+    let def = ReportDef { columns: ["from", "from_torque", "to", "to_torque"].map(|f| col("X", f, 1.0)).to_vec(), ..connection_list() };
+    let rows = run(&prj, &an, &def).unwrap().rows;
+    let torque = |at: &str| rows.iter().flat_map(|r| [(&r[0], &r[1]), (&r[2], &r[3])]).find(|(p, _)| *p == at).map(|(_, t)| t.as_str());
+    assert_eq!((torque("-K1:A1"), torque("-K1:53")), (Some("0.8 – 1.2"), Some("")), "{rows:?}");
+}
+
 #[test]
 fn the_data_of_a_connection_is_shown_as_typed_and_says_whether_it_is_drawn() {
     let prj = demo_project();

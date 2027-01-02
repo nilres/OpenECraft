@@ -1,9 +1,14 @@
 //! Plug commands: plugs with their pins, both sides of each pin and unused pins, counterpart
 //! plugs, the definition of a plug with its pins and contacts, the pin-out on the mating face and flat cables on IDC connectors.
 
-use crate::params::{optional, param, Args, Kind, Param};
+use crate::builtin::common::edit_unreleased;
+use crate::params::{optional, optional_values, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
+use super::terminals::{numbered, numbering, target, MOVE_BEFORE, MOVE_STEPS, NUMBER_BY_PART, NUMBER_GAPS, NUMBER_LETTERS, NUMBER_N, NUMBER_OPEN, NUMBER_PE, NUMBER_PREFIX, NUMBER_SCHEME, NUMBER_SORT, NUMBER_START, NUMBER_STEP, NUMBER_SUFFIX};
 use super::{add_ctx_commands, info, CtxSpec};
+use openecraft_core::analysis::Analysis;
+use openecraft_core::member_numbers;
+use openecraft_core::member_order::{self, SortBy};
 use openecraft_core::model::Project;
 use openecraft_core::netlist::Netlist;
 use openecraft_core::parts::PinSide;
@@ -74,14 +79,64 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         },
     },
     CtxSpec {
-        name: "sort_plug_pins",
-        help: tr_const!("Forgets the manual order of the pins of a plug: they follow their designations"),
-        params: &[param("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10"))],
+        name: "move_plug_pins",
+        help: tr_const!("Moves several pins of a plug in one step: together before another one, or each some places on; nothing is renumbered"),
+        params: &[param("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10")), param("ids", Kind::Ids, tr_const!("Ids of the symbols of the pins to move (see get_plug)")), MOVE_BEFORE, MOVE_STEPS],
         run: |c, a| {
-            c.edit(|prj| {
+            let target = target(a)?;
+            edit_unreleased(c, |prj| {
                 require_plug(prj, a.req("plug"))?;
-                plugs::sort(prj, a.req("plug"));
+                member_order::move_pins(prj, a.req("plug"), &a.ids("ids"), target)?;
                 get_plug(prj, a)
+            })
+        },
+    },
+    CtxSpec {
+        name: "sort_plug_pins",
+        help: tr_const!("Sorts the pins of a plug once by a criterion; without one by their designations, and the order made by hand is forgotten"),
+        params: &[
+            param("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10")),
+            optional_values("by", tr_const!("designation (default), page (page by page, left to right), cable (by the cables and their cores) or numeric (by the first number)"), &["designation", "page", "cable", "numeric"]),
+        ],
+        run: |c, a| {
+            let by = SortBy::PLUG.into_iter().find(|b| Some(b.key()) == a.str("by")).unwrap_or_default();
+            edit_unreleased(c, |prj| {
+                require_plug(prj, a.req("plug"))?;
+                let conns = if by == SortBy::Cable { Analysis::build(prj).connections } else { Default::default() };
+                member_order::sort_plug(prj, &conns, a.req("plug"), by);
+                get_plug(prj, a)
+            })
+        },
+    },
+    CtxSpec {
+        name: "number_plug_pins",
+        help: tr_const!("Numbers the pins of a plug by rule, as number_terminals does for a strip; the pins of a coupled counterpart that mate with them take the same designations"),
+        params: &[
+            param("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10")),
+            optional("ids", Kind::Ids, tr_const!("Ids of the symbols of the pins to number (see get_plug); without them all")),
+            NUMBER_SCHEME,
+            NUMBER_START,
+            NUMBER_STEP,
+            NUMBER_PREFIX,
+            NUMBER_SUFFIX,
+            optional_values("sequence", tr_const!("Sequence of the numbers: order (that of the plug; default), page (page by page, left to right) or cable (by the cables and their cores)"), &["order", "page", "cable"]),
+            NUMBER_LETTERS,
+            NUMBER_N,
+            NUMBER_PE,
+            NUMBER_OPEN,
+            NUMBER_GAPS,
+            NUMBER_SORT,
+            NUMBER_BY_PART,
+        ],
+        run: |c, a| {
+            let rule = numbering(c.project(), a)?;
+            edit_unreleased(c, |prj| {
+                require_plug(prj, a.req("plug"))?;
+                let an = Analysis::build(prj);
+                let changes = member_numbers::number_pins(prj, &an.netlist, &an.connections, a.req("plug"), &a.ids("ids"), &rule)?;
+                let mut out = get_plug(prj, a)?;
+                out["numbered"] = numbered(&changes);
+                Ok(out)
             })
         },
     },
@@ -292,7 +347,7 @@ fn plug_json(prj: &Project, plug: &str) -> Result<Value, String> {
     require_plug(prj, plug)?;
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
     let definition = plugs::definition(prj, plug);
-    let rows: Vec<Value> = plugs::rows(prj, plug, &nl, &open)
+    let rows: Vec<Value> = plugs::rows(prj, plug, &openecraft_core::netlist::as_drawn(prj, &nl), &open)
         .into_iter()
         .map(|r| {
             let mut v = json!({
@@ -335,7 +390,7 @@ fn get_pinout(prj: &Project, a: &Args) -> Result<Value, String> {
     let plug = a.req("plug");
     require_plug(prj, plug)?;
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
-    let po = pinout::pinout(prj, plug, &nl, &open, &openecraft_core::netlist::cored(prj, &nl, &open));
+    let po = pinout::pinout(prj, plug, &openecraft_core::netlist::as_drawn(prj, &nl), &open, &openecraft_core::netlist::cored(prj, &nl, &open));
     let end = |e: &pinout::End| json!({ "targets": e.targets, "color": e.color, "core": e.core });
     let pins: Vec<Value> = po
         .pins

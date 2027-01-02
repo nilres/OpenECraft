@@ -61,6 +61,7 @@ Adds an image (e.g. the company logo) to a title block of the project; without a
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Tilføjer en installationsplanside for hver etage med rum, der endnu ikke har en; siderne tegnes ud fra rummene, og det, der trækkes på dem, flyttes i monteringsrummet
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Tilføjer eller ændrer et mærkningsskema i projektet, fjerner det eller vælger det skema, der bruges til mærkningseksporten
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Tilføjer eller ændrer en maskine i projektet (en indbygget maskine med samme id erstattes) eller fjerner den
+Adds or changes a numbering scheme of terminals and pins, a library item: the rule number_terminals and number_plug_pins take with scheme. What is not given stays as in the scheme, in a new one as in a numbering 1 to n; nothing is renumbered. With remove it removes the scheme	Tilføjer eller ændrer et nummereringsskema for klemmer og ben, et bibliotekselement: reglen, som number_terminals og number_plug_pins bruger med scheme. Det, der ikke angives, forbliver som i skemaet, i et nyt som ved en nummerering 1 til n; intet omnummereres. Med remove fjernes skemaet
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Tilføjer eller ændrer en sidetype i projektet baseret på en indbygget; en type med nøglen for en indbygget tager dens plads
 Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one	Tilføjer eller ændrer et opdateringsskema for makroer, et bibliotekselement: de makroer og de sider, hvis makrobokse en opdatering tager; det, der ikke er angivet, bliver. I navnene står * for vilkårlige tegn og ? for ét
 Adds the devices of a template to a segment	Føjer enhederne fra en skabelon til et segment
@@ -85,6 +86,7 @@ Also renumber terminal strips, plugs and PLC cards	Omnummerér også klemrækker
 Also renumber wires with a fixed number	Omnummerér også ledninger med et fast nummer
 Also send every item the master library does not have	Send også hvert element, som hovedbiblioteket ikke har
 Also the items of layers that are not printed	Også elementerne på lag, der ikke udskrives
+Also the terminal parts that do not fit, with the reason	Også de klemmeartikler, der ikke passer, med begrundelsen
 Also what inactive project options switch off; these hits name their option	Også det, som inaktive projektoptioner slår fra; disse fund angiver deres option
 Altitude of the site in m	Opstillingsstedets højde i m
 Ambient temperature of the conductors in °C	Ledernes omgivelsestemperatur i °C
@@ -240,6 +242,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Tilskæringsliste for kobberskinner
 Core designation	Lederens betegnelse
 Core designation to put it before; without it: at the end	Betegnelse på lederen, den skal placeres foran; uden: til sidst
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Lederbetegnelser adskilt af mellemrum, f.eks. BN BK GY GNYE, eller antallet af ledere med deres tværsnit: 4x1.5, 4G1.5 (en af dem beskyttelseslederen GNYE), 2x2x0.5 (par)
 Corner points in metres	Hjørnepunkter i meter
 Corner points on the mounting plate in mm	Hjørnepunkter på monteringspladen i mm
 Corner radius of a rectangular cutout in mm	Hjørneradius på en rektangulær udskæring i mm
@@ -325,6 +328,7 @@ Deletes symbols, wires, texts and shapes	Sletter symboler, ledninger, tekster og
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Sletter rapportblokkene på og under et strukturniveau med de sider, de har genereret; faste sider fra et andet projekt bliver
 Depth in mm	Dybde i mm
 Description of the macro	Makroens beskrivelse
+Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Betegnelser med bogstaver: skip (de bliver; standard), keep (kun deres første nummer erstattes; dem, der følger efter hinanden med samme nummer, beholder et fælles) eller replace (nummeret træder i stedet)
 Device boxes	Enhedsbokse
 Device description id (empty: from the parts)	Id for enhedsbeskrivelse (tom: fra artiklerne)
 Device description id of the head (list_device_descriptions)	Id for hovedets enhedsbeskrivelse (list_device_descriptions)
@@ -358,6 +362,7 @@ Dimension id	Målsætningens id
 Direction of the stem: left, right, up or down (default: from the wires there)	Stammens retning: left, right, up eller down (standard: efter lederne der)
 Direction of view in degrees, clockwise on the plan: 0 looks along x	Synsretning i grader, med uret på planen: 0 ser langs x
 Distance between power and signal or fluid in mm	Afstand mellem kraft og signal eller fluid i mm
+Distance between two numbers (default 1)	Afstand mellem to numre (standard 1)
 Distance between two rungs in mm (1 to 500, default 20)	Afstand mellem to trin i mm (1 til 500, standard 20)
 Distance from devices, rails and busbars in mm	Afstand fra enheder, skinner og samleskinner i mm
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	Afstand fra række til række på et fladt tag eller jordmonteret i mm (0: skyggefri om vinteren)
@@ -371,6 +376,8 @@ Distance of the border from the paper edge in mm	Rammens afstand fra papirkanten
 Distance of the line from the first point in mm: above a horizontal, to the right of a vertical dimension where positive	Linjens afstand fra det første punkt i mm: positiv over en vandret, til højre for en lodret målsætning
 Distance of the points of the calculation in mm; 0: by the size of the room	Afstand mellem beregningspunkterne i mm; 0: efter rummets størrelse
 Distance of two numbers (default 1)	Afstand mellem to numre (standard 1)
+Distance to the next piece downwards in mm (default 0)	Afstand til den næste del nedad i mm (standard 0)
+Distance to the next piece to the right in mm (default 20)	Afstand til den næste del til højre i mm (standard 20)
 Distribute vertically (default horizontally)	Fordel lodret (standard vandret)
 Distributes symbols, texts and graphics evenly between the first and the last one	Fordeler symboler, tekster og grafik jævnt mellem det første og det sidste
 Diversity factor of the loads (0: IEC 61439-1, table 101)	Belastningernes samtidighedsfaktor (0: IEC 61439-1, tabel 101)
@@ -385,9 +392,10 @@ Draw wires in their colour	Tegn ledninger i deres farve
 Draw wires to the connection points facing its free arms	Tegn ledere til tilslutningspunkterne over for dets frie arme
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Tegningsskala: faktisk længde pr. millimeter på siden, f.eks. 50 for 1 : 50 (størrelser af figurer, nye målsætninger)
 Draws a circuit from a description on a new page	Tegner en kreds ud fra en beskrivelse på en ny side
-Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Tegner en funktion i en enhed en gang til, f.eks. enstreget eller på en oversigtsside: det nye symbol viser funktionens data. En funktion, der kun er tegnet enstreget, får sit flerstregede symbol på denne måde. Repræsentationstypen følger af siden og symbolet. Med enclosure i stedet for page og symbol placerer den enheden for en hovedfunktion i tavlelayoutet
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. A terminal drawn once more on a schematic page is a piece of it: wired there, joined to the terminal, and one terminal in the strip. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Tegner en funktion i en enhed en gang til, f.eks. enstreget eller på en oversigtsside: det nye symbol viser funktionens data. En funktion, der kun er tegnet enstreget, får sit flerstregede symbol på denne måde. En klemme, der tegnes en gang til på en diagramside, er en del af den: tilsluttet dér, forbundet med klemmen og én klemme i klemrækken. Repræsentationstypen følger af siden og symbolet. Med enclosure i stedet for page og symbol placerer den enheden for en hovedfunktion i tavlelayoutet
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Tegner en side som SVG, som forhåndsvisningen viser den; valg: i sort-hvid, centreret på elementer, med elementerne på lag, der ikke udskrives, uden krydsreferencer (hvert slået fra som standard)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Tegner et område med et omrids af vilkårlig form: de enheder, hvis hovedfunktion ligger i det, får dets strukturbetegnelser i stedet for sidens
+Draws a terminal in pieces in a row on a schematic page, each showing the next connection points of its part: as many as it takes until all are drawn, or count. Each piece is wired where it stands and joined to the terminal (see place_function)	Tegner en klemme i dele i en række på en diagramside, hvor hver del viser de næste tilslutningspunkter i klemmens artikel: så mange, som der skal til, før alle er tegnet, eller count. Hver del tilsluttes, hvor den står, og er forbundet med klemmen (se place_function)
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Tegner en ledning mellem to tilslutningspunkter, f.eks. -K1:A1 til -S1:14 (#id:pin for tvetydige, navnet for potentialer, 1, 2… for punkter uden betegnelse)
 Draws a wire through two or more points	Tegner en ledning gennem to eller flere punkter
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Tegner ledningerne i deres farve på diagramsiderne og i PDF- / SVG-eksport eller i sort
@@ -465,7 +473,6 @@ Flat pattern of a copper bar (DXF)	Udfoldning af en kobberskinne (DXF)
 Flat patterns of all copper bars (DXF, ZIP)	Udfoldninger af alle kobberskinner (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Flade tage og jordmonteret: retning, modulerne vender mod, i grader, mod uret set ovenfra (0: mod +z)
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	For et symbol: nøglen til det medfølgende symbol, det tegnes i stedet for, f.eks. coil; begge skal have de samme tilslutningspunkter
-Forgets the manual order of the pins of a plug: they follow their designations	Glemmer den manuelle rækkefølge af benene i et stik: de følger deres betegnelser
 Forgets the whole record instead: every wire is new again	Glemmer i stedet hele registreringen: hver ledning er ny igen
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Formular: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (klemme- og kabeldiagrammer som tegninger), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Format for enhedens navn, et udtryk i formatsproget: letter, n (tæller, alene eller som pad(n, width)), page, column og row forbundet med &; standard er projektets betegnelsesformat (device_tags), ellers letter & n
@@ -512,6 +519,7 @@ Give a device tag or a part number	Angiv en enhedsbetegnelse eller et artikelnum
 Give a macro box, the name of a macro or all	Angiv en makroboks, navnet på en makro eller alle
 Give a macro or the name of one the project has	Angiv en makro eller navnet på en af projektets makroer
 Give either a page or a building and a level	Angiv enten en side eller en bygning og en etage
+Give either before or steps	Angiv enten before eller steps
 Give either view or definition	Angiv enten view eller definition
 Give items to add or to release	Angiv elementer, der skal tilføjes eller frigives
 Give only one of {}	Angiv kun én af {}
@@ -522,6 +530,7 @@ Give the length	Angiv længden
 Give the month and the day together	Angiv måned og dag sammen
 Give the name and the text of the file, or remove	Angiv filens navn og tekst, eller remove
 Give the segments or the scheme of a plugin, not both	Angiv segmenterne eller skemaet fra et plugin, ikke begge
+Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)	Giv klemmerne i området tilslutningsbetegnelserne fra de funktionsskabeloner, de udfylder; replaced viser, hvad de havde (standard false)
 Give the text of a weather file (epw), synthetic or remove	Angiv teksten i en vejrfil (epw), synthetic eller remove
 Give the window (id) or the room	Angiv vinduet (id) eller rummet
 Give values or a value set	Angiv værdier eller et værdisæt
@@ -533,6 +542,7 @@ Gives a cabinet the mounting planes, the area of the mounting plate and the sett
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	Giver en side en type baseret på den indbyggede type for dens art; en grafisk type afvises for en side med funktioner
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Giver en artikel i projektet producentens lysfordeling fra teksten i en EULUMDAT-fil (.ldt) eller IES-fil (.ies), eller fjerner den; belysningsberegningen bruger den for hver armatur med denne artikel
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	Giver et vindue i en væg eller et ovenlysvindue – eller hvert vindue i et rum – en solafskærmning til dagslyset på et tidspunkt, eller ændrer den, det har: et stof med den andel af lyset, det lader passere, og den andel, der er åbninger, eller lameller med deres bredde, afstand, hældning og reflektans, og hvor langt den er sænket. En ny solafskærmning er helt nede. Den del af et vindue, som dets solafskærmning dækker, lader kun sol og himmel slippe igennem, som solafskærmningen gør, og spreder resten af det, solafskærmningen lader passere, ind i rummet; dagslysfaktoren beregnes uden solafskærmning
+Gives the area that begins at a terminal a terminal part, which counts once and whose function templates the terminals of the area fill in strip order, never one of the next area; the terminal becomes a main terminal. get_strip lists the areas with the templates still open and the terminals without one	Giver det område, der begynder ved en klemme, en klemmeartikel, som tæller én gang, og hvis funktionsskabeloner områdets klemmer udfylder i klemrækkens rækkefølge, aldrig en fra næste område; klemmen bliver en hovedklemme. get_strip viser områderne med de endnu åbne skabeloner og klemmerne uden en
 Gives the item numbers of the project's symbols or function definitions a numbering scheme of the project, a library item, in place of the shipped one; with remove the shipped scheme applies again. Changes no number: answers with the items whose number does not fit the scheme	Giver elementnumrene på projektets symboler eller funktionsdefinitioner et nummereringsskema i projektet, et bibliotekselement, i stedet for det medleverede; med remove gælder det medleverede igen. Ændrer intet nummer: svaret angiver de elementer, hvis nummer ikke passer til skemaet
 Gives the parts of the bill of materials position numbers that stay when parts are added or removed; the report shows them as position. Without only_missing every part is numbered anew	Giver styklistens artikler positionsnumre, der bliver, når artikler tilføjes eller fjernes; rapporten viser dem som position. Uden only_missing nummereres hver artikel på ny
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	Giver grunden et vejrår til rummenes dagslys over et år (calculate_daylight_year): teksten i en vejrfil (EPW) med solens og himlens stråling i hver af årets 8760 timer, eller, hvor der ikke er en fil for stedet ved hånden, et år sammensat af klare, delvist skyede og overskyede dage ved en breddegrad og en længdegrad, som ikke er noget steds vejr. Den belysningsstyrke, som halvdelen af årets dagslystimer når, bliver grundens (set_daylight). Giver grundens dagslys med årets sted, dets solskinstimer og det, det sender til en flade på jorden
@@ -590,6 +600,8 @@ Id of one terminal symbol (see get_strip): its level is set on that symbol alone
 Id of the cable, for cables that share the tag (old files)	Kablets id, for kabler med samme mærkning (gamle filer)
 Id of the door or window (as listed by list_rooms)	Id for døren eller vinduet (som vist af list_rooms)
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	Id for det element, det monteres på, 0 for fladen; som standard skinnen, eller for et grebspunkt på bagsiden det, det allerede sidder på
+Id of the main terminal (see get_strip)	Id for hovedklemmen (se get_strip)
+Id of the one to put them before, together; without it and without steps: at the end	Id for den, de samlet skal sættes før; uden det og uden steps: til sidst
 Id of the panel item (from mounting_list)	Layoutelementets id (fra mounting_list)
 Id of the path or reservation	Id for vejen eller reservationen
 Id of the region	Områdets id
@@ -602,9 +614,16 @@ Identifier, e.g. A1 or CAB1	Betegnelse, f.eks. A1 eller CAB1
 Ids of interruption points	Id'er for afbrydelsespunkter
 Ids of page items	Id'er for sideelementer
 Ids of symbols and connection symbols (default: all symbols of the page)	Id'er for symboler og forbindelsessymboler (standard: alle symboler på siden)
+Ids of terminals of the blocks to split (see get_strip)	Id'er for klemmer i de blokke, der skal opdeles (se get_strip)
 Ids of the connection definition points	Id'er for forbindelsesdefinitionspunkterne
 Ids of the kept content (default: all of it)	Id'er for det bevarede indhold (standard: det hele)
 Ids of the pages to move, instead of or beside their names	ID'er for siderne, der skal flyttes, i stedet for eller ud over navnene
+Ids of the symbols of the pins to move (see get_plug)	Id'er for symbolerne for de ben, der skal flyttes (se get_plug)
+Ids of the symbols of the pins to number (see get_plug); without them all	Id'er for symbolerne for de ben, der skal nummereres (se get_plug); uden dem alle
+Ids of the terminals (see get_strip)	Klemmernes id'er (se get_strip)
+Ids of the terminals to join (see get_strip); a block joins with all its levels	Id'er for de klemmer, der skal samles (se get_strip); en blok samles med alle sine etager
+Ids of the terminals to move (see get_strip)	Id'er for de klemmer, der skal flyttes (se get_strip)
+Ids of the terminals to number (see get_strip); without them all	Id'er for de klemmer, der skal nummereres (se get_strip); uden dem alle
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Belysningsstyrke på arbejdsplanet, som feltet skal nå, i lx; uden: det, rummet kræver
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Belysningsstyrke udenfor, som halvdelen af et års dagslystimer når, i lx; 0: ikke kendt
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Belysningsstyrke under åben, overskyet himmel i lx, over 0 (standard 10000)
@@ -620,6 +639,7 @@ Installation plan: the aspects of the device tags shown, comma separated (assign
 Installation site (++) the region gives; empty = inherited	Installationssted (++), som området giver; tom = arvet
 Installation site aspect (++) of the page; the devices on the page move along	Aspektet opstillingssted (++) for siden; enhederne på siden flytter med
 Installation site filter (++)	Filter for opstillingssted (++)
+Instead of before: each moves this many places on, negative towards the start, so that gaps between them stay	I stedet for before: hver flyttes så mange pladser frem, negativt mod begyndelsen, så hullerne mellem dem bevares
 Integration profiles and status	Integrationsprofiler og -status
 Interruption point {} is not vertical: its texts already run along the conductor	Afbrydelsespunkt {} er ikke lodret: dets tekster løber allerede langs lederen
 Interruption points refer to: all (default), star, pairs or chain	Afbrydelsespunkter henviser til: all (standard), star, pairs eller chain
@@ -641,6 +661,7 @@ Item id of the function it shows; 0: a function of its own	Element-id for den fu
 Item id of the symbol (list_placements)	Element-id for symbolet (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	Element-id for symbolet for funktionen eller for en af dens placeringer (list_placements)
 Item id of the symbol or the panel item (list_placements)	Element-id for symbolet eller elementet i tavlelayoutet (list_placements)
+Item id of the terminal or of one of its pieces (get_strip)	Element-id for klemmen eller en af dens dele (get_strip)
 Item ids	Element-id'er
 Item ids to release from the box	Id for elementer, der frigives fra boksen
 Item ids to take into the box	Id for elementer, der tages med i boksen
@@ -653,6 +674,7 @@ Items of these kinds belong to the plant or to this project, whatever the standa
 Its colour (AutoCAD colour index, 1 to 255)	Dets farve (AutoCAD-farveindeks, 1 til 255)
 Its name	Dets navn
 Join the device of the new tag when it exists: functions, parts and data go to it (default off)	Sammenlæg med enheden med den nye betegnelse, hvis den findes: funktioner, varer og data går til den (standard fra)
+Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (ten terminals in fours give two blocks and two single ones); designations and jumpers stay	Samler klemmer i en klemrække til etageklemmer i klemrækkens rækkefølge: alle til én eller i grupper med det angivne antal etager (ti klemmer fire ad gangen giver to blokke og to enkelte); betegnelser og broer bevares
 Jumper number	Bronummer
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Bevar forbindelserne (standard): tilsluttede ledninger strækkes, flyttede ledninger bliver på de tilslutningspunkter og ledninger, hvor de ender; false kobler dem fra
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Bevar kapslingsklassen: varmeveksler eller køleenhed i stedet for filterventilatorer
@@ -715,6 +737,8 @@ Length in mm (action length)	Længde i mm (handlingen length)
 Length inside an enclosure per end in metres	Længde inde i en kapsling pr. ende i meter
 Length of a shield pigtail in mm	Længde af en skærmpigtail i mm
 Letter-code class (list_letter_codes), e.g. relay	Bogstavkodeklasse (list_letter_codes), f.eks. relay
+Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)	Etager i en blok: designation (etager med fælles betegnelse beholder en fælles; standard), block (ét nummer til blokken, så 7, 8a, 9b med letters=keep bliver til 1, 1a, 1b) eller each (et nummer til hver etage)
+Levels of each block; without it all terminals form one	Etager i hver blok; uden angivelse danner alle klemmer én
 Library id or customer rule set name to no longer verify against	Biblioteks-id eller navn på kunderegelsæt, der ikke længere skal verificeres op imod
 Library id or customer rule set name to verify against	Biblioteks-id eller navn på kunderegelsæt, der skal verificeres op imod
 Library the symbols are listed under (default: KiCad)	Bibliotek, som symbolerne vises under (standard: KiCad)
@@ -763,6 +787,7 @@ Lists the lines of the project texts without a translation, for each target lang
 Lists the macros placed on the pages (macro boxes) with macro, variant, placeholder values and number of items	Viser de makroer, der er placeret på siderne (makrobokse), med makro, variant, pladsholderværdier og antal elementer
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Viser skabenes monteringsplaner med deres flader, plader og afstandsbolte
 Lists the mounting points of an enclosure (faces, rails, mounting plates), the handles of the rail clips of its devices and the pairs items are mounted by, with places on the face; with id every handle and mounting point of that item	Viser monteringspunkterne i et skab (flader, skinner, montageplader), grebspunkterne på apparaternes skinneclips og de par, elementerne er monteret med, med deres plads på fladen; med id alle elementets grebs- og monteringspunkter
+Lists the numbering schemes of terminals and pins of the project and its standards: the rule of each and the standard it comes from (general: the project's own)	Viser nummereringsskemaerne for klemmer og ben i projektet og dets standarder: reglen for hvert skema og den standard, det kommer fra (general: projektets eget)
 Lists the numbering schemes of the library items: kind, segments, the levels of the tree and the standard of the open project the scheme comes from (general: the project's own, null: shipped)	Viser nummereringsskemaerne for bibliotekselementerne: type, segmenter, træets niveauer og den standard i det åbne projekt, som skemaet kommer fra (general: projektets eget, null: medleveret)
 Lists the page templates (built-in and the project's own)	Viser sideskabelonerne (indbyggede og projektets egne)
 Lists the page types: the built-in ones and those of the project, with their flags	Viser sidetyperne: de indbyggede og projektets, med deres flag
@@ -791,6 +816,7 @@ Lists the structure management: aspects of the pages, defined and used identifie
 Lists the subprojects taken out of the project, or the project it was taken from	Viser de delprojekter, der er udtaget fra projektet, eller det projekt, det er udtaget fra
 Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	Viser de symboler, der tilbydes til placering, med deres tilslutningspunkter i forhold til indsættelsespunktet; et udgået kun, når søgningen er dets nøgle eller navn
 Lists the ten cabinets of the project most similar to one, with a percentage from the size of the cabinet and the number, size, place and part of its items: templates for take_over_enclosure	Viser de ti skabe i projektet, der ligner et skab mest, med en procentsats ud fra skabets størrelse og antal, størrelse, plads og del for dets elementer: skabeloner til take_over_enclosure
+Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part	Viser de klemmeartikler i projektet og det indbyggede katalog, der passer til området fra en klemme til den næste hovedklemme: en funktionsskabelon for hver klemme med tilstrækkeligt mange tilslutningspunkter, PE for en PE-klemme; open er det, der forbliver ledigt. Til set_area_part
 Lists the terminal strips with their number of terminals and length on the rail	Viser klemrækkerne med deres antal klemmer og længde på skinnen
 Lists the terminations chosen for wire ends and the kinds there are	Viser de valgte afslutninger af lederender og de typer, der findes
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Viser teksterne for symbolerne, ledningerne og kabeldefinitionslinjerne på en side, som teksttilstanden viser dem, også tomme: feltnavnet, dets tekst, dets område i mm og dets indstillinger
@@ -834,9 +860,11 @@ Machine of that face (empty: the sheet machine)	Maskine til denne flade (tom: pl
 Machine {} is in use	Maskine {} er i brug
 Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	Bibliotekets makro (standard: dets eneste makro) eller projektets; en makro, som projektets standarder har under dette navn, kommer først
 Macro that generates its schematic	Makro, der genererer dens diagram
+Main terminals (default); false: ordinary ones	Hovedklemmer (standard); false: almindelige
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Vedligeholdelsesfaktor: den andel af lyset, der er tilbage med ældede lamper og snavsede flader, over 0 op til 1 (standard 0.8)
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	Gør en funktion til hovedfunktion for sin enhed: enhedens andre symboler for en hovedfunktion bliver hjælpefunktioner
 Makes pages or page items content of a project option	Gør sider eller sideelementer til indhold i en projektoption
+Makes terminals of a strip main terminals, or ordinary ones again. A main terminal begins an area that reaches to the next main terminal: a device on the rail that can have a part of its own (set_area_part); an ordinary terminal gives up the part of its area. In a block only the first terminal can be one	Gør klemmer i en klemrække til hovedklemmer eller til almindelige igen. En hovedklemme indleder et område, der rækker til næste hovedklemme: en enhed på skinnen, der kan have sin egen artikel (set_area_part); en almindelig klemme opgiver sit områdes artikel. I en blok kan kun den første klemme være det
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Gør lederne ved et stiks ben til ledere i et fladkabel: ben n får leder n, som på IDC-stik
 Manufacturer to prefer	Foretrukken producent
 Manufacturing package (CNC programs, JSON)	Produktionspakke (CNC-programmer, JSON)
@@ -882,6 +910,8 @@ Moves an enclosure or a room in the order of the tree of enclosures and rooms: b
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Flytter én ende af en ledning: den forlader det, den er tilsluttet, og forbindes med det, den møder; ledningen forbliver vinkelret
 Moves or turns an observer of a room, or changes its name or the height of its eyes	Flytter eller drejer en observatør i et rum, eller ændrer dens navn eller øjenhøjde
 Moves pages to another structure, e.g. another function or location, in one step	Flytter sider til en anden struktur, f.eks. en anden funktion eller placering, i ét trin
+Moves several pins of a plug in one step: together before another one, or each some places on; nothing is renumbered	Flytter flere ben på et stik i ét trin: samlet før et andet, eller hvert nogle pladser; intet omnummereres
+Moves several terminals of a strip in one step: together before another one, or each some places on; blocks move as a whole and nothing is renumbered	Flytter flere klemmer i en klemrække i ét trin: samlet før en anden, eller hver nogle pladser; blokke flyttes som helhed, og intet omnummereres
 Moves symbols, wires and texts; connected wire ends follow	Flytter symboler, ledninger og tekster; tilsluttede ledningsender følger med
 Moves the page before this page of its section (or of the section given)	Flytter siden foran denne side i dens afsnit (eller i det angivne afsnit)
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Flytter afsnittet foran dette afsnit i dets overordnede afsnit (eller i det angivne); det beholder sit nummer, medmindre nummeret er optaget der (omnummerér med renumber_pages sections)
@@ -1033,15 +1063,20 @@ Number of cores of the cable (default: 3, three-phase 5)	Antal ledere i kablet (
 Number of equal bars	Antal ens skinner
 Number of indexed values (0 = a single value)	Antal indekserede værdier (0 = én enkelt værdi)
 Number of objects of the group to skip (default 0)	Antal objekter i gruppen, der springes over (standard 0)
+Number of pieces (default: until all connection points of the part are drawn)	Antal dele (standard: indtil alle artiklens tilslutningspunkter er tegnet)
 Number of rows	Antal rækker
 Number of the control point along the route, from 1	Støttepunktets nummer langs føringen, fra 1
 Number of the control point along the route, from 1 (all if missing)	Støttepunktets nummer langs føringen, fra 1 (alle, hvis det mangler)
 Number of the point after which a new point at x, z is added	Nummer på det punkt, et nyt punkt ved x, z tilføjes efter
 Number of the point that goes to x, z (1: the start)	Nummer på det punkt, der flyttes til x, z (1: starten)
 Number of the point that is taken out	Nummer på det punkt, der fjernes
+Number only designations with a ?, the place of a number not given yet	Nummerér kun betegnelser med et ?, pladsen for et endnu ikke tildelt nummer
+Numbering scheme of the library whose rule applies (list_member_numberings); the other parameters given change it	Nummereringsskema i biblioteket, hvis regel gælder (list_member_numberings); de andre angivne parametre ændrer den
 Numbering schemes of the library items and the shipped items in number order	Nummereringsskemaer for bibliotekselementerne og de medleverede elementer i nummerrækkefølge
 Numbers the pages with a start value and step; released pages keep their name	Nummererer siderne med en startværdi og et trin; frigivne sider beholder deres navn
+Numbers the pins of a plug by rule, as number_terminals does for a strip; the pins of a coupled counterpart that mate with them take the same designations	Nummererer benene i et stik efter regel, ligesom number_terminals gør for en klemrække; benene i et koblet modstykke, der passer sammen med dem, får de samme betegnelser
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Nummererer klemmerne i en klemrække 1 … n i rækkefølge; ikke-numeriske betegnelser som PE bevares
+Numbers the terminals of a strip by rule: start, step, prefix and suffix, the sequence, and what becomes of letters, the levels of a block and N and PE terminals; jumpers, blocks and the order stay	Nummererer klemmerne i en klemrække efter regel: startværdi, trin, præfiks og suffiks, rækkefølgen og hvad der sker med bogstaver, etagerne i en blok samt N- og PE-klemmer; broer, blokke og klemrækkens orden bevares
 Numbers the wires by the numbering scheme of the project	Nummererer ledningerne efter projektets nummereringsskema
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=værdi, OPTION!=værdi, OPTION=a|b forbundet med & (tom: altid)
 Object {} has no text field {}	Objektet {} har intet tekstfelt {}
@@ -1101,7 +1136,9 @@ Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, plan
 Only wire, cable or tube	Kun wire, cable eller tube
 Only wires with this state: open, one_end, locked, wired, changed or problem	Kun ledninger med denne tilstand: open, one_end, locked, wired, changed eller problem
 Opaque background in the paper colour	Uigennemsigtig baggrund i papirfarven
+Open; false: closed again	Åben; false: sluttet igen
 Openings: auto (punch of the size, else contour) or contour	Åbninger: auto (stempel i størrelsen, ellers kontur) eller contour
+Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Åbner eller slutter skille-, afbryder- og sikringsklemmer i en klemrække: siderne på en åben er adskilte net i tegningen, listerne og klemrapporterne; beskyttelse, kabeldimensionering, belastninger og kortslutning beregnes med den sluttet
 Operating pressure in bar (0 = hose ratings are not checked)	Driftstryk i bar (0 = slangernes trykklasser kontrolleres ikke)
 Option name	Indstillingsnavn
 Option name, e.g. STARTER	Indstillingsnavn, f.eks. STARTER
@@ -1147,6 +1184,7 @@ Parameter {} does not go with {}	Parameteren {} passer ikke sammen med {}
 Parameters of the prompt	Promptens parametre
 Part lifecycle	Artiklens livscyklus
 Part number of a luminaire for the ceiling	Artikelnummer på en loftarmatur
+Part number of a terminal part; empty: the area has the parts of the strip	Artikelnummer på en klemmeartikel; tomt: området har klemrækkens artikler
 Part number of the base	Artikelnummer for basen
 Part number of the cable	Kablets varenummer
 Part number of the carrier (per metre)	Kabelbærerens artikelnummer (pr. meter)
@@ -1405,6 +1443,8 @@ Selectivity and back-up protection of device pairs from the manufacturers' table
 Sends library items of the project with their revisions to a master library (another project folder or library folder), which undo does not take back: lists what would be sent unless dry_run is false. Sent are the items newer in the project, a new one only when it is named or with new. An item newer in the master, changed on both sides or removed on a side is never written and listed with its case and both dates (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synchronize first (sync_library)	Sender bibliotekselementer i projektet med deres revisioner til et hovedbibliotek (en anden projektmappe eller biblioteksmappe), hvilket fortryd ikke tager tilbage: viser, hvad der ville blive sendt, medmindre dry_run er false. De elementer, der er nyere i projektet, sendes, et nyt kun når det nævnes, eller med new. Et element, der er nyere i hovedbiblioteket, ændret på begge sider eller fjernet på en side, skrives aldrig og vises med sit tilfælde og begge datoer (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synkroniser først (sync_library)
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	Flytter symboler, tekster, billeder og figurer bag de andre af samme slags
 Separator: semicolon, comma or tab	Separator: semicolon, comma eller tab
+Sequence of the numbers: order (that of the plug; default), page (page by page, left to right) or cable (by the cables and their cores)	Numrenes rækkefølge: order (stikkets; standard), page (side for side, fra venstre mod højre) eller cable (efter kablerne og deres ledere)
+Sequence of the numbers: order (that of the strip; default), page (page by page, left to right), level (the lowest level of all blocks first) or cable (by the external cables and their cores)	Numrenes rækkefølge: order (klemrækkens; standard), page (side for side, fra venstre mod højre), level (først den nederste etage i alle blokke) eller cable (efter de eksterne kabler og deres ledere)
 Sequences of commands kept in the project, each a command of its own	Rækker af kommandoer gemt i projektet, hver sin egen kommando
 Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Angiver en indstilling for projektet; projektniveauet går forud for bruger, arbejdsstation og firma (undtagen indstillinger for denne computer som project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Angiver, hvordan krydsreferencer vises (kun de angivne indstillinger), og viser indstillingerne
@@ -1516,10 +1556,14 @@ Smallest inner radius as a multiple of the thickness	Mindste indvendige radius s
 Smallest room kept, m² (default 1; kept with the floor plan)	Mindste rum der beholdes, m² (standard 1; gemmes med plantegningen)
 Smallest web at cutouts	Mindste materiale ved udskæringer
 Smallest web between holes	Mindste materiale mellem huller
+Sort by the new designations; without it everything keeps its place	Sortér efter de nye betegnelser; uden dette beholder alt sin plads
 Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	Sorterer betegnelserne for et aspekt, niveau for niveau, eller koderne for et sideaspekt; derefter kan de igen flyttes i hånden, og intet omnummereres
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sorterer siderne efter deres betegnelse inden for afsnittene: efter sidetræets niveauer (uden dem efter alle aspekter), efter koderne for et sideaspekt i den rækkefølge, de er defineret, derefter efter sidenummer
+Sorts the pins of a plug once by a criterion; without one by their designations, and the order made by hand is forgotten	Sorterer benene på et stik én gang efter et kriterium; uden kriterium efter deres betegnelser, og den manuelt lavede rækkefølge glemmes
+Sorts the terminals of a strip once by a criterion; the levels of a block stay together	Sorterer klemmerne i en klemrække én gang efter et kriterium; etagerne i en blok bliver sammen
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Kilde for en forbindelse: placement (den ende, der blev placeret først) eller tag_order (den ende, hvis apparatbetegnelse kommer først)
 Spare terminals at the end of the strip	Reserveklemmer i enden af klemrækken
+Splits multi-level terminals of a strip into single terminals side by side	Opdeler etageklemmer i en klemrække i enkelte klemmer ved siden af hinanden
 Springback in percent of the angle	Tilbagefjedring i procent af vinklen
 Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Standarder adskilt med kommaer, første match vinder, f.eks. acme, nfpa; tom: kun General; navne skrives med små bogstaver og indeholder kun bogstaver, cifre, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Start forfra på hver side, hvis betegnelse (struktur og dokumenttype) afviger fra den forrige side
@@ -1566,6 +1610,7 @@ Tag new devices by the format (default off: letter & n)	Betegn nye enheder efter
 Tag of the terminal strip, e.g. -X1	Klemrækkens betegnelse, f.eks. -X1
 Tags of the devices that move it back	Mærkninger for de enheder, der bevæger den tilbage
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Mærkninger for de enheder, der bevæger den fremad, mens de er til eller i drift, adskilt af mellemrum; en motor, der drejer baglæns, bevæger den tilbage
+Take free numbers from the start on (default); false: go on after the highest number of what is not numbered	Brug ledige numre fra startværdien og opefter (standard); false: fortsæt efter det højeste nummer blandt det, der ikke nummereres
 Take the blind away	Fjern solafskærmningen
 Take the cut lengths over as cable lengths	Overtag afkortningslængderne som kabellængder
 Take the light distribution away	Fjern lysfordelingen
@@ -1592,6 +1637,10 @@ Terminal designation to put it before; without it: at the end	Betegnelse på kle
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Klemmebetegnelse, eller nøglen for en klemme på en etage sat på symbolet (3@2)
 Terminal designations in strip order, separated by commas	Klemmebetegnelser i rækkefølge, adskilt af kommaer
 Terminal order, levels, jumpers, spare terminals and accessories	Klemmerækkefølge, etager, broer, reserveklemmer og tilbehør
+Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)	Klemmer eller ben til en nulleder: number (standard), count (de bliver, og der springes et nummer over for hver) eller skip (de bliver og optager intet nummer)
+Terminals or pins of a protective conductor: number (default), count or skip, as for n	Klemmer eller ben til en beskyttelsesleder: number (standard), count eller skip, som for n
+Text after the number	Tekst efter nummeret
+Text before the number	Tekst før nummeret
 Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition	Tekstfelt, som list_text_fields benævner det: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable eller cable_definition
 Text height in mm (0: fitted to the page)	Teksthøjde i mm (0: tilpasset siden)
 Text height in mm (default 3.5)	Teksthøjde i mm (standard 3.5)
@@ -1630,6 +1679,7 @@ The cycle time has to be between 1 and 10000 ms	Cyklustiden skal være mellem 1 
 The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced, harness_item), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Definitionen som JSON med navn (snake_case) og titel: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced, harness_item), filter, levels (by: structure, type, page_tree, section, panel_layout eller {\"format\": \"…\"}), leaf (et objekts titel som format), sorts (format, descending), columns (header, format, width) og inputs (name, label, of: de formater, der søges i)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definitionen som JSON med dens navn (snake_case) og titel: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load eller assembly), filter, each, sorts (format, descending) og columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (et trin fra list_report_steps)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definitionen som JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load eller assembly), filter, each, sorts (format, descending) og columns (header, format, width, optional, aggregate, tags, device_links), groups, total
+The designations the function templates of the parts name, for the terminals or pins that fill them; one without a name stays. Goes before the numbers	De betegnelser, som artiklernes funktionsskabeloner angiver, til de klemmer eller ben, der udfylder dem; en uden navn forbliver, som den er. Går forud for numrene
 The devices do not fit onto rail {}	Enhederne passer ikke på skinnen {}
 The devices on the pages get the new structure too (default true)	Apparaterne på siderne får også den nye struktur (standard true)
 The drawing as DXF text	Tegningen som DXF-tekst
@@ -1638,6 +1688,7 @@ The feedback (CSV with header or JSON)	Tilbagemeldingen (CSV med overskriftsræk
 The fields of its dialog with their values	Felterne i dens dialog med deres værdier
 The file the new revision was read from, to link instead (default: the linked file stays)	Filen, den nye revision blev læst fra, som skal knyttes i stedet (standard: den tilknyttede fil bevares)
 The first page number must not be negative	Første sidenummer må ikke være negativt
+The first terminal of a block is on its top level instead of the bottom	Den første klemme i en blok sidder på den øverste etage i stedet for den nederste
 The format xlsx needs a path	Formatet xlsx kræver en sti
 The group to show: its path from an earlier answer (default: the outermost groups)	Gruppen, der vises: dens path fra et tidligere svar (standard: de yderste grupper)
 The items of General are the project's own: edit them where they are	Elementerne i General er projektets egne: redigér dem, hvor de er
@@ -1655,6 +1706,7 @@ The linked file, relative to the project folder or absolute	Den tilknyttede fil,
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	Armaturerne på rummets loft bliver og lyser sammen med feltet; uden: feltet træder i deres sted
 The machine makes its holes and cutouts (false: they are left out of the drilling pattern and the programs)	Maskinen laver dets huller og udskæringer (false: de udelades af boremønsteret og programmerne)
 The macro, or a macro library with it (JSON); needed for a macro without parameters, which the project does not keep	Makroen eller et makrobibliotek med den (JSON); nødvendig for en makro uden parametre, som projektet ikke beholder
+The main terminals divide the strip into areas with parts of their own (default); false: the strip is one device with its own parts	Hovedklemmerne deler klemrækken i områder med egne artikler (standard); false: klemrækken er én enhed med egne artikler
 The message text, kept for the list of accepted messages	Meddelelsesteksten, der gemmes til listen over accepterede meddelelser
 The name must not be empty	Navnet må ikke være tomt
 The name of a report definition must be snake_case: {}	Navnet på en rapportdefinition skal være snake_case: {}
@@ -1667,6 +1719,7 @@ The numbers given begin again elsewhere: leave restart out, or number all parts 
 The ordered standards of the project that library items are looked up in, first match down to General	Projektets ordnede standarder, som bibliotekselementer søges i, første match ned til General
 The pages do not use the aspect {}	Siderne bruger ikke aspektet {}
 The pages to move (names separated by commas)	Siderne, der skal flyttes (navne adskilt af kommaer)
+The pieces would lie on one another: give dx or dy	Delene ville ligge oven på hinanden: angiv dx eller dy
 The plinth height must not be negative	Sokkelhøjden må ikke være negativ
 The plot frame {} is in use	Plotrammen {} er i brug
 The plot frame {} is used by the pages {}: after this change no standard of the project would have it	Plotrammen {} bruges af siderne {}: efter denne ændring ville ingen standard i projektet have den
@@ -1911,8 +1964,10 @@ Write the table to this file: an Excel workbook when its name ends in .xlsx, els
 Writes the text of a prompt of list_prompts for the project	Skriver teksten til en prompt fra list_prompts for projektet
 X of the point in mm from the left of the enclosure	Punktets X i mm fra kapslingens venstre side
 X position in mm	X-position i mm
+X position of the first piece in mm	X-position for den første del i mm
 Y of the point in mm from the top of the enclosure	Punktets Y i mm fra kapslingens top
 Y position in mm (downwards)	Y-position i mm (nedad)
+Y position of the first piece in mm (downwards)	Y-position for den første del i mm (nedad)
 \"{}\" is no corner: two numbers with a comma, e.g. 60,40	\"{}\" er ikke et hjørne: to tal med komma, f.eks. 60,40
 along needs the side auto	along kræver siden auto
 any, wires, cables or tubes	any, wires, cables eller tubes
@@ -1925,6 +1980,8 @@ compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or 
 connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection (ét nummer for alle ledninger i en forbindelse) eller wire (hver ledning mellem to tilslutningspunkter sit eget nummer)
 controller, io_device, drive, hmi or other	controller, io_device, drive, hmi eller other
 copper or aluminium	copper eller aluminium
+designation (default), page (page by page, left to right), cable (by the cables and their cores) or numeric (by the first number)	designation (standard), page (side for side, fra venstre mod højre), cable (efter kablerne og deres ledere) eller numeric (efter det første nummer)
+designation (forgets the order made by hand), page (page by page, left to right), cable (by the external cables and their cores), jumper (the terminals of a jumper side by side) or numeric (by the first number)	designation (glemmer den manuelt lavede rækkefølge), page (side for side, fra venstre mod højre), cable (efter de eksterne kabler og deres ledere), jumper (klemmerne i en bro ved siden af hinanden) eller numeric (efter det første nummer)
 device (default), position, cross_section or number	device (standard), position, cross_section eller number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection eller inspection_data
 drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (standard): den angivne længde; free: længden af det frie rum, det ligger i; neighbour: længden af den nærmeste skinne, kanal eller samleskinnesystem i samme retning, med begge ender, hvis det ligger ved siden af

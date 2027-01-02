@@ -127,6 +127,19 @@ cables y
 diagrama de cables, cables en la lista de materiales por longitud, comprobaciones de
 cables desconocidos y de conductores usados dos veces o que no están en el cable.
 
+Una línea de definición de cable puede dibujar una *pantalla*. Con un nombre en sus propiedades es la pantalla de ese nombre
+del cable (`show_shield --page 1 --id 42 --name S1`): una nueva cubre los conductores que cruza la línea, y otra línea
+con el mismo nombre, también en otra página, muestra la misma pantalla y añade los conductores que cruza. Otro nombre es otra
+pantalla; escrito en la única línea que muestra una pantalla, la renombra. El nombre está antes del comienzo de la línea. Una
+línea acortada no quita ningún conductor a la pantalla. La comprobación de los conductores de cable avisa de un nombre del
+que el cable no tiene pantalla y de un conductor cruzado que la pantalla no cubre; `show_shield` con el mismo nombre
+añade el conductor.
+Los conductores de un cable se introducen como designaciones separadas por espacios (`BN BK GY GNYE`) o en
+notación abreviada: `4x1.5` da los conductores 1 a 4 de 1,5 mm², `4G1.5` tres conductores y el conductor de
+protección GNYE, `2x2x0.5` dos pares, `3x14 AWG` un tamaño en AWG y `4G` solo los conductores. Los hilos
+siguen en los conductores de su lugar. Intro o salir del campo toma los conductores; una notación que no da
+un cable (`3x120+70`, `0x1.5`) se rechaza con el motivo. `add_cable` y `set_cable` toman lo mismo en `cores`.
+
 *Longitud adicional de los cables de campo* en las propiedades de un aparato se suma a cada cable de campo que termina en él, una vez por
 extremo, p. ej. para el recorrido dentro de una máquina desde el último nodo hasta el motor. Se añade a la reserva y a la longitud dentro del armario
 que las reglas del *Cableado de campo* dan a cada cable; después se redondea la longitud de corte. `field_plan` muestra ambos
@@ -177,6 +190,11 @@ asignaciones de cable/conductor y las demás páginas no cambian. Si no se encue
 colocación libre, cambie las opciones o coloque los textos uno a uno. Las posiciones
 guardadas sobreviven a guardar/reabrir y usan la misma ruta de dibujo para la
 exportación SVG/PDF.
+
+Un cable dibujado en varias páginas indica debajo del texto de cada una de sus líneas de definición
+dónde están sus líneas en las otras páginas, por ejemplo `/2.4`. Las referencias tienen el formato de
+las referencias cruzadas del proyecto (con *Mostrar solo la primera referencia cruzada de cada tipo de representación*: la primera de ellas) y llevan a la otra
+línea con Ctrl + clic y como enlaces del PDF. Un cable dibujado en una sola página no muestra ninguna.
 
 Para renombrar un cable, haga clic derecho en su línea de definición o en su texto y
 elija **Renombrar cable…**. La misma acción está en el navegador de cables y en las
