@@ -2,7 +2,7 @@
 
 use openecraft_core::analysis::Analysis;
 use openecraft_core::geom::p;
-use openecraft_core::model::{JumperLink, Project, SymbolInst, Wire};
+use openecraft_core::model::{JumperLink, Project, StripAccessory, SymbolInst, Wire};
 use openecraft_core::netlist::Netlist;
 use openecraft_core::parts::{FnKind, FunctionTemplate, Part, PartsDb};
 use openecraft_core::terminal_optimize::{optimize, Class, Optimized, Options};
