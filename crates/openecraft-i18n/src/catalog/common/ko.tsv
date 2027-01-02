@@ -138,7 +138,6 @@ Commercial data	상업 데이터
 Compacting the database…	데이터베이스를 압축하는 중…
 Company	회사
 Comparison schemes	비교 스키마
-Component	구성품
 Components (assembly)	구성 요소(어셈블리)
 Condition	조건
 Conductor	도체
@@ -452,6 +451,7 @@ Lifecycle	수명 주기
 Light	밝게
 Light distribution	배광
 Lighting	조명
+Limit	한계
 Limit (%)	한계(%)
 Limit of the glare rating	눈부심 등급 한계
 Limits	한계값
@@ -1021,6 +1021,7 @@ Tags to be numbered later (-K1?)	나중에 번호를 매길 태그 (-K1?)
 Target	대상
 Task area	작업 영역
 Technical data	기술 데이터
+Temperature	온도
 Temperature-rise verification (IEC 61439-1)	온도 상승 검증 (IEC 61439-1)
 Terminal	단자
 Terminal diagram	단자 다이어그램
@@ -1044,6 +1045,7 @@ The classes cannot be read: {}	클래스를 읽을 수 없습니다: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	순서대로 나열한 명령: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	사본은 해당 구조 또는 구역의 가장 큰 번호 다음 번호를 받습니다
 The doors shown closed (otherwise they are left out and the inside shows)	문을 닫힌 상태로 표시(그렇지 않으면 생략되어 내부가 보임)
+The export profile {} is no scheme of a table	내보내기 프로필 {}은(는) 표 구성표가 아닙니다
 The first {} of {} rows	처음 {}개 행 (전체 {}개)
 The freestanding PV array {} stands outside the plot boundary	지상형 태양광 어레이 {}이(가) 부지 경계 밖에 있습니다
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	눈부심은 가정한 좌석에서 평가됩니다: 그리드상에서 앉은 자세로 방의 두 축을 바라봅니다
@@ -1141,6 +1143,7 @@ Unknown segment: {}	알 수 없는 구간: {}
 Unknown setting: {}	알 수 없는 설정: {}
 Unknown symbol {}	알 수 없는 심볼 {}
 Unknown symbol: {}	알 수 없는 심볼: {}
+Unknown table: {}	알 수 없는 표: {}
 Unknown view: {}	알 수 없는 보기: {}
 Unplaced	배치되지 않음
 Update	업데이트

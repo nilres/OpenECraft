@@ -313,8 +313,10 @@ The parts server has no form library yet	Serverul de piese nu are încă o bibli
 The project has no file yet: pass a path	Proiectul nu are încă un fișier: indicați o cale
 The project has no title blocks, report schemes or plot frames of its own	Proiectul nu are cartușe, scheme de rapoarte sau chenare proprii
 The project server has no project {} for this user	Serverul de proiecte nu are niciun proiect {} pentru acest utilizator
+The scheme {} is of the table {}	Schema {} este a tabelului {}
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Starea simulării în curs: dispozitive cu tensiune, curent și putere, potențiale și schimbările de stare de până acum
 The table a pane of a plugin shows of the open project (the panes: plugins)	Tabelul pe care un panou al unui plugin îl arată despre proiectul deschis (panourile: plugins)
+The table scheme (export profile) the file was written with	Schema de tabel (profilul de export) cu care a fost scris fișierul
 The value; empty removes the value of the level	Valoarea; goală elimină valoarea nivelului
 This command needs a project: --project <file>	Această comandă necesită un proiect: --project <fișier>
 This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Acest proiect este de dinainte ca dimensiunile textelor să fie înălțimi ale majusculelor (ISO 3098): textele sale se tipăresc cu aproximativ 11 % mai mari. upgrade_text_heights --mode scale păstrează înălțimea lor tipărită, scale_round o rotunjește la 0,1 mm, keep lasă numerele

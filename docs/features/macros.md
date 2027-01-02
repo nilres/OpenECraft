@@ -394,6 +394,11 @@ A **new row** makes a new object: a row without a key, or a copied row with a ne
 or number, becomes a device without a symbol (it stays in the table and can be placed
 later), a cable, a page after the page of the row before it, or a part, with the values of
 its cells; a row whose object was deleted meanwhile is reported and not applied. All of it is one undo step.
+A **scheme** (*Scheme* in the table) chooses the columns shown and written to a file, their order, headings of
+their own, a filter and the language of the file; columns that *only inform* are written, but a change of them in the
+file is not applied. The file is read back with the scheme it was written with. A text the file has in a translation is
+not changed by it: that is done in the dictionary. A scheme is an export profile of the exports `table` (Excel) and
+`table_csv`: `export --profile List --path list.xlsx`, then `table_import --table devices --path list.xlsx --scheme List`.
 report tables export as Excel workbooks from the Reports window and with `report
 --format xlsx --path …` (bold, frozen header row with filter, numbers as numbers,
 codes such as `007` kept as text).

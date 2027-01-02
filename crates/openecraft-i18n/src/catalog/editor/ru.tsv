@@ -79,6 +79,7 @@ A cable for each symbol of a device	Отдельный кабель для ка�
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Кабельный ввод для каждого кабеля, который выходит из шкафа и не находит свободного подходящего ввода
 A cable of the bus type for every connection without cable	Кабель шинного типа для каждого соединения без кабеля
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Кабель, выходящий из шкафа и не находящий свободного ввода, получает ввод своего размера: в крыше для устройства в помещении, в днище для поля или шкафа, висящего на стене
+A change of this column in the file is not applied	Изменение этого столбца в файле не применяется
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Изменённый код делает систему собственной системой проекта; шаблон проекта передаёт её дальше. Устройства сохраняют обозначения, пока их не переименуют.
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Контрольная точка хранит весь проект (листы, устройства, изделия, настройки) без выпуска ревизии. Выпуск ревизии тоже его сохраняет.
 A comparison scheme pairs the objects of projects without a common history by their names and properties. Nothing can be taken over then.	Схема сравнения сопоставляет объекты проектов без общей истории по именам и свойствам. Перенести изменения при этом нельзя.
@@ -97,6 +98,7 @@ A frame behind the door that swings out on its hinges: click the cabinet in the 
 A function drawn in {} shows its cross references to {}	Функция, начерченная в {}, показывает свои перекрёстные ссылки на {}
 A further view of the model beside the others, at the same scale	Ещё один вид модели рядом с остальными, в том же масштабе
 A grid size the page keeps as its own; (your grid size): the page uses yours	Шаг сетки, который лист оставляет за собой; (ваш шаг сетки): лист использует ваш
+A heading cannot contain {}: {}	Заголовок не может содержать {}: {}
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Крупный текст поперёк каждого листа, например ЧЕРНОВИК, пока готовится изменение; тексты принимают заполнители, пусто: без штампа.
 A level on top of the highest one	Этаж над самым верхним
 A local file opens locally, a server project is opened on the project server again	Локальный файл открывается локально, проект с сервера снова открывается на сервере проектов
@@ -707,6 +709,7 @@ Comparison scheme {}	Схема сравнения {}
 Compartments: {}	Отсеки: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Полное обозначение: {}\nНедостающие аспекты берутся из листа (=функц. назначение +место установки) или из рамки структуры, в которой лежит символ.
 Completed planning data ({})	Завершённые данные планирования ({})
+Component	Деталь
 Concrete base	Бетонное основание
 Condition (OPTION=value & …)	Условие (OPTION=значение & …)
 Conductive frame	Проводящая конструкция
@@ -1459,6 +1462,7 @@ Harness {} has blanks around its tag: remove them	Вокруг обозначе�
 Head (CPU / coupler)	Головной модуль (CPU / соединитель)
 Header	Заголовок
 Header row	Строка заголовка
+Heading in the file	Заголовок в файле
 Headings	Заголовки
 Heat map	Тепловая карта
 Heated to {} % of what trips it	Нагрев: {} % от порога срабатывания
@@ -1539,6 +1543,7 @@ Identifiers	Идентификаторы
 Identifiers in use that are not defined are reported by the check.	Используемые идентификаторы без определения выявляются проверкой.
 Identifiers of the structure management	Идентификаторы управления структурой
 Identifying letters	Буквенные коды
+Identifying letters separated by blanks, e.g. X M	Буквенные коды через пробел, напр. X M
 Illuminance outside	Освещённость снаружи
 Image drawn when the part has no picture	Изображение, рисуемое, если у изделия нет изображения
 Image…	Изображение…
@@ -2326,6 +2331,7 @@ Only designations with ?	Только обозначения с ?
 Only devices on the current page	Только устройства на текущем листе
 Only frames no page uses can be deleted	Удалять можно только рамки, которые не используются ни одним листом
 Only in the project	Только в проекте
+Only informs	Только для сведения
 Only messages of the current page	Только сообщения текущего листа
 Only of the same function category	Только той же категории функций
 Only on pages of these types (none ticked: on all)	Только на листах этих типов (ничего не отмечено: на всех)
@@ -3366,6 +3372,7 @@ Sort pages by designation	Сортировать листы по обознач�
 Sorts the identifiers of each level once; afterwards they can be moved by hand again	Один раз сортирует идентификаторы каждого уровня; затем их снова можно перемещать вручную
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Сортирует листы внутри их разделов по обозначению: уровни дерева листов и порядок видов документов (управление структурой)
 Source and target	Источник и цель
+Source and target of cables	Источник и цель кабелей
 Source and target of connections	Источник и цель соединений
 Source language	Исходный язык
 Source or target	Источник или цель
@@ -3587,6 +3594,7 @@ The check warns about cable ducts filled above this level	Проверка пр�
 The checkpoints changed meanwhile	Контрольные точки тем временем изменились
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Проверки соблюдают расстояния между классами и допускают перекрытие классов, как задано в «Проверках компоновки»
 The column holds device tags	Столбец содержит обозначения устройств
+The columns shown and written to a file, their order and the language of the file; a file is read back with the scheme it was written with	Показываемые и записываемые в файл столбцы, их порядок и язык файла; файл читается со схемой, с которой записан
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Команды всех плагинов по плагинам, с поиском; звёздочка закрепляет команду на вкладке «Плагины»
 The comment or markup is no longer in the project	Комментария или пометки больше нет в проекте
 The comparison scheme {} is not there any more	Схемы сравнения {} больше нет
@@ -3627,6 +3635,10 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Показанный шкаф или помещение (его имя) и его вид: сторона, план или 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Шкаф стоит левой стороной к правой стороне выбранного; провода проходят между ними через кабельные проходы
 The enclosures bayed with this one beside it, as they stand in the line-up	Шкафы, пристыкованные к этому, рядом с ним, как они стоят в ряду
+The end at a terminal or plug	Конец у клеммы или разъёма
+The end whose device has these letters	Конец, устройство которого имеет эти буквы
+The end whose device tag comes first	Конец, обозначение устройства которого идёт первым
+The end whose structure identifiers come first	Конец, структурные обозначения которого идут первыми
 The endpoint cannot start: {}	Конечная точка не может запуститься: {}
 The export profile {} belongs to another export: choose another name	Профиль экспорта {} относится к другому экспорту: выберите другое имя
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Поверхность шкафа, которой параллелен лист: его положение и расстояние измеряются на этой поверхности и от неё
@@ -3634,6 +3646,7 @@ The file could not be imported as parts.	Не удалось импортиро�
 The file has settings this version does not know, they are left out: {}	В файле есть настройки, неизвестные этой версии, они пропущены: {}
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Файл не относится ни к одному из форматов, из которых читаются изделия: CSV, JSON, BMEcat, EPLAN XML, EDZ или ZIP-пакет конфигуратора корпусов.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Первая главная функция и блок устройства, а не список всех; вспомогательные контакты главной функции перечисляются всегда
+The first rule that tells the two ends apart decides; without one the source of the first connection of the cable is that of the cable. Cable reports list the source first.	Решает первое правило, различающее два конца; без него источником кабеля считается источник его первого соединения. В отчётах по кабелям источник указывается первым.
 The folder holds no project folder (.oecproj file).	В папке нет папки проекта (файла .oecproj).
 The folder holds several project folders: choose the folder of one of them.	В папке несколько папок проектов: выберите папку одного из них.
 The form comes from the standard {}: make a new scheme of it to change it	Форма взята из стандарта {}: чтобы изменить её, создайте из неё новую схему
@@ -3719,6 +3732,7 @@ The operation journal of the project cannot be written, and the files of the pro
 The order of the terminals on the strip changes	Порядок клемм на колодке меняется
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	Упорядоченные стандарты, в которых ищутся элементы библиотеки проекта, списки отдельных видов и каждый элемент с его стандартом и закреплением
 The other paste commands go before this setting.	Остальные команды вставки имеют приоритет над этой настройкой.
+The other way round than the rules for cables say; the reports of the cable follow	Наоборот по сравнению с правилами для кабелей; отчёты по кабелю следуют этому
 The page belongs to a switched-off option – read only	Лист относится к отключённой опции – только чтение
 The page has changed	Страница изменилась
 The page keeps this grid size; the other pages use yours	Лист сохраняет этот шаг сетки; остальные листы используют ваш
@@ -3821,6 +3835,7 @@ The rooms of the level side by side; click the level again for all of the plant	
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Помещения с требуемой и достигнутой освещённостью и равномерностью; щелчок показывает помещение
 The same position number: {}	Тот же номер позиции: {}
 The scheme has this rule already	В схеме уже есть это правило
+The scheme needs a column	Схеме нужен столбец
 The second fault is checked at the line-to-earth voltage	Двойное замыкание проверяется при напряжении между фазой и землёй
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Выбранное устройство выделяется на всех страницах: катушка со всеми её контактами, остальные функции устройства
 The selected devices side by side on the selected rail, from its left end	Выбранные устройства рядом друг с другом на выбранной рейке, начиная с её левого конца

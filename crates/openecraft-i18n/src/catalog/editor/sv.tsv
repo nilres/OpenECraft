@@ -79,6 +79,7 @@ A cable for each symbol of a device	En kabel för varje symbol i en apparat
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	En kabelförskruvning för varje kabel som lämnar ett skåp och inte hittar någon ledig förskruvning som tar den
 A cable of the bus type for every connection without cable	En kabel av busstypen för varje anslutning utan kabel
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	En kabel som lämnar ett skåp och inte hittar någon ledig förskruvning får en i sin storlek: i taket för en apparat i rummet, i botten för fältet eller ett skåp som hänger på väggen
+A change of this column in the file is not applied	En ändring av denna kolumn i filen tillämpas inte
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	En ändrad kod gör schemat till projektets eget; en projektmall för det vidare. Komponenter behåller sina beteckningar tills de byter namn.
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	En kontrollpunkt sparar hela projektet (sidor, apparater, artiklar, inställningar) utan att frisläppa en revision. När en revision frisläpps sparas det också.
 A comparison scheme pairs the objects of projects without a common history by their names and properties. Nothing can be taken over then.	Ett jämförelseschema parar ihop objekten i projekt utan gemensam historik efter namn och egenskaper. Då kan inget tas över.
@@ -97,6 +98,7 @@ A frame behind the door that swings out on its hinges: click the cabinet in the 
 A function drawn in {} shows its cross references to {}	En funktion ritad i {} visar sina korsreferenser till {}
 A further view of the model beside the others, at the same scale	Ytterligare en vy av modellen bredvid de andra, i samma skala
 A grid size the page keeps as its own; (your grid size): the page uses yours	En rutnätsstorlek som sidan behåller som sin egen; (din rutnätsstorlek): sidan använder din
+A heading cannot contain {}: {}	En rubrik får inte innehålla {}: {}
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	En stor text över varje sida, t.ex. UTKAST medan en revision förbereds; texterna tar platshållare, tomt: ingen stämpel.
 A level on top of the highest one	En våning ovanför den högsta
 A local file opens locally, a server project is opened on the project server again	En lokal fil öppnas lokalt, ett serverprojekt öppnas igen på projektservern
@@ -709,6 +711,7 @@ Comparison scheme {}	Jämförelseschema {}
 Compartments: {}	Fack: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Fullständig beteckning: {}\nAspekter som saknas här hämtas från sidan (=funktion +placering) eller från strukturrutan som symbolen ligger i.
 Completed planning data ({})	Avslutade planeringsdata ({})
+Component	Enskild del
 Concrete base	Betongfot
 Condition (OPTION=value & …)	Villkor (OPTION=värde & …)
 Conductive frame	Ledande stativ
@@ -1461,6 +1464,7 @@ Harness {} has blanks around its tag: remove them	Kabelstammen {} har blanksteg 
 Head (CPU / coupler)	Huvudenhet (CPU / kopplare)
 Header	Rubrik
 Header row	Rubrikrad
+Heading in the file	Rubrik i filen
 Headings	Rubriker
 Heat map	Värmekarta
 Heated to {} % of what trips it	Uppvärmd till {} % av utlösningsgränsen
@@ -1541,6 +1545,7 @@ Identifiers	Beteckningar
 Identifiers in use that are not defined are reported by the check.	Använda beteckningar som inte är definierade rapporteras av kontrollen.
 Identifiers of the structure management	Strukturhanteringens beteckningar
 Identifying letters	Kodbokstäver
+Identifying letters separated by blanks, e.g. X M	Identifieringsbokstäver åtskilda av blanksteg, t.ex. X M
 Illuminance outside	Belysningsstyrka utomhus
 Image drawn when the part has no picture	Bild som ritas när artikeln saknar bild
 Image…	Bild…
@@ -2328,6 +2333,7 @@ Only designations with ?	Endast beteckningar med ?
 Only devices on the current page	Endast apparater på den aktuella sidan
 Only frames no page uses can be deleted	Endast ramar som ingen sida använder kan tas bort
 Only in the project	Endast i projektet
+Only informs	Endast information
 Only messages of the current page	Endast meddelanden för den aktuella sidan
 Only of the same function category	Endast av samma funktionskategori
 Only on pages of these types (none ticked: on all)	Endast på sidor av dessa typer (ingen markerad: på alla)
@@ -3368,6 +3374,7 @@ Sort pages by designation	Sortera sidor efter beteckning
 Sorts the identifiers of each level once; afterwards they can be moved by hand again	Sorterar beteckningarna på varje nivå en gång; därefter kan de flyttas för hand igen
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sorterar sidorna inom deras avsnitt efter beteckning: sidträdets nivåer och dokumentslagens ordning (strukturhantering)
 Source and target	Källa och mål
+Source and target of cables	Källa och mål för kablar
 Source and target of connections	Källa och mål för förbindelser
 Source language	Källspråk
 Source or target	Källa eller mål
@@ -3592,6 +3599,7 @@ The check warns about cable ducts filled above this level	Kontrollen varnar för
 The checkpoints changed meanwhile	Kontrollpunkterna har ändrats under tiden
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontrollerna håller avstånden mellan klasser och låter klasser överlappa enligt inställningarna i Layoutkontroller
 The column holds device tags	Kolumnen innehåller apparatbeteckningar
+The columns shown and written to a file, their order and the language of the file; a file is read back with the scheme it was written with	Kolumnerna som visas och skrivs till en fil, deras ordning och filens språk; en fil läses in med schemat den skrevs med
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Kommandona för alla plugins per plugin, med sökning; stjärnan fäster ett kommando på fliken Plugins
 The comment or markup is no longer in the project	Kommentaren eller markeringen finns inte längre i projektet
 The comparison scheme {} is not there any more	Jämförelseschemat {} finns inte längre
@@ -3632,6 +3640,10 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Skåpet eller rummet som visas (dess namn) och vyn: en sida, planritningen eller 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Kapslingen står med sin vänstra sida mot den valdas högra sida; ledningar går mellan dem genom kabelgenomföringar
 The enclosures bayed with this one beside it, as they stand in the line-up	Skåpen som är sammanbyggda med detta bredvid det, som de står i raden
+The end at a terminal or plug	Änden vid en plint eller kontakt
+The end whose device has these letters	Änden vars apparat har dessa bokstäver
+The end whose device tag comes first	Änden vars apparatbeteckning kommer först
+The end whose structure identifiers come first	Änden vars strukturbeteckningar kommer först
 The endpoint cannot start: {}	Slutpunkten kan inte starta: {}
 The export profile {} belongs to another export: choose another name	Exportprofilen {} hör till en annan export: välj ett annat namn
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Den yta på skåpet som plåten är parallell med: dess plats och avstånd mäts på och från den ytan
@@ -3639,6 +3651,7 @@ The file could not be imported as parts.	Filen kunde inte importeras som artikla
 The file has settings this version does not know, they are left out: {}	Filen har inställningar som den här versionen inte känner till; de utelämnas: {}
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Filen har inget av de format som artiklar läses från: CSV, JSON, BMEcat, EPLAN XML, EDZ eller ZIP-paketet från en kapslingskonfigurator.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Den första huvudfunktionen och apparatboxen, inte en lista över alla; huvudfunktionens hjälpkontakter listas alltid
+The first rule that tells the two ends apart decides; without one the source of the first connection of the cable is that of the cable. Cable reports list the source first.	Den första regeln som skiljer de två ändarna åt avgör; utan en sådan är källan för kabelns första förbindelse kabelns källa. Kabelrapporter anger källan först.
 The folder holds no project folder (.oecproj file).	Mappen innehåller ingen projektmapp (.oecproj-fil).
 The folder holds several project folders: choose the folder of one of them.	Mappen innehåller flera projektmappar: välj mappen för en av dem.
 The form comes from the standard {}: make a new scheme of it to change it	Formuläret kommer från standarden {}: gör ett nytt schema av det för att ändra det
@@ -3724,6 +3737,7 @@ The operation journal of the project cannot be written, and the files of the pro
 The order of the terminals on the strip changes	Plintarnas ordning på plintraden ändras
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	De ordnade standarder som projektets biblioteksobjekt söks i, listorna för enskilda slag och varje objekt med sin standard och fästning
 The other paste commands go before this setting.	De andra inklistringskommandona går före den här inställningen.
+The other way round than the rules for cables say; the reports of the cable follow	Tvärtom mot vad reglerna för kablar säger; kabelns rapporter följer med
 The page belongs to a switched-off option – read only	Sidan hör till ett avstängt alternativ – skrivskyddad
 The page has changed	Sidan har ändrats
 The page keeps this grid size; the other pages use yours	Sidan behåller den här rutnätsstorleken; de andra sidorna använder din
@@ -3826,6 +3840,7 @@ The rooms of the level side by side; click the level again for all of the plant	
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Rummen med krävd och uppnådd belysningsstyrka och jämnhet; ett klick visar rummet
 The same position number: {}	Samma positionsnummer: {}
 The scheme has this rule already	Schemat har redan den här regeln
+The scheme needs a column	Schemat behöver en kolumn
 The second fault is checked at the line-to-earth voltage	Dubbelfelet kontrolleras vid spänningen fas–jord
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Den valda apparaten markeras på alla sidor: en spole med alla dess kontakter, apparatens övriga funktioner
 The selected devices side by side on the selected rail, from its left end	De markerade apparaterna sida vid sida på den markerade skenan, från dess vänstra ände

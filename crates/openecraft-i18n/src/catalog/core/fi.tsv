@@ -293,7 +293,6 @@ An enclosure or panel item shows a tag other than the name of its device	Kotelo 
 An escape route has at least two points	Poistumisreitillä on vähintään kaksi pistettä
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Poistumisreitin leveys on {}–{} mm; leveämpi on avoin alue tai useita reittejä
 An export profile cannot keep a password: everyone who opens the project could read it	Vientiprofiili ei voi säilyttää salasanaa: jokainen projektin avaava voisi lukea sen
-An export profile needs a name	Vientiprofiililla on oltava nimi
 An export profile needs an export	Vientiprofiilissa on oltava vienti
 An image of the PDF file cannot be read: {}	PDF-tiedoston kuvaa ei voi lukea: {}
 An image of the PDF file has no size or is too large	PDF-tiedoston kuvalla ei ole kokoa tai se on liian suuri
@@ -649,6 +648,8 @@ Colour of selected objects	Valittujen objektien väri
 Column Segment is missing	Sarake Segment puuttuu
 Column of the main function	Päätoiminnon sarake
 Column {} cannot be changed	Saraketta {} ei voi muuttaa
+Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	Sarakkeet järjestyksessä, erottimena ;, nimen tai ominaisuuden avaimen mukaan, kullakin oma otsikko merkin = jälkeen (oletus: kaikki sarakkeet)
+Columns that only inform, separated by ;: a change of them in the file is not applied	Vain tiedoksi olevat sarakkeet, erottimena ;: niiden muutosta tiedostossa ei oteta käyttöön
 Comment {}	Kommentti {}
 Comments	Kommentit
 Commercial building	Liikerakennus
@@ -1964,6 +1965,7 @@ Next page number in section	Osion seuraava sivunumero
 No blind is \"{}\": {}	Ei ole kaihdinta \"{}\": {}
 No channels	Ei kanavia
 No client number is left for this working copy	Tälle työkopiolle ei ole jäljellä asiakasnumeroa
+No column of the file belongs to the table: read a file written with a scheme with that scheme	Mikään tiedoston sarake ei kuulu taulukkoon: lue kaaviolla kirjoitettu tiedosto samalla kaaviolla
 No combination has {}. Possible: {}	Yksikään yhdistelmä ei sisällä arvoa {}. Mahdolliset: {}
 No connection between {} and {}	Ei liitäntää välillä {} ja {}
 No damaged file was found, but the project does not open: {}	Vioittunutta tiedostoa ei löytynyt, mutta projekti ei aukea: {}
@@ -3290,6 +3292,8 @@ T-junction on page {} does not fit its wires: it needs one wire in its direction
 TIFF picture (one page)	TIFF-kuva (yksi sivu)
 TN system	TN-järjestelmä
 TT system	TT-järjestelmä
+Table to edit in a spreadsheet (CSV), columns by a scheme	Taulukkolaskennassa muokattava taulukko (CSV), sarakkeet kaavion mukaan
+Table to edit in a spreadsheet (Excel), columns by a scheme	Taulukkolaskennassa muokattava taulukko (Excel), sarakkeet kaavion mukaan
 Tabloid ladder (NFPA)	Tabloid tikapuu (NFPA)
 Tabloid landscape	Tabloid vaaka
 Tachometer	Kierroslukumittari
@@ -3311,7 +3315,6 @@ Task area {}	Tehtäväalue {}
 Task areas	Tehtäväalueet
 Task areas that do not reach their values: {}	Tehtäväalueet, jotka eivät saavuta arvojaan: {}
 Technical characteristics	Tekniset ominaisuudet
-Temperature	Lämpötila
 Temperature controller	Lämpötilansäädin
 Temperature range	Lämpötila-alue
 Temperature sensor	Lämpötila-anturi
@@ -3888,6 +3891,7 @@ The same function of the device is drawn more than once, so its wires and its pa
 The same wire number stands for different potentials, so someone who measures at one of the wires can be misled. Fix: number the wires again, or change the number typed by hand.	Sama johdonnumero edustaa eri potentiaaleja, joten johtoa mittaava henkilö voi harhautua. Korjaus: numeroi johdot uudelleen tai muuta käsin kirjoitettua numeroa.
 The scale must be greater than 0	Mittakaavan on oltava suurempi kuin 0
 The scale of the floor plan must be greater than 0	Pohjapiirroksen mittakaavan on oltava suurempi kuin 0
+The scheme has the column {} twice	Kaaviossa on sarake {} kahdesti
 The scheme has too many rules or a text that is too long	Mallissa on liikaa sääntöjä tai liian pitkä teksti
 The scheme {} holds no settings of wires or devices, only a filter	Kaavassa {} ei ole johtojen tai laitteiden asetuksia, vain suodatin
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Osion [mill_lift] on nostettava työkalu rivillä ennen paikkamerkkejä {x} ja {y} ja laskettava se rivillä niiden jälkeen
@@ -4132,6 +4136,7 @@ Twin ferrule {} mm² {}, {} mm, shortened to {} mm	Kaksoispääteholkki {} mm² 
 Twin ferrules	Kaksoispääteholkit
 Two PLC points with one address or symbolic name are the same signal for the program. Fix: give each point an address and a name of its own; the addresses of a card can be numbered again.	Kaksi PLC-pistettä, joilla on sama osoite tai symbolinen nimi, ovat ohjelmalle sama signaali. Korjaus: anna kummallekin pisteelle oma osoite ja nimi; kortin osoitteet voidaan numeroida uudelleen.
 Two bayed Hager univers cabinets: two aluminium supplies on busbar terminals for Al, transformer metering isolated by NH strips with solid links, a power analyser for the zero export of the battery storage, feeders on NH fuse switch disconnector strips of a 185 mm busbar system with current transformers clipped in behind them and energy meters on the Tree bus (DC charging station, sub-distributions, air conditioning), heat pumps behind residual current devices of type B, PV inverters and battery storage behind two coupling switches with motor operators, undervoltage releases and auxiliary switches, cable entry flanges for the large cables.	Kaksi rinnakkain rivitettyä Hager univers -keskuskaappia: kaksi alumiinisyöttöä Al-virtakiskoliittimillä, virtamuuntajamittaus erotettuna erotusterillä varustetuilla NH-kiskolistoilla, verkkoanalysaattori akkuvaraston nollaviennille, lähdöt 185 mm:n virtakiskojärjestelmän NH-varokekuormaerotinlistoilla, joiden taakse on napsautettu virtamuuntajat ja Tree-väylään kytketyt energiamittarit (DC-latausasema, alakeskukset, ilmastointi), lämpöpumput B-tyypin vikavirtasuojien takana, aurinkosähköinvertterit ja akkuvarasto kahden moottoriohjauksella, alijännitelaukaisimella ja apukoskettimella varustetun erotuskytkimen takana sekä kaapeliläpivientilaipat suurille kaapeleille.
+Two columns of the scheme have the heading {}	Kaavion kahdella sarakkeella on otsikko {}
 Two combinations allow the same values: {}	Kaksi yhdistelmää sallii samat arvot: {}
 Two connection points are named {}.	Kahden liitäntäpisteen nimi on {}.
 Two connection symbols on page {} lie on the same point	Sivun {} kaksi liitossymbolia ovat samassa pisteessä
@@ -4424,6 +4429,7 @@ cooling unit {} W	jäähdytyslaite {} W
 current of the part	osan virta
 current of {}: {}	kohteen {} virta: {}
 cut from {} to {} poles	lyhennetty {} navasta {} napaan
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (oletus), connections, terminals, cables, plugs, plc, pages, parts, inspection tai inspection_data
 direct (no ducts)	suora (ei kouruja)
 disturbing	häiritsevä
 does not contain	ei sisällä
@@ -5055,6 +5061,7 @@ yellow	keltainen
 {}: characteristic {} disconnects within {} s up to a rated current of {} A	{}: laukaisukäyrä {} katkaisee {} s kuluessa nimellisvirtaan {} A asti
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: tämän nimen merkit, jotka voisivat päättää kommentin tai rivin, kirjoitetaan ohjelmaan merkkinä _
 {}: column {} holds a formula without a value: {}	{}: sarakkeessa {} on kaava ilman arvoa: {}
+{}: column {} is a translation: change it in the dictionary of the project	{}: sarake {} on käännös: muuta sitä projektin sanakirjassa
 {}: compression method not supported	{}: pakkausmenetelmää ei tueta
 {}: conductors of different cross-sections are entered as a list of cores	{}: eri poikkipintaiset johtimet annetaan johdinluettelona
 {}: connection point {} of terminal {} is drawn {} times	{0}: riviliittimen {2} liitäntäpiste {1} on piirretty {3} kertaa

@@ -143,7 +143,6 @@ Commercial data	Ticari veriler
 Compacting the database…	Veritabanı sıkıştırılıyor…
 Company	Şirket
 Comparison schemes	Karşılaştırma şemaları
-Component	Tekil parça
 Components (assembly)	Bileşenler (montaj grubu)
 Condition	Koşul
 Conductor	İletken
@@ -460,6 +459,7 @@ Lifecycle	Yaşam döngüsü
 Light	Açık
 Light distribution	Işık dağılımı
 Lighting	Aydınlatma
+Limit	Sınır
 Limit (%)	Sınır (%)
 Limit of the glare rating	Kamaşma değerlendirmesinin sınırı
 Limits	Sınırlar
@@ -1034,6 +1034,7 @@ Tags to be numbered later (-K1?)	Sonra numaralandırılacak etiketler (-K1?)
 Target	Hedef
 Task area	Görev alanı
 Technical data	Teknik veriler
+Temperature	Sıcaklık
 Temperature-rise verification (IEC 61439-1)	Sıcaklık artışı doğrulaması (IEC 61439-1)
 Terminal	Klemens
 Terminal diagram	Klemens şeması
@@ -1060,6 +1061,7 @@ The copies get the next number after the highest one of their structure or secti
 The door and its devices dashed over the mounting plate	Montaj plakasının üstünde kapak ve cihazları kesik çizgiyle
 The doors shown closed (otherwise they are left out and the inside shows)	Kapılar kapalı gösterilir (aksi halde çıkarılır ve iç kısım görünür)
 The drawing has more than {} objects	Çizimde {} nesneden fazlası var
+The export profile {} is no scheme of a table	Dışa aktarma profili {} bir tablo şeması değil
 The first {} of {} rows	İlk {} satır (toplam {})
 The freestanding PV array {} stands outside the plot boundary	Arazi tipi PV dizisi {} arsa sınırının dışında duruyor
 The front on the left, the top above the bottom beside it; views placed by hand go back to the automatic places	Solda ön görünüş, yanında üst görünüş alt görünüşün üstünde; elle yerleştirilen görünüşler otomatik yerlerine döner
@@ -1163,6 +1165,7 @@ Unknown segment: {}	Bilinmeyen segment: {}
 Unknown setting: {}	Bilinmeyen ayar: {}
 Unknown symbol {}	Bilinmeyen sembol {}
 Unknown symbol: {}	Bilinmeyen sembol: {}
+Unknown table: {}	Bilinmeyen tablo: {}
 Unknown view: {}	Bilinmeyen görünüm: {}
 Unplaced	Yerleştirilmemiş
 Unused	Kullanılmayan

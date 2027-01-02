@@ -370,14 +370,17 @@ pub fn verify_sets(prj: &Project, conns: &[Connection], sets: &[RuleSet]) -> Vec
     out
 }
 
+/// The location of the device at `p`: that of its tag, else that of its page; empty without one.
+pub(crate) fn location(prj: &Project, p: crate::netlist::PinRef) -> &str {
+    let page = &prj.pages[p.page];
+    let own = crate::routing3d::location_of(&page.symbols[p.sym].tag);
+    if own.is_empty() { page.location.as_str() } else { own }
+}
+
 /// Where a conductor runs: in a `cable`, `inside` an enclosure (both ends at one location) or
 /// between locations, in a `raceway` or on the machine; `None`: an end has no location.
 fn place(prj: &Project, c: &Connection) -> Option<&'static str> {
-    let location = |p: crate::netlist::PinRef| {
-        let page = &prj.pages[p.page];
-        let own = crate::routing3d::location_of(&page.symbols[p.sym].tag);
-        if own.is_empty() { page.location.as_str() } else { own }
-    };
+    let location = |p| location(prj, p);
     match () {
         _ if !c.cable.is_empty() => Some("cable"),
         _ if location(c.a).is_empty() || location(c.b).is_empty() => None,
