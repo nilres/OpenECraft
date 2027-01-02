@@ -120,6 +120,11 @@ oder eine Zwillingsaderendhülse). Das Symbol *Klemme mit vier Anschlusspunkten*
 Klemmstellen auf jeder Seite: an jeder ein Leiter, der Klemmenplan nennt beide Leiter
 einer Seite.
 
+**Typ einer Klemme** (Eigenschaft *Klemmentyp*: Durchgang, Trennklemme, Sicherung, Schaltklemme, Diode, PE, N …): Das Leistenfenster hat ihn in
+der Spalte *Typ*, `get_strip` als `type`. Ist keiner eingegeben, kommt er vom Symbol (PE-, N-, Trenn- und Sicherungsklemmen), sonst aus den technischen Daten
+`Terminal type` des Artikels, sonst ist es eine Durchgangsklemme. Die Prüfung der Leiste nennt auch eine Klemme, deren Anschlüsse innen verbunden
+sind, aber verschiedene Potentialarten haben (Attribut `potential_type` der Anschlüsse).
+
 **SPS-Adresse hinter einer Klemme oder einem Pin**: Der Klemmenplan und der Steckerplan haben die Spalte *SPS-Adresse* mit den Adressen der SPS-Punkte, zu denen eine Klemme oder ein Pin führt, auch über weitere Klemmen, Brücken und Stecker. Die Tabellenform zeigt sie, wenn das Berichtsformular sie nennt; Auswertungsdefinitionen über Klemmen und Steckerstifte haben sie als `plc_address`. Versorgungspotentiale nennen keine Adresse.
 
 **Dieselbe Leitungsnummer auf beiden Seiten** (Leistenfenster, `set_strip same_number=true`):
