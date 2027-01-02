@@ -596,6 +596,7 @@ Click to add to the selected text.	선택한 텍스트에 추가하려면 클릭
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	클릭하여 다음 조각 그리기 · 아직 그려지지 않은 연결 지점: {} · Esc로 종료
 Click to insert · Esc cancel	클릭하여 삽입 · Esc 취소
 Click to place a comment	클릭하여 주석 배치
+Click to place a copy, as often as needed · Esc or right click to finish	클릭하여 복사본 배치(반복 가능) · Esc 또는 오른쪽 클릭으로 종료
 Click to place the markup text	클릭하여 마크업 텍스트 배치
 Click to place the text from the field below	클릭하여 아래 필드의 텍스트 배치
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	클릭하여 {}({}) 배치, 이후 {}개 더 · {} 회전 · {} 대칭 · Esc 또는 오른쪽 클릭으로 종료
@@ -1406,6 +1407,7 @@ Handed off as job {}	작업 {}(으)로 인계했습니다
 Handle	기준점
 Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	배치하는 항목의 기준점, 오프셋, 이격 거리, 가운데 맞춤, 반복 및 길이. 미리보기는 클릭의 결과를 보여 줍니다.
 Handle: {} · {}: next handle	기준점: {} · {}: 다음 기준점
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	선택 항목의 복사본을 커서에 붙입니다: 클릭할 때마다 새 장치 태그가 있는 복사본을 배치하며, Esc 또는 오른쪽 클릭으로 종료합니다. 클립보드는 변경되지 않습니다
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Portal 및 기타 PLC 도구용 하드웨어 구성 및 PLC 태그
 Harness navigator	하네스 탐색기
 Harness {} cannot be told from another one by its tag: rename it	하네스 {}은(는) 태그로 다른 하네스와 구별할 수 없습니다. 이름을 바꾸세요

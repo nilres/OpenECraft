@@ -612,6 +612,7 @@ Click to add to the selected text.	Klicka för att lägga till i den markerade t
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Klicka för att rita nästa del · anslutningspunkter som inte är ritade än: {} · Esc avslutar
 Click to insert · Esc cancel	Klicka för att infoga · Esc avbryter
 Click to place a comment	Klicka för att placera en kommentar
+Click to place a copy, as often as needed · Esc or right click to finish	Klicka för att placera en kopia, så ofta som behövs · Esc eller högerklick avslutar
 Click to place the markup text	Klicka för att placera markeringstexten
 Click to place the text from the field below	Klicka för att placera texten från fältet nedan
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Klicka för att placera {} av {}, sedan {} till · {} rotera · {} spegla · Esc eller högerklick för att avsluta
@@ -1442,6 +1443,7 @@ Handed off as job {}	Överlämnat som order {}
 Handle	Greppunkt
 Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Greppunkt, förskjutning, avstånd, centrering, upprepning och längd för det som placeras. Förhandsvisningen visar vad klicket gör.
 Handle: {} · {}: next handle	Greppunkt: {} · {}: nästa greppunkt
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	Hänger en kopia av markeringen på markören: varje klick placerar en med nya apparatbeteckningar, tills Esc eller ett högerklick; urklippet förblir oförändrat
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hårdvarukonfiguration och PLC-variabler för TIA Portal och andra PLC-verktyg
 Harness navigator	Kabelstamsnavigator
 Harness {} cannot be told from another one by its tag: rename it	Kabelstammen {} går inte att skilja från en annan på sin beteckning: byt namn på den

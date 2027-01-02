@@ -1649,6 +1649,38 @@ fn a_splice_gets_its_own_tag_in_a_group_that_is_not_numbered() {
 }
 
 #[test]
+fn a_copy_counts_the_number_before_the_letters_when_the_project_says_so() {
+    let mut prj = Project::default();
+    let def = prj.symbol("coil").unwrap();
+    for (i, tag) in ["-2Q5", "-2Q6", "-07CR", "-K1", "-3A1-K1", "-A1-3K1"].into_iter().enumerate() {
+        let mut s = new_symbol(&mut prj, 0, &PlaceCtx::default(), &def, p(40.0 + 40.0 * i as f32, 40.0), 0, false);
+        s.set_tag(tag.to_string());
+        prj.pages[0].symbols.push(s);
+    }
+    // The numbers used up by placing the coils.
+    prj.numbering = Default::default();
+    let contact = prj.symbol("no").unwrap();
+    let s = new_symbol(&mut prj, 0, &PlaceCtx::of_tag(&contact, "-2Q5"), &contact, p(40.0, 80.0), 0, false);
+    prj.pages[0].symbols.push(s);
+    let sel = prj.pages[0].symbols.iter().map(|s| s.id).collect();
+    let clip = copy_with_data(&prj, 0, &sel);
+    let paste = |prj: &mut Project, y: f32, tags: PasteTags| {
+        let n = prj.pages[0].symbols.len();
+        paste_as(prj, 0, &clip, p(40.0, y), tags);
+        prj.pages[0].symbols[n..].iter().map(|s| s.tag.clone()).collect::<Vec<_>>()
+    };
+    let off = paste(&mut prj.clone(), 140.0, PasteTags::New);
+    assert_eq!(off, ["-Q1", "-Q2", "-CR1", "-K2", "-3A1-K2", "-A1-K1", "-Q1"], "as before");
+    prj.device_tags.paste_prefix = true;
+    let open = paste(&mut prj.clone(), 140.0, PasteTags::Later);
+    assert_eq!(open[0], "-Q1?", "only copies with new tags count it");
+    let first = paste(&mut prj, 140.0, PasteTags::New);
+    assert_eq!(first, ["-3Q5", "-3Q6", "-08CR", "-K2", "-3A1-K2", "-A1-4K1", "-3Q5"]);
+    let second = paste(&mut prj, 200.0, PasteTags::New);
+    assert_eq!(second, ["-4Q5", "-4Q6", "-09CR", "-K3", "-3A1-K3", "-A1-5K1", "-4Q5"]);
+}
+
+#[test]
 fn a_pasted_device_of_a_group_that_is_not_numbered_keeps_its_tag_with_its_contacts() {
     use openecraft_core::allocation::DeviceGroup;
     let mut prj = Project::default();

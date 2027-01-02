@@ -611,6 +611,7 @@ Click to add to the selected text.	Faceți clic pentru a adăuga la textul selec
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Faceți clic pentru a desena partea următoare · puncte de conexiune încă nedesenate: {} · Esc pentru a termina
 Click to insert · Esc cancel	Clic pentru inserare · Esc anulează
 Click to place a comment	Faceți clic pentru a plasa un comentariu
+Click to place a copy, as often as needed · Esc or right click to finish	Faceți clic pentru a plasa o copie, ori de câte ori este nevoie · Esc sau clic dreapta pentru a termina
 Click to place the markup text	Faceți clic pentru a plasa textul adnotării
 Click to place the text from the field below	Faceți clic pentru a plasa textul din câmpul de mai jos
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Clic pentru a plasa {} din {}, apoi încă {} · {} rotire · {} oglindire · Esc sau clic dreapta pentru a termina
@@ -1441,6 +1442,7 @@ Handed off as job {}	Predat ca o comandă de lucru {}
 Handle	Punct de prindere
 Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Punctul de prindere, decalajul, distanțele, centrarea, repetarea și lungimea elementului plasat. Previzualizarea arată ce face clicul.
 Handle: {} · {}: next handle	Punct de prindere: {} · {}: punctul următor
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	Agață de cursor o copie a selecției: fiecare clic plasează una cu identificatori noi de dispozitiv, până la Esc sau un clic dreapta; clipboardul rămâne neschimbat
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configurație hardware și variabile PLC pentru TIA Portal și alte instrumente PLC
 Harness navigator	Navigator de cablaje
 Harness {} cannot be told from another one by its tag: rename it	Cablajul {} nu se deosebește de altul după etichetă: redenumiți-l

@@ -222,7 +222,7 @@ the splice lacks.
 
 A line drawn by hand without a part numbers the cores of its new cable. With a *Standard cable* in *Connections ›
 Wire crossings…* (`standard_cable --part GEN.CBL-5G2.5`) the connections it crosses get those cores of that cable that
-fit them, with its cross-section; the new cable has only these cores and takes neither the part nor its type. A
+fit them, with its cross-section and the twisted pairs; the new cable has only these cores and takes neither the part nor its type. A
 connection no core fits gets none, and the check of the definition line names it. Drawn over wires of a cable, the line
 is one of that cable and gives its free cores to the other connections.
 

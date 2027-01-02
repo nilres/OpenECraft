@@ -612,6 +612,7 @@ Click to add to the selected text.	Kattintson a kijelölt szöveghez való hozz�
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Kattintson a következő rész megrajzolásához · még meg nem rajzolt csatlakozási pontok: {} · Esc: befejezés
 Click to insert · Esc cancel	Kattintás: beszúrás · Esc: mégse
 Click to place a comment	Kattintson egy megjegyzés elhelyezéséhez
+Click to place a copy, as often as needed · Esc or right click to finish	Kattintson egy másolat elhelyezéséhez, ahányszor szükséges · Esc vagy jobb kattintás a befejezéshez
 Click to place the markup text	Kattintson a korrektúraszöveg elhelyezéséhez
 Click to place the text from the field below	Kattintson az alábbi mező szövegének elhelyezéséhez
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Kattintson {} elhelyezéséhez ({}), utána még {} · {} forgatás · {} tükrözés · Esc vagy jobb kattintás a befejezéshez
@@ -1443,6 +1444,7 @@ Handed off as job {}	Átadva {} megbízásként
 Handle	Fogópont
 Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Az elhelyezett elem fogópontja, eltolása, szabad terei, középre igazítása, ismétlése és hossza. Az előnézet mutatja, mit tesz a kattintás.
 Handle: {} · {}: next handle	Fogópont: {} · {}: következő fogópont
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	A kijelölés másolatát a kurzorra akasztja: minden kattintás elhelyez egyet új készülékazonosítókkal, Esc-ig vagy jobb kattintásig; a vágólap változatlan marad
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardverkonfiguráció és PLC-változók a TIA Portalhoz és más PLC-eszközökhöz
 Harness navigator	Kábelköteg-navigátor
 Harness {} cannot be told from another one by its tag: rename it	A(z) {} kábelköteg a jelölése alapján nem különböztethető meg egy másiktól: nevezze át

@@ -611,6 +611,7 @@ Click to add to the selected text.	Щёлкните, чтобы добавить
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Щёлкните, чтобы начертить следующую часть · ещё не начерченные точки подключения: {} · Esc – завершить
 Click to insert · Esc cancel	Щелчок – вставить · Esc – отмена
 Click to place a comment	Щёлкните, чтобы разместить комментарий
+Click to place a copy, as often as needed · Esc or right click to finish	Щёлкните, чтобы разместить копию, сколько потребуется раз · Esc или щелчок правой кнопкой завершает
 Click to place the markup text	Щёлкните, чтобы разместить текст пометки
 Click to place the text from the field below	Щёлкните, чтобы разместить текст из поля ниже
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Щёлкните, чтобы разместить {} из {}, затем ещё {} · {} повернуть · {} отразить · Esc или правый щелчок для завершения
@@ -1440,6 +1441,7 @@ Handed off as job {}	Передано как задание {}
 Handle	Точка захвата
 Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Точка захвата, смещение, зазоры, центрирование, повтор и длина размещаемого. Предпросмотр показывает, что сделает щелчок.
 Handle: {} · {}: next handle	Точка захвата: {} · {}: следующая точка
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	Прикрепляет копию выбранного к курсору: каждый щелчок размещает одну с новыми обозначениями устройств, пока не нажата Esc или правая кнопка; буфер обмена не меняется
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Аппаратная конфигурация и теги ПЛК для TIA Portal и других средств ПЛК
 Harness navigator	Навигатор жгутов
 Harness {} cannot be told from another one by its tag: rename it	Жгут {} нельзя отличить от другого по обозначению: переименуйте его

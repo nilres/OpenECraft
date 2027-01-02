@@ -629,6 +629,7 @@ Click to add to the selected text.	Seçili metne eklemek için tıklayın.
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Sonraki bölümü çizmek için tıklayın · henüz çizilmemiş bağlantı noktaları: {} · Esc bitirir
 Click to insert · Esc cancel	Eklemek için tıklayın · Esc iptal
 Click to place a comment	Yorum yerleştirmek için tıklayın
+Click to place a copy, as often as needed · Esc or right click to finish	Kopya yerleştirmek için gerektiği kadar tıklayın · Bitirmek için Esc veya sağ tıklama
 Click to place the markup text	Düzeltme metnini yerleştirmek için tıklayın
 Click to place the text from the field below	Aşağıdaki alandaki metni yerleştirmek için tıklayın
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	{} yerleştirmek için tıklayın ({}), ardından {} tane daha · {} döndür · {} aynala · Bitirmek için Esc veya sağ tık
@@ -1500,6 +1501,7 @@ Handed off as job {}	{} iş emri olarak teslim edildi
 Handle	Tutma noktası
 Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Yerleştirilen öğenin tutma noktası, kaydırması, mesafeleri, ortalanması, tekrarı ve uzunluğu. Önizleme, tıklamanın ne yapacağını gösterir.
 Handle: {} · {}: next handle	Tutma noktası: {} · {}: sonraki nokta
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	Seçimin bir kopyasını imlece asar: her tıklama yeni cihaz etiketleriyle bir kopya yerleştirir, Esc veya sağ tıklamaya kadar; pano olduğu gibi kalır
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Portal ve diğer PLC araçları için donanım yapılandırması ve PLC değişkenleri
 Harness navigator	Kablo demeti gezgini
 Harness {} cannot be told from another one by its tag: rename it	Kablo demeti {} etiketiyle başka bir demetten ayırt edilemiyor: yeniden adlandırın

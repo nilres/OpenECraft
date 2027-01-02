@@ -598,6 +598,7 @@ Click to add to the selected text.	クリックして選択したテキストに
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	クリックで次の部分を描画 · まだ描画されていない接続ポイント: {} · Esc で終了
 Click to insert · Esc cancel	クリックで挿入 · Esc でキャンセル
 Click to place a comment	クリックしてコメントを配置します
+Click to place a copy, as often as needed · Esc or right click to finish	クリックしてコピーを配置します (繰り返し可能) · Esc または右クリックで終了
 Click to place the markup text	クリックしてマークアップテキストを配置します
 Click to place the text from the field below	クリックして下のフィールドのテキストを配置します
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	クリックで {} ({}) を配置、残り {} 個 · {} 回転 · {} 反転 · Esc または右クリックで終了
@@ -1408,6 +1409,7 @@ Handed off as job {}	ジョブ {} として引き渡しました
 Handle	基準点
 Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	配置するものの基準点、オフセット、クリアランス、中央揃え、繰り返し、長さ。プレビューはクリックの結果を示します。
 Handle: {} · {}: next handle	基準点: {} · {}: 次の基準点
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	選択のコピーをカーソルに付けます: クリックするたびに新しいデバイスタグの付いたコピーを配置し、Esc または右クリックで終了します。クリップボードは変わりません
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Portal やその他の PLC ツール用のハードウェア構成と PLC タグ
 Harness navigator	ハーネスナビゲータ
 Harness {} cannot be told from another one by its tag: rename it	ハーネス {} はタグでほかのハーネスと区別できません。名前を変更してください

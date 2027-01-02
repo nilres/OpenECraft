@@ -194,6 +194,7 @@ const DEVICES: &[Field] = &[
         "",
         Edit::Choice(&[("new", tr_const!("New tags")), ("keep", tr_const!("Keep the tags")), ("later", tr_const!("Tags to be numbered later (-K1?)"))]),
     ),
+    field("paste_prefix", tr_const!("Count the number in front of the letters (-2K5 becomes -3K5)"), tr_const!("For copies with new tags. Tags without such a number are numbered as before."), Edit::Flag),
     field("not_numbered", tr_const!("No numbers for"), "", Edit::Choices(GROUPS)),
 ];
 

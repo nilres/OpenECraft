@@ -216,6 +216,7 @@ Correction of the time estimate	Korrektur der Zeitschätzung	Correction de l'est
 Cost of running closer than the segregation distance	Kosten für einen Verlauf näher als der Trennabstand	Coût d'un passage plus proche que la distance de séparation	Coste de pasar más cerca que la distancia de separación
 Count	Anzahl	Nombre	Cantidad
 Count once for the whole device or terminal strip	Einmal für das gesamte Gerät oder die Klemmenleiste zählen	Compter une seule fois pour tout l’appareil ou bornier	Contar una vez para todo el dispositivo o regleta de bornes
+Count the number in front of the letters (-2K5 becomes -3K5)	Zahl vor den Kennbuchstaben hochzählen (-2K5 wird zu -3K5)	Compter le nombre placé devant les lettres (-2K5 devient -3K5)	Contar el número situado delante de las letras (-2K5 pasa a -3K5)
 Counterpart	Gegenstecker	Contre-connecteur	Conector complementario
 Cover sheet	Deckblatt	Page de garde	Portada
 Created by	Erstellt von	Créé par	Creado por
@@ -378,6 +379,7 @@ Fluid device groups	Fluid-Gerätegruppen	Groupes d'appareils fluidiques	Grupos d
 Fluid devices	Fluid-Betriebsmittel	Appareils fluidiques	Dispositivos de fluidos
 Fluid netlist	Fluid-Netzliste	Liste des réseaux fluidiques	Lista de redes de fluidos
 Fluid power	Fluidtechnik	Technique des fluides	Técnica de fluidos
+For copies with new tags. Tags without such a number are numbered as before.	Für Kopien mit neuen Kennzeichen. Kennzeichen ohne eine solche Zahl werden wie bisher nummeriert.	Pour les copies avec de nouveaux repères. Les repères sans un tel nombre sont numérotés comme avant.	Para las copias con identificadores nuevos. Los identificadores sin ese número se numeran como antes.
 Format	Format	Format	Formato
 Format (placeholders)	Format (Platzhalter)	Format (espaces réservés)	Formato (marcadores)
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Format des Projekts, das sagt, ob der Block gilt, z. B. project.name = \"Line 1\"; ein Block, der nicht gilt, hat keine Seiten; leer: er gilt	Format du projet qui dit si le bloc s'applique, p. ex. project.name = \"Line 1\" ; un bloc qui ne s'applique pas n'a pas de pages ; vide : il s'applique	Formato del proyecto que dice si el bloque se aplica, p. ej. project.name = \"Line 1\"; un bloque que no se aplica no tiene páginas; vacío: se aplica
