@@ -2070,6 +2070,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Az alkatrész műszaki adataiban nincs lábelrendezés: a lábak egy sorban jelennek meg (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No placement to replace is checked	Nincs bejelölve cserélendő elhelyezés
 No plugin adds a pane.	Egyetlen bővítmény sem ad hozzá panelt.
+No potential symbol is placed yet	Még nincs potenciálszimbólum elhelyezve
 No problems found	Nem található probléma
 No program: the outputs are what is set by hand.	Nincs program: a kimenetek értéke az, amit kézzel beállítanak.
 No projects. Add a folder with project files.	Nincsenek projektek. Adjon hozzá egy projektfájlokat tartalmazó mappát.
@@ -2479,6 +2480,7 @@ Placement schemes	Elhelyezési sémák
 Placements: {} of {} checked	Elhelyezések: {} / {} bejelölve
 Places	Helyek
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Egyszerre helyezi el a lista összes készülékét, mindegyiket az előző mellé. Ctrl+kattintás vagy Shift+kattintás a listában néhányat választ ki.
+Places in the drawing	Helyek a rajzon
 Placing symbols	Szimbólumok elhelyezése
 Placing {}	{} elhelyezése
 Placing {} devices in a row	{} készülék elhelyezése sorban
@@ -4178,6 +4180,7 @@ x {}, z {}	x {}, z {}
 {} (locked by {})	{} (zárolta: {})
 {} (missing)	{} (hiányzik)
 {} (no such device)	{} (nincs ilyen eszköz)
+{} (not defined)	{} (nincs definiálva)
 {} (not placed in the layout)	{} (nincs elhelyezve az elrendezésben)
 {} (open)	{} (nyitott)
 {} (own list)	{} (saját lista)
