@@ -1105,7 +1105,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "copy_items",
-        help: tr_const!("Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get the tags that tags says, terminals new numbers"),
+        help: tr_const!("Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get the tags that tags says, and terminals their designations by the same choice"),
         params: &[
             PAGE,
             param("ids", Kind::Ids, tr_const!("Item ids")),

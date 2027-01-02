@@ -1784,7 +1784,7 @@ fn paste_strip_plug_and_plc_data(prj: &mut Project, clip: &Clip, pasted: &Relabe
 /// in; device tags of main functions that already exist get new numbers
 /// (consistently for coil + contacts). Owned cables keep their core assignments
 /// under fresh tags; wire numbers are not copied. Terminals and plug pins numbered
-/// with digits take the next free numbers, and the order, jumpers and levels of the
+/// with digits take the next free numbers, or those of the scheme the project names for a paste, and the order, jumpers and levels of the
 /// clip's strips and plugs follow them; a plug the target has already gets a new tag.
 /// Points on a PLC card the target has take its next free addresses; a new card is
 /// added with its data and station.
@@ -1920,6 +1920,9 @@ fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool,
     let mut given: BTreeSet<String> = BTreeSet::new();
     let mut symbols_out = Vec::new();
     let mut terminal_numbers = PastedTerminals::default();
+    // The terminals and pins a scheme numbers once all are there.
+    let scheme = crate::model::member_numbering::for_paste(prj).filter(|_| !moved && rule.tags == PasteTags::New);
+    let mut by_scheme: Vec<u64> = Vec::new();
     // A plug is there with a placed pin or with a definition.
     let placed: BTreeSet<String> = prj.all_tags().into_iter().chain(prj.plugs.iter().filter(|(_, d)| d.definition.is_some()).map(|(t, _)| t.clone())).collect();
     // Tags and designations the clip's terminals, pins and PLC points got.
@@ -1963,9 +1966,12 @@ fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool,
                         s.set_tag(n);
                     }
                 }
-                Func::Terminal if !moved && s.label.chars().all(|c| c.is_ascii_digit()) => {
-                    s.label = terminal_numbers.number(prj, &s);
-                }
+                Func::Terminal if !moved && scheme.is_some() && tags == PasteTags::New => by_scheme.push(s.id),
+                Func::Terminal if !moved && s.label.chars().all(|c| c.is_ascii_digit()) => match tags {
+                    PasteTags::New => s.label = terminal_numbers.number(prj, &s),
+                    PasteTags::Keep => {}
+                    PasteTags::Later => s.label = "?".into(),
+                },
                 Func::Plug(kind) if !moved => {
                     // A plug is one device: a plug the target has already gets a new tag.
                     if own_tag(&s.tag, &placed, &given) && (tags == PasteTags::Later || !joins.contains(&s.tag)) && !continuing.contains(&s.tag) && !rename.contains_key(&s.tag) {
@@ -1975,8 +1981,12 @@ fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool,
                         s.set_tag(n);
                     }
                     // The pins of a definition keep their designations: it comes with them, or they fill it.
-                    if clip.plugs.get(&clip_tag).is_none_or(|d| d.definition.is_none()) && !joins.contains(&s.tag) && s.label.chars().all(|c| c.is_ascii_digit()) {
-                        s.label = next_plug_pin(prj, &s.tag, kind);
+                    if tags != PasteTags::Keep && clip.plugs.get(&clip_tag).is_none_or(|d| d.definition.is_none()) && !joins.contains(&s.tag) {
+                        if scheme.is_some() && !placed.contains(&s.tag) {
+                            by_scheme.push(s.id);
+                        } else if s.label.chars().all(|c| c.is_ascii_digit()) {
+                            s.label = next_plug_pin(prj, &s.tag, kind);
+                        }
                     }
                 }
                 // Points on a card the target has already take its next free addresses; kept, only where theirs is taken.
@@ -2014,6 +2024,9 @@ fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool,
     paste_drawing_items(prj, page_i, clip, d, &cable_tags, &mut new_ids);
     prj.drop_unused_tags(numbering);
     prj.sync_device_ids();
+    if let Some(rule) = &scheme {
+        crate::member_numbers::number_pasted(prj, &by_scheme, rule);
+    }
     let mut renamed: Vec<(String, String)> = rename.into_iter().filter(|(from, to)| from != to).collect();
     renamed.sort();
     Pasted { items: new_ids.iter().map(|(_, id)| *id).collect(), ids: new_ids.into_iter().collect(), renamed }

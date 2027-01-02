@@ -642,6 +642,12 @@ Lorsque les repères ont un nombre devant les lettres (`-2K5`, `-1CR`), la même
 nombre aux copies avec de nouveaux repères : `-2K5` devient `-3K5` et `-2K6` à côté `-3K6`, au lieu du prochain repère
 `-K` sans lui. Les repères sans un tel nombre sont numérotés comme avant. Commande : `device_tags` avec `paste_prefix`.
 
+Les bornes numérotées suivent le même choix : avec de nouveaux repères, elles prennent les prochains numéros libres de
+leur bornier, ou ceux du schéma de numérotation choisi sous *Bornes et broches collées*, qui numérote aussi les broches
+d'un nouveau connecteur ; si les repères sont gardés, comme dans un groupe non numéroté, elles gardent leurs désignations ; à numéroter plus tard, elles
+reçoivent un `?` à la place du numéro, que la numérotation par règle remplace avec *Seulement les désignations avec ?*.
+Commande : `device_tags` avec `member_scheme`.
+
 ## Textes
 
 Textes libres avec rotation (0 … 359°, par exemple lisibles vers le haut le long d'un

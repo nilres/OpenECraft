@@ -1,0 +1,1 @@
+- **Numbers of pasted terminals:** terminals follow what the project chose for the tags of a paste. *Paste and keep tags* now keeps the designations of terminals and plug pins too, and *Paste to number later* gives terminals a `?`. For new tags, *Device tags…* takes a numbering scheme for pasted terminals and pins (`member_scheme` of `device_tags`).

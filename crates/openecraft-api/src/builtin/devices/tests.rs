@@ -1253,6 +1253,20 @@ fn a_copy_counts_the_number_before_the_letters_by_the_setting() {
     assert_eq!(last(&step(&p, &on, "copy_items", copy, true, &[page])), "-3K5");
 }
 
+/// F08.13: the project names a scheme of the library for pasted terminals; one it has not is refused.
+#[test]
+fn the_scheme_for_pasted_terminals_is_one_of_the_library() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    let (p, _) = setup();
+    let prj = Project::new_default();
+    refused(&p, &prj, "device_tags", json!({ "member_scheme": "Tens" }));
+    let prj = step(&p, &prj, "set_member_numbering", json!({ "name": "Tens", "start": 10 }), true, &[]);
+    let prj = step(&p, &prj, "device_tags", json!({ "member_scheme": "Tens" }), true, &[]);
+    assert_eq!(prj.device_tags.member_scheme, "Tens");
+    let prj = step(&p, &prj, "device_tags", json!({ "member_scheme": "" }), true, &[]);
+    assert!(!serde_json::to_string(&prj.device_tags).unwrap().contains("member_scheme"), "the default is not stored");
+}
+
 #[test]
 fn a_part_brings_its_schematic_and_3d_macros_and_snaps_by_its_mounting_points() {
     use crate::builtin::step_testing::{setup, step};

@@ -571,6 +571,11 @@ Where tags carry a number in front of the letters (`-2K5`, `-1CR`), the same dia
 that number: `-2K5` becomes `-3K5` and `-2K6` beside it `-3K6`, instead of the next `-K` tag without it. Tags without
 such a number are numbered as before. Command: `device_tags` with `paste_prefix`.
 
+Terminals numbered with digits follow the same choice: with new tags they take the next free numbers of their strip, or
+those of the numbering scheme chosen under *Pasted terminals and pins*, which numbers the pins of a new plug too; with
+the tags kept, as in a group left out of the numbering, they keep their designations; to be numbered later they get a `?` in place of the number, which *Number by
+rule…* with *Only designations with ?* numbers. Command: `device_tags` with `member_scheme`.
+
 ## Texts
 
 Free texts with rotation (0 … 359°, e.g. reading upwards along a terminal
