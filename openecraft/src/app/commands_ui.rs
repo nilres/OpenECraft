@@ -530,6 +530,7 @@ impl App {
                 if let Some(n) = v["wires_cut"].as_u64().filter(|n| *n > 0) {
                     self.notify(ctx, tr_fmt!("The new symbol cuts {} wires", n));
                 }
+                self.place_next_piece(ctx, &req);
             }
             Err(e) => self.notify_error(ctx, e),
         }
@@ -545,6 +546,19 @@ impl App {
                 self.editor.selection = [id].into();
             }
         }
+    }
+
+    /// Keeps the tool after a piece of a terminal while its part has connection points that nothing shows yet, so that each
+    /// further click draws the next piece; Esc ends it.
+    fn place_next_piece(&mut self, ctx: &egui::Context, req: &crate::editor::PlaceFunction) {
+        let prj = &self.session.prj;
+        let piece = prj.pages[req.page].symbols.iter().rev().find(|s| self.editor.selection.contains(&s.id)).filter(|s| s.is_piece());
+        let Some(terminal) = piece.map(|s| s.function) else { return };
+        let left = openecraft_core::strips::distributed::open_points(prj, terminal);
+        let Some(key) = prj.symbol(&req.symbol).map(|d| d.key).filter(|_| !left.is_empty()) else { return };
+        self.set_tool(Tool::Place(key));
+        self.editor.place_function = Some(terminal);
+        self.notify(ctx, tr_fmt!("Click to draw the next piece · connection points not drawn yet: {} · Esc to finish", left.join(", ")));
     }
 
     /// The other user of a shared project who holds a page `req` would change beside the one clicked: a function drawn

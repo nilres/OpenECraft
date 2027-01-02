@@ -2471,7 +2471,7 @@ impl Editor {
         // Highlight the complete potential of a selected wire.
         if self.selection.len() == 1 {
             let id = *self.selection.iter().next().unwrap();
-            if let Some(net) = an.netlist.net_of_wire(id) {
+            if let Some(net) = an.drawn(prj).net_of_wire(id) {
                 opts.highlight_wires = net.wires.iter().map(|w| w.1).collect::<HashSet<u64>>();
             }
         }
@@ -2782,8 +2782,8 @@ impl Editor {
                     if let Some(sym) = page.symbols.iter().find(|s| s.id == id) {
                         let name = prj.symbol(&sym.sym).map(|d| tr(d.name)).unwrap_or("?");
                         s += &format!("   |  {} {} {}", sym.tag, name, seen.function_of(sym).label);
-                    } else if let Some(&net) = an.netlist.wire_net.get(&id) {
-                        s += &tr_fmt!("   |  Potential {}", openecraft_core::potentials::name_at(prj, &an.netlist, net));
+                    } else if let Some(&net) = an.drawn(prj).wire_net.get(&id) {
+                        s += &tr_fmt!("   |  Potential {}", openecraft_core::potentials::name_at(prj, an.drawn(prj), net));
                     } else if let Some(dm) = page.graphics_ready().and_then(|g| g.dimensions().iter().find(|d| d.id == id)) {
                         s += &format!("   |  {}", graphics::dim_text(dm));
                     } else if let Some(c) = page.cable_defs.iter().find(|c| c.id == id) {
@@ -4371,7 +4371,7 @@ impl Editor {
         let color = pal.selected.gamma_multiply(0.35);
         if let Some(wire) = page.wires.iter().find(|x| x.id == id) {
             // The whole potential of a wire, as the selection shows it.
-            let ids: HashSet<u64> = an.netlist.net_of_wire(id).map(|n| n.wires.iter().map(|x| x.1).collect()).unwrap_or_else(|| HashSet::from([wire.id]));
+            let ids: HashSet<u64> = an.drawn(prj).net_of_wire(id).map(|n| n.wires.iter().map(|x| x.1).collect()).unwrap_or_else(|| HashSet::from([wire.id]));
             for x in page.wires.iter().filter(|x| ids.contains(&x.id)) {
                 for s in x.drawn_points().windows(2) { painter.line_segment([self.w2s(rect, s[0]), self.w2s(rect, s[1])], Stroke::new(4.0, color)); }
             }
