@@ -611,6 +611,7 @@ No circuit {}	Ei virtapiiriä {}
 No circuits found	Virtapiirejä ei löytynyt
 No connection point {}	Ei liitäntäpistettä {}
 No connection {}	Ei yhteyttä {}
+No copper bar {}	Kuparikiskoa {} ei ole
 No core {} on cable {}	Kaapelissa {1} ei ole johdinta {0}
 No data folder on this computer to keep the answer in	Tällä tietokoneella ei ole datakansiota vastauksen tallentamiseen
 No device {}	Ei laitetta {}

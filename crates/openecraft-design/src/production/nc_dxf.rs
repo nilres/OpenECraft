@@ -48,7 +48,7 @@ fn whole_name(template: &str, face: &str, diameter: f32, thread: &str) -> String
 }
 
 /// [`whole_name`] up to [`MAX_LAYER`]: a thread can be any text.
-fn layer_name(template: &str, face: &str, diameter: f32, thread: &str) -> String {
+pub(crate) fn layer_name(template: &str, face: &str, diameter: f32, thread: &str) -> String {
     whole_name(template, face, diameter, thread).chars().take(MAX_LAYER).collect()
 }
 
@@ -102,23 +102,61 @@ pub fn check(s: &NcDxf) -> Result<(), String> {
 /// The name of the file of a sheet without its extension.
 pub fn file_name(prj: &Project, enc: usize, sheet: impl Into<Sheet>) -> String {
     let e = &prj.layout.enclosures[enc];
+    file_name_of(prj, &e.name, &sheet.into().key(e))
+}
+
+/// [`file_name`] of anything made for the enclosure of this name; `face` is what `{face}` stands for.
+pub(crate) fn file_name_of(prj: &Project, enclosure: &str, face: &str) -> String {
     let plain = |s: &str| s.chars().map(|c| if c.is_alphanumeric() { c } else { '_' }).collect::<String>();
     let settings = &prj.layout.manufacturing.nc_dxf;
-    let name = fill(settings.file_name.trim(), &[("project", &plain(&prj.info.name)), ("enclosure", &plain(&e.name)), ("face", &sheet.into().key(e))]);
+    let name = fill(settings.file_name.trim(), &[("project", &plain(&prj.info.name)), ("enclosure", &plain(enclosure)), ("face", &plain(face))]);
     let name: String = name.chars().map(|c| if c.is_control() || "\\/:*?\"<>|".contains(c) { '_' } else { c }).collect();
     if name.is_empty() { "nc".into() } else { name }
 }
 
 /// The layers of a file: the first of a name counts.
 #[derive(Default)]
-struct Layers(Vec<(String, u8)>);
+pub(crate) struct Layers(Vec<(String, u8)>);
 
 impl Layers {
-    fn add(&mut self, name: String, color: u8) {
+    pub(crate) fn add(&mut self, name: String, color: u8) {
         if !self.0.iter().any(|l| l.0.eq_ignore_ascii_case(&name)) {
             self.0.push((name, color.max(1)));
         }
     }
+
+    /// The DXF file with these layers and entities.
+    pub(crate) fn file(&self, entities: &str) -> String {
+        let mut out = String::new();
+        crate::dxf_header::header(&mut out, &self.0);
+        let _ = write!(out, "0\nSECTION\n2\nENTITIES\n{entities}0\nENDSEC\n0\nEOF\n");
+        out
+    }
+}
+
+fn point(out: &mut String, q: P) {
+    let _ = write!(out, "10\n{:.3}\n20\n{:.3}\n30\n0.0\n", q.x, q.y);
+}
+
+/// A closed polyline, y up: its corners, each with the bulge of the side to the next (0: straight, 1: a half circle
+/// counterclockwise).
+pub(crate) fn polyline(out: &mut String, layer: &str, corners: &[(P, f32)]) {
+    let _ = write!(out, "0\nPOLYLINE\n8\n{layer}\n66\n1\n70\n1\n10\n0.0\n20\n0.0\n30\n0.0\n");
+    for (q, bulge) in corners {
+        let _ = write!(out, "0\nVERTEX\n8\n{layer}\n");
+        point(out, *q);
+        if *bulge != 0.0 {
+            let _ = write!(out, "42\n{bulge:.6}\n");
+        }
+    }
+    let _ = write!(out, "0\nSEQEND\n8\n{layer}\n");
+}
+
+/// A circle, y up.
+pub(crate) fn circle(out: &mut String, layer: &str, c: P, r: f32) {
+    let _ = write!(out, "0\nCIRCLE\n8\n{layer}\n");
+    point(out, c);
+    let _ = write!(out, "40\n{r:.3}\n");
 }
 
 /// The outline of a cutout with rounded corners: its points clockwise on the face, each with the bulge of the arc to the
@@ -194,29 +232,11 @@ pub fn nc_dxf(prj: &Project, enc: usize, sheet: impl Into<Sheet>) -> String {
     }
 
     let mut out = String::new();
-    crate::dxf_header::header(&mut out, &layers.0);
-    out.push_str("0\nSECTION\n2\nENTITIES\n");
-    let pt = |out: &mut String, q: P| {
-        let _ = write!(out, "10\n{:.3}\n20\n{:.3}\n30\n0.0\n", q.x, fh - q.y);
-    };
-    let polyline = |out: &mut String, layer: &str, corners: &[(P, f32)]| {
-        let _ = write!(out, "0\nPOLYLINE\n8\n{layer}\n66\n1\n70\n1\n10\n0.0\n20\n0.0\n30\n0.0\n");
-        for (q, bulge) in corners {
-            let _ = write!(out, "0\nVERTEX\n8\n{layer}\n");
-            pt(out, *q);
-            if *bulge != 0.0 {
-                let _ = write!(out, "42\n{bulge:.6}\n");
-            }
-        }
-        let _ = write!(out, "0\nSEQEND\n8\n{layer}\n");
-    };
+    let up = |q: P| p(q.x, fh - q.y);
+    let polyline = |out: &mut String, layer: &str, corners: &[(P, f32)]| polyline(out, layer, &corners.iter().map(|&(q, bulge)| (up(q), bulge)).collect::<Vec<_>>());
     let polygon = |out: &mut String, layer: &str, corners: &[P]| polyline(out, layer, &corners.iter().map(|q| (*q, 0.0)).collect::<Vec<_>>());
     let rect = |r: R| [r.min, p(r.max.x, r.min.y), r.max, p(r.min.x, r.max.y)];
-    let circle = |out: &mut String, layer: &str, c: P, r: f32| {
-        let _ = write!(out, "0\nCIRCLE\n8\n{layer}\n");
-        pt(out, c);
-        let _ = write!(out, "40\n{r:.3}\n");
-    };
+    let circle = |out: &mut String, layer: &str, c: P, r: f32| circle(out, layer, up(c), r);
     polygon(&mut out, &outline, &rect(R::from_points(p(0.0, 0.0), p(fw, fh))));
     for (layer, at, r) in &circles {
         circle(&mut out, layer, *at, *r);
@@ -234,8 +254,7 @@ pub fn nc_dxf(prj: &Project, enc: usize, sheet: impl Into<Sheet>) -> String {
             polygon(&mut out, &cutout, &o.outline());
         }
     }
-    out.push_str("0\nENDSEC\n0\nEOF\n");
-    out
+    layers.file(&out)
 }
 
 #[cfg(test)]
