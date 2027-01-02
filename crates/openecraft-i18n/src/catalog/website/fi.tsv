@@ -1017,7 +1017,6 @@ Timer, on-delay	Aikarele, vetohidastettu
 Tip: delete a wire and see the check react. Undo brings it back.	Vinkki: poista johto ja katso tarkistuksen reaktio. Kumoa palauttaa sen.
 To bring a drawing in, import a DXF or DWG file: it becomes the graphics of a new schematic page.	Piirustuksen tuomiseksi tuo DXF- tai DWG-tiedosto: siitä tulee uuden piirikaaviosivun grafiikka.
 To show an example faster the next time, your browser keeps the wiring it calculated for it in its cache. Nothing else is stored; clearing the site data of the browser removes it.	Jotta esimerkki näkyisi seuraavalla kerralla nopeammin, selain säilyttää sille laskemansa johdotuksen välimuistissaan. Mitään muuta ei tallenneta; sivuston tietojen tyhjentäminen selaimessa poistaa sen.
-Tool	Työkalu
 Trademarks	Tavaramerkit
 Transformers and motors with a high inrush current	Muuntajat ja moottorit, joilla on suuri kytkentävirtapiikki
 Transformers, frequency converters, rectifiers, amplifiers	Muuntajat, taajuusmuuttajat, tasasuuntaajat, vahvistimet
@@ -1046,7 +1045,6 @@ Typical use	Tyypillinen käyttö
 Unit group	Yksikköryhmä
 Unknown enclosure: {}	Tuntematon kotelo: {}
 Unknown example: {}	Tuntematon esimerkki: {}
-Unknown export: {}	Tuntematon vienti: {}
 Unknown tool: {}	Tuntematon työkalu: {}
 Use the tools	Käytä työkaluja
 Used for	Käyttötarkoitus

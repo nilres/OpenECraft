@@ -1017,7 +1017,6 @@ Timer, on-delay	Zeitrelais, anzugsverzögert	Relais temporisé à l'appel	Tempor
 Tip: delete a wire and see the check react. Undo brings it back.	Tipp: Löschen Sie eine Leitung und sehen Sie die Prüfung reagieren. Rückgängig holt sie zurück.	Astuce : supprimez un fil et voyez le contrôle réagir. Annuler le rétablit.	Consejo: elimine un hilo y vea reaccionar la comprobación. Deshacer lo recupera.
 To bring a drawing in, import a DXF or DWG file: it becomes the graphics of a new schematic page.	Um eine Zeichnung hereinzuholen, importieren Sie eine DXF- oder DWG-Datei: Sie wird zur Grafik einer neuen Schaltplanseite.	Pour faire entrer un dessin, importez un fichier DXF ou DWG : il devient le graphisme d'une nouvelle page de schéma.	Para traer un plano, importe un archivo DXF o DWG: se convierte en los gráficos de una nueva página de esquema.
 To show an example faster the next time, your browser keeps the wiring it calculated for it in its cache. Nothing else is stored; clearing the site data of the browser removes it.	Damit ein Beispiel beim nächsten Mal schneller erscheint, behält Ihr Browser die dafür berechnete Verdrahtung in seinem Cache. Sonst wird nichts gespeichert; das Löschen der Websitedaten im Browser entfernt sie.	Pour afficher un exemple plus vite la fois suivante, votre navigateur conserve dans son cache le câblage qu'il a calculé pour lui. Rien d'autre n'est enregistré ; effacer les données du site dans le navigateur le supprime.	Para mostrar un ejemplo más rápido la próxima vez, su navegador guarda en su caché el cableado que calculó para él. No se almacena nada más; al borrar los datos del sitio en el navegador se elimina.
-Tool	Werkzeug	Outil	Herramienta
 Trademarks	Marken	Marques	Marcas
 Transformers and motors with a high inrush current	Transformatoren und Motoren mit hohem Einschaltstrom	Transformateurs et moteurs à fort courant d'appel	Transformadores y motores con una corriente de conexión elevada
 Transformers, frequency converters, rectifiers, amplifiers	Transformatoren, Frequenzumrichter, Gleichrichter, Verstärker	Transformateurs, variateurs de fréquence, redresseurs, amplificateurs	Transformadores, convertidores de frecuencia, rectificadores, amplificadores
@@ -1046,7 +1045,6 @@ Typical use	Typische Verwendung	Utilisation typique	Uso típico
 Unit group	Einheitengruppe	Groupe d'unités	Grupo de unidades
 Unknown enclosure: {}	Unbekanntes Gehäuse: {}	Enveloppe inconnue : {}	Envolvente desconocida: {}
 Unknown example: {}	Unbekanntes Beispiel: {}	Exemple inconnu : {}	Ejemplo desconocido: {}
-Unknown export: {}	Unbekannter Export: {}	Export inconnu : {}	Exportación desconocida: {}
 Unknown tool: {}	Unbekanntes Werkzeug: {}	Outil inconnu : {}	Herramienta desconocida: {}
 Use the tools	Werkzeuge nutzen	Utiliser les outils	Usar las herramientas
 Used for	Verwendet für	Utilisé pour	Se usa para
