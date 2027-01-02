@@ -115,11 +115,12 @@ pub(super) fn split(prj: &Project, nl: &Netlist, nodes: &mut Vec<Node>) -> Split
         let mut through: HashMap<u64, usize> = HashMap::new();
         for (i, p) in pins.iter().enumerate() {
             let s = &prj.pages[p.page].symbols[p.sym];
-            if prj.symbol(&s.sym).is_some_and(|d| s.func(&d).is_feedthrough()) {
-                match through.get(&s.id) {
+            if prj.symbol(&s.sym).is_some_and(|d| s.passes_on(&d)) {
+                let device = if s.is_piece() { s.function } else { s.id };
+                match through.get(&device) {
                     Some(&first) => uf.union(first, i),
                     None => {
-                        through.insert(s.id, i);
+                        through.insert(device, i);
                     }
                 }
             }

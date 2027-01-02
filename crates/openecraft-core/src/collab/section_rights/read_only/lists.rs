@@ -19,13 +19,19 @@ impl ReadOnly {
         self.page(prj.pages[place.0].id)
     }
 
-    fn texts_at(&self, prj: &Project, (page, sym): Place) -> Option<&str> {
+    /// Why the texts of the symbol at `place` ([`Terminal::page`] and [`Terminal::sym`]) may not change.
+    pub fn texts_at(&self, prj: &Project, (page, sym): Place) -> Option<&str> {
         self.texts(prj.pages[page].id, &prj.pages[page].symbols[sym])
     }
 
     /// Why the designation of the terminal `t` may not change.
     pub fn terminal(&self, prj: &Project, t: &Terminal) -> Option<&str> {
         self.texts_at(prj, (t.page, t.sym))
+    }
+
+    /// Why the terminal `t` may not be opened or closed, become a main terminal or an ordinary one, or its area get another part.
+    pub fn terminal_state(&self, prj: &Project, t: &Terminal) -> Option<&str> {
+        self.shut(prj, (t.page, t.sym))
     }
 
     /// Why the level of the terminal `t` of the strip `list` may not change, which others drawn as the same terminal get too.
