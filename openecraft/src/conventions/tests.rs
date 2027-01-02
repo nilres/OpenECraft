@@ -719,8 +719,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("checks", &["issue", "model", "options"]),
     ("collected_files", &["document", "fsys", "model", "properties"]),
     ("maintenance", &["checks", "issue", "model", "parts", "planning", "properties", "props", "structure", "translation"]),
-    // property_gallery: a plugin adds premade properties (#1813)
-    ("ext", &["analysis", "charset", "engine", "interchange", "issue", "model", "options", "params", "property_gallery", "report_queries", "simulation", "table"]),
+    // property_gallery: a plugin adds premade properties (#1813); properties: what a property editor is asked about (F11.2)
+    ("ext", &["analysis", "charset", "engine", "interchange", "issue", "model", "options", "params", "properties", "property_gallery", "report_queries", "simulation", "table"]),
     // the issues of an analysis are an area a report can declare (`Area::Issues`, roadmap 2.4 E3);
     // settings: the area of the parts carries the currency of their prices (roadmap 4.4)
     ("report_queries", &["analysis", "ext", "field", "index", "issue", "model", "netlist", "panel", "parts", "production", "properties", "routing3d", "schema", "settings", "table"]),

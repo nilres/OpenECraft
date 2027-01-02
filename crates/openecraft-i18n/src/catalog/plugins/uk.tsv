@@ -94,6 +94,7 @@ An outline needs {} points at least	Контуру потрібно щонайм
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Прив’язка вздовж осі: free, start:<mm>, center:<mm>, end:<mm> або stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Кут у градусах, проти годинникової стрілки
 Another machine id (snake_case) than the one of the file, to have both	Інший ідентифікатор верстата (snake_case), ніж у файлі, щоб мати обидва
+Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	Запитує редактор властивостей про об'єкт: запропоновані значення, поля його діалогу або значення вказаних полів. Нічого не змінює: значення записує set_properties
 Aspects separated by commas, e.g. function,location	Аспекти через кому, напр. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Аспекти через кому, напр. function,location,document (document: вид документа & у позначенні сторінки; без нього його коди видаляються)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Аспекти через кому, напр. function,location,document; порожньо: один рівень на позначення сторінки
@@ -734,6 +735,7 @@ Lists the devices of the single-line diagram and the power devices of the schema
 Lists the devices with cross references and assigned parts	Перелічує пристрої з перехресними посиланнями та призначеними виробами
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Виводить пристрої з їхнім класом літерного коду (заданим для пристрою в device.letter_class, за їхнім символом або за групою продуктів їхнього виробу) і повідомляє, чи відповідають їхні літери схемі проєкту
 Lists the dimensions on the faces of an enclosure with what they measure	Перелічує розміри на поверхнях шафи з їхніми значеннями
+Lists the editors for the values of properties: the keys of their properties, and whether they have a dialog or offer values	Виводить редактори значень властивостей: ключі їхніх властивостей і чи мають вони діалог, чи пропонують значення
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Перелічує корпуси з їхньою системою, компонентами (збірка), елементами на кожній грані та збірками
 Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	Перелічує експорти (вбудовані та з плагінів): назва для export, заголовок, розширення файлу та параметри
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	Перелічує групи гідропневматичних пристроїв (клапанні острови, блоки підготовки повітря, розподільні плити) з їхніми пристроями в порядку місць
@@ -848,6 +850,7 @@ Mounting height above the floor in mm (default: that of the part)	Висота �
 Mounting plane: its name or its number in the cabinet (1 is the first)	Монтажна площина: її назва або номер у шафі (1 — перша)
 Mounting plate size as width and height; empty object restores the centred plate	Розмір монтажної панелі як ширина й висота; порожній об'єкт відновлює панель по центру
 Mounting point: line (anywhere along it, default), start (left or top end), center or end of a rail; top_left to bottom_right of the face or of the front of an item; hole1, hole2 … of an item	Точка монтажу: line (будь-яке місце, типово), start (лівий або верхній кінець), center або end рейки; від top_left до bottom_right поверхні або передньої сторони елемента; hole1, hole2 … елемента
+Mounting sites the project uses	Місця встановлення, які використовує проєкт
 Mounting size must contain a positive width and height	Монтажний розмір має містити додатні ширину й висоту
 Mounts an item by a pair of points: its handle comes to lie on a mounting point of a rail, of the face or of another item (list_mounting_points)	Монтує елемент парою точок: його точка захоплення лягає на точку монтажу рейки, поверхні або іншого елемента (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Переміщує стовпець схеми маркування перед іншим стовпцем; експорт маркування дотримується цього порядку
@@ -890,6 +893,7 @@ Name of the block	Назва блоку
 Name of the check	Назва перевірки
 Name of the checkpoint	Назва контрольної точки
 Name of the customer rule set to remove	Назва набору правил замовника для вилучення
+Name of the editor, see list_property_editors	Назва редактора, див. list_property_editors
 Name of the file with its extension (.ldt or .ies)	Назва файлу з розширенням (.ldt або .ies)
 Name of the files without extension (placeholders {project}, {enclosure}, {face})	Назва файлів без розширення (заповнювачі {project}, {enclosure}, {face})
 Name of the frame	Назва рамки
@@ -973,6 +977,7 @@ No plot frame named {}	Немає рамки аркуша з назвою {}
 No plugin offers a numbering scheme {} for the kind {}	Жоден плагін не пропонує схему нумерації {} для виду {}
 No potential definition {}	Немає визначення потенціалу {}
 No project function definition {}	Немає визначення функції проєкту {}
+No property editor {}	Немає редактора властивостей {}
 No reference drawing {}	Немає опорного креслення {}
 No region with id {}	Немає області з id {}
 No report definition named {}	Немає визначення звіту з назвою {}
@@ -1605,6 +1610,7 @@ The devices on the pages get the new structure too (default true)	Пристро
 The drawing as DXF text	Креслення як текст DXF
 The end: from or to	Кінець: from або to
 The feedback (CSV with header or JSON)	Зворотний зв’язок (CSV із заголовком або JSON)
+The fields of its dialog with their values	Поля його діалогу зі значеннями
 The file the new revision was read from, to link instead (default: the linked file stays)	Файл, з якого прочитано нову ревізію, щоб зв’язати його замість попереднього (типово: пов’язаний файл залишається)
 The first page number must not be negative	Перший номер сторінки не може бути від'ємним
 The format xlsx needs a path	Для формату xlsx потрібен шлях
@@ -1656,6 +1662,7 @@ The project has no library item {} of the kind {}	У проєкті немає �
 The project has no numbering scheme of the kind {}	У проєкті немає схеми нумерації виду {}
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Проєкт бази злиття у вигляді JSON файлу проєкту (немає: нічого спільного не було)
 The project of the other side, as the JSON of a project file	Проєкт іншої сторони у вигляді JSON файлу проєкту
+The property editor {} is not for {} of {}	Редактор властивостей {} не призначений для {} об'єкта {}
 The reference drawing {} has no layer {}	В опорного креслення {} немає шару {}
 The reference point of the plot has no latitude and longitude: give both	Опорна точка ділянки не має широти та довготи: вкажіть обидві
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	Області, що містять точку або символ, спочатку найвнутрішніша, і структура, що там діє

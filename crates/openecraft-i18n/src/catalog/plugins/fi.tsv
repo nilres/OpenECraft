@@ -213,6 +213,7 @@ Arcs and sectors need a sweep other than 0	Kaaret ja sektorit tarvitsevat nollas
 Arcs and sectors: angle in degrees, counter-clockwise from the start (negative: clockwise)	Kaaret ja sektorit: kulma asteina vastapäivään alkupisteestä (negatiivinen: myötäpäivään)
 Arrow at the end: none, open, closed or filled	Nuoli lopussa: none, open, closed tai filled
 Arrow at the start: none, open, closed or filled	Nuoli alussa: none, open, closed tai filled
+Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	Kysyy ominaisuusmuokkaimelta objektista: sen tarjoamat arvot, sen valintaikkunan kentät tai annettujen kenttien arvon. Ei muuta mitään: set_properties kirjoittaa arvon
 Aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tags	Näytettävät laitetunnusten aspektit pilkuin erotettuina (assignment, function, installation, location, other, product tai ==, =, ++, +, #, -); all: täydelliset tunnukset
 Aspects separated by commas, e.g. function,location	Aspektit pilkuin erotettuina, esim. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspektit pilkuin erotettuina, esim. function,location,document (document: sivun tunnuksen dokumenttilaji &; sen pois jättäminen poistaa sen koodit)
@@ -1354,6 +1355,7 @@ Lists the devices with cross references and assigned parts	Luettelee laitteet ri
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Luettelee laitteet kirjaintunnuksen luokkineen (asetettu laitteelle ominaisuudessa device.letter_class, sen symbolista tai sen nimikkeen tuoteryhmästä) ja kertoo, sopivatko niiden kirjaimet projektin skeemaan
 Lists the dimensions on the faces of an enclosure with what they measure	Luettelee kotelon pintojen mitoitukset ja niiden arvot
 Lists the drives with their functions and device types	Luettelee käytöt toimintoineen ja laitetyyppeineen
+Lists the editors for the values of properties: the keys of their properties, and whether they have a dialog or offer values	Luettelee ominaisuuksien arvojen muokkaimet: niiden ominaisuuksien avaimet ja sen, onko niillä valintaikkuna vai tarjoavatko ne arvoja
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Luettelee kotelot järjestelmineen, komponentteineen (kokoonpano), pintakohtaisine kohteineen ja kokoonpanoineen
 Lists the export profiles of the project: an export with its language, parameters and the characters its target accepts (export profile)	Luettelee projektin vientiprofiilit: vienti kielineen, parametreineen ja kohdejärjestelmän hyväksymine merkkeineen (vientiprofiili)
 Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	Luettelee viennit (sisäiset ja laajennusten): nimi komennolle export, otsikko, tiedostopääte ja parametrit
@@ -1559,6 +1561,7 @@ Mounting plate size as width and height; empty object restores the centred plate
 Mounting point: line (anywhere along it, default), start (left or top end), center or end of a rail; top_left to bottom_right of the face or of the front of an item; hole1, hole2 … of an item	Asennuspiste: line (mikä tahansa kohta, oletus), start (vasen tai yläpää), center tai end kiskolla; top_left–bottom_right pinnalla tai osan etupuolella; hole1, hole2 … osassa
 Mounting points that cannot be read or have the same name: {}	Asennuspisteet, joita ei voi lukea tai joilla on sama nimi: {}
 Mounting rail runs vertically	Asennuskisko kulkee pystysuunnassa
+Mounting sites the project uses	Projektissa käytetyt kiinnityspaikat
 Mounting size must contain a positive width and height	Asennuskoon on sisällettävä positiivinen leveys ja korkeus
 Mounting system: part number of its rail or mounting base, whose accessories are the hooks, clamps and ballast (empty: generic)	Asennusjärjestelmä: sen kiskon tai asennusjalan osanumero, jonka tarvikkeita ovat koukut, kiinnikkeet ja painot (tyhjä: yleinen)
 Mounting-face origin as x, y and z; empty object restores the default	Asennuspinnan origo x-, y- ja z-arvoina; tyhjä objekti palauttaa oletuksen
@@ -1638,6 +1641,7 @@ Name of the checkpoint	Tarkistuspisteen nimi
 Name of the collected file	Kootun tiedoston nimi
 Name of the configuration	Kokoonpanon nimi
 Name of the customer rule set to remove	Poistettavan asiakkaan sääntökokoelman nimi
+Name of the editor, see list_property_editors	Muokkaimen nimi, katso list_property_editors
 Name of the export profile	Vientiprofiilin nimi
 Name of the file with its extension (.ldt or .ies)	Tiedoston nimi päätteineen (.ldt tai .ies)
 Name of the files without extension (placeholders {project}, {enclosure}, {face})	Tiedostojen nimi ilman päätettä (paikkamerkit {project}, {enclosure}, {face})
@@ -1791,6 +1795,7 @@ No potential definition {}	Ei potentiaalin määritystä {}
 No potential {}	Ei potentiaalia {}
 No project function definition {}	Projektin toimintomäärittelyä {} ei ole
 No project symbol {}	Projektisymbolia {} ei ole
+No property editor {}	Ei ominaisuusmuokkainta {}
 No rack {} in station {}	Telinettä {} ei ole asemassa {}
 No record {}	Ei tietuetta {}
 No reference drawing {}	Ei viitepiirustusta {}
@@ -2937,6 +2942,7 @@ The end: from or to	Pää: from tai to
 The export {} cannot be limited to a working section	Vientiä {} ei voi rajata työosioon
 The faces and cable ducts its control points can lie on (true); false: the route alone	Pinnat ja johtokourut, joilla sen ohjauspisteet voivat sijaita (true); false: vain reitti
 The feedback (CSV with header or JSON)	Palaute (CSV otsikkorivillä tai JSON)
+The fields of its dialog with their values	Sen valintaikkunan kentät arvoineen
 The file holds no secret key of plugins	Tiedosto ei sisällä lisäosien salaista avainta
 The file the new revision was read from, to link instead (default: the linked file stays)	Tiedosto, josta uusi versio luettiin, linkitettäväksi sen sijaan (oletus: linkitetty tiedosto säilyy)
 The files of the plugin in {} changed since it was loaded: load it again	Lisäosan tiedostot kohteessa {} ovat muuttuneet lataamisen jälkeen: lataa se uudelleen
@@ -3064,6 +3070,7 @@ The project has no unresolved EPLAN symbols: give the symbols to read, or refres
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Yhdistämiskannan projekti projektitiedoston JSON-muodossa (ei mitään: mitään ei jaettu)
 The project of the other side, as the JSON of a project file	Toisen puolen projekti projektitiedoston JSON-muodossa
 The property arrangement {} is used by symbols of the project: after this change no standard of the project would have it	Projektin symbolit käyttävät ominaisuusasettelua {}: tämän muutoksen jälkeen sitä ei olisi missään projektin standardissa
+The property editor {} is not for {} of {}	Ominaisuusmuokkain {} ei ole tarkoitettu ominaisuudelle {} objektissa {}
 The record kind {} has no field {}	Tietuetyypillä {} ei ole kenttää {}
 The reference drawing {} has no layer {}	Viitepiirustuksella {} ei ole tasoa {}
 The reference point of the plot has no latitude and longitude: give both	Tontin vertailupisteellä ei ole leveys- ja pituusastetta: anna molemmat

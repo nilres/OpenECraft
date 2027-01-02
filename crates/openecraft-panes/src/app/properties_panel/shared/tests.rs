@@ -1,4 +1,4 @@
-use super::super::super::testkit::{click_icon, frame, PropertiesKit};
+use super::super::super::testkit::{click, click_icon, frame, PropertiesKit};
 use super::*;
 use egui::{Event, Key, Modifiers};
 use openecraft_core::properties::{stored, ObjectClass};
@@ -197,4 +197,28 @@ fn a_narrow_pane_cuts_no_text_off() {
     for (text, rect) in texts.iter().filter(|(_, rect)| rect.top() >= top) {
         assert!(rect.right() <= drawn.left() + width + 1.0, "{text} ends at {} of {width}", rect.right());
     }
+}
+
+/// A property editor gives its value to all objects of the card, in one undo step (F11.2).
+#[test]
+fn a_value_offered_by_an_editor_goes_to_every_device() {
+    const SITE: &str = "device.mounting_site";
+    let mut prj = project();
+    properties::set(&mut prj, &Object::Device("-X1".into()), SITE, "Hall 7").unwrap();
+    let mut kit = PropertiesKit::new(prj, 0);
+    kit.editor.selection = [11, 12].into();
+    kit.grids.shared.devices.filter = SITE.into();
+    kit.grids.shared.functions.filter = "bay".into();
+    let ctx = egui::Context::default();
+    settle(&ctx, &mut kit);
+    let rev = kit.session.history.rev;
+    click_icon(&ctx, "Mounting sites the project uses", &mut |ui| pane(&mut kit, ui));
+    let offered = (0..2000).any(|_| {
+        std::thread::sleep(std::time::Duration::from_millis(5));
+        settle(&ctx, &mut kit).iter().any(|(t, _)| t == "Hall 7")
+    });
+    assert!(offered, "the editor does not answer");
+    click(&ctx, "Hall 7", Modifiers::NONE, &mut |ui| pane(&mut kit, ui));
+    let sites = ["-K1", "-K2"].map(|t| stored(&kit.session.prj, &Object::Device(t.into()), SITE).unwrap_or_default().into_owned());
+    assert_eq!((sites, kit.session.history.rev), (["Hall 7".to_string(), "Hall 7".to_string()], rev + 1));
 }

@@ -94,6 +94,7 @@ An outline needs {} points at least	Obrys potřebuje alespoň {} bodů
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Ukotvení podél osy: free, start:<mm>, center:<mm>, end:<mm> nebo stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Úhel ve stupních, proti směru hodinových ručiček
 Another machine id (snake_case) than the one of the file, to have both	Jiné id stroje (snake_case) než v souboru, aby zůstaly oba
+Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	Zeptá se editoru vlastností na objekt: hodnoty, které nabízí, pole jeho dialogu nebo hodnotu zadaných polí. Nic nemění: hodnotu zapíše set_properties
 Aspects separated by commas, e.g. function,location	Aspekty oddělené čárkami, např. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspekty oddělené čárkami, např. function,location,document (document: druh dokumentu & označení stránky; jeho vynechání odstraní jeho kódy)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspekty oddělené čárkami, např. function,location,document; prázdné: jedna úroveň na označení stránky
@@ -735,6 +736,7 @@ Lists the devices of the single-line diagram and the power devices of the schema
 Lists the devices with cross references and assigned parts	Vypíše přístroje s křížovými odkazy a přiřazenými artikly
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Vypíše přístroje s jejich třídou písmenného kódu (nastavenou pro přístroj v device.letter_class, z jejich symbolu nebo ze skupiny výrobků jejich artiklu) a zda jejich písmena odpovídají schématu projektu
 Lists the dimensions on the faces of an enclosure with what they measure	Vypíše kóty na plochách skříně s naměřenými hodnotami
+Lists the editors for the values of properties: the keys of their properties, and whether they have a dialog or offer values	Vypíše editory hodnot vlastností: klíče jejich vlastností a zda mají dialog, nebo nabízejí hodnoty
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Vypíše skříně s jejich systémem, komponentami (sestavou), prvky na každé ploše a sestavami
 Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	Vypíše exporty (vestavěné a z pluginů): název pro export, titulek, příponu souboru a parametry
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	Vypíše skupiny tekutinových přístrojů (ventilové terminály, jednotky úpravy vzduchu, rozvodové bloky) s jejich přístroji v pořadí míst
@@ -849,6 +851,7 @@ Mounting height above the floor in mm (default: that of the part)	Montážní v�
 Mounting plane: its name or its number in the cabinet (1 is the first)	Montážní rovina: její název nebo číslo v rozváděči (1 je první)
 Mounting plate size as width and height; empty object restores the centred plate	Velikost montážní desky jako šířka a výška; prázdný objekt obnoví vystředěnou desku
 Mounting point: line (anywhere along it, default), start (left or top end), center or end of a rail; top_left to bottom_right of the face or of the front of an item; hole1, hole2 … of an item	Montážní bod: line (kdekoli, výchozí), start (levý nebo horní konec), center nebo end lišty; top_left až bottom_right plochy nebo přední strany prvku; hole1, hole2 … prvku
+Mounting sites the project uses	Místa montáže použitá v projektu
 Mounting size must contain a positive width and height	Montážní velikost musí obsahovat kladnou šířku a výšku
 Mounts an item by a pair of points: its handle comes to lie on a mounting point of a rail, of the face or of another item (list_mounting_points)	Namontuje prvek dvojicí bodů: jeho úchopový bod leží na montážním bodu lišty, plochy nebo jiného prvku (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Přesune sloupec schématu popisování před jiný sloupec; exportované popisy mají toto pořadí
@@ -891,6 +894,7 @@ Name of the block	Název bloku
 Name of the check	Název kontroly
 Name of the checkpoint	Název kontrolního bodu
 Name of the customer rule set to remove	Název zákaznické sady pravidel k odebrání
+Name of the editor, see list_property_editors	Název editoru, viz list_property_editors
 Name of the file with its extension (.ldt or .ies)	Název souboru s příponou (.ldt nebo .ies)
 Name of the files without extension (placeholders {project}, {enclosure}, {face})	Název souborů bez přípony (zástupné symboly {project}, {enclosure}, {face})
 Name of the frame	Název rámečku
@@ -974,6 +978,7 @@ No plot frame named {}	Žádný rámeček výkresu s názvem {}
 No plugin offers a numbering scheme {} for the kind {}	Žádný plugin nenabízí schéma číslování {} pro druh {}
 No potential definition {}	Žádná definice potenciálu {}
 No project function definition {}	Žádná projektová definice funkce {}
+No property editor {}	Žádný editor vlastností {}
 No reference drawing {}	Žádný referenční výkres {}
 No region with id {}	Žádná oblast s id {}
 No report definition named {}	Žádná definice výkazu s názvem {}
@@ -1606,6 +1611,7 @@ The devices on the pages get the new structure too (default true)	Přístroje na
 The drawing as DXF text	Výkres jako text DXF
 The end: from or to	Konec: from nebo to
 The feedback (CSV with header or JSON)	Zpětné hlášení (CSV se záhlavím nebo JSON)
+The fields of its dialog with their values	Pole jeho dialogu s jejich hodnotami
 The file the new revision was read from, to link instead (default: the linked file stays)	Soubor, ze kterého byla načtena nová revize, který se má propojit místo původního (výchozí: propojený soubor zůstane)
 The first page number must not be negative	První číslo stránky nesmí být záporné
 The format xlsx needs a path	Formát xlsx vyžaduje cestu
@@ -1657,6 +1663,7 @@ The project has no library item {} of the kind {}	Projekt nemá žádnou položk
 The project has no numbering scheme of the kind {}	Projekt nemá schéma číslování druhu {}
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Projekt báze sloučení jako JSON souboru projektu (žádný: nic nebylo sdíleno)
 The project of the other side, as the JSON of a project file	Projekt druhé strany jako JSON souboru projektu
+The property editor {} is not for {} of {}	Editor vlastností {} není určen pro {} objektu {}
 The reference drawing {} has no layer {}	Referenční výkres {} nemá vrstvu {}
 The reference point of the plot has no latitude and longitude: give both	Vztažný bod pozemku nemá zeměpisnou šířku a délku: zadejte obě
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	Oblasti, které obsahují bod nebo symbol, nejvnitřnější první, a struktura, která tam platí
