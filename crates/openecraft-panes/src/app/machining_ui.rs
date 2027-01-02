@@ -16,7 +16,7 @@ use openecraft_core::manufacturing::machines::{self, Dialect, Exception, Machine
 use openecraft_core::manufacturing::strategy::{self, NextTool};
 use openecraft_core::manufacturing::{enclosure_index, file_stem, machine_file, nc_files, program_names, template, Method, Strategy};
 use openecraft_core::model::Project;
-use openecraft_core::panel::Face;
+use openecraft_core::panel::{self, Enclosure, Face};
 use openecraft_core::production::SheetExt;
 use openecraft_harness_formats::wire_record::{self, Removal};
 use openecraft_i18n::{lang, tr, tr_fmt, with_lang, Lang};
@@ -412,7 +412,7 @@ pub fn machining_pane(session: &mut Session, plugins: &Plugins, st: &mut Machini
             match shown {
                 Some(Ok(rows)) => {
                     sheets_table(ui, prj, rows, &all, (now, may), &mut out, &mut steps);
-                    remarks(ui, rows);
+                    remarks(ui, &prj.layout.enclosures[enc], rows);
                 }
                 Some(Err(e)) => {
                     ui.colored_label(crate::style::error(), e.as_str());
@@ -604,7 +604,7 @@ fn sheets_table(ui: &mut egui::Ui, prj: &Project, rows: &[SheetRow], all: &[Mach
 }
 
 /// What is not made as drawn, with the reason, and what stays for the hand.
-fn remarks(ui: &mut egui::Ui, rows: &[SheetRow]) {
+fn remarks(ui: &mut egui::Ui, e: &Enclosure, rows: &[SheetRow]) {
     let mut any = false;
     let mut line = |ui: &mut egui::Ui, text: String| {
         any = true;
@@ -620,6 +620,9 @@ fn remarks(ui: &mut egui::Ui, rows: &[SheetRow]) {
                     if !p.other_size.is_empty() {
                         line(ui, tr_fmt!("{}: made with a tool of another size: {}", r.title, p.other_size.join(", ")));
                     }
+                    if !p.assumed.is_empty() {
+                        line(ui, tr_fmt!("{}: no drilling data, holes or cutouts are assumed: {}", r.title, p.assumed.join(", ")));
+                    }
                     if p.rework {
                         line(ui, format!("{}: {}", p.name, tr(strategy::REWORK_WARNING)));
                     } else if p.tabs > 0 && !cut {
@@ -628,6 +631,11 @@ fn remarks(ui: &mut egui::Ui, rows: &[SheetRow]) {
                 }
             }
         }
+    }
+    // A sheet with nothing else to machine has no row.
+    let off: Vec<String> = e.items.iter().filter(|it| it.not_machined).map(|it| panel::item_name(e, it.id)).collect();
+    if !off.is_empty() {
+        line(ui, tr_fmt!("Machining switched off: {}", off.join(", ")));
     }
     if !any && !rows.is_empty() {
         ui.weak(tr("Every hole and cutout is made as drawn."));

@@ -320,7 +320,11 @@ d'une section existante ; `delete_working_section` en supprime une. Elle ne gard
 évalué à chaque utilisation. `list_working_sections` les liste avec le nombre de leurs objets, leurs pages et les
 sections qu'elles recoupent. Dans l'éditeur, *Données de projet › Rapports › Sections de travail* les affiche avec le nombre de
 leurs objets et leurs recoupements, et en crée, modifie ou supprime une, chaque fois en une seule étape d'annulation :
-*Aperçu* liste les objets que le filtre sélectionne, ou indique pourquoi il échoue. Les exports de pages (PDF, HTML, SVG, images, DXF, DWG, Visio) en acceptent une comme
+*Aperçu* liste les objets que le filtre sélectionne, ou indique pourquoi il échoue. Le choix à côté des outils du volet *Pages* limite sa liste à une
+section, et *Page précédente* et *Page suivante* ne tournent que vers ses pages ; la page ouverte reste listée. Chaque fenêtre de projet a son propre choix. Un filtre
+de pages peut demander les fonctions qui y sont placées : `any(page_functions, definition = "Moteur triphasé")` (les noms dans la
+langue de l'interface).
+`list_pages --working_section` liste les pages d'une section. Les exports de pages (PDF, HTML, SVG, images, DXF, DWG, Visio) en acceptent une comme
 `working_section`, en ligne de commande, par MCP, dans un profil d'export et dans la fenêtre de *Fichier › Export* :
 ils écrivent les pages de la section, ou celles où ses appareils ou câbles sont dessinés. Une section choisie
 dans cette fenêtre vide la page d'un dessin DXF ou DWG ; une page saisie ensuite n'est écrite que si la section la

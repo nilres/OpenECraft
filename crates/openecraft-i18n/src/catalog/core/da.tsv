@@ -34,6 +34,7 @@ A column of a view has only a header, a format and a width	En kolonne i en visni
 A corner of the region is no finite number	Et hjørne i området er ikke et endeligt tal
 A corner of the region lies more than {} mm from the origin	Et hjørne af området ligger mere end {} mm fra origo
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	En dagslysfaktor ligger mellem 0 og 100 %; 0 bruger den for anvendelsen
+A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Et apparat eller tilbehør er skruet på en plade, men dets artikel angiver ingen monteringshuller, eller et apparat sidder i døren, og dets artikel angiver ingen udskæring. Boremønsteret og maskinernes programmer antager så to huller i modsatte hjørner eller en udskæring efter dets omrids (Ø 22.5 mm for betjenings- og signalapparater), som måske ikke passer. Løsning: indtast artiklens monteringshuller eller udskæring fra producentens tegning, eller slå Bearbejdning fra for elementet, og lav dem i hånden.
 A device tag must not be empty	En komponentbetegnelse må ikke være tom
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Et stof lader 0 til 1 af lyset passere, og dets åbninger udgør højst så meget
 A harness goes with the source harness, an enclosure with the source panel	Et ledningsnet hører til kilden harness, en kapsling til kilden panel
@@ -161,6 +162,7 @@ Approvals	Godkendelser
 Approved by	Godkendt af
 Areas filled with a colour of their own are filled in the colour of their line.	Flader udfyldt med deres egen farve udfyldes med farven på deres linje.
 Arms {} and {}	Arme {} og {}
+As drawn	Som tegnet
 Assemblies that contain themselves	Samlinger, der indeholder sig selv
 Asset number	Aktivnummer
 Assumed	Antaget
@@ -563,6 +565,7 @@ Device tag {} must not contain blanks or the separators ; | , :	Betegnelsen {} m
 Device tag {} must not contain the reserved character {}	Udstyrsbetegnelsen {} må ikke indeholde det reserverede tegn {}
 Device tag {} must start with -, =, + or #	Betegnelsen {} skal begynde med -, =, + eller #
 Device {} does not exist	Enheden {} findes ikke
+Device {} is not on the pages to copy	Apparatet {} er ikke på de sider, der skal kopieres
 Devices and connection points	Enheder og tilslutningspunkter
 Devices by structure	Enheder efter struktur
 Devices by type	Enheder efter type
@@ -626,6 +629,7 @@ Drawing number	Tegningsnummer
 Drill	Bor
 Drilling	Boring
 Drilling and milling centre	Bore- og fræsecenter
+Drilling data	Boredata
 Drive type	Drivtype
 Driven by	Drevet af
 Driven machine	Drevet maskine
@@ -1495,6 +1499,8 @@ OK, Not OK or Not applicable	OK, Ikke OK eller Ikke relevant
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekter kopieres kun til en diagram-, oversigts- eller grafikside; side {} er ingen af dem
 Observer {}	Observatør {}
 Octagon	Ottekant
+Of the free space	Det frie rums
+Of the nearest rail or duct	Nærmeste skinnes eller kanals
 Office	Kontor
 Ohm	Ohm
 Ohmmeter	Ohmmeter
@@ -1624,7 +1630,6 @@ Pack upwards	Skub sammen opad
 Page / column (3.4.1)	Side / kolonne (3.4.1)
 Page designation	Sidebetegnelse
 Page designation (=A1+CAB1&EFS)	Sidebetegnelse (=A1+CAB1&EFS)
-Page name	Sidenavn
 Page number	Sidenummer
 Page numbers used more than once	Sidenumre brugt mere end én gang
 Page order	Siderækkefølge
@@ -1667,7 +1672,6 @@ Part description	Artikelbeskrivelse
 Part differs	Artikel afviger
 Part note	Artikelbemærkning
 Part numbers	Artikelnumre
-Part numbers that differ only in case	Artikelnumre, der kun adskiller sig ved store og små bogstaver
 Part {} contains itself: {}	Artiklen {} indeholder sig selv: {}
 Part {} has no position number in the bill of materials	Artiklen {} har intet positionsnummer i styklisten
 Part {} is {} in the PLM system (used by {})	Artikel {} er {} i PLM-systemet (bruges af {})
@@ -2271,7 +2275,6 @@ Suitable for drag chains	Egnet til slæbekæder
 Sum	Sum
 Sun {} h a year, {} h where it shines longest	Sol {} h om året, {} h, hvor den skinner længst
 Supplementary bonding	Supplerende udligning
-Supplementary field	Ekstra felt
 Supplementary fields	Ekstra felter
 Suppliers	Leverandører
 Supply and metering	Forsyning og måling
@@ -2707,6 +2710,7 @@ Two connection symbols on page {} lie on the same point	To forbindelsessymboler 
 Two devices of this run would get the tag {}	To enheder i denne nummerering ville få betegnelsen {}
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	To numre ved siden af hinanden kan ikke skelnes: giv det ene en bredde, som i {number:3}
 Two pages would get the same name	To sider ville få samme navn
+Two pages would have the same full name: {}. Rename or renumber them first	To sider ville have samme fulde navn: {}. Omdøb eller omnummerér dem først
 Two points of an escape route lie on each other	To punkter på en flugtvej ligger oven på hinanden
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	To programmer ville få samme navn: der skal være {enclosure} eller {enclosure_number}, og {sheet} eller {number}
 Two-way switch (installation)	Korrespondanceafbryder (installation)
@@ -2730,13 +2734,13 @@ Unknown character set {}, use utf-8, utf-8-bom or windows-1252	Ukendt tegnsæt {
 Unknown copy scope {}: give full, without_reports, header or interactive	Ukendt kopiomfang {}: angiv full, without_reports, header eller interactive
 Unknown function {}	Ukendt funktion {}
 Unknown function {} in the formula	Ukendt funktion {} i formlen
-Unknown handle: {}	Ukendt grebspunkt: {}
 Unknown job {}	Ukendt ordre {}
 Unknown kind of furniture: {}	Ukendt type møbel: {}
 Unknown letter-code class: {}	Ukendt bogstavkodeklasse: {}
 Unknown mounting point: {}	Ukendt monteringspunkt: {}
 Unknown object: {}	Ukendt objekt: {}
 Unknown order of the bookmarks: {}	Ukendt rækkefølge af bogmærkerne: {}
+Unknown page aspect: {}	Ukendt sideaspekt: {}
 Unknown placeholder {} in the file name	Ukendt pladsholder {} i filnavnet
 Unknown placeholder {} in the text of the bookmarks	Ukendt pladsholder {} i bogmærkernes tekst
 Unknown revision	Ukendt revision
@@ -3007,6 +3011,7 @@ yellow	gul
 {} (the files as they were: {})	{} (filerne, som de var: {})
 {} (unused)	{} (ubrugt)
 {} ({}) is not connected to the equipotential bonding	{} ({}) er ikke tilsluttet potentialudligningen
+{} and {}	{} og {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} og {} er begge en klemrække, et stik eller et PLC-kort og kan ikke lægges sammen
 {} and {} are not selective	{} og {} er ikke selektive
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} og {} har begge resultater i eftersyns- og afprøvningsrapporten; slet først resultaterne for den ene
@@ -3255,6 +3260,7 @@ yellow	gul
 {}: mounting planes {} and {} run into each other	{}: monteringsplanerne {} og {} går ind i hinanden
 {}: mounting problem {}: {}	{}: monteringsproblem {}: {}
 {}: no consumption data for {}	{}: ingen forbrugsdata for {}
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: ingen boredata, huller eller udskæringer på {} er antaget: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ingen broartikel til broen {} (tekniske data Jumper for klemmeartiklen)
 {}: no light	{}: intet lys
 {}: no part assigned	{}: ingen artikel tildelt
