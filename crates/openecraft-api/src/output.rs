@@ -891,10 +891,18 @@ fn list_exports(plugins: &Plugins, _: Option<&mut Project>, _: &Args, _: &mut dy
 }
 
 /// `name=value` pairs separated by commas; a part without `=` continues the value
-/// before it, so page lists keep their commas (`pages=1-3, 5`).
+/// before it, so page lists keep their commas (`pages=1-3, 5`). Refuses a `password` it would
+/// change: nobody could open the file with the one typed.
 pub fn split_options(text: &str) -> Result<Vec<(String, String)>, String> {
     let mut out: Vec<(String, String)> = Vec::new();
-    for part in text.split(',').filter(|p| !p.trim().is_empty()) {
+    let shortened = || tr("A password in the options cannot begin or end with a space or have a comma at its end or two in a row").to_string();
+    for part in text.split(',') {
+        if part.trim().is_empty() {
+            if out.last().is_some_and(|(k, v)| k == "password" && !v.is_empty()) {
+                return Err(shortened());
+            }
+            continue;
+        }
         let pair = part.split_once('=').filter(|(k, _)| !k.trim().is_empty() && !k.trim().contains(char::is_whitespace));
         match (pair, out.last_mut()) {
             (Some((k, v)), _) => out.push((k.trim().to_string(), v.to_string())),
@@ -904,6 +912,9 @@ pub fn split_options(text: &str) -> Result<Vec<(String, String)>, String> {
             }
             (None, None) => return Err(tr_fmt!("Option {} needs the form name=value", part.trim())),
         }
+    }
+    if out.iter().any(|(k, v)| k == "password" && v.trim() != v) {
+        return Err(shortened());
     }
     Ok(out.into_iter().map(|(k, v)| (k, v.trim().to_string())).collect())
 }
@@ -934,16 +945,23 @@ pub fn preview_page(plugins: &Plugins, prj: &Project, page: usize, a: &Args) -> 
 fn export(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn Files) -> Result<Value, String> {
     let out = export_content(plugins, files.file_system(), need(prj)?, a, a.str("path"))?;
     let changed = serde_json::to_value(&out.changed).unwrap_or_default();
+    let left_out = out.left_out.clone();
+    let told = |mut answer: Value| {
+        if !left_out.is_empty() {
+            answer["left_out"] = json!(left_out);
+        }
+        answer
+    };
     match a.str("path") {
         Some(path) => {
             let content = out.into_bytes();
             files.write(path, &content)?;
-            Ok(json!({ "path": path, "bytes": content.len(), "changed": changed }))
+            Ok(told(json!({ "path": path, "bytes": content.len(), "changed": changed })))
         }
-        None if out.changed.is_empty() => out.text().map(Value::String).ok_or_else(|| tr("This format needs an output file (path)").to_string()),
+        None if out.changed.is_empty() && out.left_out.is_empty() => out.text().map(Value::String).ok_or_else(|| tr("This format needs an output file (path)").to_string()),
         None => {
             let content = out.text().ok_or_else(|| tr("This format needs an output file (path)").to_string())?;
-            Ok(json!({ "content": content, "changed": changed }))
+            Ok(told(json!({ "content": content, "changed": changed })))
         }
     }
 }
@@ -1063,7 +1081,7 @@ fn add_page(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
         Some(name) => {
             let mut like = Page::default();
             like.designation.extend(codes.iter().filter(|(_, c)| !c.is_empty()).map(|(k, c)| (k.key.to_string(), c.clone())));
-            Some(structure::page_name::check(prj, None, name, &structure::page_designation(&like))?)
+            Some(structure::page_name::check(prj, None, name, &prj.page_designation(&like))?)
         }
         None => None,
     };
@@ -1093,7 +1111,7 @@ fn add_page(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
     if let Some(d) = a.str("description") {
         pg.description = d.into();
     }
-    Ok(page_json(pg))
+    Ok(page_json(prj, &prj.pages[i]))
 }
 
 /// The level of an installation plan page: `building` and `level`; the only building

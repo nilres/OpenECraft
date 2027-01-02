@@ -81,3 +81,42 @@ fn no_channel_of_a_plc_card_walks_the_project_while_its_symbols_are_kept() {
     let _kept = keep_device_symbols(&prj);
     assert_eq!(read(), (plain, 0));
 }
+
+#[test]
+fn shared_properties_are_those_of_every_object_with_the_value_all_have() {
+    let mut prj = Project::default();
+    prj.pages[0].symbols = vec![
+        SymbolInst { id: 1, sym: "coil".into(), tag: "-K1".into(), ..Default::default() },
+        SymbolInst { id: 2, sym: "term".into(), tag: "-X1".into(), label: "1".into(), ..Default::default() },
+    ];
+    let def = |key: &str, class| PropDef { key: key.into(), name: key.into(), class, ..Default::default() };
+    define(&mut prj, def("user.bay", ObjectClass::Function)).unwrap();
+    define(&mut prj, def("user.clamp", ObjectClass::Terminal)).unwrap();
+    define(&mut prj, PropDef { default: "Hall".into(), ..def("user.place", ObjectClass::Function) }).unwrap();
+    let objects = [Object::Function(1), Object::Function(2)];
+    let row = |prj: &Project, key: &str| shared(prj, &objects).into_iter().find(|s| s.key == key).map(|s| (s.own, s.any, s.shown));
+    let text = |t: &str| Some(t.to_string());
+    assert_eq!(row(&prj, "user.bay"), Some((text(""), false, text(""))), "none has one yet");
+    assert_eq!(row(&prj, "user.clamp"), None, "only terminals have it");
+    assert_eq!(row(&prj, "user.place"), Some((text(""), false, text("Hall"))), "the default is no value of their own");
+    set(&mut prj, &objects[0], "user.bay", "B1").unwrap();
+    assert_eq!(row(&prj, "user.bay"), Some((None, true, None)), "it differs");
+    set(&mut prj, &objects[1], "user.bay", "B1").unwrap();
+    assert_eq!(row(&prj, "user.bay"), Some((text("B1"), true, text("B1"))));
+    // A value of its own that is the inherited one of the other: the same is shown, but not the same is stored.
+    set(&mut prj, &objects[0], "user.place", "Hall").unwrap();
+    assert_eq!(row(&prj, "user.place"), Some((None, true, text("Hall"))));
+    assert!(shared(&prj, &[]).is_empty());
+}
+
+#[test]
+fn what_names_one_object_is_not_shared() {
+    for key in NAMING {
+        assert!(builtin().iter().any(|d| d.key == key), "{key}");
+    }
+    let mut prj = Project::default();
+    prj.pages[0].symbols = [(1, "I0.0"), (2, "I0.1")].map(|(id, label)| SymbolInst { id, sym: "plc_in".into(), tag: "-A1".into(), label: label.into(), ..Default::default() }).to_vec();
+    let keys: Vec<String> = shared(&prj, &[Object::Function(1), Object::Function(2)]).into_iter().map(|s| s.def.key.clone()).collect();
+    assert!(keys.iter().any(|k| k == "function.function_text") && keys.iter().any(|k| k == "plc.data_type"), "{keys:?}");
+    assert!(NAMING.iter().all(|n| !keys.iter().any(|k| k == n)), "{keys:?}");
+}

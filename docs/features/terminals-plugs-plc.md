@@ -4,7 +4,7 @@ Terminal strips with multi-level terminals and accessories, plugs, PLC cards wit
 
 A new terminal joins the strip of the terminal placed or selected last with the next number; without one it starts a new strip with number 1 at the next free tag (`-X2` when `-X1` exists), named by the device tag format of the project.
 
-With a **search direction** (Left, Right, Up or Down) a new terminal instead joins the strip of the nearest terminal in that direction from where it is placed, and a contact or other function without a tag of its own takes the tag of the nearest device with its letter; where none lies that way it starts a new strip or device, and while it hangs on the cursor it shows the tag it will take or `-X?`. The project sets it with the setting *Search direction of strip and tag adoption* (`set_setting search_direction Left`, also at the company, workstation or user level), a page overrides it with the property of the same name (`set_properties` with `page.search_direction`; empty: as the project). Without one, terminals and contacts join the strip or device placed last as before.
+With a **search direction** (Left, Right, Up or Down) a new terminal instead joins the strip of the nearest terminal in that direction from where it is placed, and a contact or other function without a tag of its own takes the tag of the nearest device with its letter; where none lies that way it starts a new strip or device, and while it hangs on the cursor it shows the tag it will take or `-X?`. The project sets it with the setting *Search direction of strip and tag adoption* (`set_setting search_direction Left`, also at the company, workstation or user level), a page overrides it with the property of the same name (`set_properties` with `page.search_direction`; empty: as the project). Without one, terminals and contacts join the strip or device placed last as before. An adopted tag is derived again when the function is moved: dropped in the row of another strip a terminal joins that one, with the next free number where its own is taken. A typed tag is its own and stays; *Adopt tag* in the properties (`adopt_device_tag`) goes back to the adopted one. Terminals of multi-level blocks keep their strip, PLC points their card.
 
 ## Terminal strip editor
 
@@ -109,12 +109,16 @@ than one wire ends at one clamp of a terminal whose part tells nothing about its
 symbol *Terminal with four connection points* has two clamps on each side: one wire at
 each, the terminal diagram names both wires of a side.
 
+**Findings of a strip**: the terminal strip window lists what the project check found about the terminals of the strip, jumpers and levels that do not fit among them; a click leads to the terminal. While the findings are of an earlier state the window says so, and *Check this strip* brings those of this strip up to date. On the command line and MCP: `check` with `device` and the tag of the strip.
+
 **Type of a terminal** (property *Terminal type*: feed-through, disconnect, fuse, switching, diode, PE, N …): the strip window has it in
 the column *Type* and `get_strip` has it as `type`. Where none is entered it comes from the symbol (PE, N, disconnect and fuse terminals), else from the tech data
 `Terminal type` of the part, else it is a feed-through terminal. The strip check also names a terminal whose connection points are connected inside
 it but have different potential types (attribute `potential_type` of the points).
 
 **PLC address behind a terminal or pin**: the terminal diagram and the plug diagram have the column *PLC address* with the addresses of the PLC points a terminal or pin leads to, also through further terminals, jumpers and plugs. The table form shows it when the report form names it; report definitions over terminals and plug pins have it as `plc_address`. Supply potentials name no address.
+
+**Reports of a strip** (strip window, *Reports*; `set_strip left_out_of=…`): a strip can be left out of the terminal diagram, the terminal connection diagram, the terminal strip overview or the terminal line-up, each by itself. It stays a strip everywhere else: on the rail, in the bill of materials, in the netlist and in the checks. Report blocks lose the pages of a strip left out with their next generation. Report definitions of your own over terminals, terminal strips and strip elements show every strip; the name `listed` (`terminal.listed`, `terminal_strip.listed`, `strip_element.listed`) tells whether the built-in report shows it, also as a filter.
 
 **Same wire number on both sides** (strip window, `set_strip same_number=true`): the
 terminals of the strip are feed-through terminals for the wire numbers. When the

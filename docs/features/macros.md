@@ -53,6 +53,16 @@ filters it by macro, page or state. Commands: `set_macro_box_items` (`macro_box`
 boxes. The buttons below the filter show those of one state only: current, changed in the library or not in the library. Text in the
 filter opens the levels that have it.
 
+**Update schemes**: a scheme keeps which macro boxes an update takes: the names of macros and of pages, one per line, with `*` for any
+characters and `?` for one (upper and lower case are the same), and *Only macros with another version*, which takes the boxes whose
+macro states another version than they have. The scheme chosen in the list **Macro boxes (n)** decides what *Update changed macros*
+takes, and *All macro boxes* updates every changed one; the button beside a box updates every box of its macro, whatever scheme is
+chosen. What a scheme leaves out stays as it is and keeps its state, and names nothing in the project has are told below it. The project
+keeps one macro with parameters of a name: a scheme that takes only some of its boxes updates none of them and says so. *New scheme…* and
+*Edit scheme…* open the pane *Schemes*. The schemes belong to the project and can come from a standard. Commands:
+`list_macro_update_schemes`, `set_macro_update_scheme` (`name`, `macros`, `pages`, `new_version`, `remove`), and `scheme` of
+`update_macro` and `update_macro_boxes`.
+
 **Data of a macro**: the card of a macro has its **Version**, **Source project** and **Source** (a drawing number, a data sheet). A macro
 box holds them with the description of its macro, so that they are known without the library too; the list **Macro boxes (n)** shows
 the version. A box whose macro has another version is *changed in the library*: the update writes the new data, and leaves the items
@@ -349,11 +359,13 @@ large tables draw only the visible rows. Sorting changes the view, not the proje
 description, part), connections (wire number, colour, cross-section, cable, core),
 terminals (strip, number, function text) and the inspection and test report (the
 results, one row per circuit; its data and visual inspection, one row per value) as
-rows; filter, edit cells in place, fill a
+rows; filter, edit cells in place (with the
+editors plugins have for the property of a column, see [Property editors](../plugins.md#property-editors)), fill a
 column or find and replace in the filtered rows; CSV export / import for changes in a
 spreadsheet (rows by key, only changed cells are applied; rows added without a key are not taken
 and are named); rows on released pages
 stay unchanged. Renaming a device moves its strip, plug and PLC card data along.
+The project parts are a table of their own: texts, numbers, price, electrical values, size and weight.
 The round trip also works with **Excel** files (`.xlsx`: export, change, import), and
 without the editor: `table_get --table devices --path devices.xlsx` writes a table,
 `table_import` applies the changed file (CSV or Excel, told apart by its content);

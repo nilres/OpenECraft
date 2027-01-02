@@ -1,0 +1,2 @@
+- **Property editors of plugins:** a plugin can offer values for a property, as a list to choose from or with a dialog of its own. The *Properties* pane shows a button for it beside the field, also for several selected symbols. The value is written as one undo step. The commands `list_property_editors` and `get_property_editor` do the same for scripts and AI agents (`docs/plugins.md`).
+- **Mounting sites to choose from:** the field *Mounting site* of a device and a function offers the mounting sites the project already uses.

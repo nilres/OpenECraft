@@ -11,12 +11,13 @@ use openecraft_core::model::{ConnectionEnd, PinLabel};
 use openecraft_core::netlist::{pin_designation, PinRef};
 use openecraft_core::parts::PartsDb;
 use openecraft_core::symbols::{Anchor, Func};
-use openecraft_core::{ops, placements, potentials, properties, structure, wirenum};
+use openecraft_core::{ops, placements, potentials, properties, wirenum};
 use openecraft_ui::ui_kit;
 use openecraft_ui::row_menu::{self, Offered};
 use super::remote_ui::PageLimits;
 use steps::{BoxEdit, Edits, Open, PageRef, Step, SymbolFields, WireFields};
 
+pub mod shared;
 pub mod steps;
 pub mod terminal_part;
 
@@ -41,6 +42,8 @@ pub struct PropertiesState<'a> {
     pub tab: &'a mut PropTab,
     /// The property grids of the device and the function.
     pub grids: &'a mut properties_ui::PropertiesUi,
+    /// The window of the project in front, for what `grids` keeps of it: all project windows share them.
+    pub project: u32,
     /// Ctrl+Tab for the tabs of the pane: whether it goes back. Taken once ([`PropertiesOut::tab_stepped`]).
     pub tab_step: Option<bool>,
     /// The locks of the other users and what working sections keep of the project in front.
@@ -243,6 +246,7 @@ pub fn pin_column_widths(texts: &[f32], padding: f32, cap: f32) -> Vec<f32> {
 pub fn properties_pane(mut st: PropertiesState<'_>, idx: &Index, ui: &mut egui::Ui) -> PropertiesOut {
     let mut edits = Edits::default();
     st.properties_draw(ui, idx, &mut edits);
+    st.take_left_entry(ui, &mut edits);
     let changed_macro = edits.steps.iter().find_map(|s| if let Step::MacroValues { macro_box, .. } = s { Some(*macro_box) } else { None });
     let done = steps::apply(st.session, st.plugins, st.parts_db, edits);
     if let Some(id) = changed_macro.filter(|_| !st.editor.selection.is_empty()) {
@@ -399,7 +403,7 @@ impl PropertiesState<'_> {
         }
         if sel.is_empty() {
             let pg = &self.session.prj.pages[pi];
-            let page_name = structure::page_full_name(pg);
+            let page_name = self.session.prj.page_full_name(pg);
             let page_kind = pg.kind.label();
             let mut description = pg.description.clone();
             let mut open_page_props = false;
@@ -481,6 +485,8 @@ impl PropertiesState<'_> {
                     self.interruption_texts(ui, pi, &interruptions);
                 });
             }
+            // Last: the lists are long, and the buttons above stay in sight.
+            self.shared_cards(ui, pi, &shown, out);
             return;
         }
         let id = sel[0];
@@ -693,7 +699,7 @@ impl PropertiesState<'_> {
             };
             return;
         };
-        let name = structure::page_full_name(&self.session.prj.pages[page]);
+        let name = self.session.prj.page_full_name(&self.session.prj.pages[page]);
         if ui.link(tr_fmt!("Further placement of the function on page {}", name)).on_hover_text(tr("Its label, function text and properties are those of the function; editing them here changes the function.")).clicked() {
             self.asked.jump = Some((page, function));
         }
@@ -873,6 +879,15 @@ impl PropertiesState<'_> {
                                 ui.colored_label(crate::style::error(), text);
                             } else {
                                 ui.weak(text);
+                            }
+                            ui.end_row();
+                        }
+                        if ops::search_direction(&self.session.prj, pi).is_some() && !linked && openecraft_core::adoption::can_adopt(&self.session.prj, pi, &s) {
+                            ui.label("");
+                            if s.adopted {
+                                ui.weak(tr("Adopted from the neighbour")).on_hover_text(tr("The tag of the nearest function in the search direction; moved, it adopts again. A typed tag is its own and stays."));
+                            } else if ui.small_button(tr("Adopt tag")).on_hover_text(tr("Takes the tag of the nearest function in the search direction, now and whenever it is moved")).clicked() {
+                                out.steps.push(Step::AdoptTag { symbol: s.id });
                             }
                             ui.end_row();
                         }
@@ -1249,7 +1264,7 @@ impl PropertiesState<'_> {
                 ui_kit::card(ui, |ui| {
                     ui_kit::card_header(ui, tr("Device properties"));
                     let object = properties::Object::Device(edited.tag.clone());
-                    let edits = properties_ui::property_grid_edits(ui, self.session.values(), &object, &mut self.grids.device_grid, "devgrid");
+                    let edits = properties_ui::property_grid_edits(ui, (self.session.values(), self.plugins), &object, &mut self.grids.device_grid, "devgrid");
                     out.opens.extend(grid_edits(&object, edits));
                 });
                 ui.add_space(6.0);
@@ -1286,7 +1301,7 @@ impl PropertiesState<'_> {
             ui_kit::card(ui, |ui| {
                 ui_kit::card_header(ui, tr("Function properties"));
                 let object = properties::Object::Function(s.id);
-                let edits = properties_ui::property_grid_edits(ui, self.session.values(), &object, &mut self.grids.function_grid, "fngrid");
+                let edits = properties_ui::property_grid_edits(ui, (self.session.values(), self.plugins), &object, &mut self.grids.function_grid, "fngrid");
                 out.opens.extend(grid_edits(&object, edits));
             });
         }

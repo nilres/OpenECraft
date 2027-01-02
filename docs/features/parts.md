@@ -153,7 +153,10 @@ used, so a large database opens quickly.
   reports, the bill of materials and exports show; without it each part shows its own. Prices are
   never converted: a part without a price in the chosen currency shows `?`, and so do the sums it
   is part of. CSV column `Prices` (a JSON object by currency). On the command line / MCP
-  `set_part_data` sets the texts, the prices and the variant rule of a part of the project.
+  `set_part_data` sets the texts, the prices and the variant rule of a part of the project,
+  `paste_part_data` puts chosen areas of a part on many others and `compare_parts` sets parts side by side. In the parts management,
+  *Paste data…* and *Compare parts* do the same with the parts checked in the tree. *Copy* asks which variants of
+  the part are copied along (`copy_project_part`).
 - **Typed mounting data** per part (tab *Mounting*): clearances (top, bottom, left,
   right, front, EMC, service space), mounting holes with thread, door, front and face cutouts
   (several per part, each round or rectangular with its centre from the middle of the
@@ -286,7 +289,8 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
 - **Project parts**: parts are copied into the project when assigned; synchronize
   project ← database, transfer project → database, remove unused project parts.
 - **Part selection** dialog with *device selection* (only parts providing the device's
-  main function); several parts per device with quantity (contactor + aux block).
+  main function); several parts per device with quantity (contactor + aux block). *Compare parts*
+  sets the parts checked in its tree side by side; the one chosen there goes to the device.
 - **Replacing a part:** *Part selection…* in the context menu of a device replaces its
   main part, *Replace part…* beside a part in the Parts tab of the properties that part;
   a list in the dialog switches between replacing a part and adding one. The new part
@@ -334,6 +338,59 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
   scheme says which of them run and at what level, and a message accepted as checked stays accepted in the next run.
   The part tree of the project parts marks the parts with open messages, and a click on the message in the
   Messages pane opens the part.
+
+The pane *Bill of materials* lists every part with its quantity as the report counts it, not
+grouped or by manufacturer, product group, structure or location of the devices. A click on a
+column title sorts it. A click on a part number shows its devices below the list: their
+quantity is changed there, the part replaced, and a click on the tag goes to the device on its
+page or in the panel layout. Cables, enclosures, wiring and marking material are named there
+without a quantity of their own to edit; a metered cable without a length counts as `?`. Part
+numbers that differ only in case or spaces name each other. Command: `list_bill_of_materials`.
+
+*Group by* in that pane makes the list a tree: choose manufacturer, product group, structure or
+location, add further levels with *Then by…* (location, then manufacturer), or take any property
+of the part or the device with *➕ Property*, your own ones too. Each group shows the number of its
+rows and folds with a click. A part that several groups need stands in each with the quantity used
+there; together they are the total. *No value* holds what has none, such as cables and wiring
+material when the devices give the value. The grouping is kept for you, not in the project. In the
+command `group_by` names the levels: `location,manufacturer` or `part.supplier`.
+
+*Position numbers* in that pane gives every part a number that stays when parts are added or
+removed: with start, step, order and a count that begins again per manufacturer or product
+group. While numbers are there, *Keep the numbers given* is ticked and only the parts without one
+get the next; the number of a part that is no longer used is not given again. A single number is
+typed at its part below the table, and a number that another part has is told there. The report
+shows the numbers as position. A part without one has no position there, and the check
+`bill_numbers` names it, as well as a number given to several parts. Commands:
+`number_bill_of_materials`, `set_bill_position`, `remove_bill_positions`.
+
+*Export CSV…* and *Export Excel…* in that pane write the quantities as a table to edit: a row for
+each part of each device with an ID that finds it again. *Import CSV / Excel…* reads the edited
+table and first shows what it would change; rows that cannot be taken are listed with the reason.
+What is applied is one undo step. The columns `quantity` and `position` are read back, and the
+position number counts for the part in all its rows. Columns may be moved or added; a row that is
+missing and an empty position change nothing. Rows with `no` under `editable` are counted by the
+program, such as cables, enclosures and wiring. Exports: `bill_quantities_csv`,
+`bill_quantities_xlsx`; command: `import_bill_quantities`.
+
+*Parts without a device* in that pane shows, instead of the bill, the parts the project holds that
+no device, cable, harness or planned device and nothing in the panel layout uses. Drag one by its
+number onto a schematic page and it becomes a device there. Commands:
+`list_parts_without_device`, `place_part`.
+
+**Monitored parts** (tab *Devices*, a pane): the parts the project is meant to use, entered before or while the
+schematic is drawn, each with the number allowed, the part of the plant and a description. A part can have several
+entries; their numbers are added up. The pane shows how many are used and how many remain, counted as the bill of
+materials does, and lists the parts used without being on the list. The check `monitored_parts` warns of a part used more
+often than allowed and notes what is still to be used. The list changes neither devices nor the bill of materials.
+*Place device* at an entry hangs the part at the pointer: the next click on a page places a device with it. A part the
+project uses without being on the list can be dragged onto a page as well. *Import CSV / Excel* reads entries from a CSV file or an
+Excel workbook with the columns `Part`, `Allowed`, `Section` and `Description`, added to the list or in its place;
+the export writes them with the quantities used and remaining. A row that cannot be read refuses the file.
+*By product group* lists the parts, those used without being on the list too, by top group and product group in the order
+of their item numbers; without it they stand in the order they were entered.
+Commands: `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part`; of the command line
+`import_monitored_parts`; exports `monitored_parts_csv` and `monitored_parts_xlsx`.
 
 ## Import and export
 

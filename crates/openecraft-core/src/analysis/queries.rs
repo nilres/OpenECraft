@@ -534,7 +534,9 @@ type Designed = BTreeMap<String, u64>;
 
 fn harness_routes(db: &Db, id: u64) -> Result<Routes, Error> {
     let (h, conns) = (db.input::<u64, Harness>("harness", &id)?, db.input::<(), Conns>("conns", &())?);
-    let own: Vec<Connection> = conns.iter().filter(|c| c.harness == h.tag).cloned().collect();
+    // With the cores of its cables that are in no harness or another one.
+    let cables: BTreeSet<&str> = conns.iter().filter(|c| c.harness == h.tag && !c.cable.is_empty()).map(|c| c.cable.as_str()).collect();
+    let own: Vec<Connection> = conns.iter().filter(|c| c.harness == h.tag || cables.contains(c.cable.as_str())).cloned().collect();
     let mut prj = project(db, &device_pages(db, &own)?, Some(&|_| true))?;
     for ei in 0..prj.layout.enclosures.len() {
         add_rows(&mut prj, &*db.get(&ROWS_AT, ei as u64)?);
@@ -691,6 +693,9 @@ fn field_plan(db: &Db, (): ()) -> Result<Plan, Error> {
     let mut prj = project(db, &BTreeSet::new(), Some(&|_| true))?;
     add_cables(db, &mut prj)?;
     prj.field = (*f).clone();
+    for (tag, length) in &*db.input::<(), BTreeMap<String, String>>("extra_lengths", &())? {
+        prj.put_device_value(tag, field::EXTRA_LENGTH, length);
+    }
     Ok(field::joined(&prj, &jobs, &split, &laid))
 }
 
@@ -780,6 +785,10 @@ impl PanelQueries {
             self.conns = conns.clone();
             self.db.set_input("conns", &(), conns.clone(), low);
         }
+        // An edit of a device value names no more than the device.
+        let tags = prj.names.keys().chain(prj.devices.keys()).filter(|_| !prj.field.is_empty());
+        let extra = tags.filter_map(|t| Some((t.to_string(), prj.device_own(t, field::EXTRA_LENGTH)?.into_owned())));
+        self.db.set_input("extra_lengths", &(), extra.collect::<BTreeMap<_, _>>(), low);
         // The names of the devices, which a new tag changes, are in none of these inputs (`netlist::queries::rest`).
         let of_devices = |i: Input| matches!(i, Input::Page(_) | Input::Pages | Input::Record(..) | Input::Device(_) | Input::Area("devices" | "names"));
         if changes.is_none_or(|c| !c.iter().all(of_devices)) {
