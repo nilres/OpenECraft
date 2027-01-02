@@ -235,6 +235,7 @@ Connection point designation or number (1, 2, …)	Обозначение точ
 Connection point designations separated by commas or blanks	Обозначения точек подключения через запятую или пробел
 Connection point designations, comma separated, e.g. 13,14	Обозначения точек подключения через запятую, например 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Точка подключения, напр. -K1:13, или устройство, напр. -K1 (все его точки подключения)
+Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Точки подключения сохраняют свои обозначения, и только подключённые без обозначения получают его (по умолчанию); false: все присваиваются заново, а у точек, к которым ничего не подключено, удаляются
 Connector id (required unless removing)	ID коннектора (обязательно, кроме удаления)
 Connects two connection points with wires routed around symbols and other wires	Соединяет две точки подключения проводами в обход символов и других проводов
 Constraints of the panel layout	Зависимости компоновки шкафа
@@ -636,6 +637,7 @@ Ids of the pages to move, instead of or beside their names	ID перемещае
 Ids of the symbols of the pins to move (see get_plug)	Id символов перемещаемых контактов (см. get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id символов нумеруемых контактов (см. get_plug); без них — все
 Ids of the terminals (see get_strip)	Идентификаторы клемм (см. get_strip)
+Ids of the terminals or pieces to optimise (see get_strip), also of terminals drawn once; without them all of the strip that are drawn in pieces	ID оптимизируемых клемм или частей (см. get_strip), в том числе клемм, начерченных один раз; без них все клеммы колодки, начерченные частями
 Ids of the terminals to join (see get_strip); a block joins with all its levels	Id объединяемых клемм (см. get_strip); блок объединяется со всеми своими ярусами
 Ids of the terminals to move (see get_strip)	Id перемещаемых клемм (см. get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id нумеруемых клемм (см. get_strip); без них — все
@@ -1079,6 +1081,7 @@ Note, e.g. what the problem is	Примечание, например в чём 
 Nothing to copy: devices are placed once	Нечего копировать: устройства размещаются только один раз
 Nothing to remove: {} {}	Нечего удалять: {} {}
 Number of columns	Число столбцов
+Number of connection points of a terminal whose part names none	Количество точек подключения клеммы, изделие которой их не называет
 Number of copies (default 1)	Число копий (по умолчанию 1)
 Number of cores of the cable (default: 3, three-phase 5)	Число жил кабеля (по умолчанию: 3, трёхфазный 5)
 Number of devices (default 1)	Число устройств (по умолчанию 1)
@@ -1125,12 +1128,14 @@ Only lines without a translation into this language	Только строки б
 Only list the new tags, change nothing	Только вывести новые обозначения, ничего не изменять
 Only list what would be sent (default true); false sends it	Только перечислить, что было бы отправлено (по умолчанию true); false отправляет
 Only list what would change	Только перечислить, что изменилось бы
+Only lists what would change, nothing is changed	Только перечисляет, что изменилось бы, ничего не меняется
 Only macros that state another version than the box	Только макросы, у которых указана другая версия, чем у рамки
 Only macros with another version	Только макросы с другой версией
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Только измерительные приборы, общие функции и функции, передающие потенциал, задают пары точек подключения
 Only schematic, overview and graphics pages keep a grid size	Шаг сетки сохраняют только листы схем, обзорные и графические листы
 Only shows the package, no job is recorded	Только показывает пакет, задание не создаётся
 Only shows what would change	Только показывает, что изменится
+Only terminals of one designation are put together and none is taken apart (default); false: all that are connected are collected anew and numbered, by scheme if it is given	Объединяются только клеммы с одним обозначением, и ни одна не разделяется (по умолчанию); false: все соединённые собираются заново и нумеруются, по scheme, если указано
 Only the area around the items, in the middle	Только область вокруг элементов, по центру
 Only the blocks of this report, e.g. terminal_diagram	Только блоки этого отчёта, например terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Только устройства этой структуры и того, что ниже неё, напр. =A1, +L1 или =A1+L1
@@ -1165,6 +1170,7 @@ Open; false: closed again	Разомкнуть; false: снова замкнут
 Openings: auto (punch of the size, else contour) or contour	Вырезы: auto (пуансон нужного размера, иначе контур) или contour
 Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Размыкает или замыкает разъединительные, коммутационные и предохранительные клеммы колодки: стороны разомкнутой клеммы — отдельные цепи на чертеже, в перечнях и отчётах по клеммам; защита, выбор сечения кабелей, нагрузки и короткое замыкание рассчитываются при замкнутой клемме
 Operating pressure in bar (0 = hose ratings are not checked)	Рабочее давление в bar (0 = номинальное давление шлангов не проверяется)
+Optimises the terminals of a strip that are drawn in pieces: drawings connected with one another are collected into complete terminals, until as many connection points are connected as the part has, and these get the designations of the part. No potential is parted: a terminal taken apart gets a jumper. What cannot take part stays as it is and is listed under left_out with the reason	Оптимизирует клеммы колодки, начерченные частями: соединённые друг с другом изображения собираются в полные клеммы, пока не будет подключено столько точек, сколько есть у изделия, и они получают обозначения изделия. Ни один потенциал не разделяется: разделённая клемма получает перемычку. То, что не может участвовать, остаётся как есть и указывается в left_out с причиной
 Option name	Имя параметра
 Option name, e.g. STARTER	Имя параметра, например STARTER
 Option {} needs the form name=value	Параметр {} должен иметь вид имя=значение
@@ -1337,6 +1343,7 @@ Puts an observer into a room: someone whose glare from the luminaires is rated (
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	Помещает содержимое опций проекта, сохранённое без листа (его называет check_project_data), на лист, а сохранённый лист — после него; содержимое неактивной опции остаётся там отключённым
 Puts several devices of the schematic into an enclosure in one go, in the order of tags, each beside the one before it: along the rail the first one lies on, else on the face. What stands in the way is passed over, devices placed before move, and those that find no room stay as they are and are listed in left	Размещает сразу несколько устройств схемы в шкафу в порядке tags, каждое рядом с предыдущим: вдоль рейки, на которой стоит первое, иначе на поверхности. То, что мешает, пропускается, уже размещённые устройства перемещаются, а те, которым нет места, остаются как есть и перечисляются в left
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Ставит на потолок помещения вместо висящих там светильников наименьшее правильное поле светильников изделия, достигающее требуемой освещённости (см. estimate_luminaires); выдаёт поле и размещённые позиции
+Puts the terminals that are connected with one another side by side on the strip (default: the order stays); not on a strip whose areas have parts	Ставит соединённые друг с другом клеммы рядом на колодке (по умолчанию: порядок сохраняется); не на колодке, у областей которой есть изделия
 Quantities of the bill of materials (.csv, .xlsx)	Количества из спецификации (.csv, .xlsx)
 Quantity (default 1)	Количество (по умолчанию 1)
 Quantity per end (default 1)	Количество на конец (по умолчанию 1)
@@ -1673,6 +1680,10 @@ Terminal designation to put it before; without it: at the end	Обозначен
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Обозначение клеммы или ключ клеммы на ярусе, заданном на символе (3@2)
 Terminal designations in strip order, separated by commas	Обозначения клемм в порядке колодки через запятую
 Terminal order, levels, jumpers, spare terminals and accessories	Порядок клемм, ярусы, перемычки, резервные клеммы и принадлежности
+Terminal part for the N terminals	Изделие клеммы для клемм N
+Terminal part for the PE terminals	Изделие клеммы для клемм PE
+Terminal part for the shield terminals	Изделие клеммы для клемм экрана
+Terminal part for the terminals that are no N, PE or shield terminals; without it they keep theirs	Изделие клеммы для клемм, которые не являются клеммами N, PE или экрана; без него они сохраняют своё
 Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)	Клеммы или контакты нейтрального проводника: number (по умолчанию), count (они остаются, и для каждого один номер пропускается) или skip (они остаются и не занимают номера)
 Terminals or pins of a protective conductor: number (default), count or skip, as for n	Клеммы или контакты защитного проводника: number (по умолчанию), count или skip, как для n
 Text after the number	Текст после номера
@@ -1992,6 +2003,7 @@ Wires too thin for their protective device and the voltage drop of the cables (I
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	При line 0: точка подключения, к которой ведёт соединение, <id символа>:<индекс вывода>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	При line 0: точка подключения, от которой идёт соединение, <id символа>:<индекс вывода>
 With pages for every group: one page without rows while no group has any (default false)	С листами для каждой группы: один лист без строк, пока ни в одной группе их нет (по умолчанию false)
+With sort_connected also the PE terminals (default: they stay where they are)	С sort_connected также клеммы PE (по умолчанию: они остаются на своих местах)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	При structure different только отличающиеся аспекты целевого листа: +CAB2/3.4 (по умолчанию false)
 With the daylight factor of every point of the grid	С коэффициентом естественной освещённости каждой точки сетки
 Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	Слова в ключе или имени, все; также с AND, OR и NOT между ними и текстами в кавычках

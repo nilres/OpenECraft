@@ -235,6 +235,7 @@ Connection point designation or number (1, 2, …)	Designazione del punto di con
 Connection point designations separated by commas or blanks	Designazioni dei punti di connessione separate da virgole o spazi
 Connection point designations, comma separated, e.g. 13,14	Designazioni dei punti di connessione, separate da virgole, ad es. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Punto di connessione, ad es. -K1:13, o un dispositivo, ad es. -K1 (tutti i suoi punti di connessione)
+Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	I punti di connessione mantengono le loro designazioni e solo quelli collegati che ne sono privi ne ricevono una (predefinito); false: tutte sono assegnate di nuovo, quelle dei punti a cui non è collegato nulla vengono cancellate
 Connector id (required unless removing)	ID del connettore (obbligatorio tranne che per la rimozione)
 Connects two connection points with wires routed around symbols and other wires	Collega due punti di connessione con conduttori instradati attorno ai simboli e agli altri conduttori
 Constraints of the panel layout	Vincoli della disposizione del quadro
@@ -637,6 +638,7 @@ Ids of the pages to move, instead of or beside their names	ID delle pagine da sp
 Ids of the symbols of the pins to move (see get_plug)	Id dei simboli dei pin da spostare (vedi get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id dei simboli dei pin da numerare (vedi get_plug); senza di essi, tutti
 Ids of the terminals (see get_strip)	Id dei morsetti (vedi get_strip)
+Ids of the terminals or pieces to optimise (see get_strip), also of terminals drawn once; without them all of the strip that are drawn in pieces	ID dei morsetti o delle parti da ottimizzare (vedi get_strip), anche di morsetti disegnati una sola volta; senza, tutti quelli della morsettiera disegnati in parti
 Ids of the terminals to join (see get_strip); a block joins with all its levels	Id dei morsetti da unire (vedi get_strip); un blocco viene unito con tutti i suoi livelli
 Ids of the terminals to move (see get_strip)	Id dei morsetti da spostare (vedi get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id dei morsetti da numerare (vedi get_strip); senza di essi, tutti
@@ -1080,6 +1082,7 @@ Note, e.g. what the problem is	Nota, ad es. in cosa consiste il problema
 Nothing to copy: devices are placed once	Niente da copiare: i dispositivi si posizionano una sola volta
 Nothing to remove: {} {}	Niente da rimuovere: {} {}
 Number of columns	Numero di colonne
+Number of connection points of a terminal whose part names none	Numero di punti di connessione di un morsetto il cui articolo non ne indica
 Number of copies (default 1)	Numero di copie (predefinito 1)
 Number of cores of the cable (default: 3, three-phase 5)	Numero di anime del cavo (predefinito: 3, trifase 5)
 Number of devices (default 1)	Numero di dispositivi (predefinito 1)
@@ -1126,12 +1129,14 @@ Only lines without a translation into this language	Solo righe senza traduzione 
 Only list the new tags, change nothing	Elenca solo le nuove sigle, non modificare nulla
 Only list what would be sent (default true); false sends it	Elenca solo ciò che verrebbe inviato (predefinito true); false lo invia
 Only list what would change	Elenca solo ciò che cambierebbe
+Only lists what would change, nothing is changed	Elenca solo ciò che cambierebbe, nulla viene modificato
 Only macros that state another version than the box	Solo macro che indicano una versione diversa da quella del riquadro
 Only macros with another version	Solo macro con un'altra versione
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Solo gli strumenti di misura, le funzioni generiche e le funzioni che trasmettono il potenziale dichiarano coppie di punti di connessione
 Only schematic, overview and graphics pages keep a grid size	Solo le pagine di schema, di panoramica e grafiche mantengono una dimensione della griglia
 Only shows the package, no job is recorded	Mostra solo il pacchetto, nessuna commessa viene registrata
 Only shows what would change	Mostra solo cosa cambierebbe
+Only terminals of one designation are put together and none is taken apart (default); false: all that are connected are collected anew and numbered, by scheme if it is given	Solo i morsetti con la stessa designazione vengono riuniti e nessuno viene diviso (predefinito); false: tutti quelli collegati vengono raccolti di nuovo e numerati, secondo scheme se indicato
 Only the area around the items, in the middle	Solo l'area intorno agli elementi, al centro
 Only the blocks of this report, e.g. terminal_diagram	Solo i blocchi di questo report, ad es. terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Solo i dispositivi di questa struttura e di ciò che sta sotto, ad es. =A1, +L1 o =A1+L1
@@ -1166,6 +1171,7 @@ Open; false: closed again	Aperti; false: di nuovo chiusi
 Openings: auto (punch of the size, else contour) or contour	Aperture: auto (punzone della dimensione, altrimenti contorno) o contour
 Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Apre o chiude i morsetti sezionabili, di commutazione e portafusibile di una morsettiera: i lati di un morsetto aperto sono reti separate nel disegno, nelle liste e nei report dei morsetti; protezione, dimensionamento dei cavi, carichi e cortocircuito sono calcolati con il morsetto chiuso
 Operating pressure in bar (0 = hose ratings are not checked)	Pressione di esercizio in bar (0 = le pressioni nominali dei tubi flessibili non vengono verificate)
+Optimises the terminals of a strip that are drawn in pieces: drawings connected with one another are collected into complete terminals, until as many connection points are connected as the part has, and these get the designations of the part. No potential is parted: a terminal taken apart gets a jumper. What cannot take part stays as it is and is listed under left_out with the reason	Ottimizza i morsetti di una morsettiera disegnati in parti: le rappresentazioni collegate tra loro vengono raccolte in morsetti completi, finché sono collegati tanti punti di connessione quanti ne ha l'articolo, e questi ricevono le designazioni dell'articolo. Nessun potenziale viene separato: un morsetto diviso riceve un ponticello. Ciò che non può partecipare resta com'è ed è elencato in left_out con il motivo
 Option name	Nome opzione
 Option name, e.g. STARTER	Nome opzione, ad es. STARTER
 Option {} needs the form name=value	L'opzione {} richiede la forma nome=valore
@@ -1338,6 +1344,7 @@ Puts an observer into a room: someone whose glare from the luminaires is rated (
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	Mette su una pagina il contenuto delle opzioni di progetto conservato senza pagina (lo indica check_project_data), una pagina conservata dopo di essa; il contenuto di un'opzione inattiva vi resta disattivato
 Puts several devices of the schematic into an enclosure in one go, in the order of tags, each beside the one before it: along the rail the first one lies on, else on the face. What stands in the way is passed over, devices placed before move, and those that find no room stay as they are and are listed in left	Mette in una volta più apparecchi dello schema in un armadio, nell'ordine di tags, ciascuno accanto al precedente: lungo la guida su cui si trova il primo, altrimenti sulla faccia. Ciò che è d'intralcio viene saltato, gli apparecchi già posizionati si spostano e quelli senza posto restano come sono e sono elencati in left
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Colloca sul soffitto di un locale il più piccolo campo regolare di apparecchi di illuminazione di un articolo che raggiunge l'illuminamento richiesto (vedere estimate_luminaires), al posto degli apparecchi di illuminazione che vi sono installati; fornisce il campo e gli elementi collocati
+Puts the terminals that are connected with one another side by side on the strip (default: the order stays); not on a strip whose areas have parts	Mette affiancati sulla morsettiera i morsetti collegati tra loro (predefinito: l'ordine resta); non su una morsettiera le cui aree hanno articoli
 Quantities of the bill of materials (.csv, .xlsx)	Quantità della distinta base (.csv, .xlsx)
 Quantity (default 1)	Quantità (predefinito 1)
 Quantity per end (default 1)	Quantità per estremità (predefinito 1)
@@ -1674,6 +1681,10 @@ Terminal designation to put it before; without it: at the end	Designazione del m
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Designazione del morsetto, o la chiave di un morsetto su un livello impostato sul simbolo (3@2)
 Terminal designations in strip order, separated by commas	Designazioni dei morsetti nell'ordine della morsettiera, separate da virgole
 Terminal order, levels, jumpers, spare terminals and accessories	Ordine dei morsetti, livelli, ponticelli, morsetti di riserva e accessori
+Terminal part for the N terminals	Articolo morsetto per i morsetti N
+Terminal part for the PE terminals	Articolo morsetto per i morsetti PE
+Terminal part for the shield terminals	Articolo morsetto per i morsetti dello schermo
+Terminal part for the terminals that are no N, PE or shield terminals; without it they keep theirs	Articolo morsetto per i morsetti che non sono N, PE o dello schermo; senza, mantengono il loro
 Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)	Morsetti o pin di un conduttore di neutro: number (predefinito), count (restano e per ciascuno viene saltato un numero) o skip (restano e non occupano numeri)
 Terminals or pins of a protective conductor: number (default), count or skip, as for n	Morsetti o pin di un conduttore di protezione: number (predefinito), count o skip, come per n
 Text after the number	Testo dopo il numero
@@ -1993,6 +2004,7 @@ Wires too thin for their protective device and the voltage drop of the cables (I
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	Con line 0: il punto di connessione a cui porta il collegamento, <id del simbolo>:<indice del pin>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Con line 0: il punto di connessione da cui parte il collegamento, <id del simbolo>:<indice del pin>
 With pages for every group: one page without rows while no group has any (default false)	Con pagine per ogni gruppo: una pagina senza righe finché nessun gruppo ne ha (predefinito false)
+With sort_connected also the PE terminals (default: they stay where they are)	Con sort_connected anche i morsetti PE (predefinito: restano dove sono)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	Con structure different, solo gli aspetti diversi della pagina di destinazione: +CAB2/3.4 (predefinito false)
 With the daylight factor of every point of the grid	Con il fattore di luce diurna di ogni punto della griglia
 Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	Parole nella chiave o nel nome, tutte; anche con AND, OR e NOT tra di esse e testi tra virgolette

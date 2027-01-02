@@ -383,6 +383,7 @@ All rows are numbered; mark rows to number only these.	Kaikki rivit numeroidaan;
 All segments	Kaikki segmentit
 All states	Kaikki tilat
 All tabs	Kaikki välilehdet
+All terminals of {} that are drawn in pieces	Kaikki riman {} paloina piirretyt riviliittimet
 All the way down	Aivan alas
 All user symbols as library file	Kaikki käyttäjän symbolit kirjastotiedostona
 All wires	Kaikki johdot
@@ -397,6 +398,7 @@ Also copy revisions, checkpoints and review records	Kopioi myös revisiot, tarki
 Also for other devices with auxiliary contacts	Myös muille laitteille, joissa on apukoskettimia
 Also for: {}	Myös: {}
 Also taken back, as they were made after it: {}	Myös peruttu, koska ne tehtiin sen jälkeen: {}
+Also the PE terminals	Myös PE-riviliittimet
 Also the groups that do not fit the function definition	Myös ryhmät, jotka eivät sovi toimintomäärittelyyn
 Also written: {}	Kirjoitettu myös: {}
 Alt+click follows this value in the timing diagram	Alt+napsautus seuraa tätä arvoa ajoituskaaviossa
@@ -975,6 +977,7 @@ Codes of the classes	Luokkien tunnukset
 Codes of the structure management	Rakennetunnusten hallinnan koodit
 Collaboration	Yhteistyö
 Collect texts from the project	Kerää tekstit projektista
+Collects the drawings of terminals drawn in pieces into complete terminals; the marked rows, or all of the strip	Kokoaa paloina piirrettyjen riviliittimien piirrokset kokonaisiksi riviliittimiksi; merkityt rivit tai kaikki riman riviliittimet
 Collision classes	Törmäysluokat
 Colour / cross-section	Väri / poikkipinta-ala
 Colour codes	Värikoodit
@@ -2347,13 +2350,16 @@ Keep me signed in	Pidä minut kirjautuneena
 Keep on this page	Säilytä tällä sivulla
 Keep out of	Pidä erossa kohteesta
 Keep sub-pages (3.a, 3.1) with the page before	Pidä alasivut (3.a, 3.1) edellisen sivun yhteydessä
+Keep the connection point designations	Säilytä liitäntäpisteiden tunnukset
 Keep the degree of protection	Säilytä kotelointiluokka
 Keep the identifying letters of each cable	Säilytä kunkin kaapelin tunnuskirjaimet
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Säilytä avain järjestelmän tunnistetietojen säilössä; muuten se on voimassa, kunnes editori suljetaan
 Keep the luminaires on the ceiling	Pidä valaisimet katossa
 Keep the numbers given	Säilytä annetut numerot
 Keep the project's	Säilytä projektin
+Keep the terminal designations	Säilytä riviliittimien nimitykset
 Keep the values	Säilytä arvot
+Keep their part	Säilytä niiden osa
 Keep this route when recalculating, as long as it is still possible	Säilytä tämä reitti uudelleenlaskennassa niin kauan kuin se on mahdollista
 Keep working on a local copy	Jatka työtä paikallisella kopiolla
 Keeps a copy of the folder beside it, writes every file again in the current layout, removes files of pages and records the project no longer has and checks the data. The project itself and the undo steps stay as they are.	Säilyttää kansion kopion sen rinnalla, kirjoittaa jokaisen tiedoston uudelleen nykyisessä rakenteessa, poistaa projektista poistuneiden sivujen ja tietueiden tiedostot sekä tarkistaa tiedot. Itse projekti ja kumoamisaskeleet pysyvät ennallaan.
@@ -2761,6 +2767,7 @@ Multiple copy…	Monikopiointi…
 Must be connected to the equipotential bonding	On liitettävä potentiaalintasaukseen
 My locks	Omat lukitukset
 My page	Oma sivu
+N terminals	N-riviliittimet
 NC data	NC-tiedot
 NC data (DWG)	NC-tiedot (DWG)
 NC data (DXF)	NC-tiedot (DXF)
@@ -2829,6 +2836,7 @@ New in the source	Uusi lähteessä
 New installation plan page	Uusi asennussuunnitelmasivu
 New items go onto these layers	Uudet kohteet sijoitetaan näille tasoille
 New items go onto this layer	Uudet kohteet tulevat tälle tasolle
+New jumpers: {}	Uudet sillat: {}
 New model view page	Uusi mallinäkymäsivu
 New motion	Uusi liike
 New mounting layout page	Uusi asennuskuvasivu
@@ -3077,6 +3085,7 @@ Not met before.	Ei tunnettu aiemmin.
 Not on a page	Ei sivulla
 Not on a page: shows it in its pane	Ei sivulla: näytetään omassa ruudussaan
 Not on a wire	Ei johdolla
+Not optimized: {}	Ei optimoitu: {}
 Not paired, the matching key is not unique ({})	Ei yhdistetty, avain ei ole yksiselitteinen ({})
 Not placed: {}	Sijoittamaton: {}
 Not replaced: {}	Ei korvattu: {}
@@ -3093,6 +3102,7 @@ Not this time	Ei tällä kertaa
 Not to be wired for now; say why in the note	Ei johdoteta toistaiseksi; kerro syy huomautuksessa
 Not working	Ei toiminnassa
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Projektikansioon ei voi kirjoittaa mitään: muutokset ovat vain tämän ohjelman muistissa. Pidä ohjelma auki ja vapauta tilaa asemalta, salli kirjoittaminen kansioon tai palauta yhteys siihen: ohjelma yrittää itse uudelleen. Tai tallenna projekti toiseen paikkaan Tallenna nimellä -toiminnolla; jos jotakin piirustusta ei voi lukea sitä varten, pidä ohjelma auki, kunnes kansio on taas käytettävissä.
+Nothing changes	Mikään ei muutu
 Nothing exchanged yet.	Mitään ei ole vielä siirretty.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Mikään ei ole vielä muuttunut. Käytä laitetta tai Alt+napsauta sivulla johtoa tai symbolia seurataksesi sen jännitettä tai virtaa.
 Nothing has the code {}	Koodia {} ei ole millään
@@ -3141,6 +3151,7 @@ Numeric	Luku
 Object snap	Objektitartunta
 Object {}	Objekti {}
 Observer	Tarkkailija
+Of a terminal whose part names none; 0: not given	Riviliittimelle, jonka osa ei nimeä yhtään; 0: ei annettu
 Of an identifier only the text of its own level is searched	Tunnuksesta haetaan vain sen oman tason tekstistä
 Of it the feeder cables up to the board: {} %	Tästä syöttökaapelit jakokeskukseen asti: {} %
 Of the outer diameter, as laid fixed	Ulkohalkaisijasta, kiinteästi asennettuna
@@ -3189,6 +3200,7 @@ Only a join has separators	Vain joinilla on erottimia
 Only a project folder (.oecproj) has a project ID	Vain projektikansiolla (.oecproj) on projektitunnus
 Only a project folder keeps a history of its changes	Vain projektikansio säilyttää muutoshistoriansa
 Only a project saved in a project folder on this computer can be reorganised	Vain tälle tietokoneelle projektikansioon tallennetun projektin voi järjestellä uudelleen
+Only connected points without a designation get one; otherwise all are given anew	Vain kytketyt pisteet, joilla ei ole tunnusta, saavat sellaisen; muuten kaikki annetaan uudelleen
 Only describe the page	Vain kuvaavat sivua
 Only designations with ?	Vain nimitykset, joissa on ?
 Only devices on the current page	Vain nykyisen sivun laitteet
@@ -3204,6 +3216,7 @@ Only rows that pass all filters are shown	Vain rivit, jotka läpäisevät kaikki
 Only suggest changes of safety checks and rule sets	Vain ehdota muutoksia turvallisuustarkistuksiin ja sääntöjoukkoihin
 Only tags with a question mark (pasted to number later)	Vain kysymysmerkilliset tunnukset (liitetty myöhemmin numeroitaviksi)
 Only terminal parts whose function templates fit the terminals of the area	Vain riviliitinosat, joiden toimintomallit sopivat alueen riviliittimille
+Only terminals of one designation are put together; otherwise all that are connected are collected anew and numbered	Vain samannimiset riviliittimet yhdistetään; muuten kaikki toisiinsa kytketyt kootaan uudelleen ja numeroidaan
 Only the devices of a structure	Vain yhden rakenteen laitteet
 Only the devices wired directly (with cable and core)	Vain suoraan johdotetut laitteet (kaapelilla ja johtimella)
 Only the differing aspects of another page	Vain toisen sivun poikkeavat aspektit
@@ -3292,6 +3305,9 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Avaa…
 Operate	Käytä
 Operations / year	Kytkentäkerrat / vuosi
+Optimize	Optimoi
+Optimize pieces…	Optimoi palat…
+Optimize terminals drawn in pieces	Optimoi paloina piirretyt riviliittimet
 Option {}	Vaihtoehto {}
 Optional	Valinnainen
 Optional on this computer: the sign-in token is protected by the credential store of the system. Your password is never saved; the server expiry still applies.	Valinnainen tällä tietokoneella: kirjautumistunnusta suojaa järjestelmän tunnistetietojen säilö. Salasanaasi ei koskaan tallenneta; palvelimen voimassaoloaika on silti voimassa.
@@ -3358,6 +3374,7 @@ PCT loops (pre-planning)	Instrumentointipiirit (esisuunnittelu)
 PDF with comments	PDF kommentteineen
 PDF {}	PDF {}
 PE over the mounting rail	PE asennuskiskon kautta
+PE terminals	PE-riviliittimet
 PLC box	PLC-laatikko
 PLC hardware and bus topology	PLC-laitteisto ja väylätopologia
 PLC hardware of {} imported	Kohteen {} PLC-laitteisto tuotu
@@ -3753,6 +3770,7 @@ Pushed to {}	Lähetetty (push) kohteeseen {}
 Pushing	Suoritetaan push
 Put a room here	Sijoita tila tähän
 Put another file under the level (scale and place stay)	Aseta toinen tiedosto kerroksen alle (mittakaava ja sijainti säilyvät)
+Put connected terminals side by side	Aseta toisiinsa kytketyt riviliittimet vierekkäin
 Put in	Lisää
 Put into the schematic	Lisää kaavioon
 Put into the vault	Tallenna Vaultiin
@@ -4402,6 +4420,7 @@ Shared project {} – revision {}, user {}	Jaettu projekti {} – revisio {}, k�
 Sheath up to the device	Vaippa laitteeseen asti
 Sheet	Piirustuslehti
 Shield pigtail	Suojavaipan punos
+Shield terminals	Suojavaipan riviliittimet
 Shielded	Suojavaipallinen
 Shielded analogue cables	Suojavaipalliset analogiakaapelit
 Shielded drive cables	Suojavaipalliset käyttökaapelit
@@ -5153,6 +5172,7 @@ The operation journal of the project cannot be written, and the files of the pro
 The operation journal of the project cannot be written: as long as this lasts, each change goes into the project files at once	Projektin toimintolokia ei voi kirjoittaa: niin kauan kuin tämä kestää, jokainen muutos kirjoitetaan suoraan projektitiedostoihin
 The options and rules are a configuration now	Vaihtoehdot ja säännöt ovat nyt konfiguraatio
 The options become parameters and the rules components of a macro. The generated pages stay as they are, and follow the configuration from then on without losing what you changed on them	Vaihtoehdoista tulee parametreja ja säännöistä makron komponentteja. Luodut sivut pysyvät ennallaan ja seuraavat siitä lähtien konfiguraatiota menettämättä tekemiäsi muutoksia
+The order of the terminals on the strip changes	Riviliittimien järjestys rimassa muuttuu
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	Järjestetyt standardit, joista projektin kirjaston kohteita haetaan, yksittäisten lajien luettelot ja jokainen kohde standardeineen ja kiinnityksineen
 The other branch	Toinen haara
 The other branch deleted it, this one changed it	Toinen haara poisti sen, tämä haara muutti sitä
@@ -5422,6 +5442,7 @@ The workspace file holds no workspace	Työtilatiedostossa ei ole työtilaa
 The workspace of the command line could not be opened: {}	Komentoriviltä annettua työtilaa ei voitu avata: {}
 The year of the room is calculated sky patch by sky patch	Tilan vuosi lasketaan taivaanlaikku kerrallaan
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	Tontin säävuosi: luettu säätiedostosta (EPW), koottu paikan tyypillisistä päivistä tai poistettu taas
+The {} marked terminals of {}	Riman {1} {0} merkittyä riviliitintä
 Their places, sizes and busbars are set in the Buildings pane.	Niiden paikat, mitat ja kiskot asetetaan Rakennukset-paneelissa.
 Theme	Teema
 Then by…	Sitten…
@@ -6460,6 +6481,7 @@ x {}, z {}	x {}, z {}
 {} – {} ({} pages)	{} – {} ({} sivua)
 {} – {} ({} pages, {} frozen)	{} – {} ({} sivua, {} jäädytetty)
 {} – {} here (Esc cancels)	{} – {} tässä (Esc peruuttaa)
+{} › {}: drawings {}, connection points {}, part {}	{} › {}: piirrokset {}, liitäntäpisteet {}, osa {}
 {}, freestanding	{}, maa-asennus
 {}, met {} to {}	{}, kohdattu {} – {}
 {}, {} (copy of {}, revision {})	{}, {} (kopio projektista {}, revisio {})

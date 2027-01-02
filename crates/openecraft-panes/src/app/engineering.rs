@@ -60,6 +60,8 @@ pub struct EngineeringUi {
     pub drawn_kind: Option<JumperKind>,
     /// The tag typed for a new terminal strip (New terminal strip dialog).
     pub new_strip: Option<String>,
+    /// The Optimize terminals drawn in pieces dialog.
+    pub optimize: Option<super::terminal_optimize_ui::OptimizeUi>,
     pub show_plc: bool,
     pub card: String,
     pub show_revisions: bool,
@@ -1167,6 +1169,11 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                 let no_sort = |by: SortBy| if by == SortBy::Designation { shut.sort.as_deref() } else { shut.order() };
                 if let Some(by) = super::member_numbers_ui::sort_menu(ui, &SortBy::ALL, commands, no_sort) {
                     out.steps.push(Step::Sort { strip: strip.clone(), by });
+                }
+                let no_optimize = marked.map(str::to_string).or_else(|| shut.renumber.clone());
+                let optimize = ui.add_enabled(commands && no_optimize.is_none(), egui::Button::new(tr("Optimize pieces…")));
+                if optimize.on_hover_text(tr("Collects the drawings of terminals drawn in pieces into complete terminals; the marked rows, or all of the strip")).on_disabled_hover_text(why(&no_optimize)).clicked() {
+                    st.optimize = Some(super::terminal_optimize_ui::OptimizeUi::new(&session.prj, &strip, st.numbering.ids()));
                 }
                 if let Some(to) = super::member_numbers_ui::ends_buttons(ui, &st.numbering, &ids, marked.or((!commands).then_some(off.as_str()))) {
                     out.steps.push(Step::MoveMarked { strip: strip.clone(), ids: st.numbering.ids(), to });

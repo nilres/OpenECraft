@@ -65,6 +65,7 @@ pub mod plc_pane;
 pub mod member_numbers_ui;
 pub mod strips_pane;
 pub mod pane_views;
+pub mod terminal_optimize_ui;
 pub mod unplaced_pane;
 pub mod devices_pane;
 pub mod numbering_ui;

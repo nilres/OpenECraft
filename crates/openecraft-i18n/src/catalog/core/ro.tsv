@@ -1718,6 +1718,8 @@ Part note	Notă articol
 Part {} contains itself: {}	Articolul {} se conține pe el însuși: {}
 Part {} has no position number in the bill of materials	Articolul {} nu are număr de poziție în lista de materiale
 Part {} is {} in the PLM system (used by {})	Articolul {} este {} în sistemul PLM (folosit de {})
+Part {} names no connection points of a single terminal	Articolul {} nu numește puncte de conexiune ale unei singure borne
+Part {} names the designation of its terminal; all terminals that get it would be one	Articolul {} numește denumirea bornei sale; toate bornele care îl primesc ar fi una singură
 Partial	Parțial
 Partition {}	Perete despărțitor {}
 Partly cloudy sky	Cer parțial noros
@@ -3039,6 +3041,12 @@ is not	nu este
 is not empty	nu este gol
 is one of	este unul dintre
 its terminal is gone: at the end of the strip	borna lui nu mai există: la sfârșitul șirului
+it has the part of its area	are articolul zonei sale
+it is a level of a multi-level terminal	este un nivel al unei borne cu mai multe niveluri
+it is open	este deschisă
+it is placed by itself in the panel layout	este plasată individual în amplasarea în tablou
+its page is not evaluated	pagina ei nu este evaluată
+its part names no connection points; give a part or their number	articolul ei nu numește puncte de conexiune; indicați un articol sau numărul lor
 leakage	scurgere
 low	scăzută
 measuring	măsurare
@@ -3058,6 +3066,7 @@ on page {}	pe pagina {}
 on the door	pe ușă
 on the left	la stânga
 on the right	la dreapta
+one drawing has {} connected connection points, the part has {}	o reprezentare are {} puncte de conexiune conectate, articolul are {}
 orange	portocaliu
 over the door hinge, direct	peste balamaua ușii, direct
 over the door hinge, via cable ducts	peste balamaua ușii, prin canale de cablu
@@ -3125,6 +3134,7 @@ yellow	galben
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} modificări din jurnalul operațiilor sunt în conflict cu modificări făcute între timp în fișiere: fișierele își păstrează valorile
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} modificări din jurnalul operațiilor nu erau încă în fișiere: au fost aplicate din nou peste fișierele pe care un alt program le-a modificat între timp
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} modificări ale unor câmpuri întregi din jurnalul operațiilor nu pot fi aplicate din nou: jurnalul nu conține valorile lor
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	{} puncte de conexiune sunt conectate, articolul are {}; borna este împărțită doar când denumirile sunt atribuite din nou
 {} differences taken over	{} diferențe preluate
 {} does not take these values	{} nu acceptă aceste valori
 {} does not take {} and {}	{} nu acceptă {} și {}
@@ -3379,6 +3389,8 @@ yellow	galben
 {}: no service space of {} mm in front of {} (the door is too close)	{}: nu există spațiu de service de {} mm în fața {} (ușa este prea aproape)
 {}: none for this cross-section	{}: niciunul pentru această secțiune
 {}: not in the single-line diagram	{}: nu este în schema monofilară
+{}: not optimized, nothing is changed: a potential would be parted	{}: neoptimizat, nu s-a modificat nimic: un potențial ar fi separat
+{}: not optimized, nothing is changed: two potentials would be connected	{}: neoptimizat, nu s-a modificat nimic: două potențiale ar fi conectate
 {}: not placed in the panel layout	{}: nu este plasat în amplasarea în tablou
 {}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: neverificat, în datele piesei barei colectoare {} din aval lipsește curentul nominal sau dimensiunea barelor
 {}: only a single-line or overview symbol can be a further placement	{}: doar un simbol monofilar sau de prezentare generală poate fi o plasare suplimentară

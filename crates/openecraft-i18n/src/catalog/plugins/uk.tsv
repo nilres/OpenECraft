@@ -235,6 +235,7 @@ Connection point designation or number (1, 2, …)	Позначення точк
 Connection point designations separated by commas or blanks	Позначення точок підключення, розділені комами або пробілами
 Connection point designations, comma separated, e.g. 13,14	Позначення точок підключення через кому, напр. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Точка підключення, напр. -K1:13, або пристрій, напр. -K1 (усі його точки підключення)
+Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Точки підключення зберігають свої позначення, і лише підключені без позначення отримують його (типово); false: усі присвоюються заново, а в точок, до яких нічого не підключено, видаляються
 Connector id (required unless removing)	Ідентифікатор конектора (обов’язковий, крім вилучення)
 Connects two connection points with wires routed around symbols and other wires	З’єднує дві точки підключення проводами, прокладеними в обхід символів та інших проводів
 Constraints of the panel layout	Залежності компонування шафи
@@ -636,6 +637,7 @@ Ids of the pages to move, instead of or beside their names	ID сторінок �
 Ids of the symbols of the pins to move (see get_plug)	Id символів контактів, що переміщуються (див. get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id символів контактів для нумерації (див. get_plug); без них — усі
 Ids of the terminals (see get_strip)	Ідентифікатори клем (див. get_strip)
+Ids of the terminals or pieces to optimise (see get_strip), also of terminals drawn once; without them all of the strip that are drawn in pieces	ID клем або частин для оптимізації (див. get_strip), зокрема клем, накреслених один раз; без них усі клеми колодки, накреслені частинами
 Ids of the terminals to join (see get_strip); a block joins with all its levels	Id клем для об'єднання (див. get_strip); блок об'єднується з усіма своїми ярусами
 Ids of the terminals to move (see get_strip)	Id клем, що переміщуються (див. get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id клем для нумерації (див. get_strip); без них — усі
@@ -1079,6 +1081,7 @@ Note, e.g. what the problem is	Примітка, напр. у чому поля�
 Nothing to copy: devices are placed once	Нічого копіювати: пристрої розміщуються лише один раз
 Nothing to remove: {} {}	Нічого вилучати: {} {}
 Number of columns	Кількість стовпців
+Number of connection points of a terminal whose part names none	Кількість точок підключення клеми, виріб якої їх не називає
 Number of copies (default 1)	Кількість копій (за замовчуванням 1)
 Number of cores of the cable (default: 3, three-phase 5)	Кількість жил кабелю (за замовчуванням: 3, трифазний 5)
 Number of devices (default 1)	Кількість пристроїв (типово 1)
@@ -1125,12 +1128,14 @@ Only lines without a translation into this language	Лише рядки без �
 Only list the new tags, change nothing	Лише перелічити нові позначення, нічого не змінювати
 Only list what would be sent (default true); false sends it	Лише перелічити, що було б надіслано (типово true); false надсилає
 Only list what would change	Лише перелічити, що змінилося б
+Only lists what would change, nothing is changed	Лише перелічує, що змінилося б, нічого не змінюється
 Only macros that state another version than the box	Лише макроси, які вказують іншу версію, ніж рамка
 Only macros with another version	Лише макроси з іншою версією
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Лише вимірювальні прилади, загальні функції та функції, що передають потенціал, задають пари точок підключення
 Only schematic, overview and graphics pages keep a grid size	Крок сітки зберігають лише сторінки схем, оглядові та графічні сторінки
 Only shows the package, no job is recorded	Лише показує пакет, завдання не реєструється
 Only shows what would change	Лише показує, що буде змінено
+Only terminals of one designation are put together and none is taken apart (default); false: all that are connected are collected anew and numbered, by scheme if it is given	Об'єднуються лише клеми з одним позначенням, і жодна не розділяється (типово); false: усі з'єднані збираються заново та нумеруються, за scheme, якщо вказано
 Only the area around the items, in the middle	Лише область навколо елементів, посередині
 Only the blocks of this report, e.g. terminal_diagram	Лише блоки цього звіту, наприклад terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Лише пристрої цієї структури і того, що нижче неї, напр. =A1, +L1 або =A1+L1
@@ -1165,6 +1170,7 @@ Open; false: closed again	Розімкнути; false: знову замкнут
 Openings: auto (punch of the size, else contour) or contour	Вирізи: auto (пуансон відповідного розміру, інакше контур) або contour
 Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Розмикає або замикає роз'єднувальні, комутаційні та запобіжникові клеми колодки: боки розімкненої клеми — окремі кола на кресленні, в переліках і звітах про клеми; захист, вибір перерізу кабелів, навантаження та коротке замикання розраховуються із замкненою клемою
 Operating pressure in bar (0 = hose ratings are not checked)	Робочий тиск у bar (0 = номінальний тиск шлангів не перевіряється)
+Optimises the terminals of a strip that are drawn in pieces: drawings connected with one another are collected into complete terminals, until as many connection points are connected as the part has, and these get the designations of the part. No potential is parted: a terminal taken apart gets a jumper. What cannot take part stays as it is and is listed under left_out with the reason	Оптимізує клеми колодки, накреслені частинами: з'єднані між собою зображення збираються в повні клеми, доки не буде підключено стільки точок, скільки має виріб, і вони отримують позначення виробу. Жоден потенціал не розділяється: розділена клема отримує перемичку. Те, що не може брати участь, залишається як є та вказується в left_out із причиною
 Option name	Назва параметра
 Option name, e.g. STARTER	Назва параметра, напр. STARTER
 Option {} needs the form name=value	Для опції {} потрібна форма назва=значення
@@ -1337,6 +1343,7 @@ Puts an observer into a room: someone whose glare from the luminaires is rated (
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	Розміщує вміст опцій проєкту, збережений без сторінки (його називає check_project_data), на сторінці, а збережену сторінку — після неї; вміст неактивної опції залишається там вимкненим
 Puts several devices of the schematic into an enclosure in one go, in the order of tags, each beside the one before it: along the rail the first one lies on, else on the face. What stands in the way is passed over, devices placed before move, and those that find no room stay as they are and are listed in left	Розміщує одразу кілька пристроїв схеми в шафі в порядку tags, кожен поруч із попереднім: уздовж рейки, на якій стоїть перший, інакше на поверхні. Те, що заважає, пропускається, уже розміщені пристрої переміщуються, а ті, яким немає місця, лишаються як є і перелічені в left
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Ставить на стелю приміщення найменше регулярне поле світильників виробу, яке досягає потрібної освітленості (див. estimate_luminaires), замість світильників, що там висять; виводить поле та розміщені елементи
+Puts the terminals that are connected with one another side by side on the strip (default: the order stays); not on a strip whose areas have parts	Ставить з'єднані між собою клеми поруч на колодці (типово: порядок зберігається); не на колодці, області якої мають вироби
 Quantities of the bill of materials (.csv, .xlsx)	Кількості зі специфікації (.csv, .xlsx)
 Quantity (default 1)	Кількість (за замовчуванням 1)
 Quantity per end (default 1)	Кількість на кінець (за замовчуванням 1)
@@ -1673,6 +1680,10 @@ Terminal designation to put it before; without it: at the end	Позначенн
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Позначення клеми або ключ клеми на ярусі, заданому на символі (3@2)
 Terminal designations in strip order, separated by commas	Позначення клем у порядку колодки через кому
 Terminal order, levels, jumpers, spare terminals and accessories	Порядок клем, яруси, перемички, резервні клеми та аксесуари
+Terminal part for the N terminals	Виріб клеми для клем N
+Terminal part for the PE terminals	Виріб клеми для клем PE
+Terminal part for the shield terminals	Виріб клеми для клем екрана
+Terminal part for the terminals that are no N, PE or shield terminals; without it they keep theirs	Виріб клеми для клем, які не є клемами N, PE або екрана; без нього вони зберігають свій
 Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)	Клеми або контакти нейтрального провідника: number (типово), count (вони залишаються, і для кожного один номер пропускається) або skip (вони залишаються і не займають номера)
 Terminals or pins of a protective conductor: number (default), count or skip, as for n	Клеми або контакти захисного провідника: number (типово), count або skip, як для n
 Text after the number	Текст після номера
@@ -1992,6 +2003,7 @@ Wires too thin for their protective device and the voltage drop of the cables (I
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	За line 0: точка підключення, до якої веде з'єднання, <id символу>:<індекс виводу>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	За line 0: точка підключення, від якої йде з'єднання, <id символу>:<індекс виводу>
 With pages for every group: one page without rows while no group has any (default false)	Зі сторінками для кожної групи: одна сторінка без рядків, поки в жодній групі їх немає (за замовчуванням false)
+With sort_connected also the PE terminals (default: they stay where they are)	Із sort_connected також клеми PE (типово: вони залишаються на своїх місцях)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	За structure different лише відмінні аспекти цільової сторінки: +CAB2/3.4 (типово false)
 With the daylight factor of every point of the grid	З коефіцієнтом денного світла кожної точки сітки
 Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	Слова в ключі або назві, усі; також з AND, OR і NOT між ними та текстами в лапках

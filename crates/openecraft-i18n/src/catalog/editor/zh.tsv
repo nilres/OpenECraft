@@ -249,6 +249,7 @@ All pages in the simulated state (PDF)	仿真状态下的所有页 (PDF)
 All report pages	所有报表页
 All rows are numbered; mark rows to number only these.	所有行都会编号；标记行则只为这些行编号。
 All states	所有状态
+All terminals of {} that are drawn in pieces	{} 中所有分成多个部分绘制的端子
 All the way down	一直降到底
 All user symbols as library file	所有用户符号作为库文件
 All wires of this potential are highlighted.	此电位的所有导线均已突出显示。
@@ -260,6 +261,7 @@ Also copy revisions, checkpoints and review records	同时复制修订、检查�
 Also for other devices with auxiliary contacts	也用于其他带辅助触点的设备
 Also for: {}	也用于: {}
 Also taken back, as they were made after it: {}	以下步骤在其后进行，也已撤回：{}
+Also the PE terminals	包括 PE 端子
 Also the groups that do not fit the function definition	包括不符合功能定义的组
 Also written: {}	其他写法: {}
 Alt+click follows this value in the timing diagram	Alt+单击可在时序图中跟踪此值
@@ -636,6 +638,7 @@ Codes of the classes	各类别的代码
 Codes of the structure management	结构标识符管理的代码
 Collaboration	协作
 Collect texts from the project	从项目中收集文本
+Collects the drawings of terminals drawn in pieces into complete terminals; the marked rows, or all of the strip	将分成多个部分绘制的端子的图形合并为完整的端子；已标记的行，或端子排的全部端子
 Collision classes	碰撞类别
 Colour / cross-section	颜色 / 截面积
 Colour codes of the project	项目的颜色代码
@@ -1601,12 +1604,15 @@ Keep existing cable tags	保留现有电缆标识符
 Keep its content	保留其内容
 Keep on this page	保留在此页
 Keep sub-pages (3.a, 3.1) with the page before	子页 (3.a, 3.1) 保持在前一页之下
+Keep the connection point designations	保留连接点标识
 Keep the degree of protection	保持防护等级
 Keep the identifying letters of each cable	保留每根电缆的标识字母
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	将密钥保存在系统的安全存储中；否则在编辑器关闭前有效
 Keep the luminaires on the ceiling	将灯具保留在天花板上
 Keep the numbers given	保留已分配的编号
+Keep the terminal designations	保留端子标识
 Keep the values	保留数值
+Keep their part	保留其部件
 Keep this route when recalculating, as long as it is still possible	重新计算时保留此布线（只要仍然可行）
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	保持页不变：交叉引用和导航器中的跳转在第二页中打开其目标
 Keeps the rows that do not match the filter	显示与筛选不匹配的行
@@ -1908,6 +1914,7 @@ Multiple copy…	多重复制…
 Must be connected to the equipotential bonding	必须连接到等电位联结
 My locks	我的锁定
 My page	我的页
+N terminals	N 端子
 NC data	NC 数据
 NC data (DWG)	NC 数据 (DWG)
 NC data (DXF)	NC 数据 (DXF)
@@ -1951,6 +1958,7 @@ New exception	新例外
 New graphics page	新建图形页
 New harness	新建线束
 New items go onto this layer	新元素放到此图层上
+New jumpers: {}	新跳线：{}
 New motion	新建运动
 New mounting layout page	新建安装布局页
 New option	新建选项
@@ -2116,6 +2124,7 @@ Not in the project parts – synchronize in parts management	不在项目部件�
 Not known until the project is checked again	在再次检查项目之前未知
 Not led through its control points: see the messages	未经过其控制点：请查看消息
 Not on a wire	不在导线上
+Not optimized: {}	未优化：{}
 Not paired, the matching key is not unique ({})	未配对，键有重复（{}）
 Not saved yet	尚未保存
 Not saved, locked or changed by another user	未保存，已被其他用户锁定或更改
@@ -2126,6 +2135,7 @@ Not this time	这次不安装
 Not to be wired for now; say why in the note	目前不接线；请在注释中说明原因
 Not working	未工作
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	无法向项目文件夹写入任何内容：更改仅保存在本程序的内存中。请保持程序打开，并释放驱动器上的空间、允许写入该文件夹或恢复与它的连接：程序会自动重试。或者用“另存为”将项目保存到其他位置；如果为此无法读取某个图纸，请保持程序打开，直到该文件夹恢复可用。
+Nothing changes	没有任何更改
 Nothing exchanged yet.	尚未进行任何交换。
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	尚无任何变化。操作一个设备，或在页上的导线或符号上按 Alt+单击，以跟踪其电压或电流。
 Nothing has the code {}	没有与代码 {} 对应的内容
@@ -2162,6 +2172,7 @@ Numbers removed from {} wires	已移除 {} 条导线的编号
 Numbers the cables per structure and identifying letters in the order of the drawing.	按图纸顺序，根据结构和标识字母为电缆编号。
 Numeric	数值
 Observer	观察者
+Of a terminal whose part names none; 0: not given	用于部件未给出连接点的端子；0：未指定
 Of an identifier only the text of its own level is searched	标识符中只搜索其自身层级的文本
 Of the outer diameter, as laid fixed	外径的倍数，固定敷设
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	外径的倍数；管道用一倍半直径的弯头弯曲
@@ -2193,6 +2204,7 @@ One row per label	每个标签一行
 One, two and three per edge from	每条边一个、两个和三个的起始长度
 Only a join has separators	只有 join 有分隔符
 Only a project folder (.oecproj) has a project ID	只有项目文件夹（.oecproj）才有项目 ID
+Only connected points without a designation get one; otherwise all are given anew	只有没有标识的已连接连接点会获得标识；否则全部重新分配
 Only describe the page	仅描述页
 Only designations with ?	仅带 ? 的标识
 Only devices on the current page	仅限当前页上的设备
@@ -2206,6 +2218,7 @@ Only plain holes: a thread keeps its tap drill, a cutout its size	仅限普通�
 Only rows that pass all filters are shown	仅显示通过所有筛选的行
 Only tags with a question mark (pasted to number later)	仅限带问号的标识符（粘贴后稍后编号）
 Only terminal parts whose function templates fit the terminals of the area	仅显示功能模板适合该区域端子的端子部件
+Only terminals of one designation are put together; otherwise all that are connected are collected anew and numbered	只合并标识相同的端子；否则所有相连的端子都会重新组合并编号
 Only the devices of a structure	仅限某一结构的设备
 Only the differing aspects of another page	仅显示其他页的不同方面
 Only the selected devices ({})	仅限所选设备 ({})
@@ -2281,6 +2294,9 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	打开…
 Operate	操作
 Operations / year	操作次数 / 年
+Optimize	优化
+Optimize pieces…	优化各部分…
+Optimize terminals drawn in pieces	优化分成多个部分绘制的端子
 Option {}	选项 {}
 Optional	可选
 Options	选项
@@ -2325,6 +2341,7 @@ P&I diagram	P&I图
 PCT loops (pre-planning)	PCT 回路（预规划）
 PDF with comments	带批注的 PDF
 PDF {}	PDF {}
+PE terminals	PE 端子
 PLC hardware and bus topology	PLC 硬件和总线拓扑
 PLC overview	PLC 概览
 PLC program	PLC 程序
@@ -2592,6 +2609,7 @@ Protective conductor (PE)	保护导体 (PE)
 Publish	发布
 Punch of the size, else contour	使用相应尺寸的冲头，否则轮廓加工
 Punching code	冲压代码
+Put connected terminals side by side	将相连的端子并排放置
 Put into the schematic	加入原理图
 Put into the vault	放入 Vault
 Put the pane back into the main window	将窗格放回主窗口
@@ -3056,6 +3074,7 @@ Share of the capacity kept free for later additions	为日后扩展保留的容�
 Share of the working plane that has it	具备该值的工作面占比
 Shared project {} – revision {}, user {}	共享项目 {} – 修订 {}，用户 {}
 Shield pigtail	屏蔽辫线
+Shield terminals	屏蔽端子
 Shielded	带屏蔽
 Shielded analogue cables	屏蔽的模拟量电缆
 Shielded drive cables	屏蔽的驱动电缆
@@ -3520,6 +3539,7 @@ The open project is a local recovery copy of this project. Its changes are not o
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	打开的项目是本地恢复副本。其更改未保存在项目服务器上；在打开共享项目之前，由您决定将其保存到本地还是放弃。
 The open project keeps its own number of undo steps: {}	打开的项目有自己的撤销步数：{}
 The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	无法写入项目的操作日志，项目文件正在等待：等待您对最新文件格式的答复，或等待文件夹中的任务或合并结束。在此之前，更改仅保存在本程序的内存中。请保持程序打开；“保存”会说明文件在等待什么。
+The order of the terminals on the strip changes	端子排上端子的顺序会改变
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	查找项目库项的有序标准、各类型的列表，以及每个项及其标准和固定
 The page belongs to a switched-off option – read only	该页属于未激活的选项 – 只读
 The page has changed	页面已更改
@@ -3678,6 +3698,7 @@ The workspace file holds no workspace	工作区文件中没有工作区
 The workspace of the command line could not be opened: {}	无法打开命令行的工作区：{}
 The year of the room is calculated sky patch by sky patch	房间的一年按天空分块逐块计算
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	场地的气象年：从气象文件 (EPW) 读取、由其所在地的典型日合成，或再次移除
+The {} marked terminals of {}	{1} 的 {0} 个已标记端子
 Their places, sizes and busbars are set in the Buildings pane.	其位置、尺寸和母线在“建筑物”窗格中设置。
 Theme	主题
 Then by…	然后按…
@@ -4411,6 +4432,7 @@ x {}, z {}	x {}, z {}
 {} – {} ({} pages)	{} – {}（{} 页）
 {} – {} ({} pages, {} frozen)	{} – {}（{} 页，{} 页冻结）
 {} – {} here (Esc cancels)	{} – 在此{}（Esc 取消）
+{} › {}: drawings {}, connection points {}, part {}	{} › {}：图形 {}，连接点 {}，部件 {}
 {}, freestanding	{}，地面安装
 {}, {} (copy of {}, revision {})	{}，{}（{} 的副本，修订 {}）
 {}: a year made up of typical days	{}：由典型日合成的一年

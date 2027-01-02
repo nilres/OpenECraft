@@ -254,6 +254,7 @@ All pages in the simulated state (PDF)	Все листы с состоянием
 All report pages	Все листы отчётов
 All rows are numbered; mark rows to number only these.	Нумеруются все строки; отметьте строки, чтобы нумеровать только их.
 All states	Все состояния
+All terminals of {} that are drawn in pieces	Все клеммы {}, начерченные частями
 All the way down	Полностью вниз
 All user symbols as library file	Все пользовательские символы как файл библиотеки
 All wires of this potential are highlighted.	Все провода этого потенциала выделены.
@@ -265,6 +266,7 @@ Also copy revisions, checkpoints and review records	Копировать так�
 Also for other devices with auxiliary contacts	Также для других устройств со вспомогательными контактами
 Also for: {}	Также для: {}
 Also taken back, as they were made after it: {}	Также отменены, так как сделаны после этого: {}
+Also the PE terminals	Также клеммы PE
 Also the groups that do not fit the function definition	Также группы, не соответствующие определению функции
 Also written: {}	Также записано: {}
 Alt+click follows this value in the timing diagram	Alt+щелчок отслеживает это значение на временной диаграмме
@@ -654,6 +656,7 @@ Codes of the classes	Коды классов
 Codes of the structure management	Коды управления структурой
 Collaboration	Совместная работа
 Collect texts from the project	Собрать тексты из проекта
+Collects the drawings of terminals drawn in pieces into complete terminals; the marked rows, or all of the strip	Собирает изображения клемм, начерченных частями, в полные клеммы; отмеченные строки или все в колодке
 Collision classes	Классы коллизий
 Colour / cross-section	Цвет / сечение
 Colour codes of the project	Коды цветов проекта
@@ -1642,12 +1645,15 @@ Keep existing cable tags	Сохранить существующие обозн�
 Keep its content	Сохранить её содержимое
 Keep on this page	Оставить на этом листе
 Keep sub-pages (3.a, 3.1) with the page before	Оставлять подлисты (3.a, 3.1) при предыдущем листе
+Keep the connection point designations	Сохранить обозначения точек подключения
 Keep the degree of protection	Сохранять степень защиты
 Keep the identifying letters of each cable	Сохранить буквенный код каждого кабеля
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Хранить ключ в хранилище учётных данных системы; иначе он действует до закрытия редактора
 Keep the luminaires on the ceiling	Оставить светильники на потолке
 Keep the numbers given	Сохранить присвоенные номера
+Keep the terminal designations	Сохранить обозначения клемм
 Keep the values	Оставить значения
+Keep their part	Сохранить их изделие
 Keep this route when recalculating, as long as it is still possible	Сохранять эту трассу при пересчёте, пока это возможно
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Оставляет лист на месте: перекрёстные ссылки и переходы из навигаторов открывают цель на втором листе
 Keeps the rows that do not match the filter	Сохраняет строки, которые не соответствуют фильтру
@@ -1956,6 +1962,7 @@ Multiple copy…	Многократное копирование…
 Must be connected to the equipotential bonding	Должна быть подключена к системе уравнивания потенциалов
 My locks	Мои блокировки
 My page	Мой лист
+N terminals	Клеммы N
 NC data	Данные ЧПУ
 NC data (DWG)	Данные ЧПУ (DWG)
 NC data (DXF)	Данные ЧПУ (DXF)
@@ -2002,6 +2009,7 @@ New exception	Новое исключение
 New graphics page	Новый лист графики
 New harness	Новый жгут
 New items go onto this layer	Новые объекты помещаются на этот слой
+New jumpers: {}	Новые перемычки: {}
 New motion	Новое движение
 New mounting layout page	Новый лист монтажного плана
 New option	Новая опция
@@ -2177,6 +2185,7 @@ Not in the project parts – synchronize in parts management	Нет в изде�
 Not known until the project is checked again	Неизвестно, пока проект не будет проверен снова
 Not led through its control points: see the messages	Не проходит через свои опорные точки: см. сообщения
 Not on a wire	Не на проводе
+Not optimized: {}	Не оптимизировано: {}
 Not paired, the matching key is not unique ({})	Не сопоставлено, ключ не уникален ({})
 Not saved yet	Ещё не сохранено
 Not saved, locked or changed by another user	Не сохранено, заблокировано или изменено другим пользователем
@@ -2187,6 +2196,7 @@ Not this time	Не сейчас
 Not to be wired for now; say why in the note	Пока не монтировать; укажите причину в примечании
 Not working	Не работает
 Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	В папку проекта ничего нельзя записать: изменения есть только в памяти этой программы. Не закрывайте её и освободите место на диске, разрешите запись в папку или восстановите соединение с ней: программа сама повторяет попытки. Или сохраните проект в другом месте командой «Сохранить как»; если для этого не удаётся прочитать чертёж, не закрывайте программу, пока папка снова не станет доступна.
+Nothing changes	Ничего не меняется
 Nothing exchanged yet.	Обмена ещё не было.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Пока ничего не изменилось. Приведите устройство в действие или щёлкните с Alt по проводу или символу на листе, чтобы отслеживать его напряжение или ток.
 Nothing has the code {}	Код {} ничему не соответствует
@@ -2224,6 +2234,7 @@ Numbers removed from {} wires	Номера удалены у проводов: {
 Numbers the cables per structure and identifying letters in the order of the drawing.	Нумерует кабели по структуре и буквенному коду в порядке чертежа.
 Numeric	Числовой
 Observer	Наблюдатель
+Of a terminal whose part names none; 0: not given	Для клеммы, изделие которой их не называет; 0: не указано
 Of an identifier only the text of its own level is searched	В идентификаторе поиск идёт только по тексту его собственного уровня
 Of the outer diameter, as laid fixed	От наружного диаметра, при стационарной прокладке
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	От наружного диаметра; трубы гнутся отводами в полтора диаметра
@@ -2256,6 +2267,7 @@ One row per label	Одна строка на каждый маркер
 One, two and three per edge from	Одна, две и три на кромку от
 Only a join has separators	Разделители есть только у join
 Only a project folder (.oecproj) has a project ID	ID проекта есть только у папки проекта (.oecproj)
+Only connected points without a designation get one; otherwise all are given anew	Обозначение получают только подключённые точки без обозначения; иначе все присваиваются заново
 Only describe the page	Только описывают лист
 Only designations with ?	Только обозначения с ?
 Only devices on the current page	Только устройства на текущем листе
@@ -2270,6 +2282,7 @@ Only plain holes: a thread keeps its tap drill, a cutout its size	Только �
 Only rows that pass all filters are shown	Показываются только строки, удовлетворяющие всем фильтрам
 Only tags with a question mark (pasted to number later)	Только обозначения с вопросительным знаком (вставлены для последующей нумерации)
 Only terminal parts whose function templates fit the terminals of the area	Только изделия-клеммы, шаблоны функций которых подходят к клеммам области
+Only terminals of one designation are put together; otherwise all that are connected are collected anew and numbered	Объединяются только клеммы с одним обозначением; иначе все соединённые собираются заново и нумеруются
 Only the devices of a structure	Только устройства одной структуры
 Only the differing aspects of another page	Только отличающиеся аспекты другого листа
 Only the largest body	Только самое большое тело
@@ -2347,6 +2360,9 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Открыть…
 Operate	Привести в действие
 Operations / year	Срабатываний / год
+Optimize	Оптимизировать
+Optimize pieces…	Оптимизировать части…
+Optimize terminals drawn in pieces	Оптимизировать клеммы, начерченные частями
 Option {}	Параметр {}
 Optional	Необязательный
 Options	Параметры
@@ -2391,6 +2407,7 @@ P&I diagram	Схема P&I
 PCT loops (pre-planning)	Контуры КИПиА (предварительное проектирование)
 PDF with comments	PDF с комментариями
 PDF {}	PDF {}
+PE terminals	Клеммы PE
 PLC hardware and bus topology	Аппаратура ПЛК и топология шины
 PLC overview	Обзор ПЛК
 PLC program	Программа ПЛК
@@ -2668,6 +2685,7 @@ Publish	Опубликовать
 Punch of the size, else contour	Пуансон нужного размера, иначе контур
 Punching code	Код пробивки
 Put a room here	Поставить сюда помещение
+Put connected terminals side by side	Ставить соединённые клеммы рядом
 Put in	Вставить
 Put into the schematic	Добавить на схему
 Put into the vault	Поместить в хранилище
@@ -3149,6 +3167,7 @@ Share of the capacity kept free for later additions	Доля ёмкости, о�
 Share of the working plane that has it	Доля рабочей плоскости, которая его имеет
 Shared project {} – revision {}, user {}	Общий проект {} – ревизия {}, пользователь {}
 Shield pigtail	Косичка экрана
+Shield terminals	Клеммы экрана
 Shielded	Экранированный
 Shielded analogue cables	Экранированные аналоговые кабели
 Shielded drive cables	Экранированные кабели приводов
@@ -3627,6 +3646,7 @@ The open project is a local recovery copy. Its changes are not saved on the proj
 The open project keeps its own number of undo steps: {}	Открытый проект хранит собственное число шагов отмены: {}
 The open symbol has objects: import the drawing as a new symbol or append it to the open symbol?	Открытый символ содержит объекты: импортировать чертёж как новый символ или добавить его к открытому символу?
 The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	Журнал операций проекта нельзя записать, а файлы проекта ждут: вашего ответа о новейшем формате файла или окончания задания либо слияния в папке. До тех пор изменения есть только в памяти этой программы. Не закрывайте её; команда «Сохранить» сообщает, чего ждут файлы.
+The order of the terminals on the strip changes	Порядок клемм на колодке меняется
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	Упорядоченные стандарты, в которых ищутся элементы библиотеки проекта, списки отдельных видов и каждый элемент с его стандартом и закреплением
 The page belongs to a switched-off option – read only	Лист относится к отключённой опции – только чтение
 The page has changed	Страница изменилась
@@ -3792,6 +3812,7 @@ The workspace file holds no workspace	Файл рабочих пространс
 The workspace of the command line could not be opened: {}	Не удалось открыть рабочее пространство из командной строки: {}
 The year of the room is calculated sky patch by sky patch	Год помещения рассчитывается по сегментам неба
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	Год погоды участка: прочитан из файла погоды (EPW), составлен из типовых дней его места или снова убран
+The {} marked terminals of {}	Отмеченные клеммы ({}) колодки {}
 Their places, sizes and busbars are set in the Buildings pane.	Их места, размеры и шины задаются на панели «Здания».
 Theme	Тема
 Then by…	Затем по…
@@ -4547,6 +4568,7 @@ x {}, z {}	x {}, z {}
 {} – {} ({} pages)	{} – {} (листов: {})
 {} – {} ({} pages, {} frozen)	{} – {} (страниц: {}, замороженных: {})
 {} – {} here (Esc cancels)	{} – {} здесь (Esc отменяет)
+{} › {}: drawings {}, connection points {}, part {}	{} › {}: изображения {}, точки подключения {}, изделие {}
 {}, freestanding	{}, наземное
 {}, {} (copy of {}, revision {})	{}, {} (копия {}, ревизия {})
 {}: a year made up of typical days	{}: год из типовых дней

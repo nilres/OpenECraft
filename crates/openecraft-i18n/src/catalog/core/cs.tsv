@@ -1720,6 +1720,8 @@ Part note	Poznámka k artiklu
 Part {} contains itself: {}	Díl {} obsahuje sám sebe: {}
 Part {} has no position number in the bill of materials	Artikl {} nemá v kusovníku číslo pozice
 Part {} is {} in the PLM system (used by {})	Artikl {} je v systému PLM ve stavu {} (používá {})
+Part {} names no connection points of a single terminal	Artikl {} neuvádí přípojné body jednotlivé svorky
+Part {} names the designation of its terminal; all terminals that get it would be one	Artikl {} uvádí označení své svorky; všechny svorky, které ho dostanou, by byly jednou
 Partial	Částečně
 Partition {}	Přepážka {}
 Partly cloudy sky	Polojasná obloha
@@ -3041,6 +3043,12 @@ is not	není
 is not empty	není prázdné
 is one of	je jedním z
 its terminal is gone: at the end of the strip	jeho svorka už není: na konci svorkovnice
+it has the part of its area	má artikl své oblasti
+it is a level of a multi-level terminal	je patrem patrové svorky
+it is open	je otevřená
+it is placed by itself in the panel layout	je v rozvržení rozváděče umístěna samostatně
+its page is not evaluated	její stránka se nevyhodnocuje
+its part names no connection points; give a part or their number	její artikl neuvádí přípojné body; zadejte artikl nebo jejich počet
 leakage	únik
 low	nízká
 measuring	měřicí
@@ -3060,6 +3068,7 @@ on page {}	na stránce {}
 on the door	na dveřích
 on the left	vlevo
 on the right	vpravo
+one drawing has {} connected connection points, the part has {}	jedno zobrazení má připojených přípojných bodů {}, artikl jich má {}
 orange	oranžová
 over the door hinge, direct	přes závěs dveří, přímo
 over the door hinge, via cable ducts	přes závěs dveří, kabelovými kanály
@@ -3127,6 +3136,7 @@ yellow	žlutá
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	Změny deníku operací v rozporu se změnami provedenými mezitím v souborech: {}; soubory si ponechávají své hodnoty
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	Změny deníku operací, které ještě nebyly v souborech, byly znovu použity na soubory, které mezitím změnil jiný program: {}
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	Změny celých polí v deníku operací nelze znovu použít, deník neobsahuje jejich hodnoty: {}
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	připojených přípojných bodů je {}, artikl jich má {}; svorka se rozdělí, jen když se označení přidělují znovu
 {} differences taken over	Převzato rozdílů: {}
 {} does not take these values	{} tyto hodnoty nepřijímá
 {} does not take {} and {}	{} nepřijímá {} a {}
@@ -3383,6 +3393,8 @@ yellow	žlutá
 {}: no service space of {} mm in front of {} (the door is too close)	{}: před {1} není servisní prostor {0} mm (dveře jsou příliš blízko)
 {}: none for this cross-section	{}: žádný pro tento průřez
 {}: not in the single-line diagram	{}: není v jednopólovém schématu
+{}: not optimized, nothing is changed: a potential would be parted	{}: neoptimalizováno, nic se nezměnilo: potenciál by se rozdělil
+{}: not optimized, nothing is changed: two potentials would be connected	{}: neoptimalizováno, nic se nezměnilo: dva potenciály by se spojily
 {}: not placed in the panel layout	{}: není umístěno v rozvržení rozváděče
 {}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: neověřeno, v datech dílu přípojnice {} za ním chybí jmenovitý proud nebo rozměr přípojnic
 {}: only a single-line or overview symbol can be a further placement	{}: dalším umístěním může být jen jednopólový nebo přehledový symbol

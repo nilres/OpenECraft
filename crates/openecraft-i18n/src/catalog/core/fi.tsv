@@ -2410,6 +2410,8 @@ Part {} contains itself: {}	Osa {} sisältää itsensä: {}
 Part {} has no position number in the bill of materials	Osalla {} ei ole positionumeroa osaluettelossa
 Part {} is a variant of itself: {}	Osa {} on oman itsensä muunnelma: {}
 Part {} is {} in the PLM system (used by {})	Osa {} on PLM-järjestelmässä tilassa {} (käyttäjä: {})
+Part {} names no connection points of a single terminal	Osa {} ei nimeä yksittäisen riviliittimen liitäntäpisteitä
+Part {} names the designation of its terminal; all terminals that get it would be one	Osa {} nimeää riviliittimensä nimityksen; kaikki riviliittimet, jotka saavat sen, olisivat yksi ja sama
 Part {}, function {}: the project has no symbol {}	Osa {}, toiminto {}: projektissa ei ole symbolia {}
 Part {}, function {}: the symbol {} has another number of connection points	Osa {}, toiminto {}: symbolissa {} on eri määrä liitäntäpisteitä
 Part {}: a discrepancy has no field	Osa {}: poikkeamalta puuttuu kenttä
@@ -4457,6 +4459,12 @@ is none of	ei ole mikään seuraavista
 is not	ei ole
 is not empty	ei ole tyhjä
 is one of	on jokin seuraavista
+it has the part of its area	sillä on alueensa osa
+it is a level of a multi-level terminal	se on kerrosriviliittimen kerros
+it is open	se on avoin
+it is placed by itself in the panel layout	se on sijoitettu erikseen kaappiasennukseen
+its page is not evaluated	sen sivua ei arvioida
+its part names no connection points; give a part or their number	sen osa ei nimeä liitäntäpisteitä; anna osa tai niiden määrä
 its size cannot be read: write it alone and with its unit, as 14 AWG, 250 kcmil or 2.5 mm²	kokoa ei voi lukea: kirjoita se yksinään yksikköineen, kuten 14 AWG, 250 kcmil tai 2.5 mm²
 its terminal is gone: at the end of the strip	sen riviliitintä ei enää ole: riman lopussa
 ivory	norsunluu
@@ -4485,6 +4493,7 @@ on page {}	sivulla {}
 on the door	ovessa
 on the left	vasemmalla
 on the right	oikealla
+one drawing has {} connected connection points, the part has {}	yhdessä piirroksessa on {} kytkettyä liitäntäpistettä, osassa on {}
 orange	oranssi
 over the door hinge, direct	oven saranan yli, suoraan
 over the door hinge, via cable ducts	oven saranan yli, johtokourujen kautta
@@ -4616,6 +4625,7 @@ yellow	keltainen
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	Toimintolokin muutoksia, joita ei vielä ollut tiedostoissa, sovellettiin uudelleen tiedostoihin, joita toinen ohjelma on sillä välin muuttanut: {}
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	Toimintolokin kokonaisten kenttien muutoksia ei voi soveltaa uudelleen, koska loki ei sisällä niiden arvoja: {}
 {} connection markers, {} placeholders and {} transfers on the schematic pages were left out	{} yhteysmerkintää, {} paikkamerkkiä ja {} siirtoa piirikaaviosivuilla jätettiin pois
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	{} liitäntäpistettä on kytketty, osassa on {}; se jaetaan vain, kun nimitykset annetaan uudelleen
 {} custom property values moved to property rows	{} käyttäjän ominaisuusarvoa siirretty ominaisuusriveihin
 {} device and cable references saved as ids	{} laite- ja kaapeliviittausta tallennettu tunnisteina
 {} device, cable and harness names saved as rows	{} laite-, kaapeli- ja johtosarjanimeä tallennettu riveinä
@@ -5108,6 +5118,8 @@ yellow	keltainen
 {}: no value, said by {}	{}: ei arvoa, ilmoittaja {}
 {}: none for this cross-section	{}: ei tälle poikkipinnalle
 {}: not in the single-line diagram	{}: ei yksinapaisessa kaaviossa
+{}: not optimized, nothing is changed: a potential would be parted	{}: ei optimoitu, mitään ei muutettu: potentiaali katkeaisi
+{}: not optimized, nothing is changed: two potentials would be connected	{}: ei optimoitu, mitään ei muutettu: kaksi potentiaalia yhdistyisi
 {}: not placed in the panel layout	{}: ei sijoitettu kaappiasennukseen
 {}: not set	{}: ei asetettu
 {}: not verified, a load behind it has no designation, its rated current is not known	{}: ei todennettu, takana olevalla kuormalla ei ole tunnusta, sen nimellisvirtaa ei tiedetä

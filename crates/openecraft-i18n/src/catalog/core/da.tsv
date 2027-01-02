@@ -1723,6 +1723,8 @@ Part note	Artikelbemærkning
 Part {} contains itself: {}	Artiklen {} indeholder sig selv: {}
 Part {} has no position number in the bill of materials	Artiklen {} har intet positionsnummer i styklisten
 Part {} is {} in the PLM system (used by {})	Artikel {} er {} i PLM-systemet (bruges af {})
+Part {} names no connection points of a single terminal	Artiklen {} angiver ingen tilslutningspunkter for en enkelt klemme
+Part {} names the designation of its terminal; all terminals that get it would be one	Artiklen {} angiver betegnelsen på sin klemme; alle klemmer, der får den, ville blive til én
 Partial	Delvis
 Partition {}	Skillevæg {}
 Partly cloudy sky	Delvist skyet himmel
@@ -3045,6 +3047,12 @@ is not	er ikke
 is not empty	er ikke tom
 is one of	er en af
 its terminal is gone: at the end of the strip	dets klemme er væk: i slutningen af klemrækken
+it has the part of its area	den har artiklen for sit område
+it is a level of a multi-level terminal	den er en etage i en etageklemme
+it is open	den er åben
+it is placed by itself in the panel layout	den er placeret for sig selv i tavlelayoutet
+its page is not evaluated	dens side evalueres ikke
+its part names no connection points; give a part or their number	dens artikel angiver ingen tilslutningspunkter; angiv en artikel eller deres antal
 leakage	læk
 low	lav
 measuring	måle
@@ -3064,6 +3072,7 @@ on page {}	på side {}
 on the door	på døren
 on the left	til venstre
 on the right	til højre
+one drawing has {} connected connection points, the part has {}	en tegnet del har {} tilsluttede tilslutningspunkter, artiklen har {}
 orange	orange
 over the door hinge, direct	over dørhængslet, direkte
 over the door hinge, via cable ducts	over dørhængslet, via kabelkanaler
@@ -3131,6 +3140,7 @@ yellow	gul
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} ændringer i operationsjournalen er i konflikt med ændringer, der i mellemtiden er foretaget i filerne: filerne beholder deres værdier
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} ændringer i operationsjournalen var endnu ikke i filerne: de er anvendt igen på de filer, som et andet program har ændret siden
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} ændringer af hele felter i operationsjournalen kan ikke anvendes igen: journalen indeholder ikke deres værdier
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	{} tilslutningspunkter er tilsluttet, artiklen har {}; den deles kun op, når betegnelserne gives på ny
 {} differences taken over	{} forskelle overtaget
 {} does not take these values	{} accepterer ikke disse værdier
 {} does not take {} and {}	{} accepterer ikke {} og {}
@@ -3388,6 +3398,8 @@ yellow	gul
 {}: no service space of {} mm in front of {} (the door is too close)	{}: intet serviceområde på {} mm foran {} (døren er for tæt på)
 {}: none for this cross-section	{}: ingen til dette tværsnit
 {}: not in the single-line diagram	{}: ikke i enstregsdiagrammet
+{}: not optimized, nothing is changed: a potential would be parted	{}: ikke optimeret, intet er ændret: et potentiale ville blive delt
+{}: not optimized, nothing is changed: two potentials would be connected	{}: ikke optimeret, intet er ændret: to potentialer ville blive forbundet
 {}: not placed in the panel layout	{}: ikke placeret i tavlelayoutet
 {}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: ikke eftervist, i komponentdataene for samleskinnen {} bagved mangler mærkestrømmen eller skinnestørrelsen
 {}: only a single-line or overview symbol can be a further placement	{}: kun et enstreget symbol eller et oversigtssymbol kan være en yderligere placering

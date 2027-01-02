@@ -231,6 +231,7 @@ Connection point designation or number (1, 2, …)	连接点标识或编号 (1, 
 Connection point designations separated by commas or blanks	以逗号或空格分隔的连接点标识
 Connection point designations, comma separated, e.g. 13,14	连接点标识，以逗号分隔，例如 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	连接点，如 -K1:13，或设备，如 -K1（其所有连接点）
+Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	连接点保留其标识，只有没有标识的已连接连接点会获得标识（默认）；false：全部重新分配，未连接的连接点的标识会被清空
 Connector id (required unless removing)	接口 ID（除删除外必填）
 Connects two connection points with wires routed around symbols and other wires	用绕开符号和其他导线的导线连接两个连接点
 Constraints of the panel layout	柜体布局的约束
@@ -631,6 +632,7 @@ Ids of the pages to move, instead of or beside their names	要移动的页面的
 Ids of the symbols of the pins to move (see get_plug)	要移动的插针的符号 ID（见 get_plug）
 Ids of the symbols of the pins to number (see get_plug); without them all	要编号的引脚的符号 ID（见 get_plug）；不指定则为全部
 Ids of the terminals (see get_strip)	端子的 ID（参见 get_strip）
+Ids of the terminals or pieces to optimise (see get_strip), also of terminals drawn once; without them all of the strip that are drawn in pieces	要优化的端子或部分的 ID（见 get_strip），也可以是只绘制一次的端子；不指定则为端子排中所有分成多个部分绘制的端子
 Ids of the terminals to join (see get_strip); a block joins with all its levels	要合并的端子的 ID（见 get_strip）；端子块连同其所有层一起合并
 Ids of the terminals to move (see get_strip)	要移动的端子的 ID（见 get_strip）
 Ids of the terminals to number (see get_strip); without them all	要编号的端子的 ID（见 get_strip）；不指定则为全部
@@ -1064,6 +1066,7 @@ Note, e.g. what the problem is	注释，例如问题是什么
 Nothing to copy: devices are placed once	没有可复制的内容：设备只放置一次
 Nothing to remove: {} {}	没有可删除的内容：{} {}
 Number of columns	列数
+Number of connection points of a terminal whose part names none	部件未给出连接点的端子的连接点数量
 Number of copies (default 1)	副本数（默认 1）
 Number of cores of the cable (default: 3, three-phase 5)	电缆芯数（默认：3，三相 5）
 Number of devices (default 1)	设备数（默认 1）
@@ -1110,12 +1113,14 @@ Only lines without a translation into this language	仅限未翻译为此语言�
 Only list the new tags, change nothing	仅列出新标识符，不做任何更改
 Only list what would be sent (default true); false sends it	仅列出将发送的内容（默认 true）；false 表示发送
 Only list what would change	仅列出将更改的内容
+Only lists what would change, nothing is changed	仅列出会更改的内容，不作任何更改
 Only macros that state another version than the box	仅注明的版本与边框不同的宏
 Only macros with another version	仅其他版本的宏
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	只有测量仪表、通用功能和采用之前的电位的功能可以声明连接点对
 Only schematic, overview and graphics pages keep a grid size	只有原理图页、概览页和图形页保留栅格大小
 Only shows the package, no job is recorded	仅显示包，不记录作业
 Only shows what would change	仅显示将要更改的内容
+Only terminals of one designation are put together and none is taken apart (default); false: all that are connected are collected anew and numbered, by scheme if it is given	只合并标识相同的端子，不拆分任何端子（默认）；false：所有相连的端子都会重新组合并编号，如果指定了 scheme 则按其编号
 Only the area around the items, in the middle	仅显示对象周围的区域，居中
 Only the blocks of this report, e.g. terminal_diagram	仅此报表的块，例如 terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	仅限此结构及其下的设备，例如 =A1、+L1 或 =A1+L1
@@ -1150,6 +1155,7 @@ Open; false: closed again	断开；false：重新闭合
 Openings: auto (punch of the size, else contour) or contour	开口：auto（使用相应尺寸的冲头，否则轮廓加工）或 contour
 Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	断开或闭合端子排的隔离端子、开关端子和熔断器端子：断开端子的两侧在图纸、列表和端子报表中是独立的网络；保护、电缆选型、负载和短路按端子闭合计算
 Operating pressure in bar (0 = hose ratings are not checked)	工作压力 (bar)（0 = 不检查软管的额定压力）
+Optimises the terminals of a strip that are drawn in pieces: drawings connected with one another are collected into complete terminals, until as many connection points are connected as the part has, and these get the designations of the part. No potential is parted: a terminal taken apart gets a jumper. What cannot take part stays as it is and is listed under left_out with the reason	优化端子排中分成多个部分绘制的端子：将相互连接的图形合并为完整的端子，直到已连接的连接点数量与部件的连接点数量相同，这些连接点会获得部件的标识。不会断开任何电位：被拆分的端子会获得跳线。无法参与的端子保持不变，并连同原因列在 left_out 下
 Option name	选项名称
 Option name, e.g. STARTER	选项名称，例如 STARTER
 Option {} needs the form name=value	选项 {} 需要 name=value 形式
@@ -1320,6 +1326,7 @@ Puts an observer into a room: someone whose glare from the luminaires is rated (
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	将不带页而保留的项目选项内容（由 check_project_data 指出）放到某一页上，保留的页放在其后；未激活选项的内容在那里仍保持关闭
 Puts several devices of the schematic into an enclosure in one go, in the order of tags, each beside the one before it: along the rail the first one lies on, else on the face. What stands in the way is passed over, devices placed before move, and those that find no room stay as they are and are listed in left	按 tags 的顺序一次将原理图的多个设备放入机柜，每个位于前一个旁边：沿第一个设备所在的导轨，否则在面上。途中被占用的位置会被跳过，已放置的设备会移动，放不下的设备保持原样并列在 left 中
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	在房间天花板上放置某部件达到所要求照度的最小规则灯具阵列（见 estimate_luminaires），取代原来悬挂在那里的灯具；给出该阵列和所放置的项目
+Puts the terminals that are connected with one another side by side on the strip (default: the order stays); not on a strip whose areas have parts	将相互连接的端子在端子排上并排放置（默认：保持顺序）；不适用于其区域具有部件的端子排
 Quantities of the bill of materials (.csv, .xlsx)	物料清单的数量 (.csv, .xlsx)
 Quantity (default 1)	数量（默认 1）
 Quantity per end (default 1)	每端数量（默认 1）
@@ -1654,6 +1661,10 @@ Terminal designation to put it before; without it: at the end	要放在其前面
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	端子代号，或层设在符号上的端子的键 (3@2)
 Terminal designations in strip order, separated by commas	按端子排顺序排列的端子代号，以逗号分隔
 Terminal order, levels, jumpers, spare terminals and accessories	端子顺序、层、跳线、备用端子和附件
+Terminal part for the N terminals	用于 N 端子的端子部件
+Terminal part for the PE terminals	用于 PE 端子的端子部件
+Terminal part for the shield terminals	用于屏蔽端子的端子部件
+Terminal part for the terminals that are no N, PE or shield terminals; without it they keep theirs	用于非 N、PE 或屏蔽端子的端子部件；不指定则这些端子保留各自的部件
 Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)	中性导体的端子或引脚：number（默认）、count（保持不变，并为每个空出一个编号）或 skip（保持不变且不占编号）
 Terminals or pins of a protective conductor: number (default), count or skip, as for n	保护导体的端子或引脚：number（默认）、count 或 skip，含义同 n
 Text after the number	编号后的文本
@@ -1967,6 +1978,7 @@ Wires too thin for their protective device and the voltage drop of the cables (I
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	line 为 0 时：连接通往的连接点，<符号 ID>:<引脚索引>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	line 为 0 时：连接起始的连接点，<符号 ID>:<引脚索引>
 With pages for every group: one page without rows while no group has any (default false)	每个组使用新页时：所有组都没有行时保留一个空页（默认 false）
+With sort_connected also the PE terminals (default: they stay where they are)	使用 sort_connected 时也包括 PE 端子（默认：它们保持原位）
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	structure 为 different 时，仅显示目标页的不同方面：+CAB2/3.4（默认 false）
 With the daylight factor of every point of the grid	含网格每个点的采光系数
 Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	键或名称中的词，须全部找到；词之间也可用 AND、OR 和 NOT，文本可放在引号中

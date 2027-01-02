@@ -1633,6 +1633,8 @@ Part differs	부품이 다름
 Part note	부품 메모
 Part {} has no position number in the bill of materials	부품 {}에 자재 명세서의 위치 번호가 없습니다
 Part {} is {} in the PLM system (used by {})	부품 {}은(는) PLM 시스템에서 {} 상태입니다({}에서 사용)
+Part {} names no connection points of a single terminal	부품 {}에 단일 단자의 연결 지점이 지정되어 있지 않습니다
+Part {} names the designation of its terminal; all terminals that get it would be one	부품 {}이(가) 단자의 명칭을 지정합니다. 이 부품을 받는 모든 단자가 하나의 단자가 됩니다
 Partial	부분
 Partition {}	격벽 {}
 Partly cloudy sky	부분적으로 흐린 하늘
@@ -2907,6 +2909,12 @@ is not	같지 않음
 is not empty	비어 있지 않음
 is one of	다음 중 하나임
 its terminal is gone: at the end of the strip	해당 단자가 더 이상 없습니다: 단자대의 끝
+it has the part of its area	해당 영역의 부품을 사용합니다
+it is a level of a multi-level terminal	다단 단자의 한 단입니다
+it is open	열린 상태입니다
+it is placed by itself in the panel layout	패널 레이아웃에 단독으로 배치되어 있습니다
+its page is not evaluated	해당 페이지는 평가되지 않습니다
+its part names no connection points; give a part or their number	부품에 연결 지점이 지정되어 있지 않습니다. 부품 또는 연결 지점 수를 지정하십시오
 leakage	누유
 low	낮음
 measuring	측정
@@ -2925,6 +2933,7 @@ on page {}	페이지 {}에서
 on the door	도어 위
 on the left	왼쪽
 on the right	오른쪽
+one drawing has {} connected connection points, the part has {}	한 도형에 연결된 연결 지점이 {}개 있지만 부품에는 {}개 있습니다
 orange	주황
 over the door hinge, direct	도어 힌지 경유, 직접
 over the door hinge, via cable ducts	도어 힌지 경유, 케이블 덕트 경유
@@ -2989,6 +2998,7 @@ yellow	노랑
 {} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	{}을(를) 보낼 수 없습니다: 마스터 라이브러리의 다른 항목에 이 키가 있습니다 (그 항목도 보내거나 이 항목의 이름을 바꾸세요)
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	{}을(를) 보낼 수 없습니다: 프로젝트가 자체 파일에 보관하지 않습니다 (키 또는 파일 이름이 고유하지 않음)
 {} cannot exchange its tag with itself	{}은(는) 자기 자신과 태그를 교환할 수 없습니다
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	연결 지점 {}개가 연결되어 있지만 부품에는 {}개 있습니다. 명칭을 새로 지정할 때만 분리됩니다
 {} differences taken over	차이점 {}개 가져옴
 {} does not take these values	{}은(는) 이러한 값을 받지 않습니다
 {} does not take {} and {}	{}은(는) {} 및 {}을(를) 받지 않습니다
@@ -3233,6 +3243,8 @@ yellow	노랑
 {}: no service space of {} mm in front of {} (the door is too close)	{}: {} mm의 서비스 공간이 {} 앞에 없습니다(도어가 너무 가까움)
 {}: none for this cross-section	{}: 이 단면적용 없음
 {}: not in the single-line diagram	{}: 단선도에 없습니다
+{}: not optimized, nothing is changed: a potential would be parted	{}: 최적화되지 않았으며 변경된 것이 없습니다: 전위가 분리됩니다
+{}: not optimized, nothing is changed: two potentials would be connected	{}: 최적화되지 않았으며 변경된 것이 없습니다: 두 전위가 연결됩니다
 {}: not placed in the panel layout	{}: 패널 레이아웃에 배치되지 않음
 {}: not verified, the part data of the busbar {} behind it lacks the rated current or the bar size	{}: 검증되지 않음, 뒤쪽 부스바 {}의 부품 데이터에 정격 전류 또는 바 크기가 없습니다
 {}: only a single-line or overview symbol can be a further placement	{}: 단선 심볼 또는 개요 심볼만 추가 배치가 될 수 있습니다
