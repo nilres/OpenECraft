@@ -1680,7 +1680,6 @@ Part accessories	Приладдя виробів
 Part description	Опис виробу
 Part differs	Виріб відрізняється
 Part note	Примітка до виробу
-Part numbers	Номери виробів
 Part {} has no position number in the bill of materials	Виріб {} не має номера позиції у специфікації
 Part {} is {} in the PLM system (used by {})	Виріб {} у системі PLM має стан {} (використовується в {})
 Partial	Часткова
@@ -2835,6 +2834,7 @@ Wattmeter and varmeter, recording	Ватметр і варметр, самопи
 Wattmeter, recording	Ватметр, самописний
 Wavemeter	Хвилемір
 Wearing part	Швидкозношувана деталь
+Weight (kg)	Маса (kg)
 Weld stud	Приварна шпилька
 Weld studs	Приварні шпильки
 Wetted material	Матеріал, що контактує із середовищем

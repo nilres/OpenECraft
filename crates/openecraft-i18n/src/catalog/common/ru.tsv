@@ -109,6 +109,7 @@ Circuit breaker	Автоматический выключатель
 Circuits	Цепи
 Class	Класс
 Classes	Классы
+Classification	Классификация
 Clear filters	Сбросить фильтры
 Clearance bottom	Зазор снизу
 Clearance top	Зазор сверху
@@ -674,6 +675,7 @@ Part data is maintained in the parts management	Данные изделий ве
 Part number	Номер изделия
 Part number already exists	Номер изделия уже существует
 Part number of the luminaire	Номер изделия светильника
+Part numbers	Номера изделий
 Part numbers that differ only in case	Номера изделий, различающиеся только регистром
 Part picture	Изображение изделия
 Part {}	Изделие {}
