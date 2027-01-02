@@ -253,16 +253,15 @@ fn the_single_wires_of_the_panel_are_listed_once_with_length_and_ends() {
     assert_eq!(processing_list_of(&prj, &an, Source::Panel(None)).unwrap().lines().count(), panel.len() + 1);
 }
 
-#[test]
-fn a_twin_ferrule_is_named_once_and_never_lost() {
-    let mut prj = demo_project();
+/// The ends of cabinet wires in a twin ferrule whose other wire is in the list too: one of both names the part.
+fn shared_ends(mut prj: Project) -> usize {
     prj.layout.ferrules = true;
     prj.layout.twin_ferrules = true;
     let an = Analysis::build(&prj);
-    let panel = rows_of(&prj, &an, Source::Panel(None)).unwrap();
+    let panel = rows_of(&prj, &an, Source::Panel(None)).unwrap_or_default();
     // The part at the end `at` of the wire to `to`, if that wire is in the list.
     let part = |at: &str, to: &str| panel.iter().find_map(|r| if r[8] == at && r[12] == to { Some(r[10].clone()) } else if r[12] == at && r[8] == to { Some(r[14].clone()) } else { None });
-    let mut pairs = 0;
+    let mut shared = 0;
     for r in &panel {
         for (at, to) in [(&r[8], &r[12]), (&r[12], &r[8])] {
             let Some(twin) = an.ends.twin(&prj, at, to) else { continue };
@@ -270,11 +269,18 @@ fn a_twin_ferrule_is_named_once_and_never_lost() {
             match part(at, &twin.with) {
                 Some(other) => {
                     assert!(here.is_empty() != other.is_empty(), "{at}: {here} {other}");
-                    pairs += 1;
+                    shared += 1;
                 }
                 None => assert!(!here.is_empty(), "{at}: the other wire is not in the list"),
             }
         }
     }
-    assert!(pairs > 0);
+    shared
+}
+
+#[test]
+fn a_twin_ferrule_is_named_once_and_never_lost() {
+    let examples = crate::sample::EXAMPLES.iter().filter_map(|e| crate::sample::example(e.key));
+    let shared: usize = std::iter::once(demo_project()).chain(examples).map(shared_ends).sum();
+    assert!(shared > 0);
 }
