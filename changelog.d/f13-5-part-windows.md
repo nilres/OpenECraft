@@ -1,0 +1,1 @@
+- **Paste data into many parts, compare parts:** in the parts management, for the parts database and the parts of a project: *Paste data…* puts chosen data of the selected part (technical data, mounting, functions, prices and more) on all checked parts, *Compare parts* sets up to ten checked parts side by side, all values or only those that differ.

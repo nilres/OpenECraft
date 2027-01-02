@@ -1,0 +1,1 @@
+- **Description of a connection:** the description of a connection definition point is a remark on its connection that report formats, `list_connections` and plugins read (`description`); `place_definition_point` and `add_connection_definition` set it.

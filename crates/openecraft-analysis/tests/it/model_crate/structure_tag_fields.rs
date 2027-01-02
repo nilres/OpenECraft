@@ -21,6 +21,7 @@ const NOT_VISITED: &[(&str, &str)] = &[
     ("ObjectName.name", "the own part of a tag in the store form only: rows made when a project is written, never in memory"),
     ("ObjectName.verbatim", "a tag in the store form only: rows made when a project is written, never in memory"),
     ("Rowless.devices", "tags of ids without a row, made while a file is read and never kept"),
+    ("WiringRule.first", "patterns of tags with `*`; the check of the wiring order names a net no device fits any more"),
     ("PlcCard.device", "description of the module, not a device tag"),
     ("Print.device", "the place of a device in the box of a generated page, a number as text"),
     ("Print.cable", "the place of a cable in the box of a generated page, a number as text"),
