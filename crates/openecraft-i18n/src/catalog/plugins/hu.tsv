@@ -438,6 +438,7 @@ Escape route: its id as calculate_emergency_lighting shows it	Menekülési útvo
 Every macro box of the project	A projekt összes makródoboza
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Egy lépésben felcseréli egy kapcsolat forrását és célját; az egyes végek végződései és egyéb adatai a csatlakozási pontjuknál maradnak
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Egy elhelyezés szimbólumát azonos számú csatlakozási ponttal rendelkezőre cseréli; az adatok és a vezetékek megmaradnak. Az update_symbol eltérő számút is elfogad
+Exchanges the tags of two devices as one step: each keeps its functions, parts, data, places and connections	Két készülék azonosítóját egy lépésben felcseréli: mindkettő megtartja funkcióit, alkatrészeit, adatait, helyeit és kapcsolatait
 Explain a page	Oldal magyarázata
 Explains the circuits and devices of a page	Elmagyarázza egy oldal áramköreit és készülékeit
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	A projektet a list_exports egyik formátumában exportálja; a bináris formátumokhoz (dwg, jt) kimeneti fájl szükséges
@@ -1623,6 +1624,7 @@ T-connections: dot, large_dot or none	T-csatlakozások: dot, large_dot vagy none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-elem: a szár iránya; híd: az oldal, ahonnan a kapcsolat érkezik (left, right, up vagy down)
 Tag new devices by the format (default off: letter & n)	Új eszközök jelölése a formátum szerint (alapértelmezés ki: letter & n)
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Az első készülék azonosítója; az utolsó száma folytatódik (alapértelmezés: a következő szabad azonosító az alkatrész betűivel)
+Tag of the other device	A másik készülék azonosítója
 Tag of the terminal strip, e.g. -X1	A sorkapocsléc azonosítója, pl. -X1
 Tags of the devices that move it back	Az azt visszafelé mozgató készülékek azonosítói
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Azoknak a készülékeknek az azonosítói, amelyek előre mozgatják, amíg be vannak kapcsolva vagy üzemelnek, szóközzel elválasztva; a hátrafelé forgó motor visszafelé mozgatja

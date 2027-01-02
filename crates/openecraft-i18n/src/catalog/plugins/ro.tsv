@@ -438,6 +438,7 @@ Escape route: its id as calculate_emergency_lighting shows it	Cale de evacuare: 
 Every macro box of the project	Toate casetele macro ale proiectului
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Inversează sursa și destinația unei conexiuni într-un singur pas; terminațiile și celelalte date ale fiecărui capăt rămân la punctul său de conexiune
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Înlocuiește simbolul unei plasări cu unul cu același număr de puncte de conexiune; datele și conductoarele rămân. update_symbol acceptă și unul cu alt număr
+Exchanges the tags of two devices as one step: each keeps its functions, parts, data, places and connections	Schimbă între ei identificatorii a două dispozitive într-un singur pas: fiecare își păstrează funcțiile, articolele, datele, locurile și conexiunile
 Explain a page	Explică o pagină
 Explains the circuits and devices of a page	Explică circuitele și dispozitivele unei pagini
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Exportă proiectul într-un format din list_exports; formatele binare (dwg, jt) necesită un fișier de ieșire
@@ -1623,6 +1624,7 @@ T-connections: dot, large_dot or none	Joncțiuni în T: dot, large_dot sau none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Piesă T: direcția tijei; punte: latura de pe care vine conexiunea (left, right, up sau down)
 Tag new devices by the format (default off: letter & n)	Marchează dispozitivele noi după format (implicit dezactivat: letter & n)
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Identificatorul primului dispozitiv; ultimul său număr este continuat (implicit: următorul identificator liber cu literele articolului)
+Tag of the other device	Identificatorul celuilalt dispozitiv
 Tag of the terminal strip, e.g. -X1	Identificatorul șirului de borne, de ex. -X1
 Tags of the devices that move it back	Identificatorii dispozitivelor care o mișcă înapoi
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Identificatorii dispozitivelor care o mișcă înainte cât timp sunt activate sau funcționează, separați prin spații; un motor care se rotește în sens invers o mișcă înapoi

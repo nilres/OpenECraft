@@ -1683,9 +1683,11 @@ Everything solid	Kaikki läpinäkymätöntä
 Example projects	Esimerkkiprojektit
 Example: {}	Esimerkki: {}
 Exceptions	Poikkeukset
+Exchange device tags	Vaihda laitetunnukset keskenään
 Exchange log	Siirtoloki
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Vaihda osia globaalin osatietokannan (openecraft-parts-server) kanssa tai lue EPLAN Data Portalia
 Exchange source and target	Vaihda lähde ja kohde
+Exchange tags	Vaihda tunnukset
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Tiedonsiirto ERP-, PDM-, PLM-, ECAD- ja MCAD-järjestelmien, hankinnan ja johdinkäsittelykoneiden kanssa
 Explain the selected items and how they are connected.	Selitä valitut kohteet ja miten ne on kytketty.
 Explain this message of the project check and how to fix it: {}	Selitä tämä projektin tarkistuksen viesti ja miten se korjataan: {}
@@ -5493,6 +5495,7 @@ Turns in reverse	Pyörii taaksepäin
 Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	Kääntää valitun johtimen liitännän: sen lähteestä tulee kohde; päätteet jäävät liitäntäpisteisiinsä
 Tutorial: {}	Opastus: {}
 Twin ferrules where two wires share a connection point	Kaksoispääteholkit, kun kaksi johdinta jakaa liitäntäpisteen
+Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections	Kaksi sivulta valittua laitetta ottaa toistensa tunnukset; kumpikin säilyttää toimintonsa, osansa, tietonsa ja yhteytensä
 Two fingers	Kaksi sormea
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Kaksi lehteä, kumpikin saranoitu ulkoreunastaan; oven laitteet kulkevat keskikohtansa alla olevan lehden mukana
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Tässä on kohdattava kaksi johdinta suorassa kulmassa. Automaattisen kytkennän ollessa päällä sen haaroja vastapäätä olevat liitäntäpisteet johdotetaan siihen.
@@ -6060,6 +6063,7 @@ x {}, z {}	x {}, z {}
 {} air-termination rods	{} ukkosenjohdatintankoa
 {} already exists on the project server.	{} on jo projektipalvelimella.
 {} and the shipped symbols	{} ja mukana toimitetut symbolit
+{} and {} exchanged their tags	{} ja {} vaihtoivat tunnuksensa
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} eivät ole projektitiedostoja: avaa projektitiedosto (.oec, .oecz) pudottamalla se; kansio avataan kohdasta Tiedosto › Avaa
 {} are not projects: drop a project file or folder to open one	{} eivät ole projekteja: avaa projekti pudottamalla projektitiedosto tai -kansio
 {} at {}, {}	{} klo {}, {}
@@ -6156,6 +6160,7 @@ x {}, z {}	x {}, z {}
 {} from {} to {} o'clock: {} lx	{} klo {}–{}: {} lx
 {} function texts copied	{} toimintotekstiä kopioitiin
 {} generated pages in the project (one whose rule gives something else now is replaced, with the changes on it)	{} luotua sivua projektissa (sivu, jonka sääntö tuottaa nyt jotain muuta, korvataan siihen tehtyine muutoksineen)
+{} gets the tag {}, and the other way round	{} saa tunnuksen {} ja päinvastoin
 {} grants on the project	{} myöntöä projektiin
 {} h	{} h
 {} h of sunshine, {} kWh/m² a year on the ground	{} h auringonpaistetta, {} kWh/m² vuodessa maassa

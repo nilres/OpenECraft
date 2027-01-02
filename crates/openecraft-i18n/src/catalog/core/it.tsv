@@ -3086,6 +3086,7 @@ yellow	giallo
 {} cannot be sent: another item of the master library has its file {}	{} non può essere inviato: un altro elemento della libreria principale ha il suo file {}
 {} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	{} non può essere inviato: un altro elemento della libreria principale ha questa chiave (inviare anche quell'elemento o rinominare questo)
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	{} non può essere inviato: il progetto non lo tiene in un file proprio (la sua chiave o il nome del file non è univoco)
+{} cannot exchange its tag with itself	{} non può scambiare la sigla con se stesso
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} modifiche del giornale delle operazioni sono in conflitto con modifiche apportate nel frattempo ai file: i file mantengono i loro valori
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} modifiche del giornale delle operazioni non erano ancora nei file: sono state riapplicate sui file che un altro programma ha modificato nel frattempo
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} modifiche di campi interi nel giornale delle operazioni non possono essere riapplicate: il giornale non contiene i loro valori
@@ -3129,6 +3130,7 @@ yellow	giallo
 {} is a built-in scheme	{} è uno schema predefinito
 {} is a busbar machine and makes no sheets	{} è una macchina per la lavorazione delle barre e non produce lamiere
 {} is a cable or a harness and cannot be merged with a device	{} è un cavo o un cablaggio e non può essere unito a un dispositivo
+{} is a cable or a harness and cannot exchange its tag with a device	{} è un cavo o un cablaggio e non può scambiare la sigla con un dispositivo
 {} is a colour code of IEC 60757	{} è un codice colore della IEC 60757
 {} is a further placement of a function with another device tag	{} è un ulteriore posizionamento di una funzione con un'altra sigla dispositivo
 {} is a further placement of a placement, not of a function	{} è un ulteriore posizionamento di un posizionamento, non di una funzione

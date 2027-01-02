@@ -118,6 +118,7 @@ impl App {
             Cmd::UpdateReportBlocks => !self.session.prj.report_blocks.is_empty(),
             Cmd::RenameDevice => self.selected_tag().is_some_and(|tag| !self.name_outside(&tag)),
             Cmd::FunctionTexts => !self.view_only() && self.plugins.command("set_function_texts").is_some() && self.selected_tag().is_some_and(|tag| !self.device_outside(&tag)),
+            Cmd::ExchangeDeviceTags => !self.view_only() && self.plugins.command("exchange_device_tags").is_some() && self.two_selected_devices().is_some_and(|(a, b)| !self.name_outside(&a) && !self.name_outside(&b)),
             Cmd::PartSelection => self.selected_tag().is_some_and(|tag| !self.device_outside(&tag)),
             Cmd::EditSymbol => self.selected_symbol().is_some(),
             Cmd::ReplaceSymbol => !self.view_only() && self.plugins.command("update_symbol").is_some() && !self.replace_targets().is_empty(),
@@ -514,6 +515,15 @@ impl App {
             Target::Page { page, id } => self.goto(page, id),
             Target::Layout { enclosure, id, three_d } => self.show_layout_item(enclosure, id, three_d),
         }
+    }
+
+    /// The tags of the devices selected on the page, when they are exactly two.
+    pub(super) fn two_selected_devices(&self) -> Option<(String, String)> {
+        let prj = &self.session.prj;
+        let selected = prj.pages.get(self.session.page)?.symbols.iter().filter(|s| self.editor.selection.contains(&s.id) && !s.tag.is_empty() && prj.cable(&s.tag).is_none());
+        let mut tags = selected.map(|s| s.tag.clone()).collect::<std::collections::BTreeSet<_>>().into_iter();
+        let two = (tags.next()?, tags.next()?);
+        tags.next().is_none().then_some(two)
     }
 
     /// Draws a function once more as the canvas asks (Place in another representation), through the command
@@ -1165,6 +1175,11 @@ impl App {
             Cmd::FunctionTexts => {
                 if let Some(tag) = self.selected_tag() {
                     self.function_texts = Some(super::function_texts_ui::Draft::new(&self.session, &tag));
+                }
+            }
+            Cmd::ExchangeDeviceTags => {
+                if let Some((a, b)) = self.two_selected_devices() {
+                    self.exchange_device_tags(ctx, &a, &b);
                 }
             }
             Cmd::RenameDevice => {

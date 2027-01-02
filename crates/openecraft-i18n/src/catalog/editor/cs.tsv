@@ -1154,9 +1154,11 @@ Everything solid	Vše neprůhledné
 Example projects	Ukázkové projekty
 Example: {}	Příklad: {}
 Exceptions	Výjimky
+Exchange device tags	Vyměnit označení přístrojů
 Exchange log	Protokol výměny
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Vyměňovat artikly s globální databází artiklů (openecraft-parts-server) nebo číst EPLAN Data Portal
 Exchange source and target	Prohodit zdroj a cíl
+Exchange tags	Vyměnit označení
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Výměna dat s ERP, PDM, PLM, ECAD, MCAD, nákupem a automaty na zpracování vodičů
 Explain the selected items and how they are connected.	Vysvětli vybrané prvky a jak jsou propojeny.
 Explain this message of the project check and how to fix it: {}	Vysvětli tuto zprávu kontroly projektu a jak ji odstranit: {}
@@ -3820,6 +3822,7 @@ Turns forward	Točí se vpravo
 Turns in reverse	Točí se vlevo
 Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	Obrátí spojení vybraného vodiče: jeho zdroj se stane cílem; zakončení zůstanou u svých připojovacích bodů
 Twin ferrules where two wires share a connection point	Dvojité dutinky tam, kde dva vodiče sdílejí přípojný bod
+Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections	Dva přístroje vybrané na stránce si vymění označení; každý si ponechá své funkce, artikly, data a spoje
 Two fingers	Dva prsty
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Dvě křídla, každé zavěšené na své vnější hraně; přístroje na dveřích jdou s křídlem pod svým středem
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Zde se musí stýkat dva vodiče v pravém úhlu. Při zapnutém automatickém spojování se k němu připojí připojovací body naproti jeho ramenům.
@@ -4239,6 +4242,7 @@ x {}, z {}	x {}, z {}
 {} air-termination rods	{} jímacích tyčí
 {} already exists on the project server.	{} na projektovém serveru již existuje.
 {} and the shipped symbols	{} a dodané symboly
+{} and {} exchanged their tags	{} a {} si vyměnily označení
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} nejsou projektové soubory: přetáhněte projektový soubor (.oec, .oecz), abyste jej otevřeli; složka se otevírá přes Soubor › Otevřít
 {} are not projects: drop a project file or folder to open one	{} nejsou projekty: přetáhněte projektový soubor nebo složku, abyste jej otevřeli
 {} at {}, {}	{} v {}, {}
@@ -4312,6 +4316,7 @@ x {}, z {}	x {}, z {}
 {} from {} to {} o'clock: {} lx	{} od {} do {} h: {} lx
 {} function texts copied	Zkopírováno {} textů funkcí
 {} generated pages in the project (one whose rule gives something else now is replaced, with the changes on it)	Vytvořené stránky v projektu: {} (stránka, jejíž pravidlo nyní dává něco jiného, bude nahrazena i se změnami na ní)
+{} gets the tag {}, and the other way round	{} dostane označení {} a naopak
 {} grants on the project	Přidělení k projektu: {}
 {} h	{} h
 {} h of sunshine, {} kWh/m² a year on the ground	{} h slunečního svitu, {} kWh/m² ročně na zemi

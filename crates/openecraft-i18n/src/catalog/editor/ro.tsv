@@ -1154,9 +1154,11 @@ Everything solid	Totul opac
 Example projects	Proiecte exemplu
 Example: {}	Exemplu: {}
 Exceptions	Excepții
+Exchange device tags	Schimbă identificatorii dispozitivelor între ei
 Exchange log	Jurnal de schimb
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Schimbați articole cu o bază de date globală de articole (openecraft-parts-server) sau citiți EPLAN Data Portal
 Exchange source and target	Inversează sursa și destinația
+Exchange tags	Schimbă identificatorii
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Schimb cu ERP, PDM, PLM, ECAD, MCAD, achiziții și automate de prelucrare a conductoarelor
 Explain the selected items and how they are connected.	Explică elementele selectate și cum sunt conectate.
 Explain this message of the project check and how to fix it: {}	Explică acest mesaj al verificării proiectului și cum se remediază: {}
@@ -3819,6 +3821,7 @@ Turns forward	Se rotește în sens direct
 Turns in reverse	Se rotește în sens invers
 Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	Întoarce conexiunea firului selectat: sursa sa devine destinația; terminațiile rămân la punctele lor de conexiune
 Twin ferrules where two wires share a connection point	Manșoane duble unde două conductoare împart un punct de conexiune
+Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections	Două dispozitive selectate pe pagină își preiau reciproc identificatorul; fiecare își păstrează funcțiile, articolele, datele și conexiunile
 Two fingers	Două degete
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Două canaturi, fiecare cu balamale pe marginea exterioară; aparatele de pe ușă merg cu canatul de sub mijlocul lor
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Aici trebuie să se întâlnească două fire în unghi drept. Cu conectarea automată activă, punctele de conexiune aflate în fața brațelor sale sunt cablate la el.
@@ -4238,6 +4241,7 @@ x {}, z {}	x {}, z {}
 {} air-termination rods	{} tije de captare
 {} already exists on the project server.	{} există deja pe serverul de proiecte.
 {} and the shipped symbols	{} și simbolurile livrate
+{} and {} exchanged their tags	{} și {} și-au schimbat identificatorii
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} nu sunt fișiere de proiect: plasați un fișier de proiect (.oec, .oecz) pentru a-l deschide; un dosar se deschide cu Fișier › Deschidere
 {} are not projects: drop a project file or folder to open one	{} nu sunt proiecte: plasați un fișier sau un dosar de proiect pentru a-l deschide
 {} at {}, {}	{} la {}, {}
@@ -4311,6 +4315,7 @@ x {}, z {}	x {}, z {}
 {} from {} to {} o'clock: {} lx	{} de la {} la {}: {} lx
 {} function texts copied	{} texte de funcție copiate
 {} generated pages in the project (one whose rule gives something else now is replaced, with the changes on it)	{} pagini generate în proiect (o pagină a cărei regulă dă acum altceva se înlocuiește, cu modificările de pe ea)
+{} gets the tag {}, and the other way round	{} primește identificatorul {} și invers
 {} grants on the project	{} atribuiri pentru proiect
 {} h	{} h
 {} h of sunshine, {} kWh/m² a year on the ground	{} h de strălucire a soarelui, {} kWh/m² pe an la sol

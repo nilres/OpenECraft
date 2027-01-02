@@ -4562,6 +4562,7 @@ yellow	keltainen
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	{} ei ole lähetettävissä: projekti ei pidä sitä omassa tiedostossaan (sen avain tai tiedostonimi ei ole yksilöllinen)
 {} cannot be taken: another library item of the project has this key and is kept (take that item's row too, or rename it first)	Kohdetta {} ei voi ottaa käyttöön: projektin toisella kirjastokohteella on tämä avain ja se säilytetään (ota myös kyseisen kohteen rivi tai nimeä se ensin uudelleen)
 {} cannot be the name of a branch: no spaces, no ~ ^ : ? * [ \\, no .. and no - at the start	{} ei voi olla haaran nimi: ei välilyöntejä, ei merkkejä ~ ^ : ? * [ \\, ei .. eikä - alussa
+{} cannot exchange its tag with itself	{} ei voi vaihtaa tunnusta itsensä kanssa
 {} cards were found by their ID although their device tag changed	{} korttia löytyi ID:nsä perusteella, vaikka niiden laitetunnus oli muuttunut
 {} changed since the merge stopped, and finishing it here would lose that: finish the merge with git	{} on muuttunut yhdistämisen pysähtymisen jälkeen, ja sen viimeisteleminen täällä kadottaisi muutoksen: viimeistele yhdistäminen gitillä
 {} changed since the repair was planned: plan it again	{} on muuttunut korjauksen suunnittelun jälkeen: suunnittele se uudelleen
@@ -4640,6 +4641,7 @@ yellow	keltainen
 {} is a built-in scheme	{} on sisäinen skeema
 {} is a busbar machine and makes no sheets	{} on kiskontyöstökone eikä valmista levyjä
 {} is a cable or a harness and cannot be merged with a device	{} on kaapeli tai johtosarja eikä sitä voi yhdistää laitteeseen
+{} is a cable or a harness and cannot exchange its tag with a device	{} on kaapeli tai johtosarja eikä voi vaihtaa tunnusta laitteen kanssa
 {} is a colour code of IEC 60757	{} on IEC 60757:n värikoodi
 {} is a further placement of a function with another device tag	{} on lisäsijoitus toiminnolle, jolla on toinen laitetunnus
 {} is a further placement of a placement, not of a function	{} on sijoituksen lisäsijoitus, ei toiminnon

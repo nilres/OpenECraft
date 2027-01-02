@@ -1123,9 +1123,11 @@ Everything solid	全部不透明
 Example projects	示例项目
 Example: {}	示例：{}
 Exceptions	例外
+Exchange device tags	交换设备标识符
 Exchange log	交换日志
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	与全局部件数据库 (openecraft-parts-server) 交换部件，或读取 EPLAN Data Portal
 Exchange source and target	交换来源和目标
+Exchange tags	交换标识符
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	与 ERP、PDM、PLM、ECAD、MCAD、采购和导线加工机交换数据
 Explain the selected items and how they are connected.	请解释所选对象以及它们如何连接。
 Explain this message of the project check and how to fix it: {}	请解释项目检查的这条消息以及如何修复：{}
@@ -3705,6 +3707,7 @@ Turns forward	正在正转
 Turns in reverse	正在反转
 Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	反转所选导线的连接：其来源变为目标；端接保留在其连接点上
 Twin ferrules where two wires share a connection point	两根导线共用一个连接点时使用双线管型端子
+Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections	页面上选中的两个设备互换标识符；各自保留其功能、部件、数据和连接
 Two fingers	双指
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	两扇门扇，各自在外侧边缘铰接；门上的设备随其中心下方的门扇一起转动
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	此处必须有两条连接线直角相交。开启自动连接时，正对其分支的连接点会接到它上。
@@ -4111,6 +4114,7 @@ x {}, z {}	x {}, z {}
 {} air-termination rods	{} 根接闪杆
 {} already exists on the project server.	{} 已存在于项目服务器上。
 {} and the shipped symbols	{} 和随附的符号
+{} and {} exchanged their tags	{} 和 {} 已交换标识符
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} 都不是项目文件：拖放项目文件 (.oec, .oecz) 即可打开，文件夹请通过文件 › 打开来打开
 {} are not projects: drop a project file or folder to open one	{} 都不是项目：拖放项目文件或文件夹即可打开
 {} at {}, {}	{} 于 {}，{}
@@ -4182,6 +4186,7 @@ x {}, z {}	x {}, z {}
 {} from {} to {} o'clock: {} lx	{}，{} 点到 {} 点：{} lx
 {} function texts copied	已复制 {} 个功能文本
 {} generated pages in the project (one whose rule gives something else now is replaced, with the changes on it)	项目中有 {} 个生成的页（规则结果已改变的页将连同对其所做的更改一起被替换）
+{} gets the tag {}, and the other way round	{} 获得标识符 {}，另一个则相反
 {} grants on the project	项目上的 {} 项授权
 {} h	{} h
 {} h of sunshine, {} kWh/m² a year on the ground	日照 {} h，地面全年 {} kWh/m²
