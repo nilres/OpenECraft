@@ -202,6 +202,7 @@ impl App {
         self.import_kept_window(ctx);
         self.drawing_insert_ask(ctx);
         self.page_move_window(ctx);
+        self.adapt_pages_window(ctx);
         self.pick_folder_window(ctx);
         self.remove_layout_window(ctx);
         self.export_form_window(ctx);
@@ -874,6 +875,7 @@ impl App {
         if self.parts_ui.selector_open() {
             if let Some(c) = self.parts_ui.selector(ctx, &self.parts_db, &self.session.prj) {
                 let done = match (&c.terminals, &c.replace) {
+                    _ if c.area.is_some() => c.area.map_or(Ok(()), |(id, designations)| set_area_part(&mut self.session, &self.parts_db, &c.tag, id, &c.number, designations)),
                     (Some(t), _) => set_terminal_part(&mut self.session, &self.parts_db, &c.tag, t.ids.as_deref(), Some(&c.number)).map(|note| {
                         if let Some(note) = note {
                             self.notify_warning(ctx, note);

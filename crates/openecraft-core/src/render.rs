@@ -363,6 +363,9 @@ fn draw_sheet_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): 
         d.item(Some(cd.id));
         let ink = if opts.selected.contains(&cd.id) { Ink::Selected } else { Ink::Line };
         draw_cable_def(d, prj, page, cd, ink);
+        if !opts.hide_cross_references {
+            draw_cable_references(d, prj, idx, page_i, cd);
+        }
     }
     // A point placed for a number shows as the number of its wire.
     for cd in page.conn_defs.iter().filter(|c| !c.hidden && c.planned().is_none()) {
@@ -422,6 +425,9 @@ fn draw_shown_text(d: &mut dyn Draw, t: &TextItem, shown: &str, ink: Ink) {
     if openecraft_parts::api::is_web_link(&t.link) {
         let b = text::bounds(t, shown);
         d.link_url(b.min, b.max, &t.link);
+    } else if let Some(name) = openecraft_parts::collected_name(&t.link) {
+        let b = text::bounds(t, shown);
+        d.link_document(b.min, b.max, name);
     }
 }
 
@@ -814,9 +820,20 @@ fn draw_cable_def(d: &mut dyn Draw, prj: &Project, page: &Page, cd: &CableDef, i
         d.poly(&shield, true, SYMBOL_W * 0.7, ink, false);
     }
     let text_ink = if ink == Ink::Line { Ink::CrossRef } else { ink };
-    for (t, q, size, anchor) in cable_def_texts(prj, page, cd) {
+    for (t, q, size, anchor) in cable_def_texts(prj, page, cd).into_iter().chain(shield_name_text(cd)) {
         d.text(q, &t, size, anchor, VAnchor::Middle, text_ink);
     }
+}
+
+/// The name of the shield drawn at the line `cd`, before its start: the label of the cable is at its end.
+fn shield_name_text(cd: &CableDef) -> Option<(String, P, f32, Anchor)> {
+    let v = cd.b - cd.a;
+    if !cd.shield || cd.shield_name.is_empty() || v.len() < 0.1 {
+        return None;
+    }
+    let u = v * (1.0 / v.len());
+    let (gap, anchor) = if u.x.abs() < u.y.abs() { (2.0, Anchor::Center) } else { (1.2, if u.x >= 0.0 { Anchor::Right } else { Anchor::Left }) };
+    Some((cd.shield_name.clone(), cd.a - u * gap, SMALL_SIZE, anchor))
 }
 
 fn cable_def_texts(prj: &Project, page: &Page, cd: &CableDef) -> Vec<(String, P, f32, Anchor)> {
@@ -845,23 +862,58 @@ pub fn cable_def_text_field(prj: &Project, page: &Page, cd: &CableDef) -> Option
     let (_, at, size, anchor) = texts.first()?;
     let base = readability::baseline_of(*at, &TextStyle::plain(*size, *anchor, VAnchor::Middle)).0;
     let mut area = R::nothing();
-    cable_def_text_bounds(prj, page, cd).into_iter().for_each(|r| area.union(r));
+    texts.iter().for_each(|t| area.union(cable_def_text_area(t)));
     Some((texts.into_iter().map(|t| t.0).collect::<Vec<_>>().join("\n"), area, base))
 }
 
-/// The same label positions used by the canvas and exports, for picking a cable.
+/// The cross references of a cable definition line to the other lines of its cable, beyond its label
+/// ([`references::cable_lines`]): below it, above it for a line drawn upwards. The label keeps its place.
+fn cable_references(prj: &Project, idx: &Index, page_i: usize, cd: &CableDef) -> Vec<(references::Reference, P, Anchor)> {
+    let refs = references::cable_lines(prj, idx, page_i, cd);
+    if refs.is_empty() {
+        return Vec::new();
+    }
+    let texts = cable_def_texts(prj, &prj.pages[page_i], cd);
+    let v = cd.b - cd.a;
+    let up = v.y < 0.0 && v.x.abs() < v.y.abs();
+    let Some((_, q, _, anchor)) = (if up { texts.first() } else { texts.last() }) else { return Vec::new() };
+    let step = if up { -3.0 } else { 3.0 };
+    refs.into_iter().enumerate().map(|(i, r)| (r, *q + p(0.0, step * (i + 1) as f32), *anchor)).collect()
+}
+
+fn draw_cable_references(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: usize, cd: &CableDef) {
+    for (r, q, anchor) in cable_references(prj, idx, page_i, cd) {
+        d.text(q, &r.text, SMALL_SIZE, anchor, VAnchor::Middle, Ink::CrossRef);
+        if let Some(page) = r.page {
+            d.link_symbol(r.sym_id);
+            link_text(d, q, &r.text, SMALL_SIZE, anchor, page);
+        }
+    }
+}
+
+/// The cross references the cable definition line `cd` draws: their areas, the pages and the lines they lead to.
+pub fn cable_reference_targets(prj: &Project, idx: &Index, page_i: usize, cd: &CableDef) -> Vec<(R, usize, u64)> {
+    let mut links = Links::default();
+    draw_cable_references(&mut links, prj, idx, page_i, cd);
+    links.found
+}
+
+/// The same label positions used by the canvas and exports, for picking a cable; last the name of its drawn shield.
 pub fn cable_def_text_bounds(prj: &Project, page: &Page, cd: &CableDef) -> Vec<R> {
-    cable_def_texts(prj, page, cd).into_iter().map(|(text, q, size, anchor)| {
-        let width = text_width(&text, size).max(size);
-        let x = match anchor { Anchor::Left => q.x, Anchor::Center => q.x - width / 2.0, Anchor::Right => q.x - width };
-        R::from_points(p(x, q.y - size * 0.6), p(x + width, q.y + size * 0.6))
-    }).collect()
+    cable_def_texts(prj, page, cd).iter().chain(&shield_name_text(cd)).map(cable_def_text_area).collect()
+}
+
+fn cable_def_text_area((text, q, size, anchor): &(String, P, f32, Anchor)) -> R {
+    let width = text_width(text, *size).max(*size);
+    let x = match anchor { Anchor::Left => q.x, Anchor::Center => q.x - width / 2.0, Anchor::Right => q.x - width };
+    R::from_points(p(x, q.y - size * 0.6), p(x + width, q.y + size * 0.6))
 }
 
 /// The symbol with the tag `tag` and the texts of its function, as its fields show them.
 fn with_function_texts(prj: &Project, s: &SymbolInst, tag: String) -> SymbolInst {
     let f = prj.function_of(s);
-    SymbolInst { tag, label: f.label.clone(), function_text: prj.languages.shown(&f.function_text), ..s.clone() }
+    let opened = if s.is_piece() { f.opened } else { s.opened };
+    SymbolInst { tag, label: f.label.clone(), function_text: prj.languages.shown(&f.function_text), opened, ..s.clone() }
 }
 
 /// A symbol of a page with its fields, references (`xrefs`) and annotations.
@@ -901,6 +953,25 @@ fn draw_page_symbol(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: usize,
     d.end_symbol();
 }
 
+/// Keeps the links of a drawing with the object each leads to, nothing else.
+#[derive(Default)]
+struct Links {
+    found: Vec<(R, usize, u64)>,
+    next: u64,
+}
+impl Draw for Links {
+    fn line(&mut self, _: P, _: P, _: f32, _: Ink, _: bool) {}
+    fn poly(&mut self, _: &[P], _: bool, _: f32, _: Ink, _: bool) {}
+    fn circle(&mut self, _: P, _: f32, _: f32, _: Ink, _: bool) {}
+    fn text(&mut self, _: P, _: &str, _: f32, _: Anchor, _: VAnchor, _: Ink) {}
+    fn link(&mut self, min: P, max: P, page: usize) {
+        self.found.push((R::from_points(min, max), page, std::mem::take(&mut self.next)));
+    }
+    fn link_symbol(&mut self, id: u64) {
+        self.next = id;
+    }
+}
+
 /// The cross references a symbol of a page draws: their areas and the pages they lead to.
 pub fn symbol_links(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, s: &SymbolInst) -> Vec<(R, usize)> {
     symbol_targets(prj, idx, page_i, def, s).into_iter().map(|(area, page, _)| (area, page)).collect()
@@ -908,23 +979,6 @@ pub fn symbol_links(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, 
 
 /// [`symbol_links`] with the symbol each leads to (0: only the page is known).
 pub fn symbol_targets(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, s: &SymbolInst) -> Vec<(R, usize, u64)> {
-    #[derive(Default)]
-    struct Links {
-        found: Vec<(R, usize, u64)>,
-        next: u64,
-    }
-    impl Draw for Links {
-        fn line(&mut self, _: P, _: P, _: f32, _: Ink, _: bool) {}
-        fn poly(&mut self, _: &[P], _: bool, _: f32, _: Ink, _: bool) {}
-        fn circle(&mut self, _: P, _: f32, _: f32, _: Ink, _: bool) {}
-        fn text(&mut self, _: P, _: &str, _: f32, _: Anchor, _: VAnchor, _: Ink) {}
-        fn link(&mut self, min: P, max: P, page: usize) {
-            self.found.push((R::from_points(min, max), page, std::mem::take(&mut self.next)));
-        }
-        fn link_symbol(&mut self, id: u64) {
-            self.next = id;
-        }
-    }
     let page = &prj.pages[page_i];
     let structured = !structure::page_structure(page).is_empty() || structure::has_givers(page);
     let mut links = Links::default();
@@ -980,6 +1034,15 @@ fn draw_symbol_resolved(d: &mut dyn Draw, def: &SymbolDef, s: &SymbolInst, ink: 
         potential::draw_label(d, place, s, ink);
     } else if !labels {
         interruption::draw_label(d, def, s, ink);
+    }
+    // A terminal drawn open: a cross between its sides.
+    if s.opened && def.func == Func::Terminal && def.pins.len() > 1 {
+        let ends = [&def.pins[0], &def.pins[def.pins.len() - 1]].map(|q| q.pos);
+        let c = p((ends[0].x + ends[1].x) / 2.0, (ends[0].y + ends[1].y) / 2.0);
+        for (dx, dy) in [(1.5, 1.5), (1.5, -1.5)] {
+            let at = |k: f32| s.pos + p(c.x + k * dx, c.y + k * dy).transform(s.rot, s.mirror);
+            d.line(at(-1.0), at(1.0), SYMBOL_W * 1.5, ink, true);
+        }
     }
 }
 
@@ -3746,10 +3809,11 @@ fn draw_enclosure_tagged(
             labels.push(item_labels::draw(d, &l, ink));
         }
     }
-    // Cutouts of door devices and accessories (dashed: under the item)
+    // Cutouts of door devices and accessories (dashed: under the item), also those the
+    // machine does not make: this is the drawing they are made from by hand.
     {
         let under = |o: &crate::production::Opening| e.item(o.item).map(|i| matches!(i.kind, ItemKind::Device | ItemKind::Accessory)).unwrap_or(false);
-        for o in crate::production::openings(e, parts, face).iter().filter(|o| under(o)) {
+        for o in crate::production::all_openings(e, parts, face).iter().filter(|o| under(o)) {
             let c = tf(o.center.x, o.center.y);
             if o.round {
                 d.circle(c, o.w / 2.0 * k, 0.15, Ink::Frame, false);
@@ -3763,7 +3827,7 @@ fn draw_enclosure_tagged(
     }
     // Drilling pattern (holes hidden under other devices and the labels of ducts are
     // left out); weld studs as a filled dot.
-    for h in crate::production::holes_on(e, parts, face) {
+    for h in crate::production::fixing_points(e, parts, face) {
         let c = tf(h.pos.x, h.pos.y);
         let covered = !tags.hide_devices && e.items.iter().any(|i| i.kind == ItemKind::Device && i.face == face && i.id != h.item && i.rect().contains(h.pos));
         if covered || labels.iter().any(|r| r.contains(c)) {

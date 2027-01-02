@@ -37,7 +37,7 @@ impl App {
             return String::new();
         }
         let id = if n == self.views.state.focus { self.page_id() } else { self.views.slots.iter().find(|s| s.view == n).map(|s| s.page).or_else(|| self.page_id()) };
-        id.and_then(|id| self.session.prj.pages.iter().find(|p| p.id == id)).map(structure::page_full_name).unwrap_or_default()
+        id.and_then(|id| self.session.prj.pages.iter().find(|p| p.id == id)).map(|pg| self.session.prj.page_full_name(pg)).unwrap_or_default()
     }
 
     /// The id of the page worked in (None without pages).
