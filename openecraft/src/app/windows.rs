@@ -202,6 +202,7 @@ impl App {
         self.import_kept_window(ctx);
         self.drawing_insert_ask(ctx);
         self.page_move_window(ctx);
+        self.copy_between_window(ctx);
         self.adapt_pages_window(ctx);
         self.pick_folder_window(ctx);
         self.remove_layout_window(ctx);
@@ -879,15 +880,16 @@ impl App {
                     d.take_part(&self.session.prj, &self.parts_db, &c.number);
                     return self.small_windows(ctx);
                 }
-                let done = match (&c.terminals, &c.replace) {
+                let done = match (c.place, &c.terminals, &c.replace) {
+                    (Some(at), ..) => openecraft_panes::app::bill_ui::replace_at(&mut self.session, &self.plugins, &self.parts_db, at, &c.number),
                     _ if c.area.is_some() => c.area.map_or(Ok(()), |(id, designations)| set_area_part(&mut self.session, &self.parts_db, &c.tag, id, &c.number, designations)),
-                    (Some(t), _) => set_terminal_part(&mut self.session, &self.parts_db, &c.tag, t.ids.as_deref(), Some(&c.number)).map(|note| {
+                    (None, Some(t), _) => set_terminal_part(&mut self.session, &self.parts_db, &c.tag, t.ids.as_deref(), Some(&c.number)).map(|note| {
                         if let Some(note) = note {
                             self.notify_warning(ctx, note);
                         }
                     }),
-                    (None, Some(old)) => replace_part(&mut self.session, &self.parts_db, &c.tag, old, &c.number),
-                    (None, None) => assign_part(&mut self.session, &self.parts_db, &c.tag, &c.number, &c.accessories),
+                    (None, None, Some(old)) => replace_part(&mut self.session, &self.parts_db, &c.tag, old, &c.number),
+                    (None, None, None) => assign_part(&mut self.session, &self.parts_db, &c.tag, &c.number, &c.accessories),
                 };
                 if let Err(e) = done {
                     self.notify_error(ctx, e);
@@ -905,6 +907,8 @@ impl App {
         self.new_device_window(ctx);
         self.rename_device_window(ctx);
         self.rename_cable_window(ctx);
+        self.cable_generation_window(ctx);
+        self.cable_numbering_window(ctx);
         self.replace_symbol_window(ctx);
         self.format_window(ctx);
         self.released_window(ctx);
