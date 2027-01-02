@@ -191,7 +191,7 @@ pub struct WireUnit {
     /// The connection class and the cable of the first of its wires that has one.
     pub class: String,
     pub cable: String,
-    /// The name of the page of its first wire.
+    /// The full name of the page of its first wire.
     pub page: String,
 }
 
@@ -258,7 +258,7 @@ pub fn wire_units(prj: &Project, an: &Analysis) -> Vec<WireUnit> {
                 cross_section: props.cross_section,
                 class: of(|w| &w.class),
                 cable: of(|w| &w.cable),
-                page: prj.pages[first.0].name.clone(),
+                page: prj.page_full_name(&prj.pages[first.0]),
             }
         })
         .collect();
