@@ -264,7 +264,7 @@ Un niveau groupe selon la structure (`LevelKey::Structure`, en JSON
 objet sous forme de format, `sorts` donnent l'ordre, et chacune des `inputs` est un texte
 qui garde les objets dont l'un de ses formats (`of`) le contient. Le plugin intégré
 `project_views` apporte `devices_by_structure` et `devices_by_type`, pour les pages
-`pages` et `pages_by_structure` (niveaux `section`, `page_tree` et `panel_layout`), le tableau `page_list`, ainsi que `connections` et `cables`. La
+`pages` et `pages_by_structure` (niveaux `section`, `page_tree` et `panel_layout`), le tableau `page_list`, ainsi que `connections` et `cables` (les câbles aussi par `structure` : `cables_by_structure`). La
 racine `wire_unit` liste les unités de numérotation des liaisons, issues de l'analyse ; une unité est
 l'objet `wire:<id>` de son premier fil et ses formats lisent `wire.number`, `wire.points`,
 `wire.name`, `wire.source`, `wire.target` (les appareils de sa première liaison), `wire.potential`, `wire.color`, `wire.cross_section`, `wire.class`, `wire.cable` et `wire.page`. Les vues `messages` (racine `issue` : les messages de la vérification par la catégorie de
@@ -1027,7 +1027,7 @@ perdent la classe et reprennent leurs valeurs du potentiel ou de la valeur par d
 aucune ; un nom inconnu est refusé).
 
 La fonctionnalité `physical_wire_routes` annonce un suivi des conducteurs qui tient compte
-des contacts. `list_connections` comprend `route_traced`, `kind`, `administration`, `part`, `length`, `color_name`, `description` et `wires` (identifiant de page
+des contacts. `list_connections` comprend `route_traced`, `kind`, `administration`, `part`, `length`, `color_name`, `description`, `group` et `wires` (identifiant de page
 natif et identifiant de fil). Chaque liaison a aussi une `key`, ses deux points de
 connexion triés, écrite `<id de symbole>:<broche>-<id de symbole>:<broche>` (indice de
 broche à partir de 0) : échanger les extrémités, renommer ou déplacer la conserve, reconnecter
@@ -1081,7 +1081,8 @@ qu'il porte là où ses fils n'en fixent pas (vide : la couleur que nomme sa dé
 section du câble). `set_core_pairs` dit quels conducteurs sont torsadés entre eux : `pairs` donne l'indice de paire de chaque
 conducteur dans leur ordre (`1 1 2 2`, `-` pour aucun), `size` les groupe (2 pour des paires, 4 pour des quartes étoile ; les
 conducteurs de protection et ceux qui restent ne sont dans aucune). `list_cable_cores` et `list_connections` le donnent comme
-`pair`, et `cable_cores` signale une paire d'un seul conducteur. `unused_cores` liste les conducteurs d'un câble qui ne portent aucune liaison.
+`pair`, et `cable_cores` signale une paire d'un seul conducteur. Un point de définition de liaison demande une paire avec `pair` (`ConnDef.pair`) : `reassign_cores` donne `pair`
+comme `reason` là où aucun conducteur n'en fait partie, et `list_connections` donne ce qui est demandé comme `pair_asked`. `unused_cores` liste les conducteurs d'un câble qui ne portent aucune liaison.
 `select_line` choisit l'article d'un câble dans une liste de présélection (`parts`, dans l'ordre ;
 sans elle les articles de câble ayant au moins la section du câble, la plus proche puis le moins
 de conducteurs d'abord) : le premier ayant assez
@@ -1102,8 +1103,14 @@ touche. Les câbles montrés sur des pages libérées restent (`released`), et l
 d'elles sont seulement comptées (`connections_on_released_pages`).
 `number_cables` donne aux câbles de nouveaux repères dans l'ordre du dessin, par structure et lettres repères
 (`start`, `step`, `keep_existing` : seulement les repères avec un point d'interrogation, `keep_letters` : activé sauf `false`,
-`manual_first`, `by_ends`, `cables`, `dry_run`) ; les câbles des pages libérées gardent le leur (`released`). La vérification `core_count_mismatch` signale un câble dont le nombre de conducteurs
+`manual_first`, `by_ends`, `cables`, `dry_run`) ; les câbles des pages libérées gardent le leur (`released`). `cable_selection` montre et règle la liste de présélection du projet (`list` d'objets avec `part`
+et `max_voltage`, `spares`, `spares_from`), que `select_line` prend aussi ; `select_cable_parts` y choisit les articles
+des câbles générés (`cables`, `manual` : aussi ceux créés à la main, `dry_run`) et nomme dans `not_verified` ce qui n'a
+pas été comparé faute de données. Un câble avec `manual_part` (`set_cable`) reste tel quel. `generate_lines` numérote et
+choisit dans la même étape avec `number` et `select`. La vérification `core_count_mismatch` signale un câble dont le nombre de conducteurs
 diffère des conducteurs que nomme son article.
+`cable_length_unit` (`unit` : `m` ou `ft`) affiche et définit l'unité des longueurs dans la fenêtre *Câbles* et les rapports de câbles ; les commandes prennent et donnent des mètres.
+`voltage` de `add_cable` et `set_cable` est la tension assignée d'un câble ; `list_cable_voltages` la compare aux potentiels de ses liaisons (`status` : `pass`, `fail`, `not_verified`), comme la vérification `cable_voltage`.
 Une ligne regroupe un milieu (`media` de `add_cable` et `set_cable` : `cable`, `conduit`, `pipe`, `hose` ou
 `busbar`). Les conducteurs d'une tuyauterie ou d'une ligne de flexibles portent des flexibles, par la `key` de
 `list_hoses`, et refusent une liaison électrique, comme un câble refuse un flexible ; un flexible porté par un
@@ -1974,7 +1981,7 @@ La commande `field_edit_segment` (plugin `field` ; `segment` et, en option, `a`,
 du projet (articles, symboles, cartouches, cadres, macros, schémas de rapports et les autres
 types qu'un dossier de projet écrit comme fichiers de `library/`), chacun avec `standard`
 (`general`, ou la norme du projet qui le contient), `kind`, `key`,
-`id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `workflow_bundle`, `macro_update_scheme`, `member_numbering` ; un autre
+`id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `workflow_bundle`, `macro_update_scheme`, `member_numbering`, `designation_scheme`, `parts_import_scheme` ; un autre
 nom est une erreur qui les énumère.
 
 `pin_library_revision` (`kind`, `key` ; `unpin` le retire) épingle un élément de bibliothèque à
@@ -2129,7 +2136,7 @@ Le volet Propriétés, les valeurs de la base de propriétés et les propriété
 
 ### Types de page
 
-Chaque page a un type de page, un élément de bibliothèque (type `page_type`) qui décide du comportement de la page : `list_page_types` liste les types intégrés (un par genre de page : `schematic`, `cover`, `report`, `mounting`, `drilling`, `overview`, `graphic`, `document`, `installation_plan`, `model_view`) et ceux du projet avec `key`, `name`, `base`, `flags` (`analysed`, `autoconnect`, `report`, `graphic`, `planning`, `topology`), `origin` et `document_kind`. `define_page_type` (`key`, `name`, `base`, `flags`, `remove`) ajoute ou modifie un type du projet basé sur un type intégré (un nouveau type commence avec les indicateurs de sa base ; un type portant la clé d'un type intégré prend sa place ; une modification que les pages du type ne pourraient pas prendre est refusée) ; `set_page_type` (`page`, `type`) donne à une page un type basé sur le type intégré de son genre et refuse un type graphique pour une page avec des fonctions. La liste des réseaux, l'index des appareils, les références croisées et la numérotation ne prennent que les pages d'un type `analysed` ; sur les autres pages de schéma et de vue d'ensemble, seuls les symboles unifilaires et de vue d'ensemble appartiennent à leurs appareils. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
+Chaque page a un type de page, un élément de bibliothèque (type `page_type`) qui décide du comportement de la page : `list_page_types` liste les types intégrés (un par genre de page : `schematic`, `cover`, `report`, `mounting`, `drilling`, `overview`, `graphic`, `document`, `installation_plan`, `model_view`) et ceux du projet avec `key`, `name`, `base`, `flags` (`analysed`, `autoconnect`, `report`, `graphic`, `planning`, `topology`), `origin` et `document_kind`. `define_page_type` (`key`, `name`, `base`, `flags`, `remove`) ajoute ou modifie un type du projet basé sur un type intégré (un nouveau type commence avec les indicateurs de sa base ; un type portant la clé d'un type intégré prend sa place ; une modification que les pages du type ne pourraient pas prendre est refusée) ; `set_page_type` (`page`, `type`) donne à une page un type basé sur le type intégré de son genre et refuse un type graphique pour une page avec des fonctions. `set_page_template_type` (`name`, `type`) fait de même pour un modèle de page du projet, dont les pages reçoivent alors le type ; `list_page_templates` et `list_pages` donnent le `type`, `list_pages` aussi `analysed` (si la page est analysée). `set_page_tree` accepte `page_type` comme niveau. La liste des réseaux, l'index des appareils, les références croisées et la numérotation ne prennent que les pages d'un type `analysed` ; sur les autres pages de schéma et de vue d'ensemble, seuls les symboles unifilaires et de vue d'ensemble appartiennent à leurs appareils. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
 
 ### Connexions et réseaux dans les requêtes
 

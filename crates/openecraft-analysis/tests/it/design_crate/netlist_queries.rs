@@ -496,9 +496,16 @@ fn a_jumper_on_an_upper_level_of_a_block_joins_as_in_a_whole_build() {
     prj.pages[last].symbols[0].label = "B".into();
     assert_same(&prj, &mut q, "the bottom terminal renamed");
     assert_eq!(q.scanned(), 4, "its page and the page standing on its block, not every page");
-    prj.pages[last].symbols.clear();
+    // Kept on no page (roadmap F08.10) it still names the block, and no longer once it is deleted.
+    let bottom = prj.pages[last].symbols.remove(0);
+    let id = bottom.id;
+    prj.keep_unplaced(bottom, 0);
+    assert_same(&prj, &mut q, "the bottom terminal on no page");
+    let (nl, _, _) = queried(&mut q, &prj);
+    assert_eq!(node(&prj, &nl, "1+"), node(&prj, &nl, "PE"), "the jumper joins 1+ and PE without 1 on a page");
+    prj.take_unplaced(id);
     assert_same(&prj, &mut q, "the bottom terminal deleted");
-    assert_eq!(q.scanned(), 4, "its page and the page standing on its block, not every page");
+    assert_eq!(q.scanned(), 2, "the page standing on its block, not every page");
     assert_eq!(q.entries(), fresh_entries(&prj));
 }
 
@@ -1827,4 +1834,33 @@ fn the_points_of_a_busbar_are_one_potential_with_a_connection_each() {
     prj.pages[0].symbols.iter_mut().filter(|s| s.id == first).for_each(|s| s.set_tag(String::new()));
     let nl = Netlist::build(&prj, true);
     assert_ne!(nl.pin_net[&(first, 0)], nl.pin_net[&(second, 0)]);
+}
+
+/// Which nets have a number for each wire follows the device of a group by wire, its project and the group itself.
+#[test]
+fn the_connections_follow_what_a_group_by_wire_takes() {
+    use openecraft_core::model::designation_schemes::{Extent, GroupBy, GroupDevice, NumberGroup};
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.set_id("one".into());
+    prj.sync_device_ids();
+    let mut q = NetQueries::default();
+    assert_same(&prj, &mut q, "before");
+    let device = Some(GroupDevice::of(&prj, "-Q1").unwrap());
+    type Edit = Box<dyn Fn(&mut Project)>;
+    let edits: [(&str, Edit); 5] = [
+        ("a group", Box::new(move |prj| prj.wire_numbering.groups = vec![NumberGroup { by: GroupBy::Device, device: device.clone(), extent: Extent::Wire, prefix: "G".into(), ..Default::default() }])),
+        ("numbered", Box::new(|prj| {
+            let (open, bridged) = (Netlist::build(prj, false), Netlist::build(prj, true));
+            openecraft_core::wirenum::renumber(prj, &open, &bridged, true);
+        })),
+        ("renamed", Box::new(|prj| openecraft_core::ops::rename_device(prj, "-Q1", "-Q9"))),
+        ("everything", Box::new(|prj| prj.wire_numbering.groups[0].by = GroupBy::General)),
+        ("no group", Box::new(|prj| prj.wire_numbering.groups.clear())),
+    ];
+    for (what, edit) in edits {
+        let mut after = prj.clone();
+        edit(&mut after);
+        becomes_same(&mut prj, after, &mut q, what);
+        assert_eq!(q.entries(), fresh_entries(&prj), "{what}");
+    }
 }

@@ -8,7 +8,7 @@ use openecraft_core::geom::{p, P};
 use openecraft_core::parts::{self, PartsDb};
 use openecraft_core::potentials::PotentialKind;
 use openecraft_core::model::wiring_rules::{Shape, WiringRule, WiringRules};
-use openecraft_core::model::{JumpStyle, JumpWire, Project, SourceBy, TeeStyle, Wire, WireSettings};
+use openecraft_core::model::{CableLengthUnit, CoreColors, JumpStyle, JumpWire, Project, SourceBy, TeeStyle, Wire, WireSettings};
 use openecraft_core::render::jumps;
 use openecraft_ui::icons::{self, Icon};
 
@@ -77,6 +77,20 @@ pub fn source_by_title(s: SourceBy) -> &'static str {
     match s {
         SourceBy::Placement => tr("By placement: the end placed first"),
         SourceBy::TagOrder => tr("By tag order: the end whose device tag comes first"),
+    }
+}
+
+pub fn cable_length_unit_title(u: CableLengthUnit) -> &'static str {
+    match u {
+        CableLengthUnit::Metre => tr("Metres (m)"),
+        CableLengthUnit::Foot => tr("Feet (ft)"),
+    }
+}
+
+pub fn core_colors_title(c: CoreColors) -> &'static str {
+    match c {
+        CoreColors::Cable => tr("By cable: the colour of the core"),
+        CoreColors::Potential => tr("By potential: as wires of no cable"),
     }
 }
 

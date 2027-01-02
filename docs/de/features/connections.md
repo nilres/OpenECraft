@@ -32,6 +32,9 @@ Schutzleitern und PE in anderen Farben, manuelle Werte, die von der Definition a
 und Potenziale ohne Definition. *Ansicht › Aderfarben* (mit dem Projekt gespeichert)
 zeichnet die Leitungen im Schaltplan und im PDF- / SVG-Export in ihrer Farbe;
 zweifarbige Leitungen wie GNYE werden gestrichelt in ihrer zweiten Farbe gezeichnet.
+Die Adern von Kabeln werden in der Farbe der Ader gezeichnet. *Farbe der Adern von Kabeln* in *Verbindungen › Leitungskreuzungen…*
+(`set_wire_colors --cores potential`) zeichnet sie stattdessen in der Farbe ihres Potentials; eine am Draht selbst gesetzte
+Farbe gewinnt, und Auswertungen behalten die Farbe der Ader.
 *Farbcodes des Projekts* (im selben Fenster oder `set_wire_color_code`) ergänzen die Codes
 der IEC 60757, jeder mit seinem Namen und der Farbe, in der er gezeichnet wird, etwa
 `LBU` hellblau für den Neutralleiter und `DBU` dunkelblau für DC-Steuerstromkreise; sie
@@ -146,6 +149,23 @@ platziert sie wieder automatisch. Berichte Kabelübersicht und
 Kabelplan, Kabel in der Stückliste nach Länge, Prüfungen auf unbekannte Kabel, Adern, die
 doppelt verwendet werden oder nicht im Kabel sind.
 
+*Einheit der Kabellängen* in *Verbindungen › Leitungskreuzungen…* (`cable_length_unit --unit ft`) gibt die Längen
+im Fenster *Kabel*, in der Kabelübersicht, im Kabelanschlussplan, in den Kabelsummen und in der
+Kabeldimensionierung in Fuß statt in Metern an. Die Kabel behalten ihre Längen, gespeichert in Metern; ein
+Auswertungsformular findet die Längenspalte in beiden Einheiten. Die Stückliste, die Tabellen, eigene
+Auswertungsdefinitionen und die Befehle bleiben bei Metern.
+
+Die *Bemessungsspannung* eines Kabels ist die seines Artikels oder die im Fenster *Kabel* eingetragene (`set_cable --voltage "300/500 V"`);
+von zwei Werten zählt der zwischen den Leitern. Die Wahl eines anderen Artikels, der eine Spannung nennt, löscht den Eintrag. Die Prüfung
+*Bemessungsspannung der Kabel* und der Kabelnavigator vergleichen sie mit den Spannungen der Potenziale, die das Kabel führt: eine
+höhere ist ein Fehler. Fehlende Daten gelten nie als gut: ohne Bemessungsspannung, mit einer Verbindung, deren Potenzial
+keine nennt, oder mit mehreren Phasen von 230 V, zwischen denen 400 V liegen können, lautet die Antwort nicht geprüft.
+`list_cable_voltages` listet den Vergleich.
+
+Das Filterfeld des Kabel-Navigators behält die Kabel, deren Kennzeichen, Typ, Artikel oder
+Beschreibung den Text enthält. *Ansicht wählen* im Bereichsmenü (`⋯`) bietet *Kabel nach Struktur*,
+*Kabel nach Typ* und *Kabel nach Artikel* an; dieselben Ansichten zeigt `run_view`, mit dem Text als Eingabe `text`.
+
 Bei einem Kabel mit Artikel vergleicht der Kabelnavigator die Adern mit denen, die der Artikel nennt: Eine Ader mit dem
 Vermerk *nicht im Artikel* hat der Artikel nicht, und eine Zeile unter den Adern nennt die des Artikels, die dem Kabel
 fehlen. Ist der Artikel unbekannt oder nennt er keine Adern, sagt die Zeile, dass nichts geprüft wurde. `list_cable_cores`
@@ -194,6 +214,17 @@ Fragezeichen im Kennzeichen (`-W?`). Jedes Kabel behält seine Buchstaben, solan
 *Kennbuchstaben jedes Kabels behalten* an ist. Die Kabel freigegebener Seiten behalten ihre Kennzeichen und
 werden genannt.
 
+**Kabelartikel wählen…** in *Verbindungen › Kabel* gibt den erzeugten Kabeln (oder allen) einen
+Artikel: den ersten der Vorauswahlliste mit genug Adern für die Verbindungen und die Reserveadern.
+Ein Schutzleiter braucht eine grün-gelbe Ader, und kein anderer Leiter kommt auf eine solche. Ein
+Artikel ist nie dünner als das geplante Kabel und nie für eine niedrigere Spannung, als seine
+Potenziale angeben; von mehreren Spannungen wird die niedrigste genommen, die reicht. Was wegen
+fehlender Daten nicht verglichen werden kann, steht unter *Nicht nachgewiesen*. Die Liste, die
+Reserveadern und die Spannung jedes Eintrags gehören zum Projekt; ohne Liste kommt jeder Kabelartikel
+in Frage. *Artikel nur von Hand wählen* im Kabel-Navigator nimmt ein Kabel von der Auswahl aus.
+*Kabel erzeugen…* kann die Kabel im selben Schritt nummerieren und ihre Artikel wählen.
+Kabel freigegebener Seiten behalten ihren Artikel und werden genannt.
+
 **Adern neu zuordnen** im Kontextmenü eines Kabels im Kabel-Navigator legt seine Verbindungen auf
 passende Adern: einen Schutzleiter auf eine Schutzleiterader, einen Schirm auf einen Schirm und eine
 Verbindung, deren Leitung oder Potenzial einen Querschnitt oder deren Leitung eine Farbe angibt, nur
@@ -201,6 +232,10 @@ auf eine Ader, die das auch angibt. Eine Ader ohne Querschnitt ist keine Antwort
 die einen verlangt. Passende Verbindungen bleiben; *Alle Adern neu zuordnen* nimmt sie neu in der
 Reihenfolge der Zeichnung. Wozu keine Ader passt, bleibt, wo es ist, und wird genannt. Reserveadern
 bleiben frei.
+
+*Aderpaar* in den Eigenschaften eines Verbindungsdefinitionspunkts (`pair` seiner Befehle) nennt das Paar, zu dem seine Verbindung gehört: Adern neu
+zuordnen legt sie nur auf eine Ader dieses Paars, und `cable_cores` meldet eine Ader eines anderen Paars. `2`, `2.1` und `2.2` sind ein Paar: Der Teil
+hinter dem Punkt zählt seine Adern. Bleibt das Feld leer, passt jede Ader.
 
 **Leiter durch einen Stromwandler**: Mit *Der Leiter läuft durch* in den Eigenschaften eines Stromwandlers (`function.conductor_passes`) läuft der Leiter
 seiner Primärseite in einem Stück durch ihn, wie bei einem Aufsteck- oder Schienenstromwandler. Die Verbindung geht dann vom Betriebsmittel davor zum
@@ -234,7 +269,7 @@ gezeichnet und verbindet nichts. Die Prüfung *Bündelanschlüsse* (`bundle_poin
 
 Eine von Hand gezeichnete Linie ohne Artikel nummeriert die Adern ihres neuen Kabels. Mit einem *Standardkabel* unter
 *Verbindungen › Leitungskreuzungen…* (`standard_cable --part GEN.CBL-5G2.5`) erhalten die gekreuzten Verbindungen die
-passenden Adern dieses Kabels mit seinem Querschnitt; das neue Kabel hat nur diese Adern und übernimmt weder den Artikel
+passenden Adern dieses Kabels mit seinem Querschnitt und den verseilten Paaren; das neue Kabel hat nur diese Adern und übernimmt weder den Artikel
 noch seinen Typ. Eine Verbindung, zu der keine Ader passt, erhält keine, und die Prüfung der Definitionslinie nennt sie.
 Über Leitungen eines Kabels gezeichnet, gehört die Linie zu diesem Kabel und gibt dessen freie Adern den anderen
 Verbindungen.
@@ -417,6 +452,10 @@ verwendet, und die Listen lassen die Länge leer. Die Befehle, die Definitionspu
 `update_connections` nehmen `wire_type`, `part` und `length`; `list_connections` und die Auswertungsformate
 `connection.wire_type`, `connection.part` und `connection.length` geben sie aus.
 
+Die **Gruppierung** einer Verbindung ist ein freier Text an ihrem Definitionspunkt, z. B. `Safety`. Eine Gruppe der
+Leitungsnummerierung kann alle Verbindungen mit einem Wert nehmen (siehe Leitungsnummerierung). Dieselben Befehle nehmen
+sie als `group`, und `list_connections` gibt sie aus.
+
 ## Verbindungssymbole: T-Stücke, Ecken, Kreuzungen und Brücken
 
 Drei Betriebsmittel auf einem Potenzial können als A–B und A–C oder als A–B und B–C
@@ -590,6 +629,8 @@ die Verbindungen nach Nummer; *Ansicht wählen* in seinem Menü (`⋯`) gruppier
 Ein Klick wählt eine Verbindung und zeigt sie, Strg fügt weitere hinzu und Umschalt einen Bereich; Nummer, Farbe, Querschnitt, Klasse und Beschreibung über
 der Liste gehören zu den gewählten und werden für alle auf einmal geändert, auf ihren Definitionspunkten; eine Verbindung ohne Punkt
 erhält einen. Ein geleertes Feld entfernt den Wert wieder, sodass Klasse, Potenzial und Projekt gelten. Befehl: `update_connections`.
+Nachdem dort eine Leitungsnummer geändert wurde, bietet der Bereich an, die neue auch den anderen Verbindungen zu geben, die noch die alte haben
+(Befehl `carry_over_wire_number`); Verbindungen auf freigegebenen Seiten und die, die der Filter der Leitungsnummerierung auslässt, behalten ihre.
 **Unplatzierte Verbindungen** verbinden zwei Anschlüsse ohne Zeichnung: *Neue unplatzierte Verbindung* im Bereich oder
 `add_unplaced_connection`. Der Bereich zeigt sie kursiv, und die Listen und Auswertungen enthalten sie. Die später zwischen den zwei Anschlüssen
 gezeichnete Verbindung übernimmt ihre Werte, und die unplatzierte entfällt. *Platzierung löschen* im Menü einer gezeichneten Verbindung entfernt ihre Leitungen und
@@ -633,6 +674,46 @@ erhält ein Schema *Format* mit Platzhaltern (`{page}`, `{column}`, `{row}`,
 Wert des Rests), Zählerstellen und Schrittweite sowie Potenzialarten, die keine Nummer
 erhalten
 (z. B. PE). Befehle: `renumber_devices`, `renumber_pages`, `set_wire_numbering`.
+
+**Filter der Leitungsnummerierung** legen fest, welche Verbindungen eine Nummer erhalten: keine bestimmter
+Potenzialarten, nur die bestimmter Gewerke (Elektrotechnik, Fluidtechnik, Verfahrenstechnik), nur die an einer
+Funktion mit einer der gewählten Funktionsdefinitionen, nur die aus Einzelleitungen, Kabeladern oder Leitungen von
+Kabelbäumen. Eine ausgelassene Verbindung verliert eine automatische Nummer; eine von Hand gesetzte bleibt. *Nummern
+nicht auf den Seiten zeigen* behält die Nummern nur in den Listen; auf einer Leitung platzierte Beschriftungen zeigen
+sie weiterhin. `set_wire_numbering` nimmt `skip_kinds`, `trades`, `functions`, `conductors` und `hidden`.
+
+**Nummerierungsschemata für Leitungen und Betriebsmittel** halten diese Einstellungen unter einem Namen fest: *Schema
+speichern* in der Leitungsnummerierung und in *Betriebsmittelkennzeichen…* speichert, wonach das Projekt jetzt
+nummeriert, und die Liste daneben übernimmt ein Schema. Das Projekt nummeriert nach einer Kopie: Ein später geändertes
+Schema ändert nichts, bis es wieder übernommen wird; vorhandene Nummern und Kennzeichen bleiben bis zum nächsten Lauf.
+Ein Schema enthält die Leitungsnummerierung, die Kennzeichen neuer Betriebsmittel mit ihren Formaten je Kennbuchstabe
+oder beides. Das Fenster *Schemata* bearbeitet, kopiert, exportiert und importiert Schemata; ein in ein anderes Projekt
+importiertes Schema nummeriert genauso. Sie sind Bibliothekselemente: Eine Norm des Projekts kann sie mitbringen. Ein
+Schema kann auch nur einen Filter enthalten: Neben *Leitungen nummerieren* gewählt (`renumber_wires --filter Control`),
+begrenzt er diesen Lauf, und alle anderen Verbindungen behalten ihre Nummern. Befehle: `list_designation_schemes`, `set_designation_scheme`, `use_designation_scheme`, `export_designation_scheme`,
+`import_designation_scheme`.
+
+**Gruppen der Leitungsnummerierung** nummerieren manche Verbindungen auf ihre eigene Weise. Sie stehen in einer
+Reihenfolge: Die erste Gruppe, die eine Verbindung nimmt, nummeriert sie, keine spätere tut es, und die Einstellungen der
+Nummerierung nummerieren den Rest. Eine Gruppe nimmt alle Verbindungen, die an SPS-Anschlüssen, die an einem
+Betriebsmittel oder die mit einem Wert der Gruppierung, jeweils begrenzt durch den Filter der Nummerierung und einen
+eigenen Filter. Sie hat ihre eigene Bezeichnung, ihr eigenes Präfix und ihren eigenen Zähler und ihren eigenen Umfang:
+eine Nummer für eine Verbindung, für jede Leitung oder für ein Potenzial. Ein **Unterzähler** zählt hinter der
+Bezeichnung, damit sich Verbindungen mit derselben unterscheiden (`24V.1`, `24V.2`); er beginnt für jedes Potenzial oder
+jede Seite neu oder zählt durch das Projekt. Die Gruppen gehören zu einem Schema: Das Fenster *Schemata* bearbeitet sie,
+und die Leitungsnummerierung nennt die verwendeten.
+
+Eine Gruppe nach Betriebsmittel behält die ID des Betriebsmittels und gilt daher auch nach einer Änderung des
+Kennzeichens. In einem anderen Projekt kann dieselbe ID einem anderen Betriebsmittel gehören: Dort nummeriert die Gruppe
+nichts, bis ihr Betriebsmittel neu gewählt ist, und das Fenster, die Leitungsnummerierung und die Befehle nennen sie
+(`groups_without_device`). Nach dem Kennzeichen suchen die Gruppen nie. *Speichern unter* und neue Projekte aus einer
+Vorlage nehmen sie mit. Auf der Kommandozeile nehmen `set_wire_numbering` und `set_designation_scheme` `groups`, mit dem
+Betriebsmittel nach seinem Kennzeichen:
+
+```json
+[{ "name": "Cards", "by": "plc", "prefix": "D" },
+ { "name": "Supply", "by": "device", "device": "-T1", "extent": "wire", "scheme": "Potential", "sub": { "scope": "potential" } }]
+```
 
 Die Betriebsmittelnummerierung nimmt alle Betriebsmittel, die auf der aktuellen Seite, die auf der Seite
 ausgewählten oder die einer Struktur mit allem darunter (`=A1` nimmt auch die Betriebsmittel von

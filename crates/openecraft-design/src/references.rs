@@ -5,6 +5,7 @@ use crate::model::fluid::Medium;
 use crate::model::{CableDef, ContactImageForm, Project, SymbolInst, DEFAULT_INTERRUPTION_TEXT};
 use crate::netlist::PinRef;
 use crate::representation;
+use openecraft_i18n::{tr, tr_fmt};
 use crate::symbols::{BlockRow, ContactKind, Func, PinKind, Prim, SymbolDef};
 use std::cell::OnceCell;
 
@@ -45,6 +46,65 @@ pub const STAR_PROPERTY: &str = "function.star_source";
 /// Is the interruption point the source of a star? By its own value: a default for all points would leave none to refer to it.
 pub fn star_source(symbol: &SymbolInst) -> bool {
     symbol.is_star_source()
+}
+
+/// Where the interruption points of the project are, by page and place on it, with their id and name
+/// ([`SymbolInst::interruption_key`]).
+fn points(prj: &Project) -> Vec<(usize, usize, u64, String)> {
+    let symbols = prj.symbol_table();
+    let point = |s: &SymbolInst| symbols.get(&s.sym).is_some_and(|d| s.func(&d) == Func::Interruption);
+    let on = |(page, p): (usize, &crate::model::Page)| p.symbols.iter().enumerate().filter(|(_, s)| point(s)).map(|(i, s)| (page, i, s.id, s.interruption_key())).collect::<Vec<_>>();
+    prj.pages.iter().enumerate().flat_map(on).collect()
+}
+
+/// Puts the interruption points `ids`, all of one name, in this order for the pairs, the star and the chain of
+/// [`crate::model::InterruptionMode`], the other points of the name after them in schematic order.
+pub fn set_order(prj: &mut Project, ids: &[u64]) -> Result<(), String> {
+    let all = points(prj);
+    let mut name: Option<&str> = None;
+    for id in ids {
+        let (.., of) = all.iter().find(|(_, _, i, _)| i == id).ok_or_else(|| tr_fmt!("No interruption point with id {}", id))?;
+        if *name.get_or_insert(of) != of {
+            return Err(tr("The interruption points do not have the same name").to_string());
+        }
+    }
+    let Some(name) = name else { return Ok(()) };
+    if ids.iter().collect::<std::collections::HashSet<_>>().len() != ids.len() {
+        return Err(tr("An interruption point is named twice").to_string());
+    }
+    let keys = openecraft_model::sort_key::spread(ids.len());
+    for (page, i, id, _) in all.iter().filter(|(.., of)| of == name) {
+        let key = ids.iter().position(|x| x == id).map_or("", |at| keys[at].as_str());
+        write_key(prj, (*page, *i), key);
+    }
+    Ok(())
+}
+
+/// Takes the order by hand of the interruption points of a name away: schematic order again.
+pub fn clear_order(prj: &mut Project, name: &str) {
+    for (page, i, ..) in points(prj).iter().filter(|(.., of)| of == name) {
+        write_key(prj, (*page, *i), "");
+    }
+}
+
+/// The interruption points among `joined` came to their name as copies or by a new name: where the name has other points
+/// already they stand after the sorted ones, so that the pairs of those stay. A whole order that came along is kept.
+pub fn join_order(prj: &mut Project, joined: &std::collections::BTreeSet<u64>) {
+    if !prj.pages.iter().flat_map(|p| &p.symbols).any(|s| !s.sort_key.is_empty() && joined.contains(&s.id)) {
+        return;
+    }
+    let all = points(prj);
+    let taken: std::collections::HashSet<&str> = all.iter().filter(|(_, _, id, _)| !joined.contains(id)).map(|(.., name)| name.as_str()).collect();
+    for (page, i, _, _) in all.iter().filter(|(_, _, id, name)| joined.contains(id) && taken.contains(name.as_str())) {
+        write_key(prj, (*page, *i), "");
+    }
+}
+
+/// Writes the key of a symbol only when it differs: a page not written stays the one it is.
+fn write_key(prj: &mut Project, (page, i): (usize, usize), key: &str) {
+    if prj.pages[page].symbols[i].sort_key != key {
+        prj.pages[page].symbols[i].sort_key = key.to_string();
+    }
 }
 
 /// Whether a function shows its cross references: `Automatic`, `Never` or `Always`

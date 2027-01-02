@@ -107,6 +107,8 @@ fn rest(prj: &Project) -> Project {
     r.numbering_schemes.clear();
     r.comparison_schemes.clear();
     r.member_numberings.clear();
+    r.designation_schemes.clear();
+    r.parts_import_schemes.clear();
     r.collected_files.clear();
     r.scheme_bundles = Default::default();
     r.component_classes.clear();
@@ -118,7 +120,7 @@ fn rest(prj: &Project) -> Project {
     // The frames give the columns of a cross reference (`frame::reference`).
     r.forms = crate::model::forms::Forms { frames: std::mem::take(&mut r.forms.frames), default_frame: std::mem::take(&mut r.forms.default_frame), ..Default::default() };
     // The standards hold items of the kinds left out here too.
-    r.standards.forget(&["title_block", "report_form", "report_scheme", "report_definition", "numbering_scheme", "comparison_scheme", "workflow_bundle", "check_scheme", "revision_style", "revision_index_scheme", "component_class", "macro_update_scheme", "member_numbering"]);
+    r.standards.forget(&["title_block", "report_form", "report_scheme", "report_definition", "numbering_scheme", "comparison_scheme", "workflow_bundle", "check_scheme", "revision_style", "revision_index_scheme", "component_class", "macro_update_scheme", "member_numbering", "designation_scheme", "parts_import_scheme"]);
     r.report_blocks.clear();
     r.revisions.clear();
     r.review = Default::default();
@@ -569,6 +571,8 @@ fn index_reads_alike(a: &Index, b: &Index) -> bool {
         && a.interruptions.iter().zip(b.interruptions.iter()).all(|((x, a), (y, b))| x == y && same(a, b))
         && a.star_sources.len() == b.star_sources.len()
         && a.star_sources.iter().zip(b.star_sources.iter()).all(|((x, a), (y, b))| x == y && same(a, b))
+        && a.by_hand.len() == b.by_hand.len()
+        && a.by_hand.iter().zip(b.by_hand.iter()).all(|((x, a), (y, b))| x == y && a.len() == b.len() && a.iter().zip(b).all(|((a, k), (b, l))| k == l && (a.page, a.sym_id) == (b.page, b.sym_id)))
 }
 
 /// The project of [`Area::Rest`] as it was compared last, with the `id` of the analysis it was compared for.
