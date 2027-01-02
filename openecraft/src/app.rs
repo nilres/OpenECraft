@@ -209,6 +209,8 @@ pub struct App {
     report_filter: String,
     /// Rename device dialog: old tag and the tag entered.
     rename_device: Option<(String, String)>,
+    /// What does not go together when the dialog merges two devices, and the values chosen.
+    device_merge: openecraft_panes::app::device_merge_ui::MergeConflicts,
     /// The dialog for new devices without a symbol.
     new_device: Option<openecraft_panes::app::drawing_ui::NewDevice>,
     /// The dialog with the function texts of a device.
@@ -807,6 +809,7 @@ impl App {
             unplaced_pane: Default::default(),
             report_filter: String::new(),
             rename_device: None,
+            device_merge: Default::default(),
             new_device: None,
             function_texts: None,
             rename_cable: None,
@@ -1767,6 +1770,7 @@ impl App {
     fn leave_project_state(&mut self) {
         self.drop_waiting();
         self.rename_cable = None;
+        self.device_merge = Default::default();
         self.function_texts = None;
         self.eng.optimize.take_if(|o| o.project.is_none_or(|n| n == self.current));
         self.monitored_ui = Default::default();
@@ -1813,6 +1817,7 @@ impl App {
         openecraft_ui::row_menu::close_all();
         self.drop_waiting();
         self.rename_cable = None;
+        self.device_merge = Default::default();
         self.function_texts = None;
         self.eng.optimize.take_if(|o| o.project.is_none_or(|n| n == self.current));
         self.monitored_ui = Default::default();

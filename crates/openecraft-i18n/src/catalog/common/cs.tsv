@@ -168,6 +168,7 @@ Controller	Řídicí systém
 Cooling	Chlazení
 Copper	Měď
 Copper bars	Měděné přípojnice
+Copy	Kopírovat
 Core	Žíla
 Cores	Žíly
 Corner	Roh
@@ -319,6 +320,7 @@ Function definitions	Definice funkcí
 Function template	Šablona funkce
 Function test	Zkouška funkce
 Function text	Text funkce
+Function texts	Texty funkcí
 Functional safety	Funkční bezpečnost
 Functions	Funkce
 Fuse	Pojistka
@@ -698,11 +700,13 @@ Part numbers	Čísla artiklů
 Part numbers that differ only in case	Čísla artiklů lišící se jen velikostí písmen
 Part picture	Obrázek artiklu
 Part {}	Artikl {}
+Part {} exists already	Artikl {} již existuje
 Partition	Přepážka
 Parts	Artikly
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artikly (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Vyhovuje
 Password	Heslo
+Paste	Vložit ze schránky
 Phase sequence	Sled fází
 Phases	Fáze
 Phone	Telefon

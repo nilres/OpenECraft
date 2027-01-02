@@ -1061,6 +1061,7 @@ Connection definition point: defines number, colour, cross-section and cable cor
 Connection lost: the server does not answer. It is tried again every 15 s; your changes stay here.	Yhteys katkesi: palvelin ei vastaa. Yhteyttä yritetään uudelleen 15 s välein; muutoksesi säilyvät täällä.
 Connection point designations	Liitäntäpisteiden merkinnät
 Connection points 1 and 2 are connected inside	Liitäntäpisteet 1 ja 2 on yhdistetty sisäisesti
+Connection points both have: {}	Molemmissa olevat liitäntäpisteet: {}
 Connection points not on the new symbol, their wires stay open: {}	Liitäntäpisteet, joita uudessa symbolissa ei ole; niiden johtimet jäävät avoimiksi: {}
 Connection points shown	Näytetyt liitäntäpisteet
 Connection to the project server restored	Yhteys projektipalvelimeen palautui
@@ -1124,7 +1125,6 @@ Copies the symbols of the plugins into the project library, where the Insert cen
 Copies the view shown into the project, where the command define_view changes it, and shows the copy	Kopioi näytetyn näkymän projektiin, jossa komento define_view muuttaa sitä, ja näyttää kopion
 Copies to {}	Kopioi kohteeseen {}
 Copper busbar system: click start and end point	Kuparinen kokoojakiskojärjestelmä: napsauta alku- ja loppupistettä
-Copy	Kopioi
 Copy / cut / paste (devices get new tags)	Kopioi / leikkaa / liitä (laitteet saavat uudet tunnukset)
 Copy as a new machine	Kopioi uudeksi koneeksi
 Copy as new	Kopioi uutena
@@ -1381,6 +1381,7 @@ Device markers	Laitekilvet
 Device number	Laitenumero
 Device numbering	Laitteiden numerointi
 Device numbering…	Laitteiden numerointi…
+Device numbering… gives these devices their tags later. Terminals, plugs, PLC cards, device boxes and placed parts always get a tag.	Laitteiden numerointi… antaa näille laitteille tunnukset myöhemmin. Riviliittimet, pistoliittimet, PLC-kortit, laitelaatikot ja sijoitetut osat saavat aina tunnuksen.
 Device of the system not in the file	Järjestelmän laite puuttuu tiedostosta
 Device properties	Laitteen ominaisuudet
 Device selection	Laitevalinta
@@ -1410,6 +1411,7 @@ Devices to place	Sijoitettavat laitteet
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Laitteet, joiden päätoiminto on laatikossa, saavat tässä asetetut tunnukset; tyhjät aspektit peritään sivulta tai ympäröivästä laatikosta.
 Devices whose main function lies in the region take the identifiers set here; empty aspects are inherited from the page or an enclosing region or box.	Laitteet, joiden päätoiminto on alueella, saavat tässä asetetut tunnisteet; tyhjät osat peritään sivulta tai ympäröivältä alueelta tai laatikolta.
 Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	Laitteet ilman symbolia: tunnus, osa ja kuvaus, yksi tai numeroitu sarja, sijoitettavaksi myöhemmin Laitteet-paneelista
+Devices without a tag too	Myös laitteet, joilla ei ole tunnusta
 Devices, connections and terminals: filter, fill, find and replace, CSV	Laitteet, yhteydet ja riviliittimet: suodata, täytä, etsi ja korvaa, CSV
 Dew point	Kastepiste
 Diameter	Halkaisija
@@ -1954,7 +1956,6 @@ Full screen	Koko näyttö
 Fullest stretch	Eniten täytetty osuus
 Function properties	Toiminnon ominaisuudet
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Tämän sarakkeen niiden toimintojen toimintoteksti, joilla ei ole omaa (laiteluettelo, riviliitin-, pistoliitin- ja PLC-kaaviot)
-Function texts	Toimintotekstit
 Function texts of the device…	Laitteen toimintotekstit…
 Function texts of {}	Toimintotekstit: {}
 Function {}	Toiminto {}
@@ -2010,6 +2011,7 @@ Git takes the hooks from another folder than its own (core.hooksPath), where not
 Git works in the desktop editor only	Git toimii vain työpöytäeditorissa
 Git would run programs that this repository names itself when it reads the changes. The state is shown once you allow them:	Git suorittaisi muutoksia lukiessaan ohjelmia, jotka tämä tietovarasto itse nimeää. Tila näytetään, kun sallit ne:
 GitHub's command line program gh is not installed on this computer. With it the pull request is made here, with its checks and page pictures	GitHubin komentoriviohjelma gh ei ole asennettuna tähän tietokoneeseen. Sen avulla pull request luodaan täältä tarkistuksineen ja sivukuvineen
+Give a tag to be numbered later (-K1?)	Anna myöhemmin numeroitava tunnus (-K1?)
 Give new ID	Anna uusi tunnus
 Give the distance of the two points above	Anna yllä olevien kahden pisteen välinen etäisyys
 Give these pages the next free numbers	Anna näille sivuille seuraavat vapaat numerot
@@ -2457,6 +2459,7 @@ Leave out the covers of all cable ducts in the 3D view: the wires in them are se
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Jätä aurinkopaneelikenttien moduulit pois 3D-näkymästä: kiskot, kattokoukut, telineet, maadoitus ja kaapelointi näkyvät
 Leave out the walls between the eye and the inside of the room or enclosure in the 3D view	Jätä katsojan ja tilan tai kotelon sisäosan väliset seinät pois 3D-näkymästä
 Leave repeated values of the first column blank	Jätä ensimmäisen sarakkeen toistuvat arvot tyhjiksi
+Leave the device without a tag	Jätä laite ilman tunnusta
 Led by routing rule {}, {}	Reitityssäännön {} ohjaama, {}
 Led by the control points of {}, which is gone	Kohteen {} ohjauspisteiden ohjaama (kohde on poistettu)
 Left / top edge	Vasen / yläreuna
@@ -2612,6 +2615,7 @@ Made by machine	Tehdään koneella
 Made the pull request #{}	Luotiin pull request #{}
 Main earthing busbar	Päämaadoituskisko
 Main part of the device	Laitteen pääosa
+Main part: {} stays, {} becomes a further part	Pääosa: {} säilyy, {} muuttuu lisäosaksi
 Main working window	Päätyöikkuna
 Make an empty repository at GitHub or another server first, and enter its address here. Nothing is sent yet	Luo ensin tyhjä tietovarasto GitHubiin tai muulle palvelimelle ja syötä sen osoite tähän. Mitään ei lähetetä vielä
 Make it mine	Ota omaksi
@@ -3057,6 +3061,7 @@ No symbol found	Symbolia ei löytynyt
 No symbol found. Change the search or switch a filter off.	Symbolia ei löytynyt. Muuta hakua tai poista suodatin käytöstä.
 No symbol is placed in the project	Projektiin ei ole sijoitettu yhtään symbolia
 No symbol that can be replaced is placed in the project.	Projektiin ei ole sijoitettu korvattavaa symbolia.
+No tag	Ei tunnusta
 No terminal strips: place terminals in a schematic first.	Ei riviliitinrimoja: sijoita ensin riviliittimiä piirikaavioon.
 No upstream branch	Ei upstream-haaraa
 No user symbols yet. Create one or copy a built-in symbol.	Ei vielä käyttäjän symboleja. Luo symboli tai kopioi sisäinen symboli.
@@ -3157,6 +3162,7 @@ Number of uses	Käyttöjen määrä
 Number pins	Numeroi nastat
 Number prefix	Numeron etuliite
 Number terminals	Numeroi riviliittimet
+Number the device	Numeroi laite
 Number the pages with every generation	Numeroi sivut jokaisella luontikerralla
 Number the parts	Numeroi osat
 Number the rows as rungs	Numeroi rivit askelmina
@@ -3503,7 +3509,6 @@ Parts store	Osarekisteri
 Parts with functions: the device gets the part, its first function is placed.	Osat toimintoineen: laite saa osan, sen ensimmäinen toiminto sijoitetaan.
 Parts without a device ({})	Osat ilman laitetta ({})
 Parts: {}	Osat: {}
-Paste	Liitä
 Paste and keep tags	Liitä ja säilytä tunnukset
 Paste pages	Liitä sivut
 Paste pages adapted	Liitä sivut mukautettuina
@@ -5035,6 +5040,7 @@ The description and the values of the existing device stay; only missing ones ar
 The descriptions of the location identifiers of the rooms (structure management or the properties of the room)	Tilojen sijaintitunnusten kuvaukset (rakennehallinnasta tai tilan ominaisuuksista)
 The device box whose device this point is a connection of; placed on a box, the point takes its device	Laitelaatikko, jonka laitteen liitäntä tämä piste on; laatikkoon sijoitettuna piste ottaa sen laitteen
 The device has no connection points to show	Laitteella ei ole näytettäviä liitäntäpisteitä
+The device has {} main functions afterwards	Laitteella on sen jälkeen {} päätoimintoa
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Ryhmän laite tai jakorasia, josta seuraavan laitteen kaapeli tulee: ryhmä haarautuu siinä
 The device tag, the designation, the function text, the connection point designations, the properties and the parts stay; the wires follow the connection points in their order.	Laitetunnus, nimike, toimintoteksti, liitäntäpisteiden tunnukset, ominaisuudet ja osat säilyvät; johtimet seuraavat liitäntäpisteitä niiden järjestyksessä.
 The device this function belongs to. Another tag moves the function to that device (Enter applies, Esc restores); Rename device below renames the whole device.	Laite, johon tämä toiminto kuuluu. Toinen laitetunnus siirtää toiminnon kyseiseen laitteeseen (Enter ottaa käyttöön, Esc palauttaa); alla oleva Nimeä laite uudelleen nimeää koko laitteen.
@@ -5704,6 +5710,7 @@ Values (KEY=value; …)	Arvot (KEY=arvo; …)
 Values may be set for	Arvot voidaan asettaa kohteille
 Values only you can tell	Arvot, jotka vain sinä voit ilmoittaa
 Values separated by commas	Arvot pilkuilla erotettuina
+Values that differ: choose the one that stays	Eroavat arvot: valitse säilyvä arvo
 Values without a property definition (free project properties, removed definitions)	Arvot ilman ominaisuusmäärittelyä (vapaat projektiominaisuudet, poistetut määrittelyt)
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Venttiiliterminaalit, huoltoyksiköt ja jakotukit: niiden fluidilaitteet paikkajärjestyksessä välilyönneillä erotettuina.
 Variable	Muuttuja
@@ -5794,6 +5801,7 @@ Wheel source	Vierityslähde
 Wheel: zoom · drag: move · click on a room: its floor plan	Rulla: zoomaa · vedä: siirrä · napsauta huonetta: sen pohjapiirros
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Rulla: zoomaus · vedä: siirrä · napsauta tilaa: sen pohjapiirros · vedä tontin rajan kulmaa
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Rulla: zoomaa · hiiren oikea painike: peruuta · grafiikka kohdistuu 0,5 mm:iin, liitäntäpisteet 4 mm:n ruudukkoon
+When a symbol is placed	Kun symboli sijoitetaan
 When another user changed a part of the last step: takes back what nobody else changed	Kun toinen käyttäjä on muuttanut osaa viimeisimmästä vaiheesta: kumoaa sen, mitä kukaan muu ei muuttanut
 When it differs from the page	Kun se poikkeaa sivusta
 Where	Sijainti
@@ -6218,6 +6226,8 @@ x {}, z {}	x {}, z {}
 {} catalog parts added	{} luettelo-osaa lisätty
 {} cells are read only and stay as they are: {}	{} solua on vain luku -tilassa ja jää ennalleen: {}
 {} cells changed	{} solua muutettu
+{} cells changed, new: {}	{} solua muutettu, uudet: {}
+{} cells changed, new: {}, {} problems: {}	{} solua muutettu, uudet: {}, {} ongelmaa: {}
 {} cells changed, {} problems: {}	{} solua muutettu, {} ongelmaa: {}
 {} change requests added, {} updated	{} muutospyyntöä lisätty, {} päivitetty
 {} changed since mounted · {} problems	{} muuttunut asennuksen jälkeen · {} ongelmaa

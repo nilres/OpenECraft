@@ -168,6 +168,7 @@ Controller	Controllore
 Cooling	Raffreddamento
 Copper	Rame
 Copper bars	Barre di rame
+Copy	Copia
 Core	Anima
 Cores	Anime
 Corner	Angolo
@@ -319,6 +320,7 @@ Function definitions	Definizioni di funzione
 Function template	Modello di funzione
 Function test	Prova di funzionamento
 Function text	Testo funzione
+Function texts	Testi di funzione
 Functional safety	Sicurezza funzionale
 Functions	Funzioni
 Fuse	Fusibile
@@ -698,11 +700,13 @@ Part numbers	Codici articolo
 Part numbers that differ only in case	Codici articolo che differiscono solo per maiuscole e minuscole
 Part picture	Immagine dell'articolo
 Part {}	Articolo {}
+Part {} exists already	L'articolo {} esiste già
 Partition	Parete divisoria
 Parts	Articoli
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Articoli (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Superato
 Password	Password
+Paste	Incolla
 Phase sequence	Senso ciclico delle fasi
 Phases	Fasi
 Phone	Telefono

@@ -707,6 +707,7 @@ Connection classes	Förbindelseklasser
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Förbindelsedefinitionspunkt: definierar nummer, färg, tvärsnitt och kabelledare för en förbindelse
 Connection point designations	Anslutningspunktsbeteckningar
 Connection points 1 and 2 are connected inside	Anslutningspunkt 1 och 2 är internt förbundna
+Connection points both have: {}	Anslutningspunkter som båda har: {}
 Connection:	Förbindelse:
 Connections ({})	Förbindelser ({})
 Connections / harness	Förbindelser / kabelstam
@@ -748,7 +749,6 @@ Copies the selection several times; devices get new tags, terminals new numbers.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Kopierar pluginernas symboler till projektbiblioteket, där Infogningscenter erbjuder dem; projektet ritar dem sedan utan pluginerna
 Copies to {}	Kopierar till {}
 Copper busbar system: click start and end point	Samlingsskenesystem av koppar: klicka på start- och slutpunkt
-Copy	Kopiera
 Copy / cut / paste (devices get new tags)	Kopiera / klipp ut / klistra in (apparater får nya beteckningar)
 Copy as a new machine	Kopiera som ny maskin
 Copy as new	Kopiera som ny
@@ -936,6 +936,7 @@ Device markers	Apparatskyltar
 Device number	Enhetsnummer
 Device numbering	Apparatnumrering
 Device numbering…	Apparatnumrering…
+Device numbering… gives these devices their tags later. Terminals, plugs, PLC cards, device boxes and placed parts always get a tag.	Apparatnumrering… ger dessa apparater deras beteckningar senare. Plintar, kontaktdon, PLC-kort, apparatboxar och placerade artiklar får alltid en beteckning.
 Device properties	Apparategenskaper
 Device selection	Apparatval
 Device tags ({} of {} change)	Apparatbeteckningar ({} av {} ändras)
@@ -957,6 +958,7 @@ Devices placed: {}, no room here for {}	Placerade apparater: {}, ingen plats hä
 Devices to place	Apparater att placera
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Apparater vars huvudfunktion ligger i rutan får beteckningarna som anges här; tomma aspekter ärvs från sidan eller en omgivande ruta.
 Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	Apparater utan symbol: med beteckning, artikel och beskrivning, en eller en numrerad rad, att placera senare från panelen Apparater
+Devices without a tag too	Även apparater utan beteckning
 Devices, connections and terminals: filter, fill, find and replace, CSV	Apparater, förbindelser och plintar: filtrera, fyll, sök och ersätt, CSV
 Dew point	Daggpunkt
 Diameter	Diameter
@@ -1351,7 +1353,6 @@ Full screen	Helskärm
 Fullest stretch	Fullaste sträcka
 Function properties	Funktionsegenskaper
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Funktionstext för de funktioner i den här kolumnen som saknar egen (apparatlista, plint-, kontaktdons- och PLC-scheman)
-Function texts	Funktionstexter
 Function texts of the device…	Apparatens funktionstexter…
 Function texts of {}	Funktionstexter för {}
 Function {}	Funktion {}
@@ -1385,6 +1386,7 @@ Generator junction box	Generatoranslutningslåda
 Generic	Generisk
 German zones (DIN 18015-3)	Tyska zoner (DIN 18015-3)
 Getting started	Kom igång
+Give a tag to be numbered later (-K1?)	Ge en beteckning som numreras senare (-K1?)
 Give new ID	Ge nytt ID
 Give these pages the next free numbers	Ge dessa sidor nästa lediga nummer
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Ger apparaterna vars bokstäver inte passar koden för sin klass (alla deras funktioner); en beteckning som är upptagen får nästa nummer
@@ -1726,6 +1728,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Utelämna rumme
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Utelämna locken på alla kabelkanaler i 3D-vyn: ledarna i dem syns
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Utelämna solcellsfältens moduler i 3D-vyn: skenor, takkrokar, stativ, jordning och kablage syns
 Leave repeated values of the first column blank	Lämna upprepade värden i den första kolumnen tomma
+Leave the device without a tag	Lämna apparaten utan beteckning
 Left / top edge	Vänster / övre kant
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Lämnade som de är ({}): ingen plats, en kabelkanal tvärs över, eller något monterat på dem skulle hamna utanför änden
 Left button	Vänster knapp
@@ -1848,6 +1851,7 @@ Made by hand, as the machining strategy says: {}	Görs för hand, som bearbetnin
 Made by machine	Görs i maskin
 Main earthing busbar	Huvudjordningsskena
 Main part of the device	Enhetens huvudartikel
+Main part: {} stays, {} becomes a further part	Huvudartikel: {} blir kvar, {} blir en ytterligare artikel
 Main working window	Huvudarbetsfönster
 Make main terminals	Gör till huvudplintar
 Make ordinary terminals	Gör till vanliga plintar
@@ -2170,6 +2174,7 @@ No subprojects were taken out of this project.	Inga delprojekt har lyfts ut ur d
 No symbol found	Ingen symbol hittades
 No symbol found. Change the search or switch a filter off.	Ingen symbol hittades. Ändra sökningen eller stäng av ett filter.
 No symbol that can be replaced is placed in the project.	Ingen symbol som kan ersättas är placerad i projektet.
+No tag	Ingen beteckning
 No terminal strips: place terminals in a schematic first.	Inga plintrader: placera först plintar i ett schema.
 No user symbols yet. Create one or copy a built-in symbol.	Inga användarsymboler ännu. Skapa en eller kopiera en inbyggd symbol.
 No voltage: no source reaches this wire	Ingen spänning: ingen källa når den här ledningen
@@ -2246,6 +2251,7 @@ Number of uses	Antal användningar
 Number pins	Numrera stift
 Number prefix	Nummerprefix
 Number terminals	Numrera plintar
+Number the device	Numrera apparaten
 Number the pages with every generation	Numrera sidorna vid varje generering
 Number the parts	Numrera artiklarna
 Number wires	Numrera ledningar
@@ -2512,7 +2518,6 @@ Parts store	Artikellager
 Parts with functions: the device gets the part, its first function is placed.	Artiklar med funktioner: apparaten får artikeln, dess första funktion placeras.
 Parts without a device ({})	Artiklar utan apparat ({})
 Parts: {}	Artiklar: {}
-Paste	Klistra in
 Paste and keep tags	Klistra in och behåll beteckningar
 Paste pages adapted	Klistra in sidor anpassade
 Paste pages adapted…	Klistra in sidor anpassade…
@@ -3574,6 +3579,7 @@ The daylight of the rooms over the year of weather of the plot: the share of the
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Dagarna från vänster till höger, varje dags timmar nerifrån och upp, i färgerna för medelbelysningsstyrkan över arbetsplanet; linjerna markerar användningstimmarna
 The definition was changed meanwhile: Save replaces that version	Definitionen har ändrats under tiden: Spara ersätter den versionen
 The description and the values of the existing device stay; only missing ones are filled in.	Beskrivningen och värdena för den befintliga apparaten behålls; bara de som saknas fylls i.
+The device has {} main functions afterwards	Apparaten har därefter {} huvudfunktioner
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Apparaten eller kopplingsdosan i gruppen som nästa apparats kabel kommer från: gruppen förgrenas där
 The devices do not fit onto the rail	Apparaterna får inte plats på skenan
 The devices of a page move along with its structure. An empty name takes the free name shown.	Apparaterna på en sida följer med dess struktur. Ett tomt namn får det lediga namn som visas.
@@ -4007,6 +4013,7 @@ Uses of the properties	Egenskapernas användning
 Value sets	Värdeuppsättningar
 Values (KEY=value; …)	Värden (KEY=värde; …)
 Values separated by commas	Värden åtskilda med kommatecken
+Values that differ: choose the one that stays	Olika värden: välj det som ska vara kvar
 Values without a property definition (free project properties, removed definitions)	Värden utan egenskapsdefinition (fria projektegenskaper, borttagna definitioner)
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Ventilterminaler, luftberedningsaggregat och fördelarblock: deras fluidapparater i platsordning, åtskilda med blanksteg.
 Variable	Variabel
@@ -4081,6 +4088,7 @@ Wheel and touch	Hjul och pekskärm
 Wheel: zoom · drag: move · click on a room: its floor plan	Hjul: zoom · dra: flytta · klicka på ett rum: dess planritning
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Hjul: zooma · dra: flytta · klicka på ett rum: dess planritning · dra ett hörn av tomtgränsen
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Hjul: zooma · högerklick: avbryt · grafik fäster mot 0,5 mm, anslutningspunkter mot 4 mm-rutnätet
+When a symbol is placed	När en symbol placeras
 When it differs from the page	När den skiljer sig från sidan
 Where	Läge
 Where it is on its way; drag to put it there by hand	Var den befinner sig på sträckan; dra för att ställa den där manuellt
@@ -4395,6 +4403,8 @@ x {}, z {}	x {}, z {}
 {} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} kan inte konverteras på plats, eftersom originalet inte kan behållas bredvid: {}.
 {} catalog parts added	{} katalogartiklar tillagda
 {} cells changed	{} celler ändrade
+{} cells changed, new: {}	{} celler ändrade, nya: {}
+{} cells changed, new: {}, {} problems: {}	{} celler ändrade, nya: {}, {} problem: {}
 {} cells changed, {} problems: {}	{} celler ändrade, {} problem: {}
 {} change requests added, {} updated	{} ändringsbegäranden tillagda, {} uppdaterade
 {} changed since mounted · {} problems	{} ändrade sedan monteringen · {} problem
