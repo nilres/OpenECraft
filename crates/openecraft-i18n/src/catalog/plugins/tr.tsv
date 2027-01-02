@@ -533,6 +533,7 @@ Give a device tag or a part number	Bir cihaz etiketi veya parça numarası girin
 Give a macro box, the name of a macro or all	Bir makro kutusu, bir makronun adını ya da tümünü verin
 Give a macro or the name of one the project has	Bir makro ya da projedeki bir makronun adını verin
 Give a tag or untagged, not both	tag veya untagged verin, ikisini birden değil
+Give both terminal strips, from and to, or none	Her iki klemens dizisini de, from ve to, belirtin veya hiçbirini belirtmeyin
 Give either a page or a building and a level	Ya bir sayfa ya da bir bina ve bir seviye verin
 Give either view or definition	view veya definition parametrelerinden yalnızca birini verin
 Give items to add or to release	Eklenecek veya çıkarılacak öğeleri verin
@@ -1311,6 +1312,7 @@ Property values the objects inside take while they have none of their own (prope
 Property {} is not inherited from regions	{} özelliği bölgelerden devralınmaz
 Property {} needs a text or a number	{} özelliği bir metin veya sayı gerektirir
 Put in front of the numbers, e.g. W	Numaraların önüne konur, ör. W
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Yenilerini oluşturmak yerine damarları, dizilerin henüz hiçbir sayfada olmayan ve hiçbir şeyin bağlı olmadığı klemenslerine yerleştir; without_terminal kalan damarları belirtir
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Şemadaki bir cihazı bir pano içine yerleştirir (montaj plakasına, oradaki bir raya veya kapıya): boyutu parçasından alınır, sığdığı bir raya oturtulur; daha önce başka yere yerleştirilmişse taşınır
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	DXF metni olarak verilen başka bir disiplinin çizimini referans çizimi olarak bir sayfanın veya seviyenin altına koyar (add_reference_drawing aracı bunu bir DXF veya DWG dosyasından okur)
 Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Bir kablonun boş damarını sayfanın bir noktasındaki telin bağlantısına koyar: ilk boş damarı veya belirtileni. Koruma damarı yalnızca koruma iletkenine, ekran ekrana gider. Hâlâ boş olan damarlarla yanıt verir
@@ -1618,6 +1620,8 @@ T-connections: dot, large_dot or none	T bağlantıları: dot, large_dot veya non
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T parçası: gövdenin yönü; köprü: bağlantının geldiği taraf (left, right, up veya down)
 Tag new devices by the format (default off: letter & n)	Yeni cihazları biçime göre etiketle (varsayılan kapalı: letter & n)
 Tag of the enclosure the view shows (default: that of the page); a page can show several	Görünüşün gösterdiği panonun etiketi (varsayılan: sayfanınki); bir sayfa birden çok pano gösterebilir
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Kablonun geldiği klemens dizisinin etiketi; henüz iki dizide olmayan veya ikiden fazla dizide olan bir kablo için; to ile birlikte
+Tag of the terminal strip the cable goes to; with from	Kablonun gittiği klemens dizisinin etiketi; from ile birlikte
 Tag of the terminal strip, e.g. -X1	Klemens şeridinin etiketi, ör. -X1
 Tags of the devices that move it back	Onu geri hareket ettiren cihazların etiketleri
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Açık oldukları veya çalıştıkları sürece onu ileri hareket ettiren cihazların etiketleri, boşlukla ayrılmış; geri yönde dönen bir motor onu geri hareket ettirir
@@ -2091,7 +2095,3 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {}: part {} is discontinued	{}: {} parçasının üretimi durduruldu
 {}: part {} is discontinued, successor {}	{}: {} parçasının üretimi durduruldu, halefi {}
 {}: the program to run is missing	{}: çalıştırılacak program eksik
-Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Yenilerini oluşturmak yerine damarları, dizilerin henüz hiçbir sayfada olmayan ve hiçbir şeyin bağlı olmadığı klemenslerine yerleştir; without_terminal kalan damarları belirtir
-Give both terminal strips, from and to, or none	Her iki klemens dizisini de, from ve to, belirtin veya hiçbirini belirtmeyin
-Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Kablonun geldiği klemens dizisinin etiketi; henüz iki dizide olmayan veya ikiden fazla dizide olan bir kablo için; to ile birlikte
-Tag of the terminal strip the cable goes to; with from	Kablonun gittiği klemens dizisinin etiketi; from ile birlikte

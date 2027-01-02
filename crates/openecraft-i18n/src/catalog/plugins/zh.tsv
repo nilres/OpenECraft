@@ -503,6 +503,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	生�
 Give a device tag or a part number	请给出设备标识或部件号
 Give a macro box, the name of a macro or all	请指定一个宏边框、宏的名称或全部
 Give a macro or the name of one the project has	请给出宏，或项目中某个宏的名称
+Give both terminal strips, from and to, or none	请同时指定两个端子排 from 和 to，或都不指定
 Give either a page or a building and a level	请指定一个页，或一个建筑和一个楼层
 Give either view or definition	请指定 view 或 definition 之一
 Give items to add or to release	请指定要添加或移出的元素
@@ -1232,6 +1233,7 @@ Property values the objects inside take while they have none of their own (prope
 Property {} is not inherited from regions	属性 {} 不从区域继承
 Property {} needs a text or a number	属性 {} 需要文本或数字
 Put in front of the numbers, e.g. W	放在编号前面，例如 W
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	将线芯连接到端子排上尚未在任何页面上且没有任何连接的端子，而不是新建端子；without_terminal 列出剩余的线芯
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	将原理图中的设备放入机柜（安装板上、其导轨上或柜门上）：尺寸取自其部件，卡装到合适的导轨上；若之前放在别处，则会被移动
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	将其他专业的图纸（以 DXF 文本给出）作为参考图纸放在页或楼层下方（工具 add_reference_drawing 从 DXF 或 DWG 文件读取）
 Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	将电缆的一根空闲线芯放到页面某点处导线的连接上：第一根空闲线芯或指定的线芯。保护线芯只能用于保护导线，屏蔽只能用于屏蔽。返回仍空闲的线芯
@@ -1528,6 +1530,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	原�
 T-connections: dot, large_dot or none	T 形连接：dot、large_dot 或 none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T型节点：主干方向；桥接：连接进入的一侧（left、right、up 或 down）
 Tag new devices by the format (default off: letter & n)	按格式为新设备编标识（默认关闭：letter & n）
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	电缆起始端子排的标识，用于尚未在两个端子排上或在两个以上端子排上的电缆；与 to 一起使用
+Tag of the terminal strip the cable goes to; with from	电缆到达的端子排的标识；与 from 一起使用
 Tag of the terminal strip, e.g. -X1	端子排的标识符，例如 -X1
 Tags of the devices that move it back	使其后退的设备的标识符
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	接通或工作时使其前进的设备的标识符，以空格分隔；反转的电机使其后退
@@ -1974,7 +1978,3 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {}: part {} is discontinued	{}：部件 {} 已停产
 {}: part {} is discontinued, successor {}	{}：部件 {} 已停产，后续产品 {}
 {}: the program to run is missing	{}：缺少要运行的程序
-Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	将线芯连接到端子排上尚未在任何页面上且没有任何连接的端子，而不是新建端子；without_terminal 列出剩余的线芯
-Give both terminal strips, from and to, or none	请同时指定两个端子排 from 和 to，或都不指定
-Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	电缆起始端子排的标识，用于尚未在两个端子排上或在两个以上端子排上的电缆；与 to 一起使用
-Tag of the terminal strip the cable goes to; with from	电缆到达的端子排的标识；与 from 一起使用

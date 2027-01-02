@@ -896,6 +896,7 @@ Give a section	Anna osio
 Give a tag or untagged, not both	Anna joko tag tai untagged, ei molempia
 Give at least one point; remove_control_point leads the route back to the automatic routing	Anna vähintään yksi piste; remove_control_point palauttaa reitin automaattiseen reititykseen
 Give at least one setting: size, bold, italic, align, angle, layer or box_width	Anna vähintään yksi asetus: size, bold, italic, align, angle, layer tai box_width
+Give both terminal strips, from and to, or none	Anna molemmat riviliittimet, from ja to, tai ei kumpaakaan
 Give either a page or a building and a level	Anna joko sivu tai rakennus ja kerros
 Give either a page or a segment	Anna joko sivu tai segmentti
 Give either instance or macro, name and values	Anna joko instance tai macro, name ja values
@@ -2298,6 +2299,7 @@ Property {} is not placed in scheme {}	Ominaisuutta {} ei ole sijoitettu kaavioo
 Property {} needs a text or a number	Ominaisuus {} vaatii tekstin tai luvun
 Protects a page, a function or a device, or removes its protection: a protected object cannot be changed or deleted, a protected device keeps its parts and its functions	Suojaa sivun, toiminnon tai laitteen tai poistaa sen suojauksen: suojattua kohdetta ei voi muuttaa eikä poistaa, ja suojattu laite säilyttää osansa ja toimintonsa
 Put in front of the numbers, e.g. W	Lisätään numeroiden eteen, esim. W
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Kytke johtimet riviliittimien liittimiin, jotka eivät ole vielä millään sivulla ja joihin ei ole kytketty mitään, uusien luomisen sijaan; without_terminal nimeää jäljelle jääneet johtimet
 Put the designation back beside the point	Palauta tunnus pisteen viereen
 Put the device tag of the box around it before its own (-X1 in -A1 becomes -A1-X1), or take it away again	Lisää ympäröivän laatikon laitetunnuksen sen oman tunnuksen eteen (-X1 kohteessa -A1 muuttuu muotoon -A1-X1) tai poistaa sen jälleen
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Sijoittaa kaavion laitteen koteloon (asennuslevylle, sen kiskolle tai oveen): koko sen osasta, napsautettuna kiskolle, johon se mahtuu; aiemmin muualle sijoitettu siirretään
@@ -2821,6 +2823,8 @@ Tag new devices by the format (default off: letter & n)	Tunnista uudet laitteet 
 Tag of the container in the segment the object goes into	Segmentissä olevan säilön tunnus, johon objekti sijoitetaan
 Tag of the counterpart plug, e.g. -X11	Vastaliittimen laitetunnus, esim. -X11
 Tag of the planning object (empty: the segment)	Suunnitteluobjektin tunnus (tyhjä: segmentti)
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Sen riviliittimen tunnus, josta kaapeli tulee, kaapelille, joka ei ole vielä kahdessa riviliittimessä tai on useammassa kuin kahdessa; yhdessä to:n kanssa
+Tag of the terminal strip the cable goes to; with from	Sen riviliittimen tunnus, johon kaapeli menee; yhdessä from:n kanssa
 Tag of the terminal strip, e.g. -X1	Riviliitinriman tunnus, esim. -X1
 Tags of the devices that move it back	Sitä takaisin liikuttavien laitteiden tunnukset
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Niiden laitteiden tunnukset, jotka liikuttavat sitä eteenpäin ollessaan päällä tai toiminnassa, välilyönneillä erotettuina; taaksepäin pyörivä moottori liikuttaa sitä takaisin
@@ -3698,7 +3702,3 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {}: part {} is discontinued, successor {}	{}: osa {} on poistunut valikoimasta, seuraaja {}
 {}: the program to run is missing	{}: suoritettava ohjelma puuttuu
 {}: {} is none of 60, 75 and 90 °C	{}: {} ei ole mikään arvoista 60, 75 tai 90 °C
-Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Kytke johtimet riviliittimien liittimiin, jotka eivät ole vielä millään sivulla ja joihin ei ole kytketty mitään, uusien luomisen sijaan; without_terminal nimeää jäljelle jääneet johtimet
-Give both terminal strips, from and to, or none	Anna molemmat riviliittimet, from ja to, tai ei kumpaakaan
-Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Sen riviliittimen tunnus, josta kaapeli tulee, kaapelille, joka ei ole vielä kahdessa riviliittimessä tai on useammassa kuin kahdessa; yhdessä to:n kanssa
-Tag of the terminal strip the cable goes to; with from	Sen riviliittimen tunnus, johon kaapeli menee; yhdessä from:n kanssa

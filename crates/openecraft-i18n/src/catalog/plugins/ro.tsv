@@ -507,6 +507,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Gener
 Give a device tag or a part number	Indicați o identificare de aparat sau un număr de articol
 Give a macro box, the name of a macro or all	Indicați o casetă macro, numele unui macro sau toate
 Give a macro or the name of one the project has	Indicați un macro sau numele unui macro al proiectului
+Give both terminal strips, from and to, or none	Indicați ambele șiruri de cleme, from și to, sau niciunul
 Give either a page or a building and a level	Indicați o pagină sau o clădire și un nivel
 Give either view or definition	Indicați fie view, fie definition
 Give items to add or to release	Indicați elemente de adăugat sau de eliberat
@@ -1249,6 +1250,7 @@ Property values the objects inside take while they have none of their own (prope
 Property {} is not inherited from regions	Proprietatea {} nu se moștenește de la regiuni
 Property {} needs a text or a number	Proprietatea {} necesită un text sau un număr
 Put in front of the numbers, e.g. W	Plasat în fața numerelor, de ex. W
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Pune conductoarele pe cleme ale șirurilor care nu sunt încă pe nicio pagină și la care nu este conectat nimic, în loc să creeze altele noi; without_terminal indică conductoarele rămase
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Pune un aparat din schemă într-o carcasă (pe placa de montaj, pe o șină de pe ea sau pe ușă): dimensiunea sa din articolul său, fixat pe o șină pe care încape; plasat anterior în altă parte, este mutat
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Plasează un desen al altei specialități, dat ca text DXF, sub o pagină sau un nivel ca desen de referință (instrumentul add_reference_drawing îl citește dintr-un fișier DXF sau DWG)
 Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Pune un conductor liber al unui cablu pe conexiunea firului dintr-un punct al unei pagini: primul liber sau cel indicat. Un conductor de protecție merge doar pe o conexiune de protecție, un ecran pe un ecran. Răspunde cu conductoarele încă libere
@@ -1547,6 +1549,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Simbo
 T-connections: dot, large_dot or none	Joncțiuni în T: dot, large_dot sau none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Piesă T: direcția tijei; punte: latura de pe care vine conexiunea (left, right, up sau down)
 Tag new devices by the format (default off: letter & n)	Marchează dispozitivele noi după format (implicit dezactivat: letter & n)
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Eticheta șirului de cleme de la care vine cablul, pentru un cablu care nu este încă pe două șiruri sau este pe mai mult de două; cu to
+Tag of the terminal strip the cable goes to; with from	Eticheta șirului de cleme la care merge cablul; cu from
 Tag of the terminal strip, e.g. -X1	Identificatorul șirului de borne, de ex. -X1
 Tags of the devices that move it back	Identificatorii dispozitivelor care o mișcă înapoi
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Identificatorii dispozitivelor care o mișcă înainte cât timp sunt activate sau funcționează, separați prin spații; un motor care se rotește în sens invers o mișcă înapoi
@@ -2000,7 +2004,3 @@ z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei 
 {}: part {} is discontinued	{}: articolul {} este scos din fabricație
 {}: part {} is discontinued, successor {}	{}: articolul {} este scos din fabricație, succesor {}
 {}: the program to run is missing	{}: lipsește programul de executat
-Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Pune conductoarele pe cleme ale șirurilor care nu sunt încă pe nicio pagină și la care nu este conectat nimic, în loc să creeze altele noi; without_terminal indică conductoarele rămase
-Give both terminal strips, from and to, or none	Indicați ambele șiruri de cleme, from și to, sau niciunul
-Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Eticheta șirului de cleme de la care vine cablul, pentru un cablu care nu este încă pe două șiruri sau este pe mai mult de două; cu to
-Tag of the terminal strip the cable goes to; with from	Eticheta șirului de cleme la care merge cablul; cu from

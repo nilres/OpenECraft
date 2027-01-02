@@ -508,6 +508,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Gener
 Give a device tag or a part number	Ange en enhetsbeteckning eller ett artikelnummer
 Give a macro box, the name of a macro or all	Ange en makroruta, namnet på ett makro eller alla
 Give a macro or the name of one the project has	Ange ett makro eller namnet på ett av projektets makron
+Give both terminal strips, from and to, or none	Ange båda plintraderna, from och to, eller ingen
 Give either a page or a building and a level	Ange antingen en sida eller en byggnad och en våning
 Give either view or definition	Ange antingen view eller definition
 Give items to add or to release	Ange objekt att lägga till eller släppa
@@ -1250,6 +1251,7 @@ Property values the objects inside take while they have none of their own (prope
 Property {} is not inherited from regions	Egenskapen {} ärvs inte från områden
 Property {} needs a text or a number	Egenskapen {} kräver en text eller ett tal
 Put in front of the numbers, e.g. W	Placeras före numren, t.ex. W
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Lägg ledarna på plintar i raderna som ännu inte är på någon sida och som inget är anslutet till, i stället för att skapa nya; without_terminal anger de ledare som är kvar
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Placerar en apparat från schemat i ett skåp (på montageplattan, på en skena där eller på dörren): dess storlek från dess artikel, fastsnäppt på en skena den passar på; placerad på annat ställe tidigare flyttas den
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Lägger en ritning från en annan disciplin, given som DXF-text, under en sida eller en våning som referensritning (verktyget add_reference_drawing läser den från en DXF- eller DWG-fil)
 Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Lägger en ledig ledare i en kabel på trådens förbindning vid en punkt på en sida: den första lediga eller den angivna. En skyddsledare går bara på en skyddsförbindning, en skärm på en skärm. Svarar med de ledare som ännu är lediga
@@ -1548,6 +1550,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Symbo
 T-connections: dot, large_dot or none	T-förbindelser: dot, large_dot eller none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-stycke: stammens riktning; brygga: sidan förbindelsen kommer från (left, right, up eller down)
 Tag new devices by the format (default off: letter & n)	Beteckna nya enheter enligt formatet (standard av: letter & n)
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Beteckning på plintraden som kabeln kommer från, för en kabel som ännu inte är på två rader eller är på fler än två; med to
+Tag of the terminal strip the cable goes to; with from	Beteckning på plintraden som kabeln går till; med from
 Tag of the terminal strip, e.g. -X1	Plintradens beteckning, t.ex. -X1
 Tags of the devices that move it back	Beteckningar för apparaterna som flyttar den tillbaka
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Beteckningar för apparaterna som flyttar den framåt så länge de är på eller i drift, åtskilda med blanksteg; en motor som roterar bakåt flyttar den tillbaka
@@ -2001,7 +2005,3 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {}: part {} is discontinued	{}: artikel {} har utgått
 {}: part {} is discontinued, successor {}	{}: artikel {} har utgått, efterföljare {}
 {}: the program to run is missing	{}: programmet som ska köras saknas
-Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Lägg ledarna på plintar i raderna som ännu inte är på någon sida och som inget är anslutet till, i stället för att skapa nya; without_terminal anger de ledare som är kvar
-Give both terminal strips, from and to, or none	Ange båda plintraderna, from och to, eller ingen
-Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Beteckning på plintraden som kabeln kommer från, för en kabel som ännu inte är på två rader eller är på fler än två; med to
-Tag of the terminal strip the cable goes to; with from	Beteckning på plintraden som kabeln går till; med from

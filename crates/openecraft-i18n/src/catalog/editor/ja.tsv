@@ -657,6 +657,7 @@ Conductive frame	導電性フレーム
 Conflicts	競合
 Connect an AI service in the settings first.	まず設定で AI サービスを接続してください。
 Connect an AI service…	AI サービスを接続…
+Connect free cores to free terminals	空き芯線を空き端子に接続
 Connect free cores to spare terminals	空き芯線を予備端子に接続
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	任意の AI サービスを接続します: Anthropic (Claude)、OpenAI、Google Gemini、Mistral、OpenRouter、このコンピューター上のモデル (Ollama、LM Studio)、または OpenAI インターフェースを持つ任意のサービス。
 Connected to:	接続先:
@@ -719,6 +720,7 @@ Copy…	コピー…
 Core designations separated by blanks	スペース区切りの心線名称
 Core labels placed by hand	手動で配置した心線ラベル
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	横切った電線に心線 1、2、3 …、さらに GNYE
+Cores connected to free terminals: {}.	空き端子に接続した芯線: {}。
 Cores connected: {}, new spare terminals: {}.	接続した芯線: {}、新しい予備端子: {}。
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	コーナー：直角に交わる2本の接続線。自動接続が有効なとき、その側に向き合う接続点がここへ配線されます
 Correct the element in its field, or switch to the Text tab to drop it.	フィールドで要素を修正するか、「テキスト」タブに切り替えて破棄してください。
@@ -1031,6 +1033,7 @@ Duplicate	複製
 Each device tag of the column links to its device on a report page	列の各機器タグはレポートページでその機器にリンクします
 Each example builds on the one before and shows more of the features.	各サンプルは前のものを基にしており、より多くの機能を示します。
 Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	空き芯線ごとに、ケーブルの両方の端子台に新しい予備端子が付きます。後で配置します
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	空き芯線ごとに、両方の端子台で、まだどのページにもなく何も接続されていない端子に接続します
 Each point-to-point connection can belong to a harness	各ポイントツーポイント接続は 1 つのハーネスに属することができます
 Each request can still be taken back with one undo or Restore	各リクエストは、1 回の元に戻すまたは「復元」で取り消せます
 Earlier in the order of the pages	ページの順序で前へ
@@ -1213,6 +1216,7 @@ Follows its condition: use Apply conditions	条件に従います。[条件を�
 Font	フォント
 Foot	上り口
 For	対象
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	作図された接続がないケーブル用: 空き芯線を 2 つの端子台の端子に接続します。端子は後で配置します
 For pages that choose none; before the plot frame's title block and the project default.	表題欄を選んでいないページ用。図枠の表題欄とプロジェクトの既定より優先します。
 For parts without Stock length; longer profiles have to be joined	Stock length のない部品用。これより長いプロファイルは継ぎ足す必要があります
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	温度データ (Max temperature, Operating temperature) のない部品用。0: チェックしない
@@ -1585,6 +1589,7 @@ Last save confirmed by the project server: {}	プロジェクトサーバーが�
 Last {} s	直近 {} s
 Later in the order of the pages	ページの順序で後へ
 Latitude, longitude	緯度、経度
+Lay from terminal strip	端子台から敷設
 Layer {}	レイヤー {}
 Layer: {}	レイヤー: {}
 Layers ({})	レイヤー ({})
@@ -1963,6 +1968,7 @@ No fault	故障なし
 No field cables: place the enclosures and field devices at nodes of the route network.	フィールドケーブルがありません。エンクロージャーとフィールドデバイスをルートネットワークのノードに配置してください。
 No filter fans: an air/air heat exchanger or a cooling unit	フィルターファンなし: 空気/空気熱交換器またはクーラー
 No free place is left for {} in this enclosure	このエンクロージャーには {} を置く空き場所がもうありません
+No free terminal of their kind on both strips for the cores {}	次の芯線に合う種類の空き端子が両方の端子台にありません: {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	野立てPVアレイはまだありません。敷地上の打込み杭に傾斜した架台を列に並べます。
 No gesture	ジェスチャーなし
 No harnesses defined.	ハーネスが定義されていません。
@@ -2089,7 +2095,9 @@ On a locked layer that is not plotted and not imported	印刷もインポート�
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	タッチスクリーンとトラックパッドで有効です。パンのみ：ピンチでズームしません。ズームのみ：システムがトラックパッドを区別できる場合、トラックパッドでの 2 本指スクロールもズームします。1 本指はマウスの左ボタンと同じです。
 On a touch screen; trackpads leave three-finger gestures to the system.	タッチスクリーンで有効です。トラックパッドの 3 本指の操作はシステムが使います。
 On a wall: it is moved in the layout space	壁上: レイアウト空間で移動します
+On free terminals	空き端子に接続
 On half of the working plane	作業面の半分で
+On new spare terminals	新しい予備端子に接続
 On startup	起動時
 On the centre line, straight from the luminaires that shine in emergency operation	中心線上、非常時に点灯する照明器具から直接
 On the roof, joined to the air-termination conductors; move it to its place	屋根の上で受雷導体に接続されます。位置まで移動してください
@@ -3952,6 +3960,7 @@ taken over	反映済み
 the device before it	前の機器
 the project data (page list, devices, settings)	プロジェクトデータ (ページリスト、デバイス、設定)
 then	結果
+to {}	{} へ
 unsaved	未保存
 used {} times	{} 回使用
 value set…	値セット…
@@ -4294,12 +4303,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 チューブ / 配管リスト
 🔎 Data portal	🔎 データポータル
 🗄 Parts database	🗄 部品データベース
-Connect free cores to free terminals	空き芯線を空き端子に接続
-Cores connected to free terminals: {}.	空き端子に接続した芯線: {}。
-Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	空き芯線ごとに、両方の端子台で、まだどのページにもなく何も接続されていない端子に接続します
-No free terminal of their kind on both strips for the cores {}	次の芯線に合う種類の空き端子が両方の端子台にありません: {}
-For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	作図された接続がないケーブル用: 空き芯線を 2 つの端子台の端子に接続します。端子は後で配置します
-Lay from terminal strip	端子台から敷設
-On free terminals	空き端子に接続
-On new spare terminals	新しい予備端子に接続
-to {}	{} へ

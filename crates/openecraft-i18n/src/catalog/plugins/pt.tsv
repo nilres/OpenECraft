@@ -508,6 +508,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Gera 
 Give a device tag or a part number	Informe uma identificação de dispositivo ou um número de peça
 Give a macro box, the name of a macro or all	Indique uma caixa de macro, o nome de uma macro ou todas
 Give a macro or the name of one the project has	Indique uma macro ou o nome de uma macro do projeto
+Give both terminal strips, from and to, or none	Indique as duas réguas de bornes, from e to, ou nenhuma
 Give either a page or a building and a level	Informe uma página ou um edifício e um nível
 Give either view or definition	Informe view ou definition, não ambos
 Give items to add or to release	Indique itens a incluir ou a liberar
@@ -1250,6 +1251,7 @@ Property values the objects inside take while they have none of their own (prope
 Property {} is not inherited from regions	A propriedade {} não é herdada de regiões
 Property {} needs a text or a number	A propriedade {} precisa de um texto ou um número
 Put in front of the numbers, e.g. W	Colocado antes dos números, por exemplo, W
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Colocar os condutores em bornes das réguas que ainda não estão em nenhuma página e aos quais nada está conectado, em vez de criar novos; without_terminal indica os condutores restantes
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Coloca um equipamento do esquema em um invólucro (na placa de montagem, em um trilho dela ou na porta): seu tamanho a partir de sua peça, encaixado em um trilho em que cabe; colocado antes em outro lugar, ele é movido
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Coloca um desenho de outra disciplina, dado como texto DXF, sob uma página ou um nível como desenho de referência (a ferramenta add_reference_drawing o lê de um arquivo DXF ou DWG)
 Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Coloca um condutor livre de um cabo na conexão do fio em um ponto de uma página: o primeiro condutor livre ou o indicado. Um condutor de proteção só vai em uma conexão de proteção, uma blindagem em uma blindagem. Responde com os condutores ainda livres
@@ -1548,6 +1550,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Símb
 T-connections: dot, large_dot or none	Junções em T: dot, large_dot ou none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Peça em T: direção da haste; ponte: lado de onde vem a conexão (left, right, up ou down)
 Tag new devices by the format (default off: letter & n)	Identificar novos dispositivos pelo formato (padrão desligado: letter & n)
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Identificador da régua de bornes de onde vem o cabo, para um cabo que ainda não está em duas réguas ou está em mais de duas; com to
+Tag of the terminal strip the cable goes to; with from	Identificador da régua de bornes para onde vai o cabo; com from
 Tag of the terminal strip, e.g. -X1	Identificador da régua de bornes, por exemplo, -X1
 Tags of the devices that move it back	Identificadores dos dispositivos que o movem para trás
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Identificadores dos dispositivos que o movem para a frente enquanto estão ativados ou funcionam, separados por espaços; um motor que gira no sentido reverso o move para trás
@@ -2001,7 +2005,3 @@ z of the foot of the rod in the floor plan of the building, mm	z do pé da haste
 {}: part {} is discontinued	{}: a peça {} foi descontinuada
 {}: part {} is discontinued, successor {}	{}: a peça {} foi descontinuada, sucessora {}
 {}: the program to run is missing	{}: o programa a executar está ausente
-Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Colocar os condutores em bornes das réguas que ainda não estão em nenhuma página e aos quais nada está conectado, em vez de criar novos; without_terminal indica os condutores restantes
-Give both terminal strips, from and to, or none	Indique as duas réguas de bornes, from e to, ou nenhuma
-Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Identificador da régua de bornes de onde vem o cabo, para um cabo que ainda não está em duas réguas ou está em mais de duas; com to
-Tag of the terminal strip the cable goes to; with from	Identificador da régua de bornes para onde vai o cabo; com from

@@ -674,6 +674,7 @@ Conductive frame	Ledende ramme
 Conflicts	Konflikter
 Connect an AI service in the settings first.	Forbind først en AI-tjeneste i indstillingerne.
 Connect an AI service…	Forbind en AI-tjeneste…
+Connect free cores to free terminals	Tilslut frie ledere til frie klemmer
 Connect free cores to spare terminals	Tilslut frie ledere til reserveklemmer
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Forbind den AI-tjeneste, du vil: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, en model på denne computer (Ollama, LM Studio) eller enhver tjeneste med OpenAI-grænsefladen.
 Connected to:	Forbundet med:
@@ -737,6 +738,7 @@ Copy…	Kopiér…
 Core designations separated by blanks	Lederbetegnelser adskilt af mellemrum
 Core labels placed by hand	Lederbetegnelser placeret manuelt
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Ledere 1, 2, 3 … for de krydsede ledninger plus GNYE
+Cores connected to free terminals: {}.	Ledere tilsluttet frie klemmer: {}.
 Cores connected: {}, new spare terminals: {}.	Tilsluttede ledere: {}, nye reserveklemmer: {}.
 Corner {}	Hjørne {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hjørne: to ledere i ret vinkel; med automatisk forbindelse slået til forbindes tilslutningspunkter over for dets arme med det
@@ -1058,6 +1060,7 @@ Duplicate	Dupliker
 Each device tag of the column links to its device on a report page	Hver enhedsbetegnelse i kolonnen linker til sin enhed på en rapportside
 Each example builds on the one before and shows more of the features.	Hvert eksempel bygger på det forrige og viser flere af funktionerne.
 Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Hver fri leder får en ny reserveklemme på begge kablets klemrækker, som placeres senere
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Hver fri leder kommer på en klemme på begge rækker, som endnu ikke er på nogen side, og som intet er tilsluttet
 Each point-to-point connection can belong to a harness	Hver punkt-til-punkt-forbindelse kan høre til et ledningsnet
 Each request can still be taken back with one undo or Restore	Hver anmodning kan stadig tages tilbage med én fortrydelse eller Gendan
 Earlier in the order of the pages	Tidligere i sidernes rækkefølge
@@ -1246,6 +1249,7 @@ Follows its condition: use Apply conditions	Følger sin betingelse: brug Anvend 
 Font	Skrifttype
 Foot	Start
 For	Til
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	For et kabel uden tegnet forbindelse: dets frie ledere kommer på klemmer i to rækker, som placeres senere
 For pages that choose none; before the plot frame's title block and the project default.	For sider, der ikke vælger et; før tegningsrammens tegningshoved og projektets standard.
 For parts without Stock length; longer profiles have to be joined	For artikler uden Stock length; længere profiler skal samles
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	For artikler uden temperaturdata (Max temperature, Operating temperature); 0: kontrolleres ikke
@@ -1628,6 +1632,7 @@ Last save confirmed by the project server: {}	Seneste lagring bekræftet af proj
 Last {} s	Sidste {} s
 Later in the order of the pages	Senere i sidernes rækkefølge
 Latitude, longitude	Bredde, længde
+Lay from terminal strip	Læg fra klemrække
 Layer {}	Lag {}
 Layer: {}	Lag: {}
 Layers ({})	Lag ({})
@@ -2015,6 +2020,7 @@ No fault	Ingen fejl
 No field cables: place the enclosures and field devices at nodes of the route network.	Ingen feltkabler: placer kapslingerne og feltenhederne ved knuder i føringsnettet.
 No filter fans: an air/air heat exchanger or a cooling unit	Ingen filterventilatorer: en luft/luft-varmeveksler eller en køleenhed
 No free place is left for {} in this enclosure	Der er ingen ledig plads tilbage til {} i denne kapsling
+No free terminal of their kind on both strips for the cores {}	Ingen fri klemme af deres slags på begge rækker til lederne {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Endnu intet jordmonteret solcellefelt: rækker af skrå borde på rammede stolper på grunden.
 No gesture	Ingen bevægelse
 No harnesses defined.	Ingen ledningsnet defineret.
@@ -2149,7 +2155,9 @@ On a locked layer that is not plotted and not imported	På et låst lag, der hve
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	På berøringsskærm og pegefelt. Kun panorering: knib zoomer ikke; kun zoom: rulning med to fingre på pegefeltet zoomer også, hvor systemet skelner pegefelter. En finger virker som venstre museknap.
 On a touch screen; trackpads leave three-finger gestures to the system.	På berøringsskærm; pegefelter overlader bevægelser med tre fingre til systemet.
 On a wall: it is moved in the layout space	På en væg: den flyttes i layoutrummet
+On free terminals	På frie klemmer
 On half of the working plane	På halvdelen af arbejdsplanet
+On new spare terminals	På nye reserveklemmer
 On startup	Ved start
 On the centre line, straight from the luminaires that shine in emergency operation	På midterlinjen, direkte fra de armaturer, der lyser i nøddrift
 On the roof, joined to the air-termination conductors; move it to its place	På taget, forbundet med fanglederne; flyt den på plads
@@ -4074,6 +4082,7 @@ taken over	overtaget
 the device before it	enheden før
 the project data (page list, devices, settings)	projektdataene (sideliste, enheder, indstillinger)
 then	så
+to {}	til {}
 unsaved	ikke gemt
 used {} times	brugt {} gange
 value set…	værdisæt…
@@ -4428,12 +4437,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rør- / slangeliste
 🔎 Data portal	🔎 Dataportal
 🗄 Parts database	🗄 Artikeldatabase
-Connect free cores to free terminals	Tilslut frie ledere til frie klemmer
-Cores connected to free terminals: {}.	Ledere tilsluttet frie klemmer: {}.
-Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Hver fri leder kommer på en klemme på begge rækker, som endnu ikke er på nogen side, og som intet er tilsluttet
-No free terminal of their kind on both strips for the cores {}	Ingen fri klemme af deres slags på begge rækker til lederne {}
-For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	For et kabel uden tegnet forbindelse: dets frie ledere kommer på klemmer i to rækker, som placeres senere
-Lay from terminal strip	Læg fra klemrække
-On free terminals	På frie klemmer
-On new spare terminals	På nye reserveklemmer
-to {}	til {}

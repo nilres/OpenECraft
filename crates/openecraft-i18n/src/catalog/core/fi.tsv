@@ -4984,6 +4984,7 @@ yellow	keltainen
 {}: mounting problem {}: {}	{}: asennusongelma {}: {}
 {}: neither a rated short-time withstand current (Icw) nor a rated conditional short-circuit current (Icc) is declared	{}: lyhytaikaista mitoituskestovirtaa (Icw) eikä ehdollista mitoitusoikosulkuvirtaa (Icc) ole ilmoitettu
 {}: no consumption data for {}	{}: ei kulutustietoja kohteelle {}
+{}: no core connects two terminal strips yet; draw one connection of the cable or name the two strips	{}: mikään johdin ei vielä yhdistä kahta riviliitintä; piirrä yksi kaapelin liitäntä tai nimeä molemmat riviliittimet
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: sillalle {} ei ole siltaosaa (riviliitinosan tekninen tieto Jumper)
 {}: no light	{}: ei valoa
 {}: no part assigned	{}: osaa ei ole määritetty
@@ -5338,4 +5339,3 @@ yellow	keltainen
 Δt0.5 (K)	Δt0,5 (K)
 Δt1.0 (K)	Δt1,0 (K)
 … {} more rows: Page properties › Continue on following pages	… {} riviä lisää: Sivun ominaisuudet › Jatka seuraaville sivuille
-{}: no core connects two terminal strips yet; draw one connection of the cable or name the two strips	{}: mikään johdin ei vielä yhdistä kahta riviliitintä; piirrä yksi kaapelin liitäntä tai nimeä molemmat riviliittimet

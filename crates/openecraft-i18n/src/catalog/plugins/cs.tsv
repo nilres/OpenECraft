@@ -508,6 +508,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Vygen
 Give a device tag or a part number	Zadejte označení přístroje nebo číslo dílu
 Give a macro box, the name of a macro or all	Zadejte rámeček makra, název makra nebo všechny
 Give a macro or the name of one the project has	Zadejte makro nebo název makra projektu
+Give both terminal strips, from and to, or none	Uveďte obě svorkovnice, from a to, nebo žádnou
 Give either a page or a building and a level	Zadejte buď stránku, nebo budovu a hladinu
 Give either view or definition	Zadejte buď view, nebo definition
 Give items to add or to release	Zadejte prvky k přidání nebo uvolnění
@@ -1250,6 +1251,7 @@ Property values the objects inside take while they have none of their own (prope
 Property {} is not inherited from regions	Vlastnost {} se z oblastí nedědí
 Property {} needs a text or a number	Vlastnost {} vyžaduje text nebo číslo
 Put in front of the numbers, e.g. W	Předřazeno před čísla, např. W
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Dát žíly na svorky svorkovnic, které ještě nejsou na žádné stránce a na které není nic připojeno, místo vytváření nových; without_terminal uvede zbylé žíly
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Umístí přístroj ze schématu do skříně (na montážní desku, na lištu na ní nebo na dveře): jeho velikost podle jeho dílu, nacvaknutý na lištu, na kterou se vejde; dříve umístěný jinde se přesune
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Umístí výkres jiné profese, zadaný jako text DXF, pod stránku nebo hladinu jako referenční výkres (nástroj add_reference_drawing jej načte ze souboru DXF nebo DWG)
 Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Umístí volnou žílu kabelu na spojení vodiče v bodě stránky: první volnou nebo uvedenou. Ochranná žíla jde jen na ochranný vodič, stínění na stínění. Odpoví žilami, které jsou ještě volné
@@ -1548,6 +1550,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Symbo
 T-connections: dot, large_dot or none	Spojení T: dot, large_dot nebo none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-kus: směr stopky; most: strana, odkud spojení přichází (left, right, up nebo down)
 Tag new devices by the format (default off: letter & n)	Označovat nová zařízení podle formátu (výchozí vypnuto: letter & n)
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Označení svorkovnice, od které kabel vede, pro kabel, který ještě není na dvou svorkovnicích nebo je na více než dvou; s to
+Tag of the terminal strip the cable goes to; with from	Označení svorkovnice, ke které kabel vede; s from
 Tag of the terminal strip, e.g. -X1	Označení svorkovnice, např. -X1
 Tags of the devices that move it back	Označení přístrojů, které jím pohybují zpět
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Označení přístrojů, které jím pohybují vpřed, dokud jsou zapnuté nebo pracují, oddělená mezerami; motor s chodem vlevo jím pohybuje zpět
@@ -2001,7 +2005,3 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {}: part {} is discontinued	{}: výroba artiklu {} je ukončena
 {}: part {} is discontinued, successor {}	{}: výroba artiklu {} je ukončena, nástupce {}
 {}: the program to run is missing	{}: chybí program ke spuštění
-Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Dát žíly na svorky svorkovnic, které ještě nejsou na žádné stránce a na které není nic připojeno, místo vytváření nových; without_terminal uvede zbylé žíly
-Give both terminal strips, from and to, or none	Uveďte obě svorkovnice, from a to, nebo žádnou
-Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Označení svorkovnice, od které kabel vede, pro kabel, který ještě není na dvou svorkovnicích nebo je na více než dvou; s to
-Tag of the terminal strip the cable goes to; with from	Označení svorkovnice, ke které kabel vede; s from

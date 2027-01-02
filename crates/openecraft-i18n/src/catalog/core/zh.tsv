@@ -3104,6 +3104,7 @@ yellow	黄色
 {}: mounting planes {} and {} run into each other	{}：安装平面 {} 与 {} 相互穿过
 {}: mounting problem {}: {}	{}：安装问题 {}：{}
 {}: no consumption data for {}	{}：没有 {} 的消耗数据
+{}: no core connects two terminal strips yet; draw one connection of the cable or name the two strips	{}：还没有线芯连接两个端子排；请绘制该电缆的一个连接或指定两个端子排
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}：跳线 {} 没有跳线部件（端子部件的技术数据 Jumper）
 {}: no light	{}：无光
 {}: no part assigned	{}：未分配部件
@@ -3264,4 +3265,3 @@ yellow	黄色
 {}{} is {} mm off its position (tolerance {} mm)	{}{} 偏离其位置 {} mm（公差 {} mm）
 ~ length assumed: no wire of the connector has a length	~ 假定长度：该连接器的导线均无长度
 Ø{} has two exceptions	Ø{} 有两个例外
-{}: no core connects two terminal strips yet; draw one connection of the cable or name the two strips	{}：还没有线芯连接两个端子排；请绘制该电缆的一个连接或指定两个端子排

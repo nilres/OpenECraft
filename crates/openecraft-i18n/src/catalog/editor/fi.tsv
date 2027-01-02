@@ -1025,6 +1025,7 @@ Conflicts of the operation journal	Toimintolokin ristiriidat
 Conflicts without a side: {}	Ristiriidat ilman valittua puolta: {}
 Connect an AI service in the settings first.	Yhdistä ensin tekoälypalvelu asetuksissa.
 Connect an AI service…	Yhdistä tekoälypalvelu…
+Connect free cores to free terminals	Kytke vapaat johtimet vapaisiin liittimiin
 Connect free cores to spare terminals	Kytke vapaat johtimet varaliittimiin
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Yhdistä valitsemasi tekoälypalvelu: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, tämän tietokoneen malli (Ollama, LM Studio) tai mikä tahansa palvelu, jossa on OpenAI-rajapinta.
 Connected to the project server	Yhdistetty projektipalvelimeen
@@ -1121,6 +1122,7 @@ Copy…	Kopioi…
 Core designations separated by blanks	Johdinmerkinnät välilyönneillä erotettuina
 Core labels placed by hand	Johdinmerkinnät sijoitettu käsin
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Johtimet 1, 2, 3 … ristityille johdoille sekä GNYE
+Cores connected to free terminals: {}.	Vapaisiin liittimiin kytketyt johtimet: {}.
 Cores connected: {}, new spare terminals: {}.	Kytketyt johtimet: {}, uudet varaliittimet: {}.
 Corner {}	Kulma {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Kulma: kaksi johdinta suorassa kulmassa; automaattisen kytkennän ollessa päällä sen haaroja vastapäätä olevat liitäntäpisteet johdotetaan siihen
@@ -1562,6 +1564,7 @@ Each cycle of the simulation is one cycle of the PLC: the simulation waits for i
 Each device tag of the column links to its device on a report page	Sarakkeen jokainen laitetunnus linkittää laitteeseensa raporttisivulla
 Each example builds on the one before and shows more of the features.	Jokainen esimerkki rakentuu edellisen päälle ja näyttää enemmän toiminnoista.
 Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Jokainen vapaa johdin saa uuden varaliittimen kaapelin molempiin riviliittimiin, sijoitetaan myöhemmin
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Jokainen vapaa johdin kytketään molemmissa riviliittimissä liittimeen, joka ei ole vielä millään sivulla ja johon ei ole kytketty mitään
 Each point-to-point connection can belong to a harness	Jokainen pisteestä pisteeseen -yhteys voi kuulua johtosarjaan
 Each request can still be taken back with one undo or Restore	Jokaisen pyynnön voi edelleen perua yhdellä kumoamisella tai Palauta-toiminnolla
 Each side names only what a wire connects to the terminal there (device and connection point, cable and core) instead of every device of its potential	Kumpikin puoli ilmoittaa vain sen, minkä johdin kytkee riviliittimeen (laite ja liitäntäpiste, kaapeli ja johdin) kaikkien saman potentiaalin laitteiden sijaan
@@ -1832,6 +1835,7 @@ Font	Fontti
 Font sizes	Fonttikoot
 Foot	Alku
 For	Kohteelle
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Kaapelille ilman piirrettyä liitäntää: sen vapaat johtimet kytketään kahden riviliittimen liittimiin, jotka sijoitetaan myöhemmin
 For pages that choose none; before the plot frame's title block and the project default.	Sivuille, jotka eivät valitse omaa; ennen piirustuskehyksen nimiötä ja projektin oletusta.
 For parts without Stock length; longer profiles have to be joined	Osille, joilla ei ole arvoa Stock length; pidemmät profiilit on jatkettava
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Osille, joilla ei ole lämpötilatietoja (Max temperature, Operating temperature); 0: ei tarkisteta
@@ -2351,6 +2355,7 @@ Last {} s	Viimeiset {} s
 Later	Myöhemmin
 Later in the order of the pages	Myöhemmäksi sivujen järjestyksessä
 Latitude, longitude	Leveys, pituus
+Lay from terminal strip	Vedä riviliittimestä
 Lay it beside this route: it goes along when that one changes	Aseta se tämän reitin viereen: se kulkee mukana, kun reitti muuttuu
 Lay jumpers through the cable ducts	Vedä sillat johtokanavissa
 Lay the route selected through points: click the surfaces it is to pass, one after the other	Reititä valittu yhteys pisteiden kautta: napsauta pintoja, joiden kautta sen tulee kulkea, yksi kerrallaan
@@ -2874,6 +2879,7 @@ No file is ticked	Yhtään tiedostoa ei ole valittu
 No filter fans: an air/air heat exchanger or a cooling unit	Ei suodatinpuhaltimia: ilma/ilma-lämmönsiirrin tai jäähdytyslaite
 No free core	Ei vapaata johdinta
 No free place is left for {} in this enclosure	Tässä kotelossa ei ole enää vapaata paikkaa kohteelle {}
+No free terminal of their kind on both strips for the cores {}	Molemmissa riviliittimissä ei ole oikeanlaista vapaata liitintä johtimille {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Ei vielä maa-asennettua aurinkopaneelikenttää: kallistettujen pöytien rivejä lyöntipaaluilla tontilla.
 No gesture	Ei elettä
 No grid operator is known for this site: choose yours in the list or enter its name.	Tälle kohteelle ei tunneta verkkoyhtiötä: valitse oma luettelosta tai anna sen nimi.
@@ -3075,8 +3081,10 @@ On a locked layer that is not plotted and not imported	Lukitulla tasolla, jota e
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	Kosketusnäytöllä ja kosketuslevyllä. Vain panorointi: nipistys ei zoomaa; vain zoomaus: vieritys kahdella sormella kosketuslevyllä zoomaa myös, jos järjestelmä tunnistaa kosketuslevyt. Yksi sormi toimii kuin hiiren vasen painike.
 On a touch screen; trackpads leave three-finger gestures to the system.	Kosketusnäytöllä; kosketuslevyt jättävät kolmen sormen eleet järjestelmälle.
 On a wall: it is moved in the layout space	Seinällä: se siirretään asettelutilassa
+On free terminals	Vapaisiin liittimiin
 On half of the working plane	Työtason puolella
 On its own clock	Omalla kellolla
+On new spare terminals	Uusiin varaliittimiin
 On one line, separated by	Yhdellä rivillä, erottimena
 On schematic pages the texts of the box are drawn in the scale of the page: at 1 : 2 half as large. On other pages they keep their size	Kytkentäkaaviosivuilla laatikon tekstit piirretään sivun mittakaavassa: mittakaavassa 1 : 2 puolet pienempinä. Muilla sivuilla ne säilyttävät kokonsa
 On startup	Käynnistettäessä
@@ -5877,6 +5885,7 @@ the device before it	edellinen laite
 the project data (page list, devices, settings)	projektin tiedot (sivuluettelo, laitteet, asetukset)
 then	niin
 through: {}	kautta: {}
+to {}	kohteeseen {}
 transformer-rated	virtamuuntajamittaus
 unsaved	tallentamaton
 used {} times	käytetty {} kertaa
@@ -6360,12 +6369,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Putki- / putkistoluettelo
 🔎 Data portal	🔎 Dataportaali
 🗄 Parts database	🗄 Osatietokanta
-Connect free cores to free terminals	Kytke vapaat johtimet vapaisiin liittimiin
-Cores connected to free terminals: {}.	Vapaisiin liittimiin kytketyt johtimet: {}.
-Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Jokainen vapaa johdin kytketään molemmissa riviliittimissä liittimeen, joka ei ole vielä millään sivulla ja johon ei ole kytketty mitään
-No free terminal of their kind on both strips for the cores {}	Molemmissa riviliittimissä ei ole oikeanlaista vapaata liitintä johtimille {}
-For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	Kaapelille ilman piirrettyä liitäntää: sen vapaat johtimet kytketään kahden riviliittimen liittimiin, jotka sijoitetaan myöhemmin
-Lay from terminal strip	Vedä riviliittimestä
-On free terminals	Vapaisiin liittimiin
-On new spare terminals	Uusiin varaliittimiin
-to {}	kohteeseen {}

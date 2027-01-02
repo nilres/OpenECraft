@@ -508,6 +508,7 @@ Generates the program of the busbar machine: cuts, punched holes and bends	Gener
 Give a device tag or a part number	Podaj oznaczenie urządzenia lub numer części
 Give a macro box, the name of a macro or all	Podaj ramkę makra, nazwę makra lub wszystkie
 Give a macro or the name of one the project has	Podaj makro lub nazwę makra projektu
+Give both terminal strips, from and to, or none	Podaj obie listwy zaciskowe, from i to, albo żadną
 Give either a page or a building and a level	Podaj stronę albo budynek i poziom
 Give either view or definition	Podaj albo view, albo definition
 Give items to add or to release	Podaj elementy do dodania lub zwolnienia
@@ -1251,6 +1252,7 @@ Property values the objects inside take while they have none of their own (prope
 Property {} is not inherited from regions	Właściwość {} nie jest dziedziczona z obszarów
 Property {} needs a text or a number	Właściwość {} wymaga tekstu lub liczby
 Put in front of the numbers, e.g. W	Umieszczane przed numerami, np. W
+Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Umieścić żyły na zaciskach listew, które nie są jeszcze na żadnej stronie i do których nic nie jest podłączone, zamiast tworzyć nowe; without_terminal podaje pozostałe żyły
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Umieszcza urządzenie ze schematu w obudowie (na płycie montażowej, na szynie na niej lub na drzwiach): jego rozmiar z jego artykułu, zatrzaśnięte na pasującej szynie; wcześniej umieszczone gdzie indziej, zostaje przesunięte
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Umieszcza rysunek innej branży, podany jako tekst DXF, pod stroną lub poziomem jako rysunek referencyjny (narzędzie add_reference_drawing wczytuje go z pliku DXF lub DWG)
 Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Umieszcza wolną żyłę kabla na połączeniu przewodu w punkcie strony: pierwszą wolną lub podaną. Żyła ochronna trafia tylko na przewód ochronny, ekran na ekran. Odpowiada żyłami, które są jeszcze wolne
@@ -1549,6 +1551,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Symbo
 T-connections: dot, large_dot or none	Połączenia T: dot, large_dot lub none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Trójnik: kierunek trzonu; mostek: strona, z której wchodzi połączenie (left, right, up lub down)
 Tag new devices by the format (default off: letter & n)	Oznaczaj nowe urządzenia według formatu (domyślnie wyłączone: letter & n)
+Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Oznaczenie listwy zaciskowej, od której biegnie kabel, dla kabla, który nie jest jeszcze na dwóch listwach lub jest na więcej niż dwóch; z to
+Tag of the terminal strip the cable goes to; with from	Oznaczenie listwy zaciskowej, do której biegnie kabel; z from
 Tag of the terminal strip, e.g. -X1	Oznaczenie listwy zaciskowej, np. -X1
 Tags of the devices that move it back	Oznaczenia urządzeń, które poruszają go do tyłu
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Oznaczenia urządzeń, które poruszają go do przodu, dopóki są włączone lub pracują, rozdzielone spacjami; silnik obracający się w lewo porusza go do tyłu
@@ -2004,7 +2008,3 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {}: part {} is discontinued	{}: artykuł {} jest wycofany
 {}: part {} is discontinued, successor {}	{}: artykuł {} jest wycofany, następca {}
 {}: the program to run is missing	{}: brak programu do uruchomienia
-Put the cores on terminals the strips have on no page yet and that nothing connects, instead of making new ones; without_terminal names the cores left	Umieścić żyły na zaciskach listew, które nie są jeszcze na żadnej stronie i do których nic nie jest podłączone, zamiast tworzyć nowe; without_terminal podaje pozostałe żyły
-Give both terminal strips, from and to, or none	Podaj obie listwy zaciskowe, from i to, albo żadną
-Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Oznaczenie listwy zaciskowej, od której biegnie kabel, dla kabla, który nie jest jeszcze na dwóch listwach lub jest na więcej niż dwóch; z to
-Tag of the terminal strip the cable goes to; with from	Oznaczenie listwy zaciskowej, do której biegnie kabel; z from

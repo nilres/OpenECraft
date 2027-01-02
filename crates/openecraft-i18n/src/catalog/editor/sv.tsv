@@ -674,6 +674,7 @@ Conductive frame	Ledande stativ
 Conflicts	Konflikter
 Connect an AI service in the settings first.	Anslut först en AI-tjänst i inställningarna.
 Connect an AI service…	Anslut en AI-tjänst…
+Connect free cores to free terminals	Anslut lediga ledare till lediga plintar
 Connect free cores to spare terminals	Anslut lediga ledare till reservplintar
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Anslut valfri AI-tjänst: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, en modell på den här datorn (Ollama, LM Studio) eller valfri tjänst med OpenAI-gränssnittet.
 Connected to:	Ansluten till:
@@ -737,6 +738,7 @@ Copy…	Kopiera…
 Core designations separated by blanks	Ledarbeteckningar åtskilda med blanksteg
 Core labels placed by hand	Ledarbeteckningar placerade manuellt
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Ledare 1, 2, 3 … för de korsade ledningarna, plus GNYE
+Cores connected to free terminals: {}.	Ledare anslutna till lediga plintar: {}.
 Cores connected: {}, new spare terminals: {}.	Anslutna ledare: {}, nya reservplintar: {}.
 Corner {}	Hörn {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hörn: två ledare i rät vinkel; med automatisk anslutning på kopplas anslutningspunkter som är vända mot dess armar till det
@@ -1058,6 +1060,7 @@ Duplicate	Duplicera
 Each device tag of the column links to its device on a report page	Varje enhetsbeteckning i kolumnen länkar till sin enhet på en rapportsida
 Each example builds on the one before and shows more of the features.	Varje exempel bygger på det föregående och visar fler av funktionerna.
 Each free core gets a new spare terminal on both terminal strips of the cable, to be placed later	Varje ledig ledare får en ny reservplint på kabelns båda plintrader, att placera senare
+Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Varje ledig ledare hamnar på en plint på båda raderna som ännu inte är på någon sida och som inget är anslutet till
 Each point-to-point connection can belong to a harness	Varje punkt-till-punkt-förbindelse kan tillhöra en kabelstam
 Each request can still be taken back with one undo or Restore	Varje förfrågan kan fortfarande tas tillbaka med en ångring eller Återställ
 Earlier in the order of the pages	Tidigare i sidornas ordning
@@ -1246,6 +1249,7 @@ Follows its condition: use Apply conditions	Följer sitt villkor: använd Tillä
 Font	Teckensnitt
 Foot	Början
 For	För
+For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	För en kabel utan ritad förbindning: dess lediga ledare hamnar på plintar i två rader, som placeras senare
 For pages that choose none; before the plot frame's title block and the project default.	För sidor som inte väljer någon; före ritningsramens namnruta och projektets standard.
 For parts without Stock length; longer profiles have to be joined	För artiklar utan Stock length; längre profiler måste skarvas
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	För artiklar utan temperaturdata (Max temperature, Operating temperature); 0: kontrolleras inte
@@ -1628,6 +1632,7 @@ Last save confirmed by the project server: {}	Senaste sparning som projektserver
 Last {} s	Senaste {} s
 Later in the order of the pages	Senare i sidornas ordning
 Latitude, longitude	Latitud, longitud
+Lay from terminal strip	Förlägg från plintrad
 Layer {}	Lager {}
 Layer: {}	Lager: {}
 Layers ({})	Lager ({})
@@ -2015,6 +2020,7 @@ No fault	Inget fel
 No field cables: place the enclosures and field devices at nodes of the route network.	Inga fältkablar: placera kapslingarna och fältapparaterna vid noder i kabelvägsnätet.
 No filter fans: an air/air heat exchanger or a cooling unit	Inga filterfläktar: en luft/luft-värmeväxlare eller ett kylaggregat
 No free place is left for {} in this enclosure	Det finns ingen ledig plats kvar för {} i denna kapsling
+No free terminal of their kind on both strips for the cores {}	Ingen ledig plint av deras slag på båda raderna för ledarna {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Inget markmonterat solcellsfält ännu: rader av lutade bord på nedslagna stolpar på tomten.
 No gesture	Ingen gest
 No harnesses defined.	Inga kabelstammar definierade.
@@ -2149,7 +2155,9 @@ On a locked layer that is not plotted and not imported	På ett låst lager som v
 On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: scrolling with two fingers on a trackpad zooms too, where the system tells trackpads apart. One finger works like the left mouse button.	På pekskärm och styrplatta. Endast panorera: nypning zoomar inte; endast zooma: rullning med två fingrar på styrplattan zoomar också, där systemet skiljer ut styrplattor. Ett finger fungerar som vänster musknapp.
 On a touch screen; trackpads leave three-finger gestures to the system.	På pekskärm; styrplattor lämnar gester med tre fingrar åt systemet.
 On a wall: it is moved in the layout space	På en vägg: den flyttas i layoutytan
+On free terminals	På lediga plintar
 On half of the working plane	På hälften av arbetsplanet
+On new spare terminals	På nya reservplintar
 On startup	Vid start
 On the centre line, straight from the luminaires that shine in emergency operation	På mittlinjen, direkt från de armaturer som lyser vid nöddrift
 On the roof, joined to the air-termination conductors; move it to its place	På taket, förbunden med uppfångningsledarna; flytta den till sin plats
@@ -4074,6 +4082,7 @@ taken over	överförd
 the device before it	apparaten före
 the project data (page list, devices, settings)	projektdata (sidlista, apparater, inställningar)
 then	så
+to {}	till {}
 unsaved	inte sparat
 used {} times	används {} gånger
 value set…	värdeuppsättning…
@@ -4428,12 +4437,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rör- / slanglista
 🔎 Data portal	🔎 Dataportal
 🗄 Parts database	🗄 Artikeldatabas
-Connect free cores to free terminals	Anslut lediga ledare till lediga plintar
-Cores connected to free terminals: {}.	Ledare anslutna till lediga plintar: {}.
-Each free core goes on a terminal of both strips that is on no page yet and that nothing connects	Varje ledig ledare hamnar på en plint på båda raderna som ännu inte är på någon sida och som inget är anslutet till
-No free terminal of their kind on both strips for the cores {}	Ingen ledig plint av deras slag på båda raderna för ledarna {}
-For a cable without a drawn connection: its free cores go on terminals of two strips, which are placed later	För en kabel utan ritad förbindning: dess lediga ledare hamnar på plintar i två rader, som placeras senare
-Lay from terminal strip	Förlägg från plintrad
-On free terminals	På lediga plintar
-On new spare terminals	På nya reservplintar
-to {}	till {}
