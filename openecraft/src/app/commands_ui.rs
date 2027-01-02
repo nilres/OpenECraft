@@ -71,7 +71,7 @@ impl App {
         if self.active_doc == Pane::LayoutView && matches!(cmd, Cmd::Cut | Cmd::Copy | Cmd::Paste) {
             return if cmd == Cmd::Paste { self.panel_ui.can_paste() } else { !self.panel_ui.selection.is_empty() };
         }
-        if self.active_doc == Pane::LayoutView && matches!(cmd, Cmd::PasteKeepTags | Cmd::PasteNumberLater) {
+        if self.active_doc == Pane::LayoutView && matches!(cmd, Cmd::PasteNewTags | Cmd::PasteKeepTags | Cmd::PasteNumberLater) {
             return false;
         }
         if cmd == Cmd::Delete && self.deletes_of_views() {
@@ -95,7 +95,7 @@ impl App {
             // The section is one of the page, not of the panel layout.
             Cmd::CutSection => has_sel && self.active_doc != Pane::LayoutView,
             Cmd::Cut | Cmd::Copy | Cmd::Delete | Cmd::Mirror | Cmd::BringToFront | Cmd::BringForward | Cmd::SendBackward | Cmd::SendToBack | Cmd::MoveBy | Cmd::MultipleCopy | Cmd::SaveSelectionAsMacro | Cmd::AutoConnectSelection => has_sel,
-            Cmd::Paste | Cmd::PasteKeepTags | Cmd::PasteNumberLater => self.editor.clip.as_ref().is_some_and(|clip| self.page_editable() || clip.only_graphics()),
+            Cmd::Paste | Cmd::PasteNewTags | Cmd::PasteKeepTags | Cmd::PasteNumberLater => self.editor.clip.as_ref().is_some_and(|clip| self.page_editable() || clip.only_graphics()),
             Cmd::CopyToProject => self.active_doc != Pane::LayoutView && !self.copy_targets().is_empty() && self.copy_source_ok(),
             Cmd::AlignCoreLabels => self.core_label_definition().is_some(),
             Cmd::TrackNet | Cmd::TrackSignal | Cmd::TrackPotential => self.selected_wire().is_some() || self.editor.tracking.as_ref().map(|t| t.extent) == tracked_extent(cmd),
@@ -129,6 +129,7 @@ impl App {
             Cmd::ExchangeConnectionEnds => !self.view_only() && self.plugins.command("exchange_connection_ends").is_some() && self.selected_connection().is_some(),
             Cmd::RenameCable => self.selected_cable().is_some_and(|id| !self.cable_outside(id)) && self.page_unlocked() && !self.view_only() && self.can_rename_cable(),
             Cmd::GenerateCables => !self.view_only() && self.plugins.command("generate_lines").is_some(),
+            Cmd::SelectCableParts => !self.view_only() && !self.session.prj.cables.is_empty() && self.plugins.command("select_cable_parts").is_some(),
             Cmd::NewDevice => !self.view_only() && self.plugins.command("create_devices").is_some(),
             Cmd::NumberCables => !self.view_only() && !self.session.prj.cables.is_empty() && self.plugins.command("number_cables").is_some(),
             Cmd::NewTerminalStrip => !self.view_only(),
@@ -968,14 +969,15 @@ impl App {
                     Err(e) => self.notify_error(ctx, e),
                 }
             }
-            Cmd::Paste | Cmd::PasteKeepTags | Cmd::PasteNumberLater => {
+            Cmd::Paste | Cmd::PasteNewTags | Cmd::PasteKeepTags | Cmd::PasteNumberLater => {
                 if let Some(clip) = self.editor.clip.clone() {
                     let text = self.editor.clip_text.clone();
                     let at = self.editor.paste_at(&self.session.prj, page, &clip, &text);
                     let tags = match cmd {
+                        Cmd::PasteNewTags => ops::PasteTags::New,
                         Cmd::PasteKeepTags => ops::PasteTags::Keep,
                         Cmd::PasteNumberLater => ops::PasteTags::Later,
-                        _ => ops::PasteTags::New,
+                        _ => self.session.prj.device_tags.paste,
                     };
                     self.editor.selection = self.paste_items(page, &clip, at, tags);
                     self.editor.set_tool(Tool::Select);
@@ -1268,6 +1270,7 @@ impl App {
                 }
             }
             Cmd::GenerateCables => self.open_cable_generation(),
+            Cmd::SelectCableParts => self.cable_selection.show = true,
             Cmd::ExchangeDeviceTags => {
                 if let Some((a, b)) = self.two_selected_devices() {
                     self.exchange_device_tags(ctx, &a, &b);

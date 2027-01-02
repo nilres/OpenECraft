@@ -95,7 +95,7 @@ pub static TABS: &[Tab] = &[
         key_tip: 'H',
         context: false,
         groups: &[
-            g("clipboard", tr_const!("Clipboard"), &[L(C::Paste), S(C::PasteKeepTags), S(C::PasteNumberLater), S(C::Cut), S(C::CutSection), S(C::Copy), S(C::MultipleCopy), S(C::CopyToProject)]),
+            g("clipboard", tr_const!("Clipboard"), &[L(C::Paste), S(C::PasteNewTags), S(C::PasteKeepTags), S(C::PasteNumberLater), S(C::Cut), S(C::CutSection), S(C::Copy), S(C::MultipleCopy), S(C::CopyToProject)]),
             g(
                 "page",
                 tr_const!("Page"),
@@ -212,7 +212,7 @@ pub static TABS: &[Tab] = &[
             g("navigators", tr_const!("Navigators"), &[S(C::ConnectionsPane), S(C::CablesPane)]),
             g("numbering", tr_const!("Numbering"), &[L(C::WireNumbering), S(C::NumberCables)]),
             g("ends", tr_const!("Source and target"), &[L(C::ExchangeConnectionEnds)]),
-            g("cables", tr_const!("Cables"), &[L(C::CableEditor), L(C::GenerateCables), S(C::RenameCable), S(C::AlignCoreLabels)]),
+            g("cables", tr_const!("Cables"), &[L(C::CableEditor), L(C::GenerateCables), S(C::SelectCableParts), S(C::RenameCable), S(C::AlignCoreLabels)]),
             g("potentials", tr_const!("Potentials"), &[L(C::Potentials), L(C::ConnectionClasses), S(C::TrackNet), S(C::TrackSignal), S(C::TrackPotential)]),
             g("harnesses", tr_const!("Harnesses"), &[L(C::Harnesses), S(C::HarnessesPane)]),
             g("field", tr_const!("Field wiring"), &[L(C::FieldWiring)]),
@@ -310,7 +310,7 @@ pub static TABS: &[Tab] = &[
                 tr_const!("View"),
                 &[L(C::Layout3d), S(C::LayoutFloorPlan), S(C::LayoutFront), S(C::LayoutDoor), S(C::LayoutDoorInside), S(C::LayoutWalls), S(C::LayoutPlanes), S(C::LayoutFit), S(C::LayoutViews), S(C::ShowInSchematic)],
             ),
-            g("show", tr_const!("Show"), &[S(C::LayoutWires), S(C::LayoutDuctFill), S(C::LayoutNetwork), S(C::LayoutHeat), S(C::LayoutLineup), S(C::LayoutDoorOpen), S(C::LayoutFramesOpen), S(C::LayoutSite), S(C::LayoutBuilding), S(C::LayoutHideFrontWalls), S(C::LayoutHideCeiling), S(C::LayoutHidePvModules), S(C::LayoutSeeThroughPv), S(C::LayoutHideHarnesses), S(C::LayoutOpenDucts), S(C::LayoutSection), S(C::LayoutCoversOff), S(C::LayoutZones), S(C::LayoutPaperPlan), S(C::LayoutOpenWalls)])
+            g("show", tr_const!("Show"), &[S(C::LayoutWires), S(C::LayoutDuctFill), S(C::LayoutNetwork), S(C::LayoutConnections), S(C::LayoutHeat), S(C::LayoutLineup), S(C::LayoutDoorOpen), S(C::LayoutFramesOpen), S(C::LayoutSite), S(C::LayoutBuilding), S(C::LayoutHideFrontWalls), S(C::LayoutHideCeiling), S(C::LayoutHidePvModules), S(C::LayoutSeeThroughPv), S(C::LayoutHideHarnesses), S(C::LayoutOpenDucts), S(C::LayoutSection), S(C::LayoutCoversOff), S(C::LayoutZones), S(C::LayoutPaperPlan), S(C::LayoutOpenWalls)])
                 .icon(openecraft_ui::icons::Icon::Eye),
             g("site", tr_const!("Site"), &[S(C::LayoutPlotBoundary), S(C::LayoutReferencePoint), S(C::LayoutMeasure), S(C::LayoutMoveBuildings), S(C::LayoutEarthing)]),
             g("production", tr_const!("Production"), &[L(C::LayoutNcData), L(C::Machining), S(C::LayoutReports), S(C::LayoutMountingPage), S(C::LayoutDrillingPage), S(C::LayoutModelViewPage)]),

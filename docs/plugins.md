@@ -274,7 +274,7 @@ levels the view is a list. `leaf` is the title of an object as a format, `sorts`
 order, and each of the `inputs` is a text that keeps the objects where one of its formats
 (`of`) contains it. The built-in plugin `project_views` brings `devices_by_structure` and
 `devices_by_type`, for the pages `pages` and `pages_by_structure` (levels `section`,
-`page_tree` and `panel_layout`) and the table `page_list`, and `connections` and `cables`. The root `wire_unit` lists the numbering units of the
+`page_tree` and `panel_layout`) and the table `page_list`, and `connections` and `cables` (the cables also by `structure`: `cables_by_structure`). The root `wire_unit` lists the numbering units of the
 connections, made from the analysis; a unit is the object `wire:<id>` of its first wire and its
 formats read `wire.number`, `wire.points`, `wire.name`, `wire.source`, `wire.target` (the devices of its first connection), `wire.potential`, `wire.color`, `wire.cross_section`, `wire.class`, `wire.cable` and `wire.page`. The views `messages` (root `issue`: the messages of the check by the category of their
 check, each the object `issue:<key>` of its finding; names `issue.severity`, `issue.check`, `issue.message`,
@@ -1030,7 +1030,8 @@ their `cable` and `core` until the cores are read instead.
 reads where its wires set none (empty: the colour its designation names and the cross-section of
 the cable). `set_core_pairs` says which cores are twisted with each other: `pairs` gives the pair index of each core in
 their order (`1 1 2 2`, `-` for none), `size` groups them (2 for pairs, 4 for star quads; protective conductors and cores left
-over are in none). `list_cable_cores` and `list_connections` give it as `pair`, and `cable_cores` reports a pair of one core.
+over are in none). `list_cable_cores` and `list_connections` give it as `pair`, and `cable_cores` reports a pair of one core. A connection definition point asks for a pair with `pair` (`ConnDef.pair`): `reassign_cores` gives `pair` as
+the `reason` where no core of it is there, and `list_connections` gives what is asked for as `pair_asked`.
 `unused_cores` lists the cores of a cable that carry no connection. `select_line` picks
 the part of a cable from a preselection list (`parts`, in order; without it the cable parts
 with at least the cross-section of the cable, the nearest one and then the fewest cores first): the first with enough cores for the cores in use and `spares`; a
@@ -1049,7 +1050,11 @@ made (`generated` in `list_cables`) and keeps its tag, part and length; `delete_
 and connections that end on one are only counted (`connections_on_released_pages`).
 `number_cables` gives the cables new tags in the order of the drawing, per structure and identifying letters
 (`start`, `step`, `keep_existing`: only tags with a question mark, `keep_letters`: on unless `false`, `manual_first`, `by_ends`,
-`cables`, `dry_run`); cables of released pages keep theirs (`released`). The check `core_count_mismatch` reports a cable whose number of cores differs from
+`cables`, `dry_run`); cables of released pages keep theirs (`released`). `cable_selection` shows and sets the preselection list of the project (`list` of objects with
+`part` and `max_voltage`, `spares`, `spares_from`), which `select_line` takes too; `select_cable_parts` chooses the
+parts of the generated cables from it (`cables`, `manual`: those made by hand too, `dry_run`) and names in
+`not_verified` what missing data left uncompared. A cable with `manual_part` (`set_cable`) is left alone.
+`generate_lines` numbers and selects in the same step with `number` and `select`. The check `core_count_mismatch` reports a cable whose number of cores differs from
 the cores its part names.
 A line bundles one medium (`media` of `add_cable` and `set_cable`: `cable`, `conduit`, `pipe`, `hose` or
 `busbar`). The cores of a pipe or hose line carry hoses, by the `key` of `list_hoses`, and refuse an electrical
