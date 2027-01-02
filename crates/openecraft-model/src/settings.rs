@@ -55,6 +55,14 @@ pub const PLC_SYMBOLIC_FALLBACK: &str = "project.plc_symbolic_fallback";
 /// output by sensors (F10.9, E-10-092).
 pub const PLC_TARGETS_ALIKE: &str = "project.plc_targets_alike";
 
+/// How target tracking writes the symbolic address it determines ([`plc_format_blocks`]); none: the whole tag (F10.6,
+/// E-10-122).
+pub const PLC_SYMBOLIC_FORMAT: &str = "project.plc_symbolic_format";
+
+/// The blocks of [`PLC_SYMBOLIC_FORMAT`]: the structure identifiers (`Aspect::key`), the tag without its sign, and the
+/// terminal, pin or connection point.
+pub const PLC_FORMAT_BLOCKS: [&str; 8] = ["assignment", "function", "installation", "location", "other", "product", "tag", "point"];
+
 /// The address scheme (`Scheme::key`) a new PLC station gets; none: that of Siemens (F10.9).
 pub const PLC_SCHEME: &str = "project.plc_scheme";
 
@@ -606,11 +614,32 @@ pub fn range(key: &str) -> Option<(i64, i64)> {
     }
 }
 
+/// The blocks of a format of symbolic addresses such as `{function}_{location}_{tag}`, each with the text before it.
+/// The format needs `{tag}`, takes each block once and ends with one.
+pub fn plc_format_blocks(format: &str) -> Result<Vec<(&str, &str)>, String> {
+    let (mut blocks, mut rest): (Vec<(&str, &str)>, &str) = (Vec::new(), format.trim());
+    while let Some((before, (name, after))) = rest.split_once('{').and_then(|(before, r)| Some((before, r.split_once('}')?))) {
+        if !PLC_FORMAT_BLOCKS.contains(&name) || before.contains('}') || blocks.iter().any(|(_, b)| *b == name) {
+            break;
+        }
+        blocks.push((before, name));
+        rest = after;
+    }
+    if !rest.is_empty() || !blocks.iter().any(|(_, b)| *b == "tag") {
+        let known: Vec<String> = PLC_FORMAT_BLOCKS.iter().map(|b| format!("{{{b}}}")).collect();
+        return Err(tr_fmt!("{} is no format of symbolic addresses: it needs {} and takes each of {} once, with text only before them", format.trim(), "{tag}", known.join(" ")));
+    }
+    Ok(blocks)
+}
+
 /// Refuses a value outside the range of a setting (also a length) and a colour not written `#rrggbb`
 /// (`key` the full key, `value` checked by its type; "" passes).
 pub fn check_range(key: &str, value: &str) -> Result<(), String> {
     if COLORS.contains(&key) && !value.trim().is_empty() && parse_color(value).is_none() {
         return Err(tr_fmt!("{} takes a colour written #rrggbb, not {}", key, value.trim()));
+    }
+    if key == PLC_SYMBOLIC_FORMAT && !value.trim().is_empty() {
+        plc_format_blocks(value)?;
     }
     let lengths = match key {
         MIN_TEXT_HEIGHT | MIN_TEXT_HEIGHT_FLOOR | TEXT_CLEARANCE => Some(TEXT_LIMIT_RANGE),

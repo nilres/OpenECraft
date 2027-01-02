@@ -395,7 +395,7 @@ fn tracking(prj: &Project) -> bool {
 /// The symbolic address target tracking determines for the point `(pi, si)` with its signal at the connection point
 /// `pin`: the tag of the device it leads to through terminals and plugs (E-10-037), else that of the last terminal
 /// or plug it reaches; empty for a point without sensor / actuator search (E-10-038). `input`: its direction, None for
-/// one that has none, which takes any device.
+/// one that has none, which takes any device. The format of the project writes the name (E-10-122).
 fn determine(prj: &Project, nl: &Netlist, symbols: &crate::symlib::Symbols, pi: usize, si: usize, pin: usize, input: Option<bool>) -> String {
     let s = &prj.pages[pi].symbols[si];
     if s.own(prj, "plc.no_target_search").is_some_and(|v| v.trim() == "true") {
@@ -410,18 +410,50 @@ fn determine(prj: &Project, nl: &Netlist, symbols: &crate::symlib::Symbols, pi: 
             match o.func(&def) {
                 Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection if !o.tag.trim().is_empty() => {
                     if alike || target_input(prj, o, &def).is_none_or(|i| Some(i) == input) {
-                        devices.push(o.tag.trim().to_string());
+                        devices.push((o.tag.trim().to_string(), o.pins.get(p.pin).cloned().unwrap_or_default()));
                     }
                 }
-                Func::Terminal => passed.push(format!("{}:{}", o.tag, prj.terminal_key(o))),
-                Func::Plug(_) => passed.push(format!("{}:{}", o.tag, o.label)),
+                Func::Terminal => passed.push((o.tag.clone(), prj.terminal_key(o))),
+                Func::Plug(_) => passed.push((o.tag.clone(), o.label.clone())),
                 _ => {}
             }
         }
     }
     // The bridged netlist joins the sides of terminals, so the order they are reached in is not known: the last in
     // natural order stands for the last one reached.
-    devices.into_iter().min_by(|a, b| natural_cmp(a, b)).or_else(|| passed.into_iter().max_by(|a, b| natural_cmp(a, b))).unwrap_or_default()
+    let order = |a: &(String, String), b: &(String, String)| natural_cmp(&a.0, &b.0).then_with(|| natural_cmp(&a.1, &b.1));
+    let format = crate::settings::resolve(prj, crate::settings::PLC_SYMBOLIC_FORMAT).0;
+    let device = devices.into_iter().min_by(order).map(|(tag, point)| format_symbolic(&format, &tag, &point, false));
+    device.or_else(|| passed.into_iter().max_by(order).map(|(tag, point)| format_symbolic(&format, &tag, &point, true))).unwrap_or_default()
+}
+
+/// The symbolic address of the target `tag` with its connection point in `format` (`settings::plc_format_blocks`); the
+/// text before a block without a value is left out, as is that of a block after such ones at the start. Without a valid
+/// format the whole tag. A terminal or plug pin (`pin`) is always named, as its tag alone is that of the strip.
+fn format_symbolic(format: &str, tag: &str, point: &str, pin: bool) -> String {
+    let Ok(blocks) = crate::settings::plc_format_blocks(format) else {
+        return if pin { format!("{tag}:{point}") } else { tag.to_string() };
+    };
+    let dt = crate::structure::Dt::parse(tag);
+    let mut name = String::new();
+    for (i, (before, block)) in blocks.iter().enumerate() {
+        let value = match *block {
+            "tag" => dt.name.trim_start_matches('-'),
+            "point" => point,
+            key => crate::structure::Aspect::from_key(key).map_or("", |a| dt.get(a)),
+        };
+        if value.is_empty() {
+            continue;
+        }
+        if i == 0 || !name.is_empty() {
+            name.push_str(before);
+        }
+        name.push_str(value);
+    }
+    if pin && !blocks.iter().any(|(_, b)| *b == "point") {
+        name = format!("{name}:{point}");
+    }
+    name
 }
 
 /// The classes of [`crate::letter_codes::CLASSES`] that give a signal, the targets of inputs.

@@ -699,4 +699,6 @@ pub(super) const ROWS: &[Row] = &[
     // The class of a part in a classification system (F13.14).
     r("part.class", tr_const!("Class"), Part, Commercial, Text, "").ro(),
     r("part.class_name", tr_const!("Class name"), Part, Commercial, Text, "").ro(),
+    // How target tracking writes the name it determines (F10.6, E-10-122).
+    r("project.plc_symbolic_format", tr_const!("Format of the symbolic addresses determined"), Project, General, Text, "").setting(),
 ];

@@ -111,6 +111,10 @@ fn symbolic_addresses_are_determined_by_target_tracking() {
     }
     let found = determined(&prj);
     assert_eq!((found[0].1.as_str(), found[1].1.as_str()), (format!("{x2}:1").as_str(), ""), "{found:?}");
+    // A format names a terminal with its designation, also without a block for it (E-10-122).
+    settings::set(&mut prj, settings::PLC_SYMBOLIC_FORMAT, "{tag}").unwrap();
+    assert_eq!(determined(&prj)[0].1, "X2:1");
+    settings::set(&mut prj, settings::PLC_SYMBOLIC_FORMAT, "").unwrap();
     settings::set(&mut prj, settings::PLC_SYMBOLIC_FALLBACK, "true").unwrap();
     assert_eq!(determined(&prj)[1].1, "I0.1");
     // A point without sensor / actuator search takes the fallback.
@@ -232,4 +236,30 @@ fn a_supply_point_lists_with_the_channel_it_feeds() {
     prj.put_function_value(supply.id, "plc.channel_designation", "");
     prj.pages[0].symbols[2].pos = openecraft_core::geom::p(40.0, 20.0);
     assert_eq!(of(&prj).channel, "", "no I/O point above it");
+}
+
+/// E-10-122: the format of the project writes the name target tracking determines.
+#[test]
+fn a_format_writes_the_symbolic_addresses_determined() {
+    use openecraft_core::settings;
+    let mut prj = demo_project();
+    settings::set(&mut prj, settings::PLC_SYMBOLIC_AUTOMATIC, "true").unwrap();
+    let name = |prj: &Project| points(prj, &nl(prj)).into_iter().find(|p| p.address == "I0.0").unwrap().determined;
+    let whole = name(&prj);
+    let dt = openecraft_core::structure::Dt::parse(&whole);
+    let tag = dt.name.trim_start_matches('-');
+    for format in ["{location}", "{tag}{tag}", "{tag}{colour}", "{tag}_", "{tag", "a}{tag}"] {
+        assert!(settings::set(&mut prj, settings::PLC_SYMBOLIC_FORMAT, format).is_err(), "{format}");
+    }
+    settings::set(&mut prj, settings::PLC_SYMBOLIC_FORMAT, "S_{tag}").unwrap();
+    assert_eq!(name(&prj), format!("S_{tag}"));
+    settings::set(&mut prj, settings::PLC_SYMBOLIC_FORMAT, "{tag}_{point}").unwrap();
+    let with_point = name(&prj);
+    assert!(with_point.starts_with(&format!("{tag}_")) && with_point.len() > tag.len() + 1, "{with_point}");
+    // A block without a value goes with the text before it, also at the start.
+    settings::set(&mut prj, settings::PLC_SYMBOLIC_FORMAT, "{other}_{function}_{location}_{tag}").unwrap();
+    let parts: Vec<&str> = [dt.other.as_str(), dt.function.as_str(), dt.location.as_str(), tag].into_iter().filter(|v| !v.is_empty()).collect();
+    assert_eq!(name(&prj), parts.join("_"));
+    settings::set(&mut prj, settings::PLC_SYMBOLIC_FORMAT, "").unwrap();
+    assert_eq!(name(&prj), whole);
 }

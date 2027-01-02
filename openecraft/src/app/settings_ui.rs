@@ -242,7 +242,7 @@ impl App {
     /// The general PLC settings of the project (F10.9, E-10-092); a change is a command of the registry, one undo step.
     fn plc_settings(&mut self, ui: &mut egui::Ui) {
         use openecraft_core::plc_hw::{default_scheme, Scheme};
-        use openecraft_core::settings::{self, SettingLevel, PLC_SCHEME, PLC_SYMBOLIC_AUTOMATIC, PLC_SYMBOLIC_FALLBACK, PLC_TARGETS_ALIKE};
+        use openecraft_core::settings::{self, SettingLevel, PLC_FORMAT_BLOCKS, PLC_SCHEME, PLC_SYMBOLIC_AUTOMATIC, PLC_SYMBOLIC_FALLBACK, PLC_SYMBOLIC_FORMAT, PLC_TARGETS_ALIKE};
         let mut write: Vec<(&str, String)> = Vec::new();
         let origin = |ui: &mut egui::Ui, key: &'static str, level: SettingLevel, write: &mut Vec<(&str, String)>| {
             ui.weak(origin_text(level));
@@ -266,6 +266,26 @@ impl App {
                     origin(ui, key, level, &mut write);
                 }
             });
+            ui.horizontal(|ui| {
+                let (stored, level) = settings::resolve(&self.session.prj, PLC_SYMBOLIC_FORMAT);
+                // Applied when the editing ends: one undo step.
+                let id = egui::Id::unique(PLC_SYMBOLIC_FORMAT);
+                let mut text = ui.data(|d| d.get_temp::<String>(id)).unwrap_or_else(|| stored.clone());
+                let label = ui.label(title(PLC_SYMBOLIC_FORMAT));
+                let blocks: Vec<String> = PLC_FORMAT_BLOCKS.iter().map(|b| format!("{{{b}}}")).collect();
+                let r = ui.add_enabled(tracking, egui::TextEdit::singleline(&mut text).desired_width(260.0)).labelled_by(label.id).on_hover_text(blocks.join(" "));
+                if r.changed() {
+                    ui.data_mut(|d| d.insert_temp(id, text.clone()));
+                }
+                if r.lost_focus() {
+                    ui.data_mut(|d| d.remove::<String>(id));
+                    if text.trim() != stored {
+                        write.push((PLC_SYMBOLIC_FORMAT, text.trim().to_string()));
+                    }
+                }
+                origin(ui, PLC_SYMBOLIC_FORMAT, level, &mut write);
+            });
+            ui.weak(tr_fmt!("Example: {}. The text before a block is left out with it. Without a format the name is the whole tag.", "{function}_{location}_{tag}_{point}"));
             ui.weak(tr("An input looks for a sensor, switch or contact, an output for an actuator, lamp or coil. Treated alike, either takes the first device it finds."));
         });
         ui_kit::card(ui, |ui| {

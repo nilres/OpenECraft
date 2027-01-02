@@ -1857,6 +1857,7 @@ Everything	Alles	Tout	Todo
 Everything solid	Alles undurchsichtig	Tout opaque	Todo opaco
 Example projects	Beispielprojekte	Projets d'exemple	Proyectos de ejemplo
 Example: {}	Beispiel: {}	Exemple : {}	Ejemplo: {}
+Example: {}. The text before a block is left out with it. Without a format the name is the whole tag.	Beispiel: {}. Der Text vor einem Block entfällt mit ihm. Ohne Format ist der Name das ganze Kennzeichen.	Exemple : {}. Le texte devant un bloc disparaît avec lui. Sans format, le nom est le repère entier.	Ejemplo: {}. El texto delante de un bloque se omite con él. Sin formato, el nombre es la marca completa.
 Exceptions	Ausnahmen	Exceptions	Excepciones
 Exchange device tags	Betriebsmittelkennzeichen tauschen	Échanger les repères d'appareils	Intercambiar identificadores de dispositivos
 Exchange log	Austauschprotokoll	Journal des échanges	Registro de intercambios
