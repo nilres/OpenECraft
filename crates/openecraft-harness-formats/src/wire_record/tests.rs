@@ -8,7 +8,7 @@ fn demo() -> Project {
 }
 
 fn new_rows(prj: &Project, an: &Analysis) -> Result<Vec<Vec<String>>, String> {
-    rows(prj, an, Wires { source: Source::All, open: true })
+    rows(prj, an, Wires { source: Source::All, open: true, named: None })
 }
 
 fn whys(prj: &Project, an: &Analysis) -> Vec<(String, Removal)> {
@@ -181,4 +181,54 @@ fn a_copy_of_the_project_starts_without_the_record() {
     assert_eq!(status(&prj, &an).unwrap().new, all);
     assert_eq!(mark(&mut prj, &an, Source::All, "2026-12-28").unwrap(), all);
     assert_eq!(prj.layout.manufacturing.wire_exports.len(), all);
+}
+
+/// A row of a list as [`rows_of`] gives it: number, ends, colour and ID.
+fn row(number: &str, from: &str, to: &str, color: &str, id: &str) -> Vec<String> {
+    ["", number, "", "", color, "0.75", "98.2", "100", from, "8", "", "", to, "8", "", "", number, id, "", "", "", ""].map(String::from).to_vec()
+}
+
+#[test]
+fn wires_are_named_by_ends_number_or_id_and_parallel_ones_kept_apart() {
+    let rows = vec![row("1", "-S1:13", "-K1:A1", "BU", "a"), row("2", "-S1:13", "-K1:A1", "BU", "a"), row("3", "-K1:A1", "-S1:13", "BK", "a"), row("3", "-K2:1", "-K3:1", "BK", "b")];
+    let found = |names: &str| named(rows.clone(), names).map(|r| r.iter().map(|r| rows.iter().position(|x| x == r).unwrap()).collect::<Vec<_>>());
+    assert_eq!(found("-K1:A1|-S1:13"), Ok(vec![0, 1, 2]), "every parallel wire, in either order of the ends");
+    assert_eq!(found("-K1:A1|-S1:13|2"), Ok(vec![1]));
+    assert_eq!(found("-S1:13|-K1:A1|3|||BK|0.75"), Ok(vec![2]), "number, cable, core, colour and cross-section");
+    assert_eq!(found("-S1:13|-K1:A1#2"), Ok(vec![1]));
+    assert_eq!(found("-S1:13|-K1:A1#3; b"), Ok(vec![2, 3]));
+    assert_eq!(found("3"), Ok(vec![2, 3]), "a number may stand for several wires");
+    assert_eq!(found("a#1"), Ok(vec![0]));
+    for none in ["-S1:13|-K1:A1#4", "-S1:13|-K1:A1#0", "-S1:13|-K1:A2", "-S1:13|-K1:A1|BU", "-S1:13|-K1:A1|3|-W1", "9"] {
+        assert_eq!(found(&format!("b;{none}")), Err(format!("No wire {none} in the list")));
+    }
+}
+
+#[test]
+fn each_connection_is_found_by_its_name() {
+    let prj = demo();
+    let an = Analysis::build(&prj);
+    let all = rows_of(&prj, &an, Source::All).unwrap();
+    let id = |i: usize| wire_id(&prj, &HarnessWire { key: an.connections[i].key, cable: an.connections[i].cable.clone(), core: an.connections[i].core.clone(), ..Default::default() });
+    let mut seen = 0;
+    for i in (0..an.connections.len()).filter(|&i| all.iter().any(|r| r[17] == id(i))) {
+        let names = names(&prj, &an, &[i]);
+        let found = rows(&prj, &an, Wires { source: Source::All, open: false, named: Some(&names) }).unwrap();
+        assert_eq!(found.iter().map(|r| r[17].clone()).collect::<Vec<_>>(), [id(i)], "{names}");
+        seen += 1;
+    }
+    assert!(seen > 0);
+}
+
+#[test]
+fn of_two_parallel_wires_one_can_be_listed() {
+    // Two connections between the same points, alike in all a name holds.
+    let prj = demo();
+    let mut an = Analysis::build(&prj);
+    let i = an.connections.iter().position(|c| c.cable.is_empty() && c.harness.is_empty() && c.joint.is_empty()).unwrap();
+    let twin = an.connections[i].clone();
+    std::sync::Arc::make_mut(&mut an.connections).push(twin);
+    let last = an.connections.len() - 1;
+    let (one, both) = (names(&prj, &an, &[i]), names(&prj, &an, &[i, last]));
+    assert!(one.ends_with("#1") && both == format!("{one};{}#2", one.trim_end_matches("#1")), "{both}");
 }

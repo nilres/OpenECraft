@@ -402,6 +402,15 @@ tiene posición allí, y la comprobación `bill_numbers` lo nombra, igual que un
 varios artículos. Comandos: `number_bill_of_materials`, `set_bill_position`,
 `remove_bill_positions`.
 
+*Exportar CSV…* y *Exportar a Excel…* en ese panel escriben las cantidades como tabla para editar:
+una fila por cada artículo de cada dispositivo, con un ID que lo vuelve a encontrar. *Importar CSV /
+Excel…* lee la tabla editada y muestra primero lo que cambiaría; las filas que no se pueden tomar se
+listan con el motivo. Lo que se aplica es un solo paso de deshacer. Se vuelven a leer las columnas
+`quantity` y `position`, y el número de posición vale para el artículo en todas sus filas. Se pueden
+mover o añadir columnas; una fila que falta y una posición vacía no cambian nada. Las filas con `no`
+en `editable` las cuenta el programa, como cables, armarios y cableado. Exportaciones:
+`bill_quantities_csv`, `bill_quantities_xlsx`; comando: `import_bill_quantities`.
+
 *Artículos sin dispositivo* en ese panel muestra, en lugar de la lista de materiales, los
 artículos del proyecto que no usa ningún dispositivo, cable, mazo ni dispositivo planificado ni
 nada en la disposición del armario. Arrastrado por su número a una página de esquema, un artículo
@@ -418,6 +427,8 @@ con él. Un artículo usado que no está en la lista también se puede arrastrar
 entradas de un archivo CSV o un libro de Excel con las columnas `Part`, `Allowed`, `Section` y `Description`, añadidas a la
 lista o en su lugar; la exportación las escribe con las cantidades usadas y restantes. Una fila que no se puede leer hace
 rechazar el archivo.
+*Por grupo de productos* muestra los artículos, también los usados que no están en la lista, por grupo principal y grupo de
+productos en el orden de sus números; sin ello están en el orden de entrada.
 Comandos: `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part`; de la línea de comandos
 `import_monitored_parts`; exportaciones `monitored_parts_csv` y `monitored_parts_xlsx`.
 
