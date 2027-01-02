@@ -43,6 +43,10 @@ pub struct Plan {
     pub problems: Vec<String>,
     /// The holes made with a tool of another size, by an exception or the rule of the next tool.
     pub other_size: Vec<String>,
+    /// The items without drilling data: what is made for them is assumed.
+    pub assumed: Vec<String>,
+    /// The items that are not machined, by their own switch.
+    pub left_out: Vec<String>,
 }
 
 /// What has to be known before a program that cuts the holding tabs runs.
@@ -79,7 +83,7 @@ impl Plan {
         }
         can_rework(m)?;
         let (program, problem) = super::program_names::rework(prj, &self.program);
-        let mut plan = Plan { ops, sheet: format!("{}_rework", self.sheet), program, problems: problem.into_iter().collect(), other_size: Vec::new(), ..self.clone() };
+        let mut plan = Plan { ops, sheet: format!("{}_rework", self.sheet), program, problems: problem.into_iter().collect(), other_size: Vec::new(), assumed: Vec::new(), left_out: Vec::new(), ..self.clone() };
         estimate(&mut plan, m);
         Ok(Some(plan))
     }
@@ -394,6 +398,8 @@ pub fn plan(prj: &Project, enc: usize, sheet: impl Into<Sheet>, m: &Machine, s: 
     if t > m.max_thickness + 1e-4 {
         b.problems.push(tr_fmt!("{}: the {} is {} mm thick, {} takes at most {} mm", e.name, title, super::num(t), m.name, super::num(m.max_thickness)));
     }
+    let unsure = crate::production::unsure(e, &prj.parts, sheet);
+    let named = |ids: &[u64]| ids.iter().map(|id| crate::panel::item_name(e, *id)).collect::<Vec<_>>();
     let holes = sheet_holes(e, &prj.parts, sheet);
     let mut taps = Vec::new();
     for h in &holes {
@@ -454,7 +460,7 @@ pub fn plan(prj: &Project, enc: usize, sheet: impl Into<Sheet>, m: &Machine, s: 
     let (program, renamed) = super::program_names::name(prj, enc, Some(sheet), m);
     b.problems.extend(renamed);
     let Builder { ops, problems, other_size, .. } = b;
-    let mut out = Plan { enclosure: e.name.clone(), stem: super::program_stem(prj, enc), face, leaf: sheet.leaf, sheet: sheet.key(e), program, machine: m.id.clone(), width: fw, height: fh, thickness: t, ops: order(ops, m, s.optimize), travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems, other_size };
+    let mut out = Plan { enclosure: e.name.clone(), stem: super::program_stem(prj, enc), face, leaf: sheet.leaf, sheet: sheet.key(e), program, machine: m.id.clone(), width: fw, height: fh, thickness: t, ops: order(ops, m, s.optimize), travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems, other_size, assumed: named(&unsure.assumed), left_out: named(&unsure.left_out) };
     estimate(&mut out, m);
     out
 }

@@ -3741,10 +3741,11 @@ fn draw_enclosure_tagged(
             labels.push(item_labels::draw(d, &l, ink));
         }
     }
-    // Cutouts of door devices and accessories (dashed: under the item)
+    // Cutouts of door devices and accessories (dashed: under the item), also those the
+    // machine does not make: this is the drawing they are made from by hand.
     {
         let under = |o: &crate::production::Opening| e.item(o.item).map(|i| matches!(i.kind, ItemKind::Device | ItemKind::Accessory)).unwrap_or(false);
-        for o in crate::production::openings(e, parts, face).iter().filter(|o| under(o)) {
+        for o in crate::production::all_openings(e, parts, face).iter().filter(|o| under(o)) {
             let c = tf(o.center.x, o.center.y);
             if o.round {
                 d.circle(c, o.w / 2.0 * k, 0.15, Ink::Frame, false);
@@ -3758,7 +3759,7 @@ fn draw_enclosure_tagged(
     }
     // Drilling pattern (holes hidden under other devices and the labels of ducts are
     // left out); weld studs as a filled dot.
-    for h in crate::production::holes_on(e, parts, face) {
+    for h in crate::production::fixing_points(e, parts, face) {
         let c = tf(h.pos.x, h.pos.y);
         let covered = !tags.hide_devices && e.items.iter().any(|i| i.kind == ItemKind::Device && i.face == face && i.id != h.item && i.rect().contains(h.pos));
         if covered || labels.iter().any(|r| r.contains(c)) {

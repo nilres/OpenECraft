@@ -54,7 +54,7 @@ fn what_finds_no_room_stays_to_be_placed() {
     assert_eq!(placed, ghost.items.iter().map(|i| i.x).collect::<Vec<_>>());
     assert_eq!(ui.tool, Tool::PlaceRow(vec!["-K4".into(), "-K5".into()]));
     ui.turn_row();
-    assert_eq!(ui.row_options.to, End::Bottom);
+    assert_eq!(ui.place_options.to, End::Bottom);
 }
 
 #[test]
@@ -67,4 +67,46 @@ fn a_row_on_the_inside_of_the_door_goes_the_way_it_is_seen() {
         assert_eq!(row.items.len(), 2);
         assert_eq!(row.items[0].x < row.items[1].x, to_the_right);
     }
+}
+
+#[test]
+fn a_row_hangs_by_the_handle_chosen() {
+    let prj = project();
+    let tags = ["-K1".to_string()];
+    let mut ui = PanelUi::default();
+    assert_eq!(ui.row_at(&prj, 0, &tags, p(300.0, 400.0)).items[0].rect().center(), p(300.0, 400.0));
+    ui.handle = Some("top_left".into());
+    assert_eq!(ui.row_at(&prj, 0, &tags, p(300.0, 400.0)).items[0].rect().min, p(300.0, 400.0));
+}
+
+#[test]
+fn the_options_count_in_a_cabinet_as_it_is_seen() {
+    let mut ui = PanelUi { face: Face::Door, door_inside: true, ..Default::default() };
+    ui.place_options = PlaceOptions { offset: p(10.0, 5.0), count: 3, ..Default::default() };
+    let here = ui.options_here();
+    assert_eq!((here.to, here.offset, here.count), (End::Left, p(-10.0, 5.0), 3));
+    ui.door_inside = false;
+    assert_eq!(ui.options_here(), ui.place_options);
+    ui.in_room = true;
+    assert_eq!(ui.options_here(), PlaceOptions::default());
+}
+
+#[test]
+fn what_hangs_on_the_pointer_is_what_a_click_places() {
+    let mut prj = project();
+    let db = PartsDb::default();
+    let mut ui = PanelUi::default();
+    ui.set_tool(Tool::PlaceDevice("-K1".into()));
+    assert!(ui.hang(&prj, &db, 0, Face::Plate, p(100.0, 120.0), 1.0).unwrap().options.is_none());
+    ui.place_options.centred = true;
+    let hung = ui.hang(&prj, &db, 0, Face::Plate, p(100.0, 120.0), 1.0).unwrap();
+    // In the middle of the rail from 50 to 200.
+    assert_eq!(hung.items().iter().map(|i| i.x).collect::<Vec<_>>(), [105.0]);
+    ui.place_device(&mut prj, 0, "-K1", hung.at, Face::Plate, Some(&hung));
+    assert_eq!(prj.layout.find_device("-K1").map(|(_, i)| (i.x, i.mounted_on)), Some((105.0, 1)));
+    // More than there is room for.
+    ui.place_options = PlaceOptions { count: 3, ..Default::default() };
+    let lamp = PanelItem { kind: ItemKind::Accessory, x: 20.0, y: 500.0, w: 30.0, h: 30.0, d: 10.0, ..Default::default() };
+    assert_eq!(ui.place_repeated(&mut prj, 0, vec![lamp]).len(), 1);
+    assert!(ui.status.contains('3'));
 }
