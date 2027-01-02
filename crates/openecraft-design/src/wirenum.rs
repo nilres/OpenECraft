@@ -660,6 +660,33 @@ fn renumber_in(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_f
     count
 }
 
+/// The next number after `after` that no connection has, drawn or planned: its last digits
+/// counted on, as wide as they are; without `after` the counted numbers of the numbering from
+/// their start.
+pub fn next_free(prj: &Project, open: &Netlist, after: &str) -> String {
+    let points = crate::model::connection::Index::all(prj);
+    let mut used: HashSet<String> = units(prj, open).iter().map(|u| number_in(prj, &points, u)).collect();
+    used.extend(prj.pages.iter().flat_map(|pg| &pg.conn_defs).filter(|c| c.planned().is_some()).map(|c| c.number.clone()));
+    let settings = &prj.wire_numbering;
+    let after = after.trim();
+    let digits = after.len() - after.bytes().rev().take_while(u8::is_ascii_digit).count();
+    let (head, count) = after.split_at(digits);
+    let step = u64::from(settings.step.max(1));
+    let (head, mut n, width) = match count.parse::<u64>() {
+        _ if after.is_empty() => (settings.prefix.as_str(), u64::from(settings.start), usize::from(settings.digits)),
+        Ok(n) => (head, n.saturating_add(step), count.len()),
+        // No digits at the end, or more than count: a counter of its own behind it.
+        Err(_) => (after, 1, 0),
+    };
+    loop {
+        let number = format!("{head}{n:0width$}");
+        if !used.contains(&number) || n == u64::MAX {
+            return number;
+        }
+        n = n.saturating_add(step);
+    }
+}
+
 /// Sets the number of a connection, by hand when `fixed`: on its definition points, placing
 /// one where it has none ([`crate::model::connection::set_number`]).
 pub fn set(prj: &mut Project, net: &Net, number: &str, fixed: bool) {

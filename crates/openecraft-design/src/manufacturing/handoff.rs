@@ -49,7 +49,7 @@ pub fn sheet_programs(prj: &Project, enc: usize, sheet: Sheet) -> Result<Vec<Pro
     let rework = if mf.strategy.rework { plan.rework(prj, &m).ok().flatten() } else { None };
     let all = std::iter::once(plan).chain(rework).map(|plan| {
         let content = post::program(&plan, &m);
-        Program { name: post::file_name(&plan, &m), machine: m.id.clone(), face: Some(sheet.face), leaf: sheet.leaf, sheet: sheet.key(e), rework: plan.is_rework(), operations: plan.ops.len(), tabs: plan.tabs(), tool_changes: plan.tool_changes, time: plan.time, factor: m.time_factor, problems: plan.problems, other_size: plan.other_size, content }
+        Program { name: post::file_name(&plan, &m), machine: m.id.clone(), face: Some(sheet.face), leaf: sheet.leaf, sheet: sheet.key(e), rework: plan.is_rework(), operations: plan.ops.len(), tabs: plan.tabs(), tool_changes: plan.tool_changes, time: plan.time, factor: m.time_factor, problems: plan.problems, other_size: plan.other_size, assumed: plan.assumed, content }
     });
     Ok(all.collect())
 }
@@ -67,7 +67,7 @@ pub fn bar_program(prj: &Project, enc: usize) -> Result<Option<Program>, String>
     let (name, renamed) = program_names::name(prj, enc, None, &m);
     let name = format!("{name}.{}", m.dialect.extension());
     problems.extend(renamed);
-    Ok(Some(Program { name, machine: m.id.clone(), face: None, leaf: None, sheet: "bars".into(), rework: false, operations, tabs: 0, tool_changes: 0, time, factor: m.time_factor, problems, other_size: Vec::new(), content }))
+    Ok(Some(Program { name, machine: m.id.clone(), face: None, leaf: None, sheet: "bars".into(), rework: false, operations, tabs: 0, tool_changes: 0, time, factor: m.time_factor, problems, other_size: Vec::new(), assumed: Vec::new(), content }))
 }
 
 fn reference(p: &Program) -> ProgramRef {

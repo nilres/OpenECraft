@@ -89,7 +89,8 @@ pub fn dxf_bytes(dwg: &[u8]) -> Result<Vec<u8>, String> {
     DxfWriter::new(&read_dwg(dwg)?).write_to_vec().map_err(|e| tr_fmt!("Cannot read the DWG file: {}", e))
 }
 
-fn read_dwg(dwg: &[u8]) -> Result<CadDocument, String> {
+/// The drawing of a DWG file.
+pub fn read_dwg(dwg: &[u8]) -> Result<CadDocument, String> {
     if !is_dwg(dwg) {
         return Err(tr("Not a DWG file").into());
     }
@@ -329,7 +330,7 @@ pub fn sheets(prj: &Project, an: &openecraft_core::analysis::Analysis, pages: &[
         }
         doc.assign_table_entry_handles();
         copy_blocks(&mut doc, &page).map_err(|e| tr_fmt!("DXF export failed: {}", e))?;
-        let name = layout_name(&openecraft_core::structure::page_full_name(&prj.pages[i]), &names);
+        let name = layout_name(&prj.page_full_name(&prj.pages[i]), &names);
         if names.is_empty() {
             // The first page takes the layout every drawing has.
             rename_layout(&mut doc, "Layout1", &name);

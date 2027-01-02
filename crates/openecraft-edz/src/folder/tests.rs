@@ -394,6 +394,22 @@ fn a_further_variant_is_picked_by_its_number_whole_with_its_picture_and_accessor
 }
 
 #[test]
+fn a_package_of_macros_is_a_catalog() {
+    let part = |number: &str, name: &str, file: &str| format!(r#"<part P_ARTICLE_PARTNR="{number}" P_ARTICLE_TYPENR="{name}" P_ARTICLE_GROUPSYMBOLMACRO="$(MD_MACROS)\\Maker\\{file}"/>"#);
+    let xml = |parts: &[String]| format!("<partsmanagement>{}</partsmanagement>", parts.concat()).into_bytes();
+    let all = xml(&[part("M.1", "1 of all", "a.ema"), part("M.2", "2", "A.EMA"), part("M.3", "3", "missing.ema")]);
+    let files = [("Pack/all.xml", all), ("Pack/Maker/a.xml", xml(&[part("M.1", "1", "a.ema")])), ("Pack/Maker/a.ema", b"no macro".to_vec()), ("Pack/other.xml", b"<other/>".to_vec())];
+    let edz = read_package(files.into_iter().map(|(n, d)| (n.to_string(), d)).collect(), &[], &openecraft_parts::BUILT_IN).unwrap();
+    // The XML with one part says more of it than that of the whole package.
+    assert_eq!(edz.parts.iter().map(|p| (p.number.as_str(), p.type_number.as_str())).collect::<Vec<_>>(), [("M.1", "1"), ("M.2", "2"), ("M.3", "3")]);
+    let error = |i: usize| edz.parts[i].eplan_variants.iter().map(|v| v["error"].to_string()).collect::<Vec<_>>();
+    assert_eq!(error(0).len(), 2);
+    assert!(error(0).iter().any(|e| e.contains("different data")));
+    assert!(error(2)[0].contains("Missing EMA"));
+    assert_eq!(edz.files.iter().map(|f| (f.part.as_str(), f.name.as_str())).collect::<Vec<_>>(), [("M.1", "a.ema"), ("M.2", "a.ema")]);
+}
+
+#[test]
 fn the_manufacturers_of_the_parts_database_are_used_by_every_reader() {
     let root = unpacked("makers");
     let file = root.join("items/partxml/ACME.K1.part.xml");
