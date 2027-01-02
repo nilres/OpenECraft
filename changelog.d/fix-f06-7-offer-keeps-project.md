@@ -1,0 +1,1 @@
+- **Carrying a wire number over stays in its project:** with a second project in front, or another one opened in its place, the offer to change the other connections with the old number could be answered for that project. It is shown in its own project only now and goes with it, and pages that may no longer be changed when it is answered keep their numbers.

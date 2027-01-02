@@ -1799,6 +1799,8 @@ impl App {
         self.review_ui.forget_project();
         self.languages_ui.forget_project();
         self.properties_ui.shared = Default::default();
+        self.properties_ui.carry.forget_project(self.current);
+        self.connections_pane.forget_project(self.current);
         self.machining_ui.forget_project();
         self.close_format(self.current);
         self.views_reset();
@@ -1854,6 +1856,8 @@ impl App {
         self.review_ui.forget_project();
         self.languages_ui.forget_project();
         self.properties_ui.shared = Default::default();
+        self.properties_ui.carry.forget_project(self.current);
+        self.connections_pane.forget_project(self.current);
         self.machining_ui.forget_project();
         self.close_format(self.current);
         self.views_reset();

@@ -54,7 +54,7 @@ fn pane_lines(pane: &ConnectionsPane) -> Vec<(String, Wires)> {
 fn frame(ctx: &egui::Context, pane: &mut ConnectionsPane, s: &mut Session) {
     pane.update(s, &plugins(), &PaneViews::default());
     ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(400.0, 300.0))), ..Default::default() }, |ui| {
-        pane.ui(ui, s, true);
+        pane.ui(ui, s, &ConnectionsIn { project: 0, can_define: true, limits: &Default::default() });
     })
     .textures_delta
     .clear();
@@ -156,4 +156,28 @@ fn connections_are_chosen_like_files() {
     let unit = |number: &str, color: &str| WireUnit { number: number.into(), color: color.into(), ..Default::default() };
     let (a, b) = (unit("1", "BU"), unit("2", "BU"));
     assert_eq!(Typed::of(&[&a, &b]), Typed { color: "BU".into(), ..Default::default() });
+}
+
+/// The offer to carry a number over belongs to the project it was changed in: another one may have the same numbers.
+#[test]
+fn a_changed_number_is_offered_in_its_project_only() {
+    let mut prj = sample::demo_project();
+    let open = openecraft_core::netlist::Netlist::build(&prj, false);
+    let units: Vec<Wires> = wirenum::units(&prj, &open).iter().filter(|u| !u.wires.is_empty() && !u.fluid).take(2).map(|u| u.wires.clone()).collect();
+    conndef::set_number(&mut prj, &units[0], "Q15", true);
+    conndef::set_number(&mut prj, &units[1], "Q12", true);
+    let s = session(prj);
+    let mut pane = ConnectionsPane::default();
+    pane.renumbered(1, "Q12", "Q15");
+    let ctx = egui::Context::default();
+    let counted = |pane: &mut ConnectionsPane, project| {
+        pane.still = None;
+        ctx.run_ui(egui::RawInput::default(), |ui| _ = pane.ui(ui, &s, &ConnectionsIn { project, can_define: true, limits: &Default::default() })).textures_delta.clear();
+        pane.still.map(|s| s.1)
+    };
+    assert_eq!((counted(&mut pane, 2), counted(&mut pane, 1)), (None, Some(1)));
+    pane.forget_project(2);
+    assert!(pane.offers(1));
+    pane.forget_project(1);
+    assert!(!pane.offers(1));
 }

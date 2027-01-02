@@ -151,7 +151,7 @@ fn the_panes_draw_a_view_of_the_project_with_its_groups() {
         check.update(&mut s, &p, &views);
         review.update(&mut s, &p, &views);
         draw(&ctx, |ui| {
-            connections.ui(ui, &s, true);
+            connections.ui(ui, &s, &connections_pane::ConnectionsIn { project: 0, can_define: true, limits: &Default::default() });
             cables.ui(ui, &s, &cables_pane::CablesCan { add: true, rename: true, cores: true, target: "", sections: &[] });
             plc.ui(ui, &s, &[]);
             strips.ui(ui, &s, true, &[]);
@@ -251,7 +251,7 @@ fn a_pane_shows_why_a_format_of_its_view_failed() {
             out.drop_without_applying_deltas();
         };
         draw(&mut |ui| drop(devices.ui(ui, &s, &s.index, "", None, None, false, &[], true)));
-        draw(&mut |ui| drop(connections.ui(ui, &s, true)));
+        draw(&mut |ui| drop(connections.ui(ui, &s, &connections_pane::ConnectionsIn { project: 0, can_define: true, limits: &Default::default() })));
         draw(&mut |ui| drop(cables.ui(ui, &s, &cables_pane::CablesCan { add: true, rename: true, cores: true, target: "", sections: &[] })));
         draw(&mut |ui| drop(plc.ui(ui, &s, &[])));
         draw(&mut |ui| drop(strips.ui(ui, &s, true, &[])));

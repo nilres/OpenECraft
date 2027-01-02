@@ -51,8 +51,8 @@ pub struct ConnectionsPane {
     /// What the view was last asked for, also when it could not be had: the error holds until
     /// something changes.
     asked: Option<Stamp>,
-    /// The number changed last by hand here, old and new, and for which analysis how many connections still have the old one.
-    renamed: Option<(String, String)>,
+    /// The number changed last by hand here, with the window of its project, old and new, and for which analysis how many connections still have the old one.
+    renamed: Option<(u32, String, String)>,
     still: Option<(u64, usize)>,
     kept: Option<Vec<Line>>,
     error: Option<String>,
@@ -122,11 +122,36 @@ pub struct ConnectionsOut {
     pub plan: Option<PlanStep>,
     /// New values for the connections of these wires.
     pub change: Option<(Vec<u64>, Change)>,
-    /// The connections that still have the first number take the second.
-    pub carry: Option<(String, String)>,
+    /// The command that gives a changed number to the connections that still have the old one, with its arguments.
+    pub carry: Option<(&'static str, serde_json::Value)>,
+}
+
+/// Where the pane is drawn.
+pub struct ConnectionsIn<'a> {
+    /// The window of the project, for what the pane keeps of it: all project windows share the pane.
+    pub project: u32,
+    /// The command that places a connection definition point is there.
+    pub can_define: bool,
+    pub limits: &'a super::remote_ui::PageLimits<'a>,
 }
 
 impl ConnectionsPane {
+    /// A number of the project `project` was changed by hand from `from` to `to`: offered to the others that have `from`.
+    pub fn renumbered(&mut self, project: u32, from: &str, to: &str) {
+        self.renamed = (!from.is_empty() && !to.is_empty()).then(|| (project, from.to_string(), to.to_string()));
+        self.still = None;
+    }
+
+    /// Whether a changed number of the project `project` waits for the answer whether others take it.
+    pub fn offers(&self, project: u32) -> bool {
+        self.renamed.as_ref().is_some_and(|r| r.0 == project)
+    }
+
+    /// Another project came in the place of `project`, or its window closed.
+    pub fn forget_project(&mut self, project: u32) {
+        self.renamed.take_if(|r| r.0 == project);
+    }
+
     fn stamp(&self, session: &Session) -> Stamp {
         Stamp { analysis: session.analysis.id, filter: self.filter.clone() }
     }
@@ -171,9 +196,9 @@ impl ConnectionsPane {
         }
     }
 
-    /// The filter and the lines on screen; `can_define`: the command that places a connection
-    /// definition point is there.
-    pub fn ui(&mut self, ui: &mut egui::Ui, session: &Session, can_define: bool) -> ConnectionsOut {
+    /// The filter and the lines on screen.
+    pub fn ui(&mut self, ui: &mut egui::Ui, session: &Session, at: &ConnectionsIn) -> ConnectionsOut {
+        let can_define = at.can_define;
         openecraft_ui::ui_kit::toolbar(ui, |ui| {
             let w = ui.available_width().max(80.0);
             ui.add_enabled(pane_views::takes_filter(&self.def), egui::TextEdit::singleline(&mut self.filter).hint_text(tr("Filter connections…")).desired_width(w));
@@ -199,8 +224,8 @@ impl ConnectionsPane {
                 }
             });
         });
-        self.values(ui, session, can_define, &mut out);
-        self.carry_over(ui, session, &mut out);
+        self.values(ui, session, at, &mut out);
+        self.carry_over(ui, session, at, &mut out);
         let lines = self.kept.as_deref().unwrap_or(&[]);
         let mut clicked = None;
         let row_h = ui.spacing().interact_size.y.max(20.0);
@@ -258,19 +283,20 @@ impl ConnectionsPane {
     }
 
     /// After a number changed here: the offer to give it to the other connections that still have the old one.
-    fn carry_over(&mut self, ui: &mut egui::Ui, session: &Session, out: &mut ConnectionsOut) {
-        let Some((from, to)) = &self.renamed else { return };
+    fn carry_over(&mut self, ui: &mut egui::Ui, session: &Session, at: &ConnectionsIn, out: &mut ConnectionsOut) {
+        let Some((_, from, to)) = self.renamed.as_ref().filter(|r| r.0 == at.project) else { return };
         // Not in the frame of the change: the project has it in the next one.
         if out.change.is_some() {
             return;
         }
-        let n = self.still.filter(|s| s.0 == session.analysis.id).map_or_else(|| super::carry_over::still_numbered(session, from, to), |s| s.1);
+        let kept = |page| at.limits.read_only(page).is_some();
+        let n = self.still.filter(|s| s.0 == session.analysis.id).map_or_else(|| super::carry_over::still_numbered(session, &kept, from, to), |s| s.1);
         self.still = Some((session.analysis.id, n));
         if n == 0 {
             return;
         }
         if let Some(yes) = super::carry_over::card(ui, n, from, to) {
-            out.carry = yes.then(|| (from.clone(), to.clone()));
+            out.carry = yes.then(|| super::carry_over::command(session, &kept, from, to)).flatten();
             self.renamed = None;
         }
     }
@@ -296,7 +322,8 @@ impl ConnectionsPane {
     }
 
     /// The values of the connections chosen; one changed goes to all of them when its field is left.
-    fn values(&mut self, ui: &mut egui::Ui, session: &Session, can_define: bool, out: &mut ConnectionsOut) {
+    fn values(&mut self, ui: &mut egui::Ui, session: &Session, at: &ConnectionsIn, out: &mut ConnectionsOut) {
+        let can_define = at.can_define;
         // Those the filter or an edit took away are not changed unseen.
         let units: Vec<&WireUnit> = self.kept.iter().flatten().filter_map(|l| if let Line::Unit(u) = l { Some(&**u) } else { None }).filter(|u| self.chosen.contains(&u.id())).collect();
         if units.is_empty() {
@@ -343,8 +370,7 @@ impl ConnectionsPane {
             self.typed = Some((stamp, session.analysis.id, typed));
         } else {
             if let Some(number) = &change.number {
-                self.renamed = (!was.number.is_empty() && !number.is_empty()).then(|| (was.number.clone(), number.clone()));
-                self.still = None;
+                self.renumbered(at.project, &was.number, number);
             }
             out.change = Some((wires, change));
         }
