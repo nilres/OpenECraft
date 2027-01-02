@@ -1492,6 +1492,9 @@ fn check_pole_pairs(prj: &Project) -> Vec<Issue> {
 fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
     use openecraft_core::strips::LinkProblem;
     let mut v = Vec::new();
+    // Once for all strips.
+    let (tags, pieces) = (openecraft_core::strips::strip_tags(prj), prj.pieces());
+    let _kept = openecraft_core::strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
     for strip in prj.strips.keys() {
         for p in openecraft_core::strips::link_problems(prj, strip) {
             v.push(match p {
@@ -1506,12 +1509,12 @@ fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
             let severity = if j.problem == Some(openecraft_core::strips::JumperProblem::NoPart) { Severity::Info } else { Severity::Warning };
             v.push(Issue::plain(severity, message, None));
         }
-        v.extend(openecraft_core::strips::level_problems(prj, strip).into_iter().map(|m| Issue::plain(Severity::Warning, m, None)));
+        v.extend(openecraft_core::strips::level_problems_with(prj, strip, &pieces).into_iter().map(|m| Issue::plain(Severity::Warning, m, None)));
     }
     // A strip without data of its own can have distributed terminals too.
-    let drawn: BTreeSet<&str> = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.is_piece() && !prj.strips.contains_key(&s.tag)).map(|s| s.tag.as_str()).collect();
+    let drawn: BTreeSet<&str> = pieces.values().flatten().map(|&(page, sym)| prj.pages[page].symbols[sym].tag.as_str()).filter(|t| !prj.strips.contains_key(*t)).collect();
     for strip in drawn {
-        v.extend(openecraft_core::strips::distributed::findings(prj, strip).into_iter().map(|(m, ids)| Issue::plain(Severity::Warning, m, None).about(ids)));
+        v.extend(openecraft_core::strips::distributed::findings(prj, strip, &pieces).into_iter().map(|(m, ids)| Issue::plain(Severity::Warning, m, None).about(ids)));
     }
     for tag in prj.devices.keys() {
         for (id, part) in openecraft_core::strips::unused_terminal_parts(prj, tag) {

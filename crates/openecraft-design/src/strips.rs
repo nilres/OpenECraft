@@ -1416,6 +1416,12 @@ pub fn strip_jumpers(prj: &Project, strip: &str) -> Vec<Jumper> {
 /// not in the strip, one that does not stand next to its block in strip order, and one whose
 /// connection points have different potential types.
 pub fn level_problems(prj: &Project, strip: &str) -> Vec<String> {
+    level_problems_with(prj, strip, &prj.pieces())
+}
+
+/// [`level_problems`] with the pieces of the distributed terminals of the project ([`Project::pieces`]), for a caller that
+/// asks for many strips.
+pub fn level_problems_with(prj: &Project, strip: &str, pieces: &std::collections::HashMap<u64, Vec<(usize, usize)>>) -> Vec<String> {
     let mut v = Vec::new();
     let layout = strip_layout(prj, strip);
     let list = terminals(prj, strip);
@@ -1461,7 +1467,7 @@ pub fn level_problems(prj: &Project, strip: &str) -> Vec<String> {
         }
     }
     v.extend(areas::findings(prj, strip).into_iter().map(|(text, _)| text));
-    v.extend(distributed::findings(prj, strip).into_iter().map(|(text, _)| text));
+    v.extend(distributed::findings(prj, strip, pieces).into_iter().map(|(text, _)| text));
     v
 }
 
