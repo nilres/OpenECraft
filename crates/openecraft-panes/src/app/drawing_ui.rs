@@ -17,7 +17,7 @@ use openecraft_core::model::*;
 use openecraft_core::symbols::Anchor;
 use openecraft_core::render::{self, Draw, Ink};
 use openecraft_core::netlist::{junctions, pin_designation, PinRef};
-use openecraft_core::{conndef, forms, properties, props, references, structure, translation};
+use openecraft_core::{conndef, forms, potentials, properties, props, references, structure, translation};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::row_menu::{self, Offered};
 use openecraft_ui::table::{Column, Table};
@@ -1133,6 +1133,145 @@ pub fn drawing_steps(session: &mut Session, plugins: &Plugins, steps: Vec<Step>,
     made
 }
 
+/// The connections [`conndef::existing`] offers a wire, for an analysis.
+type ExistingList = (u64, u64, std::sync::Arc<Vec<conndef::Existing>>);
+
+/// A menu of the connections whose data the connection of the wire `wire` can take, those between its own connection points
+/// first; gives the one chosen, by its id for [`conndef::place`].
+pub fn existing_connection(ui: &mut egui::Ui, session: &Session, wire: u64) -> Option<u64> {
+    let mut chosen = None;
+    ui.menu_button(tr("Data of an existing connection"), |ui| {
+        let (key, typed) = (egui::Id::unique("existing_connections"), egui::Id::unique("existing_connections_filter"));
+        let kept = ui.data(|d| d.get_temp::<ExistingList>(key)).filter(|o| o.0 == session.analysis.id && o.1 == wire);
+        let all = kept.map_or_else(|| std::sync::Arc::new(conndef::existing(&session.prj, &session.analysis.connections, wire)), |o| o.2);
+        let mut filter = ui.data(|d| d.get_temp::<String>(typed)).unwrap_or_default();
+        ui.add(egui::TextEdit::singleline(&mut filter).hint_text(tr("Filter connections…")).desired_width(300.0));
+        let words = filter.to_lowercase();
+        let title = |e: &conndef::Existing| {
+            let data = [&e.number, &e.color, &e.cross_section].into_iter().filter(|v| !v.is_empty()).map(String::as_str).collect::<Vec<_>>().join(" · ");
+            format!("{} – {}  {data}", e.ends[0], e.ends[1])
+        };
+        let shown: Vec<(&conndef::Existing, String)> = all.iter().map(|e| (e, title(e))).filter(|(_, t)| t.to_lowercase().contains(&words)).collect();
+        if shown.is_empty() {
+            ui.weak(tr("(no entries)"));
+        }
+        let row = ui.spacing().interact_size.y;
+        egui::ScrollArea::vertical().max_height(320.0).show_rows(ui, row, shown.len(), |ui, range| {
+            for (e, title) in &shown[range] {
+                let text = RichText::new(title.trim_end()).monospace();
+                let text = match e.fit {
+                    conndef::Fit::Both => text.strong(),
+                    _ if e.planned => text.italics(),
+                    _ => text,
+                };
+                let r = ui.button(text);
+                let r = match e.fit {
+                    conndef::Fit::Both => r.on_hover_text(tr("Between the same two connection points")),
+                    conndef::Fit::One => r.on_hover_text(tr("One connection point in common")),
+                    _ => r,
+                };
+                let r = if e.planned { r.on_hover_text(tr("Unplaced: not drawn yet")) } else { r };
+                if r.clicked() {
+                    chosen = Some(e.id);
+                    ui.close();
+                }
+            }
+        });
+        ui.data_mut(|d| {
+            d.insert_temp(key, (session.analysis.id, wire, all.clone()));
+            d.insert_temp(typed, filter);
+        });
+    })
+    .response
+    .on_hover_text(tr("This connection takes what is set on another one. An unplaced connection is drawn then; a drawn one keeps its number and its length."));
+    chosen
+}
+
+/// The wire type and the part the wire `wire` has, with where they come from, looked for once per analysis: a potential runs
+/// over many pages.
+fn wire_data(ui: &egui::Ui, session: &Session, wire: u64) -> potentials::WireData {
+    let (id, now) = (egui::Id::unique("wire_data"), (session.analysis.id, wire));
+    if let Some((_, known)) = ui.data(|d| d.get_temp::<((u64, u64), potentials::WireData)>(id)).filter(|k| k.0 == now) {
+        return known;
+    }
+    let found = potentials::data_of_wire(&session.prj, &session.analysis.netlist, &session.analysis.open, wire);
+    ui.data_mut(|d| d.insert_temp(id, (now, found.clone())));
+    found
+}
+
+/// How the net of the wire `wire` is wired, for a net of three or more connection points: their order to change, one after
+/// the other or all from the first. Gives the arguments of `set_wiring_order`.
+pub fn wiring_order(ui: &mut egui::Ui, session: &Session, wire: u64) -> Option<serde_json::Value> {
+    use openecraft_core::netlist::order;
+    let (prj, an) = (&session.prj, &session.analysis);
+    let net = an.open.net_of_wire(wire)?;
+    // Long nets of potentials are not ordered by hand.
+    if net.fluid || !(3..=60).contains(&net.pins.len()) || order::joined(prj, net).len() < 3 {
+        return None;
+    }
+    let mut out = None;
+    egui::CollapsingHeader::new(tr("Wiring order")).id_salt("wiring_order").show(ui, |ui| {
+        let index = openecraft_core::model::connection::Index::new(prj, net.wires.iter().map(|w| w.0));
+        let own = order::point_of(prj, &index, net).is_some();
+        if order::drawn(prj, &an.open, net) {
+            ui.weak(tr("The targets of the net are drawn: its connection symbols say how it is wired"));
+            if own && ui.button(tr("As drawn")).clicked() {
+                out = Some(serde_json::json!({ "wire": wire }));
+            }
+            return;
+        }
+        let (mut points, star) = order::current(prj, &an.connections, net);
+        let mut now = star;
+        ui.horizontal(|ui| {
+            ui.selectable_value(&mut now, false, tr("One after the other"));
+            ui.selectable_value(&mut now, true, tr("All from the first"));
+        });
+        let mut moved = None;
+        for (i, p) in points.iter().enumerate() {
+            ui.horizontal(|ui| {
+                if ui.add_enabled_ui(i > 0, |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.clicked() {
+                    moved = Some((i, i - 1));
+                }
+                if ui.add_enabled_ui(i + 1 < points.len(), |ui| icons::button(ui, Icon::ChevronDown, tr("Move down"))).inner.clicked() {
+                    moved = Some((i, i + 1));
+                }
+                ui.label(RichText::new(pin_designation(prj, *p)).monospace());
+            });
+        }
+        let reset = own && ui.button(tr("As drawn")).on_hover_text(tr("The net is wired as the drawing and its connection symbols say again")).clicked();
+        let said = egui::Id::unique("shortest_wiring");
+        if ui.button(tr("Shortest in the panel layout")).on_hover_text(tr("One after the other, with the shortest wires between the devices as they are placed")).clicked() {
+            let found = openecraft_core::panel::shorten::shorter(prj, &an.open, &an.connections, Some(&[wire]));
+            let text = match (found.shorter.first(), found.left.first()) {
+                (Some(s), _) => {
+                    let keys: Vec<String> = s.points.iter().map(|p| format!("{}:{}", prj.pages[p.page].symbols[p.sym].id, p.pin)).collect();
+                    out = Some(serde_json::json!({ "wire": wire, "points": keys, "star": false }));
+                    tr_fmt!("{} mm less wire", (s.before - s.after).round())
+                }
+                (None, Some((_, why))) => tr_fmt!("Not ordered: {}", tr(why)),
+                (None, None) => tr("There is no order with shorter wires").to_string(),
+            };
+            ui.data_mut(|d| d.insert_temp(said, (wire, text)));
+        }
+        if let Some((_, text)) = ui.data(|d| d.get_temp::<(u64, String)>(said)).filter(|t| t.0 == wire) {
+            ui.weak(text);
+        }
+        if !own {
+            ui.weak(tr("As drawn; a change is kept at a connection definition point on the net."));
+        }
+        if let Some((from, to)) = moved {
+            points.swap(from, to);
+        }
+        if reset {
+            out = Some(serde_json::json!({ "wire": wire }));
+        } else if moved.is_some() || now != star {
+            let keys: Vec<String> = points.iter().map(|p| format!("{}:{}", prj.pages[p.page].symbols[p.sym].id, p.pin)).collect();
+            out = Some(serde_json::json!({ "wire": wire, "points": keys, "star": now }));
+        }
+    });
+    out
+}
+
 impl PropertiesState<'_> {
     /// Runs the steps of a frame ([`drawing_steps`]), their messages for the window.
     pub fn drawing_steps(&mut self, steps: Vec<Step>) -> Vec<Done> {
@@ -1504,7 +1643,10 @@ impl PropertiesState<'_> {
         let mut cd = before.clone();
         egui::Grid::new("cdprops").num_columns(2).show(ui, |ui| {
             ui.label(tr("Wire number"));
-            ui.add(egui::TextEdit::singleline(&mut cd.number).hint_text(tr("not numbered")).desired_width(90.0));
+            ui.horizontal(|ui| {
+                ui.add(egui::TextEdit::singleline(&mut cd.number).hint_text(tr("not numbered")).desired_width(90.0));
+                super::properties_panel::next_number_button(ui, &self.session.prj, &self.session.analysis.open, &mut cd.number);
+            });
             ui.end_row();
             ui.label(tr("Cable"));
             let shown = if cd.cable.is_empty() { "(none)".to_string() } else { cd.cable.clone() };
@@ -1530,12 +1672,25 @@ impl PropertiesState<'_> {
                 });
                 ui.end_row();
             }
+            ui.label(tr("Part"));
+            let data = on_wire.map(|w| wire_data(ui, self.session, w)).unwrap_or_default();
+            ui.add(egui::TextEdit::singleline(&mut cd.part).hint_text(potentials::WireProps::hint(&data.part, &data.part_source))).on_hover_text(tr("Part number of the wire"));
+            ui.end_row();
+            ui.label(tr("Length"));
+            ui.add(egui::DragValue::new(&mut cd.length).speed(0.1).range(0.0..=conndef::MAX_LENGTH).clamp_existing_to_range(false).max_decimals(3).suffix(" m")).on_hover_text(tr("Length of the connection in metres (0: not set)"));
+            ui.end_row();
             ui.label(tr("Description"));
             ui.text_edit_singleline(&mut cd.description);
             ui.end_row();
         });
+        let taken = on_wire.and_then(|w| Some((existing_connection(ui, self.session, w)?, w)));
+        let order = on_wire.and_then(|w| wiring_order(ui, self.session, w));
         let reapply = ui.button(tr("Apply to the connection")).on_hover_text(tr("The wires of the connection take these values again")).clicked();
         let mut steps = Vec::new();
+        if let Some((connection, line)) = taken {
+            steps.push(Step::UseConnection { connection, page: pi, line, t: before.t });
+        }
+        steps.extend(order.map(Step::WiringOrder));
         if !same(&cd, &before) {
             steps.push(Step::OpenConnDef { page: pi, before: Box::new(before), after: Box::new(cd) });
         }
