@@ -145,6 +145,7 @@ Accepted messages ({})	Mesaje acceptate ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Mesajele acceptate care nu mai sunt găsite dispar; celelalte mesaje rămân cum sunt
 Across flats	Deschidere cheie
 Active	Activă
+Active: a filter that is not active stays in the form and keeps every row	Activ: un filtru care nu este activ rămâne în formular și păstrează toate rândurile
 Actuators on the door	Elemente de acționare pe ușă
 Add I/O point texts	Adaugă textele unui punct I/O
 Add a command	Adăugare comandă
@@ -1521,6 +1522,7 @@ Keep the luminaires on the ceiling	Păstrare corpuri de iluminat pe tavan
 Keep the values	Păstrează valorile
 Keep this route when recalculating, as long as it is still possible	Păstrarea acestui traseu la recalculare, atât timp cât este încă posibil
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Păstrează pagina pe loc: referințele încrucișate și salturile din navigatoare își deschid ținta într-o a doua pagină
+Keeps the rows that do not match the filter	Păstrează rândurile care nu corespund filtrului
 Kept changes	Modificări păstrate
 Kept in the settings file of the user and used by every project.	Păstrat în fișierul de setări al utilizatorului și folosit de fiecare proiect.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Păstrate în fișierul de setări al utilizatorului. Un proiect își poate stabili propriul număr de pași de anulare; numele și proiectele recente sunt setări ale acestui calculator.
@@ -1818,6 +1820,7 @@ Names as its author	Indică drept autor
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Nume: letter (litere de identificare), n (contor), page, column și row (unde este plasat dispozitivul), unite cu &; pad_digits(page, 2) scrie pagina 9 ca 09. Fără n, un al doilea dispozitiv în același loc primește .2.
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Nume: letter (litere de identificare), n (contor), page, column și row (unde se află funcția principală), unite cu &
 Navigators	Navigatoare
+Negated	Negat
 Nested in {}	Imbricat în {}
 Neutral exchange file…	Fișier de schimb neutru…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Nu se socotesc niciodată: materialul de fixare, distanțierele șinelor, suporturile pentru bare colectoare, furtunurile și tuburile
@@ -2877,7 +2880,6 @@ Shafts	Puțuri
 Share of the capacity kept free for later additions	Cota din capacitate păstrată liberă pentru extinderi ulterioare
 Share of the working plane that has it	Ponderea din planul util care o are
 Shared project {} – revision {}, user {}	Proiect partajat {} – revizia {}, utilizator {}
-Shield	Ecran
 Shield pigtail	Pigtail de ecran
 Shielded	Ecranat
 Shielded analogue cables	Cabluri analogice ecranate
