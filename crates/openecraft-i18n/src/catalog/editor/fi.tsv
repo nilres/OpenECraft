@@ -122,6 +122,7 @@ A cable for each symbol of a device	Oma kaapeli laitteen jokaiselle symbolille
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Kaapeliläpivienti jokaiselle kaapelille, joka lähtee kotelosta eikä löydä sopivaa vapaata läpivientiä
 A cable of the bus type for every connection without cable	Väylätyypin kaapeli jokaiselle yhteydelle, jolla ei ole kaapelia
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kotelosta lähtevä kaapeli, joka ei löydä vapaata läpivientiä, saa kokoisensa läpiviennin: kattoon huoneessa olevalle laitteelle, pohjaan kentälle tai seinällä riippuvalle kotelolle
+A change of this column in the file is not applied	Tämän sarakkeen muutosta tiedostossa ei oteta käyttöön
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Muutettu tunnus tekee skeemasta projektin oman; projektimalli välittää sen eteenpäin. Laitteet säilyttävät tunnuksensa, kunnes ne nimetään uudelleen.
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Tarkistuspiste säilyttää koko projektin (sivut, laitteet, osat, asetukset) vapauttamatta revisiota. Revision vapauttaminen säilyttää sen myös.
 A cherry-pick is under way	Cherry-pick on käynnissä
@@ -149,6 +150,7 @@ A frame behind the door that swings out on its hinges: click the cabinet in the 
 A function drawn in {} shows its cross references to {}	Funktio, joka on piirretty muodossa {}, näyttää ristiviittauksensa kohteeseen {}
 A further view of the model beside the others, at the same scale	Mallin uusi näkymä muiden viereen, samassa mittakaavassa
 A grid size the page keeps as its own; (your grid size): the page uses yours	Ruudukon koko, jonka sivu säilyttää omanaan; (oma ruudukon kokosi): sivu käyttää sinun kokoasi
+A heading cannot contain {}: {}	Otsikossa ei saa olla merkkiä {}: {}
 A hidden or locked layer cannot take new items	Piilotetulle tai lukitulle tasolle ei voi lisätä uusia kohteita
 A hook of the repository or a signature can take its time or wait for you in a window of its own	Tietovaraston hook tai allekirjoitus voi kestää hetken tai odottaa sinua omassa ikkunassaan
 A ladder diagram after NFPA 79: one ladder per column, its rows numbered down the first column, then down the next; cross references and device numbers name the rung	NFPA 79:n mukainen tikapuukaavio: yksi tikapuukaavio saraketta kohden, sen rivit numeroidaan ensin ensimmäisessä sarakkeessa alaspäin ja sitten seuraavassa; ristiviittaukset ja laitenumerot nimeävät askelman
@@ -1047,6 +1049,7 @@ Compartments: {}	Osastot: {}
 Complete harness data for machines and tools	Täydelliset johtosarjatiedot koneille ja työkaluille
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Täydellinen tunnus: {}\nTästä puuttuvat aspektit otetaan sivulta (=toiminto +sijainti) tai rakennelaatikosta, jossa symboli on.
 Completed planning data ({})	Valmiit suunnittelutiedot ({})
+Component	Yksittäisosa
 Compress project	Pakkaa projekti
 Computer, as it says:	Tietokone, oman ilmoituksensa mukaan:
 Concrete base	Betonijalka
@@ -2094,6 +2097,7 @@ Hash	Tiiviste
 Head (CPU / coupler)	Pääyksikkö (CPU / väyläliitin)
 Header	Otsikko
 Header row	Otsikkorivi
+Heading in the file	Otsikko tiedostossa
 Headings	Otsikot
 Heat map	Lämpökartta
 Heated to {} % of what trips it	Lämmennyt {} % laukeamisrajasta
@@ -2197,6 +2201,7 @@ Identifiers in use that are not defined are reported by the check.	Tarkistus ilm
 Identifiers of the structure management	Rakennetunnusten hallinnan tunnukset
 Identifying letter: {}	Tunnuskirjain: {}
 Identifying letters	Tunnuskirjaimet
+Identifying letters separated by blanks, e.g. X M	Tunnuskirjaimet välilyönnein erotettuina, esim. X M
 Illuminance outside	Ulkoinen valaistusvoimakkuus
 Image drawn when the part has no picture	Kuva, joka piirretään, kun osalla ei ole kuvaa
 Image…	Kuva…
@@ -3254,6 +3259,7 @@ Only designations with ?	Vain nimitykset, joissa on ?
 Only devices on the current page	Vain nykyisen sivun laitteet
 Only frames no page uses can be deleted	Vain kehykset, joita mikään sivu ei käytä, voi poistaa
 Only in the project	Vain projektissa
+Only informs	Vain tiedoksi
 Only messages of the current page	Vain nykyisen sivun ilmoitukset
 Only of the same function category	Vain samasta toimintoluokasta
 Only on pages of these types (none ticked: on all)	Vain näiden tyyppien sivuilla (ei valintaa: kaikilla)
@@ -4686,6 +4692,7 @@ Sorts the identifiers of each level once; afterwards they can be moved by hand a
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Lajittelee sivut osioidensa sisällä tunnuksensa mukaan: sivupuun tasot ja dokumenttilajien järjestys (rakennetunnusten hallinta)
 Source (newer)	Lähde (uudempi)
 Source and target	Lähde ja kohde
+Source and target of cables	Kaapelien lähde ja kohde
 Source and target of connections	Liitäntöjen lähde ja kohde
 Source language	Lähdekieli
 Source or target	Lähde tai kohde
@@ -5031,6 +5038,7 @@ The checks do not look at this limit in the copy	Tarkistukset eivät huomioi tä
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Tarkistukset pitävät luokkien väliset etäisyydet ja sallivat luokkien päällekkäisyyden kohdassa Asennustarkistukset asetetulla tavalla
 The circuit breaker is the residual current device of its own circuit	Johdonsuojakatkaisija toimii oman virtapiirinsä vikavirtasuojana
 The column holds device tags	Sarake sisältää laitetunnuksia
+The columns shown and written to a file, their order and the language of the file; a file is read back with the scheme it was written with	Näytettävät ja tiedostoon kirjoitettavat sarakkeet, niiden järjestys ja tiedoston kieli; tiedosto luetaan kaaviolla, jolla se kirjoitettiin
 The command line openecraft-cli is missing beside this program: git runs it as the merge driver and in the hooks	Komentoriviohjelma openecraft-cli puuttuu tämän ohjelman vierestä: Git suorittaa sen yhdistämisajurina ja hookeissa
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Kaikkien laajennusten komennot laajennuksittain, haulla; tähti kiinnittää komennon Laajennukset-välilehdelle
 The comment or markup is no longer in the project	Kommentti tai merkintä ei ole enää projektissa
@@ -5091,6 +5099,10 @@ The element is there while this holds for the inputs of the symbol, e.g. usb or 
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Näytetty kotelo tai tila (sen nimi) ja näkymä: sivu, pohjapiirros tai 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Kotelon vasen puoli on valitun kotelon oikeaa puolta vasten; johdot kulkevat niiden välillä kaapelin läpivientiaukkojen kautta
 The enclosures bayed with this one beside it, as they stand in the line-up	Tähän koteloon liitetyt kotelot sen vieressä, kuten ne seisovat rivissä
+The end at a terminal or plug	Riviliittimessä tai pistokkeessa oleva pää
+The end whose device has these letters	Pää, jonka laitteella on nämä kirjaimet
+The end whose device tag comes first	Pää, jonka laitetunnus on ensimmäinen
+The end whose structure identifiers come first	Pää, jonka rakennetunnukset ovat ensimmäiset
 The endpoint cannot start: {}	Päätepiste ei voi käynnistyä: {}
 The export profile {} belongs to another export: choose another name	Vientiprofiili {} kuuluu toiseen vientiin: valitse toinen nimi
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Kaapin pinta, jonka kanssa levy on yhdensuuntainen: sen paikka ja etäisyys mitataan sillä pinnalla ja siitä
@@ -5106,6 +5118,7 @@ The files' values were kept	Tiedostojen arvot säilytettiin
 The finding is not among the messages shown: check the project again	Havainto ei ole näytettyjen viestien joukossa: tarkista projekti uudelleen
 The first hour	Ensimmäinen tunti
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Ensimmäinen päätoiminto ja laitelaatikko, ei luetteloa kaikista; päätoiminnon apukoskettimet luetellaan aina
+The first rule that tells the two ends apart decides; without one the source of the first connection of the cable is that of the cable. Cable reports list the source first.	Ensimmäinen sääntö, joka erottaa päät toisistaan, ratkaisee; ilman sitä kaapelin lähde on sen ensimmäisen yhteyden lähde. Kaapeliraportit luettelevat lähteen ensin.
 The folder and its files stay where they are	Kansio ja sen tiedostot jäävät paikoilleen
 The folder holds no project folder (.oecproj file).	Kansiossa ei ole projektikansiota (.oecproj-tiedostoa).
 The folder holds several project folders: choose the folder of one of them.	Kansiossa on useita projektikansioita: valitse niistä yhden kansio.
@@ -5245,6 +5258,7 @@ The other branch: {}	Toinen haara: {}
 The other computer shows the same code. Comparing it is optional.	Toinen tietokone näyttää saman koodin. Sen vertaaminen on valinnaista.
 The other parts and the accessories are listed for the whole strip.	Muut osat ja lisävarusteet on lueteltu koko riviliitinriman yhteydessä.
 The other paste commands go before this setting.	Muut liittämiskomennot ohittavat tämän asetuksen.
+The other way round than the rules for cables say; the reports of the cable follow	Päinvastoin kuin kaapelien säännöt sanovat; kaapelin raportit seuraavat
 The page belongs to a switched-off option – read only	Sivu kuuluu pois kytkettyyn vaihtoehtoon – vain luku
 The page has changed	Sivu on muuttunut
 The page is centred on the rooms ticked; what does not fit is cut off at the edge. None ticked: the whole level.	Sivu keskitetään valittuihin tiloihin; reunan yli jäävä osa rajautuu pois. Ei valintoja: koko kerros.
@@ -5419,6 +5433,7 @@ The saved sign-in could not be checked. Check the connection or sign in with you
 The saved sign-in has expired or was revoked. Sign in again.	Tallennettu kirjautuminen on vanhentunut tai peruttu. Kirjaudu uudelleen.
 The saved sign-in was removed from this device.	Tallennettu kirjautuminen poistettiin tältä laitteelta.
 The scheme has this rule already	Kaavassa on jo tämä sääntö
+The scheme needs a column	Kaavio tarvitsee sarakkeen
 The second channel is identical to the first: its devices are installed twice	Toinen kanava on sama kuin ensimmäinen: sen laitteet on asennettu kahteen kertaan
 The second fault is checked at the line-to-earth voltage	Toinen vika tarkistetaan vaihe–maa-jännitteellä
 The selected device in the 3D view of its cabinet or room, seen from close by	Valittu laite keskuskaappinsa tai tilansa 3D-näkymässä lähietäisyydeltä

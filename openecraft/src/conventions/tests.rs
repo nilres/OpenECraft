@@ -703,6 +703,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("spatial", &["geom", "graphics", "model", "render"]),
     // cable_selection: what the connections of a cable need of its part (F09.9)
     ("cable_selection", &["cablegen", "model", "netlist", "ops", "parts", "production", "units"]),
+    // cable_ends: the ends of the connections of a cable, their devices and structure (F09.6)
+    ("cable_ends", &["model", "netlist", "structure", "symbols"]),
     // cable_voltage: the rated voltage of a cable beside the potentials of its connections (F09.10)
     ("cable_voltage", &["issue", "model", "netlist", "potentials", "units"]),
     // shield_symbol: the shields drawn at cable definition lines (F09.2)
@@ -715,7 +717,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("spare_ends", &["core_rules", "line", "model", "netlist", "panel", "strips", "terminal_gen"]),
     ("cabledef", &["geom", "issue", "line", "model", "ops", "properties", "props", "structure"]),
     // cablegen: the devices, protective conductors and cross-sections of the connections a cable is made for (F09.7)
-    ("cablegen", &["cabledef", "geom", "model", "netlist", "ops", "potentials", "production", "strips", "structure"]),
+    ("cablegen", &["cable_ends", "cabledef", "geom", "model", "netlist", "ops", "potentials", "production", "strips", "structure"]),
     ("structure_boxes", &["device_boxes", "geom", "issue", "model", "ops", "structure", "symbols"]),
     ("structure_edit", &["model", "ops", "structure"]),
     ("conndef", &["geom", "issue", "line", "model", "netlist", "potentials", "wirenum"]),
@@ -726,7 +728,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // `settings`: whether a part placed or assigned brings its required accessories, one rule for every caller;
     // `uuid`: the keys of new accessory lists (F13.4).
     ("parts", &["model", "settings", "symbols", "uuid"]),
-    ("tables", &["electrical", "index", "inspection", "line", "model", "netlist", "ops", "panel", "parts", "plc", "plugs", "potentials", "properties", "schema", "sections", "sizing", "strips", "symbols", "wirenum", "xlsx"]),
+    ("tables", &["electrical", "index", "inspection", "interchange", "line", "model", "netlist", "ops", "panel", "params", "parts", "plc", "plugs", "potentials", "properties", "schema", "sections", "sizing", "strips", "symbols", "translation", "wirenum", "xlsx"]),
     ("revision", &["compare", "geom", "graphics", "line", "model", "netlist", "properties", "review", "settings", "structure"]),
     ("review", &["geom", "model", "render", "structure", "symbols", "text"]),
     ("branch", &["archive", "collab", "compare", "engine", "fsys", "model", "props", "storage", "structure"]),
@@ -762,9 +764,9 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // the issues of an analysis are an area a report can declare (`Area::Issues`, roadmap 2.4 E3);
     // settings: the area of the parts carries the currency of their prices (roadmap 4.4)
     ("report_queries", &["analysis", "ext", "field", "index", "issue", "model", "netlist", "panel", "parts", "production", "properties", "routing3d", "schema", "settings", "table"]),
-    ("exporters", &["analysis", "charset", "dxf", "ext", "harness", "interchange", "lighting", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "render", "revision", "structure", "svg", "table", "translation", "working_sections", "xlsx"]),
+    ("exporters", &["analysis", "charset", "dxf", "ext", "harness", "interchange", "lighting", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "render", "revision", "structure", "svg", "table", "tables", "translation", "working_sections", "xlsx"]),
     // 7 output and exchange formats
-    ("render", &["analysis", "block_format", "cabledef", "conndef", "cover", "device_boxes", "document", "draw", "electrofluid", "export3d", "format_lang", "forms", "frame", "geom", "graphics", "index", "installation", "interruption", "lighting", "macro_boxes", "manufacturing", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "properties", "props", "ref_drawing", "references", "report_blocks", "review", "revision", "schema", "settings", "structure", "structure_boxes", "symbols", "symlib", "table", "text", "text_height", "translation", "wirenum"]),
+    ("render", &["analysis", "block_format", "cabledef", "conndef", "cover", "device_boxes", "document", "draw", "electrofluid", "export3d", "format_lang", "forms", "frame", "geom", "graphics", "index", "installation", "interruption", "lighting", "macro_boxes", "manufacturing", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "properties", "props", "ref_drawing", "references", "report_blocks", "review", "revision", "routing3d", "schema", "settings", "structure", "structure_boxes", "symbols", "symlib", "table", "text", "text_height", "translation", "wirenum"]),
     ("plotstyle", &["analysis", "frame", "geom", "graphics", "model", "render", "symbols", "text"]),
     ("svg", &["analysis", "frame", "geom", "model", "ops", "plotstyle", "render", "symbols", "text", "text_height"]),
     ("pdf_comments", &["geom", "model", "pdf", "review"]),

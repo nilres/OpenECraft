@@ -132,22 +132,6 @@ pub fn migrate_harnesses(prj: &mut Project) -> bool {
     moved
 }
 
-/// Connections of a cable, oriented alike: the end at the device where the first
-/// connection starts comes first.
-pub fn cable_connections<'a>(prj: &Project, conns: impl IntoIterator<Item = &'a Connection>, cable: &str) -> Vec<Connection> {
-    let device = |at: crate::netlist::PinRef| prj.pages[at.page].symbols[at.sym].tag.as_str();
-    let mut v: Vec<Connection> = conns.into_iter().filter(|c| c.cable == cable).cloned().collect();
-    if let Some(first) = v.first() {
-        let (from, to) = (device(first.a), device(first.b));
-        for c in &mut v {
-            if device(c.b) == from || device(c.a) == to {
-                std::mem::swap(&mut c.a, &mut c.b);
-            }
-        }
-    }
-    v
-}
-
 /// A core whose connection runs to a terminal that is on no page yet, so that no netlist has it.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Unplaced {

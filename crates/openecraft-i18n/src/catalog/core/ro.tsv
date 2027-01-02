@@ -399,6 +399,8 @@ Colour of selected objects	Culoarea obiectelor selectate
 Column Segment is missing	Lipsește coloana Segment
 Column of the main function	Coloana funcției principale
 Column {} cannot be changed	Coloana {} nu poate fi modificată
+Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	Coloane în ordinea lor, separate prin ;, după nume sau cheia proprietății, fiecare cu titlu propriu după = (implicit: toate coloanele)
+Columns that only inform, separated by ;: a change of them in the file is not applied	Coloane doar informative, separate prin ;: o modificare a lor în fișier nu se aplică
 Commercial kitchen	Bucătărie profesională
 Commissioning date	Data punerii în funcțiune
 Communication	Comunicație
@@ -1436,6 +1438,7 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Conductoarele neutre
 New own item of the visual inspection	Punct propriu nou al examinării vizuale
 No blind is \"{}\": {}	Nicio jaluzea nu este \"{}\": {}
 No client number is left for this working copy	Nu a mai rămas niciun număr de client pentru această copie de lucru
+No column of the file belongs to the table: read a file written with a scheme with that scheme	Nicio coloană a fișierului nu aparține tabelului: citiți un fișier scris cu o schemă cu acea schemă
 No connection between {} and {}	Nicio conexiune între {} și {}
 No devices to add to the single-line diagram	Niciun dispozitiv de adăugat în schema monofilară
 No document embedded - choose a file in the page properties	Niciun document încorporat - alegeți un fișier în proprietățile paginii
@@ -2398,6 +2401,8 @@ Symbols {} and {} have the same item number {}	Simbolurile {} și {} au același
 Syntax error in the formula at {}	Eroare de sintaxă în formulă la {}
 T fitting	Racord în T
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Piesa T de pe pagina {} nu se potrivește firelor sale: are nevoie de un fir în direcția ei, două transversal și niciun punct de conexiune acolo
+Table to edit in a spreadsheet (CSV), columns by a scheme	Tabel de editat într-o foaie de calcul (CSV), coloane după o schemă
+Table to edit in a spreadsheet (Excel), columns by a scheme	Tabel de editat într-o foaie de calcul (Excel), coloane după o schemă
 Tabloid landscape	Tabloid vedere
 Tachometer	Tahometru
 Tags still to be numbered	Identificatori încă nenumerotați
@@ -2409,7 +2414,6 @@ Task area {}	Zonă de lucru {}
 Task areas	Zone de lucru
 Task areas that do not reach their values: {}	Zone de lucru care nu ating valorile lor: {}
 Technical characteristics	Caracteristici tehnice
-Temperature	Temperatură
 Temperature controller	Regulator de temperatură
 Temperature range	Domeniu de temperatură
 Temperature sensor	Senzor de temperatură
@@ -2667,6 +2671,7 @@ The row has no quantity	Rândul nu are cantitate
 The row is for the part {}, the project has {} there	Rândul este pentru articolul {}, proiectul are acolo {}
 The rows of the part have different position numbers: {}	Rândurile articolului au numere de poziție diferite: {}
 The scale must be greater than 0	Scara trebuie să fie mai mare decât 0
+The scheme has the column {} twice	Schema are coloana {} de două ori
 The scheme has too many rules or a text that is too long	Schema are prea multe reguli sau un text prea lung
 The scheme {} holds no settings of wires or devices, only a filter	Schema {} nu conține setări de conductoare sau dispozitive, doar un filtru
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Secțiunea [mill_lift] trebuie să ridice scula într-o linie înainte de {x} și {y} și să o coboare într-o linie după ele
@@ -2820,6 +2825,7 @@ Twin ferrule with (from)	Manșon dublu cu (de la)
 Twin ferrule with (to)	Manșon dublu cu (spre)
 Twin ferrule {} mm² {}	Manșon dublu {} mm² {}
 Twin ferrules	Manșoane duble
+Two columns of the scheme have the heading {}	Două coloane ale schemei au titlul {}
 Two connection points are named {}.	Două puncte de conexiune se numesc {}.
 Two connection symbols on page {} lie on the same point	Două simboluri de conexiune de pe pagina {} se află în același punct
 Two devices of this run would get the tag {}	Două dispozitive din această numerotare ar primi identificatorul {}
@@ -3019,6 +3025,7 @@ coding key	cheie de codificare
 contains	conține
 cooling unit {} W	unitate de răcire {} W
 cut from {} to {} poles	scurtat de la {} la {} poli
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (implicit), connections, terminals, cables, plugs, plc, pages, parts, inspection sau inspection_data
 direct (no ducts)	direct (fără canale)
 disturbing	deranjantă
 does not contain	nu conține
@@ -3358,6 +3365,7 @@ yellow	galben
 {}: category {} needs measures against common cause failure	{}: categoria {} necesită măsuri împotriva defectelor de cauză comună
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: caracterele acestui nume care ar putea încheia un comentariu sau o linie sunt scrise ca _ în program
 {}: column {} holds a formula without a value: {}	{}: coloana {} conține o formulă fără valoare: {}
+{}: column {} is a translation: change it in the dictionary of the project	{}: coloana {} este o traducere: modificați-o în dicționarul proiectului
 {}: compression method not supported	{}: metoda de comprimare nu este acceptată
 {}: conductors of different cross-sections are entered as a list of cores	{}: conductoarele cu secțiuni diferite se introduc ca listă de fire
 {}: connection point {} of terminal {} is drawn {} times	{}: punctul de conexiune {} al bornei {} este desenat de {} ori

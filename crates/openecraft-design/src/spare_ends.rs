@@ -7,7 +7,7 @@ use crate::model::connection::ConnectionKey;
 use crate::model::*;
 use crate::netlist::{Connection, PinRef};
 use crate::strips;
-use crate::{line, panel, terminal_gen};
+use crate::{cable_ends, line, panel, terminal_gen};
 use openecraft_i18n::tr_fmt;
 use std::collections::{BTreeSet, HashSet};
 
@@ -38,7 +38,7 @@ pub fn plan(prj: &Project, conns: &[Connection], tag: &str) -> Result<Plan, Stri
     if cable.media.is_fluid() {
         return Err(tr_fmt!("Line {} carries hoses, not connections", tag));
     }
-    let on = line::cable_connections(prj, conns, tag);
+    let on = cable_ends::connections_of(prj, conns, tag);
     let symbol = |at: PinRef| &prj.pages[at.page].symbols[at.sym];
     let strip = |at: PinRef| Some(symbol(at)).filter(|s| !s.tag.is_empty() && strips::is_terminal(prj, s)).map(|s| s.tag.as_str());
     let mut between: Vec<([&str; 2], &Connection)> = Vec::new();
@@ -97,7 +97,7 @@ pub fn apply(prj: &mut Project, tag: &str, plan: &Plan) -> Result<(), String> {
 }
 
 /// The ends of the cores of the cable `tag` on terminals that are on no page yet, by core, from the
-/// source of the cable to its target. `on`: its drawn connections ([`line::cable_connections`]).
+/// source of the cable to its target. `on`: its drawn connections ([`cable_ends::connections_of`]).
 pub fn ends_of(prj: &Project, unplaced: &[line::Unplaced], tag: &str, on: &[Connection]) -> Vec<(String, [String; 2])> {
     let device = |at: PinRef| prj.pages[at.page].symbols[at.sym].tag.as_str();
     let turned = |u: &line::Unplaced| on.first().is_some_and(|c| u.tags[1] == device(c.a) || u.tags[0] == device(c.b));

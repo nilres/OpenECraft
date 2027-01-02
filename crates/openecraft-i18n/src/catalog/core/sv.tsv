@@ -401,6 +401,8 @@ Colour of selected objects	Färg på markerade objekt
 Column Segment is missing	Kolumnen Segment saknas
 Column of the main function	Kolumn för huvudfunktionen
 Column {} cannot be changed	Kolumnen {} kan inte ändras
+Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	Kolumner i ordning, åtskilda med ;, efter namn eller egenskapsnyckel, var och en med egen rubrik efter = (standard: alla kolumner)
+Columns that only inform, separated by ;: a change of them in the file is not applied	Kolumner endast för information, åtskilda med ;: en ändring i filen tillämpas inte
 Commercial kitchen	Storkök
 Commissioning date	Driftsättningsdatum
 Communication	Kommunikation
@@ -1441,6 +1443,7 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Neutralledare måste
 New own item of the visual inspection	Ny egen punkt i den okulära besiktningen
 No blind is \"{}\": {}	Inget solskydd är \"{}\": {}
 No client number is left for this working copy	Inget klientnummer finns kvar för denna arbetskopia
+No column of the file belongs to the table: read a file written with a scheme with that scheme	Ingen kolumn i filen hör till tabellen: läs en fil som skrivits med ett schema med det schemat
 No connection between {} and {}	Ingen förbindelse mellan {} och {}
 No devices to add to the single-line diagram	Inga apparater att lägga till i enlinjeschemat
 No document embedded - choose a file in the page properties	Inget dokument inbäddat - välj en fil i sidegenskaperna
@@ -2403,6 +2406,8 @@ Symbols {} and {} have the same item number {}	Symbolerna {} och {} har samma ob
 Syntax error in the formula at {}	Syntaxfel i formeln vid {}
 T fitting	T-koppling
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-stycket på sida {} passar inte sina ledare: det behöver en ledare i sin riktning, två tvärs över och ingen anslutningspunkt där
+Table to edit in a spreadsheet (CSV), columns by a scheme	Tabell att redigera i ett kalkylprogram (CSV), kolumner enligt ett schema
+Table to edit in a spreadsheet (Excel), columns by a scheme	Tabell att redigera i ett kalkylprogram (Excel), kolumner enligt ett schema
 Tabloid landscape	Tabloid liggande
 Tachometer	Varvtalsmätare
 Tags still to be numbered	Beteckningar som återstår att numrera
@@ -2415,7 +2420,6 @@ Task area {}	Synuppgiftsområde {}
 Task areas	Synuppgiftsområden
 Task areas that do not reach their values: {}	Synuppgiftsområden som inte når sina värden: {}
 Technical characteristics	Tekniska egenskaper
-Temperature	Temperatur
 Temperature controller	Temperaturregulator
 Temperature range	Temperaturområde
 Temperature sensor	Temperaturgivare
@@ -2673,6 +2677,7 @@ The row has no quantity	Raden har inget antal
 The row is for the part {}, the project has {} there	Raden gäller artikeln {}, projektet har {} där
 The rows of the part have different position numbers: {}	Artikelns rader har olika positionsnummer: {}
 The scale must be greater than 0	Skalan måste vara större än 0
+The scheme has the column {} twice	Schemat har kolumnen {} två gånger
 The scheme has too many rules or a text that is too long	Schemat har för många regler eller en för lång text
 The scheme {} holds no settings of wires or devices, only a filter	Schemat {} innehåller inga inställningar för ledningar eller apparater, bara ett filter
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Avsnittet [mill_lift] måste lyfta verktyget på en rad före {x} och {y} och sänka det på en rad efter dem
@@ -2826,6 +2831,7 @@ Twin ferrule with (from)	Dubbel ändhylsa med (från)
 Twin ferrule with (to)	Dubbel ändhylsa med (till)
 Twin ferrule {} mm² {}	Dubbel ändhylsa {} mm² {}
 Twin ferrules	Dubbla ändhylsor
+Two columns of the scheme have the heading {}	Två kolumner i schemat har rubriken {}
 Two connection points are named {}.	Två anslutningspunkter heter {}.
 Two connection symbols on page {} lie on the same point	Två förbindelsesymboler på sida {} ligger i samma punkt
 Two devices of this run would get the tag {}	Två apparater i den här numreringen skulle få beteckningen {}
@@ -3026,6 +3032,7 @@ coding key	kodningsnyckel
 contains	innehåller
 cooling unit {} W	kylaggregat {} W
 cut from {} to {} poles	kapad från {} till {} poler
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (standard), connections, terminals, cables, plugs, plc, pages, parts, inspection eller inspection_data
 direct (no ducts)	direkt (inga kanaler)
 disturbing	störande
 does not contain	innehåller inte
@@ -3368,6 +3375,7 @@ yellow	gul
 {}: category {} needs measures against common cause failure	{}: kategori {} kräver åtgärder mot fel med gemensam orsak
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: tecken i det här namnet som kan avsluta en kommentar eller en rad skrivs som _ i programmet
 {}: column {} holds a formula without a value: {}	{}: kolumnen {} innehåller en formel utan värde: {}
+{}: column {} is a translation: change it in the dictionary of the project	{}: kolumnen {} är en översättning: ändra den i projektets ordlista
 {}: compression method not supported	{}: komprimeringsmetoden stöds inte
 {}: conductors of different cross-sections are entered as a list of cores	{}: ledare med olika area anges som en lista med ledare
 {}: connection point {} of terminal {} is drawn {} times	{}: anslutningspunkt {} på plint {} är ritad {} gånger

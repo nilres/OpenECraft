@@ -400,6 +400,8 @@ Colour of selected objects	Cor dos objetos selecionados
 Column Segment is missing	A coluna Segment está ausente
 Column of the main function	Coluna da função principal
 Column {} cannot be changed	A coluna {} não pode ser alterada
+Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	Colunas pela sua ordem, separadas por ;, por nome ou chave da propriedade, cada uma com cabeçalho próprio depois de = (predefinição: todas as colunas)
+Columns that only inform, separated by ;: a change of them in the file is not applied	Colunas apenas informativas, separadas por ;: uma alteração no ficheiro não é aplicada
 Commercial kitchen	Cozinha industrial
 Commissioning date	Data de comissionamento
 Communication	Comunicação
@@ -1439,6 +1441,7 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Os condutores neutro
 New own item of the visual inspection	Novo item próprio da inspeção visual
 No blind is \"{}\": {}	Nenhuma persiana é \"{}\": {}
 No client number is left for this working copy	Não resta nenhum número de cliente para esta cópia de trabalho
+No column of the file belongs to the table: read a file written with a scheme with that scheme	Nenhuma coluna do ficheiro pertence à tabela: leia um ficheiro escrito com um esquema com esse esquema
 No connection between {} and {}	Nenhuma conexão entre {} e {}
 No devices to add to the single-line diagram	Nenhum dispositivo a adicionar ao diagrama unifilar
 No document embedded - choose a file in the page properties	Nenhum documento incorporado - escolha um arquivo nas propriedades da página
@@ -2402,6 +2405,8 @@ Symbols {} and {} have the same item number {}	Os símbolos {} e {} têm o mesmo
 Syntax error in the formula at {}	Erro de sintaxe na fórmula em {}
 T fitting	Engate em T
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	A peça em T na página {} não corresponde aos seus fios: precisa de um fio na sua direção, dois transversais e nenhum ponto de conexão ali
+Table to edit in a spreadsheet (CSV), columns by a scheme	Tabela para editar numa folha de cálculo (CSV), colunas segundo um esquema
+Table to edit in a spreadsheet (Excel), columns by a scheme	Tabela para editar numa folha de cálculo (Excel), colunas segundo um esquema
 Tabloid landscape	Tabloid paisagem
 Tachometer	Tacômetro
 Tags still to be numbered	Identificadores ainda a numerar
@@ -2413,7 +2418,6 @@ Task area {}	Área de tarefa {}
 Task areas	Áreas de tarefa
 Task areas that do not reach their values: {}	Áreas de tarefa que não atingem seus valores: {}
 Technical characteristics	Características técnicas
-Temperature	Temperatura
 Temperature controller	Controlador de temperatura
 Temperature range	Faixa de temperatura
 Temperature sensor	Sensor de temperatura
@@ -2674,6 +2678,7 @@ The row has no quantity	A linha não tem quantidade
 The row is for the part {}, the project has {} there	A linha é da peça {}, o projeto tem {} ali
 The rows of the part have different position numbers: {}	As linhas da peça têm números de posição diferentes: {}
 The scale must be greater than 0	A escala deve ser maior que 0
+The scheme has the column {} twice	O esquema tem a coluna {} duas vezes
 The scheme has too many rules or a text that is too long	O esquema tem regras demais ou um texto longo demais
 The scheme {} holds no settings of wires or devices, only a filter	O esquema {} não contém definições de fios ou dispositivos, apenas um filtro
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	A seção [mill_lift] deve levantar a ferramenta em uma linha antes de {x} e {y} e baixá-la em uma linha depois
@@ -2827,6 +2832,7 @@ Twin ferrule with (from)	Terminal tubular duplo com (de)
 Twin ferrule with (to)	Terminal tubular duplo com (para)
 Twin ferrule {} mm² {}	Terminal tubular duplo {} mm² {}
 Twin ferrules	Terminais tubulares duplos
+Two columns of the scheme have the heading {}	Duas colunas do esquema têm o cabeçalho {}
 Two connection points are named {}.	Dois pontos de conexão se chamam {}.
 Two connection symbols on page {} lie on the same point	Dois símbolos de conexão na página {} estão no mesmo ponto
 Two devices of this run would get the tag {}	Dois dispositivos desta numeração receberiam o identificador {}
@@ -3026,6 +3032,7 @@ coding key	chave de codificação
 contains	contém
 cooling unit {} W	unidade de refrigeração {} W
 cut from {} to {} poles	cortado de {} para {} polos
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (predefinição), connections, terminals, cables, plugs, plc, pages, parts, inspection ou inspection_data
 direct (no ducts)	direto (sem canaletas)
 disturbing	perturbador
 does not contain	não contém
@@ -3368,6 +3375,7 @@ yellow	amarelo
 {}: category {} needs measures against common cause failure	{}: a categoria {} requer medidas contra falhas de causa comum
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: os caracteres deste nome que poderiam terminar um comentário ou uma linha são escritos como _ no programa
 {}: column {} holds a formula without a value: {}	{}: a coluna {} contém uma fórmula sem valor: {}
+{}: column {} is a translation: change it in the dictionary of the project	{}: a coluna {} é uma tradução: altere-a no dicionário do projeto
 {}: compression method not supported	{}: método de compactação sem suporte
 {}: conductors of different cross-sections are entered as a list of cores	{}: condutores de seções diferentes são inseridos como lista de veias
 {}: connection point {} of terminal {} is drawn {} times	{}: o ponto de conexão {} do borne {} está desenhado {} vezes

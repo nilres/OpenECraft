@@ -134,7 +134,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The mark of a symbol whose tag was adopted from its neighbour (`SymbolInst::adopted`, F04.4); without it the tag counts as typed.
 - Where a function looks for the tag it adopts (built-in property 568, `function.tag_search_direction`, F04.4); 0.1.8 keeps the value and does not read it.
 - A retired symbol (`UserSymbol::retired`, F05.4).
-- The tags a newly placed symbol and a pasted device get (`DeviceTags::insertion`, `paste`) and the groups of devices that get no number (`not_numbered`), whether copies count the number before the letters (`paste_prefix`, F25.8), left out at their default.
+- The tags a newly placed symbol and a pasted device get (`DeviceTags::insertion`, `paste`), whether the editor asks at a paste (`paste_ask`) and the groups of devices that get no number (`not_numbered`), whether copies count the number before the letters (`paste_prefix`, F25.8), left out at their default.
 - The functions a project keeps unplaced with their data (`ModelOptions::unplaced`, F04.12).
 - Whether a conductor runs through a current transformer in one piece (built-in property 569, `function.conductor_passes`, F06.10); 0.1.8 draws two connections.
 - Splices and line connectors, a function of a symbol of their own (`Func::Splice`, F06.10), which 0.1.8 cannot read, and the pairs of their connection points a conductor runs through uncut (built-in property 574, `function.continuous_points`).
@@ -205,6 +205,8 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - Which cable definition lines it made (`CableDef::generated`, F09.7).
 - The preselection list of cable parts with its spare cores (`WireSettings::cables`, F09.9).
 - The cables whose part is chosen by hand only (`Cable::manual_part`, F09.9).
+- The rules for the source and target of cables (`WireSettings::cable_ends`, F09.6).
+- The cables with their ends exchanged (`Cable::exchange_ends`, F09.6).
 - The extra length a device gives the field cables that end at it (built-in property 565, `device.field_cable_extra_length`, F09.13).
 
 **PLC**
@@ -264,6 +266,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The parameter `device_filter` of the PDF exports in an export profile (F21.8); 0.1.8 treats it in the same way.
 - The parameter `jump_chain` of the PDF exports in an export profile (F21.8); 0.1.8 treats it in the same way.
 - The parameters `device_areas`, `device_properties` and `part_properties` of the PDF exports in an export profile (F21.8); 0.1.8 treats them in the same way.
+- The exports `table` and `table_csv` of an export profile, the schemes of the tables edited in a spreadsheet, with `table`, `columns`, `information` and `filter` (F21.1); 0.1.8 treats them in the same way.
 
 **Checks, safety and sizing**
 

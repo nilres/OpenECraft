@@ -143,7 +143,6 @@ Commercial data	Dados comerciais
 Compacting the database…	Compactando o banco de dados…
 Company	Empresa
 Comparison schemes	Esquemas de comparação
-Component	Componente
 Components (assembly)	Componentes (conjunto)
 Condition	Condição
 Conductor	Condutor
@@ -459,6 +458,7 @@ Lifecycle	Ciclo de vida
 Light	Claro
 Light distribution	Distribuição luminosa
 Lighting	Iluminação
+Limit	Limite
 Limit (%)	Limite (%)
 Limit of the glare rating	Limite do índice de ofuscamento
 Limits	Limites
@@ -1032,6 +1032,7 @@ Tags to be numbered later (-K1?)	Identificadores a numerar depois (-K1?)
 Target	Destino
 Task area	Área de tarefa
 Technical data	Dados técnicos
+Temperature	Temperatura
 Temperature-rise verification (IEC 61439-1)	Verificação da elevação de temperatura (IEC 61439-1)
 Terminal	Borne
 Terminal diagram	Diagrama de bornes
@@ -1057,6 +1058,7 @@ The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \
 The copies get the next number after the highest one of their structure or section	As cópias recebem o número seguinte ao mais alto da sua estrutura ou seção
 The doors shown closed (otherwise they are left out and the inside shows)	As portas mostradas fechadas (caso contrário, são omitidas e o interior aparece)
 The drawing has more than {} objects	O desenho tem mais de {} objetos
+The export profile {} is no scheme of a table	O perfil de exportação {} não é um esquema de tabela
 The first {} of {} rows	As primeiras {} de {} linhas
 The freestanding PV array {} stands outside the plot boundary	O arranjo FV no solo {} fica fora do limite do terreno
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	O ofuscamento é avaliado em assentos presumidos: em uma grade, sentados, olhando ao longo dos dois eixos da sala
@@ -1157,6 +1159,7 @@ Unknown segment: {}	Trecho desconhecido: {}
 Unknown setting: {}	Configuração desconhecida: {}
 Unknown symbol {}	Símbolo desconhecido {}
 Unknown symbol: {}	Símbolo desconhecido: {}
+Unknown table: {}	Tabela desconhecida: {}
 Unknown view: {}	Vista desconhecida: {}
 Unplaced	Não posicionados
 Update	Atualizar

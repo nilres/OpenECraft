@@ -2,13 +2,13 @@
 //! entries. The derived data they read is [`openecraft_core::analysis::Analysis`], the project
 //! checks are in [`crate::checks`].
 
+use openecraft_core::cable_ends::connections_of;
 use openecraft_core::production::SheetExt;
 use openecraft_core::manufacturing::bars::CopperBarExt;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_core::ext::{ReadsFn, Registry, Report, ReportSteps, StampFn};
 use openecraft_core::report_queries::{Area, Reader};
 use openecraft_core::index::Index;
-pub(crate) use openecraft_core::line::cable_connections;
 use openecraft_core::panel::{self, OpenWire, RoutedWire};
 use openecraft_core::model::*;
 use openecraft_core::netlist::{pin_designation, Connection, Net, Netlist, PinRef};
@@ -1349,7 +1349,7 @@ fn cable_overview(prj: &Project, conns: &[Connection]) -> Table {
     ]);
     t.other_tag_columns = vec![0, 5, 6];
     for cable in sorted_cables(prj) {
-        let used = cable_connections(prj, conns, &cable.tag);
+        let used = connections_of(prj, conns, &cable.tag);
         let ends = |f: fn(&Connection) -> PinRef| {
             let mut v: Vec<String> = used.iter().map(|c| device_of(prj, f(c))).collect();
             v.sort_by(|a, b| natural_cmp(a, b));
@@ -1399,7 +1399,7 @@ fn cable_diagram(prj: &Project, conns: &[Connection]) -> Table {
     let unplaced = openecraft_core::line::unplaced(prj);
     t.other_tag_columns = vec![0, 2, 3];
     for cable in sorted_cables(prj) {
-        let used = cable_connections(prj, conns, &cable.tag);
+        let used = connections_of(prj, conns, &cable.tag);
         let spares = openecraft_core::spare_ends::ends_of(prj, &unplaced, &cable.tag, &used);
         let mut cores = cable.core_list();
         // Cores in use that the cable does not list (shown by the project check).
