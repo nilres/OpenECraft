@@ -388,8 +388,11 @@ fn a_kept_strip_is_neither_sorted_nor_renumbered() {
         let (mut app, ctx) = app(prj);
         app.session.analysis_now(&app.plugins);
         let sections = app.sections();
-        let out = crate::app::test_steps::click(&ctx, "Sort by designation", |ui| strips_pane(&mut app.session, &app.plugins, &mut app.eng, true, &sections, ui));
-        assert_eq!(out.steps.len(), steps);
+        let mut out = None;
+        for button in ["Sort", "By designation"] {
+            out = Some(crate::app::test_steps::click(&ctx, button, |ui| strips_pane(&mut app.session, &app.plugins, &mut app.eng, true, &sections, ui)));
+        }
+        assert_eq!(out.unwrap().steps.len(), steps);
     }
 }
 

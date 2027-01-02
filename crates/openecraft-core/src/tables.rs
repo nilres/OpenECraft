@@ -270,6 +270,9 @@ pub fn cored_for(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -
 #[allow(clippy::too_many_lines)]
 pub fn rows_of(prj: &Project, nl: &Netlist, open: &Netlist, connections: &[Connection], kind: TableKind) -> Vec<Row> {
     let mut out = Vec::new();
+    // What the lists of connections, pins and points show as connected; the inspection is of the closed circuits.
+    let drawn = matches!(kind, TableKind::Connections | TableKind::Terminals | TableKind::Plugs | TableKind::Plc).then(|| crate::netlist::as_drawn(prj, nl));
+    let nl = drawn.as_deref().unwrap_or(nl);
     match kind {
         TableKind::Devices => {
             let idx = Index::build(prj);

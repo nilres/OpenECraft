@@ -44,7 +44,7 @@
 //!   by its smallest node; `field_routes(node)`: the routes and the fill in it. An edit of a
 //!   part lays the cables of that part only.
 //! - `field_plan`: those parts joined, with the problems ([`field::plan`]).
-//! - `ends`: [`Ends::new`] from `wire_texts` and `depths`, the depths of the openings, which read nothing else while no
+//! - `ends`: [`Ends::new`] from `wire_texts` and `clamps`, what the parts tell of the clamps, which read nothing else while no
 //!   part of the project has one. `pending(revision)`: [`revision::pending_since`]. `field_plan` and `pending` read
 //!   nothing else without a field network or a released revision.
 //! - `duct_fill(enclosure)`: the fill of the ducts of one enclosure from the wires and
@@ -115,7 +115,7 @@ const WIRING_OF: Query<u64, Raw> = Query { name: "wiring_of", run: wiring_of };
 const REROUTED: Query<u64, Vec<RoutedWire>> = Query { name: "rerouted", run: rerouted };
 const WIRING: Query<(), Vec<RoutedWire>> = Query { name: "wiring", run: wiring };
 const OPEN_WIRES: Query<(), Vec<OpenWire>> = Query { name: "open_wires", run: open_wires };
-const DEPTHS: Query<(), HashMap<String, f32>> = Query { name: "depths", run: depths };
+const CLAMPS: Query<(), HashMap<String, panel::Clamp>> = Query { name: "clamps", run: clamps };
 const ENDS: Query<(), Ends> = Query { name: "ends", run: ends };
 const FIELD_TAGS: Query<(), Vec<String>> = Query { name: "field_tags", run: field_tags };
 const FIELD_JOBS: Query<(), Vec<Job>> = Query { name: "field_jobs", run: field_jobs };
@@ -180,9 +180,11 @@ fn project(db: &Db, pages: &BTreeSet<usize>, real: Option<&dyn Fn(usize) -> bool
     let empty = Arc::new(Page::default());
     let page = |i: usize| if pages.contains(&i) { Ok(Arc::clone(&*db.input::<u64, Arc<Page>>("symbols", &(i as u64))?)) } else { Ok(empty.clone()) };
     let mut held = (0..count(db, "pages")?).map(page).collect::<Result<Vec<_>, Error>>()?;
-    // An upper level of a terminal block stands where its base does (`panel::locate_symbol`), also one on another page.
+    // An upper level of a terminal block stands where its base does (`panel::locate_symbol`), also one on another page,
+    // and a piece of a distributed terminal where its terminal does.
     let ids: BTreeSet<u64> = held.iter().flat_map(|p| &p.symbols).map(|s| s.id).collect();
-    if held.iter().flat_map(|p| &p.symbols).any(|s| s.block != 0 && !ids.contains(&s.block)) {
+    let missing = |id: u64| id != 0 && !ids.contains(&id);
+    if held.iter().flat_map(|p| &p.symbols).any(|s| missing(s.block) || s.is_piece() && missing(s.function)) {
         for i in (0..held.len()).filter(|i| !pages.contains(i)) {
             held[i] = Arc::clone(&*db.input::<u64, Arc<Page>>("symbols", &(i as u64))?);
         }
@@ -395,6 +397,9 @@ fn wire_texts(db: &Db, chunk: u64) -> Result<Vec<WireText>, Error> {
     // `netlist::pin_designation`, the terminal at the bottom of a block found by its ID (`Project::terminal_key`).
     let text = |p: PinRef| -> Result<String, Error> {
         let s = symbol(p);
+        // A piece has the key of its terminal.
+        let terminal = if s.is_piece() { of_device(db, s, s.function)?.filter(|f| !f.is_placement()) } else { None };
+        let s = terminal.as_ref().unwrap_or(s);
         let on_block = s.block != 0 && s.block != s.id && s.own_level().is_some();
         let base = if on_block { of_device(db, s, s.block)? } else { None };
         let key = || crate::model::terminal_blocks::key(s, base.as_ref().map(|b| b.label.as_str()));
@@ -460,6 +465,7 @@ fn wire_conns(db: &Db, k: u64) -> Result<Wires, Error> {
             color: c.color.clone(),
             cross_section: c.cross_section.clone(),
             wire_type: String::new(),
+            feedthroughs: Vec::new(),
             part: String::new(),
             length: 0.0,
             description: String::new(),
@@ -637,20 +643,20 @@ fn open_wires(db: &Db, (): ()) -> Result<Vec<OpenWire>, Error> {
 }
 
 fn ends(db: &Db, (): ()) -> Result<Ends, Error> {
-    let (conns, texts, depths) = (db.input::<(), Conns>("conns", &())?, all_wire_texts(db)?, db.get(&DEPTHS, ())?);
+    let (conns, texts, clamps) = (db.input::<(), Conns>("conns", &())?, all_wire_texts(db)?, db.get(&CLAMPS, ())?);
     let wires = in_order(&texts).into_iter().map(|t| (t.from.clone(), t.to.clone(), conns[t.n].cross_section.clone()));
-    Ok(Ends::of(wires).with_depths(HashMap::clone(&depths)))
+    Ok(Ends::of(wires).with_clamps(HashMap::clone(&clamps)))
 }
 
-/// [`panel::opening_depths`]: of the connection points of the parts of the devices.
-fn depths(db: &Db, (): ()) -> Result<HashMap<String, f32>, Error> {
-    if !panel::has_openings(&*db.input::<(), Project>("rest", &())?) {
+/// [`panel::clamps`]: of the connection points of the parts of the devices.
+fn clamps(db: &Db, (): ()) -> Result<HashMap<String, panel::Clamp>, Error> {
+    if !panel::has_clamps(&*db.input::<(), Project>("rest", &())?) {
         return Ok(HashMap::new());
     }
     let conns = db.input::<(), Conns>("conns", &())?;
     let mut prj = project(db, &device_pages(db, &conns)?, None)?;
     all_rows(db, &mut prj)?;
-    Ok(panel::opening_depths(&prj, &conns))
+    Ok(panel::clamps(&prj, &conns))
 }
 
 /// The tags of the places: all the cables read of the field.
