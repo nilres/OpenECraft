@@ -143,7 +143,6 @@ Commercial data	Commerciële gegevens
 Compacting the database…	Database wordt gecomprimeerd…
 Company	Bedrijf
 Comparison schemes	Vergelijkingsschema's
-Component	Onderdeel
 Components (assembly)	Componenten (samenstel)
 Condition	Voorwaarde
 Conductor	Geleider
@@ -459,6 +458,7 @@ Lifecycle	Levenscyclus
 Light	Licht
 Light distribution	Lichtverdeling
 Lighting	Verlichting
+Limit	Grenswaarde
 Limit (%)	Grenswaarde (%)
 Limit of the glare rating	Limiet van de verblindingswaarde
 Limits	Grenswaarden
@@ -1033,6 +1033,7 @@ Tags to be numbered later (-K1?)	Later te nummeren aanduidingen (-K1?)
 Target	Doel
 Task area	Taakgebied
 Technical data	Technische gegevens
+Temperature	Temperatuur
 Temperature-rise verification (IEC 61439-1)	Verificatie van de temperatuurstijging (IEC 61439-1)
 Terminal	Klem
 Terminal diagram	Klemmenplan
@@ -1058,6 +1059,7 @@ The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \
 The copies get the next number after the highest one of their structure or section	De kopieën krijgen het volgende nummer na het hoogste van hun structuur of sectie
 The doors shown closed (otherwise they are left out and the inside shows)	De deuren gesloten getoond (anders worden ze weggelaten en is de binnenkant te zien)
 The drawing has more than {} objects	De tekening heeft meer dan {} objecten
+The export profile {} is no scheme of a table	Het exportprofiel {} is geen schema van een tabel
 The first {} of {} rows	De eerste {} van {} rijen
 The freestanding PV array {} stands outside the plot boundary	Het vrijstaande PV-veld {} staat buiten de perceelgrens
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	De verblinding wordt beoordeeld op aangenomen zitplaatsen: op een raster, zittend, kijkend langs beide assen van de ruimte
@@ -1157,6 +1159,7 @@ Unknown segment: {}	Onbekend segment: {}
 Unknown setting: {}	Onbekende instelling: {}
 Unknown symbol {}	Onbekend symbool {}
 Unknown symbol: {}	Onbekend symbool: {}
+Unknown table: {}	Onbekende tabel: {}
 Unknown view: {}	Onbekende weergave: {}
 Unplaced	Niet geplaatst
 Update	Bijwerken

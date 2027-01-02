@@ -78,6 +78,7 @@ A cable for each symbol of a device	장치의 각 심볼마다 케이블 하나
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	외함을 나가면서 받을 수 있는 빈 글랜드를 찾지 못한 케이블마다 케이블 글랜드 추가
 A cable of the bus type for every connection without cable	케이블이 없는 모든 연결에 버스 유형의 케이블
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	외함을 나가면서 빈 글랜드를 찾지 못한 케이블은 크기에 맞는 글랜드를 받습니다: 실내 기기는 천장면, 필드 또는 벽걸이 외함은 바닥면
+A change of this column in the file is not applied	파일에서 이 열을 변경해도 적용되지 않습니다
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	코드를 변경하면 스키마가 프로젝트 고유의 스키마가 됩니다. 프로젝트 템플릿이 이를 전달합니다. 장치는 이름을 바꿀 때까지 태그를 유지합니다.
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	체크포인트는 개정을 릴리스하지 않고 전체 프로젝트(페이지, 장치, 부품, 설정)를 보관합니다. 개정을 릴리스해도 보관됩니다.
 A comparison scheme pairs the objects of projects without a common history by their names and properties. Nothing can be taken over then.	비교 스키마는 공통 이력이 없는 프로젝트의 개체를 이름과 속성으로 연결합니다. 이때는 아무것도 가져올 수 없습니다.
@@ -96,6 +97,7 @@ A frame behind the door that swings out on its hinges: click the cabinet in the 
 A function drawn in {} shows its cross references to {}	{}(으)로 그려진 기능이 {}(으)로의 상호 참조를 표시합니다
 A further view of the model beside the others, at the same scale	다른 뷰 옆에 같은 축척으로 모델의 뷰 하나 더
 A grid size the page keeps as its own; (your grid size): the page uses yours	페이지가 자체적으로 유지하는 그리드 크기. (사용자 그리드 크기): 페이지는 사용자의 크기를 사용합니다
+A heading cannot contain {}: {}	제목에 {}을(를) 포함할 수 없습니다: {}
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	모든 페이지에 걸친 큰 텍스트(예: 개정 준비 중 '초안'). 자리 표시자 사용 가능, 비어 있음 = 없음.
 A level on top of the highest one	가장 높은 층 위의 층
 A local file opens locally, a server project is opened on the project server again	로컬 파일은 로컬에서 열리고, 서버 프로젝트는 프로젝트 서버에서 다시 열립니다
@@ -687,6 +689,7 @@ Compares the size of the cabinets and the number, size, place and parts of their
 Comparison scheme {}	비교 스키마 {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	전체 태그: {}\n여기에 없는 측면은 페이지(=기능 +위치) 또는 기호가 있는 구조 박스에서 가져옵니다.
 Completed planning data ({})	완료된 계획 데이터({})
+Component	구성품
 Concrete base	콘크리트 받침
 Condition (OPTION=value & …)	조건(OPTION=값 & …)
 Conductive frame	도전성 프레임
@@ -1423,6 +1426,7 @@ Harness {} has blanks around its tag: remove them	하네스 {}의 태그 앞뒤�
 Head (CPU / coupler)	헤드(CPU / 커플러)
 Header	머리글
 Header row	머리글 행
+Heading in the file	파일의 제목
 Headings	제목
 Heat map	열 지도
 Heated to {} % of what trips it	트립 수준의 {} %까지 가열됨
@@ -1503,6 +1507,7 @@ Identifiers	식별자
 Identifiers in use that are not defined are reported by the check.	정의되지 않은 사용 중인 식별자는 검사에서 보고됩니다.
 Identifiers of the structure management	구조 관리의 식별자
 Identifying letters	식별 문자
+Identifying letters separated by blanks, e.g. X M	공백으로 구분한 식별 문자, 예: X M
 Illuminance outside	바깥 조도
 Image drawn when the part has no picture	부품에 이미지가 없을 때 그리는 이미지
 Image…	이미지…
@@ -2264,6 +2269,7 @@ Only designations with ?	?가 있는 명칭만
 Only devices on the current page	현재 페이지의 장치만
 Only frames no page uses can be deleted	어떤 페이지도 사용하지 않는 프레임만 삭제할 수 있습니다
 Only in the project	프로젝트에만 있음
+Only informs	정보용
 Only messages of the current page	현재 페이지의 메시지만
 Only on pages of these types (none ticked: on all)	이 유형의 페이지에서만(선택 없음 = 모두)
 Only one option of a group is active	그룹에서 옵션 하나만 활성 상태입니다
@@ -3271,6 +3277,7 @@ Sort pages by designation	식별자순으로 페이지 정렬
 Sorts the identifiers of each level once; afterwards they can be moved by hand again	각 레벨의 식별자를 한 번 정렬합니다. 그 후에도 수동으로 이동할 수 있습니다
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	구역 내에서 페이지를 식별자순으로 정렬합니다: 페이지 트리의 레벨과 문서 종류의 순서(구조 관리)
 Source and target	원본과 대상
+Source and target of cables	케이블의 원본과 대상
 Source and target of connections	연결의 원본과 대상
 Source language	원본 언어
 Source or target	원본 또는 대상
@@ -3485,6 +3492,7 @@ The check warns about cable ducts filled above this level	이 한계를 초과�
 The checkpoints changed meanwhile	그동안 체크포인트가 변경되었습니다
 The checks keep the distances between classes and let classes overlap as set in Layout checks	검사는 레이아웃 검사에 설정된 대로 클래스 간 거리를 유지하고 클래스 간 겹침을 허용합니다
 The column holds device tags	이 열에는 장치 태그가 들어 있습니다
+The columns shown and written to a file, their order and the language of the file; a file is read back with the scheme it was written with	표시하고 파일에 쓰는 열, 순서 및 파일 언어. 파일은 쓸 때 사용한 구성표로 다시 읽습니다
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	모든 플러그인의 명령을 플러그인별로 검색과 함께 표시합니다. 별표를 누르면 명령이 플러그인 탭에 고정됩니다
 The comment or markup is no longer in the project	주석 또는 마크업이 더 이상 프로젝트에 없습니다
 The comparison scheme {} is not there any more	비교 스키마 {}이(가) 더 이상 없습니다
@@ -3524,6 +3532,10 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	표시된 외함 또는 실(이름)과 보기: 면, 평면도 또는 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	외함의 왼쪽 측면이 선택한 외함의 오른쪽 측면에 붙어 있으며, 전선은 케이블 통로를 통해 그 사이를 지나갑니다
 The enclosures bayed with this one beside it, as they stand in the line-up	이 외함에 연결된 외함을 열에 서 있는 그대로 옆에 표시
+The end at a terminal or plug	단자 또는 플러그 쪽 끝
+The end whose device has these letters	장치에 이 문자가 있는 끝
+The end whose device tag comes first	장치 태그가 먼저 오는 끝
+The end whose structure identifiers come first	구조 식별자가 먼저 오는 끝
 The endpoint cannot start: {}	엔드포인트를 시작할 수 없습니다: {}
 The export profile {} belongs to another export: choose another name	내보내기 프로필 {}은(는) 다른 내보내기에 속합니다. 다른 이름을 선택하세요
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	판이 평행한 외함의 면: 위치와 거리는 그 면 위에서, 그 면으로부터 측정합니다
@@ -3532,6 +3544,7 @@ The file has settings this version does not know, they are left out: {}	파일�
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	이 파일은 부품을 읽을 수 있는 형식(CSV, JSON, BMEcat, EPLAN XML, EDZ, 외함 구성기의 ZIP 패키지)이 아닙니다.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	모두의 목록이 아니라 첫 번째 주 기능과 장치 박스만; 주 기능의 보조 접점은 항상 나열
 The first one goes to the first row that is numbered; rows after the last one stay as they are	첫 번째 명칭은 번호를 지정하는 첫 번째 행에 사용합니다. 마지막 명칭 이후의 행은 그대로 둡니다
+The first rule that tells the two ends apart decides; without one the source of the first connection of the cable is that of the cable. Cable reports list the source first.	두 끝을 구별하는 첫 번째 규칙이 결정합니다. 없으면 케이블의 첫 연결의 원본이 케이블의 원본입니다. 케이블 보고서에는 원본이 먼저 나옵니다.
 The form comes from the standard {}: make a new scheme of it to change it	양식은 표준 {}에서 왔습니다. 변경하려면 새 스키마를 만드십시오
 The format changed while this dialog was open. Reopen it to edit the format.	이 대화 상자가 열려 있는 동안 형식이 변경되었습니다. 형식을 편집하려면 다시 여십시오.
 The format is empty: add its first part.	형식이 비어 있습니다. 첫 부분을 추가하십시오.
@@ -3614,6 +3627,7 @@ The operation journal of the project cannot be written, and the files of the pro
 The order of the terminals on the strip changes	단자대의 단자 순서가 변경됩니다
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	프로젝트의 라이브러리 항목을 찾는 순서 있는 표준, 종류별 목록, 그리고 각 항목의 표준과 고정
 The other paste commands go before this setting.	다른 붙여넣기 명령이 이 설정보다 우선합니다.
+The other way round than the rules for cables say; the reports of the cable follow	케이블 규칙과 반대 방향이며 케이블 보고서도 이를 따릅니다
 The page belongs to a switched-off option – read only	이 페이지는 비활성 옵션에 속합니다 – 읽기 전용
 The page has changed	페이지가 변경되었습니다
 The page keeps this grid size; the other pages use yours	이 페이지는 이 그리드 크기를 유지하고, 다른 페이지는 사용자의 크기를 사용합니다
@@ -3710,6 +3724,7 @@ The rooms of the level side by side; click the level again for all of the plant	
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	요구된 조도와 균제도 및 도달한 값이 있는 방. 클릭하면 방이 표시됩니다
 The same position number: {}	같은 위치 번호: {}
 The scheme has this rule already	이 체계에는 이미 이 규칙이 있습니다
+The scheme needs a column	구성표에는 열이 필요합니다
 The second fault is checked at the line-to-earth voltage	이중 고장은 대지 전압으로 검사됩니다
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	선택한 장치를 모든 페이지에서 강조 표시합니다: 코일과 모든 접점, 장치의 다른 기능
 The selected devices side by side on the selected rail, from its left end	선택한 장치를 선택한 레일의 왼쪽 끝부터 나란히 배치

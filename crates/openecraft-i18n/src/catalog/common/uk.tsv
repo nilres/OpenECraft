@@ -143,7 +143,6 @@ Commercial data	Комерційні дані
 Compacting the database…	Стискання бази даних…
 Company	Компанія
 Comparison schemes	Схеми порівняння
-Component	Компонент
 Components (assembly)	Компоненти (збірка)
 Condition	Умова
 Conductor	Провідник
@@ -459,6 +458,7 @@ Lifecycle	Життєвий цикл
 Light	Світла
 Light distribution	Світлорозподіл
 Lighting	Освітлення
+Limit	Межа
 Limit (%)	Межа (%)
 Limit of the glare rating	Межа оцінки засліплення
 Limits	Граничні значення
@@ -1032,6 +1032,7 @@ Tags to be numbered later (-K1?)	Позначення для пізнішої н
 Target	Ціль
 Task area	Зона зорової задачі
 Technical data	Технічні дані
+Temperature	Температура
 Temperature-rise verification (IEC 61439-1)	Перевірка перевищення температури (IEC 61439-1)
 Terminal	Клема
 Terminal diagram	Схема клем
@@ -1057,6 +1058,7 @@ The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \
 The copies get the next number after the highest one of their structure or section	Копії отримують наступний номер після найбільшого у своїй структурі або розділі
 The doors shown closed (otherwise they are left out and the inside shows)	Двері показано зачиненими (інакше їх пропущено і видно внутрішність)
 The drawing has more than {} objects	У кресленні понад {} об'єктів
+The export profile {} is no scheme of a table	Профіль експорту {} не є схемою таблиці
 The first {} of {} rows	Перші {} з {} рядків
 The freestanding PV array {} stands outside the plot boundary	Наземне фотоелектричне поле {} стоїть за межею ділянки
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Засліплення оцінюється на припущених місцях: у сітці, сидячи, дивлячись уздовж обох осей приміщення
@@ -1157,6 +1159,7 @@ Unknown segment: {}	Невідома ділянка: {}
 Unknown setting: {}	Невідомий параметр: {}
 Unknown symbol {}	Невідомий символ {}
 Unknown symbol: {}	Невідомий символ: {}
+Unknown table: {}	Невідома таблиця: {}
 Unknown view: {}	Невідоме подання: {}
 Unplaced	Не розміщено
 Update	Оновити

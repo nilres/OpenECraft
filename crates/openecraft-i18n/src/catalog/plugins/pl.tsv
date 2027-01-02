@@ -21,6 +21,7 @@ A property of the part such as part.width, or the name of a line of its technica
 A report definition named {} exists already	Definicja raportu o nazwie {} już istnieje
 A round cutout, a hexagon and an octagon have one size: give a diameter	Okrągłe wycięcie, sześciokąt i ośmiokąt mają jeden wymiar: podaj średnicę
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	Reguła prowadzenia wymaga kanału kablowego, ścieżki prowadzenia lub przejścia drzwiowego, którym ma prowadzić lub które ma omijać
+A rule by letters needs letters	Reguła według liter wymaga liter
 A segment cannot be moved below itself	Segmentu nie można przenieść pod niego samego
 A segment needs two different nodes	Odcinek wymaga dwóch różnych węzłów
 A standard cannot hold {} yet: only {}	Norma nie może jeszcze zawierać {}: tylko {}
@@ -1980,6 +1981,7 @@ Unknown door hinge: {}	Nieznana strona zawiasów: {}
 Unknown door leaves: {}	Nieznane skrzydła drzwi: {}
 Unknown earth electrode: {}	Nieznany uziom: {}
 Unknown earthing system: {}	Nieznany układ sieci: {}
+Unknown end of a cable: {} (source or target)	Nieznany koniec kabla: {} (source lub target)
 Unknown extent {}: net, signal or potential	Nieznany zakres {}: net, signal lub potential
 Unknown fastening: {}	Nieznane mocowanie: {}
 Unknown field object: {}	Nieznany obiekt obiektowy: {}
@@ -2014,6 +2016,7 @@ Unknown preset: {}	Nieznane ustawienie wstępne: {}
 Unknown program format {}	Nieznany format programu {}
 Unknown prompt: {}	Nieznany prompt: {}
 Unknown report scheme: {}	Nieznany wzorzec raportu: {}
+Unknown rule for the ends of a cable: {}	Nieznana reguła dla końców kabla: {}
 Unknown rule {}: none, smaller or bigger	Nieznana reguła {}: none, smaller lub bigger
 Unknown segment kind: {}	Nieznany rodzaj odcinka: {}
 Unknown separator: {}	Nieznany separator: {}
@@ -2027,7 +2030,6 @@ Unknown source rule: {}	Nieznana reguła źródła: {}
 Unknown state: {}	Nieznany stan: {}
 Unknown station kind: {}	Nieznany rodzaj stacji: {}
 Unknown surface {}	Nieznana powierzchnia {}
-Unknown table: {}	Nieznana tabela: {}
 Unknown termination: {}	Nieznane zakończenie: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Nieznane pole tekstowe: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable lub cable_definition)
 Unknown units: {} (mm, in or fraction)	Nieznane jednostki: {} (mm, in lub fraction)

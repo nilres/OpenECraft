@@ -314,8 +314,10 @@ The parts server has no form library yet	Az alkatrészkiszolgálón még nincs �
 The project has no file yet: pass a path	A projektnek még nincs fájlja: adjon meg elérési utat
 The project has no title blocks, report schemes or plot frames of its own	A projektnek nincsenek saját szövegmezői, jelentéssémái vagy rajzkeretei
 The project server has no project {} for this user	A projektkiszolgálón nincs {} projekt ennek a felhasználónak
+The scheme {} is of the table {}	A(z) {} séma a(z) {} táblázaté
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	A futó szimuláció állapota: készülékek feszültséggel, árammal és teljesítménnyel, potenciálok és az eddigi állapotváltozások
 The table a pane of a plugin shows of the open project (the panes: plugins)	A táblázat, amelyet egy bővítmény panelje a megnyitott projektről mutat (a panelek: plugins)
+The table scheme (export profile) the file was written with	A táblázatséma (exportprofil), amellyel a fájl készült
 The value; empty removes the value of the level	Az érték; üresen a szint értékét eltávolítja
 This command needs a project: --project <file>	Ehhez a parancshoz projekt szükséges: --project <fájl>
 This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Ez a projekt abból az időből való, amikor a szövegméretek még nem a nagybetűk magasságai voltak (ISO 3098): szövegei kb. 11 %-kal nagyobban nyomtatódnak. Az upgrade_text_heights --mode scale megtartja a nyomtatott magasságukat, a scale_round 0,1 mm-re kerekíti, a keep meghagyja a számokat

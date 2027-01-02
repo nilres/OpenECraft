@@ -401,6 +401,8 @@ Colour of selected objects	Farve på markerede objekter
 Column Segment is missing	Kolonnen Segment mangler
 Column of the main function	Kolonne for hovedfunktionen
 Column {} cannot be changed	Kolonnen {} kan ikke ændres
+Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	Kolonner i rækkefølge, adskilt af ;, efter navn eller egenskabsnøgle, hver med egen overskrift efter = (standard: alle kolonner)
+Columns that only inform, separated by ;: a change of them in the file is not applied	Kolonner kun til information, adskilt af ;: en ændring i filen anvendes ikke
 Commercial kitchen	Storkøkken
 Commissioning date	Idriftsættelsesdato
 Communication	Kommunikation
@@ -1441,6 +1443,7 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Nulledere skal være
 New own item of the visual inspection	Nyt eget punkt i den visuelle kontrol
 No blind is \"{}\": {}	Ingen solafskærmning er \"{}\": {}
 No client number is left for this working copy	Der er intet klientnummer tilbage til denne arbejdskopi
+No column of the file belongs to the table: read a file written with a scheme with that scheme	Ingen kolonne i filen hører til tabellen: læs en fil skrevet med et skema med det skema
 No connection between {} and {}	Ingen forbindelse mellem {} og {}
 No devices to add to the single-line diagram	Ingen enheder at føje til enstregsdiagrammet
 No document embedded - choose a file in the page properties	Intet dokument integreret - vælg en fil i sideegenskaberne
@@ -2403,6 +2406,8 @@ Symbols {} and {} have the same item number {}	Symbolerne {} og {} har samme ele
 Syntax error in the formula at {}	Syntaksfejl i formlen ved {}
 T fitting	T-fitting
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-stykket på side {} passer ikke til sine ledere: det kræver en leder i dets retning, to på tværs og intet tilslutningspunkt der
+Table to edit in a spreadsheet (CSV), columns by a scheme	Tabel til redigering i et regneark (CSV), kolonner efter et skema
+Table to edit in a spreadsheet (Excel), columns by a scheme	Tabel til redigering i et regneark (Excel), kolonner efter et skema
 Tabloid landscape	Tabloid liggende
 Tachometer	Omdrejningstæller
 Tags still to be numbered	Betegnelser, der endnu skal nummereres
@@ -2415,7 +2420,6 @@ Task area {}	Synsopgaveområde {}
 Task areas	Synsopgaveområder
 Task areas that do not reach their values: {}	Synsopgaveområder, der ikke når deres værdier: {}
 Technical characteristics	Tekniske karakteristika
-Temperature	Temperatur
 Temperature controller	Temperaturregulator
 Temperature range	Temperaturområde
 Temperature sensor	Temperatursensor
@@ -2675,6 +2679,7 @@ The row has no quantity	Rækken har intet antal
 The row is for the part {}, the project has {} there	Rækken gælder artiklen {}, projektet har {} der
 The rows of the part have different position numbers: {}	Artiklens rækker har forskellige positionsnumre: {}
 The scale must be greater than 0	Målestokken skal være større end 0
+The scheme has the column {} twice	Skemaet har kolonnen {} to gange
 The scheme has too many rules or a text that is too long	Skemaet har for mange regler eller en for lang tekst
 The scheme {} holds no settings of wires or devices, only a filter	Skemaet {} indeholder ingen indstillinger for ledninger eller enheder, kun et filter
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Sektionen [mill_lift] skal løfte værktøjet på en linje før {x} og {y} og sænke det på en linje efter dem
@@ -2827,6 +2832,7 @@ Twin ferrule with (from)	Dobbelt terminalrør med (fra)
 Twin ferrule with (to)	Dobbelt terminalrør med (til)
 Twin ferrule {} mm² {}	Dobbelt terminalrør {} mm² {}
 Twin ferrules	Dobbelte terminalrør
+Two columns of the scheme have the heading {}	To kolonner i skemaet har overskriften {}
 Two connection points are named {}.	To tilslutningspunkter hedder {}.
 Two connection symbols on page {} lie on the same point	To forbindelsessymboler på side {} ligger i samme punkt
 Two devices of this run would get the tag {}	To enheder i denne nummerering ville få betegnelsen {}
@@ -3028,6 +3034,7 @@ coding key	kodenøgle
 contains	indeholder
 cooling unit {} W	køleaggregat {} W
 cut from {} to {} poles	afkortet fra {} til {} poler
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (standard), connections, terminals, cables, plugs, plc, pages, parts, inspection eller inspection_data
 direct (no ducts)	direkte (ingen kanaler)
 disturbing	generende
 does not contain	indeholder ikke
@@ -3369,6 +3376,7 @@ yellow	gul
 {}: category {} needs measures against common cause failure	{}: Kategori {} kræver foranstaltninger mod fejl af fælles årsag
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: tegn i dette navn, der kan afslutte en kommentar eller en linje, skrives som _ i programmet
 {}: column {} holds a formula without a value: {}	{}: Kolonnen {} indeholder en formel uden værdi: {}
+{}: column {} is a translation: change it in the dictionary of the project	{}: kolonnen {} er en oversættelse: ret den i projektets ordbog
 {}: compression method not supported	{}: komprimeringsmetoden understøttes ikke
 {}: conductors of different cross-sections are entered as a list of cores	{}: ledere med forskellige tværsnit indtastes som en liste af ledere
 {}: connection point {} of terminal {} is drawn {} times	{}: tilslutningspunkt {} på klemme {} er tegnet {} gange
