@@ -326,6 +326,7 @@ Harness data	Kábelköteg-adatok
 Harness tag, e.g. -WH1	A kábelköteg azonosítója, pl. -WH1
 Harness {} has no wires	A(z) {} kábelkötegnek nincsenek vezetékei
 Harnesses	Kábelkötegek
+Harnesses in the bill of materials	Kábelkötegek az anyagjegyzékben
 Heating	Fűtés
 Height	Magasság
 Height above floor	Padló feletti magasság
@@ -591,6 +592,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Be
 Only rows containing this text	Csak az ezt a szöveget tartalmazó sorok
 Only web and e-mail addresses (http, https, mailto) are links	Csak webes és e-mail-címek (http, https, mailto) lehetnek hivatkozások
+Only {} connected	Csak {} van bekötve
 Open	Nyitott
 Open link	Hivatkozás megnyitása
 Open the dialogs again that were open at exit in the reopened project	Az újra megnyitott projektben a kilépéskor nyitva lévő párbeszédablakok újbóli megnyitása
@@ -834,12 +836,12 @@ Search	Keresés
 Search parts	Alkatrészek keresése
 Searching…	Keresés…
 Section	Szakasz
+Section of the option	Az opció szakasza
 Segment	Szakasz
 Segment {} already exists	A(z) {} szegmens már létezik
 Select	Kijelölés
 Select a part in the tree or create a new one.	Válasszon egy alkatrészt a fában, vagy hozzon létre egy újat.
 Selection list	Választéklista
-Sensor	Érzékelő
 Sensors, switches, pushbuttons	Érzékelők, kapcsolók, nyomógombok
 Separator text	Elválasztó szöveg
 Series	Sorozat
@@ -848,6 +850,7 @@ Service space	Szervizterület
 Settings	Beállítások
 Shape	Alak
 Sheets	Rajzlapok
+Shield	Árnyékolás
 Short-circuit current	Rövidzárlati áram
 Short-circuit voltage	Rövidzárási feszültség
 Show history	Előzmények megjelenítése
