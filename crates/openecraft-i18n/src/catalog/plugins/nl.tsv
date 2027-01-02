@@ -235,8 +235,8 @@ Connection point designation or number (1, 2, …)	Aansluitbenaming of nummer (1
 Connection point designations separated by commas or blanks	Aansluitbenamingen gescheiden door komma's of spaties
 Connection point designations, comma separated, e.g. 13,14	Aansluitbenamingen, gescheiden door komma's, bijv. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Aansluitpunt, bijv. -K1:13, of een apparaat, bijv. -K1 (al zijn aansluitpunten)
-Connection {} is on a cable or does not run between the devices of cable {}	Verbinding {} zit op een kabel of loopt niet tussen de apparaten van kabel {}
 Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Aansluitpunten behouden hun benamingen en alleen verbonden aansluitpunten zonder benaming krijgen er een (standaard); false: alle worden opnieuw toegekend, die van aansluitpunten waarop niets is aangesloten worden gewist
+Connection {} is on a cable or does not run between the devices of cable {}	Verbinding {} zit op een kabel of loopt niet tussen de apparaten van kabel {}
 Connector id (required unless removing)	Connector-ID (vereist, behalve bij verwijderen)
 Connects two connection points with wires routed around symbols and other wires	Verbindt twee aansluitpunten met draden die om symbolen en andere draden heen worden gerouteerd
 Constraints of the panel layout	Voorwaarden van de kastindeling

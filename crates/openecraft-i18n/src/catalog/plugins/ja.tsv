@@ -231,8 +231,8 @@ Connection point designation or number (1, 2, …)	接続ポイントの名称�
 Connection point designations separated by commas or blanks	接続ポイントの名称 (カンマまたはスペース区切り)
 Connection point designations, comma separated, e.g. 13,14	接続ポイントの名称 (カンマ区切り、例: 13,14)
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	接続点（例：-K1:13）または機器（例：-K1、そのすべての接続点）
-Connection {} is on a cable or does not run between the devices of cable {}	接続 {} はケーブル上にあるか、ケーブル {} の機器の間にありません
 Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	接続ポイントの名称を維持し、名称のない接続済みの接続ポイントにのみ名称を付けます (既定)。false: すべて新しく付け、何も接続されていない接続ポイントの名称は消去します
+Connection {} is on a cable or does not run between the devices of cable {}	接続 {} はケーブル上にあるか、ケーブル {} の機器の間にありません
 Connector id (required unless removing)	コネクター ID (削除時以外は必須)
 Connects two connection points with wires routed around symbols and other wires	シンボルや他の電線を回避するルートの電線で 2 つの接続ポイントを接続します
 Constraints of the panel layout	盤レイアウトの制約

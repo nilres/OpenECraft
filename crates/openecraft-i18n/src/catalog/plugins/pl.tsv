@@ -235,8 +235,8 @@ Connection point designation or number (1, 2, …)	Oznaczenie punktu połączeni
 Connection point designations separated by commas or blanks	Oznaczenia punktów połączeń oddzielone przecinkami lub spacjami
 Connection point designations, comma separated, e.g. 13,14	Oznaczenia punktów połączeń, oddzielone przecinkami, np. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Punkt przyłączenia, np. -K1:13, lub urządzenie, np. -K1 (wszystkie jego punkty przyłączenia)
-Connection {} is on a cable or does not run between the devices of cable {}	Połączenie {} jest na kablu lub nie biegnie między urządzeniami kabla {}
 Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Punkty połączeń zachowują swoje oznaczenia i tylko połączone bez oznaczenia je otrzymują (domyślnie); false: wszystkie są nadawane od nowa, a oznaczenia punktów, do których nic nie jest podłączone, są usuwane
+Connection {} is on a cable or does not run between the devices of cable {}	Połączenie {} jest na kablu lub nie biegnie między urządzeniami kabla {}
 Connector id (required unless removing)	Identyfikator konektora (wymagany, chyba że profil jest usuwany)
 Connects two connection points with wires routed around symbols and other wires	Łączy dwa punkty połączeń przewodami prowadzonymi wokół symboli i innych przewodów
 Constraints of the panel layout	Wiązania zabudowy szafy

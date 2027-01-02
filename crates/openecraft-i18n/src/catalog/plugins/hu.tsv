@@ -235,8 +235,8 @@ Connection point designation or number (1, 2, …)	Csatlakozásmegnevezés vagy 
 Connection point designations separated by commas or blanks	Csatlakozásmegnevezések vesszővel vagy szóközzel elválasztva
 Connection point designations, comma separated, e.g. 13,14	Csatlakozásmegnevezések vesszővel elválasztva, pl. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Csatlakozási pont, pl. -K1:13, vagy eszköz, pl. -K1 (minden csatlakozási pontja)
-Connection {} is on a cable or does not run between the devices of cable {}	A(z) {} kapcsolat kábelen van, vagy nem a(z) {} kábel készülékei között fut
 Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	A csatlakozási pontok megtartják megnevezésüket, és csak a megnevezés nélküli bekötöttek kapnak újat (alapértelmezett); false: mindegyik új megnevezést kap, azoké a pontoké pedig, amelyekhez semmi sem csatlakozik, törlődik
+Connection {} is on a cable or does not run between the devices of cable {}	A(z) {} kapcsolat kábelen van, vagy nem a(z) {} kábel készülékei között fut
 Connector id (required unless removing)	Összekötő azonosítója (kötelező, kivéve eltávolításkor)
 Connects two connection points with wires routed around symbols and other wires	Két csatlakozási pontot köt össze szimbólumokat és más vezetékeket kikerülő vezetékekkel
 Constraints of the panel layout	A szekrényelrendezés kényszerei

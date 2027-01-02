@@ -235,8 +235,8 @@ Connection point designation or number (1, 2, …)	Designação do ponto de cone
 Connection point designations separated by commas or blanks	Designações dos pontos de conexão separadas por vírgulas ou espaços
 Connection point designations, comma separated, e.g. 13,14	Designações dos pontos de conexão, separadas por vírgula, por exemplo, 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Ponto de conexão, p. ex. -K1:13, ou um dispositivo, p. ex. -K1 (todos os seus pontos de conexão)
-Connection {} is on a cable or does not run between the devices of cable {}	A conexão {} está em um cabo ou não liga os dispositivos do cabo {}
 Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Os pontos de conexão mantêm suas designações e só os conectados sem designação recebem uma (padrão); false: todas são atribuídas de novo, as dos pontos aos quais nada está conectado são apagadas
+Connection {} is on a cable or does not run between the devices of cable {}	A conexão {} está em um cabo ou não liga os dispositivos do cabo {}
 Connector id (required unless removing)	ID do conector (obrigatório, exceto ao remover)
 Connects two connection points with wires routed around symbols and other wires	Conecta dois pontos de conexão com fios roteados em torno de símbolos e outros fios
 Constraints of the panel layout	Restrições do layout do painel

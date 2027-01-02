@@ -235,8 +235,8 @@ Connection point designation or number (1, 2, …)	Denumirea punctului de conexi
 Connection point designations separated by commas or blanks	Denumiri ale punctelor de conexiune separate prin virgule sau spații
 Connection point designations, comma separated, e.g. 13,14	Denumiri ale punctelor de conexiune, separate prin virgulă, de ex. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Punct de conectare, de ex. -K1:13, sau un echipament, de ex. -K1 (toate punctele sale de conectare)
-Connection {} is on a cable or does not run between the devices of cable {}	Conexiunea {} este pe un cablu sau nu leagă aparatele cablului {}
 Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Punctele de conexiune își păstrează denumirile și doar cele conectate fără denumire primesc una (implicit); false: toate sunt atribuite din nou, cele ale punctelor la care nu este conectat nimic sunt golite
+Connection {} is on a cable or does not run between the devices of cable {}	Conexiunea {} este pe un cablu sau nu leagă aparatele cablului {}
 Connector id (required unless removing)	ID conector (obligatoriu, cu excepția eliminării)
 Connects two connection points with wires routed around symbols and other wires	Conectează două puncte de conexiune cu conductoare care ocolesc simbolurile și alte conductoare
 Constraints of the panel layout	Constrângerile dispunerii dulapului

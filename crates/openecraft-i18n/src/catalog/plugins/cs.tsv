@@ -235,8 +235,8 @@ Connection point designation or number (1, 2, …)	Označení přípojného bodu
 Connection point designations separated by commas or blanks	Označení přípojných bodů oddělená čárkami nebo mezerami
 Connection point designations, comma separated, e.g. 13,14	Označení přípojných bodů oddělená čárkou, např. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Připojovací bod, např. -K1:13, nebo zařízení, např. -K1 (všechny jeho připojovací body)
-Connection {} is on a cable or does not run between the devices of cable {}	Spojení {} je na kabelu nebo nevede mezi přístroji kabelu {}
 Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Přípojné body si ponechají svá označení a dostanou je jen připojené bez označení (výchozí); false: všechna se přidělí znovu a u bodů, ke kterým není nic připojeno, se vymažou
+Connection {} is on a cable or does not run between the devices of cable {}	Spojení {} je na kabelu nebo nevede mezi přístroji kabelu {}
 Connector id (required unless removing)	ID konektoru (povinné, pokud se neodebírá)
 Connects two connection points with wires routed around symbols and other wires	Propojí dva přípojné body vodiči vedenými kolem symbolů a jiných vodičů
 Constraints of the panel layout	Vazby rozložení rozvaděče

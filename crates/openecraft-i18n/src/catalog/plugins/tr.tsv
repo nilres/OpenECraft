@@ -249,8 +249,8 @@ Connection point designation or number (1, 2, …)	Bağlantı noktası tanımı 
 Connection point designations separated by commas or blanks	Virgül veya boşlukla ayrılmış bağlantı noktası tanımları
 Connection point designations, comma separated, e.g. 13,14	Bağlantı noktası tanımları, virgülle ayrılmış, ör. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Bağlantı noktası, ör. -K1:13, veya bir cihaz, ör. -K1 (tüm bağlantı noktaları)
-Connection {} is on a cable or does not run between the devices of cable {}	{} bağlantısı bir kabloda veya {} kablosunun cihazları arasında değil
 Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Bağlantı noktaları tanımlarını korur ve yalnızca tanımı olmayan bağlı noktalar tanım alır (varsayılan); false: tümü yeniden verilir, hiçbir şeyin bağlı olmadığı noktaların tanımları silinir
+Connection {} is on a cable or does not run between the devices of cable {}	{} bağlantısı bir kabloda veya {} kablosunun cihazları arasında değil
 Connector id (required unless removing)	Bağlayıcı kimliği (kaldırma dışında gerekli)
 Connects two connection points with wires routed around symbols and other wires	İki bağlantı noktasını sembollerin ve diğer tellerin etrafından yönlendirilen tellerle bağlar
 Constraints of the panel layout	Pano yerleşiminin kısıtları

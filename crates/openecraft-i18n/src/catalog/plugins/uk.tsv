@@ -235,8 +235,8 @@ Connection point designation or number (1, 2, …)	Позначення точк
 Connection point designations separated by commas or blanks	Позначення точок підключення, розділені комами або пробілами
 Connection point designations, comma separated, e.g. 13,14	Позначення точок підключення через кому, напр. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Точка підключення, напр. -K1:13, або пристрій, напр. -K1 (усі його точки підключення)
-Connection {} is on a cable or does not run between the devices of cable {}	З'єднання {} є на кабелі або не з'єднує пристрої кабелю {}
 Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Точки підключення зберігають свої позначення, і лише підключені без позначення отримують його (типово); false: усі присвоюються заново, а в точок, до яких нічого не підключено, видаляються
+Connection {} is on a cable or does not run between the devices of cable {}	З'єднання {} є на кабелі або не з'єднує пристрої кабелю {}
 Connector id (required unless removing)	Ідентифікатор конектора (обов’язковий, крім вилучення)
 Connects two connection points with wires routed around symbols and other wires	З’єднує дві точки підключення проводами, прокладеними в обхід символів та інших проводів
 Constraints of the panel layout	Залежності компонування шафи

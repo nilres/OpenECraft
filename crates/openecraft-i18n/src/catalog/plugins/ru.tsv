@@ -235,8 +235,8 @@ Connection point designation or number (1, 2, …)	Обозначение точ
 Connection point designations separated by commas or blanks	Обозначения точек подключения через запятую или пробел
 Connection point designations, comma separated, e.g. 13,14	Обозначения точек подключения через запятую, например 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Точка подключения, напр. -K1:13, или устройство, напр. -K1 (все его точки подключения)
-Connection {} is on a cable or does not run between the devices of cable {}	Соединение {} находится на кабеле или не связывает устройства кабеля {}
 Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Точки подключения сохраняют свои обозначения, и только подключённые без обозначения получают его (по умолчанию); false: все присваиваются заново, а у точек, к которым ничего не подключено, удаляются
+Connection {} is on a cable or does not run between the devices of cable {}	Соединение {} находится на кабеле или не связывает устройства кабеля {}
 Connector id (required unless removing)	ID коннектора (обязательно, кроме удаления)
 Connects two connection points with wires routed around symbols and other wires	Соединяет две точки подключения проводами в обход символов и других проводов
 Constraints of the panel layout	Зависимости компоновки шкафа

@@ -231,8 +231,8 @@ Connection point designation or number (1, 2, …)	连接点标识或编号 (1, 
 Connection point designations separated by commas or blanks	以逗号或空格分隔的连接点标识
 Connection point designations, comma separated, e.g. 13,14	连接点标识，以逗号分隔，例如 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	连接点，如 -K1:13，或设备，如 -K1（其所有连接点）
-Connection {} is on a cable or does not run between the devices of cable {}	连接 {} 已在电缆上，或不在电缆 {} 的设备之间
 Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	连接点保留其标识，只有没有标识的已连接连接点会获得标识（默认）；false：全部重新分配，未连接的连接点的标识会被清空
+Connection {} is on a cable or does not run between the devices of cable {}	连接 {} 已在电缆上，或不在电缆 {} 的设备之间
 Connector id (required unless removing)	接口 ID（除删除外必填）
 Connects two connection points with wires routed around symbols and other wires	用绕开符号和其他导线的导线连接两个连接点
 Constraints of the panel layout	柜体布局的约束

@@ -235,8 +235,8 @@ Connection point designation or number (1, 2, …)	Anslutningspunktsbeteckning e
 Connection point designations separated by commas or blanks	Anslutningspunktsbeteckningar åtskilda med kommatecken eller blanksteg
 Connection point designations, comma separated, e.g. 13,14	Anslutningspunktsbeteckningar, kommaseparerade, t.ex. 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Anslutningspunkt, t.ex. -K1:13, eller en enhet, t.ex. -K1 (alla dess anslutningspunkter)
-Connection {} is on a cable or does not run between the devices of cable {}	Förbindningen {} ligger på en kabel eller går inte mellan apparaterna för kabel {}
 Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Anslutningspunkterna behåller sina beteckningar och bara anslutna utan beteckning får en (standard); false: alla ges på nytt, och de för punkter som inget är anslutet till töms
+Connection {} is on a cable or does not run between the devices of cable {}	Förbindningen {} ligger på en kabel eller går inte mellan apparaterna för kabel {}
 Connector id (required unless removing)	Anslutnings-ID (krävs utom vid borttagning)
 Connects two connection points with wires routed around symbols and other wires	Ansluter två anslutningspunkter med ledningar som dras runt symboler och andra ledningar
 Constraints of the panel layout	Villkor för skåplayouten
