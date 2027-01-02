@@ -195,7 +195,7 @@ fn stale() -> String {
 pub fn replace_step(session: &mut Session, plugins: &Plugins, picker: &Picker, key: &str) -> Result<usize, String> {
     let command = plugins.command("update_symbol").ok_or_else(|| tr("The plugin of this command is switched off").to_string())?;
     let pg = session.prj.pages.iter().find(|pg| pg.id == picker.page).filter(|pg| picker.ids.iter().all(|id| pg.symbols.iter().any(|s| s.id == *id))).ok_or_else(stale)?;
-    let page = openecraft_core::structure::page_full_name(pg);
+    let page = session.prj.page_full_name(pg);
     let batch: openecraft_api::Batch = picker
         .ids
         .iter()

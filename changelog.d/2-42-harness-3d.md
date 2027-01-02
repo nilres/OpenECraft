@@ -1,0 +1,1 @@
+- **Harnesses in the 3D view (roadmap 2.42, #1613):** the 3D view of the panel layout shows the bundle of every harness with a stored topology: its segments as thick as the bundle, with their protections and fixings. A click on a segment shows its length, diameter and wires, a wire chosen marks the segments it runs through, and *Show › Hide harnesses* leaves the bundles out.

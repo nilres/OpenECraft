@@ -103,7 +103,7 @@ fn devices_by_structure_equals_the_navigator_on_every_sample() {
     let mut structured = 0;
     for (name, prj) in samples() {
         let idx = Index::build(&prj);
-        let groups = device_groups_in(&prj, idx.sorted_tags());
+        let groups = device_groups_in(&prj, unplaced::all_devices(&prj, &idx));
         let (rows, root) = whole(&prj, &idx, &def);
         assert_eq!(rows.error, None, "{name}");
         assert_eq!(root.count, groups.iter().map(|g| g.1.len()).sum::<usize>(), "{name}");
@@ -129,7 +129,7 @@ fn devices_by_type_equals_the_type_groups_on_every_sample() {
         assert!(root.rows.is_empty(), "{name}");
         let titles = |c: &TreeNode| c.rows.iter().map(|&i| row_title(&prj, &def, &rows.rows[i], c.structured)).collect::<Vec<_>>();
         let found: Vec<(String, Vec<String>)> = root.children.iter().map(|c| (c.title.clone(), titles(c))).collect();
-        let expected: Vec<(String, Vec<String>)> = structure::type_groups(&prj, idx.sorted_tags())
+        let expected: Vec<(String, Vec<String>)> = structure::type_groups(&prj, unplaced::all_devices(&prj, &idx))
             .into_iter()
             .map(|(ty, tags)| (if ty.is_empty() { tr("(no part)").to_string() } else { ty }, tags.into_iter().cloned().collect()))
             .collect();
@@ -365,6 +365,7 @@ fn updated_rows_equal_fresh_ones_and_only_the_named_tags_are_evaluated() {
         // Added, removed, changed and a tag that is in neither.
         idx.devices.insert("-K3".into(), Default::default());
         idx.devices.remove("-F1");
+        prj.devices.remove("-F1");
         designate(&mut prj, "-K2", "=B7-K2");
         let before = EVALUATED.with(|n| n.get());
         let evaluated = update_rows(&prj, &idx, &def, &mut rows, &names(&["-K3", "-F1", "-K2", "-Q9"]));
@@ -375,6 +376,27 @@ fn updated_rows_equal_fresh_ones_and_only_the_named_tags_are_evaluated() {
         idx.devices.remove("-K3");
         update_rows(&prj, &idx, &def, &mut rows, &names(&["-K3", "-F1"]));
         assert_eq!(rows, super::rows(&prj, &idx, &def).unwrap(), "{} back", def.name);
+    }
+}
+
+#[test]
+fn devices_without_a_symbol_are_listed_and_follow_an_update() {
+    let (mut prj, mut idx) = project(&["-K1", "-K10"]);
+    prj.devices.entry("-K2".into()).or_default();
+    let tags = |rows: &ViewRows| rows.rows.iter().map(|r| if let Object::Device(t) = &r.object { t.clone() } else { String::new() }).collect::<Vec<_>>();
+    for def in shipped().into_iter().filter(is_local) {
+        let mut rows = rows(&prj, &idx, &def).unwrap();
+        assert_eq!(tags(&rows), ["-K1", "-K2", "-K10"], "{}", def.name);
+        // The last symbol of -K10 went, its data stay; -K2 was deleted and -K3 made.
+        let (kept, placed) = (prj.clone(), idx.clone());
+        prj.devices.entry("-K10".into()).or_default();
+        prj.devices.remove("-K2");
+        prj.devices.entry("-K3".into()).or_default();
+        idx.devices.remove("-K10");
+        update_rows(&prj, &idx, &def, &mut rows, &BTreeSet::new());
+        assert_eq!(tags(&rows), ["-K1", "-K3", "-K10"], "{}", def.name);
+        assert_eq!(rows, super::rows(&prj, &idx, &def).unwrap(), "{}", def.name);
+        (prj, idx) = (kept, placed);
     }
 }
 
@@ -566,4 +588,79 @@ fn a_cable_leads_to_its_first_core() {
     pg.cable_defs.push(openecraft_core::model::CableDef { id: 999_999, a: mid - n, b: mid + n, cable: tag.clone(), ..Default::default() });
     let an = openecraft_core::analysis::Analysis::build(&prj);
     assert_eq!(openecraft_core::render::cable_wires(&prj, &an.connections)[&tag][0], first);
+}
+
+/// F06.7: every connection stands under its source and target, its potential, class, cable and page.
+#[test]
+fn connections_are_grouped_by_what_they_are() {
+    let mut prj = sample::demo_project();
+    let (page, wire) = prj.pages.iter().enumerate().find_map(|(i, p)| p.wires.first().map(|w| (i, w.id))).unwrap();
+    prj.pages[page].wires.iter_mut().find(|w| w.id == wire).unwrap().class = "Safety".into();
+    let (an, idx) = (Analysis::build(&prj), Index::build(&prj));
+    let units = wire_units(&prj, &an);
+    for (name, of) in [
+        ("connections_by_device", (|u| &u.source) as fn(&WireUnit) -> &String),
+        ("connections_by_potential", |u| &u.potential),
+        ("connections_by_class", |u| &u.class),
+        ("connections_by_cable", |u| &u.cable),
+        ("connections_by_page", |u| &u.page),
+    ] {
+        let def = view(name);
+        let found = rows_in(&prj, &idx, Some(&an), &def).unwrap();
+        assert!(found.error.is_none(), "{name}: {:?}", found.error);
+        assert_eq!(found.rows.len(), units.len(), "{name}");
+        let root = tree(&prj, &def, &found, &ViewParams::default()).unwrap();
+        assert_eq!(root.count, units.len(), "{name}");
+        assert!(root.children.iter().any(|c| c.title != tr("(none)")), "{name} groups");
+        for (row, unit) in found.rows.iter().zip(&units) {
+            assert_eq!(&row.keys[0], std::slice::from_ref(of(unit)), "{name}");
+        }
+    }
+    // What a unit shows is what the connection list gives for the same wires.
+    let c = an.connections.iter().find(|c| !c.wires.is_empty() && !c.potential.is_empty()).unwrap();
+    let unit = units.iter().find(|u| u.wires.contains(&c.wires[0])).unwrap();
+    assert_eq!(unit.potential, c.potential);
+}
+
+/// F06.8: a connection planned and not drawn is listed under its devices.
+#[test]
+fn unplaced_connections_are_listed_too() {
+    let mut prj = sample::demo_project();
+    let drawn = wire_units(&prj, &Analysis::build(&prj)).len();
+    let pins = |tag: &str| prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.tag == tag).map(|s| s.id).unwrap();
+    let tags: Vec<String> = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.sym == "lamp").map(|s| s.tag.clone()).collect();
+    let (a, b) = (pins(&tags[0]), pins(&tags[1]));
+    use openecraft_core::model::connection::PinKey;
+    prj.pages[0].conn_defs.push(ConnDef { id: 999_999, from: Some(PinKey(a, 0)), to: Some(PinKey(b, 1)), number: "U1".into(), ..Default::default() });
+    let units = wire_units(&prj, &Analysis::build(&prj));
+    assert_eq!(units.len(), drawn + 1);
+    let u = units.iter().find(|u| u.plan != 0).unwrap();
+    assert_eq!((u.id(), u.number.as_str(), u.source.as_str(), u.target.as_str()), (999_999, "U1", tags[0].as_str(), tags[1].as_str()));
+}
+
+/// Pages of two structures with the same name are two groups.
+#[test]
+fn connections_of_pages_named_alike_stand_apart() {
+    let mut prj = sample::demo_project();
+    let wired: Vec<usize> = (0..prj.pages.len()).filter(|&i| !prj.pages[i].wires.is_empty()).take(2).collect();
+    for (&i, location) in wired.iter().zip(["S1", "S2"]) {
+        prj.pages[i].name = "77".into();
+        prj.pages[i].location = location.into();
+    }
+    let an = Analysis::build(&prj);
+    let pages: BTreeSet<String> = wire_units(&prj, &an).into_iter().filter(|u| wired.contains(&u.wires[0].0)).map(|u| u.page).collect();
+    assert_eq!(pages, wired.iter().map(|&i| prj.page_full_name(&prj.pages[i])).collect());
+    assert_eq!(pages.len(), 2);
+}
+
+#[test]
+fn a_page_filter_limits_the_pages_but_not_the_one_open() {
+    let prj = sample::demo_project();
+    let def = view("pages");
+    let all = rows(&prj, &Index::build(&prj), &def).unwrap();
+    let kept = BTreeSet::from([prj.pages[1].id]);
+    let shown = |current: Option<Object>| tree(&prj, &def, &all, &ViewParams { pages: Some(&kept), current, ..Default::default() }).unwrap().count;
+    assert_eq!(shown(None), 1);
+    assert_eq!(shown(Some(Object::Page(prj.pages[0].id))), 2);
+    assert_eq!(shown(Some(Object::Page(prj.pages[1].id))), 1);
 }
