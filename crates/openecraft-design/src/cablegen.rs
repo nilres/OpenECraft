@@ -372,18 +372,22 @@ fn clear_drawing(prj: &mut Project, tag: &str) {
     }
 }
 
-/// The connections each wire is on; one wire can be on several of a net.
-struct Wires(HashMap<(usize, u64), Vec<ConnectionKey>>);
+/// The connection each wire is on alone, `None` where it is on several of a net.
+struct Wires(HashMap<(usize, u64), Option<ConnectionKey>>);
 
 impl Wires {
     fn of(conns: &[Connection]) -> Wires {
-        let mut out: HashMap<(usize, u64), Vec<ConnectionKey>> = HashMap::new();
+        // The connections of a net share one list of wires, which is read once and not for each of them.
+        let mut lists: HashMap<*const (usize, u64), (&[(usize, u64)], Option<ConnectionKey>)> = HashMap::new();
         for c in conns {
-            for w in c.wires.iter() {
-                let keys = out.entry(*w).or_default();
-                if !keys.contains(&c.key) {
-                    keys.push(c.key);
-                }
+            let list = lists.entry(c.wires.as_ptr()).or_insert((&c.wires, Some(c.key)));
+            list.1 = list.1.filter(|k| *k == c.key);
+        }
+        let mut out: HashMap<(usize, u64), Option<ConnectionKey>> = HashMap::new();
+        for (wires, key) in lists.into_values() {
+            for w in wires {
+                let on = out.entry(*w).or_insert(key);
+                *on = on.filter(|k| Some(*k) == key);
             }
         }
         Wires(out)
@@ -391,7 +395,7 @@ impl Wires {
 
     /// The connection of a wire that is on this one alone.
     fn only(&self, wire: (usize, u64)) -> Option<ConnectionKey> {
-        self.0.get(&wire).and_then(|k| (k.len() == 1).then(|| k[0]))
+        self.0.get(&wire).copied().flatten()
     }
 }
 
