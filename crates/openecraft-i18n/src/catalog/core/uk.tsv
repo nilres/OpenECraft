@@ -155,6 +155,7 @@ An option cannot hide all pages	Опція не може приховати вс
 An outline has 3 to {} corners, not {}	Контур має від 3 до {} кутів, а не {}
 Analog input module	Модуль аналогових входів
 Analog output module	Модуль аналогових виходів
+Analysed: its symbols and wires give devices, connections and reports	Аналізується: символи та проводи сторінки дають пристрої, з’єднання та звіти
 Analysis	Аналіз
 Another program changed library items of the master library during the send: the contents before that are in {}	Інша програма змінила елементи головної бібліотеки під час надсилання: попередній вміст міститься в {}
 Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Інша програма, у якій відкрито проєкт, має в журналі операцій зміни, яких ще немає у файлах: їх залишено їй
@@ -427,6 +428,7 @@ Connection {} is drawn: its planned definition point on page {} is not read	З�
 Connections of the conductors	З'єднання провідників
 Connector pin-outs and flat cables	Розпіновки роз'ємів і плоскі кабелі
 Connector pin-outs: mating faces and pin tables (SVG)	Розпіновки роз'ємів: боки з'єднання і таблиці контактів (SVG)
+Connects automatically: the connections are made from the drawing	З’єднує автоматично: з’єднання беруться з креслення
 Contact material	Матеріал контактів
 Contactor (single-line)	Контактор (однолінійне зображення)
 Contactor at least (AC-3)	Контактор щонайменше (AC-3)
@@ -642,6 +644,7 @@ Downward shift of the connection point designations	Зсув позначень 
 Downwards	Вниз
 Drag chain	Кабельний ланцюг
 Drawing number	Номер креслення
+Drawing only: takes no functions	Лише креслення: не приймає функцій
 Drawn	Креслення
 Drill	Свердло
 Drilling	Свердління
@@ -1232,6 +1235,7 @@ Macro {}: the project no longer has the macro this box was placed from. Update t
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Макрос {}: у проєкті більше немає макросу, з якого було розміщено цю рамку. Оновлення рамки накреслить замість нього макрос стандарту {}
 Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Макрос {}: схема оновлення бере лише деякі його рамки, а проєкт зберігає один макрос із кожною назвою. Оновіть усі його рамки
 Macros {} and {} have the same item number {}	Макроси {} і {} мають однаковий номер елемента {}
+Made from a report	Створено зі звіту
 Magnetic sensor	Магнітний датчик
 Magnetic trip current	Струм електромагнітного розчеплення
 Main bonding	Основне вирівнювання потенціалів
@@ -1493,6 +1497,7 @@ Not a valid property library: {}	Недійсна бібліотека влас�
 Not a wire colour code: {} (one to six letters, e.g. LBU)	Не код кольору проводу: {} (від однієї до шести літер, напр. LBU)
 Not actuated	Не задіяно
 Not an Excel workbook (.xlsx)	Не є книгою Excel (.xlsx)
+Not analysed: its symbols and wires give no connections	Не аналізується: символи та проводи сторінки не дають з’єднань
 Not connected	Не підключено
 Not found	Не знайдено
 Not grouped	Без групування
@@ -1678,7 +1683,9 @@ Page property of the property database (by key)	Властивість стор�
 Page structure (=A1+CAB1)	Структура сторінки (=A1+CAB1)
 Page types	Типи сторінок
 Page {} already exists	Сторінка {} вже існує
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Сторінка {} не може прийняти тип сторінки {}: він не ґрунтується на типі її виду ({})
 Page {} has no single-line symbols	Сторінка {} не має однолінійних символів
+Page {} holds functions, which a graphic page type does not take: {}	Сторінка {} містить функції, яких графічний тип сторінки не приймає: {}
 Page {} is locked	Сторінку {} заблоковано
 Page {} is no schematic, overview or graphics page: it takes no objects	Сторінка {} не є сторінкою схеми, огляду чи графіки: на ній не можна розміщувати об'єкти
 Page {} is out in subproject {}: insert or discard the subproject first	Сторінку {} винесено в підпроєкт {}: спочатку вставте підпроєкт назад або відкиньте його
@@ -2562,6 +2569,7 @@ The number of the simulation step is too large: {}	Завелике число �
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Схеми нумерації, вибраної для індексу ревізії, більше немає в жодному стандарті проєкту, і вона не діє: виберіть іншу або відновіть її файл
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Схема нумерації виду {} походить зі стандарту {}, нижче у списку, ніж {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Схема нумерації виду {} походить зі стандарту {}: щоб змінити схему проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
+The numbering scheme of wires and devices {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Схема нумерації проводів і пристроїв {} походить зі стандарту {}: щоб змінити власну схему проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
 The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Схема нумерації {} походить зі стандарту {}: щоб змінити власну схему проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
 The operation journal cannot be written ({}): {}	Не вдається записати журнал операцій ({}): {}
 The operation journal stopped: its lines are not written	Журнал операцій зупинено: його рядки не записуються
@@ -2982,6 +2990,7 @@ auto: {} (cable {})	авто: {} (кабель {})
 auto: {} (connection class {})	авто: {} (клас з’єднання {})
 auto: {} (potential {})	авто: {} (потенціал {})
 auto: {} (project default)	авто: {} (стандарт проєкту)
+automatic	автоматичний
 back-up {}	резервний захист {}
 bayed (open)	приєднано в ряд (відкрито)
 below	знизу
@@ -3025,6 +3034,7 @@ in {}	у {}
 in-line	прохідний
 incl.	вкл.
 instead of {}	замість {}
+interactive	інтерактивний
 intolerable	нестерпне
 ip (kA)	ip (kA)
 is	дорівнює

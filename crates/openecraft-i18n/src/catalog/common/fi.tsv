@@ -284,6 +284,7 @@ Documentation	Dokumentaatio
 Documents	Dokumentit
 Done	Valmis
 Door	Ovi
+Door (inside)	Ovi (sisäpuoli)
 Door cutout	Oven aukko
 Download	Lataa
 Download the report as an Excel workbook	Lataa pöytäkirja Excel-työkirjana
@@ -387,6 +388,7 @@ Function definitions	Toimintomäärittelyt
 Function template	Toimintomalli
 Function test	Toimintakoe
 Function text	Toimintoteksti
+Function texts	Toimintotekstit
 Functional safety	Toiminnallinen turvallisuus
 Functions	Toiminnot
 Fuse	Sulake
@@ -594,6 +596,7 @@ Minimum digits of the counter (leading zeros)	Laskurin vähimmäisnumeromäärä
 Missing parameter: {}	Puuttuva parametri: {}
 Missing value for --{}	Puuttuva arvo valitsimelle --{}
 Model import failed: {}	Mallin tuonti epäonnistui: {}
+Model view	Mallinäkymä
 Model view {}	Mallinäkymä {}
 Module	Moduuli
 Modules	Moduulit

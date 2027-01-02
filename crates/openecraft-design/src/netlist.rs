@@ -304,15 +304,15 @@ struct PageScan {
 }
 
 /// The connection points a symbol joins inside: the bridges of its definition, those of a terminal or plug pin only where
-/// `sides_join`, and the two of a conductor that runs through it ([`crate::model::SymbolInst::conductor_passes`]).
+/// `sides_join`, and the pairs a conductor runs through ([`crate::model::SymbolInst::passages`]).
 pub(crate) fn inner_links<'a>(def: &'a crate::symbols::SymbolDef, s: &crate::model::SymbolInst, sides_join: bool) -> impl Iterator<Item = (usize, usize)> + 'a {
     let bridges = if sides_join || !def.func.is_feedthrough() { def.bridges.as_slice() } else { &[] };
-    bridges.iter().copied().chain((s.conductor_passes() && def.pins.len() > 1).then_some((0, 1)))
+    bridges.iter().copied().chain(s.passages(def))
 }
 
-/// The connection point `pin` only shows where a conductor runs through `s`: no wire ends at it.
-fn passed(s: &crate::model::SymbolInst, pin: usize) -> bool {
-    pin < 2 && s.conductor_passes()
+/// The connection point `pin` only shows where a conductor runs through its symbol: no wire ends at it.
+fn passed(passages: &[(usize, usize)], pin: usize) -> bool {
+    passages.iter().any(|(a, b)| pin == *a || pin == *b)
 }
 
 impl PageScan {
@@ -391,13 +391,14 @@ impl PageScan {
             }
             let mut nodes = Vec::new();
             let view = device_boxes::is_view_point(prj, page, s);
+            let passages = s.passages(&def);
             for i in 0..def.pins.len() {
                 let q = def.pin_world(i, s.pos, s.rot, s.mirror);
                 let n = point(&mut uf, q);
                 *degree.entry(n).or_default() += 1;
                 nodes.push(n);
                 scan.connection_points.push((s.id, i, n));
-                if def.func != Func::Junction && !def.pins[i].internal && !passed(s, i) {
+                if def.func != Func::Junction && !def.pins[i].internal && !passed(&passages, i) {
                     match device_pin_key(&def, s, i) {
                         Some(key) if view => scan.shown.push(ShownPin { key, sym: si, id: s.id, pin: i, node: n, wired: false }),
                         key => {

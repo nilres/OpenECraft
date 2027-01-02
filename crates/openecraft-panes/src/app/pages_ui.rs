@@ -1,7 +1,7 @@
 //! Plot frames and page templates (tabs of the forms window), the "save page as
 //! template" dialog and the files of document pages.
 
-use super::edit_copy;
+use super::{edit_copy, page_types_ui};
 use crate::session::Session;
 use openecraft_core::document::Document;
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
@@ -68,6 +68,8 @@ pub enum Step {
     DeleteTemplate(String),
     /// A copy of the template `from` (a built-in one too) as the project's template `name`.
     CopyTemplate { from: String, name: String },
+    /// The project's template `name` gets the page type `key`.
+    TemplateType { name: String, key: String },
     /// Puts the built-in layout of the cover sheet (page index) on the page as items to edit.
     EditCover(usize),
     /// A file for the document page `replace` (when it still is one), otherwise a new document page after `after`.
@@ -128,6 +130,7 @@ pub fn pages_step(session: &mut Session, step: Step) -> Result<Option<usize>, St
             let t = openecraft_core::cover::copy_template(prj, &from, &name)?;
             page_templates::save(prj, t)
         })?,
+        Step::TemplateType { name, key } => edit_copy(session, "set_page_template_type", |prj| page_templates::set_type(prj, &name, &key))?,
         Step::EditCover(page) => edit_copy(session, "edit_cover_layout", |prj| openecraft_core::cover::edit_layout(prj, page).map(|_| ()))?,
         Step::Document { replace, after, name, bytes } => match replace.filter(|&i| session.prj.pages.get(i).is_some_and(|p| p.kind == PageKind::Document)) {
             Some(i) => edit_copy(session, "replace_document", |prj| {
@@ -582,7 +585,8 @@ pub fn template_tab(session: &mut Session, pu: &mut PagesUi, ui: &mut egui::Ui) 
             Column::new("actions", "").fixed(190.0),
         ];
         let mut table = Table::new(ui, "page_templates", &cols);
-        let meta: Vec<_> = all.iter().map(|t| {
+        let types: Vec<_> = all.iter().map(|t| page_types_ui::template_type(&session.prj, t)).collect();
+        let meta: Vec<_> = all.iter().zip(&types).map(|(t, of)| {
             let standard = session.prj.shadowed("page_template", &t.name).map(str::to_string);
             let own = standard.is_none() && session.prj.page_templates.iter().any(|x| x.name == t.name);
             let base_name = page_templates::display_name(&t.name);
@@ -591,7 +595,7 @@ pub fn template_tab(session: &mut Session, pu: &mut PagesUi, ui: &mut egui::Ui) 
                 None if own => base_name.clone(),
                 None => tr_fmt!("{} (built-in)", base_name),
             };
-            let kind_txt = t.kind.label();
+            let kind_txt = page_types_ui::template_type_label(t.kind, of);
             let frame_txt = if t.frame.is_empty() { tr("(project default)").to_string() } else { frame::display_name(&t.frame) };
             let n = (t.content.symbols.len() + t.content.wires.len() + t.content.texts.len() + t.content.shapes.len()).to_string();
             (standard, own, base_name, display, kind_txt, frame_txt, n)
@@ -657,7 +661,13 @@ pub fn template_tab(session: &mut Session, pu: &mut PagesUi, ui: &mut egui::Ui) 
                 let rt = if standard.is_none() && own { RichText::new(display).strong() } else { RichText::new(display) };
                 cell_label(ui, rt, display);
             });
-            row.col(|ui| cell_label(ui, RichText::new(kind_txt), kind_txt));
+            row.col(|ui| {
+                if !own {
+                    cell_label(ui, RichText::new(kind_txt), &types[i].hint());
+                } else if let Some(key) = page_types_ui::template_type_cell(ui, &session.prj, t, &types[i], kind_txt) {
+                    step = Some(Step::TemplateType { name: t.name.clone(), key });
+                }
+            });
             row.col(|ui| cell_label(ui, RichText::new(frame_txt), frame_txt));
             row.col(|ui| cell_label(ui, RichText::new(&t.description), &t.description));
             row.col(|ui| cell_label(ui, RichText::new(n), n));
@@ -698,11 +708,12 @@ pub fn template_tab(session: &mut Session, pu: &mut PagesUi, ui: &mut egui::Ui) 
     }
     if let Some(step) = step {
         let done = match &step {
-            Step::CopyTemplate { name, .. } => tr_fmt!("Page template {} saved", name),
-            _ => tr("The cover sheet has its own layout now").to_string(),
+            Step::CopyTemplate { name, .. } => Some(tr_fmt!("Page template {} saved", name)),
+            Step::EditCover(_) => Some(tr("The cover sheet has its own layout now").to_string()),
+            _ => None,
         };
         match pages_step(session, step) {
-            Ok(_) => out.notice = Some(done),
+            Ok(_) => out.notice = done,
             Err(e) => out.errors.push(e),
         }
     }

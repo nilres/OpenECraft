@@ -53,7 +53,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "import_designation_scheme",
         help: tr_const!("Adds the numbering scheme of a file of export_designation_scheme or the pane Schemes to the project, in place of the one of its name"),
-        params: &[param("json", Kind::Str, tr_const!("Text of the file"))],
+        params: &[param("json", Kind::Str, tr_const!("Text of the file")).no_file()],
         run: |c, a| {
             let (read, scheme) = scheme_kinds::from_file(a.req("json"))?;
             if read.kind != KIND {

@@ -155,6 +155,7 @@ An option cannot hide all pages	Egy opció nem rejtheti el az összes oldalt
 An outline has 3 to {} corners, not {}	Egy körvonalnak 3–{} sarka van, nem {}
 Analog input module	Analóg bemeneti modul
 Analog output module	Analóg kimeneti modul
+Analysed: its symbols and wires give devices, connections and reports	Kiértékelt: szimbólumai és vezetékei készülékeket, összeköttetéseket és kimutatásokat adnak
 Analysis	Analízis
 Another program changed library items of the master library during the send: the contents before that are in {}	Egy másik program a küldés közben megváltoztatta a törzskönyvtár elemeit: a korábbi tartalom itt van: {}
 Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Egy másik programnak, amelyben a projekt meg van nyitva, vannak a műveletnaplóban olyan módosításai, amelyek még nincsenek a fájlokban: azokat rá hagyjuk
@@ -427,6 +428,7 @@ Connection {} is drawn: its planned definition point on page {} is not read	A(z)
 Connections of the conductors	A vezetők csatlakozásai
 Connector pin-outs and flat cables	Csatlakozók lábkiosztása és szalagkábelek
 Connector pin-outs: mating faces and pin tables (SVG)	Csatlakozók lábkiosztása: csatlakozó felületek és lábtáblázatok (SVG)
+Connects automatically: the connections are made from the drawing	Automatikusan összeköt: az összeköttetések a rajzból jönnek létre
 Contact material	Érintkezőanyag
 Contactor (single-line)	Mágneskapcsoló (egyvonalas)
 Contactor at least (AC-3)	Mágneskapcsoló legalább (AC-3)
@@ -642,6 +644,7 @@ Downward shift of the connection point designations	A csatlakozásmegnevezések 
 Downwards	Lefelé
 Drag chain	Energialánc
 Drawing number	Rajzszám
+Drawing only: takes no functions	Csak rajz: nem fogad funkciókat
 Drawn	Rajzolt
 Drill	Fúró
 Drilling	Fúrás
@@ -1232,6 +1235,7 @@ Macro {}: the project no longer has the macro this box was placed from. Update t
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	{} makró: a projektben már nincs meg az a makró, amelyből ezt a keretet elhelyezték. A keret frissítése helyette a(z) {} szabvány makróját rajzolja meg
 Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	{} makró: a frissítési séma csak néhány dobozát választja ki, a projekt pedig nevenként egy makrót őriz meg. Frissítse az összes dobozát
 Macros {} and {} have the same item number {}	A(z) {} és {} makrónak azonos a tételszáma: {}
+Made from a report	Kimutatásból készül
 Magnetic sensor	Mágneses érzékelő
 Magnetic trip current	Mágneses kioldóáram
 Main bonding	Védő-potenciálkiegyenlítés
@@ -1493,6 +1497,7 @@ Not a valid property library: {}	Nem érvényes tulajdonságkönyvtár: {}
 Not a wire colour code: {} (one to six letters, e.g. LBU)	Nem érszínkód: {} (egy–hat betű, pl. LBU)
 Not actuated	Nincs működtetve
 Not an Excel workbook (.xlsx)	Nem Excel-munkafüzet (.xlsx)
+Not analysed: its symbols and wires give no connections	Nem kiértékelt: szimbólumai és vezetékei nem adnak összeköttetéseket
 Not connected	Nincs bekötve
 Not found	Nem található
 Not grouped	Nincs csoportosítva
@@ -1678,7 +1683,9 @@ Page property of the property database (by key)	Oldal tulajdonsága a tulajdons�
 Page structure (=A1+CAB1)	Oldalstruktúra (=A1+CAB1)
 Page types	Oldaltípusok
 Page {} already exists	A(z) {} oldal már létezik
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	A(z) {} oldal nem veheti fel a(z) {} oldaltípust: nem a fajtája típusán alapul ({})
 Page {} has no single-line symbols	A(z) {} oldalon nincsenek egyvonalas szimbólumok
+Page {} holds functions, which a graphic page type does not take: {}	A(z) {} oldal funkciókat tartalmaz, amelyeket grafikus oldaltípus nem fogad: {}
 Page {} is locked	A(z) {} oldal zárolva van
 Page {} is no schematic, overview or graphics page: it takes no objects	A(z) {} oldal nem kapcsolási rajz, áttekintő vagy grafikai oldal: nem fogad objektumokat
 Page {} is out in subproject {}: insert or discard the subproject first	A(z) {} oldal ki van emelve a(z) {} alprojektbe: előbb illessze vissza vagy vesse el az alprojektet
@@ -2562,6 +2569,7 @@ The number of the simulation step is too large: {}	A szimulációs lépés szám
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	A revízióindexhez választott számozási séma már a projekt egyik szabványában sincs meg, és nem érvényes: válasszon másikat, vagy állítsa vissza a fájlját
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	A(z) {} fajta számozási sémája a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} fajta számozási sémája a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
+The numbering scheme of wires and devices {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A vezetékek és készülékek {} számozási sémája a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} számozási séma a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The operation journal cannot be written ({}): {}	A műveletnapló nem írható ({}): {}
 The operation journal stopped: its lines are not written	A műveletnapló leállt: a sorai nem íródnak ki
@@ -2982,6 +2990,7 @@ auto: {} (cable {})	auto: {} ({} kábel)
 auto: {} (connection class {})	auto: {} ({} összeköttetési osztály)
 auto: {} (potential {})	auto: {} ({} potenciál)
 auto: {} (project default)	auto: {} (projekt alapértelmezése)
+automatic	automatikus
 back-up {}	tartalékvédelem: {}
 bayed (open)	sorolt (nyitott)
 below	lent
@@ -3025,6 +3034,7 @@ in {}	itt: {}
 in-line	átmenő
 incl.	beleértve
 instead of {}	{} helyett
+interactive	interaktív
 intolerable	elviselhetetlen
 ip (kA)	ip (kA)
 is	egyenlő
