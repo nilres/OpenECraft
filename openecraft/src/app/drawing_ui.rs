@@ -28,7 +28,7 @@ pub(super) struct DrawingInsert {
 
 impl App {
     /// Runs the steps a frame of a drawing property collected and shows their messages (`drawing_steps`).
-    fn drawing_steps(&mut self, ctx: &egui::Context, steps: Vec<Step>) -> Vec<Done> {
+    pub(super) fn drawing_steps(&mut self, ctx: &egui::Context, steps: Vec<Step>) -> Vec<Done> {
         let mut told = Vec::new();
         let made = drawing_steps(&mut self.session, &self.plugins, steps, &mut told);
         for message in told {
@@ -179,7 +179,8 @@ impl App {
             self.drawing_steps(ctx, vec![Step::Connections(wires, change)]);
         }
         if let Some((from, to)) = out.carry {
-            self.drawing_steps(ctx, vec![Step::Run("carry_over_wire_number", serde_json::json!({ "from": from, "to": to }))]);
+            let (name, args) = openecraft_panes::app::carry_over::command(&from, &to);
+            self.drawing_steps(ctx, vec![Step::Run(name, args)]);
         }
         if let Some((pg, wid)) = out.define {
             if let Some(Done::Id(id)) = self.drawing_steps(ctx, vec![Step::NewConnDef(pg, wid)]).pop() {

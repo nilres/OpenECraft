@@ -11,6 +11,7 @@
 (included)	(enthalten)	(inclus)	(incluido)
 (no cable highlighted)	(kein Kabel hervorgehoben)	(aucun câble en surbrillance)	(ningún cable resaltado)
 (no category)	(keine Kategorie)	(sans catégorie)	(sin categoría)
+(no name)	(ohne Namen)	(sans nom)	(sin nombre)
 (none: columns tag, id, description, part)	(keins: Spalten tag, id, description, part)	(aucun : colonnes tag, id, description, part)	(ninguno: columnas tag, id, description, part)
 (not docked)	(nicht angedockt)	(non ancré)	(sin acoplar)
 (not in this project)	(nicht in diesem Projekt)	(absent de ce projet)	(no está en este proyecto)
@@ -1961,6 +1962,7 @@ Filled	Gefüllt	Rempli	Relleno
 Filled arrow	Gefüllter Pfeil	Flèche pleine	Flecha rellena
 Filter by kind, key or hash	Nach Art, Schlüssel oder Hash filtern	Filtrer par type, clé ou hash	Filtrar por tipo, clave o hash
 Filter by kind, key or standard	Nach Art, Schlüssel oder Norm filtern	Filtrer par type, clé ou norme	Filtrar por tipo, clave o norma
+Filter by name	Nach Namen filtern	Filtrer par nom	Filtrar por nombre
 Filter fails	Filter schlägt fehl	Le filtre échoue	El filtro falla
 Filter…	Filter …	Filtre…	Filtro…
 Find	Suchen	Rechercher	Buscar
@@ -2493,6 +2495,7 @@ Instead of user name and password	Statt Benutzername und Passwort	Au lieu du nom
 Instruments in the P&ID carry function letters and loop number in their label (TIC 101); their device tag links them with the schematic.	Instrumente im R&I-Fließschema tragen Kennbuchstaben und Stellennummer in ihrer Bezeichnung (TIC 101); ihr BMK verbindet sie mit dem Schaltplan.	Les instruments du P&ID portent les lettres de fonction et le numéro de boucle dans leur libellé (TIC 101) ; leur repère les relie au schéma.	Los instrumentos del P&ID llevan las letras de función y el número de lazo en su etiqueta (TIC 101); su identificador los vincula con el esquema.
 Internal bridge attachment	Interner Brückenanschluss	Point de pont interne	Punto de puente interno
 Interruption	Unterbrechung	Coupure	Interrupción
+Interruption points	Unterbrechungspunkte	Points d'interruption	Puntos de interrupción
 Interruption points refer to	Unterbrechungspunkte verweisen auf	Les points d'interruption renvoient à	Los puntos de interrupción remiten a
 Interval	Intervall	Intervalle	Intervalo
 Into the folder	In den Ordner	Dans le dossier	En la carpeta
@@ -3227,6 +3230,7 @@ No harnesses yet – Connections › Harnesses	Noch keine Kabelbäume – Verbin
 No hyphenation	Keine Silbentrennung	Pas de césure	Sin separación silábica
 No import reads {}	Kein Import liest {}	Aucune importation ne lit {}	Ninguna importación lee {}
 No importer reads {}	Kein Import liest {}	Aucun import ne lit {}	Ninguna importación lee {}
+No interruption point is placed yet	Noch kein Unterbrechungspunkt platziert	Aucun point d'interruption n'est encore placé	Aún no hay ningún punto de interrupción colocado
 No inverter	Kein Wechselrichter	Pas d'onduleur	Sin inversor
 No jump: plain crossing, connections have dots	Kein Sprung: einfache Kreuzung, Verbindungen haben Punkte	Pas de saut : croisement simple, les jonctions ont des points	Sin salto: cruce simple, las uniones tienen puntos
 No library file was changed by another program	Keine Bibliotheksdatei wurde von einem anderen Programm geändert	Aucun fichier de bibliothèque n'a été modifié par un autre programme	Ningún archivo de biblioteca fue cambiado por otro programa
@@ -3512,6 +3516,7 @@ Only when filled	Nur wenn gefüllt	Uniquement si rempli	Solo si está lleno
 Only while the messages are of an earlier state and the project as it is now is analysed	Nur solange die Meldungen von einem früheren Stand sind und das Projekt, wie es jetzt ist, analysiert ist	Seulement tant que les messages sont d'un état antérieur et que le projet tel qu'il est maintenant est analysé	Solo mientras los mensajes son de un estado anterior y el proyecto tal como está ahora está analizado
 Only with {} connection points	Nur mit {} Anschlüssen	Seulement avec {} points de connexion	Solo con {} puntos de conexión
 Only within the structure	Nur innerhalb der Struktur	Uniquement dans la structure	Solo dentro de la estructura
+Only without a counterpart ({})	Nur ohne Gegenstück ({})	Seulement sans contrepartie ({})	Solo sin contraparte ({})
 Open a model view page first	Zuerst eine Seite mit Modellansicht öffnen	Ouvrir d'abord une page de vue du modèle	Abra primero una página de vista del modelo
 Open a specific project	Ein bestimmtes Projekt öffnen	Ouvrir un projet précis	Abrir un proyecto concreto
 Open and save shared projects, lock pages	Gemeinsame Projekte öffnen und speichern, Seiten sperren	Ouvrir et enregistrer des projets partagés, verrouiller des pages	Abrir y guardar proyectos compartidos, bloquear páginas
@@ -3842,6 +3847,7 @@ Place all in sequence	Alle nacheinander platzieren	Tout placer à la suite	Coloc
 Place all open functions in sequence	Alle offenen Funktionen nacheinander platzieren	Placer toutes les fonctions ouvertes à la suite	Colocar todas las funciones abiertas en secuencia
 Place all: {}	Alle platzieren: {}	Tout placer : {}	Colocar todo: {}
 Place an enclosure, device or machine location at this node	Schaltschrank, Gerät oder Maschinenort an diesem Knoten platzieren	Placer une armoire, un appareil ou un emplacement de machine sur ce nœud	Colocar un armario, aparato o ubicación de máquina en este nodo
+Place an interruption point of this name with the next click on the page	Platziert mit dem nächsten Klick auf die Seite einen Unterbrechungspunkt mit diesem Namen	Place un point d'interruption de ce nom au prochain clic sur la page	Coloca un punto de interrupción con este nombre con el próximo clic en la página
 Place connection definition point	Verbindungsdefinitionspunkt setzen	Placer un point de définition de liaison	Colocar punto de definición de conexión
 Place connection points	Anschlusspunkte setzen	Placer des points de connexion	Colocar puntos de conexión
 Place device	Betriebsmittel platzieren	Placer l'appareil	Colocar dispositivo
@@ -5580,6 +5586,7 @@ The name, gaps, tag settings and places of the overall dimensions this view sets
 The name, the letter of the medium with the page of the counterpart, its row and column	Der Name, der Buchstabe des Mediums mit der Seite des Gegenstücks, dessen Zeile und Spalte	Le nom, la lettre du fluide avec la page de la contrepartie, sa ligne et sa colonne	El nombre, la letra del medio con la página de la contraparte, su fila y su columna
 The names of its pages follow	Die Namen seiner Seiten ändern sich mit	Les noms de ses pages suivent	Los nombres de sus páginas cambian con ella
 The names of the interruption points of the project, those without a counterpart first	Die Namen der Unterbrechungspunkte des Projekts, die ohne Gegenstück zuerst	Les noms des points d'interruption du projet, ceux sans contrepartie d'abord	Los nombres de los puntos de interrupción del proyecto, primero los que no tienen contraparte
+The names of the interruption points with their points in order, those without a counterpart, and a name to place again	Die Namen der Unterbrechungspunkte mit ihren Punkten in der Reihenfolge, die ohne Gegenstück und ein Name zum erneuten Platzieren	Les noms des points d'interruption avec leurs points dans l'ordre, ceux sans contrepartie et un nom à placer de nouveau	Los nombres de los puntos de interrupción con sus puntos en orden, los que no tienen contraparte y un nombre para colocar de nuevo
 The names of the pages follow	Die Namen der Seiten ändern sich mit	Les noms des pages suivent	Los nombres de las páginas cambian con ello
 The nearest of 255 colours instead of the exact one; black and white become the line colour	Die nächste von 255 Farben statt der genauen; Schwarz und Weiß werden zur Linienfarbe	La plus proche de 255 couleurs au lieu de la couleur exacte ; le noir et le blanc deviennent la couleur de ligne	El más próximo de 255 colores en lugar del exacto; el negro y el blanco pasan a ser el color de línea
 The net is wired as the drawing and its connection symbols say again	Das Netz wird wieder verdrahtet, wie die Zeichnung und ihre Verbindungssymbole es sagen	Le réseau est de nouveau câblé comme le disent le dessin et ses symboles de liaison	La red se cablea de nuevo como dicen el dibujo y sus símbolos de conexión
@@ -6532,6 +6539,7 @@ new cable	neues Kabel	nouveau câble	cable nuevo
 no	nein	non	no
 no answer	keine Antwort	pas de réponse	sin respuesta
 no branch	kein Zweig	aucune branche	sin rama
+no counterpart	kein Gegenstück	sans contrepartie	sin contraparte
 no electrical data of the module	keine elektrischen Daten des Moduls	pas de données électriques du module	sin datos eléctricos del módulo
 no rooms	keine Räume	aucune pièce	ninguna sala
 no valid levels	keine gültigen Ebenen	pas de niveaux valides	sin niveles válidos
@@ -6573,6 +6581,7 @@ per section	je Abschnitt	par section	por sección
 pin and socket	Stift und Buchse	broche et douille	macho y hembra
 placed / provided by the parts	platziert / von den Artikeln bereitgestellt	placé / fourni par les articles	colocado / proporcionado por los artículos
 reached: PL {}	erreicht: PL {}	atteint : PL {}	alcanzado: PL {}
+refers to {}	verweist auf {}	renvoie à {}	remite a {}
 review round {}	Prüfrunde {}	tour de vérification {}	ronda de revisión {}
 ridge {} m	First {} m	faîtage {} m	cumbrera {} m
 running	läuft	en cours	en curso

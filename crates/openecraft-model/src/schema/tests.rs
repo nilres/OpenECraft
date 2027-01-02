@@ -239,7 +239,8 @@ fn rename_follows_into_the_texts_of_pages_and_report_forms_and_the_conditions_of
             }
             serde_json::from_value(item).unwrap()
         };
-        ReportForm { layout: Some(FormLayout { header: vec![item("Text"), item("Qr")], row: vec![item("Text")], ..Default::default() }), ..Default::default() }
+        let own = || vec![crate::model::forms::RowDrawing { items: vec![item("Text")], step: None }];
+        ReportForm { layout: Some(FormLayout { header: vec![item("Text"), item("Qr")], row: vec![item("Text")], headings: own(), sums: own(), ..Default::default() }), ..Default::default() }
     };
     let kind: crate::model::ReportId = serde_json::from_value("parts_list".into()).unwrap();
     let library = |key: &str| crate::model::standards::Library {

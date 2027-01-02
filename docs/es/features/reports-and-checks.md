@@ -105,6 +105,11 @@ informe indican también la parte desconocida. La comprobación de cables nombra
 cable por metros que necesita una longitud. El cable contado por piezas conserva su
 cantidad de una pieza cuando no se indica longitud.
 
+Un hilo suelto también es material cuando un punto de definición de conexión nombra su artículo: un artículo vendido
+por metros cuenta con la longitud puesta en el punto, si no con la longitud tendida en el diseño del armario, si no como `?`;
+cualquier otro artículo, una vez por conexión. Los conductores de una manguera, los hilos de un mazo cuyo artículo propio se cuenta y los
+puentes de un regletero no se cuentan otra vez.
+
 Los artículos de cable pueden indicar `Outer diameter: 6.3 mm` en sus datos técnicos.
 Seleccionar el artículo aplica esta dimensión al tendido; un artículo sin una dimensión
 válida vuelve a la estimación a partir de sus conductores y su sección.
