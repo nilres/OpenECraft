@@ -4566,7 +4566,6 @@ dependencies = [
  "openecraft-jt",
  "openecraft-kicad",
  "openecraft-pdf",
- "openecraft-pdf-import",
  "openecraft-qet",
  "openecraft-see",
  "openecraft-splan",
@@ -4785,21 +4784,6 @@ dependencies = [
  "openecraft-fonts",
  "openecraft-i18n",
  "png",
-]
-
-[[package]]
-name = "openecraft-pdf-import"
-version = "0.1.8"
-dependencies = [
- "base64",
- "openecraft-core",
- "openecraft-eplan",
- "openecraft-i18n",
- "openecraft-import",
- "openecraft-scan",
- "openecraft-see",
- "png",
- "serde_json",
 ]
 
 [[package]]

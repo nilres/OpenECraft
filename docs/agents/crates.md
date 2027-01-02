@@ -29,7 +29,6 @@ What each crate holds. Extend the table when you add or layer a crate (`AGENTS.m
 | `openecraft-splan` | `crates/openecraft-splan` | sPlan drawings (`.spl8`) read into a project |
 | `openecraft-see` | `crates/openecraft-see` | SEE Electrical projects (`.sep`) read into a project |
 | `openecraft-acade` | `crates/openecraft-acade` | AutoCAD Electrical projects (`.wdp` with its `.dwg`) read into a project |
-| `openecraft-pdf-import` | `crates/openecraft-pdf-import` | Schematics printed to PDF read back into a project: wires, symbols, terminals, designations and cross-references recognised in the drawing, everything else as graphics; what is not certain stays unconnected and is reported. `examples/compare_nets` measures it against the SEE or EPLAN project a PDF was printed from: connections, names and kinds of symbols right, missing and wrong |
 | `openecraft-qet` | `crates/openecraft-qet` | QElectroTech projects (`.qet`, `.qetz`) and elements (`.elmt`) read into a project |
 | `openecraft-fluidsim` | `crates/openecraft-fluidsim` | FluidSIM circuits (`.circ`) read into a project, drawn with symbols of its own |
 | `openecraft-freecad` | `crates/openecraft-freecad` | Exchange with FreeCAD: the panel layout as a macro, device positions read from a document |

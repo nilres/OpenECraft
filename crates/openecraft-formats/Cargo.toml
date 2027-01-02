@@ -18,7 +18,6 @@ openecraft-eplan = { path = "../openecraft-eplan" }
 openecraft-fluidsim = { path = "../openecraft-fluidsim" }
 openecraft-import = { path = "../openecraft-import" }
 openecraft-acade = { path = "../openecraft-acade" }
-openecraft-pdf-import = { path = "../openecraft-pdf-import" }
 openecraft-qet = { path = "../openecraft-qet" }
 openecraft-see = { path = "../openecraft-see" }
 openecraft-splan = { path = "../openecraft-splan" }

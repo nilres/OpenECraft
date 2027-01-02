@@ -37,7 +37,7 @@ pub enum Obj {
 pub type Dict = BTreeMap<String, Obj>;
 
 /// Filters (their names and parameters) left for the image codecs.
-pub type Codecs = Vec<(String, Dict)>;
+type Codecs = Vec<(String, Dict)>;
 
 impl Obj {
     pub fn num(&self) -> Option<f64> {
@@ -71,10 +71,9 @@ pub fn is_pdf(bytes: &[u8]) -> bool {
 
 // ------------------------------------------------------------------ objects
 
-/// Reads the objects and keywords of a file or content stream one after the other.
-pub struct Lexer<'a> {
+struct Lexer<'a> {
     s: &'a [u8],
-    pub at: usize,
+    at: usize,
 }
 
 fn white(b: u8) -> bool {
@@ -86,16 +85,15 @@ fn delimiter(b: u8) -> bool {
 }
 
 impl<'a> Lexer<'a> {
-    pub fn new(s: &'a [u8], at: usize) -> Self {
+    fn new(s: &'a [u8], at: usize) -> Self {
         Lexer { s, at }
     }
 
-    pub fn peek(&self) -> Option<u8> {
+    fn peek(&self) -> Option<u8> {
         self.s.get(self.at).copied()
     }
 
-    /// Skips white space and comments.
-    pub fn skip(&mut self) {
+    fn skip(&mut self) {
         while let Some(b) = self.peek() {
             if white(b) {
                 self.at += 1;
@@ -110,7 +108,7 @@ impl<'a> Lexer<'a> {
     }
 
     /// A keyword or number (a run of regular characters).
-    pub fn word(&mut self) -> &'a [u8] {
+    fn word(&mut self) -> &'a [u8] {
         let start = self.at;
         while self.peek().is_some_and(|b| !white(b) && !delimiter(b)) {
             self.at += 1;
@@ -124,7 +122,7 @@ impl<'a> Lexer<'a> {
 
     /// The next object; numbers followed by `g R` are references. `None` at the end
     /// or at a keyword (left in place as `Name` of the keyword when `keywords`).
-    pub fn obj(&mut self, depth: usize) -> Option<Obj> {
+    fn obj(&mut self, depth: usize) -> Option<Obj> {
         if depth > 64 {
             return None;
         }
@@ -304,8 +302,45 @@ impl File {
             at = k + 3;
             // `n g obj`, not `endobj`.
             let Some(num) = number_before(s, k) else { continue };
-            let Some((o, end)) = object_after(s, k + 3, &|_| None) else { continue };
-            at = end;
+            let mut lx = Lexer::new(s, k + 3);
+            let Some(mut o) = lx.obj(0) else { continue };
+            lx.skip();
+            if lx.starts(b"stream") {
+                lx.at += 6;
+                if lx.starts(b"\r\n") {
+                    lx.at += 2;
+                } else if lx.peek().is_some_and(|b| b == b'\n' || b == b'\r') {
+                    lx.at += 1;
+                }
+                let start = lx.at;
+                let d = o.dict().cloned().unwrap_or_default();
+                let direct = d.get("Length").and_then(Obj::num).map(|v| v as usize).filter(|&n| {
+                    let end = start + n;
+                    end <= s.len() && {
+                        let mut t = Lexer::new(s, end);
+                        t.skip();
+                        t.starts(b"endstream")
+                    }
+                });
+                let end = match direct {
+                    Some(n) => start + n,
+                    None => {
+                        let e = find(s, b"endstream", start).unwrap_or(s.len());
+                        let mut e2 = e;
+                        if e2 > start && s[e2 - 1] == b'\n' {
+                            e2 -= 1;
+                        }
+                        if e2 > start && s[e2 - 1] == b'\r' {
+                            e2 -= 1;
+                        }
+                        e2
+                    }
+                };
+                o = Obj::Stream(d, s[start..end].to_vec());
+                at = end;
+            } else {
+                at = lx.at;
+            }
             objects.insert(num, o);
         }
         if objects.values().any(|o| o.dict().is_some_and(|d| d.contains_key("Encrypt"))) {
@@ -317,8 +352,21 @@ impl File {
         for st in streams {
             let Obj::Stream(d, _) = &st else { continue };
             let Ok(data) = file.decoded(&st) else { continue };
-            for (num, o) in packed(d, &data) {
-                file.objects.entry(num).or_insert(o);
+            let n = d.get("N").and_then(Obj::num).unwrap_or(0.0) as usize;
+            let first = d.get("First").and_then(Obj::num).unwrap_or(0.0) as usize;
+            let mut lx = Lexer::new(&data, 0);
+            let mut heads = Vec::new();
+            for _ in 0..n {
+                let (Some(Obj::Num(num)), Some(Obj::Num(off))) = (lx.obj(0), lx.obj(0)) else { break };
+                heads.push((num as u32, off as usize));
+            }
+            for (num, off) in heads {
+                if file.objects.contains_key(&num) {
+                    continue;
+                }
+                if let Some(o) = Lexer::new(&data, first + off).obj(0) {
+                    file.objects.insert(num, o);
+                }
             }
         }
         Ok(file)
@@ -336,19 +384,17 @@ impl File {
         &Obj::Null
     }
 
-    /// An entry of a dictionary, references followed.
-    pub fn key<'a>(&'a self, d: &'a Dict, k: &str) -> &'a Obj {
+    fn key<'a>(&'a self, d: &'a Dict, k: &str) -> &'a Obj {
         d.get(k).map_or(&Obj::Null, |o| self.get(o))
     }
 
-    /// A number of a dictionary, references followed.
-    pub fn num(&self, d: &Dict, k: &str) -> Option<f64> {
+    fn num(&self, d: &Dict, k: &str) -> Option<f64> {
         self.key(d, k).num()
     }
 
     /// The data of a stream with its filters applied, but for the image codecs (DCT,
     /// CCITT, JBIG2, JPX), which stay as they are: the data and those left.
-    pub fn filtered(&self, o: &Obj) -> Result<(Vec<u8>, Codecs), String> {
+    fn filtered(&self, o: &Obj) -> Result<(Vec<u8>, Codecs), String> {
         let Obj::Stream(d, raw) = o else { return Ok((Vec::new(), Vec::new())) };
         let names: Vec<String> = match self.key(d, "Filter") {
             Obj::Name(n) => vec![n.clone()],
@@ -453,60 +499,6 @@ fn find(s: &[u8], w: &[u8], from: usize) -> Option<usize> {
         return None;
     }
     s[from..].windows(w.len()).position(|x| x == w).map(|k| k + from)
-}
-
-/// The object whose definition goes on at `at`, after the word `obj`, and where it ends. `number`
-/// knows the numbers other objects are, for the length of a stream.
-pub fn object_after(s: &[u8], at: usize, number: &dyn Fn(u32) -> Option<f64>) -> Option<(Obj, usize)> {
-    let mut lx = Lexer::new(s, at);
-    let o = lx.obj(0)?;
-    lx.skip();
-    if !lx.starts(b"stream") {
-        return Some((o, lx.at));
-    }
-    lx.at += 6;
-    if lx.starts(b"\r\n") {
-        lx.at += 2;
-    } else if lx.peek().is_some_and(|b| b == b'\n' || b == b'\r') {
-        lx.at += 1;
-    }
-    let start = lx.at;
-    let d = o.dict().cloned().unwrap_or_default();
-    let length = match d.get("Length") {
-        Some(Obj::Ref(n)) => number(*n),
-        o => o.and_then(Obj::num),
-    };
-    let direct = length.map(|v| start + v as usize).filter(|&end| {
-        end <= s.len() && {
-            let mut t = Lexer::new(s, end);
-            t.skip();
-            t.starts(b"endstream")
-        }
-    });
-    let end = direct.unwrap_or_else(|| {
-        let mut e = find(s, b"endstream", start).unwrap_or(s.len());
-        if e > start && s[e - 1] == b'\n' {
-            e -= 1;
-        }
-        if e > start && s[e - 1] == b'\r' {
-            e -= 1;
-        }
-        e
-    });
-    Some((Obj::Stream(d, s[start..end].to_vec()), end))
-}
-
-/// The objects packed into an object stream, by their numbers.
-pub fn packed(d: &Dict, data: &[u8]) -> Vec<(u32, Obj)> {
-    let count = d.get("N").and_then(Obj::num).unwrap_or(0.0) as usize;
-    let first = d.get("First").and_then(Obj::num).unwrap_or(0.0) as usize;
-    let mut lx = Lexer::new(data, 0);
-    let mut heads = Vec::new();
-    for _ in 0..count {
-        let (Some(Obj::Num(num)), Some(Obj::Num(off))) = (lx.obj(0), lx.obj(0)) else { break };
-        heads.push((num as u32, off as usize));
-    }
-    heads.into_iter().filter_map(|(num, off)| Some((num, Lexer::new(data, first + off).obj(0)?))).collect()
 }
 
 /// The object number of `n g obj` ending before `k` (where `obj` starts).
@@ -791,7 +783,7 @@ fn image(file: &File, o: &Obj) -> Result<Image, String> {
 }
 
 /// The samples of a CCITT fax image: 0 black, 255 white (as `BlackIs1` false says).
-pub fn ccitt(data: &[u8], p: &Dict, file: &File, w: usize, h: usize) -> Result<Vec<u8>, String> {
+fn ccitt(data: &[u8], p: &Dict, file: &File, w: usize, h: usize) -> Result<Vec<u8>, String> {
     let k = file.num(p, "K").unwrap_or(0.0);
     let columns = file.num(p, "Columns").unwrap_or(1728.0) as usize;
     let black_is_1 = matches!(file.key(p, "BlackIs1"), Obj::Bool(true));

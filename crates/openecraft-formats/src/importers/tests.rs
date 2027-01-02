@@ -36,24 +36,6 @@ fn an_archive_is_read_by_what_is_in_it() {
     assert!((page.run)(b"no page", &Args(&Map::new())).is_err());
 }
 
-#[test]
-fn a_project_attached_to_a_pdf_is_read_instead_of_its_drawing() {
-    let all = builtin();
-    let pdf = all.iter().find(|i| i.reads("plan.PDF")).unwrap();
-    let sheet = r#"(kicad_sch (version 20231120) (uuid "a") (paper "A4") (text "Pump" (at 50 50 0)))"#;
-    let file = |name: &str| {
-        let data = format!("%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R /Names << /EmbeddedFiles << /Names [(a) 4 0 R] >> >> >>\nendobj\n2 0 obj\n<< /Type /Pages /Count 1 /Kids [3 0 R] >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] >>\nendobj\n4 0 obj\n<< /Type /Filespec /F ({name}) /EF << /F 5 0 R >> >>\nendobj\n5 0 obj\n<< /Length {} >>\nstream\n{sheet}\nendstream\nendobj\ntrailer\n<< /Root 1 0 R >>\n", sheet.len());
-        (pdf.run)(data.as_bytes(), &Args(&Map::new())).unwrap()
-    };
-    let read = file("plan.kicad_sch");
-    assert_eq!(read.project.pages[0].texts[0].text, "Pump");
-    assert!(read.left_out[0].contains("plan.kicad_sch"));
-    // A file of no use, or one that cannot be read, leaves the drawing.
-    for name in ["notes.txt", "plan.qet"] {
-        assert!(file(name).project.pages[0].texts.is_empty());
-    }
-}
-
 /// A small project export made for the tests: a form, two symbol libraries (the second
 /// holds one symbol of two connection points) and these pages: 1 (structure `1 1`) with
 /// devices tagged through their designation (-H1 twice, -H2, one unnumbered) and a

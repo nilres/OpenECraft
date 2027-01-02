@@ -288,7 +288,6 @@ Kommandozeile. Die Datei wird direkt gelesen; das andere Programm wird nicht geb
 | KiCad | Schaltplan (`.kicad_sch`), der Projektordner mit allen Blättern (ZIP-Datei) |
 | FluidSIM | Schaltkreis (`.circ`), mehrere Schaltkreise einer Anlage (ZIP-Datei) |
 | TIA Portal | Tabellen der SPS-Variablen (`.xlsx`, `.xml`) und Bausteine in KOP und FUP (`.xml`), eine Datei oder eine ZIP-Datei |
-| PDF | ein als PDF gedruckter Schaltplan (`.pdf`) |
 
 Die Seiten kommen mit Symbolen, Leitungen, Potenzialen, Unterbrechungspunkten, Klemmen,
 Kabeln, SPS-Adressen und Artikeln, soweit die Datei sie enthält. Symbole, die das Programm
@@ -301,13 +300,6 @@ Meldung nach dem Import sagt es: Eine fehlende Leitung fällt auf, eine falsche 
 Meldung nennt alles, was das Projekt nicht so enthält wie die Quelle, mit den Stellen: was
 fehlt, was nur Zeichnung ist, was nicht eindeutig war. `openecraft-cli import_project`
 gibt dieselbe Liste aus.
-
-**PDF.** Eine PDF-Datei enthält Linien und Zeichen, keine Betriebsmittel. Leitungen,
-Symbole, Klemmen, Kennzeichen und Querverweise werden in der Zeichnung erkannt; der Rest
-bleibt Grafik der Seite. Eine Stelle, an der eine Verbindung nicht sicher ist, bleibt offen
-und wird gemeldet. Vergleichen Sie das Projekt deshalb mit der PDF-Datei, bevor Sie seine
-Listen verwenden. Gescannte Seiten werden Bilder, verschlüsselte Dateien werden nicht
-gelesen. Hängt an der PDF-Datei die Projektdatei eines Programms, wird diese gelesen.
 
 **TIA Portal.** Variablen und Bausteine werden das SPS-Programm des Projekts. Netzwerke,
 die das Programm nicht aufnehmen kann, nennt die Meldung.

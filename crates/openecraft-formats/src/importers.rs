@@ -44,7 +44,6 @@ pub fn builtin() -> Vec<Importer> {
     reg.importer("qet", tr_const!("QElectroTech project or element (.qet, .qetz, .elmt)"), &["qet", "qetz", "elmt"], cad::qet);
     reg.importer("fluidsim", tr_const!("FluidSIM circuit (.circ)"), &["circ"], cad::fluidsim);
     reg.importer("kicad", tr_const!("KiCad schematic (.kicad_sch)"), &["kicad_sch"], cad::kicad);
-    reg.importer("pdf", tr_const!("Schematic printed to PDF (.pdf)"), &["pdf"], cad::pdf);
     reg.importer("tia", tr_const!("PLC tags and blocks of the TIA Portal (.xml, .xlsx)"), &["xml", "xlsx"], cad::tia);
     reg.importer("project_folder", tr_const!("Project folder of EPLAN, WSCAD, KiCad, AutoCAD Electrical, FluidSIM or the TIA Portal, or elements of QElectroTech, as an archive (.zip)"), &["zip"], cad::folder);
     reg.importers

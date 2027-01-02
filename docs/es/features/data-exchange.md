@@ -291,7 +291,6 @@ comandos. El archivo se lee directamente; no se necesita el otro programa.
 | KiCad | esquema (`.kicad_sch`), la carpeta del proyecto con todas sus hojas (archivo ZIP) |
 | FluidSIM | circuito (`.circ`), varios circuitos de una instalación (archivo ZIP) |
 | TIA Portal | tablas de variables PLC (`.xlsx`, `.xml`) y bloques en KOP y FUP (`.xml`), un archivo o un archivo ZIP |
-| PDF | un esquema impreso en PDF (`.pdf`) |
 
 Las páginas llegan con sus símbolos, hilos, potenciales, puntos de interrupción, bornes,
 cables, direcciones PLC y artículos, en la medida en que el archivo los contiene. Los
@@ -304,13 +303,6 @@ Si con eso queda abierto, no se une nada, y el mensaje tras la importación lo d
 que falta se ve, uno falso no. El mensaje nombra todo lo que el proyecto no contiene como
 el origen, con los lugares: lo que falta, lo que es solo dibujo, lo que no estaba claro.
 `openecraft-cli import_project` escribe la misma lista.
-
-**PDF.** Un archivo PDF contiene líneas y caracteres, no dispositivos. Los hilos, símbolos,
-bornes, designaciones y referencias cruzadas se reconocen en el dibujo; el resto queda como
-gráficos de la página. Un lugar donde una conexión no es segura queda abierto y se
-comunica; compare por ello el proyecto con el archivo PDF antes de usar sus listas. Las
-páginas escaneadas pasan a ser imágenes y los archivos cifrados no se leen. Si el PDF lleva
-adjunto el archivo de proyecto de un programa, se lee ese.
 
 **TIA Portal.** Las variables y los bloques pasan a ser el programa PLC del proyecto. El
 mensaje nombra los segmentos que el programa no puede contener.

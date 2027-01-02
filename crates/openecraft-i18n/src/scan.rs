@@ -21,7 +21,7 @@ const EDITOR_CRATES: &[&str] = &["session", "shell", "canvas", "assistant", "cod
 /// that hold its checks, reports and formats.
 const CORE_CRATES: &[&str] = &[
     "core", "analysis", "base", "formats", "view", "scan", "model", "design", "epr", "epj", "dxf", "dwg", "pdf", "visio", "kicad", "aml", "freecad", "harness-formats", "integration", "git",
-    "import", "eplan", "wscad", "splan", "see", "acade", "qet", "pdf-import", "tia", "fluidsim",
+    "import", "eplan", "wscad", "splan", "see", "acade", "qet", "tia", "fluidsim",
 ];
 
 /// The crates of the parts database and its servers, and the small crates they and the

@@ -302,7 +302,6 @@ n'est pas nécessaire.
 | KiCad | schéma (`.kicad_sch`), le dossier du projet avec toutes ses feuilles (fichier ZIP) |
 | FluidSIM | circuit (`.circ`), plusieurs circuits d'une installation (fichier ZIP) |
 | TIA Portal | tables de variables API (`.xlsx`, `.xml`) et blocs en CONT et LOG (`.xml`), un fichier ou un fichier ZIP |
-| PDF | un schéma imprimé en PDF (`.pdf`) |
 
 Les pages arrivent avec leurs symboles, fils, potentiels, points d'interruption, bornes,
 câbles, adresses API et articles, dans la mesure où le fichier les contient. Les symboles
@@ -314,13 +313,6 @@ ne suffit pas, rien n'est relié, et le message après l'import le dit : un fil 
 voit, un fil faux ne se voit pas. Le message cite tout ce que le projet ne contient pas
 comme la source, avec les endroits : ce qui manque, ce qui n'est que dessin, ce qui n'était
 pas clair. `openecraft-cli import_project` écrit la même liste.
-
-**PDF.** Un fichier PDF contient des lignes et des caractères, pas d'appareils. Les fils,
-symboles, bornes, repères et renvois sont reconnus dans le dessin ; le reste demeure un
-graphique de la page. Un endroit où une connexion n'est pas certaine reste ouvert et est
-signalé ; comparez donc le projet au fichier PDF avant d'utiliser ses listes. Les pages
-numérisées deviennent des images, et les fichiers chiffrés ne sont pas lus. Si le fichier
-de projet d'un logiciel est joint au PDF, c'est lui qui est lu.
 
 **TIA Portal.** Les variables et les blocs deviennent le programme API du projet. Le
 message cite les réseaux que le programme ne peut pas reprendre.

@@ -428,8 +428,8 @@ fn unit_tests_are_in_separate_files() {
 /// The readers of other CAD programs. They fill a model of their own (`openecraft_import::model` and the tables of the
 /// file), whose fields partly have the names of those of the project; the guards of these fields do not mean them. What
 /// becomes of it in the project is written by `openecraft-import/src/output`, which every guard checks.
-const READERS: [&str; 10] = [
-    "crates/openecraft-acade/", "crates/openecraft-eplan/", "crates/openecraft-fluidsim/", "crates/openecraft-kicad/src/kicad/sch", "crates/openecraft-pdf-import/",
+const READERS: [&str; 9] = [
+    "crates/openecraft-acade/", "crates/openecraft-eplan/", "crates/openecraft-fluidsim/", "crates/openecraft-kicad/src/kicad/sch",
     "crates/openecraft-qet/", "crates/openecraft-see/", "crates/openecraft-splan/", "crates/openecraft-tia/", "crates/openecraft-wscad/",
 ];
 

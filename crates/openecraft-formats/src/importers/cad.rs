@@ -55,32 +55,6 @@ pub(super) fn kicad(bytes: &[u8]) -> Result<Imported, String> {
     finished(openecraft_kicad::kicad::sch::source(&[("schematic.kicad_sch".to_string(), text)], None, "")?)
 }
 
-/// The project a PDF file shows, or the project of another program attached to it: that says more than the drawing.
-pub(super) fn pdf(bytes: &[u8]) -> Result<Imported, String> {
-    let doc = openecraft_pdf_import::document::read(bytes)?;
-    for a in &doc.attachments {
-        let name = a.name.to_lowercase();
-        let read: fn(&[u8]) -> Result<Imported, String> = match name.rsplit_once('.').map(|n| n.1) {
-            Some("qet" | "qetz") => qet,
-            Some("zw1") => eplan,
-            Some("epdz") => epdz,
-            Some("epj") => |b| crate::epj::import(b).map(|i| Imported { project: i.project, left_out: i.left_out }),
-            Some("epr") => |b| crate::epr::import_with(b, crate::epr::Options::default()).map(|i| Imported { project: i.project, left_out: i.left_out }),
-            Some("wsprax") => folder,
-            Some("circ") => fluidsim,
-            Some("spl8") => splan,
-            Some("sep") => see,
-            Some("kicad_sch") => kicad,
-            _ => continue,
-        };
-        if let Ok(mut project) = read(&a.data) {
-            project.left_out.insert(0, tr_fmt!("Read from the project file {} attached to the PDF, not from its drawing", a.name));
-            return Ok(project);
-        }
-    }
-    finished(openecraft_pdf_import::source::source(&doc, ""))
-}
-
 /// The folder of a project as an archive: its files say of which program.
 pub(super) fn folder(bytes: &[u8]) -> Result<Imported, String> {
     let files = read_zip(bytes)?;
