@@ -320,11 +320,12 @@ pub fn shapes(e: &Element, o: Point, known: &[&str], counts: &mut Counts) -> Vec
                     let (start, span) = (of(c, "as"), of(c, "ag"));
                     Shape::Arc { center, radius, from: -(start + span), to: -start }
                 } else if c.attr("type") == Some("KreisH") {
+                    // The half the exported PDF shows: 3 the upper, 6 the left, 9 the right, 12 the lower one.
                     let start = match number(c.attr("qd"), 3.0) as i64 {
                         6 => 90.0,
-                        12 => 180.0,
+                        12 => 0.0,
                         9 => 270.0,
-                        _ => 0.0,
+                        _ => 180.0,
                     };
                     Shape::Arc { center, radius, from: -(start + 180.0), to: -start }
                 } else {

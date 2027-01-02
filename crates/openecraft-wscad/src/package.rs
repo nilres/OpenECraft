@@ -253,7 +253,7 @@ impl Package {
         }
         let cabinet = c.of("articleCabinet", "cabArticle", &r.number).next();
         let size = |fields: &[&str], name: &str| real(first(fields.iter().map(|f| cabinet?.get(*f)).chain([js["cabinet"].get(name)])));
-        let size = [size(&["cabWidth"], "width"), size(&["cabHeight"], "height"), size(&["cabLenght", "cabLength"], "length")];
+        let size = [size(&["cabWidth"], "width"), size(&["cabHeight"], "height"), size(&["cabLenght"], "length")];
         if size[0] != 0.0 {
             [part.width, part.height, part.depth] = size.map(|v| r2(v) as f32);
         }

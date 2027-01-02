@@ -178,7 +178,7 @@ impl Reader<'_> {
         // The sizes for the panel, in millimetres.
         for r in rows(&table("articleCabinet")) {
             let size = |n: &str| r.real(n).filter(|&v| v > 0.0).map_or(0.0, |v| (v * 100.0).round() / 100.0);
-            let depth = Some(size("cabLenght")).filter(|&d| d > 0.0).unwrap_or_else(|| size("cabLength"));
+            let depth = size("cabLenght");
             if let Some(s) = out.get_mut(r.text("cabArticle").trim()).filter(|s| s.size.is_none() && size("cabWidth") > 0.0) {
                 s.size = Some((size("cabWidth"), size("cabHeight"), depth));
             }

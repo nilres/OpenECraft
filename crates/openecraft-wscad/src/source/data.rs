@@ -18,18 +18,18 @@ const FIELDS: [(&str, &[&str]); 9] = [
     ("project.standard", &["ProjektNorm"]),
 ];
 
-/// Kind of a report page, the report of this program and a title.
+/// Kind of a report page, the report of this program and the title printed on such pages.
 const REPORTS: [(&str, &str, &str); 10] = [
     ("wstec", "terminal_diagram", "Klemmenplan"),
     ("wscbc", "cable_diagram", "Kabelplan"),
-    ("wscbl", "cable_overview", "Kabelübersicht"),
-    ("wscnl", "connection_list", "Verbindungsliste"),
-    ("wssml", "device_list", "BMK-Liste"),
+    ("wscbl", "cable_overview", "Kabelliste"),
+    ("wscnl", "connection_list", "Verdrahtungsplan"),
+    ("wssml", "table_of_contents", "Inhaltsverzeichnis"),
     ("wsmal", "bill_of_materials", "Materialliste"),
-    ("wsplc", "plc_assignment", "SPS-Übersicht"),
-    ("wspgc", "plc_assignment", "SPS-Kanalliste"),
+    ("wsplc", "plc_assignment", "E/A-Übersicht SPS"),
+    ("wspgc", "plug_diagram", "Stecker- und Buchsenplan"),
     ("wsrfc", "device_connections", "Betriebsmittelplan"),
-    ("wspil", "pct_loops", "P&I-Liste"),
+    ("wspil", "pct_loops", "Messstellenliste"),
 ];
 
 impl Writer {

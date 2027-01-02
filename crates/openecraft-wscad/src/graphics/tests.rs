@@ -26,6 +26,19 @@ fn an_arc_runs_clockwise_from_its_start() {
 }
 
 #[test]
+fn a_half_circle_is_the_half_its_number_names() {
+    for (qd, side) in [("3", (1.0, -1.0)), ("6", (-2.0, 2.0)), ("9", (4.0, 2.0)), ("12", (1.0, 5.0))] {
+        let e = parse(&format!(r#"<SL><kreis cx="1" cy="2" r="3" type="KreisH" qd="{qd}"/></SL>"#)).unwrap();
+        let shapes = symbol_shapes(&e, &mut Counts::new());
+        let [Shape::Arc { center, radius, from, to }] = shapes[..] else { panic!("{shapes:?}") };
+        assert_eq!(to - from, 180.0);
+        let (sin, cos) = ((from + to) / 2.0).to_radians().sin_cos();
+        let middle: Point = (center.0 + radius * cos, center.1 - radius * sin);
+        assert!((middle.0 - side.0).hypot(middle.1 - side.1) < 1e-9, "{qd}: {middle:?}");
+    }
+}
+
+#[test]
 fn a_placeholder_shows_its_property_in_its_box() {
     let e = parse(r#"<SL><P id="BMKZ" prd="-K1"/><P id="QV" val="=A/1.3"/><P id="T"><T id="EN">pump one two</T></P>
         <PHL xpath="../P[@id='BMKZ']" x="1" y="2" style="wstype:BMKZ"/><PHL xpath="../P[@id='QV']" x="3" y="4"/>
