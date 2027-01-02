@@ -91,3 +91,32 @@ fn pages_are_sorted_by_their_designation_within_sections() {
     sort_pages(&mut prj);
     assert_eq!(prj.pages.last().map(|p| p.name.as_str()), Some("4"));
 }
+
+#[test]
+fn the_page_type_is_a_level_alone_and_below_the_structure() {
+    let mut prj = project(&[("F1", "", ""), ("F1", "", ""), ("F2", "", ""), ("", "", "")]);
+    prj.page_types.push(crate::model::page_types::PageType { key: "draft".into(), name: "Draft".into(), base: "schematic".into(), ..Default::default() });
+    prj.pages[1].type_key = "draft".into();
+    prj.pages[2].kind = PageKind::Overview;
+    prj.structures.page_tree = vec!["page_type".into()];
+    let alone = levels(&prj.structures);
+    assert_eq!(alone, [Level::Type]);
+    let groups = tree(&prj, &all(&prj));
+    assert_eq!(shape(&groups), ["[schematic]: [0, 3]", "[draft]: [1]", "[overview]: [2]"]);
+    assert_eq!(groups.iter().map(|g| title(&prj, g)).collect::<Vec<_>>(), ["Schematic", "Draft", "Overview"]);
+    // The groups do not say the structure: the pages do.
+    assert_eq!((name_in(&prj, &alone, &prj.pages[0]).as_str(), name_in(&prj, &alone, &prj.pages[3]).as_str()), ("=F1/1", "4"));
+    prj.structures.page_tree = vec!["function".into(), "page_type".into()];
+    assert_eq!(shape(&tree(&prj, &all(&prj))), ["=F1: []", "  =F1[schematic]: [0]", "  =F1[draft]: [1]", "=F2: []", "  =F2[overview]: [2]", "[schematic]: [3]"]);
+    assert_eq!(name_in(&prj, &levels(&prj.structures), &prj.pages[0]), "1");
+}
+
+/// The type is no part of the designation the pages are sorted by.
+#[test]
+fn a_tree_by_page_type_sorts_the_pages_by_their_designation() {
+    let mut prj = project(&[("F2", "", ""), ("F1", "", ""), ("F1", "", "")]);
+    prj.pages[1].kind = PageKind::Overview;
+    prj.structures.page_tree = vec!["page_type".into()];
+    assert!(sort_pages(&mut prj));
+    assert_eq!(prj.pages.iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["2", "3", "1"]);
+}

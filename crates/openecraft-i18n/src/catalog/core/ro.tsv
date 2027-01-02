@@ -36,7 +36,7 @@ A column of a view has only a header, a format and a width	O coloană a unei viz
 A corner of the region is no finite number	Un colț al regiunii nu este un număr finit
 A corner of the region lies more than {} mm from the origin	Un colț al regiunii se află la mai mult de {} mm de origine
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Un factor de lumină naturală se află între 0 și 100 %; 0 preia pe cel al utilizării
-A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	Un dispozitiv sau un cablu are un identificator cu semn de întrebare: a fost lipit pentru numerotare ulterioară. Remediu: executați numerotarea dispozitivelor sau numerotarea cablurilor pentru identificatorii cu semn de întrebare ori atribuiți manual un identificator.
+A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	Un dispozitiv sau un cablu are un identificator cu semn de întrebare ori un dispozitiv nu are identificator: a fost plasat sau lipit pentru numerotare ulterioară, iar niciun raport nu listează un dispozitiv fără identificator. Remediu: executați pentru acestea numerotarea dispozitivelor sau numerotarea cablurilor ori atribuiți manual un identificator.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Un aparat sau accesoriu este înșurubat pe o tablă, dar articolul lui nu indică găuri de fixare, sau un aparat este în ușă și articolul lui nu indică un decupaj. Șablonul de găurire și programele mașinilor presupun atunci două găuri în colțuri opuse sau un decupaj după contur (Ø 22.5 mm pentru aparatele de comandă și semnalizare), care poate să nu se potrivească. Remediu: introduceți găurile de fixare sau decupajul articolului din desenul producătorului sau dezactivați Prelucrare pentru element și faceți-le manual.
 A device tag must not be empty	Marcajul echipamentului nu poate fi gol
 A fabric lets 0 to 1 of the light through, and its openings are at most that	O țesătură lasă să treacă 0 până la 1 din lumină, iar deschiderile ei sunt cel mult atât
@@ -155,6 +155,7 @@ An option cannot hide all pages	O opțiune nu poate ascunde toate paginile
 An outline has 3 to {} corners, not {}	Un contur are între 3 și {} colțuri, nu {}
 Analog input module	Modul de intrări analogice
 Analog output module	Modul de ieșiri analogice
+Analysed: its symbols and wires give devices, connections and reports	Analizată: simbolurile și firele ei dau aparate, conexiuni și rapoarte
 Analysis	Analiză
 Another program changed library items of the master library during the send: the contents before that are in {}	Alt program a modificat elemente ale bibliotecii principale în timpul trimiterii: conținutul anterior este în {}
 Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Un alt program care are proiectul deschis are modificări în jurnalul operațiilor care nu sunt încă în fișiere: îi sunt lăsate lui
@@ -430,6 +431,7 @@ Connection {} is drawn: its planned definition point on page {} is not read	Cone
 Connections of the conductors	Conexiunile conductoarelor
 Connector pin-outs and flat cables	Configurația pinilor conectorilor și cabluri plate
 Connector pin-outs: mating faces and pin tables (SVG)	Configurația pinilor conectorilor: fețe de cuplare și tabele de pini (SVG)
+Connects automatically: the connections are made from the drawing	Conectează automat: conexiunile se obțin din desen
 Contact material	Material de contact
 Contactor (single-line)	Contactor (monofilar)
 Contactor at least (AC-3)	Contactor minim (AC-3)
@@ -647,6 +649,7 @@ Downward shift of the connection point designations	Deplasarea denumirilor punct
 Downwards	În jos
 Drag chain	Lanț portcablu
 Drawing number	Număr desen
+Drawing only: takes no functions	Doar desen: nu acceptă funcții
 Drawn	Desenat
 Drill	Burghiu
 Drilling	Găurire
@@ -1237,6 +1240,7 @@ Macro {}: the project no longer has the macro this box was placed from. Update t
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: proiectul nu mai are macro-ul din care a fost plasată această casetă. Actualizarea casetei desenează în locul lui pe cel al standardului {}
 Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Macro {}: schema de actualizare ia numai unele dintre casetele sale, iar proiectul păstrează un singur macro cu un nume. Actualizați toate casetele sale
 Macros {} and {} have the same item number {}	Macrocomenzile {} și {} au același număr de element {}
+Made from a report	Creată dintr-un raport
 Magnetic sensor	Senzor magnetic
 Magnetic trip current	Curent de declanșare electromagnetică
 Main bonding	Legătură echipotențială principală
@@ -1500,6 +1504,7 @@ Not a valid property library: {}	Nu este o bibliotecă de proprietăți validă:
 Not a wire colour code: {} (one to six letters, e.g. LBU)	Nu este un cod de culoare a conductorului: {} (una până la șase litere, de ex. LBU)
 Not actuated	Neacționat
 Not an Excel workbook (.xlsx)	Nu este un registru de lucru Excel (.xlsx)
+Not analysed: its symbols and wires give no connections	Neanalizată: simbolurile și firele ei nu dau conexiuni
 Not connected	Neconectat
 Not found	Negăsit
 Not grouped	Negrupat
@@ -1688,7 +1693,9 @@ Page property of the property database (by key)	Proprietate de pagină din baza 
 Page structure (=A1+CAB1)	Structura paginii (=A1+CAB1)
 Page types	Tipuri de pagină
 Page {} already exists	Pagina {} există deja
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Pagina {} nu poate primi tipul de pagină {}: nu se bazează pe tipul felului ei ({})
 Page {} has no single-line symbols	Pagina {} nu are simboluri monofilare
+Page {} holds functions, which a graphic page type does not take: {}	Pagina {} conține funcții, pe care un tip de pagină grafic nu le acceptă: {}
 Page {} is locked	Pagina {} este blocată
 Page {} is no schematic, overview or graphics page: it takes no objects	Pagina {} nu este o pagină de schemă, de prezentare generală sau de grafică: nu acceptă obiecte
 Page {} is out in subproject {}: insert or discard the subproject first	Pagina {} este scoasă în subproiectul {}: mai întâi reinserați subproiectul sau renunțați la el
@@ -2999,6 +3006,7 @@ auto: {} (cable {})	auto: {} (cablu {})
 auto: {} (connection class {})	auto: {} (clasa de conexiune {})
 auto: {} (potential {})	auto: {} (potențial {})
 auto: {} (project default)	auto: {} (implicit proiect)
+automatic	automat
 back-up {}	protecție de rezervă {}
 bayed (open)	alăturat (deschis)
 below	jos
@@ -3043,6 +3051,7 @@ in {}	în {}
 in-line	trecere
 incl.	incl.
 instead of {}	în loc de {}
+interactive	interactiv
 intolerable	intolerabilă
 ip (kA)	ip (kA)
 is	este
@@ -3172,6 +3181,7 @@ yellow	galben
 {} has neither a light distribution nor a luminous flux	{} nu are nici distribuție luminoasă, nici flux luminos
 {} has no MTTFd, B10d, PL or PFHd	{} nu are MTTFd, B10d, PL sau PFHd
 {} has no copper bars	{} nu are bare de cupru
+{} has no device tag	{} nu are identificator de dispozitiv
 {} has no door or window {}	{} nu are ușa sau fereastra {}
 {} has no input or output {}	{} nu are nicio intrare sau ieșire {}
 {} has no input {}	{} nu are nicio intrare {}

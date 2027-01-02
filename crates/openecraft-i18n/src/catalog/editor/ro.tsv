@@ -39,6 +39,7 @@
 0: that of the use	0: cea a utilizării
 0: that of the use or of the room	0: cea a utilizării sau a încăperii
 0: the slats lie flat; 90: closed, the outer edge down; below 0: the outer edge up	0: lamelele stau orizontal; 90: închise, muchia exterioară în jos; sub 0: muchia exterioară în sus
+0: the voltage of the part, unlimited without one	0: tensiunea articolului, nelimitată fără ea
 1 cable duct	1 canal de cablu
 1 connection drawn automatically	1 conexiune desenată automat
 1 device	1 aparat
@@ -158,6 +159,7 @@ Across flats	Deschidere cheie
 Active: a filter that is not active stays in the form and keeps every row	Activ: un filtru care nu este activ rămâne în formular și păstrează toate rândurile
 Actuators on the door	Elemente de acționare pe ușă
 Add I/O point texts	Adaugă textele unui punct I/O
+Add a cable part…	Adaugă un articol de cablu…
 Add a command	Adăugare comandă
 Add a fixing here	Adaugă o fixare aici
 Add a level	Adăugați un nivel
@@ -555,6 +557,7 @@ Choose file…	Alegere fișier…
 Choose image…	Alege imaginea…
 Choose pages	Alegere pagini
 Choose the building.	Alegeți clădirea.
+Choose the part by hand only	Alege articolul doar manual
 Choose the symbol to draw instead	Alegeți simbolul care se desenează în loc
 Choose the symbol to replace	Alegeți simbolul de înlocuit
 Chooses the pages whose structure starts with this	Alege paginile a căror structură începe cu aceasta
@@ -747,7 +750,6 @@ Copies the selection several times; devices get new tags, terminals new numbers.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Copiază simbolurile pluginurilor în biblioteca proiectului, unde Centrul de inserare le oferă; proiectul le desenează apoi fără pluginuri
 Copies to {}	Copiază în {}
 Copper busbar system: click start and end point	Sistem de bare colectoare din cupru: faceți clic pe punctul de start și pe cel final
-Copy	Copiere
 Copy / cut / paste (devices get new tags)	Copiere / decupare / lipire (dispozitivele primesc identificatori noi)
 Copy as a new machine	Copiază ca mașină nouă
 Copy as new	Copiere ca nou
@@ -766,6 +768,7 @@ Core designations separated by blanks	Denumirile firelor, separate prin spații
 Core labels placed by hand	Etichetele firelor plasate manual
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Fire 1, 2, 3 … pentru conductoarele intersectate, plus GNYE
 Cores against the part: not verified, the part is unknown or states none	Conductoare față de articol: neverificat, articolul este necunoscut sau nu indică niciunul
+Cores needed	Conductoare necesare
 Cores of the part the cable does not have: {}	Conductoarele articolului pe care cablul nu le are: {}
 Corner {}	Colțul {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Colț: două fire în unghi drept; cu conectarea automată activă, punctele de conexiune aflate în fața brațelor sale sunt cablate la el
@@ -837,6 +840,7 @@ Dark grid	Grilă închisă
 Dash-dot	Linie-punct
 Dashed	Întrerupt
 Data entered by hand was replaced in {} macro boxes	Datele introduse manual au fost înlocuite în {} casete macro
+Data of the cable, its potentials or the part is missing, so this was not compared	Lipsesc date ale cablului, ale potențialelor sale sau ale articolului, deci nu s-a făcut comparația
 Data of the project: {}	Datele proiectului: {}
 Day	Zi
 Daylight	Lumină naturală
@@ -933,6 +937,7 @@ Device markers	Etichete de dispozitiv
 Device number	Număr dispozitiv
 Device numbering	Numerotarea dispozitivelor
 Device numbering…	Numerotare dispozitive…
+Device numbering… gives these devices their tags later. Terminals, plugs, PLC cards, device boxes and placed parts always get a tag.	Numerotare dispozitive… atribuie ulterior identificatorii acestor dispozitive. Bornele, conectorii, cardurile PLC, casetele de dispozitiv și articolele plasate primesc întotdeauna un identificator.
 Device properties	Proprietăți dispozitiv
 Device selection	Selecție dispozitiv
 Device tags ({} of {} change)	Identificatorii aparatelor (se modifică {} din {})
@@ -954,6 +959,7 @@ Devices placed: {}, no room here for {}	Aparate plasate: {}, aici nu este loc pe
 Devices to place	Dispozitive de plasat
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Dispozitivele a căror funcție principală se află în casetă primesc identificatorii stabiliți aici; aspectele goale se moștenesc de la pagină sau de la o casetă care o cuprinde.
 Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	Dispozitive fără simbol: cu identificator, articol și descriere, unul sau o serie numerotată, de plasat ulterior din panoul Dispozitive
+Devices without a tag too	Și dispozitivele fără identificator
 Devices, connections and terminals: filter, fill, find and replace, CSV	Dispozitive, conexiuni și borne: filtrare, completare, căutare și înlocuire, CSV
 Dew point	Punct de rouă
 Diameter	Diametru
@@ -1008,7 +1014,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	Și cele rezolvate
 Done.	Terminat.
 Door (front)	Ușă (față)
-Door (inside)	Ușă (interior)
 Door NC data (DWG)	Date NC ușă (DWG)
 Door NC data (DXF)	Date NC ușă (DXF)
 Door clearance	Distanță liberă față de ușă
@@ -1095,6 +1100,7 @@ Duct fill	Umplere canal
 Duct fill limit	Limită de umplere a canalului
 Duplicate	Duplicare
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	De ex. unul pentru motor și unul pentru frâna lui; altfel un cablu pentru fiecare pereche de aparate
+Each cable takes the first part of the list with enough cores for its connections and spares, never a thinner one or one for a lower voltage.	Fiecare cablu primește primul articol din listă cu destule conductoare pentru conexiuni și rezerve, niciodată unul mai subțire sau pentru o tensiune mai mică.
 Each click into the page places the next one; Esc ends it	Fiecare clic în pagină o plasează pe următoarea; Esc încheie
 Each device tag of the column links to its device on a report page	Fiecare marcaj de dispozitiv din coloană trimite la dispozitivul său pe o pagină de raport
 Each example builds on the one before and shows more of the features.	Fiecare exemplu se bazează pe cel anterior și arată mai multe funcții.
@@ -1347,7 +1353,6 @@ Full screen	Ecran complet
 Fullest stretch	Porțiunea cea mai plină
 Function properties	Proprietăți funcție
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Textul de funcție al funcțiilor din această coloană care nu au unul propriu (listă de dispozitive, scheme de borne, de conectori și PLC)
-Function texts	Texte de funcție
 Function texts of the device…	Textele de funcție ale dispozitivului…
 Function texts of {}	Texte de funcție: {}
 Function {}	Funcția {}
@@ -1381,6 +1386,7 @@ Generator junction box	Cutie de joncțiune a generatorului
 Generic	Generic
 German zones (DIN 18015-3)	Zone germane (DIN 18015-3)
 Getting started	Primii pași
+Give a tag to be numbered later (-K1?)	Atribuie un identificator de numerotat ulterior (-K1?)
 Give new ID	Dă ID nou
 Give these pages the next free numbers	Dă acestor pagini următoarele numere libere
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Atribuie dispozitivelor ale căror litere nu corespund codul clasei lor (tuturor funcțiilor lor); un identificator deja folosit primește următorul număr
@@ -1723,6 +1729,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Omiteți tavane
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	În vizualizarea 3D omite capacele tuturor canalelor de cabluri: firele din ele se văd
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Omite modulele câmpurilor PV în vizualizarea 3D: se văd șinele, cârligele de acoperiș, suporturile, împământarea și cablarea
 Leave repeated values of the first column blank	Lăsare necompletate a valorilor repetate din prima coloană
+Leave the device without a tag	Lasă dispozitivul fără identificator
 Left / top edge	Marginea stângă / de sus
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Lăsate neschimbate ({}): nu este loc, un canal de cablu le traversează sau ceva montat pe ele ar fi dincolo de capăt
 Left button	Butonul stâng
@@ -2032,6 +2039,7 @@ New page	Pagină nouă
 New page after the current one	Pagină nouă după cea curentă
 New page from template	Pagină nouă din șablon
 New page in this section	Pagină nouă în această secțiune
+New page of type {}	Pagină nouă de tip {}
 New pages for every group (strip, plug, cable, device …)	Pagini noi pentru fiecare grupă (șir, conector, cablu, dispozitiv …)
 New partition	Perete despărțitor nou
 New plate on stand-offs	Placă nouă pe distanțiere
@@ -2096,6 +2104,7 @@ No blinds	Fără jaluzele
 No bus systems.	Nu există sisteme de magistrală.
 No busbar	Fără bară
 No cable passage to {}: wires to it are not routed	Nicio trecere de cabluri spre {}: conductoarele spre aceasta nu sunt pozate
+No cable to choose a part for.	Niciun cablu pentru care să se aleagă un articol.
 No cables defined.	Nu sunt definite cabluri.
 No cables yet. Draw a cable definition across wires or add a cable.	Încă nu există cabluri. Desenați o definire de cablu peste conductoare sau adăugați un cablu.
 No change requests yet.	Încă nu există cereri de modificare.
@@ -2135,6 +2144,7 @@ No other cabinet in the project	Niciun alt dulap în proiect
 No other symbol fits these placements	Niciun alt simbol nu se potrivește acestor amplasări
 No panel items: place the devices in the panel layout.	Niciun element de tablou: plasați dispozitivele în amplasarea în tablou.
 No part matches.	Niciun articol nu corespunde.
+No part of the list fits	Niciun articol din listă nu se potrivește
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Încă niciun articol marcat pentru montaj pe pardoseală. Marcați unul în gestionarea articolelor: editorul de articole › Date de montaj › Montaj pe pardoseală.
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	Încă niciun articol marcat pentru montaj pe perete. Marcați unul în gestionarea articolelor: editorul de articole › Date de montaj › Montaj pe perete.
 No parts of the product group Cables in the parts database.	Nu există articole din grupa de produse Cabluri în baza de date de articole.
@@ -2166,6 +2176,7 @@ No subprojects were taken out of this project.	Din acest proiect nu a fost extra
 No symbol found	Nu a fost găsit niciun simbol
 No symbol found. Change the search or switch a filter off.	Nu s-a găsit niciun simbol. Modificați căutarea sau dezactivați un filtru.
 No symbol that can be replaced is placed in the project.	În proiect nu este amplasat niciun simbol care poate fi înlocuit.
+No tag	Fără identificator
 No terminal strips: place terminals in a schematic first.	Fără șiruri de borne: plasați mai întâi borne într-o schemă.
 No user symbols yet. Create one or copy a built-in symbol.	Încă nu există simboluri ale utilizatorului. Creați unul sau copiați un simbol integrat.
 No voltage: no source reaches this wire	Fără tensiune: nicio sursă nu ajunge la acest conductor
@@ -2242,6 +2253,7 @@ Number of uses	Număr de utilizări
 Number pins	Numerotare pini
 Number prefix	Prefix număr
 Number terminals	Numerotare borne
+Number the device	Numerotează dispozitivul
 Number the pages with every generation	Numerotează paginile la fiecare generare
 Number the parts	Numerotează articolele
 Number wires	Numerotare conductoare
@@ -2509,7 +2521,6 @@ Parts store	Catalog de articole
 Parts with functions: the device gets the part, its first function is placed.	Articole cu funcții: dispozitivul primește articolul, iar prima sa funcție este plasată.
 Parts without a device ({})	Articole fără dispozitiv ({})
 Parts: {}	Articole: {}
-Paste	Lipire
 Paste and keep tags	Lipire cu păstrarea identificatorilor
 Paste pages adapted	Lipire pagini adaptate
 Paste pages adapted…	Lipire pagini adaptate…
@@ -3130,6 +3141,9 @@ Select an item in the list or in the 3D view.	Selectați un element din listă s
 Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Selectați și glisați elemente; mânerele celui selectat îi schimbă dimensiunea, mânerul rotund îl rotește; Del șterge
 Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Selectați și trageți nodurile și contururile, colțurile unui contur selectat și mânerul lui rotund; trageți fundalul pentru deplasare, derulați pentru zoom
 Select assembly	Selectare ansamblu
+Select cable parts	Alege articolele de cablu
+Select cable parts leaves this cable alone	Comanda Alege articolele de cablu nu atinge acest cablu
+Select cable parts…	Alege articolele de cablu…
 Select device	Selectare dispozitiv
 Select none	Deselectare totală
 Select objects on the page first	Selectați întâi obiecte pe pagină
@@ -3329,6 +3343,7 @@ Source project	Proiect sursă
 Space	Spațiu
 Space behind the door that devices must keep free (door-mounted devices, handles)	Spațiul din spatele ușii pe care dispozitivele trebuie să îl lase liber (dispozitive montate în ușă, mânere)
 Space kept free of routes, or for one class only: click two corners	Spațiu păstrat liber de trasee sau rezervat unei singure clase: faceți clic pe două colțuri
+Spare cores	Conductoare de rezervă
 Spare terminal {} added to {}	Borna de rezervă {} a fost adăugată la {}
 Spare terminals	Borne de rezervă
 Special text	Text special
@@ -3629,6 +3644,7 @@ The linked file is not found; the embedded copy is drawn	Fișierul legat nu a fo
 The list changed since it was shown	Lista s-a schimbat de când a fost afișată
 The list changed since it was shown. Try again.	Lista s-a schimbat de la afișare. Încercați din nou.
 The list changed since it was shown; nothing was changed.	Lista s-a schimbat de la afișare; nu s-a modificat nimic.
+The list is empty: every cable part is taken, the nearest cross-section and then the fewest cores first.	Lista este goală: se ia în considerare orice articol de cablu, întâi secțiunea cea mai apropiată, apoi cele mai puține conductoare.
 The list is not complete.	Lista nu este completă.
 The list of the wires selected on the page shown, exported or not; they are not recorded as exported	Lista conductoarelor selectate pe pagina afișată, exportate sau nu; nu sunt înregistrate ca exportate
 The local recovery copy is of {}: your latest changes are not in it yet	Copia locală de recuperare este din {}: ultimele dvs. modificări nu sunt încă în ea
@@ -3844,6 +3860,8 @@ The {} marked terminals of {}	Cele {} borne marcate din {}
 Their places, sizes and busbars are set in the Buildings pane.	Locurile, dimensiunile și barele lor se setează în panoul Clădiri.
 Theme	Temă
 Then by…	Apoi după…
+Then choose their parts from the preselection list	Apoi alege articolele lor din lista de preselecție
+Then number the generated cables	Apoi numerotează cablurile generate
 There are several planned devices {} in the segment: change the tag of one of them	În segment există mai multe dispozitive planificate {}: schimbați marcajul unuia dintre ele
 There are several segments {}: rename one of them	Există mai multe segmente {}: redenumiți unul dintre ele
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Aceste aspecte rămân pe pagină și dispozitivele ei le moștenesc, dar numele complet al paginii, referințele încrucișate și numerele de pagină le omit
@@ -4032,6 +4050,7 @@ Visible	Vizibil
 Voltage (line to line)	Tensiune (între faze)
 Voltage at maximum power	Tensiune la putere maximă
 Voltage drop: {} V ({} %)	Cădere de tensiune: {} V ({} %)
+Voltage up to	Tensiune până la
 Voltage: {} V AC	Tensiune: {} V AC
 Voltage: {} V DC	Tensiune: {} V DC
 WASM plugin (ZIP)	Plugin WASM (ZIP)
@@ -4070,6 +4089,7 @@ Wheel and touch	Rotiță și atingere
 Wheel: zoom · drag: move · click on a room: its floor plan	Rotiță: zoom · tragere: mutare · clic pe o încăpere: planul ei
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Rotiță: zoom · glisare: mutare · clic pe o încăpere: planul ei · glisați un colț al limitei terenului
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Rotiță: zoom · clic dreapta: anulare · grafica se aliniază la 0,5 mm, punctele de conexiune la grila de 4 mm
+When a symbol is placed	La plasarea unui simbol
 When it differs from the page	Când diferă de pagină
 Where	Poziție
 Where it is on its way; drag to put it there by hand	Unde se află pe cursa ei; trageți pentru a o așeza acolo manual
@@ -4241,6 +4261,7 @@ empty	goală
 from the definition point on page {}	de la punctul de definire de pe pagina {}
 from the parts	din articole
 from the wire	de la conductor
+from this many cores in use	de la atâtea conductoare folosite
 given	dată
 horizontal	orizontal
 if	dacă
@@ -4332,6 +4353,7 @@ x {}, z {}	x {}, z {}
 {} (in development)	{} (în dezvoltare)
 {} (locked by {})	{} (blocat de {})
 {} (missing)	{} (lipsește)
+{} (new)	{} (nou)
 {} (no such device)	{} (aparat inexistent)
 {} (not defined)	{} (nedefinit)
 {} (not placed in the layout)	{} (neplasat în amplasare)
