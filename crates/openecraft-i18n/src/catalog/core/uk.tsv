@@ -740,6 +740,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Евакуаційний шлях {}: {} lx у найтемнішій точці його середньої смуги в аварійному режимі, потрібно {} lx
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Евакуаційний шлях {}: {} m його лежать поза приміщеннями його рівня або в меблях і не розраховуються
 Estimated	Оцінено
+Evenly spaced	Рівномірно
 Every page and all data of the project	Усі сторінки та всі дані проєкту
 Every page but the report pages; the report blocks stay to generate them again	Усі сторінки, крім сторінок звітів; блоки звітів залишаються, щоб згенерувати їх знову
 Every wire of the list was exported already and has not changed since	Кожен провід списку вже експортовано, і відтоді він не змінився
@@ -824,6 +825,8 @@ Foot switch NO	Педальний вимикач, замикальний
 Foot switch NO (NFPA)	Педальний вимикач, замикальний (NFPA)
 Force	Сила
 Fork terminal	Вилковий наконечник
+Form of the report {}: nothing fills in the placeholder {}	Форма звіту {}: заповнювач {} нічим не заповнюється
+Form of the report {}: the report has no column {}	Форма звіту {}: у звіті немає стовпця {}
 Form {}	Форма {}
 Format (placeholders)	Формат (заповнювачі)
 Forms documentation	Документація форм
@@ -1217,6 +1220,7 @@ Machine number	Номер машини
 Macro {} comes from standard {}, further down the list than {}	Макрос {} походить зі стандарту {}, нижче у списку, ніж {}
 Macro {} has no variant {}	Макрос {} не має варіанта {}
 Macro {} has version {} and version {} (page {})	Макрос {} має версію {} і версію {} (сторінка {})
+Macro {}: a macro of several pages cannot have parameters or components	Макрос {}: макрос із кількох сторінок не може мати параметрів або компонентів
 Macro {}: the macro changed since this box was placed. Update the box first	Макрос {}: макрос змінився після розміщення цієї рамки. Спочатку оновіть рамку
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Макрос {}: у проєкті більше немає макросу, з якого було розміщено цю рамку. Спочатку оновіть рамку
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Макрос {}: у проєкті більше немає макросу, з якого було розміщено цю рамку. Оновлення рамки накреслить замість нього макрос стандарту {}
@@ -1529,6 +1533,7 @@ Observer {}	Спостерігач {}
 Octagon	Восьмикутник
 Of the free space	За вільним місцем
 Of the nearest rail or duct	За найближчою рейкою або каналом
+Of the whole face	За всією поверхнею
 Office	Офіс
 Ohm	Ом
 Ohmmeter	Омметр
@@ -1747,6 +1752,7 @@ Pipe	Трубопровід
 Piston diameter	Діаметр поршня
 Piston rod diameter	Діаметр штока
 Placed macros	Розміщені макроси
+Placeholders and columns of the forms	Заповнювачі та стовпці форм
 Planned	Заплановано
 Plant	Установка
 Plant number	Номер установки
@@ -1758,6 +1764,7 @@ Plate {}	Панель {}
 Plot frame documentation	Документація рамок аркуша
 Plot frame of the page	Рамка сторінки
 Plot frame {} comes from standard {}, further down the list than {}	Рамка аркуша {} походить зі стандарту {}, нижче у списку, ніж {}
+Plot frame {}: nothing fills in the placeholder {}	Рамка {}: заповнювач {} нічим не заповнюється
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Роз'єми з їхніми виробами: датчик на M12 і клапан на M8, вентилятор і його термостат на авіаційних роз'ємах GX16 і GX12, зумер на D-sub 9 і пульт оператора на плоскому шлейфі між двома роз'ємами IDC; вікно роз'ємів показує розпіновку кожного роз'єму на його боках з'єднання з кольорами проводів і жил.
 Plug data of {} without pins	Дані штекера {} без штирів
 Plug female socket	Гніздо штекера
@@ -1864,7 +1871,9 @@ Project property of the property database (by key)	Властивість про
 Project revision	Ревізія проєкту
 Project symbols	Символи проєкту
 Proof test interval	Інтервал контрольних випробувань
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Властивості пристрою на його сторінці за порядком, через ;, за назвою або ключем властивості, кожна зі своєю назвою після =, напр. device.description=Призначення (типово: задані для пристрою)
 Properties of an IFC file (.ifc)	Властивості файлу IFC (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Властивості кожного виробу на сторінці пристрою (як device_properties), напр. part.manufacturer; part.price (типово: технічні дані, без цін і постачальників)
 Prospective short-circuit current	Очікуваний струм короткого замикання
 Protection against electric shock: the measures and their components	Захист від ураження електричним струмом: заходи та їх елементи
 Protection class	Клас захисту
@@ -2105,11 +2114,14 @@ Scenario	Сценарій
 Scenario step	Крок сценарію
 Schematic (multi-line)	Схема (багатолінійна)
 Schematic A4 portrait	Схема A4 книжкова
+Scheme {} of the report {}: nothing fills in the placeholder {}	Схема {} звіту {}: заповнювач {} нічим не заповнюється
+Scheme {} of the report {}: the report has no column {}	Схема {} звіту {}: у звіті немає стовпця {}
 Screen fabric, 5 % open	Тканина screen, 5 % відкрито
 Search direction of tag adoption	Напрямок пошуку для переймання позначення
 Second	Секунда
 Second end only	Лише другий кінець
 Secondary voltage	Вторинна напруга
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Розділи сторінок пристроїв за порядком, через кому: properties, parts, placements (типово: усі)
 Segment definitions	Визначення сегментів
 Segregation: {} run together with power conductors over {} mm	Розділення: {} проходять разом із силовими провідниками на відрізку {} мм
 Selective up to (A)	Селективний до (A)
@@ -2181,6 +2193,7 @@ Short circuit between {} and {}	Коротке замикання між {} і {
 Short circuit between {} and {} through {}	Коротке замикання між {} і {} через {}
 Shut-off valve	Запірний клапан
 Side of the connection point designations	Сторона позначень точок підключення
+Side panel	Бічна стінка
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Сигнал
 Signal and operating devices	Сигнальні пристрої та пристрої керування
@@ -2256,6 +2269,7 @@ Square metre	Квадратний метр
 Square millimetre	Квадратний міліметр
 Stainless steel	Нержавна сталь
 Stainless steel V4A	Нержавна сталь V4A
+Stamp: nothing fills in the placeholder {}	Штамп: заповнювач {} нічим не заповнюється
 Star	Зірка
 Star contactor	Контактор зірки
 Star time	Час роботи в зірці
@@ -2319,6 +2333,9 @@ Suitable for drag chains	Придатний для кабельних ланцю
 Sum	Сума
 Sun {} h a year, {} h where it shines longest	Сонце {} h на рік, {} h там, де воно світить найдовше
 Supplementary bonding	Додаткове вирівнювання потенціалів
+Supplementary field of the page's document kind (structure management)	Додаткове поле виду документа сторінки (керування структурою)
+Supplementary field of the page's function (structure management)	Додаткове поле функції сторінки (керування структурою)
+Supplementary field of the page's location (structure management)	Додаткове поле розташування сторінки (керування структурою)
 Supplementary fields	Додаткові поля
 Suppliers	Постачальники
 Supply and metering	Живлення та облік
@@ -2457,6 +2474,7 @@ The corner radius is at most half the short side: {} mm	Радіус кута н
 The corners of the plot boundary must be numbers	Кути межі ділянки мають бути числами
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Денне світло ділянки задано на момент часу, а її опорна точка не має широти та довготи: сонце неможливо розмістити
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Демонстраційний проєкт: входи та виходи ПЛК, компонування шафи з рейками, кабель-каналами та пристроями на дверях, джгут дверей і кабель двигуна.
+The device pages have the property {} twice	Сторінки пристроїв містять властивість {} двічі
 The drawing has more than one symbol (block OEC_SYMBOL)	У кресленні більше одного символу (блок OEC_SYMBOL)
 The drawing has more than {} MB	Креслення більше за {} МБ
 The drawing has more than {} points	Креслення має понад {} точок
@@ -2521,6 +2539,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Світильник мож�
 The machine cannot be read: {}	Не вдається прочитати верстат: {}
 The macro box has no items left	У рамці макросу не залишилося елементів
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Макрос {} походить зі стандарту {}: щоб змінити макрос проєкту, вилучіть його зі стандарту або приберіть стандарт зі списку
+The macro {} holds several pages: it can only be inserted as pages	Макрос {} містить кілька сторінок: його можна вставити лише як сторінки
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Макрос {} виробу має назву іншого макросу у стандарті {}: оновлення рамок макросів замінило б його креслення
 The maintenance factor is above 0 and at most 1	Коефіцієнт обслуговування більший за 0 і не більший за 1
 The matching key {} cannot be computed for {}: {}	Ключ зіставлення {} не вдається обчислити для {}: {}
@@ -2628,6 +2647,7 @@ The section [mill_lift] has to lift the tool in a line before {x} and {y} and to
 The section [{}] needs the placeholders {}	Розділу [{}] потрібні підстановки {}
 The section needs a name	Розділу потрібна назва
 The segment {} has no length to split there	Сегмент {} не має там довжини для розділення
+The selection has no hole or cutout to make	У вибраному немає отворів і вирізів для виготовлення
 The separator of join stays its first argument	Роздільник join залишається його першим аргументом
 The sides of the outline cross or touch each other	Сторони контуру перетинаються або торкаються одна одної
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Симуляція зупинилася на {} с у кроці {}: схемі та програмі ПЛК потрібно забагато обчислень. Задайте менше очікування або довший цикл ПЛК
@@ -2687,6 +2707,7 @@ This project is not a subproject	Цей проєкт не є підпроєкт�
 This quantity is counted by the program: change what it counts	Цю кількість рахує програма: змініть те, що вона рахує
 Thousand circular mils	Тисяча кругових мілів
 Threads	Різьби
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Три посилання на кожному символі: ліворуч до наступного місця його пристрою, праворуч до попереднього, посередині до головної функції, від неї до сторінки пристрою (з device_pages)
 Through hole	Наскрізний отвір
 Through hole with nut	Наскрізний отвір із гайкою
 Through-beam receiver, 3-wire	Однопроменевий датчик, приймач, 3-провідний
@@ -2714,6 +2735,7 @@ Timer coil, on-delay	Котушка реле часу, із затримкою �
 Timer relay coil, off-delay	Котушка реле часу, із затримкою вимкнення
 Timer relay coil, on-delay	Котушка реле часу, із затримкою ввімкнення
 Title block {} comes from standard {}, further down the list than {}	Основний напис {} походить зі стандарту {}, нижче у списку, ніж {}
+Title block {}: nothing fills in the placeholder {}	Основний напис {}: заповнювач {} нічим не заповнюється
 Title blocks and report forms	Основні написи та форми звітів
 Title page	Титульна сторінка
 To order	Замовити
@@ -2812,6 +2834,7 @@ Unknown placeholder {} in the text of a wire, use {}	Невідомий запо
 Unknown placeholder {} in the text of the bookmarks	Невідомий заповнювач {} у тексті закладок
 Unknown revision	Невідома ревізія
 Unknown scope {}, use all or new	Невідомий обсяг {}, використовуйте all або new
+Unknown section of the device pages: {}, use properties, parts or placements	Невідомий розділ сторінок пристроїв: {}, використовуйте properties, parts або placements
 Unknown separator {}, use semicolon, comma or tab	Невідомий роздільник {}, використовуйте semicolon, comma або tab
 Unknown settings level: {}	Невідомий рівень налаштувань: {}
 Unknown source {}, use panel, harness or all	Невідоме джерело {}, використовуйте panel, harness або all
@@ -3340,6 +3363,7 @@ yellow	жовтий
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: немає виробу перемички для перемички {} (технічні дані Jumper виробу клеми)
 {}: no light	{}: немає світла
 {}: no part assigned	{}: виріб не призначено
+{}: no report has a scheme {}, so its pages take that of the report block	{}: жоден звіт не має схеми {}, тому його сторінки беруть схему блоку звіту
 {}: no second program can cut the holding tabs, its program format names no path	{}: жодна друга програма не може зрізати утримувальні перемички, формат програми не задає шляху
 {}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine	{}: жодна друга програма не може зрізати утримувальні перемички, у шаблоні немає розділу [rework] з рядком, який зупиняє верстат
 {}: no service space of {} mm in front of {} (the door is too close)	{}: немає простору для обслуговування {} мм перед {} (дверцята надто близько)

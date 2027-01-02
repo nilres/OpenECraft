@@ -202,11 +202,15 @@ In der Strukturverwaltung macht *Mehrere Kennzeichen bearbeiten* dasselbe: Es ze
 was sich ändert, und führt Kennzeichen nur zusammen, wenn *Kennzeichen mit gleichem neuen
 Text zusammenführen* eingeschaltet ist. Eine Umbenennung hat dort die Option *Mit den
 Ebenen darunter*.
+Im Bereich *Seiten*, nach Struktur gruppiert, bietet ein Rechtsklick auf eine Gruppe (`=F1`, `+L1`, `&EFS`)
+*Im ganzen Projekt umbenennen* an: Die Strukturkennzeichenverwaltung öffnet sich, und der neue Name des Kennzeichens
+kann sofort eingegeben werden.
 
-**Texte und Reihenfolge der Kennzeichen.** Ein Kennzeichen hat eine Beschreibung und ein *Zusatzfeld*, einen
+**Texte und Reihenfolge der Kennzeichen.** Ein Kennzeichen oder ein Code eines Seitenaspekts hat eine Beschreibung und ein *Zusatzfeld*, einen
 zweiten Text (`define_structure --supplement`). Beide werden wie die anderen Texte des Projekts übersetzt: In einem
 Projekt mit Zielsprachen zeigt und ändert *Sprache* über der Tabelle sie in einer davon (Befehl `set_translation`),
-und die fehlenden Wörter führen sie auf. *Ursprüngliche Kennzeichnung* ist, wie ein Kennzeichen vor seiner ersten
+und die fehlenden Wörter führen sie auf. Schriftfelder zeigen das Zusatzfeld mit `{page.function.supplement}`,
+`{page.location.supplement}` und `{page.document.supplement}`. *Ursprüngliche Kennzeichnung* ist, wie ein Kennzeichen vor seiner ersten
 Umbenennung hieß; die Ebenen darunter, die nur folgen, behalten ihre eigene. *Sortierung* bringt die Kennzeichen
 eines Aspekts, Ebene für Ebene, oder die Codes eines Seitenaspekts in die Reihenfolge ihres Textes oder ihrer
 Beschreibung (Befehl `sort_structure`). Sie sortiert einmal: Danach lassen sie sich wieder von Hand verschieben.
