@@ -132,7 +132,7 @@ pub fn graphic_columns(kind: impl Into<ReportId>) -> &'static [&'static str] {
 pub fn helper_columns(kind: impl Into<ReportId>) -> &'static [&'static str] {
     let kind = kind.into();
     if kind == ReportId::from(ReportKind::TerminalDiagram) {
-        &["Jumper kind", "Conductor kind", "External wired", "Internal wired", "PLC address"]
+        &["Jumper kind", "Conductor kind", "External wired", "Internal wired", "PLC address", "Terminal type"]
     } else if kind == ReportId::from(ReportKind::PlugDiagram) {
         &["PLC address"]
     } else if kind == ReportId::from(ReportKind::CopperBars) {

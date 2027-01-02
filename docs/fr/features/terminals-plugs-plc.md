@@ -120,7 +120,8 @@ points de raccordement* a deux points de serrage de chaque côté : un conducteu
 le plan de bornes nomme les deux conducteurs d'un côté.
 
 **Type d'une borne** (propriété *Type de borne* : traversée, sectionnement, fusible, commutation, diode, PE, N …) : la fenêtre des borniers l'a dans
-la colonne *Type* et `get_strip` comme `type`. Si aucun n'est saisi, il vient du symbole (bornes PE, N, de sectionnement et à fusible), sinon des données techniques
+la colonne *Type*, le plan de bornes dans *Type de borne* quand le formulaire de rapport la nomme, les définitions de rapport sur les bornes comme `type` et
+`get_strip` comme `type`. Si aucun n'est saisi, il vient du symbole (bornes PE, N, de sectionnement et à fusible), sinon des données techniques
 `Terminal type` de l'article, sinon c'est une borne de traversée. Le contrôle du bornier nomme aussi une borne dont les points sont reliés à l'intérieur
 mais ont des types de potentiel différents (attribut `potential_type` des points).
 
