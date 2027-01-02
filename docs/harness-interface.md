@@ -43,8 +43,9 @@ window then give and take coordinates of the enclosure; this interface, KBL and 
 layout. A node given a position by hand leaves its device; given its connectors again, it stands on it. The
 check *Harnesses* reports an enclosure or device that is gone and a connector in an enclosure the harness
 cannot reach. The single wires of such a harness take their way and length from its segments (`length_source`:
-`topology`), also in the panel wiring; without a way they are laid by the panel, as its cables are. A harness in no
-enclosure is not changed by any of this.
+`topology`), also in the panel wiring; without a way they are laid by the panel. A cable runs in the bundle as a
+whole: it counts once, with its own outer diameter, and its cores have one length. One whose cores end at
+different nodes or are not all in the harness is laid by the panel. A harness in no enclosure is not changed by any of this.
 
 Wires that are not routed in the panel layout get their length from a
 stored topology (the sum of the formboard lengths of their segments).
@@ -92,6 +93,10 @@ duct for a wire that runs in a harness only.
       "dmu_length_mm": 1450.2, "cut_length_mm": 1500.0,
       "from": { "device": "-S1", "pin": "13", "terminal": "GEN.FER-0.75", "seal": "", "strip_mm": 8.0 },
       "to": { … }, "segments": ["S1", "S4"] } ],
+    "cables": [ { "tag": "-W5", "type": "LIYCY 4x0.75", "part": "…", "outer_diameter_mm": 7.1, "length_mm": 1500.0,
+      "cores": ["1", "2", "3", "4"], "segments": ["S1", "S4"],
+      "shields": [ { "name": "Braid", "extent": "all | group | external | none", "cores": ["1", "2", "3", "4"],
+        "ends": "both | first | second | none" } ] } ],
     "topology": { "source": "stored | layout | generated", "length_mm": 2310.0,
       "nodes": [ { "id": "N1", "position": [x, y, z], "connectors": ["-S1"], "bend_radius_mm": 0.0 } ],
       "segments": [ { "id": "S1", "start": "N1", "end": "N2", "length_mm": 158.0,
@@ -164,7 +169,7 @@ one harness. What the project fills:
 | --- | --- |
 | `Harness` | harness tag, part number, description (translations of the project languages as `Localized_description`), company, revision, project name, model year of the project date, wire and housing mass, revisions as `Change` |
 | `General_wire`, `Wire_occurrence` | cross-section and colour of the wires, outer diameter, bend radius; production, DMU or nominal length, marking |
-| `General_wire` with `Core`, `Special_wire_occurrence`, `Core_occurrence` | cables whose cores are harness wires |
+| `General_wire` with `Core`, `Special_wire_occurrence`, `Core_occurrence` | cables whose cores are harness wires, each core with its own colour and cross-section; a shield is a further core (`Wire_type` `shield`) |
 | `Connector_housing` with `Slots` / `Cavities`, `Connector_occurrence` with `Slots`, `Contact_points` | the devices at the wire ends: plugs with the cavities of their part (also unused ones), other devices with their connection points; placement at their node |
 | `General_terminal`, `Terminal_occurrence`, `Cavity_seal`, `Cavity_seal_occurrence`, `Cavity_plug`, `Cavity_plug_occurrence` | end treatment of the harness, ferrules |
 | `Connection`, `Extremities` | the harness wires between contact points, potential as signal name and nominal voltage, stripping length |
