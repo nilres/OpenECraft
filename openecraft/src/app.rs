@@ -404,6 +404,7 @@ pub struct App {
     tables_ui: Box<tables_ui::TablesUi>,
     bill_ui: openecraft_panes::app::bill_ui::BillUi,
     monitored_ui: openecraft_panes::app::monitored_ui::MonitoredUi,
+    interruptions: openecraft_panes::app::interruptions_ui::InterruptionsPane,
     config_ui: config_ui::ConfigUi,
     templates_ui: templates_ui::TemplatesUi,
     wizard_ui: wizard_ui::WizardUi,
@@ -929,6 +930,7 @@ impl App {
             tables_ui: Default::default(),
             bill_ui: Default::default(),
             monitored_ui: Default::default(),
+            interruptions: Default::default(),
             config_ui: Default::default(),
             templates_ui: templates_ui::TemplatesUi { recent: recent_templates, ..templates_ui::TemplatesUi::new(stored_templates) },
             wizard_ui: Default::default(),
@@ -1800,6 +1802,7 @@ impl App {
         self.machining_ui.forget_project();
         self.close_format(self.current);
         self.views_reset();
+        self.interruptions = Default::default();
         self.find_ui.clear_results();
         self.editor.cancel();
     }

@@ -28,7 +28,7 @@ pub(super) struct DrawingInsert {
 
 impl App {
     /// Runs the steps a frame of a drawing property collected and shows their messages (`drawing_steps`).
-    fn drawing_steps(&mut self, ctx: &egui::Context, steps: Vec<Step>) -> Vec<Done> {
+    pub(super) fn drawing_steps(&mut self, ctx: &egui::Context, steps: Vec<Step>) -> Vec<Done> {
         let mut told = Vec::new();
         let made = drawing_steps(&mut self.session, &self.plugins, steps, &mut told);
         for message in told {

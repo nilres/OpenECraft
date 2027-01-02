@@ -494,6 +494,24 @@ impl App {
                     self.ask_next_revision("edit_connection_classes", asked.refusal, move |prj| classes::apply_step(prj, &step));
                 }
             }
+            T::InterruptionPoints => {
+                let can_sort = self.plugins.command("sort_interruption_points").is_some();
+                let mut pane = std::mem::take(&mut self.interruptions);
+                let asked = pane.ui(&self.session, can_sort, &self.page_limits(), ui);
+                self.interruptions = pane;
+                if let Some((page, id)) = asked.jump {
+                    self.goto(page, id);
+                }
+                if let Some(label) = asked.place {
+                    self.set_tool(Tool::Place("intr"));
+                    self.editor.place_item(crate::editor::PlacePayload { symbol: "intr", tag: String::new(), label, pins: Vec::new(), stored: 0 });
+                    // An interruption point belongs to no device: the hint names none.
+                    self.editor.place_tag = None;
+                }
+                if !asked.steps.is_empty() {
+                    self.drawing_steps(&ui.ctx().clone(), asked.steps);
+                }
+            }
             T::TerminalStrips => {
                 let can_add = self.cmd_enabled(Cmd::NewTerminalStrip);
                 let sections = self.sections();
