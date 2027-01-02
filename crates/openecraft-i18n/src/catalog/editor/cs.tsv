@@ -1763,8 +1763,8 @@ List only these pages	Zobrazit v seznamu jen tyto stránky
 List projects	Vypsat projekty
 Listening on {}	Naslouchá na {}
 Lists and turns only the pages of a working section; the page open is always listed	Zobrazuje a listuje jen stránky pracovní sekce; otevřená stránka je v seznamu vždy
-Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Zobrazí texty všech funkcí vybraného přístroje na stránkách a přenese jeden na ostatní
 Lists only the pages of a working section	Zobrazuje jen stránky pracovní sekce
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Zobrazí texty všech funkcí vybraného přístroje na stránkách a přenese jeden na ostatní
 Live	Pod napětím
 Load WASM plugin…	Načíst plugin WASM…
 Load losses	Ztráty nakrátko

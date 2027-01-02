@@ -1714,8 +1714,8 @@ List only these pages	仅列出这些页
 List projects	列出项目
 Listening on {}	运行于 {}
 Lists and turns only the pages of a working section; the page open is always listed	仅列出并翻阅工作部分的页；打开的页始终列出
-Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	列出所选设备在页面上所有功能的功能文本，并可将其中一个应用到其他功能
 Lists only the pages of a working section	仅列出工作部分的页
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	列出所选设备在页面上所有功能的功能文本，并可将其中一个应用到其他功能
 Live	带电
 Load WASM plugin…	加载 WASM 插件…
 Load losses	负载损耗

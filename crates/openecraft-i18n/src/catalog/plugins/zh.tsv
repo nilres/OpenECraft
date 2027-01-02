@@ -527,8 +527,8 @@ Give a macro or the name of one the project has	请给出宏，或项目中某�
 Give connections, pages or devices, not several of them	请指定连接、页面或设备之一，不要同时指定多个
 Give either a page or a building and a level	请指定一个页，或一个建筑和一个楼层
 Give either before or steps	请指定 before 或 steps 之一
-Give either text or texts	请提供 text 或 texts 之一
 Give either ids or pages: a macro of several pages holds them whole	请指定 ids 或 pages：多页宏包含完整的页
+Give either text or texts	请提供 text 或 texts 之一
 Give either view or definition	请指定 view 或 definition 之一
 Give items to add or to release	请指定要添加或移出的元素
 Give only one of {}	仅提供 {} 中的一个

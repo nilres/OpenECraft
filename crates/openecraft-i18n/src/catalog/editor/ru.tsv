@@ -1762,8 +1762,8 @@ List only these pages	Показать в списке только эти ли�
 List projects	Список проектов
 Listening on {}	Прослушивание {}
 Lists and turns only the pages of a working section; the page open is always listed	Показывает и листает только листы рабочего раздела; открытый лист всегда в списке
-Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Показывает тексты всех функций выбранного устройства на листах и переносит один на остальные
 Lists only the pages of a working section	Показывает только листы рабочего раздела
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Показывает тексты всех функций выбранного устройства на листах и переносит один на остальные
 Live	Под напряжением
 Load WASM plugin…	Загрузить плагин WASM…
 Load losses	Потери короткого замыкания

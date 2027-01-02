@@ -1765,8 +1765,8 @@ List only these pages	Csak ezek az oldalak a listában
 List projects	Projektek listázása
 Listening on {}	Figyel: {}
 Lists and turns only the pages of a working section; the page open is always listed	Csak egy munkaszakasz oldalait listázza és lapozza; a megnyitott oldal mindig szerepel a listában
-Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Felsorolja a kijelölt készülék oldalakon lévő összes funkciójának szövegét, és egyet átvisz a többire
 Lists only the pages of a working section	Csak egy munkaszakasz oldalait listázza
+Lists the function texts of all functions of the selected device on the pages, and carries one over to the others	Felsorolja a kijelölt készülék oldalakon lévő összes funkciójának szövegét, és egyet átvisz a többire
 Live	Feszültség alatt
 Load WASM plugin…	WASM-bővítmény betöltése…
 Load losses	Rövidzárási veszteségek

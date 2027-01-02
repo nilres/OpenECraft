@@ -527,8 +527,8 @@ Give a macro or the name of one the project has	マクロ、またはプロジ�
 Give connections, pages or devices, not several of them	接続、ページ、機器のいずれか 1 つを指定してください
 Give either a page or a building and a level	ページ、または建物とレベルのどちらかを指定してください
 Give either before or steps	before か steps のどちらかを指定してください
-Give either text or texts	text と texts のどちらか一方を指定してください
 Give either ids or pages: a macro of several pages holds them whole	ids または pages のいずれかを指定してください。複数ページのマクロはページ全体を含みます
+Give either text or texts	text と texts のどちらか一方を指定してください
 Give either view or definition	view または definition のどちらか一方を指定してください
 Give items to add or to release	追加または解除するアイテムを指定してください
 Give only one of {}	{} のうち 1 つだけを指定してください
