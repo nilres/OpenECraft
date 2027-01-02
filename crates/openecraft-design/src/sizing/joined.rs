@@ -14,6 +14,8 @@ pub(super) struct Joined<'a> {
     /// The cable each wire names, and the cables with a drawn or assigned connection.
     named: HashMap<(usize, u64), &'a str>,
     drawn: HashSet<&'a str>,
+    /// The points of the terminal at each point of a piece of it, and the other way round.
+    pieces: HashMap<PinRef, Vec<PinRef>>,
 }
 
 impl<'a> Joined<'a> {
@@ -30,7 +32,7 @@ impl<'a> Joined<'a> {
         let named: HashMap<(usize, u64), &str> = wires.filter(|(_, w)| !w.cable.is_empty()).map(|(pi, w)| ((pi, w.id), w.cable.as_str())).collect();
         let rows = prj.cables.iter().filter(|c| c.core_rows.iter().any(|r| r.connection.is_some())).map(|c| c.tag.as_str());
         let drawn = named.values().copied().chain(rows).collect();
-        Joined { prj, ends, named, drawn }
+        Joined { prj, ends, named, drawn, pieces: join_pieces(prj) }
     }
 
     /// The drawing does not tell which connections the cable has (`on`: those it is taken to
@@ -55,4 +57,30 @@ impl<'a> Joined<'a> {
     pub fn next(&self, p: PinRef) -> &[PinRef] {
         self.ends.get(&p).map_or(&[], |v| v)
     }
+
+    /// The points of the pieces of the distributed terminal `p` is a point of, or those of the terminal of a piece.
+    pub fn pieces(&self, p: PinRef) -> &[PinRef] {
+        self.pieces.get(&p).map_or(&[], |v| v)
+    }
+}
+
+/// The points of terminals and their pieces that are one: as the netlist joins them, which keeps the pieces apart where
+/// the sides of the terminals are.
+fn join_pieces(prj: &Project) -> HashMap<PinRef, Vec<PinRef>> {
+    let mut out: HashMap<PinRef, Vec<PinRef>> = HashMap::new();
+    let pieces = prj.pieces();
+    if pieces.is_empty() {
+        return out;
+    }
+    for (page, sym, s) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)).flat_map(|(pi, p)| p.symbols.iter().enumerate().map(move |(si, s)| (pi, si, s))) {
+        for &(piece_page, piece) in pieces.get(&s.id).into_iter().flatten() {
+            for pin in 0..prj.pages[piece_page].symbols[piece].pins.len() {
+                let Some(last) = s.pins.len().checked_sub(1) else { continue };
+                let (own, there) = (PinRef { page, sym, pin: pin.min(last) }, PinRef { page: piece_page, sym: piece, pin });
+                out.entry(own).or_default().push(there);
+                out.entry(there).or_default().push(own);
+            }
+        }
+    }
+    out
 }

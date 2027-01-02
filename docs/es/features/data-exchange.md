@@ -311,6 +311,44 @@ Una puerta o pared dibujada hasta a un milímetro de su pared se coloca sobre el
 diálogo de la importación dice cuántas hojas son planos y cuántas salas, puertas y
 aparatos contiene cada una.
 
+## Proyectos de otros programas CAD
+
+Los proyectos de estos programas se abren como proyectos propios: *Archivo › Importar ›
+Importar proyecto de otro programa…*, *Archivo › Abrir* o `import_project` en la línea de
+comandos. El archivo se lee directamente; no se necesita el otro programa.
+
+| Programa | Archivos |
+| --- | --- |
+| EPLAN Electric P8 | copia de seguridad del proyecto (`.zw1`), archivo de exportación (`.epdz`), exportación AutomationML (`.aml`), exportación del proyecto con sus bibliotecas de símbolos (`.epj` y las carpetas `.sdb` en un archivo ZIP) |
+| WSCAD | copia de seguridad del proyecto (`.wsPRAX`), carpeta del proyecto (archivo ZIP), una sola página como dibujo (`.wsELD`, `.wsCBD` y otros) |
+| AutoCAD Electrical | el archivo de proyecto con sus dibujos (`.wdp` y `.dwg` en un archivo ZIP) |
+| SEE Electrical | proyecto (`.sep`) |
+| sPlan 8 | dibujo (`.spl8`) |
+| QElectroTech | proyecto (`.qet`, `.qetz`), elemento (`.elmt`), varios elementos (archivo ZIP) |
+| KiCad | esquema (`.kicad_sch`), la carpeta del proyecto con todas sus hojas (archivo ZIP) |
+| FluidSIM | circuito (`.circ`), varios circuitos de una instalación (archivo ZIP) |
+| TIA Portal | tablas de variables PLC (`.xlsx`, `.xml`) y bloques en KOP y FUP (`.xml`), un archivo o un archivo ZIP |
+
+Las páginas llegan con sus símbolos, hilos, potenciales, puntos de interrupción, bornes,
+cables, direcciones PLC y artículos, en la medida en que el archivo los contiene. Los
+símbolos que el programa no tiene pasan a ser símbolos del proyecto con el dibujo del
+origen.
+
+**Qué está conectado.** Una conexión viene de lo que dice el archivo: de su lista de
+conexiones si la tiene, si no, del dibujo según las reglas del programa del que procede.
+Si con eso queda abierto, no se une nada, y el mensaje tras la importación lo dice: un hilo
+que falta se ve, uno falso no. El mensaje nombra todo lo que el proyecto no contiene como
+el origen, con los lugares: lo que falta, lo que es solo dibujo, lo que no estaba claro.
+`openecraft-cli import_project` escribe la misma lista.
+
+**TIA Portal.** Las variables y los bloques pasan a ser el programa PLC del proyecto. El
+mensaje nombra los segmentos que el programa no puede contener.
+
+```bash
+openecraft-cli -p plant.oec import_project --path backup.zw1
+openecraft-cli -p board.oec import_project --path kicad-project.zip
+```
+
 ## Proyectos de una exportación de EPLAN
 
 Una exportación de proyecto de EPLAN (`.epj`, el formato PXF, raíz de tipo `Project`) se abre

@@ -21,6 +21,7 @@ const EDITOR_CRATES: &[&str] = &["session", "shell", "canvas", "assistant", "cod
 /// that hold its checks, reports and formats.
 const CORE_CRATES: &[&str] = &[
     "core", "analysis", "base", "formats", "view", "scan", "model", "design", "epr", "epj", "dxf", "dwg", "pdf", "visio", "kicad", "aml", "freecad", "harness-formats", "integration", "git",
+    "import", "eplan", "wscad", "splan", "see", "acade", "qet", "tia", "fluidsim",
 ];
 
 /// The crates of the parts database and its servers, and the small crates they and the
@@ -167,8 +168,8 @@ fn literal_after(src: &str, from: usize) -> Option<(&str, usize)> {
     Some((&rest[start + 1..end], from + end + 1))
 }
 
-/// All texts passed to `tr("…")`, `tr_fmt!("…"`, `tr_const!("…")` and the templates of
-/// `issue!(severity, target, "…")`.
+/// All texts passed to `tr("…")`, `tr_fmt!("…"`, `tr_const!("…")`, the templates of
+/// `issue!(severity, target, "…")` and the losses of an import (`LossKind::Note, "…"`).
 pub fn texts_in_source(src: &str) -> Vec<String> {
     let mut out = Vec::new();
     // the template of an issue follows the severity and the target
@@ -176,6 +177,14 @@ pub fn texts_in_source(src: &str) -> Vec<String> {
     while let Some(i) = src[at..].find("issue!(") {
         at += i + "issue!(".len();
         if let Some((text, _)) = literal_after(src, at) {
+            out.push(unescape(text));
+        }
+    }
+    // what an importer reports is translated where it is shown: `LossKind::Missing, "…"`
+    for (i, _) in src.match_indices("LossKind::") {
+        let rest = src[i + "LossKind::".len()..].trim_start_matches(|c: char| c.is_ascii_alphanumeric());
+        let rest = rest.strip_prefix(", ").map(|r| r.strip_prefix("text: ").unwrap_or(r)).unwrap_or_default();
+        if let Some((text, _)) = rest.starts_with('"').then(|| literal_after(rest, 0)).flatten() {
             out.push(unescape(text));
         }
     }
