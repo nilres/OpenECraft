@@ -173,7 +173,7 @@ pub(crate) fn settle(prj: &mut Project, strip: &str) {
     };
     let off: Vec<Terminal> = list.iter().filter(inside).cloned().collect();
     for t in &off {
-        symbol_of_mut(prj, t).area_start = false;
+        super::symbol_of_mut(prj, t).area_start = false;
     }
 }
 
