@@ -49,6 +49,7 @@ A luminaire turns in steps of 90°	Bir armatür 90° adımlarla döner
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Bir birleştirme, rebase veya cherry-pick sürüyor: önce iptal edin (git merge --abort, git rebase --abort veya git cherry-pick --abort), sonra resolve_client_clash çalıştırın
 A name expected at the end of the program	Programın sonunda bir ad bekleniyor
 A name expected instead of {}	{} yerine bir ad bekleniyor
+A number for every level	Her kat için bir numara
 A page named {} already exists	{} adlı bir sayfa zaten var
 A page needs a name	Bir sayfanın adı olmalı
 A page of the PDF file has no size or is too large	PDF dosyasının bir sayfasının boyutu yok veya çok büyük
@@ -161,7 +162,6 @@ Approvals	Tip onayları
 Approved by	Onaylayan
 Areas filled with a colour of their own are filled in the colour of their line.	Kendi rengiyle doldurulmuş alanlar çizgilerinin rengiyle doldurulur.
 Arms {} and {}	Kollar {} ve {}
-As drawn	Çizildiği gibi
 Asset number	Demirbaş numarası
 Assumed	Varsayım
 Author of the last revision	Son revizyonun yazarı
@@ -250,6 +250,7 @@ Buzzer	Buzzer
 Buzzer BZ (JIS)	Buzzer BZ (JIS)
 By cross-section (thickest first)	Kesite göre (önce en kalın)
 By device	Cihaza göre
+By external cables	Dış kablolara göre
 By position (top left first)	Konuma göre (önce sol üst)
 By wire number	Tel numarasına göre
 CH (Switzerland)	CH (İsviçre)
@@ -1006,6 +1007,7 @@ In engineering	Projelendiriliyor
 In production	Üretimde
 In the ceiling, along the walls	Tavanda, duvarlar boyunca
 In the floor, along the walls	Zeminde, duvarlar boyunca
+In the order shown	Gösterilen sırayla
 Inches, decimal	İnç, ondalık
 Inches, fractions	İnç, kesirli
 Incoming supply	Besleme girişi
@@ -1095,6 +1097,7 @@ Junction box with terminals	Klemensli buat
 Junction box with terminals three-phase	Üç fazlı klemensli buat
 Keep a backup of a project file when it is saved	Kaydederken proje dosyasının yedeğini sakla
 Keep free	Boş tut
+Keep the letters, renew the number	Harfleri koru, numarayı yenile
 Kelvin	Kelvin
 Key switch NC	Anahtarlı şalter NK
 Key switch NC, latching	Anahtarlı şalter NK, kalıcı
@@ -1135,6 +1138,9 @@ Lead time (days)	Teslim süresi (gün)
 Leakage current	Kaçak akım
 Leakage line	Kaçak hattı
 Least height of the texts on the pages	Sayfalardaki metinlerin alt sınır yüksekliği
+Leave out	Dışarıda bırak
+Leave these designations	Bu tanımları bırak
+Leave, but count	Bırak ama say
 Left door leaf	Sol kapı kanadı
 Left door leaf (front view)	Sol kapı kanadı (ön görünüm)
 Left side panel	Sol yan panel
@@ -1147,6 +1153,7 @@ Letter codes of the project	Projenin harf kodları
 Letter landscape	Letter yatay
 Letters (A, B, C)	Harfler (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	IEC 81346 öncesi harfler: -K1 röle ve kontaktör, -H1 sinyal lambası, -V1 diyot, -Y1 solenoid valf
+Level by level	Kat kat
 Level sensor	Seviye sensörü
 Level switch	Seviye şalteri
 Library items of the master library could not be put back: their former contents are in {}	Ana kitaplığın öğeleri geri konulamadı: önceki içerikleri {} içinde
@@ -1476,6 +1483,7 @@ Nothing was sent: another program changed {} in the master library meanwhile. Tr
 Nothing was sent: {} cannot be written ({})	Hiçbir şey gönderilmedi: {} yazılamıyor ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Hiçbir şey gönderilmedi: {} şu anda bu ana kütüphaneye kütüphane öğeleri gönderiyor ({}). Birazdan yeniden deneyin
 Nothing would be left in the macro box of {}: remove the box instead	{} makro kutusunda hiçbir şey kalmazdı: bunun yerine kutuyu kaldırın
+Number like the others	Diğerleri gibi numaralandır
 Number of NC contacts	NK kontak sayısı
 Number of NO contacts	NA kontak sayısı
 Number of auxiliary functions	Yardımcı işlev sayısı
@@ -1494,6 +1502,7 @@ Number of sheets	Pafta sayısı
 Number of switch positions	Şalter konumu sayısı
 Number of symbols	Sembol sayısı
 Number of undo steps	Geri alma adımı sayısı
+Numbering schemes of terminals and pins	Klemenslerin ve pinlerin numaralandırma şemaları
 Numbering schemes of the library items	Kütüphane öğelerinin numaralandırma şemaları
 Numbers (1, 2, 3)	Sayılar (1, 2, 3)
 OK, Not OK or Not applicable	OK, Not OK veya Uygulanamaz
@@ -1507,7 +1516,9 @@ Ohm	Ohm
 Ohmmeter	Ohmmetre
 Oil resistant	Yağa dayanıklı
 On another computer, not looked at	Başka bir bilgisayarda, bakılmadı
+One number per block	Blok başına bir numara
 One number per connection (shared by its wires)	Bağlantı başına bir numara (tellerinde ortak)
+One number per designation	Tanım başına bir numara
 One number per wire (between two connection points)	Tel başına bir numara (iki bağlantı noktası arasında)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	+24V / 0V potansiyelleri, butonlar, bir seçici anahtar, lambalar ve bir sigorta içeren tek şema sayfası; parçalar ve malzeme listesi.
 One schematic page, the potentials of IEC 60204-1	Tek şema sayfası, IEC 60204-1 potansiyelleri
@@ -1632,6 +1643,7 @@ Pack to the left	Sola yanaştır
 Pack to the right	Sağa yanaştır
 Pack upwards	Yukarı doğru yanaştır
 Page / column (3.4.1)	Sayfa / sütun (3.4.1)
+Page by page	Sayfa sayfa
 Page designation	Sayfa tanımı
 Page designation (=A1+CAB1&EFS)	Sayfa tanımı (=A1+CAB1&EFS)
 Page list	Sayfa listesi
@@ -1937,6 +1949,7 @@ Released pages cannot be deleted	Yayımlanmış sayfalar silinemez
 Remote I/O	Uzak I/O
 Remote I/O {} has no controller	Uzak I/O {} için kontrolör yok
 Reopen the last project at start	Başlangıçta son projeyi yeniden aç
+Replace by the number	Numarayla değiştir
 Replace needs the text to find	Değiştirme için aranacak metin gerekli
 Replacement part number	Yedek parça numarası
 Replacement table {} comes from standard {}, further down the list than {}	Değiştirme tablosu {0}, listede {2} standardından daha aşağıdaki {1} standardından geliyor
@@ -2495,6 +2508,7 @@ The number of the simulation step is too large: {}	Simülasyon adımının sayı
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Revizyon dizini için seçilen numaralandırma şeması artık projenin hiçbir standardında yok ve geçerli değil: başka birini seçin veya dosyasını geri yükleyin
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	{0} türünün numaralandırma şeması, listede {2} standardından daha aşağıdaki {1} standardından geliyor
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	{} türünün numaralandırma şeması {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
+The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	{} numaralandırma şeması {} standardından geliyor: projenin kendi şemasını değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The operation journal cannot be written ({}): {}	İşlem günlüğü yazılamıyor ({}): {}
 The operation journal stopped: its lines are not written	İşlem günlüğü durdu: satırları yazılmıyor
 The option needs a name	Seçenek için bir ad gerekli
@@ -2521,6 +2535,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Çizim çerçevesi {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Çizim stili tablosu {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The position numbers would go beyond {}: choose a smaller start or step	Pozisyon numaraları {} değerini aşardı: daha küçük bir başlangıç veya adım seçin
+The prefix and the suffix cannot contain @, ? or a comma	Ön ek ve son ek @, ? veya virgül içeremez
 The program name is longer than {} characters	Program adı {} karakterden uzun
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	{} program adı, ilk programın adı gibi bir numara değil: sonuna rakam ayarlayın (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	{} program adı kullanılıyor, ayrılmış veya çok uzun: programın adı {}
@@ -2581,6 +2596,7 @@ The separator of join stays its first argument	join ayırıcısı ilk bağımsı
 The sides of the outline cross or touch each other	Dış hattın kenarları kesişiyor veya birbirine değiyor
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simülasyon {} s anında {} adımında durdu: devrenin ve PLC programının hesaplayacağı çok fazla şey var. Daha kısa bekleyin veya PLC'ye daha uzun bir çevrim verin
 The slanted walls of {} rooms: they got corners at right angles	{} odanın eğik duvarları: dik açılı köşeler aldılar
+The start is 0 to {}, the step 1 to {}	Başlangıç 0 ile {} arasında, adım 1 ile {} arasındadır
 The subproject needs a name	Alt proje için bir ad gerekli
 The symbol connects the shield of a cable, and no cable is chosen for it or the shield was removed. Fix: choose the cable and its shield in the properties of the symbol, or delete the symbol.	Sembol bir kablonun ekranını bağlar, ancak kablo seçilmemiş veya ekran kaldırılmış. Çözüm: sembolün özelliklerinde kabloyu ve ekranını seçin ya da sembolü silin.
 The symbol has no connection points.	Sembolün bağlantı noktası yok.
@@ -3114,6 +3130,7 @@ yellow	sarı
 {} is not a connection point, e.g. -K1:13	{} bir bağlantı noktası değil, ör. -K1:13
 {} is not a name	{} bir ad değil
 {} is not a property of {}	{0}, {1} öğesinin bir özelliği değil
+{} is not a terminal part	{} bir klemens parçası değil
 {} is not a time	{} bir süre değil
 {} is not a variable for whole numbers	{} bir tam sayı değişkeni değil
 {} is not an approver of this project	{} bu projenin onaylayıcısı değil

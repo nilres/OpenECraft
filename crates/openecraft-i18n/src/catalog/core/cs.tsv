@@ -49,6 +49,7 @@ A luminaire turns in steps of 90°	Svítidlo se otáčí po krocích 90°
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Probíhá sloučení, rebase nebo cherry-pick: nejprve jej přerušte (git merge --abort, git rebase --abort nebo git cherry-pick --abort), pak spusťte resolve_client_clash
 A name expected at the end of the program	Na konci programu se očekává název
 A name expected instead of {}	Místo {} se očekává název
+A number for every level	Číslo pro každé patro
 A page named {} already exists	Stránka s názvem {} již existuje
 A page needs a name	Stránka musí mít název
 A page of the PDF file has no size or is too large	Stránka souboru PDF nemá žádnou velikost nebo je příliš velká
@@ -161,7 +162,6 @@ Approvals	Certifikace
 Approved by	Schválil
 Areas filled with a colour of their own are filled in the colour of their line.	Plochy vyplněné vlastní barvou se vyplní barvou své čáry.
 Arms {} and {}	Ramena {} a {}
-As drawn	Jak nakresleno
 Assemblies that contain themselves	Sestavy, které obsahují samy sebe
 Asset number	Inventární číslo
 Assumed	Předpokládáno
@@ -251,6 +251,7 @@ Buzzer	Bzučák
 Buzzer BZ (JIS)	Bzučák BZ (JIS)
 By cross-section (thickest first)	Podle průřezu (nejsilnější první)
 By device	Podle přístroje
+By external cables	Podle externích kabelů
 By position (top left first)	Podle polohy (nejdříve vlevo nahoře)
 By wire number	Podle čísla vodiče
 CH (Switzerland)	CH (Švýcarsko)
@@ -1003,6 +1004,7 @@ In engineering	V projektování
 In production	Ve výrobě
 In the ceiling, along the walls	Ve stropě, podél stěn
 In the floor, along the walls	V podlaze, podél stěn
+In the order shown	V zobrazeném pořadí
 Inches, decimal	Palce, desetinné
 Inches, fractions	Palce, zlomky
 Incoming supply	Napájecí přívod
@@ -1092,6 +1094,7 @@ Junction box with terminals	Odbočná krabice se svorkami
 Junction box with terminals three-phase	Odbočná krabice se svorkami třífázová
 Keep a backup of a project file when it is saved	Při uložení ponechat zálohu souboru projektu
 Keep free	Ponechat volné
+Keep the letters, renew the number	Ponechat písmena, obnovit číslo
 Kelvin	Kelvin
 Key switch NC	Spínač na klíč, rozpínací
 Key switch NC, latching	Spínač na klíč, rozpínací, s aretací
@@ -1132,6 +1135,9 @@ Lead time (days)	Dodací lhůta (dny)
 Leakage current	Unikající proud
 Leakage line	Vedení prosakujícího oleje
 Least height of the texts on the pages	Nejmenší výška textů na stránkách
+Leave out	Vynechat
+Leave these designations	Ponechat tato označení
+Leave, but count	Ponechat, ale započítat
 Left door leaf	Levé křídlo dveří
 Left door leaf (front view)	Levé křídlo dveří (čelní pohled)
 Left side panel	Levá boční stěna
@@ -1144,6 +1150,7 @@ Letter codes of the project	Písmenné kódy projektu
 Letter landscape	Letter na šířku
 Letters (A, B, C)	Písmena (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Písmena před IEC 81346: -K1 relé a stykač, -H1 signálka, -V1 dioda, -Y1 elektromagnetický ventil
+Level by level	Patro po patru
 Level sensor	Snímač hladiny
 Level switch	Hladinový spínač
 Library items of the master library could not be put back: their former contents are in {}	Položky hlavní knihovny nebylo možné vrátit zpět: jejich dřívější obsah je v {}
@@ -1473,6 +1480,7 @@ Nothing was sent: another program changed {} in the master library meanwhile. Tr
 Nothing was sent: {} cannot be written ({})	Nic nebylo odesláno: nelze zapsat {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Nic nebylo odesláno: {} právě odesílá položky do této hlavní knihovny ({}). Zkuste to za chvíli znovu
 Nothing would be left in the macro box of {}: remove the box instead	V rámečku makra {} by nic nezůstalo: místo toho rámeček odeberte
+Number like the others	Číslovat jako ostatní
 Number of NC contacts	Počet rozpínacích kontaktů
 Number of NO contacts	Počet spínacích kontaktů
 Number of auxiliary functions	Počet pomocných funkcí
@@ -1491,6 +1499,7 @@ Number of sheets	Počet listů
 Number of switch positions	Počet spínacích poloh
 Number of symbols	Počet symbolů
 Number of undo steps	Počet kroků zpět
+Numbering schemes of terminals and pins	Schémata číslování svorek a pinů
 Numbering schemes of the library items	Schémata číslování položek knihovny
 Numbers (1, 2, 3)	Čísla (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nevyhovuje nebo Nehodí se
@@ -1504,7 +1513,9 @@ Ohm	Ohm
 Ohmmeter	Ohmmetr
 Oil resistant	Odolný proti oleji
 On another computer, not looked at	Na jiném počítači, nezkoumáno
+One number per block	Jedno číslo na blok
 One number per connection (shared by its wires)	Jedno číslo na spojení (společné pro jeho vodiče)
+One number per designation	Jedno číslo na označení
 One number per wire (between two connection points)	Jedno číslo na vodič (mezi dvěma přípojnými body)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Jedna stránka schématu s potenciály +24V / 0V, tlačítky, přepínačem, kontrolkami a pojistkou; díly a kusovník.
 One schematic page, the potentials of IEC 60204-1	Jedna stránka schématu, potenciály podle IEC 60204-1
@@ -1626,6 +1637,7 @@ Pack to the left	Srazit doleva
 Pack to the right	Srazit doprava
 Pack upwards	Srazit nahoru
 Page / column (3.4.1)	Stránka / sloupec (3.4.1)
+Page by page	Stránka po stránce
 Page designation	Označení stránky
 Page designation (=A1+CAB1&EFS)	Označení stránky (=A1+CAB1&EFS)
 Page list	Seznam stránek
@@ -1932,6 +1944,7 @@ Released pages cannot be deleted	Uvolněné stránky nelze odstranit
 Remote I/O	Decentrální periferie
 Remote I/O {} has no controller	Decentrální periferie {} nemá řídicí systém
 Reopen the last project at start	Při spuštění znovu otevřít poslední projekt
+Replace by the number	Nahradit číslem
 Replace needs the text to find	Nahrazení potřebuje hledaný text
 Replacement part number	Číslo náhradního artiklu
 Replacement table {} comes from standard {}, further down the list than {}	Tabulka náhrad {} pochází z normy {}, níže v seznamu než {}
@@ -2487,6 +2500,7 @@ The number of the simulation step is too large: {}	Číslo v kroku simulace je p
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Schéma číslování zvolené pro index revize už není v žádné normě projektu a neplatí: zvolte jiné, nebo obnovte jeho soubor
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Schéma číslování druhu {} pochází z normy {}, níže v seznamu než {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schéma číslování druhu {} pochází z normy {}: chcete-li změnit schéma projektu, odeberte je z normy nebo odeberte normu ze seznamu
+The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schéma číslování {} pochází z normy {}: chcete-li změnit schéma projektu, odeberte ho z normy nebo vyřaďte normu ze seznamu
 The operation journal cannot be written ({}): {}	Deník operací nelze zapsat ({}): {}
 The operation journal stopped: its lines are not written	Deník operací se zastavil: jeho řádky se nezapisují
 The option needs a name	Volba potřebuje název
@@ -2513,6 +2527,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Rámeček výkresu {} pochází z normy {}: chcete-li změnit rámeček projektu, odeberte jej z normy nebo odeberte normu ze seznamu
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabulka stylů tisku pochází z normy {}: chcete-li změnit tabulku projektu, odeberte ji z normy nebo odeberte normu ze seznamu
 The position numbers would go beyond {}: choose a smaller start or step	Čísla pozic by překročila {}: zvolte menší začátek nebo krok
+The prefix and the suffix cannot contain @, ? or a comma	Předpona ani přípona nesmí obsahovat @, ? ani čárku
 The program name is longer than {} characters	Název programu je delší než {} znaků
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Název programu {} není číslo jako název prvního programu: nastavte jako jeho konec číslice (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Název programu {} je obsazený, vyhrazený nebo příliš dlouhý: program se jmenuje {}
@@ -2573,6 +2588,7 @@ The separator of join stays its first argument	Oddělovač funkce join zůstáv�
 The sides of the outline cross or touch each other	Strany obrysu se kříží nebo dotýkají
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simulace se zastavila v čase {} s v kroku {}: obvod a program PLC mají příliš mnoho k výpočtu. Čekejte kratší dobu nebo dejte PLC delší cyklus
 The slanted walls of {} rooms: they got corners at right angles	Šikmé stěny místností (počet: {}): dostaly pravoúhlé rohy
+The start is 0 to {}, the step 1 to {}	Počáteční hodnota je 0 až {}, krok 1 až {}
 The subproject needs a name	Podprojekt potřebuje název
 The symbol connects the shield of a cable, and no cable is chosen for it or the shield was removed. Fix: choose the cable and its shield in the properties of the symbol, or delete the symbol.	Symbol připojuje stínění kabelu, ale není pro něj vybrán kabel nebo bylo stínění odstraněno. Náprava: vyberte kabel a jeho stínění ve vlastnostech symbolu, nebo symbol smažte.
 The symbol has no connection points.	Symbol nemá žádné přípojné body.
@@ -3102,6 +3118,7 @@ yellow	žlutá
 {} is not a connection point, e.g. -K1:13	{} není přípojný bod, např. -K1:13
 {} is not a name	{} není název
 {} is not a property of {}	{} není vlastností {}
+{} is not a terminal part	{} není artikl svorky
 {} is not a time	{} není čas
 {} is not a variable for whole numbers	{} není proměnná pro celá čísla
 {} is not an approver of this project	{} není schvalovatelem tohoto projektu

@@ -49,6 +49,7 @@ A luminaire turns in steps of 90°	Een armatuur draait in stappen van 90°
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Er is een merge, rebase of cherry-pick bezig: breek die eerst af (git merge --abort, git rebase --abort of git cherry-pick --abort) en voer dan resolve_client_clash uit
 A name expected at the end of the program	Aan het einde van het programma wordt een naam verwacht
 A name expected instead of {}	In plaats van {} wordt een naam verwacht
+A number for every level	Een nummer voor elke etage
 A page named {} already exists	Er bestaat al een pagina met de naam {}
 A page needs a name	Een pagina heeft een naam nodig
 A page of the PDF file has no size or is too large	Een pagina van het PDF-bestand heeft geen afmetingen of is te groot
@@ -162,7 +163,6 @@ Approvals	Keuringen
 Approved by	Goedgekeurd door
 Areas filled with a colour of their own are filled in the colour of their line.	Vlakken met een eigen vulkleur worden gevuld in de kleur van hun lijn.
 Arms {} and {}	Armen {} en {}
-As drawn	Zoals getekend
 Assemblies that contain themselves	Samenstellingen die zichzelf bevatten
 Asset number	Assetnummer
 Assumed	Aangenomen
@@ -252,6 +252,7 @@ Buzzer	Zoemer
 Buzzer BZ (JIS)	Zoemer BZ (JIS)
 By cross-section (thickest first)	Per doorsnede (dikste eerst)
 By device	Per apparaat
+By external cables	Op externe kabels
 By position (top left first)	Per positie (linksboven eerst)
 By wire number	Per draadnummer
 CH (Switzerland)	CH (Zwitserland)
@@ -1004,6 +1005,7 @@ In engineering	In engineering
 In production	In productie
 In the ceiling, along the walls	In het plafond, langs de wanden
 In the floor, along the walls	In de vloer, langs de wanden
+In the order shown	In de getoonde volgorde
 Inches, decimal	Inch, decimaal
 Inches, fractions	Inch, breuken
 Incoming supply	Voeding
@@ -1093,6 +1095,7 @@ Junction box with terminals	Aftakdoos met klemmen
 Junction box with terminals three-phase	Aftakdoos met klemmen driefasig
 Keep a backup of a project file when it is saved	Een back-up van een projectbestand bewaren bij het opslaan
 Keep free	Vrijhouden
+Keep the letters, renew the number	Letters behouden, nummer vernieuwen
 Kelvin	Kelvin
 Key switch NC	Sleutelschakelaar verbreekcontact
 Key switch NC, latching	Sleutelschakelaar verbreekcontact, vergrendelend
@@ -1133,6 +1136,9 @@ Lead time (days)	Levertijd (dagen)
 Leakage current	Lekstroom
 Leakage line	Lekolieleiding
 Least height of the texts on the pages	Kleinste hoogte van de teksten op de pagina's
+Leave out	Weglaten
+Leave these designations	Deze benamingen laten staan
+Leave, but count	Laten staan, maar meetellen
 Left door leaf	Linkerdeurvleugel
 Left door leaf (front view)	Linkerdeurvleugel (vooraanzicht)
 Left out, as they are links to a folder, to nothing or to a file that is not the project's: {}	Weggelaten, omdat het koppelingen zijn naar een map, naar niets of naar een bestand dat niet bij het project hoort: {}
@@ -1146,6 +1152,7 @@ Letter codes of the project	Lettercodes van het project
 Letter landscape	Letter liggend
 Letters (A, B, C)	Letters (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Letters van vóór IEC 81346: -K1 relais en magneetschakelaar, -H1 signaallamp, -V1 diode, -Y1 magneetventiel
+Level by level	Etage voor etage
 Level sensor	Niveausensor
 Level switch	Niveauschakelaar
 Library items of the master library could not be put back: their former contents are in {}	Items van de hoofdbibliotheek konden niet worden teruggezet: hun eerdere inhoud staat in {}
@@ -1478,6 +1485,7 @@ Nothing was sent: another program changed {} in the master library meanwhile. Tr
 Nothing was sent: {} cannot be written ({})	Er is niets verzonden: kan {} niet schrijven ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Er is niets verzonden: {} verzendt op dit moment bibliotheekitems naar deze hoofdbibliotheek ({}). Probeer het zo weer
 Nothing would be left in the macro box of {}: remove the box instead	Er zou niets overblijven in het macrokader van {}: verwijder in plaats daarvan het kader
+Number like the others	Nummeren zoals de andere
 Number of NC contacts	Aantal verbreekcontacten
 Number of NO contacts	Aantal maakcontacten
 Number of auxiliary functions	Aantal hulpfuncties
@@ -1496,6 +1504,7 @@ Number of sheets	Aantal bladen
 Number of switch positions	Aantal schakelstanden
 Number of symbols	Aantal symbolen
 Number of undo steps	Aantal stappen ongedaan maken
+Numbering schemes of terminals and pins	Nummeringsschema's van klemmen en pennen
 Numbering schemes of the library items	Nummeringsschema's van de bibliotheekitems
 Numbers (1, 2, 3)	Cijfers (1, 2, 3)
 OK, Not OK or Not applicable	OK, Niet OK of Niet van toepassing
@@ -1509,7 +1518,9 @@ Ohm	Ohm
 Ohmmeter	Ohmmeter
 Oil resistant	Oliebestendig
 On another computer, not looked at	Op een andere computer, niet bekeken
+One number per block	Eén nummer per blok
 One number per connection (shared by its wires)	Eén nummer per verbinding (gedeeld door haar draden)
+One number per designation	Eén nummer per benaming
 One number per wire (between two connection points)	Eén nummer per draad (tussen twee aansluitpunten)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Eén schemapagina met de potentialen +24V / 0V, drukknoppen, een keuzeschakelaar, signaallampen en een zekering; artikelen en stuklijst.
 One schematic page, the potentials of IEC 60204-1	Eén schemapagina, de potentialen van IEC 60204-1
@@ -1631,6 +1642,7 @@ Pack to the left	Naar links aaneenschuiven
 Pack to the right	Naar rechts aaneenschuiven
 Pack upwards	Naar boven aaneenschuiven
 Page / column (3.4.1)	Pagina / kolom (3.4.1)
+Page by page	Pagina voor pagina
 Page designation	Pagina-aanduiding
 Page designation (=A1+CAB1&EFS)	Pagina-aanduiding (=A1+CAB1&EFS)
 Page list	Paginalijst
@@ -1937,6 +1949,7 @@ Released pages cannot be deleted	Vrijgegeven pagina's kunnen niet worden verwijd
 Remote I/O	Decentrale I/O
 Remote I/O {} has no controller	Decentrale I/O {} heeft geen controller
 Reopen the last project at start	Het laatste project bij het starten opnieuw openen
+Replace by the number	Vervangen door het nummer
 Replace needs the text to find	Vervangen heeft de te zoeken tekst nodig
 Replacement part number	Artikelnummer vervangend artikel
 Replacement table {} comes from standard {}, further down the list than {}	Vervangingstabel {} komt uit norm {}, verder omlaag in de lijst dan {}
@@ -2496,6 +2509,7 @@ The number of the simulation step is too large: {}	Het getal van de simulatiesta
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Het nummeringsschema dat voor de revisie-index is gekozen, staat in geen enkele norm van het project meer en geldt niet: kies een ander of herstel het bestand
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Het nummeringsschema van de soort {} komt uit norm {}, verder omlaag in de lijst dan {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het nummeringsschema van de soort {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
+The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het nummeringsschema {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The operation journal cannot be written ({}): {}	Het bewerkingsjournaal kan niet worden geschreven ({}): {}
 The operation journal stopped: its lines are not written	Het bewerkingsjournaal is gestopt: de regels ervan worden niet geschreven
 The option needs a name	De optie heeft een naam nodig
@@ -2522,6 +2536,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotkader {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De plotstijltabel komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
 The position numbers would go beyond {}: choose a smaller start or step	De positienummers zouden boven {} komen: kies een kleiner begin of een kleinere stap
+The prefix and the suffix cannot contain @, ? or a comma	Het voorvoegsel en het achtervoegsel mogen geen @, ? of komma bevatten
 The program name is longer than {} characters	De programmanaam is langer dan {} tekens
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	De programmanaam {} is geen nummer zoals die van het eerste programma: stel cijfers in als einde (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	De programmanaam {} is bezet, gereserveerd of te lang: het programma heet {}
@@ -2582,6 +2597,7 @@ The separator of join stays its first argument	Het scheidingsteken van join blij
 The sides of the outline cross or touch each other	De zijden van de contour kruisen of raken elkaar
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	De simulatie is bij {} s gestopt in de stap {}: de schakeling en het PLC-programma hebben te veel te berekenen. Wacht korter of geef de PLC een langere cyclus
 The slanted walls of {} rooms: they got corners at right angles	De schuine wanden van {} ruimtes: ze hebben rechte hoeken gekregen
+The start is 0 to {}, the step 1 to {}	De startwaarde is 0 tot {}, de stapgrootte 1 tot {}
 The subproject needs a name	Het deelproject heeft een naam nodig
 The symbol connects the shield of a cable, and no cable is chosen for it or the shield was removed. Fix: choose the cable and its shield in the properties of the symbol, or delete the symbol.	Het symbool sluit de afscherming van een kabel aan, maar er is geen kabel gekozen of de afscherming is verwijderd. Oplossing: kies de kabel en de afscherming in de eigenschappen van het symbool, of verwijder het symbool.
 The symbol has no connection points.	Het symbool heeft geen aansluitpunten.
@@ -3113,6 +3129,7 @@ yellow	geel
 {} is not a connection point, e.g. -K1:13	{} is geen aansluitpunt, bijv. -K1:13
 {} is not a name	{} is geen naam
 {} is not a property of {}	{} is geen eigenschap van {}
+{} is not a terminal part	{} is geen klemartikel
 {} is not a time	{} is geen tijd
 {} is not a variable for whole numbers	{} is geen variabele voor gehele getallen
 {} is not an approver of this project	{} is geen goedkeurder van dit project

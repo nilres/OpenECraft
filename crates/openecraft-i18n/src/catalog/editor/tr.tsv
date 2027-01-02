@@ -62,6 +62,7 @@
 3D view in new window	Yeni pencerede 3B görünüm
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = henüz şemada değil
+A ? is the place of a number not given yet	? henüz verilmemiş bir numaranın yeridir
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Açık sayfada grafik olarak bir DXF veya DWG çizimi, seçilen ölçekte
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Çizimin altında başka bir disiplinin DXF veya DWG dosyası: dosyasına bağlı, gömülü kopya olarak saklanır, köken noktasına göre yerleştirilir
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Bir WASM eklentisi dosyalara ve ağa erişmeden çalışır. plugin.json dosyasını ve modülünü içeren bir ZIP dosyasından yüklenir ve sonraki oturumlar için saklanır.
@@ -248,6 +249,7 @@ All own title blocks as library file	Kendi antetlerinin tümü kitaplık dosyas�
 All pages	Tüm sayfalar
 All pages in the simulated state (PDF)	Simüle edilen durumdaki tüm sayfalar (PDF)
 All report pages	Tüm rapor sayfaları
+All rows are numbered; mark rows to number only these.	Tüm satırlar numaralandırılır; yalnızca belirli satırları numaralandırmak için onları işaretleyin.
 All states	Tüm durumlar
 All the way down	Tamamen aşağıda
 All user symbols as library file	Kütüphane dosyası olarak tüm kullanıcı sembolleri
@@ -336,6 +338,7 @@ Assembly {}	Montaj grubu {}
 Assembly: {}	Montaj grubu: {}
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Bağlantıları ata: şemada iki cihaz arasındaki telleri seçin › Kablo demetine ata.
 Assign crossed wires	Kesişen telleri ata
+Assign numbers	Numaraları ata
 Assign page	Sayfayı ata
 Assign selection	Seçimi ata
 Assign to cable	Kabloya ata
@@ -574,6 +577,7 @@ Click on a face of the cabinet: place the device · A: next handle · Esc: stop 
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Fonksiyonu bir kez daha çizmek için bir sayfaya tıklayın, örn. tek hatlı veya genel bakış sayfası · {} döndür · {} yansıt · Esc veya sağ tık iptal eder
 Click on a roof of building {}	{} binasının bir çatısına tıklayın
 Click on a wall	Bir duvara tıklayın
+Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish	Bir tele tıklayın veya birkaç telin üzerinden sürükleyin: her nokta kendi bağlantısının numarasını, rengini, kesitini ve kablo damarını belirler · Bitirmek için Esc veya sağ tıklama
 Click on a wire to place the connection definition point	Bağlantı tanım noktasını yerleştirmek için bir tele tıklayın
 Click on the 4 mm grid	4 mm ızgarada tıklayın
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Montaj plakasına, bir duvara, üste veya panonun tabanına tıklayın
@@ -909,6 +913,7 @@ Descriptions	Açıklamalar
 Deselect	Seçimi kaldır
 Designation side	Tanım tarafı
 Designations separated by blanks; empty: those of the symbol	Boşlukla ayrılmış tanımlamalar; boş: sembolünkiler
+Designations with letters	Harfli tanımlar
 Destination: each end shows the connection point at the other end	Hedef: her uç, diğer uçtaki bağlantı noktasını gösterir
 Detail letter	Detay harfi
 Device box with corners	Köşeli cihaz kutusu
@@ -1241,6 +1246,7 @@ File {}	Dosya {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Diğer sistemlerin dosyaları (CSV, JSON, KiCad, FreeCAD)
 Fill	Doldur
 Fill and stroke	Dolgu ve kontur
+Fill gaps	Boşlukları doldur
 Fill:	Dolgu:
 Filled	Dolu
 Filled arrow	Dolu ok
@@ -1736,6 +1742,7 @@ Level on top	Üste kat
 Level {} added to building {}; new rooms go onto it	{1} binasına {0} katı eklendi; yeni odalar bu kata gelir
 Level {} of building {}	{1} binasının {0} katı
 Levels	Katlar
+Levels of a block	Bir bloğun katları
 Library	Kütüphane
 Library files changed by another program were applied ({}): {}	Başka bir program tarafından değiştirilen kütüphane dosyaları uygulandı ({}): {}
 Light grey	Açık gri
@@ -1841,6 +1848,8 @@ Mark as not mountable; describe the problem in the note	Monte edilemez olarak i�
 Mark as not wirable; describe the problem in the note	Kablolanamaz olarak işaretle; sorunu notta açıklayın
 Mark as open	Açık olarak işaretle
 Mark as wired	Kablolandı olarak işaretle
+Mark the row; with Shift all rows from the one marked last	Satırı işaretle; Shift ile son işaretlenenden itibaren tüm satırları
+Marked rows: {}	İşaretli satırlar: {}
 Marker material	İşaret malzemesi
 Marking…	İşaretleme…
 Marks of items that no longer exist	Artık mevcut olmayan öğelerin işaretleri
@@ -1971,6 +1980,7 @@ Names: letter (identifying letters), n (counter), page, column and row (where th
 Navigators	Gezginler
 Negated	Ters
 Nested in {}	{} içinde
+Neutral conductor (N)	Nötr iletken (N)
 Neutral exchange file…	Nötr değişim dosyası…
 Never counted: fastening hardware, rail standoffs, busbar holders, hoses and tubes	Hiçbir zaman sayılmaz: bağlantı elemanları, ray ara parçaları, bara tutucular, hortumlar ve borular
 New barrier	Yeni bariyer
@@ -2071,6 +2081,7 @@ No cables yet. Draw a cable definition across wires or add a cable.	Henüz kablo
 No change requests yet.	Henüz değişiklik talebi yok.
 No changes since revision {}.	{} revizyonundan bu yana değişiklik yok.
 No data of other systems imported yet.	Henüz diğer sistemlerden veri içe aktarılmadı.
+No designation changes.	Hiçbir tanım değişmiyor.
 No device has its main function in the box.	Hiçbir cihazın ana fonksiyonu kutuda değil.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Henüz hiçbir cihazın montaj verisi yok: cihazlara boyutları olan parçalar atayın (Özellikler › Parçalar).
 No differences to {}.	{} ile fark yok.
@@ -2119,6 +2130,7 @@ No rooms: draw the rooms in the layout space and place luminaires on their ceili
 No routed wires: place the devices in the panel layout.	Yönlendirilmiş tel yok: cihazları pano yerleşimine yerleştirin.
 No saved views yet.	Henüz kaydedilmiş görünüm yok.
 No saved workspaces yet.	Henüz kaydedilmiş çalışma alanı yok.
+No scheme	Şema yok
 No segments yet: add one, or import a CSV / Excel file.	Henüz segment yok: bir segment ekleyin veya bir CSV / Excel dosyası içe aktarın.
 No segments yet: draw them in the plant layout.	Henüz segment yok: bunları tesis yerleşiminde çizin.
 No shortcut	Kısayol yok
@@ -2188,13 +2200,16 @@ Nothing to show	Gösterilecek bir şey yok
 Nothing to show.	Gösterilecek bir şey yok.
 Nothing to show: the other sections are hidden.	Gösterilecek bir şey yok: diğer bölümler gizli.
 Nothing was taken over	Hiçbir şey devralınmadı
+Number by rule…	Kurala göre numaralandır…
 Number contacts automatically (13/14, 21/22 …)	Kontakları otomatik numaralandır (13/14, 21/22 …)
 Number cores	Damarları numaralandır
 Number devices	Cihazları numaralandır
 Number of points	Nokta sayısı
 Number of recently used entries	Son kullanılan girdi sayısı
 Number of rungs	Basamak sayısı
+Number pins	Pinleri numaralandır
 Number prefix	Numara öneki
+Number terminals	Klemensleri numaralandır
 Number the parts	Parçaları numaralandır
 Number wires	Telleri numaralandır
 Number within the section if the target is in the same section	Hedef aynı bölümdeyse bölüm içindeki numara
@@ -2234,6 +2249,7 @@ One, two and three per edge from	Kenar başına bir, iki ve üç için başlang�
 Only a join has separators	Yalnızca join ayırıcı içerir
 Only a project folder (.oecproj) has a project ID	Yalnızca bir proje klasörünün (.oecproj) proje kimliği vardır
 Only describe the page	Yalnızca sayfayı açıklar
+Only designations with ?	Yalnızca ? içeren tanımlar
 Only devices on the current page	Yalnızca geçerli sayfadaki cihazlar
 Only frames no page uses can be deleted	Yalnızca hiçbir sayfanın kullanmadığı çerçeveler silinebilir
 Only in the project	Yalnızca projede
@@ -2337,6 +2353,7 @@ Original designation	Özgün tanım
 Other service (OpenAI compatible)	Diğer hizmet (OpenAI uyumlu)
 Other values ({})	Diğer değerler ({})
 Otherwise characters beyond ASCII are written as codes, which programs read from AutoCAD 2004 on	Aksi halde ASCII dışındaki karakterler kod olarak yazılır; programlar bunları AutoCAD 2004'ten itibaren okur
+Otherwise everything keeps its place	Aksi halde her şey yerinde kalır
 Otherwise from the plant layout, or next to the other line-ups	Aksi halde tesis yerleşiminden veya diğer pano dizilerinin yanına
 Out since {} (pages locked)	{} tarihinden beri dışarıda (sayfalar kilitli)
 Outer diameter (e.g. 8 mm) or DN	Dış çap (ör. 8 mm) veya DN
@@ -2635,6 +2652,7 @@ Property placement	Özellik yerleşimi
 Property removed with {} values	Özellik {} değeriyle birlikte kaldırıldı
 Protection {} added	Koruma {} eklendi
 Protections	Korumalar
+Protective conductor (PE)	Koruma iletkeni (PE)
 Publish	Yayımla
 Punch of the size, else contour	Boyuta uygun zımba, yoksa kontur
 Punching code	Zımbalama kodu
@@ -2736,6 +2754,7 @@ Remove numbers	Numaraları kaldır
 Remove part	Parçayı kaldır
 Remove profile	Profili kaldır
 Remove property	Özelliği kaldır
+Remove scheme	Şemayı kaldır
 Remove segment	Segmenti kaldır
 Remove station	İstasyonu kaldır
 Remove the definition (pages and devices keep the identifier)	Tanımı kaldır (sayfalar ve cihazlar tanımlayıcıyı korur)
@@ -3086,6 +3105,7 @@ Send backward	Bir arkaya gönder
 Send back…	Geri gönder…
 Send to back	Arkaya gönder
 Separator	Ayırıcı
+Sequence	Sıra
 Server URL	Sunucu URL'si
 Server address and sign-in	Sunucu adresi ve oturum açma
 Server project properties	Sunucu projesinin özellikleri
@@ -3249,6 +3269,7 @@ Someone at a place who looks one way: the glare of the luminaires is rated there
 Sort	Sıralama
 Sort by designation	Tanıma göre sırala
 Sort by number	Numaraya göre sırala
+Sort by the new designations	Yeni tanımlara göre sırala
 Sort order	Sıralama
 Sort pages by designation	Sayfaları tanıma göre sırala
 Sorts the identifiers of each level once; afterwards they can be moved by hand again	Her seviyenin tanımlayıcılarını bir kez sıralar; ardından yine elle taşınabilirler
@@ -3288,6 +3309,8 @@ Start byte	Başlangıç baytı
 Start of a move: Keep connections the other way round	Taşıma başlangıcı: Bağlantıları koru tersine
 Start of the arc	Yayın başlangıcı
 Start point	Başlangıç noktası
+Start, step, prefix, sequence and what becomes of letters, N and PE; the pins of a coupled counterpart follow	Başlangıç, adım, ön ek, sıra ve harflere, N ile PE'ye ne olacağı; bağlı karşı parçanın pinleri de bunları izler
+Start, step, prefix, sequence and what becomes of letters, levels, N and PE	Başlangıç, adım, ön ek, sıra ve harflere, katlara, N ile PE'ye ne olacağı
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Projenin simülasyonunu durağan durumda başlatır, yeniden seçildiğinde sonlandırır; simülasyon çalışırken sayfalar düzenlenemez
 Stations and racks	İstasyonlar ve raflar
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	CPU'lar ve bus kuplörleri için istasyonlar, bus sistemleri, slotlar, başlangıç adresleri, nokta adresleri, IP adresleri ve hat topolojisi
@@ -3331,6 +3354,7 @@ Subproject {} inserted: {} pages replaced by {}	{} alt projesi eklendi: {} sayfa
 Subprojects	Alt projeler
 Subsystem {}	Alt sistem {}
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Örneğin =A1+CAB1 veya =A*, alt düzeylerle birlikte. Parçaların, çevirilerin, özellik düzenlerinin ve sayfa kodlarının yapıda yeri yoktur, bu yüzden kalırlar.
+Suffix	Son ek
 Suggested texts	Önerilen metinler
 Sum of the prices	Fiyatların toplamı
 Sums the column in a row below the last row of the report	Sütunu raporun son satırının altındaki bir satırda toplar
@@ -3381,6 +3405,7 @@ Tag field	Etiket alanı
 Tag height	Etiket yüksekliği
 Tag placed by hand	Etiket elle yerleştirildi
 Tags	Etiketler
+Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	Boş numaraları başlangıç değerinden itibaren al; aksi halde numaralandırılmayanların en yüksek numarasından sonra devam et
 Take multi-line from the open page	Çok hatlıyı açık sayfadan al
 Take off all plastic covers	Tüm plastik kapakları çıkar
 Take off the plastic covers of all panels of the field grids of every enclosure: the frames, the rails and the wiring behind them are seen; again to fit them all	Her kabinin alan ızgaralarındaki tüm panellerin plastik kapaklarını çıkarır: çerçeveler, raylar ve arkalarındaki kablolama görünür; hepsini takmak için yeniden
@@ -3702,6 +3727,7 @@ The rooms of a level with their luminaires and the calculated illuminance as a m
 The rooms of the level side by side; click the level again for all of the plant	Katın odaları yan yana; tüm tesis için kata yeniden tıklayın
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	İstenen ve ulaşılan aydınlık şiddeti ve düzgünlükle odalar; bir tıklama odayı gösterir
 The same position number: {}	Aynı pozisyon numarası: {}
+The scheme has this rule already	Şemada bu kural zaten var
 The second fault is checked at the line-to-earth voltage	İkinci arıza faz-toprak geriliminde kontrol edilir
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Seçili cihaz tüm sayfalarda vurgulanır: tüm kontaklarıyla bir bobin, cihazın diğer işlevleri
 The selected devices side by side on the selected rail, from its left end	Seçili cihazlar seçili ray üzerinde, sol ucundan başlayarak yan yana
@@ -4125,6 +4151,7 @@ all, or e.g. K, Q	tümü veya ör. K, Q
 along z	z boyunca
 always	her zaman
 always last	her zaman son
+and {} more	ve {} tane daha
 any	herhangi
 both ends	her iki uç
 built-in	yerleşik
