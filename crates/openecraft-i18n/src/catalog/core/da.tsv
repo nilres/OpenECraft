@@ -1143,6 +1143,7 @@ Labeling scheme {} comes from standard {}, further down the list than {}	Mærkni
 Labeling schemes	Mærkningsskemaer
 Lamp voltage	Lampespænding
 Languages and dictionary	Sprog og ordbog
+Languages of the project in the file, in this order, e.g. de, en: all pages once per language, each language with its bookmarks (default: the language of the export)	Projektets sprog i filen, i denne rækkefølge, f.eks. de, en: alle sider én gang pr. sprog, hvert sprog med sine bogmærker (standard: eksportens sprog)
 Larger than 20 MB	Større end 20 MB
 Last column of the page	Sidens sidste kolonne
 Last edited by	Senest redigeret af
@@ -1870,7 +1871,9 @@ Project property of the property database (by key)	Projektegenskab i egenskabsda
 Project revision	Projektrevision
 Project symbols	Projektsymboler
 Proof test interval	Prøvningsinterval
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Egenskaber for et apparat på dets side i rækkefølge, adskilt af ;, efter navn eller egenskabsnøgle, hver med eget navn efter =, f.eks. device.description=Formål (standard: dem, der er angivet for apparatet)
 Properties of an IFC file (.ifc)	Egenskaber i en IFC-fil (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Egenskaber for hver artikel på et apparats side (som device_properties), f.eks. part.manufacturer; part.price (standard: de tekniske data, uden priser og leverandører)
 Prospective short-circuit current	Prospektiv kortslutningsstrøm
 Protection against electric shock: the measures and their components	Beskyttelse mod elektrisk stød: foranstaltningerne og deres dele
 Protection class	Beskyttelsesklasse
@@ -2116,6 +2119,7 @@ Search direction of tag adoption	Søgeretning for overtagelse af mærke
 Second	Sekund
 Second end only	Kun anden ende
 Secondary voltage	Sekundærspænding
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Afsnit på apparaternes sider i rækkefølge, adskilt af kommaer: properties, parts, placements (standard: alle)
 Segment definitions	Segmentdefinitioner
 Segregation: {} run together with power conductors over {} mm	Adskillelse: {} løber sammen med kraftledere over {} mm
 Selective up to (A)	Selektiv op til (A)
@@ -2464,6 +2468,7 @@ The corner radius is at most half the short side: {} mm	Hjørneradius er højst 
 The corners of the plot boundary must be numbers	Grundgrænsens hjørner skal være tal
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Grundens dagslys er sat til et tidspunkt, og dens referencepunkt har ingen breddegrad og længdegrad: solen kan ikke placeres
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demoprojektet: PLC-ind- og udgange, tavlelayout med skinner, kabelkanaler og dørkomponenter, dørkabelbundt og motorkabel.
+The device pages have the property {} twice	Apparaternes sider har egenskaben {} to gange
 The drawing has more than one symbol (block OEC_SYMBOL)	Tegningen har mere end ét symbol (blok OEC_SYMBOL)
 The drawing has more than {} MB	Tegningen er større end {} MB
 The drawing has more than {} points	Tegningen har mere end {} punkter
@@ -2694,6 +2699,7 @@ This project is not a subproject	Dette projekt er ikke et delprojekt
 This quantity is counted by the program: change what it counts	Dette antal tælles af programmet: Ret det, der tælles
 Thousand circular mils	Tusind circular mils
 Threads	Gevind
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Tre links på hvert symbol: til venstre til det næste sted for dets apparat, til højre til det forrige, i midten til hovedfunktionen, derfra til apparatets side (med device_pages)
 Through hole	Gennemgående hul
 Through hole with nut	Gennemgående hul med møtrik
 Through-beam receiver, 3-wire	Gennemstrålingsmodtager, 3-leder
@@ -2818,6 +2824,7 @@ Unknown placeholder {} in the text of a wire, use {}	Ukendt pladsholder {} i tek
 Unknown placeholder {} in the text of the bookmarks	Ukendt pladsholder {} i bogmærkernes tekst
 Unknown revision	Ukendt revision
 Unknown scope {}, use all or new	Ukendt omfang {}, brug all eller new
+Unknown section of the device pages: {}, use properties, parts or placements	Ukendt afsnit på apparaternes sider: {}, brug properties, parts eller placements
 Unknown separator {}, use semicolon, comma or tab	Ukendt separator {}, brug semicolon, comma eller tab
 Unknown settings level: {}	Ukendt indstillingsniveau: {}
 Unknown source {}, use panel, harness or all	Ukendt kilde {}, brug panel, harness eller all
