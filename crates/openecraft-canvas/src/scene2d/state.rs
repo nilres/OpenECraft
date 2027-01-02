@@ -18,6 +18,8 @@ pub struct State {
     /// The drawing of the page was loaded (`Opts::drawing_ready`).
     drawing: bool,
     report: Report,
+    /// Those of the report tables placed on it.
+    placed: Vec<Report>,
     lang: openecraft_i18n::Lang,
     /// The settings of this computer, which the project falls back on.
     settings: u64,
@@ -51,6 +53,7 @@ impl State {
             page: (page_i, page.id),
             drawing: page.graphics_ready().is_some(),
             report: Report(report),
+            placed: page.texts.iter().filter_map(|t| t.table.as_ref()).map(|t| Report(an.report(prj, t.report))).collect(),
             lang: openecraft_i18n::lang(),
             settings: openecraft_core::settings::stamp(),
         }

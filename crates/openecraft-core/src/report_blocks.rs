@@ -11,7 +11,7 @@ use crate::analysis::Analysis;
 use crate::sections;
 use crate::model::structure::Aspect;
 use std::collections::VecDeque;
-pub use crate::model::report_blocks::{BlockNumbering, LineupBox, PageTable, ReportBlock, ReportPart, RowKind, RowMark};
+pub use crate::model::report_blocks::{BlockNumbering, LineupBox, PageTable, PlacedReport, ReportBlock, ReportPart, RowKind, RowMark};
 
 /// Rows per report page if the form sets none.
 pub const ROWS_PER_PAGE: usize = 40;
@@ -428,7 +428,6 @@ fn show_texts(prj: &Project, table: &Table, (shown, cols): (&[usize], &[usize]),
 }
 
 /// Content of a report page; `None` for other pages.
-#[allow(clippy::too_many_lines)]
 pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTable> {
     let page = prj.pages.get(page_i)?;
     let PageKind::Report(kind) = page.kind else { return None };
@@ -437,22 +436,39 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
         frozen.targets = frozen.links.iter().map(|l| l.and_then(|[page, item]| Some((prj.pages.iter().position(|p| p.id == page)?, item)))).collect();
         return Some(frozen);
     }
+    table_of(prj, an, kind, part, None)
+}
+
+/// The table of a report placed on the drawing page `page_i`; `None`: there is no such report (yet).
+pub fn placed_table(prj: &Project, an: &Analysis, page_i: usize, t: &PlacedReport) -> Option<PageTable> {
+    let view = crate::model::report_blocks::ReportView { graphic: Some(false), ..Default::default() };
+    let part = ReportPart { scheme: t.scheme.clone(), groups: t.groups.clone(), rows: t.rows.max(1), view, ..Default::default() };
+    table_of(prj, an, t.report, part, Some((t, page_i)))
+}
+
+/// The table `part` shows of the report `kind`; `placed`: on a drawing page, always as a table.
+#[allow(clippy::too_many_lines)]
+fn table_of(prj: &Project, an: &Analysis, kind: ReportId, part: ReportPart, placed: Option<(&PlacedReport, usize)>) -> Option<PageTable> {
     let report = an.report(prj, kind)?;
     // Why there is no table is shown on every page of the block, whatever rows and columns it chose.
     let part = if report.failed { ReportPart::default() } else { ReportPart { frozen: None, ..part } };
     let form = forms::report_form(prj, kind, &part.scheme).filter(|_| !report.failed);
+    // On a drawing page no page follows, and the form's own drawing has no room.
+    let in_one = form.filter(|_| placed.is_some()).map(|f| ReportForm { layout: None, new_page: Vec::new(), carry: false, ..f.clone() });
+    let form = in_one.as_ref().or(form);
     let whole = scheme_table(&report, form);
     let table = view_table(&whole, &part.view);
     let gc = group_column(&table, form);
     // By the full tags, as the block has its groups: the page may show them shortened at the end.
     let in_group = |i: usize| {
         let g = whole.rows[i].get(gc).map(String::as_str).unwrap_or("");
-        part.group.as_deref().is_none_or(|own| own == g) && matches(&part.groups, g)
+        let here = |page: usize| table.targets.get(i).copied().flatten().is_some_and(|(p, _)| p == page);
+        part.group.as_deref().is_none_or(|own| own == g) && matches(&part.groups, g) && placed.is_none_or(|(t, page)| !t.this_page || here(page))
     };
     let rows: Vec<usize> = (0..table.rows.len()).filter(|&i| in_group(i)).collect();
     let layout = form.and_then(|f| f.layout.clone());
-    let graphic = layout.is_none() && view_graphic(kind, form, &part.view);
-    let per_page = page_rows(kind, form, graphic);
+    let graphic = placed.is_none() && layout.is_none() && view_graphic(kind, form, &part.view);
+    let per_page = placed.map_or_else(|| page_rows(kind, form, graphic), |(t, _)| t.rows.max(1));
     // By the full tags, as the block counts the lines of its pages.
     let all_lines = lines(&whole, &rows, form, is_plain(kind, form, &part.view));
     // To the start of the next page; a page the block has not generated again yet shows as many lines as fit.

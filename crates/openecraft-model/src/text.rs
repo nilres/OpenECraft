@@ -172,6 +172,10 @@ pub fn lines(t: &TextItem, shown: &str) -> Vec<(P, String)> {
 /// Corners of the area the text covers, rotated with the text, with a margin of
 /// `pad` text heights (background and frame).
 pub fn corners(t: &TextItem, shown: &str, pad: f32) -> [P; 4] {
+    if let Some(table) = &t.table {
+        let (w, h) = table.extent(t);
+        return [p(0.0, 0.0), p(w, 0.0), p(w, h), p(0.0, h)].map(|q| t.pos + q);
+    }
     let ls = wrap(shown, t.size, t.width / t.factor());
     let w = ls.iter().map(|l| est_width(l, t.size) * t.factor()).fold(0.0, f32::max).max(t.size * LETTER);
     let (x0, x1) = match t.align {

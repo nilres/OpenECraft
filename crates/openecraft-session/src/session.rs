@@ -77,19 +77,24 @@ fn next_list() -> u64 {
     LISTS.fetch_add(1, Ordering::Relaxed)
 }
 
-/// The report whose table page `page` is drawn from; none for a frozen one, which keeps its rows.
-fn report_on(prj: &Project, page: usize) -> Option<ReportId> {
-    let p = prj.pages.get(page).filter(|p| p.report.as_ref().is_none_or(|r| r.frozen.is_none()))?;
-    match p.kind {
-        PageKind::Report(kind) => Some(kind),
+/// The reports whose tables page `page` is drawn from: that of a report page (none for a frozen one, which keeps its rows)
+/// and those placed on a drawing page.
+fn reports_on(prj: &Project, page: usize) -> Vec<ReportId> {
+    let Some(p) = prj.pages.get(page) else { return Vec::new() };
+    let own = match p.kind {
+        PageKind::Report(kind) if p.report.as_ref().is_none_or(|r| r.frozen.is_none()) => Some(kind),
         _ => None,
-    }
+    };
+    let mut out: Vec<ReportId> = own.into_iter().chain(p.texts.iter().filter_map(|t| Some(t.table.as_ref()?.report))).collect();
+    out.sort();
+    out.dedup();
+    out
 }
 
 /// The reports the window asks for by itself once an analysis is shown: those of the report blocks that follow the project, of the page shown and the `wanted` ones.
 fn reports_drawn(prj: &Project, page: usize, wanted: &[ReportId]) -> Vec<ReportId> {
     let following = prj.report_blocks.iter().filter(|b| b.auto).map(|b| b.kind);
-    following.chain(report_on(prj, page)).chain(wanted.iter().copied()).collect()
+    following.chain(reports_on(prj, page)).chain(wanted.iter().copied()).collect()
 }
 
 fn next_generation() -> u64 {
@@ -2378,7 +2383,7 @@ impl Session {
         let saved = !self.dirty();
         self.rebase(|p| {
             let mut p = p.clone();
-            p.info.id.clone_from(&id);
+            p.set_id(id.clone());
             p
         });
         if saved {
@@ -3501,14 +3506,14 @@ impl Session {
     fn take_reports(&mut self) {
         let an = self.analysis.id;
         // Read with the page shown (`draw_analysis`): it is drawn from the analysis, which would compute the table here.
-        let drawn = report_on(&self.prj, self.page);
+        let drawn = reports_on(&self.prj, self.page);
         let Ok(st) = self.reports.get_mut() else { return };
         for (id, outcome) in st.jobs.finished() {
             let made_for = st.running.remove(&id).unwrap_or(0);
             match outcome {
                 Outcome::Done(Some(table)) if made_for == an => {
                     st.tables.insert(id, (made_for, table.clone()));
-                    if drawn == Some(id) {
+                    if drawn.contains(&id) {
                         tables::hold(&mut self.analysis, id, table);
                     }
                 }

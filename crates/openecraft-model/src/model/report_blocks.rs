@@ -43,6 +43,53 @@ pub struct ReportPart {
     pub view: ReportView,
 }
 
+/// A report table placed on a drawing page (`TextItem::table`). It takes a fixed area, whatever the report holds:
+/// title, column names and `rows` rows.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PlacedReport {
+    pub report: ReportId,
+    /// Report scheme; empty: the form of the report.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub scheme: String,
+    /// Only the groups matching these patterns, as [`ReportPart::groups`].
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub groups: String,
+    /// Only the rows that lead to an item of the page the table is on.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub this_page: bool,
+    /// The rows there is room for.
+    pub rows: usize,
+}
+
+impl Default for PlacedReport {
+    fn default() -> Self {
+        PlacedReport { report: ReportKind::DeviceList.into(), scheme: String::new(), groups: String::new(), this_page: false, rows: 10 }
+    }
+}
+
+impl PlacedReport {
+    /// Width of a table without a width of its own (mm).
+    pub const WIDTH: f32 = 180.0;
+    pub const MAX_ROWS: usize = 200;
+    /// Height of the title, of the column names (two lines) and of the note below the rows (mm).
+    pub const TITLE_H: f32 = 7.0;
+    pub const HEAD_H: f32 = 8.0;
+    pub const NOTE_H: f32 = 6.0;
+
+    /// Height of a row with texts of the height `size`.
+    pub fn row_height(size: f32) -> f32 {
+        size * 2.0
+    }
+
+    /// Width and height of the area of the table of the text `t`.
+    pub fn extent(&self, t: &super::TextItem) -> (f32, f32) {
+        let width = if t.width > 0.0 { t.width } else { Self::WIDTH };
+        // One more: the row of the total.
+        (width, Self::TITLE_H + Self::HEAD_H + (self.rows + 1) as f32 * Self::row_height(t.size) + Self::NOTE_H)
+    }
+}
+
 impl ReportPart {
     /// The page belongs to the report block `b`: not a page the user made nor one output from another project.
     pub fn is_of(&self, b: &ReportBlock) -> bool {

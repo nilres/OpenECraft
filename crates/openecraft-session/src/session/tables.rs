@@ -314,25 +314,27 @@ impl Session {
         self.analysis.behind = on && !self.analysis_current();
         self.analysis.late = if on { self.making.left.clone() } else { Vec::new() };
         if on {
-            let turned_to = self.table_turned_to();
+            let turned_to = self.tables_turned_to();
             self.analysis.late.extend(turned_to);
         }
     }
 
-    /// The report of the page shown when its table is not there yet: a page turned to for the first time since the analysis
-    /// was built. Its table is made beside the window.
-    fn table_turned_to(&self) -> Option<ReportId> {
-        let id = super::report_on(&self.prj, self.page)?;
+    /// The reports of the page shown whose tables are not there yet: a page turned to for the first time since the analysis
+    /// was built. Their tables are made beside the window.
+    fn tables_turned_to(&self) -> Vec<ReportId> {
+        super::reports_on(&self.prj, self.page).into_iter().filter(|&id| self.table_turned_to(id)).collect()
+    }
+
+    fn table_turned_to(&self, id: ReportId) -> bool {
         // While a text is typed the project is not the one the analysis was built from: the page is drawn from it here.
         if self.runner.is_none() || self.analysis.id == 0 || !self.analysis_current() || self.has_open_ops() || self.reads_issues(id) || self.making.waits_for(id) {
-            return None;
+            return false;
         }
         // One held since the build, or made for a pane meanwhile.
         if self.report_current(id) {
-            return None;
+            return false;
         }
         self.table_beside(id);
-        let st = self.reports.lock().ok()?;
-        st.running.contains_key(&id).then_some(id)
+        self.reports.lock().is_ok_and(|st| st.running.contains_key(&id))
     }
 }

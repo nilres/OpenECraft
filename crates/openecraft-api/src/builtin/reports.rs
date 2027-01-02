@@ -102,6 +102,8 @@ impl Plugin for ReportBlocks {
             move |c, a| set_report_scheme(c, a, &current(&r)),
         );
         let r = self.reports.clone();
+        super::placed_reports::register(reg, move || current(&r));
+        let r = self.reports.clone();
         reg.command_ctx(
             "set_report_form",
             tr_const!("Sets the standard form of a report, which its pages and blocks without a scheme use"),

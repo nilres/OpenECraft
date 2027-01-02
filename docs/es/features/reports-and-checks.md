@@ -193,6 +193,12 @@ condición que falla detiene la generación con su motivo y deja las páginas co
 `generate_report_blocks kind=terminal_diagram` genera de nuevo todos los bloques de un
 informe.
 
+**Tabla de informe en una página de dibujo**: *Insertar › Tabla de informe* coloca la tabla de cualquier informe en una
+página de esquema, de vista general u otra página de dibujo. Sigue al proyecto, admite un esquema de informe y un filtro
+de grupos, y se puede limitar a las filas que llevan a un elemento de su página. Tiene un área fija con espacio para un
+número de filas; las que no caben se cuentan debajo de la tabla. Se mueve, se copia y se elimina como un texto. Los
+comandos son `add_report_table` y `update_report_table`.
+
 **Bloques de informes por nivel de estructura**: la función (`=`) y la ubicación (`+`)
 que un bloque de informes da a sus páginas lo sitúan en la estructura.
 `list_report_tree` lista los bloques como árbol por estos niveles (primero los niveles
@@ -361,9 +367,9 @@ definición – los dispositivos (seguirán otros tipos de objetos) que un filtr
 por la estructura (`structure`), con un dispositivo también bajo sus otras designaciones, por el tipo (`type`) o por
 el valor de un formato como `{"format": "device.location"}`. Sin niveles, la vista es una lista. `leaf` da el título
 de un objeto, `sorts` el orden y `columns` otros textos, todos como formatos; cada una de las `inputs` es un texto
-que conserva los objetos que lo contienen. Hay veintiuna vistas integradas, `devices_by_structure`, `devices_by_type`,
-`pages`, `pages_by_structure`, `page_list`, `connections` (las unidades de numeración de las conexiones, raíz `wire_unit`, a partir del análisis) y las mismas agrupadas, `connections_by_device`, `connections_by_potential`, `connections_by_class`, `connections_by_cable`, `connections_by_page`, `cables`,
-`messages` (los mensajes de la comprobación, raíz `issue`), `comments` (los comentarios de la revisión, raíz
+que conserva los objetos que lo contienen. Hay veinticuatro vistas integradas, `devices_by_structure`, `devices_by_type`,
+`pages`, `pages_by_structure`, `page_list`, `connections` (las unidades de numeración de las conexiones, raíz `wire_unit`, a partir del análisis) y las mismas agrupadas, `connections_by_device`, `connections_by_potential`, `connections_by_class`, `connections_by_cable`, `connections_by_page`, `cables`, `cables_by_structure`,
+`cables_by_type`, `cables_by_part`, `messages` (los mensajes de la comprobación, raíz `issue`), `comments` (los comentarios de la revisión, raíz
 `comment`), `plc` y `plc_by_type` (los canales de las tarjetas PLC, colocados y libres, raíz `plc_point`), `terminal_strips` (bornes
 y bornes de reserva, raíz `strip_terminal`), `plugs` (pines y pines sin usar, raíz `plug_contact`), `plug_sides` (los lados de los pines, raíz `plug_side`), `unplaced` (lo que aún no tiene símbolo,
 raíz `unplaced`) y `harness_items` (los mazos con su contenido, raíz `harness_item`), y
