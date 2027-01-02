@@ -37,7 +37,6 @@ A corner of the region is no finite number	Un colț al regiunii nu este un numă
 A corner of the region lies more than {} mm from the origin	Un colț al regiunii se află la mai mult de {} mm de origine
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Un factor de lumină naturală se află între 0 și 100 %; 0 preia pe cel al utilizării
 A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	Un dispozitiv sau un cablu are un identificator cu semn de întrebare ori un dispozitiv nu are identificator: a fost plasat sau lipit pentru numerotare ulterioară, iar niciun raport nu listează un dispozitiv fără identificator. Remediu: executați pentru acestea numerotarea dispozitivelor sau numerotarea cablurilor ori atribuiți manual un identificator.
-A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	Un dispozitiv sau un cablu are un identificator cu semn de întrebare: a fost lipit pentru numerotare ulterioară. Remediu: executați numerotarea dispozitivelor sau numerotarea cablurilor pentru identificatorii cu semn de întrebare ori atribuiți manual un identificator.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Un aparat sau accesoriu este înșurubat pe o tablă, dar articolul lui nu indică găuri de fixare, sau un aparat este în ușă și articolul lui nu indică un decupaj. Șablonul de găurire și programele mașinilor presupun atunci două găuri în colțuri opuse sau un decupaj după contur (Ø 22.5 mm pentru aparatele de comandă și semnalizare), care poate să nu se potrivească. Remediu: introduceți găurile de fixare sau decupajul articolului din desenul producătorului sau dezactivați Prelucrare pentru element și faceți-le manual.
 A device tag must not be empty	Marcajul echipamentului nu poate fi gol
 A fabric lets 0 to 1 of the light through, and its openings are at most that	O țesătură lasă să treacă 0 până la 1 din lumină, iar deschiderile ei sunt cel mult atât
@@ -54,6 +53,7 @@ A luminaire turns in steps of 90°	Un corp de iluminat se rotește în pași de 
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	O îmbinare, un rebase sau un cherry-pick este în curs: anulați-l mai întâi (git merge --abort, git rebase --abort sau git cherry-pick --abort), apoi rulați resolve_client_clash
 A name expected at the end of the program	Se așteaptă un nume la sfârșitul programului
 A name expected instead of {}	Se așteaptă un nume în loc de {}
+A new row needs a value in the column {}	Un rând nou are nevoie de o valoare în coloana {}
 A number for every level	Un număr pentru fiecare nivel
 A page named {} already exists	Există deja o pagină cu numele {}
 A page needs a name	O pagină are nevoie de un nume
@@ -1684,6 +1684,7 @@ Page order	Ordinea paginilor
 Page property of the property database (by key)	Proprietate de pagină din baza de date de proprietăți (după cheie)
 Page structure (=A1+CAB1)	Structura paginii (=A1+CAB1)
 Page types	Tipuri de pagină
+Page {} already exists	Pagina {} există deja
 Page {} has no single-line symbols	Pagina {} nu are simboluri monofilare
 Page {} is locked	Pagina {} este blocată
 Page {} is no schematic, overview or graphics page: it takes no objects	Pagina {} nu este o pagină de schemă, de prezentare generală sau de grafică: nu acceptă obiecte
@@ -3127,6 +3128,7 @@ yellow	galben
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} și {} sunt ambele un șir de cleme, un conector sau o placă PLC și nu pot fi unite
 {} and {} are not selective	{} și {} nu sunt selective
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} și {} au ambele rezultate în raportul de verificare; ștergeți mai întâi rezultatele unuia dintre ele
+{} and {} have no different values of {}	{} și {} nu au valori diferite pentru {}
 {} and {} join more than one connection	{} și {} unesc mai mult de o conexiune
 {} cannot be changed	{} nu poate fi modificat
 {} cannot be removed	{} nu poate fi eliminat
@@ -3168,6 +3170,7 @@ yellow	galben
 {} has no input {}	{} nu are nicio intrare {}
 {} has no number at its end to count on	{} nu are la sfârșit un număr de continuat
 {} has no part {}	{} nu are articolul {}
+{} has no symbol for a function text	{} nu are simbol pentru un text de funcție
 {} has nothing to manufacture	{} nu are nimic de fabricat
 {} has three phases: it needs a three-phase protective device	{} are trei faze: are nevoie de un dispozitiv de protecție trifazat
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} conține un conflict de îmbinare git: două copii de lucru au luat același număr de client. Anulați îmbinarea (git merge --abort), rulați resolve_client_clash într-o copie a uneia dintre cele două ramuri, faceți commit și îmbinați din nou (o îmbinare, nu un rebase: git pull --no-rebase); configurați driverul de îmbinare; păstrarea unei singure versiuni ar lăsa ID-uri folosite de două ori
@@ -3312,6 +3315,7 @@ yellow	galben
 {}: a cable has 1 to {} cores	{}: un cablu are de la 1 la {} fire
 {}: a layer name has at most {} characters	{}: un nume de strat are cel mult {} caractere
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: un nume de strat are doar litere de la A la Z, cifre și caracterele _ - $ .
+{}: a new row cannot make a page of the type {}	{}: un rând nou nu poate crea o pagină de tipul {}
 {}: a shield is drawn, but the cable is set to have none	{}: un ecran este desenat, dar cablul este setat fără ecran
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: un număr de bornă cu nivel se setează cu set_terminal, tabelul bornelor sau proprietățile editorului
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: un conductor de {} mm² este mai gros decât primește punctul de conexiune (cel mult {} mm²)

@@ -208,7 +208,9 @@ pub fn device_plan(prj: &Project, opts: &DeviceNumbering) -> Vec<PlannedDevice> 
     keep.extend(prj.unplaced_tags().filter(|t| !moving.contains(t)).map(String::from));
     keep.extend(prj.all_tags().into_iter().filter(|t| !moving.contains(t.as_str())));
     let bare = if opts.untagged && opts.devices.is_empty() { untagged(prj) } else { Vec::new() };
-    for (page, id) in bare.into_iter().filter(|(page, _)| !prj.pages[*page].locked && (opts.pages.is_empty() || opts.pages.contains(page))) {
+    // One shown on a released page too stays as it is, as a device with a tag does.
+    let released: HashSet<u64> = prj.pages.iter().filter(|p| p.locked).flat_map(|p| &p.symbols).filter(|s| s.is_placement()).map(|s| s.function).collect();
+    for (page, id) in bare.into_iter().filter(|(page, id)| !prj.pages[*page].locked && !released.contains(id) && (opts.pages.is_empty() || opts.pages.contains(page))) {
         let Some(s) = prj.pages[page].symbols.iter().find(|s| s.id == id) else { continue };
         let letter = letter_of(prj, s);
         let scope = structure::scope(&prj.pages[page], s.pos);

@@ -703,6 +703,7 @@ Connection classes	Classes de conexão
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Ponto de definição de conexão: define o número, a cor, a seção transversal e a veia de cabo de uma conexão
 Connection point designations	Designações dos pontos de conexão
 Connection points 1 and 2 are connected inside	Os pontos de conexão 1 e 2 estão interligados internamente
+Connection points both have: {}	Pontos de conexão presentes em ambos: {}
 Connection:	Conexão:
 Connections ({})	Conexões ({})
 Connections / harness	Conexões / chicote
@@ -1845,6 +1846,7 @@ Made by hand, as the machining strategy says: {}	Feito à mão, como diz a estra
 Made by machine	Feito à máquina
 Main earthing busbar	Barramento de equipotencialização principal
 Main part of the device	Peça principal do equipamento
+Main part: {} stays, {} becomes a further part	Peça principal: {} permanece, {} passa a ser uma peça adicional
 Main working window	Janela de trabalho principal
 Make main terminals	Tornar bornes principais
 Make ordinary terminals	Tornar bornes comuns
@@ -3564,6 +3566,7 @@ The daylight of the rooms over the year of weather of the plot: the share of the
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Os dias da esquerda para a direita, as horas de cada um de baixo para cima, nas cores da iluminância média sobre o plano de trabalho; as linhas marcam as horas de uso
 The definition was changed meanwhile: Save replaces that version	A definição mudou entretanto: Salvar substitui essa versão
 The description and the values of the existing device stay; only missing ones are filled in.	A descrição e os valores do dispositivo existente permanecem; só os que faltam são preenchidos.
+The device has {} main functions afterwards	O dispositivo terá depois {} funções principais
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	O equipamento ou a caixa de derivação do circuito de onde vem o cabo do próximo equipamento: o circuito se ramifica ali
 The devices do not fit onto the rail	Os dispositivos não cabem no trilho
 The devices of a page move along with its structure. An empty name takes the free name shown.	Os dispositivos de uma página acompanham a sua estrutura. Um nome vazio recebe o nome livre mostrado.
@@ -3994,6 +3997,7 @@ Uses of the properties	Usos das propriedades
 Value sets	Conjuntos de valores
 Values (KEY=value; …)	Valores (KEY=valor; …)
 Values separated by commas	Valores separados por vírgulas
+Values that differ: choose the one that stays	Valores diferentes: escolha o que permanece
 Values without a property definition (free project properties, removed definitions)	Valores sem definição de propriedade (propriedades livres do projeto, definições removidas)
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Terminais de válvulas, unidades de conservação e blocos distribuidores: seus dispositivos de fluido na ordem das posições, separados por espaços.
 Variable	Variável
@@ -4380,6 +4384,8 @@ x {}, z {}	x {}, z {}
 {} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} não pode ser convertido no local, pois o original não pode ser mantido ao lado: {}.
 {} catalog parts added	{} peças de catálogo adicionadas
 {} cells changed	{} células alteradas
+{} cells changed, new: {}	{} células alteradas, novos: {}
+{} cells changed, new: {}, {} problems: {}	{} células alteradas, novos: {}, {} problemas: {}
 {} cells changed, {} problems: {}	{} células alteradas, {} problemas: {}
 {} change requests added, {} updated	{} solicitações de alteração adicionadas, {} atualizadas
 {} changed since mounted · {} problems	{} alterados desde a montagem · {} problemas

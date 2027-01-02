@@ -37,7 +37,6 @@ A corner of the region is no finite number	Угол области не явля
 A corner of the region lies more than {} mm from the origin	Угол области лежит дальше {} мм от начала координат
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Коэффициент естественной освещённости лежит между 0 и 100 %; 0 берёт значение назначения
 A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	У устройства или кабеля обозначение с вопросительным знаком, или у устройства нет обозначения: оно размещено или вставлено для последующей нумерации, и ни один отчёт не содержит устройств без обозначения. Решение: выполните для них нумерацию устройств или нумерацию кабелей либо задайте обозначение вручную.
-A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	У устройства или кабеля обозначение с вопросительным знаком: оно вставлено для последующей нумерации. Решение: выполните нумерацию устройств или нумерацию кабелей для обозначений с вопросительным знаком либо задайте обозначение вручную.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Устройство или принадлежность прикручены к листу, но в изделии не указаны крепежные отверстия, или устройство стоит в двери, а в изделии не указан вырез. Тогда схема сверления и программы станков предполагают два отверстия в противоположных углах или вырез по контуру (Ø 22.5 мм для устройств управления и сигнализации), что может не подойти. Исправление: введите крепежные отверстия или вырез изделия по чертежу производителя либо выключите для элемента параметр Обработка и сделайте их вручную.
 A device tag must not be empty	Обозначение устройства не может быть пустым
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Ткань пропускает от 0 до 1 света, а её отверстия составляют не больше этой доли
@@ -54,6 +53,7 @@ A luminaire turns in steps of 90°	Светильник поворачивает
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Идёт слияние, rebase или cherry-pick: сначала прервите его (git merge --abort, git rebase --abort или git cherry-pick --abort), затем выполните resolve_client_clash
 A name expected at the end of the program	В конце программы ожидается имя
 A name expected instead of {}	Вместо {} ожидается имя
+A new row needs a value in the column {}	Новой строке нужно значение в столбце {}
 A number for every level	Номер для каждого яруса
 A page named {} already exists	Лист с именем {} уже существует
 A page needs a name	Странице нужно имя
@@ -1684,6 +1684,7 @@ Page order	Порядок листов
 Page property of the property database (by key)	Свойство листа из базы данных свойств (по ключу)
 Page structure (=A1+CAB1)	Структура листа (=A1+CAB1)
 Page types	Типы листов
+Page {} already exists	Страница {} уже существует
 Page {} has no single-line symbols	На листе {} нет однолинейных символов
 Page {} is locked	Лист {} заблокирован
 Page {} is no schematic, overview or graphics page: it takes no objects	Лист {} не является листом схемы, обзора или графики: на нём нельзя размещать объекты
@@ -3126,6 +3127,7 @@ yellow	жёлтый
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} и {} — клеммники, разъёмы или карты ПЛК, их нельзя объединить
 {} and {} are not selective	{} и {} не селективны
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} и {} имеют результаты в протоколе осмотра и испытаний; сначала удалите результаты одного из них
+{} and {} have no different values of {}	У {} и {} нет разных значений: {}
 {} and {} join more than one connection	{} и {} соединяют более одного соединения
 {} cannot be changed	{} нельзя изменить
 {} cannot be removed	{} нельзя удалить
@@ -3167,6 +3169,7 @@ yellow	жёлтый
 {} has no input {}	У {} нет входа {}
 {} has no number at its end to count on	{} не имеет в конце номера для продолжения счёта
 {} has no part {}	У {} нет изделия {}
+{} has no symbol for a function text	У {} нет символа для текста функции
 {} has nothing to manufacture	{}: нечего изготавливать
 {} has three phases: it needs a three-phase protective device	{} имеет три фазы: ему нужно трёхполюсное защитное устройство
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} содержит конфликт слияния git: две рабочие копии взяли один и тот же номер клиента. Прервите слияние (git merge --abort), выполните resolve_client_clash в копии одной из двух веток, сделайте коммит и выполните слияние снова (слияние, а не rebase: git pull --no-rebase); настройте драйвер слияния; выбор одной версии оставит дважды использованные ID
@@ -3311,6 +3314,7 @@ yellow	жёлтый
 {}: a cable has 1 to {} cores	{}: в кабеле от 1 до {} жил
 {}: a layer name has at most {} characters	{}: имя слоя содержит не более {} знаков
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: имя слоя содержит только буквы от A до Z, цифры и знаки _ - $ .
+{}: a new row cannot make a page of the type {}	{}: новая строка не может создать страницу типа {}
 {}: a shield is drawn, but the cable is set to have none	{}: экран нарисован, но для кабеля задано отсутствие экрана
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: номер клеммы с ярусом задаётся через set_terminal, таблицу клемм или свойства редактора
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: провод {} мм² толще, чем принимает точка подключения (не более {} мм²)

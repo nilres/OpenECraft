@@ -697,6 +697,7 @@ Part numbers	Numere de articol
 Part numbers that differ only in case	Numere de articol care diferă doar prin majuscule/minuscule
 Part picture	Imaginea articolului
 Part {}	Articolul {}
+Part {} exists already	Articolul {} există deja
 Partition	Perete despărțitor
 Parts	Articole
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Articole (CSV, JSON, BMEcat, XML EPLAN, EDZ, AASX, ZIP)

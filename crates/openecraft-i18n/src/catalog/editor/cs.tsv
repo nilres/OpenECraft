@@ -703,6 +703,7 @@ Connection classes	Třídy spojení
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Bod definice spojení: určuje číslo, barvu, průřez a žílu kabelu spojení
 Connection point designations	Označení přípojných bodů
 Connection points 1 and 2 are connected inside	Přípojné body 1 a 2 jsou vnitřně propojeny
+Connection points both have: {}	Připojovací body, které mají oba: {}
 Connection:	Spojení:
 Connections ({})	Spojení ({})
 Connections / harness	Spojení / svazek
@@ -1845,6 +1846,7 @@ Made by hand, as the machining strategy says: {}	Dělá se ručně, jak říká 
 Made by machine	Dělá se strojem
 Main earthing busbar	Hlavní uzemňovací přípojnice
 Main part of the device	Hlavní artikl zařízení
+Main part: {} stays, {} becomes a further part	Hlavní artikl: {} zůstává, {} se stane dalším artiklem
 Main working window	Hlavní pracovní okno
 Make main terminals	Změnit na hlavní svorky
 Make ordinary terminals	Změnit na běžné svorky
@@ -3564,6 +3566,7 @@ The daylight of the rooms over the year of weather of the plot: the share of the
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Dny zleva doprava, hodiny každého zdola nahoru, v barvách průměrné osvětlenosti přes pracovní rovinu; čáry vyznačují hodiny využití
 The definition was changed meanwhile: Save replaces that version	Definice se mezitím změnila: Uložit nahradí tuto verzi
 The description and the values of the existing device stay; only missing ones are filled in.	Popis a hodnoty existujícího přístroje zůstanou; doplní se jen chybějící.
+The device has {} main functions afterwards	Přístroj bude mít poté hlavních funkcí: {}
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Přístroj nebo odbočná krabice obvodu, ze které vede kabel dalšího přístroje: tam se obvod větví
 The devices do not fit onto the rail	Přístroje se na lištu nevejdou
 The devices of a page move along with its structure. An empty name takes the free name shown.	Přístroje stránky se přesunou s její strukturou. Prázdný název převezme zobrazený volný název.
@@ -3994,6 +3997,7 @@ Uses of the properties	Použití vlastností
 Value sets	Sady hodnot
 Values (KEY=value; …)	Hodnoty (KEY=hodnota; …)
 Values separated by commas	Hodnoty oddělené čárkami
+Values that differ: choose the one that stays	Rozdílné hodnoty: vyberte tu, která zůstane
 Values without a property definition (free project properties, removed definitions)	Hodnoty bez definice vlastnosti (volné vlastnosti projektu, odebrané definice)
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Ventilové terminály, jednotky úpravy vzduchu a rozvodové bloky: jejich tekutinové přístroje v pořadí míst, oddělené mezerami.
 Variable	Proměnná
@@ -4380,6 +4384,8 @@ x {}, z {}	x {}, z {}
 {} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} nelze převést na místě, protože jeho originál nelze zachovat vedle: {}.
 {} catalog parts added	Přidáno artiklů katalogu: {}
 {} cells changed	Změněno buněk: {}
+{} cells changed, new: {}	Změněné buňky: {}, nové: {}
+{} cells changed, new: {}, {} problems: {}	Změněné buňky: {}, nové: {}, problémy ({}): {}
 {} cells changed, {} problems: {}	Změněno buněk: {}, problémy ({}): {}
 {} change requests added, {} updated	Požadavky na změnu: přidáno {}, aktualizováno {}
 {} changed since mounted · {} problems	Změněno od montáže: {} · problémy: {}

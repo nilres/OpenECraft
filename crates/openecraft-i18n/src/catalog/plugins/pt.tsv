@@ -8,6 +8,7 @@ A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Uma pe
 A connection needs two different connection points	Uma conexão precisa de dois pontos de conexão diferentes
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	Uma restrição diz como dois elementos de um armário ficam um em relação ao outro. Os elementos podem ser afastados: nada os segue sozinho. Solução: voltar os elementos ao lugar, mudar o valor da restrição ou excluí-la.
 A copper bar needs at least one segment	Uma barra de cobre precisa de pelo menos um trecho
+A device cannot join itself	Um dispositivo não pode ser unido a si mesmo
 A mounting plane cannot be parallel to {}	Um plano de montagem não pode ser paralelo a {}
 A new formula {} needs its formula	Uma nova fórmula {} precisa de sua fórmula
 A new page type needs the built-in type it is based on: {}	Um novo tipo de página precisa do tipo integrado em que se baseia: {}
@@ -848,6 +849,7 @@ Lists the translation dictionary of the project texts (source line and translati
 Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	Lista os esquemas de atualização de macros: quais caixas de macro update_macro e update_macro_boxes abrangem com um esquema, a quantas caixas seus nomes correspondem, os nomes que nada tem no projeto e a norma de onde vem (general: o do projeto)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	Lista os usos que uma sala pode ter para o cálculo de iluminação, com a iluminância (lx), a uniformidade e o limite do índice de ofuscamento (UGR) que cada um exige
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	Lista as vistas (navegadores e listas de objetos, integradas, de plugins e do projeto): nome para run_view, título e entradas
+Lists what does not go together when a device joins another one (rename_device with merge): different values of a property, two main parts or main functions, connection point designations both have. Changes nothing	Lista o que não combina quando um dispositivo se une a outro (rename_device com merge): valores diferentes de uma propriedade, duas peças principais ou funções principais, designações de pontos de conexão presentes em ambos. Não altera nada
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Lista o que o circuito move na simulação: os movimentos do projeto e os criados para os cilindros do esquema de fluidos, com os dispositivos que os movem e suas chaves de posição
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Lista o que o cálculo de iluminação conhece das salas: uso, iluminância exigida (lx), uniformidade, plano de trabalho, refletâncias, e as luminárias com seu lugar na planta baixa da sala (x, z em mm), altura acima do piso, fluxo luminoso (lm), potência (W) e a origem de sua distribuição luminosa (file, flux: só o fluxo luminoso é conhecido, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Lista onde um dispositivo aparece: os seus símbolos nas páginas e os seus itens no layout do painel, cada um com o seu tipo de representação (multi_line, single_line, overview, panel_2d, layout_3d …)
@@ -1651,6 +1653,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Símb
 T-connections: dot, large_dot or none	Junções em T: dot, large_dot ou none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Peça em T: direção da haste; ponte: lado de onde vem a conexão (left, right, up ou down)
 Tag new devices by the format (default off: letter & n)	Identificar novos dispositivos pelo formato (padrão desligado: letter & n)
+Tag of the device it joins	Identificador do dispositivo ao qual se une
+Tag of the device that joins	Identificador do dispositivo que se une
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Identificador do primeiro dispositivo; seu último número continua a contagem (padrão: o próximo identificador livre com as letras da peça)
 Tag of the other device	Identificador do outro dispositivo
 Tag of the terminal strip, e.g. -X1	Identificador da régua de bornes, por exemplo, -X1
@@ -2013,6 +2017,7 @@ Wires crossing without connection: none, arc, bridge or gap	Fios que se cruzam s
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Fios finos demais para seu dispositivo de proteção e a queda de tensão dos cabos (IEC 60204-1)
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	Com line 0: o ponto de conexão ao qual a conexão leva, <id do símbolo>:<índice do pino>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Com line 0: o ponto de conexão de onde a conexão parte, <id do símbolo>:<índice do pino>
+With merge: the keys of the properties (list_merge_conflicts) whose values are taken from the device that joins, in place of those of the existing one	Com merge: as chaves das propriedades (list_merge_conflicts) cujos valores são tomados do dispositivo que se une, no lugar dos do existente
 With pages for every group: one page without rows while no group has any (default false)	Com páginas para cada grupo: uma página sem linhas enquanto nenhum grupo tiver alguma (padrão false)
 With sort_connected also the PE terminals (default: they stay where they are)	Com sort_connected, também os bornes PE (padrão: ficam onde estão)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	Com structure different, somente os aspectos diferentes da página de destino: +CAB2/3.4 (padrão false)
@@ -2091,6 +2096,8 @@ scale, scale_round or keep	scale, scale_round ou keep
 sequential, page_column, potential or format	sequential, page_column, potential ou format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium ou plastic
 source, target or none	source (origem), target (destino) ou none (nenhum)
+take is a list of property keys	take é uma lista de chaves de propriedades
+take needs merge	take requer merge
 text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text, multiline, integer, number, bool, choice, date, link ou quantity (padrão text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt ou it
 too long	longo demais

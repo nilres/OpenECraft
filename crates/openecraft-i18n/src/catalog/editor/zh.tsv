@@ -684,6 +684,7 @@ Connection classes	连接类别列表
 Connection definition point: defines number, colour, cross-section and cable core of a connection	连接定义点：定义连接的编号、颜色、截面积和电缆芯线
 Connection point designations	连接点标识
 Connection points 1 and 2 are connected inside	连接点 1 和 2 在内部相连
+Connection points both have: {}	两者都有的连接点：{}
 Connection:	连接：
 Connections ({})	连接（{}）
 Connections / harness	连接 / 线束
@@ -1796,6 +1797,7 @@ Made by hand, as the machining strategy says: {}	按加工策略由手工制作�
 Made by machine	由机器制作
 Main earthing busbar	总接地母线
 Main part of the device	设备的主部件
+Main part: {} stays, {} becomes a further part	主部件：保留 {}，{} 成为附加部件
 Main working window	主工作窗口
 Make main terminals	设为主端子
 Make ordinary terminals	设为普通端子
@@ -3460,6 +3462,7 @@ The daylight of the rooms over the year of weather of the plot: the share of the
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	各天从左到右，每天的各小时从下到上，以工作面平均照度的颜色表示；线条标出使用小时
 The definition was changed meanwhile: Save replaces that version	定义在此期间已更改：保存将替换该版本
 The description and the values of the existing device stay; only missing ones are filled in.	保留现有设备的说明和数值；仅添加缺少的内容。
+The device has {} main functions afterwards	合并后该设备有 {} 个主功能
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	下一个设备的电缆所来自的回路设备或接线盒：回路在此分支
 The devices do not fit onto the rail	设备无法放入导轨
 The devices of a page move along with its structure. An empty name takes the free name shown.	页上的设备随其结构一起移动。名称为空时使用显示的可用名称。
@@ -3877,6 +3880,7 @@ Uses of the properties	属性的使用
 Value sets	值集
 Values (KEY=value; …)	值（KEY=值; …）
 Values separated by commas	值以逗号分隔
+Values that differ: choose the one that stays	不同的值：选择要保留的值
 Values without a property definition (free project properties, removed definitions)	无属性定义的值（自由项目属性、已删除的定义）
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	阀岛、气源处理单元和汇流板：其流体设备按位置顺序排列，以空格分隔。
 Variable	变量
@@ -4251,6 +4255,8 @@ x {}, z {}	x {}, z {}
 {} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	无法在旁边保留原文件，因此不能就地转换 {}：{}。
 {} catalog parts added	已添加 {} 个目录部件
 {} cells changed	已更改 {} 个单元格
+{} cells changed, new: {}	已更改 {} 个单元格，新建：{}
+{} cells changed, new: {}, {} problems: {}	已更改 {} 个单元格，新建：{}，{} 个问题：{}
 {} cells changed, {} problems: {}	已更改 {} 个单元格，{} 个问题：{}
 {} change requests added, {} updated	已添加 {} 个变更请求，已更新 {} 个
 {} changed since mounted · {} problems	{} 个自安装后已更改 · {} 个问题

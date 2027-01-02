@@ -703,6 +703,7 @@ Connection classes	Clase de conexiune
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Punct de definire a conexiunii: definește numărul, culoarea, secțiunea și firul de cablu al unei conexiuni
 Connection point designations	Denumiri puncte de conexiune
 Connection points 1 and 2 are connected inside	Punctele de conexiune 1 și 2 sunt conectate intern
+Connection points both have: {}	Puncte de conexiune prezente la ambele: {}
 Connection:	Conexiune:
 Connections ({})	Conexiuni ({})
 Connections / harness	Conexiuni / cablaj
@@ -1845,6 +1846,7 @@ Made by hand, as the machining strategy says: {}	Făcut manual, cum spune strate
 Made by machine	Făcut de mașină
 Main earthing busbar	Bara principală de împământare
 Main part of the device	Articolul principal al echipamentului
+Main part: {} stays, {} becomes a further part	Articol principal: {} rămâne, {} devine articol suplimentar
 Main working window	Fereastra de lucru principală
 Make main terminals	Transformă în borne principale
 Make ordinary terminals	Transformă în borne obișnuite
@@ -3564,6 +3566,7 @@ The daylight of the rooms over the year of weather of the plot: the share of the
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Zilele de la stânga la dreapta, orele fiecăreia de jos în sus, în culorile iluminării medii pe planul util; liniile marchează orele de utilizare
 The definition was changed meanwhile: Save replaces that version	Definiția s-a schimbat între timp: Salvare înlocuiește acea versiune
 The description and the values of the existing device stay; only missing ones are filled in.	Descrierea și valorile dispozitivului existent rămân; se completează doar cele lipsă.
+The device has {} main functions afterwards	Dispozitivul va avea apoi {} funcții principale
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Aparatul sau doza de derivație a circuitului de la care vine cablul următorului aparat: acolo circuitul se ramifică
 The devices do not fit onto the rail	Dispozitivele nu încap pe șină
 The devices of a page move along with its structure. An empty name takes the free name shown.	Aparatele unei pagini urmează structura acesteia. Un nume gol preia numele liber afișat.
@@ -3993,6 +3996,7 @@ Uses of the properties	Utilizările proprietăților
 Value sets	Seturi de valori
 Values (KEY=value; …)	Valori (KEY=valoare; …)
 Values separated by commas	Valori separate prin virgule
+Values that differ: choose the one that stays	Valori diferite: alegeți-o pe cea care rămâne
 Values without a property definition (free project properties, removed definitions)	Valori fără definiție de proprietate (proprietăți libere ale proiectului, definiții eliminate)
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Insule de ventile, unități de preparare a aerului și blocuri distribuitoare: dispozitivele lor de fluid în ordinea locurilor, separate prin spații.
 Variable	Variabilă
@@ -4379,6 +4383,8 @@ x {}, z {}	x {}, z {}
 {} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} nu poate fi convertit pe loc, deoarece originalul nu poate fi păstrat alături: {}.
 {} catalog parts added	S-au adăugat {} articole de catalog
 {} cells changed	{} celule modificate
+{} cells changed, new: {}	{} celule modificate, noi: {}
+{} cells changed, new: {}, {} problems: {}	{} celule modificate, noi: {}, {} probleme: {}
 {} cells changed, {} problems: {}	{} celule modificate, {} probleme: {}
 {} change requests added, {} updated	{} cereri de modificare adăugate, {} actualizate
 {} changed since mounted · {} problems	{} modificate de la montare · {} probleme

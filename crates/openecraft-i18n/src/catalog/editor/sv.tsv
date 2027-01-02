@@ -704,6 +704,7 @@ Connection classes	Förbindelseklasser
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Förbindelsedefinitionspunkt: definierar nummer, färg, tvärsnitt och kabelledare för en förbindelse
 Connection point designations	Anslutningspunktsbeteckningar
 Connection points 1 and 2 are connected inside	Anslutningspunkt 1 och 2 är internt förbundna
+Connection points both have: {}	Anslutningspunkter som båda har: {}
 Connection:	Förbindelse:
 Connections ({})	Förbindelser ({})
 Connections / harness	Förbindelser / kabelstam
@@ -1846,6 +1847,7 @@ Made by hand, as the machining strategy says: {}	Görs för hand, som bearbetnin
 Made by machine	Görs i maskin
 Main earthing busbar	Huvudjordningsskena
 Main part of the device	Enhetens huvudartikel
+Main part: {} stays, {} becomes a further part	Huvudartikel: {} blir kvar, {} blir en ytterligare artikel
 Main working window	Huvudarbetsfönster
 Make main terminals	Gör till huvudplintar
 Make ordinary terminals	Gör till vanliga plintar
@@ -3568,6 +3570,7 @@ The daylight of the rooms over the year of weather of the plot: the share of the
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Dagarna från vänster till höger, varje dags timmar nerifrån och upp, i färgerna för medelbelysningsstyrkan över arbetsplanet; linjerna markerar användningstimmarna
 The definition was changed meanwhile: Save replaces that version	Definitionen har ändrats under tiden: Spara ersätter den versionen
 The description and the values of the existing device stay; only missing ones are filled in.	Beskrivningen och värdena för den befintliga apparaten behålls; bara de som saknas fylls i.
+The device has {} main functions afterwards	Apparaten har därefter {} huvudfunktioner
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Apparaten eller kopplingsdosan i gruppen som nästa apparats kabel kommer från: gruppen förgrenas där
 The devices do not fit onto the rail	Apparaterna får inte plats på skenan
 The devices of a page move along with its structure. An empty name takes the free name shown.	Apparaterna på en sida följer med dess struktur. Ett tomt namn får det lediga namn som visas.
@@ -3998,6 +4001,7 @@ Uses of the properties	Egenskapernas användning
 Value sets	Värdeuppsättningar
 Values (KEY=value; …)	Värden (KEY=värde; …)
 Values separated by commas	Värden åtskilda med kommatecken
+Values that differ: choose the one that stays	Olika värden: välj det som ska vara kvar
 Values without a property definition (free project properties, removed definitions)	Värden utan egenskapsdefinition (fria projektegenskaper, borttagna definitioner)
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Ventilterminaler, luftberedningsaggregat och fördelarblock: deras fluidapparater i platsordning, åtskilda med blanksteg.
 Variable	Variabel
@@ -4384,6 +4388,8 @@ x {}, z {}	x {}, z {}
 {} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} kan inte konverteras på plats, eftersom originalet inte kan behållas bredvid: {}.
 {} catalog parts added	{} katalogartiklar tillagda
 {} cells changed	{} celler ändrade
+{} cells changed, new: {}	{} celler ändrade, nya: {}
+{} cells changed, new: {}, {} problems: {}	{} celler ändrade, nya: {}, {} problem: {}
 {} cells changed, {} problems: {}	{} celler ändrade, {} problem: {}
 {} change requests added, {} updated	{} ändringsbegäranden tillagda, {} uppdaterade
 {} changed since mounted · {} problems	{} ändrade sedan monteringen · {} problem

@@ -1579,6 +1579,10 @@ main functions are left to the checks. Two terminal strips, plugs, PLC cards or 
 stations are not merged, nor two devices that both have results in the inspection and test
 report. Without `merge` a tag that exists is refused.
 
+`list_merge_conflicts` (`tag`, `into`) says beforehand what does not go together: `problem` (why it cannot be merged) and
+`conflicts` of the kinds `value`, `main_part`, `main_functions` and `connection_points`. `take` of `rename_device` names
+the properties whose value comes from the device that joins.
+
 `exchange_device_tags` exchanges the tags of two devices (`tag`, `other`) in one step: each keeps its id,
 functions, parts, data, places and connections. Cables and harnesses, and devices with functions on released
 pages, are refused.

@@ -704,6 +704,7 @@ Connection classes	Verbindingsklassen
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Verbindingsdefinitiepunt: bepaalt nummer, kleur, doorsnede en kabelader van een verbinding
 Connection point designations	Aansluitbenamingen
 Connection points 1 and 2 are connected inside	Aansluitpunten 1 en 2 zijn intern verbonden
+Connection points both have: {}	Aansluitpunten die beide hebben: {}
 Connection:	Verbinding:
 Connections ({})	Verbindingen ({})
 Connections / harness	Verbindingen / kabelboom
@@ -1846,6 +1847,7 @@ Made by hand, as the machining strategy says: {}	Met de hand gemaakt, zoals de b
 Made by machine	Machinaal gemaakt
 Main earthing busbar	Hoofdaardrail
 Main part of the device	Hoofdartikel van het apparaat
+Main part: {} stays, {} becomes a further part	Hoofdartikel: {} blijft, {} wordt een verder artikel
 Main working window	Hoofdwerkvenster
 Make main terminals	Tot hoofdklemmen maken
 Make ordinary terminals	Tot gewone klemmen maken
@@ -3568,6 +3570,7 @@ The daylight of the rooms over the year of weather of the plot: the share of the
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	De dagen van links naar rechts, de uren van elk van onder naar boven, in de kleuren van de verlichtingssterkte gemiddeld over het werkvlak; de lijnen markeren de gebruiksuren
 The definition was changed meanwhile: Save replaces that version	De definitie is intussen gewijzigd: Opslaan vervangt die versie
 The description and the values of the existing device stay; only missing ones are filled in.	De omschrijving en waarden van het bestaande apparaat blijven; alleen ontbrekende worden aangevuld.
+The device has {} main functions afterwards	Het apparaat heeft daarna {} hoofdfuncties
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Het apparaat of de aftakdoos van de groep waar de kabel van het volgende apparaat vandaan komt: daar vertakt de groep
 The devices do not fit onto the rail	De apparaten passen niet op de rail
 The devices of a page move along with its structure. An empty name takes the free name shown.	De componenten van een pagina gaan mee met de structuur. Een lege naam krijgt de getoonde vrije naam.
@@ -3998,6 +4001,7 @@ Uses of the properties	Gebruik van de eigenschappen
 Value sets	Waardensets
 Values (KEY=value; …)	Waarden (KEY=waarde; …)
 Values separated by commas	Waarden, gescheiden door komma's
+Values that differ: choose the one that stays	Verschillende waarden: kies welke blijft
 Values without a property definition (free project properties, removed definitions)	Waarden zonder eigenschapsdefinitie (vrije projecteigenschappen, verwijderde definities)
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Ventieleilanden, verzorgingseenheden en verdeelblokken: hun vloeistoftechnische apparaten in plaatsvolgorde, gescheiden door spaties.
 Variable	Variabele
@@ -4384,6 +4388,8 @@ x {}, z {}	x {}, z {}
 {} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} kan niet ter plaatse worden geconverteerd, omdat het origineel er niet naast kan worden bewaard: {}.
 {} catalog parts added	{} catalogusartikelen toegevoegd
 {} cells changed	{} cellen gewijzigd
+{} cells changed, new: {}	{} cellen gewijzigd, nieuw: {}
+{} cells changed, new: {}, {} problems: {}	{} cellen gewijzigd, nieuw: {}, {} problemen: {}
 {} cells changed, {} problems: {}	{} cellen gewijzigd, {} problemen: {}
 {} change requests added, {} updated	{} wijzigingsverzoeken toegevoegd, {} bijgewerkt
 {} changed since mounted · {} problems	{} gewijzigd sinds montage · {} problemen

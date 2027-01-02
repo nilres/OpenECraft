@@ -37,7 +37,6 @@ A corner of the region is no finite number	Et hjørne i området er ikke et ende
 A corner of the region lies more than {} mm from the origin	Et hjørne af området ligger mere end {} mm fra origo
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	En dagslysfaktor ligger mellem 0 og 100 %; 0 bruger den for anvendelsen
 A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	En enhed eller et kabel har en betegnelse med spørgsmålstegn, eller en enhed har ingen betegnelse: Den blev placeret eller indsat til senere nummerering, og ingen rapport medtager en enhed uden betegnelse. Afhjælpning: Kør nummereringen af enheder eller kabler for dem, eller angiv en betegnelse manuelt.
-A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	En enhed eller et kabel har en betegnelse med spørgsmålstegn: Den blev indsat til senere nummerering. Afhjælpning: Kør nummereringen af enheder eller kabler for betegnelserne med spørgsmålstegn, eller angiv en betegnelse manuelt.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Et apparat eller tilbehør er skruet på en plade, men dets artikel angiver ingen monteringshuller, eller et apparat sidder i døren, og dets artikel angiver ingen udskæring. Boremønsteret og maskinernes programmer antager så to huller i modsatte hjørner eller en udskæring efter dets omrids (Ø 22.5 mm for betjenings- og signalapparater), som måske ikke passer. Løsning: indtast artiklens monteringshuller eller udskæring fra producentens tegning, eller slå Bearbejdning fra for elementet, og lav dem i hånden.
 A device tag must not be empty	En komponentbetegnelse må ikke være tom
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Et stof lader 0 til 1 af lyset passere, og dets åbninger udgør højst så meget
@@ -54,6 +53,7 @@ A luminaire turns in steps of 90°	En armatur drejes i trin på 90°
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	En fletning, rebase eller cherry-pick er i gang: afbryd den først (git merge --abort, git rebase --abort eller git cherry-pick --abort), og kør derefter resolve_client_clash
 A name expected at the end of the program	Der forventes et navn i slutningen af programmet
 A name expected instead of {}	Der forventes et navn i stedet for {}
+A new row needs a value in the column {}	En ny række kræver en værdi i kolonnen {}
 A number for every level	Et nummer til hver etage
 A page named {} already exists	Der findes allerede en side med navnet {}
 A page needs a name	En side skal have et navn
@@ -1689,6 +1689,7 @@ Page order	Siderækkefølge
 Page property of the property database (by key)	Sideegenskab i egenskabsdatabasen (via nøgle)
 Page structure (=A1+CAB1)	Sidestruktur (=A1+CAB1)
 Page types	Sidetyper
+Page {} already exists	Siden {} findes allerede
 Page {} has no single-line symbols	Side {} har ingen enstregede symboler
 Page {} is locked	Side {} er låst
 Page {} is no schematic, overview or graphics page: it takes no objects	Side {} er ikke en diagram-, oversigts- eller grafikside: den kan ikke modtage objekter
@@ -3133,6 +3134,7 @@ yellow	gul
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} og {} er begge en klemrække, et stik eller et PLC-kort og kan ikke lægges sammen
 {} and {} are not selective	{} og {} er ikke selektive
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} og {} har begge resultater i eftersyns- og afprøvningsrapporten; slet først resultaterne for den ene
+{} and {} have no different values of {}	{} og {} har ingen forskellige værdier af {}
 {} and {} join more than one connection	{} og {} forbinder mere end én forbindelse
 {} cannot be changed	{} kan ikke ændres
 {} cannot be removed	{} kan ikke fjernes
@@ -3174,6 +3176,7 @@ yellow	gul
 {} has no input {}	{} har ingen indgang {}
 {} has no number at its end to count on	{} har intet nummer til sidst at tælle videre fra
 {} has no part {}	{} har ingen artikel {}
+{} has no symbol for a function text	{} har intet symbol til en funktionstekst
 {} has nothing to manufacture	{} har intet at producere
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} har projektet åbent med OpenECraft {} (forbindelsesversion {}), dette program er OpenECraft {} (forbindelsesversion {}): alle, der deler mappen, skal bruge samme version
 {} has three phases: it needs a three-phase protective device	{} har tre faser: det skal have en trefaset beskyttelsesenhed
@@ -3321,6 +3324,7 @@ yellow	gul
 {}: a cable has 1 to {} cores	{}: et kabel har 1 til {} ledere
 {}: a layer name has at most {} characters	{}: et lagnavn har højst {} tegn
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: et lagnavn har kun bogstaverne A til Z, cifre og tegnene _ - $ .
+{}: a new row cannot make a page of the type {}	{}: en ny række kan ikke oprette en side af typen {}
 {}: a shield is drawn, but the cable is set to have none	{}: en skærm er tegnet, men kablet er indstillet til ingen skærm
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: et klemnummer med etage sættes med set_terminal, klemtabellen eller editorens egenskaber
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: en ledning på {} mm² er tykkere, end tilslutningspunktet tager (højst {} mm²)

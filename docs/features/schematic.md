@@ -556,6 +556,10 @@ rotated selection; DXF / DWG import keeps text rotation, alignment and width fac
 have a width factor too, set in the properties of the symbol editor. Command line /
 MCP: `add_text`, `update_text`.
 
+*Rename device…* onto a tag that is taken offers to merge the two devices and lists what does not go together: values
+that differ, with a choice of the one that stays, two main parts or main functions and connection points both have.
+Command line / MCP: `list_merge_conflicts`, `rename_device` with `merge` and `take`.
+
 *Function texts of the device…* (*Devices*, or the menu of a selected symbol) lists all functions of a device on the
 pages with their function texts. *Use for all* carries one text over to the others, translations included; *Apply*
 enters what was edited as one step. A function on a released page keeps its text. Command line / MCP:

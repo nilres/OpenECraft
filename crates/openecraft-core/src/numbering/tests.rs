@@ -408,8 +408,16 @@ fn devices_placed_without_a_tag_get_theirs_from_the_run() {
     renumber_devices(&mut prj, &how);
     assert_eq!(prj.pages[0].symbols.iter().find(|s| s.id == bare[0].1).unwrap().tag, "-K2");
     assert!(untagged(&prj).is_empty());
-    // On a released page it stays without one.
+    // Shown on a released page too it stays without one, and so it does on one.
     prj.pages[0].symbols.iter_mut().find(|s| s.id == bare[0].1).unwrap().set_tag("");
+    let mut shown = prj.clone();
+    let id = shown.new_id();
+    let mut page = crate::model::Page::new(shown.new_id(), "99", "", crate::model::PageKind::Schematic);
+    page.symbols.push(crate::model::SymbolInst { id, sym: coil.key.to_string(), function: bare[0].1, ..Default::default() });
+    shown.pages.push(page);
+    assert_eq!(plan_devices(&shown, &how).len(), 1);
+    shown.pages.last_mut().unwrap().locked = true;
+    assert!(plan_devices(&shown, &how).is_empty());
     prj.pages[0].locked = true;
     assert!(plan_devices(&prj, &how).is_empty());
 }

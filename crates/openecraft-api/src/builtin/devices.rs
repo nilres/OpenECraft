@@ -229,8 +229,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("tag", Kind::Str, tr_const!("Current device tag")),
             param("new_tag", Kind::Str, tr_const!("New device tag")),
             optional("merge", Kind::Bool, tr_const!("Join the device of the new tag when it exists: functions, parts and data go to it (default off)")),
+            optional("take", Kind::List, tr_const!("With merge: the keys of the properties (list_merge_conflicts) whose values are taken from the device that joins, in place of those of the existing one")),
         ],
         run: rename_device,
+    },
+    CtxSpec {
+        name: "list_merge_conflicts",
+        help: tr_const!("Lists what does not go together when a device joins another one (rename_device with merge): different values of a property, two main parts or main functions, connection point designations both have. Changes nothing"),
+        params: &[param("tag", Kind::Str, tr_const!("Tag of the device that joins")), param("into", Kind::Str, tr_const!("Tag of the device it joins"))],
+        run: |c, a| list_merge_conflicts(c.project(), a),
     },
     CtxSpec {
         name: "list_function_texts",
@@ -1724,7 +1731,32 @@ fn list_devices(prj: &Project, _: &Args) -> Result<Value, String> {
     Ok(Value::Array(list.collect()))
 }
 
+fn list_merge_conflicts(prj: &Project, a: &Args) -> Result<Value, String> {
+    use openecraft_core::device_merge::{conflicts, Conflict};
+    let (tag, into) = (a.req("tag").trim(), a.req("into").trim());
+    if let Some(missing) = [tag, into].into_iter().find(|&t| !prj.all_tags().iter().any(|x| x == t) && !prj.unplaced_tags().any(|x| x == t)) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device {}", missing)));
+    }
+    if tag == into {
+        return Err(tr("A device cannot join itself").to_string());
+    }
+    let row = |c: Conflict| match c {
+        Conflict::Value { key, title, kept, dropped } => json!({ "kind": "value", "key": key, "title": title, "kept": kept, "dropped": dropped }),
+        Conflict::MainPart { kept, added } => json!({ "kind": "main_part", "kept": kept, "added": added }),
+        Conflict::MainFunctions { count } => json!({ "kind": "main_functions", "count": count }),
+        Conflict::ConnectionPoints { designations } => json!({ "kind": "connection_points", "designations": designations }),
+    };
+    // What stops the merge altogether comes first.
+    let problem = openecraft_core::placement_ops::merge_problem(prj, tag, into);
+    Ok(json!({ "problem": problem, "conflicts": conflicts(prj, tag, into).into_iter().map(row).collect::<Vec<_>>() }))
+}
+
 fn rename_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let malformed = || tr("take is a list of property keys").to_string();
+    let take: Vec<String> = a.value("take").map(|v| v.as_array().and_then(|l| l.iter().map(|k| k.as_str().map(String::from)).collect::<Option<_>>()).ok_or_else(malformed)).transpose()?.unwrap_or_default();
+    if !take.is_empty() && !a.flag("merge") {
+        return Err(tr("take needs merge").to_string());
+    }
     ctx.edit(|prj| {
     let (old, new) = (a.req("tag").trim(), a.req("new_tag").trim());
     if !prj.all_tags().iter().any(|t| t == old) && !prj.unplaced_tags().any(|t|t==old) {
@@ -1740,7 +1772,7 @@ fn rename_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if !released.is_empty() {
             return Err(released.refuse());
         }
-        openecraft_core::placement_ops::merge_device(prj, old, new);
+        openecraft_core::device_merge::merge(prj, old, new, &take)?;
         openecraft_core::netlist::ends::align_routes(prj);
         return Ok(json!({ "old": old, "new": new, "merged": true }));
     }

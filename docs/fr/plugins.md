@@ -1685,6 +1685,10 @@ principales sont signalées par les contrôles. Deux borniers, connecteurs, cart
 station API ne sont pas fusionnés, ni deux appareils qui ont tous deux des résultats dans le
 rapport de vérification. Sans `merge`, un repère existant est refusé.
 
+`list_merge_conflicts` (`tag`, `into`) dit d'avance ce qui ne va pas ensemble : `problem` (pourquoi la fusion est impossible)
+et `conflicts` des types `value`, `main_part`, `main_functions` et `connection_points`. `take` de `rename_device` nomme les
+propriétés dont la valeur vient de l'appareil qui rejoint.
+
 `exchange_device_tags` échange les repères de deux appareils (`tag`, `other`) en une étape : chacun garde son id,
 ses fonctions, articles, données, emplacements et liaisons. Les câbles et faisceaux, ainsi que les appareils ayant
 des fonctions sur des pages validées, sont refusés.

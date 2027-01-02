@@ -702,6 +702,7 @@ Connection classes	Класи з’єднань
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Точка визначення з’єднання: визначає номер, колір, переріз і жилу кабелю з’єднання
 Connection point designations	Позначення точок підключення
 Connection points 1 and 2 are connected inside	Точки підключення 1 і 2 з’єднані всередині
+Connection points both have: {}	Точки підключення, які мають обидва: {}
 Connection:	З’єднання:
 Connections ({})	З’єднання ({})
 Connections / harness	З’єднання / джгут
@@ -1844,6 +1845,7 @@ Made by hand, as the machining strategy says: {}	Робиться вручну, 
 Made by machine	Робиться на верстаті
 Main earthing busbar	Головна заземлювальна шина
 Main part of the device	Основний виріб пристрою
+Main part: {} stays, {} becomes a further part	Головний виріб: {} залишається, {} стає додатковим виробом
 Main working window	Головне робоче вікно
 Make main terminals	Зробити головними клемами
 Make ordinary terminals	Зробити звичайними клемами
@@ -3563,6 +3565,7 @@ The daylight of the rooms over the year of weather of the plot: the share of the
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Дні зліва направо, години кожного знизу догори, у кольорах середньої освітленості на робочій площині; лінії позначають години використання
 The definition was changed meanwhile: Save replaces that version	Визначення тим часом змінилося: «Зберегти» замінить цю версію
 The description and the values of the existing device stay; only missing ones are filled in.	Опис і значення наявного пристрою залишаються; доповнюються лише відсутні.
+The device has {} main functions afterwards	Після цього головних функцій у пристрою: {}
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Пристрій або відгалужувальна коробка кола, від якої йде кабель наступного пристрою: там коло розгалужується
 The devices do not fit onto the rail	Пристрої не вміщуються на рейці
 The devices of a page move along with its structure. An empty name takes the free name shown.	Пристрої сторінки переходять разом з її структурою. Порожня назва отримує показану вільну назву.
@@ -3993,6 +3996,7 @@ Uses of the properties	Використання властивостей
 Value sets	Набори значень
 Values (KEY=value; …)	Значення (KEY=значення; …)
 Values separated by commas	Значення через кому
+Values that differ: choose the one that stays	Різні значення: виберіть те, що залишиться
 Values without a property definition (free project properties, removed definitions)	Значення без визначення властивості (вільні властивості проєкту, вилучені визначення)
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Клапанні острови, блоки підготовки повітря та розподільні плити: їхні гідропневматичні пристрої в порядку місць, розділені пробілами.
 Variable	Змінна
@@ -4379,6 +4383,8 @@ x {}, z {}	x {}, z {}
 {} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} не можна перетворити на місці, оскільки оригінал не можна зберегти поруч: {}.
 {} catalog parts added	Додано виробів каталогу: {}
 {} cells changed	Змінено клітинок: {}
+{} cells changed, new: {}	Змінено комірок: {}, нові: {}
+{} cells changed, new: {}, {} problems: {}	Змінено комірок: {}, нові: {}, проблеми ({}): {}
 {} cells changed, {} problems: {}	Змінено клітинок: {}, проблем: {}: {}
 {} change requests added, {} updated	Запитів на зміни додано: {}, оновлено: {}
 {} changed since mounted · {} problems	Змінено після встановлення: {} · проблем: {}

@@ -721,6 +721,7 @@ Connection classes	Bağlantı sınıfları
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Bağlantı tanım noktası: bir bağlantının numarasını, rengini, kesitini ve kablo damarını belirler
 Connection point designations	Bağlantı noktası tanımları
 Connection points 1 and 2 are connected inside	Bağlantı noktaları 1 ve 2 içeriden bağlı
+Connection points both have: {}	İkisinde de bulunan bağlantı noktaları: {}
 Connection:	Bağlantı:
 Connections ({})	Bağlantılar ({})
 Connections / harness	Bağlantılar / kablo demeti
@@ -1910,6 +1911,7 @@ Made by hand, as the machining strategy says: {}	İşleme stratejisine göre ell
 Made by machine	Makineyle yapılır
 Main earthing busbar	Ana topraklama barası
 Main part of the device	Cihazın ana parçası
+Main part: {} stays, {} becomes a further part	Ana parça: {} kalır, {} ek parça olur
 Main working window	Ana çalışma penceresi
 Make main terminals	Ana klemens yap
 Make ordinary terminals	Normal klemens yap
@@ -3672,6 +3674,7 @@ The daylight of the rooms over the year of weather of the plot: the share of the
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Günler soldan sağa, her birinin saatleri aşağıdan yukarıya, çalışma düzlemi üzerindeki ortalama aydınlık şiddetinin renkleriyle; çizgiler kullanım saatlerini işaretler
 The definition was changed meanwhile: Save replaces that version	Tanım bu arada değişti: Kaydet o sürümün yerini alır
 The description and the values of the existing device stay; only missing ones are filled in.	Mevcut cihazın açıklaması ve değerleri kalır; yalnızca eksik olanlar tamamlanır.
+The device has {} main functions afterwards	Cihazın ardından {} ana fonksiyonu olur
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Bir sonraki cihazın kablosunun geldiği devrenin cihazı veya buatı: devre orada dallanır
 The device tags of the view selected, else of all views of the page	Seçili görünümün, seçim yoksa sayfadaki bütün görünümlerin cihaz etiketleri
 The devices do not fit onto the rail	Cihazlar raya sığmıyor
@@ -4120,6 +4123,7 @@ Uses of the properties	Özelliklerin kullanımı
 Value sets	Değer kümeleri
 Values (KEY=value; …)	Değerler (KEY=değer; …)
 Values separated by commas	Virgülle ayrılmış değerler
+Values that differ: choose the one that stays	Farklı değerler: kalacak olanı seçin
 Values without a property definition (free project properties, removed definitions)	Özellik tanımı olmayan değerler (serbest proje özellikleri, kaldırılmış tanımlar)
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Valf adaları, şartlandırıcılar ve manifoldlar: yer sırasına göre, boşlukla ayrılmış akışkan cihazları.
 Variable	Değişken
@@ -4517,6 +4521,8 @@ x {}, z {}	x {}, z {}
 {} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	Orijinali yanında tutulamadığı için {} bulunduğu yerde dönüştürülemez: {}.
 {} catalog parts added	{} katalog parçası eklendi
 {} cells changed	{} hücre değiştirildi
+{} cells changed, new: {}	{} hücre değiştirildi, yeni: {}
+{} cells changed, new: {}, {} problems: {}	{} hücre değiştirildi, yeni: {}, {} sorun: {}
 {} cells changed, {} problems: {}	{} hücre değiştirildi, {} sorun: {}
 {} change requests added, {} updated	{} değişiklik talebi eklendi, {} güncellendi
 {} changed since mounted · {} problems	{} montajdan sonra değişti · {} sorun

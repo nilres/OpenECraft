@@ -1685,6 +1685,10 @@ SPS-Karten oder Köpfe von SPS-Stationen werden nicht zusammengeführt, ebenso w
 Betriebsmittel, die beide Ergebnisse im Prüfprotokoll haben. Ohne `merge` wird ein vorhandenes
 Kennzeichen abgelehnt.
 
+`list_merge_conflicts` (`tag`, `into`) sagt vorher, was nicht zusammenpasst: `problem` (warum nicht zusammengeführt werden
+kann) und `conflicts` der Arten `value`, `main_part`, `main_functions` und `connection_points`. `take` von `rename_device`
+nennt die Eigenschaften, deren Wert vom hinzukommenden Betriebsmittel kommt.
+
 `exchange_device_tags` tauscht die Kennzeichen zweier Betriebsmittel (`tag`, `other`) in einem Schritt: jedes
 behält ID, Funktionen, Artikel, Daten, Plätze und Verbindungen. Kabel und Kabelbäume sowie Betriebsmittel mit
 Funktionen auf freigegebenen Seiten werden abgelehnt.
