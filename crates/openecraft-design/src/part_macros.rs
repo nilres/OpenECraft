@@ -127,5 +127,23 @@ pub fn place_panel_items(prj: &mut Project, enc: usize, id: u64) -> Vec<u64> {
     ids
 }
 
+/// Puts the devices `items` ([`panel::row::row`]) into the enclosure `enc`: one placed before moves there, another one
+/// brings the further items of its 3D macro. Gives the ids of the devices and those of the further items.
+pub fn place_devices(prj: &mut Project, enc: usize, items: Vec<panel::PanelItem>) -> (Vec<u64>, Vec<u64>) {
+    let (mut ids, mut around) = (Vec::new(), Vec::new());
+    for mut it in items {
+        let old = prj.layout.find_device(&it.tag).map(|(e, i)| (e, i.clone()));
+        let id = prj.new_id();
+        it.id = id;
+        ids.push(id);
+        prj.layout.enclosures[enc].items.push(it);
+        match old {
+            Some((oe, was)) => panel::row::take_place(prj, enc, id, oe, was),
+            None => around.extend(place_panel_items(prj, enc, id)),
+        }
+    }
+    (ids, around)
+}
+
 #[cfg(test)]
 mod tests;
