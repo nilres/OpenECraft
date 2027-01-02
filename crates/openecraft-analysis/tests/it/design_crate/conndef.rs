@@ -594,3 +594,24 @@ fn a_plan_to_a_parked_symbol_is_no_orphan_and_is_not_selected_with_the_drawing()
     prj.pages[0].symbols.retain(|s| s.id != lamp);
     assert_eq!(conndef::orphans(&prj).len(), 1);
 }
+
+/// With one number per wire a net has several connections: each has a description of its own, the colour is that of all.
+#[test]
+fn numbered_per_wire_a_description_stays_with_its_connection() {
+    let mut prj = Project::default();
+    let at: Vec<P> = [60.0, 100.0, 140.0].map(|x| sym(&mut prj, "coil", p(x, 80.0))).map(|id| pins(&prj, id)[0]).to_vec();
+    let wires = [wire(&mut prj, at[0], at[1]), wire(&mut prj, at[1], at[2])];
+    prj.wire_numbering.per = NumberPer::Wire;
+    let set = |prj: &mut Project, line: u64, change: conndef::Change| {
+        let open = Netlist::build(prj, false);
+        assert!(conndef::set_values(prj, &open, line, &change));
+    };
+    let described = |text: &str| conndef::Change { description: Some(text.into()), ..Default::default() };
+    let of = |prj: &Project| wires.map(|w| prj.pages[0].conn_defs.iter().filter(|c| c.line == w).map(|c| format!("{} {}", c.description, c.color)).collect::<Vec<_>>());
+    set(&mut prj, wires[1], described("second"));
+    assert_eq!(of(&prj), [vec![], vec!["second ".to_string()]]);
+    set(&mut prj, wires[0], described("first"));
+    assert_eq!(of(&prj), [vec!["first ".to_string()], vec!["second ".to_string()]]);
+    set(&mut prj, wires[0], conndef::Change { color: Some("RD".into()), ..described("") });
+    assert_eq!(of(&prj), [vec![" RD".to_string()], vec!["second RD".to_string()]]);
+}
