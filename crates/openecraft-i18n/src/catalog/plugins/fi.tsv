@@ -42,6 +42,7 @@ A numbering scheme needs segments, each with a key of its own and a step of 1 or
 A numbering scheme of the revision index needs a name	Revisioindeksin numerointikaava tarvitsee nimen
 A page type key is lower case letters, digits and _: {}	Sivutyypin avaimessa on pieniä kirjaimia, numeroita ja _: {}
 A page type that connects automatically must be analysed	Automaattisesti yhdistävä sivutyyppi on analysoitava
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	Asetuksissa annettu salasana ei saa alkaa eikä päättyä välilyöntiin, eikä siinä saa olla pilkkua lopussa tai kahta peräkkäin
 A pipe run keeps its corners: remove it and add it anew	Putkireitti säilyttää kulmansa: poista se ja lisää se uudelleen
 A polygon needs at least three points	Monikulmio tarvitsee vähintään kolme pistettä
 A polyline needs at least two points	Murtoviiva tarvitsee vähintään kaksi pistettä
@@ -56,7 +57,6 @@ A script does not run the PLC {}: it is outside the simulation	Skripti ei suorit
 A script goes through at most {} elements of its lists	Skripti käy läpi enintään {} elementtiä luetteloistaan
 A script keeps at most {} MB of answers	Skripti säilyttää enintään {} MB vastauksia
 A script runs at most {} commands	Skripti suorittaa enintään {} komentoa
-A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Toinen ohjelma jokaiselle, joka jättää pitokannaksia: se leikkaa vain nämä kannakset, kun palat on irrotettu
 A segment cannot be moved below itself	Segmenttiä ei voi siirtää itsensä alle
 A segment needs two different nodes	Osuus tarvitsee kaksi eri solmua
 A shape draws dash-dot through its layer: put it on a layer with the line type dash-dot	Muoto piirretään pisteviivana tasonsa kautta: aseta se tasolle, jonka viivatyyppi on pisteviiva
@@ -271,6 +271,7 @@ Bus system {} exists already	Väyläjärjestelmä {} on jo olemassa
 Busbar machine program (CSV)	Kiskontyöstökoneen ohjelma (CSV)
 CNC machine with its tools (JSON)	CNC-kone työkaluineen (JSON)
 CNC operations	CNC-työvaiheet
+CNC programs (ZIP)	CNC-ohjelmat (ZIP)
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	CNC-ohjelmat pora-, jyrsin- ja lävistyskoneille, kuparikiskojen taivutus, kotelokonfiguraattori, luovutus tuotantoon ja tuotannon palaute
 CPU identifier of a CPU card, without a period	CPU-kortin CPU-tunniste ilman pistettä
 Cable definition id	Kaapelimäärityksen ID
@@ -460,7 +461,6 @@ Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Ääriviivan kul
 Corners of the plot boundary in the plant (x, z in mm)	Tontin rajan kulmapisteet laitoksessa (x, z millimetreinä)
 Corners of the way in the plant (x, z in mm)	Reitin kulmapisteet laitoksessa (x, z millimetreinä)
 Corners on the face in mm from its top left corner, at right angles	Kulmapisteet pinnalla millimetreinä sen vasemmasta yläkulmasta suorissa kulmissa
-Correction of the time estimate	Aika-arvion korjaus
 Corrects the date, the author or the description of a revision or checkpoint, released ones too; its index and the pages it keeps stay	Korjaa revision tai tarkistuspisteen päivämäärän, tekijän tai kuvauksen, myös julkaistujen; sen indeksi ja sen säilyttämät sivut pysyvät
 Cost of free air against ducts and routing paths	Vapaan reitityksen kustannus suhteessa kouruihin ja reitityspolkuihin
 Counting step (default 1)	Laskennan askel (oletus 1)
@@ -516,7 +516,6 @@ Cut lengths of cables rounded up to this step in mm	Kaapelien katkaisupituudet p
 Cut lengths of tubes rounded up to this step in mm	Putkien katkaisupituudet pyöristetään ylöspäin tähän askeleeseen millimetreinä
 Cut lengths of wires rounded up to this step in mm	Johtojen katkaisupituudet pyöristetään ylöspäin tähän askeleeseen millimetreinä
 Cut lengths rounded up to this step in metres	Katkaisupituudet pyöristetään ylöspäin tähän askeleeseen metreinä
-Cut threads on the machine	Tee kierteet koneella
 Cuts an opening into a face of an enclosure: a rectangle, a round one, a slot, a hexagon or an octagon	Leikkaa aukon kotelon pintaan: suorakulmio, pyöreä, pitkä reikä, kuusikulmio tai kahdeksankulmio
 Cutting allowance per tube end in mm	Katkaisuvara putken päätä kohden millimetreinä
 Cycle time in ms (default: 10)	Kiertoaika millisekunteina (oletus: 10)
@@ -1005,7 +1004,6 @@ How lines are laid in rooms: surface, wall (flush-mounted in the walls) or floor
 How many of the first texts docked to this one are centred on it (0 to 3)	Kuinka monta ensimmäisistä tähän telakoiduista teksteistä keskitetään siihen (0–3)
 How strongly it is shown, 0 (hidden) to 1	Näkyvyyden voimakkuus, 0 (piilotettu) – 1
 How the pattern lies on an outline: segment (anew at every corner) or continuous	Miten kuvio kulkee ääriviivalla: segment (uudelleen jokaisesta kulmasta) tai continuous (jatkuva)
-How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Ohjelmien nimet ilman tiedostopäätettä, paikkamerkkeinä {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} ja {number}; {number:4} on nelinumeroinen; tyhjä: {enclosure}_{sheet}
 Hyperlink (URL)	Hyperlinkki (URL)
 ID of the door crossing	Oven ylityksen tunnus
 ID of the object in the other system	Kohteen ID toisessa järjestelmässä
@@ -1218,9 +1216,6 @@ Language of the project texts and reports (a project language, default the sourc
 Language the project texts are written in, e.g. en	Kieli, jolla projektin tekstit on kirjoitettu, esim. en
 Languages of the project the pages show together, in this order, separated by commas or blanks; empty: the source language alone	Projektin kielet, jotka sivut näyttävät yhdessä tässä järjestyksessä pilkuilla tai välilyönneillä erotettuina; tyhjä: vain lähdekieli
 Languages shown: source (as the project says: its display languages), stacked, side_by_side, neutral, a language code, dialog (the language of the user interface) or display1 to display5 (a display language)	Näytettävät kielet: source (projektin mukaisesti: sen näyttökielet), stacked, side_by_side, neutral, kielikoodi, dialog (käyttöliittymän kieli) tai display1–display5 (näyttökieli)
-Larger round holes are milled, mm	Suuremmat pyöreät reiät jyrsitään, mm
-Largest difference between hole and tool, mm	Suurin ero reiän ja työkalun välillä, mm
-Largest difference of the next tool from the hole, mm	Seuraavan työkalun suurin ero reikään, mm
 Largest rated current of the short-circuit protective device the Icc holds for, in A (0: any)	Suurin oikosulkusuojalaitteen nimellisvirta ampeereina, jolle Icc on voimassa (0: mikä tahansa)
 Latitude (WGS 84) in degrees	Leveysaste (WGS 84) asteina
 Latitude in degrees, north positive; give it with the longitude	Leveysaste asteina, pohjoinen positiivinen; anna se pituusasteen kanssa
@@ -1257,9 +1252,6 @@ Left side bayed (no side panel)	Vasen puoli rivitetty (ei sivuseinää)
 Length added at each cable end in metres	Kuhunkin kaapelin päähän lisättävä pituus metreinä
 Length added to each cable end in mm	Jokaiseen kaapelin päähän lisättävä pituus millimetreinä
 Length from the node to the device in metres	Pituus solmusta laitteeseen metreinä
-Length from which an edge of a cutout gets one holding tab, mm	Pituus, josta alkaen aukon reuna saa yhden pitokannaksen, mm
-Length from which an edge of a cutout gets three holding tabs, mm	Pituus, josta alkaen aukon reuna saa kolme pitokannasta, mm
-Length from which an edge of a cutout gets two holding tabs, mm	Pituus, josta alkaen aukon reuna saa kaksi pitokannasta, mm
 Length in m	Pituus metreinä
 Length in metres	Pituus metreinä
 Length in metres (default from the node positions)	Pituus metreinä (oletus solmujen sijainneista)
@@ -1476,8 +1468,6 @@ Machine id (default: the machine of the sheets)	Koneen tunnus (oletus: levyjen k
 Machine id (snake_case)	Koneen ID (snake_case)
 Machine id {} is not snake_case	Koneen ID {} ei ole snake_case-muotoinen
 Machine of that face (empty: the sheet machine)	Kyseisen pinnan kone (tyhjä: levykone)
-Machine of the copper bars	Kuparikiskojen kone
-Machine of the sheet metal faces	Levypintojen kone
 Machine {} is in use	Kone {} on käytössä
 Macro box id from insert_macro or list_macro_boxes	Makrolaatikon tunniste komennosta insert_macro tai list_macro_boxes
 Macro library (JSON) with the macro and those it contains (default: the macros the project keeps)	Makrokirjasto (JSON), jossa on makro ja sen sisältämät makrot (oletus: projektin säilyttämät makrot)
@@ -1527,7 +1517,6 @@ Middle of the front edge of the lowest step in the floor plan of the building, x
 Middle of the front edge of the lowest step in the floor plan of the building, z in mm	Alimman askelman etureunan keskikohta rakennuksen pohjapiirroksessa, z millimetreinä
 Middle of the window in the floor plan of the building, x in mm	Ikkunan keskikohta rakennuksen pohjapiirroksessa, x millimetreinä
 Middle of the window in the floor plan of the building, z in mm	Ikkunan keskikohta rakennuksen pohjapiirroksessa, z millimetreinä
-Milling feed, mm/min	Jyrsintäsyöttö, mm/min
 Mirror the symbol	Peilaa symboli
 Model view: adds a dimension between two points of the model in mm: x1,y1,z1,x2,y2,z2; none: removes all dimensions	Mallinäkymä: lisää mitoituksen mallin kahden pisteen välille millimetreinä: x1,y1,z1,x2,y2,z2; none: poistaa kaikki mitoitukset
 Model view: how far the parts move apart (0: not exploded, 1: twice as far from the middle)	Mallinäkymä: kuinka kauas osat siirtyvät toisistaan (0: ei räjäytyskuvaa, 1: kaksi kertaa kauemmas keskeltä)
@@ -2001,7 +1990,6 @@ Open assemblies support only the mounting face	Avoimet kokoonpanot tukevat vain 
 Open mounting assembly without enclosure walls	Avoin asennuskokoonpano ilman kotelon seiniä
 Openings: auto (punch of the size, else contour) or contour	Aukot: auto (koon mukainen lävistin, muuten muoto) tai contour
 Operating pressure in bar (0 = hose ratings are not checked)	Käyttöpaine bareina (0 = letkujen painemitoitusta ei tarkisteta)
-Operations	Työvaiheet
 Operator and value: =, !=, <, <=, >, >= or ~ (contains), e.g. "> 5 kW"; without it every object with a value	Operaattori ja arvo: =, !=, <, <=, >, >= tai ~ (sisältää), esim. "> 5 kW"; ilman tätä jokainen kohde, jolla on arvo
 Option name	Vaihtoehdon nimi
 Option name, e.g. STARTER	Vaihtoehdon nimi, esim. STARTER
@@ -2025,7 +2013,6 @@ Outlines on a page whose objects take their structure identifiers and property v
 Over a year the blinds of the room stay as they are set; without: they are lowered so in the hours in which the sun shines on the working plane, and raised in the others	Vuoden aikana tilan kaihtimet pysyvät asetetulla tavalla; ilman: ne lasketaan niin tunteina, jolloin aurinko paistaa työtasolle, ja nostetaan muina aikoina
 Overhang over the walls in mm	Räystäsnokka seinien yli millimetreinä
 Overhang over the walls in mm (default 400)	Räystäsnokka seinien yli millimetreinä (oletus 400)
-Overlap of nibbling hits (0 … 0.9)	Nakerrusiskujen limitys (0 … 0.9)
 PCT loop {} already exists	Instrumentointipiiri {} on jo olemassa
 PLC address, e.g. I0.3	PLC-osoite, esim. I0.3
 PLC card {} has no subdevice {}	PLC-kortilla {} ei ole alilaitetta {}
@@ -2299,7 +2286,6 @@ Rack (location, e.g. +RACK1)	Räkki (sijainti, esim. +RACK1)
 Rack number	Telineen numero
 Rail id (action rail)	Kiskon tunniste (toiminto rail)
 Rail id; the nearest rail on the face of the device by default	Kiskon tunniste; oletuksena lähin kisko laitteen pinnalla
-Rapid traverse, mm/min	Pikaliike, mm/min
 Rated conditional short-circuit current Icc in kA	Ehdollinen nimellisoikosulkuvirta Icc (kA)
 Rated current of the assembly InA in A (0: not declared)	Keskusyhdistelmän nimellisvirta InA ampeereina (0: ei ilmoitettu)
 Rated current of the supply in A (0: not limited)	Syötön mitoitusvirta ampeereina (0: ei rajoitettu)
@@ -2620,7 +2606,6 @@ Short-circuit currents, breaking capacities, disconnection times, short-circuit 
 Short-circuit power of the network upstream of the transformer in MVA (0: infinite)	Muuntajaa edeltävän verkon oikosulkuteho MVA (0: ääretön)
 Short-circuit voltage of the transformer in %	Muuntajan oikosulkujännite %
 Shortened to this length in mm (0 or left out: not shortened)	Lyhennetty tähän pituuteen mm:nä (0 tai jätetty pois: ei lyhennetty)
-Shortest path between the hits of a tool	Lyhyin reitti työkalun iskujen välillä
 Shortest rail, duct or busbar	Lyhyin kisko, kouru tai kokoojakisko
 Shortest straight length next to a bend	Lyhyin suora pituus taivutuksen vieressä
 Show as \"Name: value\"	Näytä muodossa \"Nimi: arvo\"
@@ -3130,7 +3115,6 @@ The zone {} ends before it starts	Vyöhyke {} päättyy ennen alkamistaan
 Their distance in the building in mm	Niiden etäisyys rakennuksessa millimetreinä
 There is another machine {} already: replace it, or give the new one another id	On jo toinen kone {}: korvaa se tai anna uudelle toinen tunnus
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Asennuslevyn lämpösimulaatio: ilman lämpötilat, kuuma kohta, lämmönlähteet ja lämpötila jokaisen laitteen kohdalla
-Thickest sheet or bar, mm	Paksuin levy tai kisko, mm
 Thickness in mm	Paksuus millimetreinä
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Ulkoseinien paksuus mm:nä, 0–2000 (oletus 300): ikkunoiden aukot ovat yhtä syvät
 Thickness of the roof in mm	Katon paksuus millimetreinä
@@ -3142,8 +3126,6 @@ Tilt of the modules on a flat roof or of freestanding tables in degrees	Moduulie
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	Kyseisen hetken kellonaika paikan kellossa, tunteina keskiyöstä (13,5 on 13:30)
 Time of the rated short-time withstand current in s (0: 1 s)	Nimellisen lyhytaikaisen oikosulkuvirran kestoaika sekunteina (0: 1 s)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Kellonaika paikan kellossa, tunteina keskiyöstä (13,5 on 13:30)
-Time per drilling, punching or bending operation, s	Aika poraus-, lävistys- tai taivutustoimenpidettä kohden, s
-Time per tool change, s	Aika työkalunvaihtoa kohden, s
 Title block (list_title_blocks); empty = the project default	Nimiö (list_title_blocks); tyhjä = projektin oletus
 Title block of the pages with this frame that do not choose one; empty: the project default	Tämän kehyksen sivujen nimiö, kun ne eivät valitse omaa; tyhjä: projektin oletus
 Title block of the project (list_title_blocks)	Projektin nimiö (list_title_blocks)
@@ -3384,7 +3366,6 @@ Width in mm	Leveys millimetreinä
 Width in mm (default 600)	Leveys millimetreinä (oletus 600)
 Width of the covered rectangle in mm	Peitetyn suorakulmion leveys millimetreinä
 Width of the flights in mm (default 1000)	Porrassyöksyjen leveys millimetreinä (oletus 1000)
-Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Jyrsityn aukon palan levyssä pitävien pitokannasten leveys, mm; 0: ei yhtään
 Width of the letters to their usual width (0.1 to 10)	Kirjainten leveys suhteessa tavanomaiseen leveyteen (0.1–10)
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Kirjainten leveys suhteessa niiden tavalliseen leveyteen, 0,1 … 10 (0,8: kapea teksti; oletus 1)
 Width of the path in mm (default 50)	Polun leveys millimetreinä (oletus 50)
