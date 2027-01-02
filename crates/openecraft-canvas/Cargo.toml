@@ -9,7 +9,7 @@ license = "MIT OR Apache-2.0"
 egui = { workspace = true }
 # The 3D view draws with glow (src/panel_ui/gpu3d.rs); both at the versions eframe has.
 egui_glow = { version = "0.38", default-features = false }
-glow = "0.17"
+glow = "0.18"
 serde = { workspace = true, features = ["derive", "rc"] }
 serde_json = { workspace = true }
 log = { workspace = true }
