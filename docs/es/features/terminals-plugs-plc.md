@@ -120,6 +120,8 @@ una puntera doble). El símbolo *Borna con cuatro puntos de conexión* tiene dos
 cada lado: un conductor en cada uno, el plano de bornas nombra los dos conductores de un
 lado.
 
+**Hallazgos de una regleta**: la ventana de regletas lista lo que la comprobación del proyecto encontró sobre los bornes de la regleta, entre ello puentes y niveles que no encajan; un clic lleva al borne. Mientras los hallazgos son de un estado anterior, la ventana lo dice, y *Comprobar esta regleta* actualiza los de esta regleta. En la línea de comandos y MCP: `check` con `device` y la identificación de la regleta.
+
 **Tipo de un borne** (propiedad *Tipo de borne*: paso, seccionamiento, fusible, conmutación, diodo, PE, N …): la ventana de regletas lo tiene en la
 columna *Tipo* y `get_strip` como `type`. Si no se ha introducido ninguno, viene del símbolo (bornes PE, N, de seccionamiento y con fusible), si no de los datos técnicos
 `Terminal type` del artículo, y si no es un borne de paso. La comprobación de la regleta nombra también un borne cuyos puntos están unidos por dentro

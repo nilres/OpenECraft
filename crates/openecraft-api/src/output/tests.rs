@@ -513,3 +513,37 @@ fn the_page_of_an_export_of_several_pages_counts() {
     assert!(one >= 1 && export("1, 2").unwrap() == 2 * one, "{one}");
     assert!(export("no such page").unwrap_err().contains("no such page"));
 }
+
+/// Roadmap F08.11: a check of one strip finds its jumpers and levels that do not fit, and none of another strip.
+#[test]
+fn a_check_of_one_strip_names_its_jumpers_and_levels() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    prj.normalize();
+    let terminals = openecraft_core::strips::terminals(&prj, "-X1");
+    // A second strip with the same faults.
+    for (n, t) in terminals.iter().take(2).enumerate() {
+        let mut s = prj.pages[t.page].symbols[t.sym].clone();
+        (s.id, s.tag, s.level, s.block) = (prj.new_id(), "-X77".into(), None, 0);
+        s.pos.x += 300.0 + n as f32 * 20.0;
+        prj.pages[t.page].symbols.push(s);
+    }
+    for strip in ["-X1", "-X77"] {
+        let list = openecraft_core::strips::terminals(&prj, strip);
+        openecraft_core::strips::set_symbol_level(&mut prj, strip, list[1].page, list[1].sym, 3).unwrap();
+        for t in openecraft_core::strips::terminals(&prj, strip).iter().take(2) {
+            openecraft_core::strips::set_jumper(&mut prj, strip, &t.key, 1);
+        }
+    }
+    let run = |tag: &str| {
+        let args = json!({ "device": tag }).as_object().unwrap().clone();
+        let found = check_run_json(&p, &prj, &check_run_of(&prj, &Args(&args)).unwrap());
+        found["issues"].as_array().unwrap().iter().map(|i| (i["message"].as_str().unwrap().to_string(), i["id"].is_u64())).collect::<Vec<_>>()
+    };
+    for (strip, other) in [("-X1", "-X77"), ("-X77", "-X1")] {
+        let found = run(strip);
+        assert!(found.iter().any(|(m, placed)| m.contains("different levels") && *placed), "{found:?}");
+        assert!(found.iter().any(|(m, placed)| m.contains("uses 3 levels") && *placed), "{found:?}");
+        assert!(found.iter().all(|(m, _)| !m.starts_with(&format!("{other}:"))), "{found:?}");
+    }
+}
