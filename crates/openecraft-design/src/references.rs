@@ -87,6 +87,48 @@ pub fn clear_order(prj: &mut Project, name: &str) {
     }
 }
 
+/// Gives the interruption point `id`, whose name is that of its function `function`, the name `name`. Under another name
+/// its place in the order by hand of the old one is gone: it comes after those sorted there.
+pub fn name_point(prj: &mut Project, id: u64, function: u64, name: &str) {
+    let place = |prj: &Project, id: u64| prj.pages.iter().enumerate().find_map(|(page, p)| Some((page, p.symbols.iter().position(|s| s.id == id)?)));
+    let Some((page, i)) = place(prj, function).filter(|&(page, i)| prj.pages[page].symbols[i].label != name) else { return };
+    prj.pages[page].symbols[i].label = name.to_string();
+    for at in [Some((page, i)), place(prj, id)].into_iter().flatten() {
+        write_key(prj, at, "");
+    }
+}
+
+/// Gives the interruption points `ids` the name of the point `like`, which is returned, and the data it has: its function
+/// text and its properties but those that say how it is drawn or sorted and that it is the source of a star. What it
+/// leaves empty stays as it is at the others.
+pub fn take_over_point(prj: &mut Project, ids: &[u64], like: u64) -> Result<String, String> {
+    use crate::properties::{keys_of, put, set, Object};
+    let all = points(prj);
+    if let Some(id) = ids.iter().chain([&like]).find(|id| !all.iter().any(|(_, _, i, _)| i == *id)) {
+        return Err(tr_fmt!("No interruption point with id {}", id));
+    }
+    let Some(symbol) = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == like) else { return Ok(String::new()) };
+    let from = prj.function_of(symbol);
+    let (source, name, text) = (from.id, from.label.clone(), prj.function_of(symbol).function_text.clone());
+    let drawn = [STAR_PROPERTY, DIRECTION_PROPERTY, TEXT_PROPERTY, DISPLAY_PROPERTY];
+    let keys = keys_of(prj, &Object::Function(source), false, true).into_iter().map(|k| k.0).filter(|k| !drawn.contains(&k.as_str()));
+    let values: Vec<(String, String)> = keys.filter_map(|k| Some((from.own(prj, &k)?.into_owned(), k))).map(|(v, k)| (k, v)).collect();
+    for id in ids {
+        let to = prj.editable_function(*id)?;
+        if to == source {
+            continue;
+        }
+        name_point(prj, *id, to, &name);
+        if !text.is_empty() {
+            set(prj, &Object::Function(to), "function.function_text", &text)?;
+        }
+        for (key, value) in &values {
+            put(prj, &Object::Function(to), key, value);
+        }
+    }
+    Ok(name)
+}
+
 /// Writes the key of a symbol only when it differs: a page not written stays the one it is.
 fn write_key(prj: &mut Project, (page, i): (usize, usize), key: &str) {
     if prj.pages[page].symbols[i].sort_key != key {

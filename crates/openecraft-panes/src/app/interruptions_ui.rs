@@ -85,6 +85,12 @@ pub struct Asked {
     pub steps: Vec<Step>,
 }
 
+/// The interruption points selected on the page shown: its row, and the row and id of each.
+struct Chosen {
+    page: usize,
+    rows: Vec<(usize, u64)>,
+}
+
 /// A line of the pane: a name, or a point of it.
 #[derive(Clone, Copy)]
 enum Line {
@@ -103,10 +109,17 @@ impl InterruptionsPane {
         names
     }
 
-    /// Draws the pane; `can_sort`: the command that sorts the points is there, `limits`: what keeps the pages.
-    pub fn ui(&mut self, session: &Session, can_sort: bool, limits: &PageLimits<'_>, ui: &mut egui::Ui) -> Asked {
+    /// Draws the pane; `can_sort`: the command that sorts the points is there, `limits`: what keeps the pages,
+    /// `selected`: the items selected on the page shown.
+    pub fn ui(&mut self, session: &Session, can_sort: bool, limits: &PageLimits<'_>, selected: &BTreeSet<u64>, ui: &mut egui::Ui) -> Asked {
         let mut asked = Asked::default();
         let names = self.names(session);
+        // The interruption points among them that may change, as the steps take them.
+        let on_page = |p: &&Point| p.at.page == session.page && selected.contains(&p.at.sym_id);
+        let free = selected.is_empty() || names.iter().flat_map(|n| &n.points).find(on_page).is_some_and(|p| order_kept(&session.prj, limits, &[p.at]).is_none());
+        let symbols = session.prj.pages.get(session.page).filter(|_| free).map(|p| p.symbols.as_slice()).unwrap_or_default();
+        let points: BTreeSet<u64> = names.iter().flat_map(|n| &n.points).filter(on_page).map(|p| p.at.sym_id).collect();
+        let chosen = Chosen { page: session.page, rows: symbols.iter().enumerate().filter(|(_, s)| points.contains(&s.id)).map(|(i, s)| (i, s.id)).collect() };
         let alone = |n: &Name| n.points.iter().any(|p| p.targets.is_empty());
         openecraft_ui::ui_kit::toolbar(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
@@ -144,8 +157,8 @@ impl InterruptionsPane {
                     Line::Point(i, j) => row_menu::begin(ui, ("interruption", names[i].points[j].at.sym_id)),
                 };
                 ui.horizontal(|ui| match *line {
-                    Line::Name(i) => self.name_line(ui, &names[i], sort, &mut asked),
-                    Line::Point(i, j) => point_line(ui, &names[i], j, sort, &mut asked),
+                    Line::Name(i) => self.name_line(ui, &names[i], sort, &chosen, &mut asked),
+                    Line::Point(i, j) => point_line(ui, &names[i], j, sort, &chosen, &mut asked),
                 });
                 menu.end(ui);
             }
@@ -153,7 +166,7 @@ impl InterruptionsPane {
         asked
     }
 
-    fn name_line(&mut self, ui: &mut egui::Ui, n: &Name, sort: &Result<(), String>, asked: &mut Asked) {
+    fn name_line(&mut self, ui: &mut egui::Ui, n: &Name, sort: &Result<(), String>, chosen: &Chosen, asked: &mut Asked) {
         let open = self.open.contains(&n.name);
         let title = if n.name.is_empty() { tr("(no name)").to_string() } else { n.name.clone() };
         if ui.selectable_label(open, egui::RichText::new(tr_fmt!("{} ({})", title, n.points.len())).strong()).clicked() && !self.open.remove(&n.name) {
@@ -164,6 +177,10 @@ impl InterruptionsPane {
         }
         if !n.name.is_empty() && icons::button(ui, Icon::Plus, tr("Place an interruption point of this name with the next click on the page")).clicked() {
             asked.place = Some(n.name.clone());
+        }
+        let others = chosen.rows.iter().any(|(_, id)| !n.points.iter().any(|p| p.at.sym_id == *id));
+        if others && !n.name.is_empty() && icons::button(ui, Icon::Interruption, tr("Give this name to the interruption points selected on the page")).clicked() {
+            asked.steps.push(Step::InterruptionName(chosen.page, chosen.rows.clone(), n.name.clone()));
         }
         if n.by_hand && ui.add_enabled(sort.is_ok(), egui::Button::new(tr("Schematic order"))).on_disabled_hover_text(why(sort)).offered(tr("Schematic order")).clicked() {
             asked.steps.push(Step::InterruptionOrder(n.points.iter().take(1).map(|p| p.at.sym_id).collect(), true));
@@ -176,7 +193,7 @@ fn why(sort: &Result<(), String>) -> &str {
     sort.as_ref().err().map_or("", String::as_str)
 }
 
-fn point_line(ui: &mut egui::Ui, n: &Name, j: usize, sort: &Result<(), String>, asked: &mut Asked) {
+fn point_line(ui: &mut egui::Ui, n: &Name, j: usize, sort: &Result<(), String>, chosen: &Chosen, asked: &mut Asked) {
     let p = &n.points[j];
     ui.add_space(16.0);
     if ui.link(&p.reference).on_hover_text(tr("Show")).offered(tr("Show")).clicked() {
@@ -189,6 +206,10 @@ fn point_line(ui: &mut egui::Ui, n: &Name, j: usize, sort: &Result<(), String>, 
     }
     if p.source {
         ui.weak(tr("Star source"));
+    }
+    let others: Vec<u64> = chosen.rows.iter().map(|(_, id)| *id).filter(|id| *id != p.at.sym_id).collect();
+    if !others.is_empty() && icons::button(ui, Icon::Copy, tr("The interruption points selected on the page take the name, the function text and the properties of this one")).clicked() {
+        asked.steps.push(Step::InterruptionData(others, p.at.sym_id));
     }
     if !n.ordered {
         return;

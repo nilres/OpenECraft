@@ -326,6 +326,8 @@ ones. *Names* beside the name offers the names in use, those without a counterpa
 The pane *Interruption points* (*Connections › Navigators*) lists all names with their points in order: what each refers to, the points without
 a counterpart (also those names alone), and the same moves up and down. The button beside a name places one more point of it with the next
 click on the page.
+With interruption points selected on the page, the arrow button beside a name gives them this name, and the copy button beside a point gives them its
+name, function text and properties, but not how it is drawn or sorted. Commands: `rename_interruption_points`, `take_over_interruption_point`.
 
 The text of the cross reference is a pattern with placeholders, *Cross reference text*
 in the same dialog: `{ref}` the reference as above (the default), `{page}`,

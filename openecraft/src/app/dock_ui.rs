@@ -473,7 +473,7 @@ impl App {
             T::InterruptionPoints => {
                 let can_sort = self.plugins.command("sort_interruption_points").is_some();
                 let mut pane = std::mem::take(&mut self.interruptions);
-                let asked = pane.ui(&self.session, can_sort, &self.page_limits(), ui);
+                let asked = pane.ui(&self.session, can_sort, &self.page_limits(), &self.editor.selection, ui);
                 self.interruptions = pane;
                 if let Some((page, id)) = asked.jump {
                     self.goto(page, id);

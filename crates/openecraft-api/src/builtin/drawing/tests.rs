@@ -4502,3 +4502,33 @@ fn several_functions_leave_the_page_in_one_step_and_the_rest_stays_with_its_reas
     assert!(run(&mut s, "unplace_function", json!({})).is_err());
     assert_eq!(*s.project().unwrap(), before);
 }
+
+/// F06.11: interruption points take the name and data of another point without what says how it is drawn; a symbol that is
+/// none is refused. Under another name a point loses its place in the order by hand.
+#[test]
+fn interruption_points_take_the_data_of_another() {
+    use openecraft_core::{properties::{get, put, Object}, references::STAR_PROPERTY};
+    let mut s = new_session();
+    let mut place = |symbol: &str, x: f64, label: &str| run(&mut s, "place_symbol", json!({ "page": "1", "symbol": symbol, "x": x, "y": 100, "label": label })).unwrap()["id"].as_u64().unwrap();
+    let (a, b, c, other) = (place("intr", 60.0, "A"), place("intr", 100.0, "B"), place("intr", 140.0, "C"), place("pot", 180.0, "L1"));
+    let prj = s.project_mut().unwrap();
+    prj.pages[0].symbols.iter_mut().find(|q| q.id == a).unwrap().function_text = "Emergency stop".into();
+    put(prj, &Object::Function(a), STAR_PROPERTY, "true");
+    put(prj, &Object::Function(a), "function.selection_text", "checked");
+    run(&mut s, "sort_interruption_points", json!({ "ids": [b] })).unwrap();
+    let of = |s: &Session, id: u64| {
+        let q = s.project().unwrap().pages[0].symbols.iter().find(|q| q.id == id).unwrap();
+        (q.label.clone(), q.function_text.clone(), q.sort_key.clone())
+    };
+    assert!(!of(&s, b).2.is_empty());
+    assert_eq!(run(&mut s, "take_over_interruption_point", json!({ "ids": [b], "like": a })).unwrap()["name"], "A");
+    assert_eq!(of(&s, b), ("A".into(), "Emergency stop".into(), String::new()));
+    let value = |s: &Session, id: u64, key: &str| get(s.project().unwrap(), &Object::Function(id), key);
+    assert_eq!((value(&s, b, "function.selection_text"), value(&s, b, STAR_PROPERTY)), (value(&s, a, "function.selection_text"), value(&s, c, STAR_PROPERTY)));
+    run(&mut s, "sort_interruption_points", json!({ "ids": [c] })).unwrap();
+    run(&mut s, "rename_interruption_points", json!({ "page": "1", "ids": [c], "name": "A" })).unwrap();
+    assert_eq!(of(&s, c), ("A".into(), String::new(), String::new()));
+    for args in [json!({ "ids": [other], "like": a }), json!({ "ids": [], "like": a }), json!({ "ids": [b], "like": other })] {
+        assert!(run(&mut s, "take_over_interruption_point", args.clone()).is_err(), "{args}");
+    }
+}
