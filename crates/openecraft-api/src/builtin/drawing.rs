@@ -3,7 +3,7 @@
 //! the editor (4 mm on a page without a grid size of its own).
 
 use crate::builtin::common::*;
-use crate::params::{optional, param, Args, Kind, Param};
+use crate::params::{optional, optional_values, param, Args, Kind, Param};
 use crate::{Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 
@@ -387,8 +387,11 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "unplace_function",
-        help: tr_const!("Takes a function of a device off its page and keeps it unplaced with its id, tag, text, connection points and properties, to be placed again with place_unplaced_function; its wires stay with open ends"),
-        params: &[PLACEMENT_ID],
+        help: tr_const!("Takes a function of a device off its page and keeps it unplaced with its id, tag, text, connection points and properties, to be placed again with place_unplaced_function; its wires stay with open ends. With ids several at once: what cannot be kept unplaced stays on its page and is listed under left with the reason"),
+        params: &[
+            optional("id", Kind::Int, tr_const!("Item id of the symbol (list_placements)")),
+            optional("ids", Kind::Ids, tr_const!("Item ids of several symbols, instead of id")),
+        ],
         run: |c, a| c.edit(|p| unplace_function(p, a)),
     },
     CtxSpec {
@@ -1067,8 +1070,23 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("count", Kind::Int, tr_const!("Number of copies (default 1)")),
             param("dx", Kind::Num, tr_const!("Distance in X (mm)")),
             param("dy", Kind::Num, tr_const!("Distance in Y (mm)")),
+            optional("to_page", Kind::Str, tr_const!("Page the copies go to (default: the same page)")),
+            optional_values("tags", tr_const!("Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)"), &ops::PasteTags::KEYS),
         ],
         run: |c, a| c.edit(|p| copy_items(p, a)),
+    },
+    CtxSpec {
+        name: "move_circuit_section",
+        help: tr_const!("Moves a section of a page to another page with its connections kept: each wire cut gets an interruption point of the same new number on both pages"),
+        params: &[
+            PAGE,
+            param("ids", Kind::Ids, tr_const!("Item ids")),
+            param("to_page", Kind::Str, tr_const!("Page the section goes to")),
+            param("x", Kind::Num, tr_const!("X position in mm")),
+            param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
+            optional("prefix", Kind::Str, tr_const!("Put in front of the numbers of the interruption points")),
+        ],
+        run: |c, a| c.edit(|p| move_circuit_section(p, a)),
     },
     CtxSpec {
         name: "delete_items",
@@ -1902,6 +1920,17 @@ fn remove_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {
 }
 
 fn unplace_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let ids: BTreeSet<u64> = a.ids("ids").into_iter().collect();
+    if !ids.is_empty() {
+        let done = placement_ops::unplace_all(prj, &ids)?;
+        let tag = |id: u64| prj.unplaced_functions().find(|s| s.id == id).or_else(|| openecraft_core::properties::find_symbol(prj, id).map(|f| f.1)).map(|s| s.tag.clone());
+        let functions: Vec<Value> = done.functions.iter().map(|&id| json!({ "id": id, "tag": tag(id) })).collect();
+        let left: Vec<Value> = done.left.iter().map(|(id, why)| json!({ "id": id, "tag": tag(*id), "reason": why })).collect();
+        return Ok(json!({ "functions": functions, "left": left }));
+    }
+    if a.int("id").is_none() {
+        return Err(tr("Give the symbol (id) or several (ids)").to_string());
+    }
     let (_, id) = placed(prj, a)?;
     placement_ops::unplace(prj, id)?;
     let tag = prj.unplaced_functions().find(|s| s.id == id).map(|s| s.tag.clone());
@@ -2469,7 +2498,7 @@ fn remove_macro_boxes(prj: &mut Project, a: &Args) -> Result<Value, String> {
 fn macro_update_schemes(prj: &Project) -> Value {
     let schemes = macro_boxes::schemes::schemes(prj).into_iter().map(|s| {
         // Whether the versions differ is known only with the library of the update.
-        let boxes = macro_boxes::all(prj).into_iter().filter(|(page, b)| macro_boxes::schemes::names_fit(s, &prj.pages[*page], b)).count();
+        let boxes = macro_boxes::all(prj).into_iter().filter(|(page, b)| macro_boxes::schemes::names_fit(s, prj, &prj.pages[*page], b)).count();
         let standard = prj.resolve(UPDATE_SCHEME, &s.name).map(|r| r.standard);
         json!({ "name": s.name, "macros": s.macros, "pages": s.pages, "new_version": s.new_version, "boxes": boxes, "unmatched": macro_boxes::schemes::unmatched(prj, s), "standard": standard })
     });
@@ -3748,6 +3777,27 @@ fn wire_settings(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "jump": s.jump.key(), "jump_wire": s.jump_wire.key(), "tee": s.tee.key(), "reroute": s.reroute, "warn_moved": warn_moved, "source_by": s.source_by.key() }))
 }
 
+fn move_circuit_section(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let to = editable(prj, a.req("to_page"))?;
+    if i == to {
+        return Err(tr("The section goes to another page").to_string());
+    }
+    let sel = selection(&prj.pages[i], a)?;
+    if sel.is_empty() {
+        return Err(tr("Nothing is selected").to_string());
+    }
+    // A device box takes its connection points along.
+    let sel = openecraft_core::device_boxes::with_points(prj, i, &sel);
+    let at = on_page(prj, to, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
+    let (clip, names) = openecraft_core::section_cut::cut(prj, i, &sel, a.str("prefix").unwrap_or_default().trim());
+    let ids = openecraft_core::ops::paste_moved(prj, to, &clip, at);
+    if !inside_page(prj, to) {
+        return Err(tr("The section does not fit on the page there").to_string());
+    }
+    Ok(json!({ "ids": ids, "interruption_points": names }))
+}
+
 fn align_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let i = drawable(prj, a.req("page"))?;
     let how = Align::from_code(a.req("align")).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown alignment: {}", a.req("align"))))?;
@@ -3889,9 +3939,11 @@ fn copy_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
         return Err(crate::coded(crate::ErrorKind::OutOfRange, tr("The number of copies must be between 1 and 100").to_string()));
     }
     let d = p(a.num("dx").unwrap_or_default(), a.num("dy").unwrap_or_default());
+    let to = a.str("to_page").map(str::trim).filter(|t| !t.is_empty()).map(|t| editable(prj, t)).transpose()?.unwrap_or(i);
+    let tags = a.str("tags").and_then(ops::PasteTags::from_key).unwrap_or_default();
     let before = prj.clone();
-    let ids = arrange::multiple_copy(prj, i, &sel, count as usize, d);
-    if !inside_page(prj, i) {
+    let ids = arrange::copy_to(prj, i, &sel, to, count as usize, d, tags);
+    if !inside_page(prj, to) {
         *prj = before;
         return Err(tr("The copies would leave the page").to_string());
     }

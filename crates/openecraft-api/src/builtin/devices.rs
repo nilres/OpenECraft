@@ -4,11 +4,13 @@ use crate::builtin::common::{int_in, num_in, page_index};
 use crate::params::{optional, optional_values, param, Args, Kind};
 use crate::{Ctx, Export, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
-use openecraft_analysis::bill::numbers;
+use openecraft_analysis::bill::{exchange, numbers};
 use openecraft_analysis::monitored;
 use openecraft_core::allocation::{upgrade, DeviceTags, Reuse, TagFormat};
+use openecraft_core::exporters::missing_words;
 use openecraft_core::geom::p;
 use openecraft_core::index::Index;
+use openecraft_core::interchange::Action;
 use openecraft_core::letter_codes;
 use openecraft_core::model::Project;
 use openecraft_core::numbering::{self, DeviceNumbering};
@@ -32,6 +34,14 @@ impl Plugin for Devices {
         reg.exporter_with("monitored_parts_csv", tr_const!("Monitored parts (CSV)"), "csv", false, vec![], move |prj, an, _| Ok(Export::Text(openecraft_core::tables::csv(&sheet(prj, an)))))
             .exporter_with("monitored_parts_xlsx", tr_const!("Monitored parts (Excel)"), "xlsx", true, vec![], move |prj, an, _| {
                 Ok(Export::Binary(openecraft_core::xlsx::write(&[("Monitored parts".into(), sheet(prj, an))])))
+            })
+            .exporter_with("bill_quantities_csv", tr_const!("Bill of materials to edit (CSV)"), "csv", false, vec![], |prj, an, _| Ok(Export::Text(missing_words::csv(&exchange::rows(prj, an)))))
+            .exporter_with("bill_quantities_xlsx", tr_const!("Bill of materials to edit (Excel)"), "xlsx", true, vec![], |prj, an, _| {
+                Ok(Export::Binary(openecraft_core::xlsx::write_exact(&[("Bill of materials".into(), exchange::rows(prj, an))])))
+            })
+            .own_merger("bill_quantities", tr_const!("Quantities of the bill of materials (.csv, .xlsx)"), &["csv", "xlsx"], vec![], |prj, an, bytes, _| exchange::propose(prj, an, bytes), |prj, _, proposal, _| {
+                exchange::apply(prj, proposal);
+                Ok(())
             });
         add_ctx_commands(reg, CTX_COMMANDS)
     }
@@ -50,16 +60,25 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         name: "list_bill_of_materials",
         help: tr_const!("Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it"),
         params: &[
-            optional_values("group_by", tr_const!("none (default), manufacturer, product_group, structure or location of the devices"), &openecraft_analysis::bill::GroupBy::KEYS),
+            optional("group_by", Kind::Str, tr_const!("none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)")),
             optional("part", Kind::Str, tr_const!("Only the parts with this text in number, type, description or manufacturer")),
         ],
-        run: |c, a| Ok(list_bill_of_materials(c.project(), a)),
+        run: |c, a| list_bill_of_materials(c.project(), a),
     },
     CtxSpec {
         name: "list_parts_without_device",
         help: tr_const!("Lists the parts of the project that no device, cable, harness or planned device and nothing in the panel layout uses; place_part places one on a page as a new device"),
         params: &[optional("part", Kind::Str, tr_const!("Only the parts with this text in number, type, description or manufacturer"))],
         run: |c, a| Ok(list_parts_without_device(c.project(), a)),
+    },
+    CtxSpec {
+        name: "import_bill_quantities",
+        help: tr_const!("Reads the edited table of the export bill_quantities_csv back: lists the quantities and position numbers it changes and the rows it cannot take with the reason; with dry_run false it makes the changes as one undo step. import_into reads the file itself, also as an Excel workbook"),
+        params: &[
+            param("text", Kind::Str, tr_const!("The content of the CSV file with the columns id, part_number, quantity and, to change them too, position")).no_file(),
+            optional("dry_run", Kind::Bool, tr_const!("Only list what the import would change (default: true)")),
+        ],
+        run: import_bill_quantities,
     },
     CtxSpec {
         name: "number_bill_of_materials",
@@ -127,7 +146,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "list_monitored_parts",
-        help: tr_const!("Lists the monitored parts of the project with the number allowed, used and left, and the parts used that are not on the list"),
+        help: tr_const!("Lists the monitored parts of the project with the number allowed, used and left, the parts used that are not on the list, and under groups the entries by product group"),
         params: &[],
         run: |c, _| list_monitored_parts(c.project()),
     },
@@ -242,6 +261,25 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("variant_rule", Kind::Str, tr_const!("When the variant is the one to take: an expression of the format language read at the device (e.g. device.location = \"A1\"); empty: only when it is chosen itself")),
         ],
         run: set_part_data,
+    },
+    CtxSpec {
+        name: "paste_part_data",
+        help: tr_const!("Puts areas of the data of a part on other parts of the project, each area as a whole: what the source leaves empty is empty then; the numbers and the manufacturer of the parts stay. The answer names the areas that changed per part"),
+        params: &[
+            param("from", Kind::Str, tr_const!("Part number of the source, a part of the project or of the built-in catalog")),
+            param("parts", Kind::List, tr_const!("Part numbers of the project parts to change")),
+            param("areas", Kind::List, tr_const!("The areas: texts, classification, purchasing (supplier, prices, packing), technical (electrical values, technical data, certificates), documents (data sheet, links), mounting (size, weight, mounting data), functions (function templates, connection points and their symbols), macros, accessories, components, graphics (picture, models, light distribution), lifecycle (status, successor)")),
+        ],
+        run: paste_part_data,
+    },
+    CtxSpec {
+        name: "compare_parts",
+        help: tr_const!("Compares 2 to 10 parts of the project or the built-in catalog value by value: field, area, key (the name of a technical value) and the values in the order of the parts, null where a part has none; of pictures, models, symbols and macros only whether a part has them"),
+        params: &[
+            param("parts", Kind::List, tr_const!("Part numbers")),
+            optional("differences", Kind::Bool, tr_const!("Only the values that differ")),
+        ],
+        run: |c, a| compare_parts(c.project(), a),
     },
     CtxSpec {
         name: "set_part_mounting",
@@ -381,6 +419,17 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Creates or replaces a part in the project itself (same JSON as parts_get; missing fields are empty); parts_save writes to the parts server"),
         params: &[param("part", Kind::Object, tr_const!("Part data")), optional("clash", Kind::Str, CLASH)],
         run: |c, a| c.edit(|p| save_project_part(p, a)),
+    },
+    CtxSpec {
+        name: "copy_project_part",
+        help: tr_const!("Copies a part of the project as a new part with the chosen of its variants, which belong to the copy; revision, portal ID, ERP and PDM number stay with the source"),
+        params: &[
+            param("part", Kind::Str, tr_const!("Part number of the source, a part of the project")),
+            optional("to", Kind::Str, tr_const!("Number of the copy, which no part of the project has (default: the one of the source with _COPY)")),
+            optional("variants", Kind::List, tr_const!("Part numbers of the variants to copy along (default none)")),
+            optional("all_variants", Kind::Bool, tr_const!("Copy all variants of the part along")),
+        ],
+        run: |c, a| c.edit(|p| copy_project_part(p, a)),
     },
     CtxSpec {
         name: "delete_project_part",
@@ -523,7 +572,13 @@ fn list_monitored_parts(prj: &Project) -> Result<Value, String> {
         json!({ "index": i + 1, "part": e.part, "allowed": e.allowed, "section": e.section, "description": e.description, "total_allowed": sum.map(|b| b.allowed), "used": sum.map(|b| b.used), "spare": sum.map(|b| b.spare()) })
     };
     let unlisted: Vec<Value> = found.unlisted.iter().map(|(part, used)| json!({ "part": part, "used": used })).collect();
-    Ok(json!({ "entries": prj.monitored_parts.iter().enumerate().map(entry).collect::<Vec<_>>(), "unlisted": unlisted }))
+    let numbers: Vec<&str> = prj.monitored_parts.iter().map(|e| e.part.as_str()).collect();
+    let group = |g: monitored::PartGroup| {
+        let (top, name) = g.group.unzip();
+        json!({ "top_group": top.map(|t| t.title()), "product_group": name, "entries": g.places.iter().map(|i| i + 1).collect::<Vec<_>>() })
+    };
+    let groups: Vec<Value> = monitored::part_groups(prj, None, &numbers).into_iter().map(group).collect();
+    Ok(json!({ "entries": prj.monitored_parts.iter().enumerate().map(entry).collect::<Vec<_>>(), "unlisted": unlisted, "groups": groups }))
 }
 
 /// The place in the list the parameter `index` names, from 1.
@@ -585,9 +640,9 @@ fn add_device_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn list_bill_of_materials(prj: &Project, a: &Args) -> Value {
+fn list_bill_of_materials(prj: &Project, a: &Args) -> Result<Value, String> {
     use openecraft_analysis::bill;
-    let by = a.str("group_by").and_then(bill::GroupBy::from_key).unwrap_or_default();
+    let by = bill::levels(prj, a.str("group_by").unwrap_or_default()).map_err(|e| crate::coded(crate::ErrorKind::NotFound, e))?;
     let text = a.str("part").unwrap_or_default();
     let used = |u: &bill::Use| json!({ "tag": u.tag, "id": Some(u.id).filter(|id| *id > 0), "index": Some(u.index).filter(|i| *i > 0), "quantity": u.quantity, "count": u.count });
     let line = |l: &bill::Line| {
@@ -598,12 +653,21 @@ fn list_bill_of_materials(prj: &Project, a: &Args) -> Value {
             "components": l.components.iter().map(|(part, n)| json!({ "part": part, "quantity": n })).collect::<Vec<_>>(),
         })
     };
-    bill::groups(prj, &openecraft_core::analysis::Analysis::build(prj), by)
+    let groups = bill::nested(prj, &openecraft_core::analysis::Analysis::build(prj), &by);
+    let listed = groups
         .iter()
         .map(|g| (g, g.lines.iter().filter(|l| l.matches(text)).map(line).collect::<Vec<_>>()))
         .filter(|(_, lines)| !lines.is_empty())
-        .map(|(g, lines)| json!({ "group": g.title, "parts": lines }))
-        .collect()
+        .map(|(g, lines)| {
+            let mut group = json!({ "group": g.title(), "parts": lines });
+            // The groups around it too.
+            if g.path.len() > 1 {
+                group["path"] = json!(g.path);
+            }
+            group
+        })
+        .collect();
+    Ok(listed)
 }
 
 fn list_parts_without_device(prj: &Project, a: &Args) -> Value {
@@ -615,6 +679,23 @@ fn list_parts_without_device(prj: &Project, a: &Args) -> Value {
         .filter(|l| l.matches(text))
         .map(|l| json!({ "part": l.part, "type_number": l.type_number, "manufacturer": l.manufacturer, "product_group": l.product_group, "description": l.description }))
         .collect()
+}
+
+fn import_bill_quantities(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let proposal = exchange::propose(prj, &openecraft_core::analysis::Analysis::build(prj), a.req("text").as_bytes())?;
+    let applied = a.value("dry_run").and_then(Value::as_bool) == Some(false) && proposal.changes_anything();
+    if applied {
+        ctx.edit(|prj| {
+            exchange::apply(prj, &proposal);
+            Ok(())
+        })?;
+    }
+    // Named as `import_into` answers.
+    Ok(json!({
+        "applied": applied, "changed": proposal.count(Action::Change), "unchanged": proposal.count(Action::Unchanged), "ambiguous": proposal.count(Action::Ambiguous),
+        "rows": proposal.rows, "ignored_fields": proposal.ignored,
+    }))
 }
 
 fn number_bill_of_materials(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -879,6 +960,68 @@ fn set_part_data(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             "currency": p.currency, "price": p.price, "price_unit": p.price_unit, "prices": p.prices, "variant_rule": p.variant_rule,
         }))
     })
+}
+
+/// The texts of the list `name`, trimmed, each once.
+fn texts_of(a: &Args, name: &str) -> Result<Vec<String>, String> {
+    let mut out: Vec<String> = Vec::new();
+    for v in a.value(name).and_then(Value::as_array).into_iter().flatten() {
+        let text = v.as_str().map(str::trim).filter(|t| !t.is_empty()).ok_or_else(|| tr_fmt!("{}: a list of texts is needed", name))?;
+        if !out.iter().any(|t| t == text) {
+            out.push(text.to_string());
+        }
+    }
+    Ok(out)
+}
+
+/// Part `number` of the project, else of the built-in catalog, with the fields of its bases.
+fn whole_part(prj: &Project, number: &str) -> Result<parts::Part, String> {
+    let part = parts::find_part(prj, Some(&accessory_db()), number).map(std::borrow::Cow::into_owned).ok_or_else(|| unknown_part(Some(prj), number, None))?;
+    parts::refuse_list(&part)?;
+    Ok(part)
+}
+
+fn paste_part_data(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::parts::areas::Area;
+    let from = whole_part(ctx.project(), a.req("from").trim())?;
+    let areas = texts_of(a, "areas")?.iter().map(|code| {
+        Area::from_code(code).ok_or_else(|| tr_fmt!("Unknown area: {}; there are {}", code, Area::ALL.iter().map(|a| a.code()).collect::<Vec<_>>().join(", ")))
+    }).collect::<Result<Vec<Area>, String>>()?;
+    let targets = texts_of(a, "parts")?;
+    if areas.is_empty() || targets.is_empty() {
+        return Err(tr("Give at least one part and one area").into());
+    }
+    if targets.contains(&from.number) {
+        return Err(tr_fmt!("{} is the source itself", from.number));
+    }
+    ctx.edit(|prj| {
+        let mut changed = Vec::new();
+        for number in &targets {
+            let part = prj.parts.iter().find(|p| p.number == *number).ok_or_else(|| unknown_part(Some(prj), number, None))?;
+            parts::refuse_list(part)?;
+            let done = parts::paste_areas(prj, &from, number, &areas);
+            if !done.is_empty() {
+                changed.push(json!({ "part": number, "areas": done.iter().map(|a| a.code()).collect::<Vec<_>>() }));
+            }
+        }
+        Ok(json!({ "from": from.number, "changed": changed }))
+    })
+}
+
+fn compare_parts(prj: &Project, a: &Args) -> Result<Value, String> {
+    let numbers = texts_of(a, "parts")?;
+    if !(2..=10).contains(&numbers.len()) {
+        return Err(tr("Give 2 to 10 different parts").into());
+    }
+    let found = numbers.iter().map(|n| whole_part(prj, n)).collect::<Result<Vec<_>, _>>()?;
+    let rows: Vec<Value> = parts::areas::compare(&found.iter().collect::<Vec<_>>()).into_iter().filter(|r| r.differs || !a.flag("differences")).map(|r| {
+        let mut row = json!({ "field": r.field, "area": r.area.map(|a| a.code()), "values": r.values, "differs": r.differs });
+        if !r.key.is_empty() {
+            row["key"] = r.key.into();
+        }
+        row
+    }).collect();
+    Ok(json!({ "parts": numbers, "rows": rows }))
 }
 
 fn set_part_mounting(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -1160,6 +1303,24 @@ fn save_project_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
     };
     Ok(json!({ "saved": number, "replaced": replaced }))
+}
+
+fn copy_project_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let number = a.req("part").trim();
+    let source = prj.parts.iter().find(|p| p.number == number).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Part {} is not in the project", number)))?;
+    parts::refuse_list(source)?;
+    let to = match a.str("to").map(str::trim).filter(|t| !t.is_empty()) {
+        Some(to) if prj.parts.iter().any(|p| p.number == to) => return Err(tr_fmt!("The project has a part {} already", to)),
+        Some(to) => to.to_string(),
+        None => parts::unique_number(&prj.parts, &format!("{number}_COPY")),
+    };
+    let of_part: Vec<String> = prj.parts.iter().filter(|p| p.variant_of == number).map(|p| p.number.clone()).collect();
+    let variants = if a.flag("all_variants") { of_part.clone() } else { texts_of(a, "variants")? };
+    if let Some(other) = variants.iter().find(|v| !of_part.contains(v)) {
+        return Err(tr_fmt!("{} is no variant of {}", other, number));
+    }
+    let made = parts::copy_part(prj, number, &to, &variants).ok_or_else(|| unknown_part(Some(prj), number, None))?;
+    Ok(json!({ "copied": number, "to": to, "variants": made[1..] }))
 }
 
 fn delete_project_part(prj: &mut Project, a: &Args) -> Result<Value, String> {

@@ -1,0 +1,1 @@
+- **More columns for the project parts in tables:** *Edit in table…* › *Parts* also has type number, power, width, height, depth, weight, ERP number and PDM number, so a table from a spreadsheet fills them for many parts at once.

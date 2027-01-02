@@ -259,7 +259,7 @@ impl App {
                 let result = bytes.and_then(|bytes| io::open_as_copy(&name, &bytes));
                 return Done::Opened { name, result };
             }
-            Done::Export { name, title: file.kind().title().into(), extension: file.extension(), out: bytes.map(|bytes| (bytes, Vec::new())), left_out: Vec::new() }
+            Done::Export { name, title: file.kind().title().into(), extension: file.extension(), out: bytes.map(|bytes| (bytes, Vec::new())), left_out: Vec::new(), lacks: Vec::new() }
         }));
     }
 
