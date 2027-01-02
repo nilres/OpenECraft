@@ -545,6 +545,7 @@ Click into the page to place {}	페이지를 클릭하여 {}을(를) 배치하�
 Click on a face of the cabinet: place the device · A: next handle · Esc: stop · drag: orbit · wheel: zoom	패널의 면을 클릭: 기기 배치 · A: 다음 기준점 · Esc: 종료 · 끌기: 궤도 회전 · 휠: 확대/축소
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	페이지를 클릭하여 기능을 한 번 더 그립니다(예: 단선 또는 개요 페이지) · {} 회전 · {} 대칭 · Esc 또는 오른쪽 클릭으로 취소
 Click on a roof of building {}	건물 {}의 지붕을 클릭하세요
+Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish	전선을 클릭하거나 여러 전선을 가로질러 드래그합니다: 각 점이 해당 연결의 번호, 색상, 단면적 및 케이블 심선을 정의합니다 · Esc 또는 오른쪽 클릭으로 종료
 Click on a wire to place the connection definition point	전선을 클릭하여 연결 정의점 배치
 Click on the 4 mm grid	4mm 그리드를 클릭하세요
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	캐비닛의 장착 플레이트, 벽, 지붕 또는 바닥을 클릭하십시오

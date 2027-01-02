@@ -1238,6 +1238,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             WIRE_TYPE,
             WIRE_PART,
             WIRE_LENGTH,
+            NUMBER_ONLY,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
         run: |c, a| c.edit(|p| add_connection_definition(p, a)),
@@ -1258,9 +1259,45 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             WIRE_TYPE,
             WIRE_PART,
             WIRE_LENGTH,
+            NUMBER_ONLY,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
         run: |c, a| c.edit(|p| place_definition_point(p, a)),
+    },
+    CtxSpec {
+        name: "place_definition_points",
+        help: tr_const!("Places a connection definition point on every wire a line crosses, in order from its start; their connections take the colour, cross-section and connection class given"),
+        params: &[
+            PAGE,
+            param("points", Kind::Points, tr_const!("Start and end point of the line")),
+            optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU")),
+            optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²")),
+            CLASS,
+            WIRE_TYPE,
+            WIRE_PART,
+            WIRE_LENGTH,
+            NUMBER_ONLY,
+            optional("description", Kind::Str, tr_const!("Description")),
+        ],
+        run: |c, a| c.edit(|p| place_definition_points(p, a)),
+    },
+    CtxSpec {
+        name: "update_definition_points",
+        help: tr_const!("Changes the values given of connection definition points; their connections take them"),
+        params: &[
+            PAGE,
+            param("ids", Kind::Ids, tr_const!("Ids of the connection definition points")),
+            optional("number", Kind::Str, tr_const!("Wire number")),
+            optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU")),
+            optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²")),
+            CLASS,
+            WIRE_TYPE,
+            WIRE_PART,
+            WIRE_LENGTH,
+            NUMBER_ONLY,
+            optional("description", Kind::Str, tr_const!("Description")),
+        ],
+        run: |c, a| c.edit(|p| update_definition_points(p, a)),
     },
     CtxSpec {
         name: "update_connections",
@@ -1317,6 +1354,25 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Deletes the drawing of the connection of a wire: it stays as an unplaced connection between its two connection points, with its values"),
         params: &[param("wire", Kind::Int, tr_const!("Id of the wire"))],
         run: |c, a| c.edit(|p| unplace_connection(p, a)),
+    },
+    CtxSpec {
+        name: "merge_definition_points",
+        help: tr_const!("Joins the connection definition points of a connection in the one that counts first: it takes the values only the others give, so that the connection keeps its values, and the others are deleted. A point with data of its own wire (a cable core, a length on a shared net) stays, points on released pages too"),
+        params: &[
+            optional("wires", Kind::Ids, tr_const!("Ids of wires, one of each connection (default: every connection)")),
+            optional("dry_run", Kind::Bool, tr_const!("Only list the points, change nothing")),
+        ],
+        run: merge_definition_points,
+    },
+    CtxSpec {
+        name: "set_wiring_order",
+        help: tr_const!("Sets how a net of three or more connection points is wired: one after the other in the order given, or all from the first; it is kept at a connection definition point on the net; targets drawn with connection symbols win, a net with them is refused"),
+        params: &[
+            param("wire", Kind::Int, tr_const!("Id of a wire of the net")),
+            optional("points", Kind::List, tr_const!("Connection points in their order, e.g. [\"-X1:1\", \"-K1:A1\"] (or <symbol id>:<pin index> where several share a designation); those left out follow as drawn (empty: wired as drawn again)")),
+            optional("star", Kind::Bool, tr_const!("Every other connection point is wired to the first one")),
+        ],
+        run: |c, a| c.edit(|p| set_wiring_order(p, a)),
     },
     CtxSpec {
         name: "add_t_junction",
@@ -1416,6 +1472,7 @@ const MIRROR: Param = optional("mirror", Kind::Bool, tr_const!("Mirror the symbo
 const TAG: Param = optional("tag", Kind::Str, tr_const!("Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)"));
 
 const CLASS: Param = optional("class", Kind::Str, tr_const!("Connection class (empty = none): colour, cross-section and wire type where none is set"));
+const NUMBER_ONLY: Param = optional("number_only", Kind::Bool, tr_const!("The point gives the wire number only: it holds no other value and refuses them"));
 const WIRE_TYPE: Param = optional("wire_type", Kind::Str, tr_const!("Wire type, e.g. H07V-K"));
 const WIRE_PART: Param = optional("part", Kind::Str, tr_const!("Part number of the wire"));
 const WIRE_LENGTH: Param = optional("length", Kind::Num, tr_const!("Length of the connection in metres (0: not set)"));
@@ -4195,7 +4252,7 @@ fn place_definition_point(prj: &mut Project, a: &Args) -> Result<Value, String> 
     define_point(prj, i, line, pos, a)
 }
 
-/// The values of `a` for several connections, checked.
+/// The values of `a` for several definition points, checked.
 fn point_change(prj: &Project, a: &Args) -> Result<conndef::Change, String> {
     Ok(conndef::Change {
         number: a.str("number").map(|v| v.trim().to_string()),
@@ -4207,14 +4264,22 @@ fn point_change(prj: &Project, a: &Args) -> Result<conndef::Change, String> {
     })
 }
 
+/// Refuses values beside the number in `a` for a point that gives the number only.
+fn refuse_values(number_only: bool, a: &Args) -> Result<(), String> {
+    let given = ["color", "cross_section", "class", "wire_type", "part", "line_layer", "description"].iter().any(|n| a.str(n).is_some_and(|v| !v.trim().is_empty())) || num(a, "length").is_some_and(|l| l > 0.0);
+    if number_only && given { Err(tr("A connection definition point for the wire number only takes no other values").to_string()) } else { Ok(()) }
+}
+
 /// The wire type, the part and the length `a` gives, checked.
 fn wire_change(a: &Args) -> Result<conndef::Change, String> {
     let length = num(a, "length").map(|l| l as f32);
     if length.is_some_and(|l| !(0.0..=conndef::MAX_LENGTH).contains(&l)) {
         return Err(crate::coded(crate::ErrorKind::OutOfRange, tr_fmt!("The length of a connection is from 0 to {} m", conndef::MAX_LENGTH)));
     }
+    let number_only = a.value("number_only").and_then(Value::as_bool);
+    refuse_values(number_only == Some(true), a)?;
     let text = |name: &str| a.str(name).map(|v| v.trim().to_string());
-    Ok(conndef::Change { wire_type: text("wire_type"), part: text("part"), length, ..Default::default() })
+    Ok(conndef::Change { number_only, wire_type: text("wire_type"), part: text("part"), length, ..Default::default() })
 }
 
 fn refuse_locked(prj: &Project, pages: impl Iterator<Item = usize>) -> Result<(), String> {
@@ -4316,6 +4381,7 @@ fn update_connections(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let mut changed = 0;
     for &(page, id) in &plans {
         if let Some(cd) = prj.pages[page].conn_defs.iter_mut().find(|c| c.id == id) {
+            refuse_values(cd.number_only, a)?;
             let was = cd.clone();
             change.put(cd);
             cd.fixed = !cd.number.is_empty();
@@ -4324,6 +4390,97 @@ fn update_connections(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }
     changed += units.iter().filter(|u| conndef::set_values(prj, &open, u.wires[0].1, &change)).count();
     Ok(json!({ "connections": units.len() + plans.len(), "changed": changed }))
+}
+
+fn merge_definition_points(ctx: &mut crate::Ctx, a: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let open = openecraft_core::netlist::Netlist::build(prj, false);
+    let wires = a.value("wires").map(|_| a.ids("wires"));
+    if let Some(lost) = wires.iter().flatten().find(|w| open.net_of_wire(**w).is_none()) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire with id {}", lost)));
+    }
+    let mut found = conndef::merged(prj, &open, wires.as_deref());
+    let pages = |m: &conndef::Merge| m.gone.iter().map(|g| g.0).chain([m.page]).collect::<Vec<_>>();
+    if wires.is_some() {
+        refuse_locked(prj, found.iter().flat_map(pages))?;
+    }
+    found.retain(|m| !pages(m).iter().any(|pi| prj.pages[*pi].locked));
+    let list: Vec<Value> = found.iter().map(|m| json!({ "id": m.point.id, "page": prj.pages[m.page].name, "merged": m.gone.iter().map(|g| g.1).collect::<Vec<_>>() })).collect();
+    if !a.flag("dry_run") && !found.is_empty() {
+        ctx.edit(|prj| {
+            conndef::merge(prj, &found);
+            Ok(())
+        })?;
+    }
+    Ok(json!({ "points": list }))
+}
+
+fn set_wiring_order(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    use openecraft_core::netlist::{connections, order, pin_designation, Netlist};
+    let wire = a.int("wire").unwrap_or_default() as u64;
+    let open = Netlist::build(prj, false);
+    let net = open.net_of_wire(wire).cloned().ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire with id {}", wire)))?;
+    let mut points = Vec::new();
+    for v in a.value("points").and_then(Value::as_array).into_iter().flatten() {
+        let name = v.as_str().unwrap_or_default().trim();
+        let key = order::named(prj, &net, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The net has no connection point {}", name)))?;
+        if points.contains(&key) {
+            return Err(tr_fmt!("Connection point {} is given twice", name));
+        }
+        points.push(key);
+    }
+    refuse_locked(prj, net.wires.iter().map(|w| w.0))?;
+    let page = net.wires.iter().find(|w| w.1 == wire).map_or(0, |w| w.0);
+    let id = conndef::set_order(prj, &open, page, wire, points, a.flag("star"), false)?;
+    let nl = Netlist::build(prj, true);
+    let conns = connections(prj, &nl, &open);
+    let wires: Vec<Value> = conns.iter().filter(|c| c.wires.iter().any(|w| net.wires.contains(w))).map(|c| json!({ "from": pin_designation(prj, c.a), "to": pin_designation(prj, c.b) })).collect();
+    Ok(json!({ "id": id, "wires": wires }))
+}
+
+fn place_definition_points(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let pts = raw_points(a, "points");
+    let [[x0, y0], [x1, y1]] = pts.as_slice() else {
+        return Err(tr("The line needs a start and an end point").to_string());
+    };
+    // As given, not on the grid: a line between two wires has to stay there.
+    let (from, to) = (on_paper(prj, i, *x0, *y0)?, on_paper(prj, i, *x1, *y1)?);
+    let change = point_change(prj, a)?;
+    let open = openecraft_core::netlist::Netlist::build(prj, false);
+    let before = prj.clone();
+    let (ids, changed) = conndef::place_across(prj, &open, i, from, to, &change);
+    if ids.is_empty() {
+        return Err(tr("The line crosses no wire").to_string());
+    }
+    refuse_values(prj.pages[i].conn_defs.iter().any(|c| c.number_only && ids.contains(&c.id)), a)?;
+    refuse_released(&before, prj)?;
+    let points: Vec<Value> = prj.pages[i].conn_defs.iter().filter(|c| ids.contains(&c.id)).map(|c| json!({ "id": c.id, "line": c.line, "x": c.pos.x, "y": c.pos.y })).collect();
+    Ok(json!({ "ids": ids, "points": points, "wires_changed": changed }))
+}
+
+/// Refuses a change that reached a released page of `before`: a connection goes on on other pages than the one named.
+fn refuse_released(before: &Project, after: &Project) -> Result<(), String> {
+    let reached: Vec<u64> = before.pages.iter().zip(after.pages.iter()).filter(|(was, now)| was.locked && was != now).map(|(was, _)| was.id).collect();
+    if reached.is_empty() {
+        return Ok(());
+    }
+    Err(openecraft_core::model::released::Refusal::of(before, reached).refuse())
+}
+
+fn update_definition_points(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let ids: Vec<u64> = a.ids("ids").into_iter().collect();
+    if let Some(id) = ids.iter().find(|id| !prj.pages[i].conn_defs.iter().any(|c| c.id == **id && !c.hidden)) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No connection definition point {}", id)));
+    }
+    let change = point_change(prj, a)?;
+    let open = openecraft_core::netlist::Netlist::build(prj, false);
+    let before = prj.clone();
+    let changed = conndef::change_points(prj, &open, i, &ids, &change);
+    refuse_values(prj.pages[i].conn_defs.iter().any(|c| c.number_only && ids.contains(&c.id)), a)?;
+    refuse_released(&before, prj)?;
+    Ok(json!({ "ids": ids, "wires_changed": changed }))
 }
 
 /// A point on no line for the connection from `from` to `to` (pre-planned, F06.8): it
@@ -4351,6 +4508,7 @@ fn plan_connection(prj: &mut Project, i: usize, a: &Args) -> Result<Value, Strin
             return Err(openecraft_core::model::released::Refusal::of(prj, [prj.pages[pi].id]).refuse());
         }
         let cd = prj.pages[pi].conn_defs.iter_mut().find(|c| same(c)).expect("found above");
+        refuse_values(wire.number_only.unwrap_or(cd.number_only), a)?;
         for (name, field) in [("number", &mut cd.number), ("color", &mut cd.color), ("cross_section", &mut cd.cross_section), ("description", &mut cd.description)] {
             if a.str(name).is_some() {
                 *field = text(name);
@@ -4390,6 +4548,9 @@ fn define_point(prj: &mut Project, i: usize, line: u64, pos: P, a: &Args) -> Res
         if let Some(v) = a.str(name) {
             *field = v.to_string();
         }
+    }
+    if cd.number_only {
+        cd.keep_number_only();
     }
     cd.id = prj.new_id();
     let id = cd.id;

@@ -547,6 +547,7 @@ Click on a face of the cabinet: place the device · A: next handle · Esc: stop 
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	ページをクリックして機能をもう一度描画します (例: 単線ページや概要ページ) · {} 回転 · {} 反転 · Esc または右クリックでキャンセル
 Click on a roof of building {}	建物 {} の屋根をクリックしてください
 Click on a wall	壁をクリック
+Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish	電線をクリックするか、複数の電線を横切ってドラッグします: 各ポイントは接続の番号、色、断面積、ケーブル心線を定義します · Esc または右クリックで終了
 Click on a wire to place the connection definition point	電線をクリックして接続定義ポイントを配置します
 Click on the 4 mm grid	4 mm グリッド上をクリックします
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	キャビネットの取付板、壁、天板または底板をクリックします

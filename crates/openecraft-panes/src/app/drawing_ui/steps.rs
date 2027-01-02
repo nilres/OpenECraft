@@ -69,6 +69,8 @@ pub enum Step {
     InterruptionMode(InterruptionMode),
     /// Interruption points given one name (page row, symbol rows and ids).
     InterruptionName(usize, Vec<(usize, u64)>, String),
+    /// A command and its arguments: how a net is wired ([`super::wiring_order`]), its points joined in one.
+    Run(&'static str, serde_json::Value),
     /// The placement scheme (ID or name) placed again at the symbol with the id.
     ApplyScheme(u64, String),
     /// The properties placed at the symbol with the id saved as a scheme of the name.
@@ -381,6 +383,10 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
         Step::InterruptionName(page, rows, name) => {
             let ids = symbol_ids(&session.prj, page, &rows)?;
             run_named(session, plugins, "rename_interruption_points", json!({ "page": page_name(&session.prj, page)?, "ids": ids, "name": name }))?;
+            Ok(Done::Nothing)
+        }
+        Step::Run(name, args) => {
+            run_named(session, plugins, name, args)?;
             Ok(Done::Nothing)
         }
         Step::ApplyScheme(id, name) => {

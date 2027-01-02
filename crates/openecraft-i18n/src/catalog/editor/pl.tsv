@@ -561,6 +561,7 @@ Click on a face of the cabinet: place the device · A: next handle · Esc: stop 
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Kliknij na stronie, aby narysować funkcję jeszcze raz, np. na stronie jednokreskowej lub przeglądowej · {} obróć · {} odbij · Esc lub prawy przycisk anuluje
 Click on a roof of building {}	Kliknij dach budynku {}
 Click on a wall	Kliknij ścianę
+Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish	Kliknij przewód lub przeciągnij przez kilka: każdy punkt określa numer, kolor, przekrój i żyłę kabla swojego połączenia · Esc lub prawy przycisk kończy
 Click on a wire to place the connection definition point	Kliknij przewód, aby umieścić punkt definicji połączenia
 Click on the 4 mm grid	Kliknij na siatce 4 mm
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Kliknij płytę montażową, ścianę, dach lub dno szafy
