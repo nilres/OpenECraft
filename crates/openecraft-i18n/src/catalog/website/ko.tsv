@@ -390,7 +390,6 @@ Which standards do the symbols follow?	심볼은 어떤 표준을 따릅니까?
 Which type the object is, new in the edition of 2022: %3RT2015	객체의 유형, 2022년판에서 새로 추가: %3RT2015
 Why people look at OpenECraft	사람들이 OpenECraft를 살펴보는 이유
 Width × height × depth (mm)	너비 × 높이 × 깊이(mm)
-Wire list	전선 목록
 Wires, cables, potentials	전선, 케이블, 전위
 Wiring and harnesses	배선 및 하네스
 Written in Rust. Clone the repository and run it.	Rust로 작성되었습니다. 저장소를 복제하여 실행하세요.

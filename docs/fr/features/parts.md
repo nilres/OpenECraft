@@ -420,6 +420,8 @@ lui. Un article utilisé qui n'est pas dans la liste peut aussi être glissé su
 entrées d'un fichier CSV ou d'un classeur Excel avec les colonnes `Part`, `Allowed`, `Section` et `Description`, ajoutées
 à la liste ou à sa place ; l'export les écrit avec les quantités utilisées et restantes. Une ligne illisible fait refuser
 le fichier.
+*Par groupe de produits* liste les articles, aussi ceux utilisés absents de la liste, par groupe principal et groupe de
+produits dans l'ordre de leurs numéros ; sans cela, ils sont dans l'ordre de saisie.
 Commandes : `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part` ; de la ligne de commande
 `import_monitored_parts` ; exports `monitored_parts_csv` et `monitored_parts_xlsx`.
 

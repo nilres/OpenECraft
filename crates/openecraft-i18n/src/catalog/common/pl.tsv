@@ -522,6 +522,7 @@ No circuit {}	Brak obwodu {}
 No circuits found	Nie znaleziono obwodów
 No connection point {}	Brak punktu przyłączeniowego {}
 No connection {}	Brak połączenia {}
+No copper bar {}	Brak szyny miedzianej {}
 No core {} on cable {}	Brak żyły {} w kablu {}
 No device {}	Brak urządzenia {}
 No enclosure in the panel layout yet.	W układzie szafy nie ma jeszcze obudowy.
@@ -674,6 +675,7 @@ Part data is maintained in the parts management	Dane artykułów są utrzymywane
 Part number	Numer artykułu
 Part number already exists	Numer artykułu już istnieje
 Part number of the luminaire	Numer artykułu oprawy
+Part numbers that differ only in case	Numery artykułów różniące się tylko wielkością liter
 Part picture	Obraz artykułu
 Part {}	Artykuł {}
 Partition	Przegroda
@@ -1097,6 +1099,7 @@ Window	Okno
 Wire	Przewód
 Wire colour code {} is used {} times (wires, potentials, wire default)	Kod koloru przewodu {} jest użyty {} razy (przewody, potencjały, domyślny)
 Wire colours	Kolory przewodów
+Wire list	Lista przewodów
 Wire number	Numer przewodu
 Wire numbering	Numeracja przewodów
 Wired	Podłączone
@@ -1147,6 +1150,7 @@ yes	tak
 {} changes of the operation journal were not in the files yet: they were replayed	Zmiany dziennika operacji, których nie było jeszcze w plikach, zostały zastosowane ponownie: {}
 {} circuits	Obwody: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} nie stoi na podłodze: wybierz artykuł oznaczony do montażu na podłodze
+{} errors, {} warnings	Błędy: {}, ostrzeżenia: {}
 {} exists already	{} już istnieje
 {} exists already: pass overwrite to replace it	{} już istnieje: podaj overwrite, aby go zastąpić
 {} is missing at this revision	Brak {} w tej rewizji
@@ -1162,6 +1166,7 @@ yes	tak
 {} parts	Artykuły: {}
 {} projects	Projekty: {}
 {} users	Użytkownicy: {}
+{} wires have no length yet: they are not in the list of new wires	Przewody bez długości: {}; nie ma ich na liście nowych przewodów
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, razem z przewodem do {}
 {}: {}	{}: {}

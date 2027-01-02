@@ -93,3 +93,20 @@ fn as_many_items_are_billed_with_the_device_as_it_has() {
     assert_eq!(billed, [("A", false), ("A", true), ("P", true)]);
     assert!(prj.parts.iter().any(|p| p.number == "A"));
 }
+
+#[test]
+fn a_device_placed_brings_the_items_of_its_macro_once() {
+    let mut part = Part { number: "P".into(), ..Default::default() };
+    let items = vec![PanelItem { id: 1, part: "P".into(), ..Default::default() }, PanelItem { id: 2, part: "A".into(), ..Default::default() }];
+    let panel = MacroRepresentation { kind: PANEL_2D.into(), panel: Some(PanelMacro { items, ..Default::default() }), ..Default::default() };
+    set(&mut part, Some(Macro { representations: vec![panel], ..Default::default() })).unwrap();
+    let mut prj = Project { parts: vec![part], next_id: 100, ..Default::default() };
+    prj.layout.enclosures.push(Default::default());
+    let device = PanelItem { tag: "-K1".into(), part: "P".into(), kind: panel::ItemKind::Device, ..Default::default() };
+    let (first, around) = place_devices(&mut prj, 0, vec![device.clone()]);
+    assert_eq!((first.len(), around.len()), (1, 1));
+    // Placed again it only moves.
+    let (ids, around) = place_devices(&mut prj, 0, vec![PanelItem { x: 50.0, ..device }]);
+    assert!(ids != first && around.is_empty());
+    assert_eq!(prj.layout.enclosures[0].items.len(), 2);
+}

@@ -306,6 +306,17 @@ valeur de la définition de fonction ou du projet). *Jamais* omet aussi l'image 
 contacts d'une fonction principale et le renvoi d'un point d'interruption.
 Commandes : `set_cross_references --first_only`, `set_properties`.
 
+D'autres options écrivent les renvois *Entre parenthèses* (`(/3.4)`), avec la *Ligne avant la colonne* (`/3.B.4`),
+*Sans la page sur la même page* (`.4`) ou avec *Seulement les aspects différents d'une autre page* : sur une page de
+`=A1+CAB1`, une cible dans `=A1+CAB2` est alors `+CAB2/3.4`. *Préfixe selon le type de la page cible* donne aux
+renvois vers les vues d'ensemble, les rapports ou l'implantation d'armoire leur propre marque. Commandes :
+`set_cross_references --parentheses --row_first --omit_same_page --differing_aspects --prefixes`.
+
+*Quels types de représentation se renvoient l'un à l'autre* est un tableau des façons de dessiner une fonction : une
+case vide désactive les renvois des fonctions dessinées comme sa ligne (unifilaire, par exemple) vers celles
+dessinées comme sa colonne (multifilaire), dans ce sens seulement. Commande :
+`set_cross_references --no_references single_line>multi_line`.
+
 Les bobines et les relais thermiques dessinent leur image de contacts sous le symbole, à
 droite de ses points de connexion, de sorte qu'elle laisse libres les conducteurs de tous
 les pôles. *Image de contacts des bobines et des relais thermiques* la désactive ; *Aussi
@@ -895,7 +906,8 @@ repère, adresse et désignations. Commande :
 *Retirer de la page* (menu contextuel d'un symbole) conserve une fonction d'un appareil dans l'onglet
 *Non placés*, sous *Conservées avec leurs données* : repère, texte de fonction, points de connexion,
 propriétés et id restent, et un clic ou un glisser replace la même fonction. Les bornes, broches et
-points API restent avec leur bornier, connecteur ou carte. Les propriétés d'une fonction conservée se modifient une fois
+points API restent avec leur bornier, connecteur ou carte. Si plusieurs symboles sont sélectionnés, toutes leurs fonctions quittent la page en une étape ;
+ce qui ne peut pas être conservé y reste, toujours sélectionné ; pointer le message montre pourquoi. Les propriétés d'une fonction conservée se modifient une fois
 qu'elle est placée. Supprimer un symbole supprime toujours sa
 fonction. Commandes : `unplace_function`, `place_unplaced_function`, `create_unplaced_function`,
 `delete_unplaced_function`.
