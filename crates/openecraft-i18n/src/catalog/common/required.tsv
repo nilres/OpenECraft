@@ -138,6 +138,7 @@ Circuit breaker	Sicherungsautomat	Disjoncteur	Interruptor automático
 Circuits	Stromkreise	Circuits	Circuitos
 Class	Klasse	Classe	Clase
 Classes	Klassen	Classes	Clases
+Classification	Klassifikation	Classification	Clasificación
 Clear filters	Filter zurücksetzen	Effacer les filtres	Borrar filtros
 Clearance bottom	Abstand unten	Dégagement en bas	Distancia inferior
 Clearance top	Abstand oben	Dégagement en haut	Distancia superior
@@ -701,6 +702,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Ein	Activé	Activado
 On the head station	Auf der Kopfstation	Sur la station de tête	En la estación de cabecera
 Only rows containing this text	Nur Zeilen mit diesem Text	Seulement les lignes contenant ce texte	Solo filas que contienen este texto
+Only the values that differ	Nur die Werte, die sich unterscheiden	Seulement les valeurs qui diffèrent	Solo los valores que difieren
 Only web and e-mail addresses (http, https, mailto) are links	Nur Web- und E-Mail-Adressen (http, https, mailto) sind Links	Seules les adresses web et e-mail (http, https, mailto) sont des liens	Solo las direcciones web y de correo (http, https, mailto) son enlaces
 Only {} connected	Nur {} angeschlossen	Seulement {} raccordé	Solo {} conectado
 Open	Offen	Ouvert	Pendiente
@@ -914,6 +916,7 @@ Reports	Berichte	Rapports	Informes
 Representation types	Darstellungsarten	Types de représentation	Tipos de representación
 Represented by	Vertreten durch	Représenté par	Representado por
 Required	Gefordert	Requis	Requerido
+Required accessories	Erforderliches Zubehör	Accessoires obligatoires	Accesorios obligatorios
 Required illuminance	Geforderte Beleuchtungsstärke	Éclairement requis	Iluminancia requerida
 Required uniformity	Geforderte Gleichmäßigkeit	Uniformité requise	Uniformidad requerida
 Reserve	Reserve	Réserve	Reserva

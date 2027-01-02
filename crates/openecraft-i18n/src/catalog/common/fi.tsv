@@ -138,6 +138,7 @@ Circuit breaker	Johdonsuojakatkaisija
 Circuits	Virtapiirit
 Class	Luokka
 Classes	Luokat
+Classification	Luokitus
 Clear filters	Tyhjennä suodattimet
 Clearance bottom	Etäisyys alhaalla
 Clearance top	Etäisyys ylhäällä
@@ -913,6 +914,7 @@ Reports	Raportit
 Representation types	Esitystyypit
 Represented by	Edustaja
 Required	Vaadittu
+Required accessories	Vaaditut tarvikkeet
 Required illuminance	Vaadittu valaistusvoimakkuus
 Required uniformity	Vaadittu tasaisuus
 Reserve	Varaus

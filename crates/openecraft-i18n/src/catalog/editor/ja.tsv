@@ -502,7 +502,6 @@ Circuits of a generic manifold	汎用ヘッダーの回路数
 Circuits of the schematic	回路図の回路
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	雷保護システムのクラス：引下げ導線の間隔、陸屋根の網目、保護角
 Class {}	クラス {}
-Classification	分類
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code、Claude Desktop、VS Code、Cursor などのエージェントは、Model Context Protocol を通じてエディターで開いているプロジェクトを使用できます。アクセスできるのは、トークンを持つこのコンピューター上のプログラムだけです。
 Clear	クリア
 Clear the search	検索をクリア

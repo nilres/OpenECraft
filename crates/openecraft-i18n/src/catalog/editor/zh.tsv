@@ -500,7 +500,6 @@ Circuits of a generic manifold	通用分配器的回路数
 Circuits of the schematic	原理图的回路
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	防雷系统的类别：引下线间距、平屋顶网格和保护角
 Class {}	类别 {}
-Classification	分类
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code、Claude Desktop、VS Code、Cursor 和其他智能体可通过 Model Context Protocol 使用编辑器中打开的项目。只有此计算机上持有令牌的程序才能访问。
 Clear	清除
 Clear the search	清除搜索
