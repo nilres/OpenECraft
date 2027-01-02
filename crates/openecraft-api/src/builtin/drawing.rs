@@ -401,7 +401,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
             ROTATION,
             MIRROR,
-            optional("exact", Kind::Bool, tr_const!("Keep the position as given instead of rounding it to 4 mm")),
+            optional("exact", Kind::Bool, tr_const!("Keep the position as given instead of rounding it to the grid of the page")),
         ],
         run: |c, a| c.edit(|p| place_unplaced_function(p, a)),
     },
@@ -1912,8 +1912,13 @@ fn place_unplaced_function(prj: &mut Project, a: &Args) -> Result<Value, String>
     let id = a.int("id").unwrap_or_default() as u64;
     let i = editable(prj, a.req("page"))?;
     let (x, y) = (num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default());
-    let pos = if a.flag("exact") { on_paper(prj, i, x, y)? } else { on_page(prj, i, x, y)? };
-    let cut = placement_ops::place_unplaced(prj, id, i, pos, rotation(a)?.unwrap_or(0), a.flag("mirror"))?;
+    let (rot, mirror) = (rotation(a)?.unwrap_or(0), a.flag("mirror"));
+    let kept = prj.unplaced_functions().find(|s| s.id == id).map(|s| SymbolInst { rot, mirror, ..s.clone() });
+    let pos = match &kept {
+        Some(s) if !a.flag("exact") => symbol_on_page(prj, i, s, x, y)?,
+        _ => on_paper(prj, i, x, y)?,
+    };
+    let cut = placement_ops::place_unplaced(prj, id, i, pos, rot, mirror)?;
     let symbols = prj.symbol_table();
     let mut out = symbol_json(prj, &symbols, prj.pages[i].symbols.last().expect("placed"));
     if cut > 0 {
