@@ -235,6 +235,16 @@ impl CablesPane {
                                 out.command = Some(("keep_generated_cables", json!({ "cables": c.tag })));
                                 ui.close();
                             }
+                            }
+                            for (all, text, hint) in [
+                                (false, tr("Reassign cores"), tr("Protective conductors on protective cores, shields on shields, colour and cross-section as the wires ask; cores that fit stay")),
+                                (true, tr("Reassign all cores"), tr("The same rules, all cores anew in the order of the drawing")),
+                            ] {
+                                if !c.media.is_fluid() && ui.add_enabled(can.cores, egui::Button::new(text)).on_hover_text(hint).clicked() {
+                                    out.command = Some(("reassign_cores", json!({ "cable": c.tag, "all": all })));
+                                    ui.close();
+                                }
+                            }
                             if ui.add_enabled(line.is_none(), egui::Button::new(tr("Draw cable definition"))).on_disabled_hover_text(line.unwrap_or_default()).clicked() {
                                 out.draw = Some(c.tag.clone());
                             }
@@ -311,6 +321,27 @@ fn shield_rows(ui: &mut egui::Ui, c: &Cable, command: &mut Option<(&'static str,
             }
         }
     });
+}
+
+/// What `reassign_cores` answered, as the editor tells it.
+pub fn reassigned(prj: &Project, connections: &[Connection], answer: &Value) -> String {
+    let moved = answer["moved"].as_array().map_or(0, Vec::len);
+    let mut text = if moved == 0 { tr("No connection moved.").to_string() } else { tr_fmt!("Connections moved to another core: {}.", moved) };
+    let open: Vec<String> = answer["not_fitting"].as_array().into_iter().flatten().filter_map(|n| {
+        let key: ConnectionKey = n["connection"].as_str()?.parse().ok()?;
+        let ends = connection_label(prj, connections, key).unwrap_or_else(|| key.to_string());
+        Some(match n["reason"].as_str()? {
+            "kind" => tr_fmt!("{}: the cable has no core for its kind of conductor", ends),
+            "color" => tr_fmt!("{}: no core has its colour", ends),
+            "cross_section" => tr_fmt!("{}: no core states a sufficient cross-section", ends),
+            _ => tr_fmt!("{}: the cores that fit are in use", ends),
+        })
+    }).collect();
+    for line in open {
+        text.push('\n');
+        text.push_str(&line);
+    }
+    text
 }
 
 /// The command that assigns the core `core` of the cable `tag` to `key`, or frees it.
