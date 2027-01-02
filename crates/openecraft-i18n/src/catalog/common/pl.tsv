@@ -523,6 +523,7 @@ No circuit {}	Brak obwodu {}
 No circuits found	Nie znaleziono obwodów
 No connection point {}	Brak punktu przyłączeniowego {}
 No connection {}	Brak połączenia {}
+No copper bar {}	Brak szyny miedzianej {}
 No core {} on cable {}	Brak żyły {} w kablu {}
 No device {}	Brak urządzenia {}
 No enclosure in the panel layout yet.	W układzie szafy nie ma jeszcze obudowy.
@@ -1100,6 +1101,7 @@ Window	Okno
 Wire	Przewód
 Wire colour code {} is used {} times (wires, potentials, wire default)	Kod koloru przewodu {} jest użyty {} razy (przewody, potencjały, domyślny)
 Wire colours	Kolory przewodów
+Wire list	Lista przewodów
 Wire number	Numer przewodu
 Wire numbering	Numeracja przewodów
 Wired	Podłączone
@@ -1165,6 +1167,7 @@ yes	tak
 {} parts	Artykuły: {}
 {} projects	Projekty: {}
 {} users	Użytkownicy: {}
+{} wires have no length yet: they are not in the list of new wires	Przewody bez długości: {}; nie ma ich na liście nowych przewodów
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, razem z przewodem do {}
 {}: {}	{}: {}

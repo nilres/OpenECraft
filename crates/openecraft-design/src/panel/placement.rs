@@ -175,7 +175,7 @@ pub fn distribute(e: &mut Enclosure, ids: &[u64], horizontal: bool) {
     super::carry_mounts(e,&before,ids);
 }
 
-/// The side items are packed to, or an end of a rail or duct.
+/// The side items are packed to, an end of a rail or duct, or the way a row of devices goes.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum End {
     Left,
@@ -196,6 +196,16 @@ impl End {
         }
     }
 
+    /// The way a row of devices goes ([`super::row`]).
+    pub fn row_title(self) -> &'static str {
+        match self {
+            End::Left => tr("To the left"),
+            End::Right => tr("To the right"),
+            End::Top => tr("Upwards"),
+            End::Bottom => tr("Downwards"),
+        }
+    }
+
     pub fn key(self) -> &'static str {
         match self {
             End::Left => "left",
@@ -205,12 +215,12 @@ impl End {
         }
     }
 
-    fn horizontal(self) -> bool {
+    pub(super) fn horizontal(self) -> bool {
         matches!(self, End::Left | End::Right)
     }
 
     /// The end x or y grows towards.
-    fn far(self) -> bool {
+    pub(super) fn far(self) -> bool {
         matches!(self, End::Right | End::Bottom)
     }
 
@@ -219,10 +229,22 @@ impl End {
         let (a, b) = span(it, self.horizontal());
         if self.far() { (-b, -a) } else { (a, b) }
     }
+
+    /// Moves an item so that it begins at `at` on the way towards this end.
+    pub(super) fn begin(self, it: &mut PanelItem, at: f32) {
+        let (a, b) = span(it, self.horizontal());
+        *(if self.horizontal() { &mut it.x } else { &mut it.y }) = if self.far() { at } else { at - (b - a) };
+    }
+
+    /// Where the next item begins behind `it` on the way towards this end.
+    pub(super) fn past(self, it: &PanelItem, gap: f32) -> f32 {
+        let (a, b) = span(it, self.horizontal());
+        if self.far() { b + gap } else { a - gap }
+    }
 }
 
 /// Where an item begins and ends along x or y.
-fn span(it: &PanelItem, horizontal: bool) -> (f32, f32) {
+pub(super) fn span(it: &PanelItem, horizontal: bool) -> (f32, f32) {
     if horizontal { (it.x, it.x + it.w) } else { (it.y, it.y + it.h) }
 }
 
@@ -232,17 +254,17 @@ fn overlap(a: (f32, f32), b: (f32, f32)) -> bool {
 }
 
 /// What each item is mounted on, by id.
-type Supports = HashMap<u64, u64>;
+pub(super) type Supports = HashMap<u64, u64>;
 
 /// Where an item is packed: its support, its face and the leaf of the door.
 type Place = (Option<u64>, Face, usize);
 
-fn supports(e: &Enclosure) -> Supports {
+pub(super) fn supports(e: &Enclosure) -> Supports {
     e.items.iter().filter_map(|i| Some((i.id, support(e, i)?.id))).collect()
 }
 
 /// What carries the item, the nearest first (supports that run in a loop end it).
-fn carriers(on: &Supports, id: u64) -> Vec<u64> {
+pub(super) fn carriers(on: &Supports, id: u64) -> Vec<u64> {
     let mut out: Vec<u64> = Vec::new();
     while let Some(&next) = on.get(out.last().unwrap_or(&id)).filter(|n| **n != id && !out.contains(*n)) {
         out.push(next);
@@ -262,8 +284,13 @@ fn in_the_way(on: &Supports, it: &PanelItem, o: &PanelItem) -> bool {
         && !carriers(on, it.id).contains(&o.id)
 }
 
+/// Whether `o` is in the way of `i` where the two are.
+pub(super) fn meets(on: &Supports, i: &PanelItem, o: &PanelItem) -> bool {
+    [true, false].into_iter().all(|x| overlap(span(i, x), span(o, x))) && in_the_way(on, i, o)
+}
+
 /// The area an item has to stay in: its mounting plate, else that of its face, on the door that of the leaf it is on.
-fn room(e: &Enclosure, it: &PanelItem) -> R {
+pub(super) fn room(e: &Enclosure, it: &PanelItem) -> R {
     if let Some(plate) = support(e, it).filter(|s| s.kind == ItemKind::MountingPlate) {
         return plate.rect();
     }
@@ -338,11 +365,10 @@ fn pack_set(e: &mut Enclosure, on: &Supports, ids: &[u64], to: End, gap: f32) {
 fn displaced(before: &Enclosure, e: &Enclosure, on: &Supports, was: &PanelItem, now: &PanelItem) -> bool {
     let inside = |e: &Enclosure, i: &PanelItem| room(e, i).expand(0.01).contains_rect(&i.rect());
     let seated = |e: &Enclosure, i: &PanelItem| on.get(&i.id).and_then(|id| e.item(*id)).is_some_and(|s| i.seated_on(s));
-    let meets = |i: &PanelItem, o: &PanelItem| [true, false].into_iter().all(|x| overlap(span(i, x), span(o, x))) && in_the_way(on, i, o);
     (inside(before, was) && !inside(e, now))
         || (was.face == Face::Door && doors::leaf_of(before, was) != doors::leaf_of(e, now))
         || (seated(before, was) && !seated(e, now))
-        || before.items.iter().zip(&e.items).any(|(old, o)| meets(now, o) && !meets(was, old))
+        || before.items.iter().zip(&e.items).any(|(old, o)| meets(on, now, o) && !meets(on, was, old))
 }
 
 /// The rails, cable ducts and busbars among the items `ids`.

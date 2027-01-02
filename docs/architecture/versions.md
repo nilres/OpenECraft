@@ -124,17 +124,21 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 
 - The outline of a device box that is no rectangle and its texts in the scale of the page (`SymbolInst::outline`, `scale_texts`, F04.5).
 - A retired symbol (`UserSymbol::retired`, F05.4).
+- The functions a project keeps unplaced with their data (`ModelOptions::unplaced`, F04.12).
 
 **Parts**
 
 - The texts of a part per language, its prices per currency and the rule of a variant (`Part::descriptions`, `notes`, `prices`, `variant_rule`, roadmap 4.4).
 - The mounting points and the macro of a part (`MountingData::points`, `Part::native_macro`, roadmap 4.5).
+- The monitored parts of the project (`Project::monitored_parts`, F04.13).
 - The default and the removed symbol variants of a part (`Part::eplan_choices`).
 - The symbol of a function of a part and the mark of its default function (`FunctionTemplate::symbol`, `default`).
 - The copies of symbols a part carries (`Part::symbols`).
 
 **Interruption points**
 
+- The further settings of how a cross reference is written and the prefixes by kind of target page (`CrossRefs::format`, F07.4).
+- The representation types that do not refer to each other (`CrossRefs::unreferred`, F07.1).
 - The text of interruption points on fluid lines (`CrossRefs::fluid_interruption_text`, F17.10).
 - The rows and the limit of the references of an interruption point (`CrossRefs::interruption_columns`, `interruption_limit`, F07.3).
 - An interruption point can be the source of a star (`function.star_source`, F07.3); 0.1.8 keeps the value and does not read it.
@@ -151,12 +155,14 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The shield a cable shield symbol connects (`SymbolInst::shield`, [#2749](https://github.com/nilres/OpenECraft/issues/2749)).
 - The function text of a cable and its cores with cross-section (built-in properties 551 and 552, `cable.function_text`, `cable.size`, [#2762](https://github.com/nilres/OpenECraft/issues/2762)).
 - How the routes laid by hand lie (`RouteRule::way`).
+- The extra length a device gives the field cables that end at it (built-in property 565, `device.field_cable_extra_length`, F09.13).
 
 **PLC**
 
 - The active point of a safety channel pair (built-in property 545, `plc.active_channel`, F10.2 PR 2).
 - A point without sensor / actuator search and the settings of target tracking of symbolic addresses (built-in properties 546 to 548, `plc.no_target_search`, `project.plc_symbolic_automatic`, `project.plc_symbolic_fallback`, F10.6 PR 1).
 - What target tracking takes as a target and the address scheme of new PLC stations (built-in properties 563 and 564, `project.plc_targets_alike`, `project.plc_scheme`, F10.9 PR 2).
+- The user-defined data type a symbolic address is in (built-in properties 566 and 567, `plc.udt_name`, `plc.udt_type`, F10.6 PR 2).
 
 **Macros, options and generated pages**
 
@@ -188,6 +194,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The parameter `fast_web_view` of the PDF export in an export profile (F21.7); 0.1.8 treats it in the same way.
 - The parameters `zoom` and `bookmarks` of the PDF export in an export profile (F21.7); 0.1.8 treats them in the same way.
 - The parameter `bookmark_text` of the PDF export in an export profile (F21.7); 0.1.8 treats it in the same way.
+- The export `pdf_documents` with its parameter `skip_missing` in an export profile (F21.7); 0.1.8 treats them in the same way.
 
 **Checks, safety and sizing**
 
@@ -206,11 +213,13 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - A harness can be laid out in an enclosure (`Harness::space`, its ID), and its nodes and curves are then coordinates of that enclosure; a node can be mounted on an item of the panel layout (`Node::item`, its ID, with the place the item had then, `Node::mounted`).
 - A segment template can hold the values of new segments (`SegmentTemplate::presets`).
 - What the bill of materials has of a harness (built-in property 562, `project.harness_material`, roadmap 2.42).
+- A view definition can list the harnesses (root `harness_item` of `ViewDef`, roadmap 2.42); 0.1.8 keeps the definition as it was read, as one of a kind it does not know.
 
 **Panel layout**
 
 - The dimensions on the faces of an enclosure (`Enclosure::face_dimensions`) and the units the panel layout is shown in (`Layout::units`, left out for mm).
 - The saved views of the 3D view (`Layout::views`).
+- A saved view can name the setting that leaves the harnesses out (`layout_hide_harnesses` in `LayoutView::shown`, roadmap 2.42), which a build that does not know it passes over.
 - A cutout can be a slotted hole, a hexagon or an octagon, have a corner radius and be turned (`PanelItem::cutout`, F16.10), left out for a rectangle along the axes and a round one, or have the outline of its own corners (`PanelItem::outline`), left out for every other shape; 0.1.8 would cut a rectangle and drop it on a save.
 
 **Manufacturing and wiring**
@@ -221,3 +230,4 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The width of the holding tabs of milled cutouts and the edge lengths that get them, the second program that cuts these tabs and the end of its name (`Strategy::tab_width`, `tabs_from`, `rework`, `rework_suffix`, F26.4).
 - How the NC data of the sheets is written as DXF and DWG (`Manufacturing::nc_dxf`: layers, colours, limit diameter, circles of tapped holes, file name, F26.6), left out at its default.
 - A mark of the wiring assistant can say that a wire is connected at one end only or is locked (`WiringMark::step`, `WiringMark::locked`, F26.11). A wire at one end, and a locked one that is not wired, is stored as a problem, so that a build from before these fields never shows it as wired.
+- The wires the wire machines got, as they were then, and the ID of the project they are the record of (`Manufacturing::wire_exports`, `wire_exports_of`, F26.8), left out while nothing is recorded.

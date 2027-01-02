@@ -519,6 +519,7 @@ No circuit {}	Nenhum circuito {}
 No circuits found	Nenhum circuito encontrado
 No connection point {}	Nenhum ponto de conexão {}
 No connection {}	Nenhuma conexão {}
+No copper bar {}	Nenhuma barra de cobre {}
 No core {} on cable {}	Nenhuma veia {} no cabo {}
 No device {}	Nenhum dispositivo {}
 No enclosure in the panel layout yet.	Ainda não há gabinete no layout do painel.
@@ -1096,6 +1097,7 @@ Window	Janela
 Wire	Fio
 Wire colour code {} is used {} times (wires, potentials, wire default)	O código de cor de fio {} é usado {} vezes (fios, potenciais, padrão)
 Wire colours	Cores dos fios
+Wire list	Lista de fios
 Wire number	Número do fio
 Wire numbering	Numeração de fios
 Wired	Fiado
@@ -1161,6 +1163,7 @@ yes	sim
 {} parts	{} peças
 {} projects	{} projetos
 {} users	{} usuários
+{} wires have no length yet: they are not in the list of new wires	{} fios ainda não têm comprimento: não estão na lista de fios novos
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, junto com o fio para {}
 {}: {}	{}: {}

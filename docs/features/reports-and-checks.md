@@ -28,6 +28,8 @@ identifier of the structure management and every code of the page aspects (`=POW
 the levels of the page tree first: the legend at the front of the documentation.
 *Cable totals per type* sums the cable lengths per part (cables without a part per
 type, cores and cross-section) with a total row; cables without a length add `+ ?`.
+It names the longest cable and, for a part with `Stock length: 70 m` in its data, the drums
+to order: no cable is made of two pieces, so three cables of 40 m need three drums of 70 m.
 *Duct and rail totals (stock bars)* sums the cut lengths of the wiring ducts and
 mounting rails of all enclosures per part and gives the bars to order: of the length
 in the part's data `Stock length: 2000 mm`, else of the length of a part sold by the
@@ -52,7 +54,11 @@ the bend lines, the holes and slots with their sizes, dimensioned from the start
 bar and from its lower edge, the bent shape with the outer length of each segment, and the bends with angle, direction (up or
 down, edgewise to the upper or lower edge), radius and place in the order they are made;
 a report form without *graphic* shows the list instead. The page is in the PDF and DXF
-exports like every report page.
+exports like every report page. For the workshop that cuts and bends the bars, the export
+`copper_bar_dxf` writes the flat pattern of one bar at 1:1 (`bar`: its name or ID) and
+`copper_bar_dxf_zip` those of all bars or of one `enclosure`. Outline, holes and slots are on the
+layers that `nc_dxf_settings` gives the outline, the holes and the cutouts of the sheets
+(`{face}` is `BAR`), the bend lines on the layer `BEND` with number, angle and inner radius.
 
 Cable sold by metre needs a positive length for its material quantity. A missing
 length is shown as `?`; if other cables of that article have lengths, the row
@@ -256,12 +262,12 @@ not match. The check box in front of a filter switches it off without removing i
 (other kinds of objects follow) that a filter keeps, grouped level by level: by `structure`, with a device also
 below its further designations, by `type`, or by the value of a format such as `{"format": "device.location"}`.
 Without levels the view is a list. `leaf` gives the title of an object, `sorts` the order and `columns` further
-texts, all as formats; each of the `inputs` is a text that keeps the objects containing it. Thirteen views are
+texts, all as formats; each of the `inputs` is a text that keeps the objects containing it. Fourteen views are
 built in, `devices_by_structure`, `devices_by_type`, `pages`, `pages_by_structure`, `connections` (the numbering units of the connections, root
 `wire_unit`, made from the analysis), `cables`, `messages` (the messages of the check, root `issue`), `comments`
 (the comments of the review, root `comment`), `plc` (the channels of the PLC cards, placed and free, root
 `plc_point`), `terminal_strips` (terminals and spare terminals, root `strip_terminal`), `plugs` (pins and unused
-pins, root `plug_contact`), `plug_sides` (the sides of the pins, root `plug_side`) and `unplaced` (what no symbol stands for yet, root `unplaced`), and plugins can bring more. `define_view` stores a view in
+pins, root `plug_contact`), `plug_sides` (the sides of the pins, root `plug_side`), `unplaced` (what no symbol stands for yet, root `unplaced`) and `harness_items` (the harnesses with what they hold, root `harness_item`), and plugins can bring more. `define_view` stores a view in
 the project (one of the same name is replaced, the name of a built-in view is refused) and `delete_view` deletes
 one; the project folder keeps each in a file of its own. `list_views` lists all views, and `run_view` shows one
 group of a view, also of one given as JSON without storing it: the groups below it with their number of objects and

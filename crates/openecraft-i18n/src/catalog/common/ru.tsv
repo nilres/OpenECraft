@@ -519,6 +519,7 @@ No circuit {}	Нет цепи {}
 No circuits found	Цепи не найдены
 No connection point {}	Нет точки подключения {}
 No connection {}	Нет соединения {}
+No copper bar {}	Нет медной шины {}
 No core {} on cable {}	Нет жилы {} в кабеле {}
 No device {}	Нет устройства {}
 No enclosure in the panel layout yet.	В компоновке шкафа ещё нет корпуса.
@@ -1096,6 +1097,7 @@ Window	Окно
 Wire	Провод
 Wire colour code {} is used {} times (wires, potentials, wire default)	Код цвета провода {} используется {} раз (провода, потенциалы, по умолчанию)
 Wire colours	Цвета проводов
+Wire list	Список проводов
 Wire number	Номер провода
 Wire numbering	Нумерация проводов
 Wired	Смонтирован
@@ -1161,6 +1163,7 @@ yes	да
 {} parts	Изделий: {}
 {} projects	Проектов: {}
 {} users	Пользователей: {}
+{} wires have no length yet: they are not in the list of new wires	Провода без длины: {}; их нет в списке новых проводов
 {} × {} × {} mm	{} × {} × {} мм
 {}, together with the wire to {}	{}, вместе с проводом к {}
 {}: {}	{}: {}
