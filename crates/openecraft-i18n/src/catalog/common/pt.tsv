@@ -59,6 +59,7 @@ Bold	Negrito
 Bottom	Fundo
 Bottom with removable gland plate	Fundo com placa de entrada de cabos removível
 Brake	Freio
+Break point	Ponto de corte
 Breaking capacity	Capacidade de interrupção
 Breaking capacity of {} below the fault current at the origin	Capacidade de interrupção de {} abaixo da corrente de falta na origem
 Bridge	Ponte
@@ -142,6 +143,7 @@ Connected to	Conectado a
 Connecting…	Conectando…
 Connection class	Classe de conexão
 Connection class {} already exists	A classe de conexão {} já existe
+Connection definition point	Ponto de definição de conexão
 Connection point	Ponto de conexão
 Connection point {}	Ponto de conexão {}
 Connection points	Pontos de conexão
@@ -202,6 +204,7 @@ Depth	Profundidade
 Descending	Decrescente
 Description	Descrição
 Description (for a whole page: default the page description)	Descrição (para uma página inteira: padrão é a descrição da página)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Descrição das páginas geradas; {report}, {group}, {from}, {to}, {page}, {pages} e os nomes de colunas entre chaves são substituídos; vazio: o título do relatório com o grupo
 Designation	Designação
 Device	Dispositivo
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Dispositivo (gerador fotovoltaico) ao qual os módulos pertencem; suas peças então os contam na lista de materiais
@@ -296,6 +299,7 @@ Fluid device groups	Grupos de dispositivos de fluido
 Fluid netlist	Lista de redes de fluido
 Fluid power	Tecnologia de fluidos
 Format	Formato
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Formato do projeto que diz se o bloco se aplica, p. ex. project.name = \"Line 1\"; um bloco que não se aplica não tem páginas; vazio: aplica-se
 Forms and frames	Formulários e molduras
 Frame	Moldura
 Frequency	Frequência
@@ -354,6 +358,7 @@ Inch	Polegada
 Incomplete	Incompleto
 Info	Informação
 Input	Entrada
+Input bytes	Bytes de entrada
 Insert after this page (default: at the end)	Inserir após esta página (padrão: no final)
 Inspection and test report	Relatório de inspeção e ensaio
 Inspector	Inspetor
@@ -590,6 +595,7 @@ Not a title block file: {}	Não é um arquivo de selo: {}
 Not a valid part: {}	Não é uma peça válida: {}
 Not a valid rule set file: {}	Não é um arquivo de conjunto de regras válido: {}
 Not applicable	Não aplicável
+Not imported	Não importado
 Not in the schematic	Não está no esquema elétrico
 Not passed	Reprovado
 Not placed	Não posicionado
@@ -601,6 +607,7 @@ Note	Nota
 Notes	Notas
 Number	Número
 Number of cables	Número de cabos
+Number of devices	Número de dispositivos
 Number of down conductors (0: as many as the class needs for the walls)	Número de descidas (0: tantas quanto a classe exige para as paredes)
 Number the sections 1, 2, 3 … on every level first	Numerar primeiro as seções 1, 2, 3 … em cada nível
 Numbering schemes of the revision index	Esquemas de numeração do índice de revisão
@@ -631,6 +638,7 @@ Other aspect	Outro aspecto
 Outer diameter	Diâmetro externo
 Outline	Contorno
 Output	Saída
+Output bytes	Bytes de saída
 Output file; without it the content is returned	Arquivo de saída; sem ele, o conteúdo é retornado
 Output voltage (V)	Tensão de saída (V)
 Overlap of nibbling hits (0 … 0.9)	Sobreposição dos golpes de roedura (0 … 0.9)
@@ -911,6 +919,7 @@ Site	Terreno
 Site plan	Planta de situação
 Size	Tamanho
 Slot	Ranhura
+Slot number	Número do slot
 Smallest illuminance	Menor iluminância
 Solenoid not linked	Solenoide não vinculado
 Sort by	Classificar por
@@ -990,6 +999,7 @@ The macro needs a name	A macro precisa de um nome
 The month is 1 to 12 and the day one of that month	O mês é de 1 a 12 e o dia, um desse mês
 The numbering scheme needs a name	O esquema de numeração precisa de um nome
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	A largura e a altura totais cotadas (a profundidade numa vista superior; não numa vista isométrica)
+The pages of a group take the function and location of its device tag instead of those of the block	As páginas de um grupo recebem a função e a localização do seu identificador em vez das do bloco
 The part number must not be empty	O número da peça não pode ficar vazio
 The plugin Project management is switched off	O plug-in Gerenciamento de projetos está desativado
 The plugin Sheets is switched off	O plugin Folhas está desativado
@@ -1030,6 +1040,7 @@ To check	A verificar
 Tools	Ferramentas
 Top	Superior
 Total	Total
+Total quantity	Quantidade total
 Total weight	Peso total
 Transformer	Transformador
 Tutorial	Tutorial
@@ -1086,6 +1097,8 @@ User name	Nome de usuário
 Users	Usuários
 VAT ID	Número de IVA
 Value	Valor
+Value set	Conjunto de valores
+Values	Valores
 Variant	Variante
 Variant of the macro (default: its first)	Variante da macro (padrão: a primeira)
 Version	Versão

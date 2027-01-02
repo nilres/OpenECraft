@@ -47,6 +47,22 @@ setzt. Ein Schutzleiter übernimmt keine Farbvorgabe. Ein älteres Projekt zeigt
 Potenziale weitergeben* eingeschaltet wird; vorher wird genannt, wie viele Verbindungen andere Werte erhalten. Der Befehl
 `set_wire_defaults` nimmt `through_potentials`, und `dry_run` zählt nur.
 
+Ein Potenzial und ein Verbindungsdefinitionspunkt können eine **Ebene** nennen (*Ebene* im Bereich Potenziale und in den Eigenschaften
+des Punkts, `line_layer` von `set_potential` und der Befehle der Definitionspunkte): Die Verbindungen werden mit Linienart und Linienstärke
+der Ebene gezeichnet und mit ihrer Farbe, wo sie keine Aderfarbe zeigen, am Bildschirm, im Druck und in Exporten. Der Punkt geht dem Potenzial
+vor. Eine ausgeblendete oder nicht gedruckte Ebene blendet die Verbindungen nicht aus.
+
+**Verfolgen** (*Verbindungen › Potenziale*) hebt die Verbindung der ausgewählten Leitung auf jeder Seite hervor und bleibt beim
+Blättern an; derselbe Befehl erneut schaltet es aus. *Netz verfolgen* folgt den Leitungen über Unterbrechungspunkte bis zu den
+nächsten Anschlüssen von Betriebsmitteln und Klemmen, *Signal verfolgen* geht weiter durch Klemmen, Stecker und
+Schutzgeräte (Sicherungen, Leitungsschutzschalter) bis zu den Hauptkontakten, die es schalten, und den Verbrauchern, *Potenzial verfolgen* auch
+durch Hauptkontakte und Hauptschalter. Das Verfolgen endet, wo eine Leitung einen eigenen Potenzialnamen hat (`1L1` hinter einem Schutzschalter). Der Befehl
+`track_connection` (`wire`, `extent` net, signal oder potential) listet die erreichten Seiten, Leitungen und Anschlüsse.
+
+Die Karte *Stellen im Schaltplan* im Bereich Potenziale (*Verbindungen › Potenziale*) listet jedes Potenzial mit einem Symbol,
+auch eines ohne Definition: die Querverweise seiner Potenzialsymbole und Unterbrechungspunkte (ein Klick zeigt einen), seine Seiten
+und *Potenzial verfolgen*, das es von dort aus verfolgt. Der Befehl `list_potential_places` (wahlweise `name`) liefert dasselbe mit den Leitungen.
+
 **Nur die Leitungsnummer** in den Eigenschaften eines Verbindungsdefinitionspunkts (`number_only` der Befehle der Definitionspunkte) macht ihn zu einem
 Punkt allein für die Nummer: Seine anderen Werte entfallen, die Befehle lehnen neue ab, und die Leiter behalten ihre, auch die Kabelader. Eine
 Farbe, die im Bereich Verbindungen für die Verbindung eingegeben wird, kommt an einen anderen ihrer Punkte oder an einen neuen.
@@ -130,6 +146,13 @@ platziert sie wieder automatisch. Berichte Kabelübersicht und
 Kabelplan, Kabel in der Stückliste nach Länge, Prüfungen auf unbekannte Kabel, Adern, die
 doppelt verwendet werden oder nicht im Kabel sind.
 
+Eine Kabeldefinitionslinie kann einen *Schirm* zeichnen. Mit einem Namen in ihren Eigenschaften ist er der Schirm dieses
+Namens am Kabel (`show_shield --page 1 --id 42 --name S1`): Ein neuer umfasst die Adern, die die Linie kreuzt, und eine
+weitere Linie mit demselben Namen, auch auf einer anderen Seite, zeigt denselben Schirm und fügt die Adern hinzu, die sie
+kreuzt. Ein anderer Name ist ein anderer Schirm; an der einzigen Linie eingegeben, die einen Schirm zeigt, benennt er ihn um. Der
+Name steht vor dem Anfang der Linie. Eine gekürzte Linie nimmt dem Schirm keine Ader. Die Prüfung der Kabeladern
+meldet einen Namen, zu dem das Kabel keinen Schirm hat, und eine gekreuzte Ader, die der Schirm nicht umfasst; der Befehl
+`show_shield` mit demselben Namen fügt die Ader hinzu.
 Die Adern eines Kabels werden als Bezeichnungen mit Leerzeichen dazwischen eingegeben (`BN BK GY GNYE`)
 oder in Kurzform: `4x1.5` ergibt die Adern 1 bis 4 mit 1,5 mm², `4G1.5` drei Adern und den Schutzleiter
 GNYE, `2x2x0.5` zwei verseilte Paare, `3x14 AWG` eine Größe in AWG und `4G` nur die Adern. Die Leitungen bleiben
@@ -193,6 +216,11 @@ Kabel-/Aderzuordnungen und andere Seiten bleiben unverändert. Wird keine freie
 Platzierung gefunden, die Optionen ändern oder die Texte einzeln platzieren.
 Gespeicherte Positionen überstehen Speichern/erneutes Öffnen und verwenden denselben
 Darstellungsweg für den SVG-/PDF-Export.
+
+Ein Kabel, das auf mehreren Seiten gezeichnet ist, nennt unter der Beschriftung jeder seiner
+Definitionslinien, wo seine Linien auf den anderen Seiten stehen, etwa `/2.4`. Die Verweise haben
+das Format der Querverweise des Projekts (mit *Nur den ersten Querverweis je Darstellungsart anzeigen*: der erste davon) und führen mit
+Strg + Klick und als Links der PDF-Datei zur anderen Linie. Ein Kabel auf nur einer Seite zeigt keine.
 
 Um ein Kabel umzubenennen, auf seine Definitionslinie oder Beschriftung rechtsklicken und
 **Kabel umbenennen…** wählen. Dieselbe Aktion steht im Kabelnavigator und in den
@@ -415,12 +443,18 @@ Verknüpfungen zwischen seinen Armen; wo eine Leitung ein anderes Symbol erreich
 dieses Symbol die
 Betriebsmittel der Arme weiter, die mit dem verknüpft sind, an dem die Leitung ankommt.
 
+Ein **Trennpunkt** (*Einfügen › Verbindungen › Trennpunkt*) hält zwei einander zugewandte Anschlüsse
+getrennt: Automatische Verbindungen laufen nicht darüber. Auf eine Leitung gesetzt, entfernt er die Verbindung bis zum
+nächsten Anschluss oder Abzweig auf beiden Seiten. Er wird als kleines Kreuz nur auf dem Bildschirm gezeichnet, nicht in
+Ausdrucken und Exporten, und verbindet keine Leitungen; die Prüfung meldet einen, durch den eine Leitung läuft. Ohne den Trennpunkt
+zeichnet *Autoverbinden* die Verbindung wieder. Trennpunkte aus EPLAN-Makros und Projektexporten werden ebenfalls gesetzt.
+
 Befehle: `add_t_junction` (Richtung aus den Leitungen dort, wenn nicht angegeben),
 `add_corner`
 (Arme aus den Leitungen dort, z. B. `down left`), `add_crossing` (`line` vertical oder
 horizontal, `variant` 1 oder 2), `add_bridge` (`direction`, aus der die Verbindung
 kommt), alle
-mit `autoconnect`, um die Leitungen zu zugewandten Anschlusspunkten zu zeichnen, `update_connection_symbol`,
+mit `autoconnect`, um die Leitungen zu zugewandten Anschlusspunkten zu zeichnen, `add_break_point`, `update_connection_symbol`,
 `list_connection_symbols` (Art, Verlegung, Verknüpfungen und die Drähte von jedem).
 `autoconnect`
 nimmt auch die IDs von Verbindungssymbolen.

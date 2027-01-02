@@ -1061,7 +1061,9 @@ Les conducteurs d'un câble portent des liaisons par leur clé (feuille de route
 le conducteur est libéré) refuse une liaison qu'un autre conducteur porte, `set_core_spare`
 marque un conducteur de réserve, `add_shield` (`extent` `all`, `group` avec les `cores` qu'il
 couvre, `external` ou `none` pour un câble sans blindage) et `remove_shield` modifient les
-blindages, et `list_cable_cores` liste conducteurs et blindages avec leurs ID et extrémités. Le
+blindages, et `list_cable_cores` liste conducteurs et blindages avec leurs ID et extrémités,
+et les lignes de définition du câble (`lines`). `show_shield` (`page`, `id` d'une ligne de définition, `name`) dessine le
+blindage de ce nom sur la ligne, `shown` false l'en retire. Le
 blindage sur tous les conducteurs, ou un d'étendue `none`, dit si le câble est blindé et où son
 blindage est raccordé (`set_cable_shield` l'écrit) ; sans lui, le type et le bus du câble le
 disent. `add_shield` avec le contraire de ce blindage le change au lieu d'en ajouter un autre. `set_shield_point` (`id`, `cable`, `shield` facultatif) lie un symbole `cable_shield` placé à un blindage, dont il dessine alors le raccordement. `shielded` et `shield_ends` d'un fichier plus ancien deviennent ce blindage. Un câble collé ne porte aucune liaison. La vérification
@@ -1661,6 +1663,13 @@ principales sont signalées par les contrôles. Deux borniers, connecteurs, cart
 station API ne sont pas fusionnés, ni deux appareils qui ont tous deux des résultats dans le
 rapport de vérification. Sans `merge`, un repère existant est refusé.
 
+`create_devices` crée des appareils sans symbole, à placer plus tard : `count` appareils (par défaut 1) à
+partir de `tag`, dont le dernier numéro est incrémenté et garde ses zéros de tête, chacun avec
+`description` et l'article principal `part`. Sans `tag`, le prochain repère libre est pris, avec les
+lettres de l'article et dans `structure`. Si l'un des repères existe déjà, rien n'est créé.
+`list_unplaced_devices` liste les appareils qui ont des données, aucun symbole et aucune place dans l'implantation
+d'armoire (`tag`, `description`, `parts`).
+
 `delete_device` accepte le repère `tag` d'un appareil et le supprime de tout le projet :
 ses fonctions sur toutes les pages, ses emplacements dans l'implantation et ses données
 d'appareil. Les pages qui ne peuvent pas être modifiées gardent leurs fonctions (`kept`).
@@ -1824,7 +1833,7 @@ La commande commune `list_cross_references` renvoie pour chaque fonction `id`, `
 `tag`, le `text` multiligne et les `references` (`text`, page cible `page`, null pour les cibles
 manquantes, et `id`, le symbole vers lequel il mène, null pour un appareil fluidique lié). Une
 fonction dessinée plusieurs fois liste ses placements supplémentaires après les autres fonctions,
-par type de représentation (un de chaque avec `first_only`) ; un placement renvoie à sa fonction. Les filtres facultatifs `id` et `page` utilisent les identifiants de symbole
+par type de représentation (un de chaque avec `first_only`) ; un placement renvoie à sa fonction. Une ligne de définition de câble a aussi une ligne : son `id`, le `tag` de son câble et les lignes du câble sur d'autres pages. Les filtres facultatifs `id` et `page` utilisent les identifiants de symbole
 natifs et les noms de page.
 La propriété est aussi disponible par `get_properties` et les sélecteurs de propriétés ;
 `set_properties` rejette les tentatives de figer sa valeur calculée.

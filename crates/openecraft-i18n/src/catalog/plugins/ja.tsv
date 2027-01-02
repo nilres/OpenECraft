@@ -2,6 +2,7 @@
 . (default), empty for none or another character such as -	.（既定）、なしは空欄、または - などの別の文字
 1: from the left / upper arm straight to the other arm, then to the stem · 2: the same from the right / lower arm · 3: from the stem to the left / upper arm, then to the other · 4: from the stem to the right / lower arm first (default 3)	1：左 / 上側から直接他方の側へ、次に軸へ · 2：右 / 下側から同様に · 3：軸から左 / 上側へ、次に他方へ · 4：軸からまず右 / 下側へ（既定 3）
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1：線の上 / 左端は横方向に右 / 下の側へ · 2：左 / 上の側へ（既定 2）
+A break point has nothing to change	切断点には変更できる項目がありません
 A cable definition needs a start and an end point	ケーブル定義には始点と終点が必要です
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	一般的なブラインド: screen、roller_blind、blackout、venetian_25 または louvres_80
 A connection needs two different connection points	接続には異なる 2 つの接続ポイントが必要です
@@ -249,6 +250,7 @@ Counting step (default 1)	カウンターの増分 (既定 1)
 Covers fitted; false takes them off	カバー取付済み。false で取り外します
 Creates a bus cable for the connection (without cable tag)	接続用のバスケーブルを作成します (ケーブルタグなし)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	ケーブルのないバス接続ごとに、バスタイプのケーブル (タイプ、心線、断面積) を作成します
+Creates devices without a symbol, to be placed later: one or several counted on from a tag, each with a description and a main part (its required accessories come with it); nothing is created when a tag exists already	後で配置するシンボルのないデバイスを作成します：タグから連番で 1 つまたは複数、それぞれに説明と主部品 (必須の付属品を含む) を付けます。既に存在するタグがあれば何も作成しません
 Creates or changes a PCT loop of the pre-planning	事前計画の計装ループを作成または変更します
 Creates or changes a PLC station (controller, remote I/O, drive, HMI). Changing the address scheme converts the addresses of its points	PLC ステーション (コントローラー、リモート I/O、ドライブ、HMI) を作成または変更します。アドレス方式を変更すると、そのポイントのアドレスが変換されます
 Creates or changes a bus system (PROFINET, EtherCAT, …)	バスシステム (PROFINET、EtherCAT、…) を作成または変更します
@@ -322,6 +324,7 @@ Deletes a work area	作業領域を削除します
 Deletes symbols, wires, texts and shapes	シンボル、電線、テキスト、図形を削除します
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	構造レベルとその下位のレポートブロックを、生成したページと共に削除します。他のプロジェクトから出力された固定ページは残ります
 Depth in mm	奥行き (mm)
+Description of each device	各デバイスの説明
 Description of the macro	マクロの説明
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	文字を含む名称: skip (そのまま。既定)、keep (最初の番号のみ置き換える。同じ番号が連続するものは 1 つの番号を共有)、replace (番号に置き換える)
 Device boxes	機器ボックス
@@ -467,6 +470,7 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat pattern of a copper bar (DXF)	銅バーの展開図 (DXF)
 Flat patterns of all copper bars (DXF, ZIP)	すべての銅バーの展開図 (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	陸屋根と野立て：モジュールが向く方向 (度)、上から見て反時計回り (0：+z 方向)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	電線の接続をすべてのページで追跡します: 次の接続点までのネット、端子と保護機器を通した信号、または開閉機器も通した電位
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	シンボルの場合: 代わりに描画される付属シンボルのキー（例: coil）。両方に同じ接続点が必要です
 Forgets the whole record instead: every wire is new again	代わりに記録をすべて消去します: すべての電線が再び新規になります
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	フォーム: title、columns、rows、filters [{column, op, value, negated, inactive}]、sort [{column, descending}]、group、blank_repeats、widths、text_size、graphic (端子図とケーブル図を図面として出力), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
@@ -497,6 +501,7 @@ Functional assignment (==) the box sets; empty = inherited	ボックスが設定
 Functional assignment (==) the region gives; empty = inherited	領域が与える機能割り当て (==)。空 = 継承
 Functional assignment aspect (==) of the page; the devices on the page move along	ページの機能割り当てアスペクト (==)。ページ上のデバイスも一緒に移動します
 Functional assignment filter (==)	機能割り当てフィルター (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	引き継いだ記号を持つ機能は、新しい隣の記号を引き継がずにその記号を保持します
 Furniture: its id as list_lighting shows it	家具: list_lighting が示す ID
 Further device tags of the loop, separated by commas or blanks	ループのその他のデバイスタグ (カンマまたはスペース区切り)
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	エクスポートの追加パラメーター (名前=値、カンマ区切り、list_exports を参照) (例: harness=-WH1)
@@ -518,6 +523,7 @@ Give either before or steps	before か steps のどちらかを指定してく�
 Give either view or definition	view または definition のどちらか一方を指定してください
 Give items to add or to release	追加または解除するアイテムを指定してください
 Give only one of {}	{} のうち 1 つだけを指定してください
+Give tag or structure, not both: a tag names its structure itself	tag と structure はどちらか一方だけを指定してください：タグ自体が構造を示します
 Give the corners of the outline or a drawing, not both	輪郭の角または図面のどちらか一方を指定してください
 Give the latitude and the longitude together	緯度と経度を一緒に指定してください
 Give the latitude and the longitude: the reference point of the plot has none	緯度と経度を指定してください: 敷地の基準点にはありません
@@ -639,6 +645,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	中断ポイントの参照先: all (既定)、star、pairs または chain
 Invalid answer of the plugin: {}	プラグインの応答が無効です: {}
 Invalid form: {}	無効なフォーム: {}
+Invalid page numbering: {}	無効なページ番号: {}
 Invalid region type: {}	無効な領域タイプ: {}
 Invalid report definition: {}	無効なレポート定義: {}
 Invalid title block elements: {}	無効な表題欄要素: {}
@@ -705,6 +712,7 @@ Layer of the outline of the sheet (placeholder {face})	板の輪郭のレイヤ�
 Layer of the threads (placeholders {face}, {diameter}, {thread})	ねじのレイヤー (プレースホルダー {face}、{diameter}、{thread})
 Layer of the weld studs (placeholders {face}, {diameter}, {thread})	溶接スタッドのレイヤー (プレースホルダー {face}、{diameter}、{thread})
 Layer to put it before; without it: at the end	その前に置くレイヤー。省略時: 末尾
+Layer whose colour, line type and line weight the connections are drawn with (empty = none)	接続を描く色、線種、線の太さを持つレイヤー (空 = なし)
 Layers not to print, separated by commas (* for all)	印刷しないレイヤー、カンマ区切り（* ですべて）
 Layers to hide, separated by commas (* for all)	非表示にするレイヤー、カンマ区切り（* ですべて）
 Layers to print, separated by commas (* for all)	印刷するレイヤー、カンマ区切り（* ですべて）
@@ -817,6 +825,7 @@ Lists what the circuit moves in the simulation: the motions of the project and t
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	照明計算が部屋について把握している内容を一覧にします: 用途、必要照度(lx)、均斉度、作業面、反射率、そして照明器具について部屋の平面図での位置(x、z、mm)、床からの高さ、光束(lm)、電力(W)、配光の出所(file、flux: 光束のみ既知、none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	機器が現れる場所を一覧表示します。ページ上のシンボルと盤レイアウト内のアイテムを、それぞれ表現タイプとともに示します (multi_line, single_line, overview, panel_2d, layout_3d …)
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	付属部品がエンクロージャー内のどこに適合するかを一覧表示します: メーター盤または分電盤の空き列（部品データ Fields と Rows）、エンクロージャーをつなぐフレーム用の側壁の空き開口部（部品データ Opening と Side openings）、それを付属品とするエンクロージャーの面、その部品に適合するデバイス
+Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	各電位が図面のどこにあるかを一覧表示します: 電位シンボルと中断ポイントおよびその相互参照、ページ、電線
 Load losses of the transformer in W (0: typical)	変圧器の負荷損 (W) (0: 標準値)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	電源系統の負荷、各保護機器の負荷、分散率を考慮した需要、相バランス、電源装置の負荷バジェット
 Loads the potential definitions of a standard (replaces those of the same name)	規格の電位定義を読み込みます (同じ名前の定義を置換します)
@@ -1044,6 +1053,7 @@ Nothing to remove: {} {}	削除する対象がありません: {} {}
 Number of columns	列数
 Number of copies (default 1)	コピー数 (既定 1)
 Number of cores of the cable (default: 3, three-phase 5)	ケーブルの心線数（既定：3、三相は 5）
+Number of devices (default 1)	デバイス数 (既定値 1)
 Number of equal bars	同一バーの数
 Number of indexed values (0 = a single value)	インデックス付きの値の数 (0 = 単一値)
 Number of objects of the group to skip (default 0)	グループのオブジェクトをスキップする数 (既定 0)
@@ -1093,6 +1103,7 @@ Only schematic, overview and graphics pages keep a grid size	グリッドサイ�
 Only shows the package, no job is recorded	パッケージを表示するだけで、ジョブは記録しません
 Only shows what would change	変更内容の表示のみ
 Only the area around the items, in the middle	要素の周りの領域のみ、中央に
+Only the blocks of this report, e.g. terminal_diagram	このレポートのブロックのみ (例: terminal_diagram)
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	この構造とその下位のデバイスのみ、例: =A1、+L1、=A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	後で番号を付けるために貼り付けたデバイスのみ (-K1?)。他はすべてタグを維持します
 Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	補足フィールドがあるのはアスペクトの識別子だけで、ページアスペクトのコードにはありません
@@ -1200,6 +1211,7 @@ Place of the second end on the face in mm, without other	other を指定しな�
 Placed by hand: X offset of its first contact from the insertion point in mm	手動配置: 挿入点から最初の接点までの X オフセット (mm)
 Placed by hand: Y offset of its first contact from the insertion point in mm	手動配置: 挿入点から最初の接点までの Y オフセット (mm)
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	プレースホルダーの値 KEY=値; KEY2=値 ({OPTION} を使用可能)
+Places a break point: automatic connections do not run across it, and a connection drawn through it is removed up to the next connection point or branch on both sides	切断点を配置します。自動接続はここを通らず、ここを通って描かれた接続は両側の次の接続点または分岐まで削除されます
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	4本の接続線が交わる点にブリッジを置きます。接続は一方の側から入り、他の3方向へ、まず反対側、次に左 / 上、次に右 / 下へ向かいます
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	電線の ID と始点からの長さの割合で電線に接続定義ポイントを配置します。接続はその番号、色、断面積、接続クラスを引き継ぎます
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	電線に接続定義ポイントを配置します。接続はその番号、色、断面積、接続クラスを引き継ぎます
@@ -1254,6 +1266,7 @@ Position {} / {} mm lies outside the page ({} x {} mm)	位置 {} / {} mm はペ�
 Potential definitions, wire defaults and wire colours	電位定義、電線の既定値、電線の色
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	接続に番号を付けない電位の種類 (カンマ区切り: l、n、pe、dc_plus、dc_minus、signal)
 Potential name, e.g. L1 or +24V	電位名 (例: L1 または +24V)
+Potential name; left out: all	電位名。省略時: すべて
 Potential {} already exists	電位 {} は既に存在します
 Pre-planning (CSV)	事前計画 (CSV)
 Pre-planning (Excel)	事前計画 (Excel)
@@ -1528,7 +1541,6 @@ Slats: the share of the light they reflect, 0 to less than 1	スラット: 反�
 Slats: their distance in mm	スラット: 間隔(mm)
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	スラット: 傾き(度)、0は水平、90は外縁が下で閉じる(負: 外縁が上)
 Slats: their width in mm	スラット: 幅(mm)
-Slot number	スロット番号
 Smallest bend radius in mm	最小曲げ半径 (mm)
 Smallest distance in mm	最小距離 (mm)
 Smallest distance of holes from the sheet edge	穴から板端までの最小距離
@@ -1567,6 +1579,7 @@ Stores a view definition in the project: a navigator or list of objects, listed 
 Stores the calibrated factors	補正係数を保存
 Strip along the walls that is no part of the working plane, in mm (default 500)	壁沿いの、作業面に含まれない帯(mm)(初期値 500)
 Structure identifiers, aspects, work areas and letter codes	構造識別子、アスペクト、作業領域、英字コード
+Structure of a tag given automatically, e.g. =A1+CAB1	自動で付けるタグの構造、例: =A1+CAB1
 Structure of the target page: different (default), always or never	参照先ページの構造: different (既定)、always または never
 Subprojects, model options and the project data check	サブプロジェクト、モデルオプション、プロジェクトデータのチェック
 Suggest parts	部品を推奨
@@ -1587,6 +1600,7 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	回�
 T-connections: dot, large_dot or none	T 接続: dot、large_dot または none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T分岐：軸の方向。ブリッジ：接続が入ってくる側（left、right、up または down）
 Tag new devices by the format (default off: letter & n)	新しいデバイスに形式でタグを付ける（既定はオフ：letter & n）
+Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	最初のデバイスのタグ。末尾の番号から連番になります (既定値: 部品の文字による次の空きタグ)
 Tag of the terminal strip, e.g. -X1	端子台のタグ (例: -X1)
 Tags of the devices that move it back	戻すデバイスのタグ
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	オンまたは動作中に前進させるデバイスのタグ (スペース区切り)。逆転するモーターは戻します
@@ -1817,6 +1831,7 @@ Unknown door hinge: {}	不明なヒンジ側: {}
 Unknown door leaves: {}	不明な扉板: {}
 Unknown earth electrode: {}	不明な接地極: {}
 Unknown earthing system: {}	不明な系統接地方式: {}
+Unknown extent {}: net, signal or potential	不明な範囲 {}: net、signal または potential
 Unknown face {}	不明な面 {}
 Unknown fastening: {}	不明な固定方法: {}
 Unknown field object: {}	不明なフィールドオブジェクト: {}
@@ -1981,6 +1996,7 @@ limit must be at least 1 and offset at least 0	limit は 1 以上、offset は 0
 main (default), supplementary or functional	main (既定)、supplementary または functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm、in（小数インチ）または fraction（1/16 までの分数インチ）
 mounted, problem or open	mounted、problem または open
+net, signal or potential (default)	net、signal または potential (既定)
 node, segment, place, outline, bond or accessory	node、segment、place、outline、bond または accessory
 none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (既定)、manufacturer、product_group、デバイスの structure または location、または部品かデバイスのプロパティのキー (part.supplier)。複数のレベルは外側から順にコンマで区切ります (location,manufacturer)
 numbers or letters	numbers または letters

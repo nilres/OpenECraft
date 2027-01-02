@@ -59,6 +59,7 @@ Bold	Fet
 Bottom	Botten
 Bottom with removable gland plate	Botten med avtagbar genomföringsplåt
 Brake	Broms
+Break point	Brytpunkt
 Breaking capacity	Brytförmåga
 Breaking capacity of {} below the fault current at the origin	Brytförmåga för {} under felströmmen vid matningspunkten
 Bridge	Brygga
@@ -142,6 +143,7 @@ Connected to	Ansluten till
 Connecting…	Ansluter…
 Connection class	Förbindelseklass
 Connection class {} already exists	Förbindelseklassen {} finns redan
+Connection definition point	Förbindelsedefinitionspunkt
 Connection point	Anslutningspunkt
 Connection point {}	Anslutningspunkt {}
 Connection points	Anslutningspunkter
@@ -202,6 +204,7 @@ Depth	Djup
 Descending	Fallande
 Description	Beskrivning
 Description (for a whole page: default the page description)	Beskrivning (för en hel sida: standard är sidbeskrivningen)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Beskrivning av de genererade sidorna; {report}, {group}, {from}, {to}, {page}, {pages} och kolumnnamn inom klamrar ersätts; tomt: rapportens titel med gruppen
 Designation	Beteckning
 Device	Apparat
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Enhet (solcellsgenerator) som modulerna tillhör; dess artiklar räknar dem då i materiallistan
@@ -296,6 +299,7 @@ Fluid device groups	Fluidapparatgrupper
 Fluid netlist	Fluidnätlista
 Fluid power	Fluidteknik
 Format	Format
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Projektformat som säger om blocket gäller, t.ex. project.name = \"Line 1\"; ett block som inte gäller har inga sidor; tomt: det gäller
 Forms and frames	Formulär och ramar
 Frame	Ram
 Frequency	Frekvens
@@ -354,6 +358,7 @@ Inch	Tum
 Incomplete	Ofullständig
 Info	Information
 Input	Ingång
+Input bytes	Ingångsbyte
 Insert after this page (default: at the end)	Infoga efter den här sidan (standard: i slutet)
 Inspection and test report	Besiktnings- och provningsprotokoll
 Inspector	Besiktningsman
@@ -590,6 +595,7 @@ Not a title block file: {}	Inte en namnrutefil: {}
 Not a valid part: {}	Inte en giltig artikel: {}
 Not a valid rule set file: {}	Inte en giltig regelverksfil: {}
 Not applicable	Ej tillämplig
+Not imported	Inte importerat
 Not in the schematic	Inte i schemat
 Not passed	Underkänd
 Not placed	Inte placerad
@@ -601,6 +607,7 @@ Note	Obs!
 Notes	Anteckningar
 Number	Nummer
 Number of cables	Antal kablar
+Number of devices	Antal apparater
 Number of down conductors (0: as many as the class needs for the walls)	Antal nedledare (0: så många som klassen kräver för väggarna)
 Number the sections 1, 2, 3 … on every level first	Numrera först avsnitten 1, 2, 3 … på varje nivå
 Numbering schemes of the revision index	Numreringsscheman för revisionsindex
@@ -631,6 +638,7 @@ Other aspect	Annan aspekt
 Outer diameter	Ytterdiameter
 Outline	Kontur
 Output	Utgång
+Output bytes	Utgångsbyte
 Output file; without it the content is returned	Utdatafil; utan den returneras innehållet
 Output voltage (V)	Utspänning (V)
 Overlap of nibbling hits (0 … 0.9)	Överlappning för nibblingsslagen (0 … 0.9)
@@ -911,6 +919,7 @@ Site	Tomt
 Site plan	Situationsplan
 Size	Storlek
 Slot	Kortplats
+Slot number	Kortplatsnummer
 Smallest illuminance	Minsta belysningsstyrka
 Solenoid not linked	Magnetspole inte länkad
 Sort by	Sortera efter
@@ -990,6 +999,7 @@ The macro needs a name	Makrot behöver ett namn
 The month is 1 to 12 and the day one of that month	Månaden är 1 till 12 och dagen en av den månadens dagar
 The numbering scheme needs a name	Numreringsschemat behöver ett namn
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Total bredd och höjd måttsatta (djupet i en vy uppifrån; inte i en isometrisk vy)
+The pages of a group take the function and location of its device tag instead of those of the block	Sidorna i en grupp får funktion och plats från gruppens beteckning i stället för blockets
 The part number must not be empty	Artikelnumret får inte vara tomt
 The plugin Project management is switched off	Tillägget Projekthantering är avstängt
 The plugin Sheets is switched off	Tillägget Blad är avstängt
@@ -1030,6 +1040,7 @@ To check	Att kontrollera
 Tools	Verktyg
 Top	Överkant
 Total	Totalt
+Total quantity	Totalt antal
 Total weight	Total vikt
 Transformer	Transformator
 Tutorial	Handledning
@@ -1086,6 +1097,8 @@ User name	Användarnamn
 Users	Användare
 VAT ID	Momsregistreringsnummer
 Value	Värde
+Value set	Värdeuppsättning
+Values	Värden
 Variant	Variant
 Variant of the macro (default: its first)	Makrots variant (standard: den första)
 Version	Version

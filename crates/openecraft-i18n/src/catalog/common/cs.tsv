@@ -59,6 +59,7 @@ Bold	Tučné
 Bottom	Dno
 Bottom with removable gland plate	Dno s odnímatelnou přírubovou deskou
 Brake	Brzda
+Break point	Bod rozpojení
 Breaking capacity	Vypínací schopnost
 Breaking capacity of {} below the fault current at the origin	Vypínací schopnost {} pod poruchovým proudem v předávacím místě
 Bridge	Most
@@ -142,6 +143,7 @@ Connected to	Připojeno k
 Connecting…	Připojování…
 Connection class	Třída spojení
 Connection class {} already exists	Třída spojení {} již existuje
+Connection definition point	Bod definice spojení
 Connection point	Přípojný bod
 Connection point {}	Přípojný bod {}
 Connection points	Přípojné body
@@ -202,6 +204,7 @@ Depth	Hloubka
 Descending	Sestupně
 Description	Popis
 Description (for a whole page: default the page description)	Popis (pro celou stránku: výchozí je popis stránky)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Popis vytvořených stránek; {report}, {group}, {from}, {to}, {page}, {pages} a názvy sloupců ve složených závorkách se nahradí; prázdné: název výkazu se skupinou
 Designation	Označení
 Device	Přístroj
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Zařízení (FV generátor), ke kterému moduly patří; jeho díly je pak počítají v kusovníku
@@ -296,6 +299,7 @@ Fluid device groups	Skupiny tekutinových přístrojů
 Fluid netlist	Seznam sítí tekutin
 Fluid power	Tekutinová technika
 Format	Formát
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Formát projektu, který říká, zda blok platí, např. project.name = \"Line 1\"; blok, který neplatí, nemá stránky; prázdné: platí
 Forms and frames	Formuláře a rámečky
 Frame	Rámeček
 Frequency	Kmitočet
@@ -354,6 +358,7 @@ Inch	Palec
 Incomplete	Neúplné
 Info	Informace
 Input	Vstup
+Input bytes	Vstupní bajty
 Insert after this page (default: at the end)	Vložit za tuto stránku (výchozí: na konec)
 Inspection and test report	Revizní zpráva
 Inspector	Revizní technik
@@ -590,6 +595,7 @@ Not a title block file: {}	Nejde o soubor rohových razítek: {}
 Not a valid part: {}	Neplatný artikl: {}
 Not a valid rule set file: {}	Neplatný soubor sady pravidel: {}
 Not applicable	Nehodí se
+Not imported	Neimportováno
 Not in the schematic	Není ve schématu
 Not passed	Nevyhovuje
 Not placed	Neumístěno
@@ -601,6 +607,7 @@ Note	Poznámka
 Notes	Poznámky
 Number	Číslo
 Number of cables	Počet kabelů
+Number of devices	Počet přístrojů
 Number of down conductors (0: as many as the class needs for the walls)	Počet svodů (0: tolik, kolik třída vyžaduje pro zdi)
 Number the sections 1, 2, 3 … on every level first	Nejprve očíslovat oddíly 1, 2, 3 … na každé úrovni
 Numbering schemes of the revision index	Schémata číslování indexu revize
@@ -631,6 +638,7 @@ Other aspect	Jiný aspekt
 Outer diameter	Vnější průměr
 Outline	Obrys
 Output	Výstup
+Output bytes	Výstupní bajty
 Output file; without it the content is returned	Výstupní soubor; bez něj se obsah vrátí
 Output voltage (V)	Výstupní napětí (V)
 Overlap of nibbling hits (0 … 0.9)	Překrytí zdvihů při prostřihování (0 … 0.9)
@@ -911,6 +919,7 @@ Site	Pozemek
 Site plan	Situační plán
 Size	Velikost
 Slot	Drážka
+Slot number	Číslo slotu
 Smallest illuminance	Nejmenší osvětlenost
 Solenoid not linked	Cívka není propojena
 Sort by	Seřadit podle
@@ -990,6 +999,7 @@ The macro needs a name	Makro potřebuje název
 The month is 1 to 12 and the day one of that month	Měsíc je 1 až 12 a den jeden z tohoto měsíce
 The numbering scheme needs a name	Schéma číslování potřebuje název
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Celková šířka a výška okótovány (hloubka v pohledu shora; ne v izometrickém pohledu)
+The pages of a group take the function and location of its device tag instead of those of the block	Stránky skupiny převezmou funkci a umístění jejího označení místo těch z bloku
 The part number must not be empty	Číslo artiklu nesmí být prázdné
 The plugin Project management is switched off	Zásuvný modul Správa projektů je vypnutý
 The plugin Sheets is switched off	Zásuvný modul Listy je vypnutý
@@ -1030,6 +1040,7 @@ To check	Zkontrolovat
 Tools	Nástroje
 Top	Nahoře
 Total	Celkem
+Total quantity	Celkové množství
 Total weight	Celková hmotnost
 Transformer	Transformátor
 Tutorial	Výukový kurz
@@ -1086,6 +1097,8 @@ User name	Uživatelské jméno
 Users	Uživatelé
 VAT ID	DIČ
 Value	Hodnota
+Value set	Sada hodnot
+Values	Hodnoty
 Variant	Varianta
 Variant of the macro (default: its first)	Varianta makra (výchozí: první)
 Version	Verze

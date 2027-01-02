@@ -1013,7 +1013,8 @@ The cores of a cable carry connections by key (roadmap 2.29): `assign_core` (`ca
 connection another core carries, `set_core_spare` marks a spare core, `add_shield` (`extent`
 `all`, `group` with the `cores` it covers, `external`, or `none` for a cable without a shield)
 and `remove_shield` edit the shields, and `list_cable_cores` lists cores and shields with their
-IDs and ends. The shield over all cores, or one of extent `none`, tells whether the cable is
+IDs and ends, and the definition lines of the cable (`lines`). `show_shield` (`page`, `id` of a definition line, `name`) draws
+the shield of that name at the line, `shown` false takes it off. The shield over all cores, or one of extent `none`, tells whether the cable is
 shielded and where its shield is connected (`set_cable_shield` writes it); without one the type
 and bus of the cable tell. `add_shield` with the opposite of that shield turns it around instead of adding another. `set_shield_point` (`id`, `cable`, optional `shield`) binds a placed symbol `cable_shield` to a shield, whose connection it then draws. The `shielded` and `shield_ends` of an older file become that shield. A pasted cable carries no
 connection. The check `cable_cores` reports a core whose connection is not drawn, a connection
@@ -1557,6 +1558,12 @@ main functions are left to the checks. Two terminal strips, plugs, PLC cards or 
 stations are not merged, nor two devices that both have results in the inspection and test
 report. Without `merge` a tag that exists is refused.
 
+`create_devices` makes devices without a symbol, to be placed later: `count` devices (default 1) from `tag` on,
+whose last number is counted on and keeps its leading zeros, each with `description` and the main part
+`part`. Without `tag` the next free one is taken, by the letters of the part and in `structure`. When one of
+the tags exists already nothing is created. `list_unplaced_devices` lists the devices with data, no symbol
+and no place in the panel layout (`tag`, `description`, `parts`).
+
 `delete_device` takes a device `tag` and deletes the device from the whole project:
 its functions on all pages, its places in the panel layout and its device data. Pages
 that cannot be edited keep their functions (`kept`). Delete completely in the editor
@@ -1703,7 +1710,7 @@ The shared `list_cross_references` command returns each function's `id`, `page`,
 `tag`, multiline `text` and `references` (`text`, target `page`, null for missing
 targets, and `id`, the symbol it leads to, null for a linked fluid device). A function
 drawn more than once lists its further placements after the other functions, by
-representation type (one of each with `first_only`); a placement refers to its function. Optional `id` and `page` filters use native symbol IDs and page names.
+representation type (one of each with `first_only`); a placement refers to its function. A cable definition line has a row too: its `id`, the `tag` of its cable and the lines of the cable on other pages. Optional `id` and `page` filters use native symbol IDs and page names.
 The property is also available through `get_properties` and property pickers;
 `set_properties` rejects attempts to freeze its computed value.
 
