@@ -179,6 +179,13 @@ convierte en tales los generados, *Eliminar los cables generados* los quita. Los
 muestran en páginas liberadas quedan como están, y las conexiones que terminan en una página
 liberada se dejan sin cable; el diálogo indica su número.
 
+**Numerar cables…** en *Conexiones › Numeración* da a los cables nuevos identificadores en el orden
+del dibujo, contados por estructura y letras identificativas, primero con una lista de los antiguos
+y los nuevos. *Conservar los identificadores de cable existentes* numera solo los cables con un
+signo de interrogación en su identificador (`-W?`). Cada cable conserva sus letras mientras
+*Conservar las letras identificativas de cada cable* esté activado. Los cables de las páginas liberadas conservan
+el suyo y se nombran.
+
 **Reasignar conductores** en el menú contextual de un cable del navegador de cables pone sus
 conexiones en conductores que sirven: un conductor de protección en un conductor de protección, una
 pantalla en una pantalla, y una conexión cuyo hilo o potencial indica una sección, o cuyo hilo indica
@@ -441,6 +448,14 @@ izquierdo o superior, después el derecho o inferior. Ambos se pueden dibujar co
 punto, conservan entonces su encaminamiento, y giran con el dibujo. Cada símbolo es una
 lista de vínculos entre sus brazos; donde un hilo llega a otro símbolo, ese símbolo
 transmite los dispositivos de los brazos vinculados con aquel por el que entra el hilo.
+
+Un símbolo de conexión colocado sobre otro **ocupa su lugar**: una pieza en T sobre una esquina conserva los dos hilos, se gira hacia ellos y, con
+*Autoconexión*, se une al punto de conexión frente a su nuevo brazo. Se rechaza un símbolo sin brazo para uno de los hilos, y un punto de corte no sustituye nada. Mientras una herramienta de símbolo está activa, *Punto* en el panel Propiedades dibuja los siguientes símbolos como un punto, para todas las
+herramientas hasta que se desactive; *Ajustes › Entorno 2D y 3D* dice con qué empiezan las herramientas. Comandos: `replace` de `add_t_junction`, `add_corner`, `add_crossing` y `add_bridge`.
+
+Una **conexión diagonal** (*Insertar › Conexiones › Conexión diagonal*) va recta entre los dos puntos en los que se hace clic, también inclinada: dos de
+ellas cambian los lugares de dos fases. Las diagonales que se cruzan no se unen, y en el extremo de una diagonal no va ningún símbolo de conexión.
+Comando: `add_wire` con los dos puntos.
 
 Un **punto de corte** (*Insertar › Conexiones › Punto de corte*) mantiene separados dos puntos de conexión
 enfrentados: las conexiones automáticas no lo atraviesan. Colocado sobre un hilo, elimina la conexión hasta el siguiente

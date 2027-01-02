@@ -49,6 +49,15 @@ const MACRO_VERSION: Param = optional("version", Kind::Str, tr_const!("Version o
 const MACRO_PROJECT: Param = optional("source_project", Kind::Str, tr_const!("Project the macro was made in"));
 const MACRO_REFERENCE: Param = optional("reference", Kind::Str, tr_const!("Source of the macro, e.g. a drawing number"));
 const MACRO_DESCRIPTION: Param = optional("description", Kind::Str, tr_const!("Description of the macro"));
+/// The further pages of a macro, as `captured_macro` reads them.
+const MACRO_PAGES: Param = optional("pages", Kind::Str, MACRO_PAGES_HELP);
+/// Help of the parameter `pages` of the commands and tools that make a macro.
+pub const MACRO_PAGES_HELP: &str = tr_const!("Further pages for a macro of several pages, in the order they are inserted after page: page names separated by commas (not with ids)");
+/// The insertion handle of a macro, as `given_handle` reads it.
+const HANDLE_X: Param = optional("handle_x", Kind::Num, HANDLE_X_HELP);
+const HANDLE_Y: Param = optional("handle_y", Kind::Num, HANDLE_Y_HELP);
+pub const HANDLE_X_HELP: &str = tr_const!("Insertion handle, the point of the page that comes to x and y when the macro is inserted: x in mm (default: the top left corner of the items)");
+pub const HANDLE_Y_HELP: &str = tr_const!("Insertion handle: y in mm, downwards");
 const PLACEMENT_ID: Param = param("id", Kind::Int, tr_const!("Item id of the symbol (list_placements)"));
 const SHAPE_POINTS: &str = tr_const!("Points in mm, [[x, y], …], snapped to the grid: line, rectangle and ellipse their two ends or corners; circle, arc and sector the centre, then a point on the circle (the start of an arc); polyline two or more, polygon three or more");
 const SHAPE_RADIUS: Param = optional("radius", Kind::Num, tr_const!("Circles, arcs and sectors: radius in mm, towards their point (to the right of the centre without one)"));
@@ -237,12 +246,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             PAGE,
             optional("ids", Kind::Ids, tr_const!("Item ids (default: the whole page)")),
+            MACRO_PAGES,
             param("name", Kind::Str, tr_const!("Macro name")),
             optional("category", Kind::Str, tr_const!("Category; \" / \" separates its levels, e.g. Motors / Star-delta")),
             optional("description", Kind::Str, tr_const!("Description (for a whole page: default the page description)")),
             MACRO_VERSION,
             MACRO_PROJECT,
             MACRO_REFERENCE,
+            HANDLE_X,
+            HANDLE_Y,
         ],
         run: |c, a| make_macro(c.project(), a),
     },
@@ -1406,6 +1418,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             VARIANT,
             DOT,
             AUTOCONNECT,
+            REPLACE,
         ],
         run: |c, a| c.edit(|p| add_t_junction(p, a)),
     },
@@ -1418,6 +1431,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
             ARMS,
             AUTOCONNECT,
+            REPLACE,
         ],
         run: |c, a| c.edit(|p| add_corner(p, a)),
     },
@@ -1432,6 +1446,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("variant", Kind::Int, tr_const!("1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)")),
             DOT,
             AUTOCONNECT,
+            REPLACE,
         ],
         run: |c, a| c.edit(|p| add_crossing(p, a)),
     },
@@ -1445,6 +1460,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("direction", Kind::Str, tr_const!("Side the connection comes from: left, right, up or down (default up)")),
             DOT,
             AUTOCONNECT,
+            REPLACE,
         ],
         run: |c, a| c.edit(|p| add_bridge(p, a)),
     },
@@ -1484,6 +1500,7 @@ const POINT: Param = param("point", Kind::Str, tr_const!("Connection point: its 
 
 const ARMS: Param = optional("arms", Kind::Str, tr_const!("The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)"));
 
+const REPLACE: Param = optional("replace", Kind::Bool, tr_const!("Take the place of the connection symbol at this point, if there is one that differs and every wire there fits (default: refused)"));
 const AUTOCONNECT: Param = optional("autoconnect", Kind::Bool, tr_const!("Draw wires to the connection points facing its free arms"));
 
 const LINE: Param = optional("line", Kind::Str, tr_const!("The straight line of a crossing: vertical or horizontal (default vertical)"));
@@ -2459,19 +2476,22 @@ fn insert_found_macro(prj: &mut Project, a: &Args, whole: macros::Macro) -> Resu
         (None, Some(segment)) => return plan_macro(prj, &m, &m.texts(&values)?, segment),
         (Some(page), None) => page,
     };
-    if m.kind != MacroKind::Page {
+    if !m.is_page() {
         if let PageKind::Mounting(enclosure) = prj.pages[page_index(prj, page)?].kind {
             return place_panel_macro(prj, &m, &m.texts(&values)?, enclosure, at);
         }
     }
     openecraft_core::macros::import_properties(prj, &m, false);
-    if m.kind == MacroKind::Page {
+    if m.is_page() {
         let definitions = m.clip.symbol_defs.len();
         let after = page_index(prj, page)?;
-        let variant = m.placed(prj, &values)?.variant;
-        let at = macros::insert_page(prj, after, &m, &values)?;
+        // That of several pages has no parameter that could choose another.
+        let variant = if m.kind == MacroKind::Pages { m.main_variant().to_string() } else { m.placed(prj, &values)?.variant };
+        let inserted = macros::insert_pages(prj, after, &m, &values)?;
+        let at = inserted.start;
+        let pages: Vec<&str> = inserted.map(|i| prj.pages[i].name.as_str()).collect();
         let macro_box = prj.pages[at].macro_boxes.first().map(|b| b.id);
-        return Ok(json!({ "page": prj.pages[at].name, "macro_box": macro_box, "variant": variant, "symbol_definitions": definitions }));
+        return Ok(json!({ "page": prj.pages[at].name, "pages": pages, "macro_box": macro_box, "variant": variant, "symbol_definitions": definitions }));
     }
     let page = editable(prj, page)?;
     place_window(prj, page, &m, &values, at, |_| ())
@@ -2848,20 +2868,47 @@ fn generate_macros(prj: &Project) -> Result<Value, String> {
     Ok(json!({ "macros": names, "files": files, "library": lib }))
 }
 
-fn make_macro(prj: &Project, a: &Args) -> Result<Value, String> {
-    let i = page_index(prj, a.req("page"))?;
+/// Gives the window macro `m` the insertion handle `a` states, if any.
+pub fn given_handle(a: &Args, m: &mut macros::Macro) -> Result<(), String> {
+    match (a.num("handle_x"), a.num("handle_y")) {
+        (None, None) => Ok(()),
+        (Some(x), Some(y)) if m.kind == MacroKind::Window && x.is_finite() && y.is_finite() => {
+            m.clip.anchor = Some(p(x, y));
+            Ok(())
+        }
+        _ => Err(tr("An insertion handle has both handle_x and handle_y and is for a macro of items of a page").into()),
+    }
+}
+
+/// The macro `name` of what the parameters `page`, `pages` and `ids` of `make_macro` and `save_macro` give.
+pub fn captured_macro(prj: &Project, a: &Args, name: &str) -> Result<macros::Macro, String> {
+    let mut pages = vec![page_index(prj, a.req("page"))?];
+    for i in super::devices::page_list(prj, a.str("pages"))? {
+        if !pages.contains(&i) {
+            pages.push(i);
+        }
+    }
     let ids: BTreeSet<u64> = a.ids("ids").into_iter().collect();
+    match (ids.is_empty(), pages.len()) {
+        (true, _) => macros::capture_pages(prj, &pages, name),
+        (false, 1) => macros::capture(prj, pages[0], Some(&ids), name),
+        (false, _) => Err(tr("Give either ids or pages: a macro of several pages holds them whole").into()),
+    }
+}
+
+fn make_macro(prj: &Project, a: &Args) -> Result<Value, String> {
     let name = a.req("name").trim();
     if name.is_empty() {
         return Err(tr("The macro needs a name").into());
     }
-    let mut m = macros::capture(prj, i, (!ids.is_empty()).then_some(&ids), name)?;
+    let mut m = captured_macro(prj, a, name)?;
     m.category = a.str("category").unwrap_or_default().trim().to_string();
     if let Some(d) = a.str("description") {
         m.description = d.to_string();
     }
     given_data(a, &mut m.data);
-    Ok(json!({ "macro": m, "kind": if m.kind == MacroKind::Page { "page" } else { "window" }, "placeholders": m.placeholders() }))
+    given_handle(a, &mut m)?;
+    Ok(json!({ "macro": m, "kind": m.kind_key(), "placeholders": m.placeholders() }))
 }
 
 fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -4730,12 +4777,15 @@ fn corner_arms(a: &Args) -> Result<Option<(TeeDir, TeeDir)>, String> {
 
 /// Adds a connection symbol and, when asked, the automatic connections to its arms.
 fn add_symbol(prj: &mut Project, a: &Args, page: usize, mut j: Junction) -> Result<Value, String> {
-    if prj.pages[page].junctions.iter().any(|o| o.pos.same(j.pos)) {
+    let replaced = if a.flag("replace") { routing::replace_junction(prj, page, &j).transpose()? } else { None };
+    if replaced.is_none() && prj.pages[page].junctions.iter().any(|o| o.pos.same(j.pos)) {
         return Err(tr("There is a connection symbol at this point already").to_string());
     }
-    j.id = prj.new_id();
+    j.id = replaced.unwrap_or_else(|| prj.new_id());
     let id = j.id;
-    prj.pages[page].junctions.push(j.clone());
+    if replaced.is_none() {
+        prj.pages[page].junctions.push(j.clone());
+    }
     let drawn = if a.flag("autoconnect") { routing::apply_autoconnect(prj, page, &BTreeSet::from([id])) } else { 0 };
     let mut v = tee_json(prj, page, &j);
     v["wires_drawn"] = json!(drawn);
@@ -4774,6 +4824,11 @@ fn add_t_junction(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let pos = on_page(prj, i, x, y)?;
     let dir = match tee_direction(a)? {
         Some(d) => d,
+        // On a corner the third wire is still to come.
+        None if a.flag("replace") && prj.pages[i].junctions.iter().any(|o| o.pos.same(pos)) => {
+            let tee = Junction { variant: tee_variant(a)?.unwrap_or(3), ..Junction::new(JunctionKind::Tee, pos) };
+            routing::orient_junction(&prj.symbol_table(), &prj.pages[i], tee, a.flag("autoconnect")).dir
+        }
         None => junctions::arms(&prj.pages[i], pos)
             .as_deref()
             .and_then(junctions::stem_of)

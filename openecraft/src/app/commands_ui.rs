@@ -128,6 +128,7 @@ impl App {
             Cmd::RenameCable => self.selected_cable().is_some_and(|id| !self.cable_outside(id)) && self.page_unlocked() && !self.view_only() && self.can_rename_cable(),
             Cmd::GenerateCables => !self.view_only() && self.plugins.command("generate_lines").is_some(),
             Cmd::NewDevice => !self.view_only() && self.plugins.command("create_devices").is_some(),
+            Cmd::NumberCables => !self.view_only() && !self.session.prj.cables.is_empty() && self.plugins.command("number_cables").is_some(),
             Cmd::NewTerminalStrip => !self.view_only(),
             Cmd::Git | Cmd::GitSetUp | Cmd::GitCommit | Cmd::GitSync | Cmd::GitBranches | Cmd::GitPullRequest | Cmd::GitClone => openecraft_ui::io::has_file_system(),
             Cmd::SyncLibrary => openecraft_ui::io::has_file_system() && !self.view_only(),
@@ -397,6 +398,7 @@ impl App {
             Cmd::CrossingTool => *tool == Tool::Junction(JunctionKind::Crossing),
             Cmd::BridgeTool => *tool == Tool::Junction(JunctionKind::Bridge),
             Cmd::BreakPointTool => *tool == Tool::Junction(JunctionKind::Break),
+            Cmd::DiagonalTool => *tool == Tool::Diagonal,
             Cmd::LineTool => *tool == Tool::Line,
             Cmd::RectTool => *tool == Tool::Rect,
             Cmd::DeviceBoxTool => *tool == Tool::DeviceBox,
@@ -935,6 +937,7 @@ impl App {
             Cmd::CopyPages => self.copy_pages(ctx),
             Cmd::PastePages => self.paste_pages(ctx),
             Cmd::PastePagesAdapted => self.open_adapt_pages(ctx),
+            Cmd::CopyPagesBetween => self.open_copy_between(),
             Cmd::SortPages => {
                 let id = self.session.prj.pages[page].id;
                 // A step on the pages by their place, as the command `sort_pages` does it: also for pages whose names or
@@ -1068,14 +1071,15 @@ impl App {
             Cmd::CrossingTool => self.set_tool(Tool::Junction(JunctionKind::Crossing)),
             Cmd::BridgeTool => self.set_tool(Tool::Junction(JunctionKind::Bridge)),
             Cmd::BreakPointTool => self.set_tool(Tool::Junction(JunctionKind::Break)),
+            Cmd::DiagonalTool => self.set_tool(Tool::Diagonal),
             Cmd::InterruptionPoint => self.set_tool(Tool::Place("intr")),
             Cmd::PotentialPoint => self.set_tool(Tool::Place("pot")),
             Cmd::DeviceBoxTool => self.set_tool(Tool::DeviceBox),
             Cmd::DeviceBoxOutlineTool => self.set_tool(Tool::DeviceBoxOutline),
             Cmd::DeviceConnectionTool => self.set_tool(Tool::Place(openecraft_core::symbols::DEVICE_POINT)),
             Cmd::InsertMacro => self.show_pane(Pane::Tool(ToolPane::Macros)),
-            Cmd::SaveSelectionAsMacro => self.save_as_macro(false),
-            Cmd::SavePageAsMacro => self.save_as_macro(true),
+            Cmd::SaveSelectionAsMacro => self.save_as_macro(ctx, false),
+            Cmd::SavePageAsMacro => self.save_as_macro(ctx, true),
             Cmd::GenerateMacros => self.generate_macros(ctx),
             Cmd::LineTool => self.set_tool(Tool::Line),
             Cmd::RectTool => self.set_tool(Tool::Rect),
@@ -1183,6 +1187,7 @@ impl App {
                     self.exchange_device_tags(ctx, &a, &b);
                 }
             }
+            Cmd::NumberCables => self.cable_numbering.show = true,
             Cmd::RenameDevice => {
                 if let Some(tag) = self.selected_tag() {
                     self.rename_device = Some((tag.clone(), tag));

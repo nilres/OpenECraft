@@ -91,6 +91,7 @@ Also the terminal parts that do not fit, with the reason	Také artikly svorek, k
 Also what inactive project options switch off; these hits name their option	Také to, co vypínají neaktivní projektové volby; tyto nálezy uvádějí svou volbu
 Altitude of the site in m	Nadmořská výška místa v m
 Ambient temperature of the conductors in °C	Okolní teplota vodičů v °C
+An insertion handle has both handle_x and handle_y and is for a macro of items of a page	Úchopový bod má handle_x i handle_y a je pro makro z prvků stránky
 An object without a value of its own takes the value of the innermost region that contains it and has one	Objekt bez vlastní hodnoty převezme hodnotu nejvnitřnější oblasti, která jej obsahuje a hodnotu má
 An outline is the shape and the size of the cutout	Obrys je tvar i velikost výřezu
 An outline needs {} points at least	Obrys potřebuje alespoň {} bodů
@@ -405,6 +406,7 @@ Draws a wire through two or more points	Nakreslí vodič přes dva nebo více bo
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Kreslí vodiče na stránkách schématu a v exportu PDF / SVG v jejich barvě, nebo černě
 Draws wires between free connection points of symbols that face each other, and to the free arms of T-junctions and corners	Kreslí vodiče mezi volnými připojovacími body symbolů ležícími naproti sobě a k volným ramenům T-kusů a rohů
 Drilling list of a sheet (CSV)	Seznam vrtání plechu (CSV)
+Drilling pattern for those of the devices whose part has it; empty for the part's own	Vrtací schéma pro ty přístroje, jejichž díl ho má; prázdné pro vlastní schéma dílu
 EMC classes of the cables (drive output, analogue, power, signal, shield) and the EMC problems	Třídy EMC kabelů (výstup měniče, analogové, silové, signální, stínění) a problémy EMC
 Each end of a dimension needs a place (x and y) or an item	Každý konec kóty potřebuje místo (x a y) nebo prvek
 Earth electrode: its name	Zemnič: jeho název
@@ -511,6 +513,7 @@ Functional assignment filter (==)	Filtr funkčního přiřazení (==)
 Functions with an adopted tag keep it instead of adopting that of their new neighbour	Funkce s převzatým označením si je ponechají místo převzetí označení nového souseda
 Furniture: its id as list_lighting shows it	Nábytek: jeho id, jak ho zobrazuje list_lighting
 Further device tags of the loop, separated by commas or blanks	Další označení přístrojů smyčky, oddělená čárkami nebo mezerami
+Further pages for a macro of several pages, in the order they are inserted after page: page names separated by commas (not with ids)	Další stránky pro makro s více stránkami v pořadí, v jakém se vkládají za page: názvy stránek oddělené čárkami (ne s ids)
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Další parametry exportu jako název=hodnota, oddělené čárkou (viz list_exports), např. harness=-WH1
 Fuse overview	Přehled jištění
 Gap between devices side by side	Mezera mezi přístroji vedle sebe
@@ -528,6 +531,7 @@ Give a macro or the name of one the project has	Zadejte makro nebo název makra 
 Give connections, pages or devices, not several of them	Zadejte spojení, stránky nebo přístroje, ne několik z nich
 Give either a page or a building and a level	Zadejte buď stránku, nebo budovu a hladinu
 Give either before or steps	Zadejte buď before, nebo steps
+Give either ids or pages: a macro of several pages holds them whole	Zadejte buď ids, nebo pages: makro s více stránkami je obsahuje celé
 Give either view or definition	Zadejte buď view, nebo definition
 Give items to add or to release	Zadejte prvky k přidání nebo uvolnění
 Give only one of {}	Zadejte jen jedno z {}
@@ -642,6 +646,8 @@ In the middle of the free space there, between its neighbours, else on its rail 
 Inner height in mm (0 = no limit)	Vnitřní výška v mm (0 = bez omezení)
 Inner radius as a multiple of the thickness	Vnitřní poloměr jako násobek tloušťky
 Inner width in mm (0 = no limit)	Vnitřní šířka v mm (0 = bez omezení)
+Insertion handle, the point of the page that comes to x and y when the macro is inserted: x in mm (default: the top left corner of the items)	Úchopový bod, bod stránky, který při vložení makra přijde na x a y: x v mm (výchozí: levý horní roh prvků)
+Insertion handle: y in mm, downwards	Úchopový bod: y v mm, směrem dolů
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Vloží 3D makro jako sestavu: ukotvené prvky na své místo, ostatní relativně k x / y na ploše
 Inserts a native macro with its symbol definitions: on a page as a macro box, or as a new page after it if it holds a whole page	Vloží nativní makro s jeho definicemi symbolů: na stránku jako rámeček makra, nebo jako novou stránku za ni, pokud obsahuje celou stránku
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Instalační plán: zobrazené aspekty označení přístrojů, oddělené čárkami (assignment, function, installation, location, other, product nebo ==, =, ++, +, #, -); all: celé označení
@@ -770,7 +776,7 @@ Lists the CNC machines (built-in and of the project) with their tools and the ma
 Lists the PCT loops of the pre-planning and of the P&ID instruments with their devices and engineering status	Vypíše smyčky MaR předběžného návrhu a přístrojů P&ID s jejich přístroji a stavem projektování
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Vypíše T-kusy, rohy, křížení a mosty s jejich vedením a vodiči jejich spojení
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Vypisuje příslušenství hodící se k dílu nebo dílům přístroje a díly, ke kterým se příslušenství hodí (díly projektu, vestavěné a dodané katalogy)
-Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it	Vypíše kusovník po skupinách: každý artikl s množstvím, odkazy na artikl u přístrojů (označení s indexem pro set_device_part_quantity a id pro replace_device_part) a co dalšího jej potřebuje
+Lists the bill of materials in groups: every part with its quantity, the part references of the devices behind it (tag with the index for set_device_part_quantity and the id for replace_device_part) and what else needs it; places: the enclosures, their items and the cables that hold the part, each with the command that gives it another part	Vypíše kusovník po skupinách: každý artikl s množstvím, odkazy na artikl u přístrojů (označení s indexem pro set_device_part_quantity a id pro replace_device_part) a co dalšího jej potřebuje; places: skříně, jejich prvky a kabely, které artikl mají, každé s příkazem, který jim dá jiný artikl
 Lists the checks of the project check (built-in and of plugins) and whether they run	Vypíše kontroly kontroly projektu (vestavěné a z pluginů) a zda se spouštějí
 Lists the code steps of plugins a report definition can name (code): name and title	Vypíše kódové kroky pluginů, které může definice výkazu uvést (code): název a titulek
 Lists the connection classes with the number of wires that refer to each	Vypíše třídy spojení s počtem vodičů, které na ně odkazují
@@ -1125,7 +1131,7 @@ Only the area around the items, in the middle	Jen oblast kolem prvků, uprostře
 Only the blocks of this report, e.g. terminal_diagram	Jen bloky tohoto výkazu, např. terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Pouze přístroje této struktury a toho, co leží pod ní, např. =A1, +L1 nebo =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Pouze přístroje vložené k pozdějšímu očíslování (-K1?); všechny ostatní si ponechají svá označení
-Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Doplňkové pole mají jen identifikátory aspektu, ne kódy aspektu stránky
+Only the holes and cutouts of these items, separated by commas: device tags or item ids (default: all)	Jen otvory a výřezy těchto prvků, oddělených čárkami: označení přístrojů nebo ID prvků (výchozí: všechny)
 Only the items of this kind, e.g. part, symbol or title_block	Jen položky tohoto druhu, např. part, symbol nebo title_block
 Only the items whose number starts with these segments, e.g. 1.10	Jen položky, jejichž číslo začíná těmito segmenty, např. 1.10
 Only the objects of this work area	Pouze objekty této pracovní oblasti
@@ -1136,6 +1142,7 @@ Only the settings that come from this level: default, company, workstation, user
 Only the symbols of this device or the cable definitions of this cable (its tag)	Jen symboly tohoto zařízení nebo definice kabelu tohoto kabelu (jeho označení)
 Only the texts of this symbol, wire or cable definition line	Pouze texty tohoto symbolu, vodiče nebo čáry definice kabelu
 Only these devices (tags separated by commas)	Pouze tyto přístroje (označení oddělená čárkami)
+Only these faces, separated by commas: plate, door, left, right, rear, roof or bottom; door_left, door_right, plane1, plane2, ... for single sheets (default: all)	Jen tyto plochy, oddělené čárkami: plate, door, left, right, rear, roof, bottom; door_left, door_right, plane1, plane2, ... pro jednotlivé plechy (výchozí: všechny)
 Only these identifying letters (separated by commas, e.g. K,Q)	Pouze tato identifikační písmena (oddělená čárkami, např. K,Q)
 Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Jen tyto položky, jako <kind>:<key> oddělené čárkami (názvy, které vypisuje odpověď). Položka označená uncertain se odešle jen tehdy, je-li zde uvedena: historie neukazuje, že její stav vznikl ze stavu v hlavní knihovně, který odeslání všem přepíše
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro	Pouze tyto druhy, oddělené čárkami: page, device, function_text, text, wire_number, terminal, cable, part, description, property, potential, macro
@@ -1541,6 +1548,8 @@ Shows the settings of the project check: checks switched off, changed message le
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Zobrazí normy projektu v jejich pořadí, seznamy jednotlivých druhů, připnuté položky a kolik položek každá norma obsahuje
 Shows which standard a key of a library item resolves from and which standards have it	Zobrazí, ze které normy se klíč položky knihovny řeší a které normy jej mají
 Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	Ukáže, které vodiče stroje na vodiče dostaly: kolik je od té doby nových nebo změněných a exportované vodiče, které byly smazány nebo změněny
+Side from which the holes of the horizontal mounting rails and cable ducts are counted: left, right or even (evenly spaced between both ends)	Strana, od které se počítají otvory vodorovných lišt a kabelových žlabů: left (vlevo), right (vpravo) nebo even (rovnoměrně mezi oběma konci)
+Side from which the holes of the vertical mounting rails and cable ducts are counted: top, bottom or even (evenly spaced between both ends)	Strana, od které se počítají otvory svislých lišt a kabelových žlabů: top (nahoře), bottom (dole) nebo even (rovnoměrně mezi oběma konci)
 Side of the plug the cable leaves: socket or pin (default: socket)	Strana konektoru, ze které vychází kabel: socket nebo pin (výchozí: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Strana racku, ze které se díl montuje: front (výchozí) nebo rear (na zadní profily)
 Side the connection comes from: left, right, up or down (default up)	Strana, odkud spojení přichází: left, right, up nebo down (výchozí up)
@@ -1608,8 +1617,9 @@ Structure of the target page: different (default), always or never	Struktura cí
 Subprojects, model options and the project data check	Podprojekty, volby modelu a kontrola dat projektu
 Suggest parts	Navrhnout artikly
 Suggests parts for the devices that have none	Navrhne artikly pro přístroje, které žádný nemají
-Supplementary field: a second text beside the description; not for a code of a page aspect	Doplňkové pole: druhý text vedle popisu; ne pro kód aspektu stránky
+Supplementary field: a second text beside the description	Doplňkové pole: druhý text vedle popisu
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Napájení (napětí, soustava uzemnění, zkratové proudy) a podmínky uložení vodičů; změní zadané hodnoty
+Surfaces whose holes and cutouts are made by hand, unless an item says otherwise, separated by commas: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; empty: none	Povrchy, jejichž otvory a výřezy se dělají ručně, pokud prvek neříká jinak, oddělené čárkami: mounting_plate, door, side_panel, rear_wall, roof, bottom, partition, swing_frame, barrier; prázdné: žádné
 Switch checks off, change message levels, accept messages as checked	Vypnout kontroly, změnit úrovně hlášení, přijmout hlášení jako zkontrolovaná
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Zapne nebo vypne kontrolu, nastaví úroveň jejích hlášení nebo její kategorii ve schématu kontroly, které projekt používá (názvy, jak je zobrazuje list_checks)
 Switches the project options with a condition by the configurator options	Přepne projektové volby s podmínkou podle voleb konfigurátoru
@@ -1645,6 +1655,7 @@ Takes over an enclosure configured in the configurator of the enclosure maker (J
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Převezme zpětné hlášení z výroby (CSV nebo JSON): zakázka, program, operace, prvek, stav, odchylky, čas, zpráva
 Takes pages or page items out of their project option (hidden content is shown again)	Vyjme stránky nebo prvky stránek z jejich projektové volby (skrytý obsah se opět zobrazí)
 Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Odebere smazané a změněné vodiče ze seznamu k odstranění, jakmile je dílna vyjmula
+Takes the item's own setting of machining off: made by machine or by hand as its surface (machining_strategy by_hand)	Zruší vlastní nastavení obrábění prvku: dělá se strojem nebo ručně jako jeho povrch (machining_strategy by_hand)
 Takes the pin back: a sync offers newer copies of the item again	Zruší připnutí: synchronizace opět nabídne novější kopie položky
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Převezme velikosti textů projektu vytvořeného dříve, než byly výškami velkých písmen (ISO 3098): scale zachová tištěnou výšku, scale_round ji zaokrouhlí na 0,1 mm, keep ponechá čísla (texty se tisknou asi o 11 % větší)
 Target language code	Kód cílového jazyka
@@ -1863,7 +1874,6 @@ Unknown door leaves: {}	Neznámá křídla dveří: {}
 Unknown earth electrode: {}	Neznámý zemnič: {}
 Unknown earthing system: {}	Neznámá soustava uzemnění: {}
 Unknown extent {}: net, signal or potential	Neznámý rozsah {}: net, signal nebo potential
-Unknown face {}	Neznámá plocha {}
 Unknown fastening: {}	Neznámé upevnění: {}
 Unknown field object: {}	Neznámý objekt v poli: {}
 Unknown group kind: {}	Neznámý druh skupiny: {}
@@ -1903,11 +1913,13 @@ Unknown separator: {}	Neznámý oddělovač: {}
 Unknown shape {}: rect, round, slot, hexagon or octagon	Neznámý tvar {}: rect, round, slot, hexagon nebo octagon
 Unknown shield ends: {}	Neznámé konce stínění: {}
 Unknown side of a rack: {} (front or rear)	Neznámá strana racku: {} (front nebo rear)
+Unknown side {}	Neznámá strana {}
 Unknown side {} (socket or pin)	Neznámá strana {} (socket nebo pin)
 Unknown side: {}	Neznámá strana: {}
 Unknown source rule: {}	Neznámé pravidlo zdroje: {}
 Unknown state: {}	Neznámý stav: {}
 Unknown station kind: {}	Neznámý druh stanice: {}
+Unknown surface {}	Neznámý povrch {}
 Unknown table: {}	Neznámá tabulka: {}
 Unknown termination: {}	Neznámé zakončení: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Neznámé textové pole: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable nebo cable_definition)
@@ -2005,7 +2017,7 @@ designation (default), page (page by page, left to right), cable (by the cables 
 designation (forgets the order made by hand), page (page by page, left to right), cable (by the external cables and their cores), jumper (the terminals of a jumper side by side) or numeric (by the first number)	designation (zapomene ručně vytvořené pořadí), page (stránka po stránce, zleva doprava), cable (podle externích kabelů a jejich žil), jumper (svorky jedné propojky vedle sebe) nebo numeric (podle prvního čísla)
 device (default), position, cross_section or number	device (výchozí), position, cross_section nebo number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection nebo inspection_data
-drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (výchozí): zadaná délka; free: délka volného místa, ve kterém leží; neighbour: délka nejbližší lišty, kanálu nebo přípojnicového systému stejného směru, s oběma konci, pokud leží vedle
+drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (výchozí): zadaná délka; free: délka volného místa, ve kterém leží; face: délka plochy nebo montážní desky od hrany k hraně; neighbour: délka nejbližší lišty, kanálu nebo přípojnicového systému stejného směru, s oběma konci, pokud leží vedle
 error, warning, info, off, or default to take the change back	error, warning, info, off nebo default pro vrácení změny
 false takes the acceptance back (default true)	false vrátí přijetí zpět (výchozí true)
 foundation, ring or rod	foundation, ring nebo rod

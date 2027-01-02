@@ -667,6 +667,7 @@ EPLAN symbol library (.esl, .epj)	EPLAN-symbolbibliotek (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP-artikelregister och stycklista (CSV)
 ETIM class	ETIM-klass
+Each one in the project counts once	Var och en i projektet räknas en gång
 Earth electrode	Jordelektrod
 Earth rod	Jordspett
 East-west on a flat roof	Öst-väst på platt tak
@@ -744,6 +745,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	Utrymningsväg {}: {} lx i den mörkaste punkten i dess mittband vid nöddrift, {} lx krävs
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Utrymningsväg {}: {} m av den ligger utanför rummen på dess nivå eller i möbler och beräknas inte
 Estimated	Uppskattad
+Evenly spaced	Jämnt fördelade
 Every page and all data of the project	Alla sidor och alla data i projektet
 Every page but the report pages; the report blocks stay to generate them again	Alla sidor utom rapportsidorna; rapportblocken finns kvar för att generera dem igen
 Every wire of the list was exported already and has not changed since	Varje ledning i listan har redan exporterats och har inte ändrats sedan dess
@@ -823,6 +825,9 @@ Fluid power and process	Fluidteknik och process
 Fluid power settings	Inställningar för fluidteknik
 Flush-mounted in the floor	Infälld i golvet
 Flush-mounted in the wall	Infälld i väggen
+Follows from the length of the cable	Följer av kabelns längd
+Follows from the length of the rail, duct or busbar in the panel layout	Följer av längden på skenan, kanalen eller samlingsskenan i skåplayouten
+Follows from the system, the size and the build of the enclosure	Följer av kapslingens system, storlek och utförande
 Foot switch NC	Fotbrytare, brytande
 Foot switch NO	Fotbrytare, slutande
 Foot switch NO (NFPA)	Fotbrytare, slutande (NFPA)
@@ -1225,6 +1230,7 @@ Machine number	Maskinnummer
 Macro {} comes from standard {}, further down the list than {}	Makrot {} kommer från standarden {}, längre ner i listan än {}
 Macro {} has no variant {}	Makro {} har ingen variant {}
 Macro {} has version {} and version {} (page {})	Makrot {} har version {} och version {} (sida {})
+Macro {}: a macro of several pages cannot have parameters or components	Makro {}: ett makro med flera sidor kan inte ha parametrar eller komponenter
 Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makrot har ändrats sedan rutan placerades. Uppdatera rutan först
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektet har inte längre det makro som den här rutan placerades från. Uppdatera rutan först
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektet har inte längre det makro som den här rutan placerades från. En uppdatering av rutan ritar i stället det i standarden {}
@@ -1538,6 +1544,7 @@ Observer {}	Observatör {}
 Octagon	Åttkant
 Of the free space	Det fria utrymmets
 Of the nearest rail or duct	Närmaste skenas eller kanals
+Of the whole face	Hela ytans
 Office	Kontor
 Ohm	Ohm
 Ohmmeter	Ohmmeter
@@ -2198,6 +2205,7 @@ Short circuit between {} and {}	Kortslutning mellan {} och {}
 Short circuit between {} and {} through {}	Kortslutning mellan {} och {} via {}
 Shut-off valve	Avstängningsventil
 Side of the connection point designations	Sida för anslutningspunktsbeteckningarna
+Side panel	Sidovägg
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Signal
 Signal and operating devices	Signal- och manöverdon
@@ -2337,6 +2345,9 @@ Suitable for drag chains	Lämplig för släpkedjor
 Sum	Summa
 Sun {} h a year, {} h where it shines longest	Sol {} h per år, {} h där den lyser längst
 Supplementary bonding	Kompletterande skyddspotentialutjämning
+Supplementary field of the page's document kind (structure management)	Tilläggsfält för sidans dokumentslag (strukturhantering)
+Supplementary field of the page's function (structure management)	Tilläggsfält för sidans funktion (strukturhantering)
+Supplementary field of the page's location (structure management)	Tilläggsfält för sidans placering (strukturhantering)
 Supplementary fields	Tilläggsfält
 Suppliers	Leverantörer
 Supply and metering	Matning och mätning
@@ -2542,6 +2553,7 @@ The luminaire can hang 0 to {} mm below the ceiling	Armaturen kan hänga 0 till 
 The machine cannot be read: {}	Maskinen kan inte läsas: {}
 The macro box has no items left	Makrorutan har inga objekt kvar
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makrot {} kommer från standarden {}: för att ändra projektets eget, ta bort det från standarden eller ta bort standarden ur listan
+The macro {} holds several pages: it can only be inserted as pages	Makrot {} innehåller flera sidor: det kan bara infogas som sidor
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Artikelns makro {} har samma namn som ett annat i standarden {}: en uppdatering av makrorutorna skulle ersätta dess ritning
 The maintenance factor is above 0 and at most 1	Underhållsfaktorn är över 0 och högst 1
 The matching key {} cannot be computed for {}: {}	Matchningsnyckeln {} kan inte beräknas för {}: {}
@@ -2649,6 +2661,7 @@ The section [mill_lift] has to lift the tool in a line before {x} and {y} and to
 The section [{}] needs the placeholders {}	Avsnittet [{}] behöver platshållarna {}
 The section needs a name	Avsnittet behöver ett namn
 The segment {} has no length to split there	Segmentet {} har ingen längd att dela där
+The selection has no hole or cutout to make	Urvalet har inget hål eller urtag att göra
 The separator of join stays its first argument	Avgränsaren för join förblir dess första argument
 The sides of the outline cross or touch each other	Konturens sidor korsar eller rör varandra
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simuleringen stannade vid {} s i steget {}: kretsen och PLC-programmet har för mycket att beräkna. Vänta kortare tid eller ge PLC:n en längre cykel

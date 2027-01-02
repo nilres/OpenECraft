@@ -623,6 +623,7 @@ Object	Oggetto
 Off	Disattivato
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Le versioni precedenti di OpenECraft, anche quelle dei colleghi, non possono aprire il progetto convertito.
 On	Attivato
+Only cables with a question mark in their tag get a number	Ricevono un numero solo i cavi con un punto interrogativo nella sigla
 Only rows containing this text	Solo righe che contengono questo testo
 Only the boxes this update scheme takes	Solo i riquadri presi da questo schema di aggiornamento
 Only web and e-mail addresses (http, https, mailto) are links	Solo gli indirizzi web ed e-mail (http, https, mailto) sono link
@@ -1067,6 +1068,7 @@ Unknown command: {}	Comando sconosciuto: {}
 Unknown connector: {}	Connettore sconosciuto: {}
 Unknown device: {}	Dispositivo sconosciuto: {}
 Unknown enclosure system: {}	Sistema di armadi sconosciuto: {}
+Unknown face {}	Faccia sconosciuta {}
 Unknown face: {}	Faccia sconosciuta: {}
 Unknown field: {}	Campo sconosciuto: {}
 Unknown format: {}	Formato sconosciuto: {}
@@ -1101,6 +1103,7 @@ Upload	Carica
 Uploading {}…	Caricamento di {}…
 Use	Uso
 Used	Utilizzato
+Used for	Usato per
 User	Utente
 User name	Nome utente
 Users	Utenti
@@ -1199,6 +1202,7 @@ yes	sì
 {} mm	{} mm
 {} must not be negative	{} non deve essere negativo
 {} on page {}	{} nella pagina {}
+{} pages	{} pagine
 {} parts	{} articoli
 {} projects	{} progetti
 {} users	{} utenti
