@@ -52,6 +52,21 @@ des Punkts, `line_layer` von `set_potential` und der Befehle der Definitionspunk
 der Ebene gezeichnet und mit ihrer Farbe, wo sie keine Aderfarbe zeigen, am Bildschirm, im Druck und in Exporten. Der Punkt geht dem Potenzial
 vor. Eine ausgeblendete oder nicht gedruckte Ebene blendet die Verbindungen nicht aus.
 
+**Verdrahtungsreihenfolge**: In den Eigenschaften einer Leitung oder eines Verbindungsdefinitionspunkts auf einem Netz mit drei oder mehr Anschlüssen listet
+*Verdrahtungsreihenfolge* diese in der Reihenfolge, in der sie verdrahtet werden. Die Pfeile verschieben einen, *Einer nach dem anderen* verdrahtet jeden mit
+dem nächsten, *Alle vom ersten* jeden anderen mit dem ersten. Die Reihenfolge steht an einem Verbindungsdefinitionspunkt auf dem Netz und zählt in der
+Verbindungsliste, den Verdrahtungslisten und im Schaltschrankaufbau; *Wie gezeichnet* nimmt sie weg. Gezeichnete Ziele gehen vor: Ein Netz mit einem
+T-Stück oder auf einer Seite, die ihre gezeichneten Leitungsziele verwendet, wird verdrahtet, wie es gezeichnet ist. Anschlüsse, die später dazukommen, folgen am Ende. Sie bleibt bei ihren Betriebsmitteln, wenn diese umbenannt, verschoben oder kopiert
+werden; die Prüfung widersprüchlicher Definitionspunkte meldet eine, die einen Anschluss nennt, der nicht mehr auf dem Netz liegt. Befehl:
+`set_wiring_order`.
+*Kürzeste im Schaltschrankaufbau* bringt die Anschlüsse in die eine Kette mit den kürzesten Leitungen zwischen den Betriebsmitteln, wie sie platziert sind,
+geführt durch die Kabelkanäle. `order_wiring` tut es für jedes Netz (`dry_run`: listet nur, was es spart); ein Netz mit einer Verdrahtungsreihenfolge
+bleibt, wenn nicht eine seiner Leitungen genannt ist, und eines mit gezeichneten Zielen, Brücken, Kabeln oder nicht platzierten Betriebsmitteln immer.
+
+**Mehrere Punkte auf einer Verbindung** fasst *Punkte der Verbindung zusammenfassen* in den Eigenschaften eines von ihnen zusammen, im ganzen Projekt
+`merge_definition_points` (`dry_run`: listet sie nur): Der Punkt, der zuerst zählt, übernimmt die Werte, die nur die anderen angeben, und ihre Beschreibungen,
+die anderen entfallen. Die Verbindung behält ihre Werte. Ein Punkt mit einer Kabelader seiner eigenen Leitung bleibt, ebenso Punkte auf freigegebenen Seiten.
+
 ## Verbindungsklassen
 
 **Verbindungsklassen** (*Verbindungen › Verbindungsklassen*) geben Verbindungen, die

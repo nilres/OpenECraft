@@ -371,6 +371,167 @@ pub fn conflicts(prj: &Project, open: &Netlist) -> Vec<Issue> {
     v
 }
 
+/// A connection whose definition points [`merged`] joins in one: its page and id with its values after it, and those that go.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Merge {
+    pub page: usize,
+    pub point: ConnDef,
+    pub gone: Vec<(usize, u64)>,
+}
+
+/// The connections with several points placed by hand, those the wires `wires` are on or all, each joined in the point that
+/// counts first ([`crate::wirenum::points_in`]): it takes the values the others give and it does not, their descriptions
+/// one after the other. The connection keeps its values; a point stays that says something of its own wire alone (a cable
+/// core, a length where several connections share the net) or whose going would change them.
+pub fn merged(prj: &Project, open: &Netlist, wires: Option<&[u64]>) -> Vec<Merge> {
+    let mut nets: Vec<&Net> = wires.map_or_else(|| open.nets.iter().collect(), |ids| ids.iter().filter_map(|w| open.net_of_wire(*w)).collect());
+    let mut seen = HashSet::new();
+    nets.retain(|n| n.wires.first().is_some_and(|w| seen.insert(*w)));
+    let pages: std::collections::BTreeSet<usize> = nets.iter().flat_map(|n| n.wires.iter().map(|w| w.0)).collect();
+    let page_of: HashMap<u64, usize> = pages.iter().flat_map(|&pi| prj.pages[pi].conn_defs.iter().map(move |c| (c.id, pi))).collect();
+    let index = Index::new(prj, pages.iter().copied());
+    let texts = |points: &[&ConnDef]| {
+        let v = values_of(points);
+        [v.number, v.color, v.cross_section, v.class, v.wire_type, v.part].map(|v| v.text)
+    };
+    let mut out = Vec::new();
+    for net in nets {
+        let counted = crate::wirenum::points_in(prj, &index, net);
+        let order = counted.iter().find(|c| !c.order.is_empty()).map(|c| c.id);
+        let all: Vec<&ConnDef> = counted.into_iter().filter(|c| !c.hidden).collect();
+        if all.len() < 2 {
+            continue;
+        }
+        let single = crate::netlist::chained_pins(prj, net).len() <= 2;
+        // Numbered per wire, the parts of the net have their own numbers and share the other values.
+        for unit in crate::wirenum::units_of(prj, net) {
+            let on: HashSet<u64> = unit.wires.iter().map(|w| w.1).collect();
+            let own: Vec<&ConnDef> = all.iter().copied().filter(|c| on.contains(&c.line)).collect();
+            let [first, rest @ ..] = &own[..] else { continue };
+            let joins = |c: &&ConnDef| {
+                let here = c.line == first.line;
+                (here || c.cable.is_empty() && c.core.is_empty()) && (here || single || c.length == 0.0) && c.targets == first.targets
+            };
+            let gone: Vec<&ConnDef> = rest.iter().copied().filter(joins).collect();
+            if gone.is_empty() {
+                continue;
+            }
+            let mut point = (*first).clone();
+            for c in &gone {
+                if point.number.is_empty() && !c.number.is_empty() {
+                    point.fixed = c.fixed;
+                }
+                for (to, from) in [
+                    (&mut point.number, &c.number), (&mut point.color, &c.color), (&mut point.cross_section, &c.cross_section), (&mut point.class, &c.class),
+                    (&mut point.wire_type, &c.wire_type), (&mut point.part, &c.part),
+                ] {
+                    if to.is_empty() {
+                        to.clone_from(from);
+                    }
+                }
+                if point.cable.is_empty() && !c.cable.is_empty() {
+                    point.set_cable(c.cable.clone());
+                    point.core.clone_from(&c.core);
+                }
+                if point.length == 0.0 {
+                    point.length = c.length;
+                }
+                if !c.description.is_empty() && !point.description.split("; ").any(|d| d == c.description) {
+                    point.description = [point.description.as_str(), &c.description].into_iter().filter(|d| !d.is_empty()).collect::<Vec<_>>().join("; ");
+                }
+                // The order that counts, not one it overrules.
+                if order == Some(c.id) {
+                    (point.order, point.star) = (c.order.clone(), c.star);
+                }
+            }
+            let left: Vec<&ConnDef> = all.iter().map(|c| if c.id == point.id { &point } else { c }).filter(|c| !gone.iter().any(|g| g.id == c.id)).collect();
+            if texts(&left) == texts(&all) {
+                let gone = gone.iter().map(|c| (page_of[&c.id], c.id)).collect();
+                out.push(Merge { page: page_of[&point.id], point, gone });
+            }
+        }
+    }
+    out
+}
+
+/// Joins the points of `merges` ([`merged`]).
+pub fn merge(prj: &mut Project, merges: &[Merge]) {
+    for m in merges {
+        if let Some(c) = prj.pages[m.page].conn_defs.iter_mut().find(|c| c.id == m.point.id) {
+            *c = m.point.clone();
+        }
+        for &(pi, id) in &m.gone {
+            prj.pages[pi].conn_defs.retain(|c| c.id != id);
+        }
+    }
+}
+
+/// Definition points whose wiring order ([`crate::netlist::order`]) names a connection point that is not on their net any more,
+/// or that the drawing or another point of the net overrules.
+pub fn lost_orders(prj: &Project, open: &Netlist) -> Vec<Issue> {
+    let points = prj.pages.iter().enumerate().flat_map(|(pi, p)| p.conn_defs.iter().filter(|c| !c.order.is_empty()).map(move |c| (pi, c)));
+    points.filter_map(|(pi, c)| {
+        let at = Some((pi, c.id));
+        let Some(net) = net_of(&prj.pages[pi], open, c) else {
+            return Some(crate::issue!(Severity::Warning, at, "The wiring order of a connection definition point is on no connection"));
+        };
+        let pins = crate::netlist::order::joined(prj, net);
+        let there = |k: &PinKey| pins.iter().any(|p| prj.pages[p.page].symbols[p.sym].id == k.0 && p.pin == k.1);
+        let lost = c.order.iter().filter(|k| !there(k)).count();
+        if lost > 0 {
+            return Some(crate::issue!(Severity::Warning, at, "The wiring order of net {} names {} connection points that are no longer on it", net.name, lost));
+        }
+        if crate::netlist::order::drawn(prj, open, net) {
+            return Some(crate::issue!(Severity::Warning, at, "The wiring order of net {} does not count: its targets are drawn", net.name));
+        }
+        let index = Index::new(prj, net.wires.iter().map(|w| w.0));
+        let rules = crate::netlist::order::point_of(prj, &index, net).is_some_and(|o| o.id == c.id);
+        (!rules).then(|| crate::issue!(Severity::Warning, at, "Net {} has more than one wiring order: this one does not count", net.name))
+    }).collect()
+}
+
+/// Sets how the net of the wire `line` (on the page `page`) is wired ([`crate::netlist::order`]): the connection points `order`,
+/// at least three on the net, one after the other or with `star` all from the first; empty: as drawn again. It is kept at a
+/// definition point placed by hand on the net, a new one in the middle of the wire where there is none.
+pub fn set_order(prj: &mut Project, open: &Netlist, page: usize, line: u64, order: Vec<PinKey>, star: bool) -> Result<Option<u64>, String> {
+    let net = open.net_of_wire(line).cloned().ok_or_else(|| tr_fmt!("No wire with id {}", line))?;
+    if !order.is_empty() && crate::netlist::order::joined(prj, &net).len() < 3 {
+        return Err(tr("Only a net of three or more connection points has a wiring order").to_string());
+    }
+    if !order.is_empty() && crate::netlist::order::drawn(prj, open, &net) {
+        return Err(tr("The targets of the net are drawn: its connection symbols say how it is wired").to_string());
+    }
+    let holder = {
+        let index = Index::new(prj, net.wires.iter().map(|w| w.0));
+        let points = crate::wirenum::points_in(prj, &index, &net);
+        points.iter().find(|c| !c.order.is_empty()).or_else(|| points.iter().find(|c| !c.hidden)).map(|c| c.id)
+    };
+    let on: HashSet<(usize, u64)> = net.wires.iter().copied().collect();
+    let held: Vec<(usize, u64)> = on.iter().copied().filter(|&(pi, w)| prj.pages[pi].conn_defs.iter().any(|c| c.line == w && !c.order.is_empty())).collect();
+    for (pi, w) in held {
+        prj.pages[pi].conn_defs.iter_mut().filter(|c| c.line == w).for_each(|c| (c.order, c.star) = (Vec::new(), false));
+    }
+    if order.is_empty() {
+        return Ok(None);
+    }
+    let id = match holder {
+        Some(id) => id,
+        None => {
+            let pos = prj.pages[page].wires.iter().find(|w| w.id == line).ok_or_else(|| tr_fmt!("No wire with id {}", line))?.at_share(0.5);
+            let cd = ConnDef { id: prj.new_id(), ..adopt_on(prj, open, page, line, pos) };
+            let id = cd.id;
+            prj.pages[page].conn_defs.push(cd);
+            id
+        }
+    };
+    let at = prj.pages.iter().enumerate().find_map(|(pi, p)| p.conn_defs.iter().position(|c| c.id == id).map(|i| (pi, i)));
+    if let Some((pi, i)) = at {
+        let c = &mut prj.pages[pi].conn_defs[i];
+        (c.order, c.star) = (order, star);
+    }
+    Ok(Some(id))
+}
+
 /// Pre-planned points whose connection is drawn since ([`crate::netlist::connections`]): the drawn
 /// connection does not read them.
 pub fn drawn_plans(prj: &Project, connections: &[Connection]) -> Vec<Issue> {

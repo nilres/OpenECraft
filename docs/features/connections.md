@@ -49,6 +49,20 @@ A potential and a connection definition point can name a **layer** (*Layer* in t
 `line_layer` of `set_potential` and of the commands of the definition points): the connections are drawn with the line type and line
 weight of the layer, and with its colour where they show no wire colour, on screen, in print and in exports. The point comes before the potential. Hiding the layer, or not printing it, does not hide the connections.
 
+**Wiring order**: in the properties of a wire or of a connection definition point on a net of three or more connection points, *Wiring order* lists
+them in the order they are wired. The arrows move one, *One after the other* wires each to the next, *All from the first* wires every other to the first.
+The order is kept at a connection definition point on the net and counts in the connection list, the wire lists and the
+panel layout; *As drawn* takes it off. Drawn targets win: a net with a T-junction or on a page that uses its drawn wire targets is wired as it is drawn. Connection points that come to the net later follow at the end. It stays with its
+devices when they are renamed, moved or copied; the check of contradicting definition points reports one that names a connection point no longer on the
+net. Command: `set_wiring_order`.
+*Shortest in the panel layout* puts the connection points into the one chain with the shortest wires between the devices as they are placed, led through the
+cable ducts. `order_wiring` does it for every net (`dry_run`: only lists what it would save); a net with a wiring order is left alone unless
+one of its wires is named, and one with drawn targets, jumpers, cables or devices not placed always.
+
+**Several points on one connection** are joined with *Merge the points of the connection* in the properties of one of them, or for the whole project with
+`merge_definition_points` (`dry_run`: only lists them): the point that counts first takes the values only the others give and their descriptions, and the others
+go. The connection keeps its values. A point with a cable core of its own wire stays, and so do points on released pages.
+
 ## Connection classes
 
 **Connection classes** (*Connections › Connection classes*) give wires that are
