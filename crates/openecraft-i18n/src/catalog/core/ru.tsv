@@ -2790,7 +2790,6 @@ Which property of the file fills which property of the project: Set.Name=propert
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Какая ссылка продолжает провод на другом листе: пар ссылок, соединённых по порядку: {}
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Кто утвердил последнее изменение (проверка); {rev.2.approved_by}: предыдущее
 Whole drawing	Весь чертёж
-Width (mm)	Ширина (мм)
 Winding connection	Схема соединения обмоток
 Wire assigned to unknown cable {}	Провод назначен неизвестному кабелю {}
 Wire colour GNYE is reserved for protective conductors ({})	Цвет провода GNYE зарезервирован для защитных проводников ({})
@@ -3379,3 +3378,4 @@ yellow	жёлтый
 {}{} is {} mm off its position (tolerance {} mm)	{}{} смещён на {} мм от своего положения (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ длина принята условно: ни у одного провода разъёма нет длины
 Ø{} has two exceptions	Для Ø{} задано два исключения
+… {} more rows	… ещё строк: {}

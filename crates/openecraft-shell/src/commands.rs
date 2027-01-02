@@ -94,6 +94,7 @@ pub enum Cmd {
     SelectTool,
     // Insert
     SpecialText,
+    ReportTable,
     PathFunctionText,
     LadderRungs,
     WireTool,
@@ -558,6 +559,7 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::AutoConnectSelection
             | Cmd::JoinCollinear
             | Cmd::SpecialText
+            | Cmd::ReportTable
             | Cmd::PathFunctionText
             | Cmd::LadderRungs
             | Cmd::WireTool
@@ -846,6 +848,9 @@ pub static ALL: &[Def] = &[
     d(C::SpecialText, "special_text", tr_const!("Special text"), I::SpecialText)
         .menu()
         .tip(tr_const!("Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn")),
+    d(C::ReportTable, "report_table", tr_const!("Report table"), I::Report)
+        .menu()
+        .tip(tr_const!("Places the table of a report on the page; it follows the project")),
     d(C::PathFunctionText, "path_function_text", tr_const!("Path function text"), I::PathText)
         .tip(tr_const!("Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)")),
     d(C::LadderRungs, "ladder_rungs", tr_const!("Ladder rungs"), I::LadderRungs)

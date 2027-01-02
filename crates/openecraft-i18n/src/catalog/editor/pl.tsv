@@ -1082,6 +1082,7 @@ Embeds the file in the project (replaces the current one)	Osadza plik w projekci
 Emergency	Praca awaryjna
 Emergency lighting	Oświetlenie awaryjne
 Emergency unit	Moduł awaryjny
+Empty: the title of the report	Puste: tytuł raportu
 Enclosure system	System obudów
 Enclosure {} added	Dodano obudowę {}
 Enclosure {} added in room {}	Dodano obudowę {} w pomieszczeniu {}
@@ -2146,6 +2147,7 @@ Only frames no page uses can be deleted	Można usuwać tylko ramki, których nie
 Only in the project	Tylko w projekcie
 Only messages of the current page	Tylko komunikaty bieżącej strony
 Only of the same function category	Tylko z tej samej kategorii funkcji
+Only of this page	Tylko z tej strony
 Only on pages of these types (none ticked: on all)	Tylko na stronach tych typów (żaden nie zaznaczony: na wszystkich)
 Only one option of a group is active	Aktywna jest tylko jedna opcja grupy
 Only parts whose function template provides the device's main function	Tylko artykuły, których szablon funkcji zapewnia funkcję główną urządzenia
@@ -2409,6 +2411,7 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Schematy rozmieszczenia
 Placements: {} of {} checked	Umieszczenia: zaznaczono {} z {}
 Places	Miejsca
+Places the table of a report on the page; it follows the project	Umieszcza tabelę raportu na stronie; podąża za projektem
 Placing symbols	Umieszczanie symboli
 Placing {}	Umieszczanie {}
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Planuj urządzenia na schemacie jednokreskowym, generuj schemat elektryczny i utrzymuj ich synchronizację
@@ -2696,6 +2699,7 @@ Report blocks updated: {} pages	Zaktualizowano bloki raportów: strony: {}
 Report blocks…	Bloki raportów…
 Report designer	Projektant raportów
 Report name (page heading)	Nazwa raportu (nagłówek strony)
+Report table	Tabela raportu
 Report with all harness wires	Raport ze wszystkimi przewodami wiązki
 Representation	Przedstawienie
 Representation type {}	Typ reprezentacji {}
@@ -3288,6 +3292,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Testuj połączenie
 Test joints	Złącza kontrolne
 Text contrast	Kontrast tekstu
+Text height of the rows	Wysokość tekstu wierszy
 Text of the heading or of the sums	Tekst nagłówka lub sum
 Text offset	Przesunięcie tekstu
 Text size	Rozmiar tekstu

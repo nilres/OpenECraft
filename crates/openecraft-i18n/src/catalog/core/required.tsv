@@ -4191,7 +4191,6 @@ While the motor turns one way, the button of the other way does nothing	Solange 
 Who approved a page or the project, and when, is entered by a person: in the properties in the editor	Wer eine Seite oder das Projekt wann genehmigt hat, trägt eine Person ein: in den Eigenschaften im Editor	Qui a approuvé une page ou le projet, et quand, est saisi par une personne : dans les propriétés dans l'éditeur	Quién aprobó una página o el proyecto, y cuándo, lo introduce una persona: en las propiedades en el editor
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Wer die letzte Revision freigegeben hat (Prüfung); {rev.2.approved_by}: die davor	Qui a approuvé la dernière révision (revue) ; {rev.2.approved_by} : la précédente	Quién aprobó la última revisión (revisión); {rev.2.approved_by}: la anterior
 Whole drawing	Ganze Zeichnung	Dessin entier	Dibujo completo
-Width (mm)	Breite (mm)	Largeur (mm)	Ancho (mm)
 Width of the picture in pixels, 100 to 10000 (default: 2000)	Breite des Bilds in Pixeln, 100 bis 10000 (Standard: 2000)	Largeur de l'image en pixels, de 100 à 10000 (par défaut : 2000)	Anchura de la imagen en píxeles, de 100 a 10000 (por defecto: 2000)
 Winding connection	Wicklungsschaltung	Couplage des enroulements	Conexión del devanado
 Window or door contact	Fenster- oder Türkontakt	Contact de fenêtre ou de porte	Contacto de ventana o puerta
@@ -5336,4 +5335,5 @@ yellow	gelb	jaune	amarillo
 Ø{} has two exceptions	Ø{} hat zwei Ausnahmen	Ø{} a deux exceptions	Ø{} tiene dos excepciones
 Δt0.5 (K)	Δt0,5 (K)	Δt0,5 (K)	Δt0,5 (K)
 Δt1.0 (K)	Δt1,0 (K)	Δt1,0 (K)	Δt1,0 (K)
+… {} more rows	… {} weitere Zeilen	… {} autres lignes	… {} filas más
 … {} more rows: Page properties › Continue on following pages	… {} weitere Zeilen: Seiteneigenschaften › Auf Folgeseiten fortsetzen	… {} lignes de plus : Propriétés de la page › Continuer sur les pages suivantes	… {} filas más: Propiedades de la página › Continuar en las páginas siguientes

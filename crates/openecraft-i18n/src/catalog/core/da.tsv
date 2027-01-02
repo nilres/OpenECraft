@@ -2792,7 +2792,6 @@ Which property of the file fills which property of the project: Set.Name=propert
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Hvilken henvisning der fortsætter en ledning på det andet ark: {} par af henvisninger er forbundet i deres rækkefølge
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Hvem der godkendte den seneste revision (gennemgang); {rev.2.approved_by}: den før
 Whole drawing	Hele tegningen
-Width (mm)	Bredde (mm)
 Winding connection	Viklingskobling
 Wire assigned to unknown cable {}	Ledning tildelt ukendt kabel {}
 Wire colour GNYE is reserved for protective conductors ({})	Ledningsfarven GNYE er forbeholdt beskyttelsesledere ({})
@@ -3384,3 +3383,4 @@ yellow	gul
 {}{} is {} mm off its position (tolerance {} mm)	{}{} afviger {} mm fra sin position (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ længde antaget: ingen ledning i stikket har en længde
 Ø{} has two exceptions	Ø{} har to undtagelser
+… {} more rows	… {} rækker mere

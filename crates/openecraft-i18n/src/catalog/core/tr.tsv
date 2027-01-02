@@ -2802,7 +2802,6 @@ Which property of the file fills which property of the project: Set.Name=propert
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Diğer sayfada bir teli hangi referansın sürdürdüğü: {} referans çifti sıralarına göre birleştirildi
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Son revizyonu kim onayladı (inceleme); {rev.2.approved_by}: bir öncekini
 Whole drawing	Tüm çizim
-Width (mm)	Genişlik (mm)
 Winding connection	Sargı bağlantısı
 Wire assigned to unknown cable {}	Tel bilinmeyen bir kabloya atanmış: {}
 Wire colour GNYE is reserved for protective conductors ({})	GNYE tel rengi koruma iletkenlerine ayrılmıştır ({})
@@ -3399,3 +3398,4 @@ yellow	sarı
 {}{} is {} mm off its position (tolerance {} mm)	{}{} konumundan {} mm sapıyor (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ uzunluk varsayıldı: konnektörün hiçbir telinin uzunluğu yok
 Ø{} has two exceptions	Ø{} için iki istisna var
+… {} more rows	… {} satır daha

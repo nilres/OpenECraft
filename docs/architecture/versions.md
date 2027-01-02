@@ -178,6 +178,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The headings of a report form, the subtotals below their rows and the sums carried to the next page (`ReportForm::headings`, `subtotals`, `carry`, F14.5), and the rows of a fixed page that are headings or sums (`PageTable::marks`).
 - The drawings of the headings and the sums of an own drawn form (`FormLayout::headings`, `sums`, roadmap 4.10).
 - The file a labeling scheme writes by its own texts (`Scheme::file` of the marking, F14.11).
+- A report table placed on a drawing page (`TextItem::table`, F14.7); 0.1.8 keeps the field and shows only the title of the table, or nothing.
 - A page can show the report *Cutout legend* (`ReportKind::CutoutLegend`, F26.7); 0.1.8 cannot read it.
 - A page can show the report *Connection tracking* (`ReportKind::ConnectionTracking`, F14.2); 0.1.8 cannot read it.
 - The position numbers of the bill of materials (`Project::bill_numbers`, F13.13).

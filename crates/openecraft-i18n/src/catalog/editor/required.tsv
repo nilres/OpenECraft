@@ -1672,6 +1672,7 @@ Embeds the file in the project (replaces the current one)	Bettet die Datei ins P
 Emergency	Notbetrieb	Secours	Emergencia
 Emergency lighting	Notbeleuchtung	Éclairage de secours	Alumbrado de emergencia
 Emergency unit	Notlichtbaustein	Module de secours	Kit de emergencia
+Empty: the title of the report	Leer: der Titel der Auswertung	Vide : le titre du rapport	Vacío: el título del informe
 Enabled	Aktiviert	Activé	Activado
 Enclosure and face name	Gehäuse und Flächenname	Enveloppe et nom de la face	Envolvente y nombre de la cara
 Enclosure info	Gehäuseangaben	Infos de l'enveloppe	Datos de la envolvente
@@ -3208,6 +3209,7 @@ Only frames no page uses can be deleted	Nur Rahmen, die keine Seite verwendet, s
 Only in the project	Nur im Projekt	Seulement dans le projet	Solo en el proyecto
 Only messages of the current page	Nur Meldungen der aktuellen Seite	Seulement les messages de la page courante	Solo los mensajes de la página actual
 Only of the same function category	Nur der gleichen Funktionskategorie	Seulement de la même catégorie de fonction	Solo de la misma categoría de función
+Only of this page	Nur von dieser Seite	Seulement de cette page	Solo de esta página
 Only on pages of these types (none ticked: on all)	Nur auf Seiten dieser Typen (keiner angehakt: auf allen)	Uniquement sur les pages de ces types (aucun coché : sur toutes)	Solo en páginas de estos tipos (ninguno marcado: en todas)
 Only one option of a group is active	Nur eine Option einer Gruppe ist aktiv	Une seule option d'un groupe est active	Solo una opción de un grupo está activa
 Only parts whose function template provides the device's main function	Nur Artikel, deren Funktionsvorlage die Hauptfunktion des Betriebsmittels bietet	Uniquement les articles dont le modèle de fonction fournit la fonction principale de l'appareil	Solo artículos cuya plantilla de función ofrece la función principal del dispositivo
@@ -3560,6 +3562,7 @@ Placement schemes	Platzierungsschemata	Schémas de placement	Esquemas de colocac
 Placements: {} of {} checked	Platzierungen: {} von {} angehakt	Placements : {} sur {} cochés	Colocaciones: {} de {} marcadas
 Places	Plätze	Emplacements	Posiciones
 Places the devices not placed yet one after the other: a click in the site plan below for each	Platziert die noch nicht platzierten Betriebsmittel nacheinander: ein Klick in den Lageplan unten für jedes	Place les appareils pas encore placés l'un après l'autre : un clic dans le plan de masse ci-dessous pour chacun	Coloca uno tras otro los dispositivos aún no colocados: un clic en el plano de situación de abajo para cada uno
+Places the table of a report on the page; it follows the project	Platziert die Tabelle einer Auswertung auf der Seite; sie folgt dem Projekt	Place le tableau d'un rapport sur la page ; il suit le projet	Coloca la tabla de un informe en la página; sigue al proyecto
 Places the texts of every entry of the list, one row per entry; texts placed already stay where they are	Platziert die Texte jedes Eintrags der Liste, eine Zeile je Eintrag; bereits platzierte Texte bleiben, wo sie sind	Place les textes de chaque entrée de la liste, une ligne par entrée ; les textes déjà placés restent où ils sont	Coloca los textos de cada entrada de la lista, una fila por entrada; los textos ya colocados se quedan donde están
 Placing symbols	Symbole platzieren	Placer des symboles	Colocar símbolos
 Placing {}	Platzieren: {}	Placement de {}	Colocando {}
@@ -4004,6 +4007,7 @@ Report blocks…	Auswertungsblöcke…	Blocs de rapports…	Bloques de informes�
 Report designer	Auswertungsdesigner	Concepteur de rapports	Diseñador de informes
 Report name (page heading)	Name der Auswertung (Seitenüberschrift)	Nom du rapport (titre de la page)	Nombre del informe (título de la página)
 Report page	Berichtsseite	Page de rapport	Página de informe
+Report table	Auswertungstabelle	Tableau de rapport	Tabla de informe
 Report with all harness wires	Bericht mit allen Kabelbaum-Leitungen	Rapport avec tous les fils du faisceau	Informe con todos los hilos del mazo
 Reports, the bill of materials and exports take the prices from the list of this currency; empty: each part in its own. Prices are never converted: a part without a price in this currency is shown with ?.	Auswertungen, die Stückliste und Exporte nehmen die Preise aus der Liste dieser Währung; leer: jeder Artikel in seiner eigenen. Preise werden nie umgerechnet: Ein Artikel ohne Preis in dieser Währung wird mit ? gezeigt.	Les rapports, la nomenclature et les exports prennent les prix de la liste de cette devise ; vide : chaque article dans la sienne. Les prix ne sont jamais convertis : un article sans prix dans cette devise est affiché avec ?.	Los informes, la lista de materiales y las exportaciones toman los precios de la lista de esta moneda; vacío: cada artículo en la suya. Los precios nunca se convierten: un artículo sin precio en esta moneda se muestra con ?.
 Representation	Darstellung	Représentation	Representación
@@ -4868,6 +4872,7 @@ Text height of the device tags on the page (0: by the size of the device)	Texth�
 Text height of the device tags on the page; Automatic: by the size of the device	Texthöhe der Betriebsmittelkennzeichen auf der Seite; Automatisch: nach der Größe des Geräts	Hauteur du texte des repères d'appareil sur la page ; Automatique : selon la taille de l'appareil	Altura del texto de los identificadores de aparato en la página; Automático: según el tamaño del aparato
 Text height of the legend plates under the devices on the page	Texthöhe der Bezeichnungsschilder unter den Geräten auf der Seite	Hauteur du texte des plaques indicatrices sous les appareils sur la page	Altura del texto de las placas de leyenda bajo los aparatos en la página
 Text height of the name above the view on the page; Automatic: made to fit the view	Texthöhe des Namens über der Ansicht auf der Seite; Automatisch: der Ansicht angepasst	Hauteur du texte du nom au-dessus de la vue sur la page ; Automatique : ajustée à la vue	Altura del texto del nombre sobre la vista en la página; Automático: ajustada a la vista
+Text height of the rows	Texthöhe der Zeilen	Hauteur du texte des lignes	Altura del texto de las filas
 Text height on the page; Automatic: the usual one	Texthöhe auf der Seite; Automatisch: die übliche	Hauteur du texte sur la page ; Automatique : l'habituelle	Altura del texto en la página; Automático: la habitual
 Text mode	Textmodus	Mode texte	Modo de texto
 Text mode works in the front view of an enclosure and in the floor plan of a room	Der Textmodus arbeitet in der Frontansicht eines Gehäuses und im Grundriss eines Raums	Le mode texte fonctionne dans la vue de face d’une enveloppe et dans le plan d’une salle	El modo de texto funciona en la vista frontal de una envolvente y en el plano de una sala

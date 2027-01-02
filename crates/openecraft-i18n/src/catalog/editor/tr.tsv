@@ -1125,6 +1125,7 @@ Embeds the file in the project (replaces the current one)	Dosyayı projeye göme
 Emergency	Acil durum
 Emergency lighting	Acil aydınlatma
 Emergency unit	Acil durum ünitesi
+Empty: the title of the report	Boş: raporun başlığı
 Enclosure and face name	Kabin ve yüz adı
 Enclosure info	Pano bilgisi
 Enclosure system	Pano sistemi
@@ -2217,6 +2218,7 @@ Only frames no page uses can be deleted	Yalnızca hiçbir sayfanın kullanmadı�
 Only in the project	Yalnızca projede
 Only messages of the current page	Yalnızca geçerli sayfanın mesajları
 Only of the same function category	Yalnızca aynı işlev kategorisinden
+Only of this page	Yalnızca bu sayfadan
 Only on pages of these types (none ticked: on all)	Yalnızca bu türdeki sayfalarda (hiçbiri işaretli değil: tümünde)
 Only one option of a group is active	Bir grubun yalnızca bir seçeneği etkindir
 Only parts whose function template provides the device's main function	Yalnızca fonksiyon şablonu cihazın ana fonksiyonunu sağlayan parçalar
@@ -2484,6 +2486,7 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Yerleştirme şemaları
 Placements: {} of {} checked	Yerleşimler: {} / {} işaretli
 Places	Yerler
+Places the table of a report on the page; it follows the project	Bir raporun tablosunu sayfaya yerleştirir; projeyi izler
 Placing symbols	Sembolleri yerleştirme
 Placing {}	{} yerleştiriliyor
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Cihazları tek hat şemasında planlayın, şemayı oluşturun ve ikisini senkronize tutun
@@ -2777,6 +2780,7 @@ Report blocks updated: {} pages	Rapor blokları güncellendi: {} sayfa
 Report blocks…	Rapor blokları…
 Report designer	Rapor tasarımcısı
 Report name (page heading)	Rapor adı (sayfa başlığı)
+Report table	Rapor tablosu
 Report with all harness wires	Tüm kablo demeti tellerini içeren rapor
 Representation	Gösterim
 Representation type {}	Gösterim türü {}
@@ -3393,6 +3397,7 @@ Text height of the device tags on the page (0: by the size of the device)	Sayfad
 Text height of the device tags on the page; Automatic: by the size of the device	Cihaz etiketlerinin sayfadaki metin yüksekliği; Otomatik: cihazın boyutuna göre
 Text height of the legend plates under the devices on the page	Cihazların altındaki etiket plakalarının sayfadaki metin yüksekliği
 Text height of the name above the view on the page; Automatic: made to fit the view	Görünümün üstündeki adın sayfadaki metin yüksekliği; Otomatik: görünüme sığdırılır
+Text height of the rows	Satırların metin yüksekliği
 Text height on the page; Automatic: the usual one	Sayfadaki metin yüksekliği; Otomatik: olağan
 Text of the heading or of the sums	Başlığın veya toplamların metni
 Text offset	Metin kaydırması

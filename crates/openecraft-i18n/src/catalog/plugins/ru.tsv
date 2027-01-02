@@ -161,6 +161,7 @@ Changes a door or a window of a room: how it opens (hinged left or right, inward
 Changes a placed symbol; when it moves, connected wire ends follow	Изменяет размещённый символ; при его перемещении подключённые концы проводов следуют за ним
 Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	Изменяет опорный чертёж: имя, связанный файл, размещение (начало координат, масштаб, угол), степень блёклости отображения и то, какие его слои показываются и печатаются
 Changes a region (only the given properties); the devices in it follow	Изменяет область (только указанные свойства); устройства в ней следуют за изменением
+Changes a report table placed on a page (only the given properties)	Изменяет таблицу отчёта на странице (только заданные свойства)
 Changes a routing path: its corner points, height, width, kind, classes, reserve and name; closes it or gives it a set length	Изменяет путь прокладки: его угловые точки, высоту, ширину, вид, классы, резерв и имя; закрывает его или задаёт ему длину
 Changes a segment of the field route network: its nodes, kind, size, classes, length and name; closes it or opens it again	Изменяет участок сети трасс: его узлы, вид, размеры, классы, длину и имя; закрывает его или снова открывает
 Changes a text (only the given properties)	Изменяет текст (только указанные свойства)
@@ -576,6 +577,7 @@ Id of the item it is mounted on, 0 for the face; by default the rail, or for a h
 Id of the panel item (from mounting_list)	Идентификатор элемента компоновки (из mounting_list)
 Id of the path or reservation	ID пути или резервирования
 Id of the region	Id области
+Id of the report table	Идентификатор таблицы отчёта
 Id of the shield (without it the overall shield, else the only one)	ID экрана (без него общий экран, иначе единственный)
 Id of the symbol, wire or cable definition line the text belongs to	Id символа, провода или линии определения кабеля, к которой относится текст
 Id of the text	Идентификатор текста
@@ -973,6 +975,7 @@ No project function definition {}	Нет определения функции �
 No reference drawing {}	Нет опорного чертежа {}
 No region with id {}	Нет области с id {}
 No report definition named {}	Нет определения отчёта с именем {}
+No report table with id {}	Нет таблицы отчёта с идентификатором {}
 No routed item {}	Нет проложенного элемента {}
 No routing path or reservation {}	Нет пути прокладки или резервирования {}
 No routing path {}	Нет пути прокладки {}
@@ -1169,6 +1172,7 @@ Places the line-up of an enclosure in the room (3D view of all enclosures); with
 Places the name and the cross reference of interruption points on a side of the arrow, or by hand at an offset from the insertion point	Размещает имя и перекрёстную ссылку точек разрыва с одной стороны стрелки или вручную со смещением от точки вставки
 Places the project logo on the cover page (mm from the top left corner of the drawing area); without parameters it shows the place	Размещает логотип проекта на титульном листе (мм от левого верхнего угла области чертежа); без параметров показывает место
 Places the properties of a scheme at symbols; without ids it is placed again at all symbols using it	Размещает свойства схемы у символов; без идентификаторов схема заново размещается у всех символов, которые её используют
+Places the table of a report on a drawing page; it follows the project	Размещает таблицу отчёта на странице чертежа; она следует за проектом
 Planned part number	Запланированный номер изделия
 Planned power in kW	Запланированная мощность в kW
 Plans the field cables through the route network: routes, lengths, segment fill, bonding points and problems; optionally takes the cut lengths over	Планирует полевые кабели по сети трасс: маршруты, длины, заполнение участков, уравнивание потенциалов и проблемы; при необходимости принимает длины отрезков
@@ -1315,8 +1319,10 @@ Replaces the drawing of a reference drawing by a new revision given as DXF text:
 Replaces the machine of the same id, which is refused otherwise	Заменяет станок с тем же идентификатором, иначе это отклоняется
 Report blocks and report schemes	Блоки отчётов и схемы отчётов
 Report name as shown by list_reports	Имя отчёта, как показывает list_reports
+Report name from list_reports	Имя отчёта из list_reports
 Report scheme: its filter, sort order and columns	Схема отчёта: её фильтр, порядок сортировки и столбцы
 Report scheme; empty: the form of the report	Схема отчёта; пусто: форма отчёта
+Report scheme; empty: the standard form of the report	Схема отчёта; пусто: стандартная форма отчёта
 Report the form belongs to	Отчёт, к которому относится форма
 Report the scheme belongs to	Отчёт, к которому относится схема
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Отчёт, например terminal_diagram, terminal_lineup, cable_connections (обязателен для нового блока)
@@ -1557,6 +1563,7 @@ Terminal order, levels, jumpers, spare terminals and accessories	Порядок 
 Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition	Текстовое поле, как его называет list_text_fields: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable или cable_definition
 Text height in mm (0: fitted to the page)	Высота текста в мм (0: по размеру листа)
 Text height in mm (default 3.5)	Высота текста в мм (по умолчанию 3.5)
+Text height of the rows in mm (default 2.2)	Высота текста строк в мм (по умолчанию 2.2)
 Text in id, name or order number	Текст в ID, имени или номере для заказа
 Text in the key or name	Текст в ключе или имени
 Text in the line or a translation	Текст в строке или в переводе
@@ -1671,8 +1678,10 @@ The standard; empty takes the pin back	Стандарт; пусто снимае
 The straight line of a crossing: vertical or horizontal (default vertical)	Прямая линия пересечения: vertical или horizontal (по умолчанию vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Символ {} используется листами {}: после этого изменения его не было бы ни в одном стандарте проекта
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Символ {} стандарта {} поставляется с программой: скопируйте его в проект (copy_symbol_to_project), измените копию и скопируйте её в стандарт с as = {}
+The table takes 1 to {} rows	Таблица вмещает от 1 до {} строк
 The text has no ladder rungs: give rungs	У текста нет ступеней лестничной схемы: задайте rungs
 The text height must be at least 0.5 mm	Высота текста должна быть не меньше 0,5 мм
+The text height of the table must be from 1 to 10 mm	Высота текста таблицы должна быть от 1 до 10 мм
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	Текст, введённый в каждое поле ввода представления, по имени поля, например {\"text\": \"K1\"}
 The time of a motion has to be between 0.01 and 3600 s	Время движения должно быть от 0,01 до 3600 s
 The title block {} is used by the pages {}: after this change no standard of the project would have it	Основная надпись {} используется листами {}: после этого изменения её не было бы ни в одном стандарте проекта
@@ -1687,6 +1696,7 @@ The view {} has no group {}	В представлении {} нет группы
 The walls of a room have doors and windows, no cutouts	В стенах помещения двери и окна, а не вырезы
 The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	Вся форма, как её принимает set_report_scheme, с layout для чертёжной; без неё отчёт снова получает встроенную форму
 The width factor must be from 0.1 to 10	Коэффициент ширины должен быть от 0,1 до 10
+The width of the table must be from 20 to 1000 mm	Ширина таблицы должна быть от 20 до 1000 мм
 The wire has no length	У соединения нет длины
 The wire that jumps: vertical or horizontal	Провод, который перескакивает: vertical или horizontal
 The wrap width must not be negative	Ширина переноса не может быть отрицательной
@@ -1701,6 +1711,7 @@ Title block (list_title_blocks); empty = the project default	Основная н
 Title block of the pages with this frame that do not choose one; empty: the project default	Основная надпись листов с этой рамкой, которые не выбирают свою; пусто: надпись проекта по умолчанию
 Title block of the project (list_title_blocks)	Основная надпись проекта (list_title_blocks)
 Title block to start from when it is new (default: Standard)	Основная надпись, с которой начать, если она новая (по умолчанию: Standard)
+Title; empty: the title of the report	Заголовок; пусто: заголовок отчёта
 Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120	Инструменты, например D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120
 Top edge in mm	Верхний край в мм
 Top edge in mm from the top of the title block area	Верхний край в мм от верхней границы области основной надписи
@@ -1836,6 +1847,7 @@ Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; de
 Width of the path in mm (default 50)	Ширина пути в мм (по умолчанию 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Ширина пути в mm, от 500 до 2000 (по умолчанию 1000)
 Width of the row strip in mm (2 to 20); null or equal to strip: as the column strip	Ширина полосы строк в мм (от 2 до 20); null или равно strip: как полоса столбцов
+Width of the table in mm (default 180)	Ширина таблицы в мм (по умолчанию 180)
 Width, depth and height of a room are at least {} mm	Ширина, глубина и высота помещения — не менее {} мм
 Width, height and depth of an enclosure are at least {} mm	Ширина, высота и глубина корпуса — не менее {} мм
 Window: its id as list_lighting shows it	Окно: его id, как его показывает list_lighting

@@ -1082,6 +1082,7 @@ Embeds the file in the project (replaces the current one)	Sluit het bestand in h
 Emergency	Nood
 Emergency lighting	Noodverlichting
 Emergency unit	Noodunit
+Empty: the title of the report	Leeg: de titel van het rapport
 Enclosure system	Behuizingssysteem
 Enclosure {} added	Behuizing {} toegevoegd
 Enclosure {} added in room {}	Behuizing {} toegevoegd in ruimte {}
@@ -2145,6 +2146,7 @@ Only frames no page uses can be deleted	Alleen kaders die door geen enkele pagin
 Only in the project	Alleen in het project
 Only messages of the current page	Alleen meldingen van de huidige pagina
 Only of the same function category	Alleen van dezelfde functiecategorie
+Only of this page	Alleen van deze pagina
 Only on pages of these types (none ticked: on all)	Alleen op pagina's van deze typen (geen aangevinkt: op alle)
 Only one option of a group is active	Slechts één optie van een groep is actief
 Only parts whose function template provides the device's main function	Alleen artikelen waarvan de functiesjabloon de hoofdfunctie van het apparaat biedt
@@ -2408,6 +2410,7 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Plaatsingsschema's
 Placements: {} of {} checked	Plaatsingen: {} van {} aangevinkt
 Places	Plaatsen
+Places the table of a report on the page; it follows the project	Plaatst de tabel van een rapport op de pagina; ze volgt het project
 Placing symbols	Symbolen plaatsen
 Placing {}	{} plaatsen
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Apparaten in het eenlijnschema plannen, het schema genereren en beide synchroon houden
@@ -2695,6 +2698,7 @@ Report blocks updated: {} pages	Rapportblokken bijgewerkt: {} pagina's
 Report blocks…	Rapportblokken…
 Report designer	Rapportontwerper
 Report name (page heading)	Rapportnaam (paginakop)
+Report table	Rapporttabel
 Report with all harness wires	Rapport met alle draden van de kabelboom
 Representation	Weergave
 Representation type {}	Weergavetype {}
@@ -3287,6 +3291,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Verbinding testen
 Test joints	Meetverbindingen
 Text contrast	Tekstcontrast
+Text height of the rows	Teksthoogte van de rijen
 Text of the heading or of the sums	Tekst van de kop of van de sommen
 Text offset	Tekstverschuiving
 Text size	Tekstgrootte

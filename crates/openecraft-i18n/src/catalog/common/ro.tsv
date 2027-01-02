@@ -607,6 +607,8 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Activat
 Only rows containing this text	Doar rândurile care conțin acest text
 Only the boxes this update scheme takes	Numai casetele pe care le ia această schemă de actualizare
+Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	Numai grupurile care corespund acestor modele, de ex. -X* (separate prin virgule); gol: toate
+Only the rows that lead to an item of this page	Numai rândurile care duc la un element al acestei pagini
 Only web and e-mail addresses (http, https, mailto) are links	Doar adresele web și de e-mail (http, https, mailto) sunt linkuri
 Only {} connected	Doar {} conectat
 Open	Deschis
@@ -830,6 +832,7 @@ Roles	Roluri
 Roof	Plafon
 Room	Încăpere
 Room (location, e.g. +ROOM1); without: every room	Încăpere (loc, de ex. +ROOM1); fără: fiecare încăpere
+Room for so many rows; more of them are counted below the table	Loc pentru atâtea rânduri; restul sunt numărate sub tabel
 Rooms	Încăperi
 Round	Rotund
 Route	Traseu
@@ -1090,6 +1093,7 @@ Weight	Greutate
 White	Alb
 Why the message is accepted	De ce este acceptat mesajul
 Width	Lățime
+Width (mm)	Lățime (mm)
 Width and height must be greater than 0	Lățimea și înălțimea trebuie să fie mai mari decât 0
 Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Lățimea punților de fixare care țin piesa unui decupaj frezat în tablă, mm; 0: niciuna
 Window	Fereastră

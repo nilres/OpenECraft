@@ -1082,6 +1082,7 @@ Embeds the file in the project (replaces the current one)	Încorporează fișier
 Emergency	Siguranță
 Emergency lighting	Iluminat de siguranță
 Emergency unit	Modul de siguranță
+Empty: the title of the report	Gol: titlul raportului
 Enclosure system	Sistem de carcase
 Enclosure {} added	Carcasa {} a fost adăugată
 Enclosure {} added in room {}	Carcasa {} a fost adăugată în încăperea {}
@@ -2145,6 +2146,7 @@ Only frames no page uses can be deleted	Pot fi șterse doar chenarele pe care nu
 Only in the project	Numai în proiect
 Only messages of the current page	Numai mesajele paginii curente
 Only of the same function category	Doar din aceeași categorie de funcții
+Only of this page	Numai de pe această pagină
 Only on pages of these types (none ticked: on all)	Doar pe paginile acestor tipuri (niciunul bifat: pe toate)
 Only one option of a group is active	Numai o opțiune a unui grup este activă
 Only parts whose function template provides the device's main function	Doar articolele al căror șablon de funcție oferă funcția principală a dispozitivului
@@ -2408,6 +2410,7 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Scheme de plasare
 Placements: {} of {} checked	Amplasări: {} din {} bifate
 Places	Locuri
+Places the table of a report on the page; it follows the project	Plasează tabelul unui raport pe pagină; urmărește proiectul
 Placing symbols	Plasarea simbolurilor
 Placing {}	Se plasează {}
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Planificați dispozitivele în schema monofilară, generați schema multifilară și mențineți-le sincronizate
@@ -2695,6 +2698,7 @@ Report blocks updated: {} pages	Blocuri de raport actualizate: {} pagini
 Report blocks…	Blocuri de raport…
 Report designer	Designer de rapoarte
 Report name (page heading)	Numele raportului (titlul paginii)
+Report table	Tabel de raport
 Report with all harness wires	Raport cu toate conductoarele cablajului
 Representation	Reprezentare
 Representation type {}	Tip de reprezentare {}
@@ -3287,6 +3291,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Testare conexiune
 Test joints	Piese de separație
 Text contrast	Contrastul textului
+Text height of the rows	Înălțimea textului rândurilor
 Text of the heading or of the sums	Textul titlului sau al sumelor
 Text offset	Decalaj text
 Text size	Dimensiune text

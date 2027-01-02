@@ -1600,6 +1600,7 @@ Embeds the file in the project (replaces the current one)	Upottaa tiedoston proj
 Emergency	Hätä
 Emergency lighting	Turvavalaistus
 Emergency unit	Turvayksikkö
+Empty: the title of the report	Tyhjä: raportin otsikko
 Enabled	Käytössä
 Enclosure system	Kotelojärjestelmä
 Enclosure {} added	Kotelo {} lisätty
@@ -3080,6 +3081,7 @@ Only frames no page uses can be deleted	Vain kehykset, joita mikään sivu ei k�
 Only in the project	Vain projektissa
 Only messages of the current page	Vain nykyisen sivun ilmoitukset
 Only of the same function category	Vain samasta toimintoluokasta
+Only of this page	Vain tältä sivulta
 Only on pages of these types (none ticked: on all)	Vain näiden tyyppien sivuilla (ei valintaa: kaikilla)
 Only one option of a group is active	Vain yksi ryhmän vaihtoehto on aktiivinen
 Only parts whose function template provides the device's main function	Vain osat, joiden toimintomalli tarjoaa laitteen päätoiminnon
@@ -3424,6 +3426,7 @@ Placement schemes	Sijoitteluskeemat
 Placements: {} of {} checked	Sijoitukset: {}/{} valittu
 Places	Paikat
 Places the devices not placed yet one after the other: a click in the site plan below for each	Sijoittaa vielä sijoittamattomat laitteet yksi kerrallaan: yksi napsautus alla olevaan asemapiirrokseen kullekin
+Places the table of a report on the page; it follows the project	Sijoittaa raportin taulukon sivulle; se seuraa projektia
 Places the texts of every entry of the list, one row per entry; texts placed already stay where they are	Sijoittaa luettelon jokaisen tietueen tekstit, yhden rivin tietuetta kohden; jo sijoitetut tekstit pysyvät paikoillaan
 Placing symbols	Symbolien sijoittaminen
 Placing {}	Sijoitetaan {}
@@ -3859,6 +3862,7 @@ Report blocks…	Raporttilohkot…
 Report designer	Raporttisuunnittelija
 Report name (page heading)	Raportin nimi (sivun otsikko)
 Report page	Raporttisivu
+Report table	Raporttitaulukko
 Report with all harness wires	Raportti kaikista johtosarjan johdoista
 Reports, the bill of materials and exports take the prices from the list of this currency; empty: each part in its own. Prices are never converted: a part without a price in this currency is shown with ?.	Raportit, osaluettelo ja viennit ottavat hinnat tämän valuutan luettelosta; tyhjä: kukin osa omassaan. Hintoja ei koskaan muunneta: osa, jolla ei ole hintaa tässä valuutassa, näytetään merkillä ?.
 Representation	Esitystapa
@@ -4688,6 +4692,7 @@ Test joints	Mittausliitokset
 Test program	Testaa ohjelma
 Text box	Tekstikehys
 Text contrast	Tekstin kontrasti
+Text height of the rows	Rivien tekstin korkeus
 Text mode	Tekstitila
 Text mode works in the front view of an enclosure and in the floor plan of a room	Tekstitila toimii kotelon etunäkymässä ja tilan pohjapiirroksessa
 Text mode: click a symbol or a wire to frame its texts, click a text to drag, turn or format it · Ctrl+click adds · Tab steps through the texts · Esc or {} ends text mode	Tekstitila: napsauta symbolia tai johdinta kehystääksesi sen tekstit, napsauta tekstiä vetääksesi, kääntääksesi tai muotoillaksesi sitä · Ctrl+napsautus lisää · Tab käy tekstit läpi · Esc tai {} lopettaa tekstitilan

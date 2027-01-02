@@ -4144,6 +4144,10 @@ pub struct TextItem {
     /// number.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub rungs: Option<frame::Rungs>,
+    /// A report table drawn live in place of the text, which is its title; `width` is that of the table (0:
+    /// [`report_blocks::PlacedReport::WIDTH`]) and `size` the text height of its rows.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub table: Option<Box<report_blocks::PlacedReport>>,
     /// Fields this version does not know, kept as they were read.
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,
@@ -4172,6 +4176,7 @@ impl Default for TextItem {
             path_function: false,
             languages: PropLanguages::Source,
             rungs: None,
+            table: None,
             extra: Default::default(),
         }
     }

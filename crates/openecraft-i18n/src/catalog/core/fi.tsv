@@ -4158,7 +4158,6 @@ While the motor turns one way, the button of the other way does nothing	Moottori
 Who approved a page or the project, and when, is entered by a person: in the properties in the editor	Henkilö kirjaa, kuka hyväksyi sivun tai projektin ja milloin: editorin ominaisuuksissa
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Kuka hyväksyi viimeisimmän revision (tarkastus); {rev.2.approved_by}: sitä edellisen
 Whole drawing	Koko piirustus
-Width (mm)	Leveys (mm)
 Width of the picture in pixels, 100 to 10000 (default: 2000)	Kuvan leveys pikseleinä, 100–10000 (oletus: 2000)
 Winding connection	Käämityksen kytkentä
 Window or door contact	Ikkuna- tai ovikosketin
@@ -5295,4 +5294,5 @@ yellow	keltainen
 Ø{} has two exceptions	Halkaisijalla Ø{} on kaksi poikkeusta
 Δt0.5 (K)	Δt0,5 (K)
 Δt1.0 (K)	Δt1,0 (K)
+… {} more rows	… {} riviä lisää
 … {} more rows: Page properties › Continue on following pages	… {} riviä lisää: Sivun ominaisuudet › Jatka seuraaville sivuille

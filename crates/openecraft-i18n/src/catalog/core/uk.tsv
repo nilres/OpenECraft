@@ -2789,7 +2789,6 @@ Which property of the file fills which property of the project: Set.Name=propert
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Яке посилання продовжує провід на іншому аркуші: пар посилань, з'єднаних за порядком: {}
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Хто затвердив останню зміну (перевірка); {rev.2.approved_by}: попередню
 Whole drawing	Усе креслення
-Width (mm)	Ширина (мм)
 Winding connection	Схема з’єднання обмоток
 Wire assigned to unknown cable {}	Провід призначено невідомому кабелю {}
 Wire colour GNYE is reserved for protective conductors ({})	Колір проводу GNYE зарезервовано для захисних провідників ({})
@@ -3378,3 +3377,4 @@ yellow	жовтий
 {}{} is {} mm off its position (tolerance {} mm)	{}{} відхиляється від своєї позиції на {} мм (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ довжину прийнято: жоден провід роз’єму не має довжини
 Ø{} has two exceptions	Для Ø{} задано два винятки
+… {} more rows	… ще рядків: {}

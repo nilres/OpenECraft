@@ -146,6 +146,11 @@ and the columns of the report by their header, as in the first row: `{report} {f
 at `=A1+CAB1`; a tag without a structure stays at that of the block. The command is
 `set_report_block` with `description`, `own_structure` and `numbering`.
 
+**Report table on a drawing page**: *Insert › Report table* places the table of any report on a schematic, overview or
+other drawing page. It follows the project, takes a report scheme and a group filter, and can be limited to the rows
+that lead to an item of its page. It has a fixed area with room for a number of rows; what has no room is counted below
+the table. It is moved, copied and deleted like a text. The commands are `add_report_table` and `update_report_table`.
+
 **Out of date and frozen**: a report block keeps a hash of the report its pages were
 generated from. When the report has changed since, the block is shown as *Out of date* in
 the pane and `out_of_date` in `list_report_blocks` and `list_report_tree`, until it is

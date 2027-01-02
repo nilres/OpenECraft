@@ -1082,6 +1082,7 @@ Embeds the file in the project (replaces the current one)	Bäddar in filen i pro
 Emergency	Nöddrift
 Emergency lighting	Nödbelysning
 Emergency unit	Nödljusenhet
+Empty: the title of the report	Tomt: rapportens titel
 Enclosure system	Kapslingssystem
 Enclosure {} added	Kapsling {} tillagd
 Enclosure {} added in room {}	Kapsling {} tillagd i rum {}
@@ -2145,6 +2146,7 @@ Only frames no page uses can be deleted	Endast ramar som ingen sida använder ka
 Only in the project	Endast i projektet
 Only messages of the current page	Endast meddelanden för den aktuella sidan
 Only of the same function category	Endast av samma funktionskategori
+Only of this page	Endast från denna sida
 Only on pages of these types (none ticked: on all)	Endast på sidor av dessa typer (ingen markerad: på alla)
 Only one option of a group is active	Bara ett alternativ i en grupp är aktivt
 Only parts whose function template provides the device's main function	Endast artiklar vars funktionsmall tillhandahåller apparatens huvudfunktion
@@ -2408,6 +2410,7 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Placeringsscheman
 Placements: {} of {} checked	Placeringar: {} av {} markerade
 Places	Platser
+Places the table of a report on the page; it follows the project	Placerar tabellen för en rapport på sidan; den följer projektet
 Placing symbols	Placera symboler
 Placing {}	Placerar {}
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Planera apparater i enlinjeschemat, generera kretsschemat och håll båda synkroniserade
@@ -2695,6 +2698,7 @@ Report blocks updated: {} pages	Rapportblock uppdaterade: {} sidor
 Report blocks…	Rapportblock…
 Report designer	Rapportdesigner
 Report name (page heading)	Rapportnamn (sidrubrik)
+Report table	Rapporttabell
 Report with all harness wires	Rapport med alla kabelstamsledningar
 Representation	Framställning
 Representation type {}	Representationstyp {}
@@ -3287,6 +3291,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Testa anslutning
 Test joints	Provklämmor
 Text contrast	Textkontrast
+Text height of the rows	Radernas texthöjd
 Text of the heading or of the sums	Text för rubriken eller summorna
 Text offset	Textförskjutning
 Text size	Textstorlek

@@ -161,6 +161,7 @@ Changes a door or a window of a room: how it opens (hinged left or right, inward
 Changes a placed symbol; when it moves, connected wire ends follow	Módosít egy elhelyezett szimbólumot; ha elmozdul, a csatlakozó vezetékvégek követik
 Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	Módosít egy referenciarajzot: nevét, kapcsolt fájlját, elhelyezését (eredet, lépték, szög), mennyire halvány a rajzolása, és hogy mely rétegei jelennek meg és nyomtatódnak
 Changes a region (only the given properties); the devices in it follow	Módosít egy tartományt (csak a megadott tulajdonságokat); a benne lévő készülékek követik
+Changes a report table placed on a page (only the given properties)	Módosít egy oldalra helyezett kimutatástáblázatot (csak a megadott tulajdonságokat)
 Changes a routing path: its corner points, height, width, kind, classes, reserve and name; closes it or gives it a set length	Módosít egy fektetési utat: sarokpontjait, magasságát, szélességét, fajtáját, osztályait, tartalékát és nevét; lezárja vagy hosszt ad meg neki
 Changes a segment of the field route network: its nodes, kind, size, classes, length and name; closes it or opens it again	Módosítja a terepi nyomvonalhálózat egy szakaszát: csomópontjait, fajtáját, méretét, osztályait, hosszát és nevét; lezárja vagy újra megnyitja
 Changes a text (only the given properties)	Módosít egy szöveget (csak a megadott tulajdonságokat)
@@ -576,6 +577,7 @@ Id of the item it is mounted on, 0 for the face; by default the rail, or for a h
 Id of the panel item (from mounting_list)	Az elrendezési elem azonosítója (a mounting_list alapján)
 Id of the path or reservation	Az út vagy foglalás azonosítója
 Id of the region	A tartomány azonosítója
+Id of the report table	A kimutatástáblázat azonosítója
 Id of the shield (without it the overall shield, else the only one)	Az árnyékolás azonosítója (nélküle a teljes árnyékolás, különben az egyetlen)
 Id of the symbol, wire or cable definition line the text belongs to	Annak a szimbólumnak, vezetéknek vagy kábeldefiníciós vonalnak az azonosítója, amelyhez a szöveg tartozik
 Id of the text	A szöveg azonosítója
@@ -973,6 +975,7 @@ No project function definition {}	Nincs ilyen projektfunkció-definíció: {}
 No reference drawing {}	Nincs {} referenciarajz
 No region with id {}	Nincs tartomány ezzel az azonosítóval: {}
 No report definition named {}	Nincs {} nevű kimutatásdefiníció
+No report table with id {}	Nincs {} azonosítójú kimutatástáblázat
 No routed item {}	Nincs {} fektetett elem
 No routing path or reservation {}	Nincs {} fektetési út vagy foglalás
 No routing path {}	Nincs {} fektetési út
@@ -1169,6 +1172,7 @@ Places the line-up of an enclosure in the room (3D view of all enclosures); with
 Places the name and the cross reference of interruption points on a side of the arrow, or by hand at an offset from the insertion point	Elhelyezi a megszakítási pontok nevét és kereszthivatkozását a nyíl egyik oldalán vagy kézzel a beszúrási ponttól mért eltolással
 Places the project logo on the cover page (mm from the top left corner of the drawing area); without parameters it shows the place	A projekt logóját a fedlapra helyezi (mm a rajzterület bal felső sarkától); paraméter nélkül megmutatja a helyét
 Places the properties of a scheme at symbols; without ids it is placed again at all symbols using it	Egy séma tulajdonságait helyezi el szimbólumokon; azonosítók nélkül újra elhelyezi minden azt használó szimbólumon
+Places the table of a report on a drawing page; it follows the project	Egy kimutatás táblázatát helyezi egy rajzoldalra; követi a projektet
 Planned part number	Tervezett cikkszám
 Planned power in kW	Tervezett teljesítmény kW-ban
 Plans the field cables through the route network: routes, lengths, segment fill, bonding points and problems; optionally takes the cut lengths over	Megtervezi a terepi kábeleket a nyomvonalhálózaton át: útvonalak, hosszak, szakaszok telítettsége, potenciálkiegyenlítési pontok és problémák; igény szerint átveszi a vágási hosszakat
@@ -1315,8 +1319,10 @@ Replaces the drawing of a reference drawing by a new revision given as DXF text:
 Replaces the machine of the same id, which is refused otherwise	Lecseréli az azonos azonosítójú gépet, ami egyébként elutasításra kerül
 Report blocks and report schemes	Kimutatásblokkok és kimutatássémák
 Report name as shown by list_reports	A kimutatás neve, ahogy a list_reports megjeleníti
+Report name from list_reports	A kimutatás neve a list_reports listából
 Report scheme: its filter, sort order and columns	Kimutatásséma: annak szűrője, rendezése és oszlopai
 Report scheme; empty: the form of the report	Kimutatásséma; üres: a kimutatás űrlapja
+Report scheme; empty: the standard form of the report	Kimutatásséma; üres: a kimutatás szabványos űrlapja
 Report the form belongs to	A kimutatás, amelyhez az űrlap tartozik
 Report the scheme belongs to	A kimutatás, amelyhez a séma tartozik
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Kimutatás, pl. terminal_diagram, terminal_lineup, cable_connections (új blokkhoz kötelező)
@@ -1557,6 +1563,7 @@ Terminal order, levels, jumpers, spare terminals and accessories	Sorkapocssorren
 Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition	Szövegmező, ahogyan a list_text_fields megnevezi: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable vagy cable_definition
 Text height in mm (0: fitted to the page)	Szövegmagasság mm-ben (0: az oldalhoz igazítva)
 Text height in mm (default 3.5)	Szövegmagasság mm-ben (alapértelmezés: 3.5)
+Text height of the rows in mm (default 2.2)	A sorok szövegmagassága mm-ben (alapértelmezés 2.2)
 Text in id, name or order number	Szöveg az azonosítóban, a névben vagy a rendelési számban
 Text in the key or name	Szöveg a kulcsban vagy a névben
 Text in the line or a translation	Szöveg a sorban vagy egy fordításban
@@ -1671,8 +1678,10 @@ The standard; empty takes the pin back	A szabvány; üres esetén megszűnik a r
 The straight line of a crossing: vertical or horizontal (default vertical)	A kereszteződés egyenes vonala: vertical vagy horizontal (alapértelmezés vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	A(z) {} szimbólumot a(z) {} oldalak használják: e módosítás után a projekt egyik szabványában sem lenne meg
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	A(z) {} szimbólum a(z) {} szabványban a programmal érkezik: másolja a projektbe (copy_symbol_to_project), módosítsa a másolatot, és másolja azt a szabványba ezzel: as = {}
+The table takes 1 to {} rows	A táblázat 1 és {} közötti sort fogad
 The text has no ladder rungs: give rungs	A szövegnek nincsenek létrafokai: adja meg a rungs értékét
 The text height must be at least 0.5 mm	A szövegmagasságnak legalább 0,5 mm-nek kell lennie
+The text height of the table must be from 1 to 10 mm	A táblázat szövegmagassága 1 és 10 mm közötti lehet
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	A nézet egyes beviteleibe írt szöveg a bevitel neve szerint, pl. {\"text\": \"K1\"}
 The time of a motion has to be between 0.01 and 3600 s	A mozgás ideje 0,01 és 3600 s között legyen
 The title block {} is used by the pages {}: after this change no standard of the project would have it	A(z) {} szövegmezőt a(z) {} oldalak használják: e módosítás után a projekt egyik szabványában sem lenne meg
@@ -1687,6 +1696,7 @@ The view {} has no group {}	A(z) {} nézetnek nincs {} csoportja
 The walls of a room have doors and windows, no cutouts	A helyiség falain ajtók és ablakok vannak, nem kivágások
 The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	A teljes űrlap, ahogy a set_report_scheme veszi, rajzolthoz layout megadásával; nélküle a kimutatás visszakapja a beépített űrlapját
 The width factor must be from 0.1 to 10	A szélességi tényező 0,1 és 10 között legyen
+The width of the table must be from 20 to 1000 mm	A táblázat szélessége 20 és 1000 mm közötti lehet
 The wire has no length	A kapcsolatnak nincs hossza
 The wire that jumps: vertical or horizontal	Az átugró vezeték: vertical vagy horizontal
 The wrap width must not be negative	A tördelési szélesség nem lehet negatív
@@ -1701,6 +1711,7 @@ Title block (list_title_blocks); empty = the project default	Szövegmező (list_
 Title block of the pages with this frame that do not choose one; empty: the project default	Az e kerettel rendelkező, saját szövegmezőt nem választó oldalak szövegmezője; üres: a projekt alapértelmezése
 Title block of the project (list_title_blocks)	A projekt szövegmezője (list_title_blocks)
 Title block to start from when it is new (default: Standard)	Szövegmező, amelyből új esetén kiindul (alapértelmezés: Standard)
+Title; empty: the title of the report	Cím; üres: a kimutatás címe
 Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120	Szerszámok, pl. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120
 Top edge in mm	Felső szél mm-ben
 Top edge in mm from the top of the title block area	Felső szél mm-ben a szövegmező területének tetejétől
@@ -1836,6 +1847,7 @@ Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; de
 Width of the path in mm (default 50)	Az út szélessége mm-ben (alapértelmezés: 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Az útvonal szélessége mm-ben, 500–2000 (alapérték 1000)
 Width of the row strip in mm (2 to 20); null or equal to strip: as the column strip	A sorsáv szélessége mm-ben (2–20); null vagy strip értékével egyenlő: mint az oszlopsáv
+Width of the table in mm (default 180)	A táblázat szélessége mm-ben (alapértelmezés 180)
 Width, depth and height of a room are at least {} mm	A helyiség szélessége, mélysége és magassága legalább {} mm
 Width, height and depth of an enclosure are at least {} mm	A szekrény szélessége, magassága és mélysége legalább {} mm
 Window: its id as list_lighting shows it	Ablak: azonosítója, ahogy a list_lighting mutatja

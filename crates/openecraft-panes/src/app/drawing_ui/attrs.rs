@@ -108,6 +108,13 @@ fn visit_geometry(s: &mut Shape, on: &On<'_>, f: &mut dyn FnMut(&mut Attr)) {
 /// number) is none: it is edited for one object alone.
 pub fn visit(object: &mut Object, on: &On<'_>, f: &mut dyn FnMut(&mut Attr)) {
     match object {
+        // The report, its title and its width are the table's own ([`super::placed_report_properties`]).
+        Object::Text(t) if t.table.is_some() => {
+            t.pos = t.pos + point(Spot::Position, t.pos, on, f);
+            field!(f, TextSize, t.size);
+            field!(f, Background, t.background);
+            field!(f, Layer, t.layer);
+        }
         Object::Text(t) => {
             t.pos = t.pos + point(Spot::Position, t.pos, on, f);
             field!(f, Text, t.text);
@@ -275,7 +282,7 @@ pub fn kinds(prj: &Project, pg: &Page, selection: &BTreeSet<u64>) -> BTreeMap<St
     };
     pg.symbols.iter().filter(|s| selection.contains(&s.id)).for_each(|s| add(symbol_kind(prj, s), s.id));
     pg.wires.iter().for_each(|w| add(tr("Wire"), w.id));
-    pg.texts.iter().for_each(|t| add(tr("Text"), t.id));
+    pg.texts.iter().for_each(|t| add(if t.table.is_some() { tr("Report table") } else { tr("Text") }, t.id));
     if let Some(g) = pg.graphics_ready() {
         g.shapes().iter().for_each(|s| add(shape_title(s), s.id));
         g.dimensions().iter().for_each(|d| add(tr("Dimension"), d.id));

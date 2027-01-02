@@ -1054,6 +1054,7 @@ Embeds the file in the project (replaces the current one)	将文件嵌入项目�
 Emergency	应急
 Emergency lighting	应急照明
 Emergency unit	应急装置
+Empty: the title of the report	空：报表标题
 Enclosure system	机柜系统
 Enclosure {} added	已添加机柜 {}
 Enclosure {} added in room {}	已在房间 {1} 中添加机柜 {0}
@@ -2080,6 +2081,7 @@ Only devices on the current page	仅限当前页上的设备
 Only frames no page uses can be deleted	只能删除没有页使用的图框
 Only in the project	仅在项目中
 Only messages of the current page	仅限当前页的消息
+Only of this page	仅本页
 Only on pages of these types (none ticked: on all)	仅在这些类型的页上（未勾选 = 所有页）
 Only one option of a group is active	一个组中只能激活一个选项
 Only parts whose function template provides the device's main function	仅限功能模板提供设备主功能的部件
@@ -2336,6 +2338,7 @@ Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {ro
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	占位符: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement schemes	放置方案
 Places	位置数
+Places the table of a report on the page; it follows the project	将报表的表格放置在页面上；随项目更新
 Placing symbols	放置符号
 Placing {}	正在放置 {}
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	在单线图中规划设备，生成原理图并保持两者同步
@@ -2610,6 +2613,7 @@ Report blocks updated: {} pages	已更新报表块：{} 页
 Report blocks…	报表块…
 Report designer	报表设计器
 Report name (page heading)	报表名称（页标题）
+Report table	报表表格
 Report with all harness wires	包含所有线束导线的报表
 Representation	表示方式
 Representation type {}	表示类型 {}
@@ -3185,6 +3189,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	测试连接
 Test joints	测试接头
 Text contrast	文字对比度
+Text height of the rows	行的文字高度
 Text of the heading or of the sums	标题或总和的文本
 Text offset	文本偏移
 Text size	文本大小

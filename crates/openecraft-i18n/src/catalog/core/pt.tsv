@@ -2797,7 +2797,6 @@ Which property of the file fills which property of the project: Set.Name=propert
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Qual referência continua um fio na outra folha: {} pares de referências foram unidos pela ordem
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Quem aprovou a última revisão (revisão); {rev.2.approved_by}: a anterior
 Whole drawing	Desenho inteiro
-Width (mm)	Largura (mm)
 Winding connection	Ligação do enrolamento
 Wire assigned to unknown cable {}	Fio atribuído a cabo desconhecido {}
 Wire colour GNYE is reserved for protective conductors ({})	A cor de fio GNYE é reservada para condutores de proteção ({})
@@ -3389,3 +3388,4 @@ yellow	amarelo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} está deslocado {} mm de sua posição (tolerância {} mm)
 ~ length assumed: no wire of the connector has a length	~ comprimento presumido: nenhum fio do conector tem comprimento
 Ø{} has two exceptions	Ø{} tem duas exceções
+… {} more rows	… mais {} linhas

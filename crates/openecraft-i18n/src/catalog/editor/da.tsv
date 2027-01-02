@@ -1082,6 +1082,7 @@ Embeds the file in the project (replaces the current one)	Integrerer filen i pro
 Emergency	Nød
 Emergency lighting	Nødbelysning
 Emergency unit	Nødlysmodul
+Empty: the title of the report	Tom: rapportens titel
 Enclosure system	Kapslingssystem
 Enclosure {} added	Kapsling {} tilføjet
 Enclosure {} added in room {}	Kapsling {} tilføjet i rum {}
@@ -2145,6 +2146,7 @@ Only frames no page uses can be deleted	Kun rammer, som ingen side bruger, kan s
 Only in the project	Kun i projektet
 Only messages of the current page	Kun meddelelser for den aktuelle side
 Only of the same function category	Kun af samme funktionskategori
+Only of this page	Kun fra denne side
 Only on pages of these types (none ticked: on all)	Kun på sider af disse typer (ingen markeret: på alle)
 Only one option of a group is active	Kun én option i en gruppe er aktiv
 Only parts whose function template provides the device's main function	Kun artikler, hvis funktionsskabelon leverer enhedens hovedfunktion
@@ -2408,6 +2410,7 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Placeringsskemaer
 Placements: {} of {} checked	Placeringer: {} af {} markeret
 Places	Pladser
+Places the table of a report on the page; it follows the project	Placerer tabellen for en rapport på siden; den følger projektet
 Placing symbols	Placering af symboler
 Placing {}	Placerer {}
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Planlæg enheder i enstregsdiagrammet, generer diagrammet, og hold begge synkroniseret
@@ -2695,6 +2698,7 @@ Report blocks updated: {} pages	Rapportblokke opdateret: {} sider
 Report blocks…	Rapportblokke…
 Report designer	Rapportdesigner
 Report name (page heading)	Rapportnavn (sideoverskrift)
+Report table	Rapporttabel
 Report with all harness wires	Rapport med alle ledninger i ledningsnettet
 Representation	Fremstilling
 Representation type {}	Repræsentationstype {}
@@ -3287,6 +3291,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Test forbindelse
 Test joints	Målesamlinger
 Text contrast	Tekstkontrast
+Text height of the rows	Rækkernes teksthøjde
 Text of the heading or of the sums	Tekst for overskriften eller summerne
 Text offset	Tekstforskydning
 Text size	Tekststørrelse

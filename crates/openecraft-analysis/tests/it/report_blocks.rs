@@ -966,3 +966,55 @@ fn a_drawn_form_without_these_drawings_has_plain_rows() {
         assert!(t.rows.iter().all(|r| r.len() == t.keys.len()));
     }
 }
+
+/// A device list placed on the first schematic page of the demo.
+fn with_placed_list(this_page: bool, rows: usize) -> (Project, usize) {
+    use openecraft_core::report_blocks::PlacedReport;
+    let mut prj = demo_project();
+    let page = prj.pages.iter().position(|p| p.kind == PageKind::Schematic && !p.symbols.is_empty()).unwrap();
+    let id = prj.new_id();
+    let table = PlacedReport { report: ReportKind::DeviceList.into(), this_page, rows, ..Default::default() };
+    prj.pages[page].texts.push(openecraft_core::model::TextItem { id, pos: openecraft_core::geom::p(20.0, 20.0), size: 2.2, table: Some(Box::new(table)), ..Default::default() });
+    (prj, page)
+}
+
+fn placed(prj: &Project, page: usize) -> openecraft_core::report_blocks::PageTable {
+    let t = prj.pages[page].texts.iter().find_map(|t| t.table.as_deref()).unwrap();
+    openecraft_core::report_blocks::placed_table(prj, &openecraft_analysis::builtin_analysis(prj), page, t).unwrap()
+}
+
+#[test]
+fn a_placed_report_table_follows_the_project_and_counts_what_has_no_room() {
+    let (mut prj, page) = with_placed_list(false, 200);
+    let all = placed(&prj, page).rows.len();
+    prj.devices.entry("-K901".into()).or_default().description = "Spare".into();
+    let mut like = prj.pages[page].symbols.iter().find(|s| s.tag.starts_with("-K")).unwrap().clone();
+    (like.id, like.tag) = (prj.new_id(), "-K901".into());
+    prj.pages[page].symbols.push(like);
+    assert_eq!(placed(&prj, page).rows.len(), all + 1);
+
+    let (prj, page) = with_placed_list(false, 2);
+    let t = placed(&prj, page);
+    assert_eq!((t.rows.len(), t.more), (2, all - 2));
+}
+
+#[test]
+fn a_placed_report_table_can_show_only_its_page() {
+    let (prj, page) = with_placed_list(true, 200);
+    let t = placed(&prj, page);
+    let all = with_placed_list(false, 200);
+    assert!(!t.rows.is_empty() && t.rows.len() < placed(&all.0, all.1).rows.len());
+    assert!(t.targets.iter().all(|to| to.is_some_and(|(p, _)| p == page)));
+}
+
+#[test]
+fn a_placed_report_table_is_drawn_on_its_page_with_its_own_title() {
+    let (mut prj, page) = with_placed_list(false, 3);
+    let plain = openecraft_analysis::page_svg(&prj, page);
+    assert!(plain.contains("more rows"), "what has no room is told");
+    prj.pages[page].texts.last_mut().unwrap().text = "Devices of {page}".into();
+    let named = openecraft_analysis::page_svg(&prj, page);
+    assert!(named.contains(&format!("Devices of {}", prj.pages[page].name)), "placeholders of the title are filled in");
+    prj.pages[page].texts.last_mut().unwrap().table.as_mut().unwrap().report = openecraft_core::model::ReportId::new("no_such_report");
+    assert!(openecraft_analysis::page_svg(&prj, page).contains("no_such_report"), "a missing report says so");
+}

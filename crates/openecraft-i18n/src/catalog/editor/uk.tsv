@@ -1081,6 +1081,7 @@ Embeds the file in the project (replaces the current one)	Вбудовує фа�
 Emergency	Аварійний режим
 Emergency lighting	Аварійне освітлення
 Emergency unit	Аварійний модуль
+Empty: the title of the report	Порожньо: назва звіту
 Enclosure system	Система корпусів
 Enclosure {} added	Корпус {} додано
 Enclosure {} added in room {}	Корпус {} додано до приміщення {}
@@ -2144,6 +2145,7 @@ Only frames no page uses can be deleted	Видаляти можна лише р�
 Only in the project	Лише в проєкті
 Only messages of the current page	Лише повідомлення поточної сторінки
 Only of the same function category	Лише тієї самої категорії функцій
+Only of this page	Лише з цієї сторінки
 Only on pages of these types (none ticked: on all)	Лише на сторінках цих типів (нічого не позначено: на всіх)
 Only one option of a group is active	У групі активна лише одна опція
 Only parts whose function template provides the device's main function	Лише вироби, шаблон функцій яких надає головну функцію пристрою
@@ -2407,6 +2409,7 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Схеми розміщення
 Placements: {} of {} checked	Розміщення: позначено {} з {}
 Places	Місця
+Places the table of a report on the page; it follows the project	Розміщує таблицю звіту на сторінці; вона йде за проєктом
 Placing symbols	Розміщення символів
 Placing {}	Розміщення {}
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Планувати пристрої в однолінійній схемі, генерувати схему й синхронізувати їх
@@ -2694,6 +2697,7 @@ Report blocks updated: {} pages	Блоки звітів оновлено: сто
 Report blocks…	Блоки звітів…
 Report designer	Конструктор звітів
 Report name (page heading)	Назва звіту (заголовок сторінки)
+Report table	Таблиця звіту
 Report with all harness wires	Звіт з усіма проводами джгута
 Representation	Зображення
 Representation type {}	Тип подання {}
@@ -3286,6 +3290,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Перевірити підключення
 Test joints	Контрольні з'єднання
 Text contrast	Контраст тексту
+Text height of the rows	Висота тексту рядків
 Text of the heading or of the sums	Текст заголовка або сум
 Text offset	Зміщення тексту
 Text size	Розмір тексту

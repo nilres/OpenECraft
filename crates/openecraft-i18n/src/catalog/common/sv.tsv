@@ -607,6 +607,8 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	På
 Only rows containing this text	Endast rader som innehåller den här texten
 Only the boxes this update scheme takes	Endast de rutor som detta uppdateringsschema tar
+Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	Endast grupper som matchar dessa mönster, t.ex. -X* (åtskilda med komma); tomt: alla
+Only the rows that lead to an item of this page	Endast raderna som leder till ett objekt på denna sida
 Only web and e-mail addresses (http, https, mailto) are links	Endast webb- och e-postadresser (http, https, mailto) är länkar
 Only {} connected	Endast {} ansluten
 Open	Öppen
@@ -830,6 +832,7 @@ Roles	Roller
 Roof	Tak
 Room	Rum
 Room (location, e.g. +ROOM1); without: every room	Rum (plats, t.ex. +ROOM1); utan: alla rum
+Room for so many rows; more of them are counted below the table	Plats för så många rader; fler räknas under tabellen
 Rooms	Rum
 Round	Rund
 Route	Dra runt
@@ -1090,6 +1093,7 @@ Weight	Vikt
 White	Vit
 Why the message is accepted	Varför meddelandet godkänns
 Width	Bredd
+Width (mm)	Bredd (mm)
 Width and height must be greater than 0	Bredd och höjd måste vara större än 0
 Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Bredd på hållflikarna som håller biten i ett fräst urtag kvar i plåten, mm; 0: inga
 Window	Fönster

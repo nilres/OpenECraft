@@ -1056,6 +1056,7 @@ Embeds the file in the project (replaces the current one)	ファイルをプロ�
 Emergency	非常用
 Emergency lighting	非常用照明
 Emergency unit	非常用ユニット
+Empty: the title of the report	空: レポートのタイトル
 Enclosure system	エンクロージャーシステム
 Enclosure {} added	エンクロージャー {} を追加しました
 Enclosure {} added in room {}	部屋 {1} にエンクロージャー {0} を追加しました
@@ -2084,6 +2085,7 @@ Only devices on the current page	現在のページのデバイスのみ
 Only frames no page uses can be deleted	削除できるのはどのページでも使用されていない図枠のみです
 Only in the project	プロジェクトのみ
 Only messages of the current page	現在のページのメッセージのみ
+Only of this page	このページのみ
 Only on pages of these types (none ticked: on all)	これらの種類のページのみ（未選択 = すべて）
 Only one option of a group is active	グループで有効なオプションは 1 つだけです
 Only parts whose function template provides the device's main function	機能テンプレートがデバイスの主機能を提供する部品のみ
@@ -2341,6 +2343,7 @@ Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {ro
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	プレースホルダー: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Placement schemes	配置スキーム
 Places	位置数
+Places the table of a report on the page; it follows the project	レポートの表をページに配置します。プロジェクトに追従します
 Placing symbols	シンボルの配置
 Placing {}	{} を配置中
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	単線結線図でデバイスを計画し、回路図を生成して両方を同期します
@@ -2615,6 +2618,7 @@ Report blocks updated: {} pages	レポートブロックを更新しました: {
 Report blocks…	レポートブロック…
 Report designer	レポートデザイナー
 Report name (page heading)	レポート名 (ページ見出し)
+Report table	レポート表
 Report with all harness wires	すべてのハーネス電線を含むレポート
 Representation	表示
 Representation type {}	表現タイプ {}
@@ -3191,6 +3195,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	接続をテスト
 Test joints	試験用接続端子
 Text contrast	文字のコントラスト
+Text height of the rows	行の文字高さ
 Text of the heading or of the sums	見出しまたは合計のテキスト
 Text offset	テキストのオフセット
 Text size	テキストサイズ

@@ -607,6 +607,8 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Zapnuto
 Only rows containing this text	Jen řádky s tímto textem
 Only the boxes this update scheme takes	Pouze rámečky, které bere toto schéma aktualizace
+Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	Jen skupiny odpovídající těmto vzorům, např. -X* (oddělené čárkami); prázdné: všechny
+Only the rows that lead to an item of this page	Jen řádky vedoucí k položce této stránky
 Only web and e-mail addresses (http, https, mailto) are links	Odkazy jsou pouze webové a e-mailové adresy (http, https, mailto)
 Only {} connected	Připojeno jen {}
 Open	Otevřené
@@ -830,6 +832,7 @@ Roles	Role
 Roof	Střecha
 Room	Místnost
 Room (location, e.g. +ROOM1); without: every room	Místnost (umístění, např. +ROOM1); bez zadání: každá místnost
+Room for so many rows; more of them are counted below the table	Místo pro tolik řádků; další se počítají pod tabulkou
 Rooms	Místnosti
 Round	Kruhový
 Route	Vést
@@ -1090,6 +1093,7 @@ Weight	Hmotnost
 White	Bílá
 Why the message is accepted	Proč je hlášení přijato
 Width	Šířka
+Width (mm)	Šířka (mm)
 Width and height must be greater than 0	Šířka a výška musí být větší než 0
 Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Šířka přídržných můstků, které drží kus frézovaného výřezu v plechu, mm; 0: žádné
 Window	Okno

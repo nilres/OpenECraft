@@ -2655,7 +2655,6 @@ Which property of the file fills which property of the project: Set.Name=propert
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	另一页上哪个引用接续导线：{} 对引用已按顺序连接
 Who approved the last revision (review); {rev.2.approved_by}: the one before	最新修订的批准者（审阅）；{rev.2.approved_by}：再前一次
 Whole drawing	整个图纸
-Width (mm)	宽度 (mm)
 Winding connection	绕组接法
 Wire assigned to unknown cable {}	导线分配给了未知电缆 {}
 Wire colour GNYE is reserved for protective conductors ({})	导线颜色 GNYE 专用于保护导体（{}）
@@ -3222,3 +3221,4 @@ yellow	黄色
 {}{} is {} mm off its position (tolerance {} mm)	{}{} 偏离其位置 {} mm（公差 {} mm）
 ~ length assumed: no wire of the connector has a length	~ 假定长度：该连接器的导线均无长度
 Ø{} has two exceptions	Ø{} 有两个例外
+… {} more rows	… 另有 {} 行

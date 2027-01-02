@@ -1350,7 +1350,7 @@ fn mm(v: f64) -> String {
 
 /// The position `x` / `y` as given (mm) on the paper of the page, snapped as the editor does: to
 /// the grid size the page keeps and its invisible grid lines; to 4 mm where it keeps none.
-fn on_page(prj: &Project, page: usize, x: f64, y: f64) -> Result<P, String> {
+pub(super) fn on_page(prj: &Project, page: usize, x: f64, y: f64) -> Result<P, String> {
     let q = on_paper(prj, page, x, y)?;
     let pg = &prj.pages[page];
     Ok(pg.own_grid().map_or_else(|| q.snap(GRID), |grid| SnapLines::of_page(prj, pg, grid).snap(q, grid)))
@@ -1391,7 +1391,7 @@ fn on_paper(prj: &Project, page: usize, x: f64, y: f64) -> Result<P, String> {
 }
 
 /// A number parameter as sent (not rounded to `f32`).
-fn num(a: &Args, name: &str) -> Option<f64> {
+pub(super) fn num(a: &Args, name: &str) -> Option<f64> {
     a.value(name).and_then(Value::as_f64)
 }
 

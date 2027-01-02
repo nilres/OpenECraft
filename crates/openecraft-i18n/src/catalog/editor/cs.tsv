@@ -1082,6 +1082,7 @@ Embeds the file in the project (replaces the current one)	Vloží soubor do proj
 Emergency	Nouzový provoz
 Emergency lighting	Nouzové osvětlení
 Emergency unit	Nouzový modul
+Empty: the title of the report	Prázdné: název výkazu
 Enclosure system	Systém skříní
 Enclosure {} added	Skříň {} přidána
 Enclosure {} added in room {}	Skříň {} přidána do místnosti {}
@@ -2145,6 +2146,7 @@ Only frames no page uses can be deleted	Odstranit lze jen rámečky, které nepo
 Only in the project	Jen v projektu
 Only messages of the current page	Pouze hlášení aktuální stránky
 Only of the same function category	Pouze ze stejné kategorie funkcí
+Only of this page	Jen z této stránky
 Only on pages of these types (none ticked: on all)	Jen na stránkách těchto typů (nic nezaškrtnuto: na všech)
 Only one option of a group is active	Aktivní je jen jedna volba skupiny
 Only parts whose function template provides the device's main function	Jen artikly, jejichž šablona funkce poskytuje hlavní funkci přístroje
@@ -2408,6 +2410,7 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Schémata umístění
 Placements: {} of {} checked	Umístění: zaškrtnuto {} z {}
 Places	Místa
+Places the table of a report on the page; it follows the project	Umístí tabulku výkazu na stránku; sleduje projekt
 Placing symbols	Umístění symbolů
 Placing {}	Umísťování {}
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Plánovat přístroje v jednopólovém schématu, generovat schéma zapojení a udržovat obě synchronizovaná
@@ -2695,6 +2698,7 @@ Report blocks updated: {} pages	Bloky výkazů aktualizovány: stránky: {}
 Report blocks…	Bloky výkazů…
 Report designer	Návrhář výkazů
 Report name (page heading)	Název výkazu (nadpis stránky)
+Report table	Tabulka výkazu
 Report with all harness wires	Výkaz se všemi vodiči kabelového svazku
 Representation	Zobrazení
 Representation type {}	Typ zobrazení {}
@@ -3287,6 +3291,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Otestovat připojení
 Test joints	Zkušební svorky
 Text contrast	Kontrast textu
+Text height of the rows	Výška textu řádků
 Text of the heading or of the sums	Text nadpisu nebo součtů
 Text offset	Posun textu
 Text size	Velikost textu

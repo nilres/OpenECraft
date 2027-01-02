@@ -144,6 +144,13 @@ ihrer Gruppe* legt den Klemmenplan von `=A1+CAB1-X1` nach `=A1+CAB1`; ein Kennze
 Struktur bleibt bei der des Blocks. Der Befehl ist `set_report_block` mit `description`,
 `own_structure` und `numbering`.
 
+**Berichtstabelle auf einer Zeichnungsseite**: *Einfügen › Auswertungstabelle* platziert die Tabelle eines beliebigen
+Berichts auf einer Stromlaufplan-, Übersichts- oder anderen Zeichnungsseite. Sie folgt dem Projekt, nimmt ein
+Auswertungsschema und einen Gruppenfilter und lässt sich auf die Zeilen beschränken, die zu einem Objekt ihrer Seite
+führen. Sie hat eine feste Fläche mit Platz für eine Anzahl Zeilen; was keinen Platz hat, wird unter der Tabelle
+gezählt. Sie wird wie ein Text verschoben, kopiert und gelöscht. Die Befehle sind `add_report_table` und
+`update_report_table`.
+
 **Berichtsblöcke nach Strukturebene**: Funktion (`=`) und Ort (`+`), die ein
 Berichtsblock seinen Seiten gibt, stellen ihn in die Struktur. `list_report_tree` listet
 die Blöcke als Baum nach diesen Ebenen (zuerst die Funktionsebenen, `=A1` über `=A1.P2`,

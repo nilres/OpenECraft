@@ -141,6 +141,12 @@ structure de leur groupe* place le plan de bornes de `=A1+CAB1-X1` en `=A1+CAB1`
 sans structure reste à celle du bloc. La commande est `set_report_block` avec
 `description`, `own_structure` et `numbering`.
 
+**Tableau de rapport sur une page de dessin** : *Insertion › Tableau de rapport* place le tableau de n'importe quel
+rapport sur une page de schéma, d'aperçu ou une autre page de dessin. Il suit le projet, accepte un schéma de rapport et
+un filtre de groupes, et peut être limité aux lignes qui mènent à un élément de sa page. Il a une surface fixe pour un
+nombre de lignes ; celles qui n'ont pas de place sont comptées sous le tableau. Il se déplace, se copie et se supprime
+comme un texte. Les commandes sont `add_report_table` et `update_report_table`.
+
 **Blocs de rapports par niveau de structure** : la fonction (`=`) et l'emplacement (`+`)
 qu'un bloc de rapports donne à ses pages le placent dans la structure. `list_report_tree`
 liste les blocs en arbre par ces niveaux (d'abord les niveaux de fonction, `=A1` au-dessus

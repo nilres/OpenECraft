@@ -1081,6 +1081,7 @@ Embeds the file in the project (replaces the current one)	Встраивает �
 Emergency	Аварийное
 Emergency lighting	Аварийное освещение
 Emergency unit	Аварийный блок
+Empty: the title of the report	Пусто: заголовок отчёта
 Enclosure system	Система корпусов
 Enclosure {} added	Корпус {} добавлен
 Enclosure {} added in room {}	Корпус {} добавлен в помещение {}
@@ -2144,6 +2145,7 @@ Only frames no page uses can be deleted	Удалять можно только �
 Only in the project	Только в проекте
 Only messages of the current page	Только сообщения текущего листа
 Only of the same function category	Только той же категории функций
+Only of this page	Только с этой страницы
 Only on pages of these types (none ticked: on all)	Только на листах этих типов (ничего не отмечено: на всех)
 Only one option of a group is active	В группе активна только одна опция
 Only parts whose function template provides the device's main function	Только изделия, шаблон функций которых предоставляет главную функцию устройства
@@ -2407,6 +2409,7 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Схемы размещения
 Placements: {} of {} checked	Размещения: отмечено {} из {}
 Places	Места
+Places the table of a report on the page; it follows the project	Размещает таблицу отчёта на странице; она следует за проектом
 Placing symbols	Размещение символов
 Placing {}	Размещение {}
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Планирование устройств на однолинейной схеме, создание схемы и их синхронизация
@@ -2694,6 +2697,7 @@ Report blocks updated: {} pages	Блоки отчётов обновлены: л
 Report blocks…	Блоки отчётов…
 Report designer	Конструктор отчётов
 Report name (page heading)	Имя отчёта (заголовок листа)
+Report table	Таблица отчёта
 Report with all harness wires	Отчёт со всеми проводами жгута
 Representation	Изображение
 Representation type {}	Тип представления {}
@@ -3286,6 +3290,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Проверить подключение
 Test joints	Контрольные соединения
 Text contrast	Контраст текста
+Text height of the rows	Высота текста строк
 Text of the heading or of the sums	Текст заголовка или сумм
 Text offset	Смещение текста
 Text size	Размер текста

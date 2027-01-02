@@ -1082,6 +1082,7 @@ Embeds the file in the project (replaces the current one)	Incorpora o arquivo ao
 Emergency	Emergência
 Emergency lighting	Iluminação de emergência
 Emergency unit	Unidade de emergência
+Empty: the title of the report	Vazio: o título do relatório
 Enclosure system	Sistema de gabinete
 Enclosure {} added	Gabinete {} adicionado
 Enclosure {} added in room {}	Gabinete {} adicionado na sala {}
@@ -2145,6 +2146,7 @@ Only frames no page uses can be deleted	Somente molduras que nenhuma página usa
 Only in the project	Somente no projeto
 Only messages of the current page	Somente mensagens da página atual
 Only of the same function category	Somente da mesma categoria de função
+Only of this page	Apenas desta página
 Only on pages of these types (none ticked: on all)	Somente em páginas destes tipos (nenhum marcado: em todas)
 Only one option of a group is active	Só uma opção de um grupo está ativa
 Only parts whose function template provides the device's main function	Apenas peças cujo modelo de função oferece a função principal do dispositivo
@@ -2408,6 +2410,7 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement schemes	Esquemas de posicionamento
 Placements: {} of {} checked	Colocações: {} de {} marcadas
 Places	Posições
+Places the table of a report on the page; it follows the project	Coloca a tabela de um relatório na página; acompanha o projeto
 Placing symbols	Posicionar símbolos
 Placing {}	Posicionando {}
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Planeje dispositivos no diagrama unifilar, gere o esquema elétrico e mantenha ambos sincronizados
@@ -2695,6 +2698,7 @@ Report blocks updated: {} pages	Blocos de relatório atualizados: {} páginas
 Report blocks…	Blocos de relatório…
 Report designer	Designer de relatórios
 Report name (page heading)	Nome do relatório (título da página)
+Report table	Tabela de relatório
 Report with all harness wires	Relatório com todos os fios do chicote
 Representation	Representação
 Representation type {}	Tipo de representação {}
@@ -3287,6 +3291,7 @@ Terms separated by ';': key=value (equal), key~text (contains) or text found any
 Test connection	Testar conexão
 Test joints	Conexões de medição
 Text contrast	Contraste do texto
+Text height of the rows	Altura do texto das linhas
 Text of the heading or of the sums	Texto do cabeçalho ou das somas
 Text offset	Deslocamento do texto
 Text size	Tamanho do texto

@@ -599,6 +599,8 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	オン
 Only rows containing this text	このテキストを含む行のみ
 Only the boxes this update scheme takes	この更新スキームの対象となるボックスのみ
+Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	これらのパターンに一致するグループのみ、例: -X*（コンマ区切り）。空: すべて
+Only the rows that lead to an item of this page	このページの項目につながる行のみ
 Only web and e-mail addresses (http, https, mailto) are links	リンクにできるのは Web アドレスとメールアドレス（http、https、mailto）だけです
 Only {} connected	{} のみ接続済み
 Open	未完了
@@ -820,6 +822,7 @@ Roles	ロール
 Roof	天板
 Room	部屋
 Room (location, e.g. +ROOM1); without: every room	部屋(ロケーション、例: +ROOM1)。省略時: すべての部屋
+Room for so many rows; more of them are counted below the table	この行数分の領域。残りは表の下に件数を表示
 Rooms	部屋
 Round	円形
 Route	ルート
@@ -1075,6 +1078,7 @@ Weight	重量
 White	白
 Why the message is accepted	メッセージを承認する理由
 Width	幅
+Width (mm)	幅 (mm)
 Width and height must be greater than 0	幅と高さは 0 より大きくなければなりません
 Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	フライス加工した切り欠きの部品を板に保持するタブの幅 (mm)、0: なし
 Wire	電線

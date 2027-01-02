@@ -161,6 +161,7 @@ Changes a door or a window of a room: how it opens (hinged left or right, inward
 Changes a placed symbol; when it moves, connected wire ends follow	Ændrer et placeret symbol; når det flyttes, følger tilsluttede ledningsender med
 Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	Ændrer en referencetegning: navn, tilknyttet fil, placering (oprindelse, skala, vinkel), hvor svagt den tegnes og hvilke af dens lag der vises og udskrives
 Changes a region (only the given properties); the devices in it follow	Ændrer et område (kun de angivne egenskaber); enhederne i det følger med
+Changes a report table placed on a page (only the given properties)	Ændrer en rapporttabel placeret på en side (kun de angivne egenskaber)
 Changes a routing path: its corner points, height, width, kind, classes, reserve and name; closes it or gives it a set length	Ændrer en føringsvej: dens hjørnepunkter, højde, bredde, art, klasser, reserve og navn; spærrer den eller giver den en angivet længde
 Changes a segment of the field route network: its nodes, kind, size, classes, length and name; closes it or opens it again	Ændrer et afsnit i føringsnettet: dets knuder, art, mål, klasser, længde og navn; spærrer det eller åbner det igen
 Changes a text (only the given properties)	Ændrer en tekst (kun de angivne egenskaber)
@@ -577,6 +578,7 @@ Id of the item it is mounted on, 0 for the face; by default the rail, or for a h
 Id of the panel item (from mounting_list)	Layoutelementets id (fra mounting_list)
 Id of the path or reservation	Id for vejen eller reservationen
 Id of the region	Områdets id
+Id of the report table	Rapporttabellens ID
 Id of the shield (without it the overall shield, else the only one)	Skærmens ID (uden det den samlede skærm, ellers den eneste)
 Id of the symbol, wire or cable definition line the text belongs to	Id for symbolet, ledningen eller kabeldefinitionslinjen, som teksten hører til
 Id of the text	Tekstens id
@@ -974,6 +976,7 @@ No project function definition {}	Ingen funktionsdefinition {} i projektet
 No reference drawing {}	Ingen referencetegning {}
 No region with id {}	Intet område med id {}
 No report definition named {}	Ingen rapportdefinition med navnet {}
+No report table with id {}	Ingen rapporttabel med ID {}
 No routed item {}	Intet ført element {}
 No routing path or reservation {}	Ingen føringsvej eller reservation {}
 No routing path {}	Ingen føringsvej {}
@@ -1170,6 +1173,7 @@ Places the line-up of an enclosure in the room (3D view of all enclosures); with
 Places the name and the cross reference of interruption points on a side of the arrow, or by hand at an offset from the insertion point	Placerer navnet og krydshenvisningen for afbrydelsespunkter på en side af pilen eller manuelt med en forskydning fra indsætningspunktet
 Places the project logo on the cover page (mm from the top left corner of the drawing area); without parameters it shows the place	Placerer projektets logo på forsiden (mm fra tegneområdets øverste venstre hjørne); uden parametre vises pladsen
 Places the properties of a scheme at symbols; without ids it is placed again at all symbols using it	Placerer et skemas egenskaber ved symboler; uden id'er placeres det igen ved alle symboler, der bruger det
+Places the table of a report on a drawing page; it follows the project	Placerer tabellen for en rapport på en tegningsside; den følger projektet
 Planned part number	Planlagt artikelnummer
 Planned power in kW	Planlagt effekt i kW
 Plans the field cables through the route network: routes, lengths, segment fill, bonding points and problems; optionally takes the cut lengths over	Planlægger feltkablerne gennem føringsnettet: veje, længder, afsnittenes fyldning, udligningspunkter og problemer; overtager eventuelt afkortningslængderne
@@ -1316,8 +1320,10 @@ Replaces the drawing of a reference drawing by a new revision given as DXF text:
 Replaces the machine of the same id, which is refused otherwise	Erstatter maskinen med samme id, hvilket ellers afvises
 Report blocks and report schemes	Rapportblokke og rapportskemaer
 Report name as shown by list_reports	Rapportnavn som vist af list_reports
+Report name from list_reports	Rapportens navn fra list_reports
 Report scheme: its filter, sort order and columns	Rapportskema: dets filter, sorteringsrækkefølge og kolonner
 Report scheme; empty: the form of the report	Rapportskema; tom: rapportens formular
+Report scheme; empty: the standard form of the report	Rapportskema; tom: rapportens standardformular
 Report the form belongs to	Rapport, som formularen hører til
 Report the scheme belongs to	Rapport, som skemaet hører til
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Rapport, f.eks. terminal_diagram, terminal_lineup, cable_connections (påkrævet for en ny blok)
@@ -1558,6 +1564,7 @@ Terminal order, levels, jumpers, spare terminals and accessories	Klemmerækkefø
 Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition	Tekstfelt, som list_text_fields benævner det: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable eller cable_definition
 Text height in mm (0: fitted to the page)	Teksthøjde i mm (0: tilpasset siden)
 Text height in mm (default 3.5)	Teksthøjde i mm (standard 3.5)
+Text height of the rows in mm (default 2.2)	Rækkernes teksthøjde i mm (standard 2.2)
 Text in id, name or order number	Tekst i id, navn eller bestillingsnummer
 Text in the key or name	Tekst i nøglen eller navnet
 Text in the line or a translation	Tekst i linjen eller en oversættelse
@@ -1672,8 +1679,10 @@ The standard; empty takes the pin back	Standarden; tom fjerner fastgørelsen
 The straight line of a crossing: vertical or horizontal (default vertical)	En krydsnings lige linje: vertical eller horizontal (standard vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	Symbolet {} bruges af siderne {}: efter denne ændring ville ingen standard i projektet have det
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Symbolet {} i standarden {} følger med programmet: kopiér det til projektet (copy_symbol_to_project), ændr kopien, og kopiér den til standarden med as = {}
+The table takes 1 to {} rows	Tabellen rummer 1 til {} rækker
 The text has no ladder rungs: give rungs	Teksten har ingen stigetrin: angiv rungs
 The text height must be at least 0.5 mm	Teksthøjden skal være mindst 0,5 mm
+The text height of the table must be from 1 to 10 mm	Tabellens teksthøjde skal være 1 til 10 mm
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	Teksten skrevet i hvert input i visningen, efter dets navn, f.eks. {\"text\": \"K1\"}
 The time of a motion has to be between 0.01 and 3600 s	Tiden for en bevægelse skal være mellem 0,01 og 3600 s
 The title block {} is used by the pages {}: after this change no standard of the project would have it	Tegningshovedet {} bruges af siderne {}: efter denne ændring ville ingen standard i projektet have det
@@ -1688,6 +1697,7 @@ The view {} has no group {}	Visningen {} har ingen gruppe {}
 The walls of a room have doors and windows, no cutouts	Et rums vægge har døre og vinduer, ingen udskæringer
 The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	Hele formularen, som set_report_scheme tager den, med layout for en tegnet; uden den får rapporten sin indbyggede formular igen
 The width factor must be from 0.1 to 10	Breddefaktoren skal være fra 0,1 til 10
+The width of the table must be from 20 to 1000 mm	Tabellens bredde skal være 20 til 1000 mm
 The wire has no length	Forbindelsen har ingen længde
 The wire that jumps: vertical or horizontal	Ledningen, der springer: vertical eller horizontal
 The wrap width must not be negative	Ombrydningsbredden må ikke være negativ
@@ -1702,6 +1712,7 @@ Title block (list_title_blocks); empty = the project default	Tegningshoved (list
 Title block of the pages with this frame that do not choose one; empty: the project default	Tegningshoved for sider med denne ramme, der ikke vælger et; tom: projektets standard
 Title block of the project (list_title_blocks)	Tegningshoved i projektet (list_title_blocks)
 Title block to start from when it is new (default: Standard)	Tegningshoved at tage udgangspunkt i, når det er nyt (standard: Standard)
+Title; empty: the title of the report	Titel; tom: rapportens titel
 Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120	Værktøjer, f.eks. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120
 Top edge in mm	Øverste kant i mm
 Top edge in mm from the top of the title block area	Øverste kant i mm fra tegningshovedets top
@@ -1837,6 +1848,7 @@ Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; de
 Width of the path in mm (default 50)	Vejens bredde i mm (standard 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Vejens bredde i mm, 500 til 2000 (standard 1000)
 Width of the row strip in mm (2 to 20); null or equal to strip: as the column strip	Bredde på rækkelisten i mm (2 til 20); null eller lig med strip: som kolonnelisten
+Width of the table in mm (default 180)	Tabellens bredde i mm (standard 180)
 Width, depth and height of a room are at least {} mm	Bredde, dybde og højde for et rum er mindst {} mm
 Width, height and depth of an enclosure are at least {} mm	Bredde, højde og dybde for en kapsling er mindst {} mm
 Window: its id as list_lighting shows it	Vindue: dets id, som list_lighting viser det

@@ -142,6 +142,12 @@ estructura de su grupo* coloca el esquema de bornes de `=A1+CAB1-X1` en `=A1+CAB
 identificador sin estructura se queda en la del bloque. El comando es `set_report_block` con
 `description`, `own_structure` y `numbering`.
 
+**Tabla de informe en una página de dibujo**: *Insertar › Tabla de informe* coloca la tabla de cualquier informe en una
+página de esquema, de vista general u otra página de dibujo. Sigue al proyecto, admite un esquema de informe y un filtro
+de grupos, y se puede limitar a las filas que llevan a un elemento de su página. Tiene un área fija con espacio para un
+número de filas; las que no caben se cuentan debajo de la tabla. Se mueve, se copia y se elimina como un texto. Los
+comandos son `add_report_table` y `update_report_table`.
+
 **Bloques de informes por nivel de estructura**: la función (`=`) y la ubicación (`+`)
 que un bloque de informes da a sus páginas lo sitúan en la estructura.
 `list_report_tree` lista los bloques como árbol por estos niveles (primero los niveles

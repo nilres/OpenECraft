@@ -157,6 +157,7 @@ Changes a door or a window of a room: how it opens (hinged left or right, inward
 Changes a placed symbol; when it moves, connected wire ends follow	更改已放置的符号；移动符号时，所连接的导线端会跟随移动
 Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	更改参考图纸：名称、关联文件、放置（原点、比例、角度）、绘制的淡化程度，以及显示和打印哪些图层
 Changes a region (only the given properties); the devices in it follow	更改区域（仅更改给出的属性）；其中的设备随之更新
+Changes a report table placed on a page (only the given properties)	更改放置在页面上的报表表格（仅给定的属性）
 Changes a routing path: its corner points, height, width, kind, classes, reserve and name; closes it or gives it a set length	更改布线路径：角点、高度、宽度、种类、类别、预留和名称；关闭它或为其设定长度
 Changes a segment of the field route network: its nodes, kind, size, classes, length and name; closes it or opens it again	更改布线网络的布线段：节点、种类、尺寸、类别、长度和名称；关闭或重新打开它
 Changes a text (only the given properties)	更改文本（仅更改给定的属性）
@@ -571,6 +572,7 @@ Id of the item it is mounted on, 0 for the face; by default the rail, or for a h
 Id of the panel item (from mounting_list)	布局元件的 ID（来自 mounting_list）
 Id of the path or reservation	路径或预留的 ID
 Id of the region	区域的 id
+Id of the report table	报表表格的 ID
 Id of the shield (without it the overall shield, else the only one)	屏蔽的 ID (未指定时为总屏蔽, 否则为仅有的屏蔽)
 Id of the symbol, wire or cable definition line the text belongs to	文本所属的符号、导线或电缆定义线的 ID
 Id of the text	文本的 ID
@@ -958,6 +960,7 @@ No project function definition {}	项目功能定义 {} 不存在
 No reference drawing {}	没有参考图纸 {}
 No region with id {}	没有 id 为 {} 的区域
 No report definition named {}	没有名为 {} 的报表定义
+No report table with id {}	没有 ID 为 {} 的报表表格
 No routed item {}	没有已布线的元素 {}
 No routing path or reservation {}	没有布线路径或预留 {}
 No routing path {}	没有布线路径 {}
@@ -1153,6 +1156,7 @@ Places the line-up of an enclosure in the room (3D view of all enclosures); with
 Places the name and the cross reference of interruption points on a side of the arrow, or by hand at an offset from the insertion point	将中断点的名称和交叉引用放置在符号的一侧，或手动放置在相对于插入点的偏移处
 Places the project logo on the cover page (mm from the top left corner of the drawing area); without parameters it shows the place	将项目标志放在封面上（从绘图区域左上角起的毫米数）；无参数时显示位置
 Places the properties of a scheme at symbols; without ids it is placed again at all symbols using it	将方案的属性放置到符号处；未指定 ID 时，在所有使用它的符号处重新放置
+Places the table of a report on a drawing page; it follows the project	将报表的表格放置在图纸页上；随项目更新
 Planned part number	规划的部件编号
 Planned power in kW	规划功率，单位 kW
 Plans the field cables through the route network: routes, lengths, segment fill, bonding points and problems; optionally takes the cut lengths over	通过布线网络规划现场电缆：路径、长度、布线段填充率、联结点和问题；可选择采用下料长度
@@ -1297,8 +1301,10 @@ Replaces the drawing of a reference drawing by a new revision given as DXF text:
 Replaces the machine of the same id, which is refused otherwise	替换具有相同 ID 的机器，否则会被拒绝
 Report blocks and report schemes	报表块和报表方案
 Report name as shown by list_reports	list_reports 显示的报表名称
+Report name from list_reports	list_reports 中的报表名称
 Report scheme: its filter, sort order and columns	报表方案：其筛选、排序顺序和列
 Report scheme; empty: the form of the report	报表方案；空：报表的表单
+Report scheme; empty: the standard form of the report	报表方案；空：报表的标准表单
 Report the form belongs to	表单所属的报表
 Report the scheme belongs to	方案所属的报表
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	报表，例如 terminal_diagram、terminal_lineup、cable_connections（新块必需）
@@ -1538,6 +1544,7 @@ Terminal order, levels, jumpers, spare terminals and accessories	端子顺序、
 Text field as list_text_fields names it: tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition	list_text_fields 给出的文本字段名称：tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable 或 cable_definition
 Text height in mm (0: fitted to the page)	文字高度（毫米）（0：适应页面）
 Text height in mm (default 3.5)	文本高度 (mm)（默认 3.5）
+Text height of the rows in mm (default 2.2)	行的文字高度，mm（默认 2.2）
 Text in id, name or order number	ID、名称或订货号中的文本
 Text in the key or name	键或名称中的文本
 Text in the line or a translation	行或翻译中的文本
@@ -1646,8 +1653,10 @@ The standard; empty takes the pin back	标准；留空则取消固定
 The straight line of a crossing: vertical or horizontal (default vertical)	交叉的直线：vertical 或 horizontal（默认 vertical）
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	符号 {} 被页 {} 使用：此更改后项目的标准中将不再有它
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	符号 {}（标准 {}）随程序提供：请将其复制到项目中 (copy_symbol_to_project)，更改副本，然后用 as = {} 将其复制到标准中
+The table takes 1 to {} rows	表格可容纳 1 至 {} 行
 The text has no ladder rungs: give rungs	文本没有梯形图梯级：请给出 rungs
 The text height must be at least 0.5 mm	文字高度必须至少为 0.5 mm
+The text height of the table must be from 1 to 10 mm	表格文字高度必须为 1 至 10 mm
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	在视图的每个输入中输入的文本，按输入名称，例如 {\"text\": \"K1\"}
 The time of a motion has to be between 0.01 and 3600 s	运动的时间必须在 0.01 到 3600 s 之间
 The title block {} is used by the pages {}: after this change no standard of the project would have it	标题栏 {} 被页 {} 使用：此更改后项目的标准中将不再有它
@@ -1662,6 +1671,7 @@ The view {} has no group {}	视图 {} 没有组 {}
 The walls of a room have doors and windows, no cutouts	房间的墙上有门和窗，没有开孔
 The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	set_report_scheme 所接受的完整表单，绘制的表单带 layout；不给出时报表恢复内置表单
 The width factor must be from 0.1 to 10	宽度系数必须在 0.1 到 10 之间
+The width of the table must be from 20 to 1000 mm	表格宽度必须为 20 至 1000 mm
 The wire has no length	连接没有长度
 The wire that jumps: vertical or horizontal	跳线的导线：vertical 或 horizontal
 The wrap width must not be negative	换行宽度不能为负数
@@ -1676,6 +1686,7 @@ Title block (list_title_blocks); empty = the project default	标题栏（list_ti
 Title block of the pages with this frame that do not choose one; empty: the project default	使用此图框且未选择标题栏的页的标题栏；空 = 项目默认
 Title block of the project (list_title_blocks)	项目的标题栏（list_title_blocks）
 Title block to start from when it is new (default: Standard)	新建时作为起点的标题栏（默认：Standard）
+Title; empty: the title of the report	标题；空：报表标题
 Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120	刀具，例如 D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120
 Top edge in mm	上边缘（毫米）
 Top edge in mm from the top of the title block area	上边缘，从标题栏区域顶部起（毫米）
@@ -1811,6 +1822,7 @@ Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; de
 Width of the path in mm (default 50)	路径宽度 (mm)（默认 50）
 Width of the route in mm, 500 to 2000 (default 1000)	路线宽度，单位 mm，500 到 2000（默认 1000）
 Width of the row strip in mm (2 to 20); null or equal to strip: as the column strip	行条的宽度 (mm，2 到 20)；null 或等于 strip：与列条相同
+Width of the table in mm (default 180)	表格宽度，mm（默认 180）
 Width, depth and height of a room are at least {} mm	房间的宽度、深度和高度至少为 {} mm
 Width, height and depth of an enclosure are at least {} mm	机柜的宽度、高度和深度至少为 {} mm
 Window: its id as list_lighting shows it	窗：其 id，如 list_lighting 所示
