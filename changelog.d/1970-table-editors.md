@@ -1,0 +1,2 @@
+- **Property editors in tables:** the cells of *Edit in table* offer the property editors of plugins too, for the columns of defined properties and for those of the table itself such as the description of a device. The value is written like a typed one. A cell that cannot be changed offers none.
+- **Select same type in frame:** *Home › Find*, and the context menu of the selection, adds only what lies in the smallest structure box, region or device box around the selection.

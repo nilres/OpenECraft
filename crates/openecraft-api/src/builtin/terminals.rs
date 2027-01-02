@@ -2,12 +2,14 @@
 //! jumpers and accessories, change terminals (level, jumper), jumper kinds, spare
 //! terminals and the order.
 
-use crate::builtin::common::{int_in};
-use crate::params::{optional, optional_values, param, param_values, Args, Kind};
+use crate::builtin::common::{edit_unreleased, int_in};
+use crate::params::{optional, optional_values, param, param_values, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
-use openecraft_core::model::{JumperKind, Project};
+use openecraft_core::member_numbers::{self, Change, Conductor, Letters, Levels, Numbering, Sequence, MAX_NUMBER};
+use openecraft_core::model::member_numbering;
+use openecraft_core::model::{JumperKind, Project, StripReport};
 use openecraft_core::panel;
 use openecraft_core::strips::{self, ElementKind};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -26,6 +28,93 @@ impl Plugin for Terminals {
 }
 
 const STRIP: crate::params::Param = param("strip", Kind::Str, tr_const!("Tag of the terminal strip, e.g. -X1"));
+
+// The parameters of a numbering that `number_terminals` and `number_plug_pins` share.
+pub(super) const NUMBER_START: Param = optional("start", Kind::Int, tr_const!("First number (default 1)")).range(0, MAX_NUMBER as i64);
+pub(super) const NUMBER_STEP: Param = optional("step", Kind::Int, tr_const!("Distance between two numbers (default 1)")).range(1, MAX_NUMBER as i64);
+pub(super) const NUMBER_PREFIX: Param = optional("prefix", Kind::Str, tr_const!("Text before the number"));
+pub(super) const NUMBER_SUFFIX: Param = optional("suffix", Kind::Str, tr_const!("Text after the number"));
+const NUMBER_SEQUENCE: Param = optional_values("sequence", tr_const!("Sequence of the numbers: order (that of the strip; default), page (page by page, left to right), level (the lowest level of all blocks first) or cable (by the external cables and their cores)"), &Sequence::KEYS);
+const NUMBER_LEVELS: Param = optional_values("levels", tr_const!("Levels of a block: designation (levels that share a designation keep sharing one; default), block (one number for the block, so 7, 8a, 9b with letters=keep become 1, 1a, 1b) or each (a number for every level)"), &Levels::KEYS);
+pub(super) const NUMBER_LETTERS: Param = optional_values("letters", tr_const!("Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)"), &Letters::KEYS);
+pub(super) const NUMBER_N: Param = optional_values("n", tr_const!("Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)"), &Conductor::KEYS);
+pub(super) const NUMBER_PE: Param = optional_values("pe", tr_const!("Terminals or pins of a protective conductor: number (default), count or skip, as for n"), &Conductor::KEYS);
+pub(super) const NUMBER_OPEN: Param = optional("open_only", Kind::Bool, tr_const!("Number only designations with a ?, the place of a number not given yet"));
+pub(super) const NUMBER_GAPS: Param = optional("fill_gaps", Kind::Bool, tr_const!("Take free numbers from the start on (default); false: go on after the highest number of what is not numbered"));
+pub(super) const NUMBER_SORT: Param = optional("sort", Kind::Bool, tr_const!("Sort by the new designations; without it everything keeps its place"));
+
+pub(super) const NUMBER_SCHEME: Param = optional("scheme", Kind::Str, tr_const!("Numbering scheme of the library whose rule applies (list_member_numberings); the other parameters given change it"));
+
+/// The rule the parameters of a numbering give: that of the scheme named, else the numbering 1 … n, with what is
+/// given in its place.
+pub(super) fn numbering(prj: &Project, a: &Args) -> Result<Numbering, String> {
+    let rule = match a.str("scheme").map(str::trim).filter(|s| !s.is_empty()) {
+        Some(name) => prj.library_member_numbering(name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The project has no numbering scheme {}", name)))?.rule.clone(),
+        None => Numbering::default(),
+    };
+    changed_rule(rule, a)
+}
+
+/// `rule` with the parameters given in its place.
+fn changed_rule(mut rule: Numbering, a: &Args) -> Result<Numbering, String> {
+    if let Some(n) = int_in(a, "start", 0, i64::from(MAX_NUMBER))? {
+        rule.start = n as u32;
+    }
+    if let Some(n) = int_in(a, "step", 1, i64::from(MAX_NUMBER))? {
+        rule.step = n as u32;
+    }
+    for (key, field) in [("prefix", &mut rule.prefix), ("suffix", &mut rule.suffix)] {
+        if let Some(v) = a.str(key) {
+            *field = v.trim().into();
+        }
+    }
+    if let Some(v) = Sequence::ALL.into_iter().find(|v| a.str("sequence") == Some(v.key())) {
+        rule.sequence = v;
+    }
+    if let Some(v) = Letters::ALL.into_iter().find(|v| a.str("letters") == Some(v.key())) {
+        rule.letters = v;
+    }
+    if let Some(v) = Levels::ALL.into_iter().find(|v| a.str("levels") == Some(v.key())) {
+        rule.levels = v;
+    }
+    for (key, field) in [("n", &mut rule.n), ("pe", &mut rule.pe)] {
+        if let Some(v) = Conductor::ALL.into_iter().find(|v| a.str(key) == Some(v.key())) {
+            *field = v;
+        }
+    }
+    for (key, field) in [("open_only", &mut rule.open_only), ("fill_gaps", &mut rule.fill_gaps), ("sort", &mut rule.sort)] {
+        if let Some(v) = a.value(key).and_then(Value::as_bool) {
+            *field = v;
+        }
+    }
+    Ok(rule)
+}
+
+fn member_numberings(prj: &Project) -> Value {
+    let list = member_numbers::schemes(prj).into_iter().map(|s| {
+        let mut out = json!(s.rule);
+        out["name"] = json!(s.name);
+        out["standard"] = json!(prj.resolve(member_numbering::KIND, &s.name).map(|r| r.standard));
+        out
+    });
+    json!({ "schemes": list.collect::<Vec<_>>() })
+}
+
+fn set_member_numbering(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let name = a.req("name").trim();
+    if a.flag("remove") {
+        member_numbering::remove(prj, name)?;
+    } else {
+        let rule = prj.library_member_numbering(name).map(|s| s.rule.clone()).unwrap_or_default();
+        member_numbering::set(prj, member_numbering::MemberNumbering { name: name.into(), rule: changed_rule(rule, a)? })?;
+    }
+    Ok(member_numberings(prj))
+}
+
+/// What a numbering changed, for the answer of its command.
+pub(super) fn numbered(changes: &[Change]) -> Value {
+    changes.iter().map(|c| json!({ "ids": c.symbols.iter().map(|s| s.2).collect::<Vec<_>>(), "from": c.old, "to": c.new })).collect()
+}
 
 /// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
 /// others change the project as typed ops.
@@ -95,6 +184,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("pe_rail", Kind::Bool, tr_const!("The PE terminals contact the mounting rail: connected with each other and with those of the other such strips of the board")),
             optional("same_number", Kind::Bool, tr_const!("Feed-through terminals: the wires on both sides of a terminal get the same wire number when the connections are numbered")),
             optional_values("external_side", tr_const!("Side of the terminals that is external in the terminal diagram and the terminal connections: top (as without a setting) or bottom"), &["top", "bottom"]),
+            optional("left_out_of", Kind::Str, tr_const!("Reports that do not show the strip, separated by commas (empty: all show it): terminal_diagram, terminal_connections, terminal_strip_overview, terminal_lineup")),
         ],
         run: set_strip,
     },
@@ -113,6 +203,55 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay"),
         params: &[STRIP],
         run: renumber_strip,
+    },
+    CtxSpec {
+        name: "number_terminals",
+        help: tr_const!("Numbers the terminals of a strip by rule: start, step, prefix and suffix, the sequence, and what becomes of letters, the levels of a block and N and PE terminals; jumpers, blocks and the order stay"),
+        params: &[
+            STRIP,
+            optional("ids", Kind::Ids, tr_const!("Ids of the terminals to number (see get_strip); without them all")),
+            NUMBER_SCHEME,
+            NUMBER_START,
+            NUMBER_STEP,
+            NUMBER_PREFIX,
+            NUMBER_SUFFIX,
+            NUMBER_SEQUENCE,
+            NUMBER_LETTERS,
+            NUMBER_LEVELS,
+            NUMBER_N,
+            NUMBER_PE,
+            NUMBER_OPEN,
+            NUMBER_GAPS,
+            NUMBER_SORT,
+        ],
+        run: number_terminals,
+    },
+    CtxSpec {
+        name: "list_member_numberings",
+        help: tr_const!("Lists the numbering schemes of terminals and pins of the project and its standards: the rule of each and the standard it comes from (general: the project's own)"),
+        params: &[],
+        run: |c, _| Ok(member_numberings(c.project())),
+    },
+    CtxSpec {
+        name: "set_member_numbering",
+        help: tr_const!("Adds or changes a numbering scheme of terminals and pins, a library item: the rule number_terminals and number_plug_pins take with scheme. What is not given stays as in the scheme, in a new one as in a numbering 1 to n; nothing is renumbered. With remove it removes the scheme"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Name of the scheme")),
+            NUMBER_START,
+            NUMBER_STEP,
+            NUMBER_PREFIX,
+            NUMBER_SUFFIX,
+            NUMBER_SEQUENCE,
+            NUMBER_LETTERS,
+            NUMBER_LEVELS,
+            NUMBER_N,
+            NUMBER_PE,
+            NUMBER_OPEN,
+            NUMBER_GAPS,
+            NUMBER_SORT,
+            optional("remove", Kind::Bool, tr_const!("Remove the scheme instead")),
+        ],
+        run: |c, a| c.beside_pages().edit(|p| set_member_numbering(p, a)),
     },
     CtxSpec {
         name: "renumber_jumpers",
@@ -208,11 +347,12 @@ fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
     let list = strips::terminals(prj, strip);
     let key = |id: u64| list.iter().find(|t| t.id == id).map(|t| t.key.as_str());
     let links: Vec<Value> = prj.strips.get(strip).map(|d| d.links.iter().map(|l| json!({ "a": key(l.a.symbol), "b": key(l.b.symbol), "kind": kind_code(l.kind) })).collect()).unwrap_or_default();
+    let left_out: Vec<&str> = prj.strips.get(strip).into_iter().flat_map(|d| &d.left_out).map(|r| r.report().name()).collect();
     let problems = strips::level_problems(prj, strip);
     let pe_rail = prj.strips.get(strip).is_some_and(|d| d.pe_rail);
     let same_number = prj.strips.get(strip).is_some_and(|d| d.same_number);
     let external_below = prj.strips.get(strip).is_some_and(|d| d.external_below);
-    Ok(json!({ "strip": strip, "terminals": terminals, "rail": rail, "blocks": blocks, "jumpers": jumpers, "jumper_links": links, "level_problems": problems, "pe_rail": pe_rail, "same_number": same_number, "external_side": if external_below { "bottom" } else { "top" } }))
+    Ok(json!({ "strip": strip, "terminals": terminals, "rail": rail, "blocks": blocks, "jumpers": jumpers, "jumper_links": links, "level_problems": problems, "pe_rail": pe_rail, "same_number": same_number, "left_out_of": left_out, "external_side": if external_below { "bottom" } else { "top" } }))
 }
 
 fn set_terminal(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -299,12 +439,19 @@ fn set_jumper_kind(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+/// The reports a list of their names gives.
+fn strip_reports(names: &str) -> Result<std::collections::BTreeSet<StripReport>, String> {
+    let one = |name: &str| StripReport::ALL.into_iter().find(|r| r.report().name() == name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown report: {}", name)));
+    names.split(',').map(str::trim).filter(|n| !n.is_empty()).map(one).collect()
+}
+
 fn set_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let strip = strip_tag(prj, a);
         existing(prj, &strip)?;
         let labels: Vec<String> = strips::terminals(prj, &strip).into_iter().map(|t| t.label).collect();
         let spares = int_in(a, "spares", 0, i64::from(strips::MAX_SPARES))?;
+        let left_out = a.str("left_out_of").map(strip_reports).transpose()?;
         let order: Option<Vec<String>> = a.str("order").map(|o| o.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect());
         if let Some(unknown) = order.iter().flatten().find(|o| !labels.contains(o)) {
             return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No terminal {} on strip {}", unknown, a.req("strip"))));
@@ -326,6 +473,9 @@ fn set_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         if let Some(side) = a.str("external_side") {
             data.external_below = side == "bottom";
+        }
+        if let Some(reports) = left_out {
+            data.left_out = reports;
         }
         if let Some(order) = order {
             panel::refitting(prj, &strip, |prj| strips::set_order(prj, &strip, &order));
@@ -351,6 +501,19 @@ fn renumber_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let n = panel::refitting(prj, &strip, |prj| strips::renumber(prj, &strip));
         let mut out = get_strip(prj, a)?;
         out["renumbered"] = json!(n);
+        Ok(out)
+    })
+}
+
+fn number_terminals(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let rule = numbering(ctx.project(), a)?;
+    edit_unreleased(ctx, |prj| {
+        let strip = strip_tag(prj, a);
+        existing(prj, &strip)?;
+        let an = Analysis::build(prj);
+        let changes = panel::refitting(prj, &strip, |prj| member_numbers::number_terminals(prj, &an.netlist, &an.connections, &strip, &a.ids("ids"), &rule))?;
+        let mut out = get_strip(prj, a)?;
+        out["numbered"] = numbered(&changes);
         Ok(out)
     })
 }

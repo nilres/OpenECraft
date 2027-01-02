@@ -704,12 +704,14 @@ pub(crate) fn fill_mesh(pts: &[P], v: &[Pos2], color: Color32) -> egui::Mesh {
 
 /// A function dragged from a navigator onto the page: symbol, device tag, label and
 /// connection point designations.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct PlacePayload {
     pub symbol: &'static str,
     pub tag: String,
     pub label: String,
     pub pins: Vec<String>,
+    /// The function the project keeps unplaced; 0: a new one.
+    pub stored: u64,
 }
 
 /// The marker of an object snap at `at`, in the shape CAD programs use for its kind.
@@ -831,6 +833,8 @@ pub struct Editor {
     /// An unplaced function to place once: label (PLC address) and connection point
     /// designations of the next symbol; the tool returns to Select afterwards.
     pub place_once: Option<(String, Vec<String>)>,
+    /// The connections the next clicks with `Tool::ConnDef` place, one after the other ([`Editor::place_connections`]).
+    connection_queue: Vec<u64>,
     /// Connect facing connection points after placing or moving symbols.
     pub autoconnect: bool,
     /// Moving keeps the connections: attached wires stretch, moved wires stay on the
@@ -855,6 +859,8 @@ pub struct Editor {
     /// Function (or one of its placements) the next symbol placed draws once more, in
     /// another representation (roadmap 2.19); the tool returns to Select afterwards.
     pub place_function: Option<u64>,
+    /// The unplaced function the next click places with its data (roadmap F04.12): the application runs the command.
+    place_stored: Option<u64>,
     /// Part of the next symbol placed (Insert center): goes to its device.
     pub place_part: Option<String>,
     /// The page is locked by another user of a shared project.
@@ -1196,7 +1202,9 @@ impl Default for Editor {
             views: views::Views::default(),
             text_proto: None,
             place_once: None,
+            connection_queue: Vec::new(),
             place_function: None,
+            place_stored: None,
             keys_active: true,
             clip: None,
             clip_text: String::new(),
@@ -1269,6 +1277,8 @@ pub struct CanvasOutput {
     /// A function to draw once more (Place in another representation): the application runs
     /// the command `place_function`.
     pub place_function: Option<PlaceFunction>,
+    /// An unplaced function to place with its data: the application runs the command `place_unplaced_function`.
+    pub place_stored: Option<PlaceFunction>,
     /// Multiple copy placed with the mouse.
     pub place_copies: Option<PlaceCopies>,
     /// The canvas with the select tool, for the context menu.
@@ -1393,7 +1403,9 @@ impl Editor {
         self.wire_start = None;
         self.text_proto = None;
         self.place_once = None;
+        self.connection_queue.clear();
         self.place_function = None;
+        self.place_stored = None;
         self.place_part = None;
         self.insert_copies = None;
         self.pts.clear();
@@ -1465,7 +1477,8 @@ impl Editor {
             Tool::Dimension(DimKind::Radius | DimKind::Diameter) => tr("Click the centre, a point on the circle, then the position of the text · Esc or right click to finish").to_string(),
             Tool::Dimension(DimKind::Angle) => tr("Click the corner, a point on each leg, then the position of the arc · Esc or right click to finish").to_string(),
             Tool::Dimension(_) => tr("Click the two points to measure, then the position of the dimension line · Esc or right click to finish").to_string(),
-            Tool::ConnDef => tr("Click on a wire: the point defines number, colour, cross-section and cable core of the connection · Esc or right click to finish").to_string(),
+            Tool::ConnDef if !self.connection_queue.is_empty() => tr_fmt!("Click on the wire that takes the data of the connection, or drag across several · to place: {} · Esc or right click to finish", self.connection_queue.len()),
+            Tool::ConnDef => tr("Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish").to_string(),
             Tool::Junction(JunctionKind::Tee) => tr_fmt!(
                 "Click where three wires meet: the T-junction names the device the wires start from and the order of their targets · {} turns it where no wires meet yet · Esc or right click to finish",
                 self.cmd_key(Cmd::Rotate)
@@ -1807,8 +1820,10 @@ impl Editor {
         to.insert_macro = self.insert_macro.take();
         to.text_proto = self.text_proto.take();
         to.place_once = self.place_once.take();
+        to.connection_queue = std::mem::take(&mut self.connection_queue);
         to.place_tag = self.place_tag.take();
         to.place_function = self.place_function.take();
+        to.place_stored = self.place_stored.take();
         to.place_part = self.place_part.take();
         to.linked.clear();
         if to.tool != Tool::Select {
@@ -2782,8 +2797,8 @@ impl Editor {
                         g.painter.rect_filled(r, 2.0, g.pal.ghost.gamma_multiply(0.18));
                         render::draw_symbol(g, interruption::drawn_def(prj, &def, inst), inst, Ink::Ghost);
                     }
-                    // The command `place_function` draws no wires.
-                    if self.place_function.is_none() {
+                    // The commands `place_function` and `place_unplaced_function` draw no wires.
+                    if self.place_function.is_none() && self.place_stored.is_none() {
                         self.autoconnect_hints(g, prj, page, row);
                     }
                 }
@@ -2873,7 +2888,14 @@ impl Editor {
                 }
             }
             Tool::ConnDef => {
-                if let Some(q) = self.wire_point(page, world, sn) {
+                let places: Vec<P> = match self.pts.first() {
+                    Some(&a) => {
+                        g.line(a, sn, render::SYMBOL_W, Ink::Ghost, false);
+                        conndef::crossings(page, &an.open, a, sn).into_iter().map(|c| c.1).collect()
+                    }
+                    None => self.wire_point(page, world, sn).into_iter().collect(),
+                };
+                for q in places {
                     let r = 0.9;
                     g.poly(&[q + p(0.0, -r), q + p(r, 0.0), q + p(0.0, r), q + p(-r, 0.0)], true, render::SYMBOL_W, Ink::Ghost, true);
                 }
@@ -3145,6 +3167,7 @@ impl Editor {
                     routing::move_selection_keeping(prj.write(), page_i, &items, d, self.keep_connections);
                 }
             }
+            openecraft_core::adoption::after_move(prj.write(), page_i, &items);
             // Like a drag: facing connection points of moved symbols are connected.
             let moved_symbols = prj.pages[page_i].symbols.iter().any(|s| self.selection.contains(&s.id))
                 || prj.pages[page_i].junctions.iter().any(|j| self.selection.contains(&j.id));
@@ -3399,7 +3422,7 @@ impl Editor {
     /// names the part to assign to it.
     pub fn place_part_at(&mut self, prj: &mut Project, page_i: usize, symbol: &'static str, pins: Vec<String>, number: &str, at: P) -> CanvasOutput {
         let mut out = CanvasOutput::default();
-        let payload = PlacePayload { symbol, tag: String::new(), label: String::new(), pins };
+        let payload = PlacePayload { symbol, tag: String::new(), label: String::new(), pins, stored: 0 };
         self.drop_at(prj, page_i, &payload, Some(number), at, &mut out);
         out
     }
@@ -3412,6 +3435,7 @@ impl Editor {
         let kept = (self.place_tag.take(), self.place_once.take(), self.place_part.take(), self.place_rot, self.place_mirror);
         // A drop places what is dropped, never the function armed by Place in another representation.
         let armed = self.place_function.take();
+        let stored = std::mem::replace(&mut self.place_stored, (pl.stored != 0).then_some(pl.stored));
         // A symbol without a device (Insert center) gets its tag as when placed by click.
         self.place_tag = (!pl.tag.is_empty()).then(|| pl.tag.clone());
         self.place_once = Some((pl.label.clone(), pl.pins.clone()));
@@ -3421,11 +3445,47 @@ impl Editor {
         self.place_at(prj, page_i, pl.symbol, &[at], out);
         (self.place_tag, self.place_once, self.place_part, self.place_rot, self.place_mirror) = kept;
         self.place_function = armed;
+        self.place_stored = stored;
         self.tool = tool;
         self.selection.clear();
         if self.tool == Tool::Select {
             self.selection.extend(out.placed);
         }
+    }
+
+    /// The next clicks on wires, or a drag across several, place the connections `ids` (a wire of each, or the point of an
+    /// unplaced one) in their order; then the tool returns to Select.
+    pub fn place_connections(&mut self, ids: Vec<u64>) {
+        if !ids.is_empty() {
+            self.set_tool(Tool::ConnDef);
+            self.connection_queue = ids;
+        }
+    }
+
+    /// Places the next connections of the queue at `at` (wire, place on it), one on each.
+    fn place_queued(&mut self, prj: &mut CopyOnWrite<'_>, page_i: usize, at: &[(u64, P)], out: &mut CanvasOutput) {
+        let mut placed = BTreeSet::new();
+        for &(line, pos) in at.iter().take(self.connection_queue.len()) {
+            let id = self.connection_queue.remove(0);
+            let open = openecraft_core::netlist::Netlist::build(prj, false);
+            match conndef::place(prj.write(), &open, id, page_i, line, pos) {
+                Ok(id) => _ = placed.insert(id),
+                Err(e) => out.message = Some(e),
+            }
+        }
+        if self.connection_queue.is_empty() {
+            self.set_tool(Tool::Select);
+        }
+        out.open_properties = !placed.is_empty();
+        self.selection = placed;
+    }
+
+    /// The next click places `item`, a function that is not placed yet.
+    pub fn place_item(&mut self, item: PlacePayload) {
+        self.set_tool(Tool::Place(item.symbol));
+        self.place_tag = Some(item.tag);
+        self.place_once = Some((item.label, item.pins));
+        self.place_stored = (item.stored != 0).then_some(item.stored);
     }
 
     /// Places the symbol `key` at every point of `at` (a row; its later symbols go on with the tags
@@ -3440,6 +3500,11 @@ impl Editor {
         }
         if let Some(function) = self.place_function {
             return self.place_placement(prj, page_i, function, def.key, first, out);
+        }
+        if let Some(function) = self.place_stored {
+            let rot = self.place_rotation(prj, &prj.pages[page_i], &def, first);
+            out.place_stored = Some(PlaceFunction { function, page: page_i, symbol: def.key.to_string(), at: first, rot, mirror: self.place_mirror });
+            return self.set_tool(Tool::Select);
         }
         let tag = self.place_tag.clone();
         let once = self.place_once.is_some();
@@ -3656,6 +3721,52 @@ impl Editor {
         }
     }
 
+    /// Places a connection definition point, or the next connection of the queue, on the wire at `at` (as clicked, snapped).
+    fn define_at(&mut self, prj: &mut CopyOnWrite<'_>, page_i: usize, at: (P, P), an: &Analysis, out: &mut CanvasOutput) {
+        let on = self.wire_point(&prj.pages[page_i], at.0, at.1).and_then(|q| conndef::wire_at(&prj.pages[page_i], q).map(|w| (w.id, q)));
+        let Some((line, q)) = on else {
+            out.message = Some(tr("Click on a wire to place the connection definition point").to_string());
+            return;
+        };
+        if !self.connection_queue.is_empty() {
+            return self.place_queued(prj, page_i, &[(line, q)], out);
+        }
+        let prj = prj.write();
+        let mut cd = conndef::adopt(prj, &an.open, page_i, q);
+        cd.id = prj.new_id();
+        let id = cd.id;
+        prj.pages[page_i].conn_defs.push(cd);
+        self.selection = BTreeSet::from([id]);
+        out.open_properties = true;
+    }
+
+    /// The line of a drag that ended now, its ends on the grid; the start is kept in `pts` until then.
+    fn dragged_line(&mut self, ui: &egui::Ui, resp: &egui::Response, rect: Rect, snapped: Option<P>) -> Option<(P, P)> {
+        if resp.drag_started_by(PointerButton::Primary) {
+            let pressed = ui.input(|i| i.pointer.press_origin()).map(|s| self.s2w(rect, s).snap(self.grid));
+            self.pts = pressed.into_iter().collect();
+        }
+        if !resp.drag_stopped_by(PointerButton::Primary) {
+            return None;
+        }
+        std::mem::take(&mut self.pts).pop().zip(snapped)
+    }
+
+    /// Places a connection definition point on every wire the line `a`–`b` crosses and selects them.
+    fn define_across(&mut self, prj: &mut CopyOnWrite<'_>, page_i: usize, a: P, b: P, an: &Analysis, out: &mut CanvasOutput) {
+        let at = conndef::crossings(&prj.pages[page_i], &an.open, a, b);
+        if at.is_empty() {
+            out.message = Some(tr("The line crosses no wire").to_string());
+            return;
+        }
+        if !self.connection_queue.is_empty() {
+            return self.place_queued(prj, page_i, &at, out);
+        }
+        let (ids, _) = conndef::place_across(prj.write(), &an.open, page_i, a, b, &conndef::Change::default());
+        self.selection = ids.into_iter().collect();
+        out.open_properties = true;
+    }
+
     /// Places a connection symbol at `sn` and, with Auto-connect on, the wires to the
     /// connection points facing its arms; the message says what is still missing.
     fn place_junction(&mut self, prj: &mut Project, page_i: usize, sn: P, kind: JunctionKind, out: &mut CanvasOutput) {
@@ -3828,23 +3939,15 @@ impl Editor {
                 }
             }
             Tool::ConnDef => {
+                if let Some((a, b)) = self.dragged_line(ui, resp, rect, snapped) {
+                    self.define_across(prj, page_i, a, b, an, out);
+                }
                 let target = match resp.clicked_by(PointerButton::Primary) {
                     true => world.zip(snapped),
                     false => click.map(|q| (q, q)),
                 };
                 if let Some((w, sn)) = target {
-                    match self.wire_point(&prj.pages[page_i], w, sn) {
-                        Some(q) => {
-                            let prj = prj.write();
-                            let mut cd = conndef::adopt(prj, &an.open, page_i, q);
-                            cd.id = prj.new_id();
-                            let id = cd.id;
-                            prj.pages[page_i].conn_defs.push(cd);
-                            self.selection = BTreeSet::from([id]);
-                            out.open_properties = true;
-                        }
-                        None => out.message = Some(tr("Click on a wire to place the connection definition point").to_string()),
-                    }
+                    self.define_at(prj, page_i, (w, sn), an, out);
                 }
             }
             Tool::Polyline | Tool::Polygon | Tool::Spline | Tool::Region | Tool::DeviceBoxOutline => {
@@ -4105,6 +4208,9 @@ impl Editor {
                 }
                 Drag::Move { applied, moving, .. } => {
                     moving.finish(prj.write(), page_i);
+                    if applied.x != 0.0 || applied.y != 0.0 {
+                        openecraft_core::adoption::after_move(prj.write(), page_i, &self.selection);
+                    }
                     let pg = &prj.pages[page_i];
                     let moved_symbols = pg.symbols.iter().any(|s| self.selection.contains(&s.id)) || pg.junctions.iter().any(|j| self.selection.contains(&j.id));
                     if self.autoconnect && moved_symbols && (applied.x != 0.0 || applied.y != 0.0) {

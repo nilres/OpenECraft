@@ -35,8 +35,10 @@ A column of a view has only a header, a format and a width	Sloupec pohledu má j
 A corner of the region is no finite number	Roh oblasti není konečné číslo
 A corner of the region lies more than {} mm from the origin	Roh oblasti leží dál než {} mm od počátku
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Činitel denní osvětlenosti leží mezi 0 a 100 %; 0 převezme hodnotu využití
+A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Přístroj nebo příslušenství je přišroubováno na plech, ale jeho artikl neuvádí upevňovací otvory, nebo je přístroj ve dveřích a jeho artikl neuvádí výřez. Vrtací obrazec a programy strojů pak předpokládají dva otvory v protilehlých rozích nebo výřez podle jeho obrysu (Ø 22.5 mm u ovládacích a signalizačních přístrojů), což nemusí odpovídat. Oprava: zadejte upevňovací otvory nebo výřez artiklu podle výkresu výrobce, nebo u položky vypněte Obrábění a udělejte je ručně.
 A device tag must not be empty	Označení zařízení nesmí být prázdné
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Tkanina propouští 0 až 1 světla a její otvory jsou nanejvýš tak velké
+A harness goes with the source harness, an enclosure with the source panel	Kabelový svazek patří ke zdroji harness, skříň ke zdroji panel
 A harness or a cable accessory shows a tag other than the name of its device	Kabelový svazek nebo příslušenství kabelu zobrazuje jiné označení než název svého přístroje
 A let line is a variable, not an element	Řádek let je proměnná, ne prvek
 A letter code has the letters A to Z only: {}	Písmenný kód obsahuje jen písmena A až Z: {}
@@ -48,6 +50,7 @@ A luminaire turns in steps of 90°	Svítidlo se otáčí po krocích 90°
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Probíhá sloučení, rebase nebo cherry-pick: nejprve jej přerušte (git merge --abort, git rebase --abort nebo git cherry-pick --abort), pak spusťte resolve_client_clash
 A name expected at the end of the program	Na konci programu se očekává název
 A name expected instead of {}	Místo {} se očekává název
+A number for every level	Číslo pro každé patro
 A page named {} already exists	Stránka s názvem {} již existuje
 A page needs a name	Stránka musí mít název
 A page of the PDF file has no size or is too large	Stránka souboru PDF nemá žádnou velikost nebo je příliš velká
@@ -126,6 +129,7 @@ Align top	Zarovnat nahoru
 All aspects (with product)	Všechny aspekty (s produktem)
 All devices of page {} are in the schematic already	Všechny přístroje stránky {} už jsou ve schématu zapojení
 All symbols of the library instead of those the project uses	Všechny symboly knihovny místo těch, které projekt používá
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	I když propojené soubory nejsou v projektu shromážděny: vynechají se (výchozí: export se odmítne)
 American wire gauge	Americký průměr vodičů (AWG)
 Ammeter	Ampérmetr
 Ammeter, reactive current	Ampérmetr, jalový proud
@@ -212,6 +216,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Vodič pospojování
 Bonding conductor {} – {} has no cross-section	Vodič pospojování {} – {} nemá průřez
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Vodič pospojování {} – {} má {} mm², vyžaduje se alespoň {} mm²
 Bonding {}	Pospojování {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Záložky podle stromu stránek (structure, výchozí) nebo ve skupině pro každý typ stránky (page_type)
 Both ends	Oba konce
 Bounce time	Doba zákmitů
 Brake (electromagnetic)	Brzda (elektromagnetická)
@@ -247,6 +252,7 @@ Buzzer	Bzučák
 Buzzer BZ (JIS)	Bzučák BZ (JIS)
 By cross-section (thickest first)	Podle průřezu (nejsilnější první)
 By device	Podle přístroje
+By external cables	Podle externích kabelů
 By position (top left first)	Podle polohy (nejdříve vlevo nahoře)
 By wire number	Podle čísla vodiče
 CH (Switzerland)	CH (Švýcarsko)
@@ -318,6 +324,7 @@ Changeover switch, cam operated	Přepínač, ovládaný vačkou
 Changeover switch, cam profile operated	Přepínač, ovládaný křivkou
 Changeover switch, manually operated	Přepínač, ovládaný ručně
 Changeover switch, roller operated	Přepínač, ovládaný kladičkou
+Character set of the list: utf-8 (default), utf-8-bom (with byte order mark) or windows-1252; a character it lacks is an error	Znaková sada seznamu: utf-8 (výchozí), utf-8-bom (se značkou BOM) nebo windows-1252; znak, který v ní chybí, je chyba
 Check schemes	Schémata kontrol
 Check valve	Zpětný ventil
 Checked	Zkontrolováno
@@ -559,6 +566,7 @@ Device tag {} must not contain blanks or the separators ; | , :	Označení {} ne
 Device tag {} must not contain the reserved character {}	Označení přístroje {} nesmí obsahovat vyhrazený znak {}
 Device tag {} must start with -, =, + or #	Označení {} musí začínat znakem -, =, + nebo #
 Device {} does not exist	Přístroj {} neexistuje
+Device {} is not on the pages to copy	Přístroj {} není na kopírovaných stránkách
 Devices and connection points	Přístroje a přípojné body
 Devices by structure	Přístroje podle struktury
 Devices by type	Přístroje podle typu
@@ -616,12 +624,14 @@ Door leaf {} (front view)	Křídlo dveří {} (čelní pohled)
 Double socket outlet with PE	Dvojitá zásuvka s ochranným kolíkem
 Downstream	Následný
 Downward shift of the connection point designations	Posun označení přípojných bodů dolů
+Downwards	Dolů
 Drag chain	Energetický řetěz
 Drawing number	Číslo výkresu
 Drawn	Kresleno
 Drill	Vrták
 Drilling	Vrtání
 Drilling and milling centre	Vrtací a frézovací centrum
+Drilling data	Data vrtání
 Drive type	Typ pohonu
 Driven by	Poháněno
 Driven machine	Poháněný stroj
@@ -682,6 +692,7 @@ Enclosure body	Tělo skříně
 Enclosure climate	Klimatizace skříně
 Enclosure light	Svítidlo rozváděče
 Enclosure not found - choose another one in the page properties	Skříň nenalezena - ve vlastnostech stránky vyberte jinou
+Enclosure whose single wires are listed, e.g. +CAB1 (default: all)	Skříň, jejíž jednotlivé vodiče se vypíší, např. +CAB1 (výchozí: všechny)
 Enclosures and panel items bound to the device of their tag	Skříně a prvky rozváděče svázány s přístrojem svého označení
 Encoder	Snímač
 End bracket	Koncová příchytka
@@ -718,9 +729,11 @@ Escape route {}: {} m of it lie outside the rooms of its level or in furniture a
 Estimated	Odhadnuto
 Every page and all data of the project	Všechny stránky a všechna data projektu
 Every page but the report pages; the report blocks stay to generate them again	Všechny stránky kromě stránek výkazů; bloky výkazů zůstanou, aby je bylo možné znovu vygenerovat
+Every wire of the list was exported already and has not changed since	Každý vodič seznamu už byl exportován a od té doby se nezměnil
 Excel workbook	Sešit Excel
 Exhaust {} open to the atmosphere (no silencer)	Odfuk {} otevřený do atmosféry (bez tlumiče hluku)
 Explosion protection marking	Značení ochrany proti výbuchu
+Exported wires that were deleted or changed (CSV)	Exportované vodiče, které byly smazány nebo změněny (CSV)
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	Exportuje kusovník s kmenovými daty položek; importuje čísla ERP, ceny, zásoby a dodací lhůty
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	Exportuje přístroje a spojení bod–bod pro návrh DPS; importuje přiřazení artiklů a popisy součástek
 Exports the devices and potentials as a KiCad netlist for the PCB editor; imports part numbers and descriptions from a KiCad netlist or bill of materials (CSV)	Exportuje přístroje a potenciály jako seznam sítí KiCad pro editor DPS; importuje čísla artiklů a popisy ze seznamu sítí nebo kusovníku KiCad (CSV)
@@ -736,6 +749,7 @@ Fail-safe	Bezpečný při poruše
 Fan 1-phase	Ventilátor 1fázový
 Fan 3-phase	Ventilátor 3fázový
 Fan 3-phase, 6 terminals	Ventilátor 3fázový, 6 svorek
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Rychlé zobrazení na webu: prohlížeč ukáže stránky PDF na webovém serveru, aniž by nejprve načetl celý soubor
 Feeder 1	Vývod 1
 Feeder 2	Vývod 2
 Ferrule from	Dutinka od
@@ -993,6 +1007,7 @@ In engineering	V projektování
 In production	Ve výrobě
 In the ceiling, along the walls	Ve stropě, podél stěn
 In the floor, along the walls	V podlaze, podél stěn
+In the order shown	V zobrazeném pořadí
 Inches, decimal	Palce, desetinné
 Inches, fractions	Palce, zlomky
 Incoming supply	Napájecí přívod
@@ -1082,6 +1097,7 @@ Junction box with terminals	Odbočná krabice se svorkami
 Junction box with terminals three-phase	Odbočná krabice se svorkami třífázová
 Keep a backup of a project file when it is saved	Při uložení ponechat zálohu souboru projektu
 Keep free	Ponechat volné
+Keep the letters, renew the number	Ponechat písmena, obnovit číslo
 Kelvin	Kelvin
 Key switch NC	Spínač na klíč, rozpínací
 Key switch NC, latching	Spínač na klíč, rozpínací, s aretací
@@ -1122,6 +1138,9 @@ Lead time (days)	Dodací lhůta (dny)
 Leakage current	Unikající proud
 Leakage line	Vedení prosakujícího oleje
 Least height of the texts on the pages	Nejmenší výška textů na stránkách
+Leave out	Vynechat
+Leave these designations	Ponechat tato označení
+Leave, but count	Ponechat, ale započítat
 Left door leaf	Levé křídlo dveří
 Left door leaf (front view)	Levé křídlo dveří (čelní pohled)
 Left side panel	Levá boční stěna
@@ -1134,6 +1153,7 @@ Letter codes of the project	Písmenné kódy projektu
 Letter landscape	Letter na šířku
 Letters (A, B, C)	Písmena (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Písmena před IEC 81346: -K1 relé a stykač, -H1 signálka, -V1 dioda, -Y1 elektromagnetický ventil
+Level by level	Patro po patru
 Level sensor	Snímač hladiny
 Level switch	Hladinový spínač
 Library items of the master library could not be put back: their former contents are in {}	Položky hlavní knihovny nebylo možné vrátit zpět: jejich dřívější obsah je v {}
@@ -1149,6 +1169,7 @@ Limit switch NO (NFPA)	Koncový spínač spínací (NFPA)
 Line reactor	Síťová tlumivka
 Linear motor 3-phase	Lineární motor 3fázový
 Lines of the type {} are drawn dashed.	Čáry typu {} se kreslí čárkovaně.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	Propojené soubory, které nejsou v projektu shromážděny: {}. Nejprve je shromážděte, nebo exportujte bez nich (skip_missing)
 List of values	Seznam hodnot
 Lists of devices outside the pages bound to the device of their tag	Seznamy přístrojů mimo stránky svázány s přístrojem svého označení
 Literal braces	Složené závorky (doslovně)
@@ -1396,6 +1417,7 @@ No luminaires	Žádná svítidla
 No option content is kept without a page under the id {}	Pod id {} není uchován žádný obsah voleb bez stránky
 No option {}	Žádná volba {}
 No page or page item with id {}	Žádná stránka ani prvek stránky s ID {}
+No part of a device has this ID: it was removed since the export, or the file is of another project	Žádný artikl přístroje nemá toto ID: od exportu byl odstraněn, nebo je soubor z jiného projektu
 No pin {} on plug {}	Žádný pin {} na konektoru {}
 No plugs	Žádné konektory
 No property of the file has the name of a property of the project: define one of that name, or assign them with map	Žádná vlastnost souboru nemá název vlastnosti projektu: definujte vlastnost s tímto názvem nebo je přiřaďte pomocí map
@@ -1405,6 +1427,7 @@ No revision style with the ID {}	Žádný styl revize s ID {}
 No revision style {}	Žádný styl revize {}
 No room has luminaires or asks for light	Žádná místnost nemá svítidla ani nepožaduje světlo
 No segment template named {}	Žádná šablona segmentu s názvem {}
+No single wire is routed in the panel layout: place the devices and check the open wires	V rozvržení rozváděče není veden žádný jednotlivý vodič: umístěte přístroje a zkontrolujte otevřené vodiče
 No subproject {}	Žádný podprojekt {}
 No such page or level	Taková stránka ani hladina neexistuje
 No such reference drawing on the page	Takový referenční výkres na stránce neexistuje
@@ -1413,6 +1436,7 @@ No symbol {} in the project	Žádný symbol {} v projektu
 No template of the user is named {}	Žádná šablona uživatele se nejmenuje {}
 No terminal {}	Žádná svorka {}
 No window {}	Žádné okno {}
+No wire {} in the list	V seznamu není vodič {}
 No wires at the pins of {}	Žádné vodiče na pinech {}
 Nominal discharge current	Jmenovitý výbojový proud
 Non-return valve	Zpětný ventil
@@ -1460,6 +1484,7 @@ Nothing was sent: another program changed {} in the master library meanwhile. Tr
 Nothing was sent: {} cannot be written ({})	Nic nebylo odesláno: nelze zapsat {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Nic nebylo odesláno: {} právě odesílá položky do této hlavní knihovny ({}). Zkuste to za chvíli znovu
 Nothing would be left in the macro box of {}: remove the box instead	V rámečku makra {} by nic nezůstalo: místo toho rámeček odeberte
+Number like the others	Číslovat jako ostatní
 Number of NC contacts	Počet rozpínacích kontaktů
 Number of NO contacts	Počet spínacích kontaktů
 Number of auxiliary functions	Počet pomocných funkcí
@@ -1478,18 +1503,23 @@ Number of sheets	Počet listů
 Number of switch positions	Počet spínacích poloh
 Number of symbols	Počet symbolů
 Number of undo steps	Počet kroků zpět
+Numbering schemes of terminals and pins	Schémata číslování svorek a pinů
 Numbering schemes of the library items	Schémata číslování položek knihovny
 Numbers (1, 2, 3)	Čísla (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nevyhovuje nebo Nehodí se
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekty se kopírují pouze na stránku schématu, přehledu nebo grafiky; stránka {} není žádnou z nich
 Observer {}	Pozorovatel {}
 Octagon	Osmiúhelník
+Of the free space	Podle volného místa
+Of the nearest rail or duct	Podle nejbližší lišty nebo kanálu
 Office	Kancelář
 Ohm	Ohm
 Ohmmeter	Ohmmetr
 Oil resistant	Odolný proti oleji
 On another computer, not looked at	Na jiném počítači, nezkoumáno
+One number per block	Jedno číslo na blok
 One number per connection (shared by its wires)	Jedno číslo na spojení (společné pro jeho vodiče)
+One number per designation	Jedno číslo na označení
 One number per wire (between two connection points)	Jedno číslo na vodič (mezi dvěma přípojnými body)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Jedna stránka schématu s potenciály +24V / 0V, tlačítky, přepínačem, kontrolkami a pojistkou; díly a kusovník.
 One schematic page, the potentials of IEC 60204-1	Jedna stránka schématu, potenciály podle IEC 60204-1
@@ -1502,6 +1532,7 @@ Only another enclosure can be bayed there	Připojit se tam dá jen jiná skří�
 Only devices are mounted on a rail	Na lištu se montují pouze přístroje
 Only revisions that are not released can be submitted	Předložit lze jen revize, které nejsou uvolněny
 Only symbols of the symbol library can be scaled	Měnit měřítko lze jen u symbolů z knihovny symbolů
+Only these wires, separated by semicolons, each by its two ends (-S1:13|-K1:A1), its number or its ID; between the same ends a number behind them names one wire (-S1:13|-K1:A1|12), #2 the second (default: all wires of the source)	Jen tyto vodiče, oddělené středníky, každý svými dvěma konci (-S1:13|-K1:A1), číslem nebo ID; mezi stejnými konci označuje číslo za nimi jeden vodič (-S1:13|-K1:A1|12), #2 druhý (výchozí: všechny vodiče zdroje)
 Only {}	Jen {}
 Only {} of {} items were sent: {} cannot be written ({})	Odesláno bylo jen {} z {} položek: nelze zapsat {} ({})
 Open area	Protipanická oblast
@@ -1569,6 +1600,7 @@ PCT loop {}: devices not in the schematic yet: {}	Smyčka MaR {}: přístroje za
 PCT loops	Smyčky MaR
 PDF document	Dokument PDF
 PDF document (bookmarks, linked cross references)	Dokument PDF (záložky, propojené křížové odkazy)
+PDF document with its linked documents (ZIP)	Dokument PDF s propojenými dokumenty (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	Dokumenty a metadata PDM (JSON)
 PE	PE
@@ -1609,9 +1641,10 @@ Pack to the left	Srazit doleva
 Pack to the right	Srazit doprava
 Pack upwards	Srazit nahoru
 Page / column (3.4.1)	Stránka / sloupec (3.4.1)
+Page by page	Stránka po stránce
 Page designation	Označení stránky
 Page designation (=A1+CAB1&EFS)	Označení stránky (=A1+CAB1&EFS)
-Page name	Název stránky
+Page list	Seznam stránek
 Page number	Číslo stránky
 Page numbers used more than once	Čísla stránek použitá vícekrát
 Page order	Pořadí stránek
@@ -1653,8 +1686,6 @@ Part accessories	Příslušenství dílů
 Part description	Popis artiklu
 Part differs	Artikl se liší
 Part note	Poznámka k artiklu
-Part numbers	Čísla artiklů
-Part numbers that differ only in case	Čísla artiklů lišící se jen velikostí písmen
 Part {} contains itself: {}	Díl {} obsahuje sám sebe: {}
 Part {} has no position number in the bill of materials	Artikl {} nemá v kusovníku číslo pozice
 Part {} is {} in the PLM system (used by {})	Artikl {} je v systému PLM ve stavu {} (používá {})
@@ -1922,6 +1953,7 @@ Released pages cannot be deleted	Uvolněné stránky nelze odstranit
 Remote I/O	Decentrální periferie
 Remote I/O {} has no controller	Decentrální periferie {} nemá řídicí systém
 Reopen the last project at start	Při spuštění znovu otevřít poslední projekt
+Replace by the number	Nahradit číslem
 Replace needs the text to find	Nahrazení potřebuje hledaný text
 Replacement part number	Číslo náhradního artiklu
 Replacement table {} comes from standard {}, further down the list than {}	Tabulka náhrad {} pochází z normy {}, níže v seznamu než {}
@@ -2096,6 +2128,7 @@ Sensor	Snímač
 Sensor and measurement	Senzorika a měření
 Sensor, measuring transducer	Snímač, měřicí převodník
 Sensors	Senzory
+Separator of the fields: semicolon (default), comma or tab	Oddělovač polí: semicolon (středník, výchozí), comma (čárka) nebo tab (tabulátor)
 Sequential (1, 2, 3 …)	Průběžně (1, 2, 3 …)
 Serial number	Sériové číslo
 Service unit	Jednotka úpravy vzduchu
@@ -2105,6 +2138,7 @@ Setting range	Rozsah nastavení
 Setting range of the motor protection switch	Rozsah nastavení motorového spouštěče
 Setting {} takes a single value, not a list or an object: its value is left out	Nastavení {} přijímá jedinou hodnotu, ne seznam ani objekt: jeho hodnota se vynechává
 Setting {} takes a whole number from {} to {}: {} is read as {}	Nastavení {} přijímá celé číslo od {} do {}: {} se čte jako {}
+Several copper bars are named {}: use the id	Několik měděných přípojnic má název {}: použijte ID
 Several pages would have the same full name: {}. Rename or renumber them first	Několik stránek by mělo stejný úplný název: {}. Nejprve je přejmenujte nebo přečíslujte
 Sheath colour	Barva pláště
 Sheath material	Materiál pláště
@@ -2263,7 +2297,6 @@ Suitable for drag chains	Vhodný pro energetické řetězy
 Sum	Součet
 Sun {} h a year, {} h where it shines longest	Slunce {} h ročně, {} h tam, kde svítí nejdéle
 Supplementary bonding	Doplňující ochranné pospojování
-Supplementary field	Doplňkové pole
 Supplementary fields	Doplňková pole
 Suppliers	Dodavatelé
 Supply and metering	Napájení a měření
@@ -2350,6 +2383,7 @@ Termination (from)	Zakončení (od)
 Termination (to)	Zakončení (do)
 Tessellation quality of imported 3D models	Kvalita teselace importovaných 3D modelů
 Text file	Textový soubor
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Text záložky každé stránky se zástupnými symboly rohových razítek, např. {sheet} {page.description}; {prop:…} pro libovolnou vlastnost stránky nebo projektu (výchozí: úplný název stránky a popis)
 Text sizes are heights of the capitals (ISO 3098)	Velikosti textů jsou výšky velkých písmen (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Texty dalších umístění zahozeny, protože jejich funkce mají jiné: {}
 Texts of symbols that show a parameter of the placed symbol	Texty symbolů, které zobrazují parametr umístěného symbolu
@@ -2376,6 +2410,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	Výrobce rozváděče
 The board has no outline on the layer Edge.Cuts	Deska nemá obrys ve vrstvě Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Řada rozvaděčů ve své místnosti: půdorys ve tvaru L, vnitřní stěna, dveře a okno, řada na svém místě, lišta se zásuvkou na stěně, nouzové svítidlo na stěně a kabelový žlab pod stropem.
 The cable of {} needs at least {} cores	Kabel {} potřebuje alespoň {} žil
+The cell holds a formula without a value: {}	Buňka obsahuje vzorec bez hodnoty: {}
 The change would change what {} stands for in another element	Změna by změnila význam {} v jiném prvku
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Zvolené schéma kontrol už není v žádné normě projektu a neplatí: zvolte jiné, nebo obnovte jeho soubor
 The codes set class by class for this project; a project template passes them on	Kódy nastavené třídu po třídě pro tento projekt; šablona projektu je předává dál
@@ -2404,8 +2439,10 @@ The drawing refers to the block {}, which it does not define	Výkres odkazuje na
 The embedded copy of the reference drawing is damaged	Vložená kopie referenčního výkresu je poškozena
 The embedded document {} is damaged	Vložený dokument {} je poškozen
 The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Výjimka pro Ø{} potřebuje vrták, na děrovacím lisu kruhový razník: T{} jím není
+The export lacks the linked file {}: it is not collected in the project	V exportu chybí propojený soubor {}: není v projektu shromážděn
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Profil exportu {} pochází z normy {}: chcete-li změnit profil projektu, odeberte jej z normy nebo odeberte normu ze seznamu
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Oči pozorovatele jsou alespoň 300 mm nad podlahou a pod stropem ve výšce {} mm
+The file has this ID more than once; the first row counts	Soubor obsahuje toto ID vícekrát; platí první řádek
 The file holds no symbols: export the symbol library itself in EPLAN	Soubor neobsahuje žádné symboly: exportujte v EPLANu samotnou knihovnu symbolů
 The file is damaged or not a project of Elektroplanung	Soubor je poškozený nebo to není projekt programu Elektroplanung
 The file is empty	Soubor je prázdný
@@ -2469,10 +2506,13 @@ The mounting plate of {} does not fit into {}	Montážní deska z {} se nevejde 
 The netlist has no component {} with connected pins	Seznam sítí neobsahuje součástku {} s připojenými piny
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Seznam sítí neobsahuje žádné konektory (reference J, P, X, CN, TB): uveďte součástky, jejichž piny jsou přípojkami desky
 The next free id is already in use	Další volné ID je již použito
+The node {} does not lie between two segments	Uzel {} neleží mezi dvěma úseky
+The node {} has connectors: its segments end there	Uzel {} má konektory: jeho úseky tam končí
 The number of the simulation step is too large: {}	Číslo v kroku simulace je příliš velké: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Schéma číslování zvolené pro index revize už není v žádné normě projektu a neplatí: zvolte jiné, nebo obnovte jeho soubor
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Schéma číslování druhu {} pochází z normy {}, níže v seznamu než {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schéma číslování druhu {} pochází z normy {}: chcete-li změnit schéma projektu, odeberte je z normy nebo odeberte normu ze seznamu
+The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schéma číslování {} pochází z normy {}: chcete-li změnit schéma projektu, odeberte ho z normy nebo vyřaďte normu ze seznamu
 The operation journal cannot be written ({}): {}	Deník operací nelze zapsat ({}): {}
 The operation journal stopped: its lines are not written	Deník operací se zastavil: jeho řádky se nezapisují
 The option needs a name	Volba potřebuje název
@@ -2499,6 +2539,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Rámeček výkresu {} pochází z normy {}: chcete-li změnit rámeček projektu, odeberte jej z normy nebo odeberte normu ze seznamu
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabulka stylů tisku pochází z normy {}: chcete-li změnit tabulku projektu, odeberte ji z normy nebo odeberte normu ze seznamu
 The position numbers would go beyond {}: choose a smaller start or step	Čísla pozic by překročila {}: zvolte menší začátek nebo krok
+The prefix and the suffix cannot contain @, ? or a comma	Předpona ani přípona nesmí obsahovat @, ? ani čárku
 The program name is longer than {} characters	Název programu je delší než {} znaků
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Název programu {} není číslo jako název prvního programu: nastavte jako jeho konec číslice (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Název programu {} je obsazený, vyhrazený nebo příliš dlouhý: program se jmenuje {}
@@ -2509,9 +2550,13 @@ The project does not open: {}	Projekt nelze otevřít: {}
 The project file {} is missing	Soubor projektu {} chybí
 The project folder holds a backup of {}: {}	Složka projektu obsahuje zálohu z {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Složka projektu je pro denní zálohu příliš velká (více než {} MB)
+The project has no ID yet, by which its wires are recognised: save it first	Projekt ještě nemá ID, podle kterého se poznají jeho vodiče: nejprve jej uložte
+The project has no copper bars	Projekt nemá žádné měděné přípojnice
 The project has no device of this tag	Projekt nemá přístroj s tímto označením
+The project has no linked files collected in it	V projektu nejsou shromážděny žádné propojené soubory
 The project has no panel layout	Projekt nemá rozvržení rozváděče
 The project has no report blocks	Projekt nemá žádné bloky výkazů
+The project has several copper bars: name one	Projekt má několik měděných přípojnic: uveďte jednu
 The project has several enclosures: name one	Projekt má několik skříní: uveďte jednu
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projekt je ve formátu souboru {}, zapsaném novější verzí OpenECraft; tato verze ({}) otevírá formáty souborů do {}. Aktualizujte OpenECraft, abyste jej mohli otevřít.
 The project is in the older file format {}: upgrade it first	Projekt je ve starším formátu souboru {}: nejprve jej převeďte
@@ -2542,14 +2587,20 @@ The revision is not approved	Revize není schválena
 The revision is not in review	Revize není v kontrole
 The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Zvolený styl revizí už není v žádné normě projektu a neplatí: zvolte jiný, nebo obnovte jeho soubor
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Místnost s řadou skříní a jejími čerpadly: motory čerpadel napájené kabelovými vývodkami ve střechách skříní, čerpadlo a nádrž stojící na podlaze, kulové kohouty a manometr na stěně a potrubí DN25 vodního okruhu vedené ve 3D podél potrubní trasy na stěně.
+The row has no ID	Řádek nemá ID
+The row has no quantity	Řádek nemá množství
+The row is for the part {}, the project has {} there	Řádek je pro artikl {}, projekt tam má {}
+The rows of the part have different position numbers: {}	Řádky artiklu mají různá čísla pozic: {}
 The scale must be greater than 0	Měřítko musí být větší než 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Sekce [mill_lift] musí nástroj zvednout na řádku před {x} a {y} a spustit na řádku za nimi
 The section [{}] needs the placeholders {}	Sekce [{}] potřebuje zástupné symboly {}
 The section needs a name	Oddíl potřebuje název
+The segment {} has no length to split there	Úsek {} tam nemá délku k rozdělení
 The separator of join stays its first argument	Oddělovač funkce join zůstává jejím prvním argumentem
 The sides of the outline cross or touch each other	Strany obrysu se kříží nebo dotýkají
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simulace se zastavila v čase {} s v kroku {}: obvod a program PLC mají příliš mnoho k výpočtu. Čekejte kratší dobu nebo dejte PLC delší cyklus
 The slanted walls of {} rooms: they got corners at right angles	Šikmé stěny místností (počet: {}): dostaly pravoúhlé rohy
+The start is 0 to {}, the step 1 to {}	Počáteční hodnota je 0 až {}, krok 1 až {}
 The subproject needs a name	Podprojekt potřebuje název
 The symbol connects the shield of a cable, and no cable is chosen for it or the shield was removed. Fix: choose the cable and its shield in the properties of the symbol, or delete the symbol.	Symbol připojuje stínění kabelu, ale není pro něj vybrán kabel nebo bylo stínění odstraněno. Náprava: vyberte kabel a jeho stínění ve vlastnostech symbolu, nebo symbol smažte.
 The symbol has no connection points.	Symbol nemá žádné přípojné body.
@@ -2600,6 +2651,7 @@ This is no file of a CNC machine	Toto není soubor stroje CNC
 This is subproject {} of {}	Toto je podprojekt {} projektu {}
 This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first	Tento program odřezává přídržné můstky: kus, který je ještě v plechu, se uvolní. Nejprve kusy vylomte nebo přidržte
 This project is not a subproject	Tento projekt není podprojekt
+This quantity is counted by the program: change what it counts	Toto množství počítá program: změňte to, co počítá
 Thousand circular mils	Tisíc kruhových milů
 Threads	Závity
 Through hole	Průchozí otvor
@@ -2632,6 +2684,8 @@ Timer relay coil, on-delay	Cívka časového relé, zpožděný přítah
 Title block {} comes from standard {}, further down the list than {}	Rohové razítko {} pochází z normy {}, níže v seznamu než {}
 Title blocks and report forms	Rohová razítka a formuláře výkazů
 To order	K objednání
+To the left	Doleva
+To the right	Doprava
 Tonne	Tuna
 Tool number {} is used twice	Číslo nástroje {} je použito dvakrát
 Tool {} has no usable size	Nástroj {} nemá použitelný rozměr
@@ -2689,6 +2743,7 @@ Two connection symbols on page {} lie on the same point	Dva symboly spojení na 
 Two devices of this run would get the tag {}	Dva přístroje tohoto číslování by dostaly označení {}
 Two numbers side by side cannot be told apart: give one a width, as in {number:3}	Dvě čísla vedle sebe nelze rozlišit: zadejte jednomu šířku, jako v {number:3}
 Two pages would get the same name	Dvě stránky by dostaly stejný název
+Two pages would have the same full name: {}. Rename or renumber them first	Dvě stránky by měly stejný úplný název: {}. Nejprve je přejmenujte nebo přečíslujte
 Two points of an escape route lie on each other	Dva body únikové cesty leží na sobě
 Two programs would get the same name: it needs {enclosure} or {enclosure_number}, and {sheet} or {number}	Dva programy by měly stejný název: je třeba {enclosure} nebo {enclosure_number} a {sheet} nebo {number}
 Two-way switch (installation)	Střídavý přepínač (instalace)
@@ -2708,26 +2763,34 @@ Unit of length of imported 3D models that name none	Jednotka délky importovaný
 Unit of measurement	Měrná jednotka
 Unit price	Jednotková cena
 Unknown cable {}	Neznámý kabel {}
+Unknown character set {}, use utf-8, utf-8-bom or windows-1252	Neznámá znaková sada {}, použijte utf-8, utf-8-bom nebo windows-1252
 Unknown copy scope {}: give full, without_reports, header or interactive	Neznámý rozsah kopie {}: zadejte full, without_reports, header nebo interactive
 Unknown function {}	Neznámá funkce {}
 Unknown function {} in the formula	Neznámá funkce {} ve vzorci
-Unknown handle: {}	Neznámý úchopový bod: {}
 Unknown job {}	Neznámá zakázka {}
 Unknown kind of furniture: {}	Neznámý druh nábytku: {}
 Unknown letter-code class: {}	Neznámá třída písmenného kódu: {}
 Unknown mounting point: {}	Neznámý montážní bod: {}
 Unknown object: {}	Neznámý objekt: {}
+Unknown order of the bookmarks: {}	Neznámé uspořádání záložek: {}
+Unknown page aspect: {}	Neznámý aspekt stránky: {}
 Unknown placeholder {} in the file name	Neznámý zástupný symbol {} v názvu souboru
+Unknown placeholder {} in the text of the bookmarks	Neznámý zástupný symbol {} v textu záložek
 Unknown revision	Neznámá revize
+Unknown scope {}, use all or new	Neznámý rozsah {}, použijte all nebo new
+Unknown separator {}, use semicolon, comma or tab	Neznámý oddělovač {}, použijte semicolon, comma nebo tab
 Unknown settings level: {}	Neznámá úroveň nastavení: {}
+Unknown source {}, use panel, harness or all	Neznámý zdroj {}, použijte panel, harness nebo all
 Unknown symbol '{}'	Neznámý symbol '{}'
 Unknown tool {}	Neznámý nástroj {}
 Unknown type {}	Neznámý typ {}
 Unknown use of a room: {}	Neznámé využití místnosti: {}
 Unknown variable {}	Neznámá proměnná {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Neznámé přiblížení {}: keep, page nebo 10 až 1600 procent
 Unused connection points	Nepoužité připojovací body
 Upper limit of the setting range	Horní mez rozsahu nastavení
 Upstream	Předřazený
+Upwards	Nahoru
 User defined	Uživatelsky definováno
 User symbols	Uživatelské symboly
 Utilisation (%)	Využití (%)
@@ -2787,18 +2850,22 @@ Wattmeter and varmeter, recording	Wattmetr a varmetr, zapisovací
 Wattmeter, recording	Wattmetr, zapisovací
 Wavemeter	Vlnoměr
 Wearing part	Rychle opotřebitelný díl
+Weight (kg)	Hmotnost (kg)
 Weld stud	Přivařovací svorník
 Weld studs	Přivařovací svorníky
 Wetted material	Materiál ve styku s médiem
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	Co ukáže odkaz na místo na stránce: keep (přiblížení prohlížeče, výchozí), page (celá stránka) nebo procento velikosti výkresu, např. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	To, co znečištění ponechá z denního světla na skle, je nad 0 a nanejvýš 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Co listy půdorysů kreslí vedle svých místností, například legendy a poznámky
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Kde pokračují vodiče končící na odkazu ({}): žádný odkaz druhého listu neukazuje zpět
 Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)	Která vlastnost souboru vyplní kterou vlastnost projektu: Sada.Název=klíč vlastnosti, oddělené středníky (výchozí: vlastnosti stejného názvu definované v projektu)
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Který odkaz pokračuje ve vodiči na druhém listu: počet dvojic odkazů spojených podle pořadí: {}
+Which wires: all (default) or new, those no machine got yet or got otherwise (mark_wires_exported)	Které vodiče: all (všechny, výchozí) nebo new, ty, které ještě žádný stroj nedostal nebo dostal jinak (mark_wires_exported)
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Kdo schválil poslední revizi (kontrola); {rev.2.approved_by}: předchozí
 Whole drawing	Celý výkres
 Width (mm)	Šířka (mm)
 Winding connection	Zapojení vinutí
+Windows-1252 has no character {} ({}): save the list in UTF-8 or change the text	Windows-1252 nemá znak {} ({}): uložte seznam v UTF-8 nebo změňte text
 Wire assigned to unknown cable {}	Vodič přiřazen k neznámému kabelu {}
 Wire colour GNYE is reserved for protective conductors ({})	Barva vodiče GNYE je vyhrazena pro ochranné vodiče ({})
 Wire colours and cross-sections	Barvy a průřezy vodičů
@@ -2814,6 +2881,7 @@ Wire refers to unknown connection class {}	Spoj odkazuje na neznámou třídu sp
 Wire {} – {} changed after it was wired	Vodič {} – {} byl po zapojení změněn
 Wire {} – {} changed after one end of it was connected	Vodič {} – {} byl změněn po připojení jednoho konce
 Wires at connection points	Vodiče na přípojných bodech
+Wires in the list: harness, panel (single wires of the panel layout) or all (default: harness, panel in a project without harnesses)	Vodiče v seznamu: harness, panel (jednotlivé vodiče rozvržení rozváděče) nebo all (výchozí: harness, v projektu bez kabelových svazků panel)
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Vodiče, symboly kabelů, definice spojení, definice kabelů, spojení sběrnice a polní kabely svázány s kabelem svého označení
 Wires, cables and tubes	Vodiče, kabely a trubky
 Wiring machine	Automat na zpracování vodičů
@@ -2976,6 +3044,7 @@ yellow	žlutá
 {} (the files as they were: {})	{} (původní soubory: {})
 {} (unused)	{} (nepoužito)
 {} ({}) is not connected to the equipotential bonding	{} ({}) není připojeno k ochrannému pospojování
+{} and {}	{} a {}
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} a {} jsou svorkovnice, konektor nebo karta PLC a nelze je sloučit
 {} and {} are not selective	{} a {} nejsou selektivní
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} a {} mají výsledky v revizní zprávě; nejprve vymažte výsledky jednoho z nich
@@ -3011,6 +3080,7 @@ yellow	žlutá
 {} has an unknown placeholder. Known are: {}	{} obsahuje neznámý zástupný symbol. Známé jsou: {}
 {} has neither a light distribution nor a luminous flux	{} nemá rozložení svítivosti ani světelný tok
 {} has no MTTFd, B10d, PL or PFHd	{} nemá MTTFd, B10d, PL ani PFHd
+{} has no copper bars	{} nemá žádné měděné přípojnice
 {} has no door or window {}	{} nemá dveře ani okno {}
 {} has no input or output {}	{} nemá vstup ani výstup {}
 {} has no input {}	{} nemá vstup {}
@@ -3060,6 +3130,7 @@ yellow	žlutá
 {} is not a connection point, e.g. -K1:13	{} není přípojný bod, např. -K1:13
 {} is not a name	{} není název
 {} is not a property of {}	{} není vlastností {}
+{} is not a terminal part	{} není artikl svorky
 {} is not a time	{} není čas
 {} is not a variable for whole numbers	{} není proměnná pro celá čísla
 {} is not an approver of this project	{} není schvalovatelem tohoto projektu
@@ -3222,6 +3293,7 @@ yellow	žlutá
 {}: mounting planes {} and {} run into each other	{}: montážní roviny {} a {} se prolínají
 {}: mounting problem {}: {}	{}: problém s montáží {}: {}
 {}: no consumption data for {}	{}: žádné údaje o spotřebě pro {}
+{}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: žádná data vrtání, otvory nebo výřezy na {} jsou předpokládané: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: žádný artikl propojky pro propojku {} (technické údaje Jumper artiklu svorky)
 {}: no light	{}: žádné světlo
 {}: no part assigned	{}: není přiřazen žádný artikl

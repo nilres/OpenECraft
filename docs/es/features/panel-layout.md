@@ -67,6 +67,24 @@ los muestran.
   colocar" con sus dimensiones reales tomadas de los datos de artículos (contactor +
   bloque auxiliar se suman en profundidad, los regleteros son tan largos como sus bornes
   y reservas) y se ajustan a los carriles; girar, eliminar.
+- Varios aparatos de una vez: Ctrl+clic o Mayús+clic los elige en la lista, *Colocar …
+  aparatos en fila* toma todos los que muestra (el filtro la reduce). Un clic coloca el
+  primero y cada uno de los demás junto al anterior: en la dirección y con la *Separación*
+  ajustadas sobre la vista (`R` gira la dirección), saltando lo que estorba. Una fila sigue
+  el carril donde está el primero y termina con él; junto a un carril termina con la cara, y
+  atravesada a su carril solo tiene un aparato. Los que no caben quedan para el siguiente
+  clic. En una sala los aparatos se colocan uno a uno. Comando: `place_devices_in_row`.
+- Las *Opciones de colocación* sobre la vista indican cómo se coloca en un armario un aparato, una
+  fila, un accesorio, un carril, un canal o un sistema de barras, y la vista previa muestra lo que hace
+  el clic. *Punto de agarre*: el punto que cuelga del puntero, en una fila el de su primer aparato.
+  *Desplazamiento*: a qué distancia del punto pulsado va. *Centrado*: en el centro del espacio libre,
+  entre sus vecinos; si no, en su carril o cara: un aparato a lo largo de su carril, una fila entera, un
+  carril o canal a lo largo de su longitud. Lo que no cabe en medio va como sin la opción. *Cantidad*
+  (accesorios, carriles, canales, barras) lo repite en una dirección con una separación, tantas veces
+  como quepa. *Longitud* (carriles, canales, barras) toma la del espacio libre o la del carril o canal
+  más cercano de la misma dirección: los dos extremos del que está al lado, la longitud del que está en
+  línea. Las opciones se mantienen hasta *Restablecer*. Los comandos `place_cabinet_device`,
+  `place_devices_in_row`, `place_accessory` y `place_profile` tienen las mismas opciones.
 - **Punto de agarre y punto de montaje.** Un elemento arrastrado solo o colocado se sujeta por
   uno de sus puntos, el *punto de agarre* (rojo): los bordes y el centro del clip de carril de
   un dispositivo, las esquinas, los centros de los bordes y el centro de su parte trasera, o
@@ -445,6 +463,16 @@ de artículo (`Mounting holes: M5: 9,12; 69,72`) o dos taladros predeterminados;
 **exportación NC** por envolvente y cara como DXF o DWG (contorno, una capa por diámetro
 de taladro, recortes, los girados o redondeados como su contorno) o CSV (con el giro y el
 radio de esquina de cada recorte).
+
+Un artículo sin taladros de fijación, o sin recorte para la puerta, se taladra por
+suposición: dos taladros en esquinas opuestas, un recorte según su contorno (Ø 22,5 mm en
+aparatos de mando y señalización). La comprobación *Datos de taladrado* nombra estos
+elementos, y `machining_plan` y `cnc_program` los enumeran (`assumed`). *Mecanizado* en
+las propiedades de un elemento, desactivado (`set_panel_item machining=false`), omite sus
+taladros y recortes del patrón de taladrado y de los programas, para lo que se hace a mano
+o ya existe (`left_out` enumera el elemento). Sus tornillos siguen en la lista de
+materiales, la distribución de montaje sigue mostrando sus taladros y recortes, y las
+comprobaciones siguen contando sus distancias.
 
 Un carril de montaje siempre se atornilla o se remacha (*Fijación* en sus propiedades:
 agujero roscado, agujero pasante con tuerca, tuerca remachable, remache ciego o
