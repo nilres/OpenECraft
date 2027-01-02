@@ -99,7 +99,7 @@ fn ten_connected_drawings_become_three_terminals_of_four_points() {
     // Three terminals of the part in the bill of materials, no problem on the strip.
     let bill = strips::device_parts(&prj, "-X1", true, &|_| false);
     assert!(bill.contains(&("ACME.4".into(), 3.0)), "{bill:?}");
-    assert!(strips::distributed::findings(&prj, "-X1").is_empty());
+    assert!(strips::distributed::findings(&prj, "-X1", &prj.pieces()).is_empty());
     // A second time nothing is left to do.
     let before = serde_json::to_value(&prj.pages).unwrap();
     let again = run(&mut prj, &[], &o).unwrap();
@@ -357,7 +357,7 @@ fn an_optimised_terminal_takes_the_part_of_an_area() {
     areas::set_part(&mut prj, "-X1", id, "ACME.X").unwrap();
     assert_eq!(area_parts::take_points(&mut prj, "-X1", id).unwrap().len(), 3);
     assert_eq!(shown(&prj), texts(&[("1", &["x", "y", "z"])]));
-    assert!(strips::distributed::findings(&prj, "-X1").is_empty());
+    assert!(strips::distributed::findings(&prj, "-X1", &prj.pieces()).is_empty());
     assert_eq!(at_clamps(&prj), wires);
     assert!(one_net(&prj, &coils));
     let again = run(&mut prj, &[], &o).unwrap();
