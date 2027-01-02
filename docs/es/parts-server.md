@@ -613,3 +613,9 @@ un catálogo como archivo ZIP de su carpeta de artículos, *Importar ZIP…* imp
 lista los artículos que fallaron) y *Usuarios*
 (administradores) las cuentas y los roles. *Logotipos* junto al menú de idioma muestra u
 oculta los logotipos en la lista de catálogos (se recuerda).
+
+*Comprobar artículos* comprueba todos los artículos del servidor como lo hace
+`check_parts --library true` de la [línea de comandos](command-line.md) y lista los
+hallazgos; un clic en una línea abre el artículo. Los artículos encontrados también se
+marcan en el árbol, y la lista sigue cada cambio guardado mientras está abierta.
+*Comprobaciones* desactiva comprobaciones sueltas (se recuerda).

@@ -6,7 +6,6 @@ use openecraft_core::format_lang::Value;
 use openecraft_core::issue::Issue;
 use openecraft_core::model::Project;
 use openecraft_core::review::Status;
-use openecraft_core::structure;
 use std::collections::HashMap;
 
 /// A message of the project check with the texts of its row.
@@ -55,7 +54,7 @@ pub fn issue_rows(prj: &Project, issues: &[Issue], checks: &HashMap<String, Stri
             let (page, object) = match i.target {
                 Some((p, id)) => {
                     let page = prj.pages.get(p);
-                    (page.map(structure::page_full_name).unwrap_or_default(), page.and_then(|pg| pg.symbols.iter().find(|s| s.id == id)).map(|s| s.tag.clone()).unwrap_or_default())
+                    (page.map(|pg| prj.page_full_name(pg)).unwrap_or_default(), page.and_then(|pg| pg.symbols.iter().find(|s| s.id == id)).map(|s| s.tag.clone()).unwrap_or_default())
                 }
                 None => (String::new(), i.parts.join(", ")),
             };
@@ -142,7 +141,7 @@ pub fn comment_rows(prj: &Project) -> Vec<CommentRow> {
                 row,
                 number: n + 1,
                 page,
-                page_name: page.map(|i| structure::page_full_name(&prj.pages[i])).unwrap_or_default(),
+                page_name: page.map(|i| prj.page_full_name(&prj.pages[i])).unwrap_or_default(),
                 status: c.status,
                 author: c.author.clone(),
                 date: c.date.clone(),

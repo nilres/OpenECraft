@@ -337,7 +337,7 @@ fn put(e: &mut Enclosure, mut item: PanelItem) {
 /// How far from its face an item is when it is mounted on it: a device lies on it, any other
 /// item keeps its distance (a rail on standoffs), and one that comes from another item gets the
 /// distance its part is let into the face by.
-fn on_face(e: &Enclosure, item: &PanelItem, parts: &[Part]) -> f32 {
+pub(super) fn on_face(e: &Enclosure, item: &PanelItem, parts: &[Part]) -> f32 {
     if item.kind == ItemKind::Device {
         return 0.0;
     }
