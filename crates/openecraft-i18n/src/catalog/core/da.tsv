@@ -3,6 +3,7 @@
 (missing main function)	(hovedfunktion mangler)
 (no part)	(ingen artikel)
 (open)	(åben)
+(part not in project – synchronize parts)	(artiklen er ikke i projektet – synkroniser artikler)
 - - closes a loop, not to scale	- - lukker en sløjfe, ikke i mål
 // branch not to scale	// gren ikke i målestok
 1 · First circuit: push buttons and lamps	1 · Første kreds: trykknapper og lamper
@@ -38,6 +39,7 @@ A daylight factor lies between 0 and 100 %; 0 takes that of the use	En dagslysfa
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Et apparat eller tilbehør er skruet på en plade, men dets artikel angiver ingen monteringshuller, eller et apparat sidder i døren, og dets artikel angiver ingen udskæring. Boremønsteret og maskinernes programmer antager så to huller i modsatte hjørner eller en udskæring efter dets omrids (Ø 22.5 mm for betjenings- og signalapparater), som måske ikke passer. Løsning: indtast artiklens monteringshuller eller udskæring fra producentens tegning, eller slå Bearbejdning fra for elementet, og lav dem i hånden.
 A device tag must not be empty	En komponentbetegnelse må ikke være tom
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Et stof lader 0 til 1 af lyset passere, og dets åbninger udgør højst så meget
+A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	En funktion overtager sit mærke fra naboen i søgeretningen, men der ligger ingen, eller naboen har nu et andet mærke. Funktionen beholder det mærke, den havde. Løsning: flyt den hen ved siden af sin enhed, overtag mærket i dens egenskaber, eller indtast mærket, så det er dens eget.
 A harness goes with the source harness, an enclosure with the source panel	Et ledningsnet hører til kilden harness, en kapsling til kilden panel
 A harness or a cable accessory shows a tag other than the name of its device	Et ledningsnet eller et kabeltilbehør viser en anden betegnelse end navnet på sin enhed
 A let line is a variable, not an element	En let-linje er en variabel, ikke et element
@@ -105,6 +107,7 @@ Accessory {} refers to the unknown cable {}	Tilbehør {} henviser til det ukendt
 Accumulator	Akkumulator
 Accuracy	Nøjagtighed
 Accuracy class	Nøjagtighedsklasse
+Across	På tværs
 Activate option {} first: it hides content of these pages	Aktivér først option {}: den skjuler indhold på disse sider
 Activate option {} in the target project first	Aktivér først option {} i målprojektet
 Active channel of a safety pair	Aktiv kanal i et sikkerhedspar
@@ -120,6 +123,7 @@ Address {} is used by {} and {}	Adressen {} bruges af {} og {}
 Adhesive	Lim
 Adjustable output voltage	Justerbar udgangsspænding
 Administer the server	Administrer serveren
+Adopted tags	Overtagne mærker
 Alarm limit H	Alarmgrænse H
 Alarm limit HH	Alarmgrænse HH
 Alarm limit L	Alarmgrænse L
@@ -166,6 +170,8 @@ Approved by	Godkendt af
 Areas filled with a colour of their own are filled in the colour of their line.	Flader udfyldt med deres egen farve udfyldes med farven på deres linje.
 Arms {} and {}	Arme {} og {}
 Assemblies that contain themselves	Samlinger, der indeholder sig selv
+Assembly overview	Samlingsoversigt
+Assembly part	Samlingens artikel
 Asset number	Aktivnummer
 Assumed	Antaget
 At most {} pieces can be drawn at once	Højst {} dele kan tegnes på én gang
@@ -222,6 +228,7 @@ Bonding {}	Potentialudligning {}
 Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Bogmærker efter sidetræet (structure, standard) eller i en gruppe pr. sidetype (page_type)
 Both ends	Begge ender
 Bounce time	Prelletid
+Boxes only	Kun enhedsbokse
 Brake (electromagnetic)	Bremse (elektromagnetisk)
 Brake torque	Bremsemoment
 Brake voltage	Bremsespænding
@@ -1031,6 +1038,7 @@ Inner wall {}, side {}	Indervæg {}, side {}
 Input delay	Indgangsforsinkelse
 Input voltage	Indgangsspænding
 Inputs from	Indgange fra
+Inputs used	Brugte indgange
 Inrush current	Indkoblingsstrøm
 Inside (°C)	Indvendig (°C)
 Inside a square: a QR code with this content	I et kvadrat: en QR-kode med dette indhold
@@ -1398,6 +1406,7 @@ Names structure identifier row {}, which the files do not have	Nævner række {}
 Names {}, which the files do not have	Nævner {}, som filerne ikke har
 Needs the right {}	Kræver rettigheden {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Hverken en Excel-projektmappe (.xlsx) eller en CSV-fil i UTF-8
+Nesting level	Indlejringsniveau
 Net {}	Net {}
 Nets	Net
 Network (m)	Net (m)
@@ -1577,6 +1586,7 @@ Output power	Udgangseffekt
 Output signal	Udgangssignal
 Output voltage	Udgangsspænding
 Outputs to	Udgange til
+Outputs used	Brugte udgange
 Outside	Udenfor
 Outside of wall {}	Ydersiden af væg {}
 Outside the folder that may be used	Uden for den mappe, der må bruges
@@ -1623,6 +1633,7 @@ PLC assignment list	PLC-tildelingsliste
 PLC card 8 digital inputs	PLC-kort 8 digitale indgange
 PLC card 8 digital outputs	PLC-kort 8 digitale udgange
 PLC card data of {} without PLC points	PLC-kortdata for {} uden PLC-punkter
+PLC card overview	Oversigt over PLC-kort
 PLC card {} is not assigned to a station	PLC-kortet {} er ikke tildelt en station
 PLC card {}: station {} does not exist	PLC-kort {}: Stationen {} findes ikke
 PLC channel {}	PLC-kanal {}
@@ -1735,6 +1746,7 @@ Pin {} of plug {} has only the other side	Ben {} på stikket {} har kun den ande
 Pipe	Rørledning
 Piston diameter	Stempeldiameter
 Piston rod diameter	Stempelstangsdiameter
+Placed macros	Placerede makroer
 Planned	Planlagt
 Plant	Anlæg
 Plant number	Anlægsnummer
@@ -1897,6 +1909,7 @@ Pushbutton NO	Trykknap sluttekontakt
 Pyramid roof	Pyramidetag
 QR code	QR-kode
 Qty	Antal
+Qty per assembly	Antal pr. samling
 RCD {} mA	RCD {} mA
 Radian	Radian
 Radiation	Stråling
@@ -2088,6 +2101,7 @@ Scenario step	Scenarietrin
 Schematic (multi-line)	Diagram (flerstreget)
 Schematic A4 portrait	Diagram A4 stående
 Screen fabric, 5 % open	Screenstof, 5 % åbent
+Search direction of tag adoption	Søgeretning for overtagelse af mærke
 Second	Sekund
 Second end only	Kun anden ende
 Secondary voltage	Sekundærspænding
@@ -2691,6 +2705,7 @@ Timer relay coil, off-delay	Spole til tidsrelæ, frafaldsforsinket
 Timer relay coil, on-delay	Spole til tidsrelæ, tiltrækningsforsinket
 Title block {} comes from standard {}, further down the list than {}	Tegningshovedet {} kommer fra standarden {}, længere nede i listen end {}
 Title blocks and report forms	Tegningshoveder og rapportformularer
+Title page	Titelside
 To order	Skal bestilles
 To the left	Til venstre
 To the right	Til højre
@@ -3234,6 +3249,7 @@ yellow	gul
 {}: PV arrays {} and {} lie over each other	{}: solcelleanlæg {} og {} ligger over hinanden
 {}: \"{}\" is not one of {}	{}: \"{}\" er ikke en af {}
 {}: a TT system needs a residual current device	{}: Et TT-system kræver en fejlstrømsafbryder
+{}: a cable has 1 to {} cores	{}: et kabel har 1 til {} ledere
 {}: a layer name has at most {} characters	{}: et lagnavn har højst {} tegn
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: et lagnavn har kun bogstaverne A til Z, cifre og tegnene _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: en skærm er tegnet, men kablet er indstillet til ingen skærm
@@ -3242,6 +3258,8 @@ yellow	gul
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: en ledning på {} mm² er tyndere, end tilslutningspunktet tager (mindst {} mm²)
 {}: accessory {} fits none of the device's parts	{}: tilbehøret {} passer ikke til nogen af enhedens artikler
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: betjeningselement {} er {} mm over gulvet, anbefalet {} … {} mm
+{}: adopts its tag, but no function lies in its search direction; it keeps the tag it had	{}: overtager sit mærke, men der ligger ingen funktion i dens søgeretning; den beholder det mærke, den havde
+{}: adopts its tag, but the function in its search direction is {} now	{}: overtager sit mærke, men funktionen i dens søgeretning er nu {}
 {}: air-termination rod {} stands off the roofs	{}: fangstang {} står uden for tagene
 {}: auxiliary function(s) without main function	{}: hjælpefunktion(er) uden hovedfunktion
 {}: block {} has no terminal on level {}	{}: blok {} har ingen klemme på etage {}
@@ -3256,6 +3274,7 @@ yellow	gul
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: tegn i dette navn, der kan afslutte en kommentar eller en linje, skrives som _ i programmet
 {}: column {} holds a formula without a value: {}	{}: Kolonnen {} indeholder en formel uden værdi: {}
 {}: compression method not supported	{}: komprimeringsmetoden understøttes ikke
+{}: conductors of different cross-sections are entered as a list of cores	{}: ledere med forskellige tværsnit indtastes som en liste af ledere
 {}: connection point {} of terminal {} is drawn {} times	{}: tilslutningspunkt {} på klemme {} er tegnet {} gange
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: symbolets tilslutningspunkter {} er forbundet; kun en tegning uden ledninger kan være en parkrydsreference
 {}: connection points {} used by {} functions (pages {})	{}: tilslutningspunkter {} bruges af {} funktioner (sider {})
@@ -3304,6 +3323,7 @@ yellow	gul
 {}: mounting planes {} and {} run into each other	{}: monteringsplanerne {} og {} går ind i hinanden
 {}: mounting problem {}: {}	{}: monteringsproblem {}: {}
 {}: no consumption data for {}	{}: ingen forbrugsdata for {}
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: intet tværsnit, f.eks. 4x1.5 eller 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: ingen boredata, huller eller udskæringer på {} er antaget: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ingen broartikel til broen {} (tekniske data Jumper for klemmeartiklen)
 {}: no light	{}: intet lys

@@ -96,6 +96,8 @@ pub enum Step {
     Number { strip: String, args: Value },
     /// A numbering scheme saved or removed: the parameters of the command `set_member_numbering`.
     NumberingScheme(Value),
+    /// The lines drawn between neighbouring terminals made jumpers of this kind.
+    DrawnJumpers { strip: String, kind: JumperKind },
     /// The terminals numbered 1 … n.
     Renumber(String),
     /// The level of the terminal as the strip shows it.
@@ -125,7 +127,7 @@ pub enum Open {
 
 /// The commands of the terminal strip plugin the strip pane runs are there.
 pub fn terminals_on(plugins: &Plugins) -> bool {
-    ["set_strip", "set_jumper_kind", "move_terminal", "move_terminals", "sort_strip", "join_terminals", "split_terminals", "set_main_terminals", "set_area_part", "set_terminals_open", "number_terminals", "renumber_strip", "renumber_jumpers"].iter().all(|c| plugins.command(c).is_some())
+    ["set_strip", "set_jumper_kind", "jumpers_from_drawing", "move_terminal", "move_terminals", "sort_strip", "join_terminals", "split_terminals", "set_main_terminals", "set_area_part", "set_terminals_open", "number_terminals", "renumber_strip", "renumber_jumpers"].iter().all(|c| plugins.command(c).is_some())
 }
 
 /// Why the clicks of the strip pane that run its commands are unavailable.
@@ -380,6 +382,12 @@ pub fn engineering_step(session: &mut Session, plugins: &Plugins, parts_db: &Par
         Step::NumberingScheme(args) => {
             terminals(plugins)?;
             run_named(session, plugins, "set_member_numbering", args).map(|_| None)
+        }
+        Step::DrawnJumpers { strip, kind } => {
+            terminals(plugins)?;
+            let out = run_named(session, plugins, "jumpers_from_drawing", json!({ "strip": strip, "kind": kind.code() }))?;
+            let made = out["drawn"].as_array().map_or(0, |d| d.iter().filter(|d| d["jumper"] == true).count());
+            Ok(Some(tr_fmt!("{}: {} lines are jumpers now", strip, made)))
         }
         Step::Renumber(strip) => {
             terminals(plugins)?;

@@ -242,6 +242,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Zaaglijst koperrails
 Core designation	Aanduiding van de ader
 Core designation to put it before; without it: at the end	Aanduiding van de ader waarvóór hij komt; zonder: aan het einde
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Aderbenamingen, gescheiden door spaties, bijv. BN BK GY GNYE, of het aantal aders met hun doorsnede: 4x1.5, 4G1.5 (een daarvan de beschermingsleiding GNYE), 2x2x0.5 (paren)
 Corner points in metres	Hoekpunten in meter
 Corner points on the mounting plate in mm	Hoekpunten op de montageplaat in mm
 Corner radius of a rectangular cutout in mm	Hoekradius van een rechthoekige uitsparing in mm
@@ -471,6 +472,7 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat pattern of a copper bar (DXF)	Uitslag van een koperrail (DXF)
 Flat patterns of all copper bars (DXF, ZIP)	Uitslagen van alle koperrails (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Platte daken en vrijstaand: richting waarin de modules wijzen in graden, tegen de klok in van bovenaf gezien (0: naar +z)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	Volgt de verbinding van een draad over alle pagina's: het net tot de volgende aansluitpunten, het signaal verder door klemmen en beveiligingsapparaten, of de potentiaal ook door schakelapparaten
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Voor een symbool: de sleutel van het meegeleverde symbool in plaats waarvan het wordt getekend, bijv. coil; beide moeten dezelfde aansluitpunten hebben
 Forgets the whole record instead: every wire is new again	Vergeet in plaats daarvan de hele registratie: elke draad is weer nieuw
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Formulier: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (klem- en kabelschema's als tekening), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
@@ -501,6 +503,7 @@ Functional assignment (==) the box sets; empty = inherited	Functionele toewijzin
 Functional assignment (==) the region gives; empty = inherited	Functionele toewijzing (==) die het gebied geeft; leeg = geërfd
 Functional assignment aspect (==) of the page; the devices on the page move along	Aspect functionele toewijzing (==) van de pagina; de apparaten op de pagina gaan mee
 Functional assignment filter (==)	Filter functionele toewijzing (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	Functies met een overgenomen codering houden die in plaats van die van hun nieuwe buur over te nemen
 Furniture: its id as list_lighting shows it	Meubilair: zijn id zoals list_lighting het toont
 Further device tags of the loop, separated by commas or blanks	Verdere apparaataanduidingen van de lus, gescheiden door komma's of spaties
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Verdere parameters van de export als naam=waarde, gescheiden door komma's (zie list_exports), bijv. harness=-WH1
@@ -828,6 +831,7 @@ Lists what the circuit moves in the simulation: the motions of the project and t
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Somt op wat de verlichtingsberekening van de ruimtes weet: gebruik, vereiste verlichtingssterkte (lx), gelijkmatigheid, werkvlak, reflectiefactoren en de armaturen met hun plaats in de plattegrond van de ruimte (x, z in mm), hoogte boven de vloer, lichtstroom (lm), vermogen (W) en waar hun lichtverdeling vandaan komt (file, flux: alleen de lichtstroom is bekend, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Toont waar een apparaat voorkomt: zijn symbolen op pagina's en zijn elementen in de kastopbouw, elk met zijn weergavetype (multi_line, single_line, overview, panel_2d, layout_3d …)
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Geeft aan waar een toebehorenartikel in een behuizing past: de vrije velden van een meter- of verdeelkast (artikelgegevens Fields en Rows), de vrije openingen in de zijwanden voor een frame dat behuizingen verbindt (artikelgegevens Opening en Side openings), de zijden van de behuizing waarvan het toebehoren is, de apparaten bij wier artikel het past
+Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	Geeft aan waar elke potentiaal in de tekening staat: haar potentiaalsymbolen en onderbrekingspunten met hun kruisverwijzingen, haar pagina's en haar draden
 Load losses of the transformer in W (0: typical)	Kortsluitverliezen van de transformator in W (0: typisch)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Belastingen van het net, belasting van elk beveiligingsapparaat, vraag met de gelijktijdigheidsfactor, fasebalans en belastingsbudgetten van de voedingen
 Loads the potential definitions of a standard (replaces those of the same name)	Laadt de potentiaaldefinities van een norm (vervangt die met dezelfde naam)
@@ -1271,6 +1275,7 @@ Position {} / {} mm lies outside the page ({} x {} mm)	Positie {} / {} mm ligt b
 Potential definitions, wire defaults and wire colours	Potentiaaldefinities, standaardwaarden en kleuren van draden
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	Potentiaalsoorten waarvan de verbindingen geen nummer krijgen, gescheiden door komma's (l, n, pe, dc_plus, dc_minus, signal)
 Potential name, e.g. L1 or +24V	Potentiaalnaam, bijv. L1 of +24V
+Potential name; left out: all	Naam van de potentiaal; weggelaten: alle
 Potential {} already exists	Potentiaal {} bestaat al
 Pre-planning (CSV)	Voorplanning (CSV)
 Pre-planning (Excel)	Voorplanning (Excel)
@@ -1547,7 +1552,6 @@ Slats: the share of the light they reflect, 0 to less than 1	Lamellen: het aande
 Slats: their distance in mm	Lamellen: hun afstand in mm
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	Lamellen: hun kanteling in graden, 0 vlak tot 90 gesloten met de buitenrand omlaag (negatief: de buitenrand omhoog)
 Slats: their width in mm	Lamellen: hun breedte in mm
-Slot number	Slotnummer
 Smallest bend radius in mm	Kleinste buigradius in mm
 Smallest distance in mm	Kleinste afstand in mm
 Smallest distance of holes from the sheet edge	Kleinste afstand van boringen tot de plaatrand
@@ -1842,6 +1846,7 @@ Unknown door hinge: {}	Onbekende scharnierzijde: {}
 Unknown door leaves: {}	Onbekende deurvleugels: {}
 Unknown earth electrode: {}	Onbekende aardelektrode: {}
 Unknown earthing system: {}	Onbekend aardingsstelsel: {}
+Unknown extent {}: net, signal or potential	Onbekend bereik {}: net, signal of potential
 Unknown face {}	Onbekend vlak {}
 Unknown fastening: {}	Onbekende bevestiging: {}
 Unknown field object: {}	Onbekend veldobject: {}
@@ -2006,6 +2011,7 @@ limit must be at least 1 and offset at least 0	limit moet minstens 1 zijn en off
 main (default), supplementary or functional	main (standaard), supplementary of functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (decimale inches) of fraction (inches met breuken tot 1/16)
 mounted, problem or open	mounted, problem of open
+net, signal or potential (default)	net, signal of potential (standaard)
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond of accessory
 none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (standaard), manufacturer, product_group, structure of location van de apparaten, of de sleutel van een eigenschap van het artikel of het apparaat (part.supplier); meerdere niveaus gescheiden door komma's, het buitenste eerst (location,manufacturer)
 numbers or letters	numbers of letters

@@ -683,7 +683,6 @@ Connect an AI service…	Conectare serviciu IA…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Conectați serviciul IA ales: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, un model pe acest computer (Ollama, LM Studio) sau orice serviciu cu interfața OpenAI.
 Connected to:	Conectat la:
 Connection classes	Clase de conexiune
-Connection definition point	Punct de definire a conexiunii
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Punct de definire a conexiunii: definește numărul, culoarea, secțiunea și firul de cablu al unei conexiuni
 Connection point designations	Denumiri puncte de conexiune
 Connection points 1 and 2 are connected inside	Punctele de conexiune 1 și 2 sunt conectate intern
@@ -1112,6 +1111,7 @@ Enclosures, devices to place and placed devices	Dulapuri, dispozitive de plasat 
 End	Sfârșit
 End angle	Unghi de sfârșit
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Opritoare de capăt și plăci de capăt din datele tehnice ale articolelor de bornă (End bracket, End plate)
+End of a move: adopted device tags stay as they are	Sfârșitul unei mutări: etichetele preluate ale dispozitivelor rămân cum sunt
 End of the arc	Sfârșitul arcului
 End point	Punct de sfârșit
 Enter a user name: other users see it on your locks.	Introduceți un nume de utilizator: ceilalți utilizatori îl văd la blocările dvs.
@@ -1412,6 +1412,9 @@ Highest phase unbalance	Cel mai mare dezechilibru de fază
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Tensiunea cea mai mare (în gol la temperatura cea mai scăzută), tensiunea medie și cea mai mică (la putere maximă la temperatura medie și cea mai ridicată), curentul la putere maximă, puterea de vârf
 Highest: the lowest voltage	Cea mai ridicată: tensiunea cea mai mică
 Highlight device	Evidențiere dispozitiv
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Evidențiază rețeaua conductorului selectat pe fiecare pagină, până la următoarele puncte de conectare ale dispozitivelor și bornelor; din nou pentru dezactivare
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Evidențiază potențialul conductorului selectat pe fiecare pagină, prin fiecare dispozitiv care îl transmite; din nou pentru dezactivare
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Evidențiază semnalul conductorului selectat pe fiecare pagină, prin borne și dispozitive de protecție până la contactele de comutare și consumatori; din nou pentru dezactivare
 Hinge	Balama
 Hold the view	Păstrează vederea
 Holder distance	Distanța suporturilor
@@ -1524,7 +1527,6 @@ Index	Index
 Indices	Indici
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Verificare inițială (IEC 60364-6, DIN VDE 0100-600): completată din schemă, rezultatele introduse aici
 Inner walls	Pereți interiori
-Input bytes	Octeți de intrare
 Input of the PLC	Intrare a PLC-ului
 Inputs	Intrări
 Insert	Inserare
@@ -2052,6 +2054,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	Nicio casetă macro nu corespunde filtrului.
 No macros yet. Select items in a schematic and save them as a macro.	Încă nu există macro-uri. Selectați elemente într-o schemă și salvați-le ca macro.
 No modules: plug in PLC cards of the schematic.	Nu există module: inserați carduri PLC din schemă.
+No neighbour to adopt the tag from; it keeps the one it had	Niciun vecin de la care să se preia eticheta; rămâne cea anterioară
 No numbers for	Fără numere pentru
 No option fits the filter.	Nicio opțiune nu corespunde filtrului.
 No other cabinet in the project	Niciun alt dulap în proiect
@@ -2066,6 +2069,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Nicio dispunere a pinilor în datele tehnice ale piesei: pinii sunt afișați pe un rând (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No placement to replace is checked	Nu este bifată nicio amplasare de înlocuit
 No plugin adds a pane.	Niciun plugin nu adaugă un panou.
+No potential symbol is placed yet	Niciun simbol de potențial plasat încă
 No problems found	Nu s-au găsit probleme
 No program: the outputs are what is set by hand.	Niciun program: ieșirile sunt cele setate manual.
 No projects. Add a folder with project files.	Niciun proiect. Adăugați un folder cu fișiere de proiect.
@@ -2285,6 +2289,7 @@ Option	Opțiune
 Option {}	Opțiune {}
 Optional	Opțională
 Options	Opțiuni
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Sau fire și secțiune: 4x1.5, 4G1.5 (cu conductor de protecție), 2x2x0.5 (perechi)
 Orbit direction	Direcția de rotire
 Orbit the 3D view	Rotirea vederii 3D
 Order	Ordine
@@ -2304,7 +2309,6 @@ Outer walls	Pereți exteriori
 Outlets	Prize
 Outlets, switches, heating	Prize, întrerupătoare, încălzire
 Outlines	Contururi
-Output bytes	Octeți de ieșire
 Output failed: {}	Transmiterea nu a reușit: {}
 Output of the PLC	Ieșire a PLC-ului
 Output to another project	Transmitere în alt proiect
@@ -2474,6 +2478,7 @@ Placement schemes	Scheme de plasare
 Placements: {} of {} checked	Amplasări: {} din {} bifate
 Places	Locuri
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Plasează dintr-o dată toate aparatele din listă, fiecare lângă cel anterior. Ctrl+clic sau Shift+clic în listă alege câteva dintre ele.
+Places in the drawing	Locuri în desen
 Placing symbols	Plasarea simbolurilor
 Placing {}	Se plasează {}
 Placing {} devices in a row	Se plasează {} aparate în rând
@@ -3761,6 +3766,10 @@ Top right corner	Colțul din dreapta sus
 Total row	Rând de total
 Total selectivity	Selectivitate totală
 Touch screen	Ecran tactil
+Track net	Urmărește rețeaua
+Track potential	Urmărește potențialul
+Track signal	Urmărește semnalul
+Tracked over {} wires on pages {}	Urmărit pe {} conductoare în paginile {}
 Transfer project parts to database	Transfer articole proiect în baza de date
 Translate the project texts; documentation per language	Traducerea textelor proiectului; documentație pe limbi
 Translate the values	Tradu valorile
@@ -3839,9 +3848,7 @@ User / group	Utilizator / grup
 User defined property	Proprietate definită de utilizator
 User names, separated by commas	Nume de utilizator, separate prin virgule
 User setting: the page of the target in projects created with New project	Setare de utilizator: pagina țintei în proiectele create cu Proiect nou
-Value set	Set de valori
 Value sets	Seturi de valori
-Values	Valori
 Values (KEY=value; …)	Valori (KEY=valoare; …)
 Values separated by commas	Valori separate prin virgule
 Values without a property definition (free project properties, removed definitions)	Valori fără definiție de proprietate (proprietăți libere ale proiectului, definiții eliminate)
@@ -4168,6 +4175,7 @@ x {}, z {}	x {}, z {}
 {} (locked by {})	{} (blocat de {})
 {} (missing)	{} (lipsește)
 {} (no such device)	{} (aparat inexistent)
+{} (not defined)	{} (nedefinit)
 {} (not placed in the layout)	{} (neplasat în amplasare)
 {} (open)	{} (deschisă)
 {} (own list)	{} (listă proprie)

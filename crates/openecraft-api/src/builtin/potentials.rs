@@ -33,6 +33,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| list_potentials(c.project(), a),
     },
     CtxSpec {
+        name: "list_potential_places",
+        help: tr_const!("Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires"),
+        params: &[optional("name", Kind::Str, tr_const!("Potential name; left out: all"))],
+        run: |c, a| list_places(c.project(), a),
+    },
+    CtxSpec {
         name: "set_potential",
         help: tr_const!("Creates or changes a potential definition; its wires take the colour, cross-section, wire type and part unless set on the wire or its connection class"),
         params: &[
@@ -207,6 +213,37 @@ fn code_json(c: &ColorCode) -> Value {
 
 fn list_potentials(prj: &Project, _: &Args) -> Result<Value, String> {
     list(prj)
+}
+
+fn list_places(prj: &Project, a: &Args) -> Result<Value, String> {
+    let nl = openecraft_core::netlist::Netlist::build(prj, true);
+    let mut all = openecraft_core::potentials::places(prj, &nl);
+    if let Some(name) = a.str("name").map(str::trim) {
+        all.retain(|p| p.name == name);
+        if all.is_empty() {
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No potential {}", name)));
+        }
+    }
+    let page = |i: usize| openecraft_core::structure::page_full_name(&prj.pages[i]);
+    let symbol = |q: &openecraft_core::netlist::PinRef| {
+        let s = &prj.pages[q.page].symbols[q.sym];
+        let at = openecraft_core::index::Loc { page: q.page, sym_id: s.id, pos: s.pos };
+        json!({ "id": s.id, "page": page(q.page), "reference": at.reference(prj) })
+    };
+    // The references count the columns of the pages before: once for all of them.
+    Ok(openecraft_core::frame::with_column_offsets(prj, || Value::Array(
+        all.iter()
+            .map(|p| {
+                json!({
+                    "name": p.name,
+                    "defined": prj.potential(&p.name).is_some(),
+                    "pages": p.pages().into_iter().map(page).collect::<Vec<_>>(),
+                    "symbols": p.symbols.iter().map(symbol).collect::<Vec<_>>(),
+                    "wires": p.wires.iter().map(|w| w.1).collect::<Vec<_>>(),
+                })
+            })
+            .collect(),
+    )))
 }
 
 fn set_potential(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

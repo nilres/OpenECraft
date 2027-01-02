@@ -3,6 +3,7 @@
 (missing main function)	(hoofdfunctie ontbreekt)
 (no part)	(geen artikel)
 (open)	(open)
+(part not in project – synchronize parts)	(artikel niet in project – artikelen synchroniseren)
 - - closes a loop, not to scale	- - sluit een lus, niet op schaal
 // branch not to scale	// aftakking niet op schaal
 1 · First circuit: push buttons and lamps	1 · Eerste stroomkring: drukknoppen en signaallampen
@@ -38,6 +39,7 @@ A daylight factor lies between 0 and 100 %; 0 takes that of the use	Een daglicht
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Een apparaat of accessoire is op een plaat geschroefd, maar het artikel vermeldt geen bevestigingsgaten, of een apparaat zit in de deur en het artikel vermeldt geen uitsparing. Het boorpatroon en de programma's van de machines gaan dan uit van twee gaten in tegenoverliggende hoeken, of van een uitsparing volgens de omtrek (Ø 22.5 mm voor bedienings- en signaleringsapparaten), wat mogelijk niet past. Oplossing: voer de bevestigingsgaten of de uitsparing van het artikel in volgens de tekening van de fabrikant, of schakel Bewerking uit voor het element en maak ze met de hand.
 A device tag must not be empty	Een apparaatcode mag niet leeg zijn
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Een doek laat 0 tot 1 van het licht door, en zijn openingen zijn hoogstens zo groot
+A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	Een functie neemt haar codering over van de buur in de zoekrichting, maar daar ligt er geen, of de buur heeft nu een andere codering. De functie houdt de codering die ze had. Oplossing: verplaats haar naast haar apparaat, neem de codering over in haar eigenschappen of typ de codering, zodat het haar eigen is.
 A harness goes with the source harness, an enclosure with the source panel	Een kabelboom hoort bij de bron harness, een behuizing bij de bron panel
 A harness or a cable accessory shows a tag other than the name of its device	Een kabelboom of kabeltoebehoren toont een andere aanduiding dan de naam van zijn apparaat
 A let line is a variable, not an element	Een let-regel is een variabele, geen element
@@ -105,6 +107,7 @@ Accessory {} refers to the unknown cable {}	Toebehoren {} verwijst naar de onbek
 Accumulator	Hydraulische accumulator
 Accuracy	Nauwkeurigheid
 Accuracy class	Nauwkeurigheidsklasse
+Across	Dwars
 Activate option {} first: it hides content of these pages	Activeer eerst optie {}: deze verbergt inhoud van deze pagina's
 Activate option {} in the target project first	Activeer eerst optie {} in het doelproject
 Active channel of a safety pair	Actief kanaal van een veiligheidspaar
@@ -120,6 +123,7 @@ Address {} is used by {} and {}	Adres {} wordt gebruikt door {} en {}
 Adhesive	Lijm
 Adjustable output voltage	Instelbare uitgangsspanning
 Administer the server	De server beheren
+Adopted tags	Overgenomen coderingen
 Alarm limit H	Alarmgrens H
 Alarm limit HH	Alarmgrens HH
 Alarm limit L	Alarmgrens L
@@ -166,6 +170,8 @@ Approved by	Goedgekeurd door
 Areas filled with a colour of their own are filled in the colour of their line.	Vlakken met een eigen vulkleur worden gevuld in de kleur van hun lijn.
 Arms {} and {}	Armen {} en {}
 Assemblies that contain themselves	Samenstellingen die zichzelf bevatten
+Assembly overview	Overzicht van samenstellen
+Assembly part	Artikel van het samenstel
 Asset number	Assetnummer
 Assumed	Aangenomen
 At most {} pieces can be drawn at once	Er kunnen hoogstens {} delen tegelijk worden getekend
@@ -222,6 +228,7 @@ Bonding {}	Potentiaalvereffening {}
 Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Bladwijzers volgens de paginaboom (structure, standaard) of in een groep per paginatype (page_type)
 Both ends	Beide uiteinden
 Bounce time	Dendertijd
+Boxes only	Alleen apparaatboxen
 Brake (electromagnetic)	Rem (elektromagnetisch)
 Brake torque	Remkoppel
 Brake voltage	Remspanning
@@ -1031,6 +1038,7 @@ Inner wall {}, side {}	Binnenwand {}, zijde {}
 Input delay	Ingangsvertraging
 Input voltage	Ingangsspanning
 Inputs from	Ingangen van
+Inputs used	Gebruikte ingangen
 Inrush current	Inschakelstroom
 Inside (°C)	Binnen (°C)
 Inside a square: a QR code with this content	In een vierkant: een QR-code met deze inhoud
@@ -1397,6 +1405,7 @@ Names structure identifier row {}, which the files do not have	Noemt rij {} van 
 Names {}, which the files do not have	Noemt {}, dat de bestanden niet hebben
 Needs the right {}	Vereist het recht {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Geen Excel-werkmap (.xlsx) en ook geen CSV-bestand in UTF-8
+Nesting level	Nestingsniveau
 Net {}	Net {}
 Nets	Netten
 Network (m)	Net (m)
@@ -1579,6 +1588,7 @@ Output power	Uitgangsvermogen
 Output signal	Uitgangssignaal
 Output voltage	Uitgangsspanning
 Outputs to	Uitgangen naar
+Outputs used	Gebruikte uitgangen
 Outside	Buiten
 Outside of wall {}	Buitenzijde van muur {}
 Outside the folder that may be used	Buiten de map die gebruikt mag worden
@@ -1625,6 +1635,7 @@ PLC assignment list	PLC-toewijzingslijst
 PLC card 8 digital inputs	PLC-kaart 8 digitale ingangen
 PLC card 8 digital outputs	PLC-kaart 8 digitale uitgangen
 PLC card data of {} without PLC points	PLC-kaartgegevens van {} zonder PLC-aansluitingen
+PLC card overview	Overzicht van PLC-kaarten
 PLC card {} is not assigned to a station	PLC-kaart {} is niet aan een station toegewezen
 PLC card {}: station {} does not exist	PLC-kaart {}: station {} bestaat niet
 PLC channel {}	PLC-kanaal {}
@@ -1737,6 +1748,7 @@ Pin {} of plug {} has only the other side	Pin {} van stekker {} heeft alleen de 
 Pipe	Pijpleiding
 Piston diameter	Zuigerdiameter
 Piston rod diameter	Zuigerstangdiameter
+Placed macros	Geplaatste macro's
 Planned	Gepland
 Plant	Installatie
 Plant number	Installatienummer
@@ -1899,6 +1911,7 @@ Pushbutton NO	Drukknop maakcontact
 Pyramid roof	Tentdak
 QR code	QR-code
 Qty	Aantal
+Qty per assembly	Aantal per samenstel
 RCD {} mA	RCD {} mA
 Radian	Radiaal
 Radiation	Straling
@@ -2090,6 +2103,7 @@ Scenario step	Stap van het scenario
 Schematic (multi-line)	Schema (meerlijnig)
 Schematic A4 portrait	Schema A4 staand
 Screen fabric, 5 % open	Screendoek, 5 % open
+Search direction of tag adoption	Zoekrichting voor het overnemen van de codering
 Second	Seconde
 Second end only	Alleen tweede uiteinde
 Secondary voltage	Secundaire spanning
@@ -2696,6 +2710,7 @@ Timer relay coil, off-delay	Spoel tijdrelais, afvalvertraagd
 Timer relay coil, on-delay	Spoel tijdrelais, opkomvertraagd
 Title block {} comes from standard {}, further down the list than {}	Titelblok {} komt uit norm {}, verder omlaag in de lijst dan {}
 Title blocks and report forms	Titelblokken en rapportformulieren
+Title page	Titelpagina
 To order	Te bestellen
 To the left	Naar links
 To the right	Naar rechts
@@ -3240,6 +3255,7 @@ yellow	geel
 {}: PV arrays {} and {} lie over each other	{}: PV-velden {} en {} liggen over elkaar
 {}: \"{}\" is not one of {}	{}: \"{}\" is niet een van {}
 {}: a TT system needs a residual current device	{}: een TT-stelsel heeft een aardlekbeveiliging nodig
+{}: a cable has 1 to {} cores	{}: een kabel heeft 1 tot {} aders
 {}: a layer name has at most {} characters	{}: een laagnaam heeft hoogstens {} tekens
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: een laagnaam heeft alleen letters A tot Z, cijfers en de tekens _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: er is een afscherming getekend, maar de kabel is ingesteld zonder afscherming
@@ -3248,6 +3264,8 @@ yellow	geel
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: een draad van {} mm² is dunner dan het aansluitpunt opneemt (minstens {} mm²)
 {}: accessory {} fits none of the device's parts	{}: toebehoren {} past op geen enkel artikel van het apparaat
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: bedieningselement {} ligt {} mm boven de vloer, aanbevolen {} … {} mm
+{}: adopts its tag, but no function lies in its search direction; it keeps the tag it had	{}: neemt zijn codering over, maar in zijn zoekrichting ligt geen functie; hij houdt de codering die hij had
+{}: adopts its tag, but the function in its search direction is {} now	{}: neemt zijn codering over, maar de functie in zijn zoekrichting is nu {}
 {}: air-termination rod {} stands off the roofs	{}: opvangstaaf {} staat naast de daken
 {}: auxiliary function(s) without main function	{}: hulpfunctie(s) zonder hoofdfunctie
 {}: block {} has no terminal on level {}	{}: blok {} heeft geen klem op etage {}
@@ -3262,6 +3280,7 @@ yellow	geel
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: tekens van deze naam die een opmerking of een regel kunnen beëindigen, staan als _ in het programma
 {}: column {} holds a formula without a value: {}	{}: kolom {} bevat een formule zonder waarde: {}
 {}: compression method not supported	{}: compressiemethode wordt niet ondersteund
+{}: conductors of different cross-sections are entered as a list of cores	{}: geleiders met verschillende doorsneden worden als lijst van aders ingevoerd
 {}: connection point {} of terminal {} is drawn {} times	{}: aansluitpunt {} van klem {} is {} keer getekend
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: aansluitpunten {} van het symbool zijn bedraad; alleen een tekening zonder draden kan een paarkruisverwijzing zijn
 {}: connection points {} used by {} functions (pages {})	{}: aansluitpunten {} gebruikt door {} functies (pagina's {})
@@ -3310,6 +3329,7 @@ yellow	geel
 {}: mounting planes {} and {} run into each other	{}: de montagevlakken {} en {} doorsnijden elkaar
 {}: mounting problem {}: {}	{}: montageprobleem {}: {}
 {}: no consumption data for {}	{}: geen verbruiksgegevens voor {}
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: geen doorsnede, bijv. 4x1.5 of 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: geen boorgegevens, gaten of uitsparingen op {} zijn aangenomen: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: geen brugartikel voor brug {} (technische gegevens Jumper van het klemartikel)
 {}: no light	{}: geen licht

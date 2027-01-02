@@ -45,6 +45,17 @@ conductor takes no default colour. A project from before keeps showing what it d
 switched on in the Potentials pane, which says first how many connections get other values; the command `set_wire_defaults` takes
 `through_potentials`, and `dry_run` only counts.
 
+**Tracking** (*Connections › Potentials*) highlights the connection of the selected wire on every page and stays on while you
+turn the pages; the same command again switches it off. *Track net* follows the wires over interruption points up to
+the next connection points of devices and terminals, *Track signal* goes on through terminals, plugs and protective
+devices (fuses, circuit breakers) up to the main contacts that switch it and the loads, *Track potential* through the
+main contacts and main switches too. Tracking stops where a wire has a potential name of its own (`1L1` behind a breaker). The command
+`track_connection` (`wire`, `extent` net, signal or potential) lists the pages, wires and connection points reached.
+
+The card *Places in the drawing* of the Potentials pane (*Connections › Potentials*) lists every potential with a symbol, also one
+without a definition: the cross references of its potential symbols and interruption points (a click shows one), its pages, and
+*Track potential*, which tracks it from there. The command `list_potential_places` (optional `name`) gives the same with the wires.
+
 **Only the wire number** in the properties of a connection definition point (`number_only` of the commands of the definition points) makes it a point for
 the number and nothing else: its other values go, the commands refuse new ones, and the wires keep theirs, the cable core too. A
 colour typed for the connection in the Connections pane goes to another of its points, or to a new one.
@@ -119,6 +130,18 @@ places them automatically again. Cable overview and
 cable diagram reports, cables in the BOM by length, checks for unknown cables, cores
 used twice or not in the cable.
 
+A cable definition line can draw a *Shield*. With a name in its properties it is the shield of that name of the cable
+(`show_shield --page 1 --id 42 --name S1`): a new one covers the cores the line crosses, and another line with the
+same name, on another page too, shows the same shield and adds the cores it crosses. Another name is another shield; typed
+at the only line that shows a shield, it renames it. The name stands before the start of the line. A line made shorter
+takes no core off the shield. The check of cable cores reports a name the cable has no shield of and a crossed core the
+shield does not cover; `show_shield` with the same name adds the core.
+The cores of a cable are typed as designations separated by blanks (`BN BK GY GNYE`) or as a
+notation: `4x1.5` gives the cores 1 to 4 of 1.5 mm², `4G1.5` three cores and the protective conductor
+GNYE, `2x2x0.5` two pairs, `3x14 AWG` a size in AWG, and `4G` the cores alone. The wires stay on the
+cores at their place. Enter or leaving the field takes the cores; a notation that gives no cable
+(`3x120+70`, `0x1.5`) is refused with the reason. `add_cable` and `set_cable` take the same in `cores`.
+
 *Extra length of field cables* in the properties of a device adds its length to every field cable that ends at the device, once per
 end, e.g. for the way inside a machine from the last node to the motor. It comes on top of the reserve and the length inside an enclosure
 that the rules of the *Field wiring* give every cable; the cut length is rounded up afterwards. `field_plan` shows both ends as
@@ -161,6 +184,11 @@ replaces their manual positions in one undo step. Cable tag positions, wire
 geometry, cable/core assignments and other pages stay unchanged. If no clear
 placement is found, change the options or place the texts individually. Stored
 positions survive save/reopen and use the same rendering path for SVG/PDF export.
+
+A cable drawn on several pages names below the label of each of its definition lines
+where its lines on the other pages are, as `/2.4`. The references have the format of the
+project's cross references (with *Show only the first cross reference to each representation type*: the first of them) and lead to the other line
+with Ctrl + click and as links of the PDF. A cable drawn on one page shows none.
 
 To rename a cable, right-click its definition line or label and choose **Rename
 cable…**. The same action is in the cable navigator and in the properties opened

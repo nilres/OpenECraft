@@ -242,6 +242,7 @@ Copies the translations of the system dictionary into the project dictionary for
 Copper bar cutting list	Tilskæringsliste for kobberskinner
 Core designation	Lederens betegnelse
 Core designation to put it before; without it: at the end	Betegnelse på lederen, den skal placeres foran; uden: til sidst
+Core designations separated by blanks, e.g. BN BK GY GNYE, or the number of cores with their cross-section: 4x1.5, 4G1.5 (one of them the protective conductor GNYE), 2x2x0.5 (pairs)	Lederbetegnelser adskilt af mellemrum, f.eks. BN BK GY GNYE, eller antallet af ledere med deres tværsnit: 4x1.5, 4G1.5 (en af dem beskyttelseslederen GNYE), 2x2x0.5 (par)
 Corner points in metres	Hjørnepunkter i meter
 Corner points on the mounting plate in mm	Hjørnepunkter på monteringspladen i mm
 Corner radius of a rectangular cutout in mm	Hjørneradius på en rektangulær udskæring i mm
@@ -471,6 +472,7 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat pattern of a copper bar (DXF)	Udfoldning af en kobberskinne (DXF)
 Flat patterns of all copper bars (DXF, ZIP)	Udfoldninger af alle kobberskinner (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Flade tage og jordmonteret: retning, modulerne vender mod, i grader, mod uret set ovenfra (0: mod +z)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	Følger en lednings forbindelse over alle sider: dens net til de næste tilslutningspunkter, dens signal videre gennem klemmer og beskyttelsesudstyr eller dens potentiale også gennem koblingsudstyr
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	For et symbol: nøglen til det medfølgende symbol, det tegnes i stedet for, f.eks. coil; begge skal have de samme tilslutningspunkter
 Forgets the whole record instead: every wire is new again	Glemmer i stedet hele registreringen: hver ledning er ny igen
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Formular: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (klemme- og kabeldiagrammer som tegninger), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
@@ -501,6 +503,7 @@ Functional assignment (==) the box sets; empty = inherited	Funktionel tilordning
 Functional assignment (==) the region gives; empty = inherited	Funktionel tilordning (==), som området giver; tom = arvet
 Functional assignment aspect (==) of the page; the devices on the page move along	Aspektet funktionel tilordning (==) for siden; enhederne på siden flytter med
 Functional assignment filter (==)	Filter for funktionel tilordning (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	Funktioner med et overtaget mærke beholder det i stedet for at overtage den nye nabos
 Furniture: its id as list_lighting shows it	Møbel: dets id, som list_lighting viser det
 Further device tags of the loop, separated by commas or blanks	Yderligere enhedsmærkninger for sløjfen, adskilt af kommaer eller mellemrum
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Yderligere parametre for eksporten som navn=værdi, adskilt af kommaer (se list_exports), f.eks. harness=-WH1
@@ -828,6 +831,7 @@ Lists what the circuit moves in the simulation: the motions of the project and t
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Viser, hvad belysningsberegningen ved om rummene: anvendelse, krævet belysningsstyrke (lx), jævnhed, arbejdsplan, reflektanser og armaturerne med deres placering i rummets plantegning (x, z i mm), højde over gulvet, lysstrøm (lm), effekt (W) og hvor deres lysfordeling kommer fra (file, flux: kun lysstrømmen er kendt, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Viser, hvor en enhed forekommer: dens symboler på sider og dens elementer i tavlelayoutet, hver med sin repræsentationstype (multi_line, single_line, overview, panel_2d, layout_3d …)
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Viser, hvor en tilbehørsartikel passer i en kapsling: de frie felter i et måler- eller fordelingsskab (artikeldata Fields og Rows), de frie åbninger i dets sidevægge til en ramme, der forbinder kapslinger (artikeldata Opening og Side openings), siderne af kapslingen, den er tilbehør til, enhederne, hvis artikel den passer til
+Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	Viser, hvor hvert potentiale er på tegningen: dets potentialesymboler og afbrydelsespunkter med deres krydshenvisninger, dets sider og dets ledninger
 Load losses of the transformer in W (0: typical)	Transformerens belastningstab i W (0: typisk)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Forsyningsnettets belastninger, belastningen af hver beskyttelsesenhed, behov med samtidighedsfaktoren, fasebalance og belastningsbudgetter for strømforsyninger
 Loads the potential definitions of a standard (replaces those of the same name)	Indlæser potentialedefinitionerne fra en standard (erstatter dem med samme navn)
@@ -1271,6 +1275,7 @@ Position {} / {} mm lies outside the page ({} x {} mm)	Positionen {} / {} mm lig
 Potential definitions, wire defaults and wire colours	Potentialdefinitioner, standarder for forbindelser og ledningsfarver
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	Potentialtyper, hvis forbindelser ikke får et nummer, adskilt af kommaer (l, n, pe, dc_plus, dc_minus, signal)
 Potential name, e.g. L1 or +24V	Potentialenavn, f.eks. L1 eller +24V
+Potential name; left out: all	Potentialets navn; udeladt: alle
 Potential {} already exists	Potentialet {} findes allerede
 Pre-planning (CSV)	Forprojektering (CSV)
 Pre-planning (Excel)	Forprojektering (Excel)
@@ -1547,7 +1552,6 @@ Slats: the share of the light they reflect, 0 to less than 1	Lameller: den andel
 Slats: their distance in mm	Lameller: deres afstand i mm
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	Lameller: deres hældning i grader, 0 fladt til 90 lukket med ydrekanten nede (negativ: ydrekanten oppe)
 Slats: their width in mm	Lameller: deres bredde i mm
-Slot number	Slotnummer
 Smallest bend radius in mm	Mindste bøjningsradius i mm
 Smallest distance in mm	Mindste afstand i mm
 Smallest distance of holes from the sheet edge	Mindste afstand fra huller til pladekanten
@@ -1842,6 +1846,7 @@ Unknown door hinge: {}	Ukendt hængselside: {}
 Unknown door leaves: {}	Ukendte dørfløje: {}
 Unknown earth electrode: {}	Ukendt jordelektrode: {}
 Unknown earthing system: {}	Ukendt jordingssystem: {}
+Unknown extent {}: net, signal or potential	Ukendt omfang {}: net, signal eller potential
 Unknown face {}	Ukendt flade {}
 Unknown fastening: {}	Ukendt fastgørelse: {}
 Unknown field object: {}	Ukendt feltobjekt: {}
@@ -2006,6 +2011,7 @@ limit must be at least 1 and offset at least 0	limit skal være mindst 1 og offs
 main (default), supplementary or functional	main (standard), supplementary eller functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (decimale tommer) eller fraction (tommer med brøker ned til 1/16)
 mounted, problem or open	mounted, problem eller open
+net, signal or potential (default)	net, signal eller potential (standard)
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond eller accessory
 none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (standard), manufacturer, product_group, structure eller location for enhederne, eller nøglen til en egenskab for artiklen eller enheden (part.supplier); flere niveauer adskilt af kommaer, det yderste først (location,manufacturer)
 numbers or letters	numbers eller letters

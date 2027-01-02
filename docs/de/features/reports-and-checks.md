@@ -41,7 +41,10 @@ Länge eines Artikels, der stückweise verkauft wird, sonst von der Aufbauregel
 *Lagerlänge*; die Stücke werden die längsten zuerst aus den Stangen geschnitten, ein
 Stück, das länger als eine Stange ist, nimmt ganze Stangen. Mit der Aufbauregel
 *Sammelschienensysteme in den Summen der Kanäle und Schienen*
-(`panel_rules --busbars_in_totals true`) stehen auch die Sammelschienensysteme darin. Berichtsformulare filtern
+(`panel_rules --busbars_in_totals true`) stehen auch die Sammelschienensysteme darin. Darunter stehen die
+Kabelpritschen, Kabelleitern und Rohre des Anlagenlayouts: 7,3 m einer Pritsche mit `Stock length: 3 m` in ihren Daten
+sind drei Stücke, die auch die Stückliste zählt, wenn der Artikel stückweise verkauft wird. Ein Kabelträger ohne
+diese Angabe hat keine Stückzahl, und die Stückliste nennt seine Meter. Berichtsformulare filtern
 sie nach jeder Spalte, z. B. einem Aspekt (`report --kind structure_overview`,
 `cable_totals`, `ducts_rails_totals` auf der Befehlszeile).
 
@@ -51,6 +54,15 @@ in der man sie von Betriebsmittel zu Betriebsmittel verfolgt, durch Klemmen, gek
 Verbindung liegt auf genau einem Weg. Wo ein Weg sich verzweigt, geht der erste Zweig weiter, jeder weitere ist ein
 eigener Weg; eine Schleife endet, wo sie sich schließt. Ein Filter des Berichtsformulars auf *Verbindungsweg* oder *Potential* zeigt
 einen davon.
+
+**Baugruppen- und SPS-Kartenübersicht**: Die *Baugruppenübersicht* (`assembly_overview`) listet die verwendeten
+Baugruppen mit ihren Bestandteilen in jeder Tiefe: wie viele eine Baugruppe hat und wie viele das Projekt braucht. Die
+*SPS-Kartenübersicht* (`plc_card_overview`) listet die Karten nach Station, Baugruppenträger und Steckplatz mit
+Artikel, gezeichneten Ein- und Ausgängen und den Bytes, die sie im Prozessabbild belegen. Das *Titelblatt* (`title_page`) listet die Daten
+des Projekts selbst: seine Eigenschaften mit einem Wert (Name, Kunde, Anlage, Netz, Seitenzahl …) und die eigenen, keine
+Einstellungen. Das gezeichnete Deckblatt bleibt ein eigener Seitentyp. *Platzierte Makros* (`placed_macros`) listet die Fenstermakros auf den Seiten mit ihrer
+Variante und den Werten ihrer Platzhalter; Beschreibung und Wertesatz stehen nur bei Makros, die das Projekt aufbewahrt
+(denen mit Parametern), bei den anderen bleiben beide leer.
 
 **Kupferschienen**: Die Auswertung *Kupferschienen* (`copper_bars`) listet die gebogenen
 und gebohrten Kupferschienen des Aufbaus (`add_copper_bar`) mit Profil, Anzahl,
