@@ -3505,7 +3505,7 @@ impl Editor {
         if let Some(tag) = &self.place_tag {
             ctx.last_main.insert(def.letter.to_string(), tag.clone());
             ctx.last_plc.insert(def.key.into(), tag.clone());
-            (ctx.last_strip, ctx.last_plug) = (Some(tag.clone()), Some(tag.clone()));
+            (ctx.last_strip, ctx.last_plug, ctx.last_bar) = (Some(tag.clone()), Some(tag.clone()), Some(tag.clone()));
         }
         let mut s = ops::new_symbol(prj, page_i, &ctx, &def, inst.pos, inst.rot, inst.mirror);
         if let (Some(tag), true) = (&self.place_tag, def.func.has_tag() && !s.is_shield_point()) {

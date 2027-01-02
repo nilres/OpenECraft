@@ -404,6 +404,7 @@ pub fn default_for_symbol(prj: &Project, sym: &str) -> &'static FunctionDef {
             Func::Terminal => "fn.terminal",
             Func::Plug(_) => "fn.plug_pair",
             Func::Splice => "fn.splice",
+            Func::Busbar => "fn.busbar_point",
             Func::Plc => match (def.analog_input(), def.digital_input()) {
                 (Some(true), _) => "fn.plc_ai",
                 (Some(false), _) => "fn.plc_ao",

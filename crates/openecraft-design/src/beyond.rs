@@ -203,6 +203,7 @@ fn joints_of(prj: &Project, joints: &Joints, s: &SymbolInst) -> Vec<Joint> {
         Func::Plug(_) if !s.tag.is_empty() => {
             out.push(Joint::Plug(joints.mates.get(&s.tag).unwrap_or(&s.tag).clone(), s.label.clone()));
         }
+        Func::Busbar if !s.tag.is_empty() => out.push(Joint::Name(format!("bar:{}", s.tag))),
         Func::Potential => out.push(Joint::Name(format!("pot:{}", s.label))),
         Func::Interruption => out.push(Joint::Name(format!("int:{}", s.interruption_key()))),
         _ => {}

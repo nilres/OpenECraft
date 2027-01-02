@@ -13,6 +13,8 @@ pub(super) struct Joined<'a> {
     ends: HashMap<PinRef, Vec<PinRef>>,
     /// The cable each wire names, and the cables with a drawn or assigned connection.
     named: HashMap<(usize, u64), &'a str>,
+    /// The connection points of each busbar.
+    bars: HashMap<&'a str, Vec<PinRef>>,
     drawn: HashSet<&'a str>,
     /// The splices a conductor runs through in one piece, by both of its ends, and its ends by the splice.
     taps: HashMap<PinRef, Vec<Tap>>,
@@ -50,7 +52,13 @@ impl<'a> Joined<'a> {
         let named: HashMap<(usize, u64), &str> = wires.filter(|(_, w)| !w.cable.is_empty()).map(|(pi, w)| ((pi, w.id), w.cable.as_str())).collect();
         let rows = prj.cables.iter().filter(|c| c.core_rows.iter().any(|r| r.connection.is_some())).map(|c| c.tag.as_str());
         let drawn = named.values().copied().chain(rows).collect();
-        Joined { prj, ends, named, drawn, taps }
+        let mut bars: HashMap<&str, Vec<PinRef>> = HashMap::new();
+        for (page, sym, s) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)).flat_map(|(pi, p)| p.symbols.iter().enumerate().map(move |(si, s)| (pi, si, s))) {
+            if !s.tag.is_empty() && prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Busbar) {
+                bars.entry(s.tag.as_str()).or_default().extend((0..s.pins.len()).map(|pin| PinRef { page, sym, pin }));
+            }
+        }
+        Joined { prj, ends, named, bars, drawn, taps }
     }
 
     /// The drawing does not tell which connections the cable has (`on`: those it is taken to
@@ -85,6 +93,13 @@ impl<'a> Joined<'a> {
     /// The splices between the cable of the conductor from `at` to `other` and `at`: the cable feeds what is tapped there.
     pub fn tapped(&self, at: PinRef, other: PinRef) -> impl Iterator<Item = PinRef> + '_ {
         self.taps.get(&at).into_iter().flatten().filter(move |t| t.near && [(at, other), (other, at)].contains(&t.of)).map(|t| t.to)
+    }
+
+    /// The other connection points of the busbar `p` is one of.
+    pub fn bar(&self, p: PinRef) -> &[PinRef] {
+        let s = &self.prj.pages[p.page].symbols[p.sym];
+        let busbar = || self.prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Busbar);
+        self.bars.get(s.tag.as_str()).filter(|_| busbar()).map_or(&[], |v| v)
     }
 }
 

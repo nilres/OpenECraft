@@ -204,6 +204,7 @@ pub(crate) const ROWS: &[Row] = {
         ("fn.terminal_fuse", tr_const!("Fuse terminal"), C::Terminals, K::Terminal, "X", &["term_fuse"], "1.110.10.10.2.30"),
         ("fn.splice", tr_const!("Splice"), C::Terminals, K::Generic, "X", &["splice", "splice_4"], "1.110.10.20.n.0"),
         ("fn.line_connector", tr_const!("Line connector"), C::Terminals, K::Generic, "X", &["line_connector"], "1.110.10.30.2.0"),
+        ("fn.busbar_point", tr_const!("Busbar connection point"), C::Terminals, K::Generic, "W", &["busbar_point", "busbar_point_2"], "1.110.10.40.n.0"),
         ("fn.plug_pair", tr_const!("Plug pin and socket"), C::Plugs, K::PlugPin, "X", &["plug_pair"], "1.120.10.10.n.0"),
         ("fn.plug_male", tr_const!("Plug male pin"), C::Plugs, K::PlugPin, "X", &["plug_m"], "1.120.10.10.n.10"),
         ("fn.plug_female", tr_const!("Plug female socket"), C::Plugs, K::PlugPin, "X", &["plug_f"], "1.120.10.10.n.20"),

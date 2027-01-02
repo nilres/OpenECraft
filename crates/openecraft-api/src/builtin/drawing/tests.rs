@@ -4525,6 +4525,76 @@ fn copies_and_macros_of_a_splice_get_tags_of_their_own() {
     assert_eq!((tags.len(), tags.iter().collect::<BTreeSet<_>>().len(), tags[0]), (5, 5, "-X7"), "{tags:?}");
 }
 
+#[test]
+fn the_points_of_a_busbar_placed_one_after_another_need_no_designations() {
+    let mut s = new_session();
+    let mut place = |x: i32, y: i32, symbol: &str| run(&mut s, "place_symbol", json!({ "page": "1", "symbol": symbol, "x": x, "y": y, "tag": "-W9" })).unwrap()["id"].as_u64().unwrap();
+    let points = [place(60, 60, "busbar_point"), place(100, 60, "busbar_point"), place(140, 60, "busbar_point_2")];
+    let prj = s.project().unwrap();
+    let nl = openecraft_core::netlist::Netlist::build(prj, true);
+    let nets = [(points[0], 0), (points[1], 0), (points[2], 0), (points[2], 1)].map(|p| nl.pin_net[&p]);
+    assert!(nets.iter().all(|n| *n == nets[0]), "one conductor");
+    let twice = |prj: &openecraft_core::model::Project| {
+        let an = openecraft_analysis::builtin_analysis(prj);
+        let devices = openecraft_analysis::checks::builtin().into_iter().find(|c| c.name == "devices").unwrap();
+        (devices.run)(prj, &an).unwrap().iter().map(|i| i.message()).filter(|m| m.contains("used more than once")).collect::<Vec<_>>()
+    };
+    assert!(twice(prj).is_empty(), "{:?}", twice(prj));
+    // Designations given are told apart, those of splices with one tag too.
+    let mut prj = prj.clone();
+    for s in prj.pages[0].symbols.iter_mut().filter(|s| points[..2].contains(&s.id)) {
+        s.pins[0] = "7".into();
+    }
+    assert_eq!(twice(&prj), ["-W9: designation '7' used more than once"]);
+    let mut s = new_session();
+    for x in [60, 100] {
+        run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "splice", "x": x, "y": 60, "tag": "-X9" })).unwrap();
+    }
+    assert_eq!(twice(s.project().unwrap()), ["1", "2", "3"].map(|n| format!("-X9: designation '{n}' used more than once")));
+}
+
+/// The first point of a bar names the other pages of the bar once each, and their points name the first.
+#[test]
+fn the_points_of_a_busbar_refer_to_its_first_and_back() {
+    let mut s = new_session();
+    for name in ["ZZ2", "ZZ3"] {
+        let id = s.project_mut().unwrap().new_id();
+        s.project_mut().unwrap().pages.push(openecraft_core::model::Page::new(id, name, "", openecraft_core::model::PageKind::Schematic));
+    }
+    let mut place = |page: &str, x: i32, tag: &str| run(&mut s, "place_symbol", json!({ "page": page, "symbol": "busbar_point", "x": x, "y": 60, "tag": tag })).unwrap()["id"].as_u64().unwrap();
+    let (first, beside) = (place("1", 60, "-W9"), place("1", 100, "-W9"));
+    let (second, more, third) = (place("ZZ2", 60, "-W9"), place("ZZ2", 100, "-W9"), place("ZZ3", 60, "-W9"));
+    let alone = place("ZZ3", 100, "-W8");
+    let mut refs = |id: u64| {
+        let rows = run(&mut s, "list_cross_references", json!({ "id": id })).unwrap();
+        rows[0]["references"].as_array().unwrap().iter().map(|r| r["id"].as_u64().unwrap()).collect::<Vec<_>>()
+    };
+    assert_eq!(refs(first), [second, third], "one for each page, not the point beside it");
+    assert_eq!([beside, second, more, third, alone].map(&mut refs), [vec![], vec![first], vec![first], vec![first], vec![]]);
+}
+
+/// Bars with one short tag on pages of different locations are two bars; the full tag names the other one from anywhere.
+#[test]
+fn busbars_of_two_locations_with_one_short_tag_are_two_potentials() {
+    let mut s = new_session();
+    let id = s.project_mut().unwrap().new_id();
+    s.project_mut().unwrap().pages.push(openecraft_core::model::Page::new(id, "ZZ2", "", openecraft_core::model::PageKind::Schematic));
+    for (page, location) in [("1", "MP1"), ("ZZ2", "MP2")] {
+        run(&mut s, "set_page", json!({ "page": page, "location": location })).unwrap();
+    }
+    let mut place = |page: &str, symbol: &str, x: i32, y: i32, tag: &str| {
+        let placed = run(&mut s, "place_symbol", json!({ "page": page, "symbol": symbol, "x": x, "y": y, "tag": tag })).unwrap();
+        (placed["id"].as_u64().unwrap(), placed["tag"].as_str().unwrap().to_string())
+    };
+    let (one, two) = (place("1", "busbar_point", 60, 60, "-W9"), place("ZZ2", "busbar_point", 60, 60, "-W9"));
+    let (here, there) = (place("1", "busbar_point", 100, 60, "-W9"), place("ZZ2", "busbar_point", 100, 60, "+MP1-W9"));
+    assert_eq!([&one, &two, &here, &there].map(|p| p.1.as_str()), ["+MP1-W9", "+MP2-W9", "+MP1-W9", "+MP1-W9"]);
+    let nl = openecraft_core::netlist::Netlist::build(s.project().unwrap(), true);
+    let net = |p: &(u64, String)| nl.pin_net[&(p.0, 0)];
+    assert_ne!(net(&one), net(&two), "two bars");
+    assert_eq!([net(&here), net(&there)], [net(&one); 2], "the bar of MP1, from the page of MP2 too");
+}
+
 /// F06.10: wires end at a splice and are connections of their own of one potential; a pair of its points a conductor runs
 /// through uncut is one connection, and the branch still ends at it.
 #[test]

@@ -22,6 +22,7 @@ pub struct PlaceCtx {
     pub last_plc: HashMap<String, String>,
     pub plc_article: Option<String>,
     pub last_plug: Option<String>,
+    pub last_bar: Option<String>,
     /// The tag was given (a tag typed for the insert, the command's `tag`): it wins over the
     /// search direction, and [`new_symbol`] marks no tag as given automatically.
     pub tag_given: bool,
@@ -38,6 +39,7 @@ impl PlaceCtx {
             }
             Func::Terminal => ctx.last_strip = Some(tag.into()),
             Func::Plug(_) => ctx.last_plug = Some(tag.into()),
+            Func::Busbar => ctx.last_bar = Some(tag.into()),
             Func::Plc => {
                 ctx.last_plc.insert(def.key.into(), tag.into());
             }
@@ -62,6 +64,7 @@ impl PlaceCtx {
                 }
             }
             Func::Plug(_) => self.last_plug = Some(s.tag.clone()),
+            Func::Busbar => self.last_bar = Some(s.tag.clone()),
             Func::Connection if !s.is_shield_point() => {
                 self.last_main.insert(def.letter.to_string(), s.tag.clone());
             }
@@ -379,6 +382,8 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
             s.set_tag(last(ctx.last_plug.as_ref()).unwrap_or_else(|| new_tag(prj)));
             s.label = next_plug_pin(prj, &s.tag, kind);
         }
+        // The points of one bar are drawn one after another.
+        Func::Busbar => s.set_tag(last(ctx.last_bar.as_ref()).unwrap_or_else(|| new_tag(prj))),
         Func::Plc => {
             // A point takes the card of the box it sits in, then of the PLC symbol in the search direction (E-10-024).
             let adopted = if ctx.tag_given || !def.plc_channels.is_empty() { None } else {
@@ -1334,6 +1339,7 @@ pub fn copy(page: &Page, sel: &BTreeSet<u64>) -> Clip {
         plc_cards: BTreeMap::new(),
         plc_stations: Vec::new(),
         left_auxiliary: BTreeSet::new(),
+        left_bar_points: BTreeSet::new(),
         wires: page.wires.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
         texts: page.texts.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
         shapes: if drawn { page.graphics().shapes().iter().filter(|s| sel.contains(&s.id)).cloned().collect() } else { Vec::new() },
@@ -1357,6 +1363,11 @@ pub fn copy_with_data(prj: &Project, page_i: usize, sel: &BTreeSet<u64>) -> Clip
     clip.include_project_data(prj);
     // The cores on the rows go with the wires; the step of the paste moves them onto the rows there.
     crate::line::give_shown(prj, &mut clip.wires);
+    let is_point = |s: &&SymbolInst| !s.tag.is_empty() && prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Busbar);
+    let bars: BTreeSet<&str> = prj.pages[page_i].symbols.iter().filter(|s| sel.contains(&s.id)).filter(is_point).map(|s| s.tag.as_str()).collect();
+    if !bars.is_empty() {
+        clip.left_bar_points = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| !sel.contains(&s.id) && bars.contains(s.tag.as_str())).filter(is_point).map(|s| s.id).collect();
+    }
     clip
 }
 
@@ -1399,7 +1410,7 @@ fn paste_devices(prj:&mut Project,clip:&Clip,source:&crate::structure::Dt,target
         // A device that gets a new tag is a device of its own only with its main
         // function: a lone contact of it brings no parts.
         let full=target.complete(&source.relative(tag));
-        let main=|s:&SymbolInst| s.tag==*tag && clip.symbol(prj,&s.sym).is_some_and(|d|matches!(s.func(&d),Func::Main{..}|Func::Plug(_)|Func::Splice));
+        let main=|s:&SymbolInst| s.tag==*tag && clip.symbol(prj,&s.sym).is_some_and(|d|matches!(s.func(&d),Func::Main{..}|Func::Plug(_)|Func::Splice|Func::Busbar));
         if rename.get(&full).is_some_and(|n|*n!=full) && !clip.symbols.iter().any(main) {device.parts.clear();}
         if let Some(owner)=device.values.get_mut("device.material_owner") {
             *owner=if clip.devices.contains_key(owner.as_str()) || clip.symbols.iter().any(|s|s.tag==*owner) {mapped(owner)} else {String::new()};
@@ -1670,6 +1681,20 @@ fn paste_shield(prj: &Project, clip: &Clip, clip_tag: &str, s: &mut SymbolInst) 
     s.set_shield(&cable, shield);
 }
 
+/// The devices of the project that symbols of the clip stay on; `placed_tag` gives the tag a symbol has in the target.
+fn continuing_devices(prj: &Project, clip: &Clip, placed_tag: impl Fn(&SymbolInst) -> String) -> BTreeSet<String> {
+    // Boxes continuing a device that is not copied with them stay on it, with their points.
+    let own_device = |s: &&SymbolInst| s.box_role.is_device() && prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Main { .. }));
+    let copied: BTreeSet<&str> = clip.symbols.iter().filter(own_device).map(|s| s.tag.as_str()).collect();
+    let mut continuing: BTreeSet<String> = clip.symbols.iter().filter(|s| !s.box_role.is_device() && !copied.contains(s.tag.as_str())).map(placed_tag).collect();
+    // So do some points of a busbar copied without the others. The whole bar, and one from a macro or another project, is
+    // a device of its own: with a tag that is taken it would join the bar there.
+    if !clip.left_bar_points.is_empty() {
+        continuing.extend(prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| clip.left_bar_points.contains(&s.id)).map(|s| s.tag.clone()));
+    }
+    continuing
+}
+
 /// [`paste`], telling which item became which and which tags changed.
 pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pasted {
     paste_with(prj, page_i, clip, at, false)
@@ -1731,12 +1756,9 @@ fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool)
         .filter(|tag|!tag.is_empty()).map(|tag|target.complete(&source.relative(tag))).collect();
     let mut rename: HashMap<String, String> = HashMap::new();
     let cable_tags=paste_cables(prj,clip,&source,&target,&existing,&mut reserved,&mut rename);
-    // Boxes continuing a device that is not copied with them stay on it, with their points.
-    let own_device = |s: &&SymbolInst| s.box_role.is_device() && prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Main { .. }));
-    let copied: BTreeSet<&str> = clip.symbols.iter().filter(own_device).map(|s| s.tag.as_str()).collect();
-    let continuing: BTreeSet<String> = clip.symbols.iter().filter(|s| !s.box_role.is_device() && !copied.contains(s.tag.as_str())).map(|s| target.complete(&source.relative(&s.tag))).collect();
-    let own_function = |s: &&SymbolInst| !s.is_shield_point() && prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection | Func::Splice));
     let placed_tag = |s: &SymbolInst| target.complete(&source.relative(&s.tag));
+    let continuing = continuing_devices(prj, clip, placed_tag);
+    let own_function = |s: &&SymbolInst| !s.is_shield_point() && prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection | Func::Splice | Func::Busbar));
     let numbered: BTreeSet<String> = clip.symbols.iter().filter(own_function).map(placed_tag).filter(|t| !moved && existing.contains(t) && !continuing.contains(t)).collect();
     let devices: BTreeSet<String> = clip.symbols.iter().filter(|s| !s.tag.is_empty() && !s.is_shield_point()).map(placed_tag).filter(|t| !continuing.contains(t)).collect();
     renumber_nested(prj, &devices, |t| numbered.contains(t), &existing, &mut reserved, &mut rename);
@@ -1786,7 +1808,7 @@ fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool)
         if s.is_shield_point() { paste_shield(prj, clip, &clip_tag, &mut s); }
         if let Some(def) = prj.symbol(&s.sym) {
             match s.func(&def) {
-                Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection | Func::Splice if !moved && !s.is_shield_point() && existing.contains(&s.tag) && !continuing.contains(&s.tag) => {
+                Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection | Func::Splice | Func::Busbar if !moved && !s.is_shield_point() && existing.contains(&s.tag) && !continuing.contains(&s.tag) => {
                     if let Some(n) = rename.get(&s.tag) {
                         s.set_tag(n.clone());
                     } else {

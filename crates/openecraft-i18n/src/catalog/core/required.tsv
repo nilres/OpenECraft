@@ -445,6 +445,8 @@ Bus port {}: its bus system was deleted	Busport {}: Sein Bussystem wurde gelösc
 Bus port {}: the device does not exist	Busport {}: Das Betriebsmittel existiert nicht	Port de bus {} : l'appareil n'existe pas	Puerto de bus {}: el dispositivo no existe
 Bus port {}: the device is a station, which has ports of its own	Busport {}: Das Betriebsmittel ist eine Station, die eigene Ports hat	Port de bus {} : l'appareil est une station, qui a ses propres ports	Puerto de bus {}: el dispositivo es una estación, que tiene puertos propios
 Busbar bridge	Sammelschiene	Barre de pontage	Barra de puenteo
+Busbar connection point	Sammelschienenanschluss	Raccordement de jeu de barres	Conexión de embarrado
+Busbar connection point, two connections	Sammelschienenanschluss, zwei Anschlüsse	Raccordement de jeu de barres, deux raccordements	Conexión de embarrado, dos conexiones
 Busbar machine	Schienenbearbeitungsmaschine	Machine à barres	Máquina de pletinas
 Busbar ratings	Bemessungswerte der Sammelschienen	Caractéristiques assignées des jeux de barres	Valores asignados de los embarrados
 Busbar system	Sammelschienensystem	Système de barres	Sistema de pletinas

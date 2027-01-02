@@ -105,6 +105,15 @@ sie läuft (`feedthroughs`), und der Abzweig endet weiterhin am Spleiß.
 Die Prüfung *Durchgehende Verbindungen von Spleißen* (`continuous_connections`) meldet ein Paar, an dem kein Leiter durchläuft, etwa eines mit
 einem Anschluss, den der Spleiß nicht hat.
 
+**Sammelschienen im Schaltplan** (Symbole *Sammelschienenanschluss*, mit einem oder zwei Anschlüssen) werden als einzelne Anschlüsse gezeichnet, wo eine Leitung
+auf die Schiene trifft, auf jeder Seite. Alle Anschlüsse mit dem Kennzeichen der Schiene sind ein Leiter: Potenzial und Signal an einem von ihnen liegen auch an
+den anderen, während jede Leitung an der Schiene eine eigene Verbindung mit Nummer und Länge ist. Die Anschlüsse brauchen keine Bezeichnungen; ein nach einem
+anderen platzierter Anschluss übernimmt das Kennzeichen der Schiene.
+Eine Kopie einiger Anschlüsse einer Schiene bleibt an ihr. Eine Kopie der ganzen Schiene und eine Schiene aus einem Makro oder einem anderen Projekt ist eine
+eigene mit dem nächsten freien Kennzeichen, wo ihres vergeben ist, damit sie sich nie ungefragt mit der anderen verbindet.
+Der erste Anschluss einer Schiene zeigt Querverweise auf die anderen Seiten der Schiene, und
+die Anschlüsse dort verweisen auf den ersten.
+
 ## Verbindungs- und Kabeldefinitionen
 
 Adertexte von Kabeln halten automatisch Abstand zur Definitionslinie und zu ihrer Leitung.

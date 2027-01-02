@@ -16,7 +16,7 @@ Leistungsschalter, Fehlerstromschutzschalter, Motorschutzschalter, Überlastrela
 DC- / EC-Motoren und Lüfter, Meldeleuchten, Leuchten (L, N, PE), Signalleuchten, Sirenen,
 anzeigende, schreibende und zählende Messgeräte, Stromwandler,
 1- und 3-phasige Transformatoren (Schaltgruppen) und Spartransformatoren, Gleichrichter
-und Umrichter, Klemmen, Spleiße und Leitungsverbinder, SPS-Ein-/Ausgänge, Potenziale, Unterbrechungspunkte sowie
+und Umrichter, Klemmen, Spleiße und Leitungsverbinder, Sammelschienenanschlüsse, SPS-Ein-/Ausgänge, Potenziale, Unterbrechungspunkte sowie
 Elektronik: Widerstände, Kondensatoren (auch gepolt), Dioden, Z- und Fotodioden, LEDs,
 NPN- / PNP-Transistoren, N-Kanal-MOSFET, Thyristor, Triac, NTC-Thermistor,
 Fotowiderstand, Optokoppler und Brückengleichrichter.

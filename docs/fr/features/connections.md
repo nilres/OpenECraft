@@ -103,6 +103,15 @@ seule liaison avec un numéro et une longueur, les listes nomment l'épissure pa
 toujours à l'épissure. La vérification *Liaisons continues des épissures* (`continuous_connections`) signale une paire où aucun conducteur ne passe, par
 exemple avec un point de raccordement que l'épissure n'a pas.
 
+**Les jeux de barres dans le schéma** (symboles *Raccordement de jeu de barres*, à un ou deux raccordements) se dessinent comme des points de raccordement isolés
+là où un fil rejoint la barre, sur n'importe quelle page. Tous les points portant le repère de la barre forment un seul conducteur : le potentiel et le signal de
+l'un sont aussi ceux des autres, tandis que chaque fil à la barre est une liaison à lui, avec son numéro et sa longueur. Les points n'ont pas besoin de
+désignation ; un point placé après un autre prend le repère de la barre.
+Une copie de quelques points d'une barre y reste. Une copie de toute la barre, ou une barre d'une macro ou d'un autre projet, est une barre à part avec le
+prochain repère libre si le sien est pris, pour ne jamais rejoindre l'autre sans demande.
+Le premier point d'une barre montre des références croisées vers les autres pages de la
+barre, et les points de ces pages renvoient au premier.
+
 ## Définitions de liaison et de câble
 
 Les textes des conducteurs de câble se tiennent automatiquement à l'écart de la ligne de

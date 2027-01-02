@@ -111,15 +111,16 @@ pub(super) fn split(prj: &Project, nl: &Netlist, nodes: &mut Vec<Node>) -> Split
                 uf.union(a, b);
             }
         }
-        // A terminal or a plug pin passes the potential from one side to the other.
-        let mut through: HashMap<u64, usize> = HashMap::new();
+        // A terminal or a plug pin passes the potential from one side to the other, a busbar to all its points.
+        let mut through: HashMap<(u64, &str), usize> = HashMap::new();
         for (i, p) in pins.iter().enumerate() {
             let s = &prj.pages[p.page].symbols[p.sym];
-            if prj.symbol(&s.sym).is_some_and(|d| s.func(&d).is_feedthrough()) {
-                match through.get(&s.id) {
+            if let Some(func) = prj.symbol(&s.sym).map(|d| s.func(&d)).filter(|f| f.is_feedthrough()) {
+                let device = if func == Func::Busbar && !s.tag.is_empty() { (0, s.tag.as_str()) } else { (s.id, "") };
+                match through.get(&device) {
                     Some(&first) => uf.union(first, i),
                     None => {
-                        through.insert(s.id, i);
+                        through.insert(device, i);
                     }
                 }
             }

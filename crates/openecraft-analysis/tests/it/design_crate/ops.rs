@@ -1284,6 +1284,51 @@ fn a_copied_splice_is_a_device_of_its_own() {
     assert_eq!(nets.len(), 3, "no splice joins the wires of another");
 }
 
+/// Some points of a busbar copied or cut stay on their bar; the whole bar, copied, is another one, as one of a macro or of
+/// another project is: with a tag that is taken it would join what is not connected (roadmap F06.10).
+#[test]
+fn a_pasted_busbar_never_joins_another_bar_silently() {
+    let bar = |ids: &[u64]| {
+        let mut prj = Project::default();
+        for &id in ids {
+            place(&mut prj, id, "busbar_point", "-W1", "", None);
+        }
+        prj
+    };
+    let last = |prj: &Project| prj.pages[0].symbols.last().unwrap().tag.clone();
+    let mut prj = bar(&[1, 2, 3]);
+    let part = copy_with_data(&prj, 0, &BTreeSet::from([2]));
+    paste(&mut prj, 0, &part, p(80.0, 40.0));
+    assert_eq!(last(&prj), "-W1", "one more point of the bar");
+    let whole = copy_with_data(&prj, 0, &prj.pages[0].symbols.iter().map(|s| s.id).collect());
+    let copies = paste(&mut prj, 0, &whole, p(80.0, 80.0));
+    assert_eq!(copies.len(), 4);
+    assert!(prj.pages[0].symbols.iter().filter(|s| copies.contains(&s.id)).all(|s| s.tag == "-W2"), "all points of the copy on one new bar");
+    let nl = openecraft_core::netlist::Netlist::build(&prj, true);
+    let nets: BTreeSet<usize> = prj.pages[0].symbols.iter().map(|s| nl.pin_net[&(s.id, 0)]).collect();
+    assert_eq!(nets.len(), 2, "-W1 and -W2");
+    // Cut: a point comes back to its bar, and the whole bar is the same one.
+    for cut in [vec![2], vec![1, 2, 3]] {
+        let mut prj = bar(&[1, 2, 3]);
+        let sel: BTreeSet<u64> = cut.iter().copied().collect();
+        let clip = cut_with_data(&prj, 0, &sel);
+        prj.pages[0].symbols.retain(|s| !sel.contains(&s.id));
+        paste(&mut prj, 0, &clip, p(80.0, 40.0));
+        assert_eq!(last(&prj), "-W1", "{cut:?}");
+    }
+    // A macro made of a single point of the bar, and a bar of another project, are other bars.
+    use openecraft_core::macros::MacroExt;
+    let source = bar(&[1, 2, 3]);
+    let clip = copy_with_data(&source, 0, &BTreeSet::from([2]));
+    let m = openecraft_core::macros::Macro { name: "Tap".into(), clip, ..Default::default() };
+    let mut prj = source;
+    paste(&mut prj, 0, &m.resolve(&BTreeMap::new()), p(80.0, 40.0));
+    assert_eq!(last(&prj), "-W2");
+    let mut other = bar(&[11]);
+    paste(&mut other, 0, &copy_with_data(&bar(&[1, 2]), 0, &BTreeSet::from([1])), p(80.0, 40.0));
+    assert_eq!(last(&other), "-W2");
+}
+
 /// Cut and pasted, a splice is the same device; one copied from another project keeps its tag where that is free.
 #[test]
 fn a_cut_splice_and_one_with_a_free_tag_keep_it() {
@@ -1568,6 +1613,24 @@ fn devices_placed_by_format_are_tagged_by_page_column_and_row() {
     // Without the format: letters and counter, as before.
     prj.device_tags.by_format = false;
     assert_eq!(new_symbol(&mut prj, 0, &PlaceCtx::default(), &coil, at, 0, false).tag, "-K1");
+}
+
+/// The points of a busbar are drawn one after another: the first gets a tag of its own, the others follow it.
+#[test]
+fn the_points_of_a_busbar_take_the_tag_of_the_bar() {
+    let mut prj = Project::default();
+    let (at, def) = (cell(&prj, 0, 2, 2), prj.symbol("busbar_point").unwrap());
+    let mut ctx = PlaceCtx::default();
+    let mut place = |ctx: &PlaceCtx| {
+        let s = new_symbol(&mut prj, 0, ctx, &def, at, 0, false);
+        prj.pages[0].symbols.push(s.clone());
+        s.tag
+    };
+    let first = place(&ctx);
+    assert_eq!(first, "-W1");
+    ctx.last_bar = Some(first);
+    assert_eq!(place(&ctx), "-W1");
+    assert_eq!(place(&PlaceCtx::of_tag(&def, "-W9")), "-W9");
 }
 
 #[test]

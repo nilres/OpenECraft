@@ -564,3 +564,22 @@ fn a_device_on_the_protective_conductor_alone_is_no_load_of_the_cable() {
     let d = cable_drops(&k.prj, &Analysis::build(&k.prj).connections).remove(0);
     assert_eq!((d.load.as_str(), d.current), ("-E1", Some(4.0)));
 }
+
+/// A breaker at another point of the busbar a cable feeds may be fed over the cable: its voltage drop is not verified.
+#[test]
+fn a_cable_to_a_busbar_feeds_what_hangs_at_its_other_points() {
+    for (tag, behind) in [("-W1", Some("-F2")), ("-W2", None)] {
+        let mut k = openecraft_core::testkit::Kit::new();
+        let (f1, fed) = (k.sym("cb1", 60.0, 40.0, "-F1", ""), k.sym("busbar_point_2", 60.0, 80.0, "-W1", ""));
+        let (off, f2) = (k.sym("busbar_point", 120.0, 80.0, tag, ""), k.sym("cb1", 120.0, 120.0, "-F2", ""));
+        let supply = k.sym("pot", 60.0, 20.0, "", "L1");
+        k.wire((supply, ""), (f1, "1"));
+        k.core((f1, "2"), (fed, ""), "-WD5", "1");
+        k.wire((off, ""), (f2, "1"));
+        k.cable("-WD5", "1", "10 mm²", 20.0);
+        let an = Analysis::build(&k.prj);
+        let drops = cable_drops(&k.prj, &an.connections);
+        assert_eq!(drops.len(), 1);
+        assert_eq!(drops[0].behind.as_deref(), behind, "the other point is of the bar {tag}");
+    }
+}

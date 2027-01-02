@@ -1691,3 +1691,50 @@ fn a_conductor_runs_from_a_terminal_through_a_transformer() {
     let all = legacy(&prj).2;
     assert_eq!(all.iter().map(|c| c.feedthroughs.as_slice()).collect::<Vec<_>>(), [&[][..], &["-T1".to_string()][..]]);
 }
+
+/// The points of a busbar hand its potential on, over pages too, and each wire at the bar is a connection of its own
+/// (roadmap F06.10).
+#[test]
+fn the_points_of_a_busbar_are_one_potential_with_a_connection_each() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    let (supply, main) = (k.sym("pot", 100.0, 40.0, "", "L1"), k.sym("busbar_point", 100.0, 60.0, "-W1", ""));
+    let (first, a) = (k.sym("busbar_point", 140.0, 60.0, "-W1", ""), k.sym("coil", 140.0, 100.0, "-K1", ""));
+    let (other, b) = (k.sym("busbar_point", 180.0, 60.0, "-W2", ""), k.sym("coil", 180.0, 100.0, "-K2", ""));
+    let (second, c) = (k.sym("busbar_point_2", 220.0, 60.0, "-W1", ""), k.sym("coil", 220.0, 100.0, "-K3", ""));
+    k.wire_at((supply, 0), (main, 0));
+    k.wire_at((first, 0), (a, 0));
+    k.wire_at((other, 0), (b, 0));
+    k.wire_at((second, 1), (c, 0));
+    let mut prj = k.prj;
+    let mut queries = NetQueries::default();
+    for apart in [false, true] {
+        if apart {
+            // The last point and its coil go to a page of their own.
+            let id = prj.new_id();
+            let mut page = Page::new(id, "2", "", openecraft_core::model::PageKind::Schematic);
+            let moved = |id: u64| [second, c].contains(&id);
+            page.symbols = prj.pages[0].symbols.iter().filter(|s| moved(s.id)).cloned().collect();
+            page.wires = vec![prj.pages[0].wires.last().unwrap().clone()];
+            prj.pages[0].symbols.retain(|s| !moved(s.id));
+            prj.pages[0].wires.pop();
+            prj.pages.push(page);
+        }
+        assert_same(&prj, &mut queries, "one page or two");
+        let nl = Netlist::build(&prj, true);
+        let name = |at: (u64, usize)| nl.nets[nl.pin_net[&at]].name.as_str();
+        assert_eq!([(first, 0), (a, 0), (second, 0), (c, 0)].map(name), ["L1"; 4]);
+        assert_ne!(name((b, 0)), "L1", "another bar");
+        let open = Netlist::build(&prj, false);
+        assert_ne!(open.pin_net[&(a, 0)], open.pin_net[&(c, 0)], "each point is a connection of its own");
+        let mut ends: Vec<[u64; 2]> = legacy(&prj).2.iter().map(|k| [k.a, k.b].map(|p| prj.pages[p.page].symbols[p.sym].id)).map(|mut e| { e.sort_unstable(); e }).collect();
+        ends.sort_unstable();
+        for pair in [[first, a], [other, b], [second, c]] {
+            assert!(ends.contains(&pair), "{pair:?} in {ends:?}");
+        }
+        assert!(!ends.iter().any(|e| e.iter().filter(|i| [a, b, c].contains(i)).count() > 1), "no wire from coil to coil: {ends:?}");
+    }
+    // Without a tag a point belongs to no bar.
+    prj.pages[0].symbols.iter_mut().filter(|s| s.id == first).for_each(|s| s.set_tag(String::new()));
+    let nl = Netlist::build(&prj, true);
+    assert_ne!(nl.pin_net[&(first, 0)], nl.pin_net[&(second, 0)]);
+}

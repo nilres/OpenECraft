@@ -86,6 +86,18 @@ fn terminals_and_potential_points_lead_on() {
     assert_eq!((&b[&before], &b[&after]), (&some(&["-P1"]), &some(&["-P1"])));
 }
 
+/// What hangs at another point of a busbar lies beyond the wire that feeds the bar.
+#[test]
+fn the_points_of_a_busbar_lead_on() {
+    let mut d = drawing();
+    d.sym("busbar_point_2", 100.0, 114.0, "-W1", "");
+    d.sym("busbar_point", 140.0, 114.0, "-W1", "");
+    let feed = d.wire((100.0, 104.0), (100.0, 110.0));
+    let (p1, p2) = (d.wire((100.0, 118.0), (100.0, 136.0)), d.wire((140.0, 118.0), (140.0, 136.0)));
+    let b = d.beyond();
+    assert_eq!((&b[&feed], &b[&p1], &b[&p2]), (&some(&["-P1", "-P2"]), &some(&["-P1"]), &some(&["-P2"])));
+}
+
 /// 400 branches on one net: one pass, not one for each wire.
 #[test]
 fn many_branches_take_one_pass() {
