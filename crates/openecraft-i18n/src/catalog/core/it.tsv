@@ -215,6 +215,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Il conduttore equipo
 Bonding conductor {} – {} has no cross-section	Il conduttore equipotenziale {} – {} non ha sezione
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Il conduttore equipotenziale {} – {} ha {} mm², sono richiesti almeno {} mm²
 Bonding {}	Collegamento equipotenziale {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Segnalibri secondo l'albero delle pagine (structure, predefinito) o in un gruppo per tipo di pagina (page_type)
 Both ends	Entrambe le estremità
 Bounce time	Tempo di rimbalzo
 Brake (electromagnetic)	Freno (elettromagnetico)
@@ -742,6 +743,7 @@ Fail-safe	Fail-safe
 Fan 1-phase	Ventilatore monofase
 Fan 3-phase	Ventilatore trifase
 Fan 3-phase, 6 terminals	Ventilatore trifase, 6 morsetti
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Visualizzazione web rapida: un lettore mostra le pagine di un PDF su un server web senza caricare prima l'intero file
 Feeder 1	Partenza 1
 Feeder 2	Partenza 2
 Ferrule from	Puntalino da
@@ -2744,6 +2746,7 @@ Unknown kind of furniture: {}	Tipo di arredo sconosciuto: {}
 Unknown letter-code class: {}	Classe del codice letterale sconosciuta: {}
 Unknown mounting point: {}	Punto di montaggio sconosciuto: {}
 Unknown object: {}	Oggetto sconosciuto: {}
+Unknown order of the bookmarks: {}	Ordine dei segnalibri sconosciuto: {}
 Unknown placeholder {} in the file name	Segnaposto {} sconosciuto nel nome del file
 Unknown revision	Revisione sconosciuta
 Unknown settings level: {}	Livello di impostazioni sconosciuto: {}
@@ -2752,6 +2755,7 @@ Unknown tool {}	Utensile sconosciuto {}
 Unknown type {}	Tipo sconosciuto {}
 Unknown use of a room: {}	Uso di un locale sconosciuto: {}
 Unknown variable {}	Variabile sconosciuta {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Zoom sconosciuto {}: keep, page o da 10 a 1600 percento
 Unused connection points	Punti di connessione non utilizzati
 Upper limit of the setting range	Limite superiore del campo di regolazione
 Upstream	A monte
@@ -2817,6 +2821,7 @@ Wearing part	Parte soggetta a usura
 Weld stud	Perno a saldare
 Weld studs	Perni a saldare
 Wetted material	Materiale a contatto con il fluido
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	Cosa mostra un collegamento a un punto di una pagina: keep (lo zoom del visualizzatore, predefinito), page (l'intera pagina) o una percentuale della dimensione del disegno, ad es. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Ciò che la sporcizia lascia passare della luce diurna sul vetro è superiore a 0 e al massimo 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Ciò che i fogli delle piante disegnano accanto ai loro locali, come legende e note
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Dove continuano {} conduttori che terminano su un rimando: nessun rimando dell'altro foglio punta indietro

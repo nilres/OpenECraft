@@ -398,6 +398,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Potentiaalintasausjo
 Bonding conductor {} – {} has no cross-section	Potentiaalintasausjohtimella {} – {} ei ole poikkipinta-alaa
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Potentiaalintasausjohtimen {} – {} poikkipinta-ala on {} mm², vähintään {} mm² vaaditaan
 Bonding {}	Potentiaalintasaus {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Kirjanmerkit sivupuun mukaan (structure, oletus) tai ryhmänä sivutyyppiä kohti (page_type)
 Both ends	Molemmat päät
 Both sides have commits of their own, and without the merge driver git would merge the files line by line: set up the repository first, then pull	Molemmilla puolilla on omia committeja, ja ilman yhdistämisajuria (merge driver) git yhdistäisi tiedostot rivi riviltä: määritä tietovarasto ensin, sitten tee pull
 Bounce time	Värähtelyaika
@@ -1081,6 +1082,7 @@ Fan 1-phase	Puhallin, 1-vaiheinen
 Fan 3-phase	Puhallin, 3-vaiheinen
 Fan 3-phase, 6 terminals	Puhallin, 3-vaiheinen, 6 liitintä
 Fan\n5.5 kW	Puhallin\n5,5 kW
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Nopea verkkonäyttö: katseluohjelma näyttää verkkopalvelimella olevan PDF:n sivut lataamatta ensin koko tiedostoa
 Faulty part properties	Virheelliset osan ominaisuudet
 Feeder 1	Lähtö 1
 Feeder 2	Lähtö 2
@@ -4074,6 +4076,7 @@ Unknown kind of furniture: {}	Tuntematon kalusteen laji: {}
 Unknown letter-code class: {}	Tuntematon kirjaintunnuksen luokka: {}
 Unknown mounting point: {}	Tuntematon asennuspiste: {}
 Unknown object: {}	Tuntematon objekti: {}
+Unknown order of the bookmarks: {}	Tuntematon kirjanmerkkien järjestys: {}
 Unknown output mode {}, use colour, grey or bw	Tuntematon tulostustila {}, käytä arvoa colour, grey tai bw
 Unknown override level: {}	Tuntematon ohitustaso: {}
 Unknown paper format {}	Tuntematon paperikoko {}
@@ -4090,6 +4093,7 @@ Unknown type {}	Tuntematon tyyppi {}
 Unknown unit group: {}	Tuntematon yksikköryhmä: {}
 Unknown use of a room: {}	Tilan tuntematon käyttötarkoitus: {}
 Unknown variable {}	Tuntematon muuttuja {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Tuntematon zoomaus {}: keep, page tai 10–1600 prosenttia
 Unlock page {}	Avaa sivun {} lukitus
 Unsupported PDF filter {}	PDF-suodatinta {} ei tueta
 Unterminated symbol record	Päättämätön symbolitietue
@@ -4172,6 +4176,7 @@ Wearing part	Kulutusosa
 Weld stud	Hitsauspultti
 Weld studs	Hitsauspultit
 Wetted material	Väliaineen kanssa kosketuksissa oleva materiaali
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	Mitä linkki sivun kohtaan näyttää: keep (katseluohjelman zoomaus, oletus), page (koko sivu) tai prosenttiosuus piirustuksen koosta, esim. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Se, minkä lika jättää päivänvalosta lasille, on yli 0 ja enintään 1
 What programs may change of the check settings is set by a person: in the check settings of the editor	Henkilö määrittää, mitä ohjelmat saavat muuttaa tarkistusasetuksista: editorin tarkistusasetuksissa
 What the floor plan sheets draw beside their rooms, such as legends and notes	Se, mitä pohjapiirroslehdet piirtävät tilojensa viereen, esimerkiksi selitteet ja huomautukset

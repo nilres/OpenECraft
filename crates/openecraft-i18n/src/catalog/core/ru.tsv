@@ -212,6 +212,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Проводник �
 Bonding conductor {} – {} has no cross-section	У проводника уравнивания потенциалов {} – {} не задано сечение
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Проводник уравнивания потенциалов {} – {} имеет сечение {} мм², требуется не менее {} мм²
 Bonding {}	Уравнивание потенциалов {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Закладки по дереву страниц (structure, по умолчанию) или группой на каждый тип страницы (page_type)
 Both ends	Оба конца
 Bounce time	Время дребезга
 Brake (electromagnetic)	Тормоз (электромагнитный)
@@ -739,6 +740,7 @@ Fail-safe	Отказобезопасный
 Fan 1-phase	Вентилятор однофазный
 Fan 3-phase	Вентилятор трёхфазный
 Fan 3-phase, 6 terminals	Вентилятор трёхфазный, 6 выводов
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Быстрый просмотр в сети: программа показывает страницы PDF на веб-сервере, не загружая сначала весь файл
 Feeder 1	Фидер 1
 Feeder 2	Фидер 2
 Ferrule from	Наконечник, начало
@@ -2735,6 +2737,7 @@ Unknown kind of furniture: {}	Неизвестный вид мебели: {}
 Unknown letter-code class: {}	Неизвестный класс буквенного кода: {}
 Unknown mounting point: {}	Неизвестная точка монтажа: {}
 Unknown object: {}	Неизвестный объект: {}
+Unknown order of the bookmarks: {}	Неизвестный порядок закладок: {}
 Unknown placeholder {} in the file name	Неизвестный заполнитель {} в имени файла
 Unknown revision	Неизвестная ревизия
 Unknown settings level: {}	Неизвестный уровень настроек: {}
@@ -2743,6 +2746,7 @@ Unknown tool {}	Неизвестный инструмент {}
 Unknown type {}	Неизвестный тип {}
 Unknown use of a room: {}	Неизвестное назначение помещения: {}
 Unknown variable {}	Неизвестная переменная {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Неизвестный масштаб {}: keep, page или от 10 до 1600 процентов
 Unused connection points	Неиспользуемые точки подключения
 Upper limit of the setting range	Верхняя граница диапазона уставок
 Upstream	Вышестоящий
@@ -2808,6 +2812,7 @@ Wearing part	Быстроизнашивающаяся деталь
 Weld stud	Приварная шпилька
 Weld studs	Приварные шпильки
 Wetted material	Материал, контактирующий со средой
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	Что показывает ссылка на место страницы: keep (масштаб программы просмотра, по умолчанию), page (вся страница) или процент от размера чертежа, напр. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Какую долю дневного света оставляет загрязнение на стекле, больше 0 и не более 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	То, что листы планов помещений рисуют рядом со своими помещениями, например легенды и примечания
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Где продолжаются провода, заканчивающиеся на ссылке ({}): ни одна ссылка другого листа не указывает обратно
