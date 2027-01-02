@@ -709,6 +709,24 @@ fn a_rename_onto_another_level_drops_the_manual_place() {
 }
 
 #[test]
+fn an_aspect_is_sorted_by_description_or_by_text() {
+    let mut prj = ordered();
+    for (id, text) in [("A1.P10", "Brake"), ("B", "fan"), ("C", "Axis"), ("D", "Fan")] {
+        prj.structures.define(Aspect::Function, id, text);
+    }
+    prj.structures.sort_aspect(Aspect::Function, SortBy::Description);
+    assert_eq!(order(&prj), ["C", "B", "D", "A1", "A1.P10", "A1.P2"], "level by level, without regard to case, equal ones by text, without a description last");
+    let back = Project::from_json(&prj.to_json()).unwrap();
+    assert_eq!(order(&back), order(&prj));
+    prj.structures.sort_aspect(Aspect::Function, SortBy::Identifier);
+    assert_eq!(order(&prj), ["A1", "A1.P2", "A1.P10", "B", "C", "D"]);
+    assert!(prj.structures.segments.iter().all(|s| s.sort_key.is_empty()));
+    for (key, by) in [("identifier", Some(SortBy::Identifier)), ("description", Some(SortBy::Description)), ("pages", None)] {
+        assert_eq!(SortBy::parse(key), by);
+    }
+}
+
+#[test]
 fn pages_of_a_moved_identifier_sort_first() {
     let mut prj = Project::default();
     prj.pages[0].function = "A".into();
@@ -773,4 +791,21 @@ fn a_move_in_a_level_with_a_new_identifier_keeps_the_other_keys() {
     let mut changed: Vec<&str> = prj.structures.segments.iter().filter(|s| !before.contains(s)).map(|s| s.identifier.as_str()).collect();
     changed.sort();
     assert_eq!(changed, ["C", "E"], "the moved row and the new one");
+}
+
+/// Roadmap F07.4: a reference can show only the aspects its page does not have.
+#[test]
+fn a_designation_is_shortened_to_the_aspects_that_differ() {
+    for (there, here, shown) in [
+        ("=A1+CAB2&EFS", "=A1+CAB1&EFS", "+CAB2"),
+        ("=A1+CAB1&EPB", "=A1+CAB1&EFS", "&EPB"),
+        ("==P1=A2+CAB2", "==P1=A1+CAB1", "=A2+CAB2"),
+        ("=A1+CAB2", "", "=A1+CAB2"),
+        ("", "=A1+CAB1", ""),
+        // The function of the page would be read into `+CAB2` alone.
+        ("+CAB2", "=A1+CAB1", "+CAB2"),
+        ("=A2+CAB1", "=A1+CAB1&EFS", "=A2+CAB1"),
+    ] {
+        assert_eq!(differing_designation(there, here), shown, "{there} on a page of {here}");
+    }
 }

@@ -970,7 +970,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   ou de type manquant, un préfixe de fabricant qui n'est pas le code connu et un numéro
   d'article qui n'est pas ce préfixe, un point et le numéro de commande sont des
   avertissements, pour que les articles personnels puissent rester incomplets. `--check`
-  montre les constats d'un seul contrôle. Une licence, un numéro de commande ou un numéro
+  montre les constats d'un seul contrôle, `--without` omet les contrôles nommés, séparés par
+  des virgules. `--library true` indique que le dossier ou le fichier est une bibliothèque
+  d'articles entière : les accessoires, composants, remplaçants et articles de base de
+  variantes nommés mais absents (`reference`), les numéros ERP et PDM communs à plusieurs
+  articles (`system_number`) et les articles arrêtés sans remplaçant encore fabriqué
+  (`lifecycle`) sont alors aussi des avertissements. Une licence, un numéro de commande ou un numéro
   de type manquant n'est une erreur qu'avec `--shared true`, pour des articles destinés
   aux articles partagés d'OpenECraft.
 - `new_project --path` ne remplace pas un fichier existant, sauf si `overwrite` est donné.

@@ -591,6 +591,20 @@ fn an_update_by_a_scheme_takes_only_the_chosen_boxes() {
     assert_eq!(schemes::unmatched(&start, &gone), ["Pump*", "7777"]);
 }
 
+/// F03.1: a page is found by the name the project shows, and by the one with every aspect.
+#[test]
+fn a_scheme_finds_a_page_by_the_name_without_describing_aspects() {
+    let mut prj = demo_project();
+    let page = &mut prj.pages[0];
+    (page.name, page.function, page.location) = ("777".into(), "F9".into(), "MC".into());
+    page.designation.clear();
+    prj.structures.describing = vec!["location".into()];
+    assert_eq!(prj.page_full_name(&prj.pages[0]), "=F9/777");
+    for (name, gone) in [("=F9/777", 0), ("=F9+MC/777", 0), ("+MC/777", 1)] {
+        assert_eq!(schemes::unmatched(&prj, &update_scheme(&[], &[name], false)).len(), gone, "{name}");
+    }
+}
+
 /// The project keeps one macro with parameters of a name, which says what was changed by hand on its boxes: a scheme that
 /// would leave a box without it updates none of them.
 #[test]
