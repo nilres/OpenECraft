@@ -1432,6 +1432,7 @@ In emergency operation	Em operação de emergência
 In every section counting starts again after the section number (2.3.1).	Em cada seção a contagem recomeça após o número da seção (2.3.1).
 In half of the hours	Em metade das horas
 In one file with placeholders	Em um único arquivo com espaços reservados
+In parentheses	Entre parênteses
 In review	Em revisão
 In strip order; PE and other non-numeric terminals keep their designation	Na ordem da régua; PE e outros bornes não numéricos mantêm sua designação
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	No navegador, só funcionam serviços que aceitam solicitações de páginas web (a Anthropic aceita; para o Ollama, defina OLLAMA_ORIGINS).
@@ -2074,6 +2075,7 @@ Only parts whose function template provides the device's main function	Apenas pe
 Only rows that pass all filters are shown	Apenas as linhas que passam por todos os filtros são exibidas
 Only tags with a question mark (pasted to number later)	Somente identificadores com ponto de interrogação (colados para numerar depois)
 Only the devices of a structure	Somente os dispositivos de uma estrutura
+Only the differing aspects of another page	Somente os aspectos diferentes de outra página
 Only the largest body	Somente o maior corpo
 Only the selected devices ({})	Somente os dispositivos selecionados ({})
 Only when filled	Somente se preenchido
@@ -2378,6 +2380,7 @@ Power loss not covered by the parts (tech data Power loss: 7.5 W)	Perda de potê
 Power: {} W	Potência: {} W
 Pre-planning (CSV, Excel)	Pré-planejamento (CSV, Excel)
 Prefix	Prefixo
+Prefix by the kind of the target page	Prefixo conforme o tipo da página de destino
 Press a key…	Pressione uma tecla…
 Pressure: {} bar	Pressão: {} bar
 Preview	Pré-visualização
@@ -2683,6 +2686,7 @@ Routing path {} – double-click or Enter to finish	Caminho de roteamento {} –
 Routing paths	Caminhos de roteamento
 Routing the cables and wires again… the routes shown are from before the last change	Roteando cabos e fios novamente… as rotas exibidas são de antes da última alteração
 Row	Linha
+Row before the column	Linha antes da coluna
 Row distance	Distância entre fileiras
 Row drawing	Desenho de linha
 Row labels	Rótulos de linhas
@@ -3761,6 +3765,7 @@ Without bus system	Sem sistema de barramento
 Without it, a report with no rows has no page. A block without groups always has one.	Sem ela, um relatório sem linhas não tem página. Um bloco sem grupos sempre tem uma.
 Without picture	Sem imagem
 Without power loss data: {}	Sem dados de perda de potência: {}
+Without the page on the same page	Sem a página na mesma página
 Work area	Área de trabalho
 Work area {}	Área de trabalho {}
 Work areas	Áreas de trabalho

@@ -23,6 +23,7 @@ A segment cannot be moved below itself	Ett segment kan inte flyttas under sig sj
 A segment needs two different nodes	Ett avsnitt behöver två olika noder
 A standard cannot hold {} yet: only {}	En standard kan inte innehålla {} ännu: bara {}
 A standard cannot hold {}: items of this kind belong to the plant or to this project, whatever the standard. Only {} can belong to one	En standard kan inte innehålla {}: objekt av denna typ hör till anläggningen eller till detta projekt oavsett standard. Endast {} kan höra till en standard
+A target on the same page is named by its place alone: .4 (default false)	Ett mål på samma sida anges bara med sin plats: .4 (standard false)
 A view definition as JSON instead of view, as define_view takes it; it is not stored	En vydefinition som JSON i stället för view, så som define_view tar den; den lagras inte
 A wire needs at least two points	En ledning behöver minst två punkter
 A year without a file, made up of clear, partly cloudy and overcast days	Ett år utan fil, sammansatt av klara, delvis molniga och mulna dagar
@@ -266,6 +267,7 @@ Cross reference placed by hand: X offset from the insertion point in mm	Korsrefe
 Cross reference placed by hand: Y offset from the insertion point in mm	Korsreferens placerad manuellt: Y-förskjutning från insättningspunkten i mm
 Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Korsreferenstext för avbrottspunkter med platshållare: {ref} (standard), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Korsreferens: vridning i grader moturs (90 läses nerifrån och upp); utan förskjutningar lägger 90 eller 270 på en lodrät punkt texten längs ledaren, en annan vinkel vrider den kring sitt ankare
+Cross references in parentheses: (/3.4) (default false)	Korsreferenser inom parentes: (/3.4) (standard false)
 Cross section, e.g. 0.75 mm²	Tvärsnitt, t.ex. 0.75 mm²
 Cross section, e.g. 1.5 mm²	Tvärsnitt, t.ex. 1.5 mm²
 Cross section, e.g. 1.5 mm² (empty = from the potential definition)	Tvärsnitt, t.ex. 1.5 mm² (tomt = från potentialdefinitionen)
@@ -1204,6 +1206,7 @@ Potential name, e.g. L1 or +24V	Potentialnamn, t.ex. L1 eller +24V
 Potential {} already exists	Potential {} finns redan
 Pre-planning (CSV)	Förplanering (CSV)
 Pre-planning (Excel)	Förplanering (Excel)
+Prefix of references by the class of the target page: {schematic, overview, graphic, report, panel}; null or missing: the usual prefix	Prefix för referenser efter målsidans klass: {schematic, overview, graphic, report, panel}; null eller saknas: det vanliga prefixet
 Presets a connection point of a placed function as the source or the target of its connections; it wins over the project option	Anger en anslutningspunkt i en placerad funktion som källa eller mål för dess förbindelser; det går före projektets inställning
 Product (-) the region gives; empty = inherited	Produkt (-) som området ger; tomt = ärvs
 Product filter (-)	Produktfilter (-)
@@ -1640,6 +1643,7 @@ The report definition {} is used by {}: after this change no standard of the pro
 The report scheme {} is used by {}: after this change no standard of the project would have it	Rapportschemat {} används av {}: efter denna ändring skulle ingen standard i projektet ha det
 The report {} has no column with device tags	Rapporten {} har ingen kolumn med apparatbeteckningar
 The rotation must be 0, 90, 180 or 270	Rotationen måste vara 0, 90, 180 eller 270
+The row before the column where both are shown: /3.B.4 (default false)	Raden före kolumnen där båda visas: /3.B.4 (standard false)
 The rung numbers start with the page name (page 20: 2001)	Stegpinnarnas nummer börjar med sidnamnet (sida 20: 2001)
 The scanned or typed code	Den skannade eller skrivna koden
 The scheme names columns the report does not have: {}	Schemat nämner kolumner som rapporten inte har: {}
@@ -1839,6 +1843,7 @@ Wires too thin for their protective device and the voltage drop of the cables (I
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	Med line 0: anslutningspunkten som förbindelsen leder till, <symbol-id>:<stiftindex>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Med line 0: anslutningspunkten som förbindelsen utgår från, <symbol-id>:<stiftindex>
 With pages for every group: one page without rows while no group has any (default false)	Med sidor för varje grupp: en sida utan rader så länge ingen grupp har några (standard false)
+With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	Med structure different bara målsidans avvikande aspekter: +CAB2/3.4 (standard false)
 With the daylight factor of every point of the grid	Med dagsljusfaktorn för varje punkt i rutnätet
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Ord att söka i rapporternas titlar, namn och söktermer (standarder som VDE 0100-600)
 Working area in x, mm	Arbetsområde i x, mm

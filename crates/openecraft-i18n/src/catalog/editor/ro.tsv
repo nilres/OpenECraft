@@ -1432,6 +1432,7 @@ In emergency operation	În funcționare de siguranță
 In every section counting starts again after the section number (2.3.1).	În fiecare secțiune numărarea reîncepe după numărul secțiunii (2.3.1).
 In half of the hours	În jumătate din ore
 In one file with placeholders	Într-un singur fișier cu substituenți
+In parentheses	Între paranteze
 In review	În verificare
 In strip order; PE and other non-numeric terminals keep their designation	În ordinea din șir; PE și alte borne nenumerice își păstrează denumirea
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	În browser funcționează doar serviciile care permit cereri de la pagini web (Anthropic le permite; pentru Ollama setați OLLAMA_ORIGINS).
@@ -2074,6 +2075,7 @@ Only parts whose function template provides the device's main function	Doar arti
 Only rows that pass all filters are shown	Se afișează doar rândurile care trec de toate filtrele
 Only tags with a question mark (pasted to number later)	Numai identificatori cu semn de întrebare (lipiți pentru numerotare ulterioară)
 Only the devices of a structure	Numai dispozitivele unei structuri
+Only the differing aspects of another page	Doar aspectele diferite ale altei pagini
 Only the largest body	Doar cel mai mare corp
 Only the selected devices ({})	Numai dispozitivele selectate ({})
 Only when filled	Doar dacă este completat
@@ -2378,6 +2380,7 @@ Power loss not covered by the parts (tech data Power loss: 7.5 W)	Putere disipat
 Power: {} W	Putere: {} W
 Pre-planning (CSV, Excel)	Preplanificare (CSV, Excel)
 Prefix	Prefix
+Prefix by the kind of the target page	Prefix după tipul paginii țintă
 Press a key…	Apăsați o tastă…
 Pressure: {} bar	Presiune: {} bar
 Preview	Previzualizare
@@ -2683,6 +2686,7 @@ Routing path {} – double-click or Enter to finish	Cale de pozare {} – dublu 
 Routing paths	Căi de pozare
 Routing the cables and wires again… the routes shown are from before the last change	Cablurile și conductoarele sunt retrasate… traseele afișate sunt de dinainte de ultima modificare
 Row	Rând
+Row before the column	Rândul înaintea coloanei
 Row distance	Distanța dintre rânduri
 Row drawing	Desen de rând
 Row labels	Etichete de rânduri
@@ -3760,6 +3764,7 @@ Without bus system	Fără sistem de magistrală
 Without it, a report with no rows has no page. A block without groups always has one.	Fără ea, un raport fără rânduri nu are pagină. Un bloc fără grupe are întotdeauna una.
 Without picture	Fără imagine
 Without power loss data: {}	Fără date de putere disipată: {}
+Without the page on the same page	Fără pagină pe aceeași pagină
 Work area	Zonă de lucru
 Work area {}	Zona de lucru {}
 Work areas	Zone de lucru

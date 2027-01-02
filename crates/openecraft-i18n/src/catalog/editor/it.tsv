@@ -1432,6 +1432,7 @@ In emergency operation	In funzionamento di emergenza
 In every section counting starts again after the section number (2.3.1).	In ogni sezione il conteggio ricomincia dopo il numero della sezione (2.3.1).
 In half of the hours	Nella metà delle ore
 In one file with placeholders	In un unico file con segnaposto
+In parentheses	Tra parentesi
 In review	In revisione
 In strip order; PE and other non-numeric terminals keep their designation	Nell'ordine della morsettiera; PE e gli altri morsetti non numerici mantengono la loro designazione
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	Nel browser funzionano solo i servizi che accettano richieste da pagine web (Anthropic sì; per Ollama imposta OLLAMA_ORIGINS).
@@ -2074,6 +2075,7 @@ Only parts whose function template provides the device's main function	Solo arti
 Only rows that pass all filters are shown	Vengono mostrate solo le righe che soddisfano tutti i filtri
 Only tags with a question mark (pasted to number later)	Solo sigle con un punto interrogativo (incollate per numerarle dopo)
 Only the devices of a structure	Solo i dispositivi di una struttura
+Only the differing aspects of another page	Solo gli aspetti diversi di un'altra pagina
 Only the largest body	Solo il corpo più grande
 Only the selected devices ({})	Solo i dispositivi selezionati ({})
 Only when filled	Solo se compilato
@@ -2378,6 +2380,7 @@ Power loss not covered by the parts (tech data Power loss: 7.5 W)	Potenza dissip
 Power: {} W	Potenza: {} W
 Pre-planning (CSV, Excel)	Preprogettazione (CSV, Excel)
 Prefix	Prefisso
+Prefix by the kind of the target page	Prefisso secondo il tipo della pagina di destinazione
 Press a key…	Premi un tasto…
 Pressure: {} bar	Pressione: {} bar
 Preview	Anteprima
@@ -2683,6 +2686,7 @@ Routing path {} – double-click or Enter to finish	Percorso di instradamento {}
 Routing paths	Percorsi di instradamento
 Routing the cables and wires again… the routes shown are from before the last change	Nuovo instradamento di cavi e conduttori… i percorsi mostrati sono di prima dell'ultima modifica
 Row	Riga
+Row before the column	Riga prima della colonna
 Row distance	Distanza tra le file
 Row drawing	Disegno di riga
 Row labels	Etichette righe
@@ -3761,6 +3765,7 @@ Without bus system	Senza sistema bus
 Without it, a report with no rows has no page. A block without groups always has one.	Senza, un report senza righe non ha pagina. Un blocco senza gruppi ne ha sempre una.
 Without picture	Senza immagine
 Without power loss data: {}	Senza dati di potenza dissipata: {}
+Without the page on the same page	Senza la pagina sulla stessa pagina
 Work area	Area di lavoro
 Work area {}	Area di lavoro {}
 Work areas	Aree di lavoro

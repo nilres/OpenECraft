@@ -23,6 +23,7 @@ A segment cannot be moved below itself	规划段不能移动到其自身下方
 A segment needs two different nodes	布线段需要两个不同的节点
 A standard cannot hold {} yet: only {}	标准目前还不能包含 {}：仅限 {}
 A standard cannot hold {}: items of this kind belong to the plant or to this project, whatever the standard. Only {} can belong to one	标准不能包含 {}：无论采用哪个标准，此类项都属于设备或本项目。只有 {} 可以属于标准
+A target on the same page is named by its place alone: .4 (default false)	同一页上的目标仅以其位置表示：.4（默认 false）
 A view definition as JSON instead of view, as define_view takes it; it is not stored	代替 view 的 JSON 视图定义，格式与 define_view 相同；不会保存
 A wire needs at least two points	导线至少需要两个点
 A year without a file, made up of clear, partly cloudy and overcast days	没有文件的一年，由晴天、多云和阴天组成
@@ -262,6 +263,7 @@ Cross reference placed by hand: X offset from the insertion point in mm	手动�
 Cross reference placed by hand: Y offset from the insertion point in mm	手动放置的交叉引用：相对于插入点的 Y 偏移（mm）
 Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	中断点的交叉引用文本, 占位符: {ref} (默认), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	交叉引用：逆时针旋转角度。90 表示自下而上阅读。无偏移时，垂直点上的 90 或 270 使其沿导线放置，其他角度则绕锚点旋转
+Cross references in parentheses: (/3.4) (default false)	交叉引用加括号：(/3.4)（默认 false）
 Cross section, e.g. 0.75 mm²	截面积，例如 0.75 mm²
 Cross section, e.g. 1.5 mm²	截面积，例如 1.5 mm²
 Cross section, e.g. 1.5 mm² (empty = from the potential definition)	截面积，例如 1.5 mm²（空 = 取自电位定义）
@@ -1186,6 +1188,7 @@ Potential name, e.g. L1 or +24V	电位名称，例如 L1 或 +24V
 Potential {} already exists	电位 {} 已存在
 Pre-planning (CSV)	预规划 (CSV)
 Pre-planning (Excel)	预规划 (Excel)
+Prefix of references by the class of the target page: {schematic, overview, graphic, report, panel}; null or missing: the usual prefix	按目标页类别的引用前缀：{schematic, overview, graphic, report, panel}；null 或缺失：常用前缀
 Presets a connection point of a placed function as the source or the target of its connections; it wins over the project option	将已放置功能的连接点预设为其连接的来源或目标；优先于项目选项
 Product (-) the region gives; empty = inherited	区域给出的产品 (-)；空 = 继承
 Product filter (-)	产品筛选 (-)
@@ -1614,6 +1617,7 @@ The report definition {} is used by {}: after this change no standard of the pro
 The report scheme {} is used by {}: after this change no standard of the project would have it	报表方案 {} 被 {} 使用：此更改后项目的任何标准都不再有它
 The report {} has no column with device tags	报表 {} 没有包含设备标识的列
 The rotation must be 0, 90, 180 or 270	旋转角度必须为 0、90、180 或 270
+The row before the column where both are shown: /3.B.4 (default false)	同时显示行和列时，行在列之前：/3.B.4（默认 false）
 The rung numbers start with the page name (page 20: 2001)	梯级编号以页名开头（第 20 页：2001）
 The scanned or typed code	读取或输入的代码
 The scheme names columns the report does not have: {}	方案指定了报表中没有的列：{}
@@ -1813,6 +1817,7 @@ Wires too thin for their protective device and the voltage drop of the cables (I
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	line 为 0 时：连接通往的连接点，<符号 ID>:<引脚索引>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	line 为 0 时：连接起始的连接点，<符号 ID>:<引脚索引>
 With pages for every group: one page without rows while no group has any (default false)	每个组使用新页时：所有组都没有行时保留一个空页（默认 false）
+With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	structure 为 different 时，仅显示目标页的不同方面：+CAB2/3.4（默认 false）
 With the daylight factor of every point of the grid	含网格每个点的采光系数
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	在报表的标题、名称和搜索词（如 VDE 0100-600 等标准）中查找的词
 Working area in x, mm	x 方向加工区域，mm

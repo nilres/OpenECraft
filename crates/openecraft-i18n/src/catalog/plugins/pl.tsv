@@ -23,6 +23,7 @@ A segment cannot be moved below itself	Segmentu nie można przenieść pod niego
 A segment needs two different nodes	Odcinek wymaga dwóch różnych węzłów
 A standard cannot hold {} yet: only {}	Norma nie może jeszcze zawierać {}: tylko {}
 A standard cannot hold {}: items of this kind belong to the plant or to this project, whatever the standard. Only {} can belong to one	Norma nie może zawierać {}: elementy tego rodzaju należą do instalacji lub do tego projektu, niezależnie od normy. Do normy mogą należeć tylko {}
+A target on the same page is named by its place alone: .4 (default false)	Cel na tej samej stronie jest podany tylko przez swoje miejsce: .4 (domyślnie false)
 A view definition as JSON instead of view, as define_view takes it; it is not stored	Definicja widoku jako JSON zamiast view, taka jak dla define_view; nie jest zapisywana
 A wire needs at least two points	Przewód wymaga co najmniej dwóch punktów
 A year without a file, made up of clear, partly cloudy and overcast days	Rok bez pliku, złożony z dni pogodnych, częściowo zachmurzonych i pochmurnych
@@ -266,6 +267,7 @@ Cross reference placed by hand: X offset from the insertion point in mm	Odsyłac
 Cross reference placed by hand: Y offset from the insertion point in mm	Odsyłacz umieszczony ręcznie: przesunięcie Y od punktu wstawienia w mm
 Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Tekst odsyłacza punktów przerwania z symbolami zastępczymi: {ref} (domyślnie), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Odwołanie krzyżowe: obrót w stopniach przeciwnie do ruchu wskazówek zegara (90 czyta się od dołu do góry); bez przesunięć 90 lub 270 przy punkcie pionowym układa tekst wzdłuż przewodu, inny kąt obraca go wokół kotwicy
+Cross references in parentheses: (/3.4) (default false)	Odsyłacze w nawiasach: (/3.4) (domyślnie false)
 Cross section, e.g. 0.75 mm²	Przekrój, np. 0.75 mm²
 Cross section, e.g. 1.5 mm²	Przekrój, np. 1.5 mm²
 Cross section, e.g. 1.5 mm² (empty = from the potential definition)	Przekrój, np. 1.5 mm² (pusty = z definicji potencjału)
@@ -1205,6 +1207,7 @@ Potential name, e.g. L1 or +24V	Nazwa potencjału, np. L1 lub +24V
 Potential {} already exists	Potencjał {} już istnieje
 Pre-planning (CSV)	Planowanie wstępne (CSV)
 Pre-planning (Excel)	Planowanie wstępne (Excel)
+Prefix of references by the class of the target page: {schematic, overview, graphic, report, panel}; null or missing: the usual prefix	Prefiks odsyłaczy według klasy strony docelowej: {schematic, overview, graphic, report, panel}; null lub brak: zwykły prefiks
 Presets a connection point of a placed function as the source or the target of its connections; it wins over the project option	Ustawia punkt przyłączenia umieszczonej funkcji jako źródło lub cel jego połączeń; ma pierwszeństwo przed opcją projektu
 Product (-) the region gives; empty = inherited	Produkt (-) nadawany przez obszar; puste = dziedziczone
 Product filter (-)	Filtr produktu (-)
@@ -1641,6 +1644,7 @@ The report definition {} is used by {}: after this change no standard of the pro
 The report scheme {} is used by {}: after this change no standard of the project would have it	Wzorca raportu {} używają {}: po tej zmianie nie miałaby go żadna norma projektu
 The report {} has no column with device tags	Raport {} nie ma kolumny z oznaczeniami urządzeń
 The rotation must be 0, 90, 180 or 270	Obrót musi wynosić 0, 90, 180 lub 270
+The row before the column where both are shown: /3.B.4 (default false)	Wiersz przed kolumną tam, gdzie pokazano oba: /3.B.4 (domyślnie false)
 The rung numbers start with the page name (page 20: 2001)	Numery szczebli zaczynają się od nazwy strony (strona 20: 2001)
 The scanned or typed code	Zeskanowany lub wpisany kod
 The scheme names columns the report does not have: {}	Wzorzec wymienia kolumny, których raport nie ma: {}
@@ -1842,6 +1846,7 @@ Wires too thin for their protective device and the voltage drop of the cables (I
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	Przy line 0: punkt przyłączeniowy, do którego prowadzi połączenie, <id symbolu>:<indeks pinu>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Przy line 0: punkt przyłączeniowy, z którego wychodzi połączenie, <id symbolu>:<indeks pinu>
 With pages for every group: one page without rows while no group has any (default false)	Ze stronami dla każdej grupy: jedna strona bez wierszy, dopóki żadna grupa ich nie ma (domyślnie false)
+With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	Przy structure different tylko różniące się aspekty strony docelowej: +CAB2/3.4 (domyślnie false)
 With the daylight factor of every point of the grid	Ze współczynnikiem światła dziennego każdego punktu siatki
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Słowa do wyszukania w tytułach, nazwach i hasłach (normach takich jak VDE 0100-600) raportów
 Working area in x, mm	Obszar roboczy w x, mm

@@ -69,6 +69,7 @@ A stored script runs only with the plugins of the program	Tallennettu skripti to
 A structure box needs a width and a height	Rakennekehys tarvitsee leveyden ja korkeuden
 A symbol definition needs a key	Symbolimääritys tarvitsee avaimen
 A symbol needs a name	Symboli tarvitsee nimen
+A target on the same page is named by its place alone: .4 (default false)	Samalla sivulla oleva kohde nimetään vain paikallaan: .4 (oletus false)
 A title block is higher than the space its plot frame keeps for it, so its lower rows lie over the drawing area. Fix: make the title block lower, or give the plot frame more height for it.	Nimiö on korkeampi kuin tila, jonka sen piirustuskehys varaa sille, joten sen alemmat rivit jäävät piirtoalueen päälle. Korjaus: madalla nimiötä tai anna piirustuskehykselle enemmän korkeutta sitä varten.
 A typed index to check against the sequence	Syötetty indeksi, joka tarkistetaan sarjaa vasten
 A view definition as JSON instead of view, as define_view takes it; it is not stored	Näkymämääritys JSON-muodossa parametrin view sijaan, kuten define_view sen ottaa; sitä ei tallenneta
@@ -504,6 +505,7 @@ Cross reference placed by hand: X offset from the insertion point in mm	Käsin s
 Cross reference placed by hand: Y offset from the insertion point in mm	Käsin sijoitettu ristiviittaus: Y-siirtymä lisäyspisteestä mm
 Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Katkospisteiden ristiviittauksen teksti paikkamerkein: {ref} (oletus), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Ristiviite: kierto asteina vastapäivään (90 luetaan alhaalta ylös); ilman siirtymiä 90 tai 270 pystysuoralla pisteellä asettaa tekstin johtimen suuntaan, muu kulma kiertää sen ankkurin ympäri
+Cross references in parentheses: (/3.4) (default false)	Ristiviittaukset suluissa: (/3.4) (oletus false)
 Cross section, e.g. 0.75 mm²	Poikkipinta-ala, esim. 0.75 mm²
 Cross section, e.g. 1.5 mm²	Poikkipinta-ala, esim. 1.5 mm²
 Cross section, e.g. 1.5 mm² (empty = from the potential definition)	Poikkipinta-ala, esim. 1.5 mm² (tyhjä = potentiaalin määrityksestä)
@@ -2237,6 +2239,7 @@ Pre-planning (CSV)	Esisuunnittelu (CSV)
 Pre-planning (Excel)	Esisuunnittelu (Excel)
 Pre-planning segment path whose planned devices are taken (preplanning)	Esisuunnittelusegmentin polku, jonka suunnitellut laitteet otetaan mukaan (preplanning)
 Preferred tool for AI agents running multi-step edits, loops, bulk updates or read-then-decide logic: executes one synchronous JavaScript program (no await) calling oec.<command>(args) on the command registry as a single batch and one undo step, keeping project data inside the engine. Use dry_run: true to preview the structured diff without applying. Every call is checked against the caller's rights and tool allowlist	Ensisijainen työkalu tekoälyagenteille monivaiheisiin muokkauksiin, silmukoihin, joukkopäivityksiin tai lue-ja-päätä-logiikkaan: suorittaa yhden synkronisen JavaScript-ohjelman (ei await), joka kutsuu komentorekisterin oec.<command>(args)-komentoja yhtenä eränä ja yhtenä kumousaskeleena pitäen projektitiedot moottorin sisällä. Käytä parametria dry_run: true rakenteisen muutoksen esikatseluun ilman toteutusta. Jokainen kutsu tarkistetaan kutsujan oikeuksia ja sallittujen työkalujen luetteloa vasten
+Prefix of references by the class of the target page: {schematic, overview, graphic, report, panel}; null or missing: the usual prefix	Viittausten etuliite kohdesivun luokan mukaan: {schematic, overview, graphic, report, panel}; null tai puuttuu: tavallinen etuliite
 Prefix, 1 to 4 signs; empty: the default	Etuliite, 1–4 merkkiä; tyhjä: oletus
 Presets a connection point of a placed function as the source or the target of its connections; it wins over the project option	Asettaa sijoitetun toiminnon liitäntäpisteen liitäntöjensä lähteeksi tai kohteeksi; se ohittaa projektin asetuksen
 Preview changes as a structured diff without applying them (default: false)	Esikatsele muutokset rakenteisena erotuksena ottamatta niitä käyttöön (oletus: false)
@@ -3059,6 +3062,7 @@ The results are an object of fields and values	Tulokset ovat kenttien ja arvojen
 The revision style {} is the one the project uses: after this change no standard of the project would have it	Revisiotyyli {} on projektin käytössä: tämän muutoksen jälkeen sitä ei olisi missään projektin standardissa
 The rotation must be 0, 90, 180 or 270	Kierron on oltava 0, 90, 180 tai 270
 The routing rule names {} twice	Reitityssääntö nimeää kohteen {} kahdesti
+The row before the column where both are shown: /3.B.4 (default false)	Rivi ennen saraketta, kun molemmat näytetään: /3.B.4 (oletus false)
 The row runs down the page instead of to the right	Rivi kulkee sivua alaspäin oikealle kulkemisen sijaan
 The rows are numbered rungs of a ladder diagram, one ladder per column (NFPA 79): cross references and device numbers name the rung	Rivit ovat tikapuukaavion numeroituja askelmia, yksi tikapuukaavio saraketta kohden (NFPA 79): ristiviittaukset ja laitenumerot ilmoittavat askelman
 The rung numbers start with the page name (page 20: 2001)	Askelmanumerot alkavat sivun nimellä (sivu 20: 2001)
@@ -3413,6 +3417,7 @@ With line 0: the connection point the connection leads to, <symbol id>:<pin inde
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Kun line on 0: liitäntäpiste, josta yhteys lähtee, <symbolin tunnus>:<nastan indeksi>
 With pages for every group: one page without rows while no group has any (default false)	Kun joka ryhmällä on omat sivut: yksi sivu ilman rivejä, kun missään ryhmässä ei ole rivejä (oletus false)
 With property: operator and value in a unit of the property instead of the text, e.g. \"> 2 kW\"	Parametrin property kanssa: operaattori ja arvo ominaisuuden yksikössä tekstin sijaan, esim. \"> 2 kW\"
+With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	Kun structure on different, vain kohdesivun poikkeavat aspektit: +CAB2/3.4 (oletus false)
 With the daylight factor of every point of the grid	Ruudukon jokaisen pisteen päivänvalokertoimen kanssa
 With the way of each corner by corner, as show_route gives it	Kunkin reitti kulma kulmalta siten kuin show_route sen antaa
 Without symbols: also read the project's definitions again, replacing them	Ilman symbols-parametria: lue myös projektin omat määritykset uudelleen ja korvaa ne

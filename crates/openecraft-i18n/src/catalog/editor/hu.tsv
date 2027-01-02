@@ -1434,6 +1434,7 @@ In emergency operation	Biztonsági üzemben
 In every section counting starts again after the section number (2.3.1).	Minden szakaszban a számozás újrakezdődik a szakasz száma után (2.3.1).
 In half of the hours	Az órák felében
 In one file with placeholders	Egy fájlban helyőrzőkkel
+In parentheses	Zárójelben
 In review	Ellenőrzés alatt
 In strip order; PE and other non-numeric terminals keep their designation	Lécsorrendben; a PE és más nem numerikus sorkapcsok megtartják a megnevezésüket
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	A böngészőben csak azok a szolgáltatások működnek, amelyek engedélyezik a weboldalakról érkező kéréseket (az Anthropic igen; Ollamához állítsa be az OLLAMA_ORIGINS változót).
@@ -2078,6 +2079,7 @@ Only parts whose function template provides the device's main function	Csak olya
 Only rows that pass all filters are shown	Csak az összes szűrőnek megfelelő sorok jelennek meg
 Only tags with a question mark (pasted to number later)	Csak a kérdőjeles azonosítók (későbbi számozásra beillesztve)
 Only the devices of a structure	Csak egy struktúra készülékei
+Only the differing aspects of another page	Csak egy másik oldal eltérő aspektusai
 Only the largest body	Csak a legnagyobb test
 Only the selected devices ({})	Csak a kijelölt készülékek ({})
 Only when filled	Csak ha ki van töltve
@@ -2382,6 +2384,7 @@ Power loss not covered by the parts (tech data Power loss: 7.5 W)	Az alkatrésze
 Power: {} W	Teljesítmény: {} W
 Pre-planning (CSV, Excel)	Előtervezés (CSV, Excel)
 Prefix	Előtag
+Prefix by the kind of the target page	Előtag a céloldal fajtája szerint
 Press a key…	Nyomjon le egy billentyűt…
 Pressure: {} bar	Nyomás: {} bar
 Preview	Előnézet
@@ -2687,6 +2690,7 @@ Routing path {} – double-click or Enter to finish	Fektetési út {} – a befe
 Routing paths	Fektetési utak
 Routing the cables and wires again… the routes shown are from before the last change	A kábelek és vezetékek újravezetése folyamatban… a látható nyomvonalak az utolsó módosítás előttiek
 Row	Sor
+Row before the column	Sor az oszlop előtt
 Row distance	Sortávolság
 Row drawing	Sorrajz
 Row labels	Sorfeliratok
@@ -3765,6 +3769,7 @@ Without bus system	Buszrendszer nélkül
 Without it, a report with no rows has no page. A block without groups always has one.	Enélkül a sorok nélküli jelentésnek nincs oldala. A csoportok nélküli blokknak mindig van.
 Without picture	Kép nélkül
 Without power loss data: {}	Veszteségi teljesítmény adata nélkül: {}
+Without the page on the same page	Az oldal nélkül ugyanazon az oldalon
 Work area	Munkaterület
 Work area {}	{} munkaterület
 Work areas	Munkaterületek

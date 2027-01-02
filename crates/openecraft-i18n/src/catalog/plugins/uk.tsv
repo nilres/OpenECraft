@@ -23,6 +23,7 @@ A segment cannot be moved below itself	Сегмент не можна перем
 A segment needs two different nodes	Ділянці потрібні два різні вузли
 A standard cannot hold {} yet: only {}	Стандарт поки не може містити {}: лише {}
 A standard cannot hold {}: items of this kind belong to the plant or to this project, whatever the standard. Only {} can belong to one	Стандарт не може містити {}: елементи цього виду належать до установки або до цього проєкту незалежно від стандарту. До стандарту можуть належати лише {}
+A target on the same page is named by its place alone: .4 (default false)	Ціль на тій самій сторінці вказується лише своїм місцем: .4 (типово false)
 A view definition as JSON instead of view, as define_view takes it; it is not stored	Визначення подання у форматі JSON замість view, як його приймає define_view; воно не зберігається
 A wire needs at least two points	Провід потребує щонайменше двох точок
 A year without a file, made up of clear, partly cloudy and overcast days	Рік без файлу, складений із ясних, частково хмарних і похмурих днів
@@ -266,6 +267,7 @@ Cross reference placed by hand: X offset from the insertion point in mm	Пере
 Cross reference placed by hand: Y offset from the insertion point in mm	Перехресне посилання розміщено вручну: зміщення по Y від точки вставки в мм
 Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Текст перехресного посилання точок розриву із заповнювачами: {ref} (типово), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Перехресне посилання: поворот у градусах проти годинникової стрілки (90 читається знизу вгору); без зсувів 90 або 270 біля вертикальної точки розміщує текст уздовж провідника, інший кут повертає його навколо якоря
+Cross references in parentheses: (/3.4) (default false)	Перехресні посилання в дужках: (/3.4) (типово false)
 Cross section, e.g. 0.75 mm²	Переріз, напр. 0.75 mm²
 Cross section, e.g. 1.5 mm²	Переріз, напр. 1.5 mm²
 Cross section, e.g. 1.5 mm² (empty = from the potential definition)	Переріз, напр. 1.5 mm² (порожньо = з визначення потенціалу)
@@ -1203,6 +1205,7 @@ Potential name, e.g. L1 or +24V	Назва потенціалу, напр. L1 а
 Potential {} already exists	Потенціал {} вже існує
 Pre-planning (CSV)	Попереднє планування (CSV)
 Pre-planning (Excel)	Попереднє планування (Excel)
+Prefix of references by the class of the target page: {schematic, overview, graphic, report, panel}; null or missing: the usual prefix	Префікс посилань за класом цільової сторінки: {schematic, overview, graphic, report, panel}; null або відсутній: звичайний префікс
 Presets a connection point of a placed function as the source or the target of its connections; it wins over the project option	Задає точку підключення розміщеної функції як джерело або ціль її з'єднань; має пріоритет над параметром проєкту
 Product (-) the region gives; empty = inherited	Виріб (-), який задає область; порожньо = успадковується
 Product filter (-)	Фільтр виробу (-)
@@ -1639,6 +1642,7 @@ The report definition {} is used by {}: after this change no standard of the pro
 The report scheme {} is used by {}: after this change no standard of the project would have it	Схему звіту {} використовують {}: після цієї зміни її не матиме жоден стандарт проєкту
 The report {} has no column with device tags	У звіті {} немає стовпця з позначеннями пристроїв
 The rotation must be 0, 90, 180 or 270	Поворот має бути 0, 90, 180 або 270
+The row before the column where both are shown: /3.B.4 (default false)	Рядок перед стовпцем, де показано обидва: /3.B.4 (типово false)
 The rung numbers start with the page name (page 20: 2001)	Номери щаблів починаються з назви сторінки (сторінка 20: 2001)
 The scanned or typed code	Відсканований або введений код
 The scheme names columns the report does not have: {}	Схема називає стовпці, яких немає у звіті: {}
@@ -1838,6 +1842,7 @@ Wires too thin for their protective device and the voltage drop of the cables (I
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	За line 0: точка підключення, до якої веде з'єднання, <id символу>:<індекс виводу>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	За line 0: точка підключення, від якої йде з'єднання, <id символу>:<індекс виводу>
 With pages for every group: one page without rows while no group has any (default false)	Зі сторінками для кожної групи: одна сторінка без рядків, поки в жодній групі їх немає (за замовчуванням false)
+With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	За structure different лише відмінні аспекти цільової сторінки: +CAB2/3.4 (типово false)
 With the daylight factor of every point of the grid	З коефіцієнтом денного світла кожної точки сітки
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Слова для пошуку в назвах, іменах і ключових словах (стандартах, наприклад VDE 0100-600) звітів
 Working area in x, mm	Робоча зона за x, мм

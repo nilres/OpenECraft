@@ -106,6 +106,8 @@ pub mod props;
 pub mod arrangement;
 pub mod standards;
 pub mod ref_drawing;
+pub mod reference_format;
+pub use reference_format::ReferenceFormat;
 pub use ref_drawing::{RefDrawing, RefLayer};
 pub use arrangement::*;
 pub mod extra;
@@ -3799,6 +3801,9 @@ pub struct CrossRefs {
     /// representation type (the first main function, device box), not all.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub first_only: bool,
+    /// Further settings of how a reference is written (roadmap F07.4).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub format: ReferenceFormat,
 }
 
 impl Default for CrossRefs {
@@ -3820,6 +3825,7 @@ impl Default for CrossRefs {
             contact_image_place: ContactImagePlace::Symbol,
             contact_image_form: ContactImageForm::Mirror,
             first_only: false,
+            format: ReferenceFormat::default(),
         }
     }
 }

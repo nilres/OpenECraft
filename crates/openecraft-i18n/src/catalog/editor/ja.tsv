@@ -1396,6 +1396,7 @@ In emergency operation	非常時
 In every section counting starts again after the section number (2.3.1).	各セクションでは、セクション番号の後から番号付けが再開されます (2.3.1)。
 In half of the hours	時間の半分で
 In one file with placeholders	プレースホルダー付きの 1 つのファイルに
+In parentheses	括弧付き
 In review	レビュー中
 In strip order; PE and other non-numeric terminals keep their designation	端子台の順序で番号付けします。PE などの数字以外の端子は名称を保持します
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	ブラウザーでは、Web ページからのリクエストを許可するサービスだけが動作します (Anthropic は許可、Ollama には OLLAMA_ORIGINS を設定)。
@@ -2013,6 +2014,7 @@ Only parts whose function template provides the device's main function	機能テ
 Only rows that pass all filters are shown	すべてのフィルターを満たす行のみが表示されます
 Only tags with a question mark (pasted to number later)	「?」の付いたタグのみ (後で番号を付けるために貼り付けたもの)
 Only the devices of a structure	構造のデバイスのみ
+Only the differing aspects of another page	他のページの異なるアスペクトのみ
 Only the selected devices ({})	選択したデバイスのみ ({})
 Only when filled	入力時のみ
 Only while the messages are of an earlier state and the project as it is now is analysed	メッセージが以前の状態のもので、プロジェクトの現在の状態が分析済みの場合のみ
@@ -2309,6 +2311,7 @@ Power loss not covered by the parts (tech data Power loss: 7.5 W)	部品でカ�
 Power: {} W	電力: {} W
 Pre-planning (CSV, Excel)	事前計画 (CSV、Excel)
 Prefix	プレフィックス
+Prefix by the kind of the target page	対象ページの種類別の接頭辞
 Press a key…	キーを押してください…
 Pressure: {} bar	圧力: {} bar
 Preview	プレビュー
@@ -2601,6 +2604,7 @@ Routing path {} – double-click or Enter to finish	配線経路 {} – ダブ�
 Routing paths	配線経路
 Routing the cables and wires again… the routes shown are from before the last change	ケーブルと電線を再ルーティング中…表示中の経路は最後の変更前のものです
 Row	行
+Row before the column	列の前に行
 Row distance	列間隔
 Row drawing	行図形
 Row labels	行ラベル
@@ -3649,6 +3653,7 @@ Without bus system	バスシステムなし
 Without it, a report with no rows has no page. A block without groups always has one.	これがないと、行のないレポートにはページがありません。グループなしのブロックには常に 1 ページあります。
 Without picture	画像がない場合
 Without power loss data: {}	損失電力データなし: {}
+Without the page on the same page	同じページではページなし
 Work area	作業領域
 Work area {}	作業領域 {}
 Work areas	作業領域

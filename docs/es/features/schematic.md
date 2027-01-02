@@ -290,6 +290,12 @@ proyecto). *Nunca* omite también la imagen de contactos de una función princip
 referencia cruzada de un punto de interrupción. Comandos: `set_cross_references --first_only`,
 `set_properties`.
 
+Otras opciones escriben las referencias *Entre paréntesis* (`(/3.4)`), con la *Fila antes de la columna* (`/3.B.4`),
+*Sin la página en la misma página* (`.4`) o con *Solo los aspectos distintos de otra página*: en una página de
+`=A1+CAB1`, un destino en `=A1+CAB2` es entonces `+CAB2/3.4`. *Prefijo según el tipo de la página de destino* da a
+las referencias a vistas generales, informes o al diseño del armario una marca propia. Comandos:
+`set_cross_references --parentheses --row_first --omit_same_page --differing_aspects --prefixes`.
+
 Las bobinas y los relés térmicos dibujan su imagen de contactos debajo del símbolo, a la
 derecha de sus puntos de conexión, de modo que deja libres los conductores de todos los
 polos. *Imagen de contactos de bobinas y relés térmicos* la desactiva; *También para

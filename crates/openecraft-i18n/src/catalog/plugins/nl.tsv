@@ -23,6 +23,7 @@ A segment cannot be moved below itself	Een segment kan niet onder zichzelf worde
 A segment needs two different nodes	Een segment heeft twee verschillende knooppunten nodig
 A standard cannot hold {} yet: only {}	Een norm kan {} nog niet bevatten: alleen {}
 A standard cannot hold {}: items of this kind belong to the plant or to this project, whatever the standard. Only {} can belong to one	Een norm kan {} niet bevatten: items van deze soort horen bij de installatie of bij dit project, ongeacht de norm. Alleen {} kunnen bij een norm horen
+A target on the same page is named by its place alone: .4 (default false)	Een doel op dezelfde pagina wordt alleen met zijn plaats genoemd: .4 (standaard false)
 A view definition as JSON instead of view, as define_view takes it; it is not stored	Een weergavedefinitie als JSON in plaats van view, zoals define_view die aanneemt; ze wordt niet opgeslagen
 A wire needs at least two points	Een draad heeft minstens twee punten nodig
 A year without a file, made up of clear, partly cloudy and overcast days	Een jaar zonder bestand, samengesteld uit heldere, half bewolkte en bewolkte dagen
@@ -266,6 +267,7 @@ Cross reference placed by hand: X offset from the insertion point in mm	Kruisver
 Cross reference placed by hand: Y offset from the insertion point in mm	Kruisverwijzing handmatig geplaatst: Y-afstand tot het invoegpunt in mm
 Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Kruisverwijzingstekst van onderbrekingspunten met tijdelijke aanduidingen: {ref} (standaard), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Kruisverwijzing: draaiing in graden tegen de klok in (90 leest van onder naar boven); zonder verschuivingen legt 90 of 270 op een verticaal punt de tekst langs de geleider, een andere hoek draait hem om zijn anker
+Cross references in parentheses: (/3.4) (default false)	Kruisverwijzingen tussen haakjes: (/3.4) (standaard false)
 Cross section, e.g. 0.75 mm²	Doorsnede, bijv. 0.75 mm²
 Cross section, e.g. 1.5 mm²	Doorsnede, bijv. 1.5 mm²
 Cross section, e.g. 1.5 mm² (empty = from the potential definition)	Doorsnede, bijv. 1.5 mm² (leeg = uit de potentiaaldefinitie)
@@ -1204,6 +1206,7 @@ Potential name, e.g. L1 or +24V	Potentiaalnaam, bijv. L1 of +24V
 Potential {} already exists	Potentiaal {} bestaat al
 Pre-planning (CSV)	Voorplanning (CSV)
 Pre-planning (Excel)	Voorplanning (Excel)
+Prefix of references by the class of the target page: {schematic, overview, graphic, report, panel}; null or missing: the usual prefix	Voorvoegsel van verwijzingen naar de klasse van de doelpagina: {schematic, overview, graphic, report, panel}; null of ontbrekend: het gewone voorvoegsel
 Presets a connection point of a placed function as the source or the target of its connections; it wins over the project option	Stelt een aansluitpunt van een geplaatste functie in als bron of doel van zijn verbindingen; dit gaat voor de projectoptie
 Product (-) the region gives; empty = inherited	Product (-) dat het gebied geeft; leeg = geërfd
 Product filter (-)	Filter product (-)
@@ -1640,6 +1643,7 @@ The report definition {} is used by {}: after this change no standard of the pro
 The report scheme {} is used by {}: after this change no standard of the project would have it	Het rapportschema {} wordt gebruikt door {}: na deze wijziging zou geen norm van het project het hebben
 The report {} has no column with device tags	Het rapport {} heeft geen kolom met apparaataanduidingen
 The rotation must be 0, 90, 180 or 270	De draaiing moet 0, 90, 180 of 270 zijn
+The row before the column where both are shown: /3.B.4 (default false)	De rij vóór de kolom waar beide worden getoond: /3.B.4 (standaard false)
 The rung numbers start with the page name (page 20: 2001)	De rungnummers beginnen met de paginanaam (pagina 20: 2001)
 The scanned or typed code	De gescande of getypte code
 The scheme names columns the report does not have: {}	Het schema noemt kolommen die het rapport niet heeft: {}
@@ -1839,6 +1843,7 @@ Wires too thin for their protective device and the voltage drop of the cables (I
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	Met line 0: het aansluitpunt waar de verbinding naartoe loopt, <symbool-id>:<pinindex>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Met line 0: het aansluitpunt waar de verbinding begint, <symbool-id>:<pinindex>
 With pages for every group: one page without rows while no group has any (default false)	Met pagina's voor elke groep: één pagina zonder rijen zolang geen groep er heeft (standaard false)
+With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	Met structure different alleen de afwijkende aspecten van de doelpagina: +CAB2/3.4 (standaard false)
 With the daylight factor of every point of the grid	Met de daglichtfactor van elk punt van het raster
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Woorden om te zoeken in de titels, namen en zoektermen (normen zoals VDE 0100-600) van de rapporten
 Working area in x, mm	Werkbereik in x, mm

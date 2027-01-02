@@ -2957,11 +2957,14 @@ impl<'a> PositionsFrom<'a> {
                 name = local;
             }
         }
-        let reference = crate::frame::cross_reference_in(prj, self.frames.of(prj, page), page, name, pos);
-        match designation {
-            Some(d) => d + &reference,
-            None => reference,
-        }
+        let reference = crate::frame::cross_reference_in(prj, self.frames.of(prj, page), page, name, pos, page == self.from);
+        let format = &prj.xref.format;
+        let text = match (designation, &self.here) {
+            (Some(d), Some(here)) if format.differing_aspects => crate::structure::differing_designation(&d, here) + &reference,
+            (Some(d), _) => d + &reference,
+            (None, _) => reference,
+        };
+        if format.parentheses { format!("({text})") } else { text }
     }
 
     /// Whether a page has the full name `name`.

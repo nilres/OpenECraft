@@ -1393,6 +1393,7 @@ In emergency operation	应急运行时
 In every section counting starts again after the section number (2.3.1).	在每个分节中，编号在分节号之后重新开始 (2.3.1)。
 In half of the hours	在一半的小时内
 In one file with placeholders	在一个带占位符的文件中
+In parentheses	加括号
 In review	审阅中
 In strip order; PE and other non-numeric terminals keep their designation	按端子排顺序；PE 和其他非数字端子保留其标识
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	在浏览器中，只有允许网页请求的服务才可用（Anthropic 允许；Ollama 需设置 OLLAMA_ORIGINS）。
@@ -2009,6 +2010,7 @@ Only parts whose function template provides the device's main function	仅限功
 Only rows that pass all filters are shown	仅显示通过所有筛选的行
 Only tags with a question mark (pasted to number later)	仅限带问号的标识符（粘贴后稍后编号）
 Only the devices of a structure	仅限某一结构的设备
+Only the differing aspects of another page	仅显示其他页的不同方面
 Only the selected devices ({})	仅限所选设备 ({})
 Only when filled	仅在填写时
 Only while the messages are of an earlier state and the project as it is now is analysed	仅当消息属于先前状态且项目的当前状态已分析时
@@ -2304,6 +2306,7 @@ Power loss not covered by the parts (tech data Power loss: 7.5 W)	部件未涵�
 Power: {} W	功率：{} W
 Pre-planning (CSV, Excel)	预规划 (CSV, Excel)
 Prefix	前缀
+Prefix by the kind of the target page	按目标页类型的前缀
 Press a key…	请按键…
 Pressure: {} bar	压力：{} bar
 Preview	预览
@@ -2596,6 +2599,7 @@ Routing path {} – double-click or Enter to finish	布线路径 {} – 双击�
 Routing paths	布线路径
 Routing the cables and wires again… the routes shown are from before the last change	正在重新布置电缆和导线…显示的路径是上次更改之前的
 Row	行
+Row before the column	行在列之前
 Row distance	行距
 Row drawing	行图形
 Row labels	行标签
@@ -3642,6 +3646,7 @@ Without bus system	无总线系统
 Without it, a report with no rows has no page. A block without groups always has one.	不选时，没有行的报表没有页。不分组的块始终有一页。
 Without picture	无图片时
 Without power loss data: {}	无功率损耗数据：{}
+Without the page on the same page	同一页上不显示页
 Work area	工作区
 Work area {}	工作区 {}
 Work areas	工作区

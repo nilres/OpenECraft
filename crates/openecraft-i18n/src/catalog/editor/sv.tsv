@@ -1432,6 +1432,7 @@ In emergency operation	Vid nöddrift
 In every section counting starts again after the section number (2.3.1).	I varje avsnitt börjar räkningen om efter avsnittsnumret (2.3.1).
 In half of the hours	Under hälften av timmarna
 In one file with placeholders	I en fil med platshållare
+In parentheses	Inom parentes
 In review	Under granskning
 In strip order; PE and other non-numeric terminals keep their designation	I plintradsordning; PE och andra icke-numeriska plintar behåller sin beteckning
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	I webbläsaren fungerar bara tjänster som tillåter förfrågningar från webbsidor (Anthropic gör det; för Ollama ange OLLAMA_ORIGINS).
@@ -2074,6 +2075,7 @@ Only parts whose function template provides the device's main function	Endast ar
 Only rows that pass all filters are shown	Endast rader som klarar alla filter visas
 Only tags with a question mark (pasted to number later)	Endast beteckningar med frågetecken (inklistrade för senare numrering)
 Only the devices of a structure	Endast apparaterna i en struktur
+Only the differing aspects of another page	Endast de avvikande aspekterna för en annan sida
 Only the largest body	Endast den största kroppen
 Only the selected devices ({})	Endast de valda apparaterna ({})
 Only when filled	Endast om ifylld
@@ -2378,6 +2380,7 @@ Power loss not covered by the parts (tech data Power loss: 7.5 W)	Effektförlust
 Power: {} W	Effekt: {} W
 Pre-planning (CSV, Excel)	Förplanering (CSV, Excel)
 Prefix	Prefix
+Prefix by the kind of the target page	Prefix efter målsidans typ
 Press a key…	Tryck på en tangent…
 Pressure: {} bar	Tryck: {} bar
 Preview	Förhandsgranskning
@@ -2683,6 +2686,7 @@ Routing path {} – double-click or Enter to finish	Dragningsväg {} – dubbelk
 Routing paths	Dragningsvägar
 Routing the cables and wires again… the routes shown are from before the last change	Kablar och ledningar dras om… de visade dragningarna är från före den senaste ändringen
 Row	Rad
+Row before the column	Rad före kolumn
 Row distance	Radavstånd
 Row drawing	Radritning
 Row labels	Radetiketter
@@ -3761,6 +3765,7 @@ Without bus system	Utan bussystem
 Without it, a report with no rows has no page. A block without groups always has one.	Utan den har en rapport utan rader ingen sida. Ett block utan grupper har alltid en.
 Without picture	Utan bild
 Without power loss data: {}	Utan data om effektförlust: {}
+Without the page on the same page	Utan sidan på samma sida
 Work area	Arbetsområde
 Work area {}	Arbetsområde {}
 Work areas	Arbetsområden

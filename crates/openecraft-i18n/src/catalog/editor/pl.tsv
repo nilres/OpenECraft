@@ -1433,6 +1433,7 @@ In emergency operation	Podczas pracy awaryjnej
 In every section counting starts again after the section number (2.3.1).	W każdej sekcji liczenie zaczyna się od nowa po numerze sekcji (2.3.1).
 In half of the hours	W połowie godzin
 In one file with placeholders	W jednym pliku z symbolami zastępczymi
+In parentheses	W nawiasach
 In review	W przeglądzie
 In strip order; PE and other non-numeric terminals keep their designation	W kolejności listwy; PE i inne nienumeryczne zaciski zachowują swoje oznaczenie
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	W przeglądarce działają tylko usługi, które zezwalają na żądania ze stron internetowych (Anthropic tak; dla Ollama ustaw OLLAMA_ORIGINS).
@@ -2075,6 +2076,7 @@ Only parts whose function template provides the device's main function	Tylko art
 Only rows that pass all filters are shown	Wyświetlane są tylko wiersze spełniające wszystkie filtry
 Only tags with a question mark (pasted to number later)	Tylko oznaczenia ze znakiem zapytania (wklejone do późniejszej numeracji)
 Only the devices of a structure	Tylko urządzenia struktury
+Only the differing aspects of another page	Tylko różniące się aspekty innej strony
 Only the largest body	Tylko największa bryła
 Only the selected devices ({})	Tylko wybrane urządzenia ({})
 Only when filled	Tylko gdy wypełnione
@@ -2379,6 +2381,7 @@ Power loss not covered by the parts (tech data Power loss: 7.5 W)	Straty mocy ni
 Power: {} W	Moc: {} W
 Pre-planning (CSV, Excel)	Planowanie wstępne (CSV, Excel)
 Prefix	Prefiks
+Prefix by the kind of the target page	Prefiks według rodzaju strony docelowej
 Press a key…	Naciśnij klawisz…
 Pressure: {} bar	Ciśnienie: {} bar
 Preview	Podgląd
@@ -2684,6 +2687,7 @@ Routing path {} – double-click or Enter to finish	Ścieżka prowadzenia {} –
 Routing paths	Ścieżki prowadzenia
 Routing the cables and wires again… the routes shown are from before the last change	Ponowne prowadzenie kabli i przewodów… pokazane trasy są sprzed ostatniej zmiany
 Row	Wiersz
+Row before the column	Wiersz przed kolumną
 Row distance	Odstęp rzędów
 Row drawing	Rysunek wiersza
 Row labels	Etykiety wierszy
@@ -3763,6 +3767,7 @@ Without bus system	Bez systemu magistrali
 Without it, a report with no rows has no page. A block without groups always has one.	Bez niej raport bez wierszy nie ma strony. Blok bez grup zawsze ma jedną.
 Without picture	Bez obrazu
 Without power loss data: {}	Bez danych o stratach mocy: {}
+Without the page on the same page	Bez strony na tej samej stronie
 Work area	Obszar roboczy
 Work area {}	Obszar roboczy {}
 Work areas	Obszary robocze

@@ -134,6 +134,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 
 **Interruption points**
 
+- The further settings of how a cross reference is written and the prefixes by kind of target page (`CrossRefs::format`, F07.4).
 - The text of interruption points on fluid lines (`CrossRefs::fluid_interruption_text`, F17.10).
 - The rows and the limit of the references of an interruption point (`CrossRefs::interruption_columns`, `interruption_limit`, F07.3).
 - An interruption point can be the source of a star (`function.star_source`, F07.3); 0.1.8 keeps the value and does not read it.

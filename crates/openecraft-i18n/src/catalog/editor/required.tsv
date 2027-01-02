@@ -2205,6 +2205,7 @@ In every section counting starts again after the section number (2.3.1).	In jede
 In half of the hours	In der Hälfte der Stunden	Pendant la moitié des heures	En la mitad de las horas
 In no commit yet	Noch in keinem Commit	Dans aucun commit pour le moment	Todavía en ningún commit
 In one file with placeholders	In einer Datei mit Platzhaltern	Dans un seul fichier avec des emplacements réservés	En un solo archivo con marcadores de posición
+In parentheses	In Klammern	Entre parenthèses	Entre paréntesis
 In review	In Prüfung	En revue	En revisión
 In step	Im Gleichschritt	Au pas	Al paso
 In strip order; PE and other non-numeric terminals keep their designation	In Leistenreihenfolge; PE und andere nicht numerische Klemmen behalten ihre Bezeichnung	Dans l'ordre du bornier ; PE et les autres bornes non numériques conservent leur désignation	En el orden de la regleta; PE y otros bornes no numéricos conservan su designación
@@ -3140,6 +3141,7 @@ Only tags with a question mark (pasted to number later)	Nur Kennzeichen mit Frag
 Only the current page	Nur die aktuelle Seite	Seulement la page actuelle	Solo la página actual
 Only the devices of a structure	Nur die Betriebsmittel einer Struktur	Seulement les appareils d'une structure	Solo los dispositivos de una estructura
 Only the devices wired directly (with cable and core)	Nur direkt verdrahtete Betriebsmittel (mit Kabel und Ader)	Seulement les appareils câblés directement (avec câble et conducteur)	Solo los dispositivos cableados directamente (con cable y conductor)
+Only the differing aspects of another page	Nur die abweichenden Aspekte einer anderen Seite	Seulement les aspects différents d'une autre page	Solo los aspectos distintos de otra página
 Only the largest body	Nur der größte Körper	Seulement le plus grand corps	Solo el cuerpo más grande
 Only the selected devices ({})	Nur die ausgewählten Betriebsmittel ({})	Seulement les appareils sélectionnés ({})	Solo los dispositivos seleccionados ({})
 Only when filled	Nur wenn gefüllt	Uniquement si rempli	Solo si está lleno
@@ -3551,6 +3553,7 @@ Power loss not covered by the parts (tech data Power loss: 7.5 W)	Verlustleistun
 Power: {} W	Leistung: {} W	Puissance : {} W	Potencia: {} W
 Pre-planning (CSV, Excel)	Vorplanung (CSV, Excel)	Préplanification (CSV, Excel)	Preplanificación (CSV, Excel)
 Prefix	Präfix	Préfixe	Prefijo
+Prefix by the kind of the target page	Präfix nach der Art der Zielseite	Préfixe selon le type de la page cible	Prefijo según el tipo de la página de destino
 Preparing the macro library	Makrobibliothek wird vorbereitet	Préparation de la bibliothèque de macros	Preparando la biblioteca de macros
 Preserve junction target paths	Zielpfade des Verbindungsknotens beibehalten	Conserver les chemins de destination de la jonction	Conservar las rutas de destino de la unión
 Press a key…	Taste drücken…	Appuyez sur une touche…	Pulse una tecla…
@@ -4026,6 +4029,7 @@ Routing paths	Verlegewege	Chemins de routage	Rutas de tendido
 Routing rule {}: step {} is skipped	Verlegeregel {}: Schritt {} wird übersprungen	Règle de routage {} : l'étape {} est ignorée	Regla de tendido {}: el paso {} se omite
 Routing the cables and wires again… the routes shown are from before the last change	Kabel und Leitungen werden neu verlegt… die gezeigten Trassen sind von vor der letzten Änderung	Nouveau tracé des câbles et des fils… les tracés affichés datent d'avant la dernière modification	Volviendo a trazar los cables y conductores… las rutas mostradas son de antes del último cambio
 Row	Zeile	Ligne	Fila
+Row before the column	Zeile vor der Spalte	Ligne avant la colonne	Fila antes de la columna
 Row distance	Reihenabstand	Distance entre rangées	Distancia entre filas
 Row drawing	Zeilenzeichnung	Dessin de ligne	Dibujo de fila
 Row labels	Zeilenbeschriftung	Repères de lignes	Rótulos de filas
@@ -5726,6 +5730,7 @@ Without it, a report with no rows has no page. A block without groups always has
 Without line weights	Ohne Linienstärken	Sans épaisseurs de ligne	Sin grosores de línea
 Without picture	Ohne Bild	Sans image	Sin imagen
 Without power loss data: {}	Ohne Angabe der Verlustleistung: {}	Sans puissance dissipée : {}	Sin datos de potencia disipada: {}
+Without the page on the same page	Ohne die Seite auf derselben Seite	Sans la page sur la même page	Sin la página en la misma página
 Without them the values stay in the project but the properties are not defined. The setting is under Settings > Further project settings.	Ohne sie bleiben die Werte im Projekt, aber die Eigenschaften sind nicht definiert. Die Einstellung steht unter Einstellungen > Weitere Projekteinstellungen.	Sans elles, les valeurs restent dans le projet mais les propriétés ne sont pas définies. Le réglage se trouve sous Paramètres > Autres paramètres du projet.	Sin ellas los valores quedan en el proyecto, pero las propiedades no están definidas. El ajuste está en Ajustes > Más ajustes del proyecto.
 Work area	Arbeitsbereich	Zone de travail	Área de trabajo
 Work area {}	Arbeitsbereich {}	Zone de travail {}	Área de trabajo {}

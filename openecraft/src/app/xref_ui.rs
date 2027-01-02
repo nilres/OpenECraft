@@ -30,8 +30,8 @@ impl App {
                     }
                     ui.end_row();
                 });
-                let sample = format!("{}3{}4{}", x.prefix, x.separator, if x.row { format!("{}B", x.effective_row_separator()) } else { String::new() });
-                ui.label(RichText::new(tr_fmt!("Example: {}", sample)).monospace());
+                ui.label(RichText::new(tr_fmt!("Example: {}", sample_reference(x, "", "4"))).monospace());
+                reference_format(ui, x);
                 ui.checkbox(&mut x.first_only, tr("Show only the first cross reference to each representation type"))
                     .on_hover_text(tr("The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed"));
             });
@@ -86,10 +86,9 @@ impl App {
                     ui.end_row();
                 });
                 ui.label(RichText::new(tr("Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}")).small().weak());
-                let reference = format!("{}3{}2{}", x.prefix, x.separator, if x.row { format!("{}B", x.effective_row_separator()) } else { String::new() });
                 let sample = |name: &str| {
                     Some(match name {
-                        "ref" => format!("=DIS+C1{reference}"),
+                        "ref" => sample_reference(x, "=DIS+C1", "2"),
                         "page" => "3".into(),
                         "column" => "2".into(),
                         "device" => "=SUP+C1-XD1".into(),
@@ -105,7 +104,7 @@ impl App {
                 ui.label(RichText::new(tr_fmt!("Example: {}", references::fill(pattern, sample))).monospace());
                 if !x.fluid_interruption_text.trim().is_empty() {
                     let fluid = |name: &str| match name {
-                        "ref" => Some(format!("=HYD+C1{reference}")),
+                        "ref" => Some(sample_reference(x, "=HYD+C1", "2")),
                         "device" => Some("=PWR+C1-QM1".into()),
                         "device.short" => Some("-QM1".into()),
                         "pin" => Some("A".into()),

@@ -97,6 +97,13 @@ fn cross_reference_settings() {
     assert_eq!(x["contact_image_form"].as_str(), Some("cross"));
     assert!(run(&mut s, "set_cross_references", json!({ "contact_image_form": "table" })).is_err());
     assert_eq!(s.project().unwrap().xref.contact_image_form, openecraft_core::model::ContactImageForm::Cross);
+    // Roadmap F07.4: the format of the references.
+    let x = run(&mut s, "set_cross_references", json!({ "parentheses": true, "omit_same_page": true, "prefixes": { "overview": "O/", "report": null } })).unwrap();
+    assert_eq!((&x["parentheses"], &x["omit_same_page"], &x["row_first"], &x["differing_aspects"]), (&json!(true), &json!(true), &json!(false), &json!(false)));
+    assert_eq!(x["prefixes"], json!({ "overview": "O/" }));
+    assert!(run(&mut s, "set_cross_references", json!({ "prefixes": { "cellar": "x" } })).is_err());
+    assert!(run(&mut s, "set_cross_references", json!({ "prefixes": { "report": 1 } })).is_err());
+    assert_eq!(s.project().unwrap().xref.format.prefixes.len(), 1, "a refused setting changes nothing");
 }
 
 #[test]

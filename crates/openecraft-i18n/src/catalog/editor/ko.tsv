@@ -1394,6 +1394,7 @@ In emergency operation	비상 운전 시
 In every section counting starts again after the section number (2.3.1).	각 구역에서는 구역 번호 뒤에서 번호가 다시 시작됩니다 (2.3.1).
 In half of the hours	시간의 절반에서
 In one file with placeholders	자리 표시자가 있는 하나의 파일로
+In parentheses	괄호 안에
 In review	검토 중
 In strip order; PE and other non-numeric terminals keep their designation	단자대 순서대로. PE 및 기타 숫자가 아닌 단자는 명칭을 유지합니다
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	브라우저에서는 웹 페이지의 요청을 허용하는 서비스만 작동합니다(Anthropic은 허용, Ollama는 OLLAMA_ORIGINS 설정 필요).
@@ -2011,6 +2012,7 @@ Only parts whose function template provides the device's main function	기능 �
 Only rows that pass all filters are shown	모든 필터를 통과한 행만 표시됩니다
 Only tags with a question mark (pasted to number later)	물음표가 있는 태그만 (나중에 번호를 매기려고 붙여넣은 것)
 Only the devices of a structure	한 구조의 장치만
+Only the differing aspects of another page	다른 페이지의 다른 측면만
 Only the selected devices ({})	선택한 장치만 ({})
 Only when filled	채워진 경우에만
 Only while the messages are of an earlier state and the project as it is now is analysed	메시지가 이전 상태의 것이고 프로젝트의 현재 상태가 분석된 경우에만
@@ -2306,6 +2308,7 @@ Power loss not covered by the parts (tech data Power loss: 7.5 W)	부품에 포�
 Power: {} W	전력: {} W
 Pre-planning (CSV, Excel)	사전 계획(CSV, Excel)
 Prefix	접두사
+Prefix by the kind of the target page	대상 페이지 종류별 접두사
 Press a key…	키를 누르세요…
 Pressure: {} bar	압력: {} bar
 Preview	미리 보기
@@ -2598,6 +2601,7 @@ Routing path {} – double-click or Enter to finish	배선 경로 {} – 두 번
 Routing paths	배선 경로
 Routing the cables and wires again… the routes shown are from before the last change	케이블과 전선을 다시 배선하는 중… 표시된 경로는 마지막 변경 이전의 것입니다
 Row	행
+Row before the column	열 앞에 행
 Row distance	열 간격
 Row drawing	행 도면
 Row labels	행 레이블
@@ -3645,6 +3649,7 @@ Without bus system	버스 시스템 없음
 Without it, a report with no rows has no page. A block without groups always has one.	이 옵션이 없으면 행이 없는 보고서에는 페이지가 없습니다. 그룹이 없는 블록에는 항상 페이지가 있습니다.
 Without picture	이미지가 없을 때
 Without power loss data: {}	전력 손실 데이터 없음: {}
+Without the page on the same page	같은 페이지에서는 페이지 없이
 Work area	작업 영역
 Work area {}	작업 영역 {}
 Work areas	작업 영역

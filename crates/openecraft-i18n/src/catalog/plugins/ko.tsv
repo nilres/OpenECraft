@@ -23,6 +23,7 @@ A segment cannot be moved below itself	세그먼트를 자기 자신 아래로 �
 A segment needs two different nodes	구간에는 서로 다른 두 노드가 필요합니다
 A standard cannot hold {} yet: only {}	표준에는 아직 {}을(를) 넣을 수 없습니다: {}만 가능
 A standard cannot hold {}: items of this kind belong to the plant or to this project, whatever the standard. Only {} can belong to one	표준에는 {}을(를) 넣을 수 없습니다. 이 종류의 항목은 표준과 관계없이 설비 또는 이 프로젝트에 속합니다. 표준에는 {}만 넣을 수 있습니다
+A target on the same page is named by its place alone: .4 (default false)	같은 페이지의 대상은 위치만으로 표시합니다: .4(기본값 false)
 A view definition as JSON instead of view, as define_view takes it; it is not stored	view 대신 사용하는 JSON 보기 정의 (define_view와 같은 형식). 저장되지 않습니다
 A wire needs at least two points	전선에는 점이 두 개 이상 필요합니다
 A year without a file, made up of clear, partly cloudy and overcast days	파일 없이 맑은 날, 부분적으로 흐린 날, 흐린 날로 구성한 한 해
@@ -262,6 +263,7 @@ Cross reference placed by hand: X offset from the insertion point in mm	수동�
 Cross reference placed by hand: Y offset from the insertion point in mm	수동으로 배치된 상호 참조: 삽입점으로부터의 Y 오프셋(mm)
 Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	중단점의 상호 참조 텍스트, 자리 표시자: {ref} (기본값), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	상호 참조: 시계 반대 방향 회전 각도. 90은 아래에서 위로 읽음. 오프셋이 없으면 수직 점에서 90 또는 270은 도체를 따라 배치하고, 다른 각도는 앵커를 중심으로 회전
+Cross references in parentheses: (/3.4) (default false)	괄호 안의 상호 참조: (/3.4)(기본값 false)
 Cross section, e.g. 0.75 mm²	단면적(예: 0.75 mm²)
 Cross section, e.g. 1.5 mm²	단면적(예: 1.5 mm²)
 Cross section, e.g. 1.5 mm² (empty = from the potential definition)	단면적(예: 1.5 mm², 비우면 전위 정의에서 가져옴)
@@ -1186,6 +1188,7 @@ Potential name, e.g. L1 or +24V	전위 이름(예: L1 또는 +24V)
 Potential {} already exists	전위 {}이(가) 이미 있습니다
 Pre-planning (CSV)	사전 계획(CSV)
 Pre-planning (Excel)	사전 계획(Excel)
+Prefix of references by the class of the target page: {schematic, overview, graphic, report, panel}; null or missing: the usual prefix	대상 페이지 분류별 참조 접두사: {schematic, overview, graphic, report, panel}; null 또는 없음: 일반 접두사
 Presets a connection point of a placed function as the source or the target of its connections; it wins over the project option	배치된 기능의 연결점을 그 연결의 원본 또는 대상으로 설정합니다. 프로젝트 옵션보다 우선합니다
 Product (-) the region gives; empty = inherited	영역이 주는 제품(-). 비우면 상속
 Product filter (-)	제품 필터(-)
@@ -1614,6 +1617,7 @@ The report definition {} is used by {}: after this change no standard of the pro
 The report scheme {} is used by {}: after this change no standard of the project would have it	보고서 스키마 {}은(는) {}에서 사용됩니다. 이 변경 후에는 프로젝트의 어떤 표준에도 없게 됩니다
 The report {} has no column with device tags	보고서 {}에 장치 태그 열이 없습니다
 The rotation must be 0, 90, 180 or 270	회전은 0, 90, 180 또는 270이어야 합니다
+The row before the column where both are shown: /3.B.4 (default false)	둘 다 표시할 때 열 앞에 행: /3.B.4(기본값 false)
 The rung numbers start with the page name (page 20: 2001)	가로줄 번호가 페이지 이름으로 시작합니다(페이지 20: 2001)
 The scanned or typed code	읽거나 입력한 코드
 The scheme names columns the report does not have: {}	스키마에 보고서에 없는 열이 지정되어 있습니다: {}
@@ -1813,6 +1817,7 @@ Wires too thin for their protective device and the voltage drop of the cables (I
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	line이 0일 때: 연결이 이어지는 연결점, <심볼 ID>:<핀 인덱스>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	line이 0일 때: 연결이 시작되는 연결점, <심볼 ID>:<핀 인덱스>
 With pages for every group: one page without rows while no group has any (default false)	그룹마다 새 페이지일 때: 어느 그룹에도 행이 없는 동안 행 없는 페이지 하나(기본값 false)
+With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	structure가 different이면 대상 페이지의 다른 측면만: +CAB2/3.4(기본값 false)
 With the daylight factor of every point of the grid	그리드의 모든 점의 주광률 포함
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	보고서의 제목, 이름, 검색어 (VDE 0100-600 등 표준) 에서 찾을 단어
 Working area in x, mm	x 방향 작업 영역(mm)

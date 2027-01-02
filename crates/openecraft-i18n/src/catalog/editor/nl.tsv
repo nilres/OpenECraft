@@ -1432,6 +1432,7 @@ In emergency operation	In noodbedrijf
 In every section counting starts again after the section number (2.3.1).	In elke sectie begint de telling opnieuw na het sectienummer (2.3.1).
 In half of the hours	In de helft van de uren
 In one file with placeholders	In één bestand met plaatshouders
+In parentheses	Tussen haakjes
 In review	In beoordeling
 In strip order; PE and other non-numeric terminals keep their designation	In volgorde van de klemmenstrook; PE en andere niet-numerieke klemmen behouden hun benaming
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	In de browser werken alleen diensten die aanvragen van webpagina's toestaan (Anthropic doet dat; stel voor Ollama OLLAMA_ORIGINS in).
@@ -2074,6 +2075,7 @@ Only parts whose function template provides the device's main function	Alleen ar
 Only rows that pass all filters are shown	Alleen rijen die aan alle filters voldoen, worden weergegeven
 Only tags with a question mark (pasted to number later)	Alleen aanduidingen met een vraagteken (geplakt om later te nummeren)
 Only the devices of a structure	Alleen de apparaten van een structuur
+Only the differing aspects of another page	Alleen de afwijkende aspecten van een andere pagina
 Only the largest body	Alleen het grootste lichaam
 Only the selected devices ({})	Alleen de geselecteerde apparaten ({})
 Only when filled	Alleen indien ingevuld
@@ -2378,6 +2380,7 @@ Power loss not covered by the parts (tech data Power loss: 7.5 W)	Vermogensverli
 Power: {} W	Vermogen: {} W
 Pre-planning (CSV, Excel)	Voorplanning (CSV, Excel)
 Prefix	Voorvoegsel
+Prefix by the kind of the target page	Voorvoegsel naar het soort doelpagina
 Press a key…	Druk op een toets…
 Pressure: {} bar	Druk: {} bar
 Preview	Voorbeeld
@@ -2683,6 +2686,7 @@ Routing path {} – double-click or Enter to finish	Routeringspad {} – dubbelk
 Routing paths	Routeringspaden
 Routing the cables and wires again… the routes shown are from before the last change	Kabels en draden worden opnieuw gerouteerd… de getoonde routes zijn van vóór de laatste wijziging
 Row	Rij
+Row before the column	Rij vóór de kolom
 Row distance	Rijafstand
 Row drawing	Rijtekening
 Row labels	Rijlabels
@@ -3761,6 +3765,7 @@ Without bus system	Zonder bussysteem
 Without it, a report with no rows has no page. A block without groups always has one.	Zonder heeft een rapport zonder rijen geen pagina. Een blok zonder groepen heeft er altijd een.
 Without picture	Zonder afbeelding
 Without power loss data: {}	Zonder gegevens over vermogensverlies: {}
+Without the page on the same page	Zonder de pagina op dezelfde pagina
 Work area	Werkgebied
 Work area {}	Werkgebied {}
 Work areas	Werkgebieden

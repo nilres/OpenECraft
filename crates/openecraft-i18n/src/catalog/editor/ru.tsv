@@ -1431,6 +1431,7 @@ In emergency operation	В аварийном режиме
 In every section counting starts again after the section number (2.3.1).	В каждом разделе счёт начинается заново после номера раздела (2.3.1).
 In half of the hours	В половине часов
 In one file with placeholders	В одном файле с заполнителями
+In parentheses	В скобках
 In review	На проверке
 In strip order; PE and other non-numeric terminals keep their designation	В порядке колодки; PE и другие нечисловые клеммы сохраняют своё обозначение
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	В браузере работают только службы, которые разрешают запросы с веб-страниц (Anthropic разрешает; для Ollama задайте OLLAMA_ORIGINS).
@@ -2073,6 +2074,7 @@ Only parts whose function template provides the device's main function	Толь�
 Only rows that pass all filters are shown	Показываются только строки, удовлетворяющие всем фильтрам
 Only tags with a question mark (pasted to number later)	Только обозначения с вопросительным знаком (вставлены для последующей нумерации)
 Only the devices of a structure	Только устройства одной структуры
+Only the differing aspects of another page	Только отличающиеся аспекты другого листа
 Only the largest body	Только самое большое тело
 Only the selected devices ({})	Только выбранные устройства ({})
 Only when filled	Только если заполнено
@@ -2377,6 +2379,7 @@ Power loss not covered by the parts (tech data Power loss: 7.5 W)	Потери �
 Power: {} W	Мощность: {} W
 Pre-planning (CSV, Excel)	Предварительное планирование (CSV, Excel)
 Prefix	Префикс
+Prefix by the kind of the target page	Префикс по виду целевого листа
 Press a key…	Нажмите клавишу…
 Pressure: {} bar	Давление: {} bar
 Preview	Предпросмотр
@@ -2682,6 +2685,7 @@ Routing path {} – double-click or Enter to finish	Путь прокладки 
 Routing paths	Пути прокладки
 Routing the cables and wires again… the routes shown are from before the last change	Кабели и провода прокладываются заново… показаны трассы до последнего изменения
 Row	Строка
+Row before the column	Строка перед столбцом
 Row distance	Расстояние между рядами
 Row drawing	Чертёж строки
 Row labels	Подписи строк
@@ -3760,6 +3764,7 @@ Without bus system	Без шинной системы
 Without it, a report with no rows has no page. A block without groups always has one.	Без него у отчёта без строк нет листа. У блока без групп он есть всегда.
 Without picture	Без изображения
 Without power loss data: {}	Без данных о потерях мощности: {}
+Without the page on the same page	Без листа на том же листе
 Work area	Рабочая область
 Work area {}	Рабочая область {}
 Work areas	Рабочие области

@@ -23,6 +23,7 @@ A segment cannot be moved below itself	Egy szegmens nem helyezhető át önmaga 
 A segment needs two different nodes	A szakaszhoz két különböző csomópont szükséges
 A standard cannot hold {} yet: only {}	Egy szabvány még nem tartalmazhat {} elemet: csak {}
 A standard cannot hold {}: items of this kind belong to the plant or to this project, whatever the standard. Only {} can belong to one	Szabvány nem tartalmazhat ilyet: {}. Az ilyen fajtájú elemek a berendezéshez vagy ehhez a projekthez tartoznak, a szabványtól függetlenül. Szabványhoz csak ezek tartozhatnak: {}
+A target on the same page is named by its place alone: .4 (default false)	Az ugyanazon az oldalon lévő célt csak a helye nevezi meg: .4 (alapértelmezett: false)
 A view definition as JSON instead of view, as define_view takes it; it is not stored	Nézetdefiníció JSON-ként a view helyett, ahogy a define_view fogadja; nem kerül mentésre
 A wire needs at least two points	Egy vezetékhez legalább két pont szükséges
 A year without a file, made up of clear, partly cloudy and overcast days	Egy évnyi fájl nélküli időjárás, derült, részben felhős és borult napokból
@@ -266,6 +267,7 @@ Cross reference placed by hand: X offset from the insertion point in mm	Kézzel 
 Cross reference placed by hand: Y offset from the insertion point in mm	Kézzel elhelyezett kereszthivatkozás: Y eltolás a beszúrási ponttól mm-ben
 Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	A megszakítási pontok kereszthivatkozásának szövege helyőrzőkkel: {ref} (alapértelmezett), {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
 Cross reference: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Kereszthivatkozás: elforgatás fokban az óramutató járásával ellentétesen (a 90 alulról felfelé olvasható); eltolás nélkül a 90 vagy 270 függőleges ponton a vezető mentén helyezi el, más szög a horgony körül forgatja
+Cross references in parentheses: (/3.4) (default false)	Kereszthivatkozások zárójelben: (/3.4) (alapértelmezett: false)
 Cross section, e.g. 0.75 mm²	Keresztmetszet, pl. 0.75 mm²
 Cross section, e.g. 1.5 mm²	Keresztmetszet, pl. 1.5 mm²
 Cross section, e.g. 1.5 mm² (empty = from the potential definition)	Keresztmetszet, pl. 1.5 mm² (üres = a potenciáldefinícióból)
@@ -1203,6 +1205,7 @@ Potential name, e.g. L1 or +24V	Potenciálnév, pl. L1 vagy +24V
 Potential {} already exists	A(z) {} potenciál már létezik
 Pre-planning (CSV)	Előtervezés (CSV)
 Pre-planning (Excel)	Előtervezés (Excel)
+Prefix of references by the class of the target page: {schematic, overview, graphic, report, panel}; null or missing: the usual prefix	A hivatkozások előtagja a céloldal osztálya szerint: {schematic, overview, graphic, report, panel}; null vagy hiányzik: a szokásos előtag
 Presets a connection point of a placed function as the source or the target of its connections; it wins over the project option	Egy elhelyezett funkció csatlakozási pontját kapcsolatai forrásaként vagy céljaként állítja be; elsőbbséget élvez a projekt beállításával szemben
 Product (-) the region gives; empty = inherited	A tartomány által adott termék (-); üres = öröklött
 Product filter (-)	Termékszűrő (-)
@@ -1639,6 +1642,7 @@ The report definition {} is used by {}: after this change no standard of the pro
 The report scheme {} is used by {}: after this change no standard of the project would have it	A(z) {} kimutatássémát ezek használják: {}. A módosítás után a projekt egyik szabványában sem lenne meg
 The report {} has no column with device tags	A(z) {} jelentésnek nincs készülékazonosítókat tartalmazó oszlopa
 The rotation must be 0, 90, 180 or 270	Az elforgatás csak 0, 90, 180 vagy 270 lehet
+The row before the column where both are shown: /3.B.4 (default false)	A sor az oszlop előtt, ahol mindkettő látszik: /3.B.4 (alapértelmezett: false)
 The rung numbers start with the page name (page 20: 2001)	A létrafokok száma az oldalnévvel kezdődik (20. oldal: 2001)
 The scanned or typed code	A beolvasott vagy beírt kód
 The scheme names columns the report does not have: {}	A séma olyan oszlopokat nevez meg, amelyek nincsenek a kimutatásban: {}
@@ -1838,6 +1842,7 @@ Wires too thin for their protective device and the voltage drop of the cables (I
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	line 0 esetén: a csatlakozási pont, ahová az összeköttetés vezet, <szimbólumazonosító>:<érintkezőindex>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	line 0 esetén: a csatlakozási pont, ahonnan az összeköttetés indul, <szimbólumazonosító>:<érintkezőindex>
 With pages for every group: one page without rows while no group has any (default false)	Csoportonkénti oldalakkal: egy oldal sorok nélkül, amíg egyik csoportnak sincs sora (alapértelmezés: false)
+With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	structure different esetén csak a céloldal eltérő aspektusai: +CAB2/3.4 (alapértelmezett: false)
 With the daylight factor of every point of the grid	A rács minden pontjának nappali fénytényezőjével
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	A kimutatások címében, nevében és keresőszavaiban (például VDE 0100-600 szabvány) keresendő szavak
 Working area in x, mm	Munkaterület x irányban, mm

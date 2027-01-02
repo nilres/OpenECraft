@@ -1431,6 +1431,7 @@ In emergency operation	В аварійному режимі
 In every section counting starts again after the section number (2.3.1).	У кожному розділі лічба починається знову після номера розділу (2.3.1).
 In half of the hours	У половині годин
 In one file with placeholders	В одному файлі із заповнювачами
+In parentheses	У дужках
 In review	На перевірці
 In strip order; PE and other non-numeric terminals keep their designation	У порядку колодки; PE та інші нечислові клеми зберігають своє позначення
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	У браузері працюють лише служби, які дозволяють запити з вебсторінок (Anthropic дозволяє; для Ollama задайте OLLAMA_ORIGINS).
@@ -2073,6 +2074,7 @@ Only parts whose function template provides the device's main function	Лише 
 Only rows that pass all filters are shown	Показано лише рядки, що відповідають усім фільтрам
 Only tags with a question mark (pasted to number later)	Лише позначення зі знаком питання (вставлені для пізнішої нумерації)
 Only the devices of a structure	Лише пристрої однієї структури
+Only the differing aspects of another page	Лише відмінні аспекти іншої сторінки
 Only the largest body	Лише найбільше тіло
 Only the selected devices ({})	Лише вибрані пристрої ({})
 Only when filled	Лише якщо заповнено
@@ -2377,6 +2379,7 @@ Power loss not covered by the parts (tech data Power loss: 7.5 W)	Втрати �
 Power: {} W	Потужність: {} W
 Pre-planning (CSV, Excel)	Попереднє планування (CSV, Excel)
 Prefix	Префікс
+Prefix by the kind of the target page	Префікс за видом цільової сторінки
 Press a key…	Натисніть клавішу…
 Pressure: {} bar	Тиск: {} bar
 Preview	Попередній перегляд
@@ -2682,6 +2685,7 @@ Routing path {} – double-click or Enter to finish	Траса проклада�
 Routing paths	Траси прокладання
 Routing the cables and wires again… the routes shown are from before the last change	Кабелі та проводи прокладаються заново… показано траси до останньої зміни
 Row	Рядок
+Row before the column	Рядок перед стовпцем
 Row distance	Відстань між рядами
 Row drawing	Креслення рядка
 Row labels	Позначення рядків
@@ -3760,6 +3764,7 @@ Without bus system	Без шинної системи
 Without it, a report with no rows has no page. A block without groups always has one.	Без неї звіт без рядків не має сторінки. Блок без груп завжди має одну.
 Without picture	Без зображення
 Without power loss data: {}	Без даних про втрати потужності: {}
+Without the page on the same page	Без сторінки на тій самій сторінці
 Work area	Робоча область
 Work area {}	Робоча область {}
 Work areas	Робочі області

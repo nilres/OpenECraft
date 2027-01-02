@@ -1489,6 +1489,7 @@ In emergency operation	Acil durum işletiminde
 In every section counting starts again after the section number (2.3.1).	Her bölümde sayım, bölüm numarasından sonra yeniden başlar (2.3.1).
 In half of the hours	Saatlerin yarısında
 In one file with placeholders	Yer tutucularla tek dosyada
+In parentheses	Parantez içinde
 In review	İncelemede
 In strip order; PE and other non-numeric terminals keep their designation	Şerit sırasına göre; PE ve sayısal olmayan diğer klemensler tanımlarını korur
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	Tarayıcıda yalnızca web sayfalarından gelen isteklere izin veren hizmetler çalışır (Anthropic izin verir; Ollama için OLLAMA_ORIGINS ayarlayın).
@@ -2146,6 +2147,7 @@ Only parts whose function template provides the device's main function	Yalnızca
 Only rows that pass all filters are shown	Yalnızca tüm filtrelerden geçen satırlar gösterilir
 Only tags with a question mark (pasted to number later)	Yalnızca soru işaretli etiketler (sonra numaralandırmak için yapıştırılan)
 Only the devices of a structure	Yalnızca bir yapının cihazları
+Only the differing aspects of another page	Başka bir sayfanın yalnızca farklı yönleri
 Only the largest body	Yalnızca en büyük gövde
 Only the selected devices ({})	Yalnızca seçili cihazlar ({})
 Only when filled	Yalnızca doluysa
@@ -2456,6 +2458,7 @@ Power loss not covered by the parts (tech data Power loss: 7.5 W)	Parçaların k
 Power: {} W	Güç: {} W
 Pre-planning (CSV, Excel)	Ön planlama (CSV, Excel)
 Prefix	Önek
+Prefix by the kind of the target page	Hedef sayfanın türüne göre önek
 Press a key…	Bir tuşa basın…
 Pressure: {} bar	Basınç: {} bar
 Preview	Önizleme
@@ -2767,6 +2770,7 @@ Routing path {} – double-click or Enter to finish	Yönlendirme yolu {} – bit
 Routing paths	Yönlendirme yolları
 Routing the cables and wires again… the routes shown are from before the last change	Kablolar ve teller yeniden güzergahlanıyor… gösterilen güzergahlar son değişiklikten öncesine ait
 Row	Satır
+Row before the column	Sütundan önce satır
 Row distance	Sıra aralığı
 Row drawing	Satır çizimi
 Row labels	Satır yazıları
@@ -3894,6 +3898,7 @@ Without it, a report with no rows has no page. A block without groups always has
 Without line weights	Çizgi kalınlıkları olmadan
 Without picture	Resim yoksa
 Without power loss data: {}	Güç kaybı verisi olmayanlar: {}
+Without the page on the same page	Aynı sayfada sayfa olmadan
 Work area	Çalışma alanı
 Work area {}	Çalışma alanı {}
 Work areas	Çalışma alanları
