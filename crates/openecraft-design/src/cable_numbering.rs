@@ -123,12 +123,8 @@ pub fn plan(prj: &Project, conns: &[Connection], o: &Options) -> Plan {
 
 /// Gives the cables the tags of a [`plan`]; tags may change places.
 pub fn apply(prj: &mut Project, plan: &Plan) {
-    // Through temporary tags, so that two cables never share one.
-    for (id, old, _) in &plan.renamed {
-        crate::ops::retag_cable(prj, *id, old, &format!("-\u{1}{id}"));
-    }
-    for (id, _, new) in &plan.renamed {
-        crate::ops::retag_cable(prj, *id, &format!("-\u{1}{id}"), new);
+    crate::ops::retag_cables(prj, &plan.renamed);
+    for (_, _, new) in &plan.renamed {
         prj.numbering.record(crate::model::allocation::DEVICE, new, new, None);
     }
 }
