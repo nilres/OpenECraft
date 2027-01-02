@@ -30,7 +30,9 @@ description et le nombre de pages et d'appareils qui le portent, les niveaux de
 l'arborescence des pages d'abord : la légende en tête de la documentation. *Totaux des
 câbles par type* additionne les longueurs de câble par article (les câbles sans article
 par type, âmes et section) avec une ligne de total ; les câbles sans longueur ajoutent
-`+ ?`. *Totaux des goulottes et rails (barres)* additionne les longueurs de coupe des
+`+ ?`. Il nomme le câble le plus long et, pour un article avec `Stock length: 70 m` dans ses
+données, les tourets à commander : aucun câble n'est fait de deux morceaux, trois câbles de 40 m
+demandent donc trois tourets de 70 m. *Totaux des goulottes et rails (barres)* additionne les longueurs de coupe des
 goulottes et des rails de montage de toutes les enveloppes par article et donne les
 barres à commander : de la longueur dans les données de l'article
 `Stock length: 2000 mm`, sinon de la longueur d'un article vendu à la pièce, sinon de la
@@ -57,7 +59,12 @@ et trous oblongs avec leurs tailles, cotés depuis le début de la barre et depu
 inférieur, la forme pliée avec la longueur extérieure de chaque segment, et les pliages avec leur angle, leur sens (vers le haut ou le
 bas, sur chant vers le bord supérieur ou inférieur), leur rayon et leur position dans
 l'ordre où ils sont faits ; un formulaire de rapport sans *graphic* montre la liste à la
-place. La page figure dans les exports PDF et DXF comme toute page de rapport.
+place. La page figure dans les exports PDF et DXF comme toute page de rapport. Pour l'atelier
+qui coupe et plie les barres, l'export `copper_bar_dxf` écrit le développé d'une barre à
+l'échelle 1:1 (`bar` : son nom ou son ID) et `copper_bar_dxf_zip` ceux de toutes les barres ou
+d'une armoire (`enclosure`). Le contour, les trous et les trous oblongs sont sur les calques que
+`nc_dxf_settings` donne au contour, aux perçages et aux découpes des tôles (`{face}` est `BAR`),
+les lignes de pliage sur le calque `BEND` avec leur numéro, leur angle et leur rayon intérieur.
 
 Un câble vendu au mètre a besoin d'une longueur positive pour sa quantité de matériel.
 Une longueur manquante est montrée par `?` ; si d'autres câbles de cet article ont des
@@ -184,6 +191,11 @@ description est écrite à nouveau chaque fois.
 
 ## Formulaires
 
+**Nouvelle page quand une valeur change** : chaque colonne choisie sous *Nouvelle page* commence une nouvelle page du rapport
+là où sa valeur diffère de celle de la ligne au-dessus. Triez les lignes d'après la colonne
+pour que les pages d'une valeur se suivent. Dans
+`set_report_scheme` et `set_report_form` (formulaire standard) : `new_page`.
+
 Les cartouches sont des listes de lignes, de rectangles, de textes avec des espaces
 réservés (`{project}`, `{page}`, `{sheet}`, `{page.previous}` / `{page.next}`,
 `{rev.date}`, tableaux de révisions avec `{rev.1.name}`, `{rev.2.name}` …, propriétés
@@ -281,12 +293,12 @@ d'objets sous forme de définition – les appareils (d'autres types d'objets su
 niveau par niveau : selon la structure (`structure`), un appareil figurant aussi sous ses autres désignations, selon
 le type (`type`) ou selon la valeur d'un format comme `{"format": "device.location"}`. Sans niveaux, la vue est une
 liste. `leaf` donne le titre d'un objet, `sorts` l'ordre et `columns` d'autres textes, tous sous forme de formats ;
-chacune des `inputs` est un texte qui garde les objets qui le contiennent. Treize vues sont intégrées,
+chacune des `inputs` est un texte qui garde les objets qui le contiennent. Quatorze vues sont intégrées,
 `devices_by_structure`, `devices_by_type`, `pages`, `pages_by_structure`, `connections` (les unités de numérotation des liaisons, racine
 `wire_unit`, issues de l'analyse), `cables`, `messages` (les messages de la vérification, racine `issue`),
 `comments` (les commentaires de la revue, racine `comment`), `plc` (les canaux des cartes API, placés et libres,
 racine `plc_point`), `terminal_strips` (bornes et bornes de réserve, racine `strip_terminal`), `plugs` (broches et
-broches inutilisées, racine `plug_contact`), `plug_sides` (les côtés des broches, racine `plug_side`) et `unplaced` (ce qui n'a pas encore de symbole, racine `unplaced`), et les plugins peuvent en apporter d'autres. `define_view` enregistre
+broches inutilisées, racine `plug_contact`), `plug_sides` (les côtés des broches, racine `plug_side`), `unplaced` (ce qui n'a pas encore de symbole, racine `unplaced`) et `harness_items` (les faisceaux avec leur contenu, racine `harness_item`), et les plugins peuvent en apporter d'autres. `define_view` enregistre
 une vue dans le projet (celle du même nom est remplacée, le nom d'une vue intégrée est refusé) et `delete_view` en
 supprime une ; le dossier du projet garde chacune dans son propre fichier. `list_views` liste toutes les vues, et
 `run_view` affiche un groupe d'une vue, même d'une vue donnée en JSON sans l'enregistrer : les groupes qu'il contient

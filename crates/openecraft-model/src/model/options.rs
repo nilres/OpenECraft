@@ -18,6 +18,10 @@ pub struct ModelOptions {
     /// holds another state of it (`Parked::page` 0). Kept and reported, never dropped.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub(crate) lost: Vec<Parked>,
+    /// Functions of devices placed on no page yet or taken off theirs ([`Project::unplaced_functions`], roadmap F04.12):
+    /// each a symbol with its data and hidden id. No option holds them.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub(crate) unplaced: Vec<Parked>,
     /// Read from a file that parked the content in its option ([`crate::options::settle`] puts it on its pages).
     #[serde(skip)]
     pub(crate) parked: Parks,
@@ -42,6 +46,7 @@ struct ReadOptions {
     options: Vec<ReadOption>,
     switched_off_pages: Vec<Parked>,
     lost: Vec<Parked>,
+    unplaced: Vec<Parked>,
 }
 
 #[derive(Deserialize)]
@@ -66,7 +71,7 @@ impl Default for ReadOption {
 
 impl From<ReadOptions> for ModelOptions {
     fn from(read: ReadOptions) -> ModelOptions {
-        let mut out = ModelOptions { lost: read.lost, ..Default::default() };
+        let mut out = ModelOptions { lost: read.lost, unplaced: read.unplaced, ..Default::default() };
         let mut held = read.switched_off_pages;
         for ReadOption { name, group, description, condition, active, members, sections, parked } in read.options {
             out.parked.0 |= !parked.is_empty();

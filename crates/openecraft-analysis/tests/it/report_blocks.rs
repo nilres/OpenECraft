@@ -664,3 +664,42 @@ fn a_block_is_generated_again_in_the_language_of_its_pages() {
     assert_eq!(done, Regenerated { blocks: vec!["Devices".into()], refused: Vec::new() });
     assert!(prj.report_blocks[0].result.starts_with("de:"), "{}", prj.report_blocks[0].result);
 }
+
+/// F14.4: the parts list with a page per manufacturer.
+#[test]
+fn a_new_page_starts_where_a_column_of_the_form_changes() {
+    let pages = |new_page: &[&str], rows: usize, per_group: bool| {
+        let mut prj = demo_project();
+        let form = ReportForm {
+            columns: vec!["Manufacturer".into(), "Part number".into()],
+            sort: vec![SortKey { column: "Manufacturer".into(), descending: false }],
+            group: "Unit".into(),
+            new_page: new_page.iter().map(|c| c.to_string()).collect(),
+            hide_sums: true,
+            rows,
+            ..Default::default()
+        };
+        prj.forms.schemes.push(ReportScheme { name: "Short".into(), kind: ReportKind::BillOfMaterials.into(), form });
+        prj.report_blocks.push(ReportBlock { scheme: "Short".into(), per_group, ..block("Parts", ReportKind::BillOfMaterials) });
+        prj.settle_report_blocks();
+        generate_all(&mut prj).unwrap();
+        let an = openecraft_analysis::checked_analysis(&prj);
+        assert_eq!(out_of_date_blocks(&prj, || openecraft_analysis::checked_analysis(&prj)), [Some(false)]);
+        block_pages_of(&prj, "Parts").into_iter().map(|pi| page_table(&prj, &an, pi).unwrap().rows).collect::<Vec<_>>()
+    };
+    let makers = |rows: &[Vec<String>]| rows.iter().map(|r| r[0].clone()).collect::<std::collections::BTreeSet<_>>();
+    let one = pages(&["Nowhere"], 500, false);
+    assert_eq!(one.len(), 1, "an unknown column starts no page");
+    let all = makers(&one[0]);
+    assert!(all.len() > 1);
+    let apart = pages(&["Manufacturer"], 500, false);
+    assert_eq!(apart.len(), all.len(), "a page per manufacturer");
+    assert_eq!(apart.concat(), one[0], "every row once");
+    let short = pages(&["Manufacturer"], 2, false);
+    assert!(short.len() > apart.len() && short.iter().all(|t| t.len() <= 2 && makers(t).len() == 1));
+    assert_eq!(short.concat(), one[0]);
+    // Within the pages of each group too.
+    let grouped = pages(&["Manufacturer"], 500, true);
+    assert!(grouped.iter().all(|t| makers(t).len() == 1));
+    assert_eq!(grouped.concat().len(), one[0].len());
+}

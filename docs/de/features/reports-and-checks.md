@@ -31,6 +31,9 @@ Strukturkennzeichenverwaltung und jeden Code der Seitenaspekte (`=POWER`, `+CAB1
 tragen, die Ebenen des Seitenbaums zuerst: die Legende vorne in der Dokumentation.
 *Kabelsummen je Typ* summiert die Kabellängen je Artikel (Kabel ohne Artikel je Typ,
 Adern und Querschnitt) mit einer Summenzeile; Kabel ohne Länge ergänzen `+ ?`.
+Er nennt das längste Kabel und, für einen Artikel mit `Stock length: 70 m` in seinen Daten,
+die zu bestellenden Trommeln: Kein Kabel besteht aus zwei Stücken, drei Kabel von 40 m brauchen
+also drei Trommeln von 70 m.
 *Summen Kabelkanäle und Tragschienen (Stangen)* summiert die Zuschnittlängen der
 Kabelkanäle und Tragschienen aller Gehäuse je Artikel und nennt die zu bestellenden
 Stangen: von der Länge in den Daten des Artikels `Stock length: 2000 mm`, sonst von der
@@ -58,7 +61,12 @@ Langlöchern mit ihren Größen, bemaßt vom Anfang der Schiene und von ihrer un
 die gebogene Form mit der Außenlänge jedes Abschnitts und die Biegungen mit Winkel, Richtung (nach oben oder unten, hochkant
 zur oberen oder unteren Kante), Radius und Lage in der Reihenfolge, in der sie gebogen
 werden; ein Auswertungsformular ohne *graphic* zeigt stattdessen die Liste. Die Seite
-steht wie jede Auswertungsseite im PDF- und DXF-Export.
+steht wie jede Auswertungsseite im PDF- und DXF-Export. Für die Werkstatt, die die Schienen
+schneidet und biegt, schreibt der Export `copper_bar_dxf` die Abwicklung einer Schiene im
+Maßstab 1:1 (`bar`: ihr Name oder ihre ID) und `copper_bar_dxf_zip` die aller Schienen oder
+die eines Gehäuses (`enclosure`). Umriss, Bohrungen und Langlöcher liegen auf den Ebenen, die
+`nc_dxf_settings` der Kontur, den Bohrungen und den Ausschnitten der Bleche gibt (`{face}` ist
+`BAR`), die Biegelinien auf der Ebene `BEND` mit Nummer, Winkel und Innenradius.
 
 Kabel, das als Meterware verkauft wird, braucht für seine Materialmenge eine positive
 Länge. Eine fehlende
@@ -188,6 +196,11 @@ erste Gruppe kommt und wenn die letzte entfällt; nur ihre Beschreibung wird jed
 
 ## Formulare
 
+**Neue Seite, wenn sich ein Wert ändert**: Jede unter *Neue Seite* gewählte Spalte beginnt eine neue Seite des Berichts, wo
+ihr Wert von dem der Zeile darüber abweicht. Die Zeilen nach der Spalte sortieren, damit
+die Seiten eines Wertes zusammen stehen. In `set_report_scheme`
+und `set_report_form` (Standardformular): `new_page`.
+
 Schriftfelder sind Listen aus Linien, Rechtecken, Texten mit Platzhaltern
 (`{project}`, `{page}`, `{sheet}`, `{page.previous}` / `{page.next}`, `{rev.date}`,
 Revisionstabellen mit `{rev.1.name}`, `{rev.2.name}` …, Benutzereigenschaften
@@ -293,12 +306,12 @@ Definition – die Betriebsmittel (weitere Arten von Objekten folgen), die ein F
 gruppiert: nach der Struktur (`structure`), ein Betriebsmittel auch unter seinen weiteren Kennzeichen, nach dem Typ
 (`type`) oder nach dem Wert eines Formats wie `{"format": "device.location"}`. Ohne Ebenen ist die Ansicht eine
 Liste. `leaf` gibt den Titel eines Objekts an, `sorts` die Reihenfolge und `columns` weitere Texte, alle als
-Formate; jede der `inputs` ist ein Text, der die Objekte behält, die ihn enthalten. Dreizehn Ansichten sind
+Formate; jede der `inputs` ist ein Text, der die Objekte behält, die ihn enthalten. Vierzehn Ansichten sind
 eingebaut, `devices_by_structure`, `devices_by_type`, `pages`, `pages_by_structure`, `connections` (die Nummerierungseinheiten der Verbindungen,
 Wurzel `wire_unit`, aus der Analyse), `cables`, `messages` (die Meldungen der Prüfung, Wurzel `issue`),
 `comments` (die Kommentare des Reviews, Wurzel `comment`), `plc` (die Kanäle der SPS-Karten, platziert und frei,
 Wurzel `plc_point`), `terminal_strips` (Klemmen und Reserveklemmen, Wurzel `strip_terminal`), `plugs` (Stifte und
-unbenutzte Stifte, Wurzel `plug_contact`), `plug_sides` (die Seiten der Stifte, Wurzel `plug_side`) und `unplaced` (was noch kein Symbol hat, Wurzel `unplaced`), und Plugins können weitere mitbringen. `define_view`
+unbenutzte Stifte, Wurzel `plug_contact`), `plug_sides` (die Seiten der Stifte, Wurzel `plug_side`), `unplaced` (was noch kein Symbol hat, Wurzel `unplaced`) und `harness_items` (die Kabelbäume mit ihrem Inhalt, Wurzel `harness_item`), und Plugins können weitere mitbringen. `define_view`
 speichert eine Ansicht im Projekt (eine gleichen Namens wird ersetzt, der Name einer eingebauten Ansicht wird
 abgelehnt), und `delete_view` löscht eine; der Projektordner hält jede in einer eigenen Datei. `list_views` listet
 alle Ansichten auf, und `run_view` zeigt eine Gruppe einer Ansicht, auch einer als JSON angegebenen, ohne sie zu

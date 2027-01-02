@@ -199,6 +199,7 @@ pub struct App {
     plc_pane: openecraft_panes::app::plc_pane::PlcPane,
     /// The Strips / plugs pane (roadmap 2.41 PR 6).
     strips_pane: openecraft_panes::app::strips_pane::StripsPane,
+    harnesses_pane: openecraft_panes::app::harnesses_pane::HarnessesPane,
     /// The Unplaced pane (roadmap 2.41 PR 7), whose rows the insert center lists too.
     unplaced_pane: openecraft_panes::app::unplaced_pane::UnplacedPane,
     report_filter: String,
@@ -228,7 +229,8 @@ pub struct App {
     master_data: Option<(std::path::PathBuf, std::sync::Arc<std::sync::Mutex<openecraft_edz::master_data::MasterData>>)>,
     /// Active work area (name); empty = the whole project.
     work_area: String,
-    structure_ui: structure_ui::StructureUi,
+    /// The Structure pane of each project window.
+    structure_ui: HashMap<u32, structure_ui::StructureUi>,
     properties_ui: properties_ui::PropertiesUi,
     projects_ui: projects_ui::ProjectsUi,
     pages_ui: pages_ui::PagesUi,
@@ -335,8 +337,8 @@ pub struct App {
     stopped_reopen: Option<(String, bool)>,
     /// Frame time and frames per second for the title bar.
     frame_stats: crate::frame_stats::FrameStats,
-    /// Export whose parameters are being entered: exporter, language, text per parameter.
-    export_form: Option<(openecraft_api::Exporter, Option<String>, Vec<String>)>,
+    /// Export whose parameters are being entered.
+    export_form: Option<openecraft_panes::app::export_profile_ui::ExportForm>,
     /// The file of another program whose import is being set up.
     import_form: Option<ImportForm>,
     /// Binding whose new shortcut is being recorded.
@@ -375,6 +377,7 @@ pub struct App {
     machining_ui: machining_ui::MachiningUi,
     tables_ui: tables_ui::TablesUi,
     bill_ui: openecraft_panes::app::bill_ui::BillUi,
+    monitored_ui: openecraft_panes::app::monitored_ui::MonitoredUi,
     config_ui: config_ui::ConfigUi,
     templates_ui: templates_ui::TemplatesUi,
     wizard_ui: wizard_ui::WizardUi,
@@ -775,6 +778,7 @@ impl App {
             cables_pane: Default::default(),
             plc_pane: Default::default(),
             strips_pane: Default::default(),
+            harnesses_pane: Default::default(),
             unplaced_pane: Default::default(),
             report_filter: String::new(),
             rename_device: None,
@@ -882,6 +886,7 @@ impl App {
             machining_ui: Default::default(),
             tables_ui: Default::default(),
             bill_ui: Default::default(),
+            monitored_ui: Default::default(),
             config_ui: Default::default(),
             templates_ui: templates_ui::TemplatesUi { recent: recent_templates, ..templates_ui::TemplatesUi::new(stored_templates) },
             wizard_ui: Default::default(),
@@ -1440,6 +1445,7 @@ impl App {
         self.cables_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
         self.plc_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
         self.strips_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
+        self.harnesses_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
         self.unplaced_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views, &self.parts_db);
         self.check_ui.update(&mut self.session, &self.plugins, &self.shell.pane_views);
         self.review_ui.update(&mut self.session, &self.plugins, &self.shell.pane_views);
@@ -1725,12 +1731,14 @@ impl App {
     fn leave_project_state(&mut self) {
         self.drop_waiting();
         self.rename_cable = None;
+        self.monitored_ui = Default::default();
         self.replace_symbol = None;
         self.forms_ui.forget_typed(self.current);
         self.report_designer_ui.forget_project(self.current);
         self.config_ui.configurations = Default::default();
         self.assistant.programs.forget_project(self.current);
         self.working_sections_ui.forget_project(self.current);
+        self.structure_ui.remove(&self.current);
         self.bill_ui.forget_project(self.current);
         self.review_ui.forget_project();
         self.languages_ui.forget_project();
@@ -1764,6 +1772,7 @@ impl App {
         openecraft_ui::row_menu::close_all();
         self.drop_waiting();
         self.rename_cable = None;
+        self.monitored_ui = Default::default();
         self.replace_symbol = None;
         self.bulk_replace = Default::default();
         self.forms_ui.forget_typed(self.current);
@@ -1771,6 +1780,7 @@ impl App {
         self.config_ui.configurations = Default::default();
         self.assistant.programs.forget_project(self.current);
         self.working_sections_ui.forget_project(self.current);
+        self.structure_ui.remove(&self.current);
         self.bill_ui.forget_project(self.current);
         self.review_ui.forget_project();
         self.languages_ui.forget_project();
@@ -2444,7 +2454,6 @@ impl App {
             (&mut self.requests_ui.open, Pane::Tool(T::ChangeRequests)),
             (&mut self.session_log.open, Pane::Tool(T::SessionLog)),
             (&mut self.branches_ui.open, Pane::Tool(T::Branches)),
-            (&mut self.structure_ui.open, Pane::Tool(T::Structure)),
             (&mut self.properties_ui.open, Pane::Tool(T::PropertyDatabase)),
             (&mut self.projects_ui.open, Pane::Tool(T::Projects)),
             (&mut self.parts_ui.open, Pane::Tool(T::Parts)),

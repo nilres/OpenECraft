@@ -504,6 +504,7 @@ Never	Nikdy
 New	Nový
 New accessory list	Nový seznam příslušenství
 New group	Nová skupina
+New identifier	Nový identifikátor
 New installation	Nová instalace
 New name	Nový název
 New part number	Nové číslo artiklu
@@ -517,6 +518,7 @@ No circuit {}	Žádný obvod {}
 No circuits found	Nenalezeny žádné obvody
 No connection point {}	Žádný připojovací bod {}
 No connection {}	Žádné spojení {}
+No copper bar {}	Žádná měděná přípojnice {}
 No core {} on cable {}	Žádná žíla {} na kabelu {}
 No device {}	Přístroj {} neexistuje
 No enclosure in the panel layout yet.	V panelovém uspořádání zatím není žádná skříň.
@@ -1092,6 +1094,7 @@ Window	Okno
 Wire	Vodič
 Wire colour code {} is used {} times (wires, potentials, wire default)	Kód barvy vodiče {} je použit {}krát (vodiče, potenciály, výchozí)
 Wire colours	Barvy vodičů
+Wire list	Seznam vodičů
 Wire number	Číslo vodiče
 Wire numbering	Číslování vodičů
 Wired	Zapojeno
@@ -1157,6 +1160,7 @@ yes	ano
 {} parts	Artikly: {}
 {} projects	Projekty: {}
 {} users	Uživatelé: {}
+{} wires have no length yet: they are not in the list of new wires	Vodiče, které ještě nemají délku: {}; nejsou v seznamu nových vodičů
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, společně s vodičem do {}
 {}: {}	{}: {}
