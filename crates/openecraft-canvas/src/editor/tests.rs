@@ -1122,6 +1122,51 @@ fn typed_points_place_connection_definitions() {
     assert_eq!(ed.tool, Tool::ConnDef, "the tool stays for the next point");
 }
 
+/// F06.5: the tool dragged across wires places a point on each and selects them.
+#[test]
+fn a_drag_across_wires_places_a_definition_point_on_each() {
+    let mut prj = Project::default();
+    for (i, y) in [40.0, 60.0, 80.0].into_iter().enumerate() {
+        prj.pages[0].wires.push(Wire { id: i as u64 + 1, a: p(40.0, y), b: p(120.0, y), ..Default::default() });
+    }
+    prj.next_id = prj.next_id.max(100);
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::ConnDef);
+    drag(&mut ed, &ctx, &mut prj, 0, p(80.0, 30.0), p(80.0, 90.0));
+    let points = &prj.pages[0].conn_defs;
+    assert_eq!(points.iter().map(|c| (c.line, c.pos)).collect::<Vec<_>>(), [(1, p(80.0, 40.0)), (2, p(80.0, 60.0)), (3, p(80.0, 80.0))]);
+    assert_eq!(ed.selection, points.iter().map(|c| c.id).collect());
+    assert_eq!(ed.tool, Tool::ConnDef, "the tool stays for the next line");
+    // Beside the wires nothing is placed.
+    drag(&mut ed, &ctx, &mut prj, 0, p(140.0, 30.0), p(140.0, 90.0));
+    assert_eq!(prj.pages[0].conn_defs.len(), 3);
+}
+
+/// F06.8: connections chosen in their pane go onto the wires clicked, one after the other, or crossed by a drag.
+#[test]
+fn chosen_connections_are_placed_on_the_wires_clicked() {
+    let mut prj = Project::default();
+    for (i, y) in [40.0, 60.0, 80.0, 100.0, 120.0].into_iter().enumerate() {
+        let color = ["RD", "BU", "BK", "", ""][i];
+        prj.pages[0].wires.push(Wire { id: i as u64 + 1, a: p(40.0, y), b: p(120.0, y), color: color.into(), ..Default::default() });
+    }
+    prj.next_id = prj.next_id.max(100);
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.place_connections(vec![1]);
+    click(&mut ed, &ctx, &mut prj, 0, p(80.0, 140.0));
+    assert!(prj.pages[0].conn_defs.is_empty() && ed.tool == Tool::ConnDef, "beside a wire it waits");
+    click(&mut ed, &ctx, &mut prj, 0, p(80.0, 100.0));
+    assert_eq!((prj.pages[0].wires[3].color.as_str(), ed.tool.clone()), ("RD", Tool::Select));
+    ed.place_connections(vec![2, 3]);
+    drag(&mut ed, &ctx, &mut prj, 0, p(100.0, 90.0), p(100.0, 130.0));
+    assert_eq!([3, 4].map(|i: usize| prj.pages[0].wires[i].color.clone()), ["RD", "BK"], "the point placed first counts on");
+    assert_eq!((prj.pages[0].conn_defs.len(), ed.selection.len(), ed.tool.clone()), (3, 2, Tool::Select));
+}
+
 #[test]
 fn texts_are_placed_one_after_the_other() {
     let mut prj = Project::default();
@@ -5779,4 +5824,25 @@ fn a_moved_shield_is_dragged_by_its_grip_and_clicked_at_its_outline() {
     let at = def.shield_outline()[0];
     assert_eq!(ed.hit(&prj, 0, at), Some(def.id));
     assert_ne!(ed.hit(&before, 0, at), Some(def.id));
+}
+
+/// F04.4: only the place of the drop counts, not the rows passed on the way.
+#[test]
+fn a_dragged_terminal_adopts_the_strip_where_it_is_dropped() {
+    let mut prj = Project::default();
+    for (id, tag, x, y) in [(1, "-X1", 40.0, 40.0), (2, "-X2", 40.0, 80.0), (3, "-X3", 40.0, 120.0), (7, "-X1", 100.0, 40.0)] {
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "term".into(), tag: tag.into(), label: id.to_string(), pos: p(x, y), adopted: id == 7, ..Default::default() });
+    }
+    prj.fix_next_id();
+    openecraft_core::settings::set(&mut prj, openecraft_core::settings::SEARCH_DIRECTION, "Left").unwrap();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    let to_row = |ed: &mut Editor, prj: &mut Project, from: f32, to: f32| {
+        drag(ed, &ctx, prj, 0, p(100.0, from), p(100.0, to));
+        let s = prj.pages[0].symbols.iter().find(|s| s.id == 7).unwrap();
+        (s.pos.y, s.tag.clone())
+    };
+    assert_eq!(to_row(&mut ed, &mut prj, 40.0, 160.0), (160.0, "-X1".into()), "no strip there: it keeps its own");
+    assert_eq!(to_row(&mut ed, &mut prj, 160.0, 120.0), (120.0, "-X3".into()));
 }
