@@ -36,6 +36,7 @@ A corner of the region lies more than {} mm from the origin	Bölgenin bir köşe
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Gün ışığı faktörü 0 ile 100 % arasındadır; 0 kullanımınkini alır
 A device tag must not be empty	Cihaz etiketi boş olamaz
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Bir kumaş ışığın 0 ila 1'ini geçirir ve açıklıkları en fazla o kadardır
+A harness goes with the source harness, an enclosure with the source panel	Kablo demeti harness kaynağıyla, pano panel kaynağıyla kullanılır
 A harness or a cable accessory shows a tag other than the name of its device	Bir kablo demeti veya kablo aksesuarı cihazının adından farklı bir etiket gösteriyor
 A let line is a variable, not an element	Bir let satırı bir değişkendir, öğe değildir
 A letter code has the letters A to Z only: {}	Bir harf kodu yalnızca A ile Z arasındaki harflerden oluşur: {}
@@ -127,6 +128,7 @@ Align top	Üste hizala
 All aspects (with product)	Tüm yönler (ürünle birlikte)
 All devices of page {} are in the schematic already	{} sayfasının tüm cihazları zaten şemada
 All symbols of the library instead of those the project uses	Projenin kullandıkları yerine kütüphanenin tüm sembolleri
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	Bağlantılı dosyalar projede toplanmamış olsa da: dışarıda bırakılırlar (varsayılan: dışa aktarma reddedilir)
 American wire gauge	Amerikan tel ölçüsü (AWG)
 Ammeter	Ampermetre
 Ammeter, reactive current	Ampermetre, reaktif akım
@@ -626,6 +628,7 @@ Door leaf {} (front view)	Kapı kanadı {} (ön görünüm)
 Double socket outlet with PE	Topraklı çift priz
 Downstream	Alt kademe
 Downward shift of the connection point designations	Bağlantı noktası tanımlarının aşağı kaydırılması
+Downwards	Aşağıya
 Drag chain	Enerji zinciri
 Drawing number	Çizim numarası
 Drill	Matkap
@@ -691,6 +694,7 @@ Enclosure body	Pano gövdesi
 Enclosure climate	Pano iklimlendirmesi
 Enclosure light	Pano aydınlatması
 Enclosure not found - choose another one in the page properties	Pano bulunamadı - sayfa özelliklerinde başka bir pano seçin
+Enclosure whose single wires are listed, e.g. +CAB1 (default: all)	Tekil telleri listelenen pano, örn. +CAB1 (varsayılan: tümü)
 Enclosures and panel items bound to the device of their tag	Panolar ve pano öğeleri etiketlerinin cihazına bağlandı
 Encoder	Enkoder
 End bracket	Klemens stoperi
@@ -727,9 +731,11 @@ Escape route {}: {} m of it lie outside the rooms of its level or in furniture a
 Estimated	Tahmini
 Every page and all data of the project	Projenin tüm sayfaları ve tüm verileri
 Every page but the report pages; the report blocks stay to generate them again	Rapor sayfaları dışındaki tüm sayfalar; rapor blokları onları yeniden oluşturmak için kalır
+Every wire of the list was exported already and has not changed since	Listedeki her tel zaten dışa aktarıldı ve o zamandan beri değişmedi
 Excel workbook	Excel çalışma kitabı
 Exhaust {} open to the atmosphere (no silencer)	Egzoz {} atmosfere açık (susturucu yok)
 Explosion protection marking	Patlamadan korunma işareti
+Exported wires that were deleted or changed (CSV)	Silinen veya değiştirilen dışa aktarılmış teller (CSV)
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	Malzeme listesini malzeme ana verileriyle birlikte dışa aktarır; ERP numaralarını, fiyatları, stokları ve teslim sürelerini içe aktarır
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	PCB tasarımı için cihazları ve noktadan noktaya bağlantıları dışa aktarır; bileşenlerin parça atamalarını ve açıklamalarını içe aktarır
 Exports the devices and potentials as a KiCad netlist for the PCB editor; imports part numbers and descriptions from a KiCad netlist or bill of materials (CSV)	Cihazları ve potansiyelleri PCB düzenleyicisi için KiCad net listesi olarak dışa aktarır; parça numaralarını ve açıklamaları bir KiCad net listesinden veya malzeme listesinden (CSV) içe aktarır
@@ -1164,6 +1170,7 @@ Limit switch NO (NFPA)	Limit şalteri NA (NFPA)
 Line reactor	Şebeke reaktörü
 Linear motor 3-phase	Lineer motor 3 fazlı
 Lines of the type {} are drawn dashed.	{} türündeki çizgiler kesikli çizilir.
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	Projede toplanmamış bağlantılı dosyalar: {}. Önce bunları toplayın veya bunlar olmadan dışa aktarın (skip_missing)
 List of values	Değer listesi
 Lists of devices outside the pages bound to the device of their tag	Sayfaların dışındaki cihaz listeleri etiketlerinin cihazına bağlandı
 Literal braces	Süslü parantezler (değişmez)
@@ -1421,6 +1428,7 @@ No revision style with the ID {}	{} kimlikli revizyon stili yok
 No revision style {}	Revizyon stili yok: {}
 No room has luminaires or asks for light	Hiçbir odada armatür yok veya ışık istenmiyor
 No segment template named {}	{} adlı segment şablonu yok
+No single wire is routed in the panel layout: place the devices and check the open wires	Pano yerleşiminde yönlendirilmiş tekil tel yok: cihazları yerleştirin ve açık telleri denetleyin
 No subproject {}	{} alt projesi yok
 No such page or level	Böyle bir sayfa veya seviye yok
 No such reference drawing on the page	Sayfada böyle bir referans çizimi yok
@@ -1592,6 +1600,7 @@ PCT loop {}: devices not in the schematic yet: {}	PCT döngüsü {}: henüz şem
 PCT loops	PCT döngüleri
 PDF document	PDF belgesi
 PDF document (bookmarks, linked cross references)	PDF belgesi (yer işaretleri, bağlantılı çapraz referanslar)
+PDF document with its linked documents (ZIP)	Bağlantılı belgeleriyle PDF belgesi (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM belgeleri ve meta verileri (JSON)
 PE	PE
@@ -2123,6 +2132,7 @@ Setting range	Ayar aralığı
 Setting range of the motor protection switch	Motor koruma şalterinin ayar aralığı
 Setting {} takes a single value, not a list or an object: its value is left out	{} ayarı tek bir değer alır, liste veya nesne almaz: değeri atlanır
 Setting {} takes a whole number from {} to {}: {} is read as {}	{} ayarı {} ile {} arasında bir tam sayı alır: {}, {} olarak okunur
+Several copper bars are named {}: use the id	Birden fazla bakır baranın adı {}: kimliği kullanın
 Several pages would have the same full name: {}. Rename or renumber them first	Birkaç sayfanın tam adı aynı olurdu: {}. Önce onları yeniden adlandırın veya numaralandırın
 Several routes laid before it are in its way, the first is {} at {} mm in {}.	Önce döşenen birden çok hat yolunu kapatıyor, ilki {}, {} mm konumunda, {} içinde.
 Sheath colour	Kılıf rengi
@@ -2427,6 +2437,7 @@ The drawing refers to the block {}, which it does not define	Çizim, tanımlamad
 The embedded copy of the reference drawing is damaged	Referans çiziminin gömülü kopyası hasarlı
 The embedded document {} is damaged	Gömülü belge {} hasarlı
 The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Ø{} istisnası bir matkap, zımbalama makinesinde yuvarlak bir zımba gerektirir: T{} böyle bir takım değil
+The export lacks the linked file {}: it is not collected in the project	Dışa aktarmada bağlantılı {} dosyası eksik: projede toplanmamış
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Dışa aktarma profili {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Bir gözlemcinin gözleri tabandan en az 300 mm yukarıda ve tavanın {} mm altındadır
 The file holds no symbols: export the symbol library itself in EPLAN	Dosyada sembol yok: EPLAN'da sembol kütüphanesinin kendisini dışa aktarın
@@ -2540,9 +2551,13 @@ The project does not open: {}	Proje açılmıyor: {}
 The project file {} is missing	Proje dosyası {} eksik
 The project folder holds a backup of {}: {}	Proje klasöründe {} tarihli bir yedek var: {}
 The project folder is too large for the daily backup (more than {} MB)	Proje klasörü günlük yedek için çok büyük ({} MB üzerinde)
+The project has no ID yet, by which its wires are recognised: save it first	Projenin tellerinin tanınacağı bir kimliği henüz yok: önce kaydedin
+The project has no copper bars	Projede bakır bara yok
 The project has no device of this tag	Projede bu etikete sahip cihaz yok
+The project has no linked files collected in it	Projede toplanmış bağlantılı dosya yok
 The project has no panel layout	Projede pano yerleşimi yok
 The project has no report blocks	Projede rapor bloğu yok
+The project has several copper bars: name one	Projede birden fazla bakır bara var: birini belirtin
 The project has several enclosures: name one	Projede birden fazla pano var: birini belirtin
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Proje {} dosya biçiminde, OpenECraft'ın daha yeni bir sürümüyle yazılmış; bu sürüm ({}) {} dosya biçimine kadar olan dosya biçimlerini açar. Açmak için OpenECraft'ı güncelleyin.
 The project is in the older file format {}: upgrade it first	Proje eski dosya biçimi {} içinde: önce yükseltin
@@ -2668,6 +2683,8 @@ Timer relay coil, on-delay	Zaman rölesi bobini, çekmede gecikmeli
 Title block {} comes from standard {}, further down the list than {}	Antet {0}, listede {2} standardından daha aşağıdaki {1} standardından geliyor
 Title blocks and report forms	Antetler ve rapor formları
 To order	Sipariş edilecek
+To the left	Sola
+To the right	Sağa
 Tonne	Ton
 Tool number {} is used twice	{} takım numarası iki kez kullanılıyor
 Tool {} has no usable size	{} takımının kullanılabilir bir boyutu yok
@@ -2757,7 +2774,9 @@ Unknown order of the bookmarks: {}	Bilinmeyen yer imi düzeni: {}
 Unknown placeholder {} in the file name	Dosya adında bilinmeyen yer tutucu {}
 Unknown placeholder {} in the text of the bookmarks	Yer imi metninde bilinmeyen yer tutucu {}
 Unknown revision	Bilinmeyen revizyon
+Unknown scope {}, use all or new	Bilinmeyen kapsam {}, all veya new kullanın
 Unknown settings level: {}	Bilinmeyen ayar düzeyi: {}
+Unknown source {}, use panel, harness or all	Bilinmeyen kaynak {}, panel, harness veya all kullanın
 Unknown symbol '{}'	Bilinmeyen sembol '{}'
 Unknown tool {}	Bilinmeyen takım {}
 Unknown type {}	Bilinmeyen tip {}
@@ -2767,6 +2786,7 @@ Unknown zoom {}: keep, page or 10 to 1600 percent	Bilinmeyen yakınlaştırma {}
 Unused connection points	Kullanılmayan bağlantı noktaları
 Upper limit of the setting range	Ayar aralığının üst sınırı
 Upstream	Üst kademe
+Upwards	Yukarıya
 User defined	Kullanıcı tanımlı
 User symbols	Kullanıcı sembolleri
 Utilisation (%)	Kullanım oranı (%)
@@ -2835,6 +2855,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	Ka
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Bir referansta biten {} telin nerede devam ettiği: diğer sayfanın hiçbir referansı geri göstermiyor
 Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)	Dosyanın hangi özelliği projenin hangi özelliğini doldurur: Küme.Ad=özellik anahtarı, noktalı virgülle ayrılmış (varsayılan: projede tanımlı aynı adlı özellikler)
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Diğer sayfada bir teli hangi referansın sürdürdüğü: {} referans çifti sıralarına göre birleştirildi
+Which wires: all (default) or new, those no machine got yet or got otherwise (mark_wires_exported)	Hangi teller: all (tümü, varsayılan) veya new, henüz hiçbir makinenin almadığı veya farklı aldığı teller (mark_wires_exported)
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Son revizyonu kim onayladı (inceleme); {rev.2.approved_by}: bir öncekini
 Whole drawing	Tüm çizim
 Width (mm)	Genişlik (mm)
@@ -2854,6 +2875,7 @@ Wire refers to unknown connection class {}	Bağlantı bilinmeyen {} bağlantı s
 Wire {} – {} changed after it was wired	Tel {} – {} kablolandıktan sonra değiştirildi
 Wire {} – {} changed after one end of it was connected	Tel {} – {} bir ucu bağlandıktan sonra değiştirildi
 Wires at connection points	Bağlantı noktalarındaki teller
+Wires in the list: harness, panel (single wires of the panel layout) or all (default: harness, panel in a project without harnesses)	Listedeki teller: harness, panel (pano yerleşiminin tekil telleri) veya all (varsayılan: harness, kablo demeti olmayan projede panel)
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Teller, kablo sembolleri, bağlantı tanımları, kablo tanımları, bus bağlantıları ve saha kabloları etiketlerinin kablosuna bağlandı
 Wires, cables and tubes	Teller, kablolar ve tüpler
 Wiring machine	Kablo işleme makinesi
@@ -3052,6 +3074,7 @@ yellow	sarı
 {} has an unknown placeholder. Known are: {}	{} bilinmeyen bir yer tutucu içeriyor. Bilinenler: {}
 {} has neither a light distribution nor a luminous flux	{} öğesinin ne ışık dağılımı ne de ışık akısı var
 {} has no MTTFd, B10d, PL or PFHd	{} için MTTFd, B10d, PL veya PFHd yok
+{} has no copper bars	{} için bakır bara yok
 {} has no door or window {}	{0} içinde {1} kapısı veya penceresi yok
 {} has no input or output {}	{}: {} girişi veya çıkışı yok
 {} has no input {}	{}: {} girişi yok

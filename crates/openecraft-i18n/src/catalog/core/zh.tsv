@@ -33,6 +33,7 @@ A corner of the region lies more than {} mm from the origin	区域的一个角�
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	采光系数介于 0 和 100 % 之间；0 采用用途的值
 A device tag must not be empty	设备标识不能为空
 A fabric lets 0 to 1 of the light through, and its openings are at most that	织物透过 0 到 1 的光，其开孔至多为该值
+A harness goes with the source harness, an enclosure with the source panel	线束与来源 harness 一起使用，机柜与来源 panel 一起使用
 A harness or a cable accessory shows a tag other than the name of its device	线束或电缆附件显示的标识符与其设备名称不同
 A let line is a variable, not an element	let 行是变量，不是元素
 A letter code has the letters A to Z only: {}	字母代码只能包含字母 A 到 Z：{}
@@ -116,6 +117,7 @@ Align right	右对齐
 Align top	顶端对齐
 All aspects (with product)	所有方面（含产品）
 All devices of page {} are in the schematic already	页 {} 的所有设备都已在原理图中
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	即使链接的文件未收集到项目中：将其省略（默认：拒绝导出）
 American wire gauge	美国线规 (AWG)
 Ammeter	电流表
 Ammeter, reactive current	电流表，无功电流
@@ -587,6 +589,7 @@ Door leaf {} (front view)	门扇 {}（正视图）
 Double socket outlet with PE	带 PE 的双联插座
 Downstream	下级
 Downward shift of the connection point designations	连接点标识向下偏移
+Downwards	向下
 Drag chain	拖链
 Drawing number	图号
 Drill	钻头
@@ -652,6 +655,7 @@ Enclosure body	柜体
 Enclosure climate	机柜温控
 Enclosure light	机柜照明灯
 Enclosure not found - choose another one in the page properties	未找到机柜 - 请在页属性中选择其他机柜
+Enclosure whose single wires are listed, e.g. +CAB1 (default: all)	列出其单根导线的机柜，例如 +CAB1（默认：全部）
 Enclosures and panel items bound to the device of their tag	机柜和布局元件已关联到其标识符对应的设备
 Encoder	编码器
 End bracket	终端固定件
@@ -688,9 +692,11 @@ Escape route {}: {} m of it lie outside the rooms of its level or in furniture a
 Estimated	估算
 Every page and all data of the project	项目的所有页和所有数据
 Every page but the report pages; the report blocks stay to generate them again	除报表页之外的所有页；保留报表块以便重新生成报表页
+Every wire of the list was exported already and has not changed since	列表中的每根导线都已导出，此后没有更改
 Excel workbook	Excel 工作簿
 Exhaust {} open to the atmosphere (no silencer)	排气口 {} 向大气开放（无消声器）
 Explosion protection marking	防爆标志
+Exported wires that were deleted or changed (CSV)	已删除或更改的已导出导线 (CSV)
 Exports the bill of materials with the item master data; imports ERP numbers, prices, stock and lead times	导出含物料主数据的物料清单；导入 ERP 编号、价格、库存和交货期
 Exports the devices and point-to-point connections for PCB design; imports part assignments and descriptions of the components	导出用于 PCB 设计的设备和点对点连接；导入元器件的部件分配和描述
 Exports the engineering BOM (locations, devices, parts); imports item IDs, revisions and lifecycle states	导出工程物料清单（位置、设备、部件）；导入物料 ID、修订和生命周期状态
@@ -1091,6 +1097,7 @@ Limit switch NO (NFPA)	限位开关 常开触点 (NFPA)
 Line reactor	进线电抗器
 Linear motor 3-phase	三相直线电机
 Lines of the type {} are drawn dashed.	类型为 {} 的线条绘制为虚线。
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	未收集到项目中的链接文件：{}。请先收集它们，或在不包含它们的情况下导出 (skip_missing)
 List of values	值列表
 Lists of devices outside the pages bound to the device of their tag	页面之外的设备列表已关联到其标识符对应的设备
 Literal braces	大括号（原义）
@@ -1338,6 +1345,7 @@ No revision style with the ID {}	没有 ID 为 {} 的修订样式
 No revision style {}	没有修订样式 {}
 No room has luminaires or asks for light	没有房间含有灯具或要求光线
 No segment template named {}	没有名为 {} 的规划段模板
+No single wire is routed in the panel layout: place the devices and check the open wires	安装板布局中没有已布线的单根导线：请放置设备并检查未布线的导线
 No subproject {}	子项目 {} 不存在
 No such page or level	没有这样的页或楼层
 No such reference drawing on the page	页上没有这样的参考图纸
@@ -1497,6 +1505,7 @@ PCT loop {}: devices not in the schematic yet: {}	PCT 回路 {}：设备尚未�
 PCT loops	PCT 回路
 PDF document	PDF 文档
 PDF document (bookmarks, linked cross references)	PDF 文档（书签、链接的交叉引用）
+PDF document with its linked documents (ZIP)	PDF 文档及其链接的文档 (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM 文档和元数据 (JSON)
 PE	PE
@@ -2019,6 +2028,7 @@ Setting range	设定范围
 Setting range of the motor protection switch	电机保护开关的设定范围
 Setting {} takes a single value, not a list or an object: its value is left out	设置 {} 只接受单个值，不接受列表或对象：其值不被读取
 Setting {} takes a whole number from {} to {}: {} is read as {}	设置 {} 接受 {} 到 {} 的整数：{} 读作 {}
+Several copper bars are named {}: use the id	多个铜排的名称为 {}：请使用 ID
 Several pages would have the same full name: {}. Rename or renumber them first	多个页的完整名称将相同：{}。请先重命名这些页或重新编号
 Sheath colour	护套颜色
 Sheath material	护套材料
@@ -2303,6 +2313,7 @@ The drawing of {} sheets is larger than the drawing area of the page: the option
 The embedded copy of the reference drawing is damaged	参考图纸的嵌入副本已损坏
 The embedded document {} is damaged	嵌入的文档 {} 已损坏
 The exception for Ø{} needs a drill, on a punching machine a round punch: T{} is none	Ø{} 的例外需要钻头（冲床上为圆形冲头）：T{} 不是
+The export lacks the linked file {}: it is not collected in the project	导出中缺少链接的文件 {}：它未收集到项目中
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	导出配置 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	观察者的眼睛至少距地面 300 mm，且位于天花板下方 {} mm 处
 The file holds no symbols: export the symbol library itself in EPLAN	文件中没有符号：请在 EPLAN 中导出符号库本身
@@ -2406,9 +2417,13 @@ The project does not have the macro {}: its macro library is needed to change th
 The project does not open: {}	项目无法打开：{}
 The project folder holds a backup of {}: {}	项目文件夹中有 {} 的备份：{}
 The project folder is too large for the daily backup (more than {} MB)	项目文件夹太大，无法进行每日备份（超过 {} MB）
+The project has no ID yet, by which its wires are recognised: save it first	项目还没有用于识别其导线的 ID：请先保存
+The project has no copper bars	项目没有铜排
 The project has no device of this tag	项目中没有此标识的设备
+The project has no linked files collected in it	项目中没有已收集的链接文件
 The project has no panel layout	项目没有安装板布局
 The project has no report blocks	项目中没有报表块
+The project has several copper bars: name one	项目有多个铜排：请指定一个
 The project has several enclosures: name one	项目有多个机柜：请指定一个
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	该项目的文件格式为 {}，由较新版本的 OpenECraft 写入；此版本（{}）最多可打开文件格式 {}。请更新 OpenECraft 以打开它。
 The project is in the older file format {}: upgrade it first	该项目为较旧的文件格式 {}：请先升级
@@ -2525,6 +2540,8 @@ Timer relay coil, on-delay	时间继电器线圈，通电延时
 Title block {} comes from standard {}, further down the list than {}	标题栏 {} 来自标准 {}，在列表中位于 {} 之后
 Title blocks and report forms	标题栏和报表表单
 To order	待订购
+To the left	向左
+To the right	向右
 Tool number {} is used twice	刀具编号 {} 使用了两次
 Tool {} has no usable size	刀具 {} 没有可用的尺寸
 Total length (m)	总长度 (m)
@@ -2612,7 +2629,9 @@ Unknown order of the bookmarks: {}	未知的书签排列：{}
 Unknown placeholder {} in the file name	文件名中有未知的占位符 {}
 Unknown placeholder {} in the text of the bookmarks	书签文本中有未知的占位符 {}
 Unknown revision	未知修订
+Unknown scope {}, use all or new	未知范围 {}，请使用 all 或 new
 Unknown settings level: {}	未知的设置级别：{}
+Unknown source {}, use panel, harness or all	未知来源 {}，请使用 panel、harness 或 all
 Unknown symbol '{}'	未知符号“{}”
 Unknown tool {}	未知刀具 {}
 Unknown type {}	未知类型 {}
@@ -2622,6 +2641,7 @@ Unknown zoom {}: keep, page or 10 to 1600 percent	未知缩放 {}：keep、page 
 Unused connection points	未使用的连接点
 Upper limit of the setting range	设定范围上限
 Upstream	上级
+Upwards	向上
 User defined	用户定义
 User symbols	用户符号
 Utilisation (%)	利用率 (%)
@@ -2688,6 +2708,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	�
 Where {} wires that end on a reference continue: no reference of the other sheet points back	{} 根在引用处结束的导线在哪里继续：另一页没有指回的引用
 Which property of the file fills which property of the project: Set.Name=property key, separated by semicolons (default: the properties defined in the project with the same name)	文件的哪个属性填入项目的哪个属性：Set.Name=属性键，以分号分隔（默认：项目中定义的同名属性）
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	另一页上哪个引用接续导线：{} 对引用已按顺序连接
+Which wires: all (default) or new, those no machine got yet or got otherwise (mark_wires_exported)	哪些导线：all（全部，默认）或 new，即尚未交给任何机器或交给时不同的导线 (mark_wires_exported)
 Who approved the last revision (review); {rev.2.approved_by}: the one before	最新修订的批准者（审阅）；{rev.2.approved_by}：再前一次
 Whole drawing	整个图纸
 Width (mm)	宽度 (mm)
@@ -2707,6 +2728,7 @@ Wire refers to unknown connection class {}	连接引用了未知的连接类别 
 Wire {} – {} changed after it was wired	导线 {} – {} 在接线后已更改
 Wire {} – {} changed after one end of it was connected	导线 {} – {} 在一端连接后已更改
 Wires at connection points	连接点处的导线
+Wires in the list: harness, panel (single wires of the panel layout) or all (default: harness, panel in a project without harnesses)	列表中的导线：harness、panel（安装板布局的单根导线）或 all（默认：harness，没有线束的项目为 panel）
 Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	导线、电缆符号、连接定义、电缆定义、总线连接和现场电缆已关联到其标识符对应的电缆
 Wires, cables and tubes	导线、电缆和管子
 Wiring machine	导线加工机
@@ -2900,6 +2922,7 @@ yellow	黄色
 {} has an unknown placeholder. Known are: {}	{} 含有未知的占位符。已知的有：{}
 {} has neither a light distribution nor a luminous flux	{} 既没有配光也没有光通量
 {} has no MTTFd, B10d, PL or PFHd	{} 没有 MTTFd、B10d、PL 或 PFHd
+{} has no copper bars	{} 没有铜排
 {} has no door or window {}	{0} 没有门或窗 {1}
 {} has no input or output {}	{} 没有输入或输出 {}
 {} has no input {}	{} 没有输入 {}
