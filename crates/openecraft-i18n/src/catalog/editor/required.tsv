@@ -2567,7 +2567,6 @@ Level {} added to building {}; new rooms go onto it	Ebene {} zu Gebäude {} hinz
 Level {} of building {}	Ebene {} von Gebäude {}	Niveau {} du bâtiment {}	Nivel {} del edificio {}
 Levels	Ebenen	Niveaux	Niveles
 Levels of a block	Etagen eines Blocks	Étages d’un bloc	Niveles de un bloque
-Library	Bibliothek	Bibliothèque	Biblioteca
 Library files changed by another program were applied ({}): {}	Von einem anderen Programm geänderte Bibliotheksdateien wurden übernommen ({}): {}	Des fichiers de bibliothèque modifiés par un autre programme ont été appliqués ({}) : {}	Se aplicaron archivos de biblioteca modificados por otro programa ({}): {}
 Light grey	Hellgrau	Gris clair	Gris claro
 Light grid	Helles Raster	Grille claire	Cuadrícula clara

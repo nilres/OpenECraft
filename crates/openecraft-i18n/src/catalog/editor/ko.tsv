@@ -1631,7 +1631,6 @@ Level of this kind of message	이 메시지 종류의 수준
 Level {} added to building {}; new rooms go onto it	건물 {1}에 층 {0}을(를) 추가했습니다. 새 실은 이 층에 놓입니다
 Level {} of building {}	건물 {1}의 {0}층
 Levels of a block	블록의 단
-Library	라이브러리
 Light grey	밝은 회색
 Light grid	밝은 그리드
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	조명 계산: 레벨의 방과 그 조명기구, 계산된 조도를 지도로 표시
