@@ -110,6 +110,7 @@ pub enum Cmd {
     CornerTool,
     CrossingTool,
     BridgeTool,
+    BreakPointTool,
     InterruptionPoint,
     PotentialPoint,
     DeviceBoxTool,
@@ -165,7 +166,10 @@ pub enum Cmd {
     ActiveLayer,
     Properties,
     RenameDevice,
+    ExchangeDeviceTags,
     RenameCable,
+    GenerateCables,
+    NumberCables,
     PartSelection,
     ShowInLayout,
     ShowIn3d,
@@ -271,6 +275,7 @@ pub enum Cmd {
     PropertiesPane,
     ReportsPane,
     MonitoredParts,
+    PagePreview,
     TablesPane,
     BillOfMaterials,
     FindPane,
@@ -278,6 +283,7 @@ pub enum Cmd {
     Potentials,
     ConnectionClasses,
     TerminalStrips,
+    NewDevice,
     NewTerminalStrip,
     Plugs,
     PlcOverview,
@@ -585,6 +591,7 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::CornerTool
             | Cmd::CrossingTool
             | Cmd::BridgeTool
+            | Cmd::BreakPointTool
             | Cmd::InterruptionPoint
             | Cmd::PotentialPoint
             | Cmd::DeviceBoxTool
@@ -889,6 +896,8 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second")),
     d(C::BridgeTool, "bridge", tr_const!("Bridge"), I::Bridge)
         .tip(tr_const!("Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first")),
+    d(C::BreakPointTool, "break_point", tr_const!("Break point"), I::BreakPoint)
+        .tip(tr_const!("Break point: automatic connections do not run across it; a connection drawn there is removed")),
     d(C::InterruptionPoint, "interruption_point", tr_const!("Interruption point"), I::Interruption),
     d(C::PotentialPoint, "potential_point", tr_const!("Potential"), I::Potential),
     d(C::DeviceBoxTool, "device_box", tr_const!("Device box"), I::DeviceBox)
@@ -967,6 +976,9 @@ pub static ALL: &[Def] = &[
     d(C::ActiveLayer, "active_layer", tr_const!("Layer"), I::Layer).menu(),
     d(C::Properties, "properties", tr_const!("Properties…"), I::Properties).keys("F2").tip(tr_const!("The properties of the selection in a window beside the page")),
     d(C::RenameDevice, "rename_device", tr_const!("Rename device…"), I::Device),
+    d(C::GenerateCables, "generate_cables", tr_const!("Generate cables…"), I::Cable),
+    d(C::ExchangeDeviceTags, "exchange_device_tags", tr_const!("Exchange device tags"), I::Device).tip(tr_const!("Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections")),
+    d(C::NumberCables, "number_cables", tr_const!("Number cables…"), I::Numbering),
     d(C::RenameCable, "rename_cable", tr_const!("Rename cable…"), I::CableDef),
     d(C::PartSelection, "part_selection", tr_const!("Part selection…"), I::Parts),
     d(C::GoTo, "go_to", tr_const!("Go to"), I::CrossRef).menu().tip(tr_const!("Every place of the selected device: its functions on the pages, its items in the panel layout")),
@@ -1136,6 +1148,9 @@ pub static ALL: &[Def] = &[
         .tool(ToolPane::MonitoredParts)
         .tip(tr_const!("The parts the project is meant to use, with how many of each are allowed, used and left")),
     d(C::ReportsPane, "reports", tr_const!("Reports"), I::Report).tool(ToolPane::Reports),
+    d(C::PagePreview, "page_preview", tr_const!("Page preview"), I::Eye)
+        .tool(ToolPane::PagePreview)
+        .tip(tr_const!("Small pictures of the pages selected in the Pages pane; a double click opens one")),
     d(C::TablesPane, "edit_in_table", tr_const!("Edit in table"), I::Table)
         .tool(ToolPane::Tables)
         .tip(tr_const!("Devices, connections and terminals: filter, fill, find and replace, CSV")),
@@ -1149,6 +1164,7 @@ pub static ALL: &[Def] = &[
         .tool(ToolPane::ConnectionClasses)
         .tip(tr_const!("Colour, cross-section and wire type that wires take by class, without joining their nets")),
     d(C::TerminalStrips, "terminal_strips", tr_const!("Terminal strips"), I::Terminal).tool(ToolPane::TerminalStrips),
+    d(C::NewDevice, "new_device", tr_const!("New device…"), I::Device).tip(tr_const!("Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later")),
     d(C::NewTerminalStrip, "new_terminal_strip", tr_const!("New terminal strip…"), I::Terminal).tip(tr_const!("A terminal strip without terminals: add spare terminals to it, or place terminals with its tag")),
     d(C::Plugs, "plugs", tr_const!("Plugs"), I::Plug).tool(ToolPane::Plugs),
     d(C::PlcOverview, "plc_overview", tr_const!("PLC overview"), I::Plc).tool(ToolPane::PlcOverview),
