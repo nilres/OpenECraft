@@ -444,6 +444,7 @@ Cable ends	Концы кабеля
 Cable from	Кабель от
 Cable markers	Маркировка кабелей
 Cable passage to {}	Кабельный проход к {}
+Cable {} made, connections on its cores: {}.	Кабель {} создан, соединений на его жилах: {}.
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Кабели и трубы прокладываются заново в фоновом режиме; до этого 3D-вид показывает их прежние трассы.
 Cables and tubes	Кабели и трубки
 Cables…	Кабели…
@@ -575,6 +576,7 @@ Click the corners of a machine or building, double-click to finish	Щёлкни�
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Щёлкайте по углам границы участка · по первому, двойной щелчок или Enter: замкнуть · Backspace: назад · Esc: стоп
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Щёлкайте по концам внутренних стен; каждый щелчок начинает следующую, концы у стены притягиваются к ней. Esc, Enter или двойной щелчок завершают цепочку, повторный Esc — инструмент.
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Щёлкните точки, через которые проходит кривая · двойной щелчок, {} или правый щелчок завершает сплайн · Esc для завершения
+Click the wires for the cores left: {}	Щёлкните провода для оставшихся жил: {}
 Click the wires one after the other: each takes the next free core of the cable	Щёлкайте провода один за другим: каждый получает следующую свободную жилу кабеля
 Click to add a node of the route network	Щёлкните, чтобы добавить узел сети трасс
 Click to add to the selected text.	Щёлкните, чтобы добавить к выбранному тексту.
@@ -1012,6 +1014,7 @@ Draw connections between facing connection points when symbols are placed or mov
 Draw inner walls	Рисовать внутренние стены
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Нарисовать границу участка на генплане: щёлкайте по углам, по первому или Enter, чтобы замкнуть; все здания должны оставаться внутри
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Нарисовать границу участка на генплане; все здания должны оставаться внутри неё
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Проведите линию определения кабеля {} через его провода; оставшиеся жилы затем размещаются по одной · Esc или правая кнопка — завершить
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Нарисуйте лист сами: графика для каждого листа и чертёж строки, повторяемый для каждой строки; тексты принимают столбцы как заполнители
 Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Проведите к Т-образному узлу его три провода или включите автосоединение и поставьте его напротив свободных точек подключения
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Проведите к углу его два провода или включите автосоединение и поставьте его напротив свободных точек подключения
@@ -4407,6 +4410,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Список труб / трубок
 🔎 Data portal	🔎 Портал данных
 🗄 Parts database	🗄 База данных изделий
-Cable {} made, connections on its cores: {}.	Кабель {} создан, соединений на его жилах: {}.
-Click the wires for the cores left: {}	Щёлкните провода для оставшихся жил: {}
-Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Проведите линию определения кабеля {} через его провода; оставшиеся жилы затем размещаются по одной · Esc или правая кнопка — завершить

@@ -445,6 +445,7 @@ Cable ends	Estremità del cavo
 Cable from	Cavo da
 Cable markers	Marcatori cavo
 Cable passage to {}	Passaggio cavi verso {}
+Cable {} made, connections on its cores: {}.	Cavo {} creato, collegamenti sui suoi conduttori: {}.
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Cavi e tubi vengono instradati di nuovo in background; fino ad allora la vista 3D mostra i percorsi precedenti.
 Cables and tubes	Cavi e tubi
 Cables…	Cavi…
@@ -576,6 +577,7 @@ Click the corners of a machine or building, double-click to finish	Fai clic sugl
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Clicca sui vertici del confine del lotto · clicca sul primo, doppio clic o Invio: chiudi · Backspace: indietro · Esc: termina
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Fai clic sulle estremità delle pareti interne; ogni clic inizia la successiva, le estremità vicine a una parete vi si agganciano. Esc, Invio o un doppio clic terminano la catena, di nuovo Esc lo strumento.
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Fare clic sui punti per cui passa la curva · doppio clic, {} o clic destro completa la spline · Esc per terminare
+Click the wires for the cores left: {}	Fare clic sui fili per i conduttori rimasti: {}
 Click the wires one after the other: each takes the next free core of the cable	Fare clic sui fili uno dopo l'altro: ciascuno riceve il conduttore libero successivo del cavo
 Click to add a node of the route network	Fai clic per aggiungere un nodo della rete dei percorsi cavi
 Click to add to the selected text.	Fai clic per aggiungere al testo selezionato.
@@ -1014,6 +1016,7 @@ Draw connections between facing connection points when symbols are placed or mov
 Draw inner walls	Disegna pareti interne
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Disegnare il confine del lotto nella planimetria: clicca sui vertici, sul primo o premi Invio per chiudere; tutti gli edifici devono restare all'interno
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Disegnare il confine del lotto nella planimetria; tutti gli edifici devono restare all'interno
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Tracciare la linea di definizione del cavo {} attraverso i suoi fili; i conduttori rimasti vengono posizionati dopo uno per uno · Esc o clic destro per terminare
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Disegna tu la pagina: grafica per ogni pagina e un disegno di riga ripetuto per ogni riga; i testi usano le colonne come segnaposto
 Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Disegna i tre conduttori del pezzo a T fino a esso, oppure attiva la connessione automatica e collocalo di fronte a punti di collegamento liberi
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Disegna i due conduttori dell'angolo fino a esso, oppure attiva la connessione automatica e collocalo di fronte a punti di collegamento liberi
@@ -4412,6 +4415,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista tubi / tubazioni
 🔎 Data portal	🔎 Data Portal
 🗄 Parts database	🗄 Database articoli
-Cable {} made, connections on its cores: {}.	Cavo {} creato, collegamenti sui suoi conduttori: {}.
-Click the wires for the cores left: {}	Fare clic sui fili per i conduttori rimasti: {}
-Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Tracciare la linea di definizione del cavo {} attraverso i suoi fili; i conduttori rimasti vengono posizionati dopo uno per uno · Esc o clic destro per terminare

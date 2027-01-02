@@ -1498,6 +1498,7 @@ Makes a function the main function of its device: its other symbols of a main fu
 Makes a harness without wires (assign_harness puts connections into it)	Luo johtosarjan ilman johtoja (assign_harness liittää siihen kytkennät)
 Makes a line (cable, conduit, hose …) a member of a harness: the connections its cores carry are wires of the harness; it leaves any other harness. Or takes it out	Liittää linjan (kaapeli, suojaputki, letku …) johtosarjan jäseneksi: sen johtimien kuljettamat kytkennät ovat johtosarjan johtoja; se poistuu mahdollisesta muusta johtosarjasta. Tai poistaa sen johtosarjasta
 Makes a macro with components and a configuration of the configurator: options become parameters, rules components, and their generated pages stay as they are and belong to the configuration. Refused with the reasons when a macro is missing or a rule would give something else. Lists the options with a new name (renamed), those that stay for the conditions of project options (kept_options), the pages and those the next run changes or deletes (outdated)	Muodostaa konfiguraattorista komponentteja sisältävän makron ja konfiguraation: vaihtoehdoista tulee parametreja, säännöistä komponentteja, ja niiden luodut sivut säilyvät ennallaan kuuluen konfiguraatioon. Estetään syineen, jos makro puuttuu tai sääntö tuottaisi muuta. Listaa uudelleennimetyt vaihtoehdot (renamed), projektivaihtoehtojen ehtoihin jäävät (kept_options), sivut ja seuraavassa ajossa muuttuvat tai poistuvat sivut (outdated)
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Luo osasta uuden kaapelin ja piirtää sen määritysviivan johtojen yli: ylitetyt liitännät saavat sopivat johtimet reassign_cores-sääntöjen mukaan, toisen kaapelin tai johtosarjan liitännät pitävät omansa. Sijoita jäljellä olevat johtimet komennolla place_cable_core
 Makes a pin view show exactly the connection points named: new ones are placed on its outline, the others are removed	Asettaa nastanäkymän näyttämään täsmälleen nimetyt liitäntäpisteet: uudet sijoitetaan sen ääriviivalle, muut poistetaan
 Makes a placement scheme the default of a symbol variant: new symbols of it get its properties (empty scheme: none)	Asettaa sijoituskaavion symbolivariantin oletukseksi: sen uudet symbolit saavat sen ominaisuudet (tyhjä kaavio: ei mikään)
 Makes a shared accessory list of the project or changes one: every part that uses the list gets the change; only the given settings change	Luo projektin jaetun lisävarusteluettelon tai muokkaa sitä: muutos koskee jokaista luetteloa käyttävää osaa; vain annetut asetukset muuttuvat
@@ -2813,6 +2814,7 @@ TT system: earth resistance RA of the exposed parts in Ω (0: not given)	TT-jär
 Tag new devices by the format (default off: letter & n)	Tunnista uudet laitteet muodon mukaan (oletuksena pois: letter & n)
 Tag of the container in the segment the object goes into	Segmentissä olevan säilön tunnus, johon objekti sijoitetaan
 Tag of the counterpart plug, e.g. -X11	Vastaliittimen laitetunnus, esim. -X11
+Tag of the new cable; the next free one without it	Uuden kaapelin tunnus; ilman sitä seuraava vapaa
 Tag of the planning object (empty: the segment)	Suunnitteluobjektin tunnus (tyhjä: segmentti)
 Tag of the terminal strip, e.g. -X1	Riviliitinriman tunnus, esim. -X1
 Tags of the devices that move it back	Sitä takaisin liikuttavien laitteiden tunnukset
@@ -2904,8 +2906,6 @@ The bars of a count need a pitch	Virtakiskoryhmä tarvitsee kiskovälin
 The block is not generated again and its pages keep the content they show now; false: they follow the report again	Lohkoa ei luoda uudelleen ja sen sivut säilyttävät nykyisen sisältönsä; false: ne seuraavat jälleen raporttia
 The boxes of the macro of this name	Tämännimisen makron laatikot
 The cabinet to take over from: its name, or its id from similar_enclosures	Kaappi, josta tiedot otetaan: sen nimi tai sen id komennosta similar_enclosures
-The cable definition line crosses no wire	Kaapelimäärittelyviiva ei leikkaa yhtään johdinta
-The cable definition line has no length	Kaapelimäärittelyviivalla ei ole pituutta
 The cable has an overall shield	Kaapelissa on kokonaissuojavaippa
 The cable tag	Kaapelitunnus
 The card holds the CPU of its station	Kortti sisältää asemansa CPU:n
@@ -3691,5 +3691,3 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {}: part {} is discontinued, successor {}	{}: osa {} on poistunut valikoimasta, seuraaja {}
 {}: the program to run is missing	{}: suoritettava ohjelma puuttuu
 {}: {} is none of 60, 75 and 90 °C	{}: {} ei ole mikään arvoista 60, 75 tai 90 °C
-Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Luo osasta uuden kaapelin ja piirtää sen määritysviivan johtojen yli: ylitetyt liitännät saavat sopivat johtimet reassign_cores-sääntöjen mukaan, toisen kaapelin tai johtosarjan liitännät pitävät omansa. Sijoita jäljellä olevat johtimet komennolla place_cable_core
-Tag of the new cable; the next free one without it	Uuden kaapelin tunnus; ilman sitä seuraava vapaa

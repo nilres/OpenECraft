@@ -825,6 +825,7 @@ Macro of the library (default: its only macro) or of the project; one the standa
 Macro that generates its schematic	Macro que gera seu esquema elétrico
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Fator de manutenção: a parcela da luz que resta com lâmpadas envelhecidas e superfícies sujas, acima de 0 até 1 (padrão 0,8)
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	Torna uma função a função principal do seu dispositivo: os outros símbolos de função principal dele passam a ser auxiliares
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Cria um novo cabo de um artigo e traça a sua linha de definição através de fios: as conexões cruzadas recebem os condutores adequados segundo as regras de reassign_cores, as de outro cabo ou chicote mantêm o que têm. Posicione os condutores restantes com place_cable_core
 Makes pages or page items content of a project option	Torna páginas ou itens de página conteúdo de uma opção de projeto
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Torna os fios nos pinos de um conector condutores de um cabo plano (flat): o pino n recebe o condutor n, como nos conectores IDC
 Manufacturer to prefer	Fabricante preferido
@@ -1541,6 +1542,7 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Símb
 T-connections: dot, large_dot or none	Junções em T: dot, large_dot ou none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Peça em T: direção da haste; ponte: lado de onde vem a conexão (left, right, up ou down)
 Tag new devices by the format (default off: letter & n)	Identificar novos dispositivos pelo formato (padrão desligado: letter & n)
+Tag of the new cable; the next free one without it	Identificador do novo cabo; sem ele, o próximo livre
 Tag of the terminal strip, e.g. -X1	Identificador da régua de bornes, por exemplo, -X1
 Tags of the devices that move it back	Identificadores dos dispositivos que o movem para trás
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Identificadores dos dispositivos que o movem para a frente enquanto estão ativados ou funcionam, separados por espaços; um motor que gira no sentido reverso o move para trás
@@ -1591,8 +1593,6 @@ The archive has no {}	O arquivo compactado não contém {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Os braços de um canto são uma direção vertical e uma horizontal, p. ex. down left, não {}
 The boxes of the macro of this name	As caixas da macro com este nome
 The cabinet to take over from: its name, or its id from similar_enclosures	O armário do qual se adota: o seu nome ou o seu id de similar_enclosures
-The cable definition line crosses no wire	A linha de definição de cabo não cruza nenhum fio
-The cable definition line has no length	A linha de definição de cabo não tem comprimento
 The cable has an overall shield	O cabo tem uma blindagem geral
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Os circuitos simulados: botões, relés, lâmpadas e motores com suas tensões e correntes, cenários com expectativas
 The classes may overlap (no collision)	As classes podem se sobrepor (sem colisão)
@@ -1994,5 +1994,3 @@ z of the foot of the rod in the floor plan of the building, mm	z do pé da haste
 {}: part {} is discontinued	{}: a peça {} foi descontinuada
 {}: part {} is discontinued, successor {}	{}: a peça {} foi descontinuada, sucessora {}
 {}: the program to run is missing	{}: o programa a executar está ausente
-Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Cria um novo cabo de um artigo e traça a sua linha de definição através de fios: as conexões cruzadas recebem os condutores adequados segundo as regras de reassign_cores, as de outro cabo ou chicote mantêm o que têm. Posicione os condutores restantes com place_cable_core
-Tag of the new cable; the next free one without it	Identificador do novo cabo; sem ele, o próximo livre

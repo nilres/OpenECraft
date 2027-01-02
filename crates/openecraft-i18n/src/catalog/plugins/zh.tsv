@@ -813,6 +813,7 @@ Macro of the library (default: its only macro) or of the project; one the standa
 Macro that generates its schematic	生成其原理图的宏
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	维护系数：灯具老化和表面脏污后剩余的光线占比，大于 0 至 1（默认 0.8）
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	将一个功能设为其设备的主功能：该设备的其他主功能符号变为辅助功能
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	用一个部件创建新电缆，并在导线上绘制其定义线：穿过的连接按 reassign_cores 的规则获得合适的线芯，属于其他电缆或线束的连接保持不变。剩余线芯用 place_cable_core 放置
 Makes pages or page items content of a project option	将页或页元素设为项目选项的内容
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	将插头引脚上的导线设为扁平电缆（排线）的芯线：引脚 n 对应芯线 n，与 IDC 连接器相同
 Manufacturer to prefer	优先制造商
@@ -1521,6 +1522,7 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	原�
 T-connections: dot, large_dot or none	T 形连接：dot、large_dot 或 none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T型节点：主干方向；桥接：连接进入的一侧（left、right、up 或 down）
 Tag new devices by the format (default off: letter & n)	按格式为新设备编标识（默认关闭：letter & n）
+Tag of the new cable; the next free one without it	新电缆的标识；不指定则使用下一个空闲标识
 Tag of the terminal strip, e.g. -X1	端子排的标识符，例如 -X1
 Tags of the devices that move it back	使其后退的设备的标识符
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	接通或工作时使其前进的设备的标识符，以空格分隔；反转的电机使其后退
@@ -1570,8 +1572,6 @@ The archive has no {}	存档中没有 {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	拐角的分支是一个垂直方向和一个水平方向，例如 down left，而不是 {}
 The boxes of the macro of this name	具有此名称的宏的边框
 The cabinet to take over from: its name, or its id from similar_enclosures	要从中接受的机柜：其名称，或 similar_enclosures 给出的 id
-The cable definition line crosses no wire	电缆定义线未穿过任何导线
-The cable definition line has no length	电缆定义线没有长度
 The cable has an overall shield	电缆有总屏蔽
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	电路仿真：按钮、继电器、指示灯和电机及其电压和电流，带预期的场景
 The classes may overlap (no collision)	这些类别允许重叠（无碰撞）
@@ -1967,5 +1967,3 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {}: part {} is discontinued	{}：部件 {} 已停产
 {}: part {} is discontinued, successor {}	{}：部件 {} 已停产，后续产品 {}
 {}: the program to run is missing	{}：缺少要运行的程序
-Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	用一个部件创建新电缆，并在导线上绘制其定义线：穿过的连接按 reassign_cores 的规则获得合适的线芯，属于其他电缆或线束的连接保持不变。剩余线芯用 place_cable_core 放置
-Tag of the new cable; the next free one without it	新电缆的标识；不指定则使用下一个空闲标识

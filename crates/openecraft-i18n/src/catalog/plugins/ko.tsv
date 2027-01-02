@@ -813,6 +813,7 @@ Macro of the library (default: its only macro) or of the project; one the standa
 Macro that generates its schematic	회로도를 생성하는 매크로
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	보수율: 노후한 램프와 더러워진 표면에서 남는 빛의 비율, 0 초과 1 이하 (기본값 0.8)
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	기능을 해당 장치의 주 기능으로 만듭니다. 장치의 다른 주 기능 심볼은 보조 기능이 됩니다
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	부품으로 새 케이블을 만들고 전선을 가로질러 정의선을 그립니다. 교차한 연결은 reassign_cores 규칙에 따라 맞는 심선을 받고, 다른 케이블이나 하네스의 연결은 그대로 유지됩니다. 남은 심선은 place_cable_core로 배치합니다
 Makes pages or page items content of a project option	페이지 또는 페이지 항목을 프로젝트 옵션의 내용으로 지정합니다
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	플러그 핀의 전선을 리본 케이블의 심선으로 만듭니다: IDC 커넥터처럼 핀 n에 심선 n
 Manufacturer to prefer	선호 제조업체
@@ -1521,6 +1522,7 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	회�
 T-connections: dot, large_dot or none	T 연결: dot, large_dot 또는 none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T분기점: 줄기의 방향. 브리지: 연결이 들어오는 쪽 (left, right, up 또는 down)
 Tag new devices by the format (default off: letter & n)	새 장치에 형식으로 태그 지정(기본값 끔: letter & n)
+Tag of the new cable; the next free one without it	새 케이블의 태그. 지정하지 않으면 다음 빈 태그
 Tag of the terminal strip, e.g. -X1	단자대의 태그(예: -X1)
 Tags of the devices that move it back	후진시키는 장치의 태그
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	켜져 있거나 동작하는 동안 전진시키는 장치의 태그(공백으로 구분). 역회전하는 모터는 후진시킵니다
@@ -1570,8 +1572,6 @@ The archive has no {}	아카이브에 {}이(가) 없습니다
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	모서리의 가지은 세로 방향 하나와 가로 방향 하나입니다, 예: down left. {}은(는) 아닙니다
 The boxes of the macro of this name	이 이름의 매크로 박스
 The cabinet to take over from: its name, or its id from similar_enclosures	적용할 원본 외함: 이름 또는 similar_enclosures의 id
-The cable definition line crosses no wire	케이블 정의 선이 어떤 전선과도 교차하지 않습니다
-The cable definition line has no length	케이블 정의 선의 길이가 없습니다
 The cable has an overall shield	케이블에 전체 차폐가 있음
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	회로 시뮬레이션: 푸시 버튼, 릴레이, 램프 및 모터와 그 전압·전류, 예상 결과가 있는 시나리오
 The classes may overlap (no collision)	클래스가 겹칠 수 있음(충돌 아님)
@@ -1967,5 +1967,3 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {}: part {} is discontinued	{}: 부품 {}이(가) 단종되었습니다
 {}: part {} is discontinued, successor {}	{}: 부품 {}이(가) 단종되었습니다. 후속 제품 {}
 {}: the program to run is missing	{}: 실행할 프로그램이 없습니다
-Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	부품으로 새 케이블을 만들고 전선을 가로질러 정의선을 그립니다. 교차한 연결은 reassign_cores 규칙에 따라 맞는 심선을 받고, 다른 케이블이나 하네스의 연결은 그대로 유지됩니다. 남은 심선은 place_cable_core로 배치합니다
-Tag of the new cable; the next free one without it	새 케이블의 태그. 지정하지 않으면 다음 빈 태그

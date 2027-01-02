@@ -963,6 +963,8 @@ Text height in mm	Teksthoogte in mm
 Text to find	Te zoeken tekst
 Texts	Teksten
 The PLC plugin is switched off	De PLC-plugin is uitgeschakeld
+The cable definition line crosses no wire	De kabeldefinitielijn kruist geen draad
+The cable definition line has no length	De kabeldefinitielijn heeft geen lengte
 The change could not be made an undo step and was not made	De wijziging kon geen stap voor ongedaan maken worden en is niet uitgevoerd
 The changes are listed as files only: {}	De wijzigingen worden alleen als bestanden vermeld: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	De opdrachten in hun volgorde: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]

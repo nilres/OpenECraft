@@ -824,6 +824,7 @@ Macro of the library (default: its only macro) or of the project; one the standa
 Macro that generates its schematic	A kapcsolási rajzát generáló makró
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Karbantartási tényező: a fény azon hányada, amely elöregedett lámpákkal és szennyezett felületekkel megmarad, 0 fölött 1-ig (alapérték 0,8)
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	Egy funkciót a készüléke főfunkciójává tesz: a készülék többi főfunkció-szimbóluma segédfunkcióvá válik
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Új kábelt hoz létre egy cikkből, és definíciós vonalát a vezetékeken keresztül húzza meg: a keresztezett kapcsolatok a reassign_cores szabályai szerint megfelelő ereket kapnak, a más kábelhez vagy kábelköteghez tartozók megtartják a sajátjukat. A megmaradt ereket a place_cable_core paranccsal helyezze el
 Makes pages or page items content of a project option	Oldalakat vagy oldalelemeket egy projektopció tartalmává tesz
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	A csatlakozó lábain lévő vezetékeket szalagkábel ereivé teszi: az n. láb az n. eret kapja, mint az IDC csatlakozóknál
 Manufacturer to prefer	Előnyben részesített gyártó
@@ -1540,6 +1541,7 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Szimb
 T-connections: dot, large_dot or none	T-csatlakozások: dot, large_dot vagy none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-elem: a szár iránya; híd: az oldal, ahonnan a kapcsolat érkezik (left, right, up vagy down)
 Tag new devices by the format (default off: letter & n)	Új eszközök jelölése a formátum szerint (alapértelmezés ki: letter & n)
+Tag of the new cable; the next free one without it	Az új kábel jele; nélküle a következő szabad
 Tag of the terminal strip, e.g. -X1	A sorkapocsléc azonosítója, pl. -X1
 Tags of the devices that move it back	Az azt visszafelé mozgató készülékek azonosítói
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Azoknak a készülékeknek az azonosítói, amelyek előre mozgatják, amíg be vannak kapcsolva vagy üzemelnek, szóközzel elválasztva; a hátrafelé forgó motor visszafelé mozgatja
@@ -1590,8 +1592,6 @@ The archive has no {}	Az archívumban nincs {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	A sarok karjai egy függőleges és egy vízszintes irány, pl. down left, nem {}
 The boxes of the macro of this name	Az ilyen nevű makró dobozai
 The cabinet to take over from: its name, or its id from similar_enclosures	A szekrény, amelyből az átvétel történik: a neve vagy a similar_enclosures szerinti id
-The cable definition line crosses no wire	A kábeldefiníciós vonal nem keresztez vezetéket
-The cable definition line has no length	A kábeldefiníciós vonalnak nincs hossza
 The cable has an overall shield	A kábel teljes árnyékolással rendelkezik
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Az áramkörök szimulálva: nyomógombok, relék, jelzőlámpák és motorok feszültségeikkel és áramaikkal, forgatókönyvek elvárásokkal
 The classes may overlap (no collision)	Az osztályok átfedhetik egymást (nincs ütközés)
@@ -1993,5 +1993,3 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {}: part {} is discontinued	{}: a(z) {} alkatrész megszűnt
 {}: part {} is discontinued, successor {}	{}: a(z) {} alkatrész megszűnt, utódja: {}
 {}: the program to run is missing	{}: hiányzik a futtatandó program
-Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Új kábelt hoz létre egy cikkből, és definíciós vonalát a vezetékeken keresztül húzza meg: a keresztezett kapcsolatok a reassign_cores szabályai szerint megfelelő ereket kapnak, a más kábelhez vagy kábelköteghez tartozók megtartják a sajátjukat. A megmaradt ereket a place_cable_core paranccsal helyezze el
-Tag of the new cable; the next free one without it	Az új kábel jele; nélküle a következő szabad

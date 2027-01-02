@@ -824,6 +824,7 @@ Macro of the library (default: its only macro) or of the project; one the standa
 Macro that generates its schematic	Макрос, создающий его схему
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Коэффициент эксплуатации: доля света, остающаяся при состарившихся лампах и загрязнённых поверхностях, больше 0 до 1 (по умолчанию 0.8)
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	Делает функцию главной функцией её устройства: другие его символы главной функции становятся вспомогательными
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Создаёт новый кабель по изделию и проводит его линию определения через провода: пересечённые соединения получают подходящие жилы по правилам reassign_cores, соединения другого кабеля или жгута сохраняют то, что имеют. Оставшиеся жилы разместите с помощью place_cable_core
 Makes pages or page items content of a project option	Делает листы или элементы листов содержимым опции проекта
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Делает провода на контактах разъёма жилами плоского кабеля (шлейфа): контакт n получает жилу n, как у разъёмов IDC
 Manufacturer to prefer	Предпочитаемый производитель
@@ -1540,6 +1541,7 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Си�
 T-connections: dot, large_dot or none	T-соединения: dot, large_dot или none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Т-образный узел: направление ножки; мост: сторона, с которой приходит соединение (left, right, up или down)
 Tag new devices by the format (default off: letter & n)	Обозначать новые устройства по формату (по умолчанию выключено: letter & n)
+Tag of the new cable; the next free one without it	Обозначение нового кабеля; без него — следующее свободное
 Tag of the terminal strip, e.g. -X1	Обозначение клеммной колодки, например -X1
 Tags of the devices that move it back	Обозначения устройств, которые двигают его назад
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Обозначения устройств, которые двигают его вперёд, пока они включены или работают, через пробел; двигатель, вращающийся в обратном направлении, двигает его назад
@@ -1590,8 +1592,6 @@ The archive has no {}	В архиве нет {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Плечи угла – одно вертикальное и одно горизонтальное направление, например down left, а не {}
 The boxes of the macro of this name	Рамки макроса с этим именем
 The cabinet to take over from: its name, or its id from similar_enclosures	Шкаф, у которого перенимают: его имя или его id из similar_enclosures
-The cable definition line crosses no wire	Линия определения кабеля не пересекает ни одного провода
-The cable definition line has no length	Линия определения кабеля не имеет длины
 The cable has an overall shield	У кабеля общий экран
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Симуляция цепей: кнопки, реле, лампы и двигатели с их напряжениями и токами, сценарии с ожиданиями
 The classes may overlap (no collision)	Классы могут перекрываться (нет коллизии)
@@ -1993,5 +1993,3 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {}: part {} is discontinued	{}: изделие {} снято с производства
 {}: part {} is discontinued, successor {}	{}: изделие {} снято с производства, преемник {}
 {}: the program to run is missing	{}: отсутствует запускаемая программа
-Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Создаёт новый кабель по изделию и проводит его линию определения через провода: пересечённые соединения получают подходящие жилы по правилам reassign_cores, соединения другого кабеля или жгута сохраняют то, что имеют. Оставшиеся жилы разместите с помощью place_cable_core
-Tag of the new cable; the next free one without it	Обозначение нового кабеля; без него — следующее свободное

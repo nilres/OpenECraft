@@ -445,6 +445,7 @@ Cable ends	Kabeleinden
 Cable from	Kabel van
 Cable markers	Kabelmarkeringen
 Cable passage to {}	Kabeldoorvoer naar {}
+Cable {} made, connections on its cores: {}.	Kabel {} gemaakt, verbindingen op zijn aders: {}.
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kabels en leidingen worden op de achtergrond opnieuw gerouteerd; tot dan toont de 3D-weergave hun eerdere routes.
 Cables and tubes	Kabels en slangen
 Cables…	Kabels…
@@ -576,6 +577,7 @@ Click the corners of a machine or building, double-click to finish	Klik op de ho
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Klik op de hoeken van de perceelgrens · klik op de eerste, dubbelklik of Enter: sluiten · Backspace: terug · Esc: stoppen
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Klik op de uiteinden van de binnenwanden; elke klik begint de volgende, uiteinden bij een wand klikken daarop vast. Esc, Enter of een dubbelklik beëindigt de reeks, nogmaals Esc het gereedschap.
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Klik op de punten waar de kromme door loopt · dubbelklik, {} of rechtsklik voltooit de spline · Esc om te stoppen
+Click the wires for the cores left: {}	Klik op de draden voor de overgebleven aders: {}
 Click the wires one after the other: each takes the next free core of the cable	Klik de draden na elkaar aan: elk krijgt de volgende vrije ader van de kabel
 Click to add a node of the route network	Klik om een knooppunt van het tracénetwerk toe te voegen
 Click to add to the selected text.	Klik om aan de geselecteerde tekst toe te voegen.
@@ -1014,6 +1016,7 @@ Draw connections between facing connection points when symbols are placed or mov
 Draw inner walls	Binnenwanden tekenen
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	De perceelgrens in de situatietekening tekenen: klik op de hoeken, op de eerste of druk op Enter om te sluiten; alle gebouwen moeten erbinnen blijven
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	De perceelgrens in de situatietekening tekenen; alle gebouwen moeten erbinnen blijven
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Trek de definitielijn van kabel {} over zijn draden; de overgebleven aders worden daarna één voor één geplaatst · Esc of rechtsklik om te stoppen
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Teken de pagina zelf: grafiek voor elke pagina en een rijtekening die voor elke rij wordt herhaald; teksten gebruiken de kolommen als tijdelijke aanduidingen
 Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Teken de drie draden van het T-stuk ernaartoe, of zet Auto-connect aan en plaats het tegenover vrije aansluitpunten
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Teken de twee draden van de hoek ernaartoe, of zet Auto-connect aan en plaats hem tegenover vrije aansluitpunten
@@ -4412,6 +4415,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Buis- / leidinglijst
 🔎 Data portal	🔎 Dataportaal
 🗄 Parts database	🗄 Artikeldatabase
-Cable {} made, connections on its cores: {}.	Kabel {} gemaakt, verbindingen op zijn aders: {}.
-Click the wires for the cores left: {}	Klik op de draden voor de overgebleven aders: {}
-Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Trek de definitielijn van kabel {} over zijn draden; de overgebleven aders worden daarna één voor één geplaatst · Esc of rechtsklik om te stoppen

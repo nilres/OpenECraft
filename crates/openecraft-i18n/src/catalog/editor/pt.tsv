@@ -444,6 +444,7 @@ Cable ends	Pontas do cabo
 Cable from	Cabo de
 Cable markers	Marcadores de cabo
 Cable passage to {}	Passagem de cabos para {}
+Cable {} made, connections on its cores: {}.	Cabo {} criado, conexões nos seus condutores: {}.
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Cabos e tubos são roteados novamente em segundo plano; até lá a vista 3D mostra as rotas anteriores.
 Cables and tubes	Cabos e tubos
 Cables…	Cabos…
@@ -575,6 +576,7 @@ Click the corners of a machine or building, double-click to finish	Clique nos ca
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Clique nos vértices do limite do terreno · clique no primeiro, clique duplo ou Enter: fechar · Backspace: voltar · Esc: parar
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Clique nas extremidades das paredes internas; cada clique inicia a próxima, extremidades perto de uma parede se encaixam nela. Esc, Enter ou um clique duplo terminam a cadeia, Esc de novo a ferramenta.
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Clique nos pontos por onde a curva passa · clique duplo, {} ou clique direito conclui a spline · Esc para terminar
+Click the wires for the cores left: {}	Clique nos fios para os condutores restantes: {}
 Click the wires one after the other: each takes the next free core of the cable	Clique nos fios um após o outro: cada um recebe o próximo condutor livre do cabo
 Click to add a node of the route network	Clique para adicionar um nó da rede de rotas
 Click to add to the selected text.	Clique para adicionar ao texto selecionado.
@@ -1013,6 +1015,7 @@ Draw connections between facing connection points when symbols are placed or mov
 Draw inner walls	Desenhar paredes internas
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Desenhar o limite do terreno na planta de situação: clique nos vértices, no primeiro ou pressione Enter para fechar; todos os edifícios devem ficar dentro
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Desenhar o limite do terreno na planta de situação; todos os edifícios devem ficar dentro dele
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Trace a linha de definição do cabo {} através dos seus fios; os condutores restantes são posicionados depois um a um · Esc ou clique direito para terminar
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Desenhe a página você mesmo: gráficos para cada página e um desenho de linha repetido para cada linha; os textos usam as colunas como espaços reservados
 Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Desenhe os três fios da peça em T até ela, ou ative a autoconexão e coloque-a voltada para pontos de conexão livres
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Desenhe os dois fios do canto até ele, ou ative a autoconexão e coloque-o voltado para pontos de conexão livres
@@ -4408,6 +4411,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista de tubos / tubulações
 🔎 Data portal	🔎 Portal de dados
 🗄 Parts database	🗄 Banco de dados de peças
-Cable {} made, connections on its cores: {}.	Cabo {} criado, conexões nos seus condutores: {}.
-Click the wires for the cores left: {}	Clique nos fios para os condutores restantes: {}
-Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Trace a linha de definição do cabo {} através dos seus fios; os condutores restantes são posicionados depois um a um · Esc ou clique direito para terminar

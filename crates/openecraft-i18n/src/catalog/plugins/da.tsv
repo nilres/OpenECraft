@@ -825,6 +825,7 @@ Macro of the library (default: its only macro) or of the project; one the standa
 Macro that generates its schematic	Makro, der genererer dens diagram
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Vedligeholdelsesfaktor: den andel af lyset, der er tilbage med ældede lamper og snavsede flader, over 0 op til 1 (standard 0.8)
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	Gør en funktion til hovedfunktion for sin enhed: enhedens andre symboler for en hovedfunktion bliver hjælpefunktioner
+Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Opretter et nyt kabel af en artikel og trækker dets definitionslinje over ledninger: de krydsede forbindelser får de ledere, der passer efter reglerne for reassign_cores, dem i et andet kabel eller ledningsnet beholder, hvad de har. Placer de resterende ledere med place_cable_core
 Makes pages or page items content of a project option	Gør sider eller sideelementer til indhold i en projektoption
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Gør lederne ved et stiks ben til ledere i et fladkabel: ben n får leder n, som på IDC-stik
 Manufacturer to prefer	Foretrukken producent
@@ -1541,6 +1542,7 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Symbo
 T-connections: dot, large_dot or none	T-forbindelser: dot, large_dot eller none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-stykke: stammens retning; bro: siden forbindelsen kommer fra (left, right, up eller down)
 Tag new devices by the format (default off: letter & n)	Betegn nye enheder efter formatet (standard fra: letter & n)
+Tag of the new cable; the next free one without it	Betegnelse for det nye kabel; uden den det næste ledige
 Tag of the terminal strip, e.g. -X1	Klemrækkens betegnelse, f.eks. -X1
 Tags of the devices that move it back	Mærkninger for de enheder, der bevæger den tilbage
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Mærkninger for de enheder, der bevæger den fremad, mens de er til eller i drift, adskilt af mellemrum; en motor, der drejer baglæns, bevæger den tilbage
@@ -1591,8 +1593,6 @@ The archive has no {}	Arkivet har ingen {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Et hjørnes arme er en lodret og en vandret retning, f.eks. down left, ikke {}
 The boxes of the macro of this name	Boksene for makroen med dette navn
 The cabinet to take over from: its name, or its id from similar_enclosures	Skabet, der overtages fra: dets navn eller dets id fra similar_enclosures
-The cable definition line crosses no wire	Kabeldefinitionslinjen krydser ingen ledning
-The cable definition line has no length	Kabeldefinitionslinjen har ingen længde
 The cable has an overall shield	Kablet har en samlet skærm
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Kredsløbene simuleret: trykknapper, relæer, lamper og motorer med deres spændinger og strømme, scenarier med forventninger
 The classes may overlap (no collision)	Klasserne må overlappe (ingen kollision)
@@ -1994,5 +1994,3 @@ z of the foot of the rod in the floor plan of the building, mm	z for stangens fo
 {}: part {} is discontinued	{}: artikel {} er udgået
 {}: part {} is discontinued, successor {}	{}: artikel {} er udgået, efterfølger {}
 {}: the program to run is missing	{}: programmet, der skal køres, mangler
-Makes a new cable of a part and draws its definition line across wires: the connections it crosses get the cores that fit by the rules of reassign_cores, those of another cable or a harness keep what they have. Place the cores left with place_cable_core	Opretter et nyt kabel af en artikel og trækker dets definitionslinje over ledninger: de krydsede forbindelser får de ledere, der passer efter reglerne for reassign_cores, dem i et andet kabel eller ledningsnet beholder, hvad de har. Placer de resterende ledere med place_cable_core
-Tag of the new cable; the next free one without it	Betegnelse for det nye kabel; uden den det næste ledige

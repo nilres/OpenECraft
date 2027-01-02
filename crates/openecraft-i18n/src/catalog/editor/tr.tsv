@@ -461,6 +461,7 @@ Cable ends	Kablo uçları
 Cable from	Kablo kaynağı
 Cable markers	Kablo işaretleri
 Cable passage to {}	{} ile kablo geçişi
+Cable {} made, connections on its cores: {}.	{} kablosu oluşturuldu, damarlarındaki bağlantılar: {}.
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kablolar ve borular arka planda yeniden yönlendiriliyor; o zamana kadar 3D görünüm önceki güzergâhlarını gösterir.
 Cables and tubes	Kablolar ve tüpler
 Cables…	Kablolar…
@@ -592,6 +593,7 @@ Click the corners of a machine or building, double-click to finish	Bir makinenin
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Arsa sınırının köşelerine tıklayın · ilkine tıklama, çift tıklama veya Enter: kapat · Geri: geri al · Esc: dur
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	İç duvarların uçlarına tıklayın; her tıklama bir sonrakini başlatır, duvara yakın uçlar duvara yapışır. Esc, Enter veya çift tıklama zinciri, ikinci Esc aracı bitirir.
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Eğrinin geçtiği noktalara tıklayın · çift tıklama, {} veya sağ tıklama spline'ı bitirir · Esc ile çıkın
+Click the wires for the cores left: {}	Kalan damarlar için tellere tıklayın: {}
 Click the wires one after the other: each takes the next free core of the cable	Tellere art arda tıklayın: her biri kablonun sonraki boş damarını alır
 Click to add a node of the route network	Güzergâh ağına düğüm eklemek için tıklayın
 Click to add to the selected text.	Seçili metne eklemek için tıklayın.
@@ -1054,6 +1056,7 @@ Draw connections between facing connection points when symbols are placed or mov
 Draw inner walls	İç duvar çiz
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Arsa sınırını vaziyet planında çizin: köşelere tıklayın, kapatmak için ilkine tıklayın veya Enter'a basın; tüm binalar içinde kalmalıdır
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Arsa sınırını vaziyet planında çizin; tüm binalar içinde kalmalıdır
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	{} kablosunun tanım çizgisini tellerinin üzerinden çizin; kalan damarlar ardından tek tek yerleştirilir · Bitirmek için Esc veya sağ tıklama
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Sayfayı kendiniz çizin: her sayfa için grafikler ve her satır için tekrarlanan bir satır çizimi; metinler sütunları yer tutucu olarak alır
 Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	T parçasının üç telini ona çizin ya da otomatik bağlamayı açıp onu boş bağlantı noktalarına bakacak şekilde yerleştirin
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Köşenin iki telini ona çizin ya da otomatik bağlamayı açıp onu boş bağlantı noktalarına bakacak şekilde yerleştirin
@@ -4548,6 +4551,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Tüp / boru listesi
 🔎 Data portal	🔎 Veri portalı
 🗄 Parts database	🗄 Parça veritabanı
-Cable {} made, connections on its cores: {}.	{} kablosu oluşturuldu, damarlarındaki bağlantılar: {}.
-Click the wires for the cores left: {}	Kalan damarlar için tellere tıklayın: {}
-Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	{} kablosunun tanım çizgisini tellerinin üzerinden çizin; kalan damarlar ardından tek tek yerleştirilir · Bitirmek için Esc veya sağ tıklama

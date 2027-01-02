@@ -952,6 +952,8 @@ Text height in mm	テキストの高さ (mm)
 Text to find	検索するテキスト
 Texts	テキスト
 The PLC plugin is switched off	PLCのプラグインがオフになっています
+The cable definition line crosses no wire	ケーブル定義線がどの電線とも交差していません
+The cable definition line has no length	ケーブル定義線に長さがありません
 The change could not be made an undo step and was not made	この変更は元に戻すステップにできなかったため、実行されませんでした
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	順番に並べたコマンド: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The doors shown closed (otherwise they are left out and the inside shows)	扉を閉じた状態で表示（そうでない場合は省略され内部が見えます）

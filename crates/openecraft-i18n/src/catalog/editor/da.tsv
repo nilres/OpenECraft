@@ -445,6 +445,7 @@ Cable ends	Kabelender
 Cable from	Kabel fra
 Cable markers	Kabelmærkater
 Cable passage to {}	Kabelgennemføring til {}
+Cable {} made, connections on its cores: {}.	Kabel {} oprettet, forbindelser på dets ledere: {}.
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kabler og rør føres igen i baggrunden; indtil da viser 3D-visningen deres tidligere føringer.
 Cables and tubes	Kabler og slanger
 Cables…	Kabler…
@@ -576,6 +577,7 @@ Click the corners of a machine or building, double-click to finish	Klik på hjø
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Klik på grundgrænsens hjørner · klik på det første, dobbeltklik eller Enter: luk · Tilbage: fortryd · Esc: stop
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Klik på indervæggenes ender; hvert klik starter den næste, ender nær en væg fastgøres til den. Esc, Enter eller dobbeltklik afslutter kæden, Esc igen værktøjet.
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Klik på punkterne, kurven går gennem · dobbeltklik, {} eller højreklik afslutter splinen · Esc afslutter
+Click the wires for the cores left: {}	Klik på ledningerne for de resterende ledere: {}
 Click the wires one after the other: each takes the next free core of the cable	Klik på ledningerne én efter én: hver får kablets næste frie leder
 Click to add a node of the route network	Klik for at tilføje en knude i føringsnettet
 Click to add to the selected text.	Klik for at føje til den markerede tekst.
@@ -1014,6 +1016,7 @@ Draw connections between facing connection points when symbols are placed or mov
 Draw inner walls	Tegn indervægge
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Tegn grundgrænsen i situationsplanen: klik på hjørnerne, på det første eller tryk Enter for at lukke; alle bygninger skal ligge inden for
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Tegn grundgrænsen i situationsplanen; alle bygninger skal ligge inden for den
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Træk definitionslinjen for kabel {} over dets ledninger; de resterende ledere placeres derefter én ad gangen · Esc eller højreklik afslutter
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Tegn selv siden: grafik til hver side og en rækketegning, der gentages for hver række; tekster bruger kolonnerne som pladsholdere
 Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Tegn T-stykkets tre ledere til det, eller slå automatisk forbindelse til og placer det over for frie tilslutningspunkter
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Tegn hjørnets to ledere til det, eller slå automatisk forbindelse til og placer det over for frie tilslutningspunkter
@@ -4412,6 +4415,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Rør- / slangeliste
 🔎 Data portal	🔎 Dataportal
 🗄 Parts database	🗄 Artikeldatabase
-Cable {} made, connections on its cores: {}.	Kabel {} oprettet, forbindelser på dets ledere: {}.
-Click the wires for the cores left: {}	Klik på ledningerne for de resterende ledere: {}
-Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Træk definitionslinjen for kabel {} over dets ledninger; de resterende ledere placeres derefter én ad gangen · Esc eller højreklik afslutter

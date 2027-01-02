@@ -652,6 +652,7 @@ Cable ends	Kaapelin päät
 Cable from	Kaapeli kohteesta
 Cable markers	Kaapelimerkit
 Cable passage to {}	Kaapelin läpivientiaukko kohteeseen {}
+Cable {} made, connections on its cores: {}.	Kaapeli {} luotu, liitäntöjä sen johtimissa: {}.
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kaapelit ja putket reititetään uudelleen taustalla; siihen asti 3D-näkymä näyttää niiden aiemmat reitit.
 Cables and tubes	Kaapelit ja putket
 Cables, tubes and pipes are routed through it from one building to the other	Kaapelit, letkut ja putket reititetään sen kautta rakennuksesta toiseen
@@ -879,6 +880,7 @@ Click the route it is laid beside: it goes along when that one changes	Napsauta 
 Click the two points to measure, then the position of the dimension line · Esc or right click to finish	Napsauta kaksi mitattavaa pistettä ja sitten mittaviivan sijainti · Esc tai oikea napsautus lopettaa
 Click the wire, cable or tube it is to lie under	Napsauta johtoa, kaapelia tai putkea, jonka alle sen on määrä jäädä
 Click the wire, cable or tube it is to lie under in the cable duct · Esc: stop	Napsauta johtoa, kaapelia tai putkea, jonka alle sen on määrä jäädä johtokourussa · Esc: lopeta
+Click the wires for the cores left: {}	Napsauta johtoja jäljellä oleville johtimille: {}
 Click the wires one after the other: each takes the next free core of the cable	Napsauta johtoja yksi toisensa jälkeen: kukin saa kaapelin seuraavan vapaan johtimen
 Click to add a node of the route network	Lisää reittiverkon solmu napsauttamalla
 Click to add to the selected text.	Napsauta lisätäksesi valittuun tekstiin.
@@ -1500,6 +1502,7 @@ Draw connections between facing connection points when symbols are placed or mov
 Draw inner walls	Piirrä väliseinät
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Piirrä tontin raja asemapiirrokseen: napsauta kulmia, ensimmäistä tai paina Enter sulkeaksesi; kaikkien rakennusten on oltava sisäpuolella
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Piirrä tontin raja asemapiirrokseen; kaikkien rakennusten on oltava sen sisällä
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Piirrä kaapelin {} määritysviiva sen johtojen yli; jäljellä olevat johtimet sijoitetaan sen jälkeen yksitellen · Esc tai hiiren oikea painike lopettaa
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Piirrä sivu itse: grafiikka jokaiselle sivulle ja rivipiirros, joka toistetaan jokaiselle riville; tekstit käyttävät sarakkeita paikkamerkkeinä
 Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Piirrä T-haaran kolme johdinta siihen tai kytke automaattinen kytkentä päälle ja sijoita se vapaita liitäntäpisteitä vastapäätä
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Piirrä kulman kaksi johdinta siihen tai kytke automaattinen kytkentä päälle ja sijoita se vapaita liitäntäpisteitä vastapäätä
@@ -6344,6 +6347,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Putki- / putkistoluettelo
 🔎 Data portal	🔎 Dataportaali
 🗄 Parts database	🗄 Osatietokanta
-Cable {} made, connections on its cores: {}.	Kaapeli {} luotu, liitäntöjä sen johtimissa: {}.
-Click the wires for the cores left: {}	Napsauta johtoja jäljellä oleville johtimille: {}
-Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Piirrä kaapelin {} määritysviiva sen johtojen yli; jäljellä olevat johtimet sijoitetaan sen jälkeen yksitellen · Esc tai hiiren oikea painike lopettaa

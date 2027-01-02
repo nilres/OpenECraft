@@ -445,6 +445,7 @@ Cable ends	Końce kabla
 Cable from	Kabel od
 Cable markers	Oznaczniki kabli
 Cable passage to {}	Przepust kablowy do {}
+Cable {} made, connections on its cores: {}.	Utworzono kabel {}, połączenia na jego żyłach: {}.
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kable i rury są prowadzone ponownie w tle; do tego czasu widok 3D pokazuje ich wcześniejsze trasy.
 Cables and tubes	Kable i węże
 Cables…	Kable…
@@ -576,6 +577,7 @@ Click the corners of a machine or building, double-click to finish	Kliknij naro�
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Kliknij narożniki granicy działki · kliknij pierwszy, kliknij dwukrotnie lub Enter: zamknij · Backspace: cofnij · Esc: zakończ
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Kliknij końce ścian wewnętrznych; każde kliknięcie zaczyna następną, końce blisko ściany przyciągają się do niej. Esc, Enter lub dwuklik kończy łańcuch, ponowne Esc narzędzie.
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Kliknij punkty, przez które przechodzi krzywa · dwuklik, {} lub prawy przycisk kończy splajn · Esc kończy
+Click the wires for the cores left: {}	Kliknij przewody dla pozostałych żył: {}
 Click the wires one after the other: each takes the next free core of the cable	Klikaj przewody jeden po drugim: każdy otrzymuje następną wolną żyłę kabla
 Click to add a node of the route network	Kliknij, aby dodać węzeł sieci tras
 Click to add to the selected text.	Kliknij, aby dodać do zaznaczonego tekstu.
@@ -1014,6 +1016,7 @@ Draw connections between facing connection points when symbols are placed or mov
 Draw inner walls	Rysuj ściany wewnętrzne
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	Narysuj granicę działki na planie sytuacyjnym: kliknij narożniki, pierwszy lub Enter, aby zamknąć; wszystkie budynki muszą pozostać w jej obrębie
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	Narysuj granicę działki na planie sytuacyjnym; wszystkie budynki muszą pozostać w jej obrębie
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Poprowadź linię definicji kabla {} przez jego przewody; pozostałe żyły są potem umieszczane pojedynczo · Esc lub kliknięcie prawym przyciskiem kończy
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	Narysuj stronę samodzielnie: grafika dla każdej strony i rysunek wiersza powtarzany dla każdego wiersza; teksty używają kolumn jako symboli zastępczych
 Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	Narysuj trzy przewody trójnika do niego lub włącz automatyczne łączenie i umieść go naprzeciw wolnych punktów przyłączenia
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	Narysuj dwa przewody narożnika do niego lub włącz automatyczne łączenie i umieść go naprzeciw wolnych punktów przyłączenia
@@ -4417,6 +4420,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 Lista rur / przewodów rurowych
 🔎 Data portal	🔎 Portal danych
 🗄 Parts database	🗄 Baza danych artykułów
-Cable {} made, connections on its cores: {}.	Utworzono kabel {}, połączenia na jego żyłach: {}.
-Click the wires for the cores left: {}	Kliknij przewody dla pozostałych żył: {}
-Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	Poprowadź linię definicji kabla {} przez jego przewody; pozostałe żyły są potem umieszczane pojedynczo · Esc lub kliknięcie prawym przyciskiem kończy

@@ -434,6 +434,7 @@ Cable ends	ケーブル端末
 Cable from	ケーブルの接続元
 Cable markers	ケーブルマーカー
 Cable passage to {}	{} へのケーブル貫通口
+Cable {} made, connections on its cores: {}.	ケーブル {} を作成しました。芯線上の接続: {}。
 Cables and tubes	ケーブルとチューブ
 Cables…	ケーブル…
 Calculate in the Lighting tab starts the calculation again	照明タブの「計算」で計算をやり直します
@@ -562,6 +563,7 @@ Click the corners of a machine or building, double-click to finish	機械また�
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	敷地境界の頂点をクリック · 最初の頂点、ダブルクリックまたは Enter：閉じる · Backspace：戻る · Esc：終了
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	内壁の端点をクリックします。クリックごとに次の内壁が始まり、壁の近くの端点は壁に吸着します。Esc、Enter またはダブルクリックで連続作図を終了し、もう一度 Esc でツールを終了します。
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	曲線が通る点をクリック · ダブルクリック、{} または右クリックでスプラインを確定 · Esc で終了
+Click the wires for the cores left: {}	残りの芯線の電線をクリックしてください: {}
 Click the wires one after the other: each takes the next free core of the cable	電線を順にクリックすると、それぞれにケーブルの次の空き芯線が付きます
 Click to add a node of the route network	クリックしてルートネットワークのノードを追加します
 Click to add to the selected text.	クリックして選択したテキストに追加します。
@@ -988,6 +990,7 @@ Draw connections between facing connection points when symbols are placed or mov
 Draw inner walls	内壁を描く
 Draw the boundary of the plot in the site plan: click its corners, click the first one or press Enter to close; all buildings have to stay inside it	配置図に敷地境界を描きます：頂点をクリックし、最初の頂点をクリックするか Enter で閉じます。すべての建物は内側に収める必要があります
 Draw the boundary of the plot in the site plan; all buildings have to stay inside it	配置図に敷地境界を描きます。すべての建物はその内側に収める必要があります
+Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	ケーブル {} の定義線を電線を横切るように描画します。残りの芯線はその後 1 本ずつ配置します · Esc または右クリックで終了
 Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders	ページを自分で描画します: 全ページ共通のグラフィックと、行ごとに繰り返される行図形。テキストでは列をプレースホルダーとして使用できます
 Draw the three wires of the T-junction to it, or switch on Auto-connect and place it facing free connection points	T分岐の3本の接続線をここまで描くか、自動接続を有効にして空き接続点に向き合う位置に置いてください
 Draw the two wires of the corner to it, or switch on Auto-connect and place it facing free connection points	コーナーの2本の接続線をここまで描くか、自動接続を有効にして空き接続点に向き合う位置に置いてください
@@ -4278,6 +4281,3 @@ x {}, z {}	x {}, z {}
 📊 Tubing / piping list	📊 チューブ / 配管リスト
 🔎 Data portal	🔎 データポータル
 🗄 Parts database	🗄 部品データベース
-Cable {} made, connections on its cores: {}.	ケーブル {} を作成しました。芯線上の接続: {}。
-Click the wires for the cores left: {}	残りの芯線の電線をクリックしてください: {}
-Draw the definition line of the cable {} across its wires; the cores left are placed one by one after it · Esc or right click to finish	ケーブル {} の定義線を電線を横切るように描画します。残りの芯線はその後 1 本ずつ配置します · Esc または右クリックで終了
