@@ -195,9 +195,9 @@ impl Project {
     /// its report; the plot style table and the dictionary are one item each, keyed `project`; a
     /// labeling scheme, a report definition, a check scheme, a view definition, a revision style, an
     /// import scheme, an export profile and a numbering scheme of the revision index by its name; a
-    /// segment definition by its key, a stored script by its name, a numbering scheme by the kind it numbers, a comparison scheme and a macro
-    /// with parameters by its name.
-    pub fn library_keys(&self) -> [(&'static str, Vec<&str>); 31] {
+    /// segment definition by its key, a stored script by its name, a numbering scheme by the kind it numbers, a comparison scheme, a macro
+    /// with parameters and an update scheme of macros by its name.
+    pub fn library_keys(&self) -> [(&'static str, Vec<&str>); 32] {
         fn names<T>(list: &[T], key: impl Fn(&T) -> &str) -> Vec<&str> {
             list.iter().map(key).filter(|k| !k.is_empty()).collect()
         }
@@ -234,6 +234,7 @@ impl Project {
             ("comparison_scheme", names(&self.comparison_schemes, |s| &s.name)),
             ("component_class", names(&self.component_classes, |m| &m.name)),
             ("workflow_bundle", names(&self.scheme_bundles.bundles, |b| &b.name)),
+            ("macro_update_scheme", names(&self.macro_update_schemes, |s| &s.name)),
         ]
     }
 
