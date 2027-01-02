@@ -395,7 +395,7 @@ pub const TYPED: &[&str] = &[
     // regions
     "list_regions", "get_regions_at", "add_region", "update_region", "delete_region",
     // terminals
-    "list_strips", "list_member_numberings", "set_member_numbering", "add_strip", "add_spare_terminal", "generate_terminals", "get_strip", "set_terminal", "set_terminal_part", "set_jumper_kind", "jumpers_from_drawing", "set_strip", "move_terminal", "move_terminals", "sort_strip", "join_terminals", "split_terminals", "optimize_terminals", "set_main_terminals", "set_area_part", "list_area_parts", "set_terminals_open", "swap_terminal_sides", "number_terminals", "renumber_strip", "renumber_jumpers",
+    "list_strips", "list_member_numberings", "set_member_numbering", "add_strip", "add_spare_terminal", "generate_terminals", "get_strip", "set_terminal", "set_terminal_part", "set_jumper_kind", "jumpers_from_drawing", "set_strip", "move_terminal", "move_terminals", "sort_strip", "join_terminals", "split_terminals", "optimize_terminals", "set_main_terminals", "set_area_part", "list_area_parts", "set_terminals_open", "terminal_sides_by_location", "swap_terminal_sides", "number_terminals", "renumber_strip", "renumber_jumpers",
     // config, device boxes, devices
     "list_macro_boxes", "get_configuration", "made_by", "show_component_tree", "list_device_boxes", "list_devices", "list_placements", "list_accessories", "list_unplaced", "list_unplaced_devices",
     "list_function_texts", "set_function_texts",

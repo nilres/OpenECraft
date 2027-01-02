@@ -77,6 +77,7 @@ pub use openecraft_design::{
     terminal_gen,
     terminal_join,
     terminal_optimize,
+    terminal_sides,
     tracking,
     wirenum,
 };
