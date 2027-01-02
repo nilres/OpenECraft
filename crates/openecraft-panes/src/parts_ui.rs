@@ -15,6 +15,8 @@ use openecraft_ui::portal::{self, Browser, BrowserEvent};
 use openecraft_ui::ui_kit::{card, toolbar};
 use openecraft_ui::row_menu;
 
+mod bulk;
+
 /// The data portal browser, with the front views of the EPLAN macros of its parts.
 fn browser() -> Browser {
     let mut browser = Browser::new();
@@ -209,6 +211,8 @@ pub struct PartsUi {
     /// The list the parts were checked in.
     checked_source: Source,
     confirm: Option<Confirm>,
+    /// What is done with the checked parts beside deleting them.
+    bulk: bulk::Bulk,
     editor: EditorState,
     /// The symbols `editor.function_symbols` was made of.
     function_symbols: Option<openecraft_core::symlib::Symbols>,
@@ -216,6 +220,8 @@ pub struct PartsUi {
     sel_filter: PartFilter,
     sel_matching: bool,
     sel_part: Option<String>,
+    /// The parts checked in the part selection, to compare them.
+    candidates: bulk::Candidates,
     /// The accessories chosen with the part of `sel_accessories.0`.
     sel_accessories: (Option<String>, std::collections::BTreeSet<String>),
     /// Connection to the global parts server.
@@ -253,12 +259,14 @@ impl Default for PartsUi {
             checked_parts: Default::default(),
             checked_source: Source::Database,
             confirm: None,
+            bulk: Default::default(),
             editor: EditorState { front_view: Some(openecraft_core::symlib::front_views()), variant_view: Some(openecraft_core::symlib::variant_views(pe::VARIANT_SIZE)), ..Default::default() },
             function_symbols: None,
             select: None,
             sel_filter: PartFilter::default(),
             sel_matching: true,
             sel_part: None,
+            candidates: Default::default(),
             sel_accessories: Default::default(),
             server: ServerClient::default(),
             show_server: false,
@@ -471,20 +479,23 @@ impl PartsUi {
 
     /// Opens the part selection dialog for a device, to add a part to it.
     pub fn select_for(&mut self, tag: &str) {
-        self.select = Some(SelectRequest { tag: tag.to_string(), terminals: None, replace: None });
-        self.sel_part = None;
+        self.open_selector(SelectRequest { tag: tag.to_string(), terminals: None, replace: None });
     }
 
     /// Opens the part selection dialog for a device, to replace its part `old`.
     pub fn replace_for(&mut self, tag: &str, old: &str) {
-        self.select = Some(SelectRequest { tag: tag.to_string(), terminals: None, replace: Some(old.to_string()) });
-        self.sel_part = None;
+        self.open_selector(SelectRequest { tag: tag.to_string(), terminals: None, replace: Some(old.to_string()) });
     }
 
     /// Opens the part selection dialog for terminals of the strip `tag`.
     pub fn terminals_for(&mut self, tag: &str, terminals: TerminalScope) {
-        self.select = Some(SelectRequest { tag: tag.to_string(), terminals: Some(terminals), replace: None });
+        self.open_selector(SelectRequest { tag: tag.to_string(), terminals: Some(terminals), replace: None });
+    }
+
+    fn open_selector(&mut self, request: SelectRequest) {
+        self.select = Some(request);
         self.sel_part = None;
+        self.candidates = Default::default();
     }
 
     /// The terminals the open part selection is for.
@@ -542,23 +553,7 @@ impl PartsUi {
                     }
                     let selected = self.selected.clone().filter(|n| listed(source, db, prj).iter().any(|p| &p.number == n));
                     if ui.add_enabled_ui(open && selected.is_some(), |ui| icons::text_button(ui, Icon::Copy, tr("Copy"))).inner.clicked() {
-                        let number = selected.as_deref().unwrap_or_default();
-                        let copy = match source {
-                            Source::Database => db.get(number).cloned(),
-                            Source::Project => prj.parts.iter().find(|p| p.number == number).cloned(),
-                        };
-                        if let Some(mut p) = copy {
-                            p.number = match p.is_accessory_list() {
-                                true => parts::new_list_key(),
-                                false => parts::unique_number(listed(source, db, prj), &format!("{}_COPY", p.number)),
-                            };
-                            self.selected = Some(p.number.clone());
-                            let to = p.number.clone();
-                            add(source, db, prj, p);
-                            if source == Source::Project {
-                                unknown::carry(prj, number, &to);
-                            }
-                        }
+                        self.copy_part(selected.as_deref().unwrap_or_default(), db, prj);
                     }
                     if self.checked_parts.is_empty() {
                         if ui.add_enabled_ui(open && selected.is_some(), |ui| icons::text_button(ui, Icon::Delete, tr("Delete"))).inner.clicked() {
@@ -584,6 +579,7 @@ impl PartsUi {
                     {
                         self.confirm = Some(Confirm::DeleteChecked);
                     }
+                    self.bulk_buttons(ui, open, db, prj);
                     ui.separator();
                     self.extras_menu(ui, db, prj, project, &mut actions);
                     ui.separator();
@@ -597,6 +593,7 @@ impl PartsUi {
             });
             ui.add_space(6.0);
             self.confirm_bar(ui, db, prj, &mut actions);
+            self.bulk_card(ui, db, prj, &mut actions);
             if self.show_makers {
                 card(ui, |ui| openecraft_ui::manufacturers::manufacturers(ui, &mut db.manufacturers, &mut self.makers, 220.0, true));
                 ui.add_space(6.0);
@@ -620,7 +617,7 @@ impl PartsUi {
                     let list = listed(source, db, prj);
                     let shown = pe::part_filter_narrowed(ui, "mgr", &list.iter().collect::<Vec<_>>(), &mut self.filter, |text| tree_parts(source, index, text, list));
                     ui.horizontal(|ui| {
-                        if ui.button(tr("Check shown")).on_hover_text(tr("Checks every part the filter shows, for deleting them together")).clicked() {
+                        if ui.button(tr("Check shown")).on_hover_text(tr("Checks every part the filter shows, to delete, compare or change them together")).clicked() {
                             self.checked_parts.extend(shown.iter().filter(|p| self.filter.matches(p)).map(|p| p.number.clone()));
                         }
                         if ui.add_enabled(!self.checked_parts.is_empty(), egui::Button::new(tr("Uncheck all"))).clicked() {
@@ -961,6 +958,8 @@ impl PartsUi {
                             .response
                             .on_hover_text(tr("Whether the chosen part is added to the device or replaces one of its parts"));
                     }
+                    ui.separator();
+                    self.candidates.button(ui);
                 });
             });
             egui::Panel::bottom("sel_buttons").show(ui, |ui| {
@@ -991,12 +990,17 @@ impl PartsUi {
                     ui.allocate_ui_with_layout(vec2(300.0, h), egui::Layout::top_down(egui::Align::Min), |ui| {
                         pe::part_filter(ui, "sel", &shown, &mut self.sel_filter);
                         egui::ScrollArea::vertical().id_salt("seltree").auto_shrink([false, false]).show(ui, |ui| {
-                            if let Some(n) = pe::part_tree(ui, "sel", &shown, &self.sel_filter, &categories(), &mut self.sel_part) {
+                            let checked = Some(&mut self.candidates.checked);
+                            if let Some(n) = pe::part_tree_checked(ui, "sel", &shown, &self.sel_filter, &categories(), &mut self.sel_part, false, checked, &pe::PartMarks::new()) {
                                 chosen = Some(n);
                             }
                         });
                     });
                     ui.separator();
+                    if self.candidates.shown {
+                        ui.vertical(|ui| self.candidates.show(ui, db, prj, &mut self.sel_part));
+                        return;
+                    }
                     egui::ScrollArea::vertical().id_salt("selpart").show(ui, |ui| {
                         match self.sel_part.as_ref().and_then(|n| all.iter().copied().find(|p| &p.number == n)) {
                             Some(p) => {

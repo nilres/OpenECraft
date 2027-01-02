@@ -206,6 +206,7 @@ Adds the mounting planes, the area of the mounting plate and the settings of ite
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Aggiunge al segmento i dispositivi pianificati della macro; una sigla già presente nel segmento viene omessa
 Adds the project files and archives of a folder and its subfolders	Aggiunge i file di progetto e gli archivi di una cartella e delle sue sottocartelle
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Aggiunge le aree di lavoro di un file esportato su questo o un altro computer; un nome già in uso riceve un numero
+Adds to the selection everything of the same type in the smallest structure box, region or device box around it	Aggiunge alla selezione tutto ciò che è dello stesso tipo nel più piccolo riquadro di struttura, regione o box dispositivo che la circonda
 Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …	Aggiunge alla selezione tutto ciò che è dello stesso tipo nella pagina: gli stessi simboli, fili, testi, forme …
 Adds up the prices per currency in the total row below the last row of the report	Somma i prezzi per valuta nella riga del totale sotto l'ultima riga del report
 Adds user defined properties, function definitions and schemes of a property library file	Aggiunge proprietà definite dall'utente, definizioni di funzione e schemi di un file di libreria di proprietà
@@ -540,7 +541,6 @@ Circuits of a generic manifold	Circuiti di un collettore generico
 Circuits of the schematic	Circuiti dello schema
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Classe del sistema di protezione contro i fulmini: la distanza delle calate, la maglia dei tetti piani e l'angolo di protezione
 Class {}	Classe {}
-Classification	Classificazione
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor e altri agenti possono usare il progetto aperto nell'editor tramite il Model Context Protocol. Vi accedono solo i programmi di questo computer che hanno il token.
 Clear	Cancella
 Clear the search	Cancella la ricerca
@@ -2374,6 +2374,7 @@ Parts with functions: the device gets the part, its first function is placed.	Ar
 Parts without a device ({})	Articoli senza dispositivo ({})
 Parts: {}	Articoli: {}
 Paste	Incolla
+Paste and keep tags	Incolla e mantieni le sigle
 Paste pages adapted	Incolla pagine adattate
 Paste pages adapted…	Incolla pagine adattate…
 Paste rows	Incolla righe
@@ -2985,6 +2986,7 @@ Select objects on the page first	Selezionare prima degli oggetti sulla pagina
 Select on this page	Seleziona in questa pagina
 Select pages in the Pages pane with Ctrl+click or Shift+click, or choose Preview these pages in the menu of a page or group	Selezionare le pagine nel riquadro Pagine con Ctrl+clic o Maiusc+clic, oppure scegliere Anteprima di queste pagine nel menu di una pagina o di un gruppo
 Select same type	Seleziona lo stesso tipo
+Select same type in frame	Seleziona lo stesso tipo nel riquadro
 Select the devices to number on the page.	Selezionare sulla pagina i dispositivi da numerare.
 Select wire	Seleziona filo
 Select wires on this page	Seleziona i conduttori in questa pagina
@@ -3513,6 +3515,7 @@ The part of the placed symbol could not be assigned.	Non è stato possibile asse
 The part picture is no longer in the symbol	L'immagine dell'articolo non è più nel simbolo
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Il database articoli è condiviso da tutti i progetti. Gli articoli vengono copiati in un progetto quando vengono assegnati a un dispositivo.
 The parts take the project symbols their functions name along, for projects that lack them	Gli articoli portano i simboli del progetto indicati dalle loro funzioni, per i progetti che non li hanno
+The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Le funzioni incollate mantengono le loro sigle dispositivo: si uniscono al dispositivo con la stessa sigla invece di formarne uno nuovo
 The plane C0 of its light distribution turns with it	Il piano C0 della sua distribuzione luminosa ruota con esso
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	La copertura in plastica del pannello; senza di essa si vedono il telaio, le guide e il cablaggio dietro
 The plastic covers of all panels of the field grid of this enclosure	Le coperture in plastica di tutti i campi della griglia di questo involucro
@@ -3658,6 +3661,7 @@ The year of the room is calculated sky patch by sky patch	L'anno del locale vien
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	L'anno meteorologico del lotto: letto da un file meteo (EPW), composto da giorni tipici per il suo luogo oppure rimosso di nuovo
 Their places, sizes and busbars are set in the Buildings pane.	Posizioni, misure e barre si impostano nel pannello Edifici.
 Theme	Tema
+Then by…	Poi per…
 There are several planned devices {} in the segment: change the tag of one of them	Nel segmento ci sono più dispositivi pianificati {}: cambia la sigla di uno di essi
 There are several segments {}: rename one of them	Ci sono più segmenti {}: rinominane uno
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Questi aspetti restano sulla pagina e i suoi dispositivi li ereditano, ma il nome completo della pagina, i riferimenti incrociati e i numeri di pagina li omettono
