@@ -157,6 +157,37 @@ pub fn wire_colors(prj: &Project, nl: &Netlist, open: &Netlist, page: Option<usi
     values.into_iter().filter(|(_, p)| !p.color.is_empty()).map(|(id, p)| (id, p.color)).collect()
 }
 
+/// The layer each wire of the page `page` is drawn as, by wire id: the one a connection definition point gives its
+/// connection ([`runs`]), else that of its potential. Empty where neither names one.
+pub fn wire_layers(prj: &Project, nl: &Netlist, open: &Netlist, page: usize) -> HashMap<u64, String> {
+    let given: HashSet<u64> = prj.pages.iter().flat_map(|p| &p.conn_defs).filter(|c| !c.layer.is_empty()).map(|c| c.line).collect();
+    let mut out = HashMap::new();
+    if given.is_empty() && prj.potentials.iter().all(|d| d.layer.is_empty()) {
+        return out;
+    }
+    let mut passed = HashMap::new();
+    for (net, on) in open.runs_on(page) {
+        let name = potential_and_passed(prj, nl, net, &mut passed).0;
+        if let Some(d) = prj.potential(&name).filter(|d| !d.layer.is_empty()) {
+            let shown = on.iter().filter(|(on, _)| *on == page).flat_map(|(_, at)| &net.wires[at.clone()]);
+            out.extend(shown.map(|w| (w.1, d.layer.clone())));
+        }
+        if given.is_empty() || !net.wires.iter().any(|w| given.contains(&w.1)) {
+            continue;
+        }
+        let index = crate::model::connection::Index::new(prj, net.wires.iter().map(|w| w.0));
+        let runs = runs(prj, net);
+        // The whole net keeps its connection points, which tell the point nearer the source.
+        for run in if runs.len() == 1 { std::slice::from_ref(net) } else { &runs } {
+            let layer = crate::model::connection::values_of(&crate::wirenum::points_in(prj, &index, run)).layer.text;
+            if !layer.is_empty() {
+                out.extend(run.wires.iter().filter(|w| w.0 == page).map(|w| (w.1, layer.clone())));
+            }
+        }
+    }
+    out
+}
+
 /// The colour and cross-section of every wire of the connection `net` (an `open` net), the one
 /// answer the page, the properties, the connection and wire lists, the reports and MCP give
 /// (#1059). Strongest first: what is set on the wire; for a cable core the colour its core
@@ -540,6 +571,60 @@ fn class_props(prj: &Project, w: &Wire, props: &mut WireProps) {
     if props.cross_section.is_empty() && !c.cross_section.is_empty() {
         (props.cross_section, props.cross_section_source) = (c.cross_section.clone(), Source::Class(c.name.clone()));
     }
+}
+
+/// Where a potential is in the drawing ([`places`]).
+#[derive(Clone, Debug, PartialEq, Default)]
+pub struct Places {
+    pub name: String,
+    /// Its potential symbols and the interruption points of its name, by page and place on it; a
+    /// symbol of several connection points once.
+    pub symbols: Vec<PinRef>,
+    /// The wires of its nets (page index, wire id), by page.
+    pub wires: Vec<(usize, u64)>,
+}
+
+impl Places {
+    /// The pages (index) with one of its symbols or wires, in their order.
+    pub fn pages(&self) -> Vec<usize> {
+        let all: std::collections::BTreeSet<usize> = self.symbols.iter().map(|q| q.page).chain(self.wires.iter().map(|w| w.0)).collect();
+        all.into_iter().collect()
+    }
+}
+
+/// The places of every potential of the project in natural order of the names: those with a potential
+/// symbol, also without a definition, and the defined ones, also without a place. An interruption
+/// point counts where its name is that of a potential.
+pub fn places(prj: &Project, nl: &Netlist) -> Vec<Places> {
+    let symbols = prj.symbol_table();
+    let label = |q: &PinRef| crate::netlist::name_given(prj, &symbols, *q);
+    let mut found: std::collections::BTreeMap<&str, Places> = prj.potentials.iter().map(|d| (d.name.as_str(), Places::default())).collect();
+    let nets = || nl.nets.iter().filter(|n| n.named);
+    for (name, _) in nets().flat_map(|n| &n.pins).filter_map(label).filter(|l| l.1) {
+        found.entry(name).or_default();
+    }
+    for net in nets() {
+        let mut names: Vec<&str> = Vec::new();
+        for q in &net.pins {
+            let Some((name, _)) = label(q) else { continue };
+            let Some(at) = found.get_mut(name) else { continue };
+            at.symbols.push(PinRef { pin: 0, ..*q });
+            if !names.contains(&name) {
+                at.wires.extend(&net.wires);
+                names.push(name);
+            }
+        }
+    }
+    let mut out: Vec<Places> = found.into_iter().map(|(name, at)| Places { name: name.to_string(), ..at }).collect();
+    for at in &mut out {
+        let pos = |q: &PinRef| prj.pages[q.page].symbols[q.sym].pos;
+        at.symbols.sort_by(|a, b| a.page.cmp(&b.page).then(pos(a).x.total_cmp(&pos(b).x)).then(pos(a).y.total_cmp(&pos(b).y)).then(a.sym.cmp(&b.sym)));
+        at.symbols.dedup();
+        at.wires.sort_unstable();
+        at.wires.dedup();
+    }
+    out.sort_by(|a, b| natural_cmp(&a.name, &b.name));
+    out
 }
 
 /// The wire type and the part of a connection with the place each comes from.
