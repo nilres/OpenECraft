@@ -86,6 +86,8 @@ fn the_part_gives_the_rated_voltage_where_none_is_entered() {
     assert_eq!(cables(&prj, &drawn(&prj))[0].status(), Status::Pass);
     prj.cables[0].values.insert(PROPERTY.into(), "48 V".into());
     assert_eq!(rating(&prj, &prj.cables[0]), ("48 V", false));
+    openecraft_core::ops::apply_cable_part(&mut prj.cables[0], &part("P1", "300/500 V"));
+    assert_eq!(rating(&prj, &prj.cables[0]), ("48 V", false), "the same part again");
     // Another part: its voltage counts, not the one entered for the cable before.
     openecraft_core::ops::apply_cable_part(&mut prj.cables[0], &part("P2", ""));
     assert!(prj.cables[0].values.contains_key(PROPERTY), "the part states none");

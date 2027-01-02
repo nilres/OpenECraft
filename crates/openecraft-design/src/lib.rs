@@ -71,5 +71,6 @@ pub mod structure_boxes;
 pub mod structure_edit;
 pub mod symbol_inputs;
 pub mod tracking;
+pub mod terminal_gen;
 pub mod terminal_optimize;
 pub mod wirenum;

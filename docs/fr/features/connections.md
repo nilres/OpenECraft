@@ -248,7 +248,7 @@ exemple avec un point de raccordement que l'épissure n'a pas.
 
 Une ligne tracée à la main sans article numérote les conducteurs de son nouveau câble. Avec un *Câble standard* dans
 *Liaisons › Croisements de fils…* (`standard_cable --part GEN.CBL-5G2.5`), les liaisons croisées reçoivent les conducteurs de ce câble
-qui leur conviennent, avec sa section ; le nouveau câble n'a que ces conducteurs et ne reprend ni l'article ni son type.
+qui leur conviennent, avec sa section et les paires torsadées ; le nouveau câble n'a que ces conducteurs et ne reprend ni l'article ni son type.
 Une liaison à laquelle aucun conducteur ne convient n'en reçoit pas, et la vérification de la ligne de définition la
 nomme. Tracée sur des fils d'un câble, la ligne appartient à ce câble et donne ses conducteurs libres aux autres liaisons.
 
@@ -424,6 +424,10 @@ le point. La longueur vaut pour une seule liaison : sur des fils que plusieurs l
 utilisée et les listes laissent la longueur vide. Les commandes qui placent ou modifient des points de définition et
 `update_connections` prennent `wire_type`, `part` et `length` ; `list_connections` et les formats de rapport
 `connection.wire_type`, `connection.part` et `connection.length` les donnent.
+
+Le **groupement** d'une liaison est un texte libre à son point de définition, p. ex. `Safety`. Un groupe de la
+numérotation des fils peut prendre toutes les liaisons d'une même valeur (voir la numérotation des fils). Les mêmes
+commandes l'acceptent comme `group`, et `list_connections` le donne.
 
 ## Symboles de liaison : pièces en T, coins, croisements et ponts
 
@@ -639,6 +643,26 @@ numérote de la même manière. Ce sont des éléments de bibliothèque : une no
 peut aussi ne contenir qu'un filtre : choisi à côté de *Numéroter les fils* (`renumber_wires --filter Control`), il
 limite ce passage, et toutes les autres liaisons gardent leurs numéros. Commandes : `list_designation_schemes`, `set_designation_scheme`, `use_designation_scheme`, `export_designation_scheme`,
 `import_designation_scheme`.
+
+**Les groupes de la numérotation des fils** numérotent certaines liaisons à leur façon. Ils ont un ordre : le premier
+groupe qui prend une liaison la numérote, aucun suivant ne le fait, et les réglages de la numérotation numérotent le
+reste. Un groupe prend toutes les liaisons, celles aux points de raccordement d'automate, celles à un appareil ou celles
+d'une valeur du groupement, chaque fois limitées par le filtre de la numérotation et par un filtre propre. Il a sa propre
+désignation, son préfixe et son compteur, et sa propre étendue : un numéro pour une liaison, pour chaque fil ou pour un
+potentiel. Un **sous-compteur** compte après la désignation, pour que les liaisons de même désignation diffèrent
+(`24V.1`, `24V.2`) ; il recommence pour chaque potentiel ou chaque page, ou compte dans tout le projet. Les groupes font
+partie d'un schéma : le volet *Schémas* les modifie, et la numérotation des fils nomme ceux qui sont utilisés.
+
+Un groupe par appareil garde l'ID de l'appareil et reste donc valable après un changement de repère. Dans un autre
+projet, le même ID peut être celui d'un autre appareil : le groupe n'y numérote rien tant que son appareil n'est pas
+choisi de nouveau, et le volet, la numérotation des fils et les commandes le nomment (`groups_without_device`). Les
+groupes ne cherchent jamais par le repère. *Enregistrer sous* et les nouveaux projets issus d'un modèle les conservent. En
+ligne de commande, `set_wire_numbering` et `set_designation_scheme` acceptent `groups`, avec l'appareil par son repère :
+
+```json
+[{ "name": "Cards", "by": "plc", "prefix": "D" },
+ { "name": "Supply", "by": "device", "device": "-T1", "extent": "wire", "scheme": "Potential", "sub": { "scope": "potential" } }]
+```
 
 La numérotation des appareils prend tous les appareils, ceux de la page courante, ceux sélectionnés sur la
 page ou ceux d'une structure avec tout ce qui est en dessous (`=A1` prend aussi les appareils de

@@ -95,6 +95,7 @@ Folder of the skill, made if it is missing, for example .claude/skills/openecraf
 Folder the copies go into	副本所在的文件夹
 Folder with project files	包含项目文件的文件夹
 Folder with project files (instead of a database; default: the current folder)	包含项目文件的文件夹（代替数据库；默认：当前文件夹）
+For a BMEcat catalog: name of the parts import scheme of the open project (default: the one for its supplier)	用于 BMEcat 目录：打开的项目的部件导入方案名称（默认：其供应商的方案）
 Further parameters of the export as name=value, separated by commas	导出的其他参数，格式为 name=value，以逗号分隔
 GSDML or ESI file	GSDML 或 ESI 文件
 Generates a schematic page per planned device that has a macro and is not in the schematic yet	为每个具有宏且尚未在原理图中的已规划设备生成一个原理图页

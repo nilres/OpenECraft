@@ -40,6 +40,7 @@ A device or a cable has a tag with a question mark, or a device has no tag: it w
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Um dispositivo ou acessório está aparafusado a uma chapa, mas seu artigo não indica furos de fixação, ou um dispositivo está na porta e seu artigo não indica recorte. O padrão de furação e os programas das máquinas supõem então dois furos em cantos opostos, ou um recorte conforme o contorno (Ø 22.5 mm para dispositivos de comando e sinalização), que pode não servir. Correção: informe os furos de fixação ou o recorte do artigo conforme o desenho do fabricante, ou desative a Usinagem do item e faça-os à mão.
 A device tag must not be empty	A identificação do dispositivo não pode estar vazia
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Um tecido deixa passar 0 a 1 da luz, e suas aberturas são no máximo isso
+A feature cannot go to the property {}	Uma característica não pode ir para a propriedade {}
 A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	Uma função assume sua identificação do vizinho na direção de busca, mas não há nenhum ali, ou o vizinho tem agora outra identificação. A função mantém a identificação que tinha. Solução: mova-a para junto do seu dispositivo, assuma a identificação nas suas propriedades ou digite a identificação para que seja própria.
 A harness goes with the source harness, an enclosure with the source panel	Um chicote vai com a origem harness, um gabinete com a origem panel
 A harness or a cable accessory shows a tag other than the name of its device	Um chicote ou acessório de cabo mostra um identificador diferente do nome do seu dispositivo
@@ -213,6 +214,7 @@ Beacon, rotating	Sinalizador rotativo
 Bedroom	Quarto
 Belongs to	Pertence a
 Bends	Curvas
+Between 1 and {} terminals can be generated at once	É possível gerar entre 1 e {} bornes de uma vez
 Between section and page number: nothing or one character that is no letter, digit, blank or /	Entre seção e número da página: nada ou um caractere que não seja letra, dígito, espaço nem /
 Bimetal switch NC	Chave bimetálica NF
 Bimetal switch NO	Chave bimetálica NA
@@ -923,6 +925,8 @@ Generic digital module 8 inputs / 8 outputs	Módulo digital genérico 8 entradas
 Generic digital output module 16 channels	Módulo de saída digital genérico 16 canais
 Generic digital output module 8 channels	Módulo de saída digital genérico 8 canais
 Generic function	Função genérica
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Informe pelo menos uma designação, p. ex. 1 ou 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	Informe um intervalo ou o número de bornes, não ambos
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	O ofuscamento não é avaliado: uma luminária tem uma área luminosa acima de 1,5 m², maior do que aquela para a qual a avaliação foi feita
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	O ofuscamento não é avaliado: uma luminária tem uma área luminosa abaixo de 0,005 m², menor do que aquela para a qual a avaliação foi feita
 Glare is not rated: a luminaire lights the room by way of the ceiling	O ofuscamento não é avaliado: uma luminária ilumina a sala por meio do teto
@@ -936,6 +940,7 @@ Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Relé de proteção de rede e instalação (tensão e frequência)
 Ground floor	Térreo
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Os condutores aterrados devem ser brancos ou cinza (NFPA 79, 13.2.3)
+Group {}	Grupo {}
 HMI	IHM
 HTML document for printing	Documento HTML para impressão
 Half landing (two flights)	Com patamar intermediário (dois lances)
@@ -2093,6 +2098,8 @@ Rule check {}	Verificação de regra {}
 Rule checks	Verificações de regras
 Rule set verification	Verificação de conjuntos de regras
 Rule sets	Conjuntos de regras
+Rule {} of the features needs a feature and a property	A regra {} das características precisa de uma característica e de uma propriedade
+Rule {} of the product groups needs a class and a product group	A regra {} dos grupos de produtos precisa de uma classe e de um grupo de produtos
 Rule {}: no macro {}	Regra {}: nenhuma macro {}
 Rule {}: the macro {} does not hold a whole page	Regra {}: a macro {} não contém uma página inteira
 Rule {}: {}	Regra {}: {}
@@ -2351,7 +2358,6 @@ Supplementary field of the page's document kind (structure management)	Campo com
 Supplementary field of the page's function (structure management)	Campo complementar da função da página (gerenciamento de estruturas)
 Supplementary field of the page's location (structure management)	Campo complementar da localização da página (gerenciamento de estruturas)
 Supplementary fields	Campos complementares
-Suppliers	Fornecedores
 Supply and metering	Alimentação e medição
 Supply network	Sistema de alimentação
 Supply voltage	Tensão de alimentação
@@ -2577,6 +2583,7 @@ The node {} does not lie between two segments	O nó {} não fica entre dois segm
 The node {} has connectors: its segments end there	O nó {} tem conectores: seus segmentos terminam ali
 The number of devices must be between 1 and {}	O número de dispositivos deve estar entre 1 e {}
 The number of the simulation step is too large: {}	O número do passo da simulação é grande demais: {}
+The number of {} is too large to count up	O número de {} é grande demais para ser incrementado
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	O esquema de numeração escolhido para o índice de revisão já não está em nenhuma norma do projeto e não se aplica: escolha outro ou restaure o seu ficheiro
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	O esquema de numeração do tipo {} vem da norma {}, mais abaixo na lista que {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O esquema de numeração do tipo {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
@@ -2603,7 +2610,9 @@ The part is {} terminals, the area has {}	A peça é de {} bornes, a área tem {
 The part numbers {} differ only in case	Os números de peça {} diferem apenas em maiúsculas e minúsculas
 The part {} belongs in {}	A peça {} pertence a {}
 The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	As peças dão a designação {} mais de uma vez, ou um borne que não é numerado já a tem; marque as linhas a numerar
+The parts import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O esquema de importação de peças {} vem do padrão {}: para alterar o próprio do projeto, remova-o do padrão ou tire o padrão da lista
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	A senha de um PDF tem até 127 letras, dígitos e sinais do teclado inglês
+The pattern has an unknown placeholder {}	O modelo tem um marcador desconhecido {}
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	O esquema desenha a blindagem em extremidades diferentes das indicadas no cabo; a lista de conexões segue o esquema. Solução: coloque um símbolo de blindagem do cabo em cada extremidade onde a blindagem é conectada, ou altere as extremidades da blindagem do cabo.
 The plot boundary crosses itself	O limite do terreno cruza-se a si mesmo
 The plot boundary encloses no area	O limite do terreno não delimita nenhuma área
@@ -2627,6 +2636,7 @@ The project has no copper bars	O projeto não tem barras de cobre
 The project has no device of this tag	O projeto não tem nenhum dispositivo com esta identificação
 The project has no linked files collected in it	O projeto não tem arquivos vinculados coletados
 The project has no panel layout	O projeto não tem layout do painel
+The project has no project ID yet, which a group by device needs: save it as a new project first	O projeto ainda não tem ID de projeto, de que um grupo por dispositivo precisa: salve-o antes como novo projeto
 The project has no report blocks	O projeto não tem blocos de relatório
 The project has several copper bars: name one	O projeto tem várias barras de cobre: indique uma
 The project has several enclosures: name one	O projeto tem vários gabinetes: indique um
@@ -2664,6 +2674,7 @@ The row has no quantity	A linha não tem quantidade
 The row is for the part {}, the project has {} there	A linha é da peça {}, o projeto tem {} ali
 The rows of the part have different position numbers: {}	As linhas da peça têm números de posição diferentes: {}
 The scale must be greater than 0	A escala deve ser maior que 0
+The scheme has too many rules or a text that is too long	O esquema tem regras demais ou um texto longo demais
 The scheme {} holds no settings of wires or devices, only a filter	O esquema {} não contém definições de fios ou dispositivos, apenas um filtro
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	A seção [mill_lift] deve levantar a ferramenta em uma linha antes de {x} e {y} e baixá-la em uma linha depois
 The section [{}] needs the placeholders {}	A seção [{}] precisa dos marcadores {}
@@ -3129,6 +3140,7 @@ yellow	amarelo
 {} % on half of the working plane	{} % em metade do plano de trabalho
 {} % on half of the working plane: {} lx at {} lx outside	{} % em metade do plano de trabalho: {} lx a {} lx externos
 {} (multi-line)	{} (multifilar)
+{} (not placed)	{} (não posicionado)
 {} (rear)	{} (atrás)
 {} (routed)	{} (roteado)
 {} (set on another wire of this connection)	{} (definido em outro fio desta conexão)
@@ -3180,6 +3192,7 @@ yellow	amarelo
 {} has no input or output {}	{} não tem nenhuma entrada ou saída {}
 {} has no input {}	{} não tem nenhuma entrada {}
 {} has no number at its end to count on	{} não termina com um número para continuar a contagem
+{} has no number to count up	{} não tem um número para incrementar
 {} has no part {}	{} não tem a peça {}
 {} has no symbol for a function text	{} não tem símbolo para um texto de função
 {} has nothing to manufacture	{} não tem nada a fabricar
@@ -3328,6 +3341,8 @@ yellow	amarelo
 {}: \"{}\" is not one of {}	{}: \"{}\" não é um de {}
 {}: a TT system needs a residual current device	{}: um sistema TT requer um dispositivo DR
 {}: a cable has 1 to {} cores	{}: um cabo tem de 1 a {} veias
+{}: a group by device needs a device	{}: um grupo por dispositivo precisa de um dispositivo
+{}: a group by grouping needs its value	{}: um grupo por agrupamento precisa do seu valor
 {}: a layer name has at most {} characters	{}: um nome de camada tem no máximo {} caracteres
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: um nome de camada tem somente letras de A a Z, dígitos e os caracteres _ - $ .
 {}: a new row cannot make a page of the type {}	{}: uma nova linha não pode criar uma página do tipo {}
@@ -3466,6 +3481,7 @@ yellow	amarelo
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: o borne {} está no bloco de um borne que não está na régua
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: o borne {} está no bloco do borne {}, mas em outra área
 {}: terminal {} uses {} levels, its part {} has {}	{}: o borne {} usa {} níveis, sua peça {} tem {}
+{}: terminal {} would be there twice	{}: o borne {} existiria duas vezes
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: os bornes {} estão a {} mm acima do piso, são necessários pelo menos {} mm
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: o modelo 3D de {} mede {} mm, o gabinete {} mm: não é usado, a vista 3D mostra paredes simples
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: o sistema de barramentos com {} barras une {} condutores ({}): curto-circuito
@@ -3495,6 +3511,7 @@ yellow	amarelo
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: o histórico do projeto não pode ser lido por completo, e o projeto pode ter removido o item. Só é tomado quando o escolhe
 {}: the labels of the two symbols differ	{}: os rótulos dos dois símbolos são diferentes
 {}: the layer has no name	{}: a camada não tem nome
+{}: the level comes from the place in the pattern, not from the designation	{}: o nível resulta da posição no padrão, não da designação
 {}: the lightning protection has no earth electrode	{}: a proteção contra descargas atmosféricas não tem eletrodo de aterramento
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: a proteção contra descargas atmosféricas não tem paredes para acompanhar: o edifício não tem ambientes nem telhados
 {}: the module {} of PV array {} has no electrical data	{}: o módulo {} do sistema fotovoltaico {} não tem dados elétricos
