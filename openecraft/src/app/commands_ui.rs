@@ -129,6 +129,7 @@ impl App {
             Cmd::ExchangeConnectionEnds => !self.view_only() && self.plugins.command("exchange_connection_ends").is_some() && self.selected_connection().is_some(),
             Cmd::RenameCable => self.selected_cable().is_some_and(|id| !self.cable_outside(id)) && self.page_unlocked() && !self.view_only() && self.can_rename_cable(),
             Cmd::GenerateCables => !self.view_only() && self.plugins.command("generate_lines").is_some(),
+            Cmd::SelectCableParts => !self.view_only() && !self.session.prj.cables.is_empty() && self.plugins.command("select_cable_parts").is_some(),
             Cmd::NewDevice => !self.view_only() && self.plugins.command("create_devices").is_some(),
             Cmd::NumberCables => !self.view_only() && !self.session.prj.cables.is_empty() && self.plugins.command("number_cables").is_some(),
             Cmd::NewTerminalStrip => !self.view_only(),
@@ -1268,6 +1269,7 @@ impl App {
                 }
             }
             Cmd::GenerateCables => self.open_cable_generation(),
+            Cmd::SelectCableParts => self.cable_selection.show = true,
             Cmd::ExchangeDeviceTags => {
                 if let Some((a, b)) = self.two_selected_devices() {
                     self.exchange_device_tags(ctx, &a, &b);

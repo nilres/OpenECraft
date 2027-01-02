@@ -54,6 +54,7 @@
 0: that of the use or of the room	0: der Wert der Nutzung oder des Raums	0 : la valeur de l'usage ou de la salle	0: el valor del uso o de la sala
 0: the length of the centre curve	0: die Länge der Mittellinie	0 : la longueur de la ligne médiane	0: la longitud de la línea central
 0: the slats lie flat; 90: closed, the outer edge down; below 0: the outer edge up	0: die Lamellen liegen flach; 90: geschlossen, die äußere Kante unten; unter 0: die äußere Kante oben	0 : les lames sont à plat ; 90 : fermées, le bord extérieur en bas ; en dessous de 0 : le bord extérieur en haut	0: las lamas están planas; 90: cerradas, el borde exterior hacia abajo; por debajo de 0: el borde exterior hacia arriba
+0: the voltage of the part, unlimited without one	0: die Spannung des Artikels, ohne sie unbegrenzt	0 : la tension de l'article, illimitée sans elle	0: la tensión del artículo, ilimitada si no la tiene
 1 cable duct	1 Kabelkanal	1 goulotte	1 canaleta
 1 connection	1 Verbindung	1 liaison	1 conexión
 1 connection drawn automatically	1 Verbindung automatisch gezeichnet	1 liaison tracée automatiquement	1 conexión dibujada automáticamente
@@ -258,6 +259,7 @@ Active: a filter that is not active stays in the form and keeps every row	Aktiv:
 Actuators on the door	Bedienteile in der Tür	Organes de commande sur la porte	Actuadores en la puerta
 Add I/O point texts	Texte eines E/A-Punkts hinzufügen	Ajouter les textes d'un point d'E/S	Añadir los textos de un punto de E/S
 Add New	Neu hinzufügen	Ajouter	Añadir nuevo
+Add a cable part…	Kabelartikel hinzufügen…	Ajouter un article de câble…	Añadir un artículo de cable…
 Add a command	Befehl hinzufügen	Ajouter une commande	Añadir un comando
 Add a fixing here	Befestigung hier hinzufügen	Ajouter une fixation ici	Añadir una fijación aquí
 Add a level	Ebene hinzufügen	Ajouter un niveau	Añadir un nivel
@@ -866,6 +868,7 @@ Choose part…	Artikel wählen…	Choisir l'article…	Elegir artículo…
 Choose the building.	Das Gebäude wählen.	Choisir le bâtiment.	Elija el edificio.
 Choose the folder of the master library	Den Ordner der Stammbibliothek wählen	Choisir le dossier de la bibliothèque maître	Elegir la carpeta de la biblioteca maestra
 Choose the folder of the restored project to see what is replaced there.	Den Ordner des wiederhergestellten Projekts wählen, um zu sehen, was dort ersetzt wird.	Choisissez le dossier du projet restauré pour voir ce qui y est remplacé.	Elija la carpeta del proyecto restaurado para ver qué se sustituye allí.
+Choose the part by hand only	Artikel nur von Hand wählen	Choisir l'article à la main seulement	Elegir el artículo solo a mano
 Choose the symbol to draw instead	Wählen Sie das Symbol, das stattdessen gezeichnet wird	Choisissez le symbole à dessiner à la place	Elija el símbolo que se dibujará en su lugar
 Choose the symbol to draw instead. A double click replaces at once.	Wählen Sie das Symbol, das stattdessen gezeichnet wird. Ein Doppelklick ersetzt sofort.	Choisissez le symbole à dessiner à la place. Un double-clic remplace aussitôt.	Elija el símbolo que se dibujará en su lugar. Un doble clic lo reemplaza de inmediato.
 Choose the symbol to replace	Wählen Sie das Symbol, das ersetzt wird	Choisissez le symbole à remplacer	Elija el símbolo que se reemplazará
@@ -1213,6 +1216,7 @@ Core designations separated by blanks	Aderbezeichnungen, durch Leerzeichen getre
 Core labels placed by hand	Aderbeschriftung von Hand platziert	Repères d'âmes placés manuellement	Rótulos de conductores colocados a mano
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Adern 1, 2, 3 … für die gekreuzten Verbindungen, dazu GNYE	Conducteurs 1, 2, 3 … pour les fils croisés, plus GNYE	Conductores 1, 2, 3 … para los cables cruzados, más GNYE
 Cores against the part: not verified, the part is unknown or states none	Adern gegen den Artikel: nicht nachgewiesen, der Artikel ist unbekannt oder nennt keine	Conducteurs par rapport à l'article : non vérifié, l'article est inconnu ou n'en indique aucun	Conductores frente al artículo: no verificado, el artículo es desconocido o no indica ninguno
+Cores needed	Benötigte Adern	Conducteurs nécessaires	Conductores necesarios
 Cores of the part the cable does not have: {}	Adern des Artikels, die das Kabel nicht hat: {}	Conducteurs de l'article que le câble n'a pas : {}	Conductores del artículo que el cable no tiene: {}
 Corner {}	Ecke {}	Coin {}	Esquina {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Ecke: zwei Verbindungslinien im rechten Winkel; bei eingeschaltetem Auto-Connect werden Anschlusspunkte, die ihren Armen gegenüberliegen, mit ihr verdrahtet	Coin : deux fils à angle droit ; avec l'auto-connexion activée, les points de connexion face à ses bras y sont reliés	Esquina: dos cables en ángulo recto; con la autoconexión activada, los puntos de conexión enfrentados a sus brazos se cablean a ella
@@ -1317,6 +1321,7 @@ Dash-dot-dot	Strich-Punkt-Punkt	Trait double point	Trazo y dos puntos
 Dashed	Gestrichelt	Pointillé	Discontinuo
 Data entered by hand was replaced in {} macro boxes	Von Hand eingegebene Daten wurden in {} Makrokästen ersetzt	Des données saisies à la main ont été remplacées dans {} boîtes de macro	Se sustituyeron datos introducidos a mano en {} cajas de macro
 Data of an existing connection	Daten einer vorhandenen Verbindung	Données d'une liaison existante	Datos de una conexión existente
+Data of the cable, its potentials or the part is missing, so this was not compared	Daten des Kabels, seiner Potenziale oder des Artikels fehlen, deshalb wurde dies nicht verglichen	Des données du câble, de ses potentiels ou de l'article manquent, donc ceci n'a pas été comparé	Faltan datos del cable, de sus potenciales o del artículo, por lo que esto no se comparó
 Data of the project: {}	Daten des Projekts: {}	Données du projet : {}	Datos del proyecto: {}
 Date format	Datumsformat	Format de date	Formato de fecha
 Day	Tag	Jour	Día
@@ -1704,6 +1709,7 @@ Dwelling units	Wohneinheiten	Logements	Viviendas
 Dynamic input	Dynamische Eingabe	Saisie dynamique	Entrada dinámica
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Z. B. eines für den Motor und eines für seine Bremse; sonst ein Kabel je Gerätepaar	P. ex. un pour le moteur et un pour son frein ; sinon un câble par paire d'appareils	P. ej. uno para el motor y otro para su freno; si no, un cable por par de dispositivos
 EPLAN master data: {}	EPLAN-Stammdaten: {}	Données de base EPLAN : {}	Datos maestros de EPLAN: {}
+Each cable takes the first part of the list with enough cores for its connections and spares, never a thinner one or one for a lower voltage.	Jedes Kabel nimmt den ersten Artikel der Liste mit genug Adern für seine Verbindungen und Reserven, nie einen dünneren oder einen für eine niedrigere Spannung.	Chaque câble prend le premier article de la liste qui a assez de conducteurs pour ses liaisons et réserves, jamais un plus fin ni un pour une tension plus basse.	Cada cable toma el primer artículo de la lista con conductores suficientes para sus conexiones y reservas, nunca uno más fino ni uno para una tensión menor.
 Each click into the page places the next one; Esc ends it	Jeder Klick in die Seite platziert die nächste; Esc beendet es	Chaque clic dans la page place la suivante ; Échap y met fin	Cada clic en la página coloca la siguiente; Esc lo termina
 Each cycle of the simulation is one cycle of the PLC: the simulation waits for it	Jeder Zyklus der Simulation ist ein Zyklus der SPS: die Simulation wartet auf sie	Chaque cycle de la simulation est un cycle de l'automate : la simulation l'attend	Cada ciclo de la simulación es un ciclo del PLC: la simulación lo espera
 Each device tag of the column links to its device on a report page	Jedes Betriebsmittelkennzeichen der Spalte verweist auf einer Auswertungsseite auf sein Betriebsmittel	Chaque repère d'appareil de la colonne renvoie à son appareil sur une page de rapport	Cada identificador de dispositivo de la columna enlaza con su dispositivo en una página de informe
@@ -3124,6 +3130,7 @@ No cabinet stands in this room yet.	In diesem Raum steht noch kein Schaltschrank
 No cable duct or routing path here	Hier ist kein Kabelkanal oder Verlegeweg	Pas de goulotte ni de chemin de routage ici	Aquí no hay ninguna canaleta ni ruta de tendido
 No cable ducts or routing paths	Keine Kabelkanäle oder Verlegewege	Aucune goulotte ni chemin de routage	No hay canaletas ni rutas de tendido
 No cable passage to {}: wires to it are not routed	Keine Kabeldurchführung zu {}: Drähte dorthin werden nicht verlegt	Aucun passage de câbles vers {} : les fils vers elle ne sont pas acheminés	Ningún paso de cables hacia {}: los cables hacia él no se tienden
+No cable to choose a part for.	Kein Kabel, für das ein Artikel zu wählen ist.	Aucun câble pour lequel choisir un article.	Ningún cable para el que elegir un artículo.
 No cables defined.	Keine Kabel definiert.	Aucun câble défini.	No hay cables definidos.
 No cables yet – Connections › Cables	Noch keine Kabel – Verbindungen › Kabel	Pas encore de câbles – Liaisons › Câbles	Aún no hay cables – Conexiones › Cables
 No cables yet. Draw a cable definition across wires or add a cable.	Noch keine Kabel. Eine Kabeldefinition über Verbindungen zeichnen oder ein Kabel anlegen.	Pas encore de câbles. Tracer une définition de câble à travers des fils ou ajouter un câble.	Aún no hay mangueras. Trace una definición de manguera a través de cables o añada una manguera.
@@ -3196,6 +3203,7 @@ No pairs	Keine Paare	Aucune paire	Sin pares
 No panel items: place the devices in the panel layout.	Keine Teile: Geräte im Schaltschrankaufbau platzieren.	Aucun élément : placez les appareils dans l'implantation d'armoire.	No hay elementos: coloque los equipos en la disposición del armario.
 No part	Kein Artikel	Aucun article	Sin artículo
 No part matches.	Kein Artikel passt.	Aucun article ne correspond.	Ningún artículo coincide.
+No part of the list fits	Kein Artikel der Liste passt	Aucun article de la liste ne convient	Ningún artículo de la lista sirve
 No part yet: placed with this one, which becomes its part	Noch kein Artikel: wird mit diesem platziert, der dann sein Artikel ist	Pas encore d'article : placé avec celui-ci, qui devient son article	Aún sin artículo: se coloca con este, que pasa a ser su artículo
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Noch keine Artikel für Bodenmontage gekennzeichnet. In der Artikelverwaltung kennzeichnen: Artikeleditor › Montagedaten › Bodenmontage.	Aucun article encore marqué pour le montage au sol. Marquez-en un dans la gestion des articles : éditeur d'article › Données de montage › Montage au sol.	Aún no hay artículos marcados para montaje en suelo. Marque uno en la gestión de artículos: editor de artículos › Datos de montaje › Montaje en suelo.
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	Noch keine Artikel für Wandmontage gekennzeichnet. In der Artikelverwaltung kennzeichnen: Artikeleditor › Montagedaten › Wandmontage.	Aucun article encore marqué pour le montage mural. Marquez-en un dans la gestion des articles : éditeur d'article › Données de montage › Montage mural.	Aún no hay artículos marcados para montaje mural. Marque uno en la gestión de artículos: editor de artículos › Datos de montaje › Montaje mural.
@@ -4602,6 +4610,9 @@ Select an item in the list or in the 3D view.	Teil in der Liste oder in der 3D-A
 Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Elemente wählen und ziehen; die Griffe des gewählten ändern seine Größe, sein runder Griff dreht es; Entf löscht	Sélectionner et glisser des éléments ; les poignées de l'élément sélectionné changent sa taille, sa poignée ronde le fait pivoter ; Suppr supprime	Selecciona y arrastra elementos; los tiradores del seleccionado cambian su tamaño, su tirador redondo lo gira; Supr elimina
 Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Knoten und Umrisse auswählen und ziehen, die Ecken eines gewählten Umrisses und seinen runden Griff; Hintergrund ziehen zum Verschieben, Mausrad zum Zoomen	Sélectionner et déplacer des nœuds et des contours, les coins d'un contour sélectionné et sa poignée ronde ; faire glisser le fond pour défiler, molette pour zoomer	Selecciona y arrastra nodos y contornos, las esquinas de un contorno seleccionado y su tirador redondo; arrastra el fondo para desplazar, la rueda para hacer zoom
 Select assembly	Baugruppe auswählen	Sélectionner l'ensemble	Seleccionar conjunto
+Select cable parts	Kabelartikel wählen	Choisir les articles de câble	Elegir artículos de cable
+Select cable parts leaves this cable alone	„Kabelartikel wählen“ fasst dieses Kabel nicht an	« Choisir les articles de câble » laisse ce câble tel quel	«Elegir artículos de cable» no toca este cable
+Select cable parts…	Kabelartikel wählen…	Choisir les articles de câble…	Elegir artículos de cable…
 Select device	Betriebsmittel wählen	Sélectionner l'appareil	Seleccionar dispositivo
 Select it in the floor plan	Im Grundriss auswählen	La sélectionner dans le plan	Seleccionarla en el plano
 Select none	Nichts auswählen	Ne rien sélectionner	No seleccionar nada
@@ -4918,6 +4929,7 @@ Source: {}	Quelle: {}	Source : {}	Origen: {}
 Space	Leertaste	Espace	Espacio
 Space behind the door that devices must keep free (door-mounted devices, handles)	Raum hinter der Tür, den Betriebsmittel freihalten müssen (Türeinbaugeräte, Griffe)	Espace derrière la porte à laisser libre (appareils en porte, poignées)	Espacio detrás de la puerta que los dispositivos deben dejar libre (dispositivos en puerta, manetas)
 Space kept free of routes, or for one class only: click two corners	Raum, der frei von Verlegungen bleibt oder nur einer Klasse vorbehalten ist: zwei Ecken klicken	Espace gardé libre de tracés, ou pour une seule classe : cliquer deux angles	Espacio libre de recorridos, o solo para una clase: haga clic en dos esquinas
+Spare cores	Reserveadern	Conducteurs de réserve	Conductores de reserva
 Spare terminal {} added to {}	Reserveklemme {} zu {} hinzugefügt	Borne de réserve {} ajoutée à {}	Borne de reserva {} añadido a {}
 Spare terminals	Reserveklemmen	Bornes de réserve	Bornes de reserva
 Special text	Sondertext	Texte spécial	Texto especial
@@ -5437,6 +5449,7 @@ The linked file is not found; the embedded copy is drawn	Die verknüpfte Datei w
 The list changed since it was shown	Die Liste hat sich geändert, seit sie angezeigt wurde	La liste a changé depuis son affichage	La lista cambió desde que se mostró
 The list changed since it was shown. Try again.	Die Liste hat sich seit der Anzeige geändert. Versuchen Sie es erneut.	La liste a changé depuis son affichage. Réessayez.	La lista cambió desde que se mostró. Inténtelo de nuevo.
 The list changed since it was shown; nothing was changed.	Die Liste hat sich seit der Anzeige geändert; es wurde nichts geändert.	La liste a changé depuis son affichage ; rien n'a été modifié.	La lista cambió desde que se mostró; no se cambió nada.
+The list is empty: every cable part is taken, the nearest cross-section and then the fewest cores first.	Die Liste ist leer: Jeder Kabelartikel kommt in Frage, der nächste Querschnitt und dann die wenigsten Adern zuerst.	La liste est vide : tous les câbles sont pris, la section la plus proche puis le moins de conducteurs d'abord.	La lista está vacía: se toman todos los cables, primero la sección más próxima y después menos conductores.
 The list is not complete.	Die Liste ist nicht vollständig.	La liste n'est pas complète.	La lista no está completa.
 The list of known computers cannot be read: {}	Die Liste der bekannten Computer kann nicht gelesen werden: {}	La liste des ordinateurs connus ne peut pas être lue : {}	No se puede leer la lista de equipos conocidos: {}
 The list of the contacts of a device at its main function, each with the place it is drawn at.	Die Liste der Kontakte eines Betriebsmittels an seiner Hauptfunktion, jeder mit der Stelle, an der er gezeichnet ist.	La liste des contacts d'un appareil à sa fonction principale, chacun avec l'endroit où il est dessiné.	La lista de los contactos de un dispositivo en su función principal, cada uno con el lugar donde está dibujado.
@@ -5808,6 +5821,8 @@ The {} marked terminals of {}	Die {} markierten Klemmen von {}	Les {} bornes mar
 Their places, sizes and busbars are set in the Buildings pane.	Ihre Orte, Maße und Schienen werden im Bereich Gebäude eingestellt.	Leurs emplacements, dimensions et barrettes se règlent dans le volet Bâtiments.	Sus lugares, medidas y barras se ajustan en el panel Edificios.
 Theme	Farbschema	Thème	Tema
 Then by…	Dann nach…	Puis par…	Luego por…
+Then choose their parts from the preselection list	Danach ihre Artikel aus der Vorauswahlliste wählen	Puis choisir leurs articles dans la liste de présélection	Después elegir sus artículos de la lista de preselección
+Then number the generated cables	Danach die erzeugten Kabel nummerieren	Puis numéroter les câbles générés	Después numerar los cables generados
 There are several planned devices {} in the segment: change the tag of one of them	Es gibt mehrere geplante Geräte {} im Segment: ändern Sie das Kennzeichen eines davon	Il y a plusieurs appareils planifiés {} dans le segment : modifiez le repère de l'un d'eux	Hay varios equipos planificados {} en el segmento: cambie la identificación de uno de ellos
 There are several projects in it. Open one:	Darin sind mehrere Projekte. Öffnen Sie eines:	Il contient plusieurs projets. Ouvrez-en un :	Contiene varios proyectos. Abra uno:
 There are several segments {}: rename one of them	Es gibt mehrere Segmente {}: benennen Sie eines davon um	Il y a plusieurs segments {} : renommez l'un d'eux	Hay varios segmentos {}: cambie el nombre de uno de ellos
@@ -6089,6 +6104,7 @@ Visible	Sichtbar	Visible	Visible
 Voltage (line to line)	Spannung (Außenleiter)	Tension (entre phases)	Tensión (entre fases)
 Voltage at maximum power	Spannung bei maximaler Leistung	Tension à puissance maximale	Tensión a potencia máxima
 Voltage drop: {} V ({} %)	Spannungsfall: {} V ({} %)	Chute de tension : {} V ({} %)	Caída de tensión: {} V ({} %)
+Voltage up to	Spannung bis	Tension jusqu'à	Tensión hasta
 Voltage: {} V AC	Spannung: {} V AC	Tension : {} V CA	Tensión: {} V CA
 Voltage: {} V DC	Spannung: {} V DC	Tension : {} V CC	Tensión: {} V CC
 WASM plugin (ZIP)	WASM-Plugin (ZIP)	Plugin WASM (ZIP)	Plugin WASM (ZIP)
@@ -6386,6 +6402,7 @@ from the cross-section	aus dem Querschnitt	selon la section	según la sección
 from the definition point on page {}	vom Definitionspunkt auf Seite {}	du point de définition de la page {}	del punto de definición de la página {}
 from the parts	aus den Artikeln	d'après les articles	de los artículos
 from the wire	von der Leitung	du fil	del hilo
+from this many cores in use	ab so vielen belegten Adern	à partir d'autant de conducteurs utilisés	a partir de este número de conductores en uso
 gh is not signed in to GitHub. Sign in once in a terminal, then ask again:	gh ist nicht bei GitHub angemeldet. Melden Sie sich einmal in einem Terminal an, dann fragen Sie erneut:	gh n'est pas connecté à GitHub. Connectez-vous une fois dans un terminal, puis interrogez à nouveau :	gh no ha iniciado sesión en GitHub. Iníciela una vez en un terminal y pregunte otra vez:
 given	vorgegeben	imposée	fijada
 gone	fehlt	disparu	ya no existe
@@ -6525,6 +6542,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {} (in development)	{} (in Entwicklung)	{} (en développement)	{} (en desarrollo)
 {} (locked by {})	{} (gesperrt von {})	{} (verrouillé par {})	{} (bloqueado por {})
 {} (missing)	{} (fehlt)	{} (manquant)	{} (falta)
+{} (new)	{} (neu)	{} (nouveau)	{} (nuevo)
 {} (no counterpart)	{} (kein Gegenstück)	{} (sans contrepartie)	{} (sin contraparte)
 {} (no page)	{} (keine Seite)	{} (aucune page)	{} (ninguna página)
 {} (no such device)	{} (Gerät existiert nicht)	{} (appareil inexistant)	{} (el equipo no existe)

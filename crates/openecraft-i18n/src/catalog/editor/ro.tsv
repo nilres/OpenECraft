@@ -40,6 +40,7 @@
 0: that of the use	0: cea a utilizării
 0: that of the use or of the room	0: cea a utilizării sau a încăperii
 0: the slats lie flat; 90: closed, the outer edge down; below 0: the outer edge up	0: lamelele stau orizontal; 90: închise, muchia exterioară în jos; sub 0: muchia exterioară în sus
+0: the voltage of the part, unlimited without one	0: tensiunea articolului, nelimitată fără ea
 1 cable duct	1 canal de cablu
 1 connection drawn automatically	1 conexiune desenată automat
 1 device	1 aparat
@@ -157,6 +158,7 @@ Across flats	Deschidere cheie
 Active: a filter that is not active stays in the form and keeps every row	Activ: un filtru care nu este activ rămâne în formular și păstrează toate rândurile
 Actuators on the door	Elemente de acționare pe ușă
 Add I/O point texts	Adaugă textele unui punct I/O
+Add a cable part…	Adaugă un articol de cablu…
 Add a command	Adăugare comandă
 Add a fixing here	Adaugă o fixare aici
 Add a level	Adăugați un nivel
@@ -554,6 +556,7 @@ Choose file…	Alegere fișier…
 Choose image…	Alege imaginea…
 Choose pages	Alegere pagini
 Choose the building.	Alegeți clădirea.
+Choose the part by hand only	Alege articolul doar manual
 Choose the symbol to draw instead	Alegeți simbolul care se desenează în loc
 Choose the symbol to replace	Alegeți simbolul de înlocuit
 Chooses the pages whose structure starts with this	Alege paginile a căror structură începe cu aceasta
@@ -764,6 +767,7 @@ Core designations separated by blanks	Denumirile firelor, separate prin spații
 Core labels placed by hand	Etichetele firelor plasate manual
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Fire 1, 2, 3 … pentru conductoarele intersectate, plus GNYE
 Cores against the part: not verified, the part is unknown or states none	Conductoare față de articol: neverificat, articolul este necunoscut sau nu indică niciunul
+Cores needed	Conductoare necesare
 Cores of the part the cable does not have: {}	Conductoarele articolului pe care cablul nu le are: {}
 Corner {}	Colțul {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Colț: două fire în unghi drept; cu conectarea automată activă, punctele de conexiune aflate în fața brațelor sale sunt cablate la el
@@ -835,6 +839,7 @@ Dark grid	Grilă închisă
 Dash-dot	Linie-punct
 Dashed	Întrerupt
 Data entered by hand was replaced in {} macro boxes	Datele introduse manual au fost înlocuite în {} casete macro
+Data of the cable, its potentials or the part is missing, so this was not compared	Lipsesc date ale cablului, ale potențialelor sale sau ale articolului, deci nu s-a făcut comparația
 Data of the project: {}	Datele proiectului: {}
 Day	Zi
 Daylight	Lumină naturală
@@ -1093,6 +1098,7 @@ Duct fill	Umplere canal
 Duct fill limit	Limită de umplere a canalului
 Duplicate	Duplicare
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	De ex. unul pentru motor și unul pentru frâna lui; altfel un cablu pentru fiecare pereche de aparate
+Each cable takes the first part of the list with enough cores for its connections and spares, never a thinner one or one for a lower voltage.	Fiecare cablu primește primul articol din listă cu destule conductoare pentru conexiuni și rezerve, niciodată unul mai subțire sau pentru o tensiune mai mică.
 Each click into the page places the next one; Esc ends it	Fiecare clic în pagină o plasează pe următoarea; Esc încheie
 Each device tag of the column links to its device on a report page	Fiecare marcaj de dispozitiv din coloană trimite la dispozitivul său pe o pagină de raport
 Each example builds on the one before and shows more of the features.	Fiecare exemplu se bazează pe cel anterior și arată mai multe funcții.
@@ -2098,6 +2104,7 @@ No blinds	Fără jaluzele
 No bus systems.	Nu există sisteme de magistrală.
 No busbar	Fără bară
 No cable passage to {}: wires to it are not routed	Nicio trecere de cabluri spre {}: conductoarele spre aceasta nu sunt pozate
+No cable to choose a part for.	Niciun cablu pentru care să se aleagă un articol.
 No cables defined.	Nu sunt definite cabluri.
 No cables yet. Draw a cable definition across wires or add a cable.	Încă nu există cabluri. Desenați o definire de cablu peste conductoare sau adăugați un cablu.
 No change requests yet.	Încă nu există cereri de modificare.
@@ -2137,6 +2144,7 @@ No other cabinet in the project	Niciun alt dulap în proiect
 No other symbol fits these placements	Niciun alt simbol nu se potrivește acestor amplasări
 No panel items: place the devices in the panel layout.	Niciun element de tablou: plasați dispozitivele în amplasarea în tablou.
 No part matches.	Niciun articol nu corespunde.
+No part of the list fits	Niciun articol din listă nu se potrivește
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Încă niciun articol marcat pentru montaj pe pardoseală. Marcați unul în gestionarea articolelor: editorul de articole › Date de montaj › Montaj pe pardoseală.
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	Încă niciun articol marcat pentru montaj pe perete. Marcați unul în gestionarea articolelor: editorul de articole › Date de montaj › Montaj pe perete.
 No parts of the product group Cables in the parts database.	Nu există articole din grupa de produse Cabluri în baza de date de articole.
@@ -3131,6 +3139,9 @@ Select an item in the list or in the 3D view.	Selectați un element din listă s
 Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Selectați și glisați elemente; mânerele celui selectat îi schimbă dimensiunea, mânerul rotund îl rotește; Del șterge
 Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Selectați și trageți nodurile și contururile, colțurile unui contur selectat și mânerul lui rotund; trageți fundalul pentru deplasare, derulați pentru zoom
 Select assembly	Selectare ansamblu
+Select cable parts	Alege articolele de cablu
+Select cable parts leaves this cable alone	Comanda Alege articolele de cablu nu atinge acest cablu
+Select cable parts…	Alege articolele de cablu…
 Select device	Selectare dispozitiv
 Select none	Deselectare totală
 Select objects on the page first	Selectați întâi obiecte pe pagină
@@ -3330,6 +3341,7 @@ Source project	Proiect sursă
 Space	Spațiu
 Space behind the door that devices must keep free (door-mounted devices, handles)	Spațiul din spatele ușii pe care dispozitivele trebuie să îl lase liber (dispozitive montate în ușă, mânere)
 Space kept free of routes, or for one class only: click two corners	Spațiu păstrat liber de trasee sau rezervat unei singure clase: faceți clic pe două colțuri
+Spare cores	Conductoare de rezervă
 Spare terminal {} added to {}	Borna de rezervă {} a fost adăugată la {}
 Spare terminals	Borne de rezervă
 Special text	Text special
@@ -3628,6 +3640,7 @@ The linked file is not found; the embedded copy is drawn	Fișierul legat nu a fo
 The list changed since it was shown	Lista s-a schimbat de când a fost afișată
 The list changed since it was shown. Try again.	Lista s-a schimbat de la afișare. Încercați din nou.
 The list changed since it was shown; nothing was changed.	Lista s-a schimbat de la afișare; nu s-a modificat nimic.
+The list is empty: every cable part is taken, the nearest cross-section and then the fewest cores first.	Lista este goală: se ia în considerare orice articol de cablu, întâi secțiunea cea mai apropiată, apoi cele mai puține conductoare.
 The list is not complete.	Lista nu este completă.
 The list of the wires selected on the page shown, exported or not; they are not recorded as exported	Lista conductoarelor selectate pe pagina afișată, exportate sau nu; nu sunt înregistrate ca exportate
 The local recovery copy is of {}: your latest changes are not in it yet	Copia locală de recuperare este din {}: ultimele dvs. modificări nu sunt încă în ea
@@ -3841,6 +3854,8 @@ The {} marked terminals of {}	Cele {} borne marcate din {}
 Their places, sizes and busbars are set in the Buildings pane.	Locurile, dimensiunile și barele lor se setează în panoul Clădiri.
 Theme	Temă
 Then by…	Apoi după…
+Then choose their parts from the preselection list	Apoi alege articolele lor din lista de preselecție
+Then number the generated cables	Apoi numerotează cablurile generate
 There are several planned devices {} in the segment: change the tag of one of them	În segment există mai multe dispozitive planificate {}: schimbați marcajul unuia dintre ele
 There are several segments {}: rename one of them	Există mai multe segmente {}: redenumiți unul dintre ele
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Aceste aspecte rămân pe pagină și dispozitivele ei le moștenesc, dar numele complet al paginii, referințele încrucișate și numerele de pagină le omit
@@ -4029,6 +4044,7 @@ Visible	Vizibil
 Voltage (line to line)	Tensiune (între faze)
 Voltage at maximum power	Tensiune la putere maximă
 Voltage drop: {} V ({} %)	Cădere de tensiune: {} V ({} %)
+Voltage up to	Tensiune până la
 Voltage: {} V AC	Tensiune: {} V AC
 Voltage: {} V DC	Tensiune: {} V DC
 WASM plugin (ZIP)	Plugin WASM (ZIP)
@@ -4238,6 +4254,7 @@ empty	goală
 from the definition point on page {}	de la punctul de definire de pe pagina {}
 from the parts	din articole
 from the wire	de la conductor
+from this many cores in use	de la atâtea conductoare folosite
 given	dată
 horizontal	orizontal
 if	dacă
@@ -4329,6 +4346,7 @@ x {}, z {}	x {}, z {}
 {} (in development)	{} (în dezvoltare)
 {} (locked by {})	{} (blocat de {})
 {} (missing)	{} (lipsește)
+{} (new)	{} (nou)
 {} (no such device)	{} (aparat inexistent)
 {} (not defined)	{} (nedefinit)
 {} (not placed in the layout)	{} (neplasat în amplasare)
