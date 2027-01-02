@@ -225,11 +225,12 @@ pub fn compiled() -> usize {
 pub const EXPENSIVE_STEPS: u64 = format_lang::DEFAULT_BUDGET / 5;
 
 /// The most elements the sets a step of a path names may have, by name: the set hops of
-/// `schema::path` (the functions of a device, the connection points of a function or a
+/// `schema::path` (the functions of a device or on a page, the connection points of a function or a
 /// device, what a connection point is wired to). Every other name leads to one value.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct SetSizes {
     pub functions: u64,
+    pub page_functions: u64,
     pub connection_points: u64,
     pub target: u64,
     pub device_parts: u64,
@@ -241,7 +242,7 @@ impl Default for SetSizes {
     /// What a definition alone is estimated with: a device of some functions with a few
     /// connection points each, each wired to a few others.
     fn default() -> SetSizes {
-        SetSizes { functions: 8, connection_points: 16, target: 4, device_parts: 4, channels: 16, station_cards: 16 }
+        SetSizes { functions: 8, page_functions: 64, connection_points: 16, target: 4, device_parts: 4, channels: 16, station_cards: 16 }
     }
 }
 
@@ -302,13 +303,15 @@ impl SetSizes {
         let channels = channels_of.into_values().max().unwrap_or(1).max(1);
         let device_parts = prj.devices.values().map(|d| d.parts.len() as u64).max().unwrap_or(1).max(1);
         let station_cards = (prj.plc_cards.len() as u64).max(1);
-        SetSizes { functions, connection_points: device_pins, target: most_wires, device_parts, channels, station_cards }
+        let page_functions = prj.pages.iter().map(|p| p.symbols.len() as u64).max().unwrap_or(1).max(1);
+        SetSizes { functions, page_functions, connection_points: device_pins, target: most_wires, device_parts, channels, station_cards }
     }
 
     /// The most elements the set of a name may have, 1 for a name that is no set.
     fn of_name(&self, name: &str) -> u64 {
         match name {
             "device_functions" => self.functions,
+            "page_functions" => self.page_functions,
             "connection_points" => self.connection_points,
             "target" | "signal_target" => self.target,
             "device_parts" => self.device_parts,

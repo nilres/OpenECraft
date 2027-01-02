@@ -61,6 +61,8 @@ pub enum Purpose {
     Dictionary,
     /// The missing words of the project texts filled in by a translator (CSV, Excel).
     MissingWords,
+    /// The bill of materials with quantities edited in a spreadsheet (CSV, Excel).
+    BillQuantities,
     /// Another project that gets report pages of this one.
     OutputTarget,
     /// PLC hardware configuration (AutomationML).
@@ -176,6 +178,7 @@ impl FileKind for Purpose {
             Purpose::SymbolImage => (tr("Drawings and images (DXF, DWG, SVG, PNG, JPEG)"), &["dxf", "dwg", "svg", "png", "jpg", "jpeg"]),
             Purpose::Document => (tr("Documents"), &["pdf", "docx", "doc", "xlsx", "xls", "pptx", "odt", "ods", "png", "jpg", "jpeg", "txt", "*"]),
             Purpose::Table(_) | Purpose::MissingWords => (tr("CSV or Excel"), &["csv", "txt", "xlsx"]),
+            Purpose::BillQuantities => (tr("CSV or Excel"), &["csv", "xlsx"]),
             Purpose::Dictionary => ("CSV", &["csv", "txt"]),
             // The importers of plugins read further files.
             Purpose::ImportProject => (tr("Project of another program"), &["epr", "epj", "*"]),

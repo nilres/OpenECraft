@@ -11,6 +11,7 @@
 3D routing	3D 布线
 3D view	3D 视图
 A connection class needs a name	连接类别需要名称
+A copy replaces the page of the same name in its place; the devices drawn on that page keep their tags	副本在原位置替换同名的页；该页上绘制的设备保留其标识
 A cutout needs a width and a height	开孔需要宽度和高度
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	灯具仅根据其光通量计算：请为其部件指定配光
 A motion named {} already exists	名为 {} 的运动已存在
@@ -104,6 +105,7 @@ Circuit breaker	断路器
 Circuits	回路
 Class	类别
 Classes	类别
+Classification	分类
 Clear filters	清除筛选器
 Clearance bottom	底部间距
 Clearance top	顶部间距
@@ -638,6 +640,7 @@ PVC (70 °C)	PVC (70 °C)
 Packaging quantity	包装数量
 Page	页
 Page description	页描述
+Page name	页名
 Page name as shown by list_pages	list_pages 显示的页名
 Page name as shown by list_pages (default: all pages)	list_pages 显示的页名（默认：所有页）
 Page name {} is used more than once: cross references are ambiguous	页名 {} 被多次使用：交叉引用不明确
@@ -663,6 +666,8 @@ Part data is maintained in the parts management	部件数据在部件管理中�
 Part number	部件编号
 Part number already exists	部件编号已存在
 Part number of the luminaire	灯具的部件号
+Part numbers	部件编号
+Part numbers that differ only in case	仅大小写不同的部件编号
 Part picture	部件图片
 Part {}	部件 {}
 Partition	隔板
@@ -697,6 +702,7 @@ Poles	极数
 Ports	端口
 Pos	位
 Position	位置
+Position number	位置编号
 Position switch, proximity sensor	位置开关、接近开关
 Position switches	位置开关
 Potential	电位
@@ -918,6 +924,7 @@ Subproject name	子项目名称
 Subsystem	子系统
 Successor	后续产品
 Summary	摘要
+Supplementary field	附加字段
 Supplier	供应商
 Supply	供给
 Supply system	供电系统
@@ -954,6 +961,7 @@ Texts	文本
 The PLC plugin is switched off	PLC 插件已关闭
 The change could not be made an undo step and was not made	无法将此更改记录为撤销步骤，因此未执行
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	按顺序排列的命令：[{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
+The copies get the next number after the highest one of their structure or section	副本获得其结构或部分中最大编号之后的下一个编号
 The doors shown closed (otherwise they are left out and the inside shows)	显示关闭的门（否则省略门，可看到内部）
 The first {} of {} rows	前 {} 行，共 {} 行
 The freestanding PV array {} stands outside the plot boundary	地面光伏阵列 {} 位于场地边界之外
@@ -1020,6 +1028,7 @@ Unknown face: {}	未知面：{}
 Unknown field: {}	未知字段：{}
 Unknown format: {}	未知格式：{}
 Unknown function definition: {}	未知功能定义：{}
+Unknown handle: {}	未知的固定点：{}
 Unknown kind of library item: {}	未知的库条目类型：{}
 Unknown kind of library item: {} (kinds: {})	未知的库条目类型: {}（类型: {}）
 Unknown language: {}	未知语言：{}
@@ -1127,6 +1136,7 @@ yes	是
 {} cannot be operated by hand	{} 无法手动操作
 {} circuits	{} 个回路
 {} does not stand on the floor: choose a part marked for floor mounting	{} 不是落地式：请选择标记为落地安装的部件
+{} errors, {} warnings	{} 个错误，{} 个警告
 {} exists already	{} 已存在
 {} exists already: pass overwrite to replace it	{} 已存在：传入 overwrite 以替换
 {} is not a PNG or JPEG image	{} 不是 PNG 或 JPEG 图像

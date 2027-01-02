@@ -27,6 +27,7 @@
 pub mod access;
 pub mod accessory;
 pub mod api;
+pub mod areas;
 pub mod base64;
 mod bmecat;
 pub mod bundled;
