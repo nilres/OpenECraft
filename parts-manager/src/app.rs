@@ -30,7 +30,7 @@ pub enum Purpose {
 impl FileKind for Purpose {
     fn filter(self) -> (&'static str, &'static [&'static str]) {
         match self {
-            Purpose::Parts => (tr("Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)"), &["csv", "json", "xml", "txt", "edz", "zip"]),
+            Purpose::Parts => (tr("Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)"), &["csv", "json", "xml", "txt", "edz", "aasx", "zip", "wspak"]),
             Purpose::Model(kind) => kind.filter(),
             Purpose::Logo => (tr("Images (PNG, JPEG, GIF, WebP, SVG)"), &["png", "jpg", "jpeg", "gif", "webp", "svg"]),
             Purpose::CatalogZip => (tr("Parts folder (ZIP)"), &["zip"]),

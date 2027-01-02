@@ -19,6 +19,7 @@ use openecraft_core::properties::PropDef;
 use openecraft_core::model::*;
 use openecraft_core::ops::Clip;
 use openecraft_core::render::{self, Draw, Ink};
+use openecraft_core::member_order::{Move, SortBy};
 use openecraft_core::marking::{self, Category, Column, Scheme};
 use openecraft_core::{item_numbers, macro_boxes, plc, strips, symbols};
 use egui::{vec2, RichText};
@@ -53,6 +54,8 @@ pub struct EngineeringUi {
     pub strip: String,
     /// The marked terminals and the numbering of the strip.
     pub numbering: super::member_numbers_ui::NumberingUi,
+    /// Joined terminals take falling levels: the first one is on the top level.
+    pub falling: bool,
     /// The tag typed for a new terminal strip (New terminal strip dialog).
     pub new_strip: Option<String>,
     pub show_plc: bool,
@@ -935,6 +938,8 @@ pub struct StripsOut {
     pub new_strip: bool,
     /// The page and the terminal to show.
     pub jump: Option<(usize, u64)>,
+    /// The part selection is to be opened for the area of a strip that begins at a terminal.
+    pub area_part: Option<(String, u64)>,
 }
 
 /// The menu of the reports that show `strip`. `can`: whether the commands are there, else why not.
@@ -998,6 +1003,50 @@ impl StripKept {
     }
 }
 
+impl StripKept {
+    /// Why the terminals may not get another order that is written on all of them.
+    fn order(&self) -> Option<&str> {
+        self.moves.iter().find_map(Option::as_deref)
+    }
+
+    /// Why the marked terminals `ids`, which move together, stay in their places and on their blocks.
+    fn marked(&self, ids: &[u64]) -> Option<&str> {
+        self.list.iter().zip(&self.moves).filter(|(t, _)| ids.contains(&t.id)).find_map(|(_, why)| why.as_deref())
+    }
+}
+
+/// The areas of `strip` with their parts and the menu that changes them; gives the main terminal whose area is to get
+/// another part. `can`: whether the commands are there, else why not.
+fn strip_areas(ui: &mut egui::Ui, session: &Session, strip: &str, can: (bool, &str), sections: &[Arc<ReadOnly>], steps: &mut Vec<Step>) -> Option<u64> {
+    let mut asked = None;
+    let prj = &session.prj;
+    for a in strips::areas::areas(prj, strip) {
+        let (Some(id), [first, ..], Some(last)) = (a.main, a.terminals.as_slice(), a.terminals.last()) else { continue };
+        ui.horizontal_wrapped(|ui| {
+            ui.label(if first.id == last.id { tr_fmt!("Area {}", first.key) } else { tr_fmt!("Area {} to {}", first.key, last.key) });
+            let shut = kept(sections, |l| l.terminal_state(prj, first));
+            let shown = if a.part.is_empty() { tr("Part of the strip") } else { &a.part };
+            let menu = ui.add_enabled_ui(can.0 && shut.is_none(), |ui| {
+                ui.menu_button(shown, |ui| {
+                    if ui.button(tr("Choose a part…")).on_hover_text(tr("The terminal parts that fit the terminals of the area")).clicked() {
+                        asked = Some(id);
+                        ui.close();
+                    }
+                    if ui.add_enabled(!a.part.is_empty(), egui::Button::new(tr("Part of the strip"))).clicked() {
+                        steps.push(Step::AreaPart { strip: strip.to_string(), id, part: String::new() });
+                        ui.close();
+                    }
+                });
+            });
+            menu.response.on_disabled_hover_text(shut.unwrap_or(can.1));
+            if a.open() > 0 {
+                ui.weak(tr_fmt!("{} open templates", a.open()));
+            }
+        });
+    }
+    asked
+}
+
 /// The Terminal strips pane: what was typed or dragged becomes an open edit, the clicks are given back.
 /// `can_add`: a new terminal strip may be made now. `sections`: what working sections keep off the project, with the reason.
 #[allow(clippy::too_many_lines)]
@@ -1027,6 +1076,8 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
     // Why a control is unavailable: what keeps it, else the plugin.
     let why = |kept: &Option<String>| kept.clone().unwrap_or_else(|| off.clone());
     let settings = commands && shut.data.is_none();
+    let marked_ids = st.numbering.ids();
+    let marked = shut.marked(&marked_ids);
     let mut spares = data.spares;
     // Typing and dragging stay open; the clicks are steps.
     let mut opens: Vec<Open> = Vec::new();
@@ -1054,8 +1105,42 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     out.steps.push(Step::Renumber(strip.clone()));
                 }
                 ui.toggle_value(&mut st.numbering.open, tr("Number by rule…")).on_hover_text(tr("Start, step, prefix, sequence and what becomes of letters, levels, N and PE"));
-                if ui.add_enabled(commands && shut.sort.is_none(), egui::Button::new(tr("Sort by designation"))).on_disabled_hover_text(why(&shut.sort)).clicked() {
-                    out.steps.push(Step::Sort(strip.clone()));
+                let no_sort = |by: SortBy| if by == SortBy::Designation { shut.sort.as_deref() } else { shut.order() };
+                if let Some(by) = super::member_numbers_ui::sort_menu(ui, &SortBy::ALL, commands, no_sort) {
+                    out.steps.push(Step::Sort { strip: strip.clone(), by });
+                }
+                if let Some(to) = super::member_numbers_ui::ends_buttons(ui, &st.numbering, &ids, marked.or((!commands).then_some(off.as_str()))) {
+                    out.steps.push(Step::MoveMarked { strip: strip.clone(), ids: st.numbering.ids(), to });
+                }
+                if !st.numbering.marked.is_empty() {
+                    let levels = openecraft_ui::ui_kit::menu_button_if(ui, commands && marked.is_none(), tr("Levels"), |ui| {
+                        ui.checkbox(&mut st.falling, tr("First terminal on the top level"));
+                        let mut join = |ui: &mut egui::Ui, levels: Option<u8>, text: &str| {
+                            if ui.button(text).clicked() {
+                                out.steps.push(Step::Join { strip: strip.clone(), ids: st.numbering.ids(), levels, falling: st.falling });
+                                ui.close();
+                            }
+                        };
+                        join(ui, None, tr("Join the marked rows into one terminal"));
+                        for n in 2..=4 {
+                            join(ui, Some(n), &tr_fmt!("Join the marked rows in groups of {}", n));
+                        }
+                        if ui.button(tr("Split into single terminals")).clicked() {
+                            out.steps.push(Step::Split { strip: strip.clone(), ids: st.numbering.ids() });
+                            ui.close();
+                        }
+                    });
+                    levels.on_disabled_hover_text(marked.unwrap_or(&off));
+                }
+                if !st.numbering.marked.is_empty() && !data.no_main_terminals {
+                    let chosen: Vec<&strips::Terminal> = rows.iter().filter_map(|r| r.terminal.as_ref()).filter(|t| st.numbering.marked.contains(&t.id)).collect();
+                    let kept_state = chosen.iter().find_map(|t| kept(sections, |l| l.terminal_state(&session.prj, t)));
+                    let main = !chosen.iter().all(|t| session.prj.pages[t.page].symbols[t.sym].area_start);
+                    let button = ui.add_enabled(commands && kept_state.is_none(), egui::Button::new(if main { tr("Make main terminals") } else { tr("Make ordinary terminals") }));
+                    let hint = tr("A main terminal begins an area of the strip that reaches to the next one: a device on the rail that can have a part of its own");
+                    if button.on_hover_text(hint).on_disabled_hover_text(kept_state.unwrap_or(&off)).clicked() {
+                        out.steps.push(Step::SetMain { strip: strip.clone(), ids: st.numbering.ids(), main });
+                    }
                 }
                 ui.separator();
                 let mut auto = !data.manual_accessories;
@@ -1066,6 +1151,15 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     .changed()
                 {
                     out.steps.push(Step::Accessories { strip: strip.clone(), automatic: auto });
+                }
+                let mut main = !data.no_main_terminals;
+                if ui
+                    .add_enabled(settings, egui::Checkbox::new(&mut main, tr("Use main terminals")))
+                    .on_hover_text(tr("The main terminals divide the strip into areas with parts of their own; without it the strip is one device with its own parts"))
+                    .on_disabled_hover_text(why(&shut.data))
+                    .changed()
+                {
+                    out.steps.push(Step::MainTerminals { strip: strip.clone(), on: main });
                 }
                 let mut rail = data.pe_rail;
                 if ui
@@ -1099,7 +1193,7 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
         });
         if st.numbering.open {
             let plan = |ids: &[u64], rule: &openecraft_core::member_numbers::Numbering| {
-                if let Some(why) = shut.sort.as_deref().or_else(|| shut.moves.iter().find_map(Option::as_deref)).filter(|_| rule.sort) {
+                if let Some(why) = shut.sort.as_deref().or_else(|| shut.order()).filter(|_| rule.sort) {
                     return Err(why.to_string());
                 }
                 let changes = openecraft_core::member_numbers::plan_terminals(&session.prj, &session.analysis.netlist, &session.analysis.connections, &strip, ids, rule)?;
@@ -1128,6 +1222,9 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                 let accessories = layout.iter().any(|e| matches!(e.kind, strips::ElementKind::EndBracket | strips::ElementKind::EndPlate));
                 if !data.manual_accessories && !accessories && !layout.is_empty() {
                     ui.weak(tr("The terminal parts name no end brackets or end plates (tech data End bracket, End plate)."));
+                }
+                if let Some(id) = strip_areas(ui, session, &strip, (commands, &off), sections, &mut out.steps) {
+                    out.area_part = Some((strip.clone(), id));
                 }
                 for j in &jumpers {
                     ui.horizontal_wrapped(|ui| {
@@ -1303,7 +1400,8 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                 let mut moved = None;
                 ui.horizontal(|ui| {
                     st.numbering.mark(ui, &ids, t.id);
-                    if let Some(why) = shut.moves.get(i).and_then(Option::as_ref) {
+                    let kept = if st.numbering.marked.contains(&t.id) { marked } else { shut.moves.get(i).and_then(Option::as_deref) };
+                    if let Some(why) = kept {
                         ui.label(RichText::new("🔒").color(crate::style::lock())).on_hover_text(why);
                         return;
                     }
@@ -1314,6 +1412,11 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                         moved = Some(false);
                     }
                 });
+                // A marked row takes the other marked ones along.
+                if let Some(up) = moved.filter(|_| st.numbering.marked.contains(&t.id)) {
+                    out.steps.push(Step::MoveMarked { strip: strip.clone(), ids: st.numbering.ids(), to: Move::Steps(if up { -1 } else { 1 }) });
+                    moved = None;
+                }
                 // Moving through the command, so the step is typed; the designations as they are.
                 if let Some((terminal, before)) = moved.and_then(|up| strips::step(&session.prj, &strip, i, up)) {
                     out.steps.push(Step::Move { strip: strip.clone(), terminal, before });

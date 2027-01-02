@@ -94,6 +94,7 @@ A large text across every page, e.g. DRAFT while a revision is being prepared; t
 A level on top of the highest one	在最高楼层之上添加一层
 A local file opens locally, a server project is opened on the project server again	本地文件在本地打开，服务器项目在项目服务器上重新打开
 A local file or a project on the project server	本地文件或项目服务器上的项目
+A main terminal begins an area of the strip that reaches to the next one: a device on the rail that can have a part of its own	主端子开始端子排的一个区域，该区域延续到下一个主端子：导轨上可以有自己部件的设备
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	运动是电路所驱动的对象：只要其阀接通，气缸就伸出；只要电机运转，工件就移动。位置开关在行程的某一段上动作。
 A mounting plane is made on the machine of the sheet metal faces	安装面在钣金面的机器上加工
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	支座上的安装平面：在 3D 视图中单击机柜的安装板或侧壁（或当前显示的面），将其放在该面前方，然后拖动夹点移动
@@ -296,6 +297,8 @@ Approving needs an approver; you are \"{}\".	只有审批人才能批准；你�
 Arc	圆弧
 Archive and version	归档和版本
 Archive project…	归档项目…
+Area {}	区域 {}
+Area {} to {}	区域 {} 到 {}
 Arrange	排列
 Array	阵列
 As a click on the page: a switch changes over, a push button is pressed for a moment	如同在页上单击：开关切换，按钮被短时按下
@@ -325,6 +328,7 @@ Assign selection	分配所选内容
 Assign to cable	分配给电缆
 Assign to existing device	分配给现有设备
 Assign to harness	分配给线束
+Assign to the area	分配给该区域
 Assign wires: select them in the schematic › Assign to cable.	分配导线：在原理图中选择导线 › 分配给电缆。
 Assigned objects and pages go into this section of the option; empty: those in a section stay there	分配的对象和页将放入选项的此分节；留空：已在分节中的保持不变
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	电网上的异步电机会增大最大短路电流 (IEC 60909-0)
@@ -513,6 +517,7 @@ Choose	选择
 Choose a cabinet first: mounting planes divide its inside.	请先选择一个机柜：安装平面划分其内部。
 Choose a fill first: a shape without a fill needs its outline	请先选择填充：没有填充的形状需要描边
 Choose a model of the service	选择服务的模型
+Choose a part…	选择部件…
 Choose a revision, a checkpoint or a project file to compare the project with.	选择要与项目进行比较的修订、检查点或项目文件。
 Choose a room first: floor-standing parts go on its floor.	请先选择房间：落地式部件放在其地面上。
 Choose another project	选择其他项目
@@ -857,6 +862,7 @@ Description {}	说明 {}
 Descriptions	描述
 Deselect	取消选择
 Designation side	标识侧
+Designations of the parts	部件的标识
 Designations separated by blanks; empty: those of the symbol	以空格分隔的代号；留空：使用符号的代号
 Designations with letters	带字母的标识
 Destination: each end shows the connection point at the other end	目标：每一端显示另一端的连接点
@@ -1189,6 +1195,7 @@ Finished changes of a project opened from the project server are saved to it by 
 First of the list	列表中的第一个
 First row	第一行
 First rung	第一个梯级
+First terminal on the top level	第一个端子位于最上层
 First value	第一个值
 Fit all plastic covers	安装所有塑料盖板
 Fit in	适配到之间
@@ -1534,6 +1541,8 @@ Its pages replace the pages taken out	其页替换已移出的页
 Its wires take their values from the potential or the project default again	其导线重新从电位或项目默认值中获取其值
 Join collinear wires	合并共线导线
 Join identifiers that get the same text	合并得到相同文本的标识符
+Join the marked rows in groups of {}	将已标记的行按每组 {} 个合并
+Join the marked rows into one terminal	将已标记的行合并为一个端子
 Join the segments here	在此连接分段
 Joins the identifier that exists	与已有的标识符合并
 Joins wire pieces in a line where nothing else connects (current page)	合并一条直线上没有其他连接的导线段（当前页）
@@ -1718,6 +1727,8 @@ Macro…	宏…
 Main earthing busbar	总接地母线
 Main part of the device	设备的主部件
 Main working window	主工作窗口
+Make main terminals	设为主端子
+Make ordinary terminals	设为普通端子
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	用格式创建自己的报表：对象、筛选、组、排序和列，并可预览
 Make the selected elements of this project equal to the compared ones	使此项目中的所选元素与比较对象一致
 Maker	制造商
@@ -1735,6 +1746,8 @@ Mark as not wirable; describe the problem in the note	标记为无法接线；�
 Mark as open	标记为待完成
 Mark as wired	标记为已接线
 Mark the row; with Shift all rows from the one marked last	标记该行；按住 Shift 可标记从上次标记行起的所有行
+Marked rows to the end	已标记的行移到末尾
+Marked rows to the start	已标记的行移到开头
 Marked rows: {}	已标记的行：{}
 Marker material	标记材料
 Marking…	标记…
@@ -1836,7 +1849,6 @@ Moves to the top level as page {}	移到最上层，成为页 {}
 Moves to {}	移动到 {}
 Moves to {} as page {}	移到 {}，成为页 {}
 Moving	移动
-Multi-line	多线
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	为当前页的单线符号生成多线动力符号和导线，放在新页上
 Multiple copy	多重复制
 Multiple copy…	多重复制…
@@ -2124,6 +2136,7 @@ Only parts whose function template provides the device's main function	仅限功
 Only plain holes: a thread keeps its tap drill, a cutout its size	仅限普通孔：螺纹保留其底孔，开孔保留其尺寸
 Only rows that pass all filters are shown	仅显示通过所有筛选的行
 Only tags with a question mark (pasted to number later)	仅限带问号的标识符（粘贴后稍后编号）
+Only terminal parts whose function templates fit the terminals of the area	仅显示功能模板适合该区域端子的端子部件
 Only the devices of a structure	仅限某一结构的设备
 Only the differing aspects of another page	仅显示其他页的不同方面
 Only the selected devices ({})	仅限所选设备 ({})
@@ -2300,6 +2313,7 @@ Part number of the stand-offs for the bill of materials; empty: the stand-off of
 Part of the device by position	按位置的设备部件
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	仅为页标识的一部分 (=A1+CAB1&EFS/3)：设备不继承它。关闭后会删除其代码
 Part of the profile: generic types or parts from the parts store	型材的部件：通用类型或部件库中的部件
+Part of the strip	端子排的部件
 Part of this function	此功能的部件
 Part selection from the parts database	从部件数据库中选择部件
 Part selection – {}	部件选择 – {}
@@ -2890,6 +2904,7 @@ Select a file to import it	选择要导入的文件
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	选择功能定义。项目定义（粗体）可以更改，并保存在属性库中。
 Select a macro.	选择一个宏。
 Select a part. Double click adds it to the device.	选择一个部件。双击可将其添加到设备。
+Select a part. Double click assigns it to the area.	请选择一个部件。双击可将其分配给该区域。
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	选择放置方案。方案将属性放置在符号旁；方案更改时，使用它的符号会随之更新。
 Select a project in the list	请在列表中选择一个项目
 Select a report block.	选择一个报表块。
@@ -3050,7 +3065,6 @@ Simulation control	仿真控制
 Simulation speed	仿真速度
 Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed	仿真：单击按钮或开关以操作它；按住 Shift 时按钮保持按下
 Single step	单步
-Single-line	单线
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	为原理图中尚无单线符号的动力设备生成单线符号，放在新概览页上
 Site plan, building {}	总平面图，建筑物 {}
 Size {} × {} mm	尺寸 {} × {} mm
@@ -3074,7 +3088,6 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	部分导线没有长度：请在安装板布局中放置其设备或设置字段长度。
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	在某处朝一个方向看的人：在此评定灯具眩光，不再在假定座位处评定
 Sort	排序
-Sort by designation	按标识排序
 Sort by number	按编号排序
 Sort by the new designations	按新标识排序
 Sort order	排序顺序
@@ -3096,6 +3109,7 @@ Special text: project and page properties such as {page} or {prop:Name} are fill
 Speed: {} %	转速：{} %
 Spline	样条曲线
 Split down	向下拆分
+Split into single terminals	拆分为单层端子
 Split project	拆分项目
 Split right	向右拆分
 Split the segment here	在此拆分分段
@@ -3216,6 +3230,7 @@ Take over	接受
 Take over again	重新接受
 Take over cut lengths	采用下料长度
 Take over selected ({})	采用所选项（{}）
+Take over the connection point designations	采用连接点标识
 Take over {} changes	采用 {} 处更改
 Take page out of its option	将页从其选项中移出
 Take pre-planning from the selected segment	从所选区段获取预规划
@@ -3382,6 +3397,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	宏覆盖了手动更改的值：{}
 The macro {} does not hold a whole page	宏 {} 不包含整页
 The main project is closed: nothing can be copied into it.	主项目已关闭：无法向其中复制任何内容。
+The main terminals divide the strip into areas with parts of their own; without it the strip is one device with its own parts	主端子将端子排划分为各有部件的区域；否则端子排是一个带自己部件的设备
 The merge or update of a branch of {} needs your answer in the Project branches pane	{} 的分支合并或更新需要您在 Project branches 面板中回答
 The messages are those of an earlier state: check the project again before exporting them	这些消息属于较早的状态：导出前请重新检查项目
 The messages of the project check go along with the request	项目检查的消息随请求一起发送
@@ -3537,6 +3553,8 @@ The tables the plugins show of the open project, up to date after every change	�
 The target languages changed meanwhile	目标语言在此期间已更改
 The target's state is never overwritten: synchronize the item first	目标的状态不会被覆盖：请先同步该条目
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	端子部件未指定终端固定件或终端盖板（技术数据 End bracket、End plate）。
+The terminal parts that fit the terminals of the area	适合该区域端子的端子部件
+The terminals of the area get the connection point designations of the function templates they fill	该区域的端子获得其所占用功能模板的连接点标识
 The text has an error: correct it on the Text tab to edit its elements.	文本有错误：请在“文本”选项卡中更正后再编辑其元素。
 The time on the clocks of the place: drag it through the day	当地时钟的时间：拖动它即可贯穿一天
 The timing diagram follows this value now	时序图现在跟踪此值
@@ -3591,6 +3609,7 @@ This representation has no drawing to place	此表示没有可放置的图形
 This value is no longer followed	不再跟踪此值
 This value is set by hand	此值为手动设置
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	此窗口显示多个项目的窗格：请将项目拖放到主窗口或某个项目的窗口上
+Those the function templates of the parts name; a row without one stays as it is	即部件功能模板指定的标识；没有标识的行保持原样
 Three fingers	三指
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	此处必须有三条连接线相交：一条沿其方向，两条横向。在此之前连接按原理图顺序串接。
 Three-phase short-circuit current at the supply point	电源进线点的三相短路电流
@@ -3690,6 +3709,7 @@ Use as my default	用作我的默认值
 Use as project default	用作项目默认值
 Use for all pages	用于所有页
 Use key	使用密钥
+Use main terminals	使用主端子
 Use schemes	使用方案
 Use the project's list	使用项目的列表
 Use the title bar of the system	使用系统标题栏
@@ -4192,6 +4212,7 @@ x {}, z {}	x {}, z {}
 {} on released pages were left as they are	已发布页上的 {} 个保持不变
 {} on {}	{}（{}）
 {} on {}: {}	{} 位于 {}：{}
+{} open templates	{} 个空闲模板
 {} options switched	已切换 {} 个选项
 {} pages copied to {}	已将 {} 页复制到 {}
 {} pages copied to {}, with 1 definition it lacked	已将 {} 页复制到 {}，并添加了 1 个缺少的定义

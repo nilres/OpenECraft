@@ -496,6 +496,7 @@ Mounting layout	Szerelési terv
 Mounting layout {}	{} szerelési terv
 Mounting plate	Szerelőlap
 Mounting rail	Szerelősín
+Multi-line	Többvonalas
 NC contact	Nyitóérintkező
 NO contact	Záróérintkező
 Name	Név
@@ -685,7 +686,7 @@ Part picture	Alkatrész képe
 Part {}	Alkatrész {}
 Partition	Válaszfal
 Parts	Alkatrészek
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Alkatrészek (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Alkatrészek (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Megfelelt
 Password	Jelszó
 Phase sequence	Fázissorrend
@@ -907,6 +908,7 @@ Signed in with Cloudflare Access	Bejelentkezve: Cloudflare Access
 Signed out	Kijelentkezve
 Signing in…	Bejelentkezés…
 Simulation	Szimuláció
+Single-line	Egyvonalas
 Single-line / multi-line	Egyvonalas / többvonalas
 Single-line diagram	Egyvonalas rajz
 Site	Telek
@@ -980,6 +982,7 @@ The changes are listed as files only: {}	A módosítások csak fájlokként szer
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	A parancsok sorrendben: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	A másolatok a struktúrájuk vagy szakaszuk legnagyobb száma utáni számot kapják
 The doors shown closed (otherwise they are left out and the inside shows)	Az ajtók csukva látszanak (különben kimaradnak, és látszik a belső tér)
+The drawing has more than {} objects	A rajzban több mint {} objektum van
 The first {} of {} rows	Az első {} sor a(z) {} sorból
 The freestanding PV array {} stands outside the plot boundary	A(z) {} szabadföldi PV-mező a telekhatáron kívül áll
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	A káprázást feltételezett üléseknél értékelik: rácson, ülve, a helyiség mindkét tengelye mentén nézve

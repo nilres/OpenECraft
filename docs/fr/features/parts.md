@@ -530,12 +530,36 @@ Commandes : `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part
   (`.zw1`), le fichier STEP et les documents PDF sont enregistrés comme pièces jointes.
 - **Archives ZIP** telles que les fabricants les proposent au téléchargement : sans
   nomenclature, une archive est lue d'après les fichiers qu'elle contient. Tous ses fichiers
-  EDZ, XML d'articles EPLAN (pour un seul article avec les macros et images à côté), BMEcat,
+  EDZ, XML d'articles EPLAN (avec les macros, images et fiches techniques à côté), BMEcat,
   CSV et JSON sont importés en une fois, leurs articles fusionnés avec ceux déjà connus
   comme ci-dessous ; d'un article présent dans plusieurs fichiers, le premier est pris,
   dans cet ordre. Une archive avec seulement des macros EPLAN n'est pas un article : le
   message les nomme. Elle peut avoir 10 000 fichiers et 1 Go une fois décompressée, fichiers
-  EDZ compris ; les archives ZIP qu'elle contient ne sont pas ouvertes.
+  EDZ compris ; les archives ZIP qu'elle contient ne sont ouvertes que dans les paquets
+  CAO.
+- **Coquilles d'administration** (`.aasx`, CEI 63278 ; métamodèles 2.0 et 3.0, XML et
+  JSON) : la plaque signalétique donne le fabricant, la référence, le type et la
+  désignation, chaque autre valeur devient une ligne des données techniques
+  (`Input/Voltage: 18 … 30`), les pièces nommées deviennent des accessoires. Les
+  documents, dessins et modèles du paquet sont enregistrés comme pièces jointes, les
+  adresses web comme liens ; un dessin DXF donne la vue de face, l'unique modèle STEP
+  le modèle 3D.
+- **Paquets DXF de l'EPLAN Data Portal** (ZIP avec `commercialdata.csv` et les macros en
+  dessins) : les données commerciales donnent les articles ; un dessin multifilaire
+  devient, pour chaque boîte noire, un symbole avec ses points de raccordement, et le
+  modèle de fonctions de l'article ; les dessins unifilaires et d'ensemble deviennent
+  des symboles sans points de raccordement dans la netlist, l'implantation la vue de
+  face et les dimensions.
+- **Paquets de WSCAD Universe** (`.wspak`, aussi plusieurs dans une archive ZIP) :
+  l'article avec ses données et ses points de raccordement, et son symbole, qui peut
+  être placé dans tout projet. Ce qu'un paquet contient sans équivalent dans l'article
+  est signalé.
+- **Paquets CAO** (ZIP de fabricants et de portails CAO avec `<numéro>_front.dxf`,
+  `<numéro>_left.dxf`, …, un modèle STEP ou un fichier EDZ, aussi dans leurs propres
+  archives ZIP) : les vues donnent les dimensions et la vue de face, celles d'une
+  armoire avec `CAD_MPL_…_front.dxf` aussi `Mounting size`. Une dimension différente de
+  celle que le dessin indique reste ouverte. Ce qu'un paquet laisse incertain est
+  signalé, pas deviné.
 - **Un article déjà connu :** un fichier EDZ, un XML d'articles EPLAN ou un paquet
   d'enveloppe dont l'article est déjà dans la base d'articles, sur le serveur
   d'articles ou dans un catalogue livré avec OpenECraft est fusionné avec cet article au

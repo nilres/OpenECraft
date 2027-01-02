@@ -76,6 +76,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Зона зорової задачі має ширину та глибину щонайменше 100 mm
 A task area lies between the floor and the ceiling at {} mm	Зона зорової задачі лежить між підлогою та стелею на висоті {} mm
 A template writes programs of sheets, not of copper bars	Шаблон записує програми для листів, а не для мідних шин
+A terminal has at most {} levels	Найбільша кількість ярусів клеми: {}
 A text of {} is closer than {} mm to a text of {}	Текст {} розташований ближче {} мм до тексту {}
 A text of {} is {} mm high, less than the least height of {} mm	Висота тексту {} дорівнює {} мм, менше найменшої висоти {} мм
 A text of {} is {} mm high, less than {} mm	Висота тексту {} дорівнює {} мм, менше {} мм
@@ -248,8 +249,11 @@ Busbar systems	Системи збірних шин
 Buzzer	Зумер
 Buzzer BZ (JIS)	Зумер BZ (JIS)
 By cross-section (thickest first)	За перерізом (спочатку найтовщі)
+By designation	За позначенням
 By device	За пристроєм
 By external cables	За зовнішніми кабелями
+By jumpers	За перемичками
+By number	За номером
 By position (top left first)	За положенням (спочатку зліва вгорі)
 By wire number	За номером проводу
 CH (Switzerland)	CH (Швейцарія)
@@ -1239,6 +1243,8 @@ Manual switch NO	Ручний вимикач, замикальний
 Manual switch NO, latching	Ручний вимикач, замикальний, з фіксацією
 Manufacturer's table	Таблиця виробника
 Manufacturing line (stations as levels)	Виробнича лінія (станції як рівні)
+Mark at least two terminals to join	Позначте щонайменше дві клеми для об'єднання
+Mark at least {} terminals for {} levels	Позначте клем щонайменше {} для ярусів: {}
 Marker {}	Маркер {}
 Marking (CSV)	Маркування (CSV)
 Marking (Excel)	Маркування (Excel)
@@ -1434,6 +1440,7 @@ No wire {} in the list	У списку немає проводу {}
 No wires at the pins of {}	Немає проводів на контактах {}
 Nominal discharge current	Номінальний розрядний струм
 Non-return valve	Зворотний клапан
+None of the marked terminals has several levels	Жодна з позначених клем не має кількох ярусів
 Not a DWG file	Не є файлом DWG
 Not a DXF file	Не файл DXF
 Not a DXF file (binary DXF is not supported)	Не файл DXF (двійковий DXF не підтримується)
@@ -2255,6 +2262,7 @@ Strip (mm)	Зачищення (мм)
 Strip element {}	Елемент клемної колодки {}
 Strip elements	Елементи клемної колодки
 Strip {} already has {} spare terminals	Клемна колодка {} вже має {} резервних клем
+Strip {} does not use main terminals: its parts are those of the whole strip	Колодка {} не використовує головні клеми: її вироби — це вироби всієї колодки
 Stripping from (mm)	Зачищення від (мм)
 Stripping to (mm)	Зачищення до (мм)
 Stroke	Хід
@@ -2363,6 +2371,8 @@ Terminal strip overview	Огляд клемних колодок
 Terminal strip {}	Клемна колодка {}
 Terminal strips and PLC addresses	Клемні колодки та адреси ПЛК
 Terminal {}	Клема {}
+Terminal {} is drawn with {} connection points, its template has {}	Клему {} намальовано з кількістю точок підключення {}, а в її шаблоні функцій їх {}
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Клема {} клемника {} має виріб {} своєї області: змініть виріб області біля її головної клеми
 Terminal, square (CH)	Клема, квадратна (CH)
 Termination (from)	Оконцювання (від)
 Termination (to)	Оконцювання (до)
@@ -2415,7 +2425,6 @@ The daylight of the plot is set to a moment, and its reference point has no lati
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Демонстраційний проєкт: входи та виходи ПЛК, компонування шафи з рейками, кабель-каналами та пристроями на дверях, джгут дверей і кабель двигуна.
 The drawing has more than one symbol (block OEC_SYMBOL)	У кресленні більше одного символу (блок OEC_SYMBOL)
 The drawing has more than {} MB	Креслення більше за {} МБ
-The drawing has more than {} objects	У кресленні понад {} об'єктів
 The drawing has more than {} points	Креслення має понад {} точок
 The drawing has no closed outline	Креслення не має замкненого контуру
 The drawing of page {} cannot be read: {}	Не вдається прочитати креслення сторінки {}: {}
@@ -2514,8 +2523,11 @@ The page {} belongs in {}	Сторінка {} має бути в {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Сторінки, накреслені вручну, з їхніми пристроями; без сторінок звітів, схем свердління та видів моделі
 The pages were changed after the submission; submit the revision again	Сторінки змінено після подання; подайте ревізію повторно
 The pairs the current passes through name connection point {}, which the definition does not have	Пари, через які проходить струм, називають точку підключення {}, якої немає у визначенні
+The part is a PE terminal, the terminal is not	Виріб є клемою PE, а клема ні
+The part is {} terminals, the area has {}	Кількість клем у виробі: {}, в області: {}
 The part numbers {} differ only in case	Номери виробів {} відрізняються лише регістром
 The part {} belongs in {}	Виріб {} має бути в {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Вироби дають позначення {} більше одного разу, або його вже має клема, яка не нумерується; позначте рядки, які треба нумерувати
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Пароль PDF має до 127 літер, цифр і знаків англійської клавіатури
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	На схемі екран показано на інших кінцях, ніж указано для кабелю; список з'єднань відповідає схемі. Рішення: розмістіть символ екрана кабелю на кожному кінці, де екран під'єднано, або змініть кінці екрана кабелю.
 The plot boundary crosses itself	Межа ділянки перетинає сама себе
@@ -2596,6 +2608,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	У шаблоні немає жодного розділу
 The template is longer than {} characters	Шаблон довший за {} символів
 The template of {} has no section [{}]	У шаблоні верстата {} немає розділу [{}]
+The terminal is a PE terminal, the part is not	Клема є клемою PE, а виріб ні
 The text to find must not be empty	Шуканий текст не має бути порожнім
 The time of day is 0 to 24 hours	Час доби становить від 0 до 24 годин
 The time zone is -12 to 14 hours from UTC	Часовий пояс становить від -12 до 14 годин відносно UTC
@@ -3229,6 +3242,7 @@ yellow	жовтий
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: символи цієї назви, які могли б завершити коментар або рядок, записано в програмі як _
 {}: column {} holds a formula without a value: {}	{}: стовпець {} містить формулу без значення: {}
 {}: compression method not supported	{}: метод стиснення не підтримується
+{}: connection point {} of terminal {} is drawn {} times	{}: точку підключення {} клеми {} накреслено кілька разів: {}
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: точки підключення {} символу під'єднано; парним перехресним посиланням може бути лише зображення без проводів
 {}: connection points {} used by {} functions (pages {})	{}: точки підключення {} використовуються {} функціями (сторінки {})
 {}: core {} is not a core of the cable ({})	{}: жила {} не є жилою кабелю ({})
@@ -3293,6 +3307,8 @@ yellow	жовтий
 {}: operations per year needed for the B10d of {}	{}: для B10d {} потрібна кількість циклів комутації на рік
 {}: part {} is not in the project parts	{}: виробу {} немає серед виробів проєкту
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: виробу {} немає у виробах проєкту (Керування виробами › синхронізувати)
+{}: part {} of main terminal {} has no function template for terminals {}, they have no part	{}: виріб {} головної клеми {} не має шаблону функції для клем {}, вони не мають виробу
+{}: part {} of main terminal {} is not known, terminals {} have no part	{}: виріб {} головної клеми {} невідомий, клеми {} не мають виробу
 {}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: ударний струм короткого замикання {} kA на системі збірних шин {} вище її номінального пікового витримуваного струму {} kA
 {}: pin {} is not a pin of the part {}	{}: контакт {} не є контактом виробу {}
 {}: pin {} placed {} times	{}: штир {} розміщено {} раз(и)
@@ -3322,12 +3338,16 @@ yellow	жовтий
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: поворотна рама {} не може повернутися назовні: її вільний край ударився б об бік шафи
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: поворотна рама {} не може повернутися назовні: {} на її задній стороні вдарився б об бік шафи
 {}: symbol {} draws no main function; exchange the symbol first	{}: символ {} не зображує головну функцію; спочатку замініть символ
+{}: symbol {} has not as many connection points as the terminal	{}: символ {} має не стільки точок підключення, скільки клема
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: кількість точок підключення символу {} — {}, накресленого символу — {}
 {}: symbol {} is no function of this device	{}: символ {} не є функцією цього пристрою
 {}: terminal {} does not stand next to its block {}	{}: клема {} стоїть не поруч зі своїм блоком {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: клема {} уже є; другий символ на цьому ярусі був би тією самою клемою
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: у клеми {} у файлі проєкту ярус не від 1 до 9; він вважається відсутнім
+{}: terminal {} shows connection points {}, which part {} does not have	{}: клема {} показує точки підключення {}, яких немає у виробу {}
+{}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: клема {} стоїть на одному блоці з клемою {} перед нею, головною клемою може бути лише перша клема блока
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: клема {} стоїть на блоці клеми, якої немає на колодці
+{}: terminal {} stands on the block of terminal {}, but in another area	{}: клема {} стоїть на блоці клеми {}, але в іншій області
 {}: terminal {} uses {} levels, its part {} has {}	{}: клема {} використовує ярусів: {}, її виріб {} має {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: клеми {} розташовано на {} мм над підлогою, потрібно щонайменше {} мм
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: 3D-модель {} має розмір {} мм, корпус {} мм: вона не використовується, 3D-вигляд показує прості стінки
@@ -3370,10 +3390,12 @@ yellow	жовтий
 {}: the station has no port {}	{}: станція не має порту {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: ланцюжки фотоелектричного поля {} з'єднують {} модулів, у полі {}
 {}: the symbol is the function of further placements	{}: символ є функцією додаткових розміщень
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}: сама клема розташована на сторінці {}, яка не обробляється; для частини вона потрібна на сторінці схеми
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} мм) більше за робочу зону {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} має товщину {} мм, {} обробляє щонайбільше {} мм
 {}: there is no letter-code class {}	{}: класу літерного коду {} немає
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: це єдине розміщення головної функції; передайте роль за допомогою set_main_function або видаліть пристрій за допомогою delete_device
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: дві клеми отримали б позначення {}; спочатку пронумеруйте їх, щоб кожне позначення траплялося лише один раз
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: спад напруги перевірено за {} A, найбільшого струму за номінальними струмами {} і попереднього захисного апарата
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: спад напруги від вводу живлення до {} не перевірено: {} %, якщо навантаження споживають найбільший струм, понад {} %
 {}: voltage drop {} V ({} %) above {} %	{}: спад напруги {} V ({} %) понад {} %

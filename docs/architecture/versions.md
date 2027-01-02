@@ -152,7 +152,10 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The side of those pins (`PartRef::side`, F08.17).
 - The terminal types *Switching* and *Diode* (`terminal.type`, F08.2); 0.1.8 keeps the value and does not offer it.
 - The PLC address and the type of a terminal in a report definition (`plc_address`, F08.14; `type`, F08.2) and as columns a report form names; 0.1.8 keeps the names, shows an error in such a column of a definition and leaves those of a form out.
+- A further placement that is a piece of a distributed terminal (`SymbolInst::piece`, F08.9); 0.1.8 would also take the wires at a piece for open.
 - The numbering schemes of terminals and pins (`Project::member_numberings`, F08.13), a library kind of their own (folder layout 34, archive version 25).
+- The main terminals of a strip with the parts of their areas (`SymbolInst::area_start`, `area_part`, `StripData::no_main_terminals`, F08.5).
+- The designation a function template of a part gives the terminal that fills it (`FunctionTemplate::designation`, F08.13).
 
 **Connections and potentials**
 

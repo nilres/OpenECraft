@@ -94,6 +94,7 @@ A large text across every page, e.g. DRAFT while a revision is being prepared; t
 A level on top of the highest one	最上階の上の階
 A local file opens locally, a server project is opened on the project server again	ローカルファイルはローカルで開き、サーバープロジェクトはプロジェクトサーバーで再度開きます
 A local file or a project on the project server	ローカルファイルまたはプロジェクトサーバー上のプロジェクト
+A main terminal begins an area of the strip that reaches to the next one: a device on the rail that can have a part of its own	主端子は、次の主端子まで続く端子台の領域の始まりです。独自の部品を持てる、レール上のデバイスです
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	モーションは回路が動かすものです: バルブがオンの間はシリンダーが前進し、モーターが回っている間はワークが移動します。位置スイッチは行程の一部で操作されます。
 A mounting plane is made on the machine of the sheet metal faces	取付面は板金面の機械で加工します
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	スペーサー上の取付面: 3D ビューでキャビネットの取付板または壁（または表示中の面）をクリックしてその前に配置し、グリップをドラッグして移動します
@@ -296,6 +297,8 @@ Approving needs an approver; you are \"{}\".	承認できるのは承認者の�
 Arc	円弧
 Archive and version	アーカイブとバージョン
 Archive project…	プロジェクトをアーカイブ…
+Area {}	領域 {}
+Area {} to {}	領域 {} から {}
 Arrange	配置
 Array	アレイ
 Arrow at the end	終点の矢印
@@ -327,6 +330,7 @@ Assign selection	選択内容を割り当て
 Assign to cable	ケーブルに割り当て
 Assign to existing device	既存のデバイスに割り当て
 Assign to harness	ハーネスに割り当て
+Assign to the area	領域に割り当て
 Assign wires: select them in the schematic › Assign to cable.	電線の割り当て: 回路図で電線を選択 › ケーブルに割り当て。
 Assigned objects and pages go into this section of the option; empty: those in a section stay there	割り当てたオブジェクトとページはオプションのこのセクションに入ります。空欄: すでにセクションにあるものはそのまま残ります
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	系統に接続された誘導電動機が最大短絡電流を増加させます (IEC 60909-0)
@@ -515,6 +519,7 @@ Choose	選択
 Choose a cabinet first: mounting planes divide its inside.	先にエンクロージャーを選択してください: 取付面はその内部を仕切ります。
 Choose a fill first: a shape without a fill needs its outline	先にフィルを選択してください：フィルのない図形にはストロークが必要です
 Choose a model of the service	サービスのモデルを選択
+Choose a part…	部品を選択…
 Choose a revision, a checkpoint or a project file to compare the project with.	プロジェクトの比較対象として、リビジョン、チェックポイント、またはプロジェクトファイルを選択してください。
 Choose a room first: floor-standing parts go on its floor.	まず部屋を選択してください: 床置き部品はその床に設置します。
 Choose another project	別のプロジェクトを選択
@@ -859,6 +864,7 @@ Description {}	説明 {}
 Descriptions	説明
 Deselect	選択解除
 Designation side	名称の側
+Designations of the parts	部品の名称
 Designations separated by blanks; empty: those of the symbol	スペース区切りの名称。空欄: シンボルの名称
 Designations with letters	文字を含む名称
 Destination: each end shows the connection point at the other end	接続先表示: 各端部に反対側の接続ポイントを表示
@@ -1192,6 +1198,7 @@ Finished changes of a project opened from the project server are saved to it by 
 First of the list	リストの最初
 First row	最初の行
 First rung	最初のラング
+First terminal on the top level	最初の端子を最上段に配置
 First value	最初の値
 Fit all plastic covers	すべての樹脂カバーを取り付ける
 Fit in	間に収める
@@ -1537,6 +1544,8 @@ Its pages replace the pages taken out	そのページで切り出されたペー
 Its wires take their values from the potential or the project default again	その電線は再び電位またはプロジェクトの既定値から値を引き継ぎます
 Join collinear wires	一直線上の電線を結合
 Join identifiers that get the same text	同じテキストになる識別子を 1 つにまとめる
+Join the marked rows in groups of {}	マークした行を {} 個ずつ結合
+Join the marked rows into one terminal	マークした行を 1 つの端子に結合
 Join the segments here	ここでセグメントを結合
 Joins the identifier that exists	既存の識別子と 1 つになります
 Joins wire pieces in a line where nothing else connects (current page)	他に何も接続されていない一直線上の電線部分を結合します (現在のページ)
@@ -1721,6 +1730,8 @@ Macro…	マクロ…
 Main earthing busbar	主接地ブスバー
 Main part of the device	機器の主部品
 Main working window	メイン作業ウィンドウ
+Make main terminals	主端子にする
+Make ordinary terminals	通常の端子にする
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	書式から独自のレポートを作成: オブジェクト、フィルター、グループ、並べ替え、列、プレビュー付き
 Make the selected elements of this project equal to the compared ones	このプロジェクトの選択した要素を比較対象と同じにします
 Maker	メーカー
@@ -1738,6 +1749,8 @@ Mark as not wirable; describe the problem in the note	配線不可としてマ�
 Mark as open	未完了にする
 Mark as wired	配線済みにする
 Mark the row; with Shift all rows from the one marked last	行をマークします。Shift を押すと、最後にマークした行からすべての行をマークします
+Marked rows to the end	マークした行を末尾へ
+Marked rows to the start	マークした行を先頭へ
 Marked rows: {}	マークした行: {}
 Marker material	マーカーの材質
 Marking…	マーキング…
@@ -1839,7 +1852,6 @@ Moves to the top level as page {}	最上位レベルのページ {} になりま
 Moves to {}	{} へ移動
 Moves to {} as page {}	{} のページ {} になります
 Moving	移動
-Multi-line	多線
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	現在のページの単線シンボルに対する複線の動力シンボルと導体 (新しいページに作成)
 Multiple copy	複数コピー
 Multiple copy…	複数コピー…
@@ -2128,6 +2140,7 @@ Only parts whose function template provides the device's main function	機能テ
 Only plain holes: a thread keeps its tap drill, a cutout its size	通常の穴のみ: ねじは下穴を、切り欠きはサイズを保ちます
 Only rows that pass all filters are shown	すべてのフィルターを満たす行のみが表示されます
 Only tags with a question mark (pasted to number later)	「?」の付いたタグのみ (後で番号を付けるために貼り付けたもの)
+Only terminal parts whose function templates fit the terminals of the area	機能テンプレートが領域の端子に合う端子部品のみ
 Only the devices of a structure	構造のデバイスのみ
 Only the differing aspects of another page	他のページの異なるアスペクトのみ
 Only the selected devices ({})	選択したデバイスのみ ({})
@@ -2305,6 +2318,7 @@ Part number of the stand-offs for the bill of materials; empty: the stand-off of
 Part of the device by position	位置で指定する機器の部品
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	ページ識別子の一部のみ (=A1+CAB1&EFS/3): デバイスには継承されません。オフにするとそのコードが削除されます
 Part of the profile: generic types or parts from the parts store	プロファイルの部品: 汎用タイプまたは部品ストアの部品
+Part of the strip	端子台の部品
 Part of this function	この機能の部品
 Part selection from the parts database	部品データベースからの部品選択
 Part selection – {}	部品選択 – {}
@@ -2896,6 +2910,7 @@ Select a file to import it	インポートするファイルを選択してく�
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	機能定義を選択してください。プロジェクト定義 (太字) は変更でき、プロパティライブラリに保存されます。
 Select a macro.	マクロを選択してください。
 Select a part. Double click adds it to the device.	部品を選択してください。ダブルクリックするとデバイスに追加されます。
+Select a part. Double click assigns it to the area.	部品を選択してください。ダブルクリックで領域に割り当てます。
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	配置スキームを選択してください。スキームはシンボルの横にプロパティを配置します。スキームを変更すると、使用しているシンボルが更新されます。
 Select a project in the list	一覧からプロジェクトを選択してください
 Select a report block.	レポートブロックを選択してください。
@@ -3056,7 +3071,6 @@ Simulation control	シミュレーション制御
 Simulation speed	シミュレーション速度
 Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed	シミュレーション: 押しボタンまたはスイッチをクリックして操作します。Shift を押しながらクリックすると、押しボタンは押されたままになります
 Single step	ステップ実行
-Single-line	単線
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	単線シンボルがまだない回路図の動力デバイスの単線シンボル (新しい概要ページに作成)
 Site plan, building {}	配置図、建物 {}
 Size {} × {} mm	サイズ {} × {} mm
@@ -3080,7 +3094,6 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	一部の電線に長さがありません: 盤レイアウトでそのデバイスを配置するか、フィールド長を設定してください。
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	ある場所で一方向を見る人: 照明器具のグレアは、想定した席ではなくそこで評価されます
 Sort	並べ替え
-Sort by designation	名称で並べ替え
 Sort by number	番号順に並べる
 Sort by the new designations	新しい名称で並べ替え
 Sort order	並べ替え順
@@ -3102,6 +3115,7 @@ Special text: project and page properties such as {page} or {prop:Name} are fill
 Speed: {} %	速度: {} %
 Spline	スプライン
 Split down	下に分割
+Split into single terminals	単段端子に分割
 Split project	分割プロジェクト
 Split right	右に分割
 Split the segment here	ここでセグメントを分割
@@ -3222,6 +3236,7 @@ Take over	適用
 Take over again	再び取り込む
 Take over cut lengths	切断長を反映
 Take over selected ({})	選択した項目を反映 ({})
+Take over the connection point designations	接続ポイントの名称を引き継ぐ
 Take over {} changes	{} 件の変更を反映
 Take page out of its option	ページをオプションから外す
 Take pre-planning from the selected segment	選択したセグメントから事前計画を取得
@@ -3388,6 +3403,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	手動で変更した値がマクロによって上書きされました: {}
 The macro {} does not hold a whole page	マクロ {} はページ全体を含みません
 The main project is closed: nothing can be copied into it.	メインプロジェクトは閉じています。ここには何もコピーできません。
+The main terminals divide the strip into areas with parts of their own; without it the strip is one device with its own parts	主端子は端子台を独自の部品を持つ領域に分けます。使用しない場合、端子台は独自の部品を持つ 1 つのデバイスです
 The merge or update of a branch of {} needs your answer in the Project branches pane	{} のブランチの統合または更新には、Project branches パネルでの回答が必要です
 The messages are those of an earlier state: check the project again before exporting them	メッセージは以前の状態のものです。エクスポートする前にプロジェクトを再チェックしてください
 The messages of the project check go along with the request	プロジェクトチェックのメッセージがリクエストに添付されます
@@ -3543,6 +3559,8 @@ The tables the plugins show of the open project, up to date after every change	�
 The target languages changed meanwhile	その間にターゲット言語が変更されました
 The target's state is never overwritten: synchronize the item first	送信先の状態は上書きされません: 先に項目を同期してください
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	端子部品にエンドクランプまたはエンドカバーの指定がありません (技術データ End bracket、End plate)。
+The terminal parts that fit the terminals of the area	領域の端子に合う端子部品
+The terminals of the area get the connection point designations of the function templates they fill	領域の端子は、対応する機能テンプレートの接続ポイントの名称を受け取ります
 The text has an error: correct it on the Text tab to edit its elements.	テキストにエラーがあります。要素を編集するには「テキスト」タブで修正してください。
 The time on the clocks of the place: drag it through the day	その場所の時計の時刻: 1日の中でドラッグして動かします
 The timing diagram follows this value now	タイムチャートでこの値の追跡を開始しました
@@ -3597,6 +3615,7 @@ This representation has no drawing to place	この表現には配置できる図
 This value is no longer followed	この値は追跡されなくなりました
 This value is set by hand	この値は手動で設定されています
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	このウィンドウには複数のプロジェクトのペインが表示されています: プロジェクトをメインウィンドウまたはプロジェクトのウィンドウにドロップしてください
+Those the function templates of the parts name; a row without one stays as it is	部品の機能テンプレートが指定する名称です。指定のない行はそのままです
 Three fingers	3 本指
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	ここで3本の接続線が交わる必要があります：1本はその方向に、2本は横方向に。それまでは接続は回路図の順序でつながれます。
 Three-phase short-circuit current at the supply point	電源供給点での三相短絡電流
@@ -3696,6 +3715,7 @@ Use as my default	自分の既定値として使用
 Use as project default	プロジェクトの既定値として使用
 Use for all pages	すべてのページに使用
 Use key	キーを使用
+Use main terminals	主端子を使用
 Use schemes	スキームを使用
 Use the project's list	プロジェクトのリストを使用
 Use the title bar of the system	システムのタイトル バーを使う
@@ -4199,6 +4219,7 @@ x {}, z {}	x {}, z {}
 {} on released pages were left as they are	リリース済みページ上の {} 個は変更されませんでした
 {} on {}	{} ({})
 {} on {}: {}	{} - {}: {}
+{} open templates	空きテンプレート {} 件
 {} options switched	{} 個のオプションを切り替えました
 {} pages copied to {}	{} ページを {} にコピーしました
 {} pages copied to {}, with 1 definition it lacked	{} ページを {} にコピーし、不足していた定義を 1 個追加しました

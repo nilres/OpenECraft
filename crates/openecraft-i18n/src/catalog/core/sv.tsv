@@ -76,6 +76,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Ett synuppgiftsområde är minst 100 mm brett och djupt
 A task area lies between the floor and the ceiling at {} mm	Ett synuppgiftsområde ligger mellan golvet och taket på {} mm
 A template writes programs of sheets, not of copper bars	En mall skriver program för plåtar, inte för kopparskenor
+A terminal has at most {} levels	En plint har högst {} våningar
 A text of {} is closer than {} mm to a text of {}	En text från {} är närmare än {} mm från en text från {}
 A text of {} is {} mm high, less than the least height of {} mm	En text från {} är {} mm hög, mindre än den lägsta höjden {} mm
 A text of {} is {} mm high, less than {} mm	En text från {} är {} mm hög, mindre än {} mm
@@ -251,8 +252,11 @@ Busbar systems	Skensystem
 Buzzer	Summer
 Buzzer BZ (JIS)	Summer BZ (JIS)
 By cross-section (thickest first)	Efter tvärsnitt (grövsta först)
+By designation	Efter beteckning
 By device	Efter apparat
 By external cables	Efter externa kablar
+By jumpers	Efter byglar
+By number	Efter nummer
 By position (top left first)	Efter position (överst till vänster först)
 By wire number	Efter ledningsnummer
 CH (Switzerland)	CH (Schweiz)
@@ -1243,6 +1247,8 @@ Manual switch NO	Manuell brytare, slutande
 Manual switch NO, latching	Manuell brytare, slutande, låsande
 Manufacturer's table	Tillverkarens tabell
 Manufacturing line (stations as levels)	Tillverkningslinje (stationer som nivåer)
+Mark at least two terminals to join	Markera minst två plintar att förena
+Mark at least {} terminals for {} levels	Markera minst {} plintar för {} våningar
 Marker {}	Märkning {}
 Marking (CSV)	Märkning (CSV)
 Marking (Excel)	Märkning (Excel)
@@ -1439,6 +1445,7 @@ No wire {} in the list	Ingen ledning {} i listan
 No wires at the pins of {}	Inga ledare vid stiften på {}
 Nominal discharge current	Nominell avledningsström
 Non-return valve	Backventil
+None of the marked terminals has several levels	Ingen av de markerade plintarna har flera våningar
 Not a DWG file	Inte en DWG-fil
 Not a DXF file	Inte en DXF-fil
 Not a DXF file (binary DXF is not supported)	Inte en DXF-fil (binär DXF stöds inte)
@@ -2261,6 +2268,7 @@ Strip (mm)	Avskalning (mm)
 Strip element {}	Plintradselement {}
 Strip elements	Plintradselement
 Strip {} already has {} spare terminals	Plintraden {} har redan {} reservplintar
+Strip {} does not use main terminals: its parts are those of the whole strip	Plintraden {} använder inga huvudplintar: dess artiklar är hela plintradens
 Stripping from (mm)	Avisolering från (mm)
 Stripping to (mm)	Avisolering till (mm)
 Stroke	Slaglängd
@@ -2370,6 +2378,8 @@ Terminal strip overview	Plintradsöversikt
 Terminal strip {}	Plintrad {}
 Terminal strips and PLC addresses	Plintrader och PLC-adresser
 Terminal {}	Plint {}
+Terminal {} is drawn with {} connection points, its template has {}	Plint {} är ritad med {} anslutningspunkter, dess funktionsmall har {}
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Plint {} på plintraden {} har artikeln {} från sitt område: ändra områdets artikel vid dess huvudplint
 Terminal, square (CH)	Plint, kvadratisk (CH)
 Termination (from)	Avslutning (från)
 Termination (to)	Avslutning (till)
@@ -2422,7 +2432,6 @@ The daylight of the plot is set to a moment, and its reference point has no lati
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demoprojektet: PLC-in- och utgångar, skåplayout med skenor, kabelkanaler och dörrapparater, dörrkabelstam och motorkabel.
 The drawing has more than one symbol (block OEC_SYMBOL)	Ritningen har mer än en symbol (block OEC_SYMBOL)
 The drawing has more than {} MB	Ritningen är större än {} MB
-The drawing has more than {} objects	Ritningen har fler än {} objekt
 The drawing has more than {} points	Ritningen har fler än {} punkter
 The drawing has no closed outline	Ritningen har ingen sluten kontur
 The drawing of page {} cannot be read: {}	Ritningen på sidan {} kan inte läsas: {}
@@ -2521,8 +2530,11 @@ The page {} belongs in {}	Sidan {} hör hemma i {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	De handritade sidorna med sina apparater; inga rapportsidor, borrmönster eller modellvyer
 The pages were changed after the submission; submit the revision again	Sidorna ändrades efter att de skickades; skicka revisionen igen
 The pairs the current passes through name connection point {}, which the definition does not have	Paren som strömmen passerar nämner anslutningspunkten {}, som definitionen inte har
+The part is a PE terminal, the terminal is not	Artikeln är en PE-plint, det är inte plinten
+The part is {} terminals, the area has {}	Artikeln är {} plintar, området har {}
 The part numbers {} differ only in case	Artikelnumren {} skiljer sig bara i versaler och gemener
 The part {} belongs in {}	Artikeln {} hör hemma i {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Artiklarna ger beteckningen {} mer än en gång, eller så har en som inte numreras den redan; markera raderna som ska numreras
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Lösenordet till en PDF har upp till 127 bokstäver, siffror och tecken från det engelska tangentbordet
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Schemat ritar skärmen vid andra ändar än kabeln anger; förbindningslistan följer schemat. Åtgärd: placera en kabelskärmsymbol vid varje ände där skärmen är ansluten, eller ändra ändarna för kabelns skärm.
 The plot boundary crosses itself	Tomtgränsen korsar sig själv
@@ -2603,6 +2615,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Mallen har inget avsnitt
 The template is longer than {} characters	Mallen är längre än {} tecken
 The template of {} has no section [{}]	Mallen för {} har inget avsnitt [{}]
+The terminal is a PE terminal, the part is not	Plinten är en PE-plint, det är inte artikeln
 The text to find must not be empty	Söktexten får inte vara tom
 The time of day is 0 to 24 hours	Klockslaget är 0 till 24 timmar
 The time zone is -12 to 14 hours from UTC	Tidszonen är -12 till 14 timmar från UTC
@@ -3240,6 +3253,7 @@ yellow	gul
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: tecken i det här namnet som kan avsluta en kommentar eller en rad skrivs som _ i programmet
 {}: column {} holds a formula without a value: {}	{}: kolumnen {} innehåller en formel utan värde: {}
 {}: compression method not supported	{}: komprimeringsmetoden stöds inte
+{}: connection point {} of terminal {} is drawn {} times	{}: anslutningspunkt {} på plint {} är ritad {} gånger
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: symbolens anslutningspunkter {} är kopplade; bara en ritning utan ledningar kan vara en parkorsreferens
 {}: connection points {} used by {} functions (pages {})	{}: anslutningspunkter {} används av {} funktioner (sidor {})
 {}: core {} is not a core of the cable ({})	{}: ledare {} är inte en ledare i kabeln ({})
@@ -3304,6 +3318,8 @@ yellow	gul
 {}: operations per year needed for the B10d of {}	{}: antal manövrer per år krävs för B10d för {}
 {}: part {} is not in the project parts	{}: artikel {} finns inte bland projektets artiklar
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: artikel {} finns inte bland projektartiklarna (Artikelhantering › synkronisera)
+{}: part {} of main terminal {} has no function template for terminals {}, they have no part	{}: artikel {} för huvudplint {} har ingen funktionsmall för plintarna {}, de har ingen artikel
+{}: part {} of main terminal {} is not known, terminals {} have no part	{}: artikel {} för huvudplint {} är okänd, plintarna {} har ingen artikel
 {}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: stötkortslutningsström {} kA vid samlingsskensystemet {} över dess märktoppström {} kA
 {}: pin {} is not a pin of the part {}	{}: stift {} är inte ett stift i artikeln {}
 {}: pin {} placed {} times	{}: stift {} placerat {} gånger
@@ -3333,12 +3349,16 @@ yellow	gul
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: svängram {} kan inte svänga ut: dess fria kant skulle slå i skåpets sida
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: svängram {} kan inte svänga ut: {} på dess baksida skulle slå i skåpets sida
 {}: symbol {} draws no main function; exchange the symbol first	{}: symbol {} ritar ingen huvudfunktion; byt symbolen först
+{}: symbol {} has not as many connection points as the terminal	{}: symbolen {} har inte lika många anslutningspunkter som plinten
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbol {} har {} anslutningspunkter, den ritade symbolen har {}
 {}: symbol {} is no function of this device	{}: symbolen {} är ingen funktion hos denna apparat
 {}: terminal {} does not stand next to its block {}	{}: plint {} står inte bredvid sitt block {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: plint {} finns redan; en andra symbol på den våningen vore samma plint
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: plint {} har i projektfilen en våning som inte är 1 till 9; den räknas som ingen våning
+{}: terminal {} shows connection points {}, which part {} does not have	{}: plint {} visar anslutningspunkterna {}, som artikeln {} inte har
+{}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: plint {} står på samma block som plint {} före den, bara den första plinten i ett block kan vara huvudplint
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: plint {} står på blocket av en plint som inte finns på plintraden
+{}: terminal {} stands on the block of terminal {}, but in another area	{}: plint {} står på blocket för plint {}, men i ett annat område
 {}: terminal {} uses {} levels, its part {} has {}	{}: plint {} använder {} våningar, dess artikel {} har {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: plintarna {} ligger {} mm över golvet, minst {} mm krävs
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: 3D-modellen av {} är {} mm, kapslingen {} mm: den används inte, 3D-vyn visar enkla väggar
@@ -3381,10 +3401,12 @@ yellow	gul
 {}: the station has no port {}	{}: stationen har ingen port {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: strängarna i solcellsfält {} kopplar {} moduler, fältet har {}
 {}: the symbol is the function of further placements	{}: symbolen är funktionen för ytterligare placeringar
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}: själva plinten finns på sidan {}, som inte utvärderas; en del behöver den på en schemasida
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) är större än arbetsområdet för {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} är {} mm tjock, {} klarar högst {} mm
 {}: there is no letter-code class {}	{}: det finns ingen bokstavskodsklass {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: detta är den enda placeringen av huvudfunktionen; flytta rollen med set_main_function eller ta bort apparaten med delete_device
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: två plintar skulle heta {}; numrera dem först, så att varje beteckning finns bara en gång
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: spänningsfallet kontrollerat med {} A, den högsta strömmen enligt märkströmmarna för {} och skyddsapparaten före
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: spänningsfall från matningen till {} inte verifierat: {} % om lasterna drar sin högsta ström, över {} %
 {}: voltage drop {} V ({} %) above {} %	{}: spänningsfall {} V ({} %) över {} %

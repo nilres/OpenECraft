@@ -76,6 +76,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Uma área de tarefa tem pelo menos 100 mm de largura e profundidade
 A task area lies between the floor and the ceiling at {} mm	Uma área de tarefa fica entre o piso e o teto, a {} mm
 A template writes programs of sheets, not of copper bars	Um modelo escreve programas de chapas, não de barras de cobre
+A terminal has at most {} levels	Um borne tem no máximo {} níveis
 A text of {} is closer than {} mm to a text of {}	Um texto de {} está a menos de {} mm de um texto de {}
 A text of {} is {} mm high, less than the least height of {} mm	Um texto de {} tem {} mm de altura, menos que a menor altura de {} mm
 A text of {} is {} mm high, less than {} mm	Um texto de {} tem {} mm de altura, menos de {} mm
@@ -250,8 +251,11 @@ Busbar systems	Sistemas de barramentos
 Buzzer	Cigarra
 Buzzer BZ (JIS)	Cigarra BZ (JIS)
 By cross-section (thickest first)	Por seção transversal (mais grossa primeiro)
+By designation	Por designação
 By device	Por dispositivo
 By external cables	Por cabos externos
+By jumpers	Por pontes
+By number	Por número
 By position (top left first)	Por posição (superior esquerdo primeiro)
 By wire number	Por número do fio
 CH (Switzerland)	CH (Suíça)
@@ -1242,6 +1246,8 @@ Manual switch NO	Chave manual NA
 Manual switch NO, latching	Chave manual NA, com retenção
 Manufacturer's table	Tabela do fabricante
 Manufacturing line (stations as levels)	Linha de produção (estações como níveis)
+Mark at least two terminals to join	Marque pelo menos dois bornes para unir
+Mark at least {} terminals for {} levels	Marque pelo menos {} bornes para {} níveis
 Marker {}	Marcador {}
 Marking (CSV)	Marcação (CSV)
 Marking (Excel)	Marcação (Excel)
@@ -1437,6 +1443,7 @@ No wire {} in the list	Nenhum fio {} na lista
 No wires at the pins of {}	Nenhum fio nos pinos de {}
 Nominal discharge current	Corrente nominal de descarga
 Non-return valve	Válvula de retenção
+None of the marked terminals has several levels	Nenhum dos bornes marcados tem vários níveis
 Not a DWG file	Não é um arquivo DWG
 Not a DXF file	Não é um arquivo DXF
 Not a DXF file (binary DXF is not supported)	Não é um arquivo DXF (DXF binário não é suportado)
@@ -2260,6 +2267,7 @@ Strip (mm)	Decapagem (mm)
 Strip element {}	Elemento da régua de bornes {}
 Strip elements	Elementos da régua de bornes
 Strip {} already has {} spare terminals	A régua {} já tem {} bornes de reserva
+Strip {} does not use main terminals: its parts are those of the whole strip	A régua {} não usa bornes principais: suas peças são as da régua inteira
 Stripping from (mm)	Decapagem de (mm)
 Stripping to (mm)	Decapagem para (mm)
 Stroke	Curso
@@ -2368,6 +2376,8 @@ Terminal strip overview	Visão geral de réguas de bornes
 Terminal strip {}	Régua de bornes {}
 Terminal strips and PLC addresses	Réguas de bornes e endereços de CLP
 Terminal {}	Borne {}
+Terminal {} is drawn with {} connection points, its template has {}	O borne {} está desenhado com {} pontos de conexão, o seu modelo tem {}
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	O borne {} da régua {} tem o artigo {} da sua área: altere o artigo da área no seu borne principal
 Terminal, square (CH)	Borne, quadrado (CH)
 Termination (from)	Terminação (de)
 Termination (to)	Terminação (para)
@@ -2423,7 +2433,6 @@ The daylight of the plot is set to a moment, and its reference point has no lati
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	O projeto de demonstração: entradas e saídas do CLP, layout do painel com trilhos, canaletas e dispositivos de porta, chicote da porta e cabo do motor.
 The drawing has more than one symbol (block OEC_SYMBOL)	O desenho tem mais de um símbolo (bloco OEC_SYMBOL)
 The drawing has more than {} MB	O desenho tem mais de {} MB
-The drawing has more than {} objects	O desenho tem mais de {} objetos
 The drawing has more than {} points	O desenho tem mais de {} pontos
 The drawing has no closed outline	O desenho não tem contorno fechado
 The drawing of page {} cannot be read: {}	Não é possível ler o desenho da página {}: {}
@@ -2522,8 +2531,11 @@ The page {} belongs in {}	A página {} pertence a {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	As páginas desenhadas à mão com seus dispositivos; sem páginas de relatório, padrões de furação nem vistas de modelo
 The pages were changed after the submission; submit the revision again	As páginas foram alteradas após o envio; envie a revisão novamente
 The pairs the current passes through name connection point {}, which the definition does not have	Os pares pelos quais a corrente passa citam o ponto de conexão {}, que a definição não tem
+The part is a PE terminal, the terminal is not	A peça é um borne PE, o borne não
+The part is {} terminals, the area has {}	A peça é de {} bornes, a área tem {}
 The part numbers {} differ only in case	Os números de peça {} diferem apenas em maiúsculas e minúsculas
 The part {} belongs in {}	A peça {} pertence a {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	As peças dão a designação {} mais de uma vez, ou um borne que não é numerado já a tem; marque as linhas a numerar
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	A senha de um PDF tem até 127 letras, dígitos e sinais do teclado inglês
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	O esquema desenha a blindagem em extremidades diferentes das indicadas no cabo; a lista de conexões segue o esquema. Solução: coloque um símbolo de blindagem do cabo em cada extremidade onde a blindagem é conectada, ou altere as extremidades da blindagem do cabo.
 The plot boundary crosses itself	O limite do terreno cruza-se a si mesmo
@@ -2604,6 +2616,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	O modelo não tem nenhuma seção
 The template is longer than {} characters	O modelo tem mais de {} caracteres
 The template of {} has no section [{}]	O modelo de {} não tem a seção [{}]
+The terminal is a PE terminal, the part is not	O borne é um borne PE, a peça não
 The text to find must not be empty	O texto a localizar não pode estar vazio
 The time of day is 0 to 24 hours	A hora do dia é de 0 a 24 horas
 The time zone is -12 to 14 hours from UTC	O fuso horário é de -12 a 14 horas em relação ao UTC
@@ -3240,6 +3253,7 @@ yellow	amarelo
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: os caracteres deste nome que poderiam terminar um comentário ou uma linha são escritos como _ no programa
 {}: column {} holds a formula without a value: {}	{}: a coluna {} contém uma fórmula sem valor: {}
 {}: compression method not supported	{}: método de compactação sem suporte
+{}: connection point {} of terminal {} is drawn {} times	{}: o ponto de conexão {} do borne {} está desenhado {} vezes
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: os pontos de conexão {} do símbolo estão ligados; só um desenho sem fios pode ser uma referência cruzada de par
 {}: connection points {} used by {} functions (pages {})	{}: pontos de conexão {} usados por {} funções (páginas {})
 {}: core {} is not a core of the cable ({})	{}: a veia {} não é uma veia do cabo ({})
@@ -3304,6 +3318,8 @@ yellow	amarelo
 {}: operations per year needed for the B10d of {}	{}: manobras por ano necessárias para o B10d de {}
 {}: part {} is not in the project parts	{}: a peça {} não está nas peças do projeto
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: a peça {} não está nas peças do projeto (Gerenciamento de peças › sincronizar)
+{}: part {} of main terminal {} has no function template for terminals {}, they have no part	{}: a peça {} do borne principal {} não tem modelo de função para os bornes {}, que ficam sem peça
+{}: part {} of main terminal {} is not known, terminals {} have no part	{}: a peça {} do borne principal {} não é conhecida, os bornes {} não têm peça
 {}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: corrente de crista de curto-circuito {} kA no sistema de barramento {} acima da sua corrente nominal de crista admissível {} kA
 {}: pin {} is not a pin of the part {}	{}: o pino {} não é um pino da peça {}
 {}: pin {} placed {} times	{}: pino {} posicionado {} vezes
@@ -3333,12 +3349,16 @@ yellow	amarelo
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: o quadro basculante {} não consegue girar para fora: sua borda livre bateria na lateral do armário
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: o quadro basculante {} não consegue girar para fora: {} na sua parte traseira bateria na lateral do armário
 {}: symbol {} draws no main function; exchange the symbol first	{}: o símbolo {} não desenha uma função principal; troque o símbolo primeiro
+{}: symbol {} has not as many connection points as the terminal	{}: o símbolo {} não tem tantos pontos de conexão quanto o borne
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: o símbolo {} tem {} pontos de conexão, o símbolo desenhado tem {}
 {}: symbol {} is no function of this device	{}: o símbolo {} não é uma função deste dispositivo
 {}: terminal {} does not stand next to its block {}	{}: o borne {} não está ao lado do seu bloco {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: o borne {} já existe; um segundo símbolo nesse nível seria o mesmo borne
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: o borne {} tem no arquivo do projeto um nível que não é de 1 a 9; conta como nenhum nível
+{}: terminal {} shows connection points {}, which part {} does not have	{}: o borne {} mostra os pontos de conexão {}, que a peça {} não tem
+{}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: o borne {} está no mesmo bloco que o borne {} antes dele, somente o primeiro borne de um bloco pode ser um borne principal
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: o borne {} está no bloco de um borne que não está na régua
+{}: terminal {} stands on the block of terminal {}, but in another area	{}: o borne {} está no bloco do borne {}, mas em outra área
 {}: terminal {} uses {} levels, its part {} has {}	{}: o borne {} usa {} níveis, sua peça {} tem {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: os bornes {} estão a {} mm acima do piso, são necessários pelo menos {} mm
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: o modelo 3D de {} mede {} mm, o gabinete {} mm: não é usado, a vista 3D mostra paredes simples
@@ -3381,10 +3401,12 @@ yellow	amarelo
 {}: the station has no port {}	{}: a estação não tem a porta {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: as strings do sistema fotovoltaico {} ligam {} módulos, o sistema tem {}
 {}: the symbol is the function of further placements	{}: o símbolo é a função de posicionamentos adicionais
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}: o próprio borne está na página {}, que não é avaliada; uma parte precisa dele em uma página de esquema elétrico
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) é maior que a área de trabalho de {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} tem {} mm de espessura, {} aceita no máximo {} mm
 {}: there is no letter-code class {}	{}: não existe a classe de código de letras {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: este é o único posicionamento da função principal; transfira o papel com set_main_function ou exclua o dispositivo com delete_device
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: dois bornes seriam {}; numere-os primeiro, para que cada designação exista uma só vez
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: queda de tensão verificada com {} A, a corrente máxima conforme as correntes nominais de {} e do dispositivo de proteção a montante
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: queda de tensão da alimentação até {} não verificada: {} % se as cargas consumirem a corrente máxima, acima de {} %
 {}: voltage drop {} V ({} %) above {} %	{}: queda de tensão {} V ({} %) acima de {} %

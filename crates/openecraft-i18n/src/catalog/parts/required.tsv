@@ -44,6 +44,7 @@ An administrator checks and approves the suggestion before the part is added	Ein
 Analog sensor	Analoger Sensor	Capteur analogique	Sensor analógico
 Approval of new accounts	Freigabe neuer Konten	Approbation des nouveaux comptes	Aprobación de cuentas nuevas
 Approved user {}	Benutzer {} freigegeben	Utilisateur {} approuvé	Usuario {} aprobado
+Asset Administration Shell (AASX)	Verwaltungsschale (AASX)	Coquille d'administration (AASX)	Gemelo administrativo de activo (AASX)
 At least {} characters	Mindestens {} Zeichen	Au moins {} caractères	Al menos {} caracteres
 Attachment nut	Steckaufsatz	Embout	Artículo de conexión
 Auxiliary block	Hilfsblock	Bloc auxiliaire	Bloque auxiliar
@@ -133,6 +134,7 @@ Current against power and voltage	Strom gegenüber Leistung und Spannung	Courant
 Cylinders	Zylinder	Cylindres	Cilindros
 DC motor	Gleichstrommotor	Moteur à courant continu	Motor de corriente continua
 DC-DC converter	DC/DC-Wandler	Convertisseur CC-CC	Convertidor CC-CC
+DXF package of the EPLAN Data Portal	DXF-Paket des EPLAN Data Portal	Paquet DXF de l'EPLAN Data Portal	Paquete DXF del EPLAN Data Portal
 Dashboard	Dashboard	Tableau de bord	Panel
 Data recorder	Messwertschreiber	Enregistreur de données	Registro de valor medido
 Database backup	Datenbanksicherung	Sauvegarde de la base de données	Copia de seguridad de la base de datos
@@ -189,6 +191,7 @@ Empty: the search base	Leer: die Suchbasis	Vide : la base de recherche	Vacío: l
 Empty: the usual filter of the type	Leer: der übliche Filter des Typs	Vide : le filtre habituel du type	Vacío: el filtro habitual del tipo
 Enclosure cooling devices	Schaltschrankkühlgeräte	Appareils de l'armoire de distribution	Unidades de refrigeración de armario
 Enclosure heater	Schaltschrankheizung	Chauffage d'armoire	Calefacción de armario
+Enclosure {}	Gehäuse {}	Enveloppe {}	Envolvente {}
 Encryption	Verschlüsselung	Chiffrement	Cifrado
 End clamp	Endwinkel	Angle final	Ángulo final
 Ended	Beendet	Terminée	Finalizada
@@ -357,6 +360,7 @@ Notes on saves	Hinweise zu Speicherungen	Remarques sur les enregistrements	Notas
 Nothing is imported while a row is refused	Solange eine Zeile abgelehnt ist, wird nichts importiert	Rien n'est importé tant qu'une ligne est refusée	No se importa nada mientras se rechace una fila
 Nothing to save	Nichts zu speichern	Rien à enregistrer	Nada que guardar
 Nut	Mutter	Écrou	Tuerca
+Objects of the drawing that are not read: {}	Nicht gelesene Objekte der Zeichnung: {}	Objets du dessin non lus : {}	Objetos del dibujo que no se leen: {}
 On the front	Vorne	Sur la face avant	En el frente
 On the left side	Links daneben	Sur le côté gauche	En el lado izquierdo
 On the right side	Rechts daneben	Sur le côté droit	En el lado derecho
@@ -393,6 +397,7 @@ PV module	PV-Modul	Module photovoltaïque	Módulo fotovoltaico
 PV mounting base	PV-Unterkonstruktion	Support photovoltaïque	Soporte fotovoltaico
 PV mounting rail	PV-Montageschiene	Rail de montage photovoltaïque	Perfil de montaje fotovoltaico
 PV rail connector	PV-Schienenverbinder	Éclisse de rail photovoltaïque	Conector de perfil fotovoltaico
+Package of WSCAD Universe (.wspak)	Paket von WSCAD Universe (.wspak)	Paquet de WSCAD Universe (.wspak)	Paquete de WSCAD Universe (.wspak)
 Part (source)	Artikel (Quelle)	Source de l'article (article de câble au niveau de la source)	Artículo Origen (artículo de cable en el origen)
 Part (target)	Artikel (Ziel)	Destination de l'article (article de câble au niveau de la destination)	Artículo Destino (artículo de cable en el destino)
 Part files (documents, images, models, macros)	Artikeldateien (Dokumente, Bilder, Modelle, Makros)	Fichiers d'article (documents, images, modèles, macros)	Archivos de artículo (documentos, imágenes, modelos, macros)
@@ -480,6 +485,7 @@ Repeat password	Passwort wiederholen	Répéter le mot de passe	Repetir la contra
 Replace the roles and grants with those of the file?	Rollen und Zuweisungen durch die der Datei ersetzen?	Remplacer les rôles et les attributions par ceux du fichier ?	¿Sustituir los roles y las asignaciones por los del archivo?
 Replaced by {}	Ersetzt durch {}	Remplacé par {}	Sustituido por {}
 Replacements of discontinued parts	Nachfolger abgekündigter Artikel	Remplaçants des articles arrêtés	Sustitutos de artículos descatalogados
+Representation {}	Darstellungsart {}	Représentation {}	Representación {}
 Request removal	Entfernen anfragen	Demander le retrait	Solicitar eliminación
 Required accessories: {}	Erforderliches Zubehör: {}	Accessoires obligatoires : {}	Accesorios obligatorios: {}
 Resistors	Widerstände	Résistances	Resistencias
@@ -613,16 +619,27 @@ The certificate was issued by an authority that is not one of the public ones.	D
 The certificate was issued for another name, not for this address.	Das Zertifikat wurde für einen anderen Namen ausgestellt, nicht für diese Adresse.	Le certificat a été émis pour un autre nom, pas pour cette adresse.	El certificado fue emitido para otro nombre, no para esta dirección.
 The checks found nothing	Die Prüfungen haben nichts gefunden	Les vérifications n'ont rien trouvé	Las comprobaciones no han encontrado nada
 The checksum of {} does not match: the download is damaged	Die Prüfsumme von {} stimmt nicht: der Download ist beschädigt	La somme de contrôle de {} ne correspond pas : le téléchargement est endommagé	La suma de comprobación de {} no coincide: la descarga está dañada
+The commercial data of the DXF package list no parts	Die kaufmännischen Daten des DXF-Pakets enthalten keine Artikel	Les données commerciales du paquet DXF ne contiennent aucun article	Los datos comerciales del paquete DXF no contienen artículos
 The dashboard is hidden	Das Dashboard ist ausgeblendet	Le tableau de bord est masqué	El panel está oculto
 The dashboard is shown	Das Dashboard wird angezeigt	Le tableau de bord est affiché	El panel se muestra
 The directory checks the password and sets the groups at every sign-in	Der Verzeichnisdienst prüft das Passwort und setzt die Gruppen bei jeder Anmeldung	L'annuaire vérifie le mot de passe et définit les groupes à chaque connexion	El directorio comprueba la contraseña y establece los grupos en cada inicio de sesión
+The drawing belongs to no part of the commercial data	Die Zeichnung gehört zu keinem Artikel der kaufmännischen Daten	Le dessin n'appartient à aucun article des données commerciales	El dibujo no pertenece a ningún artículo de los datos comerciales
+The drawing is a sheet without a view of the size of the device: it stays a file of the part	Die Zeichnung ist ein Blatt ohne Ansicht in der Größe des Geräts: Sie bleibt eine Datei des Artikels	Le dessin est une feuille sans vue à la taille de l'appareil : il reste un fichier de l'article	El dibujo es una hoja sin una vista del tamaño del aparato: queda como archivo del artículo
+The drawing is empty	Die Zeichnung ist leer	Le dessin est vide	El dibujo está vacío
+The drawing states {} mm, but its lines are {} mm long: the size is left open	Die Zeichnung nennt {} mm, ihre Linien sind aber {} mm lang: Das Maß bleibt offen	Le dessin indique {} mm, mais ses lignes mesurent {} mm : la dimension reste ouverte	El dibujo indica {} mm, pero sus líneas miden {} mm: la medida queda abierta
 The favorites of a user are stored with the account.	Die Favoriten eines Benutzers werden mit dem Konto gespeichert.	Les favoris d'un utilisateur sont enregistrés avec le compte.	Los favoritos de un usuario se guardan con la cuenta.
 The file holds no access settings	Die Datei enthält keine Zugriffseinstellungen	Le fichier ne contient pas de paramètres d'accès	El archivo no contiene configuración de acceso
+The file is not in the package	Die Datei fehlt im Paket	Le fichier n'est pas dans le paquet	El archivo no está en el paquete
 The groups would leave nobody who manages users	Die Gruppen ließen niemanden übrig, der Benutzer verwaltet	Les groupes ne laisseraient personne pour gérer les utilisateurs	Los grupos no dejarían a nadie que administre los usuarios
 The last administrator cannot lose the right to manage users	Der letzte Administrator kann das Recht, Benutzer zu verwalten, nicht verlieren	Le dernier administrateur ne peut pas perdre le droit de gérer les utilisateurs	El último administrador no puede perder el derecho a gestionar usuarios
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Das Logo des Unternehmens: PNG, JPEG, GIF, WebP oder SVG, höchstens 512 kB	Le logo de l'entreprise : PNG, JPEG, GIF, WebP ou SVG, 512 Ko au plus	El logotipo de la empresa: PNG, JPEG, GIF, WebP o SVG, como máximo 512 kB
 The macro {} was not read completely: {}	Das Makro {} wurde nicht vollständig gelesen: {}	La macro {} n'a pas été lue entièrement : {}	La macro {} no se leyó por completo: {}
 The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Download-Seiten, Online-Katalog und EPLAN-Daten des Herstellers zu den Artikeln des Katalogs	Pages de téléchargement, catalogue en ligne et données EPLAN du fabricant pour les articles du catalogue	Páginas de descarga, catálogo en línea y datos EPLAN del fabricante para los artículos del catálogo
+The name of the drawing does not say its representation	Der Name der Zeichnung nennt keine Darstellungsart	Le nom du dessin n'indique pas sa représentation	El nombre del dibujo no indica su representación
+The nameplate of the administration shell names no order number and no type	Das Typenschild der Verwaltungsschale nennt weder Bestellnummer noch Typ	La plaque signalétique de la coquille d'administration n'indique ni référence ni type	La placa de características del gemelo administrativo (AAS) no indica referencia ni tipo
+The package has no administration shell	Das Paket enthält keine Verwaltungsschale	Le paquet ne contient pas de coquille d'administration	El paquete no contiene ningún gemelo administrativo (AAS)
+The package holds several models or views: which one is the part is not clear	Das Paket enthält mehrere Modelle oder Ansichten: Welche der Artikel ist, ist nicht eindeutig	Le paquet contient plusieurs modèles ou vues : on ne sait pas lequel est l'article	El paquete contiene varios modelos o vistas: no está claro cuál es el artículo
+The panel layout has no lines: it is only a picture	Die Aufbauansicht hat keine Linien: Sie ist nur ein Bild	L'implantation n'a pas de lignes : ce n'est qu'une image	El diseño del armario no tiene líneas: es solo una imagen
 The part number is not allowed	Die Artikelnummer ist nicht erlaubt	Le numéro d'article n'est pas autorisé	El número de artículo no está permitido
 The password needs at least {} characters	Das Passwort braucht mindestens {} Zeichen	Le mot de passe doit comporter au moins {} caractères	La contraseña necesita al menos {} caracteres
 The passwords do not match	Die Passwörter stimmen nicht überein	Les mots de passe ne correspondent pas	Las contraseñas no coinciden
@@ -740,6 +757,7 @@ Your browser keeps the language and the settings of the page you chose and, whil
 Your rights	Ihre Rechte	Vos droits	Sus derechos
 ZIP archive	ZIP-Archiv	Archive ZIP	Archivo ZIP
 ZIP package of an enclosure configurator	ZIP-Paket eines Gehäusekonfigurators	Paquet ZIP d'un configurateur d'enveloppes	Paquete ZIP de un configurador de envolventes
+ZIP package with views or models of a part	ZIP-Paket mit Ansichten oder Modellen eines Artikels	Paquet ZIP avec des vues ou des modèles d'un article	Paquete ZIP con vistas o modelos de un artículo
 access denied – check the personal access token	Zugriff verweigert – prüfen Sie das persönliche Zugriffstoken	accès refusé – vérifiez le jeton d'accès personnel	acceso denegado – compruebe el token de acceso personal
 by file name	nach Dateiname	d'après le nom de fichier	según el nombre del archivo
 changed, not saved	geändert, nicht gespeichert	modifié, non enregistré	modificado, sin guardar
@@ -762,11 +780,15 @@ unchanged if empty	unverändert, wenn leer	inchangé si vide	sin cambios si est�
 unexpected answer: {}	unerwartete Antwort: {}	réponse inattendue : {}	respuesta inesperada: {}
 you	Sie	vous	usted
 {} ({}, {})	{} ({}, {})	{} ({}, {})	{} ({}, {})
+{} connection points have only a placeholder as designation	{} Anschlüsse haben nur einen Platzhalter als Bezeichnung	{} points de raccordement n'ont qu'un espace réservé comme désignation	{} puntos de conexión solo tienen un marcador como designación
+{} connections of the EPLAN macro are missing in its symbols	{} Anschlüsse des EPLAN-Makros fehlen in seinen Symbolen	{} connexions de la macro EPLAN manquent dans ses symboles	Faltan {} conexiones de la macro EPLAN en sus símbolos
+{} empty fields for the project (address, function text) are left out	{} leere Felder für das Projekt (Adresse, Funktionstext) sind weggelassen	{} champs vides destinés au projet (adresse, texte de fonction) sont omis	Se omiten {} campos vacíos para el proyecto (dirección, texto de función)
 {} files skipped	{} Dateien übersprungen	{} fichiers ignorés	{} archivos omitidos
 {} has no checksum in SHA256SUMS	{} hat keine Prüfsumme in SHA256SUMS	{} n'a pas de somme de contrôle dans SHA256SUMS	{} no tiene suma de comprobación en SHA256SUMS
 {} imported, {} merged	{} importiert, {} zusammengeführt	{} importés, {} fusionnés	{} importados, {} fusionados
 {} is larger than {} GB	{} ist größer als {} GB	{} dépasse {} Go	{} supera los {} GB
 {} is not encrypted: use its https:// address. Plain http:// goes only to this computer while Require encryption is on; it is switched off under Advanced, for the command line with OPENECRAFT_REQUIRE_ENCRYPTION=false.	{} ist nicht verschlüsselt: Verwenden Sie die https://-Adresse. Einfaches http:// geht nur an diesen Computer, solange Verschlüsselung erzwingen eingeschaltet ist; ausgeschaltet wird es unter Erweitert, für die Kommandozeile mit OPENECRAFT_REQUIRE_ENCRYPTION=false.	{} n'est pas chiffré : utilisez son adresse https://. Le http:// simple ne va qu'à cet ordinateur tant que Exiger le chiffrement est activé ; il se désactive sous Avancé, pour la ligne de commande avec OPENECRAFT_REQUIRE_ENCRYPTION=false.	{} no está cifrado: use su dirección https://. El http:// sin cifrar solo va a este equipo mientras Exigir cifrado esté activado; se desactiva en Avanzado, para la línea de comandos con OPENECRAFT_REQUIRE_ENCRYPTION=false.
+{} models in the package: none is the one of the part for sure	{} Modelle im Paket: Welches zum Artikel gehört, ist nicht eindeutig	{} modèles dans le paquet : aucun n'est celui de l'article avec certitude	{} modelos en el paquete: no es seguro cuál es el del artículo
 {} must name an absolute path: {}	{} muss einen absoluten Pfad nennen: {}	{} doit indiquer un chemin absolu : {}	{} debe indicar una ruta absoluta: {}
 {} of {} parts files	{} von {} Artikeldateien	{} fichiers d'articles sur {}	{} de {} archivos de artículos
 {} parts in {} catalogs, revision {}	{} Artikel in {} Katalogen, Revision {}	{} articles dans {} catalogues, révision {}	{} artículos en {} catálogos, revisión {}

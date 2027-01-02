@@ -521,13 +521,34 @@ Befehle: `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part`; 
   [Schaltschrankaufbau](panel-layout.md#sperrflächen)). Das Makro, das EPLAN-Projekt
   (`.zw1`), die STEP-Datei und die PDF-Dokumente werden als Anhänge gespeichert.
 - **ZIP-Archive**, wie Hersteller sie zum Herunterladen anbieten: Ohne Stückliste wird ein
-  Archiv nach den Dateien darin gelesen. Alle EDZ-Dateien, EPLAN-Artikel-XML (bei einem
-  einzelnen Artikel mit den Makros und Bildern daneben), BMEcat-, CSV- und JSON-Dateien
+  Archiv nach den Dateien darin gelesen. Alle EDZ-Dateien, EPLAN-Artikel-XML (mit den
+  Makros, Bildern und Datenblättern daneben), BMEcat-, CSV- und JSON-Dateien
   werden auf einmal importiert, ihre Artikel wie unten mit den bekannten zusammengeführt;
   von einem Artikel in mehreren der Dateien gilt der erste, in dieser Reihenfolge. Ein
   Archiv nur mit EPLAN-Makros ist kein Artikel: Die Meldung nennt sie. Es darf 10.000
   Dateien haben und entpackt 1 GB groß sein, die EDZ-Dateien darin eingeschlossen;
-  ZIP-Archive darin werden nicht geöffnet.
+  ZIP-Archive darin werden nur bei CAD-Paketen geöffnet.
+- **Verwaltungsschalen** (`.aasx`, IEC 63278; Metamodell 2.0 und 3.0, XML und JSON): Das
+  Typenschild gibt Hersteller, Bestellnummer, Typ und Bezeichnung, jeder andere Wert
+  wird eine Zeile der technischen Daten (`Input/Voltage: 18 … 30`), genannte Teile
+  werden Zubehör. Dokumente, Zeichnungen und Modelle im Paket werden als Anhänge
+  gespeichert, Webadressen als Links; eine DXF-Zeichnung gibt die Frontansicht, das
+  einzige STEP-Modell das 3D-Modell.
+- **DXF-Pakete des EPLAN Data Portal** (ZIP mit `commercialdata.csv` und den Makros als
+  Zeichnungen): Die kaufmännischen Daten geben die Artikel; eine mehrpolige Zeichnung
+  wird je Black Box ein Symbol mit ihren Anschlüssen und die Funktionsschablone des
+  Artikels; einpolige und Übersichtszeichnungen werden Symbole ohne Anschlüsse in der
+  Netzliste, der Schaltschrankaufbau die Frontansicht und das Maß.
+- **Pakete aus WSCAD Universe** (`.wspak`, auch mehrere in einem ZIP-Archiv): der
+  Artikel mit seinen Daten und Anschlüssen und sein Symbol, das in jedem Projekt
+  platziert werden kann. Was ein Paket ohne Gegenstück im Artikel enthält, wird
+  gemeldet.
+- **CAD-Pakete** (ZIP von Herstellern und CAD-Portalen mit `<Nummer>_front.dxf`,
+  `<Nummer>_left.dxf`, …, einem STEP-Modell oder einer EDZ-Datei, auch in eigenen
+  ZIP-Archiven): Die Ansichten geben Maße und Frontansicht, die eines Gehäuses mit
+  `CAD_MPL_…_front.dxf` auch `Mounting size`. Ein Maß, das von dem in der Zeichnung
+  genannten abweicht, bleibt offen. Was ein Paket offen lässt, wird gemeldet, nicht
+  geraten.
 - **Ein schon bekannter Artikel:** eine EDZ-Datei, ein EPLAN-Artikel-XML oder ein
   Gehäusepaket, dessen Artikel schon in der Artikeldatenbank, auf dem Artikelserver
   oder in einem mit OpenECraft gelieferten Katalog ist, wird mit diesem Artikel
