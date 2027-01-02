@@ -176,6 +176,14 @@ In the structure management, *Edit several identifiers* does the same: it shows 
 changes before, and joins identifiers only when *Join identifiers that get the same text*
 is on. A rename there has the option *With the levels below*.
 
+**Texts and order of the identifiers.** An identifier has a description and a *Supplementary field*, a second
+text (`define_structure --supplement`). Both are translated as the other texts of the project: in a project with
+target languages, *Language* above the table shows and edits them in one of them (command `set_translation`),
+and the missing words list them. *Original designation* is what an identifier was called before its first rename;
+the levels below it, which only follow, keep their own. *Sort* puts the identifiers of an aspect, level by level,
+or the codes of a page aspect in the order of their text or their description (command `sort_structure`). It sorts
+once: afterwards they can be moved by hand again.
+
 **Letter codes.** *Structure management › Letter codes* chooses how the letters of
 the device tags are written: IEC 81346-2:2009 with one letter (`-K1` relay, `-Q1`
 contactor) or two letters (`-KF1`, `-QA1`), IEC 81346-2:2019 (`-SJ1` push button) or
@@ -228,6 +236,12 @@ of contents (a column per level); page numbers can count per designation, so tha
 `&EFS/1` and `&EMA/1` both exist, and *Sort pages by designation* orders the pages by
 it. Commands: `define_structure` (aspect `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
+
+**Aspects that only describe a page.** *Only describe the page* in the structure management marks aspects that
+stay on the page and that its devices inherit, but that its full name leaves out: with the location
+marked, page 3 of `=F1+MC` is `=F1/3` in cross references, reports and page numbers. While two pages would
+then have one full name, the change is refused and names them, ten at most. Command:
+`set_structure_aspects --describing`.
 
 ## Live cross references
 
@@ -805,7 +819,8 @@ into the page) to place it with tag, address and designations. Command:
 *Take off the page* (context menu of a symbol) keeps a function of a device in the *Unplaced* tab,
 under *Kept with their data*: tag, function text, connection points, properties and ID stay, and a
 click or a drag places the same function again. Terminals, plug pins and PLC points stay with their
-strip, plug or card. The properties of a kept function are edited once it is placed. Deleting a symbol still deletes its function. Commands: `unplace_function`,
+strip, plug or card. With several symbols selected all their functions leave the page in one step; what cannot be kept
+stays there, still selected; pointing at the message shows why. The properties of a kept function are edited once it is placed. Deleting a symbol still deletes its function. Commands: `unplace_function`,
 `place_unplaced_function`, `create_unplaced_function`, `delete_unplaced_function`.
 
 Where a device appears, the command `list_placements` lists: its symbols on the pages and

@@ -2,6 +2,7 @@
 //! (`reports::bom_groups`), each with the part references of the devices behind it, grouped by the
 //! manufacturer, the product group or the structure.
 
+pub mod exchange;
 pub mod numbers;
 
 use crate::reports::{bom_groups, bom_groups_of, unknown_lengths};

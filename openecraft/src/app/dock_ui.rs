@@ -489,7 +489,7 @@ impl App {
                 }
             }
             T::MonitoredParts => {
-                let out = openecraft_panes::app::monitored_ui::monitored_pane(&mut self.session, &self.plugins, &mut self.monitored_ui, ui);
+                let out = openecraft_panes::app::monitored_ui::monitored_pane(&mut self.session, &self.plugins, &self.parts_db, &mut self.monitored_ui, ui);
                 let ctx = ui.ctx().clone();
                 if let Some(e) = out.error {
                     self.notify_error(&ctx, e);
@@ -578,6 +578,7 @@ impl App {
                 }
             }
             T::Machining => {
+                self.machining_ui.selection = (self.session.page, self.editor.selection.clone());
                 let out = super::machining_ui::machining_pane(&mut self.session, &self.plugins, &mut self.machining_ui, self.panel_ui.enclosure, ui);
                 self.machining_asked(ui.ctx(), out);
             }
