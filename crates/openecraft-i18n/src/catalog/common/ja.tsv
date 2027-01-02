@@ -1078,6 +1078,7 @@ Width of the holding tabs that keep the piece of a milled cutout in the sheet, m
 Wire	電線
 Wire colour code {} is used {} times (wires, potentials, wire default)	電線色コード {} は {} 回使われています (電線、電位、既定値)
 Wire colours	電線色
+Wire list	電線リスト
 Wire number	電線番号
 Wire numbering	電線番号付け
 Wired	配線済み
@@ -1138,6 +1139,7 @@ yes	はい
 {} parts	{} 個の部品
 {} projects	{} 件のプロジェクト
 {} users	ユーザー {} 人
+{} wires have no length yet: they are not in the list of new wires	{} 本の電線にはまだ長さがありません: 新しい電線の一覧に含まれません
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}、{} への電線と共用
 {}: {}	{}: {}
