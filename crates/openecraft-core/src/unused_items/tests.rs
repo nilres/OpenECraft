@@ -45,6 +45,7 @@ fn stocked() -> Project {
     prj.member_numberings.push(crate::model::member_numbering::MemberNumbering { name: "Own numbering".into(), ..Default::default() });
     prj.comparison_schemes.push(crate::model::comparison::ComparisonScheme { name: "Own comparison".into(), ..Default::default() });
     prj.scheme_bundles.bundles.push(crate::model::workflow_bundle::WorkflowBundle { name: "Own bundle".into(), ..Default::default() });
+    prj.macro_update_schemes.push(crate::model::macro_box::MacroUpdateScheme { name: "Drives".into(), ..Default::default() });
     prj
 }
 

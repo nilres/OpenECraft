@@ -72,6 +72,8 @@ pub struct EngineeringUi {
     pub boxes_by_page: bool,
     /// The macro box whose data are open in the list.
     pub box_data: Option<BoxForm>,
+    /// The update scheme chosen above the list, by its name; empty: every box.
+    pub update_scheme: String,
 }
 
 /// The version, source and description of a macro box as typed so far.
@@ -97,8 +99,10 @@ pub enum MacroAction {
     Insert(usize),
     Export,
     Import,
-    /// The outdated boxes of the macro given, of every macro without one.
-    UpdateBoxes(Option<String>),
+    /// The outdated boxes of the macro given, of every macro without one, and of the update scheme given.
+    UpdateBoxes { name: Option<String>, scheme: Option<macro_box::MacroUpdateScheme> },
+    /// The update scheme of this name is opened in the pane of the schemes; empty: a new one.
+    EditScheme(String),
     GotoBox(usize, u64),
     SaveBox(steps::BoxAt),
     RemoveBox(steps::BoxAt),
@@ -224,6 +228,36 @@ fn box_filter(ui: &mut egui::Ui, st: &mut EngineeringUi) {
     });
 }
 
+/// The choice of the update scheme `chosen` above the list of the macro boxes; gives the one chosen, and nothing for one
+/// the project does not have any more, as after an undo: then nothing is updated until another one is chosen.
+fn scheme_row<'a>(ui: &mut egui::Ui, prj: &'a Project, chosen: &mut String, action: &mut Option<MacroAction>) -> Result<Option<&'a macro_box::MacroUpdateScheme>, ()> {
+    let schemes = macro_boxes::schemes::schemes(prj);
+    ui.horizontal_wrapped(|ui| {
+        ui.label(tr("Update scheme"));
+        // Buttons, as a list that opens would close the menu it is in.
+        ui.selectable_value(chosen, String::new(), tr("All macro boxes"));
+        for s in &schemes {
+            ui.selectable_value(chosen, s.name.clone(), &s.name);
+        }
+        let known = schemes.iter().any(|s| s.name == *chosen);
+        if ui.small_button(if known { tr("Edit scheme…") } else { tr("New scheme…") }).clicked() {
+            *action = Some(MacroAction::EditScheme(if known { chosen.clone() } else { String::new() }));
+        }
+    });
+    if chosen.is_empty() {
+        return Ok(None);
+    }
+    let Some(scheme) = schemes.into_iter().find(|s| s.name == *chosen) else {
+        ui.colored_label(crate::style::warning(), tr_fmt!("No update scheme {}", chosen));
+        return Err(());
+    };
+    let unmatched = macro_boxes::schemes::unmatched(prj, scheme);
+    if !unmatched.is_empty() {
+        ui.colored_label(crate::style::warning(), tr_fmt!("Nothing in the project fits: {}", unmatched.join(", ")));
+    }
+    Ok(Some(scheme))
+}
+
 /// The Macros pane: the library with the macro selected in it, changed in place. `selection`: something is selected
 /// on the page. `source`: where a further representation type comes from. `sections`: what working sections keep off the
 /// project; the boxes there stay as they are, which the update tells before.
@@ -262,13 +296,13 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                     .collect();
                 let at = |pi: usize, id: u64| steps::BoxAt { page: pi, page_id: session.prj.pages[pi].id, id };
                 // Counted only while the text is shown.
-                let left = |lib: &MacroLibrary, name: Option<&str>| vec![kept_boxes(&session.prj, lib, name, sections).1.map(|(count, why)| Outside { count, why }.label())];
-                let mut told = |button: egui::Response, lib: &MacroLibrary, name: Option<&str>| {
+                let left = |lib: &MacroLibrary, choice: macro_boxes::Choice| vec![kept_boxes(&session.prj, lib, choice, sections).1.map(|(count, why)| Outside { count, why }.label())];
+                let mut told = |button: egui::Response, lib: &MacroLibrary, choice: macro_boxes::Choice| {
                     if sections.is_empty() || !button.hovered() {
                         return button;
                     }
                     asked = true;
-                    match &answers.of(session, sections, &format!("boxes {name:?}"), || left(lib, name))[0] {
+                    match &answers.of(session, sections, &format!("boxes {choice:?}"), || left(lib, choice))[0] {
                         Some(left) => button.on_hover_text(left),
                         None => button,
                     }
@@ -279,9 +313,16 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                     // Also those that are current while the project has another macro of the name; looked up only while the list is open.
                     let offered: std::collections::BTreeSet<u64> =
                         macro_boxes::all(&session.prj).into_iter().filter(|(_, b)| macro_boxes::to_update(&session.prj, lib, b)).map(|(_, b)| b.id).collect();
-                    let update = ui.add_enabled(!offered.is_empty(), egui::Button::new(tr_fmt!("Update {} changed macros", offered.len()))).on_hover_text(tr("Replaces the content of the macro boxes whose macro changed in the library"));
-                    if told(update, lib, None).clicked() {
-                        out.action = Some(MacroAction::UpdateBoxes(None));
+                    let scheme = scheme_row(ui, &session.prj, &mut st.update_scheme, &mut out.action);
+                    let choice = macro_boxes::Choice { name: None, scheme: scheme.unwrap_or_default() };
+                    let chosen = match scheme {
+                        Ok(Some(_)) => macro_boxes::all(&session.prj).into_iter().filter(|(pi, b)| offered.contains(&b.id) && choice.takes(&session.prj, lib, &session.prj.pages[*pi], b)).count(),
+                        Ok(None) => offered.len(),
+                        Err(()) => 0,
+                    };
+                    let update = ui.add_enabled(chosen > 0, egui::Button::new(tr_fmt!("Update {} changed macros", chosen))).on_hover_text(tr("Replaces the content of the macro boxes whose macro changed in the library"));
+                    if told(update, lib, choice).clicked() {
+                        out.action = Some(MacroAction::UpdateBoxes { name: None, scheme: choice.scheme.cloned() });
                         ui.close();
                     }
                     ui.separator();
@@ -335,8 +376,8 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                                             });
                                         }
                                         let update = offered.contains(id).then(|| icons::button(ui, Icon::Download, tr("Update every placement of this macro")));
-                                        if update.is_some_and(|b| told(b, lib, Some(name)).clicked()) {
-                                            out.action = Some(MacroAction::UpdateBoxes(Some(name.clone())));
+                                        if update.is_some_and(|b| told(b, lib, Some(name.as_str()).into()).clicked()) {
+                                            out.action = Some(MacroAction::UpdateBoxes { name: Some(name.clone()), scheme: None });
                                         }
                                         if icons::button(ui, Icon::Save, tr("Save the box content as the macro in the library")).clicked() {
                                             out.action = Some(MacroAction::SaveBox(at(*pi, *id)));
