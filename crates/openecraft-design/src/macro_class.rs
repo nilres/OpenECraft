@@ -222,6 +222,7 @@ impl MacroClassExt for Macro {
     }
 
     fn placed(&self, prj: &Project, given: &Values) -> Result<Placed, String> {
+        self.one_drawing()?;
         if !self.is_class() {
             return Ok(Placed { clip: self.resolve(given), page_description: fill(&self.page_description, given), variant: self.main_variant().into(), children: all_children(&self.clip, &self.children) });
         }
@@ -249,6 +250,9 @@ impl MacroClassExt for Macro {
         }
         let parameters = self.parameter_list();
         let mut out = Vec::new();
+        if self.kind == crate::macros::MacroKind::Pages {
+            out.push(crate::macros::several_with_parameters(self));
+        }
         for (i, p) in self.parameters.iter().enumerate() {
             if !inputs::valid_name(&p.name) || p.name == PART {
                 out.push(tr_fmt!("{} is no name of a parameter: lowercase letters, digits and _, not part and not a word of the format language", p.name));
@@ -466,6 +470,7 @@ impl Steps for Macro {
         let mut used: BTreeSet<&str> = clip.devices.values().flat_map(|d| d.parts.iter().map(|p| p.number.as_str())).collect();
         used.extend(clip.device_part_additions.values().flatten().map(String::as_str));
         used.extend(clip.cables.iter().map(|c| c.part.as_str()));
+        used.extend(clip.symbols.iter().map(|s| s.area_part.as_str()).filter(|n| !n.is_empty()));
         let offered: BTreeSet<&str> = self.combinations.iter().map(|c| c.part.as_str()).collect();
         clip.parts.retain(|p| used.contains(p.number.as_str()) || !offered.contains(p.number.as_str()));
         for number in used.into_iter().filter(|n| offered.contains(n)) {

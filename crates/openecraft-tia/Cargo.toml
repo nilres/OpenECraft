@@ -1,0 +1,15 @@
+[package]
+name = "openecraft-tia"
+version.workspace = true
+edition = "2021"
+description = "TIA Portal import for openecraft-core: PLC tag tables (xlsx, SimaticML) and LAD/FBD blocks (SimaticML) as the PLC program of a project"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+openecraft-base = { path = "../openecraft-base" }
+openecraft-core = { path = "../openecraft-core" }
+openecraft-i18n = { path = "../openecraft-i18n" }
+openecraft-import = { path = "../openecraft-import" }
+
+[dev-dependencies]
+serde_json = { workspace = true }
