@@ -166,7 +166,7 @@ const SUB: &[Field] = &[
     field("separator", tr_const!("Separator text"), tr_const!("Between the designation and the subcounter; empty: a full stop"), Edit::Text),
 ];
 /// A group of the wire numbering (`designation_schemes::NumberGroup`).
-const GROUPS: &[Field] = &[
+const NUMBER_GROUPS: &[Field] = &[
     NAME,
     field(
         "by",
@@ -212,7 +212,7 @@ const WIRES: &[Field] = &[
     ONLY_TRADES,
     ONLY_FUNCTIONS,
     ONLY_CONDUCTORS,
-    field("groups", tr_const!("Groups"), tr_const!("The first group that takes a connection numbers it, and no later one does. The settings above number the connections no group takes"), Edit::List(GROUPS)),
+    field("groups", tr_const!("Groups"), tr_const!("The first group that takes a connection numbers it, and no later one does. The settings above number the connections no group takes"), Edit::List(NUMBER_GROUPS)),
 ];
 /// The groups of devices (`allocation::DeviceGroup`).
 const GROUPS: &[Choice] = &[
