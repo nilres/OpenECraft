@@ -78,3 +78,13 @@ fn a_charset_reads_with_defaults() {
 fn windows_1252_bytes_become_their_characters() {
     assert_eq!(windows_1252(b"St\xfcck 60\xb0C \x80 \x96"), "St\u{fc}ck 60\u{b0}C \u{20ac} \u{2013}");
 }
+
+#[test]
+fn windows_1252_is_written_as_it_is_read_and_names_what_it_lacks() {
+    let text = "St\u{fc}ck 60\u{b0}C \u{20ac} \u{2013};\n";
+    let bytes = to_windows_1252(text).unwrap();
+    assert_eq!(bytes, b"St\xfcck 60\xb0C \x80 \x96;\n");
+    assert_eq!(windows_1252(&bytes), text);
+    assert_eq!(to_windows_1252("5 k\u{3a9}, \u{141}"), Err('\u{3a9}'));
+    assert_eq!(to_windows_1252("\u{81}"), Err('\u{81}'), "a byte without a character");
+}

@@ -2,7 +2,7 @@
 //! runs them after the frame: typing, dragging, combos and checkboxes as an edit that stays open (one undo step when the
 //! gesture ends), a click as one named undo step.
 
-use super::super::{edit_copy, plugins_ui::run_named};
+use super::super::{connections_pane::PlanStep, edit_copy, plugins_ui::run_named};
 use crate::session::Session;
 use openecraft_api::Plugins;
 use openecraft_core::engine::{self, EngineError, FieldValue, Object, Op, TypedOp};
@@ -41,14 +41,22 @@ pub enum Step {
     AddLayer,
     /// The wires of the connection of the point at page row and id take its values again.
     ReapplyConnDef(usize, u64),
+    /// The values of the connections of these wires, as changed in the Connections pane.
+    Connections(Vec<u64>, conndef::Change),
+    /// An unplaced connection made or deleted, or the drawing of one taken away.
+    Unplaced(PlanStep),
     /// A connection definition point in the middle of the wire at page row and id.
     NewConnDef(usize, u64),
     /// The cable definition at page row and id takes the cable (a tag), and its crossed wires get cores of it.
     PickCable(usize, u64, String),
+    /// The cable (a tag) gets the cores typed.
+    Cores(String, String),
     /// The cores of the cable of the definition at page row and id are numbered after its wires and assigned.
     NumberCores(usize, u64),
     /// The crossed wires of the cable definition at page row and id get cores.
     AssignCrossed(usize, u64),
+    /// The name of the shield drawn at the cable definition at page row and id.
+    NameShield(usize, u64, String),
     /// Side of the texts of interruption points (page row, symbol rows and ids), or with `true` reset to automatic.
     InterruptionSide(usize, Vec<(usize, u64)>, TextSide, bool),
     /// The texts of interruption points turned along their conductor, or horizontal again.
@@ -56,12 +64,17 @@ pub enum Step {
     /// Interruption points made incoming or outgoing in a chain (`Incoming`, `Outgoing`), or with an empty value taken
     /// from their arrows again (page row, symbol rows and ids).
     InterruptionDirection(usize, Vec<(usize, u64)>, String),
+    /// The connection of the wire `line` takes the data of `connection` ([`openecraft_core::conndef::place`]) at the share
+    /// `t` of the wire.
+    UseConnection { connection: u64, page: usize, line: u64, t: f32 },
     /// Interruption points made the source of a star or not (page row, symbol rows and ids).
     StarSource(usize, Vec<(usize, u64)>, bool),
     /// What the interruption points of the whole project refer to.
     InterruptionMode(InterruptionMode),
     /// Interruption points given one name (page row, symbol rows and ids).
     InterruptionName(usize, Vec<(usize, u64)>, String),
+    /// A command and its arguments: how a net is wired ([`super::wiring_order`]), its points joined in one.
+    Run(&'static str, serde_json::Value),
     /// The placement scheme (ID or name) placed again at the symbol with the id.
     ApplyScheme(u64, String),
     /// The properties placed at the symbol with the id saved as a scheme of the name.
@@ -137,7 +150,7 @@ fn symbol_ids(prj: &Project, page: usize, rows: &[(usize, u64)]) -> Result<Vec<u
 /// The full name of the page at the row `page`, as the commands take it: it must name that page and no other.
 fn page_name(prj: &Project, page: usize) -> Result<String, String> {
     let pg = prj.pages.get(page).ok_or_else(|| EngineError::Missing(0).to_string())?;
-    let full = structure::page_full_name(pg);
+    let full = prj.page_full_name(pg);
     if structure::find_page(prj, &full) != Ok(Some(page)) {
         return Err(tr_fmt!("Page name {} is used more than once: cross references are ambiguous", full));
     }
@@ -282,6 +295,27 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
             })?;
             Ok(Done::Nothing)
         }
+        Step::Connections(wires, change) => {
+            let mut args = json!({ "wires": wires });
+            for (name, value) in [("number", change.number), ("color", change.color), ("cross_section", change.cross_section), ("class", change.class), ("wire_type", change.wire_type), ("part", change.part), ("description", change.description)] {
+                if let Some(v) = value {
+                    args[name] = json!(v);
+                }
+            }
+            if let Some(length) = change.length {
+                args["length"] = json!(length);
+            }
+            run_named(session, plugins, "update_connections", args)?;
+            Ok(Done::Nothing)
+        }
+        Step::Unplaced(step) => {
+            match step {
+                PlanStep::Add(from, to) => run_named(session, plugins, "add_unplaced_connection", json!({ "from": from, "to": to }))?,
+                PlanStep::Delete(id) => run_named(session, plugins, "delete_unplaced_connection", json!({ "id": id }))?,
+                PlanStep::Unplace(wire) => run_named(session, plugins, "unplace_connection", json!({ "wire": wire }))?,
+            };
+            Ok(Done::Nothing)
+        }
         Step::NewConnDef(page, wire) => {
             let pg = session.prj.pages.get(page).ok_or_else(|| EngineError::Missing(wire).to_string())?;
             let w = pg.wires.iter().find(|w| w.id == wire).ok_or_else(|| EngineError::Missing(wire).to_string())?;
@@ -300,6 +334,13 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
             })?;
             Ok(assignment(&session.prj, page, id))
         }
+        Step::Cores(cable, text) => {
+            edit_copy(session, "set_cable", |prj| {
+                let index = prj.cables.iter().position(|c| c.tag == cable).ok_or_else(|| tr_fmt!("No cable {}", cable))?;
+                cabledef::set_cores(prj, index, &text).map(|_| ())
+            })?;
+            Ok(Done::Nothing)
+        }
         Step::NumberCores(page, id) => {
             edit_copy(session, "number_cable_cores", |prj| {
                 let def = check(prj, page, id, |pg| pg.cable_defs.as_slice(), |c| c.id)?.clone();
@@ -316,6 +357,12 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
             let name = page_name(&session.prj, page)?;
             run_named(session, plugins, "apply_cable_definition", json!({ "page": name, "id": id }))?;
             Ok(assignment(&session.prj, page, id))
+        }
+        Step::NameShield(page, id, name) => {
+            check(&session.prj, page, id, |pg| pg.cable_defs.as_slice(), |c| c.id)?;
+            let page = page_name(&session.prj, page)?;
+            run_named(session, plugins, "show_shield", json!({ "page": page, "id": id, "name": name }))?;
+            Ok(Done::Nothing)
         }
         Step::InterruptionSide(page, rows, side, reset) => {
             let ids = symbol_ids(&session.prj, page, &rows)?;
@@ -337,6 +384,10 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
             run_named(session, plugins, "set_interruption_direction", json!({ "page": page_name(&session.prj, page)?, "ids": ids, "direction": direction }))?;
             Ok(Done::Nothing)
         }
+        Step::UseConnection { connection, page, line, t } => {
+            run_named(session, plugins, "place_connection", json!({ "connection": connection, "page": page_name(&session.prj, page)?, "line": line, "t": t }))?;
+            Ok(Done::Nothing)
+        }
         Step::StarSource(page, rows, source) => {
             let ids = symbol_ids(&session.prj, page, &rows)?;
             run_named(session, plugins, "set_star_source", json!({ "page": page_name(&session.prj, page)?, "ids": ids, "source": source }))?;
@@ -349,6 +400,10 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
         Step::InterruptionName(page, rows, name) => {
             let ids = symbol_ids(&session.prj, page, &rows)?;
             run_named(session, plugins, "rename_interruption_points", json!({ "page": page_name(&session.prj, page)?, "ids": ids, "name": name }))?;
+            Ok(Done::Nothing)
+        }
+        Step::Run(name, args) => {
+            run_named(session, plugins, name, args)?;
             Ok(Done::Nothing)
         }
         Step::ApplyScheme(id, name) => {

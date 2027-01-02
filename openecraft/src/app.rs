@@ -199,11 +199,14 @@ pub struct App {
     plc_pane: openecraft_panes::app::plc_pane::PlcPane,
     /// The Strips / plugs pane (roadmap 2.41 PR 6).
     strips_pane: openecraft_panes::app::strips_pane::StripsPane,
+    harnesses_pane: openecraft_panes::app::harnesses_pane::HarnessesPane,
     /// The Unplaced pane (roadmap 2.41 PR 7), whose rows the insert center lists too.
     unplaced_pane: openecraft_panes::app::unplaced_pane::UnplacedPane,
     report_filter: String,
     /// Rename device dialog: old tag and the tag entered.
     rename_device: Option<(String, String)>,
+    /// The dialog for new devices without a symbol.
+    new_device: Option<openecraft_panes::app::drawing_ui::NewDevice>,
     rename_cable: Option<cable_rename::Draft>,
     /// The picker of Replace symbol, while it is open.
     replace_symbol: Option<replace_symbol::Picker>,
@@ -228,6 +231,10 @@ pub struct App {
     master_data: Option<(std::path::PathBuf, std::sync::Arc<std::sync::Mutex<openecraft_edz::master_data::MasterData>>)>,
     /// Active work area (name); empty = the whole project.
     work_area: String,
+    /// The working section the page list of the project shown is limited to, evaluated.
+    page_filter: page_filter_ui::PageFilter,
+    /// The page list of the project shown: its cells and the one typed into.
+    page_list: page_list_ui::PageListUi,
     /// The Structure pane of each project window.
     structure_ui: HashMap<u32, structure_ui::StructureUi>,
     properties_ui: properties_ui::PropertiesUi,
@@ -387,6 +394,8 @@ pub struct App {
     page_marks: navigator::PageMarks,
     /// The pages copied in the page list (Ctrl+C there).
     page_clip: Option<Box<transfer_ui::PageClip>>,
+    /// The dialog that adapts the copied pages while they are pasted, and the project it is asked in.
+    adapt_pages: Option<(u32, Box<openecraft_panes::app::adapt_ui::AdaptPages>)>,
     /// Section whose properties are shown.
     section_props: Option<u64>,
     message: Option<(Message, f64)>,
@@ -777,9 +786,11 @@ impl App {
             cables_pane: Default::default(),
             plc_pane: Default::default(),
             strips_pane: Default::default(),
+            harnesses_pane: Default::default(),
             unplaced_pane: Default::default(),
             report_filter: String::new(),
             rename_device: None,
+            new_device: None,
             rename_cable: None,
             replace_symbol: None,
             bulk_replace: Default::default(),
@@ -792,6 +803,8 @@ impl App {
             parts_import: None,
             master_data: master_data.filter(|_| openecraft_ui::io::has_file_system()).map(|d| (std::path::PathBuf::from(&d), std::sync::Arc::new(std::sync::Mutex::new(openecraft_edz::master_data::MasterData::new(d))))),
             work_area: String::new(),
+            page_filter: page_filter_ui::PageFilter::new(shell.page_filter.clone()),
+            page_list: Default::default(),
             structure_ui: Default::default(),
             properties_ui: Default::default(),
             projects_ui,
@@ -892,6 +905,7 @@ impl App {
             page_props: None,
             page_marks: Default::default(),
             page_clip: None,
+            adapt_pages: None,
             section_props: None,
             message: None,
             messages: Vec::new(),
@@ -1438,11 +1452,13 @@ impl App {
 
     /// The rows of the panes that show views of the project, before they are drawn.
     fn update_panes(&mut self, ctx: &egui::Context) {
+        self.page_filter.follow(&self.session, ctx);
         self.devices_pane.update(ctx, &mut self.session, &self.plugins, &self.shell.pane_views, &self.work_area);
         self.connections_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
         self.cables_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
         self.plc_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
         self.strips_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
+        self.harnesses_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
         self.unplaced_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views, &self.parts_db);
         self.check_ui.update(&mut self.session, &self.plugins, &self.shell.pane_views);
         self.review_ui.update(&mut self.session, &self.plugins, &self.shell.pane_views);
@@ -1735,6 +1751,8 @@ impl App {
         self.config_ui.configurations = Default::default();
         self.assistant.programs.forget_project(self.current);
         self.working_sections_ui.forget_project(self.current);
+        self.page_filter.forget();
+        self.page_list = Default::default();
         self.structure_ui.remove(&self.current);
         self.bill_ui.forget_project(self.current);
         self.review_ui.forget_project();
@@ -1777,6 +1795,9 @@ impl App {
         self.config_ui.configurations = Default::default();
         self.assistant.programs.forget_project(self.current);
         self.working_sections_ui.forget_project(self.current);
+        self.page_filter.forget();
+        self.page_list = Default::default();
+        self.adapt_pages.take_if(|(project, _)| *project == self.current);
         self.structure_ui.remove(&self.current);
         self.bill_ui.forget_project(self.current);
         self.review_ui.forget_project();
