@@ -615,6 +615,7 @@ Object	对象
 Off	关
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	较早版本的 OpenECraft（包括同事使用的版本）无法打开转换后的项目。
 On	开
+Only cables with a question mark in their tag get a number	只有标识符中带问号的电缆才会获得编号
 Only rows containing this text	仅包含此文本的行
 Only the boxes this update scheme takes	仅此更新方案选取的边框
 Only web and e-mail addresses (http, https, mailto) are links	只有网址和电子邮件地址（http、https、mailto）可作为链接
@@ -1051,6 +1052,7 @@ Unknown command: {}	未知命令：{}
 Unknown connector: {}	未知接口：{}
 Unknown device: {}	未知设备：{}
 Unknown enclosure system: {}	未知机柜系统：{}
+Unknown face {}	未知面 {}
 Unknown face: {}	未知面：{}
 Unknown field: {}	未知字段：{}
 Unknown format: {}	未知格式：{}
@@ -1169,6 +1171,7 @@ yes	是
 {} exists already	{} 已存在
 {} exists already: pass overwrite to replace it	{} 已存在：传入 overwrite 以替换
 {} is not a PNG or JPEG image	{} 不是 PNG 或 JPEG 图像
+{} is not a language of the project	{} 不是项目语言
 {} is not a number	{} 不是数字
 {} is not defined	{} 未定义
 {} is used by: {}	{} 已被以下项使用：{}
@@ -1177,6 +1180,7 @@ yes	是
 {} mm	{} mm
 {} must not be negative	{} 不能为负数
 {} on page {}	页 {1} 上的 {0}
+{} pages	{} 页
 {} parts	{} 个部件
 {} projects	{} 个项目
 {} users	{} 个用户

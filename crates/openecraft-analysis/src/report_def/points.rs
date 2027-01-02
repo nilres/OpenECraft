@@ -87,10 +87,10 @@ pub(super) fn terminals(prj: &Project, conns: &[Connection], nl: &Netlist) -> De
     let tags = openecraft_core::strips::strip_tags(prj);
     // The pages are gone through once, not for every strip and terminal.
     let _kept = openecraft_core::strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
-    for strip in tags.iter().cloned() {
-        let listed = prj.strip_listed(&strip, StripReport::TerminalConnections);
-        let of_strip = openecraft_core::strips::strip_terminal_type(prj, &strip);
-        for term in openecraft_core::strips::terminals(prj, &strip) {
+    for strip in &tags {
+        let listed = prj.strip_listed(strip, StripReport::TerminalConnections);
+        let of_strip = openecraft_core::strips::strip_terminal_type(prj, strip);
+        for term in openecraft_core::strips::terminals(prj, strip) {
             let symbol = &prj.pages[term.page].symbols[term.sym];
             let (def, below) = (prj.symbol(&symbol.sym), openecraft_core::strips::external_below(prj, symbol));
             let side = |bottom: bool, side: Side| {
@@ -99,7 +99,7 @@ pub(super) fn terminals(prj: &Project, conns: &[Connection], nl: &Netlist) -> De
             };
             let sides: Vec<_> = side(below, (tr("External"), "external")).chain(side(!below, (tr("Internal"), "internal"))).collect();
             let kind = tr(openecraft_core::strips::terminal_type_in(prj, &prj.pages[term.page].symbols[term.sym], || of_strip));
-            points.push(&[text_value(&strip), text_value(&term.key)], &sides, &[address(term.id), Value::Bool(listed), text_value(kind)]);
+            points.push(&[text_value(strip), text_value(&term.key)], &sides, &[address(term.id), Value::Bool(listed), text_value(kind)]);
         }
     }
     points.rows()
