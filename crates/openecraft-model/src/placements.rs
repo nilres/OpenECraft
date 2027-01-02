@@ -241,6 +241,16 @@ fn take_data(to: &mut SymbolInst, from: &SymbolInst) {
     to.values.extend(from.values.iter().filter(|(k, _)| !is_own(k)).map(|(k, v)| (k.into_owned(), v.to_string())));
 }
 
+/// Copies what the terminal `from` is on its strip, for the placement that takes its place: a terminal made of a placement
+/// beside it is another one.
+fn take_strip_place(to: &mut SymbolInst, from: &SymbolInst) {
+    to.sort_key = from.sort_key.clone();
+    to.block = from.block;
+    to.opened = from.opened;
+    to.area_start = from.area_start;
+    to.area_part = from.area_part.clone();
+}
+
 /// Copies the property rows of `from` in `source` to the object `to`, which has none.
 fn take_rows(prj: &mut Project, to: u64, source: &Project, from: u64) {
     for (prop, index, value) in source.property_rows.of_object(from) {
@@ -325,6 +335,7 @@ pub fn exchange(prj: &mut Project, from: u64, to: u64) {
     prj.property_rows.remove_where(|o| o == from);
     if let Some(s) = symbol_mut(prj, from) {
         take_data(s, &SymbolInst::default());
+        take_strip_place(s, &SymbolInst::default());
         s.function = to;
     }
 }
@@ -543,12 +554,22 @@ impl Follow {
             let (Some(&heir), Some(from)) = (self.heirs.get(&s.function), gone.get(&s.function)) else { continue };
             if s.id == heir {
                 take_data(s, from);
+                take_strip_place(s, from);
                 s.auxiliary |= led.contains(&s.tag);
                 s.function = 0;
                 s.piece = false;
             } else {
                 s.function = heir;
             }
+        }
+        // The upper levels on the block of a terminal that is gone stand on the heir's, and its jumpers end there.
+        for s in linked_mut(prj) {
+            if let Some(&heir) = self.heirs.get(&s.block) {
+                s.block = heir;
+            }
+        }
+        for data in prj.strips.values_mut().filter(|d| d.links.iter().any(|l| self.heirs.contains_key(&l.a.symbol) || self.heirs.contains_key(&l.b.symbol))) {
+            data.links = crate::model::jumper_links::remapped(&data.links, |id| Some(self.heirs.get(&id).copied().unwrap_or(id)));
         }
         let heirs: HashSet<u64> = self.heirs.values().copied().collect();
         prj.property_rows.remove_where(|o| heirs.contains(&o));
