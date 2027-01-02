@@ -3,6 +3,7 @@
 (missing main function)	(lipsește funcția principală)
 (no part)	(fără articol)
 (open)	(deschisă)
+(part not in project – synchronize parts)	(articolul nu este în proiect – sincronizați articolele)
 - - closes a loop, not to scale	- - închide o buclă, nu la scară
 // branch not to scale	// ramificație nu este la scară
 1 · First circuit: push buttons and lamps	1 · Primul circuit: butoane și lămpi
@@ -38,6 +39,7 @@ A daylight factor lies between 0 and 100 %; 0 takes that of the use	Un factor de
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Un aparat sau accesoriu este înșurubat pe o tablă, dar articolul lui nu indică găuri de fixare, sau un aparat este în ușă și articolul lui nu indică un decupaj. Șablonul de găurire și programele mașinilor presupun atunci două găuri în colțuri opuse sau un decupaj după contur (Ø 22.5 mm pentru aparatele de comandă și semnalizare), care poate să nu se potrivească. Remediu: introduceți găurile de fixare sau decupajul articolului din desenul producătorului sau dezactivați Prelucrare pentru element și faceți-le manual.
 A device tag must not be empty	Marcajul echipamentului nu poate fi gol
 A fabric lets 0 to 1 of the light through, and its openings are at most that	O țesătură lasă să treacă 0 până la 1 din lumină, iar deschiderile ei sunt cel mult atât
+A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	O funcție preia eticheta de la vecinul din direcția de căutare, dar acolo nu se află niciunul sau vecinul are acum altă etichetă. Funcția păstrează eticheta pe care o avea. Remediu: mutați-o lângă dispozitivul ei, preluați eticheta în proprietățile ei sau introduceți eticheta, ca să fie a ei.
 A harness goes with the source harness, an enclosure with the source panel	Un cablaj merge cu sursa harness, o carcasă cu sursa panel
 A harness or a cable accessory shows a tag other than the name of its device	Un cablaj sau un accesoriu de cablu afișează un identificator diferit de numele dispozitivului său
 A let line is a variable, not an element	O linie let este o variabilă, nu un element
@@ -105,6 +107,7 @@ Accessory {} refers to the unknown cable {}	Accesoriul {} face referire la cablu
 Accumulator	Acumulator
 Accuracy	Precizie
 Accuracy class	Clasă de precizie
+Across	Transversal
 Activate option {} first: it hides content of these pages	Activați mai întâi opțiunea {}: aceasta ascunde conținut al acestor pagini
 Activate option {} in the target project first	Activați mai întâi opțiunea {} în proiectul țintă
 Active channel of a safety pair	Canal activ al unei perechi de siguranță
@@ -119,6 +122,7 @@ Address {} is used by {} and {}	Adresa {} este folosită de {} și {}
 Adhesive	Lipire
 Adjustable output voltage	Tensiune de ieșire reglabilă
 Administer the server	Administrare server
+Adopted tags	Etichete preluate
 Alarm limit H	Limită de alarmă H
 Alarm limit HH	Limită de alarmă HH
 Alarm limit L	Limită de alarmă L
@@ -164,6 +168,8 @@ Approved by	Aprobat de
 Areas filled with a colour of their own are filled in the colour of their line.	Zonele umplute cu o culoare proprie sunt umplute cu culoarea liniei lor.
 Arms {} and {}	Brațe {} și {}
 Assemblies that contain themselves	Ansambluri care se conțin pe ele însele
+Assembly overview	Prezentarea ansamblurilor
+Assembly part	Articolul ansamblului
 Asset number	Număr de inventar
 Assumed	Presupus
 At most {} pieces can be drawn at once	Se pot desena cel mult {} părți odată
@@ -220,6 +226,7 @@ Bonding {}	Legătură echipotențială {}
 Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Marcaje după arborele paginilor (structure, implicit) sau într-un grup pe tip de pagină (page_type)
 Both ends	Ambele capete
 Bounce time	Timp de vibrație
+Boxes only	Doar casete de dispozitiv
 Brake (electromagnetic)	Frână (electromagnetică)
 Brake torque	Cuplu de frânare
 Brake voltage	Tensiune de frână
@@ -1029,6 +1036,7 @@ Inner wall {}, side {}	Perete interior {}, partea {}
 Input delay	Întârziere la intrare
 Input voltage	Tensiune de intrare
 Inputs from	Intrări de la
+Inputs used	Intrări utilizate
 Inrush current	Curent de pornire
 Inside (°C)	Interior (°C)
 Inside a square: a QR code with this content	Într-un pătrat: un cod QR cu acest conținut
@@ -1394,6 +1402,7 @@ Names structure identifier row {}, which the files do not have	Numește rândul 
 Names {}, which the files do not have	Numește {}, pe care fișierele nu îl au
 Needs the right {}	Necesită dreptul {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Nu este nici un registru de lucru Excel (.xlsx), nici un fișier CSV în UTF-8
+Nesting level	Nivel de imbricare
 Net {}	Rețeaua {}
 Nets	Rețele
 Network (m)	Rețea (m)
@@ -1573,6 +1582,7 @@ Output power	Putere de ieșire
 Output signal	Semnal de ieșire
 Output voltage	Tensiune de ieșire
 Outputs to	Ieșiri către
+Outputs used	Ieșiri utilizate
 Outside	În afară
 Outside of wall {}	Exteriorul peretelui {}
 Outside the folder that may be used	În afara dosarului permis
@@ -1619,6 +1629,7 @@ PLC assignment list	Listă de alocare PLC
 PLC card 8 digital inputs	Card PLC 8 intrări digitale
 PLC card 8 digital outputs	Card PLC 8 ieșiri digitale
 PLC card data of {} without PLC points	Date de card PLC pentru {} fără puncte PLC
+PLC card overview	Prezentarea cardurilor PLC
 PLC card {} is not assigned to a station	Cardul PLC {} nu este atribuit unei stații
 PLC card {}: station {} does not exist	Cardul PLC {}: stația {} nu există
 PLC channel {}	Canalul PLC {}
@@ -1731,6 +1742,7 @@ Pin {} of plug {} has only the other side	Pinul {} al conectorului {} are doar c
 Pipe	Conductă
 Piston diameter	Diametrul pistonului
 Piston rod diameter	Diametrul tijei pistonului
+Placed macros	Macro-uri plasate
 Planned	Planificat
 Plant	Instalație
 Plant number	Număr instalație
@@ -1893,6 +1905,7 @@ Pushbutton NO	Buton ND
 Pyramid roof	Acoperiș piramidal
 QR code	Cod QR
 Qty	Cant.
+Qty per assembly	Cant. pe ansamblu
 RCD {} mA	RCD {} mA
 Radian	Radian
 Radiation	Radiație
@@ -2084,6 +2097,7 @@ Scenario step	Pas de scenariu
 Schematic (multi-line)	Schemă (multifilar)
 Schematic A4 portrait	Schemă A4 portret
 Screen fabric, 5 % open	Țesătură screen, 5 % deschidere
+Search direction of tag adoption	Direcția de căutare pentru preluarea etichetei
 Second	Secundă
 Second end only	Doar al doilea capăt
 Secondary voltage	Tensiune secundară
@@ -2686,6 +2700,7 @@ Timer relay coil, off-delay	Bobină releu de timp, temporizare la revenire
 Timer relay coil, on-delay	Bobină releu de timp, temporizare la anclanșare
 Title block {} comes from standard {}, further down the list than {}	Cartușul {} provine din standardul {}, mai jos în listă decât {}
 Title blocks and report forms	Cartușe și formulare de raport
+Title page	Pagină de titlu
 To order	De comandat
 To the left	Spre stânga
 To the right	Spre dreapta
@@ -3235,6 +3250,8 @@ yellow	galben
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: un conductor de {} mm² este mai subțire decât primește punctul de conexiune (cel puțin {} mm²)
 {}: accessory {} fits none of the device's parts	{}: accesoriul {} nu se potrivește cu niciun articol al aparatului
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: elementul de acționare {} este la {} mm deasupra podelei, recomandat {} … {} mm
+{}: adopts its tag, but no function lies in its search direction; it keeps the tag it had	{}: își preia eticheta, dar în direcția sa de căutare nu se află nicio funcție; păstrează eticheta pe care o avea
+{}: adopts its tag, but the function in its search direction is {} now	{}: își preia eticheta, dar funcția din direcția sa de căutare este acum {}
 {}: air-termination rod {} stands off the roofs	{}: tija de captare {} stă în afara acoperișurilor
 {}: auxiliary function(s) without main function	{}: funcție (funcții) auxiliară (auxiliare) fără funcție principală
 {}: block {} has no terminal on level {}	{}: blocul {} nu are bornă pe nivelul {}

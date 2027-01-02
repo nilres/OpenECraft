@@ -142,6 +142,7 @@ Connected to	Підключено до
 Connecting…	Підключення…
 Connection class	Клас з’єднання
 Connection class {} already exists	Клас з’єднання {} уже існує
+Connection definition point	Точка визначення з’єднання
 Connection point	Точка підключення
 Connection point {}	Точка підключення {}
 Connection points	Точки підключення
@@ -354,6 +355,7 @@ Inch	Дюйм
 Incomplete	Не завершено
 Info	Інформація
 Input	Вхід
+Input bytes	Байти входів
 Insert after this page (default: at the end)	Вставити після цієї сторінки (за замовчуванням: у кінці)
 Inspection and test report	Протокол огляду та випробувань
 Inspector	Перевіряючий
@@ -590,6 +592,7 @@ Not a title block file: {}	Не файл основних написів: {}
 Not a valid part: {}	Недійсний виріб: {}
 Not a valid rule set file: {}	Недійсний файл набору правил: {}
 Not applicable	Не застосовується
+Not imported	Не імпортовано
 Not in the schematic	Немає на схемі
 Not passed	Не пройдено
 Not placed	Не розміщено
@@ -631,6 +634,7 @@ Other aspect	Інший аспект
 Outer diameter	Зовнішній діаметр
 Outline	Контур
 Output	Вихід
+Output bytes	Байти виходів
 Output file; without it the content is returned	Вихідний файл; без нього повертається вміст
 Output voltage (V)	Вихідна напруга (В)
 Overlap of nibbling hits (0 … 0.9)	Перекриття ударів висічки (0 … 0.9)
@@ -911,6 +915,7 @@ Site	Ділянка
 Site plan	Генплан
 Size	Розмір
 Slot	Паз
+Slot number	Номер слота
 Smallest illuminance	Найменша освітленість
 Solenoid not linked	Котушку не пов’язано
 Sort by	Сортувати за
@@ -1030,6 +1035,7 @@ To check	Перевірити
 Tools	Інструменти
 Top	Угорі
 Total	Усього
+Total quantity	Загальна кількість
 Total weight	Загальна маса
 Transformer	Трансформатор
 Tutorial	Навчальний посібник
@@ -1086,6 +1092,8 @@ User name	Ім’я користувача
 Users	Користувачі
 VAT ID	Номер платника ПДВ
 Value	Значення
+Value set	Набір значень
+Values	Значення
 Variant	Варіант
 Variant of the macro (default: its first)	Варіант макросу (за замовчуванням: перший)
 Version	Версія

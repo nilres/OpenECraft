@@ -1039,7 +1039,6 @@ Connected with {} ({}). Waiting for it to let this computer in; the code is {}.	
 Connecting to the PLC	Muodostetaan yhteyttä PLC:hen
 Connection classes	Yhteysluokat
 Connection definition	Yhteysmääritys
-Connection definition point	Yhteyden määrityspiste
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Yhteyden määrityspiste: määrittää yhteyden numeron, värin, poikkipinta-alan ja kaapelin johtimen
 Connection lost: the server does not answer. It is tried again every 15 s; your changes stay here.	Yhteys katkesi: palvelin ei vastaa. Yhteyttä yritetään uudelleen 15 s välein; muutoksesi säilyvät täällä.
 Connection point designations	Liitäntäpisteiden merkinnät
@@ -1631,6 +1630,7 @@ End	Loppu
 End angle	Loppukulma
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Päätypidikkeet ja päätylevyt riviliitinosien teknisistä tiedoista (End bracket, End plate)
 End editing	Lopeta muokkaus
+End of a move: adopted device tags stay as they are	Siirron loppu: periytyneet laitetunnukset pysyvät ennallaan
 End of the arc	Kaaren loppu
 End point	Loppupiste
 End treatment of the connectors	Liittimien päänkäsittely
@@ -2062,6 +2062,9 @@ Highest phase unbalance	Suurin vaiheiden epäsymmetria
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Suurin jännite (tyhjäkäynti alimmassa lämpötilassa), keskimääräinen ja pienin jännite (maksimiteholla keski- ja korkeimmassa lämpötilassa), virta maksimiteholla, huipputeho
 Highest: the lowest voltage	Korkein: pienin jännite
 Highlight device	Korosta laite
+Highlights the net of the selected wire on every page, up to the next connection points of devices and terminals; again switches it off	Korostaa valitun johtimen verkon joka sivulla laitteiden ja riviliittimien seuraaviin liitäntäpisteisiin asti; uudelleen poistaa sen käytöstä
+Highlights the potential of the selected wire on every page, on through every device that passes it on; again switches it off	Korostaa valitun johtimen potentiaalin joka sivulla jokaisen sen välittävän laitteen läpi; uudelleen poistaa sen käytöstä
+Highlights the signal of the selected wire on every page, on through terminals and protective devices up to switching contacts and loads; again switches it off	Korostaa valitun johtimen signaalin joka sivulla riviliittimien ja suojalaitteiden läpi kytkeviin koskettimiin ja kuormiin asti; uudelleen poistaa sen käytöstä
 Hinge	Sarana
 Hold the view	Pidä näkymä
 Holder distance	Pidikeväli
@@ -2202,7 +2205,6 @@ Indices	Indeksit
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Käyttöönottotarkastus (IEC 60364-6, DIN VDE 0100-600): täytetty kaaviosta, tulokset syötetään tähän
 Inner walls	Väliseinät
 Input bits	Tulobitit
-Input bytes	Tulotavut
 Input of the PLC	PLC:n tulo
 Inputs	Tulot
 Inputs ({})	Syötteet ({})
@@ -2919,6 +2921,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macro box fits the filter.	Mikään makrolaatikko ei vastaa suodatinta.
 No macros yet. Select items in a schematic and save them as a macro.	Ei vielä makroja. Valitse kohteita piirikaaviossa ja tallenna ne makrona.
 No modules: plug in PLC cards of the schematic.	Ei moduuleja: asenna piirikaavion PLC-kortteja.
+No neighbour to adopt the tag from; it keeps the one it had	Ei naapuria, jolta tunnuksen voisi periä; entinen säilyy
 No numbers for	Ei numeroita kohteille
 No object of this project gives a text for it	Mikään tämän projektin objekti ei tuota sille tekstiä
 No option fits the filter.	Mikään vaihtoehto ei vastaa suodatinta.
@@ -2942,6 +2945,7 @@ No plugin adds a pane.	Mikään laajennus ei lisää ruutua.
 No plugs: define one here or place plug pins (symbol group Plugs) in a schematic.	Ei pistokkeita: määritä sellainen tähän tai sijoita pistokkeen nastoja (symboliryhmä Pistokkeet) kytkentäkaavioon.
 No plugs: place plug pins (symbol group Plugs) in a schematic first.	Ei pistokkeita: sijoita ensin pistokkeen nastoja (symboliryhmä Pistokkeet) kytkentäkaavioon.
 No points without symbol: a card keeps one made with the command set_plc_card_point.	Ei liitäntäpisteitä ilman symbolia: kortti säilyttää komennolla set_plc_card_point luodun pisteen.
+No potential symbol is placed yet	Yhtään potentiaalisymbolia ei ole vielä sijoitettu
 No problems found	Ongelmia ei löytynyt
 No program: the outputs are what is set by hand.	Ei ohjelmaa: lähdöt ovat sitä, mitä käsin asetetaan.
 No project is open	Yhtään projektia ei ole auki
@@ -3267,7 +3271,6 @@ Outlets	Pistorasiat
 Outlets, switches, heating	Rasiat, kytkimet, lämmitys
 Outlines	Ääriviivat
 Output bits	Lähtöbitit
-Output bytes	Lähtötavut
 Output failed: {}	Tulostus epäonnistui: {}
 Output of the PLC	PLC:n lähtö
 Output to another project	Tulostus toiseen projektiin
@@ -3492,6 +3495,7 @@ Placement schemes	Sijoitteluskeemat
 Placements: {} of {} checked	Sijoitukset: {}/{} valittu
 Places	Paikat
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Sijoittaa kaikki luettelon laitteet kerralla, kunkin edellisen viereen. Ctrl+napsautus tai Vaihto+napsautus luettelossa valitsee osan niistä.
+Places in the drawing	Paikat piirustuksessa
 Places the devices not placed yet one after the other: a click in the site plan below for each	Sijoittaa vielä sijoittamattomat laitteet yksi kerrallaan: yksi napsautus alla olevaan asemapiirrokseen kullekin
 Places the texts of every entry of the list, one row per entry; texts placed already stay where they are	Sijoittaa luettelon jokaisen tietueen tekstit, yhden rivin tietuetta kohden; jo sijoitetut tekstit pysyvät paikoillaan
 Placing symbols	Symbolien sijoittaminen
@@ -5430,11 +5434,14 @@ Top left corner	Vasen yläkulma
 Top level	Ylin taso
 Top right	Oikea yläkulma
 Top right corner	Oikea yläkulma
-Total quantity	Kokonaismäärä
 Total row	Summarivi
 Total selectivity	Täydellinen selektiivisyys
 Touch screen	Kosketusnäyttö
 Town	Paikkakunta
+Track net	Seuraa verkkoa
+Track potential	Seuraa potentiaalia
+Track signal	Seuraa signaalia
+Tracked over {} wires on pages {}	Seurattu {} johdinta sivuilla {}
 Transfer project parts to database	Siirrä projektin osat tietokantaan
 Translate the project texts; documentation per language	Käännä projektin tekstit; dokumentaatio kielittäin
 Translate the values	Käännä arvot
@@ -5548,9 +5555,7 @@ User, as it says:	Käyttäjä oman ilmoituksensa mukaan:
 Value and unit	Arvo ja yksikkö
 Value of the journal	Toimintolokin arvo
 Value of the project	Projektin arvo
-Value set	Arvojoukko
 Value sets	Arvojoukot
-Values	Arvot
 Values (KEY=value; …)	Arvot (KEY=arvo; …)
 Values may be set for	Arvot voidaan asettaa kohteille
 Values only you can tell	Arvot, jotka vain sinä voit ilmoittaa
@@ -5989,6 +5994,7 @@ x {}, z {}	x {}, z {}
 {} (missing)	{} (puuttuu)
 {} (no page)	{} (ei sivua)
 {} (no such device)	{} (laitetta ei ole)
+{} (not defined)	{} (ei määritetty)
 {} (not placed in the layout)	{} (ei sijoitettu asennukseen)
 {} (older link)	{} (vanhempi linkki)
 {} (open)	{} (auki)

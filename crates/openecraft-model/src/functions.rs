@@ -149,6 +149,13 @@ pub fn passes_potential_by_default(kind: FnKind) -> bool {
     )
 }
 
+/// Whether a function of the kind opens and closes the poles it passes the potential through in
+/// operation: main switches and main contacts, not protective devices and meters.
+pub fn switches(kind: FnKind) -> bool {
+    use FnKind as K;
+    matches!(kind, K::Disconnector3 | K::Disconnector4 | K::MainContacts3 | K::MainContacts4 | K::MainContact)
+}
+
 /// The pole pairs of the built-in definitions that pass the potential on
 /// ([`passes_potential_by_default`]), by the marks the poles of protective and switching
 /// devices carry: of these each symbol has those that name two of its connection points.

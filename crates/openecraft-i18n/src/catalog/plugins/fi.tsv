@@ -834,6 +834,7 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat pattern of a copper bar (DXF)	Kuparikiskon levityskuva (DXF)
 Flat patterns of all copper bars (DXF, ZIP)	Kaikkien kuparikiskojen levityskuvat (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Tasakatot ja maa-asennus: suunta, johon moduulit osoittavat, asteina, vastapäivään ylhäältä katsottuna (0: kohti +z)
+Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	Seuraa johtimen yhteyttä kaikilla sivuilla: sen verkkoa seuraaviin liitäntäpisteisiin asti, sen signaalia riviliittimien ja suojalaitteiden läpi tai sen potentiaalia myös kytkinlaitteiden läpi
 Font: default or mono	Fontti: default tai mono
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Symbolille: sen ohjelman mukana tulevan symbolin avain, jonka tilalle se piirretään, esim. coil; molemmilla on oltava samat liitäntäpisteet
 For all terminals of the strip, in place of terminals or ids	Kaikille riman riviliittimille parametrien terminals tai ids sijaan
@@ -879,6 +880,7 @@ Functional assignment (==) the box sets; empty = inherited	Laatikon asettama toi
 Functional assignment (==) the region gives; empty = inherited	Alueen antama toiminnallinen kohdistus (==); tyhjä = peritty
 Functional assignment aspect (==) of the page; the devices on the page move along	Sivun toiminnallisen kohdistuksen aspekti (==); sivun laitteet siirtyvät mukana
 Functional assignment filter (==)	Toiminnallisen kohdistuksen suodatin (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	Toiminnot, joilla on periytynyt tunnus, pitävät sen eivätkä peri uuden naapurin tunnusta
 Furniture: its id as list_lighting shows it	Kaluste: sen tunnus, kuten list_lighting sen näyttää
 Further device tags of the loop, separated by commas or blanks	Piirin muut laitetunnukset pilkuilla tai välilyönneillä erotettuina
 Further items to take despite their case, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is taken only when named here: the project went back to its state, or the history does not show that the source's was made from it	Muut tapauksestaan huolimatta mukaan otettavat kohteet muodossa <kind>:<key> pilkuin erotettuina (vastauksen luettelemat nimet). Kohde, jonka merkintä on uncertain, otetaan vain, kun se nimetään tässä: projekti palasi tilaansa, tai historia ei osoita, että lähteen tila on tehty siitä
@@ -1486,6 +1488,7 @@ Lists what the circuit moves in the simulation: the motions of the project and t
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Luettelee, mitä valaistuslaskenta tietää tiloista: käyttötarkoituksen, vaaditun valaistusvoimakkuuden (lx), tasaisuuden, työtason, heijastuskertoimet sekä valaisimet paikkoineen tilan pohjapiirroksessa (x, z mm:nä), korkeuden lattiasta, valovirran (lm), tehon (W) ja sen, mistä niiden valonjako tulee (file: tiedosto, flux: vain valovirta tiedossa, none: ei mitään)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Luettelee, missä laite esiintyy: sen symbolit sivuilla ja sen kohteet keskuksen asettelussa, kukin esitystyyppeineen (multi_line, single_line, overview, panel_2d, layout_3d …)
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Luettelee, mihin lisävarusteosa sopii kotelossa: mittari- tai jakokeskuksen vapaat kentät (osatiedot Fields ja Rows), sen sivuseinien vapaat aukot koteloita yhdistävälle kehykselle (osatiedot Opening ja Side openings), kotelon sivut, jonka lisävaruste se on, laitteet, joiden osaan se sopii
+Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	Luettelee, missä kukin potentiaali on piirustuksessa: sen potentiaalisymbolit ja katkospisteet ristiviittauksineen, sen sivut ja johtimet
 Lists, changes and deletes pages and page sections	Luettelee, muuttaa ja poistaa sivuja ja sivuosioita
 Load losses of the transformer in W (0: typical)	Muuntajan kuormitushäviöt W (0: tyypillinen)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Verkon kuormat, kunkin suojalaitteen kuorma, tarve samanaikaisuuskertoimella, vaiheiden tasapaino ja virtalähteiden kuormitustaseet
@@ -1718,7 +1721,6 @@ Name of the scheme	Mallin nimi
 Name of the scheme (empty: the selected one)	Mallin nimi (tyhjä: valittu)
 Name of the script	Skriptin nimi
 Name of the segment	Segmentin nimi
-Name of the shield	Suojan nimi
 Name of the symbol	Symbolin nimi
 Name of the table	Taulukon nimi
 Name of the table, e.g. wire_colours; replace(value, \"wire_colours\") reads it	Taulukon nimi, esim. wire_colours; replace(value, \"wire_colours\") lukee sen
@@ -1784,7 +1786,6 @@ No air-termination rod {} on building {}	Ei ukkosenjohdatintankoa {} rakennukses
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Sisäänrakennettua tarkistusta nimeltä {} ei ole: asetus koskee samannimistä laajennuksen tarkistusta (list_checks)
 No built-in page type {}	Ei sisäänrakennettua sivutyyppiä {}
 No bus system {}	Ei väyläjärjestelmää {}
-No cable definition {}	Kaapelimääritystä {} ei ole
 No cable duct {}	Ei johtokourua {}
 No cable duct, routing path or door crossing {}	Ei johtokourua, reitityspolkua tai oven ylitystä {}
 No cable part of the list has {} cores	Millään luettelon kaapeliosalla ei ole {} johdinta
@@ -2300,6 +2301,7 @@ Postcode of the site	Kohteen postinumero
 Potential definitions, wire defaults and wire colours	Potentiaalimäärittelyt, johtojen oletukset ja johtojen värit
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	Potentiaalilajit, joiden yhteydet eivät saa numeroa, pilkuilla erotettuina (l, n, pe, dc_plus, dc_minus, signal)
 Potential name, e.g. L1 or +24V	Potentiaalin nimi, esim. L1 tai +24V
+Potential name; left out: all	Potentiaalin nimi; tyhjänä kaikki
 Potential whose wires the rule applies to, e.g. 24V (and the cables all of whose cores carry it)	Potentiaali, jonka johtoihin sääntö pätee, esim. 24V (ja kaapelit, joiden kaikki johtimet kuljettavat sitä)
 Potential {} already exists	Potentiaali {} on jo olemassa
 Pre-planning (CSV)	Esisuunnittelu (CSV)
@@ -2775,7 +2777,6 @@ Slats: the share of the light they reflect, 0 to less than 1	Lamellit: niiden he
 Slats: their distance in mm	Lamellit: niiden väli mm:nä
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	Lamellit: niiden kallistus asteina, 0 vaakasuora – 90 suljettu ulkoreuna alas (negatiivinen: ulkoreuna ylös)
 Slats: their width in mm	Lamellit: niiden leveys mm:nä
-Slot number	Korttipaikan numero
 Slot or module position	Korttipaikka tai moduulin sijainti
 Smallest and largest value as min..max, either side may be left out	Pienin ja suurin arvo muodossa min..max; kumpi tahansa puoli voidaan jättää pois
 Smallest bend radius in mm	Pienin taivutussäde millimetreinä
@@ -3329,6 +3330,7 @@ Unknown door hinge: {}	Tuntematon saranapuoli: {}
 Unknown door leaves: {}	Tuntemattomat ovilehdet: {}
 Unknown earth electrode: {}	Tuntematon maadoituselektrodi: {}
 Unknown earthing system: {}	Tuntematon maadoitusjärjestelmä: {}
+Unknown extent {}: net, signal or potential	Tuntematon laajuus {}: net, signal tai potential
 Unknown face {}	Tuntematon pinta {}
 Unknown fastening: {}	Tuntematon kiinnitys: {}
 Unknown field object: {}	Tuntematon kenttäobjekti: {}
@@ -3632,6 +3634,7 @@ mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (desi
 mm, or degrees of an angle	mm tai kulman asteet
 mm, or degrees of an angle; what is measured now by default	mm tai kulman asteet; oletuksena nyt mitattu arvo
 mounted, problem or open	mounted, problem tai open
+net, signal or potential (default)	net, signal tai potential (oletus)
 never (a freed number is not given again) or fill_gaps (the lowest free number)	never (vapautunutta numeroa ei anneta uudelleen) tai fill_gaps (pienin vapaa numero)
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond tai accessory
 none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (oletus), manufacturer, product_group, laitteiden structure tai location, tai osan tai laitteen ominaisuuden avain (part.supplier); useita tasoja pilkuin erotettuna, uloin ensin (location,manufacturer)

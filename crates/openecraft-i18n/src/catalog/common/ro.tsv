@@ -142,6 +142,7 @@ Connected to	Conectat la
 Connecting…	Se conectează…
 Connection class	Clasă de conexiune
 Connection class {} already exists	Clasa de conexiune {} există deja
+Connection definition point	Punct de definire a conexiunii
 Connection point	Punct de conexiune
 Connection point {}	Punct de conexiune {}
 Connection points	Puncte de conexiune
@@ -354,6 +355,7 @@ Inch	Țol
 Incomplete	Incomplet
 Info	Informație
 Input	Intrare
+Input bytes	Octeți de intrare
 Insert after this page (default: at the end)	Inserare după această pagină (implicit: la sfârșit)
 Inspection and test report	Raport de verificare
 Inspector	Verificator
@@ -590,6 +592,7 @@ Not a title block file: {}	Nu este un fișier de cartușe: {}
 Not a valid part: {}	Nu este un articol valid: {}
 Not a valid rule set file: {}	Nu este un fișier valid de set de reguli: {}
 Not applicable	Nu se aplică
+Not imported	Neimportat
 Not in the schematic	Nu este în schemă
 Not passed	Respins
 Not placed	Neplasat
@@ -631,6 +634,7 @@ Other aspect	Alt aspect
 Outer diameter	Diametru exterior
 Outline	Contur
 Output	Ieșire
+Output bytes	Octeți de ieșire
 Output file; without it the content is returned	Fișier de ieșire; fără el, conținutul este returnat
 Output voltage (V)	Tensiune de ieșire (V)
 Overlap of nibbling hits (0 … 0.9)	Suprapunerea loviturilor de nibelare (0 … 0.9)
@@ -911,6 +915,7 @@ Site	Teren
 Site plan	Plan de situație
 Size	Dimensiune
 Slot	Fantă
+Slot number	Număr slot
 Smallest illuminance	Cea mai mică iluminare
 Solenoid not linked	Bobină nelegată
 Sort by	Sortare după
@@ -1030,6 +1035,7 @@ To check	De verificat
 Tools	Scule
 Top	Sus
 Total	Total
+Total quantity	Cantitate totală
 Total weight	Greutate totală
 Transformer	Transformator
 Tutorial	Tutorial
@@ -1086,6 +1092,8 @@ User name	Nume de utilizator
 Users	Utilizatori
 VAT ID	Cod de TVA
 Value	Valoare
+Value set	Set de valori
+Values	Valori
 Variant	Variantă
 Variant of the macro (default: its first)	Varianta macro-ului (implicit: prima)
 Version	Versiune
