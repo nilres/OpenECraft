@@ -13,7 +13,7 @@ use openecraft_core::model::*;
 use openecraft_core::netlist::{pin_designation, Connection, Net, Netlist, PinRef};
 use openecraft_core::params::Text;
 use openecraft_core::symbols::Func;
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::sync::{Arc, OnceLock};
 
 pub(crate) use fluid_reports::tubing_cells;
@@ -103,6 +103,7 @@ pub(crate) fn step_table(prj: &Project, an: &Analysis, kind: ReportKind) -> Tabl
         ReportKind::BoardOverview => electrical_reports::board_overview(prj, netlist, conns),
         ReportKind::CopperBars => copper_bars(prj),
         ReportKind::KnxDevices => knx_devices(prj),
+        ReportKind::ConnectionTracking => connection_tracking(prj, netlist, conns),
         ReportKind::PlcAssignment
         | ReportKind::TubingList
         | ReportKind::PctLoops
@@ -191,6 +192,14 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
             vec![PagesRead, Rest, Layout, Parts, Forms, IndexRead, Connections, Ends, Wiring, Routing],
             Arc::new(move |rd: &Reader| Ok(bom(&rd.view(&[PagesRead, Rest, Layout, Parts, Forms]), rd.index(), rd, rd.ends()))),
         )),
+        // The places of the steps count the columns: a scope of its own, as for the connection list.
+        ReportKind::ConnectionTracking => Some((
+            vec![Pages, Rest, Netlist, Connections],
+            Arc::new(move |rd: &Reader| {
+                let prj = rd.view(&project);
+                Ok(openecraft_core::frame::with_column_offsets(&prj, || connection_tracking(&prj, rd.netlist(), rd.connections())))
+            }),
+        )),
         ReportKind::CableOverview => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(cable_overview(&rd.view(&project), rd.connections()))))),
         ReportKind::CableDiagram => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(cable_diagram(&rd.view(&project), rd.connections()))))),
         ReportKind::TemperatureRise => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(openecraft_core::climate::rise::table(&rd.view(&project)))))),
@@ -273,6 +282,7 @@ pub fn keywords(k: ReportKind) -> &'static [&'static str] {
         K::SafetyFunctions => &["ISO 13849-1", "DIN EN ISO 13849-1", "Performance level", "SIL"],
         K::Verification => &["IEC 60204-1", "IEC 61439-1", "UL 508A", "NFPA 79", "ISO 13849-1"],
         K::BillOfMaterials => &["BOM", "Parts list"],
+        K::ConnectionTracking => &["Signal path", "Trace", "Wire path", "Verbindungsverfolgung"],
         K::KnxDevices => &["KNX", "ETS", "Physical address", "Bus load", "Line coupler", "Physikalische Adresse", "Busspannungsversorgung"],
         K::DrillingPattern => &["Drilling plan", "Hole pattern", "Bohrbild", "NC"],
         K::CutoutLegend => &["Cut-out legend", "Openings", "Drilling view", "Ausbruchlegende", "Durchbrüche"],
@@ -1052,6 +1062,38 @@ fn panel_wiring(prj: &Project, wiring: &[RoutedWire], open: &[OpenWire]) -> Tabl
     t
 }
 
+/// PLC addresses by net ([`addresses_by_net`]).
+type Addresses = std::collections::HashMap<usize, String>;
+
+/// The addresses of the PLC points on each net of `nl` (potentials joined through terminals and
+/// plugs), so what lies behind a terminal or pin there: several joined by a comma. The nets of
+/// supply potentials name none, also where a channel lands there with its common.
+pub(crate) fn addresses_by_net(prj: &Project, nl: &Netlist) -> Addresses {
+    use openecraft_core::model::potentials::PotentialKind as K;
+    let mut found: std::collections::HashMap<usize, Vec<String>> = std::collections::HashMap::new();
+    for p in openecraft_core::plc::points(prj, nl).into_iter().filter(|p| !p.address.trim().is_empty()) {
+        let s = &prj.pages[p.page].symbols[p.sym];
+        let Some(def) = prj.symbol(&s.sym) else { continue };
+        let pins = match p.channel_index {
+            Some(i) => openecraft_core::plc::channels::definitions(prj, p.id).get(i).map(|c| c.signal_pin.map_or_else(|| c.pins.clone(), |pin| vec![pin])).unwrap_or_default(),
+            None => vec![def.plc_channel.as_ref().and_then(|c| c.signal_terminal()).and_then(|t| def.pins.iter().position(|q| q.label == t)).unwrap_or(0)],
+        };
+        for net in pins.iter().filter_map(|pin| nl.pin_net.get(&(p.id, *pin))) {
+            let kind = nl.nets[*net].named.then(|| openecraft_core::potentials::net_kind(prj, &nl.nets[*net].name));
+            let list = found.entry(*net).or_default();
+            if !matches!(kind, Some(K::L | K::N | K::Pe | K::DcPlus | K::DcMinus)) && !list.contains(&p.address) {
+                list.push(p.address.clone());
+            }
+        }
+    }
+    found.into_iter().filter(|(_, list)| !list.is_empty()).map(|(net, list)| (net, list.join(", "))).collect()
+}
+
+/// The PLC address behind the terminal or pin symbol `id` ([`addresses_by_net`]).
+fn address_at(addresses: &Addresses, nl: &Netlist, id: u64) -> String {
+    nl.pin_net.get(&(id, 0)).and_then(|n| addresses.get(n)).cloned().unwrap_or_default()
+}
+
 fn plug_diagram(prj: &Project, nl: &Netlist, open: &Netlist) -> Table {
     let mut t = Table::with_widths(&[
         (tr_const!("Plug"), 0.8),
@@ -1061,12 +1103,49 @@ fn plug_diagram(prj: &Project, nl: &Netlist, open: &Netlist) -> Table {
         (tr_const!("Potential"), 1.0),
         (tr_const!("Location"), 0.8),
         (tr_const!("Function text"), 1.6),
+        (tr_const!("PLC address"), 0.8),
     ]);
     t.other_tag_columns = vec![0, 2, 3];
+    let addresses = addresses_by_net(prj, nl);
     for plug in openecraft_core::plugs::plug_tags(prj) {
         for r in openecraft_core::plugs::rows(prj, &plug, nl, open) {
             let target = r.pins.first().map(|p| (p.page, p.id));
-            t.push(vec![plug.clone(), r.label, r.socket, r.pin, r.potential, r.location, r.function_text], target);
+            let address = target.map(|(_, id)| address_at(&addresses, nl, id)).unwrap_or_default();
+            t.push(vec![plug.clone(), r.label, r.socket, r.pin, r.potential, r.location, r.function_text, address], target);
+        }
+    }
+    t
+}
+
+/// The connections in the order they are followed from device to device ([`openecraft_core::tracking`]), a way after the
+/// other: named by its first and its last connection point, with a number where ways share both.
+fn connection_tracking(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Table {
+    let mut t = Table::with_widths(&[
+        (tr_const!("Connection path"), 1.8),
+        (tr_const!("Step no."), 0.4),
+        (tr_const!("From"), 1.4),
+        (tr_const!("To"), 1.4),
+        (tr_const!("Potential"), 0.8),
+        (tr_const!("Wire no."), 0.7),
+        (tr_const!("Cable"), 0.8),
+        (tr_const!("Core"), 0.5),
+        (tr_const!("Page"), 0.6),
+    ]);
+    t.other_tag_columns = vec![0, 2, 3, 6];
+    let mut names: HashMap<String, usize> = HashMap::new();
+    for track in openecraft_core::tracking::tracks(prj, nl, conns) {
+        let (Some(first), Some(last)) = (track.first(), track.last()) else { continue };
+        let mut name = format!("{} – {}", pin_designation(prj, first.from), pin_designation(prj, last.to));
+        let n = names.entry(name.clone()).or_default();
+        *n += 1;
+        if *n > 1 {
+            name = format!("{name} ({n})");
+        }
+        for (k, s) in track.iter().enumerate() {
+            let c = &conns[s.connection];
+            let target = (s.to.page, prj.pages[s.to.page].symbols[s.to.sym].id);
+            let cells = [name.clone(), (k + 1).to_string(), pin_designation(prj, s.from), pin_designation(prj, s.to), c.potential.clone(), c.number.clone(), c.cable.clone(), c.core.clone(), pin_place(prj, s.to)];
+            t.push(cells.into(), Some(target));
         }
     }
     t
