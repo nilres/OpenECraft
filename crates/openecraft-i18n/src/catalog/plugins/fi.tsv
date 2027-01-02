@@ -1181,6 +1181,7 @@ Invalid answer of the plugin: {}	Laajennuksen virheellinen vastaus: {}
 Invalid expression {}: {}	Virheellinen lauseke {}: {}
 Invalid form: {}	Virheellinen lomake: {}
 Invalid frame artwork: {}	Virheellinen piirustuskehyksen grafiikka: {}
+Invalid labeling file: {}	Virheellinen merkintätiedosto: {}
 Invalid local wire route query	Virheellinen paikallisen johdinreitin kysely
 Invalid page numbering: {}	Virheellinen sivunumerointi: {}
 Invalid path area: {}	Virheellinen virtatiealue: {}
@@ -1286,6 +1287,7 @@ Known length of the cable in m (taken instead of the 3D route)	Kaapelin tunnettu
 Label shown when the value is asked for	Merkintä, joka näytetään arvoa kysyttäessä
 Label shown with the value	Merkintä, joka näytetään arvon kanssa
 Label: terminal number, PLC address or potential name; for a terminal 3@2 is number 3 on level 2, set on the symbol	Merkintä: riviliitinnumero, PLC-osoite tai potentiaalin nimi; riviliittimelle 3@2 tarkoittaa numeroa 3 tasolla 2 symboliin asetettuna
+Labeling file (only the given settings): report and report_scheme (its rows as labels; empty: the markers), header, label and footer (texts with placeholders such as {Text}, {project}, {labels}, {file.page}), across (labels side by side), between, rows_per_page, repeat, format (text or xml), encoding (utf8, utf16 or windows1252)	Tarratiedosto (vain annetut asetukset): report ja report_scheme (sen rivit tarroina; tyhjä: merkinnät), header, label ja footer (tekstit paikkamerkeillä kuten {Text}, {project}, {labels}, {file.page}), across (tarroja vierekkäin), between, rows_per_page, repeat, format (text tai xml), encoding (utf8, utf16 tai windows1252)
 Ladder: how many rungs the text numbers from its position down (1 to 999), {rung} in the text is the number; cross references name the symbols to its right by the rung; 0: an ordinary text	Tikapuu: montako askelmaa teksti numeroi paikastaan alaspäin (1–999), {rung} tekstissä on numero; ristiviittaukset nimeävät sen oikealla puolella olevat symbolit askelman mukaan; 0: tavallinen teksti
 Landscape (true) or portrait (false)	Vaakasuunta (true) tai pystysuunta (false)
 Language code of description and note (default: the text of every language without its own)	Kuvauksen ja huomautuksen kielikoodi (oletus: teksti jokaiselle kielelle ilman omaa)
@@ -3461,7 +3463,6 @@ Unknown projection: {} (segment or continuous)	Tuntematon projektio: {} (segment
 Unknown prompt: {}	Tuntematon kehote: {}
 Unknown protection {} (use none, read_only or locked)	Tuntematon suojaus {} (käytä arvoa none, read_only tai locked)
 Unknown protection: {}	Tuntematon suojaus: {}
-Unknown report scheme: {}	Tuntematon raporttimalli: {}
 Unknown roof shape: {}	Tuntematon kattomuoto: {}
 Unknown rule {}: none, smaller or bigger	Tuntematon sääntö {}: none, smaller tai bigger
 Unknown segment kind: {}	Tuntematon osuuden laji: {}

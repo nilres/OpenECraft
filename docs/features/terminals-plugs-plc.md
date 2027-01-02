@@ -319,3 +319,16 @@ own schemes are stored in the project; one of a standard of the project comes fi
 `set_marking_scheme`, `move_marking_column`, exporters `marking` / `marking_xlsx` with
 `scheme`). A scheme can also show the part of what is marked – the main part of the device, the part of the
 terminal or the cable: `PartNumber`, `TypeNumber`, `OrderNumber`, `Manufacturer`, `Description`.
+
+**Labeling files**: a scheme can also write a file by texts of its own (*Labeling file* in
+the marking pane, exporter `labeling`, `set_marking_scheme` with `file`): a header, a
+label and a footer with placeholders for the columns (`{Text}`, `{Enclosure}` …), the
+project (`{project}`, `{date}`), the number of labels (`{labels}`) and the page of the file
+(`{file.page}`, `{file.pages}`). The labels are the markers or the rows of any report,
+filtered and sorted by a report scheme (`{Device tag}`, `{Function text}` …); they stand one
+below the other or side by side, in pages with a limit of rows, each as often as wanted
+(`repeat` of the export goes before the scheme). Without a label text a text file has the
+columns of the scheme, and without a header its first row are the column names if the scheme
+asks for them. The file is text or XML, in UTF-8, UTF-16 or Windows-1252; a character the
+set does not have stops the export and is named. The language is that of the export
+(`language`). The built-in schemes *XML* and *Text, 4 x 10* are examples to copy.

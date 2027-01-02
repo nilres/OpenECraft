@@ -69,6 +69,7 @@ A reflectance lies between 0 and 1	Een reflectiefactor ligt tussen 0 en 1
 A region cannot belong to a model option	Een gebied kan niet bij een modeloptie horen
 A region has at most {} corners	Een gebied heeft hoogstens {} hoeken
 A region needs at least 3 corners	Een gebied heeft minstens 3 hoeken nodig
+A report scheme needs a report	Een rapportschema heeft een rapport nodig
 A room goes before or after another room	Een ruimte gaat voor of na een andere ruimte
 A room needs at least four walls	Een ruimte heeft minstens vier wanden nodig
 A round cutout has no turn and no corner radius	Een ronde uitsparing heeft geen draaiing en geen hoekradius
@@ -754,6 +755,7 @@ Escape route {}: {} lx at the darkest point of its middle band in emergency oper
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Vluchtroute {}: {} m ervan ligt buiten de ruimtes van zijn niveau of in meubilair en wordt niet berekend
 Estimated	Geschat
 Evenly spaced	Gelijkmatig verdeeld
+Every label this often (default: as the scheme says)	Elk label zo vaak (standaard: volgens het schema)
 Every page and all data of the project	Alle pagina's en alle gegevens van het project
 Every page but the report pages; the report blocks stay to generate them again	Alle pagina's behalve de rapportpagina's; de rapportblokken blijven om ze opnieuw te genereren
 Every wire of the list was exported already and has not changed since	Elke draad van de lijst is al geëxporteerd en sindsdien niet gewijzigd
@@ -1154,6 +1156,7 @@ Kilowatt-hour	Kilowattuur
 Kitchen	Keuken
 L = {}	L = {}
 LED	LED
+Labeling file of a scheme (text or XML)	Labelbestand van een schema (tekst of XML)
 Labeling scheme (default: the scheme selected in the project)	Markeringsschema (standaard: het in het project geselecteerde schema)
 Labeling scheme {} comes from standard {}, further down the list than {}	Markeringsschema {} komt uit norm {}, verder omlaag in de lijst dan {}
 Labeling schemes	Labelschema's
@@ -2491,6 +2494,7 @@ The change gives object {} on page {} a value that is not a finite number	De wij
 The change gives page {} a value that is not a finite number	De wijziging geeft pagina {} een waarde die geen eindig getal is
 The change gives {} a value that is not a finite number	De wijziging geeft {} een waarde die geen eindig getal is
 The change would change what {} stands for in another element	De wijziging zou veranderen waar {} in een ander element voor staat
+The character set {} does not have: {}	De tekenset {} bevat niet: {}
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Het gekozen controleschema staat in geen enkele norm van het project meer en geldt niet: kies een ander of herstel het bestand
 The codes set class by class for this project; a project template passes them on	De codes die klasse voor klasse voor dit project zijn ingesteld; een projectsjabloon geeft ze door
 The comment does not end	Het commentaar wordt niet afgesloten
@@ -3264,6 +3268,7 @@ yellow	geel
 {} is used before it is defined	{} wordt gebruikt voordat het is gedefinieerd
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} behoudt zijn structuur: zijn hoofdfuncties liggen in verschillende structuurkaders of gebieden ({})
 {} keeps its structure: {} exists already	{} behoudt zijn structuur: {} bestaat al
+{} labels written {} times each make too large a file	{} labels die elk {} keer worden geschreven, maken het bestand te groot
 {} lies on the common edge of the regions {} and {}, which give it different values	{} ligt op de gemeenschappelijke rand van de gebieden {} en {}, die het verschillende waarden geven
 {} lies outside page {}	{} ligt buiten pagina {}
 {} lx with daylight, uniformity {}	{} lx met daglicht, gelijkmatigheid {}

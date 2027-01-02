@@ -661,6 +661,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	中断ポイントの参照先: all (既定)、star、pairs または chain
 Invalid answer of the plugin: {}	プラグインの応答が無効です: {}
 Invalid form: {}	無効なフォーム: {}
+Invalid labeling file: {}	無効なラベルファイル: {}
 Invalid page numbering: {}	無効なページ番号: {}
 Invalid region type: {}	無効な領域タイプ: {}
 Invalid report definition: {}	無効なレポート定義: {}
@@ -715,6 +716,7 @@ Kind: machining, punching or busbar	種類: machining、punching または busba
 Known length of the cable in m (taken instead of the 3D route)	ケーブルの既知の長さ m（3D ルートの代わりに使用）
 Label shown when the value is asked for	値の入力時に表示されるラベル
 Label shown with the value	値とともに表示されるラベル
+Labeling file (only the given settings): report and report_scheme (its rows as labels; empty: the markers), header, label and footer (texts with placeholders such as {Text}, {project}, {labels}, {file.page}), across (labels side by side), between, rows_per_page, repeat, format (text or xml), encoding (utf8, utf16 or windows1252)	ラベルファイル（指定した設定のみ）: report と report_scheme（その行をラベルにする。空: マーカー）、header、label、footer（{Text}、{project}、{labels}、{file.page} などのプレースホルダーを含むテキスト）、across（横に並べるラベル数）、between、rows_per_page、repeat、format（text または xml）、encoding（utf8、utf16 または windows1252）
 Ladder: how many rungs the text numbers from its position down (1 to 999), {rung} in the text is the number; cross references name the symbols to its right by the rung; 0: an ordinary text	ラダー: テキストがその位置から下へ番号を付けるラングの数 (1 ～ 999)。テキスト内の {rung} が番号です。右にあるシンボルは相互参照でラングで示されます。0: 通常のテキスト
 Landscape (true) or portrait (false)	横 (true) または縦 (false)
 Language of the project texts and reports (a project language, default the source language)	プロジェクトテキストとレポートの言語 (プロジェクト言語のいずれか、既定はソース言語)
@@ -1909,7 +1911,6 @@ Unknown potential kind: {}	不明な電位の種類: {}
 Unknown preset: {}	不明なプリセット: {}
 Unknown program format {}	不明なプログラム形式 {}
 Unknown prompt: {}	不明なプロンプト: {}
-Unknown report scheme: {}	不明なレポートスキーム: {}
 Unknown rule {}: none, smaller or bigger	不明な規則 {}: none、smaller または bigger
 Unknown segment kind: {}	不明な区間の種類: {}
 Unknown separator: {}	不明な区切り文字: {}

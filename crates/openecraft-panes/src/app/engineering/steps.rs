@@ -218,10 +218,10 @@ fn scheme_args(s: &Scheme) -> Value {
 }
 
 /// Whether `set_marking_scheme` can make `after` of the project scheme `before`: it finds the scheme by its trimmed
-/// name, knows the separators of the pane, has no parameter for the byte order mark and refuses a column listed twice
+/// name, knows the separators of the pane, has no parameter for the byte order mark, is not given the labeling file here and refuses a column listed twice
 /// (an old file may have one).
 fn by_command(before: &Scheme, after: &Scheme) -> bool {
-    after.name == before.name && after.name == after.name.trim() && after.bom == before.bom && [";", ",", "\t"].contains(&after.separator.as_str()) && !after.columns.is_empty()
+    after.name == before.name && after.name == after.name.trim() && after.bom == before.bom && after.file == before.file && [";", ",", "\t"].contains(&after.separator.as_str()) && !after.columns.is_empty()
         && after.columns.iter().enumerate().all(|(i, c)| !after.columns[..i].contains(c))
 }
 

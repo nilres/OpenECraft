@@ -69,6 +69,7 @@ A reflectance lies between 0 and 1	Yansıtma oranı 0 ile 1 arasındadır
 A region cannot belong to a model option	Bir bölge bir model seçeneğine ait olamaz
 A region has at most {} corners	Bir bölgenin en fazla {} köşesi olabilir
 A region needs at least 3 corners	Bir bölge en az 3 köşe gerektirir
+A report scheme needs a report	Rapor şeması için bir rapor gerekir
 A room goes before or after another room	Bir oda yalnızca başka bir odanın önüne veya arkasına taşınabilir
 A room needs at least four walls	Bir oda en az dört duvar gerektirir
 A round cutout has no turn and no corner radius	Yuvarlak kesimin dönüşü ve köşe yarıçapı yoktur
@@ -756,6 +757,7 @@ Escape route {}: {} lx at the darkest point of its middle band in emergency oper
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Kaçış yolu {}: {} m'si seviyesinin odalarının dışında veya mobilya içinde kalır ve hesaplanmaz
 Estimated	Tahmini
 Evenly spaced	Eşit aralıklı
+Every label this often (default: as the scheme says)	Her etiket bu kadar kez (varsayılan: şemadaki gibi)
 Every page and all data of the project	Projenin tüm sayfaları ve tüm verileri
 Every page but the report pages; the report blocks stay to generate them again	Rapor sayfaları dışındaki tüm sayfalar; rapor blokları onları yeniden oluşturmak için kalır
 Every wire of the list was exported already and has not changed since	Listedeki her tel zaten dışa aktarıldı ve o zamandan beri değişmedi
@@ -1156,6 +1158,7 @@ Kilowatt-hour	Kilovatsaat
 Kitchen	Mutfak
 L = {}	L = {}
 LED	LED
+Labeling file of a scheme (text or XML)	Bir şemanın etiketleme dosyası (metin veya XML)
 Labeling scheme (default: the scheme selected in the project)	Etiketleme şeması (varsayılan: projede seçili şema)
 Labeling scheme {} comes from standard {}, further down the list than {}	Etiketleme şeması {0}, listede {2} standardından daha aşağıdaki {1} standardından geliyor
 Labeling schemes	Etiketleme şemaları
@@ -2488,6 +2491,7 @@ The cable of {} needs at least {} cores	{} kablosu en az {} damar gerektirir
 The cards of the station of a CPU or bus coupler: rack, slot, linked tag, description and linked location of each	Bir CPU veya bus kuplörü istasyonunun kartları: her birinin rack'i, slotu, bağlantılı etiketi, açıklaması ve bağlantılı konumu
 The cell holds a formula without a value: {}	Hücre değeri olmayan bir formül içeriyor: {}
 The change would change what {} stands for in another element	Değişiklik, {} adının başka bir öğedeki anlamını değiştirir
+The character set {} does not have: {}	{} karakter kümesinde yok: {}
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Seçilen denetim şeması artık projenin hiçbir standardında yok ve geçerli değil: başka birini seçin veya dosyasını geri yükleyin
 The codes set class by class for this project; a project template passes them on	Bu proje için sınıf sınıf belirlenen kodlar; bir proje şablonu bunları aktarır
 The comment does not end	Açıklama sonlanmıyor
@@ -3264,6 +3268,7 @@ yellow	sarı
 {} is used before it is defined	{} tanımlanmadan önce kullanılıyor
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} yapısını korur: ana fonksiyonları farklı yapı kutularında veya bölgelerde ({})
 {} keeps its structure: {} exists already	{} yapısını korur: {} zaten var
+{} labels written {} times each make too large a file	Her biri {1} kez yazılan {0} etiket çok büyük bir dosya oluşturur
 {} leaves too little room at {} mm in {}.	{}, {} mm konumunda ({}) çok az yer bırakıyor.
 {} lies on the common edge of the regions {} and {}, which give it different values	{}, {} ve {} bölgelerinin ortak kenarında duruyor; bu bölgeler ona farklı değerler veriyor
 {} lies outside page {}	{} sayfa {} dışında

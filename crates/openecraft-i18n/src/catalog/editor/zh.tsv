@@ -34,6 +34,7 @@
 0 = not limited	0 = 不限
 0 = rated diversity factor of IEC 61439-1, table 101	0 = IEC 61439-1 表 101 中的额定分散系数
 0 = typical value of the rated power	0 = 额定功率的典型值
+0: all labels on one page	0：所有标签在一页上
 0: by the size of the room	0：按房间大小
 0: no wrapping	0：不换行
 0: that of the use	0：采用用途的值
@@ -1195,6 +1196,7 @@ Export symbol table (CSV)…	导出符号表 (CSV)…
 Export the messages as CSV	将消息导出为 CSV
 Export this workspace	导出此工作区
 Export workspaces…	导出工作区…
+Export › Labeling file writes the labels by these texts; {…} stands for a column or a value of the project	导出 › 标签文件 按这些文本写出标签；{…} 表示列或项目的值
 Exported {}	已导出 {}
 Export…	导出…
 Expression	表达式
@@ -1267,6 +1269,7 @@ Fluid and process	流体和过程
 Follows its condition: use Apply conditions	跟随其条件：请使用“应用条件”
 Font	字体
 Foot	起步
+Footer area	页脚区域
 For	用于
 For pages that choose none; before the plot frame's title block and the project default.	用于未选择标题栏的页；优先于图框的标题栏和项目默认值。
 For parts without Stock length; longer profiles have to be joined	适用于无 Stock length 的部件；更长的型材必须拼接
@@ -1400,6 +1403,7 @@ Harness {} cannot be told from another one by its tag: rename it	线束 {} 无�
 Harness {} has blanks around its tag: remove them	线束 {} 的标记前后有空格：请删除
 Head (CPU / coupler)	头模块（CPU / 耦合器）
 Header	标题
+Header area	标题区域
 Header row	标题行
 Heading {}	标题 {}
 Headings	标题
@@ -1469,6 +1473,7 @@ How far outside the outer walls	在外墙以外的距离
 How far the blind is lowered from the upper edge of the window	遮阳帘从窗上缘降下的距离
 How far the enclosure door opens in the 3D view of the panel layout	柜体门在面板布局 3D 视图中打开的程度
 How fast the time of the simulation runs: slower to watch relays and timers	仿真时间经过的速度：放慢可观察继电器和时间继电器
+How often every label is written	每个标签写出的次数
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	门扇的开启方式：铰链在左侧或右侧边缘（从房间内看），向房间内或向外开，或沿墙推拉
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	导线在此端的端接方式；默认按连接点或其设备的选择，否则按布局的管型端子设置
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	房间外墙的厚度：其窗的洞口同样深，并遮挡一部分天空
@@ -1655,6 +1660,8 @@ Keywords: {}	关键字: {}
 LM Studio (on this computer)	LM Studio（在此计算机上）
 Label (grey)	标签（灰色）
 Label field	标签字段
+Labeling file	标签文件
+Labels side by side	并排标签
 Ladder rungs	梯形图梯级
 Landscape	横向
 Large dot	大圆点
@@ -2781,6 +2788,7 @@ Repair project folder	修复项目文件夹
 Repair {} findings	修复 {} 个问题
 Repairing the project folder	正在修复项目文件夹
 Repeat	重复
+Repetitions	重复次数
 Replace	替换
 Replace all	全部替换
 Replace pages of the same name	替换同名的页

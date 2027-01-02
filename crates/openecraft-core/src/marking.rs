@@ -10,7 +10,10 @@ use crate::strips::{self, ElementKind};
 use crate::structure::marked_tag;
 use openecraft_i18n::tr_fmt;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
-pub use crate::model::marking::{Category, Column, Scheme, Settings, WireText};
+pub use crate::model::marking::{Category, Column, Encoding, FileFormat, LabelFile, Scheme, Settings, WireText};
+
+mod label_file;
+pub use label_file::{check, encode, label_file};
 
 /// A label (or several equal ones) to print.
 #[derive(Clone, Debug, PartialEq)]
@@ -180,6 +183,7 @@ pub fn builtin_schemes() -> Vec<Scheme> {
         bom: false,
         one_row_per_label: true,
         categories: Vec::new(),
+        file: Box::default(),
     };
     vec![
         Scheme { name: STANDARD.into(), ..Scheme::default() },
@@ -188,6 +192,8 @@ pub fn builtin_schemes() -> Vec<Scheme> {
         per_label("Brady", vec![Column::Number, Column::Text, Column::Material], ",", true),
         per_label("Murrplastik", vec![Column::Material, Column::Text], ";", true),
         per_label("Partex", vec![Column::Text], "\t", false),
+        Scheme { name: "XML".into(), file: Box::new(LabelFile { format: FileFormat::Xml, ..Default::default() }), ..Scheme::default() },
+        Scheme { name: "Text, 4 x 10".into(), file: Box::new(LabelFile { header: "{project}, {date}\n".into(), label: "{Text}".into(), footer: "{file.page} / {file.pages}\n".into(), across: 4, rows_per_page: 10, ..Default::default() }), ..Scheme::default() },
     ]
 }
 
@@ -234,6 +240,24 @@ fn by_material(markers: &[Marker]) -> Vec<&Marker> {
     sorted
 }
 
+/// The value of a column for a marker counted `count` times in row `n`.
+fn cell(m: &Marker, c: Column, count: u32, n: usize) -> String {
+    match c {
+        Column::Material => m.material.clone(),
+        Column::Category => m.category.code().into(),
+        Column::Text => m.text.clone(),
+        Column::Count => count.to_string(),
+        Column::Enclosure => m.enclosure.clone(),
+        Column::Group => m.group.clone(),
+        Column::Number => n.to_string(),
+        Column::PartNumber => m.part.number.clone(),
+        Column::TypeNumber => m.part.type_number.clone(),
+        Column::OrderNumber => m.part.order_number.clone(),
+        Column::Manufacturer => m.part.manufacturer.clone(),
+        Column::Description => m.part.description.clone(),
+    }
+}
+
 /// The rows of a scheme (with the header row if it has one).
 pub fn rows(markers: &[Marker], scheme: &Scheme) -> Vec<Vec<String>> {
     let mut out = Vec::new();
@@ -245,21 +269,7 @@ pub fn rows(markers: &[Marker], scheme: &Scheme) -> Vec<Vec<String>> {
         let (repeat, count) = if scheme.one_row_per_label { (m.count, 1) } else { (1, m.count) };
         for _ in 0..repeat {
             n += 1;
-            let cell = |c: &Column| match c {
-                Column::Material => m.material.clone(),
-                Column::Category => m.category.code().into(),
-                Column::Text => m.text.clone(),
-                Column::Count => count.to_string(),
-                Column::Enclosure => m.enclosure.clone(),
-                Column::Group => m.group.clone(),
-                Column::Number => n.to_string(),
-                Column::PartNumber => m.part.number.clone(),
-                Column::TypeNumber => m.part.type_number.clone(),
-                Column::OrderNumber => m.part.order_number.clone(),
-                Column::Manufacturer => m.part.manufacturer.clone(),
-                Column::Description => m.part.description.clone(),
-            };
-            out.push(scheme.columns.iter().map(cell).collect());
+            out.push(scheme.columns.iter().map(|c| cell(m, *c, count, n)).collect());
         }
     }
     out

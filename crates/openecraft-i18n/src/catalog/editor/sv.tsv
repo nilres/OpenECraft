@@ -34,6 +34,7 @@
 0 = not limited	0 = obegränsat
 0 = rated diversity factor of IEC 61439-1, table 101	0 = märklastfaktor enligt IEC 61439-1, tabell 101
 0 = typical value of the rated power	0 = typiskt värde för märkeffekten
+0: all labels on one page	0: alla etiketter på en sida
 0: by the size of the room	0: efter rummets storlek
 0: no wrapping	0: ingen radbrytning
 0: that of the use	0: den för användningen
@@ -1227,6 +1228,7 @@ Export symbol table (CSV)…	Exportera symboltabell (CSV)…
 Export the messages as CSV	Exportera meddelandena som CSV
 Export this workspace	Exportera den här arbetsytan
 Export workspaces…	Exportera arbetsytor…
+Export › Labeling file writes the labels by these texts; {…} stands for a column or a value of the project	Export › Märkfil skriver etiketterna enligt dessa texter; {…} står för en kolumn eller ett värde i projektet
 Exported {}	{} exporterad
 Exporting {}	Exporterar {}
 Export…	Exportera…
@@ -1303,6 +1305,7 @@ Fluid and process	Fluid och process
 Follows its condition: use Apply conditions	Följer sitt villkor: använd Tillämpa villkor
 Font	Teckensnitt
 Foot	Början
+Footer area	Sidfotsområde
 For	För
 For pages that choose none; before the plot frame's title block and the project default.	För sidor som inte väljer någon; före ritningsramens namnruta och projektets standard.
 For parts without Stock length; longer profiles have to be joined	För artiklar utan Stock length; längre profiler måste skarvas
@@ -1437,6 +1440,7 @@ Harness {} cannot be told from another one by its tag: rename it	Kabelstammen {}
 Harness {} has blanks around its tag: remove them	Kabelstammen {} har blanksteg runt sin beteckning: ta bort dem
 Head (CPU / coupler)	Huvudenhet (CPU / kopplare)
 Header	Rubrik
+Header area	Sidhuvudsområde
 Header row	Rubrikrad
 Heading {}	Rubrik {}
 Headings	Rubriker
@@ -1506,6 +1510,7 @@ How far outside the outer walls	Hur långt utanför ytterväggarna
 How far the blind is lowered from the upper edge of the window	Hur långt solskyddet är neddraget från fönstrets överkant
 How far the enclosure door opens in the 3D view of the panel layout	Hur långt kapslingens dörr öppnas i 3D-vyn av skåplayouten
 How fast the time of the simulation runs: slower to watch relays and timers	Hur fort simuleringens tid går: långsammare för att följa reläer och tidreläer
+How often every label is written	Hur ofta varje etikett skrivs
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Hur bladet öppnas: gångjärn i vänster eller höger kant (sett inifrån rummet), in i eller ut ur rummet, eller skjutbart längs väggen
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Hur ledaren avslutas i denna ände; som standard som valt för anslutningspunkten eller dess enhet, annars enligt layoutens inställning för ändhylsor
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	Hur tjocka rummets ytterväggar är: fönstrens öppningar är lika djupa och skymmer en del av himlen
@@ -1701,6 +1706,8 @@ KiCad netlist	KiCad-nätlista
 LM Studio (on this computer)	LM Studio (på den här datorn)
 Label (grey)	Etikett (grå)
 Label field	Etikettfält
+Labeling file	Märkfil
+Labels side by side	Etiketter sida vid sida
 Ladder rungs	Stegpinnar
 Landscape	Liggande
 Large dot	Stor punkt
@@ -2865,6 +2872,7 @@ Repair project folder	Reparera projektmappen
 Repair {} findings	Reparera {} avvikelser
 Repairing the project folder	Reparerar projektmappen
 Repeat	Upprepa
+Repetitions	Upprepningar
 Replace	Ersätt
 Replace all	Ersätt alla
 Replace pages of the same name	Ersätt sidor med samma namn

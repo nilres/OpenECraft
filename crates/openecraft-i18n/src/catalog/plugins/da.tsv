@@ -667,6 +667,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Afbrydelsespunkter henviser til: all (standard), star, pairs eller chain
 Invalid answer of the plugin: {}	Ugyldigt svar fra plugin: {}
 Invalid form: {}	Ugyldig formular: {}
+Invalid labeling file: {}	Ugyldig mærkningsfil: {}
 Invalid page numbering: {}	Ugyldig sidenummerering: {}
 Invalid region type: {}	Ugyldig områdetype: {}
 Invalid report definition: {}	Ugyldig rapportdefinition: {}
@@ -726,6 +727,7 @@ Kind: machining, punching or busbar	Type: machining, punching eller busbar
 Known length of the cable in m (taken instead of the 3D route)	Kendt længde af kablet i m (bruges i stedet for 3D-føringen)
 Label shown when the value is asked for	Etiket, der vises, når værdien efterspørges
 Label shown with the value	Etiket, der vises med værdien
+Labeling file (only the given settings): report and report_scheme (its rows as labels; empty: the markers), header, label and footer (texts with placeholders such as {Text}, {project}, {labels}, {file.page}), across (labels side by side), between, rows_per_page, repeat, format (text or xml), encoding (utf8, utf16 or windows1252)	Etiketfil (kun de angivne indstillinger): report og report_scheme (dens rækker som etiketter; tomt: mærkerne), header, label og footer (tekster med pladsholdere som {Text}, {project}, {labels}, {file.page}), across (etiketter ved siden af hinanden), between, rows_per_page, repeat, format (text eller xml), encoding (utf8, utf16 eller windows1252)
 Ladder: how many rungs the text numbers from its position down (1 to 999), {rung} in the text is the number; cross references name the symbols to its right by the rung; 0: an ordinary text	Stige: hvor mange trin teksten nummererer fra sin position og ned (1 til 999), {rung} i teksten er nummeret; krydshenvisninger angiver symbolerne til højre for den med trinnet; 0: en almindelig tekst
 Landscape (true) or portrait (false)	Liggende (true) eller stående (false)
 Language of the project texts and reports (a project language, default the source language)	Sprog for projekttekster og rapporter (et projektsprog, standard er kildesproget)
@@ -1935,7 +1937,6 @@ Unknown potential kind: {}	Ukendt potentialetype: {}
 Unknown preset: {}	Ukendt forudindstilling: {}
 Unknown program format {}	Ukendt programformat {}
 Unknown prompt: {}	Ukendt prompt: {}
-Unknown report scheme: {}	Ukendt rapportskema: {}
 Unknown rule {}: none, smaller or bigger	Ukendt regel {}: none, smaller eller bigger
 Unknown segment kind: {}	Ukendt type afsnit: {}
 Unknown separator: {}	Ukendt separator: {}

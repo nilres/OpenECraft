@@ -34,6 +34,7 @@
 0 = not limited	0 = без ограничения
 0 = rated diversity factor of IEC 61439-1, table 101	0 = номинальный коэффициент разновремённости по IEC 61439-1, таблица 101
 0 = typical value of the rated power	0 = типовое значение для номинальной мощности
+0: all labels on one page	0: все этикетки на одной странице
 0: by the size of the room	0: по размеру помещения
 0: no wrapping	0: без переноса
 0: that of the use	0: как у назначения
@@ -1225,6 +1226,7 @@ Export symbol table (CSV)…	Экспортировать таблицу сим�
 Export the messages as CSV	Экспортировать сообщения в CSV
 Export this workspace	Экспортировать это рабочее пространство
 Export workspaces…	Экспорт рабочих пространств…
+Export › Labeling file writes the labels by these texts; {…} stands for a column or a value of the project	Экспорт › Файл маркировки записывает этикетки по этим текстам; {…} означает столбец или значение проекта
 Exported {}	Экспортировано: {}
 Exporting {}	Экспорт {}
 Export…	Экспортировать…
@@ -1301,6 +1303,7 @@ Fluid and process	Гидропневматика и технологически
 Follows its condition: use Apply conditions	Зависит от условия: используйте «Применить условия»
 Font	Шрифт
 Foot	Начало
+Footer area	Область нижнего колонтитула
 For	Для
 For pages that choose none; before the plot frame's title block and the project default.	Для листов, которые не выбирают свою; раньше надписи рамки чертежа и надписи проекта по умолчанию.
 For parts without Stock length; longer profiles have to be joined	Для изделий без Stock length; более длинные профили требуют стыковки
@@ -1435,6 +1438,7 @@ Harness {} cannot be told from another one by its tag: rename it	Жгут {} н�
 Harness {} has blanks around its tag: remove them	Вокруг обозначения жгута {} есть пробелы: удалите их
 Head (CPU / coupler)	Головной модуль (CPU / соединитель)
 Header	Заголовок
+Header area	Область заголовка
 Header row	Строка заголовка
 Heading {}	Заголовок {}
 Headings	Заголовки
@@ -1504,6 +1508,7 @@ How far outside the outer walls	Насколько снаружи наружны
 How far the blind is lowered from the upper edge of the window	Насколько жалюзи опущены от верхнего края окна
 How far the enclosure door opens in the 3D view of the panel layout	Насколько открывается дверь шкафа в 3D-виде компоновки шкафа
 How fast the time of the simulation runs: slower to watch relays and timers	Скорость хода времени симуляции: медленнее, чтобы наблюдать за реле и реле времени
+How often every label is written	Сколько раз записывается каждая этикетка
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Как открывается створка: петли у левого или правого края (вид изнутри помещения), внутрь или наружу помещения, или сдвигается вдоль стены
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Как провод оконцован на этом конце; по умолчанию как выбрано для точки подключения или её устройства, иначе по настройке наконечников компоновки
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	Какой толщины наружные стены помещения: проёмы его окон так же глубоки и скрывают часть неба
@@ -1699,6 +1704,8 @@ KiCad netlist	Список цепей KiCad
 LM Studio (on this computer)	LM Studio (на этом компьютере)
 Label (grey)	Надпись (серая)
 Label field	Поле надписи
+Labeling file	Файл маркировки
+Labels side by side	Этикетки в ряд
 Ladder rungs	Ступени лестничной схемы
 Landscape	Альбомная
 Large dot	Крупная точка
@@ -2863,6 +2870,7 @@ Repair project folder	Исправить папку проекта
 Repair {} findings	Исправить замечания ({})
 Repairing the project folder	Исправление папки проекта
 Repeat	Повторить
+Repetitions	Повторения
 Replace	Заменить
 Replace all	Заменить все
 Replace pages of the same name	Заменять листы с тем же именем

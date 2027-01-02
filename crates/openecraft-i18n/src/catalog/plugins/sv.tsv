@@ -667,6 +667,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Avbrottspunkter hänvisar till: all (standard), star, pairs eller chain
 Invalid answer of the plugin: {}	Ogiltigt svar från plugin: {}
 Invalid form: {}	Ogiltigt formulär: {}
+Invalid labeling file: {}	Ogiltig märkfil: {}
 Invalid page numbering: {}	Ogiltig sidnumrering: {}
 Invalid region type: {}	Ogiltig områdestyp: {}
 Invalid report definition: {}	Ogiltig rapportdefinition: {}
@@ -726,6 +727,7 @@ Kind: machining, punching or busbar	Typ: machining, punching eller busbar
 Known length of the cable in m (taken instead of the 3D route)	Känd längd på kabeln i m (används i stället för 3D-dragningen)
 Label shown when the value is asked for	Etikett som visas när värdet efterfrågas
 Label shown with the value	Etikett som visas med värdet
+Labeling file (only the given settings): report and report_scheme (its rows as labels; empty: the markers), header, label and footer (texts with placeholders such as {Text}, {project}, {labels}, {file.page}), across (labels side by side), between, rows_per_page, repeat, format (text or xml), encoding (utf8, utf16 or windows1252)	Etikettfil (endast de angivna inställningarna): report och report_scheme (dess rader som etiketter; tomt: märkningarna), header, label och footer (texter med platshållare som {Text}, {project}, {labels}, {file.page}), across (etiketter bredvid varandra), between, rows_per_page, repeat, format (text eller xml), encoding (utf8, utf16 eller windows1252)
 Ladder: how many rungs the text numbers from its position down (1 to 999), {rung} in the text is the number; cross references name the symbols to its right by the rung; 0: an ordinary text	Stege: hur många stegpinnar texten numrerar från sin position och nedåt (1 till 999), {rung} i texten är numret; korsreferenser anger symbolerna till höger om den med stegpinnen; 0: en vanlig text
 Landscape (true) or portrait (false)	Liggande (true) eller stående (false)
 Language of the project texts and reports (a project language, default the source language)	Språk för projekttexterna och rapporterna (ett projektspråk, standard är källspråket)
@@ -1935,7 +1937,6 @@ Unknown potential kind: {}	Okänd potentialtyp: {}
 Unknown preset: {}	Okänd förinställning: {}
 Unknown program format {}	Okänt programformat {}
 Unknown prompt: {}	Okänd prompt: {}
-Unknown report scheme: {}	Okänt rapportschema: {}
 Unknown rule {}: none, smaller or bigger	Okänd regel {}: none, smaller eller bigger
 Unknown segment kind: {}	Okänd avsnittstyp: {}
 Unknown separator: {}	Okänd avgränsare: {}

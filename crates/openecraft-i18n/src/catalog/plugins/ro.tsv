@@ -666,6 +666,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Punctele de întrerupere fac referire la: all (implicit), star, pairs sau chain
 Invalid answer of the plugin: {}	Răspuns nevalid al pluginului: {}
 Invalid form: {}	Formular nevalid: {}
+Invalid labeling file: {}	Fișier de etichetare nevalid: {}
 Invalid page numbering: {}	Numerotare de pagini nevalidă: {}
 Invalid region type: {}	Tip de regiune nevalid: {}
 Invalid report definition: {}	Definiție de raport nevalidă: {}
@@ -725,6 +726,7 @@ Kind: machining, punching or busbar	Tip: machining, punching sau busbar
 Known length of the cable in m (taken instead of the 3D route)	Lungimea cunoscută a cablului în m (folosită în locul traseului 3D)
 Label shown when the value is asked for	Eticheta afișată la cererea valorii
 Label shown with the value	Eticheta afișată împreună cu valoarea
+Labeling file (only the given settings): report and report_scheme (its rows as labels; empty: the markers), header, label and footer (texts with placeholders such as {Text}, {project}, {labels}, {file.page}), across (labels side by side), between, rows_per_page, repeat, format (text or xml), encoding (utf8, utf16 or windows1252)	Fișier de etichete (doar setările date): report și report_scheme (rândurile lui ca etichete; gol: marcajele), header, label și footer (texte cu substituenți precum {Text}, {project}, {labels}, {file.page}), across (etichete alăturate), between, rows_per_page, repeat, format (text sau xml), encoding (utf8, utf16 sau windows1252)
 Ladder: how many rungs the text numbers from its position down (1 to 999), {rung} in the text is the number; cross references name the symbols to its right by the rung; 0: an ordinary text	Scară: câte trepte numerotează textul de la poziția sa în jos (1 până la 999), {rung} în text este numărul; referințele încrucișate numesc simbolurile din dreapta lui după treaptă; 0: un text obișnuit
 Landscape (true) or portrait (false)	Vedere (true) sau portret (false)
 Language of the project texts and reports (a project language, default the source language)	Limba textelor și rapoartelor proiectului (o limbă a proiectului, implicit limba sursă)
@@ -1934,7 +1936,6 @@ Unknown potential kind: {}	Tip de potențial necunoscut: {}
 Unknown preset: {}	Presetare necunoscută: {}
 Unknown program format {}	Format de program necunoscut {}
 Unknown prompt: {}	Prompt necunoscut: {}
-Unknown report scheme: {}	Schemă de raport necunoscută: {}
 Unknown rule {}: none, smaller or bigger	Regulă necunoscută {}: none, smaller sau bigger
 Unknown segment kind: {}	Tip de segment necunoscut: {}
 Unknown separator: {}	Separator necunoscut: {}

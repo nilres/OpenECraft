@@ -122,6 +122,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("header", Kind::Bool, tr_const!("First row with the column names")),
             optional("one_row_per_label", Kind::Bool, tr_const!("One row per printed label instead of a count")),
             optional("categories", Kind::Str, tr_const!("Markers, comma separated: device, terminal, wire, cable (empty: all)")),
+            optional("file", Kind::Object, tr_const!("Labeling file (only the given settings): report and report_scheme (its rows as labels; empty: the markers), header, label and footer (texts with placeholders such as {Text}, {project}, {labels}, {file.page}), across (labels side by side), between, rows_per_page, repeat, format (text or xml), encoding (utf8, utf16 or windows1252)")),
             optional("select", Kind::Bool, tr_const!("Use this scheme for the marking export")),
             optional("remove", Kind::Bool, tr_const!("Remove the scheme from the project")),
         ],
@@ -329,7 +330,7 @@ fn scheme_json(prj: &Project, s: &marking::Scheme) -> Value {
     };
     json!({
         "name": s.name, "builtin": marking::is_builtin(&s.name), "standard": prj.resolve("labeling_scheme", &s.name).map(|r| r.standard), "columns": s.columns.iter().map(|c| c.code()).collect::<Vec<_>>(), "separator": separator,
-        "header": s.header, "one_row_per_label": s.one_row_per_label, "categories": s.categories.iter().map(|c| c.code()).collect::<Vec<_>>()
+        "header": s.header, "one_row_per_label": s.one_row_per_label, "categories": s.categories.iter().map(|c| c.code()).collect::<Vec<_>>(), "file": s.file
     })
 }
 
@@ -358,7 +359,7 @@ fn set_marking_scheme(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             return marking_schemes(prj, a);
         }
         let known = marking::scheme(prj, Some(&name));
-        let changes = known.is_none() || ["columns", "separator", "header", "one_row_per_label", "categories"].iter().any(|k| a.value(k).is_some());
+        let changes = known.is_none() || ["columns", "separator", "header", "one_row_per_label", "categories", "file"].iter().any(|k| a.value(k).is_some());
         if changes {
             prj.refuse_shadowed("labeling_scheme", &name)?;
         }
@@ -391,6 +392,10 @@ fn set_marking_scheme(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(cats) = a.str("categories") {
             s.categories = crate::builtin::common::words(cats).into_iter().map(|c| marking::Category::parse(c).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown marker category: {}", c)))).collect::<Result<_, _>>()?;
         }
+        if let Some(v) = a.value("file") {
+            *s.file = label_file(&s.file, v)?;
+            marking::check(&s)?;
+        }
         // One only chosen stays as it is.
         if changes {
             match prj.marking.schemes.iter_mut().find(|x| x.name == name) {
@@ -403,6 +408,20 @@ fn set_marking_scheme(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         marking_schemes(prj, a)
     })
+}
+
+/// The settings `v` gives in place of those of `now`; a name that is none is refused.
+fn label_file(now: &marking::LabelFile, v: &Value) -> Result<marking::LabelFile, String> {
+    const KEYS: [&str; 11] = ["report", "report_scheme", "header", "label", "footer", "across", "between", "rows_per_page", "repeat", "format", "encoding"];
+    let given = v.as_object().ok_or_else(|| tr_fmt!("Parameter {} has the wrong type", "file"))?;
+    if let Some(key) = given.keys().find(|k| !KEYS.contains(&k.as_str())) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", key)));
+    }
+    let mut all = serde_json::to_value(now).map_err(|e| e.to_string())?;
+    if let Some(all) = all.as_object_mut() {
+        all.extend(given.clone());
+    }
+    serde_json::from_value(all).map_err(|e| tr_fmt!("Invalid labeling file: {}", e))
 }
 
 /// The labeling scheme `raw` names: a scheme of the project or its standards of that name as stored (one with blanks

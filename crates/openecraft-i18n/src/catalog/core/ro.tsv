@@ -69,6 +69,7 @@ A reflectance lies between 0 and 1	Un factor de reflexie se află între 0 și 1
 A region cannot belong to a model option	O regiune nu poate aparține unei opțiuni de model
 A region has at most {} corners	O regiune are cel mult {} colțuri
 A region needs at least 3 corners	O regiune are nevoie de cel puțin 3 colțuri
+A report scheme needs a report	O schemă de raport are nevoie de un raport
 A room goes before or after another room	O încăpere se mută înainte sau după altă încăpere
 A room needs at least four walls	O încăpere are nevoie de cel puțin patru pereți
 A round cutout has no turn and no corner radius	Un decupaj rotund nu are rotire și nici rază de colț
@@ -752,6 +753,7 @@ Escape route {}: {} lx at the darkest point of its middle band in emergency oper
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Cale de evacuare {}: {} m din ea se află în afara încăperilor nivelului ei sau în mobilier și nu sunt calculați
 Estimated	Estimat
 Evenly spaced	Distribuite uniform
+Every label this often (default: as the scheme says)	Fiecare etichetă de atâtea ori (implicit: conform schemei)
 Every page and all data of the project	Toate paginile și toate datele proiectului
 Every page but the report pages; the report blocks stay to generate them again	Toate paginile, cu excepția paginilor de raport; blocurile de raport rămân pentru a le genera din nou
 Every wire of the list was exported already and has not changed since	Fiecare conductor din listă a fost deja exportat și nu s-a schimbat de atunci
@@ -1152,6 +1154,7 @@ Kilowatt-hour	Kilowatt-oră
 Kitchen	Bucătărie
 L = {}	L = {}
 LED	LED
+Labeling file of a scheme (text or XML)	Fișier de etichetare al unei scheme (text sau XML)
 Labeling scheme (default: the scheme selected in the project)	Schemă de marcare (implicit: schema selectată în proiect)
 Labeling scheme {} comes from standard {}, further down the list than {}	Schema de marcare {} provine din standardul {}, mai jos în listă decât {}
 Labeling schemes	Scheme de etichetare
@@ -2480,6 +2483,7 @@ The cabinet line-up in its room: L-shaped floor plan, inner wall, door and windo
 The cable of {} needs at least {} cores	Cablul lui {} are nevoie de cel puțin {} fire
 The cell holds a formula without a value: {}	Celula conține o formulă fără valoare: {}
 The change would change what {} stands for in another element	Modificarea ar schimba ce reprezintă {} în alt element
+The character set {} does not have: {}	Setul de caractere {} nu are: {}
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Schema de verificare aleasă nu mai există în niciun standard al proiectului și nu se aplică: alegeți alta sau restaurați fișierul ei
 The codes set class by class for this project; a project template passes them on	Codurile stabilite clasă cu clasă pentru acest proiect; un șablon de proiect le transmite mai departe
 The comment does not end	Comentariul nu se încheie
@@ -3249,6 +3253,7 @@ yellow	galben
 {} is used before it is defined	{} este folosit înainte de a fi definit
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} își păstrează structura: funcțiile sale principale se află în casete de structură sau regiuni diferite ({})
 {} keeps its structure: {} exists already	{} își păstrează structura: {} există deja
+{} labels written {} times each make too large a file	{} etichete scrise de câte {} ori fiecare dau un fișier prea mare
 {} lies on the common edge of the regions {} and {}, which give it different values	{} se află pe marginea comună a regiunilor {} și {}, care îi dau valori diferite
 {} lies outside page {}	{} se află în afara paginii {}
 {} lx with daylight, uniformity {}	{} lx cu lumină naturală, uniformitate {}

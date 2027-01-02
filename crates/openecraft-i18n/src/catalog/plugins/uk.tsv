@@ -666,6 +666,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Точки розриву посилаються на: all (за замовчуванням), star, pairs або chain
 Invalid answer of the plugin: {}	Недійсна відповідь плагіна: {}
 Invalid form: {}	Недійсна форма: {}
+Invalid labeling file: {}	Недійсний файл маркування: {}
 Invalid page numbering: {}	Недійсна нумерація сторінок: {}
 Invalid region type: {}	Неприпустимий тип області: {}
 Invalid report definition: {}	Неприпустиме визначення звіту: {}
@@ -725,6 +726,7 @@ Kind: machining, punching or busbar	Тип: machining, punching або busbar
 Known length of the cable in m (taken instead of the 3D route)	Відома довжина кабелю в m (береться замість 3D-траси)
 Label shown when the value is asked for	Мітка, що показується під час запиту значення
 Label shown with the value	Мітка, що показується разом зі значенням
+Labeling file (only the given settings): report and report_scheme (its rows as labels; empty: the markers), header, label and footer (texts with placeholders such as {Text}, {project}, {labels}, {file.page}), across (labels side by side), between, rows_per_page, repeat, format (text or xml), encoding (utf8, utf16 or windows1252)	Файл етикеток (лише вказані налаштування): report і report_scheme (його рядки як етикетки; порожньо: маркування), header, label і footer (тексти із заповнювачами, наприклад {Text}, {project}, {labels}, {file.page}), across (етикетки поруч), between, rows_per_page, repeat, format (text або xml), encoding (utf8, utf16 або windows1252)
 Ladder: how many rungs the text numbers from its position down (1 to 999), {rung} in the text is the number; cross references name the symbols to its right by the rung; 0: an ordinary text	Драбина: скільки щаблів нумерує текст від свого положення вниз (від 1 до 999), {rung} у тексті — номер; перехресні посилання вказують символи праворуч від нього за щаблем; 0: звичайний текст
 Landscape (true) or portrait (false)	Альбомна (true) або книжкова (false)
 Language of the project texts and reports (a project language, default the source language)	Мова текстів проєкту та звітів (одна з мов проєкту, за замовчуванням вихідна мова)
@@ -1934,7 +1936,6 @@ Unknown potential kind: {}	Невідомий вид потенціалу: {}
 Unknown preset: {}	Невідомий шаблон: {}
 Unknown program format {}	Невідомий формат програми {}
 Unknown prompt: {}	Невідомий промпт: {}
-Unknown report scheme: {}	Невідома схема звіту: {}
 Unknown rule {}: none, smaller or bigger	Невідоме правило {}: none, smaller або bigger
 Unknown segment kind: {}	Невідомий тип ділянки: {}
 Unknown separator: {}	Невідомий роздільник: {}

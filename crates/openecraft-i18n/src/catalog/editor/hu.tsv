@@ -34,6 +34,7 @@
 0 = not limited	0 = korlátlan
 0 = rated diversity factor of IEC 61439-1, table 101	0 = az IEC 61439-1 101. táblázata szerinti névleges egyidejűségi tényező
 0 = typical value of the rated power	0 = a névleges teljesítményhez tartozó tipikus érték
+0: all labels on one page	0: minden címke egy oldalon
 0: by the size of the room	0: a helyiség mérete szerint
 0: no wrapping	0: nincs tördelés
 0: that of the use	0: a használatnak megfelelő érték
@@ -1228,6 +1229,7 @@ Export symbol table (CSV)…	Szimbólumtábla exportálása (CSV)…
 Export the messages as CSV	Az üzenetek exportálása CSV-be
 Export this workspace	A munkaterület exportálása
 Export workspaces…	Munkaterületek exportálása…
+Export › Labeling file writes the labels by these texts; {…} stands for a column or a value of the project	Exportálás › Feliratfájl e szövegek szerint írja a címkéket; {…} egy oszlopot vagy a projekt egy értékét jelöli
 Exported {}	{} exportálva
 Exporting {}	{} exportálása
 Export…	Exportálás…
@@ -1304,6 +1306,7 @@ Fluid and process	Fluid- és folyamattechnika
 Follows its condition: use Apply conditions	A feltételét követi: használja a Feltételek alkalmazása parancsot
 Font	Betűtípus
 Foot	Indulás
+Footer area	Láblécterület
 For	Ehhez
 For pages that choose none; before the plot frame's title block and the project default.	Azokhoz az oldalakhoz, amelyek nem választanak; a rajzkeret szövegmezője és a projekt alapértelmezése előtt.
 For parts without Stock length; longer profiles have to be joined	Stock length nélküli alkatrészekhez; a hosszabb profilokat toldani kell
@@ -1438,6 +1441,7 @@ Harness {} cannot be told from another one by its tag: rename it	A(z) {} kábelk
 Harness {} has blanks around its tag: remove them	A(z) {} kábelköteg jelölése körül szóközök vannak: távolítsa el őket
 Head (CPU / coupler)	Fejegység (CPU / csatoló)
 Header	Fejléc
+Header area	Fejlécterület
 Header row	Fejlécsor
 Heading {}	Fejléc {}
 Headings	Fejlécek
@@ -1507,6 +1511,7 @@ How far outside the outer walls	Mennyivel a külső falakon kívül
 How far the blind is lowered from the upper edge of the window	Milyen messze van leengedve az árnyékoló az ablak felső szélétől
 How far the enclosure door opens in the 3D view of the panel layout	Milyen szélesre nyílik a szekrény ajtaja a szekrényelrendezés 3D nézetében
 How fast the time of the simulation runs: slower to watch relays and timers	Milyen gyorsan telik a szimuláció ideje: lassabban a relék és időrelék megfigyeléséhez
+How often every label is written	Hányszor íródik ki minden címke
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Hogyan nyílik a szárny: a bal vagy jobb élén zsanérral (a helyiség belsejéből nézve), a helyiség felé vagy kifelé, vagy a fal mentén tolva
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Hogyan van a vezeték ezen a végén lezárva; alapértelmezés szerint a csatlakozási ponthoz vagy eszközéhez választott módon, egyébként az elrendezés érvéghüvely-beállítása szerint
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	Milyen vastagok a helyiség külső falai: ablakainak nyílásai ilyen mélyek, és eltakarják az ég egy részét
@@ -1702,6 +1707,8 @@ KiCad netlist	KiCad hálózati lista
 LM Studio (on this computer)	LM Studio (ezen a számítógépen)
 Label (grey)	Felirat (szürke)
 Label field	Feliratmező
+Labeling file	Feliratfájl
+Labels side by side	Címkék egymás mellett
 Ladder rungs	Létrafokok
 Landscape	Fekvő
 Large dot	Nagy pont
@@ -2868,6 +2875,7 @@ Repair project folder	Projektmappa javítása
 Repair {} findings	{} eltérés javítása
 Repairing the project folder	A projektmappa javítása folyamatban
 Repeat	Ismétlés
+Repetitions	Ismétlések
 Replace	Csere
 Replace all	Az összes cseréje
 Replace pages of the same name	Azonos nevű oldalak cseréje

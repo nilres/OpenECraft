@@ -34,6 +34,7 @@
 0 = not limited	0 = sınırsız
 0 = rated diversity factor of IEC 61439-1, table 101	0 = IEC 61439-1, tablo 101'e göre anma çeşitlilik faktörü
 0 = typical value of the rated power	0 = anma gücünün tipik değeri
+0: all labels on one page	0: tüm etiketler tek sayfada
 0: by the size of the room	0: odanın boyutuna göre
 0: no wrapping	0: kaydırma yok
 0: that of the use	0: kullanımın değeri
@@ -1276,6 +1277,7 @@ Export symbol table (CSV)…	Sembol tablosunu dışa aktar (CSV)…
 Export the messages as CSV	Mesajları CSV olarak dışa aktar
 Export this workspace	Bu çalışma alanını dışa aktar
 Export workspaces…	Çalışma alanlarını dışa aktar…
+Export › Labeling file writes the labels by these texts; {…} stands for a column or a value of the project	Dışa aktar › Etiketleme dosyası etiketleri bu metinlere göre yazar; {…} bir sütunu veya proje değerini gösterir
 Exported {}	{} dışa aktarıldı
 Exporting {}	{} dışa aktarılıyor
 Export…	Dışa aktar…
@@ -1354,6 +1356,7 @@ Fluid and process	Akışkan ve proses
 Follows its condition: use Apply conditions	Koşuluna uyar: Koşulları uygula'yı kullanın
 Font	Yazı tipi
 Foot	Başlangıç
+Footer area	Alt bilgi alanı
 For	Kullanım
 For pages that choose none; before the plot frame's title block and the project default.	Kendi antedini seçmeyen sayfalar için; çizim çerçevesinin antedinden ve projenin varsayılanından önce.
 For parts without Stock length; longer profiles have to be joined	Stock length değeri olmayan parçalar için; daha uzun profillerin eklenmesi gerekir
@@ -1495,6 +1498,7 @@ Harness {} cannot be told from another one by its tag: rename it	Kablo demeti {}
 Harness {} has blanks around its tag: remove them	Kablo demeti {} etiketinin çevresinde boşluk var: bunları kaldırın
 Head (CPU / coupler)	Kafa modülü (CPU / kuplör)
 Header	Başlık
+Header area	Üst bilgi alanı
 Header row	Başlık satırı
 Heading {}	Başlık {}
 Headings	Başlıklar
@@ -1568,6 +1572,7 @@ How far outside the outer walls	Dış duvarların ne kadar dışında
 How far the blind is lowered from the upper edge of the window	Güneşliğin pencerenin üst kenarından ne kadar indirildiği
 How far the enclosure door opens in the 3D view of the panel layout	Pano yerleşiminin 3B görünümünde muhafaza kapısının ne kadar açıldığı
 How fast the time of the simulation runs: slower to watch relays and timers	Simülasyon zamanının ne kadar hızlı aktığı: röleleri ve zaman rölelerini izlemek için daha yavaş
+How often every label is written	Her etiketin kaç kez yazılacağı
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Kanadın açılışı: sol veya sağ kenarında menteşeli (odanın içinden bakıldığında), odaya doğru veya dışarı, ya da duvar boyunca sürgülü
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Telin bu uçta nasıl sonlandırıldığı; varsayılan olarak bağlantı noktası veya cihazı için seçildiği gibi, aksi halde yerleşimin yüksük ayarına göre
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	Odanın dış duvarlarının kalınlığı: pencerelerinin açıklıkları o kadar derindir ve gökyüzünün bir kısmını gizler
@@ -1766,6 +1771,8 @@ KiCad netlist	KiCad net listesi
 LM Studio (on this computer)	LM Studio (bu bilgisayarda)
 Label (grey)	Yazı (gri)
 Label field	Yazı alanı
+Labeling file	Etiketleme dosyası
+Labels side by side	Yan yana etiketler
 Ladder rungs	Merdiven basamakları
 Landscape	Yatay
 Large dot	Büyük nokta
@@ -2957,6 +2964,7 @@ Repair project folder	Proje klasörünü onar
 Repair {} findings	{} bulguyu onar
 Repairing the project folder	Proje klasörü onarılıyor
 Repeat	Tekrarla
+Repetitions	Yinelemeler
 Replace	Değiştir
 Replace all	Tümünü değiştir
 Replace pages of the same name	Aynı adlı sayfaları değiştir

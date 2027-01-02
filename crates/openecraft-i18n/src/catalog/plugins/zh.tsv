@@ -661,6 +661,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	中断点引用：all（默认）、star、pairs 或 chain
 Invalid answer of the plugin: {}	插件的应答无效：{}
 Invalid form: {}	无效表单：{}
+Invalid labeling file: {}	无效的标签文件：{}
 Invalid page numbering: {}	无效的页面编号：{}
 Invalid region type: {}	无效的区域类型：{}
 Invalid report definition: {}	无效的报表定义：{}
@@ -715,6 +716,7 @@ Kind: machining, punching or busbar	类型：machining, punching 或 busbar
 Known length of the cable in m (taken instead of the 3D route)	电缆的已知长度，单位 m（代替 3D 路径）
 Label shown when the value is asked for	询问该值时显示的标签
 Label shown with the value	与值一起显示的标签
+Labeling file (only the given settings): report and report_scheme (its rows as labels; empty: the markers), header, label and footer (texts with placeholders such as {Text}, {project}, {labels}, {file.page}), across (labels side by side), between, rows_per_page, repeat, format (text or xml), encoding (utf8, utf16 or windows1252)	标签文件（仅给出的设置）：report 和 report_scheme（以其行作为标签；空：标记），header、label 和 footer（带占位符的文本，如 {Text}、{project}、{labels}、{file.page}），across（并排标签数），between，rows_per_page，repeat，format（text 或 xml），encoding（utf8、utf16 或 windows1252）
 Ladder: how many rungs the text numbers from its position down (1 to 999), {rung} in the text is the number; cross references name the symbols to its right by the rung; 0: an ordinary text	梯形图：文本从其位置向下编号的梯级数（1 到 999），文本中的 {rung} 是编号；交叉引用以梯级表示其右侧的符号；0：普通文本
 Landscape (true) or portrait (false)	横向 (true) 或纵向 (false)
 Language of the project texts and reports (a project language, default the source language)	项目文本和报表的语言（项目语言之一，默认为源语言）
@@ -1909,7 +1911,6 @@ Unknown potential kind: {}	未知电位类型：{}
 Unknown preset: {}	未知预设：{}
 Unknown program format {}	未知程序格式 {}
 Unknown prompt: {}	未知提示词：{}
-Unknown report scheme: {}	未知报表方案：{}
 Unknown rule {}: none, smaller or bigger	未知规则 {}：none、smaller 或 bigger
 Unknown segment kind: {}	未知布线段类型：{}
 Unknown separator: {}	未知分隔符：{}

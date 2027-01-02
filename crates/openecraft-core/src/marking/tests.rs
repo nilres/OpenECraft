@@ -130,7 +130,7 @@ fn schemes_choose_columns_rows_and_markers() {
     let (prj, an) = demo();
     let markers = markers(&prj, &an.index, &an.connections);
     let labels: u32 = markers.iter().filter(|m| m.category == Category::Wire).map(|m| m.count).sum();
-    let s = Scheme { name: "Wires".into(), columns: vec![Column::Number, Column::Text], separator: "\t".into(), header: false, bom: false, one_row_per_label: true, categories: vec![Category::Wire] };
+    let s = Scheme { name: "Wires".into(), columns: vec![Column::Number, Column::Text], separator: "\t".into(), header: false, bom: false, one_row_per_label: true, categories: vec![Category::Wire], ..Default::default() };
     let rows = rows(&markers, &s);
     assert_eq!(rows.len() as u32, labels, "one row per printed label");
     assert_eq!(rows[0][0], "1");

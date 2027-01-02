@@ -34,6 +34,7 @@
 0 = not limited	0 = 제한 없음
 0 = rated diversity factor of IEC 61439-1, table 101	0 = IEC 61439-1, 표 101의 정격 부등률
 0 = typical value of the rated power	0 = 정격 용량의 일반값
+0: all labels on one page	0: 모든 라벨을 한 페이지에
 0: by the size of the room	0: 방의 크기에 따름
 0: no wrapping	0: 줄 바꿈 없음
 0: that of the use	0: 용도의 값
@@ -1195,6 +1196,7 @@ Export symbol table (CSV)…	심볼 테이블 내보내기(CSV)…
 Export the messages as CSV	메시지를 CSV로 내보내기
 Export this workspace	이 작업 공간 내보내기
 Export workspaces…	작업 공간 내보내기…
+Export › Labeling file writes the labels by these texts; {…} stands for a column or a value of the project	내보내기 › 라벨 파일은 이 텍스트에 따라 라벨을 씁니다. {…}는 열 또는 프로젝트 값입니다
 Exported {}	{} 내보냄
 Export…	내보내기…
 Expression	식
@@ -1268,6 +1270,7 @@ Fluid and process	유체 및 공정
 Follows its condition: use Apply conditions	조건을 따릅니다. 조건 적용을 사용하세요
 Font	글꼴
 Foot	시작점
+Footer area	바닥글 영역
 For	대상
 For pages that choose none; before the plot frame's title block and the project default.	표제란을 선택하지 않은 페이지용. 플롯 프레임의 표제란과 프로젝트 기본값보다 우선합니다.
 For parts without Stock length; longer profiles have to be joined	Stock length가 없는 부품용. 이보다 긴 프로파일은 이어 붙여야 합니다
@@ -1401,6 +1404,7 @@ Harness {} cannot be told from another one by its tag: rename it	하네스 {}은
 Harness {} has blanks around its tag: remove them	하네스 {}의 태그 앞뒤에 공백이 있습니다. 공백을 제거하세요
 Head (CPU / coupler)	헤드(CPU / 커플러)
 Header	머리글
+Header area	머리글 영역
 Header row	머리글 행
 Heading {}	제목 {}
 Headings	제목
@@ -1470,6 +1474,7 @@ How far outside the outer walls	외벽 바깥쪽 거리
 How far the blind is lowered from the upper edge of the window	블라인드가 창문 위쪽 가장자리에서 내려간 정도
 How far the enclosure door opens in the 3D view of the panel layout	패널 레이아웃의 3D 보기에서 함체 문이 열리는 정도
 How fast the time of the simulation runs: slower to watch relays and timers	시뮬레이션 시간이 흐르는 속도: 느리게 하면 릴레이와 타이머의 동작을 확인할 수 있습니다
+How often every label is written	각 라벨을 쓰는 횟수
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	문짝이 열리는 방식: 왼쪽 또는 오른쪽 가장자리에 경첩(실내에서 볼 때), 실내 쪽 또는 바깥쪽으로 열림, 또는 벽을 따라 미닫이
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	이 끝단에서 전선을 마감하는 방식. 기본값은 연결점 또는 그 장치에 선택한 것, 없으면 레이아웃의 페룰 설정을 따릅니다
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	방의 외벽 두께: 창문의 개구부도 그만큼 깊으며 하늘의 일부를 가립니다
@@ -1656,6 +1661,8 @@ Keywords: {}	키워드: {}
 LM Studio (on this computer)	LM Studio(이 컴퓨터)
 Label (grey)	레이블(회색)
 Label field	레이블 필드
+Labeling file	라벨 파일
+Labels side by side	나란히 놓인 라벨
 Ladder rungs	래더 가로줄
 Landscape	가로
 Large dot	큰 점
@@ -2783,6 +2790,7 @@ Repair project folder	프로젝트 폴더 복구
 Repair {} findings	결과 {}개 복구
 Repairing the project folder	프로젝트 폴더를 복구하는 중
 Repeat	반복
+Repetitions	반복 횟수
 Replace	바꾸기
 Replace all	모두 바꾸기
 Replace pages of the same name	이름이 같은 페이지 바꾸기

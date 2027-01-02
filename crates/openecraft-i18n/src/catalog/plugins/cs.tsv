@@ -667,6 +667,7 @@ Interruption point {} is not vertical: its texts already run along the conductor
 Interruption points refer to: all (default), star, pairs or chain	Body přerušení odkazují na: all (výchozí), star, pairs nebo chain
 Invalid answer of the plugin: {}	Neplatná odpověď pluginu: {}
 Invalid form: {}	Neplatný formulář: {}
+Invalid labeling file: {}	Neplatný soubor popisků: {}
 Invalid page numbering: {}	Neplatné číslování stránek: {}
 Invalid region type: {}	Neplatný typ oblasti: {}
 Invalid report definition: {}	Neplatná definice sestavy: {}
@@ -726,6 +727,7 @@ Kind: machining, punching or busbar	Druh: machining, punching nebo busbar
 Known length of the cable in m (taken instead of the 3D route)	Známá délka kabelu v m (použije se místo 3D trasy)
 Label shown when the value is asked for	Popisek zobrazený při dotazu na hodnotu
 Label shown with the value	Popisek zobrazený s hodnotou
+Labeling file (only the given settings): report and report_scheme (its rows as labels; empty: the markers), header, label and footer (texts with placeholders such as {Text}, {project}, {labels}, {file.page}), across (labels side by side), between, rows_per_page, repeat, format (text or xml), encoding (utf8, utf16 or windows1252)	Soubor štítků (pouze zadaná nastavení): report a report_scheme (jeho řádky jako štítky; prázdné: značky), header, label a footer (texty se zástupnými symboly jako {Text}, {project}, {labels}, {file.page}), across (štítky vedle sebe), between, rows_per_page, repeat, format (text nebo xml), encoding (utf8, utf16 nebo windows1252)
 Ladder: how many rungs the text numbers from its position down (1 to 999), {rung} in the text is the number; cross references name the symbols to its right by the rung; 0: an ordinary text	Žebříček: kolik příček text čísluje od své polohy dolů (1 až 999), {rung} v textu je číslo; křížové odkazy označují symboly vpravo od něj příčkou; 0: běžný text
 Landscape (true) or portrait (false)	Na šířku (true) nebo na výšku (false)
 Language of the project texts and reports (a project language, default the source language)	Jazyk textů projektu a výkazů (jazyk projektu, výchozí je zdrojový jazyk)
@@ -1935,7 +1937,6 @@ Unknown potential kind: {}	Neznámý druh potenciálu: {}
 Unknown preset: {}	Neznámá předvolba: {}
 Unknown program format {}	Neznámý formát programu {}
 Unknown prompt: {}	Neznámý prompt: {}
-Unknown report scheme: {}	Neznámé schéma výkazu: {}
 Unknown rule {}: none, smaller or bigger	Neznámé pravidlo {}: none, smaller nebo bigger
 Unknown segment kind: {}	Neznámý druh úseku: {}
 Unknown separator: {}	Neznámý oddělovač: {}

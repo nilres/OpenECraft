@@ -365,3 +365,17 @@ eigene Schemata werden im Projekt gespeichert; eines aus einer Norm des Projekts
 `set_marking_scheme`, `move_marking_column`, Exporter `marking` / `marking_xlsx` mit
 `scheme`). Ein Schema kann auch den Artikel des Beschrifteten zeigen – den Hauptartikel des Betriebsmittels, den Artikel
 der Klemme oder des Kabels: `PartNumber`, `TypeNumber`, `OrderNumber`, `Manufacturer`, `Description`.
+
+**Beschriftungsdateien**: Ein Schema kann auch eine Datei nach eigenen Texten schreiben
+(*Beschriftungsdatei* im Fenster Beschriftung, Export `labeling`, `set_marking_scheme` mit
+`file`): Kopf, Etikett und Fuß mit Platzhaltern für die Spalten (`{Text}`, `{Enclosure}` …),
+das Projekt (`{project}`, `{date}`), die Zahl der Etiketten (`{labels}`) und die Seite der
+Datei (`{file.page}`, `{file.pages}`). Die Etiketten sind die Schilder oder die Zeilen
+einer beliebigen Auswertung, gefiltert und sortiert durch ein Auswertungsschema (`{Device
+tag}`, `{Function text}` …); sie stehen untereinander oder nebeneinander, in Seiten mit
+einer Höchstzahl von Zeilen, jedes so oft wie gewünscht (`repeat` des Exports geht vor).
+Ohne Etikettentext hat eine Textdatei die Spalten des Schemas, und ohne Kopf sind die
+Spaltennamen ihre erste Zeile, wenn das Schema sie verlangt. Die Datei ist Text oder XML in
+UTF-8, UTF-16 oder Windows-1252; ein Zeichen, das der Zeichensatz nicht hat, hält den Export
+an und wird genannt. Die Sprache ist die des Exports (`language`). Die eingebauten Schemas
+*XML* und *Text, 4 x 10* sind Beispiele zum Kopieren.

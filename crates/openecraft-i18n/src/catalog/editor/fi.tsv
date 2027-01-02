@@ -43,6 +43,7 @@
 0 = rated diversity factor of IEC 61439-1, table 101	0 = IEC 61439-1:n taulukon 101 mitoituskuormituskerroin
 0 = three for each bunched circuit	0 = kolme jokaiselle niputetulle virtapiirille
 0 = typical value of the rated power	0 = mitoitustehon tyypillinen arvo
+0: all labels on one page	0: kaikki etiketit yhdellä sivulla
 0: by the size of the room	0: tilan koon mukaan
 0: no wrapping	0: ei rivitystä
 0: that of the use	0: käyttötarkoituksen arvo
@@ -1760,6 +1761,7 @@ Export symbol table (CSV)…	Vie symbolitaulukko (CSV)…
 Export the messages as CSV	Vie ilmoitukset CSV-muodossa
 Export this workspace	Vie tämä työtila
 Export workspaces…	Vie työtiloja…
+Export › Labeling file writes the labels by these texts; {…} stands for a column or a value of the project	Vie › Merkintätiedosto kirjoittaa etiketit näiden tekstien mukaan; {…} tarkoittaa saraketta tai projektin arvoa
 Exported {}	Viety {}
 Exporting {}	Viedään {}
 Exports and commands know the section by this name: it stays	Viennit ja komennot tuntevat osion tällä nimellä: se säilyy
@@ -1887,6 +1889,7 @@ Follows {}	Seurataan kohdetta {}
 Font	Fontti
 Font sizes	Fonttikoot
 Foot	Alku
+Footer area	Alatunnistealue
 For	Kohteelle
 For pages that choose none; before the plot frame's title block and the project default.	Sivuille, jotka eivät valitse omaa; ennen piirustuskehyksen nimiötä ja projektin oletusta.
 For parts without Stock length; longer profiles have to be joined	Osille, joilla ei ole arvoa Stock length; pidemmät profiilit on jatkettava
@@ -2073,6 +2076,7 @@ Harness {} has blanks around its tag: remove them	Johtosarjan {} tunnuksen ympä
 Hash	Tiiviste
 Head (CPU / coupler)	Pääyksikkö (CPU / väyläliitin)
 Header	Otsikko
+Header area	Ylätunnistealue
 Header row	Otsikkorivi
 Heading {}	Otsikko {}
 Headings	Otsikot
@@ -2159,6 +2163,7 @@ How far the enclosure door opens in the 3D view of the panel layout	Kuinka pitk�
 How far the parts move apart (0: not exploded)	Kuinka kauas osat siirtyvät toisistaan (0: ei räjäytetty)
 How fast the time of the simulation runs: slower to watch relays and timers	Kuinka nopeasti simulaation aika kuluu: hitaammin releiden ja aikareleiden seuraamiseksi
 How new devices get their tags: by a format with the page, column and row where they are placed, or by identifying letters and a counter	Miten uudet laitteet saavat laitetunnuksensa: sijoituspaikan sivun, sarakkeen ja rivin sisältävän muodon tai tunnuskirjainten ja laskurin mukaan
+How often every label is written	Kuinka monta kertaa jokainen etiketti kirjoitetaan
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Miten lehti avautuu: saranat vasemmassa tai oikeassa reunassa (huoneen sisältä katsottuna), huoneeseen päin tai siitä ulos, tai liukuen seinää pitkin
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Miten johdin päätetään tässä päässä; oletuksena liitäntäpisteelle tai sen laitteelle valitulla tavalla, muuten asettelun pääteholkkiasetuksen mukaan
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	Kuinka paksut tilan ulkoseinät ovat: sen ikkunoiden aukot ovat yhtä syvät ja peittävät osan taivaasta
@@ -2415,7 +2420,9 @@ L1 brown, L2 black, L3 grey, N blue, PE green and yellow; without, everything bl
 LM Studio (on this computer)	LM Studio (tällä tietokoneella)
 Label (grey)	Merkintä (harmaa)
 Label field	Merkintäkenttä
+Labeling file	Merkintätiedosto
 Labels	Merkinnät
+Labels side by side	Etikettejä rinnakkain
 Ladder rungs	Tikapuun askelmat
 Landscape	Vaakasuunta
 Language of the user interface	Käyttöliittymän kieli
@@ -4017,6 +4024,7 @@ Repair project folder	Korjaa projektikansio
 Repair {} findings	Korjaa {} havaintoa
 Repairing the project folder	Korjataan projektikansiota
 Repeat	Toista
+Repetitions	Toistot
 Replace	Korvaa
 Replace all	Korvaa kaikki
 Replace all {} symbols of this type	Korvaa kaikki {} tämän tyypin symbolia

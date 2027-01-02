@@ -69,6 +69,7 @@ A reflectance lies between 0 and 1	Коэффициент отражения л�
 A region cannot belong to a model option	Область не может принадлежать опции модели
 A region has at most {} corners	У области не более {} углов
 A region needs at least 3 corners	Области нужно не менее 3 углов
+A report scheme needs a report	Схеме отчёта нужен отчёт
 A room goes before or after another room	Помещение перемещается только до или после другого помещения
 A room needs at least four walls	Помещению нужны минимум четыре стены
 A round cutout has no turn and no corner radius	У круглого выреза нет поворота и радиуса угла
@@ -751,6 +752,7 @@ Escape route {}: {} lx at the darkest point of its middle band in emergency oper
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	Эвакуационный путь {}: {} m его лежат вне помещений его уровня или в мебели и не рассчитываются
 Estimated	Оценено
 Evenly spaced	Равномерно
+Every label this often (default: as the scheme says)	Каждая этикетка столько раз (по умолчанию: как в схеме)
 Every page and all data of the project	Все листы и все данные проекта
 Every page but the report pages; the report blocks stay to generate them again	Все листы, кроме листов отчётов; блоки отчётов остаются, чтобы сформировать их заново
 Every wire of the list was exported already and has not changed since	Каждый провод списка уже экспортирован и с тех пор не изменился
@@ -1151,6 +1153,7 @@ Kilowatt-hour	Киловатт-час
 Kitchen	Кухня
 L = {}	L = {}
 LED	Светодиод
+Labeling file of a scheme (text or XML)	Файл маркировки схемы (текст или XML)
 Labeling scheme (default: the scheme selected in the project)	Схема маркировки (по умолчанию: схема, выбранная в проекте)
 Labeling scheme {} comes from standard {}, further down the list than {}	Схема маркировки {} взята из стандарта {}, ниже по списку, чем {}
 Labeling schemes	Схемы маркировки
@@ -2479,6 +2482,7 @@ The cabinet line-up in its room: L-shaped floor plan, inner wall, door and windo
 The cable of {} needs at least {} cores	Кабелю {} нужно не менее {} жил
 The cell holds a formula without a value: {}	Ячейка содержит формулу без значения: {}
 The change would change what {} stands for in another element	Изменение изменило бы значение {} в другом элементе
+The character set {} does not have: {}	В наборе символов {} нет: {}
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Выбранной схемы проверки больше нет ни в одном стандарте проекта, и она не действует: выберите другую или восстановите её файл
 The codes set class by class for this project; a project template passes them on	Коды, заданные по классам для этого проекта; шаблон проекта передаёт их дальше
 The comment does not end	Комментарий не закрыт
@@ -3248,6 +3252,7 @@ yellow	жёлтый
 {} is used before it is defined	{} используется до определения
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} сохраняет свою структуру: его главные функции находятся в разных рамках структуры или областях ({})
 {} keeps its structure: {} exists already	{} сохраняет свою структуру: {} уже существует
+{} labels written {} times each make too large a file	{} этикеток, записанных по {} раз, дают слишком большой файл
 {} lies on the common edge of the regions {} and {}, which give it different values	{} лежит на общей границе областей {} и {}, которые задают ему разные значения
 {} lies outside page {}	{} находится за пределами страницы {}
 {} lx with daylight, uniformity {}	{} lx с дневным светом, равномерность {}

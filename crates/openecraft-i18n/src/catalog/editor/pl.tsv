@@ -34,6 +34,7 @@
 0 = not limited	0 = bez ograniczenia
 0 = rated diversity factor of IEC 61439-1, table 101	0 = znamionowy współczynnik obciążenia wg IEC 61439-1, tabela 101
 0 = typical value of the rated power	0 = wartość typowa dla mocy znamionowej
+0: all labels on one page	0: wszystkie etykiety na jednej stronie
 0: by the size of the room	0: według rozmiaru pomieszczenia
 0: no wrapping	0: bez zawijania
 0: that of the use	0: wartość dla przeznaczenia
@@ -1227,6 +1228,7 @@ Export symbol table (CSV)…	Eksportuj tablicę symboli (CSV)…
 Export the messages as CSV	Eksportuj komunikaty jako CSV
 Export this workspace	Eksportuj ten obszar roboczy
 Export workspaces…	Eksportuj obszary robocze…
+Export › Labeling file writes the labels by these texts; {…} stands for a column or a value of the project	Eksport › Plik oznaczeń zapisuje etykiety według tych tekstów; {…} oznacza kolumnę lub wartość projektu
 Exported {}	Wyeksportowano {}
 Exporting {}	Eksportowanie {}
 Export…	Eksportuj…
@@ -1303,6 +1305,7 @@ Fluid and process	Płyny i procesy
 Follows its condition: use Apply conditions	Zgodnie z warunkiem: użyj polecenia Zastosuj warunki
 Font	Czcionka
 Foot	Początek
+Footer area	Obszar stopki
 For	Dla
 For pages that choose none; before the plot frame's title block and the project default.	Dla stron, które żadnej nie wybierają; przed tabliczką ramki rysunku i domyślną projektu.
 For parts without Stock length; longer profiles have to be joined	Dla artykułów bez Stock length; dłuższe profile muszą być łączone
@@ -1437,6 +1440,7 @@ Harness {} cannot be told from another one by its tag: rename it	Wiązki {} nie 
 Harness {} has blanks around its tag: remove them	Wiązka {} ma spacje wokół oznaczenia: usuń je
 Head (CPU / coupler)	Głowica (CPU / sprzęgło)
 Header	Nagłówek
+Header area	Obszar nagłówka
 Header row	Wiersz nagłówka
 Heading {}	Nagłówek {}
 Headings	Nagłówki
@@ -1507,6 +1511,7 @@ How far outside the outer walls	Jak daleko na zewnątrz ścian zewnętrznych
 How far the blind is lowered from the upper edge of the window	Jak nisko osłona jest opuszczona od górnej krawędzi okna
 How far the enclosure door opens in the 3D view of the panel layout	Jak szeroko otwierają się drzwi obudowy w widoku 3D układu szafy
 How fast the time of the simulation runs: slower to watch relays and timers	Jak szybko płynie czas symulacji: wolniej, aby obserwować przekaźniki i przekaźniki czasowe
+How often every label is written	Ile razy zapisywana jest każda etykieta
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Jak otwiera się skrzydło: zawiasy przy lewej lub prawej krawędzi (patrząc z wnętrza pomieszczenia), do wewnątrz lub na zewnątrz pomieszczenia, albo przesuwnie wzdłuż ściany
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Jak przewód jest zakończony na tym końcu; domyślnie jak wybrano dla punktu przyłączenia lub jego urządzenia, w przeciwnym razie według ustawienia tulejek w układzie
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	Jak grube są ściany zewnętrzne pomieszczenia: tak głębokie są otwory jego okien i zasłaniają część nieba
@@ -1702,6 +1707,8 @@ KiCad netlist	Lista połączeń KiCad
 LM Studio (on this computer)	LM Studio (na tym komputerze)
 Label (grey)	Etykieta (szara)
 Label field	Pole etykiety
+Labeling file	Plik oznaczeń
+Labels side by side	Etykiety obok siebie
 Ladder rungs	Szczeble drabinki
 Landscape	Poziomo
 Large dot	Duża kropka
@@ -2866,6 +2873,7 @@ Repair project folder	Napraw folder projektu
 Repair {} findings	Napraw usterki ({})
 Repairing the project folder	Naprawianie folderu projektu
 Repeat	Powtórz
+Repetitions	Powtórzenia
 Replace	Zastąp
 Replace all	Zamień wszystko
 Replace pages of the same name	Zastąp strony o tej samej nazwie

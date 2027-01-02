@@ -46,6 +46,7 @@
 0 = three for each bunched circuit	0 = drei je gehäuftem Stromkreis	0 = trois par circuit groupé	0 = tres por circuito agrupado
 0 = typical value of the rated power	0 = typischer Wert der Bemessungsleistung	0 = valeur typique de la puissance assignée	0 = valor típico de la potencia asignada
 0: all in one line, 1: one below the other, more: rows and columns	0: alle in einer Zeile, 1: untereinander, mehr: Zeilen und Spalten	0 : tous sur une ligne, 1 : l'un sous l'autre, plus : lignes et colonnes	0: todas en una línea, 1: una debajo de otra, más: filas y columnas
+0: all labels on one page	0: alle Etiketten auf einer Seite	0 : toutes les étiquettes sur une page	0: todas las etiquetas en una página
 0: all; otherwise the number of the others follows, such as +12. The list of cross references keeps all.	0: alle; sonst folgt die Zahl der übrigen, etwa +12. Die Liste der Querverweise behält alle.	0 : tous ; sinon le nombre des autres suit, par exemple +12. La liste des renvois les garde tous.	0: todas; si no, sigue el número de las demás, por ejemplo +12. La lista de referencias cruzadas las conserva todas.
 0: by the size of the room	0: nach der Größe des Raums	0 : selon la taille de la salle	0: según el tamaño de la sala
 0: no wrapping	0: kein Umbruch	0 : pas de retour à la ligne	0: sin ajuste
@@ -1879,6 +1880,7 @@ Export symbol table (CSV)…	Symboltabelle exportieren (CSV)…	Exporter la tabl
 Export the messages as CSV	Meldungen als CSV exportieren	Exporter les messages en CSV	Exportar los mensajes como CSV
 Export this workspace	Diesen Arbeitsbereich exportieren	Exporter cet espace de travail	Exportar este espacio de trabajo
 Export workspaces…	Arbeitsbereiche exportieren…	Exporter les espaces de travail…	Exportar espacios de trabajo…
+Export › Labeling file writes the labels by these texts; {…} stands for a column or a value of the project	Export › Beschriftungsdatei schreibt die Etiketten nach diesen Texten; {…} steht für eine Spalte oder einen Wert des Projekts	Exporter › Fichier d'étiquetage écrit les étiquettes d'après ces textes ; {…} représente une colonne ou une valeur du projet	Exportar › Archivo de rotulación escribe las etiquetas según estos textos; {…} representa una columna o un valor del proyecto
 Exported {}	{} exportiert	{} exporté	{} exportado
 Exporting {}	Exportiere {}	Exportation de {}	Exportando {}
 Exports and commands know the section by this name: it stays	Exporte und Befehle kennen den Abschnitt unter diesem Namen: er bleibt	Les exports et les commandes connaissent la section sous ce nom : il reste	Las exportaciones y los comandos conocen la sección por este nombre: se mantiene
@@ -2012,6 +2014,7 @@ Follows {}	Folgt {}	Suit {}	Sigue a {}
 Font	Schrift	Police	Fuente
 Font sizes	Schriftgrößen	Tailles de police	Tamaños de fuente
 Foot	Antritt	Départ	Arranque
+Footer area	Fußbereich	Zone de pied	Área de pie
 For	Für	Pour	Para
 For dimensions drawn from now on; those on the pages stay as they are. Decimal places: Automatic takes two in inches and none in millimetres.	Für Bemaßungen, die ab jetzt gezeichnet werden; die auf den Seiten bleiben, wie sie sind. Nachkommastellen: Automatisch nimmt zwei in Zoll und keine in Millimetern.	Pour les cotations dessinées à partir de maintenant ; celles des pages restent telles quelles. Décimales : Automatique en prend deux en pouces et aucune en millimètres.	Para las cotas dibujadas a partir de ahora; las de las páginas quedan como están. Decimales: Automático toma dos en pulgadas y ninguno en milímetros.
 For functions without a function text of their own. The text follows when the function or the path function text is moved or deleted.	Für Funktionen ohne eigenen Funktionstext. Der Text folgt, wenn die Funktion oder der Pfad-Funktionstext verschoben oder gelöscht wird.	Pour les fonctions sans texte de fonction propre. Le texte suit quand la fonction ou le texte de fonction de chemin est déplacé ou supprimé.	Para las funciones sin texto de función propio. El texto sigue cuando la función o el texto de función de camino se mueve o se elimina.
@@ -2213,6 +2216,7 @@ Harness {} has blanks around its tag: remove them	Der Kabelbaum {} hat Leerzeich
 Hash	Hash	Hash	Hash
 Head (CPU / coupler)	Kopf (CPU / Koppler)	Tête (CPU / coupleur)	Cabecera (CPU / acoplador)
 Header	Überschrift	En-tête	Encabezado
+Header area	Kopfbereich	Zone d'en-tête	Área de cabecera
 Header row	Kopfzeile	Ligne d'en-tête	Fila de encabezado
 Heading {}	Überschrift {}	Titre {}	Encabezado {}
 Headings	Überschriften	Titres	Encabezados
@@ -2305,6 +2309,7 @@ How far the enclosure door opens in the 3D view of the panel layout	Wie weit sic
 How far the parts move apart (0: not exploded)	Wie weit die Teile auseinanderrücken (0: nicht auseinandergezogen)	De combien les pièces s'écartent (0 : pas éclatée)	Cuánto se separan las piezas (0: sin explosionar)
 How fast the time of the simulation runs: slower to watch relays and timers	Wie schnell die Zeit der Simulation läuft: langsamer, um Relais und Zeitrelais zu beobachten	À quelle vitesse s'écoule le temps de la simulation : plus lentement pour observer les relais et les temporisations	A qué velocidad corre el tiempo de la simulación: más despacio para observar relés y temporizadores
 How new devices get their tags: by a format with the page, column and row where they are placed, or by identifying letters and a counter	Wie neue Betriebsmittel ihre Kennzeichen erhalten: nach einem Format mit Seite, Spalte und Zeile ihres Platzes oder nach Kennbuchstaben und Zähler	Comment les nouveaux appareils reçoivent leur repère : selon un format avec la page, la colonne et la ligne où ils sont placés, ou selon les lettres repères et un compteur	Cómo reciben su designación los nuevos dispositivos: por un formato con la página, la columna y la fila donde se colocan, o por letras de código y un contador
+How often every label is written	Wie oft jedes Etikett geschrieben wird	Combien de fois chaque étiquette est écrite	Cuántas veces se escribe cada etiqueta
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Wie der Flügel öffnet: Anschlag an der linken oder rechten Kante (vom Raum aus gesehen), in den Raum hinein oder aus ihm heraus, oder schiebend an der Wand entlang	Comment le vantail s'ouvre : paumelles sur le bord gauche ou droit (vu de l'intérieur de la pièce), vers l'intérieur ou l'extérieur de la pièce, ou coulissant le long du mur	Cómo abre la hoja: con bisagras en el borde izquierdo o derecho (visto desde dentro del recinto), hacia dentro o hacia fuera del recinto, o corredera a lo largo de la pared
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Wie die Leitung an diesem Ende abgeschlossen wird; standardmäßig wie für den Anschlusspunkt oder sein Betriebsmittel gewählt, sonst wie das Layout Aderendhülsen vorgibt	Comment le fil est terminé à cette extrémité ; par défaut comme choisi pour le point de connexion ou son appareil, sinon selon le réglage des embouts de l'implantation	Cómo se termina el cable en este extremo; por defecto como se eligió para el punto de conexión o su equipo, si no según el ajuste de punteras del montaje
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	Wie dick die Außenwände des Raums sind: so tief sind die Öffnungen seiner Fenster und verdecken einen Teil des Himmels	L'épaisseur des murs extérieurs de la salle : les ouvertures de ses fenêtres ont cette profondeur et cachent une partie du ciel	El grosor de las paredes exteriores de la sala: los huecos de sus ventanas tienen esa profundidad y ocultan parte del cielo
@@ -2573,7 +2578,9 @@ L1 brown, L2 black, L3 grey, N blue, PE green and yellow; without, everything bl
 LM Studio (on this computer)	LM Studio (auf diesem Computer)	LM Studio (sur cet ordinateur)	LM Studio (en este equipo)
 Label (grey)	Beschriftung (grau)	Libellé (gris)	Etiqueta (gris)
 Label field	Beschriftungsfeld	Champ de libellé	Campo de etiqueta
+Labeling file	Beschriftungsdatei	Fichier d'étiquetage	Archivo de rotulación
 Labels	Beschriftungen	Étiquettes	Etiquetas
+Labels side by side	Etiketten nebeneinander	Étiquettes côte à côte	Etiquetas una junto a otra
 Ladder rungs	Leitersprossen	Barreaux d'échelle	Peldaños de escalera
 Landscape	Querformat	Paysage	Horizontal
 Language of the user interface	Sprache der Bedienoberfläche	Langue de l'interface	Idioma de la interfaz
@@ -4256,6 +4263,7 @@ Repair project folder	Projektordner reparieren	Réparer le dossier de projet	Rep
 Repair {} findings	{} Befunde reparieren	Réparer {} constats	Reparar {} hallazgos
 Repairing the project folder	Projektordner wird repariert	Réparation du dossier de projet	Reparando la carpeta del proyecto
 Repeat	Wiederholen	Répéter	Repetir
+Repetitions	Wiederholungen	Répétitions	Repeticiones
 Replace	Ersetzen	Remplacer	Reemplazar
 Replace all	Alle ersetzen	Tout remplacer	Reemplazar todo
 Replace all {} symbols of this type	Alle {} Symbole dieses Typs ersetzen	Remplacer tous les {} symboles de ce type	Reemplazar los {} símbolos de este tipo
