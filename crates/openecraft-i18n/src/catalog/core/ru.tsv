@@ -2338,6 +2338,7 @@ Termination (from)	Оконцевание (от)
 Termination (to)	Оконцевание (до)
 Tessellation quality of imported 3D models	Качество тесселяции импортированных 3D-моделей
 Text file	Текстовый файл
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Текст закладки каждой страницы с заполнителями основных надписей, напр. {sheet} {page.description}; {prop:…} для любого свойства страницы или проекта (по умолчанию: полное имя страницы и описание)
 Text sizes are heights of the capitals (ISO 3098)	Размеры текстов являются высотами прописных букв (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Тексты дополнительных размещений удалены, так как у их функций другие: {}
 Texts of symbols that show a parameter of the placed symbol	Тексты символов, показывающие параметр размещённого символа
@@ -2707,6 +2708,7 @@ Unknown mounting point: {}	Неизвестная точка монтажа: {}
 Unknown object: {}	Неизвестный объект: {}
 Unknown order of the bookmarks: {}	Неизвестный порядок закладок: {}
 Unknown placeholder {} in the file name	Неизвестный заполнитель {} в имени файла
+Unknown placeholder {} in the text of the bookmarks	Неизвестный заполнитель {} в тексте закладок
 Unknown revision	Неизвестная ревизия
 Unknown settings level: {}	Неизвестный уровень настроек: {}
 Unknown symbol '{}'	Неизвестный символ '{}'
