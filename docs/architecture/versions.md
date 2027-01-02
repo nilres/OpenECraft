@@ -168,6 +168,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The terminals with swapped sides (`SymbolInst::sides_swapped`, F08.3).
 - A further placement that is a piece of a distributed terminal (`SymbolInst::piece`, F08.9); 0.1.8 would also take the wires at a piece for open.
 - The numbering schemes of terminals and pins (`Project::member_numberings`, F08.13), a library kind of their own (folder layout 34, archive version 25).
+- The numbering schemes of wires and devices (`Project::designation_schemes`, F25.3), a library kind of their own (folder layout 35, archive version 26), and the filter and the hidden numbers of the wire numbering (`WireNumbering::filter`, whose lists `trades`, `functions` and `conductors` are stored beside `skip_kinds`, and `WireNumbering::hidden`); 0.1.8 drops them, numbers every connection of the other kinds and shows the numbers.
 - The main terminals of a strip with the parts of their areas (`SymbolInst::area_start`, `area_part`, `StripData::no_main_terminals`, F08.5).
 - The designation a function template of a part gives the terminal that fills it (`FunctionTemplate::designation`, F08.13).
 - The stripping length and the tightening torque of a connection point (`ConnectionPoint::strip`, `min_torque`, `max_torque`, F06.15).
@@ -219,6 +220,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - What a user took out of the generated set (`MacroBox::detached`, roadmap 2.24).
 - The configurations of the project (`Configuration::instances`) and the components of a macro (`Macro::components`), both roadmap 2.24.
 - A macro can have a version, a source project and a source (`Macro::data`), and a macro box holds them with the description of its macro and the names of what was entered at the box (`MacroBox::data`, `description`, `data_typed`, F12.4).
+- A macro keeps the layers its graphics are on (`Clip::layers`, F12.1), left out when empty. 0.1.8 ignores them: the graphics keep the names of their layers, which are then new layers with default settings where it inserts the macro.
 - A macro can hold several pages (`Macro::pages`, `MacroVariant::pages`, F12.1), and its kind is then `Pages` (`MacroKind`), which a build without them does not read: it refuses the file, also a macro library file, instead of dropping the further pages. The editor stores such macros apart from the others of its library (`macro_pages` beside `macros`), so that 0.1.8 still reads those and keeps these.
 - A project option can be a choice of a group (`ModelOption::group`, F12.6) and have sections (`ModelOption::sections`, F12.6).
 - The update schemes of macros (`Project::macro_update_schemes`, F12.5), a library kind of their own (folder layout 33, archive version 24).
