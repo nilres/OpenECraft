@@ -2357,6 +2357,7 @@ Termination (from)	Zakończenie (od)
 Termination (to)	Zakończenie (do)
 Tessellation quality of imported 3D models	Jakość teselacji importowanych modeli 3D
 Text file	Plik tekstowy
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Tekst zakładki każdej strony z symbolami zastępczymi tabliczek rysunkowych, np. {sheet} {page.description}; {prop:…} dla dowolnej właściwości strony lub projektu (domyślnie: pełna nazwa strony i opis)
 Text sizes are heights of the capitals (ISO 3098)	Rozmiary tekstów są wysokościami wielkich liter (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Teksty dodatkowych umieszczeń odrzucone, bo ich funkcje mają inne: {}
 Texts of symbols that show a parameter of the placed symbol	Teksty symboli pokazujące parametr umieszczonego symbolu
@@ -2731,6 +2732,7 @@ Unknown object: {}	Nieznany obiekt: {}
 Unknown order of the bookmarks: {}	Nieznany układ zakładek: {}
 Unknown page aspect: {}	Nieznany aspekt strony: {}
 Unknown placeholder {} in the file name	Nieznany symbol zastępczy {} w nazwie pliku
+Unknown placeholder {} in the text of the bookmarks	Nieznany symbol zastępczy {} w tekście zakładek
 Unknown revision	Nieznana rewizja
 Unknown settings level: {}	Nieznany poziom ustawień: {}
 Unknown symbol '{}'	Nieznany symbol '{}'
