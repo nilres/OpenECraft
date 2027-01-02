@@ -1570,6 +1570,29 @@ fn the_bill_of_materials_is_listed_in_groups_with_what_can_be_edited() {
     assert!(run(&mut s, "list_bill_of_materials", json!({ "group_by": "colour" })).unwrap_err().contains("colour"));
 }
 
+/// Every place is given another part by the command and the arguments the list names.
+#[test]
+fn the_bill_of_materials_names_the_command_for_the_part_of_each_place() {
+    let mut s = demo_session();
+    let all = run(&mut s, "list_bill_of_materials", json!({})).unwrap();
+    let places: Vec<Value> = all[0]["parts"].as_array().unwrap().iter().flat_map(|l| l["places"].as_array().unwrap().clone()).collect();
+    for (command, name, keys, part) in [
+        ("set_enclosure", "Enclosure body", vec!["enclosure"], "ZZ-BODY"),
+        ("set_panel_item", "Mounting rail", vec!["enclosure", "id"], "GEN.RAIL-TS15-1M"),
+        ("apply_cable_part", "-W1", vec!["cable"], "GEN.CBL-5G2.5"),
+    ] {
+        let named = |p: &&Value| p["command"] == command && p["name"].as_str().is_some_and(|n| n.ends_with(name));
+        let place = places.iter().find(named).unwrap_or_else(|| panic!("no place for {command}"));
+        let mut args = json!({ "part": part });
+        for key in keys {
+            args[key] = place[key].clone();
+        }
+        run(&mut s, command, args).unwrap();
+        let now = run(&mut s, "list_bill_of_materials", json!({ "part": part })).unwrap();
+        assert_eq!(now[0]["parts"][0]["places"][0]["name"], place["name"], "{command}");
+    }
+}
+
 #[test]
 fn the_bill_of_materials_is_listed_in_several_levels_and_by_a_property() {
     let mut s = demo_session();
