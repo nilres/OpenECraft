@@ -22,7 +22,7 @@ pub const IDENTIFIER_DESCRIPTION: &str = "identifier.description";
 pub const IDENTIFIER_SUPPLEMENT: &str = "identifier.supplement";
 
 /// The kinds of texts every project has: the kind of the object and the field of their [`Place`], with their names.
-pub const BUILTIN: [(&str, &str); 13] = [
+pub const BUILTIN: [(&str, &str); 14] = [
     (PROJECT_DESCRIPTION, tr_const!("Project description")),
     (PAGE_DESCRIPTION, tr_const!("Page descriptions")),
     (FUNCTION_TEXT, tr_const!("Function texts")),
@@ -32,6 +32,7 @@ pub const BUILTIN: [(&str, &str); 13] = [
     ("plc_card.description", tr_const!("Descriptions of PLC cards")),
     (HARNESS_DESCRIPTION, tr_const!("Descriptions of harnesses")),
     ("potential.description", tr_const!("Descriptions of potentials")),
+    ("color_code.name", tr_const!("Names of wire colours")),
     ("pct_loop.description", tr_const!("Descriptions of control loops")),
     (REVISION_DESCRIPTION, tr_const!("Descriptions of revisions")),
     (IDENTIFIER_DESCRIPTION, tr_const!("Descriptions of structure identifiers")),

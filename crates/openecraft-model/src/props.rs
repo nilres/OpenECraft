@@ -196,7 +196,7 @@ const LIST_GAP: f32 = 4.0;
 /// The lists a symbol can show ([`properties::PropDef::is_list`]).
 pub fn lists_at<'a>(prj: &'a Project, page_i: usize, s: &SymbolInst) -> Vec<&'a properties::PropDef> {
     let at = |d: &properties::PropDef| if d.kinds.is_empty() { vec![d.class] } else { d.kinds.clone() }.into_iter().any(|c| properties::object_at_symbol(prj, page_i, s, c).is_some());
-    prj.property_db.properties.iter().filter(|d| d.is_list() && at(d)).collect()
+    prj.property_db.properties.iter().filter(|d| d.is_list() && !d.deprecated && at(d)).collect()
 }
 
 /// Places the texts of every entry a list has at the symbol: an entry `distance` below the
