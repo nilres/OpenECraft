@@ -10,16 +10,20 @@ Seite im Druckdialog des Systems an, im Browser in dessen Druckdialog) mit Lesez
 Querverweisen und Auswertungszeilen (Links auf ausgelassene Seiten entfallen); Texte jenseits von Latin-1 wie Polnisch, Tschechisch, Türkisch,
 Griechisch oder Kyrillisch werden mit einer eingebetteten Teilmenge der Schrift Ubuntu
 geschrieben, durchsuchbar und kopierbar, auf Wunsch auf ein Papierformat mit Rand skaliert (Exportoptionen `paper` und
-`margin`, z. B. ein A3-Projekt auf A4; Kommentare darin werden an ihrer Stelle zurückgelesen), **DXF** und **DWG**
+`margin`, z. B. ein A3-Projekt auf A4; Kommentare darin werden an ihrer Stelle zurückgelesen), auf Wunsch schreibgeschützt
+(`read_only`: Leseprogramme lehnen Änderungen und Kommentare ab, eine Regel und kein Schloss) oder mit einem Passwort zum
+Öffnen (`password`: mit AES-256 verschlüsselt; ein gespeichertes Exportprofil bewahrt es nie auf), **DXF** und **DWG**
 (AutoCAD 2004 in Millimetern, dieselbe Zeichnung: Layer nach Art, durchgezogene und
 gestrichelte Linientypen, der Textstil `OEC` in Arial) je Seite oder alle Seiten nebeneinander, oder als
 Blätter (Exportoption *Sheets*, `sheets`): ein Papierbereichs-Layout je Seite, nach der
 Seite benannt, mit ihrem Papierformat, in einer DXF oder DWG von AutoCAD 2004, oder die gewählten Seiten als je eine Datei in
 einem ZIP-Archiv (`dxf_zip`, `dwg_zip`), nach der Seite benannt, auf Wunsch in einem Ordner
-je Strukturkennzeichen des Seitenbaums (`folders`); jedes Symbol
+je Strukturkennzeichen des Seitenbaums (`folders`) oder mit eigenen Namen
+(`file_name`, in jedem Archiv von Seiten: die Platzhalter der Schriftfelder, `/` zwischen Ordnern, z. B.
+`{page.function}/{page.name} {page.description}`); jedes Symbol
 ist eine Blockreferenz mit Betriebsmittelkennzeichen, Funktionstext und
 Anschlussbezeichnungen als Attributen (Exportoption *Explode*, `explode`: einzelne
-Linien und Texte stattdessen), SVG je Seite (`svg_zip`: die gewählten Seiten als je eine Datei in einem ZIP-Archiv), Seiten als Bilder (**PNG**, **JPG**, **BMP**, **GIF** oder **TIFF**: `png`, `jpg`, `bmp`, `gif`, `tiff` eine Seite, `png_zip` eine Datei je Seite mit ihrem Namen, vom Dateityp `type`; 100 bis 10000
+Linien und Texte stattdessen), SVG oder PDF je Seite (`svg_zip`, `pdf_zip`: die gewählten Seiten als je eine Datei in einem ZIP-Archiv), Seiten als Bilder (**PNG**, **JPG**, **BMP**, **GIF** oder **TIFF**: `png`, `jpg`, `bmp`, `gif`, `tiff` eine Seite, `png_zip` eine Datei je Seite mit ihrem Namen, vom Dateityp `type`; 100 bis 10000
 Pixel breit, in Farbe, Grau oder Schwarzweiß; `depth`: 24 Bit Farbe, 8 Bit Grau oder 1 Bit, `quality` eines JPG), die Seiten als **Visio**-Zeichnung (`vsdx`, ein Zeichenblatt je Seite, jedes Symbol eine Gruppe mit dem Namen seines Geräts, wiederholte aus einem gemeinsamen Master; `explode`: einzelne Formen; *Datei › Import* liest `.vsdx`- und `.vdx`-Zeichnungen mit ihren Mastern (Schablonen) als Stromlaufplanseiten, `visio`), druckbares HTML, Fertigungs-Leitungsliste (CSV mit Drahtnummern,
 Enden, Farbe, Querschnitt, verlegter Länge, Abisolierlänge und Anschlussart beider
 Enden (Aderendhülse nach DIN 46228-4, Zwillingsaderendhülse, Ring-, Gabel-,
@@ -213,6 +217,23 @@ openecraft-cli -p plant.oec export --format kicad_symbols --path plant.kicad_sym
 openecraft-cli -p plant.oec integration_export --connector freecad --path plant.FCMacro
 openecraft-cli -p plant.oec integration_import --connector freecad --path plant.FCStd --apply
 ```
+
+## Eigenschaften einer IFC-Datei
+
+Die Eigenschaftssätze einer IFC-Datei (`.ifc`, IFC2x3 bis IFC4.3), etwa eines Gebäudemodells eines anderen
+Gewerks, werden auf die Betriebsmittel des offenen Projekts gelesen: *Datei › Import › In offenes Projekt importieren*, auf der
+Befehlszeile und über MCP `import_into --merger ifc_properties`. Die Importvorschau zeigt zuerst jede
+Änderung; angewendet wird sie als ein Schritt, der sich rückgängig machen lässt.
+
+- **Welches Betriebsmittel:** Ein Element wird über seine GlobalId gefunden, die eines Exports von OpenECraft oder die, die ein
+  früherer Import behalten hat, sodass ein inzwischen umbenanntes Betriebsmittel wiedergefunden wird. Nur eine unbekannte ID wird über das
+  Kennzeichen oder den Namen des Elements zugeordnet (oder über die Eigenschaft, die der Parameter `tag` nennt); ihre ID wird dann behalten. Es wird kein Betriebsmittel angelegt:
+  Ein Element mit einem Kennzeichen, das das Projekt nicht hat, wird aufgeführt, andere werden nur gezählt.
+- **Welche Eigenschaft:** Eine der Datei füllt die im Projekt definierte Eigenschaft gleichen Namens. Der
+  Parameter `map` ordnet andere zu: `Pset_Motor.Efficiency=user.class`, mehrere durch Semikolons getrennt.
+- **Werte:** Einzelwerte des Elements und seines Typs mit ihren Einheiten. Eine Zahl, deren Einheit die Datei nicht
+  nennt oder die keine SI-Einheit ist, und ein Wert, den die Eigenschaft nicht annimmt, werden aufgeführt und nicht übernommen. Listen,
+  Tabellen und Mengensätze werden nicht gelesen, ebenso wenig Geometrie, Räume und Kabelwege.
 
 ## Projekte von Elektroplanung
 

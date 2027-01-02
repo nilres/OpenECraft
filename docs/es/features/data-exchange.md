@@ -11,17 +11,21 @@ referencias cruzadas y filas de informes en las que se puede hacer clic (los enl
 páginas omitidas se descartan); los textos más allá de Latin-1, como el polaco, el checo,
 el turco, el griego o el cirílico, se escriben con un subconjunto incrustado de la fuente
 Ubuntu, de modo que se pueden buscar y copiar, si se desea escalado a un formato de papel con margen (opciones de exportación
-`paper` y `margin`, p. ej. un proyecto A3 en A4; los comentarios se leen de vuelta en su lugar), **DXF** y **DWG**
+`paper` y `margin`, p. ej. un proyecto A3 en A4; los comentarios se leen de vuelta en su lugar), si se desea de solo lectura
+(`read_only`: los lectores rechazan cambios y comentarios, una regla y no un cerrojo) o con una contraseña para abrirlo
+(`password`: cifrado con AES-256; un perfil de exportación guardado nunca la conserva), **DXF** y **DWG**
 (AutoCAD 2004 en milímetros, el mismo dibujo: capas por tipo, tipos de línea continua y
 discontinua, el estilo de texto `OEC` en Arial) por página o todas las páginas una junto a otra, o como
 hojas (opción de exportación *Sheets*, `sheets`): una presentación del espacio papel por
 página, con el nombre de la página y su formato de papel, en un DXF o DWG de AutoCAD 2004,
 o las páginas elegidas como un archivo cada una en un archivo ZIP (`dxf_zip`, `dwg_zip`), con el
 nombre de la página, a petición en una carpeta por identificador de estructura del árbol de
-páginas (`folders`);
+páginas (`folders`) o con nombres propios
+(`file_name`, en cada archivo de páginas: los marcadores de los cajetines, `/` entre carpetas, p. ej.
+`{page.function}/{page.name} {page.description}`);
 cada símbolo es una referencia de bloque con su designación de dispositivo, su texto de
 función y sus designaciones de conexión como atributos (opción de exportación *Explode*,
-`explode`: líneas y textos sueltos en su lugar), SVG por página (`svg_zip`: las páginas elegidas como un archivo cada una en un archivo ZIP), páginas como imágenes (**PNG**, **JPG**, **BMP**, **GIF** o **TIFF**: `png`, `jpg`, `bmp`, `gif`, `tiff` una página, `png_zip` un archivo por página con su nombre, del tipo de archivo `type`; de 100 a
+`explode`: líneas y textos sueltos en su lugar), SVG o PDF por página (`svg_zip`, `pdf_zip`: las páginas elegidas como un archivo cada una en un archivo ZIP), páginas como imágenes (**PNG**, **JPG**, **BMP**, **GIF** o **TIFF**: `png`, `jpg`, `bmp`, `gif`, `tiff` una página, `png_zip` un archivo por página con su nombre, del tipo de archivo `type`; de 100 a
 10000 píxeles de ancho, en color, gris o blanco y negro; `depth`: 24 bits color, 8 bits gris o 1 bit, `quality` de un JPG), las páginas como dibujo de **Visio** (`vsdx`, una página del dibujo por página, cada símbolo un grupo con el nombre de su equipo, los repetidos colocados desde un patrón común; `explode`: formas sueltas; *Archivo › Importación* lee dibujos `.vsdx` y `.vdx` con sus patrones (plantillas) como páginas de esquema, `visio`), HTML imprimible, lista de hilos para producción (CSV con números de hilo,
 extremos, color, sección, longitud tendida, longitud de pelado y terminación de
 ambos extremos (puntera según DIN 46228-4, puntera doble, terminal de anillo, de
@@ -217,6 +221,23 @@ openecraft-cli -p plant.oec export --format kicad_symbols --path plant.kicad_sym
 openecraft-cli -p plant.oec integration_export --connector freecad --path plant.FCMacro
 openecraft-cli -p plant.oec integration_import --connector freecad --path plant.FCStd --apply
 ```
+
+## Propiedades de un archivo IFC
+
+Los conjuntos de propiedades de un archivo IFC (`.ifc`, IFC2x3 a IFC4.3), por ejemplo un modelo de edificio de
+otra disciplina, se leen en los dispositivos del proyecto abierto: *Archivo › Importación › Importar en el proyecto abierto*, en la línea de
+comandos y por MCP `import_into --merger ifc_properties`. La vista previa de la importación muestra primero cada
+cambio; se aplica como un solo paso que se puede deshacer.
+
+- **Qué dispositivo:** un elemento se encuentra por su GlobalId, el de una exportación de OpenECraft o el que
+  conservó una importación anterior, de modo que se vuelve a encontrar un dispositivo renombrado. Solo un ID desconocido se asocia por el
+  identificador o el nombre del elemento (o por la propiedad que nombra el parámetro `tag`), y entonces se conserva su ID. No se crea ningún dispositivo:
+  un elemento con un identificador que el proyecto no tiene se enumera; los demás solo se cuentan.
+- **Qué propiedad:** una del archivo rellena la propiedad del mismo nombre definida en el proyecto. El
+  parámetro `map` asigna otras: `Pset_Motor.Efficiency=user.class`, varias separadas por punto y coma.
+- **Valores:** los valores simples del elemento y de su tipo, con sus unidades. Un número cuya unidad no indica el
+  archivo, o que no es una unidad SI, y un valor que la propiedad no acepta se enumeran y no se toman. No se leen listas,
+  tablas ni conjuntos de cantidades, tampoco geometría, espacios ni recorridos de cables.
 
 ## Proyectos de Elektroplanung
 

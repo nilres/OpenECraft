@@ -331,6 +331,9 @@ pub fn put_scheme(prj: &mut Project, mut scheme: ImportScheme) -> Result<(), Str
 /// shadows.
 pub fn remove_scheme(prj: &mut Project, name: &str) -> Result<bool, String> {
     prj.refuse_shadowed("import_scheme", name)?;
+    if prj.scheme_bundles.import == prj.library_id("import_scheme", name) {
+        prj.scheme_bundles.import.clear();
+    }
     let before = prj.integration.import_schemes.len();
     prj.integration.import_schemes.retain(|s| s.name != name);
     prj.drop_general_pin("import_scheme", name);
@@ -357,6 +360,9 @@ pub fn put_profile(prj: &mut Project, mut profile: ExportProfile) -> Result<(), 
     }
     if profile.exporter.trim().is_empty() {
         return Err(openecraft_i18n::tr("An export profile needs an export").to_string());
+    }
+    if profile.options.contains_key("password") {
+        return Err(openecraft_i18n::tr("An export profile cannot keep a password: everyone who opens the project could read it").to_string());
     }
     if let Some(c) = &profile.charset {
         if !c.extra.contains(c.replacement) {
