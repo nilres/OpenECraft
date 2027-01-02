@@ -80,6 +80,13 @@ unit. The bill of materials, the tables, a report definition of your own and the
 `cable.alternative_cross_section`. The cable in short comes from its data: `cable.size` (`4x1.5 mm²`), `cable.type_size` with the type before it unless the type names the size already, and `cable.size_length` and
 `cable.type_size_length` with the length in the unit of cable lengths. Without cores or a cross-section the size stays empty.
 
+**Reassign cores** in the context menu of a cable in the cable navigator puts its connections on
+cores that fit: a protective conductor on a protective core, a shield on a shield, and a connection
+whose wire or potential states a cross-section, or whose wire states a colour, only on a core that
+states it too. A core without a cross-section is no answer to a connection that asks for one.
+Connections that fit stay; *Reassign all cores* takes them anew in the order of the drawing. What no
+core fits stays where it is and is named. Spare cores are left free.
+
 ## Connection and cable definitions
 
 Cable core labels keep clear of the definition line and their wire automatically.

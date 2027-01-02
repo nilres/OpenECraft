@@ -248,6 +248,8 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("generate_lines", json!({ "connections": bare }));
     c.step("delete_cable", json!({ "cable": "-W5" }));
     c.step("cable_length_unit", json!({ "unit": "ft" }));
+    c.step("assign_core", json!({ "cable": "-W1", "core": "BK" }));
+    c.step("reassign_cores", json!({ "cable": "-W1" }));
     c.covers(CTX_COMMANDS);
 }
 

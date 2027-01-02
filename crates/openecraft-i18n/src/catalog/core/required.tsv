@@ -397,6 +397,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Potentialausgleichsl
 Bonding conductor {} – {} has no cross-section	Potentialausgleichsleiter {} – {} hat keinen Querschnitt	Le conducteur d'équipotentialité {} – {} n'a pas de section	El conductor equipotencial {} – {} no tiene sección
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Potentialausgleichsleiter {} – {} hat {} mm², mindestens {} mm² sind erforderlich	Le conducteur d'équipotentialité {} – {} a {} mm², au moins {} mm² sont requis	El conductor equipotencial {} – {} tiene {} mm², se requieren al menos {} mm²
 Bonding {}	Potentialausgleich {}	Liaison équipotentielle {}	Conexión equipotencial {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Lesezeichen nach dem Seitenbaum (structure, Standard) oder in einer Gruppe je Seitentyp (page_type)	Signets selon l'arborescence des pages (structure, par défaut) ou dans un groupe par type de page (page_type)	Marcadores según el árbol de páginas (structure, predeterminado) o en un grupo por tipo de página (page_type)
 Both ends	Beide Enden	Les deux extrémités	Ambos extremos
 Both sides have commits of their own, and without the merge driver git would merge the files line by line: set up the repository first, then pull	Beide Seiten haben eigene Commits, und ohne den Merge-Treiber würde git die Dateien Zeile für Zeile zusammenführen: Richten Sie zuerst das Repository ein, dann machen Sie den Pull	Les deux côtés ont leurs propres commits, et sans le pilote de fusion git fusionnerait les fichiers ligne par ligne : configurez d'abord le dépôt, puis faites le pull	Ambos lados tienen commits propios y, sin el controlador de fusión, git fusionaría los archivos línea por línea: configure primero el repositorio y después haga pull
 Bounce time	Prellzeit	Temps de rebond	Tiempo de rebote
@@ -1080,6 +1081,7 @@ Fan 1-phase	Lüfter 1-phasig	Ventilateur monophasé	Ventilador monofásico
 Fan 3-phase	Lüfter 3-phasig	Ventilateur triphasé	Ventilador trifásico
 Fan 3-phase, 6 terminals	Lüfter 3-phasig, 6 Anschlüsse	Ventilateur triphasé, 6 bornes	Ventilador trifásico, 6 bornes
 Fan\n5.5 kW	Lüfter\n5,5 kW	Ventilateur\n5,5 kW	Ventilador\n5,5 kW
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Schnelle Webanzeige: Ein Leseprogramm zeigt die Seiten eines PDF auf einem Webserver, ohne zuerst die ganze Datei zu laden	Affichage web rapide : un lecteur montre les pages d'un PDF sur un serveur web sans charger d'abord tout le fichier	Vista rápida en la web: un lector muestra las páginas de un PDF en un servidor web sin cargar antes todo el archivo
 Faulty part properties	Fehlerhafte Artikeleigenschaften	Propriétés d'article erronées	Propiedades de artículo erróneas
 Feed-through	Durchgang	Traversée	Paso
 Feeder 1	Abgang 1	Départ 1	Salida 1
@@ -4083,6 +4085,7 @@ Unknown kind of furniture: {}	Unbekannte Art von Möbelstück: {}	Type de meuble
 Unknown letter-code class: {}	Unbekannte Kennbuchstabenklasse: {}	Classe des codes lettres inconnue : {}	Clase del código de letras desconocida: {}
 Unknown mounting point: {}	Unbekannter Montagepunkt: {}	Point de montage inconnu : {}	Punto de montaje desconocido: {}
 Unknown object: {}	Unbekanntes Objekt: {}	Objet inconnu : {}	Objeto desconocido: {}
+Unknown order of the bookmarks: {}	Unbekannte Anordnung der Lesezeichen: {}	Ordre des signets inconnu : {}	Orden de marcadores desconocido: {}
 Unknown output mode {}, use colour, grey or bw	Unbekannter Ausgabemodus {}, verwenden Sie colour, grey oder bw	Mode de sortie {} inconnu, utilisez colour, grey ou bw	Modo de salida {} desconocido, use colour, grey o bw
 Unknown override level: {}	Unbekannte Ebene für Werte: {}	Niveau de valeur inconnu : {}	Nivel de valores desconocido: {}
 Unknown paper format {}	Unbekanntes Papierformat {}	Format de papier inconnu {}	Formato de papel desconocido {}
@@ -4099,6 +4102,7 @@ Unknown type {}	Unbekannter Typ {}	Type inconnu {}	Tipo desconocido {}
 Unknown unit group: {}	Unbekannte Einheitengruppe: {}	Groupe d'unités inconnu : {}	Grupo de unidades desconocido: {}
 Unknown use of a room: {}	Unbekannte Nutzung eines Raums: {}	Usage de salle inconnu : {}	Uso de sala desconocido: {}
 Unknown variable {}	Unbekannte Variable {}	Variable inconnue {}	Variable desconocida {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Unbekannter Zoom {}: keep, page oder 10 bis 1600 Prozent	Zoom inconnu {} : keep, page ou 10 à 1600 pour cent	Zoom desconocido {}: keep, page o de 10 a 1600 por ciento
 Unlock page {}	Seite {} entsperren	Déverrouiller la page {}	Desbloquear la página {}
 Unsupported PDF filter {}	Nicht unterstützter PDF-Filter {}	Filtre PDF non pris en charge {}	Filtro PDF no compatible {}
 Unterminated symbol record	Unvollständiger Symboldatensatz	Enregistrement de symbole inachevé	Registro de símbolo sin terminar
@@ -4181,6 +4185,7 @@ Wearing part	Verschleißteil	Pièce d'usure	Pieza de desgaste
 Weld stud	Schweißbolzen	Goujon soudé	Espárrago soldado
 Weld studs	Schweißbolzen	Goujons soudés	Espárragos soldados
 Wetted material	Werkstoff medienberührt	Matériau en contact avec le fluide	Material en contacto con el medio
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	Was ein Link auf eine Stelle einer Seite zeigt: keep (der Zoom des Betrachters, Standard), page (die ganze Seite) oder ein Prozentwert der Zeichnungsgröße, z. B. 200	Ce que montre un lien vers un endroit d'une page : keep (le zoom de la visionneuse, par défaut), page (la page entière) ou un pourcentage de la taille du dessin, p. ex. 200	Lo que muestra un enlace a un lugar de una página: keep (el zoom del visor, predeterminado), page (la página entera) o un porcentaje del tamaño del dibujo, p. ej. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Was Schmutz auf dem Glas vom Tageslicht übrig lässt, liegt über 0 und bei höchstens 1	Ce que la salissure laisse de la lumière du jour sur le vitrage est supérieur à 0 et d'au plus 1	Lo que la suciedad deja de la luz diurna en el vidrio es superior a 0 y como máximo 1
 What programs may change of the check settings is set by a person: in the check settings of the editor	Was Programme an den Prüfeinstellungen ändern dürfen, legt eine Person fest: in den Prüfeinstellungen des Editors	Ce que les programmes peuvent modifier dans les réglages de vérification est fixé par une personne : dans les réglages de vérification de l'éditeur	Lo que los programas pueden cambiar en los ajustes de comprobación lo fija una persona: en los ajustes de comprobación del editor
 What the floor plan sheets draw beside their rooms, such as legends and notes	Was die Grundrissblätter neben ihren Räumen zeichnen, etwa Legenden und Hinweise	Ce que les feuilles de plan dessinent à côté de leurs salles, par exemple légendes et remarques	Lo que las hojas de plano dibujan junto a sus salas, como leyendas y notas
