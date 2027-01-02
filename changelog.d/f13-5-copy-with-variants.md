@@ -1,0 +1,1 @@
+- **Copy a part with its variants:** in the parts management, *Copy* of a part with variants asks for the number of the copy and which variants are copied along; they belong to the copy. The copy keeps no ERP and PDM number and no link to the data portal. Command: `copy_project_part`.

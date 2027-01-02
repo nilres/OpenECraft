@@ -172,7 +172,10 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   seinen eigenen. Preise werden nie umgerechnet: Ein Artikel ohne Preis in der gewählten Währung
   zeigt `?`, ebenso die Summen, zu denen er gehört. CSV-Spalte `Prices` (ein JSON-Objekt nach
   Währung). Auf der Kommandozeile / MCP setzt `set_part_data` die Texte, die Preise und die
-  Variantenregel eines Projektartikels.
+  Variantenregel eines Projektartikels, `paste_part_data` überträgt gewählte Bereiche eines Artikels auf
+  viele andere, und `compare_parts` stellt Artikel nebeneinander. In der Artikelverwaltung tun
+  *Daten übertragen…* und *Artikel vergleichen* dasselbe mit den im Baum angehakten Artikeln. *Kopieren* fragt, welche
+  Varianten des Artikels mitkopiert werden (`copy_project_part`).
 - **Typisierte Montagedaten** je Artikel (Registerkarte *Montage*): Abstände (oben, unten,
   links, rechts, vorne, EMV, Serviceraum), Befestigungsbohrungen mit Gewinde, Tür-, Front- und
   Flächenausschnitte (mehrere je Artikel, jeder rund oder rechteckig mit seiner Mitte ab
@@ -321,7 +324,8 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
   Projektartikel entfernen.
 - Dialog **Artikelauswahl** mit *Gerätewahl* (nur Artikel, die die Hauptfunktion des
   Betriebsmittels bereitstellen); mehrere Artikel je Betriebsmittel mit Menge (Schütz +
-  Hilfsschalterblock).
+  Hilfsschalterblock). *Artikel vergleichen* stellt die in seinem Baum angehakten Artikel
+  nebeneinander; der dort gewählte geht an das Betriebsmittel.
 - **Artikel ersetzen:** *Artikelauswahl…* im Kontextmenü eines Betriebsmittels ersetzt
   seinen Hauptartikel, *Artikel ersetzen…* neben einem Artikel im Register Artikel der
   Eigenschaften diesen Artikel; eine Liste im Dialog wechselt zwischen Ersetzen und
@@ -382,6 +386,15 @@ genannt; ein Kabel nach Metern ohne Länge zählt als `?`. Artikelnummern, die s
 Groß- und Kleinschreibung oder Leerzeichen unterscheiden, nennen einander. Befehl:
 `list_bill_of_materials`.
 
+*Gruppieren nach* in diesem Bereich macht aus der Liste einen Baum: Wählen Sie Hersteller,
+Produktgruppe, Struktur oder Ort, mit *Dann nach…* weitere Ebenen (Ort, dann Hersteller) oder mit
+*➕ Eigenschaft* eine beliebige Eigenschaft des Artikels oder des Betriebsmittels, auch eigene.
+Jede Gruppe zeigt die Anzahl ihrer Zeilen und klappt mit einem Klick zu. Ein Artikel, den mehrere
+Gruppen brauchen, steht in jeder mit der dort verwendeten Menge; zusammen ergeben sie die
+Gesamtmenge. *Kein Wert* enthält, was keinen hat, etwa Kabel und Verdrahtungsmaterial, wenn die
+Betriebsmittel den Wert geben. Die Gruppierung bleibt für Sie erhalten, nicht im Projekt. Im
+Befehl nennt `group_by` die Ebenen: `location,manufacturer` oder `part.supplier`.
+
 *Positionsnummern* in diesem Bereich gibt jedem Artikel eine Nummer, die bleibt, wenn Artikel
 hinzukommen oder wegfallen: mit Start, Schrittweite, Reihenfolge und einer Zählung, die je
 Hersteller oder Produktgruppe neu beginnt. Solange es Nummern gibt, ist *Vergebene Nummern
@@ -392,10 +405,36 @@ Report zeigt die Nummern als Position. Ein Artikel ohne Nummer hat dort keine Po
 Prüfung `bill_numbers` nennt ihn, ebenso eine an mehrere Artikel vergebene Nummer. Befehle:
 `number_bill_of_materials`, `set_bill_position`, `remove_bill_positions`.
 
+*CSV exportieren…* und *Excel exportieren…* in diesem Bereich schreiben die Mengen als Tabelle zum
+Bearbeiten: eine Zeile je Artikel jedes Betriebsmittels mit einer ID, die ihn wiederfindet.
+*CSV / Excel importieren…* liest die bearbeitete Tabelle und zeigt zuerst, was sie ändern würde;
+Zeilen, die nicht übernommen werden können, werden mit dem Grund gelistet. Was übernommen wird, ist
+ein Rückgängig-Schritt. Zurückgelesen werden die Spalten `quantity` und `position`, und die
+Positionsnummer gilt für den Artikel in allen seinen Zeilen. Spalten dürfen verschoben oder ergänzt
+werden; eine fehlende Zeile und eine leere Position ändern nichts. Zeilen mit `no` unter `editable`
+zählt das Programm, etwa Kabel, Gehäuse und Verdrahtung. Exporte: `bill_quantities_csv`,
+`bill_quantities_xlsx`; Befehl: `import_bill_quantities`.
+
 *Artikel ohne Betriebsmittel* in diesem Bereich zeigt statt der Stückliste die Artikel des
 Projekts, die kein Betriebsmittel, kein Kabel, kein Kabelbaum, kein geplantes Betriebsmittel und
 nichts im Schaltschrankaufbau verwendet. An seiner Nummer auf eine Schaltplanseite gezogen wird
 ein Artikel dort zum Betriebsmittel. Befehle: `list_parts_without_device`, `place_part`.
+
+**Überwachte Artikel** (Register *Betriebsmittel*, ein Bereich): die Artikel, die das Projekt verwenden soll, eingetragen
+bevor oder während der Schaltplan entsteht, jeder mit erlaubter Anzahl, Anlagenteil und Beschreibung. Ein Artikel kann
+mehrere Einträge haben; ihre Anzahlen werden addiert. Der Bereich zeigt, wie viele verwendet und wie viele übrig sind,
+gezählt wie in der Stückliste, und listet verwendete Artikel, die nicht auf der Liste stehen. Die Prüfung
+`monitored_parts` warnt bei einem Artikel, der öfter als erlaubt verwendet wird, und weist auf das hin, was noch zu
+verwenden ist. Die Liste ändert weder Betriebsmittel noch Stückliste.
+*Betriebsmittel platzieren* bei einem Eintrag hängt den Artikel an den Mauszeiger: der nächste Klick auf eine Seite
+platziert ein Betriebsmittel mit ihm. Ein verwendeter Artikel, der nicht auf der Liste steht, lässt sich auch auf eine
+Seite ziehen. *CSV / Excel importieren* liest Einträge aus einer CSV-Datei oder einer Excel-Arbeitsmappe mit den Spalten
+`Part`, `Allowed`, `Section` und `Description`, zusätzlich zur Liste oder an ihrer Stelle; der Export schreibt sie mit den
+verwendeten und übrigen Mengen. Eine Zeile, die sich nicht lesen lässt, weist die Datei zurück.
+*Nach Produktgruppe* listet die Artikel, auch die verwendeten außerhalb der Liste, nach Hauptgruppe und Produktgruppe in der
+Reihenfolge ihrer Artikelnummern; sonst stehen sie in der Reihenfolge ihrer Eingabe.
+Befehle: `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part`; der Kommandozeile
+`import_monitored_parts`; Exporte `monitored_parts_csv` und `monitored_parts_xlsx`.
 
 ## Import und Export
 

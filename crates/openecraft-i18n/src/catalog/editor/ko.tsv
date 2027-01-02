@@ -86,6 +86,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	하나의 프로젝트 파일 대신 페이지, 장치 및 부품마다 작은 파일이 하나 있는 폴더, git과 같은 버전 관리용
 A format that gives true for the objects listed; empty: all of them	나열한 객체에 대해 참이 되는 형식. 비어 있음: 모두
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	문 뒤에서 경첩으로 회전하는 프레임: 3D 보기에서 캐비닛(또는 표시된 면)을 클릭하여 넣은 다음 그립을 끌어 이동하십시오
+A function drawn in {} shows its cross references to {}	{}(으)로 그려진 기능이 {}(으)로의 상호 참조를 표시합니다
 A further view of the model beside the others, at the same scale	다른 뷰 옆에 같은 축척으로 모델의 뷰 하나 더
 A grid size the page keeps as its own; (your grid size): the page uses yours	페이지가 자체적으로 유지하는 그리드 크기. (사용자 그리드 크기): 페이지는 사용자의 크기를 사용합니다
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	모든 페이지에 걸친 큰 텍스트(예: 개정 준비 중 '초안'). 자리 표시자 사용 가능, 비어 있음 = 없음.
@@ -152,7 +153,9 @@ Active: a filter that is not active stays in the form and keeps every row	활성
 Actuators on the door	도어의 조작부
 Add I/O point texts	I/O 포인트 텍스트 추가
 Add a command	명령 추가
+Add a fixing here	여기에 고정 추가
 Add a level	수준 추가
+Add a protection	보호 추가
 Add a spare terminal	예비 단자 추가
 Add a standard	표준 추가
 Add a target language to translate the project texts.	프로젝트 텍스트를 번역하려면 대상 언어를 추가하세요.
@@ -200,6 +203,7 @@ Adds the mounting planes, the area of the mounting plate and the settings of ite
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	매크로의 계획된 장치를 세그먼트에 추가합니다. 세그먼트에 이미 있는 식별자는 생략됩니다
 Adds the project files and archives of a folder and its subfolders	폴더 및 하위 폴더의 프로젝트 파일과 아카이브를 추가합니다
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	이 컴퓨터나 다른 컴퓨터에서 내보낸 파일의 작업 공간을 추가합니다. 사용 중인 이름에는 번호가 붙습니다
+Adds to the selection everything of the same type in the smallest structure box, region or device box around it	선택 주위의 가장 작은 구조 박스, 영역 또는 장치 박스 안의 같은 유형을 모두 선택에 추가합니다
 Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …	페이지에서 같은 유형의 항목을 모두 선택에 추가합니다: 같은 심볼, 전선, 텍스트, 도형 …
 Adds up the prices per currency in the total row below the last row of the report	보고서 마지막 행 아래의 합계 행에 통화별로 가격을 합산합니다
 Adds user defined properties, function definitions and schemes of a property library file	속성 라이브러리 파일의 사용자 정의 속성, 기능 정의 및 스키마를 추가합니다
@@ -340,6 +344,7 @@ Automatic (from the potential definition)	자동(전위 정의에서)
 Automatic ({})	자동({})
 Automatic accessories	자동 부속품
 Automatic configuration	자동 구성
+Automatic page names	자동 페이지 이름
 Automatic placement	자동 배치
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	자동: 도면이 결정; 안 함: 상호 참조 없음; 항상: 같은 장치의 옆 기능이 표시하는 것도
 Automatic: {}	자동: {}
@@ -408,6 +413,8 @@ Bus system	버스 시스템
 Bus systems	버스 시스템
 Bus topology	버스 토폴로지
 Busbar systems in the duct and rail totals	덕트 및 레일 합계에 부스바 시스템 포함
+By description	설명순
+By identifier	식별자순
 By macro	매크로별
 By page	페이지별
 By placement: the end placed first	배치 기준: 먼저 배치된 끝
@@ -519,7 +526,6 @@ Circuits of a generic manifold	일반 분배기의 회로 수
 Circuits of the schematic	회로도의 회로
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	피뢰 시스템 등급: 인하 도선 간격, 평지붕 메시 및 보호각
 Class {}	등급 {}
-Classification	분류
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor 및 기타 에이전트는 Model Context Protocol을 통해 편집기에 열린 프로젝트를 사용할 수 있습니다. 토큰이 있는 이 컴퓨터의 프로그램만 접근할 수 있습니다.
 Clear	지우기
 Clear the search	검색 지우기
@@ -821,6 +827,7 @@ Delete template	템플릿 삭제
 Delete the group	그룹 삭제
 Delete the layer; its items move to the default layer	레이어 삭제. 레이어의 항목은 기본 레이어로 이동합니다
 Delete the property and all its values	속성 및 모든 값 삭제
+Delete the segment	세그먼트 삭제
 Delete the symbol {}?	심볼 {}을(를) 삭제하시겠습니까?
 Delete this view	이 보기 삭제
 Delete this workspace	이 작업 공간 삭제
@@ -860,6 +867,7 @@ Device numbering	장치 번호 지정
 Device numbering…	장치 번호 지정…
 Device properties	장치 속성
 Device selection	장치 선택
+Device tags ({} of {} change)	장치 태그 ({} / {} 변경)
 Device tags, separated by commas	쉼표로 구분된 장치 태그
 Device {} exists: {} joins it with its functions, parts and places.	장치 {}이(가) 있습니다: {}이(가) 기능, 부품 및 위치와 함께 결합됩니다.
 Device, terminal, wire and cable markers for marking software	마킹 소프트웨어용 장치, 단자, 전선 및 케이블 마커
@@ -872,6 +880,8 @@ Devices go back to the devices to place	장치는 배치할 장치로 돌아갑�
 Devices in the box: {}	박스 내 장치: {}
 Devices of a channel	채널의 장치
 Devices placed on the page get its structure; their tags are shown without it.	페이지에 배치된 장치는 페이지의 구조를 상속하며, 태그는 구조 없이 표시됩니다.
+Devices placed: {}	배치한 장치: {}
+Devices placed: {}, no room here for {}	배치한 장치: {}, 여기에는 {}개를 놓을 자리가 없습니다
 Devices to place	배치할 장치
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	주 기능이 박스 안에 있는 장치는 여기에서 설정한 식별자를 가집니다. 비어 있는 측면은 페이지 또는 바깥 박스에서 상속됩니다.
 Devices, connections and terminals: filter, fill, find and replace, CSV	장치, 연결 및 단자: 필터, 채우기, 찾기 및 바꾸기, CSV
@@ -941,6 +951,7 @@ Dot	점
 Double door	양문형
 Double-click	두 번 클릭
 Double-click on a device, a cable or a wire	장치, 케이블 또는 전선 더블클릭
+Double-click to change the value	두 번 클릭하여 값 변경
 Down conductors	인하 도선
 Download into database	데이터베이스로 다운로드
 Download project	프로젝트 다운로드
@@ -1029,6 +1040,7 @@ Eaves	처마
 Edge length of the routing grid: smaller is finer and slower	배선 경로 그리드의 모서리 길이: 작을수록 정밀하지만 느려짐
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	정면에서 본 도어 힌지 쪽 가장자리: 3D 보기는 그곳에서 도어를 열고 도어 배선은 그곳을 지나갑니다
 Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	회전 프레임의 힌지가 있는 가장자리, 정면에서 볼 때: 전선이 거기에서 외함으로 넘어갑니다
+Edit harness	하네스 편집
 Edit in table	표에서 편집
 Edit in table…	표에서 편집…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	편집 모드: 배치도에서 건물을 제자리로 드래그하고 회전합니다. 방을 클릭해도 더 이상 열리지 않습니다
@@ -1113,6 +1125,10 @@ Export library…	라이브러리 내보내기…
 Export macros (JSON)…	매크로 내보내기(JSON)…
 Export marking (CSV)…	마킹 내보내기(CSV)…
 Export marking (Excel)…	마킹 내보내기(Excel)…
+Export profile	내보내기 프로필
+Export profile {} deleted	내보내기 프로필 {}을(를) 삭제했습니다
+Export profile {} saved	내보내기 프로필 {}을(를) 저장했습니다
+Export profile {} saved, without the password	내보내기 프로필 {}을(를) 암호 없이 저장했습니다
 Export settings…	설정 내보내기…
 Export symbol table (CSV)…	심볼 테이블 내보내기(CSV)…
 Export the messages as CSV	메시지를 CSV로 내보내기
@@ -1149,6 +1165,7 @@ Fill:	채움:
 Filled	채움
 Filled arrow	채운 화살표
 Filter by kind, key or standard	종류, 키 또는 표준으로 필터
+Filter fails	필터 오류
 Filter…	필터…
 Find	찾기
 Find a command	명령 찾기
@@ -1176,6 +1193,8 @@ Fit page	페이지 맞춤
 Fits {}	{}에 호환
 Fitted	장착됨
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	가로세로 비율을 유지하며 사각형에 맞춤(PNG, JPEG)
+Fixing {} added	고정 {} 추가됨
+Fixings	고정구
 Float	분리
 Floor	바닥
 Floor plan with {} walls	벽 {}개의 평면도
@@ -1227,6 +1246,7 @@ From the function definition	기능 정의에서
 From the left end	왼쪽 끝에서
 From the light the surfaces of the room reflect to the eyes	방의 표면이 눈으로 반사하는 빛으로부터
 From the part data	부품 데이터에서
+From the point clicked to where it goes, to the right and down	클릭한 점에서 배치 위치까지, 오른쪽과 아래쪽
 From the standard {}: copy it to change it	표준 {}에서: 변경하려면 복사하십시오
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	시작점에서 출구까지, 건물 평면도 기준. 조명 보기에서 끌어 이동하고, 경로를 더블 클릭하면 점이 추가됩니다
 From the top left corner of the drawing area	도면 영역의 왼쪽 위 모서리부터
@@ -1304,8 +1324,10 @@ Half down	절반 내림
 Hand off as a job	작업으로 인계
 Handed off as job {}	작업 {}(으)로 인계했습니다
 Handle	기준점
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	배치하는 항목의 기준점, 오프셋, 가운데 맞춤, 반복 및 길이. 미리보기는 클릭의 결과를 보여 줍니다.
 Handle: {} · {}: next handle	기준점: {} · {}: 다음 기준점
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Portal 및 기타 PLC 도구용 하드웨어 구성 및 PLC 태그
+Harness navigator	하네스 탐색기
 Harness {} cannot be told from another one by its tag: rename it	하네스 {}은(는) 태그로 다른 하네스와 구별할 수 없습니다. 이름을 바꾸세요
 Harness {} has blanks around its tag: remove them	하네스 {}의 태그 앞뒤에 공백이 있습니다. 공백을 제거하세요
 Head (CPU / coupler)	헤드(CPU / 커플러)
@@ -1329,6 +1351,7 @@ Heights above floor (IEC 60204-1)	바닥으로부터의 높이(IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	클릭, 이동 또는 스크롤하는 동안 누릅니다. macOS에서 Ctrl은 Cmd입니다.
 Help	도움말
 Hide PV modules	태양광 모듈 숨기기
+Hide harnesses	하네스 숨기기
 Hide pane to edge	창을 가장자리에 숨기기
 Hide the Discord button (shown again in Settings › Appearance)	Discord 버튼 숨기기 (설정 › 모양에서 다시 표시)
 Hide the details, the buttons and the note	세부 정보, 버튼 및 메모 숨기기
@@ -1347,6 +1370,7 @@ Holders on the walls	벽의 지지대
 Holding tabs	고정 탭
 Holds the time of the simulation; devices can still be operated	시뮬레이션 시간을 정지합니다. 장치는 계속 조작할 수 있습니다
 Hole to sheet edge	구멍과 판금 가장자리 간 거리
+Holes and cutouts by machine	구멍과 컷아웃를 기계로
 Holes without a tool of their size	크기에 맞는 공구가 없는 구멍
 Home	홈
 Hook distance	후크 간격
@@ -1430,11 +1454,13 @@ In emergency operation	비상 운전 시
 In every section counting starts again after the section number (2.3.1).	각 구역에서는 구역 번호 뒤에서 번호가 다시 시작됩니다 (2.3.1).
 In half of the hours	시간의 절반에서
 In one file with placeholders	자리 표시자가 있는 하나의 파일로
+In parentheses	괄호 안에
 In review	검토 중
 In strip order; PE and other non-numeric terminals keep their designation	단자대 순서대로. PE 및 기타 숫자가 아닌 단자는 명칭을 유지합니다
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	브라우저에서는 웹 페이지의 요청을 허용하는 서비스만 작동합니다(Anthropic은 허용, Ollama는 OLLAMA_ORIGINS 설정 필요).
 In the filtered rows	필터링된 행에서
 In the middle of the first wire	첫 번째 전선의 가운데에
+In the middle of the free space: between its neighbours, else on its rail or face	빈 공간의 가운데: 이웃 사이, 없으면 레일 또는 면 위
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	앞쪽 또는 오른쪽 지붕면 가운데, 평지붕에서는 앞쪽으로 기울임; 제자리로 옮기세요
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	페이지 편집기, 심볼 편집기, 평면도, 필드 보기에 표시되며 인쇄되거나 내보내지지 않습니다
 In the project	프로젝트 내
@@ -1449,6 +1475,7 @@ Input bytes	입력 바이트
 Input of the PLC	PLC의 입력
 Inputs	입력
 Insert	삽입
+Insert 1 page	1페이지 삽입
 Insert a group of items (anchored items go to their place, the others where you click)	항목 그룹 삽입(앵커가 있는 항목은 제자리에, 나머지는 클릭한 위치에)
 Insert as report page	보고서 페이지로 삽입
 Insert center	삽입 센터
@@ -1458,6 +1485,8 @@ Insert mounting layout page	장착 레이아웃 페이지 삽입
 Insert page	페이지 삽입
 Insert placeholder…	자리 표시자 삽입…
 Insert with	삽입 방식
+Insert {} pages	{}페이지 삽입
+Inserted as	삽입 이름
 Inserted {}	{}에 삽입됨
 Inside temperature	내부 온도
 Inside without cooling	냉각 없는 내부
@@ -1500,6 +1529,7 @@ Its pages replace the pages taken out	해당 페이지가 반출된 페이지를
 Its wires take their values from the potential or the project default again	해당 전선은 다시 전위 또는 프로젝트 기본값에서 값을 받습니다
 Join collinear wires	동일 선상의 전선 결합
 Join identifiers that get the same text	같은 텍스트가 되는 식별자 합치기
+Join the segments here	여기서 세그먼트 연결
 Joins the identifier that exists	기존 식별자와 합쳐집니다
 Joins wire pieces in a line where nothing else connects (current page)	다른 연결이 없는 곳에서 일직선상의 전선 조각을 결합합니다(현재 페이지)
 Jumper {}	점퍼 {}
@@ -1507,6 +1537,7 @@ Jumps over the other:	다른 전선을 넘음:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	정션 박스, 고정 기기용 연결 박스 및 연기 감지기
 K, Q, MM …	K, Q, MM …
 Keep	유지
+Keep a wire out of it	전선이 지나지 않게 함
 Keep connections	연결 유지
 Keep its content	내용 유지
 Keep on this page	이 페이지에 유지
@@ -1519,6 +1550,7 @@ Keep the values	값 유지
 Keep this route when recalculating, as long as it is still possible	다시 계산할 때 가능한 한 이 경로를 유지
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	페이지를 그대로 유지합니다: 상호 참조와 탐색기에서의 이동은 대상을 두 번째 페이지에서 엽니다
 Keeps the rows that do not match the filter	필터와 일치하지 않는 행을 표시합니다
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	이 이름으로 설정을 저장하고 같은 이름의 프로필 설정을 대체합니다. 암호는 저장되지 않습니다
 Kept changes	보관된 변경 내용
 Kept in the settings file of the user and used by every project.	사용자의 설정 파일에 저장되며 모든 프로젝트에서 사용됩니다.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	사용자의 설정 파일에 저장됩니다. 프로젝트는 자체 실행 취소 단계 수를 설정할 수 있습니다. 이름과 최근 프로젝트는 이 컴퓨터의 설정입니다.
@@ -1561,7 +1593,9 @@ Layout checks	레이아웃 검사
 Layout properties	레이아웃 속성
 Layout space	레이아웃 공간
 Layout spaces	레이아웃 공간
+Lead a wire through it	전선 통과
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	여기의 점을 지나도록 경로를 지정: 끌어서 굽힘 반경을 유지하고 모든 것을 피해 전선, 케이블 또는 튜브를 다시 배선하십시오
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	3D 보기에서 설계된 하네스의 묶음을 표시하지 않음: 세그먼트, 보호 및 고정
 Leave out the ceilings of the rooms and the roofs in the 3D view	3D 보기에서 방의 천장과 지붕 생략
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	3D 보기에서 모든 케이블 덕트의 덮개를 생략합니다: 안의 전선이 보입니다
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D 보기에서 태양광 어레이의 모듈을 숨깁니다: 레일, 지붕 후크, 가대, 접지 및 케이블이 보입니다
@@ -1616,6 +1650,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	목록:
 List projects	프로젝트 나열
 Listening on {}	{}에서 수신 대기 중
+Lists and turns only the pages of a working section; the page open is always listed	작업 구역의 페이지만 표시하고 이동합니다. 열린 페이지는 항상 표시됩니다
 Live	통전 중
 Load WASM plugin…	WASM 플러그인 불러오기…
 Load losses	부하 손실
@@ -1661,6 +1696,7 @@ Machined faces	가공하는 면
 Machines and tools	기계와 공구
 Machining	가공
 Machining strategy	가공 방식
+Machining switched off: {}	가공 꺼짐: {}
 Macro boxes	매크로 박스
 Macro boxes ({})	매크로 박스({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	매크로를 프로젝트에만 저장했습니다. General에 고정되어 있고 매크로 라이브러리에 같은 이름의 다른 매크로가 있습니다
@@ -1870,6 +1906,7 @@ New scenario	새 시나리오
 New schematic page	새 회로도 페이지
 New scheme	새 스키마
 New section	새 구역
+New segment to	새 세그먼트 대상
 New stair	새 계단
 New standard, e.g. acme	새 표준, 예: acme
 New sub-page	새 하위 페이지
@@ -1971,6 +2008,7 @@ No terminal strips: place terminals in a schematic first.	단자대 없음: 먼�
 No user symbols yet. Create one or copy a built-in symbol.	아직 사용자 심볼이 없습니다. 새로 만들거나 기본 제공 심볼을 복사하세요.
 No voltage: no source reaches this wire	전압 없음: 이 전선에 도달하는 전원이 없습니다
 Node	노드
+Node {} and segment {} added	노드 {} 및 세그먼트 {} 추가됨
 None – draw it with the redline / greenline tools of the toolbar.	없음 – 도구 모음의 레드라인 / 그린라인 도구로 그리세요.
 None – editing a page or the project data locks it.	없음 – 페이지나 프로젝트 데이터를 편집하면 잠깁니다.
 None: it stays dark	없음: 어두운 상태로 남습니다
@@ -2035,6 +2073,7 @@ Observer	관찰자
 Of an identifier only the text of its own level is searched	식별자에서는 자기 레벨의 텍스트만 검색합니다
 Of the outer diameter, as laid fixed	외경의 배수, 고정 포설 시
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	외경의 배수. 배관은 직경 1.5배의 곡관으로 굽힘
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	끔: 구멍과 컷아웃이 드릴 패턴과 기계 프로그램에서 제외됩니다. 수동으로 만들거나 이미 있습니다
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	끔: 연간 기상에서 블라인드는 작업면에 햇빛이 드는 시간에 설정대로 내려가고 그 외에는 올라갑니다. 켬: 연중 설정대로 유지됩니다
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	끔: 시계는 부지 경도가 속한 시간대로 갑니다. 켬: UTC보다 얼마나 빠른지 직접 입력하며 서머타임이 포함됩니다
 Offer it again	다시 제안
@@ -2060,6 +2099,7 @@ One row per label	라벨당 한 행
 One, two and three per edge from	가장자리마다 1개, 2개, 3개를 두는 길이
 Only a join has separators	구분자는 join에만 있습니다
 Only a project folder (.oecproj) has a project ID	프로젝트 폴더(.oecproj)만 프로젝트 ID를 가집니다
+Only describe the page	페이지를 설명만 함
 Only devices on the current page	현재 페이지의 장치만
 Only frames no page uses can be deleted	어떤 페이지도 사용하지 않는 프레임만 삭제할 수 있습니다
 Only in the project	프로젝트에만 있음
@@ -2071,7 +2111,9 @@ Only plain holes: a thread keeps its tap drill, a cutout its size	일반 구멍�
 Only rows that pass all filters are shown	모든 필터를 통과한 행만 표시됩니다
 Only tags with a question mark (pasted to number later)	물음표가 있는 태그만 (나중에 번호를 매기려고 붙여넣은 것)
 Only the devices of a structure	한 구조의 장치만
+Only the differing aspects of another page	다른 페이지의 다른 측면만
 Only the selected devices ({})	선택한 장치만 ({})
+Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported	모든 하네스와 외함에서 마지막 목록 이후 새로 추가되거나 변경된 전선만. 저장하면 내보낸 것으로 기록됩니다
 Only when filled	채워진 경우에만
 Only while the messages are of an earlier state and the project as it is now is analysed	메시지가 이전 상태의 것이고 프로젝트의 현재 상태가 분석된 경우에만
 Only within the structure	이 구조 안에서만
@@ -2155,6 +2197,7 @@ Origin of the plant	설비 원점
 Origin x	원점 x
 Origin y	원점 y
 Origin z	원점 z
+Original designation	원래 식별자
 Other service (OpenAI compatible)	기타 서비스(OpenAI 호환)
 Other values ({})	기타 값({})
 Otherwise from the plant layout, or next to the other line-ups	그렇지 않으면 플랜트 레이아웃에서 가져오거나 다른 열 배치 옆에 배치
@@ -2182,6 +2225,7 @@ Own groups	자체 그룹
 Own picture	자체 이미지
 Own place	자체 위치
 Own template	사용자 템플릿
+P&I diagram	P&I 도면
 PCT loops (pre-planning)	PCT 루프(사전 계획)
 PDF with comments	주석이 있는 PDF
 PDF {}	PDF {}
@@ -2212,6 +2256,7 @@ Page tree	페이지 트리
 Page {} (deleted)	페이지 {}(삭제됨)
 Page {} ({})	페이지 {}({})
 Page {} belongs to option {}, which is switched off.	페이지 {}은(는) 비활성 옵션 {}에 속합니다.
+Page {} cannot be replaced: working sections keep something on it	페이지 {}을(를) 바꿀 수 없습니다. 작업 구역이 그 내용을 유지합니다
 Page {} cannot be told apart by its name, rename it first	{} 페이지는 이름으로 구별할 수 없습니다. 먼저 이름을 바꾸세요
 Page {} is locked by {}: nothing can be copied onto it.	페이지 {}이(가) {}에 의해 잠겨 있습니다. 아무것도 복사할 수 없습니다.
 Page {} is now page {}	페이지 {}은(는) 이제 페이지 {}입니다
@@ -2222,6 +2267,7 @@ Pages of the panel layout and of buildings stay in their project	패널 레이�
 Pages of the selected block	선택한 블록의 페이지
 Pages sorted by designation	식별자순으로 정렬된 페이지
 Pages, panel layout and plans	페이지, 패널 레이아웃 및 도면
+Pair cross-reference	쌍 상호 참조
 Pair objects by	개체 연결 기준
 Paired objects: {}	연결된 개체: {}
 Pairs in schematic order (1-2, 3-4 …)	회로도 순서대로 쌍으로(1-2, 3-4 …)
@@ -2259,6 +2305,9 @@ Parts with functions: the device gets the part, its first function is placed.	�
 Parts without a device ({})	장치가 없는 부품 ({})
 Parts: {}	부품: {}
 Paste	붙여넣기
+Paste and keep tags	태그를 유지하여 붙여넣기
+Paste pages adapted	페이지를 조정하여 붙여넣기
+Paste pages adapted…	페이지를 조정하여 붙여넣기…
 Paste rows	행 붙여넣기
 Patches of sunlight	햇빛 얼룩
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	플레이트 위 케이블, 튜브 또는 전선의 경로: 모서리를 클릭하고, 두 번 클릭하거나 Enter로 완료
@@ -2303,9 +2352,11 @@ Place the georeferenced point everything is measured from	모든 측정의 기�
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	설비의 지리 참조점을 배치도에 배치합니다. 좌표는 건물 창에 입력하며 모든 점은 이 점에서 측정됩니다
 Place the imported symbol	가져온 심볼 배치
 Place with the mouse	마우스로 배치
+Place {} devices in a row	장치 {}개를 한 줄로 배치
 Placed by hand	수동 배치
 Placed by hand; choosing a side places them anew.	수동으로 배치됨. 방향을 선택하면 다시 배치됩니다.
 Placed here: {}	여기에 배치됨: {}
+Placed {} of {}: no room for more	{} / {} 배치됨: 더 놓을 자리가 없습니다
 Placed {}× in the project	프로젝트에 {}× 배치됨
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	배치됨, 회로도에 없음: 보호 장치를 선택하지 않음(선택한 후 회로도에 넣기를 사용하십시오)
 Placed, not in the schematic: {}	배치됨, 회로도에 없음: {}
@@ -2315,10 +2366,13 @@ Placeholders are filled, e.g. a link with {project} and {page}	자리 표시자�
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	태그, 텍스트 및 기능 텍스트의 {MOTOR}와 같은 자리 표시자는 삽입 시 채워집니다.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	자리 표시자: {n} 카운터(나머지 값별로 카운트), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. {n}이 없으면 텍스트가 같은 연결은 번호를 공유합니다.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	자리 표시자: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	배치 옵션
 Placement schemes	배치 스키마
 Places	자리
+Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	목록의 모든 장치를 한 번에 각각 앞 장치 옆에 배치합니다. 목록에서 Ctrl+클릭 또는 Shift+클릭하면 일부를 선택합니다.
 Placing symbols	심볼 배치
 Placing {}	{} 배치 중
+Placing {} devices in a row	장치 {}개를 한 줄로 배치 중
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	단선도에서 장치를 계획하고, 회로도를 생성하며 둘을 동기화합니다
 Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too.	값을 가진 장치로 구체화된 계획 장치와 다른 내용이 없는 컨테이너 및 세그먼트입니다. 장치는 남고 계획된 전력과 전압도 제거됩니다.
 Plant layout	플랜트 레이아웃
@@ -2351,7 +2405,6 @@ Port B	포트 B
 Portrait	세로
 Position X {} mm, Y {} mm	위치 X {} mm, Y {} mm
 Position in the parts list	부품 목록 내 위치
-Position number	위치 번호
 Position numbers	위치 번호
 Position of the cursor	커서 위치
 Position of the cursor from the base point	기준점에서의 커서 위치
@@ -2371,6 +2424,7 @@ Power loss not covered by the parts (tech data Power loss: 7.5 W)	부품에 포�
 Power: {} W	전력: {} W
 Pre-planning (CSV, Excel)	사전 계획(CSV, Excel)
 Prefix	접두사
+Prefix by the kind of the target page	대상 페이지 종류별 접두사
 Press a key…	키를 누르세요…
 Pressure: {} bar	압력: {} bar
 Preview	미리 보기
@@ -2425,6 +2479,8 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	속성 그룹
 Property placement	속성 배치
 Property removed with {} values	값 {}개와 함께 속성을 제거했습니다
+Protection {} added	보호 {} 추가됨
+Protections	보호
 Publish	게시
 Punch of the size, else contour	크기에 맞는 펀치, 없으면 윤곽
 Punching code	펀칭 코드
@@ -2460,6 +2516,7 @@ Reading the folder…	폴더를 읽는 중…
 Reading the reference drawing failed: {}	참조 도면을 읽지 못했습니다: {}
 Reading the reference drawings	참조 도면을 읽는 중
 Reads a new revision from another file and links that file	다른 파일에서 새 판을 읽고 그 파일에 연결합니다
+Reads the edited table and shows what it would change	편집한 표를 읽고 무엇이 변경되는지 표시합니다
 Reads the linked file again: placement and the layers switched stay	연결된 파일을 다시 읽습니다: 배치와 전환한 레이어는 유지됩니다
 Reads the linked files of the reference drawings again; placement and the layers switched stay	참조 도면의 연결된 파일을 다시 읽습니다. 배치와 전환한 레이어는 유지됩니다
 Reads the year of weather of a place from a weather file (EPW): the sun and the sky of each of its 8760 hours	기상 파일(EPW)에서 장소의 한 해 기상을 읽습니다: 8760시간 각각의 태양과 하늘
@@ -2563,6 +2620,7 @@ Repairing the project folder	프로젝트 폴더를 복구하는 중
 Repeat	반복
 Replace	바꾸기
 Replace all	모두 바꾸기
+Replace pages of the same name	이름이 같은 페이지 바꾸기
 Replace part…	부품 바꾸기…
 Replace text	텍스트 바꾸기
 Replace the machine	기계 바꾸기
@@ -2576,6 +2634,7 @@ Replaces the GEN.* parts in the database with the current example catalog (inclu
 Replaces the company library with the project's own title blocks, report schemes and plot frames (editors of the parts server)	회사 라이브러리를 프로젝트 자체의 표제란, 보고서 체계, 플롯 프레임으로 바꿉니다(부품 서버 편집자)
 Replaces the content of the macro boxes whose macro changed in the library	라이브러리에서 매크로가 변경된 매크로 박스의 내용을 대체합니다
 Replaces the current version with yours as a change you can undo; the next save stores it	현재 버전을 내 버전으로 바꿉니다(실행 취소 가능한 변경). 다음 저장 때 저장됩니다
+Replaces the page	페이지 바꾸기
 Replaces the pages of this block	이 블록의 페이지를 교체합니다
 Reply	회신
 Reply…	회신…
@@ -2673,8 +2732,10 @@ Routing around symbols	심볼 우회 경로 설정
 Routing path	배선 경로
 Routing path {} – double-click or Enter to finish	배선 경로 {} – 두 번 클릭하거나 Enter로 완료
 Routing paths	배선 경로
+Routing rule set for the wire {}	전선 {}에 대한 배선 규칙 설정됨
 Routing the cables and wires again… the routes shown are from before the last change	케이블과 전선을 다시 배선하는 중… 표시된 경로는 마지막 변경 이전의 것입니다
 Row	행
+Row before the column	열 앞에 행
 Row distance	열 간격
 Row drawing	행 도면
 Row labels	행 레이블
@@ -2724,11 +2785,14 @@ Save locally	로컬에 저장
 Save locally to {}	로컬의 {}에 저장
 Save locally; {} on the project server stays unchanged	로컬에 저장. 프로젝트 서버의 {}은(는) 변경되지 않습니다
 Save machine…	기계 저장…
+Save new wires…	새 전선 저장…
 Save or cancel the changes to edit another property.	다른 속성을 편집하려면 변경 내용을 저장하거나 취소하십시오.
 Save page as macro…	페이지를 매크로로 저장…
 Save page as template	페이지를 템플릿으로 저장
 Save page as template…	페이지를 템플릿으로 저장…
 Save programs…	프로그램 저장…
+Save removal list…	제거 목록 저장…
+Save selected wires…	선택한 전선 저장…
 Save selection as macro…	선택 항목을 매크로로 저장…
 Save shared projects to the project server automatically	공유 프로젝트를 프로젝트 서버에 자동으로 저장
 Save the box content as the macro in the library	박스 내용을 라이브러리에 매크로로 저장
@@ -2798,8 +2862,11 @@ Sector	부채꼴
 See-through PV modules	태양광 모듈 투명하게
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	결합면에서 본 모습입니다. 색상은 핀에 연결된 전선과 케이블 심선의 색상입니다.
 Segment {}	세그먼트 {}
+Segment {} added	세그먼트 {} 추가됨
+Segment {} deleted	세그먼트 {} 삭제됨
 Segment {} shares its id with another segment and cannot be changed here	세그먼트 {}은(는) 다른 세그먼트와 ID가 같아 여기서 변경할 수 없습니다
 Segments	구간
+Segments joined to {}	세그먼트를 {}(으)로 연결함
 Segregation	분리
 Segregation factor	분리 계수
 Select / move (Esc)	선택 / 이동(Esc)
@@ -2824,6 +2891,7 @@ Select none	선택 안 함
 Select objects on the page first	먼저 페이지에서 개체를 선택하십시오
 Select on this page	이 페이지에서 선택
 Select same type	같은 유형 선택
+Select same type in frame	프레임 안의 같은 유형 선택
 Select the devices to number on the page.	번호를 매길 장치를 페이지에서 선택하세요.
 Select wire	전선 선택
 Select wires on this page	이 페이지에서 전선 선택
@@ -2948,6 +3016,7 @@ Shows the rooms in emergency operation: the light on their floors straight from 
 Shows the rooms over the year of weather of the plot: at each point of their working planes the hours of the year in which the sun shines on it, the blinds raised	플롯의 연간 기상에 대한 방을 표시합니다: 작업면의 각 점에서 블라인드를 올린 상태로 햇빛이 드는 연간 시간
 Shows the rooms over the year of weather of the plot: at each point of their working planes the share in percent of the hours of use in which the daylight alone reaches the required illuminance	플롯의 연간 기상에 대한 방을 표시합니다: 작업면의 각 점에서 주광만으로 필요 조도에 도달하는 사용 시간의 비율(%)
 Shows the rooms with their luminaires and the daylight together: the illuminance on their working planes at the illuminance outside of the plot under an overcast sky	조명기구와 주광을 함께 방을 표시합니다: 부지의 바깥 조도에서 흐린 하늘 아래 작업면의 조도
+Shows the structure, names, descriptions and device tags of the copied pages to change them, before they are inserted after the current page	복사한 페이지의 구조, 이름, 설명, 장치 태그를 표시하여 현재 페이지 뒤에 삽입하기 전에 변경할 수 있습니다
 Shows the task area in the lighting view	조명 보기에서 작업 영역을 표시합니다
 Shows the window in use full screen; F11 again ends it	사용 중인 창을 전체 화면으로 표시합니다. F11을 다시 누르면 끝납니다
 Side of the connection point designation that the automatic placement tries first; it turns with the symbol, and other texts or wires there still push the designation aside	자동 배치가 먼저 시도하는 연결 지점 명칭의 쪽; 심볼과 함께 회전하며, 그곳의 다른 텍스트나 연결은 여전히 명칭을 옆으로 밀어냅니다
@@ -2992,6 +3061,7 @@ Sort by designation	명칭순 정렬
 Sort by number	번호순으로 정렬
 Sort order	정렬 순서
 Sort pages by designation	식별자순으로 페이지 정렬
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	각 레벨의 식별자를 한 번 정렬합니다. 그 후에도 수동으로 이동할 수 있습니다
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	구역 내에서 페이지를 식별자순으로 정렬합니다: 페이지 트리의 레벨과 문서 종류의 순서(구조 관리)
 Source and target	원본과 대상
 Source and target of connections	연결의 원본과 대상
@@ -3010,6 +3080,7 @@ Spline	스플라인
 Split down	아래로 분할
 Split project	분할 프로젝트
 Split right	오른쪽으로 분할
+Split the segment here	여기서 세그먼트 분할
 Stamp	도장
 Standard form of the report	보고서의 표준 양식
 Standard size	표준 크기
@@ -3053,8 +3124,10 @@ Structure box: draw a rectangle around an area whose devices take other function
 Structure identifiers (IEC 81346), templates and work areas	구조 식별자(IEC 81346), 템플릿 및 작업 영역
 Structure in the box	박스 내 구조
 Structure management	구조 관리
+Structure of the source	원본의 구조
 Structure of the target page	대상 페이지의 구조
 Structured Text (IEC 61131-3): the inputs and outputs of the PLC by their name or address, timers, counters and edges declared between VAR and END_VAR.	구조화 텍스트(IEC 61131-3): PLC의 입력과 출력은 이름 또는 주소로 지정하고, 타이머, 카운터 및 에지는 VAR와 END_VAR 사이에 선언합니다.
+Structures, names, descriptions and tags as in the source again	구조, 이름, 설명, 태그를 다시 원본과 같게 합니다
 Style	스타일
 Sub-segment	하위 세그먼트
 Submit again	다시 제출
@@ -3133,6 +3206,7 @@ Take the room out of the building; it stays where it stands	방을 건물에서 
 Take the selection into the macro box; an update of the box replaces it	선택을 매크로 박스에 넣습니다. 박스를 업데이트하면 교체됩니다
 Take the selection out of the macro box; its items stay on the page	선택을 매크로 박스에서 제거합니다. 항목은 페이지에 남습니다
 Taken into the drawing: drawn faded	도면에 반영됨: 흐리게 표시
+Taken out	제거됨
 Taken over: {} mounting plates and planes, {} items changed	적용됨: 장착 플레이트와 장착면 {}개, 변경된 항목 {}개
 Takes over the layers of a settings scheme, e.g. exported from another project	설정 스키마의 레이어를 가져옵니다(예: 다른 프로젝트에서 내보낸 스키마)
 Takes the comments as function texts (matched by address)	주석을 기능 텍스트로 가져옵니다(주소로 매칭)
@@ -3217,6 +3291,7 @@ The definition was changed meanwhile: Save replaces that version	그동안 정�
 The description and the values of the existing device stay; only missing ones are filled in.	기존 장치의 설명과 값은 유지되고 없는 것만 채워집니다.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	다음 장치의 케이블이 시작되는 회로의 장치 또는 정션 박스: 회로가 그곳에서 분기됩니다
 The devices do not fit onto the rail	장치가 레일에 맞지 않습니다
+The devices of a page move along with its structure. An empty name takes the free name shown.	페이지의 장치는 구조와 함께 이동합니다. 이름이 비어 있으면 표시된 사용 가능한 이름을 사용합니다.
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	시뮬레이션의 장치와 그 상태, 전압, 전류 및 프로젝트의 시나리오
 The dictionary is empty: collect the texts from the project.	사전이 비어 있습니다. 프로젝트에서 텍스트를 수집하세요.
 The differences changed meanwhile	그동안 차이가 변경되었습니다
@@ -3230,6 +3305,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	외함의 왼쪽 측면이 선택한 외함의 오른쪽 측면에 붙어 있으며, 전선은 케이블 통로를 통해 그 사이를 지나갑니다
 The enclosures bayed with this one beside it, as they stand in the line-up	이 외함에 연결된 외함을 열에 서 있는 그대로 옆에 표시
 The endpoint cannot start: {}	엔드포인트를 시작할 수 없습니다: {}
+The export profile {} belongs to another export: choose another name	내보내기 프로필 {}은(는) 다른 내보내기에 속합니다. 다른 이름을 선택하세요
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	판이 평행한 외함의 면: 위치와 거리는 그 면 위에서, 그 면으로부터 측정합니다
 The file could not be imported as parts.	파일을 부품으로 가져올 수 없습니다.
 The file has settings this version does not know, they are left out: {}	파일에 이 버전이 알지 못하는 설정이 있어 제외합니다: {}
@@ -3272,6 +3348,7 @@ The list changed since it was shown	목록이 표시된 이후 변경되었습�
 The list changed since it was shown. Try again.	표시된 이후 목록이 변경되었습니다. 다시 시도하세요.
 The list changed since it was shown; nothing was changed.	표시된 이후 목록이 변경되었습니다. 변경된 내용이 없습니다.
 The list is not complete.	목록이 완전하지 않습니다.
+The list of the wires selected on the page shown, exported or not; they are not recorded as exported	표시된 페이지에서 선택한 전선의 목록 (내보내기 여부와 무관). 내보낸 것으로 기록되지 않습니다
 The local recovery copy is of {}: your latest changes are not in it yet	로컬 복구 사본은 {} 시점의 것입니다: 최신 변경 내용이 아직 들어 있지 않습니다
 The lock was refused	잠금이 거부됨
 The logo is fitted into this area keeping its aspect ratio	로고는 가로세로 비율을 유지하며 이 영역에 맞춰집니다
@@ -3322,6 +3399,7 @@ The part of the placed symbol could not be assigned.	배치한 기호의 부품�
 The part picture is no longer in the symbol	부품 이미지가 더 이상 심볼에 없습니다
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	부품 데이터베이스는 모든 프로젝트가 공유합니다. 부품은 장치에 지정될 때 프로젝트로 복사됩니다.
 The parts take the project symbols their functions name along, for projects that lack them	부품은 기능이 사용하는 프로젝트 심볼을 해당 심볼이 없는 프로젝트를 위해 포함합니다
+The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	붙여넣은 기능은 장치 태그를 유지합니다. 새 장치가 되지 않고 같은 태그의 장치에 합쳐집니다
 The plane C0 of its light distribution turns with it	배광의 C0 평면이 함께 회전합니다
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	패널의 플라스틱 커버입니다. 없으면 프레임, 레일과 그 뒤의 배선이 보입니다
 The plastic covers of all panels of the field grid of this enclosure	이 외함의 필드 그리드에 있는 모든 패널의 플라스틱 커버
@@ -3377,6 +3455,7 @@ The project's own title blocks and report schemes	프로젝트 고유 표제란 
 The properties of the open project; changing them locks the project data	열린 프로젝트의 속성입니다. 변경하면 프로젝트 데이터가 잠깁니다
 The properties of the selection in a window beside the page	페이지 옆 창에 표시되는 선택 항목의 속성
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	그동안 프로젝트 서버에서 속성이 변경되었습니다. 다시 불러오면 표시되며 입력한 내용은 바뀝니다.
+The quantity of every device as a table to edit in a spreadsheet and import again	각 장치의 수량을 스프레드시트에서 편집하고 다시 가져올 수 있는 표
 The rail or mounting base; its accessories are the hooks, clamps and ballast	레일 또는 설치 받침대; 부속품은 후크, 클램프, 밸러스트
 The recalculation keeps frozen routes as long as they are still possible	다시 계산할 때 가능한 한 고정된 경로가 유지됩니다
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	마지막 세션의 복구 사본을 열 수 없습니다. 열린 프로젝트가 변경될 때까지 보관됩니다.
@@ -3406,6 +3485,7 @@ The service answered with an error: {}	서비스가 오류로 응답했습니다
 The service cannot be reached: {}	서비스에 연결할 수 없습니다: {}
 The service is busy or the limit of the account is reached ({}): {}	서비스가 사용 중이거나 계정 한도에 도달했습니다({}): {}
 The service refused the key ({}): {}	서비스가 키를 거부했습니다({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	이 창의 설정을 이름을 붙여 프로젝트에 저장한 것; 파일 › 내보내기와 명령줄은 이 설정으로 내보내기를 실행합니다
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	창문 유리에 오염이 남기는 주광의 비율: 청소하는 창문은 0.9, 깨끗한 유리는 1
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	개구부인 직물의 비율: 그곳으로 빛이 그대로 통과하며 햇빛도 함께 통과합니다
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	주광만으로 필요 조도에 도달하는 사용 시간의 비율, 작업면 평균
@@ -3450,14 +3530,17 @@ The wire is as it was before it was locked	전선이 잠금 전 상태로 돌아
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	극 뒤의 전선(1에서 2, 3에서 4, N에서 N')은 앞의 전위를 색상 및 단면적과 함께 이어받습니다: 차단기 뒤의 전선은 여전히 L1입니다
 The wires get the free cores of the cable in order (left to right)	전선은 케이블의 빈 심선을 순서대로(왼쪽에서 오른쪽) 받습니다
 The wires of the connection take these values again	연결의 전선이 이 값을 다시 받습니다
+The workshop has taken these wires out: they leave the removal list	작업장에서 이 전선을 제거했습니다: 제거 목록에서 빠집니다
 The workspace file holds no workspace	작업 공간 파일에 작업 공간이 없습니다
 The workspace of the command line could not be opened: {}	명령줄의 작업 공간을 열 수 없습니다: {}
 The year of the room is calculated sky patch by sky patch	방의 연간 주광은 하늘 패치별로 계산됩니다
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	부지의 연간 기상: 기상 파일(EPW)에서 읽거나, 그 장소의 전형적인 날로 구성하거나, 다시 제거합니다
 Their places, sizes and busbars are set in the Buildings pane.	위치, 치수 및 부스바는 건물 창에서 설정합니다.
 Theme	테마
+Then by…	다음 기준…
 There are several planned devices {} in the segment: change the tag of one of them	세그먼트에 계획된 장치 {}이(가) 여러 개 있습니다. 그중 하나의 태그를 바꾸십시오
 There are several segments {}: rename one of them	세그먼트 {}이(가) 여러 개 있습니다. 그중 하나의 이름을 바꾸십시오
+These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	이 측면은 페이지에 남고 그 장치가 상속하지만 페이지의 전체 이름, 상호 참조, 페이지 번호에는 포함되지 않습니다
 These options came along without their configurator condition, which the target does not have or does not meet: {}	이 옵션은 구성기 조건 없이 복사되었습니다. 대상에 해당 조건이 없거나 조건을 충족하지 않습니다: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	프로젝트의 다음 부품이 이 심볼을 지정합니다. 삭제하면 종류의 기본 제공 심볼이 대신 사용됩니다:
 These settings are edited in their panes:	이 설정은 각 창에서 편집합니다:
@@ -3660,6 +3743,7 @@ What it may do	허용되는 작업
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	장치의 용도(IEC 81346-2): 프로젝트 체계의 문자를 부여하고 검사에서 태그를 비교할 수 있게 합니다
 What should be checked or changed?	무엇을 검사하거나 변경해야 합니까?
 What the copy holds	사본에 포함되는 내용
+What the identifier was called before it was renamed for the first time	처음 이름을 바꾸기 전의 식별자
 What the program told since it was started: messages, warnings and errors with their time	시작한 후 프로그램이 알린 내용: 메시지, 경고, 오류와 그 시간
 What waited for the files of the project was not done: another project or branch is shown there now	프로젝트 파일을 기다리던 작업이 실행되지 않았습니다: 지금은 다른 프로젝트 또는 브랜치가 표시되어 있습니다
 What waited for the files of the project was not done: the window closes	프로젝트 파일을 기다리던 작업이 실행되지 않았습니다: 창이 닫힙니다
@@ -3679,6 +3763,7 @@ Where the roof was clicked in the 3D view	3D 보기에서 지붕을 클릭한 �
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	장치 구조의 출처: 기호 주변 구조와 같은 측면은 상속되며 기호를 구조 박스 안으로 또는 밖으로 이동하면 함께 변경됩니다. 다른 측면은 장치 고유의 것으로 유지됩니다.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	전선이 시작하고 끝나는 곳: 부품 데이터의 연결 지점, 기능 템플릿에서 생성된 연결 지점 또는 일치하는 연결 지점이 없으면 장치 중심
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	열을 페이지마다 다시 시작할지, 프로젝트 또는 같은 구조의 페이지에 걸쳐 이어갈지 여부
+Which representation types refer to each other	서로 참조하는 표현 유형
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	도구가 점을 기다리는 동안: mm 로 기준점에서 x y, 마지막 점에서 @dx dy 또는 @길이<각도, 페이지에서 !x y 를 입력; 클릭처럼 작동
 Who created the project on the project server and when; not the drawing author below	프로젝트 서버에서 프로젝트를 만든 사람과 시간입니다. 아래의 도면 작성자가 아닙니다
 Who deleted an object is shown once the changes are saved	변경 사항을 저장하면 개체를 삭제한 사람이 표시됩니다
@@ -3718,6 +3803,7 @@ Wire {} – {}  {} mm	전선 {} – {}  {} mm
 Wires and potentials	전선과 전위
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	유체 동력 심볼과 P&ID 심볼의 포트 사이의 전선은 호스 / 배관입니다: 고유 네트이며, 전선 번호 지정으로 번호가 매겨지고 호스 목록에 나열됩니다.
 Wires crossing without connection	연결 없이 교차하는 전선
+Wires for wire machines	전선 가공 기계용 전선
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	여기에서 네 방향 모두로 연결선이 나가야 합니다. 그때까지 연결은 회로도 순서로 연결됩니다.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	클래스의 전선은 전선이나 연결 정의점에 설정되지 않은 경우 클래스의 색상, 단면적 및 전선 유형을 받습니다. 클래스는 전선을 연결하지 않습니다.
 Wires of the connection	연결의 전선
@@ -3741,6 +3827,7 @@ Without bus system	버스 시스템 없음
 Without it, a report with no rows has no page. A block without groups always has one.	이 옵션이 없으면 행이 없는 보고서에는 페이지가 없습니다. 그룹이 없는 블록에는 항상 페이지가 있습니다.
 Without picture	이미지가 없을 때
 Without power loss data: {}	전력 손실 데이터 없음: {}
+Without the page on the same page	같은 페이지에서는 페이지 없이
 Work area	작업 영역
 Work area {}	작업 영역 {}
 Work areas	작업 영역
@@ -3793,6 +3880,7 @@ connection point (generated)	연결 지점(생성됨)
 current	최신
 description	설명
 device centre	장치 중심
+different	다름
 different: taking over replaces it	다름: 가져오면 교체됨
 e.g. 1.5 mm²	예: 1.5 mm²
 e.g. 400 V AC	예: 400 V AC
@@ -3987,9 +4075,9 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	시험 단자가 있는 인하 도선 {}개, 도체 {} m
 {} entries in {}	{1}의 항목 {0}개
 {} errors	오류 {}개
-{} errors, {} warnings	오류 {}개, 경고 {}개
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	프로젝트 데이터: 오류 {}개, 경고 {}개, 참고 {}개, 엔지니어링 검사: 오류 {}개, 경고 {}개
 {} example catalog parts refreshed	예제 카탈로그 부품 {}개 새로 고침
+{} exported wires were deleted or changed	내보낸 전선 {}개가 삭제되거나 변경되었습니다
 {} favorites added	즐겨찾기 {}개 추가됨
 {} field wiring problems (see Check)	필드 배선 문제 {}개(검사 참조)
 {} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	여기에서 마지막으로 저장한 이후 프로젝트 파일 {}개가 변경되었고(병합?) 프로젝트 데이터 검사에서 오류 {}개가 발견되었습니다. 프로젝트를 검증하여 확인하고 복구하십시오
@@ -4051,6 +4139,7 @@ x {}, z {}	x {}, z {}
 {} moved	{}을(를) 이동했습니다
 {} names were taken there and were given new ones.	{}개의 이름이 대상에서 이미 사용 중이어서 새 이름을 받았습니다.
 {} new texts in the dictionary	사전의 새 텍스트 {}개
+{} new, {} changed, {} exported and unchanged	새 전선 {}, 변경 {}, 내보낸 후 변경 없음 {}
 {} notes	참고 {}개
 {} objects	개체 {}개
 {} objects copied to {}	개체 {}개를 {}에 복사했습니다
@@ -4139,6 +4228,7 @@ x {}, z {}	x {}, z {}
 {} wire pieces joined	전선 조각 {}개 결합됨
 {} wires changed	전선 {}개 변경됨
 {} wires numbered	전선 {}개 번호 지정됨
+{} wires recorded as exported	전선 {}개를 내보낸 것으로 기록했습니다
 {} wires, {} cables and {} tubes routed	전선 {}개, 케이블 {}개, 튜브 {}개 배선 경로 지정됨
 {} wires, {} – {} mm	전선 {}개, {} – {} mm
 {} {} is led through its control points: {} mm	{} {}이(가) 경유점을 지남: {} mm
@@ -4167,6 +4257,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: 드래그하여 이동, R: 90° 회전
 {}: holding tabs	{}: 고정 탭
 {}: made with a tool of another size: {}	{}: 다른 크기의 공구로 가공: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: 드릴링 데이터 없음, 구멍 또는 컷아웃은 가정값: {}
 {}: no program: {}	{}: 프로그램 없음: {}
 {}: nothing to change	{}: 변경할 항목 없음
 {}: pin {}	{}: 핀 {}
