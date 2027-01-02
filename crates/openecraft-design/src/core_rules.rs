@@ -251,7 +251,7 @@ pub fn standard_cable(prj: &Project) -> Option<std::borrow::Cow<'_, Part>> {
 /// Draws the cable definition line from `a` to `b` by hand and gives its id. Without a standard cable, or for a
 /// cable the project has, as [`cabledef::add`]. With one, wires of a cable make the line one of the first cable it
 /// crosses, whose free cores the other connections get; else a new cable `tag` (empty: the next free one) gets
-/// those cores of the standard cable that fit a connection ([`plan`]), but neither its part nor its type.
+/// those cores of the standard cable that fit a connection ([`plan`]) with their pairs, but neither its part nor its type.
 pub fn draw(prj: &mut Project, page: usize, [a, b]: [P; 2], tag: &str) -> u64 {
     let Some(part) = standard_cable(prj).filter(|_| prj.cable(tag).is_none()).map(std::borrow::Cow::into_owned) else { return cabledef::add(prj, page, a, b, tag) };
     let conns = connections(prj, &Netlist::build(prj, true), &Netlist::build(prj, false));
@@ -274,12 +274,17 @@ pub fn draw(prj: &mut Project, page: usize, [a, b]: [P; 2], tag: &str) -> u64 {
     };
     if let Some(c) = prj.cables.iter_mut().find(|c| new && c.tag == cable) {
         c.cores = part.tech_value("Cores").unwrap_or_default().to_string();
+        c.set_pairs(part.tech_value("Core pairs").unwrap_or_default().split_whitespace());
         c.cross_section = part.tech_value("Cross-section").unwrap_or_default().to_string();
     }
     let places = plan_new(prj, &conns, &cable, &keys);
     let used = |core: &str| places.iter().any(|p| p.core.as_deref() == Some(core));
     if let Some(c) = prj.cables.iter_mut().find(|c| new && c.tag == cable) {
-        c.cores = c.core_list().into_iter().filter(|n| used(n)).collect::<Vec<_>>().join(" ");
+        let names: Vec<String> = c.core_list().into_iter().filter(|n| used(n)).collect();
+        c.order_cores(&names);
+        // A core whose pair got no other connection is twisted with none of this cable.
+        let pairs: Vec<String> = names.iter().map(|n| c.pair_of(n).to_string()).collect();
+        c.set_pairs(pairs.iter().map(|p| if pairs.iter().filter(|o| *o == p).count() > 1 { p.as_str() } else { "" }));
     }
     apply_new(prj, &conns, &cable, &places);
     let shield = places.iter().filter_map(|p| p.core.as_deref()).any(|n| core_kind(n) == Kind::Shield);
