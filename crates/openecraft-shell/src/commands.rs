@@ -174,6 +174,7 @@ pub enum Cmd {
     RenameCable,
     GenerateCables,
     NumberCables,
+    SelectCableParts,
     PartSelection,
     ShowInLayout,
     ShowIn3d,
@@ -412,6 +413,7 @@ pub enum Cmd {
     LayoutWires,
     LayoutDuctFill,
     LayoutNetwork,
+    LayoutConnections,
     LayoutHeat,
     LayoutLineup,
     LayoutDoorOpen,
@@ -1001,6 +1003,7 @@ pub static ALL: &[Def] = &[
     d(C::RenameDevice, "rename_device", tr_const!("Rename device…"), I::Device),
     d(C::FunctionTexts, "function_texts", tr_const!("Function texts of the device…"), I::PathText).tip(tr_const!("Lists the function texts of all functions of the selected device on the pages, and carries one over to the others")),
     d(C::GenerateCables, "generate_cables", tr_const!("Generate cables…"), I::Cable),
+    d(C::SelectCableParts, "select_cable_parts", tr_const!("Select cable parts…"), I::Cable),
     d(C::ExchangeDeviceTags, "exchange_device_tags", tr_const!("Exchange device tags"), I::Device).tip(tr_const!("Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections")),
     d(C::NumberCables, "number_cables", tr_const!("Number cables…"), I::Numbering),
     d(C::RenameCable, "rename_cable", tr_const!("Rename cable…"), I::CableDef),
@@ -1471,6 +1474,9 @@ pub static ALL: &[Def] = &[
     d(C::LayoutWires, "layout_wires", tr_const!("Wires"), I::Wire).toggle(),
     d(C::LayoutDuctFill, "layout_duct_fill", tr_const!("Duct fill"), I::Duct).toggle().tip(tr_const!("Colour the cable ducts by their fill level")),
     d(C::LayoutNetwork, "layout_network", tr_const!("Routing network"), I::RoutingPath).toggle().tip(tr_const!("Show the cable ducts and routing paths as a network: junctions, load and closed paths")),
+    d(C::LayoutConnections, "layout_connection_preview", tr_const!("Connection preview"), I::DeviceConnection)
+        .toggle()
+        .tip(tr_const!("While a device is moved or placed, thin lines to the devices in the enclosure it is connected with")),
     d(C::LayoutHeat, "layout_heat_map", tr_const!("Heat map"), I::Heat)
         .toggle()
         .tip(tr_const!("Estimated air temperature in front of the mounting plate (power loss of the devices, climate)")),
@@ -1688,6 +1694,7 @@ pub fn acts_in_layout_view(cmd: Cmd) -> bool {
             | C::LayoutWires
             | C::LayoutDuctFill
             | C::LayoutNetwork
+            | C::LayoutConnections
             | C::LayoutHeat
             | C::LayoutLineup
             | C::LayoutDoorOpen

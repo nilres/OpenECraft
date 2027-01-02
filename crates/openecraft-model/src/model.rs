@@ -41,6 +41,7 @@ pub mod scripts;
 pub mod bill_numbers;
 pub mod graphics;
 pub mod potentials;
+pub mod cable_selection;
 pub mod wiring_rules;
 pub mod checks;
 pub mod mounting;
@@ -188,7 +189,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// A safety subsystem can be without a category and state an identical second channel ([`safety::Subsystem`]), both
 /// left out where they say nothing: 0.1.8 would read a missing category as category 3. The installation conditions
 /// can name the sizing tables and what those of the NFPA ask for ([`electrical::Conditions::nfpa`]), left out when not
-/// set, which 0.1.8 would drop on a save, as it would the wire type, the part and the length of a definition
+/// set, which 0.1.8 would drop on a save, as it would the colour of cable cores ([`WireSettings::core_colors`]),
+/// the wire type, the part and the length of a definition
 /// point ([`ConnDef`]) and the frequency, the counter potentials, the wire type and the part of a potential, a connection class and the project default
 /// ([`potentials::WireDefaults`]). 2026.12.22 names the device or cable of a
 /// holder by its id in the store form (`{"id": 17}`, roadmap 2.2b PR 5c: symbols, wires, connection
@@ -3796,6 +3798,9 @@ pub struct Cable {
     /// made or taken over by hand.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub generated: bool,
+    /// Its part is chosen by hand only: the automatic selection leaves it alone.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub manual_part: bool,
     /// Fields this version does not know, kept as they were read.
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,
@@ -4497,6 +4502,12 @@ pub struct WireSettings {
     /// sources) decides: the drawing overrides it (`netlist::ends`).
     #[serde(skip_serializing_if = "is_zero")]
     pub source_by: SourceBy,
+    /// The colour the cores of cables are drawn in while wires are drawn in their colour ([`Project::wire_colors`]).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub core_colors: CoreColors,
+    /// The preselection list of the automatic cable selection.
+    #[serde(skip_serializing_if = "cable_selection::CableSelection::is_default")]
+    pub cables: cable_selection::CableSelection,
     /// The part whose cores the wires crossed by a definition line drawn by hand get (empty: numbered cores).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub standard_cable: String,
@@ -4514,6 +4525,16 @@ pub enum SourceBy {
     Placement,
     /// The end whose device tag (with its structure identifiers) comes first.
     TagOrder,
+}
+
+/// The colour the lines of cable cores are drawn in.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum CoreColors {
+    /// That of the core.
+    #[default]
+    Cable,
+    /// That of the connection, as at a wire of no cable: by its potential.
+    Potential,
 }
 
 /// The end of a connection a connection point presets.
@@ -4549,6 +4570,7 @@ macro_rules! keyed {
 keyed!(JumpStyle { None => "none", Arc => "arc", Bridge => "bridge", Gap => "gap" });
 keyed!(JumpWire { Vertical => "vertical", Horizontal => "horizontal" });
 keyed!(TeeStyle { Dot => "dot", LargeDot => "large_dot", None => "none" });
+keyed!(CoreColors { Cable => "cable", Potential => "potential" });
 keyed!(SourceBy { Placement => "placement", TagOrder => "tag_order" });
 keyed!(ConnectionEnd { Source => "source", Target => "target" });
 

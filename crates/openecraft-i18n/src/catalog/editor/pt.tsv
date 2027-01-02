@@ -39,6 +39,7 @@
 0: that of the use	0: o do uso
 0: that of the use or of the room	0: o do uso ou da sala
 0: the slats lie flat; 90: closed, the outer edge down; below 0: the outer edge up	0: as lamelas ficam planas; 90: fechadas, com a borda externa para baixo; abaixo de 0: a borda externa para cima
+0: the voltage of the part, unlimited without one	0: a tensão da peça, ilimitada se não houver
 1 cable duct	1 canaleta
 1 connection drawn automatically	1 conexão desenhada automaticamente
 1 device	1 dispositivo
@@ -157,6 +158,7 @@ Across flats	Entre faces
 Active: a filter that is not active stays in the form and keeps every row	Ativo: um filtro que não está ativo fica no formulário e mantém todas as linhas
 Actuators on the door	Atuadores na porta
 Add I/O point texts	Adicionar textos de um ponto de E/S
+Add a cable part…	Adicionar uma peça de cabo…
 Add a command	Adicionar um comando
 Add a fixing here	Adicionar uma fixação aqui
 Add a level	Adicionar nível
@@ -171,6 +173,7 @@ Add filter	Adicionar filtro
 Add folder…	Adicionar pasta…
 Add furniture	Adicionar mobília
 Add group	Adicionar grupo
+Add heading	Adicionar cabeçalho
 Add missing parts of the example catalog	Adicionar peças ausentes do catálogo de exemplo
 Add observer	Adicionar observador
 Add pane	Adicionar painel
@@ -478,6 +481,7 @@ Cancel / select tool / clear selection	Cancelar / selecionar ferramenta / limpar
 Cannot be recovered	Não pode ser recuperado
 Cards without station: {}	Cartões sem estação: {}
 Carries this function text over to all other functions of the device	Leva este texto de função para todas as outras funções do dispositivo
+Carry the sums over to the next page	Transportar as somas para a página seguinte
 Cell temperatures of the strings	Temperaturas de célula das strings
 Centre	Centro
 Centre on horizontal axis	Centralizar no eixo horizontal
@@ -555,6 +559,7 @@ Choose file…	Escolher arquivo…
 Choose image…	Escolher imagem…
 Choose pages	Escolher páginas
 Choose the building.	Escolha o edifício.
+Choose the part by hand only	Escolher a peça somente à mão
 Choose the symbol to draw instead	Escolha o símbolo a desenhar no lugar
 Choose the symbol to replace	Escolha o símbolo a substituir
 Chooses the pages whose structure starts with this	Escolhe as páginas cuja estrutura começa com isto
@@ -571,6 +576,7 @@ Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the projec
 Clear	Limpar
 Clear the search	Limpar a pesquisa
 Clearance	Folga
+Clearances of the part	Distâncias da peça
 Click	Clique
 Click a text or a cross reference: follow its link	Clique em um texto ou uma referência cruzada: seguir seu link
 Click an element in the drawing to edit it.	Clique em um elemento do desenho para editá-lo.
@@ -709,6 +715,7 @@ Connection definition point: defines number, colour, cross-section and cable cor
 Connection point designations	Designações dos pontos de conexão
 Connection points 1 and 2 are connected inside	Os pontos de conexão 1 e 2 estão interligados internamente
 Connection points both have: {}	Pontos de conexão presentes em ambos: {}
+Connection preview	Pré-visualização de conexões
 Connection:	Conexão:
 Connections ({})	Conexões ({})
 Connections / harness	Conexões / chicote
@@ -768,6 +775,7 @@ Core designations separated by blanks	Designações das veias separadas por espa
 Core labels placed by hand	Rótulos das veias posicionados manualmente
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Veias 1, 2, 3 … para os fios cruzados, mais GNYE
 Cores against the part: not verified, the part is unknown or states none	Condutores em relação à peça: não verificado, a peça é desconhecida ou não indica nenhum
+Cores needed	Condutores necessários
 Cores of the part the cable does not have: {}	Condutores da peça que o cabo não tem: {}
 Corner {}	Canto {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Canto: dois fios em ângulo reto; com a autoconexão ativa, os pontos de conexão voltados para os seus braços são ligados a ele
@@ -839,6 +847,7 @@ Dark grid	Grade escura
 Dash-dot	Traço-ponto
 Dashed	Tracejado
 Data entered by hand was replaced in {} macro boxes	Dados inseridos à mão foram substituídos em {} caixas de macro
+Data of the cable, its potentials or the part is missing, so this was not compared	Faltam dados do cabo, de seus potenciais ou da peça, por isso isto não foi comparado
 Data of the project: {}	Dados do projeto: {}
 Day	Dia
 Daylight	Luz do dia
@@ -941,6 +950,7 @@ Device selection	Seleção de dispositivo
 Device tags ({} of {} change)	Identificações dos dispositivos ({} de {} mudam)
 Device tags, separated by commas	Identificadores de dispositivo, separados por vírgulas
 Device {} exists: {} joins it with its functions, parts and places.	O dispositivo {} existe: {} é unido a ele com suas funções, peças e posições.
+Device {} with part {} placed in {}	Dispositivo {} com a peça {} posicionado em {}
 Device, terminal, wire and cable markers for marking software	Marcadores de dispositivo, borne, fio e cabo para software de marcação
 Devices ({})	Dispositivos ({})
 Devices are not copied: a device is placed once.	Os dispositivos não são copiados: um dispositivo é posicionado uma única vez.
@@ -1091,12 +1101,14 @@ Drop between two buildings to move it there	Solte entre dois edifícios para mov
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	Solte entre duas linhas para mover o gabinete para lá; um acoplado move-se dentro da sua fileira ou com ela
 Drop between two rows to move the room there, onto a level to put it on that level	Solte entre duas linhas para mover a sala para lá, sobre um pavimento para colocá-la nesse pavimento
 Drop {} here	Soltar {} aqui
+Drop {} here as a new device	Soltar {} aqui como novo dispositivo
 Drop {} onto one of the highlighted places	Solte {} em um dos locais destacados
 Drop {} onto {} to add it to the device	Solte {} sobre {} para adicioná-lo ao dispositivo
 Duct fill	Ocupação da canaleta
 Duct fill limit	Limite de ocupação da canaleta
 Duplicate	Duplicar
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	P. ex., um para o motor e um para o freio; caso contrário, um cabo por par de dispositivos
+Each cable takes the first part of the list with enough cores for its connections and spares, never a thinner one or one for a lower voltage.	Cada cabo recebe a primeira peça da lista com condutores suficientes para suas conexões e reservas, nunca uma mais fina nem para uma tensão menor.
 Each click into the page places the next one; Esc ends it	Cada clique na página posiciona a próxima; Esc encerra
 Each device tag of the column links to its device on a report page	Cada identificação de dispositivo da coluna leva ao seu dispositivo em uma página de relatório
 Each example builds on the one before and shows more of the features.	Cada exemplo se baseia no anterior e mostra mais funções.
@@ -1174,6 +1186,7 @@ Every file the repair changes is copied beside the project folder first. All oth
 Every hole and cutout is made as drawn.	Cada furo e cada recorte é feito como desenhado.
 Every item of the scope that meets the conditions must meet the requirement.	Todo item do escopo que atende às condições deve atender ao requisito.
 Every library item that can be judged is used.	Todos os itens de biblioteca que podem ser avaliados são usados.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	Cada novo valor da coluna fica num cabeçalho acima das suas linhas, a primeira coluna como a exterior; as linhas são ordenadas por elas
 Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Cada peça do projeto com a quantidade e os dispositivos, por fabricante, grupo de produtos ou estrutura: alterar quantidades, substituir peças
 Every project without a value of its own takes this one	Todo projeto sem valor próprio usa este
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Cada início começa sem projeto: projetos recentes, os projetos de demonstração e de exemplo e o tutorial
@@ -1319,6 +1332,7 @@ Frame of all pages that do not choose one	Moldura de todas as páginas que não 
 Free air	Ao ar livre
 Free air factor	Fator ao ar livre
 Free space in front of every device on the plate up to the door; parts add theirs (Service space)	Espaço livre à frente de cada dispositivo na placa até a porta; as peças acrescentam o seu (Service space)
+Free space round the item, kept by the checks and by what is placed beside it: that of its part, or given by hand	Espaço livre ao redor do item, respeitado pelas verificações e pelo que é posicionado ao lado: o da peça ou informado à mão
 Freestanding	No solo
 Freestanding PV array {}	Arranjo FV no solo {}
 Freestanding PV array {} placed; click for the next one · Esc: stop	Arranjo FV no solo {} colocado; clique para o próximo · Esc: parar
@@ -1424,7 +1438,7 @@ Half down	Meio abaixada
 Hand off as a job	Entregar como ordem
 Handed off as job {}	Entregue como ordem {}
 Handle	Ponto de fixação
-Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Ponto de fixação, deslocamento, centralização, repetição e comprimento do que é posicionado. A prévia mostra o que o clique faz.
+Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Ponto de fixação, deslocamento, distâncias, centralização, repetição e comprimento do que é posicionado. A prévia mostra o que o clique faz.
 Handle: {} · {}: next handle	Ponto de fixação: {} · {}: próximo ponto
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configuração de hardware e variáveis de CLP para o TIA Portal e outras ferramentas de CLP
 Harness navigator	Navegador de chicotes
@@ -1433,6 +1447,7 @@ Harness {} has blanks around its tag: remove them	O chicote {} tem espaços em v
 Head (CPU / coupler)	Cabeçote (CPU / acoplador)
 Header	Cabeçalho
 Header row	Linha de cabeçalho
+Headings	Cabeçalhos
 Heat map	Mapa de calor
 Heated to {} % of what trips it	Aquecido a {} % do disparo
 Heating elements, heating circuit manifolds and control boxes	Elementos de aquecimento, coletores de aquecimento e caixas de regulação
@@ -2100,6 +2115,7 @@ No blinds	Sem persianas
 No bus systems.	Nenhum sistema de barramento.
 No busbar	Sem barramento
 No cable passage to {}: wires to it are not routed	Nenhuma passagem de cabos para {}: os fios até ele não são roteados
+No cable to choose a part for.	Nenhum cabo para o qual escolher uma peça.
 No cables defined.	Nenhum cabo definido.
 No cables yet. Draw a cable definition across wires or add a cable.	Ainda não há cabos. Desenhe uma definição de cabo atravessando fios ou adicione um cabo.
 No change requests yet.	Ainda não há solicitações de alteração.
@@ -2138,6 +2154,7 @@ No other cabinet in the project	Nenhum outro armário no projeto
 No other symbol fits these placements	Nenhum outro símbolo se ajusta a estas colocações
 No panel items: place the devices in the panel layout.	Nenhum item do painel: posicione os dispositivos no layout do painel.
 No part matches.	Nenhuma peça corresponde.
+No part of the list fits	Nenhuma peça da lista serve
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Ainda não há peças marcadas para montagem no piso. Marque uma no gerenciamento de peças: editor de peças › Dados de montagem › Montagem no piso.
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	Ainda não há peças marcadas para montagem na parede. Marque uma no gerenciamento de peças: editor de peças › Dados de montagem › Montagem na parede.
 No parts of the product group Cables in the parts database.	Nenhuma peça do grupo de produtos Cabos no banco de dados de peças.
@@ -3135,6 +3152,9 @@ Select an item in the list or in the 3D view.	Selecione um item na lista ou na v
 Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Selecionar e arrastar elementos; as alças do selecionado mudam seu tamanho, a alça redonda o gira; Del exclui
 Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Selecione e arraste nós e contornos, os cantos de um contorno selecionado e sua alça redonda; arraste o fundo para deslocar, role para aplicar zoom
 Select assembly	Selecionar conjunto
+Select cable parts	Selecionar peças de cabo
+Select cable parts leaves this cable alone	Selecionar peças de cabo não altera este cabo
+Select cable parts…	Selecionar peças de cabo…
 Select device	Selecionar dispositivo
 Select none	Não selecionar nada
 Select objects on the page first	Selecione primeiro objetos na página
@@ -3298,6 +3318,7 @@ Simulation: click a push button or a switch to operate it, with Shift a push but
 Single step	Passo único
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Símbolos unifilares para os dispositivos de potência do esquema elétrico que ainda não têm nenhum, em uma nova página de visão geral
 Site plan, building {}	Planta de situação, edifício {}
+Size of the part	Tamanho da peça
 Size {} × {} mm	Tamanho {} × {} mm
 Sizes at the scale of the page, {}	Tamanhos na escala da página, {}
 Skip	Pular
@@ -3334,6 +3355,7 @@ Source project	Projeto de origem
 Space	Espaço
 Space behind the door that devices must keep free (door-mounted devices, handles)	Espaço atrás da porta que os dispositivos devem manter livre (dispositivos montados na porta, manoplas)
 Space kept free of routes, or for one class only: click two corners	Espaço mantido livre de rotas ou apenas para uma classe: clique em dois cantos
+Spare cores	Condutores de reserva
 Spare terminal {} added to {}	Borne de reserva {} adicionado a {}
 Spare terminals	Bornes de reserva
 Special text	Texto especial
@@ -3406,6 +3428,7 @@ Subproject saved as {}: its pages are locked until it is inserted	Subprojeto sal
 Subproject {} inserted: {} pages replaced by {}	Subprojeto {} inserido: {} páginas substituídas por {}
 Subprojects	Subprojetos
 Subsystem {}	Subsistema {}
+Subtotals	Subtotais
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Por exemplo =A1+CAB1 ou =A*, com os níveis abaixo. Os artigos, traduções, disposições de propriedades e códigos de página não têm lugar na estrutura e então permanecem.
 Suffix	Sufixo
 Suggested texts	Textos sugeridos
@@ -3632,6 +3655,7 @@ The linked file is not found; the embedded copy is drawn	O arquivo vinculado nã
 The list changed since it was shown	A lista mudou desde que foi exibida
 The list changed since it was shown. Try again.	A lista mudou desde que foi exibida. Tente novamente.
 The list changed since it was shown; nothing was changed.	A lista mudou desde que foi exibida; nada foi alterado.
+The list is empty: every cable part is taken, the nearest cross-section and then the fewest cores first.	A lista está vazia: toda peça de cabo é considerada, primeiro a seção mais próxima e depois o menor número de condutores.
 The list is not complete.	A lista não está completa.
 The list of the wires selected on the page shown, exported or not; they are not recorded as exported	A lista dos fios selecionados na página exibida, exportados ou não; eles não são registrados como exportados
 The local recovery copy is of {}: your latest changes are not in it yet	A cópia de recuperação local é de {}: as suas últimas alterações ainda não estão nela
@@ -3809,6 +3833,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Os estados dos dispositivos e os valores nos pontos de medição ao longo do tempo da simulação
 The status bar counts the coordinates in steps of the grid instead of mm	A barra de status conta as coordenadas em passos da grade em vez de mm
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	O passo das teclas de seta que movem a seleção ou o cursor do teclado: o tamanho da grade ou um passo próprio
+The sums of the total row below the rows of every heading	As somas da linha de total abaixo das linhas de cada cabeçalho
+The sums so far below the last row of a page that continues and above the first row of the next one	As somas até ali abaixo da última linha de uma página que continua e acima da primeira linha da seguinte
 The sun does not rise or set on this day	O sol não nasce nem se põe neste dia
 The sun is below the horizon	O sol está abaixo do horizonte
 The sun is seen from a seat	O sol é visto de um assento
@@ -3847,6 +3873,8 @@ The {} marked terminals of {}	Os {} bornes marcados de {}
 Their places, sizes and busbars are set in the Buildings pane.	Os seus lugares, medidas e barramentos são definidos no painel Edifícios.
 Theme	Tema
 Then by…	Depois por…
+Then choose their parts from the preselection list	Depois escolher suas peças na lista de pré-seleção
+Then number the generated cables	Depois numerar os cabos gerados
 There are several planned devices {} in the segment: change the tag of one of them	Há vários dispositivos planejados {} no segmento: altere a identificação de um deles
 There are several segments {}: rename one of them	Há vários segmentos {}: renomeie um deles
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Esses aspectos permanecem na página e seus dispositivos os herdam, mas o nome completo da página, as referências cruzadas e os números de página os omitem
@@ -4034,6 +4062,7 @@ Visible	Visível
 Voltage (line to line)	Tensão (entre fases)
 Voltage at maximum power	Tensão na potência máxima
 Voltage drop: {} V ({} %)	Queda de tensão: {} V ({} %)
+Voltage up to	Tensão até
 Voltage: {} V AC	Tensão: {} V CA
 Voltage: {} V DC	Tensão: {} V CC
 WASM plugin (ZIP)	Plug-in WASM (ZIP)
@@ -4086,6 +4115,7 @@ Where the wire starts and ends: a connection point from the part data, one gener
 Where {} is used	Onde {} é usada
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Se as colunas recomeçam em cada página ou continuam pelas páginas do projeto ou da mesma estrutura
 Which representation types refer to each other	Quais tipos de representação se referem uns aos outros
+While a device is moved or placed, thin lines to the devices in the enclosure it is connected with	Enquanto um dispositivo é movido ou posicionado, linhas finas até os dispositivos do painel aos quais está conectado
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Enquanto uma ferramenta espera um ponto: digite-o em mm como x y a partir do ponto base, @dx dy ou @comprimento<ângulo a partir do último ponto, ou !x y na página; atua como um clique
 Who created the project on the project server and when; not the drawing author below	Quem criou o projeto no servidor de projetos e quando; não é o autor do desenho abaixo
 Who deleted an object is shown once the changes are saved	Quem eliminou um objeto é mostrado assim que as alterações são guardadas
@@ -4106,6 +4136,7 @@ Width × depth	Largura × profundidade
 Width × height	Largura × altura
 Width × height (mm)	Largura × altura (mm)
 Width × height × depth	Largura × altura × profundidade
+Width, height and depth of its part again	De novo a largura, a altura e a profundidade da peça
 Window {}	Janela {}
 Windows	Janelas
 Windows of the room	Janelas da sala
@@ -4244,6 +4275,7 @@ empty	vazia
 from the definition point on page {}	do ponto de definição na página {}
 from the parts	das peças
 from the wire	do fio
+from this many cores in use	a partir deste número de condutores em uso
 given	fixado
 horizontal	horizontal
 if	se
@@ -4335,6 +4367,7 @@ x {}, z {}	x {}, z {}
 {} (in development)	{} (em desenvolvimento)
 {} (locked by {})	{} (bloqueado por {})
 {} (missing)	{} (ausente)
+{} (new)	{} (novo)
 {} (no such device)	{} (dispositivo inexistente)
 {} (not defined)	{} (não definido)
 {} (not placed in the layout)	{} (não colocado no layout)

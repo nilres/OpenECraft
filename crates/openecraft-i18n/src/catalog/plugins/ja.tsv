@@ -491,7 +491,7 @@ Flat roofs and freestanding: direction the modules face in degrees, counter-cloc
 Follows the connection of a wire over all pages: its net up to the next connection points, its signal on through terminals and protective devices, or its potential on through switching devices too	電線の接続をすべてのページで追跡します: 次の接続点までのネット、端子と保護機器を通した信号、または開閉機器も通した電位
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	シンボルの場合: 代わりに描画される付属シンボルのキー（例: coil）。両方に同じ接続点が必要です
 Forgets the whole record instead: every wire is new again	代わりに記録をすべて消去します: すべての電線が再び新規になります
-Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	フォーム: title、columns、rows、filters [{column, op, value, negated, inactive}]、sort [{column, descending}]、group、blank_repeats、widths、text_size、graphic (端子図とケーブル図を図面として出力), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
+Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], headings [columns], subtotals, carry, align {column: Left, Center or Right}	フォーム: title、columns、rows、filters [{column, op, value, negated, inactive}]、sort [{column, descending}]、group、blank_repeats、widths、text_size、graphic (端子図とケーブル図を図面として出力), totals [columns], hide_sums, shade_rows, new_page [columns], headings [columns], subtotals, carry, align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	デバイス名の形式、フォーマット言語の式：letter、n（カウンター、単独または pad(n, width)）、page、column と row を & で連結。既定はプロジェクトのタグ形式（device_tags）、なければ letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	デバイス名の形式、フォーマット言語の式：letter、n（カウンター、単独または pad(n, width)）、page、column と row を & で連結。例：letter & pad_digits(page, 2) & \".\" & column & row は -Q09.2B
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	スキーム format の書式: {n} (カウンター)、{page}、{column}、{row}、{potential}、{kind}、{color}、{cross_section}
@@ -500,9 +500,13 @@ Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, rou
 Foundation earth electrode: how far inside the outer walls (default 100), ring: how far outside them (default 1000), mm	基礎接地極：外壁の内側への距離 (既定 100)、環状：外側への距離 (既定 1000)、mm
 Foundation earth electrode: its largest mesh, mm (default 20000)	基礎接地極：最大の網目、mm (既定 20000)
 Frame to start from when the frame is new (default: A3 landscape)	新しい図枠の場合の元になる図枠 (既定: A3 landscape)
+Free space above it in mm, before that of its part	上の空き（mm）。部品の値より優先
+Free space below it in mm, before that of its part	下の空き（mm）。部品の値より優先
 Free space between two devices in mm (0 by default)	2 つの機器の間の空き (mm、既定は 0)
 Free space between two of them in mm (0 by default)	2 つの間の空き (mm、既定は 0)
 Free space in front of every device on the plate	取付板上の各デバイスの前面の空きスペース
+Free space to its left in mm, before that of its part	左の空き（mm）。部品の値より優先
+Free space to its right in mm, before that of its part	右の空き（mm）。部品の値より優先
 Freestanding PV arrays stand on posts (mounting ground)	野立てPVアレイは杭の上に立ちます (取付 ground)
 Freestanding: height of the lower edge of the modules above the ground in mm (default 800)	野立て：地面からのモジュール下端の高さ (mm) (既定 800)
 Freestanding: modules on top of each other on a table (default 2)	野立て：1 つの架台に上下に並ぶモジュール数 (既定 2)
@@ -563,6 +567,7 @@ Give x and z with the number of one point: the point that is moved or the point 
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	建物に雷保護システムを設定または変更します。クラス、引下げ導線の数、導体の部品。棟と隅棟の受雷導体 (陸屋根では網目)、接地極までの試験用接続端子付き引下げ導線。削除もできます
 Gives a cabinet the mounting planes, the area of the mounting plate and the settings of items (fastening, drilling pattern, collision class, closed and preferred ducts) that another cabinet has and it lacks; no item is added, and what is left to do by hand is listed in open	別のエンクロージャーにあり、このエンクロージャーにない取付面、取付板の範囲、要素の設定 (固定方法、穴あけパターン、干渉クラス、閉止と優先のダクト) を追加します。要素は追加されず、手動で行うことは open に表示されます
 Gives a numbering scheme of wires and devices as the text of a file, which import_designation_scheme and the pane Schemes read into another project	電線と機器の番号体系をファイルのテキストとして返します。import_designation_scheme とペイン Schemes が別のプロジェクトに読み込みます
+Gives a device or accessory the width, height and depth of its part again	デバイスまたは付属品を部品の幅、高さ、奥行きに戻します
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	ページに、その種類の組み込みタイプに基づくタイプを設定します。機能を含むページにはグラフィックタイプを設定できません
 Gives a page template of the project a page type based on the built-in type of its kind, for the pages made from it; a graphic type is refused for a template with functions	プロジェクトのページテンプレートに、その種類の組み込みタイプに基づくページタイプを、そこから作成するページのために設定します。機能を含むテンプレートにはグラフィックタイプを設定できません
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	プロジェクトの部品に、EULUMDAT(.ldt)または IES(.ies)ファイルのテキストからメーカーの配光を与えるか、取り除きます。照明計算は、この部品を持つすべての照明器具にそれを使います
@@ -895,6 +900,7 @@ Macro of the library (default: its only macro) or of the project; one the standa
 Macro that generates its schematic	回路図を生成するマクロ
 Main terminals (default); false: ordinary ones	主端子 (既定)。false: 通常の端子
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	保守率: ランプの劣化と表面の汚れの後に残る光の割合、0より大きく1まで(初期値 0.8)
+Makes a device of a part that has no symbol in the schematic and puts it into an enclosure: it has the function definition of the product group of its part, and the next free tag of its letters without a tag given	回路図にシンボルのない部品からデバイスを作成し、盤に配置します。部品の製品グループの機能定義を持ち、タグの指定がなければ、その文字の次の空いているタグになります
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	機能をそのデバイスの主機能にします。デバイスの他の主機能のシンボルは補助機能になります
 Makes pages or page items content of a project option	ページまたはページアイテムをプロジェクトオプションの内容にします
 Makes terminals of a strip main terminals, or ordinary ones again. A main terminal begins an area that reaches to the next main terminal: a device on the rail that can have a part of its own (set_area_part); an ordinary terminal gives up the part of its area. In a block only the first terminal can be one	端子台の端子を主端子にするか、通常の端子に戻します。主端子は次の主端子まで続く領域の始まりで、独自の部品を持てるレール上のデバイスです (set_area_part)。通常の端子にすると領域の部品は外れます。ブロックでは最初の端子だけを主端子にできます
@@ -1131,6 +1137,7 @@ One name per line; * stands for any characters, ? for one. Empty: all	1 行に 1
 One row per printed label instead of a count	数量の代わりに印刷するラベルごとに 1 行
 Only a cable duct can be closed or preferred	閉止または優先に設定できるのは配線ダクトだけです
 Only a cutout has a shape, a diameter, a turn and a corner radius	形状、直径、回転、角の半径があるのは切り欠きだけです
+Only a device or accessory has clearances	クリアランスを持つのはデバイスまたは付属品だけです
 Only a round cutout, a hexagon and an octagon have a diameter	直径があるのは円形の切り欠き、6角形、8角形だけです
 Only a symbol can be copied under another key, that of a shipped symbol: {}	別のキー（付属シンボルのキー）でコピーできるのはシンボルだけです: {}
 Only connections at a function with one of these function definitions get a number: the keys of list_function_definitions (empty: all)	これらの機能定義のいずれかを持つ機能の接続だけが番号を受け取ります: list_function_definitions のキー (空: すべて)
@@ -1689,6 +1696,7 @@ Takes items of the page into a macro box, out of another one they are in unless 
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	エンクロージャーメーカーのコンフィギュレーターで構成したエンクロージャー (JSON) を取り込みます: システム、サイズ、コンポーネント、付属品、切り欠き
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	製造からのフィードバック (CSV または JSON) を取り込みます: ジョブ、プログラム、工程、アイテム、ステータス、偏差、時間、メッセージ
 Takes pages or page items out of their project option (hidden content is shown again)	ページまたはページアイテムをプロジェクトオプションから外します (非表示の内容が再表示されます)
+Takes the clearances given by hand away: those of the part apply again	手動で指定したクリアランスを削除します。部品の値が再び有効になります
 Takes the deleted and changed wires off the removal list, once the workshop has taken them out	作業場が取り外した後、削除および変更された電線を取り外し一覧から消します
 Takes the item's own setting of machining off: made by machine or by hand as its surface (machining_strategy by_hand)	アイテム自身の加工設定を解除：その面と同じく機械または手作業で加工（machining_strategy by_hand）
 Takes the pin back: a sync offers newer copies of the item again	固定を解除します：同期は再び項目の新しいコピーを提示します
@@ -1801,6 +1809,7 @@ The ordered standards of the project that library items are looked up in, first 
 The pages do not use the aspect {}	ページはアスペクト {} を使用していません
 The pages to move (names separated by commas)	移動するページ（名前をコンマ区切り）
 The pattern of the part numbers, with {prefix}, {type}, {order} and {class}. Empty: the prefix and the type number with a dot between	部品番号のパターン。{prefix}、{type}、{order}、{class} を使えます。空: プレフィックスと型式番号を点でつなぎます
+The part of item {} has no size	項目 {} の部品にサイズがありません
 The pieces would lie on one another: give dx or dy	部分が互いに重なります: dx または dy を指定してください
 The plinth height must not be negative	台座の高さに負の値は指定できません
 The plot frame {} is in use	図枠 {} は使用中です

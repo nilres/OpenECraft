@@ -29,6 +29,7 @@ mod arrange_ui;
 mod assistant_ui;
 mod backstage;
 mod cable_numbering_ui;
+mod cable_selection_ui;
 mod cablegen_ui;
 mod cables_ui;
 mod cable_rename;
@@ -218,6 +219,8 @@ pub struct App {
     rename_cable: Option<cable_rename::Draft>,
     /// The Generate cables dialog.
     cable_gen: cablegen_ui::CableGen,
+    /// The Select cable parts dialog.
+    cable_selection: cable_selection_ui::CablePartSelection,
     /// The Number cables dialog.
     cable_numbering: cable_numbering_ui::CableNumbering,
     /// The picker of Replace symbol, while it is open.
@@ -265,7 +268,7 @@ pub struct App {
     parts_db: PartsDb,
     parts_ui: PartsUi,
     workspace: Workspace,
-    panel_ui: PanelUi,
+    panel_ui: Box<PanelUi>,
     /// The copy of the project the panel layout views and the parts management draw on.
     view_copy: openecraft_panes::app::ViewCopy,
     wiring_ui: WiringUi,
@@ -426,7 +429,7 @@ pub struct App {
     /// Language the texts kept between frames were made in.
     shown_lang: openecraft_i18n::Lang,
     /// Project server: shared projects and locks.
-    remote: crate::remote::Remote,
+    remote: Box<crate::remote::Remote>,
     /// The open project is a local copy of this server project (restored from the last
     /// session or closed on the server), not the shared project itself.
     recovery: Option<crate::startup::ServerProject>,
@@ -472,7 +475,7 @@ pub struct App {
     assistant: crate::assistant::Assistant,
     plugins_ui: plugins_ui::PluginsUi,
     /// The autosaved project and parts database (IndexedDB in the browser).
-    autosave: crate::autosave::Autosave,
+    autosave: Box<crate::autosave::Autosave>,
     /// The project folders kept on the browser's private file system (none on the desktop).
     browser: Option<crate::browser_projects::BrowserProjects>,
     /// The project is a folder of the browser's file system another tab edits: shown, not saved.
@@ -816,6 +819,7 @@ impl App {
             rename_cable: None,
             cable_gen: Default::default(),
             cable_numbering: Default::default(),
+            cable_selection: Default::default(),
             replace_symbol: None,
             bulk_replace: Default::default(),
             format: None,
@@ -843,7 +847,7 @@ impl App {
             parts_db,
             parts_ui,
             workspace,
-            panel_ui: PanelUi::default(),
+            panel_ui: Box::default(),
             view_copy: Default::default(),
             wiring_ui: WiringUi::default(),
             simulation: Default::default(),
@@ -940,7 +944,7 @@ impl App {
             session_log: Default::default(),
             title: String::new(),
             shown_lang: openecraft_i18n::lang(),
-            remote,
+            remote: Box::new(remote),
             recovery,
             reconnect: None,
             link: None,
@@ -970,7 +974,7 @@ impl App {
             plugins,
             assistant: crate::assistant::Assistant::new(assistant),
             plugins_ui: plugins_ui::PluginsUi::with_folders(plugin_folders).with_trusted(script_triggers).with_store(stored::app_store(), &cc.egui_ctx, disabled_plugins).with_asks(asks),
-            autosave,
+            autosave: Box::new(autosave),
             browser,
             browser_read_only: false,
             text_heights: BTreeSet::new(),
