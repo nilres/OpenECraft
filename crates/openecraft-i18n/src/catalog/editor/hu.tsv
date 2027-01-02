@@ -3736,6 +3736,7 @@ Those the function templates of the parts name; a row without one stays as it is
 Three fingers	Három ujj
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Itt három vezetéknek kell találkoznia: egynek az irányában és kettőnek keresztben. Addig a kapcsolat a kapcsolási rajz sorrendjében fűződik.
 Three-phase short-circuit current at the supply point	Háromfázisú zárlati áram a betáplálási pontnál
+Tighten with {} Nm	Húzza meg {} Nm nyomatékkal
 Tilt	Dőlésszög
 Time for the way	Az út ideje
 Time span	Időtartam
@@ -4457,6 +4458,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: csupaszítás {} mm, {}
 {}: the daylight of every hour of the year	{}: a nappali fény az év minden órájára
 {}: the year of {}	{}: {} éve
+{}: tighten with {} Nm	{}: húzza meg {} Nm nyomatékkal
 {}: {} %, {} of {} items alike	{}: {} %, hasonló elemek: {} / {}
 {}: {} addresses changed	{}: {} cím módosítva
 {}: {} changes in the open project (not saved yet)	{}: {} módosítás a megnyitott projektben (még nincs mentve)

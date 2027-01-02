@@ -3623,6 +3623,7 @@ Those the function templates of the parts name; a row without one stays as it is
 Three fingers	3 本指
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	ここで3本の接続線が交わる必要があります：1本はその方向に、2本は横方向に。それまでは接続は回路図の順序でつながれます。
 Three-phase short-circuit current at the supply point	電源供給点での三相短絡電流
+Tighten with {} Nm	{} Nm で締め付ける
 Tilt	傾斜角
 Time for the way	行程の時間
 Time span	時間範囲
@@ -4322,6 +4323,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}：被覆除去 {} mm、{}
 {}: the daylight of every hour of the year	{}: 1年の各時間の昼光
 {}: the year of {}	{}: {} の年
+{}: tighten with {} Nm	{}: {} Nm で締め付ける
 {}: {} %, {} of {} items alike	{}: {} %、近い要素 {} / {}
 {}: {} addresses changed	{}: {} 個のアドレスを変更しました
 {}: {} changes in the open project (not saved yet)	{}: 開いているプロジェクトで {} 件の変更 (未保存)

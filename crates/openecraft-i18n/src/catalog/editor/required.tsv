@@ -5700,6 +5700,7 @@ Three wires must meet here: one in its direction and two across. Until then the 
 Three-phase short-circuit current at the supply point	Dreipoliger Kurzschlussstrom am Einspeisepunkt	Courant de court-circuit triphasé au point d'alimentation	Corriente de cortocircuito trifásica en el punto de alimentación
 Through all levels; move it to its place in the building's floor plan	Durch alle Ebenen; an seinen Platz im Gebäudegrundriss schieben	À travers tous les niveaux ; déplacez-la à sa position dans le plan du bâtiment	A través de todos los niveles; muévalo a su posición en la planta del edificio
 Tick the rows to import	Hake die Zeilen an, die importiert werden sollen	Cochez les lignes à importer	Marque las filas que desea importar
+Tighten with {} Nm	Mit {} Nm anziehen	Serrer à {} Nm	Apretar con {} Nm
 Tilt	Neigung	Inclinaison	Inclinación
 Time for the way	Zeit für den Weg	Temps de la course	Tiempo del recorrido
 Time span	Zeitspanne	Période	Intervalo de tiempo
@@ -6738,6 +6739,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {}: the daylight of every hour of the year	{}: das Tageslicht jeder Stunde des Jahres	{} : la lumière du jour de chaque heure de l'année	{}: la luz diurna de cada hora del año
 {}: the fields of this item cannot be compared, its kind keeps it in a record of the project	{}: Die Felder dieses Elements können nicht verglichen werden, seine Art hält es in einem Datensatz des Projekts	{} : les champs de cet élément ne peuvent pas être comparés, son type le garde dans un enregistrement du projet	{}: los campos de este elemento no se pueden comparar, su tipo lo guarda en un registro del proyecto
 {}: the year of {}	{}: das Jahr aus {}	{} : l'année de {}	{}: el año de {}
+{}: tighten with {} Nm	{}: mit {} Nm anziehen	{} : serrer à {} Nm	{}: apretar con {} Nm
 {}: {} %, {} of {} items alike	{}: {} %, {} von {} Elementen ähnlich	{} : {} %, {} éléments sur {} semblables	{}: {} %, {} de {} elementos parecidos
 {}: {} addresses changed	{}: {} Adressen geändert	{} : {} adresses modifiées	{}: {} direcciones cambiadas
 {}: {} becomes {}	{}: {} wird zu {}	{} : {} devient {}	{}: {} pasa a ser {}

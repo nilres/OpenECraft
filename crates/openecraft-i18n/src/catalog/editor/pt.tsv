@@ -3732,6 +3732,7 @@ Those the function templates of the parts name; a row without one stays as it is
 Three fingers	Três dedos
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Aqui devem encontrar-se três fios: um na sua direção e dois transversais. Até então a conexão é encadeada na ordem do esquema.
 Three-phase short-circuit current at the supply point	Corrente de curto-circuito trifásica no ponto de alimentação
+Tighten with {} Nm	Apertar com {} Nm
 Tilt	Inclinação
 Time for the way	Tempo do curso
 Time span	Intervalo de tempo
@@ -4452,6 +4453,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: desencapar {} mm, {}
 {}: the daylight of every hour of the year	{}: a luz do dia de cada hora do ano
 {}: the year of {}	{}: o ano de {}
+{}: tighten with {} Nm	{}: apertar com {} Nm
 {}: {} %, {} of {} items alike	{}: {} %, {} de {} itens semelhantes
 {}: {} addresses changed	{}: {} endereços alterados
 {}: {} changes in the open project (not saved yet)	{}: {} alterações no projeto aberto (ainda não salvas)

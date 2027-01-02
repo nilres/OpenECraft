@@ -1350,7 +1350,7 @@ impl PropertiesState<'_> {
     /// The wire `wi` of page `pi` with the id `id`: its potential, its fields and the harnesses of its connections.
     #[allow(clippy::too_many_lines)]
     pub fn wire_properties(&mut self, ui: &mut egui::Ui, pi: usize, wi: usize, id: u64, out: &mut Edits) {
-        let nl = &self.session.analysis.netlist;
+        let nl = self.session.analysis.drawn(&self.session.prj);
         if let Some(&n) = nl.wire_net.get(&id) {
             let net = &nl.nets[n];
             ui_kit::card(ui, |ui| {

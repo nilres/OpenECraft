@@ -3617,6 +3617,7 @@ Those the function templates of the parts name; a row without one stays as it is
 Three fingers	三指
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	此处必须有三条连接线相交：一条沿其方向，两条横向。在此之前连接按原理图顺序串接。
 Three-phase short-circuit current at the supply point	电源进线点的三相短路电流
+Tighten with {} Nm	以 {} Nm 拧紧
 Tilt	倾角
 Time for the way	行程时间
 Time span	时间范围
@@ -4315,6 +4316,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}：剥线 {} mm，{}
 {}: the daylight of every hour of the year	{}：全年每小时的日光
 {}: the year of {}	{}：{} 的一年
+{}: tighten with {} Nm	{}：以 {} Nm 拧紧
 {}: {} %, {} of {} items alike	{}：{} %，相近元素 {} / {}
 {}: {} addresses changed	{}：已更改 {} 个地址
 {}: {} changes in the open project (not saved yet)	{}：已打开的项目中有 {} 处更改（尚未保存）
