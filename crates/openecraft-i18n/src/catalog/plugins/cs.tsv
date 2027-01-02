@@ -358,7 +358,8 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Označení přístrojů členů v pořadí míst, oddělená čárkami nebo mezerami
 Device {} already exists; with merge, {} joins it	Přístroj {} již existuje; s merge se s ním {} sloučí
 Device {} is not numbered: it is on a released page or not among the devices to number	Přístroj {} se nečísluje: je na uvolněné stránce nebo nepatří mezi číslované přístroje
-Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Přístroje, které projekt již obsahuje: new (výchozí; kopie jsou přístroje s vlastním označením), keep (zkopírované funkce se připojí k přístroji se stejným označením) nebo later (samostatné přístroje s označením jako -K1? pro renumber_devices s only_open)
+Devices the project has already when they are pasted or copied: new (tags of their own, default), keep (the functions join the device of the same tag) or later (devices of their own with -K1?, to be numbered later)	Přístroje, které projekt již obsahuje, při vložení nebo kopírování: new (vlastní označení, výchozí), keep (funkce se připojí k přístroji se stejným označením) nebo later (samostatné přístroje s -K1?, k pozdějšímu očíslování)
+Devices the project has already, by default as device_tags has it in paste: new (the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Přístroje, které projekt již obsahuje, výchozí je nastavení paste z device_tags: new (kopie jsou přístroje s vlastním označením), keep (zkopírované funkce se připojí k přístroji se stejným označením) nebo later (samostatné přístroje s označením jako -K1? pro renumber_devices s only_open)
 Devices with parts that are phased out or discontinued, and their change to the successors	Přístroje s dobíhajícími artikly nebo artikly s ukončenou výrobou a jejich převedení na nástupce
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Přístroje, vodiče, potenciály, kabely, svorkovnice, PLC, rozváděč, tekutiny, elektrické výpočty, struktura a překlady
 Diameter in mm	Průměr v mm
@@ -1956,6 +1957,7 @@ Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference,
 Unknown units: {} (mm, in or fraction)	Neznámé jednotky: {} (mm, in nebo fraction)
 Unknown usage {}: use used, unused or deprecated	Neznámé použití {}: zadejte used, unused nebo deprecated
 Unknown value for insertion: {} (number, later or empty)	Neznámá hodnota pro insertion: {} (number, later nebo empty)
+Unknown value for paste: {} (new, keep or later)	Neznámá hodnota pro paste: {} (new, keep nebo later)
 Unknown value for per: {} (connection or wire)	Neznámá hodnota pro per: {} (connection nebo wire)
 Unknown vertical anchor: {}	Neznámé svislé ukotvení: {}
 Unknown way of opening: {}	Neznámý způsob otevírání: {}

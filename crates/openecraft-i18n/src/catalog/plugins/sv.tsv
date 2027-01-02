@@ -358,7 +358,8 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Medlemmarnas apparatbeteckningar i platsordning, åtskilda med kommatecken eller blanksteg
 Device {} already exists; with merge, {} joins it	Apparaten {} finns redan; med merge slås {} ihop med den
 Device {} is not numbered: it is on a released page or not among the devices to number	Apparat {} numreras inte: den finns på en frisläppt sida eller hör inte till apparaterna som numreras
-Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Apparater som redan finns i projektet: new (standard; kopiorna är apparater med egna beteckningar), keep (de kopierade funktionerna hör till apparaten med samma beteckning) eller later (egna apparater med en beteckning som -K1? för renumber_devices med only_open)
+Devices the project has already when they are pasted or copied: new (tags of their own, default), keep (the functions join the device of the same tag) or later (devices of their own with -K1?, to be numbered later)	Apparater som redan finns i projektet när de klistras in eller kopieras: new (egna beteckningar, standard), keep (funktionerna hör till apparaten med samma beteckning) eller later (egna apparater med -K1?, som numreras senare)
+Devices the project has already, by default as device_tags has it in paste: new (the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Apparater som redan finns i projektet, som standard enligt paste i device_tags: new (kopiorna är apparater med egna beteckningar), keep (de kopierade funktionerna hör till apparaten med samma beteckning) eller later (egna apparater med en beteckning som -K1? för renumber_devices med only_open)
 Devices with parts that are phased out or discontinued, and their change to the successors	Apparater med artiklar som fasas ut eller har utgått, och deras byte till efterföljarna
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Apparater, ledningar, potentialer, kablar, plintrader, PLC, skåp, fluid, elektriska beräkningar, struktur och översättningar
 Diameter in mm	Diameter i mm
@@ -1956,6 +1957,7 @@ Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference,
 Unknown units: {} (mm, in or fraction)	Okända enheter: {} (mm, in eller fraction)
 Unknown usage {}: use used, unused or deprecated	Okänd användning {}: ange used, unused eller deprecated
 Unknown value for insertion: {} (number, later or empty)	Okänt värde för insertion: {} (number, later eller empty)
+Unknown value for paste: {} (new, keep or later)	Okänt värde för paste: {} (new, keep eller later)
 Unknown value for per: {} (connection or wire)	Okänt värde för per: {} (connection eller wire)
 Unknown vertical anchor: {}	Okänd lodrät förankring: {}
 Unknown way of opening: {}	Okänt sätt att öppna: {}

@@ -597,6 +597,12 @@ Fragezeichen* nummeriert sie in einem Lauf und lässt alle anderen Kennzeichen. 
 sie die Prüfung `open_tags`, ebenso Kabel mit einem solchen Kennzeichen. Befehle: `copy_items`
 mit `tags` `later`, `renumber_devices` mit `only_open`.
 
+*Betriebsmittelkennzeichen…* legt für das Projekt fest, was *Einfügen* und *Mehrfach kopieren…* mit
+Betriebsmitteln tun, die es schon hat: neue Kennzeichen (Standard), Kennzeichen behalten oder später zu nummerierende
+Kennzeichen. *Einfügen mit neuen Kennzeichen* und die beiden Befehle oben gehen dem vor. Befehle: `device_tags` mit
+`paste`; `copy_items` ohne `tags` folgt der Einstellung. Makros folgen ihr nicht: Ihre Betriebsmittel
+erhalten immer neue Kennzeichen.
+
 ## Texte
 
 Freie Texte mit Drehung (0 … 359°, z. B. aufwärts lesend entlang einer

@@ -358,7 +358,8 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Oznaczenia urządzeń członków w kolejności miejsc, oddzielone przecinkami lub spacjami
 Device {} already exists; with merge, {} joins it	Urządzenie {} już istnieje; z merge {} zostanie z nim połączone
 Device {} is not numbered: it is on a released page or not among the devices to number	Urządzenie {} nie jest numerowane: znajduje się na wydanej stronie lub nie należy do numerowanych urządzeń
-Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Urządzenia, które projekt już zawiera: new (domyślnie; kopie są urządzeniami z własnymi oznaczeniami), keep (skopiowane funkcje dołączają do urządzenia o tym samym oznaczeniu) lub later (osobne urządzenia z oznaczeniem takim jak -K1? dla renumber_devices z only_open)
+Devices the project has already when they are pasted or copied: new (tags of their own, default), keep (the functions join the device of the same tag) or later (devices of their own with -K1?, to be numbered later)	Urządzenia, które projekt już zawiera, przy wklejaniu lub kopiowaniu: new (własne oznaczenia, domyślnie), keep (funkcje dołączają do urządzenia o tym samym oznaczeniu) lub later (osobne urządzenia z -K1?, do późniejszej numeracji)
+Devices the project has already, by default as device_tags has it in paste: new (the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Urządzenia, które projekt już zawiera, domyślnie zgodnie z paste w device_tags: new (kopie są urządzeniami z własnymi oznaczeniami), keep (skopiowane funkcje dołączają do urządzenia o tym samym oznaczeniu) lub later (osobne urządzenia z oznaczeniem takim jak -K1? dla renumber_devices z only_open)
 Devices with parts that are phased out or discontinued, and their change to the successors	Urządzenia z artykułami wycofywanymi lub wycofanymi oraz ich zamiana na następców
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Urządzenia, przewody, potencjały, kable, listwy zaciskowe, PLC, zabudowa szafy, technika płynowa, obliczenia elektryczne, struktura i tłumaczenia
 Diameter in mm	Średnica w mm
@@ -1959,6 +1960,7 @@ Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference,
 Unknown units: {} (mm, in or fraction)	Nieznane jednostki: {} (mm, in lub fraction)
 Unknown usage {}: use used, unused or deprecated	Nieznane użycie {}: podaj used, unused lub deprecated
 Unknown value for insertion: {} (number, later or empty)	Nieznana wartość dla insertion: {} (number, later lub empty)
+Unknown value for paste: {} (new, keep or later)	Nieznana wartość dla paste: {} (new, keep lub later)
 Unknown value for per: {} (connection or wire)	Nieznana wartość dla per: {} (connection lub wire)
 Unknown vertical anchor: {}	Nieznane zakotwiczenie pionowe: {}
 Unknown way of opening: {}	Nieznany sposób otwierania: {}

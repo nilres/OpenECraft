@@ -746,7 +746,6 @@ Copies the symbols of the plugins into the project library, where the Insert cen
 Copies to {}	Copia para {}
 Copper busbar system: click start and end point	Sistema de barramentos de cobre: clique no ponto inicial e no ponto final
 Copy	Copiar
-Copy / cut / paste (devices get new tags)	Copiar / recortar / colar (os dispositivos recebem novos identificadores)
 Copy as a new machine	Copiar como nova máquina
 Copy as new	Copiar como novo
 Copy built-in…	Copiar integrado…
@@ -936,6 +935,7 @@ Device properties	Propriedades do dispositivo
 Device selection	Seleção de dispositivo
 Device tags ({} of {} change)	Identificações dos dispositivos ({} de {} mudam)
 Device tags, separated by commas	Identificadores de dispositivo, separados por vírgulas
+Device tags…	Identificadores de dispositivo…
 Device {} exists: {} joins it with its functions, parts and places.	O dispositivo {} existe: {} é unido a ele com suas funções, peças e posições.
 Device, terminal, wire and cable markers for marking software	Marcadores de dispositivo, borne, fio e cabo para software de marcação
 Devices ({})	Dispositivos ({})
@@ -1662,6 +1662,7 @@ Keep the identifying letters of each cable	Manter as letras de identificação d
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Manter a chave no armazenamento de credenciais do sistema; caso contrário, ela vale até o editor fechar
 Keep the luminaires on the ceiling	Manter as luminárias no teto
 Keep the numbers given	Manter os números atribuídos
+Keep the tags	Manter os identificadores
 Keep the terminal designations	Manter as designações dos bornes
 Keep the values	Manter os valores
 Keep their part	Manter a peça deles
@@ -2065,6 +2066,7 @@ New subsection	Nova subseção
 New swing frame	Novo quadro basculante
 New symbol	Novo símbolo
 New tag for {}	Novo identificador para {}
+New tags	Novos identificadores
 New terminal strip	Nova régua de bornes
 New terminal strip…	Nova régua de bornes…
 New title block	Nova legenda
@@ -2517,6 +2519,8 @@ Paste pages adapted	Colar páginas adaptadas
 Paste pages adapted…	Colar páginas adaptadas…
 Paste rows	Colar linhas
 Paste to number later	Colar para numerar depois
+Paste with new tags	Colar com novos identificadores
+Pasted devices the project has already get new tags, or what Device tags… sets for pasting	Os dispositivos colados que o projeto já tem recebem novos identificadores, ou o que Identificadores de dispositivo… define para colar
 Patches of sunlight	Manchas de sol
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Caminho para cabos, tubos ou fios sobre a placa: clique nos cantos, clique duplo ou Enter para concluir
 Path function text	Texto de função do caminho
@@ -3451,6 +3455,7 @@ Table import failed: {}	Falha na importação da tabela: {}
 Tablet mode	Modo tablet
 Tag field	Campo de identificador
 Tag placed by hand	Identificador posicionado manualmente
+Tags to be numbered later (-K1?)	Identificadores a numerar depois (-K1?)
 Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	Usar os números livres a partir do valor inicial; caso contrário, continuar após o maior número do que não é numerado
 Take multi-line from the open page	Usar multifilar da página aberta
 Take off all plastic covers	Retirar todas as tampas plásticas
@@ -3673,6 +3678,7 @@ The open symbol has objects: import the drawing as a new symbol or append it to 
 The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	Não é possível gravar o diário de operações do projeto, e os arquivos do projeto aguardam: a sua resposta sobre o formato de arquivo mais recente, ou o fim de uma tarefa ou de uma mesclagem na pasta. Até lá, as alterações estão apenas na memória deste programa. Mantenha-o aberto; Salvar informa o que os arquivos aguardam.
 The order of the terminals on the strip changes	A ordem dos bornes na régua muda
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	As normas ordenadas em que os itens de biblioteca do projeto são procurados, as listas de tipos individuais e cada item com sua norma e fixação
+The other paste commands go before this setting.	Os outros comandos de colar têm prioridade sobre esta configuração.
 The page belongs to a switched-off option – read only	A página pertence a uma opção desativada – somente leitura
 The page has changed	A página foi alterada
 The page keeps this grid size; the other pages use yours	A página mantém este tamanho de grade; as outras páginas usam o seu tamanho de grade geral
@@ -3688,6 +3694,7 @@ The part picture is no longer in the symbol	A imagem da peça não está mais no
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	O banco de dados de peças é compartilhado por todos os projetos. As peças são copiadas para um projeto quando são atribuídas a um dispositivo.
 The parts of {} have no open function to place	As peças de {} não têm função aberta para posicionar
 The parts take the project symbols their functions name along, for projects that lack them	As peças levam os símbolos do projeto que as suas funções nomeiam, para projetos que não os têm
+The pasted devices are new ones with the next free tags, whatever the project sets for pasting	Os dispositivos colados são novos, com os próximos identificadores livres, independentemente do que o projeto define para colar
 The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	Os dispositivos colados recebem identificadores com ponto de interrogação (-K1?); a numeração de dispositivos lhes dá seus números
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	As funções coladas mantêm seus identificadores de dispositivo: passam a fazer parte do dispositivo com o mesmo identificador em vez de formar um novo
 The plane C0 of its light distribution turns with it	O plano C0 de sua distribuição luminosa gira junto
@@ -4072,6 +4079,7 @@ Wheel: zoom · drag: move · click on a room: its floor plan	Roda: zoom · arras
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Roda: zoom · arrastar: mover · clique numa sala: sua planta · arrastar um vértice do limite do terreno
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Roda: zoom · clique com o botão direito: cancelar · os gráficos se ajustam a 0,5 mm, os pontos de conexão à grade de 4 mm
 When a symbol is placed	Ao posicionar um símbolo
+When devices the project has already are pasted	Ao colar dispositivos que o projeto já tem
 When it differs from the page	Quando difere da página
 Where	Posição
 Where it is on its way; drag to put it there by hand	Onde ele está em seu curso; arraste para colocá-lo ali manualmente

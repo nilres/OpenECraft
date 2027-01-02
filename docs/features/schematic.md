@@ -530,6 +530,11 @@ no number. *Device numbering…* with *Only tags with a question mark* numbers t
 leaves all other tags. Until then the check `open_tags` names them, and cables with such a tag.
 Commands: `copy_items` with `tags` `later`, `renumber_devices` with `only_open`.
 
+*Device tags…* sets for the project what *Paste* and *Multiple copy…* do with devices it already has: new tags
+(the default), keep the tags, or tags to be numbered later. *Paste with new tags* and the two commands above go before
+it. Commands: `device_tags` with `paste`; `copy_items` without `tags` follows it. Macros do
+not: their devices always get new tags.
+
 ## Texts
 
 Free texts with rotation (0 … 359°, e.g. reading upwards along a terminal

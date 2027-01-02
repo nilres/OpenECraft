@@ -55,6 +55,7 @@ pub enum Cmd {
     CutSection,
     Copy,
     Paste,
+    PasteNewTags,
     PasteKeepTags,
     PasteNumberLater,
     MultipleCopy,
@@ -563,6 +564,7 @@ pub fn changes_page(cmd: Cmd) -> bool {
         Cmd::Cut
             | Cmd::CutSection
             | Cmd::Paste
+            | Cmd::PasteNewTags
             | Cmd::PasteKeepTags
             | Cmd::PasteNumberLater
             | Cmd::ReplaceSymbol
@@ -819,7 +821,9 @@ pub static ALL: &[Def] = &[
     d(C::CutSection, "cut_section", tr_const!("Cut section"), I::Interruption)
         .tip(tr_const!("Cuts the selection out with its connections kept: each wire cut gets an interruption point of the same new number here and in the section, ready to paste on another page")),
     d(C::Copy, "copy", tr_const!("Copy"), I::Copy),
-    d(C::Paste, "paste", tr_const!("Paste"), I::Paste).tip(tr_const!("Copy / cut / paste (devices get new tags)")),
+    d(C::Paste, "paste", tr_const!("Paste"), I::Paste).tip(tr_const!("Pasted devices the project has already get new tags, or what Device tags… sets for pasting")),
+    d(C::PasteNewTags, "paste_new_tags", tr_const!("Paste with new tags"), I::Paste)
+        .tip(tr_const!("The pasted devices are new ones with the next free tags, whatever the project sets for pasting")),
     d(C::PasteKeepTags, "paste_keep_tags", tr_const!("Paste and keep tags"), I::Paste)
         .keys("Shift+V")
         .tip(tr_const!("The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one")),
