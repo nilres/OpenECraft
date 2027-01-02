@@ -70,6 +70,7 @@ pub static TOOLS: &[Tool] = &[
         params: &[
             param("macros", Kind::Str, tr_const!("Macro library file (JSON, exported by the editor)")),
             optional("name", Kind::Str, tr_const!("Only the boxes of this macro (default: of every macro)")),
+            optional("scheme", Kind::Str, tr_const!("Only the boxes this update scheme takes")),
         ],
         needs_project: true,
         run: update_macro_boxes,
@@ -244,10 +245,15 @@ fn update_macro_boxes(s: &mut Session, a: &Args) -> Result<Value, String> {
     if let Some(name) = name.filter(|n| macros::find(prj, &lib, n).is_none()) {
         return Err(tr_fmt!("No macro named {}", name));
     }
+    let scheme = match a.str("scheme").map(str::trim).filter(|s| !s.is_empty()) {
+        Some(scheme) => Some(openecraft_core::macro_boxes::schemes::scheme(prj, scheme)?.clone()),
+        None => None,
+    };
+    let choice = openecraft_core::macro_boxes::Choice { name, scheme: scheme.as_ref() };
     let (r, left) = edit_copy(s, "update_macro_boxes", |prj| {
         let limits = openecraft_core::collab::held::read_only(prj);
-        let (kept, left) = openecraft_core::collab::kept_boxes(prj, &lib, name, &[&limits]);
-        Ok((openecraft_core::macro_boxes::update_except(prj, &lib, name, &kept), left))
+        let (kept, left) = openecraft_core::collab::kept_boxes(prj, &lib, choice, &[&limits]);
+        Ok((openecraft_core::macro_boxes::update_except(prj, &lib, choice, &kept), left))
     })?;
     let mut told = json!({ "updated": r.updated, "locked": r.locked, "macros_not_found": r.missing, "refused": r.refused, "pages": r.pages, "kept_by_working_sections": r.held, "data_replaced": r.data_replaced });
     if let Some((_, why)) = left {

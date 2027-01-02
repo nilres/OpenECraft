@@ -79,6 +79,8 @@ const EXPRESSION: &str = tr_const!("An expression of the format language over va
 const COLUMN: Field = field("column", tr_const!("Column"), tr_const!("Heading of the column in the file"), Edit::Text);
 const CONVERT: Field = field("convert", tr_const!("Conversion"), EXPRESSION, Edit::Text);
 
+const PATTERNS: &str = tr_const!("One name per line; * stands for any characters, ? for one. Empty: all");
+
 const COMPARED: &[Choice] = &[("page", tr_const!("Page")), ("device", tr_const!("Device")), ("function", tr_const!("Function")), ("cable", tr_const!("Cable")), ("part", tr_const!("Part"))];
 const MATCH_KEYS: &[Field] = &[
     field("format", tr_const!("Format"), tr_const!("A format of the format language, evaluated for each object; objects of the same value pair"), Edit::Text),
@@ -160,6 +162,19 @@ pub const KINDS: &[SchemeKind] = &[
         name: NAME,
         fields: &[field("elements", tr_const!("Elements"), tr_const!("Separators and one counter"), Edit::List(ELEMENTS))],
         command: Command::Fields("set_revision_index_scheme"),
+        shipped: Vec::new,
+        uses: None,
+    },
+    SchemeKind {
+        kind: "macro_update_scheme",
+        title: tr_const!("Update schemes of macros"),
+        name: NAME,
+        fields: &[
+            field("macros", tr_const!("Macros"), PATTERNS, Edit::Texts),
+            field("pages", tr_const!("Pages"), PATTERNS, Edit::Texts),
+            field("new_version", tr_const!("Only macros with another version"), tr_const!("Only macros that state another version than the box"), Edit::Flag),
+        ],
+        command: Command::Fields("set_macro_update_scheme"),
         shipped: Vec::new,
         uses: None,
     },
