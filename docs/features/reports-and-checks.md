@@ -28,6 +28,8 @@ identifier of the structure management and every code of the page aspects (`=POW
 the levels of the page tree first: the legend at the front of the documentation.
 *Cable totals per type* sums the cable lengths per part (cables without a part per
 type, cores and cross-section) with a total row; cables without a length add `+ ?`.
+It names the longest cable and, for a part with `Stock length: 70 m` in its data, the drums
+to order: no cable is made of two pieces, so three cables of 40 m need three drums of 70 m.
 *Duct and rail totals (stock bars)* sums the cut lengths of the wiring ducts and
 mounting rails of all enclosures per part and gives the bars to order: of the length
 in the part's data `Stock length: 2000 mm`, else of the length of a part sold by the
@@ -52,7 +54,11 @@ the bend lines, the holes and slots with their sizes, dimensioned from the start
 bar and from its lower edge, the bent shape with the outer length of each segment, and the bends with angle, direction (up or
 down, edgewise to the upper or lower edge), radius and place in the order they are made;
 a report form without *graphic* shows the list instead. The page is in the PDF and DXF
-exports like every report page.
+exports like every report page. For the workshop that cuts and bends the bars, the export
+`copper_bar_dxf` writes the flat pattern of one bar at 1:1 (`bar`: its name or ID) and
+`copper_bar_dxf_zip` those of all bars or of one `enclosure`. Outline, holes and slots are on the
+layers that `nc_dxf_settings` gives the outline, the holes and the cutouts of the sheets
+(`{face}` is `BAR`), the bend lines on the layer `BEND` with number, angle and inner radius.
 
 Cable sold by metre needs a positive length for its material quantity. A missing
 length is shown as `?`; if other cables of that article have lengths, the row
@@ -164,6 +170,10 @@ that page keeps its identity, name and place when the first group comes and when
 goes; only its description is written again each time.
 
 ## Forms
+
+**New page when a value changes**: every column chosen under *New page* starts a new page of the report wherever its value
+differs from that of the row above. Sort the rows by the column, so that each value has its
+pages in one place. In `set_report_scheme` and `set_report_form` (the standard form): `new_page`.
 
 Title blocks are lists of lines, rectangles, texts with placeholders
 (`{project}`, `{page}`, `{sheet}`, `{page.previous}` / `{page.next}`, `{rev.date}`,

@@ -14,7 +14,8 @@ use openecraft_core::render::{lighting_report, Draw};
 use openecraft_harness_formats::harness_export::{processing_list_of, Source};
 use openecraft_harness_formats::wire_machines;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
-use openecraft_pdf::protect::{protect, Protection};
+use openecraft_pdf::linear::fast_web_view;
+use openecraft_pdf::protect::{protect, protect_for_web, Protection};
 
 const FILE: Param = optional("file", Kind::Str, tr_const!("File name written into the file header"));
 const PDFA: Param = optional("pdfa", Kind::Bool, tr_const!("PDF/A-3b for archiving (fonts embedded, XMP metadata, sRGB output intent)"));
@@ -34,8 +35,12 @@ const DEPTH: Param = optional("depth", Kind::Int, tr_const!("Colour depth in bit
 const QUALITY: Param = optional("quality", Kind::Int, tr_const!("Quality of a JPG, 1 to 100 (default: 90)")).range(*QUALITIES.start(), *QUALITIES.end());
 const PAPER: Param = optional_values("paper", tr_const!("Paper format every page is scaled to (default: the format of its plot frame)"), &["A0", "A1", "A2", "A3", "A4", "Letter", "Legal", "Tabloid"]);
 const MARGIN: Param = optional("margin", Kind::Num, tr_const!("Margin around the page in mm, with paper (default: 10)"));
+const ZOOM: Param = optional("zoom", Kind::Str, tr_const!("What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200"));
+const BOOKMARKS: Param = optional_values("bookmarks", tr_const!("Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)"), &crate::pdf::Bookmarks::NAMES);
+const BOOKMARK_TEXT: Param = optional("bookmark_text", Kind::Str, tr_const!("Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)"));
 const READ_ONLY: Param = optional("read_only", Kind::Bool, tr_const!("The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)"));
 const PASSWORD: Param = optional("password", Kind::Str, tr_const!("Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)"));
+const FAST_WEB_VIEW: Param = optional("fast_web_view", Kind::Bool, tr_const!("Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first"));
 const LAYERS: Param = optional("layers", Kind::Bool, tr_const!("Layers a viewer can switch (one per drawing layer or kind of line)"));
 
 
@@ -47,17 +52,20 @@ fn naming<'a>(a: &'a Args) -> page_files::Naming<'a> {
     page_files::Naming { folders: a.flag("folders"), pattern: a.str("file_name").unwrap_or_default().trim() }
 }
 
-/// The document `pdf` makes, protected as the arguments `read_only` and `password` say.
-fn protected(a: &Args, pdf: impl FnOnce() -> Result<String, String>) -> Result<Export, String> {
+/// The document `pdf` makes, protected and in the order the arguments `read_only`, `password` and `fast_web_view` say.
+fn finished(a: &Args, pdf: impl FnOnce() -> Result<String, String>) -> Result<Export, String> {
     let protection = Protection { read_only: a.flag("read_only"), password: a.str("password").unwrap_or_default() };
+    let web = a.flag("fast_web_view");
     if protection.is_none() {
-        return pdf().map(Export::Text);
+        let pdf = pdf()?;
+        return if web { fast_web_view(&pdf).map(Export::Binary) } else { Ok(Export::Text(pdf)) };
     }
     if a.flag("pdfa") {
         return Err(tr("A PDF/A document takes neither a password nor read-only output").into());
     }
     protection.check()?;
-    protect(&pdf()?, protection).map(Export::Binary)
+    let write = if web { protect_for_web } else { protect };
+    write(&pdf()?, protection).map(Export::Binary)
 }
 
 /// A wire machine list with the names and markings in the characters of the argument `charset`
@@ -242,15 +250,18 @@ fn entries() -> Vec<Exporter> {
         let (pages, mode) = (selected_pages(prj, a)?, output(a)?);
         marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "svg", naming(a), |page| Ok(openecraft_core::svg::page_svg_mode(prj, an, page, mode).into_bytes())).map(Export::Binary))
     })
-    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, READ_ONLY, PASSWORD, REVISION_STYLE, REVISION_SINCE], |prj, an, a| protected(a, || {
-        let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)? };
+    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, READ_ONLY, PASSWORD, FAST_WEB_VIEW, REVISION_STYLE, REVISION_SINCE], |prj, an, a| finished(a, || {
+        let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)?, zoom: crate::pdf::LinkZoom::parse(a.str("zoom").unwrap_or_default())?, bookmarks: crate::pdf::Bookmarks::parse(a.str("bookmarks").unwrap_or_default())?, bookmark_text: a.str("bookmark_text").unwrap_or_default().trim() };
         let pages = selected_pages(prj, a)?;
+        if let Some(name) = page_files::unknown_placeholder(prj, options.bookmark_text) {
+            return Err(tr_fmt!("Unknown placeholder {} in the text of the bookmarks", name));
+        }
         marked(prj, an, a, |prj, an| Ok(crate::pdf::document_pages_with(prj, an, &pages, options)))
     }))
     .exporter_with("pdf_zip", tr_const!("Pages as PDF documents (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, FOLDERS, FILE_NAME, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, READ_ONLY, PASSWORD, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
-        let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)? };
+        let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)?, ..Default::default() };
         let pages = selected_pages(prj, a)?;
-        marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "pdf", naming(a), |page| protected(a, || Ok(crate::pdf::document_pages_with(prj, an, &[page], options))).map(Export::into_bytes)).map(Export::Binary))
+        marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "pdf", naming(a), |page| finished(a, || Ok(crate::pdf::document_pages_with(prj, an, &[page], options))).map(Export::into_bytes)).map(Export::Binary))
     })
     .exporter_with("dxf", tr_const!("DXF drawing"), "dxf", false, with_dxf_style(vec![PAGE_OPT, WORKING_SECTION, SHEETS, EXPLODE, REFERENCE, WITH_REFERENCE, REVISION_STYLE, REVISION_SINCE]), text(|prj, an, a| {
         let (pages, blocks) = (pages(prj, a)?, !a.flag("explode"));

@@ -12,7 +12,7 @@ use crate::params::{optional, param, Args, Kind, Param};
 use super::{add_ctx_commands, CtxSpec};
 use crate::{Ctx, Registry, Table};
 use crate::{Export, Info, Plugin, Text};
-use openecraft_core::manufacturing::{self as mf, bars, configurator, feedback, handoff, machine_file, machines, nc_files, post, program_names, strategy, strategy::NextTool, template, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
+use openecraft_core::manufacturing::{self as mf, bar_dxf, bars, configurator, feedback, handoff, machine_file, machines, nc_files, post, program_names, strategy, strategy::NextTool, template, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
 use openecraft_core::model::Project;
 use openecraft_core::production::{self, nc_dxf, nc_dxf::{NcDxf, ThreadCircle}};
 use openecraft_core::panel::{self, Face};
@@ -60,9 +60,19 @@ impl Plugin for PanelManufacturing {
             .exporter("manufacturing_package", tr_const!("Manufacturing package (CNC programs, JSON)"), "json", |prj| {
                 serde_json::to_string_pretty(&handoff::package_all(prj)?).map_err(|e| e.to_string())
             })
+            .exporter_with("cnc_programs", tr_const!("CNC programs (ZIP)"), "zip", true, vec![optional("enclosure", Kind::Str, tr_const!("Enclosure (location, e.g. +CAB1; default: all)"))], |prj, _, a| {
+                Ok(Export::Binary(handoff::zip(prj, a.str("enclosure"))?))
+            })
             .exporter("copper_bar_program", tr_const!("Busbar machine program (CSV)"), "csv", |prj| {
                 let m = machines::get(prj, &prj.layout.manufacturing.bar_machine)?;
                 Ok(bars::program(prj, &m, None).0)
+            })
+            .exporter_with("copper_bar_dxf", tr_const!("Flat pattern of a copper bar (DXF)"), "dxf", false, vec![optional("bar", Kind::Str, tr_const!("Name or id of the copper bar (default: the only one of the project)"))], |prj, _, a| {
+                let bar = a.str("bar").map(str::trim).filter(|s| !s.is_empty());
+                Ok(Export::Text(bar_dxf::dxf(prj, bar_dxf::find(prj, bar)?)?))
+            })
+            .exporter_with("copper_bar_dxf_zip", tr_const!("Flat patterns of all copper bars (DXF, ZIP)"), "zip", true, vec![optional("enclosure", Kind::Str, tr_const!("Enclosure (location, e.g. +CAB1; default: all)"))], |prj, _, a| {
+                Ok(Export::Binary(bar_dxf::zip(prj, a.str("enclosure"))?))
             })
             .exporter_with("cnc_machine", tr_const!("CNC machine with its tools (JSON)"), "json", false, vec![optional("machine", Kind::Str, tr_const!("Machine id (default: the machine of the sheets)"))], |prj, _, a| {
                 let id = a.str("machine").map(str::trim).filter(|s| !s.is_empty()).unwrap_or(&prj.layout.manufacturing.sheet_machine);
@@ -405,7 +415,9 @@ fn set_machine(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         if a.flag("remove") {
             let m = &prj.layout.manufacturing;
-            if m.sheet_machine == id || m.bar_machine == id || m.face_machines.values().any(|x| *x == id) {
+            // Without its changes a built-in machine is still there for the faces it makes.
+            let built_in = machines::builtin().iter().any(|b| b.id == id);
+            if !built_in && (m.sheet_machine == id || m.bar_machine == id || m.face_machines.values().any(|x| *x == id)) {
                 return Err(tr_fmt!("Machine {} is in use", id));
             }
             let own = &mut prj.layout.manufacturing.machines;

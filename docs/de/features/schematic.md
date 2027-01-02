@@ -188,6 +188,21 @@ die diese Aspekte oder Kennbuchstaben verwenden, werden im Dateiformat 3 geschri
 verfahrenstechnischen Anlage, einer Fertigungslinie, eines Energieversorgungssystems
 oder eines Gebäudes mit Beispielkennzeichen.
 
+**Mehrere Kennzeichen auf einmal.** `rename_structure --levels_below false` benennt ein
+Kennzeichen um und lässt die Ebenen darunter. `replace_in_structure` ersetzt einen Text
+in den Kennzeichen und ihren Beschreibungen, `upper_case_structure` wandelt Kennzeichen
+in Großbuchstaben um, und `paste_structure` definiert kopierte Zeilen einer
+Tabellenkalkulation (Kennzeichen, Beschreibung); `--dry_run` listet die Änderungen nur
+auf. Seiten, Strukturkästen, Betriebsmittel, Kabel, Arbeitsbereiche und Auswertungsblöcke
+folgen, in einem Rückgängig-Schritt. Ein nicht
+erlaubtes Zeichen wird abgelehnt, und Kennzeichen mit gleichem neuen Text werden nur mit
+`--merge` eins. Eine Umbenennung, nach der mehrere Seiten denselben vollständigen Namen
+hätten, wird abgelehnt und nennt sie.
+In der Strukturverwaltung macht *Mehrere Kennzeichen bearbeiten* dasselbe: Es zeigt vorher,
+was sich ändert, und führt Kennzeichen nur zusammen, wenn *Kennzeichen mit gleichem neuen
+Text zusammenführen* eingeschaltet ist. Eine Umbenennung hat dort die Option *Mit den
+Ebenen darunter*.
+
 **Kennbuchstaben.** *Strukturkennzeichenverwaltung › Kennbuchstaben* legt fest, wie die
 Buchstaben der Betriebsmittelkennzeichen geschrieben werden: IEC 81346-2:2009 mit einem
 Buchstaben (`-K1` Relais, `-Q1` Schütz) oder zwei Buchstaben (`-KF1`, `-QA1`), IEC
@@ -524,6 +539,19 @@ wenn er den Seitenbereich verlässt. Die Maus über der Seite zu bewegen oder zu
 gibt die Seite an den Mauszeiger zurück; F9 zeigt oder verbirgt den Cursor. Die Tasten
 bleiben bei einem Textfeld, das die Tastatur hat; sie lassen sich unter *Datei ›
 Einstellungen › Tasten und Gesten* ändern.
+
+Sind mehrere Symbole ausgewählt, listet der Bereich *Eigenschaften* unter den anderen Karten
+die Eigenschaften, die ihre Betriebsmittel und ihre Funktionen gemeinsam haben, jede Liste mit
+einem Filter und *Nur mit Werten*. Ein gemeinsamer Wert wird gezeigt, *(mehrere)* steht, wo sie
+sich unterscheiden, und ein geerbter Wert erscheint blass. Eine Eingabe gilt als ein
+Rückgängig-Schritt für alle oder, wenn eines sie ablehnt, für keines; die Schaltfläche *Wert
+entfernen* neben dem Feld entfernt die Werte bei allen. Ein leeres Feld ändert nichts, wo die
+Werte sich unterscheiden, und Esc verwirft das Getippte. Was ein einzelnes Objekt benennt
+(Bezeichnung, Klemmennummer und Etage, SPS-Adresse und Kanal, Ader), steht nicht in der Liste.
+*Start › Suchen › Gleichen Typ auswählen*, auch im Kontextmenü der Auswahl, nimmt alles vom
+gleichen Typ auf der Seite dazu: gleiche Symbole, Leitungen, Texte, Formen derselben Art;
+Elemente auf einer ausgeblendeten oder gesperrten Ebene bleiben weg. Befehl: `set_properties`
+mit `objects`.
 
 ## Texte
 
@@ -863,6 +891,13 @@ definierten Potenziale, die noch kein Potenzialanschlusspunkt trägt; eines davo
 Seite ziehen (oder anklicken, dann in die Seite klicken), um es mit Kennzeichen, Adresse
 und Bezeichnungen zu platzieren. Befehl:
 `list_unplaced`.
+
+*Von der Seite nehmen* (Kontextmenü eines Symbols) bewahrt eine Funktion eines Betriebsmittels in der
+Registerkarte *Nicht platziert* unter *Mit ihren Daten aufbewahrt* auf: Kennzeichen, Funktionstext,
+Anschlusspunkte, Eigenschaften und Id bleiben, und ein Klick oder Ziehen platziert dieselbe Funktion
+wieder. Klemmen, Steckerstifte und SPS-Punkte bleiben bei ihrer Leiste, ihrem Stecker oder ihrer
+Karte. Die Eigenschaften einer aufbewahrten Funktion werden bearbeitet, sobald sie platziert ist. Das Löschen eines Symbols löscht weiterhin seine Funktion. Befehle: `unplace_function`,
+`place_unplaced_function`, `create_unplaced_function`, `delete_unplaced_function`.
 
 Wo ein Betriebsmittel erscheint, listet der Befehl `list_placements`: seine Symbole auf den
 Seiten und seine Elemente im Schaltschrankaufbau, jeweils mit ihrer Darstellungsart

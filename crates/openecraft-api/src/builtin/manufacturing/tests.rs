@@ -407,6 +407,28 @@ fn the_nc_data_is_exported_with_the_layers_of_the_settings() {
     assert_eq!(text(&prj, "nc_dxf", json!({})), before);
 }
 
+/// One bar or all of them as DXF, of the command line and every other front end.
+#[test]
+fn copper_bars_are_exported_flat() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let an = Analysis::build(&prj);
+    let export = |prj: &Project, name: &str, args: Value| (p.exporter(name).unwrap().run)(prj, &an, &Args(args.as_object().unwrap())).map(|x| x.into_bytes());
+    assert_eq!(export(&prj, "copper_bar_dxf", json!({})).unwrap_err(), "The project has no copper bars");
+    run(&p, &mut prj, "add_copper_bar", json!({ "enclosure": "+CAB1", "name": "L1 -Q1", "segments": "100, 200", "bends": "90", "end_holes": 9 })).unwrap();
+    let one = export(&prj, "copper_bar_dxf", json!({})).unwrap();
+    let text = String::from_utf8(one.clone()).unwrap();
+    assert!(text.contains("\nHOLE_D9.0\n") && text.contains("\nBEND\n"));
+    run(&p, &mut prj, "add_copper_bar", json!({ "enclosure": "+CAB1", "name": "L2", "segments": "300" })).unwrap();
+    assert!(export(&prj, "copper_bar_dxf", json!({})).unwrap_err().contains("several"));
+    assert_eq!(export(&prj, "copper_bar_dxf", json!({ "bar": "L1 -Q1" })).unwrap(), one);
+    assert!(export(&prj, "copper_bar_dxf", json!({ "bar": "L9" })).is_err());
+    let files = openecraft_core::zip::read_zip(&export(&prj, "copper_bar_dxf_zip", json!({ "enclosure": "+CAB1" })).unwrap()).unwrap();
+    assert_eq!(files.iter().map(|f| f.0.as_str()).collect::<Vec<_>>(), ["L1__Q1_CAB1.dxf", "L2_CAB1.dxf"]);
+    assert_eq!(files[0].1, one);
+    assert!(export(&prj, "copper_bar_dxf_zip", json!({ "enclosure": "+CAB9" })).is_err());
+}
+
 #[test]
 fn the_next_tool_and_the_exceptions_are_set_by_commands() {
     let p = Plugins::new(Vec::<String>::new());
@@ -553,6 +575,35 @@ fn holding_tabs_are_set_by_the_strategy_and_counted_in_the_plan() {
     assert_eq!(prj, kept);
     run(&p, &mut prj, "machining_strategy", json!({ "tab_width": 0 })).unwrap();
     assert_eq!(tabs(&mut prj), 0);
+}
+
+#[test]
+fn all_programs_are_exported_as_they_are_handed_off() {
+    let p = Plugins::new(Vec::<String>::new());
+    let prj = demo_project();
+    let zip = |prj: &Project, args: Value| (p.exporter("cnc_programs").unwrap().run)(prj, &Analysis::build(prj), &Args(args.as_object().unwrap())).map(|out| out.into_bytes());
+    let made: Vec<(String, Vec<u8>)> = handoff::programs(&prj, 0).unwrap().into_iter().map(|p| (p.name, p.content.into_bytes())).collect();
+    for args in [json!({}), json!({ "enclosure": "+CAB1" })] {
+        assert_eq!(openecraft_core::zip::read_zip(&zip(&prj, args).unwrap()).unwrap(), made);
+    }
+    assert!(zip(&prj, json!({ "enclosure": "+NONE" })).is_err());
+    assert!(zip(&Project::default(), json!({})).is_err(), "no empty file");
+}
+
+/// Without its changes a built-in machine is still there, also for the faces it makes.
+#[test]
+fn a_changed_built_in_machine_in_use_goes_back() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let id = prj.layout.manufacturing.sheet_machine.clone();
+    let before = machines::get(&prj, &id).unwrap();
+    run(&p, &mut prj, "set_cnc_machine", json!({ "id": id, "feed": 900 })).unwrap();
+    run(&p, &mut prj, "set_cnc_machine", json!({ "id": id, "remove": true })).unwrap();
+    assert_eq!(machines::get(&prj, &id).unwrap(), before);
+    // One only the project has stays while a face is made on it.
+    run(&p, &mut prj, "set_cnc_machine", json!({ "id": "own_mill", "tools": "F6 T1" })).unwrap();
+    run(&p, &mut prj, "machining_strategy", json!({ "face": "door", "machine": "own_mill" })).unwrap();
+    assert!(run(&p, &mut prj, "set_cnc_machine", json!({ "id": "own_mill", "remove": true })).unwrap_err().contains("in use"));
 }
 
 #[test]

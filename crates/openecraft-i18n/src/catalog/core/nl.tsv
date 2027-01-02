@@ -111,6 +111,7 @@ Actuator type	Type bedieningselement
 Additional page description	Aanvullende paginabeschrijving
 Additional protection by RCDs of at most 30 mA where required	Aanvullende bescherming door aardlekschakelaars van ten hoogste 30 mA waar vereist
 Address ranges of {} and {} overlap	Adresbereiken van {} en {} overlappen
+Address scheme of new PLC stations	Adresschema van nieuwe PLC-stations
 Address {} is used by {} and {}	Adres {} wordt gebruikt door {} en {}
 Adhesive	Lijm
 Adjustable output voltage	Instelbare uitgangsspanning
@@ -212,6 +213,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Vereffeningsleider {
 Bonding conductor {} – {} has no cross-section	Vereffeningsleider {} – {} heeft geen doorsnede
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Vereffeningsleider {} – {} heeft {} mm², minimaal {} mm² is vereist
 Bonding {}	Potentiaalvereffening {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Bladwijzers volgens de paginaboom (structure, standaard) of in een groep per paginatype (page_type)
 Both ends	Beide uiteinden
 Bounce time	Dendertijd
 Brake (electromagnetic)	Rem (elektromagnetisch)
@@ -736,6 +738,7 @@ Fail-safe	Fail-safe
 Fan 1-phase	Ventilator 1-fasig
 Fan 3-phase	Ventilator 3-fasig
 Fan 3-phase, 6 terminals	Ventilator 3-fasig, 6 aansluitingen
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Snelle webweergave: een lezer toont de pagina's van een PDF op een webserver zonder eerst het hele bestand te laden
 Feeder 1	Uitgaand veld 1
 Feeder 2	Uitgaand veld 2
 Ferrule from	Adereindhuls van
@@ -1185,6 +1188,7 @@ Macro {} has version {} and version {} (page {})	Macro {} heeft versie {} en ver
 Macro {}: the macro changed since this box was placed. Update the box first	Macro {}: de macro is gewijzigd sinds dit kader is geplaatst. Werk eerst het kader bij
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Macro {}: het project heeft de macro waaruit dit kader is geplaatst niet meer. Werk eerst het kader bij
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: het project heeft de macro waaruit dit kader is geplaatst niet meer. Bijwerken van het kader tekent in plaats daarvan die van norm {}
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Macro {}: het updateschema neemt maar enkele van de kaders, en het project bewaart één macro per naam. Werk alle kaders ervan bij
 Macros {} and {} have the same item number {}	Macro's {} en {} hebben hetzelfde itemnummer {}
 Magnetic sensor	Magnetische sensor
 Magnetic trip current	Magnetische uitschakelstroom
@@ -1379,7 +1383,6 @@ No connection between {} and {}	Geen verbinding tussen {} en {}
 No devices to add to the single-line diagram	Geen apparaten om aan het eenlijnschema toe te voegen
 No document embedded - choose a file in the page properties	Geen document ingesloten - kies een bestand in de pagina-eigenschappen
 No enclosure has a hole or a cutout	Geen enkele behuizing heeft een gat of een uitsparing
-No enclosure in the panel layout yet.	Er is nog geen behuizing in de paneelindeling.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Geen vrije plaats voor een kabelwartel op de vlakken waar de kabel uit kan: maak ruimte of voeg een kabelinvoerflens toe
 No furniture and no task area {}	Geen meubilair en geen taakgebied {}
 No identifying letter for the device tag.	Geen kenletter voor de apparaataanduiding.
@@ -1445,6 +1448,7 @@ Not actuated	Niet bediend
 Not an Excel workbook (.xlsx)	Geen Excel-werkmap (.xlsx)
 Not connected	Niet aangesloten
 Not found	Niet gevonden
+Not grouped	Niet gegroepeerd
 Not in the single-line diagram	Niet in het eenlijnschema
 Not of the form the reader takes: {}	Niet in de vorm die de lezer aanneemt: {}
 Not reached	Niet gehaald
@@ -1657,6 +1661,7 @@ Part note	Artikelopmerking
 Part numbers	Artikelnummers
 Part numbers that differ only in case	Artikelnummers die alleen in hoofdletters verschillen
 Part {} contains itself: {}	Artikel {} bevat zichzelf: {}
+Part {} has no position number in the bill of materials	Artikel {} heeft geen positienummer in de stuklijst
 Part {} is {} in the PLM system (used by {})	Artikel {} is {} in het PLM-systeem (gebruikt door {})
 Partial	Gedeeltelijk
 Partition {}	Scheidingswand {}
@@ -1668,6 +1673,8 @@ Passing NO contact, on actuation	Impulsmaakcontact, bij bediening
 Passing NO contact, on release	Impulsmaakcontact, bij terugvallen
 Passive components	Passieve componenten
 Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Wachtwoord waar een leesprogramma om vraagt voordat het de PDF opent, met letters, cijfers en tekens van het Engelse toetsenbord; het bestand wordt met AES-256 versleuteld (niet met pdfa)
+Per manufacturer	Per fabrikant
+Per product group	Per productgroep
 Performance level (PL)	Performance level (PL)
 Permitted (s)	Toegestaan (s)
 Phase (L)	Fasegeleider (L)
@@ -1722,8 +1729,9 @@ Pollution degree	Vervuilingsgraad
 Port size	Aansluitmaat
 Port {} has more than {} cables	Poort {} heeft meer dan {} kabels
 Port {} is connected more than once	Poort {} is meer dan eens verbonden
-Pos	Pos
 Position (mm)	Positie (mm)
+Position number {} of the bill of materials is given to several parts: {}	Positienummer {} van de stuklijst is aan meerdere artikelen toegekend: {}
+Position numbers of the bill of materials	Positienummers van de stuklijst
 Position of the main function	Positie van de hoofdfunctie
 Position switch NC	Positieschakelaar verbreekcontact
 Position switch NC LS (JIS)	Positieschakelaar verbreekcontact LS (JIS)
@@ -2000,6 +2008,8 @@ Row without a key not taken: {}	Rij zonder sleutel niet overgenomen: {}
 Row {} not found	Rij {} niet gevonden
 Row {}: no job	Rij {}: geen opdracht
 Row {}: unknown status {}	Rij {}: onbekende status {}
+Row {}: {}	Rij {}: {}
+Rows {} and {} have the same identifier {}	De rijen {} en {} hebben dezelfde aanduiding {}
 Rule check {}	Regelcontrole {}
 Rule checks	Regelcontroles
 Rule set verification	Verificatie volgens regelsets
@@ -2093,6 +2103,8 @@ Setting range	Instelbereik
 Setting range of the motor protection switch	Instelbereik van de motorbeveiligingsschakelaar
 Setting {} takes a single value, not a list or an object: its value is left out	Instelling {} neemt één waarde, geen lijst of object: de waarde wordt weggelaten
 Setting {} takes a whole number from {} to {}: {} is read as {}	Instelling {} neemt een geheel getal van {} tot {}: {} wordt gelezen als {}
+Several copper bars are named {}: use the id	Meerdere koperrails heten {}: gebruik de ID
+Several pages would have the same full name: {}. Rename or renumber them first	Meerdere pagina's zouden dezelfde volledige naam krijgen: {}. Hernoem of hernummer ze eerst
 Sheath colour	Kleur mantel
 Sheath material	Materiaal mantel
 Shed roof	Lessenaarsdak
@@ -2302,6 +2314,7 @@ Tank	Tank
 Tanks	Tanks
 Tap	Draadtap
 Tapped hole	Tapgat
+Target tracking treats sensors and actuators alike	Doelopsporing behandelt sensoren en actuatoren gelijk
 Task area {}	Taakgebied {}
 Task areas	Taakgebieden
 Task areas that do not reach their values: {}	Taakgebieden die hun waarden niet halen: {}
@@ -2336,6 +2349,7 @@ Termination (from)	Afwerking (van)
 Termination (to)	Afwerking (naar)
 Tessellation quality of imported 3D models	Tesselatiekwaliteit van geïmporteerde 3D-modellen
 Text file	Tekstbestand
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Tekst van de bladwijzer van elke pagina met de plaatshouders van titelblokken, bijv. {sheet} {page.description}; {prop:…} voor elke eigenschap van de pagina of het project (standaard: de volledige paginanaam en de beschrijving)
 Text sizes are heights of the capitals (ISO 3098)	Tekstgrootten zijn hoogten van de hoofdletters (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Teksten van extra plaatsingen verwijderd, omdat hun functies andere hebben: {}
 Texts of symbols that show a parameter of the placed symbol	Teksten van symbolen die een parameter van het geplaatste symbool tonen
@@ -2458,6 +2472,8 @@ The mounting plate of {} does not fit into {}	De montageplaat van {} past niet i
 The netlist has no component {} with connected pins	De netlijst heeft geen component {} met aangesloten pennen
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	De netlijst heeft geen connectoren (referenties J, P, X, CN, TB): geef de componenten op waarvan de pennen de aansluitingen van de printplaat zijn
 The next free id is already in use	De volgende vrije ID is al in gebruik
+The node {} does not lie between two segments	Het knooppunt {} ligt niet tussen twee segmenten
+The node {} has connectors: its segments end there	Het knooppunt {} heeft connectoren: zijn segmenten eindigen daar
 The number of the simulation step is too large: {}	Het getal van de simulatiestap is te groot: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Het nummeringsschema dat voor de revisie-index is gekozen, staat in geen enkele norm van het project meer en geldt niet: kies een ander of herstel het bestand
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Het nummeringsschema van de soort {} komt uit norm {}, verder omlaag in de lijst dan {}
@@ -2487,6 +2503,7 @@ The plot boundary encloses no area	De perceelgrens omsluit geen oppervlak
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	De perceelgrens is geen veelhoek: ze snijdt zichzelf of heeft minder dan drie hoeken
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotkader {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De plotstijltabel komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
+The position numbers would go beyond {}: choose a smaller start or step	De positienummers zouden boven {} komen: kies een kleiner begin of een kleinere stap
 The program name is longer than {} characters	De programmanaam is langer dan {} tekens
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	De programmanaam {} is geen nummer zoals die van het eerste programma: stel cijfers in als einde (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	De programmanaam {} is bezet, gereserveerd of te lang: het programma heet {}
@@ -2497,12 +2514,15 @@ The project does not open: {}	Het project gaat niet open: {}
 The project file {} is missing	Het projectbestand {} ontbreekt
 The project folder holds a backup of {}: {}	De projectmap bevat een back-up van {}: {}
 The project folder is too large for the daily backup (more than {} MB)	De projectmap is te groot voor de dagelijkse back-up (meer dan {} MB)
+The project has no copper bars	Het project heeft geen koperrails
 The project has no device of this tag	Het project heeft geen apparaat met deze code
 The project has no panel layout	Het project heeft geen kastlay-out
 The project has no report blocks	Het project heeft geen rapportblokken
+The project has several copper bars: name one	Het project heeft meerdere koperrails: noem er een
 The project has several enclosures: name one	Het project heeft meerdere behuizingen: noem er een
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Het project heeft bestandsformaat {}, geschreven door een nieuwere versie van OpenECraft; deze versie ({}) opent bestandsformaten tot en met {}. Werk OpenECraft bij om het te openen.
 The project is in the older file format {}: upgrade it first	Het project heeft het oudere bestandsformaat {}: converteer het eerst
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	Het project houdt positienummers voor de stuklijst bij, maar een artikel heeft er geen of meerdere artikelen hebben hetzelfde, zodat een lijst die artikelen met hun positie noemt niet eenduidig is. Oplossing: nummer de artikelen zonder nummer in het paneel Stuklijst, of wijzig daar een van de nummers.
 The project name must not contain these characters: {}	De projectnaam mag deze tekens niet bevatten: {}
 The project name must not end in a dot or a space	De projectnaam mag niet eindigen op een punt of een spatie
 The project name must not start with a dot	De projectnaam mag niet met een punt beginnen
@@ -2533,6 +2553,7 @@ The scale must be greater than 0	De schaal moet groter zijn dan 0
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	De sectie [mill_lift] moet het gereedschap in een regel vóór {x} en {y} optillen en in een regel erna laten zakken
 The section [{}] needs the placeholders {}	De sectie [{}] heeft de plaatsaanduidingen {} nodig
 The section needs a name	De sectie heeft een naam nodig
+The segment {} has no length to split there	Het segment {} heeft daar geen lengte om te splitsen
 The separator of join stays its first argument	Het scheidingsteken van join blijft zijn eerste argument
 The sides of the outline cross or touch each other	De zijden van de contour kruisen of raken elkaar
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	De simulatie is bij {} s gestopt in de stap {}: de schakeling en het PLC-programma hebben te veel te berekenen. Wacht korter of geef de PLC een langere cyclus
@@ -2547,10 +2568,13 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Het sjabloon heeft geen sectie
 The template is longer than {} characters	Het sjabloon is langer dan {} tekens
 The template of {} has no section [{}]	Het sjabloon van {} heeft geen sectie [{}]
+The text to find must not be empty	De te zoeken tekst mag niet leeg zijn
 The time of day is 0 to 24 hours	De tijd van de dag is 0 tot 24 uur
 The time zone is -12 to 14 hours from UTC	De tijdzone is -12 tot 14 uur ten opzichte van UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Titelblok {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The turn or the corner radius is not a number	De draaiing of de hoekradius is geen getal
+The update scheme needs a name	Het updateschema heeft een naam nodig
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het updateschema {} komt uit de norm {}: om dat van het project te wijzigen, verwijdert u het uit de norm of haalt u de norm uit de lijst
 The view {} has no input named {}	De weergave {} heeft geen invoer met de naam {}
 The wall zone and the distance of the points cannot be negative	De wandstrook en de afstand van de punten kunnen niet negatief zijn
 The weather file has {} of the 8760 hours of a year	Het weerbestand heeft {} van de 8760 uren van een jaar
@@ -2701,7 +2725,9 @@ Unknown kind of furniture: {}	Onbekend soort meubel: {}
 Unknown letter-code class: {}	Onbekende lettercodeklasse: {}
 Unknown mounting point: {}	Onbekend montagepunt: {}
 Unknown object: {}	Onbekend object: {}
+Unknown order of the bookmarks: {}	Onbekende volgorde van de bladwijzers: {}
 Unknown placeholder {} in the file name	Onbekende plaatshouder {} in de bestandsnaam
+Unknown placeholder {} in the text of the bookmarks	Onbekende plaatshouder {} in de tekst van de bladwijzers
 Unknown revision	Onbekende revisie
 Unknown settings level: {}	Onbekend instellingenniveau: {}
 Unknown source {}, use panel, harness or all	Onbekende bron {}, gebruik panel, harness of all
@@ -2710,6 +2736,7 @@ Unknown tool {}	Onbekend gereedschap {}
 Unknown type {}	Onbekend type {}
 Unknown use of a room: {}	Onbekend gebruik van een ruimte: {}
 Unknown variable {}	Onbekende variabele {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Onbekende zoom {}: keep, page of 10 tot 1600 procent
 Unused connection points	Ongebruikte aansluitpunten
 Upper limit of the setting range	Bovengrens van het instelbereik
 Upstream	Voorgeschakeld
@@ -2775,6 +2802,7 @@ Wearing part	Slijtagedeel
 Weld stud	Lasbout
 Weld studs	Lasbouten
 Wetted material	Materiaal in contact met medium
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	Wat een koppeling naar een plaats op een pagina toont: keep (de zoom van de viewer, standaard), page (de hele pagina) of een percentage van de tekeninggrootte, bijv. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Wat vuil van het daglicht op het glas overlaat is boven 0 en hoogstens 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Wat de plattegrondbladen naast hun ruimtes tekenen, zoals legenda's en opmerkingen
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Waar {} draden die op een verwijzing eindigen verdergaan: geen verwijzing van het andere blad wijst terug
@@ -2997,6 +3025,7 @@ yellow	geel
 {} has an unknown placeholder. Known are: {}	{} heeft een onbekende plaatshouder. Bekend zijn: {}
 {} has neither a light distribution nor a luminous flux	{} heeft noch een lichtverdeling noch een lichtstroom
 {} has no MTTFd, B10d, PL or PFHd	{} heeft geen MTTFd, B10d, PL of PFHd
+{} has no copper bars	{} heeft geen koperrails
 {} has no door or window {}	{} heeft geen deur of raam {}
 {} has no input or output {}	{} heeft geen ingang of uitgang {}
 {} has no input {}	{} heeft geen ingang {}
