@@ -319,6 +319,7 @@ Glare rating	Blændingsvurdering
 Graphics	Grafik
 Grid	Gitter
 Group	Gruppe
+Group by	Gruppér efter
 Group the pages by structure	Gruppér siderne efter struktur
 Groups	Grupper
 Harness	Ledningsnet
@@ -503,6 +504,7 @@ Never	Aldrig
 New	Ny
 New accessory list	Ny tilbehørsliste
 New group	Ny gruppe
+New identifier	Ny betegnelse
 New installation	Ny installation
 New name	Nyt navn
 New part number	Nyt artikelnummer
@@ -567,6 +569,7 @@ No terminal strip {}	Ingen klemrække {}
 No terminal {} on strip {}	Ingen klemme {} på klemrække {}
 No title block named {}	Intet tegningshoved med navnet {}
 No title block of the project named {}	Intet tegningshoved i projektet med navnet {}
+No update scheme {}	Intet opdateringsskema {}
 No user defined property {}	Ingen brugerdefineret egenskab {}
 No wire with id {}	Ingen ledning med id {}
 No workspace named {}	Der er intet arbejdsområde med navnet {}
@@ -602,6 +605,7 @@ Off	Fra
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Ældre versioner af OpenECraft, også kollegers, kan ikke åbne det konverterede projekt.
 On	Til
 Only rows containing this text	Kun rækker, der indeholder denne tekst
+Only the boxes this update scheme takes	Kun de bokse, som dette opdateringsskema tager
 Only web and e-mail addresses (http, https, mailto) are links	Kun web- og e-mailadresser (http, https, mailto) er links
 Only {} connected	Kun {} tilsluttet
 Open	Åben
@@ -698,6 +702,7 @@ Plugs	Stik
 Polarity	Polaritet
 Poles	Poler
 Ports	Porte
+Pos	Pos
 Position	Position
 Position switch, proximity sensor	Positionsafbryder, nærhedsføler
 Position switches	Positionsafbrydere
@@ -1051,6 +1056,7 @@ Unknown symbol: {}	Ukendt symbol: {}
 Unknown view: {}	Ukendt visning: {}
 Unplaced	Ikke placeret
 Update	Opdater
+Update schemes of macros	Opdateringsskemaer for makroer
 Upload	Upload
 Uploading {}…	Uploader {}…
 Use	Anvendelse

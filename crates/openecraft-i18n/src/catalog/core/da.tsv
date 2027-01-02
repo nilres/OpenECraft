@@ -111,6 +111,7 @@ Actuator type	Aktuatortype
 Additional page description	Yderligere sidebeskrivelse
 Additional protection by RCDs of at most 30 mA where required	Supplerende beskyttelse med HPFI på højst 30 mA, hvor det kræves
 Address ranges of {} and {} overlap	Adresseområderne for {} og {} overlapper
+Address scheme of new PLC stations	Adresseskema for nye PLC-stationer
 Address {} is used by {} and {}	Adressen {} bruges af {} og {}
 Adhesive	Lim
 Adjustable output voltage	Justerbar udgangsspænding
@@ -212,6 +213,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Udligningsleder {} h
 Bonding conductor {} – {} has no cross-section	Udligningsleder {} – {} har intet tværsnit
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Udligningsleder {} – {} har {} mm², mindst {} mm² er påkrævet
 Bonding {}	Potentialudligning {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Bogmærker efter sidetræet (structure, standard) eller i en gruppe pr. sidetype (page_type)
 Both ends	Begge ender
 Bounce time	Prelletid
 Brake (electromagnetic)	Bremse (elektromagnetisk)
@@ -738,6 +740,7 @@ Fail-safe	Fejlsikker
 Fan 1-phase	Ventilator 1-faset
 Fan 3-phase	Ventilator 3-faset
 Fan 3-phase, 6 terminals	Ventilator 3-faset, 6 tilslutninger
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Hurtig webvisning: et visningsprogram viser siderne i en PDF på en webserver uden først at indlæse hele filen
 Feeder 1	Afgang 1
 Feeder 2	Afgang 2
 Ferrule from	Terminalrør fra
@@ -1187,6 +1190,7 @@ Macro {} has version {} and version {} (page {})	Makroen {} har version {} og ve
 Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makroen er ændret, siden denne boks blev placeret. Opdater boksen først
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektet har ikke længere den makro, denne boks blev placeret fra. Opdater boksen først
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektet har ikke længere den makro, denne boks blev placeret fra. En opdatering af boksen tegner i stedet den fra standarden {}
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Makro {}: opdateringsskemaet tager kun nogle af dens bokse, og projektet beholder én makro pr. navn. Opdater alle dens bokse
 Macros {} and {} have the same item number {}	Makroerne {} og {} har samme elementnummer {}
 Magnetic sensor	Magnetsensor
 Magnetic trip current	Magnetisk udløsestrøm
@@ -1445,6 +1449,7 @@ Not actuated	Ikke aktiveret
 Not an Excel workbook (.xlsx)	Ikke en Excel-projektmappe (.xlsx)
 Not connected	Ikke tilsluttet
 Not found	Ikke fundet
+Not grouped	Ikke grupperet
 Not in the single-line diagram	Ikke i enstregsdiagrammet
 Not of the form the reader takes: {}	Ikke i den form, som læseren tager imod: {}
 Not reached	Ikke nået
@@ -1656,6 +1661,7 @@ Part note	Artikelbemærkning
 Part numbers	Artikelnumre
 Part numbers that differ only in case	Artikelnumre, der kun adskiller sig ved store og små bogstaver
 Part {} contains itself: {}	Artiklen {} indeholder sig selv: {}
+Part {} has no position number in the bill of materials	Artiklen {} har intet positionsnummer i styklisten
 Part {} is {} in the PLM system (used by {})	Artikel {} er {} i PLM-systemet (bruges af {})
 Partial	Delvis
 Partition {}	Skillevæg {}
@@ -1667,6 +1673,8 @@ Passing NO contact, on actuation	Impulssluttekontakt, ved aktivering
 Passing NO contact, on release	Impulssluttekontakt, ved frigivelse
 Passive components	Passive komponenter
 Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Adgangskode, som læseprogrammet spørger om, før det åbner PDF'en, med bogstaver, cifre og tegn fra det engelske tastatur; filen krypteres med AES-256 (ikke med pdfa)
+Per manufacturer	Pr. producent
+Per product group	Pr. produktgruppe
 Performance level (PL)	Performance level (PL)
 Permitted (s)	Tilladt (s)
 Phase (L)	Faseleder (L)
@@ -1721,8 +1729,9 @@ Pollution degree	Forureningsgrad
 Port size	Tilslutningsstørrelse
 Port {} has more than {} cables	Porten {} har mere end {} kabler
 Port {} is connected more than once	Porten {} er forbundet mere end én gang
-Pos	Pos
 Position (mm)	Position (mm)
+Position number {} of the bill of materials is given to several parts: {}	Positionsnummer {} i styklisten er tildelt flere artikler: {}
+Position numbers of the bill of materials	Positionsnumre i styklisten
 Position of the main function	Hovedfunktionens position
 Position switch NC	Positionsafbryder brydekontakt
 Position switch NC LS (JIS)	Positionsafbryder, bryde LS (JIS)
@@ -1999,6 +2008,8 @@ Row without a key not taken: {}	Række uden nøgle er ikke overtaget: {}
 Row {} not found	Rækken {} blev ikke fundet
 Row {}: no job	Række {}: ingen ordre
 Row {}: unknown status {}	Række {}: ukendt status {}
+Row {}: {}	Række {}: {}
+Rows {} and {} have the same identifier {}	Rækkerne {} og {} har samme betegnelse {}
 Rule check {}	Regelkontrol {}
 Rule checks	Regelkontroller
 Rule set verification	Verifikation af regelsæt
@@ -2092,6 +2103,7 @@ Setting range	Indstillingsområde
 Setting range of the motor protection switch	Motorværnets indstillingsområde
 Setting {} takes a single value, not a list or an object: its value is left out	Indstillingen {} tager én værdi, ikke en liste eller et objekt: dens værdi udelades
 Setting {} takes a whole number from {} to {}: {} is read as {}	Indstillingen {} tager et heltal fra {} til {}: {} læses som {}
+Several pages would have the same full name: {}. Rename or renumber them first	Flere sider ville få samme fulde navn: {}. Omdøb eller omnummerér dem først
 Sheath colour	Kappefarve
 Sheath material	Kappemateriale
 Shed roof	Ensidigt tag
@@ -2301,6 +2313,7 @@ Tank	Tank
 Tanks	Tanke
 Tap	Gevindtap
 Tapped hole	Gevindhul
+Target tracking treats sensors and actuators alike	Målsøgningen behandler sensorer og aktuatorer ens
 Task area {}	Synsopgaveområde {}
 Task areas	Synsopgaveområder
 Task areas that do not reach their values: {}	Synsopgaveområder, der ikke når deres værdier: {}
@@ -2483,6 +2496,7 @@ The plot boundary encloses no area	Grundgrænsen omslutter intet areal
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Grundgrænsen er ingen polygon: den krydser sig selv eller har færre end tre hjørner
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotrammen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotstiltabellen kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
+The position numbers would go beyond {}: choose a smaller start or step	Positionsnumrene ville overskride {}: vælg en mindre start eller et mindre trin
 The program name is longer than {} characters	Programnavnet er længere end {} tegn
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Programnavnet {} er ikke et nummer som det første programs: angiv cifre som slutning (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Programnavnet {} er optaget, reserveret eller for langt: programmet hedder {}
@@ -2500,6 +2514,7 @@ The project has no report blocks	Projektet har ingen rapportblokke
 The project has several enclosures: name one	Projektet har flere kapslinger: angiv en
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projektet har filformat {}, skrevet af en nyere version af OpenECraft; denne version ({}) åbner filformater op til {}. Opdater OpenECraft for at åbne det.
 The project is in the older file format {}: upgrade it first	Projektet har det ældre filformat {}: opgrader det først
+The project keeps position numbers for the bill of materials, but a part of it has none, or several parts have the same, so a list that names parts by their position is ambiguous. Fix: number the parts without a number in the pane Bill of materials, or change one of the numbers there.	Projektet har positionsnumre til styklisten, men en artikel har intet, eller flere artikler har det samme, så en liste, der nævner artikler ved deres position, er tvetydig. Løsning: nummerer artiklerne uden nummer i ruden Stykliste, eller ret et af numrene dér.
 The project name must not contain these characters: {}	Projektnavnet må ikke indeholde disse tegn: {}
 The project name must not end in a dot or a space	Projektnavnet må ikke ende med et punktum eller et mellemrum
 The project name must not start with a dot	Projektnavnet må ikke begynde med et punktum
@@ -2544,10 +2559,13 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Skabelonen har ingen sektion
 The template is longer than {} characters	Skabelonen er længere end {} tegn
 The template of {} has no section [{}]	Skabelonen for {} har ingen sektion [{}]
+The text to find must not be empty	Søgeteksten må ikke være tom
 The time of day is 0 to 24 hours	Klokkeslættet er 0 til 24 timer
 The time zone is -12 to 14 hours from UTC	Tidszonen er -12 til 14 timer fra UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tegningshovedet {} kommer fra standarden {}: for at ændre projektets eget skal du fjerne det fra standarden eller tage standarden ud af listen
 The turn or the corner radius is not a number	Drejningen eller hjørneradius er ikke et tal
+The update scheme needs a name	Opdateringsskemaet skal have et navn
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Opdateringsskemaet {} kommer fra standarden {}: for at ændre projektets eget skal du fjerne det fra standarden eller tage standarden ud af listen
 The view {} has no input named {}	Visningen {} har intet input med navnet {}
 The wall zone and the distance of the points cannot be negative	Vægzonen og afstanden mellem punkterne kan ikke være negative
 The weather file has {} of the 8760 hours of a year	Vejrfilen har {} af et års 8760 timer
@@ -2697,6 +2715,7 @@ Unknown kind of furniture: {}	Ukendt type møbel: {}
 Unknown letter-code class: {}	Ukendt bogstavkodeklasse: {}
 Unknown mounting point: {}	Ukendt monteringspunkt: {}
 Unknown object: {}	Ukendt objekt: {}
+Unknown order of the bookmarks: {}	Ukendt rækkefølge af bogmærkerne: {}
 Unknown placeholder {} in the file name	Ukendt pladsholder {} i filnavnet
 Unknown revision	Ukendt revision
 Unknown scope {}, use all or new	Ukendt omfang {}, brug all eller new
@@ -2707,6 +2726,7 @@ Unknown tool {}	Ukendt værktøj {}
 Unknown type {}	Ukendt type {}
 Unknown use of a room: {}	Ukendt anvendelse af et rum: {}
 Unknown variable {}	Ukendt variabel {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Ukendt zoom {}: keep, page eller 10 til 1600 procent
 Unused connection points	Ubenyttede tilslutningspunkter
 Upper limit of the setting range	Indstillingsområdets øvre grænse
 Upstream	Foranliggende
@@ -2772,6 +2792,7 @@ Wearing part	Sliddel
 Weld stud	Svejsebolt
 Weld studs	Svejsebolte
 Wetted material	Medieberørt materiale
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	Hvad et link til et sted på en side viser: keep (fremviserens zoom, standard), page (hele siden) eller en procentdel af tegningens størrelse, f.eks. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Det, snavs efterlader af dagslyset på glasset, er over 0 og højst 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Det, som plantegningsarkene tegner ved siden af deres rum, f.eks. signaturforklaringer og bemærkninger
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Hvor {} ledninger, der ender på en henvisning, fortsætter: ingen henvisning på det andet ark peger tilbage

@@ -319,6 +319,7 @@ Glare rating	Verblindingswaarde
 Graphics	Grafiek
 Grid	Raster
 Group	Groep
+Group by	Groeperen op
 Group the pages by structure	De pagina's groeperen op structuur
 Groups	Groepen
 Harness	Kabelboom
@@ -503,6 +504,7 @@ Never	Nooit
 New	Nieuw
 New accessory list	Nieuwe accessoirelijst
 New group	Nieuwe groep
+New identifier	Nieuwe aanduiding
 New installation	Nieuwe installatie
 New name	Nieuwe naam
 New part number	Nieuw artikelnummer
@@ -567,6 +569,7 @@ No terminal strip {}	Geen klemmenstrook {}
 No terminal {} on strip {}	Geen klem {} op strook {}
 No title block named {}	Geen titelblok met de naam {}
 No title block of the project named {}	Geen titelblok van het project met de naam {}
+No update scheme {}	Geen updateschema {}
 No user defined property {}	Geen door de gebruiker gedefinieerde eigenschap {}
 No wire with id {}	Geen draad met id {}
 No workspace named {}	Geen werkruimte met de naam {}
@@ -602,6 +605,7 @@ Off	Uit
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Oudere versies van OpenECraft, ook die van collega's, kunnen het geconverteerde project niet openen.
 On	Aan
 Only rows containing this text	Alleen rijen die deze tekst bevatten
+Only the boxes this update scheme takes	Alleen de kaders die dit updateschema neemt
 Only web and e-mail addresses (http, https, mailto) are links	Alleen web- en e-mailadressen (http, https, mailto) zijn links
 Only {} connected	Alleen {} aangesloten
 Open	Open
@@ -698,6 +702,7 @@ Plugs	Stekkers
 Polarity	Polariteit
 Poles	Polen
 Ports	Poorten
+Pos	Pos
 Position	Positie
 Position switch, proximity sensor	Positieschakelaar, naderingsschakelaar
 Position switches	Positieschakelaars
@@ -1051,6 +1056,7 @@ Unknown symbol: {}	Onbekend symbool: {}
 Unknown view: {}	Onbekende weergave: {}
 Unplaced	Niet geplaatst
 Update	Bijwerken
+Update schemes of macros	Updateschema's van macro's
 Upload	Uploaden
 Uploading {}…	{} uploaden…
 Use	Gebruik

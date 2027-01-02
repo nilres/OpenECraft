@@ -194,7 +194,11 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_properties",
         help: tr_const!("Sets property values of an object; an empty value removes it"),
-        params: &[OBJECT, param("values", Kind::Object, tr_const!("Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}"))],
+        params: &[
+            optional("object", Kind::Str, OBJECT_HELP),
+            optional("objects", Kind::List, tr_const!("Several objects instead of object, each written as object: all of them get the values or none")),
+            param("values", Kind::Object, tr_const!("Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}")),
+        ],
         run: |c, a| c.edit(|prj| set_properties(prj, a)),
     },
     CtxSpec {
@@ -373,7 +377,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
 ];
 
-const OBJECT: super::Param = param("object", Kind::Str, tr_const!("project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>"));
+const OBJECT_HELP: &str = tr_const!("project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>");
+const OBJECT: super::Param = param("object", Kind::Str, OBJECT_HELP);
 
 fn class_of(text: &str) -> Result<ObjectClass, String> {
     ObjectClass::from_key(text).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown object class: {}", text)))
@@ -662,9 +667,29 @@ fn get_properties(prj: &Project, a: &Args) -> Result<Value, String> {
 
 fn set_properties(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let values: Map<String, Value> = a.value("values").and_then(Value::as_object).cloned().unwrap_or_default();
-    let obj = Object::parse(prj, a.req("object"))?;
+    let all = match (a.str("object"), a.value("objects").and_then(Value::as_array)) {
+        (Some(one), None) => return set_values(prj, one, &values),
+        (None, Some(all)) if !all.is_empty() => all,
+        (Some(_), Some(_)) => return Err(tr_fmt!("Give only one of {}", "object, objects")),
+        _ => return Err(tr_fmt!("Missing parameter: {}", "object")),
+    };
+    let mut done: Vec<&str> = Vec::new();
+    let mut answers = Vec::new();
+    for object in all {
+        let object = object.as_str().ok_or_else(|| tr_fmt!("Parameter {} must be {} (got {})", "objects", "array of strings", object))?;
+        if !done.contains(&object) {
+            done.push(object);
+            answers.push(set_values(prj, object, &values).map_err(|e| tr_fmt!("{}: {}", object, e))?);
+        }
+    }
+    Ok(answers.into())
+}
+
+/// Sets `values` on the object written as `object`.
+fn set_values(prj: &mut Project, object: &str, values: &Map<String, Value>) -> Result<Value, String> {
+    let obj = Object::parse(prj, object)?;
     let mut set = Map::new();
-    for (k, v) in &values {
+    for (k, v) in values {
         let text = match v {
             Value::String(t) => t.clone(),
             Value::Null => String::new(),
