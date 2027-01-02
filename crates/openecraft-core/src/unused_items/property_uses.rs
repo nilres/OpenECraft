@@ -60,7 +60,7 @@ impl Use {
             User::Object(Object::Cable(_)) => "cable",
             User::Object(Object::Part(_)) => "part",
             User::Object(_) => "function",
-            User::Item(kind) => *kind,
+            User::Item(kind) => kind,
             User::Standard => "standard",
             User::ProjectValues => "project_values",
             User::Settings => "settings",
