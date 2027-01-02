@@ -3396,3 +3396,9 @@ yellow	sarı
 {}{} is {} mm off its position (tolerance {} mm)	{}{} konumundan {} mm sapıyor (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ uzunluk varsayıldı: konnektörün hiçbir telinin uzunluğu yok
 Ø{} has two exceptions	Ø{} için iki istisna var
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	{} damarı ile bu bağlantı aynı türde değil (iletken, koruma iletkeni veya ekran)
+Core {} of cable {} is not free	{} damarı ({} kablosu) boş değil
+The connection is a wire of harness {}	Bağlantı, {} kablo demetinin bir telidir
+The connection is on core {} of cable {} already	Bağlantı zaten {} damarında ({} kablosu)
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: bu telden birden fazla bağlantı geçiyor; yalnızca birinin kullandığı bir tel parçası seçin
+{}: this wire is part of no connection yet	{}: bu tel henüz hiçbir bağlantının parçası değil

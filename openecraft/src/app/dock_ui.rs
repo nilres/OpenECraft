@@ -1120,6 +1120,9 @@ impl App {
         if let Some(req) = out.place_function {
             self.place_function(&ctx, req);
         }
+        if let Some(req) = out.place_core {
+            self.place_core(&ctx, page, req);
+        }
         if let Some(c) = out.place_copies {
             self.multiple_copy(&ctx, c.items, c.count, (c.by.x, c.by.y));
         }

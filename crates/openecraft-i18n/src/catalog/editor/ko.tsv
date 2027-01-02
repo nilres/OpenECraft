@@ -4228,3 +4228,8 @@ Connections added to the cable: {}.	케이블에 추가된 연결: {}.
 No connection fits a free core of the cable.	케이블의 빈 심선에 맞는 연결이 없습니다.
 There is no other connection between the devices of the cable.	케이블의 장치 사이에 다른 연결이 없습니다.
 Wires on no cable between the same devices as this cable get its free cores, each one that fits	이 케이블과 같은 장치 사이에 있고 케이블에 속하지 않은 전선이 맞는 빈 심선을 받습니다
+All cores of cable {} are placed	케이블 {}의 모든 심선이 배치되었습니다
+Click on a wire to place the core	전선을 클릭하여 심선을 배치하십시오
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	심선 {}(케이블 {})의 전선을 클릭 · {} 다음 심선 · Shift는 다른 심선에서 전선을 분리 · Esc 또는 오른쪽 클릭으로 종료
+Click the wires one after the other: each takes the next free core of the cable	전선을 차례로 클릭하면 각각 케이블의 다음 빈 심선을 받습니다
+Place cores one by one	심선을 하나씩 배치

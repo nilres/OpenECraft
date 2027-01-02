@@ -4367,3 +4367,8 @@ Connections added to the cable: {}.	Förbindningar som lagts till kabeln: {}.
 No connection fits a free core of the cable.	Ingen förbindning passar en ledig ledare i kabeln.
 There is no other connection between the devices of the cable.	Det finns ingen annan förbindning mellan kabelns apparater.
 Wires on no cable between the same devices as this cable get its free cores, each one that fits	Trådar utan kabel mellan samma apparater som denna kabel får dess lediga ledare, var och en en som passar
+All cores of cable {} are placed	Alla ledare i kabel {} är placerade
+Click on a wire to place the core	Klicka på en tråd för att placera ledaren
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Klicka på tråden för ledare {} i kabel {} · {} nästa ledare · Skift tar tråden från en annan ledare · Esc eller högerklick avslutar
+Click the wires one after the other: each takes the next free core of the cable	Klicka på trådarna en efter en: var och en får kabelns nästa lediga ledare
+Place cores one by one	Placera ledare en i taget

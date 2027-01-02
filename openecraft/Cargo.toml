@@ -49,6 +49,8 @@ openecraft-panes = { path = "../crates/openecraft-panes" }
 # `Remote::deliver_for_test`.
 openecraft-remote = { path = "../crates/openecraft-remote", features = ["test-support"] }
 openecraft-panes = { path = "../crates/openecraft-panes", features = ["test-support"] }
+# The small projects of the tests of the cables pane (`testkit::Kit`).
+openecraft-core = { path = "../crates/openecraft-core", features = ["testkit"] }
 # The stand-in for gh, and the project of a commit.
 openecraft-git = { path = "../crates/openecraft-git", features = ["test-support"] }
 # The time limits of the tests of a PLC outside the simulation.

@@ -4226,3 +4226,8 @@ Connections added to the cable: {}.	已添加到电缆的连接：{}。
 No connection fits a free core of the cable.	没有连接适合该电缆的空闲线芯。
 There is no other connection between the devices of the cable.	该电缆的设备之间没有其他连接。
 Wires on no cable between the same devices as this cable get its free cores, each one that fits	与此电缆位于相同设备之间且不属于电缆的导线获得其空闲线芯，各取合适的一根
+All cores of cable {} are placed	电缆 {} 的所有线芯均已放置
+Click on a wire to place the core	单击导线以放置线芯
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	单击线芯 {}（电缆 {}）的导线 · {} 下一根线芯 · Shift 将导线从其他线芯取下 · Esc 或右键结束
+Click the wires one after the other: each takes the next free core of the cable	依次单击导线：每根获得电缆的下一根空闲线芯
+Place cores one by one	逐根放置线芯

@@ -1975,3 +1975,5 @@ Finds the connections on no cable that run between the same devices as the drawn
 Only list the connections and their cores, change nothing	Только вывести соединения и их жилы, ничего не менять
 Only these of the connections found, keys separated by spaces; without it all of them	Только эти из найденных соединений, ключи через пробел; без указания все
 {}: none of its connections is drawn yet, so its devices are not known	{}: ни одно из его соединений ещё не начерчено, поэтому его устройства неизвестны
+Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Помещает свободную жилу кабеля на соединение провода в точке страницы: первую свободную или указанную. Защитная жила идёт только на защитный проводник, экран на экран. Отвечает жилами, которые ещё свободны
+Take the connection off the core it is on; otherwise it is refused then	Снять соединение с жилы, на которой оно находится; иначе оно будет отклонено

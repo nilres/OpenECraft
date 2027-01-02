@@ -1976,3 +1976,5 @@ Finds the connections on no cable that run between the same devices as the drawn
 Only list the connections and their cores, change nothing	Apenas listar as conexões e seus condutores, nada alterar
 Only these of the connections found, keys separated by spaces; without it all of them	Apenas estas das conexões encontradas, chaves separadas por espaços; sem indicação, todas
 {}: none of its connections is drawn yet, so its devices are not known	{}: nenhuma das suas conexões está desenhada ainda, por isso os seus dispositivos não são conhecidos
+Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Coloca um condutor livre de um cabo na conexão do fio em um ponto de uma página: o primeiro condutor livre ou o indicado. Um condutor de proteção só vai em uma conexão de proteção, uma blindagem em uma blindagem. Responde com os condutores ainda livres
+Take the connection off the core it is on; otherwise it is refused then	Retirar a conexão do condutor em que está; caso contrário ela é recusada

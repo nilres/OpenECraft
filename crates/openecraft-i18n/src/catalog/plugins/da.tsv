@@ -1976,3 +1976,5 @@ Finds the connections on no cable that run between the same devices as the drawn
 Only list the connections and their cores, change nothing	Vis kun forbindelserne og deres ledere, ændr intet
 Only these of the connections found, keys separated by spaces; without it all of them	Kun disse af de fundne forbindelser, nøgler adskilt med mellemrum; uden angivelse alle
 {}: none of its connections is drawn yet, so its devices are not known	{}: ingen af dets forbindelser er tegnet endnu, så dets apparater er ikke kendt
+Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Lægger en fri leder i et kabel på ledningens forbindelse i et punkt på en side: den første frie eller den angivne. En beskyttelsesleder går kun på en beskyttelsesforbindelse, en skærm på en skærm. Svarer med de ledere, der stadig er frie
+Take the connection off the core it is on; otherwise it is refused then	Tag forbindelsen af den leder, den er på; ellers afvises den så

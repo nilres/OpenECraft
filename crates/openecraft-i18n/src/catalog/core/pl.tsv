@@ -3408,3 +3408,9 @@ yellow	żółty
 {}{} is {} mm off its position (tolerance {} mm)	{}{} odbiega o {} mm od swojej pozycji (tolerancja {} mm)
 ~ length assumed: no wire of the connector has a length	~ długość przyjęta: żaden przewód złącza nie ma długości
 Ø{} has two exceptions	Ø{} ma dwa wyjątki
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	Żyła {} i to połączenie nie są tego samego rodzaju (przewód, przewód ochronny lub ekran)
+Core {} of cable {} is not free	Żyła {} kabla {} nie jest wolna
+The connection is a wire of harness {}	Połączenie jest przewodem wiązki {}
+The connection is on core {} of cable {} already	Połączenie jest już na żyle {} kabla {}
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: tym przewodem biegnie kilka połączeń; wybierz odcinek używany tylko przez jedno
+{}: this wire is part of no connection yet	{}: ten przewód nie należy jeszcze do żadnego połączenia

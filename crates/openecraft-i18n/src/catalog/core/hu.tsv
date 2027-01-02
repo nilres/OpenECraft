@@ -3375,3 +3375,9 @@ yellow	sárga
 {}{} is {} mm off its position (tolerance {} mm)	{}{} {} mm-rel eltér a pozíciójától (tűrés {} mm)
 ~ length assumed: no wire of the connector has a length	~ feltételezett hossz: a csatlakozó egyik erének sincs hossza
 Ø{} has two exceptions	A(z) Ø{} átmérőnek két kivétele van
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	A(z) {} ér és ez a kapcsolat nem azonos fajtájú (vezető, védővezető vagy árnyékolás)
+Core {} of cable {} is not free	A(z) {} ér a(z) {} kábelben nem szabad
+The connection is a wire of harness {}	A kapcsolat a(z) {} kábelköteg vezetéke
+The connection is on core {} of cable {} already	A kapcsolat már a(z) {} éren van a(z) {} kábelben
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: ezen a vezetéken több kapcsolat halad; válasszon olyan szakaszt, amelyet csak egy használ
+{}: this wire is part of no connection yet	{}: ez a vezeték még egyetlen kapcsolathoz sem tartozik

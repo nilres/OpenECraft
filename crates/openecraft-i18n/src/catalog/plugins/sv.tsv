@@ -1976,3 +1976,5 @@ Finds the connections on no cable that run between the same devices as the drawn
 Only list the connections and their cores, change nothing	Lista bara förbindningarna och deras ledare, ändra inget
 Only these of the connections found, keys separated by spaces; without it all of them	Bara dessa av de funna förbindningarna, nycklar åtskilda med blanksteg; utan uppgift alla
 {}: none of its connections is drawn yet, so its devices are not known	{}: ingen av dess förbindningar är ritad ännu, så dess apparater är inte kända
+Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Lägger en ledig ledare i en kabel på trådens förbindning vid en punkt på en sida: den första lediga eller den angivna. En skyddsledare går bara på en skyddsförbindning, en skärm på en skärm. Svarar med de ledare som ännu är lediga
+Take the connection off the core it is on; otherwise it is refused then	Ta förbindningen från ledaren den ligger på; annars avvisas den då

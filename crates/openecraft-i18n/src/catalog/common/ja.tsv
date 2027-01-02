@@ -1143,3 +1143,4 @@ yes	はい
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} は床置きではありません。床置き部品を選択してください
 {}: {} is too large	{}: {} は大きすぎます
 ➕ Add accessory	➕ 付属品を追加
+Cable {} has no free core	ケーブル {} に空き芯線がありません

@@ -3386,3 +3386,9 @@ yellow	amarelo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} está deslocado {} mm de sua posição (tolerância {} mm)
 ~ length assumed: no wire of the connector has a length	~ comprimento presumido: nenhum fio do conector tem comprimento
 Ø{} has two exceptions	Ø{} tem duas exceções
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	O condutor {} e esta conexão não são do mesmo tipo (condutor, condutor de proteção ou blindagem)
+Core {} of cable {} is not free	O condutor {} do cabo {} não está livre
+The connection is a wire of harness {}	A conexão é um fio do chicote {}
+The connection is on core {} of cable {} already	A conexão já está no condutor {} do cabo {}
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: várias conexões passam por este fio; escolha um trecho usado por apenas uma
+{}: this wire is part of no connection yet	{}: este fio ainda não faz parte de nenhuma conexão

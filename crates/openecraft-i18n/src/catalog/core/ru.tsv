@@ -3376,3 +3376,9 @@ yellow	жёлтый
 {}{} is {} mm off its position (tolerance {} mm)	{}{} смещён на {} мм от своего положения (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ длина принята условно: ни у одного провода разъёма нет длины
 Ø{} has two exceptions	Для Ø{} задано два исключения
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	Жила {} и это соединение разного вида (проводник, защитный проводник или экран)
+Core {} of cable {} is not free	Жила {} кабеля {} не свободна
+The connection is a wire of harness {}	Соединение является проводом жгута {}
+The connection is on core {} of cable {} already	Соединение уже находится на жиле {} кабеля {}
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: по этому проводу проходит несколько соединений; выберите участок, который использует только одно
+{}: this wire is part of no connection yet	{}: этот провод ещё не входит ни в одно соединение

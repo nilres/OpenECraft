@@ -1949,3 +1949,5 @@ Finds the connections on no cable that run between the same devices as the drawn
 Only list the connections and their cores, change nothing	연결과 그 심선만 나열하고 아무것도 변경하지 않음
 Only these of the connections found, keys separated by spaces; without it all of them	찾은 연결 중 이것만, 키는 공백으로 구분; 지정하지 않으면 모두
 {}: none of its connections is drawn yet, so its devices are not known	{}: 아직 그려진 연결이 없어 장치를 알 수 없습니다
+Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	페이지의 한 점에 있는 전선의 연결에 케이블의 빈 심선을 놓습니다. 첫 번째 빈 심선 또는 지정한 심선입니다. 보호 심선은 보호 도체에만, 차폐는 차폐에만 놓입니다. 아직 비어 있는 심선을 알려 줍니다
+Take the connection off the core it is on; otherwise it is refused then	연결을 현재 심선에서 분리합니다. 그렇지 않으면 거부됩니다

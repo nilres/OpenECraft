@@ -3230,3 +3230,9 @@ yellow	노랑
 {}{} is {} mm off its position (tolerance {} mm)	{}{}이(가) 위치에서 {} mm 벗어났습니다(허용 오차 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 길이 가정됨: 커넥터의 어떤 전선에도 길이가 없습니다
 Ø{} has two exceptions	Ø{}에 예외가 두 개 있습니다
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	심선 {}과(와) 이 연결은 종류가 다릅니다(도체, 보호 도체 또는 차폐)
+Core {} of cable {} is not free	심선 {}(케이블 {})은(는) 비어 있지 않습니다
+The connection is a wire of harness {}	이 연결은 하네스 {}의 전선입니다
+The connection is on core {} of cable {} already	이 연결은 이미 심선 {}(케이블 {})에 있습니다
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: 이 전선에 여러 연결이 지나갑니다. 하나만 사용하는 부분을 선택하십시오
+{}: this wire is part of no connection yet	{}: 이 전선은 아직 어느 연결에도 속하지 않습니다

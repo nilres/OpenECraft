@@ -4367,3 +4367,8 @@ Connections added to the cable: {}.	Collegamenti aggiunti al cavo: {}.
 No connection fits a free core of the cable.	Nessun collegamento è adatto a un conduttore libero del cavo.
 There is no other connection between the devices of the cable.	Non ci sono altri collegamenti tra i dispositivi del cavo.
 Wires on no cable between the same devices as this cable get its free cores, each one that fits	I fili senza cavo tra gli stessi dispositivi di questo cavo ricevono i suoi conduttori liberi, ciascuno quello adatto
+All cores of cable {} are placed	Tutti i conduttori del cavo {} sono posizionati
+Click on a wire to place the core	Fare clic su un filo per posizionare il conduttore
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Fare clic sul filo per il conduttore {} del cavo {} · {} conduttore successivo · Maiusc toglie il filo da un altro conduttore · Esc o clic destro per terminare
+Click the wires one after the other: each takes the next free core of the cable	Fare clic sui fili uno dopo l'altro: ciascuno riceve il conduttore libero successivo del cavo
+Place cores one by one	Posiziona i conduttori uno per uno

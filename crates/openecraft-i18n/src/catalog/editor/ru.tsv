@@ -4362,3 +4362,8 @@ Connections added to the cable: {}.	Добавлено соединений в �
 No connection fits a free core of the cable.	Ни одно соединение не подходит к свободной жиле кабеля.
 There is no other connection between the devices of the cable.	Других соединений между устройствами кабеля нет.
 Wires on no cable between the same devices as this cable get its free cores, each one that fits	Провода без кабеля между теми же устройствами, что и у этого кабеля, получают его свободные жилы, каждый подходящую
+All cores of cable {} are placed	Все жилы кабеля {} размещены
+Click on a wire to place the core	Щёлкните провод, чтобы разместить жилу
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Щёлкните провод для жилы {} кабеля {} · {} следующая жила · Shift снимает провод с другой жилы · Esc или правая кнопка завершает
+Click the wires one after the other: each takes the next free core of the cable	Щёлкайте провода один за другим: каждый получает следующую свободную жилу кабеля
+Place cores one by one	Размещать жилы по одной

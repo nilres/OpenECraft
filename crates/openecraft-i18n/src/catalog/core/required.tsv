@@ -5336,3 +5336,9 @@ yellow	gelb	jaune	amarillo
 Δt0.5 (K)	Δt0,5 (K)	Δt0,5 (K)	Δt0,5 (K)
 Δt1.0 (K)	Δt1,0 (K)	Δt1,0 (K)	Δt1,0 (K)
 … {} more rows: Page properties › Continue on following pages	… {} weitere Zeilen: Seiteneigenschaften › Auf Folgeseiten fortsetzen	… {} lignes de plus : Propriétés de la page › Continuer sur les pages suivantes	… {} filas más: Propiedades de la página › Continuar en las páginas siguientes
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	Ader {} und diese Verbindung sind nicht von derselben Art (Leiter, Schutzleiter oder Schirm)	Le conducteur {} et cette liaison ne sont pas du même type (conducteur, conducteur de protection ou blindage)	El conductor {} y esta conexión no son del mismo tipo (conductor, conductor de protección o pantalla)
+Core {} of cable {} is not free	Ader {} von Kabel {} ist nicht frei	Le conducteur {} du câble {} n'est pas libre	El conductor {} del cable {} no está libre
+The connection is a wire of harness {}	Die Verbindung ist eine Leitung des Kabelbaums {}	La liaison est un fil du faisceau {}	La conexión es un hilo del mazo {}
+The connection is on core {} of cable {} already	Die Verbindung liegt schon auf Ader {} von Kabel {}	La liaison est déjà sur le conducteur {} du câble {}	La conexión ya está en el conductor {} del cable {}
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: über diese Leitung verlaufen mehrere Verbindungen; ein Leitungsstück nehmen, das nur eine nutzt	{} : plusieurs liaisons passent par ce fil ; prenez un tronçon utilisé par une seule	{}: por este hilo pasan varias conexiones; elija un tramo que use solo una
+{}: this wire is part of no connection yet	{}: diese Leitung gehört noch zu keiner Verbindung	{} : ce fil ne fait encore partie d'aucune liaison	{}: este hilo aún no forma parte de ninguna conexión

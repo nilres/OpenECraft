@@ -4363,3 +4363,8 @@ Connections added to the cable: {}.	Conexões adicionadas ao cabo: {}.
 No connection fits a free core of the cable.	Nenhuma conexão serve a um condutor livre do cabo.
 There is no other connection between the devices of the cable.	Não há outra conexão entre os dispositivos do cabo.
 Wires on no cable between the same devices as this cable get its free cores, each one that fits	Fios sem cabo entre os mesmos dispositivos deste cabo recebem os condutores livres dele, cada um o que lhe serve
+All cores of cable {} are placed	Todos os condutores do cabo {} estão posicionados
+Click on a wire to place the core	Clique em um fio para posicionar o condutor
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Clique no fio para o condutor {} do cabo {} · {} próximo condutor · Shift retira o fio de outro condutor · Esc ou clique direito para terminar
+Click the wires one after the other: each takes the next free core of the cable	Clique nos fios um após o outro: cada um recebe o próximo condutor livre do cabo
+Place cores one by one	Posicionar condutores um a um

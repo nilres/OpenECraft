@@ -4367,3 +4367,8 @@ Connections added to the cable: {}.	Verbindingen aan de kabel toegevoegd: {}.
 No connection fits a free core of the cable.	Geen verbinding past op een vrije ader van de kabel.
 There is no other connection between the devices of the cable.	Er is geen andere verbinding tussen de apparaten van de kabel.
 Wires on no cable between the same devices as this cable get its free cores, each one that fits	Draden zonder kabel tussen dezelfde apparaten als deze kabel krijgen zijn vrije aders, elk een passende
+All cores of cable {} are placed	Alle aders van kabel {} zijn geplaatst
+Click on a wire to place the core	Klik op een draad om de ader te plaatsen
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Klik op de draad voor ader {} van kabel {} · {} volgende ader · Shift haalt de draad van een andere ader · Esc of rechtsklik om te stoppen
+Click the wires one after the other: each takes the next free core of the cable	Klik de draden na elkaar aan: elk krijgt de volgende vrije ader van de kabel
+Place cores one by one	Aders een voor een plaatsen

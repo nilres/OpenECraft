@@ -4233,3 +4233,8 @@ Connections added to the cable: {}.	ケーブルに追加した接続: {}。
 No connection fits a free core of the cable.	ケーブルの空き芯線に合う接続はありません。
 There is no other connection between the devices of the cable.	このケーブルの機器の間に他の接続はありません。
 Wires on no cable between the same devices as this cable get its free cores, each one that fits	このケーブルと同じ機器の間にあるケーブルなしの電線に、合う空き芯線を割り当てます
+All cores of cable {} are placed	ケーブル {} の芯線はすべて配置されました
+Click on a wire to place the core	電線をクリックして芯線を配置してください
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	芯線 {} (ケーブル {}) の電線をクリック · {} 次の芯線 · Shift で他の芯線から電線を外す · Esc または右クリックで終了
+Click the wires one after the other: each takes the next free core of the cable	電線を順にクリックすると、それぞれにケーブルの次の空き芯線が付きます
+Place cores one by one	芯線を 1 本ずつ配置

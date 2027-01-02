@@ -3380,3 +3380,9 @@ yellow	žlutá
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se odchyluje o {} mm od své polohy (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ předpokládaná délka: žádný vodič konektoru nemá délku
 Ø{} has two exceptions	Ø{} má dvě výjimky
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	Žíla {} a toto spojení nejsou stejného druhu (vodič, ochranný vodič nebo stínění)
+Core {} of cable {} is not free	Žíla {} kabelu {} není volná
+The connection is a wire of harness {}	Spojení je vodičem svazku {}
+The connection is on core {} of cable {} already	Spojení už je na žíle {} kabelu {}
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: tímto vodičem vede více spojení; zvolte úsek, který používá jen jedno
+{}: this wire is part of no connection yet	{}: tento vodič zatím nepatří k žádnému spojení

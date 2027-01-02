@@ -1949,3 +1949,5 @@ Finds the connections on no cable that run between the same devices as the drawn
 Only list the connections and their cores, change nothing	仅列出连接及其线芯，不做任何更改
 Only these of the connections found, keys separated by spaces; without it all of them	仅限找到的连接中的这些，键以空格分隔；不指定时为全部
 {}: none of its connections is drawn yet, so its devices are not known	{}：其连接尚未绘制，因此其设备未知
+Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	将电缆的一根空闲线芯放到页面某点处导线的连接上：第一根空闲线芯或指定的线芯。保护线芯只能用于保护导线，屏蔽只能用于屏蔽。返回仍空闲的线芯
+Take the connection off the core it is on; otherwise it is refused then	将连接从其所在线芯取下；否则会被拒绝

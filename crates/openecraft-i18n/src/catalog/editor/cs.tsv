@@ -4363,3 +4363,8 @@ Connections added to the cable: {}.	Spojení přidaná ke kabelu: {}.
 No connection fits a free core of the cable.	Žádné spojení se nehodí na volnou žílu kabelu.
 There is no other connection between the devices of the cable.	Mezi přístroji kabelu není žádné další spojení.
 Wires on no cable between the same devices as this cable get its free cores, each one that fits	Vodiče bez kabelu mezi stejnými přístroji jako tento kabel dostanou jeho volné žíly, každý vhodnou
+All cores of cable {} are placed	Všechny žíly kabelu {} jsou umístěny
+Click on a wire to place the core	Klikněte na vodič pro umístění žíly
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Klikněte na vodič pro žílu {} kabelu {} · {} další žíla · Shift sejme vodič z jiné žíly · Esc nebo pravé tlačítko ukončí
+Click the wires one after the other: each takes the next free core of the cable	Klikejte na vodiče jeden po druhém: každý dostane další volnou žílu kabelu
+Place cores one by one	Umístit žíly po jedné

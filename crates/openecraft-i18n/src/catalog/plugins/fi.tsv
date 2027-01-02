@@ -3674,3 +3674,5 @@ Finds the connections on no cable that run between the same devices as the drawn
 Only list the connections and their cores, change nothing	Luettele vain liitännät ja niiden johtimet, älä muuta mitään
 Only these of the connections found, keys separated by spaces; without it all of them	Vain nämä löydetyistä liitännöistä, avaimet välilyönnein erotettuina; ilman arvoa kaikki
 {}: none of its connections is drawn yet, so its devices are not known	{}: yhtään sen liitännöistä ei ole vielä piirretty, joten sen laitteita ei tunneta
+Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Asettaa kaapelin vapaan johtimen sivun pisteessä olevan johdon liitäntään: ensimmäisen vapaan tai nimetyn. Suojajohdin menee vain suojaliitäntään, suojavaippa suojavaippaan. Vastaa vielä vapailla johtimilla
+Take the connection off the core it is on; otherwise it is refused then	Ota liitäntä pois johtimelta, jolla se on; muuten se hylätään

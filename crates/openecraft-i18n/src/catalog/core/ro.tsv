@@ -3377,3 +3377,9 @@ yellow	galben
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se abate cu {} mm de la poziția sa (toleranță {} mm)
 ~ length assumed: no wire of the connector has a length	~ lungime presupusă: niciun conductor al conectorului nu are lungime
 Ø{} has two exceptions	Ø{} are două excepții
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	Conductorul {} și această conexiune nu sunt de același tip (conductor, conductor de protecție sau ecran)
+Core {} of cable {} is not free	Conductorul {} al cablului {} nu este liber
+The connection is a wire of harness {}	Conexiunea este un fir al cablajului {}
+The connection is on core {} of cable {} already	Conexiunea este deja pe conductorul {} al cablului {}
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: prin acest fir trec mai multe conexiuni; alegeți o porțiune folosită de una singură
+{}: this wire is part of no connection yet	{}: acest fir nu face încă parte din nicio conexiune

@@ -85,6 +85,12 @@ die einen verlangt. Passende Verbindungen bleiben; *Alle Adern neu zuordnen* nim
 Reihenfolge der Zeichnung. Wozu keine Ader passt, bleibt, wo es ist, und wird genannt. Reserveadern
 bleiben frei.
 
+**Adern einzeln platzieren** im selben Menü legt die freien Adern eines Kabels nacheinander auf die
+Leitungen, die Sie anklicken. Am Zeiger steht die nächste Ader, die Taste für die nächste Variante geht zur
+übernächsten weiter. Eine Schutzleiterader kommt nur auf einen Schutzleiter, ein Schirm auf einen Schirm. Eine
+Leitung, die schon auf einer Ader liegt, bleibt dort; mit gedrückter Umschalttaste nimmt der Klick sie von dieser
+Ader. Jeder Klick ist ein Schritt für Rückgängig, und das Werkzeug endet nach der letzten Ader.
+
 **Verbindungen einsammeln** im selben Menü findet die Drähte neben einem Kabel: Verbindungen, die auf keinem
 Kabel, in keinem Kabelbaum und keine Brücke sind und zwischen denselben zwei Geräten verlaufen wie eine
 gezeichnete Verbindung des Kabels. Jede erhält nach den Regeln oben eine passende freie Ader; die Verbindungen

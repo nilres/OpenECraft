@@ -1979,3 +1979,5 @@ Finds the connections on no cable that run between the same devices as the drawn
 Only list the connections and their cores, change nothing	Tylko wyświetlić połączenia i ich żyły, nic nie zmieniać
 Only these of the connections found, keys separated by spaces; without it all of them	Tylko te ze znalezionych połączeń, klucze rozdzielone spacjami; bez podania wszystkie
 {}: none of its connections is drawn yet, so its devices are not known	{}: żadne z jego połączeń nie jest jeszcze narysowane, więc jego urządzenia nie są znane
+Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Umieszcza wolną żyłę kabla na połączeniu przewodu w punkcie strony: pierwszą wolną lub podaną. Żyła ochronna trafia tylko na przewód ochronny, ekran na ekran. Odpowiada żyłami, które są jeszcze wolne
+Take the connection off the core it is on; otherwise it is refused then	Zdejmij połączenie z żyły, na której jest; w przeciwnym razie zostanie odrzucone

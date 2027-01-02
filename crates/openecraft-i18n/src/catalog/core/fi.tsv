@@ -5293,3 +5293,9 @@ yellow	keltainen
 Δt0.5 (K)	Δt0,5 (K)
 Δt1.0 (K)	Δt1,0 (K)
 … {} more rows: Page properties › Continue on following pages	… {} riviä lisää: Sivun ominaisuudet › Jatka seuraaville sivuille
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	Johdin {} ja tämä liitäntä eivät ole samaa lajia (johdin, suojajohdin tai suojavaippa)
+Core {} of cable {} is not free	Johdin {} kaapelissa {} ei ole vapaa
+The connection is a wire of harness {}	Liitäntä on johtosarjan {} johto
+The connection is on core {} of cable {} already	Liitäntä on jo johtimessa {} kaapelissa {}
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: tämän johdon kautta kulkee useita liitäntöjä; valitse pätkä, jota vain yksi käyttää
+{}: this wire is part of no connection yet	{}: tämä johto ei vielä kuulu mihinkään liitäntään

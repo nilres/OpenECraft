@@ -4372,3 +4372,8 @@ Connections added to the cable: {}.	Połączenia dodane do kabla: {}.
 No connection fits a free core of the cable.	Żadne połączenie nie pasuje do wolnej żyły kabla.
 There is no other connection between the devices of the cable.	Nie ma innego połączenia między urządzeniami kabla.
 Wires on no cable between the same devices as this cable get its free cores, each one that fits	Przewody bez kabla między tymi samymi urządzeniami co ten kabel otrzymują jego wolne żyły, każdy pasującą
+All cores of cable {} are placed	Wszystkie żyły kabla {} są umieszczone
+Click on a wire to place the core	Kliknij przewód, aby umieścić żyłę
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Kliknij przewód dla żyły {} kabla {} · {} następna żyła · Shift zdejmuje przewód z innej żyły · Esc lub prawy przycisk kończy
+Click the wires one after the other: each takes the next free core of the cable	Klikaj przewody jeden po drugim: każdy otrzymuje następną wolną żyłę kabla
+Place cores one by one	Umieść żyły pojedynczo

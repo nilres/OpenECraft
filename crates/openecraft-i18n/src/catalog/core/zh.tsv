@@ -3219,3 +3219,9 @@ yellow	黄色
 {}{} is {} mm off its position (tolerance {} mm)	{}{} 偏离其位置 {} mm（公差 {} mm）
 ~ length assumed: no wire of the connector has a length	~ 假定长度：该连接器的导线均无长度
 Ø{} has two exceptions	Ø{} 有两个例外
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	线芯 {} 与此连接类型不同（导线、保护导线或屏蔽）
+Core {} of cable {} is not free	线芯 {}（电缆 {}）不空闲
+The connection is a wire of harness {}	该连接是线束 {} 的导线
+The connection is on core {} of cable {} already	该连接已在线芯 {}（电缆 {}）上
+{}: several connections run over this wire; take a piece of wire that only one uses	{}：多个连接经过此导线；请选择只有一个连接使用的一段
+{}: this wire is part of no connection yet	{}：此导线尚不属于任何连接

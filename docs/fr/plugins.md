@@ -1073,7 +1073,10 @@ liaisons croisées, sans son article ni son type.
 `generate_lines` crée, pour chaque paire d'appareils dont les
 liaisons n'ont pas de câble, un câble avec le prochain repère libre et un conducteur par liaison
 (les `connections` données, sinon celles entre appareils d'emplacements différents qui ne sont dans aucun faisceau), avec
-`dry_run`. `collect_cable_connections` (`cable`, `connections`, `dry_run`) met les liaisons sans câble entre les mêmes appareils que les liaisons dessinées du câble sur ses conducteurs libres selon les mêmes règles : `collected` avec le conducteur de chacune, `not_fitting` comme ci-dessus. La vérification `core_count_mismatch` signale un câble dont le nombre de conducteurs
+`dry_run`. `place_cable_core` (`page`, `x`, `y`, `cable`, `core`, `replace`) met un conducteur libre, le premier ou celui nommé, sur
+la liaison du fil en un point et répond avec les conducteurs encore libres (`free`) ; `from` est le conducteur que la
+liaison a quitté.
+`collect_cable_connections` (`cable`, `connections`, `dry_run`) met les liaisons sans câble entre les mêmes appareils que les liaisons dessinées du câble sur ses conducteurs libres selon les mêmes règles : `collected` avec le conducteur de chacune, `not_fitting` comme ci-dessus. La vérification `core_count_mismatch` signale un câble dont le nombre de conducteurs
 diffère des conducteurs que nomme son article.
 Une ligne regroupe un milieu (`media` de `add_cable` et `set_cable` : `cable`, `conduit`, `pipe`, `hose` ou
 `busbar`). Les conducteurs d'une tuyauterie ou d'une ligne de flexibles portent des flexibles, par la `key` de

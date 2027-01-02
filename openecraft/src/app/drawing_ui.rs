@@ -176,6 +176,15 @@ impl App {
             self.editor.cable_target = tag;
             self.editor.set_tool(Tool::CableDef);
         }
+        if let Some(tag) = out.place_cores {
+            let cores = openecraft_core::core_rules::free_cores(&self.session.prj, &self.session.analysis.connections, &tag);
+            if cores.is_empty() {
+                self.notify(ctx, tr_fmt!("Cable {} has no free core", tag));
+            } else {
+                self.editor.set_tool(Tool::CableCores);
+                (self.editor.cable_target, self.editor.cores) = (tag, cores);
+            }
+        }
         if let Some(id) = out.rename { self.open_cable_rename(id); }
         let step = out.moved.and_then(|(tag, i, up)| Some((ops::core_step(&self.session.prj.cable(&tag)?.core_list(), i, up)?, tag)));
         if let Some(((core, before), cable)) = step {
@@ -194,6 +203,20 @@ impl App {
         }
         if let Some((pg, id)) = out.jump {
             self.goto(pg, id);
+        }
+    }
+
+    /// Puts a core on the wire clicked, as the canvas asks; after the last one the tool ends.
+    pub(super) fn place_core(&mut self, ctx: &egui::Context, page: usize, req: crate::editor::PlaceCore) {
+        let Some(page) = self.session.prj.pages.get(page).map(structure::page_full_name) else { return };
+        let args = serde_json::json!({ "page": page, "x": req.at.x, "y": req.at.y, "cable": req.cable, "core": req.core, "replace": req.replace });
+        if self.named_step(ctx, "place_cable_core", args).is_none() {
+            return;
+        }
+        self.editor.cores.retain(|c| *c != req.core);
+        if self.editor.cores.is_empty() {
+            self.editor.set_tool(Tool::Select);
+            self.notify(ctx, tr_fmt!("All cores of cable {} are placed", req.cable));
         }
     }
 

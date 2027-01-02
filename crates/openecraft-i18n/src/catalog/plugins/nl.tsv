@@ -1976,3 +1976,5 @@ Finds the connections on no cable that run between the same devices as the drawn
 Only list the connections and their cores, change nothing	Alleen de verbindingen en hun aders tonen, niets wijzigen
 Only these of the connections found, keys separated by spaces; without it all of them	Alleen deze van de gevonden verbindingen, sleutels gescheiden door spaties; zonder opgave alle
 {}: none of its connections is drawn yet, so its devices are not known	{}: nog geen van zijn verbindingen is getekend, dus zijn apparaten zijn niet bekend
+Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Zet een vrije ader van een kabel op de verbinding van de draad op een punt van een pagina: de eerste vrije ader of de genoemde. Een beschermingsader gaat alleen op een beschermingsleiding, een scherm op een scherm. Antwoordt met de nog vrije aders
+Take the connection off the core it is on; otherwise it is refused then	De verbinding van de ader halen waarop ze zit; anders wordt ze dan geweigerd

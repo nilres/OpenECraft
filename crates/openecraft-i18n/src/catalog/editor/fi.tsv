@@ -6300,3 +6300,8 @@ Connections added to the cable: {}.	Kaapeliin lisätyt liitännät: {}.
 No connection fits a free core of the cable.	Mikään liitäntä ei sovi kaapelin vapaaseen johtimeen.
 There is no other connection between the devices of the cable.	Kaapelin laitteiden välillä ei ole muita liitäntöjä.
 Wires on no cable between the same devices as this cable get its free cores, each one that fits	Kaapelittomat johdot samojen laitteiden välillä kuin tämä kaapeli saavat sen vapaat johtimet, kukin sopivan
+All cores of cable {} are placed	Kaikki kaapelin {} johtimet on sijoitettu
+Click on a wire to place the core	Sijoita johdin napsauttamalla johtoa
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Napsauta johtoa johtimelle {} kaapelissa {} · {} seuraava johdin · Vaihto ottaa johdon toiselta johtimelta · Esc tai oikea painike lopettaa
+Click the wires one after the other: each takes the next free core of the cable	Napsauta johtoja yksi toisensa jälkeen: kukin saa kaapelin seuraavan vapaan johtimen
+Place cores one by one	Sijoita johtimet yksitellen

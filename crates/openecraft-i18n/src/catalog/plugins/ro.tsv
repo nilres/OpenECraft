@@ -1975,3 +1975,5 @@ Finds the connections on no cable that run between the same devices as the drawn
 Only list the connections and their cores, change nothing	Doar listează conexiunile și conductoarele lor, nu modifică nimic
 Only these of the connections found, keys separated by spaces; without it all of them	Doar acestea dintre conexiunile găsite, chei separate prin spații; fără indicare, toate
 {}: none of its connections is drawn yet, so its devices are not known	{}: niciuna dintre conexiunile sale nu este desenată încă, deci aparatele sale nu sunt cunoscute
+Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Pune un conductor liber al unui cablu pe conexiunea firului dintr-un punct al unei pagini: primul liber sau cel indicat. Un conductor de protecție merge doar pe o conexiune de protecție, un ecran pe un ecran. Răspunde cu conductoarele încă libere
+Take the connection off the core it is on; otherwise it is refused then	Ia conexiunea de pe conductorul pe care se află; altfel este respinsă

@@ -4362,3 +4362,8 @@ Connections added to the cable: {}.	Conexiuni adăugate la cablu: {}.
 No connection fits a free core of the cable.	Nicio conexiune nu se potrivește unui conductor liber al cablului.
 There is no other connection between the devices of the cable.	Nu există altă conexiune între aparatele cablului.
 Wires on no cable between the same devices as this cable get its free cores, each one that fits	Firele fără cablu dintre aceleași aparate ca acest cablu primesc conductoarele lui libere, fiecare unul potrivit
+All cores of cable {} are placed	Toate conductoarele cablului {} sunt plasate
+Click on a wire to place the core	Faceți clic pe un fir pentru a plasa conductorul
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	Faceți clic pe firul pentru conductorul {} al cablului {} · {} conductorul următor · Shift ia firul de pe alt conductor · Esc sau clic dreapta pentru a termina
+Click the wires one after the other: each takes the next free core of the cable	Faceți clic pe fire unul după altul: fiecare primește următorul conductor liber al cablului
+Place cores one by one	Plasează conductoarele unul câte unul

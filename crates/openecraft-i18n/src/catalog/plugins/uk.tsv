@@ -1975,3 +1975,5 @@ Finds the connections on no cable that run between the same devices as the drawn
 Only list the connections and their cores, change nothing	Лише показати з'єднання та їхні жили, нічого не змінювати
 Only these of the connections found, keys separated by spaces; without it all of them	Лише ці зі знайдених з'єднань, ключі через пробіл; без зазначення всі
 {}: none of its connections is drawn yet, so its devices are not known	{}: жодне з його з'єднань ще не накреслено, тому його пристрої невідомі
+Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	Розміщує вільну жилу кабелю на з'єднанні проводу в точці сторінки: першу вільну або вказану. Захисна жила йде лише на захисний провідник, екран на екран. Відповідає жилами, які ще вільні
+Take the connection off the core it is on; otherwise it is refused then	Зняти з'єднання з жили, на якій воно є; інакше його буде відхилено

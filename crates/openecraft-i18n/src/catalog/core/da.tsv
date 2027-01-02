@@ -3383,3 +3383,9 @@ yellow	gul
 {}{} is {} mm off its position (tolerance {} mm)	{}{} afviger {} mm fra sin position (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ længde antaget: ingen ledning i stikket har en længde
 Ø{} has two exceptions	Ø{} har to undtagelser
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	Leder {} og denne forbindelse er ikke af samme slags (leder, beskyttelsesleder eller skærm)
+Core {} of cable {} is not free	Leder {} i kabel {} er ikke fri
+The connection is a wire of harness {}	Forbindelsen er en ledning i kabelbundtet {}
+The connection is on core {} of cable {} already	Forbindelsen er allerede på leder {} i kabel {}
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: flere forbindelser går gennem denne ledning; tag et stykke, som kun én bruger
+{}: this wire is part of no connection yet	{}: denne ledning hører endnu ikke til nogen forbindelse

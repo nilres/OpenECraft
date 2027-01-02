@@ -3384,3 +3384,9 @@ yellow	gul
 {}{} is {} mm off its position (tolerance {} mm)	{}{} avviker {} mm från sin position (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ längd antagen: ingen ledning i kontaktdonet har en längd
 Ø{} has two exceptions	Ø{} har två undantag
+Core {} and this connection are not of the same kind (conductor, protective conductor or shield)	Ledare {} och denna förbindning är inte av samma slag (ledare, skyddsledare eller skärm)
+Core {} of cable {} is not free	Ledare {} i kabel {} är inte ledig
+The connection is a wire of harness {}	Förbindningen är en tråd i kabelstammen {}
+The connection is on core {} of cable {} already	Förbindningen ligger redan på ledare {} i kabel {}
+{}: several connections run over this wire; take a piece of wire that only one uses	{}: flera förbindningar går genom denna tråd; ta en bit tråd som bara en använder
+{}: this wire is part of no connection yet	{}: denna tråd ingår ännu inte i någon förbindning

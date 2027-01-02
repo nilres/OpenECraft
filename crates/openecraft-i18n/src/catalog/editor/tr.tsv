@@ -4503,3 +4503,8 @@ Connections added to the cable: {}.	Kabloya eklenen bağlantılar: {}.
 No connection fits a free core of the cable.	Hiçbir bağlantı kablonun boş bir damarına uymuyor.
 There is no other connection between the devices of the cable.	Kablonun cihazları arasında başka bağlantı yok.
 Wires on no cable between the same devices as this cable get its free cores, each one that fits	Bu kabloyla aynı cihazlar arasındaki kablosuz teller onun boş damarlarını alır, her biri uygun olanı
+All cores of cable {} are placed	{} kablosunun tüm damarları yerleştirildi
+Click on a wire to place the core	Damarı yerleştirmek için bir tele tıklayın
+Click on the wire for core {} of cable {} · {} next core · Shift takes the wire off another core · Esc or right click to finish	{} damarı ({} kablosu) için tele tıklayın · {} sonraki damar · Shift teli başka bir damardan alır · Bitirmek için Esc veya sağ tık
+Click the wires one after the other: each takes the next free core of the cable	Tellere art arda tıklayın: her biri kablonun sonraki boş damarını alır
+Place cores one by one	Damarları tek tek yerleştir

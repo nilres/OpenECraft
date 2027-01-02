@@ -1975,3 +1975,5 @@ Finds the connections on no cable that run between the same devices as the drawn
 Only list the connections and their cores, change nothing	Csak a kapcsolatok és ereik felsorolása, semmi sem változik
 Only these of the connections found, keys separated by spaces; without it all of them	Csak ezek a megtalált kapcsolatok közül, kulcsok szóközzel elválasztva; megadás nélkül mind
 {}: none of its connections is drawn yet, so its devices are not known	{}: egyik kapcsolata sincs még megrajzolva, ezért a készülékei nem ismertek
+Puts a free core of a cable on the connection of the wire at a point of a page: the first free core, or the one named. A protective core only goes on a protective conductor, a shield on a shield. Answers with the cores still free	A kábel egy szabad erét az oldal adott pontján lévő vezeték kapcsolatára teszi: az első szabadot vagy a megadottat. Védővezető ér csak védővezetőre, árnyékolás csak árnyékolásra kerül. A még szabad erekkel válaszol
+Take the connection off the core it is on; otherwise it is refused then	A kapcsolat levétele arról az érről, amelyen van; különben elutasításra kerül
