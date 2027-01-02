@@ -59,6 +59,7 @@ Bold	Negrito
 Bottom	Fundo
 Bottom with removable gland plate	Fundo com placa de entrada de cabos removível
 Brake	Freio
+Break point	Ponto de corte
 Breaking capacity	Capacidade de interrupção
 Breaking capacity of {} below the fault current at the origin	Capacidade de interrupção de {} abaixo da corrente de falta na origem
 Bridge	Ponte
@@ -142,6 +143,7 @@ Connected to	Conectado a
 Connecting…	Conectando…
 Connection class	Classe de conexão
 Connection class {} already exists	A classe de conexão {} já existe
+Connection definition point	Ponto de definição de conexão
 Connection point	Ponto de conexão
 Connection point {}	Ponto de conexão {}
 Connection points	Pontos de conexão
@@ -296,6 +298,7 @@ Fluid device groups	Grupos de dispositivos de fluido
 Fluid netlist	Lista de redes de fluido
 Fluid power	Tecnologia de fluidos
 Format	Formato
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Formato do projeto que diz se o bloco se aplica, p. ex. project.name = \"Line 1\"; um bloco que não se aplica não tem páginas; vazio: aplica-se
 Forms and frames	Formulários e molduras
 Frame	Moldura
 Frequency	Frequência
@@ -354,6 +357,7 @@ Inch	Polegada
 Incomplete	Incompleto
 Info	Informação
 Input	Entrada
+Input bytes	Bytes de entrada
 Insert after this page (default: at the end)	Inserir após esta página (padrão: no final)
 Inspection and test report	Relatório de inspeção e ensaio
 Inspector	Inspetor
@@ -591,6 +595,7 @@ Not a title block file: {}	Não é um arquivo de selo: {}
 Not a valid part: {}	Não é uma peça válida: {}
 Not a valid rule set file: {}	Não é um arquivo de conjunto de regras válido: {}
 Not applicable	Não aplicável
+Not imported	Não importado
 Not in the schematic	Não está no esquema elétrico
 Not passed	Reprovado
 Not placed	Não posicionado
@@ -632,6 +637,7 @@ Other aspect	Outro aspecto
 Outer diameter	Diâmetro externo
 Outline	Contorno
 Output	Saída
+Output bytes	Bytes de saída
 Output file; without it the content is returned	Arquivo de saída; sem ele, o conteúdo é retornado
 Output voltage (V)	Tensão de saída (V)
 Overlap of nibbling hits (0 … 0.9)	Sobreposição dos golpes de roedura (0 … 0.9)
@@ -912,6 +918,7 @@ Site	Terreno
 Site plan	Planta de situação
 Size	Tamanho
 Slot	Ranhura
+Slot number	Número do slot
 Smallest illuminance	Menor iluminância
 Solenoid not linked	Solenoide não vinculado
 Sort by	Classificar por
@@ -1032,6 +1039,7 @@ To check	A verificar
 Tools	Ferramentas
 Top	Superior
 Total	Total
+Total quantity	Quantidade total
 Total weight	Peso total
 Transformer	Transformador
 Tutorial	Tutorial
@@ -1088,6 +1096,8 @@ User name	Nome de usuário
 Users	Usuários
 VAT ID	Número de IVA
 Value	Valor
+Value set	Conjunto de valores
+Values	Valores
 Variant	Variante
 Variant of the macro (default: its first)	Variante da macro (padrão: a primeira)
 Version	Versão

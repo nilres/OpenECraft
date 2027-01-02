@@ -339,7 +339,6 @@ fn cores_entered_as_a_notation_keep_the_wires() {
     set_cores(&mut prj, 0, "3G").unwrap();
     assert_eq!((prj.cables[0].cores.as_str(), prj.cables[0].cross_section.as_str()), ("1 2 GNYE", "2.5 mm²"));
 }
-
 /// `2x2x0.5` says which cores are twisted with each other (roadmap F06.6).
 #[test]
 fn the_notation_of_the_cores_gives_their_pairs() {

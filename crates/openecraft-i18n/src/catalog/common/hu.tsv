@@ -60,6 +60,7 @@ Bold	Félkövér
 Bottom	Fenék
 Bottom with removable gland plate	Fenék levehető kábelbevezető lemezzel
 Brake	Fék
+Break point	Töréspont
 Breaking capacity	Megszakítóképesség
 Breaking capacity of {} below the fault current at the origin	{} megszakítóképessége a betáplálási pont zárlati árama alatt
 Bridge	Híd
@@ -143,6 +144,7 @@ Connected to	Csatlakoztatva ehhez
 Connecting…	Csatlakozás…
 Connection class	Összeköttetési osztály
 Connection class {} already exists	A(z) {} összeköttetési osztály már létezik
+Connection definition point	Összeköttetés-definíciós pont
 Connection point	Csatlakozási pont
 Connection point {}	{} csatlakozási pont
 Connection points	Csatlakozási pontok
@@ -299,6 +301,7 @@ Fluid device groups	Fluid-készülékcsoportok
 Fluid netlist	Fluid-hálózatlista
 Fluid power	Fluidtechnika
 Format	Formátum
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	A projekt formátuma, amely megmondja, érvényes-e a blokk, pl. project.name = \"Line 1\"; a nem érvényes blokknak nincsenek oldalai; üres: érvényes
 Forms and frames	Űrlapok és keretek
 Frame	Keret
 Frequency	Frekvencia
@@ -357,6 +360,7 @@ Inch	Hüvelyk
 Incomplete	Hiányos
 Info	Tájékoztatás
 Input	Bemenet
+Input bytes	Bemeneti bájtok
 Insert after this page (default: at the end)	Beszúrás ezen oldal után (alapértelmezés: a végére)
 Inspection and test report	Ellenőrzési és vizsgálati jegyzőkönyv
 Inspector	Ellenőr
@@ -594,6 +598,7 @@ Not a title block file: {}	Nem szövegmezőfájl: {}
 Not a valid part: {}	Nem érvényes alkatrész: {}
 Not a valid rule set file: {}	Nem érvényes szabálykészletfájl: {}
 Not applicable	Nem alkalmazható
+Not imported	Nem importálva
 Not in the schematic	Nincs a kapcsolási rajzon
 Not passed	Nem felelt meg
 Not placed	Nincs elhelyezve
@@ -635,6 +640,7 @@ Other aspect	Egyéb aspektus
 Outer diameter	Külső átmérő
 Outline	Körvonal
 Output	Kimenet
+Output bytes	Kimeneti bájtok
 Output file; without it the content is returned	Kimeneti fájl; nélküle a tartalom visszaadásra kerül
 Output voltage (V)	Kimeneti feszültség (V)
 Overlap of nibbling hits (0 … 0.9)	A nibbelési ütések átfedése (0 … 0.9)
@@ -916,6 +922,7 @@ Site	Telek
 Site plan	Helyszínrajz
 Size	Méret
 Slot	Hasíték
+Slot number	Slot száma
 Smallest illuminance	Legkisebb megvilágítás
 Solenoid not linked	A mágnestekercs nincs kapcsolva
 Sort by	Rendezés
@@ -1036,6 +1043,7 @@ To check	Ellenőrizendő
 Tools	Szerszámok
 Top	Fent
 Total	Összesen
+Total quantity	Összmennyiség
 Total weight	Össztömeg
 Transformer	Transzformátor
 Tutorial	Oktatóanyag
@@ -1092,6 +1100,8 @@ User name	Felhasználónév
 Users	Felhasználók
 VAT ID	Közösségi adószám
 Value	Érték
+Value set	Értékkészlet
+Values	Értékek
 Variant	Változat
 Variant of the macro (default: its first)	A makró változata (alapértelmezés: az első)
 Version	Verzió

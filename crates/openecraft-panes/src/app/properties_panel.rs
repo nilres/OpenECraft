@@ -890,9 +890,11 @@ impl PropertiesState<'_> {
                             }
                             ui.end_row();
                         }
-                        if ops::search_direction(&self.session.prj, pi).is_some() && !linked && openecraft_core::adoption::can_adopt(&self.session.prj, pi, &s) {
+                        if (ops::search_direction(&self.session.prj, pi).is_some() || ops::SearchMode::of(&self.session.prj, &s) == ops::SearchMode::BoxesOnly) && !linked && openecraft_core::adoption::can_adopt(&self.session.prj, pi, &s) {
                             ui.label("");
-                            if s.adopted {
+                            if openecraft_core::adoption::finds_none(&self.session.prj, pi, &s) {
+                                ui.colored_label(crate::style::warning(), tr("No neighbour to adopt the tag from; it keeps the one it had"));
+                            } else if s.adopted {
                                 ui.weak(tr("Adopted from the neighbour")).on_hover_text(tr("The tag of the nearest function in the search direction; moved, it adopts again. A typed tag is its own and stays."));
                             } else if ui.small_button(tr("Adopt tag")).on_hover_text(tr("Takes the tag of the nearest function in the search direction, now and whenever it is moved")).clicked() {
                                 out.steps.push(Step::AdoptTag { symbol: s.id });

@@ -110,6 +110,7 @@ pub enum Cmd {
     CornerTool,
     CrossingTool,
     BridgeTool,
+    BreakPointTool,
     InterruptionPoint,
     PotentialPoint,
     PotentialDefPoint,
@@ -586,6 +587,7 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::CornerTool
             | Cmd::CrossingTool
             | Cmd::BridgeTool
+            | Cmd::BreakPointTool
             | Cmd::InterruptionPoint
             | Cmd::PotentialPoint
             | Cmd::PotentialDefPoint
@@ -891,6 +893,8 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second")),
     d(C::BridgeTool, "bridge", tr_const!("Bridge"), I::Bridge)
         .tip(tr_const!("Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first")),
+    d(C::BreakPointTool, "break_point", tr_const!("Break point"), I::BreakPoint)
+        .tip(tr_const!("Break point: automatic connections do not run across it; a connection drawn there is removed")),
     d(C::InterruptionPoint, "interruption_point", tr_const!("Interruption point"), I::Interruption),
     d(C::PotentialPoint, "potential_point", tr_const!("Potential"), I::Potential),
     d(C::PotentialDefPoint, "potential_definition_point", tr_const!("Potential definition point"), I::Potential)

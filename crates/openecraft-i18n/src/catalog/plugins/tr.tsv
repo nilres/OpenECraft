@@ -2,6 +2,7 @@
 . (default), empty for none or another character such as -	. (varsayılan), hiçbiri için boş veya - gibi başka bir karakter
 1: from the left / upper arm straight to the other arm, then to the stem · 2: the same from the right / lower arm · 3: from the stem to the left / upper arm, then to the other · 4: from the stem to the right / lower arm first (default 3)	1: sol / üst koldan düz olarak diğer kola, sonra gövdeye · 2: aynısı sağ / alt koldan · 3: gövdeden sol / üst kola, sonra diğerine · 4: gövdeden önce sağ / alt kola (varsayılan 3)
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: çizginin üst / sol ucu enine sağ / alt kola gider · 2: sol / üst kola (varsayılan 2)
+A break point has nothing to change	Kesme noktasında değiştirilecek bir şey yok
 A cable definition needs a start and an end point	Kablo tanımı bir başlangıç ve bir bitiş noktası gerektirir
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Yaygın bir güneşlik: screen, roller_blind, blackout, venetian_25 veya louvres_80
 A connection needs two different connection points	Bir bağlantı iki farklı bağlantı noktası gerektirir
@@ -527,6 +528,7 @@ Functional assignment (==) the box sets; empty = inherited	Kutunun belirlediği 
 Functional assignment (==) the region gives; empty = inherited	Bölgenin verdiği fonksiyonel atama (==); boş = devralınır
 Functional assignment aspect (==) of the page; the devices on the page move along	Sayfanın fonksiyonel atama yönü (==); sayfadaki cihazlar da birlikte taşınır
 Functional assignment filter (==)	Fonksiyonel atama filtresi (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	Alınmış etiketi olan fonksiyonlar, yeni komşularınınkini almak yerine onu korur
 Furniture: its id as list_lighting shows it	Mobilya: list_lighting'in gösterdiği şekliyle kimliği
 Further device tags of the loop, separated by commas or blanks	Döngünün diğer cihaz etiketleri, virgül veya boşlukla ayrılmış
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Dışa aktarımın ek parametreleri ad=değer biçiminde, virgülle ayrılmış (bkz. list_exports), ör. harness=-WH1
@@ -1164,6 +1166,7 @@ Only schematic, overview and graphics pages keep a grid size	Yalnızca şema, ge
 Only shows the package, no job is recorded	Yalnızca paketi gösterir, iş emri kaydedilmez
 Only shows what would change	Yalnızca nelerin değişeceğini gösterir
 Only the area around the items, in the middle	Yalnızca öğelerin çevresindeki alan, ortada
+Only the blocks of this report, e.g. terminal_diagram	Yalnızca bu raporun blokları, örn. terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Yalnızca bu yapının ve altındakilerin cihazları, örn. =A1, +L1 veya =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Yalnızca sonra numaralandırmak için yapıştırılan cihazlar (-K1?); diğerlerinin tümü etiketlerini korur
 Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Yalnızca bir yönün tanımlayıcılarının ek alanı vardır, bir sayfa yönünün kodlarının yoktur
@@ -1278,6 +1281,7 @@ Place of the second end on the face in mm, without other	other olmadan ikinci uc
 Placed by hand: X offset of its first contact from the insertion point in mm	Elle yerleştirildi: ilk kontağın ekleme noktasından X kayması, mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Elle yerleştirildi: ilk kontağın ekleme noktasından Y kayması, mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Yer tutucu değerleri KEY=değer; KEY2=değer ({OPTION} kullanılabilir)
+Places a break point: automatic connections do not run across it, and a connection drawn through it is removed up to the next connection point or branch on both sides	Bir kesme noktası yerleştirir: otomatik bağlantılar üzerinden geçmez ve içinden çizilmiş bağlantı her iki yanda sonraki bağlantı noktasına veya dala kadar kaldırılır
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Dört telin birleştiği yere bir köprü yerleştirir: bağlantı bir taraftan gelir ve diğer üçüne gider, önce karşı tarafa, sonra sol / üst, sonra sağ / alt tarafa
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	Bir tele, kimliği ve başlangıcından itibaren uzunluğunun payı ile bağlantı tanım noktası yerleştirir; bağlantı onun numarasını, rengini, kesitini ve bağlantı sınıfını alır
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Bir tele bağlantı tanım noktası yerleştirir; bağlantı onun numarasını, rengini, kesitini ve bağlantı sınıfını alır
@@ -1620,7 +1624,6 @@ Slats: the share of the light they reflect, 0 to less than 1	Lameller: yansıtt�
 Slats: their distance in mm	Lameller: mm cinsinden aralıkları
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	Lameller: derece cinsinden eğimleri, 0 düz ila 90 dış kenar aşağıda kapalı (negatif: dış kenar yukarıda)
 Slats: their width in mm	Lameller: mm cinsinden genişlikleri
-Slot number	Slot numarası
 Smallest bend radius in mm	mm cinsinden en küçük bükme yarıçapı
 Smallest distance in mm	mm cinsinden en küçük mesafe
 Smallest distance of holes from the sheet edge	Deliklerin sac kenarına en küçük mesafesi

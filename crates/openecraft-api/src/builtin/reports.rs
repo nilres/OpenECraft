@@ -71,6 +71,7 @@ impl Plugin for ReportBlocks {
                 optional("function", Kind::Str, tr_const!("Function (=) of the generated pages")),
                 optional("location", Kind::Str, tr_const!("Location (+) of the generated pages")),
                 optional("section", Kind::Str, tr_const!("Section of the generated pages (list_sections); empty: the section of the block's first page")),
+                optional("condition", Kind::Str, tr_const!("Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies")),
                 optional("frozen", Kind::Bool, tr_const!("The block is not generated again and its pages keep the content they show now; false: they follow the report again")),
             ],
             move |c, a| set_report_block(c, a, &current(&r)),
@@ -81,6 +82,7 @@ impl Plugin for ReportBlocks {
             tr_const!("Generates the pages of the report blocks again: pages that still fit stay as they are, others are added or removed; frozen blocks are left alone"),
             vec![
                 optional("name", Kind::Str, tr_const!("Only this block")),
+                optional("kind", Kind::Str, tr_const!("Only the blocks of this report, e.g. terminal_diagram")),
                 optional("out_of_date", Kind::Bool, tr_const!("Only the blocks that are out of date, without those that have a locked or protected page (named in the answer); as the last step of a batch it brings the reports up to date with it")),
             ],
             move |c, a| generate_report_blocks(c, a, &current(&r)),
@@ -355,6 +357,8 @@ pub fn block_json(prj: &openecraft_core::model::Project, b: &ReportBlock) -> Val
         "section": openecraft_core::sections::get(prj, b.section).map(|s| openecraft_core::sections::full_number(prj, s.id)).unwrap_or_default(),
         "auto": b.auto,
         "frozen": b.frozen,
+        "condition": b.condition,
+        "applies": report_blocks::applies(prj, b).ok(),
         "pages": pages,
     })
 }
@@ -420,6 +424,13 @@ fn set_report_block(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<Value,
         if let Some(id) = section {
             b.section = id;
         }
+        if let Some(v) = a.str("condition") {
+            let errors = if v.trim().is_empty() { Vec::new() } else { openecraft_core::block_format::check(prj, openecraft_core::properties::ObjectClass::Project, v.trim()).errors };
+            if !errors.is_empty() {
+                return Err(errors.join(" "));
+            }
+            prj.report_blocks[index].condition = v.trim().to_string();
+        }
         let b = prj.report_blocks[index].clone();
         if !b.scheme.is_empty() && !forms::scheme_names(prj, b.kind).contains(&b.scheme) {
             return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown report scheme: {}", b.scheme)));
@@ -434,6 +445,8 @@ fn set_report_block(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<Value,
 
 fn generate_report_blocks(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<Value, String> {
     let reports = list.of(ctx.project());
+    let kind = a.str("kind").map(|k| report_named(&reports, k).map(|r| openecraft_core::model::ReportId::new(&r.name))).transpose()?;
+    let of_kind = kind.map(|k| report_blocks::blocks_of(ctx.project(), k));
     if a.flag("out_of_date") {
         let (mut names, mut locked) = report_blocks::stale_blocks(ctx.project(), || analysis_with(ctx.project(), reports.clone()));
         if let Some(name) = a.str("name") {
@@ -442,12 +455,21 @@ fn generate_report_blocks(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<
             }
             [&mut names, &mut locked].into_iter().for_each(|list| list.retain(|n| n == name));
         }
+        if let Some(of_kind) = &of_kind {
+            [&mut names, &mut locked].into_iter().for_each(|list| list.retain(|n| of_kind.contains(n)));
+        }
         if names.is_empty() {
             return Ok(json!({ "pages": 0, "blocks": names, "locked": locked }));
         }
         return ctx.edit(|prj| {
             let done = report_blocks::generate_blocks(prj, &analysis_with(prj, reports), &names)?;
             Ok(json!({ "pages": done.blocks.iter().map(|(_, n)| n).sum::<usize>(), "blocks": names, "locked": locked }))
+        });
+    }
+    if let (Some(names), None) = (&of_kind, a.str("name")) {
+        return ctx.edit(|prj| {
+            let done = report_blocks::generate_blocks(prj, &analysis_with(prj, reports), names)?;
+            Ok(json!({ "pages": done.blocks.iter().map(|(_, n)| n).sum::<usize>(), "blocks": done.blocks.into_iter().map(|(name, _)| name).collect::<Vec<_>>() }))
         });
     }
     ctx.edit(|prj| {

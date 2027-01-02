@@ -26,6 +26,7 @@ mod device_list;
 pub(crate) mod electrical_reports;
 mod fluid_reports;
 mod kept;
+mod overviews;
 mod structure_overview;
 mod terminals;
 mod totals;
@@ -104,6 +105,10 @@ pub(crate) fn step_table(prj: &Project, an: &Analysis, kind: ReportKind) -> Tabl
         ReportKind::CopperBars => copper_bars(prj),
         ReportKind::KnxDevices => knx_devices(prj),
         ReportKind::ConnectionTracking => connection_tracking(prj, netlist, conns),
+        ReportKind::AssemblyOverview => overviews::assembly_overview(prj, idx, an, &an.ends),
+        ReportKind::PlcCardOverview => overviews::plc_card_overview(prj, idx),
+        ReportKind::TitlePage => overviews::title_page(prj),
+        ReportKind::PlacedMacros => overviews::placed_macros(prj),
         ReportKind::PlcAssignment
         | ReportKind::TubingList
         | ReportKind::PctLoops
@@ -187,7 +192,7 @@ pub fn builtin() -> Vec<Report> {
 /// [`openecraft_core::report_queries::Reader`]. A function gets a [`Reader::view`] of its areas, so a
 /// field it did not declare is empty and a test on the examples shows it.
 fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
-    use Area::{Connections, DuctFill, Ends, Field, Forms, Index, IndexRead, Info, Layout, Netlist, Open, OpenWires, Pages, PagesRead, Parts, Printing, Rest, Routing, Wiring};
+    use Area::{Connections, DuctFill, Ends, Field, Forms, Index, IndexRead, Info, Layout, Macros, Netlist, Open, OpenWires, Pages, PagesRead, Parts, Printing, Rest, Routing, Template, Wiring};
     let layout_and_parts = |f: fn(&Project) -> Table| -> Option<(Vec<Area>, Arc<ReadsFn>)> { Some((vec![Layout, Parts], Arc::new(move |rd: &Reader| Ok(f(&rd.view(&[Layout, Parts])))))) };
     let project: [Area; 2] = [Pages, Rest];
     match k {
@@ -225,6 +230,20 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
             Arc::new(move |rd: &Reader| {
                 let prj = rd.view(&project);
                 Ok(openecraft_core::frame::with_column_offsets(&prj, || connection_tracking(&prj, rd.netlist(), rd.connections())))
+            }),
+        )),
+        ReportKind::AssemblyOverview => Some((
+            vec![Pages, Rest, Layout, Parts, Index, Connections, Ends, Wiring, Routing],
+            Arc::new(move |rd: &Reader| Ok(overviews::assembly_overview(&rd.view(&[Pages, Rest, Layout, Parts]), rd.index(), rd, rd.ends()))),
+        )),
+        ReportKind::TitlePage => Some((vec![Pages, Rest, Info, Template], Arc::new(|rd: &Reader| Ok(overviews::title_page(&rd.view(&[Pages, Rest, Info, Template])))))),
+        ReportKind::PlacedMacros => Some((vec![Pages, Rest, Macros], Arc::new(|rd: &Reader| Ok(overviews::placed_macros(&rd.view(&[Pages, Rest, Macros])))))),
+        // The references to the cards count the columns: a scope of its own, as for the connection list.
+        ReportKind::PlcCardOverview => Some((
+            vec![Pages, Rest, Parts, Index],
+            Arc::new(|rd: &Reader| {
+                let prj = rd.view(&[Pages, Rest, Parts]);
+                Ok(openecraft_core::frame::with_column_offsets(&prj, || overviews::plc_card_overview(&prj, rd.index())))
             }),
         )),
         ReportKind::CableOverview => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(cable_overview(&rd.view(&project), rd.connections()))))),
@@ -313,6 +332,10 @@ pub fn keywords(k: ReportKind) -> &'static [&'static str] {
         K::KnxDevices => &["KNX", "ETS", "Physical address", "Bus load", "Line coupler", "Physikalische Adresse", "Busspannungsversorgung"],
         K::DrillingPattern => &["Drilling plan", "Hole pattern", "Bohrbild", "NC"],
         K::CutoutLegend => &["Cut-out legend", "Openings", "Drilling view", "Ausbruchlegende", "Durchbrüche"],
+        K::AssemblyOverview => &["Modules", "Components", "Baugruppenübersicht"],
+        K::PlacedMacros => &["Placeholder objects", "Value sets", "Macro boxes", "Platzhalterobjekte"],
+        K::TitlePage => &["Cover sheet", "Project properties", "Project data", "Titelblatt", "Deckblatt"],
+        K::PlcCardOverview => &["Modules", "Rack", "I/O cards", "SPS-Kartenübersicht"],
         K::StructureOverview => &["IEC 81346", "IEC 61355", "Legend", "Strukturkennzeichenübersicht"],
         K::CableTotals => &["Cable drums", "Kabeltrommel"],
         K::DuctsRailsTotals => &["Wiring duct", "Mounting rail", "Cut list", "Kabelkanal", "Tragschiene"],

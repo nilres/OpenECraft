@@ -2,6 +2,7 @@
 . (default), empty for none or another character such as -	. (domyślnie), puste dla braku lub inny znak, np. -
 1: from the left / upper arm straight to the other arm, then to the stem · 2: the same from the right / lower arm · 3: from the stem to the left / upper arm, then to the other · 4: from the stem to the right / lower arm first (default 3)	1: od lewego / górnego ramienia prosto do drugiego ramienia, potem do trzonu · 2: to samo od prawego / dolnego ramienia · 3: od trzonu do lewego / górnego ramienia, potem do drugiego · 4: od trzonu najpierw do prawego / dolnego ramienia (domyślnie 3)
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: górny / lewy koniec linii idzie poprzecznie do prawego / dolnego ramienia · 2: do lewego / górnego ramienia (domyślnie 2)
+A break point has nothing to change	W punkcie rozdzielenia nie ma nic do zmiany
 A cable definition needs a start and an end point	Definicja kabla wymaga punktu początkowego i końcowego
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Typowa osłona: screen, roller_blind, blackout, venetian_25 lub louvres_80
 A connection needs two different connection points	Połączenie wymaga dwóch różnych punktów przyłączeniowych
@@ -503,6 +504,7 @@ Functional assignment (==) the box sets; empty = inherited	Przyporządkowanie fu
 Functional assignment (==) the region gives; empty = inherited	Przyporządkowanie funkcjonalne (==) nadawane przez obszar; puste = dziedziczone
 Functional assignment aspect (==) of the page; the devices on the page move along	Aspekt przyporządkowania funkcjonalnego (==) strony; urządzenia na stronie są przenoszone razem z nią
 Functional assignment filter (==)	Filtr przyporządkowania funkcjonalnego (==)
+Functions with an adopted tag keep it instead of adopting that of their new neighbour	Funkcje z przejętym oznaczeniem zachowują je zamiast przejmować oznaczenie nowego sąsiada
 Furniture: its id as list_lighting shows it	Mebel: jego id tak, jak pokazuje je list_lighting
 Further device tags of the loop, separated by commas or blanks	Dalsze oznaczenia urządzeń pętli, oddzielone przecinkami lub spacjami
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Dalsze parametry eksportu jako nazwa=wartość, rozdzielone przecinkami (zobacz list_exports), np. harness=-WH1
@@ -1112,6 +1114,7 @@ Only schematic, overview and graphics pages keep a grid size	Tylko strony schema
 Only shows the package, no job is recorded	Tylko pokazuje pakiet, zlecenie nie jest rejestrowane
 Only shows what would change	Tylko pokazuje, co zostałoby zmienione
 Only the area around the items, in the middle	Tylko obszar wokół elementów, pośrodku
+Only the blocks of this report, e.g. terminal_diagram	Tylko bloki tego raportu, np. terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Tylko urządzenia tej struktury i tego, co leży poniżej, np. =A1, +L1 lub =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Tylko urządzenia wklejone do późniejszej numeracji (-K1?); wszystkie inne zachowują swoje oznaczenia
 Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Tylko identyfikatory aspektu mają pole dodatkowe, kody aspektu strony nie
@@ -1220,6 +1223,7 @@ Place of the second end on the face in mm, without other	Miejsce drugiego końca
 Placed by hand: X offset of its first contact from the insertion point in mm	Umieszczony ręcznie: przesunięcie X pierwszego styku od punktu wstawienia w mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Umieszczony ręcznie: przesunięcie Y pierwszego styku od punktu wstawienia w mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Wartości symboli zastępczych KEY=wartość; KEY2=wartość (mogą zawierać {OPTION})
+Places a break point: automatic connections do not run across it, and a connection drawn through it is removed up to the next connection point or branch on both sides	Umieszcza punkt rozdzielenia: połączenia automatyczne przez niego nie przechodzą, a narysowane przez niego połączenie zostaje usunięte po obu stronach do następnego punktu przyłączeniowego lub odgałęzienia
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Umieszcza mostek tam, gdzie spotykają się cztery przewody: połączenie wchodzi z jednej strony i idzie do trzech pozostałych, najpierw do przeciwległej, potem do lewej / górnej, potem do prawej / dolnej
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	Umieszcza punkt definicji połączenia na przewodzie według jego ID i udziału jego długości od początku; połączenie przejmuje jego numer, kolor, przekrój i klasę połączenia
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Umieszcza punkt definicji połączenia na przewodzie; połączenie przejmuje jego numer, kolor, przekrój i klasę połączenia
@@ -1552,7 +1556,6 @@ Slats: the share of the light they reflect, 0 to less than 1	Lamele: udział św
 Slats: their distance in mm	Lamele: ich odstęp w mm
 Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)	Lamele: ich nachylenie w stopniach, od 0 płasko do 90 zamknięte z zewnętrzną krawędzią na dole (ujemne: zewnętrzna krawędź u góry)
 Slats: their width in mm	Lamele: ich szerokość w mm
-Slot number	Numer gniazda
 Smallest bend radius in mm	Najmniejszy promień gięcia w mm
 Smallest distance in mm	Najmniejszy odstęp w mm
 Smallest distance of holes from the sheet edge	Najmniejszy odstęp otworów od krawędzi blachy

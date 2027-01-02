@@ -59,6 +59,7 @@ Bold	Полужирный
 Bottom	Дно
 Bottom with removable gland plate	Дно со съёмной фланцевой панелью
 Brake	Тормоз
+Break point	Точка разделения
 Breaking capacity	Отключающая способность
 Breaking capacity of {} below the fault current at the origin	Отключающая способность {} ниже тока КЗ на вводе
 Bridge	Мост
@@ -142,6 +143,7 @@ Connected to	Соединено с
 Connecting…	Подключение…
 Connection class	Класс соединения
 Connection class {} already exists	Класс соединения {} уже существует
+Connection definition point	Точка определения соединения
 Connection point	Точка подключения
 Connection point {}	Точка подключения {}
 Connection points	Точки подключения
@@ -296,6 +298,7 @@ Fluid device groups	Группы устройств гидропневматик
 Fluid netlist	Список цепей гидропневматики
 Fluid power	Гидропневматика
 Format	Формат
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Формат проекта, который говорит, действует ли блок, например project.name = \"Line 1\"; у недействующего блока нет страниц; пусто: действует
 Forms and frames	Формы и рамки
 Frame	Рамка
 Frequency	Частота
@@ -354,6 +357,7 @@ Inch	Дюйм
 Incomplete	Не завершено
 Info	Информация
 Input	Вход
+Input bytes	Байты входов
 Insert after this page (default: at the end)	Вставить после этого листа (по умолчанию: в конец)
 Inspection and test report	Протокол осмотра и испытаний
 Inspector	Проверяющий
@@ -591,6 +595,7 @@ Not a title block file: {}	Не файл основных надписей: {}
 Not a valid part: {}	Недопустимое изделие: {}
 Not a valid rule set file: {}	Недопустимый файл набора правил: {}
 Not applicable	Не применимо
+Not imported	Не импортировано
 Not in the schematic	Нет на схеме
 Not passed	Не пройдено
 Not placed	Не размещено
@@ -632,6 +637,7 @@ Other aspect	Прочий аспект
 Outer diameter	Наружный диаметр
 Outline	Контур
 Output	Выход
+Output bytes	Байты выходов
 Output file; without it the content is returned	Выходной файл; без него возвращается содержимое
 Output voltage (V)	Выходное напряжение (В)
 Overlap of nibbling hits (0 … 0.9)	Перекрытие ударов высечки (0 … 0.9)
@@ -912,6 +918,7 @@ Site	Участок
 Site plan	Генплан
 Size	Размер
 Slot	Паз
+Slot number	Номер слота
 Smallest illuminance	Наименьшая освещённость
 Solenoid not linked	Катушка не связана
 Sort by	Сортировать по
@@ -1032,6 +1039,7 @@ To check	Проверить
 Tools	Инструменты
 Top	Сверху
 Total	Итого
+Total quantity	Общее количество
 Total weight	Общая масса
 Transformer	Трансформатор
 Tutorial	Учебник
@@ -1088,6 +1096,8 @@ User name	Имя пользователя
 Users	Пользователи
 VAT ID	Номер плательщика НДС
 Value	Значение
+Value set	Набор значений
+Values	Значения
 Variant	Вариант
 Variant of the macro (default: its first)	Вариант макроса (по умолчанию: первый)
 Version	Версия

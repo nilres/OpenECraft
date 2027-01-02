@@ -495,7 +495,7 @@ pub(crate) fn plainly_free(prj: &Project, points: &[PinRef]) -> bool {
         for x in here {
             let (Some(s), Some(q)) = (page.symbols.get(x.sym), x.world(prj)) else { return false };
             let plain = prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Main { .. } | Func::Aux(_) | Func::Auxiliary) && !d.pins[x.pin].internal);
-            let touched = page.wires.iter().any(|w| crate::geom::dist_to_segment(q, w.a, w.b) < 0.1) || page.junctions.iter().any(|j| j.pos.same(q));
+            let touched = page.wires.iter().any(|w| crate::geom::dist_to_segment(q, w.a, w.b) < 0.1) || page.junctions.iter().any(|j| !j.is_break() && j.pos.same(q));
             if !plain || s.is_placement() || touched || at.get(&q.key()) != Some(&1) {
                 return false;
             }
