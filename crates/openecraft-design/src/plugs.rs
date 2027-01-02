@@ -640,6 +640,11 @@ fn part_pins(prj: &Project, plug: &str, side: PinKind) -> Vec<(String, PinKind)>
     found
 }
 
+/// The designations the function definitions of the housings of `plug` give its pins, in their order.
+pub fn part_designations(prj: &Project, plug: &str) -> Vec<String> {
+    part_pins(prj, plug, PinKind::Pair).into_iter().map(|(label, _)| label).collect()
+}
+
 /// Adds the pins the housings name ([`part_pins`]) that the definition of `plug` lacks. Gives how
 /// many were added; the side of a definition that had no pins follows them.
 pub fn add_part_pins(prj: &mut Project, plug: &str) -> Result<usize, String> {

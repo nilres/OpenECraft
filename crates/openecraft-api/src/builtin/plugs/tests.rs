@@ -369,3 +369,17 @@ fn numbering_the_pins_of_a_coupled_plug_renames_them_in_both_definitions() {
     let second = mate["pins"].as_array().unwrap().iter().find(|p| p["pin"] == "13").unwrap();
     assert_eq!((second["defined"].as_str(), &second["contacts"]), (Some("male"), &json!([part])), "the contact goes with its pin");
 }
+
+#[test]
+fn several_pins_move_in_one_step_and_are_sorted_by_a_criterion() {
+    let mut s = three_pins();
+    let plug = run(&mut s, "get_plug", json!({ "plug": "-X20" })).unwrap();
+    let id = |n: usize| plug["pins"][n]["symbols"][0]["id"].as_u64().unwrap();
+    let order = |plug: &Value| plug["pins"].as_array().unwrap().iter().map(|p| p["pin"].as_str().unwrap().to_string()).collect::<Vec<_>>();
+    let before = order(&plug);
+    let moved = run(&mut s, "move_plug_pins", json!({ "plug": "-X20", "ids": [id(1), id(2)], "before": id(0) })).unwrap();
+    assert_eq!(order(&moved), [before[1].clone(), before[2].clone(), before[0].clone()]);
+    let sorted = run(&mut s, "sort_plug_pins", json!({ "plug": "-X20", "by": "page" })).unwrap();
+    assert_eq!(order(&sorted), before);
+    assert!(run(&mut s, "move_plug_pins", json!({ "plug": "-X20", "ids": [999_999] })).is_err());
+}

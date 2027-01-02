@@ -1325,6 +1325,7 @@ Description {}	Kuvaus {}
 Descriptions	Kuvaukset
 Deselect	Poista valinta
 Designation side	Merkinnän puoli
+Designations of the parts	Osien nimitykset
 Designations separated by blanks; empty: those of the symbol	Tunnukset välilyönnein erotettuina; tyhjä: symbolin tunnukset
 Designations with letters	Kirjaimia sisältävät nimitykset
 Destination: each end shows the connection point at the other end	Kohde: kumpikin pää näyttää toisen pään liitäntäpisteen
@@ -2563,6 +2564,8 @@ Mark as not wirable; describe the problem in the note	Merkitse ei johdotettavaks
 Mark as open	Merkitse avoimeksi
 Mark as wired	Merkitse johdotetuksi
 Mark the row; with Shift all rows from the one marked last	Merkitse rivi; Vaihto-näppäimen kanssa kaikki rivit viimeksi merkitystä alkaen
+Marked rows to the end	Merkityt rivit loppuun
+Marked rows to the start	Merkityt rivit alkuun
 Marked rows: {}	Merkityt rivit: {}
 Marker material	Merkintämateriaali
 Marking…	Merkinnät…
@@ -4498,7 +4501,6 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	Joillakin johdoilla ei ole pituutta: sijoita niiden laitteet kaappiasennukseen tai aseta kentän pituus.
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	Joku paikalla, joka katsoo yhteen suuntaan: valaisimien häikäisy arvioidaan siellä, ei enää oletetuilla istumapaikoilla
 Sort	Lajittelu
-Sort by designation	Lajittele nimityksen mukaan
 Sort by number	Järjestä numeron mukaan
 Sort by the new designations	Lajittele uusien nimitysten mukaan
 Sort order	Lajittelujärjestys
@@ -5366,6 +5368,7 @@ This window can neither host the project on the share nor reach the program that
 This window shows panes of several projects: drop the file onto the main window or onto the window of a project	Tässä ikkunassa näkyy usean projektin ruutuja: pudota tiedosto pääikkunaan tai projektin ikkunaan
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Tämä ikkuna näyttää useiden projektien ruutuja: pudota projekti pääikkunaan tai jonkin projektin ikkunaan
 This working copy has a new client number: commit the change, then pull again	Tällä työkopiolla on uusi asiakasnumero: commitoi muutos ja tee sitten pull uudelleen
+Those the function templates of the parts name; a row without one stays as it is	Ne, jotka osien toimintomallit nimeävät; rivi, jolla ei ole sellaista, säilyy ennallaan
 Three fingers	Kolme sormea
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Tässä on kohdattava kolme johdinta: yksi sen suunnassa ja kaksi poikittain. Siihen asti liitos ketjutetaan kaavion järjestyksessä.
 Three-phase short-circuit current at the supply point	Kolmivaiheinen oikosulkuvirta syöttöpisteessä

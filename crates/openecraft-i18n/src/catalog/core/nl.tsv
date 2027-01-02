@@ -251,8 +251,11 @@ Busbar systems	Railsystemen
 Buzzer	Zoemer
 Buzzer BZ (JIS)	Zoemer BZ (JIS)
 By cross-section (thickest first)	Per doorsnede (dikste eerst)
+By designation	Op benaming
 By device	Per apparaat
 By external cables	Op externe kabels
+By jumpers	Op bruggen
+By number	Op nummer
 By position (top left first)	Per positie (linksboven eerst)
 By wire number	Per draadnummer
 CH (Switzerland)	CH (Zwitserland)
@@ -2529,6 +2532,7 @@ The pages were changed after the submission; submit the revision again	De pagina
 The pairs the current passes through name connection point {}, which the definition does not have	De paren waar de stroom doorheen gaat noemen aansluitpunt {}, dat de definitie niet heeft
 The part numbers {} differ only in case	De artikelnummers {} verschillen alleen in hoofdletters
 The part {} belongs in {}	Het artikel {} hoort in {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	De artikelen geven de benaming {} meer dan eens, of een klem die niet wordt genummerd heeft die al; markeer de te nummeren rijen
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Het wachtwoord van een PDF heeft maximaal 127 letters, cijfers en tekens van het Engelse toetsenbord
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Het schema tekent de afscherming aan andere uiteinden dan de kabel aangeeft; de verbindingslijst volgt het schema. Oplossing: plaats een symbool kabelafscherming aan elk uiteinde waar de afscherming is aangesloten, of wijzig de uiteinden van de afscherming van de kabel.
 The plot boundary crosses itself	De perceelgrens snijdt zichzelf

@@ -370,6 +370,10 @@ pub struct FunctionTemplate {
     /// Data type of a PLC point, which sets its data length (BOOL, WORD, ...).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub data_type: String,
+    /// Designation of a terminal (`U1`, `PE`), given to the one that fills the template (F08.13). A pin of a plug has it
+    /// in `pins`.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub designation: String,
     /// Sizes of the ports of a fluid function (`G1/4`, `8 mm`, [`crate::port_size`]): one for all of `pins`, or one
     /// for each in their order, separated by `;`.
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -422,6 +426,7 @@ struct StoredTemplate {
     signal_type: String,
     signal_range: String,
     data_type: String,
+    designation: String,
     sizes: String,
     symbol: String,
     default: bool,
@@ -429,8 +434,8 @@ struct StoredTemplate {
 
 impl From<StoredTemplate> for FunctionTemplate {
     fn from(t: StoredTemplate) -> FunctionTemplate {
-        let StoredTemplate { kind, pins, description, channel, signal_type, signal_range, data_type, sizes, symbol, default } = t;
-        FunctionTemplate { description, channel, signal_type, signal_range, data_type, sizes, symbol, default, ..FunctionTemplate::new(kind, &pins) }
+        let StoredTemplate { kind, pins, description, channel, signal_type, signal_range, data_type, designation, sizes, symbol, default } = t;
+        FunctionTemplate { description, channel, signal_type, signal_range, data_type, designation, sizes, symbol, default, ..FunctionTemplate::new(kind, &pins) }
     }
 }
 

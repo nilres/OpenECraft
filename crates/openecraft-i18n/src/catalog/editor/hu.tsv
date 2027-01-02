@@ -886,6 +886,7 @@ Description {}	Leírás {}
 Descriptions	Leírások
 Deselect	Kijelölés megszüntetése
 Designation side	Megnevezés oldala
+Designations of the parts	Az alkatrészek megnevezései
 Designations separated by blanks; empty: those of the symbol	Szóközzel elválasztott megnevezések; üres: a szimbólum megnevezései
 Designations with letters	Betűs megnevezések
 Destination: each end shows the connection point at the other end	Cél: mindkét vég a másik végen lévő csatlakozási pontot mutatja
@@ -1791,6 +1792,8 @@ Mark as not wirable; describe the problem in the note	Megjelölés nem beköthet
 Mark as open	Megjelölés nyitottként
 Mark as wired	Megjelölés bekötöttként
 Mark the row; with Shift all rows from the one marked last	Sor kijelölése; Shift billentyűvel az utoljára kijelölttől minden sor
+Marked rows to the end	Megjelölt sorok a végére
+Marked rows to the start	Megjelölt sorok az elejére
 Marked rows: {}	Kijelölt sorok: {}
 Marker material	Jelölőanyag
 Marking…	Jelölés…
@@ -3179,7 +3182,6 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	Egyes vezetékeknek nincs hossza: helyezze el a készülékeiket a szekrényelrendezésben, vagy adja meg a mezőhosszt.
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	Valaki egy helyen, aki egy irányba néz: a lámpatestek káprázását ott értékelik, és nem többé feltételezett üléseknél
 Sort	Rendezés
-Sort by designation	Rendezés megnevezés szerint
 Sort by number	Rendezés szám szerint
 Sort by the new designations	Rendezés az új megnevezések szerint
 Sort order	Rendezés
@@ -3715,6 +3717,7 @@ This representation has no drawing to place	Ennek az ábrázolásnak nincs elhel
 This value is no longer followed	Ennek az értéknek a követése megszűnt
 This value is set by hand	Ez az érték kézzel van beállítva
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Ez az ablak több projekt paneljeit mutatja: húzza a projektet a főablakra vagy egy projekt ablakára
+Those the function templates of the parts name; a row without one stays as it is	Azok, amelyeket az alkatrészek funkciósablonjai megadnak; az ilyen nélküli sor változatlan marad
 Three fingers	Három ujj
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Itt három vezetéknek kell találkoznia: egynek az irányában és kettőnek keresztben. Addig a kapcsolat a kapcsolási rajz sorrendjében fűződik.
 Three-phase short-circuit current at the supply point	Háromfázisú zárlati áram a betáplálási pontnál

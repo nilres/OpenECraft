@@ -885,6 +885,7 @@ Description {}	Descriere {}
 Descriptions	Descrieri
 Deselect	Deselectare
 Designation side	Latura denumirii
+Designations of the parts	Denumirile articolelor
 Designations separated by blanks; empty: those of the symbol	Denumiri separate prin spații; gol: cele ale simbolului
 Designations with letters	Denumiri cu litere
 Destination: each end shows the connection point at the other end	Destinație: fiecare capăt afișează punctul de conexiune de la celălalt capăt
@@ -1789,6 +1790,8 @@ Mark as not wirable; describe the problem in the note	Marcare ca imposibil de ca
 Mark as open	Marcare ca deschis
 Mark as wired	Marcare ca cablat
 Mark the row; with Shift all rows from the one marked last	Marcați rândul; cu Shift, toate rândurile de la ultimul marcat
+Marked rows to the end	Rândurile marcate la sfârșit
+Marked rows to the start	Rândurile marcate la început
 Marked rows: {}	Rânduri marcate: {}
 Marker material	Material de marcare
 Marking…	Marcare…
@@ -3175,7 +3178,6 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	Unele conductoare nu au lungime: plasați dispozitivele lor în amplasarea în tablou sau setați lungimea câmpului.
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	O persoană la un loc, care privește într-o direcție: orbirea provocată de corpurile de iluminat este evaluată acolo și nu mai este evaluată la locuri presupuse
 Sort	Sortare
-Sort by designation	Sortare după denumire
 Sort by number	Sortare după număr
 Sort by the new designations	Sortează după noile denumiri
 Sort order	Ordine de sortare
@@ -3710,6 +3712,7 @@ This representation has no drawing to place	Această reprezentare nu are un dese
 This value is no longer followed	Această valoare nu mai este urmărită
 This value is set by hand	Această valoare este setată manual
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Această fereastră afișează panouri din mai multe proiecte: plasați proiectul pe fereastra principală sau pe fereastra unui proiect
+Those the function templates of the parts name; a row without one stays as it is	Cele pe care le numesc șabloanele de funcție ale articolelor; un rând fără una rămâne cum este
 Three fingers	Trei degete
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Aici trebuie să se întâlnească trei fire: unul în direcția ei și două transversal. Până atunci conexiunea este înlănțuită în ordinea din schemă.
 Three-phase short-circuit current at the supply point	Curent de scurtcircuit trifazat în punctul de alimentare

@@ -4,10 +4,11 @@
 use crate::builtin::common::edit_unreleased;
 use crate::params::{optional, optional_values, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::terminals::{numbered, numbering, NUMBER_GAPS, NUMBER_LETTERS, NUMBER_N, NUMBER_OPEN, NUMBER_PE, NUMBER_PREFIX, NUMBER_SCHEME, NUMBER_SORT, NUMBER_START, NUMBER_STEP, NUMBER_SUFFIX};
+use super::terminals::{numbered, numbering, target, MOVE_BEFORE, MOVE_STEPS, NUMBER_BY_PART, NUMBER_GAPS, NUMBER_LETTERS, NUMBER_N, NUMBER_OPEN, NUMBER_PE, NUMBER_PREFIX, NUMBER_SCHEME, NUMBER_SORT, NUMBER_START, NUMBER_STEP, NUMBER_SUFFIX};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::member_numbers;
+use openecraft_core::member_order::{self, SortBy};
 use openecraft_core::model::Project;
 use openecraft_core::netlist::Netlist;
 use openecraft_core::parts::PinSide;
@@ -78,13 +79,31 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         },
     },
     CtxSpec {
-        name: "sort_plug_pins",
-        help: tr_const!("Forgets the manual order of the pins of a plug: they follow their designations"),
-        params: &[param("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10"))],
+        name: "move_plug_pins",
+        help: tr_const!("Moves several pins of a plug in one step: together before another one, or each some places on; nothing is renumbered"),
+        params: &[param("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10")), param("ids", Kind::Ids, tr_const!("Ids of the symbols of the pins to move (see get_plug)")), MOVE_BEFORE, MOVE_STEPS],
         run: |c, a| {
-            c.edit(|prj| {
+            let target = target(a)?;
+            edit_unreleased(c, |prj| {
                 require_plug(prj, a.req("plug"))?;
-                plugs::sort(prj, a.req("plug"));
+                member_order::move_pins(prj, a.req("plug"), &a.ids("ids"), target)?;
+                get_plug(prj, a)
+            })
+        },
+    },
+    CtxSpec {
+        name: "sort_plug_pins",
+        help: tr_const!("Sorts the pins of a plug once by a criterion; without one by their designations, and the order made by hand is forgotten"),
+        params: &[
+            param("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10")),
+            optional_values("by", tr_const!("designation (default), page (page by page, left to right), cable (by the cables and their cores) or numeric (by the first number)"), &["designation", "page", "cable", "numeric"]),
+        ],
+        run: |c, a| {
+            let by = SortBy::PLUG.into_iter().find(|b| Some(b.key()) == a.str("by")).unwrap_or_default();
+            edit_unreleased(c, |prj| {
+                require_plug(prj, a.req("plug"))?;
+                let conns = if by == SortBy::Cable { Analysis::build(prj).connections } else { Default::default() };
+                member_order::sort_plug(prj, &conns, a.req("plug"), by);
                 get_plug(prj, a)
             })
         },
@@ -107,6 +126,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             NUMBER_OPEN,
             NUMBER_GAPS,
             NUMBER_SORT,
+            NUMBER_BY_PART,
         ],
         run: |c, a| {
             let rule = numbering(c.project(), a)?;

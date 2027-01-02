@@ -463,7 +463,6 @@ Flat pattern of a copper bar (DXF)	銅バーの展開図 (DXF)
 Flat patterns of all copper bars (DXF, ZIP)	すべての銅バーの展開図 (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	陸屋根と野立て：モジュールが向く方向 (度)、上から見て反時計回り (0：+z 方向)
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	シンボルの場合: 代わりに描画される付属シンボルのキー（例: coil）。両方に同じ接続点が必要です
-Forgets the manual order of the pins of a plug: they follow their designations	プラグのピンの手動の順序を破棄します。ピンは名称の順に並びます
 Forgets the whole record instead: every wire is new again	代わりに記録をすべて消去します: すべての電線が再び新規になります
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	フォーム: title、columns、rows、filters [{column, op, value, negated, inactive}]、sort [{column, descending}]、group、blank_repeats、widths、text_size、graphic (端子図とケーブル図を図面として出力), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	デバイス名の形式、フォーマット言語の式：letter、n（カウンター、単独または pad(n, width)）、page、column と row を & で連結。既定はプロジェクトのタグ形式（device_tags）、なければ letter & n
@@ -510,6 +509,7 @@ Give a device tag or a part number	機器記号または部品番号を指定し
 Give a macro box, the name of a macro or all	マクロボックス、マクロの名前、またはすべてを指定してください
 Give a macro or the name of one the project has	マクロ、またはプロジェクトにあるマクロの名前を指定してください
 Give either a page or a building and a level	ページ、または建物とレベルのどちらかを指定してください
+Give either before or steps	before か steps のどちらかを指定してください
 Give either view or definition	view または definition のどちらか一方を指定してください
 Give items to add or to release	追加または解除するアイテムを指定してください
 Give only one of {}	{} のうち 1 つだけを指定してください
@@ -589,6 +589,7 @@ Id of the cable, for cables that share the tag (old files)	同じ識別記号を
 Id of the door or window (as listed by list_rooms)	ドアまたは窓の Id（list_rooms の一覧どおり）
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	取り付け先の部品の ID、面は 0。既定ではレール、背面の基準点では現在の取り付け先
 Id of the main terminal (see get_strip)	主端子の ID (get_strip を参照)
+Id of the one to put them before, together; without it and without steps: at the end	まとめてその前に置く対象の ID。これも steps もない場合: 末尾
 Id of the panel item (from mounting_list)	盤アイテムの ID (mounting_list から)
 Id of the path or reservation	経路または予約領域の ID
 Id of the region	領域の id
@@ -604,8 +605,10 @@ Ids of symbols and connection symbols (default: all symbols of the page)	シン�
 Ids of the connection definition points	接続定義ポイントの ID
 Ids of the kept content (default: all of it)	保持されている内容の id (既定: すべて)
 Ids of the pages to move, instead of or beside their names	移動するページの ID（名前の代わり、または名前に加えて）
+Ids of the symbols of the pins to move (see get_plug)	移動するピンの記号の ID (get_plug を参照)
 Ids of the symbols of the pins to number (see get_plug); without them all	番号を付けるピンのシンボル ID (get_plug を参照)。指定しない場合はすべて
 Ids of the terminals (see get_strip)	端子の ID（get_strip を参照）
+Ids of the terminals to move (see get_strip)	移動する端子の ID (get_strip を参照)
 Ids of the terminals to number (see get_strip); without them all	番号を付ける端子の ID (get_strip を参照)。指定しない場合はすべて
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	フィールドが達するべき作業面の照度(lx)。省略時: 部屋が求める値
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	1年の昼光時間の半分が達する屋外照度(lx)。0: 不明
@@ -622,6 +625,7 @@ Installation plan: the aspects of the device tags shown, comma separated (assign
 Installation site (++) the region gives; empty = inherited	領域が与える設置場所 (++)。空 = 継承
 Installation site aspect (++) of the page; the devices on the page move along	ページの設置場所アスペクト (++)。ページ上のデバイスも一緒に移動します
 Installation site filter (++)	設置場所フィルター (++)
+Instead of before: each moves this many places on, negative towards the start, so that gaps between them stay	before の代わり: それぞれをこの数だけ後ろへ移動します。負の値は先頭方向です。間の空きは保たれます
 Integration profiles and status	統合プロファイルとステータス
 Interruption point {} is not vertical: its texts already run along the conductor	割り込み点 {} は垂直ではありません。そのテキストは既に導体に沿っています
 Interruption points refer to: all (default), star, pairs or chain	中断ポイントの参照先: all (既定)、star、pairs または chain
@@ -882,6 +886,8 @@ Moves an enclosure or a room in the order of the tree of enclosures and rooms: b
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	電線の一方の端を移動します。端は接続先から離れ、接触したものに接続されます。電線は直角のままです
 Moves or turns an observer of a room, or changes its name or the height of its eyes	部屋の観測者を移動・回転し、または名前や目の高さを変更します
 Moves pages to another structure, e.g. another function or location, in one step	ページを別の構造（別の機能や場所など）へ一度に移動します
+Moves several pins of a plug in one step: together before another one, or each some places on; nothing is renumbered	プラグの複数のピンを一度に移動します: まとめて別のピンの前へ、またはそれぞれを数個分。番号は振り直されません
+Moves several terminals of a strip in one step: together before another one, or each some places on; blocks move as a whole and nothing is renumbered	端子台の複数の端子を一度に移動します: まとめて別の端子の前へ、またはそれぞれを数個分。ブロックは全体で移動し、番号は振り直されません
 Moves symbols, wires and texts; connected wire ends follow	シンボル、電線、テキストを移動します。接続された電線端が追従します
 Moves the page before this page of its section (or of the section given)	ページをそのセクション（または指定したセクション）のこのページの前に移動します
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	セクションをその親（または指定した親）のこのセクションの前に移動します。番号は、移動先で使われていない限りそのままです（番号の振り直しは renumber_pages sections）
@@ -1518,6 +1524,8 @@ Smallest web between holes	穴間の最小残し幅
 Sort by the new designations; without it everything keeps its place	新しい名称で並べ替えます。指定しない場合はすべて元の位置のままです
 Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	アスペクトの識別子をレベルごとに、またはページアスペクトのコードを並べ替えます。その後も手動で移動でき、番号は振り直しません
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	セクション内でページを識別子順に並べ替えます: ページツリーのレベル順 (レベルがなければすべてのアスペクト順)、ページアスペクトのコードの定義順、次にページ番号順
+Sorts the pins of a plug once by a criterion; without one by their designations, and the order made by hand is forgotten	プラグのピンを条件に従って一度だけ並べ替えます。条件がない場合は名称順になり、手動で決めた順序は破棄されます
+Sorts the terminals of a strip once by a criterion; the levels of a block stay together	端子台の端子を条件に従って一度だけ並べ替えます。ブロックの各段はまとまったままです
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	接続のソース：placement（先に配置された端）または tag_order（機器タグが先に来る端）
 Spare terminals at the end of the strip	端子台の末尾の予備端子
 Springback in percent of the angle	角度に対するスプリングバック (%)
@@ -1633,6 +1641,7 @@ The cycle time has to be between 1 and 10000 ms	サイクルタイムは 1 か�
 The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced, harness_item), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	名前 (snake_case) とタイトルを含む JSON の定義: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced, harness_item)、filter、levels (by: structure, type, page_tree, section, panel_layout または {\"format\": \"…\"})、leaf (オブジェクトのタイトルの書式)、sorts (format, descending)、columns (header, format, width)、inputs (name, label, of: 検索する書式)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	名前 (snake_case) とタイトルを持つ JSON での定義: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load または assembly), filter, each, sorts (format, descending) と columns (header, format, width, optional, aggregate, tags, device_links), groups, total、code (list_report_steps のステップ)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	JSON での定義: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load または assembly), filter, each, sorts (format, descending) と columns (header, format, width, optional, aggregate, tags, device_links), groups, total
+The designations the function templates of the parts name, for the terminals or pins that fill them; one without a name stays. Goes before the numbers	部品の機能テンプレートが指定する名称を、それを使用する端子またはピンに付けます。テンプレートに名称がないものは変わりません。番号より優先されます
 The devices do not fit onto rail {}	デバイスがレール {} に収まりません
 The devices on the pages get the new structure too (default true)	ページ上の機器も新しい構造になります（既定 true）
 The drawing as DXF text	DXF テキストとしての図面
@@ -1925,6 +1934,8 @@ compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or 
 connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection（接続のすべての電線に 1 つの番号）または wire（2 つの接続ポイント間の各電線に固有の番号）
 controller, io_device, drive, hmi or other	controller、io_device、drive、hmi、または other
 copper or aluminium	copper または aluminium
+designation (default), page (page by page, left to right), cable (by the cables and their cores) or numeric (by the first number)	designation (既定)、page (ページごと、左から右)、cable (ケーブルとその心線順)、または numeric (最初の数値順)
+designation (forgets the order made by hand), page (page by page, left to right), cable (by the external cables and their cores), jumper (the terminals of a jumper side by side) or numeric (by the first number)	designation (手動で決めた順序を破棄)、page (ページごと、左から右)、cable (外部ケーブルとその心線順)、jumper (ジャンパーの端子を並べて配置)、または numeric (最初の数値順)
 device (default), position, cross_section or number	device (既定)、position、cross_section、または number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection または inspection_data
 drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (既定): 指定した長さ。free: 空きスペースの長さ。neighbour: 同じ方向で最も近いレール、ダクトまたはブスバーシステムの長さ、隣にある場合は両端も同じ

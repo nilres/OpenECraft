@@ -37,6 +37,7 @@ pub use openecraft_design::{
     macros,
     manufacturing,
     member_numbers,
+    member_order,
     netlist,
     ops,
     panel,

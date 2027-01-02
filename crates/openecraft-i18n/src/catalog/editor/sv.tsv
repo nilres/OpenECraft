@@ -886,6 +886,7 @@ Description {}	Beskrivning {}
 Descriptions	Beskrivningar
 Deselect	Avmarkera
 Designation side	Beteckningens sida
+Designations of the parts	Artiklarnas beteckningar
 Designations separated by blanks; empty: those of the symbol	Beteckningar åtskilda med blanksteg; tomt: symbolens beteckningar
 Designations with letters	Beteckningar med bokstäver
 Destination: each end shows the connection point at the other end	Destination: varje ände visar anslutningspunkten i den andra änden
@@ -1790,6 +1791,8 @@ Mark as not wirable; describe the problem in the note	Markera som ej inkopplings
 Mark as open	Markera som öppen
 Mark as wired	Markera som inkopplad
 Mark the row; with Shift all rows from the one marked last	Markera raden; med Skift alla rader från den senast markerade
+Marked rows to the end	Markerade rader till slutet
+Marked rows to the start	Markerade rader till början
 Marked rows: {}	Markerade rader: {}
 Marker material	Märkmaterial
 Marking…	Märkning…
@@ -3176,7 +3179,6 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	Vissa ledningar saknar längd: placera deras apparater i skåplayouten eller ange fältlängden.
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	Någon på en plats som tittar åt ett håll: armaturernas bländning värderas där, och inte längre vid antagna sittplatser
 Sort	Sortering
-Sort by designation	Sortera efter beteckning
 Sort by number	Sortera efter nummer
 Sort by the new designations	Sortera efter de nya beteckningarna
 Sort order	Sorteringsordning
@@ -3715,6 +3717,7 @@ This representation has no drawing to place	Den här representationen har ingen 
 This value is no longer followed	Det här värdet följs inte längre
 This value is set by hand	Det här värdet är manuellt satt
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Det här fönstret visar paneler från flera projekt: släpp projektet på huvudfönstret eller på ett projekts fönster
+Those the function templates of the parts name; a row without one stays as it is	De som artiklarnas funktionsmallar anger; en rad utan någon förblir som den är
 Three fingers	Tre fingrar
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Här måste tre ledare mötas: en i dess riktning och två tvärs över. Till dess kedjas förbindelsen i schemats ordning.
 Three-phase short-circuit current at the supply point	Trefasig kortslutningsström vid matningspunkten

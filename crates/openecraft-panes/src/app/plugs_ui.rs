@@ -15,6 +15,7 @@ use openecraft_api::Plugins;
 use crate::editor::{EguiDraw, Palette, PlacePayload};
 use openecraft_core::collab::ReadOnly;
 use openecraft_core::forms::{ReportColumn, ReportRoot};
+use openecraft_core::member_order::{Move, SortBy};
 use openecraft_core::model::Project;
 use openecraft_core::pinout::{self, Pinout, Side};
 use openecraft_core::plugs;
@@ -116,6 +117,39 @@ pub struct PlugsOut {
     pub place: Option<PlacePayload>,
     /// What a command of the pane refused.
     pub error: Option<String>,
+}
+
+/// The clicks of the pane that change the plug.
+#[derive(Default)]
+struct Clicks {
+    sort: Option<SortBy>,
+    /// Where the marked pins go.
+    ends: Option<Move>,
+    /// What the card that numbers by rule asks for.
+    number: Option<CardOut>,
+    /// The pin at a place among the placed ones moved by its arrows, up or down.
+    moved: Option<(usize, bool)>,
+}
+
+/// The command of a click with its parameters, so that the step is typed; the designations as they
+/// are, no `before` for the end.
+fn command_of(session: &Session, plug: &str, st: &NumberingUi, clicks: Clicks) -> Option<Command> {
+    use member_numbers_ui::{args, move_marked_args};
+    if let Some(by) = clicks.sort {
+        return Some(("sort_plug_pins", serde_json::json!({ "plug": plug, "by": by.key() })));
+    }
+    if let Some(to) = clicks.ends {
+        return Some(("move_plug_pins", move_marked_args("plug", plug, &st.ids(), to)));
+    }
+    if let Some(number) = clicks.number {
+        return Some(match number {
+            CardOut::Assign => ("number_plug_pins", args("plug", plug, &st.ids(), &st.rule)),
+            CardOut::Scheme(args) => ("set_member_numbering", args),
+        });
+    }
+    let (i, up) = clicks.moved?;
+    let (pin, before) = plugs::step(&session.prj, plug, i, up)?;
+    Some(("move_plug_pin", super::plugins_ui::move_args(serde_json::json!({ "plug": plug, "pin": pin }), before)))
 }
 
 /// A text field that hands its text over when it is left, not at every key; Escape gives it up.
@@ -322,6 +356,16 @@ impl Shown {
         (self.of.0, self.of.1, self.of.2) == (session.prj.generation(), session.analysis.id, openecraft_i18n::lang()) && self.of.3 == plug && self.of.4 == columns
     }
 
+    /// Whether the row `r` is marked, by any of its symbols.
+    fn marked(&self, st: &NumberingUi, r: &plugs::Row) -> bool {
+        r.pins.iter().any(|p| st.marked.contains(&p.id))
+    }
+
+    /// Why the marked pins, which move together, stay in their places. `no_move`: why each row may not be moved.
+    fn marked_kept<'a>(&self, st: &NumberingUi, no_move: &'a [Option<String>]) -> Option<&'a str> {
+        self.rows.iter().zip(no_move).filter(|(r, _)| self.marked(st, r)).find_map(|(_, why)| why.as_deref())
+    }
+
     /// Whether line `i` is the first of its pin, which holds what is asked of the whole pin.
     fn first_of_pin(&self, i: usize) -> bool {
         let of = |s: &openecraft_view::PlugSide| (s.row.plug.clone(), s.row.label.clone());
@@ -406,10 +450,13 @@ fn order_cell(ui: &mut egui::Ui, shown: &Shown, s: &plugs::SideRow, st: &mut Num
     let own = s.plug == shown.plug;
     if let Some(i) = shown.order.iter().position(|l| own && *l == s.label) {
         let at = shown.rows.iter().position(|r| r.label == s.label);
-        if let Some(pin) = at.and_then(|at| shown.rows[at].pins.first()) {
+        let row = at.map(|at| &shown.rows[at]);
+        if let Some(pin) = row.and_then(|r| r.pins.first()) {
             st.mark(ui, &shown.ids, pin.id);
         }
-        if let Some(why) = at.and_then(|at| no_move.get(at)?.as_ref()) {
+        // A marked pin takes the other marked ones along.
+        let why = if row.is_some_and(|r| shown.marked(st, r)) { shown.marked_kept(st, no_move) } else { at.and_then(|at| no_move.get(at)?.as_deref()) };
+        if let Some(why) = why {
             ui.label(RichText::new("🔒").color(crate::style::lock())).on_hover_text(why);
         } else {
             if ui.add_enabled_ui(i > 0, |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.clicked() {
@@ -425,10 +472,21 @@ fn order_cell(ui: &mut egui::Ui, shown: &Shown, s: &plugs::SideRow, st: &mut Num
     }
 }
 
-/// The plug shown, its counterpart, sorting and numbering its pins and its diagram, and what is used of its parts: whether to sort, whether to show the diagram, the command
-/// of another counterpart.
-fn plug_toolbar(ui: &mut egui::Ui, prj: &Project, st: &mut PlugsUi, shown: &Shown, no_sort: Option<&str>, sections: &[Arc<ReadOnly>]) -> (bool, bool, Option<Command>) {
-    let (mut sort, mut diagram, mut mate) = (false, false, None);
+/// The clicks of the toolbar: `mate` is the command of another counterpart.
+#[derive(Default)]
+struct ToolbarOut {
+    sort: Option<SortBy>,
+    ends: Option<Move>,
+    diagram: bool,
+    mate: Option<Command>,
+}
+
+/// The plug shown, its counterpart, sorting and numbering its pins, its diagram, and what is used of its parts. `orders`: why its
+/// pins may not be sorted, and why each may not be moved.
+fn plug_toolbar(ui: &mut egui::Ui, prj: &Project, st: &mut PlugsUi, shown: &Shown, orders: &[Option<String>], sections: &[Arc<ReadOnly>]) -> ToolbarOut {
+    let mut out = ToolbarOut::default();
+    let no_sort = orders.first().and_then(Option::as_deref);
+    let no_move = orders.get(1..).unwrap_or_default();
     openecraft_ui::ui_kit::toolbar(ui, |ui| {
         ui.horizontal_wrapped(|ui| {
             ui.label(tr("Plug"));
@@ -438,11 +496,12 @@ fn plug_toolbar(ui: &mut egui::Ui, prj: &Project, st: &mut PlugsUi, shown: &Show
                 }
             });
             ui.separator();
-            mate = counterpart_box(ui, prj, &shown.tags, &shown.plug, sections);
+            out.mate = counterpart_box(ui, prj, &shown.tags, &shown.plug, sections);
             ui.separator();
-            sort = ui.add_enabled(no_sort.is_none(), egui::Button::new(tr("Sort by designation"))).on_disabled_hover_text(no_sort.unwrap_or_default()).clicked();
+            out.sort = member_numbers_ui::sort_menu(ui, &SortBy::PLUG, true, |by| if by == SortBy::Designation { no_sort } else { no_order(orders) });
+            out.ends = member_numbers_ui::ends_buttons(ui, &st.numbering, &shown.ids, shown.marked_kept(&st.numbering, no_move));
             ui.toggle_value(&mut st.numbering.open, tr("Number by rule…")).on_hover_text(tr("Start, step, prefix, sequence and what becomes of letters, N and PE; the pins of a coupled counterpart follow"));
-            diagram = icons::text_button(ui, Icon::Report, tr("Plug diagram")).clicked();
+            out.diagram = icons::text_button(ui, Icon::Report, tr("Plug diagram")).clicked();
         });
         ui.horizontal_wrapped(|ui| {
             let used = shown.rows.iter().filter(|r| !r.pins.is_empty()).count();
@@ -458,7 +517,12 @@ fn plug_toolbar(ui: &mut egui::Ui, prj: &Project, st: &mut PlugsUi, shown: &Show
             }
         });
     });
-    (sort, diagram, mate)
+    out
+}
+
+/// Why no order may be written on all pins.
+fn no_order(orders: &[Option<String>]) -> Option<&str> {
+    orders.iter().skip(1).find_map(Option::as_deref)
 }
 
 /// The card that numbers the pins by rule; what is to be done. `orders`: why the pins may not be sorted, and why each
@@ -487,11 +551,10 @@ pub fn plugs_pane(session: &mut Session, plugins: &Plugins, views: &mut PaneView
     };
     st.plug.clone_from(&shown.plug);
     let orders = if sections.is_empty() { Vec::new() } else { st.answers.of(session, sections, &shown.plug, || kept_order(&session.prj, &shown.rows, sections)).to_vec() };
-    let no_sort = orders.first().and_then(Option::as_deref);
     st.numbering.keep(&shown.ids);
     let shut = kept(sections, |l| l.device(&shown.plug).or_else(|| l.symbols(&shown.plug)));
     let highlight = st.hover.as_ref().and_then(|l| shown.po.pins.iter().position(|p| &p.label == l));
-    let (mut sort, mut number, mut diagram, mut chosen) = (false, None, false, None);
+    let (mut bar, mut number, mut chosen) = (ToolbarOut::default(), None, None);
     let (mut lines, mut edit) = (LinesOut::default(), None);
     ui.scope(|ui| {
         edit = new_plug(ui, st);
@@ -499,9 +562,8 @@ pub fn plugs_pane(session: &mut Session, plugins: &Plugins, views: &mut PaneView
             ui.weak(tr("No plugs: define one here or place plug pins (symbol group Plugs) in a schematic."));
             return;
         }
-        let mate;
-        (sort, diagram, mate) = plug_toolbar(ui, &session.prj, st, &shown, no_sort, sections);
-        edit = edit.take().or(mate);
+        bar = plug_toolbar(ui, &session.prj, st, &shown, &orders, sections);
+        edit = edit.take().or(bar.mate.take());
         if st.numbering.open {
             number = number_card(ui, session, plugins, &mut st.numbering, &shown.plug, &orders, sections);
         }
@@ -534,22 +596,17 @@ pub fn plugs_pane(session: &mut Session, plugins: &Plugins, views: &mut PaneView
     }
     // Through the commands, so the steps are typed; the designations as they are, no
     // `before` for the end.
-    let plug = st.shown.as_ref().map_or("", |s| s.plug.as_str());
-    let command = if let Some(edit) = edit.or(lines.edit) {
-        Some(edit)
-    } else if sort {
-        Some(("sort_plug_pins", serde_json::json!({ "plug": plug })))
-    } else if let Some(number) = number {
-        Some(match number {
-            CardOut::Assign => ("number_plug_pins", member_numbers_ui::args("plug", plug, &st.numbering.ids(), &st.numbering.rule)),
-            CardOut::Scheme(args) => ("set_member_numbering", args),
-        })
-    } else {
-        lines
-            .moved
-            .and_then(|(i, up)| plugs::step(&session.prj, plug, i, up))
-            .map(|(pin, before)| ("move_plug_pin", super::plugins_ui::move_args(serde_json::json!({ "plug": plug, "pin": pin }), before)))
-    };
+    let command = st.shown.as_ref().and_then(|shown| {
+        let mut clicks = Clicks { sort: bar.sort, ends: bar.ends, number, moved: lines.moved };
+        // A marked row takes the other marked ones along.
+        if let Some((i, up)) = clicks.moved {
+            let row = shown.order.get(i).and_then(|l| shown.rows.iter().find(|r| r.label == *l));
+            if row.is_some_and(|r| shown.marked(&st.numbering, r)) {
+                clicks.ends = Some(Move::Steps(if up { -1 } else { 1 }));
+            }
+        }
+        edit.or(lines.edit).or_else(|| command_of(session, &shown.plug, &st.numbering, clicks))
+    });
     if let Some((name, args)) = command {
         match super::plugins_ui::run_named(session, plugins, name, args.clone()) {
             // What was typed is used up; the plug defined is shown.
@@ -563,7 +620,7 @@ pub fn plugs_pane(session: &mut Session, plugins: &Plugins, views: &mut PaneView
             Err(e) => error = Some(e),
         }
     }
-    PlugsOut { diagram, jump: lines.places.jump, place: lines.places.place, error }
+    PlugsOut { diagram: bar.diagram, jump: lines.places.jump, place: lines.places.place, error }
 }
 
 #[cfg(test)]

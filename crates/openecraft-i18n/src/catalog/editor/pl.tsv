@@ -886,6 +886,7 @@ Description {}	Opis {}
 Descriptions	Opisy
 Deselect	Usuń zaznaczenie
 Designation side	Strona oznaczenia
+Designations of the parts	Oznaczenia z artykułów
 Designations separated by blanks; empty: those of the symbol	Oznaczenia rozdzielone spacjami; puste: oznaczenia symbolu
 Designations with letters	Oznaczenia z literami
 Destination: each end shows the connection point at the other end	Cel: każdy koniec pokazuje punkt połączenia na drugim końcu
@@ -1791,6 +1792,8 @@ Mark as not wirable; describe the problem in the note	Oznacz jako niemożliwy do
 Mark as open	Oznacz jako otwarty
 Mark as wired	Oznacz jako podłączony
 Mark the row; with Shift all rows from the one marked last	Zaznacz wiersz; z Shift wszystkie wiersze od ostatnio zaznaczonego
+Marked rows to the end	Zaznaczone wiersze na koniec
+Marked rows to the start	Zaznaczone wiersze na początek
 Marked rows: {}	Zaznaczone wiersze: {}
 Marker material	Materiał oznaczników
 Marking…	Oznaczanie…
@@ -3177,7 +3180,6 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	Niektóre przewody nie mają długości: umieść ich urządzenia w zabudowie szafy lub ustaw długość pola.
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	Osoba w danym miejscu, która patrzy w jedną stronę: olśnienie od opraw jest oceniane tam, a nie już na przyjętych miejscach siedzących
 Sort	Sortowanie
-Sort by designation	Sortuj według oznaczenia
 Sort by number	Sortuj według numeru
 Sort by the new designations	Sortuj według nowych oznaczeń
 Sort order	Kolejność sortowania
@@ -3716,6 +3718,7 @@ This representation has no drawing to place	Ta reprezentacja nie ma rysunku do u
 This value is no longer followed	Ta wartość nie jest już śledzona
 This value is set by hand	Ta wartość jest ustawiona ręcznie
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	To okno pokazuje panele kilku projektów: upuść projekt na okno główne lub na okno projektu
+Those the function templates of the parts name; a row without one stays as it is	Te, które podają szablony funkcji artykułów; wiersz bez oznaczenia pozostaje bez zmian
 Three fingers	Trzy palce
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Tutaj muszą spotkać się trzy przewody: jeden w jego kierunku i dwa poprzeczne. Do tego czasu połączenie jest łączone w kolejności na schemacie.
 Three-phase short-circuit current at the supply point	Trójfazowy prąd zwarciowy w punkcie zasilania

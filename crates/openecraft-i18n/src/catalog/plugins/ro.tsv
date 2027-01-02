@@ -467,7 +467,6 @@ Flat pattern of a copper bar (DXF)	Desfășurata unei bare de cupru (DXF)
 Flat patterns of all copper bars (DXF, ZIP)	Desfășuratele tuturor barelor de cupru (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Acoperișuri plate și la sol: direcția în care sunt orientate modulele în grade, în sens antiorar văzut de sus (0: spre +z)
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Pentru un simbol: cheia simbolului livrat în locul căruia este desenat, de ex. coil; ambele au nevoie de aceleași puncte de conexiune
-Forgets the manual order of the pins of a plug: they follow their designations	Uită ordinea manuală a pinilor unui conector: aceștia urmează denumirile lor
 Forgets the whole record instead: every wire is new again	Uită în schimb întreaga înregistrare: fiecare conductor este din nou nou
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Formular: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (scheme de borne și de cabluri ca desene), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Formatul numelui dispozitivului, o expresie a limbajului de format: letter, n (contor, singur sau ca pad(n, width)), page, column și row unite cu &; implicit formatul de marcare al proiectului (device_tags), altfel letter & n
@@ -514,6 +513,7 @@ Give a device tag or a part number	Indicați o identificare de aparat sau un num
 Give a macro box, the name of a macro or all	Indicați o casetă macro, numele unui macro sau toate
 Give a macro or the name of one the project has	Indicați un macro sau numele unui macro al proiectului
 Give either a page or a building and a level	Indicați o pagină sau o clădire și un nivel
+Give either before or steps	Indicați fie before, fie steps
 Give either view or definition	Indicați fie view, fie definition
 Give items to add or to release	Indicați elemente de adăugat sau de eliberat
 Give only one of {}	Indicați doar unul dintre {}
@@ -594,6 +594,7 @@ Id of the cable, for cables that share the tag (old files)	Id-ul cablului, pentr
 Id of the door or window (as listed by list_rooms)	Id-ul ușii sau ferestrei (așa cum îl listează list_rooms)
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	ID-ul elementului pe care este montat, 0 pentru față; implicit șina sau, pentru un punct de prindere al spatelui, cel pe care se află deja
 Id of the main terminal (see get_strip)	Id-ul bornei principale (vezi get_strip)
+Id of the one to put them before, together; without it and without steps: at the end	Id-ul elementului înaintea căruia să fie puse împreună; fără el și fără steps: la sfârșit
 Id of the panel item (from mounting_list)	ID-ul elementului de tablou (din mounting_list)
 Id of the path or reservation	ID-ul căii sau al rezervării
 Id of the region	Id-ul regiunii
@@ -609,8 +610,10 @@ Ids of symbols and connection symbols (default: all symbols of the page)	Id-uril
 Ids of the connection definition points	ID-urile punctelor de definire a conexiunii
 Ids of the kept content (default: all of it)	Id-urile conținutului păstrat (implicit: tot)
 Ids of the pages to move, instead of or beside their names	ID-urile paginilor de mutat, în locul numelor sau pe lângă ele
+Ids of the symbols of the pins to move (see get_plug)	Id-urile simbolurilor pinilor de mutat (vezi get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Id-urile simbolurilor pinilor de numerotat (vezi get_plug); fără ele, toți
 Ids of the terminals (see get_strip)	Id-urile bornelor (vezi get_strip)
+Ids of the terminals to move (see get_strip)	Id-urile bornelor de mutat (vezi get_strip)
 Ids of the terminals to number (see get_strip); without them all	Id-urile bornelor de numerotat (vezi get_strip); fără ele, toate
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Iluminarea pe planul util pe care trebuie să o atingă câmpul, în lx; fără: ce cere încăperea
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Iluminarea exterioară pe care o atinge jumătate din orele de zi ale unui an, în lx; 0: necunoscută
@@ -627,6 +630,7 @@ Installation plan: the aspects of the device tags shown, comma separated (assign
 Installation site (++) the region gives; empty = inherited	Locul de instalare (++) dat de regiune; gol = moștenit
 Installation site aspect (++) of the page; the devices on the page move along	Aspectul de amplasament (++) al paginii; dispozitivele de pe pagină se mută odată cu ea
 Installation site filter (++)	Filtru de amplasament (++)
+Instead of before: each moves this many places on, negative towards the start, so that gaps between them stay	În loc de before: fiecare avansează cu atâtea poziții, negativ spre început, astfel încât golurile dintre ele rămân
 Integration profiles and status	Profiluri de integrare și stare
 Interruption point {} is not vertical: its texts already run along the conductor	Punctul de întrerupere {} nu este vertical: textele lui merg deja de-a lungul conductorului
 Interruption points refer to: all (default), star, pairs or chain	Punctele de întrerupere fac referire la: all (implicit), star, pairs sau chain
@@ -893,6 +897,8 @@ Moves an enclosure or a room in the order of the tree of enclosures and rooms: b
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Mută un capăt al unui conductor: acesta părăsește ceea ce era conectat și se conectează la ceea ce întâlnește; conductorul rămâne ortogonal
 Moves or turns an observer of a room, or changes its name or the height of its eyes	Mută sau rotește un observator al unei încăperi sau îi schimbă numele ori înălțimea ochilor
 Moves pages to another structure, e.g. another function or location, in one step	Mută pagini în altă structură, de ex. altă funcție sau locație, într-un singur pas
+Moves several pins of a plug in one step: together before another one, or each some places on; nothing is renumbered	Mută mai mulți pini ai unui conector într-un singur pas: împreună înaintea altuia sau fiecare cu câteva poziții; nimic nu se renumerotează
+Moves several terminals of a strip in one step: together before another one, or each some places on; blocks move as a whole and nothing is renumbered	Mută mai multe borne ale unui șir într-un singur pas: împreună înaintea alteia sau fiecare cu câteva poziții; blocurile se mută întregi și nimic nu se renumerotează
 Moves symbols, wires and texts; connected wire ends follow	Mută simboluri, conductoare și texte; capetele conductoarelor conectate le urmează
 Moves the page before this page of its section (or of the section given)	Mută pagina înaintea acestei pagini din secțiunea ei (sau din secțiunea dată)
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Mută secțiunea înaintea acestei secțiuni a părintelui ei (sau a părintelui dat); își păstrează numărul, cu excepția cazului în care acesta este ocupat acolo (renumerotare cu renumber_pages sections)
@@ -1537,6 +1543,8 @@ Smallest web between holes	Cea mai mică punte de material între găuri
 Sort by the new designations; without it everything keeps its place	Sortează după noile denumiri; fără aceasta, totul își păstrează locul
 Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	Sortează identificatorii unui aspect, nivel cu nivel, sau codurile unui aspect de pagină; apoi pot fi mutate din nou manual și nimic nu este renumerotat
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sortează paginile după denumirea lor în cadrul secțiunilor: după nivelurile arborelui paginilor (fără ele, după toate aspectele), după codurile unui aspect de pagină în ordinea definirii lor, apoi după numărul paginii
+Sorts the pins of a plug once by a criterion; without one by their designations, and the order made by hand is forgotten	Sortează o singură dată pinii unui conector după un criteriu; fără criteriu după denumirile lor, iar ordinea făcută manual este uitată
+Sorts the terminals of a strip once by a criterion; the levels of a block stay together	Sortează o singură dată bornele unui șir după un criteriu; nivelurile unui bloc rămân împreună
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Sursa unei conexiuni: placement (capătul plasat primul) sau tag_order (capătul al cărui marcaj de echipament vine primul)
 Spare terminals at the end of the strip	Borne de rezervă la capătul șirului
 Springback in percent of the angle	Revenirea elastică în procente din unghi
@@ -1654,6 +1662,7 @@ The cycle time has to be between 1 and 10000 ms	Timpul de ciclu trebuie să fie 
 The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced, harness_item), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Definiția ca JSON cu numele (snake_case) și titlul ei: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced, harness_item), filter, levels (by: structure, type, page_tree, section, panel_layout sau {\"format\": \"…\"}), leaf (titlul unui obiect ca format), sorts (format, descending), columns (header, format, width) și inputs (name, label, of: formatele în care se caută)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definiția ca JSON cu numele (snake_case) și titlul ei: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load sau assembly), filter, each, sorts (format, descending) și columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (un pas din list_report_steps)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definiția ca JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load sau assembly), filter, each, sorts (format, descending) și columns (header, format, width, optional, aggregate, tags, device_links), groups, total
+The designations the function templates of the parts name, for the terminals or pins that fill them; one without a name stays. Goes before the numbers	Denumirile pe care le numesc șabloanele de funcție ale articolelor, pentru bornele sau pinii care le ocupă; cele fără nume în șablon rămân neschimbate. Au prioritate față de numere
 The devices do not fit onto rail {}	Dispozitivele nu încap pe șina {}
 The devices on the pages get the new structure too (default true)	Și aparatele de pe pagini primesc noua structură (implicit true)
 The drawing as DXF text	Desenul ca text DXF
@@ -1950,6 +1959,8 @@ compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or 
 connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection (un număr pentru toate conductoarele unei conexiuni) sau wire (fiecare conductor dintre două puncte de conexiune are propriul număr)
 controller, io_device, drive, hmi or other	controller, io_device, drive, hmi sau other
 copper or aluminium	copper sau aluminium
+designation (default), page (page by page, left to right), cable (by the cables and their cores) or numeric (by the first number)	designation (implicit), page (pagină cu pagină, de la stânga la dreapta), cable (după cabluri și firele lor) sau numeric (după primul număr)
+designation (forgets the order made by hand), page (page by page, left to right), cable (by the external cables and their cores), jumper (the terminals of a jumper side by side) or numeric (by the first number)	designation (uită ordinea făcută manual), page (pagină cu pagină, de la stânga la dreapta), cable (după cablurile externe și firele lor), jumper (bornele unei punți una lângă alta) sau numeric (după primul număr)
 device (default), position, cross_section or number	device (implicit), position, cross_section sau number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection sau inspection_data
 drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (implicit): lungimea dată; free: cea a spațiului liber în care se află; neighbour: cea a celei mai apropiate șine, canal sau sistem de bare în aceeași direcție, cu ambele capete dacă este alături

@@ -886,6 +886,7 @@ Description {}	Beskrivelse {}
 Descriptions	Beskrivelser
 Deselect	Fravælg
 Designation side	Betegnelsens side
+Designations of the parts	Artiklernes betegnelser
 Designations separated by blanks; empty: those of the symbol	Betegnelser adskilt af mellemrum; tom: symbolets
 Designations with letters	Betegnelser med bogstaver
 Destination: each end shows the connection point at the other end	Destination: Hver ende viser tilslutningspunktet i den anden ende
@@ -1790,6 +1791,8 @@ Mark as not wirable; describe the problem in the note	Markér som ikke mulig at 
 Mark as open	Markér som åben
 Mark as wired	Markér som trukket
 Mark the row; with Shift all rows from the one marked last	Markér rækken; med Skift alle rækker fra den sidst markerede
+Marked rows to the end	Markerede rækker til slutningen
+Marked rows to the start	Markerede rækker til begyndelsen
 Marked rows: {}	Markerede rækker: {}
 Marker material	Mærkatmateriale
 Marking…	Mærkater…
@@ -3176,7 +3179,6 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	Nogle ledninger har ingen længde: Placer deres enheder i tavlelayoutet, eller angiv feltlængden.
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	En person på et sted, der ser i én retning: armaturernes blænding vurderes der og ikke længere på antagne siddepladser
 Sort	Sortering
-Sort by designation	Sortér efter betegnelse
 Sort by number	Sortér efter nummer
 Sort by the new designations	Sortér efter de nye betegnelser
 Sort order	Sorteringsrækkefølge
@@ -3715,6 +3717,7 @@ This representation has no drawing to place	Denne repræsentation har ingen tegn
 This value is no longer followed	Denne værdi følges ikke længere
 This value is set by hand	Denne værdi er sat manuelt
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Dette vindue viser paneler fra flere projekter: slip projektet på hovedvinduet eller på et projekts vindue
+Those the function templates of the parts name; a row without one stays as it is	Dem, som artiklernes funktionsskabeloner angiver; en række uden en forbliver, som den er
 Three fingers	Tre fingre
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Her skal tre ledere mødes: en i dets retning og to på tværs. Indtil da kædes forbindelsen i diagrammets rækkefølge.
 Three-phase short-circuit current at the supply point	Trefaset kortslutningsstrøm ved forsyningspunktet
