@@ -699,4 +699,6 @@ pub(super) const ROWS: &[Row] = &[
     // The class of a part in a classification system (F13.14).
     r("part.class", tr_const!("Class"), Part, Commercial, Text, "").ro(),
     r("part.class_name", tr_const!("Class name"), Part, Commercial, Text, "").ro(),
+    // Every new terminal a device of its own on the rail (F08.5).
+    r("project.new_main_terminals", tr_const!("New terminals are main terminals"), Project, General, Bool, "").setting(),
 ];

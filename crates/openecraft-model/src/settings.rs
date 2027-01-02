@@ -37,6 +37,10 @@ pub const SEARCH_DIRECTION: &str = "project.search_direction";
 /// Selecting a part for a device does not add its required accessories (roadmap 2.22).
 pub const SKIP_REQUIRED_ACCESSORIES: &str = "project.skip_required_accessories";
 
+/// A new terminal is a main terminal, a device of its own on the rail ([`crate::model::SymbolInst::area_start`], roadmap
+/// F08.5).
+pub const NEW_MAIN_TERMINALS: &str = "project.new_main_terminals";
+
 /// The currency the prices of the parts are put out in (roadmap 4.4, [`crate::parts::shown`]);
 /// none: each part in its own.
 pub const PART_CURRENCY: &str = "project.part_currency";

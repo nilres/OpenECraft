@@ -261,3 +261,33 @@ fn the_check_names_the_areas_of_a_strip_without_data() {
     let an = openecraft_analysis::checked_analysis(&prj);
     assert!(an.issues.iter().any(|i| i.message() == said[0].0 && i.target.is_some_and(|(_, id)| id == ids[2])));
 }
+
+/// With the project setting every new terminal is a device of its own; joined into a block they are one.
+#[test]
+fn new_terminals_are_main_terminals_where_the_project_says_so() {
+    use openecraft_core::{ops, settings};
+    let mains = |prj: &Project, strip: &str| terminals(prj, strip).iter().map(|t| prj.pages[t.page].symbols[t.sym].area_start).collect::<Vec<_>>();
+    let place = |prj: &mut Project, tag: &str| {
+        let def = prj.symbol("term").unwrap();
+        let ctx = ops::PlaceCtx { last_strip: Some(tag.into()), ..Default::default() };
+        let page = terminals(prj, "-X1")[0].page;
+        let s = ops::new_symbol(prj, page, &ctx, &def, openecraft_core::geom::p(20.0, 20.0), 0, false);
+        let main = s.area_start;
+        prj.pages[page].symbols.push(s);
+        main
+    };
+    let (mut prj, _) = demo();
+    assert!(!place(&mut prj, "-X90"));
+    settings::set(&mut prj, settings::NEW_MAIN_TERMINALS, "true").unwrap();
+    // Those there before stay as they are.
+    assert_eq!((mains(&prj, "-X1"), mains(&prj, "-X90")), (vec![false; 4], vec![false]));
+    for _ in 0..3 {
+        assert!(place(&mut prj, "-X91"));
+    }
+    assert_eq!(mains(&prj, "-X91"), [true; 3]);
+    // Of a block the lowest terminal alone.
+    let ids: Vec<u64> = terminals(&prj, "-X91").iter().map(|t| t.id).collect();
+    openecraft_core::terminal_join::join(&mut prj, "-X91", &ids, None, false).unwrap();
+    assert_eq!(mains(&prj, "-X91"), [true, false, false]);
+    assert!(findings(&prj, "-X91").is_empty());
+}

@@ -1354,6 +1354,7 @@ Network (m)	网络 (m)
 Neutral and protective conductors identified	中性线和保护导体已标识
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	中性导体必须为浅蓝色 (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	目视检查的新自定义项目
+New terminals are main terminals	新端子为主端子
 No blind is \"{}\": {}	没有名为 \"{}\" 的遮阳帘：{}
 No connection between {} and {}	{} 和 {} 之间没有连接
 No devices to add to the single-line diagram	没有要添加到单线图的设备

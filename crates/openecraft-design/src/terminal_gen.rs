@@ -5,7 +5,7 @@
 
 use crate::model::{Project, SymbolInst};
 use crate::strips::{self, Terminal, MAX_LEVEL, MAX_SPARES};
-use crate::{ops, properties};
+use crate::{ops, properties, settings};
 use openecraft_i18n::{tr, tr_fmt};
 
 /// What to generate: the designations of the first block, bottom level first, and how many blocks.
@@ -125,6 +125,7 @@ fn add(prj: &mut Project, strip: &str, label: &str, level: u8, base: u64) -> Res
     let id = prj.new_id();
     let mut s = SymbolInst { id, label: label.to_string(), level: (level > 1).then_some(level), block: base, ..ops::symbol_preview(prj, &def) };
     s.set_tag(strip);
+    s.area_start = base == 0 && settings::get_bool(prj, settings::NEW_MAIN_TERMINALS);
     properties::apply_default_scheme(prj, &mut s);
     prj.keep_unplaced(s, 0);
     Ok(id)

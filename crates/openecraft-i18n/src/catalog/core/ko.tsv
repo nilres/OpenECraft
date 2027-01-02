@@ -1362,6 +1362,7 @@ Network (m)	네트워크(m)
 Neutral and protective conductors identified	중성선과 보호 도체 표시됨
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	중성선은 하늘색이어야 합니다(IEC 60204-1, 13.2.3)
 New own item of the visual inspection	외관 검사의 새 자체 항목
+New terminals are main terminals	새 단자는 주 단자로 지정
 No blind is \"{}\": {}	\"{}\"은(는) 블라인드가 아닙니다: {}
 No connection between {} and {}	{}와 {} 사이에 연결이 없습니다
 No devices to add to the single-line diagram	단선도에 추가할 장치가 없습니다

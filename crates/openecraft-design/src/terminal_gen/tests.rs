@@ -90,3 +90,14 @@ fn kept_strips_and_the_markers_know_the_terminals_on_no_page() {
         assert_eq!(marked[strip], on_rail, "{strip}");
     }
 }
+
+/// With the project setting each is a main terminal, of a block the bottom one alone.
+#[test]
+fn generated_terminals_are_main_terminals_where_the_project_says_so() {
+    let mut prj = Project::default();
+    settings::set(&mut prj, settings::NEW_MAIN_TERMINALS, "true").unwrap();
+    generate(&mut prj, "-X1", &Pattern::read("1, 1a", 2, false).unwrap()).unwrap();
+    generate(&mut prj, "-X2", &Pattern::read("1, 2", 1, true).unwrap()).unwrap();
+    let mains = |strip: &str| strips::all_terminals(&prj, strip).iter().map(|t| strips::symbol_of(&prj, t).area_start).collect::<Vec<_>>();
+    assert_eq!((mains("-X1"), mains("-X2")), (vec![true, false, true, false], vec![true, true]));
+}

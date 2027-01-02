@@ -2048,6 +2048,7 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Neutralleiter müsse
 New T-junctions, crossings and bridges are drawn as a dot	Neue T-Stücke, Kreuzungen und Brücken werden als Punkt gezeichnet	Les nouvelles pièces en T, croisements et ponts sont dessinés comme un point	Las nuevas piezas en T, cruces y puentes se dibujan como un punto
 New layers: {}	Neue Ebenen: {}	Nouveaux calques : {}	Capas nuevas: {}
 New own item of the visual inspection	Neuer eigener Punkt der Besichtigung	Nouveau point propre de l'examen visuel	Nuevo punto propio de la inspección visual
+New terminals are main terminals	Neue Klemmen sind Hauptklemmen	Les nouvelles bornes sont des bornes principales	Los bornes nuevos son bornes principales
 Next page number in section	Nächste Seitennummer im Abschnitt	Numéro de page suivant dans la section	Número de página siguiente en la sección
 No blind is \"{}\": {}	Kein Sonnenschutz ist \"{}\": {}	Aucun store n'est \"{}\" : {}	Ninguna persiana es \"{}\": {}
 No channels	Keine Kanäle	Aucun canal	Sin canales
