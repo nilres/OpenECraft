@@ -410,3 +410,26 @@ fn a_net_whose_wires_come_back_to_a_page_is_on_it_once() {
     open.nets.push(Net { wires: vec![(0, 1), (1, 2), (0, 3)], ..Default::default() });
     assert_eq!([0, 1, 2].map(|page| open.nets_on(page).count()), [1, 1, 0]);
 }
+
+/// F06.7: the next number no connection has, drawn or planned.
+#[test]
+fn the_next_free_number_counts_on_from_the_last_digits() {
+    use openecraft_core::geom::p;
+    let mut prj = Project::default();
+    for (i, number) in ["W01", "W02", "W04", "A9"].into_iter().enumerate() {
+        let y = 40.0 + 10.0 * i as f32;
+        let line = i as u64 + 1;
+        prj.pages[0].wires.push(Wire { id: line, a: p(20.0, y), b: p(100.0, y), ..Default::default() });
+        prj.pages[0].conn_defs.push(ConnDef { id: line + 10, pos: p(60.0, y), line, t: 0.5, number: number.into(), ..Default::default() });
+    }
+    prj.pages[0].conn_defs.push(ConnDef { id: 20, from: Some(connection::PinKey(1, 0)), to: Some(connection::PinKey(2, 0)), number: "W05".into(), ..Default::default() });
+    let open = Netlist::build(&prj, false);
+    let next = |prj: &Project, after: &str| next_free(prj, &open, after);
+    assert_eq!(next(&prj, "W01"), "W03", "as wide as the number");
+    assert_eq!(next(&prj, "W03"), "W06", "past a planned connection");
+    assert_eq!(next(&prj, "A9"), "A10");
+    assert_eq!(next(&prj, "PE"), "PE1", "no digits to count on");
+    assert_eq!(next(&prj, ""), "1");
+    prj.wire_numbering = WireNumbering { prefix: "W".into(), digits: 2, start: 1, ..Default::default() };
+    assert_eq!(next(&prj, ""), "W03");
+}
