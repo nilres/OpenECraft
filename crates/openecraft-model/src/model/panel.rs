@@ -135,7 +135,7 @@ fn is_zero_mm(v: &f32) -> bool {
 
 impl LayoutView {
     /// The view settings a view keeps, named as the commands of the editor that switch them.
-    pub const SETTINGS: [&'static str; 17] = [
+    pub const SETTINGS: [&'static str; 18] = [
         "layout_wires",
         "layout_duct_fill",
         "layout_network",
@@ -152,6 +152,7 @@ impl LayoutView {
         "layout_hide_ceiling",
         "layout_hide_pv_modules",
         "layout_see_through_pv",
+        "layout_hide_harnesses",
         "layout_open_ducts",
     ];
     /// The largest pitch in degrees: the 3D view never looks straight down or up.

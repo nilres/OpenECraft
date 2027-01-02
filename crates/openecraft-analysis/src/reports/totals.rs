@@ -5,7 +5,7 @@
 use openecraft_core::model::{natural_cmp, Project};
 use openecraft_core::panel::{self, ItemKind};
 use openecraft_core::table::Table;
-use openecraft_i18n::{tr, tr_const};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 
 /// A length with the cables that have none: `12.5 + ?`, `?` without any.
 fn uncertain(sum: f32, unknown: bool) -> String {
@@ -17,8 +17,49 @@ fn uncertain(sum: f32, unknown: bool) -> String {
     }
 }
 
-/// The cables summed per part, those without a part per type, cores and cross-section;
-/// a total row below.
+/// The length a cable part is sold in, in metres: its data `Stock length` (`100 m`, a number
+/// without a unit in metres).
+fn drum_length(prj: &Project, part: &str) -> Option<f32> {
+    let part = panel::part_by_number(prj, part)?;
+    let text = part.tech_value("Stock length")?.replace(',', ".");
+    let end = text.find(|c: char| !(c.is_ascii_digit() || c == '.')).unwrap_or(text.len());
+    let factor = match text[end..].trim().to_ascii_lowercase().as_str() {
+        "" | "m" => 1.0,
+        "mm" => 0.001,
+        "km" => 1000.0,
+        _ => return None,
+    };
+    text[..end].parse::<f32>().ok().map(|v| v * factor).filter(|v| v.is_finite() && *v > 0.0)
+}
+
+/// The cables of a row of [`cable_totals`].
+#[derive(Default)]
+struct Group {
+    part: String,
+    cable_type: String,
+    /// Cores × cross-section.
+    size: String,
+    cables: usize,
+    /// The lengths entered, in metres.
+    lengths: Vec<f32>,
+    /// A cable has no length.
+    unknown: bool,
+}
+
+impl Group {
+    /// The drums of `drum` metres its cables are cut from, no cable in two pieces: a cable that is
+    /// longer than a drum is named, as it cannot be cut from any.
+    fn drums(&self, drum: f32) -> String {
+        // In mm, which the tolerance of the bars is in.
+        let lengths: Vec<f32> = self.lengths.iter().map(|l| l * 1000.0).collect();
+        let n = panel::bars_needed(&lengths, drum * 1000.0);
+        let n = if self.unknown { format!("{n} + ?") } else { n.to_string() };
+        if self.lengths.iter().any(|l| *l > drum + 1e-3) { tr_fmt!("{} (a cable is longer than the drum)", n) } else { n }
+    }
+}
+
+/// The cables summed per part, those without a part per type, cores and cross-section, with the
+/// drums to order for a part sold in a fixed length; a total row below.
 pub(super) fn cable_totals(prj: &Project) -> Table {
     let mut t = Table::with_widths(&[
         (tr_const!("Part number"), 1.4),
@@ -26,9 +67,11 @@ pub(super) fn cable_totals(prj: &Project) -> Table {
         (tr_const!("Cores × cross-section"), 1.2),
         (tr_const!("Cables"), 0.6),
         (tr_const!("Total length (m)"), 0.9),
+        (tr_const!("Longest cable (m)"), 0.9),
+        (tr_const!("Drum length (m)"), 0.8),
+        (tr_const!("Drums needed"), 0.8),
     ]);
-    // (part, type, cores × cross-section, cables, length, without length)
-    let mut groups: Vec<(String, String, String, usize, f32, bool)> = Vec::new();
+    let mut groups: Vec<Group> = Vec::new();
     for c in &prj.cables {
         let cores = c.core_list().len();
         let size = match (cores, c.cross_section.trim()) {
@@ -41,30 +84,43 @@ pub(super) fn cable_totals(prj: &Project) -> Table {
         } else {
             openecraft_core::parts::shown_part(prj, &c.part).map(|p| if p.type_number.is_empty() { p.description.clone() } else { p.type_number.clone() }).unwrap_or_default()
         };
-        let same = |g: &(String, String, String, usize, f32, bool)| if c.part.is_empty() { g.0.is_empty() && g.1 == ty && g.2 == size } else { g.0 == c.part };
+        let same = |g: &Group| if c.part.is_empty() { g.part.is_empty() && g.cable_type == ty && g.size == size } else { g.part == c.part };
         let i = match groups.iter().position(same) {
             Some(i) => i,
             None => {
-                groups.push((c.part.clone(), ty, size, 0, 0.0, false));
+                groups.push(Group { part: c.part.clone(), cable_type: ty, size, ..Default::default() });
                 groups.len() - 1
             }
         };
         let g = &mut groups[i];
-        g.3 += 1;
+        g.cables += 1;
         if c.length.is_finite() && c.length > 0.0 {
-            g.4 += c.length;
+            g.lengths.push(c.length);
         } else {
-            g.5 = true;
+            g.unknown = true;
         }
     }
-    groups.sort_by(|a, b| a.0.is_empty().cmp(&b.0.is_empty()).then_with(|| natural_cmp(&a.0, &b.0)).then_with(|| natural_cmp(&a.1, &b.1)).then_with(|| natural_cmp(&a.2, &b.2)));
-    for (part, ty, size, n, length, unknown) in &groups {
-        t.push(vec![part.clone(), ty.clone(), size.clone(), n.to_string(), uncertain(*length, *unknown)], None);
+    groups.sort_by(|a, b| a.part.is_empty().cmp(&b.part.is_empty()).then_with(|| natural_cmp(&a.part, &b.part)).then_with(|| natural_cmp(&a.cable_type, &b.cable_type)).then_with(|| natural_cmp(&a.size, &b.size)));
+    for g in &groups {
+        let longest = g.lengths.iter().copied().fold(0.0, f32::max);
+        let drum = drum_length(prj, &g.part);
+        t.push(vec![
+            g.part.clone(),
+            g.cable_type.clone(),
+            g.size.clone(),
+            g.cables.to_string(),
+            uncertain(g.lengths.iter().sum(), g.unknown),
+            if longest > 0.0 { format!("{longest:.1}") } else { "?".into() },
+            drum.map_or("–".into(), |d| format!("{d:.1}")),
+            drum.map_or("–".into(), |d| g.drums(d)),
+        ], None);
     }
     if !groups.is_empty() {
-        let n: usize = groups.iter().map(|g| g.3).sum();
-        let length: f32 = groups.iter().map(|g| g.4).sum();
-        t.push(vec![String::new(), String::new(), tr("Total").into(), n.to_string(), uncertain(length, groups.iter().any(|g| g.5))], None);
+        let n: usize = groups.iter().map(|g| g.cables).sum();
+        let length: f32 = groups.iter().flat_map(|g| &g.lengths).sum();
+        let mut row = vec![String::new(), String::new(), tr("Total").into(), n.to_string(), uncertain(length, groups.iter().any(|g| g.unknown))];
+        row.resize(8, String::new());
+        t.push(row, None);
     }
     t
 }

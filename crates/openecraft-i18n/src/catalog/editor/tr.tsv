@@ -154,7 +154,9 @@ Active: a filter that is not active stays in the form and keeps every row	Etkin:
 Actuators on the door	Kapıdaki kumanda elemanları
 Add I/O point texts	G/Ç noktası metinlerini ekle
 Add a command	Komut ekle
+Add a fixing here	Buraya sabitleme ekle
 Add a level	Düzey ekle
+Add a protection	Koruma ekle
 Add a spare terminal	Yedek klemens ekle
 Add a standard	Standart ekle
 Add a target language to translate the project texts.	Proje metinlerini çevirmek için bir hedef dil ekleyin.
@@ -873,6 +875,7 @@ Delete template	Şablonu sil
 Delete the group	Grubu sil
 Delete the layer; its items move to the default layer	Katmanı sil; öğeleri varsayılan katmana taşınır
 Delete the property and all its values	Özelliği ve tüm değerlerini sil
+Delete the segment	Bölümü sil
 Delete the symbol {}?	{} sembolü silinsin mi?
 Delete this view	Bu görünümü sil
 Delete this workspace	Bu çalışma alanını sil
@@ -1261,6 +1264,7 @@ Fit page	Sayfaya sığdır
 Fits {}	{} ile uyumlu
 Fitted	Takılı
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	En boy oranı korunarak dikdörtgene sığdırılır (PNG, JPEG)
+Fixing {} added	Sabitleme {} eklendi
 Float	Ayır
 Floor	Taban
 Floor above ground	Zeminden yükseklik
@@ -1421,6 +1425,7 @@ Heights above floor (IEC 60204-1)	Zeminden yükseklikler (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Tıklarken, taşırken veya kaydırırken basılı tutulur. macOS'ta Ctrl, Cmd'dir.
 Help	Yardım
 Hide PV modules	PV modüllerini gizle
+Hide harnesses	Kablo demetlerini gizle
 Hide left panel	Sol paneli gizle
 Hide pane to edge	Paneli kenara gizle
 Hide right panel	Sağ paneli gizle
@@ -1603,6 +1608,7 @@ Its pages replace the pages taken out	Sayfaları dışarı alınan sayfaların y
 Its wires take their values from the potential or the project default again	Telleri değerlerini yeniden potansiyelden veya proje varsayılanından alır
 Join collinear wires	Doğrusal telleri birleştir
 Join identifiers that get the same text	Aynı metni alan tanımlayıcıları birleştir
+Join the segments here	Bölümleri burada birleştir
 Joins	Bağlar
 Joins the identifier that exists	Var olan tanımlayıcıyla birleşir
 Joins wire pieces in a line where nothing else connects (current page)	Başka hiçbir şeyin bağlanmadığı yerlerde bir hat üzerindeki tel parçalarını birleştirir (geçerli sayfa)
@@ -1611,6 +1617,7 @@ Jumps over the other:	Diğerinin üzerinden atlar:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Buatlar, sabit cihazlar için bağlantı kutuları ve duman dedektörleri
 K, Q, MM …	K, Q, MM …
 Keep	Koru
+Keep a wire out of it	Bir teli dışında tut
 Keep connections	Bağlantıları koru
 Keep its content	İçeriğini koru
 Keep on this page	Bu sayfada tut
@@ -1669,8 +1676,10 @@ Layout checks	Yerleşim kontrolleri
 Layout properties	Yerleşim özellikleri
 Layout space	Montaj alanı
 Layout spaces	Montaj alanları
+Lead a wire through it	İçinden bir tel geçir
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	Güzergâhı buradaki bir noktadan geçir: teli, kabloyu veya tüpü bükme yarıçapını koruyarak ve her şeyden uzak yeniden döşemek için sürükleyin
 Leave empty to join column and row without a separator (/3.4B)	Sütun ve satırı ayırıcısız birleştirmek için boş bırakın (/3.4B)
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Tasarlanan kablo demetlerini 3B görünümde gösterme: bölümleri, korumaları ve sabitlemeleri
 Leave out the ceilings of the rooms and the roofs in the 3D view	3D görünümde odaların tavanlarını ve çatıları gösterme
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	3B görünümde tüm kablo kanallarının kapaklarını gösterme: içlerindeki teller görünür
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D görünümde PV dizilerinin modüllerini gösterme: raylar, çatı kancaları, montaj ayakları, topraklama ve kablolama görünür
@@ -1997,6 +2006,7 @@ New scenario	Yeni senaryo
 New schematic page	Yeni şema sayfası
 New scheme	Yeni şema
 New section	Yeni bölüm
+New segment to	Yeni bölüm, hedef
 New shaft	Yeni şaft
 New stair	Yeni merdiven
 New standard, e.g. acme	Yeni standart, örn. acme
@@ -2107,6 +2117,7 @@ No unit	Birim yok
 No user symbols yet. Create one or copy a built-in symbol.	Henüz kullanıcı sembolü yok. Bir tane oluşturun veya yerleşik bir sembolü kopyalayın.
 No voltage: no source reaches this wire	Gerilim yok: bu tele hiçbir kaynak ulaşmıyor
 Node	Düğüm
+Node {} and segment {} added	Düğüm {} ve bölüm {} eklendi
 None – draw it with the redline / greenline tools of the toolbar.	Yok – araç çubuğunun redline / greenline araçlarıyla çizin.
 None – editing a page or the project data locks it.	Yok – bir sayfayı veya proje verilerini düzenlemek onu kilitler.
 None: it stays dark	Yok: karanlık kalır
@@ -2587,6 +2598,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Özellik grupları
 Property placement	Özellik yerleşimi
 Property removed with {} values	Özellik {} değeriyle birlikte kaldırıldı
+Protection {} added	Koruma {} eklendi
 Publish	Yayımla
 Punch of the size, else contour	Boyuta uygun zımba, yoksa kontur
 Punching code	Zımbalama kodu
@@ -2850,6 +2862,7 @@ Routing around symbols	Sembollerin etrafından yönlendirme
 Routing path	Yönlendirme yolu
 Routing path {} – double-click or Enter to finish	Yönlendirme yolu {} – bitirmek için çift tıklayın veya Enter'a basın
 Routing paths	Yönlendirme yolları
+Routing rule set for the wire {}	{} teli için yönlendirme kuralı ayarlandı
 Routing the cables and wires again… the routes shown are from before the last change	Kablolar ve teller yeniden güzergahlanıyor… gösterilen güzergahlar son değişiklikten öncesine ait
 Row	Satır
 Row distance	Sıra aralığı
@@ -2980,8 +2993,11 @@ See-through PV modules	Saydam PV modülleri
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Eşleşme yüzlerinden görünüm; renkler pinlerdeki tellerin ve kablo damarlarının renkleridir.
 Segment table	Segment tablosu
 Segment {}	Segment {}
+Segment {} added	Bölüm {} eklendi
+Segment {} deleted	Bölüm {} silindi
 Segment {} shares its id with another segment and cannot be changed here	{} segmenti başka bir segmentle aynı kimliğe sahip ve burada değiştirilemez
 Segments	Segmentler
+Segments joined to {}	Bölümler {} olarak birleştirildi
 Segregation	Ayırma
 Segregation factor	Ayırma faktörü
 Select / move (Esc)	Seç / taşı (Esc)
@@ -3208,6 +3224,7 @@ Spline	Spline
 Split down	Aşağı böl
 Split project	Bölünmüş proje
 Split right	Sağa böl
+Split the segment here	Bölümü burada ayır
 Stamp	Damga
 Standard form of the report	Raporun standart formu
 Standard size	Standart boyut
