@@ -263,6 +263,7 @@ pub struct Table<'a> {
     columns: Cow<'a, [Column]>,
     state: State,
     max_height: Option<f32>,
+    scrolled: bool,
     /// Whether the rows grow with a wrapped text ([`Table::show_wrapped`]).
     wraps: bool,
 }
@@ -286,12 +287,19 @@ impl<'a> Table<'a> {
             Cow::Borrowed(columns)
         };
         state.sort = state.sort.filter(|sort| columns.get(sort.column).is_some_and(|column| column.fixed.is_none()));
-        Self { id, columns, state, max_height: None, wraps: true }
+        Self { id, columns, state, max_height: None, scrolled: false, wraps: true }
     }
 
     /// Cap the vertical scroll area height for embedded tables.
     pub fn max_height(mut self, height: f32) -> Self {
         self.max_height = Some(height);
+        self
+    }
+
+    /// For a table in a scrolled pane: it is as high as its rows, up to the largest height, also where the pane shows
+    /// less of it now. Without this it takes what is left of the visible part, near its bottom a single row.
+    pub fn scrolled(mut self) -> Self {
+        self.scrolled = true;
         self
     }
 
@@ -435,7 +443,7 @@ impl<'a> Table<'a> {
             self.state.target = Some(target_inner);
             let mut builder = TableBuilder::new(ui).id_salt(self.id).striped(true).resizable(false);
             if let Some(max_h) = self.max_height {
-                builder = builder.max_scroll_height(max_h).min_scrolled_height(0.0).auto_shrink([false, true]);
+                builder = builder.max_scroll_height(max_h).min_scrolled_height(if self.scrolled { max_h } else { 0.0 }).auto_shrink([false, true]);
             }
             for &width in &effective {
                 builder = builder.column(Width::exact(width).clip(true).resizable(false));

@@ -361,6 +361,9 @@ pub fn put_profile(prj: &mut Project, mut profile: ExportProfile) -> Result<(), 
     if profile.exporter.trim().is_empty() {
         return Err(openecraft_i18n::tr("An export profile needs an export").to_string());
     }
+    if profile.options.contains_key("password") {
+        return Err(openecraft_i18n::tr("An export profile cannot keep a password: everyone who opens the project could read it").to_string());
+    }
     if let Some(c) = &profile.charset {
         if !c.extra.contains(c.replacement) {
             return Err(openecraft_i18n::tr_fmt!("The replacement {} must be one of the accepted characters", c.replacement));

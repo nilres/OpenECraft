@@ -1462,6 +1462,13 @@ n'est pas indiqué reste, une valeur vide est retirée. `define_macro_box`, `mak
 boîte est obsolète quand sa macro a une autre `version`, si les deux en ont une. `update_macro` indique dans `data_replaced` ce qui avait
 été saisi dans les boîtes (`macro_box` avec les valeurs d'avant) et qui est maintenant celui de la macro.
 
+`set_macro_update_scheme` garde un schéma des boîtes de macro qu'une mise à jour prend (`macros`, `pages` : listes de noms avec `*` et `?`,
+vides : tout ; `new_version` : seulement les macros qui indiquent une autre version que la boîte), un élément de bibliothèque du type
+`macro_update_scheme` ; `list_macro_update_schemes` les liste avec `boxes`, le nombre de boîtes auxquelles leurs noms correspondent, et
+`unmatched`, les noms que rien n'a dans le projet. `update_macro` avec `scheme` ne met à jour que celles de ses boîtes que le schéma
+prend. Le projet garde une seule macro à paramètres par nom : si le schéma ne prend que certaines de ses boîtes, aucune n'est mise à jour
+et `refused` le dit.
+
 `define_macro` prend aussi `components`, les macros qu'une macro contient, dans un tableau
 `items` avec `key`, `macro`, `count`, `enable`, `values` et `structure` ; `macro` doit alors
 être la bibliothèque avec leurs macros, sauf si le projet les garde. `show_component_tree`
@@ -1898,7 +1905,7 @@ La commande `field_edit_segment` (plugin `field` ; `segment` et, en option, `a`,
 du projet (articles, symboles, cartouches, cadres, macros, schémas de rapports et les autres
 types qu'un dossier de projet écrit comme fichiers de `library/`), chacun avec `standard`
 (`general`, ou la norme du projet qui le contient), `kind`, `key`,
-`id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `workflow_bundle` ; un autre
+`id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `workflow_bundle`, `macro_update_scheme` ; un autre
 nom est une erreur qui les énumère.
 
 `pin_library_revision` (`kind`, `key` ; `unpin` le retire) épingle un élément de bibliothèque à
