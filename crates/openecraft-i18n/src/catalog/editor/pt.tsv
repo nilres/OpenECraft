@@ -3136,6 +3136,7 @@ Settings scheme (JSON)	Esquema de configurações (JSON)
 Settings taken over: {}	Configurações adotadas: {}
 Settings, then a section of lines for every step of a program. The names in braces are replaced; in capitals the text is too.	Configurações e depois uma seção de linhas para cada passo de um programa. Os nomes entre chaves são substituídos; em maiúsculas, o texto também fica assim.
 Settings…	Configurações…
+Several are called {}: give each a name of its own first	Vários se chamam {}: dê primeiro a cada um um nome próprio
 Several pages marked in the page list become one macro	Várias páginas marcadas na lista de páginas tornam-se uma única macro
 Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Há várias janelas sob o ponteiro: clique naquela em que os objetos devem ser soltos e arraste-os novamente.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Há várias janelas sob o ponteiro: clique naquela em que a página deve ser solta e arraste a página novamente.
@@ -3481,6 +3482,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows, macOS) or for this session only; never in the settings or the project.	O assistente usa o serviço de IA que você conectar, com sua própria chave. As chaves ficam no armazenamento de credenciais do sistema (Windows, macOS) ou apenas nesta sessão; nunca nas configurações ou no projeto.
 The assistant wants to change the project: {}	O assistente quer alterar o projeto: {}
 The band of 500 mm around the task area, as far as it lies in the room	A faixa de 500 mm ao redor da área de tarefa, na medida em que fica na sala
+The body of {} follows from its system and size: choose the part of a maker, or change them in the panel layout	O corpo de {} resulta do sistema e do tamanho: escolha a peça de um fabricante ou altere-os no layout do painel
 The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	O navegador não consegue mais salvar o projeto e não há nova tentativa: as alterações estão apenas na memória desta página. Mantenha-a aberta e use Salvar, que baixa o projeto como arquivo.
 The browser keeps no settings file: the environment keeps the program default.	O navegador não guarda arquivo de configurações: o ambiente mantém o padrão do programa.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	O navegador não guarda arquivo de configurações: o nome e os projetos recentes mantêm o padrão do programa; o número de etapas de desfazer vem do projeto ou do padrão do programa.
@@ -3809,6 +3811,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Esta página
 This page contains schematic content which is not evaluated on non-schematic pages.	Esta página contém conteúdo de esquema elétrico que não é avaliado em páginas que não são de esquema elétrico.
 This page in the simulated state (SVG)	Esta página no estado simulado (SVG)
+This place is no longer in the project	Este local não está mais no projeto
 This plugin is not started before you allow it. What it says about itself is not proven.	Este plug-in não é iniciado antes que você permita. O que ele diz sobre si mesmo não está comprovado.
 This project folder looks like a copy of {}. Give it a new project ID?	Esta pasta de projeto parece uma cópia de {}. Dar a ela um novo ID de projeto?
 This project has changed since the check	Este projeto mudou desde a verificação

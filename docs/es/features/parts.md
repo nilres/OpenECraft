@@ -397,10 +397,15 @@ informe, sin agrupar o por fabricante, grupo de productos, estructura o ubicaci�
 dispositivos. Un clic en el título de una columna la ordena. Un clic en un número de artículo
 muestra sus dispositivos debajo de la lista: allí se cambia la cantidad, se reemplaza el
 artículo y un clic en el identificador lleva al dispositivo en su página o en la disposición
-del armario. Los cables, las envolventes y el material de cableado y de marcado se nombran allí
-sin cantidad propia que editar; un cable por metros sin longitud cuenta como `?`. Los números
-de artículo que solo difieren en mayúsculas o espacios se nombran entre sí. Comando:
-`list_bill_of_materials`.
+del armario. Las envolventes, los planos de montaje, los accesorios, los carriles, las canaletas
+y los embarrados de la disposición del armario y los cables que necesitan el artículo también
+tienen filas allí: un clic lleva al lugar y el artículo se reemplaza allí. Su cantidad se deriva
+del proyecto y no se edita; al señalarla se ve de qué. Los artículos que se derivan del sistema y
+del tamaño de una envolvente, como los paneles laterales, se cambian en la envolvente. Los mazos y
+el material de cableado y de marcado solo se nombran; un cable por metros sin longitud cuenta como
+`?`. Los números de artículo que solo difieren en mayúsculas o espacios se nombran entre sí.
+Comandos: `list_bill_of_materials` y, para los lugares, `set_panel_item`, `set_enclosure`,
+`set_mounting_plane` y `apply_cable_part`.
 
 *Agrupar por* en ese panel convierte la lista en un árbol: elija fabricante, grupo de productos,
 estructura o ubicación, añada niveles con *Luego por…* (ubicación, luego fabricante) o tome con
@@ -433,7 +438,9 @@ en `editable` las cuenta el programa, como cables, armarios y cableado. Exportac
 *Artículos sin dispositivo* en ese panel muestra, en lugar de la lista de materiales, los
 artículos del proyecto que no usa ningún dispositivo, cable, mazo ni dispositivo planificado ni
 nada en la disposición del armario. Arrastrado por su número a una página de esquema, un artículo
-se convierte allí en un dispositivo. Comandos: `list_parts_without_device`, `place_part`.
+se convierte allí en un dispositivo. El menú de un artículo (clic derecho) lo muestra en la gestión
+de artículos o lo quita del proyecto. Comandos: `list_parts_without_device`, `place_part`,
+`delete_project_part`.
 
 **Artículos supervisados** (pestaña *Dispositivos*, un panel): los artículos que el proyecto debe usar, introducidos antes
 o durante el dibujo del esquema, cada uno con la cantidad permitida, la parte de la instalación y una descripción. Un
