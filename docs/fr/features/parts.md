@@ -333,7 +333,8 @@ pièce.
   base de données, supprimer les articles du projet inutilisés.
 - Boîte de dialogue **Sélection d'article** avec *sélection d'appareil* (seulement les
   articles qui fournissent la fonction principale de l'appareil) ; plusieurs articles par
-  appareil avec quantité (contacteur + bloc auxiliaire).
+  appareil avec quantité (contacteur + bloc auxiliaire). *Comparer les articles* met côte à
+  côte les articles cochés dans son arbre ; celui qui y est choisi va à l'appareil.
 - **Remplacer un article :** *Sélection d'article…* dans le menu contextuel d'un appareil
   remplace son article principal, *Remplacer l'article…* à côté d'un article dans
   l'onglet Articles des propriétés cet article ; une liste dans la boîte de dialogue

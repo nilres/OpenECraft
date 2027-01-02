@@ -288,7 +288,8 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
 - **Project parts**: parts are copied into the project when assigned; synchronize
   project ← database, transfer project → database, remove unused project parts.
 - **Part selection** dialog with *device selection* (only parts providing the device's
-  main function); several parts per device with quantity (contactor + aux block).
+  main function); several parts per device with quantity (contactor + aux block). *Compare parts*
+  sets the parts checked in its tree side by side; the one chosen there goes to the device.
 - **Replacing a part:** *Part selection…* in the context menu of a device replaces its
   main part, *Replace part…* beside a part in the Parts tab of the properties that part;
   a list in the dialog switches between replacing a part and adding one. The new part

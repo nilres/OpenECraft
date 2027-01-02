@@ -220,6 +220,8 @@ pub struct PartsUi {
     sel_filter: PartFilter,
     sel_matching: bool,
     sel_part: Option<String>,
+    /// The parts checked in the part selection, to compare them.
+    candidates: bulk::Candidates,
     /// The accessories chosen with the part of `sel_accessories.0`.
     sel_accessories: (Option<String>, std::collections::BTreeSet<String>),
     /// Connection to the global parts server.
@@ -264,6 +266,7 @@ impl Default for PartsUi {
             sel_filter: PartFilter::default(),
             sel_matching: true,
             sel_part: None,
+            candidates: Default::default(),
             sel_accessories: Default::default(),
             server: ServerClient::default(),
             show_server: false,
@@ -476,20 +479,23 @@ impl PartsUi {
 
     /// Opens the part selection dialog for a device, to add a part to it.
     pub fn select_for(&mut self, tag: &str) {
-        self.select = Some(SelectRequest { tag: tag.to_string(), terminals: None, replace: None });
-        self.sel_part = None;
+        self.open_selector(SelectRequest { tag: tag.to_string(), terminals: None, replace: None });
     }
 
     /// Opens the part selection dialog for a device, to replace its part `old`.
     pub fn replace_for(&mut self, tag: &str, old: &str) {
-        self.select = Some(SelectRequest { tag: tag.to_string(), terminals: None, replace: Some(old.to_string()) });
-        self.sel_part = None;
+        self.open_selector(SelectRequest { tag: tag.to_string(), terminals: None, replace: Some(old.to_string()) });
     }
 
     /// Opens the part selection dialog for terminals of the strip `tag`.
     pub fn terminals_for(&mut self, tag: &str, terminals: TerminalScope) {
-        self.select = Some(SelectRequest { tag: tag.to_string(), terminals: Some(terminals), replace: None });
+        self.open_selector(SelectRequest { tag: tag.to_string(), terminals: Some(terminals), replace: None });
+    }
+
+    fn open_selector(&mut self, request: SelectRequest) {
+        self.select = Some(request);
         self.sel_part = None;
+        self.candidates = Default::default();
     }
 
     /// The terminals the open part selection is for.
@@ -968,6 +974,8 @@ impl PartsUi {
                             .response
                             .on_hover_text(tr("Whether the chosen part is added to the device or replaces one of its parts"));
                     }
+                    ui.separator();
+                    self.candidates.button(ui);
                 });
             });
             egui::Panel::bottom("sel_buttons").show(ui, |ui| {
@@ -998,12 +1006,17 @@ impl PartsUi {
                     ui.allocate_ui_with_layout(vec2(300.0, h), egui::Layout::top_down(egui::Align::Min), |ui| {
                         pe::part_filter(ui, "sel", &shown, &mut self.sel_filter);
                         egui::ScrollArea::vertical().id_salt("seltree").auto_shrink([false, false]).show(ui, |ui| {
-                            if let Some(n) = pe::part_tree(ui, "sel", &shown, &self.sel_filter, &categories(), &mut self.sel_part) {
+                            let checked = Some(&mut self.candidates.checked);
+                            if let Some(n) = pe::part_tree_checked(ui, "sel", &shown, &self.sel_filter, &categories(), &mut self.sel_part, false, checked, &pe::PartMarks::new()) {
                                 chosen = Some(n);
                             }
                         });
                     });
                     ui.separator();
+                    if self.candidates.shown {
+                        ui.vertical(|ui| self.candidates.show(ui, db, prj, &mut self.sel_part));
+                        return;
+                    }
                     egui::ScrollArea::vertical().id_salt("selpart").show(ui, |ui| {
                         match self.sel_part.as_ref().and_then(|n| all.iter().copied().find(|p| &p.number == n)) {
                             Some(p) => {

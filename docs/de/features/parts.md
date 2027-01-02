@@ -323,7 +323,8 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
   Projektartikel entfernen.
 - Dialog **Artikelauswahl** mit *Gerätewahl* (nur Artikel, die die Hauptfunktion des
   Betriebsmittels bereitstellen); mehrere Artikel je Betriebsmittel mit Menge (Schütz +
-  Hilfsschalterblock).
+  Hilfsschalterblock). *Artikel vergleichen* stellt die in seinem Baum angehakten Artikel
+  nebeneinander; der dort gewählte geht an das Betriebsmittel.
 - **Artikel ersetzen:** *Artikelauswahl…* im Kontextmenü eines Betriebsmittels ersetzt
   seinen Hauptartikel, *Artikel ersetzen…* neben einem Artikel im Register Artikel der
   Eigenschaften diesen Artikel; eine Liste im Dialog wechselt zwischen Ersetzen und

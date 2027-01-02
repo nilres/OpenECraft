@@ -1,5 +1,5 @@
 //! What the parts management does with the checked parts beside deleting them (roadmap F13.5): the data of the selected
-//! part put on them, and a comparison of them.
+//! part put on them, and a comparison of them. The part selection of a device compares its candidates the same way.
 
 use super::{listed, PartsAction, PartsUi, Source};
 use openecraft_core::model::Project;
@@ -36,6 +36,49 @@ fn whole(source: Source, db: &PartsDb, prj: &Project, number: &str) -> Option<Pa
     }
 }
 
+/// The button that sets the `checked` parts side by side. Returns whether it was clicked.
+fn compare_button(ui: &mut egui::Ui, checked: usize) -> bool {
+    ui.add_enabled_ui((2..=MOST).contains(&checked), |ui| icons::text_button(ui, Icon::Compare, tr("Compare parts"))).inner
+        .on_hover_text(tr("Sets the checked parts side by side"))
+        .on_disabled_hover_text(tr("Check 2 to 10 parts"))
+        .clicked()
+}
+
+/// The parts checked in the part selection of a device, side by side to choose one of them.
+#[derive(Default)]
+pub(super) struct Candidates {
+    pub checked: BTreeSet<String>,
+    pub shown: bool,
+    differences: bool,
+}
+
+impl Candidates {
+    pub fn button(&mut self, ui: &mut egui::Ui) {
+        if compare_button(ui, self.checked.len()) {
+            self.shown = !self.shown;
+        }
+        self.shown &= (2..=MOST).contains(&self.checked.len());
+    }
+
+    /// The comparison; a click on a part above it marks the part as `chosen`.
+    pub fn show(&mut self, ui: &mut egui::Ui, db: &PartsDb, prj: &Project, chosen: &mut Option<String>) {
+        let found: Vec<Part> = self.checked.iter().filter_map(|n| whole(Source::Database, db, prj, n).or_else(|| whole(Source::Project, db, prj, n))).collect();
+        ui.horizontal_wrapped(|ui| {
+            ui.label(tr("Choose"));
+            for p in &found {
+                if ui.selectable_label(chosen.as_ref() == Some(&p.number), &p.number).on_hover_text(&p.description).clicked() {
+                    *chosen = Some(p.number.clone());
+                }
+            }
+        });
+        let height = (ui.available_height() - 2.0 * ui.spacing().interact_size.y).max(80.0);
+        part_areas::comparison(ui, "candidates_compared", &found.iter().collect::<Vec<_>>(), &mut self.differences, height);
+        if ui.button(tr("Close")).clicked() {
+            self.shown = false;
+        }
+    }
+}
+
 impl PartsUi {
     /// The part whose data can be put on the checked ones.
     fn paste_source<'a>(&'a self, db: &PartsDb, prj: &Project) -> Option<&'a str> {
@@ -56,11 +99,7 @@ impl PartsUi {
         {
             toggled = Some(Shown::Paste);
         }
-        if ui.add_enabled_ui(can_compare, |ui| icons::text_button(ui, Icon::Compare, tr("Compare parts"))).inner
-            .on_hover_text(tr("Sets the checked parts side by side"))
-            .on_disabled_hover_text(tr("Check 2 to 10 parts"))
-            .clicked()
-        {
+        if compare_button(ui, self.checked_parts.len()) {
             toggled = Some(Shown::Compare);
         }
         if let Some(shown) = toggled {
