@@ -1809,8 +1809,8 @@ Project revision	Revisão do projeto
 Project symbols	Símbolos do projeto
 Proof test interval	Intervalo de teste de prova
 Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Propriedades de um dispositivo na sua página pela sua ordem, separadas por ;, por nome ou chave da propriedade, cada uma com nome próprio depois de =, p. ex. device.description=Uso (predefinição: as definidas no dispositivo)
-Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Propriedades de cada artigo na página de um dispositivo (como device_properties), p. ex. part.manufacturer; part.price (predefinição: os dados técnicos, sem preços nem fornecedores)
 Properties of an IFC file (.ifc)	Propriedades de um arquivo IFC (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Propriedades de cada artigo na página de um dispositivo (como device_properties), p. ex. part.manufacturer; part.price (predefinição: os dados técnicos, sem preços nem fornecedores)
 Prospective short-circuit current	Corrente de curto-circuito presumida
 Protection against electric shock: the measures and their components	Proteção contra choque elétrico: as medidas e seus componentes
 Protection class	Classe de proteção
@@ -2505,8 +2505,8 @@ The project does not open: {}	O projeto não abre: {}
 The project file {} is missing	O arquivo de projeto {} está faltando
 The project folder holds a backup of {}: {}	A pasta do projeto contém um backup de {}: {}
 The project folder is too large for the daily backup (more than {} MB)	A pasta do projeto é grande demais para o backup diário (mais de {} MB)
-The project has no linked files collected in it	O projeto não tem arquivos vinculados coletados
 The project has no device of this tag	O projeto não tem nenhum dispositivo com esta identificação
+The project has no linked files collected in it	O projeto não tem arquivos vinculados coletados
 The project has no panel layout	O projeto não tem layout do painel
 The project has no report blocks	O projeto não tem blocos de relatório
 The project has several enclosures: name one	O projeto tem vários gabinetes: indique um

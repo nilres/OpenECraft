@@ -1803,8 +1803,8 @@ Project revision	Ревізія проєкту
 Project symbols	Символи проєкту
 Proof test interval	Інтервал контрольних випробувань
 Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Властивості пристрою на його сторінці за порядком, через ;, за назвою або ключем властивості, кожна зі своєю назвою після =, напр. device.description=Призначення (типово: задані для пристрою)
-Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Властивості кожного виробу на сторінці пристрою (як device_properties), напр. part.manufacturer; part.price (типово: технічні дані, без цін і постачальників)
 Properties of an IFC file (.ifc)	Властивості файлу IFC (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Властивості кожного виробу на сторінці пристрою (як device_properties), напр. part.manufacturer; part.price (типово: технічні дані, без цін і постачальників)
 Prospective short-circuit current	Очікуваний струм короткого замикання
 Protection against electric shock: the measures and their components	Захист від ураження електричним струмом: заходи та їх елементи
 Protection class	Клас захисту
@@ -2496,8 +2496,8 @@ The project does not open: {}	Проєкт не відкривається: {}
 The project file {} is missing	Файл проєкту {} відсутній
 The project folder holds a backup of {}: {}	У теці проєкту є резервна копія від {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Тека проєкту завелика для щоденної резервної копії (понад {} МБ)
-The project has no linked files collected in it	У проєкті немає зібраних пов'язаних файлів
 The project has no device of this tag	У проєкті немає пристрою з цим позначенням
+The project has no linked files collected in it	У проєкті немає зібраних пов'язаних файлів
 The project has no panel layout	Проєкт не має компонування шафи
 The project has no report blocks	У проєкті немає блоків звітів
 The project has several enclosures: name one	У проєкті кілька корпусів: вкажіть один

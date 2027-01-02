@@ -1808,8 +1808,8 @@ Project revision	Projektrevision
 Project symbols	Projektsymboler
 Proof test interval	Prøvningsinterval
 Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Egenskaber for et apparat på dets side i rækkefølge, adskilt af ;, efter navn eller egenskabsnøgle, hver med eget navn efter =, f.eks. device.description=Formål (standard: dem, der er angivet for apparatet)
-Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Egenskaber for hver artikel på et apparats side (som device_properties), f.eks. part.manufacturer; part.price (standard: de tekniske data, uden priser og leverandører)
 Properties of an IFC file (.ifc)	Egenskaber i en IFC-fil (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Egenskaber for hver artikel på et apparats side (som device_properties), f.eks. part.manufacturer; part.price (standard: de tekniske data, uden priser og leverandører)
 Prospective short-circuit current	Prospektiv kortslutningsstrøm
 Protection against electric shock: the measures and their components	Beskyttelse mod elektrisk stød: foranstaltningerne og deres dele
 Protection class	Beskyttelsesklasse
@@ -2501,8 +2501,8 @@ The project does not open: {}	Projektet kan ikke åbnes: {}
 The project file {} is missing	Projektfilen {} mangler
 The project folder holds a backup of {}: {}	Projektmappen indeholder en sikkerhedskopi fra {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Projektmappen er for stor til den daglige sikkerhedskopi (mere end {} MB)
-The project has no linked files collected in it	Projektet har ingen indsamlede linkede filer
 The project has no device of this tag	Projektet har ingen enhed med denne betegnelse
+The project has no linked files collected in it	Projektet har ingen indsamlede linkede filer
 The project has no panel layout	Projektet har intet tavlelayout
 The project has no report blocks	Projektet har ingen rapportblokke
 The project has several enclosures: name one	Projektet har flere kapslinger: angiv en

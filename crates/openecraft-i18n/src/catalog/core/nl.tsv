@@ -1810,8 +1810,8 @@ Project revision	Projectrevisie
 Project symbols	Projectsymbolen
 Proof test interval	Interval proeftest
 Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Eigenschappen van een apparaat op zijn pagina in hun volgorde, gescheiden door ;, op naam of eigenschapssleutel, elk met een eigen naam na =, bijv. device.description=Doel (standaard: die bij het apparaat zijn ingesteld)
-Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Eigenschappen van elk artikel op de pagina van een apparaat (zoals device_properties), bijv. part.manufacturer; part.price (standaard: de technische gegevens, zonder prijzen en leveranciers)
 Properties of an IFC file (.ifc)	Eigenschappen van een IFC-bestand (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Eigenschappen van elk artikel op de pagina van een apparaat (zoals device_properties), bijv. part.manufacturer; part.price (standaard: de technische gegevens, zonder prijzen en leveranciers)
 Prospective short-circuit current	Prospectieve kortsluitstroom
 Protection against electric shock: the measures and their components	Bescherming tegen elektrische schok: de maatregelen en hun onderdelen
 Protection class	Beschermingsklasse
@@ -2506,8 +2506,8 @@ The project does not open: {}	Het project gaat niet open: {}
 The project file {} is missing	Het projectbestand {} ontbreekt
 The project folder holds a backup of {}: {}	De projectmap bevat een back-up van {}: {}
 The project folder is too large for the daily backup (more than {} MB)	De projectmap is te groot voor de dagelijkse back-up (meer dan {} MB)
-The project has no linked files collected in it	In het project zijn geen gekoppelde bestanden verzameld
 The project has no device of this tag	Het project heeft geen apparaat met deze code
+The project has no linked files collected in it	In het project zijn geen gekoppelde bestanden verzameld
 The project has no panel layout	Het project heeft geen kastlay-out
 The project has no report blocks	Het project heeft geen rapportblokken
 The project has several enclosures: name one	Het project heeft meerdere behuizingen: noem er een

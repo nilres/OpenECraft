@@ -1804,8 +1804,8 @@ Project revision	Ревизия проекта
 Project symbols	Символы проекта
 Proof test interval	Интервал контрольных испытаний
 Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Свойства устройства на его странице по порядку, через ;, по имени или ключу свойства, каждое со своим именем после =, напр. device.description=Назначение (по умолчанию: заданные у устройства)
-Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Свойства каждого изделия на странице устройства (как device_properties), напр. part.manufacturer; part.price (по умолчанию: технические данные, без цен и поставщиков)
 Properties of an IFC file (.ifc)	Свойства файла IFC (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Свойства каждого изделия на странице устройства (как device_properties), напр. part.manufacturer; part.price (по умолчанию: технические данные, без цен и поставщиков)
 Prospective short-circuit current	Ожидаемый ток короткого замыкания
 Protection against electric shock: the measures and their components	Защита от поражения электрическим током: меры и их элементы
 Protection class	Класс защиты
@@ -2497,8 +2497,8 @@ The project does not open: {}	Проект не открывается: {}
 The project file {} is missing	Файл проекта {} отсутствует
 The project folder holds a backup of {}: {}	В папке проекта есть резервная копия от {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Папка проекта слишком велика для ежедневной резервной копии (более {} МБ)
-The project has no linked files collected in it	В проекте нет собранных связанных файлов
 The project has no device of this tag	В проекте нет устройства с этим обозначением
+The project has no linked files collected in it	В проекте нет собранных связанных файлов
 The project has no panel layout	В проекте нет компоновки шкафа
 The project has no report blocks	В проекте нет блоков отчётов
 The project has several enclosures: name one	В проекте несколько корпусов: укажите один

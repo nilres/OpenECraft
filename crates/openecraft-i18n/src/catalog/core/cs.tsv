@@ -1807,8 +1807,8 @@ Project revision	Revize projektu
 Project symbols	Symboly projektu
 Proof test interval	Interval kontrolních zkoušek
 Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Vlastnosti přístroje na jeho stránce v pořadí, oddělené ;, podle názvu nebo klíče vlastnosti, každá s vlastním názvem za =, např. device.description=Účel (výchozí: nastavené u přístroje)
-Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Vlastnosti každého artiklu na stránce přístroje (jako device_properties), např. part.manufacturer; part.price (výchozí: technické údaje, bez cen a dodavatelů)
 Properties of an IFC file (.ifc)	Vlastnosti souboru IFC (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Vlastnosti každého artiklu na stránce přístroje (jako device_properties), např. part.manufacturer; part.price (výchozí: technické údaje, bez cen a dodavatelů)
 Prospective short-circuit current	Předpokládaný zkratový proud
 Protection against electric shock: the measures and their components	Ochrana před úrazem elektrickým proudem: opatření a jejich části
 Protection class	Třída ochrany
@@ -2500,8 +2500,8 @@ The project does not open: {}	Projekt nelze otevřít: {}
 The project file {} is missing	Soubor projektu {} chybí
 The project folder holds a backup of {}: {}	Složka projektu obsahuje zálohu z {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Složka projektu je pro denní zálohu příliš velká (více než {} MB)
-The project has no linked files collected in it	V projektu nejsou shromážděny žádné propojené soubory
 The project has no device of this tag	Projekt nemá přístroj s tímto označením
+The project has no linked files collected in it	V projektu nejsou shromážděny žádné propojené soubory
 The project has no panel layout	Projekt nemá rozvržení rozváděče
 The project has no report blocks	Projekt nemá žádné bloky výkazů
 The project has several enclosures: name one	Projekt má několik skříní: uveďte jednu

@@ -1811,8 +1811,8 @@ Project revision	Proje revizyonu
 Project symbols	Proje sembolleri
 Proof test interval	Periyodik test aralığı
 Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Bir cihazın sayfasındaki özellikleri sırasıyla, ; ile ayrılmış, ad veya özellik anahtarıyla, her biri = sonrasında kendi adıyla, örn. device.description=Amaç (varsayılan: cihazda ayarlananlar)
-Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Bir cihazın sayfasındaki her parçanın özellikleri (device_properties gibi), örn. part.manufacturer; part.price (varsayılan: teknik veriler, fiyatlar ve tedarikçiler olmadan)
 Properties of an IFC file (.ifc)	Bir IFC dosyasının özellikleri (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Bir cihazın sayfasındaki her parçanın özellikleri (device_properties gibi), örn. part.manufacturer; part.price (varsayılan: teknik veriler, fiyatlar ve tedarikçiler olmadan)
 Prospective short-circuit current	Beklenen kısa devre akımı
 Protection against electric shock: the measures and their components	Elektrik çarpmasına karşı koruma: önlemler ve bileşenleri
 Protection class	Koruma sınıfı
@@ -2507,8 +2507,8 @@ The project does not open: {}	Proje açılmıyor: {}
 The project file {} is missing	Proje dosyası {} eksik
 The project folder holds a backup of {}: {}	Proje klasöründe {} tarihli bir yedek var: {}
 The project folder is too large for the daily backup (more than {} MB)	Proje klasörü günlük yedek için çok büyük ({} MB üzerinde)
-The project has no linked files collected in it	Projede toplanmış bağlantılı dosya yok
 The project has no device of this tag	Projede bu etikete sahip cihaz yok
+The project has no linked files collected in it	Projede toplanmış bağlantılı dosya yok
 The project has no panel layout	Projede pano yerleşimi yok
 The project has no report blocks	Projede rapor bloğu yok
 The project has several enclosures: name one	Projede birden fazla pano var: birini belirtin

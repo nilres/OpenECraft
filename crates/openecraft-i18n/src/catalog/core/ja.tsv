@@ -1735,8 +1735,8 @@ Project revision	プロジェクトリビジョン
 Project symbols	プロジェクトシンボル
 Proof test interval	プルーフテスト間隔
 Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	機器のページに示すプロパティ。順序どおりに ; で区切り、名前またはプロパティキーで指定、= の後に独自の名前、例: device.description=用途（既定: 機器に設定されたもの）
-Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	機器のページに示す各部品のプロパティ（device_properties と同様）、例: part.manufacturer; part.price（既定: 技術データ、価格と仕入先は除く）
 Properties of an IFC file (.ifc)	IFC ファイルのプロパティ (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	機器のページに示す各部品のプロパティ（device_properties と同様）、例: part.manufacturer; part.price（既定: 技術データ、価格と仕入先は除く）
 Prospective short-circuit current	推定短絡電流
 Protection against electric shock: the measures and their components	感電保護：保護方式とその構成要素
 Protection class	保護クラス
@@ -2399,8 +2399,8 @@ The project does not have the macro {}: its macro library is needed to change th
 The project does not open: {}	プロジェクトを開けません: {}
 The project folder holds a backup of {}: {}	プロジェクト フォルダーに {} のバックアップがあります: {}
 The project folder is too large for the daily backup (more than {} MB)	プロジェクトフォルダーが大きすぎるため、日次バックアップを作成できません（{} MB を超えています）
-The project has no linked files collected in it	プロジェクトに取り込まれたリンク先ファイルがありません
 The project has no device of this tag	プロジェクトにこの記号の機器はありません
+The project has no linked files collected in it	プロジェクトに取り込まれたリンク先ファイルがありません
 The project has no panel layout	プロジェクトに盤レイアウトがありません
 The project has no report blocks	プロジェクトにレポートブロックがありません
 The project has several enclosures: name one	プロジェクトに複数のエンクロージャーがあります: 1 つを指定してください

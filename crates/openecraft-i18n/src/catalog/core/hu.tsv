@@ -1803,8 +1803,8 @@ Project revision	Projektrevízió
 Project symbols	Projektszimbólumok
 Proof test interval	Ellenőrző vizsgálat időköze
 Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Egy eszköz tulajdonságai az oldalán sorrendben, ; jellel elválasztva, név vagy tulajdonságkulcs szerint, mindegyik saját névvel az = után, pl. device.description=Cél (alapértelmezés: az eszköznél megadottak)
-Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Minden cikk tulajdonságai egy eszköz oldalán (mint a device_properties), pl. part.manufacturer; part.price (alapértelmezés: a műszaki adatok, árak és szállítók nélkül)
 Properties of an IFC file (.ifc)	IFC-fájl tulajdonságai (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Minden cikk tulajdonságai egy eszköz oldalán (mint a device_properties), pl. part.manufacturer; part.price (alapértelmezés: a műszaki adatok, árak és szállítók nélkül)
 Prospective short-circuit current	Várható zárlati áram
 Protection against electric shock: the measures and their components	Áramütés elleni védelem: az intézkedések és elemeik
 Protection class	Érintésvédelmi osztály
@@ -2496,8 +2496,8 @@ The project does not open: {}	A projekt nem nyitható meg: {}
 The project file {} is missing	A(z) {} projektfájl hiányzik
 The project folder holds a backup of {}: {}	A projektmappában van egy {} napi biztonsági mentés: {}
 The project folder is too large for the daily backup (more than {} MB)	A projektmappa túl nagy a napi biztonsági mentéshez (több mint {} MB)
-The project has no linked files collected in it	A projektben nincsenek összegyűjtött hivatkozott fájlok
 The project has no device of this tag	A projektben nincs ilyen jelölésű eszköz
+The project has no linked files collected in it	A projektben nincsenek összegyűjtött hivatkozott fájlok
 The project has no panel layout	A projektnek nincs szekrényelrendezése
 The project has no report blocks	A projektnek nincsenek kimutatásblokkjai
 The project has several enclosures: name one	A projektben több szekrény van: nevezzen meg egyet
