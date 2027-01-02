@@ -156,6 +156,7 @@ An option cannot hide all pages	En option kan ikke skjule alle sider
 An outline has 3 to {} corners, not {}	Et omrids har 3 til {} hjørner, ikke {}
 Analog input module	Analogt indgangsmodul
 Analog output module	Analogt udgangsmodul
+Analysed: its symbols and wires give devices, connections and reports	Analyseres: dens symboler og ledninger giver apparater, forbindelser og rapporter
 Analysis	Analyse
 Another program changed library items of the master library during the send: the contents before that are in {}	Et andet program ændrede elementer i masterbiblioteket under afsendelsen: indholdet før det er i {}
 Another program is writing the project folder {} and does not finish: nothing was written. Try again	Et andet program skriver projektmappen {} og bliver ikke færdigt: intet blev skrevet. Prøv igen
@@ -430,6 +431,7 @@ Connection {} is drawn: its planned definition point on page {} is not read	Forb
 Connections of the conductors	Ledernes forbindelser
 Connector pin-outs and flat cables	Stikforbindelsers benforbindelse og fladkabler
 Connector pin-outs: mating faces and pin tables (SVG)	Stikforbindelsers benforbindelse: stiksider og bentabeller (SVG)
+Connects automatically: the connections are made from the drawing	Forbinder automatisk: forbindelserne dannes ud fra tegningen
 Contact material	Kontaktmateriale
 Contactor (single-line)	Kontaktor (enstreget)
 Contactor at least (AC-3)	Kontaktor mindst (AC-3)
@@ -647,6 +649,7 @@ Downward shift of the connection point designations	Forskydning af tilslutningsb
 Downwards	Nedad
 Drag chain	Slæbekæde
 Drawing number	Tegningsnummer
+Drawing only: takes no functions	Kun tegning: tager ingen funktioner
 Drawn	Tegnet
 Drill	Bor
 Drilling	Boring
@@ -1239,6 +1242,7 @@ Macro {}: the project no longer has the macro this box was placed from. Update t
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektet har ikke længere den makro, denne boks blev placeret fra. En opdatering af boksen tegner i stedet den fra standarden {}
 Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Makro {}: opdateringsskemaet tager kun nogle af dens bokse, og projektet beholder én makro pr. navn. Opdater alle dens bokse
 Macros {} and {} have the same item number {}	Makroerne {} og {} har samme elementnummer {}
+Made from a report	Dannet ud fra en rapport
 Magnetic sensor	Magnetsensor
 Magnetic trip current	Magnetisk udløsestrøm
 Main bonding	Hovedudligning
@@ -1502,6 +1506,7 @@ Not a valid property library: {}	Ikke et gyldigt egenskabsbibliotek: {}
 Not a wire colour code: {} (one to six letters, e.g. LBU)	Ikke en ledningsfarvekode: {} (et til seks bogstaver, f.eks. LBU)
 Not actuated	Ikke aktiveret
 Not an Excel workbook (.xlsx)	Ikke en Excel-projektmappe (.xlsx)
+Not analysed: its symbols and wires give no connections	Analyseres ikke: dens symboler og ledninger giver ingen forbindelser
 Not connected	Ikke tilsluttet
 Not found	Ikke fundet
 Not grouped	Ikke grupperet
@@ -1690,7 +1695,9 @@ Page property of the property database (by key)	Sideegenskab i egenskabsdatabase
 Page structure (=A1+CAB1)	Sidestruktur (=A1+CAB1)
 Page types	Sidetyper
 Page {} already exists	Siden {} findes allerede
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Side {} kan ikke tage sidetypen {}: den bygger ikke på typen for sidens art ({})
 Page {} has no single-line symbols	Side {} har ingen enstregede symboler
+Page {} holds functions, which a graphic page type does not take: {}	Side {} indeholder funktioner, som en grafisk sidetype ikke tager: {}
 Page {} is locked	Side {} er låst
 Page {} is no schematic, overview or graphics page: it takes no objects	Side {} er ikke en diagram-, oversigts- eller grafikside: den kan ikke modtage objekter
 Page {} is out in subproject {}: insert or discard the subproject first	Side {} er udtaget i delprojektet {}: indsæt eller kassér delprojektet først
@@ -2998,6 +3005,7 @@ auto: {} (cable {})	auto: {} (kabel {})
 auto: {} (connection class {})	auto: {} (forbindelsesklasse {})
 auto: {} (potential {})	auto: {} (potentiale {})
 auto: {} (project default)	auto: {} (projektstandard)
+automatic	automatisk
 back-up {}	backup {}
 bayed (open)	sammenbygget (åben)
 below	neden
@@ -3041,6 +3049,7 @@ in {}	i {}
 in-line	gennemgang
 incl.	inkl.
 instead of {}	i stedet for {}
+interactive	interaktiv
 intolerable	uudholdelig
 ip (kA)	ip (kA)
 is	er

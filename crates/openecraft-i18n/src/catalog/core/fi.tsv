@@ -306,6 +306,7 @@ An option cannot hide all pages	Vaihtoehto ei voi piilottaa kaikkia sivuja
 An outline has 3 to {} corners, not {}	Ääriviivassa on 3–{} kulmaa, ei {}
 Analog input module	Analogiatulomoduuli
 Analog output module	Analogialähtömoduuli
+Analysed: its symbols and wires give devices, connections and reports	Analysoidaan: symbolit ja johtimet tuottavat laitteita, yhteyksiä ja raportteja
 Analysis	Analyysi
 Another computer or user than the one of the session file answers as the host of the project: nothing is sent to it	Muu kuin istuntotiedoston tietokone tai käyttäjä vastaa projektin isäntänä: sille ei lähetetä mitään
 Another drawing of {} needs its connection points: the same designations in the same places	Toinen kohteen {} piirustus tarvitsee sen liitäntäpisteet: samat merkinnät samoissa paikoissa
@@ -700,6 +701,7 @@ Connection {} is drawn: its planned definition point on page {} is not read	Yhte
 Connections of the conductors	Johtimien liitokset
 Connector pin-outs and flat cables	Liittimien nastajärjestykset ja lattakaapelit
 Connector pin-outs: mating faces and pin tables (SVG)	Liittimien nastajärjestykset: liitinpinnat ja nastataulukot (SVG)
+Connects automatically: the connections are made from the drawing	Yhdistää automaattisesti: yhteydet muodostetaan piirustuksesta
 Contact material	Kosketinmateriaali
 Contactor (single-line)	Kontaktori (yksiviivakaavio)
 Contactor at least (AC-3)	Kontaktori vähintään (AC-3)
@@ -969,6 +971,7 @@ Downward shift of the connection point designations	Liitäntäpisteiden merkint�
 Downwards	Alaspäin
 Drag chain	Kaapelinvetoketju
 Drawing number	Piirustusnumero
+Drawing only: takes no functions	Vain piirustus: ei ota toimintoja
 Drawn	Piirretty
 Drill	Pora
 Drilling	Poraus
@@ -1728,6 +1731,7 @@ Macro {}: value {} of {}: {}	Makro {}: arvo {} parametrille {}: {}
 Macro {}: {}	Makro {}: {}
 Macro: name	Makro: nimi
 Macros {} and {} have the same item number {}	Makroilla {} ja {} on sama nimikenumero {}
+Made from a report	Muodostettu raportista
 Magnetic sensor	Magneettianturi
 Magnetic trip current	Magneettinen laukaisuvirta
 Main bonding	Suojapotentiaalintasaus
@@ -2086,6 +2090,7 @@ Not actuated	Ei aktivoitu
 Not an EPLAN project export (the root of the file is not of the type Project)	Ei ole EPLAN-projektivienti (tiedoston juurielementti ei ole tyyppiä Project)
 Not an Excel workbook (.xlsx)	Ei Excel-työkirja (.xlsx)
 Not an image	Ei ole kuva
+Not analysed: its symbols and wires give no connections	Ei analysoida: symbolit ja johtimet eivät tuota yhteyksiä
 Not bounds as min..max: {}	Ei ole rajat muodossa min..max: {}
 Not connected	Ei kytketty
 Not every conflict is decided	Kaikkia ristiriitoja ei ole ratkaistu
@@ -2350,12 +2355,14 @@ Page property of the property database (by key)	Ominaisuustietokannan sivuominai
 Page structure (=A1+CAB1)	Sivun rakenne (=A1+CAB1)
 Page types	Sivutyypit
 Page {} already exists	Sivu {} on jo olemassa
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Sivu {} ei voi ottaa sivutyyppiä {}: se ei perustu sivun lajin tyyppiin ({})
 Page {} does not name its rule: generate the pages first, or make it your own in its properties	Sivu {} ei nimeä sääntöään: luo sivut ensin tai ota se omaksi sen ominaisuuksissa
 Page {} has fixed content	Sivulla {} on kiinteä sisältö
 Page {} has no generated symbol or text {}	Sivulla {} ei ole luotua symbolia tai tekstiä {}
 Page {} has no single-line symbols	Sivulla {} ei ole yksinapaisia symboleita
 Page {} has two PDM document links, the older one by its name is kept apart	Sivulla {} on kaksi PDM-dokumenttilinkkiä, vanhempi nimen mukainen säilytetään erillään
 Page {} holds a value that is not a finite number ({}): correct it before the revision copies it	Sivu {} sisältää arvon, joka ei ole äärellinen luku ({}): korjaa se ennen kuin revisio kopioi sen
+Page {} holds functions, which a graphic page type does not take: {}	Sivulla {} on toimintoja, joita graafinen sivutyyppi ei ota: {}
 Page {} is a fixed page output from another project	Sivu {} on toisen projektin kiinteä tulostesivu
 Page {} is locked	Sivu {} on lukittu
 Page {} is no cover sheet	Sivu {} ei ole kansilehti
@@ -4387,6 +4394,7 @@ auto: {} (cable {})	auto: {} (kaapeli {})
 auto: {} (connection class {})	auto: {} (yhteysluokka {})
 auto: {} (potential {})	auto: {} (potentiaali {})
 auto: {} (project default)	auto: {} (projektin oletus)
+automatic	automaattinen
 back-up {}	varasuoja {}
 bayed (open)	rivitetty (avoin)
 beige	beige
@@ -4453,6 +4461,7 @@ input current of the part	osan tulovirta
 instead of {}	eikä {}
 insulation not stated, {} °C column used	eristystä ei ilmoitettu, käytetään saraketta {} °C
 insulation temperature of the wires missing (Electrical calculations, installation conditions)	johtimien eristyslämpötila puuttuu (Sähkölaskelmat, asennusolosuhteet)
+interactive	vuorovaikutteinen
 intolerable	sietämätön
 ip (kA)	ip (kA)
 is	on

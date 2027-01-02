@@ -41,6 +41,7 @@ pub mod scripts;
 pub mod bill_numbers;
 pub mod graphics;
 pub mod potentials;
+pub mod cable_selection;
 pub mod wiring_rules;
 pub mod checks;
 pub mod mounting;
@@ -3778,6 +3779,9 @@ pub struct Cable {
     /// made or taken over by hand.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub generated: bool,
+    /// Its part is chosen by hand only: the automatic selection leaves it alone.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub manual_part: bool,
     /// Fields this version does not know, kept as they were read.
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,
@@ -4479,6 +4483,9 @@ pub struct WireSettings {
     /// sources) decides: the drawing overrides it (`netlist::ends`).
     #[serde(skip_serializing_if = "is_zero")]
     pub source_by: SourceBy,
+    /// The preselection list of the automatic cable selection.
+    #[serde(skip_serializing_if = "cable_selection::CableSelection::is_default")]
+    pub cables: cable_selection::CableSelection,
     /// The part whose cores the wires crossed by a definition line drawn by hand get (empty: numbered cores).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub standard_cable: String,

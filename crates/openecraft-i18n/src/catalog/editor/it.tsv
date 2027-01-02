@@ -39,6 +39,7 @@
 0: that of the use	0: quello dell'uso
 0: that of the use or of the room	0: quello dell'uso o del locale
 0: the slats lie flat; 90: closed, the outer edge down; below 0: the outer edge up	0: le lamelle sono piatte; 90: chiuse, con il bordo esterno in basso; sotto 0: con il bordo esterno in alto
+0: the voltage of the part, unlimited without one	0: la tensione dell'articolo, illimitata se manca
 1 cable duct	1 canalina
 1 connection drawn automatically	1 collegamento disegnato automaticamente
 1 device	1 dispositivo
@@ -156,6 +157,7 @@ Across flats	Larghezza chiave
 Active: a filter that is not active stays in the form and keeps every row	Attivo: un filtro non attivo resta nel modulo e mantiene tutte le righe
 Actuators on the door	Attuatori sulla porta
 Add I/O point texts	Aggiungi i testi di un punto I/O
+Add a cable part…	Aggiungi un articolo cavo…
 Add a command	Aggiungi un comando
 Add a fixing here	Aggiungi un fissaggio qui
 Add a level	Aggiungi livello
@@ -554,6 +556,7 @@ Choose file…	Scegli file…
 Choose image…	Scegli immagine…
 Choose pages	Scegli pagine
 Choose the building.	Scegliere l'edificio.
+Choose the part by hand only	Scegli l'articolo solo a mano
 Choose the symbol to draw instead	Scegliere il simbolo da disegnare al suo posto
 Choose the symbol to replace	Scegli il simbolo da sostituire
 Chooses the pages whose structure starts with this	Sceglie le pagine la cui struttura inizia con questo
@@ -764,6 +767,7 @@ Core designations separated by blanks	Designazioni delle anime separate da spazi
 Core labels placed by hand	Diciture delle anime posizionate manualmente
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Anime 1, 2, 3 … per i conduttori attraversati, più GNYE
 Cores against the part: not verified, the part is unknown or states none	Conduttori rispetto all'articolo: non verificato, l'articolo è sconosciuto o non ne indica
+Cores needed	Conduttori necessari
 Cores of the part the cable does not have: {}	Conduttori dell'articolo che il cavo non ha: {}
 Corner {}	Angolo {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Angolo: due conduttori ad angolo retto; con la connessione automatica attiva, i punti di collegamento rivolti ai suoi bracci vi vengono cablati
@@ -835,6 +839,7 @@ Dark grid	Griglia scura
 Dash-dot	Tratto-punto
 Dashed	Tratteggiato
 Data entered by hand was replaced in {} macro boxes	Dati inseriti a mano sostituiti in {} riquadri macro
+Data of the cable, its potentials or the part is missing, so this was not compared	Mancano dati del cavo, dei suoi potenziali o dell'articolo, quindi questo non è stato confrontato
 Data of the project: {}	Dati del progetto: {}
 Day	Giorno
 Daylight	Luce diurna
@@ -1094,6 +1099,7 @@ Duct fill	Riempimento canalina
 Duct fill limit	Limite di riempimento canalina
 Duplicate	Duplica
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Ad es. uno per il motore e uno per il suo freno; altrimenti un cavo per coppia di dispositivi
+Each cable takes the first part of the list with enough cores for its connections and spares, never a thinner one or one for a lower voltage.	Ogni cavo prende il primo articolo dell'elenco con abbastanza conduttori per i suoi collegamenti e le riserve, mai uno più sottile o per una tensione inferiore.
 Each click into the page places the next one; Esc ends it	Ogni clic nella pagina posiziona la successiva; Esc termina
 Each device tag of the column links to its device on a report page	Ogni sigla di dispositivo della colonna rimanda al suo dispositivo su una pagina di report
 Each example builds on the one before and shows more of the features.	Ogni esempio si basa sul precedente e mostra più funzioni.
@@ -2031,6 +2037,7 @@ New page	Nuova pagina
 New page after the current one	Nuova pagina dopo quella corrente
 New page from template	Nuova pagina da modello
 New page in this section	Nuova pagina in questa sezione
+New page of type {}	Nuova pagina di tipo {}
 New pages for every group (strip, plug, cable, device …)	Nuove pagine per ogni gruppo (morsettiera, connettore, cavo, dispositivo …)
 New partition	Nuovo divisorio
 New plate on stand-offs	Nuova piastra su distanziali
@@ -2095,6 +2102,7 @@ No blinds	Nessuna schermatura solare
 No bus systems.	Nessun sistema bus.
 No busbar	Nessuna barra
 No cable passage to {}: wires to it are not routed	Nessun passaggio cavi verso {}: i conduttori verso di esso non vengono instradati
+No cable to choose a part for.	Nessun cavo per cui scegliere un articolo.
 No cables defined.	Nessun cavo definito.
 No cables yet. Draw a cable definition across wires or add a cable.	Ancora nessun cavo. Traccia una definizione cavo attraverso i conduttori o aggiungi un cavo.
 No change requests yet.	Ancora nessuna richiesta di modifica.
@@ -2134,6 +2142,7 @@ No other cabinet in the project	Nessun altro armadio nel progetto
 No other symbol fits these placements	Nessun altro simbolo è adatto a questi posizionamenti
 No panel items: place the devices in the panel layout.	Nessun elemento del layout: posiziona i dispositivi nel layout del quadro.
 No part matches.	Nessun articolo corrisponde.
+No part of the list fits	Nessun articolo dell'elenco è adatto
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Nessun articolo ancora contrassegnato per il montaggio a pavimento. Contrassegnane uno nella gestione articoli: editor articoli › Dati di montaggio › Montaggio a pavimento.
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	Nessun articolo ancora contrassegnato per il montaggio a parete. Contrassegnane uno nella gestione articoli: editor articoli › Dati di montaggio › Montaggio a parete.
 No parts of the product group Cables in the parts database.	Nessun articolo del gruppo prodotti Cavi nel database articoli.
@@ -3129,6 +3138,9 @@ Select an item in the list or in the 3D view.	Seleziona un elemento nell'elenco 
 Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Seleziona e trascina gli elementi; le maniglie di quello selezionato ne cambiano la dimensione, la maniglia rotonda lo ruota; Del elimina
 Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Seleziona e trascina i nodi e i contorni, gli angoli di un contorno selezionato e la sua maniglia rotonda; trascina lo sfondo per spostare la vista, usa la rotellina per lo zoom
 Select assembly	Seleziona assieme
+Select cable parts	Seleziona articoli cavo
+Select cable parts leaves this cable alone	Seleziona articoli cavo non tocca questo cavo
+Select cable parts…	Seleziona articoli cavo…
 Select device	Seleziona dispositivo
 Select none	Deseleziona tutto
 Select objects on the page first	Selezionare prima degli oggetti sulla pagina
@@ -3328,6 +3340,7 @@ Source project	Progetto di origine
 Space	Barra spaziatrice
 Space behind the door that devices must keep free (door-mounted devices, handles)	Spazio dietro la porta che i dispositivi devono lasciare libero (dispositivi montati sulla porta, maniglie)
 Space kept free of routes, or for one class only: click two corners	Spazio lasciato libero da percorsi o riservato a una sola classe: fai clic su due angoli
+Spare cores	Conduttori di riserva
 Spare terminal {} added to {}	Morsetto di riserva {} aggiunto a {}
 Spare terminals	Morsetti di riserva
 Special text	Testo speciale
@@ -3630,6 +3643,7 @@ The linked file is not found; the embedded copy is drawn	Il file collegato non �
 The list changed since it was shown	L'elenco è cambiato da quando è stato mostrato
 The list changed since it was shown. Try again.	L'elenco è cambiato da quando è stato mostrato. Riprova.
 The list changed since it was shown; nothing was changed.	L'elenco è cambiato dopo la visualizzazione; non è stato modificato nulla.
+The list is empty: every cable part is taken, the nearest cross-section and then the fewest cores first.	L'elenco è vuoto: viene considerato ogni articolo cavo, prima la sezione più vicina e poi il minor numero di conduttori.
 The list is not complete.	L'elenco non è completo.
 The list of the wires selected on the page shown, exported or not; they are not recorded as exported	La lista dei fili selezionati nella pagina mostrata, esportati o no; non vengono registrati come esportati
 The local recovery copy is of {}: your latest changes are not in it yet	La copia di ripristino locale è del {}: le ultime modifiche non vi sono ancora comprese
@@ -3845,6 +3859,8 @@ The {} marked terminals of {}	I {} morsetti selezionati di {}
 Their places, sizes and busbars are set in the Buildings pane.	Posizioni, misure e barre si impostano nel pannello Edifici.
 Theme	Tema
 Then by…	Poi per…
+Then choose their parts from the preselection list	Poi scegli i loro articoli dall'elenco di preselezione
+Then number the generated cables	Poi numera i cavi generati
 There are several planned devices {} in the segment: change the tag of one of them	Nel segmento ci sono più dispositivi pianificati {}: cambia la sigla di uno di essi
 There are several segments {}: rename one of them	Ci sono più segmenti {}: rinominane uno
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Questi aspetti restano sulla pagina e i suoi dispositivi li ereditano, ma il nome completo della pagina, i riferimenti incrociati e i numeri di pagina li omettono
@@ -4033,6 +4049,7 @@ Visible	Visibile
 Voltage (line to line)	Tensione (concatenata)
 Voltage at maximum power	Tensione alla potenza massima
 Voltage drop: {} V ({} %)	Caduta di tensione: {} V ({} %)
+Voltage up to	Tensione fino a
 Voltage: {} V AC	Tensione: {} V AC
 Voltage: {} V DC	Tensione: {} V DC
 WASM plugin (ZIP)	Plugin WASM (ZIP)
@@ -4243,6 +4260,7 @@ empty	vuota
 from the definition point on page {}	dal punto di definizione a pagina {}
 from the parts	dagli articoli
 from the wire	dal conduttore
+from this many cores in use	da questo numero di conduttori in uso
 given	fissata
 horizontal	orizzontale
 if	se
@@ -4334,6 +4352,7 @@ x {}, z {}	x {}, z {}
 {} (in development)	{} (in sviluppo)
 {} (locked by {})	{} (bloccato da {})
 {} (missing)	{} (mancante)
+{} (new)	{} (nuovo)
 {} (no such device)	{} (apparecchio inesistente)
 {} (not defined)	{} (non definito)
 {} (not placed in the layout)	{} (non posizionato nel layout)

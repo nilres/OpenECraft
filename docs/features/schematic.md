@@ -240,6 +240,18 @@ of contents (a column per level); page numbers can count per designation, so tha
 it. Commands: `define_structure` (aspect `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
 
+The *Page type* can be a level of the page tree too, alone or below the structure (`set_page_tree`,
+level `page_type`). The groups have the names of the types; the sorting of the pages and the table of
+contents leave this level out.
+
+Where a page type is chosen (the menu for a new page, the page properties and the *Page templates*
+tab), the types are in alphabetical order, each marked *interactive* or *automatic*. The tooltip says
+what a type does: whether its pages are analysed, connect automatically, are made from a report or only
+hold a drawing. The types of the project (command `define_page_type`) stand among the built-in ones: for
+a new page all of them, for a page or a page template those based on the type of its kind. A page
+template keeps its type for the pages made from it (command `set_page_template_type`). `list_pages`
+gives the type of every page and whether the page is analysed.
+
 **Aspects that only describe a page.** *Only describe the page* in the structure management marks aspects that
 stay on the page and that its devices inherit, but that its full name leaves out: with the location
 marked, page 3 of `=F1+MC` is `=F1/3` in cross references, reports and page numbers. While two pages would
