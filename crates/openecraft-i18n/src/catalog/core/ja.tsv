@@ -2399,6 +2399,7 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	構成が JSON オブジェクトではありません
 The connection point at {} has no name.	{} の接続ポイントに名前がありません。
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	最初のリリース後のコンベヤ：リリース済みでロックされたリビジョン、その後にマークされた変更、赤線入りのレビューコメント、変更要求、承認ワークフロー中のリビジョン B、比較用のベースライン。
+The coordinates of the drawing are too large for a macro	図面の座標が大きすぎてマクロにできません
 The coordinates of the reference point must be numbers	基準点の座標は数値でなければなりません
 The coordinates of the reference point {} are not valid	基準点 {} の座標が無効です
 The corner radius is at most half the short side: {} mm	角の半径は短い辺の半分以下です: {} mm
@@ -3133,6 +3134,7 @@ yellow	黄
 {} lx, at most {} : 1	{} lx、最大 {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx、均斉度 {}、UGR 最大 {}
 {} lx, uniformity {}, UGR {}	{} lx、均斉度 {}、UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} からデバイスは作成できません。付属品であるか、製品グループから機能がわかりません
 {} min {} s	{} 分 {} 秒
 {} mm above the floor	床から {} mm
 {} mounting marks belong to items that no longer exist	取付マーク {} 件は存在しなくなったアイテムのものです

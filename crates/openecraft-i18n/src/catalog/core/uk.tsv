@@ -2489,6 +2489,7 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	Конфігурація не є об’єктом JSON
 The connection point at {} has no name.	Точка підключення в {} не має назви.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Конвеєр після першого випуску: випущена та заблокована ревізія, позначені відтоді зміни, коментарі перевірки з червоними позначками, запит на зміну, ревізія B у процесі погодження та базова версія для порівняння.
+The coordinates of the drawing are too large for a macro	Координати креслення завеликі для макросу
 The coordinates of the reference point must be numbers	Координати опорної точки мають бути числами
 The coordinates of the reference point {} are not valid	Координати опорної точки {} недійсні
 The corner radius is at most half the short side: {} mm	Радіус кута не більший за половину короткої сторони: {} мм
@@ -3254,6 +3255,7 @@ yellow	жовтий
 {} lx, at most {} : 1	{} lx, не більше {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, рівномірність {}, UGR не більше {}
 {} lx, uniformity {}, UGR {}	{} lx, рівномірність {}, UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} не утворює пристрій: це приладдя, або група виробів нічого не каже про його функцію
 {} min {} s	{} хв {} с
 {} mm above the floor	{} mm над підлогою
 {} mounting marks belong to items that no longer exist	Позначок встановлення, що належать елементам, яких більше не існує: {}

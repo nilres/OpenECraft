@@ -2513,6 +2513,7 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	Konfiguracja nie jest obiektem JSON
 The connection point at {} has no name.	Punkt połączenia w {} nie ma nazwy.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Przenośnik po pierwszym wydaniu: wydana i zablokowana rewizja, zmiany oznaczone od tego czasu, komentarze z przeglądu z oznaczeniami na czerwono, wniosek o zmianę, rewizja B w procesie zatwierdzania i stan bazowy do porównania.
+The coordinates of the drawing are too large for a macro	Współrzędne rysunku są zbyt duże dla makra
 The coordinates of the reference point must be numbers	Współrzędne punktu odniesienia muszą być liczbami
 The coordinates of the reference point {} are not valid	Współrzędne punktu odniesienia {} są nieprawidłowe
 The corner radius is at most half the short side: {} mm	Promień narożnika to najwyżej połowa krótszego boku: {} mm
@@ -3282,6 +3283,7 @@ yellow	żółty
 {} lx, at most {} : 1	{} lx, co najwyżej {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, równomierność {}, UGR co najwyżej {}
 {} lx, uniformity {}, UGR {}	{} lx, równomierność {}, UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} nie tworzy urządzenia: to akcesorium albo jego grupa produktów nic nie mówi o jego funkcji
 {} min {} s	{} min {} s
 {} mm above the floor	{} mm nad podłogą
 {} mounting marks belong to items that no longer exist	Znaczniki montażu należące do elementów, które już nie istnieją: {}

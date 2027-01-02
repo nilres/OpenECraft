@@ -207,10 +207,12 @@ Descending	내림차순
 Description	설명
 Description (for a whole page: default the page description)	설명(페이지 전체: 기본값은 페이지 설명)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	생성된 페이지의 설명. {report}, {group}, {from}, {to}, {page}, {pages} 및 중괄호 안의 열 이름은 값으로 바뀝니다. 비어 있으면 보고서 제목과 그룹
+Description of the macro	매크로 설명
 Designation	명칭
 Device	장치
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	모듈이 속한 장치(태양광 발전기); 그 부품이 자재 명세서에서 모듈을 셉니다
 Device box	장치 박스
+Device boxes	장치 박스
 Device connection point	장치 연결 지점
 Device description	장치 설명
 Device tag	장치 태그

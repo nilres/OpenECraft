@@ -2491,6 +2491,7 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	Configurația nu este un obiect JSON
 The connection point at {} has no name.	Punctul de conexiune de la {} nu are nume.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Transportorul după prima lansare: o revizie lansată și blocată, modificările marcate de atunci, comentarii de verificare cu marcaje roșii, o cerere de modificare, revizia B în fluxul de aprobare și o linie de bază pentru comparare.
+The coordinates of the drawing are too large for a macro	Coordonatele desenului sunt prea mari pentru un macro
 The coordinates of the reference point must be numbers	Coordonatele punctului de referință trebuie să fie numere
 The coordinates of the reference point {} are not valid	Coordonatele punctului de referință {} nu sunt valide
 The corner radius is at most half the short side: {} mm	Raza de colț este cel mult jumătate din latura scurtă: {} mm
@@ -3256,6 +3257,7 @@ yellow	galben
 {} lx, at most {} : 1	{} lx, cel mult {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, uniformitate {}, UGR cel mult {}
 {} lx, uniformity {}, UGR {}	{} lx, uniformitate {}, UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} nu formează un dispozitiv: este un accesoriu sau grupa sa de produse nu spune nimic despre funcția sa
 {} min {} s	{} min {} s
 {} mm above the floor	{} mm deasupra podelei
 {} mounting marks belong to items that no longer exist	{} marcaje de montaj aparțin unor elemente care nu mai există
