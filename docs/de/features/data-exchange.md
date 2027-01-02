@@ -12,7 +12,7 @@ Griechisch oder Kyrillisch werden mit einer eingebetteten Teilmenge der Schrift 
 geschrieben, durchsuchbar und kopierbar, auf Wunsch auf ein Papierformat mit Rand skaliert (Exportoptionen `paper` und
 `margin`, z. B. ein A3-Projekt auf A4; Kommentare darin werden an ihrer Stelle zurückgelesen), mit Links, die mit
 einem gewählten Zoom öffnen (`zoom`: `page` oder ein Prozentwert), und Lesezeichen nach dem Seitenbaum oder je Seitentyp
-(`bookmarks`), auf Wunsch schreibgeschützt
+(`bookmarks`) mit einem Text nach Wahl (`bookmark_text`, z. B. `{sheet} {page.description}`), auf Wunsch schreibgeschützt
 (`read_only`: Leseprogramme lehnen Änderungen und Kommentare ab, eine Regel und kein Schloss) oder mit einem Passwort zum
 Öffnen (`password`: mit AES-256 verschlüsselt; ein gespeichertes Exportprofil bewahrt es nie auf) oder für die
 schnelle Webanzeige (`fast_web_view`: ein Leseprogramm zeigt die Seiten einer Datei auf einem Webserver, bevor es sie ganz
@@ -75,6 +75,12 @@ auf (*Speichern*), übernimmt sie wieder aus der Liste und löscht sie. *Datei �
 *Exportprofile des Projekts* auf, und die Kommandozeile führt eines mit `export --profile Customer --path plan.pdf` aus.
 Ein Profil nennt eine Seite nur, wenn eine andere als die geöffnete eingetragen ist; eine leer gelassene Seite bedeutet
 alle Seiten. Ein Passwort wird nie aufbewahrt.
+
+Die Dateien, die die Links des Projekts nennen, gehen mit dem Export *PDF-Dokument mit seinen verlinkten Dokumenten (ZIP)*
+(`pdf_documents`) mit: das PDF und daneben ein Ordner `documents` mit den ins Projekt gesammelten Dateien
+(`collect_referenced_files`), zu denen die Links der Texte führen; die Dateien auf dem Datenträger werden nicht gelesen. Sind
+verlinkte Dateien nicht gesammelt, nennt der Export sie und erzeugt keine Datei; mit `skip_missing` lässt er sie weg und sagt,
+welche. Ein Passwort schützt das PDF, nicht die Dokumente daneben.
 
 **Eine Zeichnung auf der offenen Seite** (*Einfügen › Grafik › DXF / DWG…*): Eine DXF- oder
 DWG-Datei wird wie ein Bild mit dem nächsten Klick platziert. Ein Dialog zeigt zuerst ihre

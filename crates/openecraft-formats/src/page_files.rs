@@ -3,7 +3,7 @@
 
 use openecraft_core::model::Project;
 use openecraft_core::page_tree::{self, Group, Level};
-use openecraft_core::{forms, frame, projects, properties, structure, zip};
+use openecraft_core::{collected_files, forms, frame, projects, properties, structure, zip};
 use openecraft_i18n::tr_fmt;
 use std::collections::{HashMap, HashSet};
 
@@ -18,18 +18,6 @@ pub struct Naming<'a> {
 }
 
 impl Naming<'_> {
-    /// Refuses a placeholder there is not: it would stand in every name.
-    fn check(&self, prj: &Project) -> Result<(), String> {
-        let known = |name: &str| match name.strip_prefix("prop:") {
-            Some(key) => properties::def(prj, key).is_some() || prj.info.properties.contains_key(key),
-            None => prj.pages.is_empty() || forms::placeholder(prj, 0, name).is_some(),
-        };
-        match forms::placeholder_names(self.pattern).into_iter().find(|name| !known(name)) {
-            Some(name) => Err(tr_fmt!("Unknown placeholder {} in the file name", format!("{{{name}}}"))),
-            None => Ok(()),
-        }
-    }
-
     /// The folder and the name the pattern gives a page; a part without a value is left out.
     fn fill(&self, prj: &Project, page: usize) -> (String, Option<String>) {
         // Split before it is filled: a slash in a value makes no folder.
@@ -40,9 +28,20 @@ impl Naming<'_> {
     }
 }
 
+/// The first placeholder of `pattern` there is not, in its braces: left in the text it would stand on every page.
+pub fn unknown_placeholder(prj: &Project, pattern: &str) -> Option<String> {
+    let known = |name: &str| match name.strip_prefix("prop:") {
+        Some(key) => properties::def(prj, key).is_some() || prj.info.properties.contains_key(key),
+        None => prj.pages.is_empty() || forms::placeholder(prj, 0, name).is_some(),
+    };
+    forms::placeholder_names(pattern).into_iter().find(|name| !known(name)).map(|name| format!("{{{name}}}"))
+}
+
 /// The files `content` makes of `pages` (indices) in a ZIP archive.
 pub fn zip(prj: &Project, pages: &[usize], ext: &str, naming: Naming, content: impl Fn(usize) -> Result<Vec<u8>, String>) -> Result<Vec<u8>, String> {
-    naming.check(prj)?;
+    if let Some(name) = unknown_placeholder(prj, naming.pattern) {
+        return Err(tr_fmt!("Unknown placeholder {} in the file name", name));
+    }
     // A pattern and every drawing name columns: counted once for all pages.
     frame::with_column_offsets(prj, || {
         let mut archive = zip::ZipWriter::new(&prj.info.date);
@@ -51,6 +50,38 @@ pub fn zip(prj: &Project, pages: &[usize], ext: &str, naming: Naming, content: i
         }
         Ok(archive.finish())
     })
+}
+
+/// The collected files a link of the project names: name and path in an archive beside a document (`documents/plan.pdf`).
+/// None twice, and none outside the folder, whatever the project calls them.
+pub fn documents(prj: &Project) -> Vec<(String, String)> {
+    let mut taken = HashSet::new();
+    let mut out = Vec::new();
+    let linked = collected_files::linked(prj);
+    for doc in prj.collected_files.iter().filter(|d| linked.contains(d.name.as_str())) {
+        let (stem, ext) = doc.name.rsplit_once('.').filter(|(stem, _)| !stem.is_empty()).unwrap_or((&doc.name, ""));
+        let ext: String = ext.chars().filter(|c| c.is_ascii_alphanumeric()).collect();
+        let named = |stem: &str| if ext.is_empty() { projects::file_stem(stem) } else { projects::file_name(stem, &ext) };
+        let mut name = named(stem);
+        let mut n = 2;
+        while !taken.insert(name.to_lowercase()) {
+            name = named(&format!("{stem} ({n})"));
+            n += 1;
+        }
+        out.push((doc.name.clone(), format!("documents/{name}")));
+    }
+    out
+}
+
+/// The document `pdf` of the project with the collected files `documents` beside it.
+pub fn with_documents(prj: &Project, pdf: &[u8], documents: &[(String, String)]) -> Result<Vec<u8>, String> {
+    let mut archive = zip::ZipWriter::new(&prj.info.date);
+    archive.add(&projects::file_name(&prj.info.name, "pdf"), pdf);
+    for (name, path) in documents {
+        let doc = prj.collected_files.iter().find(|d| &d.name == name).ok_or_else(|| tr_fmt!("The project has no collected file {}", name))?;
+        archive.add(path, &doc.bytes()?);
+    }
+    Ok(archive.finish())
 }
 
 /// A file name per page from its full name (`=A1+CAB1/3` → `=A1+CAB1_3.dxf`) or the pattern, with folders below the

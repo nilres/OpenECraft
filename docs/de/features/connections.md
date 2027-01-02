@@ -83,6 +83,11 @@ GNYE, `2x2x0.5` zwei Paare, `3x14 AWG` eine Größe in AWG und `4G` nur die Ader
 auf den Adern an ihrer Stelle. Die Eingabetaste oder das Verlassen des Feldes übernimmt die Adern; eine
 Kurzform, die kein Kabel ergibt (`3x120+70`, `0x1.5`), wird mit dem Grund abgelehnt. `add_cable` und `set_cable` nehmen dasselbe in `cores`.
 
+*Zusatzlänge der Feldkabel* in den Eigenschaften eines Betriebsmittels kommt zu jedem Feldkabel hinzu, das an ihm endet, einmal je
+Ende, z. B. für den Weg in einer Maschine vom letzten Knoten bis zum Motor. Sie gilt zusätzlich zur Reserve und zur Länge im Schaltschrank, die
+die Regeln der *Feldverdrahtung* jedem Kabel geben; danach wird die Schnittlänge aufgerundet. `field_plan` zeigt beide Enden als
+`extra_m`. Eine negative Länge wird gemeldet und nicht addiert. In 3D verlegte Kabel in einem Schaltschrank lesen sie nicht.
+
 **Adern neu zuordnen** im Kontextmenü eines Kabels im Kabel-Navigator legt seine Verbindungen auf
 passende Adern: einen Schutzleiter auf eine Schutzleiterader, einen Schirm auf einen Schirm und eine
 Verbindung, deren Leitung oder Potenzial einen Querschnitt oder deren Leitung eine Farbe angibt, nur

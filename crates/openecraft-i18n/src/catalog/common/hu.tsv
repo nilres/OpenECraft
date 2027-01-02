@@ -521,6 +521,7 @@ No circuit {}	Nincs {} áramkör
 No circuits found	Nem található áramkör
 No connection point {}	Nincs {} csatlakozási pont
 No connection {}	Nincs {} összeköttetés
+No copper bar {}	Nincs ilyen rézsín: {}
 No core {} on cable {}	Nincs {} ér a(z) {} kábelen
 No device {}	Nincs {} készülék
 No enclosure in the panel layout yet.	A szekrényelrendezésben még nincs szekrény.
@@ -1097,6 +1098,7 @@ Window	Ablak
 Wire	Vezeték
 Wire colour code {} is used {} times (wires, potentials, wire default)	A(z) {} érszínkód {} alkalommal használt (vezetékek, potenciálok, alapértelmezés)
 Wire colours	Érszínek
+Wire list	Vezetéklista
 Wire number	Vezetékszám
 Wire numbering	Vezetékszámozás
 Wired	Bekötve
@@ -1162,6 +1164,7 @@ yes	igen
 {} parts	{} alkatrész
 {} projects	{} projekt
 {} users	{} felhasználó
+{} wires have no length yet: they are not in the list of new wires	{} vezetéknek még nincs hossza: nincsenek az új vezetékek listáján
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, a(z) {} felé menő vezetékkel együtt
 {}: {}	{}: {}
