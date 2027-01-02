@@ -272,7 +272,7 @@ impl Clip {
 
     /// The strip, plug and PLC card data of the copied terminals, pins and PLC points;
     /// a jumper keeps the links between its copied terminals, joined over those not copied
-    /// ([`jumper_links::copied`]).
+    /// ([`jumper_links::copied`]), and an accessory comes with its terminal and its part.
     fn include_strip_plug_and_plc_data(&mut self, project: &Project) {
         let tags: BTreeSet<&str> = self.symbols.iter().map(|s| s.tag.as_str()).filter(|t| !t.is_empty()).collect();
         let mut strips = BTreeMap::new();
@@ -283,6 +283,7 @@ impl Clip {
                 let all: Vec<&SymbolInst> = project.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.tag == tag).collect();
                 strips.insert(tag.to_string(), StripData {
                     links: jumper_links::copied(&data.links, &ids, &all, tag),
+                    accessories: data.accessories.iter().filter(|a| a.terminal == 0 || ids.contains(&a.terminal)).cloned().collect(),
                     ..data.clone()
                 });
             }
@@ -291,6 +292,9 @@ impl Clip {
             }
         }
         let cards: Vec<(String, PlcCard)> = tags.iter().filter_map(|t| project.plc_cards.get(*t).map(|c| (t.to_string(), c.clone()))).collect();
+        for a in strips.values().flat_map(|d: &StripData| &d.accessories) {
+            openecraft_parts::variant::push_with_bases(&mut self.parts, &a.part, &|n| project.parts.iter().find(|p| p.number == n).cloned());
+        }
         self.strips.extend(strips);
         self.plugs.extend(plugs);
         // The clip names stations and bus systems: their IDs mean nothing in the project it is pasted into.

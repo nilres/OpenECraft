@@ -664,7 +664,9 @@ impl Links {
         }
         for tag in &self.strips {
             if let Some(data) = to.strips.get_mut(tag.as_str()) {
-                data.links = crate::model::jumper_links::remapped(&data.links, |id| Some(self.symbols.get(&id).copied().unwrap_or(id)));
+                let mapped = |id| Some(self.symbols.get(&id).copied().unwrap_or(id));
+                data.links = crate::model::jumper_links::remapped(&data.links, mapped);
+                data.accessories = crate::model::strip_accessories::remapped(&data.accessories, mapped);
             }
         }
         for c in to.cables.iter_mut().filter(|c| self.cables.contains(&c.id)) {

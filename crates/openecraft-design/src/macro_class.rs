@@ -467,6 +467,7 @@ impl Steps for Macro {
         used.extend(clip.device_part_additions.values().flatten().map(String::as_str));
         used.extend(clip.cables.iter().map(|c| c.part.as_str()));
         used.extend(clip.symbols.iter().map(|s| s.area_part.as_str()).filter(|n| !n.is_empty()));
+        used.extend(clip.strips.values().flat_map(|d| &d.accessories).map(|a| a.part.as_str()));
         let offered: BTreeSet<&str> = self.combinations.iter().map(|c| c.part.as_str()).collect();
         clip.parts.retain(|p| used.contains(p.number.as_str()) || !offered.contains(p.number.as_str()));
         for number in used.into_iter().filter(|n| offered.contains(n)) {

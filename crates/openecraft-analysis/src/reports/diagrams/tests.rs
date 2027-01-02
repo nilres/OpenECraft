@@ -478,6 +478,7 @@ mod before {
                     }
                     ElementKind::EndBracket => out.push((accessory(openecraft_i18n::tr("End bracket")), None)),
                     ElementKind::EndPlate => out.push((accessory(openecraft_i18n::tr("End plate")), None)),
+                    ElementKind::Accessory(_) => out.push((accessory(openecraft_i18n::tr("Accessory")), None)),
                 }
             }
             for j in strip_jumpers {

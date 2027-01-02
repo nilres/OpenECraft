@@ -177,7 +177,7 @@ fn used(blocks: &[Element]) -> Vec<&str> {
 fn name(e: &Element) -> &str {
     match &e.kind {
         ElementKind::Terminal(l) | ElementKind::Spare(l) => l,
-        ElementKind::EndBracket | ElementKind::EndPlate => "",
+        ElementKind::EndBracket | ElementKind::EndPlate | ElementKind::Accessory(_) => "",
     }
 }
 
