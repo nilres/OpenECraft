@@ -221,6 +221,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| list_merge_conflicts(c.project(), a),
     },
     CtxSpec {
+        name: "exchange_device_tags",
+        help: tr_const!("Exchanges the tags of two devices as one step: each keeps its functions, parts, data, places and connections"),
+        params: &[param("tag", Kind::Str, tr_const!("Device tag")), param("other", Kind::Str, tr_const!("Tag of the other device"))],
+        run: exchange_device_tags,
+    },
+    CtxSpec {
         name: "delete_device",
         help: tr_const!("Deletes a device from the whole project: its functions on all pages, its places in the panel layout and its device data"),
         params: &[param("tag", Kind::Str, tr_const!("Device tag"))],
@@ -1650,6 +1656,23 @@ fn rename_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     // By tag order a renamed end may come first now: its route turns round with it.
     openecraft_core::netlist::ends::align_routes(prj);
     Ok(json!({ "old": old, "new": new }))
+    })
+}
+
+fn exchange_device_tags(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::placement_ops::{exchange_problem, exchange_released, exchange_tags};
+    ctx.edit(|prj| {
+        let (tag, other) = (a.req("tag").trim(), a.req("other").trim());
+        if let Some(problem) = exchange_problem(prj, tag, other) {
+            return Err(problem);
+        }
+        let released = exchange_released(prj, tag, other);
+        if !released.is_empty() {
+            return Err(released.refuse());
+        }
+        exchange_tags(prj, tag, other);
+        openecraft_core::netlist::ends::align_routes(prj);
+        Ok(json!({ "exchanged": [tag, other] }))
     })
 }
 

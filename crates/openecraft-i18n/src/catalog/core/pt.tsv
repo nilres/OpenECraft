@@ -3083,6 +3083,7 @@ yellow	amarelo
 {} cannot be sent: another item of the master library has its file {}	{} não pode ser enviado: outro item da biblioteca mestre tem o arquivo dele {}
 {} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	{} não pode ser enviado: outro item da biblioteca mestre tem esta chave (envie também aquele item ou renomeie este)
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	{} não pode ser enviado: o projeto não o mantém em um arquivo próprio (sua chave ou nome de arquivo não é único)
+{} cannot exchange its tag with itself	{} não pode trocar o identificador consigo mesmo
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} alterações do diário de operações entram em conflito com alterações feitas entretanto aos ficheiros: os ficheiros mantêm os seus valores
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} alterações do diário de operações ainda não estavam nos ficheiros: foram aplicadas de novo sobre os ficheiros que outro programa alterou entretanto
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} alterações de campos inteiros no diário de operações não podem ser aplicadas de novo: o diário não guarda os seus valores
@@ -3126,6 +3127,7 @@ yellow	amarelo
 {} is a built-in scheme	{} é um esquema integrado
 {} is a busbar machine and makes no sheets	{} é uma máquina de processamento de barramentos e não fabrica chapas
 {} is a cable or a harness and cannot be merged with a device	{} é um cabo ou chicote e não pode ser unido a um dispositivo
+{} is a cable or a harness and cannot exchange its tag with a device	{} é um cabo ou um chicote e não pode trocar o identificador com um dispositivo
 {} is a colour code of IEC 60757	{} é um código de cor da IEC 60757
 {} is a further placement of a function with another device tag	{} é um posicionamento adicional de uma função com outro identificador de dispositivo
 {} is a further placement of a placement, not of a function	{} é um posicionamento adicional de um posicionamento, não de uma função

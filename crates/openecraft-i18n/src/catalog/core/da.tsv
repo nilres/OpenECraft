@@ -3082,6 +3082,7 @@ yellow	gul
 {} cannot be sent: another item of the master library has its file {}	{} kan ikke sendes: et andet element i hovedbiblioteket har dets fil {}
 {} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	{} kan ikke sendes: et andet element i hovedbiblioteket har denne nøgle (send også det element, eller omdøb dette)
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	{} kan ikke sendes: projektet har det ikke i en fil for sig (dets nøgle eller filnavn er ikke entydigt)
+{} cannot exchange its tag with itself	{} kan ikke bytte mærkning med sig selv
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} ændringer i operationsjournalen er i konflikt med ændringer, der i mellemtiden er foretaget i filerne: filerne beholder deres værdier
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} ændringer i operationsjournalen var endnu ikke i filerne: de er anvendt igen på de filer, som et andet program har ændret siden
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} ændringer af hele felter i operationsjournalen kan ikke anvendes igen: journalen indeholder ikke deres værdier
@@ -3125,6 +3126,7 @@ yellow	gul
 {} is a built-in scheme	{} er et indbygget skema
 {} is a busbar machine and makes no sheets	{} er en skinnebearbejdningsmaskine og fremstiller ingen plader
 {} is a cable or a harness and cannot be merged with a device	{} er et kabel eller et ledningsnet og kan ikke lægges sammen med en enhed
+{} is a cable or a harness and cannot exchange its tag with a device	{} er et kabel eller et ledningsnet og kan ikke bytte mærkning med en enhed
 {} is a colour code of IEC 60757	{} er en farvekode i IEC 60757
 {} is a further placement of a function with another device tag	{} er en yderligere placering af en funktion med en anden enhedsmærkning
 {} is a further placement of a placement, not of a function	{} er en yderligere placering af en placering, ikke af en funktion

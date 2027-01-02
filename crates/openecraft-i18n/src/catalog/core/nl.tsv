@@ -3088,6 +3088,7 @@ yellow	geel
 {} cannot be sent: another item of the master library has its file {}	{} kan niet worden verzonden: een ander item van de hoofdbibliotheek heeft zijn bestand {}
 {} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	{} kan niet worden verzonden: een ander item van de hoofdbibliotheek heeft deze sleutel (verzend ook dat item, of hernoem dit)
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	{} kan niet worden verzonden: het project bewaart het niet in een eigen bestand (de sleutel of bestandsnaam is niet uniek)
+{} cannot exchange its tag with itself	{} kan zijn aanduiding niet met zichzelf uitwisselen
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} wijzigingen van het bewerkingsjournaal zijn in strijd met wijzigingen die intussen in de bestanden zijn gemaakt: de bestanden behouden hun waarden
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} wijzigingen van het bewerkingsjournaal stonden nog niet in de bestanden: ze zijn opnieuw toegepast op de bestanden die een ander programma intussen heeft gewijzigd
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} wijzigingen van hele velden in het bewerkingsjournaal kunnen niet opnieuw worden toegepast: het journaal bevat hun waarden niet
@@ -3131,6 +3132,7 @@ yellow	geel
 {} is a built-in scheme	{} is een ingebouwd schema
 {} is a busbar machine and makes no sheets	{} is een railbewerkingsmachine en maakt geen platen
 {} is a cable or a harness and cannot be merged with a device	{} is een kabel of kabelboom en kan niet met een apparaat worden samengevoegd
+{} is a cable or a harness and cannot exchange its tag with a device	{} is een kabel of een kabelboom en kan zijn aanduiding niet met een apparaat uitwisselen
 {} is a colour code of IEC 60757	{} is een kleurcode van IEC 60757
 {} is a further placement of a function with another device tag	{} is een extra plaatsing van een functie met een andere apparaataanduiding
 {} is a further placement of a placement, not of a function	{} is een extra plaatsing van een plaatsing, niet van een functie

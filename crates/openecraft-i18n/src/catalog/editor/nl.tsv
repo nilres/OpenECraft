@@ -1155,9 +1155,11 @@ Everything solid	Alles ondoorzichtig
 Example projects	Voorbeeldprojecten
 Example: {}	Voorbeeld: {}
 Exceptions	Uitzonderingen
+Exchange device tags	Apparaataanduidingen uitwisselen
 Exchange log	Uitwisselingslogboek
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Artikelen uitwisselen met een globale artikeldatabase (openecraft-parts-server) of het EPLAN Data Portal lezen
 Exchange source and target	Bron en doel verwisselen
+Exchange tags	Aanduidingen uitwisselen
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Uitwisseling met ERP, PDM, PLM, ECAD, MCAD, inkoop en draadbewerkingsmachines
 Explain the selected items and how they are connected.	Leg de geselecteerde elementen uit en hoe ze verbonden zijn.
 Explain this message of the project check and how to fix it: {}	Leg deze melding van de projectcontrole uit en hoe ze te verhelpen is: {}
@@ -3821,6 +3823,7 @@ Turns forward	Draait rechtsom
 Turns in reverse	Draait linksom
 Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	Keert de verbinding van de gekozen draad om: de bron wordt het doel; de afwerkingen blijven bij hun aansluitpunten
 Twin ferrules where two wires share a connection point	Dubbele adereindhulzen waar twee draden een aansluitpunt delen
+Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections	Twee op de pagina geselecteerde apparaten nemen elkaars aanduiding over; elk behoudt zijn functies, artikelen, gegevens en verbindingen
 Two fingers	Twee vingers
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Twee vleugels, elk aan de buitenrand scharnierend; apparaten op de deur gaan mee met de vleugel onder hun midden
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Hier moeten twee draden in een rechte hoek samenkomen. Met Auto-connect aan worden aansluitpunten tegenover zijn armen ermee verbonden.
@@ -4240,6 +4243,7 @@ x {}, z {}	x {}, z {}
 {} air-termination rods	{} opvangstaven
 {} already exists on the project server.	{} bestaat al op de projectserver.
 {} and the shipped symbols	{} en de meegeleverde symbolen
+{} and {} exchanged their tags	{} en {} hebben hun aanduidingen uitgewisseld
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} zijn geen projectbestanden: zet een projectbestand (.oec, .oecz) neer om het te openen; een map opent met Bestand › Openen
 {} are not projects: drop a project file or folder to open one	{} zijn geen projecten: zet een projectbestand of -map neer om het te openen
 {} at {}, {}	{} om {}, {}
@@ -4313,6 +4317,7 @@ x {}, z {}	x {}, z {}
 {} from {} to {} o'clock: {} lx	{} van {} tot {} uur: {} lx
 {} function texts copied	{} functieteksten gekopieerd
 {} generated pages in the project (one whose rule gives something else now is replaced, with the changes on it)	{} gegenereerde pagina's in het project (een pagina waarvan de regel nu iets anders oplevert, wordt vervangen, met de wijzigingen erop)
+{} gets the tag {}, and the other way round	{} krijgt de aanduiding {} en omgekeerd
 {} grants on the project	{} toekenningen voor het project
 {} h	{} uur
 {} h of sunshine, {} kWh/m² a year on the ground	{} uur zonneschijn, {} kWh/m² per jaar op de grond

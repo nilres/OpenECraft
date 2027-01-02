@@ -1123,9 +1123,11 @@ Everything solid	모두 불투명
 Example projects	예제 프로젝트
 Example: {}	예: {}
 Exceptions	예외
+Exchange device tags	장치 태그 교환
 Exchange log	교환 로그
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	글로벌 부품 데이터베이스(openecraft-parts-server)와 부품을 교환하거나 EPLAN Data Portal을 읽습니다
 Exchange source and target	원본과 대상 바꾸기
+Exchange tags	태그 교환
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	ERP, PDM, PLM, ECAD, MCAD, 구매 및 전선 가공기와 교환
 Explain the selected items and how they are connected.	선택한 항목과 그 연결 방식을 설명해 주십시오.
 Explain this message of the project check and how to fix it: {}	프로젝트 검사의 이 메시지와 해결 방법을 설명해 주십시오: {}
@@ -3704,6 +3706,7 @@ Turns forward	정회전 중
 Turns in reverse	역회전 중
 Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	선택한 와이어의 연결을 반대로 합니다. 원본이 대상이 되고, 단말 처리는 연결점에 남습니다
 Twin ferrules where two wires share a connection point	두 전선이 연결 지점을 공유하는 곳에 이중 페룰
+Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections	페이지에서 선택한 두 장치가 서로의 태그를 갖습니다. 각 장치의 기능, 부품, 데이터, 연결은 그대로 유지됩니다
 Two fingers	두 손가락
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	두 날개, 각각 바깥쪽 가장자리에 경첩. 도어의 장치는 중심 아래의 날개와 함께 움직입니다
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	여기에서 두 연결선이 직각으로 만나야 합니다. 자동 연결이 켜져 있으면 그 가지를 마주하는 접속점이 여기에 배선됩니다.
@@ -4111,6 +4114,7 @@ x {}, z {}	x {}, z {}
 {} air-termination rods	피뢰침 {}개
 {} already exists on the project server.	{}이(가) 프로젝트 서버에 이미 있습니다.
 {} and the shipped symbols	{} 및 제공된 심볼
+{} and {} exchanged their tags	{}와(과) {}의 태그를 교환했습니다
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{}은(는) 모두 프로젝트 파일이 아닙니다: 열려면 프로젝트 파일(.oec, .oecz)을 놓으세요. 폴더는 파일 › 열기로 엽니다
 {} are not projects: drop a project file or folder to open one	{}은(는) 모두 프로젝트가 아닙니다: 열려면 프로젝트 파일이나 폴더를 놓으세요
 {} at {}, {}	{} {}, {}
@@ -4182,6 +4186,7 @@ x {}, z {}	x {}, z {}
 {} from {} to {} o'clock: {} lx	{} {}시부터 {}시까지: {} lx
 {} function texts copied	기능 텍스트 {}개를 복사했습니다
 {} generated pages in the project (one whose rule gives something else now is replaced, with the changes on it)	프로젝트에 생성된 페이지 {}개(규칙의 결과가 달라진 페이지는 변경 내용과 함께 교체됨)
+{} gets the tag {}, and the other way round	{}에 태그 {}이(가) 지정되고, 다른 쪽은 그 반대가 됩니다
 {} grants on the project	프로젝트에 대한 권한 부여 {}개
 {} h	{} h
 {} h of sunshine, {} kWh/m² a year on the ground	일조 {} h, 지상 {} kWh/m² 연간

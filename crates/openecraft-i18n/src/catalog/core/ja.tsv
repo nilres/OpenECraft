@@ -2971,6 +2971,7 @@ yellow	黄
 {} cannot be sent: another item of the master library has its file {}	{} は送信できません: マスターライブラリの別の項目がそのファイル {} を使用しています
 {} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	{} は送信できません: マスターライブラリの別の項目がこのキーを使用しています (その項目も送信するか、この項目の名前を変更してください)
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	{} は送信できません: プロジェクトはこれを専用のファイルに保存していません (キーまたはファイル名が一意ではありません)
+{} cannot exchange its tag with itself	{} は自分自身とタグを交換できません
 {} differences taken over	{} 件の相違点を反映しました
 {} does not take these values	{} はこれらの値を受け付けません
 {} does not take {} and {}	{} は {} と {} を受け付けません
@@ -3007,6 +3008,7 @@ yellow	黄
 {} is a built-in scheme	{} は組み込みのスキームです
 {} is a busbar machine and makes no sheets	{} はブスバー加工機のため、板金は加工できません
 {} is a cable or a harness and cannot be merged with a device	{} はケーブルまたはハーネスのため、デバイスと結合できません
+{} is a cable or a harness and cannot exchange its tag with a device	{} はケーブルまたはハーネスなので、デバイスとタグを交換できません
 {} is a colour code of IEC 60757	{} は IEC 60757 の色コードです
 {} is a further placement of a function with another device tag	{} は別のデバイスタグを持つ機能の追加の配置です
 {} is a further placement of a placement, not of a function	{} は機能ではなく配置の追加の配置です

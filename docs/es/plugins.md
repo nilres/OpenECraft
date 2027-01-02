@@ -1662,6 +1662,10 @@ existente.
 `conflicts` de los tipos `value`, `main_part`, `main_functions` y `connection_points`. `take` de `rename_device` nombra las
 propiedades cuyo valor viene del dispositivo que se une.
 
+`exchange_device_tags` intercambia los identificadores de dos dispositivos (`tag`, `other`) en un paso: cada uno
+conserva su id, funciones, artículos, datos, lugares y conexiones. Se rechazan los cables y mazos, y los
+dispositivos con funciones en páginas liberadas.
+
 `create_devices` crea dispositivos sin símbolo para colocarlos más tarde: `count` dispositivos (predeterminado
 1) a partir de `tag`, cuyo último número se sigue contando y conserva sus ceros iniciales, cada uno con
 `description` y el artículo principal `part`. Sin `tag` se toma el siguiente identificador libre, con las

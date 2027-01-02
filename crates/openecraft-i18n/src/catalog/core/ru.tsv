@@ -3076,6 +3076,7 @@ yellow	жёлтый
 {} cannot be sent: another item of the master library has its file {}	Не удаётся отправить {}: его файл {} занят другим элементом основной библиотеки
 {} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	Не удаётся отправить {}: этот ключ есть у другого элемента основной библиотеки (отправьте и тот элемент или переименуйте этот)
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	Не удаётся отправить {}: проект не хранит его в отдельном файле (его ключ или имя файла не уникальны)
+{} cannot exchange its tag with itself	{} не может обменяться обозначением с самим собой
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	Изменения журнала операций, противоречащие изменениям, внесённым тем временем в файлы: {}; файлы сохраняют свои значения
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	Изменения журнала операций, которых ещё не было в файлах, применены повторно к файлам, которые тем временем изменила другая программа: {}
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	Изменения целых полей в журнале операций нельзя применить повторно, журнал не содержит их значений: {}
@@ -3118,6 +3119,7 @@ yellow	жёлтый
 {} is a built-in scheme	{} – встроенная схема
 {} is a busbar machine and makes no sheets	{} является станком для обработки шин и не обрабатывает листы
 {} is a cable or a harness and cannot be merged with a device	{} — кабель или жгут, его нельзя объединить с устройством
+{} is a cable or a harness and cannot exchange its tag with a device	{} — кабель или жгут и не может обменяться обозначением с устройством
 {} is a colour code of IEC 60757	{} — код цвета по IEC 60757
 {} is a further placement of a function with another device tag	{} — дополнительное размещение функции с другим обозначением устройства
 {} is a further placement of a placement, not of a function	{} — дополнительное размещение размещения, а не функции

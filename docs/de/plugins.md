@@ -1664,6 +1664,10 @@ Kennzeichen abgelehnt.
 kann) und `conflicts` der Arten `value`, `main_part`, `main_functions` und `connection_points`. `take` von `rename_device`
 nennt die Eigenschaften, deren Wert vom hinzukommenden Betriebsmittel kommt.
 
+`exchange_device_tags` tauscht die Kennzeichen zweier Betriebsmittel (`tag`, `other`) in einem Schritt: jedes
+behält ID, Funktionen, Artikel, Daten, Plätze und Verbindungen. Kabel und Kabelbäume sowie Betriebsmittel mit
+Funktionen auf freigegebenen Seiten werden abgelehnt.
+
 `create_devices` legt Betriebsmittel ohne Symbol an, die später platziert werden: `count` Stück (Standard 1)
 ab `tag`, dessen letzte Nummer weitergezählt wird und ihre führenden Nullen behält, jedes mit
 `description` und dem Hauptartikel `part`. Ohne `tag` gilt das nächste freie Kennzeichen, mit den
