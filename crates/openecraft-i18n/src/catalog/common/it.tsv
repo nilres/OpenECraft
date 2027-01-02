@@ -1094,6 +1094,7 @@ Window	Finestra
 Wire	Conduttore
 Wire colour code {} is used {} times (wires, potentials, wire default)	Il codice colore del conduttore {} è usato {} volte (conduttori, potenziali, predefinito)
 Wire colours	Colori dei conduttori
+Wire list	Lista conduttori
 Wire number	Numero conduttore
 Wire numbering	Numerazione conduttori
 Wired	Cablato
@@ -1159,6 +1160,7 @@ yes	sì
 {} parts	{} articoli
 {} projects	{} progetti
 {} users	{} utenti
+{} wires have no length yet: they are not in the list of new wires	{} fili non hanno ancora una lunghezza: non sono nell'elenco dei nuovi fili
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, insieme al conduttore verso {}
 {}: {}	{}: {}

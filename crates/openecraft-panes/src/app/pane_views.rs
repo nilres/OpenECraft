@@ -14,7 +14,7 @@ use openecraft_view::TreeNode;
 use std::collections::BTreeMap;
 
 /// The kinds of objects the panes list, each with the shipped view shown until another is chosen.
-const SHIPPED: [(LeftTab, ReportRoot, &str); 11] = [
+const SHIPPED: [(LeftTab, ReportRoot, &str); 12] = [
     (LeftTab::Pages, ReportRoot::Page, "pages"),
     (LeftTab::Devices, ReportRoot::Device, "devices_by_structure"),
     (LeftTab::Connections, ReportRoot::WireUnit, "connections"),
@@ -26,6 +26,7 @@ const SHIPPED: [(LeftTab, ReportRoot, &str); 11] = [
     (LeftTab::Strips, ReportRoot::PlugContact, "plugs"),
     (LeftTab::Strips, ReportRoot::PlugSide, "plug_sides"),
     (LeftTab::Unplaced, ReportRoot::Unplaced, "unplaced"),
+    (LeftTab::Harnesses, ReportRoot::HarnessItem, "harness_items"),
 ];
 
 /// The kinds of objects a navigator pane lists; none for a pane that draws no view (the layers).
