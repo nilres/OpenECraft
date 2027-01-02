@@ -288,6 +288,10 @@ wired to the connection point its new arm faces. A symbol without an arm for one
 While a symbol tool is active, *Dot* in the Properties pane draws the next symbols as a dot, for all tools until it is switched off; *Settings › 2D and 3D
 environment* says with which the tools begin. Commands: `replace` of `add_t_junction`, `add_corner`, `add_crossing` and `add_bridge`.
 
+A **diagonal connection** (*Insert › Connections › Diagonal connection*) runs straight between the two points clicked, also at an angle: two of them
+change the places of two phases. Diagonals that cross do not join, and no connection symbol goes onto the end of one. Command: `add_wire` with the two
+points.
+
 Commands: `add_t_junction` (direction from the wires there when not given), `add_corner`
 (arms from the wires there, e.g. `down left`), `add_crossing` (`line` vertical or
 horizontal, `variant` 1 or 2), `add_bridge` (`direction` the connection comes from), all

@@ -317,6 +317,10 @@ Un símbolo de conexión colocado sobre otro **ocupa su lugar**: una pieza en T 
 *Autoconexión*, se une al punto de conexión frente a su nuevo brazo. Se rechaza un símbolo sin brazo para uno de los hilos. Mientras una herramienta de símbolo está activa, *Punto* en el panel Propiedades dibuja los siguientes símbolos como un punto, para todas las
 herramientas hasta que se desactive; *Ajustes › Entorno 2D y 3D* dice con qué empiezan las herramientas. Comandos: `replace` de `add_t_junction`, `add_corner`, `add_crossing` y `add_bridge`.
 
+Una **conexión diagonal** (*Insertar › Conexiones › Conexión diagonal*) va recta entre los dos puntos en los que se hace clic, también inclinada: dos de
+ellas cambian los lugares de dos fases. Las diagonales que se cruzan no se unen, y en el extremo de una diagonal no va ningún símbolo de conexión.
+Comando: `add_wire` con los dos puntos.
+
 Comandos: `add_t_junction` (la dirección se toma de los hilos que hay allí cuando no se
 indica), `add_corner` (los brazos, de los hilos que hay allí, p. ej. `down left`),
 `add_crossing` (`line` vertical u horizontal, `variant` 1 o 2), `add_bridge`
