@@ -8,6 +8,7 @@ A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	일반
 A connection needs two different connection points	연결에는 서로 다른 두 연결점이 필요합니다
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	구속은 함 안의 두 요소의 서로에 대한 위치를 나타냅니다. 요소는 옮길 수 있으며 자동으로 따라가지 않습니다. 해결: 요소를 되돌리거나 구속의 값을 바꾸거나 구속을 삭제하십시오.
 A copper bar needs at least one segment	동바에는 구간이 하나 이상 필요합니다
+A device cannot join itself	장치를 자기 자신과 결합할 수 없습니다
 A mounting plane cannot be parallel to {}	장착면은 {}와(과) 평행할 수 없음
 A new formula {} needs its formula	새 수식 {}에는 수식이 필요합니다
 A new page type needs the built-in type it is based on: {}	새 페이지 유형에는 기반이 되는 기본 제공 유형이 필요합니다: {}
@@ -77,6 +78,7 @@ Allowed classes, comma separated: power, control, signal, fluid (empty: all)	쉼
 Allowed values separated by commas (empty: any value)	쉼표로 구분된 허용 값(비우면 모든 값)
 Also create a bus cable for every connection without cable	케이블이 없는 모든 연결에 버스 케이블도 만들기
 Also give the daylight autonomy and the hours of sun at every point of the grid	그리드의 모든 점에서 주광 자립도와 일조 시간도 제공
+Also give the devices without a tag one (their main functions on schematic pages), with only_open too	태그가 없는 장치에도 태그를 부여합니다(회로도 페이지에 있는 주 기능). only_open을 사용할 때도 적용됩니다
 Also give the illuminance at every point of the grid	그리드의 모든 점에서 조도도 제공
 Also properties without a value	값이 없는 속성도 포함
 Also remove entries the project no longer uses	프로젝트에서 더 이상 사용하지 않는 항목도 제거
@@ -96,9 +98,9 @@ Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<
 Angle in degrees, counter-clockwise	각도(도), 시계 반대 방향
 Another machine id (snake_case) than the one of the file, to have both	둘 다 유지하기 위한 파일과 다른 기계 ID(snake_case)
 Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	개체에 대해 속성 편집기에 묻습니다: 제공하는 값, 대화 상자의 필드 또는 지정한 필드의 값. 아무것도 변경하지 않습니다: 값은 set_properties가 씁니다
+Aspects and page_type separated by commas, e.g. page_type,function,location,document; empty: one level per page designation	쉼표로 구분된 측면과 page_type, 예: page_type,function,location,document, 비워 두면 페이지 식별자마다 한 레벨
 Aspects separated by commas, e.g. function,location	쉼표로 구분된 측면(예: function,location)
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	쉼표로 구분된 측면, 예: function,location,document(document: 페이지 식별자의 문서 종류 &, 생략하면 해당 코드가 제거됨)
-Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	쉼표로 구분된 측면, 예: function,location,document, 비워 두면 페이지 식별자마다 한 레벨
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	배치된 심볼에 기능 정의를 지정합니다(명칭과 스키마를 가져옴)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	장치에 부품을 지정합니다(프로젝트, 기본 제공 카탈로그 또는 부품 서버에서)
 Asynchronous motors add to the short-circuit current	비동기 모터가 단락 전류에 기여함
@@ -550,6 +552,7 @@ Give x and z with the number of one point: the point that is moved or the point 
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	건물에 피뢰 시스템을 설정하거나 변경합니다: 등급, 인하 도선 수 및 도체 부품; 용마루와 추녀마루의 수뢰 도체(평지붕에서는 메시), 시험 단자가 있는 인하 도선이 접지극까지; 또는 삭제합니다
 Gives a cabinet the mounting planes, the area of the mounting plate and the settings of items (fastening, drilling pattern, collision class, closed and preferred ducts) that another cabinet has and it lacks; no item is added, and what is left to do by hand is listed in open	다른 외함에 있고 이 외함에 없는 장착면, 장착 플레이트 영역, 항목 설정(고정 방식, 드릴 패턴, 충돌 클래스, 닫힘 및 우선 덕트)을 추가합니다. 항목은 추가되지 않으며 직접 해야 할 일은 open에 나열됩니다
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	페이지에 그 종류의 기본 제공 유형을 기반으로 한 유형을 지정합니다. 기능이 있는 페이지에는 그래픽 유형을 지정할 수 없습니다
+Gives a page template of the project a page type based on the built-in type of its kind, for the pages made from it; a graphic type is refused for a template with functions	프로젝트의 페이지 템플릿에 그 종류의 기본 제공 유형을 기반으로 한 페이지 유형을 지정하여 그 템플릿으로 만드는 페이지에 적용합니다. 기능이 있는 템플릿에는 그래픽 유형을 지정할 수 없습니다
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	프로젝트의 부품에 EULUMDAT(.ldt) 또는 IES(.ies) 파일 텍스트의 제조사 배광을 지정하거나 제거합니다. 조명 계산은 이 부품을 사용하는 모든 조명기구에 이를 사용합니다
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	벽 또는 지붕의 창문, 또는 방의 모든 창문에 특정 시점의 주광을 위한 블라인드를 지정하거나 기존 블라인드를 변경합니다: 빛의 투과 비율과 개구부 비율을 가진 직물, 또는 너비, 간격, 기울기, 반사율을 가진 슬랫, 그리고 내려간 정도. 새 블라인드는 끝까지 내려갑니다. 블라인드가 덮는 창문 부분은 블라인드를 통해서만 햇빛과 하늘빛을 통과시키며, 블라인드를 통과한 나머지는 방 안으로 산란시킵니다. 주광률은 블라인드 없이 계산됩니다
 Gives the area that begins at a terminal a terminal part, which counts once and whose function templates the terminals of the area fill in strip order, never one of the next area; the terminal becomes a main terminal. get_strip lists the areas with the templates still open and the terminals without one	단자에서 시작하는 영역에 단자 부품을 지정합니다. 이 부품은 한 번만 계수되며, 영역의 단자가 단자대 순서대로 그 기능 템플릿을 채우고 다음 영역의 단자는 채우지 않습니다. 해당 단자는 주 단자가 됩니다. get_strip은 영역별로 아직 비어 있는 템플릿과 템플릿이 없는 단자를 나열합니다
@@ -837,6 +840,7 @@ Lists the translation dictionary of the project texts (source line and translati
 Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	매크로 업데이트 스키마를 나열합니다. update_macro와 update_macro_boxes가 스키마로 선택하는 매크로 박스, 이름에 맞는 박스의 수, 프로젝트에 없는 이름, 스키마가 온 표준(general: 프로젝트 자체의 것)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	조명 계산에서 방이 가질 수 있는 용도를 각각이 요구하는 조도(lx), 균제도, 눈부심 등급(UGR) 한계와 함께 나열합니다
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	보기를 나열합니다 (기본 제공, 플러그인 및 프로젝트의 탐색기와 객체 목록): run_view의 이름, 제목 및 입력
+Lists what does not go together when a device joins another one (rename_device with merge): different values of a property, two main parts or main functions, connection point designations both have. Changes nothing	장치가 다른 장치에 결합될 때(rename_device의 merge) 맞지 않는 점을 나열합니다: 속성의 서로 다른 값, 두 개의 주 부품 또는 주 기능, 둘 다 가진 연결점 이름. 아무것도 변경하지 않습니다
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	시뮬레이션에서 회로가 움직이는 대상을 나열합니다: 프로젝트의 모션과 유체 회로도의 실린더용으로 만들어진 모션, 이를 움직이는 장치 및 위치 스위치
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	조명 계산이 방에 대해 아는 것을 나열합니다: 용도, 요구 조도(lx), 균제도, 작업면, 반사율, 그리고 조명기구와 방 평면도에서의 위치(x, z, mm), 바닥에서의 높이, 광속(lm), 전력(W), 배광의 출처(file, flux: 광속만 알려짐, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	장치가 나타나는 위치를 나열합니다. 페이지의 심볼과 패널 레이아웃의 항목을 각각 표현 유형과 함께 보여 줍니다 (multi_line, single_line, overview, panel_2d, layout_3d …)
@@ -1187,8 +1191,6 @@ Page name (default: next number)	페이지 이름(기본값: 다음 번호)
 Page template (list_page_templates) instead of kind	kind 대신 페이지 템플릿(list_page_templates)
 Page the copies go to (default: the same page)	복사본을 넣을 페이지(기본값: 같은 페이지)
 Page to move it to (default: its page)	이동할 대상 페이지(기본값: 심볼이 있는 페이지)
-Page {} cannot take the page type {}: it is not based on the type of its kind ({})	페이지 {0}은(는) 페이지 유형 {1}을(를) 가질 수 없습니다: 그 종류의 유형({2})을 기반으로 하지 않습니다
-Page {} holds functions, which a graphic page type does not take: {}	페이지 {}에 그래픽 페이지 유형이 받지 않는 기능이 있습니다: {}
 Page {} is not among the pages to copy	페이지 {}은(는) 복사할 페이지에 없습니다
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	번호가 새 구조에서 사용 중인 페이지는 다음 빈 번호를 받습니다. 지정하지 않으면 이동이 거부됩니다(기본값 false)
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	접미사(3.a)가 있는 페이지는 이전 페이지의 하위 페이지로 유지(기본값 true)
@@ -1632,6 +1634,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	회�
 T-connections: dot, large_dot or none	T 연결: dot, large_dot 또는 none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T분기점: 줄기의 방향. 브리지: 연결이 들어오는 쪽 (left, right, up 또는 down)
 Tag new devices by the format (default off: letter & n)	새 장치에 형식으로 태그 지정(기본값 끔: letter & n)
+Tag of the device it joins	결합 대상 장치의 태그
+Tag of the device that joins	결합되는 장치의 태그
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	첫 번째 장치의 태그. 마지막 번호가 이어집니다(기본값: 부품의 문자로 된 다음 빈 태그)
 Tag of the other device	다른 장치의 태그
 Tag of the terminal strip, e.g. -X1	단자대의 태그(예: -X1)
@@ -1799,6 +1803,7 @@ The standard; empty takes the pin back	표준. 비우면 고정을 해제합니�
 The straight line of a crossing: vertical or horizontal (default vertical)	교차의 직선: vertical 또는 horizontal (기본 vertical)
 The symbol {} is used by the pages {}: after this change no standard of the project would have it	심볼 {}은(는) 페이지 {}에서 사용됩니다. 이 변경 후에는 프로젝트의 어느 표준에도 없게 됩니다
 The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	심볼 {}(표준 {})은(는) 프로그램과 함께 제공됩니다. 프로젝트로 복사하고(copy_symbol_to_project) 복사본을 변경한 다음 as = {}로 표준에 복사하십시오
+The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)	태그를 지정하지 않고 배치한 심볼의 태그: number(다음 번호, 기본값), later(-K1?, 나중에 번호를 매김) 또는 empty(없음. 단자, 플러그, PLC 카드, 장치 박스 및 배치된 부품에는 그래도 번호를 매김)
 The text has no ladder rungs: give rungs	텍스트에 래더 가로줄이 없습니다: rungs를 지정하십시오
 The text height must be at least 0.5 mm	텍스트 높이는 0.5 mm 이상이어야 합니다
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	보기의 각 입력에 입력한 텍스트 (입력 이름별), 예: {\"text\": \"K1\"}
@@ -1924,6 +1929,7 @@ Unknown termination: {}	알 수 없는 마감 방식: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	알 수 없는 텍스트 필드: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable 또는 cable_definition)
 Unknown units: {} (mm, in or fraction)	알 수 없는 단위: {}(mm, in 또는 fraction)
 Unknown usage {}: use used, unused or deprecated	알 수 없는 사용 상태 {}: used, unused 또는 deprecated를 사용하십시오
+Unknown value for insertion: {} (number, later or empty)	insertion의 알 수 없는 값: {} (number, later 또는 empty)
 Unknown value for per: {} (connection or wire)	per의 알 수 없는 값: {} (connection 또는 wire)
 Unknown vertical anchor: {}	알 수 없는 세로 앵커: {}
 Unknown way of opening: {}	알 수 없는 열림 방식: {}
@@ -1985,6 +1991,7 @@ Wires crossing without connection: none, arc, bridge or gap	연결 없이 교차
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	보호 장치에 비해 너무 가는 전선과 케이블의 전압 강하(IEC 60204-1)
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	line이 0일 때: 연결이 이어지는 연결점, <심볼 ID>:<핀 인덱스>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	line이 0일 때: 연결이 시작되는 연결점, <심볼 ID>:<핀 인덱스>
+With merge: the keys of the properties (list_merge_conflicts) whose values are taken from the device that joins, in place of those of the existing one	merge와 함께: 기존 장치의 값 대신 결합되는 장치의 값을 사용할 속성의 키(list_merge_conflicts)
 With pages for every group: one page without rows while no group has any (default false)	그룹마다 새 페이지일 때: 어느 그룹에도 행이 없는 동안 행 없는 페이지 하나(기본값 false)
 With sort_connected also the PE terminals (default: they stay where they are)	sort_connected와 함께: PE 단자도 포함(기본값: 현재 위치에 유지)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	structure가 different이면 대상 페이지의 다른 측면만: +CAB2/3.4(기본값 false)
@@ -2063,6 +2070,8 @@ scale, scale_round or keep	scale, scale_round 또는 keep
 sequential, page_column, potential or format	sequential, page_column, potential 또는 format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium 또는 plastic
 source, target or none	source(원본), target(대상) 또는 none(없음)
+take is a list of property keys	take는 속성 키 목록입니다
+take needs merge	take에는 merge가 필요합니다
 text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text, multiline, integer, number, bool, choice, date, link 또는 quantity(기본값 text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt 또는 it
 too long	너무 김

@@ -83,6 +83,7 @@ Cable overview	Kabeloverzicht
 Cable tag	Kabelaanduiding
 Cable tag, e.g. -W20	Kabelcode, bijv. -W20
 Cables	Kabels
+Cables made by hand too	Ook met de hand gemaakte kabels
 Calculate	Berekenen
 Calculating …	Berekenen …
 Cancel	Annuleren
@@ -167,6 +168,7 @@ Controller	Controller
 Cooling	Koeling
 Copper	Koper
 Copper bars	Koperrails
+Copy	Kopiëren
 Core	Ader
 Cores	Aders
 Corner	Hoek
@@ -236,6 +238,7 @@ Documentation	Documentatie
 Documents	Documenten
 Done	Gereed
 Door	Deur
+Door (inside)	Deur (binnenkant)
 Door cutout	Deuruitsparing
 Download	Downloaden
 Download the report as an Excel workbook	Het rapport als Excel-werkmap downloaden
@@ -318,6 +321,7 @@ Function definitions	Functiedefinities
 Function template	Functiesjabloon
 Function test	Functietest
 Function text	Functietekst
+Function texts	Functieteksten
 Functional safety	Functionele veiligheid
 Functions	Functies
 Fuse	Zekering
@@ -697,11 +701,13 @@ Part numbers	Artikelnummers
 Part numbers that differ only in case	Artikelnummers die alleen in hoofdletters verschillen
 Part picture	Artikelafbeelding
 Part {}	Artikel {}
+Part {} exists already	Artikel {} bestaat al
 Partition	Scheidingswand
 Parts	Artikelen
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artikelen (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Goedgekeurd
 Password	Wachtwoord
+Paste	Plakken
 Phase sequence	Fasevolgorde
 Phases	Fasen
 Phone	Telefoon

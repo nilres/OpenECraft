@@ -40,6 +40,7 @@
 0: that of the use	0: значення призначення
 0: that of the use or of the room	0: значення призначення або приміщення
 0: the slats lie flat; 90: closed, the outer edge down; below 0: the outer edge up	0: ламелі лежать горизонтально; 90: закриті, зовнішній край донизу; нижче 0: зовнішній край догори
+0: the voltage of the part, unlimited without one	0: напруга виробу, без неї не обмежено
 1 cable duct	1 кабельний канал
 1 connection drawn automatically	Автоматично намальовано з’єднань: 1
 1 device	1 пристрій
@@ -157,6 +158,7 @@ Across flats	Розмір під ключ
 Active: a filter that is not active stays in the form and keeps every row	Активний: неактивний фільтр залишається у формі та зберігає всі рядки
 Actuators on the door	Органи керування на дверцятах
 Add I/O point texts	Додати тексти точки вводу-виводу
+Add a cable part…	Додати кабельний виріб…
 Add a command	Додати команду
 Add a fixing here	Додати кріплення тут
 Add a level	Додати рівень
@@ -557,6 +559,7 @@ Choose file…	Вибрати файл…
 Choose image…	Вибрати зображення…
 Choose pages	Вибрати сторінки
 Choose the building.	Виберіть будівлю.
+Choose the part by hand only	Вибирати виріб лише вручну
 Choose the symbol to draw instead	Виберіть символ, який буде намальовано замість нього
 Choose the symbol to replace	Виберіть символ, який буде замінено
 Chooses the pages whose structure starts with this	Вибирає сторінки, структура яких починається з цього
@@ -706,6 +709,7 @@ Connection classes	Класи з’єднань
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Точка визначення з’єднання: визначає номер, колір, переріз і жилу кабелю з’єднання
 Connection point designations	Позначення точок підключення
 Connection points 1 and 2 are connected inside	Точки підключення 1 і 2 з’єднані всередині
+Connection points both have: {}	Точки підключення, які мають обидва: {}
 Connection:	З’єднання:
 Connections ({})	З’єднання ({})
 Connections / harness	З’єднання / джгут
@@ -747,7 +751,6 @@ Copies the selection several times; devices get new tags, terminals new numbers.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Копіює символи плагінів до бібліотеки проєкту, де їх пропонує Центр вставлення; потім проєкт малює їх без плагінів
 Copies to {}	Копіює до {}
 Copper busbar system: click start and end point	Система мідних збірних шин: клацніть початкову й кінцеву точки
-Copy	Копіювати
 Copy / cut / paste (devices get new tags)	Копіювати / вирізати / вставити (пристрої отримують нові позначення)
 Copy as a new machine	Копіювати як новий верстат
 Copy as new	Копіювати як новий
@@ -766,6 +769,7 @@ Core designations separated by blanks	Позначення жил, розділ�
 Core labels placed by hand	Написи жил розміщено вручну
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Жили 1, 2, 3 … для перетнутих проводів, плюс GNYE
 Cores against the part: not verified, the part is unknown or states none	Жили відносно виробу: не перевірено, виріб невідомий або не вказує жил
+Cores needed	Потрібно жил
 Cores of the part the cable does not have: {}	Жили виробу, яких немає в кабелі: {}
 Corner {}	Кут {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Кут: два проводи під прямим кутом; за ввімкненого автоз'єднання точки підключення навпроти його плечей з'єднуються з ним
@@ -837,6 +841,7 @@ Dark grid	Темна сітка
 Dash-dot	Штрихпунктирна
 Dashed	Штрихова
 Data entered by hand was replaced in {} macro boxes	Введені вручну дані замінено в рамках макросів: {}
+Data of the cable, its potentials or the part is missing, so this was not compared	Бракує даних кабелю, його потенціалів або виробу, тому порівняння не виконано
 Data of the project: {}	Дані проєкту: {}
 Day	День
 Daylight	Денне світло
@@ -933,6 +938,7 @@ Device markers	Таблички пристроїв
 Device number	Номер пристрою
 Device numbering	Нумерація пристроїв
 Device numbering…	Нумерація пристроїв…
+Device numbering… gives these devices their tags later. Terminals, plugs, PLC cards, device boxes and placed parts always get a tag.	Нумерація пристроїв… надасть цим пристроям позначення пізніше. Клеми, штекери, плати ПЛК, блоки пристроїв і розміщені вироби завжди отримують позначення.
 Device properties	Властивості пристрою
 Device selection	Вибір пристрою
 Device tags ({} of {} change)	Позначення пристроїв (змінюється {} з {})
@@ -954,6 +960,7 @@ Devices placed: {}, no room here for {}	Розміщено пристроїв: {
 Devices to place	Пристрої для розміщення
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Пристрої, головна функція яких знаходиться в рамці, отримують задані тут позначення; порожні аспекти успадковуються від сторінки або зовнішньої рамки.
 Devices without a symbol: with tag, part and description, one or a numbered row, to be placed from the Devices pane later	Пристрої без символу: з позначенням, виробом і описом, один або пронумерований ряд, для подальшого розміщення з панелі «Пристрої»
+Devices without a tag too	Також пристрої без позначення
 Devices, connections and terminals: filter, fill, find and replace, CSV	Пристрої, з’єднання та клеми: фільтрування, заповнення, пошук і заміна, CSV
 Dew point	Точка роси
 Diameter	Діаметр
@@ -1008,7 +1015,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	Також виконані
 Done.	Готово.
 Door (front)	Двері (спереду)
-Door (inside)	Двері (зсередини)
 Door NC data (DWG)	Дані ЧПК дверцят (DWG)
 Door NC data (DXF)	Дані ЧПК дверей (DXF)
 Door clearance	Вільний простір дверей
@@ -1095,6 +1101,7 @@ Duct fill	Заповнення каналу
 Duct fill limit	Межа заповнення каналу
 Duplicate	Дублювати
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	Напр., один для двигуна й один для його гальма; інакше один кабель на пару пристроїв
+Each cable takes the first part of the list with enough cores for its connections and spares, never a thinner one or one for a lower voltage.	Кожен кабель отримує перший виріб списку, у якому досить жил для з’єднань і резерву, але не тонший і не на меншу напругу.
 Each click into the page places the next one; Esc ends it	Кожне клацання на сторінці розміщує наступну; Esc завершує
 Each device tag of the column links to its device on a report page	Кожне позначення пристрою в стовпці веде до його пристрою на сторінці звіту
 Each example builds on the one before and shows more of the features.	Кожен приклад ґрунтується на попередньому та показує більше функцій.
@@ -1350,7 +1357,6 @@ Full screen	Повноекранний режим
 Fullest stretch	Найбільш заповнена ділянка
 Function properties	Властивості функції
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Текст функції для функцій у цьому стовпці, які не мають власного (перелік пристроїв, схеми клем, штекерів і ПЛК)
-Function texts	Тексти функцій
 Function texts of the device…	Тексти функцій пристрою…
 Function texts of {}	Тексти функцій: {}
 Function {}	Функція {}
@@ -1384,6 +1390,7 @@ Generator junction box	Генераторна з'єднувальна короб
 Generic	Загальний
 German zones (DIN 18015-3)	Німецькі зони (DIN 18015-3)
 Getting started	Початок роботи
+Give a tag to be numbered later (-K1?)	Надати позначення для пізнішої нумерації (-K1?)
 Give new ID	Призначити новий ID
 Give these pages the next free numbers	Надати цим сторінкам наступні вільні номери
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Присвоює пристроям, літери яких не відповідають, код їхнього класу (усім їхнім функціям); зайняте позначення отримує наступний номер
@@ -1731,6 +1738,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Не показ
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	У 3D-вигляді не показувати кришки всіх кабельних каналів: дроти в них стає видно
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Не показувати модулі фотоелектричних полів у 3D-виді: видно рейки, покрівельні гаки, опори, заземлення й кабелі
 Leave repeated values of the first column blank	Залишати повторювані значення першого стовпця порожніми
+Leave the device without a tag	Залишити пристрій без позначення
 Left / top edge	Лівий / верхній край
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Залишено без змін ({}): немає місця, упоперек проходить кабельний канал або встановлене на них опинилося б за кінцем
 Left button	Ліва кнопка
@@ -1853,6 +1861,7 @@ Made by hand, as the machining strategy says: {}	Робиться вручну, 
 Made by machine	Робиться на верстаті
 Main earthing busbar	Головна заземлювальна шина
 Main part of the device	Основний виріб пристрою
+Main part: {} stays, {} becomes a further part	Головний виріб: {} залишається, {} стає додатковим виробом
 Main working window	Головне робоче вікно
 Make main terminals	Зробити головними клемами
 Make ordinary terminals	Зробити звичайними клемами
@@ -2039,6 +2048,7 @@ New page	Нова сторінка
 New page after the current one	Нова сторінка після поточної
 New page from template	Нова сторінка із шаблону
 New page in this section	Нова сторінка в цьому розділі
+New page of type {}	Нова сторінка типу {}
 New pages for every group (strip, plug, cable, device …)	Нові сторінки для кожної групи (колодка, штекер, кабель, пристрій …)
 New partition	Нова перегородка
 New plate on stand-offs	Нова панель на стійках
@@ -2103,6 +2113,7 @@ No blinds	Без сонцезахисту
 No bus systems.	Немає шинних систем.
 No busbar	Без шини
 No cable passage to {}: wires to it are not routed	Немає кабельного проходу до {}: проводи до нього не прокладаються
+No cable to choose a part for.	Немає кабелю, для якого треба вибрати виріб.
 No cables defined.	Кабелі не визначено.
 No cables yet. Draw a cable definition across wires or add a cable.	Кабелів ще немає. Намалюйте визначення кабелю через проводи або додайте кабель.
 No change requests yet.	Запитів на зміни ще немає.
@@ -2142,6 +2153,7 @@ No other cabinet in the project	У проєкті немає іншої шафи
 No other symbol fits these placements	Жоден інший символ не підходить для цих розміщень
 No panel items: place the devices in the panel layout.	Немає елементів компонування: розмістіть пристрої в компонуванні шафи.
 No part matches.	Немає відповідних виробів.
+No part of the list fits	Жоден виріб списку не підходить
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	Ще немає виробів із позначкою монтажу на підлогу. Позначте виріб у керуванні виробами: редактор виробів › Дані монтажу › Монтаж на підлогу.
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	Ще немає виробів із позначкою настінного монтажу. Позначте виріб у керуванні виробами: редактор виробів › Дані монтажу › Настінний монтаж.
 No parts of the product group Cables in the parts database.	У базі даних виробів немає виробів групи продуктів «Кабелі».
@@ -2173,6 +2185,7 @@ No subprojects were taken out of this project.	З цього проєкту не
 No symbol found	Символ не знайдено
 No symbol found. Change the search or switch a filter off.	Символ не знайдено. Змініть пошук або вимкніть фільтр.
 No symbol that can be replaced is placed in the project.	У проєкті не розміщено жодного символу, який можна замінити.
+No tag	Без позначення
 No terminal strips: place terminals in a schematic first.	Немає клемних колодок: спочатку розмістіть клеми на схемі.
 No user symbols yet. Create one or copy a built-in symbol.	Символів користувача ще немає. Створіть символ або скопіюйте вбудований.
 No voltage: no source reaches this wire	Немає напруги: жодне джерело не досягає цього проводу
@@ -2249,6 +2262,7 @@ Number of uses	Кількість використань
 Number pins	Нумерувати контакти
 Number prefix	Префікс номера
 Number terminals	Нумерувати клеми
+Number the device	Пронумерувати пристрій
 Number the pages with every generation	Нумерувати сторінки при кожному створенні
 Number the parts	Пронумерувати вироби
 Number wires	Нумерувати проводи
@@ -2515,7 +2529,6 @@ Parts store	Довідник виробів
 Parts with functions: the device gets the part, its first function is placed.	Вироби з функціями: пристрій отримує виріб, його перша функція розміщується.
 Parts without a device ({})	Вироби без пристрою ({})
 Parts: {}	Вироби: {}
-Paste	Вставити з буфера
 Paste and keep tags	Вставити й зберегти позначення
 Paste pages adapted	Вставити сторінки зі змінами
 Paste pages adapted…	Вставити сторінки зі змінами…
@@ -2836,8 +2849,8 @@ Removes the list of this kind: its items are looked up in the project's list aga
 Removes the mounting plane with everything mounted on it	Вилучає монтажну площину з усім, що на ній змонтовано
 Removes the option; its content stays in the project	Вилучає опцію; її вміст залишається в проєкті
 Removes the section; its objects stay in the option	Вилучає розділ; його об’єкти залишаються в опції
-Removes this drawing and those of the levels below it	Видаляє це креслення та креслення нижчих рівнів
 Removes the user properties nothing in the project uses, in one undo step: {}	Видаляє одним кроком скасування властивості користувача, які ніщо в проєкті не використовує: {}
+Removes this drawing and those of the levels below it	Видаляє це креслення та креслення нижчих рівнів
 Rename	Перейменувати
 Rename device	Перейменувати пристрій
 Rename devices	Перейменувати пристрої
@@ -3138,6 +3151,9 @@ Select an item in the list or in the 3D view.	Виберіть елемент у
 Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	Вибирайте й перетягуйте елементи; маркери вибраного змінюють його розмір, круглий маркер повертає його; Del видаляє
 Select and drag nodes and outlines, the corners of a selected outline and its round handle; drag the background to pan, scroll to zoom	Вибирайте й перетягуйте вузли та контури, кути вибраного контуру та його круглий маркер; перетягніть фон для панорамування, прокручуйте для масштабування
 Select assembly	Вибрати збірку
+Select cable parts	Вибрати кабельні вироби
+Select cable parts leaves this cable alone	Команда «Вибрати кабельні вироби» не чіпає цей кабель
+Select cable parts…	Вибрати кабельні вироби…
 Select device	Вибрати пристрій
 Select none	Зняти виділення
 Select objects on the page first	Спершу виділіть об'єкти на сторінці
@@ -3337,6 +3353,7 @@ Source project	Вихідний проєкт
 Space	Пробіл
 Space behind the door that devices must keep free (door-mounted devices, handles)	Простір за дверима, який пристрої мають залишати вільним (пристрої на дверях, ручки)
 Space kept free of routes, or for one class only: click two corners	Простір, вільний від трас або лише для одного класу: клацніть два кути
+Spare cores	Резервні жили
 Spare terminal {} added to {}	Резервну клему {} додано до {}
 Spare terminals	Резервні клеми
 Special text	Спеціальний текст
@@ -3575,6 +3592,7 @@ The daylight of the rooms over the year of weather of the plot: the share of the
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Дні зліва направо, години кожного знизу догори, у кольорах середньої освітленості на робочій площині; лінії позначають години використання
 The definition was changed meanwhile: Save replaces that version	Визначення тим часом змінилося: «Зберегти» замінить цю версію
 The description and the values of the existing device stay; only missing ones are filled in.	Опис і значення наявного пристрою залишаються; доповнюються лише відсутні.
+The device has {} main functions afterwards	Після цього головних функцій у пристрою: {}
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Пристрій або відгалужувальна коробка кола, від якої йде кабель наступного пристрою: там коло розгалужується
 The devices do not fit onto the rail	Пристрої не вміщуються на рейці
 The devices of a page move along with its structure. An empty name takes the free name shown.	Пристрої сторінки переходять разом з її структурою. Порожня назва отримує показану вільну назву.
@@ -3640,6 +3658,7 @@ The linked file is not found; the embedded copy is drawn	Пов’язаний �
 The list changed since it was shown	Список змінився відтоді, як його було показано
 The list changed since it was shown. Try again.	Список змінився з моменту показу. Повторіть спробу.
 The list changed since it was shown; nothing was changed.	Список змінився після показу; нічого не змінено.
+The list is empty: every cable part is taken, the nearest cross-section and then the fewest cores first.	Список порожній: береться будь-який кабельний виріб, спершу найближчий переріз, потім найменше жил.
 The list is not complete.	Список неповний.
 The list of the wires selected on the page shown, exported or not; they are not recorded as exported	Список проводів, вибраних на показаній сторінці, експортованих чи ні; вони не позначаються як експортовані
 The local recovery copy is of {}: your latest changes are not in it yet	Локальна копія відновлення від {}: ваших останніх змін у ній ще немає
@@ -3857,6 +3876,8 @@ The {} marked terminals of {}	Позначені клеми ({}) колодки 
 Their places, sizes and busbars are set in the Buildings pane.	Їхні місця, розміри й шини задаються на панелі «Будівлі».
 Theme	Тема
 Then by…	Потім за…
+Then choose their parts from the preselection list	Потім вибрати їхні вироби зі списку попереднього вибору
+Then number the generated cables	Потім пронумерувати створені кабелі
 There are several planned devices {} in the segment: change the tag of one of them	У сегменті кілька запланованих пристроїв {}: змініть позначення одного з них
 There are several segments {}: rename one of them	Є кілька сегментів {}: перейменуйте один із них
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Ці аспекти залишаються на сторінці, і її пристрої їх успадковують, але повна назва сторінки, перехресні посилання та номери сторінок їх пропускають
@@ -4009,6 +4030,7 @@ Uses of the properties	Використання властивостей
 Value sets	Набори значень
 Values (KEY=value; …)	Значення (KEY=значення; …)
 Values separated by commas	Значення через кому
+Values that differ: choose the one that stays	Різні значення: виберіть те, що залишиться
 Values without a property definition (free project properties, removed definitions)	Значення без визначення властивості (вільні властивості проєкту, вилучені визначення)
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Клапанні острови, блоки підготовки повітря та розподільні плити: їхні гідропневматичні пристрої в порядку місць, розділені пробілами.
 Variable	Змінна
@@ -4044,6 +4066,7 @@ Visible	Видимий
 Voltage (line to line)	Напруга (лінійна)
 Voltage at maximum power	Напруга за максимальної потужності
 Voltage drop: {} V ({} %)	Спад напруги: {} V ({} %)
+Voltage up to	Напруга до
 Voltage: {} V AC	Напруга: {} V AC
 Voltage: {} V DC	Напруга: {} V DC
 WASM plugin (ZIP)	Плагін WASM (ZIP)
@@ -4082,6 +4105,7 @@ Wheel and touch	Коліщатко та дотик
 Wheel: zoom · drag: move · click on a room: its floor plan	Коліщатко: масштаб · перетягування: зсув · клац по приміщенню: його план
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Коліщатко: масштаб · перетягування: зсув · клацання по приміщенню: його план · перетягніть кут межі ділянки
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Коліщатко: масштаб · правий клік: скасувати · графіка прив’язується до 0,5 мм, точки підключення – до сітки 4 мм
+When a symbol is placed	Під час розміщення символу
 When it differs from the page	Якщо відрізняється від сторінки
 Where	Положення
 Where it is on its way; drag to put it there by hand	Положення на шляху; перетягніть, щоб задати його вручну
@@ -4253,6 +4277,7 @@ empty	порожньо
 from the definition point on page {}	з точки визначення на сторінці {}
 from the parts	з виробів
 from the wire	з проводу
+from this many cores in use	починаючи з такої кількості зайнятих жил
 given	задана
 horizontal	горизонтально
 if	якщо
@@ -4344,6 +4369,7 @@ x {}, z {}	x {}, z {}
 {} (in development)	{} (у розробці)
 {} (locked by {})	{} (заблоковано користувачем {})
 {} (missing)	{} (відсутня)
+{} (new)	{} (новий)
 {} (no such device)	{} (немає такого пристрою)
 {} (not defined)	{} (не визначено)
 {} (not placed in the layout)	{} (не розміщено в компонуванні)
@@ -4394,6 +4420,8 @@ x {}, z {}	x {}, z {}
 {} cannot be upgraded where it is, as its original cannot be kept beside it: {}.	{} не можна перетворити на місці, оскільки оригінал не можна зберегти поруч: {}.
 {} catalog parts added	Додано виробів каталогу: {}
 {} cells changed	Змінено клітинок: {}
+{} cells changed, new: {}	Змінено комірок: {}, нові: {}
+{} cells changed, new: {}, {} problems: {}	Змінено комірок: {}, нові: {}, проблеми ({}): {}
 {} cells changed, {} problems: {}	Змінено клітинок: {}, проблем: {}: {}
 {} change requests added, {} updated	Запитів на зміни додано: {}, оновлено: {}
 {} changed since mounted · {} problems	Змінено після встановлення: {} · проблем: {}

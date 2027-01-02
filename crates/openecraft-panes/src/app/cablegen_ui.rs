@@ -24,6 +24,9 @@ pub struct CableGen {
     pub range: Range,
     pub per_function: bool,
     pub no_lines: bool,
+    /// Number the generated cables and choose their parts in the same step.
+    pub number: bool,
+    pub select: bool,
     /// What a run would do, with the project, the analysis and the settings it is of.
     preview: Option<((u64, u64, Options), Outcome)>,
 }
@@ -55,7 +58,7 @@ impl CableGen {
 
     /// The arguments of `generate_lines` for these settings.
     pub fn args(&self, session: &Session, selected: &BTreeSet<String>) -> Value {
-        let mut args = json!({ "per_function": self.per_function, "draw": !self.no_lines });
+        let mut args = json!({ "per_function": self.per_function, "draw": !self.no_lines, "number": self.number, "select": self.select });
         match self.range {
             Range::Project => {}
             Range::Page => args["pages"] = session.prj.pages.get(session.page).map(openecraft_core::structure::page_full_name).unwrap_or_default().into(),
@@ -93,15 +96,18 @@ impl CableGen {
         let mut lines = !self.no_lines;
         ui.checkbox(&mut lines, tr("Draw cable definition lines"));
         self.no_lines = !lines;
+        ui.checkbox(&mut self.number, tr("Then number the generated cables"));
+        ui.checkbox(&mut self.select, tr("Then choose their parts from the preselection list"));
         ui.separator();
         let mut work = false;
+        let (number, select) = (self.number, self.select);
         match self.preview(session, selected) {
             None => {
                 ui.weak(tr("The project is being analysed…"));
                 ui.ctx().request_repaint_after(std::time::Duration::from_millis(100));
             }
             Some(run) => {
-                work = !run.removed.is_empty() || run.cables.iter().any(|c| c.changed);
+                work = !run.removed.is_empty() || (number || select) && !run.cables.is_empty() || run.cables.iter().any(|c| c.changed);
                 preview_table(ui, run);
             }
         }
