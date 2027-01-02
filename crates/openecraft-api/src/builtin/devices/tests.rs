@@ -1231,6 +1231,29 @@ fn groups_of_devices_are_left_out_of_the_automatic_numbering() {
 }
 
 #[test]
+fn a_copy_counts_the_number_before_the_letters_by_the_setting() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, _) = setup();
+    let prj = Project::new_default();
+    let page = prj.pages[0].id;
+    let prj = step(&p, &prj, "place_symbol", json!({ "page": "1", "symbol": "coil", "tag": "-2K5", "x": 80, "y": 40 }), true, &[page]);
+    let copy = json!({ "page": "1", "ids": [prj.pages[0].symbols[0].id], "dx": 0, "dy": 40 });
+    let last = |prj: &Project| prj.pages[0].symbols.last().unwrap().tag.clone();
+    assert_eq!(last(&step(&p, &prj, "copy_items", copy.clone(), true, &[page])), "-K2");
+    assert!(!serde_json::to_string(&prj.device_tags).unwrap().contains("paste_prefix"), "the default is not stored");
+    let on = step(&p, &prj, "device_tags", json!({ "paste_prefix": true }), true, &[]);
+    let back: openecraft_core::allocation::DeviceTags = serde_json::from_str(&serde_json::to_string(&on.device_tags).unwrap()).unwrap();
+    assert!(back.paste_prefix, "read back");
+    // The question of the editor: stored, and no matter to a command.
+    assert!(!serde_json::to_string(&prj.device_tags).unwrap().contains("paste_ask"), "the default is not stored");
+    let asked = step(&p, &prj, "device_tags", json!({ "paste_ask": true }), true, &[]);
+    let back: openecraft_core::allocation::DeviceTags = serde_json::from_str(&serde_json::to_string(&asked.device_tags).unwrap()).unwrap();
+    assert!(back.paste_ask, "read back");
+    assert_eq!(last(&step(&p, &asked, "copy_items", copy.clone(), true, &[page])), "-K2");
+    assert_eq!(last(&step(&p, &on, "copy_items", copy, true, &[page])), "-3K5");
+}
+
+#[test]
 fn a_part_brings_its_schematic_and_3d_macros_and_snaps_by_its_mounting_points() {
     use crate::builtin::step_testing::{setup, step};
     use openecraft_core::macros::Macro;

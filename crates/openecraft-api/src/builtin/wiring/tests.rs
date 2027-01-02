@@ -48,7 +48,17 @@ fn numbering_of_wires_devices_and_pages() {
     assert_eq!(set["skip_kinds"], json!(["pe"]));
     assert!(run(&mut s, "set_wire_numbering", json!({ "scheme": "random" })).is_err());
     assert!(run(&mut s, "set_wire_numbering", json!({ "skip_kinds": "earth" })).is_err());
+    let set = run(&mut s, "set_wire_numbering", json!({ "trades": "Electrical, process", "functions": ["fn.no"], "conductors": "bundle", "hidden": true })).unwrap();
+    assert_eq!((&set["trades"], &set["functions"], &set["conductors"], &set["hidden"]), (&json!(["electrical", "process"]), &json!(["fn.no"]), &json!(["bundle"]), &json!(true)));
+    assert!(run(&mut s, "set_wire_numbering", json!({ "conductors": "pipe" })).is_err());
+    let set = run(&mut s, "set_wire_numbering", json!({ "trades": "", "functions": [], "conductors": "", "hidden": false })).unwrap();
+    assert_eq!((&set["trades"], &set["functions"], &set["conductors"], &set["skip_kinds"]), (&json!([]), &json!([]), &json!([]), &json!(["pe"])));
     assert!(run(&mut s, "set_wire_numbering", json!({ "per": "cable" })).is_err());
+    assert!(run(&mut s, "set_wire_numbering", json!({ "groups": [{ "by": "device" }] })).is_err(), "no device");
+    assert!(run(&mut s, "set_wire_numbering", json!({ "groups": [{ "format": "{pgae}" }] })).is_err());
+    let set = run(&mut s, "set_wire_numbering", json!({ "groups": [{ "name": "Cards", "by": "plc", "sub": { "scope": "page" } }] })).unwrap();
+    assert_eq!((&set["groups"][0]["by"], &set["groups"][0]["sub"]["scope"], &set["scheme"]), (&json!("plc"), &json!("page"), &json!("format")));
+    assert_eq!(run(&mut s, "set_wire_numbering", json!({ "groups": [] })).unwrap()["groups"], json!([]));
     assert_eq!(set["per"], "connection");
     let per_wire = run(&mut s, "set_wire_numbering", json!({ "per": "Wire" })).unwrap();
     assert_eq!((per_wire["per"].as_str(), per_wire["scheme"].as_str()), (Some("wire"), Some("format")));

@@ -158,7 +158,7 @@ fn importing_a_csv_is_one_named_step_with_exact_undo_and_redo() {
     let mut session = Session::new(openecraft_core::sample::demo_project(), None);
     let csv = edited_csv(&mut session, &plugins);
     let (before, rev) = (project(&session), session.history.rev);
-    let Imported { changed: n, problems, .. } = import_csv(&mut session, &plugins, TableKind::Devices, &csv, &[]).unwrap();
+    let Imported { changed: n, problems, .. } = import_csv(&mut session, &plugins, TableKind::Devices, "", &csv, &[]).unwrap();
     assert_eq!((n, problems.len()), (1, 0));
     assert_eq!(session.prj.devices["-K1"].description, "Main contactor");
     assert_eq!(session.history.rev, rev + 1);
@@ -176,7 +176,7 @@ fn a_file_refused_as_a_whole_changes_nothing_and_makes_no_step() {
     let mut session = Session::new(openecraft_core::sample::demo_project(), None);
     let (before, rev, writes) = (project(&session), session.history.rev, session.prj.writes());
     for text in ["", "Tag;x\n"] {
-        assert!(import_csv(&mut session, &plugins, TableKind::Devices, text, &[]).is_err());
+        assert!(import_csv(&mut session, &plugins, TableKind::Devices, "", text, &[]).is_err());
     }
     assert_eq!((project(&session), session.history.rev, session.prj.writes()), (before, rev, writes));
 }
@@ -188,11 +188,11 @@ fn a_row_that_is_not_there_is_a_problem_and_a_file_with_no_change_makes_no_step(
     let csv = edited_csv(&mut session, &plugins);
     let rev = session.history.rev;
     let only_stale = "Key;Description\n-Z9;x\n";
-    let Imported { changed: n, problems, .. } = import_csv(&mut session, &plugins, TableKind::Devices, only_stale, &[]).unwrap();
+    let Imported { changed: n, problems, .. } = import_csv(&mut session, &plugins, TableKind::Devices, "", only_stale, &[]).unwrap();
     assert_eq!((n, problems), (0, vec!["Row -Z9 not found".to_string()]));
     assert_eq!(session.history.rev, rev);
     // The rows that are there change; the one that is not is a problem.
-    let Imported { changed: n, problems, .. } = import_csv(&mut session, &plugins, TableKind::Devices, &(csv + "-Z9;-Z9;;;;\n"), &[]).unwrap();
+    let Imported { changed: n, problems, .. } = import_csv(&mut session, &plugins, TableKind::Devices, "", &(csv + "-Z9;-Z9;;;;\n"), &[]).unwrap();
     assert_eq!((n, problems.len()), (1, 1));
     assert_eq!(session.history.rev, rev + 1);
 }
@@ -203,7 +203,7 @@ fn a_new_row_is_part_of_the_one_step_of_the_import() {
     let mut session = Session::new(openecraft_core::sample::demo_project(), None);
     let csv = edited_csv(&mut session, &plugins) + ";-K90;;Spare relay;;\n";
     let (before, rev) = (project(&session), session.history.rev);
-    let done = import_csv(&mut session, &plugins, TableKind::Devices, &csv, &[]).unwrap();
+    let done = import_csv(&mut session, &plugins, TableKind::Devices, "", &csv, &[]).unwrap();
     assert_eq!((done.changed, done.created, done.problems.len()), (1, vec!["-K90".to_string()], 0));
     assert_eq!((session.history.rev, session.prj.devices["-K90"].description.as_str()), (rev + 1, "Spare relay"));
     let after = project(&session);
@@ -222,6 +222,60 @@ fn an_edit_still_open_is_committed_before_the_import() {
     let mut s = session.prj.wire_settings.clone();
     s.reroute = !s.reroute;
     openecraft_panes::app::wires_ui::open_wire_settings(&mut session, s).unwrap();
-    import_csv(&mut session, &plugins, TableKind::Devices, &csv, &[]).unwrap();
+    import_csv(&mut session, &plugins, TableKind::Devices, "", &csv, &[]).unwrap();
     assert_eq!(session.history.rev, rev + 2);
+}
+
+#[test]
+fn a_scheme_is_saved_shown_read_back_and_deleted_each_as_one_step() {
+    let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    let mut session = demo_session();
+    let mut edit = SchemeEdit::new(&session.prj, TableKind::Devices, None);
+    edit.name = "List".into();
+    edit.columns.retain(|c| ["Description", "Part"].contains(&c.name.as_str()));
+    edit.columns.reverse();
+    edit.columns[0].information = true;
+    let mut st = TablesUi { edit: Some(edit), ..Default::default() };
+    let (before, rev) = (project(&session), session.history.rev);
+    scheme_step(&mut session, &mut st, TableKind::Devices, SchemeAsk::Save).unwrap();
+    assert_eq!((session.history.rev, st.scheme.as_str(), st.edit.is_none()), (rev + 1, "List", true));
+    let p = openecraft_core::interchange::profile(&session.prj, "List").unwrap().clone();
+    assert_eq!((p.options["columns"].as_str(), p.options["information"].as_str()), ("Part;Description", "Part"));
+    // The editor opens it again as it was saved, the columns left out at the end.
+    let again = SchemeEdit::new(&session.prj, TableKind::Devices, Some(&p));
+    assert_eq!(again.profile(&session.prj, TableKind::Devices).unwrap(), p);
+    assert_eq!(again.columns.iter().filter(|c| c.shown).count(), 2);
+    frame(&mut session, &mut st);
+    assert_eq!(st.column, 2, "the only column of the scheme that may change");
+
+    let done = import_csv(&mut session, &plugins, TableKind::Devices, "List", "Key;Part;Description\n-K1;OTHER;By scheme\n", &[]).unwrap();
+    assert_eq!((done.changed, done.problems.len()), (1, 0));
+    assert_eq!(session.prj.devices["-K1"].description, "By scheme");
+    session.undo();
+
+    // A new scheme does not write over one of the same name, of whichever table.
+    let mut other = SchemeEdit::new(&session.prj, TableKind::Cables, None);
+    other.name = "List".into();
+    assert!(other.profile(&session.prj, TableKind::Cables).is_err());
+
+    // The one being edited is deleted, whichever is chosen.
+    st.edit = Some(again);
+    st.scheme.clear();
+    scheme_step(&mut session, &mut st, TableKind::Devices, SchemeAsk::Delete).unwrap();
+    assert_eq!(project(&session), before);
+}
+
+#[test]
+fn a_scheme_without_a_name_or_a_column_is_not_saved() {
+    let mut session = demo_session();
+    let rev = session.history.rev;
+    let mut edit = SchemeEdit::new(&session.prj, TableKind::Devices, None);
+    let mut st = TablesUi { edit: Some(edit.clone()), ..Default::default() };
+    assert!(scheme_step(&mut session, &mut st, TableKind::Devices, SchemeAsk::Save).is_err());
+    edit.name = "List".into();
+    edit.columns.iter_mut().for_each(|c| c.shown = false);
+    st.edit = Some(edit);
+    assert!(scheme_step(&mut session, &mut st, TableKind::Devices, SchemeAsk::Save).is_err());
+    assert_eq!(session.history.rev, rev);
+    assert!(st.edit.is_some(), "the entries stay to be corrected");
 }

@@ -101,6 +101,7 @@ Folder of the skill, made if it is missing, for example .claude/skills/openecraf
 Folder the copies go into	Map waarin de kopieën komen
 Folder with project files	Map met projectbestanden
 Folder with project files (instead of a database; default: the current folder)	Map met projectbestanden (in plaats van een database; standaard: de huidige map)
+For a BMEcat catalog: name of the parts import scheme of the open project (default: the one for its supplier)	Voor een BMEcat-catalogus: naam van het importschema voor artikelen van het geopende project (standaard: dat voor de leverancier)
 Further parameters of the export as name=value, separated by commas	Verdere parameters van de export als naam=waarde, gescheiden door komma's
 GSDML or ESI file	GSDML- of ESI-bestand
 Generates a schematic page per planned device that has a macro and is not in the schematic yet	Genereert een schemapagina per gepland apparaat dat een macro heeft en nog niet in het schema staat
@@ -312,8 +313,10 @@ The parts server has no form library yet	De onderdelenserver heeft nog geen form
 The project has no file yet: pass a path	Het project heeft nog geen bestand: geef een pad op
 The project has no title blocks, report schemes or plot frames of its own	Het project heeft geen eigen titelblokken, rapportschema's of plotkaders
 The project server has no project {} for this user	De projectserver heeft geen project {} voor deze gebruiker
+The scheme {} is of the table {}	Het schema {} hoort bij de tabel {}
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	De toestand van de lopende simulatie: apparaten met spanning, stroom en vermogen, potentialen en de toestandswisselingen tot nu toe
 The table a pane of a plugin shows of the open project (the panes: plugins)	De tabel die een paneel van een plug-in van het geopende project toont (de panelen: plugins)
+The table scheme (export profile) the file was written with	Het tabelschema (exportprofiel) waarmee het bestand is geschreven
 The value; empty removes the value of the level	De waarde; leeg verwijdert de waarde van het niveau
 This command needs a project: --project <file>	Deze opdracht heeft een project nodig: --project <bestand>
 This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Dit project is van voordat tekstgrootten hoogten van de hoofdletters waren (ISO 3098): de teksten worden ongeveer 11 % groter afgedrukt. upgrade_text_heights --mode scale behoudt de afgedrukte hoogte, scale_round rondt die af op 0,1 mm, keep laat de getallen staan

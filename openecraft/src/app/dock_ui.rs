@@ -416,6 +416,10 @@ impl App {
                 if let Some((name, bytes)) = out.xlsx {
                     self.export_bytes(&ctx, name, ("Excel", "xlsx"), &bytes);
                 }
+                if let Some(p) = out.profile {
+                    let e = self.plugins.exporter(&p.exporter).cloned();
+                    self.run_profile(&ctx, &p, e.as_ref());
+                }
                 if let Some(kind) = out.import {
                     self.io.open(&ctx, Purpose::Table(kind));
                 }
@@ -514,6 +518,9 @@ impl App {
                 let out = super::engineering::strips_pane(&mut self.session, &self.plugins, &mut self.eng, can_add, &sections, ui);
                 if let Some(optimize) = &mut self.eng.optimize {
                     optimize.project.get_or_insert(self.current);
+                }
+                if let Some(generate) = &mut self.eng.generate {
+                    generate.project.get_or_insert(self.current);
                 }
                 let ctx = ui.ctx().clone();
                 for e in out.errors {
@@ -1145,6 +1152,7 @@ impl App {
         self.editor.full_crosshair = self.shell.full_crosshair;
         self.editor.dynamic.on = self.shell.dynamic_input;
         self.editor.show_switched_off = !self.shell.hide_switched_off;
+        self.editor.can_ask_paste = true;
         self.simulation_on_page(page);
         self.drag_objects_to_project(&ctx);
         let (out, failure) = page_pane(&mut self.session, &mut self.editor, &mut self.page_copy, idx, ui);
@@ -1165,6 +1173,9 @@ impl App {
         }
         if let Some(msg) = out.message {
             self.notify(&ctx, msg);
+        }
+        if out.ask_paste {
+            self.run(&ctx, Cmd::Paste);
         }
         if let Some(id) = out.faint_item {
             self.switched_off_ui.offer = ctx.pointer_interact_pos().map(|at| (id, at + egui::vec2(12.0, 12.0)));
@@ -1376,7 +1387,7 @@ impl App {
                 self.cmd_button(ui, Cmd::ExchangeConnectionEnds);
                 ui.separator();
             }
-            for c in [Cmd::Cut, Cmd::Copy, Cmd::Delete, Cmd::Rotate, Cmd::Mirror].into_iter().filter(|c| shown(*c)) {
+            for c in [Cmd::Cut, Cmd::Copy, Cmd::Duplicate, Cmd::Delete, Cmd::Rotate, Cmd::Mirror].into_iter().filter(|c| shown(*c)) {
                 self.cmd_button(ui, c);
             }
             if editable {

@@ -101,6 +101,7 @@ Folder of the skill, made if it is missing, for example .claude/skills/openecraf
 Folder the copies go into	Mappe, som kopierne lægges i
 Folder with project files	Mappe med projektfiler
 Folder with project files (instead of a database; default: the current folder)	Mappe med projektfiler (i stedet for en database; standard: den aktuelle mappe)
+For a BMEcat catalog: name of the parts import scheme of the open project (default: the one for its supplier)	For et BMEcat-katalog: navnet på importskemaet for artikler i det åbne projekt (standard: det for leverandøren)
 Further parameters of the export as name=value, separated by commas	Yderligere parametre for eksporten som navn=værdi, adskilt af kommaer
 GSDML or ESI file	GSDML- eller ESI-fil
 Generates a schematic page per planned device that has a macro and is not in the schematic yet	Genererer en diagramside pr. planlagt enhed, der har en makro og endnu ikke er i diagrammet
@@ -312,8 +313,10 @@ The parts server has no form library yet	Komponentserveren har endnu intet formu
 The project has no file yet: pass a path	Projektet har endnu ingen fil: Angiv en sti
 The project has no title blocks, report schemes or plot frames of its own	Projektet har ingen egne tegningshoveder, rapportskemaer eller tegningsrammer
 The project server has no project {} for this user	Projektserveren har intet projekt {} til denne bruger
+The scheme {} is of the table {}	Skemaet {} hører til tabellen {}
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Tilstanden for den kørende simulering: enheder med spænding, strøm og effekt, potentialer og de hidtidige tilstandsskift
 The table a pane of a plugin shows of the open project (the panes: plugins)	Tabellen, som et panel i et plugin viser for det åbne projekt (panelerne: plugins)
+The table scheme (export profile) the file was written with	Tabelskemaet (eksportprofilen), filen er skrevet med
 The value; empty removes the value of the level	Værdien; tom fjerner niveauets værdi
 This command needs a project: --project <file>	Denne kommando kræver et projekt: --project <fil>
 This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Dette projekt er fra før tekststørrelser var versalhøjder (ISO 3098): dets tekster udskrives ca. 11 % større. upgrade_text_heights --mode scale beholder deres udskrevne højde, scale_round afrunder den til 0,1 mm, keep lader tallene stå

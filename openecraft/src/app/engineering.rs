@@ -367,6 +367,29 @@ impl App {
         }
     }
 
+    /// Generate terminals: the pattern with the designations it gives. It works on the project it was opened for, as
+    /// [`App::optimize_terminals_dialog`] does.
+    pub(super) fn generate_terminals_dialog(&mut self, ctx: &egui::Context) {
+        let Some(dialog) = self.eng.generate.take() else { return };
+        let project = dialog.project.unwrap_or(self.current);
+        if self.session_of(project).is_some() {
+            self.with_project(project, |app| app.generate_terminals_window(ctx, dialog));
+        }
+    }
+
+    fn generate_terminals_window(&mut self, ctx: &egui::Context, mut dialog: openecraft_panes::app::terminal_gen_ui::GenerateUi) {
+        let (window, esc) = self.dialogs.window(ctx, tr("Generate terminals"), "generate_terminals", None);
+        let (mut args, mut cancel) = (None, false);
+        window.resizable(false).show(ctx, |ui| {
+            args = dialog.ui(ui, &self.session.prj);
+            cancel = ui.button(tr("Cancel")).clicked();
+        });
+        let made = args.and_then(|args| self.named_step(ctx, "generate_terminals", args)).is_some();
+        if !(made || cancel || esc) {
+            self.eng.generate = Some(dialog);
+        }
+    }
+
     /// Optimize terminals drawn in pieces: the parts and what is kept. It works on the project it was opened for, whichever
     /// is in front, and goes with it.
     pub(super) fn optimize_terminals_dialog(&mut self, ctx: &egui::Context) {

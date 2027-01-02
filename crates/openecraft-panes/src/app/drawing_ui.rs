@@ -1853,6 +1853,9 @@ impl PropertiesState<'_> {
             ui.label(tr("Description"));
             ui.text_edit_singleline(&mut cd.description);
             ui.end_row();
+            ui.label(tr("Grouping"));
+            ui.text_edit_singleline(&mut cd.group).on_hover_text(tr("Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value"));
+            ui.end_row();
         });
         let taken = on_wire.and_then(|w| Some((existing_connection(ui, self.session, w)?, w)));
         let order = on_wire.and_then(|w| wiring_order(ui, self.session, w));

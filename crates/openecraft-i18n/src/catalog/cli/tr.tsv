@@ -102,6 +102,7 @@ Folder of the skill, made if it is missing, for example .claude/skills/openecraf
 Folder the copies go into	Kopyaların gideceği klasör
 Folder with project files	Proje dosyalarını içeren klasör
 Folder with project files (instead of a database; default: the current folder)	Proje dosyalarını içeren klasör (veritabanı yerine; varsayılan: geçerli klasör)
+For a BMEcat catalog: name of the parts import scheme of the open project (default: the one for its supplier)	Bir BMEcat kataloğu için: açık projenin parça içe aktarma şemasının adı (varsayılan: tedarikçisi için olan)
 Further parameters of the export as name=value, separated by commas	Dışa aktarımın ek parametreleri ad=değer biçiminde, virgülle ayrılmış
 GSDML or ESI file	GSDML veya ESI dosyası
 Generates a schematic page per planned device that has a macro and is not in the schematic yet	Makrosu olan ve henüz şemada bulunmayan her planlanmış cihaz için bir şema sayfası oluşturur
@@ -315,8 +316,10 @@ The parts server has no form library yet	Parça sunucusunda henüz form kütüph
 The project has no file yet: pass a path	Projenin henüz dosyası yok: bir yol verin
 The project has no title blocks, report schemes or plot frames of its own	Projenin kendi antetleri, rapor şemaları veya çizim çerçeveleri yok
 The project server has no project {} for this user	Proje sunucusunda bu kullanıcı için {} projesi yok
+The scheme {} is of the table {}	{} şeması {} tablosuna ait
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Çalışan simülasyonun durumu: gerilim, akım ve güçleriyle cihazlar, potansiyeller ve şimdiye kadarki durum değişiklikleri
 The table a pane of a plugin shows of the open project (the panes: plugins)	Bir eklenti panelinin açık projeden gösterdiği tablo (paneller: plugins)
+The table scheme (export profile) the file was written with	Dosyanın yazıldığı tablo şeması (dışa aktarma profili)
 The value; empty removes the value of the level	Değer; boş bırakılırsa düzeyin değeri kaldırılır
 This command needs a project: --project <file>	Bu komut bir proje gerektirir: --project <dosya>
 This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Bu proje, metin boyutları büyük harf yükseklikleri olmadan önceki döneme ait (ISO 3098): metinleri yaklaşık %11 daha büyük basılır. upgrade_text_heights --mode scale basılı yüksekliklerini korur, scale_round onu 0,1 mm'ye yuvarlar, keep sayıları bırakır
