@@ -634,8 +634,6 @@ pub(super) const ROWS: &[Row] = &[
     r("function.drive_device_type", tr_const!("Drive: device type"), Function, Plc, Text, "").or("part.drive_device_type"),
     r("part.drive_device_type", tr_const!("Drive: device type"), Part, Plc, Text, "").ro(),
     // The class of a part in a classification system (F13.14).
-    r("part.class", tr_const!("Class"), Part, Commercial, Text, "").ro(),
-    r("part.class_name", tr_const!("Class name"), Part, Commercial, Text, "").ro(),
     r("function.io_address", tr_const!("I/O point address"), Function, General, Text, "").idx(128).ro(),
     r("function.io_description", tr_const!("I/O point description"), Function, General, MultiLine, "").idx(128).ro(),
     r("function.io_location", tr_const!("I/O point location"), Function, General, Text, "").idx(128).ro(),
@@ -699,4 +697,6 @@ pub(super) const ROWS: &[Row] = &[
     r("cable.core_pairs", tr_const!("Core pairs"), Cable, General, Text, "").field(),
     // The pairs of connection points of a splice a conductor runs through uncut (F06.10).
     r("function.continuous_points", tr_const!("Continuous connections"), Function, Electrical, Text, ""),
+    r("part.class", tr_const!("Class"), Part, Commercial, Text, "").ro(),
+    r("part.class_name", tr_const!("Class name"), Part, Commercial, Text, "").ro(),
 ];
