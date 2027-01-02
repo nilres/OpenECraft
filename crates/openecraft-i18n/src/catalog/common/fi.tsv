@@ -13,6 +13,7 @@
 3D routing	3D-reititys
 3D view	3D-näkymä
 A connection class needs a name	Yhteysluokalla on oltava nimi
+A copy replaces the page of the same name in its place; the devices drawn on that page keep their tags	Kopio korvaa samannimisen sivun sen paikalla; sille sivulle piirretyt laitteet säilyttävät tunnuksensa
 A cutout needs a width and a height	Aukko tarvitsee leveyden ja korkeuden
 A device box that extends or shows a device needs the tag of that device	Laitelaatikko, joka laajentaa tai esittää laitetta, tarvitsee kyseisen laitteen tunnuksen
 A format that gives true for the objects of the working section, e.g. page.location = \"+CAB1\"; empty: all of them	Muotoilu, joka palauttaa tosi työosion objekteille, esim. page.location = \"+CAB1\"; tyhjä: kaikki
@@ -139,6 +140,7 @@ Circuit breaker	Johdonsuojakatkaisija
 Circuits	Virtapiirit
 Class	Luokka
 Classes	Luokat
+Classification	Luokitus
 Clear filters	Tyhjennä suodattimet
 Clearance bottom	Etäisyys alhaalla
 Clearance top	Etäisyys ylhäällä
@@ -243,6 +245,7 @@ Device description	Laitekuvaus
 Device name only	Vain laitenimi
 Device tag	Laitetunnus
 Device tag of the board (default: the next free one)	Piirilevyn laitetunnus (oletus: seuraava vapaa)
+Device tags	Laitetunnukset
 Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	Laite, johon telineen maadoitusjohdin kulkee (maadoitus- tai potentiaalintasauskisko); tyhjä: ei mitään
 Device {}	Laite {}
 Device {} already exists	Laite {} on jo olemassa
@@ -279,6 +282,7 @@ EMC clearance	EMC-etäisyys
 EPLAN macro	EPLAN-makro
 EPLAN symbol libraries	EPLAN-symbolikirjastot
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal ja muut nimet ovat omistajiensa tavaramerkkejä. OpenECraft on itsenäinen projekti.
+ERP and PDM numbers of several parts	Useiden osien ERP- ja PDM-numerot
 ERP number	ERP-numero
 Earth electrode resistance RA (Ω)	Maadoituselektrodin resistanssi RA (Ω)
 Edit	Muokkaa
@@ -611,6 +615,7 @@ No circuit {}	Ei virtapiiriä {}
 No circuits found	Virtapiirejä ei löytynyt
 No connection point {}	Ei liitäntäpistettä {}
 No connection {}	Ei yhteyttä {}
+No copper bar {}	Kuparikiskoa {} ei ole
 No core {} on cable {}	Kaapelissa {1} ei ole johdinta {0}
 No data folder on this computer to keep the answer in	Tällä tietokoneella ei ole datakansiota vastauksen tallentamiseen
 No device {}	Ei laitetta {}
@@ -633,6 +638,7 @@ No level {} in {}	Kerrosta {} ei löydy kohteesta {}
 No line type {}	Viivatyyppiä {} ei löydy
 No machine {}	Konetta {} ei ole
 No macro named {}	Ei makroa nimeltä {}
+No node {}	Solmua {} ei ole
 No numbering scheme of the revision index {}	Revisioindeksin numerointikaavaa {} ei löydy
 No observer {}	Ei tarkkailijaa {}
 No page named {}	Ei sivua nimeltä {}
@@ -717,6 +723,7 @@ Off	Pois
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	OpenECraftin vanhemmat versiot, myös työtovereiden, eivät voi avata muunnettua projektia.
 On	Päällä
 On the head station	Pääasemalla
+Only list what the import would change (default: true)	Luettele vain, mitä tuonti muuttaisi (oletus: true)
 Only rows containing this text	Vain rivit, jotka sisältävät tämän tekstin
 Only the boxes this update scheme takes	Vain laatikot, jotka tämä päivityskaavio ottaa
 Only web and e-mail addresses (http, https, mailto) are links	Vain verkko- ja sähköpostiosoitteet (http, https, mailto) ovat linkkejä
@@ -759,6 +766,7 @@ PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Pakkauskoko
 Page	Sivu
 Page description	Sivun kuvaus
+Page name	Sivun nimi
 Page name as shown by list_pages	Sivun nimi list_pages-komennon näyttämässä muodossa
 Page name as shown by list_pages (a mounting layout takes the panel layout of the macro)	Sivun nimi kuten list_pages näyttää (asennuskuva ottaa makron kaappiasennuksen)
 Page name as shown by list_pages (default: all pages)	Sivun nimi sellaisena kuin list_pages sen näyttää (oletus: kaikki sivut)
@@ -787,7 +795,11 @@ Part data is maintained in the parts management	Osien tietoja ylläpidetään os
 Part number	Osanumero
 Part number already exists	Osanumero on jo olemassa
 Part number of the luminaire	Valaisimen osanumero
+Part numbers	Osanumerot
+Part numbers given twice	Kahdesti annetut osanumerot
+Part numbers that differ only in case	Osanumerot, jotka eroavat vain kirjainkoolta
 Part picture	Osan kuva
+Part quantity exceeds the supported range	Osamäärä ylittää tuetun alueen
 Part {}	Osa {}
 Partition	Väliseinä
 Parts	Osat
@@ -825,6 +837,7 @@ Poles	Navat
 Ports	Portit
 Pos	Pos
 Position	Paikka
+Position number	Positionumero
 Position switch, proximity sensor	Asentokytkin, läheisyysanturi
 Position switches	Asentokytkimet
 Potential	Potentiaali
@@ -936,6 +949,7 @@ Reports	Raportit
 Representation types	Esitystyypit
 Represented by	Edustaja
 Required	Vaadittu
+Required accessories	Vaaditut tarvikkeet
 Required illuminance	Vaadittu valaistusvoimakkuus
 Required uniformity	Vaadittu tasaisuus
 Reserve	Varaus
@@ -1071,6 +1085,7 @@ Subproject name	Aliprojektin nimi
 Subsystem	Osajärjestelmä
 Successor	Seuraaja
 Summary	Yhteenveto
+Supplementary field	Lisäkenttä
 Supplier	Toimittaja
 Supply	Syöttö
 Supply system	Syöttöverkko
@@ -1114,6 +1129,7 @@ The change could not be made an undo step and was not made	Muutoksesta ei voitu 
 The change gives objects ids that repeat	Muutos antaa objekteille päällekkäisiä tunnisteita
 The changes are listed as files only: {}	Muutokset luetellaan vain tiedostoina: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Komennot järjestyksessään: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
+The copies get the next number after the highest one of their structure or section	Kopiot saavat rakenteensa tai osionsa suurinta numeroa seuraavan numeron
 The doors shown closed (otherwise they are left out and the inside shows)	Ovet näytetään suljettuina (muuten ne jätetään pois ja sisäpuoli näkyy)
 The first {} of {} rows	Ensimmäiset {} riviä {} rivistä
 The freestanding PV array {} stands outside the plot boundary	Maa-asennettu aurinkopaneelikenttä {} on tontin rajan ulkopuolella
@@ -1211,6 +1227,7 @@ Unknown face: {}	Tuntematon pinta: {}
 Unknown field: {}	Tuntematon kenttä: {}
 Unknown format: {}	Tuntematon muoto: {}
 Unknown function definition: {}	Tuntematon toimintomäärittely: {}
+Unknown handle: {}	Tuntematon tartuntapiste: {}
 Unknown kind of library item: {}	Tuntematon kirjaston nimikkeen laji: {}
 Unknown kind of library item: {} (kinds: {})	Tuntematon kirjaston kohteen laji: {} (lajit: {})
 Unknown language: {}	Tuntematon kieli: {}
@@ -1280,6 +1297,7 @@ Window	Ikkuna
 Wire	Johto
 Wire colour code {} is used {} times (wires, potentials, wire default)	Johtimen värikoodia {} käytetään {} kertaa (johtimet, potentiaalit, oletus)
 Wire colours	Johtovärit
+Wire list	Johtoluettelo
 Wire number	Johtonumero
 Wire numbering	Johtojen numerointi
 Wire type	Johdintyyppi
@@ -1299,6 +1317,7 @@ Y position in mm, downwards (not for a whole page)	Y-sijainti millimetreinä, al
 Yes	Kyllä
 Yes / no	Kyllä / ei
 Your company decides about this plugin: your answer would change nothing	Yrityksesi päättää tästä lisäosasta: vastauksesi ei muuttaisi mitään
+Zero quantity requires total counting mode	Nollamäärä vaatii kokonaismäärän laskentatavan
 Zoom in	Lähennä
 Zoom out	Loitonna
 Zs max (Ω)	Zs maks. (Ω)
@@ -1345,6 +1364,7 @@ yes	kyllä
 {} circuits	Virtapiirejä: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} ei seiso lattialla: valitse lattia-asennukseen merkitty osa
 {} drawings kept for undo could not be read from the folder the project was saved to before: keep that folder	{} kumoa-toimintoa varten säilytettyä piirustusta ei voitu lukea kansiosta, johon projekti oli aiemmin tallennettu: säilytä kyseinen kansio
+{} errors, {} warnings	{} virhettä, {} varoitusta
 {} exists already	{} on jo olemassa
 {} exists already: pass overwrite to replace it	{} on jo olemassa: korvaa antamalla overwrite
 {} is laid by hand: its control points say where it lies in the cable ducts	{} on reititetty käsin: sen ohjauspisteet määräävät, missä se kulkee johtokouruissa
@@ -1370,6 +1390,7 @@ yes	kyllä
 {} parts	{} osaa
 {} projects	{} projektia
 {} users	{} käyttäjää
+{} wires have no length yet: they are not in the list of new wires	{} johdolla ei ole vielä pituutta: ne eivät ole uusien johtojen luettelossa
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, yhdessä johtimen {} kanssa
 {}: the project was read again from the program that has it open	{}: projekti luettiin uudelleen ohjelmasta, jossa se on auki

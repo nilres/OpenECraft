@@ -13,6 +13,7 @@ use openecraft_parts::api::{Compact, PartQuery, UserUpdate};
 use openecraft_parts::portal::{self, catalog_id, AttachmentKind, Catalog, Facet, Lifecycle, PartsRight, Role, Sort};
 use openecraft_parts::{Manufacturers, Part, TopGroup};
 use serde_json::{json, Value};
+use std::collections::BTreeSet;
 
 const NUMBER: super::Param = param("number", Kind::Str, tr_const!("Part number"));
 
@@ -302,6 +303,8 @@ pub static TOOLS: &[Tool] = &[
         params: &[
             param("path", Kind::Str, tr_const!("Parts folder or catalog file (JSON)")),
             optional("check", Kind::Str, tr_const!("Only the findings of this check: part, duplicate, number_case, file_clash, current_power, read, file_name, canonical, beside, clash or stray")).no_file(),
+            optional("library", Kind::Bool, tr_const!("The folder or file is a whole parts library: also report parts it names but does not hold, ERP and PDM numbers several parts share, and discontinued parts without a replacement that is still made (reference, system_number, lifecycle)")),
+            optional("without", Kind::Str, tr_const!("Checks to leave out, separated by commas")).no_file(),
             optional("shared", Kind::Bool, tr_const!("The parts are meant for the shared parts of OpenECraft: each needs its licence, its order number and its type number")),
         ],
         needs_project: false,
@@ -335,10 +338,13 @@ fn manufacturers_in(text: &str) -> serde_json::Result<Manufacturers> {
 /// The findings of the quality gate (#1071) over a parts folder or a catalog file.
 fn check_parts(_: &mut Session, a: &Args) -> Result<Value, String> {
     use openecraft_parts::quality::{self, Severity};
-    let checks = [quality::CHECKS, parts_folder::CHECKS].concat();
-    if let Some(check) = a.str("check").filter(|c| !checks.contains(c)) {
+    let checks = [quality::CHECKS, quality::library::CHECKS, parts_folder::CHECKS].concat();
+    let without: BTreeSet<String> = a.str("without").unwrap_or_default().split(',').map(str::trim).filter(|c| !c.is_empty()).map(String::from).collect();
+    if let Some(check) = a.str("check").into_iter().chain(without.iter().map(String::as_str)).find(|c| !checks.contains(c)) {
         return Err(tr_fmt!("{} is no check of the parts; the checks are: {}", check, checks.join(", ")));
     }
+    // A check of the library asked for alone would find nothing without the library.
+    let library = a.flag("library") || a.str("check").is_some_and(|c| quality::library::CHECKS.contains(&c));
     let shared = a.flag("shared");
     let path = std::path::Path::new(a.str("path").unwrap_or_default());
     let found: Vec<parts_folder::FileFinding> = if path.is_dir() {
@@ -346,14 +352,15 @@ fn check_parts(_: &mut Session, a: &Args) -> Result<Value, String> {
         if !path.join(parts_folder::PARTS).is_dir() {
             return Err(tr_fmt!("{} is no parts folder: it has no folder parts/", fsys::display_path(path)));
         }
-        parts_folder::check(&fsys::Native, path, shared)
+        if library { parts_folder::check_library(&fsys::Native, path, shared, &without) } else { parts_folder::check(&fsys::Native, path, shared) }
     } else {
         let text = std::fs::read_to_string(path).map_err(|e| tr_fmt!("Cannot read {}: {}", fsys::display_path(path), openecraft_i18n::io_error(&e)))?;
         let parts = openecraft_parts::bundled::parse(&text).map_err(|e| tr_fmt!("{} is no catalog: {}", fsys::display_path(path), e))?.parts;
         let makers = manufacturers_in(&text).map_err(|e| tr_fmt!("{} is no catalog: {}", fsys::display_path(path), e))?;
-        openecraft_parts::quality::check_parts_with(&parts, shared, &makers).into_iter().map(|(i, finding)| parts_folder::FileFinding { file: String::new(), number: parts[i].number.clone(), finding }).collect()
+        let found = if library { quality::library::check_library(&parts, shared, &makers, &without) } else { quality::check_parts_with(&parts, shared, &makers) };
+        found.into_iter().map(|(i, finding)| parts_folder::FileFinding { file: String::new(), number: parts[i].number.clone(), finding }).collect()
     };
-    let found: Vec<_> = found.into_iter().filter(|f| a.str("check").is_none_or(|c| f.finding.check == c)).collect();
+    let found: Vec<_> = found.into_iter().filter(|f| a.str("check").is_none_or(|c| f.finding.check == c) && !without.contains(f.finding.check)).collect();
     let errors = found.iter().filter(|f| f.finding.severity == Severity::Error).count();
     // The texts of the gate are English; they are translated here, where they are shown.
     let message = |f: &parts_folder::FileFinding| {
