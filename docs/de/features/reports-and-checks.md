@@ -48,6 +48,17 @@ diese Angabe hat keine Stückzahl, und die Stückliste nennt seine Meter. Berich
 sie nach jeder Spalte, z. B. einem Aspekt (`report --kind structure_overview`,
 `cable_totals`, `ducts_rails_totals` auf der Befehlszeile).
 
+**Artikelstückliste, Stecker-, Firmen-, Symbol-, Formular-, Rahmen- und Optionenübersicht**:
+Die *Artikelstückliste (je Betriebsmittel)* (`device_parts_list`) hat eine Zeile für jeden Artikel
+bei dem Betriebsmittel, das ihn verwendet, darunter die Bestandteile einer Baugruppe: die
+Zeilen, die die Stückliste summiert. Die *Steckerübersicht* (`plug_overview`) listet die
+Stecker mit ihren Pins, den angeschlossenen und unbenutzten, Gegenstück und Artikeln.
+*Hersteller und Lieferanten* (`part_companies`) nennt die Firmen der verwendeten Artikel mit
+ihren Artikelnummern; Artikel ohne Firma stehen zuletzt mit leerem Namen.
+*Symbolübersicht* (`symbol_overview`), *Formulardokumentation* (`forms_overview`),
+*Plotrahmendokumentation* (`frame_overview`) und *Projektoptionenübersicht*
+(`options_overview`) listen, womit das Projekt gezeichnet ist und auf welchen Seiten.
+
 **Verbindungsverfolgung**: *Verbindungsverfolgung* (`connection_tracking`) listet die Verbindungen in der Reihenfolge,
 in der man sie von Betriebsmittel zu Betriebsmittel verfolgt, durch Klemmen, gekoppelte Stecker, Pole und Kontakte
 (offen oder geschlossen): Weg, Schritt, beide Anschlusspunkte, Potential, Drahtnummer, Kabel, Ader und Seite. Jede

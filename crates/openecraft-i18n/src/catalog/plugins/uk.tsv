@@ -437,6 +437,7 @@ Escape route: its id as calculate_emergency_lighting shows it	Евакуацій
 Every macro box of the project	Усі рамки макросів проєкту
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Міняє місцями джерело і ціль з'єднання за один крок; оконцювання та інші дані кожного кінця залишаються біля його точки підключення
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Замінює символ розміщення іншим із такою самою кількістю точок підключення; дані та проводи зберігаються. update_symbol приймає і символ з іншою кількістю
+Exchanges the tags of two devices as one step: each keeps its functions, parts, data, places and connections	Обмінює позначення двох пристроїв за один крок: кожен зберігає свої функції, вироби, дані, місця та з'єднання
 Explain a page	Пояснити сторінку
 Explains the circuits and devices of a page	Пояснює кола та пристрої сторінки
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Експортує проєкт в одному з форматів list_exports; для двійкових форматів (dwg, jt) потрібен вихідний файл
@@ -1620,6 +1621,7 @@ T-connections: dot, large_dot or none	T-з'єднання: dot, large_dot або
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Т-подібний вузол: напрямок ніжки; міст: бік, з якого надходить з'єднання (left, right, up або down)
 Tag new devices by the format (default off: letter & n)	Позначати нові пристрої за форматом (за замовчуванням вимкнено: letter & n)
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Позначення першого пристрою; його останній номер лічиться далі (типово: наступне вільне позначення з літерами виробу)
+Tag of the other device	Позначення іншого пристрою
 Tag of the terminal strip, e.g. -X1	Позначення клемної колодки, напр. -X1
 Tags of the devices that move it back	Позначення пристроїв, які рухають його назад
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Позначення пристроїв, які рухають його вперед, поки вони ввімкнені або працюють, через пробіл; двигун, що обертається у зворотному напрямку, рухає його назад
@@ -1970,6 +1972,7 @@ With line 0: the connection point the connection starts from, <symbol id>:<pin i
 With pages for every group: one page without rows while no group has any (default false)	Зі сторінками для кожної групи: одна сторінка без рядків, поки в жодній групі їх немає (за замовчуванням false)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	За structure different лише відмінні аспекти цільової сторінки: +CAB2/3.4 (типово false)
 With the daylight factor of every point of the grid	З коефіцієнтом денного світла кожної точки сітки
+Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	Слова в ключі або назві, усі; також з AND, OR і NOT між ними та текстами в лапках
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Слова для пошуку в назвах, іменах і ключових словах (стандартах, наприклад VDE 0100-600) звітів
 Working area in x, mm	Робоча зона за x, мм
 Working area in y, mm	Робоча зона за y, мм

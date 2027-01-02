@@ -438,6 +438,7 @@ Escape route: its id as calculate_emergency_lighting shows it	Vluchtroute: zijn 
 Every macro box of the project	Alle macrokaders van het project
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Verwisselt bron en doel van een verbinding in één stap; de afwerkingen en de andere gegevens van elk uiteinde blijven bij zijn aansluitpunt
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Vervangt het symbool van een plaatsing door een symbool met hetzelfde aantal aansluitpunten; de gegevens en de draden blijven behouden. update_symbol accepteert ook een symbool met een ander aantal
+Exchanges the tags of two devices as one step: each keeps its functions, parts, data, places and connections	Wisselt de aanduidingen van twee apparaten in één stap uit: elk behoudt zijn functies, artikelen, gegevens, plaatsen en verbindingen
 Explain a page	Pagina uitleggen
 Explains the circuits and devices of a page	Legt de stroomkringen en apparaten van een pagina uit
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Exporteert het project in een indeling van list_exports; binaire indelingen (dwg, jt) vereisen een uitvoerbestand
@@ -1621,6 +1622,7 @@ T-connections: dot, large_dot or none	T-verbindingen: dot, large_dot of none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-stuk: richting van de steel; brug: zijde waar de verbinding vandaan komt (left, right, up of down)
 Tag new devices by the format (default off: letter & n)	Nieuwe apparaten volgens het formaat aanduiden (standaard uit: letter & n)
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Aanduiding van het eerste apparaat; het laatste nummer wordt doorgeteld (standaard: de volgende vrije aanduiding met de letters van het artikel)
+Tag of the other device	Aanduiding van het andere apparaat
 Tag of the terminal strip, e.g. -X1	Aanduiding van de klemmenstrook, bijv. -X1
 Tags of the devices that move it back	Aanduidingen van de apparaten die het terug bewegen
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Aanduidingen van de apparaten die het vooruit bewegen zolang ze aan zijn of werken, gescheiden door spaties; een motor die linksom draait beweegt het terug
@@ -1971,6 +1973,7 @@ With line 0: the connection point the connection starts from, <symbol id>:<pin i
 With pages for every group: one page without rows while no group has any (default false)	Met pagina's voor elke groep: één pagina zonder rijen zolang geen groep er heeft (standaard false)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	Met structure different alleen de afwijkende aspecten van de doelpagina: +CAB2/3.4 (standaard false)
 With the daylight factor of every point of the grid	Met de daglichtfactor van elk punt van het raster
+Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	Woorden in de sleutel of naam, allemaal; ook met AND, OR en NOT ertussen en teksten tussen aanhalingstekens
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Woorden om te zoeken in de titels, namen en zoektermen (normen zoals VDE 0100-600) van de rapporten
 Working area in x, mm	Werkbereik in x, mm
 Working area in y, mm	Werkbereik in y, mm

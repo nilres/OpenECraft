@@ -433,6 +433,7 @@ Escape route: its id as calculate_emergency_lighting shows it	피난 경로: cal
 Every macro box of the project	프로젝트의 모든 매크로 박스
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	연결의 원본과 대상을 한 단계로 바꿉니다. 각 끝의 단말 처리와 기타 데이터는 해당 연결점에 남습니다
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	배치의 심볼을 연결 지점 수가 같은 심볼로 교체합니다. 데이터와 전선은 유지됩니다. update_symbol은 연결 지점 수가 다른 심볼도 허용합니다
+Exchanges the tags of two devices as one step: each keeps its functions, parts, data, places and connections	두 장치의 태그를 한 단계로 교환합니다: 각 장치의 기능, 부품, 데이터, 위치, 연결은 그대로 유지됩니다
 Explain a page	페이지 설명
 Explains the circuits and devices of a page	페이지의 회로와 장치를 설명합니다
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	list_exports의 형식으로 프로젝트를 내보냅니다. 이진 형식(dwg, jt)에는 출력 파일이 필요합니다
@@ -1601,6 +1602,7 @@ T-connections: dot, large_dot or none	T 연결: dot, large_dot 또는 none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T분기점: 줄기의 방향. 브리지: 연결이 들어오는 쪽 (left, right, up 또는 down)
 Tag new devices by the format (default off: letter & n)	새 장치에 형식으로 태그 지정(기본값 끔: letter & n)
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	첫 번째 장치의 태그. 마지막 번호가 이어집니다(기본값: 부품의 문자로 된 다음 빈 태그)
+Tag of the other device	다른 장치의 태그
 Tag of the terminal strip, e.g. -X1	단자대의 태그(예: -X1)
 Tags of the devices that move it back	후진시키는 장치의 태그
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	켜져 있거나 동작하는 동안 전진시키는 장치의 태그(공백으로 구분). 역회전하는 모터는 후진시킵니다
@@ -1945,6 +1947,7 @@ With line 0: the connection point the connection starts from, <symbol id>:<pin i
 With pages for every group: one page without rows while no group has any (default false)	그룹마다 새 페이지일 때: 어느 그룹에도 행이 없는 동안 행 없는 페이지 하나(기본값 false)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	structure가 different이면 대상 페이지의 다른 측면만: +CAB2/3.4(기본값 false)
 With the daylight factor of every point of the grid	그리드의 모든 점의 주광률 포함
+Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	키 또는 이름에 있는 단어(모두). 단어 사이의 AND, OR, NOT과 따옴표 안의 텍스트도 가능
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	보고서의 제목, 이름, 검색어 (VDE 0100-600 등 표준) 에서 찾을 단어
 Working area in x, mm	x 방향 작업 영역(mm)
 Working area in y, mm	y 방향 작업 영역(mm)

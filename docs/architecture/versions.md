@@ -215,6 +215,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - A page can show the report *Title page* (`ReportKind::TitlePage`, F14.1); 0.1.8 cannot read it.
 - A page can show the report *Placed macros* (`ReportKind::PlacedMacros`, F14.1); 0.1.8 cannot read it.
 - A page can show the report *Connection tracking* (`ReportKind::ConnectionTracking`, F14.2); 0.1.8 cannot read it.
+- A page can show the reports *Parts list (per device)*, *Plug overview*, *Manufacturers and suppliers*, *Symbol overview*, *Forms documentation*, *Plot frame documentation* and *Project options overview* (`ReportKind::DevicePartsList`, `PlugOverview`, `PartCompanies`, `SymbolOverview`, `FormsOverview`, `FrameOverview`, `OptionsOverview`, F14.1); 0.1.8 cannot read them.
 - The position numbers of the bill of materials (`Project::bill_numbers`, F13.13).
 
 **Exports**

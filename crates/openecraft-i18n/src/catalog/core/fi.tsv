@@ -965,6 +965,7 @@ Downward shift of the connection point designations	Liitäntäpisteiden merkint�
 Downwards	Alaspäin
 Drag chain	Kaapelinvetoketju
 Drawing number	Piirustusnumero
+Drawn	Piirretty
 Drill	Pora
 Drilling	Poraus
 Drilling and milling centre	Pora- ja jyrsinkeskus
@@ -1186,6 +1187,7 @@ Form {}	Muoto {}
 Format (placeholders)	Muoto (paikkamerkit)
 Format of the automatic function text	Automaattisen toimintotekstin muotoilu
 Format of {}: {}	Kohteen {} muotoilu: {}
+Forms documentation	Lomakkeiden dokumentaatio
 Foundation earth electrode	Perustusmaadoitus
 Frame size	Runkokoko
 Free	Vapaa
@@ -1753,6 +1755,7 @@ Manual switch NC, latching	Käsikytkin, avautuva, lukittuva
 Manual switch NO	Käsikytkin, sulkeutuva
 Manual switch NO, latching	Käsikytkin, sulkeutuva, lukittuva
 Manufacturer's table	Valmistajan taulukko
+Manufacturers and suppliers	Valmistajat ja toimittajat
 Manufacturing line (stations as levels)	Tuotantolinja (asemat tasoina)
 Margin around the page in mm, with paper (default: 10)	Sivun reunus millimetreinä paper-valinnan kanssa (oletus: 10)
 Mark at least two terminals to join	Merkitse vähintään kaksi yhdistettävää riviliitintä
@@ -2436,6 +2439,7 @@ Part {}: the width {} is not plausible	Osa {}: leveys {} ei ole uskottava
 Partial	Osittainen
 Partition {}	Väliseinä {}
 Partly cloudy sky	Puolipilvinen taivas
+Parts list (per device)	Osaluettelo (laitteittain)
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Osat tarvitsevat häviötehotiedot lämpenemän todentamista varten (IEC 61439-1, 10.10)
 Parts of the history are missing or damaged ({}): changes only they hold are not recovered	Osia historiasta puuttuu tai on vioittunut ({}): muutoksia, jotka ovat vain niissä, ei palauteta
 Parts, potentials and connection classes	Osat, potentiaalit ja yhteysluokat
@@ -2476,6 +2480,7 @@ Pin side	Nastapuoli
 Pin side (male)	Nastapuoli (uros)
 Pin terminal	Tappikaapelikenkä
 Pin {} of plug {} has only the other side	Pistoliittimen {1} nastalla {0} on vain toinen puoli
+Pins	Nastat
 Pipe	Putkisto
 Pipe connection (in / out)	Putkiliitäntä (tulo / lähtö)
 Pipe runs go on the walls, the ceiling or the floor inside the room	Putkireitit kulkevat tilan sisällä seinillä, katossa tai lattiassa
@@ -2491,6 +2496,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Muovi
 Plastic enclosure	Muovikotelo
 Plate {}	Levy {}
+Plot frame documentation	Piirustuskehysten dokumentaatio
 Plot frame of the page	Sivun piirustuskehys
 Plot frame {} comes from standard {}, further down the list than {}	Piirustuskehys {} tulee standardista {}, listassa alempana kuin {}
 Plot frame {}: column {} has no width	Piirustuskehys {}: sarakkeella {} ei ole leveyttä
@@ -2503,6 +2509,7 @@ Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and i
 Plug data of {} without pins	Pistoliittimen {} tiedot ilman nastoja
 Plug female socket	Pistoliittimen naarasholkki
 Plug male pin	Pistoliittimen urosnasta
+Plug overview	Pistoliittimien yleiskatsaus
 Plug pin and socket	Pistoliittimen nasta ja holkki
 Plug pin {}	Pistoliittimen nasta {}
 Plug pins	Pistoliittimen nastat
@@ -2613,6 +2620,7 @@ Program default	Ohjelman oletus
 Project description	Projektin kuvaus
 Project description on one line	Projektin kuvaus yhdellä rivillä
 Project number	Projektinumero
+Project options overview	Projektin vaihtoehtojen yleiskatsaus
 Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Projektin ominaisuudet, asetukset, lomakkeet, symbolit ja osat; yksi tyhjä sivu, ei laitteita eikä kaapeleita
 Project property of the property database (by key)	Ominaisuustietokannan projektiominaisuus (avaimen perusteella)
 Project revision	Projektin revisio
@@ -2763,11 +2771,13 @@ Replacement tables	Korvaustaulukot
 Report block {} is frozen	Raporttilohko {} on jäädytetty
 Report block {} is not frozen	Raporttilohko {} ei ole jäädytetty
 Report block {} stays out of date: {}	Raporttilohko {} jää vanhentuneeksi: {}
+Report definition	Raportin määritys
 Report definition {} comes from standard {}, further down the list than {}	Raporttimääritys {} tulee standardista {}, listassa alempana kuin {}
 Report definitions	Raporttimääritykset
 Report form	Raporttilomake
 Report kind	Raportin laji
 Report pages	Raporttisivut
+Report scheme	Raporttikaavio
 Report scheme {} comes from standard {}, further down the list than {}	Raporttimalli {} tulee standardista {}, listassa alempana kuin {}
 Report schemes	Raporttikaaviot
 Report {} is not available: the plugin that provides it is not loaded	Raportti {} ei ole käytettävissä: sen tarjoavaa laajennusta ei ole ladattu
@@ -3230,6 +3240,7 @@ Switches, pushbuttons	Kytkimet, painikkeet
 Switchgear assembly {}	Kojeisto {}
 Switching frequency	Kytkentätaajuus
 Switching output	Kytkentälähtö
+Symbol overview	Symbolien yleiskatsaus
 Symbol {} belongs to no device: it is no placement of a function	Symboli {} ei kuulu mihinkään laitteeseen: se ei ole toiminnon sijoitus
 Symbol {} is drawn as in standard {}, which comes after {} in the list of symbols or is not in it	Symboli {} piirretään standardin {} mukaisesti, joka on symboliluettelossa standardin {} jälkeen tai ei ole siinä lainkaan
 Symbol {} is no cable shield	Symboli {} ei ole kaapelin suoja
@@ -4562,6 +4573,7 @@ yellow	keltainen
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	{} ei ole lähetettävissä: projekti ei pidä sitä omassa tiedostossaan (sen avain tai tiedostonimi ei ole yksilöllinen)
 {} cannot be taken: another library item of the project has this key and is kept (take that item's row too, or rename it first)	Kohdetta {} ei voi ottaa käyttöön: projektin toisella kirjastokohteella on tämä avain ja se säilytetään (ota myös kyseisen kohteen rivi tai nimeä se ensin uudelleen)
 {} cannot be the name of a branch: no spaces, no ~ ^ : ? * [ \\, no .. and no - at the start	{} ei voi olla haaran nimi: ei välilyöntejä, ei merkkejä ~ ^ : ? * [ \\, ei .. eikä - alussa
+{} cannot exchange its tag with itself	{} ei voi vaihtaa tunnusta itsensä kanssa
 {} cards were found by their ID although their device tag changed	{} korttia löytyi ID:nsä perusteella, vaikka niiden laitetunnus oli muuttunut
 {} changed since the merge stopped, and finishing it here would lose that: finish the merge with git	{} on muuttunut yhdistämisen pysähtymisen jälkeen, ja sen viimeisteleminen täällä kadottaisi muutoksen: viimeistele yhdistäminen gitillä
 {} changed since the repair was planned: plan it again	{} on muuttunut korjauksen suunnittelun jälkeen: suunnittele se uudelleen
@@ -4640,6 +4652,7 @@ yellow	keltainen
 {} is a built-in scheme	{} on sisäinen skeema
 {} is a busbar machine and makes no sheets	{} on kiskontyöstökone eikä valmista levyjä
 {} is a cable or a harness and cannot be merged with a device	{} on kaapeli tai johtosarja eikä sitä voi yhdistää laitteeseen
+{} is a cable or a harness and cannot exchange its tag with a device	{} on kaapeli tai johtosarja eikä voi vaihtaa tunnusta laitteen kanssa
 {} is a colour code of IEC 60757	{} on IEC 60757:n värikoodi
 {} is a further placement of a function with another device tag	{} on lisäsijoitus toiminnolle, jolla on toinen laitetunnus
 {} is a further placement of a placement, not of a function	{} on sijoituksen lisäsijoitus, ei toiminnon

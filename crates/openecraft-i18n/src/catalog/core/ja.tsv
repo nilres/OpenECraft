@@ -611,6 +611,7 @@ Downward shift of the connection point designations	接続ポイントの名称�
 Downwards	下へ
 Drag chain	ケーブルキャリア
 Drawing number	図面番号
+Drawn	作図
 Drill	ドリル
 Drilling	穴あけ
 Drilling and milling centre	ドリル・フライス加工センター
@@ -792,6 +793,7 @@ Foot switch NO (NFPA)	フットスイッチ a接点 (NFPA)
 Force	力
 Fork terminal	Y形端子
 Format (placeholders)	書式 (プレースホルダー)
+Forms documentation	フォームドキュメント
 Foundation earth electrode	基礎接地極
 Frame size	フレームサイズ
 Free	自由
@@ -1203,6 +1205,7 @@ Manual switch NC, latching	手動スイッチ b接点 (保持形)
 Manual switch NO	手動スイッチ a接点
 Manual switch NO, latching	手動スイッチ a接点 (保持形)
 Manufacturer's table	メーカーの表
+Manufacturers and suppliers	メーカーと仕入先
 Manufacturing line (stations as levels)	製造ライン (ステーションを階層として)
 Mark at least two terminals to join	結合する端子を 2 つ以上マークしてください
 Mark at least {} terminals for {} levels	端子を {} 個以上マークしてください ({} 段の場合)
@@ -1640,6 +1643,7 @@ Part {} is {} in the PLM system (used by {})	部品 {} は PLM システムで {
 Partial	部分的
 Partition {}	仕切り板 {}
 Partly cloudy sky	薄曇り
+Parts list (per device)	部品一覧（機器ごと）
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	温度上昇の検証には部品の損失電力データが必要です (IEC 61439-1、10.10)
 Pascal	パスカル
 Passing NO contact, both directions	パッシング a接点 (両方向)
@@ -1671,6 +1675,7 @@ Pin side	ピン側
 Pin side (male)	ピン側 (オス)
 Pin terminal	棒形端子
 Pin {} of plug {} has only the other side	プラグ {1} のピン {0} には反対側しかありません
+Pins	ピン
 Pipe	配管
 Piston diameter	ピストン径
 Piston rod diameter	ピストンロッド径
@@ -1683,12 +1688,14 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	樹脂
 Plastic enclosure	樹脂製エンクロージャー
 Plate {}	板 {}
+Plot frame documentation	図枠ドキュメント
 Plot frame of the page	ページの図枠
 Plot frame {} comes from standard {}, further down the list than {}	図枠 {} は規格 {} からのもので、リストで {} より下にあります
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	部品付きのコネクタ: M12 のセンサと M8 のバルブ、GX16 と GX12 の航空コネクタのファンとサーモスタット、D-sub 9 のブザー、2 つの IDC ソケット間のフラットケーブルの操作パネル。プラグウィンドウは各プラグのピン配置を嵌合面に電線と心線の色で示します。
 Plug data of {} without pins	ピンのない {} のプラグデータ
 Plug female socket	プラグ メスソケット
 Plug male pin	プラグ オスピン
+Plug overview	プラグ概要
 Plug pin and socket	プラグピンとソケット
 Plug pin {}	プラグピン {}
 Plug pins	プラグピン
@@ -1783,6 +1790,7 @@ Program default	プログラムの既定値
 Project description	プロジェクトの説明
 Project description on one line	1行のプロジェクトの説明
 Project number	プロジェクト番号
+Project options overview	プロジェクトオプション概要
 Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	プロジェクトプロパティ、設定、フォーム、シンボル、部品。空のページ 1 枚、デバイスとケーブルなし
 Project property of the property database (by key)	プロパティデータベースのプロジェクトプロパティ (キーで指定)
 Project revision	プロジェクトリビジョン
@@ -1903,11 +1911,13 @@ Replacement part number	代替部品番号
 Replacement table {} comes from standard {}, further down the list than {}	置換テーブル {} は規格 {} からのもので、リストで {} より下にあります
 Replacement tables	置換表
 Report block {} stays out of date: {}	レポートブロック {} は古いままです: {}
+Report definition	レポート定義
 Report definition {} comes from standard {}, further down the list than {}	レポート定義 {} は規格 {} からのもので、リストで {} より下にあります
 Report definitions	レポート定義
 Report form	レポートフォーム
 Report kind	レポートの種類
 Report pages	レポートページ
+Report scheme	レポートスキーム
 Report scheme {} comes from standard {}, further down the list than {}	レポートスキーム {} は規格 {} からのもので、リストで {} より下にあります
 Report schemes	レポートスキーム
 Report {} is not available: the plugin that provides it is not loaded	レポート {} は使用できません：提供するプラグインが読み込まれていません
@@ -2271,6 +2281,7 @@ Switches, pushbuttons	スイッチ、押しボタン
 Switchgear assembly {}	盤 {}
 Switching frequency	開閉頻度
 Switching output	スイッチング出力
+Symbol overview	シンボル概要
 Symbol {} belongs to no device: it is no placement of a function	シンボル {} はどのデバイスにも属していません: 機能の配置ではありません
 Symbol {} is no cable shield	シンボル {} はケーブルシールドではありません
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	シンボル {}（規格 {}）の機能は、置き換える付属シンボルと異なります。配置ページのネットが変わる可能性があります
@@ -2970,6 +2981,7 @@ yellow	黄
 {} cannot be sent: another item of the master library has its file {}	{} は送信できません: マスターライブラリの別の項目がそのファイル {} を使用しています
 {} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	{} は送信できません: マスターライブラリの別の項目がこのキーを使用しています (その項目も送信するか、この項目の名前を変更してください)
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	{} は送信できません: プロジェクトはこれを専用のファイルに保存していません (キーまたはファイル名が一意ではありません)
+{} cannot exchange its tag with itself	{} は自分自身とタグを交換できません
 {} differences taken over	{} 件の相違点を反映しました
 {} does not take these values	{} はこれらの値を受け付けません
 {} does not take {} and {}	{} は {} と {} を受け付けません
@@ -3006,6 +3018,7 @@ yellow	黄
 {} is a built-in scheme	{} は組み込みのスキームです
 {} is a busbar machine and makes no sheets	{} はブスバー加工機のため、板金は加工できません
 {} is a cable or a harness and cannot be merged with a device	{} はケーブルまたはハーネスのため、デバイスと結合できません
+{} is a cable or a harness and cannot exchange its tag with a device	{} はケーブルまたはハーネスなので、デバイスとタグを交換できません
 {} is a colour code of IEC 60757	{} は IEC 60757 の色コードです
 {} is a further placement of a function with another device tag	{} は別のデバイスタグを持つ機能の追加の配置です
 {} is a further placement of a placement, not of a function	{} は機能ではなく配置の追加の配置です

@@ -151,7 +151,6 @@ Accept as checked	Прийняти як перевірене
 Accepted messages ({})	Прийняті повідомлення ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Прийняті повідомлення, які більше не знайдено, зникають; решта повідомлень лишається як є
 Across flats	Розмір під ключ
-Active	Активна
 Active: a filter that is not active stays in the form and keeps every row	Активний: неактивний фільтр залишається у формі та зберігає всі рядки
 Actuators on the door	Органи керування на дверцятах
 Add I/O point texts	Додати тексти точки вводу-виводу
@@ -652,8 +651,6 @@ Colour, cross-section and wire type where the wire has none (Connections › Con
 Colours	Кольори
 Column / row strips	Смуги стовпців / рядків
 Column labels	Позначення стовпців
-Column numbering	Нумерація стовпців
-Columns	Стовпці
 Columns / rows	Стовпці / рядки
 Columns × rows	Стовпці × рядки
 Columns, filter, sort order and rows of the report pages	Стовпці, фільтр, порядок сортування та рядки сторінок звітів
@@ -1152,9 +1149,11 @@ Everything solid	Усе непрозоре
 Example projects	Приклади проєктів
 Example: {}	Приклад: {}
 Exceptions	Винятки
+Exchange device tags	Обміняти позначення пристроїв
 Exchange log	Журнал обміну
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Обмінюватися виробами з глобальною базою даних виробів (openecraft-parts-server) або читати EPLAN Data Portal
 Exchange source and target	Поміняти джерело і ціль
+Exchange tags	Обміняти позначення
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Обмін з ERP, PDM, PLM, ECAD, MCAD, закупівлями та автоматами обробки проводів
 Explain the selected items and how they are connected.	Поясни виділені елементи та як вони з'єднані.
 Explain this message of the project check and how to fix it: {}	Поясни це повідомлення перевірки проєкту і як його усунути: {}
@@ -1703,7 +1702,6 @@ Level {} added to building {}; new rooms go onto it	Поверх {} додано
 Level {} of building {}	Поверх {} будівлі {}
 Levels	Поверхи
 Levels of a block	Яруси блока
-Library	Бібліотека
 Library files changed by another program were applied ({}): {}	Застосовано файли бібліотеки, змінені іншою програмою ({}): {}
 Light grey	Світло-сірий
 Light grid	Світла сітка
@@ -2300,7 +2298,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Відкрити…
 Operate	Привести в дію
 Operations / year	Циклів комутації / рік
-Option	Параметр
 Option {}	Параметр {}
 Optional	Необов'язковий
 Options	Параметри
@@ -2885,7 +2882,6 @@ Row before the column	Рядок перед стовпцем
 Row distance	Відстань між рядами
 Row drawing	Креслення рядка
 Row labels	Позначення рядків
-Rows	Ряди
 Rows copied from a spreadsheet: the identifier in the first column, its description in the second	Рядки, скопійовані з електронної таблиці: позначення в першому стовпці, його опис у другому
 Rows of tables behind each other	Ряди столів один за одним
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Ряди похилих столів на стійках перед тим, що стоїть в установці, звернені вперед; перемістіть поле на його місце
@@ -3769,7 +3765,6 @@ Time zone	Часовий пояс
 Time: {} s	Час: {} s
 Timing diagram	Часова діаграма
 Timing diagram (SVG)	Часова діаграма (SVG)
-Title	Заголовок
 Title block by page type	Основний напис за типом сторінки
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Основний напис сторінок із цією рамкою, які не вибирають власний, наприклад вужчий для A4 книжкової
 Title blocks and report schemes (JSON, DXF, DWG, SVG)	Основні написи та схеми звітів (JSON, DXF, DWG, SVG)
@@ -3813,6 +3808,7 @@ Turns forward	Обертається в прямому напрямку
 Turns in reverse	Обертається у зворотному напрямку
 Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	Розвертає з'єднання вибраного проводу: його джерело стає ціллю; оконцювання залишаються біля своїх точок підключення
 Twin ferrules where two wires share a connection point	Подвійні наконечники там, де два проводи підключені до однієї точки
+Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections	Два пристрої, вибрані на сторінці, обмінюються позначеннями; кожен зберігає свої функції, вироби, дані та з'єднання
 Two fingers	Два пальці
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Дві стулки, кожна на завісах біля своєї зовнішньої кромки; прилади на дверях рухаються зі стулкою під їхньою серединою
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Тут мають сходитися два проводи під прямим кутом. За ввімкненого автоз'єднання точки підключення навпроти його плечей з'єднуються з ним.
@@ -4231,6 +4227,7 @@ x {}, z {}	x {}, z {}
 {} air-termination rods	Блискавкоприймальних стрижнів: {}
 {} already exists on the project server.	{} уже існує на сервері проєктів.
 {} and the shipped symbols	{} і символи з комплекту
+{} and {} exchanged their tags	{} і {} обмінялися позначеннями
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} не є файлами проєкту: перетягніть файл проєкту (.oec, .oecz), щоб відкрити його; папка відкривається через Файл › Відкрити
 {} are not projects: drop a project file or folder to open one	{} не є проєктами: перетягніть файл або папку проєкту, щоб відкрити його
 {} at {}, {}	{} о {}, {}
@@ -4304,6 +4301,7 @@ x {}, z {}	x {}, z {}
 {} from {} to {} o'clock: {} lx	{} з {} до {} год: {} lx
 {} function texts copied	Скопійовано текстів функцій: {}
 {} generated pages in the project (one whose rule gives something else now is replaced, with the changes on it)	Згенерованих сторінок у проєкті: {} (сторінку, правило якої тепер дає інший результат, буде замінено разом зі змінами на ній)
+{} gets the tag {}, and the other way round	{} отримує позначення {}, і навпаки
 {} grants on the project	Призначень для проєкту: {}
 {} h	{} h
 {} h of sunshine, {} kWh/m² a year on the ground	{} h сонячного сяйва, {} kWh/m² на рік на землі

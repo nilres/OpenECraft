@@ -150,7 +150,6 @@ Accept as checked	確認済みとして承認
 Accepted messages ({})	承認済みメッセージ ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	見つからなくなった承認済みメッセージは消え、その他のメッセージはそのまま残ります
 Across flats	二面幅
-Active	有効
 Active: a filter that is not active stays in the form and keeps every row	有効: 有効でないフィルターはフォームに残り、すべての行を表示します
 Actuators on the door	扉の操作部
 Add I/O point texts	I/O点のテキストを追加
@@ -637,9 +636,7 @@ Colour, cross-section and wire type where the wire has none (Connections › Con
 Colours	色
 Column / row strips	列 / 行の区域帯
 Column labels	列ラベル
-Column numbering	列の番号付け
 Column {}  Row {}	列 {}  行 {}
-Columns	列
 Columns / rows	列 / 行
 Columns × rows	列 × 行
 Columns, filter, sort order and rows of the report pages	レポートページの列、フィルター、並べ替え順、行
@@ -1124,9 +1121,11 @@ Everything solid	すべて不透明
 Example projects	サンプルプロジェクト
 Example: {}	例: {}
 Exceptions	例外
+Exchange device tags	デバイスタグを交換
 Exchange log	交換ログ
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	グローバル部品データベース (openecraft-parts-server) と部品を交換するか、EPLAN Data Portal を読み取ります
 Exchange source and target	ソースと接続先を入れ替え
+Exchange tags	タグを交換
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	ERP、PDM、PLM、ECAD、MCAD、調達、電線加工機とのデータ交換
 Explain the selected items and how they are connected.	選択した項目と、それらの接続方法を説明してください。
 Explain this message of the project check and how to fix it: {}	プロジェクトチェックのこのメッセージと、その修正方法を説明してください: {}
@@ -1660,7 +1659,6 @@ Level of this kind of message	この種類のメッセージのレベル
 Level {} added to building {}; new rooms go onto it	建物 {1} に階 {0} を追加しました。新しい部屋はこの階に置かれます
 Level {} of building {}	建物 {1} の階 {0}
 Levels of a block	ブロックの段
-Library	ライブラリ
 Light grey	ライトグレー
 Light grid	明るいグリッド
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	照明計算: レベルの部屋とその照明器具、および計算された照度のマップ
@@ -2239,7 +2237,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	開く…
 Operate	操作
 Operations / year	動作回数 / 年
-Option	オプション
 Option {}	オプション {}
 Optional	任意
 Options	オプション
@@ -2804,7 +2801,6 @@ Row before the column	列の前に行
 Row distance	列間隔
 Row drawing	行図形
 Row labels	行ラベル
-Rows	段
 Rows copied from a spreadsheet: the identifier in the first column, its description in the second	表計算からコピーした行: 1 列目に識別子、2 列目にその説明
 Rows of tables behind each other	前後に並ぶ架台の列
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	施設内にあるものの手前に、杭の上の傾斜した架台を前向きに列に並べます。所定の位置へ移動してください
@@ -3661,7 +3657,6 @@ Time zone	タイムゾーン
 Time: {} s	時間: {} s
 Timing diagram	タイムチャート
 Timing diagram (SVG)	タイムチャート (SVG)
-Title	タイトル
 Title block by page type	ページの種類ごとの表題欄
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	この図枠で表題欄を選んでいないページの表題欄（例: A4 縦用の小さいもの）
 Title blocks and report schemes (JSON, DXF, DWG, SVG)	表題欄とレポート形式 (JSON, DXF, DWG, SVG)
@@ -3705,6 +3700,7 @@ Turns forward	正転中
 Turns in reverse	逆転中
 Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	選択したワイヤーの接続を反転します。ソースが接続先になり、端末処理は接続点に残ります
 Twin ferrules where two wires share a connection point	2本の電線が接続ポイントを共有する場合はツインフェルール
+Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections	ページで選択した 2 つのデバイスのタグを入れ替えます。機能、部品、データ、接続はそれぞれに残ります
 Two fingers	2 本指
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	2 枚の扉板、それぞれ外側の端にヒンジ。扉上の機器は中心の下にある扉板と一緒に動きます
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	ここで2本の接続線が直角に交わる必要があります。自動接続が有効なとき、その側に向き合う接続点がここへ配線されます。
@@ -4111,6 +4107,7 @@ x {}, z {}	x {}, z {}
 {} air-termination rods	突針 {} 本
 {} already exists on the project server.	{} はプロジェクトサーバーに既に存在します。
 {} and the shipped symbols	{} と付属のシンボル
+{} and {} exchanged their tags	{} と {} のタグを交換しました
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} はいずれもプロジェクトファイルではありません: プロジェクトファイル (.oec, .oecz) をドロップすると開きます。フォルダーはファイル › 開く で開きます
 {} are not projects: drop a project file or folder to open one	{} はいずれもプロジェクトではありません: プロジェクトファイルまたはフォルダーをドロップすると開きます
 {} at {}, {}	{}、{} 時 {}
@@ -4182,6 +4179,7 @@ x {}, z {}	x {}, z {}
 {} from {} to {} o'clock: {} lx	{} {} ～ {} 時: {} lx
 {} function texts copied	機能テキストを {} 件コピーしました
 {} generated pages in the project (one whose rule gives something else now is replaced, with the changes on it)	プロジェクト内の生成されたページ {} 件 (ルールの結果が変わったページは、ページ上の変更も含めて置き換えられます)
+{} gets the tag {}, and the other way round	{} のタグは {} になり、もう一方はその逆になります
 {} grants on the project	プロジェクトに対する付与 {} 件
 {} h	{} 時間
 {} h of sunshine, {} kWh/m² a year on the ground	日照 {} 時間、地面で年間 {} kWh/m²

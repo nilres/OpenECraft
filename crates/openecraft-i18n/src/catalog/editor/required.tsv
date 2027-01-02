@@ -252,7 +252,6 @@ Accepted messages ({})	Akzeptierte Meldungen ({})	Messages acceptés ({})	Mensaj
 Accepted messages that are no longer found disappear; the other messages stay as they are	Akzeptierte Meldungen, die nicht mehr gefunden werden, verschwinden; die anderen Meldungen bleiben, wie sie sind	Les messages acceptés qui ne sont plus trouvés disparaissent ; les autres messages restent tels quels	Los mensajes aceptados que ya no se encuentran desaparecen; los demás mensajes quedan como están
 Acquiring locks for the cable rename…	Sperren zum Umbenennen des Kabels werden angefordert…	Acquisition des verrous pour renommer le câble…	Solicitando bloqueos para renombrar el cable…
 Across flats	Schlüsselweite	Sur plats	Entre caras
-Active	Aktiv	Active	Activa
 Active: a filter that is not active stays in the form and keeps every row	Aktiv: Ein nicht aktiver Filter bleibt im Formular und behält jede Zeile	Actif : un filtre qui n'est pas actif reste dans le formulaire et garde toutes les lignes	Activo: un filtro que no está activo queda en el formulario y conserva todas las filas
 Actuators on the door	Bedienteile in der Tür	Organes de commande sur la porte	Actuadores en la puerta
 Add I/O point texts	Texte eines E/A-Punkts hinzufügen	Ajouter les textes d'un point d'E/S	Añadir los textos de un punto de E/S
@@ -1037,9 +1036,7 @@ Colours of the colour index only	Nur Farben des Farbindex	Seulement les couleurs
 Column / row strips	Spalten- / Zeilenleisten	Bandes de colonnes / lignes	Bandas de columnas / filas
 Column labels	Spaltenbeschriftung	Repères de colonnes	Rótulos de columnas
 Column labels also at the bottom	Spaltenbeschriftung auch unten	Repères de colonnes aussi en bas	Rótulos de columnas también abajo
-Column numbering	Spaltennummerierung	Numérotation des colonnes	Numeración de columnas
 Column {}  Row {}	Spalte {}  Zeile {}	Colonne {}  Ligne {}	Columna {}  Fila {}
-Columns	Spalten	Colonnes	Columnas
 Columns / rows	Spalten / Zeilen	Colonnes / lignes	Columnas / filas
 Columns not imported: {}	Nicht importierte Spalten: {}	Colonnes non importées : {}	Columnas no importadas: {}
 Columns × rows	Spalten × Zeilen	Colonnes × lignes	Columnas × filas
@@ -1793,9 +1790,11 @@ Everything solid	Alles undurchsichtig	Tout opaque	Todo opaco
 Example projects	Beispielprojekte	Projets d'exemple	Proyectos de ejemplo
 Example: {}	Beispiel: {}	Exemple : {}	Ejemplo: {}
 Exceptions	Ausnahmen	Exceptions	Excepciones
+Exchange device tags	Betriebsmittelkennzeichen tauschen	Échanger les repères d'appareils	Intercambiar identificadores de dispositivos
 Exchange log	Austauschprotokoll	Journal des échanges	Registro de intercambios
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Artikel mit einer globalen Artikeldatenbank (openecraft-parts-server) austauschen oder das EPLAN Data Portal lesen	Échanger des articles avec une base d'articles globale (openecraft-parts-server) ou lire l'EPLAN Data Portal	Intercambiar artículos con una base de datos global (openecraft-parts-server) o leer el EPLAN Data Portal
 Exchange source and target	Quelle und Ziel vertauschen	Permuter source et cible	Intercambiar origen y destino
+Exchange tags	Kennzeichen tauschen	Échanger les repères	Intercambiar identificadores
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Austausch mit ERP, PDM, PLM, ECAD, MCAD, Einkauf und Drahtkonfektionierautomaten	Échange avec ERP, PDM, PLM, ECAD, CAO mécanique, achats et machines de câblage	Intercambio con ERP, PDM, PLM, ECAD, MCAD, compras y máquinas de cableado
 Explain the selected items and how they are connected.	Erkläre die ausgewählten Objekte und wie sie verbunden sind.	Explique les éléments sélectionnés et comment ils sont connectés.	Explica los elementos seleccionados y cómo están conectados.
 Explain this message of the project check and how to fix it: {}	Erkläre diese Meldung der Projektprüfung und wie sie sich beheben lässt: {}	Explique ce message du contrôle du projet et comment le corriger : {}	Explica este mensaje de la comprobación del proyecto y cómo corregirlo: {}
@@ -2596,7 +2595,6 @@ Level {} added to building {}; new rooms go onto it	Ebene {} zu Gebäude {} hinz
 Level {} of building {}	Ebene {} von Gebäude {}	Niveau {} du bâtiment {}	Nivel {} del edificio {}
 Levels	Ebenen	Niveaux	Niveles
 Levels of a block	Etagen eines Blocks	Étages d’un bloc	Niveles de un bloque
-Library	Bibliothek	Bibliothèque	Biblioteca
 Library files changed by another program were applied ({}): {}	Von einem anderen Programm geänderte Bibliotheksdateien wurden übernommen ({}): {}	Des fichiers de bibliothèque modifiés par un autre programme ont été appliqués ({}) : {}	Se aplicaron archivos de biblioteca modificados por otro programa ({}): {}
 Light grey	Hellgrau	Gris clair	Gris claro
 Light grid	Helles Raster	Grille claire	Cuadrícula clara
@@ -3437,7 +3435,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Öffnen…	Ouvrir…	Abrir…
 Operate	Betätigen	Actionner	Accionar
 Operations / year	Schaltspiele / Jahr	Manœuvres / an	Maniobras / año
-Option	Option	Option	Opción
 Option {}	Option {}	Option {}	Opción {}
 Optional	Optional	Facultative	Opcional
 Optional on this computer: the sign-in token is protected by the credential store of the system. Your password is never saved; the server expiry still applies.	Optional auf diesem Computer: Die Anmeldeinformationsverwaltung des Systems schützt den Anmeldetoken. Ihr Passwort wird nie gespeichert; die Ablaufzeit des Servers gilt weiterhin.	Facultatif sur cet ordinateur : le jeton de connexion est protégé par le gestionnaire d'identifiants du système. Votre mot de passe n'est jamais enregistré ; l'expiration définie par le serveur reste applicable.	Opcional en este equipo: el almacén de credenciales del sistema protege el token de sesión. Su contraseña nunca se guarda; la caducidad del servidor sigue vigente.
@@ -4307,7 +4304,6 @@ Row labels	Zeilenbeschriftung	Repères de lignes	Rótulos de filas
 Row labels also on the right	Zeilenbeschriftung auch rechts	Repères de lignes aussi à droite	Rótulos de filas también a la derecha
 Row separator	Zeilentrennzeichen	Séparateur de ligne	Separador de fila
 Row step	Zeilenabstand	Pas des lignes	Paso de filas
-Rows	Reihen	Rangées	Filas
 Rows copied from a spreadsheet: the identifier in the first column, its description in the second	Kopierte Zeilen einer Tabellenkalkulation: das Kennzeichen in der ersten Spalte, seine Beschreibung in der zweiten	Lignes copiées d'un tableur : l'identificateur dans la première colonne, sa description dans la deuxième	Filas copiadas de una hoja de cálculo: el identificador en la primera columna, su descripción en la segunda
 Rows of tables behind each other	Reihen von Modultischen hintereinander	Rangées de tables les unes derrière les autres	Filas de mesas una detrás de otra
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Reihen geneigter Modultische auf Pfosten vor dem, was in der Anlage steht, nach vorn ausgerichtet; an ihren Platz verschieben	Rangées de tables inclinées sur pieux devant ce qui se trouve dans l'installation, orientées vers l'avant ; déplacez-le à sa place	Filas de mesas inclinadas sobre postes delante de lo que hay en la instalación, orientadas hacia delante; muévalo a su sitio
@@ -5746,7 +5742,6 @@ Time zone	Zeitzone	Fuseau horaire	Huso horario
 Time: {} s	Zeit: {} s	Temps : {} s	Tiempo: {} s
 Timing diagram	Zeitdiagramm	Chronogramme	Cronograma
 Timing diagram (SVG)	Zeitdiagramm (SVG)	Chronogramme (SVG)	Cronograma (SVG)
-Title	Titel	Titre	Título
 Title bar	Titelleiste	Barre de titre	Barra de título
 Title block by page type	Schriftfeld nach Seitentyp	Cartouche par type de page	Cajetín por tipo de página
 Title block height (mm)	Höhe des Schriftfelds (mm)	Hauteur du cartouche (mm)	Altura del cajetín (mm)
@@ -5809,6 +5804,7 @@ Turns the connection of the selected wire round: its source becomes the target; 
 Tutorial: {}	Tutorial: {}	Tutoriel : {}	Tutorial: {}
 Twin ferrules where two wires share a connection point	Zwillingsaderendhülsen, wo zwei Leitungen einen Anschlusspunkt teilen	Embouts doubles là où deux fils partagent un point de connexion	Punteras dobles donde dos cables comparten un punto de conexión
 Twisted with the other cores of this pair	Mit den anderen Adern dieses Paars verseilt	Torsadé avec les autres conducteurs de cette paire	Trenzado con los demás conductores de este par
+Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections	Zwei auf der Seite gewählte Betriebsmittel tauschen ihre Kennzeichen; jedes behält seine Funktionen, Artikel, Daten und Verbindungen	Deux appareils sélectionnés sur la page échangent leurs repères ; chacun garde ses fonctions, articles, données et liaisons	Dos dispositivos seleccionados en la página intercambian sus identificadores; cada uno conserva sus funciones, artículos, datos y conexiones
 Two fingers	Zwei Finger	Deux doigts	Dos dedos
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Zwei Flügel, jeder an seiner äußeren Kante angeschlagen; Betriebsmittel auf der Tür gehen mit dem Flügel unter ihrer Mitte	Deux vantaux, chacun articulé sur son bord extérieur ; les appareils sur la porte suivent le vantail sous leur milieu	Dos hojas, cada una con bisagra en su borde exterior; los dispositivos de la puerta van con la hoja bajo su centro
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Hier müssen zwei Verbindungslinien im rechten Winkel zusammentreffen. Bei eingeschaltetem Auto-Connect werden Anschlusspunkte, die ihren Armen gegenüberliegen, mit ihr verdrahtet.	Deux fils doivent se rejoindre ici à angle droit. Avec l'auto-connexion activée, les points de connexion face à ses bras y sont reliés.	Aquí deben unirse dos cables en ángulo recto. Con la autoconexión activada, los puntos de conexión enfrentados a sus brazos se cablean a ella.
@@ -5848,7 +5844,6 @@ Unpin from the top of the list	Nicht mehr oben in der Liste anheften	Ne plus ép
 Unplaced ({})	Nicht platziert ({})	Non placés ({})	No colocados ({})
 Unplaced: not drawn yet	Unplatziert: noch nicht gezeichnet	Non placée : pas encore dessinée	Sin colocar: aún no dibujada
 Unreadable property values	Nicht lesbare Eigenschaftswerte	Valeurs de propriétés illisibles	Valores de propiedades ilegibles
-Unused	Unbenutzt	Inutilisés	Sin usar
 Unused schemes: {}	Nicht verwendete Schemas: {}	Schémas inutilisés : {}	Esquemas sin usar: {}
 Up	Oben	Haut	Arriba
 Update all	Alle aktualisieren	Tout mettre à jour	Actualizar todo
@@ -6413,6 +6408,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {} air-termination rods	{} Fangstangen	{} tiges captrices	{} puntas captadoras
 {} already exists on the project server.	{} gibt es auf dem Projektserver schon.	{} existe déjà sur le serveur de projets.	{} ya existe en el servidor de proyectos.
 {} and the shipped symbols	{} und die mitgelieferten Symbole	{} et les symboles fournis	{} y los símbolos suministrados
+{} and {} exchanged their tags	{} und {} haben ihre Kennzeichen getauscht	{} et {} ont échangé leurs repères	{} y {} han intercambiado sus identificadores
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} sind keine Projektdateien: Ziehen Sie eine Projektdatei (.oec, .oecz) hierher, um sie zu öffnen; einen Ordner öffnet Datei › Öffnen	{} ne sont pas des fichiers de projet : déposez un fichier de projet (.oec, .oecz) pour en ouvrir un ; un dossier s'ouvre avec Fichier › Ouvrir	{} no son archivos de proyecto: suelte un archivo de proyecto (.oec, .oecz) para abrir uno; una carpeta se abre con Archivo › Abrir
 {} are not projects: drop a project file or folder to open one	{} sind keine Projekte: Ziehen Sie eine Projektdatei oder einen Projektordner hierher, um das Projekt zu öffnen	{} ne sont pas des projets : déposez un fichier ou un dossier de projet pour en ouvrir un	{} no son proyectos: suelte un archivo o una carpeta de proyecto para abrir uno
 {} at {}, {}	{} um {}, {}	{} à {}, {}	{} a las {}, {}
@@ -6512,6 +6508,7 @@ x {}, z {}	x {}, z {}	x {}, z {}	x {}, z {}
 {} from {} to {} o'clock: {} lx	{} von {} bis {} Uhr: {} lx	{} de {} h à {} h : {} lx	{} de {} a {} h: {} lx
 {} function texts copied	{} Funktionstexte kopiert	{} textes de fonction copiés	{} textos de función copiados
 {} generated pages in the project (one whose rule gives something else now is replaced, with the changes on it)	{} erzeugte Seiten im Projekt (eine, deren Regel jetzt etwas anderes ergibt, wird mit den Änderungen darauf ersetzt)	{} pages générées dans le projet (une page dont la règle donne maintenant autre chose est remplacée, avec ses modifications)	{} páginas generadas en el proyecto (una cuya regla da ahora otro resultado se reemplaza, con sus cambios)
+{} gets the tag {}, and the other way round	{} erhält das Kennzeichen {} und umgekehrt	{} reçoit le repère {}, et inversement	{} recibe el identificador {}, y viceversa
 {} grants on the project	{} Zuweisungen für das Projekt	{} attributions sur le projet	{} asignaciones en el proyecto
 {} h	{} h	{} h	{} h
 {} h of sunshine, {} kWh/m² a year on the ground	{} h Sonnenschein, {} kWh/m² im Jahr am Boden	{} h d'ensoleillement, {} kWh/m² par an au sol	{} h de sol, {} kWh/m² al año en el suelo

@@ -47,6 +47,18 @@ formulaires de rapport les filtrent selon n'importe quelle colonne, p. ex. un as
 (`report --kind structure_overview`, `cable_totals`, `ducts_rails_totals` sur la ligne
 de commande).
 
+**Nomenclature et vues d'ensemble des connecteurs, fabricants, symboles, formulaires, cadres
+et options** : la *Nomenclature (par appareil)* (`device_parts_list`) a une ligne pour chaque
+article auprès de l'appareil qui l'utilise, les composants d'un ensemble en dessous : les
+lignes que la nomenclature additionne. La *Vue d'ensemble des connecteurs*
+(`plug_overview`) liste les connecteurs avec leurs broches, celles raccordées et inutilisées,
+la contrepartie et les articles. *Fabricants et fournisseurs* (`part_companies`) nomme les
+sociétés des articles utilisés avec leurs numéros d'article ; les articles sans société
+viennent en dernier avec un nom vide. La *Vue d'ensemble des symboles*
+(`symbol_overview`), la *Documentation des formulaires* (`forms_overview`), la
+*Documentation des cadres* (`frame_overview`) et la *Vue d'ensemble des options du projet*
+(`options_overview`) listent ce avec quoi le projet est dessiné et les pages concernées.
+
 **Suivi des connexions** : *Suivi des connexions* (`connection_tracking`) liste les connexions dans l'ordre où on les suit
 d'appareil en appareil, à travers les bornes, les connecteurs accouplés, les pôles et les contacts (ouverts ou fermés) :
 chemin, étape, les deux points de raccordement, potentiel, numéro de fil, câble, conducteur et page. Chaque connexion est

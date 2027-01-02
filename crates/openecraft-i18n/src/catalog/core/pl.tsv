@@ -650,6 +650,7 @@ Downward shift of the connection point designations	Przesunięcie oznaczeń punk
 Downwards	W dół
 Drag chain	Prowadnik kablowy
 Drawing number	Numer rysunku
+Drawn	Rysowany
 Drill	Wiertło
 Drilling	Wiercenie
 Drilling and milling centre	Centrum wiertarsko-frezarskie
@@ -835,6 +836,7 @@ Force	Siła
 Fork terminal	Końcówka widełkowa
 Form {}	Forma {}
 Format (placeholders)	Format (symbole zastępcze)
+Forms documentation	Dokumentacja formularzy
 Foundation earth electrode	Uziom fundamentowy
 Frame size	Wielkość mechaniczna
 Free	Swobodnie
@@ -1267,6 +1269,7 @@ Manual switch NC, latching	Łącznik ręczny, rozwierny, z zatrzaskiem
 Manual switch NO	Łącznik ręczny, zwierny
 Manual switch NO, latching	Łącznik ręczny, zwierny, z zatrzaskiem
 Manufacturer's table	Tabela producenta
+Manufacturers and suppliers	Producenci i dostawcy
 Manufacturing line (stations as levels)	Linia produkcyjna (stacje jako poziomy)
 Mark at least two terminals to join	Zaznacz co najmniej dwa zaciski do połączenia
 Mark at least {} terminals for {} levels	Zaznacz co najmniej {} zacisków dla {} pięter
@@ -1724,6 +1727,7 @@ Part {} is {} in the PLM system (used by {})	Artykuł {} ma w systemie PLM stan 
 Partial	Częściowa
 Partition {}	Przegroda {}
 Partly cloudy sky	Niebo częściowo zachmurzone
+Parts list (per device)	Lista artykułów (według urządzeń)
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Artykuły wymagają danych o stratach mocy do weryfikacji przyrostu temperatury (IEC 61439-1, 10.10)
 Pascal	Paskal
 Passing NO contact, both directions	Styk zwierny przelotowy, w obu kierunkach
@@ -1755,6 +1759,7 @@ Pin side	Strona pinu
 Pin side (male)	Strona pinów (męska)
 Pin terminal	Końcówka sztyftowa
 Pin {} of plug {} has only the other side	Pin {} wtyku {} ma tylko drugą stronę
+Pins	Piny
 Pipe	Rurociąg
 Piston diameter	Średnica tłoka
 Piston rod diameter	Średnica tłoczyska
@@ -1767,12 +1772,14 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Tworzywo sztuczne
 Plastic enclosure	Obudowa z tworzywa sztucznego
 Plate {}	Płyta {}
+Plot frame documentation	Dokumentacja ramek rysunku
 Plot frame of the page	Ramka rysunku strony
 Plot frame {} comes from standard {}, further down the list than {}	Ramka rysunku {} pochodzi z normy {}, niżej na liście niż {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Złącza z ich częściami: czujnik na M12 i zawór na M8, wentylator i jego termostat na złączach lotniczych GX16 i GX12, brzęczyk na D-sub 9 oraz panel operatora na taśmie między dwoma złączami IDC; okno złączy pokazuje rozkład pinów każdego złącza na jego stronach styku z kolorami przewodów i żył.
 Plug data of {} without pins	Dane wtyku {} bez pinów
 Plug female socket	Gniazdo żeńskie wtyku
 Plug male pin	Pin męski wtyku
+Plug overview	Przegląd wtyków
 Plug pin and socket	Pin i gniazdo wtyku
 Plug pin {}	Pin wtyku {}
 Plug pins	Piny wtyków
@@ -1868,6 +1875,7 @@ Program default	Domyślne programu
 Project description	Opis projektu
 Project description on one line	Opis projektu w jednym wierszu
 Project number	Numer projektu
+Project options overview	Przegląd opcji projektu
 Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Właściwości projektu, ustawienia, formularze, symbole i artykuły; jedna pusta strona, bez urządzeń i kabli
 Project property of the property database (by key)	Właściwość projektu z bazy danych właściwości (według klucza)
 Project revision	Rewizja projektu
@@ -1988,11 +1996,13 @@ Replacement part number	Numer artykułu zamiennego
 Replacement table {} comes from standard {}, further down the list than {}	Tabela zamian {} pochodzi z normy {}, niżej na liście niż {}
 Replacement tables	Tabele zamian
 Report block {} stays out of date: {}	Blok raportu {} pozostaje nieaktualny: {}
+Report definition	Definicja raportu
 Report definition {} comes from standard {}, further down the list than {}	Definicja raportu {} pochodzi z normy {}, niżej na liście niż {}
 Report definitions	Definicje raportów
 Report form	Formularz raportu
 Report kind	Rodzaj raportu
 Report pages	Strony raportów
+Report scheme	Schemat raportu
 Report scheme {} comes from standard {}, further down the list than {}	Wzorzec raportu {} pochodzi z normy {}, niżej na liście niż {}
 Report schemes	Schematy raportów
 Report {} is not available: the plugin that provides it is not loaded	Raport {} jest niedostępny: wtyczka, która go dostarcza, nie jest załadowana
@@ -2364,6 +2374,7 @@ Switches, pushbuttons	Łączniki, przyciski
 Switchgear assembly {}	Rozdzielnica {}
 Switching frequency	Częstość łączeń
 Switching output	Wyjście łączeniowe
+Symbol overview	Przegląd symboli
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} nie należy do żadnego urządzenia: nie jest umieszczeniem funkcji
 Symbol {} is no cable shield	Symbol {} nie jest ekranem kabla
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	Symbol {} normy {} ma inną funkcję niż dostarczony symbol, który zastępuje: sieci jego stron mogą być inne
@@ -3099,6 +3110,7 @@ yellow	żółty
 {} cannot be sent: another item of the master library has its file {}	Nie można wysłać {}: inny element biblioteki głównej ma jego plik {}
 {} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	Nie można wysłać {}: inny element biblioteki głównej ma ten klucz (wyślij także tamten element lub zmień nazwę tego)
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	Nie można wysłać {}: projekt nie przechowuje go we własnym pliku (jego klucz lub nazwa pliku nie jest unikatowa)
+{} cannot exchange its tag with itself	{} nie może zamienić oznaczenia z samym sobą
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	Zmiany dziennika operacji sprzeczne ze zmianami wprowadzonymi w międzyczasie w plikach: {}; pliki zachowują swoje wartości
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	Zmiany dziennika operacji, których nie było jeszcze w plikach, zostały zastosowane ponownie do plików zmienionych w międzyczasie przez inny program: {}
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	Zmian całych pól w dzienniku operacji nie można zastosować ponownie, dziennik nie zawiera ich wartości: {}
@@ -3142,6 +3154,7 @@ yellow	żółty
 {} is a built-in scheme	{} jest wbudowanym schematem
 {} is a busbar machine and makes no sheets	{} jest maszyną do obróbki szyn i nie obrabia blach
 {} is a cable or a harness and cannot be merged with a device	{} jest kablem lub wiązką i nie można go połączyć z urządzeniem
+{} is a cable or a harness and cannot exchange its tag with a device	{} to kabel lub wiązka przewodów i nie może zamienić oznaczenia z urządzeniem
 {} is a colour code of IEC 60757	{} jest kodem koloru wg IEC 60757
 {} is a further placement of a function with another device tag	{} to dodatkowe umieszczenie funkcji z innym oznaczeniem urządzenia
 {} is a further placement of a placement, not of a function	{} to dodatkowe umieszczenie umieszczenia, a nie funkcji

@@ -151,7 +151,6 @@ Accept as checked	Accetta come verificato
 Accepted messages ({})	Messaggi accettati ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	I messaggi accettati che non vengono più trovati scompaiono; gli altri messaggi restano come sono
 Across flats	Larghezza chiave
-Active	Attiva
 Active: a filter that is not active stays in the form and keeps every row	Attivo: un filtro non attivo resta nel modulo e mantiene tutte le righe
 Actuators on the door	Attuatori sulla porta
 Add I/O point texts	Aggiungi i testi di un punto I/O
@@ -653,9 +652,7 @@ Colour, cross-section and wire type where the wire has none (Connections › Con
 Colours	Colori
 Column / row strips	Bande colonne / righe
 Column labels	Etichette colonne
-Column numbering	Numerazione delle colonne
 Column {}  Row {}	Colonna {}  Riga {}
-Columns	Colonne
 Columns / rows	Colonne / righe
 Columns × rows	Colonne × righe
 Columns, filter, sort order and rows of the report pages	Colonne, filtro, ordinamento e righe delle pagine di report
@@ -1154,9 +1151,11 @@ Everything solid	Tutto opaco
 Example projects	Progetti di esempio
 Example: {}	Esempio: {}
 Exceptions	Eccezioni
+Exchange device tags	Scambia sigle dispositivi
 Exchange log	Registro di scambio
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Scambia articoli con un database articoli globale (openecraft-parts-server) o leggi l'EPLAN Data Portal
 Exchange source and target	Scambia fonte e destinazione
+Exchange tags	Scambia sigle
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Scambio con ERP, PDM, PLM, ECAD, MCAD, acquisti e macchine per la lavorazione dei conduttori
 Explain the selected items and how they are connected.	Spiega gli elementi selezionati e come sono collegati.
 Explain this message of the project check and how to fix it: {}	Spiega questo messaggio della verifica del progetto e come risolverlo: {}
@@ -1705,7 +1704,6 @@ Level {} added to building {}; new rooms go onto it	Piano {} aggiunto all'edific
 Level {} of building {}	Piano {} dell'edificio {}
 Levels	Piani
 Levels of a block	Livelli di un blocco
-Library	Libreria
 Library files changed by another program were applied ({}): {}	Sono stati applicati file di libreria modificati da un altro programma ({}): {}
 Light grey	Grigio chiaro
 Light grid	Griglia chiara
@@ -2302,7 +2300,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Apri…
 Operate	Aziona
 Operations / year	Manovre / anno
-Option	Opzione
 Option {}	Opzione {}
 Optional	Facoltativa
 Options	Opzioni
@@ -2887,7 +2884,6 @@ Row before the column	Riga prima della colonna
 Row distance	Distanza tra le file
 Row drawing	Disegno di riga
 Row labels	Etichette righe
-Rows	File
 Rows copied from a spreadsheet: the identifier in the first column, its description in the second	Righe copiate da un foglio di calcolo: l'identificatore nella prima colonna, la sua descrizione nella seconda
 Rows of tables behind each other	File di tavoli una dietro l'altra
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	File di tavoli inclinati su pali davanti a ciò che si trova nell'impianto, rivolte in avanti; spostarlo al suo posto
@@ -3774,7 +3770,6 @@ Time zone	Fuso orario
 Time: {} s	Tempo: {} s
 Timing diagram	Diagramma temporale
 Timing diagram (SVG)	Diagramma temporale (SVG)
-Title	Titolo
 Title block by page type	Cartiglio per tipo di pagina
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Cartiglio delle pagine con questa cornice che non ne scelgono uno, ad es. uno più stretto per A4 verticale
 Title blocks and report schemes (JSON, DXF, DWG, SVG)	Cartigli e schemi di report (JSON, DXF, DWG, SVG)
@@ -3818,6 +3813,7 @@ Turns forward	Ruota in marcia avanti
 Turns in reverse	Ruota in marcia indietro
 Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	Inverte la connessione del filo selezionato: la fonte diventa la destinazione; le terminazioni restano ai loro punti di connessione
 Twin ferrules where two wires share a connection point	Puntalini doppi dove due conduttori condividono un punto di connessione
+Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections	Due dispositivi selezionati sulla pagina si scambiano le sigle; ognuno mantiene funzioni, articoli, dati e collegamenti
 Two fingers	Due dita
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Due ante, ciascuna incernierata sul suo bordo esterno; i dispositivi sulla porta seguono l'anta sotto il loro centro
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Qui devono incontrarsi due conduttori ad angolo retto. Con la connessione automatica attiva, i punti di collegamento rivolti ai suoi bracci vi vengono cablati.
@@ -4236,6 +4232,7 @@ x {}, z {}	x {}, z {}
 {} air-termination rods	{} aste di captazione
 {} already exists on the project server.	{} esiste già sul server di progetto.
 {} and the shipped symbols	{} e i simboli forniti
+{} and {} exchanged their tags	{} e {} si sono scambiati le sigle
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} non sono file di progetto: rilasciare un file di progetto (.oec, .oecz) per aprirlo; una cartella si apre con File › Apri
 {} are not projects: drop a project file or folder to open one	{} non sono progetti: rilasciare un file o una cartella di progetto per aprirlo
 {} at {}, {}	{} alle {}, {}
@@ -4309,6 +4306,7 @@ x {}, z {}	x {}, z {}
 {} from {} to {} o'clock: {} lx	{} dalle {} alle {}: {} lx
 {} function texts copied	{} testi di funzione copiati
 {} generated pages in the project (one whose rule gives something else now is replaced, with the changes on it)	{} pagine generate nel progetto (una pagina la cui regola ora dà un altro risultato viene sostituita, con le modifiche su di essa)
+{} gets the tag {}, and the other way round	{} riceve la sigla {} e viceversa
 {} grants on the project	{} assegnazioni sul progetto
 {} h	{} h
 {} h of sunshine, {} kWh/m² a year on the ground	{} h di insolazione, {} kWh/m² all'anno al suolo

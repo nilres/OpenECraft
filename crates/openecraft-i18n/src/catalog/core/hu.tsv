@@ -640,6 +640,7 @@ Downward shift of the connection point designations	A csatlakozásmegnevezések 
 Downwards	Lefelé
 Drag chain	Energialánc
 Drawing number	Rajzszám
+Drawn	Rajzolt
 Drill	Fúró
 Drilling	Fúrás
 Drilling and milling centre	Fúró-maró megmunkálóközpont
@@ -825,6 +826,7 @@ Force	Erő
 Fork terminal	Villás saru
 Form {}	{} forma
 Format (placeholders)	Formátum (helyőrzők)
+Forms documentation	Űrlapdokumentáció
 Foundation earth electrode	Alapföldelő
 Frame size	Építési méret
 Free	Szabad
@@ -1255,6 +1257,7 @@ Manual switch NC, latching	Kézi kapcsoló, nyitóérintkező, reteszelő
 Manual switch NO	Kézi kapcsoló, záróérintkező
 Manual switch NO, latching	Kézi kapcsoló, záróérintkező, reteszelő
 Manufacturer's table	Gyártói táblázat
+Manufacturers and suppliers	Gyártók és szállítók
 Manufacturing line (stations as levels)	Gyártósor (állomások mint szintek)
 Mark at least two terminals to join	Jelöljön meg legalább két egyesítendő sorkapcsot
 Mark at least {} terminals for {} levels	Jelöljön meg legalább {} sorkapcsot {} szinthez
@@ -1707,6 +1710,7 @@ Part {} is {} in the PLM system (used by {})	A(z) {} alkatrész állapota a PLM-
 Partial	Részleges
 Partition {}	Válaszfal {}
 Partly cloudy sky	Részben felhős ég
+Parts list (per device)	Cikklista (készülékenként)
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	A melegedés igazolásához az alkatrészeknek veszteségi teljesítmény adatokra van szükségük (IEC 61439-1, 10.10)
 Pascal	Pascal
 Passing NO contact, both directions	Impulzus-záróérintkező, mindkét irányban
@@ -1738,6 +1742,7 @@ Pin side	Tűoldal
 Pin side (male)	Tüske oldal (apa)
 Pin terminal	Csapos saru
 Pin {} of plug {} has only the other side	A(z) {} érintkezőtűnek a(z) {} csatlakozódugón csak a másik oldala van meg
+Pins	Érintkezők
 Pipe	Csővezeték
 Piston diameter	Dugattyúátmérő
 Piston rod diameter	Dugattyúrúd-átmérő
@@ -1750,12 +1755,14 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Műanyag
 Plastic enclosure	Műanyag szekrény
 Plate {}	Lap {}
+Plot frame documentation	Rajzkeret-dokumentáció
 Plot frame of the page	Az oldal rajzkerete
 Plot frame {} comes from standard {}, further down the list than {}	A(z) {} rajzkeret a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Csatlakozók az alkatrészeikkel: egy érzékelő M12-n és egy szelep M8-on, egy ventilátor és termosztátja GX16 és GX12 csatlakozókon, egy berregő D-sub 9-en és egy kezelőpanel szalagkábelen két IDC aljzat között; a csatlakozók ablaka minden csatlakozó lábkiosztását mutatja a csatlakozó felületein a vezetékek és erek színeivel.
 Plug data of {} without pins	{} csatlakozódugó-adatai érintkezőtűk nélkül
 Plug female socket	Csatlakozódugó-hüvely
 Plug male pin	Csatlakozódugó-tű
+Plug overview	Csatlakozódugó-áttekintés
 Plug pin and socket	Csatlakozódugó tűvel és hüvellyel
 Plug pin {}	{}. csatlakozódugó-érintkező
 Plug pins	Csatlakozódugó-érintkezők
@@ -1851,6 +1858,7 @@ Program default	Program alapértéke
 Project description	Projektleírás
 Project description on one line	Projektleírás egy sorban
 Project number	Projektszám
+Project options overview	Projektopciók áttekintése
 Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Projekttulajdonságok, beállítások, űrlapok, szimbólumok és alkatrészek; egy üres oldal, készülékek és kábelek nélkül
 Project property of the property database (by key)	Projekt tulajdonsága a tulajdonság-adatbázisból (kulcs alapján)
 Project revision	Projektrevízió
@@ -1971,11 +1979,13 @@ Replacement part number	Helyettesítő cikkszám
 Replacement table {} comes from standard {}, further down the list than {}	A(z) {} helyettesítési táblázat a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 Replacement tables	Helyettesítési táblázatok
 Report block {} stays out of date: {}	A(z) {} kimutatásblokk elavult marad: {}
+Report definition	Kimutatás-definíció
 Report definition {} comes from standard {}, further down the list than {}	A(z) {} kimutatásdefiníció a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 Report definitions	Jelentésdefiníciók
 Report form	Kimutatás-űrlap
 Report kind	Kimutatás fajtája
 Report pages	Kimutatásoldalak
+Report scheme	Kimutatásséma
 Report scheme {} comes from standard {}, further down the list than {}	A(z) {} kimutatásséma a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 Report schemes	Jelentéssémák
 Report {} is not available: the plugin that provides it is not loaded	A(z) {} kimutatás nem érhető el: az azt biztosító bővítmény nincs betöltve
@@ -2344,6 +2354,7 @@ Switches, pushbuttons	Kapcsolók, nyomógombok
 Switchgear assembly {}	{}. kapcsolóberendezés
 Switching frequency	Kapcsolási gyakoriság
 Switching output	Kapcsolókimenet
+Symbol overview	Szimbólumáttekintés
 Symbol {} belongs to no device: it is no placement of a function	A(z) {} szimbólum nem tartozik készülékhez: nem egy funkció elhelyezése
 Symbol {} is no cable shield	A(z) {} szimbólum nem kábelárnyékolás
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	A(z) {} szimbólumnak a(z) {} szabványban más a funkciója, mint a programmal szállítottnak, amelyet helyettesít: oldalainak hálózatai eltérhetnek
@@ -3074,6 +3085,7 @@ yellow	sárga
 {} cannot be sent: another item of the master library has its file {}	{} nem küldhető el: a törzskönyvtár egy másik eleméé a fájlja: {}
 {} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	{} nem küldhető el: a törzskönyvtár egy másik elemének ez a kulcsa (küldje el azt az elemet is, vagy nevezze át ezt)
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	{} nem küldhető el: a projekt nem saját fájlban tartja (a kulcsa vagy a fájlneve nem egyedi)
+{} cannot exchange its tag with itself	{} nem cserélhet azonosítót önmagával
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	A műveletnapló {} módosítása ütközik a fájlokon időközben végzett módosításokkal: a fájlok megtartják értékeiket
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	A műveletnapló {} módosítása még nem volt a fájlokban: újra alkalmazva azokra a fájlokra, amelyeket egy másik program időközben módosított
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	A műveletnapló egész mezőkre vonatkozó {} módosítása nem alkalmazható újra: a napló nem tartalmazza az értékeiket
@@ -3116,6 +3128,7 @@ yellow	sárga
 {} is a built-in scheme	{} beépített séma
 {} is a busbar machine and makes no sheets	{} sínmegmunkáló gép, lemezeket nem gyárt
 {} is a cable or a harness and cannot be merged with a device	{} kábel vagy kábelköteg, ezért nem vonható össze készülékkel
+{} is a cable or a harness and cannot exchange its tag with a device	{} kábel vagy kábelköteg, és nem cserélhet azonosítót készülékkel
 {} is a colour code of IEC 60757	A(z) {} az IEC 60757 színkódja
 {} is a further placement of a function with another device tag	{} egy másik készülékazonosítójú funkció további elhelyezése
 {} is a further placement of a placement, not of a function	{} egy elhelyezés további elhelyezése, nem egy funkcióé

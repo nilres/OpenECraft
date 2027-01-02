@@ -239,7 +239,6 @@ Accepted messages ({})	Hyväksytyt ilmoitukset ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Hyväksytyt ilmoitukset, joita ei enää löydy, katoavat; muut ilmoitukset pysyvät ennallaan
 Acquiring locks for the cable rename…	Haetaan lukituksia kaapelin uudelleennimeämistä varten…
 Across flats	Avainväli
-Active	Aktiivinen
 Active: a filter that is not active stays in the form and keeps every row	Aktiivinen: suodatin, joka ei ole aktiivinen, jää lomakkeeseen ja säilyttää kaikki rivit
 Actuators on the door	Oven käyttöelimet
 Add I/O point texts	Lisää I/O-pisteen tekstit
@@ -977,9 +976,7 @@ Colours of the colour index only	Vain väri-indeksin värit
 Column / row strips	Sarake- / rivinauhat
 Column labels	Sarakkeiden merkinnät
 Column labels also at the bottom	Sarakemerkinnät myös alhaalla
-Column numbering	Sarakkeiden numerointi
 Column {}  Row {}	Sarake {}  Rivi {}
-Columns	Sarakkeet
 Columns / rows	Sarakkeet / rivit
 Columns not imported: {}	Sarakkeet, joita ei tuotu: {}
 Columns × rows	Sarakkeet × rivit
@@ -1682,9 +1679,11 @@ Everything solid	Kaikki läpinäkymätöntä
 Example projects	Esimerkkiprojektit
 Example: {}	Esimerkki: {}
 Exceptions	Poikkeukset
+Exchange device tags	Vaihda laitetunnukset keskenään
 Exchange log	Siirtoloki
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Vaihda osia globaalin osatietokannan (openecraft-parts-server) kanssa tai lue EPLAN Data Portalia
 Exchange source and target	Vaihda lähde ja kohde
+Exchange tags	Vaihda tunnukset
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Tiedonsiirto ERP-, PDM-, PLM-, ECAD- ja MCAD-järjestelmien, hankinnan ja johdinkäsittelykoneiden kanssa
 Explain the selected items and how they are connected.	Selitä valitut kohteet ja miten ne on kytketty.
 Explain this message of the project check and how to fix it: {}	Selitä tämä projektin tarkistuksen viesti ja miten se korjataan: {}
@@ -2447,7 +2446,6 @@ Level {} added to building {}; new rooms go onto it	Kerros {0} lisätty rakennuk
 Level {} of building {}	Rakennuksen {1} kerros {0}
 Levels	Kerrokset
 Levels of a block	Lohkon kerrokset
-Library	Kirjasto
 Library files changed by another program were applied ({}): {}	Toisen ohjelman muuttamat kirjastotiedostot otettiin käyttöön ({}): {}
 Light grey	Vaaleanharmaa
 Light grid	Vaalea ruudukko
@@ -3245,7 +3243,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Avaa…
 Operate	Käytä
 Operations / year	Kytkentäkerrat / vuosi
-Option	Vaihtoehto
 Option {}	Vaihtoehto {}
 Optional	Valinnainen
 Optional on this computer: the sign-in token is protected by the credential store of the system. Your password is never saved; the server expiry still applies.	Valinnainen tällä tietokoneella: kirjautumistunnusta suojaa järjestelmän tunnistetietojen säilö. Salasanaasi ei koskaan tallenneta; palvelimen voimassaoloaika on silti voimassa.
@@ -4079,7 +4076,6 @@ Row labels	Rivien merkinnät
 Row labels also on the right	Rivimerkinnät myös oikealla
 Row separator	Rivin erotin
 Row step	Riviväli
-Rows	Rivit
 Rows copied from a spreadsheet: the identifier in the first column, its description in the second	Taulukkolaskennasta kopioidut rivit: tunnus ensimmäisessä sarakkeessa, sen kuvaus toisessa
 Rows of tables behind each other	Pöytärivit peräkkäin
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Kallistettujen pöytien rivejä paaluilla laitoksessa olevien kohteiden edessä, eteenpäin suunnattuina; siirrä se paikalleen
@@ -5427,7 +5423,6 @@ Time zone	Aikavyöhyke
 Time: {} s	Aika: {} s
 Timing diagram	Ajoituskaavio
 Timing diagram (SVG)	Ajoituskaavio (SVG)
-Title	Otsikko
 Title bar	Otsikkopalkki
 Title block by page type	Nimiö sivutyypin mukaan
 Title block height (mm)	Nimiön korkeus (mm)
@@ -5487,6 +5482,7 @@ Turns in reverse	Pyörii taaksepäin
 Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	Kääntää valitun johtimen liitännän: sen lähteestä tulee kohde; päätteet jäävät liitäntäpisteisiinsä
 Tutorial: {}	Opastus: {}
 Twin ferrules where two wires share a connection point	Kaksoispääteholkit, kun kaksi johdinta jakaa liitäntäpisteen
+Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections	Kaksi sivulta valittua laitetta ottaa toistensa tunnukset; kumpikin säilyttää toimintonsa, osansa, tietonsa ja yhteytensä
 Two fingers	Kaksi sormea
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Kaksi lehteä, kumpikin saranoitu ulkoreunastaan; oven laitteet kulkevat keskikohtansa alla olevan lehden mukana
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Tässä on kohdattava kaksi johdinta suorassa kulmassa. Automaattisen kytkennän ollessa päällä sen haaroja vastapäätä olevat liitäntäpisteet johdotetaan siihen.
@@ -5525,7 +5521,6 @@ Unlock all	Avaa kaikkien lukitus
 Unpin from the top of the list	Irrota luettelon alusta
 Unplaced ({})	Sijoittamattomat ({})
 Unreadable property values	Lukukelvottomat ominaisuusarvot
-Unused	Käyttämätön
 Unused schemes: {}	Käyttämättömät mallit: {}
 Up	Ylös
 Update all	Päivitä kaikki
@@ -6053,6 +6048,7 @@ x {}, z {}	x {}, z {}
 {} air-termination rods	{} ukkosenjohdatintankoa
 {} already exists on the project server.	{} on jo projektipalvelimella.
 {} and the shipped symbols	{} ja mukana toimitetut symbolit
+{} and {} exchanged their tags	{} ja {} vaihtoivat tunnuksensa
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} eivät ole projektitiedostoja: avaa projektitiedosto (.oec, .oecz) pudottamalla se; kansio avataan kohdasta Tiedosto › Avaa
 {} are not projects: drop a project file or folder to open one	{} eivät ole projekteja: avaa projekti pudottamalla projektitiedosto tai -kansio
 {} at {}, {}	{} klo {}, {}
@@ -6149,6 +6145,7 @@ x {}, z {}	x {}, z {}
 {} from {} to {} o'clock: {} lx	{} klo {}–{}: {} lx
 {} function texts copied	{} toimintotekstiä kopioitiin
 {} generated pages in the project (one whose rule gives something else now is replaced, with the changes on it)	{} luotua sivua projektissa (sivu, jonka sääntö tuottaa nyt jotain muuta, korvataan siihen tehtyine muutoksineen)
+{} gets the tag {}, and the other way round	{} saa tunnuksen {} ja päinvastoin
 {} grants on the project	{} myöntöä projektiin
 {} h	{} h
 {} h of sunshine, {} kWh/m² a year on the ground	{} h auringonpaistetta, {} kWh/m² vuodessa maassa

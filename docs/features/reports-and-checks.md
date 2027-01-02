@@ -43,6 +43,16 @@ bill of materials gives its metres. Report forms filter them by any
 column, e.g. one aspect (`report --kind structure_overview`, `cable_totals`,
 `ducts_rails_totals` on the command line).
 
+**Parts list, plug, company, symbol, form, frame and option overviews**: *Parts list
+(per device)* (`device_parts_list`) has a row for every part at the device that uses it, the
+components of an assembly below it: the lines the bill of materials sums. *Plug overview*
+(`plug_overview`) lists the plugs with their pins, connected and unused ones, counterpart
+and parts. *Manufacturers and suppliers* (`part_companies`) names the companies of the parts
+used with their part numbers; parts without a company come last with an empty name.
+*Symbol overview* (`symbol_overview`), *Forms documentation* (`forms_overview`), *Plot
+frame documentation* (`frame_overview`) and *Project options overview*
+(`options_overview`) list what the project is drawn with and the pages that use it.
+
 **Connection tracking**: *Connection tracking* (`connection_tracking`) lists the connections in the order they are
 followed from device to device, through terminals, coupled plugs, poles and contacts (open or closed): path, step, both
 connection points, potential, wire number, cable, core and page. Every connection is on one path. Where a path

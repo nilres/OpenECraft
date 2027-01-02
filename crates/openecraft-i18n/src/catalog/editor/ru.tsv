@@ -151,7 +151,6 @@ Accept as checked	Принять как проверенное
 Accepted messages ({})	Принятые сообщения ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Принятые сообщения, которые больше не найдены, исчезают; остальные сообщения остаются как есть
 Across flats	Размер под ключ
-Active	Активна
 Active: a filter that is not active stays in the form and keeps every row	Активен: неактивный фильтр остаётся в форме и сохраняет все строки
 Actuators on the door	Органы управления на двери
 Add I/O point texts	Добавить тексты точки ввода-вывода
@@ -652,8 +651,6 @@ Colour, cross-section and wire type where the wire has none (Connections › Con
 Colours	Цвета
 Column / row strips	Полосы столбцов / строк
 Column labels	Подписи столбцов
-Column numbering	Нумерация столбцов
-Columns	Столбцы
 Columns / rows	Столбцы / строки
 Columns × rows	Столбцы × строки
 Columns, filter, sort order and rows of the report pages	Столбцы, фильтр, порядок сортировки и строки листов отчётов
@@ -1152,9 +1149,11 @@ Everything solid	Всё непрозрачное
 Example projects	Примеры проектов
 Example: {}	Пример: {}
 Exceptions	Исключения
+Exchange device tags	Обменять обозначения устройств
 Exchange log	Журнал обмена
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Обмен изделиями с глобальной базой данных изделий (openecraft-parts-server) или чтение EPLAN Data Portal
 Exchange source and target	Поменять источник и цель
+Exchange tags	Обменять обозначения
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Обмен с ERP, PDM, PLM, ECAD, MCAD, закупками и автоматами обработки проводов
 Explain the selected items and how they are connected.	Объясни выделенные элементы и то, как они соединены.
 Explain this message of the project check and how to fix it: {}	Объясни это сообщение проверки проекта и как его устранить: {}
@@ -1703,7 +1702,6 @@ Level {} added to building {}; new rooms go onto it	Этаж {} добавлен
 Level {} of building {}	Этаж {} здания {}
 Levels	Уровни
 Levels of a block	Ярусы блока
-Library	Библиотека
 Library files changed by another program were applied ({}): {}	Применены файлы библиотеки, изменённые другой программой ({}): {}
 Light grey	Светло-серый
 Light grid	Светлая сетка
@@ -2300,7 +2298,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Открыть…
 Operate	Привести в действие
 Operations / year	Срабатываний / год
-Option	Параметр
 Option {}	Параметр {}
 Optional	Необязательный
 Options	Параметры
@@ -2885,7 +2882,6 @@ Row before the column	Строка перед столбцом
 Row distance	Расстояние между рядами
 Row drawing	Чертёж строки
 Row labels	Подписи строк
-Rows	Ряды
 Rows copied from a spreadsheet: the identifier in the first column, its description in the second	Строки, скопированные из электронной таблицы: идентификатор в первом столбце, его описание во втором
 Rows of tables behind each other	Ряды столов друг за другом
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Ряды наклонных столов на стойках перед тем, что стоит в установке, обращённые вперёд; переместите поле на его место
@@ -3769,7 +3765,6 @@ Time zone	Часовой пояс
 Time: {} s	Время: {} s
 Timing diagram	Временная диаграмма
 Timing diagram (SVG)	Временная диаграмма (SVG)
-Title	Заголовок
 Title block by page type	Основная надпись по типу листа
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Основная надпись листов с этой рамкой, которые не выбирают свою, например более узкая для A4 книжной
 Title blocks and report schemes (JSON, DXF, DWG, SVG)	Основные надписи и схемы отчётов (JSON, DXF, DWG, SVG)
@@ -3813,6 +3808,7 @@ Turns forward	Вращается в прямом направлении
 Turns in reverse	Вращается в обратном направлении
 Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	Разворачивает соединение выбранного провода: его источник становится целью; оконцевания остаются у своих точек подключения
 Twin ferrules where two wires share a connection point	Двойные наконечники там, где два провода подключены к одной точке
+Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections	Два устройства, выбранные на странице, обмениваются обозначениями; каждое сохраняет свои функции, изделия, данные и соединения
 Two fingers	Два пальца
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Две створки, каждая на петлях у своей внешней кромки; приборы на двери движутся со створкой под их серединой
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Здесь должны сходиться два провода под прямым углом. При включённом автосоединении точки подключения напротив его плеч соединяются с ним.
@@ -4231,6 +4227,7 @@ x {}, z {}	x {}, z {}
 {} air-termination rods	Молниеприёмных стержней: {}
 {} already exists on the project server.	{} уже существует на сервере проектов.
 {} and the shipped symbols	{} и поставляемые символы
+{} and {} exchanged their tags	{} и {} обменялись обозначениями
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} не являются файлами проекта: перетащите файл проекта (.oec, .oecz), чтобы открыть его; папка открывается через Файл › Открыть
 {} are not projects: drop a project file or folder to open one	{} не являются проектами: перетащите файл или папку проекта, чтобы открыть его
 {} at {}, {}	{} в {}, {}
@@ -4304,6 +4301,7 @@ x {}, z {}	x {}, z {}
 {} from {} to {} o'clock: {} lx	{} с {} до {} ч: {} lx
 {} function texts copied	Скопировано текстов функций: {}
 {} generated pages in the project (one whose rule gives something else now is replaced, with the changes on it)	Созданных листов в проекте: {} (лист, правило которого теперь даёт другой результат, будет заменён вместе с изменениями на нём)
+{} gets the tag {}, and the other way round	{} получает обозначение {}, и наоборот
 {} grants on the project	Назначений для проекта: {}
 {} h	{} h
 {} h of sunshine, {} kWh/m² a year on the ground	{} h солнечного сияния, {} kWh/m² в год на земле

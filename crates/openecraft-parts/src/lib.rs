@@ -64,6 +64,7 @@ pub mod port_size;
 pub mod portal;
 pub mod productgroups;
 pub mod quality;
+pub mod search;
 mod shared;
 pub mod symbol_copies;
 mod text;

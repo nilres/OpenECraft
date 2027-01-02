@@ -302,6 +302,26 @@ fn a_drawing_is_asked_for_its_size_and_placed_at_the_next_click_as_one_step() {
 }
 
 #[test]
+fn two_selected_devices_exchange_their_tags_as_one_undo_step() {
+    let (ctx, mut app) = opened_demo();
+    let page = app.session.page;
+    let mut seen = std::collections::BTreeSet::new();
+    let two: Vec<(u64, String)> = app.session.prj.pages[page].symbols.iter().filter(|s| !s.tag.is_empty() && app.session.prj.cable(&s.tag).is_none() && seen.insert(s.tag.clone())).map(|s| (s.id, s.tag.clone())).take(3).collect();
+    let select = |app: &mut App, n: usize| app.editor.selection = two[..n].iter().map(|t| t.0).collect();
+    for n in [1, 3] {
+        select(&mut app, n);
+        assert!(!app.cmd_enabled(crate::commands::Cmd::ExchangeDeviceTags), "{n} devices");
+    }
+    select(&mut app, 2);
+    assert!(app.cmd_enabled(crate::commands::Cmd::ExchangeDeviceTags));
+    app.run(&ctx, crate::commands::Cmd::ExchangeDeviceTags);
+    let tag = |app: &App, i: usize| app.session.prj.pages[page].symbols.iter().find(|s| s.id == two[i].0).unwrap().tag.clone();
+    assert_eq!((tag(&app, 0), tag(&app, 1)), (two[1].1.clone(), two[0].1.clone()));
+    app.undo(1);
+    assert_eq!((tag(&app, 0), tag(&app, 1)), (two[0].1.clone(), two[1].1.clone()));
+}
+
+#[test]
 fn a_device_created_without_a_symbol_is_placed_from_the_navigator() {
     let (ctx, mut app) = opened_demo();
     app.open_new_device();

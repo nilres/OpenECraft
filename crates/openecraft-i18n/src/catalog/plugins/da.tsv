@@ -438,6 +438,7 @@ Escape route: its id as calculate_emergency_lighting shows it	Flugtvej: dens id,
 Every macro box of the project	Alle makrobokse i projektet
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Bytter kilde og mål for en forbindelse i ét trin; afslutningerne og de øvrige data for hver ende bliver ved dens tilslutningspunkt
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Udskifter symbolet for en placering med et med samme antal tilslutningspunkter; data og ledninger bevares. update_symbol accepterer også et med et andet antal
+Exchanges the tags of two devices as one step: each keeps its functions, parts, data, places and connections	Bytter to enheders mærkninger i ét trin: hver beholder sine funktioner, artikler, data, pladser og forbindelser
 Explain a page	Forklar en side
 Explains the circuits and devices of a page	Forklarer kredsene og enhederne på en side
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Eksporterer projektet i et format fra list_exports; binære formater (dwg, jt) kræver en outputfil
@@ -1621,6 +1622,7 @@ T-connections: dot, large_dot or none	T-forbindelser: dot, large_dot eller none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-stykke: stammens retning; bro: siden forbindelsen kommer fra (left, right, up eller down)
 Tag new devices by the format (default off: letter & n)	Betegn nye enheder efter formatet (standard fra: letter & n)
 Tag of the first device; its last number is counted on (default: the next free tag by the letters of the part)	Mærkning af den første enhed; dens sidste nummer tælles videre (standard: den næste ledige mærkning med artiklens bogstaver)
+Tag of the other device	Den anden enheds mærkning
 Tag of the terminal strip, e.g. -X1	Klemrækkens betegnelse, f.eks. -X1
 Tags of the devices that move it back	Mærkninger for de enheder, der bevæger den tilbage
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Mærkninger for de enheder, der bevæger den fremad, mens de er til eller i drift, adskilt af mellemrum; en motor, der drejer baglæns, bevæger den tilbage
@@ -1971,6 +1973,7 @@ With line 0: the connection point the connection starts from, <symbol id>:<pin i
 With pages for every group: one page without rows while no group has any (default false)	Med sider for hver gruppe: en side uden rækker, så længe ingen gruppe har nogen (standard false)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	Med structure different kun målsidens afvigende aspekter: +CAB2/3.4 (standard false)
 With the daylight factor of every point of the grid	Med dagslysfaktoren for hvert punkt i gitteret
+Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	Ord i nøglen eller navnet, alle; også med AND, OR og NOT imellem og tekster i anførselstegn
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Ord at søge efter i rapporternes titler, navne og søgeord (standarder som VDE 0100-600)
 Working area in x, mm	Arbejdsområde i x, mm
 Working area in y, mm	Arbejdsområde i y, mm

@@ -1558,6 +1558,10 @@ main functions are left to the checks. Two terminal strips, plugs, PLC cards or 
 stations are not merged, nor two devices that both have results in the inspection and test
 report. Without `merge` a tag that exists is refused.
 
+`exchange_device_tags` exchanges the tags of two devices (`tag`, `other`) in one step: each keeps its id,
+functions, parts, data, places and connections. Cables and harnesses, and devices with functions on released
+pages, are refused.
+
 `create_devices` makes devices without a symbol, to be placed later: `count` devices (default 1) from `tag` on,
 whose last number is counted on and keeps its leading zeros, each with `description` and the main part
 `part`. Without `tag` the next free one is taken, by the letters of the part and in `structure`. When one of

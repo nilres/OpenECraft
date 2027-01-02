@@ -151,7 +151,6 @@ Accept as checked	Accepter som kontrolleret
 Accepted messages ({})	Accepterede meddelelser ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Accepterede meddelelser, der ikke længere findes, forsvinder; de andre meddelelser forbliver, som de er
 Across flats	Nøglevidde
-Active	Aktiv
 Active: a filter that is not active stays in the form and keeps every row	Aktiv: et filter, der ikke er aktivt, bliver i formularen og beholder alle rækker
 Actuators on the door	Betjeningselementer på døren
 Add I/O point texts	Tilføj tekster for et I/O-punkt
@@ -653,9 +652,7 @@ Colour, cross-section and wire type where the wire has none (Connections › Con
 Colours	Farver
 Column / row strips	Kolonne- / rækkelister
 Column labels	Kolonneetiketter
-Column numbering	Kolonnenummerering
 Column {}  Row {}	Kolonne {}  Række {}
-Columns	Kolonner
 Columns / rows	Kolonner / rækker
 Columns × rows	Kolonner × rækker
 Columns, filter, sort order and rows of the report pages	Kolonner, filter, sorteringsrækkefølge og rækker på rapportsiderne
@@ -1154,9 +1151,11 @@ Everything solid	Alt ugennemsigtigt
 Example projects	Eksempelprojekter
 Example: {}	Eksempel: {}
 Exceptions	Undtagelser
+Exchange device tags	Byt enhedsmærkninger
 Exchange log	Udvekslingslog
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Udveksl artikler med en global artikeldatabase (openecraft-parts-server), eller læs EPLAN Data Portal
 Exchange source and target	Byt kilde og mål
+Exchange tags	Byt mærkninger
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Udveksling med ERP, PDM, PLM, ECAD, MCAD, indkøb og ledningsbearbejdningsmaskiner
 Explain the selected items and how they are connected.	Forklar de markerede elementer, og hvordan de er forbundet.
 Explain this message of the project check and how to fix it: {}	Forklar denne meddelelse fra projektkontrollen, og hvordan den rettes: {}
@@ -1705,7 +1704,6 @@ Level {} added to building {}; new rooms go onto it	Etage {} tilføjet til bygni
 Level {} of building {}	Etage {} i bygning {}
 Levels	Etager
 Levels of a block	Etager i en blok
-Library	Bibliotek
 Library files changed by another program were applied ({}): {}	Biblioteksfiler ændret af et andet program blev anvendt ({}): {}
 Light grey	Lysegrå
 Light grid	Lyst gitter
@@ -2302,7 +2300,6 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Åbn…
 Operate	Betjen
 Operations / year	Koblinger / år
-Option	Indstilling
 Option {}	Indstilling {}
 Optional	Valgfri
 Options	Indstillinger
@@ -2887,7 +2884,6 @@ Row before the column	Række før kolonne
 Row distance	Rækkeafstand
 Row drawing	Rækketegning
 Row labels	Rækkeetiketter
-Rows	Rækker
 Rows copied from a spreadsheet: the identifier in the first column, its description in the second	Rækker kopieret fra et regneark: betegnelsen i den første kolonne, dens beskrivelse i den anden
 Rows of tables behind each other	Rækker af borde bag hinanden
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Rækker af skrå borde på stolper foran det, der står i anlægget, vendt fremad; flyt det på plads
@@ -3774,7 +3770,6 @@ Time zone	Tidszone
 Time: {} s	Tid: {} s
 Timing diagram	Tidsdiagram
 Timing diagram (SVG)	Tidsdiagram (SVG)
-Title	Titel
 Title block by page type	Tegningshoved pr. sidetype
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Tegningshoved for sider med denne ramme, der ikke vælger et, f.eks. et smallere til A4 stående
 Title blocks and report schemes (JSON, DXF, DWG, SVG)	Tegningshoveder og rapportskemaer (JSON, DXF, DWG, SVG)
@@ -3818,6 +3813,7 @@ Turns forward	Drejer forlæns
 Turns in reverse	Drejer baglæns
 Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	Vender forbindelsen for den valgte leder: dens kilde bliver målet; afslutningerne bliver ved deres tilslutningspunkter
 Twin ferrules where two wires share a connection point	Dobbelte terminalrør hvor to ledere deler et tilslutningspunkt
+Two devices selected on the page take each other's tag; each keeps its functions, parts, data and connections	To enheder, der er valgt på siden, overtager hinandens mærkning; hver beholder sine funktioner, artikler, data og forbindelser
 Two fingers	To fingre
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	To fløje, hver hængslet i sin yderkant; udstyr på døren følger fløjen under dets midte
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Her skal to ledere mødes i ret vinkel. Med automatisk forbindelse slået til forbindes tilslutningspunkter over for dets arme med det.
@@ -4236,6 +4232,7 @@ x {}, z {}	x {}, z {}
 {} air-termination rods	{} fangstænger
 {} already exists on the project server.	{} findes allerede på projektserveren.
 {} and the shipped symbols	{} og de medfølgende symboler
+{} and {} exchanged their tags	{} og {} har byttet mærkninger
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} er ikke projektfiler: slip en projektfil (.oec, .oecz) for at åbne den; en mappe åbnes med Filer › Åbn
 {} are not projects: drop a project file or folder to open one	{} er ikke projekter: slip en projektfil eller projektmappe for at åbne den
 {} at {}, {}	{} kl. {}, {}
@@ -4309,6 +4306,7 @@ x {}, z {}	x {}, z {}
 {} from {} to {} o'clock: {} lx	{} fra kl. {} til {}: {} lx
 {} function texts copied	{} funktionstekster kopieret
 {} generated pages in the project (one whose rule gives something else now is replaced, with the changes on it)	{} genererede sider i projektet (en side, hvis regel nu giver noget andet, erstattes sammen med ændringerne på den)
+{} gets the tag {}, and the other way round	{} får mærkningen {} og omvendt
 {} grants on the project	{} tildelinger for projektet
 {} h	{} h
 {} h of sunshine, {} kWh/m² a year on the ground	{} h solskin, {} kWh/m² om året på jorden
