@@ -43,16 +43,21 @@ pub fn zip(prj: &Project, name: Option<&str>, extension: &str, write: impl Fn(us
             None => tr("No enclosure has a hole or a cutout").to_string(),
         });
     }
-    // Without a date: the same sheets give the same file.
+    let files = list.into_iter().map(|(enc, sheet)| Ok((file_name(prj, enc, sheet), write(enc, sheet)?))).collect::<Result<Vec<_>, String>>()?;
+    Ok(pack(files, extension))
+}
+
+/// Files (name without extension, content) in a ZIP file, numbered where a name comes again: one without the face is the
+/// same for every sheet.
+pub(crate) fn pack(files: Vec<(String, Vec<u8>)>, extension: &str) -> Vec<u8> {
+    // Without a date: the same files give the same ZIP file.
     let mut zip = ZipWriter::new("");
     let mut names = std::collections::BTreeSet::new();
-    for (enc, sheet) in list {
-        // A file name without the face is the same for every sheet.
-        let base = file_name(prj, enc, sheet);
+    for (base, content) in files {
         let free = std::iter::once(base.clone()).chain((2..).map(|n| format!("{base}_{n}"))).find(|n| names.insert(n.to_lowercase())).unwrap_or(base);
-        zip.add(&format!("{free}.{extension}"), &write(enc, sheet)?);
+        zip.add(&format!("{free}.{extension}"), &content);
     }
-    Ok(zip.finish())
+    zip.finish()
 }
 
 #[cfg(test)]

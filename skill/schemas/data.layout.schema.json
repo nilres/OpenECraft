@@ -960,6 +960,127 @@
     "hardware": {
       "type": "boolean"
     },
+    "manufacturing": {
+      "properties": {
+        "bar_machine": {
+          "type": "string"
+        },
+        "bar_rules": {
+          "properties": {
+            "end_distance": {
+              "type": "number"
+            },
+            "k_factor": {
+              "type": "number"
+            },
+            "kerf": {
+              "type": "number"
+            },
+            "min_flange": {
+              "type": "number"
+            },
+            "min_radius": {
+              "type": "number"
+            },
+            "min_web": {
+              "type": "number"
+            },
+            "radius": {
+              "type": "number"
+            },
+            "springback": {
+              "type": "number"
+            },
+            "stock_length": {
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "bars": {
+          "items": {
+            "properties": {
+              "bends": {
+                "items": {
+                  "properties": {
+                    "angle": {
+                      "type": "number"
+                    },
+                    "edgewise": {
+                      "type": "boolean"
+                    },
+                    "radius": {
+                      "type": "number"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "count": {
+                "type": "number"
+              },
+              "enclosure": {
+                "type": "string"
+              },
+              "end_holes": {
+                "type": "number"
+              },
+              "holes": {
+                "type": "array"
+              },
+              "id": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              },
+              "segments": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "thickness": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "sheet_machine": {
+          "type": "string"
+        },
+        "strategy": {
+          "properties": {
+            "cutouts": {
+              "type": "string"
+            },
+            "drill_max": {
+              "type": "number"
+            },
+            "nibble_overlap": {
+              "type": "number"
+            },
+            "optimize": {
+              "type": "boolean"
+            },
+            "tap": {
+              "type": "boolean"
+            },
+            "tolerance": {
+              "type": "number"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
     "plot": {
       "properties": {
         "reference": {

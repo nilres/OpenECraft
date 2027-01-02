@@ -402,7 +402,7 @@ fn assistant_input(session: &mut Session, plugins: &Plugins, a: &mut Assistant, 
 
 /// What goes along with the next request.
 fn context_chips(session: &Session, a: &mut Assistant, selected: usize, ui: &mut egui::Ui) {
-    let page = session.prj.pages.get(session.page).map(openecraft_core::structure::page_full_name).unwrap_or_default();
+    let page = session.prj.pages.get(session.page).map(|pg| session.prj.page_full_name(pg)).unwrap_or_default();
     let errors = session.analysis.issues.iter().filter(|i| !i.accepted && i.severity == openecraft_core::issue::Severity::Error).count();
     let current = !session.issues_outdated();
     let along = &mut a.settings.along;
@@ -428,7 +428,7 @@ fn suggestions(session: &Session, plugins: &Plugins, a: &mut Assistant, ui: &mut
             a.tags = (rev, idx.sorted_tags().into_iter().cloned().collect());
         }
         let typed = typed.to_lowercase();
-        let pages = session.prj.pages.iter().map(openecraft_core::structure::page_full_name);
+        let pages = session.prj.pages.iter().map(|pg| session.prj.page_full_name(pg));
         let found: Vec<String> = pages.chain(a.tags.1.iter().cloned()).filter(|n| n.to_lowercase().contains(&typed)).take(SUGGESTIONS).collect();
         ui.horizontal_wrapped(|ui| {
             for n in found {
@@ -506,7 +506,7 @@ fn mentions(prj: &Project, a: &Assistant, text: &str) -> Vec<String> {
         .filter(|w| !w.is_empty())
         .filter_map(|w| {
             if let Ok(Some(p)) = openecraft_core::structure::find_page(prj, w) {
-                Some(format!("page {} (index {p})", openecraft_core::structure::page_full_name(&prj.pages[p])))
+                Some(format!("page {} (index {p})", prj.page_full_name(&prj.pages[p])))
             } else {
                 a.tags.1.iter().any(|t| t == w).then(|| format!("device {w}"))
             }
