@@ -964,3 +964,10 @@ fn a_field_of_the_title_block_keeps_two_languages_in_the_place_of_its_line() {
     let FormItem::Text { pos, text, size, .. } = in_languages(std::slice::from_ref(&item), &prj, &value)[0].clone() else { panic!() };
     assert_eq!((pos, text.as_str(), size), (p(10.0, 20.0), "Pump / Pumpe", 4.0));
 }
+
+#[test]
+fn placeholder_names_are_those_a_text_is_filled_with() {
+    assert_eq!(placeholder_names("{project} {{no}} { page } a}b {rev.1.name}"), ["project", "page", "rev.1.name"]);
+    assert_eq!(placeholder_names("{open"), Vec::<&str>::new());
+    assert_eq!(placeholder_names("{{{sheet}}}"), ["sheet"]);
+}
