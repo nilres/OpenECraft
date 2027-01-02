@@ -1314,7 +1314,10 @@ fn a_project_file_still_opens_as_a_project() {
     for name in ["plant.oec", "plant.oecz", "Plant.oecproj", "plant.epj", "plant.epr", "notes.txt"] {
         assert!(!app.imports_into(name), "{name}");
     }
-    assert!(app.imports_into("devices.CSV") && app.imports_into("panel.FCStd") && app.imports_into("words.xlsx"));
+    assert!(app.imports_into("devices.CSV") && app.imports_into("panel.FCStd"));
+    // A workbook may be tables of tags of TIA Portal, which are a project: the content tells, not the name.
+    let words = openecraft_core::xlsx::write(&[("Words".into(), vec![vec!["de".into(), "en".into()]])]);
+    assert!(!app.imports_into("words.xlsx") && app.holds_no_project("words.xlsx", &words));
     // A project dropped with a device list opens; the device list is not shown.
     let project = dir.join("dropped.oec");
     let mut prj = Project::new_default();
