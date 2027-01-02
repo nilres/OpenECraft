@@ -27,7 +27,7 @@ pub struct TemplatesUi {
     /// The templates to choose from; read again after a change.
     pub library: Option<Vec<(Project, bool)>>,
     pub errors: Vec<String>,
-    pub start: Option<Start>,
+    pub start: Option<Box<Start>>,
     pub save: Option<Save>,
     /// The names of the templates used lately, last first (`crate::recent`).
     pub recent: Vec<String>,

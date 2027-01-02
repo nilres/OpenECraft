@@ -63,6 +63,16 @@ proyecto que se vaya a entregar sin ellas.
 de sus cajas. Los botones debajo del filtro muestran solo las de un estado: actual, modificada en la biblioteca o no está en la
 biblioteca. Un texto en el filtro abre los niveles que lo contienen.
 
+**Esquemas de actualización**: un esquema guarda qué cajas de macro toma una actualización: los nombres de macros y de páginas, uno por
+línea, con `*` para cualquier carácter y `?` para uno solo (mayúsculas y minúsculas son iguales), y *Solo macros con otra versión*, que
+toma las cajas cuya macro indica otra versión que la suya. El esquema elegido en la lista **Cajas de macro (n)** decide qué toma la
+actualización de las macros modificadas, y *Todas las cajas de macro* actualiza cada caja modificada; el botón junto a una caja actualiza
+todas las cajas de su macro, sea cual sea el esquema elegido. Lo que un esquema deja fuera queda como está y conserva su estado, y los
+nombres que nada tiene en el proyecto se indican debajo. El proyecto guarda una sola macro con parámetros por nombre: un esquema que toma
+solo algunas de sus cajas no actualiza ninguna y lo dice. *Nuevo esquema…* y *Editar esquema…* abren el panel *Esquemas*. Los esquemas
+pertenecen al proyecto y pueden venir de una norma. Comandos: `list_macro_update_schemes`, `set_macro_update_scheme` (`name`, `macros`,
+`pages`, `new_version`, `remove`) y `scheme` de `update_macro` y `update_macro_boxes`.
+
 **Datos de una macro**: la tarjeta de una macro tiene su **Versión**, su **Proyecto de origen** y su **Origen** (un número de plano, una hoja de
 datos). Una caja de macro los contiene con la descripción de su macro, de modo que se conocen también sin la biblioteca; la lista
 **Cajas de macro (n)** muestra la versión. Una caja cuya macro tiene otra versión está *modificada en la biblioteca*: la actualización

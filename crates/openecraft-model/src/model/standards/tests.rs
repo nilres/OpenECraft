@@ -40,6 +40,7 @@ fn library(text: &str) -> Library {
         "symbol": [{ "key": "user:k", "name": text }],
         "component_class": [{ "name": "user:k", "description": text }],
         "workflow_bundle": [{ "name": "user:k", "description": text }],
+        "macro_update_scheme": [{ "name": "user:k", "macros": [text] }],
     });
     serde_json::from_value(value).unwrap()
 }
@@ -66,6 +67,7 @@ fn with_general(lib: Library) -> Project {
     prj.symbols = lib.symbol;
     prj.component_classes = lib.component_class;
     prj.scheme_bundles.bundles = lib.workflow_bundle;
+    prj.macro_update_schemes = lib.macro_update_scheme;
     prj
 }
 
@@ -86,6 +88,7 @@ fn lookups_from(prj: &Project, standard: &str) {
     assert!(std::ptr::eq(prj.library_comparison_scheme("user:k").unwrap(), &s.comparison_scheme[0]));
     assert!(std::ptr::eq(prj.library_component_class("user:k").unwrap(), &*s.component_class[0]));
     assert!(std::ptr::eq(prj.library_workflow_bundle("user:k").unwrap(), &s.workflow_bundle[0]));
+    assert!(std::ptr::eq(prj.library_macro_update_scheme("user:k").unwrap(), &s.macro_update_scheme[0]));
     assert!(std::ptr::eq(prj.resolved_items("labeling_scheme", |s| s.labeling_scheme)[0], &s.labeling_scheme[0]));
     assert!(std::ptr::eq(prj.resolved_items("macro", |s| s.macros)[0], &s.macros[0]));
     assert!(std::ptr::eq(prj.resolved_items("page_template", |s| s.page_template)[0], &s.page_template[0]));

@@ -8634,7 +8634,7 @@
           "description": "Function text",
           "title": "cable.function_text"
         },
-        "0.563": {
+        "0.565": {
           "anyOf": [
             {
               "additionalProperties": false,

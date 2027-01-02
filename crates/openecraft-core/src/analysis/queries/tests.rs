@@ -979,3 +979,58 @@ fn an_edit_of_a_harness_in_an_enclosure_wires_its_line_ups_only() {
     assert_same(&mut q, &prj, "released");
     assert_eq!(bundled(&prj), 0);
 }
+
+/// A cable in the bundle of a harness: its cores and the cable itself are the same by the queries and by the functions, and
+/// it is in the ducts once.
+#[test]
+fn a_cable_in_a_harness_in_an_enclosure_is_wired_and_laid_as_the_functions_do() {
+    use crate::model::line::Core;
+    let mut prj = placed_harness();
+    let wired = panel::virtual_wiring(&prj, &conns_of(&prj)).0;
+    let ends = |w: &RoutedWire| (w.items.0.min(w.items.1), w.items.0.max(w.items.1));
+    let most = wired.iter().filter(|w| w.bundled.is_some()).map(ends).max_by_key(|e| wired.iter().filter(|w| w.bundled.is_some() && ends(w) == *e).count()).unwrap();
+    let name = |c: &Connection| [c.a, c.b].map(|p| crate::netlist::pin_designation(&prj, p));
+    let bundled = |c: &&Connection| wired.iter().any(|w| w.bundled.is_some() && ends(w) == most && [&w.from, &w.to] == name(c).each_ref());
+    let keys: Vec<_> = conns_of(&prj).iter().filter(bundled).map(|c| c.key).collect();
+    assert!(keys.len() > 1);
+    let core_rows = keys.iter().enumerate().map(|(i, k)| Core { id: prj.new_id(), name: (i + 1).to_string(), connection: Some(*k), ..Default::default() }).collect::<Vec<_>>();
+    let cores = core_rows.iter().map(|r| r.name.clone()).collect::<Vec<_>>().join(" ");
+    let id = prj.new_id();
+    prj.cables.push(crate::model::Cable { id, tag: "-W987".into(), cores, core_rows, diameter: 12.0, ..Default::default() });
+    crate::harness::assign_line(&mut prj, id, "-WH1");
+
+    let mut q = PanelQueries::default();
+    assert_same(&mut q, &prj, "a cable");
+    let own = |w: &&RoutedWire| w.cable == "-W987";
+    let wired = panel::virtual_wiring(&prj, &conns_of(&prj)).0;
+    assert!(wired.iter().filter(own).count() == keys.len() && wired.iter().filter(own).all(|w| w.bundled.is_some()));
+    // The 3D routing in parts and in one.
+    let mut db = crate::analysis::QueryDb::default();
+    let an = db.analyse(&prj);
+    let mut wiring = wired.clone();
+    let jobs = crate::routing3d::jobs(&prj, &wiring, &an.connections, &an.open);
+    let plain = crate::routing3d::route_straight_out(&prj, &mut wiring, jobs, &|_, _| {}, 1);
+    let (laid, there) = (an.routing.item("-W987").unwrap(), plain.item("-W987").unwrap());
+    assert_eq!((laid.length, &laid.points, &laid.ends), (there.length, &there.points, &there.ends));
+    let way = wired.iter().find(own).and_then(|w| w.bundled.clone()).unwrap();
+    assert!((laid.length - way.length - 2.0 * prj.layout.routing.cable_reserve).abs() < 0.01);
+    // Set lengths in the same proportion change no point of its way.
+    let (was, points) = (laid.length, laid.points.clone());
+    let t = crate::harness::topology::of(&prj, &an, "-WH1").unwrap();
+    for s in &mut prj.harnesses[0].segments {
+        s.length = 2.0 * t.segments.iter().find(|x| x.id == s.id).unwrap().length;
+    }
+    assert_same(&mut q, &prj, "set lengths");
+    let next = db.analyse(&prj);
+    let laid = next.routing.item("-W987").unwrap();
+    assert_eq!(laid.points, points);
+    assert!(laid.length > was, "{} {was}", laid.length);
+    // Overfull ducts are told with the cable by both.
+    prj.layout.duct_fill_limit = 0.5;
+    assert_same(&mut q, &prj, "overfull");
+    // One core taken out of the harness: the whole cable is laid by the panel.
+    prj.harnesses[0].lines.clear();
+    prj.harnesses[0].wires.extend(&keys[1..]);
+    assert_same(&mut q, &prj, "parted");
+    assert!(panel::virtual_wiring(&prj, &conns_of(&prj)).0.iter().filter(own).all(|w| w.bundled.is_none()));
+}
