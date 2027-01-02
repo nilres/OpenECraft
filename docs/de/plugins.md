@@ -261,7 +261,7 @@ Plugin `project_views` bringt `devices_by_structure` und `devices_by_type` mit, 
 `pages` und `pages_by_structure` (Ebenen `section`, `page_tree` und `panel_layout`), die Tabelle `page_list` sowie `connections` und `cables`.
 Die Wurzel `wire_unit` listet die Nummerierungseinheiten der Verbindungen, aus der Analyse; eine
 Einheit ist das Objekt `wire:<id>` ihrer ersten Leitung, und ihre Formate lesen `wire.number`,
-`wire.points` und `wire.name`. Die Ansichten `messages` (Wurzel `issue`: die Meldungen der Prüfung nach der
+`wire.points`, `wire.name`, `wire.source`, `wire.target` (die Betriebsmittel ihrer ersten Verbindung), `wire.potential`, `wire.color`, `wire.cross_section`, `wire.class`, `wire.cable` und `wire.page`. Die Ansichten `messages` (Wurzel `issue`: die Meldungen der Prüfung nach der
 Kategorie ihrer Prüfung, jede das Objekt `issue:<key>` ihres Befunds; Namen `issue.severity`, `issue.check`,
 `issue.message`, `issue.code`, `issue.page`, `issue.object`, `issue.category`, `issue.accepted`) und `comments`
 (Wurzel `comment`: die Kommentare des Reviews, `comment:<id>`; Namen `comment.number`, `comment.status`,

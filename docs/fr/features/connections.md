@@ -387,6 +387,10 @@ que les points d'interruption (le fil continue sur une autre page). La liste de 
 du fil entre ses deux points de raccordement, et un numéro saisi dans les propriétés
 d'un fil ou fixé par un point de définition de liaison ne vaut que pour ce fil.
 
+Le bouton derrière le champ *Numéro de fil* donne le prochain numéro libre : les derniers chiffres du numéro comptés plus loin au-delà de
+tous les numéros utilisés, ou pour un champ vide le premier libre de la numérotation (commande `next_wire_number`). Le volet *Liaisons* liste les
+liaisons par numéro ; *Choisir la vue* dans son menu (`⋯`) les groupe par source et cible, potentiel, classe, câble ou page.
+
 ## Numérotation
 
 **Numérotation** (dans l'esprit de la numérotation hors ligne d'EPLAN) : *Appareils ›
