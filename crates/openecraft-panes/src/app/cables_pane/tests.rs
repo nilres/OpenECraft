@@ -204,6 +204,20 @@ fn the_message_of_collected_connections_counts_them_and_names_the_rest() {
     });
 }
 
+/// F09.10: missing data reads as not verified, never as enough.
+#[test]
+fn the_pane_says_whether_the_rated_voltage_suffices() {
+    openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || {
+        let carried = cable_voltage::Carried { stated: Some(400.0), between: Some(400.0), connections: 1, ..Default::default() };
+        let of = |rated: Option<f32>, open: usize| CableVoltage { cable: 1, tag: "-W1".into(), text: "U".into(), of_part: false, rated, carried: cable_voltage::Carried { open, ..carried.clone() } };
+        assert_eq!(voltage_text(&of(Some(500.0), 0)).unwrap(), "Rated voltage U: enough for 400 V");
+        assert_eq!(voltage_text(&of(Some(300.0), 1)).unwrap(), "Rated voltage U: too low for 400 V");
+        assert!(voltage_text(&of(Some(500.0), 1)).unwrap().contains("not verified"));
+        assert!(voltage_text(&of(None, 0)).unwrap().contains("not verified"));
+        assert_eq!(voltage_text(&CableVoltage { carried: Default::default(), ..of(None, 0) }), None);
+    });
+}
+
 /// F09.10: the text of the filter box keeps the cables whose tag, type or part contains it, in the grouped views too.
 #[test]
 fn the_filter_box_keeps_the_cables_that_contain_its_text() {
