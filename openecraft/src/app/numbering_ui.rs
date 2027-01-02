@@ -1,6 +1,6 @@
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
-use openecraft_core::allocation::{Insertion, Reuse};
+use openecraft_core::allocation::{Insertion, PasteTags, Reuse};
 use openecraft_core::numbering::{self, DEVICE_FORMATS};
 use egui::RichText;
 use std::collections::BTreeSet;
@@ -164,6 +164,13 @@ impl App {
             ui.radio_value(&mut t.draft.insertion, Insertion::Later, tr("Give a tag to be numbered later (-K1?)"));
             ui.radio_value(&mut t.draft.insertion, Insertion::Empty, tr("Leave the device without a tag"));
             ui.label(RichText::new(tr("Device numbering… gives these devices their tags later. Terminals, plugs, PLC cards, device boxes and placed parts always get a tag.")).weak());
+        });
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            ui.label(tr("When devices the project has already are pasted"));
+            for tags in PasteTags::ALL {
+                ui.radio_value(&mut t.draft.paste, tags, openecraft_panes::app::numbering_ui::paste_tags_name(tags));
+            }
+            ui.label(RichText::new(tr("The other paste commands go before this setting.")).weak());
         });
         openecraft_ui::ui_kit::card(ui, |ui| {
             ui.checkbox(&mut t.draft.by_format, tr("Tag new devices by format"));

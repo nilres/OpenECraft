@@ -1794,7 +1794,7 @@ fn the_connections_follow_what_a_group_by_wire_takes() {
     let device = Some(GroupDevice::of(&prj, "-Q1").unwrap());
     type Edit = Box<dyn Fn(&mut Project)>;
     let edits: [(&str, Edit); 5] = [
-        ("a group", Box::new(move |prj| prj.wire_numbering.groups = vec![NumberGroup { by: GroupBy::Device, device: device.clone(), extent: Extent::Wire, ..Default::default() }])),
+        ("a group", Box::new(move |prj| prj.wire_numbering.groups = vec![NumberGroup { by: GroupBy::Device, device: device.clone(), extent: Extent::Wire, prefix: "G".into(), ..Default::default() }])),
         ("numbered", Box::new(|prj| {
             let (open, bridged) = (Netlist::build(prj, false), Netlist::build(prj, true));
             openecraft_core::wirenum::renumber(prj, &open, &bridged, true);

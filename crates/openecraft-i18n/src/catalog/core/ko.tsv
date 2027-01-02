@@ -231,6 +231,7 @@ Bridge rectifier block	브리지 정류기(블록)
 Bridge rectifier, form B	브리지 정류기, B형
 Bridge rectifier, form C	브리지 정류기, C형
 Bridge rectifier, form D	브리지 정류기, D형
+Brought forward	전기 이월
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	시트의 평면도를 레이아웃 공간에 층과 방이 있는 건물로, 문과 장치와 함께 만듭니다. 이 시트는 해당 층의 설치 평면도 페이지가 됩니다
 Building (levels and rooms as locations)	건물(층과 방을 위치로)
 Building 1	건물 1
@@ -306,6 +307,7 @@ Capacitive sensor, 2-wire	정전용량형 센서, 2선식
 Capacitive sensor, 3-wire	정전용량형 센서, 3선식
 Capacitor	커패시터
 Capacitor, polarized	커패시터, 유극
+Carried forward	차기 이월
 Ceiling	천장
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	셀 온도: {} °C (U 최대), {} °C (U 평균), {} °C (U 최소)
 Centre horizontally	가로 가운데 맞춤
@@ -2639,6 +2641,7 @@ Tool {} has no usable size	공구 {}에 사용할 수 있는 크기가 없습니
 Total length (m)	총 길이(m)
 Total length (mm)	총 길이(mm)
 Total price	총 가격
+Total {}	합계 {}
 Touch sensor, 2-wire	터치 센서, 2선식
 Touch sensor, 3-wire	터치 센서, 3선식
 Trade	분야
@@ -3113,6 +3116,7 @@ yellow	노랑
 {} lx, at most {} : 1	{} lx, 최대 {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, 균제도 {}, UGR 최대 {}
 {} lx, uniformity {}, UGR {}	{} lx, 균제도 {}, UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{}(으)로는 장치를 만들 수 없습니다. 부속품이거나 제품 그룹으로 기능을 알 수 없습니다
 {} min {} s	{}분 {}초
 {} mm above the floor	바닥에서 {} mm
 {} mounting marks belong to items that no longer exist	장착 표시 {}개가 더 이상 존재하지 않는 항목에 속합니다

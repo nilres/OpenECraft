@@ -3,7 +3,7 @@
 
 use crate::session::Session;
 use openecraft_api::Plugins;
-use openecraft_core::allocation::{DeviceTags, TagFormat};
+use openecraft_core::allocation::{DeviceTags, PasteTags, TagFormat};
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::model::Project;
 use openecraft_core::numbering::{self, DeviceNumbering, PageNumbering, PlannedDevice};
@@ -106,7 +106,7 @@ pub fn tag_rules(ui: &mut egui::Ui, tags: &mut DeviceTags) {
             tags.signs.remove(&letter);
         }
         ui.horizontal(|ui| {
-            let id = ui.id().with("sign_letter");
+            let id = ui.scope_id().with("sign_letter");
             let mut letter = ui.data(|d| d.get_temp::<String>(id)).unwrap_or_default();
             ui.add(egui::TextEdit::singleline(&mut letter).desired_width(60.0).hint_text(tr("e.g. Q")));
             let new = letter.trim().to_string();
@@ -274,6 +274,15 @@ pub fn device_plan(ui: &mut egui::Ui, plan: &DevicePlan, opts: &mut DeviceNumber
             });
         }
     });
+}
+
+/// The name of a choice for the tags of pasted devices.
+pub fn paste_tags_name(tags: PasteTags) -> &'static str {
+    match tags {
+        PasteTags::New => tr("New tags"),
+        PasteTags::Keep => tr("Keep the tags"),
+        PasteTags::Later => tr("Tags to be numbered later (-K1?)"),
+    }
 }
 
 /// Numbers the device tags as `opts` says by the command `renumber_devices` of the devices plugin, as one undo step

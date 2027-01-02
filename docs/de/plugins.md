@@ -263,7 +263,7 @@ Eine Ebene gruppiert nach der Struktur (`LevelKey::Structure`, als JSON
 eines Objekts als Format, `sorts` geben die Reihenfolge, und jede der `inputs` ist ein Text,
 der die Objekte behält, bei denen eines ihrer Formate (`of`) ihn enthält. Das eingebaute
 Plugin `project_views` bringt `devices_by_structure` und `devices_by_type` mit, für die Seiten
-`pages` und `pages_by_structure` (Ebenen `section`, `page_tree` und `panel_layout`), die Tabelle `page_list` sowie `connections` und `cables`.
+`pages` und `pages_by_structure` (Ebenen `section`, `page_tree` und `panel_layout`), die Tabelle `page_list` sowie `connections` und `cables` (die Kabel auch nach `structure`: `cables_by_structure`).
 Die Wurzel `wire_unit` listet die Nummerierungseinheiten der Verbindungen, aus der Analyse; eine
 Einheit ist das Objekt `wire:<id>` ihrer ersten Leitung, und ihre Formate lesen `wire.number`,
 `wire.points`, `wire.name`, `wire.source`, `wire.target` (die Betriebsmittel ihrer ersten Verbindung), `wire.potential`, `wire.color`, `wire.cross_section`, `wire.class`, `wire.cable` und `wire.page`. Die Ansichten `messages` (Wurzel `issue`: die Meldungen der Prüfung nach der
@@ -1078,7 +1078,8 @@ sie führt, wo deren Leiter keine setzen (leer: die Farbe, die ihre Bezeichnung 
 Querschnitt des Kabels). `set_core_pairs` legt fest, welche Adern miteinander verseilt sind: `pairs` gibt den Paarindex jeder
 Ader in ihrer Reihenfolge (`1 1 2 2`, `-` für keinen), `size` gruppiert sie (2 für Paare, 4 für Sternvierer; Schutzleiter und
 übrige Adern sind in keinem). `list_cable_cores` und `list_connections` geben ihn als `pair` aus, und `cable_cores` meldet ein
-Paar aus einer Ader. `unused_cores` listet die Adern eines Kabels, die keine Verbindung führen.
+Paar aus einer Ader. Ein Verbindungsdefinitionspunkt verlangt ein Paar mit `pair` (`ConnDef.pair`): `reassign_cores` gibt `pair` als
+`reason` an, wo keine Ader davon da ist, und `list_connections` gibt das Verlangte als `pair_asked` aus. `unused_cores` listet die Adern eines Kabels, die keine Verbindung führen.
 `select_line` wählt den Artikel eines Kabels aus einer Vorauswahlliste (`parts`, in ihrer
 Reihenfolge; ohne sie die Kabelartikel mit mindestens dem Querschnitt des Kabels, der nächstliegende
 und dann die wenigsten Adern zuerst): den ersten mit genug Adern
