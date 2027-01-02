@@ -185,7 +185,6 @@ Smallest conductor the clamp takes (0: not known)	Найменший прові�
 Stands on the floor of a room	Стоїть на підлозі приміщення
 Stands on the floor of a room, like pumps, tanks and compressors	Стоїть на підлозі приміщення, як насоси, баки та компресори
 Steps to reproduce (optional)	Кроки для відтворення (необов'язково)
-Stripping length	Довжина зачищення
 Successor {}	Наступник {}
 Symbol variants	Варіанти символу
 Symbols already placed stay as they are; another import of the part does not bring the variant back	Уже розміщені символи лишаються як є; повторний імпорт виробу не повертає варіант

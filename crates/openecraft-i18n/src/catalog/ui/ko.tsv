@@ -175,7 +175,6 @@ Smallest conductor the clamp takes (0: not known)	단자가 받는 가장 작은
 Stands on the floor of a room	방 바닥에 설치
 Stands on the floor of a room, like pumps, tanks and compressors	펌프, 탱크, 압축기처럼 방 바닥에 설치
 Steps to reproduce (optional)	재현 단계(선택 사항)
-Stripping length	피복 제거 길이
 Successor {}	후속 제품 {}
 Symbol variants	심볼 변형
 Symbols already placed stay as they are; another import of the part does not bring the variant back	이미 배치된 심볼은 그대로 유지됩니다. 부품을 다시 가져와도 변형은 돌아오지 않습니다

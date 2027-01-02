@@ -185,7 +185,6 @@ Smallest conductor the clamp takes (0: not known)	Menor condutor que o borne ace
 Stands on the floor of a room	Fica no piso de uma sala
 Stands on the floor of a room, like pumps, tanks and compressors	Fica no piso de uma sala, como bombas, tanques e compressores
 Steps to reproduce (optional)	Passos para reproduzir (opcional)
-Stripping length	Comprimento de decapagem
 Successor {}	Sucessora {}
 Symbol variants	Variantes de símbolo
 Symbols already placed stay as they are; another import of the part does not bring the variant back	Os símbolos já colocados ficam como estão; outra importação da peça não traz a variante de volta
