@@ -83,9 +83,9 @@ fn the_number_button_of_the_plug_pane_numbers_both_sides_of_a_coupled_plug() {
     assert!(pins.iter().all(|l| mates.contains(l)), "{mates:?}");
 }
 
-/// Terminals that a working section keeps are not numbered.
+/// Terminals that a working section keeps are not numbered or moved with the marked ones.
 #[test]
-fn what_a_working_section_keeps_is_not_numbered() {
+fn what_a_working_section_keeps_is_not_numbered_or_moved() {
     use openecraft_core::collab::held;
     use openecraft_core::forms::{ReportRoot, ViewDef};
     let ctx = egui::Context::default();
@@ -103,42 +103,14 @@ fn what_a_working_section_keeps_is_not_numbered() {
     let mut st = EngineeringUi { strip: "-X1".into(), ..Default::default() };
     st.numbering.open = true;
     st.numbering.rule.start = 20;
-    let out = crate::app::testkit::click(&ctx, tr("Assign numbers"), Default::default(), &mut |ui| strips_pane(&mut session, &plugins, &mut st, true, &sections, ui));
-    assert!(out.steps.is_empty(), "{:?}", out.steps);
+    st.numbering.marked = strips::terminals(&session.prj, "-X1").iter().map(|t| t.id).collect();
+    for button in ["Assign numbers", "Marked rows to the end"] {
+        let out = crate::app::testkit::click(&ctx, tr(button), Default::default(), &mut |ui| strips_pane(&mut session, &plugins, &mut st, true, &sections, ui));
+        assert!(out.steps.is_empty(), "{button}: {:?}", out.steps);
+    }
     let changes = openecraft_core::member_numbers::plan_terminals(&session.prj, &session.analysis.netlist, &session.analysis.connections, "-X1", &[], &st.numbering.rule).unwrap();
     assert!(!changes.is_empty() && open_changes(&session.prj, changes.clone(), &[]).is_ok());
     assert!(open_changes(&session.prj, changes, &sections).unwrap_err().contains("Kept"));
-}
-
-/// Roadmap F08.5: the marked terminals become main terminals, and the menu of an area gives it a part.
-#[test]
-fn the_strip_pane_makes_main_terminals_and_gives_an_area_its_part() {
-    let ctx = egui::Context::default();
-    let plugins = Plugins::new(Vec::<String>::new());
-    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
-    session.refresh(&plugins, false);
-    let ids: Vec<u64> = strips::terminals(&session.prj, "-X1").iter().map(|t| t.id).collect();
-    let mut st = EngineeringUi { strip: "-X1".into(), ..Default::default() };
-    st.numbering.marked = [ids[1]].into();
-    let run = |session: &mut Session, out: &[Step]| {
-        for step in out {
-            engineering_step(session, &plugins, &Default::default(), &mut Default::default(), step.clone()).unwrap();
-        }
-    };
-    let out = crate::app::testkit::click(&ctx, tr("Make main terminals"), Default::default(), &mut |ui| strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
-    assert_eq!(out.steps, [Step::SetMain { strip: "-X1".into(), ids: vec![ids[1]], main: true }]);
-    run(&mut session, &out.steps);
-    session.refresh(&plugins, false);
-    let mains = |s: &Session| strips::areas::areas(&s.prj, "-X1").iter().filter_map(|a| a.main).collect::<Vec<_>>();
-    assert_eq!(mains(&session), [ids[1]]);
-    run(&mut session, &[Step::AreaPart { strip: "-X1".into(), id: ids[1], part: "GEN.TB-DISC-4".into() }]);
-    assert_eq!(strips::areas::areas(&session.prj, "-X1")[1].part, "GEN.TB-DISC-4");
-    session.refresh(&plugins, false);
-    let (_, texts) = crate::app::testkit::frame(&ctx, vec![], &mut |ui| _ = strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
-    assert!(texts.iter().any(|(t, _)| t.contains("GEN.TB-DISC-4")), "the area shows its part");
-    let out = crate::app::testkit::click(&ctx, tr("Use main terminals"), Default::default(), &mut |ui| strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
-    run(&mut session, &out.steps);
-    assert!(mains(&session).is_empty() && session.prj.strips["-X1"].no_main_terminals);
 }
 
 /// A rule saved as a scheme by the strip pane is offered to the plugs, and removed again.
@@ -172,4 +144,53 @@ fn the_card_saves_and_removes_a_scheme() {
     assert!(session.prj.member_numberings.is_empty());
     crate::app::testkit::frame(&ctx, vec![], &mut |ui| _ = strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
     assert!(st.numbering.scheme.is_empty() && st.numbering.rule.start == 20);
+}
+
+/// Roadmap F08.12: the marked rows go to the end in one step.
+#[test]
+fn the_marked_rows_move_together() {
+    let ctx = egui::Context::default();
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    session.refresh(&plugins, false);
+    let ids: Vec<u64> = strips::terminals(&session.prj, "-X1").iter().map(|t| t.id).collect();
+    let mut st = EngineeringUi { strip: "-X1".into(), ..Default::default() };
+    st.numbering.marked = [ids[0], ids[2]].into();
+    let out = crate::app::testkit::click(&ctx, tr("Marked rows to the end"), Default::default(), &mut |ui| strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
+    let [step @ Step::MoveMarked { .. }] = out.steps.as_slice() else { panic!("{:?}", out.steps) };
+    let rev = session.history.rev;
+    engineering_step(&mut session, &plugins, &Default::default(), &mut Default::default(), step.clone()).unwrap();
+    assert_eq!(strips::terminals(&session.prj, "-X1").iter().map(|t| t.id).collect::<Vec<_>>(), [ids[1], ids[3], ids[0], ids[2]]);
+    assert_eq!(session.history.rev, rev + 1);
+}
+
+/// Roadmap F08.5: the marked terminals become main terminals, and the menu of an area gives it a part.
+#[test]
+fn the_strip_pane_makes_main_terminals_and_gives_an_area_its_part() {
+    let ctx = egui::Context::default();
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    session.refresh(&plugins, false);
+    let ids: Vec<u64> = strips::terminals(&session.prj, "-X1").iter().map(|t| t.id).collect();
+    let mut st = EngineeringUi { strip: "-X1".into(), ..Default::default() };
+    st.numbering.marked = [ids[1]].into();
+    let run = |session: &mut Session, out: &[Step]| {
+        for step in out {
+            engineering_step(session, &plugins, &Default::default(), &mut Default::default(), step.clone()).unwrap();
+        }
+    };
+    let out = crate::app::testkit::click(&ctx, tr("Make main terminals"), Default::default(), &mut |ui| strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
+    assert_eq!(out.steps, [Step::SetMain { strip: "-X1".into(), ids: vec![ids[1]], main: true }]);
+    run(&mut session, &out.steps);
+    session.refresh(&plugins, false);
+    let mains = |s: &Session| strips::areas::areas(&s.prj, "-X1").iter().filter_map(|a| a.main).collect::<Vec<_>>();
+    assert_eq!(mains(&session), [ids[1]]);
+    run(&mut session, &[Step::AreaPart { strip: "-X1".into(), id: ids[1], part: "GEN.TB-DISC-4".into() }]);
+    assert_eq!(strips::areas::areas(&session.prj, "-X1")[1].part, "GEN.TB-DISC-4");
+    session.refresh(&plugins, false);
+    let (_, texts) = crate::app::testkit::frame(&ctx, vec![], &mut |ui| _ = strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
+    assert!(texts.iter().any(|(t, _)| t.contains("GEN.TB-DISC-4")), "the area shows its part");
+    let out = crate::app::testkit::click(&ctx, tr("Use main terminals"), Default::default(), &mut |ui| strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
+    run(&mut session, &out.steps);
+    assert!(mains(&session).is_empty() && session.prj.strips["-X1"].no_main_terminals);
 }

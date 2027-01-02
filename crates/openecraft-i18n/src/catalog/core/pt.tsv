@@ -250,8 +250,11 @@ Busbar systems	Sistemas de barramentos
 Buzzer	Cigarra
 Buzzer BZ (JIS)	Cigarra BZ (JIS)
 By cross-section (thickest first)	Por seção transversal (mais grossa primeiro)
+By designation	Por designação
 By device	Por dispositivo
 By external cables	Por cabos externos
+By jumpers	Por pontes
+By number	Por número
 By position (top left first)	Por posição (superior esquerdo primeiro)
 By wire number	Por número do fio
 CH (Switzerland)	CH (Suíça)
@@ -2525,6 +2528,7 @@ The pages were changed after the submission; submit the revision again	As págin
 The pairs the current passes through name connection point {}, which the definition does not have	Os pares pelos quais a corrente passa citam o ponto de conexão {}, que a definição não tem
 The part numbers {} differ only in case	Os números de peça {} diferem apenas em maiúsculas e minúsculas
 The part {} belongs in {}	A peça {} pertence a {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	As peças dão a designação {} mais de uma vez, ou um borne que não é numerado já a tem; marque as linhas a numerar
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	A senha de um PDF tem até 127 letras, dígitos e sinais do teclado inglês
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	O esquema desenha a blindagem em extremidades diferentes das indicadas no cabo; a lista de conexões segue o esquema. Solução: coloque um símbolo de blindagem do cabo em cada extremidade onde a blindagem é conectada, ou altere as extremidades da blindagem do cabo.
 The plot boundary crosses itself	O limite do terreno cruza-se a si mesmo

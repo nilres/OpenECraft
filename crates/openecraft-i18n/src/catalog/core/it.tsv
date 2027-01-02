@@ -251,8 +251,11 @@ Busbar systems	Sistemi di sbarre
 Buzzer	Cicalino
 Buzzer BZ (JIS)	Cicalino BZ (JIS)
 By cross-section (thickest first)	Per sezione (prima la più grande)
+By designation	Per designazione
 By device	Per dispositivo
 By external cables	Per cavi esterni
+By jumpers	Per ponticelli
+By number	Per numero
 By position (top left first)	Per posizione (prima in alto a sinistra)
 By wire number	Per numero conduttore
 CH (Switzerland)	CH (Svizzera)
@@ -2528,6 +2531,7 @@ The pages were changed after the submission; submit the revision again	Le pagine
 The pairs the current passes through name connection point {}, which the definition does not have	Le coppie attraversate dalla corrente nominano il punto di connessione {}, che la definizione non ha
 The part numbers {} differ only in case	I codici articolo {} differiscono solo per maiuscole e minuscole
 The part {} belongs in {}	L'articolo {} va in {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Gli articoli danno la designazione {} più di una volta, oppure la ha già un morsetto che non viene numerato; contrassegna le righe da numerare
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	La password di un PDF ha fino a 127 lettere, cifre e segni della tastiera inglese
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Lo schema disegna lo schermo a estremità diverse da quelle indicate dal cavo; la lista dei collegamenti segue lo schema. Rimedio: posizionare un simbolo schermo del cavo a ogni estremità in cui lo schermo è collegato, oppure modificare le estremità dello schermo del cavo.
 The plot boundary crosses itself	Il confine del lotto si interseca

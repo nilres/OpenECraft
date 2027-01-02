@@ -885,6 +885,7 @@ Description {}	Descrição {}
 Descriptions	Descrições
 Deselect	Desmarcar
 Designation side	Lado da designação
+Designations of the parts	Designações das peças
 Designations separated by blanks; empty: those of the symbol	Designações separadas por espaços; vazio: as do símbolo
 Designations with letters	Designações com letras
 Destination: each end shows the connection point at the other end	Destino: cada extremidade mostra o ponto de conexão da outra extremidade
@@ -1789,6 +1790,8 @@ Mark as not wirable; describe the problem in the note	Marcar como não fiável; 
 Mark as open	Marcar como aberto
 Mark as wired	Marcar como fiado
 Mark the row; with Shift all rows from the one marked last	Marcar a linha; com Shift, todas as linhas desde a última marcada
+Marked rows to the end	Linhas marcadas para o fim
+Marked rows to the start	Linhas marcadas para o início
 Marked rows: {}	Linhas marcadas: {}
 Marker material	Material do marcador
 Marking…	Marcação…
@@ -3175,7 +3178,6 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	Alguns fios não têm comprimento: posicione seus dispositivos no layout do painel ou defina o comprimento do campo.
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	Alguém em um local que olha em uma direção: o ofuscamento das luminárias é avaliado ali, e não mais em assentos presumidos
 Sort	Ordenação
-Sort by designation	Classificar por designação
 Sort by number	Ordenar por número
 Sort by the new designations	Ordenar pelas novas designações
 Sort order	Ordem de classificação
@@ -3711,6 +3713,7 @@ This representation has no drawing to place	Esta representação não tem desenh
 This value is no longer followed	Este valor não é mais acompanhado
 This value is set by hand	Este valor está definido manualmente
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Esta janela mostra painéis de vários projetos: solte o projeto na janela principal ou na janela de um projeto
+Those the function templates of the parts name; a row without one stays as it is	As que os modelos de função das peças indicam; uma linha sem designação fica como está
 Three fingers	Três dedos
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Aqui devem encontrar-se três fios: um na sua direção e dois transversais. Até então a conexão é encadeada na ordem do esquema.
 Three-phase short-circuit current at the supply point	Corrente de curto-circuito trifásica no ponto de alimentação

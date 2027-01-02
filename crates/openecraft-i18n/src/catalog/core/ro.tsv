@@ -249,8 +249,11 @@ Busbar systems	Sisteme de bare colectoare
 Buzzer	Buzer
 Buzzer BZ (JIS)	Buzer BZ (JIS)
 By cross-section (thickest first)	După secțiune (întâi cele mai groase)
+By designation	După denumire
 By device	După dispozitiv
 By external cables	După cablurile externe
+By jumpers	După punți
+By number	După număr
 By position (top left first)	După poziție (întâi stânga sus)
 By wire number	După numărul conductorului
 CH (Switzerland)	CH (Elveția)
@@ -2519,6 +2522,7 @@ The pages were changed after the submission; submit the revision again	Paginile 
 The pairs the current passes through name connection point {}, which the definition does not have	Perechile prin care trece curentul numesc punctul de conexiune {}, pe care definiția nu îl are
 The part numbers {} differ only in case	Numerele de articol {} diferă doar prin majuscule/minuscule
 The part {} belongs in {}	Articolul {} trebuie să fie în {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Articolele dau denumirea {} de mai multe ori sau o are o bornă care nu se numerotează; marcați rândurile de numerotat
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Parola unui PDF are cel mult 127 de litere, cifre și semne de pe tastatura engleză
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Schema desenează ecranul la alte capete decât cele indicate de cablu; lista de conexiuni urmează schema. Remediu: plasați un simbol de ecran de cablu la fiecare capăt la care este conectat ecranul sau modificați capetele ecranului cablului.
 The plot boundary crosses itself	Limita terenului se intersectează cu ea însăși

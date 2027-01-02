@@ -144,9 +144,10 @@ fn pin_name(plug: Option<&str>, name: &str) -> String {
 
 /// Function of an EPLAN function definition (category / group / id). PLC connection
 /// points (category 300, group 1): 2 digital input, 3 digital output, 4 analog input,
-/// 5 analog output; the multi-function ones (6) by their name (`I1`, `Q2`, `AI1`).
+/// 5 analog output; the multi-function ones (6) by their name (`I1`, `Q2`, `AI1`). Category 100 is a terminal.
 fn function_kind(category: u32, group: u32, id: u32, description: &str) -> FnKind {
     match (category, group, id) {
+        (100, ..) => FnKind::Terminal,
         (300, 1, 2) => FnKind::PlcInput,
         (300, 1, 3) => FnKind::PlcOutput,
         (300, 1, 4) => FnKind::PlcAnalogInput,
@@ -255,10 +256,12 @@ fn function_template(el: &Element) -> Option<FunctionTemplate> {
     let description = attr(el, "connectiondescription").map(language_text).unwrap_or_default();
     let (category, group, id) = definition(el);
     let kind = function_kind(category, group, id, &description);
-    // Several connection points are one designation per line, all of the same plug.
-    let plug = attr(el, "terminalNr");
+    // Several connection points are one designation per line, all of the same plug, or of the same terminal, whose
+    // designation it is.
+    let number = attr(el, "terminalNr");
+    let (own, plug) = if kind == FnKind::Terminal { (number, None) } else { (None, number) };
     let pins: Vec<String> = designation.split_whitespace().map(|name| pin_name(plug, name)).collect();
-    Some(FunctionTemplate { kind, pins: pins.join(" "), description, ..Default::default() })
+    Some(FunctionTemplate { kind, pins: pins.join(" "), description, designation: own.unwrap_or_default().trim().into(), ..Default::default() })
 }
 
 /// Cross-section in mm² of an AWG size (0 for 1/0, -1 for 2/0, …), rounded to 0.01 mm².

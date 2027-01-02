@@ -884,6 +884,7 @@ Description {}	Описание {}
 Descriptions	Описания
 Deselect	Снять выбор
 Designation side	Сторона обозначения
+Designations of the parts	Обозначения из изделий
 Designations separated by blanks; empty: those of the symbol	Обозначения через пробел; пусто: обозначения символа
 Designations with letters	Обозначения с буквами
 Destination: each end shows the connection point at the other end	Адресная: каждый конец показывает точку подключения на другом конце
@@ -1788,6 +1789,8 @@ Mark as not wirable; describe the problem in the note	Отметить как н
 Mark as open	Отметить как открытый
 Mark as wired	Отметить как смонтированный
 Mark the row; with Shift all rows from the one marked last	Отметить строку; с Shift — все строки начиная с отмеченной последней
+Marked rows to the end	Отмеченные строки в конец
+Marked rows to the start	Отмеченные строки в начало
 Marked rows: {}	Отмеченные строки: {}
 Marker material	Материал маркировки
 Marking…	Маркировка…
@@ -3174,7 +3177,6 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	У некоторых проводов нет длины: разместите их устройства в компоновке шкафа или задайте длину поля.
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	Кто-то в некотором месте смотрит в одну сторону: блескость светильников оценивается там, а не на предполагаемых местах
 Sort	Сортировка
-Sort by designation	Сортировать по обозначению
 Sort by number	Сортировать по номеру
 Sort by the new designations	Сортировать по новым обозначениям
 Sort order	Порядок сортировки
@@ -3710,6 +3712,7 @@ This representation has no drawing to place	У этого представлен
 This value is no longer followed	Это значение больше не отслеживается
 This value is set by hand	Это значение задано вручную
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Это окно показывает панели нескольких проектов: перетащите проект в главное окно или в окно проекта
+Those the function templates of the parts name; a row without one stays as it is	Те, что называют шаблоны функций изделий; строка без такого остаётся как есть
 Three fingers	Три пальца
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Здесь должны сходиться три провода: один в его направлении и два поперёк. До тех пор соединение выстраивается в порядке схемы.
 Three-phase short-circuit current at the supply point	Ток трёхфазного короткого замыкания в точке питания

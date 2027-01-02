@@ -467,7 +467,6 @@ Flat pattern of a copper bar (DXF)	Egy rézsín kiterítése (DXF)
 Flat patterns of all copper bars (DXF, ZIP)	Minden rézsín kiterítése (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Lapostetők és szabadföldi mezők: az irány, amerre a modulok néznek, fokban, felülről nézve az óramutató járásával ellentétesen (0: +z felé)
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Szimbólumnál: annak a programmal szállított szimbólumnak a kulcsa, amely helyett rajzolódik, pl. coil; mindkettőnek azonos csatlakozási pontok kellenek
-Forgets the manual order of the pins of a plug: they follow their designations	Elfelejti a csatlakozódugó lábainak kézi sorrendjét: a megnevezésük szerint következnek
 Forgets the whole record instead: every wire is new again	Ehelyett a teljes nyilvántartást elfelejti: minden vezeték újra új
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Űrlap: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (sorkapocs- és kábeltervek rajzként), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Az eszköznév formátuma, a formátumnyelv kifejezése: letter, n (számláló, önmagában vagy pad(n, width) alakban), page, column és row & jellel összefűzve; alapértelmezés a projekt jelölésformátuma (device_tags), különben letter & n
@@ -514,6 +513,7 @@ Give a device tag or a part number	Adjon meg készülékjelet vagy cikkszámot
 Give a macro box, the name of a macro or all	Adjon meg egy makródobozt, egy makró nevét vagy az összeset
 Give a macro or the name of one the project has	Adjon meg egy makrót vagy a projekt egyik makrójának nevét
 Give either a page or a building and a level	Adjon meg egy oldalt, vagy egy épületet és egy szintet
+Give either before or steps	Vagy a before, vagy a steps értéket adja meg
 Give either view or definition	Adja meg vagy a view, vagy a definition paramétert
 Give items to add or to release	Adja meg a felveendő vagy elengedendő elemeket
 Give only one of {}	Csak egyet adjon meg ezek közül: {}
@@ -594,6 +594,7 @@ Id of the cable, for cables that share the tag (old files)	A kábel azonosítój
 Id of the door or window (as listed by list_rooms)	Az ajtó vagy ablak azonosítója (ahogy a list_rooms felsorolja)
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	Annak az elemnek az azonosítója, amelyre szerelik, 0 a felülethez; alapértelmezés szerint a sín, a hátoldal fogópontjánál az, amin már rajta van
 Id of the main terminal (see get_strip)	A fő sorkapocs azonosítója (lásd get_strip)
+Id of the one to put them before, together; without it and without steps: at the end	Annak az azonosítója, amely elé együtt kerüljenek; e nélkül és steps nélkül: a végére
 Id of the panel item (from mounting_list)	Az elrendezési elem azonosítója (a mounting_list alapján)
 Id of the path or reservation	Az út vagy foglalás azonosítója
 Id of the region	A tartomány azonosítója
@@ -609,8 +610,10 @@ Ids of symbols and connection symbols (default: all symbols of the page)	Szimbó
 Ids of the connection definition points	Az összeköttetés-definíciós pontok azonosítói
 Ids of the kept content (default: all of it)	A megőrzött tartalom azonosítói (alapértelmezés: az összes)
 Ids of the pages to move, instead of or beside their names	Az áthelyezendő oldalak azonosítói, a nevek helyett vagy mellett
+Ids of the symbols of the pins to move (see get_plug)	Az áthelyezendő érintkezőtűk szimbólumainak azonosítói (lásd get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	A számozandó érintkezőtűk szimbólumainak azonosítói (lásd get_plug); nélkülük mind
 Ids of the terminals (see get_strip)	A kapcsok azonosítói (lásd: get_strip)
+Ids of the terminals to move (see get_strip)	Az áthelyezendő sorkapcsok azonosítói (lásd get_strip)
 Ids of the terminals to number (see get_strip); without them all	A számozandó sorkapcsok azonosítói (lásd get_strip); nélkülük mind
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	A mezőnek elérendő megvilágítás a munkasíkon lx-ben; megadás nélkül: amit a helyiség előír
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	A kinti megvilágítás, amelyet egy év nappali óráinak fele elér, lx-ben; 0: nem ismert
@@ -627,6 +630,7 @@ Installation plan: the aspects of the device tags shown, comma separated (assign
 Installation site (++) the region gives; empty = inherited	A tartomány által adott telepítési hely (++); üres = öröklött
 Installation site aspect (++) of the page; the devices on the page move along	Az oldal telepítésihely-aspektusa (++); az oldalon lévő készülékek vele mozognak
 Installation site filter (++)	Telepítésihely-szűrő (++)
+Instead of before: each moves this many places on, negative towards the start, so that gaps between them stay	A before helyett: mindegyik ennyi hellyel lép tovább, negatív értékkel az eleje felé, így a köztük lévő hézagok megmaradnak
 Integration profiles and status	Integrációs profilok és állapot
 Interruption point {} is not vertical: its texts already run along the conductor	A(z) {} megszakítási pont nem függőleges: a szövegei már a vezető mentén futnak
 Interruption points refer to: all (default), star, pairs or chain	A megszakítási pontok hivatkozása: all (alapértelmezett), star, pairs vagy chain
@@ -893,6 +897,8 @@ Moves an enclosure or a room in the order of the tree of enclosures and rooms: b
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Egy vezeték egyik végét mozgatja: leválik arról, amihez csatlakozik, és csatlakozik ahhoz, amibe ütközik; a vezeték derékszögű marad
 Moves or turns an observer of a room, or changes its name or the height of its eyes	Egy helyiség megfigyelőjét mozgatja vagy forgatja, vagy megváltoztatja a nevét vagy a szemei magasságát
 Moves pages to another structure, e.g. another function or location, in one step	Oldalakat helyez át másik struktúrába, pl. másik funkcióba vagy helyre, egy lépésben
+Moves several pins of a plug in one step: together before another one, or each some places on; nothing is renumbered	Egy csatlakozódugó több érintkezőtűjét helyezi át egy lépésben: együtt egy másik elé, vagy mindegyiket néhány hellyel; semmi sem számozódik újra
+Moves several terminals of a strip in one step: together before another one, or each some places on; blocks move as a whole and nothing is renumbered	Egy sorkapocsléc több sorkapcsát helyezi át egy lépésben: együtt egy másik elé, vagy mindegyiket néhány hellyel; a blokkok egészben mozognak, és semmi sem számozódik újra
 Moves symbols, wires and texts; connected wire ends follow	Szimbólumokat, vezetékeket és szövegeket mozgat; a csatlakozó vezetékvégek követik
 Moves the page before this page of its section (or of the section given)	Áthelyezi az oldalt a szakasza (vagy a megadott szakasz) ezen oldala elé
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Áthelyezi a szakaszt a szülője (vagy a megadott szülő) ezen szakasza elé; a szakasz megtartja a számát, hacsak az ott nem foglalt (újraszámozás: renumber_pages sections)
@@ -1537,6 +1543,8 @@ Smallest web between holes	Legkisebb anyaghíd a furatok között
 Sort by the new designations; without it everything keeps its place	Rendezés az új megnevezések szerint; enélkül minden a helyén marad
 Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	Rendezi egy aspektus azonosítóit szintenként, vagy egy oldalaspektus kódjait; utána kézzel újra áthelyezhetők, és semmi sem számozódik át
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Rendezi az oldalakat a szakaszokon belül a jelölésük szerint: az oldalfa szintjei szerint (ezek nélkül minden aspektus szerint), egy oldalaspektus kódjainak definiálási sorrendje szerint, majd oldalszám szerint
+Sorts the pins of a plug once by a criterion; without one by their designations, and the order made by hand is forgotten	Egyszer rendezi egy csatlakozódugó érintkezőtűit egy szempont szerint; szempont nélkül a megnevezéseik szerint, és a kézzel kialakított sorrend elvész
+Sorts the terminals of a strip once by a criterion; the levels of a block stay together	Egyszer rendezi egy sorkapocsléc sorkapcsait egy szempont szerint; egy blokk szintjei együtt maradnak
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Egy kapcsolat forrása: placement (az elsőként elhelyezett vég) vagy tag_order (az a vég, amelynek eszközjelölése előbb következik)
 Spare terminals at the end of the strip	Tartalék sorkapcsok a léc végén
 Springback in percent of the angle	Visszarugózás a szög százalékában
@@ -1654,6 +1662,7 @@ The cycle time has to be between 1 and 10000 ms	A ciklusidő 1 és 10000 ms köz
 The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced, harness_item), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	A definíció JSON-ként a nevével (snake_case) és címével: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced, harness_item), filter, levels (by: structure, type, page_tree, section, panel_layout vagy {\"format\": \"…\"}), leaf (egy objektum címe formátumként), sorts (format, descending), columns (header, format, width) és inputs (name, label, of: a keresett formátumok)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	A definíció JSON-ként a nevével (snake_case) és címével: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load vagy assembly), filter, each, sorts (format, descending) és columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a list_report_steps egyik lépése)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	A definíció JSON-ként: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load vagy assembly), filter, each, sorts (format, descending) és columns (header, format, width, optional, aggregate, tags, device_links), groups, total
+The designations the function templates of the parts name, for the terminals or pins that fill them; one without a name stays. Goes before the numbers	Az alkatrészek funkciósablonjaiban megadott megnevezések az őket kitöltő sorkapcsokhoz vagy érintkezőtűkhöz; a név nélküli változatlan marad. Megelőzi a számokat
 The devices do not fit onto rail {}	A készülékek nem férnek el a(z) {} sínen
 The devices on the pages get the new structure too (default true)	Az oldalakon lévő készülékek is megkapják az új struktúrát (alapértelmezés: true)
 The drawing as DXF text	A rajz DXF-szövegként
@@ -1950,6 +1959,8 @@ compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or 
 connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection (egy szám egy összeköttetés összes vezetékének) vagy wire (két csatlakozási pont között minden vezeték saját számot kap)
 controller, io_device, drive, hmi or other	controller, io_device, drive, hmi vagy other
 copper or aluminium	copper vagy aluminium
+designation (default), page (page by page, left to right), cable (by the cables and their cores) or numeric (by the first number)	designation (alapértelmezett), page (oldalanként, balról jobbra), cable (a kábelek és ereik szerint) vagy numeric (az első szám szerint)
+designation (forgets the order made by hand), page (page by page, left to right), cable (by the external cables and their cores), jumper (the terminals of a jumper side by side) or numeric (by the first number)	designation (elveti a kézzel kialakított sorrendet), page (oldalanként, balról jobbra), cable (a külső kábelek és ereik szerint), jumper (egy áthidalás sorkapcsai egymás mellett) vagy numeric (az első szám szerint)
 device (default), position, cross_section or number	device (alapértelmezés), position, cross_section vagy number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection vagy inspection_data
 drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (alapértelmezett): a megadott hossz; free: annak a szabad helynek a hossza, ahol van; neighbour: a legközelebbi azonos irányú sín, csatorna vagy gyűjtősínrendszer hossza, mellette fekvőnél mindkét végével

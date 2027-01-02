@@ -455,8 +455,11 @@ Busbars separated from the functional units; terminals separated from the busbar
 Buzzer	Summeri
 Buzzer BZ (JIS)	Summeri BZ (JIS)
 By cross-section (thickest first)	Poikkipinta-alan mukaan (paksuin ensin)
+By designation	Nimityksen mukaan
 By device	Laitteen mukaan
 By external cables	Ulkoisten kaapelien mukaan
+By jumpers	Siltojen mukaan
+By number	Numeron mukaan
 By position (top left first)	Paikan mukaan (vasen ylä ensin)
 By wire number	Johtonumeron mukaan
 B{}: {}° down, R {} mm, at {} mm	B{}: {}° alas, R {} mm, kohdassa {} mm
@@ -3664,6 +3667,7 @@ The parent of a planning object must be a segment or a container	Suunnitteluobje
 The part numbers {} differ only in case	Osanumerot {} eroavat vain kirjainkoolta
 The part of a device names an accessory it cannot do without, and the device does not have it, so it is missing in the bill of materials. Fix: add the accessory to the device, or correct the accessories of the part.	Laitteen osa ilmoittaa välttämättömän lisävarusteen, jota laitteella ei ole, joten se puuttuu osaluettelosta. Korjaus: lisää lisävaruste laitteeseen tai korjaa osan lisävarusteet.
 The part {} belongs in {}	Osa {} kuuluu tiedostoon {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Osat antavat nimityksen {} useammin kuin kerran, tai numeroimattomalla liittimellä on se jo; merkitse numeroitavat rivit
 The parts {} have the same ERP number {}	Osilla {} on sama ERP-numero {}
 The parts {} have the same PDM number {}	Osilla {} on sama PDM-numero {}
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	PDF-tiedoston salasanassa on enintään 127 englantilaisen näppäimistön kirjainta, numeroa ja merkkiä

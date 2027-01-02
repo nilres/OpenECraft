@@ -253,8 +253,11 @@ Busbar systems	Systemy szyn zbiorczych
 Buzzer	Brzęczyk
 Buzzer BZ (JIS)	Brzęczyk BZ (JIS)
 By cross-section (thickest first)	Według przekroju (od najgrubszego)
+By designation	Według oznaczenia
 By device	Według urządzenia
 By external cables	Według kabli zewnętrznych
+By jumpers	Według mostków
+By number	Według numeru
 By position (top left first)	Według położenia (od lewego górnego)
 By wire number	Według numeru przewodu
 CH (Switzerland)	CH (Szwajcaria)
@@ -2540,6 +2543,7 @@ The pages were changed after the submission; submit the revision again	Strony zo
 The pairs the current passes through name connection point {}, which the definition does not have	Pary, przez które przepływa prąd, wskazują punkt połączenia {}, którego definicja nie ma
 The part numbers {} differ only in case	Numery artykułów {} różnią się tylko wielkością liter
 The part {} belongs in {}	Artykuł {} należy do {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Artykuły podają oznaczenie {} więcej niż raz albo ma je już zacisk, który nie jest numerowany; zaznacz wiersze do ponumerowania
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Hasło PDF ma do 127 liter, cyfr i znaków angielskiej klawiatury
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Schemat pokazuje ekran na innych końcach niż podaje kabel; lista połączeń jest zgodna ze schematem. Rozwiązanie: umieść symbol ekranu kabla na każdym końcu, na którym ekran jest podłączony, albo zmień końce ekranu kabla.
 The plot boundary crosses itself	Granica działki przecina samą siebie

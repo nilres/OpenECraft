@@ -249,8 +249,11 @@ Busbar systems	Bara sistemleri
 Buzzer	Buzzer
 Buzzer BZ (JIS)	Buzzer BZ (JIS)
 By cross-section (thickest first)	Kesite göre (önce en kalın)
+By designation	Tanıma göre
 By device	Cihaza göre
 By external cables	Dış kablolara göre
+By jumpers	Köprülere göre
+By number	Numaraya göre
 By position (top left first)	Konuma göre (önce sol üst)
 By wire number	Tel numarasına göre
 CH (Switzerland)	CH (İsviçre)
@@ -2528,6 +2531,7 @@ The pages were changed after the submission; submit the revision again	Sayfalar 
 The pairs the current passes through name connection point {}, which the definition does not have	Akımın geçtiği çiftler, tanımda olmayan {} bağlantı noktasını içeriyor
 The part numbers {} differ only in case	{} parça numaraları yalnızca büyük/küçük harfte farklı
 The part {} belongs in {}	{} parçası {} dosyasına aittir
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Parçalar {} tanımını birden fazla kez veriyor veya numaralandırılmayan bir klemens bu tanımı zaten taşıyor; numaralandırılacak satırları işaretleyin
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Bir PDF'nin parolası İngilizce klavyenin en fazla 127 harf, rakam ve işaretinden oluşur
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Şema ekranı kablonun belirttiğinden farklı uçlarda çiziyor; bağlantı listesi şemayı izler. Çözüm: ekranın bağlandığı her uca bir kablo ekranı sembolü yerleştirin ya da kablo ekranının uçlarını değiştirin.
 The plot boundary crosses itself	Arsa sınırı kendisiyle kesişiyor

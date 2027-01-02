@@ -1238,6 +1238,8 @@ fn functions_tab(ui: &mut egui::Ui, part: &mut Part, symbols: &[FunctionSymbol])
     // Sizes are those of fluid ports: shown for the parts that have such ports.
     let fluid = |k: FnKind| matches!(k, FnKind::Valve | FnKind::Cylinder | FnKind::Pump | FnKind::FluidComponent);
     let sized = part.functions.iter().any(|f| fluid(f.kind) || !f.sizes.is_empty());
+    // The designation of a terminal: shown for the parts that have terminals.
+    let named = part.functions.iter().any(|f| f.kind == FnKind::Terminal || !f.designation.is_empty());
     let (mut remove, mut default) = (None, None);
     let mut cols = vec![
         Column::new("default", tr("Default")).fixed(54.0),
@@ -1247,11 +1249,15 @@ fn functions_tab(ui: &mut egui::Ui, part: &mut Part, symbols: &[FunctionSymbol])
     if sized {
         cols.push(Column::new("sizes", tr("Connection sizes")));
     }
+    if named {
+        cols.push(Column::new("terminal", tr("Terminal")));
+    }
     cols.push(Column::new("symbol", tr("Symbol")));
     cols.push(Column::new("description", tr("Description")));
     cols.push(Column::new("actions", "").fixed(32.0));
-    let mut table = Table::new(ui, ("pf", sized), &cols).max_height(260.0);
-    let sym_col = if sized { 4 } else { 3 };
+    let mut table = Table::new(ui, ("pf", sized, named), &cols).max_height(260.0);
+    let term_col = 3 + usize::from(sized);
+    let sym_col = term_col + usize::from(named);
     let desc_col = sym_col + 1;
     if table.fit_all_requested() {
         table.fit_all_content(ui, |col| -> Vec<&str> {
@@ -1259,6 +1265,7 @@ fn functions_tab(ui: &mut egui::Ui, part: &mut Part, symbols: &[FunctionSymbol])
                 1 => part.functions.iter().take(500).map(|f| tr(f.kind.title())).collect(),
                 2 => part.functions.iter().take(500).map(|f| f.pins.as_str()).collect(),
                 3 if sized => part.functions.iter().take(500).map(|f| f.sizes.as_str()).collect(),
+                c if named && c == term_col => part.functions.iter().take(500).map(|f| f.designation.as_str()).collect(),
                 c if c == sym_col => part.functions.iter().take(500).map(|f| f.symbol.as_str()).collect(),
                 c if c == desc_col => part.functions.iter().take(500).map(|f| f.description.as_str()).collect(),
                 _ => Vec::new(),
@@ -1269,6 +1276,7 @@ fn functions_tab(ui: &mut egui::Ui, part: &mut Part, symbols: &[FunctionSymbol])
             1 => table.fit_content(ui, col, part.functions.iter().map(|f| tr(f.kind.title()))),
             2 => table.fit_content(ui, col, part.functions.iter().map(|f| f.pins.as_str())),
             3 if sized => table.fit_content(ui, col, part.functions.iter().map(|f| f.sizes.as_str())),
+            c if named && c == term_col => table.fit_content(ui, col, part.functions.iter().map(|f| f.designation.as_str())),
             c if c == sym_col => table.fit_content(ui, col, part.functions.iter().map(|f| f.symbol.as_str())),
             c if c == desc_col => table.fit_content(ui, col, part.functions.iter().map(|f| f.description.as_str())),
             _ => {}
@@ -1281,6 +1289,7 @@ fn functions_tab(ui: &mut egui::Ui, part: &mut Part, symbols: &[FunctionSymbol])
                 1 => tr(part.functions[i].kind.title()),
                 2 => part.functions[i].pins.as_str(),
                 3 if sized => part.functions[i].sizes.as_str(),
+                c if named && c == term_col => part.functions[i].designation.as_str(),
                 c if c == sym_col => part.functions[i].symbol.as_str(),
                 c if c == desc_col => part.functions[i].description.as_str(),
                 _ => "",
@@ -1318,6 +1327,15 @@ fn functions_tab(ui: &mut egui::Ui, part: &mut Part, symbols: &[FunctionSymbol])
                 ui.push_id(i, |ui| {
                     let w = ui.available_width().max(40.0);
                     ui.add(crate::ui_kit::text_field(ui, &mut f.sizes, w)).on_hover_text(tr("Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons"));
+                });
+            });
+        }
+        if named {
+            row.col(|ui| {
+                ui.push_id(i, |ui| {
+                    let w = ui.available_width().max(40.0);
+                    let field = crate::ui_kit::text_field(ui, &mut f.designation, w).font(egui::TextStyle::Monospace);
+                    ui.add_enabled(f.kind == FnKind::Terminal, field).on_hover_text(tr("Designation of the terminal, which the numbering of the strip can give"));
                 });
             });
         }

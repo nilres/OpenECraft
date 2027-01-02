@@ -9,6 +9,7 @@ use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::member_numbers::{self, Change, Conductor, Letters, Levels, Numbering, Sequence, MAX_NUMBER};
 use openecraft_core::model::member_numbering;
+use openecraft_core::member_order::{self, Move, SortBy};
 use openecraft_core::model::{JumperKind, Project, StripReport};
 use openecraft_core::panel;
 use openecraft_core::strips::{self, ElementKind};
@@ -43,6 +44,7 @@ pub(super) const NUMBER_OPEN: Param = optional("open_only", Kind::Bool, tr_const
 pub(super) const NUMBER_GAPS: Param = optional("fill_gaps", Kind::Bool, tr_const!("Take free numbers from the start on (default); false: go on after the highest number of what is not numbered"));
 pub(super) const NUMBER_SORT: Param = optional("sort", Kind::Bool, tr_const!("Sort by the new designations; without it everything keeps its place"));
 
+pub(super) const NUMBER_BY_PART: Param = optional("by_part", Kind::Bool, tr_const!("The designations the function templates of the parts name, for the terminals or pins that fill them; one without a name stays. Goes before the numbers"));
 pub(super) const NUMBER_SCHEME: Param = optional("scheme", Kind::Str, tr_const!("Numbering scheme of the library whose rule applies (list_member_numberings); the other parameters given change it"));
 
 /// The rule the parameters of a numbering give: that of the scheme named, else the numbering 1 … n, with what is
@@ -82,7 +84,7 @@ fn changed_rule(mut rule: Numbering, a: &Args) -> Result<Numbering, String> {
             *field = v;
         }
     }
-    for (key, field) in [("open_only", &mut rule.open_only), ("fill_gaps", &mut rule.fill_gaps), ("sort", &mut rule.sort)] {
+    for (key, field) in [("open_only", &mut rule.open_only), ("fill_gaps", &mut rule.fill_gaps), ("sort", &mut rule.sort), ("by_part", &mut rule.by_part)] {
         if let Some(v) = a.value(key).and_then(Value::as_bool) {
             *field = v;
         }
@@ -114,6 +116,18 @@ fn set_member_numbering(prj: &mut Project, a: &Args) -> Result<Value, String> {
 /// What a numbering changed, for the answer of its command.
 pub(super) fn numbered(changes: &[Change]) -> Value {
     changes.iter().map(|c| json!({ "ids": c.symbols.iter().map(|s| s.2).collect::<Vec<_>>(), "from": c.old, "to": c.new })).collect()
+}
+
+pub(super) const MOVE_BEFORE: Param = optional("before", Kind::Int, tr_const!("Id of the one to put them before, together; without it and without steps: at the end")).range(1, i64::MAX);
+pub(super) const MOVE_STEPS: Param = optional("steps", Kind::Int, tr_const!("Instead of before: each moves this many places on, negative towards the start, so that gaps between them stay")).range(-10_000, 10_000);
+
+/// Where the parameters `before` and `steps` of a move send the marked ones.
+pub(super) fn target(a: &Args) -> Result<Move, String> {
+    match (a.int("before"), int_in(a, "steps", -10_000, 10_000)?) {
+        (Some(_), Some(_)) => Err(tr("Give either before or steps").into()),
+        (None, Some(steps)) => Ok(Move::Steps(steps as i32)),
+        (before, None) => Ok(Move::Before(before.map(|id| id as u64))),
+    }
 }
 
 /// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
@@ -200,6 +214,18 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: move_terminal,
     },
     CtxSpec {
+        name: "move_terminals",
+        help: tr_const!("Moves several terminals of a strip in one step: together before another one, or each some places on; blocks move as a whole and nothing is renumbered"),
+        params: &[STRIP, param("ids", Kind::Ids, tr_const!("Ids of the terminals to move (see get_strip)")), MOVE_BEFORE, MOVE_STEPS],
+        run: move_terminals,
+    },
+    CtxSpec {
+        name: "sort_strip",
+        help: tr_const!("Sorts the terminals of a strip once by a criterion; the levels of a block stay together"),
+        params: &[STRIP, param_values("by", tr_const!("designation (forgets the order made by hand), page (page by page, left to right), cable (by the external cables and their cores), jumper (the terminals of a jumper side by side) or numeric (by the first number)"), &SortBy::KEYS)],
+        run: sort_strip,
+    },
+    CtxSpec {
         name: "renumber_strip",
         help: tr_const!("Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay"),
         params: &[STRIP],
@@ -236,6 +262,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             NUMBER_OPEN,
             NUMBER_GAPS,
             NUMBER_SORT,
+            NUMBER_BY_PART,
         ],
         run: number_terminals,
     },
@@ -262,6 +289,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             NUMBER_OPEN,
             NUMBER_GAPS,
             NUMBER_SORT,
+            NUMBER_BY_PART,
             optional("remove", Kind::Bool, tr_const!("Remove the scheme instead")),
         ],
         run: |c, a| c.beside_pages().edit(|p| set_member_numbering(p, a)),
@@ -514,6 +542,28 @@ fn move_terminal(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         existing(prj, &strip)?;
         // As written: an empty designation is one; without `before` the end.
         panel::refitting(prj, &strip, |prj| strips::move_before(prj, &strip, a.req("terminal"), a.str("before")))?;
+        get_strip(prj, a)
+    })
+}
+
+fn move_terminals(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let target = target(a)?;
+    edit_unreleased(ctx, |prj| {
+        let strip = strip_tag(prj, a);
+        existing(prj, &strip)?;
+        panel::refitting(prj, &strip, |prj| member_order::move_terminals(prj, &strip, &a.ids("ids"), target))?;
+        get_strip(prj, a)
+    })
+}
+
+fn sort_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let by = SortBy::ALL.into_iter().find(|b| b.key() == a.req("by")).unwrap_or_default();
+    edit_unreleased(ctx, |prj| {
+        let strip = strip_tag(prj, a);
+        existing(prj, &strip)?;
+        // Only the cables need the connections.
+        let conns = if by == SortBy::Cable { Analysis::build(prj).connections } else { Default::default() };
+        panel::refitting(prj, &strip, |prj| member_order::sort_strip(prj, &conns, &strip, by));
         get_strip(prj, a)
     })
 }

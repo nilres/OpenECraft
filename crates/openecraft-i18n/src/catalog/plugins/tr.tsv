@@ -492,7 +492,6 @@ Flat pattern of a copper bar (DXF)	Bir bakır baranın açınımı (DXF)
 Flat patterns of all copper bars (DXF, ZIP)	Tüm bakır baraların açınımları (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Düz çatılar ve arazi tipi: modüllerin baktığı yön, derece, yukarıdan bakıldığında saat yönünün tersine (0: +z yönüne)
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Bir sembol için: yerine çizildiği, programla gelen sembolün anahtarı, ör. coil; ikisinin de aynı bağlantı noktalarına sahip olması gerekir
-Forgets the manual order of the pins of a plug: they follow their designations	Bir fişin pinlerinin elle verilen sırasını unutur: pinler tanımlarına göre sıralanır
 Forgets the whole record instead: every wire is new again	Bunun yerine tüm kaydı unutur: her tel yeniden yenidir
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (çizim olarak klemens ve kablo şemaları), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Cihaz adının biçimi, biçim dilinin bir ifadesi: letter, n (sayaç, tek başına veya pad(n, width) olarak), page, column ve row & ile birleştirilir; varsayılan projenin etiket biçimi (device_tags), yoksa letter & n
@@ -540,6 +539,7 @@ Give a macro box, the name of a macro or all	Bir makro kutusu, bir makronun adı
 Give a macro or the name of one the project has	Bir makro ya da projedeki bir makronun adını verin
 Give a tag or untagged, not both	tag veya untagged verin, ikisini birden değil
 Give either a page or a building and a level	Ya bir sayfa ya da bir bina ve bir seviye verin
+Give either before or steps	before ya da steps verin
 Give either view or definition	view veya definition parametrelerinden yalnızca birini verin
 Give items to add or to release	Eklenecek veya çıkarılacak öğeleri verin
 Give only one of {}	{} içinden yalnızca birini verin
@@ -621,6 +621,7 @@ Id of the cable, for cables that share the tag (old files)	Aynı etiketi paylaş
 Id of the door or window (as listed by list_rooms)	Kapı veya pencerenin kimliği (list_rooms listesindeki gibi)
 Id of the item it is mounted on, 0 for the face; by default the rail, or for a handle of its back what it is on already	Üzerine monte edildiği öğenin kimliği, yüzey için 0; varsayılan olarak ray, arka yüzün tutma noktasında zaten üzerinde bulunduğu öğe
 Id of the main terminal (see get_strip)	Ana klemensin Id'si (bkz. get_strip)
+Id of the one to put them before, together; without it and without steps: at the end	Öncesine hep birlikte konacakları öğenin kimliği; bu ve steps verilmezse: sona
 Id of the panel item (from mounting_list)	Pano öğesinin kimliği (mounting_list çıktısından)
 Id of the path or reservation	Yolun veya ayrılmış alanın kimliği
 Id of the region	Bölgenin kimliği
@@ -636,8 +637,10 @@ Ids of symbols and connection symbols (default: all symbols of the page)	Sembol 
 Ids of the connection definition points	Bağlantı tanım noktalarının kimlikleri
 Ids of the kept content (default: all of it)	Saklanan içeriğin id değerleri (varsayılan: tümü)
 Ids of the pages to move, instead of or beside their names	Taşınacak sayfaların kimlikleri, adlarının yerine veya yanında
+Ids of the symbols of the pins to move (see get_plug)	Taşınacak pinlerin sembol kimlikleri (bkz. get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Numaralandırılacak pinlerin sembol Id'leri (bkz. get_plug); verilmezse tümü
 Ids of the terminals (see get_strip)	Klemenslerin kimlikleri (bkz. get_strip)
+Ids of the terminals to move (see get_strip)	Taşınacak klemenslerin kimlikleri (bkz. get_strip)
 Ids of the terminals to number (see get_strip); without them all	Numaralandırılacak klemenslerin Id'leri (bkz. get_strip); verilmezse tümü
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Alanın çalışma düzleminde ulaşması gereken aydınlık şiddeti, lx cinsinden; verilmezse: odanın istediği
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Bir yılın gün ışığı saatlerinin yarısının ulaştığı dış aydınlık şiddeti, lx cinsinden; 0: bilinmiyor
@@ -654,6 +657,7 @@ Installation plan: the aspects of the device tags shown, comma separated (assign
 Installation site (++) the region gives; empty = inherited	Bölgenin verdiği kurulum yeri (++); boş = devralınır
 Installation site aspect (++) of the page; the devices on the page move along	Sayfanın kurulum yeri yönü (++); sayfadaki cihazlar da birlikte taşınır
 Installation site filter (++)	Kurulum yeri filtresi (++)
+Instead of before: each moves this many places on, negative towards the start, so that gaps between them stay	before yerine: her biri bu kadar yer ilerler, negatif değer başa doğrudur, böylece aralarındaki boşluklar korunur
 Integration profiles and status	Entegrasyon profilleri ve durumu
 Interruption point {} is not vertical: its texts already run along the conductor	{} kesme noktası dikey değil: metinleri zaten iletken boyunca uzanıyor
 Interruption points refer to: all (default), star, pairs or chain	Kesme noktalarının referansı: all (varsayılan), star, pairs veya chain
@@ -929,6 +933,8 @@ Moves an enclosure or a room in the order of the tree of enclosures and rooms: b
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Bir telin bir ucunu taşır: bağlı olduğu yerden ayrılır ve karşılaştığı şeye bağlanır; tel dik açılı kalır
 Moves or turns an observer of a room, or changes its name or the height of its eyes	Bir odanın gözlemcisini taşır veya döndürür ya da adını veya göz yüksekliğini değiştirir
 Moves pages to another structure, e.g. another function or location, in one step	Sayfaları tek adımda başka bir yapıya, örn. başka bir işleve veya konuma taşır
+Moves several pins of a plug in one step: together before another one, or each some places on; nothing is renumbered	Bir fişin birkaç pinini tek adımda taşır: birlikte başka birinin önüne ya da her birini birkaç yer; hiçbir şey yeniden numaralandırılmaz
+Moves several terminals of a strip in one step: together before another one, or each some places on; blocks move as a whole and nothing is renumbered	Bir şeridin birkaç klemensini tek adımda taşır: birlikte başka birinin önüne ya da her birini birkaç yer; bloklar bütün olarak taşınır ve hiçbir şey yeniden numaralandırılmaz
 Moves symbols, texts, pictures and shapes over the next one of their kind that overlaps them	Sembolleri, metinleri, resimleri ve şekilleri kendi türünden, onlarla örtüşen bir sonrakinin üstüne taşır
 Moves symbols, texts, pictures and shapes under the next one of their kind that overlaps them	Sembolleri, metinleri, resimleri ve şekilleri kendi türünden, onlarla örtüşen bir sonrakinin altına taşır
 Moves symbols, wires and texts; connected wire ends follow	Sembolleri, telleri ve metinleri taşır; bağlı tel uçları onları izler
@@ -1607,6 +1613,8 @@ Smallest web between holes	Delikler arası en küçük ara
 Sort by the new designations; without it everything keeps its place	Yeni tanımlara göre sırala; bu olmadan her şey yerinde kalır
 Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	Bir yönün tanımlayıcılarını seviye seviye veya bir sayfa yönünün kodlarını sıralar; ardından yine elle taşınabilirler ve hiçbir şey yeniden numaralandırılmaz
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sayfaları bölümler içinde tanımlarına göre sıralar: sayfa ağacının seviyelerine göre (seviye yoksa tüm yönlere göre), bir sayfa yönünün kodlarına tanımlanma sırasıyla, ardından sayfa numarasına göre
+Sorts the pins of a plug once by a criterion; without one by their designations, and the order made by hand is forgotten	Bir fişin pinlerini bir ölçüte göre bir kez sıralar; ölçüt verilmezse tanımlarına göre, elle yapılan sıra da unutulur
+Sorts the terminals of a strip once by a criterion; the levels of a block stay together	Bir şeridin klemenslerini bir ölçüte göre bir kez sıralar; bir bloğun katları birlikte kalır
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Bir bağlantının kaynağı: placement (ilk yerleştirilen uç) veya tag_order (cihaz etiketi önce gelen uç)
 Spare terminals at the end of the strip	Şeridin sonundaki yedek klemensler
 Springback in percent of the angle	Açının yüzdesi olarak geri esneme
@@ -1730,6 +1738,7 @@ The cycle time has to be between 1 and 10000 ms	Çevrim süresi 1 ile 10000 ms a
 The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced, harness_item), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Adı (snake_case) ve başlığıyla JSON olarak tanım: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, plug_side, unplaced, harness_item), filter, levels (by: structure, type, page_tree, section, panel_layout veya {\"format\": \"…\"}), leaf (bir nesnenin biçim olarak başlığı), sorts (format, descending), columns (header, format, width) ve inputs (name, label, of: aranan biçimler)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	JSON olarak tanım, adı (snake_case) ve başlığıyla: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load veya assembly), filter, each, sorts (format, descending) ve columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (list_report_steps adımı)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	JSON olarak tanım: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load veya assembly), filter, each, sorts (format, descending) ve columns (header, format, width, optional, aggregate, tags, device_links), groups, total
+The designations the function templates of the parts name, for the terminals or pins that fill them; one without a name stays. Goes before the numbers	Parçaların fonksiyon şablonlarının belirttiği tanımlar, bu şablonları dolduran klemensler veya pinler için; şablonda adı olmayan değişmez. Numaralardan önceliklidir
 The devices do not fit onto rail {}	Cihazlar {} rayına sığmıyor
 The devices on the pages get the new structure too (default true)	Sayfalardaki cihazlar da yeni yapıyı alır (varsayılan true)
 The dimension has no length in this direction	Ölçünün bu yönde uzunluğu yok
@@ -2038,6 +2047,8 @@ compressed_air, vacuum, hydraulic_oil, water, coolant, lubricant, gas, steam or 
 connection (one number for all wires of a connection) or wire (every wire between two connection points its own number)	connection (bir bağlantının tüm telleri için tek numara) veya wire (iki bağlantı noktası arasındaki her tel kendi numarası)
 controller, io_device, drive, hmi or other	controller, io_device, drive, hmi veya other
 copper or aluminium	copper veya aluminium
+designation (default), page (page by page, left to right), cable (by the cables and their cores) or numeric (by the first number)	designation (varsayılan), page (sayfa sayfa, soldan sağa), cable (kablolara ve damarlarına göre) veya numeric (ilk sayıya göre)
+designation (forgets the order made by hand), page (page by page, left to right), cable (by the external cables and their cores), jumper (the terminals of a jumper side by side) or numeric (by the first number)	designation (elle yapılan sırayı unutur), page (sayfa sayfa, soldan sağa), cable (harici kablolara ve damarlarına göre), jumper (bir köprünün klemensleri yan yana) veya numeric (ilk sayıya göre)
 device (default), position, cross_section or number	device (varsayılan), position, cross_section veya number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection veya inspection_data
 drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (varsayılan): verilen uzunluk; free: bulunduğu boş alanın uzunluğu; neighbour: aynı yöndeki en yakın ray, kanal veya bara sisteminin uzunluğu, yanındaysa iki ucuyla birlikte

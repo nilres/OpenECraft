@@ -861,6 +861,7 @@ Description {}	설명 {}
 Descriptions	설명
 Deselect	선택 해제
 Designation side	명칭 쪽
+Designations of the parts	부품의 명칭
 Designations separated by blanks; empty: those of the symbol	공백으로 구분된 명칭, 비워 두면 심볼의 명칭
 Designations with letters	문자가 있는 명칭
 Destination: each end shows the connection point at the other end	목적지: 각 끝에 반대쪽 끝의 연결 지점 표시
@@ -1741,6 +1742,8 @@ Mark as not wirable; describe the problem in the note	배선 불가로 표시. �
 Mark as open	미완료로 표시
 Mark as wired	배선 완료로 표시
 Mark the row; with Shift all rows from the one marked last	행을 표시합니다. Shift를 누르면 마지막으로 표시한 행부터 모든 행을 표시합니다
+Marked rows to the end	표시한 행을 끝으로
+Marked rows to the start	표시한 행을 처음으로
 Marked rows: {}	표시한 행: {}
 Marker material	마커 재질
 Marking…	마킹…
@@ -3081,7 +3084,6 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	일부 전선에 길이가 없습니다. 패널 레이아웃에 해당 장치를 배치하거나 필드 길이를 설정하세요.
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	한 곳에서 한 방향을 바라보는 사람: 조명기구의 눈부심은 이제 가정한 좌석이 아니라 여기서 평가됩니다
 Sort	정렬
-Sort by designation	명칭순 정렬
 Sort by number	번호순으로 정렬
 Sort by the new designations	새 명칭순으로 정렬
 Sort order	정렬 순서
@@ -3598,6 +3600,7 @@ This representation has no drawing to place	이 표현에는 배치할 도면이
 This value is no longer followed	이 값은 더 이상 추적되지 않습니다
 This value is set by hand	이 값은 수동으로 설정되었습니다
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	이 창에는 여러 프로젝트의 창이 표시됩니다: 프로젝트를 기본 창이나 프로젝트의 창에 놓으세요
+Those the function templates of the parts name; a row without one stays as it is	부품의 기능 템플릿이 지정하는 명칭입니다. 명칭이 없는 행은 그대로 둡니다
 Three fingers	세 손가락
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	여기에서 세 연결선이 만나야 합니다: 하나는 그 방향으로, 둘은 가로로. 그때까지 연결은 회로도 순서로 연결됩니다.
 Three-phase short-circuit current at the supply point	전원 공급점의 3상 단락 전류

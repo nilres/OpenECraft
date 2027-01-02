@@ -229,8 +229,11 @@ Busbar system	母线系统
 Buzzer	蜂鸣器
 Buzzer BZ (JIS)	蜂鸣器 BZ (JIS)
 By cross-section (thickest first)	按截面积（最粗优先）
+By designation	按代号
 By device	按设备
 By external cables	按外部电缆
+By jumpers	按跳线
+By number	按编号
 By position (top left first)	按位置（左上优先）
 By wire number	按线号
 Cable connection diagram	电缆连接图
@@ -2397,6 +2400,7 @@ The pages were changed after the submission; submit the revision again	提交后
 The pairs the current passes through name connection point {}, which the definition does not have	电流通过的连接点对中有定义没有的连接点 {}
 The part numbers {} differ only in case	部件编号 {} 仅大小写不同
 The part {} belongs in {}	部件 {} 应位于 {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	部件多次给出标识 {}，或某个不参与编号的端子已使用它；请标记要编号的行
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	PDF 的密码最多包含 127 个英文键盘上的字母、数字和符号
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	图纸中屏蔽的连接端与电缆的设置不同; 连接列表以图纸为准。解决方法: 在屏蔽连接的每一端放置电缆屏蔽符号, 或更改电缆屏蔽的端部设置。
 The plot boundary crosses itself	场地边界自相交

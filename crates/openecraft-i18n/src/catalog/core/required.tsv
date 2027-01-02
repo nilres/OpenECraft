@@ -469,8 +469,11 @@ Busbars separated from the functional units; terminals separated from the busbar
 Buzzer	Summer	Ronfleur	Zumbador
 Buzzer BZ (JIS)	Summer BZ (JIS)	Ronfleur BZ (JIS)	Zumbador BZ (JIS)
 By cross-section (thickest first)	Nach Querschnitt (dickste zuerst)	Par section (la plus forte d'abord)	Por sección (la mayor primero)
+By designation	Nach Bezeichnung	Par désignation	Por designación
 By device	Nach Betriebsmittel	Par appareil	Por equipo
 By external cables	Nach externen Kabeln	Par câbles externes	Por cables externos
+By jumpers	Nach Brücken	Par ponts	Por puentes
+By number	Nach Nummer	Par numéro	Por número
 By position (top left first)	Nach Position (oben links zuerst)	Par position (en haut à gauche d'abord)	Por posición (arriba a la izquierda primero)
 By wire number	Nach Drahtnummer	Par numéro de fil	Por número de cable
 B{}: {}° down, R {} mm, at {} mm	B{}: {}° nach unten, R {} mm, bei {} mm	B{} : {}° vers le bas, R {} mm, à {} mm	B{}: {}° hacia abajo, R {} mm, a {} mm
@@ -3766,6 +3769,7 @@ The parent of a planning object must be a segment or a container	Das übergeordn
 The part numbers {} differ only in case	Die Artikelnummern {} unterscheiden sich nur in der Groß-/Kleinschreibung	Les numéros d'article {} ne diffèrent que par la casse	Los números de artículo {} solo difieren en mayúsculas y minúsculas
 The part of a device names an accessory it cannot do without, and the device does not have it, so it is missing in the bill of materials. Fix: add the accessory to the device, or correct the accessories of the part.	Der Artikel eines Betriebsmittels nennt ein Zubehör, ohne das er nicht auskommt, und das Betriebsmittel hat es nicht. Es fehlt daher in der Stückliste. Behebung: Das Zubehör zum Betriebsmittel hinzufügen oder das Zubehör des Artikels berichtigen.	L'article d'un appareil cite un accessoire indispensable que l'appareil n'a pas : il manque donc dans la nomenclature. Correction : ajouter l'accessoire à l'appareil, ou corriger les accessoires de l'article.	El artículo de un aparato indica un accesorio imprescindible que el aparato no tiene, así que falta en la lista de materiales. Corrección: añadir el accesorio al aparato, o corregir los accesorios del artículo.
 The part {} belongs in {}	Der Artikel {} gehört in {}	L'article {} va dans {}	El artículo {} va en {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Die Artikel geben die Bezeichnung {} mehrfach, oder eine nicht nummerierte Klemme hat sie schon; markieren Sie die Zeilen, die nummeriert werden sollen	Les articles donnent la désignation {} plusieurs fois, ou une borne qui n'est pas numérotée la porte ; marquez les lignes à numéroter	Los artículos dan la designación {} más de una vez, o la tiene un borne que no se numera; marque las filas que se van a numerar
 The parts {} have the same ERP number {}	Die Artikel {} haben dieselbe ERP-Nummer {}	Les articles {} ont le même numéro ERP {}	Los artículos {} tienen el mismo número ERP {}
 The parts {} have the same PDM number {}	Die Artikel {} haben dieselbe PDM-Nummer {}	Les articles {} ont le même numéro PDM {}	Los artículos {} tienen el mismo número PDM {}
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Das Passwort eines PDF hat bis zu 127 Buchstaben, Ziffern und Zeichen der englischen Tastatur	Le mot de passe d'un PDF compte jusqu'à 127 lettres, chiffres et signes du clavier anglais	La contraseña de un PDF admite hasta 127 letras, cifras y signos del teclado inglés
