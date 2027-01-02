@@ -1919,6 +1919,7 @@ Report definitions	Rapportdefinitioner
 Report form	Rapportformular
 Report kind	Rapporttype
 Report pages	Rapportsider
+Report scheme	Rapportskema
 Report scheme {} comes from standard {}, further down the list than {}	Rapportskemaet {} kommer fra standarden {}, længere nede i listen end {}
 Report schemes	Rapportskemaer
 Report {} is not available: the plugin that provides it is not loaded	Rapporten {} er ikke tilgængelig: plugin'et, der leverer den, er ikke indlæst
@@ -3363,4 +3364,3 @@ yellow	gul
 {}{} is {} mm off its position (tolerance {} mm)	{}{} afviger {} mm fra sin position (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ længde antaget: ingen ledning i stikket har en længde
 Ø{} has two exceptions	Ø{} har to undtagelser
-Report scheme	Rapportskema

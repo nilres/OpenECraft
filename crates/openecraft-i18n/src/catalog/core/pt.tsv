@@ -1920,6 +1920,7 @@ Report definitions	Definições de relatório
 Report form	Formulário de relatório
 Report kind	Tipo de relatório
 Report pages	Páginas de relatório
+Report scheme	Esquema de relatório
 Report scheme {} comes from standard {}, further down the list than {}	O esquema de relatório {} vem da norma {}, mais abaixo na lista que {}
 Report schemes	Esquemas de relatório
 Report {} is not available: the plugin that provides it is not loaded	O relatório {} não está disponível: o plugin que o fornece não está carregado
@@ -3368,4 +3369,3 @@ yellow	amarelo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} está deslocado {} mm de sua posição (tolerância {} mm)
 ~ length assumed: no wire of the connector has a length	~ comprimento presumido: nenhum fio do conector tem comprimento
 Ø{} has two exceptions	Ø{} tem duas exceções
-Report scheme	Esquema de relatório

@@ -1923,6 +1923,7 @@ Report definitions	Rapor tanımları
 Report form	Rapor formu
 Report kind	Rapor türü
 Report pages	Rapor sayfaları
+Report scheme	Rapor şeması
 Report scheme {} comes from standard {}, further down the list than {}	Rapor düzeni {0}, listede {2} standardından daha aşağıdaki {1} standardından geliyor
 Report schemes	Rapor şemaları
 Report {} is not available: the plugin that provides it is not loaded	{} raporu kullanılamıyor: onu sağlayan eklenti yüklü değil
@@ -3378,4 +3379,3 @@ yellow	sarı
 {}{} is {} mm off its position (tolerance {} mm)	{}{} konumundan {} mm sapıyor (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ uzunluk varsayıldı: konnektörün hiçbir telinin uzunluğu yok
 Ø{} has two exceptions	Ø{} için iki istisna var
-Report scheme	Rapor şeması

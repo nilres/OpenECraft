@@ -1919,6 +1919,7 @@ Report definitions	Rapportdefinitioner
 Report form	Rapportformulär
 Report kind	Rapporttyp
 Report pages	Rapportsidor
+Report scheme	Rapportschema
 Report scheme {} comes from standard {}, further down the list than {}	Rapportschemat {} kommer från standarden {}, längre ner i listan än {}
 Report schemes	Rapportscheman
 Report {} is not available: the plugin that provides it is not loaded	Rapporten {} är inte tillgänglig: insticksprogrammet som tillhandahåller den är inte inläst
@@ -3364,4 +3365,3 @@ yellow	gul
 {}{} is {} mm off its position (tolerance {} mm)	{}{} avviker {} mm från sin position (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ längd antagen: ingen ledning i kontaktdonet har en längd
 Ø{} has two exceptions	Ø{} har två undantag
-Report scheme	Rapportschema

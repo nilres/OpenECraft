@@ -1831,6 +1831,7 @@ Report definitions	보고서 정의
 Report form	보고서 양식
 Report kind	보고서 종류
 Report pages	보고서 페이지
+Report scheme	보고서 구성표
 Report scheme {} comes from standard {}, further down the list than {}	보고서 스키마 {}은(는) 표준 {}에서 왔으며, 목록에서 {}보다 아래에 있습니다
 Report schemes	보고서 구성표
 Report {} is not available: the plugin that provides it is not loaded	보고서 {}을(를) 사용할 수 없습니다: 이를 제공하는 플러그인이 로드되지 않았습니다
@@ -3212,4 +3213,3 @@ yellow	노랑
 {}{} is {} mm off its position (tolerance {} mm)	{}{}이(가) 위치에서 {} mm 벗어났습니다(허용 오차 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 길이 가정됨: 커넥터의 어떤 전선에도 길이가 없습니다
 Ø{} has two exceptions	Ø{}에 예외가 두 개 있습니다
-Report scheme	보고서 구성표

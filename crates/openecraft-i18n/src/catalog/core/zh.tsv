@@ -1822,6 +1822,7 @@ Report definitions	报表定义
 Report form	报表表单
 Report kind	报表类型
 Report pages	报表页
+Report scheme	报表方案
 Report scheme {} comes from standard {}, further down the list than {}	报表方案 {} 来自标准 {}，在列表中位于 {} 之后
 Report schemes	报表方案
 Report {} is not available: the plugin that provides it is not loaded	报表 {} 不可用：提供它的插件未加载
@@ -3201,4 +3202,3 @@ yellow	黄色
 {}{} is {} mm off its position (tolerance {} mm)	{}{} 偏离其位置 {} mm（公差 {} mm）
 ~ length assumed: no wire of the connector has a length	~ 假定长度：该连接器的导线均无长度
 Ø{} has two exceptions	Ø{} 有两个例外
-Report scheme	报表方案

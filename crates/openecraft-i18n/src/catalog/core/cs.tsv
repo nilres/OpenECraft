@@ -1918,6 +1918,7 @@ Report definitions	Definice sestav
 Report form	Formulář výkazu
 Report kind	Druh výkazu
 Report pages	Stránky výkazů
+Report scheme	Schéma výkazu
 Report scheme {} comes from standard {}, further down the list than {}	Schéma výkazu {} pochází z normy {}, níže v seznamu než {}
 Report schemes	Schémata sestav
 Report {} is not available: the plugin that provides it is not loaded	Výkaz {} není k dispozici: zásuvný modul, který ho poskytuje, není načten
@@ -3362,4 +3363,3 @@ yellow	žlutá
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se odchyluje o {} mm od své polohy (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ předpokládaná délka: žádný vodič konektoru nemá délku
 Ø{} has two exceptions	Ø{} má dvě výjimky
-Report scheme	Schéma výkazu

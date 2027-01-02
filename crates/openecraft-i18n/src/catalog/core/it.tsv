@@ -1920,6 +1920,7 @@ Report definitions	Definizioni di report
 Report form	Modulo di report
 Report kind	Tipo di report
 Report pages	Pagine di report
+Report scheme	Schema di report
 Report scheme {} comes from standard {}, further down the list than {}	Lo schema di report {} viene dalla norma {}, più in basso nell'elenco di {}
 Report schemes	Schemi di report
 Report {} is not available: the plugin that provides it is not loaded	Il report {} non è disponibile: il plugin che lo fornisce non è caricato
@@ -3368,4 +3369,3 @@ yellow	giallo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} si discosta di {} mm dalla sua posizione (tolleranza {} mm)
 ~ length assumed: no wire of the connector has a length	~ lunghezza ipotizzata: nessun conduttore del connettore ha una lunghezza
 Ø{} has two exceptions	Ø{} ha due eccezioni
-Report scheme	Schema di report
