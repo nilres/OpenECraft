@@ -408,7 +408,7 @@ impl App {
             }
             T::Tables => {
                 let sections = self.sections();
-                let out = super::tables_ui::tables_pane(&mut self.session, &mut self.tables_ui, &sections, ui);
+                let out = super::tables_ui::tables_pane(&mut self.session, &self.plugins, &mut self.tables_ui, &sections, ui);
                 let ctx = ui.ctx().clone();
                 if let Some((name, csv)) = out.csv {
                     self.export(&ctx, name, ("CSV", "csv"), csv);
@@ -458,9 +458,16 @@ impl App {
             }
             T::Potentials => {
                 let sections = self.sections();
-                if super::potentials_ui::potentials_pane(&mut self.session, &sections, ui) {
+                let asked = super::potentials_ui::potentials_pane(&mut self.session, &sections, ui);
+                if asked.overview {
                     self.report_kind = ReportKind::PotentialList.into();
                     self.show_reports = true;
+                }
+                if let Some((page, id)) = asked.jump {
+                    self.goto(page, id);
+                }
+                if let Some(wire) = asked.track {
+                    self.follow_wire(&ui.ctx().clone(), Some(wire), openecraft_core::potentials::Extent::Potential);
                 }
             }
             T::ConnectionClasses => {
@@ -483,6 +490,9 @@ impl App {
                 }
                 if out.new_strip {
                     self.run(&ctx, Cmd::NewTerminalStrip);
+                }
+                if let Some((strip, id)) = out.area_part {
+                    self.parts_ui.select_for_area(&strip, id);
                 }
                 if let Some((page, id)) = out.jump {
                     self.goto(page, id);
@@ -1341,7 +1351,7 @@ impl App {
                 });
                 icons::before_text(ui, &menu.response, Icon::ToFront, false);
             }
-            for c in [Cmd::SelectSameType, Cmd::MoveBy, Cmd::MultipleCopy, Cmd::AutoConnectSelection, Cmd::SaveSelectionAsMacro].into_iter().filter(|c| shown(*c)) {
+            for c in [Cmd::SelectSameType, Cmd::SelectSameTypeInFrame, Cmd::MoveBy, Cmd::MultipleCopy, Cmd::AutoConnectSelection, Cmd::SaveSelectionAsMacro].into_iter().filter(|c| shown(*c)) {
                 self.cmd_button(ui, c);
             }
             ui.separator();

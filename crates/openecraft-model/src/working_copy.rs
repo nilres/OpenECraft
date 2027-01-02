@@ -788,9 +788,9 @@ fn renumber_texts(prj: &mut Project, map: &BTreeMap<u64, u64>) {
     for accepted in &mut prj.check_settings.accepted {
         accepted.id = crate::issue::renumber_key(&accepted.id, |id| map.get(&id).copied());
     }
-    let plan = |c: &mut ConnDef| [&mut c.from, &mut c.to].into_iter().flatten().for_each(|end| end.0 = map.get(&end.0).copied().unwrap_or(end.0));
-    let plans = |pages: &PageList| pages.iter().any(|pg| pg.conn_defs.iter().any(|c| c.from.is_some()));
-    let in_pages = |pages: &mut PageList| pages.iter_mut().filter(|pg| pg.conn_defs.iter().any(|c| c.from.is_some() || c.to.is_some())).flat_map(|pg| &mut pg.conn_defs).for_each(plan);
+    let plan = |c: &mut ConnDef| [&mut c.from, &mut c.to].into_iter().flatten().chain(&mut c.order).for_each(|end| end.0 = map.get(&end.0).copied().unwrap_or(end.0));
+    let plans = |pages: &PageList| pages.iter().any(|pg| pg.conn_defs.iter().any(|c| c.from.is_some() || !c.order.is_empty()));
+    let in_pages = |pages: &mut PageList| pages.iter_mut().filter(|pg| pg.conn_defs.iter().any(|c| c.from.is_some() || c.to.is_some() || !c.order.is_empty())).flat_map(|pg| &mut pg.conn_defs).for_each(plan);
     in_pages(&mut prj.pages);
     let cores = |cables: &mut [crate::model::Cable]| cables.iter_mut().for_each(|c| c.remap_connections(|id| Some(map.get(&id).copied().unwrap_or(id))));
     let carry = |p: &Project| p.cables.iter().any(|c| c.core_rows.iter().any(|r| r.connection.is_some()));
@@ -802,6 +802,9 @@ fn renumber_texts(prj: &mut Project, map: &BTreeMap<u64, u64>) {
         Item::ConnDef(c) => plan(c),
         _ => {}
     });
+    for end in prj.revisions.iter_mut().flat_map(|r| &mut r.wiring).flatten() {
+        end.0 = map.get(&end.0).copied().unwrap_or(end.0);
+    }
     for r in prj.revisions.iter_mut().filter(|r| plans(&r.pages.0)) {
         in_pages(std::sync::Arc::make_mut(&mut r.pages.0));
     }
