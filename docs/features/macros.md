@@ -364,6 +364,7 @@ column or find and replace in the filtered rows; CSV export / import for changes
 spreadsheet (rows by key, only changed cells are applied; rows added without a key are not taken
 and are named); rows on released pages
 stay unchanged. Renaming a device moves its strip, plug and PLC card data along.
+The project parts are a table of their own: texts, numbers, price, electrical values, size and weight.
 The round trip also works with **Excel** files (`.xlsx`: export, change, import), and
 without the editor: `table_get --table devices --path devices.xlsx` writes a table,
 `table_import` applies the changed file (CSV or Excel, told apart by its content);
