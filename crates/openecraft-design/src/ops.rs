@@ -2288,8 +2288,13 @@ pub fn released_cables(prj:&Project)->BTreeSet<String> {
     out.into_iter().map(String::from).collect()
 }
 
+/// The tag of the symbol is that of a device, not that of the cable it stands for.
+fn names_no_cable(symbol:&SymbolInst)->bool {
+    symbol.values.get("function.cable")!=Some(&symbol.tag)
+}
+
 fn ordinary_device_identity(prj:&Project,tag:&str)->bool {
-    let ordinary=|symbol:&SymbolInst| symbol.tag==tag && symbol.values.get("function.cable").map(String::as_str)!=Some(tag);
+    let ordinary=|symbol:&SymbolInst| symbol.tag==tag && names_no_cable(symbol);
     if prj.devices.contains_key(tag) || prj.strips.contains_key(tag) || prj.plugs.contains_key(tag) || prj.plc_cards.contains_key(tag)
         || prj.pages.iter().flat_map(|page|&page.symbols).any(ordinary)
         || prj.layout.enclosures.iter().any(|enclosure|enclosure.device_tag==tag || enclosure.items.iter().any(|item|item.tag==tag)) {return true}
@@ -2302,7 +2307,7 @@ fn ordinary_device_tags<'a>(prj:&Project,tags:&HashMap<&'a str,&str>)->HashSet<&
         .filter(|t|prj.devices.contains_key(*t) || prj.strips.contains_key(*t) || prj.plugs.contains_key(*t) || prj.plc_cards.contains_key(*t)).collect();
     let mut found=|tag:&str|if let Some((old,_))=tags.get_key_value(tag) {out.insert(*old);};
     let symbols=prj.pages.iter().flat_map(|page|&page.symbols).chain(prj.switched_off().flat_map(|item|item.symbols()));
-    symbols.filter(|s|s.values.get("function.cable")!=Some(&s.tag)).for_each(|s|found(&s.tag));
+    symbols.filter(|s|names_no_cable(s)).for_each(|s|found(&s.tag));
     for enclosure in &prj.layout.enclosures {
         found(&enclosure.device_tag);
         enclosure.items.iter().for_each(|item|found(&item.tag));
@@ -2375,7 +2380,7 @@ pub fn remove_cable(prj: &mut Project, index: usize) -> Cable {
 fn edit_cable_symbol(symbol:&mut SymbolInst,tags:&HashMap<&str,&str>) {
     let Some((old,new))=symbol.values.get("function.cable").and_then(|value|tags.get_key_value(value.as_str())) else {return};
     if symbol.tag==*old {symbol.set_tag(*new);}
-    symbol.values.set_cable(*new);
+    symbol.values.set_cable(new);
 }
 
 fn edit_cable_wire(wire:&mut Wire,tags:&HashMap<&str,&str>) {

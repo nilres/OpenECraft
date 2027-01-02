@@ -377,14 +377,15 @@ struct Wires(HashMap<(usize, u64), Option<ConnectionKey>>);
 impl Wires {
     fn of(conns: &[Connection]) -> Wires {
         // The connections of a net share one list of wires, which is read once and not for each of them.
-        let mut lists: HashMap<*const (usize, u64), (&[(usize, u64)], Option<ConnectionKey>)> = HashMap::new();
+        let mut lists: HashMap<*const (usize, u64), (&Connection, bool)> = HashMap::new();
         for c in conns {
-            let list = lists.entry(c.wires.as_ptr()).or_insert((&c.wires, Some(c.key)));
-            list.1 = list.1.filter(|k| *k == c.key);
+            let (first, alone) = lists.entry(c.wires.as_ptr()).or_insert((c, true));
+            *alone &= first.key == c.key;
         }
         let mut out: HashMap<(usize, u64), Option<ConnectionKey>> = HashMap::new();
-        for (wires, key) in lists.into_values() {
-            for w in wires {
+        for (first, alone) in lists.into_values() {
+            let key = alone.then_some(first.key);
+            for w in first.wires.iter() {
                 let on = out.entry(*w).or_insert(key);
                 *on = on.filter(|k| Some(*k) == key);
             }
