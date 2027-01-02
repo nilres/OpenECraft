@@ -2350,6 +2350,12 @@ pub fn add_cable(prj: &mut Project, structure: &str) -> String {
     tag
 }
 
+/// Adds a cable with the tag `tag`, which the caller has checked ([`new_cable_problem`]).
+pub fn add_cable_as(prj: &mut Project, tag: &str) {
+    let id = prj.new_id();
+    prj.cables.push(Cable { id, tag: tag.into(), cores: "BN BK GY GNYE".into(), cross_section: "1.5 mm²".into(), ..Default::default() });
+}
+
 /// Why a new cable cannot get the tag `tag` (None: it can): an invalid tag, or one of
 /// a cable or device that exists.
 pub fn new_cable_problem(prj: &Project, tag: &str) -> Option<String> {

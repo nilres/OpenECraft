@@ -24,6 +24,7 @@ Above {} V: no SELV or PELV	超过 {} V：不是 SELV 或 PELV
 Access token	访问令牌
 Accessories	附件
 Accessory	附件
+Active	激活
 Actuated	已动作
 Add	添加
 Add a PDF of all pages	添加所有页的 PDF
@@ -33,6 +34,7 @@ Add link	添加链接
 Add to favorites	添加到收藏夹
 Address	地址
 Administrator	管理员
+All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	必须找到所有词；AND、OR 和 NOT 用大写，文本放在引号中，* 和 ? 作为通配符
 Aluminium	铝
 Ambient temperature	环境温度
 Angle	角度
@@ -58,10 +60,12 @@ Bold	粗体
 Bottom	底板
 Bottom with removable gland plate	带可拆卸法兰板的底板
 Brake	制动器
+Break point	断开点
 Breaking capacity	分断能力
 Breaking capacity of {} below the fault current at the origin	{} 的分断能力低于电源进线处的故障电流
 Bridge	桥接
 Buildings	建筑
+Built-in	内置
 Built-in scheme: copy it to change it.	内置方案：复制后才能更改。
 Bundles	线缆束
 Bus coupler	总线耦合器
@@ -120,6 +124,8 @@ Coil voltage	线圈电压
 Collision class	碰撞类别
 Colour	颜色
 Column	列
+Column numbering	列编号
+Columns	列
 Comment	注释
 Commercial data	商务数据
 Compacting the database…	正在压缩数据库…
@@ -163,6 +169,7 @@ Corner radius	圆角半径
 Correction of the time estimate	时间估算修正
 Cost of running closer than the segregation distance	布线距离小于隔离距离时的成本
 Count	数量
+Counterpart	对应插头
 Cover sheet	封面
 Created by	创建者
 Cross reference text	交叉引用文本
@@ -197,6 +204,7 @@ Depth	深度
 Descending	降序
 Description	描述
 Description (for a whole page: default the page description)	描述（整页：默认为页描述）
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	生成页面的描述；{report}, {group}, {from}, {to}, {page}, {pages} 和花括号中的列名会被替换；空：报表标题加组
 Designation	标识
 Device	设备
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	组件所属的设备（光伏发电机）；其部件在物料清单中计算组件数量
@@ -290,6 +298,7 @@ Fluid device groups	流体设备组
 Fluid netlist	流体网络表
 Fluid power	流体动力
 Format	格式
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	说明块是否适用的项目格式，例如 project.name = \"Line 1\"；不适用的块没有页面；空：适用
 Forms and frames	表单和图框
 Frame	外框
 Frequency	频率
@@ -409,6 +418,7 @@ Length from which an edge of a cutout gets two holding tabs, mm	开孔的边达�
 Letter-code class	字母代码类别
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	字母 A 到 Z，其他可接受的代码写在 | 之后（QA|FC）；留空：符号的字母
 Level	液位
+Library	库
 Library items	库条目
 Lifecycle	生命周期
 Light	浅色
@@ -595,6 +605,7 @@ Note	注释
 Notes	备注
 Number	编号
 Number of cables	电缆数
+Number of devices	设备数
 Number of down conductors (0: as many as the class needs for the walls)	引下线数量（0：按类别对墙体所需的数量）
 Number the sections 1, 2, 3 … on every level first	先在每一级将分节编号为 1, 2, 3 …
 Numbering schemes of the revision index	修订索引的编号方案
@@ -616,6 +627,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Opening	开口
 Operating pressure	工作压力
 Operations	工序
+Option	选项
 Option {}: {} is not one of its choices	选项 {}：{} 不是其选项值之一
 Order number	订货号
 Orientation	方向
@@ -838,6 +850,7 @@ Route	布线
 Routing	布线
 Routing rules	布线规则
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	逐行（从左到右，再向下），而不是逐列（从上到下，再向右）
+Rows	排
 Rows of modules (east-west: rows of pairs)	组件行数（东西向：成对的行）
 Rule	规则
 Rule set	规则集
@@ -981,6 +994,7 @@ The macro needs a name	宏需要名称
 The month is 1 to 12 and the day one of that month	月份为 1 到 12，日期为该月中的一天
 The numbering scheme needs a name	编号方案需要名称
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	标注总宽度和总高度（顶视图中为深度；等轴测视图中不标注）
+The pages of a group take the function and location of its device tag instead of those of the block	组的页面采用其设备标识符的功能和位置，而不是块的
 The part number must not be empty	部件编号不能为空
 The plugin Project management is switched off	项目管理插件已关闭
 The plugin Sheets is switched off	插件图纸已关闭
@@ -1011,6 +1025,7 @@ Tightening torque	拧紧力矩
 Time	时间
 Time per drilling, punching or bending operation, s	每次钻孔、冲孔或折弯操作的时间，s
 Time per tool change, s	每次换刀时间，s
+Title	标题
 Title block	标题栏
 Title blocks	标题栏
 To	到
@@ -1154,6 +1169,7 @@ yes	是
 {} exists already	{} 已存在
 {} exists already: pass overwrite to replace it	{} 已存在：传入 overwrite 以替换
 {} is not a PNG or JPEG image	{} 不是 PNG 或 JPEG 图像
+{} is not a language of the project	{} 不是项目语言
 {} is not a number	{} 不是数字
 {} is not defined	{} 未定义
 {} is used by: {}	{} 已被以下项使用：{}

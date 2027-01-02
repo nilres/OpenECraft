@@ -25,6 +25,7 @@ Above {} V: no SELV or PELV	{} V felett: sem SELV, sem PELV
 Access token	Hozzáférési token
 Accessories	Tartozékok
 Accessory	Tartozék
+Active	Aktív
 Actuated	Működtetve
 Add	Hozzáadás
 Add a PDF of all pages	PDF hozzáadása az összes oldalról
@@ -34,6 +35,7 @@ Add link	Hivatkozás hozzáadása
 Add to favorites	Hozzáadás a kedvencekhez
 Address	Cím
 Administrator	Rendszergazda
+All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Minden szónak szerepelnie kell; AND, OR és NOT nagybetűvel, szövegek idézőjelben, * és ? helyettesítő karakterként
 Aluminium	Alumínium
 Ambient temperature	Környezeti hőmérséklet
 Angle	Szög
@@ -60,11 +62,13 @@ Bold	Félkövér
 Bottom	Fenék
 Bottom with removable gland plate	Fenék levehető kábelbevezető lemezzel
 Brake	Fék
+Break point	Töréspont
 Breaking capacity	Megszakítóképesség
 Breaking capacity of {} below the fault current at the origin	{} megszakítóképessége a betáplálási pont zárlati árama alatt
 Bridge	Híd
 Building	Épület
 Buildings	Épületek
+Built-in	Beépített
 Built-in scheme: copy it to change it.	Beépített séma: a módosításhoz másolja le.
 Bundles	Kötegek
 Bus coupler	Buszcsatoló
@@ -126,6 +130,8 @@ Coil voltage	Tekercsfeszültség
 Collision class	Ütközési osztály
 Colour	Szín
 Column	Oszlop
+Column numbering	Oszlopszámozás
+Columns	Oszlopok
 Comment	Megjegyzés
 Commercial data	Kereskedelmi adatok
 Compacting the database…	Az adatbázis tömörítése…
@@ -204,6 +210,7 @@ Depth	Mélység
 Descending	Csökkenő
 Description	Leírás
 Description (for a whole page: default the page description)	Leírás (teljes oldalnál: alapértelmezés az oldalleírás)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	A létrehozott oldalak leírása; {report}, {group}, {from}, {to}, {page}, {pages} és a kapcsos zárójelbe tett oszlopnevek helyére az értékük kerül; üres: a kimutatás címe a csoporttal
 Designation	Megnevezés
 Device	Készülék
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Eszköz (PV-generátor), amelyhez a modulok tartoznak; alkatrészei ekkor számolják őket az anyagjegyzékben
@@ -300,6 +307,7 @@ Fluid device groups	Fluid-készülékcsoportok
 Fluid netlist	Fluid-hálózatlista
 Fluid power	Fluidtechnika
 Format	Formátum
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	A projekt formátuma, amely megmondja, érvényes-e a blokk, pl. project.name = \"Line 1\"; a nem érvényes blokknak nincsenek oldalai; üres: érvényes
 Forms and frames	Űrlapok és keretek
 Frame	Keret
 Frequency	Frekvencia
@@ -420,6 +428,7 @@ Length from which an edge of a cutout gets two holding tabs, mm	Az a hossz, amel
 Letter-code class	Betűkód-osztály
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Betűk A-tól Z-ig, további elfogadott kódok a | után (QA|FC); üres: a szimbólumok betűi
 Level	Szint
+Library	Könyvtár
 Library items	Könyvtárelemek
 Lifecycle	Életciklus
 Light	Világos
@@ -607,6 +616,7 @@ Note	Megjegyzés
 Notes	Megjegyzések
 Number	Szám
 Number of cables	Kábelek száma
+Number of devices	Készülékek száma
 Number of down conductors (0: as many as the class needs for the walls)	A levezetők száma (0: annyi, amennyit az osztály a falakhoz megkövetel)
 Number the sections 1, 2, 3 … on every level first	Először a szakaszok számozása 1, 2, 3 … minden szinten
 Numbering schemes of the revision index	A revízióindex számozási sémái
@@ -628,6 +638,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Opening	Nyílás
 Operating pressure	Üzemi nyomás
 Operations	Műveletek
+Option	Opció
 Option {}: {} is not one of its choices	{} opció: a(z) {} nem tartozik a választható értékei közé
 Order number	Rendelési szám
 Orientation	Tájolás
@@ -852,6 +863,7 @@ Route	Elvezetés
 Routing	Nyomvonalvezetés
 Routing rules	Nyomvonalvezetési szabályok
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Soronként (balról jobbra, majd lefelé) oszloponként (fentről lefelé, majd jobbra) helyett
+Rows	Sorok
 Rows of modules (east-west: rows of pairs)	Modulsorok (kelet-nyugat: párok sorai)
 Rule	Szabály
 Rule set	Szabálykészlet
@@ -999,6 +1011,7 @@ The macro needs a name	A makrónak névre van szüksége
 The month is 1 to 12 and the day one of that month	A hónap 1–12, a nap pedig e hónap egyik napja
 The numbering scheme needs a name	A számozási sémának név kell
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	A teljes szélesség és magasság méretezve (felülnézetben a mélység; izometrikus nézetben nem)
+The pages of a group take the function and location of its device tag instead of those of the block	A csoport oldalai a csoport tervjelének funkcióját és helyét kapják a blokké helyett
 The part number must not be empty	A cikkszám nem lehet üres
 The plugin Project management is switched off	A Projektkezelés bővítmény ki van kapcsolva
 The plugin Sheets is switched off	A Rajzlapok bővítmény ki van kapcsolva
@@ -1032,6 +1045,7 @@ Tightening torque	Meghúzási nyomaték
 Time	Idő
 Time per drilling, punching or bending operation, s	Idő fúrási, lyukasztási vagy hajlítási műveletenként, s
 Time per tool change, s	Idő szerszámcserénként, s
+Title	Cím
 Title block	Szövegmező
 Title blocks	Szövegmezők
 To	Cél
@@ -1180,6 +1194,7 @@ yes	igen
 {} exists already: pass overwrite to replace it	{} már létezik: a cseréhez adja meg az overwrite paramétert
 {} is missing at this revision	{} hiányzik ebből a revízióból
 {} is not a PNG or JPEG image	{} nem PNG- vagy JPEG-kép
+{} is not a language of the project	{} nem a projekt nyelve
 {} is not a number	A(z) {} nem szám
 {} is not defined	{} nincs definiálva
 {} is used by: {}	{} használja: {}
