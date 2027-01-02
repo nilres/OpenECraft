@@ -3,10 +3,11 @@
 //! built-in type ([`BUILTIN`]); a project, a standard or a plugin adds types of its own, each
 //! based on one built-in type, and a page names its type by `Page::type_key`.
 
-use super::{Page, PageKind, Project};
+use super::{natural_cmp, Page, PageKind, Project, SymbolInst};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde::{Deserialize, Serialize};
 use std::borrow::Cow;
+use std::cmp::Ordering;
 
 /// The page property that gives a cover sheet a layout of its own: [`OWN_LAYOUT`]; empty or
 /// `built_in`: the built-in layout.
@@ -30,6 +31,14 @@ pub enum Origin {
 impl Origin {
     fn is_interactive(&self) -> bool {
         *self == Origin::Interactive
+    }
+
+    /// The mark of the types in the dialogs.
+    pub fn title(self) -> &'static str {
+        match self {
+            Origin::Automatic => tr("automatic"),
+            Origin::Interactive | Origin::Unknown => tr("interactive"),
+        }
     }
 }
 
@@ -128,6 +137,46 @@ impl PageType {
     pub fn base_key(&self) -> &str {
         if self.base.is_empty() { &self.key } else { &self.base }
     }
+
+    /// What the type does with its pages, a line per flag.
+    pub fn hint(&self) -> String {
+        let mut lines = vec![if self.analysed {
+            tr("Analysed: its symbols and wires give devices, connections and reports")
+        } else {
+            tr("Not analysed: its symbols and wires give no connections")
+        }];
+        if self.autoconnect {
+            lines.push(tr("Connects automatically: the connections are made from the drawing"));
+        }
+        if self.report {
+            lines.push(tr("Made from a report"));
+        }
+        if self.graphic {
+            lines.push(tr("Drawing only: takes no functions"));
+        }
+        lines.join("\n")
+    }
+}
+
+/// Alphabetical order of texts in the language shown: whatever the case of the letters, those with a mark beside the
+/// plain ones.
+pub fn cmp_titles(a: &str, b: &str) -> Ordering {
+    let key = |s: &str| openecraft_base::charset::plain(s).to_lowercase();
+    natural_cmp(&key(a), &key(b)).then_with(|| a.cmp(b))
+}
+
+/// Why `page` (a page or a page template) of kind `kind` cannot take the type `key`.
+pub fn not_based(page: &str, kind: PageKind, key: &str) -> String {
+    tr_fmt!("Page {} cannot take the page type {}: it is not based on the type of its kind ({})", page, key, key_of(kind))
+}
+
+/// Refuses `symbols` of `page` that are functions, for a graphic type.
+pub fn refuse_functions(page: &str, symbols: &[SymbolInst]) -> Result<(), String> {
+    let functions: Vec<String> = symbols.iter().filter(|s| s.device.id().is_some() || !s.tag.is_empty()).map(|s| s.id.to_string()).collect();
+    if functions.is_empty() {
+        return Ok(());
+    }
+    Err(tr_fmt!("Page {} holds functions, which a graphic page type does not take: {}", page, functions.join(", ")))
 }
 
 /// What the devices have on a page: the symbols the device index, the device list and the cross references take from it.
@@ -143,18 +192,53 @@ pub enum DeviceScope {
 impl Project {
     /// The project's own type of page `page`, if it has one.
     fn own_page_type(&self, page: &Page) -> Option<&PageType> {
-        let base = key_of(page.kind);
-        let key = if page.type_key.is_empty() { base } else { &page.type_key };
+        self.own_type(page.kind, &page.type_key)
+    }
+
+    fn own_type(&self, kind: PageKind, type_key: &str) -> Option<&PageType> {
+        let base = key_of(kind);
+        let key = if type_key.is_empty() { base } else { type_key };
         self.page_types.iter().find(|t| t.key == key && t.base_key() == base)
     }
 
     /// The type of page `page`: the project's type its `type_key` names (a type of the project with the key of
     /// a built-in type takes its place), else the built-in type of its kind.
     pub fn page_type(&self, page: &Page) -> Cow<'_, PageType> {
-        match self.own_page_type(page) {
+        self.page_type_of(page.kind, &page.type_key)
+    }
+
+    /// The type of a page of kind `kind` whose `type_key` is this ([`Project::page_type`]).
+    pub fn page_type_of(&self, kind: PageKind, type_key: &str) -> Cow<'_, PageType> {
+        match self.own_type(kind, type_key) {
             Some(t) => Cow::Borrowed(t),
-            None => Cow::Owned(builtin(key_of(page.kind)).expect("every page kind has a built-in type")),
+            None => Cow::Owned(builtin(key_of(kind)).expect("every page kind has a built-in type")),
         }
+    }
+
+    /// The key of the type of `page`.
+    pub fn page_type_key(&self, page: &Page) -> &str {
+        self.own_page_type(page).map_or(key_of(page.kind), |t| &t.key)
+    }
+
+    /// The shown name of the type `key`.
+    pub fn page_type_title(&self, key: &str) -> String {
+        self.page_types.iter().find(|t| t.key == key).cloned().or_else(|| builtin(key)).map_or_else(|| key.to_string(), |t| t.title())
+    }
+
+    /// Every page type: the built-in ones the project does not replace, then its own.
+    pub fn all_page_types(&self) -> Vec<PageType> {
+        let replaced = |key: &str| self.page_types.iter().any(|t| t.key == key);
+        BUILTIN.iter().filter(|(key, ..)| !replaced(key)).filter_map(|(key, ..)| builtin(key)).chain(self.page_types.iter().cloned()).collect()
+    }
+
+    /// The `type_key` that gives `page` (a page or a page template) of kind `kind` with these `symbols` the type `key`;
+    /// refused for a type of another base and for a graphic type when a symbol is a function.
+    pub fn type_key_for(&self, kind: PageKind, key: &str, page: &str, symbols: &[SymbolInst]) -> Result<String, String> {
+        let t = self.page_types_for(kind).into_iter().find(|t| t.key == key).ok_or_else(|| not_based(page, kind, key))?;
+        if t.graphic {
+            refuse_functions(page, symbols)?;
+        }
+        Ok(if key == key_of(kind) { String::new() } else { t.key })
     }
 
     /// Whether the placements of `page` enter the net, connection and device queries.

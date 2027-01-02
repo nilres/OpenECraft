@@ -986,7 +986,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	완료된 항목 포함
 Done.	완료.
 Door (front)	도어(앞면)
-Door (inside)	도어(안쪽)
 Door NC data (DWG)	도어 NC 데이터(DWG)
 Door NC data (DXF)	도어 NC 데이터(DXF)
 Door clearance	도어 이격 거리
@@ -1986,6 +1985,7 @@ New page	새 페이지
 New page after the current one	현재 페이지 다음에 새 페이지
 New page from template	템플릿에서 새 페이지
 New page in this section	이 구역에 새 페이지
+New page of type {}	유형 {}의 새 페이지
 New pages for every group (strip, plug, cable, device …)	각 그룹(단자대, 플러그, 케이블, 장치 …)마다 새 페이지
 New partition	격벽 새로 만들기
 New plate on stand-offs	스페이서 위의 판 새로 만들기

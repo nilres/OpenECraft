@@ -1011,7 +1011,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	Также выполненные
 Done.	Готово.
 Door (front)	Дверь (снаружи)
-Door (inside)	Дверь (изнутри)
 Door NC data (DWG)	Данные ЧПУ двери (DWG)
 Door NC data (DXF)	Данные ЧПУ двери (DXF)
 Door clearance	Свободное пространство двери
@@ -2036,6 +2035,7 @@ New page	Новый лист
 New page after the current one	Новый лист после текущего
 New page from template	Новый лист из шаблона
 New page in this section	Новый лист в этом разделе
+New page of type {}	Новый лист типа {}
 New pages for every group (strip, plug, cable, device …)	Новые листы для каждой группы (колодка, штекер, кабель, устройство …)
 New partition	Новая перегородка
 New plate on stand-offs	Новая панель на стойках

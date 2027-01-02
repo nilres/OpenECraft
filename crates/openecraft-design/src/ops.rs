@@ -2008,6 +2008,9 @@ fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool,
         symbols_out.push(s.id);
     }
     link_pasted(prj, page_i, &new_ids, &symbols_out);
+    if !moved {
+        crate::references::join_order(prj, &symbols_out.iter().copied().collect());
+    }
     let copied = |old: u64| new_ids.iter().rev().find(|(from, _)| *from == old).map(|(_, to)| *to);
     crate::model::terminal_blocks::remap(prj.pages[page_i].symbols.iter_mut().filter(|s| symbols_out.contains(&s.id)), copied);
     // A clip cut from this project: the harness wires of its symbols go with them (the symbols they name are gone).

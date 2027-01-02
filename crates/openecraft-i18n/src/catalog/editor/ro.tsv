@@ -1012,7 +1012,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	Și cele rezolvate
 Done.	Terminat.
 Door (front)	Ușă (față)
-Door (inside)	Ușă (interior)
 Door NC data (DWG)	Date NC ușă (DWG)
 Door NC data (DXF)	Date NC ușă (DXF)
 Door clearance	Distanță liberă față de ușă
@@ -2037,6 +2036,7 @@ New page	Pagină nouă
 New page after the current one	Pagină nouă după cea curentă
 New page from template	Pagină nouă din șablon
 New page in this section	Pagină nouă în această secțiune
+New page of type {}	Pagină nouă de tip {}
 New pages for every group (strip, plug, cable, device …)	Pagini noi pentru fiecare grupă (șir, conector, cablu, dispozitiv …)
 New partition	Perete despărțitor nou
 New plate on stand-offs	Placă nouă pe distanțiere

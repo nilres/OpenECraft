@@ -1012,7 +1012,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	I vyřízené
 Done.	Hotovo.
 Door (front)	Dveře (přední strana)
-Door (inside)	Dveře (vnitřní strana)
 Door NC data (DWG)	Data NC dveří (DWG)
 Door NC data (DXF)	Data NC dveří (DXF)
 Door clearance	Volný prostor u dveří
@@ -2037,6 +2036,7 @@ New page	Nová stránka
 New page after the current one	Nová stránka za aktuální
 New page from template	Nová stránka ze šablony
 New page in this section	Nová stránka v tomto oddílu
+New page of type {}	Nová stránka typu {}
 New pages for every group (strip, plug, cable, device …)	Nové stránky pro každou skupinu (svorkovnice, konektor, kabel, přístroj …)
 New partition	Nová přepážka
 New plate on stand-offs	Nová deska na distančních sloupcích

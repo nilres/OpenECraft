@@ -1013,7 +1013,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	Anche quelli completati
 Done.	Fatto.
 Door (front)	Porta (fronte)
-Door (inside)	Porta (interno)
 Door NC data (DWG)	Dati NC della porta (DWG)
 Door NC data (DXF)	Dati NC porta (DXF)
 Door clearance	Spazio libero porta
@@ -2038,6 +2037,7 @@ New page	Nuova pagina
 New page after the current one	Nuova pagina dopo quella corrente
 New page from template	Nuova pagina da modello
 New page in this section	Nuova pagina in questa sezione
+New page of type {}	Nuova pagina di tipo {}
 New pages for every group (strip, plug, cable, device …)	Nuove pagine per ogni gruppo (morsettiera, connettore, cavo, dispositivo …)
 New partition	Nuovo divisorio
 New plate on stand-offs	Nuova piastra su distanziali
