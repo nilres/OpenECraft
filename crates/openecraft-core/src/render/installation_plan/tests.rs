@@ -561,6 +561,52 @@ fn only_circuits_of_the_legend_are_coloured() {
     }
 }
 
+/// #3187: the line of a cable went through the room beside its own.
+#[test]
+fn a_connection_without_a_route_turns_in_its_own_room() {
+    let mut prj = Project::default();
+    let b = panel::buildings::add_building(&mut prj, "+B1").expect("building");
+    let level = prj.layout.buildings[b].levels[0].id;
+    let ri = panel::buildings::add_room(&mut prj, "+WC", Some(level)).expect("room");
+    // The corner at the bottom left is missing.
+    panel::set_outline(&mut prj.layout.enclosures[ri], &[[0.0, 0.0], [3000.0, 0.0], [3000.0, 2600.0], [1200.0, 2600.0], [1200.0, 900.0], [0.0, 900.0]]).expect("outline");
+    let poses = panel::site_poses(&prj);
+    for (tag, at) in [("+WC-XD2", [500.0, 50.0]), ("+WC-SF2", [2000.0, 2550.0])] {
+        let id = installation::place_at(&mut prj, ri, "GEN.SOCKET-F-UP", plant(&poses[ri], at), None).expect("placed");
+        installation::name_item(&mut prj, id, tag).expect("named");
+    }
+    let leg = |from: &str, to: &str| installation::Leg { from: from.into(), to: to.into(), cable: String::new(), cable_type: String::new(), mm2: 1.5, length: None, routed: false };
+    for l in [leg("+WC-XD2", "+WC-SF2"), leg("+WC-SF2", "+WC-XD2")] {
+        let way = way(&prj, &Default::default(), &poses, &l).expect("both placed");
+        assert_eq!(way.len(), 3);
+        assert_eq!(installation::room_at(&prj, &[ri], way[1]), Some(ri), "{way:?}");
+    }
+}
+
+/// #3187: as in the 3D view.
+#[test]
+fn a_routed_connection_is_drawn_along_its_route() {
+    let prj = office_with_circuit();
+    let an = Analysis::build(&prj);
+    let poses = panel::site_poses(&prj);
+    let mut routed = 0;
+    for l in installation::circuits(&prj, &an.netlist, &an.connections, None).iter().flat_map(|c| &c.legs) {
+        let Some(it) = an.routing.item(&l.cable).filter(|i| i.whole()) else { continue };
+        let Some(along) = way(&prj, &an.routing, &poses, l) else { continue };
+        routed += 1;
+        assert_eq!(along.first().copied(), installation::plan_point(&prj, &poses, &l.from));
+        assert_eq!(along.last().copied(), installation::plan_point(&prj, &poses, &l.to));
+        // As long as the route seen from above, and the short ways from its ends to the symbols.
+        let long = |w: &[[f32; 2]]| w.windows(2).map(|s| (s[0][0] - s[1][0]).hypot(s[0][1] - s[1][1])).sum::<f32>();
+        let route: f32 = it.stretches().iter().flat_map(|(_, q)| q.windows(2)).map(|s| (s[0][0] - s[1][0]).hypot(s[0][2] - s[1][2])).sum();
+        assert!(long(&along) > route - 20.0, "{} {route}", long(&along));
+        let back = installation::Leg { from: l.to.clone(), to: l.from.clone(), ..l.clone() };
+        let back = way(&prj, &an.routing, &poses, &back).expect("placed");
+        assert!((long(&back) - long(&along)).abs() < 5.0, "the other way round: {back:?} {along:?}");
+    }
+    assert!(routed > 0);
+}
+
 #[test]
 fn a_point_of_the_page_is_a_point_of_the_plant() {
     let (prj, level) = office();

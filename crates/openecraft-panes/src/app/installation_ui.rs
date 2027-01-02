@@ -351,9 +351,9 @@ impl InstallationUi {
 
     /// The installation over the site plan drawn in `size`, and the clicks on it.
     #[allow(clippy::too_many_arguments)]
-    pub fn overlay(&mut self, ui: &egui::Ui, prj: &Project, resp: &egui::Response, size: egui::Rect, bi: usize, level: u64, steps: &mut Vec<Step>) {
+    pub fn overlay(&mut self, ui: &egui::Ui, prj: &Project, an: &Analysis, resp: &egui::Response, size: egui::Rect, bi: usize, level: u64, steps: &mut Vec<Step>) {
         let plan = site_plan::level_plan(prj, bi, level);
-        site_plan::paint_installation(ui, size, prj, &plan, &self.circuits, Some(self.breaker.as_str()));
+        site_plan::paint_installation(ui, size, prj, &an.routing, &plan, &self.circuits, Some(self.breaker.as_str()));
         if !self.picking() {
             return;
         }
@@ -388,7 +388,7 @@ impl InstallationUi {
     pub fn paint(&mut self, ui: &egui::Ui, prj: &Project, an: &Analysis, size: egui::Rect, bi: usize, level: u64) {
         let plan = site_plan::level_plan(prj, bi, level);
         self.refresh(prj, an);
-        site_plan::paint_installation(ui, size, prj, &plan, &self.circuits, None);
+        site_plan::paint_installation(ui, size, prj, &an.routing, &plan, &self.circuits, None);
     }
 }
 

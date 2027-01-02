@@ -4047,7 +4047,7 @@ fn the_views_of_the_layout_are_readable_on_every_sheet_and_the_canvas_of_both_th
         }
         let mut plan = PanelUi { view: View::Plan, ..Default::default() };
         draw("floor plan", &mut |ui, prj| plan.plan_view(ui, &mut openecraft_core::engine::CopyOnWrite::direct(prj), room));
-        draw("installation in the site plan", &mut |ui, prj| site_plan::paint_installation(ui, ui.max_rect(), prj, &site_plan::SitePlan::default(), &[], None));
+        draw("installation in the site plan", &mut |ui, prj| site_plan::paint_installation(ui, ui.max_rect(), prj, &Default::default(), &site_plan::SitePlan::default(), &[], None));
     }
 }
 
