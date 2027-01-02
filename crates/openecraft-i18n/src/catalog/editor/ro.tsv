@@ -2067,6 +2067,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Nicio dispunere a pinilor în datele tehnice ale piesei: pinii sunt afișați pe un rând (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No placement to replace is checked	Nu este bifată nicio amplasare de înlocuit
 No plugin adds a pane.	Niciun plugin nu adaugă un panou.
+No potential symbol is placed yet	Niciun simbol de potențial plasat încă
 No problems found	Nu s-au găsit probleme
 No program: the outputs are what is set by hand.	Niciun program: ieșirile sunt cele setate manual.
 No projects. Add a folder with project files.	Niciun proiect. Adăugați un folder cu fișiere de proiect.
@@ -2475,6 +2476,7 @@ Placement schemes	Scheme de plasare
 Placements: {} of {} checked	Amplasări: {} din {} bifate
 Places	Locuri
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Plasează dintr-o dată toate aparatele din listă, fiecare lângă cel anterior. Ctrl+clic sau Shift+clic în listă alege câteva dintre ele.
+Places in the drawing	Locuri în desen
 Placing symbols	Plasarea simbolurilor
 Placing {}	Se plasează {}
 Placing {} devices in a row	Se plasează {} aparate în rând
@@ -4173,6 +4175,7 @@ x {}, z {}	x {}, z {}
 {} (locked by {})	{} (blocat de {})
 {} (missing)	{} (lipsește)
 {} (no such device)	{} (aparat inexistent)
+{} (not defined)	{} (nedefinit)
 {} (not placed in the layout)	{} (neplasat în amplasare)
 {} (open)	{} (deschisă)
 {} (own list)	{} (listă proprie)
