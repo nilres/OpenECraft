@@ -636,7 +636,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // cable (`line::assign`), the core a wire shows is read from the rows (`line::cores_of`, `potentials::row_core`;
     // roadmap 2.29 PR 3b-2)
     // plugs: a placed or pasted pin takes the next open pin of the definition of its plug (F08.15)
-    ("ops", &["device_boxes", "document", "electrofluid", "engine", "functions", "geom", "graphics", "harness", "letter_codes", "line", "model", "placements", "plc_hw", "plugs", "properties", "sections", "structure", "symbol_inputs", "symbols", "symlib", "text"]),
+    ("ops", &["device_boxes", "document", "electrofluid", "engine", "functions", "geom", "graphics", "harness", "letter_codes", "line", "model", "placements", "plc_hw", "plugs", "properties", "references", "sections", "structure", "symbol_inputs", "symbols", "symlib", "text"]),
     ("letter_codes", &["issue", "model", "ops", "parts", "structure", "symbols", "symlib"]),
     // panel, installation, electrical, inspection, loads, emc: the kind of a placed symbol by its
     // function definition (`functions::kind_of`, `functions::residual_release`, #1065)
@@ -729,7 +729,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("macros", &["device_boxes", "draw", "geom", "line", "macro_boxes", "macro_class", "model", "ops", "properties", "symbols", "symlib"]),
     ("page_templates", &["model", "ops", "structure"]),
     ("subproject", &["model", "objectid", "options", "placements", "properties", "schema", "structure", "symlib"]),
-    ("transfer", &["device_boxes", "error_kind", "forms", "frame", "geom", "graphics", "model", "ops", "options", "placements", "properties", "ref_drawing", "schema", "sections", "structure", "subproject", "symlib"]),
+    ("transfer", &["device_boxes", "error_kind", "forms", "frame", "geom", "graphics", "model", "ops", "options", "placements", "properties", "ref_drawing", "references", "schema", "sections", "structure", "subproject", "symlib"]),
     ("graphics", &["document", "geom", "model", "text"]),
     ("grips", &["cabledef", "device_boxes", "geom", "graphics", "model", "symbols"]),
     ("text_fields", &["field", "forms", "geom", "index", "interruption", "line", "model", "netlist", "panel", "potentials", "properties", "props", "render", "symbols", "tables", "text_height"]),
