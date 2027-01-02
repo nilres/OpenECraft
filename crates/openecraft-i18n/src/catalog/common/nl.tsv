@@ -11,6 +11,7 @@
 3D routing	3D-routering
 3D view	3D-weergave
 A connection class needs a name	Een verbindingsklasse heeft een naam nodig
+A copy replaces the page of the same name in its place; the devices drawn on that page keep their tags	Een kopie vervangt de pagina met dezelfde naam op haar plaats; de op die pagina getekende componenten behouden hun codering
 A cutout needs a width and a height	Een uitsparing heeft een breedte en een hoogte nodig
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Een armatuur wordt alleen uit zijn lichtstroom berekend: geef zijn artikel een lichtverdeling
 A motion named {} already exists	Er bestaat al een beweging met de naam {}
@@ -647,6 +648,7 @@ PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Verpakkingseenheid
 Page	Pagina
 Page description	Paginabeschrijving
+Page name	Paginanaam
 Page name as shown by list_pages	Paginanaam zoals weergegeven door list_pages
 Page name as shown by list_pages (default: all pages)	Paginanaam zoals weergegeven door list_pages (standaard: alle pagina's)
 Page name {} is used more than once: cross references are ambiguous	Paginanaam {} wordt meer dan eens gebruikt: kruisverwijzingen zijn niet eenduidig
@@ -707,6 +709,7 @@ Poles	Polen
 Ports	Poorten
 Pos	Pos
 Position	Positie
+Position number	Positienummer
 Position switch, proximity sensor	Positieschakelaar, naderingsschakelaar
 Position switches	Positieschakelaars
 Potential	Potentiaal
@@ -930,6 +933,7 @@ Subproject name	Naam van het deelproject
 Subsystem	Subsysteem
 Successor	Opvolger
 Summary	Samenvatting
+Supplementary field	Aanvullend veld
 Supplier	Leverancier
 Supply	Voorziening
 Supply system	Voedingsnet
@@ -967,6 +971,7 @@ The PLC plugin is switched off	De PLC-plugin is uitgeschakeld
 The change could not be made an undo step and was not made	De wijziging kon geen stap voor ongedaan maken worden en is niet uitgevoerd
 The changes are listed as files only: {}	De wijzigingen worden alleen als bestanden vermeld: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	De opdrachten in hun volgorde: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
+The copies get the next number after the highest one of their structure or section	De kopieën krijgen het volgende nummer na het hoogste van hun structuur of sectie
 The doors shown closed (otherwise they are left out and the inside shows)	De deuren gesloten getoond (anders worden ze weggelaten en is de binnenkant te zien)
 The first {} of {} rows	De eerste {} van {} rijen
 The freestanding PV array {} stands outside the plot boundary	Het vrijstaande PV-veld {} staat buiten de perceelgrens
@@ -1035,6 +1040,7 @@ Unknown face: {}	Onbekend vlak: {}
 Unknown field: {}	Onbekend veld: {}
 Unknown format: {}	Onbekende indeling: {}
 Unknown function definition: {}	Onbekende functiedefinitie: {}
+Unknown handle: {}	Onbekend grijppunt: {}
 Unknown kind of library item: {}	Onbekende soort bibliotheekitem: {}
 Unknown kind of library item: {} (kinds: {})	Onbekende soort bibliotheekitem: {} (soorten: {})
 Unknown language: {}	Onbekende taal: {}

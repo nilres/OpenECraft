@@ -90,7 +90,7 @@ pub fn open_device_tags(session: &mut Session, after: DeviceTags) -> Result<(), 
 /// it), untrimmed, or shared with another page. Then the page has to be renamed first.
 pub fn page_name(prj: &Project, i: usize) -> Result<String, String> {
     let page = prj.pages.get(i).ok_or_else(|| tr_fmt!("No page {}", i + 1))?;
-    let name = structure::page_full_name(page);
+    let name = prj.page_full_name(page);
     if name.trim().is_empty() || name.contains(',') || structure::find_page(prj, &name) != Ok(Some(i)) {
         return Err(tr_fmt!("Page {} cannot be told apart by its name, rename it first", i + 1));
     }
