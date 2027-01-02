@@ -147,6 +147,12 @@ câbles et schéma de câbles, câbles dans la nomenclature selon leur longueur,
 vérifications des câbles inconnus, des conducteurs utilisés deux fois ou absents du
 câble.
 
+*Unité des longueurs de câbles* dans *Liaisons › Croisements de fils…* (`cable_length_unit --unit ft`) donne les
+longueurs de la fenêtre *Câbles*, de la vue d'ensemble des câbles, du plan de raccordement des câbles, des totaux
+de câbles et du dimensionnement des câbles en pieds au lieu de mètres. Les câbles gardent leurs longueurs,
+enregistrées en mètres ; un formulaire de rapport trouve la colonne des longueurs dans les deux unités. La
+nomenclature, les tableaux, vos propres définitions de rapport et les commandes restent en mètres.
+
 La *Tension assignée* d'un câble est celle de son article, ou celle saisie dans la fenêtre *Câbles* (`set_cable --voltage "300/500 V"`) ;
 de deux valeurs, celle entre les conducteurs compte. Choisir un autre article qui indique une tension efface la saisie. La vérification
 *Tension assignée des câbles* et le navigateur de câbles la comparent aux tensions des potentiels que porte le câble : une tension
@@ -559,6 +565,22 @@ la liste de fils de fabrication avec les terminaisons des deux extrémités et
    (l'extrémité dont le repère avec ses identifiants de structure vient en premier, puis le
    point de connexion, de sorte que deux fonctions donnent la même source quels que
    soient l'endroit et le moment où elles sont dessinées). Les extrémités sans repère gardent le placement.
+
+Un câble a sa propre source et sa propre cible, que la vue d'ensemble des câbles, le schéma de câbles et
+les liaisons de câble indiquent en premier et en second. *Source et cible des câbles* dans *Liaisons ›
+Croisements de fils…* (`cable_end_rules`) contient les règles dans leur ordre ; la première qui distingue
+les deux extrémités décide, d'après la première liaison du câble. Un nouveau projet a celles-ci :
+
+1. l'extrémité à une borne ou un connecteur est la source, quand l'autre n'est à aucun ;
+2. l'extrémité dont les identifiants de structure viennent en premier dans la gestion des identificateurs de structure est la source ;
+3. une extrémité avec la lettre X est la cible d'une extrémité avec d'autres lettres ;
+4. l'extrémité dont le repère vient en premier est la source, les nombres selon leur valeur (`-K8` avant `-K12`).
+
+Les règles se déplacent, s'inversent, s'ajoutent et se suppriment ; si aucune ne décide, la source de la
+première liaison compte. Un projet antérieur à ces règles n'en a pas, ses rapports restent donc tels
+quels ; *Règles par défaut* (`cable_end_rules --default true`) prend celles d'un nouveau projet. Le tableau appartient au projet et suit un schéma de paramètres.
+*Permuter source et cible* dans le menu contextuel d'un câble du navigateur des câbles
+(`set_cable --exchange_ends true`) retourne un seul câble. Les liaisons elles-mêmes gardent leur source.
 
 ## Numéros de fils
 

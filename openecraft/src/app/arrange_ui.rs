@@ -275,7 +275,8 @@ impl App {
     pub(super) fn multiple_copy(&mut self, ctx: &egui::Context, items: BTreeSet<u64>, count: usize, by: (f32, f32)) {
         let (prj, page) = (&self.session.prj, self.session.page);
         if ops::asks_for_tags(prj, &ops::copy_with_data(prj, page, &items)) {
-            self.numbering_ui.paste = Some(PasteQuestion::new(prj, page, Asked::Copies { items, count, by }));
+            let question = PasteQuestion::new(prj, page, Asked::Copies { items, count, by });
+            self.ask_paste(question);
         } else {
             let tags = prj.device_tags.paste_rule();
             self.multiple_copy_as(ctx, page, items, count, by, tags);

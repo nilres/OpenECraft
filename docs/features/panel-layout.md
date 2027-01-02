@@ -1252,8 +1252,8 @@ lengths of their cables are those of the 3D routing.
   swings of the doors, the room names, the cabinets and distribution boards standing in
   the rooms (their footprint as the distribution board symbol, with their names), the
   devices with their symbols turned towards
-  their wall and their tags, the connections of the circuits and a legend of the
-  circuits in their colours; a symbol and a line of the legend link to the
+  their wall and their tags, the connections of the circuits along their 3D routes and a
+  legend of the circuits in their colours; a symbol and a line of the legend link to the
   installation page of the circuit in the PDF export. The page has the column and row
   strips of the frame. Its scale (1 : 50, 1 : 100 …) is kept, or *Fit onto the page*
   chooses the largest that fits (written as *fitted* in the caption); ticking some

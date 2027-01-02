@@ -1129,6 +1129,23 @@ fn a_paste_asks_for_the_tags_when_the_project_says_so() {
     assert_eq!(app.session.history.rev, rev);
 }
 
+/// F25.8: the question belongs to its project: another one has pages of the same ids.
+#[test]
+fn the_question_at_a_paste_goes_with_its_project() {
+    use super::super::numbering_ui::{Asked, PasteQuestion};
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    let asked = |app: &App| PasteQuestion::new(&app.session.prj, 0, Asked::Copies { items: Default::default(), count: 1, by: (10., 0.) });
+    let question = asked(&app);
+    app.ask_paste(question.clone());
+    assert_eq!(app.numbering_ui.paste.as_ref().unwrap().project, Some(app.current));
+    app.replace_project(openecraft_core::sample::demo_project(), None);
+    assert!(app.numbering_ui.paste.is_none(), "its project is gone");
+    // That of a project closed meanwhile is not put to the one in front.
+    app.numbering_ui.paste = Some(PasteQuestion { project: Some(app.current + 1), ..question });
+    ctx.run_ui(egui::RawInput::default(), |ui| app.numbering_windows(ui.ctx())).drop_without_applying_deltas();
+    assert!(app.numbering_ui.paste.is_none());
+}
+
 /// F25.8: the copies of the window and of the mouse wait for the answer too.
 #[test]
 fn a_multiple_copy_asks_for_the_tags_when_the_project_says_so() {

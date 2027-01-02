@@ -1,0 +1,1 @@
+- **Cables in the installation plan run where they are laid:** the plan page and the site plan draw the connections of the circuits along their routes of the 3D view. Before, a cable in an L-shaped room could cross the room beside it (#3187).

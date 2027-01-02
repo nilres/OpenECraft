@@ -60,6 +60,8 @@ pub enum Asked {
 #[derive(Clone, Debug)]
 pub struct PasteQuestion {
     pub what: Asked,
+    /// The open project it is asked for, whichever is in front; None: the one in front.
+    pub project: Option<u32>,
     /// The id of the page as it was when the paste was asked for.
     pub page: u64,
     pub tags: PasteTags,
@@ -70,7 +72,7 @@ pub struct PasteQuestion {
 impl PasteQuestion {
     /// The question on the page at row `page`, with the choice of the project first.
     pub fn new(prj: &Project, page: usize, what: Asked) -> PasteQuestion {
-        PasteQuestion { what, page: prj.pages[page].id, tags: prj.device_tags.paste, always: false }
+        PasteQuestion { what, project: None, page: prj.pages[page].id, tags: prj.device_tags.paste, always: false }
     }
 
     /// How the devices get their tags by the answer; the groups the project does not number keep theirs.
