@@ -211,6 +211,7 @@ impl Structures {
             v
         }
         self.aspects == other.aspects
+            && self.describing == other.describing
             && self.work_areas == other.work_areas
             && self.letters == other.letters
             && self.page_aspects == other.page_aspects

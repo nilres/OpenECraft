@@ -162,8 +162,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "set_structure_aspects",
-        help: tr_const!("Sets the aspects the pages use"),
-        params: &[param("aspects", Kind::Str, tr_const!("Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)"))],
+        help: tr_const!("Sets the aspects the pages use and which of them only describe a page. Refused when two pages would then have one full name"),
+        params: &[param("aspects", Kind::Str, tr_const!("Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)")),
+            optional("describing", Kind::Str, tr_const!("Those of the aspects that only describe a page, separated by commas: they stay on the page and its devices inherit them, but its full name leaves them out (empty: all aspects name the page)")),
+        ],
         run: set_aspects,
     },
     CtxSpec {
@@ -333,6 +335,7 @@ fn list_structure(prj: &Project, _: &Args) -> Result<Value, String> {
     let schemes: serde_json::Map<String, Value> = prj.structures.page_aspects.iter().filter(|p| !p.scheme.is_empty()).map(|p| (p.key.clone(), p.scheme.clone().into())).collect();
     let mut v = json!({
         "aspects": prj.structures.aspect_keys(),
+        "describing": prj.structures.describing,
         "identifiers": rows,
         "work_areas": prj.structures.work_areas.iter().map(work_area_json).collect::<Vec<_>>(),
         "page_tree": page_tree_json(prj),
@@ -618,12 +621,24 @@ fn set_aspects(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 _ => {}
             }
         }
+        let alike = prj.pages_named_alike();
         prj.structures.aspects = aspects;
         prj.structures.page_aspects.retain(|p| kinds.iter().any(|k| k.key == p.key) || structure::page_aspect(&p.key).is_none_or(|k| k.key != p.key));
         for kind in kinds {
             prj.structures.page_aspect_mut(kind.key);
         }
-        Ok(json!({ "aspects": prj.structures.aspect_keys() }))
+        if let Some(keys) = a.str("describing") {
+            let keys = crate::builtin::common::words(keys);
+            let used = prj.structures.aspect_keys();
+            if let Some(unknown) = keys.iter().find(|k| !used.contains(k)) {
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The pages do not use the aspect {}", unknown)));
+            }
+            prj.structures.describing = used.iter().filter(|u| keys.contains(u)).map(|u| u.to_string()).collect();
+        }
+        let used = prj.structures.aspect_keys();
+        prj.structures.describing.retain(|k| used.iter().any(|u| u == k));
+        prj.refuse_named_alike(&alike)?;
+        Ok(json!({ "aspects": prj.structures.aspect_keys(), "describing": prj.structures.describing }))
     })
 }
 

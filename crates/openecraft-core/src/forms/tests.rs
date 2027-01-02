@@ -987,3 +987,23 @@ fn placeholder_names_are_those_a_text_is_filled_with() {
     assert_eq!(placeholder_names("{open"), Vec::<&str>::new());
     assert_eq!(placeholder_names("{{{sheet}}}"), ["sheet"]);
 }
+
+/// Roadmap F03.1: the placeholders and references of a page leave out an aspect that only describes it.
+#[test]
+fn page_placeholders_leave_out_describing_aspects() {
+    let mut prj = Project::new_default();
+    while prj.pages.len() < 3 {
+        let at = prj.pages.len();
+        crate::ops::add_page(&mut prj, PageKind::Schematic, at);
+    }
+    for (i, pg) in prj.pages.iter_mut().enumerate() {
+        (pg.function, pg.location, pg.name) = ("A1".into(), format!("CAB{i}"), (i + 1).to_string());
+    }
+    let read = |prj: &Project| ["page", "page.designation", "page.previous", "page.next", "page.location"].map(|name| placeholder(prj, 1, name).unwrap());
+    let reference = |prj: &Project| crate::properties::position_from(prj, 2, crate::geom::p(0.0, 0.0), 1);
+    assert_eq!(read(&prj), ["=A1+CAB1/2", "=A1+CAB1", "=A1+CAB0/1", "=A1+CAB2/3", "CAB1"]);
+    assert!(reference(&prj).starts_with("=A1+CAB2/3"), "{}", reference(&prj));
+    prj.structures.describing = vec!["location".into()];
+    assert_eq!(read(&prj), ["=A1/2", "=A1", "=A1/1", "=A1/3", "CAB1"]);
+    assert!(reference(&prj).starts_with("/3"), "the same designation: {}", reference(&prj));
+}

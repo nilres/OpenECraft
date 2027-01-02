@@ -61,7 +61,12 @@ Langlöchern mit ihren Größen, bemaßt vom Anfang der Schiene und von ihrer un
 die gebogene Form mit der Außenlänge jedes Abschnitts und die Biegungen mit Winkel, Richtung (nach oben oder unten, hochkant
 zur oberen oder unteren Kante), Radius und Lage in der Reihenfolge, in der sie gebogen
 werden; ein Auswertungsformular ohne *graphic* zeigt stattdessen die Liste. Die Seite
-steht wie jede Auswertungsseite im PDF- und DXF-Export.
+steht wie jede Auswertungsseite im PDF- und DXF-Export. Für die Werkstatt, die die Schienen
+schneidet und biegt, schreibt der Export `copper_bar_dxf` die Abwicklung einer Schiene im
+Maßstab 1:1 (`bar`: ihr Name oder ihre ID) und `copper_bar_dxf_zip` die aller Schienen oder
+die eines Gehäuses (`enclosure`). Umriss, Bohrungen und Langlöcher liegen auf den Ebenen, die
+`nc_dxf_settings` der Kontur, den Bohrungen und den Ausschnitten der Bleche gibt (`{face}` ist
+`BAR`), die Biegelinien auf der Ebene `BEND` mit Nummer, Winkel und Innenradius.
 
 Kabel, das als Meterware verkauft wird, braucht für seine Materialmenge eine positive
 Länge. Eine fehlende
@@ -301,12 +306,12 @@ Definition – die Betriebsmittel (weitere Arten von Objekten folgen), die ein F
 gruppiert: nach der Struktur (`structure`), ein Betriebsmittel auch unter seinen weiteren Kennzeichen, nach dem Typ
 (`type`) oder nach dem Wert eines Formats wie `{"format": "device.location"}`. Ohne Ebenen ist die Ansicht eine
 Liste. `leaf` gibt den Titel eines Objekts an, `sorts` die Reihenfolge und `columns` weitere Texte, alle als
-Formate; jede der `inputs` ist ein Text, der die Objekte behält, die ihn enthalten. Dreizehn Ansichten sind
+Formate; jede der `inputs` ist ein Text, der die Objekte behält, die ihn enthalten. Vierzehn Ansichten sind
 eingebaut, `devices_by_structure`, `devices_by_type`, `pages`, `pages_by_structure`, `connections` (die Nummerierungseinheiten der Verbindungen,
 Wurzel `wire_unit`, aus der Analyse), `cables`, `messages` (die Meldungen der Prüfung, Wurzel `issue`),
 `comments` (die Kommentare des Reviews, Wurzel `comment`), `plc` (die Kanäle der SPS-Karten, platziert und frei,
 Wurzel `plc_point`), `terminal_strips` (Klemmen und Reserveklemmen, Wurzel `strip_terminal`), `plugs` (Stifte und
-unbenutzte Stifte, Wurzel `plug_contact`), `plug_sides` (die Seiten der Stifte, Wurzel `plug_side`) und `unplaced` (was noch kein Symbol hat, Wurzel `unplaced`), und Plugins können weitere mitbringen. `define_view`
+unbenutzte Stifte, Wurzel `plug_contact`), `plug_sides` (die Seiten der Stifte, Wurzel `plug_side`), `unplaced` (was noch kein Symbol hat, Wurzel `unplaced`) und `harness_items` (die Kabelbäume mit ihrem Inhalt, Wurzel `harness_item`), und Plugins können weitere mitbringen. `define_view`
 speichert eine Ansicht im Projekt (eine gleichen Namens wird ersetzt, der Name einer eingebauten Ansicht wird
 abgelehnt), und `delete_view` löscht eine; der Projektordner hält jede in einer eigenen Datei. `list_views` listet
 alle Ansichten auf, und `run_view` zeigt eine Gruppe einer Ansicht, auch einer als JSON angegebenen, ohne sie zu
@@ -330,7 +335,11 @@ vorhandenen; `delete_working_section` löscht einen. Er hält keine Liste seiner
 Verwendung ausgewertet. `list_working_sections` listet sie mit der Anzahl ihrer Objekte, ihren Seiten und den
 Abschnitten, mit denen sie sich überschneiden. Im Editor zeigt *Projektdaten › Berichte › Arbeitsabschnitte* sie mit der
 Anzahl ihrer Objekte und ihren Überschneidungen und legt einen an, ändert oder löscht ihn, jeweils als ein
-Rückgängig-Schritt: *Vorschau* listet die Objekte, die der Filter auswählt, oder nennt, warum er fehlschlägt. Die Exporte von Seiten (PDF, HTML, SVG, Bilder, DXF, DWG, Visio) nehmen einen als
+Rückgängig-Schritt: *Vorschau* listet die Objekte, die der Filter auswählt, oder nennt, warum er fehlschlägt. Die Auswahl neben den Werkzeugen des Bereichs *Seiten* begrenzt dessen Liste auf einen
+Abschnitt, und *Vorherige Seite* und *Nächste Seite* blättern nur zu dessen Seiten; die geöffnete Seite bleibt gelistet. Jedes Projektfenster hat seine eigene Auswahl. Ein
+Filter von Seiten kann nach den darauf platzierten Funktionen fragen: `any(page_functions, definition = "Motor 3-phasig")` (die Namen in der
+Sprache der Oberfläche).
+`list_pages --working_section` listet die Seiten eines Abschnitts. Die Exporte von Seiten (PDF, HTML, SVG, Bilder, DXF, DWG, Visio) nehmen einen als
 `working_section`, auf der Kommandozeile, über MCP, in einem Exportprofil und im Fenster von *Datei › Export*: sie
 schreiben die Seiten des Abschnitts oder die, auf denen seine Betriebsmittel oder Kabel gezeichnet sind. Ein in
 diesem Fenster gewählter Abschnitt leert die Seite einer DXF- oder DWG-Zeichnung; eine danach eingegebene Seite wird nur

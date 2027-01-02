@@ -18,6 +18,8 @@ pub struct Parked {
     pub compare_ui: super::compare_ui::CompareUi,
     /// The translations being worked out or shown belong to the project.
     pub languages_ui: super::languages_ui::LanguagesUi,
+    /// Each window lists the pages of a working section of its own.
+    pub page_filter: super::page_filter_ui::PageFilter,
     /// So do the machine being edited and the sheets planned in the Machining pane.
     pub machining_ui: super::machining_ui::MachiningUi,
 }
