@@ -683,8 +683,10 @@ pub fn adopt_plans(prj: &mut Project, pages: Option<&[u64]>) -> usize {
         let on = prj.pages[first].wires.iter().filter(|w| wires.contains(&(first, w.id)) && !w.a.same(w.b)).max_by(|a, b| a.a.dist(a.b).total_cmp(&b.a.dist(b.b)).then(b.id.cmp(&a.id)));
         let Some((line, pos)) = on.map(|w| (w.id, w.at_share(0.5))) else { continue };
         let Some(at) = prj.pages[pi].conn_defs.iter().position(|c| c.id == id) else { continue };
-        let plan = prj.pages[pi].conn_defs.remove(at);
-        prj.pages[first].conn_defs.push(ConnDef { from: None, to: None, line, pos, t: 0.5, ..plan });
+        let mut plan = ConnDef { from: None, to: None, line, pos, t: 0.5, ..prj.pages[pi].conn_defs.remove(at) };
+        // A plan that names no cable leaves the wire its core.
+        adopt_core(prj, &open, first, &mut plan);
+        prj.pages[first].conn_defs.push(plan);
         let mut cores = Vec::new();
         give(prj, &open, first, id, &mut cores);
         crate::line::assign(prj, &cores);
@@ -754,6 +756,11 @@ pub fn place(prj: &mut Project, open: &Netlist, id: u64, page: usize, line: u64,
         adopt_core(prj, open, page, &mut cd);
     }
     if planned.is_some() {
+        // Its core goes with it: the plan is gone after this.
+        if !given.cable.is_empty() {
+            cd.set_cable(given.cable.clone());
+            cd.core.clone_from(&given.core);
+        }
         cd.length = given.length;
         cd.fixed = !cd.number.is_empty();
     }
