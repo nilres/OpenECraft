@@ -2083,7 +2083,6 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} nie jest elementem biblioteki różniącym się od biblioteki głównej (nazwy mają postać <kind>:<key>, jak wypisuje je przebieg próbny)
 {} is no pair from>to of representation types	{} nie jest parą z>do rodzajów przedstawienia
 {} is not a connection point (TAG:PIN)	{} nie jest punktem połączenia (OZNACZENIE:PIN)
-{} is not a language of the project	{} nie jest językiem projektu
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} nie jest kodem komunikatu wyświetlanym przez check (np. wires.3f9a1c)
 {} is not a message fingerprint as shown by check (code:hash:item)	{} nie jest odciskiem komunikatu wyświetlanym przez check (code:hash:item)
 {} is not in that section	{} nie należy do tej sekcji

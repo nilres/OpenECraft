@@ -1869,7 +1869,9 @@ Project property of the property database (by key)	Свойство проект
 Project revision	Ревизия проекта
 Project symbols	Символы проекта
 Proof test interval	Интервал контрольных испытаний
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Свойства устройства на его странице по порядку, через ;, по имени или ключу свойства, каждое со своим именем после =, напр. device.description=Назначение (по умолчанию: заданные у устройства)
 Properties of an IFC file (.ifc)	Свойства файла IFC (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Свойства каждого изделия на странице устройства (как device_properties), напр. part.manufacturer; part.price (по умолчанию: технические данные, без цен и поставщиков)
 Prospective short-circuit current	Ожидаемый ток короткого замыкания
 Protection against electric shock: the measures and their components	Защита от поражения электрическим током: меры и их элементы
 Protection class	Класс защиты
@@ -2117,6 +2119,7 @@ Search direction of tag adoption	Направление поиска при пе
 Second	Секунда
 Second end only	Только второй конец
 Secondary voltage	Вторичное напряжение
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Разделы страниц устройств по порядку, через запятую: properties, parts, placements (по умолчанию: все)
 Segment definitions	Определения сегментов
 Segregation: {} run together with power conductors over {} mm	Разделение: {} проходят вместе с силовыми проводниками на протяжении {} мм
 Selective up to (A)	Селективен до (A)
@@ -2465,6 +2468,7 @@ The corner radius is at most half the short side: {} mm	Радиус угла н
 The corners of the plot boundary must be numbers	Углы границы участка должны быть числами
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Дневной свет участка задан на момент времени, а у его опорной точки нет широты и долготы: солнце нельзя разместить
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Демонстрационный проект: входы и выходы ПЛК, компоновка шкафа с рейками, кабель-каналами и устройствами на двери, жгут двери и кабель двигателя.
+The device pages have the property {} twice	Страницы устройств содержат свойство {} дважды
 The drawing has more than one symbol (block OEC_SYMBOL)	В чертеже более одного символа (блок OEC_SYMBOL)
 The drawing has more than {} MB	Чертёж больше {} МБ
 The drawing has more than {} points	Чертёж содержит более {} точек
@@ -2695,6 +2699,7 @@ This project is not a subproject	Этот проект не является п�
 This quantity is counted by the program: change what it counts	Это количество считает программа: измените то, что она считает
 Thousand circular mils	Тысяча круговых милов
 Threads	Резьбы
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Три ссылки на каждом символе: слева к следующему месту его устройства, справа к предыдущему, в середине к главной функции, от неё к странице устройства (с device_pages)
 Through hole	Сквозное отверстие
 Through hole with nut	Сквозное отверстие с гайкой
 Through-beam receiver, 3-wire	Приёмник оптического датчика на просвет, 3-проводный
@@ -2821,6 +2826,7 @@ Unknown placeholder {} in the text of a wire, use {}	Неизвестный за
 Unknown placeholder {} in the text of the bookmarks	Неизвестный заполнитель {} в тексте закладок
 Unknown revision	Неизвестная ревизия
 Unknown scope {}, use all or new	Неизвестный объём {}, используйте all или new
+Unknown section of the device pages: {}, use properties, parts or placements	Неизвестный раздел страниц устройств: {}, используйте properties, parts или placements
 Unknown separator {}, use semicolon, comma or tab	Неизвестный разделитель {}, используйте semicolon, comma или tab
 Unknown settings level: {}	Неизвестный уровень настроек: {}
 Unknown source {}, use panel, harness or all	Неизвестный источник {}, используйте panel, harness или all

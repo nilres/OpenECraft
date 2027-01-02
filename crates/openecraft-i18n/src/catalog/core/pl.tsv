@@ -1154,6 +1154,7 @@ Labeling scheme {} comes from standard {}, further down the list than {}	Schemat
 Labeling schemes	Schematy oznaczania
 Lamp voltage	Napięcie lampki
 Languages and dictionary	Języki i słownik
+Languages of the project in the file, in this order, e.g. de, en: all pages once per language, each language with its bookmarks (default: the language of the export)	Języki projektu w pliku, w tej kolejności, np. de, en: wszystkie strony raz na język, każdy język ze swoimi zakładkami (domyślnie: język eksportu)
 Larger than 20 MB	Większy niż 20 MB
 Last column of the page	Ostatnia kolumna strony
 Last edited by	Ostatnio edytowane przez
@@ -1885,7 +1886,9 @@ Project property of the property database (by key)	Właściwość projektu z baz
 Project revision	Rewizja projektu
 Project symbols	Symbole projektu
 Proof test interval	Interwał testów okresowych
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Właściwości urządzenia na jego stronie w kolejności, rozdzielone ;, według nazwy lub klucza właściwości, każda z własną nazwą po =, np. device.description=Cel (domyślnie: ustawione przy urządzeniu)
 Properties of an IFC file (.ifc)	Właściwości pliku IFC (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Właściwości każdego artykułu na stronie urządzenia (jak device_properties), np. part.manufacturer; part.price (domyślnie: dane techniczne, bez cen i dostawców)
 Prospective short-circuit current	Spodziewany prąd zwarciowy
 Protection against electric shock: the measures and their components	Ochrona przed porażeniem prądem elektrycznym: środki i ich elementy
 Protection class	Klasa ochronności
@@ -2133,6 +2136,7 @@ Search direction of tag adoption	Kierunek wyszukiwania przy przejmowaniu oznacze
 Second	Sekunda
 Second end only	Tylko drugi koniec
 Secondary voltage	Napięcie wtórne
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Sekcje stron urządzeń w kolejności, rozdzielone przecinkami: properties, parts, placements (domyślnie: wszystkie)
 Segment definitions	Definicje segmentów
 Segregation: {} run together with power conductors over {} mm	Separacja: {} biegną razem z przewodami mocy na odcinku {} mm
 Selective up to (A)	Selektywny do (A)
@@ -2487,6 +2491,7 @@ The corner radius is at most half the short side: {} mm	Promień narożnika to n
 The corners of the plot boundary must be numbers	Narożniki granicy działki muszą być liczbami
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Światło dzienne działki jest ustawione na moment, a jej punkt odniesienia nie ma szerokości ani długości geograficznej: nie można umieścić słońca
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Projekt demonstracyjny: wejścia i wyjścia PLC, rozmieszczenie w obudowie z szynami, korytkami i urządzeniami na drzwiach, wiązka drzwiowa i kabel silnika.
+The device pages have the property {} twice	Strony urządzeń zawierają właściwość {} dwa razy
 The drawing has more than one symbol (block OEC_SYMBOL)	Rysunek ma więcej niż jeden symbol (blok OEC_SYMBOL)
 The drawing has more than {} MB	Rysunek ma więcej niż {} MB
 The drawing has more than {} points	Rysunek ma więcej niż {} punktów
@@ -2718,6 +2723,7 @@ This quantity is counted by the program: change what it counts	Tę ilość liczy
 Thousand circular mils	Tysiąc circular mil
 Thread	Gwint
 Threads	Gwinty
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Trzy łącza na każdym symbolu: z lewej do następnego miejsca jego urządzenia, z prawej do poprzedniego, pośrodku do funkcji głównej, stamtąd do strony urządzenia (z device_pages)
 Through hole	Otwór przelotowy
 Through hole with nut	Otwór przelotowy z nakrętką
 Through-beam receiver, 3-wire	Odbiornik bariery jednodrożnej, 3-przewodowy
@@ -2844,6 +2850,7 @@ Unknown placeholder {} in the text of a wire, use {}	Nieznany symbol zastępczy 
 Unknown placeholder {} in the text of the bookmarks	Nieznany symbol zastępczy {} w tekście zakładek
 Unknown revision	Nieznana rewizja
 Unknown scope {}, use all or new	Nieznany zakres {}, użyj all lub new
+Unknown section of the device pages: {}, use properties, parts or placements	Nieznana sekcja stron urządzeń: {}, użyj properties, parts lub placements
 Unknown separator {}, use semicolon, comma or tab	Nieznany separator {}, użyj semicolon, comma lub tab
 Unknown settings level: {}	Nieznany poziom ustawień: {}
 Unknown source {}, use panel, harness or all	Nieznane źródło {}, użyj panel, harness lub all

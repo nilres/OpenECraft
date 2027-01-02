@@ -1870,7 +1870,9 @@ Project property of the property database (by key)	Proprietate de proiect din ba
 Project revision	Revizia proiectului
 Project symbols	Simbolurile proiectului
 Proof test interval	Interval de testare periodică
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Proprietățile unui aparat pe pagina sa în ordinea lor, separate prin ;, după nume sau cheia proprietății, fiecare cu nume propriu după =, de ex. device.description=Scop (implicit: cele setate la aparat)
 Properties of an IFC file (.ifc)	Proprietățile unui fișier IFC (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Proprietățile fiecărui articol pe pagina unui aparat (ca device_properties), de ex. part.manufacturer; part.price (implicit: datele tehnice, fără prețuri și furnizori)
 Prospective short-circuit current	Curent de scurtcircuit prezumat
 Protection against electric shock: the measures and their components	Protecție împotriva șocului electric: măsurile și componentele lor
 Protection class	Clasă de protecție
@@ -2118,6 +2120,7 @@ Search direction of tag adoption	Direcția de căutare pentru preluarea etichete
 Second	Secundă
 Second end only	Doar al doilea capăt
 Secondary voltage	Tensiune secundară
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Secțiunile paginilor aparatelor în ordinea lor, separate prin virgule: properties, parts, placements (implicit: toate)
 Segment definitions	Definiții de segment
 Segregation: {} run together with power conductors over {} mm	Separare: {} trec împreună cu conductoare de putere pe {} mm
 Selective up to (A)	Selectiv până la (A)
@@ -2466,6 +2469,7 @@ The corner radius is at most half the short side: {} mm	Raza de colț este cel m
 The corners of the plot boundary must be numbers	Colțurile limitei terenului trebuie să fie numere
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Lumina naturală a terenului este setată la un moment dat, iar punctul său de referință nu are latitudine și longitudine: soarele nu poate fi poziționat
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Proiectul demonstrativ: intrări și ieșiri PLC, amplasarea în dulap cu șine, canale de cablu și aparate pe ușă, fasciculul ușii și cablul motorului.
+The device pages have the property {} twice	Paginile aparatelor au proprietatea {} de două ori
 The drawing has more than one symbol (block OEC_SYMBOL)	Desenul are mai mult de un simbol (blocul OEC_SYMBOL)
 The drawing has more than {} MB	Desenul are mai mult de {} MB
 The drawing has more than {} points	Desenul are mai mult de {} puncte
@@ -2696,6 +2700,7 @@ This project is not a subproject	Acest proiect nu este un subproiect
 This quantity is counted by the program: change what it counts	Această cantitate este numărată de program: modificați ceea ce numără
 Thousand circular mils	O mie de circular mil
 Threads	Filete
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Trei legături pe fiecare simbol: în stânga la următorul loc al dispozitivului său, în dreapta la cel anterior, la mijloc la funcția principală, de acolo la pagina dispozitivului (cu device_pages)
 Through hole	Gaură de trecere
 Through hole with nut	Gaură de trecere cu piuliță
 Through-beam receiver, 3-wire	Receptor barieră unidirecțională, 3 fire
@@ -2822,6 +2827,7 @@ Unknown placeholder {} in the text of a wire, use {}	Substituent necunoscut {} �
 Unknown placeholder {} in the text of the bookmarks	Substituent necunoscut {} în textul marcajelor
 Unknown revision	Revizie necunoscută
 Unknown scope {}, use all or new	Domeniu necunoscut {}, folosiți all sau new
+Unknown section of the device pages: {}, use properties, parts or placements	Secțiune necunoscută a paginilor aparatelor: {}, folosiți properties, parts sau placements
 Unknown separator {}, use semicolon, comma or tab	Separator necunoscut {}, folosiți semicolon, comma sau tab
 Unknown settings level: {}	Nivel de setări necunoscut: {}
 Unknown source {}, use panel, harness or all	Sursă necunoscută {}, folosiți panel, harness sau all

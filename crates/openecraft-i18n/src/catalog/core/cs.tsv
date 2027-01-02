@@ -1144,6 +1144,7 @@ Labeling scheme {} comes from standard {}, further down the list than {}	Schéma
 Labeling schemes	Schémata popisů
 Lamp voltage	Napětí žárovky
 Languages and dictionary	Jazyky a slovník
+Languages of the project in the file, in this order, e.g. de, en: all pages once per language, each language with its bookmarks (default: the language of the export)	Jazyky projektu v souboru, v tomto pořadí, např. de, en: všechny strany jednou pro každý jazyk, každý jazyk se svými záložkami (výchozí: jazyk exportu)
 Larger than 20 MB	Větší než 20 MB
 Last column of the page	Poslední sloupec stránky
 Last edited by	Naposledy upravil
@@ -1871,7 +1872,9 @@ Project property of the property database (by key)	Vlastnost projektu z databáz
 Project revision	Revize projektu
 Project symbols	Symboly projektu
 Proof test interval	Interval kontrolních zkoušek
+Properties of a device on its page in their order, separated by ;, by name or property key, each with a name of its own after =, e.g. device.description=Purpose (default: those set at the device)	Vlastnosti přístroje na jeho stránce v pořadí, oddělené ;, podle názvu nebo klíče vlastnosti, každá s vlastním názvem za =, např. device.description=Účel (výchozí: nastavené u přístroje)
 Properties of an IFC file (.ifc)	Vlastnosti souboru IFC (.ifc)
+Properties of every part on the page of a device (as device_properties), e.g. part.manufacturer; part.price (default: the technical data, without prices and suppliers)	Vlastnosti každého artiklu na stránce přístroje (jako device_properties), např. part.manufacturer; part.price (výchozí: technické údaje, bez cen a dodavatelů)
 Prospective short-circuit current	Předpokládaný zkratový proud
 Protection against electric shock: the measures and their components	Ochrana před úrazem elektrickým proudem: opatření a jejich části
 Protection class	Třída ochrany
@@ -2119,6 +2122,7 @@ Search direction of tag adoption	Směr hledání pro převzetí označení
 Second	Sekunda
 Second end only	Jen druhý konec
 Secondary voltage	Sekundární napětí
+Sections of the pages of the devices in their order, separated by commas: properties, parts, placements (default: all)	Oddíly stránek přístrojů v pořadí, oddělené čárkami: properties, parts, placements (výchozí: všechny)
 Segment definitions	Definice segmentů
 Segregation: {} run together with power conductors over {} mm	Oddělení: {} vede se silovými vodiči v délce {} mm
 Selective up to (A)	Selektivní do (A)
@@ -2467,6 +2471,7 @@ The corner radius is at most half the short side: {} mm	Poloměr rohu je nejvý�
 The corners of the plot boundary must be numbers	Rohy hranice pozemku musí být čísla
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Denní světlo pozemku je nastaveno na okamžik a jeho vztažný bod nemá zeměpisnou šířku a délku: slunce nelze umístit
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Ukázkový projekt: vstupy a výstupy PLC, rozmístění skříně s lištami, kabelovými žlaby a přístroji ve dveřích, svazek dveří a kabel motoru.
+The device pages have the property {} twice	Stránky přístrojů mají vlastnost {} dvakrát
 The drawing has more than one symbol (block OEC_SYMBOL)	Výkres má více než jeden symbol (blok OEC_SYMBOL)
 The drawing has more than {} MB	Výkres má více než {} MB
 The drawing has more than {} points	Výkres má více než {} bodů
@@ -2697,6 +2702,7 @@ This project is not a subproject	Tento projekt není podprojekt
 This quantity is counted by the program: change what it counts	Toto množství počítá program: změňte to, co počítá
 Thousand circular mils	Tisíc kruhových milů
 Threads	Závity
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	Tři odkazy na každém symbolu: vlevo na další místo jeho přístroje, vpravo na předchozí, uprostřed na hlavní funkci, odtud na stránku přístroje (s device_pages)
 Through hole	Průchozí otvor
 Through hole with nut	Průchozí otvor s maticí
 Through-beam receiver, 3-wire	Přijímač jednocestné závory, 3vodičový
@@ -2823,6 +2829,7 @@ Unknown placeholder {} in the text of a wire, use {}	Neznámý zástupný symbol
 Unknown placeholder {} in the text of the bookmarks	Neznámý zástupný symbol {} v textu záložek
 Unknown revision	Neznámá revize
 Unknown scope {}, use all or new	Neznámý rozsah {}, použijte all nebo new
+Unknown section of the device pages: {}, use properties, parts or placements	Neznámý oddíl stránek přístrojů: {}, použijte properties, parts nebo placements
 Unknown separator {}, use semicolon, comma or tab	Neznámý oddělovač {}, použijte semicolon, comma nebo tab
 Unknown settings level: {}	Neznámá úroveň nastavení: {}
 Unknown source {}, use panel, harness or all	Neznámý zdroj {}, použijte panel, harness nebo all
