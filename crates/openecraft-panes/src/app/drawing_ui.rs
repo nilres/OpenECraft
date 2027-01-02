@@ -1199,6 +1199,79 @@ fn wire_data(ui: &egui::Ui, session: &Session, wire: u64) -> potentials::WireDat
     found
 }
 
+/// How the net of the wire `wire` is wired, for a net of three or more connection points: their order to change, one after
+/// the other or all from the first. Gives the arguments of `set_wiring_order`.
+pub fn wiring_order(ui: &mut egui::Ui, session: &Session, wire: u64) -> Option<serde_json::Value> {
+    use openecraft_core::netlist::order;
+    let (prj, an) = (&session.prj, &session.analysis);
+    let net = an.open.net_of_wire(wire)?;
+    // Long nets of potentials are not ordered by hand.
+    if net.fluid || !(3..=60).contains(&net.pins.len()) || order::joined(prj, net).len() < 3 {
+        return None;
+    }
+    let mut out = None;
+    egui::CollapsingHeader::new(tr("Wiring order")).id_salt("wiring_order").show(ui, |ui| {
+        let index = openecraft_core::model::connection::Index::new(prj, net.wires.iter().map(|w| w.0));
+        let own = order::point_of(prj, &index, net).is_some();
+        if order::drawn(prj, &an.open, net) {
+            ui.weak(tr("The targets of the net are drawn: its connection symbols say how it is wired"));
+            if own && ui.button(tr("As drawn")).clicked() {
+                out = Some(serde_json::json!({ "wire": wire }));
+            }
+            return;
+        }
+        let (mut points, star) = order::current(prj, &an.connections, net);
+        let mut now = star;
+        ui.horizontal(|ui| {
+            ui.selectable_value(&mut now, false, tr("One after the other"));
+            ui.selectable_value(&mut now, true, tr("All from the first"));
+        });
+        let mut moved = None;
+        for (i, p) in points.iter().enumerate() {
+            ui.horizontal(|ui| {
+                if ui.add_enabled_ui(i > 0, |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.clicked() {
+                    moved = Some((i, i - 1));
+                }
+                if ui.add_enabled_ui(i + 1 < points.len(), |ui| icons::button(ui, Icon::ChevronDown, tr("Move down"))).inner.clicked() {
+                    moved = Some((i, i + 1));
+                }
+                ui.label(RichText::new(pin_designation(prj, *p)).monospace());
+            });
+        }
+        let reset = own && ui.button(tr("As drawn")).on_hover_text(tr("The net is wired as the drawing and its connection symbols say again")).clicked();
+        let said = egui::Id::unique("shortest_wiring");
+        if ui.button(tr("Shortest in the panel layout")).on_hover_text(tr("One after the other, with the shortest wires between the devices as they are placed")).clicked() {
+            let found = openecraft_core::panel::shorten::shorter(prj, &an.open, &an.connections, Some(&[wire]));
+            let text = match (found.shorter.first(), found.left.first()) {
+                (Some(s), _) => {
+                    let keys: Vec<String> = s.points.iter().map(|p| format!("{}:{}", prj.pages[p.page].symbols[p.sym].id, p.pin)).collect();
+                    out = Some(serde_json::json!({ "wire": wire, "points": keys, "star": false }));
+                    tr_fmt!("{} mm less wire", (s.before - s.after).round())
+                }
+                (None, Some((_, why))) => tr_fmt!("Not ordered: {}", tr(why)),
+                (None, None) => tr("There is no order with shorter wires").to_string(),
+            };
+            ui.data_mut(|d| d.insert_temp(said, (wire, text)));
+        }
+        if let Some((_, text)) = ui.data(|d| d.get_temp::<(u64, String)>(said)).filter(|t| t.0 == wire) {
+            ui.weak(text);
+        }
+        if !own {
+            ui.weak(tr("As drawn; a change is kept at a connection definition point on the net."));
+        }
+        if let Some((from, to)) = moved {
+            points.swap(from, to);
+        }
+        if reset {
+            out = Some(serde_json::json!({ "wire": wire }));
+        } else if moved.is_some() || now != star {
+            let keys: Vec<String> = points.iter().map(|p| format!("{}:{}", prj.pages[p.page].symbols[p.sym].id, p.pin)).collect();
+            out = Some(serde_json::json!({ "wire": wire, "points": keys, "star": now }));
+        }
+    });
+    out
+}
+
 impl PropertiesState<'_> {
     /// Runs the steps of a frame ([`drawing_steps`]), their messages for the window.
     pub fn drawing_steps(&mut self, steps: Vec<Step>) -> Vec<Done> {
@@ -1608,11 +1681,13 @@ impl PropertiesState<'_> {
             ui.end_row();
         });
         let taken = on_wire.and_then(|w| Some((existing_connection(ui, self.session, w)?, w)));
+        let order = on_wire.and_then(|w| wiring_order(ui, self.session, w));
         let reapply = ui.button(tr("Apply to the connection")).on_hover_text(tr("The wires of the connection take these values again")).clicked();
         let mut steps = Vec::new();
         if let Some((connection, line)) = taken {
             steps.push(Step::UseConnection { connection, page: pi, line, t: before.t });
         }
+        steps.extend(order.map(Step::WiringOrder));
         if !same(&cd, &before) {
             steps.push(Step::OpenConnDef { page: pi, before: Box::new(before), after: Box::new(cd) });
         }

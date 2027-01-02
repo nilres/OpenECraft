@@ -1352,6 +1352,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| unplace_connection(p, a)),
     },
     CtxSpec {
+        name: "set_wiring_order",
+        help: tr_const!("Sets how a net of three or more connection points is wired: one after the other in the order given, or all from the first; it is kept at a connection definition point on the net; targets drawn with connection symbols win, a net with them is refused"),
+        params: &[
+            param("wire", Kind::Int, tr_const!("Id of a wire of the net")),
+            optional("points", Kind::List, tr_const!("Connection points in their order, e.g. [\"-X1:1\", \"-K1:A1\"] (or <symbol id>:<pin index> where several share a designation); those left out follow as drawn (empty: wired as drawn again)")),
+            optional("star", Kind::Bool, tr_const!("Every other connection point is wired to the first one")),
+        ],
+        run: |c, a| c.edit(|p| set_wiring_order(p, a)),
+    },
+    CtxSpec {
         name: "add_t_junction",
         help: tr_const!("Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order"),
         params: &[
@@ -4400,6 +4410,29 @@ fn update_connections(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }
     changed += units.iter().filter(|u| conndef::set_values(prj, &open, u.wires[0].1, &change)).count();
     Ok(json!({ "connections": units.len() + plans.len(), "changed": changed }))
+}
+
+fn set_wiring_order(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    use openecraft_core::netlist::{connections, order, pin_designation, Netlist};
+    let wire = a.int("wire").unwrap_or_default() as u64;
+    let open = Netlist::build(prj, false);
+    let net = open.net_of_wire(wire).cloned().ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire with id {}", wire)))?;
+    let mut points = Vec::new();
+    for v in a.value("points").and_then(Value::as_array).into_iter().flatten() {
+        let name = v.as_str().unwrap_or_default().trim();
+        let key = order::named(prj, &net, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The net has no connection point {}", name)))?;
+        if points.contains(&key) {
+            return Err(tr_fmt!("Connection point {} is given twice", name));
+        }
+        points.push(key);
+    }
+    refuse_locked(prj, net.wires.iter().map(|w| w.0))?;
+    let page = net.wires.iter().find(|w| w.1 == wire).map_or(0, |w| w.0);
+    let id = conndef::set_order(prj, &open, page, wire, points, a.flag("star"))?;
+    let nl = Netlist::build(prj, true);
+    let conns = connections(prj, &nl, &open);
+    let wires: Vec<Value> = conns.iter().filter(|c| c.wires.iter().any(|w| net.wires.contains(w))).map(|c| json!({ "from": pin_designation(prj, c.a), "to": pin_designation(prj, c.b) })).collect();
+    Ok(json!({ "id": id, "wires": wires }))
 }
 
 /// A point on no line for the connection from `from` to `to` (pre-planned, F06.8): it
