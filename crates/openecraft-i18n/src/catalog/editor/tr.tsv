@@ -1200,6 +1200,10 @@ Export library…	Kütüphaneyi dışa aktar…
 Export macros (JSON)…	Makroları dışa aktar (JSON)…
 Export marking (CSV)…	İşaretlemeyi dışa aktar (CSV)…
 Export marking (Excel)…	Etiketlemeyi dışa aktar (Excel)…
+Export profile	Dışa aktarma profili
+Export profile {} deleted	{} dışa aktarma profili silindi
+Export profile {} saved	{} dışa aktarma profili kaydedildi
+Export profile {} saved, without the password	{} dışa aktarma profili parola olmadan kaydedildi
 Export settings…	Ayarları dışa aktar…
 Export symbol table (CSV)…	Sembol tablosunu dışa aktar (CSV)…
 Export the messages as CSV	Mesajları CSV olarak dışa aktar
@@ -1632,6 +1636,7 @@ Keep the values	Değerleri koru
 Keep this route when recalculating, as long as it is still possible	Yeniden hesaplarken, mümkün olduğu sürece bu güzergâhı koru
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Sayfayı yerinde tutar: çapraz referanslar ve gezginlerden atlamalar hedeflerini ikinci bir sayfada açar
 Keeps the rows that do not match the filter	Filtreye uymayan satırları korur
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Ayarları bu adla, bu addaki profilin ayarlarının yerine saklar; parola hiçbir zaman saklanmaz
 Kept changes	Saklanan değişiklikler
 Kept in the settings file of the user and used by every project.	Kullanıcının ayar dosyasında tutulur ve her proje tarafından kullanılır.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Kullanıcının ayar dosyasında tutulur. Bir proje kendi geri alma adımı sayısını belirleyebilir; ad ve son projeler bu bilgisayarın ayarlarıdır.
@@ -3482,6 +3487,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Pano sol tarafıyla seçilen panonun sağ tarafına dayanır; teller aralarında kablo geçişlerinden geçer
 The enclosures bayed with this one beside it, as they stand in the line-up	Bu kabine yan yana eklenmiş kabinler, sırada durdukları gibi
 The endpoint cannot start: {}	Uç nokta başlatılamıyor: {}
+The export profile {} belongs to another export: choose another name	{} dışa aktarma profili başka bir dışa aktarmaya ait: başka bir ad seçin
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Sacın paralel olduğu pano yüzeyi: yeri ve uzaklığı bu yüzey üzerinde ve bu yüzeyden ölçülür
 The faces side by side at one scale again; the places and scales set by hand are lost	Yüzler yeniden tek ölçekte yan yana; elle verilen yerler ve ölçekler kaybolur
 The file could not be imported as parts.	Dosya parça olarak içe aktarılamadı.
@@ -3683,6 +3689,7 @@ The service answered with an error: {}	Hizmet bir hatayla yanıt verdi: {}
 The service cannot be reached: {}	Hizmete ulaşılamıyor: {}
 The service is busy or the limit of the account is reached ({}): {}	Hizmet meşgul veya hesabın sınırına ulaşıldı ({}): {}
 The service refused the key ({}): {}	Hizmet anahtarı reddetti ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Bu pencerenin projede bir adla saklanan ayarları; Dosya › Dışa aktar ve komut satırı dışa aktarmayı bunlarla yapar
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Pencerelerin camındaki kirin bıraktığı gün ışığı payı: temizlenen pencereler için 0,9, temiz cam için 1
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Kumaşın açıklık olan payı: orada ışık düz devam eder, güneş de onunla birlikte
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Yalnızca gün ışığının gerekli aydınlık şiddetine ulaştığı kullanım saatlerinin payı, çalışma düzlemi üzerinde ortalama olarak

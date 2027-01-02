@@ -212,6 +212,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Conductorul de legă
 Bonding conductor {} – {} has no cross-section	Conductorul de legătură echipotențială {} – {} nu are secțiune
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Conductorul de legătură echipotențială {} – {} are {} mm², sunt necesari cel puțin {} mm²
 Bonding {}	Legătură echipotențială {}
+Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Marcaje după arborele paginilor (structure, implicit) sau într-un grup pe tip de pagină (page_type)
 Both ends	Ambele capete
 Bounce time	Timp de vibrație
 Brake (electromagnetic)	Frână (electromagnetică)
@@ -739,6 +740,7 @@ Fail-safe	Cu securitate intrinsecă la defect
 Fan 1-phase	Ventilator monofazat
 Fan 3-phase	Ventilator trifazat
 Fan 3-phase, 6 terminals	Ventilator trifazat, 6 borne
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Vizualizare web rapidă: un cititor arată paginile unui PDF de pe un server web fără a încărca mai întâi tot fișierul
 Feeder 1	Fider 1
 Feeder 2	Fider 2
 Ferrule from	Manșon de capăt de la
@@ -2735,6 +2737,7 @@ Unknown kind of furniture: {}	Tip de mobilier necunoscut: {}
 Unknown letter-code class: {}	Clasă a codului de litere necunoscută: {}
 Unknown mounting point: {}	Punct de montaj necunoscut: {}
 Unknown object: {}	Obiect necunoscut: {}
+Unknown order of the bookmarks: {}	Ordine necunoscută a marcajelor: {}
 Unknown placeholder {} in the file name	Substituent necunoscut {} în numele fișierului
 Unknown revision	Revizie necunoscută
 Unknown settings level: {}	Nivel de setări necunoscut: {}
@@ -2743,6 +2746,7 @@ Unknown tool {}	Sculă necunoscută {}
 Unknown type {}	Tip necunoscut {}
 Unknown use of a room: {}	Utilizare necunoscută a unei încăperi: {}
 Unknown variable {}	Variabilă necunoscută {}
+Unknown zoom {}: keep, page or 10 to 1600 percent	Zoom necunoscut {}: keep, page sau 10 până la 1600 la sută
 Unused connection points	Puncte de conexiune neutilizate
 Upper limit of the setting range	Limita superioară a domeniului de reglaj
 Upstream	Amonte
@@ -2808,6 +2812,7 @@ Wearing part	Piesă de uzură
 Weld stud	Bolț sudat
 Weld studs	Bolțuri sudate
 Wetted material	Material în contact cu mediul
+What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200	Ce arată un link către un loc de pe o pagină: keep (zoomul vizualizatorului, implicit), page (toată pagina) sau un procent din dimensiunea desenului, de ex. 200
 What dirt leaves of the daylight on the glass is above 0 and at most 1	Ce lasă murdăria din lumina naturală pe sticlă este peste 0 și cel mult 1
 What the floor plan sheets draw beside their rooms, such as legends and notes	Ce desenează foile de plan lângă încăperile lor, de exemplu legende și note
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Unde continuă {} conductoare care se termină pe o trimitere: nicio trimitere de pe cealaltă foaie nu indică înapoi
