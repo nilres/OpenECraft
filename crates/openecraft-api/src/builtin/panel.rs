@@ -5,9 +5,10 @@
 use openecraft_core::panel::EnclosureExt;
 use openecraft_core::panel::fastening::FasteningExt;
 use openecraft_core::panel::placement::{AnchorExt, End};
+use openecraft_core::panel::placing::{self, Length, PlaceOptions};
 use openecraft_core::panel::macros::PanelMacroExt;
 use crate::builtin::common::{enclosure_index, int_in, num_in, NO_MAX};
-use crate::params::{optional, param, Args, Kind, Param};
+use crate::params::{optional, optional_values, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::geom::{p, P, R};
@@ -24,6 +25,13 @@ mod similar;
 mod views;
 
 const POINT: &str = tr_const!("Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them");
+const PLACE_HANDLE: Param = optional("handle", Kind::Str, tr_const!("Point of the (first) item that goes to x / y, a handle as mount_panel_item names them; its top left corner by default"));
+const PLACE_OFFSET_X: Param = optional("offset_x", Kind::Num, tr_const!("Moves what is placed from there to the right, in mm"));
+const PLACE_OFFSET_Y: Param = optional("offset_y", Kind::Num, tr_const!("Moves what is placed from there down, in mm"));
+const PLACE_CENTRED: Param = optional("centred", Kind::Bool, tr_const!("In the middle of the free space there, between its neighbours, else on its rail or face: along the rail, the row or its own length, else from left to right"));
+const PLACE_COUNT: Param = optional("count", Kind::Int, tr_const!("How many are placed (1 by default); those that find no room are left out"));
+const PLACE_DIRECTION: Param = optional_values("direction", tr_const!("The way they go: right (default), left, top or bottom"), &["right", "left", "top", "bottom"]);
+const PLACE_GAP: Param = optional("gap", Kind::Num, tr_const!("Free space between two of them in mm (0 by default)"));
 const AXIS: &str = tr_const!("Direction in the enclosure: x (to the right), y (down) or z (towards the door)");
 const DIMENSION: &str = tr_const!("Dimension id");
 const DIMENSION_KIND: &str = tr_const!("horizontal, vertical or aligned (straight between the points, default)");
@@ -127,8 +135,30 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("face",Kind::Str,FACE),
             optional("x",Kind::Num,tr_const!("Left edge on the face in mm")),
             optional("y",Kind::Num,tr_const!("Top edge on the face in mm")),
+            PLACE_HANDLE,
+            PLACE_OFFSET_X,
+            PLACE_OFFSET_Y,
+            PLACE_CENTRED,
         ],
         run:place_cabinet_device,
+    },
+    CtxSpec {
+        name: "place_devices_in_row",
+        help: tr_const!("Puts several devices of the schematic into an enclosure in one go, in the order of tags, each beside the one before it: along the rail the first one lies on, else on the face. What stands in the way is passed over, devices placed before move, and those that find no room stay as they are and are listed in left"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("tags", Kind::List, tr_const!("Device tags")),
+            optional("face", Kind::Str, FACE),
+            optional("x", Kind::Num, tr_const!("Left edge on the face in mm")),
+            optional("y", Kind::Num, tr_const!("Top edge on the face in mm")),
+            optional_values("direction", tr_const!("The way the row goes: right (default), left, top or bottom"), &["right", "left", "top", "bottom"]),
+            optional("gap", Kind::Num, tr_const!("Free space between two devices in mm (0 by default)")),
+            PLACE_HANDLE,
+            PLACE_OFFSET_X,
+            PLACE_OFFSET_Y,
+            PLACE_CENTRED,
+        ],
+        run: place_devices_in_row,
     },
     CtxSpec {
         name: "set_auto_glands",
@@ -252,6 +282,13 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("anchor_x", Kind::Str, ANCHOR),
             optional("anchor_y", Kind::Str, ANCHOR),
             optional("fastening", Kind::Str, tr_const!("auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)")),
+            PLACE_HANDLE,
+            PLACE_OFFSET_X,
+            PLACE_OFFSET_Y,
+            PLACE_CENTRED,
+            PLACE_COUNT,
+            PLACE_DIRECTION,
+            PLACE_GAP,
         ],
         run: place_accessory,
     },
@@ -285,6 +322,13 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("length", Kind::Num, tr_const!("Length in mm")),
             optional("vertical", Kind::Bool, tr_const!("Runs from top to bottom instead of from left to right")),
             optional("face", Kind::Str, FACE),
+            optional_values("adopt_length", tr_const!("drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it"), &["drawn", "free", "neighbour"]),
+            PLACE_OFFSET_X,
+            PLACE_OFFSET_Y,
+            PLACE_CENTRED,
+            PLACE_COUNT,
+            PLACE_DIRECTION,
+            PLACE_GAP,
         ],
         run: place_profile,
     },
@@ -398,6 +442,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("anchor_y", Kind::Str, ANCHOR),
             optional("fastening", Kind::Str, tr_const!("auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)")),
             optional("pattern", Kind::Str, tr_const!("Drilling pattern of the part the item is fitted with (patterns of the item); empty for the part's own")),
+            optional("machining", Kind::Bool, tr_const!("The machine makes its holes and cutouts (false: they are left out of the drilling pattern and the programs)")),
             optional("mounted_on",Kind::Int,tr_const!("Mounting parent item id; 0 detaches without moving the item")),
             optional("rail_mount_override",Kind::Bool,tr_const!("Keep the instance mounting datum instead of refreshing it from its part")),
             optional("rail_vertical",Kind::Bool,tr_const!("Mounting rail runs vertically")),
@@ -838,6 +883,7 @@ pub(super) fn item_json(prj: &Project, it: &PanelItem) -> Value {
         "handle":it.pair.handle,"receiver":it.pair.receiver,
         "uncovered":it.uncovered,
         "closed":it.closed,"preferred":it.preferred,
+        "machining":!it.not_machined,
     });
     if it.kind == ItemKind::Cutout && it.opening.is_cutout() {
         v["shape"] = if it.round { "round" } else { it.cutout.shape.key() }.into();
@@ -1235,15 +1281,19 @@ fn place_accessory(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if !panel::allowed_faces(&pd).contains(&face) {
             return Err(tr_fmt!("{} cannot be mounted on the {}", part, face.title()));
         }
-        let mut it = panel::new_accessory(prj, &part, face, p(a.num("x").unwrap_or(0.0), a.num("y").unwrap_or(0.0)));
+        let mut it = panel::accessory(prj, &part, face, P::default());
+        let at = handle_corner(prj, a, &it)?;
+        (it.x, it.y) = (panel::snap(at.x), panel::snap(at.y));
         it.fastening = fastening_arg(a)?.unwrap_or_default();
         it.anchor = Anchor { x: align_arg(a, "anchor_x")?.unwrap_or_default(), y: align_arg(a, "anchor_y")?.unwrap_or_default() };
         panel::apply_one_anchor(&prj.layout.enclosures[ei], &mut it);
-        // A frame that joins two enclosures goes into the nearest opening made for it.
-        panel::fit::into_opening(prj, ei, &mut it);
-        let id = panel::fit::add_panel(prj, ei, it);
-        let around = openecraft_core::part_macros::place_panel_items(prj, ei, id);
-        Ok(with_macro_items(item_json(prj, prj.layout.enclosures[ei].item(id).unwrap()), &around))
+        let options = place_options(a)?;
+        let items = placing::placed(prj, &prj.layout.enclosures[ei], it, options);
+        let (ids, around) = openecraft_core::part_macros::place_items(prj, ei, items);
+        if options != PlaceOptions::default() {
+            panel::capture_anchors(&mut prj.layout.enclosures[ei], &ids);
+        }
+        Ok(with_macro_items(items_json(prj, ei, &ids), &around))
     })
 }
 
@@ -1357,10 +1407,10 @@ fn place_profile(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let (x, y) = (a.num("x").unwrap_or(0.0), a.num("y").unwrap_or(0.0));
         let (wide, deep) = panel::profile(prj, kind, &number);
         let (w, h) = if bool_arg(a, "vertical") == Some(true) { (wide, length) } else { (length, wide) };
-        let item = PanelItem { id: prj.new_id(), kind, part: number, face, x, y, w, h, d: deep, ..Default::default() };
-        let answer = item_json(prj, &item);
-        prj.layout.enclosures[ei].items.push(item);
-        Ok(answer)
+        let item = PanelItem { kind, part: number, face, x, y, w, h, d: deep, ..Default::default() };
+        let items = placing::placed(prj, &prj.layout.enclosures[ei], item, place_options(a)?);
+        let (ids, _) = openecraft_core::part_macros::place_items(prj, ei, items);
+        Ok(items_json(prj, ei, &ids))
     })
 }
 
@@ -1491,41 +1541,85 @@ fn with_macro_items(mut item: Value, ids: &[u64]) -> Value {
     item
 }
 
+/// The answer for an item placed once or several times: the first one, the others in `further`.
+fn items_json(prj: &Project, ei: usize, ids: &[u64]) -> Value {
+    let mut items = ids.iter().filter_map(|id| prj.layout.enclosures[ei].item(*id)).map(|it| item_json(prj, it));
+    let mut first = items.next().unwrap_or_default();
+    let further: Vec<Value> = items.collect();
+    if !further.is_empty() {
+        first["further"] = further.into();
+    }
+    first
+}
+
+/// The options something is placed by, as the editor has them.
+fn place_options(a: &Args) -> Result<PlaceOptions, String> {
+    Ok(PlaceOptions {
+        to: End::ALL.into_iter().find(|end| a.str("direction") == Some(end.key())).unwrap_or(End::Right),
+        gap: num_in(a, "gap", 0.0, 1000.0)?.unwrap_or(0.0),
+        offset: p(num_in(a, "offset_x", -10000.0, 10000.0)?.unwrap_or(0.0), num_in(a, "offset_y", -10000.0, 10000.0)?.unwrap_or(0.0)),
+        centred: a.flag("centred"),
+        count: int_in(a, "count", 1, placing::MAX_COUNT as i64)?.unwrap_or(1) as usize,
+        length: Length::ALL.into_iter().find(|l| a.str("adopt_length") == Some(l.key())).unwrap_or_default(),
+    })
+}
+
+/// Where the top left corner of the item goes whose `handle` goes to x / y.
+fn handle_corner(prj: &Project, a: &Args, item: &PanelItem) -> Result<P, String> {
+    let at = p(a.num("x").unwrap_or(0.0), a.num("y").unwrap_or(0.0));
+    match a.str("handle") {
+        Some(handle) => placing::corner_at(item, &prj.parts, handle, at).ok_or_else(|| tr_fmt!("Unknown handle: {}", handle)),
+        None => Ok(at),
+    }
+}
+
+/// Refuses a tag no device of the project has.
+fn known_device(prj: &Project, tag: &str) -> Result<(), String> {
+    let known = !tag.is_empty() && (prj.devices.contains_key(tag) || prj.pages.iter().any(|pg| pg.symbols.iter().any(|s| s.tag == tag)));
+    if known { Ok(()) } else { Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown device or part: {}", tag))) }
+}
+
+fn place_devices_in_row(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let e = &prj.layout.enclosures[ei];
+        if e.is_room() {
+            return Err(tr_fmt!("{} is a room: use mount_on_wall", e.name));
+        }
+        let face = face_arg(e, a, "face")?.unwrap_or_default();
+        if !e.faces().contains(&face) {
+            return Err(tr("Open assemblies support only the mounting face").into());
+        }
+        let mut tags: Vec<String> = Vec::new();
+        for tag in a.value("tags").and_then(Value::as_array).into_iter().flatten() {
+            let tag = tag.as_str().unwrap_or_default().trim();
+            known_device(prj, tag)?;
+            if !tags.iter().any(|t| t == tag) {
+                tags.push(tag.to_string());
+            }
+        }
+        let first = panel::device_preview(prj, &prj.layout.enclosures[ei], tags.first().map_or("", String::as_str), P::default(), face);
+        let placed = panel::row::row(prj, ei, &tags, handle_corner(prj, a, &first)?, face, place_options(a)?);
+        let (ids, around) = openecraft_core::part_macros::place_devices(prj, ei, placed.items);
+        let e = &prj.layout.enclosures[ei];
+        let items: Vec<Value> = ids.iter().filter_map(|id| e.item(*id)).map(|it| item_json(prj, it)).collect();
+        Ok(with_macro_items(json!({ "items": items, "left": placed.left }), &around))
+    })
+}
+
 fn place_cabinet_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let ei=enclosure_index(prj,a.req("enclosure"))?;
         if prj.layout.enclosures[ei].is_room() {return Err(tr_fmt!("{} is a room: use mount_on_wall",prj.layout.enclosures[ei].name));}
         let tag=a.req("tag").trim().to_string();
-        let known=prj.devices.contains_key(&tag)||prj.pages.iter().any(|pg|pg.symbols.iter().any(|s|s.tag==tag));
-        if !known {return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown device or part: {}",tag)));}
+        known_device(prj,&tag)?;
         let face=face_arg(&prj.layout.enclosures[ei],a,"face")?.unwrap_or_default();
         if !prj.layout.enclosures[ei].faces().contains(&face) {return Err(tr("Open assemblies support only the mounting face").into());}
-        let old=prj.layout.find_device(&tag).map(|(e,it)|(e,it.clone()));
-        let at=openecraft_core::geom::p(a.num("x").unwrap_or(0.),a.num("y").unwrap_or(0.));
-        let id=panel::place_device_on(prj,ei,&tag,at,face).ok_or_else(||crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure {}",a.req("enclosure"))))?;
-        let moved=old.is_some();
-        if let Some((oe,was))=old {
-            let was_id=was.id;
-            if oe!=ei {panel::dimensions::release(&mut prj.layout.enclosures[oe],&prj.parts,&[was_id]);}
-            prj.layout.enclosures[oe].items.retain(|i|i.id!=was.id);
-            if oe==ei {
-                let e=&mut prj.layout.enclosures[ei];
-                panel::constraints::replace_item(e,was.id,id);
-                // On the same face what is mounted on it goes along, as when it is dragged.
-                for it in &mut e.items {
-                    if it.id==id {it.group=was.group;}
-                    if it.mounted_on==was.id && was.face==face {it.mounted_on=id;}
-                }
-                let mut before=e.items.clone();
-                if let Some(it)=before.iter_mut().find(|it|it.id==id) {*it=PanelItem {id,..was};}
-                panel::carry_mounts(e,&before,&[id]);
-            }
-            // What stays behind is on nothing now.
-            panel::remove_items(&mut prj.layout.enclosures[oe],&[was_id]);
-        }
-        let around=if !moved {openecraft_core::part_macros::place_panel_items(prj,ei,id)} else {Vec::new()};
-        let it=prj.layout.enclosures[ei].item(id).ok_or_else(||crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure {}",a.req("enclosure"))))?;
-        Ok(with_macro_items(item_json(prj,it),&around))
+        let e = &prj.layout.enclosures[ei];
+        let at = handle_corner(prj, a, &panel::device_preview(prj, e, &tag, P::default(), face))?;
+        let items = placing::placed(prj, e, panel::device_preview(prj, e, &tag, at, face), place_options(a)?);
+        let (ids, around) = openecraft_core::part_macros::place_devices(prj, ei, items);
+        Ok(with_macro_items(items_json(prj, ei, &ids), &around))
     })
 }
 
@@ -1610,6 +1704,9 @@ fn changed_item(prj: &mut Project, a: &Args, ei: usize) -> Result<Value, String>
     }
     it.closed = closed.unwrap_or(it.closed);
     it.preferred = preferred.unwrap_or(it.preferred);
+    if let Some(machining) = bool_arg(a, "machining") {
+        it.not_machined = !machining;
+    }
     if let Some(parent)=a.int("mounted_on") {
         if parent<0 || !panel::can_mount(e,id,parent as u64) {return Err(tr("Invalid mounting parent").into());}
         it.mounted_on=parent as u64;

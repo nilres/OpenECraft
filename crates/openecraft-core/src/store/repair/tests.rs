@@ -255,11 +255,13 @@ fn a_folder_without_a_sound_backup_of_its_own_is_refused_and_stays() {
     plant.write(&plant.page_file(0), DAMAGED);
     let backup = plant.read(BACKUP);
     let before = plant.fs.files();
-    // Damaged: cut off, and with a byte of a file changed (the checksum of the archive).
+    // Damaged: cut off, and with a byte of the first file changed (the checksum of the archive). Its content comes after
+    // its header of 30 bytes, its name and its extra field: a byte of a header need not be noticed.
     plant.write(BACKUP, &backup[..backup.len() / 2]);
     assert!(plant.plan().unwrap_err().contains("is damaged itself"));
     let mut flipped = backup.clone();
-    flipped[backup.len() / 3] ^= 0x55;
+    let length = |at: usize| usize::from(u16::from_le_bytes([backup[at], backup[at + 1]]));
+    flipped[30 + length(26) + length(28)] ^= 0x55;
     plant.write(BACKUP, &flipped);
     assert!(plant.plan().unwrap_err().contains("is damaged itself"));
     // Of another project.

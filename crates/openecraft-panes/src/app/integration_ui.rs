@@ -472,7 +472,7 @@ fn linked(prj: &Project, ui: &mut egui::Ui) {
             ui.label(RichText::new(tr("Documents")).strong());
             let project = (prj.info.name.clone(), &i.project);
             // Pages in project order, then the links of older files that belong to no page.
-            let pages = prj.pages.iter().zip(i.links_of_pages(&prj.pages)).filter_map(|(p, d)| d.map(|d| (openecraft_core::structure::page_full_name(p), d)));
+            let pages = prj.pages.iter().zip(i.links_of_pages(&prj.pages)).filter_map(|(p, d)| d.map(|d| (prj.page_full_name(p), d)));
             let unplaced = i.unplaced_links(&prj.pages).into_iter().map(|(k, v, why)| {
                 let name = match why {
                     integration::Unplaced::NoPage => tr_fmt!("{} (no page)", k),

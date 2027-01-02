@@ -193,7 +193,11 @@ impl App {
             self.named_step(ctx, "move_cable_core", super::plugins_ui::move_args(serde_json::json!({ "cable": cable, "core": core }), before));
         }
         if let Some((name, args)) = out.command {
-            self.named_step(ctx, name, args);
+            let answer = self.named_step(ctx, name, args);
+            if let Some(answer) = answer.filter(|_| name == "reassign_cores") {
+                let text = openecraft_panes::app::cables_pane::reassigned(&self.session.prj, &self.session.analysis.connections, &answer);
+                self.notify(ctx, text);
+            }
         }
         if let Some((pg, id)) = out.jump {
             self.goto(pg, id);

@@ -126,7 +126,7 @@ pub fn draw(d: &mut dyn Draw, prj: &Project, sheet: &Sheet, at: P) {
     d.text(p(right, y + TITLE - TEXT), &prj.info.name, TEXT, Anchor::Right, VAnchor::Top, Ink::Text);
     y += TITLE * 1.4;
     if let Some(description) = room_description(prj, sheet.room).filter(|t| !t.is_empty()) {
-        d.text(p(left, y), description, TEXT, Anchor::Left, VAnchor::Top, Ink::Text);
+        d.text(p(left, y), &prj.languages.one_line(&|lang| prj.languages.translate(description, lang)), TEXT, Anchor::Left, VAnchor::Top, Ink::Text);
         y += ROW;
     }
     d.line(p(left, y), p(right, y), THIN * 2.0, Ink::Line, false);
