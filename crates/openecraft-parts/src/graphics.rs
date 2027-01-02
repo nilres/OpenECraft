@@ -48,7 +48,7 @@ impl Prim2d {
     }
 
     /// Moves its points by `f`, a map that keeps the directions of the axes or swaps them.
-    fn map_points(&mut self, f: impl Fn([f32; 2]) -> [f32; 2]) {
+    pub fn map_points(&mut self, f: impl Fn([f32; 2]) -> [f32; 2]) {
         match self {
             Prim2d::Line { a, b } => (*a, *b) = (f(*a), f(*b)),
             Prim2d::Rect { min, max, .. } => {
@@ -562,10 +562,10 @@ fn attributes(tag: &str) -> HashMap<String, String> {
     map
 }
 
-fn numbers(s: &str) -> Vec<f32> {
+fn numbers<T: std::str::FromStr>(s: &str) -> Vec<T> {
     let mut out = Vec::new();
     let mut cur = String::new();
-    let flush = |cur: &mut String, out: &mut Vec<f32>| {
+    let flush = |cur: &mut String, out: &mut Vec<T>| {
         if let Ok(v) = cur.parse() {
             out.push(v);
         }
@@ -611,7 +611,7 @@ fn length_mm(s: &str) -> Option<(f32, bool)> {
 const CURVE_STEPS: usize = 8;
 
 /// The numbers of an arc command; its flags may stand without a separator (`a1 1 0 01.5.5`).
-fn arc_numbers(s: &str) -> Vec<f32> {
+fn arc_numbers(s: &str) -> Vec<f64> {
     let mut out = Vec::new();
     let mut rest = s;
     loop {
@@ -641,7 +641,7 @@ fn arc_numbers(s: &str) -> Vec<f32> {
 }
 
 /// The points of an arc of a path behind its start `from`, by its `rx ry turn large sweep` and its end.
-fn arc_points(from: [f32; 2], arc: &[f32], end: [f32; 2]) -> Vec<[f32; 2]> {
+fn arc_points(from: [f64; 2], arc: &[f64], end: [f64; 2], step: f64) -> Vec<[f64; 2]> {
     let (mut rx, mut ry) = (arc[0].abs(), arc[1].abs());
     if rx == 0.0 || ry == 0.0 || from == end {
         return vec![end];
@@ -661,28 +661,28 @@ fn arc_points(from: [f32; 2], arc: &[f32], end: [f32; 2]) -> Vec<[f32; 2]> {
     let first = ((y - cy) / ry).atan2((x - cx) / rx);
     let mut sweep = ((-y - cy) / ry).atan2((-x - cx) / rx) - first;
     if arc[4] != 0.0 && sweep < 0.0 {
-        sweep += std::f32::consts::TAU;
+        sweep += std::f64::consts::TAU;
     } else if arc[4] == 0.0 && sweep > 0.0 {
-        sweep -= std::f32::consts::TAU;
+        sweep -= std::f64::consts::TAU;
     }
-    let steps = (sweep.abs() / 15f32.to_radians()).ceil().max(1.0) as usize;
+    let steps = (sweep.abs() / step.to_radians()).ceil().max(1.0) as usize;
     let point = |i: usize| {
-        let (s, c) = (first + sweep * i as f32 / steps as f32).sin_cos();
+        let (s, c) = (first + sweep * i as f64 / steps as f64).sin_cos();
         [centre[0] + cos * rx * c - sin * ry * s, centre[1] + sin * rx * c + cos * ry * s]
     };
     (1..steps).map(point).chain([end]).collect()
 }
 
-/// Path data → polylines (Bézier curves and arcs as short lines).
-fn path_polylines(d: &str) -> Vec<(Vec<[f32; 2]>, bool)> {
+/// Path data → polylines (Bézier curves as short lines, arcs as lines of at most `degrees`) with whether each is closed.
+pub fn path_lines(d: &str, degrees: f64) -> Vec<(Vec<[f64; 2]>, bool)> {
     let mut out = Vec::new();
-    let mut cur: Vec<[f32; 2]> = Vec::new();
-    let (mut x, mut y) = (0.0f32, 0.0f32);
+    let mut cur: Vec<[f64; 2]> = Vec::new();
+    let (mut x, mut y) = (0.0f64, 0.0f64);
     // The last control point of the curve before, which a smooth curve mirrors.
-    let mut control: Option<(char, [f32; 2])> = None;
-    let mut start = [0.0f32, 0.0f32];
+    let mut control: Option<(char, [f64; 2])> = None;
+    let mut start = [0.0f64, 0.0f64];
     // Split into commands with their numbers
-    let mut cmds: Vec<(char, Vec<f32>)> = Vec::new();
+    let mut cmds: Vec<(char, Vec<f64>)> = Vec::new();
     let mut buf = String::new();
     let mut cmd: Option<char> = None;
     let values = |k: char, s: &str| if k.eq_ignore_ascii_case(&'A') { arc_numbers(s) } else { numbers(s) };
@@ -700,7 +700,7 @@ fn path_polylines(d: &str) -> Vec<(Vec<[f32; 2]>, bool)> {
     if let Some(k) = cmd {
         cmds.push((k, values(k, &buf)));
     }
-    let finish = |cur: &mut Vec<[f32; 2]>, closed: bool, out: &mut Vec<(Vec<[f32; 2]>, bool)>| {
+    let finish = |cur: &mut Vec<[f64; 2]>, closed: bool, out: &mut Vec<(Vec<[f64; 2]>, bool)>| {
         if cur.len() >= 2 {
             out.push((std::mem::take(cur), closed));
         } else {
@@ -744,7 +744,7 @@ fn path_polylines(d: &str) -> Vec<(Vec<[f32; 2]>, bool)> {
                         let from = [x, y];
                         let point = |k: usize| [chunk[k] + ox, chunk[k + 1] + oy];
                         let mirrored = |kinds: [char; 2]| control.filter(|(kind, _)| kinds.contains(kind)).map_or(from, |(_, c)| [2.0 * x - c[0], 2.0 * y - c[1]]);
-                        let between = |a: [f32; 2], b: [f32; 2]| [a[0] + (b[0] - a[0]) * 2.0 / 3.0, a[1] + (b[1] - a[1]) * 2.0 / 3.0];
+                        let between = |a: [f64; 2], b: [f64; 2]| [a[0] + (b[0] - a[0]) * 2.0 / 3.0, a[1] + (b[1] - a[1]) * 2.0 / 3.0];
                         // The curve as a cubic one: its two control points and its end.
                         let (c1, c2, end) = match upper {
                             'C' => (point(0), point(2), point(4)),
@@ -759,7 +759,7 @@ fn path_polylines(d: &str) -> Vec<(Vec<[f32; 2]>, bool)> {
                             control = Some((upper, c2));
                         }
                         for part in 1..CURVE_STEPS {
-                            let t = part as f32 / CURVE_STEPS as f32;
+                            let t = part as f64 / CURVE_STEPS as f64;
                             let u = 1.0 - t;
                             let (w0, w1, w2, w3) = (u * u * u, 3.0 * u * u * t, 3.0 * u * t * t, t * t * t);
                             cur.push([w0 * from[0] + w1 * c1[0] + w2 * c2[0] + w3 * end[0], w0 * from[1] + w1 * c1[1] + w2 * c2[1] + w3 * end[1]]);
@@ -773,7 +773,7 @@ fn path_polylines(d: &str) -> Vec<(Vec<[f32; 2]>, bool)> {
                         'V' => y = chunk[0] + oy,
                         'A' => {
                             let end = [chunk[5] + ox, chunk[6] + oy];
-                            cur.extend(arc_points([x, y], chunk, end));
+                            cur.extend(arc_points([x, y], chunk, end, degrees));
                             [x, y] = end;
                             continue;
                         }
@@ -793,6 +793,10 @@ fn path_polylines(d: &str) -> Vec<(Vec<[f32; 2]>, bool)> {
     }
     finish(&mut cur, false, &mut out);
     out
+}
+
+fn path_polylines(d: &str) -> Vec<(Vec<[f32; 2]>, bool)> {
+    path_lines(d, 15.0).into_iter().map(|(points, closed)| (points.into_iter().map(|p| p.map(|v| v as f32)).collect(), closed)).collect()
 }
 
 /// For every line of a filled path the rings its fill leaves out (their indices), none for such a ring itself: it is
@@ -843,7 +847,7 @@ fn transform(value: &str) -> Affine {
     let mut m = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0];
     for function in value.split(')') {
         let Some((name, arguments)) = function.split_once('(') else { continue };
-        let n = numbers(arguments);
+        let n = numbers::<f32>(arguments);
         let or = |k: usize, default: f32| n.get(k).copied().unwrap_or(default);
         let t = match (name.trim_matches(|c: char| c.is_whitespace() || c == ','), n.len()) {
             ("matrix", 6) => [n[0], n[1], n[2], n[3], n[4], n[5]],
@@ -974,7 +978,7 @@ fn inherited(around: &Look, a: &HashMap<String, String>, per_mm: f32) -> Look {
 
 /// Where a `<symbol>` or an inner `<svg>` of the size `w` × `h` draws its `viewBox`: in the middle, as large as it fits.
 fn view_map(a: &HashMap<String, String>, w: f32, h: f32) -> Affine {
-    let [vx, vy, vw, vh] = numbers(a.get("viewBox").map(String::as_str).unwrap_or_default())[..] else { return [1.0, 0.0, 0.0, 1.0, 0.0, 0.0] };
+    let [vx, vy, vw, vh] = numbers::<f32>(a.get("viewBox").map(String::as_str).unwrap_or_default())[..] else { return [1.0, 0.0, 0.0, 1.0, 0.0, 0.0] };
     if vw <= 0.0 || vh <= 0.0 {
         return [1.0, 0.0, 0.0, 1.0, 0.0, 0.0];
     }
@@ -1292,7 +1296,7 @@ pub fn read_svg(text: &str) -> Result<Svg, String> {
                 }
             }
             "polyline" | "polygon" => {
-                let n = numbers(a.get("points").map(String::as_str).unwrap_or(""));
+                let n = numbers::<f32>(a.get("points").map(String::as_str).unwrap_or(""));
                 let pts: Vec<[f32; 2]> = n.as_chunks::<2>().0.iter().map(|c| at(c[0], c[1])).collect();
                 if pts.len() >= 2 {
                     push(Prim2d::Polyline { pts, closed: name == "polygon", fill: name == "polygon" });
