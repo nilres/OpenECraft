@@ -84,8 +84,10 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
   entlang seiner Schiene, eine Reihe als Ganzes, eine Schiene oder ein Kanal entlang der eigenen Länge.
   Was nicht dazwischen passt, wird wie ohne die Option platziert. *Anzahl* (Zubehör, Schienen, Kanäle,
   Sammelschienen) wiederholt es in einer Richtung mit einem Abstand, so oft Platz ist. *Länge*
-  (Schienen, Kanäle, Sammelschienen) übernimmt die des freien Raums oder die der nächsten Schiene oder
-  des nächsten Kanals gleicher Richtung: daneben mit beiden Enden, in einer Linie mit der Länge. Die
+  (Schienen, Kanäle, Sammelschienen) übernimmt die des freien Raums, die der ganzen Fläche oder
+  Montageplatte oder die der nächsten Schiene oder des nächsten Kanals gleicher Richtung: daneben mit
+  beiden Enden, in einer Linie mit der Länge. *Bohrbild* (Geräte und Zubehör, deren Artikel weitere
+  hat) montiert es mit einem davon, in einer Reihe jedes Gerät, dessen Artikel es hat. Die
   Optionen bleiben bis *Zurücksetzen* eingestellt. Die Befehle `place_cabinet_device`,
   `place_devices_in_row`, `place_accessory` und `place_profile` nehmen dieselben Optionen.
 - **Anfasspunkt und Montagepunkt.** Ein einzeln gezogenes oder platziertes Element wird an
@@ -299,13 +301,23 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
   Anreihung* die daran angereihten Gehäuse, in 3D als flach schattierte Polygone
   gezeichnet, so dass PDF, SVG und DXF den gebauten Schaltschrank zeigen. Eine Seite
   trägt mehrere Ansichten nebeneinander in einem Maßstab (dem der Seite oder dem
-  größten, der passt): vorne, hinten, linke oder rechte Seite, oben, unten oder isometrisch,
-  jede mit geschlossenen oder weggelassenen Türen (*Türen geschlossen*), bemaßter
-  Gesamtbreite und -höhe (*Gesamtmaße*) und, falls gewünscht, an einen Punkt der Seite
-  gesetzt (*Platziert*). Die erste Ansicht kann geschnitten, explodiert und mit
-  Handbemaßungen versehen werden. Befehle: `add_page --kind model_view`,
-  `set_page --view --lineup --scale`,
-  `set_model_view --view --dir --doors --overall_dimensions --at --remove`.
+  größten, der passt) oder frei per Ziehen eines Vorschaurahmens über den Anfasser oder
+  mit den Pfeiltasten angeordnet (mit Shift nur eine Ansicht, mit Alt ohne Ausrichten,
+  Esc bricht ab): vorne, Türinnenseite (*Tür (innen)*, auch auf Aufbauplänen), hinten,
+  linke oder rechte Seite, oben, unten oder isometrisch, jede mit eigenem Schaltschrank,
+  Maßstab, Türen (*Türen geschlossen* mit außen liegenden Tür-BMK und gerahmten
+  Bezeichnungsschildern), Anreihung (*Ganze Anreihung* mit Schrankkonturen),
+  Schnittebene, Explosionsdarstellung, Ausschnitt (*Ansicht zuschneiden*) oder
+  Detailansicht (*Detailansicht hinzufügen*), Gesamt- und eigenen 2D-Bemaßungen
+  (*Bemaßung hinzufügen*), Titeln und Beschreibungen sowie projizierten
+  3D-Betriebsmittelkennzeichen (transparenter oder gefüllter Hintergrund) mit
+  verschiebbarer Legende.
+  Der Kontextreiter *Modellansicht* und das Eigenschaften-Fenster bieten alle Ansichts-,
+  Bemaßungs- und Seitenvoreinstellungen; *Einstellungen › Modellansicht* legt fest, was
+  neue Seiten erhalten. Texte, Grafik, Bilder und Zeichnungsmaße lassen sich über den
+  Ansichten zeichnen. Befehle: `add_page --kind model_view`,
+  `set_page --view --lineup --scale --enclosure_info --show_scale --tag_legend_at`,
+  `set_model_view`, `set_model_dimension`, `set_model_defaults`.
   *Vorne, oben und unten* legt diese drei Ansichten an: links die Vorderansicht, daneben
   oben über unten.
 - Sprung zwischen einem Betriebsmittel im Schaltplan und seinem Platz im
@@ -406,8 +418,9 @@ eingebaut wird, nicht vor ihm auf der Platte.
 
 Ein Betriebsmittel, dessen Artikel weitere Bohrbilder hat (die Bohrbilder eines
 EPLAN-Artikels für Anschluss von hinten oder um 90° gedreht), wird unter *Bohrbild* in
-seinen Eigenschaften mit einem davon montiert (`pattern` von `set_panel_item`; das
-Element listet die `patterns` seines Artikels): seine Bohrungen und Ausschnitte ersetzen
+seinen Eigenschaften oder beim Platzieren mit einem davon montiert (`pattern` von
+`set_panel_item` und der Befehle, die Elemente platzieren; das Element listet die
+`patterns` seines Artikels). Erneut platziert behält es das Bohrbild: seine Bohrungen und Ausschnitte ersetzen
 die eigenen des Artikels in der Fläche, mit der Bohrungsgröße des Artikels, wo das
 Bohrbild keine hat; ein Betriebsmittel in der Tür behält seinen Türausschnitt, wenn das
 Bohrbild keine Ausschnitte hat. Ein Bohrbild, das sein Artikel nicht (mehr) hat, wird mit
@@ -487,6 +500,15 @@ seine Bohrungen und Ausschnitte im Bohrbild und in den Programmen weg, für das,
 Hand gemacht wird oder schon da ist (`left_out` nennt das Element). Seine Schrauben
 bleiben in der Stückliste, der Montageaufbau zeigt seine Bohrungen und Ausschnitte weiter,
 und die Prüfungen rechnen weiter mit ihren Abständen.
+
+Die Oberfläche gibt den Schalter vor: *Von der Maschine gemacht* unter *Bearbeitungsstrategie*
+im Fenster *Bearbeitung* (`machining_strategy by_hand=side_panel,bottom`) hat Montageplatte,
+Tür, Seitenwand, Rückwand, Dach, Boden, Trennwand, Schwenkrahmen und Abdeckung, zuerst alle
+von der Maschine gemacht. Der eigene Schalter des Elements geht vor, und *Wie die Oberfläche*
+(`machining_preset=true`) nimmt die Einstellung des Elements zurück. Die Bohrungen von
+Tragschienen und Kabelkanälen sind gleichmäßig zwischen beiden Enden verteilt. Von einer Seite
+des Projekts gezählt (`horizontal_from=left` oder `right`, `vertical_from=top` oder `bottom`),
+behalten sie von diesem Ende an den vollen Abstand.
 
 Eine Tragschiene wird immer geschraubt oder genietet (*Befestigung* in ihren
 Eigenschaften: Gewindebohrung, Durchgangsbohrung mit Mutter, Einnietmutter, Blindniet
@@ -571,6 +593,11 @@ speichert. Die Exporte sind `nc_dxf`, `nc_dwg` und `nc_csv` (`enclosure`, `face`
 eine ZIP-Datei schreibt. Abgerundete Ecken von Ausschnitten und die Enden von Langlöchern
 sind in DXF und DWG Bögen.
 
+`nc_zip` und die Programme (`cnc_programs`) nehmen auch eine Auswahl: `faces=door,left` für
+einige Bleche und `items=-K1,-K2` (Kennzeichen oder IDs) nur für die Bohrungen und Ausschnitte
+einiger Elemente, aus einem Schaltschrank oder dem ganzen Projekt. Die Kupferschienen gehören
+zu keiner Auswahl.
+
 Eine Bohrung ohne Bohrer oder Stempel ihrer Größe wird gefräst oder genibbelt oder bleibt
 Handarbeit. Die Strategie kann stattdessen das nächstkleinere oder nächstgrößere Werkzeug nehmen
 (`machining_strategy next_tool=bigger next_limit=0.3`), aber nicht für das Kernloch eines
@@ -637,7 +664,9 @@ Tabelle gewählt. *Bearbeitungsstrategie* hat die Einstellungen von `machining_s
 Werkzeuge* die Maschinen mit ihren Werkzeugen, Ausnahmen, ihrem Programmformat und ihren Namen; eine
 geänderte Maschine wird mit *Übernehmen* gespeichert, als ein Schritt zum Rückgängigmachen. Das Symbol
 einer Zeile speichert ihr Programm, *Programme speichern…* alle in einer ZIP-Datei (der Export
-`cnc_programs`), und *Als Auftrag übergeben* hält sie als Auftrag der Fertigung fest.
+`cnc_programs`), *Angehakte Flächen speichern…* die der angehakten Zeilen, *Ausgewählte Elemente
+speichern…* Programme nur mit den im Schaltschrankaufbau ausgewählten Elementen, und *Als Auftrag
+übergeben* hält alle als Auftrag der Fertigung fest.
 
 ## Virtuelle Verdrahtung und Füllgrade der Kabelkanäle
 
