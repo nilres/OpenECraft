@@ -505,12 +505,13 @@ impl DeviceTags {
     }
 
     /// The tag a device drawn with `def` gets when it is placed: [`DeviceTags::insertion`], in a group that is not
-    /// numbered one that uses up no number. A device placed for a part (`of_part`) always has a tag.
+    /// numbered one that uses up no number. A splice and a device placed for a
+    /// part (`of_part`) always have a tag.
     pub fn insertion_of(&self, def: &SymbolDef, of_part: bool) -> Insertion {
         let group = DeviceGroup::of(def);
         match self.not_numbered.contains(&group) {
             false => self.insertion,
-            true if self.insertion == Insertion::Empty && group.untagged() && !of_part => Insertion::Empty,
+            true if self.insertion == Insertion::Empty && group.untagged() && def.func != Func::Splice && !of_part => Insertion::Empty,
             true => Insertion::Later,
         }
     }

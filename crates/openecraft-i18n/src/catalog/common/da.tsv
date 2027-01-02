@@ -83,6 +83,7 @@ Cable overview	Kabeloversigt
 Cable tag	Kabelmærkning
 Cable tag, e.g. -W20	Kabelbetegnelse, f.eks. -W20
 Cables	Kabler
+Cables made by hand too	Også kabler lavet i hånden
 Calculate	Beregn
 Calculating …	Beregner …
 Cancel	Annuller
@@ -167,6 +168,7 @@ Controller	Controller
 Cooling	Køling
 Copper	Kobber
 Copper bars	Kobberskinner
+Copy	Kopiér
 Core	Leder
 Cores	Ledere
 Corner	Hjørne
@@ -237,6 +239,7 @@ Documentation	Dokumentation
 Documents	Dokumenter
 Done	Udført
 Door	Dør
+Door (inside)	Dør (inderside)
 Door cutout	Dørudskæring
 Download	Download
 Download the report as an Excel workbook	Download rapporten som Excel-projektmappe
@@ -319,6 +322,7 @@ Function definitions	Funktionsdefinitioner
 Function template	Funktionsskabelon
 Function test	Funktionsafprøvning
 Function text	Funktionstekst
+Function texts	Funktionstekster
 Functional safety	Funktionel sikkerhed
 Functions	Funktioner
 Fuse	Sikring
@@ -704,6 +708,7 @@ Parts	Artikler
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artikler (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Godkendt
 Password	Adgangskode
+Paste	Sæt ind
 Phase sequence	Faserækkefølge
 Phases	Faser
 Phone	Telefon

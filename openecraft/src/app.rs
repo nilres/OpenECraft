@@ -29,6 +29,7 @@ mod arrange_ui;
 mod assistant_ui;
 mod backstage;
 mod cable_numbering_ui;
+mod cable_selection_ui;
 mod cablegen_ui;
 mod cables_ui;
 mod cable_rename;
@@ -217,6 +218,8 @@ pub struct App {
     rename_cable: Option<cable_rename::Draft>,
     /// The Generate cables dialog.
     cable_gen: cablegen_ui::CableGen,
+    /// The Select cable parts dialog.
+    cable_selection: cable_selection_ui::CablePartSelection,
     /// The Number cables dialog.
     cable_numbering: cable_numbering_ui::CableNumbering,
     /// The picker of Replace symbol, while it is open.
@@ -812,6 +815,7 @@ impl App {
             rename_cable: None,
             cable_gen: Default::default(),
             cable_numbering: Default::default(),
+            cable_selection: Default::default(),
             replace_symbol: None,
             bulk_replace: Default::default(),
             format: None,
@@ -2180,13 +2184,24 @@ impl App {
     // ------------------------------------------------------------------ pages
 
     fn add_page(&mut self, kind: PageKind) {
+        self.add_page_of(kind, "");
+    }
+
+    /// Adds a page of kind `kind` and the page type `key` (empty: the built-in one) after the page shown.
+    fn add_page_of(&mut self, kind: PageKind, key: &str) {
         let at = (self.session.page + 1).min(self.session.prj.pages.len());
         let mut page = at;
-        let defaults = self.shell.mounting_defaults.clone();
+        let mounting_defaults = self.shell.mounting_defaults.clone();
+        let model_defaults = self.shell.model_defaults.clone();
         match edit_copy(&mut self.session, "add_page", |prj| {
             page = ops::add_page(prj, kind, at);
             if matches!(kind, PageKind::Mounting(_)) {
-                prj.pages[page].mounting_defaults = defaults;
+                prj.pages[page].mounting_defaults = mounting_defaults;
+            } else if matches!(kind, PageKind::Model(_)) {
+                prj.pages[page].model.defaults = model_defaults;
+            }
+            if !key.is_empty() {
+                prj.pages[page].type_key = prj.type_key_for(kind, key, &prj.pages[page].name, &prj.pages[page].symbols)?;
             }
             Ok(())
         }) {

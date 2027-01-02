@@ -12,6 +12,9 @@ use std::collections::BTreeMap;
 pub struct PageTemplate {
     pub name: String,
     pub kind: PageKind,
+    /// The page type (`Page::type_key`); empty: the built-in type of its kind.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub type_key: String,
     /// Plot frame; empty = the project default.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub frame: String,
@@ -39,6 +42,7 @@ impl Default for PageTemplate {
         PageTemplate {
             name: String::new(),
             kind: PageKind::Schematic,
+            type_key: String::new(),
             frame: String::new(),
             title_block: String::new(),
             description: String::new(),
