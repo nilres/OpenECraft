@@ -1228,6 +1228,7 @@ struct Reader<'a> {
     points: crate::model::connection::Index<'a>,
     joints: crate::strips::Joints,
     passed: Passed<'a>,
+    parts: crate::wirenum::Parts,
     orders: bool,
     released: order::Released,
 }
@@ -1248,6 +1249,7 @@ impl<'a> Reader<'a> {
             points: crate::model::connection::Index::all(prj),
             joints: crate::strips::Joints::new(prj),
             passed: passed_on(prj, 0..prj.pages.len()),
+            parts: crate::wirenum::Parts::new(prj, open, nl),
             orders: prj.pages.iter().any(|p| p.conn_defs.iter().any(|c| !c.order.is_empty())),
             released: order::Released::new(prj),
         }
@@ -1258,7 +1260,7 @@ impl<'a> Reader<'a> {
         let (prj, nl, open) = (self.prj, self.nl, self.open);
         let rows = if self.read { &self.paths.rows } else { &self.unread };
         let place = |p: PinRef| place_of(prj, &self.pos, self.items.locate(prj, &prj.pages[p.page].symbols[p.sym]));
-        let cx = Ctx { prj, nl, open, assigned: &self.assigned, tees: &self.tees, paths: &self.paths, points: &self.points, joints: &self.joints, orders: self.orders, released: &self.released, place: &place, rows, passed: &self.passed };
+        let cx = Ctx { prj, nl, open, assigned: &self.assigned, tees: &self.tees, paths: &self.paths, points: &self.points, joints: &self.joints, orders: self.orders, released: &self.released, place: &place, rows, passed: &self.passed, parts: &self.parts };
         let (mut out, mut passed) = (Vec::new(), HashMap::new());
         for (_, net) in open.nets.iter().enumerate().filter(|(i, n)| !n.fluid && keep(*i)) {
             net_connections(&cx, net, None, &mut passed, &mut out);
@@ -1341,6 +1343,8 @@ struct Ctx<'a> {
     /// The core rows the pairs read ([`connections_with`]); none for the wires' reading.
     rows: &'a Rows,
     passed: &'a Passed<'a>,
+    /// Which nets have a number for each wire.
+    parts: &'a crate::wirenum::Parts,
 }
 
 /// The devices conductors run through in one piece by page, those of the pages with one only: tag and both sides.
@@ -1424,10 +1428,10 @@ fn net_connections(cx: &Ctx, net: &Net, chain: Option<&[PinRef]>, passed: &mut H
         None => None,
     };
     // Numbered per wire: the number of the wire between the pair as drawn.
-    let parts = (traced.is_none() && prj.wire_numbering.per == crate::model::NumberPer::Wire).then(|| crate::wirenum::split(prj, net));
+    let parts = (traced.is_none() && cx.parts.splits(net)).then(|| crate::wirenum::split(prj, net));
     // A traced route takes the points of the part that carries its number, as the
     // label, the tables and renumbering read it.
-    let numbered = traced.is_some().then(|| crate::wirenum::units_of(prj, net));
+    let numbered = traced.is_some().then(|| cx.parts.units_of(prj, net));
     let mut reached = (!stated && !cx.joints.is_empty()).then(|| crate::strips::Reached::new(prj, cx.joints, &pairs));
     for (i,pair) in pairs.iter().enumerate() {
         // A pair joined without a wire of its own keeps the properties of its net.

@@ -916,6 +916,7 @@ impl App {
         self.released_window(ctx);
         self.switched_off_windows(ctx);
         self.parts_import_window(ctx);
+        self.part_classes_window(ctx);
         self.bug_report_window(ctx);
         self.numbering_windows(ctx);
         self.maintenance_window(ctx);

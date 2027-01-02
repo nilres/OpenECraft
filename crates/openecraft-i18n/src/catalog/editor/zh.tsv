@@ -10,6 +10,7 @@
 (included)	（已包含）
 (no cable highlighted)	（未突出显示电缆）
 (no category)	(无类别)
+(not in this project)	（不在此项目中）
 (project default)	（项目默认值）
 (repairable)	（可修复）
 (set, type to replace)	（已设置，输入以替换）
@@ -64,6 +65,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = 尚未在原理图中
 A ? is the place of a number not given yet	? 表示尚未分配编号的位置
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	自带分类系统的 BMEcat 目录，或包含列 code、name 和 parent 或 level 的 CSV 列表
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	以图形形式放在打开页面上的 DXF 或 DWG 图纸，按所选比例
 A DXF or DWG drawing becomes a macro	DXF 或 DWG 图纸成为宏
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	放在图纸下方的其他专业的 DXF 或 DWG：与其文件关联，保存为嵌入副本，按其原点放置
@@ -331,6 +333,7 @@ Aspects of the pages	页的方面
 Aspects, identifiers and work areas as a file for other projects	方面、标识符和工作区，作为文件供其他项目使用
 Assembly {}	组件 {}
 Assembly: {}	组件：{}
+Assign	分配
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	分配连接：在原理图中选择两个设备之间的导线 › 分配给线束。
 Assign crossed wires	分配穿过的导线
 Assign numbers	分配编号
@@ -552,7 +555,10 @@ Circle	圆
 Circuits of a generic manifold	通用分配器的回路数
 Circuits of the schematic	原理图的回路
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	防雷系统的类别：引下线间距、平屋顶网格和保护角
+Class of the parts	部件的类别
 Class {}	类别 {}
+Class {} assigned to {} parts	类别 {} 已分配给 {} 个部件
+Classes (CSV, BMEcat)	类别 (CSV, BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code、Claude Desktop、VS Code、Cursor 和其他智能体可通过 Model Context Protocol 使用编辑器中打开的项目。只有此计算机上持有令牌的程序才能访问。
 Clear	清除
 Clear the search	清除搜索
@@ -596,6 +602,7 @@ Click to add to the selected text.	单击以添加到所选文本。
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	单击以绘制下一个部分 · 尚未绘制的连接点：{} · Esc 结束
 Click to insert · Esc cancel	单击以插入 · Esc 取消
 Click to place a comment	单击以放置批注
+Click to place a copy, as often as needed · Esc or right click to finish	单击以放置副本，可重复多次 · 按 Esc 或右键单击结束
 Click to place the markup text	单击以放置标记文本
 Click to place the text from the field below	单击以放置下方字段中的文本
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	单击放置 {}（{}），之后还有 {} 个 · {} 旋转 · {} 镜像 · Esc 或右键单击结束
@@ -1081,6 +1088,7 @@ Each cable takes the first part of the list with enough cores for its connection
 Each click into the page places the next one; Esc ends it	每次在页面中单击放置下一个；Esc 结束
 Each device tag of the column links to its device on a report page	该列的每个设备标识在报表页上链接到其设备
 Each example builds on the one before and shows more of the features.	每个示例都以前一个为起点，并展示更多功能。
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	每个组按自己的方式为其连接编号，其余连接按此处的设置编号。要更改组，请保存方案，编辑后再次使用
 Each point-to-point connection can belong to a harness	每个点对点连接都可以属于一个线束
 Each request can still be taken back with one undo or Restore	每个请求仍可通过一次撤销或“恢复”撤回
 Earlier in the order of the pages	在页顺序中前移
@@ -1363,6 +1371,7 @@ German zones (DIN 18015-3)	德国安装区（DIN 18015-3）
 Getting started	入门
 Give new ID	分配新 ID
 Give these pages the next free numbers	为这些页面分配下一个空闲页码
+Gives all imported parts a class and, by the import scheme, its product group	为所有导入的部件指定类别，并按导入方案指定其产品组
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	为字母不符合的设备设置其类别的代码（其所有功能）；已被占用的标识符取下一个编号
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	为项目文件夹分配新的项目 ID，例如手动复制、要作为独立项目的文件夹
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	为所选房间的窗添加常见遮阳帘、降下或升起其遮阳帘，或将其移除；某一时刻的日光计算含这些遮阳帘
@@ -1393,7 +1402,9 @@ Group as assembly	组合为组件
 Group column	分组列
 Group in the symbol list, e.g. your company	符号列表中的组，例如你的公司
 Group the devices by their type (%, the type number of their part)	按类型对设备分组（%，其部件的型号）
+Groups by a device that is not in this project, which number nothing: {}	按不在此项目中的设备的组，不进行编号：{}
 Groups shown	显示的组
+Groups, in this order: {}	组，按此顺序：{}
 Guides (not imported)	参考线（不导入）
 HEATER=yes	HEATER=yes
 Half down	降一半
@@ -1402,6 +1413,7 @@ Handed off as job {}	已作为作业 {} 移交
 Handle	固定点
 Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	所放置对象的固定点、偏移、间距、居中、重复和长度。预览显示单击的结果。
 Handle: {} · {}: next handle	固定点：{} · {}：下一个固定点
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	将所选内容的副本附在光标上：每次单击放置一个带有新设备标识符的副本，直到按 Esc 或右键单击；剪贴板保持不变
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	用于 TIA Portal 和其他 PLC 工具的硬件组态和 PLC 变量
 Harness navigator	线束导航器
 Harness {} cannot be told from another one by its tag: rename it	线束 {} 无法通过标记与另一个线束区分：请重命名
@@ -2067,6 +2079,7 @@ No changes since revision {}.	自修订 {} 以来没有更改。
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	此处没有缺少电缆的连接。位置之间的连接要求两个设备的标识符中都有位置 (+)。
 No data of other systems imported yet.	尚未导入其他系统的数据。
 No designation changes.	没有标识发生变化。
+No device	没有设备
 No device has its main function in the box.	没有设备的主功能位于框内。
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	尚无设备具有安装数据：请为设备分配带尺寸的部件（属性 › 部件）。
 No differences to {}.	与 {} 无差异。
@@ -2269,6 +2282,7 @@ Open archive…	打开归档…
 Open as copy	作为副本打开
 Open as project	作为项目打开
 Open cable ducts	打开线槽
+Open classes…	打开类别…
 Open demo project	打开演示项目
 Open door	打开柜门
 Open in a new page tab	在新的页选项卡中打开
@@ -2677,7 +2691,9 @@ Rails, ducts and busbars shorter than this are hard to cut	短于此长度的导
 Raised	已升起
 Rated current of the supply	电源进线的额定电流
 Read a file of the other system (CSV or JSON) and review the changes	读取其他系统的文件（CSV 或 JSON）并审阅更改
+Read with the import scheme {}	已使用导入方案 {} 读取
 Readdress card	重新为卡件分配地址
+Reading the classes	正在读取类别
 Reading the folder…	正在读取文件夹…
 Reading the reference drawing failed: {}	读取参考图纸失败：{}
 Reading the reference drawings	正在读取参考图纸
@@ -3639,6 +3655,7 @@ The point's coordinates in the coordinate reference system	该点在坐标参考
 The post; its accessories are the table beams, rails and clamps	立柱；其附件为支架横梁、导轨和夹具
 The pre-planning plugin is switched off	预规划插件已关闭
 The profile is not there any more	该配置文件已不存在
+The program brings no classes: open a file with those of your classification system.	程序不自带类别：请打开包含您的分类系统类别的文件。
 The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	打开该项目的程序尚未允许此计算机加入：您的更改仅在此窗口中，尚未发送。请保持窗口打开，直到此计算机获准加入，或使用“另存为”将更改保存到其他位置。
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	PLC 在仿真中运行的程序（结构化文本），以及可监视和手动设置的输入、输出和变量
 The project changed since the search.	自搜索以来项目已更改。
@@ -3778,6 +3795,7 @@ This editor has the project open: close it, then try again	此编辑器已打开
 This end is connected; with the other end the wire is wired	此端已连接；另一端也连接后，导线即已接线
 This format is saved when the property is saved in the property database.	在属性数据库中保存该属性时，此格式才会保存。
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	此显卡驱动会将没有系统标题栏的窗口绘制在偏离鼠标指针的位置：OpenECraft 会保留系统标题栏
+This group numbers nothing: choose its device in this project	此组不进行编号：请在此项目中选择其设备
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	此安装由其软件包管理器或手动更新：OpenECraft 只会提示新版本。
 This page	此页
 This page contains schematic content which is not evaluated on non-schematic pages.	此页包含原理图内容，这些内容在非原理图页上不会被评估。
@@ -4007,7 +4025,6 @@ Whole building	整个建筑
 Whole line-up	整排
 Whole page	整页
 Whole page: {}	整页：{}
-Whole project	整个项目
 Whole words	全字匹配
 Width / going	宽度 / 踏步
 Width / height (mm)	宽度 / 高度 (mm)
@@ -4396,6 +4413,7 @@ x {}, z {}	x {}, z {}
 {} mm, removed	{} mm，已移除
 {} modules	{} 块组件
 {} modules, {} kWp	{} 块组件，{} kWp
+{} more: search for a code or a name	还有 {} 个：请搜索代码或名称
 {} moved	已移动 {}
 {} names were taken there and were given new ones.	{} 个名称在目标中已被占用，已改用新名称。
 {} new texts in the dictionary	词典中有 {} 个新文本
