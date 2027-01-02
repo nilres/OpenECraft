@@ -66,7 +66,7 @@ impl Plugin for PanelManufacturing {
                 serde_json::to_string_pretty(&handoff::package_all(prj)?).map_err(|e| e.to_string())
             })
             .exporter_with("cnc_programs", tr_const!("CNC programs (ZIP)"), "zip", true, vec![optional("enclosure", Kind::Str, tr_const!("Enclosure (location, e.g. +CAB1; default: all)")), FACES, ITEMS], |prj, _, a| {
-                let prj: &Project = &nc_files::only(prj, given(a, "items"))?;
+                let prj = &*nc_files::only(prj, given(a, "items"))?;
                 Ok(Export::Binary(handoff::zip(prj, a.str("enclosure"), given(a, "faces"))?))
             })
             .exporter("copper_bar_program", tr_const!("Busbar machine program (CSV)"), "csv", |prj| {
@@ -102,7 +102,7 @@ impl Plugin for PanelManufacturing {
                 FACES,
                 ITEMS,
             ], |prj, _, a| {
-                let prj: &Project = &nc_files::only(prj, given(a, "items"))?;
+                let prj = &*nc_files::only(prj, given(a, "items"))?;
                 let ext = a.str("files").unwrap_or("dxf");
                 let write = |enc, sheet| match ext {
                     "dxf" => Ok(production::nc_dxf(prj, enc, sheet).into_bytes()),
