@@ -146,12 +146,15 @@ Check settings	Prüfeinstellungen	Réglages de vérification	Ajustes de comproba
 Check {} failed: {}	Prüfung {} fehlgeschlagen: {}	La vérification {} a échoué : {}	La comprobación {} ha fallado: {}
 Checking the project	Projekt wird geprüft	Vérification du projet	Comprobando el proyecto
 Checks	Prüfungen	Vérifications	Comprobaciones
+Choose class…	Klasse wählen…	Choisir la classe…	Elegir clase…
 Circuit	Stromkreis	Circuit	Circuito
 Circuit breaker	Sicherungsautomat	Disjoncteur	Interruptor automático
 Circuits	Stromkreise	Circuits	Circuitos
 Class	Klasse	Classe	Clase
+Class name	Klassenname	Nom de la classe	Nombre de la clase
 Classes	Klassen	Classes	Clases
 Classification	Klassifikation	Classification	Clasificación
+Classification system	Klassifikationssystem	Système de classification	Sistema de clasificación
 Clear filters	Filter zurücksetzen	Effacer les filtres	Borrar filtros
 Clearance bottom	Abstand unten	Dégagement en bas	Distancia inferior
 Clearance top	Abstand oben	Dégagement en haut	Distancia superior
@@ -161,6 +164,7 @@ Close	Schließen	Fermer	Cerrar
 Closed: nothing is routed along it	Gesperrt: Nichts wird darin verlegt	Bloqué : rien n'y est routé	Bloqueada: no se tiende nada por ella
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access verlangt eine Anmeldung: Mit Cloudflare Access anmelden verwenden	Cloudflare Access demande une connexion : utilisez Se connecter avec Cloudflare Access	Cloudflare Access pide un inicio de sesión: use Iniciar sesión con Cloudflare Access
 Code	Kurzzeichen	Code	Código
+Code of the class	Code der Klasse	Code de la classe	Código de la clase
 Coding: {}	Kodierung: {}	Codage : {}	Codificación: {}
 Coil voltage	Spulenspannung	Tension de bobine	Tensión de bobina
 Collision class	Kollisionsklasse	Classe de collision	Clase de colisión
@@ -459,6 +463,7 @@ Images (PNG, JPEG)	Bilder (PNG, JPEG)	Images (PNG, JPEG)	Imágenes (PNG, JPEG)
 Import	Import	Import	Importación
 Import scheme	Importschema	Schéma d'importation	Esquema de importación
 Import schemes	Importschemata	Schémas d'importation	Esquemas de importación
+Import schemes of parts	Importschemata für Artikel	Schémas d'importation d'articles	Esquemas de importación de artículos
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importiert eine SPS-Hardwarekonfiguration aus AutomationML (z. B. aus dem TIA Portal exportiert): Stationen, Baugruppen, Adressen, Subnetze, Portverbindungen und Variablenkommentare	Importe une configuration matérielle automate depuis AutomationML (p. ex. exportée de TIA Portal) : stations, modules, adresses, sous-réseaux, liaisons de ports et commentaires de variables	Importa una configuración de hardware PLC desde AutomationML (p. ej. exportada de TIA Portal): estaciones, módulos, direcciones, subredes, conexiones de puertos y comentarios de variables
 Inch	Zoll	Pouce	Pulgada
 Incomplete	Unvollständig	Incomplet	Incompleto
@@ -1197,6 +1202,7 @@ Successor	Nachfolger	Successeur	Sucesor
 Summary	Zusammenfassung	Résumé	Resumen
 Supplementary field	Zusatzfeld	Champ supplémentaire	Campo adicional
 Supplier	Lieferant	Fournisseur	Proveedor
+Suppliers	Lieferanten	Fournisseurs	Proveedores
 Supply	Versorgung	Approvisionnement	Suministro
 Supply system	Netz	Réseau d'alimentation	Red de alimentación
 Surge arrester	Überspannungsableiter	Parafoudre	Descargador de sobretensiones
@@ -1238,9 +1244,11 @@ The PE terminals contact the mounting rail: connected with each other and with t
 The PLC plugin is switched off	Das SPS-Plugin ist ausgeschaltet	Le plugin API est désactivé	El plugin de PLC está desactivado
 The branch has no commit yet: commit first, then push	Der Zweig hat noch keinen Commit: Committen Sie zuerst, dann machen Sie den Push	La branche n'a pas encore de commit : faites d'abord un commit, puis le push	La rama aún no tiene commits: haga primero un commit y después el push
 The branch has no upstream branch yet: push it first	Der Zweig hat noch keinen Upstream-Branch: Machen Sie zuerst einen Push	La branche n'a pas encore de branche amont : faites d'abord un push	La rama aún no tiene rama upstream: haga primero un push
+The catalog cannot be read: {}	Der Katalog kann nicht gelesen werden: {}	Le catalogue ne peut pas être lu : {}	No se puede leer el catálogo: {}
 The change could not be made an undo step and was not made	Die Änderung konnte nicht als Schritt zum Rückgängigmachen aufgezeichnet werden und wurde nicht ausgeführt	La modification n'a pas pu devenir une étape d'annulation et n'a pas été faite	El cambio no pudo convertirse en un paso para deshacer y no se hizo
 The change gives objects ids that repeat	Die Änderung gibt Objekten Kennungen, die sich wiederholen	La modification donne aux objets des identifiants qui se répètent	El cambio da a los objetos identificadores que se repiten
 The changes are listed as files only: {}	Die Änderungen sind nur als Dateien aufgelistet: {}	Les modifications ne sont listées que comme fichiers : {}	Los cambios se listan solo como archivos: {}
+The classes cannot be read: {}	Die Klassen können nicht gelesen werden: {}	Les classes ne peuvent pas être lues : {}	No se pueden leer las clases: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Die Befehle in ihrer Reihenfolge: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Les commandes dans leur ordre : [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Los comandos en su orden: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The conductor passes through	Der Leiter läuft durch	Le conducteur passe à travers	El conductor pasa a través
 The copies get the next number after the highest one of their structure or section	Die Kopien erhalten die nächste Nummer nach der höchsten ihrer Struktur oder ihres Abschnitts	Les copies reçoivent le numéro suivant le plus élevé de leur structure ou de leur section	Las copias reciben el número siguiente al más alto de su estructura o sección
@@ -1278,6 +1286,7 @@ The project has no circuits fed from the mains	Das Projekt hat keine aus dem Net
 The project has no collected file {}	Das Projekt hat keine gesammelte Datei {}	Le projet n'a pas de fichier collecté {}	El proyecto no tiene ningún archivo recopilado {}
 The project has no finding {} now: check it again	Das Projekt hat jetzt keine Meldung {}: Prüfen Sie es erneut	Le projet n'a pas de message {} maintenant : vérifiez-le de nouveau	El proyecto no tiene ahora ningún mensaje {}: compruébelo de nuevo
 The project has no numbering scheme {}	Das Projekt hat kein Nummerierungsschema {}	Le projet n'a pas de schéma de numérotation {}	El proyecto no tiene ningún esquema de numeración {}
+The project has no parts import scheme {}	Das Projekt hat kein Importschema für Artikel {}	Le projet n'a pas de schéma d'importation d'articles {}	El proyecto no tiene ningún esquema de importación de artículos {}
 The project holds no number that keeps it from being saved or opened	Das Projekt enthält keine Zahl, die das Speichern oder Öffnen verhindert	Le projet ne contient aucun nombre qui empêche de l'enregistrer ou de l'ouvrir	El proyecto no contiene ningún número que impida guardarlo o abrirlo
 The project is in no commit yet	Das Projekt ist noch in keinem Commit	Le projet n'est encore dans aucun commit	El proyecto aún no está en ningún commit
 The project is not a project folder or split project	Das Projekt ist weder ein Projektordner noch ein geteiltes Projekt	Le projet n'est ni un dossier de projet ni un projet fractionné	El proyecto no es una carpeta de proyecto ni un proyecto dividido
@@ -1298,6 +1307,7 @@ The source language changed meanwhile	Die Quellsprache wurde inzwischen geänder
 The symbol is placed in the project	Das Symbol wird im Projekt verwendet	Le symbole est utilisé dans le projet	El símbolo se usa en el proyecto
 The targets of the net are drawn: its connection symbols say how it is wired	Die Ziele des Netzes sind gezeichnet: Seine Verbindungssymbole sagen, wie es verdrahtet ist	Les cibles du réseau sont dessinées : ses symboles de liaison disent comment il est câblé	Los destinos de la red están dibujados: sus símbolos de conexión dicen cómo se cablea
 The template has no parameter {}	Die Vorlage hat keinen Parameter {}	Le modèle n'a pas de paramètre {}	La plantilla no tiene ningún parámetro {}
+The text is no BMEcat catalog	Der Text ist kein BMEcat-Katalog	Le texte n'est pas un catalogue BMEcat	El texto no es un catálogo BMEcat
 The two sides have no common commit in this repository: fetch the whole history if it is shallow (git fetch --unshallow)	Die beiden Seiten haben in diesem Repository keinen gemeinsamen Commit: Holen Sie den ganzen Verlauf, falls es flach ist (git fetch --unshallow)	Les deux côtés n'ont aucun commit commun dans ce dépôt : récupérez tout l'historique s'il est superficiel (git fetch --unshallow)	Los dos lados no tienen ningún commit común en este repositorio: obtenga todo el historial si es superficial (git fetch --unshallow)
 The upstream branch {} is gone	Der Upstream-Branch {} ist nicht mehr da	La branche amont {} n'existe plus	La rama upstream {} ya no existe
 The values of the operation journal could not be taken: {}	Die Werte des Operationsjournals konnten nicht übernommen werden: {}	Les valeurs du journal des transactions n'ont pas pu être reprises : {}	No se pudieron tomar los valores del diario de operaciones: {}
@@ -1498,6 +1508,7 @@ yes	ja	oui	sí
 {} and {} more	{} und {} weitere	{} et {} autres	{} y {} más
 {} cannot be changed for a function definition	{} kann nicht für eine Funktionsdefinition geändert werden	{} ne peut pas être modifié pour une définition de fonction	{} no se puede cambiar para una definición de función
 {} cannot be operated by hand	{} lässt sich nicht von Hand betätigen	{} ne peut pas être actionné à la main	{} no se puede accionar a mano
+{} cannot be read: {}	{} kann nicht gelesen werden: {}	{} ne peut pas être lu : {}	No se puede leer {}: {}
 {} changes of the operation journal were not in the files yet: they were replayed	{} Änderungen des Operationsjournals waren noch nicht in den Dateien: sie wurden erneut angewendet	{} modifications du journal des transactions n'étaient pas encore dans les fichiers : elles ont été rejouées	{} cambios del diario de operaciones aún no estaban en los archivos: se volvieron a aplicar
 {} circuits	{} Stromkreise	{} circuits	{} circuitos
 {} does not stand on the floor: choose a part marked for floor mounting	{} steht nicht auf dem Boden: einen für Bodenmontage gekennzeichneten Artikel wählen	{} ne se pose pas au sol : choisissez un article marqué pour le montage au sol	{} no se apoya en el suelo: elija un artículo marcado para montaje en suelo

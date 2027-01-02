@@ -112,12 +112,15 @@ Check settings	Setări de verificare
 Check {} failed: {}	Verificarea {} a eșuat: {}
 Checking the project	Se verifică proiectul
 Checks	Verificări
+Choose class…	Alegere clasă…
 Circuit	Circuit
 Circuit breaker	Întrerupător automat
 Circuits	Circuite
 Class	Clasă
+Class name	Numele clasei
 Classes	Clase
 Classification	Clasificare
+Classification system	Sistem de clasificare
 Clear filters	Ștergere filtre
 Clearance bottom	Distanță jos
 Clearance top	Distanță sus
@@ -127,6 +130,7 @@ Close	Închidere
 Closed: nothing is routed along it	Închisă: nimic nu se pozează pe ea
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access cere autentificarea: folosiți Autentificare cu Cloudflare Access
 Code	Cod
+Code of the class	Codul clasei
 Coding: {}	Codificare: {}
 Coil voltage	Tensiunea bobinei
 Collision class	Clasă de coliziune
@@ -380,6 +384,7 @@ Image	Imagine
 Images (PNG, JPEG)	Imagini (PNG, JPEG)
 Import	Import
 Import schemes	Scheme de import
+Import schemes of parts	Scheme de import a articolelor
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importă o configurație hardware PLC din AutomationML (de ex. exportată din TIA Portal): stații, module, adrese, subrețele, conexiuni de porturi și comentarii ale variabilelor
 Inch	Țol
 Incomplete	Incomplet
@@ -1013,6 +1018,7 @@ Successor	Succesor
 Summary	Rezumat
 Supplementary field	Câmp suplimentar
 Supplier	Furnizor
+Suppliers	Furnizori
 Supply	Alimentare
 Supply system	Rețea de alimentare
 Swing frame	Cadru rabatabil
@@ -1048,8 +1054,10 @@ Text height in mm	Înălțimea textului în mm
 Text to find	Text de căutat
 Texts	Texte
 The PLC plugin is switched off	Pluginul PLC este dezactivat
+The catalog cannot be read: {}	Catalogul nu poate fi citit: {}
 The change could not be made an undo step and was not made	Modificarea nu a putut deveni un pas de anulare și nu a fost făcută
 The changes are listed as files only: {}	Modificările sunt listate doar ca fișiere: {}
+The classes cannot be read: {}	Clasele nu pot fi citite: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Comenzile în ordinea lor: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Copiile primesc numărul următor celui mai mare din structura sau secțiunea lor
 The doors shown closed (otherwise they are left out and the inside shows)	Ușile afișate închise (altfel sunt omise și se vede interiorul)
@@ -1075,6 +1083,7 @@ The project changed: the simulation starts at rest again	Proiectul s-a modificat
 The project has no circuits fed from the mains	Proiectul nu are circuite alimentate din rețea
 The project has no collected file {}	Proiectul nu are niciun fișier colectat {}
 The project has no numbering scheme {}	Proiectul nu are nicio schemă de numerotare {}
+The project has no parts import scheme {}	Proiectul nu are schema de import a articolelor {}
 The project is in no commit yet	Proiectul nu este încă în niciun commit
 The project is not a project folder or split project	Proiectul nu este nici un dosar de proiect, nici un proiect divizat
 The project name is empty	Numele proiectului este gol
@@ -1088,6 +1097,7 @@ The short and long names of the manufacturers and suppliers	Numele scurte și lu
 The sign-in was cancelled	Autentificarea a fost anulată
 The symbol is placed in the project	Simbolul este plasat în proiect
 The template has no parameter {}	Șablonul nu are parametrul {}
+The text is no BMEcat catalog	Textul nu este un catalog BMEcat
 There is a connection symbol at this point already	Există deja un simbol de conexiune în acest punct
 There is no room for the items side by side	Nu este loc pentru elemente unul lângă altul
 Thermal	Termic
@@ -1246,6 +1256,7 @@ yes	da
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} are deja un plan de montaj {}
 {} cannot be operated by hand	{} nu poate fi acționat manual
+{} cannot be read: {}	{} nu poate fi citit: {}
 {} changes of the operation journal were not in the files yet: they were replayed	{} modificări din jurnalul operațiilor nu erau încă în fișiere: au fost aplicate din nou
 {} circuits	{} circuite
 {} does not stand on the floor: choose a part marked for floor mounting	{} nu stă pe pardoseală: alegeți un articol marcat pentru montaj pe pardoseală

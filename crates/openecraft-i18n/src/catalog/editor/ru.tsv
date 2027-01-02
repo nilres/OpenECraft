@@ -65,6 +65,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = пока нет на схеме
 A ? is the place of a number not given yet	Знак ? стоит на месте ещё не присвоенного номера
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	Каталог BMEcat, который содержит свою систему классификации, или список CSV со столбцами code, name и parent или level
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Чертёж DXF или DWG как графика на открытой странице, в выбранном масштабе
 A DXF or DWG drawing becomes a macro	Чертёж DXF или DWG становится макросом
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Файл DXF или DWG другой специальности под чертежом: связан со своим файлом, хранится как встроенная копия, размещается по своему началу координат
@@ -342,6 +343,7 @@ Aspects of the pages	Аспекты листов
 Aspects, identifiers and work areas as a file for other projects	Аспекты, идентификаторы и рабочие области в виде файла для других проектов
 Assembly {}	Сборка {}
 Assembly: {}	Сборка: {}
+Assign	Назначить
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Назначение соединений: выберите на схеме провода между двумя устройствами › Назначить жгуту.
 Assign crossed wires	Назначить пересекаемые провода
 Assign numbers	Присвоить номера
@@ -568,7 +570,10 @@ Circle	Окружность
 Circuits of a generic manifold	Контуры типового распределителя
 Circuits of the schematic	Цепи схемы
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Класс молниезащиты: расстояние между токоотводами, ячейка плоских крыш и защитный угол
+Class of the parts	Класс изделий
 Class {}	Класс {}
+Class {} assigned to {} parts	Класс {} назначен изделиям: {}
+Classes (CSV, BMEcat)	Классы (CSV, BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor и другие агенты могут работать с проектом, открытым в редакторе, через Model Context Protocol. Доступ есть только у программ на этом компьютере, у которых есть маркер.
 Clear	Очистить
 Clear the search	Очистить поиск
@@ -612,6 +617,7 @@ Click to add to the selected text.	Щёлкните, чтобы добавить
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Щёлкните, чтобы начертить следующую часть · ещё не начерченные точки подключения: {} · Esc – завершить
 Click to insert · Esc cancel	Щелчок – вставить · Esc – отмена
 Click to place a comment	Щёлкните, чтобы разместить комментарий
+Click to place a copy, as often as needed · Esc or right click to finish	Щёлкните, чтобы разместить копию, сколько потребуется раз · Esc или щелчок правой кнопкой завершает
 Click to place the markup text	Щёлкните, чтобы разместить текст пометки
 Click to place the text from the field below	Щёлкните, чтобы разместить текст из поля ниже
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Щёлкните, чтобы разместить {} из {}, затем ещё {} · {} повернуть · {} отразить · Esc или правый щелчок для завершения
@@ -1400,6 +1406,7 @@ German zones (DIN 18015-3)	Немецкие зоны (DIN 18015-3)
 Getting started	Начало работы
 Give new ID	Присвоить новый ID
 Give these pages the next free numbers	Дать этим страницам следующие свободные номера
+Gives all imported parts a class and, by the import scheme, its product group	Даёт всем импортированным изделиям класс и по схеме импорта их группу продуктов
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Присваивает устройствам, буквы которых не соответствуют, код их класса (всем их функциям); занятое обозначение получает следующий номер
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Присваивает папке проекта новый ID проекта, например папке, скопированной вручную, которая должна стать отдельным проектом
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Задаёт окнам выбранного помещения типовые жалюзи, опускает или поднимает их жалюзи или убирает их; дневной свет в момент времени рассчитывается с ними
@@ -1441,6 +1448,7 @@ Handed off as job {}	Передано как задание {}
 Handle	Точка захвата
 Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Точка захвата, смещение, зазоры, центрирование, повтор и длина размещаемого. Предпросмотр показывает, что сделает щелчок.
 Handle: {} · {}: next handle	Точка захвата: {} · {}: следующая точка
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	Прикрепляет копию выбранного к курсору: каждый щелчок размещает одну с новыми обозначениями устройств, пока не нажата Esc или правая кнопка; буфер обмена не меняется
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Аппаратная конфигурация и теги ПЛК для TIA Portal и других средств ПЛК
 Harness navigator	Навигатор жгутов
 Harness {} cannot be told from another one by its tag: rename it	Жгут {} нельзя отличить от другого по обозначению: переименуйте его
@@ -2340,6 +2348,7 @@ Open arrow	Открытая стрелка
 Open as copy	Открыть как копию
 Open as project	Открыть как проект
 Open cable ducts	Открыть кабельные каналы
+Open classes…	Открыть классы…
 Open demo project	Открыть демонстрационный проект
 Open door	Открыть дверь
 Open in a new page tab	Открыть в новой вкладке листа
@@ -2760,7 +2769,9 @@ Rails, ducts and busbars shorter than this are hard to cut	Рейки, кана�
 Raised	Подняты
 Rated current of the supply	Номинальный ток питания
 Read a file of the other system (CSV or JSON) and review the changes	Прочитать файл другой системы (CSV или JSON) и проверить изменения
+Read with the import scheme {}	Прочитано со схемой импорта {}
 Readdress card	Переадресовать плату
+Reading the classes	Чтение классов
 Reading the folder…	Чтение папки…
 Reading the parts file	Чтение файла изделий
 Reading the project folder	Чтение папки проекта
@@ -3753,6 +3764,7 @@ The point's coordinates in the coordinate reference system	Координаты 
 The post; its accessories are the table beams, rails and clamps	Стойка; её принадлежности — балки стола, рейки и зажимы
 The pre-planning plugin is switched off	Плагин предварительного планирования отключён
 The profile is not there any more	Профиля больше нет
+The program brings no classes: open a file with those of your classification system.	В программе нет классов: откройте файл с классами вашей системы классификации.
 The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Программа, в которой открыт проект, ещё не допустила этот компьютер: ваши изменения есть только в этом окне и не отправлены. Не закрывайте его, пока этот компьютер не будет допущен, или сохраните изменения в другом месте командой Сохранить как.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Программа, которую ПЛК выполняет в симуляции (структурированный текст), и его входы, выходы и переменные для наблюдения и задания вручную
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Проект больше не может храниться в файловой системе браузера; теперь он хранится в базе данных браузера.
@@ -4537,6 +4549,7 @@ x {}, z {}	x {}, z {}
 {} mm, removed	{} мм, удалено
 {} modules	{} модулей
 {} modules, {} kWp	{} модулей, {} кВт пик
+{} more: search for a code or a name	Ещё {}: ищите по коду или имени
 {} moved	{} перемещено
 {} names were taken there and were given new ones.	Имена ({}) там уже были заняты и получили новые.
 {} new texts in the dictionary	Новых текстов в словаре: {}

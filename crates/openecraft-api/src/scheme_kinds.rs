@@ -109,6 +109,16 @@ const SEGMENTS: &[Field] = &[
     field("name", tr_const!("Name"), tr_const!("Empty: that of the shipped segment of the key"), Edit::Text),
     field("step", tr_const!("Step"), tr_const!("The step of new numbers"), Edit::Count(1)),
 ];
+const FEATURE_RULES: &[Field] = &[
+    field("feature", tr_const!("Feature"), tr_const!("The code or the description of the feature in the catalog"), Edit::Text),
+    field("property", tr_const!("Property"), tr_const!("A property of the part such as part.width, or the name of a line of its technical data"), Edit::Text),
+    field("pattern", tr_const!("Text"), tr_const!("What is written, with {value}, {unit} and {feature}; empty: the value with its unit"), Edit::Text),
+];
+const CLASS_GROUPS: &[Field] = &[
+    field("class", tr_const!("Class"), tr_const!("The code of the class, with * and ?; it holds for the classes below it too"), Edit::Text),
+    field("group", tr_const!("Product group"), "", Edit::Text),
+    field("subgroup", tr_const!("Product subgroup"), tr_const!("Empty: the subgroup stays"), Edit::Text),
+];
 const NUMBERED: &[Choice] = &[("symbol", tr_const!("Symbols")), ("function_definition", tr_const!("Function definitions"))];
 const ELEMENTS: &[Field] = &[
     field("kind", tr_const!("Kind"), "", Edit::Choice(&[("separator", tr_const!("Separator text")), ("counter", tr_const!("Counter"))])),
@@ -166,7 +176,7 @@ const SUB: &[Field] = &[
     field("separator", tr_const!("Separator text"), tr_const!("Between the designation and the subcounter; empty: a full stop"), Edit::Text),
 ];
 /// A group of the wire numbering (`designation_schemes::NumberGroup`).
-const NUMBER_GROUPS: &[Field] = &[
+const GROUPS: &[Field] = &[
     NAME,
     field(
         "by",
@@ -212,10 +222,10 @@ const WIRES: &[Field] = &[
     ONLY_TRADES,
     ONLY_FUNCTIONS,
     ONLY_CONDUCTORS,
-    field("groups", tr_const!("Groups"), tr_const!("The first group that takes a connection numbers it, and no later one does. The settings above number the connections no group takes"), Edit::List(NUMBER_GROUPS)),
+    field("groups", tr_const!("Groups"), tr_const!("The first group that takes a connection numbers it, and no later one does. The settings above number the connections no group takes"), Edit::List(GROUPS)),
 ];
 /// The groups of devices (`allocation::DeviceGroup`).
-const GROUPS: &[Choice] = &[
+const DEVICE_GROUPS: &[Choice] = &[
     ("general", tr_const!("General devices")),
     ("fluid", tr_const!("Fluid devices")),
     ("boxes", tr_const!("Device boxes")),
@@ -243,10 +253,14 @@ const DEVICES: &[Field] = &[
         Edit::Choice(&[("new", tr_const!("New tags")), ("keep", tr_const!("Keep the tags")), ("later", tr_const!("Tags to be numbered later (-K1?)"))]),
     ),
     field("paste_prefix", tr_const!("Count the number in front of the letters (-2K5 becomes -3K5)"), tr_const!("For copies with new tags. Tags without such a number are numbered as before."), Edit::Flag),
+<<<<<<< feat/f25-7-tag-formats-computer-b
     field("not_numbered", tr_const!("No numbers for"), "", Edit::Choices(GROUPS)),
     field("keep_prefix", tr_const!("Keep the number before the identifying letters (-1CR2)"), tr_const!("Copies keep it too. A format that writes a number before the letters itself replaces it."), Edit::Flag),
     field("keep_letters", tr_const!("Keep the letters behind the number (-K3a)"), tr_const!("If the format ends with a counter of digits. -K1a and -K1b stay together."), Edit::Flag),
     field("signs", tr_const!("Sign before the name, per identifying letter"), tr_const!("letter = sign, one per line, e.g. W = for none; pages show it in place of -"), Edit::Map),
+=======
+    field("not_numbered", tr_const!("No numbers for"), "", Edit::Choices(DEVICE_GROUPS)),
+>>>>>>> origin/master
 ];
 
 /// The schemes a workflow bundle can name (`workflow_bundle::SCHEMES`).
@@ -337,6 +351,23 @@ pub const KINDS: &[SchemeKind] = &[
             field("charset", tr_const!("Characters the target accepts"), "", Edit::Optional(CHARSET)),
         ],
         command: Command::Object { set: "set_export_profile", param: "profile", remove: "remove_export_profile" },
+        shipped: Vec::new,
+        uses: None,
+    },
+    SchemeKind {
+        kind: "parts_import_scheme",
+        title: tr_const!("Import schemes of parts"),
+        name: NAME,
+        fields: &[
+            field("suppliers", tr_const!("Suppliers"), tr_const!("The suppliers whose catalogs are imported with the scheme by themselves, with * and ?. Empty: every catalog no other scheme names"), Edit::Texts),
+            field("system", tr_const!("Classification system"), tr_const!("The beginning of the name of the classification system the class is taken from. Empty: ECLASS, else the first a product has"), Edit::Text),
+            field("class", tr_const!("Class"), tr_const!("The code of the class of the products without one"), Edit::Text),
+            field("prefix", tr_const!("Prefix"), tr_const!("The first part of the part numbers. Empty: made of the name of the manufacturer"), Edit::Text),
+            field("number", tr_const!("Part number"), tr_const!("The pattern of the part numbers, with {prefix}, {type}, {order} and {class}. Empty: the prefix and the type number with a dot between"), Edit::Text),
+            field("features", tr_const!("Features of a product"), tr_const!("Where the features of a product go; those without a row are read as without a scheme"), Edit::List(FEATURE_RULES)),
+            field("groups", tr_const!("Product groups of the classes"), "", Edit::List(CLASS_GROUPS)),
+        ],
+        command: Command::Fields("set_parts_import_scheme"),
         shipped: Vec::new,
         uses: None,
     },

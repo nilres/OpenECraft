@@ -112,12 +112,15 @@ Check settings	Kontrolindstillinger
 Check {} failed: {}	Kontrol {} mislykkedes: {}
 Checking the project	Projektet kontrolleres
 Checks	Kontroller
+Choose class…	Vælg klasse…
 Circuit	Kreds
 Circuit breaker	Automatsikring
 Circuits	Kredse
 Class	Klasse
+Class name	Klassenavn
 Classes	Klasser
 Classification	Klassifikation
+Classification system	Klassifikationssystem
 Clear filters	Ryd filtre
 Clearance bottom	Afstand nederst
 Clearance top	Afstand øverst
@@ -127,6 +130,7 @@ Close	Luk
 Closed: nothing is routed along it	Spærret: intet føres ad den
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access kræver login: brug Log ind med Cloudflare Access
 Code	Kode
+Code of the class	Klassens kode
 Coding: {}	Kodning: {}
 Coil voltage	Spolespænding
 Collision class	Kollisionsklasse
@@ -380,6 +384,7 @@ Image	Billede
 Images (PNG, JPEG)	Billeder (PNG, JPEG)
 Import	Import
 Import schemes	Importskemaer
+Import schemes of parts	Importskemaer for artikler
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importerer en PLC-hardwarekonfiguration fra AutomationML (f.eks. eksporteret fra TIA Portal): stationer, moduler, adresser, undernet, portforbindelser og variabelkommentarer
 Inch	Tomme
 Incomplete	Ufuldstændig
@@ -1013,6 +1018,7 @@ Successor	Efterfølger
 Summary	Resumé
 Supplementary field	Ekstra felt
 Supplier	Leverandør
+Suppliers	Leverandører
 Supply	Forsyning
 Supply system	Forsyningsnet
 Swing frame	Svingramme
@@ -1048,8 +1054,10 @@ Text height in mm	Teksthøjde i mm
 Text to find	Tekst, der skal søges efter
 Texts	Tekster
 The PLC plugin is switched off	PLC-pluginet er slået fra
+The catalog cannot be read: {}	Kataloget kan ikke læses: {}
 The change could not be made an undo step and was not made	Ændringen kunne ikke blive et fortryd-trin og blev ikke foretaget
 The changes are listed as files only: {}	Ændringerne vises kun som filer: {}
+The classes cannot be read: {}	Klasserne kan ikke læses: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Kommandoerne i deres rækkefølge: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Kopierne får det næste nummer efter det højeste i deres struktur eller afsnit
 The doors shown closed (otherwise they are left out and the inside shows)	Dørene vist lukket (ellers udelades de, og indersiden ses)
@@ -1075,6 +1083,7 @@ The project changed: the simulation starts at rest again	Projektet er ændret: s
 The project has no circuits fed from the mains	Projektet har ingen kredse forsynet fra nettet
 The project has no collected file {}	Projektet har ingen indsamlet fil {}
 The project has no numbering scheme {}	Projektet har intet nummereringsskema {}
+The project has no parts import scheme {}	Projektet har intet importskema for artikler {}
 The project is in no commit yet	Projektet er endnu ikke i noget commit
 The project is not a project folder or split project	Projektet er hverken en projektmappe eller et opdelt projekt
 The project name is empty	Projektnavnet er tomt
@@ -1088,6 +1097,7 @@ The short and long names of the manufacturers and suppliers	De korte og lange na
 The sign-in was cancelled	Login blev annulleret
 The symbol is placed in the project	Symbolet bruges i projektet
 The template has no parameter {}	Skabelonen har ingen parameter {}
+The text is no BMEcat catalog	Teksten er ikke et BMEcat-katalog
 There is a connection symbol at this point already	Der er allerede et forbindelsessymbol i dette punkt
 There is no room for the items side by side	Der er ikke plads til elementerne side om side
 Thermal	Termik
@@ -1245,6 +1255,7 @@ yes	ja
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} har allerede et monteringsplan {}
 {} cannot be operated by hand	{} kan ikke betjenes manuelt
+{} cannot be read: {}	{} kan ikke læses: {}
 {} changes of the operation journal were not in the files yet: they were replayed	{} ændringer i operationsjournalen var endnu ikke i filerne: de er anvendt igen
 {} circuits	{} kredse
 {} does not stand on the floor: choose a part marked for floor mounting	{} står ikke på gulvet: vælg en artikel, der er markeret til gulvmontage

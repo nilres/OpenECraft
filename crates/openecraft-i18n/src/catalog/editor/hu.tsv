@@ -65,6 +65,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = még nincs a kapcsolási rajzon
 A ? is the place of a number not given yet	A ? egy még ki nem adott szám helyét jelöli
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	Egy BMEcat-katalógus, amely magával hozza az osztályozási rendszerét, vagy egy CSV-lista code, name és parent vagy level oszloppal
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	DXF- vagy DWG-rajz grafikaként a megnyitott oldalon, a választott méretarányban
 A DXF or DWG drawing becomes a macro	Egy DXF- vagy DWG-rajzból makró lesz
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Más szakág DXF- vagy DWG-fájlja a rajz alatt: a fájljához kapcsolva, beágyazott másolatként tárolva, az eredeténél fogva elhelyezve
@@ -343,6 +344,7 @@ Aspects of the pages	Az oldalak aspektusai
 Aspects, identifiers and work areas as a file for other projects	Aspektusok, azonosítók és munkaterületek fájlként más projektek számára
 Assembly {}	{} szerelvény
 Assembly: {}	Szerelvény: {}
+Assign	Hozzárendelés
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Összeköttetések hozzárendelése: jelölje ki a kapcsolási rajzon a két készülék közötti vezetékeket › Hozzárendelés kábelköteghez.
 Assign crossed wires	Keresztezett vezetékek hozzárendelése
 Assign numbers	Számok kiosztása
@@ -569,7 +571,10 @@ Circle	Kör
 Circuits of a generic manifold	Általános osztó körei
 Circuits of the schematic	A kapcsolási rajz áramkörei
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	A villámvédelem osztálya: a levezetők távolsága, a lapostetők hálója és a védőszög
+Class of the parts	A cikkek osztálya
 Class {}	{}. osztály
+Class {} assigned to {} parts	{} osztály hozzárendelve {} cikkhez
+Classes (CSV, BMEcat)	Osztályok (CSV, BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	A Claude Code, a Claude Desktop, a VS Code, a Cursor és más ügynökök a Model Context Protocolon keresztül használhatják a szerkesztőben megnyitott projektet. Csak az ezen a számítógépen futó, tokennel rendelkező programok érik el.
 Clear	Törlés
 Clear the search	Keresés törlése
@@ -613,6 +618,7 @@ Click to add to the selected text.	Kattintson a kijelölt szöveghez való hozz�
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Kattintson a következő rész megrajzolásához · még meg nem rajzolt csatlakozási pontok: {} · Esc: befejezés
 Click to insert · Esc cancel	Kattintás: beszúrás · Esc: mégse
 Click to place a comment	Kattintson egy megjegyzés elhelyezéséhez
+Click to place a copy, as often as needed · Esc or right click to finish	Kattintson egy másolat elhelyezéséhez, ahányszor szükséges · Esc vagy jobb kattintás a befejezéshez
 Click to place the markup text	Kattintson a korrektúraszöveg elhelyezéséhez
 Click to place the text from the field below	Kattintson az alábbi mező szövegének elhelyezéséhez
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Kattintson {} elhelyezéséhez ({}), utána még {} · {} forgatás · {} tükrözés · Esc vagy jobb kattintás a befejezéshez
@@ -1403,6 +1409,7 @@ German zones (DIN 18015-3)	Német zónák (DIN 18015-3)
 Getting started	Első lépések
 Give new ID	Új azonosító kiosztása
 Give these pages the next free numbers	Az oldalak a következő szabad számokat kapják
+Gives all imported parts a class and, by the import scheme, its product group	Minden importált cikknek osztályt ad, és az importálási séma szerint a termékcsoportját
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	A nem illeszkedő betűjelű készülékeknek az osztályuk kódját adja (minden funkciójukra); a foglalt azonosító a következő számot kapja
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Új projektazonosítót ad a projektmappának, pl. egy kézzel másolt mappának, amelyből önálló projekt lesz
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	A kiválasztott helyiség ablakainak gyakori árnyékolót ad, leengedi vagy felhúzza az árnyékolóikat, vagy eltávolítja őket; a nappali fényt egy időpontban velük számítja
@@ -1444,6 +1451,7 @@ Handed off as job {}	Átadva {} megbízásként
 Handle	Fogópont
 Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Az elhelyezett elem fogópontja, eltolása, szabad terei, középre igazítása, ismétlése és hossza. Az előnézet mutatja, mit tesz a kattintás.
 Handle: {} · {}: next handle	Fogópont: {} · {}: következő fogópont
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	A kijelölés másolatát a kurzorra akasztja: minden kattintás elhelyez egyet új készülékazonosítókkal, Esc-ig vagy jobb kattintásig; a vágólap változatlan marad
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardverkonfiguráció és PLC-változók a TIA Portalhoz és más PLC-eszközökhöz
 Harness navigator	Kábelköteg-navigátor
 Harness {} cannot be told from another one by its tag: rename it	A(z) {} kábelköteg a jelölése alapján nem különböztethető meg egy másiktól: nevezze át
@@ -2345,6 +2353,7 @@ Open arrow	Nyitott nyíl
 Open as copy	Megnyitás másolatként
 Open as project	Megnyitás projektként
 Open cable ducts	Kábelcsatornák megnyitása
+Open classes…	Osztályok megnyitása…
 Open demo project	Bemutatóprojekt megnyitása
 Open door	Ajtó kinyitása
 Open in a new page tab	Megnyitás új oldallapon
@@ -2765,7 +2774,9 @@ Rails, ducts and busbars shorter than this are hard to cut	Az ennél rövidebb s
 Raised	Felhúzva
 Rated current of the supply	A betáplálás névleges árama
 Read a file of the other system (CSV or JSON) and review the changes	A másik rendszer fájljának (CSV vagy JSON) beolvasása és a változások áttekintése
+Read with the import scheme {}	A(z) {} importálási sémával beolvasva
 Readdress card	Kártya újracímzése
+Reading the classes	Osztályok beolvasása
 Reading the folder…	A mappa olvasása…
 Reading the parts file	Alkatrészfájl beolvasása
 Reading the project folder	A projektmappa olvasása
@@ -3758,6 +3769,7 @@ The point's coordinates in the coordinate reference system	A pont koordinátái 
 The post; its accessories are the table beams, rails and clamps	Az oszlop; tartozékai az asztalgerendák, a sínek és a szorítók
 The pre-planning plugin is switched off	Az előtervezési bővítmény ki van kapcsolva
 The profile is not there any more	A profil már nem létezik
+The program brings no classes: open a file with those of your classification system.	A program nem tartalmaz osztályokat: nyisson meg egy fájlt az Ön osztályozási rendszerének osztályaival.
 The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	A projektet megnyitva tartó program még nem engedte be ezt a számítógépet: a módosításai csak ebben az ablakban vannak, és nem lettek elküldve. Tartsa nyitva, amíg ezt a számítógépet be nem engedik, vagy mentse a módosításokat máshová a Mentés másként paranccsal.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	A program, amelyet a PLC a szimulációban futtat (strukturált szöveg), valamint a PLC bemenetei, kimenetei és változói megfigyeléshez és kézi beállításhoz
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	A projekt már nem tárolható a böngésző fájlrendszerében; mostantól a böngésző adatbázisában tárolódik.
@@ -4542,6 +4554,7 @@ x {}, z {}	x {}, z {}
 {} mm, removed	{} mm, eltávolítva
 {} modules	{} modul
 {} modules, {} kWp	{} modul, {} kWp
+{} more: search for a code or a name	Még {}: keressen kódra vagy névre
 {} moved	{} áthelyezve
 {} names were taken there and were given new ones.	{} név ott már foglalt volt, ezek újat kaptak.
 {} new texts in the dictionary	{} új szöveg a szótárban

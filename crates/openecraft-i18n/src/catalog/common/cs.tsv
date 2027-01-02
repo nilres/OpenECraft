@@ -112,12 +112,15 @@ Check settings	Nastavení kontroly
 Check {} failed: {}	Kontrola {} selhala: {}
 Checking the project	Probíhá kontrola projektu
 Checks	Kontroly
+Choose class…	Vybrat třídu…
 Circuit	Obvod
 Circuit breaker	Jistič
 Circuits	Obvody
 Class	Třída
+Class name	Název třídy
 Classes	Třídy
 Classification	Klasifikace
+Classification system	Klasifikační systém
 Clear filters	Vymazat filtry
 Clearance bottom	Odstup dole
 Clearance top	Odstup nahoře
@@ -127,6 +130,7 @@ Close	Zavřít
 Closed: nothing is routed along it	Uzavřena: nic se po ní nevede
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access vyžaduje přihlášení: použijte Přihlásit přes Cloudflare Access
 Code	Kód
+Code of the class	Kód třídy
 Coding: {}	Kódování: {}
 Coil voltage	Napětí cívky
 Collision class	Třída kolize
@@ -380,6 +384,7 @@ Image	Obrázek
 Images (PNG, JPEG)	Obrázky (PNG, JPEG)
 Import	Import
 Import schemes	Schémata importu
+Import schemes of parts	Schémata importu artiklů
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importuje hardwarovou konfiguraci PLC z AutomationML (např. exportovanou z TIA Portal): stanice, moduly, adresy, podsítě, spojení portů a komentáře proměnných
 Inch	Palec
 Incomplete	Neúplné
@@ -1013,6 +1018,7 @@ Successor	Nástupce
 Summary	Shrnutí
 Supplementary field	Doplňkové pole
 Supplier	Dodavatel
+Suppliers	Dodavatelé
 Supply	Zásobování
 Supply system	Napájecí síť
 Swing frame	Výklopný rám
@@ -1048,8 +1054,10 @@ Text height in mm	Výška textu v mm
 Text to find	Hledaný text
 Texts	Texty
 The PLC plugin is switched off	Plugin PLC je vypnutý
+The catalog cannot be read: {}	Katalog nelze přečíst: {}
 The change could not be made an undo step and was not made	Změna se nemohla stát krokem zpět a nebyla provedena
 The changes are listed as files only: {}	Změny jsou uvedeny jen jako soubory: {}
+The classes cannot be read: {}	Třídy nelze přečíst: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Příkazy v jejich pořadí: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Kopie dostanou číslo následující po nejvyšším v jejich struktuře nebo sekci
 The doors shown closed (otherwise they are left out and the inside shows)	Dveře zobrazené zavřené (jinak jsou vynechány a je vidět vnitřek)
@@ -1075,6 +1083,7 @@ The project changed: the simulation starts at rest again	Projekt se změnil: sim
 The project has no circuits fed from the mains	Projekt nemá žádné obvody napájené ze sítě
 The project has no collected file {}	Projekt nemá shromážděný soubor {}
 The project has no numbering scheme {}	Projekt nemá schéma číslování {}
+The project has no parts import scheme {}	Projekt nemá schéma importu artiklů {}
 The project is in no commit yet	Projekt zatím není v žádném commitu
 The project is not a project folder or split project	Projekt není ani složka projektu, ani dělený projekt
 The project name is empty	Název projektu je prázdný
@@ -1088,6 +1097,7 @@ The short and long names of the manufacturers and suppliers	Krátké a dlouhé n
 The sign-in was cancelled	Přihlášení bylo zrušeno
 The symbol is placed in the project	Symbol je v projektu použit
 The template has no parameter {}	Šablona nemá parametr {}
+The text is no BMEcat catalog	Text není katalog BMEcat
 There is a connection symbol at this point already	V tomto bodě už symbol spojení je
 There is no room for the items side by side	Prvky se vedle sebe nevejdou
 Thermal	Tepelné poměry
@@ -1246,6 +1256,7 @@ yes	ano
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} už má montážní rovinu {}
 {} cannot be operated by hand	{} nelze ovládat ručně
+{} cannot be read: {}	{} nelze přečíst: {}
 {} changes of the operation journal were not in the files yet: they were replayed	Změny deníku operací, které ještě nebyly v souborech, byly znovu použity: {}
 {} circuits	Obvody: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} nestojí na podlaze: zvolte artikl označený pro montáž na podlahu

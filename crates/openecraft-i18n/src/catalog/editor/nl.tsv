@@ -65,6 +65,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = nog niet in het schema
 A ? is the place of a number not given yet	Een ? staat op de plaats van een nog niet toegekend nummer
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	Een BMEcat-catalogus die zijn classificatiesysteem meebrengt, of een CSV-lijst met de kolommen code, name en parent of level
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Een DXF- of DWG-tekening als grafiek op de geopende pagina, op de gekozen schaal
 A DXF or DWG drawing becomes a macro	Een DXF- of DWG-tekening wordt een macro
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Een DXF of DWG van een ander vakgebied onder de tekening: gekoppeld aan het bestand, bewaard als ingesloten kopie, geplaatst op basis van de oorsprong
@@ -343,6 +344,7 @@ Aspects of the pages	Aspecten van de pagina's
 Aspects, identifiers and work areas as a file for other projects	Aspecten, aanduidingen en werkgebieden als bestand voor andere projecten
 Assembly {}	Samenstel {}
 Assembly: {}	Samenstel: {}
+Assign	Toewijzen
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Verbindingen toewijzen: selecteer in het schema de draden tussen twee apparaten › Aan kabelboom toewijzen.
 Assign crossed wires	Gekruiste draden toewijzen
 Assign numbers	Nummers toekennen
@@ -569,7 +571,10 @@ Circle	Cirkel
 Circuits of a generic manifold	Groepen van een generieke verdeler
 Circuits of the schematic	Stroomkringen van het schema
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Klasse van de bliksembeveiliging: de afstand van de afleidingen, de maas van platte daken en de beschermingshoek
+Class of the parts	Klasse van de artikelen
 Class {}	Klasse {}
+Class {} assigned to {} parts	Klasse {} toegewezen aan {} artikelen
+Classes (CSV, BMEcat)	Klassen (CSV, BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor en andere agents kunnen het in de editor geopende project gebruiken via het Model Context Protocol. Alleen programma's op deze computer met het token bereiken het.
 Clear	Wissen
 Clear the search	Zoekopdracht wissen
@@ -613,6 +618,7 @@ Click to add to the selected text.	Klik om aan de geselecteerde tekst toe te voe
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Klik om het volgende deel te tekenen · nog niet getekende aansluitpunten: {} · Esc om te stoppen
 Click to insert · Esc cancel	Klik om in te voegen · Esc annuleert
 Click to place a comment	Klik om een opmerking te plaatsen
+Click to place a copy, as often as needed · Esc or right click to finish	Klik om een kopie te plaatsen, zo vaak als nodig · Esc of rechtsklik om te stoppen
 Click to place the markup text	Klik om de markeringstekst te plaatsen
 Click to place the text from the field below	Klik om de tekst uit het veld hieronder te plaatsen
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Klik om {} van {} te plaatsen, daarna nog {} · {} draaien · {} spiegelen · Esc of rechtsklik om te stoppen
@@ -1402,6 +1408,7 @@ German zones (DIN 18015-3)	Duitse zones (DIN 18015-3)
 Getting started	Aan de slag
 Give new ID	Nieuwe ID geven
 Give these pages the next free numbers	Deze pagina's de volgende vrije nummers geven
+Gives all imported parts a class and, by the import scheme, its product group	Geeft alle geïmporteerde artikelen een klasse en volgens het importschema hun productgroep
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Geeft de apparaten waarvan de letters niet passen de code van hun klasse (al hun functies); een aanduiding die al bezet is, krijgt het volgende nummer
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Geeft de projectmap een nieuwe project-ID, bijv. een met de hand gekopieerde map die een eigen project moet worden
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Geeft de ramen van de gekozen ruimte een gangbare zonwering, laat hun zonwering neer of op, of neemt die weg; het daglicht op een moment wordt ermee berekend
@@ -1443,6 +1450,7 @@ Handed off as job {}	Overgedragen als opdracht {}
 Handle	Grijppunt
 Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Grijppunt, verschuiving, afstanden, centreren, herhalen en lengte van wat wordt geplaatst. Het voorbeeld toont wat de klik doet.
 Handle: {} · {}: next handle	Grijppunt: {} · {}: volgend grijppunt
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	Hangt een kopie van de selectie aan de cursor: elke klik plaatst er een met nieuwe apparaataanduidingen, tot Esc of een rechtsklik; het klembord blijft zoals het is
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwareconfiguratie en PLC-variabelen voor TIA Portal en andere PLC-tools
 Harness navigator	Kabelboomnavigator
 Harness {} cannot be told from another one by its tag: rename it	Kabelboom {} is aan zijn tag niet van een andere te onderscheiden: hernoem hem
@@ -2342,6 +2350,7 @@ Open arrow	Open pijl
 Open as copy	Openen als kopie
 Open as project	Openen als project
 Open cable ducts	Kabelgoten openen
+Open classes…	Klassen openen…
 Open demo project	Demoproject openen
 Open door	Deur openen
 Open in a new page tab	In een nieuw paginatabblad openen
@@ -2762,7 +2771,9 @@ Rails, ducts and busbars shorter than this are hard to cut	Rails, goten en stroo
 Raised	Omhoog
 Rated current of the supply	Nominale stroom van de voeding
 Read a file of the other system (CSV or JSON) and review the changes	Een bestand van het andere systeem (CSV of JSON) lezen en de wijzigingen beoordelen
+Read with the import scheme {}	Gelezen met het importschema {}
 Readdress card	Kaart opnieuw adresseren
+Reading the classes	Klassen worden gelezen
 Reading the folder…	Map lezen…
 Reading the parts file	Onderdelenbestand lezen
 Reading the project folder	Projectmap wordt gelezen
@@ -3758,6 +3769,7 @@ The point's coordinates in the coordinate reference system	De coördinaten van h
 The post; its accessories are the table beams, rails and clamps	De paal; de toebehoren zijn de tafelliggers, rails en klemmen
 The pre-planning plugin is switched off	De voorplanningsplugin is uitgeschakeld
 The profile is not there any more	Het profiel bestaat niet meer
+The program brings no classes: open a file with those of your classification system.	Het programma brengt geen klassen mee: open een bestand met die van uw classificatiesysteem.
 The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Het programma dat het project geopend heeft, heeft deze computer nog niet toegelaten: uw wijzigingen staan alleen in dit venster en zijn niet verzonden. Houd het open tot deze computer is toegelaten, of bewaar de wijzigingen op een andere plaats met Opslaan als.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Het programma dat de PLC in de simulatie uitvoert (gestructureerde tekst) en de ingangen, uitgangen en variabelen ervan om te volgen en handmatig in te stellen
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Het project kan niet meer in het bestandssysteem van de browser worden bewaard; het wordt vanaf nu in de database van de browser bewaard.
@@ -4542,6 +4554,7 @@ x {}, z {}	x {}, z {}
 {} mm, removed	{} mm, verwijderd
 {} modules	{} modules
 {} modules, {} kWp	{} modules, {} kWp
+{} more: search for a code or a name	Nog {}: zoek op een code of een naam
 {} moved	{} verplaatst
 {} names were taken there and were given new ones.	{} namen waren daar al in gebruik en kregen nieuwe.
 {} new texts in the dictionary	{} nieuwe teksten in het woordenboek

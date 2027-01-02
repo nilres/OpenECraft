@@ -131,11 +131,11 @@ fn list_connections(prj: &Project, _: &Args) -> Result<Value, String> {
     let endpoint = |pin: openecraft_core::netlist::PinRef| {
         json!({"symbol":prj.pages[pin.page].symbols[pin.sym].id,"pin":pin.pin})
     };
+    let pairs = openecraft_core::core_rules::PairsAsked::new(prj);
     let groupings = openecraft_core::wirenum::groupings(prj, &open);
     // The first point of a connection counts.
     let planned: HashMap<connection::ConnectionKey, &str> =
         prj.pages.iter().flat_map(|pg| &pg.conn_defs).rev().filter_map(|c| c.planned().map(|(a, b)| (connection::ConnectionKey::new(a.into(), b.into()), c.group.as_str()))).collect();
-    let pairs = openecraft_core::core_rules::PairsAsked::new(prj);
     let cables: HashMap<&str, &Cable> = prj.cables.iter().rev().map(|c| (c.tag.as_str(), c)).collect();
     Ok(Value::Array(openecraft_core::netlist::connections_as_drawn(prj, &openecraft_core::netlist::connections(prj, &potentials, &open)).iter().map(|c| {
         let group = c.wires.first().map_or_else(|| planned.get(&c.key).copied(), |w| groupings.get(&w.1).map(String::as_str)).unwrap_or_default();

@@ -8,6 +8,7 @@ fn sample(k: &SchemeKind) -> Value {
         "numbering_scheme" => json!({ "kind": "symbol", "segments": [{ "key": "plant", "name": "Plant", "step": 10 }, { "key": "symbol", "name": "", "step": 1 }] }),
         "revision_index_scheme" => json!({ "name": "Rev", "elements": [{ "kind": "separator", "text": "R" }, { "kind": "counter", "characters": "", "width": 2, "filler": "0" }] }),
         "macro_update_scheme" => json!({ "name": "Drives", "macros": ["Drive*"], "pages": ["10?"], "new_version": true }),
+        "parts_import_scheme" => json!({ "name": "Sample", "suppliers": ["Sample*"], "system": "TEST", "class": "12", "prefix": "SMP", "number": "{prefix}.{order}", "features": [{ "feature": "T001", "property": "part.width", "pattern": "" }], "groups": [{ "class": "12*", "group": "Signals", "subgroup": "" }] }),
         "import_scheme" => json!({ "name": "ERP", "system": "erp", "key": { "column": "Tag", "convert": "trim(value)" }, "id": { "column": "Id", "convert": "" }, "fields": [{ "field": "part", "column": "Part", "convert": "" }], "missing": "mark" }),
         "export_profile" => json!({ "name": "PLC", "exporter": "plc_variables", "language": "", "options": {}, "charset": { "extra": "_", "replacement": "_", "unicode": true, "max_len": 24, "no_leading_digit": true, "collapse": false } }),
         "workflow_bundle" => json!({ "name": "Supplier", "description": "Handover", "schemes": {} }),
@@ -129,7 +130,7 @@ fn every_choice_of_a_group_is_taken() {
         let all = fields.iter().filter_map(|f| if let Edit::Choice(all) = f.edit { Some((f.key, all)) } else { None });
         all.flat_map(|(key, all)| all.iter().map(move |(v, _)| (key, *v))).collect()
     };
-    for (key, v, sub) in choices(NUMBER_GROUPS).into_iter().map(|(k, v)| (k, v, false)).chain(choices(SUB).into_iter().map(|(k, v)| (k, v, true))) {
+    for (key, v, sub) in choices(GROUPS).into_iter().map(|(k, v)| (k, v, false)).chain(choices(SUB).into_iter().map(|(k, v)| (k, v, true))) {
         let mut scheme = k.complete(sample(k));
         let group = &mut scheme["wires"]["groups"][0];
         let at = if sub { &mut group["sub"] } else { group };

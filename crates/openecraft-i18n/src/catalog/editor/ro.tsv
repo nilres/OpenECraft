@@ -65,6 +65,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = încă nu este în schemă
 A ? is the place of a number not given yet	Un ? ține locul unui număr încă neatribuit
+A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	Un catalog BMEcat care își aduce sistemul de clasificare sau o listă CSV cu coloanele code, name și parent sau level
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Un desen DXF sau DWG ca grafică pe pagina deschisă, la scara aleasă
 A DXF or DWG drawing becomes a macro	Un desen DXF sau DWG devine un macro
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Un DXF sau DWG al altei specialități sub desen: legat de fișierul său, păstrat ca o copie încorporată, plasat după originea sa
@@ -342,6 +343,7 @@ Aspects of the pages	Aspectele paginilor
 Aspects, identifiers and work areas as a file for other projects	Aspecte, identificatori și zone de lucru ca fișier pentru alte proiecte
 Assembly {}	Ansamblu {}
 Assembly: {}	Ansamblu: {}
+Assign	Atribuire
 Assign connections: select the wires between two devices in the schematic › Assign to harness.	Atribuire conexiuni: selectați în schemă conductoarele dintre două dispozitive › Atribuire la cablaj.
 Assign crossed wires	Atribuire conductoare intersectate
 Assign numbers	Atribuie numere
@@ -568,7 +570,10 @@ Circle	Cerc
 Circuits of a generic manifold	Circuitele unui distribuitor generic
 Circuits of the schematic	Circuitele schemei
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Clasa protecției contra trăsnetului: distanța dintre conductoarele de coborâre, ochiul acoperișurilor plate și unghiul de protecție
+Class of the parts	Clasa articolelor
 Class {}	Clasa {}
+Class {} assigned to {} parts	Clasa {} atribuită la {} articole
+Classes (CSV, BMEcat)	Clase (CSV, BMEcat)
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor și alți agenți pot folosi proiectul deschis în editor prin Model Context Protocol. Doar programele de pe acest computer care au tokenul ajung la el.
 Clear	Golire
 Clear the search	Șterge căutarea
@@ -612,6 +617,7 @@ Click to add to the selected text.	Faceți clic pentru a adăuga la textul selec
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Faceți clic pentru a desena partea următoare · puncte de conexiune încă nedesenate: {} · Esc pentru a termina
 Click to insert · Esc cancel	Clic pentru inserare · Esc anulează
 Click to place a comment	Faceți clic pentru a plasa un comentariu
+Click to place a copy, as often as needed · Esc or right click to finish	Faceți clic pentru a plasa o copie, ori de câte ori este nevoie · Esc sau clic dreapta pentru a termina
 Click to place the markup text	Faceți clic pentru a plasa textul adnotării
 Click to place the text from the field below	Faceți clic pentru a plasa textul din câmpul de mai jos
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Clic pentru a plasa {} din {}, apoi încă {} · {} rotire · {} oglindire · Esc sau clic dreapta pentru a termina
@@ -1401,6 +1407,7 @@ German zones (DIN 18015-3)	Zone germane (DIN 18015-3)
 Getting started	Primii pași
 Give new ID	Dă ID nou
 Give these pages the next free numbers	Dă acestor pagini următoarele numere libere
+Gives all imported parts a class and, by the import scheme, its product group	Dă tuturor articolelor importate o clasă și, după schema de import, grupa lor de produse
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Atribuie dispozitivelor ale căror litere nu corespund codul clasei lor (tuturor funcțiilor lor); un identificator deja folosit primește următorul număr
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Dă dosarului de proiect un ID de proiect nou, de ex. unui dosar copiat manual care urmează să fie un proiect separat
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Atribuie ferestrelor încăperii alese o jaluzea uzuală, le coboară sau le ridică jaluzelele ori le elimină; lumina naturală la un moment dat se calculează cu ele
@@ -1442,6 +1449,7 @@ Handed off as job {}	Predat ca o comandă de lucru {}
 Handle	Punct de prindere
 Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Punctul de prindere, decalajul, distanțele, centrarea, repetarea și lungimea elementului plasat. Previzualizarea arată ce face clicul.
 Handle: {} · {}: next handle	Punct de prindere: {} · {}: punctul următor
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	Agață de cursor o copie a selecției: fiecare clic plasează una cu identificatori noi de dispozitiv, până la Esc sau un clic dreapta; clipboardul rămâne neschimbat
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configurație hardware și variabile PLC pentru TIA Portal și alte instrumente PLC
 Harness navigator	Navigator de cablaje
 Harness {} cannot be told from another one by its tag: rename it	Cablajul {} nu se deosebește de altul după etichetă: redenumiți-l
@@ -2341,6 +2349,7 @@ Open arrow	Săgeată deschisă
 Open as copy	Deschide ca o copie
 Open as project	Deschidere ca proiect
 Open cable ducts	Deschide canalele de cabluri
+Open classes…	Deschidere clase…
 Open demo project	Deschidere proiect demonstrativ
 Open door	Deschidere ușă
 Open in a new page tab	Deschidere într-o filă de pagină nouă
@@ -2761,7 +2770,9 @@ Rails, ducts and busbars shorter than this are hard to cut	Șinele, canalele și
 Raised	Ridicată
 Rated current of the supply	Curentul nominal al alimentării
 Read a file of the other system (CSV or JSON) and review the changes	Citiți un fișier al celuilalt sistem (CSV sau JSON) și examinați modificările
+Read with the import scheme {}	Citit cu schema de import {}
 Readdress card	Readresare card
+Reading the classes	Se citesc clasele
 Reading the folder…	Se citește folderul…
 Reading the parts file	Se citește fișierul de piese
 Reading the project folder	Se citește dosarul proiectului
@@ -3753,6 +3764,7 @@ The point's coordinates in the coordinate reference system	Coordonatele punctulu
 The post; its accessories are the table beams, rails and clamps	Stâlpul; accesoriile lui sunt grinzile mesei, șinele și clemele
 The pre-planning plugin is switched off	Pluginul de preplanificare este dezactivat
 The profile is not there any more	Profilul nu mai există
+The program brings no classes: open a file with those of your classification system.	Programul nu aduce clase: deschideți un fișier cu cele ale sistemului dumneavoastră de clasificare.
 The program that has the project open has not let this computer in yet: your changes are only in this window and have not been sent. Keep it open until this computer is let in, or keep the changes in another place with Save as.	Programul care are proiectul deschis nu a admis încă acest computer: modificările dvs. sunt doar în această fereastră și nu au fost trimise. Țineți-o deschisă până când acest computer este admis sau păstrați modificările în alt loc cu Salvare ca.
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Programul pe care PLC-ul îl rulează în simulare (Text structurat) și intrările, ieșirile și variabilele lui, de urmărit și de setat manual
 The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Proiectul nu mai poate fi păstrat în sistemul de fișiere al browserului; de acum este păstrat în baza de date a browserului.
@@ -4537,6 +4549,7 @@ x {}, z {}	x {}, z {}
 {} mm, removed	{} mm, eliminat
 {} modules	{} module
 {} modules, {} kWp	{} module, {} kWp
+{} more: search for a code or a name	Încă {}: căutați un cod sau un nume
 {} moved	{} mutat
 {} names were taken there and were given new ones.	{} nume erau deja folosite acolo și au primit altele noi.
 {} new texts in the dictionary	{} texte noi în dicționar
