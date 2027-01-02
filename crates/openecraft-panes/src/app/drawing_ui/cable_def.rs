@@ -27,6 +27,8 @@ struct Asked {
     number_cores: bool,
     assign: bool,
     part: Option<Box<Part>>,
+    /// The name typed for the drawn shield.
+    shield: Option<String>,
     /// Values of the cable typed into the rows of its properties.
     values: Vec<Open>,
     /// The definition was changed by a click: a step of its own.
@@ -70,6 +72,9 @@ impl PropertiesState<'_> {
                     self.asked.error(e);
                 }
             }
+        }
+        if let Some(name) = asked.shield {
+            edits.push(Step::NameShield(pi, id, name));
         }
         if let Some(text) = asked.cores {
             edits.push(Step::Cores(cable_tag, text));
@@ -228,7 +233,12 @@ impl PropertiesState<'_> {
     fn cable_def_display(&mut self, ui: &mut egui::Ui, def: &mut CableDef, asked: &mut Asked) {
         let prj = &self.session.prj;
         ui.label(tr("Display"));
-        ui.checkbox(&mut def.shield, tr("Shield"));
+        ui.horizontal(|ui| {
+            ui.checkbox(&mut def.shield, tr("Shield"));
+            if def.shield {
+                asked.shield = cables_ui::shield_name_input(ui, def, self.plugins.command("show_shield").is_some());
+            }
+        });
         let object = properties::Object::Cable(def.cable.clone());
         let mut keys: Vec<String> = def.shown_keys().into_iter().map(String::from).collect();
         let (n, mut moved, mut removed) = (keys.len(), None, None);

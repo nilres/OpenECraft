@@ -556,6 +556,24 @@ fn the_context_menus_of_the_layout_run_the_same_step_as_the_command() {
     assert_eq!(app.session.history.rev, rev);
 }
 
+/// F06.12: a tracked connection stays highlighted on the other pages until it is switched off.
+#[test]
+fn tracking_a_potential_is_switched_on_and_off_by_its_command() {
+    let (mut app, ctx) = app();
+    let (page, wire) = app.session.prj.pages.iter().enumerate().find_map(|(i, p)| p.wires.first().map(|w| (i, w.id))).unwrap();
+    app.goto_page(page, 0);
+    app.editor.selection.clear();
+    assert!(!app.cmd_enabled(Cmd::TrackPotential));
+    app.editor.selection = [wire].into_iter().collect();
+    app.run(&ctx, Cmd::TrackPotential);
+    assert_eq!(app.cmd_checked(Cmd::TrackPotential), Some(true));
+    assert_eq!(app.cmd_checked(Cmd::TrackNet), Some(false));
+    assert!(app.editor.tracking.as_ref().unwrap().wires.contains(&(page, wire)));
+    app.editor.selection.clear();
+    app.run(&ctx, Cmd::TrackPotential);
+    assert_eq!(app.cmd_checked(Cmd::TrackPotential), Some(false), "without a wire selected it ends");
+}
+
 #[test]
 fn go_to_leads_from_the_page_to_the_layout_and_back() {
     use openecraft_panes::app::go_to_ui::{entries, Target};
