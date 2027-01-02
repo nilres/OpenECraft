@@ -595,7 +595,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("search", &["format_lang", "model", "options", "properties", "schema", "structure", "symbols"]),
     ("unplaced", &["index", "letter_codes", "model", "ops", "parts", "plc", "plc_hw", "plugs", "symbols"]),
     ("function_texts", &["frame", "functions", "model", "properties", "representation", "structure"]),
-    ("unused_items", &["block_format", "forms", "frame", "functions", "marking", "model", "preplanning", "properties"]),
+    // schema: the short name of a property, which a placeholder may say (F11.1)
+    ("unused_items", &["block_format", "forms", "frame", "functions", "marking", "model", "preplanning", "properties", "schema"]),
     ("mounting", &["model"]),
     ("wirenum", &["frame", "model", "netlist"]),
     ("changes", &["engine", "model", "options"]),

@@ -2505,6 +2505,8 @@ Part {} contains itself: {}	Artikel {} enthält sich selbst: {}	L'article {} se 
 Part {} has no position number in the bill of materials	Artikel {} hat keine Positionsnummer in der Stückliste	L'article {} n'a pas de numéro de position dans la nomenclature	El artículo {} no tiene número de posición en la lista de materiales
 Part {} is a variant of itself: {}	Artikel {} ist eine Variante seiner selbst: {}	L'article {} est une variante de lui-même : {}	El artículo {} es una variante de sí mismo: {}
 Part {} is {} in the PLM system (used by {})	Artikel {} ist im PLM-System {} (verwendet von {})	L'article {} est {} dans le système PLM (utilisé par {})	El artículo {} está {} en el sistema PLM (usado por {})
+Part {} names no connection points of a single terminal	Artikel {} nennt keine Anschlüsse einer einzelnen Klemme	L'article {} ne nomme pas les points de raccordement d'une seule borne	El artículo {} no nombra los puntos de conexión de un solo borne
+Part {} names the designation of its terminal; all terminals that get it would be one	Artikel {} nennt die Bezeichnung seiner Klemme; alle Klemmen, die ihn bekommen, wären eine	L'article {} nomme la désignation de sa borne ; toutes les bornes qui le reçoivent n'en feraient qu'une	El artículo {} nombra la designación de su borne; todos los bornes que lo reciban serían uno solo
 Part {}, function {}: the project has no symbol {}	Artikel {}, Funktion {}: Das Projekt hat kein Symbol {}	Article {}, fonction {} : le projet n'a pas de symbole {}	Artículo {}, función {}: el proyecto no tiene ningún símbolo {}
 Part {}, function {}: the symbol {} has another number of connection points	Artikel {}, Funktion {}: Das Symbol {} hat eine andere Zahl von Anschlüssen	Article {}, fonction {} : le symbole {} a un autre nombre de points de connexion	Artículo {}, función {}: el símbolo {} tiene otro número de puntos de conexión
 Part {}: a discrepancy has no field	Artikel {}: einer Abweichung fehlt das Feld	Article {} : un écart n'a pas de champ	Artículo {}: una discrepancia no tiene campo
@@ -4364,6 +4366,7 @@ Utilisation (%)	Auslastung (%)	Utilisation (%)	Utilización (%)
 Utilization category	Gebrauchskategorie	Catégorie d'emploi	Categoría de empleo
 Vacuum	Vakuum	Vide	Vacío
 Values of placed macros	Werte platzierter Makros	Valeurs des macros placées	Valores de macros colocadas
+Values set for the whole project	Für das ganze Projekt gesetzte Werte	Valeurs définies pour tout le projet	Valores definidos para todo el proyecto
 Valve actuator	Ventilantrieb	Servomoteur de vanne	Actuador de válvula
 Valve actuator (open / close)	Ventilantrieb (Auf / Zu)	Servomoteur de vanne (ouvert / fermé)	Actuador de válvula (abrir / cerrar)
 Valve function	Ventilfunktion	Fonction du distributeur	Función de la válvula
@@ -4844,8 +4847,14 @@ is not empty	ist nicht leer	n'est pas vide	no está vacío
 is one of	ist eines von	est l'un de	es uno de
 it has a wiring order	es hat eine Verdrahtungsreihenfolge	il a un ordre de câblage	tiene un orden de cableado
 it has neither a table of PLC tags nor a block of SimaticML	Darin ist weder eine Tabelle mit SPS-Variablen noch ein Baustein in SimaticML	Il n'y a ni table de variables API ni bloc SimaticML	No hay ni tabla de variables PLC ni bloque de SimaticML
+it has the part of its area	sie hat den Artikel ihres Bereichs	elle a l'article de sa zone	tiene el artículo de su zona
+it is a level of a multi-level terminal	sie ist eine Etage einer Etagenklemme	elle est un étage d'une borne à plusieurs étages	es un nivel de un borne de varios niveles
 it is not a text in UTF-8	Es ist kein Text in UTF-8	Ce n'est pas un texte en UTF-8	No es un texto en UTF-8
+it is open	sie ist offen	elle est ouverte	está abierto
+it is placed by itself in the panel layout	sie ist im Schaltschrankaufbau einzeln platziert	elle est placée seule dans l'implantation de l'armoire	está colocado solo en el diseño del armario
 its language	seine Sprache	son langage	su lenguaje
+its page is not evaluated	ihre Seite wird nicht ausgewertet	sa page n'est pas évaluée	su página no se evalúa
+its part names no connection points; give a part or their number	ihr Artikel nennt keine Anschlüsse; geben Sie einen Artikel oder ihre Anzahl an	son article ne nomme aucun point de raccordement ; indiquez un article ou leur nombre	su artículo no nombra puntos de conexión; indique un artículo o su número
 its size cannot be read: write it alone and with its unit, as 14 AWG, 250 kcmil or 2.5 mm²	die Größe ist nicht lesbar: allein und mit Einheit schreiben, wie 14 AWG, 250 kcmil oder 2.5 mm²	sa taille est illisible : l'écrire seule et avec son unité, comme 14 AWG, 250 kcmil ou 2.5 mm²	su tamaño no se puede leer: escríbalo solo y con su unidad, como 14 AWG, 250 kcmil o 2.5 mm²
 its targets are drawn	seine Ziele sind gezeichnet	ses cibles sont dessinées	sus destinos están dibujados
 ivory	elfenbein	ivoire	marfil
@@ -4956,6 +4965,7 @@ on page {}	auf Seite {}	sur la page {}	en la página {}
 on the door	auf der Tür	sur la porte	en la puerta
 on the left	links	à gauche	a la izquierda
 on the right	rechts	à droite	a la derecha
+one drawing has {} connected connection points, the part has {}	eine Darstellung hat {} verbundene Anschlüsse, der Artikel hat {}	une représentation a {} points de raccordement raccordés, l'article en a {}	una representación tiene {} puntos de conexión conectados, el artículo tiene {}
 one tag for several parts of their own, not renamed	ein Kennzeichen für mehrere eigenständige Teile, nicht umbenannt	un repère pour plusieurs éléments indépendants, non renommé	una designación para varios elementos independientes, no renombrada
 open connection point on one of a net: joined there, not joined in QElectroTech	offener Anschluss auf dem eines Netzes: dort verbunden, in QElectroTech nicht verbunden	point de connexion libre sur celui d'un réseau : reliés là, non reliés dans QElectroTech	punto de conexión libre sobre uno de una red: unidos ahí, no unidos en QElectroTech
 orange	orange	orange	naranja
@@ -5337,6 +5347,7 @@ yellow	gelb	jaune	amarillo
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} Änderungen des Operationsjournals waren noch nicht in den Dateien: sie wurden erneut auf die Dateien angewendet, die ein anderes Programm inzwischen geändert hat	{} modifications du journal des transactions n'étaient pas encore dans les fichiers : elles ont été rejouées sur les fichiers qu'un autre programme a modifiés depuis	{} cambios del diario de operaciones aún no estaban en los archivos: se volvieron a aplicar sobre los archivos que otro programa cambió desde entonces
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} Änderungen ganzer Felder im Operationsjournal können nicht erneut angewendet werden: das Journal enthält ihre Werte nicht	{} modifications de champs entiers dans le journal des transactions ne peuvent pas être rejouées : le journal ne contient pas leurs valeurs	{} cambios de campos completos en el diario de operaciones no se pueden volver a aplicar: el diario no contiene sus valores
 {} connection markers, {} placeholders and {} transfers on the schematic pages were left out	{} Verbindungsmarken, {} Platzhalter und {} Übergaben auf den Stromlaufplanseiten wurden ausgelassen	{} repères de connexion, {} espaces réservés et {} reports sur les pages de schéma ont été ignorés	{} marcas de conexión, {} marcadores de posición y {} transferencias en las páginas de esquema se omitieron
+{} connection points are connected, the part has {}; it is only taken apart when the designations are given anew	{} Anschlüsse sind verbunden, der Artikel hat {}; sie wird nur geteilt, wenn die Bezeichnungen neu vergeben werden	{} points de raccordement sont raccordés, l'article en a {} ; elle n'est divisée que si les désignations sont attribuées à nouveau	{} puntos de conexión están conectados, el artículo tiene {}; solo se divide si las designaciones se asignan de nuevo
 {} custom property values moved to property rows	{} Werte benutzerdefinierter Eigenschaften wurden in Eigenschaftszeilen verschoben	{} valeurs de propriétés personnalisées déplacées vers des lignes de propriétés	{} valores de propiedades personalizadas movidos a filas de propiedades
 {} device and cable references saved as ids	{} Verweise auf Geräte und Kabel als IDs gespeichert	{} références d'appareils et de câbles enregistrées en ID	{} referencias a aparatos y cables guardadas como ID
 {} device, cable and harness names saved as rows	{} Namen von Geräten, Kabeln und Kabelbäumen als Zeilen gespeichert	{} noms d'appareils, de câbles et de faisceaux enregistrés en lignes	{} nombres de aparatos, cables y mazos guardados como filas
@@ -5843,6 +5854,8 @@ yellow	gelb	jaune	amarillo
 {}: no value, said by {}	{}: kein Wert, laut {}	{} : aucune valeur, selon {}	{}: sin valor, según {}
 {}: none for this cross-section	{}: keine für diesen Querschnitt	{} : aucun pour cette section	{}: ninguno para esta sección
 {}: not in the single-line diagram	{}: nicht im Übersichtsschaltplan	{} : absent du schéma unifilaire	{}: no está en el esquema unifilar
+{}: not optimized, nothing is changed: a potential would be parted	{}: nicht optimiert, nichts ist geändert: ein Potential würde getrennt	{} : non optimisé, rien n'est modifié : un potentiel serait séparé	{}: no optimizado, no se cambia nada: un potencial quedaría separado
+{}: not optimized, nothing is changed: two potentials would be connected	{}: nicht optimiert, nichts ist geändert: zwei Potentiale würden verbunden	{} : non optimisé, rien n'est modifié : deux potentiels seraient reliés	{}: no optimizado, no se cambia nada: dos potenciales quedarían conectados
 {}: not placed in the panel layout	{}: nicht im Schaltschrank-Layout platziert	{} : non placé dans l'implantation de l'armoire	{}: no colocado en la distribución del armario
 {}: not set	{}: nicht gesetzt	{} : non défini	{}: sin definir
 {}: not verified, a load behind it has no designation, its rated current is not known	{}: nicht nachgewiesen, ein Verbraucher dahinter hat kein Kennzeichen, sein Bemessungsstrom ist nicht bekannt	{} : non vérifié, une charge en aval n'a pas de repère, son courant assigné n'est pas connu	{}: no verificado, una carga aguas abajo no tiene identificador, su corriente asignada no se conoce

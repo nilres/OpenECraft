@@ -235,6 +235,7 @@ Connection point designation or number (1, 2, …)	Designação do ponto de cone
 Connection point designations separated by commas or blanks	Designações dos pontos de conexão separadas por vírgulas ou espaços
 Connection point designations, comma separated, e.g. 13,14	Designações dos pontos de conexão, separadas por vírgula, por exemplo, 13,14
 Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)	Ponto de conexão, p. ex. -K1:13, ou um dispositivo, p. ex. -K1 (todos os seus pontos de conexão)
+Connection points keep their designations and only connected ones without one get one (default); false: all are given anew, those of points nothing is connected to are cleared	Os pontos de conexão mantêm suas designações e só os conectados sem designação recebem uma (padrão); false: todas são atribuídas de novo, as dos pontos aos quais nada está conectado são apagadas
 Connector id (required unless removing)	ID do conector (obrigatório, exceto ao remover)
 Connects two connection points with wires routed around symbols and other wires	Conecta dois pontos de conexão com fios roteados em torno de símbolos e outros fios
 Constraints of the panel layout	Restrições do layout do painel
@@ -636,6 +637,7 @@ Ids of the pages to move, instead of or beside their names	IDs das páginas a mo
 Ids of the symbols of the pins to move (see get_plug)	Ids dos símbolos dos pinos a mover (ver get_plug)
 Ids of the symbols of the pins to number (see get_plug); without them all	Ids dos símbolos dos pinos a numerar (ver get_plug); sem eles, todos
 Ids of the terminals (see get_strip)	Ids dos bornes (ver get_strip)
+Ids of the terminals or pieces to optimise (see get_strip), also of terminals drawn once; without them all of the strip that are drawn in pieces	IDs dos bornes ou partes a otimizar (veja get_strip), também de bornes desenhados uma só vez; sem eles, todos os da régua desenhados em partes
 Ids of the terminals to join (see get_strip); a block joins with all its levels	Ids dos bornes a unir (ver get_strip); um bloco é unido com todos os seus níveis
 Ids of the terminals to move (see get_strip)	Ids dos bornes a mover (ver get_strip)
 Ids of the terminals to number (see get_strip); without them all	Ids dos bornes a numerar (ver get_strip); sem eles, todos
@@ -848,6 +850,7 @@ Lists the views (navigators and lists of objects, built-in, of plugins and of th
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Lista o que o circuito move na simulação: os movimentos do projeto e os criados para os cilindros do esquema de fluidos, com os dispositivos que os movem e suas chaves de posição
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Lista o que o cálculo de iluminação conhece das salas: uso, iluminância exigida (lx), uniformidade, plano de trabalho, refletâncias, e as luminárias com seu lugar na planta baixa da sala (x, z em mm), altura acima do piso, fluxo luminoso (lm), potência (W) e a origem de sua distribuição luminosa (file, flux: só o fluxo luminoso é conhecido, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Lista onde um dispositivo aparece: os seus símbolos nas páginas e os seus itens no layout do painel, cada um com o seu tipo de representação (multi_line, single_line, overview, panel_2d, layout_3d …)
+Lists where a user property is used: the objects with a value of it, and the formats, library items, settings and revisions that name it	Lista onde uma propriedade do usuário é usada: os objetos com um valor dela e os formatos, itens de biblioteca, configurações e revisões que a citam
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Lista onde uma peça acessória serve em um gabinete: as colunas livres de um quadro de medidores ou de distribuição (dados de peça Fields e Rows), as aberturas livres das suas paredes laterais para um quadro que une gabinetes (dados de peça Opening e Side openings), as faces do gabinete do qual é acessório, os dispositivos cuja peça ela serve
 Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires	Lista onde cada potencial está no desenho: seus símbolos de potencial e pontos de interrupção com suas referências cruzadas, suas páginas e seus fios
 Load losses of the transformer in W (0: typical)	Perdas em carga do transformador em W (0: típico)
@@ -892,6 +895,7 @@ Manufacturing package (CNC programs, JSON)	Pacote de fabricação (programas CNC
 Markers, comma separated: device, terminal, wire, cable (empty: all)	Marcadores, separados por vírgula: device, terminal, wire, cable (vazio: todos)
 Marks a panel item as mounted or as a problem, or as open again	Marca um item do painel como montado, como problema ou novamente como aberto
 Marks a routed wire as wired, connected at one end, locked or a problem, or as open again; the wire is given by its two ends	Marca um fio roteado como fiado, conectado em uma extremidade, bloqueado ou como problema, ou novamente como aberto; o fio é indicado por suas duas extremidades
+Marks a user property as deprecated: its values stay and show, but it is no longer offered for new use	Marca uma propriedade do usuário como obsoleta: seus valores ficam e são mostrados, mas ela não é mais oferecida para novo uso
 Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel or aluminium	Material: galvanised_steel, stainless_steel, copper, copper_bonded_steel ou aluminium
 Maximum fill of a carrier in percent	Preenchimento máximo de um suporte em porcentagem
 Maximum operating pressure in bar	Pressão de operação máxima em bar
@@ -1079,6 +1083,7 @@ Note, e.g. what the problem is	Nota, por exemplo, qual é o problema
 Nothing to copy: devices are placed once	Nada para copiar: os dispositivos são posicionados uma única vez
 Nothing to remove: {} {}	Nada a remover: {} {}
 Number of columns	Número de colunas
+Number of connection points of a terminal whose part names none	Número de pontos de conexão de um borne cuja peça não indica nenhum
 Number of copies (default 1)	Número de cópias (padrão 1)
 Number of cores of the cable (default: 3, three-phase 5)	Número de veias do cabo (padrão: 3, trifásico 5)
 Number of devices (default 1)	Número de dispositivos (padrão 1)
@@ -1124,12 +1129,14 @@ Only lines without a translation into this language	Apenas linhas sem tradução
 Only list the new tags, change nothing	Somente listar os novos identificadores, não alterar nada
 Only list what would be sent (default true); false sends it	Somente listar o que seria enviado (padrão true); false envia
 Only list what would change	Apenas listar o que mudaria
+Only lists what would change, nothing is changed	Apenas lista o que mudaria, nada é alterado
 Only macros that state another version than the box	Apenas macros que indicam outra versão que a caixa
 Only macros with another version	Apenas macros com outra versão
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Somente medidores, funções genéricas e funções que transmitem o potencial declaram pares de pontos de conexão
 Only schematic, overview and graphics pages keep a grid size	Somente páginas de esquema, de visão geral e gráficas mantêm um tamanho de grade
 Only shows the package, no job is recorded	Somente mostra o pacote, nenhuma ordem é registrada
 Only shows what would change	Somente mostra o que mudaria
+Only terminals of one designation are put together and none is taken apart (default); false: all that are connected are collected anew and numbered, by scheme if it is given	Só bornes com a mesma designação são reunidos e nenhum é dividido (padrão); false: todos os que estão conectados são agrupados de novo e numerados, segundo scheme, se indicado
 Only the area around the items, in the middle	Somente a área ao redor dos itens, no centro
 Only the blocks of this report, e.g. terminal_diagram	Só os blocos deste relatório, p. ex. terminal_diagram
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Somente os dispositivos desta estrutura e do que está abaixo dela, p. ex. =A1, +L1 ou =A1+L1
@@ -1164,6 +1171,7 @@ Open; false: closed again	Abertos; false: fechados novamente
 Openings: auto (punch of the size, else contour) or contour	Aberturas: auto (punção do tamanho, senão contorno) ou contour
 Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed	Abre ou fecha bornes seccionáveis, de comutação e com fusível de uma régua: os lados de um borne aberto são redes separadas no desenho, nas listas e nos relatórios de bornes; proteção, dimensionamento de cabos, cargas e curto-circuito são calculados com o borne fechado
 Operating pressure in bar (0 = hose ratings are not checked)	Pressão de operação em bar (0 = as especificações das mangueiras não são verificadas)
+Optimises the terminals of a strip that are drawn in pieces: drawings connected with one another are collected into complete terminals, until as many connection points are connected as the part has, and these get the designations of the part. No potential is parted: a terminal taken apart gets a jumper. What cannot take part stays as it is and is listed under left_out with the reason	Otimiza os bornes de uma régua desenhados em partes: as representações conectadas entre si são reunidas em bornes completos, até estarem conectados tantos pontos de conexão quantos a peça tem, e estes recebem as designações da peça. Nenhum potencial é separado: um borne dividido recebe uma ponte. O que não pode participar fica como está e é listado em left_out com o motivo
 Option name	Nome da opção
 Option name, e.g. STARTER	Nome da opção, por exemplo, STARTER
 Option {} needs the form name=value	A opção {} precisa da forma nome=valor
@@ -1336,6 +1344,7 @@ Puts an observer into a room: someone whose glare from the luminaires is rated (
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	Coloca o conteúdo de opções de projeto mantido sem página (check_project_data o indica) em uma página, e uma página mantida depois dela; o conteúdo de uma opção inativa permanece desativado ali
 Puts several devices of the schematic into an enclosure in one go, in the order of tags, each beside the one before it: along the rail the first one lies on, else on the face. What stands in the way is passed over, devices placed before move, and those that find no room stay as they are and are listed in left	Coloca de uma vez vários aparelhos do esquema em um armário, na ordem de tags, cada um ao lado do anterior: ao longo do trilho em que está o primeiro, senão na face. O que está no caminho é pulado, os aparelhos já posicionados mudam de lugar, e os que não têm espaço ficam como estão e são listados em left
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Coloca o menor campo regular de luminárias de uma peça que atinge a iluminância exigida (veja estimate_luminaires) no teto de uma sala, no lugar das luminárias que estão ali; fornece o campo e os itens colocados
+Puts the terminals that are connected with one another side by side on the strip (default: the order stays); not on a strip whose areas have parts	Coloca lado a lado na régua os bornes conectados entre si (padrão: a ordem permanece); não em uma régua cujas áreas têm peças
 Quantities of the bill of materials (.csv, .xlsx)	Quantidades da lista de materiais (.csv, .xlsx)
 Quantity (default 1)	Quantidade (padrão 1)
 Quantity per end (default 1)	Quantidade por extremidade (padrão 1)
@@ -1386,7 +1395,7 @@ Removes a routing path or reservation	Remove um caminho de roteamento ou uma res
 Removes a segment with everything below it	Remove um segmento com tudo abaixo dele
 Removes a station; its cards stay unassigned, its bus connections are removed	Remove uma estação; seus cartões ficam sem atribuição, suas conexões de barramento são removidas
 Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Remove um símbolo de um dispositivo. Se ele contém os dados da sua função, um posicionamento adicional os assume; o único posicionamento de uma função principal não é removido (delete_device exclui o dispositivo). Também remove um dispositivo do layout do painel
-Removes a user property with all its values and placements	Remove uma propriedade do usuário com todos os seus valores e posicionamentos
+Removes a user property that nothing uses; one in use is refused, see find_property_uses	Remove uma propriedade do usuário que nada usa; uma em uso é recusada, veja find_property_uses
 Removes all position numbers of the bill of materials; the report counts its lines again	Remove todos os números de posição da lista de materiais; o relatório volta a contar as suas linhas
 Removes macro boxes; their items stay on the pages and no longer follow the macro. Give one box, the name of a macro or all. Boxes of generated, released and locked pages stay	Remove caixas de macro; seus itens ficam nas páginas e não seguem mais a macro. Indique uma caixa, o nome de uma macro ou todas. As caixas de páginas geradas, liberadas e bloqueadas permanecem
 Removes the bus connection of a port	Remove a conexão de barramento de uma porta
@@ -1396,6 +1405,7 @@ Removes the machine from the project	Remove a máquina do projeto
 Removes the mounting marks of panel items that no longer exist	Remove as marcas de montagem de itens do painel que não existem mais
 Removes the project's value, so the setting resolves from the level above	Remove o valor do projeto, de modo que a configuração vem do nível acima
 Removes the rule	Remove a regra
+Removes the user properties that nothing in the project uses. Only lists them unless dry_run is false	Remove as propriedades do usuário que nada no projeto usa. Só as lista, a menos que dry_run seja false
 Removes the wiring marks of wires that no longer exist	Remove as marcas de fiação de fios que não existem mais
 Rename the levels below it too (A1.1 with A1), the default; false: they stay	Renomear também os níveis abaixo dele (A1.1 com A1), o padrão; false: eles ficam
 Renames a device with all its functions	Renomeia um dispositivo com todas as suas funções
@@ -1673,6 +1683,10 @@ Terminal designation to put it before; without it: at the end	Designação do bo
 Terminal designation, or the key of a terminal on a level set on its symbol (3@2)	Designação do borne, ou a chave de um borne num nível definido no símbolo (3@2)
 Terminal designations in strip order, separated by commas	Designações dos bornes na ordem da régua, separadas por vírgulas
 Terminal order, levels, jumpers, spare terminals and accessories	Ordem dos bornes, níveis, pontes, bornes de reserva e acessórios
+Terminal part for the N terminals	Peça de borne para os bornes N
+Terminal part for the PE terminals	Peça de borne para os bornes PE
+Terminal part for the shield terminals	Peça de borne para os bornes da blindagem
+Terminal part for the terminals that are no N, PE or shield terminals; without it they keep theirs	Peça de borne para os bornes que não são N, PE nem de blindagem; sem ela, eles mantêm a sua
 Terminals or pins of a neutral conductor: number (default), count (they stay, and a number is left out for each) or skip (they stay and take no number)	Bornes ou pinos de um condutor neutro: number (padrão), count (permanecem e um número é omitido para cada um) ou skip (permanecem e não ocupam número)
 Terminals or pins of a protective conductor: number (default), count or skip, as for n	Bornes ou pinos de um condutor de proteção: number (padrão), count ou skip, como em n
 Text after the number	Texto depois do número
@@ -1934,6 +1948,7 @@ Unknown table: {}	Tabela desconhecida: {}
 Unknown termination: {}	Terminação desconhecida: {}
 Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable or cable_definition)	Campo de texto desconhecido: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference, contact_image, symbol:<n>, label:<n>, core, cable ou cable_definition)
 Unknown units: {} (mm, in or fraction)	Unidades desconhecidas: {} (mm, in ou fraction)
+Unknown usage {}: use used, unused or deprecated	Uso desconhecido {}: use used, unused ou deprecated
 Unknown value for per: {} (connection or wire)	Valor desconhecido para per: {} (connection ou wire)
 Unknown vertical anchor: {}	Âncora vertical desconhecida: {}
 Unknown way of opening: {}	Modo de abertura desconhecido: {}
@@ -1996,6 +2011,7 @@ Wires too thin for their protective device and the voltage drop of the cables (I
 With line 0: the connection point the connection leads to, <symbol id>:<pin index>	Com line 0: o ponto de conexão ao qual a conexão leva, <id do símbolo>:<índice do pino>
 With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Com line 0: o ponto de conexão de onde a conexão parte, <id do símbolo>:<índice do pino>
 With pages for every group: one page without rows while no group has any (default false)	Com páginas para cada grupo: uma página sem linhas enquanto nenhum grupo tiver alguma (padrão false)
+With sort_connected also the PE terminals (default: they stay where they are)	Com sort_connected, também os bornes PE (padrão: ficam onde estão)
 With structure different, only the aspects of the target page that differ: +CAB2/3.4 (default false)	Com structure different, somente os aspectos diferentes da página de destino: +CAB2/3.4 (padrão false)
 With the daylight factor of every point of the grid	Com o fator de luz do dia de cada ponto da grade
 Words in the key or name, all of them; also with AND, OR and NOT between them and texts in quotes	Palavras na chave ou no nome, todas; também com AND, OR e NOT entre elas e textos entre aspas
@@ -2032,6 +2048,7 @@ drawn (default): the length given; free: that of the free space it is in; neighb
 dx and dy are both 0: the functions would lie on each other	dx e dy são ambos 0: as funções ficariam sobrepostas
 error, warning, info, off, or default to take the change back	error, warning, info, off ou default para desfazer a alteração
 false takes the acceptance back (default true)	false desfaz a aceitação (padrão true)
+false takes the mark back (default: true)	false retira a marca (padrão: true)
 foundation, ring or rod	foundation, ring ou rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted ou middle_wall_mounted_covered
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker ou other
@@ -2077,6 +2094,7 @@ too long	longo demais
 tray (default), ladder, trunking, conduit, drag_chain, buried or free	tray (padrão), ladder, trunking, conduit, drag_chain, buried ou free
 true: delete the pages and objects of the option too; it has to be switched off	true: excluir também as páginas e os objetos da opção; ela precisa estar desativada
 true: turn both texts along the conductor of a vertical point (needs side auto, drops texts placed by hand); false: horizontal again	true: rodar ambos os textos ao longo do condutor de um ponto vertical (exige o lado auto, descarta os textos colocados à mão); false: novamente horizontais
+used, unused or deprecated: only these user properties, each with the number of places that use it	used, unused ou deprecated: só estas propriedades do usuário, cada uma com o número de lugares que a usam
 valve_terminal, service_unit, manifold, power_unit or other	valve_terminal, service_unit, manifold, power_unit ou other
 wired, from or to (this end is connected), locked (not to be wired for now), unlocked, problem or open	wired, from ou to (esta extremidade está conectada), locked (não fiar por enquanto), unlocked, problem ou open
 x of the foot of the rod in the floor plan of the building, mm	x do pé da haste na planta do edifício, mm
@@ -2102,6 +2120,7 @@ z of the foot of the rod in the floor plan of the building, mm	z do pé da haste
 {} is already placed in enclosure {}: change its position with set_panel_item	{} já está posicionado no painel {}: altere a posição com set_panel_item
 {} is ambiguous: use #id:pin	{} é ambíguo: use #id:pin
 {} is an enclosure already	{} já é um gabinete
+{} is in use and cannot be removed. Number of places: {} ({})	{} está em uso e não pode ser removida. Número de lugares: {} ({})
 {} is no EPLAN variant of part {} and no symbol of the project	{} não é uma variante EPLAN da peça {} nem um símbolo do projeto
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} não é um item de biblioteca que difere da biblioteca mestre (os nomes são <kind>:<key>, como a simulação os lista)
 {} is no pair from>to of representation types	{} não é um par de>para de tipos de representação
