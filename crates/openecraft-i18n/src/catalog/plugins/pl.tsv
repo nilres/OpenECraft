@@ -13,6 +13,7 @@ A new page type needs the built-in type it is based on: {}	Nowy typ strony wymag
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	Schemat numeracji wymaga segmentów, każdego z własnym kluczem i krokiem co najmniej 1
 A page type key is lower case letters, digits and _: {}	Klucz typu strony składa się z małych liter, cyfr i _: {}
 A page type that connects automatically must be analysed	Typ strony, który łączy automatycznie, musi być analizowany
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	Hasło w opcjach nie może zaczynać się ani kończyć spacją, ani mieć przecinka na końcu lub dwóch przecinków z rzędu
 A pipe run keeps its corners: remove it and add it anew	Trasa rurociągu zachowuje swoje narożniki: usuń ją i dodaj ponownie
 A report definition named {} exists already	Definicja raportu o nazwie {} już istnieje
 A round cutout, a hexagon and an octagon have one size: give a diameter	Okrągłe wycięcie, sześciokąt i ośmiokąt mają jeden wymiar: podaj średnicę
