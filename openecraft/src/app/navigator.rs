@@ -37,9 +37,13 @@ impl App {
             }
             LeftTab::Devices => {
                 let (placing, selected) = (self.editor.place_tag.clone(), self.tree_tag());
-                let out = self.devices_pane.ui(ui, &self.session, idx, &self.work_area, placing.as_deref(), selected.as_deref(), self.scroll_nav, &sections);
+                let can_create = self.cmd_enabled(Cmd::NewDevice);
+                let out = self.devices_pane.ui(ui, &self.session, idx, &self.work_area, placing.as_deref(), selected.as_deref(), self.scroll_nav, &sections, can_create);
                 if let Some((tag, a)) = out.menu {
-                    self.device_action(&tag, a);
+                    self.device_action(&ui.ctx().clone(), &tag, a);
+                }
+                if out.new_device {
+                    self.run(&ui.ctx().clone(), Cmd::NewDevice);
                 }
                 if let Some(view) = out.view {
                     self.shell.pane_views.choose(&ReportRoot::Device, view);
