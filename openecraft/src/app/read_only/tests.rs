@@ -319,7 +319,7 @@ fn filling_many_rows_leaves_out_the_kept_ones() {
     // Filled from the pane: one step, with what stayed told.
     let mut st = openecraft_panes::app::tables_ui::TablesUi { column: 2, replace: "Filled".into(), ..Default::default() };
     let steps = app.session.history.undo_steps();
-    let out = crate::app::test_steps::click(&ctx, "Fill", |ui| openecraft_panes::app::tables_ui::tables_pane(&mut app.session, &mut st, &sections, ui));
+    let out = crate::app::test_steps::click(&ctx, "Fill", |ui| openecraft_panes::app::tables_ui::tables_pane(&mut app.session, &app.plugins, &mut st, &sections, ui));
     assert!(out.notices.contains(&told), "{:?}", out.notices);
     assert_eq!(app.session.history.undo_steps(), steps + 1);
     let description = |tag: &str| app.session.prj.devices.get(tag).map_or("", |d| d.description.as_str());
@@ -387,8 +387,11 @@ fn a_kept_strip_is_neither_sorted_nor_renumbered() {
         let (mut app, ctx) = app(prj);
         app.session.analysis_now(&app.plugins);
         let sections = app.sections();
-        let out = crate::app::test_steps::click(&ctx, "Sort by designation", |ui| strips_pane(&mut app.session, &app.plugins, &mut app.eng, true, &sections, ui));
-        assert_eq!(out.steps.len(), steps);
+        let mut out = None;
+        for button in ["Sort", "By designation"] {
+            out = Some(crate::app::test_steps::click(&ctx, button, |ui| strips_pane(&mut app.session, &app.plugins, &mut app.eng, true, &sections, ui)));
+        }
+        assert_eq!(out.unwrap().steps.len(), steps);
     }
 }
 

@@ -681,3 +681,11 @@ fn a_shield_point_gets_its_cable_and_shield_in_one_step() {
     assert_eq!((point.tag.as_str(), point.shield, s.history.rev), ("-W1", shield, rev + 1));
     assert!(step(&mut s, Step::ShieldPoint { symbol: id, cable: "-W99".into(), shield: None }).is_err());
 }
+
+#[test]
+fn a_function_adopts_a_tag_by_the_command_and_says_why_it_cannot() {
+    let mut session = session();
+    let (_, id) = symbol_of(&session, "-K1");
+    let e = refused(&mut session, |s| step(s, Step::AdoptTag { symbol: id }));
+    assert!(e.contains("search direction"), "{e}");
+}

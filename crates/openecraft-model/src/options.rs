@@ -149,7 +149,7 @@ impl Item {
 
 impl ModelOptions {
     pub fn is_empty(&self) -> bool {
-        self.options.is_empty() && self.switched_off_pages.is_empty() && self.lost.is_empty()
+        self.options.is_empty() && self.switched_off_pages.is_empty() && self.lost.is_empty() && self.unplaced.is_empty()
     }
 
     pub fn get(&self, name: &str) -> Option<&ModelOption> {
@@ -174,9 +174,19 @@ impl ModelOptions {
         self.options.iter().filter(|o| !o.active).flat_map(|o| o.members.iter().copied()).collect()
     }
 
+    /// Everything held on no page in effect: switched-off pages, lost content and unplaced functions.
+    fn off_pages(&self) -> impl Iterator<Item = &Parked> {
+        self.switched_off_pages.iter().chain(&self.lost).chain(&self.unplaced)
+    }
+
+    /// [`Self::off_pages`] to change it.
+    pub(crate) fn off_pages_mut(&mut self) -> impl Iterator<Item = &mut Parked> {
+        self.switched_off_pages.iter_mut().chain(&mut self.lost).chain(&mut self.unplaced)
+    }
+
     /// The items of [`switched_off_in`] that no page of the project holds.
     pub(crate) fn held_items(&self) -> impl Iterator<Item = &Item> {
-        let held = || self.switched_off_pages.iter().chain(&self.lost).map(|p| &p.item);
+        let held = || self.off_pages().map(|p| &p.item);
         let on_pages = held().filter_map(|item| if let Item::Page(pg) = item { Some(&pg.switched_off) } else { None });
         held().chain(on_pages.flatten().map(|s| &s.item))
     }
@@ -200,9 +210,9 @@ impl ModelOptions {
 }
 
 /// The content of `pages` and `options` that is not in effect: the switched-off pages, the lost
-/// content and the switched-off items of every page. A page stands for what is in effect on it.
+/// content, the unplaced functions and the switched-off items of every page. A page stands for what is in effect on it.
 pub(crate) fn switched_off_in<'a>(pages: &'a PageList, options: &'a ModelOptions) -> impl Iterator<Item = &'a Item> {
-    let held = || options.switched_off_pages.iter().chain(&options.lost).map(|p| &p.item);
+    let held = || options.off_pages().map(|p| &p.item);
     let of_pages = held().filter_map(|item| match item {
         Item::Page(pg) => Some(&**pg),
         _ => None,
@@ -265,7 +275,8 @@ impl Page {
 }
 
 impl Project {
-    /// All content that is not in effect because its option is inactive, lost content included. A page
+    /// All content that is not in effect: because its option is inactive, lost content and the unplaced functions
+    /// ([`Self::unplaced_functions`]) included. A page
     /// stands for what is in effect on it; its switched-off items come by themselves.
     pub fn switched_off(&self) -> impl Iterator<Item = &Item> {
         switched_off_in(&self.pages, &self.model_options)
@@ -273,7 +284,7 @@ impl Project {
 
     /// [`Self::switched_off`] to change it.
     pub fn each_switched_off_mut(&mut self, f: &mut dyn FnMut(&mut Item)) {
-        for p in self.model_options.switched_off_pages.iter_mut().chain(&mut self.model_options.lost) {
+        for p in self.model_options.off_pages_mut() {
             f(&mut p.item);
         }
         for s in self.whole_pages_mut_if(|pg| !pg.switched_off.is_empty()).flat_map(|pg| &mut pg.switched_off) {
@@ -377,8 +388,8 @@ impl Project {
             return Cow::Borrowed(self);
         }
         let mut lost = Page::new(0, "", "", PageKind::Schematic);
-        let items = self.lost_content().filter(|(item, _)| !matches!(item, Item::Page(_)));
-        lost.switched_off = items.map(|(item, _)| SwitchedOff { index: 0, item: item.clone() }).collect();
+        let items = self.lost_content().map(|(item, _)| item).chain(self.model_options.unplaced.iter().map(|p| &p.item));
+        lost.switched_off = items.filter(|item| !matches!(item, Item::Page(_))).map(|item| SwitchedOff { index: 0, item: item.clone() }).collect();
         let mut out = self.without_pages();
         out.drop_switched_off_pages();
         out.pages = self.whole_pages().cloned().chain(std::iter::once(lost)).collect();
@@ -478,10 +489,32 @@ impl Project {
         self.model_options.lost.iter().map(|p| (&p.item, p.page))
     }
 
-    /// Leaves the switched-off pages and the lost content out of a copy that takes only some pages along.
+    /// The functions of devices that no page draws, in the order they were put there. Each keeps its hidden id, tag,
+    /// text, connection points and values, so that it is the same function when it is placed (again).
+    pub fn unplaced_functions(&self) -> impl Iterator<Item = &SymbolInst> {
+        self.model_options.unplaced.iter().flat_map(|p| p.item.symbols())
+    }
+
+    /// Keeps the function `s`, which is on no page, unplaced; `page`: the page it was on (0: none).
+    pub fn keep_unplaced(&mut self, s: SymbolInst, page: u64) {
+        self.model_options.unplaced.push(Parked { page, index: 0, item: Item::Symbol(Box::new(s)), order: Vec::new() });
+    }
+
+    /// Takes the unplaced function `id` out, to place it or to drop it.
+    pub fn take_unplaced(&mut self, id: u64) -> Option<SymbolInst> {
+        let at = self.model_options.unplaced.iter().position(|p| p.item.id() == id)?;
+        match self.model_options.unplaced.remove(at).item {
+            Item::Symbol(s) => Some(*s),
+            _ => None,
+        }
+    }
+
+    /// Leaves the switched-off pages, the lost content and the unplaced functions out of a copy that takes only some
+    /// pages along.
     pub fn drop_switched_off_pages(&mut self) {
         self.model_options.switched_off_pages.clear();
         self.model_options.lost.clear();
+        self.model_options.unplaced.clear();
     }
 }
 
@@ -1236,6 +1269,12 @@ fn renew(prj: &mut Project, item: &mut Item) {
         Item::MacroBox(x) => x.id = prj.new_id(),
         Item::RefDrawing(x) => x.id = prj.new_id(),
     }
+}
+
+/// [`page_count`] of every option, the pages gone through once.
+pub fn page_counts(prj: &Project) -> Vec<usize> {
+    let pages: std::collections::HashSet<u64> = prj.whole_pages().map(|pg| pg.id).collect();
+    prj.model_options.options.iter().map(|o| o.members.iter().filter(|id| pages.contains(id)).count()).collect()
 }
 
 /// Number of members of an option that are pages.

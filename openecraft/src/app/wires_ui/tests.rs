@@ -97,3 +97,22 @@ fn the_standard_cable_is_one_step_with_its_part() {
     app.session.undo();
     assert_eq!(project(&app.session), before);
 }
+
+/// F06.13: the rules for the wiring order are one step; the table draws a rule of each way.
+#[test]
+fn the_rules_for_the_wiring_order_are_one_step() {
+    use openecraft_core::model::wiring_rules::{Shape, WiringRule};
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let before = project(&session);
+    let mut s = session.prj.wire_settings.clone();
+    s.wiring_rules.0.extend(Shape::ALL.map(|shape| WiringRule { shape, ..Default::default() }));
+    let given = s.wiring_rules.clone();
+    let ctx = egui::Context::default();
+    ctx.run_ui(egui::RawInput::default(), |ui| wiring_rules(ui, &mut s.wiring_rules)).drop_without_applying_deltas();
+    assert_eq!(s.wiring_rules, given, "drawing changes nothing");
+    open_wire_settings(&mut session, s).unwrap();
+    session.commit(true);
+    assert_eq!(session.prj.wire_settings.wiring_rules, given);
+    session.undo();
+    assert_eq!(project(&session), before);
+}

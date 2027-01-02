@@ -186,6 +186,43 @@ fn the_strips_pane_gives_back_its_clicks_and_writes_a_number_left_typed() {
     assert!(!click(&ctx, tr("New terminal strip…"), |ui| strips_pane(&mut empty, &plugins, &mut st, false, &[], ui)).new_strip);
 }
 
+/// Roadmap F08.7: a line drawn between two neighbours of the strip is offered, and the click makes a jumper of it.
+#[test]
+fn the_strips_pane_makes_jumpers_of_drawn_lines() {
+    use super::super::test_steps::click;
+    use openecraft_core::model::{Page, PageKind, SymbolInst, Wire};
+    let p = openecraft_core::geom::p;
+    let mut prj = Project::default();
+    let page = prj.new_id();
+    prj.pages = vec![Page::new(page, "1", "", PageKind::Schematic)].into();
+    for (x, label) in [(100.0, "1"), (120.0, "2")] {
+        let id = prj.new_id();
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "term".into(), tag: "-X1".into(), label: label.into(), pos: p(x, 100.0), ..Default::default() });
+    }
+    for (a, b) in [(p(100.0, 96.0), p(100.0, 88.0)), (p(100.0, 88.0), p(120.0, 88.0)), (p(120.0, 88.0), p(120.0, 96.0))] {
+        let id = prj.new_id();
+        prj.pages[0].wires.push(Wire { id, a, b, ..Default::default() });
+    }
+    let ctx = egui::Context::default();
+    let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    let mut session = crate::session::Session::new(prj, None);
+    session.wait_opened(&plugins);
+    session.refresh(&plugins, false);
+    let mut st = EngineeringUi { strip: "-X1".into(), ..Default::default() };
+    click(&ctx, &tr_fmt!("Lines drawn between terminals: {}", 1), |ui| _ = strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
+    for _ in 0..30 {
+        // The header opens over a few frames.
+        draw_strips(&ctx, &mut session, &plugins, &mut st);
+    }
+    let out = click(&ctx, tr("Make jumpers of the lines"), |ui| strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
+    assert_eq!(out.steps, [Step::DrawnJumpers { strip: "-X1".into(), kind: openecraft_core::model::JumperKind::Saddle }]);
+}
+
+fn draw_strips(ctx: &egui::Context, session: &mut crate::session::Session, plugins: &openecraft_api::Plugins, st: &mut EngineeringUi) {
+    let time = ctx.input(|i| i.time) + 0.1;
+    ctx.run_ui(egui::RawInput { time: Some(time), ..Default::default() }, |ui| _ = strips_pane(session, plugins, st, true, &[], ui)).drop_without_applying_deltas();
+}
+
 /// Roadmap F08.11: the findings of the check about the strip are listed once, and a click goes to the terminal.
 #[test]
 fn the_strips_pane_lists_the_findings_of_its_strip() {

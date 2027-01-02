@@ -11,6 +11,7 @@
 3D routing	3D 配線ルート
 3D view	3D ビュー
 A connection class needs a name	接続クラスには名前が必要です
+A copy replaces the page of the same name in its place; the devices drawn on that page keep their tags	コピーは同じ名前のページをその位置で置き換えます。そのページに描かれた機器はタグを保持します
 A cutout needs a width and a height	切り欠きには幅と高さが必要です
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	照明器具は光束だけから計算されます。その部品に配光を指定してください
 A motion named {} already exists	{} という名前のモーションは既に存在します
@@ -23,6 +24,7 @@ Above {} V: no SELV or PELV	{} V を超える：SELV でも PELV でもない
 Access token	アクセストークン
 Accessories	付属品
 Accessory	付属品
+Active	有効
 Actuated	操作中
 Add	追加
 Add a PDF of all pages	全ページの PDF を追加
@@ -32,6 +34,7 @@ Add link	リンクを追加
 Add to favorites	お気に入りに追加
 Address	アドレス
 Administrator	管理者
+All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	すべての語を含むものを検索します。AND、OR、NOT は大文字、文字列は引用符で囲み、* と ? はワイルドカード
 Aluminium	アルミニウム
 Ambient temperature	周囲温度
 Angle	角度
@@ -40,6 +43,7 @@ Approve	承認
 Approvers	承認者
 Archive	アーカイブ
 Area	領域
+As drawn	描いたとおり
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	すべてのウェブサイトと同様に、このページを配信するサーバーは、応答するためにお使いのデバイスの IP アドレスを受け取ります。
 Aspect	アスペクト
 At rest	初期状態
@@ -56,10 +60,12 @@ Bold	太字
 Bottom	底板
 Bottom with removable gland plate	取り外し可能なグランドプレート付きの底板
 Brake	ブレーキ
+Break point	切断点
 Breaking capacity	遮断容量
 Breaking capacity of {} below the fault current at the origin	{} の遮断容量が引込口の故障電流を下回る
 Bridge	ブリッジ
 Buildings	建物
+Built-in	組み込み
 Built-in scheme: copy it to change it.	組み込みのスキーム: 変更するにはコピーしてください。
 Bundles	束
 Bus coupler	バスカプラー
@@ -106,6 +112,7 @@ Circuit breaker	遮断器
 Circuits	回路
 Class	クラス
 Classes	クラス
+Classification	分類
 Clear filters	フィルターをクリア
 Clearance bottom	下のクリアランス
 Clearance top	上のクリアランス
@@ -119,6 +126,8 @@ Coil voltage	コイル電圧
 Collision class	干渉クラス
 Colour	色
 Column	列
+Column numbering	列の番号付け
+Columns	列
 Comment	コメント
 Commercial data	商用データ
 Compacting the database…	データベースを圧縮しています…
@@ -136,6 +145,7 @@ Connected to	接続先
 Connecting…	接続中…
 Connection class	接続クラス
 Connection class {} already exists	接続クラス {} は既に存在します
+Connection definition point	接続定義ポイント
 Connection point	接続ポイント
 Connection point {}	接続ポイント {}
 Connection points	接続ポイント
@@ -161,6 +171,7 @@ Corner radius	角の半径
 Correction of the time estimate	時間見積もりの補正
 Cost of running closer than the segregation distance	離隔距離より近くを通る場合のコスト
 Count	個数
+Counterpart	相手側
 Cover sheet	表紙
 Created by	作成者
 Cross reference text	相互参照テキスト
@@ -195,6 +206,7 @@ Depth	奥行き
 Descending	降順
 Description	説明
 Description (for a whole page: default the page description)	説明 (ページ全体の場合: 既定はページの説明)
+Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	生成されるページの説明。{report}, {group}, {from}, {to}, {page}, {pages} と波括弧内の列名は置き換えられます。空の場合: レポートのタイトルとグループ
 Designation	名称
 Device	デバイス
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	モジュールが属する機器（PV発電機）。その部品が部品表でモジュールを数えます
@@ -288,6 +300,7 @@ Fluid device groups	流体デバイスグループ
 Fluid netlist	流体ネットリスト
 Fluid power	流体技術
 Format	書式
+Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	ブロックが適用されるかを示すプロジェクトの書式 (例: project.name = \"Line 1\")。適用されないブロックにはページがありません。空: 適用
 Forms and frames	フォームと図枠
 Frame	枠
 Frequency	周波数
@@ -346,6 +359,7 @@ Inch	インチ
 Incomplete	未完了
 Info	情報
 Input	入力
+Input bytes	入力バイト
 Insert after this page (default: at the end)	このページの後に挿入 (既定: 末尾)
 Inspection and test report	点検・試験報告書
 Inspector	点検者
@@ -406,6 +420,7 @@ Length from which an edge of a cutout gets two holding tabs, mm	切り欠きの�
 Letter-code class	英字コードのクラス
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	A から Z の文字。ほかに認めるコードは | の後に (QA|FC)。空: シンボルの文字
 Level	レベル
+Library	ライブラリ
 Library items	ライブラリ項目
 Lifecycle	ライフサイクル
 Light	ライト
@@ -484,6 +499,7 @@ Mounting layout	取付図
 Mounting layout {}	取付図 {}
 Mounting plate	取付板
 Mounting rail	取付レール
+Multi-line	多線
 NC contact	b接点
 NO contact	a接点
 Name	名前
@@ -511,6 +527,7 @@ No circuit {}	回路 {} がありません
 No circuits found	回路が見つかりません
 No connection point {}	接続点 {} がありません
 No connection {}	接続 {} はありません
+No copper bar {}	銅バー {} がありません
 No core {} on cable {}	ケーブル {1} に心線 {0} がありません
 No device {}	デバイス {} はありません
 No enclosure in the panel layout yet.	盤レイアウトにエンクロージャーがまだありません。
@@ -578,6 +595,7 @@ Not a title block file: {}	表題欄ファイルではありません: {}
 Not a valid part: {}	有効な部品ではありません: {}
 Not a valid rule set file: {}	有効なルールセットファイルではありません: {}
 Not applicable	該当なし
+Not imported	未インポート
 Not in the schematic	回路図にありません
 Not passed	不合格
 Not placed	未配置
@@ -589,9 +607,11 @@ Note	注記
 Notes	メモ
 Number	番号
 Number of cables	ケーブル数
+Number of devices	デバイス数
 Number of down conductors (0: as many as the class needs for the walls)	引下げ導線の数 (0: クラスが壁に必要とする数)
 Number the sections 1, 2, 3 … on every level first	最初に各レベルのセクションを 1, 2, 3 … と番号付けする
 Numbering schemes of the revision index	リビジョン番号の番号体系
+Numbers the slots of the cards of a rack in the order of its table	ラックの表の順に、カードのスロットに番号を付けます
 OK	OK
 Object	オブジェクト
 Off	オフ
@@ -610,6 +630,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Opening	開口部
 Operating pressure	使用圧力
 Operations	工程
+Option	オプション
 Option {}: {} is not one of its choices	オプション {}: {} は選択肢にありません
 Order number	注文番号
 Orientation	向き
@@ -619,6 +640,7 @@ Other aspect	その他のアスペクト
 Outer diameter	外径
 Outline	輪郭
 Output	出力
+Output bytes	出力バイト
 Output file; without it the content is returned	出力ファイル。指定しない場合は内容が返されます
 Output voltage (V)	出力電圧 (V)
 Overlap of nibbling hits (0 … 0.9)	ニブリングのヒットの重なり (0 … 0.9)
@@ -639,6 +661,7 @@ PVC (70 °C)	PVC (70 °C)
 Packaging quantity	梱包数量
 Page	ページ
 Page description	ページの説明
+Page name	ページ名
 Page name as shown by list_pages	list_pages で表示されるページ名
 Page name as shown by list_pages (default: all pages)	list_pages で表示されるページ名 (既定: すべてのページ)
 Page name {} is used more than once: cross references are ambiguous	ページ名 {} が複数回使用されています。相互参照があいまいです
@@ -664,11 +687,13 @@ Part data is maintained in the parts management	部品データは部品管理�
 Part number	部品番号
 Part number already exists	部品番号は既に存在します
 Part number of the luminaire	照明器具の部品番号
+Part numbers	部品番号
+Part numbers that differ only in case	大文字と小文字だけが異なる部品番号
 Part picture	部品画像
 Part {}	部品 {}
 Partition	仕切り板
 Parts	部品
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	部品 (CSV、JSON、BMEcat、EPLAN XML、EDZ、ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	部品 (CSV、JSON、BMEcat、EPLAN XML、EDZ、AASX、ZIP)
 Passed	合格
 Password	パスワード
 Phase sequence	相順
@@ -698,6 +723,7 @@ Poles	極数
 Ports	ポート
 Pos	位置
 Position	位置
+Position number	位置番号
 Position switch, proximity sensor	位置スイッチ、近接センサー
 Position switches	位置スイッチ
 Potential	電位
@@ -827,6 +853,7 @@ Route	ルート
 Routing	配線ルート
 Routing rules	配線ルール
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	列ごと (上から下、次に右) ではなく行ごと (左から右、次に下)
+Rows	段
 Rows of modules (east-west: rows of pairs)	モジュールの列（東西向き：ペアの列）
 Rule	ルール
 Rule set	ルールセット
@@ -886,12 +913,14 @@ Signed in with Cloudflare Access	Cloudflare Access でサインインしまし�
 Signed out	サインアウトしました
 Signing in…	サインインしています…
 Simulation	シミュレーション
+Single-line	単線
 Single-line / multi-line	単線 / 複線
 Single-line diagram	単線結線図
 Site	敷地
 Site plan	敷地図
 Size	サイズ
 Slot	長穴
+Slot number	スロット番号
 Smallest illuminance	最小照度
 Solenoid not linked	ソレノイド未リンク
 Sort by	並べ替え
@@ -918,6 +947,7 @@ Subproject name	サブプロジェクト名
 Subsystem	サブシステム
 Successor	後継品
 Summary	概要
+Supplementary field	補足フィールド
 Supplier	仕入先
 Supply	供給
 Supply system	電源系統
@@ -954,16 +984,20 @@ Texts	テキスト
 The PLC plugin is switched off	PLCのプラグインがオフになっています
 The change could not be made an undo step and was not made	この変更は元に戻すステップにできなかったため、実行されませんでした
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	順番に並べたコマンド: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
+The copies get the next number after the highest one of their structure or section	コピーは、その構造またはセクションの最大番号の次の番号になります
 The doors shown closed (otherwise they are left out and the inside shows)	扉を閉じた状態で表示（そうでない場合は省略され内部が見えます）
 The first {} of {} rows	最初の {} 行（全 {} 行）
 The freestanding PV array {} stands outside the plot boundary	野立てPVアレイ {} は敷地境界の外にあります
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	グレアは想定した席で評価されます: グリッド上で、座位で、部屋の両軸方向を向いて
 The glare rating UGR {} is above its limit of {}	グレア評価 UGR {} が上限 {} を超えています
 The identifier must not be empty	識別子は空にできません
+The line crosses no wire	線は電線と交差していません
 The long side of the modules along the rows	モジュールの長辺を列に沿わせる
 The macro needs a name	マクロには名前が必要です
 The month is 1 to 12 and the day one of that month	月は1～12で、日はその月の日です
+The numbering scheme needs a name	番号体系には名前が必要です
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	全幅と全高を寸法表示（上面図では奥行き。等角図では表示しません）
+The pages of a group take the function and location of its device tag instead of those of the block	グループのページは、ブロックではなくその機器タグの機能と場所を使用します
 The part number must not be empty	部品番号は空にできません
 The plugin Project management is switched off	プラグイン プロジェクト管理はオフです
 The plugin Sheets is switched off	プラグイン シートはオフです
@@ -972,6 +1006,7 @@ The price refers to this many units	価格はこの数量に対するもので�
 The project changed: the simulation starts at rest again	プロジェクトが変更されました: シミュレーションは初期状態から再開します
 The project has no circuits fed from the mains	プロジェクトに電源から給電される回路がありません
 The project has no collected file {}	取り込んだファイル {} はプロジェクトにありません
+The project has no numbering scheme {}	プロジェクトに番号体系 {} はありません
 The project name is empty	プロジェクト名が空です
 The reference drawing {} has no linked file	参照図面 {} にリンクされたファイルがありません
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	敷地の基準点に緯度と経度がありません: 太陽の位置を決められません
@@ -989,9 +1024,11 @@ Thickest sheet or bar, mm	最大の板厚またはバー厚 (mm)
 This page sets no cookies, uses no tracking and loads nothing from other servers.	このページは Cookie を設定せず、トラッキングを使わず、他のサーバーから何も読み込みません。
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	流体部品のポートのねじまたは外径、例: G1/4 または 8 mm。すべての接続点に 1 つ、または順番に 1 つずつセミコロンで区切って指定します
 Thyristor, triac, transistor	サイリスター、トライアック、トランジスター
+Tightening torque	締付トルク
 Time	時間
 Time per drilling, punching or bending operation, s	穴あけ、パンチング、曲げ 1 回あたりの時間 (s)
 Time per tool change, s	工具交換 1 回あたりの時間 (s)
+Title	タイトル
 Title block	表題欄
 Title blocks	表題欄
 To	接続先
@@ -999,6 +1036,7 @@ To check	要確認
 Tools	工具
 Top	上
 Total	合計
+Total quantity	合計数量
 Total weight	総重量
 Transformer	変圧器
 Tutorial	チュートリアル
@@ -1020,6 +1058,7 @@ Unknown face: {}	不明な面: {}
 Unknown field: {}	不明なフィールド: {}
 Unknown format: {}	不明な形式: {}
 Unknown function definition: {}	不明な機能定義: {}
+Unknown handle: {}	不明な基準点: {}
 Unknown kind of library item: {}	不明なライブラリ項目の種類: {}
 Unknown kind of library item: {} (kinds: {})	不明なライブラリ項目の種類: {}（種類: {}）
 Unknown language: {}	不明な言語: {}
@@ -1054,6 +1093,8 @@ User name	ユーザー名
 Users	ユーザー
 VAT ID	付加価値税番号
 Value	値
+Value set	値セット
+Values	値
 Variant	バリアント
 Variant of the macro (default: its first)	マクロのバリアント (既定: 最初のバリアント)
 Version	バージョン
@@ -1079,6 +1120,7 @@ Width of the holding tabs that keep the piece of a milled cutout in the sheet, m
 Wire	電線
 Wire colour code {} is used {} times (wires, potentials, wire default)	電線色コード {} は {} 回使われています (電線、電位、既定値)
 Wire colours	電線色
+Wire list	電線リスト
 Wire number	電線番号
 Wire numbering	電線番号付け
 Wired	配線済み
@@ -1125,9 +1167,11 @@ yes	はい
 {} cannot be operated by hand	{} は手動で操作できません
 {} circuits	{} 回路
 {} does not stand on the floor: choose a part marked for floor mounting	{} は床置きではありません: 床置きとしてマークされた部品を選択してください
+{} errors, {} warnings	エラー {} 件、警告 {} 件
 {} exists already	{} は既に存在します
 {} exists already: pass overwrite to replace it	{} は既に存在します。置き換えるには overwrite を指定してください
 {} is not a PNG or JPEG image	{} は PNG または JPEG 画像ではありません
+{} is not a language of the project	{} はプロジェクトの言語ではありません
 {} is not a number	{} は数値ではありません
 {} is not defined	{} は定義されていません
 {} is used by: {}	{} は次で使用されています: {}
@@ -1139,6 +1183,7 @@ yes	はい
 {} parts	{} 個の部品
 {} projects	{} 件のプロジェクト
 {} users	ユーザー {} 人
+{} wires have no length yet: they are not in the list of new wires	{} 本の電線にはまだ長さがありません: 新しい電線の一覧に含まれません
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}、{} への電線と共用
 {}: {}	{}: {}

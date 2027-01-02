@@ -52,6 +52,10 @@ impl App {
             ui.add_enabled_ui(can, |ui| standard_cable(ui, &self.session.prj, &self.parts_db)).inner
         });
         openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header(ui, tr("Wiring order of nets"));
+            wiring_rules(ui, &mut s.wiring_rules);
+        });
+        openecraft_ui::ui_kit::card(ui, |ui| {
             openecraft_ui::ui_kit::card_header(ui, tr("Source and target of cables"));
             cable_end_rules(ui, &mut s.cable_ends);
             ui.checkbox(&mut s.superior_ends, tr("Cables lead to the superior device")).on_hover_text(tr("To the box -E5 instead of its strip -E5-XD4: when cables are generated or numbered by their ends, and in the reports of cables"));

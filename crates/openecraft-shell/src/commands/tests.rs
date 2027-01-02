@@ -86,7 +86,7 @@ fn commands_that_change_the_page_are_known() {
         assert!(changes_page(c), "{c:?}");
     }
     // Looking, copying and the review tools stay on read only pages.
-    for c in [Cmd::Copy, Cmd::SelectAll, Cmd::SelectSameType, Cmd::SaveSelectionAsMacro, Cmd::Properties, Cmd::FitPage, Cmd::CommentTool, Cmd::Markup, Cmd::PageProperties] {
+    for c in [Cmd::Copy, Cmd::SelectAll, Cmd::SelectSameType, Cmd::SelectSameTypeInFrame, Cmd::SaveSelectionAsMacro, Cmd::Properties, Cmd::FitPage, Cmd::CommentTool, Cmd::Markup, Cmd::PageProperties] {
         assert!(!changes_page(c), "{c:?}");
     }
     // The clipboard keys are shown though they cannot be changed.

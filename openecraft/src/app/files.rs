@@ -1263,7 +1263,9 @@ impl App {
     pub(super) fn run_exporter(&mut self, ctx: &egui::Context, e: &openecraft_api::Exporter, lang: Option<&str>) {
         if e.params.iter().any(|p| p.name != "page" && p.name != "file") {
             let page = self.session.prj.pages[self.session.page].name.clone();
-            let harness = self.harness_ui.sel.clone().or_else(|| self.session.prj.harnesses.first().map(|h| h.tag.clone())).unwrap_or_default();
+            // An export that also takes other wires (`source`) is not held to the first harness.
+            let first = || self.session.prj.harnesses.first().filter(|_| e.params.iter().all(|p| p.name != "source")).map(|h| h.tag.clone());
+            let harness = self.harness_ui.sel.clone().or_else(first).unwrap_or_default();
             let texts = e
                 .params
                 .iter()
@@ -1376,7 +1378,7 @@ impl App {
             return;
         }
         let (title, extension) = (title.to_string(), extension.to_string());
-        self.job_of_analysis(ctx, tr_fmt!("Exporting {}", name), move |prj, an| Done::Export { name, title, extension, out: make(prj, an).map(|out| (out, Vec::new())), left_out: Vec::new() });
+        self.job_of_analysis(ctx, tr_fmt!("Exporting {}", name), move |prj, an| Done::Export { name, title, extension, out: make(prj, an).map(|out| (out, Vec::new())), left_out: Vec::new(), lacks: Vec::new() });
     }
 
     /// Runs `work` on another thread with the project and its analysis as they are now.
@@ -1414,25 +1416,26 @@ impl App {
         self.jobs.push(Job::start_with(label, ctx, move |job| {
             // Cancelling takes effect at the steps; one step itself is not interrupted.
             job.progress(0.0, analysing);
-            let out = match lang.as_deref() {
+            let mut out = match lang.as_deref() {
                 Some(l) => {
                     if job.cancelled() {
-                        return Done::Export { name, title, extension, out: Err(String::new()), left_out: Vec::new() };
+                        return Done::Export { name, title, extension, out: Err(String::new()), left_out: Vec::new(), lacks: Vec::new() };
                     }
                     export_in(&snapshot.prj, snapshot.reports.of(&snapshot.prj), &e, l, &args)
                 }
                 None => {
                     let an = snapshot.analyse();
                     if job.cancelled() {
-                        return Done::Export { name, title, extension, out: Err(String::new()), left_out: Vec::new() };
+                        return Done::Export { name, title, extension, out: Err(String::new()), left_out: Vec::new(), lacks: Vec::new() };
                     }
                     job.progress(0.5, writing);
                     (e.run)(&snapshot.prj, &an, &Args(&args))
                 }
             };
+            let lacks = out.as_mut().map(|o| std::mem::take(&mut o.left_out)).unwrap_or_default();
             match to {
                 Some((folder, name, comment)) => Done::Upload { folder, name, comment, out: out.map(|o| o.content.into_bytes()) },
-                None => Done::Export { name, title, extension, out: out.map(|o| (o.content.into_bytes(), o.changed)), left_out: Vec::new() },
+                None => Done::Export { name, title, extension, out: out.map(|o| (o.content.into_bytes(), o.changed)), left_out: Vec::new(), lacks },
             }
         }));
     }
@@ -1446,6 +1449,14 @@ impl App {
         let detail = changed.iter().map(|c| format!("{} -> {}", c.from, c.to)).collect::<Vec<_>>().join("\n");
         let text = tr_fmt!("Names changed because the target does not accept them: {}", changed.len());
         self.post(ctx, Message { text, detail, level: crate::style::Level::Warning });
+    }
+
+    /// Says what an export left out of its file, after the message of the saved file; listed on hover.
+    fn notify_lacks(&mut self, ctx: &egui::Context, lacks: &[String]) {
+        if let [first, more @ ..] = lacks {
+            let text = if more.is_empty() { first.clone() } else { tr_fmt!("{} (and {} more)", first, more.len()) };
+            self.post(ctx, Message { text, detail: lacks.join("\n"), level: crate::style::Level::Warning });
+        }
     }
 
     /// Says which links of the project folder an archive or a copy lacks, after the message of
@@ -1491,7 +1502,7 @@ impl App {
                 Outcome::Failed(err) => Err(err),
             };
             match done {
-                Ok(Done::Export { name, title, extension, out: Ok((out, changed)), left_out }) => {
+                Ok(Done::Export { name, title, extension, out: Ok((out, changed)), left_out, lacks }) => {
                     if extension == openecraft_core::archive::ARCHIVE_EXT {
                         let m = openecraft_core::archive::manifest(&out).unwrap_or_default();
                         let made = tr_fmt!("Archive {} made: {} files, {} pages", name, m.files.len(), m.pages);
@@ -1500,6 +1511,7 @@ impl App {
                     self.export_bytes(ctx, name, (&title, &extension), &out);
                     self.notify_changed_names(ctx, &changed);
                     self.notify_left_out(ctx, &left_out);
+                    self.notify_lacks(ctx, &lacks);
                 }
                 Ok(Done::Upload { folder, name, comment, out: Ok(out) }) => {
                     if self.may_export(ctx) {
@@ -1703,8 +1715,8 @@ impl App {
             return self.notify_error(ctx, tr("Answer the open question first, then drop the project again"));
         }
         let plugins = &self.plugins;
-        let found = dropped.iter().find_map(|f| openecraft_core::projects::dropped_project(f.path(), |name| plugins.importer_for(io::short_name(name)).is_some()).map(|p| (p, f.clone())));
-        let into = || dropped.iter().find(|f| self.imports_into(&f.path().display().to_string()));
+        let found = dropped.iter().filter(|f| !self.dropped_into(f.path())).find_map(|f| openecraft_core::projects::dropped_project(f.path(), |name| plugins.importer_for(io::short_name(name)).is_some()).map(|p| (p, f.clone())));
+        let into = || dropped.iter().find(|f| self.imports_into(&f.path().display().to_string()) || self.dropped_into(f.path()));
         if let (None, Some(file)) = (&found, into()) {
             return self.drop_into_project(ctx, file.clone(), window);
         }
@@ -1837,10 +1849,10 @@ impl App {
         }
     }
 
-    /// The filled list of missing words in the import preview, read by its own import.
-    fn missing_words_loaded(&mut self, ctx: &egui::Context, loaded: &Loaded) {
+    /// An edited list in the import preview, read by the import `merger` it is for.
+    fn list_loaded(&mut self, ctx: &egui::Context, loaded: &Loaded, merger: &str) {
         self.import_into_loaded(ctx, loaded);
-        self.import_preview.choose_merger("missing_words");
+        self.import_preview.choose_merger(merger);
     }
 
     /// A file read for `loaded.purpose`: opened, or imported into the open project as one undo step.
@@ -1878,6 +1890,14 @@ impl App {
                 }
                 self.notify(ctx, msg);
             }
+            Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
+    /// Reads a file into the list of monitored parts, added to it or in its place.
+    fn import_monitored_parts(&mut self, ctx: &egui::Context, bytes: &[u8], replace: bool) {
+        match openecraft_panes::app::monitored_ui::import(&mut self.session, bytes, replace) {
+            Ok(read) => self.notify_ok(ctx, tr_fmt!("{} entries read into the list of monitored parts", read)),
             Err(e) => self.notify_error(ctx, e),
         }
     }
@@ -1937,7 +1957,8 @@ impl App {
             Purpose::Forms => self.import_forms(ctx, &loaded.text()),
             Purpose::ImportProject => self.import_project(ctx, &loaded),
             Purpose::ImportInto => self.import_into_loaded(ctx, &loaded),
-            Purpose::MissingWords => self.missing_words_loaded(ctx, &loaded),
+            Purpose::MissingWords => self.list_loaded(ctx, &loaded, "missing_words"),
+            Purpose::BillQuantities => self.list_loaded(ctx, &loaded, "bill_quantities"),
             Purpose::Drawing => self.import_drawing(ctx, &loaded),
             Purpose::CutoutOutline(id) => self.cutout_outline(ctx, id, &loaded.bytes),
             Purpose::RefDrawing(target) => self.ref_drawing_file(ctx, target, &loaded),
@@ -1992,6 +2013,7 @@ impl App {
             },
             Purpose::PdfComments => self.import_pdf_comments(ctx, &loaded.bytes),
             Purpose::Preplanning => self.import_preplanning(ctx, &loaded.bytes),
+            Purpose::MonitoredParts(replace) => self.import_monitored_parts(ctx, &loaded.bytes, replace),
             Purpose::SettingsScheme => {
                 let left_out = openecraft_core::settings_scheme::left_out(&self.session.prj, &loaded.text());
                 match step(&mut self.session, "import_settings", |prj| openecraft_core::settings_scheme::apply(prj, &loaded.text())) {
@@ -2084,7 +2106,27 @@ impl App {
     /// importer does and it is no project file.
     pub(super) fn imports_into(&self, name: &str) -> bool {
         let name = io::short_name(name);
-        !openecraft_core::projects::is_project_file(name) && self.plugins.importer_for(name).is_none() && (self.plugins.merger_for(name).is_some() || self.reads_automationml(name))
+        !openecraft_core::projects::is_project_file(name) && self.plugins.importer_for(name).is_none() && self.merges(name)
+    }
+
+    /// Whether an import into the open project reads files of the name.
+    fn merges(&self, name: &str) -> bool {
+        // Several imports read a workbook, and the preview offers them; a .json that several read may be a project.
+        let workbook = || name.to_lowercase().ends_with(".xlsx") && !self.plugins.mergers_for(name).is_empty();
+        self.plugins.merger_for(name).is_some() || workbook() || self.reads_automationml(name)
+    }
+
+    /// Whether the file is for the open project though a project importer reads files of its name too.
+    fn holds_no_project(&self, name: &str, bytes: &[u8]) -> bool {
+        let name = io::short_name(name);
+        self.plugins.importer_for(name).is_some() && self.merges(name) && !openecraft_formats::importers::is_project(name, bytes)
+    }
+
+    /// The same for a dropped file. The browser hands out its content later: there it is told once it is read.
+    fn dropped_into(&self, path: &std::path::Path) -> bool {
+        let name = path.display().to_string();
+        let name = io::short_name(&name);
+        self.plugins.importer_for(name).is_some() && self.merges(name) && openecraft_ui::io::has_file_system() && std::fs::read(path).is_ok_and(|bytes| self.holds_no_project(name, &bytes))
     }
 
     /// A file only an import into the open project reads, dropped or chosen in File › Open:
@@ -2168,6 +2210,9 @@ impl App {
         };
         if let Some(p) = target {
             self.bring_to_front(p);
+        }
+        if self.holds_no_project(&loaded.name, &loaded.bytes) {
+            return self.open_into_project(ctx, loaded);
         }
         if self.plugins.importer_for(io::short_name(&loaded.name)).is_some() {
             return self.import_project(ctx, loaded);

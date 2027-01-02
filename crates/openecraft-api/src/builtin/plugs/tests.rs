@@ -295,3 +295,91 @@ fn a_contact_is_put_on_one_side_of_a_pin() {
     assert_eq!(sides, [(part.as_str(), "male"), (part.as_str(), "female")]);
     assert!(run(&mut s, "set_plug_contacts", json!({ "plug": "-X1", "pins": "1", "side": "left" })).unwrap_err().contains("Unknown side"));
 }
+
+/// Roadmap F08.13: the pins of a plug are numbered by rule, and those of its coupled counterpart
+/// follow, so that they still mate.
+#[test]
+fn numbered_pins_still_mate_with_their_counterpart() {
+    let mut s = two_plugs();
+    let pins = |s: &mut Session, plug: &str| {
+        let plug = run(s, "get_plug", json!({ "plug": plug })).unwrap();
+        plug["pins"].as_array().unwrap().iter().filter(|p| p["spare"] == false).map(|p| p["pin"].as_str().unwrap().to_string()).collect::<Vec<_>>()
+    };
+    run(&mut s, "couple_plugs", json!({ "plug": "-X2", "counterpart": "-X3" })).unwrap();
+    let before = (pins(&mut s, "-X2"), pins(&mut s, "-X3"));
+    assert_eq!(before.0, before.1);
+    let plug = run(&mut s, "number_plug_pins", json!({ "plug": "-X2", "start": 11, "letters": "replace" })).unwrap();
+    assert_eq!(plug["numbered"].as_array().unwrap().len(), before.0.len());
+    let after: Vec<String> = (0..before.0.len()).map(|n| (n + 11).to_string()).collect();
+    assert_eq!((pins(&mut s, "-X2"), pins(&mut s, "-X3")), (after.clone(), after));
+    assert!(run(&mut s, "number_plug_pins", json!({ "plug": "-X9" })).is_err());
+    assert!(run(&mut s, "number_plug_pins", json!({ "plug": "-X2", "ids": [999_999] })).is_err());
+}
+
+/// The definition of a plug (F08.15) and its contacts follow the numbering of its pins (F08.13), and a
+/// number of a pin not placed yet is left out.
+#[test]
+fn numbering_the_pins_renames_them_in_the_definition() {
+    let mut s = new_session();
+    run(&mut s, "define_plug", json!({ "plug": "-X20", "side": "female" })).unwrap();
+    run(&mut s, "add_plug_pins", json!({ "plug": "-X20", "pins": "1, 2, 3, 12" })).unwrap();
+    let part = "GEN.CON-IDC-10F";
+    run(&mut s, "define_plug", json!({ "plug": "-X21", "part": part })).unwrap();
+    run(&mut s, "set_plug_contacts", json!({ "plug": "-X20", "pins": "1", "parts": part })).unwrap();
+    for x in [100, 120, 140] {
+        run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "plug_f", "x": x, "y": 100, "tag": "-X20" })).unwrap();
+    }
+    run(&mut s, "number_plug_pins", json!({ "plug": "-X20", "start": 11 })).unwrap();
+    let plug = run(&mut s, "get_plug", json!({ "plug": "-X20" })).unwrap();
+    let pins: Vec<(&str, bool)> = plug["pins"].as_array().unwrap().iter().map(|p| (p["pin"].as_str().unwrap(), p["not_placed"].is_null())).collect();
+    assert_eq!(pins.iter().filter(|p| p.1).map(|p| p.0).collect::<Vec<_>>(), ["11", "13", "14"]);
+    assert_eq!(pins.iter().filter(|p| !p.1).map(|p| p.0).collect::<Vec<_>>(), ["12"]);
+    let first = plug["pins"].as_array().unwrap().iter().find(|p| p["pin"] == "11").unwrap();
+    assert_eq!((first["defined"].as_str(), &first["contacts"]), (Some("female"), &json!([part])));
+}
+
+/// The pins of the plug `tag`: those a symbol shows and those only its definition has.
+fn shown_and_open(s: &mut Session, tag: &str) -> (Vec<String>, Vec<String>) {
+    let plug = run(s, "get_plug", json!({ "plug": tag })).unwrap();
+    let of = |open: bool| plug["pins"].as_array().unwrap().iter().filter(|p| p["not_placed"].is_null() != open).map(|p| p["pin"].as_str().unwrap().to_string()).collect();
+    (of(false), of(true))
+}
+
+#[test]
+fn numbering_the_pins_of_a_coupled_plug_renames_them_in_both_definitions() {
+    let mut s = new_session();
+    for (tag, side, symbol, y) in [("-X20", "female", "plug_f", 100), ("-X30", "male", "plug_m", 140)] {
+        run(&mut s, "define_plug", json!({ "plug": tag, "side": side })).unwrap();
+        run(&mut s, "add_plug_pins", json!({ "plug": tag, "pins": "1, 2, 3, 12" })).unwrap();
+        for x in [100, 120, 140] {
+            run(&mut s, "place_symbol", json!({ "page": "1", "symbol": symbol, "x": x, "y": y, "tag": tag })).unwrap();
+        }
+    }
+    let part = "GEN.CON-IDC-10F";
+    run(&mut s, "define_plug", json!({ "plug": "-X21", "part": part })).unwrap();
+    run(&mut s, "set_plug_contacts", json!({ "plug": "-X30", "pins": "2", "parts": part })).unwrap();
+    run(&mut s, "couple_plugs", json!({ "plug": "-X20", "counterpart": "-X30" })).unwrap();
+    run(&mut s, "number_plug_pins", json!({ "plug": "-X20", "start": 11, "step": 1 })).unwrap();
+    let labels = |l: &[&str]| l.iter().map(|t| t.to_string()).collect::<Vec<_>>();
+    // 12 is a pin of both definitions that no symbol shows: it keeps its number, and the rule leaves it out.
+    for tag in ["-X20", "-X30"] {
+        assert_eq!(shown_and_open(&mut s, tag), (labels(&["11", "13", "14"]), labels(&["12"])), "{tag}");
+    }
+    let mate = run(&mut s, "get_plug", json!({ "plug": "-X30" })).unwrap();
+    let second = mate["pins"].as_array().unwrap().iter().find(|p| p["pin"] == "13").unwrap();
+    assert_eq!((second["defined"].as_str(), &second["contacts"]), (Some("male"), &json!([part])), "the contact goes with its pin");
+}
+
+#[test]
+fn several_pins_move_in_one_step_and_are_sorted_by_a_criterion() {
+    let mut s = three_pins();
+    let plug = run(&mut s, "get_plug", json!({ "plug": "-X20" })).unwrap();
+    let id = |n: usize| plug["pins"][n]["symbols"][0]["id"].as_u64().unwrap();
+    let order = |plug: &Value| plug["pins"].as_array().unwrap().iter().map(|p| p["pin"].as_str().unwrap().to_string()).collect::<Vec<_>>();
+    let before = order(&plug);
+    let moved = run(&mut s, "move_plug_pins", json!({ "plug": "-X20", "ids": [id(1), id(2)], "before": id(0) })).unwrap();
+    assert_eq!(order(&moved), [before[1].clone(), before[2].clone(), before[0].clone()]);
+    let sorted = run(&mut s, "sort_plug_pins", json!({ "plug": "-X20", "by": "page" })).unwrap();
+    assert_eq!(order(&sorted), before);
+    assert!(run(&mut s, "move_plug_pins", json!({ "plug": "-X20", "ids": [999_999] })).is_err());
+}

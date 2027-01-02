@@ -182,7 +182,10 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   sien. Les prix ne sont jamais convertis : un article sans prix dans la devise choisie montre `?`,
   de même que les sommes dont il fait partie. Colonne CSV `Prices` (un objet JSON par devise). En
   ligne de commande / MCP, `set_part_data` définit les textes, les prix et la règle de variante d'un
-  article du projet.
+  article du projet, `paste_part_data` reporte des domaines choisis d'un article sur plusieurs autres et
+  `compare_parts` met des articles côte à côte. Dans la gestion des articles, *Reporter des données…* et
+  *Comparer les articles* font de même avec les articles cochés dans l'arborescence. *Copier* demande quelles
+  variantes de l'article sont copiées aussi (`copy_project_part`).
 - **Données de montage typées** par article (onglet *Montage*) : distances (haut, bas,
   gauche, droite, avant, CEM, espace de service), trous de fixation avec filetage,
   découpes de porte, frontales et de face (plusieurs par article, chacune ronde ou rectangulaire
@@ -262,6 +265,10 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   aussi. *Ouverture* est la profondeur où entre le conducteur : la longueur des embouts la
   suit. Dans la colonne CSV, ces valeurs sont derrière les limites des fils :
   `L:44/23/33/up/0.75/2.5/2/9/-30/0`.
+  La *Longueur de dénudage* est celle du conducteur pour la borne : une extrémité nue est dénudée
+  ainsi, et là où l'ouverture n'est pas connue, un embout est au plus aussi long. Le plus petit et le
+  plus grand *Couple de serrage* de sa vis, en Nm, sont affichés par l'assistant de câblage. Dans la
+  colonne CSV, ils sont en dernier : `1:5/0/40/up/0/0/0/0/0/0/9/0.5/0.6`.
 
 ## Graphiques et modèles 3D
 
@@ -331,7 +338,8 @@ pièce.
   base de données, supprimer les articles du projet inutilisés.
 - Boîte de dialogue **Sélection d'article** avec *sélection d'appareil* (seulement les
   articles qui fournissent la fonction principale de l'appareil) ; plusieurs articles par
-  appareil avec quantité (contacteur + bloc auxiliaire).
+  appareil avec quantité (contacteur + bloc auxiliaire). *Comparer les articles* met côte à
+  côte les articles cochés dans son arbre ; celui qui y est choisi va à l'appareil.
 - **Remplacer un article :** *Sélection d'article…* dans le menu contextuel d'un appareil
   remplace son article principal, *Remplacer l'article…* à côté d'un article dans
   l'onglet Articles des propriétés cet article ; une liste dans la boîte de dialogue
@@ -394,6 +402,15 @@ matériel de câblage et de repérage y sont nommés sans quantité modifiable ;
 sans longueur compte comme `?`. Les numéros d'article qui ne diffèrent que par la casse ou les
 espaces se nomment entre eux. Commande : `list_bill_of_materials`.
 
+*Grouper par* dans ce volet fait de la liste un arbre : choisissez fabricant, groupe de produits,
+structure ou emplacement, ajoutez des niveaux avec *Puis par…* (emplacement, puis fabricant), ou
+prenez avec *➕ Propriété* une propriété quelconque de l'article ou de l'appareil, aussi les vôtres.
+Chaque groupe montre le nombre de ses lignes et se replie d'un clic. Un article dont plusieurs
+groupes ont besoin figure dans chacun avec la quantité qui y est utilisée ; ensemble elles font le
+total. *Aucune valeur* contient ce qui n'en a pas, comme les câbles et le matériel de câblage quand
+les appareils donnent la valeur. Le groupement est conservé pour vous, pas dans le projet. Dans la
+commande, `group_by` nomme les niveaux : `location,manufacturer` ou `part.supplier`.
+
 *Numéros de position* dans ce volet donne à chaque article un numéro qui reste quand des
 articles sont ajoutés ou supprimés : avec départ, pas, ordre et un comptage qui recommence par
 fabricant ou groupe de produits. Tant qu'il y a des numéros, *Conserver les numéros attribués* est
@@ -404,10 +421,36 @@ position. Un article sans numéro n'y a pas de position, et le contrôle `bill_n
 ainsi qu'un numéro attribué à plusieurs articles. Commandes : `number_bill_of_materials`,
 `set_bill_position`, `remove_bill_positions`.
 
+*Exporter en CSV…* et *Exporter en Excel…* dans ce volet écrivent les quantités dans un tableau à
+modifier : une ligne par article de chaque appareil, avec un ID qui le retrouve. *Importer CSV /
+Excel…* lit le tableau modifié et montre d'abord ce qu'il changerait ; les lignes qui ne peuvent pas
+être reprises sont listées avec la raison. Ce qui est appliqué forme une seule étape d'annulation.
+Les colonnes `quantity` et `position` sont relues, et le numéro de position vaut pour l'article dans
+toutes ses lignes. Des colonnes peuvent être déplacées ou ajoutées ; une ligne absente et une
+position vide ne changent rien. Les lignes avec `no` sous `editable` sont comptées par le programme,
+comme les câbles, les armoires et le câblage. Exports : `bill_quantities_csv`,
+`bill_quantities_xlsx` ; commande : `import_bill_quantities`.
+
 *Articles sans appareil* dans ce volet montre, à la place de la nomenclature, les articles du
 projet qu'aucun appareil, câble, faisceau ou appareil planifié ni rien dans l'implantation
 n'utilise. Glissé par son numéro sur une page de schéma, un article y devient un appareil.
 Commandes : `list_parts_without_device`, `place_part`.
+
+**Articles surveillés** (onglet *Appareils*, un volet) : les articles que le projet doit utiliser, saisis avant ou pendant
+le dessin du schéma, chacun avec le nombre autorisé, la partie de l'installation et une description. Un article peut avoir
+plusieurs entrées ; leurs nombres s'additionnent. Le volet montre combien sont utilisés et combien il en reste, comptés
+comme dans la nomenclature, et liste les articles utilisés absents de la liste. Le contrôle `monitored_parts` avertit
+d'un article utilisé plus souvent qu'autorisé et signale ce qui reste à utiliser. La liste ne modifie ni les appareils ni
+la nomenclature.
+*Placer l'appareil* sur une entrée accroche l'article au pointeur : le prochain clic sur une page place un appareil avec
+lui. Un article utilisé qui n'est pas dans la liste peut aussi être glissé sur une page. *Importer CSV / Excel* lit des
+entrées d'un fichier CSV ou d'un classeur Excel avec les colonnes `Part`, `Allowed`, `Section` et `Description`, ajoutées
+à la liste ou à sa place ; l'export les écrit avec les quantités utilisées et restantes. Une ligne illisible fait refuser
+le fichier.
+*Par groupe de produits* liste les articles, aussi ceux utilisés absents de la liste, par groupe principal et groupe de
+produits dans l'ordre de leurs numéros ; sans cela, ils sont dans l'ordre de saisie.
+Commandes : `list_monitored_parts`, `set_monitored_part`, `remove_monitored_part` ; de la ligne de commande
+`import_monitored_parts` ; exports `monitored_parts_csv` et `monitored_parts_xlsx`.
 
 ## Import et export
 
@@ -491,12 +534,36 @@ Commandes : `list_parts_without_device`, `place_part`.
   (`.zw1`), le fichier STEP et les documents PDF sont enregistrés comme pièces jointes.
 - **Archives ZIP** telles que les fabricants les proposent au téléchargement : sans
   nomenclature, une archive est lue d'après les fichiers qu'elle contient. Tous ses fichiers
-  EDZ, XML d'articles EPLAN (pour un seul article avec les macros et images à côté), BMEcat,
+  EDZ, XML d'articles EPLAN (avec les macros, images et fiches techniques à côté), BMEcat,
   CSV et JSON sont importés en une fois, leurs articles fusionnés avec ceux déjà connus
   comme ci-dessous ; d'un article présent dans plusieurs fichiers, le premier est pris,
   dans cet ordre. Une archive avec seulement des macros EPLAN n'est pas un article : le
   message les nomme. Elle peut avoir 10 000 fichiers et 1 Go une fois décompressée, fichiers
-  EDZ compris ; les archives ZIP qu'elle contient ne sont pas ouvertes.
+  EDZ compris ; les archives ZIP qu'elle contient ne sont ouvertes que dans les paquets
+  CAO.
+- **Coquilles d'administration** (`.aasx`, CEI 63278 ; métamodèles 2.0 et 3.0, XML et
+  JSON) : la plaque signalétique donne le fabricant, la référence, le type et la
+  désignation, chaque autre valeur devient une ligne des données techniques
+  (`Input/Voltage: 18 … 30`), les pièces nommées deviennent des accessoires. Les
+  documents, dessins et modèles du paquet sont enregistrés comme pièces jointes, les
+  adresses web comme liens ; un dessin DXF donne la vue de face, l'unique modèle STEP
+  le modèle 3D.
+- **Paquets DXF de l'EPLAN Data Portal** (ZIP avec `commercialdata.csv` et les macros en
+  dessins) : les données commerciales donnent les articles ; un dessin multifilaire
+  devient, pour chaque boîte noire, un symbole avec ses points de raccordement, et le
+  modèle de fonctions de l'article ; les dessins unifilaires et d'ensemble deviennent
+  des symboles sans points de raccordement dans la netlist, l'implantation la vue de
+  face et les dimensions.
+- **Paquets de WSCAD Universe** (`.wspak`, aussi plusieurs dans une archive ZIP) :
+  l'article avec ses données et ses points de raccordement, et son symbole, qui peut
+  être placé dans tout projet. Ce qu'un paquet contient sans équivalent dans l'article
+  est signalé.
+- **Paquets CAO** (ZIP de fabricants et de portails CAO avec `<numéro>_front.dxf`,
+  `<numéro>_left.dxf`, …, un modèle STEP ou un fichier EDZ, aussi dans leurs propres
+  archives ZIP) : les vues donnent les dimensions et la vue de face, celles d'une
+  armoire avec `CAD_MPL_…_front.dxf` aussi `Mounting size`. Une dimension différente de
+  celle que le dessin indique reste ouverte. Ce qu'un paquet laisse incertain est
+  signalé, pas deviné.
 - **Un article déjà connu :** un fichier EDZ, un XML d'articles EPLAN ou un paquet
   d'enveloppe dont l'article est déjà dans la base d'articles, sur le serveur
   d'articles ou dans un catalogue livré avec OpenECraft est fusionné avec cet article au
