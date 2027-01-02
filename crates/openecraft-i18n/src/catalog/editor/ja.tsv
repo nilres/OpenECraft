@@ -2538,8 +2538,8 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement options	配置オプション
 Places	位置数
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	一覧のすべての機器を一度に、それぞれ前の機器の隣に配置します。一覧で Ctrl+クリックまたは Shift+クリックすると一部を選択します。
-Places the table of a report on the page; it follows the project	レポートの表をページに配置します。プロジェクトに追従します
 Places in the drawing	図面上の場所
+Places the table of a report on the page; it follows the project	レポートの表をページに配置します。プロジェクトに追従します
 Placing symbols	シンボルの配置
 Placing {}	{} を配置中
 Placing {} devices in a row	{} 台の機器を一列に配置中
