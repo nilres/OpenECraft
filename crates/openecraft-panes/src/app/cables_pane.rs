@@ -242,6 +242,10 @@ impl CablesPane {
                                 out.rename = Some(c.id);
                                 ui.close();
                             }
+                            if c.generated && ui.add_enabled(cores, egui::Button::new(tr("Keep as manual cable"))).on_hover_text(tr("Later runs of Generate cables leave it alone")).on_disabled_hover_text(row.unwrap_or_default()).clicked() {
+                                out.command = Some(("keep_generated_cables", json!({ "cables": c.tag })));
+                                ui.close();
+                            }
                             for (all, text, hint) in [
                                 (false, tr("Reassign cores"), tr("Protective conductors on protective cores, shields on shields, colour and cross-section as the wires ask; cores that fit stay")),
                                 (true, tr("Reassign all cores"), tr("The same rules, all cores anew in the order of the drawing")),

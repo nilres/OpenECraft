@@ -623,6 +623,7 @@ Object	Objekt
 Off	Vypnuto
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Starší verze OpenECraft, ani ty u kolegů, nemohou převedený projekt otevřít.
 On	Zapnuto
+Only cables with a question mark in their tag get a number	Číslo dostanou jen kabely s otazníkem v označení
 Only rows containing this text	Jen řádky s tímto textem
 Only the boxes this update scheme takes	Pouze rámečky, které bere toto schéma aktualizace
 Only web and e-mail addresses (http, https, mailto) are links	Odkazy jsou pouze webové a e-mailové adresy (http, https, mailto)
@@ -1067,6 +1068,7 @@ Unknown command: {}	Neznámý příkaz: {}
 Unknown connector: {}	Neznámý konektor: {}
 Unknown device: {}	Neznámý přístroj: {}
 Unknown enclosure system: {}	Neznámý systém skříní: {}
+Unknown face {}	Neznámá plocha {}
 Unknown face: {}	Neznámá plocha: {}
 Unknown field: {}	Neznámé pole: {}
 Unknown format: {}	Neznámý formát: {}
@@ -1199,6 +1201,7 @@ yes	ano
 {} mm	{} mm
 {} must not be negative	{} nesmí být záporné
 {} on page {}	{} na stránce {}
+{} pages	Stránek: {}
 {} parts	Artikly: {}
 {} projects	Projekty: {}
 {} users	Uživatelé: {}
