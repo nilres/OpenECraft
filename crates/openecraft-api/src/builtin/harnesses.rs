@@ -7,7 +7,7 @@ use crate::builtin::common::{enclosure_index, int_in, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
-use openecraft_core::harness::space;
+use openecraft_core::harness::{edit, space};
 use openecraft_core::harness::topology::{self, Problem};
 use openecraft_core::harness::{self, End, ExtraPart, Fixing, FixingKind, Harness, PartKind, Protection, ProtectionKind, Wired};
 use openecraft_core::model::harness::{Node, Place, Segment};
@@ -117,6 +117,18 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             REMOVE,
         ],
         run: set_segment,
+    },
+    CtxSpec {
+        name: "split_harness_segment",
+        help: tr_const!("Splits a segment of the stored topology (the derived one is stored first) at a point: a node is put there, what is on the segment stays where it is"),
+        params: &[HARNESS, param("segment", Kind::Str, tr_const!("Segment id, e.g. S1")), optional("location", Kind::Num, tr_const!("Location along the segment, 0 … 1"))],
+        run: split_segment,
+    },
+    CtxSpec {
+        name: "join_harness_segments",
+        help: tr_const!("Joins the two segments at a node without connectors to one: the node becomes a point of the curve"),
+        params: &[HARNESS, param("node", Kind::Str, tr_const!("Node id, e.g. N1"))],
+        run: join_segments,
     },
     CtxSpec {
         name: "set_harness_protection",
@@ -626,6 +638,29 @@ fn set_segment(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         h.bind_places();
         harness_topology(prj, a)
+    })
+}
+
+fn split_segment(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let at = fraction(a, "location")?.unwrap_or(0.5);
+    ctx.edit(|prj| {
+        let tag = stored(prj, a.req("harness"))?.tag.clone();
+        let an = openecraft_analysis::checked_analysis(prj);
+        let (node, segment) = edit::split(prj, &an, &tag, a.req("segment").trim(), at)?;
+        let mut out = harness_topology(prj, a)?;
+        (out["node"], out["segment"]) = (json!(node), json!(segment));
+        Ok(out)
+    })
+}
+
+fn join_segments(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let tag = stored(prj, a.req("harness"))?.tag.clone();
+        let an = openecraft_analysis::checked_analysis(prj);
+        let segment = edit::join(prj, &an, &tag, a.req("node").trim())?;
+        let mut out = harness_topology(prj, a)?;
+        out["segment"] = json!(segment);
+        Ok(out)
     })
 }
 

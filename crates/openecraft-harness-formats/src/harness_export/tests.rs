@@ -66,11 +66,9 @@ fn the_bundle_in_3d() {
 }
 
 #[test]
-fn tubes_and_sub_polylines() {
+fn tubes_of_polylines() {
     let p = vec![[0.0, 0.0, 0.0], [100.0, 0.0, 0.0], [100.0, 100.0, 0.0]];
     assert_eq!(tube(&p, 2.0).len(), 32);
-    let part = sub_polyline(&p, 0.25, 0.75);
-    assert_eq!(part, vec![[50.0, 0.0, 0.0], [100.0, 0.0, 0.0], [100.0, 50.0, 0.0]]);
     assert_eq!(view([1.0, 2.0, 3.0]), [1.0, -2.0, 3.0]);
 }
 
