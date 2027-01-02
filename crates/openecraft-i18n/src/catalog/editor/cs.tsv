@@ -607,6 +607,7 @@ Click to add to the selected text.	Kliknutím přidáte k vybranému textu.
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Kliknutím nakreslíte další část · dosud nenakreslené přípojné body: {} · Esc ukončí
 Click to insert · Esc cancel	Kliknutím vložíte · Esc zruší
 Click to place a comment	Kliknutím umístíte komentář
+Click to place a copy, as often as needed · Esc or right click to finish	Kliknutím umístíte kopii, kolikrát je třeba · Esc nebo pravé tlačítko ukončí
 Click to place the markup text	Kliknutím umístíte text značky
 Click to place the text from the field below	Kliknutím umístíte text z pole níže
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Kliknutím umístíte {} z {}, potom ještě {} · {} otočit · {} zrcadlit · Esc nebo pravé tlačítko pro ukončení
@@ -1426,6 +1427,7 @@ Handed off as job {}	Předáno jako zakázka {}
 Handle	Úchopový bod
 Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Úchopový bod, posunutí, vystředění, opakování a délka umísťovaného prvku. Náhled ukazuje, co kliknutí udělá.
 Handle: {} · {}: next handle	Úchopový bod: {} · {}: další bod
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	Zavěsí kopii výběru na kurzor: každé kliknutí umístí jednu s novými označeními přístrojů, dokud to neukončí Esc nebo pravé tlačítko; schránka zůstane beze změny
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Konfigurace hardwaru a proměnné PLC pro TIA Portal a další nástroje PLC
 Harness navigator	Navigátor kabelových svazků
 Harness {} cannot be told from another one by its tag: rename it	Svazek {} nelze podle značky rozlišit od jiného: přejmenujte ho

@@ -615,6 +615,12 @@ d'interrogation (`-K1?`) et ne consomme aucun numéro. La numérotation des appa
 autres repères. D'ici là, le contrôle `open_tags` les nomme, ainsi que les câbles avec un tel
 repère. Commandes : `copy_items` avec `tags` `later`, `renumber_devices` avec `only_open`.
 
+*Accueil › Dupliquer* (`D`, aussi dans le menu contextuel de la sélection) accroche une copie de
+la sélection au curseur. Chaque clic en place une avec les prochains repères libres, comme
+*Coller*, en une étape annulable à part, et la copie suivante s'y accroche de nouveau, aussi sur
+une autre page. Échap ou un clic droit termine. Ce qui a été copié avec *Copier* reste dans le
+presse-papiers.
+
 ## Textes
 
 Textes libres avec rotation (0 … 359°, par exemple lisibles vers le haut le long d'un

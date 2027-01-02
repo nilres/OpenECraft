@@ -607,6 +607,7 @@ Click to add to the selected text.	Clique para adicionar ao texto selecionado.
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Clique para desenhar a próxima parte · pontos de conexão ainda não desenhados: {} · Esc para terminar
 Click to insert · Esc cancel	Clique para inserir · Esc cancela
 Click to place a comment	Clique para posicionar um comentário
+Click to place a copy, as often as needed · Esc or right click to finish	Clique para posicionar uma cópia, quantas vezes for preciso · Esc ou clique direito para terminar
 Click to place the markup text	Clique para posicionar o texto de marcação
 Click to place the text from the field below	Clique para posicionar o texto do campo abaixo
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Clique para posicionar {} de {}, depois mais {} · {} girar · {} espelhar · Esc ou clique direito para terminar
@@ -1426,6 +1427,7 @@ Handed off as job {}	Entregue como ordem {}
 Handle	Ponto de fixação
 Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Ponto de fixação, deslocamento, centralização, repetição e comprimento do que é posicionado. A prévia mostra o que o clique faz.
 Handle: {} · {}: next handle	Ponto de fixação: {} · {}: próximo ponto
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	Prende uma cópia da seleção ao cursor: cada clique posiciona uma com novos identificadores de dispositivo, até Esc ou um clique direito; a área de transferência fica como está
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configuração de hardware e variáveis de CLP para o TIA Portal e outras ferramentas de CLP
 Harness navigator	Navegador de chicotes
 Harness {} cannot be told from another one by its tag: rename it	O chicote {} não se distingue de outro pela sua etiqueta: renomeie-o

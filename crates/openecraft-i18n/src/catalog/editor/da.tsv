@@ -608,6 +608,7 @@ Click to add to the selected text.	Klik for at føje til den markerede tekst.
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Klik for at tegne den næste del · tilslutningspunkter, der ikke er tegnet endnu: {} · Esc afslutter
 Click to insert · Esc cancel	Klik for at indsætte · Esc annullerer
 Click to place a comment	Klik for at placere en kommentar
+Click to place a copy, as often as needed · Esc or right click to finish	Klik for at placere en kopi, så ofte det er nødvendigt · Esc eller højreklik afslutter
 Click to place the markup text	Klik for at placere markeringsteksten
 Click to place the text from the field below	Klik for at placere teksten fra feltet nedenfor
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Klik for at placere {} af {}, derefter {} mere · {} roter · {} spejl · Esc eller højreklik for at afslutte
@@ -1427,6 +1428,7 @@ Handed off as job {}	Overdraget som ordre {}
 Handle	Grebspunkt
 Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Grebspunkt, forskydning, centrering, gentagelse og længde af det, der placeres. Forhåndsvisningen viser, hvad klikket gør.
 Handle: {} · {}: next handle	Grebspunkt: {} · {}: næste grebspunkt
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	Hænger en kopi af markeringen på markøren: hvert klik placerer en med nye enhedsbetegnelser, indtil Esc eller et højreklik; udklipsholderen forbliver uændret
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwarekonfiguration og PLC-variabler til TIA Portal og andre PLC-værktøjer
 Harness navigator	Ledningsnetnavigator
 Harness {} cannot be told from another one by its tag: rename it	Ledningsnettet {} kan ikke kendes fra et andet på sin mærkning: omdøb det

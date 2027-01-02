@@ -592,6 +592,7 @@ Click to add to the selected text.	单击以添加到所选文本。
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	单击以绘制下一个部分 · 尚未绘制的连接点：{} · Esc 结束
 Click to insert · Esc cancel	单击以插入 · Esc 取消
 Click to place a comment	单击以放置批注
+Click to place a copy, as often as needed · Esc or right click to finish	单击以放置副本，可重复多次 · 按 Esc 或右键单击结束
 Click to place the markup text	单击以放置标记文本
 Click to place the text from the field below	单击以放置下方字段中的文本
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	单击放置 {}（{}），之后还有 {} 个 · {} 旋转 · {} 镜像 · Esc 或右键单击结束
@@ -1390,6 +1391,7 @@ Handed off as job {}	已作为作业 {} 移交
 Handle	固定点
 Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	所放置对象的固定点、偏移、居中、重复和长度。预览显示单击的结果。
 Handle: {} · {}: next handle	固定点：{} · {}：下一个固定点
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	将所选内容的副本附在光标上：每次单击放置一个带有新设备标识符的副本，直到按 Esc 或右键单击；剪贴板保持不变
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	用于 TIA Portal 和其他 PLC 工具的硬件组态和 PLC 变量
 Harness navigator	线束导航器
 Harness {} cannot be told from another one by its tag: rename it	线束 {} 无法通过标记与另一个线束区分：请重命名

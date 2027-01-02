@@ -608,6 +608,7 @@ Click to add to the selected text.	Kliknij, aby dodać do zaznaczonego tekstu.
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Kliknij, aby narysować następną część · punkty połączeń jeszcze nienarysowane: {} · Esc kończy
 Click to insert · Esc cancel	Kliknij, aby wstawić · Esc anuluje
 Click to place a comment	Kliknij, aby umieścić komentarz
+Click to place a copy, as often as needed · Esc or right click to finish	Kliknij, aby umieścić kopię, tyle razy, ile potrzeba · Esc lub prawy przycisk kończy
 Click to place the markup text	Kliknij, aby umieścić tekst adnotacji
 Click to place the text from the field below	Kliknij, aby umieścić tekst z pola poniżej
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Kliknij, aby umieścić {} z {}, potem jeszcze {} · {} obróć · {} odbij · Esc lub prawy przycisk, aby zakończyć
@@ -1427,6 +1428,7 @@ Handed off as job {}	Przekazano jako zlecenie {}
 Handle	Punkt chwytu
 Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Punkt chwytu, przesunięcie, wyśrodkowanie, powtarzanie i długość umieszczanego elementu. Podgląd pokazuje, co zrobi kliknięcie.
 Handle: {} · {}: next handle	Punkt chwytu: {} · {}: następny punkt
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	Zawiesza kopię zaznaczenia na kursorze: każde kliknięcie umieszcza jedną z nowymi oznaczeniami urządzeń, aż do Esc lub kliknięcia prawym przyciskiem; schowek pozostaje bez zmian
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Konfiguracja sprzętowa i zmienne PLC dla TIA Portal i innych narzędzi PLC
 Harness navigator	Nawigator wiązek
 Harness {} cannot be told from another one by its tag: rename it	Wiązki {} nie można odróżnić od innej po oznaczeniu: zmień jej nazwę

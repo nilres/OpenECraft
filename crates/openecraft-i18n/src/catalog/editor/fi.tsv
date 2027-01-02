@@ -909,6 +909,7 @@ Click to add to the selected text.	Napsauta lisätäksesi valittuun tekstiin.
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Napsauta piirtääksesi seuraavan palan · vielä piirtämättömät liitäntäpisteet: {} · Esc lopettaa
 Click to insert · Esc cancel	Napsauta lisätäksesi · Esc peruuttaa
 Click to place a comment	Napsauta sijoittaaksesi kommentin
+Click to place a copy, as often as needed · Esc or right click to finish	Napsauta sijoittaaksesi kopion, niin monta kertaa kuin tarvitaan · Esc tai oikea napsautus lopettaa
 Click to place a text · Esc or right click to finish	Napsauta sijoittaaksesi tekstin · Esc tai oikea napsautus lopettaa
 Click to place an attribute block with flowing property rows	Napsauta sijoittaaksesi ominaisuuslohkon, jossa on dynaamiset ominaisuusrivit
 Click to place for device {}, drag to place a row · {} rotate · {} mirror · Esc or right click to finish	Napsauta sijoittaaksesi laitteelle {}, vedä sijoittaaksesi rivin · {} kierrä · {} peilaa · Esc tai oikea napsautus lopettaa
@@ -2061,6 +2062,7 @@ Handed off as job {}	Luovutettu työnä {}
 Handle	Tartuntapiste
 Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Sijoitettavan tartuntapiste, siirtymä, keskitys, toisto ja pituus. Esikatselu näyttää, mitä napsautus tekee.
 Handle: {} · {}: next handle	Tartuntapiste: {} · {}: seuraava piste
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	Kiinnittää valinnan kopion osoittimeen: jokainen napsautus sijoittaa yhden uusin laitetunnuksin, kunnes painetaan Esc tai napsautetaan oikealla; leikepöytä pysyy ennallaan
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Laitteistokokoonpano ja PLC-muuttujat TIA Portalia ja muita PLC-työkaluja varten
 Harness interface (JSON)…	Johtosarjaliittymä (JSON)…
 Harness navigator	Johtosarjaselain

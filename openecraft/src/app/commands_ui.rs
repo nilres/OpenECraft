@@ -94,6 +94,8 @@ impl App {
             Cmd::Delete if self.active_doc == Pane::LightingView => self.lighting.can_delete(),
             // The section is one of the page, not of the panel layout.
             Cmd::CutSection => has_sel && self.active_doc != Pane::LayoutView,
+            // The page shows no copy at the pointer in text mode.
+            Cmd::Duplicate => has_sel && !self.editor.text_mode && self.active_doc != Pane::LayoutView,
             Cmd::Cut | Cmd::Copy | Cmd::Delete | Cmd::Mirror | Cmd::BringToFront | Cmd::BringForward | Cmd::SendBackward | Cmd::SendToBack | Cmd::MoveBy | Cmd::MultipleCopy | Cmd::SaveSelectionAsMacro | Cmd::AutoConnectSelection => has_sel,
             Cmd::Paste | Cmd::PasteKeepTags | Cmd::PasteNumberLater => self.editor.clip.as_ref().is_some_and(|clip| self.page_editable() || clip.only_graphics()),
             Cmd::CopyToProject => self.active_doc != Pane::LayoutView && !self.copy_targets().is_empty() && self.copy_source_ok(),
@@ -984,6 +986,7 @@ impl App {
                     self.notify(ctx, super::counted(n, tr("1 object pasted"), tr_fmt!("{} objects pasted", n)));
                 }
             }
+            Cmd::Duplicate => self.hang_duplicate(),
             Cmd::MultipleCopy => self.arrange_ui.show_copy = true,
             Cmd::AddPluginSymbols => match super::plugins_ui::add_plugin_symbols(&mut self.session, &self.plugins) {
                 Ok(n) => self.notify(ctx, super::counted(n, tr("1 symbol of the plugins added to the project library"), tr_fmt!("{} symbols of the plugins added to the project library", n))),

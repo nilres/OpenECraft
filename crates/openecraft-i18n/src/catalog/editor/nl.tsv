@@ -608,6 +608,7 @@ Click to add to the selected text.	Klik om aan de geselecteerde tekst toe te voe
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Klik om het volgende deel te tekenen · nog niet getekende aansluitpunten: {} · Esc om te stoppen
 Click to insert · Esc cancel	Klik om in te voegen · Esc annuleert
 Click to place a comment	Klik om een opmerking te plaatsen
+Click to place a copy, as often as needed · Esc or right click to finish	Klik om een kopie te plaatsen, zo vaak als nodig · Esc of rechtsklik om te stoppen
 Click to place the markup text	Klik om de markeringstekst te plaatsen
 Click to place the text from the field below	Klik om de tekst uit het veld hieronder te plaatsen
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Klik om {} van {} te plaatsen, daarna nog {} · {} draaien · {} spiegelen · Esc of rechtsklik om te stoppen
@@ -1427,6 +1428,7 @@ Handed off as job {}	Overgedragen als opdracht {}
 Handle	Grijppunt
 Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Grijppunt, verschuiving, centreren, herhalen en lengte van wat wordt geplaatst. Het voorbeeld toont wat de klik doet.
 Handle: {} · {}: next handle	Grijppunt: {} · {}: volgend grijppunt
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	Hangt een kopie van de selectie aan de cursor: elke klik plaatst er een met nieuwe apparaataanduidingen, tot Esc of een rechtsklik; het klembord blijft zoals het is
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwareconfiguratie en PLC-variabelen voor TIA Portal en andere PLC-tools
 Harness navigator	Kabelboomnavigator
 Harness {} cannot be told from another one by its tag: rename it	Kabelboom {} is aan zijn tag niet van een andere te onderscheiden: hernoem hem

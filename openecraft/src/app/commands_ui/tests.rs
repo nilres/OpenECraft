@@ -1333,3 +1333,54 @@ fn select_same_type_in_frame_needs_a_frame_around_the_selection() {
     assert_eq!(app.editor.selection, [11, 12].into());
     assert_eq!(app.session.history.rev, rev);
 }
+
+/// #3134: each click places a copy of its own as one undo step, and the clipboard keeps what was copied before.
+#[test]
+fn duplicate_places_copies_as_steps_of_their_own_and_leaves_the_clipboard() {
+    use openecraft_core::model::{Page, PageKind, Project, SymbolInst, Wire};
+    let p = openecraft_core::geom::p;
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut page = Page::new(1, "1", "", PageKind::Schematic);
+    let mut coil = SymbolInst { id: 11, sym: "coil".into(), pos: p(100.0, 100.0), ..Default::default() };
+    coil.set_tag("-K1");
+    page.symbols = vec![coil];
+    page.wires.push(Wire { id: 12, a: p(40.0, 40.0), b: p(40.0, 80.0), ..Default::default() });
+    let mut prj = Project { pages: vec![page].into(), ..Default::default() };
+    prj.fix_next_id();
+    app.replace_project(prj, None);
+    app.closed = false;
+    app.active_doc = Pane::Page;
+    app.editor.selection = [12].into();
+    app.exec(&ctx, Cmd::Copy);
+    let clipboard = |app: &App| (app.editor.clip.as_ref().map(|c| c.to_text()), app.editor.clip_text.clone(), app.editor.clip_page);
+    let copied = clipboard(&app);
+
+    app.editor.selection.clear();
+    assert!(!app.cmd_enabled(Cmd::Duplicate), "nothing selected");
+    app.editor.selection = [11].into();
+    app.session.prj.test_edit().pages[0].locked = true;
+    assert!(!app.cmd_enabled(Cmd::Duplicate), "a released page");
+    app.session.prj.test_edit().pages[0].locked = false;
+    app.session.commit(true);
+
+    app.run(&ctx, Cmd::Duplicate);
+    let tags = |app: &App| app.session.prj.pages[0].symbols.iter().map(|s| s.tag.to_string()).collect::<Vec<_>>();
+    let place = |app: &mut App, at| {
+        app.editor.typed = Some(at);
+        let idx = openecraft_core::index::Index::build(&app.session.prj);
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200.0, 800.0))), ..Default::default() };
+        ctx.run_ui(input, |ui| app.page_pane(ui, &idx)).drop_without_applying_deltas();
+        app.session.commit(true);
+    };
+    let rev = app.session.history.rev;
+    place(&mut app, p(200.0, 100.0));
+    place(&mut app, p(260.0, 100.0));
+    assert_eq!((app.session.history.rev, tags(&app)), (rev + 2, vec!["-K1".to_string(), "-K2".into(), "-K3".into()]));
+    assert_eq!(clipboard(&app), copied);
+    app.undo(1);
+    assert_eq!(tags(&app), ["-K1", "-K2"]);
+    assert_eq!(app.editor.tool, Tool::Insert, "the next copy still hangs");
+    app.undo(1);
+    assert_eq!(tags(&app), ["-K1"]);
+}

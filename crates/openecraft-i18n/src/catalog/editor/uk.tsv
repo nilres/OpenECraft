@@ -607,6 +607,7 @@ Click to add to the selected text.	Клацніть, щоб додати до в
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Клацніть, щоб накреслити наступну частину · ще не накреслені точки підключення: {} · Esc – завершити
 Click to insert · Esc cancel	Клацніть, щоб вставити · Esc – скасувати
 Click to place a comment	Клацніть, щоб розмістити коментар
+Click to place a copy, as often as needed · Esc or right click to finish	Клацніть, щоб розмістити копію, скільки потрібно разів · Esc або клацання правою кнопкою завершує
 Click to place the markup text	Клацніть, щоб розмістити текст розмітки
 Click to place the text from the field below	Клацніть, щоб розмістити текст із поля нижче
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Клацніть, щоб розмістити {} з {}, потім ще {} · {} повернути · {} віддзеркалити · Esc або праве клацання для завершення
@@ -1425,6 +1426,7 @@ Handed off as job {}	Передано як завдання {}
 Handle	Точка захоплення
 Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Точка захоплення, зсув, центрування, повторення і довжина того, що розміщується. Попередній перегляд показує, що зробить клацання.
 Handle: {} · {}: next handle	Точка захоплення: {} · {}: наступна точка
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	Прикріплює копію вибраного до курсора: кожне клацання розміщує одну з новими позначеннями пристроїв, доки не натиснуто Esc або праву кнопку; буфер обміну не змінюється
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Апаратна конфігурація та змінні ПЛК для TIA Portal та інших засобів ПЛК
 Harness navigator	Навігатор джгутів
 Harness {} cannot be told from another one by its tag: rename it	Джгут {} не можна відрізнити від іншого за позначенням: перейменуйте його

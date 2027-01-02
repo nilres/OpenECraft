@@ -548,6 +548,11 @@ no number. *Device numbering…* with *Only tags with a question mark* numbers t
 leaves all other tags. Until then the check `open_tags` names them, and cables with such a tag.
 Commands: `copy_items` with `tags` `later`, `renumber_devices` with `only_open`.
 
+*Home › Duplicate* (`D`, also in the context menu of the selection) hangs a copy of the
+selection on the cursor. Each click places one with the next free tags, like *Paste*, as an
+undo step of its own, and the next copy hangs there again, on another page too. Esc or a right
+click ends it. What was copied with *Copy* stays on the clipboard.
+
 ## Texts
 
 Free texts with rotation (0 … 359°, e.g. reading upwards along a terminal

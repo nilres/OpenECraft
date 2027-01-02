@@ -616,6 +616,12 @@ Fragezeichen* nummeriert sie in einem Lauf und lässt alle anderen Kennzeichen. 
 sie die Prüfung `open_tags`, ebenso Kabel mit einem solchen Kennzeichen. Befehle: `copy_items`
 mit `tags` `later`, `renumber_devices` mit `only_open`.
 
+*Start › Duplizieren* (`D`, auch im Kontextmenü der Auswahl) hängt eine Kopie der Auswahl an
+den Mauszeiger. Jeder Klick platziert eine mit den nächsten freien Kennzeichen, wie *Einfügen*,
+als eigenen Schritt zum Rückgängigmachen, und die nächste Kopie hängt wieder dort, auch auf
+einer anderen Seite. Esc oder ein Rechtsklick beendet es. Was mit *Kopieren* kopiert wurde,
+bleibt in der Zwischenablage.
+
 ## Texte
 
 Freie Texte mit Drehung (0 … 359°, z. B. aufwärts lesend entlang einer
