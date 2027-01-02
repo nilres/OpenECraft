@@ -146,6 +146,7 @@ An option cannot hide all pages	Uma opção não pode ocultar todas as páginas
 An outline has 3 to {} corners, not {}	Um contorno tem de 3 a {} vértices, não {}
 Analog input module	Módulo de entrada analógica
 Analog output module	Módulo de saída analógica
+Analysed: its symbols and wires give devices, connections and reports	Analisada: seus símbolos e fios geram dispositivos, conexões e relatórios
 Analysis	Análise
 Another program changed library items of the master library during the send: the contents before that are in {}	Outro programa alterou itens da biblioteca mestre durante o envio: os conteúdos anteriores estão em {}
 Another program is writing the project folder {} and does not finish: nothing was written. Try again	Outro programa está gravando a pasta do projeto {} e não termina: nada foi gravado. Tente novamente
@@ -408,6 +409,7 @@ Connection {} is drawn: its planned definition point on page {} is not read	A co
 Connections of the conductors	Conexões dos condutores
 Connector pin-outs and flat cables	Pinagens de conectores e cabos planos
 Connector pin-outs: mating faces and pin tables (SVG)	Pinagens dos conectores: faces de acoplamento e tabelas de pinos (SVG)
+Connects automatically: the connections are made from the drawing	Conecta automaticamente: as conexões são obtidas do desenho
 Contact material	Material do contato
 Contactor (single-line)	Contator (unifilar)
 Contactor at least (AC-3)	Contator no mínimo (AC-3)
@@ -625,6 +627,7 @@ Downward shift of the connection point designations	Deslocamento das designaçõ
 Downwards	Para baixo
 Drag chain	Esteira porta-cabos
 Drawing number	Número do desenho
+Drawing only: takes no functions	Somente desenho: não aceita funções
 Drill	Broca
 Drilling	Furação
 Drilling and milling centre	Centro de furação e fresamento
@@ -1199,6 +1202,7 @@ Macro {}: the project no longer has the macro this box was placed from. Update t
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: o projeto já não tem a macro a partir da qual esta caixa foi colocada. Atualizar a caixa desenha em seu lugar a da norma {}
 Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Macro {}: o esquema de atualização abrange apenas algumas de suas caixas, e o projeto guarda uma única macro por nome. Atualize todas as suas caixas
 Macros {} and {} have the same item number {}	As macros {} e {} têm o mesmo número de item {}
+Made from a report	Criada a partir de um relatório
 Magnetic sensor	Sensor magnético
 Magnetic trip current	Corrente de disparo magnético
 Main bonding	Equipotencialização principal
@@ -1456,6 +1460,7 @@ Not a valid property library: {}	Não é uma biblioteca de propriedades válida:
 Not a wire colour code: {} (one to six letters, e.g. LBU)	Não é um código de cor de fio: {} (uma a seis letras, ex.: LBU)
 Not actuated	Não acionado
 Not an Excel workbook (.xlsx)	Não é uma pasta de trabalho do Excel (.xlsx)
+Not analysed: its symbols and wires give no connections	Não analisada: seus símbolos e fios não geram conexões
 Not connected	Não conectado
 Not found	Não encontrado
 Not grouped	Não agrupado
@@ -1637,7 +1642,9 @@ Page order	Ordem das páginas
 Page property of the property database (by key)	Propriedade de página do banco de dados de propriedades (pela chave)
 Page structure (=A1+CAB1)	Estrutura da página (=A1+CAB1)
 Page types	Tipos de página
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	A página {} não pode receber o tipo de página {}: não se baseia no tipo do seu tipo ({})
 Page {} has no single-line symbols	A página {} não tem símbolos unifilares
+Page {} holds functions, which a graphic page type does not take: {}	A página {} contém funções, que um tipo de página gráfico não aceita: {}
 Page {} is locked	A página {} está bloqueada
 Page {} is no schematic, overview or graphics page: it takes no objects	A página {} não é uma página de esquema elétrico, de visão geral ou de gráficos: não aceita objetos
 Page {} is out in subproject {}: insert or discard the subproject first	A página {} está fora no subprojeto {}: insira ou descarte primeiro o subprojeto
@@ -2897,6 +2904,7 @@ auto: {} (cable {})	auto: {} (cabo {})
 auto: {} (connection class {})	auto: {} (classe de conexão {})
 auto: {} (potential {})	auto: {} (potencial {})
 auto: {} (project default)	auto: {} (padrão do projeto)
+automatic	automático
 back-up {}	back-up {}
 bayed (open)	acoplado (aberto)
 below	em baixo
@@ -2940,6 +2948,7 @@ in {}	em {}
 in-line	passagem
 incl.	incl.
 instead of {}	em vez de {}
+interactive	interativo
 intolerable	intolerável
 ip (kA)	ip (kA)
 is	é

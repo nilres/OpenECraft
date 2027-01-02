@@ -587,3 +587,18 @@ fn a_page_number_that_is_too_large_is_not_called_negative() {
         assert!(err.contains(why), "{err}");
     }
 }
+
+#[test]
+fn list_pages_says_the_type_of_each_page_and_whether_it_is_analysed() {
+    let (p, prj) = setup();
+    let i = prj.pages.iter().position(|pg| pg.kind == PageKind::Schematic).unwrap();
+    let name = prj.page_full_name(&prj.pages[i]);
+    let listed = |prj: &Project| {
+        let list = changes_ok(&p, prj, "list_pages");
+        (list[i]["type"].clone(), list[i]["analysed"].clone())
+    };
+    assert_eq!(listed(&prj), (json!("schematic"), json!(true)));
+    let defined = step(&p, &prj, "define_page_type", json!({ "key": "draft", "base": "schematic", "flags": "" }), true, &[]);
+    let typed = step(&p, &defined, "set_page_type", json!({ "page": name, "type": "draft" }), true, &[prj.pages[i].id]);
+    assert_eq!(listed(&typed), (json!("draft"), json!(false)));
+}

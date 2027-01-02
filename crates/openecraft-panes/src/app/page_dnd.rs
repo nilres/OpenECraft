@@ -33,7 +33,7 @@ fn group_aspects(prj: &Project, like: usize, designation: &str) -> [bool; Aspect
     let levels = page_tree::levels(&prj.structures);
     let (mut above, mut at) = (Vec::new(), String::new());
     for level in &levels {
-        let id = level.of(&prj.pages[like]);
+        let id = level.of(prj, &prj.pages[like]);
         if id.is_empty() {
             continue;
         }

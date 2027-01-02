@@ -699,3 +699,17 @@ fn a_rename_can_leave_the_levels_below() {
     let after = step(&p, &prj, "rename_structure", json!({ "aspect": "function", "id": "QQ", "new_id": "YY", "levels_below": false }), true, &[prj.pages[0].id]);
     assert_eq!((after.pages[0].function.as_str(), after.pages[1].function.as_str()), ("YY", "QQ.1"));
 }
+
+#[test]
+fn the_page_type_is_a_level_of_the_page_tree_but_no_aspect() {
+    let (p, prj) = setup();
+    let set = step(&p, &prj, "set_page_tree", json!({ "levels": "page_type,function" }), true, &[]);
+    assert_eq!(set.structures.page_tree, ["page_type", "function"]);
+    for (name, args) in [
+        ("sort_structure", json!({ "aspect": "page_type" })),
+        ("define_structure", json!({ "aspect": "page_type", "id": "A" })),
+        ("set_structure_aspects", json!({ "aspects": "function,page_type" })),
+    ] {
+        assert!(crate::builtin::step_testing::refused(&p, &prj, name, args).contains("page_type"), "{name}");
+    }
+}

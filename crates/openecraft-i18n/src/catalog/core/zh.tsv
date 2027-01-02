@@ -134,6 +134,7 @@ An option cannot hide all pages	选项不能隐藏所有页
 An outline has 3 to {} corners, not {}	轮廓有 3 到 {} 个角，而不是 {} 个
 Analog input module	模拟量输入模块
 Analog output module	模拟量输出模块
+Analysed: its symbols and wires give devices, connections and reports	参与分析：其符号和导线生成设备、连接和报表
 Analysis	分析
 Another program changed library items of the master library during the send: the contents before that are in {}	发送期间另一个程序更改了主库的条目：更改前的内容在 {}
 Another section here has this number	此处另一个分节已使用此编号
@@ -378,6 +379,7 @@ Connection {} is drawn: its planned definition point on page {} is not read	连�
 Connections of the conductors	导体的连接
 Connector pin-outs and flat cables	连接器引脚分配和扁平电缆
 Connector pin-outs: mating faces and pin tables (SVG)	连接器引脚分配：插合面和引脚表 (SVG)
+Connects automatically: the connections are made from the drawing	自动连接：连接根据图纸生成
 Contact material	触点材料
 Contactor (single-line)	接触器（单线）
 Contactor at least (AC-3)	接触器最小规格 (AC-3)
@@ -589,6 +591,7 @@ Downward shift of the connection point designations	连接点标识向下偏移
 Downwards	向下
 Drag chain	拖链
 Drawing number	图号
+Drawing only: takes no functions	仅绘图：不接受功能
 Drill	钻头
 Drilling	钻孔
 Drilling and milling centre	钻铣加工中心
@@ -1128,6 +1131,7 @@ Macro {}: the project no longer has the macro this box was placed from. Update t
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	宏 {}：项目中已没有放置此宏框时所用的宏。更新该宏框会改为绘制标准 {} 中的宏
 Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	宏 {}：更新方案只选取它的部分边框，而项目对每个名称只保留一个宏。请更新它的所有边框
 Macros {} and {} have the same item number {}	宏 {} 和 {} 的条目编号相同：{}
+Made from a report	由报表生成
 Magnetic sensor	磁性传感器
 Magnetic trip current	电磁脱扣电流
 Main bonding	主等电位联结
@@ -1368,6 +1372,7 @@ Not a valid property library: {}	不是有效的属性库：{}
 Not a wire colour code: {} (one to six letters, e.g. LBU)	不是导线颜色代码：{}（1 到 6 个字母，例如 LBU）
 Not actuated	未动作
 Not an Excel workbook (.xlsx)	不是 Excel 工作簿 (.xlsx)
+Not analysed: its symbols and wires give no connections	不参与分析：其符号和导线不生成连接
 Not connected	未连接
 Not found	未找到
 Not grouped	不分组
@@ -1545,7 +1550,9 @@ Page order	页顺序
 Page property of the property database (by key)	属性数据库中的页属性（按键）
 Page structure (=A1+CAB1)	页结构 (=A1+CAB1)
 Page types	页类型
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	页 {0} 不能使用页类型 {1}：它不基于其类型的类型 ({2})
 Page {} has no single-line symbols	页 {} 没有单线符号
+Page {} holds functions, which a graphic page type does not take: {}	页 {} 含有图形页类型不接受的功能：{}
 Page {} is locked	页 {} 已锁定
 Page {} is no schematic, overview or graphics page: it takes no objects	页 {} 不是原理图页、概览页或图形页：不能放置对象
 Page {} is out in subproject {}: insert or discard the subproject first	页 {} 已提取到子项目 {}：请先插回或放弃该子项目
@@ -2755,6 +2762,7 @@ auto: {} (cable {})	自动：{}（电缆 {}）
 auto: {} (connection class {})	自动：{}（连接类别 {}）
 auto: {} (potential {})	自动：{}（电位 {}）
 auto: {} (project default)	自动：{}（项目默认值）
+automatic	自动
 back-up {}	后备 {}
 bayed (open)	并柜（开放）
 below	下方
@@ -2798,6 +2806,7 @@ in {}	在 {} 中
 in-line	直通
 incl.	含
 instead of {}	而不是 {}
+interactive	交互
 intolerable	不可忍受
 ip (kA)	ip (kA)
 is	等于

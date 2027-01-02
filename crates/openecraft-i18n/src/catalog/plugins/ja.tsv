@@ -92,9 +92,9 @@ Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<
 Angle in degrees, counter-clockwise	角度（度）、反時計回り
 Another machine id (snake_case) than the one of the file, to have both	両方を残すための、ファイルとは別の機械 ID (snake_case)
 Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	オブジェクトについてプロパティエディターに問い合わせます：提示する値、ダイアログのフィールド、または指定したフィールドの値。何も変更しません：値は set_properties で書き込みます
+Aspects and page_type separated by commas, e.g. page_type,function,location,document; empty: one level per page designation	カンマ区切りのアスペクトと page_type、例: page_type,function,location,document。空欄: ページ識別子ごとに 1 レベル
 Aspects separated by commas, e.g. function,location	アスペクト (カンマ区切り、例: function,location)
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	カンマ区切りのアスペクト、例: function,location,document (document: ページ識別子の文書種別 &。省略するとそのコードが削除されます)
-Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	カンマ区切りのアスペクト、例: function,location,document。空欄: ページ識別子ごとに 1 レベル
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	配置済みのシンボルに機能定義を割り当てます (名称とスキームが引き継がれます)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	デバイスに部品を割り当てます (プロジェクト、組み込みカタログ、または部品サーバーから)
 Asynchronous motors add to the short-circuit current	誘導電動機が短絡電流に寄与する
@@ -524,6 +524,7 @@ Give x and z with the number of one point: the point that is moved or the point 
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	建物に雷保護システムを設定または変更します。クラス、引下げ導線の数、導体の部品。棟と隅棟の受雷導体 (陸屋根では網目)、接地極までの試験用接続端子付き引下げ導線。削除もできます
 Gives a cabinet the mounting planes, the area of the mounting plate and the settings of items (fastening, drilling pattern, collision class, closed and preferred ducts) that another cabinet has and it lacks; no item is added, and what is left to do by hand is listed in open	別のエンクロージャーにあり、このエンクロージャーにない取付面、取付板の範囲、要素の設定 (固定方法、穴あけパターン、干渉クラス、閉止と優先のダクト) を追加します。要素は追加されず、手動で行うことは open に表示されます
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	ページに、その種類の組み込みタイプに基づくタイプを設定します。機能を含むページにはグラフィックタイプを設定できません
+Gives a page template of the project a page type based on the built-in type of its kind, for the pages made from it; a graphic type is refused for a template with functions	プロジェクトのページテンプレートに、その種類の組み込みタイプに基づくページタイプを、そこから作成するページのために設定します。機能を含むテンプレートにはグラフィックタイプを設定できません
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	プロジェクトの部品に、EULUMDAT(.ldt)または IES(.ies)ファイルのテキストからメーカーの配光を与えるか、取り除きます。照明計算は、この部品を持つすべての照明器具にそれを使います
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	壁の窓または天窓(または部屋のすべての窓)に、ある時刻の昼光計算用のブラインドを付けるか、付いているものを変更します: 光を通す割合と開口部の割合を持つ生地、または幅、間隔、傾き、反射率を持つスラット、そしてどこまで下ろすか。新しいブラインドはいっぱいまで下ろされます。ブラインドが覆う窓の部分は、ブラインドを通した分だけ太陽と空の光を通し、ブラインドを通った光の残りは部屋に散乱します。昼光率はブラインドなしで計算されます
 Gives the item numbers of the project's symbols or function definitions a numbering scheme of the project, a library item, in place of the shipped one; with remove the shipped scheme applies again. Changes no number: answers with the items whose number does not fit the scheme	プロジェクトのシンボルまたは機能定義の項目番号に、同梱のものの代わりにプロジェクトの番号体系 (ライブラリ項目) を設定します。remove を指定すると同梱の番号体系に戻ります。番号は変更しません: 番号体系に合わない番号の項目を返します
@@ -1113,8 +1114,6 @@ Page name (default: next number)	ページ名 (既定: 次の番号)
 Page template (list_page_templates) instead of kind	kind の代わりのページテンプレート (list_page_templates)
 Page the copies go to (default: the same page)	コピー先のページ (既定: 同じページ)
 Page to move it to (default: its page)	移動先のページ (既定: シンボルのあるページ)
-Page {} cannot take the page type {}: it is not based on the type of its kind ({})	ページ {0} はページタイプ {1} を取れません：その種類のタイプ ({2}) に基づいていません
-Page {} holds functions, which a graphic page type does not take: {}	ページ {} には、グラフィックページタイプが受け付けない機能があります：{}
 Page {} is not among the pages to copy	ページ {} はコピーするページに含まれていません
 Pages whose number is used in the new structure get the next free one there; without it the move is refused (default false)	番号が新しい構造で使用済みのページには次の空き番号が付きます。指定しない場合、移動は拒否されます（既定 false）
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	サフィックス付きのページ (3.a) は前のページのサブページのままにする (既定 true)

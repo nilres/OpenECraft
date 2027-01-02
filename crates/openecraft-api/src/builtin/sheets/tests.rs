@@ -175,3 +175,18 @@ fn a_page_of_a_copied_cover_template_is_edited_by_commands() {
     let prj = step(&p, &prj, "delete_items", json!({ "page": "C1", "ids": ids }), false, &[]);
     assert!(prj.pages[at].texts.is_empty() && prj.pages[at].graphics().shapes().len() == 1);
 }
+
+#[test]
+fn a_page_template_of_the_project_gets_a_page_type() {
+    let (p, prj) = setup();
+    let i = prj.pages.iter().position(|pg| pg.kind == openecraft_core::model::PageKind::Graphic || pg.kind == openecraft_core::model::PageKind::Schematic).unwrap();
+    let (name, base) = (prj.page_full_name(&prj.pages[i]), openecraft_core::model::page_types::key_of(prj.pages[i].kind));
+    let prj = step(&p, &prj, "define_page_type", json!({ "key": "draft", "base": base, "flags": "" }), true, &[]);
+    let prj = step(&p, &prj, "save_page_template", json!({ "page": name, "name": "T1" }), true, &[]);
+    let typed = step(&p, &prj, "set_page_template_type", json!({ "name": "T1", "type": "draft" }), true, &[]);
+    assert_eq!(typed.page_templates.last().unwrap().type_key, "draft");
+    assert!(crate::builtin::step_testing::refused(&p, &prj, "set_page_template_type", json!({ "name": "T1", "type": "cover" })).contains("not based"));
+    // The templates of a removed type take the built-in one.
+    let removed = step(&p, &typed, "define_page_type", json!({ "key": "draft", "remove": true }), true, &[]);
+    assert_eq!(removed.page_templates.last().unwrap().type_key, "");
+}

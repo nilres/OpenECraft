@@ -272,6 +272,19 @@ et `&EMA/1` existent tous deux, et *Trier les pages par désignation* range les 
 selon elle. Commandes : `define_structure` (aspect `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
 
+Le *Type de page* peut aussi être un niveau de l'arborescence des pages, seul ou sous la structure
+(`set_page_tree`, niveau `page_type`). Les groupes portent les noms des types ; le tri des pages et la
+table des matières ignorent ce niveau.
+
+Là où un type de page est choisi (le menu d'une nouvelle page, les propriétés de la page et l'onglet
+*Modèles de page*), les types sont dans l'ordre alphabétique, chacun avec la marque *interactif* ou
+*automatique*. L'infobulle dit ce que fait un type : si ses pages sont analysées, connectent
+automatiquement, sont créées à partir d'un rapport ou ne contiennent qu'un dessin. Les types du projet
+(commande `define_page_type`) se trouvent parmi les types intégrés : tous pour une nouvelle page, ceux
+basés sur le type de son genre pour une page ou un modèle de page. Un modèle de page garde son type pour
+les pages créées à partir de lui (commande `set_page_template_type`). `list_pages` donne le type de chaque
+page et indique si la page est analysée.
+
 **Aspects qui ne font que décrire une page.** *Décrivent seulement la page* dans la gestion de la structure marque
 les aspects qui restent sur la page et dont ses appareils héritent, mais que son nom complet omet : avec
 l'emplacement marqué, la page 3 de `=F1+MC` est `=F1/3` dans les renvois, les rapports et les numéros de page.

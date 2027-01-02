@@ -528,7 +528,7 @@ pub fn page_tree_settings(ui: &mut egui::Ui, structures: &Structures, action: &m
         for (i, l) in levels.iter().enumerate() {
             let menu = row_menu::begin(ui, ("page level", l.title()));
             let level = ui.group(|ui| {
-                ui.label(format!("{} {}", l.prefix(), l.title()));
+                ui.label(format!("{} {}", l.prefix(), l.title()).trim());
                 if ui.add_enabled_ui(i > 0, |ui| icons::button(ui, Icon::Previous, tr("One level up"))).inner.clicked() {
                     swap = Some(i - 1);
                 }
@@ -549,12 +549,12 @@ pub fn page_tree_settings(ui: &mut egui::Ui, structures: &Structures, action: &m
             levels.remove(i);
             changed = true;
         }
-        let free: Vec<Level> = Level::all().into_iter().filter(|l| !levels.contains(l)).collect();
+        let free: Vec<Level> = Level::all().into_iter().chain([Level::Type]).filter(|l| !levels.contains(l)).collect();
         ui.add_enabled_ui(!free.is_empty(), |ui| {
             let r = icons::text_button(ui, Icon::Plus, tr("Add a level"));
             egui::Popup::menu(&r).show(|ui| {
                 for l in free {
-                    if ui.button(format!("{} {}", l.prefix(), l.title())).clicked() {
+                    if ui.button(format!("{} {}", l.prefix(), l.title()).trim()).clicked() {
                         levels.push(l);
                         changed = true;
                         ui.close();
@@ -585,6 +585,7 @@ fn sort_menu(ui: &mut egui::Ui, structures: &Structures, action: &mut Option<Act
     let used = |l: &Level| match l {
         Level::Aspect(a) => structures.segments.iter().any(|s| s.aspect == *a),
         Level::Page(k) => structures.page_aspect(k.key).is_some_and(|p| !p.entries.is_empty()),
+        Level::Type => false,
     };
     let levels: Vec<Level> = Level::all().into_iter().filter(used).collect();
     ui.add_enabled_ui(!levels.is_empty(), |ui| {

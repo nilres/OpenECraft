@@ -188,7 +188,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         name: "set_page_tree",
         help: tr_const!("Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in"),
         params: &[
-            optional("levels", Kind::Str, tr_const!("Aspects separated by commas, e.g. function,location,document; empty: one level per page designation")),
+            optional("levels", Kind::Str, tr_const!("Aspects and page_type separated by commas, e.g. page_type,function,location,document; empty: one level per page designation")),
             optional("numbers", Kind::Str, tr_const!("per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)")),
         ],
         run: set_page_tree,
@@ -274,13 +274,17 @@ const ASPECT: super::Param = param("aspect", Kind::Str, tr_const!("assignment (=
 
 fn aspect(a: &Args) -> Result<Aspect, String> {
     let s = a.req("aspect");
-    Aspect::from_key(s).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown aspect: {}", s)))
+    Aspect::from_key(s).ok_or_else(|| unknown_aspect(s))
+}
+
+fn unknown_aspect(s: &str) -> String {
+    crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown aspect: {}", s))
 }
 
 /// An aspect or a page aspect.
 fn level(a: &Args) -> Result<Level, String> {
     let s = a.req("aspect");
-    Level::from_key(s).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown aspect: {}", s)))
+    Level::from_key(s).filter(|l| *l != Level::Type).ok_or_else(|| unknown_aspect(s))
 }
 
 fn page_tree_json(prj: &Project) -> Value {
@@ -486,6 +490,7 @@ fn sort_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 prj.structures.sort_aspect(aspect, by);
                 prj.structures.segments.iter().filter(|s| s.aspect == aspect).map(|s| aspect.format(&s.identifier)).collect()
             }
+            Level::Type => return Err(unknown_aspect(level.key())),
         };
         Ok(json!({ "sorted": sorted }))
     })
@@ -523,6 +528,7 @@ fn rename_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             };
             Ok(json!({ "renamed": n, "identifier": aspect.format(&new) }))
         }
+        Level::Type => Err(unknown_aspect(Level::Type.key())),
     }
 }
 
@@ -615,7 +621,7 @@ fn set_aspects(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let mut aspects = Vec::new();
         let mut kinds = Vec::new();
         for key in crate::builtin::common::words(a.req("aspects")) {
-            match Level::from_key(key).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown aspect: {}", key)))? {
+            match Level::from_key(key).filter(|l| *l != Level::Type).ok_or_else(|| unknown_aspect(key))? {
                 Level::Aspect(aspect) if !aspects.contains(&aspect) => aspects.push(aspect),
                 Level::Page(kind) if !kinds.contains(&kind) => kinds.push(kind),
                 _ => {}

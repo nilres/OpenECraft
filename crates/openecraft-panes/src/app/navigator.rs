@@ -144,7 +144,7 @@ pub struct PageView {
 /// How the Pages pane lists the pages of a view.
 #[derive(Clone, Copy)]
 pub struct PageList {
-    /// Below the groups of the page tree, which hold the structure: the pages are named without it.
+    /// Below the groups of the page tree: the pages are named without the structure the groups say.
     by_tree: bool,
     /// All pages in their order, in groups that come from the project: those of switched-off options
     /// have their place among them.
@@ -213,6 +213,8 @@ pub(super) struct PageTree<'a> {
     /// The page shown.
     page: usize,
     marks: &'a PageMarks,
+    /// The levels of the page tree.
+    levels: Vec<openecraft_core::page_tree::Level>,
     off: &'a switched_off_ui::PageRows,
     env: &'a PagesEnv<'a>,
     /// The pages of the rows drawn so far.
@@ -225,7 +227,7 @@ pub fn pages_pane(session: &mut Session, plugins: &Plugins, def: openecraft_core
     let view = page_view(session, plugins, def, env);
     let prj = &session.prj;
     off.follow(prj, prj.generation(), list.by_tree);
-    let tree = PageTree { prj, page: session.page, marks, off, env, shown: Default::default() };
+    let tree = PageTree { prj, page: session.page, marks, levels: openecraft_core::page_tree::levels(&prj.structures), off, env, shown: Default::default() };
     let out = egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
         let mut action = PageAction::None;
         // Rows are dragged to move pages and sections; in the list by structure pages onto its groups.
@@ -362,7 +364,7 @@ impl PageTree<'_> {
             TITLED.with(|n| n.set(n.get() + 1));
             openecraft_view::object_title(self.prj, &view.def, &openecraft_core::properties::Object::Page(pg.id), false)
         } else {
-            let name = if PageList::of(&view.def).by_tree { pg.name.clone() } else { self.prj.page_full_name(pg) };
+            let name = if PageList::of(&view.def).by_tree { openecraft_core::page_tree::name_in(self.prj, &self.levels, pg) } else { self.prj.page_full_name(pg) };
             format!("{name}   {}", pg.description)
         };
         text.append(&title, 0.0, style.clone());
