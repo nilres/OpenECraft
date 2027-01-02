@@ -124,6 +124,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The outline of a device box that is no rectangle and its texts in the scale of the page (`SymbolInst::outline`, `scale_texts`, F04.5).
 - The mark of a symbol whose tag was adopted from its neighbour (`SymbolInst::adopted`, F04.4); without it the tag counts as typed.
 - A retired symbol (`UserSymbol::retired`, F05.4).
+- The functions a project keeps unplaced with their data (`ModelOptions::unplaced`, F04.12).
 
 **Parts**
 
