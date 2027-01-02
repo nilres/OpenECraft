@@ -422,6 +422,8 @@ Bus system	Sistem de magistrală
 Bus systems	Sisteme de magistrală
 Bus topology	Topologie de magistrală
 Busbar systems in the duct and rail totals	Sisteme de bare colectoare în totalurile canalelor și șinelor
+By description	După descriere
+By identifier	După identificator
 By macro	După macro
 By page	După pagină
 By placement: the end placed first	După plasare: capătul plasat primul
@@ -975,6 +977,7 @@ Dot	Punct
 Double door	Ușă dublă
 Double-click	Dublu clic
 Double-click on a device, a cable or a wire	Dublu clic pe un dispozitiv, un cablu sau un conductor
+Double-click to change the value	Faceți dublu clic pentru a modifica valoarea
 Down conductors	Conductoare de coborâre
 Download into database	Descărcare în baza de date
 Download project	Descărcare proiect
@@ -1278,6 +1281,7 @@ From the function definition	Din definiția de funcție
 From the left end	De la capătul stâng
 From the light the surfaces of the room reflect to the eyes	Din lumina pe care suprafețele încăperii o reflectă spre ochi
 From the part data	Din datele articolului
+From the point clicked to where it goes, to the right and down	De la punctul pe care s-a făcut clic până la locul în care ajunge, spre dreapta și în jos
 From the standard {}: copy it to change it	Din standardul {}: copiați-l pentru a-l modifica
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	De la început până la ieșire, în planul clădirii; în vizualizarea iluminatului se trag, un clic dublu pe cale adaugă unul
 From the top left corner of the drawing area	De la colțul stânga sus al zonei de desen
@@ -1355,6 +1359,7 @@ Half down	Pe jumătate coborâtă
 Hand off as a job	Predă ca o comandă de lucru
 Handed off as job {}	Predat ca o comandă de lucru {}
 Handle	Punct de prindere
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Punctul de prindere, decalajul, centrarea, repetarea și lungimea elementului plasat. Previzualizarea arată ce face clicul.
 Handle: {} · {}: next handle	Punct de prindere: {} · {}: punctul următor
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configurație hardware și variabile PLC pentru TIA Portal și alte instrumente PLC
 Harness navigator	Navigator de cablaje
@@ -1493,6 +1498,7 @@ In strip order; PE and other non-numeric terminals keep their designation	În or
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	În browser funcționează doar serviciile care permit cereri de la pagini web (Anthropic le permite; pentru Ollama setați OLLAMA_ORIGINS).
 In the filtered rows	În rândurile filtrate
 In the middle of the first wire	În mijlocul primului conductor
+In the middle of the free space: between its neighbours, else on its rail or face	În mijlocul spațiului liber: între vecini, altfel pe șina sau fața sa
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	În mijlocul versantului din față sau din dreapta, pe acoperiș plat înclinat spre față; mutați-l la locul lui
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	În editorul de pagini, editorul de simboluri, plan și vederea de câmp; nu se tipărește și nu se exportă niciodată
 In the project	În proiect
@@ -2255,6 +2261,7 @@ Origin of the plant	Originea instalației
 Origin x	Origine x
 Origin y	Origine y
 Origin z	Origine z
+Original designation	Denumirea inițială
 Other service (OpenAI compatible)	Alt serviciu (compatibil OpenAI)
 Other values ({})	Alte valori ({})
 Otherwise from the plant layout, or next to the other line-ups	Altfel din planul de amplasare a instalației sau lângă celelalte rânduri de carcase
@@ -2417,6 +2424,7 @@ Place {} devices in a row	Plasează {} aparate în rând
 Placed by hand	Plasat manual
 Placed by hand; choosing a side places them anew.	Plasate manual; alegerea unei laturi le plasează din nou.
 Placed here: {}	Plasat aici: {}
+Placed {} of {}: no room for more	Plasate {} din {}: nu mai este loc
 Placed {}× in the project	Plasat {}× în proiect
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	Plasat, nu este în schemă: niciun dispozitiv de protecție ales (selectați-l și folosiți Pune în schemă)
 Placed, not in the schematic: {}	Plasat, nu este în schemă: {}
@@ -2426,6 +2434,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	Substituenții su
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Substituenții precum {MOTOR} din identificatori, texte și texte de funcție se completează la inserare.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Substituenți: {n} contor (numărat pentru fiecare valoare a restului), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Fără {n}, conexiunile cu același text au același număr.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Substituenți: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	Opțiuni de plasare
 Placement schemes	Scheme de plasare
 Placements: {} of {} checked	Amplasări: {} din {} bifate
 Places	Locuri
@@ -2467,7 +2476,6 @@ Port B	Port B
 Portrait	Portret
 Position X {} mm, Y {} mm	Poziție X {} mm, Y {} mm
 Position in the parts list	Poziția în lista de piese
-Position number	Număr de poziție
 Position numbers	Numere de poziție
 Position of the cursor	Poziția cursorului
 Position of the cursor from the base point	Poziția cursorului față de punctul de bază
@@ -2586,6 +2594,7 @@ Reading the reference drawing failed: {}	Citirea desenului de referință a eșu
 Reading the reference drawings	Se citesc desenele de referință
 Reading {}	Se citește {}
 Reads a new revision from another file and links that file	Citește o revizie nouă dintr-un alt fișier și leagă acel fișier
+Reads the edited table and shows what it would change	Citește tabelul editat și arată ce ar modifica
 Reads the linked file again: placement and the layers switched stay	Citește din nou fișierul legat: plasarea și straturile comutate rămân
 Reads the linked files of the reference drawings again; placement and the layers switched stay	Citește din nou fișierele legate ale desenelor de referință; plasarea și straturile comutate rămân
 Reads the year of weather of a place from a weather file (EPW): the sun and the sky of each of its 8760 hours	Citește anul meteorologic al unui loc dintr-un fișier meteo (EPW): soarele și cerul fiecăreia dintre cele 8760 de ore ale sale
@@ -2867,6 +2876,7 @@ Save page as template	Salvare pagină ca șablon
 Save page as template…	Salvare pagină ca șablon…
 Save programs…	Salvează programele…
 Save removal list…	Salvare listă de eliminare…
+Save selected wires…	Salvare conductoare selectate…
 Save selection as macro…	Salvare selecție ca macro…
 Save shared projects to the project server automatically	Salvează automat proiectele partajate pe serverul de proiecte
 Save the box content as the macro in the library	Salvarea conținutului casetei ca macro în bibliotecă
@@ -3143,6 +3153,7 @@ Sort by designation	Sortare după denumire
 Sort by number	Sortare după număr
 Sort order	Ordine de sortare
 Sort pages by designation	Sortează paginile după denumire
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Sortează o dată identificatorii fiecărui nivel; apoi pot fi mutați din nou manual
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sortează paginile în cadrul secțiunilor lor după denumire: nivelurile arborelui paginilor și ordinea tipurilor de document (gestionarea structurii)
 Source and target	Sursă și destinație
 Source and target of connections	Sursa și destinația conexiunilor
@@ -3439,6 +3450,7 @@ The list changed since it was shown	Lista s-a schimbat de când a fost afișată
 The list changed since it was shown. Try again.	Lista s-a schimbat de la afișare. Încercați din nou.
 The list changed since it was shown; nothing was changed.	Lista s-a schimbat de la afișare; nu s-a modificat nimic.
 The list is not complete.	Lista nu este completă.
+The list of the wires selected on the page shown, exported or not; they are not recorded as exported	Lista conductoarelor selectate pe pagina afișată, exportate sau nu; nu sunt înregistrate ca exportate
 The local recovery copy is of {}: your latest changes are not in it yet	Copia locală de recuperare este din {}: ultimele dvs. modificări nu sunt încă în ea
 The lock was refused	Blocarea a fost refuzată
 The logo is fitted into this area keeping its aspect ratio	Sigla este încadrată în această zonă păstrând proporțiile
@@ -3550,6 +3562,7 @@ The project's own title blocks and report schemes	Cartușele și schemele de rap
 The properties of the open project; changing them locks the project data	Proprietățile proiectului deschis; modificarea lor blochează datele proiectului
 The properties of the selection in a window beside the page	Proprietățile selecției într-o fereastră lângă pagină
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Între timp, proprietățile au fost modificate pe serverul de proiecte. Reîncărcarea le afișează; ce ați introdus este înlocuit.
+The quantity of every device as a table to edit in a spreadsheet and import again	Cantitatea fiecărui dispozitiv ca tabel de editat într-o foaie de calcul și de importat din nou
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Șina sau baza de montaj; accesoriile ei sunt cârligele, clemele și balastul
 The recalculation keeps frozen routes as long as they are still possible	Recalcularea păstrează traseele fixate atât timp cât sunt încă posibile
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Copia de recuperare a ultimei sesiuni nu a putut fi deschisă; este păstrată până când proiectul deschis se schimbă.
@@ -3840,6 +3853,7 @@ What it may do	Ce are voie să facă
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	La ce servesc dispozitivele sale (IEC 81346-2): le dă literele schemei proiectului și permite verificării să le compare identificatorii
 What should be checked or changed?	Ce trebuie verificat sau modificat?
 What the copy holds	Ce conține copia
+What the identifier was called before it was renamed for the first time	Cum se numea identificatorul înainte de a fi redenumit prima dată
 What the program told since it was started: messages, warnings and errors with their time	Ce a comunicat programul de la pornire: mesaje, avertismente și erori cu ora lor
 What waited for the files of the project was not done: another project or branch is shown there now	Ce aștepta fișierele proiectului nu a fost făcut: acolo este afișat acum alt proiect sau altă ramură
 What waited for the files of the project was not done: the window closes	Ce aștepta fișierele proiectului nu a fost făcut: fereastra se închide

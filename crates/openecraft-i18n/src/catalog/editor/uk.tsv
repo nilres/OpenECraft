@@ -422,6 +422,8 @@ Bus system	Шинна система
 Bus systems	Шинні системи
 Bus topology	Топологія шини
 Busbar systems in the duct and rail totals	Системи збірних шин у підсумках каналів і рейок
+By description	За описом
+By identifier	За позначенням
 By macro	За макросами
 By page	За сторінками
 By placement: the end placed first	За розміщенням: кінець, розміщений першим
@@ -974,6 +976,7 @@ Dot	Точка
 Double door	Двостулкові
 Double-click	Подвійне клацання
 Double-click on a device, a cable or a wire	Подвійне клацання на пристрої, кабелі або проводі
+Double-click to change the value	Двічі клацніть, щоб змінити значення
 Down conductors	Струмовідводи
 Download into database	Завантажити до бази даних
 Download project	Завантажити проєкт
@@ -1277,6 +1280,7 @@ From the function definition	З визначення функції
 From the left end	Від лівого кінця
 From the light the surfaces of the room reflect to the eyes	За світлом, яке поверхні приміщення відбивають до очей
 From the part data	З даних виробу
+From the point clicked to where it goes, to the right and down	Від указаної точки до місця розміщення, праворуч і вниз
 From the standard {}: copy it to change it	Зі стандарту {}: скопіюйте, щоб змінити
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	Від початку до виходу, на плані будівлі; у вигляді освітлення їх перетягують, подвійний клік по шляху додає одну
 From the top left corner of the drawing area	Від лівого верхнього кута області креслення
@@ -1354,6 +1358,7 @@ Half down	Наполовину опущено
 Hand off as a job	Передати як завдання
 Handed off as job {}	Передано як завдання {}
 Handle	Точка захоплення
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Точка захоплення, зсув, центрування, повторення і довжина того, що розміщується. Попередній перегляд показує, що зробить клацання.
 Handle: {} · {}: next handle	Точка захоплення: {} · {}: наступна точка
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Апаратна конфігурація та змінні ПЛК для TIA Portal та інших засобів ПЛК
 Harness navigator	Навігатор джгутів
@@ -1492,6 +1497,7 @@ In strip order; PE and other non-numeric terminals keep their designation	У п�
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	У браузері працюють лише служби, які дозволяють запити з вебсторінок (Anthropic дозволяє; для Ollama задайте OLLAMA_ORIGINS).
 In the filtered rows	У відфільтрованих рядках
 In the middle of the first wire	Посередині першого проводу
+In the middle of the free space: between its neighbours, else on its rail or face	Посередині вільного місця: між сусідами, інакше на своїй рейці або поверхні
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Посередині переднього або правого схилу, на плоскому даху з нахилом вперед; перемістіть його на місце
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	У редакторі сторінок, редакторі символів, на плані приміщення та у вигляді поля; ніколи не друкується й не експортується
 In the project	У проєкті
@@ -2254,6 +2260,7 @@ Origin of the plant	Початок координат установки
 Origin x	Початкова точка x
 Origin y	Початкова точка y
 Origin z	Початкова точка z
+Original designation	Початкове позначення
 Other service (OpenAI compatible)	Інша служба (сумісна з OpenAI)
 Other values ({})	Інші значення ({})
 Otherwise from the plant layout, or next to the other line-ups	Інакше – за планом установки або поруч з іншими рядами
@@ -2416,6 +2423,7 @@ Place {} devices in a row	Розмістити {} пристроїв у ряд
 Placed by hand	Розміщено вручну
 Placed by hand; choosing a side places them anew.	Розміщено вручну; вибір сторони розміщує їх заново.
 Placed here: {}	Розміщено тут: {}
+Placed {} of {}: no room for more	Розміщено {} з {}: більше немає місця
 Placed {}× in the project	Розміщено в проєкті {}×
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	Розміщено, не на схемі: захисний пристрій не вибрано (виділіть його та використайте «Додати на схему»)
 Placed, not in the schematic: {}	Розміщено, не на схемі: {}
@@ -2425,6 +2433,7 @@ Placeholders are filled, e.g. a link with {project} and {page}	Заповнюв�
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Заповнювачі на кшталт {MOTOR} у позначеннях, текстах і текстах функцій заповнюються під час вставлення.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Заповнювачі: {n} – лічильник (рахується для кожного значення решти тексту), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Без {n} з’єднання з однаковим текстом мають спільний номер.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Заповнювачі: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	Параметри розміщення
 Placement schemes	Схеми розміщення
 Placements: {} of {} checked	Розміщення: позначено {} з {}
 Places	Місця
@@ -2466,7 +2475,6 @@ Port B	Порт B
 Portrait	Книжкова
 Position X {} mm, Y {} mm	Позиція X {} мм, Y {} мм
 Position in the parts list	Позиція в переліку елементів
-Position number	Номер позиції
 Position numbers	Номери позицій
 Position of the cursor	Положення курсору
 Position of the cursor from the base point	Положення курсора від базової точки
@@ -2585,6 +2593,7 @@ Reading the reference drawing failed: {}	Не вдалося прочитати 
 Reading the reference drawings	Читання опорних креслень
 Reading {}	Читання {}
 Reads a new revision from another file and links that file	Читає нову ревізію з іншого файлу та зв’язує цей файл
+Reads the edited table and shows what it would change	Зчитує змінену таблицю й показує, що вона змінить
 Reads the linked file again: placement and the layers switched stay	Знову читає пов’язаний файл: розміщення та перемкнені шари зберігаються
 Reads the linked files of the reference drawings again; placement and the layers switched stay	Знову читає пов’язані файли опорних креслень; розміщення та перемкнені шари зберігаються
 Reads the year of weather of a place from a weather file (EPW): the sun and the sky of each of its 8760 hours	Зчитує рік погоди місця з файлу погоди (EPW): сонце та небо кожної з його 8760 годин
@@ -2866,6 +2875,7 @@ Save page as template	Зберегти сторінку як шаблон
 Save page as template…	Зберегти сторінку як шаблон…
 Save programs…	Зберегти програми…
 Save removal list…	Зберегти список на видалення…
+Save selected wires…	Зберегти вибрані проводи…
 Save selection as macro…	Зберегти виділене як макрос…
 Save shared projects to the project server automatically	Автоматично зберігати спільні проєкти на сервері проєктів
 Save the box content as the macro in the library	Зберегти вміст рамки як макрос у бібліотеці
@@ -3142,6 +3152,7 @@ Sort by designation	Сортувати за позначенням
 Sort by number	Сортувати за номером
 Sort order	Порядок сортування
 Sort pages by designation	Сортувати сторінки за позначенням
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Один раз сортує позначення кожного рівня; потім їх знову можна переміщувати вручну
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Сортує сторінки в межах їхніх розділів за позначенням: рівні дерева сторінок і порядок видів документів (керування структурою)
 Source and target	Джерело і ціль
 Source and target of connections	Джерело і ціль з'єднань
@@ -3438,6 +3449,7 @@ The list changed since it was shown	Список змінився відтоді
 The list changed since it was shown. Try again.	Список змінився з моменту показу. Повторіть спробу.
 The list changed since it was shown; nothing was changed.	Список змінився після показу; нічого не змінено.
 The list is not complete.	Список неповний.
+The list of the wires selected on the page shown, exported or not; they are not recorded as exported	Список проводів, вибраних на показаній сторінці, експортованих чи ні; вони не позначаються як експортовані
 The local recovery copy is of {}: your latest changes are not in it yet	Локальна копія відновлення від {}: ваших останніх змін у ній ще немає
 The lock was refused	Блокування відхилено
 The logo is fitted into this area keeping its aspect ratio	Логотип вписується в цю область зі збереженням пропорцій
@@ -3550,6 +3562,7 @@ The project's own title blocks and report schemes	Власні основні н
 The properties of the open project; changing them locks the project data	Властивості відкритого проєкту; їх зміна блокує дані проєкту
 The properties of the selection in a window beside the page	Властивості виділеного у вікні поруч зі сторінкою
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Тим часом властивості було змінено на сервері проєктів. Перезавантаження покаже їх; введене вами буде замінено.
+The quantity of every device as a table to edit in a spreadsheet and import again	Кількість для кожного пристрою як таблиця для зміни в електронній таблиці та повторного імпорту
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Рейка або монтажна основа; її приладдя — гаки, затискачі та баласт
 The recalculation keeps frozen routes as long as they are still possible	Під час перерахунку зафіксовані траси зберігаються, доки це можливо
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Не вдалося відкрити копію відновлення останнього сеансу; вона зберігається, доки відкритий проєкт не зміниться.
@@ -3840,6 +3853,7 @@ What it may do	Що йому дозволено
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Для чого служать його пристрої (IEC 81346-2): дає їм літери схеми проєкту й дозволяє перевірці порівнювати їхні позначення
 What should be checked or changed?	Що слід перевірити або змінити?
 What the copy holds	Що містить копія
+What the identifier was called before it was renamed for the first time	Як називалося позначення до першого перейменування
 What the program told since it was started: messages, warnings and errors with their time	Що програма повідомила від запуску: повідомлення, попередження та помилки з їхнім часом
 What waited for the files of the project was not done: another project or branch is shown there now	Те, що очікувало на файли проєкту, не виконано: там тепер показано інший проєкт або іншу гілку
 What waited for the files of the project was not done: the window closes	Те, що очікувало на файли проєкту, не виконано: вікно закривається

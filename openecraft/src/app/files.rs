@@ -1849,10 +1849,10 @@ impl App {
         }
     }
 
-    /// The filled list of missing words in the import preview, read by its own import.
-    fn missing_words_loaded(&mut self, ctx: &egui::Context, loaded: &Loaded) {
+    /// An edited list in the import preview, read by the import `merger` it is for.
+    fn list_loaded(&mut self, ctx: &egui::Context, loaded: &Loaded, merger: &str) {
         self.import_into_loaded(ctx, loaded);
-        self.import_preview.choose_merger("missing_words");
+        self.import_preview.choose_merger(merger);
     }
 
     /// A file read for `loaded.purpose`: opened, or imported into the open project as one undo step.
@@ -1957,7 +1957,8 @@ impl App {
             Purpose::Forms => self.import_forms(ctx, &loaded.text()),
             Purpose::ImportProject => self.import_project(ctx, &loaded),
             Purpose::ImportInto => self.import_into_loaded(ctx, &loaded),
-            Purpose::MissingWords => self.missing_words_loaded(ctx, &loaded),
+            Purpose::MissingWords => self.list_loaded(ctx, &loaded, "missing_words"),
+            Purpose::BillQuantities => self.list_loaded(ctx, &loaded, "bill_quantities"),
             Purpose::Drawing => self.import_drawing(ctx, &loaded),
             Purpose::CutoutOutline(id) => self.cutout_outline(ctx, id, &loaded.bytes),
             Purpose::RefDrawing(target) => self.ref_drawing_file(ctx, target, &loaded),
@@ -2105,7 +2106,9 @@ impl App {
     /// importer does and it is no project file.
     pub(super) fn imports_into(&self, name: &str) -> bool {
         let name = io::short_name(name);
-        !openecraft_core::projects::is_project_file(name) && self.plugins.importer_for(name).is_none() && (self.plugins.merger_for(name).is_some() || self.reads_automationml(name))
+        // Several imports read a workbook, and the preview offers them; a .json that several read may be a project.
+        let workbook = || name.to_lowercase().ends_with(".xlsx") && !self.plugins.mergers_for(name).is_empty();
+        !openecraft_core::projects::is_project_file(name) && self.plugins.importer_for(name).is_none() && (self.plugins.merger_for(name).is_some() || workbook() || self.reads_automationml(name))
     }
 
     /// A file only an import into the open project reads, dropped or chosen in File › Open:

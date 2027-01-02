@@ -10,7 +10,7 @@ use openecraft_core::geom::{p, P};
 use openecraft_core::engine::TypedOp;
 use openecraft_core::model::Project;
 use openecraft_core::page_tree::{self, Level};
-use openecraft_core::structure::{self, notation, Aspect, BoxCorner, BoxLine, Dt, PageNumbers, StructureBox, WorkArea};
+use openecraft_core::structure::{self, notation, Aspect, BoxCorner, BoxLine, Dt, PageNumbers, SortBy, StructureBox, WorkArea};
 use openecraft_core::structure_edit::{self, Edit};
 use openecraft_core::{letter_codes, structure_boxes};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -81,6 +81,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             ASPECT,
             param("id", Kind::Str, tr_const!("Identifier, e.g. A1 or CAB1")),
             optional("description", Kind::Str, tr_const!("Description")),
+            optional("supplement", Kind::Str, tr_const!("Supplementary field: a second text beside the description; not for a code of a page aspect")),
             optional("before", Kind::Str, tr_const!("Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end")),
             optional("scheme", Kind::Str, tr_const!("Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)")),
         ],
@@ -143,6 +144,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("before", Kind::Str, tr_const!("Identifier or code of the same level to put it before; empty: at the end")),
         ],
         run: move_structure,
+    },
+    CtxSpec {
+        name: "sort_structure",
+        help: tr_const!("Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered"),
+        params: &[ASPECT, optional("by", Kind::Str, tr_const!("identifier (default) or description (those without one last)"))],
+        run: sort_structure,
     },
     CtxSpec {
         name: "tidy_structure",
@@ -288,20 +295,37 @@ fn work_area_json(w: &WorkArea) -> Value {
     json!({ "name": w.name, "filter": w.filter.structure() })
 }
 
+/// The description and the supplementary field in the target languages of the project, as far as they are translated.
+fn translations(prj: &Project, u: &structure::Usage) -> Value {
+    let langs = &prj.languages;
+    let in_language = |lang: &String| {
+        let texts = [("description", &u.description), ("supplement", &u.supplement)].into_iter().map(|(field, t)| (field, t, langs.translate(t, lang)));
+        let made: serde_json::Map<String, Value> = texts.filter(|(_, t, made)| made != *t).map(|(field, _, made)| (field.to_string(), made.into())).collect();
+        (!made.is_empty()).then(|| (lang.clone(), Value::Object(made)))
+    };
+    Value::Object(langs.targets.iter().filter_map(in_language).collect())
+}
+
 fn list_structure(prj: &Project, _: &Args) -> Result<Value, String> {
     let rows: Vec<Value> = structure::overview(prj)
         .into_iter()
         .map(|u| {
-            json!({
+            let mut row = json!({
                 "aspect": u.aspect.key(),
                 "id": u.id,
                 "identifier": u.aspect.format(&u.id),
                 "level": structure::levels(u.aspect, &u.id).len(),
                 "description": u.description,
+                "supplement": u.supplement,
+                "original": if u.original.is_empty() { String::new() } else { u.aspect.format(&u.original) },
                 "defined": u.defined,
                 "pages": u.pages,
                 "devices": u.devices,
-            })
+            });
+            if !prj.languages.targets.is_empty() {
+                row["translations"] = translations(prj, &u);
+            }
+            row
         })
         .collect();
     let codes: Vec<Value> = structure::code_overview(prj)
@@ -375,6 +399,9 @@ fn define_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             if id.is_empty() {
                 return Err(tr("The identifier must not be empty").into());
             }
+            if a.str("supplement").is_some() {
+                return Err(tr("Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect").into());
+            }
             let before = a.str("before").map(|b| structure::existing_code(kind, b)).transpose()?;
             if let Some(b) = before.as_deref().filter(|b| prj.structures.code(kind.key, b).is_none()) {
                 return Err(tr_fmt!("{} is not defined", kind.format(b)));
@@ -397,6 +424,9 @@ fn define_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         let description = a.str("description").map(String::from).or_else(|| prj.structures.entry(aspect, &id).map(|e| e.description.clone())).unwrap_or_default();
         prj.structures.define(aspect, &id, &description);
+        if let Some(text) = a.str("supplement") {
+            prj.structures.set_supplement(aspect, &id, text);
+        }
         Ok(json!({ "identifier": aspect.format(&id), "description": description }))
     })
 }
@@ -438,6 +468,26 @@ fn move_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let before = before.map(|b| structure::existing_identifier(aspect, b)).transpose()?;
         prj.structures.move_segment(aspect, &id, before.as_deref())?;
         Ok(json!({ "moved": aspect.format(&id), "before": before.map(|b| aspect.format(&b)) }))
+    })
+}
+
+fn sort_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let key = a.str("by").unwrap_or(SortBy::KEYS[0]);
+    let by = SortBy::parse(key).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", key)))?;
+    let level = level(a)?;
+    ctx.edit(|prj| {
+        let sorted: Vec<String> = match level {
+            Level::Page(kind) => {
+                prj.structures.sort_codes(kind.key, by);
+                prj.structures.page_aspect(kind.key).map_or(&[][..], |p| &p.entries).iter().map(|c| kind.format(&c.id)).collect()
+            }
+            Level::Aspect(aspect) => {
+                prj.sync_structure_ids();
+                prj.structures.sort_aspect(aspect, by);
+                prj.structures.segments.iter().filter(|s| s.aspect == aspect).map(|s| aspect.format(&s.identifier)).collect()
+            }
+        };
+        Ok(json!({ "sorted": sorted }))
     })
 }
 

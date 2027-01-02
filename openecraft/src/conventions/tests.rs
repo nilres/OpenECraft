@@ -749,10 +749,12 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("export3d", &["document", "model", "panel", "parts", "solidcraft"]),
     ("modelview", &["export3d", "model"]),
     ("kbl", &["analysis", "harness", "model", "netlist", "parts", "plugs", "production", "routing3d", "xml", "zip"]),
-    ("harness_export", &["analysis", "export3d", "harness", "model", "plugs", "production"]),
+    ("harness_export", &["analysis", "export3d", "harness", "model", "plugs", "production", "wire_way"]),
     ("wire_machines", &["analysis", "charset", "harness_export", "model", "wire_record", "xml"]),
     // wire_record: which wires of the processing list the machines got (F26.8)
-    ("wire_record", &["analysis", "harness", "harness_export", "model"]),
+    ("wire_record", &["analysis", "harness", "harness_export", "model", "netlist"]),
+    // wire_way: how a wire of the list runs: bundles, directions, ducts and paths (F26.8)
+    ("wire_way", &["analysis", "harness", "model", "panel", "routing3d"]),
     ("aml", &["devdesc", "interchange", "model", "netlist", "objectid", "parts", "plc", "plc_hw", "xml"]),
     ("kicad", &["analysis", "device_boxes", "draw", "frame", "geom", "model", "netlist", "ops", "parts", "sexpr", "symbols", "symlib"]),
     ("symbol_svg", &["dxf", "dxf_geometry", "geom", "graphics", "model", "render", "symbols", "symlib", "text", "text_height"]),

@@ -699,6 +699,7 @@ Poles	극수
 Ports	포트
 Pos	위치
 Position	위치
+Position number	위치 번호
 Position switch, proximity sensor	위치 스위치, 근접 센서
 Position switches	위치 스위치
 Potential	전위
@@ -919,6 +920,7 @@ Subproject name	하위 프로젝트 이름
 Subsystem	하위 시스템
 Successor	후속 제품
 Summary	요약
+Supplementary field	추가 필드
 Supplier	공급업체
 Supply	공급
 Supply system	전원 계통
@@ -1022,6 +1024,7 @@ Unknown face: {}	알 수 없는 면: {}
 Unknown field: {}	알 수 없는 필드: {}
 Unknown format: {}	알 수 없는 형식: {}
 Unknown function definition: {}	알 수 없는 기능 정의: {}
+Unknown handle: {}	알 수 없는 기준점: {}
 Unknown kind of library item: {}	알 수 없는 라이브러리 항목 종류: {}
 Unknown kind of library item: {} (kinds: {})	알 수 없는 라이브러리 항목 종류: {} (종류: {})
 Unknown language: {}	알 수 없는 언어: {}

@@ -122,6 +122,8 @@ Bend radius of tubes as a multiple of the diameter	Bøjningsradius for slanger s
 Bend radius of wires as a multiple of the diameter	Bøjningsradius for ledninger som et multiplum af diameteren
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Bukninger mellem afsnittene: vinkel, e for på højkant, r<radius>, f.eks. 90; -90 e; 45 r10
 Between page and column (default .)	Mellem side og kolonne (standard .)
+Bill of materials to edit (CSV)	Stykliste til redigering (CSV)
+Bill of materials to edit (Excel)	Stykliste til redigering (Excel)
 Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Binder et kabelskærmsymbol til en skærm i et kabel: dets forbindelser er skærmens
 Black on white, as printed in black and white	Sort på hvidt, som udskrevet i sort-hvid
 Bonding point	Udligningspunkt
@@ -471,6 +473,7 @@ Foundation earth electrode: how far inside the outer walls (default 100), ring: 
 Foundation earth electrode: its largest mesh, mm (default 20000)	Fundamentjord: dens største maske, mm (standard 20000)
 Frame to start from when the frame is new (default: A3 landscape)	Ramme, der tages udgangspunkt i, når rammen er ny (standard: A3 landscape)
 Free space between two devices in mm (0 by default)	Fri plads mellem to apparater i mm (standard 0)
+Free space between two of them in mm (0 by default)	Fri plads mellem to af dem i mm (standard 0)
 Free space in front of every device on the plate	Fri plads foran hver enhed på pladen
 Freestanding PV arrays stand on posts (mounting ground)	Jordmonterede solcellefelter står på stolper (montering ground)
 Freestanding: height of the lower edge of the modules above the ground in mm (default 800)	Jordmonteret: højde af modulernes underkant over jorden i mm (standard 800)
@@ -573,6 +576,7 @@ How far below the middle of the line the shield is drawn, in mm	Hvor langt under
 How far it hangs below the ceiling in mm (0: on the ceiling)	Hvor langt den hænger under loftet i mm (0: på loftet)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Hvor langt den er sænket fra vinduets overkant, 0 (oppe) til 1 (helt nede)
 How far right of the middle of the line the shield is drawn, in mm	Hvor langt til højre for linjens midte skærmen tegnes, i mm
+How many are placed (1 by default); those that find no room are left out	Hvor mange der placeres (standard 1); dem uden plads udelades
 Hyperlink (URL)	Hyperlink (URL)
 ID of the routing path	Føringsvejens ID
 IP address or bus address	IP-adresse eller busadresse
@@ -602,6 +606,7 @@ Illuminance outside that half of the daylight hours of a year reach, in lx; 0: n
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	Belysningsstyrke under åben, overskyet himmel i lx, over 0 (standard 10000)
 Illuminance under the open, overcast sky in lx; without: that of the plot	Belysningsstyrke under åben, overskyet himmel i lx; uden: grundens
 In front of the page name (default /)	Foran sidenavnet (standard /)
+In the middle of the free space there, between its neighbours, else on its rail or face: along the rail, the row or its own length, else from left to right	Midt i det frie rum dér, mellem naboerne, ellers på sin skinne eller flade: langs skinnen, rækken eller sin egen længde, ellers fra venstre til højre
 Inner height in mm (0 = no limit)	Indvendig højde i mm (0 = ingen grænse)
 Inner radius as a multiple of the thickness	Indvendig radius som et multiplum af tykkelsen
 Inner width in mm (0 = no limit)	Indvendig bredde i mm (0 = ingen grænse)
@@ -874,6 +879,8 @@ Moves pages to another structure, e.g. another function or location, in one step
 Moves symbols, wires and texts; connected wire ends follow	Flytter symboler, ledninger og tekster; tilsluttede ledningsender følger med
 Moves the page before this page of its section (or of the section given)	Flytter siden foran denne side i dens afsnit (eller i det angivne afsnit)
 Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Flytter afsnittet foran dette afsnit i dets overordnede afsnit (eller i det angivne); det beholder sit nummer, medmindre nummeret er optaget der (omnummerér med renumber_pages sections)
+Moves what is placed from there down, in mm	Flytter det, der placeres, nedad, i mm
+Moves what is placed from there to the right, in mm	Flytter det, der placeres, til højre, i mm
 Moves, turns or resizes a piece of furniture of a room, lifts it off the floor (a shelf on a wall) or changes its name or its reflectance	Flytter, drejer eller ændrer størrelsen på et møbel i et rum, løfter det fra gulvet (en hylde på en væg) eller ændrer dets navn eller reflektans
 Moves, turns or resizes a task area of a room, or changes its name, its height, its use or the values it has to reach	Flytter, drejer eller ændrer størrelsen på et synsopgaveområde i et rum, eller ændrer dets navn, højde, anvendelse eller de værdier, det skal nå
 NC data of a sheet (DWG)	NC-data for en plade (DWG)
@@ -1060,6 +1067,7 @@ Only shows what would change	Viser kun, hvad der ville blive ændret
 Only the area around the items, in the middle	Kun området omkring elementerne, i midten
 Only the devices of this structure and of what lies below it, e.g. =A1, +L1 or =A1+L1	Kun enhederne i denne struktur og det, der ligger under den, f.eks. =A1, +L1 eller =A1+L1
 Only the devices pasted to be numbered later (-K1?); all others keep their tags	Kun enheder indsat til senere nummerering (-K1?); alle andre beholder deres betegnelser
+Only the identifiers of an aspect have a supplementary field, not the codes of a page aspect	Kun betegnelserne for et aspekt har et ekstra felt, ikke koderne for et sideaspekt
 Only the items of this kind, e.g. part, symbol or title_block	Kun elementerne af denne type, f.eks. part, symbol eller title_block
 Only the items whose number starts with these segments, e.g. 1.10	Kun elementerne, hvis nummer begynder med disse segmenter, f.eks. 1.10
 Only the objects of this work area	Kun objekterne i dette arbejdsområde
@@ -1200,6 +1208,7 @@ Plugin {}: unknown event {}	Plugin {}: ukendt hændelse {}
 Plugin {}: unknown kind of change or object {}	Plugin {}: ukendt type ændring eller objekt {}
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Stik og deres ben
+Point of the (first) item that goes to x / y, a handle as mount_panel_item names them; its top left corner by default	Punkt på det (første) element, der kommer til x / y, med navnene i mount_panel_item; som standard øverste venstre hjørne
 Point of the item or face: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …	Punkt på elementet eller fladen: top_left, top, top_right, left, middle, right, bottom_left, bottom, bottom_right, start, center, end, hole1, hole2 …
 Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them	Elementets punkt: origin (dets øverste venstre hjørne på monteringsfladen, standard), start, center eller end på et apparats skinneclips eller på en skinne, eller et punkt på bagsiden eller et borehul med navn som i mount_panel_item
 Points in between: [[x, y], …]	Mellemliggende punkter: [[x, y], …]
@@ -1250,6 +1259,7 @@ Puts an observer into a room: someone whose glare from the luminaires is rated (
 Puts content of project options that is kept without a page (check_project_data names it) on a page, a kept page after it; content of an inactive option stays switched off there	Placerer indhold fra projektoptioner, der er bevaret uden en side (check_project_data nævner det), på en side, en bevaret side efter den; indhold fra en inaktiv option forbliver slået fra dér
 Puts several devices of the schematic into an enclosure in one go, in the order of tags, each beside the one before it: along the rail the first one lies on, else on the face. What stands in the way is passed over, devices placed before move, and those that find no room stay as they are and are listed in left	Sætter flere apparater fra skemaet i et skab på én gang, i rækkefølgen af tags, hvert ved siden af det forrige: langs den skinne, det første ligger på, ellers på fladen. Det, der står i vejen, springes over, apparater, der allerede er placeret, flyttes, og de, der ikke er plads til, forbliver, som de er, og står i left
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Placerer det mindste regelmæssige felt af armaturer af en artikel, der når den krævede belysningsstyrke (se estimate_luminaires), på et rums loft i stedet for de armaturer, der hænger der; giver feltet og de placerede elementer
+Quantities of the bill of materials (.csv, .xlsx)	Styklistens antal (.csv, .xlsx)
 Quantity (default 1)	Antal (standard 1)
 Quantity per end (default 1)	Antal pr. ende (standard 1)
 R/X ratio of the supply impedance	R/X-forhold for netimpedansen
@@ -1258,6 +1268,7 @@ Rail id (action rail)	Skinne-id (handlingen rail)
 Rail id; the nearest rail on the face of the device by default	Skinnens id; som standard den nærmeste skinne på apparatets flade
 Rated current of the supply in A (0: not limited)	Forsyningens mærkestrøm i A (0: ubegrænset)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Mærkeeffekt for den transformer, der forsyner nettet, i kVA (0: ingen, kortslutningsstrømmene er angivet)
+Reads the edited table of the export bill_quantities_csv back: lists the quantities and position numbers it changes and the rows it cannot take with the reason; with dry_run false it makes the changes as one undo step. import_into reads the file itself, also as an Excel workbook	Læser den redigerede tabel fra eksporten bill_quantities_csv tilbage: viser de antal og positionsnumre, den ændrer, og de rækker, der ikke kan overtages, med årsagen; med dry_run false udføres ændringerne i ét fortryd-trin. import_into læser selve filen, også som Excel-projektmappe
 Rear left corner of the line-up in mm, to the right	Sammenbygningens bageste venstre hjørne i mm, mod højre
 Rear left corner of the line-up in mm, towards the front	Sammenbygningens bageste venstre hjørne i mm, fremad
 Records the wires of a processing list as given to the wire machine, so that the next list with scope=new holds only what is new or changed	Registrerer ledningerne på en bearbejdningsliste som givet til ledningsmaskinen, så den næste liste med scope=new kun indeholder det nye eller ændrede
@@ -1494,6 +1505,7 @@ Smallest inner radius as a multiple of the thickness	Mindste indvendige radius s
 Smallest room kept, m² (default 1; kept with the floor plan)	Mindste rum der beholdes, m² (standard 1; gemmes med plantegningen)
 Smallest web at cutouts	Mindste materiale ved udskæringer
 Smallest web between holes	Mindste materiale mellem huller
+Sorts the identifiers of an aspect, level by level, or the codes of a page aspect; afterwards they can be moved by hand again, and nothing is renumbered	Sorterer betegnelserne for et aspekt, niveau for niveau, eller koderne for et sideaspekt; derefter kan de igen flyttes i hånden, og intet omnummereres
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sorterer siderne efter deres betegnelse inden for afsnittene: efter sidetræets niveauer (uden dem efter alle aspekter), efter koderne for et sideaspekt i den rækkefølge, de er defineret, derefter efter sidenummer
 Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Kilde for en forbindelse: placement (den ende, der blev placeret først) eller tag_order (den ende, hvis apparatbetegnelse kommer først)
 Spare terminals at the end of the strip	Reserveklemmer i enden af klemrækken
@@ -1524,6 +1536,7 @@ Structure of the target page: different (default), always or never	Målsidens st
 Subprojects, model options and the project data check	Delprojekter, modeloptioner og kontrollen af projektdataene
 Suggest parts	Foreslå artikler
 Suggests parts for the devices that have none	Foreslår artikler til enheder, der ikke har nogen
+Supplementary field: a second text beside the description; not for a code of a page aspect	Ekstra felt: en anden tekst ved siden af beskrivelsen; ikke for en kode for et sideaspekt
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Forsyning (spænding, jordingssystem, kortslutningsstrømme) og installationsforhold for lederne; ændrer de angivne værdier
 Switch checks off, change message levels, accept messages as checked	Slå kontroller fra, ændr meddelelsesniveauer, accepter meddelelser som kontrolleret
 Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Slår en kontrol til eller fra, angiver niveauet for dens meddelelser eller dens kategori i det kontrolskema, projektet bruger (navne som vist af list_checks)
@@ -1596,6 +1609,7 @@ The classes may overlap (no collision)	Klasserne må overlappe (ingen kollision)
 The clocks run in the time zone of the longitude of the plot again	Urene går igen i tidszonen for grundens længdegrad
 The configuration (JSON)	Konfigurationen (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Tilslutningspunkterne for symbolet {} ({}) er ikke dem for en funktion i artiklen {} ({})
+The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	Indholdet af CSV-filen med kolonnerna id, part_number, quantity og, for også at ændre dem, position
 The content of the file (JSON)	Filens indhold (JSON)
 The copies would leave the page	Kopierne ville komme uden for siden
 The counters this computer kept for the project, by client number	Tællerne, som denne computer gemte for projektet, efter klientnummer
@@ -1703,6 +1717,7 @@ The values are texts in the source language: the dictionary translates them and 
 The view {} has no group {}	Visningen {} har ingen gruppe {}
 The walls of a room have doors and windows, no cutouts	Et rums vægge har døre og vinduer, ingen udskæringer
 The way the row goes: right (default), left, top or bottom	Rækkens retning: right (standard), left, top eller bottom
+The way they go: right (default), left, top or bottom	Retningen, de følger hinanden i: right (standard), left, top eller bottom
 The whole form as set_report_scheme takes it, with layout for a drawn one; without it the report gets its built-in form again	Hele formularen, som set_report_scheme tager den, med layout for en tegnet; uden den får rapporten sin indbyggede formular igen
 The width factor must be from 0.1 to 10	Breddefaktoren skal være fra 0,1 til 10
 The wire has no length	Forbindelsen har ingen længde
@@ -1898,6 +1913,7 @@ controller, io_device, drive, hmi or other	controller, io_device, drive, hmi ell
 copper or aluminium	copper eller aluminium
 device (default), position, cross_section or number	device (standard), position, cross_section eller number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection eller inspection_data
+drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (standard): den angivne længde; free: længden af det frie rum, det ligger i; neighbour: længden af den nærmeste skinne, kanal eller samleskinnesystem i samme retning, med begge ender, hvis det ligger ved siden af
 error, warning, info, off, or default to take the change back	error, warning, info, off eller default for at fortryde ændringen
 false takes the acceptance back (default true)	false trækker accepten tilbage (standard true)
 foundation, ring or rod	foundation, ring eller rod
@@ -1906,6 +1922,7 @@ gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_s
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (en stangholder på taget) eller concrete_base (på flade tage)
 horizontal, vertical or aligned (straight between the points, default)	horizontal, vertical eller aligned (lige mellem punkterne, standard)
 hose, tube or pipe	hose, tube eller pipe
+identifier (default) or description (those without one last)	identifier (betegnelse, standard) eller description (beskrivelse; dem uden til sidst)
 identifiers, descriptions or both (default)	identifiers, descriptions eller both (standard)
 iec60204 (machinery, phases BK) or iec60445 (phases BN, BK, GY)	iec60204 (maskiner, faseledere BK) eller iec60445 (faseledere BN, BK, GY)
 json (default), csv or xlsx (Excel, needs path)	json (standard), csv eller xlsx (Excel, kræver path)

@@ -700,6 +700,7 @@ Poles	極数
 Ports	ポート
 Pos	位置
 Position	位置
+Position number	位置番号
 Position switch, proximity sensor	位置スイッチ、近接センサー
 Position switches	位置スイッチ
 Potential	電位
@@ -920,6 +921,7 @@ Subproject name	サブプロジェクト名
 Subsystem	サブシステム
 Successor	後継品
 Summary	概要
+Supplementary field	補足フィールド
 Supplier	仕入先
 Supply	供給
 Supply system	電源系統
@@ -1023,6 +1025,7 @@ Unknown face: {}	不明な面: {}
 Unknown field: {}	不明なフィールド: {}
 Unknown format: {}	不明な形式: {}
 Unknown function definition: {}	不明な機能定義: {}
+Unknown handle: {}	不明な基準点: {}
 Unknown kind of library item: {}	不明なライブラリ項目の種類: {}
 Unknown kind of library item: {} (kinds: {})	不明なライブラリ項目の種類: {}（種類: {}）
 Unknown language: {}	不明な言語: {}

@@ -930,6 +930,32 @@ pub fn overlapping(page: &Page) -> Vec<(u64, u64)> {
     v
 }
 
+/// What the identifiers of an aspect are sorted by ([`Structures::sort_aspect`]).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SortBy {
+    Identifier,
+    /// Those without a description last.
+    Description,
+}
+
+impl SortBy {
+    /// Names of the command line, in the order of [`SortBy::parse`].
+    pub const KEYS: [&'static str; 2] = ["identifier", "description"];
+
+    pub fn parse(key: &str) -> Option<SortBy> {
+        [SortBy::Identifier, SortBy::Description].into_iter().zip(SortBy::KEYS).find(|(_, k)| *k == key).map(|(by, _)| by)
+    }
+
+    /// The order of two identifiers with their descriptions.
+    fn cmp(self, a: (&str, &str), b: (&str, &str)) -> std::cmp::Ordering {
+        let by_id = || natural_cmp(a.0, b.0);
+        match self {
+            SortBy::Identifier => by_id(),
+            SortBy::Description => a.1.is_empty().cmp(&b.1.is_empty()).then_with(|| natural_cmp(&a.1.to_lowercase(), &b.1.to_lowercase())).then_with(by_id),
+        }
+    }
+}
+
 impl Structures {
     pub fn is_default(&self) -> bool {
         *self == Structures::default()
@@ -973,9 +999,15 @@ impl Structures {
                 e.description = description.to_string();
                 e.defined = true;
             }
-            None => self.segments.push(StructureSegment { id: 0, aspect, identifier, description: description.to_string(), defined: true, sort_key: String::new() }),
+            None => self.segments.push(StructureSegment { description: description.to_string(), defined: true, ..StructureSegment::new(0, aspect, identifier) }),
         }
         self.sort();
+    }
+
+    /// The supplementary field of a defined identifier; false: it is not defined.
+    pub fn set_supplement(&mut self, aspect: Aspect, id: &str, text: &str) -> bool {
+        let row = self.segments.iter_mut().find(|e| e.defined && e.aspect == aspect && e.identifier == id);
+        row.map(|e| e.supplement = text.to_string()).is_some()
     }
 
     /// Takes an identifier out of the structure management. A row that has an id stays
@@ -988,6 +1020,7 @@ impl Structures {
         } else {
             self.segments[i].defined = false;
             self.segments[i].description.clear();
+            self.segments[i].supplement.clear();
         }
         true
     }
@@ -1042,6 +1075,35 @@ impl Structures {
         self.segments[me].sort_key = sort_key::between(&key_at(at.checked_sub(1)), &key_at(Some(at)));
         self.sort();
         Ok(())
+    }
+
+    /// Puts the identifiers of `aspect`, level by level, in the order of `by`. They stay there
+    /// until they are moved or sorted again: one defined later goes to its place by text or, in a
+    /// level with keys, to the end.
+    pub fn sort_aspect(&mut self, aspect: Aspect, by: SortBy) {
+        let parent = |s: &str| split_level(aspect, s).map(|(up, _, _)| up.to_string());
+        let mut levels: BTreeMap<Option<String>, Vec<usize>> = BTreeMap::new();
+        for (i, s) in self.segments.iter_mut().enumerate().filter(|(_, s)| s.aspect == aspect) {
+            s.sort_key.clear();
+            levels.entry(parent(&s.identifier)).or_default().push(i);
+        }
+        if by == SortBy::Description {
+            for mut level in levels.into_values() {
+                let text = |i: usize| (self.segments[i].identifier.as_str(), self.segments[i].description.as_str());
+                level.sort_by(|&a, &b| by.cmp(text(a), text(b)));
+                for (i, key) in level.iter().zip(sort_key::spread(level.len())) {
+                    self.segments[*i].sort_key = key;
+                }
+            }
+        }
+        self.sort();
+    }
+
+    /// Puts the codes of a page aspect in the order of `by`.
+    pub fn sort_codes(&mut self, key: &str, by: SortBy) {
+        if let Some(p) = self.page_aspects.iter_mut().find(|p| p.key == key) {
+            p.entries.sort_by(|a, b| by.cmp((&a.id, &a.description), (&b.id, &b.description)));
+        }
     }
 
     /// Keys of the aspects and page aspects the pages use, in designation order.
@@ -1174,6 +1236,7 @@ impl Structures {
         for e in other.entries() {
             if self.entry(e.aspect, &e.identifier).is_none() {
                 self.define(e.aspect, &e.identifier, &e.description);
+                self.set_supplement(e.aspect, &e.identifier, &e.supplement);
                 if !here.contains(&(e.aspect, parent(e.aspect, &e.identifier))) {
                     if let Some(s) = self.segments.iter_mut().find(|s| s.aspect == e.aspect && s.identifier == e.identifier && s.sort_key.is_empty()) {
                         s.sort_key = e.sort_key.clone();
@@ -1365,7 +1428,7 @@ pub fn template(name: &str) -> Option<&'static Template> {
 pub fn apply_template(s: &mut Structures, t: &Template) -> usize {
     let mut other = Structures {
         aspects: t.aspects.to_vec(),
-        segments: t.entries.iter().map(|(aspect, id, d)| StructureSegment { id: 0, aspect: *aspect, identifier: id.to_string(), description: tr(d).to_string(), defined: true, sort_key: String::new() }).collect(),
+        segments: t.entries.iter().map(|(aspect, id, d)| StructureSegment { description: tr(d).to_string(), defined: true, ..StructureSegment::new(0, *aspect, *id) }).collect(),
         ..Default::default()
     };
     for (key, id, d) in t.codes {
@@ -1457,6 +1520,10 @@ pub struct Usage {
     pub aspect: Aspect,
     pub id: String,
     pub description: String,
+    /// Free text beside the description.
+    pub supplement: String,
+    /// The designation before the first rename; empty: it has that one.
+    pub original: String,
     pub defined: bool,
     /// Pages and structure boxes with this identifier.
     pub pages: usize,
@@ -1469,13 +1536,14 @@ pub fn overview(prj: &Project) -> Vec<Usage> {
     let mut rows: Vec<Usage> = prj
         .structures
         .entries()
-        .map(|e| Usage { aspect: e.aspect, id: e.identifier.clone(), description: e.description.clone(), defined: true, pages: 0, devices: 0 })
+        .map(|e| Usage { aspect: e.aspect, id: e.identifier.clone(), description: e.description.clone(), supplement: e.supplement.clone(), original: e.former().to_string(), defined: true, pages: 0, devices: 0 })
         .collect();
     let mut row = |a: Aspect, id: &str| -> usize {
         match rows.iter().position(|r| r.aspect == a && r.id == id) {
             Some(i) => i,
             None => {
-                rows.push(Usage { aspect: a, id: id.to_string(), description: String::new(), defined: false, pages: 0, devices: 0 });
+                let original = prj.structures.segment(a, id).map(|s| s.former().to_string()).unwrap_or_default();
+                rows.push(Usage { aspect: a, id: id.to_string(), description: String::new(), supplement: String::new(), original, defined: false, pages: 0, devices: 0 });
                 rows.len() - 1
             }
         }

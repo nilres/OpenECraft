@@ -268,7 +268,7 @@ not match. The check box in front of a filter switches it off without removing i
 below its further designations, by `type`, or by the value of a format such as `{"format": "device.location"}`.
 Without levels the view is a list. `leaf` gives the title of an object, `sorts` the order and `columns` further
 texts, all as formats; each of the `inputs` is a text that keeps the objects containing it. Fourteen views are
-built in, `devices_by_structure`, `devices_by_type`, `pages`, `pages_by_structure`, `connections` (the numbering units of the connections, root
+built in, `devices_by_structure`, `devices_by_type`, `pages`, `pages_by_structure`, `page_list`, `connections` (the numbering units of the connections, root
 `wire_unit`, made from the analysis), `cables`, `messages` (the messages of the check, root `issue`), `comments`
 (the comments of the review, root `comment`), `plc` (the channels of the PLC cards, placed and free, root
 `plc_point`), `terminal_strips` (terminals and spare terminals, root `strip_terminal`), `plugs` (pins and unused
@@ -280,6 +280,11 @@ the objects directly in it. The `path` of a group, given as `group`, shows that 
 narrow the view. The Pages pane draws the built-in views `pages` and `pages_by_structure`, which group the
 pages by `section`, `page_tree` and `panel_layout`; the Connections and Cables panes draw the views `connections`
 and `cables`, the Messages pane and the list of the Review pane the views `messages` and `comments`.
+*Show as list* above the pages draws them as a table instead (the view `page_list`, and every view of pages with
+columns and without levels). *Columns* orders and removes its columns, *Add property* adds any property of a page, and a
+click on a heading sorts. Other columns are kept in a copy of the view in the project. A double click on a cell changes
+the value there, one step that undo takes back; values that cannot be changed and released or locked pages open the page
+properties instead. `run_view` gives the same list on the command line.
 Each navigator pane can show another view of its objects: *Choose view* in the pane menu (`⋯`) offers the built-in
 views, those of plugins and those of the project, and *Copy to project* there copies the one shown into the project,
 one undo step, to change it with `define_view`. The choice is kept for the user, not in the project; where the view

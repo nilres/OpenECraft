@@ -20,6 +20,8 @@ pub struct Parked {
     pub languages_ui: super::languages_ui::LanguagesUi,
     /// Each window lists the pages of a working section of its own.
     pub page_filter: super::page_filter_ui::PageFilter,
+    /// And keeps the cells of its own page list.
+    pub page_list: super::page_list_ui::PageListUi,
     /// So do the machine being edited and the sheets planned in the Machining pane.
     pub machining_ui: super::machining_ui::MachiningUi,
 }

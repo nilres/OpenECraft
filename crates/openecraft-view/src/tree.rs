@@ -752,6 +752,12 @@ pub fn cells(prj: &Project, def: &ViewDef, row: &Row) -> Vec<String> {
     def.columns.iter().map(|c| if c.format.trim().is_empty() { String::new() } else { shown(value_of(prj, row, &c.format)) }).collect()
 }
 
+/// The text of the format `format` at `object`: a cell of a list whose rows are their objects alone, which reads only
+/// those on screen.
+pub fn object_cell(prj: &Project, object: &Object, format: &str) -> String {
+    if format.trim().is_empty() { String::new() } else { shown(value(prj, object, format, &mut true)) }
+}
+
 /// The value of a format at a row: the names of a numbering unit, a message, a comment or a place
 /// from its [`Item`].
 fn value_of(prj: &Project, row: &Row, text: &str) -> Value {

@@ -313,7 +313,7 @@ gruppiert: nach der Struktur (`structure`), ein Betriebsmittel auch unter seinen
 (`type`) oder nach dem Wert eines Formats wie `{"format": "device.location"}`. Ohne Ebenen ist die Ansicht eine
 Liste. `leaf` gibt den Titel eines Objekts an, `sorts` die Reihenfolge und `columns` weitere Texte, alle als
 Formate; jede der `inputs` ist ein Text, der die Objekte behält, die ihn enthalten. Vierzehn Ansichten sind
-eingebaut, `devices_by_structure`, `devices_by_type`, `pages`, `pages_by_structure`, `connections` (die Nummerierungseinheiten der Verbindungen,
+eingebaut, `devices_by_structure`, `devices_by_type`, `pages`, `pages_by_structure`, `page_list`, `connections` (die Nummerierungseinheiten der Verbindungen,
 Wurzel `wire_unit`, aus der Analyse), `cables`, `messages` (die Meldungen der Prüfung, Wurzel `issue`),
 `comments` (die Kommentare des Reviews, Wurzel `comment`), `plc` (die Kanäle der SPS-Karten, platziert und frei,
 Wurzel `plc_point`), `terminal_strips` (Klemmen und Reserveklemmen, Wurzel `strip_terminal`), `plugs` (Stifte und
@@ -327,6 +327,12 @@ zeichnet die eingebauten Ansichten `pages` und `pages_by_structure`, die die Sei
 `page_tree` und `panel_layout` gruppieren; die Bereiche Verbindungen und Kabel zeichnen die Ansichten
 `connections` und `cables`, der Bereich Meldungen und die Liste des Bereichs Kommentare die Ansichten `messages` und
 `comments`.
+*Als Liste anzeigen* über den Seiten zeichnet sie stattdessen als Tabelle (die Ansicht `page_list` und jede Ansicht von
+Seiten mit Spalten und ohne Ebenen). *Spalten* ordnet und entfernt die Spalten, *Eigenschaft hinzufügen* nimmt jede
+Eigenschaft einer Seite dazu, und ein Klick auf eine Überschrift sortiert. Andere Spalten stehen in einer Kopie der
+Ansicht im Projekt. Ein Doppelklick auf eine Zelle ändert den Wert an Ort und Stelle, ein Schritt, den Rückgängig
+zurücknimmt; bei Werten, die sich nicht ändern lassen, und bei freigegebenen oder gesperrten Seiten öffnet er die
+Seiteneigenschaften. `run_view` gibt dieselbe Liste auf der Kommandozeile.
 Jeder Navigatorbereich kann eine andere Ansicht seiner Objekte zeigen: *Ansicht wählen* im Fenstermenü (`⋯`) bietet
 die eingebauten Ansichten, die von Plugins und die des Projekts an, und *In Projekt kopieren* dort kopiert die
 gezeigte ins Projekt, ein Rückgängig-Schritt, um sie mit `define_view` zu ändern. Die Wahl gilt für den Benutzer und

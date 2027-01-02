@@ -300,7 +300,7 @@ por la estructura (`structure`), con un dispositivo también bajo sus otras desi
 el valor de un formato como `{"format": "device.location"}`. Sin niveles, la vista es una lista. `leaf` da el título
 de un objeto, `sorts` el orden y `columns` otros textos, todos como formatos; cada una de las `inputs` es un texto
 que conserva los objetos que lo contienen. Hay catorce vistas integradas, `devices_by_structure`, `devices_by_type`,
-`pages`, `pages_by_structure`, `connections` (las unidades de numeración de las conexiones, raíz `wire_unit`, a partir del análisis), `cables`,
+`pages`, `pages_by_structure`, `page_list`, `connections` (las unidades de numeración de las conexiones, raíz `wire_unit`, a partir del análisis), `cables`,
 `messages` (los mensajes de la comprobación, raíz `issue`), `comments` (los comentarios de la revisión, raíz
 `comment`), `plc` (los canales de las tarjetas PLC, colocados y libres, raíz `plc_point`), `terminal_strips` (bornes
 y bornes de reserva, raíz `strip_terminal`), `plugs` (pines y pines sin usar, raíz `plug_contact`), `plug_sides` (los lados de los pines, raíz `plug_side`), `unplaced` (lo que aún no tiene símbolo,
@@ -313,6 +313,11 @@ El `path` de un grupo, indicado como `group`, muestra ese grupo; `inputs` y `wor
 Páginas dibuja las vistas integradas `pages` y `pages_by_structure`, que agrupan las páginas por `section`,
 `page_tree` y `panel_layout`; los paneles Conexiones y Cables dibujan las vistas `connections` y `cables`, el panel Mensajes y
 la lista del panel Comentarios las vistas `messages` y `comments`.
+*Mostrar como lista* sobre las páginas las dibuja como tabla (la vista `page_list` y toda vista de páginas con columnas y
+sin niveles). *Columnas* ordena y quita sus columnas, *Añadir propiedad* añade cualquier propiedad de una página, y un
+clic en un encabezado ordena. Otras columnas se guardan en una copia de la vista en el proyecto. Un doble clic en una
+celda cambia el valor allí mismo, un paso que deshacer revierte; con valores que no se pueden cambiar y páginas
+liberadas o bloqueadas abre las propiedades de la página. `run_view` da la misma lista en la línea de comandos.
 Cada panel de navegación puede mostrar otra vista de sus objetos: *Elegir vista* en el menú del panel (`⋯`) ofrece
 las vistas integradas, las de los plugins y las del proyecto, y *Copiar al proyecto* copia allí la mostrada en el
 proyecto, en un paso de deshacer, para cambiarla con `define_view`. La elección se guarda para el usuario, no en el
