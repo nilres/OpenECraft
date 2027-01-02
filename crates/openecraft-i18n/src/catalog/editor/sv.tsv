@@ -87,6 +87,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	En mapp med en liten fil per sida, apparat och artikel i stället för en projektfil, för versionshantering som git
 A format that gives true for the objects listed; empty: all of them	Ett format som ger sant för de angivna objekten; tomt: alla
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Ram bakom dörren som svängs ut på sina gångjärn: klicka på skåpet i 3D-vyn (eller på den visade ytan) för att sätta in den och dra sedan i greppen för att flytta den
+A function drawn in {} shows its cross references to {}	En funktion ritad i {} visar sina korsreferenser till {}
 A further view of the model beside the others, at the same scale	Ytterligare en vy av modellen bredvid de andra, i samma skala
 A grid size the page keeps as its own; (your grid size): the page uses yours	En rutnätsstorlek som sidan behåller som sin egen; (din rutnätsstorlek): sidan använder din
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	En stor text över varje sida, t.ex. UTKAST medan en revision förbereds; texterna tar platshållare, tomt: ingen stämpel.
@@ -153,7 +154,9 @@ Active: a filter that is not active stays in the form and keeps every row	Aktivt
 Actuators on the door	Manöverdon i dörren
 Add I/O point texts	Lägg till texter för en I/O-punkt
 Add a command	Lägg till ett kommando
+Add a fixing here	Lägg till ett fäste här
 Add a level	Lägg till nivå
+Add a protection	Lägg till ett skydd
 Add a spare terminal	Lägg till en reservplint
 Add a standard	Lägg till en standard
 Add a target language to translate the project texts.	Lägg till ett målspråk för att översätta projekttexterna.
@@ -203,6 +206,7 @@ Adds the mounting planes, the area of the mounting plate and the settings of ite
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Lägger till makrots planerade enheter i segmentet; en beteckning som segmentet redan har utelämnas
 Adds the project files and archives of a folder and its subfolders	Lägger till projektfilerna och arkiven i en mapp och dess undermappar
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Lägger till arbetsytorna i en fil som exporterats på den här eller en annan dator; ett upptaget namn får ett nummer
+Adds to the selection everything of the same type in the smallest structure box, region or device box around it	Lägger till allt av samma typ i den minsta strukturrutan, det minsta området eller den minsta apparatboxen runt markeringen
 Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …	Lägger till allt av samma typ på sidan i markeringen: samma symboler, ledare, texter, former …
 Adds up the prices per currency in the total row below the last row of the report	Summerar priserna per valuta i summaraden under rapportens sista rad
 Adds user defined properties, function definitions and schemes of a property library file	Lägger till användardefinierade egenskaper, funktionsdefinitioner och scheman från en egenskapsbiblioteksfil
@@ -349,6 +353,7 @@ Automatic (from the potential definition)	Automatisk (från potentialdefinitione
 Automatic ({})	Automatisk ({})
 Automatic accessories	Automatiska tillbehör
 Automatic configuration	Automatisk konfiguration
+Automatic page names	Automatiska sidnamn
 Automatic placement	Automatisk placering
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	Automatisk: som ritningen avgör; Aldrig: inga korsreferenser; Alltid: även de som funktionen bredvid av samma enhet visar
 Automatic: {}	Automatiskt: {}
@@ -419,6 +424,8 @@ Bus system	Bussystem
 Bus systems	Bussystem
 Bus topology	Busstopologi
 Busbar systems in the duct and rail totals	Samlingsskenesystem i summorna för kanaler och skenor
+By description	Efter beskrivning
+By identifier	Efter beteckning
 By macro	Efter makro
 By page	Efter sida
 By placement: the end placed first	Efter placering: änden som placerades först
@@ -534,7 +541,6 @@ Circuits of a generic manifold	Kretsar för en generisk fördelare
 Circuits of the schematic	Kretsar i schemat
 Class of the lightning protection system: the distance of its down conductors, the mesh of flat roofs and the protection angle	Åskskyddets klass: avståndet mellan nedledarna, maskan på platta tak och skyddsvinkeln
 Class {}	Klass {}
-Classification	Klassificering
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor och andra agenter kan använda projektet som är öppet i redigeraren via Model Context Protocol. Bara program på den här datorn som har token når det.
 Clear	Rensa
 Clear the search	Rensa sökningen
@@ -847,6 +853,7 @@ Delete template	Ta bort mall
 Delete the group	Ta bort gruppen
 Delete the layer; its items move to the default layer	Ta bort lagret; dess objekt flyttas till standardlagret
 Delete the property and all its values	Ta bort egenskapen och alla dess värden
+Delete the segment	Ta bort segmentet
 Delete the symbol {}?	Ta bort symbolen {}?
 Delete this view	Ta bort den här vyn
 Delete this workspace	Ta bort den här arbetsytan
@@ -887,6 +894,7 @@ Device numbering	Apparatnumrering
 Device numbering…	Apparatnumrering…
 Device properties	Apparategenskaper
 Device selection	Apparatval
+Device tags ({} of {} change)	Apparatbeteckningar ({} av {} ändras)
 Device tags, separated by commas	Apparatbeteckningar, åtskilda med kommatecken
 Device {} exists: {} joins it with its functions, parts and places.	Apparaten {} finns: {} slås ihop med den med funktioner, artiklar och platser.
 Device, terminal, wire and cable markers for marking software	Apparat-, plint-, lednings- och kabelmärkningar för märkningsprogram
@@ -900,6 +908,8 @@ Devices in the box: {}	Apparater i rutan: {}
 Devices of a channel	Apparater i en kanal
 Devices of {}	Enheter för {}
 Devices placed on the page get its structure; their tags are shown without it.	Apparater som placeras på sidan får dess struktur; deras beteckningar visas utan den.
+Devices placed: {}	Placerade apparater: {}
+Devices placed: {}, no room here for {}	Placerade apparater: {}, ingen plats här för {}
 Devices to place	Apparater att placera
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	Apparater vars huvudfunktion ligger i rutan får beteckningarna som anges här; tomma aspekter ärvs från sidan eller en omgivande ruta.
 Devices, connections and terminals: filter, fill, find and replace, CSV	Apparater, förbindelser och plintar: filtrera, fyll, sök och ersätt, CSV
@@ -969,6 +979,7 @@ Dot	Punkt
 Double door	Pardörr
 Double-click	Dubbelklick
 Double-click on a device, a cable or a wire	Dubbelklick på en apparat, en kabel eller en ledning
+Double-click to change the value	Dubbelklicka för att ändra värdet
 Down conductors	Nedledare
 Download into database	Ladda ned till databasen
 Download project	Ladda ned projekt
@@ -1059,6 +1070,7 @@ Eaves	Takfot
 Edge length of the routing grid: smaller is finer and slower	Kantlängd för dragningsrutnätet: mindre är finare och långsammare
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Kanten där dörren är hängd, sett framifrån: 3D-vyn öppnar dörren där och dörrens ledningar går över den
 Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Kant där svängramen är gångjärnsupphängd, sett framifrån: där går dess ledare över till skåpet
+Edit harness	Redigera kabelstam
 Edit in table	Redigera i tabell
 Edit in table…	Redigera i tabell…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Redigeringsläge: dra byggnaderna till sina platser i situationsplanen och vrid dem; ett klick på ett rum öppnar det inte längre
@@ -1146,6 +1158,10 @@ Export library…	Exportera bibliotek…
 Export macros (JSON)…	Exportera makron (JSON)…
 Export marking (CSV)…	Exportera märkning (CSV)…
 Export marking (Excel)…	Exportera märkning (Excel)…
+Export profile	Exportprofil
+Export profile {} deleted	Exportprofilen {} har tagits bort
+Export profile {} saved	Exportprofilen {} har sparats
+Export profile {} saved, without the password	Exportprofilen {} har sparats, utan lösenordet
 Export settings…	Exportera inställningar…
 Export symbol table (CSV)…	Exportera symboltabell (CSV)…
 Export the messages as CSV	Exportera meddelandena som CSV
@@ -1183,6 +1199,7 @@ Fill:	Fyllning:
 Filled	Fylld
 Filled arrow	Fylld pil
 Filter by kind, key or standard	Filtrera på slag, nyckel eller standard
+Filter fails	Filtret misslyckas
 Filter…	Filtrera…
 Find	Sök
 Find a command	Sök ett kommando
@@ -1211,6 +1228,8 @@ Fit page	Anpassa sida
 Fits {}	Passar till {}
 Fitted	Monterad
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Anpassas till rektangeln med bibehållet bildförhållande (PNG, JPEG)
+Fixing {} added	Fästet {} har lagts till
+Fixings	Fästen
 Float	Lossa
 Floor	Golv
 Floor above ground	Golv över mark
@@ -1264,6 +1283,7 @@ From the function definition	Från funktionsdefinitionen
 From the left end	Från vänster ände
 From the light the surfaces of the room reflect to the eyes	Utifrån det ljus som rummets ytor reflekterar till ögonen
 From the part data	Från artikeldata
+From the point clicked to where it goes, to the right and down	Från den klickade punkten till platsen där det hamnar, åt höger och nedåt
 From the standard {}: copy it to change it	Från standarden {}: kopiera den för att ändra den
 From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one	Från start till utgång, i byggnadens planritning; i belysningsvyn dras de, ett dubbelklick på vägen lägger till en
 From the top left corner of the drawing area	Från ritytans övre vänstra hörn
@@ -1341,8 +1361,10 @@ Half down	Halvt nere
 Hand off as a job	Lämna över som order
 Handed off as job {}	Överlämnat som order {}
 Handle	Greppunkt
+Handle, offset, centring, repeating and length of what is placed. The preview shows what the click does.	Greppunkt, förskjutning, centrering, upprepning och längd för det som placeras. Förhandsvisningen visar vad klicket gör.
 Handle: {} · {}: next handle	Greppunkt: {} · {}: nästa greppunkt
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hårdvarukonfiguration och PLC-variabler för TIA Portal och andra PLC-verktyg
+Harness navigator	Kabelstamsnavigator
 Harness {} cannot be told from another one by its tag: rename it	Kabelstammen {} går inte att skilja från en annan på sin beteckning: byt namn på den
 Harness {} has blanks around its tag: remove them	Kabelstammen {} har blanksteg runt sin beteckning: ta bort dem
 Head (CPU / coupler)	Huvudenhet (CPU / kopplare)
@@ -1366,6 +1388,7 @@ Heights above floor (IEC 60204-1)	Höjder över golv (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Hålls ned vid klick, flytt eller rullning. Ctrl är Cmd i macOS.
 Help	Hjälp
 Hide PV modules	Dölj solcellsmoduler
+Hide harnesses	Dölj kablage
 Hide pane to edge	Dölj panel mot kanten
 Hide the Discord button (shown again in Settings › Appearance)	Dölj Discord-knappen (visas igen under Inställningar › Utseende)
 Hide the details, the buttons and the note	Dölj detaljerna, knapparna och anteckningen
@@ -1387,6 +1410,7 @@ Holders on the walls	Hållare på väggarna
 Holding tabs	Hållflikar
 Holds the time of the simulation; devices can still be operated	Stoppar simuleringens tid; apparater kan fortfarande manövreras
 Hole to sheet edge	Hål till plåtkant
+Holes and cutouts by machine	Hål och urtag med maskin
 Holes without a tool of their size	Hål utan verktyg i sin storlek
 Home	Start
 Hook distance	Krokavstånd
@@ -1472,11 +1496,13 @@ In emergency operation	Vid nöddrift
 In every section counting starts again after the section number (2.3.1).	I varje avsnitt börjar räkningen om efter avsnittsnumret (2.3.1).
 In half of the hours	Under hälften av timmarna
 In one file with placeholders	I en fil med platshållare
+In parentheses	Inom parentes
 In review	Under granskning
 In strip order; PE and other non-numeric terminals keep their designation	I plintradsordning; PE och andra icke-numeriska plintar behåller sin beteckning
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	I webbläsaren fungerar bara tjänster som tillåter förfrågningar från webbsidor (Anthropic gör det; för Ollama ange OLLAMA_ORIGINS).
 In the filtered rows	I de filtrerade raderna
 In the middle of the first wire	I mitten av den första ledningen
+In the middle of the free space: between its neighbours, else on its rail or face	Mitt i det fria utrymmet: mellan grannarna, annars på sin skena eller yta
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Mitt på det främre eller högra takfallet, på platt tak lutat framåt; flytta det till sin plats
 In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	I sidredigeraren, symbolredigeraren, planritningen och fältvyn; skrivs aldrig ut eller exporteras
 In the project	I projektet
@@ -1491,6 +1517,7 @@ Input bytes	Ingångsbyte
 Input of the PLC	PLC:ns ingång
 Inputs	Ingångar
 Insert	Infoga
+Insert 1 page	Infoga 1 sida
 Insert a group of items (anchored items go to their place, the others where you click)	Infoga en grupp av objekt (förankrade objekt hamnar på sin plats, de övriga där du klickar)
 Insert as report page	Infoga som rapportsida
 Insert center	Infogningscenter
@@ -1500,6 +1527,8 @@ Insert mounting layout page	Infoga monteringslayoutsida
 Insert page	Infoga sida
 Insert placeholder…	Infoga platshållare…
 Insert with	Infoga med
+Insert {} pages	Infoga {} sidor
+Inserted as	Infogas som
 Inserted {}	Infogat {}
 Inserts a point in the middle of the segment	Infogar en punkt mitt på segmentet
 Inside temperature	Innertemperatur
@@ -1544,6 +1573,7 @@ Its pages replace the pages taken out	Dess sidor ersätter de utlyfta sidorna
 Its wires take their values from the potential or the project default again	Dess ledningar får åter sina värden från potentialen eller projektets standard
 Join collinear wires	Slå ihop kolinjära ledningar
 Join identifiers that get the same text	Slå ihop beteckningar som får samma text
+Join the segments here	Foga ihop segmenten här
 Joins	Förbinder
 Joins the identifier that exists	Slås ihop med den befintliga beteckningen
 Joins wire pieces in a line where nothing else connects (current page)	Slår ihop ledningsdelar i en linje där inget annat ansluter (aktuell sida)
@@ -1552,6 +1582,7 @@ Jumps over the other:	Hoppar över den andra:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Kopplingsdosor, anslutningsdosor för fast anslutna apparater och brandvarnare
 K, Q, MM …	K, Q, MM …
 Keep	Behåll
+Keep a wire out of it	Håll en ledare utanför det
 Keep connections	Behåll anslutningar
 Keep its content	Behåll innehållet
 Keep on this page	Behåll på den här sidan
@@ -1564,6 +1595,7 @@ Keep the values	Behåll värdena
 Keep this route when recalculating, as long as it is still possible	Behåll den här dragningen vid omberäkning, så länge den fortfarande är möjlig
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Håller sidan kvar: korsreferenser och hopp från navigatorerna öppnar sitt mål på en andra sida
 Keeps the rows that do not match the filter	Behåller raderna som inte matchar filtret
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Sparar inställningarna under det här namnet, i stället för dem som profilen med namnet har; ett lösenord sparas aldrig
 Kept changes	Sparade ändringar
 Kept in the settings file of the user and used by every project.	Sparas i användarens inställningsfil och används av varje projekt.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Sparas i användarens inställningsfil. Ett projekt kan ange ett eget antal ångra-steg; namnet och de senaste projekten är inställningar för den här datorn.
@@ -1609,7 +1641,9 @@ Layout checks	Layoutkontroller
 Layout properties	Layoutegenskaper
 Layout space	Monteringsutrymme
 Layout spaces	Monteringsutrymmen
+Lead a wire through it	Led en ledare genom det
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	Led dragningen genom en punkt här: dra den för att dra om ledningen, kabeln eller röret med dess böjradie och fritt från allt
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Utelämna de konstruerade kablagens buntar i 3D-vyn: deras segment, skydd och fästen
 Leave out the ceilings of the rooms and the roofs in the 3D view	Utelämna rummens tak och yttertaken i 3D-vyn
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Utelämna locken på alla kabelkanaler i 3D-vyn: ledarna i dem syns
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Utelämna solcellsfältens moduler i 3D-vyn: skenor, takkrokar, stativ, jordning och kablage syns
@@ -1668,6 +1702,7 @@ Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copie
 List for	Lista för
 List projects	Lista projekt
 Listening on {}	Lyssnar på {}
+Lists and turns only the pages of a working section; the page open is always listed	Listar och bläddrar bara bland sidorna i ett arbetsavsnitt; den öppna sidan finns alltid i listan
 Live	Spänningsförande
 Load WASM plugin…	Läs in WASM-plugin…
 Load losses	Belastningsförluster
@@ -1713,6 +1748,7 @@ Machined faces	Bearbetade ytor
 Machines and tools	Maskiner och verktyg
 Machining	Bearbetning
 Machining strategy	Bearbetningsstrategi
+Machining switched off: {}	Bearbetning avstängd: {}
 Macro boxes	Makrorutor
 Macro boxes ({})	Makrorutor ({})
 Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makrot sparat endast i projektet: det är fäst vid General, och makrobiblioteket har ett annat med detta namn
@@ -1925,6 +1961,7 @@ New scenario	Nytt scenario
 New schematic page	Ny schemasida
 New scheme	Nytt schema
 New section	Nytt avsnitt
+New segment to	Nytt segment till
 New shaft	Nytt schakt
 New stair	Ny trappa
 New standard, e.g. acme	Ny standard, t.ex. acme
@@ -2033,6 +2070,7 @@ No terminal strips: place terminals in a schematic first.	Inga plintrader: place
 No user symbols yet. Create one or copy a built-in symbol.	Inga användarsymboler ännu. Skapa en eller kopiera en inbyggd symbol.
 No voltage: no source reaches this wire	Ingen spänning: ingen källa når den här ledningen
 Node	Nod
+Node {} and segment {} added	Noden {} och segmentet {} har lagts till
 None – draw it with the redline / greenline tools of the toolbar.	Inga – rita dem med redline- / greenline-verktygen i verktygsfältet.
 None – editing a page or the project data locks it.	Inga – när du redigerar en sida eller projektdata låses den.
 None: it stays dark	Ingen: den förblir mörk
@@ -2101,6 +2139,7 @@ Observer	Observatör
 Of an identifier only the text of its own level is searched	I en beteckning söks bara texten på dess egen nivå
 Of the outer diameter, as laid fixed	Av ytterdiametern, fast förlagd
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Av ytterdiametern; rör böjs med böjar på en och en halv diameter
+Off: its holes and cutouts are left out of the drilling pattern and the programs of the machines, made by hand or there already	Av: dess hål och urtag utelämnas ur borrmönstret och maskinernas program, görs för hand eller finns redan
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Av: över ett väderår är solskydden som inställda under de timmar då solen lyser på arbetsplanet, och uppdragna under de övriga. På: de förblir som inställda hela året
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Av: klockorna går i den tidszon där tomtens longitud ligger. På: hur mycket de går före UTC anges, sommartid inräknad
 Offer it again	Erbjud igen
@@ -2127,6 +2166,7 @@ One row per label	En rad per etikett
 One, two and three per edge from	En, två och tre per kant från
 Only a join has separators	Bara en join har avgränsare
 Only a project folder (.oecproj) has a project ID	Bara en projektmapp (.oecproj) har ett projekt-ID
+Only describe the page	Beskriver bara sidan
 Only devices on the current page	Endast apparater på den aktuella sidan
 Only frames no page uses can be deleted	Endast ramar som ingen sida använder kan tas bort
 Only in the project	Endast i projektet
@@ -2139,8 +2179,10 @@ Only plain holes: a thread keeps its tap drill, a cutout its size	Endast släta 
 Only rows that pass all filters are shown	Endast rader som klarar alla filter visas
 Only tags with a question mark (pasted to number later)	Endast beteckningar med frågetecken (inklistrade för senare numrering)
 Only the devices of a structure	Endast apparaterna i en struktur
+Only the differing aspects of another page	Endast de avvikande aspekterna för en annan sida
 Only the largest body	Endast den största kroppen
 Only the selected devices ({})	Endast de valda apparaterna ({})
+Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported	Bara de ledningar som är nya eller ändrade sedan den senaste listan, från alla kabelstammar och kapslingar; när de har sparats registreras de som exporterade
 Only when filled	Endast om ifylld
 Only while the messages are of an earlier state and the project as it is now is analysed	Endast medan meddelandena hör till ett tidigare tillstånd och projektet som det är nu är analyserat
 Only within the structure	Endast inom strukturen
@@ -2225,6 +2267,7 @@ Origin of the plant	Anläggningens origo
 Origin x	Ursprung x
 Origin y	Ursprung y
 Origin z	Ursprung z
+Original designation	Ursprunglig beteckning
 Other service (OpenAI compatible)	Annan tjänst (OpenAI-kompatibel)
 Other values ({})	Övriga värden ({})
 Otherwise from the plant layout, or next to the other line-ups	Annars från anläggningslayouten, eller bredvid de andra skåpsraderna
@@ -2252,6 +2295,7 @@ Own groups	Egna grupper
 Own picture	Egen bild
 Own place	Egen plats
 Own template	Egen mall
+P&I diagram	P&I-schema
 PCT loops (pre-planning)	Instrumentslingor (förprojektering)
 PDF with comments	PDF med kommentarer
 PDF {}	PDF {}
@@ -2283,6 +2327,7 @@ Page tree	Sidträd
 Page {} (deleted)	Sida {} (borttagen)
 Page {} ({})	Sida {} ({})
 Page {} belongs to option {}, which is switched off.	Sidan {} hör till alternativet {}, som är avstängt.
+Page {} cannot be replaced: working sections keep something on it	Sidan {} kan inte ersättas: arbetsavsnitt behåller något på den
 Page {} cannot be told apart by its name, rename it first	Sida {} går inte att skilja åt på namnet, byt namn först
 Page {} is locked by {}: nothing can be copied onto it.	Sida {} är låst av {}: inget kan kopieras till den.
 Page {} is now page {}	Sida {} är nu sida {}
@@ -2293,6 +2338,7 @@ Pages of the panel layout and of buildings stay in their project	Sidor för skå
 Pages of the selected block	Sidor i det markerade blocket
 Pages sorted by designation	Sidor sorterade efter beteckning
 Pages, panel layout and plans	Sidor, skåplayout och planer
+Pair cross-reference	Parhänvisning
 Pair objects by	Para ihop objekt efter
 Paired objects: {}	Ihopparade objekt: {}
 Pairs in schematic order (1-2, 3-4 …)	Par i schemaordning (1-2, 3-4 …)
@@ -2331,6 +2377,9 @@ Parts with functions: the device gets the part, its first function is placed.	Ar
 Parts without a device ({})	Artiklar utan apparat ({})
 Parts: {}	Artiklar: {}
 Paste	Klistra in
+Paste and keep tags	Klistra in och behåll beteckningar
+Paste pages adapted	Klistra in sidor anpassade
+Paste pages adapted…	Klistra in sidor anpassade…
 Paste rows	Klistra in rader
 Patches of sunlight	Solfläckar
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Väg för kablar, slangar eller ledningar över plåten: klicka på hörnen, dubbelklicka eller tryck på Enter för att avsluta
@@ -2378,9 +2427,11 @@ Place the georeferenced point everything is measured from	Placera den georeferer
 Place the georeferenced point of the plant in the site plan; its coordinates go into the Buildings pane, every point is then measured from it	Placera anläggningens georefererade punkt i situationsplanen; dess koordinater anges i panelen Byggnader, varje punkt mäts sedan från den
 Place the imported symbol	Placera den importerade symbolen
 Place with the mouse	Placera med musen
+Place {} devices in a row	Placera {} apparater i rad
 Placed by hand	Placerad manuellt
 Placed by hand; choosing a side places them anew.	Placerade manuellt; att välja en sida placerar dem på nytt.
 Placed here: {}	Placerat här: {}
+Placed {} of {}: no room for more	{} av {} placerade: ingen plats för fler
 Placed {}× in the project	Placerad {}× i projektet
 Placed, not in the schematic: no protective device chosen (select it and use Put into the schematic)	Placerad, inte i schemat: inget skyddsdon valt (markera den och använd Lägg i schemat)
 Placed, not in the schematic: {}	Placerad, inte i schemat: {}
@@ -2390,12 +2441,15 @@ Placeholders are filled, e.g. a link with {project} and {page}	Platshållare fyl
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Platshållare som {MOTOR} i beteckningar, texter och funktionstexter fylls i vid infogning.
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Platshållare: {n} räknare (räknas per värde av resten), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Utan {n} delar förbindelser med samma text på numret.
 Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}	Platshållare: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {label}, {medium}
+Placement options	Placeringsalternativ
 Placement schemes	Placeringsscheman
 Placements: {} of {} checked	Placeringar: {} av {} markerade
 Places	Platser
 Places in the drawing	Platser på ritningen
+Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	Placerar alla apparater i listan på en gång, var och en bredvid den föregående. Ctrl+klick eller Skift+klick i listan väljer några av dem.
 Placing symbols	Placera symboler
 Placing {}	Placerar {}
+Placing {} devices in a row	Placerar {} apparater i rad
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Planera apparater i enlinjeschemat, generera kretsschemat och håll båda synkroniserade
 Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too.	Planerade enheter som har förfinats till en enhet med deras värden, och de behållare och segment som inte innehåller något annat. Enheterna blir kvar; den planerade effekten och spänningen försvinner också.
 Plant layout	Anläggningslayout
@@ -2430,7 +2484,6 @@ Port B	Port B
 Portrait	Stående
 Position X {} mm, Y {} mm	Position X {} mm, Y {} mm
 Position in the parts list	Position i artikellistan
-Position number	Positionsnummer
 Position numbers	Positionsnummer
 Position of the cursor	Markörens position
 Position of the cursor from the base point	Markörens position från baspunkten
@@ -2450,6 +2503,7 @@ Power loss not covered by the parts (tech data Power loss: 7.5 W)	Effektförlust
 Power: {} W	Effekt: {} W
 Pre-planning (CSV, Excel)	Förplanering (CSV, Excel)
 Prefix	Prefix
+Prefix by the kind of the target page	Prefix efter målsidans typ
 Press a key…	Tryck på en tangent…
 Pressure: {} bar	Tryck: {} bar
 Preview	Förhandsgranskning
@@ -2506,6 +2560,8 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Egenskapsgrupper
 Property placement	Egenskapsplacering
 Property removed with {} values	Egenskapen med {} värden borttagen
+Protection {} added	Skyddet {} har lagts till
+Protections	Skydd
 Publish	Publicera
 Punch of the size, else contour	Stans i den storleken, annars kontur
 Punching code	Stanskod
@@ -2546,6 +2602,7 @@ Reading the reference drawing failed: {}	Det gick inte att läsa referensritning
 Reading the reference drawings	Läser referensritningarna
 Reading {}	Läser {}
 Reads a new revision from another file and links that file	Läser en ny revision från en annan fil och länkar den filen
+Reads the edited table and shows what it would change	Läser den redigerade tabellen och visar vad den skulle ändra
 Reads the linked file again: placement and the layers switched stay	Läser den länkade filen igen: placeringen och de växlade lagren finns kvar
 Reads the linked files of the reference drawings again; placement and the layers switched stay	Läser referensritningarnas länkade filer igen; placeringen och de växlade lagren finns kvar
 Reads the year of weather of a place from a weather file (EPW): the sun and the sky of each of its 8760 hours	Läser en plats väderår från en väderfil (EPW): solen och himlen för var och en av dess 8760 timmar
@@ -2651,6 +2708,7 @@ Repairing the project folder	Reparerar projektmappen
 Repeat	Upprepa
 Replace	Ersätt
 Replace all	Ersätt alla
+Replace pages of the same name	Ersätt sidor med samma namn
 Replace part…	Ersätt artikel…
 Replace text	Ersätt text
 Replace the machine	Ersätt maskinen
@@ -2665,6 +2723,7 @@ Replaces the GEN.* parts in the database with the current example catalog (inclu
 Replaces the company library with the project's own title blocks, report schemes and plot frames (editors of the parts server)	Ersätter företagsbiblioteket med projektets egna namnrutor, rapportscheman och ritningsramar (redaktörer för artikelservern)
 Replaces the content of the macro boxes whose macro changed in the library	Ersätter innehållet i de makrorutor vars makro har ändrats i biblioteket
 Replaces the current version with yours as a change you can undo; the next save stores it	Ersätter den aktuella versionen med din som en ändring som kan ångras; nästa sparande lagrar den
+Replaces the page	Ersätter sidan
 Replaces the pages of this block	Ersätter sidorna i det här blocket
 Replaces the symbol of many placements throughout the project in one undo step: choose a placed symbol, check its placements and choose the symbol to draw them with.	Ersätter symbolen för många placeringar i hela projektet i ett ångra-steg: välj en placerad symbol, markera dess placeringar och välj symbolen de ska ritas med.
 Reply	Svara
@@ -2765,8 +2824,10 @@ Routing around symbols	Dragning runt symboler
 Routing path	Dragningsväg
 Routing path {} – double-click or Enter to finish	Dragningsväg {} – dubbelklicka eller tryck på Enter för att avsluta
 Routing paths	Dragningsvägar
+Routing rule set for the wire {}	Förläggningsregel satt för ledaren {}
 Routing the cables and wires again… the routes shown are from before the last change	Kablar och ledningar dras om… de visade dragningarna är från före den senaste ändringen
 Row	Rad
+Row before the column	Rad före kolumn
 Row distance	Radavstånd
 Row drawing	Radritning
 Row labels	Radetiketter
@@ -2816,11 +2877,14 @@ Save locally	Spara lokalt
 Save locally to {}	Spara lokalt i {}
 Save locally; {} on the project server stays unchanged	Spara lokalt; {} på projektservern förblir oförändrat
 Save machine…	Spara maskin…
+Save new wires…	Spara nya ledningar…
 Save or cancel the changes to edit another property.	Spara eller avbryt ändringarna för att redigera en annan egenskap.
 Save page as macro…	Spara sida som makro…
 Save page as template	Spara sida som mall
 Save page as template…	Spara sida som mall…
 Save programs…	Spara program…
+Save removal list…	Spara borttagningslista…
+Save selected wires…	Spara valda ledningar…
 Save selection as macro…	Spara markering som makro…
 Save shared projects to the project server automatically	Spara delade projekt automatiskt på projektservern
 Save the box content as the macro in the library	Spara rutans innehåll som makrot i biblioteket
@@ -2893,8 +2957,11 @@ See-through PV modules	Genomskinliga solcellsmoduler
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Sett mot anslutningssidorna; färgerna är ledarnas och kabelledarnas vid stiften.
 Segment table	Segmenttabell
 Segment {}	Segment {}
+Segment {} added	Segmentet {} har lagts till
+Segment {} deleted	Segmentet {} har tagits bort
 Segment {} shares its id with another segment and cannot be changed here	Segmentet {} har samma id som ett annat segment och kan inte ändras här
 Segments	Avsnitt
+Segments joined to {}	Segmenten ihopfogade till {}
 Segregation	Separation
 Segregation factor	Separationsfaktor
 Select / move (Esc)	Markera / flytta (Esc)
@@ -2921,6 +2988,7 @@ Select none	Markera ingen
 Select objects on the page first	Markera först objekt på sidan
 Select on this page	Markera på den här sidan
 Select same type	Markera samma typ
+Select same type in frame	Markera samma typ i ramen
 Select the devices to number on the page.	Välj de apparater på sidan som ska numreras.
 Select wire	Välj ledare
 Select wires on this page	Markera ledningar på den här sidan
@@ -3046,6 +3114,7 @@ Shows the rooms in emergency operation: the light on their floors straight from 
 Shows the rooms over the year of weather of the plot: at each point of their working planes the hours of the year in which the sun shines on it, the blinds raised	Visar rummen över tomtens väderår: i varje punkt på deras arbetsplan de timmar under året då solen lyser på den, solskydden uppdragna
 Shows the rooms over the year of weather of the plot: at each point of their working planes the share in percent of the hours of use in which the daylight alone reaches the required illuminance	Visar rummen över tomtens väderår: i varje punkt på deras arbetsplan den andel i procent av användningstimmarna där enbart dagsljuset når den krävda belysningsstyrkan
 Shows the rooms with their luminaires and the daylight together: the illuminance on their working planes at the illuminance outside of the plot under an overcast sky	Visar rummen med sina armaturer och dagsljuset tillsammans: belysningsstyrkan på deras arbetsplan vid tomtens belysningsstyrka utomhus under mulen himmel
+Shows the structure, names, descriptions and device tags of the copied pages to change them, before they are inserted after the current page	Visar struktur, namn, beskrivningar och apparatbeteckningar för de kopierade sidorna så att de kan ändras innan de infogas efter den aktuella sidan
 Shows the task area in the lighting view	Visar synuppgiftsområdet i belysningsvyn
 Shows the window in use full screen; F11 again ends it	Visar fönstret som används i helskärm; F11 igen avslutar det
 Side of the connection point designation that the automatic placement tries first; it turns with the symbol, and other texts or wires there still push the designation aside	Sida för anslutningspunktens beteckning som den automatiska placeringen provar först; den vrids med symbolen, och andra texter eller förbindelser där skjuter fortfarande beteckningen åt sidan
@@ -3093,6 +3162,7 @@ Sort by designation	Sortera efter beteckning
 Sort by number	Sortera efter nummer
 Sort order	Sorteringsordning
 Sort pages by designation	Sortera sidor efter beteckning
+Sorts the identifiers of each level once; afterwards they can be moved by hand again	Sorterar beteckningarna på varje nivå en gång; därefter kan de flyttas för hand igen
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sorterar sidorna inom deras avsnitt efter beteckning: sidträdets nivåer och dokumentslagens ordning (strukturhantering)
 Source and target	Källa och mål
 Source and target of connections	Källa och mål för förbindelser
@@ -3111,6 +3181,7 @@ Spline	Spline
 Split down	Dela nedåt
 Split project	Delat projekt
 Split right	Dela åt höger
+Split the segment here	Dela segmentet här
 Stamp	Stämpel
 Standard form of the report	Rapportens standardformulär
 Standard size	Standardstorlek
@@ -3159,8 +3230,10 @@ Structure box: draw a rectangle around an area whose devices take other function
 Structure identifiers (IEC 81346), templates and work areas	Strukturbeteckningar (IEC 81346), mallar och arbetsområden
 Structure in the box	Struktur i rutan
 Structure management	Strukturhantering
+Structure of the source	Källans struktur
 Structure of the target page	Målsidans struktur
 Structured Text (IEC 61131-3): the inputs and outputs of the PLC by their name or address, timers, counters and edges declared between VAR and END_VAR.	Strukturerad text (IEC 61131-3): PLC:ns ingångar och utgångar med namn eller adress; timrar, räknare och flanker deklareras mellan VAR och END_VAR.
+Structures, names, descriptions and tags as in the source again	Strukturer, namn, beskrivningar och beteckningar åter som i källan
 Style	Stil
 Sub-segment	Undersegment
 Submit again	Skicka igen
@@ -3242,6 +3315,7 @@ Take the room out of the building; it stays where it stands	Ta ut rummet ur bygg
 Take the selection into the macro box; an update of the box replaces it	Ta in markeringen i makrorutan; en uppdatering av rutan ersätter den
 Take the selection out of the macro box; its items stay on the page	Ta ut markeringen ur makrorutan; dess objekt stannar på sidan
 Taken into the drawing: drawn faded	Överförd till ritningen: ritas blekt
+Taken out	Uttagna
 Taken over: {} mounting plates and planes, {} items changed	Övertaget: {} monteringsplåtar och monteringsplan, {} objekt ändrade
 Takes over the layers of a settings scheme, e.g. exported from another project	Tar över lagren från ett inställningsschema, t.ex. exporterat från ett annat projekt
 Takes the comments as function texts (matched by address)	Hämtar kommentarerna som funktionstexter (matchas via adress)
@@ -3329,6 +3403,7 @@ The definition was changed meanwhile: Save replaces that version	Definitionen ha
 The description and the values of the existing device stay; only missing ones are filled in.	Beskrivningen och värdena för den befintliga apparaten behålls; bara de som saknas fylls i.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Apparaten eller kopplingsdosan i gruppen som nästa apparats kabel kommer från: gruppen förgrenas där
 The devices do not fit onto the rail	Apparaterna får inte plats på skenan
+The devices of a page move along with its structure. An empty name takes the free name shown.	Apparaterna på en sida följer med dess struktur. Ett tomt namn får det lediga namn som visas.
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Simuleringens apparater med tillstånd, spänning och ström samt projektets scenarier
 The dictionary is empty: collect the texts from the project.	Ordlistan är tom: samla in texterna från projektet.
 The differences changed meanwhile	Skillnaderna har ändrats under tiden
@@ -3343,6 +3418,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Kapslingen står med sin vänstra sida mot den valdas högra sida; ledningar går mellan dem genom kabelgenomföringar
 The enclosures bayed with this one beside it, as they stand in the line-up	Skåpen som är sammanbyggda med detta bredvid det, som de står i raden
 The endpoint cannot start: {}	Slutpunkten kan inte starta: {}
+The export profile {} belongs to another export: choose another name	Exportprofilen {} hör till en annan export: välj ett annat namn
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Den yta på skåpet som plåten är parallell med: dess plats och avstånd mäts på och från den ytan
 The file could not be imported as parts.	Filen kunde inte importeras som artiklar.
 The file has settings this version does not know, they are left out: {}	Filen har inställningar som den här versionen inte känner till; de utelämnas: {}
@@ -3387,6 +3463,7 @@ The list changed since it was shown	Listan har ändrats sedan den visades
 The list changed since it was shown. Try again.	Listan har ändrats sedan den visades. Försök igen.
 The list changed since it was shown; nothing was changed.	Listan har ändrats sedan den visades; ingenting ändrades.
 The list is not complete.	Listan är inte fullständig.
+The list of the wires selected on the page shown, exported or not; they are not recorded as exported	Listan över ledningarna som är valda på den visade sidan, exporterade eller inte; de registreras inte som exporterade
 The local recovery copy is of {}: your latest changes are not in it yet	Den lokala återställningskopian är från {}: dina senaste ändringar finns inte i den ännu
 The lock was refused	Låset nekades
 The logo is fitted into this area keeping its aspect ratio	Logotypen anpassas till detta område med bibehållet bildförhållande
@@ -3438,6 +3515,7 @@ The part of the placed symbol could not be assigned.	Artikeln för den placerade
 The part picture is no longer in the symbol	Artikelbilden finns inte längre i symbolen
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Artikeldatabasen delas av alla projekt. Artiklar kopieras till ett projekt när de tilldelas en apparat.
 The parts take the project symbols their functions name along, for projects that lack them	Artiklarna tar med sig de projektsymboler som deras funktioner anger, för projekt som saknar dem
+The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	De inklistrade funktionerna behåller sina apparatbeteckningar: de hör till apparaten med samma beteckning i stället för att bli en ny
 The plane C0 of its light distribution turns with it	Planet C0 i dess ljusfördelning vrids med
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Fältets plastkåpa; utan den syns ramen, skenorna och ledningsdragningen bakom den
 The plastic covers of all panels of the field grid of this enclosure	Plastkåporna på alla fält i fältrastret i denna kapsling
@@ -3499,6 +3577,7 @@ The project's own title blocks and report schemes	Projektets egna namnrutor och 
 The properties of the open project; changing them locks the project data	Egenskaperna för det öppna projektet; att ändra dem låser projektdata
 The properties of the selection in a window beside the page	Markeringens egenskaper i ett fönster bredvid sidan
 The properties were changed on the project server meanwhile. Reload shows them; your entries are replaced.	Egenskaperna har under tiden ändrats på projektservern. Läs in igen visar dem; dina inmatningar ersätts.
+The quantity of every device as a table to edit in a spreadsheet and import again	Antalet för varje apparat som en tabell att redigera i ett kalkylprogram och importera igen
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Skenan eller monteringsfoten; dess tillbehör är krokar, klämmor och ballast
 The recalculation keeps frozen routes as long as they are still possible	Omberäkningen behåller frysta dragningar så länge de fortfarande är möjliga
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Återställningskopian från den senaste sessionen kunde inte öppnas; den behålls tills det öppna projektet ändras.
@@ -3529,6 +3608,7 @@ The service answered with an error: {}	Tjänsten svarade med ett fel: {}
 The service cannot be reached: {}	Tjänsten kan inte nås: {}
 The service is busy or the limit of the account is reached ({}): {}	Tjänsten är upptagen eller kontots gräns är nådd ({}): {}
 The service refused the key ({}): {}	Tjänsten avvisade nyckeln ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Inställningarna i det här fönstret, sparade i projektet under ett namn; Arkiv › Export och kommandoraden kör exporten med dem
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Den andel av dagsljuset som smutsen lämnar på fönstrens glas: 0,9 för fönster som putsas, 1 för rent glas
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Den andel av tyget som är öppningar: där går ljuset rakt igenom, och solen med det
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Den andel av användningstimmarna där enbart dagsljuset når den krävda belysningsstyrkan, som medelvärde över arbetsplanet
@@ -3574,14 +3654,17 @@ The wire tool routes around symbols and other wires	Ledningsverktyget drar runt 
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Ledningarna efter dess poler (1 till 2, 3 till 4, N till N') får potentialen före dem, med dess färg och tvärsnitt: ledningen efter en dvärgbrytare är fortfarande L1
 The wires get the free cores of the cable in order (left to right)	Ledningarna får kabelns lediga ledare i ordning (från vänster till höger)
 The wires of the connection take these values again	Förbindelsens ledningar får de här värdena igen
+The workshop has taken these wires out: they leave the removal list	Verkstaden har tagit ut dessa ledningar: de lämnar borttagningslistan
 The workspace file holds no workspace	Filen med arbetsytor innehåller ingen arbetsyta
 The workspace of the command line could not be opened: {}	Arbetsytan från kommandoraden kunde inte öppnas: {}
 The year of the room is calculated sky patch by sky patch	Rummets år beräknas himmelsruta för himmelsruta
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	Tomtens väderår: läst från en väderfil (EPW), sammansatt av typiska dagar för dess plats, eller borttaget igen
 Their places, sizes and busbars are set in the Buildings pane.	Deras platser, mått och skenor ställs in i fönstret Byggnader.
 Theme	Tema
+Then by…	Sedan efter…
 There are several planned devices {} in the segment: change the tag of one of them	Det finns flera planerade apparater {} i segmentet: ändra beteckningen på en av dem
 There are several segments {}: rename one of them	Det finns flera segment {}: byt namn på ett av dem
+These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Dessa aspekter stannar på sidan och dess apparater ärver dem, men sidans fullständiga namn, korsreferenser och sidnummer utelämnar dem
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Dessa alternativ kom med utan sitt konfiguratorvillkor, som målet inte har eller inte uppfyller: {}
 These parts of the project name the symbol. Without it the built-in symbol of the kind stands in:	Dessa artiklar i projektet anger symbolen. Utan den träder den inbyggda symbolen för slaget in:
 These settings are edited in their panes:	Dessa inställningar redigeras i sina paneler:
@@ -3790,6 +3873,7 @@ What it may do	Vad det får göra
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Vad dess apparater är till för (IEC 81346-2): ger dem bokstäverna i projektets schema och låter kontrollen jämföra deras beteckningar
 What should be checked or changed?	Vad ska kontrolleras eller ändras?
 What the copy holds	Vad kopian innehåller
+What the identifier was called before it was renamed for the first time	Vad beteckningen hette innan den bytte namn första gången
 What the program told since it was started: messages, warnings and errors with their time	Vad programmet har meddelat sedan starten: meddelanden, varningar och fel med sin tid
 What waited for the files of the project was not done: another project or branch is shown there now	Det som väntade på projektets filer utfördes inte: ett annat projekt eller en annan gren visas där nu
 What waited for the files of the project was not done: the window closes	Det som väntade på projektets filer utfördes inte: fönstret stängs
@@ -3809,6 +3893,7 @@ Where the roof was clicked in the 3D view	Där taket klickades i 3D-vyn
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Varifrån apparatens struktur kommer: aspekter som är lika med strukturen runt symbolen ärvs och följer med när den flyttas in i eller ut ur en strukturruta; andra aspekter är apparatens egna och står kvar.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Var ledningen börjar och slutar: en anslutningspunkt från artikeldata, en som genererats från funktionsmallen eller apparatens mitt om ingen anslutningspunkt matchar
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Om kolumnerna börjar om på varje sida eller fortsätter över projektets sidor eller sidorna i samma struktur
+Which representation types refer to each other	Vilka representationstyper som hänvisar till varandra
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Medan ett verktyg väntar på en punkt: skriv den i mm som x y från baspunkten, @dx dy eller @längd<vinkel från senaste punkten, eller !x y på sidan; fungerar som ett klick
 Who created the project on the project server and when; not the drawing author below	Vem som skapade projektet på projektservern och när; inte ritningens författare nedan
 Who deleted an object is shown once the changes are saved	Vem som tog bort ett objekt visas när ändringarna har sparats
@@ -3849,6 +3934,7 @@ Wire {} – {}  {} mm	Ledning {} – {}  {} mm
 Wires and potentials	Ledningar och potentialer
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	Ledningar mellan portarna på fluidteknik- och P&ID-symboler är slangar / rör: egna nät, numrerade med ledningsnumreringen, listade i slanglistan.
 Wires crossing without connection	Ledningar som korsar utan förbindelse
+Wires for wire machines	Ledningar för ledningsmaskiner
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Ledare måste utgå härifrån i alla fyra riktningar. Till dess kedjas förbindelsen i schemats ordning.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Ledningar i en klass får dess färg, tvärsnitt och ledningstyp om de inte är satta på ledningen eller dess förbindelsedefinitionspunkt; klassen förbinder dem aldrig.
 Wires of the connection	Förbindelsens ledare
@@ -3872,6 +3958,7 @@ Without bus system	Utan bussystem
 Without it, a report with no rows has no page. A block without groups always has one.	Utan den har en rapport utan rader ingen sida. Ett block utan grupper har alltid en.
 Without picture	Utan bild
 Without power loss data: {}	Utan data om effektförlust: {}
+Without the page on the same page	Utan sidan på samma sida
 Work area	Arbetsområde
 Work area {}	Arbetsområde {}
 Work areas	Arbetsområden
@@ -3928,6 +4015,7 @@ connection point (generated)	anslutningspunkt (genererad)
 current	aktuellt
 description	beskrivning
 device centre	apparatens mitt
+different	olika
 different: taking over replaces it	olika: överföring ersätter det
 e.g. 1.5 mm²	t.ex. 1.5 mm²
 e.g. 400 V AC	t.ex. 400 V AC
@@ -4130,9 +4218,9 @@ x {}, z {}	x {}, z {}
 {} down conductors with test joints, {} m of conductors	{} nedledare med provklämmor, {} m ledare
 {} entries in {}	{} poster i {}
 {} errors	{} fel
-{} errors, {} warnings	{} fel, {} varningar
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} fel, {} varningar, {} anmärkningar i projektdata; teknisk kontroll: {} fel, {} varningar
 {} example catalog parts refreshed	{} artiklar i exempelkatalogen uppdaterade
+{} exported wires were deleted or changed	{} exporterade ledningar har tagits bort eller ändrats
 {} favorites added	{} favoriter tillagda
 {} field wiring problems (see Check)	{} problem i fältkablaget (se Kontroll)
 {} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	{} filer i projektet har ändrats sedan det senast sparades här (en sammanslagning?) och kontrollen av projektdata hittade {} fel: verifiera projektet för att se och reparera dem
@@ -4199,6 +4287,7 @@ x {}, z {}	x {}, z {}
 {} moved	{} flyttad
 {} names were taken there and were given new ones.	{} namn var redan upptagna där och fick nya.
 {} new texts in the dictionary	{} nya texter i ordlistan
+{} new, {} changed, {} exported and unchanged	{} nya, {} ändrade, {} exporterade och oförändrade
 {} notes	{} anmärkningar
 {} objects	{} objekt
 {} objects copied to {}	{} objekt kopierade till {}
@@ -4290,6 +4379,7 @@ x {}, z {}	x {}, z {}
 {} wire pieces joined	{} ledningsdelar sammanslagna
 {} wires changed	{} ledningar ändrade
 {} wires numbered	{} ledningar numrerade
+{} wires recorded as exported	{} ledningar registrerade som exporterade
 {} wires, {} cables and {} tubes routed	{} ledningar, {} kablar och {} slangar dragna
 {} wires, {} – {} mm	{} ledningar, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} dras genom sina stödpunkter: {} mm
@@ -4318,6 +4408,7 @@ x {}, z {}	x {}, z {}
 {}: drag to move, R: turn by 90°	{}: dra för att flytta, R: vrid 90°
 {}: holding tabs	{}: hållflikar
 {}: made with a tool of another size: {}	{}: gjort med ett verktyg av annan storlek: {}
+{}: no drilling data, holes or cutouts are assumed: {}	{}: inga borrdata, hål eller urtag är antagna: {}
 {}: no program: {}	{}: inget program: {}
 {}: nothing to change	{}: inget att ändra
 {}: pin {}	{}: stift {}

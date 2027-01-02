@@ -3,10 +3,11 @@ use super::super::tests::{errors, one_named_step, snapshot};
 use openecraft_core::store::ProjectStore;
 // uses of the module
 
-/// The editor with the demo project open on its second page.
-fn app() -> (App, egui::Context) {
+/// The editor with the demo project open on its second page. Boxed: the helpers hand it on, and each copy of an
+/// `App` takes some 200 KB of the 2 MB stack a test has.
+fn app() -> (Box<App>, egui::Context) {
     let ctx = egui::Context::default();
-    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut app = Box::new(App::new(&eframe::CreationContext::_new_kittest(ctx.clone())));
     app.session = crate::session::Session::new(openecraft_core::sample::demo_project(), None);
     app.closed = false;
     app.session.analysis = openecraft_analysis::builtin_analysis(&app.session.prj);
@@ -23,7 +24,7 @@ fn sheets_of_all_pages_from_the_export_form() {
     let (mut app, ctx) = app();
     let e = app.plugins.exporter("dxf").cloned().unwrap();
     app.run_exporter(&ctx, &e, None);
-    let (e, lang, mut texts) = app.export_form.take().expect("the form of the DXF export");
+    let ExportForm { exporter: e, lang, mut texts, .. } = app.export_form.take().expect("the form of the DXF export");
     let current = app.session.prj.pages[1].name.clone();
     let field = |name: &str| e.params.iter().position(|p| p.name == name).unwrap();
     assert_eq!(texts[field("page")], current, "the form starts with the current page");
@@ -1081,7 +1082,7 @@ fn a_project_dropped_while_a_folder_is_read_opens_after_it() {
 
 /// The editor with a project folder on a file system of its own (the browser's private one,
 /// here in memory), as a folder kept in the browser is opened.
-fn app_on_own_file_system() -> (App, egui::Context, openecraft_core::fsys::Fs) {
+fn app_on_own_file_system() -> (Box<App>, egui::Context, openecraft_core::fsys::Fs) {
     let (mut app, ctx) = app();
     let fs: openecraft_core::fsys::Fs = openecraft_core::fsys::MemoryFs::shared();
     let manifest = std::path::PathBuf::from("/openecraft/projects/plant-1/plant.oecproj");
@@ -1202,7 +1203,7 @@ fn the_export_form_gives_the_revision_marking_chosen_in_it() {
     let (mut app, ctx) = app();
     let e = app.plugins.exporter("pdf").cloned().unwrap();
     app.run_exporter(&ctx, &e, None);
-    let (e, lang, mut texts) = app.export_form.take().expect("the form of the PDF export");
+    let ExportForm { exporter: e, lang, mut texts, .. } = app.export_form.take().expect("the form of the PDF export");
     let field = |name: &str| e.params.iter().position(|p| p.name == name).unwrap();
     let (_, args) = app.export_form_args(&e, lang.as_deref(), &texts).unwrap();
     assert!(!args.contains_key("style") && !args.contains_key("since"), "as in the project: {args:?}");
@@ -1293,7 +1294,7 @@ fn a_project_file_still_opens_as_a_project() {
     for name in ["plant.oec", "plant.oecz", "Plant.oecproj", "plant.epj", "plant.epr", "notes.txt"] {
         assert!(!app.imports_into(name), "{name}");
     }
-    assert!(app.imports_into("devices.CSV") && app.imports_into("panel.FCStd"));
+    assert!(app.imports_into("devices.CSV") && app.imports_into("panel.FCStd") && app.imports_into("words.xlsx"));
     // A project dropped with a device list opens; the device list is not shown.
     let project = dir.join("dropped.oec");
     let mut prj = Project::new_default();
@@ -1350,6 +1351,17 @@ fn a_filled_list_of_missing_words_opens_the_preview_with_its_own_import() {
     app.io.open_path(file.to_str().unwrap(), Purpose::MissingWords).unwrap();
     app.poll_loaded(&ctx);
     assert_eq!(app.import_preview.merger_name(), Some("missing_words"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn an_edited_bill_of_materials_opens_the_preview_with_its_own_import() {
+    let (dir, file) = device_list_file("bill");
+    let (mut app, ctx) = app();
+    std::fs::write(&file, "id;part_number;quantity\n").unwrap();
+    app.io.open_path(file.to_str().unwrap(), Purpose::BillQuantities).unwrap();
+    app.poll_loaded(&ctx);
+    assert_eq!(app.import_preview.merger_name(), Some("bill_quantities"));
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -1454,7 +1466,7 @@ fn late() -> openecraft_jobs::Runner {
 }
 
 /// The app with a project folder on the disk, saved beside the window.
-fn app_with_folder(name: &str) -> (App, egui::Context, std::path::PathBuf, std::path::PathBuf) {
+fn app_with_folder(name: &str) -> (Box<App>, egui::Context, std::path::PathBuf, std::path::PathBuf) {
     let dir = std::env::temp_dir().join(format!("openecraft-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let file = dir.join("plant").join("plant.oecproj");
@@ -1713,7 +1725,7 @@ fn a_project_in_a_file_is_saved_beside_the_window() {
 }
 
 /// A split project in `dir`, saved beside the window, and a function that changes a page of it as another program does.
-fn split_project(name: &str) -> (App, egui::Context, std::path::PathBuf, std::path::PathBuf) {
+fn split_project(name: &str) -> (Box<App>, egui::Context, std::path::PathBuf, std::path::PathBuf) {
     let (mut app, ctx, dir, _) = app_with_folder(name);
     let file = dir.join("split").join("plant.oecp");
     std::fs::create_dir_all(file.parent().unwrap()).unwrap();
@@ -2209,7 +2221,7 @@ fn storing_the_state_of_the_app_waits_for_no_fold() {
     app.session.suspend();
     assert!(app.session.is_folding());
     let mut kept = Kept(Default::default());
-    eframe::App::save(&mut app, &mut kept);
+    eframe::App::save(&mut *app, &mut kept);
     assert!(app.session.is_folding() && app.session.dirty(), "the fold goes on");
     let shell: ShellState = stored::get(&kept, UI_KEY).unwrap();
     assert!(!shell.dirty, "the journal has the edit");
@@ -2533,7 +2545,7 @@ fn the_variants_of_a_window_macro_are_one_macro_of_the_library() {
 }
 
 /// An editor with the project file `file` open, as its dialog opens it.
-fn editor_on(file: &std::path::Path) -> (App, egui::Context) {
+fn editor_on(file: &std::path::Path) -> (Box<App>, egui::Context) {
     let (mut app, ctx) = app();
     let (name, bytes) = (file.display().to_string(), std::fs::read(file).unwrap());
     let opened = io::open_project(&name, &bytes);
@@ -2560,7 +2572,7 @@ fn a_file_changed_between_two_runs_of_the_editor_is_asked_about() {
     rename_project(&mut app, "First run");
     app.save(&ctx, false);
     let mut kept = crate::app::tests::Memory::default();
-    eframe::App::save(&mut app, &mut kept);
+    eframe::App::save(&mut *app, &mut kept);
     // The copy of the project, which the editor keeps in a store of its own.
     eframe::Storage::set_string(&mut kept, "project_packed", openecraft_core::archive::pack(&app.session.prj));
     let mut theirs = openecraft_core::sample::demo_project();

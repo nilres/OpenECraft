@@ -66,7 +66,7 @@ determinó lo determina de nuevo.
 **Reglas para el orden de cableado**: *Orden de cableado de las redes* en *Conexiones › Cruces de cables…* (`wiring_rules`) dice cómo se cablea una red sin
 destinos dibujados. Cuenta la primera regla para el tipo y el nombre de su potencial: *Uno tras otro* con los hilos más cortos, *Todos desde el primero* o
 *Como está dibujada*, que deja la red como está, por ejemplo un circuito de seguridad cuyo orden forma parte del diseño. *Primer aparato* nombra el aparato
-del que parte, como la barra de la tierra de protección `-XPE*`; *Por armario* mantiene juntos los aparatos de un armario, para que salgan pocos hilos de
+del que parte, como la barra de la tierra de protección `-XPE*` (con o sin su estructura); *Por armario* mantiene juntos los aparatos de un armario, para que salgan pocos hilos de
 él. *Según las reglas* en *Orden de cableado* las aplica a una red, `order_wiring` a todas. La comprobación *Orden de cableado de las redes* notifica una red
 cuyo orden no se puede determinar, por ejemplo porque un aparato no está colocado. Un orden una vez determinado se mantiene cuando se mueven aparatos, hasta
 que se determina de nuevo; en una página liberada no cambia.
@@ -175,6 +175,11 @@ un cable (`3x120+70`, `0x1.5`) se rechaza con el motivo. `add_cable` y `set_cabl
 orden de los conductores, sin el conductor de protección. Escribir los conductores como `2x2x0.5` también lo hace, igual que un
 artículo de cable cuyos datos los nombran (`Core pairs: 1 1 2 2`). La propiedad *Pares de conductores* del cable admite cualquier otra
 división. Cada conductor muestra su par en el navegador, y la comprobación `cable_cores` notifica un par de un solo conductor.
+
+*Longitud adicional de los cables de campo* en las propiedades de un aparato se suma a cada cable de campo que termina en él, una vez por
+extremo, p. ej. para el recorrido dentro de una máquina desde el último nodo hasta el motor. Se añade a la reserva y a la longitud dentro del armario
+que las reglas del *Cableado de campo* dan a cada cable; después se redondea la longitud de corte. `field_plan` muestra ambos
+extremos como `extra_m`. Una longitud negativa se señala y no se suma. Los cables tendidos en 3D dentro de un armario no la leen.
 
 **Reasignar conductores** en el menú contextual de un cable del navegador de cables pone sus
 conexiones en conductores que sirven: un conductor de protección en un conductor de protección, una
@@ -433,6 +438,13 @@ indica), `add_corner` (los brazos, de los hilos que hay allí, p. ej. `down left
 hilos hacia los puntos de conexión enfrentados, `update_connection_symbol`,
 `list_connection_symbols` (tipo, encaminamiento, vínculos y los hilos de cada uno).
 `autoconnect` admite también los identificadores de símbolos de conexión.
+
+## Cortar una sección
+
+*Inicio › Cortar sección* corta la selección conservando sus conexiones: cada hilo que sale de la sección termina en un
+punto de interrupción con el siguiente número libre, y la sección se lleva un punto del mismo número en un hilo corto. Pegada en
+otra página está conectada como antes, y cada punto remite a su contraparte. El comando `move_circuit_section` hace ambas cosas en
+un paso, con un `prefix` para los números.
 
 ## Origen y destino
 
