@@ -630,6 +630,34 @@ device by its tag:
  { "name": "Supply", "by": "device", "device": "-T1", "extent": "wire", "scheme": "Potential", "sub": { "scope": "potential" } }]
 ```
 
+**Formats of wire numbers**: *Format (expression)* writes the number in the format language, in the wire numbering, in a
+scheme and in a group. Choosing it turns a format with placeholders into its expression; formats with placeholders
+number as before.
+
+```json
+{ "scheme": "expression", "format": "page & \".\" & column & row & \".\" & pad(n, 2)", "reset": "function" }
+```
+
+| Name | What it gives |
+| --- | --- |
+| `n` | the counter: `n`, `pad(n, 3, "_")`, `alpha(n)` (A to Z, then AA) or `alpha(n, "AKS")` (A, K, S, then AA) |
+| `page`, `column`, `row` | where the connection starts; `page.` with a property of the page (`page.description`) |
+| `source`, `target` | its first and its last connection point: `source.tag`, `source.pin`, `source.page`, `source.column`, `source.row`, `target.page.description` or a property of the function (`target.signal`) |
+| `object` | the device or the PLC connection point its group numbers by, else the source |
+| `connection` | `color`, `cross_section`, `wire_type`, `part`, `class`, `layer`, `cable`, `core`, `group` |
+| `potential` | `name`, `kind`, `voltage`, `frequency`, `color`, `cross_section`, `wire_type`, `part`, `description` |
+
+The functions of the language set digits and filler (`pad(page, 3)`), leave out a value (`hide_if(row, row = "A")`) and
+join values without the empty ones (`join("/", page, potential)`). A format with a name or a property that does not exist
+is refused with the reason.
+
+The counter has options, in the settings and in each group: the *Counting order* column by column, row by row or device
+by device (by the tag of the source); *Counter starts again for* every function, location, structure designation or
+page, where a number may come again in another range only; *Numbers kept per page*, so that with 100 the first page with
+connections counts from 1, the next one from 101; and *Leave out the first counter*, which gives `24V`, `24V.2`, `24V.3`.
+An option that does not go with the numbers is refused with the reason. `set_wire_numbering` takes them as `order`,
+`reset`, `reserve` and `skip_first`, in `groups` too.
+
 The device numbering takes all devices, those on the current page, the devices selected on the page or
 those of a structure with everything below it (`=A1` also takes the devices of `=A1.P2`). *Only tags with
 a question mark* numbers the devices to be numbered later (`-K1?`) and leaves all others. *One counter for
@@ -656,6 +684,16 @@ numbering…* starts from the same format and brings the tags in line with their
 again. Numbers once given are not given again unless *Fill the gaps of deleted devices*
 is chosen; every tag given automatically is marked in the history. Commands:
 `device_tags`, `next_device_tag`.
+
+The counter can be filled with another character than `0` (`pad(n, 3, "_")`) or count in letters (`alpha(n)`:
+A to Z, then AA), behind the identifying letters and a separator. A format is refused with the reason when it breaks
+a rule: it needs the identifying letters, has the counter at most once and no digits right after it, and holds no
+signs of the structure and no bracket without its counterpart. The identifying letters are those of the letter codes
+chosen for the project. *Keep the number before the identifying letters* lets `-1CR7` become `-1CR1` when devices are
+numbered again and a copy of it `-1CR8`; *Keep the letters behind the number* lets `-K7a` and `-K7b` become `-K1a` and
+`-K1b`. *Sign before the name, per identifying letter* changes what the pages show in place of `-` (`W1` for cables);
+the project, the navigators and the lists keep the `-`. Commands: `device_tags` with `keep_prefix`, `keep_letters`
+and `signs`.
 
 *When a symbol is placed* chooses between a number, a tag to be numbered later (`-K1?`, no number is used
 up) and no tag. Without a tag a device and its contacts stay unnamed; terminals, splices, plugs, PLC cards, device

@@ -136,6 +136,7 @@ Coil voltage	Napětí cívky
 Collision class	Třída kolize
 Colour	Barva
 Column	Sloupec
+Column by column	Sloupec po sloupci
 Column numbering	Číslování sloupců
 Columns	Sloupce
 Comment	Komentář
@@ -172,6 +173,7 @@ Control	Řízení
 Control voltage	Řídicí napětí
 Controller	Řídicí systém
 Cooling	Chlazení
+Copies keep it too. A format that writes a number before the letters itself replaces it.	Kopie si ho ponechají také. Formát, který sám zapisuje číslo před písmena, ho nahradí.
 Copper	Měď
 Copper bars	Měděné přípojnice
 Copy	Kopírovat
@@ -182,7 +184,9 @@ Corner radius	Poloměr rohu
 Correction of the time estimate	Korekce odhadu času
 Cost of running closer than the segregation distance	Cena za vedení blíže, než je vzdálenost oddělení
 Count	Počet
+Counter starts again for	Čítač začíná znovu pro
 Counterpart	Protikus
+Counting order	Pořadí počítání
 Cover sheet	Titulní list
 Created by	Vytvořil
 Cross reference text	Text křížového odkazu
@@ -226,6 +230,7 @@ Device	Přístroj
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Zařízení (FV generátor), ke kterému moduly patří; jeho díly je pak počítají v kusovníku
 Device box	Box zařízení
 Device boxes	Boxy zařízení
+Device by device	Přístroj po přístroji
 Device connection point	Připojovací bod zařízení
 Device description	Popis zařízení
 Device tag	Označení přístroje
@@ -283,8 +288,11 @@ Equipotential bonding	Ochranné pospojování
 Error	Chyba
 Errors	Chyby
 Escape route	Úniková cesta
+Every function (=)	Každá funkce (=)
+Every location (+)	Každé umístění (+)
 Every page	Každá stránka
 Every potential	Každý potenciál
+Every structure designation	Každé označení struktury
 Every wire	Každý vodič
 Export	Export
 Export as CSV…	Exportovat jako CSV…
@@ -322,6 +330,7 @@ Fluid device groups	Skupiny tekutinových přístrojů
 Fluid netlist	Seznam sítí tekutin
 Fluid power	Tekutinová technika
 Format	Formát
+Format (expression)	Formát (výraz)
 Format (placeholders)	Formát (zástupné symboly)
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Formát projektu, který říká, zda blok platí, např. project.name = \"Line 1\"; blok, který neplatí, nemá stránky; prázdné: platí
 Forms and frames	Formuláře a rámečky
@@ -375,6 +384,7 @@ How the programs are named, without extension, with the placeholders {project}, 
 IT system	Soustava IT
 Identifier	Identifikátor
 Identifying letter	Kódové písmeno
+If the format ends with a counter of digits. -K1a and -K1b stay together.	Pokud formát končí číselným čítačem. -K1a a -K1b zůstanou spolu.
 Illuminance of the ceiling	Osvětlenost stropu
 Illuminance of the walls	Osvětlenost stěn
 Image	Obrázek
@@ -418,6 +428,8 @@ Its MPP tracker (input), from 1	Jeho MPP tracker (vstup), od 1
 Job	Zakázka
 Join the Discord server	Připojit se k serveru Discord
 Jumper	Propojka
+Keep the letters behind the number (-K3a)	Ponechat písmena za číslem (-K3a)
+Keep the number before the identifying letters (-1CR2)	Ponechat číslo před identifikačními písmeny (-1CR2)
 Keep the tags	Ponechat označení
 Key	Klíč
 Key of the setting, e.g. project.warn_moved or warn_moved	Klíč nastavení, např. project.warn_moved nebo warn_moved
@@ -438,6 +450,7 @@ Last changed by	Naposledy změnil
 Layer	Vrstva
 Layers	Vrstvy
 Leave out checkpoints, release projects and wiring marks	Vynechat kontrolní body, projekty uvolnění a značky zapojení
+Leave out the first counter	Vynechat první čítač
 Leave the device without a tag	Ponechat přístroj bez označení
 Left	Vlevo
 Left side	Levá strana
@@ -653,6 +666,8 @@ Number the device	Očíslovat přístroj
 Number the sections 1, 2, 3 … on every level first	Nejprve očíslovat oddíly 1, 2, 3 … na každé úrovni
 Numbering schemes of the revision index	Schémata číslování indexu revize
 Numbering schemes of wires and devices	Schémata číslování vodičů a přístrojů
+Numbers kept for each page with connections, where the next page starts after them (0: none)	Čísla rezervovaná pro každou stranu se spojeními; další strana začíná za nimi (0: žádná)
+Numbers kept per page	Rezervovaná čísla na stranu
 Numbers the slots of the cards of a rack in the order of its table	Očísluje pozice karet v racku v pořadí jeho tabulky
 OK	OK
 Object	Objekt
@@ -681,6 +696,7 @@ Operations	Operace
 Option	Volba
 Option {}: {} is not one of its choices	Volba {}: {} není jednou z jejích možností
 Order number	Objednací číslo
+Order the connections are counted in: columns or rows (page after page) or devices (device by device, by the tag of the source)	Pořadí počítání spojení: columns nebo rows (sloupce nebo řádky, strana po straně) nebo devices (přístroj po přístroji, podle označení zdroje)
 Orientation	Orientace
 Origin	Původ
 Other	Ostatní
@@ -911,6 +927,7 @@ Round	Kruhový
 Route	Vést
 Routing	Vedení
 Routing rules	Pravidla vedení
+Row by row	Řádek po řádku
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Po řádcích (zleva doprava, pak dolů) místo po sloupcích (shora dolů, pak doprava)
 Rows	Řady
 Rows of modules (east-west: rows of pairs)	Řady modulů (východ-západ: řady dvojic)
@@ -956,6 +973,7 @@ Show the logos of the catalogs	Zobrazit loga katalogů
 Show the page that was open last in the reopened project	Ve znovu otevřeném projektu zobrazit naposledy otevřenou stránku
 Show the row after the column	Zobrazit řádek za sloupcem
 Side	Strana
+Sign before the name, per identifying letter	Znak před názvem podle identifikačního písmene
 Sign in	Přihlásit se
 Sign in with Cloudflare Access	Přihlásit přes Cloudflare Access
 Sign in with Cloudflare Access in the web browser…	Přihlášení přes Cloudflare Access ve webovém prohlížeči…
@@ -1059,6 +1077,7 @@ The copies get the next number after the highest one of their structure or secti
 The doors shown closed (otherwise they are left out and the inside shows)	Dveře zobrazené zavřené (jinak jsou vynechány a je vidět vnitřek)
 The drawing has more than {} objects	Výkres má více než {} objektů
 The export profile {} is no scheme of a table	Profil exportu {} není schématem tabulky
+The first number with a text has no counter: 24V, 24V.2, 24V.3	První číslo s určitým textem nemá čítač: 24V, 24V.2, 24V.3
 The first {} of {} rows	Prvních {} z {} řádků
 The freestanding PV array {} stands outside the plot boundary	Pozemní FV pole {} stojí mimo hranice pozemku
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Oslnění se hodnotí na předpokládaných místech k sezení: v mřížce, vsedě, s pohledem podél obou os místnosti

@@ -130,3 +130,60 @@ fn the_device_of_a_group_holds_in_its_project_only_and_goes_along_with_a_new_id(
     let scheme = prj.designation_schemes[0].wires.clone().unwrap();
     assert!(prj.wire_numbering.without_device(&prj).is_empty() && scheme.without_device(&prj).is_empty());
 }
+
+/// The options of the counter (F25.6) are written only when they are set, in the settings and in a group.
+#[test]
+fn the_options_of_a_counter_are_written_beside_the_settings() {
+    let counter = CounterOptions { order: CountOrder::Rows, reset: ResetRange::Function, reserve: 100, skip_first: true };
+    let group = NumberGroup { scheme: NumberScheme::Expression, format: "page & \".\" & n".into(), counter, ..Default::default() };
+    let all = WireNumbering { scheme: group.scheme, format: group.format.clone(), counter, ..grouped(group) };
+    let value = serde_json::to_value(&all).unwrap();
+    for of in [&value, &value["groups"][0]] {
+        assert_eq!(serde_json::json!([of["order"], of["reset"], of["reserve"], of["skip_first"]]), serde_json::json!(["rows", "function", 100, true]));
+    }
+    assert_eq!(serde_json::from_value::<WireNumbering>(value).unwrap(), all);
+    assert_eq!(all.check(), Ok(()));
+    assert_eq!(all.rest().counter, counter);
+    assert_eq!(serde_json::to_value(CountOrder::ALL).unwrap(), serde_json::json!(CountOrder::ALL.map(CountOrder::key)));
+    assert_eq!(serde_json::to_value(ResetRange::ALL).unwrap(), serde_json::json!(ResetRange::ALL.map(ResetRange::key)));
+}
+
+#[test]
+fn options_that_do_not_go_with_the_numbers_are_refused() {
+    let refused = |scheme: NumberScheme, format: &str, counter: CounterOptions| NumberGroup { scheme, format: format.into(), counter, ..Default::default() }.check_counter().is_err();
+    let default = CounterOptions::default();
+    let (rows, page) = (CounterOptions { order: CountOrder::Rows, ..default }, CounterOptions { reset: ResetRange::Page, ..default });
+    let skip = CounterOptions { skip_first: true, ..default };
+    for scheme in NumberScheme::ALL {
+        assert!(!refused(scheme, "", default));
+        assert_eq!(refused(scheme, "", rows), scheme == NumberScheme::PageColumn);
+        assert!(refused(scheme, "", skip), "nothing besides the counter");
+    }
+    assert!(refused(NumberScheme::Format, "{potential}", rows) && !refused(NumberScheme::Format, "{potential}{n}", rows));
+    assert!(refused(NumberScheme::Expression, "potential", rows) && !refused(NumberScheme::Expression, "potential & n", rows));
+    assert!(refused(NumberScheme::Expression, "{page}.{n}", default));
+    assert!(!refused(NumberScheme::Expression, "page & \".\" & n", skip));
+    assert!(refused(NumberScheme::Expression, "\"W\" & n", skip) && refused(NumberScheme::Format, "{page}.{n}", skip));
+    let reserve = CounterOptions { reserve: 10, ..default };
+    assert!(!refused(NumberScheme::Sequential, "", reserve) && !refused(NumberScheme::Sequential, "", CounterOptions { reset: ResetRange::Function, ..reserve }));
+    assert!(refused(NumberScheme::Sequential, "", CounterOptions { reserve: 10, ..page }));
+    assert!(refused(NumberScheme::Sequential, "", CounterOptions { order: CountOrder::Devices, ..reserve }));
+    // The reason names the group.
+    let group = NumberGroup { name: "Cards".into(), scheme: NumberScheme::PageColumn, counter: rows, ..Default::default() };
+    assert!(grouped(group).check().unwrap_err().starts_with("Cards: "));
+}
+
+#[test]
+fn another_scheme_takes_the_format_and_the_options_it_can_have() {
+    let counter = CounterOptions { order: CountOrder::Rows, ..Default::default() };
+    let mut s = WireNumbering { scheme: NumberScheme::Format, format: "{page}.{n}".into(), counter, ..Default::default() };
+    s.set_scheme(NumberScheme::Expression);
+    assert_eq!((s.format.as_str(), s.counter), ("page & \".\" & n", counter));
+    s.set_scheme(NumberScheme::Expression);
+    assert_eq!(s.format, "page & \".\" & n", "the same scheme changes nothing");
+    s.counter.skip_first = true;
+    s.set_scheme(NumberScheme::Format);
+    assert_eq!((s.format.as_str(), s.counter), ("", counter));
+    s.set_scheme(NumberScheme::PageColumn);
+    assert_eq!((s.counter, s.check()), (CounterOptions::default(), Ok(())));
+}

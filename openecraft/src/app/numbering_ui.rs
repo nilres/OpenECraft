@@ -126,6 +126,7 @@ impl App {
             ui.add_enabled(!st.devices.only_open, egui::Checkbox::new(&mut st.devices.skip_terminals, tr("Terminal strips, plugs and PLC cards keep their tags")));
             ui.label(RichText::new(tr("Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &")).weak());
             ui.label(RichText::new(tr("pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.")).weak());
+            ui.label(RichText::new(tr(COUNTER_HINT)).weak());
             ui.separator();
             device_plan(ui, &plan, &mut st.devices);
             ui.horizontal(|ui| {
@@ -200,7 +201,7 @@ impl App {
     pub(super) fn device_tags_body(&mut self, ui: &mut egui::Ui) {
         let ctx = &ui.ctx().clone();
         self.designation_schemes_row(ui, openecraft_panes::app::designation_schemes_ui::Part::Devices);
-        let mut t = TagsDraft::follow(self.numbering_ui.tags.take(), &self.session.prj.device_tags);
+        let mut t = TagsDraft::follow(self.numbering_ui.tags.take().map(|t| *t), &self.session.prj.device_tags);
         let example = |ui: &mut egui::Ui, format: &str| match tag_example(format) {
             Ok(tag) => ui.label(RichText::new(tr_fmt!("e.g. {}", tag)).weak()),
             Err(e) => ui.colored_label(ui.visuals().error_fg_color, e),
@@ -272,6 +273,7 @@ impl App {
                     ui.end_row();
                 });
                 ui.label(RichText::new(tr("Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.")).weak());
+                ui.label(RichText::new(tr(COUNTER_HINT)).weak());
             });
         });
         openecraft_ui::ui_kit::card(ui, |ui| {
@@ -288,6 +290,7 @@ impl App {
             ui.radio_value(&mut t.draft.reuse, Reuse::FillGaps, tr("Fill the gaps of deleted devices"));
             ui.label(RichText::new(tr("Moving a device never changes its tag: Device numbering brings the tags in line with their places again.")).weak());
         });
+        tag_rules(ui, &mut t.draft);
         match t.draft.check() {
             Err(e) => {
                 ui.colored_label(ui.visuals().error_fg_color, e);
@@ -298,7 +301,7 @@ impl App {
             },
             Ok(()) => {}
         }
-        self.numbering_ui.tags = Some(t);
+        self.numbering_ui.tags = Some(Box::new(t));
     }
 }
 

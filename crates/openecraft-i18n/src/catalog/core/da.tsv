@@ -1,4 +1,5 @@
 # English<TAB>Dansk – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+'{}' cannot be the sign of {}: at most two characters, no letters, digits, blanks or signs of the structure	'{}' kan ikke være tegnet for {}: højst to tegn, ingen bogstaver, cifre, mellemrum eller tegn for strukturen
 (any)	(vilkårlig)
 (missing main function)	(hovedfunktion mangler)
 (no part)	(ingen artikel)
@@ -35,6 +36,7 @@ A checkpoint needs a name	Et kontrolpunkt skal have et navn
 A column of a view has only a header, a format and a width	En kolonne i en visning har kun en overskrift, et format og en bredde
 A corner of the region is no finite number	Et hjørne i området er ikke et endeligt tal
 A corner of the region lies more than {} mm from the origin	Et hjørne af området ligger mere end {} mm fra origo
+A counter in letters comes after the identifying letters, with a separator between it and other letters	En tæller i bogstaver kommer efter kendingsbogstaverne, med et skilletegn mellem den og andre bogstaver
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	En dagslysfaktor ligger mellem 0 og 100 %; 0 bruger den for anvendelsen
 A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	En enhed eller et kabel har en betegnelse med spørgsmålstegn, eller en enhed har ingen betegnelse: Den blev placeret eller indsat til senere nummerering, og ingen rapport medtager en enhed uden betegnelse. Afhjælpning: Kør nummereringen af enheder eller kabler for dem, eller angiv en betegnelse manuelt.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Et apparat eller tilbehør er skruet på en plade, men dets artikel angiver ingen monteringshuller, eller et apparat sidder i døren, og dets artikel angiver ingen udskæring. Boremønsteret og maskinernes programmer antager så to huller i modsatte hjørner eller en udskæring efter dets omrids (Ø 22.5 mm for betjenings- og signalapparater), som måske ikke passer. Løsning: indtast artiklens monteringshuller eller udskæring fra producentens tegning, eller slå Bearbejdning fra for elementet, og lav dem i hånden.
@@ -1552,6 +1554,7 @@ Number of undo steps	Antal fortryd-trin
 Numbering schemes of terminals and pins	Nummereringsskemaer for klemmer og ben
 Numbering schemes of the library items	Nummereringsskemaer for bibliotekselementerne
 Numbers (1, 2, 3)	Tal (1, 2, 3)
+Numbers are kept for each page only while the counter runs on from page to page: not when it starts again on every page or counts device by device	Numre reserveres kun pr. side, når tælleren løber videre fra side til side: ikke når den begynder forfra på hver side eller tæller enhed for enhed
 OK, Not OK or Not applicable	OK, Ikke OK eller Ikke relevant
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekter kopieres kun til en diagram-, oversigts- eller grafikside; side {} er ingen af dem
 Observer {}	Observatør {}
@@ -2484,6 +2487,7 @@ The cabinet line-up in its room: L-shaped floor plan, inner wall, door and windo
 The cable of {} needs at least {} cores	Kablet til {} skal have mindst {} ledere
 The cell holds a formula without a value: {}	Cellen indeholder en formel uden værdi: {}
 The change would change what {} stands for in another element	Ændringen ville ændre, hvad {} står for i et andet element
+The characters of a counter are two or more different letters from A to Z, not '{}'	Tegnene i en tæller er to eller flere forskellige bogstaver fra A til Z, ikke '{}'
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Det valgte kontrolskema findes ikke længere i nogen standard i projektet og gælder ikke: vælg et andet, eller gendan dets fil
 The codes set class by class for this project; a project template passes them on	Koderne angivet klasse for klasse for dette projekt; en projektskabelon giver dem videre
 The comment does not end	Kommentaren afsluttes ikke
@@ -2500,7 +2504,9 @@ The coordinates of the reference point must be numbers	Referencepunktets koordin
 The coordinates of the reference point {} are not valid	Referencepunktets {} koordinater er ugyldige
 The corner radius is at most half the short side: {} mm	Hjørneradius er højst halvdelen af den korte side: {} mm
 The corners of the plot boundary must be numbers	Grundgrænsens hjørner skal være tal
+The counter cannot be filled with '{}'	Tælleren kan ikke udfyldes med '{}'
 The counter has at most 9 digits	Tælleren har højst 9 cifre
+The counter n comes last, or a separator follows it: digits right after it would read as part of the number	Tælleren n kommer sidst, eller et skilletegn følger den: cifre lige efter ville læses som en del af nummeret
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Grundens dagslys er sat til et tidspunkt, og dens referencepunkt har ingen breddegrad og længdegrad: solen kan ikke placeres
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demoprojektet: PLC-ind- og udgange, tavlelayout med skinner, kabelkanaler og dørkomponenter, dørkabelbundt og motorkabel.
 The device pages have the property {} twice	Apparaternes sider har egenskaben {} to gange
@@ -2527,6 +2533,7 @@ The file of the machine is too large	Maskinens fil er for stor
 The file of the machine lacks the setting {}	Maskinens fil mangler indstillingen {}
 The file {} is outside the folder that may be used	Filen {} ligger uden for den mappe, der må bruges
 The first column must be Key	Den første kolonne skal være Key
+The first counter can only be left out of a format in the format language that has more than its counter	Den første tæller kan kun udelades i et format i formatsproget, der har mere end sin tæller
 The first value of a variable has to be a constant	En variabels startværdi skal være en konstant
 The folder {} already holds the project {}: a split project needs a folder of its own	Mappen {} indeholder allerede projektet {}: et opdelt projekt skal have sin egen mappe
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Mappen {} indeholder filer, der ikke hører til noget projekt ({}): et opdelt projekt skal have sin egen mappe
@@ -2534,6 +2541,7 @@ The folder {} holds the files of a Save as that did not finish: empty it or choo
 The form of the report {} comes from standard {}, further down the list than {}	Formularen til rapporten {} kommer fra standarden {}, længere nede i listen end {}
 The form of the report {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Formularen til rapporten {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The format ended with an error	Formatet endte med en fejl
+The format has a bracket without its counterpart	Formatet har en parentes uden modstykke
 The formula ends too early	Formlen slutter for tidligt
 The frame takes 0 to less than 1 of a window	Rammen optager 0 til mindre end 1 af et vindue
 The function definition needs a key and a name	Funktionsdefinitionen skal have en nøgle og et navn
@@ -2595,6 +2603,7 @@ The numbering scheme {} comes from the standard {}: to change the project's own,
 The operation journal cannot be written ({}): {}	Operationsjournalen kan ikke skrives ({}): {}
 The operation journal stopped: its lines are not written	Operationsjournalen er stoppet: dens linjer skrives ikke
 The option needs a name	Optionen skal have et navn
+The options of the counter do not apply here: the numbers count per page and column, or their format has no counter	Tællerens indstillinger gælder ikke her: numrene tæller pr. side og kolonne, eller deres format har ingen tæller
 The outer walls of a room are 0 to 2000 mm thick	Et rums ydervægge er 0 til 2000 mm tykke
 The outline encloses no area	Omridset omslutter intet areal
 The outline of region {} on page {} crosses itself	Omridset af området {} på side {} krydser sig selv

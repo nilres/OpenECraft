@@ -1,4 +1,5 @@
 # English<TAB>Română – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+'{}' cannot be the sign of {}: at most two characters, no letters, digits, blanks or signs of the structure	'{}' nu poate fi semnul pentru {}: cel mult două caractere, fără litere, cifre, spații sau semne ale structurii
 (any)	(oricare)
 (missing main function)	(lipsește funcția principală)
 (no part)	(fără articol)
@@ -35,6 +36,7 @@ A checkpoint needs a name	Un punct de control are nevoie de un nume
 A column of a view has only a header, a format and a width	O coloană a unei vizualizări are doar un antet, un format și o lățime
 A corner of the region is no finite number	Un colț al regiunii nu este un număr finit
 A corner of the region lies more than {} mm from the origin	Un colț al regiunii se află la mai mult de {} mm de origine
+A counter in letters comes after the identifying letters, with a separator between it and other letters	Un contor în litere vine după literele de identificare, cu un separator între el și alte litere
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Un factor de lumină naturală se află între 0 și 100 %; 0 preia pe cel al utilizării
 A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	Un dispozitiv sau un cablu are un identificator cu semn de întrebare ori un dispozitiv nu are identificator: a fost plasat sau lipit pentru numerotare ulterioară, iar niciun raport nu listează un dispozitiv fără identificator. Remediu: executați pentru acestea numerotarea dispozitivelor sau numerotarea cablurilor ori atribuiți manual un identificator.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Un aparat sau accesoriu este înșurubat pe o tablă, dar articolul lui nu indică găuri de fixare, sau un aparat este în ușă și articolul lui nu indică un decupaj. Șablonul de găurire și programele mașinilor presupun atunci două găuri în colțuri opuse sau un decupaj după contur (Ø 22.5 mm pentru aparatele de comandă și semnalizare), care poate să nu se potrivească. Remediu: introduceți găurile de fixare sau decupajul articolului din desenul producătorului sau dezactivați Prelucrare pentru element și faceți-le manual.
@@ -1547,6 +1549,7 @@ Number of undo steps	Numărul de pași de anulare
 Numbering schemes of terminals and pins	Scheme de numerotare ale bornelor și pinilor
 Numbering schemes of the library items	Schemele de numerotare ale elementelor de bibliotecă
 Numbers (1, 2, 3)	Numere (1, 2, 3)
+Numbers are kept for each page only while the counter runs on from page to page: not when it starts again on every page or counts device by device	Numerele se rezervă pe pagină numai cât timp contorul continuă de la o pagină la alta: nu când reîncepe pe fiecare pagină sau numără dispozitiv cu dispozitiv
 OK, Not OK or Not applicable	OK, Neconform sau Nu se aplică
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Obiectele se copiază doar pe o pagină de schemă, de prezentare generală sau grafică; pagina {} nu este niciuna dintre acestea
 Observer {}	Observator {}
@@ -2478,6 +2481,7 @@ The cabinet line-up in its room: L-shaped floor plan, inner wall, door and windo
 The cable of {} needs at least {} cores	Cablul lui {} are nevoie de cel puțin {} fire
 The cell holds a formula without a value: {}	Celula conține o formulă fără valoare: {}
 The change would change what {} stands for in another element	Modificarea ar schimba ce reprezintă {} în alt element
+The characters of a counter are two or more different letters from A to Z, not '{}'	Caracterele unui contor sunt două sau mai multe litere diferite de la A la Z, nu '{}'
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Schema de verificare aleasă nu mai există în niciun standard al proiectului și nu se aplică: alegeți alta sau restaurați fișierul ei
 The codes set class by class for this project; a project template passes them on	Codurile stabilite clasă cu clasă pentru acest proiect; un șablon de proiect le transmite mai departe
 The comment does not end	Comentariul nu se încheie
@@ -2494,7 +2498,9 @@ The coordinates of the reference point must be numbers	Coordonatele punctului de
 The coordinates of the reference point {} are not valid	Coordonatele punctului de referință {} nu sunt valide
 The corner radius is at most half the short side: {} mm	Raza de colț este cel mult jumătate din latura scurtă: {} mm
 The corners of the plot boundary must be numbers	Colțurile limitei terenului trebuie să fie numere
+The counter cannot be filled with '{}'	Contorul nu poate fi completat cu '{}'
 The counter has at most 9 digits	Contorul are cel mult 9 cifre
+The counter n comes last, or a separator follows it: digits right after it would read as part of the number	Contorul n vine ultimul sau este urmat de un separator: cifrele imediat după el s-ar citi ca parte a numărului
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Lumina naturală a terenului este setată la un moment dat, iar punctul său de referință nu are latitudine și longitudine: soarele nu poate fi poziționat
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Proiectul demonstrativ: intrări și ieșiri PLC, amplasarea în dulap cu șine, canale de cablu și aparate pe ușă, fasciculul ușii și cablul motorului.
 The device pages have the property {} twice	Paginile aparatelor au proprietatea {} de două ori
@@ -2521,6 +2527,7 @@ The file of the machine is too large	Fișierul mașinii este prea mare
 The file of the machine lacks the setting {}	Din fișierul mașinii lipsește setarea {}
 The file {} is outside the folder that may be used	Fișierul {} este în afara dosarului permis
 The first column must be Key	Prima coloană trebuie să fie Key
+The first counter can only be left out of a format in the format language that has more than its counter	Primul contor poate fi omis numai într-un format al limbajului de formate care are mai mult decât contorul
 The first value of a variable has to be a constant	Valoarea inițială a unei variabile trebuie să fie o constantă
 The folder {} already holds the project {}: a split project needs a folder of its own	Dosarul {} conține deja proiectul {}: un proiect divizat are nevoie de un dosar propriu
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Dosarul {} conține fișiere care nu aparțin niciunui proiect ({}): un proiect divizat are nevoie de un dosar propriu
@@ -2528,6 +2535,7 @@ The folder {} holds the files of a Save as that did not finish: empty it or choo
 The form of the report {} comes from standard {}, further down the list than {}	Formularul raportului {} provine din standardul {}, mai jos în listă decât {}
 The form of the report {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Formularul raportului {} provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
 The format ended with an error	Formatul s-a încheiat cu o eroare
+The format has a bracket without its counterpart	Formatul are o paranteză fără perechea ei
 The formula ends too early	Formula se termină prea devreme
 The frame takes 0 to less than 1 of a window	Rama ocupă de la 0 la mai puțin de 1 dintr-o fereastră
 The function definition needs a key and a name	Definiția de funcție necesită o cheie și un nume
@@ -2589,6 +2597,7 @@ The numbering scheme {} comes from the standard {}: to change the project's own,
 The operation journal cannot be written ({}): {}	Jurnalul operațiilor nu poate fi scris ({}): {}
 The operation journal stopped: its lines are not written	Jurnalul operațiilor s-a oprit: liniile sale nu sunt scrise
 The option needs a name	Opțiunea necesită un nume
+The options of the counter do not apply here: the numbers count per page and column, or their format has no counter	Opțiunile contorului nu se aplică aici: numerele se numără pe pagină și coloană sau formatul lor nu are contor
 The outer walls of a room are 0 to 2000 mm thick	Pereții exteriori ai unei încăperi au grosimea de la 0 la 2000 mm
 The outline encloses no area	Conturul nu cuprinde nicio suprafață
 The outline of region {} on page {} crosses itself	Conturul regiunii {} de pe pagina {} se intersectează cu el însuși

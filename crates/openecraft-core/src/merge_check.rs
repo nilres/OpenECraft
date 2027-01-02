@@ -71,6 +71,9 @@ pub fn pages(merged: &Project, ours: &Project, theirs: &Project) -> Vec<Clash> {
 /// The connections with one number by their first unit: whether each side has the number there, and their units.
 type Connections = BTreeMap<usize, ([bool; 2], Vec<usize>)>;
 
+/// Where a number is given once: the group, the scope of its subcounter and the range of its counter.
+type Place = (usize, (usize, usize));
+
 /// The numbers that the two sides give to different connections of `merged`. The sides of a feed-through terminal that
 /// passes its number on, and what a group of the numbering gives one number, are one connection, and a number the settings
 /// give several connections on purpose is no clash.
@@ -80,8 +83,9 @@ pub fn wires(merged: &Project, ours: &Project, theirs: &Project) -> Vec<WireClas
     let points = Index::all(merged);
     let sides = [ours, theirs].map(|side| wirenum::wire_numbers(side, &Netlist::build(side, false), None));
     let plan = wirenum::Plan::new(merged, &open, &bridged, &units);
+    let same_text = wirenum::same_text(merged, &bridged, &units, &plan);
     // A format without a counter gives all connections with the same text one number: the numbers it gives here.
-    let by_format = (0..units.len()).any(|u| plan.group(u).same_text()).then(|| {
+    let by_format = same_text.contains(&true).then(|| {
         let mut prj = merged.clone();
         wirenum::renumber(&mut prj, &open, &bridged, true);
         wirenum::wire_numbers(&prj, &open, None)
@@ -91,33 +95,51 @@ pub fn wires(merged: &Project, ours: &Project, theirs: &Project) -> Vec<WireClas
         _ if unit.fluid => false,
         // A subcounter tells them apart.
         (_, group) if group.sub.is_some() => false,
-        (Some(given), group) if group.same_text() => !wirenum::fixed_in(merged, &points, unit) || unit.wires.iter().any(|w| given.get(&w.1) == Some(number)),
+        (Some(given), _) if same_text[u] => !wirenum::fixed_in(merged, &points, unit) || unit.wires.iter().any(|w| given.get(&w.1) == Some(number)),
         (_, group) => group.scheme == NumberScheme::Potential && !unit.pins.is_empty() && wirenum::potential_of(merged, unit, &bridged).is_some_and(|p| p.named && p.name == *number),
     };
     // Connections with the same text or potential get the same numbers with a subcounter where it counts again.
-    let scope = |u: usize, unit: &Net| {
-        let group = plan.group(u);
-        if unit.fluid || !group.same_text() && group.scheme != NumberScheme::Potential { 0 } else { plan.scope(u, unit) }
+    // So does a counter that starts again (roadmap F25.6).
+    let place = |u: usize, unit: &Net| -> Place {
+        let (group, range) = plan.place(u, unit);
+        let scope = if unit.fluid || !same_text[u] && plan.group(u).scheme != NumberScheme::Potential { 0 } else { plan.scope(u, unit) };
+        (group, (scope, range))
     };
     // The connections by number: the units of each with the sides that have the number on it.
-    let mut by_number: BTreeMap<(String, usize), Connections> = BTreeMap::new();
+    let mut by_number: BTreeMap<String, BTreeMap<Place, Connections>> = BTreeMap::new();
     for (i, unit) in units.iter().enumerate() {
         let number = wirenum::number_in(merged, &points, unit);
         if number.is_empty() || shared(i, unit, &number) {
             continue;
         }
         let on = sides.each_ref().map(|side| unit.wires.iter().any(|w| side.get(&w.1) == Some(&number)));
-        let (sides, of) = by_number.entry((number, scope(i, unit))).or_default().entry(plan.number(i)).or_default();
+        let (sides, of) = by_number.entry(number).or_default().entry(place(i, unit)).or_default().entry(plan.number(i)).or_default();
         *sides = [sides[0] || on[0], sides[1] || on[1]];
         of.push(i);
     }
     let first = |unit: usize| units[unit].wires.iter().map(|w| w.1).min().unwrap_or_default();
-    let clash = |((number, _), connections): ((String, usize), Connections)| {
+    let clash = |number: &str, connections: Connections| {
         let [ours, theirs] = apart(connections.values().map(|(on, of)| (first(of[0]), *on)))?;
         let automatic = [0, 1].map(|side| connections.values().filter(|(on, _)| on[side]).flat_map(|(_, of)| of).all(|&i| !wirenum::fixed_in(merged, &points, &units[i])));
-        Some(WireClash { clash: Clash { number, ours, theirs }, automatic })
+        Some(WireClash { clash: Clash { number: number.into(), ours, theirs }, automatic })
     };
-    by_number.into_iter().filter_map(clash).collect()
+    let mut clashes = Vec::new();
+    for (number, places) in by_number {
+        // One group may give its number again in another place; no other group may.
+        let groups: BTreeSet<usize> = places.iter().filter(|(_, c)| c.values().any(|(on, _)| on.contains(&true))).map(|((group, _), _)| *group).collect();
+        if groups.len() > 1 {
+            let mut all = Connections::new();
+            for (connection, (on, of)) in places.into_values().flatten() {
+                let (sides, units) = all.entry(connection).or_default();
+                *sides = [sides[0] || on[0], sides[1] || on[1]];
+                units.extend(of);
+            }
+            clashes.extend(clash(&number, all));
+        } else {
+            clashes.extend(places.into_values().filter_map(|c| clash(&number, c)));
+        }
+    }
+    clashes
 }
 
 /// The tags whose last holder in the history `side` got them automatically, by the lines `side` added to `base`

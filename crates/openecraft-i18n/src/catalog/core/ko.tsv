@@ -1,4 +1,5 @@
 # English<TAB>한국어 – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+'{}' cannot be the sign of {}: at most two characters, no letters, digits, blanks or signs of the structure	'{}'은(는) {}의 기호가 될 수 없습니다. 최대 두 문자이며 문자, 숫자, 공백, 구조의 기호는 사용할 수 없습니다
 (any)	(모두)
 (missing main function)	(주 기능 누락됨)
 (no part)	(부품 없음)
@@ -32,6 +33,7 @@ A checkpoint needs a name	체크포인트에는 이름이 필요합니다
 A column of a view has only a header, a format and a width	보기의 열에는 머리글, 형식 및 너비만 있습니다
 A corner of the region is no finite number	영역의 꼭짓점이 유한한 수가 아닙니다
 A corner of the region lies more than {} mm from the origin	영역의 꼭짓점이 원점에서 {} mm를 넘게 떨어져 있습니다
+A counter in letters comes after the identifying letters, with a separator between it and other letters	문자 카운터는 식별 문자 뒤에 오며, 다른 문자와의 사이에 구분 기호가 있어야 합니다
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	주광률은 0~100 % 사이입니다. 0은 용도의 값을 따릅니다
 A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	장치나 케이블의 태그에 물음표가 있거나 장치에 태그가 없습니다. 나중에 번호를 매기려고 배치하거나 붙여넣은 것이며, 태그가 없는 장치는 어떤 보고서에도 나열되지 않습니다. 해결: 해당 항목에 장치 번호 지정이나 케이블 번호 지정을 실행하거나 태그를 직접 지정하세요.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	기기 또는 부속품이 판에 나사로 고정되어 있지만 부품에 장착 구멍이 없거나, 기기가 도어에 있지만 부품에 컷아웃이 없습니다. 이때 드릴 패턴과 기계 프로그램은 마주 보는 모서리의 구멍 두 개 또는 외형에 따른 컷아웃(조작 및 신호 기기는 Ø 22.5 mm)을 가정하며, 이는 맞지 않을 수 있습니다. 해결: 제조사 도면에서 부품의 장착 구멍 또는 컷아웃을 입력하거나, 항목의 가공을 끄고 수동으로 만드십시오.
@@ -1467,6 +1469,7 @@ Number of undo steps	실행 취소 단계 수
 Numbering schemes of terminals and pins	단자와 핀의 번호 체계
 Numbering schemes of the library items	라이브러리 항목의 번호 체계
 Numbers (1, 2, 3)	숫자(1, 2, 3)
+Numbers are kept for each page only while the counter runs on from page to page: not when it starts again on every page or counts device by device	카운터가 페이지에서 페이지로 이어질 때만 페이지마다 번호를 확보할 수 있습니다: 페이지마다 다시 시작하거나 장치 순서로 계산할 때는 사용할 수 없습니다
 OK, Not OK or Not applicable	OK, 불합격 또는 해당 없음
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	개체는 회로도, 개요 또는 그래픽 페이지에만 복사됩니다. 페이지 {}은(는) 그중 어느 것도 아닙니다
 Observer {}	관찰자 {}
@@ -2368,6 +2371,7 @@ The cabinet line-up in its room: L-shaped floor plan, inner wall, door and windo
 The cable of {} needs at least {} cores	{}의 케이블에는 최소 {}개의 심선이 필요합니다
 The cell holds a formula without a value: {}	셀에 값이 없는 수식이 있습니다: {}
 The change would change what {} stands for in another element	이 변경은 다른 요소에서 {}의 의미를 바꿉니다
+The characters of a counter are two or more different letters from A to Z, not '{}'	카운터의 문자는 A부터 Z까지의 서로 다른 글자 두 개 이상이어야 하며 '{}'은(는) 사용할 수 없습니다
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	선택한 검사 구성표가 더 이상 프로젝트의 어느 표준에도 없어 적용되지 않습니다. 다른 것을 선택하거나 파일을 복원하십시오
 The codes set class by class for this project; a project template passes them on	이 프로젝트에서 클래스별로 설정한 코드. 프로젝트 템플릿이 이를 전달합니다
 The comment does not end	주석이 끝나지 않았습니다
@@ -2383,7 +2387,9 @@ The coordinates of the reference point must be numbers	기준점의 좌표는 �
 The coordinates of the reference point {} are not valid	기준점 {}의 좌표가 유효하지 않습니다
 The corner radius is at most half the short side: {} mm	모서리 반경은 짧은 변의 절반 이하입니다: {} mm
 The corners of the plot boundary must be numbers	부지 경계의 꼭짓점은 숫자여야 합니다
+The counter cannot be filled with '{}'	카운터를 '{}'(으)로 채울 수 없습니다
 The counter has at most 9 digits	카운터는 최대 9자리입니다
+The counter n comes last, or a separator follows it: digits right after it would read as part of the number	카운터 n은 마지막에 오거나 뒤에 구분 기호가 와야 합니다. 바로 뒤의 숫자는 번호의 일부로 읽힙니다
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	부지의 주광이 한 시점으로 설정되었지만 기준점에 위도와 경도가 없어 태양의 위치를 정할 수 없습니다
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	데모 프로젝트: PLC 입력 및 출력, 레일, 덕트, 도어 장치가 있는 외함 배치도, 도어 하네스 및 모터 케이블.
 The device pages have the property {} twice	기기 페이지에 속성 {}이(가) 두 번 있습니다
@@ -2406,12 +2412,14 @@ The file of the machine is too large	기계 파일이 너무 큽니다
 The file of the machine lacks the setting {}	기계 파일에 설정 {}이(가) 없습니다
 The file {} is outside the folder that may be used	파일 {}은(는) 사용할 수 있는 폴더 밖에 있습니다
 The first column must be Key	첫 번째 열은 Key여야 합니다
+The first counter can only be left out of a format in the format language that has more than its counter	첫 번째 카운터는 카운터 외에 다른 내용이 있는 형식 언어의 형식에서만 생략할 수 있습니다
 The first value of a variable has to be a constant	변수의 초기값은 상수여야 합니다
 The folder {} already holds the project {}: a split project needs a folder of its own	폴더 {}에 이미 프로젝트 {}이(가) 있습니다. 분할 프로젝트에는 전용 폴더가 필요합니다
 The folder {} holds the files of a Save as that did not finish: empty it or choose another folder	폴더 {}에 완료되지 않은 다른 이름으로 저장의 파일이 있습니다. 폴더를 비우거나 다른 폴더를 선택하십시오
 The form of the report {} comes from standard {}, further down the list than {}	보고서 {}의 양식은 표준 {}에서 왔으며, 목록에서 {}보다 아래에 있습니다
 The form of the report {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	보고서 {}의 양식은 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The format ended with an error	형식이 오류로 종료되었습니다
+The format has a bracket without its counterpart	형식에 짝이 없는 괄호가 있습니다
 The formula ends too early	수식이 너무 일찍 끝납니다
 The frame takes 0 to less than 1 of a window	프레임은 창문의 0 이상 1 미만을 차지합니다
 The function definition needs a key and a name	기능 정의에는 키와 이름이 필요합니다
@@ -2467,6 +2475,7 @@ The numbering scheme {} comes from the standard {}: to change the project's own,
 The operation journal cannot be written ({}): {}	작업 저널을 쓸 수 없습니다({}): {}
 The operation journal stopped: its lines are not written	작업 저널이 중지되었습니다: 해당 줄이 기록되지 않았습니다
 The option needs a name	옵션에는 이름이 필요합니다
+The options of the counter do not apply here: the numbers count per page and column, or their format has no counter	카운터 옵션은 여기에 적용되지 않습니다: 번호가 페이지와 열마다 계산되거나 형식에 카운터가 없습니다
 The outer walls of a room are 0 to 2000 mm thick	방의 외벽 두께는 0~2000 mm입니다
 The outline encloses no area	외곽선이 면적을 둘러싸지 않습니다
 The outline of region {} on page {} crosses itself	페이지 {1}의 영역 {0}의 윤곽이 자기 자신과 교차합니다

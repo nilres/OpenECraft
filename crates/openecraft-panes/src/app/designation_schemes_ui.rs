@@ -2,12 +2,16 @@
 //! them, and the filter of the wire numbering. The pane *Schemes* edits, copies, exports and imports them.
 
 use openecraft_core::functions;
-use openecraft_core::model::designation_schemes::{self as schemes, ConductorType, ConnectionFilter, DesignationScheme, Trade};
-use openecraft_core::model::Project;
+use openecraft_core::model::designation_schemes::{self as schemes, ConductorType, ConnectionFilter, CountOrder, CounterOptions, DesignationScheme, ResetRange, Trade};
+use openecraft_core::model::{NumberScheme, Project, WireNumbering};
 use openecraft_core::potentials::PotentialKind;
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
 use serde_json::{json, Value};
+use super::cables_ui::FORMAT_HINT;
+
+/// Example format in the format language (not a text to translate).
+const EXPRESSION_HINT: &str = "page & \".\" & column & \".\" & n";
 
 /// Whose settings a row is about.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -107,6 +111,48 @@ pub fn filter_rows(ui: &mut egui::Ui, prj: &Project, filter: &mut ConnectionFilt
         });
     });
     ui.end_row();
+}
+
+/// The rows of the format and of the options its counter can have, in a grid of two columns.
+pub fn counter_rows(ui: &mut egui::Ui, s: &mut WireNumbering) {
+    if matches!(s.scheme, NumberScheme::Format | NumberScheme::Expression) {
+        let hint = if s.scheme == NumberScheme::Format { FORMAT_HINT } else { EXPRESSION_HINT };
+        ui.label(tr("Format"));
+        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut s.format, 220.0).hint_text(hint).font(egui::TextStyle::Monospace));
+        ui.end_row();
+    }
+    // Options that were set before the format lost its counter stay, to be taken back.
+    let counts = s.scheme != NumberScheme::PageColumn && !s.rest().same_text();
+    let c = &mut s.counter;
+    if !counts && *c == CounterOptions::default() {
+        return;
+    }
+    ui.label(tr("Counting order")).on_hover_text(tr("Order the connections are counted in: columns or rows (page after page) or devices (device by device, by the tag of the source)"));
+    egui::ComboBox::from_id_salt("count_order").selected_text(c.order.title()).show_ui(ui, |ui| {
+        for order in CountOrder::ALL {
+            ui.selectable_value(&mut c.order, order, order.title());
+        }
+    });
+    ui.end_row();
+    ui.label(tr("Counter starts again for"));
+    egui::ComboBox::from_id_salt("count_reset").selected_text(c.reset.title()).show_ui(ui, |ui| {
+        for reset in ResetRange::ALL {
+            ui.selectable_value(&mut c.reset, reset, reset.title());
+        }
+    });
+    ui.end_row();
+    if c.reset == ResetRange::Page || c.order == CountOrder::Devices {
+        c.reserve = 0;
+    } else {
+        ui.label(tr("Numbers kept per page")).on_hover_text(tr("Numbers kept for each page with connections, where the next page starts after them (0: none)"));
+        ui.add(egui::DragValue::new(&mut c.reserve).range(0..=1_000_000).clamp_existing_to_range(false));
+        ui.end_row();
+    }
+    if s.scheme == NumberScheme::Expression {
+        ui.label(tr("Leave out the first counter")).on_hover_text(tr("The first number with a text has no counter: 24V, 24V.2, 24V.3"));
+        ui.checkbox(&mut c.skip_first, "");
+        ui.end_row();
+    }
 }
 
 /// The groups of the numbering in their order, with those whose device the project does not have; the pane *Schemes* edits them.

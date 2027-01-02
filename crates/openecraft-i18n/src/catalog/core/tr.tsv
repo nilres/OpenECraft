@@ -1,4 +1,5 @@
 # English<TAB>Türkçe – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+'{}' cannot be the sign of {}: at most two characters, no letters, digits, blanks or signs of the structure	'{}', {} için işaret olamaz: en fazla iki karakter, harf, rakam, boşluk veya yapı işareti içermez
 (any)	(herhangi)
 (missing main function)	(ana fonksiyon eksik)
 (no part)	(parça yok)
@@ -35,6 +36,7 @@ A checkpoint needs a name	Kontrol noktasının adı olmalı
 A column of a view has only a header, a format and a width	Bir görünüm sütununun yalnızca başlığı, biçimi ve genişliği vardır
 A corner of the region is no finite number	Bölgenin bir köşesi sonlu bir sayı değil
 A corner of the region lies more than {} mm from the origin	Bölgenin bir köşesi orijinden {} mm'den daha uzakta
+A counter in letters comes after the identifying letters, with a separator between it and other letters	Harfli sayaç, tanım harflerinden sonra gelir ve diğer harflerle arasında bir ayırıcı bulunur
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Gün ışığı faktörü 0 ile 100 % arasındadır; 0 kullanımınkini alır
 A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	Bir cihazın veya kablonun etiketinde soru işareti var ya da bir cihazın etiketi yok: sonra numaralandırılmak üzere yerleştirilmiş veya yapıştırılmış; etiketi olmayan bir cihaz hiçbir raporda listelenmez. Çözüm: bunlar için cihaz numaralandırmayı veya kablo numaralandırmayı çalıştırın ya da etiketi elle verin.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Bir cihaz veya aksesuar saca vidalanmış ama parçası montaj deliklerini belirtmiyor ya da bir cihaz kapıda ama parçası kesimi belirtmiyor. Delik şablonu ve makinelerin programları bu durumda karşılıklı köşelerde iki delik veya dış hattına göre bir kesim (kumanda ve sinyal cihazlarında Ø 22.5 mm) varsayar, bu uymayabilir. Çözüm: parçanın montaj deliklerini veya kesimini üreticinin çiziminden girin ya da öğe için İşleme seçeneğini kapatın ve elle yapın.
@@ -1551,6 +1553,7 @@ Number of undo steps	Geri alma adımı sayısı
 Numbering schemes of terminals and pins	Klemenslerin ve pinlerin numaralandırma şemaları
 Numbering schemes of the library items	Kütüphane öğelerinin numaralandırma şemaları
 Numbers (1, 2, 3)	Sayılar (1, 2, 3)
+Numbers are kept for each page only while the counter runs on from page to page: not when it starts again on every page or counts device by device	Numaralar sayfa başına yalnızca sayaç sayfadan sayfaya sürerken ayrılır: her sayfada yeniden başladığında veya cihaz cihaz saydığında ayrılmaz
 OK, Not OK or Not applicable	OK, Not OK veya Uygulanamaz
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Nesneler yalnızca şema, genel bakış veya grafik sayfasına kopyalanır; {} sayfası bunlardan hiçbiri değil
 Observer {}	Gözlemci {}
@@ -2486,6 +2489,7 @@ The cable of {} needs at least {} cores	{} kablosu en az {} damar gerektirir
 The cards of the station of a CPU or bus coupler: rack, slot, linked tag, description and linked location of each	Bir CPU veya bus kuplörü istasyonunun kartları: her birinin rack'i, slotu, bağlantılı etiketi, açıklaması ve bağlantılı konumu
 The cell holds a formula without a value: {}	Hücre değeri olmayan bir formül içeriyor: {}
 The change would change what {} stands for in another element	Değişiklik, {} adının başka bir öğedeki anlamını değiştirir
+The characters of a counter are two or more different letters from A to Z, not '{}'	Bir sayacın karakterleri A ile Z arasında iki veya daha fazla farklı harftir, '{}' değil
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Seçilen denetim şeması artık projenin hiçbir standardında yok ve geçerli değil: başka birini seçin veya dosyasını geri yükleyin
 The codes set class by class for this project; a project template passes them on	Bu proje için sınıf sınıf belirlenen kodlar; bir proje şablonu bunları aktarır
 The comment does not end	Açıklama sonlanmıyor
@@ -2502,7 +2506,9 @@ The coordinates of the reference point must be numbers	Referans noktasının koo
 The coordinates of the reference point {} are not valid	{} referans noktasının koordinatları geçerli değil
 The corner radius is at most half the short side: {} mm	Köşe yarıçapı en fazla kısa kenarın yarısıdır: {} mm
 The corners of the plot boundary must be numbers	Arsa sınırının köşeleri sayı olmalıdır
+The counter cannot be filled with '{}'	Sayaç '{}' ile doldurulamaz
 The counter has at most 9 digits	Sayaç en fazla 9 basamaklıdır
+The counter n comes last, or a separator follows it: digits right after it would read as part of the number	n sayacı en sonda gelir ya da ardından bir ayırıcı gelir: hemen arkasındaki rakamlar numaranın parçası olarak okunurdu
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Arsanın gün ışığı bir ana ayarlanmış ve referans noktasının enlemi ve boylamı yok: güneş konumlandırılamaz
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demo projesi: PLC giriş ve çıkışları, raylar, kablo kanalları ve kapı cihazlarıyla pano yerleşimi, kapı kablo demeti ve motor kablosu.
 The device pages have the property {} twice	Cihaz sayfalarında {} özelliği iki kez var
@@ -2530,6 +2536,7 @@ The file of the machine is too large	Makinenin dosyası çok büyük
 The file of the machine lacks the setting {}	Makinenin dosyasında {} ayarı eksik
 The file {} is outside the folder that may be used	{} dosyası izin verilen klasörün dışında
 The first column must be Key	İlk sütun Key olmalıdır
+The first counter can only be left out of a format in the format language that has more than its counter	İlk sayaç yalnızca format dilinde, sayacından fazlasını içeren bir formatta atlanabilir
 The first value of a variable has to be a constant	Bir değişkenin başlangıç değeri sabit olmalıdır
 The folder {} already holds the project {}: a split project needs a folder of its own	{} klasörü zaten {} projesini içeriyor: bölünmüş bir proje kendi klasörüne ihtiyaç duyar
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	{} klasörü hiçbir projeye ait olmayan dosyalar içeriyor ({}): bölünmüş bir proje kendi klasörüne ihtiyaç duyar
@@ -2537,6 +2544,7 @@ The folder {} holds the files of a Save as that did not finish: empty it or choo
 The form of the report {} comes from standard {}, further down the list than {}	{0} raporunun formu, listede {2} standardından daha aşağıdaki {1} standardından geliyor
 The form of the report {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	{} raporunun formu {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The format ended with an error	Biçim bir hatayla sona erdi
+The format has a bracket without its counterpart	Biçimde eşi olmayan bir parantez var
 The formula ends too early	Formül çok erken bitiyor
 The frame takes 0 to less than 1 of a window	Çerçeve bir pencerenin 0 ila 1'den azını kaplar
 The function definition needs a key and a name	Fonksiyon tanımı için bir anahtar ve ad gerekli
@@ -2598,6 +2606,7 @@ The numbering scheme {} comes from the standard {}: to change the project's own,
 The operation journal cannot be written ({}): {}	İşlem günlüğü yazılamıyor ({}): {}
 The operation journal stopped: its lines are not written	İşlem günlüğü durdu: satırları yazılmıyor
 The option needs a name	Seçenek için bir ad gerekli
+The options of the counter do not apply here: the numbers count per page and column, or their format has no counter	Sayacın seçenekleri burada geçerli değil: numaralar sayfa ve sütun başına sayar veya formatlarında sayaç yok
 The outer walls of a room are 0 to 2000 mm thick	Bir odanın dış duvarları 0 ila 2000 mm kalınlığındadır
 The outline encloses no area	Dış hat hiçbir alanı çevrelemiyor
 The outline of region {} on page {} crosses itself	{} bölgesinin (sayfa {}) dış hattı kendini kesiyor

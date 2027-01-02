@@ -131,6 +131,7 @@ Coil voltage	线圈电压
 Collision class	碰撞类别
 Colour	颜色
 Column	列
+Column by column	逐列
 Column numbering	列编号
 Columns	列
 Comment	注释
@@ -167,6 +168,7 @@ Control	控制
 Control voltage	控制电压
 Controller	控制器
 Cooling	冷却
+Copies keep it too. A format that writes a number before the letters itself replaces it.	复制的设备也保留它。如果格式本身在字母前写入编号，则替换它。
 Copper	铜
 Copper bars	铜排
 Copy	复制
@@ -177,7 +179,9 @@ Corner radius	圆角半径
 Correction of the time estimate	时间估算修正
 Cost of running closer than the segregation distance	布线距离小于隔离距离时的成本
 Count	数量
+Counter starts again for	计数器重新开始的单位
 Counterpart	对应插头
+Counting order	计数顺序
 Cover sheet	封面
 Created by	创建者
 Cross reference text	交叉引用文本
@@ -221,6 +225,7 @@ Device	设备
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	组件所属的设备（光伏发电机）；其部件在物料清单中计算组件数量
 Device box	设备框
 Device boxes	设备框
+Device by device	逐个设备
 Device connection point	设备连接点
 Device description	设备描述
 Device tag	设备标识符
@@ -277,8 +282,11 @@ Equipotential bonding	等电位联结
 Error	错误
 Errors	错误
 Escape route	疏散路线
+Every function (=)	每个功能 (=)
+Every location (+)	每个位置 (+)
 Every page	每个页面
 Every potential	每个电位
+Every structure designation	每个结构标识
 Every wire	每根导线
 Export	导出
 Export as CSV…	导出为 CSV…
@@ -316,6 +324,7 @@ Fluid device groups	流体设备组
 Fluid netlist	流体网络表
 Fluid power	流体动力
 Format	格式
+Format (expression)	格式（表达式）
 Format (placeholders)	格式（占位符）
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	说明块是否适用的项目格式，例如 project.name = \"Line 1\"；不适用的块没有页面；空：适用
 Forms and frames	表单和图框
@@ -369,6 +378,7 @@ How the programs are named, without extension, with the placeholders {project}, 
 IT system	IT 系统
 Identifier	标识
 Identifying letter	标识字母
+If the format ends with a counter of digits. -K1a and -K1b stay together.	如果格式以数字计数器结尾。-K1a 和 -K1b 保持在一起。
 Illuminance of the ceiling	天花板照度
 Illuminance of the walls	墙照度
 Image	图像
@@ -411,6 +421,8 @@ Its MPP tracker (input), from 1	其 MPP 跟踪器（输入），从 1 开始
 Job	作业
 Join the Discord server	加入 Discord 服务器
 Jumper	跳线
+Keep the letters behind the number (-K3a)	保留编号后的字母（-K3a）
+Keep the number before the identifying letters (-1CR2)	保留标识字母前的编号（-1CR2）
 Keep the tags	保留标识符
 Key	键
 Key of the setting, e.g. project.warn_moved or warn_moved	设置的键，例如 project.warn_moved 或 warn_moved
@@ -431,6 +443,7 @@ Last changed by	最后修改者
 Layer	图层
 Layers	图层
 Leave out checkpoints, release projects and wiring marks	省略检查点、发布的项目和接线标记
+Leave out the first counter	省略第一个计数器
 Leave the device without a tag	设备不带标识符
 Left	左
 Left side	左侧
@@ -645,6 +658,8 @@ Number the device	为设备编号
 Number the sections 1, 2, 3 … on every level first	先在每一级将分节编号为 1, 2, 3 …
 Numbering schemes of the revision index	修订索引的编号方案
 Numbering schemes of wires and devices	导线和设备的编号方案
+Numbers kept for each page with connections, where the next page starts after them (0: none)	为每个有连接的页保留的编号数，下一页从其后开始（0：无）
+Numbers kept per page	每页保留的编号
 Numbers the slots of the cards of a rack in the order of its table	按机架表格中的顺序为其卡件的插槽编号
 OK	OK
 Object	对象
@@ -673,6 +688,7 @@ Operations	工序
 Option	选项
 Option {}: {} is not one of its choices	选项 {}：{} 不是其选项值之一
 Order number	订货号
+Order the connections are counted in: columns or rows (page after page) or devices (device by device, by the tag of the source)	连接的计数顺序：columns 或 rows（列或行，逐页）或 devices（逐个设备，按源的标识）
 Orientation	方向
 Origin	来源
 Other	其他
@@ -901,6 +917,7 @@ Round	圆形
 Route	布线
 Routing	布线
 Routing rules	布线规则
+Row by row	逐行
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	逐行（从左到右，再向下），而不是逐列（从上到下，再向右）
 Rows	排
 Rows of modules (east-west: rows of pairs)	组件行数（东西向：成对的行）
@@ -946,6 +963,7 @@ Show the logos of the catalogs	显示目录的标志
 Show the page that was open last in the reopened project	在重新打开的项目中显示上次打开的页面
 Show the row after the column	在列后显示行
 Side	侧
+Sign before the name, per identifying letter	名称前的符号，按标识字母
 Sign in	登录
 Sign in with Cloudflare Access	使用 Cloudflare Access 登录
 Sign in with Cloudflare Access in the web browser…	正在网页浏览器中使用 Cloudflare Access 登录…
@@ -1046,6 +1064,7 @@ The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \
 The copies get the next number after the highest one of their structure or section	副本获得其结构或部分中最大编号之后的下一个编号
 The doors shown closed (otherwise they are left out and the inside shows)	显示关闭的门（否则省略门，可看到内部）
 The export profile {} is no scheme of a table	导出配置 {} 不是表格方案
+The first number with a text has no counter: 24V, 24V.2, 24V.3	同一文本的第一个编号没有计数器：24V, 24V.2, 24V.3
 The first {} of {} rows	前 {} 行，共 {} 行
 The freestanding PV array {} stands outside the plot boundary	地面光伏阵列 {} 位于场地边界之外
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	眩光按假定座位评定：在网格上，坐姿，沿房间两轴方向看

@@ -169,6 +169,7 @@ Coil voltage	Kelan jännite
 Collision class	Törmäysluokka
 Colour	Väri
 Column	Sarake
+Column by column	Sarake sarakkeelta
 Column numbering	Sarakkeiden numerointi
 Columns	Sarakkeet
 Comment	Kommentti
@@ -206,6 +207,7 @@ Control	Ohjaus
 Control voltage	Ohjausjännite
 Controller	Ohjain
 Cooling	Jäähdytys
+Copies keep it too. A format that writes a number before the letters itself replaces it.	Myös kopiot säilyttävät sen. Muoto, joka itse kirjoittaa numeron kirjainten eteen, korvaa sen.
 Copper	Kupari
 Copper bars	Kuparikiskot
 Copy	Kopioi
@@ -217,7 +219,9 @@ Correction of the time estimate	Aika-arvion korjaus
 Cost of running closer than the segregation distance	Kustannus kulkemisesta erotteluetäisyyttä lähempänä
 Count	Lukumäärä
 Count once for the whole device or terminal strip	Laske kerran koko laitteelle tai riviliitinrimoille
+Counter starts again for	Laskuri alkaa alusta kohteelle
 Counterpart	Vastaliitin
+Counting order	Laskentajärjestys
 Cover sheet	Kansilehti
 Created by	Luonut
 Cross reference	Ristiviittaus
@@ -263,6 +267,7 @@ Device	Laite
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Laite (aurinkosähkögeneraattori), johon moduulit kuuluvat; sen osat laskevat ne silloin osaluetteloon
 Device box	Laitelaatikko
 Device boxes	Laitelaatikot
+Device by device	Laite laitteelta
 Device connection point	Laitteen liitäntäpiste
 Device description	Laitekuvaus
 Device name only	Vain laitenimi
@@ -332,8 +337,11 @@ Equipotential bonding	Potentiaalintasaus
 Error	Virhe
 Errors	Virheet
 Escape route	Poistumisreitti
+Every function (=)	Jokainen toiminto (=)
+Every location (+)	Jokainen sijainti (+)
 Every page	Jokainen sivu
 Every potential	Jokainen potentiaali
+Every structure designation	Jokainen rakennetunnus
 Every wire	Jokainen johto
 Exclude from bill of materials	Jätä pois osaluettelosta
 Export	Vienti
@@ -379,6 +387,7 @@ Fluid device groups	Fluidilaiteryhmät
 Fluid netlist	Fluidiverkkoluettelo
 Fluid power	Fluiditekniikka
 Format	Muoto
+Format (expression)	Muoto (lauseke)
 Format (placeholders)	Muoto (paikkamerkit)
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Projektin muoto, joka kertoo koskeeko lohko projektia, esim. project.name = \"Line 1\"; lohkolla, joka ei koske, ei ole sivuja; tyhjä: koskee
 Forms and frames	Lomakkeet ja kehykset
@@ -440,6 +449,7 @@ ID of the other system	Toisen järjestelmän tunniste
 IT system	IT-järjestelmä
 Identifier	Tunniste
 Identifying letter	Tunnuskirjain
+If the format ends with a counter of digits. -K1a and -K1b stay together.	Jos muoto päättyy numeroin laskevaan laskuriin. -K1a ja -K1b pysyvät yhdessä.
 Illuminance of the ceiling	Katon valaistusvoimakkuus
 Illuminance of the walls	Seinien valaistusvoimakkuus
 Image	Kuva
@@ -495,6 +505,8 @@ Join {} ({}) as reader? Compare the code {} first.	Liitytäänkö kohteeseen {} 
 Join {} ({}) as reader? Compare the host's key first: {}	Liitytäänkö kohteeseen {} ({}) lukijana? Vertaa ensin isännän avainta: {}
 Jumper	Silta
 Junction	Liitospiste
+Keep the letters behind the number (-K3a)	Säilytä numeron perässä olevat kirjaimet (-K3a)
+Keep the number before the identifying letters (-1CR2)	Säilytä tunnuskirjainten edessä oleva numero (-1CR2)
 Keep the tags	Säilytä tunnukset
 Key	Avain
 Key of the setting, e.g. project.warn_moved or warn_moved	Asetuksen avain, esim. project.warn_moved tai warn_moved
@@ -515,6 +527,7 @@ Last changed by	Viimeksi muuttanut
 Layer	Taso
 Layers	Tasot
 Leave out checkpoints, release projects and wiring marks	Jätä pois tarkistuspisteet, vapautusten projektit ja johdotusmerkinnät
+Leave out the first counter	Jätä ensimmäinen laskuri pois
 Leave out the history of the project folder (who changed what and when)	Jätä pois projektikansion historia (kuka muutti mitä ja milloin)
 Leave the device without a tag	Jätä laite ilman tunnusta
 Left	Vasen
@@ -774,6 +787,8 @@ Number the device	Numeroi laite
 Number the sections 1, 2, 3 … on every level first	Numeroi ensin osiot 1, 2, 3 … jokaisella tasolla
 Numbering schemes of the revision index	Revisioindeksin numerointikaaviot
 Numbering schemes of wires and devices	Johtojen ja laitteiden numerointikaavat
+Numbers kept for each page with connections, where the next page starts after them (0: none)	Numerot, jotka varataan jokaiselle sivulle, jolla on yhteyksiä; seuraava sivu alkaa niiden jälkeen (0: ei yhtään)
+Numbers kept per page	Varatut numerot sivua kohti
 Numbers the slots of the cards of a rack in the order of its table	Numeroi kehikon korttien korttipaikat taulukkonsa järjestyksessä
 OK	OK
 Object	Objekti
@@ -806,6 +821,7 @@ Operations	Työvaiheet
 Option	Vaihtoehto
 Option {}: {} is not one of its choices	Vaihtoehto {}: {} ei ole sen valinnoissa
 Order number	Tilausnumero
+Order the connections are counted in: columns or rows (page after page) or devices (device by device, by the tag of the source)	Järjestys, jossa yhteydet lasketaan: columns tai rows (sarakkeet tai rivit, sivu sivulta) tai devices (laite laitteelta, lähteen tunnuksen mukaan)
 Orientation	Suunta
 Origin	Alkuperä
 Other	Muu
@@ -1059,6 +1075,7 @@ Route {} has no stretch {} beside another route	Reitillä {} ei ole osuutta {} t
 Routing	Reititys
 Routing rule {}: step {} is overruled by routing rule {}	Reitityssääntö {}: vaiheen {} ohittaa reitityssääntö {}
 Routing rules	Reitityssäännöt
+Row by row	Rivi riviltä
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Riveittäin (vasemmalta oikealle, sitten alas) sarakkeittain numeroimisen (ylhäältä alas, sitten oikealle) sijaan
 Rows	Rivit
 Rows of modules (east-west: rows of pairs)	Moduulirivit (itä-länsi: paririvit)
@@ -1113,6 +1130,7 @@ Show the logos of the catalogs	Näytä luetteloiden logot
 Show the page that was open last in the reopened project	Näytä uudelleen avatussa projektissa viimeksi auki ollut sivu
 Show the row after the column	Näytä rivi sarakkeen jälkeen
 Side	Puoli
+Sign before the name, per identifying letter	Merkki nimen edessä tunnuskirjaimittain
 Sign in	Kirjaudu sisään
 Sign in with Cloudflare Access	Kirjaudu Cloudflare Access-palvelulla
 Sign in with Cloudflare Access in the web browser…	Cloudflare Access-kirjautuminen verkkoselaimessa…
@@ -1226,6 +1244,7 @@ The copies get the next number after the highest one of their structure or secti
 The doors shown closed (otherwise they are left out and the inside shows)	Ovet näytetään suljettuina (muuten ne jätetään pois ja sisäpuoli näkyy)
 The drawing has more than {} objects	Piirustuksessa on yli {} objektia
 The export profile {} is no scheme of a table	Vientiprofiili {} ei ole taulukon kaavio
+The first number with a text has no counter: 24V, 24V.2, 24V.3	Ensimmäisessä numerossa, jolla on tietty teksti, ei ole laskuria: 24V, 24V.2, 24V.3
 The first {} of {} rows	Ensimmäiset {} riviä {} rivistä
 The freestanding PV array {} stands outside the plot boundary	Maa-asennettu aurinkopaneelikenttä {} on tontin rajan ulkopuolella
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Häikäisyä arvioidaan oletetuilla istumapaikoilla: ruudukossa, istuen, tilan molempia akseleita pitkin katsoen

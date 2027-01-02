@@ -2027,6 +2027,7 @@ Named copy of this form, for report blocks	Cópia nomeada deste formulário, par
 Names as its author	Indica como autor
 Names of the programs	Nomes dos programas
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Nomes: letter (letras de identificação), n (contador), page, column e row (onde o dispositivo é colocado), unidos com &; pad_digits(page, 2) escreve a página 9 como 09. Sem n, um segundo dispositivo no mesmo lugar recebe .2.
+Names: n (counter), page, column, row, potential, kind, color, cross_section, and with a value behind them page, connection, potential, source, target and object: source.tag, potential.voltage. alpha(n, \"AKS\") counts A, K, S, AA; pad(n, 3, \"_\") fills the counter; hide_if(row, row = \"A\") leaves a value out.	Nomes: n (contador), page, column, row, potential, kind, color, cross_section e, seguidos de um valor, page, connection, potential, source, target e object: source.tag, potential.voltage. alpha(n, \"AKS\") conta A, K, S, AA; pad(n, 3, \"_\") preenche o contador; hide_if(row, row = \"A\") omite um valor.
 Navigators	Navegadores
 Negated	Negado
 Nested in {}	Aninhado em {}
@@ -2508,6 +2509,7 @@ Pages in the structure of their group	Páginas na estrutura do seu grupo
 Pages of revision {}	Páginas da revisão {}
 Pages of the panel layout and of buildings stay in their project	As páginas do layout do painel e de edifícios permanecem em seu projeto
 Pages of the selected block	Páginas do bloco selecionado
+Pages show this sign in place of -. Without one a tag that shows a structure keeps the -. The project itself always keeps it.	As páginas mostram este sinal no lugar de -. Sem sinal, um identificador que mostra uma estrutura mantém o -. O próprio projeto sempre o mantém.
 Pages sorted by designation	Páginas ordenadas por designação
 Pages, panel layout and plans	Páginas, layout do painel e plantas
 Pair cross-reference	Referência por par
@@ -4137,6 +4139,7 @@ Wheel and touch	Roda e toque
 Wheel: zoom · drag: move · click on a room: its floor plan	Roda: zoom · arrastar: mover · clique num ambiente: a sua planta
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Roda: zoom · arrastar: mover · clique numa sala: sua planta · arrastar um vértice do limite do terreno
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Roda: zoom · clique com o botão direito: cancelar · os gráficos se ajustam a 0,5 mm, os pontos de conexão à grade de 4 mm
+When devices are numbered again	Quando os dispositivos são renumerados
 When it differs from the page	Quando difere da página
 Where	Posição
 Where it is on its way; drag to put it there by hand	Onde ele está em seu curso; arraste para colocá-lo ali manualmente
@@ -4347,6 +4350,7 @@ not translated into {}	não traduzido para {}
 only here: taking over removes it	somente aqui: aplicar o remove
 only there: taking over adds it	somente lá: aplicar o adiciona
 own class	classe própria
+pad(n, 3, \"_\") fills it with another character than 0, and alpha(n) counts in letters (A to Z, then AA) behind a separator: letter & page & \".\" & alpha(n).	pad(n, 3, \"_\") o preenche com outro caractere que não 0, e alpha(n) conta em letras (A a Z, depois AA) depois de um separador: letter & page & \".\" & alpha(n).
 pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) escreve a página 9 como 09, pad(n, 3) o contador com três dígitos.
 part number	número da peça
 part {} not found	peça {} não encontrada

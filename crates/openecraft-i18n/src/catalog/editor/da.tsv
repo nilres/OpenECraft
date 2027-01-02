@@ -2028,6 +2028,7 @@ Named copy of this form, for report blocks	Navngiven kopi af denne formular til 
 Names as its author	Angiver som sin forfatter
 Names of the programs	Programmernes navne
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Navne: letter (kendingsbogstaver), n (tæller), page, column og row (hvor enheden placeres), forbundet med &; pad_digits(page, 2) skriver side 9 som 09. Uden n får en anden enhed på samme sted .2.
+Names: n (counter), page, column, row, potential, kind, color, cross_section, and with a value behind them page, connection, potential, source, target and object: source.tag, potential.voltage. alpha(n, \"AKS\") counts A, K, S, AA; pad(n, 3, \"_\") fills the counter; hide_if(row, row = \"A\") leaves a value out.	Navne: n (tæller), page, column, row, potential, kind, color, cross_section og med en værdi efter sig page, connection, potential, source, target og object: source.tag, potential.voltage. alpha(n, \"AKS\") tæller A, K, S, AA; pad(n, 3, \"_\") udfylder tælleren; hide_if(row, row = \"A\") udelader en værdi.
 Navigators	Navigatorer
 Negated	Negeret
 Nested in {}	Indlejret i {}
@@ -2509,6 +2510,7 @@ Pages in the structure of their group	Sider i gruppens struktur
 Pages of revision {}	Sider i revision {}
 Pages of the panel layout and of buildings stay in their project	Sider med tavlelayout og bygninger forbliver i deres projekt
 Pages of the selected block	Siderne i den valgte blok
+Pages show this sign in place of -. Without one a tag that shows a structure keeps the -. The project itself always keeps it.	Siderne viser dette tegn i stedet for -. Uden tegn beholder et mærke, der viser en struktur, -. Projektet selv beholder det altid.
 Pages sorted by designation	Sider sorteret efter betegnelse
 Pages, panel layout and plans	Sider, tavlelayout og planer
 Pair cross-reference	Parhenvisning
@@ -4141,6 +4143,7 @@ Wheel and touch	Hjul og berøring
 Wheel: zoom · drag: move · click on a room: its floor plan	Hjul: zoom · træk: flyt · klik på et rum: dets plantegning
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Hjul: zoom · træk: flyt · klik på et rum: dets plantegning · træk et hjørne af grundgrænsen
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Hjul: zoom · højreklik: annuller · grafik fastgøres til 0,5 mm, tilslutningspunkter til 4 mm-gitteret
+When devices are numbered again	Når enheder nummereres igen
 When it differs from the page	Når den afviger fra siden
 Where	Placering
 Where it is on its way; drag to put it there by hand	Hvor den er på sin vej; træk for at stille den der manuelt
@@ -4351,6 +4354,7 @@ not translated into {}	ikke oversat til {}
 only here: taking over removes it	kun her: Overtagelse fjerner det
 only there: taking over adds it	kun der: Overtagelse tilføjer det
 own class	egen klasse
+pad(n, 3, \"_\") fills it with another character than 0, and alpha(n) counts in letters (A to Z, then AA) behind a separator: letter & page & \".\" & alpha(n).	pad(n, 3, \"_\") udfylder den med et andet tegn end 0, og alpha(n) tæller i bogstaver (A til Z, derefter AA) efter et skilletegn: letter & page & \".\" & alpha(n).
 pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) skriver side 9 som 09, pad(n, 3) tælleren med tre cifre.
 part number	artikelnummer
 part {} not found	artiklen {} blev ikke fundet

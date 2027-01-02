@@ -1,4 +1,5 @@
 # English<TAB>Suomi – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+'{}' cannot be the sign of {}: at most two characters, no letters, digits, blanks or signs of the structure	'{}' ei voi olla merkki tunnukselle {}: enintään kaksi merkkiä, ei kirjaimia, numeroita, välilyöntejä eikä rakenteen merkkejä
 (any)	(mikä tahansa)
 (missing main function)	(päätoiminto puuttuu)
 (no part)	(ei osaa)
@@ -62,6 +63,7 @@ A contact or another auxiliary function of this device is drawn, but nothing tha
 A corner of the device box lies too far from the page	Laitelaatikon kulma on liian kaukana sivusta
 A corner of the region is no finite number	Alueen kulma ei ole äärellinen luku
 A corner of the region lies more than {} mm from the origin	Alueen kulma on yli {} mm:n päässä origosta
+A counter in letters comes after the identifying letters, with a separator between it and other letters	Kirjaimin laskeva laskuri tulee tunnuskirjainten jälkeen, ja sen ja muiden kirjainten välissä on erotin
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Päivänvalokerroin on 0–100 %; 0 ottaa käyttötarkoituksen arvon
 A device box has at most {} corners	Laitelaatikossa voi olla enintään {} kulmaa
 A device box is not exchanged for another symbol, nor a symbol for a device box	Laitelaatikkoa ei voi vaihtaa toiseen symboliin eikä symbolia laitelaatikkoon
@@ -2154,6 +2156,7 @@ Numbering schemes of the library items	Kirjaston nimikkeiden numerointikaaviot
 Numbering units	Numerointiyksiköt
 Numbers (0, 1, 2)	Numerot (0, 1, 2)
 Numbers (1, 2, 3)	Numerot (1, 2, 3)
+Numbers are kept for each page only while the counter runs on from page to page: not when it starts again on every page or counts device by device	Numeroita varataan sivua kohti vain, kun laskuri jatkuu sivulta toiselle: ei, kun se alkaa alusta joka sivulla tai laskee laite laitteelta
 Numbers that are not finite	Luvut, jotka eivät ole äärellisiä
 OK, Not OK or Not applicable	OK, Ei OK tai Ei sovellu
 Object {} is protected: remove its protection to change or delete it	Kohde {} on suojattu: poista suojaus muokataksesi tai poistaaksesi sen
@@ -3451,6 +3454,7 @@ The change gives page {} a value that is not a number	Muutos antaa sivulle {} ar
 The change gives {} a value that is not a finite number	Muutos antaa kohteelle {} arvon, joka ei ole äärellinen luku
 The change would change what {} stands for in another element	Muutos muuttaisi sitä, mitä {} tarkoittaa toisessa elementissä
 The channels of a module that has all of them on one symbol; a free channel keeps its row	Moduulin kanavat, kun ne kaikki ovat yhdellä symbolilla; vapaa kanava säilyttää rivinsä
+The characters of a counter are two or more different letters from A to Z, not '{}'	Laskurin merkit ovat kaksi tai useampia eri kirjaimia väliltä A–Z, ei '{}'
 The characters of a counter can only be letters and digits, each once	Laskurin merkkeinä voi olla vain kirjaimia ja numeroita, kutakin kerran
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Valittua tarkistuskaaviota ei ole enää missään projektin standardissa, eikä se ole voimassa: valitse toinen tai palauta sen tiedosto
 The check scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tarkistusmalli {} tulee standardista {}: muuttaaksesi projektin omaa mallia poista se standardista tai poista standardi luettelosta
@@ -3493,7 +3497,9 @@ The core table of a cable does not fit the cable or the schematic: data for a co
 The cores of {} do not part at a device at this end	Kohteen {} johtimet eivät jakaudu laitteella tässä päässä
 The corner radius is at most half the short side: {} mm	Kulman säde on enintään puolet lyhyestä sivusta: {} mm
 The corners of the plot boundary must be numbers	Tontin rajan kulmien on oltava lukuja
+The counter cannot be filled with '{}'	Laskuria ei voi täyttää merkillä '{}'
 The counter has at most 9 digits	Laskurissa on enintään 9 numeroa
+The counter n comes last, or a separator follows it: digits right after it would read as part of the number	Laskuri n tulee viimeisenä tai sitä seuraa erotin: heti sen perässä olevat numerot luettaisiin osaksi numeroa
 The counter n stands alone in the format or as pad(n, width)	Laskuri n esiintyy muotoilussa yksin tai muodossa pad(n, width)
 The cover sheet {} has its own layout already	Kansilehdellä {} on jo oma asettelunsa
 The data of cables and wires contradicts itself: a cable without a tag or length, defined twice or unknown, a core that the cable does not have or that several connections use, or wire numbers that differ within a connection or repeat over several potentials. Fix: correct the cable or core at the wire named, enter the length of the cable, or number the connections again.	Kaapelien ja johtojen tiedot ovat ristiriitaisia: kaapeli ilman tunnusta tai pituutta, kahdesti määritetty tai tuntematon kaapeli, johdin jota kaapelissa ei ole tai jota usea kytkentä käyttää, tai johdonnumerot, jotka eroavat saman kytkennän sisällä tai toistuvat eri potentiaaleilla. Korjaus: korjaa kaapeli tai johdin mainitulle johdolle, syötä kaapelin pituus tai numeroi kytkennät uudelleen.
@@ -3569,6 +3575,7 @@ The filler of a counter is one character	Laskurin täytemerkki on yksi merkki
 The filter of the working section {} fails at {}: {}	Työosion {} suodatin epäonnistui kohteessa {}: {}
 The first column has to be the source language of the project, {}; it is \"{}\"	Ensimmäisen sarakkeen on oltava projektin lähdekieli, {}; se on \"{}\"
 The first column must be Key	Ensimmäisen sarakkeen on oltava Key
+The first counter can only be left out of a format in the format language that has more than its counter	Ensimmäisen laskurin voi jättää pois vain muotoilukielen muodosta, jossa on muutakin kuin laskuri
 The first value of a variable has to be a constant	Muuttujan alkuarvon on oltava vakio
 The fluid or process part of the project does not fit: a hose joins different media, sizes or a pressure line with a return, is rated below its operating pressure or ends at an electrical connection point, or the data of a valve or measuring point is incomplete or contradicts the schematic. Fix: correct the connection or the data of the hose, valve or measuring point named.	Projektin neste- tai prosessiosa ei ole johdonmukainen: letku yhdistää eri väliaineita, nimelliskokoja tai painelinjan paluulinjaan, sen paineluokitus alittaa käyttöpaineen tai se päättyy sähköiseen liitäntäpisteeseen, tai venttiilin tai mittauspisteen tiedot ovat puutteelliset tai ristiriidassa kaavion kanssa. Korjaus: korjaa mainitun letkun, venttiilin tai mittauspisteen kytkentä tai tiedot.
 The folder holds no split project (.oecp file).	Kansiossa ei ole jaettua projektia (.oecp-tiedostoa).
@@ -3581,6 +3588,7 @@ The form of internal separation set for the enclosure asks for busbars, function
 The form of the report {} comes from standard {}, further down the list than {}	Raportin {} lomake tulee standardista {}, listassa alempana kuin {}
 The form of the report {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Raportin {} lomake tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
 The format ended with an error	Muotoilu päättyi virheeseen
+The format has a bracket without its counterpart	Muodossa on sulku ilman paria
 The format is empty	Muoto on tyhjä
 The format may hold {} once only	Muotoilu saa sisältää arvon {} vain kerran
 The format must not contain '{}'	Muotoilu ei saa sisältää merkkiä '{}'
@@ -3717,6 +3725,7 @@ The operation journal cannot be written ({}): {}	Toimintolokia ei voi kirjoittaa
 The operation journal holds changes of a program that ended before they reached the files	Toimintoloki sisältää muutoksia ohjelmalta, joka päättyi ennen kuin ne ehtivät tiedostoihin
 The operation journal stopped: its lines are not written	Toimintoloki pysähtyi: sen rivejä ei kirjoiteta
 The option needs a name	Vaihtoehto tarvitsee nimen
+The options of the counter do not apply here: the numbers count per page and column, or their format has no counter	Laskurin asetukset eivät päde tässä: numerot lasketaan sivua ja saraketta kohti, tai niiden muodossa ei ole laskuria
 The other side has another {}, a file the settings of this repository include: it can name programs for git to run. Read it, and bring it here with git in a terminal	Toisella puolella on toinen versio tiedostosta {}, jonka tämän tietovaraston asetukset sisällyttävät: se voi nimetä gitin suoritettavaksi ohjelmia. Lue se ja tuo se tänne gitillä päätteessä
 The outer walls of a room are 0 to 2000 mm thick	Tilan ulkoseinät ovat 0–2000 mm paksut
 The outline encloses no area	Ääriviiva ei rajaa mitään pinta-alaa

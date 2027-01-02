@@ -2089,3 +2089,24 @@ fn a_plc_point_adopts_the_card_of_its_box_or_in_the_search_direction() {
     let given = PlaceCtx { tag_given: true, ..ctx };
     assert_eq!(new_symbol(&mut prj, 0, &given, &input, p(100.0, 80.0), 0, false).tag, "-A1", "a card given wins");
 }
+
+#[test]
+fn a_copy_keeps_the_prefix_of_its_tag_when_the_project_keeps_prefixes() {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(SymbolInst { id, sym: "coil".into(), pos: p(40.0, 40.0), tag: "-1K3".into(), ..Default::default() });
+    let clip = copy(&prj.pages[0], &BTreeSet::from([id]));
+    let pasted = |keep: bool, tags: PasteTags| {
+        let mut prj = prj.clone();
+        prj.device_tags.keep_prefix = keep;
+        paste_as(&mut prj, 0, &clip, p(80.0, 40.0), tags);
+        prj.pages[0].symbols.last().unwrap().tag.clone()
+    };
+    assert_eq!([pasted(false, PasteTags::New), pasted(true, PasteTags::New)], ["-K1", "-1K4"]);
+    assert_eq!([pasted(false, PasteTags::Later), pasted(true, PasteTags::Later)], ["-K1?", "-1K1?"]);
+    // Counting the prefix in copies goes before keeping it.
+    let mut prj = prj.clone();
+    (prj.device_tags.keep_prefix, prj.device_tags.paste_prefix) = (true, true);
+    paste_as(&mut prj, 0, &clip, p(80.0, 40.0), PasteTags::New);
+    assert_eq!(prj.pages[0].symbols.last().unwrap().tag, "-2K3");
+}

@@ -279,7 +279,7 @@ impl Plan {
                 if taken.contains(&like) || given.contains(&like) {
                     let dt = Dt::parse(&like);
                     let letter = crate::structure::letters_of(&dt.name).unwrap_or_else(|| "X".into());
-                    let new = to.allocate_tag_reserved(&dt.structure(), &letter, &reserved);
+                    let new = to.allocate_tag_reserved(&dt.structure(), &to.letters_kept(&dt.name, &letter), &reserved);
                     reserved.insert(new.clone());
                     numbered.push((tag, new.clone()));
                     new

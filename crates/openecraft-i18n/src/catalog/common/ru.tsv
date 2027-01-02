@@ -136,6 +136,7 @@ Coil voltage	Напряжение катушки
 Collision class	Класс коллизий
 Colour	Цвет
 Column	Столбец
+Column by column	Столбец за столбцом
 Column numbering	Нумерация столбцов
 Columns	Столбцы
 Comment	Комментарий
@@ -172,6 +173,7 @@ Control	Управление
 Control voltage	Напряжение управления
 Controller	Контроллер
 Cooling	Охлаждение
+Copies keep it too. A format that writes a number before the letters itself replaces it.	Копии его тоже сохраняют. Формат, который сам пишет номер перед буквами, заменяет его.
 Copper	Медь
 Copper bars	Медные шины
 Copy	Копировать
@@ -182,7 +184,9 @@ Corner radius	Радиус угла
 Correction of the time estimate	Поправка оценки времени
 Cost of running closer than the segregation distance	Штраф за прохождение ближе расстояния разделения
 Count	Количество
+Counter starts again for	Счётчик начинается заново для
 Counterpart	Ответная часть
+Counting order	Порядок счёта
 Cover sheet	Титульный лист
 Created by	Создал
 Cross reference text	Текст перекрёстной ссылки
@@ -226,6 +230,7 @@ Device	Устройство
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Устройство (фотоэлектрический генератор), к которому относятся модули; его изделия тогда учитывают их в спецификации
 Device box	Блок устройства
 Device boxes	Блоки устройств
+Device by device	Устройство за устройством
 Device connection point	Точка подключения устройства
 Device description	Описание устройства
 Device tag	Обозначение устройства
@@ -283,8 +288,11 @@ Equipotential bonding	Уравнивание потенциалов
 Error	Ошибка
 Errors	Ошибки
 Escape route	Эвакуационный путь
+Every function (=)	Каждая функция (=)
+Every location (+)	Каждое расположение (+)
 Every page	Каждая страница
 Every potential	Каждый потенциал
+Every structure designation	Каждое обозначение структуры
 Every wire	Каждый провод
 Export	Экспорт
 Export as CSV…	Экспортировать в CSV…
@@ -322,6 +330,7 @@ Fluid device groups	Группы устройств гидропневматик
 Fluid netlist	Список цепей гидропневматики
 Fluid power	Гидропневматика
 Format	Формат
+Format (expression)	Формат (выражение)
 Format (placeholders)	Формат (заполнители)
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Формат проекта, который говорит, действует ли блок, например project.name = \"Line 1\"; у недействующего блока нет страниц; пусто: действует
 Forms and frames	Формы и рамки
@@ -375,6 +384,7 @@ How the programs are named, without extension, with the placeholders {project}, 
 IT system	Система IT
 Identifier	Идентификатор
 Identifying letter	Буквенный код
+If the format ends with a counter of digits. -K1a and -K1b stay together.	Если формат заканчивается цифровым счётчиком. -K1a и -K1b остаются вместе.
 Illuminance of the ceiling	Освещённость потолка
 Illuminance of the walls	Освещённость стен
 Image	Изображение
@@ -418,6 +428,8 @@ Its MPP tracker (input), from 1	Его MPP-трекер (вход), с 1
 Job	Задание
 Join the Discord server	Присоединиться к серверу Discord
 Jumper	Перемычка
+Keep the letters behind the number (-K3a)	Сохранять буквы после номера (-K3a)
+Keep the number before the identifying letters (-1CR2)	Сохранять номер перед буквенным кодом (-1CR2)
 Keep the tags	Сохранить обозначения
 Key	Ключ
 Key of the setting, e.g. project.warn_moved or warn_moved	Ключ настройки, например project.warn_moved или warn_moved
@@ -438,6 +450,7 @@ Last changed by	Последнее изменение внёс
 Layer	Слой
 Layers	Слои
 Leave out checkpoints, release projects and wiring marks	Не включать контрольные точки, проекты выпусков и отметки проводки
+Leave out the first counter	Опустить первый счётчик
 Leave the device without a tag	Оставить устройство без обозначения
 Left	Слева
 Left side	Левая сторона
@@ -653,6 +666,8 @@ Number the device	Пронумеровать устройство
 Number the sections 1, 2, 3 … on every level first	Сначала пронумеровать разделы 1, 2, 3 … на каждом уровне
 Numbering schemes of the revision index	Схемы нумерации индекса ревизии
 Numbering schemes of wires and devices	Схемы нумерации проводов и устройств
+Numbers kept for each page with connections, where the next page starts after them (0: none)	Номера, резервируемые для каждой страницы с соединениями; следующая страница начинается после них (0: нет)
+Numbers kept per page	Резерв номеров на страницу
 Numbers the slots of the cards of a rack in the order of its table	Нумерует слоты плат стойки в порядке её таблицы
 OK	OK
 Object	Объект
@@ -681,6 +696,7 @@ Operations	Операции
 Option	Параметр
 Option {}: {} is not one of its choices	Параметр {}: {} не входит в его варианты выбора
 Order number	Номер для заказа
+Order the connections are counted in: columns or rows (page after page) or devices (device by device, by the tag of the source)	Порядок счёта соединений: columns или rows (столбцы или строки, страница за страницей) или devices (устройство за устройством, по обозначению источника)
 Orientation	Ориентация
 Origin	Источник
 Other	Прочее
@@ -911,6 +927,7 @@ Round	Круглый
 Route	Обход
 Routing	Прокладка
 Routing rules	Правила прокладки
+Row by row	Строка за строкой
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	По строкам (слева направо, затем вниз), а не по столбцам (сверху вниз, затем вправо)
 Rows	Ряды
 Rows of modules (east-west: rows of pairs)	Ряды модулей (восток-запад: ряды пар)
@@ -956,6 +973,7 @@ Show the logos of the catalogs	Показывать логотипы катал�
 Show the page that was open last in the reopened project	Показывать в снова открытом проекте страницу, открытую последней
 Show the row after the column	Показывать строку после столбца
 Side	Сторона
+Sign before the name, per identifying letter	Знак перед именем, по буквенному коду
 Sign in	Войти
 Sign in with Cloudflare Access	Войти через Cloudflare Access
 Sign in with Cloudflare Access in the web browser…	Вход через Cloudflare Access в веб-браузере…
@@ -1059,6 +1077,7 @@ The copies get the next number after the highest one of their structure or secti
 The doors shown closed (otherwise they are left out and the inside shows)	Двери показаны закрытыми (иначе они не показываются и видно внутреннее пространство)
 The drawing has more than {} objects	В чертеже более {} объектов
 The export profile {} is no scheme of a table	Профиль экспорта {} не является схемой таблицы
+The first number with a text has no counter: 24V, 24V.2, 24V.3	Первый номер с данным текстом не имеет счётчика: 24V, 24V.2, 24V.3
 The first {} of {} rows	Первые {} из {} строк
 The freestanding PV array {} stands outside the plot boundary	Наземное фотоэлектрическое поле {} стоит за границей участка
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Блескость оценивается на предполагаемых местах: на сетке, сидя, глядя вдоль обеих осей помещения

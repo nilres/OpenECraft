@@ -137,6 +137,7 @@ Coil voltage	Tekercsfeszültség
 Collision class	Ütközési osztály
 Colour	Szín
 Column	Oszlop
+Column by column	Oszlopról oszlopra
 Column numbering	Oszlopszámozás
 Columns	Oszlopok
 Comment	Megjegyzés
@@ -173,6 +174,7 @@ Control	Vezérlés
 Control voltage	Vezérlőfeszültség
 Controller	Vezérlő
 Cooling	Hűtés
+Copies keep it too. A format that writes a number before the letters itself replaces it.	A másolatok is megtartják. Az a formátum, amely maga ír számot a betűk elé, felváltja.
 Copper	Réz
 Copper bars	Rézsínek
 Copy	Másolás
@@ -183,7 +185,9 @@ Corner radius	Sarokrádiusz
 Correction of the time estimate	Az időbecslés korrekciója
 Cost of running closer than the segregation distance	Az elkülönítési távolságnál közelebbi vezetés költsége
 Count	Darabszám
+Counter starts again for	A számláló újrakezdi ennél
 Counterpart	Ellendarab
+Counting order	Számolási sorrend
 Cover sheet	Fedlap
 Created by	Létrehozta
 Cross reference text	Kereszthivatkozás szövege
@@ -227,6 +231,7 @@ Device	Készülék
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Eszköz (PV-generátor), amelyhez a modulok tartoznak; alkatrészei ekkor számolják őket az anyagjegyzékben
 Device box	Eszközdoboz
 Device boxes	Eszközdobozok
+Device by device	Készülékről készülékre
 Device connection point	Eszköz csatlakozási pontja
 Device description	Eszközleírás
 Device tag	Készülékazonosító
@@ -286,8 +291,11 @@ Equipotential bonding	Potenciálkiegyenlítés
 Error	Hiba
 Errors	Hibák
 Escape route	Menekülési útvonal
+Every function (=)	Minden funkció (=)
+Every location (+)	Minden hely (+)
 Every page	Minden oldal
 Every potential	Minden potenciál
+Every structure designation	Minden struktúramegjelölés
 Every wire	Minden vezeték
 Export	Exportálás
 Export as CSV…	Exportálás CSV-ként…
@@ -325,6 +333,7 @@ Fluid device groups	Fluid-készülékcsoportok
 Fluid netlist	Fluid-hálózatlista
 Fluid power	Fluidtechnika
 Format	Formátum
+Format (expression)	Formátum (kifejezés)
 Format (placeholders)	Formátum (helyőrzők)
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	A projekt formátuma, amely megmondja, érvényes-e a blokk, pl. project.name = \"Line 1\"; a nem érvényes blokknak nincsenek oldalai; üres: érvényes
 Forms and frames	Űrlapok és keretek
@@ -378,6 +387,7 @@ How the programs are named, without extension, with the placeholders {project}, 
 IT system	IT-rendszer
 Identifier	Azonosító
 Identifying letter	Kódbetű
+If the format ends with a counter of digits. -K1a and -K1b stay together.	Ha a formátum számjegyes számlálóval végződik. -K1a és -K1b együtt marad.
 Illuminance of the ceiling	A mennyezet megvilágítása
 Illuminance of the walls	A falak megvilágítása
 Image	Kép
@@ -421,6 +431,8 @@ Its MPP tracker (input), from 1	Az MPP-követője (bemenet), 1-től
 Job	Megbízás
 Join the Discord server	Csatlakozz a Discord-szerverhez
 Jumper	Áthidalás
+Keep the letters behind the number (-K3a)	A szám utáni betűk megtartása (-K3a)
+Keep the number before the identifying letters (-1CR2)	Az azonosító betűk előtti szám megtartása (-1CR2)
 Keep the tags	Azonosítók megtartása
 Key	Kulcs
 Key of the setting, e.g. project.warn_moved or warn_moved	A beállítás kulcsa, pl. project.warn_moved vagy warn_moved
@@ -441,6 +453,7 @@ Last changed by	Utoljára módosította
 Layer	Réteg
 Layers	Rétegek
 Leave out checkpoints, release projects and wiring marks	Az ellenőrzőpontok, kiadási projektek és huzalozási jelölések kihagyása
+Leave out the first counter	Az első számláló elhagyása
 Leave the device without a tag	A készülék azonosító nélkül hagyása
 Left	Bal
 Left side	Bal oldal
@@ -656,6 +669,8 @@ Number the device	A készülék számozása
 Number the sections 1, 2, 3 … on every level first	Először a szakaszok számozása 1, 2, 3 … minden szinten
 Numbering schemes of the revision index	A revízióindex számozási sémái
 Numbering schemes of wires and devices	Vezetékek és készülékek számozási sémái
+Numbers kept for each page with connections, where the next page starts after them (0: none)	Az összeköttetéseket tartalmazó oldalanként fenntartott számok; a következő oldal utánuk kezdődik (0: nincs)
+Numbers kept per page	Fenntartott számok oldalanként
 Numbers the slots of the cards of a rack in the order of its table	Egy kártyatartó kártyáinak slotjait számozza a táblázatának sorrendjében
 OK	OK
 Object	Objektum
@@ -684,6 +699,7 @@ Operations	Műveletek
 Option	Opció
 Option {}: {} is not one of its choices	{} opció: a(z) {} nem tartozik a választható értékei közé
 Order number	Rendelési szám
+Order the connections are counted in: columns or rows (page after page) or devices (device by device, by the tag of the source)	Az összeköttetések számolásának sorrendje: columns vagy rows (oszlopok vagy sorok, oldalról oldalra) vagy devices (készülékről készülékre, a forrás jelölése szerint)
 Orientation	Tájolás
 Origin	Eredet
 Other	Egyéb
@@ -914,6 +930,7 @@ Round	Kerek
 Route	Elvezetés
 Routing	Nyomvonalvezetés
 Routing rules	Nyomvonalvezetési szabályok
+Row by row	Sorról sorra
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Soronként (balról jobbra, majd lefelé) oszloponként (fentről lefelé, majd jobbra) helyett
 Rows	Sorok
 Rows of modules (east-west: rows of pairs)	Modulsorok (kelet-nyugat: párok sorai)
@@ -960,6 +977,7 @@ Show the logos of the catalogs	A katalógusok logóinak megjelenítése
 Show the page that was open last in the reopened project	Az újra megnyitott projektben a legutóbb nyitva lévő oldal megjelenítése
 Show the row after the column	A sor megjelenítése az oszlop után
 Side	Oldal
+Sign before the name, per identifying letter	Jel a név előtt, azonosító betűnként
 Sign in	Bejelentkezés
 Sign in with Cloudflare Access	Bejelentkezés: Cloudflare Access
 Sign in with Cloudflare Access in the web browser…	Cloudflare Access-bejelentkezés a webböngészőben…
@@ -1063,6 +1081,7 @@ The copies get the next number after the highest one of their structure or secti
 The doors shown closed (otherwise they are left out and the inside shows)	Az ajtók csukva látszanak (különben kimaradnak, és látszik a belső tér)
 The drawing has more than {} objects	A rajzban több mint {} objektum van
 The export profile {} is no scheme of a table	A(z) {} exportprofil nem táblázatséma
+The first number with a text has no counter: 24V, 24V.2, 24V.3	Egy szöveg első számában nincs számláló: 24V, 24V.2, 24V.3
 The first {} of {} rows	Az első {} sor a(z) {} sorból
 The freestanding PV array {} stands outside the plot boundary	A(z) {} szabadföldi PV-mező a telekhatáron kívül áll
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	A káprázást feltételezett üléseknél értékelik: rácson, ülve, a helyiség mindkét tengelye mentén nézve

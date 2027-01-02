@@ -136,6 +136,7 @@ Coil voltage	Spolspänning
 Collision class	Kollisionsklass
 Colour	Färg
 Column	Kolumn
+Column by column	Kolumn för kolumn
 Column numbering	Kolumnnumrering
 Columns	Kolumner
 Comment	Kommentar
@@ -172,6 +173,7 @@ Control	Styrning
 Control voltage	Manöverspänning
 Controller	Styrenhet
 Cooling	Kylning
+Copies keep it too. A format that writes a number before the letters itself replaces it.	Kopior behåller det också. Ett format som själv skriver ett nummer före bokstäverna ersätter det.
 Copper	Koppar
 Copper bars	Kopparskenor
 Copy	Kopiera
@@ -182,7 +184,9 @@ Corner radius	Hörnradie
 Correction of the time estimate	Korrigering av tidsuppskattningen
 Cost of running closer than the segregation distance	Kostnad för att gå närmare än separationsavståndet
 Count	Antal
+Counter starts again for	Räknaren börjar om för
 Counterpart	Motstycke
+Counting order	Räkneordning
 Cover sheet	Försättsblad
 Created by	Skapad av
 Cross reference text	Korsreferenstext
@@ -226,6 +230,7 @@ Device	Apparat
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Enhet (solcellsgenerator) som modulerna tillhör; dess artiklar räknar dem då i materiallistan
 Device box	Apparatbox
 Device boxes	Apparatboxar
+Device by device	Enhet för enhet
 Device connection point	Apparatanslutningspunkt
 Device description	Enhetsbeskrivning
 Device tag	Apparatbeteckning
@@ -283,8 +288,11 @@ Equipotential bonding	Potentialutjämning
 Error	Fel
 Errors	Fel
 Escape route	Utrymningsväg
+Every function (=)	Varje funktion (=)
+Every location (+)	Varje placering (+)
 Every page	Varje sida
 Every potential	Varje potential
+Every structure designation	Varje strukturbeteckning
 Every wire	Varje ledning
 Export	Export
 Export as CSV…	Exportera som CSV…
@@ -322,6 +330,7 @@ Fluid device groups	Fluidapparatgrupper
 Fluid netlist	Fluidnätlista
 Fluid power	Fluidteknik
 Format	Format
+Format (expression)	Format (uttryck)
 Format (placeholders)	Format (platshållare)
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Projektformat som säger om blocket gäller, t.ex. project.name = \"Line 1\"; ett block som inte gäller har inga sidor; tomt: det gäller
 Forms and frames	Formulär och ramar
@@ -375,6 +384,7 @@ How the programs are named, without extension, with the placeholders {project}, 
 IT system	IT-system
 Identifier	Identifierare
 Identifying letter	Kodbokstav
+If the format ends with a counter of digits. -K1a and -K1b stay together.	Om formatet slutar med en räknare i siffror. -K1a och -K1b hålls ihop.
 Illuminance of the ceiling	Belysningsstyrka i taket
 Illuminance of the walls	Belysningsstyrka på väggarna
 Image	Bild
@@ -418,6 +428,8 @@ Its MPP tracker (input), from 1	Dess MPP-spårare (ingång), från 1
 Job	Order
 Join the Discord server	Gå med i Discord-servern
 Jumper	Bygel
+Keep the letters behind the number (-K3a)	Behåll bokstäverna efter numret (-K3a)
+Keep the number before the identifying letters (-1CR2)	Behåll numret före identifieringsbokstäverna (-1CR2)
 Keep the tags	Behåll beteckningarna
 Key	Nyckel
 Key of the setting, e.g. project.warn_moved or warn_moved	Inställningens nyckel, t.ex. project.warn_moved eller warn_moved
@@ -438,6 +450,7 @@ Last changed by	Senast ändrad av
 Layer	Lager
 Layers	Lager
 Leave out checkpoints, release projects and wiring marks	Utelämna kontrollpunkter, frisläppningars projekt och inkopplingsmarkeringar
+Leave out the first counter	Utelämna den första räknaren
 Leave the device without a tag	Lämna apparaten utan beteckning
 Left	Vänster
 Left side	Vänster sida
@@ -653,6 +666,8 @@ Number the device	Numrera apparaten
 Number the sections 1, 2, 3 … on every level first	Numrera först avsnitten 1, 2, 3 … på varje nivå
 Numbering schemes of the revision index	Numreringsscheman för revisionsindex
 Numbering schemes of wires and devices	Numreringsscheman för ledningar och apparater
+Numbers kept for each page with connections, where the next page starts after them (0: none)	Nummer som reserveras för varje sida med förbindelser; nästa sida börjar efter dem (0: inga)
+Numbers kept per page	Reserverade nummer per sida
 Numbers the slots of the cards of a rack in the order of its table	Numrerar kortplatserna för korten i ett rack i den ordning de står i dess tabell
 OK	OK
 Object	Objekt
@@ -681,6 +696,7 @@ Operations	Operationer
 Option	Alternativ
 Option {}: {} is not one of its choices	Alternativ {}: {} är inte ett av dess val
 Order number	Beställningsnummer
+Order the connections are counted in: columns or rows (page after page) or devices (device by device, by the tag of the source)	Ordning som förbindelserna räknas i: columns eller rows (kolumner eller rader, sida för sida) eller devices (enhet för enhet, efter källans beteckning)
 Orientation	Orientering
 Origin	Ursprung
 Other	Övrigt
@@ -911,6 +927,7 @@ Round	Rund
 Route	Dra runt
 Routing	Dragning
 Routing rules	Dragningsregler
+Row by row	Rad för rad
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Rad för rad (från vänster till höger, sedan nedåt) i stället för kolumn för kolumn (uppifrån och ned, sedan åt höger)
 Rows	Rader
 Rows of modules (east-west: rows of pairs)	Modulrader (öst-väst: rader av par)
@@ -956,6 +973,7 @@ Show the logos of the catalogs	Visa katalogernas logotyper
 Show the page that was open last in the reopened project	Visa sidan som var öppen senast i det återöppnade projektet
 Show the row after the column	Visa raden efter kolumnen
 Side	Sida
+Sign before the name, per identifying letter	Tecken före namnet, per identifieringsbokstav
 Sign in	Logga in
 Sign in with Cloudflare Access	Logga in med Cloudflare Access
 Sign in with Cloudflare Access in the web browser…	Inloggning med Cloudflare Access i webbläsaren…
@@ -1059,6 +1077,7 @@ The copies get the next number after the highest one of their structure or secti
 The doors shown closed (otherwise they are left out and the inside shows)	Dörrarna visas stängda (annars utelämnas de och insidan syns)
 The drawing has more than {} objects	Ritningen har fler än {} objekt
 The export profile {} is no scheme of a table	Exportprofilen {} är inget schema för en tabell
+The first number with a text has no counter: 24V, 24V.2, 24V.3	Det första numret med en text har ingen räknare: 24V, 24V.2, 24V.3
 The first {} of {} rows	De första {} av {} rader
 The freestanding PV array {} stands outside the plot boundary	Det markmonterade solcellsfältet {} står utanför tomtgränsen
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Bländningen värderas vid antagna sittplatser: i ett rutnät, sittande, med blicken längs rummets båda axlar

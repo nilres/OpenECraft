@@ -4,7 +4,7 @@ use openecraft_core::model::*;
 use openecraft_core::wirenum;
 use egui::RichText;
 pub(crate) use openecraft_panes::app::cables_ui::*;
-use openecraft_panes::app::designation_schemes_ui::{filter_rows, groups_row, run_filter, schemes_row, Part, RowOut};
+use openecraft_panes::app::designation_schemes_ui::{counter_rows, filter_rows, groups_row, run_filter, schemes_row, Part, RowOut};
 use crate::dock::{Pane, ToolPane};
 
 impl App {
@@ -33,6 +33,7 @@ impl App {
         let numbered = nets.iter().filter(|n| !wirenum::number_in(&self.session.prj, &points, n).is_empty()).count();
         let total = nets.len();
         let mut settings = self.session.prj.wire_numbering.clone();
+        let wrong = wirenum::check(&self.session.prj, &settings).err();
         let can_number = self.plugins.command("renumber_wires").is_some();
         ui.scope(|ui| {
             let s = &mut settings;
@@ -47,7 +48,9 @@ impl App {
             });
             openecraft_ui::ui_kit::card(ui, |ui| {
                 for scheme in NumberScheme::ALL {
-                    ui.radio_value(&mut s.scheme, scheme, scheme.title());
+                    if ui.radio(s.scheme == scheme, scheme.title()).clicked() {
+                        s.set_scheme(scheme);
+                    }
                 }
                 openecraft_ui::ui_kit::hairline(ui);
                 egui::Grid::new("numbering").num_columns(2).min_col_width(110.0).spacing([14.0, 6.0]).show(ui, |ui| {
@@ -63,15 +66,17 @@ impl App {
                     ui.label(tr("Digits"));
                     ui.add(egui::DragValue::new(&mut s.digits).range(0..=9).clamp_existing_to_range(false)).on_hover_text(tr("Minimum digits of the counter (leading zeros)"));
                     ui.end_row();
-                    if s.scheme == NumberScheme::Format {
-                        ui.label(tr("Format"));
-                        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut s.format, 220.0).hint_text(FORMAT_HINT).font(egui::TextStyle::Monospace));
-                        ui.end_row();
-                    }
+                    counter_rows(ui, s);
                     filter_rows(ui, &self.session.prj, &mut s.filter);
                 });
                 if s.scheme == NumberScheme::Format {
                     ui.label(RichText::new(tr("Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.")).weak());
+                }
+                if s.scheme == NumberScheme::Expression {
+                    ui.label(RichText::new(tr("Names: n (counter), page, column, row, potential, kind, color, cross_section, and with a value behind them page, connection, potential, source, target and object: source.tag, potential.voltage. alpha(n, \"AKS\") counts A, K, S, AA; pad(n, 3, \"_\") fills the counter; hide_if(row, row = \"A\") leaves a value out.")).weak());
+                }
+                if let Some(e) = &wrong {
+                    ui.colored_label(crate::style::error(), e);
                 }
                 groups_row(ui, &self.session.prj);
                 ui.checkbox(&mut s.hidden, tr("Do not show the numbers on the pages")).on_hover_text(tr("Labels placed on a wire still show them"));
@@ -81,7 +86,7 @@ impl App {
                 ui.horizontal_wrapped(|ui| {
                     ui.label(if s.per == NumberPer::Wire { tr_fmt!("{} of {} wires numbered", numbered, total) } else { tr_fmt!("{} of {} connections numbered", numbered, total) });
                     run_filter(ui, &self.session.prj, &mut self.numbering_ui.run_filter);
-                    number = ui.add_enabled(can_number, egui::Button::new(tr("Number wires"))).on_disabled_hover_text(tr("The plugin of wiring is switched off")).clicked();
+                    number = ui.add_enabled(can_number && wrong.is_none(), egui::Button::new(tr("Number wires"))).on_disabled_hover_text(wrong.as_deref().unwrap_or(tr("The plugin of wiring is switched off"))).clicked();
                     remove = ui.button(tr("Remove numbers")).clicked();
                 });
             });

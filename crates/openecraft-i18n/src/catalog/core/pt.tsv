@@ -1,4 +1,5 @@
 # English<TAB>Português – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+'{}' cannot be the sign of {}: at most two characters, no letters, digits, blanks or signs of the structure	'{}' não pode ser o sinal de {}: no máximo dois caracteres, sem letras, dígitos, espaços ou sinais da estrutura
 (any)	(qualquer)
 (missing main function)	(função principal ausente)
 (no part)	(sem peça)
@@ -35,6 +36,7 @@ A checkpoint needs a name	Um ponto de verificação precisa de um nome
 A column of a view has only a header, a format and a width	Uma coluna de uma vista tem apenas um cabeçalho, um formato e uma largura
 A corner of the region is no finite number	Um canto da região não é um número finito
 A corner of the region lies more than {} mm from the origin	Um canto da região está a mais de {} mm da origem
+A counter in letters comes after the identifying letters, with a separator between it and other letters	Um contador em letras vem depois das letras de identificação, com um separador entre ele e outras letras
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Um fator de luz do dia fica entre 0 e 100 %; 0 adota o do uso
 A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	Um dispositivo ou um cabo tem um identificador com ponto de interrogação, ou um dispositivo não tem identificador: foi posicionado ou colado para ser numerado depois, e nenhum relatório lista um dispositivo sem identificador. Solução: execute para eles a numeração de dispositivos ou a numeração de cabos, ou atribua um identificador manualmente.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Um dispositivo ou acessório está aparafusado a uma chapa, mas seu artigo não indica furos de fixação, ou um dispositivo está na porta e seu artigo não indica recorte. O padrão de furação e os programas das máquinas supõem então dois furos em cantos opostos, ou um recorte conforme o contorno (Ø 22.5 mm para dispositivos de comando e sinalização), que pode não servir. Correção: informe os furos de fixação ou o recorte do artigo conforme o desenho do fabricante, ou desative a Usinagem do item e faça-os à mão.
@@ -1551,6 +1553,7 @@ Number of undo steps	Número de passos de desfazer
 Numbering schemes of terminals and pins	Esquemas de numeração de bornes e pinos
 Numbering schemes of the library items	Esquemas de numeração dos itens de biblioteca
 Numbers (1, 2, 3)	Números (1, 2, 3)
+Numbers are kept for each page only while the counter runs on from page to page: not when it starts again on every page or counts device by device	Números só são reservados por página enquanto o contador continua de página em página: não quando recomeça em cada página ou conta dispositivo por dispositivo
 OK, Not OK or Not applicable	OK, Não OK ou Não aplicável
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Os objetos só são copiados para uma página de esquema elétrico, visão geral ou gráficos; a página {} não é nenhuma delas
 Observer {}	Observador {}
@@ -2485,6 +2488,7 @@ The change gives object {} on page {} a value that is not a finite number	A alte
 The change gives page {} a value that is not a finite number	A alteração dá à página {} um valor que não é um número finito
 The change gives {} a value that is not a finite number	A alteração dá a {} um valor que não é um número finito
 The change would change what {} stands for in another element	A alteração mudaria o que {} representa em outro elemento
+The characters of a counter are two or more different letters from A to Z, not '{}'	Os caracteres de um contador são duas ou mais letras diferentes de A a Z, não '{}'
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	O esquema de verificação escolhido já não está em nenhuma norma do projeto e não se aplica: escolha outro ou restaure o seu ficheiro
 The codes set class by class for this project; a project template passes them on	Os códigos definidos classe a classe para este projeto; um modelo de projeto os transmite
 The comment does not end	O comentário não termina
@@ -2501,7 +2505,9 @@ The coordinates of the reference point must be numbers	As coordenadas do ponto d
 The coordinates of the reference point {} are not valid	As coordenadas do ponto de referência {} não são válidas
 The corner radius is at most half the short side: {} mm	O raio do canto é no máximo metade do lado curto: {} mm
 The corners of the plot boundary must be numbers	Os vértices do limite do terreno devem ser números
+The counter cannot be filled with '{}'	O contador não pode ser preenchido com '{}'
 The counter has at most 9 digits	O contador tem no máximo 9 dígitos
+The counter n comes last, or a separator follows it: digits right after it would read as part of the number	O contador n vem por último, ou um separador o segue: dígitos logo depois seriam lidos como parte do número
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	A luz do dia do terreno está definida para um momento, e seu ponto de referência não tem latitude nem longitude: o sol não pode ser posicionado
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	O projeto de demonstração: entradas e saídas do CLP, layout do painel com trilhos, canaletas e dispositivos de porta, chicote da porta e cabo do motor.
 The device pages have the property {} twice	As páginas dos dispositivos têm a propriedade {} duas vezes
@@ -2528,6 +2534,7 @@ The file of the machine is too large	O arquivo da máquina é grande demais
 The file of the machine lacks the setting {}	Falta a configuração {} no arquivo da máquina
 The file {} is outside the folder that may be used	O arquivo {} está fora da pasta permitida
 The first column must be Key	A primeira coluna deve ser Key
+The first counter can only be left out of a format in the format language that has more than its counter	O primeiro contador só pode ser omitido em um formato da linguagem de formatos que tenha mais do que o contador
 The first value of a variable has to be a constant	O valor inicial de uma variável deve ser uma constante
 The folder {} already holds the project {}: a split project needs a folder of its own	A pasta {} já contém o projeto {}: um projeto dividido precisa de uma pasta própria
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	A pasta {} contém arquivos que não pertencem a nenhum projeto ({}): um projeto dividido precisa de uma pasta própria
@@ -2535,6 +2542,7 @@ The folder {} holds the files of a Save as that did not finish: empty it or choo
 The form of the report {} comes from standard {}, further down the list than {}	O formulário do relatório {} vem da norma {}, mais abaixo na lista que {}
 The form of the report {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O formulário do relatório {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
 The format ended with an error	O formato terminou com um erro
+The format has a bracket without its counterpart	O formato tem um parêntese ou colchete sem o seu par
 The formula ends too early	A fórmula termina cedo demais
 The frame takes 0 to less than 1 of a window	O caixilho ocupa 0 a menos de 1 de uma janela
 The function definition needs a key and a name	A definição de função precisa de uma chave e de um nome
@@ -2596,6 +2604,7 @@ The numbering scheme {} comes from the standard {}: to change the project's own,
 The operation journal cannot be written ({}): {}	Não é possível gravar o diário de operações ({}): {}
 The operation journal stopped: its lines are not written	O diário de operações parou: as suas linhas não são gravadas
 The option needs a name	A opção precisa de um nome
+The options of the counter do not apply here: the numbers count per page and column, or their format has no counter	As opções do contador não se aplicam aqui: os números contam por página e coluna, ou o formato não tem contador
 The outer walls of a room are 0 to 2000 mm thick	As paredes externas de uma sala têm de 0 a 2000 mm de espessura
 The outline encloses no area	O contorno não envolve nenhuma área
 The outline of region {} on page {} crosses itself	O contorno da região {} na página {} cruza a si mesmo

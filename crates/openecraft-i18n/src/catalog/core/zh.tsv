@@ -1,4 +1,5 @@
 # English<TAB>简体中文 – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+'{}' cannot be the sign of {}: at most two characters, no letters, digits, blanks or signs of the structure	'{}' 不能作为 {} 的符号：最多两个字符，不能是字母、数字、空格或结构的符号
 (any)	（任意）
 (missing main function)	(缺失主功能)
 (no part)	（无部件）
@@ -32,6 +33,7 @@ A checkpoint needs a name	检查点需要名称
 A column of a view has only a header, a format and a width	视图的列只有标题、格式和宽度
 A corner of the region is no finite number	区域的一个角点不是有限数
 A corner of the region lies more than {} mm from the origin	区域的一个角点距原点超过 {} mm
+A counter in letters comes after the identifying letters, with a separator between it and other letters	字母计数器位于标识字母之后，并用分隔符与其他字母分开
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	采光系数介于 0 和 100 % 之间；0 采用用途的值
 A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	设备或电缆的标识符带有问号，或者设备没有标识符：它在放置或粘贴时被留待稍后编号，而没有标识符的设备不会列入任何报表。解决方法：为其运行设备编号或电缆编号，或手动指定标识符。
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	设备或附件用螺钉固定在板上，但其部件没有给出安装孔，或者设备在门上而其部件没有给出开孔。此时钻孔图和机器程序假定对角的两个孔，或按其外形的开孔（控制和信号设备为 Ø 22.5 mm），这可能不合适。解决方法：按制造商图纸输入部件的安装孔或开孔，或者关闭该项目的加工并手工制作。
@@ -1459,6 +1461,7 @@ Number of undo steps	撤销步数
 Numbering schemes of terminals and pins	端子和引脚的编号方案
 Numbering schemes of the library items	库条目的编号方案
 Numbers (1, 2, 3)	数字（1、2、3）
+Numbers are kept for each page only while the counter runs on from page to page: not when it starts again on every page or counts device by device	仅当计数器逐页连续计数时才能为每页保留编号：在每页重新开始或逐个设备计数时不能
 OK, Not OK or Not applicable	OK、不合格或不适用
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	对象只能复制到原理图页、概览页或图形页；页 {} 不属于其中任何一种
 Observer {}	观察者 {}
@@ -2361,6 +2364,7 @@ The cabinet line-up in its room: L-shaped floor plan, inner wall, door and windo
 The cable of {} needs at least {} cores	{} 的电缆至少需要 {} 芯
 The cell holds a formula without a value: {}	单元格包含没有值的公式：{}
 The change would change what {} stands for in another element	此更改会改变 {} 在另一个元素中的含义
+The characters of a counter are two or more different letters from A to Z, not '{}'	计数器的字符是 A 到 Z 中两个或更多不同的字母，不能是 '{}'
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	所选检查方案已不在项目的任何标准中，不再适用：请选择其他方案或恢复其文件
 The codes set class by class for this project; a project template passes them on	为本项目逐类设定的代码；项目模板会将其传递下去
 The comment does not end	注释没有结束
@@ -2376,7 +2380,9 @@ The coordinates of the reference point must be numbers	参考点的坐标必须�
 The coordinates of the reference point {} are not valid	参考点 {} 的坐标无效
 The corner radius is at most half the short side: {} mm	圆角半径最大为短边的一半：{} mm
 The corners of the plot boundary must be numbers	场地边界的角点必须是数字
+The counter cannot be filled with '{}'	计数器不能用 '{}' 填充
 The counter has at most 9 digits	计数器最多9位
+The counter n comes last, or a separator follows it: digits right after it would read as part of the number	计数器 n 位于最后，或后面跟一个分隔符：紧跟其后的数字会被读作编号的一部分
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	场地的日光设定为某一时刻，但其参考点没有纬度和经度：无法确定太阳的位置
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	演示项目：PLC 输入和输出、带导轨、线槽和柜门设备的机柜布置、柜门线束和电机电缆。
 The device pages have the property {} twice	设备页中属性 {} 出现两次
@@ -2399,12 +2405,14 @@ The file of the machine is too large	机器的文件太大
 The file of the machine lacks the setting {}	机器的文件缺少设置 {}
 The file {} is outside the folder that may be used	文件 {} 位于允许使用的文件夹之外
 The first column must be Key	第一列必须是 Key
+The first counter can only be left out of a format in the format language that has more than its counter	只有格式语言中除计数器外还有其他内容的格式才能省略第一个计数器
 The first value of a variable has to be a constant	变量的初始值必须是常量
 The folder {} already holds the project {}: a split project needs a folder of its own	文件夹 {} 已包含项目 {}：拆分项目需要单独的文件夹
 The folder {} holds the files of a Save as that did not finish: empty it or choose another folder	文件夹 {} 中有未完成的另存为的文件：请清空该文件夹或选择其他文件夹
 The form of the report {} comes from standard {}, further down the list than {}	报表 {} 的表单来自标准 {}，在列表中位于 {} 之后
 The form of the report {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	报表 {} 的表单来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The format ended with an error	格式以错误结束
+The format has a bracket without its counterpart	格式中有不成对的括号
 The formula ends too early	公式提前结束
 The frame takes 0 to less than 1 of a window	框架占窗的 0 到小于 1
 The function definition needs a key and a name	功能定义需要键和名称
@@ -2460,6 +2468,7 @@ The numbering scheme {} comes from the standard {}: to change the project's own,
 The operation journal cannot be written ({}): {}	无法写入操作日志（{}）：{}
 The operation journal stopped: its lines are not written	操作日志已停止：其中的行未写入
 The option needs a name	选项需要名称
+The options of the counter do not apply here: the numbers count per page and column, or their format has no counter	计数器的选项在此不适用：编号按页和列计数，或其格式没有计数器
 The outer walls of a room are 0 to 2000 mm thick	房间的外墙厚 0 到 2000 mm
 The outline encloses no area	轮廓没有围成面积
 The outline of region {} on page {} crosses itself	区域 {}（页 {}）的轮廓自相交

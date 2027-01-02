@@ -289,7 +289,7 @@ pub fn label(prj: &Project, page: &Page, def: &CableDef) -> Vec<LabelLine> {
     let mut lines = Vec::new();
     for key in def.shown_keys() {
         if key == "cable.tag" {
-            lines.push(LabelLine { text: prj.structures.notation.show(&crate::structure::relative(page, &def.cable)), tag: true });
+            lines.push(LabelLine { text: prj.printed_tag(&crate::structure::relative(page, &def.cable)), tag: true });
             continue;
         }
         let text = crate::props::object_text(prj, &cable, key);

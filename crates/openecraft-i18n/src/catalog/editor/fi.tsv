@@ -2834,6 +2834,7 @@ Named {} in the project	Nimetty projektissa nimellä {}
 Names as its author	Ilmoittaa tekijäkseen
 Names of the programs	Ohjelmien nimet
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Nimet: letter (tunnuskirjaimet), n (laskuri), page, column ja row (mihin laite sijoitetaan), yhdistettynä merkillä &; pad_digits(page, 2) kirjoittaa sivun 9 muodossa 09. Ilman n:ää toinen laite samassa paikassa saa .2.
+Names: n (counter), page, column, row, potential, kind, color, cross_section, and with a value behind them page, connection, potential, source, target and object: source.tag, potential.voltage. alpha(n, \"AKS\") counts A, K, S, AA; pad(n, 3, \"_\") fills the counter; hide_if(row, row = \"A\") leaves a value out.	Nimet: n (laskuri), page, column, row, potential, kind, color, cross_section sekä arvon kanssa page, connection, potential, source, target ja object: source.tag, potential.voltage. alpha(n, \"AKS\") laskee A, K, S, AA; pad(n, 3, \"_\") täyttää laskurin; hide_if(row, row = \"A\") jättää arvon pois.
 Navigators	Navigaattorit
 Negated	Käänteinen
 Nested in {}	Sisäkkäin laitteessa {}
@@ -3478,6 +3479,7 @@ Pages in the structure of their group	Sivut ryhmänsä rakenteessa
 Pages of revision {}	Revision {} sivut
 Pages of the panel layout and of buildings stay in their project	Kaappiasennuksen ja rakennusten sivut jäävät omaan projektiinsa
 Pages of the selected block	Valitun lohkon sivut
+Pages show this sign in place of -. Without one a tag that shows a structure keeps the -. The project itself always keeps it.	Sivut näyttävät tämän merkin merkin - sijaan. Ilman merkkiä tunnus, joka näyttää rakenteen, säilyttää merkin -. Projekti itse säilyttää sen aina.
 Pages sorted by designation	Sivut lajiteltu tunnuksen mukaan
 Pages that look different, are new or were removed: {}	Sivut, jotka näyttävät erilaisilta, ovat uusia tai on poistettu: {}
 Pages to change: {}	Muutettavat sivut: {}
@@ -5849,6 +5851,7 @@ Wheel: zoom · drag: move · click on a room: its floor plan	Rulla: zoomaa · ve
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Rulla: zoomaus · vedä: siirrä · napsauta tilaa: sen pohjapiirros · vedä tontin rajan kulmaa
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Rulla: zoomaa · hiiren oikea painike: peruuta · grafiikka kohdistuu 0,5 mm:iin, liitäntäpisteet 4 mm:n ruudukkoon
 When another user changed a part of the last step: takes back what nobody else changed	Kun toinen käyttäjä on muuttanut osaa viimeisimmästä vaiheesta: kumoaa sen, mitä kukaan muu ei muuttanut
+When devices are numbered again	Kun laitteet numeroidaan uudelleen
 When it differs from the page	Kun se poikkeaa sivusta
 Where	Sijainti
 Where it is on its way; drag to put it there by hand	Missä kohdassa matkaa se on; aseta se käsin vetämällä
@@ -6138,6 +6141,7 @@ or an earlier commit that is not on this computer	tai aiempi commit, jota ei ole
 outgoing	lähtevä
 own class	oma luokka
 own part	oma osa
+pad(n, 3, \"_\") fills it with another character than 0, and alpha(n) counts in letters (A to Z, then AA) behind a separator: letter & page & \".\" & alpha(n).	pad(n, 3, \"_\") täyttää sen muulla merkillä kuin 0, ja alpha(n) laskee kirjaimin (A–Z, sitten AA) erottimen jälkeen: letter & page & \".\" & alpha(n).
 pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) kirjoittaa sivun 9 muodossa 09, pad(n, 3) laskurin kolmella numerolla.
 part number	osanumero
 part of the strip	riman osa

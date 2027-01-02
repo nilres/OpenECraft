@@ -10,9 +10,12 @@ use openecraft_core::model::Project;
 use openecraft_core::numbering::{self, DeviceNumbering, PageNumbering, PlannedDevice};
 use openecraft_core::ops::{Clip, PasteRule};
 use openecraft_core::structure::{self, Dt};
-use openecraft_i18n::{tr, tr_fmt};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::json;
 use std::collections::BTreeSet;
+
+/// The further ways to write the counter of a format.
+pub const COUNTER_HINT: &str = tr_const!("pad(n, 3, \"_\") fills it with another character than 0, and alpha(n) counts in letters (A to Z, then AA) behind a separator: letter & page & \".\" & alpha(n).");
 
 /// The devices the device numbering covers.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -39,7 +42,7 @@ pub struct NumberingUi {
     /// Letters filter as typed (`K, Q`).
     pub letters: String,
     /// The settings of new device tags as edited.
-    pub tags: Option<TagsDraft>,
+    pub tags: Option<Box<TagsDraft>>,
     /// The paste waiting for the answer which tags its devices get.
     pub paste: Option<PasteQuestion>,
     /// The name the settings of wires or devices are kept by as a scheme, as typed.
@@ -136,11 +139,52 @@ impl TagsDraft {
 /// What a device of the letter `K` gets by `format` on page 3 in column 4, row B, counted first: `-K03.4B` for
 /// `letter & pad_digits(page, 2) & "." & column & row`; the reason when the format cannot be read.
 pub fn tag_example(format: &str) -> Result<String, String> {
-    let filled = TagFormat::parse(format)?.fill("K", "3", "4", "B");
+    let format = TagFormat::parse(format)?;
+    format.check()?;
+    let filled = format.fill("K", "3", "4", "B");
     Ok(match filled.counter {
-        Some((digits, after)) => format!("-{}{:0digits$}{after}", filled.head, 1),
+        Some((count, after)) => format!("-{}{}{after}", filled.head, count.text(1)),
         None => format!("-{}", filled.head),
     })
+}
+
+/// What tags keep when devices are numbered again, and the signs their pages show.
+pub fn tag_rules(ui: &mut egui::Ui, tags: &mut DeviceTags) {
+    openecraft_ui::ui_kit::card(ui, |ui| {
+        ui.label(tr("When devices are numbered again"));
+        ui.checkbox(&mut tags.keep_prefix, tr("Keep the number before the identifying letters (-1CR2)")).on_hover_text(tr("Copies keep it too. A format that writes a number before the letters itself replaces it."));
+        ui.checkbox(&mut tags.keep_letters, tr("Keep the letters behind the number (-K3a)")).on_hover_text(tr("If the format ends with a counter of digits. -K1a and -K1b stay together."));
+    });
+    openecraft_ui::ui_kit::card(ui, |ui| {
+        ui.label(tr("Sign before the name, per identifying letter"));
+        let mut remove = None;
+        for (letter, sign) in &mut tags.signs {
+            ui.horizontal(|ui| {
+                ui.label(letter);
+                ui.add(egui::TextEdit::singleline(sign).desired_width(30.0).hint_text(tr("none")));
+                ui.weak(tr_fmt!("e.g. {}", format!("{sign}{letter}1")));
+                if ui.button(tr("Remove")).clicked() {
+                    remove = Some(letter.clone());
+                }
+            });
+        }
+        if let Some(letter) = remove {
+            tags.signs.remove(&letter);
+        }
+        ui.horizontal(|ui| {
+            let id = ui.scope_id().with("sign_letter");
+            let mut letter = ui.data(|d| d.get_temp::<String>(id)).unwrap_or_default();
+            ui.add(egui::TextEdit::singleline(&mut letter).desired_width(60.0).hint_text(tr("e.g. Q")));
+            let new = letter.trim().to_string();
+            let can = !new.is_empty() && new.chars().all(char::is_alphabetic) && tags.sign_of(&new).is_none();
+            if ui.add_enabled(can, egui::Button::new(tr("Add letter"))).clicked() {
+                tags.signs.insert(new, String::new());
+                letter.clear();
+            }
+            ui.data_mut(|d| d.insert_temp(id, letter));
+        });
+        ui.weak(tr("Pages show this sign in place of -. Without one a tag that shows a structure keeps the -. The project itself always keeps it."));
+    });
 }
 
 /// Writes the settings of new device tags `after` as an edit open until the gesture ends (one undo step); settings

@@ -558,6 +558,9 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("paste_ask", Kind::Bool, tr_const!("The editor asks at each paste of devices whether it is new, keep or later, with paste as the first choice (default off). Commands never ask, they follow paste or their own tags")),
             optional("paste_prefix", Kind::Bool, tr_const!("Number in front of the letters of a copy counted when its tag has one (-2K5 gives -3K5 instead of -K1; default off)")),
             optional("not_numbered", Kind::Str, tr_const!("Groups of devices that get no number when placed or pasted, separated by commas: general, fluid, boxes, terminals, plugs, plc; empty: all are numbered. Placed devices of these groups get a tag to be numbered later (-K1?), pasted ones keep theirs")),
+            optional("keep_prefix", Kind::Bool, tr_const!("A device numbered again or copied keeps the number before its identifying letters (-1CR2), unless the format writes one there (default off)")),
+            optional("keep_letters", Kind::Bool, tr_const!("A device numbered again keeps the letters behind its number (-K3a), if the format ends with a counter of digits; devices that differ in them only stay together (default off)")),
+            optional("signs", Kind::Object, tr_const!("The sign pages show before the names of a device group in place of -: an object of identifying letters and signs (empty: none), which replaces the one before. The sign is left out only where a tag shows no structure; the project keeps the -")),
         ],
         run: device_tags,
     },
@@ -582,7 +585,8 @@ fn reuse_code(r: Reuse) -> &'static str {
 }
 
 fn device_tags_json(s: &DeviceTags) -> Value {
-    json!({ "by_format": s.by_format, "format": s.format, "letters": s.letters, "start": s.start, "step": s.step, "reuse": reuse_code(s.reuse), "insertion": s.insertion.key(), "paste": s.paste.key(), "paste_ask": s.paste_ask, "paste_prefix": s.paste_prefix, "not_numbered": s.not_numbered.iter().map(|g| g.key()).collect::<Vec<_>>() })
+    json!({ "by_format": s.by_format, "format": s.format, "letters": s.letters, "start": s.start, "step": s.step, "reuse": reuse_code(s.reuse), "insertion": s.insertion.key(), "paste": s.paste.key(), "paste_ask": s.paste_ask, "paste_prefix": s.paste_prefix, "not_numbered": s.not_numbered.iter().map(|g| g.key()).collect::<Vec<_>>(),
+        "keep_prefix": s.keep_prefix, "keep_letters": s.keep_letters, "signs": s.signs })
 }
 
 fn device_tags(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -620,6 +624,14 @@ fn device_tags(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     }
     if let Some(v) = a.value("paste_ask") {
         s.paste_ask = v.as_bool().unwrap_or_default();
+    }
+    for (key, to) in [("keep_prefix", &mut s.keep_prefix), ("keep_letters", &mut s.keep_letters)] {
+        if let Some(v) = a.value(key) {
+            *to = v.as_bool().unwrap_or_default();
+        }
+    }
+    if let Some(v) = a.value("signs") {
+        s.signs = serde_json::from_value(v.clone()).map_err(|e| format!("signs: {e}"))?;
     }
     if let Some(v) = a.value("paste_prefix") {
         s.paste_prefix = v.as_bool().unwrap_or_default();
@@ -1603,7 +1615,7 @@ fn renumber_devices(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let own = &prj.device_tags;
     let format = a.str("format").map(str::trim).filter(|f| !f.is_empty()).map(str::to_string)
         .unwrap_or_else(|| if own.by_format { own.format.clone() } else { defaults.format.clone() });
-    TagFormat::parse(&format)?;
+    TagFormat::parse(&format)?.check()?;
     let structure = a.str("structure").unwrap_or_default().trim().to_string();
     Dt::filter(&structure)?;
     let mut opts = DeviceNumbering {

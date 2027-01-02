@@ -132,6 +132,7 @@ Coil voltage	コイル電圧
 Collision class	干渉クラス
 Colour	色
 Column	列
+Column by column	列ごと
 Column numbering	列の番号付け
 Columns	列
 Comment	コメント
@@ -168,6 +169,7 @@ Control	制御
 Control voltage	制御電圧
 Controller	コントローラー
 Cooling	冷却
+Copies keep it too. A format that writes a number before the letters itself replaces it.	コピーも保持します。形式自体が文字の前に番号を書く場合は置き換えます。
 Copper	銅
 Copper bars	銅バー
 Copy	コピー
@@ -178,7 +180,9 @@ Corner radius	角の半径
 Correction of the time estimate	時間見積もりの補正
 Cost of running closer than the segregation distance	離隔距離より近くを通る場合のコスト
 Count	個数
+Counter starts again for	カウンターを再開する単位
 Counterpart	相手側
+Counting order	数える順序
 Cover sheet	表紙
 Created by	作成者
 Cross reference text	相互参照テキスト
@@ -222,6 +226,7 @@ Device	デバイス
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	モジュールが属する機器（PV発電機）。その部品が部品表でモジュールを数えます
 Device box	機器ボックス
 Device boxes	機器ボックス
+Device by device	機器ごと
 Device connection point	機器接続ポイント
 Device description	デバイス記述
 Device tag	デバイスタグ
@@ -278,8 +283,11 @@ Equipotential bonding	等電位ボンディング
 Error	エラー
 Errors	エラー
 Escape route	避難経路
+Every function (=)	すべての機能 (=)
+Every location (+)	すべての場所 (+)
 Every page	ページごと
 Every potential	電位ごと
+Every structure designation	すべての構造名称
 Every wire	電線ごと
 Export	エクスポート
 Export as CSV…	CSV としてエクスポート…
@@ -317,6 +325,7 @@ Fluid device groups	流体デバイスグループ
 Fluid netlist	流体ネットリスト
 Fluid power	流体技術
 Format	書式
+Format (expression)	書式 (式)
 Format (placeholders)	書式 (プレースホルダー)
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	ブロックが適用されるかを示すプロジェクトの書式 (例: project.name = \"Line 1\")。適用されないブロックにはページがありません。空: 適用
 Forms and frames	フォームと図枠
@@ -370,6 +379,7 @@ How the programs are named, without extension, with the placeholders {project}, 
 IT system	IT 系統
 Identifier	識別子
 Identifying letter	識別文字
+If the format ends with a counter of digits. -K1a and -K1b stay together.	形式が数字のカウンターで終わる場合。-K1a と -K1b は一緒のままです。
 Illuminance of the ceiling	天井の照度
 Illuminance of the walls	壁の照度
 Image	画像
@@ -412,6 +422,8 @@ Its MPP tracker (input), from 1	そのMPPトラッカー（入力）、1から
 Job	ジョブ
 Join the Discord server	Discord サーバーに参加
 Jumper	ジャンパー
+Keep the letters behind the number (-K3a)	番号の後の文字を保持（-K3a）
+Keep the number before the identifying letters (-1CR2)	識別文字の前の番号を保持（-1CR2）
 Keep the tags	タグを維持
 Key	キー
 Key of the setting, e.g. project.warn_moved or warn_moved	設定のキー（例: project.warn_moved または warn_moved）
@@ -432,6 +444,7 @@ Last changed by	最終変更者
 Layer	レイヤー
 Layers	レイヤー
 Leave out checkpoints, release projects and wiring marks	チェックポイント、リリースのプロジェクト、配線マークを除外
+Leave out the first counter	最初のカウンターを省略
 Leave the device without a tag	デバイスをタグなしのままにする
 Left	左
 Left side	左側
@@ -646,6 +659,8 @@ Number the device	デバイスに番号を付ける
 Number the sections 1, 2, 3 … on every level first	最初に各レベルのセクションを 1, 2, 3 … と番号付けする
 Numbering schemes of the revision index	リビジョン番号の番号体系
 Numbering schemes of wires and devices	電線と機器の番号体系
+Numbers kept for each page with connections, where the next page starts after them (0: none)	接続のある各ページに確保する番号の数。次のページはその後から始まります (0: なし)
+Numbers kept per page	ページごとに確保する番号
 Numbers the slots of the cards of a rack in the order of its table	ラックの表の順に、カードのスロットに番号を付けます
 OK	OK
 Object	オブジェクト
@@ -674,6 +689,7 @@ Operations	工程
 Option	オプション
 Option {}: {} is not one of its choices	オプション {}: {} は選択肢にありません
 Order number	注文番号
+Order the connections are counted in: columns or rows (page after page) or devices (device by device, by the tag of the source)	接続を数える順序: columns または rows (列または行、ページごと)、devices (機器ごと、ソースの名称順)
 Orientation	向き
 Origin	発生元
 Other	その他
@@ -902,6 +918,7 @@ Round	円形
 Route	ルート
 Routing	配線ルート
 Routing rules	配線ルール
+Row by row	行ごと
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	列ごと (上から下、次に右) ではなく行ごと (左から右、次に下)
 Rows	段
 Rows of modules (east-west: rows of pairs)	モジュールの列（東西向き：ペアの列）
@@ -947,6 +964,7 @@ Show the logos of the catalogs	カタログのロゴを表示
 Show the page that was open last in the reopened project	再び開いたプロジェクトで前回開いていたページを表示する
 Show the row after the column	列の後に行を表示
 Side	側
+Sign before the name, per identifying letter	名前の前の記号（識別文字ごと）
 Sign in	サインイン
 Sign in with Cloudflare Access	Cloudflare Access でサインイン
 Sign in with Cloudflare Access in the web browser…	Web ブラウザーで Cloudflare Access にサインイン中…
@@ -1047,6 +1065,7 @@ The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \
 The copies get the next number after the highest one of their structure or section	コピーは、その構造またはセクションの最大番号の次の番号になります
 The doors shown closed (otherwise they are left out and the inside shows)	扉を閉じた状態で表示（そうでない場合は省略され内部が見えます）
 The export profile {} is no scheme of a table	エクスポートプロファイル {} は表のスキームではありません
+The first number with a text has no counter: 24V, 24V.2, 24V.3	同じテキストの最初の番号にはカウンターが付きません: 24V, 24V.2, 24V.3
 The first {} of {} rows	最初の {} 行（全 {} 行）
 The freestanding PV array {} stands outside the plot boundary	野立てPVアレイ {} は敷地境界の外にあります
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	グレアは想定した席で評価されます: グリッド上で、座位で、部屋の両軸方向を向いて

@@ -221,7 +221,10 @@ fn examples_of_tag_formats() {
     assert_eq!(tag_example("{letter}{n:3}").as_deref(), Ok("-K001"));
     assert_eq!(tag_example("letter & pad_digits(page, 2) & \".\" & column & row").as_deref(), Ok("-K03.4B"));
     assert_eq!(tag_example("letter & pad(n, 3)").as_deref(), Ok("-K001"));
+    assert_eq!(tag_example("letter & pad(n, 3, \"_\")").as_deref(), Ok("-K__1"));
+    assert_eq!(tag_example("letter & page & \".\" & alpha(n)").as_deref(), Ok("-K3.A"));
     assert!(tag_example("{page}").is_err());
+    assert!(tag_example("letter & n & page").is_err());
 }
 
 /// #2748: the scope of the window is the one the command gets, and a scope that names no devices numbers none.

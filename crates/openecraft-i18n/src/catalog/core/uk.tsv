@@ -1,4 +1,5 @@
 # English<TAB>Українська – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+'{}' cannot be the sign of {}: at most two characters, no letters, digits, blanks or signs of the structure	'{}' не може бути знаком {}: не більше двох символів, без літер, цифр, пробілів і знаків структури
 (any)	(будь-який)
 (missing main function)	(відсутня головна функція)
 (no part)	(без виробу)
@@ -35,6 +36,7 @@ A checkpoint needs a name	Контрольній точці потрібна н�
 A column of a view has only a header, a format and a width	Стовпець подання має лише заголовок, формат і ширину
 A corner of the region is no finite number	Кут області не є скінченним числом
 A corner of the region lies more than {} mm from the origin	Кут області лежить далі ніж {} мм від початку координат
+A counter in letters comes after the identifying letters, with a separator between it and other letters	Літерний лічильник стоїть після літерного коду, з роздільником між ним та іншими літерами
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Коефіцієнт денного світла лежить між 0 і 100 %; 0 бере значення призначення
 A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	Пристрій або кабель має позначення зі знаком питання, або пристрій не має позначення: його розміщено або вставлено для пізнішої нумерації, і жоден звіт не містить пристроїв без позначення. Рішення: виконайте для них нумерацію пристроїв або нумерацію кабелів чи задайте позначення вручну.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Пристрій або приладдя прикручено до листа, але у виробі не вказано кріпильні отвори, або пристрій стоїть у дверях, а у виробі не вказано виріз. Тоді схема свердління та програми верстатів припускають два отвори в протилежних кутах або виріз за контуром (Ø 22.5 мм для пристроїв керування та сигналізації), що може не підійти. Виправлення: введіть кріпильні отвори або виріз виробу за кресленням виробника або вимкніть для елемента параметр Обробка і зробіть їх вручну.
@@ -1546,6 +1548,7 @@ Number of undo steps	Кількість кроків скасування
 Numbering schemes of terminals and pins	Схеми нумерації клем і контактів
 Numbering schemes of the library items	Схеми нумерації елементів бібліотеки
 Numbers (1, 2, 3)	Цифри (1, 2, 3)
+Numbers are kept for each page only while the counter runs on from page to page: not when it starts again on every page or counts device by device	Номери резервуються для сторінки, лише поки лічильник продовжується від сторінки до сторінки: не тоді, коли він починається знову на кожній сторінці або рахує пристрій за пристроєм
 OK, Not OK or Not applicable	OK, Не OK або Не застосовується
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Об’єкти копіюються лише на сторінку схеми, огляду або графіки; сторінка {} не є жодною з них
 Observer {}	Спостерігач {}
@@ -2476,6 +2479,7 @@ The cabinet line-up in its room: L-shaped floor plan, inner wall, door and windo
 The cable of {} needs at least {} cores	Кабелю {} потрібно щонайменше {} жил
 The cell holds a formula without a value: {}	Клітинка містить формулу без значення: {}
 The change would change what {} stands for in another element	Зміна змінила б значення {} в іншому елементі
+The characters of a counter are two or more different letters from A to Z, not '{}'	Символи лічильника – дві або більше різних літер від A до Z, а не '{}'
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Вибраної схеми перевірки більше немає в жодному стандарті проєкту, і вона не діє: виберіть іншу або відновіть її файл
 The codes set class by class for this project; a project template passes them on	Коди, задані за класами для цього проєкту; шаблон проєкту передає їх далі
 The comment does not end	Коментар не закрито
@@ -2492,7 +2496,9 @@ The coordinates of the reference point must be numbers	Координати оп
 The coordinates of the reference point {} are not valid	Координати опорної точки {} недійсні
 The corner radius is at most half the short side: {} mm	Радіус кута не більший за половину короткої сторони: {} мм
 The corners of the plot boundary must be numbers	Кути межі ділянки мають бути числами
+The counter cannot be filled with '{}'	Лічильник не можна доповнювати символом '{}'
 The counter has at most 9 digits	Лічильник має не більше 9 цифр
+The counter n comes last, or a separator follows it: digits right after it would read as part of the number	Лічильник n стоїть останнім, або за ним іде роздільник: цифри одразу за ним читалися б як частина номера
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Денне світло ділянки задано на момент часу, а її опорна точка не має широти та довготи: сонце неможливо розмістити
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Демонстраційний проєкт: входи та виходи ПЛК, компонування шафи з рейками, кабель-каналами та пристроями на дверях, джгут дверей і кабель двигуна.
 The device pages have the property {} twice	Сторінки пристроїв містять властивість {} двічі
@@ -2519,6 +2525,7 @@ The file of the machine is too large	Файл верстата завелики�
 The file of the machine lacks the setting {}	У файлі верстата немає налаштування {}
 The file {} is outside the folder that may be used	Файл {} розташований поза дозволеною папкою
 The first column must be Key	Перший стовпець має бути Key
+The first counter can only be left out of a format in the format language that has more than its counter	Перший лічильник можна пропустити лише у форматі мови форматів, у якому є щось крім лічильника
 The first value of a variable has to be a constant	Початкове значення змінної має бути константою
 The folder {} already holds the project {}: a split project needs a folder of its own	Папка {} уже містить проєкт {}: розділеному проєкту потрібна власна папка
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Папка {} містить файли, що не належать до жодного проєкту ({}): розділеному проєкту потрібна власна папка
@@ -2526,6 +2533,7 @@ The folder {} holds the files of a Save as that did not finish: empty it or choo
 The form of the report {} comes from standard {}, further down the list than {}	Форма звіту {} походить зі стандарту {}, нижче у списку, ніж {}
 The form of the report {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Форма звіту {} походить зі стандарту {}: щоб змінити форму проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
 The format ended with an error	Формат завершився з помилкою
+The format has a bracket without its counterpart	У форматі є дужка без пари
 The formula ends too early	Формула закінчується занадто рано
 The frame takes 0 to less than 1 of a window	Рама займає від 0 до менше 1 вікна
 The function definition needs a key and a name	Визначенню функції потрібні ключ і назва
@@ -2587,6 +2595,7 @@ The numbering scheme {} comes from the standard {}: to change the project's own,
 The operation journal cannot be written ({}): {}	Не вдається записати журнал операцій ({}): {}
 The operation journal stopped: its lines are not written	Журнал операцій зупинено: його рядки не записуються
 The option needs a name	Опції потрібна назва
+The options of the counter do not apply here: the numbers count per page and column, or their format has no counter	Параметри лічильника тут не застосовуються: номери рахуються за сторінкою і стовпцем або в їхньому форматі немає лічильника
 The outer walls of a room are 0 to 2000 mm thick	Зовнішні стіни приміщення мають товщину від 0 до 2000 mm
 The outline encloses no area	Контур не охоплює жодної площі
 The outline of region {} on page {} crosses itself	Контур області {} на сторінці {} перетинає сам себе

@@ -163,7 +163,8 @@ pub fn plan_devices(prj: &Project, opts: &DeviceNumbering) -> Vec<(String, Strin
 
 /// The devices the settings cover with their new tags, in schematic order. Devices with a function on a
 /// released page are left out; a format or a structure that cannot be read ([`TagFormat::parse`],
-/// [`Dt::filter`]) covers none. A device without a tag is none of [`DeviceNumbering::devices`].
+/// [`Dt::filter`]) covers none. A device without a tag is none of [`DeviceNumbering::devices`]. Of the tag before, the
+/// prefix and the letters behind the number stay when the project keeps them (`DeviceTags::keep_prefix`, `keep_letters`).
 pub fn device_plan(prj: &Project, opts: &DeviceNumbering) -> Vec<PlannedDevice> {
     let (Ok(format), Ok(within)) = (TagFormat::parse(&opts.format), Dt::filter(&opts.structure)) else { return Vec::new() };
     let idx = Index::build(prj);
@@ -222,6 +223,10 @@ pub fn device_plan(prj: &Project, opts: &DeviceNumbering) -> Vec<PlannedDevice> 
     // Counted in u64: a start near the largest u32 cannot overflow.
     let step = u64::from(opts.step.max(1));
     let mut counters: BTreeMap<String, u64> = BTreeMap::new();
+    // The numbers given when the letters behind them stay, by counter and tag before without them: `-K1a` and `-K1b` stay together.
+    let mut together: HashMap<(String, String), u64> = HashMap::new();
+    // A number a device keeps is not given to one with other letters behind it, as if they belonged together.
+    let lettered: HashSet<&str> = if prj.device_tags.keep_letters { keep.iter().map(|t| prj.numbered_tag(t)).collect() } else { HashSet::new() };
     let mut used = keep.clone();
     let mut out: Vec<PlannedDevice> = Vec::new();
     for (_, tag, loc) in todo {
@@ -239,24 +244,38 @@ pub fn device_plan(prj: &Project, opts: &DeviceNumbering) -> Vec<PlannedDevice> 
         let (column, row) = (crate::frame::column_of(prj, loc.page, loc.pos), frame.row_of(loc.pos));
         let filled = format.fill(&letter, page, &column, &row);
         let base = filled.head;
-        let make = |dt: &Dt, name: String| Dt { name: format!("-{name}"), ..dt.clone() }.tag();
+        // A format that writes a number before the letters itself, or the counter first, has no place for the one before.
+        let prefix = if prj.device_tags.keep_prefix && !base.is_empty() && structure::prefix_of(&base).is_empty() { structure::prefix_of(&dt.name) } else { "" };
+        let make = |dt: &Dt, name: String| Dt { name: format!("-{prefix}{name}"), ..dt.clone() }.tag();
         let numbered = |letter: &str, n: u64| {
             let f = format.fill(letter, page, &column, &row);
-            f.counter.map(|(digits, after)| make(&dt, format!("{}{n:0digits$}{after}", f.head)))
+            f.counter.map(|(count, after)| make(&dt, format!("{}{}{after}", f.head, count.text(n))))
         };
-        let new = if let Some((digits, after)) = filled.counter {
+        let new = if let Some((count, after)) = filled.counter {
             // The counter of a group is the one of the format without the letters.
             let shared = opts.group.then(|| format.fill("", page, &column, &row)).and_then(|f| Some((f.head, f.counter?.1)));
             let (head, tail) = shared.as_ref().map_or((&base, &after), |(head, tail)| (head, tail));
-            let c = counters.entry(format!("{}{head}{{n}}{tail}", dt.structure())).or_insert(opts.start.into());
-            loop {
+            let counter = format!("{}{prefix}{head}{{n}}{tail}", dt.structure());
+            let keeps = prj.device_tags.keep_letters && after.is_empty() && !count.alpha;
+            let letters = if keeps { structure::counter_letters_of(&dt.name) } else { "" };
+            let bare_of = |n: u64| make(&dt, format!("{base}{}{after}", count.text(n)));
+            let tag_of = |n: u64| bare_of(n) + letters;
+            let before = dt.name.trim_end_matches('?');
+            let like = (counter.clone(), before[..before.len() - letters.len()].to_string());
+            let shared = together.get(&like).map(|n| tag_of(*n)).filter(|t| !used.contains(t));
+            let c = counters.entry(counter).or_insert(count.first(opts.start.into()));
+            let kept = |t: &str| keep.contains(t) || keeps && lettered.contains(t);
+            shared.unwrap_or_else(|| loop {
                 let n = *c;
-                let t = make(&dt, format!("{base}{n:0digits$}{after}"));
+                let t = tag_of(n);
                 *c += step;
-                if !used.contains(&t) && !beside.iter().any(|l| numbered(l, n).is_some_and(|t| keep.contains(&t))) {
+                if !used.contains(&t) && !kept(&bare_of(n)) && !beside.iter().any(|l| numbered(l, n).is_some_and(|t| kept(&t))) {
+                    if keeps && loc.untagged.is_none() {
+                        together.entry(like).or_insert(n);
+                    }
                     break t;
                 }
-            }
+            })
         } else {
             let plain = make(&dt, base.clone());
             if used.contains(&plain) {

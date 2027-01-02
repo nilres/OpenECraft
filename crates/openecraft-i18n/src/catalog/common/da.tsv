@@ -136,6 +136,7 @@ Coil voltage	Spolespænding
 Collision class	Kollisionsklasse
 Colour	Farve
 Column	Kolonne
+Column by column	Kolonne for kolonne
 Column numbering	Kolonnenummerering
 Columns	Kolonner
 Comment	Kommentar
@@ -172,6 +173,7 @@ Control	Styring
 Control voltage	Styrespænding
 Controller	Controller
 Cooling	Køling
+Copies keep it too. A format that writes a number before the letters itself replaces it.	Kopier beholder det også. Et format, der selv skriver et nummer før bogstaverne, erstatter det.
 Copper	Kobber
 Copper bars	Kobberskinner
 Copy	Kopiér
@@ -182,7 +184,9 @@ Corner radius	Hjørneradius
 Correction of the time estimate	Korrektion af tidsestimatet
 Cost of running closer than the segregation distance	Omkostning ved at løbe tættere end adskillelsesafstanden
 Count	Antal
+Counter starts again for	Tælleren begynder forfra for
 Counterpart	Modstykke
+Counting order	Tællerækkefølge
 Cover sheet	Forside
 Created by	Oprettet af
 Cross reference text	Krydsreferencetekst
@@ -226,6 +230,7 @@ Device	Enhed
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Enhed (solcellegenerator), som modulerne hører til; dens dele tæller dem så i styklisten
 Device box	Enhedsboks
 Device boxes	Enhedsbokse
+Device by device	Enhed for enhed
 Device connection point	Enhedstilslutningspunkt
 Device description	Enhedsbeskrivelse
 Device tag	Enhedsmærkning
@@ -283,8 +288,11 @@ Equipotential bonding	Potentialudligning
 Error	Fejl
 Errors	Fejl
 Escape route	Flugtvej
+Every function (=)	Hver funktion (=)
+Every location (+)	Hver placering (+)
 Every page	Hver side
 Every potential	Hvert potentiale
+Every structure designation	Hver strukturbetegnelse
 Every wire	Hver ledning
 Export	Eksport
 Export as CSV…	Eksportér som CSV…
@@ -322,6 +330,7 @@ Fluid device groups	Fluidenhedsgrupper
 Fluid netlist	Fluidnetliste
 Fluid power	Fluidteknik
 Format	Format
+Format (expression)	Format (udtryk)
 Format (placeholders)	Format (pladsholdere)
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Projektformat, der siger, om blokken gælder, f.eks. project.name = \"Line 1\"; en blok, der ikke gælder, har ingen sider; tom: den gælder
 Forms and frames	Formularer og rammer
@@ -375,6 +384,7 @@ How the programs are named, without extension, with the placeholders {project}, 
 IT system	IT-system
 Identifier	Id
 Identifying letter	Kendebogstav
+If the format ends with a counter of digits. -K1a and -K1b stay together.	Hvis formatet slutter med en tæller i cifre. -K1a og -K1b bliver sammen.
 Illuminance of the ceiling	Loftets belysningsstyrke
 Illuminance of the walls	Væggenes belysningsstyrke
 Image	Billede
@@ -418,6 +428,8 @@ Its MPP tracker (input), from 1	Dens MPP-tracker (indgang), fra 1
 Job	Ordre
 Join the Discord server	Bliv medlem af Discord-serveren
 Jumper	Bro
+Keep the letters behind the number (-K3a)	Behold bogstaverne efter nummeret (-K3a)
+Keep the number before the identifying letters (-1CR2)	Behold nummeret før kendingsbogstaverne (-1CR2)
 Keep the tags	Behold betegnelserne
 Key	Nøgle
 Key of the setting, e.g. project.warn_moved or warn_moved	Indstillingens nøgle, f.eks. project.warn_moved eller warn_moved
@@ -438,6 +450,7 @@ Last changed by	Sidst ændret af
 Layer	Lag
 Layers	Lag
 Leave out checkpoints, release projects and wiring marks	Udelad kontrolpunkter, frigivelsesprojekter og ledningsmarkeringer
+Leave out the first counter	Udelad den første tæller
 Leave the device without a tag	Lad enheden være uden betegnelse
 Left	Venstre
 Left side	Venstre side
@@ -653,6 +666,8 @@ Number the device	Nummerér enheden
 Number the sections 1, 2, 3 … on every level first	Nummerér først afsnittene 1, 2, 3 … på hvert niveau
 Numbering schemes of the revision index	Nummereringsskemaer for revisionsindekset
 Numbering schemes of wires and devices	Nummereringsskemaer for ledninger og enheder
+Numbers kept for each page with connections, where the next page starts after them (0: none)	Numre reserveret til hver side med forbindelser; næste side begynder efter dem (0: ingen)
+Numbers kept per page	Reserverede numre pr. side
 Numbers the slots of the cards of a rack in the order of its table	Nummererer pladserne for kortene i et rack i den rækkefølge, de står i dets tabel
 OK	OK
 Object	Objekt
@@ -681,6 +696,7 @@ Operations	Operationer
 Option	Indstilling
 Option {}: {} is not one of its choices	Indstillingen {}: {} er ikke en af dens valgmuligheder
 Order number	Bestillingsnummer
+Order the connections are counted in: columns or rows (page after page) or devices (device by device, by the tag of the source)	Rækkefølgen, forbindelserne tælles i: columns eller rows (kolonner eller rækker, side for side) eller devices (enhed for enhed, efter kildens betegnelse)
 Orientation	Retning
 Origin	Oprindelse
 Other	Andet
@@ -911,6 +927,7 @@ Round	Rund
 Route	Før
 Routing	Føring
 Routing rules	Føringsregler
+Row by row	Række for række
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Række for række (fra venstre mod højre, derefter ned) i stedet for kolonne for kolonne (oppefra og ned, derefter mod højre)
 Rows	Rækker
 Rows of modules (east-west: rows of pairs)	Modulrækker (øst-vest: rækker af par)
@@ -956,6 +973,7 @@ Show the logos of the catalogs	Vis katalogernes logoer
 Show the page that was open last in the reopened project	Vis den side, der sidst var åben, i det genåbnede projekt
 Show the row after the column	Vis rækken efter kolonnen
 Side	Side
+Sign before the name, per identifying letter	Tegn før navnet, pr. kendingsbogstav
 Sign in	Log på
 Sign in with Cloudflare Access	Log ind med Cloudflare Access
 Sign in with Cloudflare Access in the web browser…	Login med Cloudflare Access i webbrowseren…
@@ -1059,6 +1077,7 @@ The copies get the next number after the highest one of their structure or secti
 The doors shown closed (otherwise they are left out and the inside shows)	Dørene vist lukket (ellers udelades de, og indersiden ses)
 The drawing has more than {} objects	Tegningen har mere end {} objekter
 The export profile {} is no scheme of a table	Eksportprofilen {} er ikke et skema for en tabel
+The first number with a text has no counter: 24V, 24V.2, 24V.3	Det første nummer med en tekst har ingen tæller: 24V, 24V.2, 24V.3
 The first {} of {} rows	De første {} af {} rækker
 The freestanding PV array {} stands outside the plot boundary	Det jordmonterede solcellefelt {} står uden for grundgrænsen
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Blændingen vurderes på antagne siddepladser: i et gitter, siddende, med blik langs rummets to akser

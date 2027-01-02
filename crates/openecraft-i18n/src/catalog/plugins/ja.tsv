@@ -9,6 +9,8 @@ A connection needs two different connection points	接続には異なる 2 つ�
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	制約は、盤内の 2 つの要素の位置関係を示します。要素は移動でき、自動では追従しません。対処: 要素を元に戻すか、制約の値を変更するか、制約を削除します。
 A copper bar needs at least one segment	銅バーには 1 つ以上の区間が必要です
 A device cannot join itself	デバイスを自分自身と結合することはできません
+A device numbered again keeps the letters behind its number (-K3a), if the format ends with a counter of digits; devices that differ in them only stay together (default off)	形式が数字のカウンターで終わる場合、番号を付け直したデバイスは番号の後の文字を保持します（-K3a）。その文字だけが異なるデバイスは一緒のままです（既定はオフ）
+A device numbered again or copied keeps the number before its identifying letters (-1CR2), unless the format writes one there (default off)	番号を付け直した、またはコピーしたデバイスは識別文字の前の番号を保持します（-1CR2）。形式がそこに番号を書く場合を除きます（既定はオフ）
 A mounting plane cannot be parallel to {}	取付面は {} と平行にできません
 A new formula {} needs its formula	新しい数式 {} には式が必要です
 A new page type needs the built-in type it is based on: {}	新しいページタイプには基になる組み込みタイプが必要です：{}
@@ -497,7 +499,7 @@ Forgets the whole record instead: every wire is new again	代わりに記録を�
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], headings [columns], subtotals, carry, align {column: Left, Center or Right}	フォーム: title、columns、rows、filters [{column, op, value, negated, inactive}]、sort [{column, descending}]、group、blank_repeats、widths、text_size、graphic (端子図とケーブル図を図面として出力), totals [columns], hide_sums, shade_rows, new_page [columns], headings [columns], subtotals, carry, align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	デバイス名の形式、フォーマット言語の式：letter、n（カウンター、単独または pad(n, width)）、page、column と row を & で連結。既定はプロジェクトのタグ形式（device_tags）、なければ letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	デバイス名の形式、フォーマット言語の式：letter、n（カウンター、単独または pad(n, width)）、page、column と row を & で連結。例：letter & pad_digits(page, 2) & \".\" & column & row は -Q09.2B
-Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	スキーム format の書式: {n} (カウンター)、{page}、{column}、{row}、{potential}、{kind}、{color}、{cross_section}
+Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}; expression: page & \".\" & n	スキーム format の書式: {n} (カウンター)、{page}、{column}、{row}、{potential}、{kind}、{color}、{cross_section}; expression: page & \".\" & n
 Formats per identifying letter	識別文字ごとの書式
 Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, round, ceil, floor, min, max, if, step	数式: 数値、\"テキスト\"、名前、+ - * / ^、比較、& と sqrt、abs、round、ceil、floor、min、max、if、step
 Foundation earth electrode: how far inside the outer walls (default 100), ring: how far outside them (default 1000), mm	基礎接地極：外壁の内側への距離 (既定 100)、環状：外側への距離 (既定 1000)、mm
@@ -585,7 +587,7 @@ Greatest distance of the conductor holders, mm (default 1000)	導体支持金具
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	レールに沿った屋根フックの最大間隔 (野立て：架台に沿った杭の最大間隔) (mm)
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	ページのグリッドサイズ（mm）。エディターのグリッドサイズのいずれか（表示 › グリッドサイズ）で、エディターとコマンドはこのページでこれにスナップします（回路図ページ、概要ページ、図形ページのみ）。0：独自のものなし、エディターではユーザーのグリッドサイズ、コマンドでは 4 mm を適用
 Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	1 つだけ有効にできるオプションのグループ (例: Voltage) (空欄: なし)。グループの他のオプションが有効な間は、このオプションは無効になります
-Groups in their order, in place of those there (empty list: none): the first that takes a connection numbers it, the settings number the rest. Each an object: name, by (general, plc, device, property), device (its tag), group (the grouping property), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (subcounter: an object with scope (potential, page, project) and separator), skip_kinds, trades, functions and conductors (the filter, as in a scheme)	順番どおりのグループ。既存のものを置き換えます (空のリスト: なし): 接続を対象にする最初のグループが番号を付け、残りには設定で番号を付けます。それぞれオブジェクト: name, by (general, plc, device, property), device (デバイスタグ), group (グループ化のプロパティ), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (サブカウンター: scope (potential, page, project) と separator のオブジェクト), skip_kinds, trades, functions, conductors (スキームと同じフィルター)
+Groups in their order, in place of those there (empty list: none): the first that takes a connection numbers it, the settings number the rest. Each an object: name, by (general, plc, device, property), device (its tag), group (the grouping property), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format, Expression), format, prefix, start, step, digits, order, reset, reserve, skip_first, sub (subcounter: an object with scope (potential, page, project) and separator), skip_kinds, trades, functions and conductors (the filter, as in a scheme)	順番どおりのグループ。既存のものを置き換えます (空のリスト: なし): 接続を対象にする最初のグループが番号を付け、残りには設定で番号を付けます。それぞれオブジェクト: name, by (general, plc, device, property), device (デバイスタグ), group (グループ化のプロパティ), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format, Expression), format, prefix, start, step, digits, order, reset, reserve, skip_first, sub (サブカウンター: scope (potential, page, project) と separator のオブジェクト), skip_kinds, trades, functions, conductors (スキームと同じフィルター)
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	アイテムをアセンブリにグループ化し、まとめて選択、移動できるようにします。名前を指定しない場合、アイテムはアセンブリから外れます
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	生成するグループ。ワイルドカード使用可 (-X*、-W1)。空: すべて
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	部品の基準点: 機器のレール取付部の start (左端または上端)、center (既定) または end。背面の top_left, top, top_right, left, middle, right, bottom_left, bottom または bottom_right。部品の取付穴は hole1, hole2 …
@@ -1862,6 +1864,7 @@ The second program instead, which cuts only the holding tabs that the first one 
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	順番どおりのセグメント: キー key (セグメント points は項目の接続点と比較されます)、表示名 name (既定: そのキーの同梱セグメントの名前)、新しい番号のステップ step (既定 1) を持つオブジェクト
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	窓のガラスに汚れが残す昼光の割合、0より大きく1まで(初期値 0.9)
 The share of the wire's length must be from 0 to 1	電線の長さの割合は 0 から 1 の範囲で指定してください
+The sign pages show before the names of a device group in place of -: an object of identifying letters and signs (empty: none), which replaces the one before. The sign is left out only where a tag shows no structure; the project keeps the -	ページがデバイスグループの名前の前に - の代わりに表示する記号。識別文字と記号のオブジェクト（空: なし）で、以前の設定を置き換えます。記号が省略されるのは構造を表示しない場合だけです。プロジェクトは - を保持します
 The standard of the project whose items are sent, to its own master library; default: general	項目を送信するプロジェクトの規格。その規格のマスターライブラリに送信されます。既定: general
 The standard to copy it from (default: the one it resolves from)	コピー元の規格 (既定: 解決元の規格)
 The standard to copy it into	コピー先の規格
@@ -2041,6 +2044,7 @@ Where contact images are drawn: symbol (below the symbol, default) or bottom (at
 Where features go: [{\"feature\": code or description, \"property\": a property such as part.width or the name of a line of the technical data, \"pattern\": text with {value}, {unit} and {feature}}]	特性の入力先: [{\"feature\": コードまたは説明, \"property\": part.width などのプロパティ、または技術データの行の名前, \"pattern\": {value}、{unit}、{feature} を使えるテキスト}]
 Where its middle goes in the floor plan of the room, mm along x (with z)	部屋の平面図でその中心を置く位置、x 方向の mm(z とともに)
 Where its middle goes in the floor plan of the room, mm along z (with x)	部屋の平面図でその中心を置く位置、z 方向の mm(x とともに)
+Where the counter starts again: project (nowhere), function (=), location (+), structure (the whole structure designation) or page	カウンターを再開する単位: project (なし)、function (=)、location (+)、structure (構造名称全体)、page (ページ)
 Where the drawing's origin lies: x in mm of the page (of the building under a level)	図面の原点の位置：x、ページ（レベルの下では建物）の mm 単位
 Where the drawing's origin lies: y in mm of the page, down (z of the building under a level)	図面の原点の位置：y、ページの mm 単位、下向き（レベルの下では建物の z）
 Where the features of a product go; those without a row are read as without a scheme	製品の特性の入力先。行のない特性はスキームなしの場合と同じように読み込みます
@@ -2129,6 +2133,7 @@ left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_l
 left, right, above or below in the symbol's own orientation, or auto	シンボル自身の向きでの left, right, above または below, または auto
 left, right, above or below on the page, or auto (default)	ページ上の left, right, above または below, または auto (既定)
 letter = format, one per line, e.g. Q = letter & page & column	文字 = 書式、1行に1つ。例: Q = letter & page & column
+letter = sign, one per line, e.g. W = for none; pages show it in place of -	文字 = 記号、1 行に 1 つ、例: W = はなし。ページは - の代わりに表示します
 limit must be at least 1 and offset at least 0	limit は 1 以上、offset は 0 以上である必要があります
 main (default), supplementary or functional	main (既定)、supplementary または functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm、in（小数インチ）または fraction（1/16 までの分数インチ）
@@ -2149,7 +2154,7 @@ project, page, device, function, terminal, plc, cable or part	project、page、d
 project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>	project、page:<名前>、device:<タグ>、function:<シンボル ID>、cable:<タグ> または part:<番号>
 pvc or xlpe	pvc または xlpe
 scale, scale_round or keep	scale、scale_round または keep
-sequential, page_column, potential or format	sequential、page_column、potential または format
+sequential, page_column, potential, format or expression	sequential、page_column、potential、format または expression
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel、stainless_steel、aluminium、または plastic
 source, target or none	source（ソース）、target（接続先）または none（なし）
 take is a list of property keys	take はプロパティキーのリストです

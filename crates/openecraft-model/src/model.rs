@@ -3864,10 +3864,12 @@ pub enum NumberScheme {
     Potential,
     /// After the format of the numbering settings (`{page}.{column}.{n}` …).
     Format,
+    /// After it as an expression of the format language (`page & "." & column & "." & n`, roadmap F25.6).
+    Expression,
 }
 
 impl NumberScheme {
-    pub const ALL: [NumberScheme; 4] = [NumberScheme::Sequential, NumberScheme::PageColumn, NumberScheme::Potential, NumberScheme::Format];
+    pub const ALL: [NumberScheme; 5] = [NumberScheme::Sequential, NumberScheme::PageColumn, NumberScheme::Potential, NumberScheme::Format, NumberScheme::Expression];
 
     pub const fn key(self) -> &'static str {
         match self {
@@ -3875,6 +3877,7 @@ impl NumberScheme {
             NumberScheme::PageColumn => "page_column",
             NumberScheme::Potential => "potential",
             NumberScheme::Format => "format",
+            NumberScheme::Expression => "expression",
         }
     }
 
@@ -3886,6 +3889,7 @@ impl NumberScheme {
             NumberScheme::PageColumn => tr("Page / column (3.4.1)"),
             NumberScheme::Potential => tr("Potential name (L1, +24V, otherwise counted)"),
             NumberScheme::Format => tr("Format (placeholders)"),
+            NumberScheme::Expression => tr("Format (expression)"),
         }
     }
 }
@@ -4646,7 +4650,8 @@ pub struct WireNumbering {
     /// Format of the scheme `Format`: `{n}` counter (counted per value of the rest of
     /// the format), `{page}`, `{column}`, `{row}`, `{potential}` (name of a named
     /// potential), `{kind}` (L, N, PE … of its definition), `{color}`,
-    /// `{cross_section}`. Without `{n}`, connections with the same text share it.
+    /// `{cross_section}`. Without `{n}`, connections with the same text share it. Of the scheme
+    /// `Expression`: an expression in the format language.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub format: String,
     /// Minimum digits of the counter (leading zeros).
@@ -4655,6 +4660,8 @@ pub struct WireNumbering {
     /// Counting step.
     #[serde(skip_serializing_if = "is_one", default = "one")]
     pub step: u32,
+    #[serde(flatten)]
+    pub counter: designation_schemes::CounterOptions,
     /// The connections that get a number; the others lose an automatic one.
     #[serde(flatten)]
     pub filter: designation_schemes::ConnectionFilter,
@@ -4677,7 +4684,7 @@ fn is_one(v: &u32) -> bool {
 
 impl Default for WireNumbering {
     fn default() -> Self {
-        WireNumbering { scheme: NumberScheme::Sequential, per: NumberPer::Connection, prefix: String::new(), start: 1, format: String::new(), digits: 0, step: 1, filter: Default::default(), groups: Vec::new(), hidden: false }
+        WireNumbering { scheme: NumberScheme::Sequential, per: NumberPer::Connection, prefix: String::new(), start: 1, format: String::new(), digits: 0, step: 1, counter: Default::default(), filter: Default::default(), groups: Vec::new(), hidden: false }
     }
 }
 

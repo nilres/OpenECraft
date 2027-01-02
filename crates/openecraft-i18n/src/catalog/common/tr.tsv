@@ -136,6 +136,7 @@ Coil voltage	Bobin gerilimi
 Collision class	Çakışma sınıfı
 Colour	Renk
 Column	Sütun
+Column by column	Sütun sütun
 Column numbering	Sütun numaralandırması
 Columns	Sütunlar
 Comment	Açıklama
@@ -172,6 +173,7 @@ Control	Kumanda
 Control voltage	Kumanda gerilimi
 Controller	Kontrolör
 Cooling	Soğutma
+Copies keep it too. A format that writes a number before the letters itself replaces it.	Kopyalar da onu korur. Harflerden önce kendisi numara yazan bir biçim onun yerini alır.
 Copper	Bakır
 Copper bars	Bakır baralar
 Copy	Kopyala
@@ -182,7 +184,9 @@ Corner radius	Köşe yarıçapı
 Correction of the time estimate	Süre tahmini düzeltmesi
 Cost of running closer than the segregation distance	Ayırma mesafesinden daha yakın geçmenin maliyeti
 Count	Adet
+Counter starts again for	Sayaç şunun için yeniden başlar
 Counterpart	Karşı parça
+Counting order	Sayma sırası
 Cover sheet	Kapak sayfası
 Created by	Oluşturan
 Cross reference text	Çapraz referans metni
@@ -226,6 +230,7 @@ Device	Cihaz
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Modüllerin ait olduğu cihaz (PV jeneratörü); parçaları onları malzeme listesinde sayar
 Device box	Cihaz kutusu
 Device boxes	Cihaz kutuları
+Device by device	Cihaz cihaz
 Device connection point	Cihaz bağlantı noktası
 Device description	Cihaz tanımı
 Device tag	Cihaz etiketi
@@ -284,8 +289,11 @@ Equipotential bonding	Eş potansiyel kuşaklama
 Error	Hata
 Errors	Hatalar
 Escape route	Kaçış yolu
+Every function (=)	Her işlev (=)
+Every location (+)	Her konum (+)
 Every page	Her sayfa
 Every potential	Her potansiyel
+Every structure designation	Her yapı tanımı
 Every wire	Her tel
 Export	Dışa aktar
 Export as CSV…	CSV olarak dışa aktar…
@@ -323,6 +331,7 @@ Fluid device groups	Akışkan cihaz grupları
 Fluid netlist	Akışkan ağ listesi
 Fluid power	Akışkan gücü
 Format	Format
+Format (expression)	Format (ifade)
 Format (placeholders)	Format (yer tutucular)
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Bloğun geçerli olup olmadığını söyleyen proje formatı, örn. project.name = \"Line 1\"; geçerli olmayan bloğun sayfası yoktur; boş: geçerlidir
 Forms and frames	Formlar ve çerçeveler
@@ -376,6 +385,7 @@ How the programs are named, without extension, with the placeholders {project}, 
 IT system	IT sistemi
 Identifier	Tanımlayıcı
 Identifying letter	Tanıtıcı harf
+If the format ends with a counter of digits. -K1a and -K1b stay together.	Biçim rakamlı bir sayaçla bitiyorsa. -K1a ve -K1b birlikte kalır.
 Illuminance of the ceiling	Tavanın aydınlık şiddeti
 Illuminance of the walls	Duvarların aydınlık şiddeti
 Image	Görüntü
@@ -419,6 +429,8 @@ Its MPP tracker (input), from 1	MPP izleyicisi (giriş), 1'den itibaren
 Job	İş emri
 Join the Discord server	Discord sunucusuna katıl
 Jumper	Köprü
+Keep the letters behind the number (-K3a)	Numaradan sonraki harfleri koru (-K3a)
+Keep the number before the identifying letters (-1CR2)	Tanım harflerinden önceki numarayı koru (-1CR2)
 Keep the tags	Etiketleri koru
 Key	Anahtar
 Key of the setting, e.g. project.warn_moved or warn_moved	Ayarın anahtarı, ör. project.warn_moved veya warn_moved
@@ -439,6 +451,7 @@ Last changed by	Son değiştiren
 Layer	Katman
 Layers	Katmanlar
 Leave out checkpoints, release projects and wiring marks	Kontrol noktalarını, yayım projelerini ve kablolama işaretlerini dahil etme
+Leave out the first counter	İlk sayacı atla
 Leave the device without a tag	Cihazı etiketsiz bırak
 Left	Sol
 Left side	Sol taraf
@@ -654,6 +667,8 @@ Number the device	Cihazı numaralandır
 Number the sections 1, 2, 3 … on every level first	Önce bölümleri her düzeyde 1, 2, 3 … olarak numaralandır
 Numbering schemes of the revision index	Revizyon dizininin numaralama şemaları
 Numbering schemes of wires and devices	Tellerin ve cihazların numaralandırma şemaları
+Numbers kept for each page with connections, where the next page starts after them (0: none)	Bağlantısı olan her sayfa için ayrılan numaralar; sonraki sayfa bunlardan sonra başlar (0: yok)
+Numbers kept per page	Sayfa başına ayrılan numaralar
 Numbers the slots of the cards of a rack in the order of its table	Bir rafın kartlarının yuvalarını tablosunun sırasına göre numaralandırır
 OK	Tamam
 Object	Nesne
@@ -682,6 +697,7 @@ Operations	İşlemler
 Option	Seçenek
 Option {}: {} is not one of its choices	Seçenek {}: {} geçerli bir seçim değil
 Order number	Sipariş numarası
+Order the connections are counted in: columns or rows (page after page) or devices (device by device, by the tag of the source)	Bağlantıların sayılma sırası: columns veya rows (sütunlar veya satırlar, sayfa sayfa) ya da devices (cihaz cihaz, kaynağın tanımına göre)
 Orientation	Yön
 Origin	Köken
 Other	Diğer
@@ -912,6 +928,7 @@ Round	Yuvarlak
 Route	Yönlendir
 Routing	Yönlendirme
 Routing rules	Yönlendirme kuralları
+Row by row	Satır satır
 Row by row (left to right, then down) instead of column by column (top to bottom, then right)	Sütun sütun (yukarıdan aşağıya, sonra sağa) yerine satır satır (soldan sağa, sonra aşağıya)
 Rows	Sıralar
 Rows of modules (east-west: rows of pairs)	Modül sıraları (doğu-batı: çift sıraları)
@@ -958,6 +975,7 @@ Show the page that was open last in the reopened project	Yeniden açılan projed
 Show the row after the column	Satırı sütundan sonra göster
 Shown instead of the length; empty: the length	Uzunluğun yerine gösterilir; boş: uzunluk
 Side	Taraf
+Sign before the name, per identifying letter	Addan önceki işaret, tanım harfine göre
 Sign in	Oturum aç
 Sign in with Cloudflare Access	Cloudflare Access ile oturum aç
 Sign in with Cloudflare Access in the web browser…	Web tarayıcısında Cloudflare Access ile oturum açılıyor…
@@ -1062,6 +1080,7 @@ The door and its devices dashed over the mounting plate	Montaj plakasının üst
 The doors shown closed (otherwise they are left out and the inside shows)	Kapılar kapalı gösterilir (aksi halde çıkarılır ve iç kısım görünür)
 The drawing has more than {} objects	Çizimde {} nesneden fazlası var
 The export profile {} is no scheme of a table	Dışa aktarma profili {} bir tablo şeması değil
+The first number with a text has no counter: 24V, 24V.2, 24V.3	Bir metnin ilk numarasında sayaç yoktur: 24V, 24V.2, 24V.3
 The first {} of {} rows	İlk {} satır (toplam {})
 The freestanding PV array {} stands outside the plot boundary	Arazi tipi PV dizisi {} arsa sınırının dışında duruyor
 The front on the left, the top above the bottom beside it; views placed by hand go back to the automatic places	Solda ön görünüş, yanında üst görünüş alt görünüşün üstünde; elle yerleştirilen görünüşler otomatik yerlerine döner

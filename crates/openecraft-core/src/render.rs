@@ -950,9 +950,9 @@ fn draw_page_symbol(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: usize,
     d.begin_symbol(def, s);
     let placed = symbol_fields::with_places(def, s, &prj.function_of(s).function_text);
     if tag != s.tag || s.is_placement() || !prj.languages.display.is_empty() {
-        draw_symbol_resolved(d, def, &with_function_texts(prj, &placed, tag), ink, (&property, &refs, Some(&picture), Some(&prj.structures.notation)));
+        draw_symbol_resolved(d, def, &with_function_texts(prj, &placed, tag), ink, (&property, &refs, Some(&picture), Some(prj)));
     } else {
-        draw_symbol_resolved(d, def, &placed, ink, (&property, &refs, Some(&picture), Some(&prj.structures.notation)));
+        draw_symbol_resolved(d, def, &placed, ink, (&property, &refs, Some(&picture), Some(prj)));
     }
     draw_annotations(d, prj, idx, page_i, export, xrefs, def, s, ink);
     d.end_symbol();
@@ -1010,9 +1010,9 @@ type Pictures<'a> = Option<&'a dyn Fn(PictureSource) -> Option<crate::document::
 type References<'a> = &'a dyn Fn(&str) -> Option<Vec<references::Reference>>;
 
 /// What the fields of a placed symbol show: its properties, its cross references, the
-/// pictures of its parts and the notation its tag fields are shown in (the tag of the
+/// pictures of its parts and the project that says how its tag fields are shown (the tag of the
 /// instance stays in the default notation, which the fields parse).
-type Resolve<'a> = (&'a dyn Fn(&str) -> Shown, References<'a>, Pictures<'a>, Option<&'a crate::structure::notation::Notation>);
+type Resolve<'a> = (&'a dyn Fn(&str) -> Shown, References<'a>, Pictures<'a>, Option<&'a Project>);
 
 fn draw_symbol_resolved(d: &mut dyn Draw, def: &SymbolDef, s: &SymbolInst, ink: Ink, resolve: Resolve) {
     // A device box drawn to its size or its outline.
@@ -1056,9 +1056,9 @@ pub fn draw_prims(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: Ink) {
     draw_prims_resolved(d, prims, s, ink, (&|key| s.values.get(key).cloned().unwrap_or_default().into(), &|_| None, None, None), true);
 }
 
-/// The text of a field; the tag fields parse the stored tag and show it in `notation`.
-pub fn field_text(s: &SymbolInst, kind: FieldKind, notation: Option<&crate::structure::notation::Notation>) -> String {
-    let show = |t: &str| notation.map_or_else(|| t.to_owned(), |n| n.show(t));
+/// The text of a field; the tag fields parse the stored tag and show it as the pages of `prj` do.
+pub fn field_text(s: &SymbolInst, kind: FieldKind, prj: Option<&Project>) -> String {
+    let show = |t: &str| prj.map_or_else(|| t.to_owned(), |prj| prj.printed_tag(t));
     match kind {
         FieldKind::Label => s.label.clone(),
         FieldKind::FunctionText => s.function_text.clone(),
@@ -1112,7 +1112,7 @@ fn draw_outlined(d: &mut dyn Draw, pts: &[P], closed: bool, width: f32, pen: Ink
 /// Symbol graphics, with or without the label fields (`labels`). Graphics with a colour
 /// of their own keep it in the line and frame inks (a coloured logo in the artwork of a
 /// plot frame), not when highlighted or greyed.
-fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: Ink, (property, refs, pictures, notation): Resolve, labels: bool) {
+fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: Ink, (property, refs, pictures, prj): Resolve, labels: bool) {
     let tf = |q: P| s.pos + q.transform(s.rot, s.mirror);
     let text_ink = if ink == Ink::Line { Ink::Text } else { ink };
     let own = |color: &Option<[u8; 3]>, base: Ink| if matches!(ink, Ink::Line | Ink::Frame) { color.map(Ink::Color).unwrap_or(base) } else { base };
@@ -1121,9 +1121,9 @@ fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: In
     let mut seen: Vec<String> = Vec::new();
     for prim in prims {
         match prim {
-            Prim::PropertyBlock(block) => draw_property_block(d, block, s, ink, property, refs, notation),
+            Prim::PropertyBlock(block) => draw_property_block(d, block, s, ink, property, refs, prj),
             // Only the symbol editor draws a symbol with its conditions.
-            Prim::When { draw, .. } => draw_prims_resolved(d, std::slice::from_ref(draw), s, ink, (property, refs, pictures, notation), labels),
+            Prim::When { draw, .. } => draw_prims_resolved(d, std::slice::from_ref(draw), s, ink, (property, refs, pictures, prj), labels),
             Prim::Line { a, b, dashed, color, width } => {
                 let (a, b, width, pen) = (tf(*a), tf(*b), if *width > 0.0 { *width } else { SYMBOL_W }, own(color, ink));
                 match beyond_dashed(*dashed, width) {
@@ -1194,7 +1194,7 @@ fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: In
                     s.user_defined.texts.get(&symbol_fields::key(*kind, before))
                 };
                 let name = match kind {
-                    FieldKind::Tag | FieldKind::TagName | FieldKind::Product(_) => field_text(s, *kind, notation),
+                    FieldKind::Tag | FieldKind::TagName | FieldKind::Product(_) => field_text(s, *kind, prj),
                     _ => String::new(),
                 };
                 let t = match kind {
@@ -1227,7 +1227,7 @@ fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: In
     }
 }
 
-fn draw_property_block(d: &mut dyn Draw, block: &crate::symbols::PropertyBlock, s: &SymbolInst, ink: Ink, property: &dyn Fn(&str) -> Shown, refs: References, notation: Option<&crate::structure::notation::Notation>) {
+fn draw_property_block(d: &mut dyn Draw, block: &crate::symbols::PropertyBlock, s: &SymbolInst, ink: Ink, property: &dyn Fn(&str) -> Shown, refs: References, prj: Option<&Project>) {
     // Text, page and symbol of a cross reference, field.
     let mut lines: Vec<(String, Option<LinkTarget>, Option<String>)> = Vec::new();
     // The parts of the lines that have some, common to all rows: their columns are one grid.
@@ -1247,7 +1247,7 @@ fn draw_property_block(d: &mut dyn Draw, block: &crate::symbols::PropertyBlock, 
                 }
                 (shown.text, Some(key.clone()))
             }
-            BlockRow::Field(kind) => (field_text(s, *kind, notation), Some(field_name(*kind))),
+            BlockRow::Field(kind) => (field_text(s, *kind, prj), Some(field_name(*kind))),
             BlockRow::Text(text) => (text.clone(), None),
         };
         if !value.is_empty() { lines.extend(value.split('\n').map(|line| (line.trim_end_matches('\r').to_owned(), None, field.clone()))); }
@@ -2016,7 +2016,7 @@ fn tag_block_layout(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, 
 fn tag_block_lines(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, s: &SymbolInst) -> (Vec<TagLine>, TagSide) {
     let mut lines: Vec<TagLine> = if def.has_function_text_field() { Vec::new() } else { extent::function_text(prj, s).lines().map(|l| TagLine::text(l.to_string(), 2.0, "FUNCTION_TEXT")).collect() };
     lines.extend(references::in_tag_block(prj, idx, page_i, def, s).into_iter().map(|r| TagLine { text: r.text, size: 2.0, reference: true, target: r.page.map(|page| (page, r.sym_id)), field: None }));
-    let tag = (!s.tag.is_empty() && !hides_tag(prj, page_i, def, s) && !def.has_tag_field()).then(|| TagLine::text(prj.structures.notation.show(&structure::relative_at(&prj.pages[page_i], s.pos, &s.tag)), TAG_SIZE, "TAG"));
+    let tag = (!s.tag.is_empty() && !hides_tag(prj, page_i, def, s) && !def.has_tag_field()).then(|| TagLine::text(prj.printed_tag(&structure::relative_at(&prj.pages[page_i], s.pos, &s.tag)), TAG_SIZE, "TAG"));
     let usual = TagSide::order(s)[0];
     if s.tag_offset.is_some() {
         lines.splice(0..0, tag);
@@ -3256,7 +3256,7 @@ impl PageTags<'_> {
     /// The tag of a device as printed, in the notation of the project.
     fn text(&self, prj: &Project, e: &Enclosure, it: &PanelItem) -> String {
         let tag = if self.short { crate::structure::marked_tag(&it.tag, &e.name) } else { it.tag.clone() };
-        prj.structures.notation.show(&tag)
+        prj.printed_tag(&tag)
     }
 
     /// What a view shows, whose settings are filled in, with the numbers of the legend of its page.

@@ -140,3 +140,42 @@ fn a_device_of_a_project_without_an_id_is_left_out_of_the_file() {
         assert_eq!(listed["schemes"][0]["groups_without_device"], lost);
     }
 }
+
+/// The rules of the tags (F25.7) go with the scheme file, and a file whose format breaks a rule is refused.
+#[test]
+fn the_rules_of_device_tags_go_to_another_project_with_the_scheme() {
+    let mut a = demo_session();
+    let rules = json!({ "by_format": true, "format": "letter & page & \".\" & alpha(n)", "keep_prefix": true, "keep_letters": true, "signs": { "W": "", "X": "*" } });
+    run(&mut a, "device_tags", rules).unwrap();
+    run(&mut a, "set_designation_scheme", json!({ "name": "Tags", "current": "devices" })).unwrap();
+    let file = run(&mut a, "export_designation_scheme", json!({ "name": "Tags" })).unwrap();
+    let mut b = demo_session();
+    run(&mut b, "import_designation_scheme", json!({ "json": file["json"] })).unwrap();
+    run(&mut b, "use_designation_scheme", json!({ "name": "Tags" })).unwrap();
+    assert_eq!(b.project().unwrap().device_tags, a.project().unwrap().device_tags);
+    assert!(b.project().unwrap().device_tags.keep_prefix);
+    let broken = file["json"].as_str().unwrap().replace("alpha(n)", "n & column");
+    assert!(run(&mut b, "import_designation_scheme", json!({ "json": broken })).is_err());
+}
+
+/// The format and the options of its counter (F25.6) go with the scheme file, of the settings and of a group.
+#[test]
+fn the_format_and_the_counter_of_wire_numbers_go_to_another_project_with_the_scheme() {
+    let mut a = demo_session();
+    let group = json!({ "name": "Cards", "by": "plc", "scheme": "Expression", "format": "object.tag & \".\" & alpha(n, \"AKS\")", "reset": "page" });
+    let set = json!({ "scheme": "expression", "format": "page & \".\" & n", "order": "rows", "reset": "structure", "reserve": 10, "skip_first": true, "groups": [group] });
+    run(&mut a, "set_wire_numbering", set).unwrap();
+    run(&mut a, "set_designation_scheme", json!({ "name": "Plant", "current": "wires" })).unwrap();
+    let file = run(&mut a, "export_designation_scheme", json!({ "name": "Plant" })).unwrap();
+    let mut b = demo_session();
+    run(&mut b, "import_designation_scheme", json!({ "json": file["json"] })).unwrap();
+    run(&mut b, "use_designation_scheme", json!({ "name": "Plant" })).unwrap();
+    assert_eq!(b.project().unwrap().wire_numbering, a.project().unwrap().wire_numbering);
+    assert_eq!(b.project().unwrap().wire_numbering.counter.reserve, 10);
+    for s in [&mut a, &mut b] {
+        run(s, "renumber_wires", json!({ "overwrite_fixed": true })).unwrap();
+    }
+    assert_eq!(numbers(a.project().unwrap()), numbers(b.project().unwrap()));
+    let broken = file["json"].as_str().unwrap().replace("AKS", "AKA");
+    assert!(run(&mut b, "import_designation_scheme", json!({ "json": broken })).is_err());
+}

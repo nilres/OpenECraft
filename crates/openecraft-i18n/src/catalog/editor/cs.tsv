@@ -2027,6 +2027,7 @@ Named copy of this form, for report blocks	Pojmenovaná kopie tohoto formuláře
 Names as its author	Jako autora uvádí
 Names of the programs	Názvy programů
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Názvy: letter (identifikační písmena), n (čítač), page, column a row (kde je zařízení umístěno), spojené znakem &; pad_digits(page, 2) zapíše stranu 9 jako 09. Bez n dostane druhé zařízení na stejném místě .2.
+Names: n (counter), page, column, row, potential, kind, color, cross_section, and with a value behind them page, connection, potential, source, target and object: source.tag, potential.voltage. alpha(n, \"AKS\") counts A, K, S, AA; pad(n, 3, \"_\") fills the counter; hide_if(row, row = \"A\") leaves a value out.	Názvy: n (čítač), page, column, row, potential, kind, color, cross_section a s hodnotou za nimi page, connection, potential, source, target a object: source.tag, potential.voltage. alpha(n, \"AKS\") počítá A, K, S, AA; pad(n, 3, \"_\") doplní čítač; hide_if(row, row = \"A\") vynechá hodnotu.
 Navigators	Navigátory
 Negated	Negovaný
 Nested in {}	Vnořeno do {}
@@ -2508,6 +2509,7 @@ Pages in the structure of their group	Stránky ve struktuře své skupiny
 Pages of revision {}	Stránky revize {}
 Pages of the panel layout and of buildings stay in their project	Stránky rozvržení rozváděče a budov zůstávají ve svém projektu
 Pages of the selected block	Stránky vybraného bloku
+Pages show this sign in place of -. Without one a tag that shows a structure keeps the -. The project itself always keeps it.	Stránky ukazují tento znak místo -. Bez znaku si označení, které ukazuje strukturu, ponechá -. Projekt sám si ho ponechá vždy.
 Pages sorted by designation	Stránky seřazené podle označení
 Pages, panel layout and plans	Stránky, rozvržení rozváděče a plány
 Pair cross-reference	Párový odkaz
@@ -4137,6 +4139,7 @@ Wheel and touch	Kolečko a dotyk
 Wheel: zoom · drag: move · click on a room: its floor plan	Kolečko: zoom · tažení: posun · klik na místnost: její půdorys
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Kolečko: zoom · tažení: posun · klik na místnost: její půdorys · tažení rohu hranice pozemku
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Kolečko: zoom · pravé tlačítko: zrušit · grafika se přichytává na 0,5 mm, přípojné body na rastr 4 mm
+When devices are numbered again	Při novém číslování zařízení
 When it differs from the page	Pokud se liší od stránky
 Where	Poloha
 Where it is on its way; drag to put it there by hand	Kde se na své dráze nachází; tažením jej tam nastavíte ručně
@@ -4347,6 +4350,7 @@ not translated into {}	nepřeloženo do jazyka {}
 only here: taking over removes it	jen zde: převzetí jej odebere
 only there: taking over adds it	jen tam: převzetí jej přidá
 own class	vlastní třída
+pad(n, 3, \"_\") fills it with another character than 0, and alpha(n) counts in letters (A to Z, then AA) behind a separator: letter & page & \".\" & alpha(n).	pad(n, 3, \"_\") ho doplní jiným znakem než 0 a alpha(n) počítá v písmenech (A až Z, pak AA) za oddělovačem: letter & page & \".\" & alpha(n).
 pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) zapíše stranu 9 jako 09, pad(n, 3) čítač třemi číslicemi.
 part number	číslo artiklu
 part {} not found	artikl {} nenalezen

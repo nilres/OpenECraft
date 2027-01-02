@@ -1,4 +1,5 @@
 # English<TAB>日本語 – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+'{}' cannot be the sign of {}: at most two characters, no letters, digits, blanks or signs of the structure	'{}' は {} の記号にできません。2 文字以内で、文字、数字、空白、構造の記号は使えません
 (any)	(任意)
 (missing main function)	(主機能なし)
 (no part)	(部品なし)
@@ -32,6 +33,7 @@ A checkpoint needs a name	チェックポイントには名前が必要です
 A column of a view has only a header, a format and a width	ビューの列には見出し、書式、幅だけを設定できます
 A corner of the region is no finite number	領域の角が有限の数ではありません
 A corner of the region lies more than {} mm from the origin	領域の角が原点から {} mm より離れています
+A counter in letters comes after the identifying letters, with a separator between it and other letters	文字のカウンターは識別文字の後に置き、他の文字との間に区切り文字が必要です
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	昼光率は0～100 %です。0は用途の値になります
 A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	デバイスまたはケーブルのタグに「?」が付いているか、デバイスにタグがありません。後で番号を付けるために配置または貼り付けられたもので、タグのないデバイスはどのレポートにも表示されません。対処: デバイスまたはケーブルの番号付けを実行するか、手動でタグを付けてください。
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	機器または付属品が板にねじ止めされているのに部品に取付穴の指定がないか、機器が扉にあるのに部品に切り欠きの指定がありません。その場合、穴あけパターンと機械のプログラムは対角の 2 つの穴、または外形に合わせた切り欠き (操作機器と表示機器は Ø 22.5 mm) を仮定しますが、合わないことがあります。対処: メーカーの図面から部品の取付穴または切り欠きを入力するか、その項目の加工をオフにして手作業で加工します。
@@ -1481,6 +1483,7 @@ Number of undo steps	元に戻す手順の数
 Numbering schemes of terminals and pins	端子とピンの番号体系
 Numbering schemes of the library items	ライブラリ項目の番号体系
 Numbers (1, 2, 3)	数字 (1、2、3)
+Numbers are kept for each page only while the counter runs on from page to page: not when it starts again on every page or counts device by device	ページごとに番号を確保できるのは、カウンターがページをまたいで続く場合だけです: ページごとに再開する場合や機器ごとに数える場合は使えません
 OK, Not OK or Not applicable	OK、不合格、該当なし
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	オブジェクトは回路図、概要、図形のいずれかのページにのみコピーされます。ページ {} はそのいずれでもありません
 Observer {}	観測者 {}
@@ -2387,6 +2390,7 @@ The cabinet line-up in its room: L-shaped floor plan, inner wall, door and windo
 The cable of {} needs at least {} cores	{} のケーブルには少なくとも {} 本の心線が必要です
 The cell holds a formula without a value: {}	セルに値のない数式があります: {}
 The change would change what {} stands for in another element	この変更により、別の要素で {} が指すものが変わります
+The characters of a counter are two or more different letters from A to Z, not '{}'	カウンターの文字は A から Z の異なる 2 文字以上です。'{}' は使えません
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	選択されたチェックスキームはプロジェクトのどの規格にもなくなり、適用されません。別のものを選択するか、ファイルを復元してください
 The codes set class by class for this project; a project template passes them on	このプロジェクトでクラスごとに設定したコード。プロジェクトテンプレートが引き継ぎます
 The comment does not end	コメントが閉じられていません
@@ -2402,7 +2406,9 @@ The coordinates of the reference point must be numbers	基準点の座標は数�
 The coordinates of the reference point {} are not valid	基準点 {} の座標が無効です
 The corner radius is at most half the short side: {} mm	角の半径は短い辺の半分以下です: {} mm
 The corners of the plot boundary must be numbers	敷地境界の頂点は数値でなければなりません
+The counter cannot be filled with '{}'	カウンターを '{}' で埋めることはできません
 The counter has at most 9 digits	カウンターは最大9桁です
+The counter n comes last, or a separator follows it: digits right after it would read as part of the number	カウンター n は最後に置くか、後に区切り文字を置きます。直後の数字は番号の一部として読まれます
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	敷地の昼光がある時刻に設定されていますが、その基準点には緯度と経度がありません: 太陽の位置を決められません
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	デモプロジェクト：PLC の入出力、レール、配線ダクト、扉機器を含む盤の配置図、扉ハーネス、モータケーブル。
 The device pages have the property {} twice	機器のページにプロパティ {} が 2 回あります
@@ -2425,12 +2431,14 @@ The file of the machine is too large	機械のファイルが大きすぎます
 The file of the machine lacks the setting {}	機械のファイルに設定 {} がありません
 The file {} is outside the folder that may be used	ファイル {} は使用できるフォルダーの外にあります
 The first column must be Key	最初の列は Key である必要があります
+The first counter can only be left out of a format in the format language that has more than its counter	最初のカウンターを省略できるのは、カウンター以外も含む書式言語の書式だけです
 The first value of a variable has to be a constant	変数の初期値は定数である必要があります
 The folder {} already holds the project {}: a split project needs a folder of its own	フォルダー {} には既にプロジェクト {} があります。分割プロジェクトには専用のフォルダーが必要です
 The folder {} holds the files of a Save as that did not finish: empty it or choose another folder	フォルダー {} には完了しなかった別名保存のファイルがあります。空にするか、別のフォルダーを選択してください
 The form of the report {} comes from standard {}, further down the list than {}	レポート {} のフォームは規格 {} からのもので、リストで {} より下にあります
 The form of the report {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	レポート {} のフォームは規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The format ended with an error	書式がエラーで終了しました
+The format has a bracket without its counterpart	形式に対応する括弧がない括弧があります
 The formula ends too early	数式が不完全です
 The frame takes 0 to less than 1 of a window	枠は窓の0以上1未満を占めます
 The function definition needs a key and a name	機能定義にはキーと名前が必要です
@@ -2486,6 +2494,7 @@ The numbering scheme {} comes from the standard {}: to change the project's own,
 The operation journal cannot be written ({}): {}	操作ジャーナルを書き込めません（{}）：{}
 The operation journal stopped: its lines are not written	操作ジャーナルが停止しました：その行は書き込まれていません
 The option needs a name	オプションには名前が必要です
+The options of the counter do not apply here: the numbers count per page and column, or their format has no counter	カウンターの設定はここでは使えません: 番号がページと列ごとに数えられるか、書式にカウンターがありません
 The outer walls of a room are 0 to 2000 mm thick	部屋の外壁は0～2000 mmの厚さです
 The outline encloses no area	輪郭が面積を囲んでいません
 The outline of region {} on page {} crosses itself	ページ {1} の領域 {0} の輪郭が自己交差しています

@@ -3914,6 +3914,7 @@ fn a_kept_scene_draws_every_change_of_the_project() {
     assert!(k.shows("the colour of a layer", |k| k.edit(|prj| prj.layers[0].color = Some([200, 40, 40]))));
     assert!(k.shows("a hidden layer", |k| k.edit(|prj| prj.layers[0].visible = false)));
     assert!(k.shows("a contact on another page", |k| k.edit(|prj| prj.pages[1].symbols[0].pos = p(300., 100.))));
+    assert!(k.shows("the sign of a device group", |k| k.edit(|prj| _ = prj.device_tags.signs.insert("K".into(), "*".into()))));
     assert!(k.shows("the title block", |k| k.edit(|prj| prj.info.name = "Another name of the project".into())));
     openecraft_core::revision::create(&mut k.prj, "A", "2026-12-24", "", "", false);
     k.edit(|_| {});

@@ -2028,6 +2028,7 @@ Named copy of this form, for report blocks	Namngiven kopia av det här formulär
 Names as its author	Anger som sin upphovsman
 Names of the programs	Programmens namn
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Namn: letter (identifieringsbokstäver), n (räknare), page, column och row (där enheten placeras), sammanfogade med &; pad_digits(page, 2) skriver sida 9 som 09. Utan n får en andra enhet på samma plats .2.
+Names: n (counter), page, column, row, potential, kind, color, cross_section, and with a value behind them page, connection, potential, source, target and object: source.tag, potential.voltage. alpha(n, \"AKS\") counts A, K, S, AA; pad(n, 3, \"_\") fills the counter; hide_if(row, row = \"A\") leaves a value out.	Namn: n (räknare), page, column, row, potential, kind, color, cross_section och med ett värde efter sig page, connection, potential, source, target och object: source.tag, potential.voltage. alpha(n, \"AKS\") räknar A, K, S, AA; pad(n, 3, \"_\") fyller ut räknaren; hide_if(row, row = \"A\") utelämnar ett värde.
 Navigators	Navigatorer
 Negated	Negerat
 Nested in {}	Kapslad i {}
@@ -2509,6 +2510,7 @@ Pages in the structure of their group	Sidor i gruppens struktur
 Pages of revision {}	Sidor i revision {}
 Pages of the panel layout and of buildings stay in their project	Sidor för skåplayout och byggnader stannar i sitt projekt
 Pages of the selected block	Sidor i det markerade blocket
+Pages show this sign in place of -. Without one a tag that shows a structure keeps the -. The project itself always keeps it.	Sidorna visar detta tecken i stället för -. Utan tecken behåller en beteckning som visar en struktur -. Projektet självt behåller det alltid.
 Pages sorted by designation	Sidor sorterade efter beteckning
 Pages, panel layout and plans	Sidor, skåplayout och planer
 Pair cross-reference	Parhänvisning
@@ -4141,6 +4143,7 @@ Wheel and touch	Hjul och pekskärm
 Wheel: zoom · drag: move · click on a room: its floor plan	Hjul: zoom · dra: flytta · klicka på ett rum: dess planritning
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Hjul: zooma · dra: flytta · klicka på ett rum: dess planritning · dra ett hörn av tomtgränsen
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Hjul: zooma · högerklick: avbryt · grafik fäster mot 0,5 mm, anslutningspunkter mot 4 mm-rutnätet
+When devices are numbered again	När enheter numreras om
 When it differs from the page	När den skiljer sig från sidan
 Where	Läge
 Where it is on its way; drag to put it there by hand	Var den befinner sig på sträckan; dra för att ställa den där manuellt
@@ -4351,6 +4354,7 @@ not translated into {}	inte översatt till {}
 only here: taking over removes it	bara här: överföring tar bort det
 only there: taking over adds it	bara där: överföring lägger till det
 own class	egen klass
+pad(n, 3, \"_\") fills it with another character than 0, and alpha(n) counts in letters (A to Z, then AA) behind a separator: letter & page & \".\" & alpha(n).	pad(n, 3, \"_\") fyller ut den med ett annat tecken än 0, och alpha(n) räknar i bokstäver (A till Z, sedan AA) efter en avgränsare: letter & page & \".\" & alpha(n).
 pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) skriver sida 9 som 09, pad(n, 3) räknaren med tre siffror.
 part number	artikelnummer
 part {} not found	artikel {} hittades inte

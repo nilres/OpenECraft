@@ -9,6 +9,8 @@ A connection needs two different connection points	连接需要两个不同的�
 A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.	约束说明柜体中两个元件的相对位置。元件可以移开：不会自动跟随。解决：把元件移回原位，修改约束的值，或删除约束。
 A copper bar needs at least one segment	铜排至少需要一个段
 A device cannot join itself	设备不能与自身合并
+A device numbered again keeps the letters behind its number (-K3a), if the format ends with a counter of digits; devices that differ in them only stay together (default off)	如果格式以数字计数器结尾，重新编号的设备保留编号后的字母（-K3a）；仅在这些字母上不同的设备保持在一起（默认关闭）
+A device numbered again or copied keeps the number before its identifying letters (-1CR2), unless the format writes one there (default off)	重新编号或复制的设备保留标识字母前的编号（-1CR2），除非格式在该处写入编号（默认关闭）
 A mounting plane cannot be parallel to {}	安装平面不能与 {} 平行
 A new formula {} needs its formula	新公式 {} 需要公式内容
 A new page type needs the built-in type it is based on: {}	新的页类型需要它所基于的内置类型：{}
@@ -497,7 +499,7 @@ Forgets the whole record instead: every wire is new again	改为清除整个记�
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], headings [columns], subtotals, carry, align {column: Left, Center or Right}	表格：title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic（以图形方式绘制的端子图和电缆图）, totals [columns], hide_sums, shade_rows, new_page [columns], headings [columns], subtotals, carry, align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	设备名称的格式，格式语言的表达式：letter、n（计数器，单独或写为 pad(n, width)）、page、column 和 row 用 & 连接；默认为项目的标识格式（device_tags），否则为 letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	设备名称的格式，格式语言的表达式：letter、n（计数器，单独或写为 pad(n, width)）、page、column 和 row 用 & 连接；例如 letter & pad_digits(page, 2) & \".\" & column & row 得到 -Q09.2B
-Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	format 方案的格式：{n}（计数器）、{page}、{column}、{row}、{potential}、{kind}、{color}、{cross_section}
+Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}; expression: page & \".\" & n	format 方案的格式：{n}（计数器）、{page}、{column}、{row}、{potential}、{kind}、{color}、{cross_section}; expression: page & \".\" & n
 Formats per identifying letter	按标识字母的格式
 Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, round, ceil, floor, min, max, if, step	公式：数字、\"文本\"、名称、+ - * / ^、比较、& 以及 sqrt、abs、round、ceil、floor、min、max、if、step
 Foundation earth electrode: how far inside the outer walls (default 100), ring: how far outside them (default 1000), mm	基础接地极：在外墙以内的距离（默认 100），环形：在外墙以外的距离（默认 1000），mm
@@ -585,7 +587,7 @@ Greatest distance of the conductor holders, mm (default 1000)	导体支架的最
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	屋面挂钩沿导轨的最大间距（地面安装：立柱沿支架的最大间距），单位 mm
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	页面的栅格大小，单位 mm，为编辑器的栅格大小之一（视图 › 栅格大小），编辑器和命令在此页上捕捉到它（仅原理图页、概览页和图形页）；0：无自身栅格，编辑器使用用户的栅格大小，命令使用 4 mm
 Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	只能激活其中一个的选项组，例如 Voltage（留空：无）；组中另一个选项处于激活状态时，该选项会被停用
-Groups in their order, in place of those there (empty list: none): the first that takes a connection numbers it, the settings number the rest. Each an object: name, by (general, plc, device, property), device (its tag), group (the grouping property), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (subcounter: an object with scope (potential, page, project) and separator), skip_kinds, trades, functions and conductors (the filter, as in a scheme)	按顺序的组，替换现有的组（空列表：无）：包含连接的第一个组为其编号，其余连接按设置编号。每个组是一个对象：name, by (general, plc, device, property), device（设备标识符）, group（分组属性）, extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub（子计数器：包含 scope (potential, page, project) 和 separator 的对象）, skip_kinds, trades, functions, conductors（筛选，与方案中相同）
+Groups in their order, in place of those there (empty list: none): the first that takes a connection numbers it, the settings number the rest. Each an object: name, by (general, plc, device, property), device (its tag), group (the grouping property), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format, Expression), format, prefix, start, step, digits, order, reset, reserve, skip_first, sub (subcounter: an object with scope (potential, page, project) and separator), skip_kinds, trades, functions and conductors (the filter, as in a scheme)	按顺序的组，替换现有的组（空列表：无）：包含连接的第一个组为其编号，其余连接按设置编号。每个组是一个对象：name, by (general, plc, device, property), device（设备标识符）, group（分组属性）, extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format, Expression), format, prefix, start, step, digits, order, reset, reserve, skip_first, sub（子计数器：包含 scope (potential, page, project) 和 separator 的对象）, skip_kinds, trades, functions, conductors（筛选，与方案中相同）
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	将元素组合为可一起选择和移动的组件；不指定名称时，元素将脱离其组件
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	要生成的组，允许使用通配符（-X*、-W1）；空：全部
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	元件的固定点：设备导轨卡扣的 start（左边或上边）、center（默认）或 end；背面的 top_left, top, top_right, left, middle, right, bottom_left, bottom 或 bottom_right；其部件的孔为 hole1, hole2 …
@@ -1862,6 +1864,7 @@ The second program instead, which cuts only the holding tabs that the first one 
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	按顺序排列的分段：带有键 key（分段 points 会与条目的连接点比较）、显示名称 name（默认：该键的随附分段的名称）和新编号步长 step（默认 1）的对象
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	窗玻璃上污垢留下的日光占比，大于 0 至 1（默认 0.9）
 The share of the wire's length must be from 0 to 1	导线长度比例必须在 0 到 1 之间
+The sign pages show before the names of a device group in place of -: an object of identifying letters and signs (empty: none), which replaces the one before. The sign is left out only where a tag shows no structure; the project keeps the -	页面在设备组名称前显示的符号，代替 -：由标识字母和符号组成的对象（空：无），替换之前的设置。仅当标识不显示结构时才省略符号；项目保留 -
 The standard of the project whose items are sent, to its own master library; default: general	要发送其条目的项目标准，发送到该标准自己的主库；默认：general
 The standard to copy it from (default: the one it resolves from)	从哪个标准复制（默认：其解析来源的标准）
 The standard to copy it into	复制到哪个标准
@@ -2041,6 +2044,7 @@ Where contact images are drawn: symbol (below the symbol, default) or bottom (at
 Where features go: [{\"feature\": code or description, \"property\": a property such as part.width or the name of a line of the technical data, \"pattern\": text with {value}, {unit} and {feature}}]	特性的写入位置：[{\"feature\": 代码或描述, \"property\": 属性（例如 part.width）或技术数据中某一行的名称, \"pattern\": 可含 {value}、{unit} 和 {feature} 的文本}]
 Where its middle goes in the floor plan of the room, mm along x (with z)	其中心在房间平面图中的位置，沿 x 的 mm（与 z 一起）
 Where its middle goes in the floor plan of the room, mm along z (with x)	其中心在房间平面图中的位置，沿 z 的 mm（与 x 一起）
+Where the counter starts again: project (nowhere), function (=), location (+), structure (the whole structure designation) or page	计数器重新开始的位置：project（无）、function (=)、location (+)、structure（整个结构标识）或 page（页）
 Where the drawing's origin lies: x in mm of the page (of the building under a level)	图纸原点所在的位置：x，单位 mm，页的（楼层下为建筑的）
 Where the drawing's origin lies: y in mm of the page, down (z of the building under a level)	图纸原点所在的位置：y，单位 mm，页的，向下（楼层下为建筑的 z）
 Where the features of a product go; those without a row are read as without a scheme	产品特性的写入位置；没有行的特性按无方案时读取
@@ -2129,6 +2133,7 @@ left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_l
 left, right, above or below in the symbol's own orientation, or auto	符号自身方向上的 left, right, above 或 below, 或 auto
 left, right, above or below on the page, or auto (default)	页面上的 left, right, above 或 below, 或 auto (默认)
 letter = format, one per line, e.g. Q = letter & page & column	字母 = 格式，每行一个，例如 Q = letter & page & column
+letter = sign, one per line, e.g. W = for none; pages show it in place of -	字母 = 符号，每行一个，例如 W = 表示无；页面显示它代替 -
 limit must be at least 1 and offset at least 0	limit 必须至少为 1，offset 必须至少为 0
 main (default), supplementary or functional	main（默认）, supplementary 或 functional
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm、in（小数英寸）或 fraction（带分数的英寸，精确到 1/16）
@@ -2149,7 +2154,7 @@ project, page, device, function, terminal, plc, cable or part	project, page, dev
 project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>	project, page:<名称>, device:<标识符>, function:<符号 ID>, cable:<标识符> 或 part:<编号>
 pvc or xlpe	pvc 或 xlpe
 scale, scale_round or keep	scale、scale_round 或 keep
-sequential, page_column, potential or format	sequential, page_column, potential 或 format
+sequential, page_column, potential, format or expression	sequential, page_column, potential, format 或 expression
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel、stainless_steel、aluminium 或 plastic
 source, target or none	source（来源）、target（目标）或 none（无）
 take is a list of property keys	take 是属性键的列表

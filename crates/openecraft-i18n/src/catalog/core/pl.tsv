@@ -1,4 +1,5 @@
 # English<TAB>Polski – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+'{}' cannot be the sign of {}: at most two characters, no letters, digits, blanks or signs of the structure	'{}' nie może być znakiem {}: najwyżej dwa znaki, bez liter, cyfr, spacji i znaków struktury
 (any)	(dowolna)
 (missing main function)	(brak funkcji głównej)
 (no part)	(brak artykułu)
@@ -35,6 +36,7 @@ A checkpoint needs a name	Punkt kontrolny wymaga nazwy
 A column of a view has only a header, a format and a width	Kolumna widoku ma tylko nagłówek, format i szerokość
 A corner of the region is no finite number	Narożnik obszaru nie jest liczbą skończoną
 A corner of the region lies more than {} mm from the origin	Narożnik obszaru leży dalej niż {} mm od początku układu
+A counter in letters comes after the identifying letters, with a separator between it and other letters	Licznik literowy stoi za literami identyfikacyjnymi, z separatorem między nim a innymi literami
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Współczynnik światła dziennego mieści się między 0 a 100 %; 0 przyjmuje wartość dla przeznaczenia
 A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	Urządzenie lub kabel ma oznaczenie ze znakiem zapytania albo urządzenie nie ma oznaczenia: zostało umieszczone lub wklejone do późniejszej numeracji, a żaden raport nie wymienia urządzenia bez oznaczenia. Rozwiązanie: uruchom dla nich numerację urządzeń lub numerację kabli albo nadaj oznaczenie ręcznie.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Aparat lub akcesorium jest przykręcone do blachy, ale jego artykuł nie podaje otworów montażowych, albo aparat jest w drzwiach, a jego artykuł nie podaje wycięcia. Wzór wierceń i programy maszyn zakładają wtedy dwa otwory w przeciwległych narożnikach lub wycięcie według obrysu (Ø 22.5 mm dla aparatów sterowniczych i sygnalizacyjnych), co może nie pasować. Rozwiązanie: wpisz otwory montażowe lub wycięcie artykułu z rysunku producenta albo wyłącz Obróbkę elementu i wykonaj je ręcznie.
@@ -1562,6 +1564,7 @@ Number of undo steps	Liczba kroków cofania
 Numbering schemes of terminals and pins	Schematy numeracji zacisków i pinów
 Numbering schemes of the library items	Schematy numeracji elementów biblioteki
 Numbers (1, 2, 3)	Liczby (1, 2, 3)
+Numbers are kept for each page only while the counter runs on from page to page: not when it starts again on every page or counts device by device	Numery są rezerwowane na stronę tylko wtedy, gdy licznik biegnie dalej ze strony na stronę: nie, gdy na każdej stronie zaczyna od nowa lub liczy urządzenie po urządzeniu
 OK, Not OK or Not applicable	OK, Nie OK lub Nie dotyczy
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Obiekty są kopiowane tylko na stronę schematu, przeglądu lub grafiki; strona {} nie jest żadną z nich
 Observer {}	Obserwator {}
@@ -2500,6 +2503,7 @@ The cabinet line-up in its room: L-shaped floor plan, inner wall, door and windo
 The cable of {} needs at least {} cores	Kabel {} wymaga co najmniej {} żył
 The cell holds a formula without a value: {}	Komórka zawiera formułę bez wartości: {}
 The change would change what {} stands for in another element	Zmiana zmieniłaby znaczenie {} w innym elemencie
+The characters of a counter are two or more different letters from A to Z, not '{}'	Znaki licznika to co najmniej dwie różne litery od A do Z, nie '{}'
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Wybranego schematu kontroli nie ma już w żadnej normie projektu i nie obowiązuje: wybierz inny lub przywróć jego plik
 The codes set class by class for this project; a project template passes them on	Kody ustawione klasa po klasie dla tego projektu; szablon projektu przekazuje je dalej
 The comment does not end	Komentarz nie jest zakończony
@@ -2516,7 +2520,9 @@ The coordinates of the reference point must be numbers	Współrzędne punktu odn
 The coordinates of the reference point {} are not valid	Współrzędne punktu odniesienia {} są nieprawidłowe
 The corner radius is at most half the short side: {} mm	Promień narożnika to najwyżej połowa krótszego boku: {} mm
 The corners of the plot boundary must be numbers	Narożniki granicy działki muszą być liczbami
+The counter cannot be filled with '{}'	Licznika nie można wypełnić znakiem '{}'
 The counter has at most 9 digits	Licznik ma najwyżej 9 cyfr
+The counter n comes last, or a separator follows it: digits right after it would read as part of the number	Licznik n stoi na końcu albo następuje po nim separator: cyfry tuż za nim byłyby czytane jako część numeru
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Światło dzienne działki jest ustawione na moment, a jej punkt odniesienia nie ma szerokości ani długości geograficznej: nie można umieścić słońca
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Projekt demonstracyjny: wejścia i wyjścia PLC, rozmieszczenie w obudowie z szynami, korytkami i urządzeniami na drzwiach, wiązka drzwiowa i kabel silnika.
 The device pages have the property {} twice	Strony urządzeń zawierają właściwość {} dwa razy
@@ -2543,6 +2549,7 @@ The file of the machine is too large	Plik maszyny jest za duży
 The file of the machine lacks the setting {}	W pliku maszyny brakuje ustawienia {}
 The file {} is outside the folder that may be used	Plik {} znajduje się poza dozwolonym folderem
 The first column must be Key	Pierwsza kolumna musi być Key
+The first counter can only be left out of a format in the format language that has more than its counter	Pierwszy licznik można pominąć tylko w formacie języka formatów, który ma coś więcej niż licznik
 The first value of a variable has to be a constant	Wartość początkowa zmiennej musi być stałą
 The folder {} already holds the project {}: a split project needs a folder of its own	Folder {} zawiera już projekt {}: projekt podzielony wymaga własnego folderu
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Folder {} zawiera pliki, które nie należą do żadnego projektu ({}): projekt podzielony wymaga własnego folderu
@@ -2550,6 +2557,7 @@ The folder {} holds the files of a Save as that did not finish: empty it or choo
 The form of the report {} comes from standard {}, further down the list than {}	Formularz raportu {} pochodzi z normy {}, niżej na liście niż {}
 The form of the report {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Formularz raportu {} pochodzi z normy {}: aby zmienić formularz projektu, usuń go z normy lub usuń normę z listy
 The format ended with an error	Format zakończył się błędem
+The format has a bracket without its counterpart	Format ma nawias bez pary
 The formula ends too early	Formuła kończy się zbyt wcześnie
 The frame takes 0 to less than 1 of a window	Rama zajmuje od 0 do mniej niż 1 okna
 The function definition needs a key and a name	Definicja funkcji wymaga klucza i nazwy
@@ -2611,6 +2619,7 @@ The numbering scheme {} comes from the standard {}: to change the project's own,
 The operation journal cannot be written ({}): {}	Nie można zapisać dziennika operacji ({}): {}
 The operation journal stopped: its lines are not written	Dziennik operacji zatrzymał się: jego wiersze nie są zapisywane
 The option needs a name	Opcja wymaga nazwy
+The options of the counter do not apply here: the numbers count per page and column, or their format has no counter	Opcje licznika nie mają tu zastosowania: numery liczą na stronę i kolumnę albo ich format nie ma licznika
 The outer walls of a room are 0 to 2000 mm thick	Ściany zewnętrzne pomieszczenia mają grubość od 0 do 2000 mm
 The outline encloses no area	Obrys nie obejmuje żadnej powierzchni
 The outline of region {} on page {} crosses itself	Obrys obszaru {} na stronie {} przecina sam siebie

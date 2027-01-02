@@ -1,12 +1,12 @@
 //! Which group of the wire numbering numbers each connection, and which connections carry one number (roadmap F25.4).
 
-use super::{points_in, potential_index, through, Chosen, Parts, Through};
+use super::{format::ends, points_in, potential_index, through, Chosen, Parts, Start, Through};
 use crate::functions;
 use crate::model::connection::{values_of, Index};
-use crate::model::designation_schemes::{Extent, GroupBy, NumberGroup, SubScope};
+use crate::model::designation_schemes::{Extent, GroupBy, CountOrder, NumberGroup, ResetRange, SubScope};
 use crate::model::functions::FnCategory;
 use crate::model::plc_hw::PointGroup;
-use crate::model::{NumberPer, Project, SymbolInst};
+use crate::model::{natural_cmp, NumberPer, NumberScheme, Project, SymbolInst};
 use crate::netlist::{Net, Netlist};
 use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
@@ -25,6 +25,48 @@ pub struct Plan {
     potential: Vec<Option<usize>>,
     /// Whether the filter of the settings keeps it.
     kept: Vec<bool>,
+    /// By group: the range of its counter each page is in; empty for one that runs through the project.
+    ranges: Vec<Vec<usize>>,
+    /// By group: how many numbers are kept for the pages before each of its range; empty for one that reserves none.
+    reserved: Vec<Vec<u64>>,
+}
+
+/// The range of each page: the first page with the same identifier.
+fn ranges(prj: &Project, group: &NumberGroup) -> Vec<usize> {
+    use crate::model::structure_levels::page_aspect;
+    use crate::model::structure::Aspect;
+    let name: fn(&crate::model::Page) -> String = match group.counter.reset {
+        // Page / column counts per page and column.
+        _ if group.scheme == NumberScheme::PageColumn => return Vec::new(),
+        ResetRange::Project => return Vec::new(),
+        ResetRange::Page => return (0..prj.pages.len()).collect(),
+        ResetRange::Function => |p| page_aspect(p, Aspect::Function).to_string(),
+        ResetRange::Location => |p| page_aspect(p, Aspect::Location).to_string(),
+        ResetRange::Structure => crate::structure::page_structure,
+    };
+    let mut first: HashMap<String, usize> = HashMap::new();
+    prj.pages.iter().enumerate().map(|(i, p)| *first.entry(name(p)).or_insert(i)).collect()
+}
+
+/// The numbers kept for the pages with connections before each page of its range.
+fn reserved(prj: &Project, group: &NumberGroup, ranges: &[usize], units: &[Cow<Net>]) -> Vec<u64> {
+    if group.counter.reserve == 0 {
+        return Vec::new();
+    }
+    let used: HashSet<usize> = units.iter().filter(|u| !u.fluid && !u.pins.is_empty()).filter_map(|u| start_page(u)).collect();
+    let mut before: HashMap<usize, u64> = HashMap::new();
+    let mut out = Vec::new();
+    for page in 0..prj.pages.len() {
+        let pages = before.entry(ranges.get(page).copied().unwrap_or_default()).or_default();
+        out.push(pages.saturating_mul(group.counter.reserve.into()));
+        *pages += u64::from(used.contains(&page));
+    }
+    out
+}
+
+/// The page a connection starts on.
+fn start_page(unit: &Net) -> Option<usize> {
+    unit.wires.iter().map(|w| w.0).min()
 }
 
 fn root(parent: &mut [usize], mut i: usize) -> usize {
@@ -109,7 +151,52 @@ impl Plan {
         let mut designation = number.clone();
         join(&mut designation, over(true));
         let (number, designation) = (roots(number), roots(designation));
-        Plan { groups, group, number, designation, potential, kept }
+        let ranges: Vec<Vec<usize>> = groups.iter().map(|g| ranges(prj, g)).collect();
+        let reserved = groups.iter().zip(&ranges).map(|(g, r)| reserved(prj, g, r, units)).collect();
+        Plan { groups, group, number, designation, potential, kept, ranges, reserved }
+    }
+
+    /// Puts the connections, which come in schematic order by columns, into the order their group counts in: among
+    /// themselves, so that those of the other groups keep their turn.
+    pub(super) fn sort(&self, prj: &Project, units: &[Cow<Net>], order: &mut [Start]) {
+        for (g, group) in self.groups.iter().enumerate().filter(|(_, g)| g.counter.order != CountOrder::Columns) {
+            let places: Vec<usize> = (0..order.len()).filter(|&i| self.group[order[i].net] == g && !units[order[i].net].fluid).collect();
+            let mut own: Vec<Start> = places.iter().map(|&i| order[i].clone()).collect();
+            if group.counter.order == CountOrder::Rows {
+                own.sort_by_key(|s| (s.page, s.row_at, s.at.0, s.at.1));
+            } else {
+                // Those at no device come last.
+                let tag = |s: &Start| ends(prj, &units[s.net])[0].map(|p| prj.pages[p.page].symbols[p.sym].tag.clone()).unwrap_or_default();
+                let mut tagged: Vec<(String, Start)> = own.into_iter().map(|s| (tag(&s), s)).collect();
+                tagged.sort_by(|(a, _), (b, _)| a.is_empty().cmp(&b.is_empty()).then_with(|| natural_cmp(a, b)));
+                own = tagged.into_iter().map(|(_, s)| s).collect();
+            }
+            for (i, start) in places.into_iter().zip(own) {
+                order[i] = start;
+            }
+        }
+    }
+
+    /// Whether the counter of the group starts again somewhere.
+    pub(super) fn starts_again(&self, group: usize) -> bool {
+        !self.ranges[group].is_empty()
+    }
+
+    /// Where the counter of the unit `u` counts ([`ResetRange`]); 0 for the whole project.
+    pub(super) fn range(&self, u: usize, unit: &Net) -> usize {
+        let page = start_page(unit).unwrap_or_default();
+        self.ranges[self.group[u]].get(page).map_or(0, |first| 1 + first)
+    }
+
+    /// Where the number of the unit `u` is given once: its group (hoses and pipes are one of their own) and the range its
+    /// counter counts in. The same number may come again in another range of the same group only.
+    pub fn place(&self, u: usize, unit: &Net) -> (usize, usize) {
+        if unit.fluid { (usize::MAX, 0) } else { (self.group[u], self.range(u, unit)) }
+    }
+
+    /// How many numbers the group keeps for the pages before `page`.
+    pub(super) fn reserved(&self, group: usize, page: usize) -> u64 {
+        self.reserved[group].get(page).copied().unwrap_or_default()
     }
 
     /// The group that numbers the unit `u`, the last one being the settings themselves.
@@ -143,7 +230,7 @@ impl Plan {
     pub fn scope(&self, u: usize, unit: &Net) -> usize {
         match self.group(u).sub.as_ref().map(|s| s.scope) {
             None | Some(SubScope::Project) => 0,
-            Some(SubScope::Page) => 1 + unit.wires.iter().map(|w| w.0).min().unwrap_or_default(),
+            Some(SubScope::Page) => 1 + start_page(unit).unwrap_or_default(),
             // One without a potential counts alone.
             Some(SubScope::Potential) => self.potential[u].map_or(usize::MAX - u, |p| 1 + p),
         }
@@ -179,6 +266,6 @@ impl<'a> Taken<'a> {
 }
 
 /// Whether the symbol is a connection point of a PLC that carries a signal.
-fn is_plc_point(prj: &Project, s: &SymbolInst) -> bool {
+pub(super) fn is_plc_point(prj: &Project, s: &SymbolInst) -> bool {
     functions::category_of_function(prj, s) == Some(FnCategory::Plc) && !s.own(prj, "plc.function_group").is_some_and(|v| PointGroup::of(&v).is_supply())
 }

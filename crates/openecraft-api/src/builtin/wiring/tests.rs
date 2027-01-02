@@ -82,6 +82,33 @@ fn numbering_of_wires_devices_and_pages() {
     assert_eq!(pages["pages"][1], "20");
 }
 
+/// The format in the format language and the options of the counter (F25.6): set, shown and refused with the reason.
+#[test]
+fn the_format_and_the_counter_of_the_wire_numbers() {
+    let mut s = demo();
+    let mut set = |args: Value| run(&mut s, "set_wire_numbering", args);
+    set(json!({ "scheme": "format", "format": "{page}.{n}" })).unwrap();
+    assert!(set(json!({ "skip_first": true })).is_err(), "a format with placeholders");
+    let now = set(json!({ "scheme": "expression", "order": "rows", "reset": "function", "reserve": 100, "skip_first": true })).unwrap();
+    assert_eq!((&now["format"], &now["scheme"]), (&json!("page & \".\" & n"), &json!("expression")));
+    assert_eq!((&now["order"], &now["reset"], &now["reserve"], &now["skip_first"]), (&json!("rows"), &json!("function"), &json!(100), &json!(true)));
+    for bad in [json!({ "format": "{page}.{n}" }), json!({ "format": "source.bogus & n" }), json!({ "format": "page" }), json!({ "format": "alpha(n, \"AKA\")" }), json!({ "order": "devices" }), json!({ "reset": "page" }), json!({ "order": "diagonal" }), json!({ "reset": "never" })] {
+        assert!(set(bad.clone()).is_err(), "{bad}");
+    }
+    assert_eq!(set(json!({})).unwrap(), now, "what is refused changes nothing");
+    let now = set(json!({ "scheme": "page_column" })).unwrap();
+    assert_eq!((&now["order"], &now["reserve"]), (&json!("columns"), &json!(0)));
+    assert!(set(json!({ "reserve": 5 })).unwrap_err().contains("per page and column"));
+    // Settings that came into the project another way are refused by the run.
+    s.project_mut().unwrap().wire_numbering = openecraft_core::model::WireNumbering { scheme: NumberScheme::Expression, format: "bogus & n".into(), ..Default::default() };
+    assert!(run(&mut s, "renumber_wires", json!({})).unwrap_err().contains("bogus"));
+    // They are shown, and a setting beside them can be changed.
+    assert_eq!(run(&mut s, "set_wire_numbering", json!({})).unwrap()["format"], "bogus & n");
+    assert_eq!(run(&mut s, "set_wire_numbering", json!({ "hidden": true })).unwrap()["hidden"], true);
+    assert!(run(&mut s, "set_wire_numbering", json!({ "order": "rows" })).unwrap_err().contains("bogus"));
+    assert_eq!(run(&mut s, "set_wire_numbering", json!({ "format": "page & n" })).unwrap()["format"], "page & n");
+}
+
 #[test]
 fn cross_reference_settings() {
     let mut s = demo();
@@ -293,6 +320,7 @@ fn the_typed_wiring_commands_make_typed_steps_that_undo() {
     let item = run(&mut s, "mounting_list", json!({})).unwrap()["items"][0]["item"].clone();
     let cases = [
         ("set_wire_numbering", json!({ "scheme": "format", "format": "{page}.{n}", "digits": 2 }), "wire_numbering"),
+        ("set_wire_numbering", json!({ "scheme": "expression", "format": "page & n", "order": "rows", "reset": "page", "skip_first": true }), "wire_numbering"),
         ("renumber_wires", json!({ "overwrite_fixed": true }), "pages"),
         ("mark_wire", json!({ "from": from, "to": to, "state": "problem", "note": "short" }), "wiring_marks"),
         ("set_marking_scheme", json!({ "name": "Mine", "columns": "Text,Count", "select": true }), "marking"),

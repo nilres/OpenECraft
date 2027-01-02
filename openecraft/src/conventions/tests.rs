@@ -602,7 +602,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("unused_items", &["block_format", "forms", "frame", "functions", "marking", "model", "preplanning", "properties", "schema"]),
     ("mounting", &["model"]),
     // functions: the filter of a numbering names function definitions (F25.3)
-    ("wirenum", &["frame", "functions", "model", "netlist"]),
+    ("wirenum", &["frame", "functions", "model", "netlist", "properties", "schema", "structure", "symbols"]),
     ("changes", &["engine", "model", "options"]),
     ("history", &["changes", "model", "engine"]),
     ("translation", &["model"]),

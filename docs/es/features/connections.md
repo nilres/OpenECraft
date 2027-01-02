@@ -678,6 +678,34 @@ de comandos, `set_wire_numbering` y `set_designation_scheme` admiten `groups`, c
  { "name": "Supply", "by": "device", "device": "-T1", "extent": "wire", "scheme": "Potential", "sub": { "scope": "potential" } }]
 ```
 
+**Formatos de los números de hilo**: *Formato (expresión)* escribe el número en el lenguaje de formatos, en la numeración
+de hilos, en un esquema y en un grupo. Al elegirlo, un formato con marcadores de posición se convierte en su expresión;
+los formatos con marcadores de posición numeran como antes.
+
+```json
+{ "scheme": "expression", "format": "page & \".\" & column & row & \".\" & pad(n, 2)", "reset": "function" }
+```
+
+| Nombre | Lo que da |
+| --- | --- |
+| `n` | el contador: `n`, `pad(n, 3, "_")`, `alpha(n)` (de A a Z, luego AA) o `alpha(n, "AKS")` (A, K, S, luego AA) |
+| `page`, `column`, `row` | dónde empieza la conexión; `page.` con una propiedad de la página (`page.description`) |
+| `source`, `target` | su primer y su último punto de conexión: `source.tag`, `source.pin`, `source.page`, `source.column`, `source.row`, `target.page.description` o una propiedad de la función (`target.signal`) |
+| `object` | el dispositivo o el punto de conexión de PLC por el que numera su grupo; si no, el origen |
+| `connection` | `color`, `cross_section`, `wire_type`, `part`, `class`, `layer`, `cable`, `core`, `group` |
+| `potential` | `name`, `kind`, `voltage`, `frequency`, `color`, `cross_section`, `wire_type`, `part`, `description` |
+
+Las funciones del lenguaje fijan las cifras y el carácter de relleno (`pad(page, 3)`), omiten un valor
+(`hide_if(row, row = "A")`) y unen valores sin los vacíos (`join("/", page, potential)`). Un formato con un nombre o una
+propiedad que no existe se rechaza con el motivo.
+
+El contador tiene opciones, en los ajustes y en cada grupo: el *Orden de conteo* columna por columna, fila por fila o
+dispositivo por dispositivo (según el identificador del origen); *El contador vuelve a empezar para* cada función,
+ubicación, designación de estructura o página, donde un número solo puede repetirse en otro ámbito; *Números reservados
+por página*, de modo que con 100 la primera página con conexiones cuenta desde 1 y la siguiente desde 101; y *Omitir el
+primer contador*, que da `24V`, `24V.2`, `24V.3`. Una opción que no va con los números se rechaza con el motivo.
+`set_wire_numbering` las toma como `order`, `reset`, `reserve` y `skip_first`, también en `groups`.
+
 La numeración de dispositivos toma todos los dispositivos, los de la página actual, los seleccionados en la
 página o los de una estructura con todo lo que hay debajo (`=A1` toma también los dispositivos de
 `=A1.P2`). *Solo identificadores con signo de interrogación* numera los dispositivos que se numeran después
@@ -707,6 +735,15 @@ formato y vuelve a ajustar las designaciones a sus lugares. Un número ya asigna
 vuelve a asignar, salvo que se elija *Rellenar los huecos de dispositivos borrados*;
 cada designación asignada automáticamente queda marcada en el historial. Comandos:
 `device_tags`, `next_device_tag`.
+
+El contador se puede rellenar con otro carácter que `0` (`pad(n, 3, "_")`) o contar en letras (`alpha(n)`: de A a Z,
+luego AA), detrás de las letras de código y un separador. Un formato que incumple una regla se rechaza con el motivo:
+necesita las letras de código, tiene el contador como máximo una vez y sin cifras justo detrás, y no contiene signos de la
+estructura ni un paréntesis sin su pareja. Las letras de código son las de la norma de letras elegida para el proyecto.
+*Conservar el número delante de las letras de código* convierte `-1CR7` en `-1CR1` al renumerar y una copia suya en
+`-1CR8`; *Conservar las letras detrás del número* convierte `-K7a` y `-K7b` en `-K1a` y `-K1b`. *Signo delante del nombre,
+por letra de código* cambia lo que las páginas muestran en lugar de `-` (`W1` para cables); el proyecto, los navegadores y
+las listas conservan el `-`. Comandos: `device_tags` con `keep_prefix`, `keep_letters` y `signs`.
 
 *Al colocar un símbolo* elige entre un número, un identificador para numerar después (`-K1?`, no se gasta
 ningún número) y ningún identificador. Sin identificador, un dispositivo y sus contactos quedan sin nombre;
