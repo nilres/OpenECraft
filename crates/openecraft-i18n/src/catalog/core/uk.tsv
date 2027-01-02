@@ -2337,6 +2337,7 @@ Termination (from)	Оконцювання (від)
 Termination (to)	Оконцювання (до)
 Tessellation quality of imported 3D models	Якість тесселяції імпортованих 3D-моделей
 Text file	Текстовий файл
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Текст закладки кожної сторінки із заповнювачами основних написів, напр. {sheet} {page.description}; {prop:…} для будь-якої властивості сторінки або проєкту (типово: повна назва сторінки та опис)
 Text sizes are heights of the capitals (ISO 3098)	Розміри текстів є висотами великих літер (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Тексти додаткових розміщень видалено, бо їхні функції мають інші: {}
 Texts of symbols that show a parameter of the placed symbol	Тексти символів, що показують параметр розміщеного символу
@@ -2708,6 +2709,7 @@ Unknown object: {}	Невідомий об’єкт: {}
 Unknown order of the bookmarks: {}	Невідомий порядок закладок: {}
 Unknown page aspect: {}	Невідомий аспект сторінки: {}
 Unknown placeholder {} in the file name	Невідомий заповнювач {} в імені файлу
+Unknown placeholder {} in the text of the bookmarks	Невідомий заповнювач {} у тексті закладок
 Unknown revision	Невідома ревізія
 Unknown settings level: {}	Невідомий рівень налаштувань: {}
 Unknown symbol '{}'	Невідомий символ '{}'
