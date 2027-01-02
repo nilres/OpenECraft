@@ -106,7 +106,9 @@ const GENERAL_NAMED_KINDS: &[&str] = &[
     "crates/openecraft-design/src/interchange.rs",
     "crates/openecraft-design/src/macro_boxes/schemes.rs",
     "crates/openecraft-model/src/identity.rs",
+    "crates/openecraft-model/src/model/designation_schemes.rs",
     "crates/openecraft-model/src/model/member_numbering.rs",
+    "crates/openecraft-model/src/model/parts_import_scheme.rs",
     "crates/openecraft-model/src/model/standards.rs",
     // The rename of a property follows General and every standard.
     "crates/openecraft-model/src/schema.rs",
@@ -115,7 +117,7 @@ const GENERAL_NAMED_KINDS: &[&str] = &[
 
 #[test]
 fn kinds_chosen_by_name_are_read_through_the_standards() {
-    let fields = ["property_db.replacements", "marking.schemes", "integration.import_schemes", "integration.export_profiles", "prj.numbering_schemes", "prj.comparison_schemes", "prj.macro_update_schemes", "scheme_bundles.bundles", "prj.member_numberings"];
+    let fields = ["property_db.replacements", "marking.schemes", "integration.import_schemes", "integration.export_profiles", "prj.numbering_schemes", "prj.comparison_schemes", "prj.macro_update_schemes", "scheme_bundles.bundles", "prj.member_numberings", "prj.designation_schemes", "prj.parts_import_schemes"];
     let names = |text: &str| text.lines().any(|l| !l.trim_start().starts_with("//") && fields.iter().any(|f| l.contains(f)));
     let found: Vec<String> = all_rust_files()
         .iter()
@@ -599,7 +601,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // schema: the short name of a property, which a placeholder may say (F11.1)
     ("unused_items", &["block_format", "forms", "frame", "functions", "marking", "model", "preplanning", "properties", "schema"]),
     ("mounting", &["model"]),
-    ("wirenum", &["frame", "model", "netlist"]),
+    // functions: the filter of a numbering names function definitions (F25.3)
+    ("wirenum", &["frame", "functions", "model", "netlist"]),
     ("changes", &["engine", "model", "options"]),
     ("history", &["changes", "model", "engine"]),
     ("translation", &["model"]),
@@ -699,6 +702,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("spatial", &["geom", "graphics", "model", "render"]),
     // cable_selection: what the connections of a cable need of its part (F09.9)
     ("cable_selection", &["cablegen", "model", "netlist", "ops", "parts", "production", "units"]),
+    // cable_voltage: the rated voltage of a cable beside the potentials of its connections (F09.10)
+    ("cable_voltage", &["issue", "model", "netlist", "potentials", "units"]),
     // shield_symbol: the shields drawn at cable definition lines (F09.2)
     ("shield_symbol", &["cabledef", "issue", "model", "netlist", "shield_point"]),
     // cable_numbering: the devices the connections of a cable join (F09.8)
@@ -769,7 +774,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("device_boxes", &["geom", "model", "ops", "structure", "symbols"]),
     ("preplanning", &["index", "issue", "macro_class", "macros", "model", "planning", "structure"]),
     ("dxf", &["analysis", "dxf_geometry", "dxf_header", "frame", "geom", "graphics", "model", "ref_drawing", "render", "symbols", "text", "text_height"]),
-    ("dxf_import", &["dxf", "dxf_geometry", "frame", "geom", "interchange", "model", "ops", "settings", "structure", "symbols", "symlib", "text"]),
+    ("dxf_import", &["dxf", "dxf_geometry", "frame", "geom", "graphics", "interchange", "model", "ops", "settings", "structure", "symbols", "symlib", "text"]),
     ("dxf_views", &["dxf_geometry", "geom", "parts", "symbols"]),
     ("ref_drawing", &["document", "dxf_geometry", "frame", "geom", "model", "symbols", "zip"]),
     ("dxf_geometry", &["draw", "dxf_header", "geom", "graphics", "model", "symbols", "symlib"]),

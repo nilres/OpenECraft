@@ -572,7 +572,9 @@
 572	project.junctions_as_dots
 573	cable.core_pairs
 574	function.continuous_points
-575	cable.alternative_cross_section
-576	cable.type_size
-577	cable.size_length
-578	cable.type_size_length
+575	part.class
+576	part.class_name
+577	cable.alternative_cross_section
+578	cable.type_size
+579	cable.size_length
+580	cable.type_size_length

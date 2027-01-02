@@ -8767,7 +8767,7 @@
           "description": "Report scheme",
           "title": "cable.report_scheme"
         },
-        "0.575": {
+        "0.577": {
           "anyOf": [
             {
               "additionalProperties": false,
