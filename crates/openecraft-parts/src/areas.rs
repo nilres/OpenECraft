@@ -23,7 +23,7 @@ pub enum Area {
 }
 
 macro_rules! areas {
-    ($($area:ident $code:literal [$($field:ident),*];)* kept [$($kept:ident),*]) => {
+    ($($area:ident $code:literal [$($field:ident),*];)* => kept [$($kept:ident),*]) => {
         impl Area {
             pub const ALL: &'static [Area] = &[$(Area::$area),*];
 
@@ -67,7 +67,7 @@ areas! {
     Components "components" [components];
     Graphics "graphics" [picture, model_2d, model_3d, photometry];
     Lifecycle "lifecycle" [lifecycle, successor];
-    kept [
+    => kept [
         number, type_number, order_number, manufacturer, erp_number, pdm_number, catalog, licence, variant_of, variant, variant_rule,
         accessory_list, discrepancies, source_data, attachments, revision, modified, portal_id
     ]
