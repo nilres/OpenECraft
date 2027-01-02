@@ -35,6 +35,7 @@ pub mod shared_list;
 pub mod lookup;
 pub mod page_types;
 pub mod records;
+pub mod monitored;
 pub mod numbering_schemes;
 pub mod scripts;
 pub mod bill_numbers;
@@ -107,6 +108,8 @@ pub mod props;
 pub mod arrangement;
 pub mod standards;
 pub mod ref_drawing;
+pub mod reference_format;
+pub use reference_format::ReferenceFormat;
 pub use ref_drawing::{RefDrawing, RefLayer};
 pub use arrangement::*;
 pub mod extra;
@@ -219,6 +222,10 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// A project can have workflow bundles and the comparison and import scheme it uses ([`workflow_bundle::SchemeBundles`],
 /// roadmap 2.53), left out where there are none, which 0.1.8 would drop on a save.
 /// The project can have update schemes of macros ([`macro_box::MacroUpdateScheme`], roadmap F12.5), left out where there are
+/// none, which 0.1.8 would drop on a save.
+/// Functions can be kept unplaced ([`Project::unplaced_functions`], roadmap F04.12), left out where there are none, which 0.1.8
+/// would drop on a save.
+/// The project can have a list of monitored parts ([`Project::monitored_parts`], roadmap F04.13), left out where there is
 /// none, which 0.1.8 would drop on a save.
 /// 2026.12.28 writes numbers as the IDs of the nodes, segments, protections and fixings of harnesses and in what refers to
 /// them (roadmap 2.42), where the builds before read texts. Reading an older file gives them ([`harness::Harness`]).
@@ -384,6 +391,9 @@ pub struct Project {
     /// means the one of that name (`openecraft_core::collected_files`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub collected_files: Vec<document::Document>,
+    /// The parts the project is meant to use, with their number (roadmap F04.13).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub monitored_parts: Vec<monitored::MonitoredPart>,
     /// The macros with parameters the project uses (roadmap 2.49, library kind `component_class`), as the library they
     /// were inserted from had them: a placed one can be updated without that library. Also every macro a configuration
     /// can contain ([`config::ConfigInstance`]), with parameters or not.
@@ -517,7 +527,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, scheme_bundles, collected_files, component_classes, macro_update_schemes, bill_numbers, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, scheme_bundles, collected_files, monitored_parts, component_classes, macro_update_schemes, bill_numbers, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -563,6 +573,7 @@ impl Project {
             comparison_schemes: comparison_schemes.clone(),
             scheme_bundles: scheme_bundles.clone(),
             collected_files: collected_files.clone(),
+            monitored_parts: monitored_parts.clone(),
             component_classes: component_classes.clone(),
             macro_update_schemes: macro_update_schemes.clone(),
             bill_numbers: bill_numbers.clone(),
@@ -652,6 +663,7 @@ impl Default for Project {
             comparison_schemes: Vec::new(),
             scheme_bundles: Default::default(),
             collected_files: Vec::new(),
+            monitored_parts: Vec::new(),
             component_classes: Vec::new(),
             macro_update_schemes: Vec::new(),
             bill_numbers: Default::default(),
@@ -3834,6 +3846,13 @@ pub struct CrossRefs {
     /// representation type (the first main function, device box), not all.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub first_only: bool,
+    /// Further settings of how a reference is written (roadmap F07.4).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub format: ReferenceFormat,
+    /// The pairs of representation types (their keys, from and to) between which functions show no
+    /// cross references (roadmap F07.1); empty: all that count for cross references do.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub unreferred: Vec<(String, String)>,
 }
 
 impl Default for CrossRefs {
@@ -3855,6 +3874,8 @@ impl Default for CrossRefs {
             contact_image_place: ContactImagePlace::Symbol,
             contact_image_form: ContactImageForm::Mirror,
             first_only: false,
+            format: ReferenceFormat::default(),
+            unreferred: Vec::new(),
         }
     }
 }

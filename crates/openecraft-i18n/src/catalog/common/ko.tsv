@@ -11,6 +11,7 @@
 3D routing	3D 배선 경로
 3D view	3D 보기
 A connection class needs a name	연결 클래스에는 이름이 필요합니다
+A copy replaces the page of the same name in its place; the devices drawn on that page keep their tags	사본이 이름이 같은 페이지를 그 위치에서 바꿉니다. 그 페이지에 그려진 장치는 태그를 유지합니다
 A cutout needs a width and a height	컷아웃에는 너비와 높이가 필요합니다
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	조명기구는 광속만으로 계산됩니다. 해당 부품에 배광을 지정하세요
 A motion named {} already exists	이름이 {}인 모션이 이미 있습니다
@@ -496,6 +497,7 @@ Net	네트
 Never	안 함
 New	새로 만들기
 New group	새 그룹
+New identifier	새 식별자
 New installation	신규 설치
 New name	새 이름
 New part number	새 부품 번호
@@ -509,6 +511,7 @@ No circuit {}	회로 {} 없음
 No circuits found	회로를 찾을 수 없음
 No connection point {}	연결 지점 {} 없음
 No connection {}	연결 {} 없음
+No copper bar {}	동바 {}이(가) 없습니다
 No core {} on cable {}	케이블 {1}에 심선 {0}이(가) 없습니다
 No device {}	장치 {} 없음
 No enclosure in the panel layout yet.	패널 레이아웃에 아직 외함이 없습니다.
@@ -637,6 +640,7 @@ PVC (70 °C)	PVC(70 °C)
 Packaging quantity	포장 수량
 Page	페이지
 Page description	페이지 설명
+Page name	페이지 이름
 Page name as shown by list_pages	list_pages에 표시된 페이지 이름
 Page name as shown by list_pages (default: all pages)	list_pages에 표시되는 페이지 이름(기본값: 모든 페이지)
 Page name {} is used more than once: cross references are ambiguous	페이지 이름 {}이(가) 두 번 이상 사용되었습니다. 상호 참조가 모호합니다
@@ -662,6 +666,7 @@ Part data is maintained in the parts management	부품 데이터는 부품 관�
 Part number	부품 번호
 Part number already exists	부품 번호가 이미 있습니다
 Part number of the luminaire	조명기구의 부품 번호
+Part numbers that differ only in case	대소문자만 다른 부품 번호
 Part picture	부품 이미지
 Part {}	부품 {}
 Partition	격벽
@@ -696,6 +701,7 @@ Poles	극수
 Ports	포트
 Pos	위치
 Position	위치
+Position number	위치 번호
 Position switch, proximity sensor	위치 스위치, 근접 센서
 Position switches	위치 스위치
 Potential	전위
@@ -917,6 +923,7 @@ Subproject name	하위 프로젝트 이름
 Subsystem	하위 시스템
 Successor	후속 제품
 Summary	요약
+Supplementary field	추가 필드
 Supplier	공급업체
 Supply	공급
 Supply system	전원 계통
@@ -953,6 +960,7 @@ Texts	텍스트
 The PLC plugin is switched off	PLC 플러그인이 꺼져 있습니다
 The change could not be made an undo step and was not made	이 변경을 실행 취소 단계로 만들 수 없어 적용하지 않았습니다
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	순서대로 나열한 명령: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
+The copies get the next number after the highest one of their structure or section	사본은 해당 구조 또는 구역의 가장 큰 번호 다음 번호를 받습니다
 The doors shown closed (otherwise they are left out and the inside shows)	문을 닫힌 상태로 표시(그렇지 않으면 생략되어 내부가 보임)
 The first {} of {} rows	처음 {}개 행 (전체 {}개)
 The freestanding PV array {} stands outside the plot boundary	지상형 태양광 어레이 {}이(가) 부지 경계 밖에 있습니다
@@ -1020,6 +1028,7 @@ Unknown face: {}	알 수 없는 면: {}
 Unknown field: {}	알 수 없는 필드: {}
 Unknown format: {}	알 수 없는 형식: {}
 Unknown function definition: {}	알 수 없는 기능 정의: {}
+Unknown handle: {}	알 수 없는 기준점: {}
 Unknown kind of library item: {}	알 수 없는 라이브러리 항목 종류: {}
 Unknown kind of library item: {} (kinds: {})	알 수 없는 라이브러리 항목 종류: {} (종류: {})
 Unknown language: {}	알 수 없는 언어: {}
@@ -1082,6 +1091,7 @@ Window	창문
 Wire	전선
 Wire colour code {} is used {} times (wires, potentials, wire default)	전선 색상 코드 {}이(가) {}번 사용됨 (전선, 전위, 기본값)
 Wire colours	전선 색상
+Wire list	전선 목록
 Wire number	전선 번호
 Wire numbering	전선 번호 지정
 Wired	배선 완료
@@ -1128,6 +1138,7 @@ yes	예
 {} cannot be operated by hand	{}은(는) 수동으로 조작할 수 없습니다
 {} circuits	회로 {}개
 {} does not stand on the floor: choose a part marked for floor mounting	{}은(는) 바닥 설치형이 아닙니다: 바닥 설치로 표시된 부품을 선택하십시오
+{} errors, {} warnings	오류 {}개, 경고 {}개
 {} exists already	{}이(가) 이미 있습니다
 {} exists already: pass overwrite to replace it	{}이(가) 이미 있습니다. 바꾸려면 overwrite를 지정하세요
 {} is not a PNG or JPEG image	{}은(는) PNG 또는 JPEG 이미지가 아닙니다
@@ -1142,6 +1153,7 @@ yes	예
 {} parts	부품 {}개
 {} projects	프로젝트 {}개
 {} users	사용자 {}개
+{} wires have no length yet: they are not in the list of new wires	전선 {}개에 아직 길이가 없습니다: 새 전선 목록에 포함되지 않습니다
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, {}(으)로 가는 전선과 함께
 {}: {}	{}: {}

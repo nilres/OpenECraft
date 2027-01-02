@@ -50,7 +50,7 @@ impl App {
     /// the command `copy_symbol_to_project`) and opens the copy in the symbol editor.
     pub(super) fn copy_symbol_to_project(&mut self, ctx: &egui::Context) {
         let Some(pg) = self.session.prj.pages.get(self.session.page) else { return };
-        let args = serde_json::json!({ "page": openecraft_core::structure::page_full_name(pg), "ids": self.replace_targets() });
+        let args = serde_json::json!({ "page": self.session.prj.page_full_name(pg), "ids": self.replace_targets() });
         if let Some(answer) = self.named_step(ctx, "copy_symbol_to_project", args) {
             if let Some(key) = answer["symbol"].as_str().map(str::to_string) {
                 let name = self.session.prj.symbols.iter().find(|u| u.key == key).map(|u| u.name.clone()).unwrap_or_else(|| key.clone());
