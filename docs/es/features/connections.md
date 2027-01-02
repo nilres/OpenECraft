@@ -47,6 +47,22 @@ de protección no toma ningún color por defecto. Un proyecto anterior sigue mos
 los potenciales* en el panel Potenciales, que indica antes cuántas conexiones reciben otros valores; el comando `set_wire_defaults` admite
 `through_potentials`, y `dry_run` solo cuenta.
 
+Un potencial y un punto de definición de conexión pueden nombrar una **capa** (*Capa* en el panel Potenciales y en las propiedades del
+punto, `line_layer` de `set_potential` y de los comandos de los puntos de definición): las conexiones se dibujan con el tipo y el grosor de
+línea de la capa, y con su color donde no muestran un color de hilo, en pantalla, al imprimir y en las exportaciones. El punto va antes que el
+potencial. Ocultar la capa, o no imprimirla, no oculta las conexiones.
+
+**Seguimiento** (*Conexiones › Potenciales*) resalta la conexión del hilo seleccionado en todas las páginas y sigue activo al pasar
+páginas; el mismo comando lo desactiva. *Seguir la red* sigue los hilos por los puntos de interrupción hasta los
+siguientes puntos de conexión de dispositivos y bornes, *Seguir la señal* continúa a través de bornes, conectores y
+dispositivos de protección (fusibles, interruptores automáticos) hasta los contactos principales que la conmutan y las cargas, *Seguir el potencial*
+también a través de los contactos e interruptores principales. El seguimiento termina donde un hilo tiene un nombre de potencial propio (`1L1` tras un interruptor automático). El comando
+`track_connection` (`wire`, `extent` net, signal o potential) lista las páginas, hilos y puntos de conexión alcanzados.
+
+La tarjeta *Lugares en el esquema* del panel Potenciales (*Conexiones › Potenciales*) lista cada potencial con un símbolo,
+también sin definición: las referencias cruzadas de sus símbolos de potencial y puntos de interrupción (un clic muestra uno), sus páginas y
+*Seguir el potencial*, que lo sigue desde allí. El comando `list_potential_places` (`name` opcional) da lo mismo con los hilos.
+
 **Solo el número de hilo** en las propiedades de un punto de definición de conexión (`number_only` de los comandos de los puntos de definición) lo convierte
 en un punto para el número y nada más: sus otros valores desaparecen, los comandos rechazan otros nuevos y los hilos conservan los suyos, también el conductor
 del cable. Un color introducido para la conexión en el panel Conexiones va a otro de sus puntos, o a uno nuevo.
@@ -127,6 +143,18 @@ cables y
 diagrama de cables, cables en la lista de materiales por longitud, comprobaciones de
 cables desconocidos y de conductores usados dos veces o que no están en el cable.
 
+En un cable con artículo, el navegador de cables compara los conductores con los que indica el artículo: un conductor
+marcado *no está en el artículo* no existe en el artículo, y una línea debajo de los conductores nombra los del artículo
+que le faltan al cable. Si el artículo es desconocido o no indica conductores, la línea dice que no se ha verificado nada.
+`list_cable_cores` responde lo mismo con `in_part` en cada conductor y `missing`.
+
+Una línea de definición de cable puede dibujar una *pantalla*. Con un nombre en sus propiedades es la pantalla de ese nombre
+del cable (`show_shield --page 1 --id 42 --name S1`): una nueva cubre los conductores que cruza la línea, y otra línea
+con el mismo nombre, también en otra página, muestra la misma pantalla y añade los conductores que cruza. Otro nombre es otra
+pantalla; escrito en la única línea que muestra una pantalla, la renombra. El nombre está antes del comienzo de la línea. Una
+línea acortada no quita ningún conductor a la pantalla. La comprobación de los conductores de cable avisa de un nombre del
+que el cable no tiene pantalla y de un conductor cruzado que la pantalla no cubre; `show_shield` con el mismo nombre
+añade el conductor.
 Los conductores de un cable se introducen como designaciones separadas por espacios (`BN BK GY GNYE`) o en
 notación abreviada: `4x1.5` da los conductores 1 a 4 de 1,5 mm², `4G1.5` tres conductores y el conductor de
 protección GNYE, `2x2x0.5` dos pares, `3x14 AWG` un tamaño en AWG y `4G` solo los conductores. Los hilos
@@ -138,6 +166,26 @@ extremo, p. ej. para el recorrido dentro de una máquina desde el último nodo h
 que las reglas del *Cableado de campo* dan a cada cable; después se redondea la longitud de corte. `field_plan` muestra ambos
 extremos como `extra_m`. Una longitud negativa se señala y no se suma. Los cables tendidos en 3D dentro de un armario no la leen.
 
+**Generar cables…** en *Conexiones › Cables* crea cables para las conexiones que no tienen:
+las que unen dispositivos de ubicaciones distintas (`+`) en todo el proyecto o en la página actual,
+o todas las conexiones de los dispositivos seleccionados. Cada par de dispositivos recibe un cable
+con un conductor por conexión, o cada símbolo de un dispositivo el suyo (el motor y su freno); el
+conductor de protección toma el conductor verde-amarillo. El diálogo muestra los cables antes de
+cambiar nada, y se dibuja una línea de definición de cable sobre los hilos que van uno junto a otro.
+Una sección que ninguna conexión indica queda vacía. Una nueva ejecución, también con otros ajustes,
+sustituye los cables generados antes; un cable que aún lleva una conexión conserva su identificador,
+artículo y longitud. Los cables creados a mano no se cambian nunca: *Conservar como cables manuales*
+convierte en tales los generados, *Eliminar los cables generados* los quita. Los cables que se
+muestran en páginas liberadas quedan como están, y las conexiones que terminan en una página
+liberada se dejan sin cable; el diálogo indica su número.
+
+**Numerar cables…** en *Conexiones › Numeración* da a los cables nuevos identificadores en el orden
+del dibujo, contados por estructura y letras identificativas, primero con una lista de los antiguos
+y los nuevos. *Conservar los identificadores de cable existentes* numera solo los cables con un
+signo de interrogación en su identificador (`-W?`). Cada cable conserva sus letras mientras
+*Conservar las letras identificativas de cada cable* esté activado. Los cables de las páginas liberadas conservan
+el suyo y se nombran.
+
 **Reasignar conductores** en el menú contextual de un cable del navegador de cables pone sus
 conexiones en conductores que sirven: un conductor de protección en un conductor de protección, una
 pantalla en una pantalla, y una conexión cuyo hilo o potencial indica una sección, o cuyo hilo indica
@@ -145,6 +193,18 @@ un color, solo en un conductor que también lo indica. Un conductor sin sección
 conexión que pide una. Las conexiones que sirven se quedan; *Reasignar todos los conductores* las
 toma de nuevo en el orden del dibujo. Lo que no encaja en ninguno queda donde está y se indica. Los
 conductores de reserva quedan libres.
+
+Una línea trazada a mano sin artículo numera los conductores de su cable nuevo. Con un *Cable estándar* en
+*Conexiones › Cruces de cables…* (`standard_cable --part GEN.CBL-5G2.5`), las conexiones cruzadas reciben los conductores de ese cable
+que les corresponden, con su sección; el cable nuevo solo tiene esos conductores y no toma ni el artículo ni su tipo. Una
+conexión a la que no corresponde ningún conductor no recibe ninguno, y la comprobación de la línea de definición la
+nombra. Trazada sobre hilos de un cable, la línea es de ese cable y da sus conductores libres a las demás conexiones.
+
+**Conductor a través de un transformador de corriente**: con *El conductor pasa a través* en las propiedades de un transformador de corriente
+(`function.conductor_passes`), el conductor de su primario lo atraviesa de una pieza, como en un transformador toroidal o de barra. La conexión va entonces
+del aparato anterior al posterior, con un número, una longitud y dos extremos de hilo; P1 y P2 solo muestran por dónde pasa. Los potenciales, la corriente
+y la protección pasan como antes. `list_connections` y los formatos de informe nombran los transformadores que atraviesa una conexión (`feedthroughs`), para
+quien cablea según la lista; donde varias conexiones comparten los hilos de una red, no se nombra ninguno. Sin el ajuste, los hilos terminan en P1 y P2.
 
 ## Definiciones de conexión y de cable
 
@@ -183,6 +243,11 @@ asignaciones de cable/conductor y las demás páginas no cambian. Si no se encue
 colocación libre, cambie las opciones o coloque los textos uno a uno. Las posiciones
 guardadas sobreviven a guardar/reabrir y usan la misma ruta de dibujo para la
 exportación SVG/PDF.
+
+Un cable dibujado en varias páginas indica debajo del texto de cada una de sus líneas de definición
+dónde están sus líneas en las otras páginas, por ejemplo `/2.4`. Las referencias tienen el formato de
+las referencias cruzadas del proyecto (con *Mostrar solo la primera referencia cruzada de cada tipo de representación*: la primera de ellas) y llevan a la otra
+línea con Ctrl + clic y como enlaces del PDF. Un cable dibujado en una sola página no muestra ninguna.
 
 Para renombrar un cable, haga clic derecho en su línea de definición o en su texto y
 elija **Renombrar cable…**. La misma acción está en el navegador de cables y en las
@@ -384,11 +449,17 @@ punto, conservan entonces su encaminamiento, y giran con el dibujo. Cada símbol
 lista de vínculos entre sus brazos; donde un hilo llega a otro símbolo, ese símbolo
 transmite los dispositivos de los brazos vinculados con aquel por el que entra el hilo.
 
+Un **punto de corte** (*Insertar › Conexiones › Punto de corte*) mantiene separados dos puntos de conexión
+enfrentados: las conexiones automáticas no lo atraviesan. Colocado sobre un hilo, elimina la conexión hasta el siguiente
+punto de conexión o derivación a ambos lados. Se dibuja como una pequeña cruz solo en la pantalla, no en impresiones ni
+exportaciones, y no une hilos; la comprobación notifica el que atraviesa un hilo. Sin el punto de corte, *Autoconexión*
+vuelve a dibujar la conexión. Los puntos de corte de macros y exportaciones de proyecto de EPLAN también se colocan.
+
 Comandos: `add_t_junction` (la dirección se toma de los hilos que hay allí cuando no se
 indica), `add_corner` (los brazos, de los hilos que hay allí, p. ej. `down left`),
 `add_crossing` (`line` vertical u horizontal, `variant` 1 o 2), `add_bridge`
 (`direction` por la que llega la conexión), todos con `autoconnect` para dibujar los
-hilos hacia los puntos de conexión enfrentados, `update_connection_symbol`,
+hilos hacia los puntos de conexión enfrentados, `add_break_point`, `update_connection_symbol`,
 `list_connection_symbols` (tipo, encaminamiento, vínculos y los hilos de cada uno).
 `autoconnect` admite también los identificadores de símbolos de conexión.
 

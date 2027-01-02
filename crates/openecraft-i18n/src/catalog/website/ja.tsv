@@ -189,7 +189,6 @@ News	ニュース
 No messages. The project passes the check.	メッセージはありません。プロジェクトはチェックに合格です。
 No screenshots: this is the page editor of OpenECraft. Select and move symbols, draw wires, place a contact and watch cross references, checks and reports follow.	スクリーンショットではありません。これは OpenECraft のページエディターです。シンボルを選択して移動し、電線を描き、接点を配置して、相互参照、チェック、レポートが追従する様子をご覧ください。
 No. There is one OpenECraft, and everything this site describes is in it.	いいえ。OpenECraft は 1 つだけで、このサイトで説明しているものはすべてそこに含まれています。
-Not imported	未インポート
 Not yet. Projects of EPLAN Electric P8 and AutoCAD Electrical cannot be imported. Parts from EDZ files and EPLAN parts XML are imported with their data, symbols and 3D models, and DXF and DWG drawings as graphics.	まだできません。EPLAN Electric P8 と AutoCAD Electrical のプロジェクトはインポートできません。EDZ ファイルと EPLAN 部品 XML の部品はデータ、シンボル、3D モデルとともに、DXF と DWG の図面は図形としてインポートされます。
 Number the connections with Connections › Wire numbering.	「接続 › 電線番号付け」で接続に番号を付けます。
 On Windows, Linux and macOS as a desktop program, and in the browser as a web editor with nothing to install. All of them are built from the same code.	Windows、Linux、macOS ではデスクトッププログラムとして、ブラウザーではインストール不要のウェブエディターとして動作します。すべて同じコードからビルドされています。

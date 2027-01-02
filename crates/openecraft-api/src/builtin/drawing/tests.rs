@@ -52,6 +52,7 @@ fn drawing_commands_make_only_typed_ops() {
     go(&mut prj, "add_corner", json!({"page": pg, "x": 220, "y": 30}));
     go(&mut prj, "add_crossing", json!({"page": pg, "x": 240, "y": 40}));
     go(&mut prj, "add_bridge", json!({"page": pg, "x": 260, "y": 50}));
+    go(&mut prj, "add_break_point", json!({"page": pg, "x": 280, "y": 50}));
     go(&mut prj, "set_point_property", json!({"page": pg, "id": sym, "point": "A1", "attribute": "direction", "value": "in"}));
     go(&mut prj, "reset_point_property", json!({"page": pg, "id": sym, "point": "A1", "attribute": "direction"}));
     go(&mut prj, "delete_items", json!({"page": pg, "ids": [text]}));
@@ -1099,6 +1100,22 @@ fn corners_are_wired_in_by_the_automatic_connections() {
     let again = run(&mut s, "add_corner", json!({ "page": "1", "x": 100, "y": 120 })).unwrap_or_else(|e| panic!("{e}"));
     assert_eq!(again["fits"], false, "no wires at that point, the default arms are used: {again}");
     assert_eq!(again["arms"], json!(["down", "right"]));
+}
+
+/// F06.1: the connection goes with the break point and Auto-connect does not draw it again.
+#[test]
+fn a_break_point_removes_the_automatic_connection_for_good() {
+    let mut s = new_session();
+    let ids: Vec<Value> = [("no", 36), ("coil", 84)].map(|(symbol, y)| run(&mut s, "place_symbol", json!({ "page": "1", "symbol": symbol, "x": 100, "y": y, "tag": "-K1" })).unwrap()["id"].clone()).into();
+    let connect = |s: &mut Session| run(s, "autoconnect", json!({ "page": "1", "ids": ids })).unwrap()["ids"].as_array().unwrap().len();
+    assert_eq!(connect(&mut s), 1);
+    let b = run(&mut s, "add_break_point", json!({ "page": "1", "x": 100, "y": 60 })).unwrap();
+    assert_eq!((b["kind"].as_str(), b["wires_changed"].as_u64(), b["fits"].as_bool()), (Some("break_point"), Some(1), Some(true)), "{b}");
+    assert_eq!(connect(&mut s), 0);
+    assert!(run(&mut s, "add_break_point", json!({ "page": "1", "x": 100, "y": 60 })).unwrap_err().contains("already"));
+    assert!(run(&mut s, "update_connection_symbol", json!({ "page": "1", "id": b["id"], "dot": true })).is_err());
+    run(&mut s, "delete_items", json!({ "page": "1", "ids": [b["id"]] })).unwrap();
+    assert_eq!(connect(&mut s), 1, "without it the points are connected again");
 }
 
 #[test]
@@ -4496,6 +4513,44 @@ fn several_functions_leave_the_page_in_one_step_and_the_rest_stays_with_its_reas
     assert_eq!(*s.project().unwrap(), before);
 }
 
+/// F06.10: with the conductor of a current transformer passing through, the connection goes from the device before it to
+/// the one behind it with one number, names the transformer, and the current still passes it.
+#[test]
+fn a_conductor_runs_through_a_current_transformer_in_one_piece() {
+    let mut s = new_session();
+    let mut place = |symbol: &str, y: i32, tag: &str| run(&mut s, "place_symbol", json!({ "page": "1", "symbol": symbol, "x": 100, "y": y, "tag": tag })).unwrap()["id"].as_u64().unwrap();
+    let (q, ct, k) = (place("cb1", 60, "-Q1"), place("ct", 100, "-T1"), place("coil", 140, "-K1"));
+    let at = |s: &Session, id: u64, pin: usize| {
+        let prj = s.project().unwrap();
+        let i = prj.pages[0].symbols.iter().find(|x| x.id == id).unwrap();
+        let q = prj.symbol(&i.sym).unwrap().pin_world(pin, i.pos, i.rot, i.mirror);
+        json!([q.x, q.y])
+    };
+    s.project_mut().unwrap().pages[0].wires.clear();
+    for (a, b) in [((q, 1), (ct, 0)), ((ct, 1), (k, 0))] {
+        let points = [at(&s, a.0, a.1), at(&s, b.0, b.1)];
+        run(&mut s, "add_wire", json!({ "page": "1", "points": points })).unwrap();
+    }
+    let listed = |s: &mut Session| run(s, "list_connections", json!({})).unwrap().as_array().unwrap().iter().map(|c| (c["from"]["symbol"].as_u64().unwrap(), c["to"]["symbol"].as_u64().unwrap(), c["feedthroughs"].clone())).collect::<Vec<_>>();
+    assert_eq!(listed(&mut s), [(q, ct, json!([])), (ct, k, json!([]))]);
+    run(&mut s, "set_properties", json!({ "object": format!("function:{ct}"), "values": { "function.conductor_passes": "true" } })).unwrap();
+    assert_eq!(listed(&mut s), [(q, k, json!(["-T1"]))]);
+    let per_wire = |s: &mut Session| {
+        let prj = s.project_mut().unwrap();
+        prj.wire_numbering.per = openecraft_core::model::NumberPer::Wire;
+        openecraft_core::wirenum::units(prj, &openecraft_core::netlist::Netlist::build(prj, false)).iter().filter(|u| !u.wires.is_empty()).count()
+    };
+    assert_eq!(per_wire(&mut s), 1, "one wire, one number");
+    // Only a current transformer offers the setting.
+    let can_pass = |id: u64| s.project().unwrap().pages[0].symbols.iter().find(|x| x.id == id).unwrap().conductor_can_pass();
+    assert_eq!([q, ct, k].map(can_pass), [false, true, false]);
+    // Neither side is reported as open, and the setting goes off again.
+    let an = Analysis::build(s.project().unwrap());
+    assert!(!an.open.pin_net.contains_key(&(ct, 0)) && an.open.pin_net.contains_key(&(ct, 2)), "only the secondary has connections");
+    run(&mut s, "set_properties", json!({ "object": format!("function:{ct}"), "values": { "function.conductor_passes": "" } })).unwrap();
+    assert_eq!((listed(&mut s).len(), per_wire(&mut s)), (2, 2));
+}
+
 /// F06.6: the description of a definition point is that of its connection, drawn or planned.
 #[test]
 fn a_definition_point_describes_its_connection() {
@@ -4916,8 +4971,9 @@ fn a_line_places_definition_points_on_several_wires() {
     assert_eq!(placed["points"].as_array().unwrap().iter().map(|c| c["line"].as_u64().unwrap()).collect::<Vec<_>>(), wires);
     assert_eq!(placed["wires_changed"], 3);
     let ids = placed["ids"].clone();
-    let changed = run(&mut s, "update_definition_points", json!({"page": "1", "ids": ids, "color": "BU"})).unwrap();
+    let changed = run(&mut s, "update_definition_points", json!({"page": "1", "ids": ids, "color": "BU", "wire_type": "H07V-K"})).unwrap();
     assert_eq!(changed["wires_changed"], 3);
+    assert!(s.project().unwrap().pages[0].wires.iter().filter(|w| wires.contains(&w.id)).all(|w| w.wire_type == "H07V-K"));
     let look = |s: &Session| s.project().unwrap().pages[0].wires.iter().filter(|w| wires.contains(&w.id)).map(|w| format!("{} {}", w.color, w.cross_section)).collect::<Vec<_>>();
     assert_eq!(look(&s), ["BU 1.5 mm²"; 3], "the values not given stay");
     assert_eq!(run(&mut s, "place_definition_points", json!({"page": "1", "points": [[90, 30], [90, 90]]})).unwrap_err(), "The line crosses no wire");

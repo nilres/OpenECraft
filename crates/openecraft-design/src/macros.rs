@@ -133,6 +133,8 @@ fn window_of(v: &crate::symlib::ema::Variant, base: &crate::symlib::UserSymbol) 
         clip.symbols.push(SymbolInst { id: clip.symbols.len() as u64 + 1, ..s.clone() });
     }
     clip.junctions.clone_from(&c.junctions);
+    let breaks = v.connection_markers.iter().filter(|m| m.kind == crate::symlib::ema::BREAK_POINT);
+    clip.junctions.extend(breaks.map(|m| Junction::new(JunctionKind::Break, m.position)));
     clip.conn_defs.clone_from(&c.conn_defs);
     clip.structure_boxes.clone_from(&c.structure_boxes);
     Macro { name: v.symbol.name.clone(), category: "EPLAN".into(), description: v.description.clone(), clip, autoconnect: true, ..Default::default() }

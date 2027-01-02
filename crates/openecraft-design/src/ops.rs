@@ -298,30 +298,78 @@ fn adoption_group(f: Func) -> Option<u8> {
     }
 }
 
+/// The key of a function's own way to look for the tag it adopts ([`SearchMode`]).
+pub const FUNCTION_SEARCH_DIRECTION: &str = "function.tag_search_direction";
+
+/// Where a function looks for the tag it adopts.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum SearchMode {
+    /// In the search direction of its page.
+    #[default]
+    Page,
+    /// Across it: up where the page looks to the left, down where it looks to the right, and the reverse.
+    Across,
+    /// Only the device box it lies in gives it a tag.
+    BoxesOnly,
+}
+
+impl SearchMode {
+    /// The values of [`FUNCTION_SEARCH_DIRECTION`]; without one [`SearchMode::Page`].
+    pub const KEYS: [&'static str; 2] = ["Across", "Boxes only"];
+
+    pub fn of(prj: &Project, s: &SymbolInst) -> SearchMode {
+        match s.own(prj, FUNCTION_SEARCH_DIRECTION).as_deref().map(str::trim) {
+            Some(v) if v.eq_ignore_ascii_case(Self::KEYS[0]) => SearchMode::Across,
+            Some(v) if v.eq_ignore_ascii_case(Self::KEYS[1]) => SearchMode::BoxesOnly,
+            _ => SearchMode::Page,
+        }
+    }
+
+    /// The direction on `page` as a step (y down); `None` where the function looks in none.
+    pub fn direction(self, prj: &Project, page: usize) -> Option<P> {
+        let dir = search_direction(prj, page)?;
+        match self {
+            SearchMode::Page => Some(dir),
+            SearchMode::Across => Some(crate::geom::p(dir.y, dir.x)),
+            SearchMode::BoxesOnly => None,
+        }
+    }
+}
+
 /// The tag a function of `def` placed at `pos` adopts: that of the nearest function of its
 /// group and letter on the page whose outline the search direction from `pos` meets (a PLC point:
-/// of any PLC symbol, whatever its letter). `None` without a search direction; `Some(None)` when
-/// none lies that way (a new strip or device).
-pub fn adopted_tag(prj: &Project, page: usize, def: &SymbolDef, pos: P) -> Option<Option<String>> {
+/// of any PLC symbol, whatever its letter). In a device box only the functions in the same box count, then
+/// the tag of the box. `None` for a function that does not look; `Some(None)` when none lies that way (a new strip or device).
+pub fn adopted_tag(prj: &Project, page: usize, def: &SymbolDef, pos: P, mode: SearchMode) -> Option<Option<String>> {
     // A shield point has a cable, no device. A main function and a PLC module, which is the card itself, keep tags of their own.
     let group = adoption_group(def.func).filter(|_| def.key != crate::symbols::CABLE_SHIELD && !matches!(def.func, Func::Main { .. }) && def.plc_channels.is_empty())?;
-    let dir = search_direction(prj, page)?;
+    let dir = mode.direction(prj, page);
+    if dir.is_none() && mode != SearchMode::BoxesOnly {
+        return None;
+    }
+    let pg = &prj.pages[page];
+    let around = crate::device_boxes::box_at(prj, pg, pos);
     let letter = crate::letter_codes::letter(prj, def);
-    let found = prj.pages[page].symbols.iter().filter(|s| !s.tag.is_empty()).filter_map(|s| {
-        let d = prj.symbol(&s.sym)?;
-        let b = s.bounds(&d);
-        let distance = (s.pos.x - pos.x) * dir.x + (s.pos.y - pos.y) * dir.y;
-        let across = if dir.x != 0.0 { (b.min.y..=b.max.y).contains(&pos.y) } else { (b.min.x..=b.max.x).contains(&pos.x) };
-        (across && distance > 1e-3 && adoption_group(d.func) == Some(group) && (group == 3 || crate::letter_codes::letter(prj, &d) == letter)).then_some((distance, &s.tag))
+    let found = dir.and_then(|dir| {
+        let near = pg.symbols.iter().filter(|s| !s.tag.is_empty()).filter_map(|s| {
+            let d = prj.symbol(&s.sym)?;
+            let b = s.bounds(&d);
+            let distance = (s.pos.x - pos.x) * dir.x + (s.pos.y - pos.y) * dir.y;
+            let across = if dir.x != 0.0 { (b.min.y..=b.max.y).contains(&pos.y) } else { (b.min.x..=b.max.x).contains(&pos.x) };
+            let fits = across && distance > 1e-3 && adoption_group(d.func) == Some(group) && (group == 3 || crate::letter_codes::letter(prj, &d) == letter);
+            let inside = |b: &SymbolInst| !crate::device_boxes::is_box(s) && crate::device_boxes::box_at(prj, pg, s.pos).is_some_and(|o| o.id == b.id);
+            (fits && around.is_none_or(inside)).then_some((distance, &s.tag))
+        });
+        near.min_by(|a, b| a.0.total_cmp(&b.0)).map(|(_, tag)| tag.clone())
     });
-    Some(found.min_by(|a, b| a.0.total_cmp(&b.0)).map(|(_, tag)| tag.clone()))
+    Some(found.or_else(|| around.map(|b| b.tag.clone()).filter(|t| !t.is_empty())))
 }
 
 /// The tag a function shows while it hangs on the cursor: the one it adopts in the search
 /// direction, or `-X?` (its letter) where it starts a new strip or device. `None` without a
 /// search direction or for a function that adopts nothing.
 pub fn preview_tag(prj: &Project, page: usize, def: &SymbolDef, pos: P) -> Option<String> {
-    let adopted = adopted_tag(prj, page, def, pos)?;
+    let adopted = adopted_tag(prj, page, def, pos, SearchMode::of(prj, &symbol_preview(prj, def)))?;
     // A connection point or PLC point in a device box takes the device of the box, as `new_symbol` gives it.
     if let Some(tag) = crate::device_boxes::tag_at(prj, page, pos).filter(|_| matches!(def.func, Func::Connection | Func::Plc)) {
         return Some(tag);
@@ -362,7 +410,7 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
     let letter = letter.as_str();
     let new_tag = |prj: &mut Project| prj.allocate_device_tag(Some((page, pos)), &structure, letter);
     // With a search direction the strip or device found that way, not the one placed last.
-    let adopted = if ctx.tag_given { None } else { adopted_tag(prj, page, def, pos) };
+    let adopted = if ctx.tag_given { None } else { adopted_tag(prj, page, def, pos, SearchMode::of(prj, &symbol_preview(prj, def))) };
     let last = |placed: Option<&String>| adopted.clone().unwrap_or_else(|| placed.cloned());
     let mut s = SymbolInst {
         id: prj.new_id(),
@@ -2354,6 +2402,12 @@ pub fn add_cable(prj: &mut Project, structure: &str) -> String {
     tag
 }
 
+/// Adds a cable with the tag `tag`, which the caller has checked ([`new_cable_problem`]).
+pub fn add_cable_as(prj: &mut Project, tag: &str) {
+    let id = prj.new_id();
+    prj.cables.push(Cable { id, tag: tag.into(), cores: "BN BK GY GNYE".into(), cross_section: "1.5 mm²".into(), ..Default::default() });
+}
+
 /// Why a new cable cannot get the tag `tag` (None: it can): an invalid tag, or one of
 /// a cable or device that exists.
 pub fn new_cable_problem(prj: &Project, tag: &str) -> Option<String> {
@@ -2396,14 +2450,21 @@ pub fn add_strip(prj: &mut Project, tag: &str) -> Result<String, String> {
 /// Moves cable references after renaming the inventory entry.
 pub fn rename_cable(prj: &mut Project, old: &str, new: &str) {
     if old.is_empty() || old==new {return}
-    if !ordinary_device_identity(prj,old) {edit_material_owner_references(prj,old,new);}
-    edit_cable_references(prj,old,new);
-    for c in prj.plc.connections.iter_mut().filter(|c| c.cable == old) {
-        c.cable.set(new);
+    rename_cables(prj,&HashMap::from([(old,new)]));
+}
+
+/// [`rename_cable`] for several cables in one pass over the project: the new tag by the old one. Tags can change places.
+fn rename_cables(prj: &mut Project, tags: &HashMap<&str,&str>) {
+    let shared=ordinary_device_tags(prj,tags);
+    let owners:HashMap<&str,&str>=tags.iter().filter(|(old,_)|!shared.contains(*old)).map(|(old,new)|(*old,*new)).collect();
+    edit_material_owner_references(prj,&owners);
+    edit_cable_references(prj,tags);
+    for c in &mut prj.plc.connections {
+        if let Some(new)=tags.get(c.cable.as_str()) {c.cable.set(*new);}
     }
-    prj.field.rename_cable(old, new);
+    prj.field.rename_cables(tags);
     use crate::structure::tag_fields::{visit, Kind};
-    visit(prj, &mut |kind, key| if kind == Kind::Route && key == old { *key = new.to_string() });
+    visit(prj, &mut |kind, key| if let Some(new) = tags.get(key.as_str()).filter(|_| kind == Kind::Route) { *key = new.to_string() });
     // Every holder that showed the old tag shows the new one now, unbound: one walk binds them (and
     // one set by text in the same step) to the cable of their text, the renamed row.
     prj.bind_devices();
@@ -2419,14 +2480,23 @@ pub fn rename_project_cable(prj:&mut Project,id:u64,new:&str)->Result<bool,Strin
         Err(Problem::Released(released))=>return Err(released.refuse()),
         Ok(())=>{}
     }
-    prj.cables[index].tag=new.into();
+    retag_cables(prj,&[(id,old,new.into())]);
+    Ok(true)
+}
+
+/// Gives cables (id, old, new tag) their new tags with everything that names them; the caller checks the tags.
+pub(crate) fn retag_cables(prj:&mut Project,renames:&[(u64,String,String)]) {
+    let new:HashMap<u64,&String>=renames.iter().map(|(id,_,new)|(*id,new)).collect();
+    for cable in &mut prj.cables {
+        if let Some(new)=new.get(&cable.id) {cable.tag=new.to_string();}
+    }
+    let tags:HashMap<&str,&str>=renames.iter().filter(|(_,old,new)|!old.is_empty() && old!=new).map(|(_,old,new)|(old.as_str(),new.as_str())).collect();
     // A cable tag is a device tag: its hidden id moves with it, as in `rename_device`, unless
     // an ordinary device holds the tag too: the id is that device's then.
-    if !ordinary_device_identity(prj,&old) {
-        if let Some(i)=prj.names.remove(&old) {prj.names.entry(new.to_string()).or_insert(i);}
-    }
-    rename_cable(prj,&old,new);
-    Ok(true)
+    let shared=ordinary_device_tags(prj,&tags);
+    let moved:Vec<(&str,_)>=tags.iter().filter(|(old,_)|!shared.contains(*old)).filter_map(|(old,new)|Some((*new,prj.names.remove(*old)?))).collect();
+    for (new,i) in moved {prj.names.entry(new.to_string()).or_insert(i);}
+    rename_cables(prj,&tags);
 }
 
 /// Why a complete cable rename cannot be committed.
@@ -2457,12 +2527,45 @@ pub fn cable_released(prj:&Project,id:u64)->Refusal {
         page.symbols.iter().any(|symbol|symbol.values.get("function.cable")==Some(old))).map(|page|page.id))
 }
 
+/// The tags of the cables that belong to released pages: shown on one, or with a core whose connection ends on one.
+pub fn released_cables(prj:&Project)->BTreeSet<String> {
+    let locked=||prj.pages.iter().filter(|page|page.locked);
+    let symbols:HashSet<u64>=locked().flat_map(|page|page.symbols.iter().map(|s|s.id)).collect();
+    let ends=|c:&&Cable|c.core_rows.iter().filter_map(|r|r.connection).any(|key|key.ends().iter().any(|(s,_)|symbols.contains(s)));
+    let mut out:BTreeSet<&str>=prj.cables.iter().filter(ends).map(|c|c.tag.as_str()).collect();
+    for page in locked() {
+        out.extend(page.wires.iter().map(|w|w.cable.as_str()).chain(page.cable_defs.iter().map(|d|d.cable.as_str())));
+        out.extend(page.conn_defs.iter().map(|d|d.cable.as_str()).chain(page.symbols.iter().map(|s|prj.function_of(s).values.cable())));
+    }
+    out.remove("");
+    out.into_iter().map(String::from).collect()
+}
+
+/// The tag of the symbol is that of a device, not that of the cable it stands for.
+fn names_no_cable(symbol:&SymbolInst)->bool {
+    symbol.values.get("function.cable")!=Some(&symbol.tag)
+}
+
 fn ordinary_device_identity(prj:&Project,tag:&str)->bool {
-    let ordinary=|symbol:&SymbolInst| symbol.tag==tag && symbol.values.get("function.cable").map(String::as_str)!=Some(tag);
+    let ordinary=|symbol:&SymbolInst| symbol.tag==tag && names_no_cable(symbol);
     if prj.devices.contains_key(tag) || prj.strips.contains_key(tag) || prj.plugs.contains_key(tag) || prj.plc_cards.contains_key(tag)
         || prj.pages.iter().flat_map(|page|&page.symbols).any(ordinary)
         || prj.layout.enclosures.iter().any(|enclosure|enclosure.device_tag==tag || enclosure.items.iter().any(|item|item.tag==tag)) {return true}
     prj.switched_off().flat_map(|item|item.symbols()).any(ordinary)
+}
+
+/// The tags of `tags` an ordinary device has too ([`ordinary_device_identity`]), all looked for at once.
+pub(crate) fn ordinary_device_tags<'a>(prj:&Project,tags:&HashMap<&'a str,&str>)->HashSet<&'a str> {
+    let mut out:HashSet<&'a str>=tags.keys().copied()
+        .filter(|t|prj.devices.contains_key(*t) || prj.strips.contains_key(*t) || prj.plugs.contains_key(*t) || prj.plc_cards.contains_key(*t)).collect();
+    let mut found=|tag:&str|if let Some((old,_))=tags.get_key_value(tag) {out.insert(*old);};
+    let symbols=prj.pages.iter().flat_map(|page|&page.symbols).chain(prj.switched_off().flat_map(|item|item.symbols()));
+    symbols.filter(|s|names_no_cable(s)).for_each(|s|found(&s.tag));
+    for enclosure in &prj.layout.enclosures {
+        found(&enclosure.device_tag);
+        enclosure.items.iter().for_each(|item|found(&item.tag));
+    }
+    out
 }
 
 /// The cable whose tag `tag` is, when no device has it too: the row of the names with that tag is the cable's then.
@@ -2470,14 +2573,16 @@ pub fn sole_cable_id(prj:&Project,tag:&str)->Option<u64> {
     prj.cable(tag).filter(|_|!ordinary_device_identity(prj,tag)).map(|cable|cable.id)
 }
 
-fn edit_material_owner_references(prj:&mut Project,old:&str,new:&str) {
-    let owned: Vec<String> = prj.devices.keys().filter(|tag| prj.device_own(tag, "device.material_owner").is_some_and(|value| value == old)).cloned().collect();
-    for tag in owned {
+fn edit_material_owner_references(prj:&mut Project,tags:&HashMap<&str,&str>) {
+    if tags.is_empty() {return}
+    let new=|owner:&str|tags.get(owner).copied();
+    let owned: Vec<(String,&str)> = prj.devices.keys().filter_map(|tag| Some((tag.clone(),new(&prj.device_own(tag, "device.material_owner")?)?))).collect();
+    for (tag,new) in owned {
         crate::properties::put(prj, &crate::properties::Object::Device(tag), "device.material_owner", new);
     }
-    for enclosure in prj.layout.enclosures.iter_mut().filter(|e|e.owner_device==old || e.items.iter().any(|i|i.owner_device==old)) {
-        if enclosure.owner_device==old {enclosure.set_owner_device(new);}
-        for item in &mut enclosure.items {if item.owner_device==old {item.set_owner_device(new);}}
+    for enclosure in prj.layout.enclosures.iter_mut().filter(|e|new(&e.owner_device).is_some() || e.items.iter().any(|i|new(&i.owner_device).is_some())) {
+        if let Some(new)=new(&enclosure.owner_device) {enclosure.set_owner_device(new);}
+        for item in &mut enclosure.items {if let Some(new)=new(&item.owner_device) {item.set_owner_device(new);}}
     }
 }
 
@@ -2515,8 +2620,8 @@ pub fn remove_cable(prj: &mut Project, index: usize) -> Cable {
             }
         }
     }
-    if !ordinary_device_identity(prj,&cable.tag) {edit_material_owner_references(prj,&cable.tag,"");}
-    edit_cable_references(prj,&cable.tag,"");
+    if !ordinary_device_identity(prj,&cable.tag) {edit_material_owner_references(prj,&HashMap::from([(cable.tag.as_str(),"")]));}
+    if !cable.tag.is_empty() {edit_cable_references(prj,&HashMap::from([(cable.tag.as_str(),"")]));}
     for c in prj.plc.connections.iter_mut().filter(|c| c.cable == cable.tag) {
         c.cable.set("");
     }
@@ -2525,38 +2630,41 @@ pub fn remove_cable(prj: &mut Project, index: usize) -> Cable {
     cable
 }
 
-fn edit_cable_symbol(symbol:&mut SymbolInst,old:&str,new:&str) {
-    if symbol.values.get("function.cable").is_some_and(|value|value==old) {
-        if symbol.tag==old {symbol.set_tag(new);}
-        symbol.values.set_cable(new);
-    }
+fn edit_cable_symbol(symbol:&mut SymbolInst,tags:&HashMap<&str,&str>) {
+    let Some((old,new))=symbol.values.get("function.cable").and_then(|value|tags.get_key_value(value.as_str())) else {return};
+    if symbol.tag==*old {symbol.set_tag(*new);}
+    symbol.values.set_cable(new);
 }
 
-fn edit_cable_wire(wire:&mut Wire,old:&str,new:&str) {
-    if wire.cable==old {wire.set_cable(new);if new.is_empty() {wire.core.clear();}}
+fn edit_cable_wire(wire:&mut Wire,tags:&HashMap<&str,&str>) {
+    if let Some(new)=tags.get(wire.cable.as_str()) {wire.set_cable(*new);if new.is_empty() {wire.core.clear();}}
 }
 
-fn edit_cable_conn(point:&mut ConnDef,old:&str,new:&str) {
-    if point.cable==old {point.set_cable(new);if new.is_empty() {point.core.clear();}}
+fn edit_cable_conn(point:&mut ConnDef,tags:&HashMap<&str,&str>) {
+    if let Some(new)=tags.get(point.cable.as_str()) {point.set_cable(*new);if new.is_empty() {point.core.clear();}}
 }
 
-fn edit_cable_page(page:&mut Page,old:&str,new:&str) {
-    for wire in &mut page.wires {edit_cable_wire(wire,old,new);}
-    for point in &mut page.conn_defs {edit_cable_conn(point,old,new);}
-    for line in &mut page.cable_defs {if line.cable==old {line.set_cable(new);}}
-    for symbol in &mut page.symbols {edit_cable_symbol(symbol,old,new);}
+fn edit_cable_line(line:&mut CableDef,tags:&HashMap<&str,&str>) {
+    if let Some(new)=tags.get(line.cable.as_str()) {line.set_cable(*new);}
 }
 
-fn edit_cable_references(prj:&mut Project,old:&str,new:&str) {
-    if old.is_empty() || old==new {return}
-    prj.pages.update(|page|edit_cable_page(page,old,new));
+fn edit_cable_page(page:&mut Page,tags:&HashMap<&str,&str>) {
+    for wire in &mut page.wires {edit_cable_wire(wire,tags);}
+    for point in &mut page.conn_defs {edit_cable_conn(point,tags);}
+    for line in &mut page.cable_defs {edit_cable_line(line,tags);}
+    for symbol in &mut page.symbols {edit_cable_symbol(symbol,tags);}
+}
+
+/// Gives everything that names a cable of `tags` the tag it stands for; an empty one: none.
+fn edit_cable_references(prj:&mut Project,tags:&HashMap<&str,&str>) {
+    prj.pages.update(|page|edit_cable_page(page,tags));
     use crate::model::options::Item;
     prj.each_switched_off_mut(&mut |item|match item {
-        Item::Page(page)=>edit_cable_page(page,old,new),
-        Item::Symbol(symbol)=>edit_cable_symbol(symbol,old,new),
-        Item::Wire(wire)=>edit_cable_wire(wire,old,new),
-        Item::ConnDef(point)=>edit_cable_conn(point,old,new),
-        Item::CableDef(line) if line.cable==old=>line.set_cable(new),
+        Item::Page(page)=>edit_cable_page(page,tags),
+        Item::Symbol(symbol)=>edit_cable_symbol(symbol,tags),
+        Item::Wire(wire)=>edit_cable_wire(wire,tags),
+        Item::ConnDef(point)=>edit_cable_conn(point,tags),
+        Item::CableDef(line)=>edit_cable_line(line,tags),
         _=>{}
     });
 }

@@ -189,7 +189,6 @@ News	最新动态
 No messages. The project passes the check.	没有消息。项目通过检查。
 No screenshots: this is the page editor of OpenECraft. Select and move symbols, draw wires, place a contact and watch cross references, checks and reports follow.	这不是截图：这就是 OpenECraft 的页面编辑器。选择并移动符号、绘制导线、放置触点，观察交叉引用、检查和报表随之更新。
 No. There is one OpenECraft, and everything this site describes is in it.	没有。OpenECraft 只有一个版本，本网站描述的一切都包含在其中。
-Not imported	未导入
 Not yet. Projects of EPLAN Electric P8 and AutoCAD Electrical cannot be imported. Parts from EDZ files and EPLAN parts XML are imported with their data, symbols and 3D models, and DXF and DWG drawings as graphics.	目前还不能。EPLAN Electric P8 和 AutoCAD Electrical 的项目无法导入。EDZ 文件和 EPLAN 部件 XML 中的部件会连同其数据、符号和 3D 模型一起导入，DXF 和 DWG 图纸则作为图形导入。
 Number the connections with Connections › Wire numbering.	使用“连接 › 导线编号”为连接编号。
 On Windows, Linux and macOS as a desktop program, and in the browser as a web editor with nothing to install. All of them are built from the same code.	在 Windows、Linux 和 macOS 上作为桌面程序运行，在浏览器中作为网页版编辑器运行，无需安装。它们都由同一套代码构建。
