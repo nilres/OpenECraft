@@ -83,6 +83,7 @@ Cable overview	Přehled kabelů
 Cable tag	Označení kabelu
 Cable tag, e.g. -W20	Označení kabelu, např. -W20
 Cables	Kabely
+Cables made by hand too	I ručně vytvořené kabely
 Calculate	Vypočítat
 Calculating …	Počítá se …
 Cancel	Zrušit
@@ -167,6 +168,7 @@ Controller	Řídicí systém
 Cooling	Chlazení
 Copper	Měď
 Copper bars	Měděné přípojnice
+Copy	Kopírovat
 Core	Žíla
 Cores	Žíly
 Corner	Roh
@@ -237,6 +239,7 @@ Documentation	Dokumentace
 Documents	Dokumenty
 Done	Hotovo
 Door	Dveře
+Door (inside)	Dveře (vnitřní strana)
 Door cutout	Výřez ve dveřích
 Download	Stáhnout
 Download the report as an Excel workbook	Stáhnout protokol jako sešit Excel
@@ -319,6 +322,7 @@ Function definitions	Definice funkcí
 Function template	Šablona funkce
 Function test	Zkouška funkce
 Function text	Text funkce
+Function texts	Texty funkcí
 Functional safety	Funkční bezpečnost
 Functions	Funkce
 Fuse	Pojistka
@@ -704,6 +708,7 @@ Parts	Artikly
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artikly (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Vyhovuje
 Password	Heslo
+Paste	Vložit ze schránky
 Phase sequence	Sled fází
 Phases	Fáze
 Phone	Telefon

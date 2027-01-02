@@ -274,6 +274,19 @@ je Kennzeichnung zählen, sodass `&EFS/1` und `&EMA/1` beide existieren, und *Se
 Kennzeichnung sortieren* ordnet die Seiten danach. Befehle: `define_structure` (Aspekt `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
 
+Auch der *Seitentyp* kann eine Ebene des Seitenbaums sein, allein oder unter der Struktur
+(`set_page_tree`, Ebene `page_type`). Die Gruppen tragen die Namen der Typen; die Sortierung der Seiten
+und das Inhaltsverzeichnis lassen diese Ebene aus.
+
+Wo ein Seitentyp gewählt wird (das Menü für eine neue Seite, die Seiteneigenschaften und das Register
+*Seitenvorlagen*), stehen die Typen in alphabetischer Reihenfolge, jeder mit der Marke *interaktiv* oder
+*automatisch*. Der Tooltip sagt, was ein Typ tut: ob seine Seiten ausgewertet werden, automatisch
+verbinden, aus einem Bericht erzeugt werden oder nur eine Zeichnung enthalten. Die Typen des Projekts
+(Befehl `define_page_type`) stehen zwischen den eingebauten: für eine neue Seite alle, für eine Seite oder
+eine Seitenvorlage die auf Basis des Typs ihrer Art. Eine Seitenvorlage behält ihren Typ für die daraus
+erzeugten Seiten (Befehl `set_page_template_type`). `list_pages` nennt den Typ jeder Seite und ob die
+Seite ausgewertet wird.
+
 **Aspekte, die eine Seite nur beschreiben.** *Beschreiben die Seite nur* in der Strukturverwaltung kennzeichnet
 Aspekte, die an der Seite bleiben und die ihre Betriebsmittel erben, die ihr voller Name aber weglässt: Mit
 gekennzeichnetem Ort ist Seite 3 von `=F1+MC` in Querverweisen, Auswertungen und Seitennummern `=F1/3`. Solange
@@ -359,6 +372,12 @@ solchen Seite: ein `+24V` über viele Seiten zeigt die nächste und die vorige S
 einer langen Liste. Kommt der Leiter auf der nächsten Seite an mehreren Punkten an, nennt
 der abgehende Punkt sie alle, und jeder verweist auf ihn zurück. Die erste Seite verweist
 weiter, die letzte zurück; Punkte auf nur einer Seite verweisen aufeinander.
+
+*Punkte mit diesem Namen* im Reiter *Darstellung* eines Unterbrechungspunkts listet die Punkte seines Namens in ihrer Reihenfolge,
+zeigt einen mit einem Klick und verschiebt sie nach oben und unten: Die Reihenfolge entscheidet über die Paare, die Quelle des Sterns und
+den Weg der Kette. Ohne Reihenfolge von Hand gilt die des Schaltplans (*Schaltplanreihenfolge* kehrt zu ihr zurück); ein später
+gesetzter Punkt kommt nach den sortierten. *Namen* neben dem Namen bietet die verwendeten Namen an, die ohne Gegenstück zuerst. Befehle:
+`list_interruption_points`, `sort_interruption_points`.
 
 Der Text des Querverweises ist ein Muster mit Platzhaltern, *Querverweistext* im
 selben Dialog: `{ref}` der Querverweis wie oben (Standard), `{page}`, `{column}` und `{row}` des
@@ -1054,6 +1073,12 @@ die nicht übersetzt werden* desselben Fensters (oder Rechtsklick auf eine Zeile
 Wörterbuchs und *Nicht übersetzen*); `OEC-%0` steht für jede Nummer einer Reihe. Ein Text der
 Liste bleibt in jeder Sprache unverändert, auch wenn das Wörterbuch eine Übersetzung hat,
 wird nicht als fehlend gemeldet und geht an keine maschinelle Übersetzung.
+
+*Was übersetzt wird* im selben Fenster schaltet ganze Textarten ein und aus, etwa die
+Funktionstexte, die freien Texte oder eine übersetzte Eigenschaft, und die Texte auf Seiten eines
+Typs, etwa den Grafikseiten. Was nicht angehakt ist, bleibt auf den Seiten und in der Ausgabe
+jeder Sprache in der Quellsprache und wird nicht als fehlend gemeldet. Seine Übersetzungen
+bleiben im Wörterbuch.
 
 Ein Teil des Projekts wird über seine Seiten (oder einen Arbeitsabschnitt) im selben Fenster
 übersetzt: *Übersetzung ansehen* schlägt die offenen Texte im Systemwörterbuch nach, fragt den

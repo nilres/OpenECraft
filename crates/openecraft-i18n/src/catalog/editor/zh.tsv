@@ -39,6 +39,7 @@
 0: that of the use	0：采用用途的值
 0: that of the use or of the room	0：采用用途或房间的值
 0: the slats lie flat; 90: closed, the outer edge down; below 0: the outer edge up	0：叶片平放；90：关闭，外缘向下；小于 0：外缘向上
+0: the voltage of the part, unlimited without one	0：部件的电压，没有则不限
 1 cable duct	1 条线槽
 1 connection drawn automatically	已自动绘制 1 个连接
 1 device	1 个设备
@@ -155,6 +156,7 @@ Across flats	对边宽度
 Active: a filter that is not active stays in the form and keeps every row	激活: 未激活的筛选保留在表单中，并显示所有行
 Actuators on the door	柜门上的操作元件
 Add I/O point texts	添加 I/O 点文本
+Add a cable part…	添加电缆部件…
 Add a command	添加命令
 Add a fixing here	在此添加固定件
 Add a level	添加层级
@@ -539,6 +541,7 @@ Choose file…	选择文件…
 Choose image…	选择图像…
 Choose pages	选择页
 Choose the building.	请选择建筑物。
+Choose the part by hand only	仅手动选择部件
 Choose the symbol to draw instead	选择要改画的符号
 Chooses the pages whose structure starts with this	选择结构以此开头的页
 Chosen: the item is written into the target with its revisions	已选择：条目连同其修订一起写入目标
@@ -725,7 +728,7 @@ Copies the selection several times; devices get new tags, terminals new numbers.
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	将插件的符号复制到项目库中，由插入中心提供；之后项目无需插件即可绘制它们
 Copies to {}	复制到 {}
 Copper busbar system: click start and end point	铜母线系统：单击起点和终点
-Copy	复制
+Copy / cut / paste (devices get new tags)	复制 / 剪切 / 粘贴（设备获得新标识符）
 Copy as a new machine	复制为新机器
 Copy as new	复制为新项
 Copy built-in…	复制内置项…
@@ -743,6 +746,7 @@ Core designations separated by blanks	以空格分隔的芯线标识
 Core labels placed by hand	手动放置的芯线标注
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	穿过的导线使用芯线 1、2、3 …，另加 GNYE
 Cores against the part: not verified, the part is unknown or states none	与部件的线芯对比：未验证，部件未知或未给出线芯
+Cores needed	所需线芯
 Cores of the part the cable does not have: {}	部件有而电缆没有的线芯：{}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	拐角：两条直角相交的连接线；开启自动连接时，正对其分支的连接点会接到它上
 Correct the element in its field, or switch to the Text tab to drop it.	请在字段中更正该元素，或切换到“文本”选项卡以放弃它。
@@ -812,6 +816,7 @@ Dark grid	深色栅格
 Dash-dot	点划线
 Dashed	虚线
 Data entered by hand was replaced in {} macro boxes	已替换 {} 个宏边框中手动输入的数据
+Data of the cable, its potentials or the part is missing, so this was not compared	缺少电缆、其电位或部件的数据，因此未进行比较
 Data of the project: {}	项目数据：{}
 Day	日
 Daylight	日光
@@ -981,7 +986,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	包括已完成的
 Done.	完成。
 Door (front)	柜门（正面）
-Door (inside)	柜门（内侧）
 Door NC data (DWG)	柜门 NC 数据 (DWG)
 Door NC data (DXF)	柜门 NC 数据 (DXF)
 Door clearance	柜门间隙
@@ -1067,6 +1071,7 @@ Duct fill	线槽填充
 Duct fill limit	线槽填充限值
 Duplicate	复制
 E.g. one for the motor and one for its brake; otherwise one cable per pair of devices	例如电机一根、其制动器一根；否则每对设备一根电缆
+Each cable takes the first part of the list with enough cores for its connections and spares, never a thinner one or one for a lower voltage.	每根电缆采用列表中第一个线芯数足以满足其连接和备用需求的部件，绝不采用更细或电压更低的部件。
 Each click into the page places the next one; Esc ends it	每次在页面中单击放置下一个；Esc 结束
 Each device tag of the column links to its device on a report page	该列的每个设备标识在报表页上链接到其设备
 Each example builds on the one before and shows more of the features.	每个示例都以前一个为起点，并展示更多功能。
@@ -1311,7 +1316,6 @@ Full screen	全屏
 Fullest stretch	最满段
 Function properties	功能属性
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	此列中没有自身功能文本的功能所使用的功能文本（设备列表、端子图、插头图和 PLC 图）
-Function texts	功能文本
 Function texts of the device…	设备的功能文本…
 Function texts of {}	{} 的功能文本
 Function {}	功能 {}
@@ -1982,6 +1986,7 @@ New page	新建页
 New page after the current one	在当前页之后新建页
 New page from template	从模板新建页
 New page in this section	在此分节中新建页
+New page of type {}	新建类型为 {} 的页
 New pages for every group (strip, plug, cable, device …)	每个组（端子排、插头、电缆、设备 …）的新页
 New partition	新建隔板
 New plate on stand-offs	新建支座上的板
@@ -2044,6 +2049,7 @@ No blinds	无遮阳帘
 No bus systems.	没有总线系统。
 No busbar	无母线
 No cable passage to {}: wires to it are not routed	没有到 {} 的电缆过孔：到该机柜的导线不布线
+No cable to choose a part for.	没有需要选择部件的电缆。
 No cables defined.	未定义电缆。
 No cables yet. Draw a cable definition across wires or add a cable.	尚无电缆。在导线上绘制电缆定义或添加电缆。
 No change requests yet.	尚无变更请求。
@@ -2082,6 +2088,7 @@ No option fits the filter.	没有符合筛选条件的选项。
 No other cabinet in the project	项目中没有其他机柜
 No panel items: place the devices in the panel layout.	没有布局元件：请在安装板布局中放置设备。
 No part matches.	没有匹配的部件。
+No part of the list fits	列表中没有合适的部件
 No parts marked for floor mounting yet. Mark one in the parts management: part editor › Mounting data › Floor mounting.	尚无标记为落地安装的部件。请在部件管理中标记：部件编辑器 › 安装数据 › 落地安装。
 No parts marked for wall mounting yet. Mark one in the parts management: part editor › Mounting data › Wall mounting.	尚无标记为墙面安装的部件。请在部件管理中标记：部件编辑器 › 安装数据 › 墙面安装。
 No parts of the product group Cables in the parts database.	部件数据库中没有产品组“电缆”的部件。
@@ -2444,7 +2451,6 @@ Parts store	部件库
 Parts with functions: the device gets the part, its first function is placed.	带功能的部件：设备获得该部件，并放置其第一个功能。
 Parts without a device ({})	没有设备的部件 ({})
 Parts: {}	部件：{}
-Paste	粘贴
 Paste and keep tags	粘贴并保留标识符
 Paste pages adapted	调整后粘贴页
 Paste pages adapted…	调整后粘贴页…
@@ -3043,6 +3049,9 @@ Select an element in the list or the drawing.	在列表或图形中选择一个�
 Select an item in the list or in the 3D view.	在列表或 3D 视图中选择元件。
 Select and drag elements; the grips of the selected one change its size, its round handle turns it; Del deletes	选择并拖动元素；拖动所选元素的夹点可改变大小，拖动圆点可旋转；Del 删除
 Select assembly	选择组件
+Select cable parts	选择电缆部件
+Select cable parts leaves this cable alone	“选择电缆部件”不会改动此电缆
+Select cable parts…	选择电缆部件…
 Select device	选择设备
 Select none	全部不选
 Select objects on the page first	请先在页上选择对象
@@ -3238,6 +3247,7 @@ Source project	来源项目
 Space	空格键
 Space behind the door that devices must keep free (door-mounted devices, handles)	柜门后方设备必须保持空出的空间（柜门安装设备、把手）
 Space kept free of routes, or for one class only: click two corners	不允许布线或仅供一个类别使用的空间：单击两个角点
+Spare cores	备用线芯
 Spare terminal {} added to {}	备用端子 {} 已添加到 {}
 Spare terminals	备用端子
 Special text	特殊文本
@@ -3528,6 +3538,7 @@ The linked file is not found; the embedded copy is drawn	找不到关联文件�
 The list changed since it was shown	列表在显示后已更改
 The list changed since it was shown. Try again.	列表在显示后已更改。请重试。
 The list changed since it was shown; nothing was changed.	列表自显示以来已更改；未做任何更改。
+The list is empty: every cable part is taken, the nearest cross-section and then the fewest cores first.	列表为空：采用所有电缆部件，先按最接近的截面积，再按最少线芯数。
 The list is not complete.	列表不完整。
 The list of the wires selected on the page shown, exported or not; they are not recorded as exported	当前页面上所选导线的列表，无论是否已导出；它们不会记录为已导出
 The local recovery copy is of {}: your latest changes are not in it yet	本地恢复副本的时间为 {}：尚不包含您最新的更改
@@ -3737,6 +3748,8 @@ The {} marked terminals of {}	{1} 的 {0} 个已标记端子
 Their places, sizes and busbars are set in the Buildings pane.	其位置、尺寸和母线在“建筑物”窗格中设置。
 Theme	主题
 Then by…	然后按…
+Then choose their parts from the preselection list	然后从预选列表中选择其部件
+Then number the generated cables	然后为生成的电缆编号
 There are several planned devices {} in the segment: change the tag of one of them	规划段中有多个已规划设备 {}：请更改其中一个的位号
 There are several segments {}: rename one of them	有多个规划段 {}：请重命名其中一个
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	这些方面保留在页上并由其设备继承，但页的全名、交叉引用和页码中不包含它们
@@ -3923,6 +3936,7 @@ Visible	可见
 Voltage (line to line)	电压（线电压）
 Voltage at maximum power	最大功率点电压
 Voltage drop: {} V ({} %)	电压降：{} V（{} %）
+Voltage up to	电压上限
 Voltage: {} V AC	电压：{} V AC
 Voltage: {} V DC	电压：{} V DC
 WASM plugin (ZIP)	WASM 插件 (ZIP)
@@ -4128,6 +4142,7 @@ empty	空
 from the definition point on page {}	来自第 {} 页的定义点
 from the parts	取自部件
 from the wire	来自导线
+from this many cores in use	从使用此数量的线芯起
 horizontal	水平
 if	如果
 inherited	继承
@@ -4215,6 +4230,7 @@ x {}, z {}	x {}, z {}
 {} (in development)	{}（开发中）
 {} (locked by {})	{}（已被 {} 锁定）
 {} (missing)	{}（缺失）
+{} (new)	{}（新）
 {} (no such device)	{}（设备不存在）
 {} (not defined)	{}（未定义）
 {} (not placed in the layout)	{}（未放置在布局中）
