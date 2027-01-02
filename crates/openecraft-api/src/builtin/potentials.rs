@@ -7,7 +7,7 @@ use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
-use openecraft_core::potentials::{normalize_color, ColorCode, ConnectionClass, PotentialDef, PotentialKind, Preset};
+use openecraft_core::potentials::{normalize_color, ColorCode, ConnectionClass, PotentialDef, PotentialKind, Preset, rename_counters, MAX_FREQUENCY};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -33,6 +33,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| list_potentials(c.project(), a),
     },
     CtxSpec {
+        name: "list_potential_places",
+        help: tr_const!("Lists where each potential is in the drawing: its potential symbols and interruption points with their cross references, its pages and its wires"),
+        params: &[optional("name", Kind::Str, tr_const!("Potential name; left out: all"))],
+        run: |c, a| list_places(c.project(), a),
+    },
+    CtxSpec {
         name: "set_potential",
         help: tr_const!("Creates or changes a potential definition; its wires take the colour, cross-section, wire type and part unless set on the wire or its connection class"),
         params: &[
@@ -40,6 +46,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("new_name", Kind::Str, tr_const!("New name")),
             optional("kind", Kind::Str, tr_const!("l, n, pe, dc_plus, dc_minus, signal or other")),
             optional("voltage", Kind::Str, tr_const!("Voltage, e.g. 400 V AC")),
+            optional("frequency", Kind::Num, tr_const!("Frequency in Hz (0: not set)")),
+            optional("counter_potentials", Kind::List, tr_const!("Names of the potentials a consumer on this one may also be connected to, e.g. [\"N\", \"L2\", \"L3\"] for L1 (empty: not stated, nothing is checked)")),
             optional("color", Kind::Str, tr_const!("Wire colour (IEC 60757), e.g. BK")),
             optional("cross_section", Kind::Str, tr_const!("Cross section, e.g. 1.5 mm²")),
             optional("wire_type", Kind::Str, tr_const!("Wire type, e.g. H07V-K")),
@@ -123,7 +131,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
 ];
 
-const KINDS: [(&str, PotentialKind); 7] = [
+pub(super) const KINDS: [(&str, PotentialKind); 7] = [
     ("l", PotentialKind::L),
     ("n", PotentialKind::N),
     ("pe", PotentialKind::Pe),
@@ -133,8 +141,28 @@ const KINDS: [(&str, PotentialKind); 7] = [
     ("other", PotentialKind::Other),
 ];
 
+/// The type of potential of the name `k`.
+pub(super) fn kind_of(k: &str) -> Result<PotentialKind, String> {
+    KINDS.iter().find(|x| x.0 == k.trim().to_ascii_lowercase()).map(|x| x.1).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown potential kind: {}", k)))
+}
+
 fn kind_name(k: PotentialKind) -> &'static str {
     KINDS.iter().find(|x| x.1 == k).map(|x| x.0).unwrap_or("other")
+}
+
+/// The counter potentials `v` lists for the potential `name`: defined ones, each once.
+fn counters(prj: &Project, name: &str, v: &Value) -> Result<Vec<String>, String> {
+    let mut out: Vec<String> = Vec::new();
+    for c in v.as_array().into_iter().flatten() {
+        let c = c.as_str().unwrap_or_default().trim();
+        if c == name || prj.potential(c).is_none() {
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No potential definition {}", c)));
+        }
+        if !out.iter().any(|o| o == c) {
+            out.push(c.to_string());
+        }
+    }
+    Ok(out)
 }
 
 fn def_json(d: &PotentialDef) -> Value {
@@ -142,6 +170,8 @@ fn def_json(d: &PotentialDef) -> Value {
         "name": d.name,
         "kind": kind_name(d.kind),
         "voltage": d.voltage,
+        "frequency": d.frequency,
+        "counter_potentials": d.counters,
         "color": d.color,
         "cross_section": d.cross_section,
         "wire_type": d.wire_type,
@@ -185,6 +215,37 @@ fn list_potentials(prj: &Project, _: &Args) -> Result<Value, String> {
     list(prj)
 }
 
+fn list_places(prj: &Project, a: &Args) -> Result<Value, String> {
+    let nl = openecraft_core::netlist::Netlist::build(prj, true);
+    let mut all = openecraft_core::potentials::places(prj, &nl);
+    if let Some(name) = a.str("name").map(str::trim) {
+        all.retain(|p| p.name == name);
+        if all.is_empty() {
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No potential {}", name)));
+        }
+    }
+    let page = |i: usize| openecraft_core::structure::page_full_name(&prj.pages[i]);
+    let symbol = |q: &openecraft_core::netlist::PinRef| {
+        let s = &prj.pages[q.page].symbols[q.sym];
+        let at = openecraft_core::index::Loc { page: q.page, sym_id: s.id, pos: s.pos };
+        json!({ "id": s.id, "page": page(q.page), "reference": at.reference(prj) })
+    };
+    // The references count the columns of the pages before: once for all of them.
+    Ok(openecraft_core::frame::with_column_offsets(prj, || Value::Array(
+        all.iter()
+            .map(|p| {
+                json!({
+                    "name": p.name,
+                    "defined": prj.potential(&p.name).is_some(),
+                    "pages": p.pages().into_iter().map(page).collect::<Vec<_>>(),
+                    "symbols": p.symbols.iter().map(symbol).collect::<Vec<_>>(),
+                    "wires": p.wires.iter().map(|w| w.1).collect::<Vec<_>>(),
+                })
+            })
+            .collect(),
+    )))
+}
+
 fn set_potential(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let name = a.req("name").trim().to_string();
@@ -192,7 +253,7 @@ fn set_potential(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             return Err(tr_fmt!("Missing parameter: {}", "name"));
         }
         let kind = match a.str("kind") {
-            Some(k) => Some(KINDS.iter().find(|x| x.0 == k.trim().to_ascii_lowercase()).map(|x| x.1).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown potential kind: {}", k)))?),
+            Some(k) => Some(kind_of(k)?),
             None => None,
         };
         if let Some(new) = a.str("new_name").map(str::trim).filter(|n| *n != name) {
@@ -202,6 +263,11 @@ fn set_potential(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         let color = a.str("color").map(|v| wire_color(prj, v)).transpose()?;
         let cross = a.str("cross_section").map(cross_section).transpose()?;
+        let frequency = a.num("frequency");
+        if frequency.is_some_and(|f| !(0.0..=MAX_FREQUENCY).contains(&f)) {
+            return Err(crate::coded(crate::ErrorKind::OutOfRange, tr_fmt!("The frequency of a potential is from 0 to {} Hz", MAX_FREQUENCY)));
+        }
+        let counters = a.value("counter_potentials").map(|v| counters(prj, &name, v)).transpose()?;
         let i = match prj.potentials.iter().position(|p| p.name == name) {
             Some(i) => i,
             None => {
@@ -224,10 +290,17 @@ fn set_potential(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(c) = cross {
             d.cross_section = c;
         }
+        if let Some(f) = frequency {
+            d.frequency = f;
+        }
+        if let Some(c) = counters {
+            d.counters = c;
+        }
         if let Some(new) = a.str("new_name") {
             d.name = new.trim().into();
+            rename_counters(&mut prj.potentials, &name, new.trim());
         }
-        Ok(def_json(d))
+        Ok(def_json(&prj.potentials[i]))
     })
 }
 
