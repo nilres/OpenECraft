@@ -2,6 +2,7 @@
 (any)	(dowolna)
 (missing main function)	(brak funkcji głównej)
 (no part)	(brak artykułu)
+- - closes a loop, not to scale	- - zamyka pętlę, nie w skali
 // branch not to scale	// odgałęzienie nie w skali
 1 · First circuit: push buttons and lamps	1 · Pierwszy obwód: przyciski i lampki
 10 · Pump room	10 · Pompownia
@@ -26,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Szafy sterownicze w szeregu
 9 · Electrical room	9 · Pomieszczenie elektryczne
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Dokument PDF/A nie dopuszcza ani hasła, ani wydruku tylko do odczytu
 A blind is lowered by 0 to 1 of its window	Osłona jest opuszczona o 0 do 1 wysokości okna
 A checkpoint needs a name	Punkt kontrolny wymaga nazwy
 A column of a view has only a header, a format and a width	Kolumna widoku ma tylko nagłówek, format i szerokość
@@ -135,6 +137,7 @@ An enclosure cannot be its own template	Obudowa nie może być swoim własnym sz
 An enclosure or panel item shows a tag other than the name of its device	Obudowa lub element zabudowy pokazuje oznaczenie inne niż nazwa jego urządzenia
 An escape route has at least two points	Droga ewakuacyjna ma co najmniej dwa punkty
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Droga ewakuacyjna ma szerokość od {} do {} mm; szersza to strefa antypaniczna lub kilka dróg
+An export profile cannot keep a password: everyone who opens the project could read it	Profil eksportu nie może przechowywać hasła: każdy, kto otworzy projekt, mógłby je odczytać
 An observer has to stand in the floor plan of {}	Obserwator musi stać na rzucie {}
 An option cannot hide all pages	Opcja nie może ukryć wszystkich stron
 An outline has 3 to {} corners, not {}	Obrys ma od 3 do {} narożników, nie {}
@@ -1188,6 +1191,7 @@ Macro {} has version {} and version {} (page {})	Makro {} ma wersję {} i wersj�
 Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: makro zmieniło się od wstawienia tej ramki. Najpierw zaktualizuj ramkę
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projekt nie ma już makra, z którego umieszczono tę ramkę. Najpierw zaktualizuj ramkę
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projekt nie ma już makra, z którego umieszczono tę ramkę. Aktualizacja ramki narysuje zamiast niego makro normy {}
+Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Makro {}: schemat aktualizacji obejmuje tylko niektóre z jego ramek, a projekt przechowuje jedno makro o danej nazwie. Zaktualizuj wszystkie jego ramki
 Macros {} and {} have the same item number {}	Makra {} i {} mają ten sam numer elementu {}
 Magnetic sensor	Czujnik magnetyczny
 Magnetic trip current	Prąd wyzwalania elektromagnetycznego
@@ -1359,6 +1363,7 @@ NO contact, on-delay KT (GOST)	Styk zwierny, opóźnione zadziałanie KT (GOST)
 NO contact, on-delay TLR (JIS)	Styk zwierny, opóźnione zadziałanie TLR (JIS)
 NO contact, timed closing (NFPA)	Styk zwierny, zamykanie z opóźnieniem (NFPA)
 Nailboard {}	Deska montażowa {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Nazwa każdego pliku z symbolami zastępczymi tabliczek rysunkowych, / między folderami, np. {page.function}/{page.name} {page.description}; {prop:…} dla dowolnej właściwości strony lub projektu (domyślnie: pełna nazwa strony)
 Name written as creator and editor	Nazwa zapisywana jako twórca i edytor
 Names building level {}, which the files do not have	Wskazuje kondygnację {}, której nie ma w plikach
 Names enclosure {}, which the files do not have	Wskazuje obudowę {}, której nie ma w plikach
@@ -1382,7 +1387,6 @@ No connection between {} and {}	Brak połączenia między {} a {}
 No devices to add to the single-line diagram	Brak urządzeń do dodania do schematu jednokreskowego
 No document embedded - choose a file in the page properties	Brak osadzonego dokumentu - wybierz plik we właściwościach strony
 No enclosure has a hole or a cutout	Żadna obudowa nie ma otworu ani wycięcia
-No enclosure in the panel layout yet.	W układzie szafy nie ma jeszcze obudowy.
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Brak wolnego miejsca na dławnicę na ścianach, przez które kabel może wyjść: zrób miejsce lub dodaj kołnierz wprowadzenia kabli
 No furniture and no task area {}	Brak mebla ani obszaru zadania wzrokowego {}
 No holes or cutouts in this enclosure	Brak otworów i wycięć w tej obudowie
@@ -1634,6 +1638,7 @@ Page {}: its enclosure no longer exists	Strona {}: jej obudowa już nie istnieje
 Page {}: mounting layout pages stay in the main project	Strona {}: strony zabudowy szafy pozostają w projekcie głównym
 Page {}: pages of the panel layout and of buildings stay in their project	Strona {}: strony zabudowy szafy i budynków pozostają w swoim projekcie
 Page {}: unknown symbol {}	Strona {}: nieznany symbol {}
+Pages as PDF documents (ZIP)	Strony jako dokumenty PDF (ZIP)
 Pages of subproject {} cannot be taken out again	Stron podprojektu {} nie można ponownie wydzielić
 Panel 1	Szafa 1
 Panel 2	Szafa 2
@@ -1669,6 +1674,7 @@ Passing NO contact, both directions	Styk zwierny przelotowy, w obu kierunkach
 Passing NO contact, on actuation	Styk zwierny przelotowy, przy zadziałaniu
 Passing NO contact, on release	Styk zwierny przelotowy, przy powrocie
 Passive components	Elementy pasywne
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Hasło, o które program do odczytu pyta przed otwarciem PDF, z liter, cyfr i znaków angielskiej klawiatury; plik jest szyfrowany AES-256 (nie z pdfa)
 Performance level (PL)	Poziom zapewnienia bezpieczeństwa (PL)
 Permitted (s)	Dopuszczalny (s)
 Phase (L)	Przewód fazowy (L)
@@ -2349,6 +2355,7 @@ The DXF file is incomplete: its end is missing	Plik DXF jest niekompletny: braku
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Dokument FreeCAD nie zawiera urządzeń z OpenECraft (obiektów z właściwością OEC_Tag)
 The ID {} ({}) is used more than once	ID {} ({}) jest użyte więcej niż raz
 The KiCad symbol library has no symbols	Biblioteka symboli KiCad nie zawiera symboli
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF można czytać, drukować i kopiować, ale nie zmieniać ani komentować; programy do odczytu przestrzegają tej reguły, to nie jest blokada (nie z pdfa)
 The PDF has no pages that can be read	Plik PDF nie zawiera stron, które można odczytać
 The PDM document link of page {} names no page	Powiązanie dokumentu PDM strony {} nie wskazuje żadnej strony
 The PDM document link of page {} names several pages: {}	Powiązanie dokumentu PDM strony {} wskazuje kilka stron: {}
@@ -2482,6 +2489,7 @@ The pages were changed after the submission; submit the revision again	Strony zo
 The pairs the current passes through name connection point {}, which the definition does not have	Pary, przez które przepływa prąd, wskazują punkt połączenia {}, którego definicja nie ma
 The part numbers {} differ only in case	Numery artykułów {} różnią się tylko wielkością liter
 The part {} belongs in {}	Artykuł {} należy do {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Hasło PDF ma do 127 liter, cyfr i znaków angielskiej klawiatury
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Schemat pokazuje ekran na innych końcach niż podaje kabel; lista połączeń jest zgodna ze schematem. Rozwiązanie: umieść symbol ekranu kabla na każdym końcu, na którym ekran jest podłączony, albo zmień końce ekranu kabla.
 The plot boundary crosses itself	Granica działki przecina samą siebie
 The plot boundary encloses no area	Granica działki nie obejmuje żadnej powierzchni
@@ -2552,6 +2560,8 @@ The time of day is 0 to 24 hours	Godzina doby to 0 do 24 godzin
 The time zone is -12 to 14 hours from UTC	Strefa czasowa to -12 do 14 godzin względem UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabliczka rysunkowa {} pochodzi z normy {}: aby zmienić tabliczkę projektu, usuń ją z normy lub usuń normę z listy
 The turn or the corner radius is not a number	Obrót lub promień narożnika nie jest liczbą
+The update scheme needs a name	Schemat aktualizacji musi mieć nazwę
+The update scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schemat aktualizacji {} pochodzi z normy {}: aby zmienić własny schemat projektu, usuń go z normy lub wyjmij normę z listy
 The view {} has no input named {}	Widok {} nie ma pola o nazwie {}
 The wall zone and the distance of the points cannot be negative	Strefa przyścienna i odstęp między punktami nie mogą być ujemne
 The weather file has {} of the 8760 hours of a year	Plik pogodowy ma {} z 8760 godzin roku
@@ -2703,6 +2713,7 @@ Unknown kind of furniture: {}	Nieznany rodzaj mebla: {}
 Unknown letter-code class: {}	Nieznana klasa kodu literowego: {}
 Unknown mounting point: {}	Nieznany punkt montażowy: {}
 Unknown object: {}	Nieznany obiekt: {}
+Unknown placeholder {} in the file name	Nieznany symbol zastępczy {} w nazwie pliku
 Unknown revision	Nieznana rewizja
 Unknown settings level: {}	Nieznany poziom ustawień: {}
 Unknown symbol '{}'	Nieznany symbol '{}'
@@ -2810,6 +2821,7 @@ With the step {} the simulated time is longer than the {} s one call or scenario
 Within a suite, free-standing	Wewnątrz szeregu, wolnostojąca
 Within a suite, wall mounted	Wewnątrz szeregu, montaż naścienny
 Within a suite, wall mounted, roof covered	Wewnątrz szeregu, montaż naścienny, dach zakryty
+Without a node: {}	Bez węzła: {}
 Word document	Dokument programu Word
 Working line	Przewód roboczy
 Workshop, fine work	Warsztat, prace precyzyjne

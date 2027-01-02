@@ -13,11 +13,11 @@ A new page type needs the built-in type it is based on: {}	Un nuovo tipo di pagi
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	Uno schema di numerazione ha bisogno di segmenti, ciascuno con una chiave propria e un passo di 1 o più
 A page type key is lower case letters, digits and _: {}	La chiave di un tipo di pagina è fatta di lettere minuscole, cifre e _: {}
 A page type that connects automatically must be analysed	Un tipo di pagina che collega automaticamente deve essere analizzato
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	Una password nelle opzioni non può iniziare o finire con uno spazio, né avere una virgola alla fine o due di seguito
 A pipe run keeps its corners: remove it and add it anew	Un percorso tubazioni mantiene i suoi vertici: rimuoverlo e aggiungerlo di nuovo
 A report definition named {} exists already	Esiste già una definizione di report chiamata {}
 A round cutout, a hexagon and an octagon have one size: give a diameter	Un'apertura rotonda, un esagono e un ottagono hanno una sola misura: indicare un diametro
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	Una regola di instradamento richiede una canalina, un percorso di instradamento o un passaggio porta da attraversare o da evitare
-A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Un secondo programma per ognuno che lascia ponticelli di tenuta: taglia solo questi ponticelli, una volta rimossi i pezzi
 A segment cannot be moved below itself	Un segmento non può essere spostato sotto se stesso
 A segment needs two different nodes	Un tratto richiede due nodi diversi
 A standard cannot hold {} yet: only {}	Una norma non può ancora contenere {}: solo {}
@@ -61,6 +61,7 @@ Adds an installation plan page for every level with rooms that has none yet; the
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Aggiunge o modifica uno schema di marcatura del progetto, lo rimuove o seleziona lo schema usato per l'esportazione della marcatura
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Aggiunge o modifica una macchina del progetto (una macchina predefinita con lo stesso ID viene sostituita) o la rimuove
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Aggiunge o modifica un tipo di pagina del progetto basato su uno predefinito; un tipo con la chiave di uno predefinito ne prende il posto
+Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one	Aggiunge o modifica uno schema di aggiornamento delle macro, un elemento di libreria: le macro e le pagine i cui riquadri macro sono presi da un aggiornamento; ciò che non è indicato resta. Nei nomi * sta per caratteri qualsiasi e ? per uno solo
 Adds the devices of a template to a segment	Aggiunge i dispositivi di un modello a un segmento
 Adds the outline of a machine, building or area to the plant layout	Aggiunge il contorno di una macchina, di un edificio o di un'area al layout dell'impianto
 Adds the symbols of a KiCad symbol library to the symbols of the project; symbols read before are replaced	Aggiunge i simboli di una libreria di simboli KiCad ai simboli del progetto; i simboli letti in precedenza vengono sostituiti
@@ -136,6 +137,7 @@ Bus system {} exists already	Il sistema bus {} esiste già
 Busbar machine program (CSV)	Programma della macchina per la lavorazione delle barre (CSV)
 CNC machine with its tools (JSON)	Macchina CNC con i suoi utensili (JSON)
 CNC operations	Operazioni CNC
+CNC programs (ZIP)	Programmi CNC (ZIP)
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Programmi CNC per macchine di foratura, fresatura e punzonatura, piegatura di barre di rame, configuratore di armadi, consegna alla produzione e riscontro della produzione
 Cable tag (default: the next free -W)	Sigla del cavo (predefinita: il prossimo -W libero)
 Cable tag, e.g. -W1	Sigla cavo, ad es. -W1
@@ -237,7 +239,6 @@ Corner points on the mounting plate in mm	Punti d'angolo sulla piastra di montag
 Corner radius of a rectangular cutout in mm	Raggio dell'angolo di un'apertura rettangolare in mm
 Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	Vertici di un'apertura libera in mm da un punto qualsiasi, x verso destra e y verso il basso, ad es. 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Vertici del contorno in mm, almeno 3, ad es. 0,0 100,0 100,80
-Correction of the time estimate	Correzione della stima dei tempi
 Cost of free air against ducts and routing paths	Costo dell'aria libera rispetto a canaline e percorsi di instradamento
 Counting step (default 1)	Passo di conteggio (predefinito 1)
 Covers fitted; false takes them off	Coperture montate; false le toglie
@@ -277,7 +278,6 @@ Cut lengths of cables rounded up to this step in mm	Lunghezze di taglio dei cavi
 Cut lengths of tubes rounded up to this step in mm	Lunghezze di taglio dei tubi arrotondate per eccesso a questo passo in mm
 Cut lengths of wires rounded up to this step in mm	Lunghezze di taglio dei conduttori arrotondate per eccesso a questo passo in mm
 Cut lengths rounded up to this step in metres	Lunghezze di taglio arrotondate per eccesso a questo passo in metri
-Cut threads on the machine	Esegui le filettature sulla macchina
 Cuts an opening into a face of an enclosure: a rectangle, a round one, a slot, a hexagon or an octagon	Taglia un'apertura in una faccia di un armadio: rettangolo, rotonda, asola, esagono o ottagono
 Cutting allowance per tube end in mm	Maggiorazione di taglio per estremità del tubo in mm
 Cycle time in ms (default: 10)	Tempo di ciclo in ms (predefinito: 10)
@@ -560,7 +560,6 @@ How far below the middle of the line the shield is drawn, in mm	Distanza sotto i
 How far it hangs below the ceiling in mm (0: on the ceiling)	Distanza di sospensione sotto il soffitto in mm (0: a soffitto)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Di quanto è abbassata dal bordo superiore della finestra, da 0 (alzata) a 1 (completamente abbassata)
 How far right of the middle of the line the shield is drawn, in mm	Distanza a destra dal centro della linea a cui è disegnato lo schermo, in mm
-How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Come si chiamano i programmi, senza estensione, con i segnaposto {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} e {number}; {number:4} ha quattro cifre; vuoto: {enclosure}_{sheet}
 Hyperlink (URL)	Collegamento ipertestuale (URL)
 ID of the routing path	ID del percorso di instradamento
 IP address or bus address	Indirizzo IP o indirizzo bus
@@ -663,9 +662,6 @@ Ladder: how many rungs the text numbers from its position down (1 to 999), {rung
 Landscape (true) or portrait (false)	Orizzontale (true) o verticale (false)
 Language of the project texts and reports (a project language, default the source language)	Lingua dei testi del progetto e dei report (una lingua del progetto, predefinita la lingua di origine)
 Language the project texts are written in, e.g. en	Lingua in cui sono scritti i testi del progetto, ad es. en
-Larger round holes are milled, mm	I fori tondi più grandi vengono fresati, mm
-Largest difference between hole and tool, mm	Differenza massima tra foro e utensile, mm
-Largest difference of the next tool from the hole, mm	Differenza massima dell'utensile successivo dal foro, mm
 Latitude in degrees, north positive; give it with the longitude	Latitudine in gradi, positiva a nord; da indicare con la longitudine
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Latitudine dell'anno senza file in gradi, positiva a nord; senza: quella del lotto (con la longitudine)
 Layer name	Nome del livello
@@ -690,9 +686,6 @@ Left side bayed (no side panel)	Lato sinistro affiancato (senza parete laterale)
 Length added at each cable end in metres	Lunghezza aggiunta a ogni estremità del cavo in metri
 Length added to each cable end in mm	Lunghezza aggiunta a ogni estremità del cavo in mm
 Length from the node to the device in metres	Lunghezza dal nodo al dispositivo in metri
-Length from which an edge of a cutout gets one holding tab, mm	Lunghezza a partire dalla quale un bordo di un taglio riceve un ponticello di tenuta, mm
-Length from which an edge of a cutout gets three holding tabs, mm	Lunghezza a partire dalla quale un bordo di un taglio riceve tre ponticelli di tenuta, mm
-Length from which an edge of a cutout gets two holding tabs, mm	Lunghezza a partire dalla quale un bordo di un taglio riceve due ponticelli di tenuta, mm
 Length in metres	Lunghezza in metri
 Length in metres (default from the node positions)	Lunghezza in metri (predefinita dalle posizioni dei nodi)
 Length in mm (action length)	Lunghezza in mm (azione length)
@@ -778,6 +771,7 @@ Lists the terminations chosen for wire ends and the kinds there are	Elenca le te
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Elenca i testi dei simboli, dei conduttori e delle linee di definizione cavo di una pagina come li mostra la modalità testo, anche quelli vuoti: il nome del campo, il testo, l'area in mm e le impostazioni
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Elenca i cartigli (integrati e quelli del progetto) con i loro elementi, quello predefinito del progetto e i segnaposto
 Lists the translation dictionary of the project texts (source line and translations)	Elenca il dizionario di traduzione dei testi del progetto (riga di origine e traduzioni)
+Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	Elenca gli schemi di aggiornamento delle macro: quali riquadri macro prendono update_macro e update_macro_boxes con uno schema, a quanti riquadri corrispondono i suoi nomi, i nomi che nulla ha nel progetto e la norma da cui viene (general: quello del progetto)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	Elenca gli usi che un locale può avere per il calcolo dell'illuminazione, con l'illuminamento (lx), l'uniformità e il limite dell'indice di abbagliamento (UGR) richiesti da ciascuno
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	Elenca le viste (navigatori ed elenchi di oggetti, integrate, dei plugin e del progetto): nome per run_view, titolo e input
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Elenca ciò che il circuito muove nella simulazione: i movimenti del progetto e quelli creati per i cilindri dello schema fluidico, con i dispositivi che li muovono e i relativi interruttori di posizione
@@ -812,8 +806,6 @@ Machine id (default: the machine of the sheets)	Id della macchina (predefinito: 
 Machine id (snake_case)	ID macchina (snake_case)
 Machine id {} is not snake_case	L'ID macchina {} non è in snake_case
 Machine of that face (empty: the sheet machine)	Macchina di quella faccia (vuoto: la macchina per lamiere)
-Machine of the copper bars	Macchina delle barre di rame
-Machine of the sheet metal faces	Macchina delle facce in lamiera
 Machine {} is in use	La macchina {} è in uso
 Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	Macro della libreria (predefinito: la sua unica macro) o del progetto; quella che le norme del progetto hanno con questo nome viene prima
 Macro that generates its schematic	Macro che genera il suo schema
@@ -835,7 +827,6 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	Centro del campo FV nella pianta dell'edificio (a terra: nell'impianto), z in mm
 Middle of the cutout from the left edge of the face in mm	Centro dell'apertura dal bordo sinistro della faccia in mm
 Middle of the cutout from the top edge of the face in mm	Centro dell'apertura dal bordo superiore della faccia in mm
-Milling feed, mm/min	Avanzamento di fresatura, mm/min
 Mirror the symbol	Specchia il simbolo
 Modification time of the linked file, seconds since 1970	Data di modifica del file collegato, secondi dal 1970
 Month of the moment the daylight is shown at, 1 to 12; give it with the day	Mese del momento in cui viene mostrata la luce diurna, da 1 a 12; da indicare con il giorno
@@ -920,6 +911,8 @@ Name, e.g. light blue	Nome, ad es. azzurro
 Name, e.g. the location +M1	Nome, ad es. il luogo +M1
 Name, parameters, formulas and page conditions of a project template	Nome, parametri, formule e condizioni di pagina di un modello di progetto
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Nome: rotazione in gradi in senso antiorario (90 si legge dal basso in alto); senza scostamenti, 90 o 270 su un punto verticale lo dispone lungo il conduttore, un altro angolo lo ruota attorno al suo ancoraggio
+Names of the macros, e.g. [\"Drive*\"] (empty: every macro)	Nomi delle macro, ad es. [\"Drive*\"] (vuoto: ogni macro)
+Names of the pages, with their structure or without (empty: every page)	Nomi delle pagine, con la loro struttura o senza (vuoto: ogni pagina)
 Native macro JSON, or a macro library (JSON) with the macro given by name	Macro nativa in JSON, oppure una libreria macro (JSON) con la macro indicata per nome
 Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name	Macro nativa in JSON, oppure una libreria macro (JSON) con la macro indicata per nome; senza, la macro che il progetto ha con quel nome
 Navigators and lists of objects as definitions	Navigatori ed elenchi di oggetti come definizioni
@@ -1029,6 +1022,7 @@ On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined 
 One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	Un solo contatore per i dispositivi con lettere identificative diverse (-K1, -KT2, -KA3) invece di uno per lettera
 One end of the connection, e.g. -K1:13	Un'estremità della connessione, ad es. -K1:13
 One end, e.g. -K1:A1	Un'estremità, ad es. -K1:A1
+One name per line; * stands for any characters, ? for one. Empty: all	Un nome per riga; * sta per caratteri qualsiasi, ? per uno solo. Vuoto: tutti
 One row per printed label instead of a count	Una riga per ogni etichetta stampata invece di un conteggio
 Only a cable duct can be closed or preferred	Solo una canalina può essere bloccata o preferita
 Only a cutout has a shape, a diameter, a turn and a corner radius	Solo un'apertura ha una forma, un diametro, una rotazione e un raggio dell'angolo
@@ -1041,6 +1035,8 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	Solo righe senza traduzione in questa lingua
 Only list the new tags, change nothing	Elenca solo le nuove sigle, non modificare nulla
 Only list what would be sent (default true); false sends it	Elenca solo ciò che verrebbe inviato (predefinito true); false lo invia
+Only macros that state another version than the box	Solo macro che indicano una versione diversa da quella del riquadro
+Only macros with another version	Solo macro con un'altra versione
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Solo gli strumenti di misura, le funzioni generiche e le funzioni che trasmettono il potenziale dichiarano coppie di punti di connessione
 Only schematic, overview and graphics pages keep a grid size	Solo le pagine di schema, di panoramica e grafiche mantengono una dimensione della griglia
 Only shows the package, no job is recorded	Mostra solo il pacchetto, nessuna commessa viene registrata
@@ -1073,7 +1069,6 @@ Only wires with this state: open, one_end, locked, wired, changed or problem	Sol
 Opaque background in the paper colour	Sfondo opaco nel colore della carta
 Openings: auto (punch of the size, else contour) or contour	Aperture: auto (punzone della dimensione, altrimenti contorno) o contour
 Operating pressure in bar (0 = hose ratings are not checked)	Pressione di esercizio in bar (0 = le pressioni nominali dei tubi flessibili non vengono verificate)
-Operations	Operazioni
 Option name	Nome opzione
 Option name, e.g. STARTER	Nome opzione, ad es. STARTER
 Option {} needs the form name=value	L'opzione {} richiede la forma nome=valore
@@ -1090,7 +1085,6 @@ Outer diameter in mm, 0 = estimated	Diametro esterno in mm, 0 = stimato
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Lunghezze esterne dei tratti dritti, mm, ad es. 200, 150, 300
 Outlines on a page whose objects take their structure identifiers and property values	Contorni su una pagina i cui oggetti prendono identificativi di struttura e valori di proprietà
 Over a year the blinds of the room stay as they are set; without: they are lowered so in the hours in which the sun shines on the working plane, and raised in the others	Nell'arco di un anno le schermature solari del locale restano come impostate; senza: sono abbassate così nelle ore in cui il sole illumina il piano di lavoro e alzate nelle altre
-Overlap of nibbling hits (0 … 0.9)	Sovrapposizione dei colpi di roditura (0 … 0.9)
 PCT loop {} already exists	Il loop PCT {} esiste già
 PLC hardware: stations, cards, bus systems and port connections	Hardware PLC: stazioni, schede, sistemi bus e collegamenti delle porte
 PLC program of the simulation	Programma PLC della simulazione
@@ -1242,7 +1236,6 @@ R/X ratio of the supply impedance	Rapporto R/X dell'impedenza di rete
 Rack number	Numero rack
 Rail id (action rail)	ID guida (azione rail)
 Rail id; the nearest rail on the face of the device by default	ID della guida; per impostazione predefinita la guida più vicina sulla faccia del dispositivo
-Rapid traverse, mm/min	Avanzamento rapido, mm/min
 Rated current of the supply in A (0: not limited)	Corrente nominale dell'alimentazione in A (0: illimitata)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Potenza nominale del trasformatore che alimenta la rete in kVA (0: nessuno, le correnti di cortocircuito sono indicate)
 Rear left corner of the line-up in mm, to the right	Angolo posteriore sinistro della fila di armadi in mm, verso destra
@@ -1411,7 +1404,6 @@ Short circuit, load, EMC and safety calculations, rule sets and project verifica
 Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices	Correnti di cortocircuito, poteri di interruzione, tempi di interruzione, tenuta al cortocircuito dei cavi e selettività dei dispositivi di protezione
 Short-circuit power of the network upstream of the transformer in MVA (0: infinite)	Potenza di cortocircuito della rete a monte del trasformatore in MVA (0: infinita)
 Short-circuit voltage of the transformer in %	Tensione di cortocircuito del trasformatore in %
-Shortest path between the hits of a tool	Percorso più breve tra i colpi di un utensile
 Shortest rail, duct or busbar	Guida, canalina o sbarra più corta
 Shortest straight length next to a bend	Lunghezza dritta minima accanto a una piegatura
 Show as \"Name: value\"	Visualizza come \"Nome: valore\"
@@ -1678,14 +1670,11 @@ The wire that jumps: vertical or horizontal	Il filo che salta: vertical o horizo
 The wrap width must not be negative	La larghezza di a capo non deve essere negativa
 There is another machine {} already: replace it, or give the new one another id	Esiste già un'altra macchina {}: la sostituisca o dia un altro id alla nuova
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Simulazione termica della piastra di montaggio: temperature dell'aria, punto caldo, sorgenti di calore e temperatura su ogni dispositivo
-Thickest sheet or bar, mm	Lamiera o barra più spessa, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Spessore delle pareti esterne in mm, da 0 a 2000 (predefinito 300): le aperture delle finestre hanno questa profondità
 This format needs an output file (path)	Questo formato richiede un file di output (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Inclinazione dei moduli su un tetto piano o dei tavoli a terra in gradi
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	Ora di quel momento sugli orologi del luogo, ore dalla mezzanotte (13.5 è 13:30)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Ora sugli orologi del luogo, ore dalla mezzanotte (13.5 è 13:30)
-Time per drilling, punching or bending operation, s	Tempo per operazione di foratura, punzonatura o piegatura, s
-Time per tool change, s	Tempo per cambio utensile, s
 Title block (list_title_blocks); empty = the project default	Cartiglio (list_title_blocks); vuoto = quello predefinito del progetto
 Title block of the pages with this frame that do not choose one; empty: the project default	Cartiglio delle pagine con questa cornice che non ne scelgono uno; vuoto: quello predefinito del progetto
 Title block of the project (list_title_blocks)	Cartiglio del progetto (list_title_blocks)
@@ -1819,7 +1808,6 @@ Which line the position is on: top (first), middle or bottom (last)	Riga su cui 
 Who accepted it	Chi lo ha accettato
 Whole words only	Solo parole intere
 Width in mm	Larghezza in mm
-Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Larghezza dei ponticelli di tenuta che trattengono nella lamiera il pezzo di un taglio fresato, mm; 0: nessuno
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Larghezza delle lettere rispetto alla loro larghezza abituale, 0,1 … 10 (0,8: scrittura stretta; predefinito 1)
 Width of the path in mm (default 50)	Larghezza del percorso in mm (predefinito 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Larghezza del percorso in mm, da 500 a 2000 (predefinito 1000)
@@ -1948,6 +1936,7 @@ z of the foot of the rod in the floor plan of the building, mm	z del piede dell'
 {} must be at least {}	{} deve essere almeno {}
 {} must be between {} and {}	{} deve essere compreso tra {} e {}
 {} names several reference drawings; give its id	{} indica più disegni di riferimento; indicare il suo id
+{} needs a list of names	{} richiede un elenco di nomi
 {} of job {} changed since the hand-off	{} della commessa {} è cambiato dalla consegna
 {} segments need {} bends	{} tratti richiedono {} piegature
 {} takes one of {}, not {}	{} accetta uno tra {}, non {}

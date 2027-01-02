@@ -123,6 +123,7 @@ pub fn rest(prj: &Project) -> Project {
     r.comparison_schemes.clear();
     r.scheme_bundles = Default::default();
     r.component_classes.clear();
+    r.macro_update_schemes.clear();
     r.collected_files.clear();
     r.forms = Default::default();
     r.report_blocks.clear();

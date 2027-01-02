@@ -13,11 +13,11 @@ A new page type needs the built-in type it is based on: {}	Un tip de pagină nou
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	O schemă de numerotare are nevoie de segmente, fiecare cu o cheie proprie și un pas de 1 sau mai mult
 A page type key is lower case letters, digits and _: {}	Cheia unui tip de pagină are litere mici, cifre și _: {}
 A page type that connects automatically must be analysed	Un tip de pagină care conectează automat trebuie analizat
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	O parolă din opțiuni nu poate începe sau se poate termina cu un spațiu și nu poate avea o virgulă la sfârșit sau două la rând
 A pipe run keeps its corners: remove it and add it anew	Un traseu de conducte își păstrează colțurile: eliminați-l și adăugați-l din nou
 A report definition named {} exists already	Există deja o definiție de raport numită {}
 A round cutout, a hexagon and an octagon have one size: give a diameter	Un decupaj rotund, un hexagon și un octogon au o singură dimensiune: indicați un diametru
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	O regulă de pozare are nevoie de un canal de cablu, o cale de pozare sau o trecere a ușii de parcurs sau de evitat
-A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Un al doilea program pentru fiecare care lasă punți de fixare: taie doar aceste punți, după ce piesele au fost scoase
 A segment cannot be moved below itself	Un segment nu poate fi mutat sub el însuși
 A segment needs two different nodes	Un segment necesită două noduri diferite
 A standard cannot hold {} yet: only {}	Un standard nu poate conține încă {}: doar {}
@@ -61,6 +61,7 @@ Adds an installation plan page for every level with rooms that has none yet; the
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Adaugă sau modifică o schemă de marcare a proiectului, o elimină sau selectează schema folosită pentru exportul de marcare
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Adaugă sau modifică o mașină a proiectului (o mașină integrată cu același ID este înlocuită) sau o elimină
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Adaugă sau modifică un tip de pagină al proiectului bazat pe unul încorporat; un tip cu cheia unuia încorporat îi ia locul
+Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one	Adaugă sau modifică o schemă de actualizare a macro-urilor, un element de bibliotecă: macro-urile și paginile ale căror casete macro le ia o actualizare; ce nu este indicat rămâne. În nume, * ține locul oricăror caractere și ? al unuia singur
 Adds the devices of a template to a segment	Adaugă dispozitivele unui șablon într-un segment
 Adds the outline of a machine, building or area to the plant layout	Adaugă conturul unei mașini, al unei clădiri sau al unei zone în planul de amplasare a instalației
 Adds the symbols of a KiCad symbol library to the symbols of the project; symbols read before are replaced	Adaugă simbolurile unei biblioteci de simboluri KiCad la simbolurile proiectului; simbolurile citite anterior sunt înlocuite
@@ -136,6 +137,7 @@ Bus system {} exists already	Sistemul de magistrală {} există deja
 Busbar machine program (CSV)	Programul mașinii de prelucrare a barelor (CSV)
 CNC machine with its tools (JSON)	Mașină CNC cu sculele ei (JSON)
 CNC operations	Operații CNC
+CNC programs (ZIP)	Programe CNC (ZIP)
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Programe CNC pentru mașini de găurit, frezat și poansonat, îndoirea barelor de cupru, configurator de carcase, predarea către producție și confirmarea producției
 Cable tag (default: the next free -W)	Marcajul cablului (implicit: următorul -W liber)
 Cable tag, e.g. -W1	Identificator cablu, de ex. -W1
@@ -237,7 +239,6 @@ Corner points on the mounting plate in mm	Colțuri pe placa de montaj în mm
 Corner radius of a rectangular cutout in mm	Raza de colț a unui decupaj dreptunghiular în mm
 Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	Colțurile unui decupaj liber în mm față de un punct oarecare, x spre dreapta și y în jos, de ex. 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Colțurile conturului în mm, cel puțin 3, de ex. 0,0 100,0 100,80
-Correction of the time estimate	Corecția estimării de timp
 Cost of free air against ducts and routing paths	Costul pozării libere față de canale și căi de pozare
 Counting step (default 1)	Pas de numărare (implicit 1)
 Covers fitted; false takes them off	Capace montate; false le scoate
@@ -277,7 +278,6 @@ Cut lengths of cables rounded up to this step in mm	Lungimile de tăiere ale cab
 Cut lengths of tubes rounded up to this step in mm	Lungimile de tăiere ale tuburilor rotunjite în sus la acest pas în mm
 Cut lengths of wires rounded up to this step in mm	Lungimile de tăiere ale conductoarelor rotunjite în sus la acest pas în mm
 Cut lengths rounded up to this step in metres	Lungimi de tăiere rotunjite în sus la acest pas în metri
-Cut threads on the machine	Executarea filetelor pe mașină
 Cuts an opening into a face of an enclosure: a rectangle, a round one, a slot, a hexagon or an octagon	Taie o deschidere într-o față a unei carcase: dreptunghi, rotundă, gaură alungită, hexagon sau octogon
 Cutting allowance per tube end in mm	Adaos de tăiere pe capăt de tub în mm
 Cycle time in ms (default: 10)	Timp de ciclu în ms (implicit: 10)
@@ -559,7 +559,6 @@ How far below the middle of the line the shield is drawn, in mm	Cât de departe 
 How far it hangs below the ceiling in mm (0: on the ceiling)	Cât de jos este suspendat sub tavan, în mm (0: pe tavan)
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Cât de mult este coborâtă de la muchia superioară a ferestrei, de la 0 (sus) la 1 (complet coborâtă)
 How far right of the middle of the line the shield is drawn, in mm	Cât de departe la dreapta mijlocului liniei se desenează ecranul, în mm
-How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	Cum se numesc programele, fără extensie, cu substituenții {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} și {number}; {number:4} are patru cifre; gol: {enclosure}_{sheet}
 Hyperlink (URL)	Hyperlink (URL)
 ID of the routing path	ID-ul căii de pozare
 IP address or bus address	Adresă IP sau adresă de magistrală
@@ -662,9 +661,6 @@ Ladder: how many rungs the text numbers from its position down (1 to 999), {rung
 Landscape (true) or portrait (false)	Vedere (true) sau portret (false)
 Language of the project texts and reports (a project language, default the source language)	Limba textelor și rapoartelor proiectului (o limbă a proiectului, implicit limba sursă)
 Language the project texts are written in, e.g. en	Limba în care sunt scrise textele proiectului, de ex. en
-Larger round holes are milled, mm	Găurile rotunde mai mari sunt frezate, mm
-Largest difference between hole and tool, mm	Cea mai mare diferență între gaură și sculă, mm
-Largest difference of the next tool from the hole, mm	Cea mai mare diferență între scula următoare și gaură, mm
 Latitude in degrees, north positive; give it with the longitude	Latitudinea în grade, pozitivă spre nord; indicați-o împreună cu longitudinea
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	Latitudinea anului fără fișier în grade, pozitivă spre nord; fără: cea a terenului (cu longitudinea)
 Layer name	Numele stratului
@@ -689,9 +685,6 @@ Left side bayed (no side panel)	Partea stângă alăturată (fără perete later
 Length added at each cable end in metres	Lungime adăugată la fiecare capăt de cablu în metri
 Length added to each cable end in mm	Lungimea adăugată la fiecare capăt de cablu în mm
 Length from the node to the device in metres	Lungimea de la nod la dispozitiv în metri
-Length from which an edge of a cutout gets one holding tab, mm	Lungimea de la care o margine a unui decupaj primește o punte de fixare, mm
-Length from which an edge of a cutout gets three holding tabs, mm	Lungimea de la care o margine a unui decupaj primește trei punți de fixare, mm
-Length from which an edge of a cutout gets two holding tabs, mm	Lungimea de la care o margine a unui decupaj primește două punți de fixare, mm
 Length in metres	Lungime în metri
 Length in metres (default from the node positions)	Lungime în metri (implicit din pozițiile nodurilor)
 Length in mm (action length)	Lungime în mm (acțiunea length)
@@ -777,6 +770,7 @@ Lists the terminations chosen for wire ends and the kinds there are	Listează te
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	Listează textele simbolurilor, conductoarelor și liniilor de definire a cablurilor de pe o pagină așa cum le arată modul text, și pe cele goale: numele câmpului, textul, zona în mm și setările
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Listează cartușele (încorporate și ale proiectului) cu elementele lor, cartușul implicit și substituenții
 Lists the translation dictionary of the project texts (source line and translations)	Listează dicționarul de traduceri al textelor proiectului (rândul sursă și traducerile)
+Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	Listează schemele de actualizare a macro-urilor: ce casete macro iau update_macro și update_macro_boxes cu o schemă, la câte casete se potrivesc numele ei, numele pe care nimic din proiect nu le are și norma din care provine (general: cea a proiectului)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	Listează utilizările pe care le poate avea o încăpere pentru calculul iluminatului, cu iluminarea (lx), uniformitatea și limita indicelui de orbire (UGR) pe care le cere fiecare
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	Listează vizualizările (navigatoare și liste de obiecte, integrate, ale pluginurilor și ale proiectului): nume pentru run_view, titlu și intrări
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Listează ce mișcă circuitul în simulare: mișcările proiectului și cele create pentru cilindrii schemei fluidice, cu dispozitivele care le mișcă și limitatoarele lor de cursă
@@ -811,8 +805,6 @@ Machine id (default: the machine of the sheets)	Id-ul mașinii (implicit: mașin
 Machine id (snake_case)	ID mașină (snake_case)
 Machine id {} is not snake_case	ID-ul mașinii {} nu este snake_case
 Machine of that face (empty: the sheet machine)	Mașina acelei fețe (gol: mașina pentru tablă)
-Machine of the copper bars	Mașina pentru barele de cupru
-Machine of the sheet metal faces	Mașina pentru fețele din tablă
 Machine {} is in use	Mașina {} este în uz
 Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	Macro-ul bibliotecii (implicit: singurul ei macro) sau al proiectului; cel pe care standardele proiectului îl au sub acest nume are prioritate
 Macro that generates its schematic	Macro care generează schema sa
@@ -834,7 +826,6 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	Mijlocul câmpului PV în planul clădirii (la sol: în instalație), z în mm
 Middle of the cutout from the left edge of the face in mm	Centrul decupajului față de marginea stângă a feței în mm
 Middle of the cutout from the top edge of the face in mm	Centrul decupajului față de marginea de sus a feței în mm
-Milling feed, mm/min	Avans de frezare, mm/min
 Mirror the symbol	Oglindire simbol
 Modification time of the linked file, seconds since 1970	Ora modificării fișierului legat, secunde de la 1970
 Month of the moment the daylight is shown at, 1 to 12; give it with the day	Luna momentului la care este afișată lumina naturală, de la 1 la 12; indicați-o împreună cu ziua
@@ -919,6 +910,8 @@ Name, e.g. light blue	Nume, de ex. albastru deschis
 Name, e.g. the location +M1	Nume, de ex. locul de montare +M1
 Name, parameters, formulas and page conditions of a project template	Numele, parametrii, formulele și condițiile de pagină ale unui șablon de proiect
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Nume: rotire în grade în sens antiorar (90 se citește de jos în sus); fără deplasări, 90 sau 270 pe un punct vertical îl așază de-a lungul conductorului, alt unghi îl rotește în jurul ancorei
+Names of the macros, e.g. [\"Drive*\"] (empty: every macro)	Numele macro-urilor, de ex. [\"Drive*\"] (gol: orice macro)
+Names of the pages, with their structure or without (empty: every page)	Numele paginilor, cu structura lor sau fără (gol: orice pagină)
 Native macro JSON, or a macro library (JSON) with the macro given by name	Macro nativ în JSON sau o bibliotecă de macro-uri (JSON) cu macro-ul indicat prin nume
 Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name	Macro nativ în JSON sau o bibliotecă de macro-uri (JSON) cu macro-ul indicat prin nume; fără el, macro-ul pe care proiectul îl are sub acest nume
 Navigators and lists of objects as definitions	Navigatoare și liste de obiecte ca definiții
@@ -1028,6 +1021,7 @@ On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined 
 One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	Un singur contor pentru dispozitivele cu litere de identificare diferite (-K1, -KT2, -KA3) în loc de unul pe literă
 One end of the connection, e.g. -K1:13	Un capăt al conexiunii, de ex. -K1:13
 One end, e.g. -K1:A1	Un capăt, de ex. -K1:A1
+One name per line; * stands for any characters, ? for one. Empty: all	Un nume pe rând; * ține locul oricăror caractere, ? al unuia singur. Gol: toate
 One row per printed label instead of a count	Un rând per etichetă tipărită în locul unui număr
 Only a cable duct can be closed or preferred	Numai un canal de cablu poate fi închis sau preferat
 Only a cutout has a shape, a diameter, a turn and a corner radius	Doar un decupaj are formă, diametru, rotire și rază de colț
@@ -1040,6 +1034,8 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	Doar rândurile fără traducere în această limbă
 Only list the new tags, change nothing	Numai listează noii identificatori, nu modifică nimic
 Only list what would be sent (default true); false sends it	Doar listează ce s-ar trimite (implicit true); false trimite
+Only macros that state another version than the box	Numai macro-uri care indică altă versiune decât caseta
+Only macros with another version	Numai macro-uri cu altă versiune
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Doar aparatele de măsură, funcțiile generice și funcțiile care transmit potențialul declară perechi de puncte de conexiune
 Only schematic, overview and graphics pages keep a grid size	Doar paginile de schemă, de ansamblu și grafice păstrează o dimensiune a grilei
 Only shows the package, no job is recorded	Afișează numai pachetul, nu se înregistrează nicio comandă de lucru
@@ -1072,7 +1068,6 @@ Only wires with this state: open, one_end, locked, wired, changed or problem	Doa
 Opaque background in the paper colour	Fundal opac în culoarea hârtiei
 Openings: auto (punch of the size, else contour) or contour	Decupaje: auto (poanson de mărimea respectivă, altfel contur) sau contour
 Operating pressure in bar (0 = hose ratings are not checked)	Presiune de lucru în bar (0 = presiunile nominale ale furtunurilor nu se verifică)
-Operations	Operații
 Option name	Nume opțiune
 Option name, e.g. STARTER	Nume opțiune, de ex. STARTER
 Option {} needs the form name=value	Opțiunea {} necesită forma nume=valoare
@@ -1089,7 +1084,6 @@ Outer diameter in mm, 0 = estimated	Diametru exterior în mm, 0 = estimat
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Lungimile exterioare ale segmentelor drepte, mm, de ex. 200, 150, 300
 Outlines on a page whose objects take their structure identifiers and property values	Contururi pe o pagină ale căror obiecte preiau identificatorii de structură și valorile proprietăților
 Over a year the blinds of the room stay as they are set; without: they are lowered so in the hours in which the sun shines on the working plane, and raised in the others	Pe un an, jaluzelele încăperii rămân așa cum sunt setate; fără: sunt coborâte astfel în orele în care soarele luminează planul util și ridicate în celelalte
-Overlap of nibbling hits (0 … 0.9)	Suprapunerea loviturilor de nibelare (0 … 0.9)
 PCT loop {} already exists	Bucla AMC {} există deja
 PLC hardware: stations, cards, bus systems and port connections	Hardware PLC: stații, carduri, sisteme de magistrală și conexiuni de port
 PLC program of the simulation	Programul PLC al simulării
@@ -1241,7 +1235,6 @@ R/X ratio of the supply impedance	Raportul R/X al impedanței rețelei de alimen
 Rack number	Număr rack
 Rail id (action rail)	ID șină (acțiunea rail)
 Rail id; the nearest rail on the face of the device by default	ID-ul șinei; implicit cea mai apropiată șină de pe fața aparatului
-Rapid traverse, mm/min	Avans rapid, mm/min
 Rated current of the supply in A (0: not limited)	Curentul nominal al alimentării în A (0: nelimitat)
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Puterea nominală a transformatorului care alimentează rețeaua, în kVA (0: niciunul, curenții de scurtcircuit sunt indicați)
 Rear left corner of the line-up in mm, to the right	Colțul din stânga spate al rândului de carcase în mm, spre dreapta
@@ -1410,7 +1403,6 @@ Short circuit, load, EMC and safety calculations, rule sets and project verifica
 Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices	Curenți de scurtcircuit, capacități de rupere, timpi de deconectare, rezistența la scurtcircuit a cablurilor și selectivitatea dispozitivelor de protecție
 Short-circuit power of the network upstream of the transformer in MVA (0: infinite)	Puterea de scurtcircuit a rețelei din amonte de transformator în MVA (0: infinită)
 Short-circuit voltage of the transformer in %	Tensiunea de scurtcircuit a transformatorului în %
-Shortest path between the hits of a tool	Cel mai scurt traseu între loviturile unei scule
 Shortest rail, duct or busbar	Cea mai scurtă șină, cel mai scurt canal sau cea mai scurtă bară colectoare
 Shortest straight length next to a bend	Cea mai scurtă lungime dreaptă lângă o îndoire
 Show as \"Name: value\"	Afișare ca \"Nume: valoare\"
@@ -1677,14 +1669,11 @@ The wire that jumps: vertical or horizontal	Firul care sare: vertical sau horizo
 The wrap width must not be negative	Lățimea de încadrare nu trebuie să fie negativă
 There is another machine {} already: replace it, or give the new one another id	Există deja o altă mașină {}: înlocuiți-o sau dați celei noi alt id
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	Simulare termică a plăcii de montaj: temperaturile aerului, punct fierbinte, surse de căldură și temperatura la fiecare dispozitiv
-Thickest sheet or bar, mm	Cea mai groasă tablă sau bară, mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	Grosimea pereților exteriori în mm, de la 0 la 2000 (implicit 300): golurile ferestrelor au aceeași adâncime
 This format needs an output file (path)	Acest format necesită un fișier de ieșire (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	Înclinarea modulelor pe un acoperiș plat sau a meselor la sol în grade
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	Ora acelui moment pe ceasurile locului, în ore de la miezul nopții (13.5 înseamnă 13:30)
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	Ora pe ceasurile locului, în ore de la miezul nopții (13.5 înseamnă 13:30)
-Time per drilling, punching or bending operation, s	Timp per operație de găurire, poansonare sau îndoire, s
-Time per tool change, s	Timp per schimbare de sculă, s
 Title block (list_title_blocks); empty = the project default	Cartuș (list_title_blocks); gol = cartușul implicit al proiectului
 Title block of the pages with this frame that do not choose one; empty: the project default	Cartușul paginilor cu acest chenar care nu aleg unul; gol: cartușul implicit al proiectului
 Title block of the project (list_title_blocks)	Cartuș al proiectului (list_title_blocks)
@@ -1818,7 +1807,6 @@ Which line the position is on: top (first), middle or bottom (last)	Rândul pe c
 Who accepted it	Cine l-a acceptat
 Whole words only	Numai cuvinte întregi
 Width in mm	Lățime în mm
-Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Lățimea punților de fixare care țin piesa unui decupaj frezat în tablă, mm; 0: niciuna
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Lățimea literelor față de lățimea lor obișnuită, 0,1 … 10 (0,8: scris îngust; implicit 1)
 Width of the path in mm (default 50)	Lățimea căii în mm (implicit 50)
 Width of the route in mm, 500 to 2000 (default 1000)	Lățimea căii în mm, de la 500 la 2000 (implicit 1000)
@@ -1947,6 +1935,7 @@ z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei 
 {} must be at least {}	{} trebuie să fie cel puțin {}
 {} must be between {} and {}	{} trebuie să fie între {} și {}
 {} names several reference drawings; give its id	{} denumește mai multe desene de referință; indicați id-ul său
+{} needs a list of names	{} are nevoie de o listă de nume
 {} of job {} changed since the hand-off	{} din comanda de lucru {} s-a modificat de la predare
 {} segments need {} bends	{} segmente necesită {} îndoiri
 {} takes one of {}, not {}	{} acceptă una dintre {}, nu {}

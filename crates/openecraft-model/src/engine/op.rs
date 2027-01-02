@@ -248,6 +248,7 @@ project_fields!(
     scheme_bundles: crate::model::workflow_bundle::SchemeBundles,
     collected_files: Vec<Document>,
     component_classes: Vec<openecraft_parts::Shared<crate::model::macros::Macro>>,
+    macro_update_schemes: Vec<crate::model::macro_box::MacroUpdateScheme>,
     record_kinds: BTreeMap<String, crate::model::records::RecordKind>,
     records: BTreeMap<u64, crate::model::records::Record>,
     layers: Vec<graphics::Layer>,

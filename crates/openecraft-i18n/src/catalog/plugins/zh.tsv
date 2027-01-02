@@ -13,11 +13,11 @@ A new page type needs the built-in type it is based on: {}	新的页类型需要
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	编号方案需要分段，每个分段有自己的键，且步长为 1 或更大
 A page type key is lower case letters, digits and _: {}	页类型的键由小写字母、数字和 _ 组成：{}
 A page type that connects automatically must be analysed	自动连接的页类型必须被分析
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	选项中的密码不能以空格开头或结尾，末尾不能有逗号，也不能有两个连续的逗号
 A pipe run keeps its corners: remove it and add it anew	管道走线的角点不可更改：请将其删除后重新添加
 A report definition named {} exists already	已存在名为 {} 的报表定义
 A round cutout, a hexagon and an octagon have one size: give a diameter	圆形开孔、6边形和8边形只有一个尺寸：请给出直径
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	布线规则需要一个要经过或避开的线槽、布线路径或柜门过线处
-A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	为每个留下连接点的程序生成第二个程序：取出工件后，只切除这些连接点
 A segment cannot be moved below itself	规划段不能移动到其自身下方
 A segment needs two different nodes	布线段需要两个不同的节点
 A standard cannot hold {} yet: only {}	标准目前还不能包含 {}：仅限 {}
@@ -59,6 +59,7 @@ Adds an installation plan page for every level with rooms that has none yet; the
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	添加、更改或删除项目的标记方案，或选择用于标记导出的方案
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	添加或更改项目的机器（替换相同 ID 的内置机器）或将其删除
 Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	添加或更改项目中基于内置类型的页类型；键与内置类型相同的类型取代它
+Adds or changes an update scheme of macros, a library item: the macros and the pages whose macro boxes an update takes; what is not given stays. In the names * stands for any characters and ? for one	添加或更改宏更新方案（库项目）：更新所选取的宏边框的宏和页面；未给出的保持不变。名称中 * 代表任意字符，? 代表一个字符
 Adds the devices of a template to a segment	将模板中的设备添加到规划段
 Adds the outline of a machine, building or area to the plant layout	向工厂布局添加机器、建筑物或区域的轮廓
 Adds, replaces or removes a profile: a connector with the column names the other system uses	添加、替换或删除配置文件：使用其他系统列名的接口
@@ -132,6 +133,7 @@ Bus system {} exists already	总线系统 {} 已存在
 Busbar machine program (CSV)	母线加工机程序 (CSV)
 CNC machine with its tools (JSON)	CNC 机器及其刀具 (JSON)
 CNC operations	CNC 工序
+CNC programs (ZIP)	CNC 程序（ZIP）
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	用于钻孔、铣削和冲压机的 CNC 程序、铜排折弯、机柜配置器、移交生产以及生产反馈
 Cable tag (default: the next free -W)	电缆标识（默认：下一个空闲的 -W）
 Cable tag, e.g. -W1	电缆标识符，例如 -W1
@@ -233,7 +235,6 @@ Corner points on the mounting plate in mm	安装板上的拐点 (mm)
 Corner radius of a rectangular cutout in mm	矩形开孔的圆角半径 (mm)
 Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0,0; 60,0; 60,40; 20,40	自由开孔的角 (mm)，从任意点起，x 向右，y 向下，例如 0,0; 60,0; 60,40; 20,40
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	轮廓的角点，单位 mm，至少 3 个，例如 0,0 100,0 100,80
-Correction of the time estimate	时间估算修正
 Cost of free air against ducts and routing paths	自由布线相对于线槽和布线路径的成本
 Counting step (default 1)	计数步长（默认 1）
 Covers fitted; false takes them off	盖板已安装；false 表示拆下
@@ -273,7 +274,6 @@ Cut lengths of cables rounded up to this step in mm	电缆下料长度向上取�
 Cut lengths of tubes rounded up to this step in mm	管子下料长度向上取整到此步长 (mm)
 Cut lengths of wires rounded up to this step in mm	导线下料长度向上取整到此步长 (mm)
 Cut lengths rounded up to this step in metres	下料长度按此步长向上取整，单位为米
-Cut threads on the machine	在机器上攻丝
 Cuts an opening into a face of an enclosure: a rectangle, a round one, a slot, a hexagon or an octagon	在机柜的面上开孔：矩形、圆形、长孔、6边形或8边形
 Cutting allowance per tube end in mm	每个管端的下料余量 (mm)
 Cycle time in ms (default: 10)	周期时间，单位 ms（默认：10）
@@ -554,7 +554,6 @@ How far below the middle of the line the shield is drawn, in mm	屏蔽到线中�
 How far it hangs below the ceiling in mm (0: on the ceiling)	其在天花板下悬挂的距离，单位 mm（0：在天花板上）
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	从窗上缘降下的距离，0（升起）到 1（一直降到底）
 How far right of the middle of the line the shield is drawn, in mm	屏蔽到线中点右侧的距离，单位 mm
-How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}	程序的命名方式（不含扩展名），可用占位符 {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} 和 {number}；{number:4} 为四位数；留空：{enclosure}_{sheet}
 Hyperlink (URL)	超链接 (URL)
 ID of the routing path	布线路径的 ID
 IP address or bus address	IP 地址或总线地址
@@ -652,9 +651,6 @@ Ladder: how many rungs the text numbers from its position down (1 to 999), {rung
 Landscape (true) or portrait (false)	横向 (true) 或纵向 (false)
 Language of the project texts and reports (a project language, default the source language)	项目文本和报表的语言（项目语言之一，默认为源语言）
 Language the project texts are written in, e.g. en	编写项目文本所用的语言，例如 en
-Larger round holes are milled, mm	大于此值的圆孔将被铣削，mm
-Largest difference between hole and tool, mm	孔与刀具之间的最大差值，mm
-Largest difference of the next tool from the hole, mm	下一个刀具与孔之间的最大差值，mm
 Latitude in degrees, north positive; give it with the longitude	纬度，单位为度，北为正；与经度一起给出
 Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)	无文件一年的纬度，单位为度，北为正；不给出时：场地的值（与经度一起）
 Layer name	图层名称
@@ -679,9 +675,6 @@ Left side bayed (no side panel)	左侧并柜（无侧板）
 Length added at each cable end in metres	每个电缆端的附加长度，单位为米
 Length added to each cable end in mm	加到每个电缆端的长度 (mm)
 Length from the node to the device in metres	节点到设备的长度，单位为米
-Length from which an edge of a cutout gets one holding tab, mm	开孔的边达到此长度时有一个连接点，mm
-Length from which an edge of a cutout gets three holding tabs, mm	开孔的边达到此长度时有三个连接点，mm
-Length from which an edge of a cutout gets two holding tabs, mm	开孔的边达到此长度时有两个连接点，mm
 Length in metres	长度，单位为米
 Length in metres (default from the node positions)	长度，单位为米（默认根据节点位置计算）
 Length in mm (action length)	长度 (mm)（操作 length）
@@ -766,6 +759,7 @@ Lists the terminations chosen for wire ends and the kinds there are	列出为导
 Lists the texts of the symbols, wires and cable definition lines of a page as text mode shows them, empty ones too: the field name, its text, its area in mm and its settings	按文本模式的显示列出页面上符号、导线和电缆定义线的文本，包括空文本：字段名称、文本、以 mm 为单位的区域及其设置
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	列出标题栏（内置和项目自有）及其元素、项目默认标题栏和占位符
 Lists the translation dictionary of the project texts (source line and translations)	列出项目文本的翻译词典（源行和翻译）
+Lists the update schemes of macros: which macro boxes update_macro and update_macro_boxes take with a scheme, how many boxes its names fit, the names nothing in the project has, and the standard it comes from (general: the project's own)	列出宏更新方案：update_macro 和 update_macro_boxes 使用方案时选取哪些宏边框、其名称匹配多少个边框、项目中不存在的名称，以及方案来自的标准（general：项目自身的方案）
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	列出照明计算中房间可采用的用途，以及各自要求的照度 (lx)、均匀度和眩光评级限值 (UGR)
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	列出视图（导航器和对象列表，包括内置、插件和项目的视图）：用于 run_view 的名称、标题和输入
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	列出电路在仿真中驱动的对象：项目的运动和为流体原理图中的气缸生成的运动，以及驱动它们的设备和它们的位置开关
@@ -800,8 +794,6 @@ Machine id (default: the machine of the sheets)	机器 ID（默认：板材的�
 Machine id (snake_case)	机器 ID (snake_case)
 Machine id {} is not snake_case	机器 ID {} 不是 snake_case
 Machine of that face (empty: the sheet machine)	该面的机器（留空：钣金机器）
-Machine of the copper bars	铜排的机器
-Machine of the sheet metal faces	钣金面的机器
 Machine {} is in use	机器 {} 正在使用中
 Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	库中的宏（默认：库中仅有的宏）或项目的宏；项目标准中有该名称的宏时优先使用
 Macro that generates its schematic	生成其原理图的宏
@@ -823,7 +815,6 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	光伏阵列在建筑物平面图中的中心（地面安装：在设施中），z，单位 mm
 Middle of the cutout from the left edge of the face in mm	开孔中心到面左边缘的距离 (mm)
 Middle of the cutout from the top edge of the face in mm	开孔中心到面上边缘的距离 (mm)
-Milling feed, mm/min	铣削进给，mm/min
 Mirror the symbol	镜像符号
 Modification time of the linked file, seconds since 1970	关联文件的修改时间，自 1970 年起的秒数
 Month of the moment the daylight is shown at, 1 to 12; give it with the day	显示日光的时刻所在的月，1 到 12；与日期一起给出
@@ -906,6 +897,8 @@ Name, e.g. light blue	名称，例如 浅蓝色
 Name, e.g. the location +M1	名称，例如位置 +M1
 Name, parameters, formulas and page conditions of a project template	项目模板的名称、参数、公式和页条件
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	名称：逆时针旋转角度。90 表示自下而上阅读。无偏移时，垂直点上的 90 或 270 使其沿导线放置，其他角度则绕锚点旋转
+Names of the macros, e.g. [\"Drive*\"] (empty: every macro)	宏的名称，例如 [\"Drive*\"]（空：所有宏）
+Names of the pages, with their structure or without (empty: every page)	页面的名称，带或不带结构（空：所有页面）
 Native macro JSON, or a macro library (JSON) with the macro given by name	原生宏 JSON，或按名称指定宏的宏库（JSON）
 Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name	原生宏 JSON，或按名称指定宏的宏库（JSON）；不给出时使用项目中该名称的宏
 Navigators and lists of objects as definitions	以定义形式表示的导航器和对象列表
@@ -1013,6 +1006,7 @@ On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined 
 One counter for the devices of different identifying letters (-K1, -KT2, -KA3) instead of one per letter	不同标识字母的设备共用一个计数器 (-K1, -KT2, -KA3)，而不是每个字母一个
 One end of the connection, e.g. -K1:13	连接的一端，例如 -K1:13
 One end, e.g. -K1:A1	一端，例如 -K1:A1
+One name per line; * stands for any characters, ? for one. Empty: all	每行一个名称；* 代表任意字符，? 代表一个字符。空：全部
 One row per printed label instead of a count	每个打印的标签一行，而不是数量
 Only a cable duct can be closed or preferred	只有线槽可以关闭或设为优先
 Only a cutout has a shape, a diameter, a turn and a corner radius	只有开孔有形状、直径、旋转和圆角半径
@@ -1025,6 +1019,8 @@ Only for this kind of library item (e.g. plot_frame): general alone gives it Gen
 Only lines without a translation into this language	仅限未翻译为此语言的行
 Only list the new tags, change nothing	仅列出新标识符，不做任何更改
 Only list what would be sent (default true); false sends it	仅列出将发送的内容（默认 true）；false 表示发送
+Only macros that state another version than the box	仅注明的版本与边框不同的宏
+Only macros with another version	仅其他版本的宏
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	只有测量仪表、通用功能和采用之前的电位的功能可以声明连接点对
 Only schematic, overview and graphics pages keep a grid size	只有原理图页、概览页和图形页保留栅格大小
 Only shows the package, no job is recorded	仅显示包，不记录作业
@@ -1057,7 +1053,6 @@ Only wires with this state: open, one_end, locked, wired, changed or problem	仅
 Opaque background in the paper colour	纸张颜色的不透明背景
 Openings: auto (punch of the size, else contour) or contour	开口：auto（使用相应尺寸的冲头，否则轮廓加工）或 contour
 Operating pressure in bar (0 = hose ratings are not checked)	工作压力 (bar)（0 = 不检查软管的额定压力）
-Operations	工序
 Option name	选项名称
 Option name, e.g. STARTER	选项名称，例如 STARTER
 Option {} needs the form name=value	选项 {} 需要 name=value 形式
@@ -1074,7 +1069,6 @@ Outer diameter in mm, 0 = estimated	外径 (mm)，0 = 估算
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	直线段的外部长度，mm，例如 200, 150, 300
 Outlines on a page whose objects take their structure identifiers and property values	页面上的轮廓，其中的对象获得其结构标识和属性值
 Over a year the blinds of the room stay as they are set; without: they are lowered so in the hours in which the sun shines on the working plane, and raised in the others	全年房间的遮阳帘保持设定；不选：在阳光照到工作面的小时内这样降下，其余时间升起
-Overlap of nibbling hits (0 … 0.9)	步冲冲程的重叠率 (0 … 0.9)
 PCT loop {} already exists	PCT 回路 {} 已存在
 PLC hardware: stations, cards, bus systems and port connections	PLC 硬件：站、卡件、总线系统和端口连接
 PLC program of the simulation	仿真的 PLC 程序
@@ -1224,7 +1218,6 @@ R/X ratio of the supply impedance	电源阻抗的 R/X 比
 Rack number	机架编号
 Rail id (action rail)	导轨 ID（操作 rail）
 Rail id; the nearest rail on the face of the device by default	导轨 ID；默认为设备所在面上最近的导轨
-Rapid traverse, mm/min	快速移动，mm/min
 Rated current of the supply in A (0: not limited)	电源进线的额定电流 (A)（0：不限）
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	供电变压器的额定功率，单位 kVA（0：无，短路电流已给定）
 Rear left corner of the line-up in mm, to the right	柜排左后角，单位 mm，向右
@@ -1391,7 +1384,6 @@ Short circuit, load, EMC and safety calculations, rule sets and project verifica
 Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices	短路电流、分断能力、切断时间、电缆的短路耐受能力以及保护设备的选择性
 Short-circuit power of the network upstream of the transformer in MVA (0: infinite)	变压器上游电网的短路容量，单位 MVA（0：无穷大）
 Short-circuit voltage of the transformer in %	变压器短路电压，单位 %
-Shortest path between the hits of a tool	刀具各冲程之间的最短路径
 Shortest rail, duct or busbar	最短的导轨、线槽或母线
 Shortest straight length next to a bend	折弯旁的最短直线长度
 Show as \"Name: value\"	以 \"名称：值\" 形式显示
@@ -1652,14 +1644,11 @@ The wire that jumps: vertical or horizontal	跳线的导线：vertical 或 horiz
 The wrap width must not be negative	换行宽度不能为负数
 There is another machine {} already: replace it, or give the new one another id	已有另一台机器 {}：请替换它，或为新机器指定其他 ID
 Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device	安装板热仿真：空气温度、热点、热源以及每个设备处的温度
-Thickest sheet or bar, mm	最厚板材或铜排，mm
 Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep	外墙厚度，单位 mm，0 到 2000（默认 300）：窗洞口同样深
 This format needs an output file (path)	此格式需要输出文件 (path)
 Tilt of the modules on a flat roof or of freestanding tables in degrees	平屋顶上组件或地面支架的倾角，单位为度
 Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)	该时刻在当地时钟上的时间，自午夜起的小时数（13.5 即 13:30）
 Time on the clocks of the place, hours from midnight (13.5 is 13:30)	当地时钟上的时间，自午夜起的小时数（13.5 即 13:30）
-Time per drilling, punching or bending operation, s	每次钻孔、冲孔或折弯操作的时间，s
-Time per tool change, s	每次换刀时间，s
 Title block (list_title_blocks); empty = the project default	标题栏（list_title_blocks）；空 = 项目默认
 Title block of the pages with this frame that do not choose one; empty: the project default	使用此图框且未选择标题栏的页的标题栏；空 = 项目默认
 Title block of the project (list_title_blocks)	项目的标题栏（list_title_blocks）
@@ -1793,7 +1782,6 @@ Which line the position is on: top (first), middle or bottom (last)	位置所在
 Who accepted it	接受者
 Whole words only	仅全字匹配
 Width in mm	宽度 (mm)
-Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	将铣削开孔的工件固定在板材中的连接点宽度，mm；0：无
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	字母宽度与常规宽度之比，0.1 … 10（0.8：紧凑字体；默认 1）
 Width of the path in mm (default 50)	路径宽度 (mm)（默认 50）
 Width of the route in mm, 500 to 2000 (default 1000)	路线宽度，单位 mm，500 到 2000（默认 1000）
@@ -1921,6 +1909,7 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {} must be at least {}	{} 必须至少为 {}
 {} must be between {} and {}	{} 必须介于 {} 和 {} 之间
 {} names several reference drawings; give its id	{} 对应多个参考图纸；请指定其 ID
+{} needs a list of names	{} 需要名称列表
 {} of job {} changed since the hand-off	自移交以来，作业 {1} 的 {0} 已更改
 {} segments need {} bends	{} 个段需要 {} 个折弯
 {} takes one of {}, not {}	{} 接受 {} 之一，而不是 {}

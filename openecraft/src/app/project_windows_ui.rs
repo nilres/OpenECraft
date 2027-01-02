@@ -37,6 +37,8 @@ impl App {
         std::mem::swap(&mut self.languages_ui, &mut p.languages_ui);
         // A pane asked for opens whichever project is in front.
         self.languages_ui.open |= std::mem::take(&mut p.languages_ui.open);
+        std::mem::swap(&mut self.machining_ui, &mut p.machining_ui);
+        self.machining_ui.open |= std::mem::take(&mut p.machining_ui.open);
         p.project = std::mem::replace(&mut self.current, project);
         self.lighting.follow_project();
         // Keys and gestures are settings of the user, not of a project: they go along.
@@ -185,7 +187,7 @@ impl App {
         editor.gestures = self.editor.gestures.clone();
         editor.share_graphics_card(&self.editor);
         let n = self.projects.add();
-        self.parked.push(Parked { project: n, session, editor, review_ui: Default::default(), compare_ui: Default::default(), languages_ui: Default::default() });
+        self.parked.push(Parked { project: n, session, editor, review_ui: Default::default(), compare_ui: Default::default(), languages_ui: Default::default(), machining_ui: Default::default() });
         if let Some(id) = self.shell.windows.open(&mut self.dock, Pane::Project(n)) {
             self.raise_window = Some(id);
         }
