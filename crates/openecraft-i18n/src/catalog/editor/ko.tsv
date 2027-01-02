@@ -2374,8 +2374,8 @@ Placeholders: {ref}, {page}, {column}, {row}, {device}, {device.short}, {pin}, {
 Placement options	배치 옵션
 Placement schemes	배치 스키마
 Places	자리
-Places in the drawing	도면 내 위치
 Places all devices listed in one go, each beside the one before. Ctrl+click or Shift+click in the list chooses some of them.	목록의 모든 장치를 한 번에 각각 앞 장치 옆에 배치합니다. 목록에서 Ctrl+클릭 또는 Shift+클릭하면 일부를 선택합니다.
+Places in the drawing	도면 내 위치
 Placing symbols	심볼 배치
 Placing {}	{} 배치 중
 Placing {} devices in a row	장치 {}개를 한 줄로 배치 중
