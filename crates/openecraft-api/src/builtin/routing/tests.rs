@@ -250,6 +250,9 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("delete_cable", json!({ "cable": "-W5" }));
     c.step("assign_core", json!({ "cable": "-W1", "core": "BK" }));
     c.step("reassign_cores", json!({ "cable": "-W1" }));
+
+    c.prj = coils_out_of_order().0;
+    c.step("order_wiring", json!({}));
     c.covers(CTX_COMMANDS);
 }
 
@@ -1628,4 +1631,56 @@ fn cable_commands_take_cores_as_a_notation() {
     assert_eq!((set["cores"].as_str(), set["cross_section"].as_str()), (Some("1 2 GNYE"), Some("10 mm²")));
     assert!(run(&mut s, "set_cable", json!({ "cable": "-W77", "cores": "3x120+70" })).unwrap_err().contains("3x120+70"));
     assert_eq!(s.project().unwrap().cable("-W77").unwrap().cores, "1 2 GNYE");
+}
+
+/// Four coils on one net, a wire of it, and on a mounting plate the coils in the order 1, 3, 2, 4.
+fn coils_out_of_order() -> (Project, u64) {
+    let mut s = new_session();
+    for (i, x) in [60, 80, 100, 120].iter().enumerate() {
+        run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": x, "y": 80, "tag": format!("-K{}", i + 1) })).unwrap();
+    }
+    let rail = run(&mut s, "add_wire", json!({ "page": "1", "points": [[60, 76], [60, 60], [120, 60], [120, 76]] })).unwrap()["ids"][0].as_u64().unwrap();
+    for x in [80, 100] {
+        run(&mut s, "add_wire", json!({ "page": "1", "points": [[x, 60], [x, 76]] })).unwrap();
+    }
+    let mut prj = s.project().unwrap().clone();
+    let mut e = panel::Enclosure { name: "+C1".into(), ..panel::Enclosure::default() };
+    for (i, at) in [100.0, 300.0, 200.0, 400.0].into_iter().enumerate() {
+        e.items.push(panel::PanelItem { id: 900 + i as u64, kind: panel::ItemKind::Device, tag: format!("-K{}", i + 1), x: at, y: 200.0, w: 40.0, h: 40.0, d: 40.0, ..Default::default() });
+    }
+    prj.layout.enclosures.push(e);
+    (prj, rail)
+}
+
+/// F06.13: a net gets the order with the shortest wires between the devices as they are placed; one with a wiring order is
+/// changed only when asked for, one with drawn targets or a device not placed never.
+#[test]
+fn a_net_is_wired_the_shortest_way_through_the_layout() {
+    let (prj, rail) = coils_out_of_order();
+    let mut unplaced = prj.clone();
+    unplaced.layout.enclosures.clear();
+    let unplaced = run(&mut crate::builtin::testing::with_project(unplaced), "order_wiring", json!({})).unwrap();
+    assert_eq!((unplaced["nets"].as_array().unwrap().len(), unplaced["left"].as_array().unwrap().len()), (0, 1), "{unplaced}");
+    let mut s = crate::builtin::testing::with_project(prj);
+    let dry = run(&mut s, "order_wiring", json!({ "dry_run": true })).unwrap();
+    let points: Vec<&str> = dry["nets"][0]["points"].as_array().unwrap().iter().map(|p| p.as_str().unwrap()).collect();
+    assert!([["-K1:A1", "-K3:A1", "-K2:A1", "-K4:A1"], ["-K4:A1", "-K2:A1", "-K3:A1", "-K1:A1"]].iter().any(|o| points == o), "{dry}");
+    assert!(dry["saved_mm"].as_f64().unwrap() > 100.0 && dry["nets"][0]["after_mm"].as_f64() < dry["nets"][0]["before_mm"].as_f64());
+    assert!(s.project().unwrap().pages[0].conn_defs.is_empty(), "nothing changed");
+    let left = |s: &mut crate::builtin::testing::Session, args: Value| {
+        let r = run(s, "order_wiring", args).unwrap();
+        (r["nets"].as_array().unwrap().len(), r["left"][0]["reason"].clone())
+    };
+    let tee = run(&mut s, "add_t_junction", json!({ "page": "1", "x": 80, "y": 60 })).unwrap()["id"].clone();
+    assert_eq!(left(&mut s, json!({ "wires": [rail] })), (0, json!("its targets are drawn")));
+    run(&mut s, "delete_items", json!({ "page": "1", "ids": [tee] })).unwrap();
+    run(&mut s, "set_wiring_order", json!({ "wire": rail, "points": ["-K1:A1", "-K2:A1", "-K3:A1", "-K4:A1"] })).unwrap();
+    assert_eq!(left(&mut s, json!({})), (0, json!("it has a wiring order")));
+    run(&mut s, "order_wiring", json!({ "wires": [rail] })).unwrap();
+    let an = Analysis::build(s.project().unwrap());
+    let prj = s.project().unwrap();
+    let joined: Vec<String> = an.connections.iter().flat_map(|c| [c.a, c.b]).map(|p| openecraft_core::netlist::pin_designation(prj, p)).collect();
+    assert_eq!((joined.len(), joined.iter().filter(|t| *t == "-K3:A1").count(), joined.iter().filter(|t| *t == "-K1:A1").count()), (6, 2, 1), "{joined:?}");
+    assert!(run(&mut s, "order_wiring", json!({ "wires": [rail] })).unwrap()["nets"].as_array().unwrap().is_empty(), "it is the shortest now");
+    assert!(run(&mut s, "order_wiring", json!({ "wires": [999_999] })).is_err());
 }

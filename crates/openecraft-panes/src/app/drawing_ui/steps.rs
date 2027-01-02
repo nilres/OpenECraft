@@ -2,7 +2,7 @@
 //! runs them after the frame: typing, dragging, combos and checkboxes as an edit that stays open (one undo step when the
 //! gesture ends), a click as one named undo step.
 
-use super::super::{edit_copy, plugins_ui::run_named};
+use super::super::{connections_pane::PlanStep, edit_copy, plugins_ui::run_named};
 use crate::session::Session;
 use openecraft_api::Plugins;
 use openecraft_core::engine::{self, EngineError, FieldValue, Object, Op, TypedOp};
@@ -41,6 +41,10 @@ pub enum Step {
     AddLayer,
     /// The wires of the connection of the point at page row and id take its values again.
     ReapplyConnDef(usize, u64),
+    /// The values of the connections of these wires, as changed in the Connections pane.
+    Connections(Vec<u64>, conndef::Change),
+    /// An unplaced connection made or deleted, or the drawing of one taken away.
+    Unplaced(PlanStep),
     /// A connection definition point in the middle of the wire at page row and id.
     NewConnDef(usize, u64),
     /// The cable definition at page row and id takes the cable (a tag), and its crossed wires get cores of it.
@@ -58,12 +62,17 @@ pub enum Step {
     /// Interruption points made incoming or outgoing in a chain (`Incoming`, `Outgoing`), or with an empty value taken
     /// from their arrows again (page row, symbol rows and ids).
     InterruptionDirection(usize, Vec<(usize, u64)>, String),
+    /// The connection of the wire `line` takes the data of `connection` ([`openecraft_core::conndef::place`]) at the share
+    /// `t` of the wire.
+    UseConnection { connection: u64, page: usize, line: u64, t: f32 },
     /// Interruption points made the source of a star or not (page row, symbol rows and ids).
     StarSource(usize, Vec<(usize, u64)>, bool),
     /// What the interruption points of the whole project refer to.
     InterruptionMode(InterruptionMode),
     /// Interruption points given one name (page row, symbol rows and ids).
     InterruptionName(usize, Vec<(usize, u64)>, String),
+    /// How a net is wired, the arguments of `set_wiring_order` ([`super::wiring_order`]).
+    WiringOrder(serde_json::Value),
     /// The placement scheme (ID or name) placed again at the symbol with the id.
     ApplyScheme(u64, String),
     /// The properties placed at the symbol with the id saved as a scheme of the name.
@@ -284,6 +293,27 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
             })?;
             Ok(Done::Nothing)
         }
+        Step::Connections(wires, change) => {
+            let mut args = json!({ "wires": wires });
+            for (name, value) in [("number", change.number), ("color", change.color), ("cross_section", change.cross_section), ("class", change.class), ("wire_type", change.wire_type), ("part", change.part), ("description", change.description)] {
+                if let Some(v) = value {
+                    args[name] = json!(v);
+                }
+            }
+            if let Some(length) = change.length {
+                args["length"] = json!(length);
+            }
+            run_named(session, plugins, "update_connections", args)?;
+            Ok(Done::Nothing)
+        }
+        Step::Unplaced(step) => {
+            match step {
+                PlanStep::Add(from, to) => run_named(session, plugins, "add_unplaced_connection", json!({ "from": from, "to": to }))?,
+                PlanStep::Delete(id) => run_named(session, plugins, "delete_unplaced_connection", json!({ "id": id }))?,
+                PlanStep::Unplace(wire) => run_named(session, plugins, "unplace_connection", json!({ "wire": wire }))?,
+            };
+            Ok(Done::Nothing)
+        }
         Step::NewConnDef(page, wire) => {
             let pg = session.prj.pages.get(page).ok_or_else(|| EngineError::Missing(wire).to_string())?;
             let w = pg.wires.iter().find(|w| w.id == wire).ok_or_else(|| EngineError::Missing(wire).to_string())?;
@@ -346,6 +376,10 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
             run_named(session, plugins, "set_interruption_direction", json!({ "page": page_name(&session.prj, page)?, "ids": ids, "direction": direction }))?;
             Ok(Done::Nothing)
         }
+        Step::UseConnection { connection, page, line, t } => {
+            run_named(session, plugins, "place_connection", json!({ "connection": connection, "page": page_name(&session.prj, page)?, "line": line, "t": t }))?;
+            Ok(Done::Nothing)
+        }
         Step::StarSource(page, rows, source) => {
             let ids = symbol_ids(&session.prj, page, &rows)?;
             run_named(session, plugins, "set_star_source", json!({ "page": page_name(&session.prj, page)?, "ids": ids, "source": source }))?;
@@ -358,6 +392,10 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
         Step::InterruptionName(page, rows, name) => {
             let ids = symbol_ids(&session.prj, page, &rows)?;
             run_named(session, plugins, "rename_interruption_points", json!({ "page": page_name(&session.prj, page)?, "ids": ids, "name": name }))?;
+            Ok(Done::Nothing)
+        }
+        Step::WiringOrder(args) => {
+            run_named(session, plugins, "set_wiring_order", args)?;
             Ok(Done::Nothing)
         }
         Step::ApplyScheme(id, name) => {
