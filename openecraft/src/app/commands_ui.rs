@@ -88,10 +88,14 @@ impl App {
             Cmd::Rotate => has_sel || matches!(self.editor.tool, Tool::Place(_) | Tool::Junction(_)),
             // In the lighting view Delete takes the furniture or the task area picked.
             Cmd::Delete if self.active_doc == Pane::LightingView => self.lighting.can_delete(),
+            // The section is one of the page, not of the panel layout.
+            Cmd::CutSection => has_sel && self.active_doc != Pane::LayoutView,
             Cmd::Cut | Cmd::Copy | Cmd::Delete | Cmd::Mirror | Cmd::BringToFront | Cmd::BringForward | Cmd::SendBackward | Cmd::SendToBack | Cmd::MoveBy | Cmd::MultipleCopy | Cmd::SaveSelectionAsMacro | Cmd::AutoConnectSelection => has_sel,
             Cmd::Paste => self.editor.clip.as_ref().is_some_and(|clip| self.page_editable() || clip.only_graphics()),
             Cmd::CopyToProject => self.active_doc != Pane::LayoutView && !self.copy_targets().is_empty() && self.copy_source_ok(),
             Cmd::AlignCoreLabels => self.core_label_definition().is_some(),
+            // The text mode selects texts of symbols and wires, not items.
+            Cmd::SelectSameType => has_sel && !self.editor.text_mode,
             Cmd::Align => self.editor.selection.len() >= 2,
             Cmd::Distribute => self.editor.selection.len() >= 3,
             // The views of the page editor, while it is the document worked in.
@@ -111,6 +115,7 @@ impl App {
             Cmd::EditSymbol => self.selected_symbol().is_some(),
             Cmd::ReplaceSymbol => !self.view_only() && self.plugins.command("update_symbol").is_some() && !self.replace_targets().is_empty(),
             Cmd::PlaceInAnotherRepresentation => !self.view_only() && !self.simulation.sim.running() && self.plugins.command("place_function").is_some() && self.another_representation().is_some(),
+            Cmd::UnplaceFunction => !self.view_only() && self.page_unlocked() && self.plugins.command("unplace_function").is_some() && self.one_function().is_some(),
             Cmd::CopySymbolToProject => !self.view_only() && self.plugins.command("copy_symbol_to_project").is_some() && self.selected_builtin_symbol().is_some(),
             Cmd::ExchangeConnectionEnds => !self.view_only() && self.plugins.command("exchange_connection_ends").is_some() && self.selected_connection().is_some(),
             Cmd::RenameCable => self.selected_cable().is_some_and(|id| !self.cable_outside(id)) && self.page_unlocked() && !self.view_only() && self.can_rename_cable(),
@@ -121,6 +126,7 @@ impl App {
             Cmd::EditFormat => !self.view_only() && format_ui::formattable(&self.session.prj).next().is_some(),
             Cmd::ShowInLayout | Cmd::ShowIn3d => self.page_pick_shown() || self.selected_tag().is_some_and(|t| openecraft_core::panel::locate(&self.session.prj, &t).is_some()),
             Cmd::ShowInSchematic => !self.panel_ui.pick().is_empty(),
+            Cmd::GoTo => self.go_to_tag().is_some(),
             Cmd::LightingArrange => self.lighting.can_arrange(),
             Cmd::LightingFurniture | Cmd::LightingTaskArea | Cmd::LightingObserver | Cmd::LightingEscapeRoute => self.lighting.can_furnish(),
             Cmd::DeleteCompletely if self.active_doc == Pane::LayoutView => !self.panel_ui.selection.is_empty(),
@@ -156,6 +162,9 @@ impl App {
             Cmd::NextPageTab | Cmd::PreviousPageTab | Cmd::ClosePageTab => self.page_tabs.len() > 1,
             Cmd::HidePane => self.hide_target().is_some(),
             Cmd::DockPane => self.dock_target().is_some(),
+            Cmd::ToggleLeftPanel => self.side_panels.has_edge(&self.dock, crate::dock::Edge::Left),
+            Cmd::ToggleBottomPanel => self.side_panels.has_edge(&self.dock, crate::dock::Edge::Bottom),
+            Cmd::ToggleRightPanel => self.side_panels.has_edge(&self.dock, crate::dock::Edge::Right),
             Cmd::LayoutDoorInside | Cmd::LayoutDoor | Cmd::LayoutFront => self.panel_ui.view == crate::panel_ui::View::Front && !self.panel_ui.in_room,
             Cmd::LayoutWalls => self.panel_ui.view != crate::panel_ui::View::ThreeD,
             Cmd::LayoutPlanes => self.panel_ui.view != crate::panel_ui::View::ThreeD && !self.panel_ui.in_room,
@@ -175,7 +184,7 @@ impl App {
             Cmd::LayoutOpenWalls => self.panel_ui.view == crate::panel_ui::View::ThreeD && self.panel_ui.in_room,
             Cmd::LayoutCoversOff => openecraft_core::panel::fit::covers(&self.session.prj, None) != (0, 0),
             Cmd::LayoutDoorOpen | Cmd::LayoutFramesOpen => self.panel_ui.view == crate::panel_ui::View::ThreeD && !self.panel_ui.in_room,
-            Cmd::LayoutLineup | Cmd::LayoutSite | Cmd::LayoutHideFrontWalls | Cmd::LayoutHideCeiling | Cmd::LayoutHidePvModules | Cmd::LayoutSeeThroughPv | Cmd::LayoutOpenDucts | Cmd::LayoutSection => self.panel_ui.view == crate::panel_ui::View::ThreeD,
+            Cmd::LayoutLineup | Cmd::LayoutSite | Cmd::LayoutHideFrontWalls | Cmd::LayoutHideCeiling | Cmd::LayoutHidePvModules | Cmd::LayoutSeeThroughPv | Cmd::LayoutHideHarnesses | Cmd::LayoutOpenDucts | Cmd::LayoutSection => self.panel_ui.view == crate::panel_ui::View::ThreeD,
             Cmd::SimulationPause | Cmd::SimulationReset | Cmd::SimulationExport => self.simulation.sim.running(),
             Cmd::SimulationStep => self.simulation.sim.running() && self.simulation.sim.paused,
             // A point is typed while a tool waits for one (or for the base point), on a page
@@ -446,6 +455,9 @@ impl App {
             Cmd::MountingTagLegend => self.mounting_page().is_some() && self.mounting_view_state(|v| !v.own_tags).is_none_or(|numbers| numbers),
             Cmd::ModelViewSection => self.session.prj.pages.get(self.session.page).is_some_and(|pg| matches!(pg.kind, PageKind::Model(_)) && pg.model.section.is_some()),
             Cmd::ModelViewExplode => self.session.prj.pages.get(self.session.page).is_some_and(|pg| matches!(pg.kind, PageKind::Model(_)) && pg.model.explode != 0.0),
+            Cmd::ToggleLeftPanel => self.side_panels.is_edge_visible(&self.dock, crate::dock::Edge::Left),
+            Cmd::ToggleBottomPanel => self.side_panels.is_edge_visible(&self.dock, crate::dock::Edge::Bottom),
+            Cmd::ToggleRightPanel => self.side_panels.is_edge_visible(&self.dock, crate::dock::Edge::Right),
             _ => return None,
         };
         Some(on)
@@ -455,6 +467,43 @@ impl App {
     pub(super) fn selected_tag(&self) -> Option<String> {
         let page = self.session.prj.pages.get(self.session.page)?;
         page.symbols.iter().find(|s| self.editor.selection.contains(&s.id) && !s.tag.is_empty()).map(|s| s.tag.clone())
+    }
+
+    /// The device whose places *Go to* lists: that of the item picked in the panel layout while it is the document
+    /// worked in, otherwise the one selected on the page.
+    pub(super) fn go_to_tag(&self) -> Option<String> {
+        if self.active_doc != Pane::LayoutView {
+            return self.selected_tag();
+        }
+        let (enclosure, id) = *self.panel_ui.pick().items.first()?;
+        let item = self.session.prj.layout.enclosures.get(enclosure)?.item(id)?;
+        (!item.tag.is_empty()).then(|| item.tag.clone())
+    }
+
+    fn go_to_menu(&mut self, ui: &mut egui::Ui) {
+        use openecraft_panes::app::go_to_ui::{self, Target};
+        let Some(tag) = self.go_to_tag() else {
+            ui.weak(tr("Select a device first"));
+            return;
+        };
+        let here = if self.active_doc == Pane::LayoutView {
+            let three_d = self.panel_ui.view == crate::panel_ui::View::ThreeD;
+            self.panel_ui.pick().items.first().map(|&(enclosure, id)| Target::Layout { enclosure, id, three_d })
+        } else {
+            let page = self.session.page;
+            self.session.prj.pages.get(page).and_then(|p| p.symbols.iter().find(|s| s.tag == tag && self.editor.selection.contains(&s.id))).map(|s| Target::Page { page, id: s.id })
+        };
+        if let Some(target) = go_to_ui::go_to_menu(ui, &self.session.prj, &tag, here) {
+            self.go_to(target);
+        }
+    }
+
+    pub(super) fn go_to(&mut self, target: openecraft_panes::app::go_to_ui::Target) {
+        use openecraft_panes::app::go_to_ui::Target;
+        match target {
+            Target::Page { page, id } => self.goto(page, id),
+            Target::Layout { enclosure, id, three_d } => self.show_layout_item(enclosure, id, three_d),
+        }
     }
 
     /// Draws a function once more as the canvas asks (Place in another representation), through the command
@@ -476,6 +525,18 @@ impl App {
                 }
             }
             Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
+    /// Places an unplaced function with its data as the canvas asks, through the command `place_unplaced_function`.
+    pub(super) fn place_stored(&mut self, ctx: &egui::Context, req: crate::editor::PlaceFunction) {
+        let Some(page) = self.session.prj.pages.get(req.page).map(openecraft_core::structure::page_full_name) else { return };
+        let args = json!({ "id": req.function, "page": page, "x": req.at.x, "y": req.at.y, "rotation": u32::from(req.rot) * 90, "mirror": req.mirror, "exact": true });
+        if let Some(id) = self.named_step(ctx, "place_unplaced_function", args).and_then(|v| v["id"].as_u64()) {
+            // The next one of a sequence is at the pointer already.
+            if self.editor.tool == Tool::Select {
+                self.editor.selection = [id].into();
+            }
         }
     }
 
@@ -506,6 +567,14 @@ impl App {
         let own = prj.symbol(&s.sym)?;
         let other = openecraft_core::singleline::single_of(&s.sym).or_else(|| openecraft_core::singleline::multi_of(&s.sym));
         Some((s.id, other.and_then(|k| prj.symbol(k)).map_or(own.key, |d| d.key)))
+    }
+
+    /// The one selected symbol, if it is the function of a device.
+    fn one_function(&self) -> Option<u64> {
+        let mut ids = self.editor.selection.iter();
+        let (Some(id), None) = (ids.next(), ids.next()) else { return None };
+        let page = self.session.prj.pages.get(self.session.page)?;
+        page.symbols.iter().find(|s| s.id == *id && !s.tag.is_empty() && !s.is_placement()).map(|s| s.id)
     }
 
     /// The user symbol of the project the selection is placed with, if any: its
@@ -766,6 +835,19 @@ impl App {
                     self.delete_items(page, &items, "cut");
                 }
             }
+            Cmd::CutSection => {
+                let items = self.editor.items(&self.session.prj, page);
+                match step(&mut self.session, "cut_section", |prj| Ok(openecraft_core::section_cut::cut(prj, page, &items, ""))) {
+                    Ok((clip, names)) => {
+                        let text = clip.to_text();
+                        ctx.copy_text(text.clone());
+                        self.editor.copied(clip, text, self.session.prj.pages[page].id);
+                        self.editor.selection.clear();
+                        self.notify(ctx, tr_fmt!("Section cut with {} interruption points; paste it on another page", names.len()));
+                    }
+                    Err(e) => self.notify_error(ctx, e),
+                }
+            }
             Cmd::Paste => {
                 if let Some(clip) = self.editor.clip.clone() {
                     let text = self.editor.clip_text.clone();
@@ -908,6 +990,7 @@ impl App {
                 let pg = &self.session.prj.pages[page];
                 self.editor.selection = ops::all_ids(pg).into_iter().filter(|id| graphics::item_layer(pg, *id).is_none_or(|l| !graphics::locked(&self.session.prj, l))).collect();
             }
+            Cmd::SelectSameType => self.editor.selection = ops::same_type(&self.session.prj, page, &self.editor.selection),
             Cmd::SelectTool => self.set_tool(Tool::Select),
             // ------------------------------------------------------------ insert
             Cmd::PathFunctionText => {
@@ -1068,6 +1151,13 @@ impl App {
                     self.editor.place_function = Some(id);
                 }
             }
+            Cmd::UnplaceFunction => {
+                if let Some(id) = self.one_function() {
+                    if self.named_step(ctx, "unplace_function", json!({ "id": id })).is_some() {
+                        self.editor.selection.clear();
+                    }
+                }
+            }
             Cmd::CopySymbolToProject => self.copy_symbol_to_project(ctx),
             Cmd::ShowInLayout | Cmd::ShowIn3d => {
                 if self.page_pick().is_empty() {
@@ -1103,6 +1193,15 @@ impl App {
                 if let Some(p) = self.dock_target() {
                     self.dock_hidden(p);
                 }
+            }
+            Cmd::ToggleLeftPanel => {
+                self.side_panels.toggle(&mut self.dock, crate::dock::Edge::Left);
+            }
+            Cmd::ToggleBottomPanel => {
+                self.side_panels.toggle(&mut self.dock, crate::dock::Edge::Bottom);
+            }
+            Cmd::ToggleRightPanel => {
+                self.side_panels.toggle(&mut self.dock, crate::dock::Edge::Right);
             }
             Cmd::NextPageTab | Cmd::PreviousPageTab => self.cycle_page_tab(cmd == Cmd::NextPageTab),
             Cmd::ClosePageTab => {
@@ -1517,6 +1616,7 @@ impl App {
                 self.lighting_year_asked(&ctx, ask);
             }
             Cmd::CopyToProject => self.copy_to_project_menu(ui),
+            Cmd::GoTo => self.go_to_menu(ui),
             Cmd::SimulationExport => self.simulation_export_menu(ui),
             Cmd::NewPage => {
                 for (label, kind) in [

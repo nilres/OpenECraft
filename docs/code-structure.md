@@ -34,6 +34,7 @@ Where the code of each feature lives. [architecture.md](architecture.md) describ
 | `crates/openecraft-design/src/harness.rs` | Wire harnesses: wires, connectors, bundle diameter, end treatment; `harness/topology.rs`: 3D topology |
 | `crates/openecraft-harness-formats/src/kbl.rs` | KBL export (VDA 4964, KBL 2.4 SR-1) |
 | `crates/openecraft-harness-formats/src/harness_export.rs` | Harness interface: JSON, wire processing list, bundle in 3D |
+| `crates/openecraft-harness-formats/src/workshop_code.rs` | The wires and panel items a scanned code of the workshop stands for |
 | `crates/openecraft-model/src/translation.rs` | Project texts in several languages: dictionary, translated output, CSV |
 | `crates/openecraft-core/src/wiring.rs` | Wiring assistant: checklist order, wired / problem marks, progress, CSV |
 | `crates/openecraft-model/src/mounting.rs` | Mounting assistant: mounting order, mounted / problem marks, progress, CSV |
@@ -55,6 +56,7 @@ Where the code of each feature lives. [architecture.md](architecture.md) describ
 | `crates/openecraft-canvas/src/jobs.rs` | Exports and imports on another thread, their results taken every frame |
 | `crates/openecraft-design/src/ops.rs` | Editing operations (placement defaults, move, rotate, paste, cable cores, page structure, …) |
 | `crates/openecraft-model/src/structure.rs` | Structure identifiers: parse / complete / shorten tags (`=A1+CAB1-K1`) |
+| `crates/openecraft-design/src/tracking.rs` | The connections in the order they are followed from device to device |
 | `crates/openecraft-design/src/potentials.rs` | Potential definitions, presets, automatic wire colour and cross-section |
 | `crates/openecraft-design/src/climate.rs` | Enclosure climate (IEC/TR 60890): power loss, surface, cooling and heating |
 | `crates/openecraft-design/src/climate/rise.rs` | Temperature-rise verification (IEC 61439-1, 10.10.4): permissible power loss, IEC/TR 60890 air temperature rise |
@@ -103,6 +105,7 @@ Where the code of each feature lives. [architecture.md](architecture.md) describ
 | `openecraft/src/app/integration_ui.rs` | Enterprise integration window: export, import preview, profiles, linked data, log |
 | `crates/openecraft-panes/src/wiring_ui.rs` | Wiring assistant workspace: checklist, current wire, 3D view, progress |
 | `crates/openecraft-panes/src/mounting_ui.rs` | Mounting assistant: checklist in mounting order, current item, 3D view, progress |
+| `crates/openecraft-panes/src/code_field.rs` | The field of both assistants for a scanned code |
 | `crates/openecraft-design/src/panel.rs` | Panel layout model, device sizes, rail snapping, collisions, duct routing |
 | `crates/openecraft-design/src/panel/lineup.rs` | Line-ups: enclosures bayed side by side and the cable passages between them |
 | `crates/openecraft-design/src/panel/buildings.rs` | Buildings: levels and the rooms on them, shafts and the ways through them, links between buildings, their check |

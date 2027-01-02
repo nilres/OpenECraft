@@ -383,7 +383,7 @@ pub const HEADLESS_ONLY: &[(&str, &str)] = &[
     ("list_examples", MACHINE), ("import_into", MACHINE), ("generate_pages", MACHINE), ("export_settings", MACHINE), ("import_settings", MACHINE),
     ("set_setting_level", MACHINE), ("import_plot_styles", MACHINE), ("export_check_scheme", MACHINE), ("import_check_scheme", MACHINE),
     ("update_macro_boxes", MACHINE), ("save_macro", MACHINE), ("list_macros", MACHINE), ("set_macro_number", MACHINE), ("move_macro_tree_entry", MACHINE), ("delete_macro", MACHINE), ("insert_library_macro", MACHINE),
-    ("import_preplanning", MACHINE), ("generate_preplanning_pages", MACHINE), ("fmt", MACHINE), ("check_files", MACHINE), ("merge_check", MACHINE), ("check_merged", MACHINE), ("git_status", MACHINE), ("file_schemas", MACHINE), ("skill", MACHINE), ("check_parts", MACHINE), ("show_file", MACHINE),
+    ("import_preplanning", MACHINE), ("import_monitored_parts", MACHINE), ("generate_preplanning_pages", MACHINE), ("fmt", MACHINE), ("check_files", MACHINE), ("merge_check", MACHINE), ("check_merged", MACHINE), ("git_status", MACHINE), ("file_schemas", MACHINE), ("skill", MACHINE), ("check_parts", MACHINE), ("show_file", MACHINE),
     ("find_device", MACHINE), ("integration_connectors", MACHINE), ("integration_export", MACHINE), ("integration_import", MACHINE),
     ("import_kicad", MACHINE), ("import_dictionary", MACHINE), ("index_projects", MACHINE), ("search_projects", MACHINE),
     ("batch_project_properties", MACHINE), ("run_script", MACHINE), ("archive_info", MACHINE), ("extract_subproject", MACHINE), ("insert_subproject", MACHINE),
@@ -406,6 +406,12 @@ pub const HEADLESS_ONLY: &[(&str, &str)] = &[
 /// undo step named after its tool.
 pub trait Workspace {
     fn project(&self) -> &Project;
+
+    /// What a command that only reads takes from the analysis of the application while the result lives
+    /// ([`openecraft_core::analysis::given`]).
+    fn give_weights(&self) -> Option<openecraft_core::analysis::given::GivenWeights> {
+        None
+    }
 
     /// Runs a tool that only reads.
     fn read(&mut self, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String>;
@@ -741,6 +747,7 @@ impl Host for ProjectHost<'_> {
         }
         let command = &plugins.command_of(self.work.project(), name).ok_or_else(|| format!("unknown tool: {name}"))?;
         if command.effect == Effect::Read {
+            let _given = self.work.give_weights();
             return plugins.run_read(command, self.work.project(), args);
         }
         let result = self.work.run_command(plugins, command, args);

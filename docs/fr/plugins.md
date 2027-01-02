@@ -141,6 +141,8 @@ et les profils d'exportation sont des éléments de bibliothèque (`import_schem
 bibliothèque maître de l'entreprise (`set_library_master`, `sync_library`), et en ligne de commande
 `import_into` et `export` trouvent aussi celui de la bibliothèque maître qui manque au projet (celui du projet du même nom, le sien ou celui d'une de ses normes, l'emporte). Une norme du projet peut aussi les contenir. Un dossier d'une disposition plus ancienne les garde dans son index jusqu'au
 prochain enregistrement.
+Un `style` ou un `since` vide du profil compte (le style intégré, la dernière révision validée), une `page` vide signifie
+toutes les pages, même dans l'éditeur, qui donne sinon la page ouverte ; les autres options sans valeur sont omises.
 
 Les exports de dessins PDF, SVG, HTML, DXF et DWG prennent leur propre marquage de révision :
 `style` (un style de révision du projet par son nom ; vide : le style intégré) et `since` (la
@@ -274,7 +276,8 @@ sans symbole, par station et châssis, et une ligne pour une carte sans canaux ;
 `plug.potential`, `plug.core`, `plug.function_text`, `plug.location`, `plug.counterpart`, `plug.placed`) est la liste de ce volet et donne ses colonnes à la fenêtre des connecteurs, des formules comme un `filter` pouvant lire ces noms d'un objet (`plug.side = "female" and plug.placed`), et `unplaced` (racine
 `unplaced` : canaux libres, fonctions des articles et potentiels définis sans symbole ; `unplaced.kind`,
 `unplaced.device`, `unplaced.title`, `unplaced.label`, `unplaced.symbol`) celle du volet Non placés et du centre
-d'insertion ; chacune de leurs lignes est
+d'insertion ; `harness_items` (racine `harness_item` : chaque faisceau avec ses connecteurs, fils, protections, fixations et articles ; `harness.tag`, `harness.kind`, `harness.name`, `harness.text`, `harness.part`, `harness.location`, `harness.number`, `harness.color`,
+`harness.cross_section`, `harness.length`, `harness.count`) est celle du navigateur de faisceaux, ses lignes sont les objets `place:harness_<kind>:<tag>:<designation>` ; chacune de leurs lignes est
 l'objet `place:<kind>:<tag>:<designation>`, le même avant et après son placement. Un projet garde ses
 propres vues (`forms.view_defs`), que `define_view` enregistre et que `delete_view`
 supprime ; renommer une propriété réécrit leurs formats qui la lisent. `Plugins::views_of(&prj)` liste les vues des plugins, puis celles du projet
@@ -511,7 +514,7 @@ fonctionnalités à un éditeur plus ancien.
 | `{"method": "events", "event": "changed", "since", "events": [{"revision", "pages", "enclosures", "areas", "everything", "steps", "objects"}]}` | réponse quelconque ; une `error` vient avec l'événement suivant, et les événements sont renvoyés avec la requête suivante |
 | `{"method": "before_removal", "name", "removed": {"<object>": [<id>, …]}, "project"}` | `{"refuse": "…"}` si les objets ne doivent pas être supprimés, toute autre réponse s'ils peuvent l'être |
 | `{"method": "apply", "name", "params": {…}, "project"}` | `{"records": [{"id", "kind", "fields": {…}}], "deleted_records": [<id>, …], "project": {…}, "result": <any JSON>}` – modifications d'enregistrements de ses types et, s'il a modifié davantage, le projet ; tout est facultatif |
-| `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content", "changed": [{"from", "to"}]}` (texte ; `changed` facultatif : les noms que le plugin a modifiés parce que la cible ne les accepte pas, comme le déclare `accepts` de `describe` (`{"extra": "_", "replacement": "_", "unicode", "max_len", "no_leading_digit", "collapse"}`) ; les interfaces les affichent ; `params` contient ce que l'interface a transmis : par convention `page`, le nom d'une page, et `file`, le nom du fichier ; `charset`, les caractères d'un profil d'exportation, à un exportateur avec `accepts`) |
+| `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content", "changed": [{"from", "to"}], "left_out": ["…"]}` (texte ; `changed` facultatif : les noms que le plugin a modifiés parce que la cible ne les accepte pas, comme le déclare `accepts` de `describe` (`{"extra": "_", "replacement": "_", "unicode", "max_len", "no_leading_digit", "collapse"}`) ; les interfaces les affichent ; `params` contient ce que l'interface a transmis : par convention `page`, le nom d'une page, et `file`, le nom du fichier ; `charset`, les caractères d'un profil d'exportation, à un exportateur avec `accepts` ; `left_out` (facultatif) dit en phrases ce qui manque au fichier, que les interfaces affichent aussi) |
 | `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` est le contenu du fichier, encodé en base64 ; `left_out` (facultatif) dit en phrases ce que le fichier contient et que le projet ne contient pas ; un élément d'une page (ou une page) illisible est omis et y est aussi nommé, un projet illisible sans ses pages est refusé |
 | `{"method": "import_notes", "name", "data": "<base64>"}` | `{"notes": ["…"]}` – demandé seulement à un importateur décrit avec `"notes": true` : ce qu'il faut savoir du fichier avant de l'importer, en phrases ; une phrase peut être suivie de lignes de détails (après `\n`), que l'éditeur liste en dessous |
 | `{"method": "merge", "name", "params": {…}, "data": "<base64>"}` | `{"system": "…", "records": [{"kind": "device", "foreign": "…", "key": "…", "fields": {"description": "…", "part": "…"}, "source": {"<column>": "…"}}], "left_out": ["…"]}` – demandé seulement à un merger listé sous `mergers` ; `source` (facultatif) : les colonnes de l'enregistrement telles que le fichier les nomme, lues par un schéma d'importation ; `left_out` (facultatif) comme pour `import` ; un enregistrement dont le `kind` n'est pas `device` est listé comme ambigu et n'est pas importé |
@@ -1064,7 +1067,9 @@ section du câble). `unused_cores` liste les conducteurs d'un câble qui ne port
 sans elle les articles de câble ayant au moins la section du câble, la plus proche puis le moins
 de conducteurs d'abord) : le premier ayant assez
 de conducteurs pour les conducteurs utilisés et `spares` ; un conducteur dont l'article n'a pas
-la désignation en prend une libre. `generate_lines` crée, pour chaque paire d'appareils dont les
+la désignation en prend une libre. `reassign_cores` place les liaisons d'un câble sur des conducteurs de leur type,
+couleur et section (`all`, `dry_run`) et nomme dans `not_fitting` celles auxquelles aucun ne convient.
+`generate_lines` crée, pour chaque paire d'appareils dont les
 liaisons n'ont pas de câble, un câble avec le prochain repère libre et un conducteur par liaison
 (les `connections` données, sinon celles entre appareils d'emplacements différents qui ne sont dans aucun faisceau), avec
 `dry_run`. La vérification `core_count_mismatch` signale un câble dont le nombre de conducteurs
@@ -1139,7 +1144,7 @@ Canaux API (F10.2) : `set_plc_point` définit aussi la désignation du canal d'u
 
 Canaux de sécurité, points d'alimentation et reprise du repère (F10.2) : les points de sécurité d'une carte (type de signal `F-DI` ou `F-DO`, ou la propriété `plc.fail_safe`) qui partagent une désignation de canal forment une paire de canaux de sécurité, dont un point est le point actif (`set_plc_point` `active`, la propriété `plc.active_channel`) ; `get_plc_points` donne `fail_safe` et `active`. `terminal_strips_and_plc` signale une paire sans point actif ou avec plusieurs ; les points d'une paire partagent leur adresse symbolique, qu'aucun autre point ni aucune autre paire ne peut utiliser. Un point d'alimentation (`power_supply`) sans désignation de canal propre affiche le canal du point E/S le plus proche de sa carte au-dessus de lui sur sa page. Un point API seul que l'on place reprend la carte de la boîte d'appareil où il se trouve, puis celle du symbole API dans la direction de recherche de la page (`page.search_direction`, `project.search_direction`), puis la carte placée en dernier.
 
-Adresses symboliques (F10.6) : un point API a trois adresses symboliques. Celle saisie (`symbolic` de `set_plc_point`, la propriété `plc.symbolic`) l'emporte sur celle déterminée ; celle affichée est celle saisie, sinon celle déterminée, et les exports de la table des symboles, les rapports API et le contrôle des adresses symboliques utilisées deux fois prennent celle affichée. Avec le paramètre de projet `project.plc_symbolic_automatic` (`set_setting`), le suivi de cible la détermine : le repère de l'appareil auquel mène la connexion du point à travers les bornes et les connecteurs, sinon la borne ou le connecteur atteint en dernier. Avec `project.plc_symbolic_fallback`, un point dont la recherche ne trouve rien reçoit son adresse. `target_search: false` (la propriété `plc.no_target_search`) saute la recherche, de sorte que l'adresse de repli s'applique. `get_plc_points` donne `symbolic` (celle affichée), `symbolic_entered` et `symbolic_determined`.
+Adresses symboliques (F10.6) : un point API a trois adresses symboliques. Celle saisie (`symbolic` de `set_plc_point`, la propriété `plc.symbolic`) l'emporte sur celle déterminée ; celle affichée est celle saisie, sinon celle déterminée, et les exports de la table des symboles, les rapports API et le contrôle des adresses symboliques utilisées deux fois prennent celle affichée. Avec le paramètre de projet `project.plc_symbolic_automatic` (`set_setting`), le suivi de cible la détermine : le repère de l'appareil auquel mène la connexion du point à travers les bornes et les connecteurs, sinon la borne ou le connecteur atteint en dernier. Avec `project.plc_symbolic_fallback`, un point dont la recherche ne trouve rien reçoit son adresse. `target_search: false` (la propriété `plc.no_target_search`) saute la recherche, de sorte que l'adresse de repli s'applique. `get_plc_points` donne `symbolic` (celle affichée), `symbolic_entered` et `symbolic_determined`. Une entrée cherche un capteur, un interrupteur ou un contact et passe les actionneurs, une sortie l'inverse, sauf si `project.plc_targets_alike` est activé. Une nouvelle station reçoit le schéma d'adressage de `project.plc_scheme` (`siemens`, `iec` ou `rockwell`) si aucun n'est donné (F10.9). L'éditeur montre ces réglages dans *Paramètres › API*. Une adresse symbolique peut se trouver dans un type de données utilisateur du programme API : `udt_name` et `udt_type` de `set_plc_point` (les propriétés `plc.udt_name` et `plc.udt_type`, sans point). `get_plc_points` donne l'adresse complète dans `symbolic_full` (`Motor1.Start`) ; elle doit être unique dans son espace d'adressage et nomme les variables des exports.
 
 Les plages d'adresses (`areas` d'un module dans `get_plc_hardware`, sous la forme `I0:16` : entrées ou sorties, octet de début, taille en bits) sont dérivées des octets de début et de la description d'une carte. `set_plc_card` prend `areas` pour les enregistrer, ce qui fixe aussi les octets de début ; un nouvel octet de début déplace avec lui les plages enregistrées, et un texte vide revient aux plages dérivées. `plc_hardware` signale deux cartes d'un même espace d'adressage dont les plages partagent un bit. `terminal_strips_and_plc` signale une adresse symbolique utilisée par plus d'un point d'un espace d'adressage, sans tenir compte de la casse.
 
@@ -1166,6 +1171,8 @@ Un élément d'un appareil dans l'implantation d'armoire figure deux fois dans `
 La fonctionnalité `individual_panel_terminals` ajoute `PanelItem.terminal` : une désignation non vide lie une empreinte et son propre article à une borne d'un bornier. Vide conserve l'implantation du bornier entier. Les points physiques, les maillages, le câblage virtuel et les extrémités de câble 3D résolvent chaque borne séparément ; des placements répétés ambigus ne sélectionnent pas un élément arbitraire. Les articles sélectionnés propres à une fonction pilotent aussi l'implantation des borniers. `place_panel_device` crée un appareil ou une borne aux dimensions explicites ; `set_panel_item` peut modifier sa désignation de borne. `place_panel_device` refuse un appareil entier ou une borne déjà placés ; les empreintes avec `single_part` ou sans repère peuvent se répéter. `get_panel_points` expose les points physiques générés ou exacts par l'API commune.
 
 La fonctionnalité `explicit_panel_geometry` conserve `PanelItem.single_part` : l'empreinte ne représente que son propre article de catalogue, même sans désignation de borne. Des dimensions de catalogue manquantes peuvent générer des points de raccordement non exacts à l'aide de l'empreinte de l'instance, sans réécrire le catalogue. Plusieurs vues physiques ne se résolvent par l'article sélectionné que s'il est unique. `Enclosure.no_implicit_plate` supprime la plaque par défaut, tandis que `mounting_origin: [x,y,z]` donne une référence explicite de face de montage en coordonnées de l'enveloppe. Les ensembles ouverts prennent par défaut la référence zéro et toute l'étendue du canevas ; leurs espaces de cheminement n'ont pas de parois d'armoire. Les commandes d'ajout/de réglage d'enveloppe exposent `implicit_plate`, `mounting_origin` (objet avec x/y/z ; vide réinitialise) `mounting_size` (objet avec width/height pour une plaque qui n'est pas centrée ; vide réinitialise) et `door_hinge` (`left` ou `right`, le bord où la porte est articulée, vue de face), et les commandes de placement/de modification d'appareil exposent `single_part`. Les plaques explicites apportent leur propre article à la nomenclature.
+
+`similar_enclosures` liste les dix armoires du projet les plus semblables à une armoire `enclosure`, chacune avec son `id`, son `percent`, les `pairs` d'éléments qui vont ensemble et le nombre de ses `items`. `take_over_enclosure` donne à une armoire les plans de montage, la surface de la plaque et les réglages d'éléments d'un modèle `template` (le nom ou l'`id` d'une armoire) qui lui manquent. La réponse donne les nouveaux `planes`, si la `plate` a été définie, les `items_changed` et, dans `open`, ce qui reste à faire à la main, chaque fois avec une raison `reason` et les ID de ses `items`.
 
 La fonctionnalité `mounting_planes` conserve `Enclosure.planes`, les plans de montage d'une armoire (`id`, `name`, `kind` `plate`, `partition` ou `swing_frame`, la face `base` à laquelle ils sont parallèles, `x`, `y`, `w`, `h`, `distance`, `thickness`, `part`, `standoff` (vide : l'entretoise du catalogue de la longueur de `distance`), `hinge`), et la valeur de face `{"Plane":[id, side]}` des éléments situés sur le côté 0 ou 1 d'un tel plan ; leurs coordonnées sont mesurées sur la tôle telle que ce côté est vu. Utilisez `add_mounting_plane`, `set_mounting_plane`, `remove_mounting_plane` et `list_mounting_planes`, ainsi que les clés de face `plane1a`, `plane1b`, … partout où une commande prend une `face` ; `mount_in_rack` prend `side` `rear` pour les montants arrière d'une baie 19 pouces. Un hôte sans cette fonctionnalité ne peut pas lire un projet qui utilise des plans de montage.
 
@@ -1435,14 +1442,34 @@ espaces réservés et dans les entrées de ses symboles ; ses liaisons n'atteign
 propres dessins.
 
 `set_macro_values` (`macro_box` : l'identifiant donné par `insert_macro` ou `list_macro_boxes`,
-`values` : `{"outlets": 3, "usb": null}`) modifie sur place les valeurs d'une macro placée avec
-des paramètres, en une étape ; null retire une valeur, celles qui ne sont pas nommées restent.
+`values` : `{"outlets": 3, "usb": null}`) modifie sur place les valeurs d'une macro placée,
+en une étape ; null retire une valeur, celles qui ne sont pas nommées restent. `preset` nomme un jeu de valeurs de la macro,
+sur lequel `values` priment ; l'un des deux est nécessaire. `macro` (la macro ou une bibliothèque, JSON) est nécessaire pour
+une macro sans paramètres, que le projet ne garde pas.
 Elle renvoie les identifiants `added` et `removed`, `removed_devices`, `overwritten` (valeurs
 saisies à la main que la macro a remplacées, avec `id` ou `device`, `property` et l'ancienne
 `value`) et `left` (fils et graphiques modifiés à la main qui restent tels quels ;
 bornes, broches de connecteur et points d'API qui gardent leur numéro ou adresse là où la macro
 en a maintenant un autre).
 `set_symbol_inputs` refuse une entrée donnée par une macro.
+
+`set_macro_box_items` (`macro_box`, `add`, `release` : identifiants d'éléments de sa page) prend des éléments dans une boîte de
+macro, en les retirant d'une autre où ils se trouvent (sauf si elle entoure la boîte), ou les en libère, et renvoie les `ids` qu'elle a alors et combien ont changé
+(`changed`). `remove_macro_boxes` (`macro_box`, `name` ou `all`) supprime des boîtes et laisse leurs éléments ; elle renvoie les
+identifiants `removed` et combien restent sur des pages validées ou gardées par une section de travail (`locked`).
+
+`set_macro_box_data` (`macro_box`, `version`, `source_project`, `reference`, `description`) modifie les données d'une boîte de macro ; ce qui
+n'est pas indiqué reste, une valeur vide est retirée. `define_macro_box`, `make_macro` et `define_macro` prennent les mêmes,
+`list_macro_boxes` les donne. Dans le JSON d'une macro elles sont dans `data` (`version`, `source_project`, `reference`), omises si vides. Une
+boîte est obsolète quand sa macro a une autre `version`, si les deux en ont une. `update_macro` indique dans `data_replaced` ce qui avait
+été saisi dans les boîtes (`macro_box` avec les valeurs d'avant) et qui est maintenant celui de la macro.
+
+`set_macro_update_scheme` garde un schéma des boîtes de macro qu'une mise à jour prend (`macros`, `pages` : listes de noms avec `*` et `?`,
+vides : tout ; `new_version` : seulement les macros qui indiquent une autre version que la boîte), un élément de bibliothèque du type
+`macro_update_scheme` ; `list_macro_update_schemes` les liste avec `boxes`, le nombre de boîtes auxquelles leurs noms correspondent, et
+`unmatched`, les noms que rien n'a dans le projet. `update_macro` avec `scheme` ne met à jour que celles de ses boîtes que le schéma
+prend. Le projet garde une seule macro à paramètres par nom : si le schéma ne prend que certaines de ses boîtes, aucune n'est mise à jour
+et `refused` le dit.
 
 `define_macro` prend aussi `components`, les macros qu'une macro contient, dans un tableau
 `items` avec `key`, `macro`, `count`, `enable`, `values` et `structure` ; `macro` doit alors
@@ -1637,6 +1664,13 @@ l'empreinte. `infer_rotation: true` efface l'angle explicite ; fournir les deux 
 erreur. Les interrogations d'éléments renvoient `rotation` et `effective_rotation`.
 `arrange_panel_items(action: "rotate")` fait tourner les éléments sélectionnés de 90 degrés
 autour de leur centre et échange largeur et hauteur, comme l'action Pivoter de l'éditeur.
+Les actions `pack_left`, `pack_right`, `pack_top`, `pack_bottom` serrent
+les éléments à `gap` mm les uns des autres, `fit` (ou une extrémité :
+`fit_left`, `fit_right`, `fit_top`, `fit_bottom`) ajuste rails, goulottes et jeux de barres
+jusqu'à la goulotte la plus proche ou au bord, et `length` leur donne la longueur `length`.
+Pour `fit` et `length`, la réponse contient `refused`, les identifiants des éléments laissés
+tels quels. Serrer sans place est une erreur et ne change rien. Les ajouts sont
+rétrocompatibles.
 
 Les paramètres booléens facultatifs proposent dans l'éditeur Utiliser la valeur par défaut
 du plugin, Activé et Désactivé. Le premier omet l'argument, de sorte que les plugins
@@ -1742,7 +1776,7 @@ Les hôtes qui annoncent `form_customization` acceptent ces champs supplémentai
 - Les formulaires de rapport prennent `totals` (colonnes additionnées sous la dernière
   ligne), `hide_sums` (omet les sommes que le rapport calcule lui-même, les prix de la
   nomenclature par devise ; sinon un formulaire les reprend dans sa ligne de total à la
-  place des lignes de somme du rapport), `shade_rows` et `align` (`{column: "Left" | "Center" | "Right"}`) ; les pages de
+  place des lignes de somme du rapport), `new_page` (colonnes dont la valeur commence une nouvelle page quand elle change), `shade_rows` et `align` (`{column: "Left" | "Center" | "Right"}`) ; les pages de
   rapport figées les gardent dans `totals`, `shade_rows` et `align` de leur tableau.
 
 Commandes : `set_stamp`, `set_default_title_block` (`page_type`), `set_frame`
@@ -1841,7 +1875,7 @@ Définitions de connecteurs (feuille de route F08.15) : une ligne de `project.pl
 
 ### Normes ordonnées
 
-Les hôtes qui annoncent `library_standards` conservent `standards` dans le projet : `order` (les normes placées avant General, la première qui a une clé l'emporte), `kinds` (des listes propres à un type), `pins` (par type et clé, la norme à laquelle un élément reste attaché) et `libraries` (par norme, ses `plot_frame`, `macro`, `page_template`, `plot_style_table`, `title_block`, `report_form` (un objet par nom de rapport), `report_scheme`, `report_definition`, `table`, `labeling_scheme`, `import_scheme`, `export_profile`, `numbering_scheme`, `property_scheme`, `check_scheme`, `revision_style`, `revision_index_scheme`, `comparison_scheme`, `symbol` et `component_class` (macros de fenêtre et de page)). Un cadre, une macro 3D, un modèle de page, un cartouche, un formulaire de rapport (clé : le nom du rapport), un schéma de rapport (clé : `<report>/<name>`), une définition de rapport, une table de remplacement globale (`table`), un schéma de repérage, un schéma d'importation, un profil d'exportation, un schéma de numérotation (clé : le type qu'il numérote), un schéma de comparaison, une macro de fenêtre ou de page ou la table de styles de tracé est cherché par sa clé dans les normes de la liste jusqu'à General, les éléments propres du projet. Un projet dont les normes contenaient des éléments était écrit au format de fichier 9, un projet sans au format 8 ; depuis le format 2026.12.27, chaque projet est écrit dans le format le plus récent. Un plugin qui répond avec un projet conserve `standards` tel qu'il l'a reçu ; les champs et types que l'hôte ne connaît pas sont conservés aussi.
+Les hôtes qui annoncent `library_standards` conservent `standards` dans le projet : `order` (les normes placées avant General, la première qui a une clé l'emporte), `kinds` (des listes propres à un type), `pins` (par type et clé, la norme à laquelle un élément reste attaché) et `libraries` (par norme, ses `plot_frame`, `macro`, `page_template`, `plot_style_table`, `title_block`, `report_form` (un objet par nom de rapport), `report_scheme`, `report_definition`, `table`, `labeling_scheme`, `import_scheme`, `export_profile`, `numbering_scheme`, `property_scheme`, `check_scheme`, `revision_style`, `revision_index_scheme`, `comparison_scheme`, `workflow_bundle`, `symbol` et `component_class` (macros de fenêtre et de page)). Un cadre, une macro 3D, un modèle de page, un cartouche, un formulaire de rapport (clé : le nom du rapport), un schéma de rapport (clé : `<report>/<name>`), une définition de rapport, une table de remplacement globale (`table`), un schéma de repérage, un schéma d'importation, un profil d'exportation, un schéma de numérotation (clé : le type qu'il numérote), un schéma de comparaison, une macro de fenêtre ou de page ou la table de styles de tracé est cherché par sa clé dans les normes de la liste jusqu'à General, les éléments propres du projet. Un projet dont les normes contenaient des éléments était écrit au format de fichier 9, un projet sans au format 8 ; depuis le format 2026.12.27, chaque projet est écrit dans le format le plus récent. Un plugin qui répond avec un projet conserve `standards` tel qu'il l'a reçu ; les champs et types que l'hôte ne connaît pas sont conservés aussi.
 
 Les dispositions de propriétés, les schémas de vérification, les styles de révision et les schémas de numérotation de l'indice de révision sont désignés par l'ID de bibliothèque d'un élément : `scheme` d'un symbole, `scheme_id` de `check_settings`, `style` et `index_scheme` de `revision_marking`. Une telle référence vaut pour la clé de l'élément qui a cet ID, dans General ou dans une autre norme, et la clé est cherchée dans la liste : un changement de la liste change donc l'élément et laisse la référence telle quelle. Un élément renommé par une synchronisation garde son ID, la référence le suit donc. Quand un changement retire l'élément et qu'une autre norme en a un du même nom, la référence reçoit l'ID de celui-ci ; si des symboles d'une page validée devaient changer pour cela, le changement est refusé en nommant la page. Quand un fichier d'élément est supprimé à la main, rien ne peut le refuser : la vérification `standards` signale alors le choix dont aucune norme n'a plus l'élément. Quand une disposition vient d'une autre norme après `set_standards`, `pin_library_item`, `copy_library_item`, `remove_library_item` ou `sync_library`, ses symboles sont de nouveau placés d'après elle sur les pages modifiables. Un changement après lequel aucune norme n'aurait plus une disposition utilisée par des symboles, ou le schéma de vérification, le style de révision ou le schéma de numérotation de l'indice de révision choisis, est refusé. Tant qu'une norme les masque, les commandes qui modifient ces éléments le refusent, aussi `set_check`, `set_message_level`, `set_message_type` et `import_check_scheme`, qui modifient le schéma de vérification utilisé. `list_property_schemes` et `list_check_schemes` donnent `standard`.
 
@@ -1873,7 +1907,7 @@ La commande `field_edit_segment` (plugin `field` ; `segment` et, en option, `a`,
 du projet (articles, symboles, cartouches, cadres, macros, schémas de rapports et les autres
 types qu'un dossier de projet écrit comme fichiers de `library/`), chacun avec `standard`
 (`general`, ou la norme du projet qui le contient), `kind`, `key`,
-`id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class` ; un autre
+`id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `workflow_bundle`, `macro_update_scheme` ; un autre
 nom est une erreur qui les énumère.
 
 `pin_library_revision` (`kind`, `key` ; `unpin` le retire) épingle un élément de bibliothèque à

@@ -66,11 +66,9 @@ fn the_bundle_in_3d() {
 }
 
 #[test]
-fn tubes_and_sub_polylines() {
+fn tubes_of_polylines() {
     let p = vec![[0.0, 0.0, 0.0], [100.0, 0.0, 0.0], [100.0, 100.0, 0.0]];
     assert_eq!(tube(&p, 2.0).len(), 32);
-    let part = sub_polyline(&p, 0.25, 0.75);
-    assert_eq!(part, vec![[50.0, 0.0, 0.0], [100.0, 0.0, 0.0], [100.0, 50.0, 0.0]]);
     assert_eq!(view([1.0, 2.0, 3.0]), [1.0, -2.0, 3.0]);
 }
 
@@ -204,4 +202,89 @@ fn branches_that_move_different_nodes_merge_also_with_one_from_before_the_numeri
         assert_eq!(h.record_ids().collect::<Vec<_>>(), open().harnesses[0].record_ids().collect::<Vec<_>>());
         assert_eq!(h.fixings[0].segment, harness::Place::Id(h.segments[1].id));
     }
+}
+
+#[test]
+fn a_cable_is_listed_with_its_shield() {
+    use crate::model::line::{Shield, ShieldExtent};
+    let mut prj = demo_project();
+    crate::testkit::with_cable(&mut prj);
+    let c = prj.cables.iter_mut().find(|c| c.tag == "-W77").unwrap();
+    c.shields = vec![Shield { id: 1, name: "SH".into(), ..Default::default() }, Shield { id: 2, name: "no part".into(), extent: ShieldExtent::External, ..Default::default() }];
+    let an = Analysis::build(&prj);
+    let doc = document(&prj, &an, None).unwrap();
+    let cables = doc["harnesses"][0]["cables"].as_array().unwrap();
+    assert_eq!(cables.len(), 1);
+    assert_eq!((&cables[0]["tag"], &cables[0]["cores"]), (&json!("-W77"), &json!(["1", "2"])));
+    assert_eq!(cables[0]["shields"][0], json!({ "name": "SH", "extent": "all", "cores": ["1", "2"], "ends": "both" }));
+    assert_eq!(cables[0]["shields"][1]["cores"], json!([]));
+}
+
+#[test]
+fn the_single_wires_of_the_panel_are_listed_once_with_length_and_ends() {
+    use crate::netlist::pin_designation;
+    let prj = demo_project();
+    let an = Analysis::build(&prj);
+    let harness = rows_of(&prj, &an, Source::Harness(None)).unwrap();
+    let panel = rows_of(&prj, &an, Source::Panel(None)).unwrap();
+    let ends = |r: &Vec<String>| (r[8].clone(), r[12].clone());
+    // One row per routed wire that is no cable core and in no harness.
+    let bundled: HashSet<[String; 2]> = an.connections.iter().filter(|c| !c.harness.is_empty()).map(|c| harness::key(&pin_designation(&prj, c.a), &pin_designation(&prj, c.b))).collect();
+    let expected: Vec<_> = an.wiring.iter().filter(|w| w.cable.is_empty() && w.length > 0.0 && !bundled.contains(&harness::key(&w.from, &w.to))).collect();
+    assert!(!expected.is_empty());
+    assert_eq!(panel.len(), expected.len());
+    for w in &expected {
+        let row = panel.iter().find(|r| ends(r) == (w.from.clone(), w.to.clone())).unwrap();
+        assert!(row[0].is_empty() && row[2].is_empty());
+        assert_eq!(row[6], format!("{}", r1(w.length)));
+        assert!(row[7].parse::<f32>().unwrap() >= row[6].parse::<f32>().unwrap());
+        assert_eq!((&row[1], &row[4]), (&w.number, &w.color));
+        let end = an.ends.end(&prj, &w.from, &w.to, &w.cross_section).unwrap();
+        assert_eq!(row[9], format!("{}", r1(end.strip)));
+    }
+    // Together: every wire of either list, none twice.
+    assert_eq!(rows_of(&prj, &an, Source::All).unwrap().len(), harness.len() + panel.len());
+    assert!(!panel.iter().any(|r| harness.iter().any(|h| ends(h) == ends(r))));
+    // The lists of the enclosures together hold each wire once.
+    let of = |e: usize| rows_of(&prj, &an, Source::Panel(Some(e))).map_or(0, |r| r.len());
+    assert_eq!((0..prj.layout.enclosures.len()).map(of).sum::<usize>(), panel.len());
+    assert_eq!(processing_list_of(&prj, &an, Source::Panel(None)).unwrap().lines().count(), panel.len() + 1);
+}
+
+/// The ends of cabinet wires in a twin ferrule whose other wire is in the list too: one of both names the part.
+fn shared_ends(mut prj: Project) -> usize {
+    prj.layout.ferrules = true;
+    prj.layout.twin_ferrules = true;
+    let an = Analysis::build(&prj);
+    let panel = rows_of(&prj, &an, Source::Panel(None)).unwrap_or_default();
+    // The parts at the ends `at` of the wires to `to` in the list.
+    let parts = |at: &str, to: &str| -> Vec<&str> { panel.iter().filter_map(|r| if r[8] == at && r[12] == to { Some(r[10].as_str()) } else if r[12] == at && r[8] == to { Some(r[14].as_str()) } else { None }).collect() };
+    let mut shared = 0;
+    for r in &panel {
+        for (at, to) in [(&r[8], &r[12]), (&r[12], &r[8])] {
+            let Some(twin) = an.ends.twin(&prj, at, to) else { continue };
+            let here = parts(at, to);
+            if twin.with == *to {
+                // Two wires between the same points: one of them names it.
+                assert_eq!(here.iter().filter(|p| !p.is_empty()).count(), here.len().div_ceil(2), "{at} {to}: {here:?}");
+                continue;
+            }
+            let here = here[0];
+            match parts(at, &twin.with).first() {
+                Some(other) => {
+                    assert!(here.is_empty() != other.is_empty(), "{at}: {here} {other}");
+                    shared += 1;
+                }
+                None => assert!(!here.is_empty(), "{at}: the other wire is not in the list"),
+            }
+        }
+    }
+    shared
+}
+
+#[test]
+fn a_twin_ferrule_is_named_once_and_never_lost() {
+    let examples = crate::sample::EXAMPLES.iter().filter_map(|e| crate::sample::example(e.key));
+    let shared: usize = std::iter::once(demo_project()).chain(examples).map(shared_ends).sum();
+    assert!(shared > 0);
 }

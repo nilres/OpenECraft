@@ -50,7 +50,7 @@
 //! - `duct_fill(enclosure)`: the fill of the ducts of one enclosure from the wires and
 //!   cables running through them ([`PanelQueries::duct_fill`]).
 //! - `enclosure_weight(enclosure)`: [`panel::enclosure_weight`] of one enclosure from it,
-//!   its devices (`rows_at`), the parts of `rest`, the symbols of the pages with its devices (`weight_pages`; terminal
+//!   its devices (`rows_at`), the parts and the copper bars of `rest`, the symbols of the pages with its devices (`weight_pages`; terminal
 //!   strips) and the stubs of the other enclosures; a part swapped in a device of it runs it again.
 //!
 //! The legacy functions stay beside them as the oracle of the equality tests.
@@ -534,7 +534,9 @@ type Designed = BTreeMap<String, u64>;
 
 fn harness_routes(db: &Db, id: u64) -> Result<Routes, Error> {
     let (h, conns) = (db.input::<u64, Harness>("harness", &id)?, db.input::<(), Conns>("conns", &())?);
-    let own: Vec<Connection> = conns.iter().filter(|c| c.harness == h.tag).cloned().collect();
+    // With the cores of its cables that are in no harness or another one.
+    let cables: BTreeSet<&str> = conns.iter().filter(|c| c.harness == h.tag && !c.cable.is_empty()).map(|c| c.cable.as_str()).collect();
+    let own: Vec<Connection> = conns.iter().filter(|c| c.harness == h.tag || cables.contains(c.cable.as_str())).cloned().collect();
     let mut prj = project(db, &device_pages(db, &own)?, Some(&|_| true))?;
     for ei in 0..prj.layout.enclosures.len() {
         add_rows(&mut prj, &*db.get(&ROWS_AT, ei as u64)?);
@@ -624,7 +626,7 @@ fn open_wires(db: &Db, (): ()) -> Result<Vec<OpenWire>, Error> {
         let reason = if unplaced.binary_search(&t.n).is_ok() { Some(panel::NOT_PLACED) } else { left.get(&t.n).map(|w| w.reason) };
         if let Some(reason) = reason.filter(|_| wired) {
             let c = &conns[t.n];
-            open.push(OpenWire { from: from.into(), to: to.into(), net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), reason });
+            open.push(OpenWire { from: from.into(), to: to.into(), net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), cable: c.cable.clone(), reason });
         }
     }
     Ok(open)
@@ -691,6 +693,9 @@ fn field_plan(db: &Db, (): ()) -> Result<Plan, Error> {
     let mut prj = project(db, &BTreeSet::new(), Some(&|_| true))?;
     add_cables(db, &mut prj)?;
     prj.field = (*f).clone();
+    for (tag, length) in &*db.input::<(), BTreeMap<String, String>>("extra_lengths", &())? {
+        prj.put_device_value(tag, field::EXTRA_LENGTH, length);
+    }
     Ok(field::joined(&prj, &jobs, &split, &laid))
 }
 
@@ -780,6 +785,10 @@ impl PanelQueries {
             self.conns = conns.clone();
             self.db.set_input("conns", &(), conns.clone(), low);
         }
+        // An edit of a device value names no more than the device.
+        let tags = prj.names.keys().chain(prj.devices.keys()).filter(|_| !prj.field.is_empty());
+        let extra = tags.filter_map(|t| Some((t.to_string(), prj.device_own(t, field::EXTRA_LENGTH)?.into_owned())));
+        self.db.set_input("extra_lengths", &(), extra.collect::<BTreeMap<_, _>>(), low);
         // The names of the devices, which a new tag changes, are in none of these inputs (`netlist::queries::rest`).
         let of_devices = |i: Input| matches!(i, Input::Page(_) | Input::Pages | Input::Record(..) | Input::Device(_) | Input::Area("devices" | "names"));
         if changes.is_none_or(|c| !c.iter().all(of_devices)) {

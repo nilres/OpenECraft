@@ -1217,6 +1217,7 @@ fn data_clone(prj: &Project) -> Project {
 
 /// Sets the project-wide data of `out` to that of `src` (all but pages, review and
 /// `next_id`).
+#[allow(clippy::too_many_lines)] // two lines for every field of the project
 fn with_data(out: &mut Project, src: &Project) {
     let Project {
         info,
@@ -1258,8 +1259,12 @@ fn with_data(out: &mut Project, src: &Project) {
         scripts,
         numbering_schemes,
         comparison_schemes,
+        scheme_bundles,
         collected_files,
+        monitored_parts,
         component_classes,
+        macro_update_schemes,
+        bill_numbers,
         record_kinds,
         records,
         layers,
@@ -1293,11 +1298,7 @@ fn with_data(out: &mut Project, src: &Project) {
         standards,
         property_rows,
         extra,
-        next_id: _,
-        client: _,
-        id_floor: _,
-        symbol_cache: _,
-        function_places: _,
+        next_id: _, client: _, id_floor: _, symbol_cache: _, function_places: _,
     } = src;
     out.info = info.clone();
     out.sections = sections.clone();
@@ -1338,8 +1339,12 @@ fn with_data(out: &mut Project, src: &Project) {
     out.scripts = scripts.clone();
     out.numbering_schemes = numbering_schemes.clone();
     out.comparison_schemes = comparison_schemes.clone();
+    out.scheme_bundles = scheme_bundles.clone();
     out.collected_files = collected_files.clone();
+    out.monitored_parts = monitored_parts.clone();
     out.component_classes = component_classes.clone();
+    out.macro_update_schemes = macro_update_schemes.clone();
+    out.bill_numbers = bill_numbers.clone();
     out.record_kinds = record_kinds.clone();
     out.records = records.clone();
     out.layers = layers.clone();
@@ -1374,6 +1379,7 @@ fn with_data(out: &mut Project, src: &Project) {
 /// Project-wide data equal (all but page contents, property rows, review and `next_id`; the page
 /// list counts); a cable length or a frame measure that is not a number equals itself.
 /// The review needs no lock, its records are merged one by one.
+#[allow(clippy::too_many_lines)] // two lines for every field of the project
 fn same_data(a: &Project, b: &Project) -> bool {
     let Project {
         info,
@@ -1416,8 +1422,12 @@ fn same_data(a: &Project, b: &Project) -> bool {
         scripts,
         numbering_schemes,
         comparison_schemes,
+        scheme_bundles,
         collected_files,
+        monitored_parts,
         component_classes,
+        macro_update_schemes,
+        bill_numbers,
         record_kinds,
         records,
         layers,
@@ -1495,8 +1505,11 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *scripts == b.scripts
         && *numbering_schemes == b.numbering_schemes
         && *comparison_schemes == b.comparison_schemes
-        && *collected_files == b.collected_files
+        && *scheme_bundles == b.scheme_bundles
+        && (collected_files, monitored_parts) == (&b.collected_files, &b.monitored_parts)
         && *component_classes == b.component_classes
+        && *macro_update_schemes == b.macro_update_schemes
+        && *bill_numbers == b.bill_numbers
         && *record_kinds == b.record_kinds
         && *records == b.records
         && *layers == b.layers

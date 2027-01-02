@@ -4,10 +4,10 @@
 
 use openecraft_core::panel::EnclosureExt;
 use openecraft_core::panel::fastening::FasteningExt;
-use openecraft_core::panel::placement::AnchorExt;
+use openecraft_core::panel::placement::{AnchorExt, End};
 use openecraft_core::panel::macros::PanelMacroExt;
 use crate::builtin::common::{enclosure_index, int_in, num_in, NO_MAX};
-use crate::params::{optional, param, Args, Kind, Param};
+use crate::params::{optional, optional_values, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::geom::{p, P, R};
@@ -20,6 +20,7 @@ use serde_json::{json, Value};
 
 mod constraints;
 mod dimensions;
+mod similar;
 mod views;
 
 const POINT: &str = tr_const!("Point of the item: origin (its left top corner on its mounting surface, default), start, center or end of a device's rail clip or of a rail, or a point of its back or a drill hole as mount_panel_item names them");
@@ -61,7 +62,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "enclosure_weight",
-        help: tr_const!("Total weight of the enclosures in kg: their own parts (body, walls, plinth) and the devices, rails, ducts, busbars and accessories mounted in them; parts without a weight and items without a part count as 0 kg and are listed"),
+        help: tr_const!("Total weight of the enclosures in kg: their own parts (body, walls, plinth), the devices, rails, ducts, busbars and accessories mounted in them, their copper bars and the cables in them; complete is false when something in them is missing in the total: parts without a weight, items without a part, cables without a weight or a route and single wires, all listed or counted"),
         params: &[optional("enclosure", Kind::Str, ENCLOSURE)],
         run: |c, a| enclosure_weight(c.project(), a),
     },
@@ -85,6 +86,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Lists the 3D macros: the project's own and the built-in ones"),
         params: &[],
         run: |c, a| list_panel_macros(c.project(), a),
+    },
+    CtxSpec {
+        name: "similar_enclosures",
+        help: tr_const!("Lists the ten cabinets of the project most similar to one, with a percentage from the size of the cabinet and the number, size, place and part of its items: templates for take_over_enclosure"),
+        params: &[param("enclosure", Kind::Str, ENCLOSURE)],
+        run: |c, a| similar::list(c.project(), a),
     },
     CtxSpec {
         name: "list_mounting_planes",
@@ -122,6 +129,20 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("y",Kind::Num,tr_const!("Top edge on the face in mm")),
         ],
         run:place_cabinet_device,
+    },
+    CtxSpec {
+        name: "place_devices_in_row",
+        help: tr_const!("Puts several devices of the schematic into an enclosure in one go, in the order of tags, each beside the one before it: along the rail the first one lies on, else on the face. What stands in the way is passed over, devices placed before move, and those that find no room stay as they are and are listed in left"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("tags", Kind::List, tr_const!("Device tags")),
+            optional("face", Kind::Str, FACE),
+            optional("x", Kind::Num, tr_const!("Left edge on the face in mm")),
+            optional("y", Kind::Num, tr_const!("Top edge on the face in mm")),
+            optional_values("direction", tr_const!("The way the row goes: right (default), left, top or bottom"), &["right", "left", "top", "bottom"]),
+            optional("gap", Kind::Num, tr_const!("Free space between two devices in mm (0 by default)")),
+        ],
+        run: place_devices_in_row,
     },
     CtxSpec {
         name: "set_auto_glands",
@@ -363,6 +384,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| remove_mounting_plane(p, a)),
     },
     CtxSpec {
+        name: "take_over_enclosure",
+        help: tr_const!("Gives a cabinet the mounting planes, the area of the mounting plate and the settings of items (fastening, drilling pattern, collision class, closed and preferred ducts) that another cabinet has and it lacks; no item is added, and what is left to do by hand is listed in open"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("template", Kind::Str, tr_const!("The cabinet to take over from: its name, or its id from similar_enclosures")).no_file(),
+        ],
+        run: similar::take_over,
+    },
+    CtxSpec {
         name: "set_panel_item",
         help: tr_const!("Changes position, face, fastening or anchors of a panel item"),
         params: &[
@@ -521,13 +551,14 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "arrange_panel_items",
-        help: tr_const!("Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern"),
+        help: tr_const!("Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts in between ducts, lines devices up on a rail or copies items in a pattern"),
         params: &[
             param("enclosure", Kind::Str, ENCLOSURE),
             param("ids", Kind::Ids, IDS),
-            param("action", Kind::Str, tr_const!("left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, rotate, rail or pattern")),
+            param("action", Kind::Str, tr_const!("left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side towards that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them; fit and length answer with refused, the ids of those left as they are), rotate, rail or pattern")),
             optional("rail", Kind::Int, tr_const!("Rail id (action rail)")),
-            optional("gap", Kind::Num, tr_const!("Gap between the devices on the rail in mm")),
+            optional("gap", Kind::Num, tr_const!("Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to")),
+            optional("length", Kind::Num, tr_const!("Length in mm (action length)")),
             optional("columns", Kind::Int, tr_const!("Columns of the pattern")),
             optional("rows", Kind::Int, tr_const!("Rows of the pattern")),
             optional("pitch_x", Kind::Num, tr_const!("Horizontal pitch of the pattern in mm")),
@@ -1412,19 +1443,29 @@ fn named_or_all(prj: &Project, a: &Args) -> Result<Vec<usize>, String> {
 
 fn enclosure_weight(prj: &Project, a: &Args) -> Result<Value, String> {
     let kg = |v: f32| (v as f64 * 1000.0).round() / 1000.0;
-    let out: Vec<Value> = named_or_all(prj, a)?
+    let named = named_or_all(prj, a)?;
+    let weights = openecraft_core::analysis::given::weights(prj);
+    let out: Vec<Value> = named
         .into_iter()
         .map(|ei| {
-            let e = &prj.layout.enclosures[ei];
-            let w = panel::enclosure_weight(prj, e);
+            let (layout, w) = (&prj.layout, &weights[ei]);
+            let e = &layout.enclosures[ei];
+            // A room weighs what is mounted and laid in it: its cabinets have a figure of their own.
+            let cabinets = if e.is_room() { panel::cabinets_in(layout, ei) } else { Vec::new() };
             json!({
                 "enclosure": e.name,
                 "unit": "kg",
                 "total": kg(w.total()),
+                "complete": w.complete() && cabinets.is_empty(),
                 "own": kg(w.own),
                 "mounted": kg(w.mounted),
+                "copper_bars": kg(w.bars),
+                "cables": kg(w.cables),
                 "parts_without_weight": w.without_weight,
                 "without_part": w.without_part,
+                "cables_not_counted": w.cables_missing,
+                "wires_not_counted": { "count": w.wires.0, "routed_metres": kg(w.wires.1) },
+                "cabinets_not_counted": cabinets.iter().map(|&k| &layout.enclosures[k].name).collect::<Vec<_>>(),
             })
         })
         .collect();
@@ -1464,39 +1505,57 @@ fn with_macro_items(mut item: Value, ids: &[u64]) -> Value {
     item
 }
 
+/// Refuses a tag no device of the project has.
+fn known_device(prj: &Project, tag: &str) -> Result<(), String> {
+    let known = !tag.is_empty() && (prj.devices.contains_key(tag) || prj.pages.iter().any(|pg| pg.symbols.iter().any(|s| s.tag == tag)));
+    if known { Ok(()) } else { Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown device or part: {}", tag))) }
+}
+
+fn place_devices_in_row(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use panel::row::{row, RowOptions};
+    ctx.edit(|prj| {
+        let ei = enclosure_index(prj, a.req("enclosure"))?;
+        let e = &prj.layout.enclosures[ei];
+        if e.is_room() {
+            return Err(tr_fmt!("{} is a room: use mount_on_wall", e.name));
+        }
+        let face = face_arg(e, a, "face")?.unwrap_or_default();
+        if !e.faces().contains(&face) {
+            return Err(tr("Open assemblies support only the mounting face").into());
+        }
+        let mut tags: Vec<String> = Vec::new();
+        for tag in a.value("tags").and_then(Value::as_array).into_iter().flatten() {
+            let tag = tag.as_str().unwrap_or_default().trim();
+            known_device(prj, tag)?;
+            if !tags.iter().any(|t| t == tag) {
+                tags.push(tag.to_string());
+            }
+        }
+        let to = End::ALL.into_iter().find(|end| a.str("direction") == Some(end.key())).unwrap_or(End::Right);
+        let gap = num_in(a, "gap", 0.0, 1000.0)?.unwrap_or(0.0);
+        let placed = row(prj, ei, &tags, p(a.num("x").unwrap_or(0.0), a.num("y").unwrap_or(0.0)), face, RowOptions { to, gap });
+        let (ids, around) = openecraft_core::part_macros::place_devices(prj, ei, placed.items);
+        let e = &prj.layout.enclosures[ei];
+        let items: Vec<Value> = ids.iter().filter_map(|id| e.item(*id)).map(|it| item_json(prj, it)).collect();
+        Ok(with_macro_items(json!({ "items": items, "left": placed.left }), &around))
+    })
+}
+
 fn place_cabinet_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let ei=enclosure_index(prj,a.req("enclosure"))?;
         if prj.layout.enclosures[ei].is_room() {return Err(tr_fmt!("{} is a room: use mount_on_wall",prj.layout.enclosures[ei].name));}
         let tag=a.req("tag").trim().to_string();
-        let known=prj.devices.contains_key(&tag)||prj.pages.iter().any(|pg|pg.symbols.iter().any(|s|s.tag==tag));
-        if !known {return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown device or part: {}",tag)));}
+        known_device(prj,&tag)?;
         let face=face_arg(&prj.layout.enclosures[ei],a,"face")?.unwrap_or_default();
         if !prj.layout.enclosures[ei].faces().contains(&face) {return Err(tr("Open assemblies support only the mounting face").into());}
         let old=prj.layout.find_device(&tag).map(|(e,it)|(e,it.clone()));
         let at=openecraft_core::geom::p(a.num("x").unwrap_or(0.),a.num("y").unwrap_or(0.));
         let id=panel::place_device_on(prj,ei,&tag,at,face).ok_or_else(||crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure {}",a.req("enclosure"))))?;
-        let moved=old.is_some();
-        if let Some((oe,was))=old {
-            let was_id=was.id;
-            if oe!=ei {panel::dimensions::release(&mut prj.layout.enclosures[oe],&prj.parts,&[was_id]);}
-            prj.layout.enclosures[oe].items.retain(|i|i.id!=was.id);
-            if oe==ei {
-                let e=&mut prj.layout.enclosures[ei];
-                panel::constraints::replace_item(e,was.id,id);
-                // On the same face what is mounted on it goes along, as when it is dragged.
-                for it in &mut e.items {
-                    if it.id==id {it.group=was.group;}
-                    if it.mounted_on==was.id && was.face==face {it.mounted_on=id;}
-                }
-                let mut before=e.items.clone();
-                if let Some(it)=before.iter_mut().find(|it|it.id==id) {*it=PanelItem {id,..was};}
-                panel::carry_mounts(e,&before,&[id]);
-            }
-            // What stays behind is on nothing now.
-            panel::remove_items(&mut prj.layout.enclosures[oe],&[was_id]);
-        }
-        let around=if !moved {openecraft_core::part_macros::place_panel_items(prj,ei,id)} else {Vec::new()};
+        let around=match old {
+            Some((oe,was))=>{panel::row::take_place(prj,ei,id,oe,was);Vec::new()}
+            None=>openecraft_core::part_macros::place_panel_items(prj,ei,id),
+        };
         let it=prj.layout.enclosures[ei].item(id).ok_or_else(||crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure {}",a.req("enclosure"))))?;
         Ok(with_macro_items(item_json(prj,it),&around))
     })
@@ -1719,11 +1778,27 @@ fn arranged(prj: &mut Project, a: &Args, ei: usize) -> Result<Value, String> {
     let ids = a.ids("ids");
     let action = a.req("action").to_string();
     let mut created = Vec::new();
+    let mut refused = None;
+    let gap = || Ok::<_, String>(num_in(a, "gap", 0.0, 1000.0)?.unwrap_or(0.0));
     let e = &mut prj.layout.enclosures[ei];
     match action.as_str() {
         "rotate" => panel::rotate_items(e,&ids),
         "distribute_x" => panel::distribute(e, &ids, true),
         "distribute_y" => panel::distribute(e, &ids, false),
+        "pack_left" | "pack_right" | "pack_top" | "pack_bottom" => {
+            let gap = gap()?;
+            if !End::ALL.into_iter().filter(|end| action.ends_with(end.key())).all(|end| panel::placement::pack(e, &ids, end, gap)) {
+                return Err(tr("There is no room for the items side by side").into());
+            }
+        }
+        "fit" | "fit_left" | "fit_right" | "fit_top" | "fit_bottom" => {
+            let ends: Vec<End> = End::ALL.into_iter().filter(|end| action == "fit" || action.ends_with(end.key())).collect();
+            refused = Some(panel::placement::fit(e, &ids, &ends, gap()?));
+        }
+        "length" => {
+            let length = num_in(a, "length", 1.0, 100_000.0)?.ok_or_else(|| tr("Give the length").to_string())?;
+            refused = Some(panel::placement::set_lengths(e, &ids, length));
+        }
         "rail" => {
             let rail = a.int("rail").unwrap_or(0) as u64;
             if e.item(rail).is_none() {
@@ -1744,7 +1819,11 @@ fn arranged(prj: &mut Project, a: &Args, ei: usize) -> Result<Value, String> {
     }
     let e = &prj.layout.enclosures[ei];
     let items: Vec<Value> = e.items.iter().filter(|i| ids.contains(&i.id) || created.contains(&i.id)).map(|i| item_json(prj, i)).collect();
-    Ok(json!({ "items": items, "created": created }))
+    let mut out = json!({ "items": items, "created": created });
+    if let Some(refused) = refused {
+        out["refused"] = json!(refused);
+    }
+    Ok(out)
 }
 
 fn copy_panel_items(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

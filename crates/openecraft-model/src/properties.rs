@@ -1248,7 +1248,7 @@ pub enum Object {
     /// A place of a PLC card, a terminal strip or a plug, with or without a symbol: the kind, the tag and what the
     /// place is called there (`plc:-A1:I0.3`, `terminal:-X1:5`, `pin:-XP1:4`), so that a free channel keeps its key
     /// when it is placed; also a function of a part or a potential not placed yet (`function:-K1:no 13-14`,
-    /// `potential::+48V`). A view keys its rows so (roots `plc_point`, `strip_terminal`, `plug_contact`, `plug_side`, `unplaced`).
+    /// `potential::+48V`). A view keys its rows so (roots `plc_point`, `strip_terminal`, `plug_contact`, `plug_side`, `unplaced`, `harness_item`).
     /// It has no properties.
     Place(String),
     /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker, a connection, a terminal, a plug pin, a connection point, a core, a route, a bundle, a field cable, a bonding conductor or point, a row of the safety functions, a rule check, a circuit, source or item of the inspection and test report, a row of the load calculation or of a power supply, a switchgear assembly): its kind and its index among the rows of one
@@ -1357,8 +1357,8 @@ impl DerivedKind {
                 "number", "potential", "from", "to", "page", "color", "cross_section", "cable", "core", "wire_type", "key", "from_device", "to_device", "to_page",
                 "harness", "route_traced",
             ],
-            DerivedKind::Terminal => &["strip", "terminal", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page"],
-            DerivedKind::PlugPin => &["plug", "pin", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page"],
+            DerivedKind::Terminal => &["strip", "terminal", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page", "plc_address"],
+            DerivedKind::PlugPin => &["plug", "pin", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page", "plc_address"],
             DerivedKind::ConnectionPoint => &["device", "point", "function", "symbol", "target", "number", "cable", "core", "color", "cross_section", "page"],
             DerivedKind::CableCore => &[
                 "cable", "type", "length", "length_text", "source", "core", "target", "number", "potential", "cross_section", "reserve",
@@ -2409,6 +2409,54 @@ pub fn keys_of<'a>(prj: &'a Project, obj: &Object, relevant: bool, filled: bool)
     out
 }
 
+/// A property several objects have in common ([`shared`]).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Shared<'a> {
+    pub key: String,
+    pub def: &'a PropDef,
+    /// The value of its own each of them has, as stored (empty: none has one); `None` where they differ.
+    pub own: Option<String>,
+    /// One of them has a value of its own.
+    pub any: bool,
+    /// The value in effect, an inherited one too, as shown; `None` where it differs.
+    pub shown: Option<String>,
+}
+
+/// The properties that name one object or its place, so that several never get the same value.
+const NAMING: [&str; 10] = [
+    "function.label",
+    "function.cable_core",
+    "function.plc_address",
+    "function.plc_symbol",
+    "terminal.number",
+    "terminal.level",
+    "plc.address",
+    "plc.symbolic",
+    "plc.channel",
+    "plc.channel_designation",
+];
+
+/// The properties all of `objects` have and that can be changed there, in the order of the definitions. Lists and what
+/// names one object ([`NAMING`]) are left out.
+pub fn shared<'a>(prj: &'a Project, objects: &[Object]) -> Vec<Shared<'a>> {
+    let Some((first, rest)) = objects.split_first() else { return Vec::new() };
+    let _kept = keep_device_symbols(prj);
+    let fits = |d: &PropDef| d.class != ObjectClass::Part && !d.setting && !d.is_list() && d.editable() && (d.field || d.allows(OverrideLevel::Object)) && !NAMING.contains(&d.key.as_str());
+    let mut keys: Vec<(String, &PropDef)> = keys_of(prj, first, true, false).into_iter().filter(|(_, d)| fits(d)).collect();
+    for o in rest {
+        let has: std::collections::HashSet<String> = keys_of(prj, o, true, false).into_iter().map(|(k, _)| k).collect();
+        keys.retain(|(k, _)| has.contains(k));
+    }
+    let same = |values: &[String]| values.iter().all(|v| *v == values[0]).then(|| values[0].clone());
+    keys.into_iter()
+        .map(|(key, def)| {
+            let values: Vec<String> = objects.iter().map(|o| get(prj, o, &key)).collect();
+            let own = if def.field { values.clone() } else { objects.iter().map(|o| stored(prj, o, &key).unwrap_or_default().into_owned()).collect() };
+            Shared { any: own.iter().any(|v| !v.is_empty()), own: same(&own), shown: same(&values).map(|v| def.format(&v)), key, def }
+        })
+        .collect()
+}
+
 /// Stored values of the object whose keys are not defined (e.g. from a library
 /// that was removed).
 pub fn undefined_values(prj: &Project, obj: &Object) -> Vec<(String, String)> {
@@ -2957,11 +3005,14 @@ impl<'a> PositionsFrom<'a> {
                 name = local;
             }
         }
-        let reference = crate::frame::cross_reference_in(prj, self.frames.of(prj, page), page, name, pos);
-        match designation {
-            Some(d) => d + &reference,
-            None => reference,
-        }
+        let reference = crate::frame::cross_reference_in(prj, self.frames.of(prj, page), page, name, pos, page == self.from);
+        let format = &prj.xref.format;
+        let text = match (designation, &self.here) {
+            (Some(d), Some(here)) if format.differing_aspects => crate::structure::differing_designation(&d, here) + &reference,
+            (Some(d), _) => d + &reference,
+            (None, _) => reference,
+        };
+        if format.parentheses { format!("({text})") } else { text }
     }
 
     /// Whether a page has the full name `name`.

@@ -54,9 +54,11 @@ pub mod rack;
 pub mod route_rules;
 pub mod crossings;
 pub mod separation;
+pub mod similar;
 pub mod roofs;
 pub mod solar;
 pub mod rooms;
+pub mod row;
 pub mod stairs;
 pub mod system;
 pub mod thermal;
@@ -1174,6 +1176,13 @@ impl<'a> DeviceItems<'a> {
     /// [`locate_symbol`] in the layout of `prj`, the one these are the items of.
     pub fn locate(&self,prj:&'a Project,s:&crate::model::SymbolInst)->Option<(usize,&'a PanelItem)> {
         locate_symbol_by(prj,s,&|tag| self.0.get(tag).cloned().unwrap_or_default())
+    }
+
+    /// The enclosures the device `tag` has items in, else the one [`locate`] finds it in; an enclosure may come twice.
+    pub fn enclosures(&self,prj:&'a Project,tag:&str)->Vec<usize> {
+        let own:Vec<usize>=self.0.get(tag).into_iter().flatten().map(|(ei,_)|*ei).collect();
+        if !own.is_empty() {return own;}
+        locate_by(prj,tag,&|t|self.0.get(t).and_then(|v|v.first().copied())).map(|(ei,_)|ei).into_iter().collect()
     }
 }
 
@@ -2370,6 +2379,8 @@ pub struct OpenWire {
     pub potential: String,
     /// Wire number of the connection.
     pub number: String,
+    /// Cable the wire is a core of; empty for a single wire.
+    pub cable: String,
     pub reason: &'static str,
 }
 
@@ -2466,7 +2477,7 @@ fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::rou
             _ => {}
         }
         let (Some((ea, ia)), Some((eb, ib))) = (items.locate(prj, sa), items.locate(prj, sb)) else {
-            open.push(OpenWire { from, to, net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), reason: NOT_PLACED });
+            open.push(OpenWire { from, to, net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), cable: c.cable.clone(), reason: NOT_PLACED });
             open_at.push(n);
             continue;
         };
@@ -2510,7 +2521,7 @@ fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::rou
         let (pa, la, ka, da, ra, (ta, xa)) = end(ea, ia, sa, c.a.pin, false);
         let (pb, lb, kb, db, rb, (tb, xb)) = end(eb, ib, sb, c.b.pin, true);
         let link = sa.tag == sb.tag && ia.id == ib.id;
-        let bundled = bundles.get(&c.key).filter(|_| c.cable.is_empty() && !link).cloned();
+        let bundled = bundles.get(&c.key).filter(|_| !link).cloned();
         let e = &prj.layout.enclosures[ea];
         let carried = Carried::laid(prj, &c.cable, &c.net);
         let usable = !rules.is_empty() && route_rules::can_be_led(&prj.layout, &c.cable, (ea, eb), (ia.id, ib.id), (ia.face, ib.face));
@@ -2558,7 +2569,7 @@ fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::rou
                         (r, plate + la + lb, (ra, rb), legs)
                     }
                     Err(reason) => {
-                        open.push(OpenWire { from, to, net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), reason });
+                        open.push(OpenWire { from, to, net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), cable: c.cable.clone(), reason });
                         open_at.push(n);
                         continue;
                     }
@@ -2638,7 +2649,10 @@ pub(crate) fn reroute_overfull(prj: &Project, routed: &mut [RoutedWire], ends: &
 /// A duct is filled above the limit by `routed`.
 pub fn overfull(prj: &Project, routed: &[RoutedWire]) -> bool {
     let limit = prj.layout.duct_fill_limit;
-    duct_fill(prj, routed, &[]).iter().any(|f| f.percent > limit)
+    // The cables are not laid yet: here those in bundles count by their cores too, as the others do.
+    let cores = routed.iter().filter(|w| !w.cable.is_empty()).filter_map(|w| w.bundled.as_ref().map(|b| (b, crate::harness::outer_diameter(&w.cross_section))));
+    let cores: Vec<DuctContent> = cores.flat_map(|(b, diameter)| b.runs.iter().map(move |(enclosure, r)| DuctContent { enclosure: *enclosure, runs: vec![*r], diameter })).collect();
+    duct_fill(prj, routed, &cores).iter().any(|f| f.percent > limit)
 }
 
 /// The second pass of [`virtual_wiring`], whether or not a duct is overfull.

@@ -5,13 +5,14 @@
 
 use crate::production::SheetExt;
 use crate::panel::EnclosureExt;
-use super::machines::{check_exceptions, Machine, MachineKind, Tool, ToolExt, ToolKind};
+use super::machines::{check_exceptions, Dialect, Machine, MachineKind, Tool, ToolExt, ToolKind};
 use crate::geom::{p, P};
 use crate::model::Project;
 use crate::panel::{Face, Fastening, ItemKind, Sheet, PLATE_THICKNESS};
 use crate::production::{sheet_holes, sheet_openings, CutoutShape, Opening};
 use super::contour;
-use openecraft_i18n::tr_fmt;
+use super::template::{self, Template};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 pub use crate::model::manufacturing::{Method, NextTool, OpKind, Operation, Strategy};
 
 /// Machining of one sheet (a face or a leaf of the door) on one machine.
@@ -23,8 +24,10 @@ pub struct Plan {
     pub face: Face,
     /// The leaf of a door of several leaves.
     pub leaf: Option<usize>,
-    /// Key of the sheet in file names and programs ([`Sheet::key`]).
+    /// Key of the sheet in file names and programs ([`Sheet::key`]), with `_rework` in a [`Plan::rework`].
     pub sheet: String,
+    /// The name of the program ([`super::program_names`]), without its extension.
+    pub program: String,
     pub machine: String,
     pub width: f32,
     pub height: f32,
@@ -42,6 +45,19 @@ pub struct Plan {
     pub other_size: Vec<String>,
 }
 
+/// What has to be known before a program that cuts the holding tabs runs.
+pub const REWORK_WARNING: &str = tr_const!("This program cuts the holding tabs: a piece that is still in the sheet comes loose. Break out or hold the pieces first");
+
+/// Why a machine cannot have a program that cuts the holding tabs: that program has to stop first, and to lead the tool.
+fn can_rework(m: &Machine) -> Result<(), String> {
+    match m.dialect {
+        Dialect::Iso | Dialect::Heidenhain => Ok(()),
+        Dialect::Punch | Dialect::Csv => Err(tr_fmt!("{}: no second program can cut the holding tabs, its program format names no path", m.name)),
+        Dialect::Template if Template::parse(&m.template).is_ok_and(|t| t.stops()) => Ok(()),
+        Dialect::Template => Err(tr_fmt!("{}: no second program can cut the holding tabs, the template has no section [rework] with a line that stops the machine", m.name)),
+    }
+}
+
 impl Plan {
     /// Number of operations of a kind.
     pub fn count(&self, key: &str) -> usize {
@@ -51,6 +67,26 @@ impl Plan {
     /// Number of holding tabs that are left to be removed.
     pub fn tabs(&self) -> usize {
         self.ops.iter().map(|o| o.tabs.len()).sum()
+    }
+
+    /// The plan of the program that cuts the holding tabs this one leaves and nothing else, once the pieces are broken
+    /// out; none where it leaves no tabs, an error where the machine cannot have one.
+    pub fn rework(&self, prj: &Project, m: &Machine) -> Result<Option<Plan>, String> {
+        let held = self.ops.iter().filter(|o| !o.tabs.is_empty() && !o.rework);
+        let ops: Vec<Operation> = held.enumerate().map(|(i, o)| Operation { seq: i + 1, rework: true, ..o.clone() }).collect();
+        if ops.is_empty() {
+            return Ok(None);
+        }
+        can_rework(m)?;
+        let (program, problem) = super::program_names::rework(prj, &self.program);
+        let mut plan = Plan { ops, sheet: format!("{}_rework", self.sheet), program, problems: problem.into_iter().collect(), other_size: Vec::new(), ..self.clone() };
+        estimate(&mut plan, m);
+        Ok(Some(plan))
+    }
+
+    /// This is a [`Plan::rework`]: its program stops before it cuts.
+    pub fn is_rework(&self) -> bool {
+        self.ops.iter().any(|o| o.rework)
     }
 }
 
@@ -103,6 +139,8 @@ struct Builder<'a> {
     ops: Vec<Operation>,
     problems: Vec<String>,
     other_size: Vec<String>,
+    /// The program format of the machine where it is a template of its own, or why it cannot be used.
+    format: Option<Result<Template, String>>,
 }
 
 /// What a round opening is.
@@ -116,7 +154,7 @@ enum Round<'a> {
 
 impl Builder<'_> {
     fn push(&mut self, item: u64, tool: Option<&Tool>, pos: P, kind: OpKind) {
-        self.ops.push(Operation { seq: 0, item, tool: tool.map(|t| t.number), pos, kind, tabs: Vec::new() });
+        self.ops.push(Operation { seq: 0, item, tool: tool.map(|t| t.number), pos, kind, tabs: Vec::new(), rework: false });
     }
 
     fn manual(&mut self, item: u64, pos: P, what: String, name: &str) {
@@ -136,6 +174,47 @@ impl Builder<'_> {
                 Some(tabs) => o.tabs = tabs,
                 None => self.problems.push(tr_fmt!("{}: holding tabs of {} mm cannot hold the piece of this cutout, it comes loose", name(o.item), super::num(self.s.tab_width))),
             }
+        }
+    }
+
+    /// Why an operation cannot be written with the template of the machine.
+    fn unwritten(m: &Machine, t: &Template, o: &Operation) -> Option<String> {
+        let path = o.tool.and_then(|n| m.tool_by_number(n)).and_then(|t| contour::tool_path(o, t.diameter)).unwrap_or_default();
+        let hits = if let OpKind::Nibble { hits } = &o.kind { hits.as_slice() } else { &[] };
+        if [o.pos].iter().chain(hits).chain(path.iter().map(|m| &m.to)).any(|q| !template::usable(q.x) || !template::usable(q.y)) {
+            return Some(tr("A place, a size or the feed is no usable number").into());
+        }
+        t.missing(o).map(|section| tr_fmt!("The template of {} has no section [{}]", m.name, section))
+    }
+
+    /// Leaves the operations from `first` on, which make `what`, to the hand where the template of the machine cannot
+    /// write them: they would be missing in the program.
+    fn leave_unwritten(&mut self, first: usize, what: &str, name: &str) {
+        let Some(format) = &self.format else { return };
+        for i in first..self.ops.len() {
+            let o = &self.ops[i];
+            if o.tool.is_none() {
+                continue;
+            }
+            // A tap in a hole that is not there breaks.
+            let no_hole = matches!(o.kind, OpKind::Tap { .. }) && self.ops.iter().any(|h| h.item == o.item && h.pos == o.pos && matches!(h.kind, OpKind::Manual { .. }));
+            let why = match format {
+                // Said once for the machine.
+                Err(_) => None,
+                Ok(_) if no_hole => Some(tr("The hole of the thread is not made on the machine").to_string()),
+                Ok(t) => match Self::unwritten(self.m, t, o) {
+                    None => continue,
+                    why => why,
+                },
+            };
+            if let Some(why) = why {
+                let text = tr_fmt!("{}: {} is left to the hand: {}", name, what, why);
+                if !self.problems.contains(&text) {
+                    self.problems.push(text);
+                }
+            }
+            let o = &mut self.ops[i];
+            (o.tool, o.kind) = (None, OpKind::Manual { what: what.to_string() });
         }
     }
 
@@ -294,7 +373,14 @@ pub fn plan(prj: &Project, enc: usize, sheet: impl Into<Sheet>, m: &Machine, s: 
     let title = sheet.title(e);
     let t = thickness(e, face);
     let name = |id: u64| e.item(id).map(|i| if i.kind == ItemKind::Device { i.tag.clone() } else { i.kind.title().to_string() }).unwrap_or_default();
-    let mut b = Builder { m, s, ops: Vec::new(), problems: Vec::new(), other_size: Vec::new() };
+    let format = template::check(m).transpose().map(|own| {
+        let usable = m.feed > 0.0 && [fw, fh, t, m.feed].into_iter().all(template::usable);
+        own.and_then(|own| if usable { Ok(own) } else { Err(format!("{}: {}", m.name, tr("A place, a size or the feed is no usable number"))) })
+    });
+    let mut b = Builder { m, s, ops: Vec::new(), problems: Vec::new(), other_size: Vec::new(), format };
+    if let Some(Err(e)) = &b.format {
+        b.problems.push(tr_fmt!("{} – nothing is made on it", e));
+    }
     if m.kind == MachineKind::Busbar {
         b.problems.push(tr_fmt!("{} is a busbar machine and makes no sheets", m.name));
     } else if let Err(e) = check_exceptions(m) {
@@ -316,16 +402,24 @@ pub fn plan(prj: &Project, enc: usize, sheet: impl Into<Sheet>, m: &Machine, s: 
             b.push(h.item, None, h.pos, OpKind::Stud { thread: h.thread_size.clone() });
             continue;
         }
+        let first = b.ops.len();
         b.round(h.item, h.pos, h.diameter, &n, if h.thread.is_empty() { Round::Hole } else { Round::Core(&h.thread) });
+        b.leave_unwritten(first, &format!("Ø{}", super::num(h.diameter)), &n);
         if !h.thread.is_empty() {
             taps.push((h.item, h.pos, h.thread.clone(), n));
         }
     }
     let mut untapped = 0;
-    for (item, pos, thread, _) in taps {
+    for (item, pos, thread, n) in taps {
         let size: f32 = thread.trim_start_matches('M').parse().unwrap_or(0.0);
-        match m.tool(ToolKind::Tap, size, 0.01).filter(|_| s.tap).cloned() {
-            Some(tool) => b.push(item, Some(&tool), pos, OpKind::Tap { thread }),
+        // A tap in a hole that is left to the hand runs into the solid sheet; `leave_unwritten` says it for a template.
+        let hole = b.format.is_some() || !b.ops.iter().any(|o| o.item == item && o.pos == pos && matches!(o.kind, OpKind::Manual { .. }));
+        match m.tool(ToolKind::Tap, size, 0.01).filter(|_| s.tap && hole).cloned() {
+            Some(tool) => {
+                let first = b.ops.len();
+                b.push(item, Some(&tool), pos, OpKind::Tap { thread: thread.clone() });
+                b.leave_unwritten(first, &thread, &n);
+            }
             None => untapped += 1,
         }
     }
@@ -340,6 +434,7 @@ pub fn plan(prj: &Project, enc: usize, sheet: impl Into<Sheet>, m: &Machine, s: 
             b.push(o.item, None, o.center, OpKind::Manual { what: o.size_text() });
             continue;
         }
+        let first = b.ops.len();
         if o.round {
             b.round(o.item, o.center, o.w, &n, Round::Cutout);
         } else if o.angle != 0.0 || o.radius > 0.0 || !o.is_rect() {
@@ -347,10 +442,19 @@ pub fn plan(prj: &Project, enc: usize, sheet: impl Into<Sheet>, m: &Machine, s: 
         } else {
             b.rect(o.item, o.center, o.w, o.h, &n);
         }
+        b.leave_unwritten(first, &o.size_text(), &n);
     }
     b.hold(name);
+    if s.rework && b.ops.iter().any(|o| !o.tabs.is_empty()) {
+        b.problems.extend(can_rework(m).err());
+    }
+    if b.format.is_some() && template::clean(&e.name) != e.name {
+        b.problems.push(tr_fmt!("{}: characters of this name that could end a comment or a line are written as _ in the program", e.name));
+    }
+    let (program, renamed) = super::program_names::name(prj, enc, Some(sheet), m);
+    b.problems.extend(renamed);
     let Builder { ops, problems, other_size, .. } = b;
-    let mut out = Plan { enclosure: e.name.clone(), stem: super::program_stem(prj, enc), face, leaf: sheet.leaf, sheet: sheet.key(e), machine: m.id.clone(), width: fw, height: fh, thickness: t, ops: order(ops, m, s.optimize), travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems, other_size };
+    let mut out = Plan { enclosure: e.name.clone(), stem: super::program_stem(prj, enc), face, leaf: sheet.leaf, sheet: sheet.key(e), program, machine: m.id.clone(), width: fw, height: fh, thickness: t, ops: order(ops, m, s.optimize), travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems, other_size };
     estimate(&mut out, m);
     out
 }
@@ -436,6 +540,15 @@ pub fn estimate(plan: &mut Plan, m: &Machine) {
         if o.tool != tool {
             changes += 1;
             tool = o.tool;
+        }
+        if o.rework {
+            // Straight from tab to tab.
+            for piece in super::post::pieces(o, m, o.tool.unwrap()) {
+                travel += at.dist(piece[0].to);
+                milled += contour::length(&piece);
+                at = piece[piece.len() - 1].to;
+            }
+            continue;
         }
         let first = match &o.kind {
             OpKind::Nibble { hits } => hits.first().copied().unwrap_or(o.pos),

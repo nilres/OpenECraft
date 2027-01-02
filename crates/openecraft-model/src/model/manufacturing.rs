@@ -34,6 +34,48 @@ pub struct Manufacturing {
     /// Feedback of the production, oldest first.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub feedback: Vec<Feedback>,
+    /// The ID of the project `wire_exports` is the record of: a copy of it, which has another ID, starts without one.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub wire_exports_of: String,
+    /// The wires given to the wire machines, as they were then.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub wire_exports: Vec<WireExport>,
+}
+
+/// A wire as it was given to a wire machine: a snapshot, not changed when its devices are renamed, so that the
+/// workshop finds the wire it made.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct WireExport {
+    /// Stable ID of the wire in the exchange files.
+    pub id: String,
+    /// Of a cable core the ID its connection has as a single wire; empty: `id`.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub connection: String,
+    pub date: String,
+    pub number: String,
+    pub color: String,
+    /// mm², as in the list.
+    pub cross_section: String,
+    /// mm, as in the list.
+    pub cut_length: String,
+    /// The harness it was in; empty: a single wire of the panel layout.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub was_in: String,
+    /// The cable it was a core of, and the core; empty: a single wire.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub was_cable: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub was_core: String,
+    /// What its ends were connected to.
+    pub was_from: String,
+    pub was_to: String,
+    /// Stripping length, terminal and seal of both ends.
+    pub from_end: [String; 3],
+    pub to_end: [String; 3],
+    /// Another state of the wire was given to a machine since: this one is scrap.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub replaced: bool,
 }
 
 /// A manufacturing job handed off to production.
@@ -167,6 +209,12 @@ pub struct Strategy {
     /// Lengths from which an edge of a cutout gets one, two and three tabs, mm.
     #[serde(skip_serializing_if = "is_tabs_from")]
     pub tabs_from: [f32; 3],
+    /// Each program that leaves holding tabs comes with a second one that cuts only them, once the pieces are broken out.
+    #[serde(skip_serializing_if = "super::is_zero")]
+    pub rework: bool,
+    /// What the name of that second program ends with.
+    #[serde(skip_serializing_if = "is_rework_suffix")]
+    pub rework_suffix: String,
 }
 
 /// Which tool makes a hole that has none of its size.
@@ -192,6 +240,13 @@ const TABS_FROM: [f32; 3] = [100.0, 250.0, 500.0];
 
 fn is_tabs_from(v: &[f32; 3]) -> bool {
     *v == TABS_FROM
+}
+
+/// The end of the name of a program that cuts the holding tabs, in a new project.
+pub const REWORK_SUFFIX: &str = "_rework";
+
+fn is_rework_suffix(s: &str) -> bool {
+    s == REWORK_SUFFIX
 }
 
 /// How the holes and cutouts of a sheet are written as DXF and DWG (`crate::production::nc_dxf`).
@@ -290,7 +345,13 @@ pub struct Program {
     pub leaf: Option<usize>,
     /// Key of the sheet: the face's, `door_left`, `bars`, ….
     pub sheet: String,
+    /// It cuts the holding tabs that the program of the same sheet before it leaves.
+    pub rework: bool,
     pub operations: usize,
+    /// Holding tabs it leaves, or cuts when it is a [`Program::rework`].
+    pub tabs: usize,
+    /// Of a sheet; 0 for the copper bars.
+    pub tool_changes: usize,
     /// Estimated machine time, s.
     pub time: f32,
     /// Time factor of the machine in the estimate.
@@ -313,6 +374,8 @@ pub struct Operation {
     pub kind: OpKind,
     /// Where the tool is lifted over a holding tab: from and to along its path, mm, in order.
     pub tabs: Vec<[f32; 2]>,
+    /// Only the holding tabs are cut, the rest is already.
+    pub rework: bool,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -412,6 +475,12 @@ pub struct Machine {
     /// Diameters made with a tool of another size.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub exceptions: Vec<Exception>,
+    /// How [`Dialect::Template`] writes a program (`crate::manufacturing::template`).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub template: String,
+    /// How its programs are named (`crate::manufacturing::program_names`); empty: by the enclosure and the sheet.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub program_name: String,
     /// Rapid traverse, mm/min.
     pub rapid: f32,
     /// Milling feed, mm/min.
@@ -446,6 +515,8 @@ pub enum Dialect {
     Punch,
     /// Neutral operation list (CSV), also for busbar machines.
     Csv,
+    /// As the machine describes it itself ([`Machine::template`]).
+    Template,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -483,6 +554,8 @@ impl Default for Machine {
             max_thickness: 4.0,
             tools: Vec::new(),
             exceptions: Vec::new(),
+            template: String::new(),
+            program_name: String::new(),
             rapid: 20000.0,
             feed: 600.0,
             hit_time: 2.0,
@@ -505,6 +578,8 @@ impl Default for Manufacturing {
             nc_dxf: NcDxf::default(),
             jobs: Vec::new(),
             feedback: Vec::new(),
+            wire_exports_of: String::new(),
+            wire_exports: Vec::new(),
         }
     }
 }
@@ -533,7 +608,7 @@ impl NcDxf {
 
 impl Default for Strategy {
     fn default() -> Self {
-        Strategy { cutouts: Method::Auto, tap: true, drill_max: 13.0, tolerance: 0.1, nibble_overlap: 0.2, optimize: true, next_tool: NextTool::None, next_limit: NEXT_LIMIT, tab_width: 0.0, tabs_from: TABS_FROM }
+        Strategy { cutouts: Method::Auto, tap: true, drill_max: 13.0, tolerance: 0.1, nibble_overlap: 0.2, optimize: true, next_tool: NextTool::None, next_limit: NEXT_LIMIT, tab_width: 0.0, tabs_from: TABS_FROM, rework: false, rework_suffix: REWORK_SUFFIX.into() }
     }
 }
 
@@ -645,7 +720,7 @@ impl ToolKind {
 }
 
 impl Dialect {
-    pub const ALL: [Dialect; 4] = [Dialect::Iso, Dialect::Heidenhain, Dialect::Punch, Dialect::Csv];
+    pub const ALL: [Dialect; 5] = [Dialect::Iso, Dialect::Heidenhain, Dialect::Punch, Dialect::Csv, Dialect::Template];
 
     pub fn key(self) -> &'static str {
         match self {
@@ -653,6 +728,7 @@ impl Dialect {
             Dialect::Heidenhain => "heidenhain",
             Dialect::Punch => "punch",
             Dialect::Csv => "csv",
+            Dialect::Template => "template",
         }
     }
 
@@ -660,10 +736,10 @@ impl Dialect {
         Dialect::ALL.into_iter().find(|d| d.key() == s.trim())
     }
 
-    /// File extension of the programs.
+    /// File extension of the programs; a template may name its own.
     pub fn extension(self) -> &'static str {
         match self {
-            Dialect::Iso => "nc",
+            Dialect::Iso | Dialect::Template => "nc",
             Dialect::Heidenhain => "h",
             Dialect::Punch => "pun",
             Dialect::Csv => "csv",
