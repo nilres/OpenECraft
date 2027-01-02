@@ -482,6 +482,34 @@ pub fn sort_editor(ui: &mut egui::Ui, form: &mut ReportForm, headers: &[&str], t
     edit
 }
 
+/// The columns that stand in headings above the rows, outermost first.
+pub fn headings_editor(ui: &mut egui::Ui, form: &mut ReportForm, headers: &[&str], titles: &[&str]) -> Edit {
+    ui.label(RichText::new(tr("Headings")).strong()).on_hover_text(tr("Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them"));
+    let mut edit = Edit::None;
+    let mut remove = None;
+    for (i, h) in form.headings.iter_mut().enumerate() {
+        ui.horizontal(|ui| {
+            edit.changed(column_combo(ui, ("rfheading", i), h, headers, titles));
+            if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
+                remove = Some(i);
+            }
+        });
+    }
+    if let Some(i) = remove {
+        form.headings.remove(i);
+        edit.clicked(true, "remove_report_heading");
+    }
+    let free = headers.iter().find(|h| !form.headings.iter().any(|x| x == **h));
+    if let (Some(free), true) = (free, icons::text_button(ui, Icon::Plus, tr("Add heading")).clicked()) {
+        form.headings.push(free.to_string());
+        edit.clicked(true, "add_report_heading");
+    }
+    if !form.headings.is_empty() {
+        edit.changed(ui.checkbox(&mut form.subtotals, tr("Subtotals")).on_hover_text(tr("The sums of the total row below the rows of every heading")).changed());
+    }
+    edit
+}
+
 /// The text elements of a title block in text mode, drawn with the values of a page (`value`).
 /// They have no automatic place to go back to: Discard takes them back to how they were when
 /// text mode began.
@@ -1547,6 +1575,9 @@ fn report_form_tab(session: &mut Session, plugins: &Plugins, fu: &mut FormsUi, e
                 ui.label("");
                 edit.changed(ui.checkbox(&mut form.shade_rows, tr("Shade every second row")).changed());
                 ui.end_row();
+                ui.label("");
+                edit.changed(ui.checkbox(&mut form.carry, tr("Carry the sums over to the next page")).on_hover_text(tr("The sums so far below the last row of a page that continues and above the first row of the next one")).changed());
+                ui.end_row();
                 if kind == ReportId::from(ReportKind::BillOfMaterials) || table.sum_rows > 0 {
                     ui.label("");
                     let mut sums = !form.hide_sums;
@@ -1604,6 +1635,7 @@ fn report_form_tab(session: &mut Session, plugins: &Plugins, fu: &mut FormsUi, e
                 edit.and(sort_editor(ui, &mut form, &all_headers, &all_titles));
                 ui.add_space(8.0);
                 edit.and(new_page_editor(ui, &mut form, &all_headers, &all_titles));
+                edit.and(headings_editor(ui, &mut form, &all_headers, &all_titles));
             });
         });
         ui.add_space(6.0);
