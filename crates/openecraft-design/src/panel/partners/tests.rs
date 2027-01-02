@@ -1,5 +1,5 @@
 use super::*;
-use crate::model::{Page, SymbolInst};
+use crate::model::{Page, PageKind, SymbolInst};
 use crate::panel::Enclosure;
 
 fn connection(a: PinRef, b: PinRef) -> Connection {
@@ -30,7 +30,7 @@ fn connection(a: PinRef, b: PinRef) -> Connection {
 /// Four contactors, -K1 to -K3 in the cabinet and -K4 in another one, and the connections given by their numbers.
 fn project(pairs: &[(usize, usize)]) -> (Project, Vec<Connection>) {
     let symbols = (1..=4).map(|n| SymbolInst { id: n, tag: format!("-K{n}"), ..Default::default() }).collect();
-    let mut page = Page::default();
+    let mut page = Page::new(1, "1", "", PageKind::Schematic);
     page.symbols = symbols;
     let mut prj = Project { pages: vec![page].into(), ..Default::default() };
     let item = |n: u64| PanelItem { id: 10 + n, kind: ItemKind::Device, tag: format!("-K{n}"), x: 100.0 * n as f32, y: 50.0, w: 40.0, h: 80.0, d: 60.0, ..Default::default() };
