@@ -152,3 +152,15 @@ fn kept_tags_go_to_a_device_of_their_own_where_the_project_has_none() {
     let s = other.pages[0].symbols.iter().find(|s| ids.contains(&s.id)).unwrap();
     assert!(s.tag.ends_with("-K1") && !s.auxiliary);
 }
+
+#[test]
+fn kept_tags_leave_functions_without_a_tag_as_they_are() {
+    let mut prj = crate::sample::demo_project();
+    let (page, coil) = prj.pages.iter().enumerate().find_map(|(i, pg)| Some((i, pg.symbols.iter().find(|s| s.tag == "-K1" && !s.auxiliary && crate::placements::draws_main(&prj, s))?.id))).unwrap();
+    let mut clip = ops::copy_with_data(&prj, page, &BTreeSet::from([coil]));
+    clip.symbols.iter_mut().for_each(|s| s.set_tag(String::new()));
+    for x in [100.0, 150.0] {
+        let ids = ops::paste_as(&mut prj, page, &clip, p(x, 100.0), ops::PasteTags::Keep).items;
+        assert!(prj.pages[page].symbols.iter().filter(|s| ids.contains(&s.id)).all(|s| s.tag.is_empty() && !s.auxiliary), "no device to join");
+    }
+}

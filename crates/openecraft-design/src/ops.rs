@@ -1818,7 +1818,7 @@ fn paste_with(prj: &mut Project, page_i: usize, clip: &Clip, at: P, moved: bool,
         }
         if s.is_shield_point() { paste_shield(prj, clip, &clip_tag, &mut s); }
         if let Some(def) = prj.symbol(&s.sym) {
-            if tags == PasteTags::Keep && !s.is_placement() && s.box_role.is_device() && matches!(def.func, Func::Main { .. }) && !led.insert(s.tag.clone()) {
+            if tags == PasteTags::Keep && !s.tag.is_empty() && !s.is_placement() && s.box_role.is_device() && matches!(def.func, Func::Main { .. }) && !led.insert(s.tag.clone()) {
                 s.auxiliary = true;
             }
             match s.func(&def) {
