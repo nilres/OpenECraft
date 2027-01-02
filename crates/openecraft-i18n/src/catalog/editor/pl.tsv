@@ -65,6 +65,7 @@
 ? = not in the schematic yet	? = jeszcze nie na schemacie
 A ? is the place of a number not given yet	Znak ? to miejsce numeru jeszcze nienadanego
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Rysunek DXF lub DWG jako grafika na otwartej stronie, w wybranej skali
+A DXF or DWG drawing becomes a macro	Rysunek DXF lub DWG staje się makrem
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Plik DXF lub DWG innej branży pod rysunkiem: powiązany ze swoim plikiem, zapisany jako osadzona kopia, umieszczony według swojego początku
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Wtyczka WASM działa bez dostępu do plików i sieci. Jest wczytywana z pliku ZIP z jej plikiem plugin.json i modułem i zostaje zachowana na następne sesje.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Płytka zaprojektowana w KiCad jako skrzynka urządzenia z punktem przyłączeniowym dla każdego pinu jej złączy, na podstawie jej listy połączeń
@@ -972,7 +973,6 @@ Diameter / bends	Średnica / zagięcia
 Diameter of a round wire; 0: a flat strip 30 x 3.5 mm	Średnica drutu okrągłego; 0: bednarka 30 x 3,5 mm
 Diameter of the rod	Średnica iglicy
 Dictionary for translators: one column per language	Słownik dla tłumaczy: jedna kolumna na język
-Digits	Cyfry
 Dimension	Wymiar
 Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Wymiaruj wysokość między dwoma punktami pokazanej powierzchni: kliknij oba, potem miejsce linii; koniec na punkcie elementu podąża za nim
 Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Wymiaruj odległość w linii prostej między dwoma punktami pokazanej powierzchni: kliknij oba, potem miejsce linii; koniec na punkcie elementu podąża za nim
@@ -1133,6 +1133,7 @@ Edit harness	Edytuj wiązkę
 Edit in table	Edytuj w tabeli
 Edit in table…	Edytuj w tabeli…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Tryb edycji: przeciągnij budynki na ich miejsca na planie sytuacyjnym i obróć je; kliknięcie pomieszczenia już go nie otwiera
+Edit schemes…	Edytuj schematy…
 Edit several identifiers	Edytuj wiele identyfikatorów
 Edit template	Edytuj szablon
 Editable copy of this plot frame	Edytowalna kopia tej ramki rysunku
@@ -1397,7 +1398,6 @@ Generator junction box	Skrzynka przyłączeniowa generatora
 Generic	Ogólne
 German zones (DIN 18015-3)	Strefy niemieckie (DIN 18015-3)
 Getting started	Pierwsze kroki
-Give a tag to be numbered later (-K1?)	Nadaj oznaczenie do późniejszej numeracji (-K1?)
 Give new ID	Nadaj nowy identyfikator
 Give these pages the next free numbers	Nadaj tym stronom kolejne wolne numery
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Nadaje urządzeniom, których litery nie pasują, kod ich klasy (wszystkim ich funkcjom); zajęte oznaczenie otrzymuje kolejny numer
@@ -1680,7 +1680,6 @@ Keep the identifying letters of each cable	Zachowaj litery identyfikacyjne każd
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Przechowuj klucz w magazynie poświadczeń systemu; w przeciwnym razie obowiązuje do zamknięcia edytora
 Keep the luminaires on the ceiling	Zachowaj oprawy na suficie
 Keep the numbers given	Zachowaj nadane numery
-Keep the tags	Zachowaj oznaczenia
 Keep the terminal designations	Zachowaj oznaczenia zacisków
 Keep the values	Zachowaj wartości
 Keep their part	Zachowaj ich artykuł
@@ -1742,7 +1741,6 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Pomiń sufity p
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	W widoku 3D pomija pokrywy wszystkich korytek kablowych: przewody w nich są widoczne
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Pomiń moduły pól PV w widoku 3D: widać szyny, haki dachowe, wsporniki, uziemienie i okablowanie
 Leave repeated values of the first column blank	Pozostaw puste powtarzające się wartości pierwszej kolumny
-Leave the device without a tag	Pozostaw urządzenie bez oznaczenia
 Left / top edge	Lewa / górna krawędź
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Pozostawiono bez zmian ({}): brak miejsca, kanał kablowy w poprzek lub coś na nich zamontowanego znalazłoby się za końcem
 Left button	Lewy przycisk
@@ -1856,6 +1854,7 @@ Macro {} inserted as page {}	Makro {} wstawiono jako stronę {}
 Macro {} inserted as {} pages, the first is {}	Makro {} wstawiono, liczba stron: {}, pierwsza to {}
 Macro {} saved	Zapisano makro {}
 Macro, page or state	Makro, strona lub stan
+Macros (JSON, EMA, EDZ, DXF, DWG)	Makra (JSON, EMA, EDZ, DXF, DWG)
 Macros ({})	Makra ({})
 Macros inserted from now on are recorded as macro boxes.	Makra wstawiane od teraz są rejestrowane jako ramki makr.
 Macros not read ({})	Nieodczytane makra ({})
@@ -2013,7 +2012,6 @@ Named copy of this form, for report blocks	Nazwana kopia tego formularza, dla bl
 Names as its author	Podaje jako autora
 Names of the programs	Nazwy programów
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Nazwy: letter (litery identyfikacyjne), n (licznik), page, column i row (miejsce umieszczenia urządzenia), połączone znakiem &; pad_digits(page, 2) zapisuje stronę 9 jako 09. Bez n drugie urządzenie w tym samym miejscu otrzymuje .2.
-Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Nazwy: letter (litery identyfikacyjne), n (licznik), page, column i row (miejsce funkcji głównej), połączone znakiem &
 Navigators	Nawigatory
 Negated	Zanegowany
 Nested in {}	Zagnieżdżone w {}
@@ -2085,7 +2083,6 @@ New subsection	Nowa podsekcja
 New swing frame	Nowa rama uchylna
 New symbol	Nowy symbol
 New tag for {}	Nowe oznaczenie dla {}
-New tags	Nowe oznaczenia
 New terminal strip	Nowa listwa zaciskowa
 New terminal strip…	Nowa listwa zaciskowa…
 New terminals of {}, to be placed from the navigator later	Nowe zaciski {}, do późniejszego umieszczenia z nawigatora
@@ -2153,7 +2150,6 @@ No macro box fits the filter.	Żadna ramka makra nie pasuje do filtra.
 No macros yet. Select items in a schematic and save them as a macro.	Brak makr. Zaznacz elementy na schemacie i zapisz je jako makro.
 No modules: plug in PLC cards of the schematic.	Brak modułów: wstaw karty PLC ze schematu.
 No neighbour to adopt the tag from; it keeps the one it had	Brak sąsiada, od którego można przejąć oznaczenie; dotychczasowe pozostaje
-No numbers for	Bez numerów dla
 No option fits the filter.	Żadna opcja nie pasuje do filtra.
 No other cabinet in the project	Brak innej szafy w projekcie
 No other symbol fits these placements	Żaden inny symbol nie pasuje do tych umieszczeń
@@ -2269,7 +2265,6 @@ Number of uses	Liczba użyć
 Number pins	Numeruj piny
 Number prefix	Prefiks numeru
 Number terminals	Numeruj zaciski
-Number the device	Ponumeruj urządzenie
 Number the pages with every generation	Numeruj strony przy każdym generowaniu
 Number the parts	Ponumeruj artykuły
 Number wires	Numeruj przewody
@@ -2668,7 +2663,6 @@ Power and current of the loads of the mains (motors, drives, heaters, power supp
 Power loss not covered by the parts (tech data Power loss: 7.5 W)	Straty mocy nieuwzględnione w artykułach (dane techniczne Power loss: 7.5 W)
 Power: {} W	Moc: {} W
 Pre-planning (CSV, Excel)	Planowanie wstępne (CSV, Excel)
-Prefix	Prefiks
 Prefix by the kind of the target page	Prefiks według rodzaju strony docelowej
 Press a key…	Naciśnij klawisz…
 Pressure: {} bar	Ciśnienie: {} bar
@@ -3387,7 +3381,6 @@ Star a command in Plugin commands to pin it here	Oznacz polecenie gwiazdką w Po
 Star: the first point refers to all, the others to it	Gwiazda: pierwszy punkt odsyła do wszystkich, pozostałe do niego
 Start again when the page structure changes	Zacznij od nowa, gdy zmienia się struktura strony
 Start angle	Kąt początkowy
-Start at	Rozpocznij od
 Start byte	Bajt początkowy
 Start of a move: Keep connections the other way round	Początek przesuwania: Zachowaj połączenia odwrotnie
 Start of the arc	Początek łuku
@@ -3487,7 +3480,6 @@ Table import failed: {}	Import tabeli nie powiódł się: {}
 Tablet mode	Tryb tabletu
 Tag field	Pole oznaczenia
 Tag placed by hand	Oznaczenie umieszczone ręcznie
-Tags to be numbered later (-K1?)	Oznaczenia do późniejszej numeracji (-K1?)
 Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	Bierz wolne numery od wartości początkowej; w przeciwnym razie kontynuuj po najwyższym numerze tego, co nie jest numerowane
 Take multi-line from the open page	Pobierz wielokreskowy z otwartej strony
 Take off all plastic covers	Zdejmij wszystkie osłony z tworzywa
@@ -3753,6 +3745,7 @@ The plugin of wiring is switched off	Wtyczka okablowania jest wyłączona
 The plugin {} is switched off	Wtyczka {} jest wyłączona
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Nie można odczytać wtyczek zachowanych z wcześniejszych sesji. Pozostają bez zmian; wtyczki wczytane teraz z pliku są tylko na tę sesję.
 The plugins of the last session are still being read. Try again in a moment.	Wtyczki z ostatniej sesji są jeszcze odczytywane. Spróbuj ponownie za chwilę.
+The point of the drawing the macro hangs on the cursor by when it is inserted, from its top left corner	Punkt rysunku, za który makro jest trzymane przy kursorze podczas wstawiania, od jego lewego górnego rogu
 The point of the page the macro hangs on the cursor by when it is inserted	Punkt strony, za który makro jest trzymane przy kursorze podczas wstawiania
 The point the handle is on; choosing one moves the item there	Punkt, na którym leży punkt chwytu; wybór przesuwa tam element
 The point the item is held by when it is moved or mounted	Punkt, za który element jest trzymany podczas przesuwania lub montażu
@@ -3785,7 +3778,6 @@ The project of the last session is now kept in the browser's file system.	Projek
 The project server does not answer: changes are not saved on it until the connection is back	Serwer projektów nie odpowiada: zmiany nie są na nim zapisywane, dopóki połączenie nie wróci
 The project server has confirmed no save of this session yet	Serwer projektów nie potwierdził jeszcze żadnego zapisu w tej sesji
 The project server {} could not open {}.	Serwer projektów {} nie mógł otworzyć {}.
-The project uses the schemes of {}	Projekt używa schematów z {}
 The project would be saved as {}. There is a project already, which would be replaced.	Projekt zostałby zapisany jako {}. Jest tam już projekt, który zostałby zastąpiony.
 The project's list; a change here gives the kind a list of its own.	Lista projektu; zmiana tutaj daje rodzajowi własną listę.
 The project's own page templates as a file	Własne szablony stron projektu jako plik
@@ -4030,7 +4022,6 @@ Use for all	Użyj dla wszystkich
 Use for all pages	Użyj dla wszystkich stron
 Use key	Użyj klucza
 Use main terminals	Używaj zacisków głównych
-Use schemes	Użyj schematów
 Use the project's list	Użyj listy projektu
 Use the title bar of the system	Używaj paska tytułu systemu
 Used and unused	Używane i nieużywane
@@ -4119,8 +4110,6 @@ Wheel and touch	Kółko i dotyk
 Wheel: zoom · drag: move · click on a room: its floor plan	Kółko: powiększenie · przeciągnij: przesuń · kliknij pomieszczenie: jego rzut
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Kółko: zoom · przeciągnij: przesuń · kliknij pomieszczenie: jego rzut · przeciągnij narożnik granicy działki
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Kółko myszy: powiększenie · prawy przycisk: anuluj · grafika przyciąga do 0,5 mm, punkty połączeń do siatki 4 mm
-When a symbol is placed	Przy umieszczaniu symbolu
-When devices the project has already are pasted	Przy wklejaniu urządzeń, które projekt już zawiera
 When it differs from the page	Gdy różni się od strony
 Where	Położenie
 Where it is on its way; drag to put it there by hand	Gdzie znajduje się na swojej drodze; przeciągnij, aby ustawić go tam ręcznie

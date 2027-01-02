@@ -6,7 +6,7 @@ use crate::{Ctx, Export, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_analysis::bill::{exchange, numbers};
 use openecraft_analysis::monitored;
-use openecraft_core::allocation::{upgrade, DeviceTags, Insertion, PasteTags, Reuse, TagFormat};
+use openecraft_core::allocation::{upgrade, DeviceGroup, DeviceTags, Insertion, PasteTags, Reuse, TagFormat};
 use openecraft_core::exporters::missing_words;
 use openecraft_core::geom::p;
 use openecraft_core::index::Index;
@@ -555,6 +555,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("reuse", Kind::Str, tr_const!("never (a freed number is not given again) or fill_gaps (the lowest free number)")),
             optional_values("insertion", tr_const!("The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)"), &["number", "later", "empty"]),
             optional_values("paste", tr_const!("Devices the project has already when they are pasted or copied: new (tags of their own, default), keep (the functions join the device of the same tag) or later (devices of their own with -K1?, to be numbered later)"), &PasteTags::KEYS),
+            optional("not_numbered", Kind::Str, tr_const!("Groups of devices that get no number when placed or pasted, separated by commas: general, fluid, boxes, terminals, plugs, plc; empty: all are numbered. Placed devices of these groups get a tag to be numbered later (-K1?), pasted ones keep theirs")),
         ],
         run: device_tags,
     },
@@ -579,7 +580,7 @@ fn reuse_code(r: Reuse) -> &'static str {
 }
 
 fn device_tags_json(s: &DeviceTags) -> Value {
-    json!({ "by_format": s.by_format, "format": s.format, "letters": s.letters, "start": s.start, "step": s.step, "reuse": reuse_code(s.reuse), "insertion": s.insertion.key(), "paste": s.paste.key() })
+    json!({ "by_format": s.by_format, "format": s.format, "letters": s.letters, "start": s.start, "step": s.step, "reuse": reuse_code(s.reuse), "insertion": s.insertion.key(), "paste": s.paste.key(), "not_numbered": s.not_numbered.iter().map(|g| g.key()).collect::<Vec<_>>() })
 }
 
 fn device_tags(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -614,6 +615,10 @@ fn device_tags(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     }
     if let Some(v) = a.str("paste") {
         s.paste = PasteTags::from_key(v.trim()).ok_or_else(|| tr_fmt!("Unknown value for paste: {} (new, keep or later)", v))?;
+    }
+    if let Some(v) = a.str("not_numbered") {
+        let group = |k: &str| DeviceGroup::from_key(k).ok_or_else(|| tr_fmt!("Unknown group of devices: {} (general, fluid, boxes, terminals, plugs or plc)", k));
+        s.not_numbered = v.split(',').map(str::trim).filter(|k| !k.is_empty()).map(group).collect::<Result<_, _>>()?;
     }
     s.check()?;
     let shown = device_tags_json(&s);

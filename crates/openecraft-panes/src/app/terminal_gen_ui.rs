@@ -11,6 +11,8 @@ const LISTED: usize = 30;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct GenerateUi {
+    /// The number of the open project the strip is of, set by the window.
+    pub project: Option<u32>,
     pub strip: String,
     pub designations: String,
     pub count: u32,
@@ -20,7 +22,7 @@ pub struct GenerateUi {
 
 impl GenerateUi {
     pub fn new(strip: &str) -> GenerateUi {
-        GenerateUi { strip: strip.to_string(), designations: "1".into(), count: 1, single: false }
+        GenerateUi { project: None, strip: strip.to_string(), designations: "1".into(), count: 1, single: false }
     }
 
     /// The arguments of `generate_terminals` for these settings.

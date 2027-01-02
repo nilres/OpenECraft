@@ -65,6 +65,7 @@
 ? = not in the schematic yet	? = 尚未在原理图中
 A ? is the place of a number not given yet	? 表示尚未分配编号的位置
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	以图形形式放在打开页面上的 DXF 或 DWG 图纸，按所选比例
+A DXF or DWG drawing becomes a macro	DXF 或 DWG 图纸成为宏
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	放在图纸下方的其他专业的 DXF 或 DWG：与其文件关联，保存为嵌入副本，按其原点放置
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	WASM 插件运行时无法访问文件和网络。它从包含其 plugin.json 和模块的 ZIP 文件加载，并为以后的会话保留。
 A box that shades the light and reflects it	一个遮挡并反射光线的长方体
@@ -944,7 +945,6 @@ Diameter / bends	直径 / 弯曲
 Diameter of a round wire; 0: a flat strip 30 x 3.5 mm	圆导线的直径；0：扁钢 30 x 3.5 mm
 Diameter of the rod	接闪杆直径
 Dictionary for translators: one column per language	供翻译人员使用的词典：每种语言一列
-Digits	位数
 Dimension	尺寸标注
 Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	标注所示面上两点之间的高度：依次单击两点，再单击线的位置；位于元件点上的端点随元件移动
 Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	标注所示面上两点之间的直线距离：依次单击两点，再单击线的位置；位于元件点上的端点随元件移动
@@ -1104,6 +1104,7 @@ Edit harness	编辑线束
 Edit in table	在表格中编辑
 Edit in table…	在表格中编辑…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	编辑模式：在总平面图中将建筑物拖到其位置并旋转；单击房间不再打开它
+Edit schemes…	编辑方案…
 Edit several identifiers	编辑多个标识符
 Edit template	编辑模板
 Editable copy of this plot frame	此图框的可编辑副本
@@ -1360,7 +1361,6 @@ Generator junction box	光伏汇流箱
 Generic	通用
 German zones (DIN 18015-3)	德国安装区（DIN 18015-3）
 Getting started	入门
-Give a tag to be numbered later (-K1?)	分配稍后编号的标识符 (-K1?)
 Give new ID	分配新 ID
 Give these pages the next free numbers	为这些页面分配下一个空闲页码
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	为字母不符合的设备设置其类别的代码（其所有功能）；已被占用的标识符取下一个编号
@@ -1636,7 +1636,6 @@ Keep the identifying letters of each cable	保留每根电缆的标识字母
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	将密钥保存在系统的安全存储中；否则在编辑器关闭前有效
 Keep the luminaires on the ceiling	将灯具保留在天花板上
 Keep the numbers given	保留已分配的编号
-Keep the tags	保留标识符
 Keep the terminal designations	保留端子标识
 Keep the values	保留数值
 Keep their part	保留其部件
@@ -1695,7 +1694,6 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	在三维视图
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	在 3D 视图中省略所有线槽的盖板：可以看到其中的导线
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	在 3D 视图中隐藏光伏阵列的组件：可看到导轨、屋顶挂钩、支架底座、接地和电缆
 Leave repeated values of the first column blank	第一列中重复的值留空
-Leave the device without a tag	设备不带标识符
 Left / top edge	左 / 上边缘
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	保持不变 ({})：空间不足、有线槽横穿，或安装在其上的元素将超出末端
 Left button	左键
@@ -1805,6 +1803,7 @@ Macro {} inserted as page {}	已将宏 {} 插入为页 {}
 Macro {} inserted as {} pages, the first is {}	已将宏 {} 插入为 {} 页，第一页为 {}
 Macro {} saved	已保存宏 {}
 Macro, page or state	宏、页面或状态
+Macros (JSON, EMA, EDZ, DXF, DWG)	宏（JSON、EMA、EDZ、DXF、DWG）
 Macros ({})	宏 ({})
 Macros inserted from now on are recorded as macro boxes.	此后插入的宏将被记录为宏边框。
 Macros not read ({})	未读取的宏 ({})
@@ -1962,7 +1961,6 @@ Named copy of this form, for report blocks	此表单的命名副本，用于报�
 Names as its author	自称的作者
 Names of the programs	程序名称
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	名称：letter（标识字母）、n（计数器）、page、column 和 row（设备放置的位置），用 & 连接；pad_digits(page, 2) 将第 9 页写为 09。没有 n 时，同一位置的第二个设备得到 .2。
-Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	名称：letter（标识字母）、n（计数器）、page、column 和 row（主功能所在位置），用 & 连接
 Navigators	导航器
 Negated	取反
 Neutral conductor (N)	中性导体 (N)
@@ -2029,7 +2027,6 @@ New sub-page	新建子页
 New subsection	新建子分节
 New swing frame	新建旋转框架
 New tag for {}	{} 的新标识符
-New tags	新标识符
 New terminal strip	新建端子排
 New terminal strip…	新建端子排…
 New terminals of {}, to be placed from the navigator later	{} 的新端子，稍后从导航器放置
@@ -2096,7 +2093,6 @@ No macro box fits the filter.	没有符合筛选条件的宏边框。
 No macros yet. Select items in a schematic and save them as a macro.	尚无宏。在原理图中选择元素并将其另存为宏。
 No modules: plug in PLC cards of the schematic.	没有模块：请插入原理图中的 PLC 卡件。
 No neighbour to adopt the tag from; it keeps the one it had	没有可获取标识符的相邻功能；保留原有标识符
-No numbers for	不编号
 No option fits the filter.	没有符合筛选条件的选项。
 No other cabinet in the project	项目中没有其他机柜
 No panel items: place the devices in the panel layout.	没有布局元件：请在安装板布局中放置设备。
@@ -2205,7 +2201,6 @@ Number of uses	使用次数
 Number pins	引脚编号
 Number prefix	编号前缀
 Number terminals	端子编号
-Number the device	为设备编号
 Number the pages with every generation	每次生成时对页面编号
 Number the parts	为部件编号
 Number wires	为导线编号
@@ -2592,7 +2587,6 @@ Power and current of the loads of the mains (motors, drives, heaters, power supp
 Power loss not covered by the parts (tech data Power loss: 7.5 W)	部件未涵盖的功率损耗（技术数据 Power loss: 7.5 W）
 Power: {} W	功率：{} W
 Pre-planning (CSV, Excel)	预规划 (CSV, Excel)
-Prefix	前缀
 Prefix by the kind of the target page	按目标页类型的前缀
 Press a key…	请按键…
 Pressure: {} bar	压力：{} bar
@@ -3287,7 +3281,6 @@ Standoff height	支撑高度
 Star a command in Plugin commands to pin it here	在插件命令中点击星标即可将命令固定到此处
 Star: the first point refers to all, the others to it	星形：第一个点引用所有点，其他点引用第一个点
 Start again when the page structure changes	页结构更改时重新开始
-Start at	起始值
 Start byte	起始字节
 Start of a move: Keep connections the other way round	开始移动时：保持连接反向
 Start, step, prefix, sequence and what becomes of letters, N and PE; the pins of a coupled counterpart follow	起始值、步长、前缀、顺序以及字母、N 和 PE 的处理方式；耦合的对接插头的引脚随之更改
@@ -3380,7 +3373,6 @@ Table import failed: {}	表格导入失败：{}
 Tablet mode	平板模式
 Tag field	标识符字段
 Tag placed by hand	手动放置的标识符
-Tags to be numbered later (-K1?)	稍后编号的标识符 (-K1?)
 Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	从起始值起使用空闲编号；否则接在未编号部分的最大编号之后
 Take multi-line from the open page	从打开的页面获取多线
 Take off all plastic covers	拆下所有塑料盖板
@@ -3639,6 +3631,7 @@ The plugin of wiring is switched off	接线插件已关闭
 The plugin {} is switched off	插件{}已关闭
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	无法读取以前会话保留的插件。它们保持原样；现在从文件加载的插件仅用于本次会话。
 The plugins of the last session are still being read. Try again in a moment.	仍在读取上次会话的插件。请稍后重试。
+The point of the drawing the macro hangs on the cursor by when it is inserted, from its top left corner	插入时宏挂在光标上的图纸点，从图纸左上角起
 The point of the page the macro hangs on the cursor by when it is inserted	插入时宏挂在光标上的页面点
 The point the handle is on; choosing one moves the item there	固定点所在的点；选择一个点会将元件移动到该处
 The point the item is held by when it is moved or mounted	移动或安装元件时所用的点
@@ -3666,7 +3659,6 @@ The project keeps its revision of this item: unpin it to take the source's	项�
 The project server does not answer: changes are not saved on it until the connection is back	项目服务器无响应：在连接恢复之前，更改不会保存到服务器上
 The project server has confirmed no save of this session yet	项目服务器尚未确认本次会话的任何保存
 The project server {} could not open {}.	项目服务器 {} 无法打开 {}。
-The project uses the schemes of {}	项目使用 {} 的方案
 The project would be saved as {}. There is a project already, which would be replaced.	项目将保存为 {}。那里已有一个项目，它将被替换。
 The project's list; a change here gives the kind a list of its own.	项目的列表；在此更改会为该类型建立自己的列表。
 The project's own page templates as a file	项目自己的页模板，作为文件
@@ -3908,7 +3900,6 @@ Use for all	用于全部
 Use for all pages	用于所有页
 Use key	使用密钥
 Use main terminals	使用主端子
-Use schemes	使用方案
 Use the project's list	使用项目的列表
 Use the title bar of the system	使用系统标题栏
 Used and unused	已使用和未使用
@@ -3995,8 +3986,6 @@ Wheel and touch	滚轮和触摸
 Wheel: zoom · drag: move · click on a room: its floor plan	滚轮：缩放 · 拖动：移动 · 单击房间：其平面图
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	滚轮：缩放 · 拖动：移动 · 单击房间：其平面图 · 拖动场地边界的角点
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	滚轮：缩放 · 右键单击：取消 · 图形捕捉到 0.5 mm，连接点捕捉到 4 mm 栅格
-When a symbol is placed	放置符号时
-When devices the project has already are pasted	粘贴项目中已有的设备时
 When it differs from the page	与该页不同时
 Where	位置
 Where it is on its way; drag to put it there by hand	它在行程中的位置；拖动可手动将其移到该处
