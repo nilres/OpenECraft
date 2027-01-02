@@ -77,6 +77,11 @@ at the only line that shows a shield, it renames it. The name stands before the 
 takes no core off the shield. The check of cable cores reports a name the cable has no shield of and a crossed core the
 shield does not cover; `show_shield` with the same name adds the core.
 
+*Extra length of field cables* in the properties of a device adds its length to every field cable that ends at the device, once per
+end, e.g. for the way inside a machine from the last node to the motor. It comes on top of the reserve and the length inside an enclosure
+that the rules of the *Field wiring* give every cable; the cut length is rounded up afterwards. `field_plan` shows both ends as
+`extra_m`. A negative length is reported and not added. Cables routed in 3D inside an enclosure do not read it.
+
 **Reassign cores** in the context menu of a cable in the cable navigator puts its connections on
 cores that fit: a protective conductor on a protective core, a shield on a shield, and a connection
 whose wire or potential states a cross-section, or whose wire states a colour, only on a core that
