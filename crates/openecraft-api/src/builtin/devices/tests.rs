@@ -948,6 +948,35 @@ fn main_of(s: &Session, tag: &str) -> String {
 }
 
 #[test]
+fn two_devices_exchange_their_tags_with_all_that_is_theirs() {
+    let mut s = demo_session();
+    let of = |s: &Session, tag: &str| {
+        let prj = s.project().unwrap();
+        let mut ids: Vec<u64> = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.tag == tag).map(|s| s.id).collect();
+        ids.extend(prj.layout.enclosures.iter().flat_map(|e| &e.items).filter(|i| i.tag == tag).map(|i| i.id));
+        let parts: Vec<String> = prj.devices.get(tag).map(|d| d.parts.iter().map(|p| p.number.clone()).collect()).unwrap_or_default();
+        (prj.device_id(tag), ids, parts)
+    };
+    let before = (of(&s, "-K1"), of(&s, "-Q1"));
+    assert!(before.0 != before.1 && !before.0.1.is_empty() && !before.1.1.is_empty());
+    run(&mut s, "exchange_device_tags", json!({ "tag": "-K1", "other": "-Q1" })).unwrap();
+    assert_eq!((of(&s, "-Q1"), of(&s, "-K1")), before);
+    let tags = s.project().unwrap().all_tags();
+    assert!(!tags.iter().any(|t| t.contains('_')), "no tag of the way there is left: {tags:?}");
+    run(&mut s, "exchange_device_tags", json!({ "tag": "-Q1", "other": "-K1" })).unwrap();
+    assert_eq!((of(&s, "-K1"), of(&s, "-Q1")), before);
+    let cable = s.project().unwrap().cables[0].tag.clone();
+    for other in ["-K1", "-NOT-THERE", cable.as_str()] {
+        assert!(run(&mut s, "exchange_device_tags", json!({ "tag": "-K1", "other": other })).is_err(), "{other}");
+    }
+    assert_eq!((of(&s, "-K1"), of(&s, "-Q1")), before);
+    // A released page of either refuses it.
+    let page = s.project().unwrap().pages.iter().position(|p| p.symbols.iter().any(|s| s.tag == "-Q1")).unwrap();
+    s.project_mut().unwrap().pages[page].locked = true;
+    assert!(run(&mut s, "exchange_device_tags", json!({ "tag": "-K1", "other": "-Q1" })).is_err());
+}
+
+#[test]
 fn selecting_a_base_takes_the_variant_whose_rule_holds() {
     let mut s = ruled();
     let r = run(&mut s, "select_part", json!({ "tag": "+A1-K1", "part": "T.K" })).unwrap();
@@ -1061,6 +1090,33 @@ fn the_accessory_commands_make_typed_steps_that_undo() {
     c.step("add_accessory", json!({ "tag": tag, "part": list }));
     assert_eq!(c.prj.devices[&tag].parts.last().unwrap().number, "T.B");
     c.step("remove_part_accessory", json!({ "part": "T.K1", "accessory": list }));
+}
+
+#[test]
+fn devices_are_created_listed_placed_and_deleted_without_a_symbol() {
+    let mut s = demo_session();
+    let made = run(&mut s, "create_devices", json!({ "tag": "-P90", "count": 2, "part": "GEN.LMP-GN-24", "description": "Ready" })).unwrap();
+    assert_eq!(made["created"], json!(["-P90", "-P91"]));
+    let find = |s: &mut Session, tag: &str| run(s, "list_unplaced_devices", json!({})).unwrap().as_array().unwrap().iter().find(|d| d["tag"] == tag).cloned();
+    let p90 = find(&mut s, "-P90").unwrap();
+    assert_eq!((&p90["description"], &p90["parts"][0]["number"]), (&json!("Ready"), &json!("GEN.LMP-GN-24")));
+    // The device has its part before it is placed; its function takes the template.
+    let page = s.project().unwrap().pages.iter().find(|p| p.is_editable() && p.symbols.iter().any(|s| s.tag == "-K1")).unwrap().name.clone();
+    run(&mut s, "place_open_template", json!({ "tag": "-P90", "page": page, "x": 400.0, "y": 280.0 })).unwrap();
+    assert!(find(&mut s, "-P90").is_none(), "placed");
+    // Issue #1848: a device whose part has no function templates is found too, and a part can be chosen for it.
+    run(&mut s, "create_devices", json!({ "tag": "-Q95" })).unwrap();
+    assert!(find(&mut s, "-Q95").is_some());
+    run(&mut s, "select_part", json!({ "tag": "-Q95", "part": "GEN.LMP-GN-24" })).unwrap();
+    assert_eq!(find(&mut s, "-Q95").unwrap()["parts"][0]["number"], "GEN.LMP-GN-24");
+    run(&mut s, "delete_device", json!({ "tag": "-Q95" })).unwrap();
+    assert!(find(&mut s, "-Q95").is_none());
+    // Without a tag: the letters of the part's symbol, in the structure given.
+    let made = run(&mut s, "create_devices", json!({ "part": "GEN.LMP-GN-24", "structure": "=B7" })).unwrap();
+    assert_eq!(made["created"], json!(["=B7-P1"]));
+    for args in [json!({ "tag": "-P91" }), json!({ "tag": "-K90", "structure": "=B7" }), json!({ "tag": "-K90", "part": "NO.SUCH" }), json!({ "tag": "-K90", "count": 0 })] {
+        assert!(run(&mut s, "create_devices", args.clone()).is_err(), "{args}");
+    }
 }
 
 #[test]

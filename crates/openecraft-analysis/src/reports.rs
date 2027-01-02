@@ -25,7 +25,9 @@ mod diagrams;
 mod device_list;
 pub(crate) mod electrical_reports;
 mod fluid_reports;
+mod inventory;
 mod kept;
+mod overviews;
 mod structure_overview;
 mod terminals;
 mod totals;
@@ -103,7 +105,19 @@ pub(crate) fn step_table(prj: &Project, an: &Analysis, kind: ReportKind) -> Tabl
         ReportKind::BoardOverview => electrical_reports::board_overview(prj, netlist, conns),
         ReportKind::CopperBars => copper_bars(prj),
         ReportKind::KnxDevices => knx_devices(prj),
+        ReportKind::DevicePartsList => inventory::parts_list(prj, idx, an, &an.ends),
+        ReportKind::PartCompanies => inventory::companies(prj, idx, an, &an.ends),
+        ReportKind::PlugOverview => inventory::plug_overview(prj, netlist, open),
+        ReportKind::SymbolOverview => inventory::symbol_overview(prj),
+        ReportKind::FormsOverview => inventory::forms_overview(prj),
+        ReportKind::FrameOverview => inventory::frame_overview(prj),
+        ReportKind::OptionsOverview => inventory::options_overview(prj),
         ReportKind::ConnectionTracking => connection_tracking(prj, netlist, conns),
+        ReportKind::AssemblyOverview => overviews::assembly_overview(prj, idx, an, &an.ends),
+        ReportKind::PlcCardOverview => overviews::plc_card_overview(prj, idx),
+        ReportKind::TitlePage => overviews::title_page(prj),
+        ReportKind::PlacedMacros => overviews::placed_macros(prj),
+        ReportKind::TerminalPoints => terminals::terminal_points(prj, netlist, open, conns),
         ReportKind::PlcAssignment
         | ReportKind::TubingList
         | ReportKind::PctLoops
@@ -187,7 +201,7 @@ pub fn builtin() -> Vec<Report> {
 /// [`openecraft_core::report_queries::Reader`]. A function gets a [`Reader::view`] of its areas, so a
 /// field it did not declare is empty and a test on the examples shows it.
 fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
-    use Area::{Connections, DuctFill, Ends, Field, Forms, Index, IndexRead, Info, Layout, Netlist, Open, OpenWires, Pages, PagesRead, Parts, Printing, Rest, Routing, Wiring};
+    use Area::{Connections, DuctFill, Ends, Field, Forms, Index, IndexRead, Info, Layout, Macros, Netlist, Open, OpenWires, Pages, PagesRead, Parts, Printing, Rest, Routing, Template, Wiring};
     let layout_and_parts = |f: fn(&Project) -> Table| -> Option<(Vec<Area>, Arc<ReadsFn>)> { Some((vec![Layout, Parts], Arc::new(move |rd: &Reader| Ok(f(&rd.view(&[Layout, Parts])))))) };
     let project: [Area; 2] = [Pages, Rest];
     match k {
@@ -196,6 +210,14 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
         ReportKind::KnxDevices => Some((vec![Pages, Rest, Parts], Arc::new(|rd: &Reader| Ok(knx_devices(&rd.view(&[Pages, Rest, Parts])))))),
         ReportKind::Lighting => layout_and_parts(openecraft_core::lighting::report::table),
         ReportKind::TerminalDiagram => Some((vec![PagesRead, Rest, Netlist, Open, Connections], Arc::new(|rd: &Reader| Ok(terminals::terminal_diagram_kept(rd))))),
+        // Its column "Location" counts the columns: a scope of its own, as for the connection list.
+        ReportKind::TerminalPoints => Some((
+            vec![Pages, Rest, Netlist, Open, Connections],
+            Arc::new(move |rd: &Reader| {
+                let prj = rd.view(&project);
+                Ok(openecraft_core::frame::with_column_offsets(&prj, || terminals::terminal_points(&prj, rd.netlist(), rd.open(), rd.connections())))
+            }),
+        )),
         ReportKind::CopperBars => layout_and_parts(copper_bars),
         ReportKind::CableSizing => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(cable_sizing(&rd.view(&project), rd.connections()))))),
         ReportKind::ElectroFluid => Some((vec![Pages, Rest, Index], Arc::new(move |rd: &Reader| Ok(fluid_reports::electro_fluid(&rd.view(&project), rd.index()))))),
@@ -219,12 +241,38 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
             vec![PagesRead, Rest, Layout, Parts, Forms, IndexRead, Connections, Ends, Wiring, Routing],
             Arc::new(move |rd: &Reader| Ok(bom(&rd.view(&[PagesRead, Rest, Layout, Parts, Forms]), rd.index(), rd, rd.ends()))),
         )),
+        ReportKind::DevicePartsList | ReportKind::PartCompanies => {
+            let table = if k == ReportKind::DevicePartsList { inventory::parts_list } else { inventory::companies };
+            Some((
+                vec![PagesRead, Rest, Layout, Parts, IndexRead, Connections, Ends, Wiring, Routing],
+                Arc::new(move |rd: &Reader| Ok(table(&rd.view(&[PagesRead, Rest, Layout, Parts]), rd.index(), rd, rd.ends()))),
+            ))
+        }
+        ReportKind::PlugOverview => Some((vec![Pages, Rest, Netlist, Open], Arc::new(move |rd: &Reader| Ok(inventory::plug_overview(&rd.view(&project), rd.netlist(), rd.open()))))),
+        ReportKind::SymbolOverview => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(inventory::symbol_overview(&rd.view(&project)))))),
+        ReportKind::FormsOverview => Some((vec![Pages, Rest, Forms], Arc::new(|rd: &Reader| Ok(inventory::forms_overview(&rd.view(&[Pages, Rest, Forms])))))),
+        ReportKind::FrameOverview => Some((vec![Pages, Rest, Forms], Arc::new(|rd: &Reader| Ok(inventory::frame_overview(&rd.view(&[Pages, Rest, Forms])))))),
+        ReportKind::OptionsOverview => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(inventory::options_overview(&rd.view(&project)))))),
         // The places of the steps count the columns: a scope of its own, as for the connection list.
         ReportKind::ConnectionTracking => Some((
             vec![Pages, Rest, Netlist, Connections],
             Arc::new(move |rd: &Reader| {
                 let prj = rd.view(&project);
                 Ok(openecraft_core::frame::with_column_offsets(&prj, || connection_tracking(&prj, rd.netlist(), rd.connections())))
+            }),
+        )),
+        ReportKind::AssemblyOverview => Some((
+            vec![Pages, Rest, Layout, Parts, Index, Connections, Ends, Wiring, Routing],
+            Arc::new(move |rd: &Reader| Ok(overviews::assembly_overview(&rd.view(&[Pages, Rest, Layout, Parts]), rd.index(), rd, rd.ends()))),
+        )),
+        ReportKind::TitlePage => Some((vec![Pages, Rest, Info, Template], Arc::new(|rd: &Reader| Ok(overviews::title_page(&rd.view(&[Pages, Rest, Info, Template])))))),
+        ReportKind::PlacedMacros => Some((vec![Pages, Rest, Macros], Arc::new(|rd: &Reader| Ok(overviews::placed_macros(&rd.view(&[Pages, Rest, Macros])))))),
+        // The references to the cards count the columns: a scope of its own, as for the connection list.
+        ReportKind::PlcCardOverview => Some((
+            vec![Pages, Rest, Parts, Index],
+            Arc::new(|rd: &Reader| {
+                let prj = rd.view(&[Pages, Rest, Parts]);
+                Ok(openecraft_core::frame::with_column_offsets(&prj, || overviews::plc_card_overview(&prj, rd.index())))
             }),
         )),
         ReportKind::CableOverview => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(cable_overview(&rd.view(&project), rd.connections()))))),
@@ -309,10 +357,21 @@ pub fn keywords(k: ReportKind) -> &'static [&'static str] {
         K::SafetyFunctions => &["ISO 13849-1", "DIN EN ISO 13849-1", "Performance level", "SIL"],
         K::Verification => &["IEC 60204-1", "IEC 61439-1", "UL 508A", "NFPA 79", "ISO 13849-1"],
         K::BillOfMaterials => &["BOM", "Parts list"],
+        K::DevicePartsList => &["Parts list", "Device-wise", "Artikelstückliste", "Nomenclature"],
+        K::PartCompanies => &["Vendors", "Addresses", "Herstellerliste", "Lieferantenliste"],
+        K::SymbolOverview => &["Legend", "Symbolübersicht"],
+        K::FormsOverview => &["Title blocks", "Formulardokumentation"],
+        K::FrameOverview => &["Sheet format", "Normblattdokumentation"],
+        K::OptionsOverview => &["Variants", "Projektoptionen"],
+        K::TerminalPoints => &["Connection points", "Connection point-specific", "Anschlussbezogen", "Clamps"],
         K::ConnectionTracking => &["Signal path", "Trace", "Wire path", "Verbindungsverfolgung"],
         K::KnxDevices => &["KNX", "ETS", "Physical address", "Bus load", "Line coupler", "Physikalische Adresse", "Busspannungsversorgung"],
         K::DrillingPattern => &["Drilling plan", "Hole pattern", "Bohrbild", "NC"],
         K::CutoutLegend => &["Cut-out legend", "Openings", "Drilling view", "Ausbruchlegende", "Durchbrüche"],
+        K::AssemblyOverview => &["Modules", "Components", "Baugruppenübersicht"],
+        K::PlacedMacros => &["Placeholder objects", "Value sets", "Macro boxes", "Platzhalterobjekte"],
+        K::TitlePage => &["Cover sheet", "Project properties", "Project data", "Titelblatt", "Deckblatt"],
+        K::PlcCardOverview => &["Modules", "Rack", "I/O cards", "SPS-Kartenübersicht"],
         K::StructureOverview => &["IEC 81346", "IEC 61355", "Legend", "Strukturkennzeichenübersicht"],
         K::CableTotals => &["Cable drums", "Kabeltrommel"],
         K::DuctsRailsTotals => &["Wiring duct", "Mounting rail", "Cut list", "Kabelkanal", "Tragschiene"],
@@ -778,28 +837,46 @@ pub(crate) fn bom_groups_of(prj: &Project, bill: Vec<openecraft_core::bill::Bill
     }
     // The quantity of each line beyond the devices': its assembly is expanded below.
     let mut loose: BTreeMap<String, f32> = BTreeMap::new();
-    let mut add = |part: &str, qty: f32, used: &mut dyn Iterator<Item = String>| {
-        let g = groups.entry(part.to_string()).or_default();
-        g.qty += qty;
+    for Loose { part, quantity, open, used } in loose_material(prj, idx, an, ends) {
+        let g = groups.entry(part.clone()).or_default();
+        g.qty += quantity;
+        g.open |= open;
         g.used.extend(used);
-        *loose.entry(part.to_string()).or_default() += qty;
-    };
+        *loose.entry(part).or_default() += quantity;
+    }
+    for (part, qty) in loose {
+        if let Some(g) = groups.get_mut(&part) {
+            add_components(&mut g.components, openecraft_core::parts::assembly_components(prj, &part, qty));
+        }
+    }
+    groups
+}
+
+/// Material of the bill of materials that is no part of a device.
+struct Loose {
+    part: String,
+    quantity: f32,
+    /// More than `quantity` is needed: a length is not known.
+    open: bool,
+    /// Where it is used.
+    used: Vec<String>,
+}
+
+/// The material of the bill of materials that is no part of a device. Metered cable without a length has the quantity 0.
+fn loose_material(prj: &Project, idx: &Index, an: &dyn openecraft_core::harness::Wired, ends: &openecraft_core::production::Ends) -> Vec<Loose> {
+    let mut out: Vec<Loose> = Vec::new();
     // Harnesses per piece, by their material or both, as the project says.
     let mut taken = openecraft_core::production::Taken::default();
-    let mut open: BTreeSet<String> = BTreeSet::new();
     for h in &prj.harnesses {
         let (part, material) = openecraft_core::harness::material::billed(prj, h);
         if part {
-            add(&h.part, 1.0, &mut std::iter::once(h.tag.clone()));
+            out.push(Loose { part: h.part.clone(), quantity: 1.0, open: false, used: vec![h.tag.clone()] });
         }
         // Its wires are noted also where only the part counts: their ferrules come with it.
-        for l in openecraft_core::harness::material::lines(prj, an, ends, h, &mut taken).into_iter().filter(|_| material) {
-            add(&l.part, l.quantity, &mut std::iter::once(h.tag.clone()));
-            if l.unknown {
-                open.insert(l.part);
-            }
-        }
+        let lines = openecraft_core::harness::material::lines(prj, an, ends, h, &mut taken);
+        out.extend(lines.into_iter().filter(|_| material).map(|l| Loose { part: l.part, quantity: l.quantity, open: l.unknown, used: vec![h.tag.clone()] }));
     }
+    let mut add = |part: &str, quantity: f32, used: &mut dyn Iterator<Item = String>| out.push(Loose { part: part.to_string(), quantity, open: false, used: used.collect() });
     // Metered cable without a length must not become one metre of material.
     for c in prj.cables.iter().filter(|c| !c.part.is_empty()) {
         let metered = openecraft_core::parts::find_part(prj, None, &c.part).is_some_and(|p| p.quantity_unit == "m");
@@ -822,17 +899,7 @@ pub(crate) fn bom_groups_of(prj: &Project, bill: Vec<openecraft_core::bill::Bill
     for (part, n) in openecraft_core::marking::material_counts(prj, idx, an.connections()) {
         add(&part, n as f32, &mut std::iter::once("marking".to_string()));
     }
-    for (part, qty) in loose {
-        if let Some(g) = groups.get_mut(&part) {
-            add_components(&mut g.components, openecraft_core::parts::assembly_components(prj, &part, qty));
-        }
-    }
-    for part in open {
-        if let Some(g) = groups.get_mut(&part) {
-            g.open = true;
-        }
-    }
-    groups
+    out
 }
 
 /// The parts of metered cables without a length: how much of them is needed is not known.
