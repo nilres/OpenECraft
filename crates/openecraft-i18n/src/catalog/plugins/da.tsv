@@ -1076,7 +1076,6 @@ Nodes to pass in this order, comma separated	Knuder, der skal passeres i denne r
 Nominal size, e.g. 8 mm or DN25	Nominel størrelse, f.eks. 8 mm eller DN25
 None of the items is an interruption point	Ingen af elementerne er et afbrydelsespunkt
 Not a colour (#RRGGBB): {}	Ikke en farve (#RRGGBB): {}
-Not a cross-section: {} (e.g. 1.5 mm²)	Ikke et tværsnit: {} (f.eks. 1.5 mm²)
 Not a name of a standard: {} (letters, digits, _ - . only)	Ikke et navn på en standard: {} (kun bogstaver, cifre, _ - .)
 Not a valid safety function: {}	Ikke en gyldig sikkerhedsfunktion: {}
 Note, e.g. what the problem is	Bemærkning, f.eks. hvad problemet er

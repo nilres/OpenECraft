@@ -593,6 +593,7 @@ Nominal size	Номінальний розмір
 None	Немає
 Not OK	Не OK
 Not a check scheme: {}	Не є схемою перевірки: {}
+Not a cross-section: {} (e.g. 1.5 mm²)	Не є перерізом: {} (напр. 1.5 mm²)
 Not a language code: {}	Не код мови: {}
 Not a macro file: {}	Не файл макросів: {}
 Not a settings file: {}	Не файл налаштувань: {}

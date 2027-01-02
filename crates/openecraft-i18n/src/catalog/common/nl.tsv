@@ -593,6 +593,7 @@ Nominal size	Nominale diameter
 None	Geen
 Not OK	Niet OK
 Not a check scheme: {}	Geen controleschema: {}
+Not a cross-section: {} (e.g. 1.5 mm²)	Geen doorsnede: {} (bijv. 1.5 mm²)
 Not a language code: {}	Geen taalcode: {}
 Not a macro file: {}	Geen macrobestand: {}
 Not a settings file: {}	Geen instellingenbestand: {}

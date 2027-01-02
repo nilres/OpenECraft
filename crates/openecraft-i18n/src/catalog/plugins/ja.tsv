@@ -1060,7 +1060,6 @@ Nodes to pass in this order, comma separated	この順序で通過するノー�
 Nominal size, e.g. 8 mm or DN25	呼び径 (例: 8 mm または DN25)
 None of the items is an interruption point	中断ポイントである要素がありません
 Not a colour (#RRGGBB): {}	色ではありません（#RRGGBB）: {}
-Not a cross-section: {} (e.g. 1.5 mm²)	断面積ではありません: {} (例: 1.5 mm²)
 Not a name of a standard: {} (letters, digits, _ - . only)	規格の名前ではありません: {} (英字、数字、_ - . のみ)
 Not a valid safety function: {}	有効な安全機能ではありません: {}
 Note, e.g. what the problem is	注記 (例: 問題の内容)

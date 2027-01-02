@@ -1076,7 +1076,6 @@ Nodes to pass in this order, comma separated	Te passeren knooppunten in deze vol
 Nominal size, e.g. 8 mm or DN25	Nominale diameter, bijv. 8 mm of DN25
 None of the items is an interruption point	Geen van de elementen is een onderbrekingspunt
 Not a colour (#RRGGBB): {}	Geen kleur (#RRGGBB): {}
-Not a cross-section: {} (e.g. 1.5 mm²)	Geen doorsnede: {} (bijv. 1.5 mm²)
 Not a name of a standard: {} (letters, digits, _ - . only)	Geen naam van een norm: {} (alleen letters, cijfers, _ - .)
 Not a valid safety function: {}	Geen geldige veiligheidsfunctie: {}
 Note, e.g. what the problem is	Notitie, bijv. wat het probleem is

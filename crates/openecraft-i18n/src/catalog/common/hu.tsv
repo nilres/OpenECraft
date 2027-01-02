@@ -596,6 +596,7 @@ Nominal size	Névleges méret
 None	Nincs
 Not OK	Nem OK
 Not a check scheme: {}	Nem ellenőrzési séma: {}
+Not a cross-section: {} (e.g. 1.5 mm²)	Nem keresztmetszet: {} (pl. 1.5 mm²)
 Not a language code: {}	Nem nyelvkód: {}
 Not a macro file: {}	Nem makrófájl: {}
 Not a settings file: {}	Nem beállításfájl: {}

@@ -586,6 +586,7 @@ Nominal size	呼び径
 None	なし
 Not OK	NG
 Not a check scheme: {}	チェックスキームではありません: {}
+Not a cross-section: {} (e.g. 1.5 mm²)	断面積ではありません: {} (例: 1.5 mm²)
 Not a language code: {}	言語コードではありません: {}
 Not a macro file: {}	マクロファイルではありません: {}
 Not a settings file: {}	設定ファイルではありません: {}

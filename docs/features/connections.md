@@ -123,6 +123,10 @@ Where the part of the connection point states a stripping length, a bare end tak
 The wire properties name the level the default comes from. The project default reaches the connections of a defined potential only where the
 project passes its defaults on. `set_connection_class`, `set_potential` and `set_wire_defaults` take `termination` and `stripping_length`.
 
+The arrow beside a **cross-section** field offers the sizes to choose from: the usual metric, AWG and kcmil ones, or the list of the project
+(*Cross-sections of the project* in the Potentials pane, `set_cross_sections`). Any other size can still be typed. The hint of the field shows the
+size in the other measure: `14 AWG` is about 2.08 mm², 2.5 mm² about `14 AWG`. `list_cross_sections` gives the list with both.
+
 ## Connection classes
 
 **Connection classes** (*Connections › Connection classes*) give wires that are

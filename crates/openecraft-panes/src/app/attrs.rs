@@ -3,7 +3,7 @@
 //! (`symbol_editor::attrs`, `drawing_ui::attrs`).
 
 use super::drawing_ui::{anchor_title, arrow_title, dim_title, junction_preview, line_type_title, paint_button, side_title, valign_title};
-use super::potentials_ui::{class_values, color_field};
+use super::potentials_ui::{class_values, color_field, size_hint, size_menu};
 use super::symbol_editor::{field_kind_edit, picture_source_edit, point_edit};
 use openecraft_core::fluid::PortKind;
 use openecraft_core::geom::P;
@@ -808,12 +808,13 @@ fn wire_value(ui: &mut egui::Ui, attr: &mut Attr, varies: bool, env: &Env<'_>) -
         Attr::CrossSection(section) => {
             let Some(page) = &env.page else { return false };
             let hint = automatic(&page.auto.cross_section, &page.auto.cross_section_source, tr("e.g. 1.5 mm²"), varies);
-            let field = typed(ui, section, varies, &hint, 120.0);
-            let chosen = field.changed();
-            if section.is_empty() {
-                field.on_hover_text(hint);
-            }
-            chosen
+            ui.horizontal(|ui| {
+                let field = typed(ui, section, varies, &hint, 120.0);
+                let chosen = field.changed();
+                size_hint(field, section, &hint);
+                size_menu(ui, page.prj, section) || chosen
+            })
+            .inner
         }
         Attr::WireType(wire_type) => {
             let Some(page) = &env.page else { return false };

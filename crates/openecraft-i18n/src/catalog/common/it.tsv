@@ -593,6 +593,7 @@ Nominal size	Diametro nominale
 None	Nessuno
 Not OK	Non OK
 Not a check scheme: {}	Non è uno schema di verifica: {}
+Not a cross-section: {} (e.g. 1.5 mm²)	Non è una sezione: {} (ad es. 1.5 mm²)
 Not a language code: {}	Non è un codice lingua: {}
 Not a macro file: {}	Non è un file di macro: {}
 Not a settings file: {}	Non è un file di impostazioni: {}

@@ -1060,7 +1060,6 @@ Nodes to pass in this order, comma separated	이 순서로 통과할 노드(쉼�
 Nominal size, e.g. 8 mm or DN25	호칭경(예: 8 mm 또는 DN25)
 None of the items is an interruption point	중단점인 요소가 없습니다
 Not a colour (#RRGGBB): {}	색이 아님(#RRGGBB): {}
-Not a cross-section: {} (e.g. 1.5 mm²)	단면적이 아닙니다: {}(예: 1.5 mm²)
 Not a name of a standard: {} (letters, digits, _ - . only)	표준 이름이 아닙니다: {} (문자, 숫자, _ - .만)
 Not a valid safety function: {}	유효한 안전 기능이 아님: {}
 Note, e.g. what the problem is	메모(예: 문제 내용)

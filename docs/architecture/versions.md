@@ -180,6 +180,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The layer of each type of potential (`WireDefaults::type_layers`, F06.12).
 - Potential definition points, a symbol of the built-in library 0.1.8 does not have (`pot_def`, F06.12); 0.1.8 keeps them, does not draw them and reports an unknown symbol.
 - The stripping length set by hand at a wire end (`WireTermination::strip`, F06.6).
+- The cross-sections the project offers (`WireDefaults::cross_sections`, F06.4).
 
 **Cables and routes**
 

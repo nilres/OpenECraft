@@ -108,6 +108,18 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_color_code,
     },
     CtxSpec {
+        name: "list_cross_sections",
+        help: tr_const!("Lists the cross-sections to choose from at wires, potentials and definition points, each with its size in the other measure (mm² of an AWG size, the nearest AWG size of a metric one)"),
+        params: &[],
+        run: |c, _| Ok(cross_sections(c.project())),
+    },
+    CtxSpec {
+        name: "set_cross_sections",
+        help: tr_const!("Sets the cross-sections of the project to choose from; other ones can still be typed"),
+        params: &[param("sizes", Kind::List, tr_const!("Sizes in their order, e.g. [\"0.75 mm²\", \"1.5 mm²\", \"14 AWG\"] (empty: the usual ones)"))],
+        run: set_cross_sections,
+    },
+    CtxSpec {
         name: "delete_wire_color_code",
         help: tr_const!("Deletes a wire colour code of the project that no wire or potential uses"),
         params: &[param("code", Kind::Str, tr_const!("Colour code"))],
@@ -189,6 +201,20 @@ pub(super) const KINDS: [(&str, PotentialKind); 7] = [
 /// The type of potential of the name `k`.
 pub(super) fn kind_of(k: &str) -> Result<PotentialKind, String> {
     KINDS.iter().find(|x| x.0 == k.trim().to_ascii_lowercase()).map(|x| x.1).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown potential kind: {}", k)))
+}
+
+fn cross_sections(prj: &Project) -> Value {
+    use openecraft_core::conductors::{in_other_unit, sizes_of, Size};
+    let row = |s: &String| json!({ "size": s, "mm2": Size::parse(s).map(|s| (s.mm2() * 1000.0).round() / 1000.0), "other_unit": in_other_unit(s) });
+    json!({ "own_list": !prj.wire_defaults.cross_sections.is_empty(), "cross_sections": sizes_of(prj).iter().map(row).collect::<Vec<_>>() })
+}
+
+fn set_cross_sections(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let sizes: Vec<String> = a.value("sizes").and_then(Value::as_array).into_iter().flatten().map(|v| v.as_str().map_or_else(|| v.to_string(), str::to_string)).collect();
+        openecraft_core::conductors::set_sizes(prj, &sizes)?;
+        Ok(cross_sections(prj))
+    })
 }
 
 fn type_layers(prj: &Project) -> Value {

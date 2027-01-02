@@ -1060,7 +1060,6 @@ Nodes to pass in this order, comma separated	按此顺序经过的节点，以�
 Nominal size, e.g. 8 mm or DN25	公称尺寸，例如 8 mm 或 DN25
 None of the items is an interruption point	没有一个元素是中断点
 Not a colour (#RRGGBB): {}	不是颜色（#RRGGBB）：{}
-Not a cross-section: {} (e.g. 1.5 mm²)	不是截面积：{}（例如 1.5 mm²）
 Not a name of a standard: {} (letters, digits, _ - . only)	不是标准名称：{}（仅限字母、数字、_ - .）
 Not a valid safety function: {}	不是有效的安全功能：{}
 Note, e.g. what the problem is	注释，例如问题是什么

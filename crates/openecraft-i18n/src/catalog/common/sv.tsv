@@ -593,6 +593,7 @@ Nominal size	Nominell storlek
 None	Inga
 Not OK	Inte OK
 Not a check scheme: {}	Inte ett kontrollschema: {}
+Not a cross-section: {} (e.g. 1.5 mm²)	Inget tvärsnitt: {} (t.ex. 1.5 mm²)
 Not a language code: {}	Inte en språkkod: {}
 Not a macro file: {}	Inte en makrofil: {}
 Not a settings file: {}	Ingen inställningsfil: {}

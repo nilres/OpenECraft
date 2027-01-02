@@ -129,6 +129,10 @@ disposición (*Extremos de hilo con punteras*). Donde el artículo del punto de 
 de un potencial definido donde el proyecto transmite sus valores predeterminados. `set_connection_class`, `set_potential` y `set_wire_defaults` toman
 `termination` y `stripping_length`.
 
+La flecha junto a un campo de **sección** ofrece los tamaños para elegir: los métricos, AWG y kcmil habituales, o la lista del proyecto (*Secciones
+del proyecto* en el panel Potenciales, `set_cross_sections`). Aún se puede escribir cualquier otro tamaño. La ayuda del campo muestra el tamaño en
+la otra medida: `14 AWG` son unos 2.08 mm², 2.5 mm² unos `14 AWG`. `list_cross_sections` da la lista con ambos.
+
 ## Clases de conexión
 
 Las **clases de conexión** (*Conexiones › Clases de conexión*) dan a los cables que

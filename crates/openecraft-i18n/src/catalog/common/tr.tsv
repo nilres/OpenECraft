@@ -594,6 +594,7 @@ Nominal size	Nominal çap
 None	Yok
 Not OK	Tamam değil
 Not a check scheme: {}	Kontrol şeması değil: {}
+Not a cross-section: {} (e.g. 1.5 mm²)	Kesit değil: {} (ör. 1.5 mm²)
 Not a language code: {}	Dil kodu değil: {}
 Not a macro file: {}	Makro dosyası değil: {}
 Not a settings file: {}	Ayar dosyası değil: {}

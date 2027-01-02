@@ -1077,7 +1077,6 @@ Nodes to pass in this order, comma separated	Węzły do przejścia w tej kolejno
 Nominal size, e.g. 8 mm or DN25	Średnica nominalna, np. 8 mm lub DN25
 None of the items is an interruption point	Żaden z elementów nie jest punktem przerwania
 Not a colour (#RRGGBB): {}	To nie jest kolor (#RRGGBB): {}
-Not a cross-section: {} (e.g. 1.5 mm²)	To nie jest przekrój: {} (np. 1.5 mm²)
 Not a name of a standard: {} (letters, digits, _ - . only)	To nie jest nazwa normy: {} (tylko litery, cyfry, _ - .)
 Not a valid safety function: {}	To nie jest prawidłowa funkcja bezpieczeństwa: {}
 Note, e.g. what the problem is	Notatka, np. na czym polega problem
