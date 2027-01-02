@@ -13,6 +13,7 @@ use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_core::model::Project;
 use openecraft_core::engine::Object;
 use openecraft_core::graphics::{self, DefaultLayers};
+use openecraft_core::index::{Index, Loc};
 use openecraft_core::model::*;
 use openecraft_core::symbols::Anchor;
 use openecraft_core::render::{self, Draw, Ink};
@@ -622,6 +623,8 @@ fn rung_rows(ui: &mut egui::Ui, r: &mut frame::Rungs) {
 pub enum DeviceAction {
     Select,
     Place,
+    /// Its open functions, one click each.
+    PlaceAll,
     StopPlacing,
     Rename,
     SelectPart,
@@ -651,6 +654,9 @@ pub fn device_menu(ui: &mut egui::Ui, placing: bool, placed: bool, keeps: &MenuK
     };
     if item(ui, place, keeps.place).on_hover_text(hint).clicked() {
         a = Some(DeviceAction::Place);
+    }
+    if item(ui, tr("Place all open functions in sequence"), keeps.place).on_hover_text(tr("Each click into the page places the next one; Esc ends it")).clicked() {
+        a = Some(DeviceAction::PlaceAll);
     }
     if placing && ui.button(tr("Stop placing for this device")).clicked() {
         a = Some(DeviceAction::StopPlacing);
@@ -1612,6 +1618,7 @@ impl PropertiesState<'_> {
         let effective = structure::region_scope(pg, r).structure();
         let defs: Vec<(String, String, bool)> = properties::all_defs(prj)
             .filter(|d| d.inherit_from_region && properties::inherits_from_regions(d) && d.indices == 0)
+            .filter(|d| !d.deprecated || r.values.contains_key(&d.key))
             .map(|d| (d.key.clone(), d.title(), d.locked()))
             .collect();
         let before = r.clone();
@@ -1831,6 +1838,11 @@ impl PropertiesState<'_> {
                 });
                 ui.end_row();
             }
+            ui.label(tr("Core pair"));
+            let r = ui.add(egui::TextEdit::singleline(&mut cd.pair).hint_text(tr("any")).desired_width(90.0));
+            r.on_hover_text(tr("Pair index of the cable cores the connection may be on: Reassign cores keeps to it, and the check reports a core of another pair"));
+            cd.pair.retain(|c| !c.is_whitespace() && c != '-');
+            ui.end_row();
             ui.label(tr("Part"));
             let data = on_wire.map(|w| wire_data(ui, self.session, w)).unwrap_or_default();
             ui.add(egui::TextEdit::singleline(&mut cd.part).hint_text(potentials::WireProps::hint(&data.part, &data.part_source))).on_hover_text(tr("Part number of the wire"));
@@ -1954,6 +1966,63 @@ impl PropertiesState<'_> {
             steps.push(Step::InterruptionAlong(pi, rows, turned));
         }
         self.drawing_steps(steps);
+    }
+
+    /// The interruption points with the name of `id` in their order, each to show, and moved up and
+    /// down where the order decides what refers to what.
+    pub fn interruption_order(&mut self, ui: &mut egui::Ui, idx: &Index, pi: usize, id: u64) {
+        let prj = &self.session.prj;
+        let Some(s) = prj.pages[pi].symbols.iter().find(|s| s.id == id && !s.label.is_empty()) else { return };
+        let key = s.interruption_key();
+        let all = idx.interruption_points(prj, &key);
+        let keyed = |l: &Loc| prj.pages[l.page].symbols.iter().any(|s| s.id == l.sym_id && !s.sort_key.is_empty());
+        let sorted = all.iter().any(keyed);
+        // In a star of its own source the order is that of the references listed at the source.
+        let decides = prj.xref.interruptions != InterruptionMode::All || idx.star_sources.contains_key(&key);
+        // A new order can write to every point of the name.
+        let kept = all.iter().find_map(|l| {
+            let page = &prj.pages[l.page];
+            if page.locked {
+                return Some(tr("Released page – read only").to_string());
+            }
+            super::remote_ui::page_holder(prj, self.limits.shared, l.page).map(|user| tr_fmt!("Locked by {} – read only", user)).or_else(|| super::remote_ui::kept(&self.limits.sections, |r| r.page(page.id)).map(Into::into))
+        });
+        let can = self.plugins.command("sort_interruption_points").is_some() && kept.is_none();
+        let kept = kept.unwrap_or_default();
+        let (mut jump, mut order) = (None, None);
+        ui.collapsing(tr_fmt!("Points with this name: {}", all.len()), |ui| {
+            for (i, l) in all.iter().enumerate() {
+                ui.horizontal(|ui| {
+                    if ui.selectable_label(l.sym_id == id, l.reference(prj)).on_hover_text(tr("Show")).clicked() {
+                        jump = Some((l.page, l.sym_id));
+                    }
+                    if idx.star_sources.get(&key).is_some_and(|v| v.iter().any(|x| x.sym_id == l.sym_id)) {
+                        ui.weak(tr("Star source"));
+                    }
+                    if !decides {
+                        return;
+                    }
+                    for (icon, tip, to) in [(Icon::ChevronUp, tr("Move up"), i.checked_sub(1)), (Icon::ChevronDown, tr("Move down"), (i + 1 < all.len()).then_some(i + 1))] {
+                        if ui.add_enabled_ui(can && to.is_some(), |ui| icons::button(ui, icon, tip).on_disabled_hover_text(&kept)).inner.clicked() {
+                            let mut ids: Vec<u64> = all.iter().map(|l| l.sym_id).collect();
+                            ids.swap(i, to.unwrap_or(i));
+                            order = Some((ids, false));
+                        }
+                    }
+                });
+            }
+            if !decides {
+                ui.weak(tr("Each point refers to all others; pairs, a star or a chain in Connections › Cross references… follow this order."));
+            } else if sorted && ui.add_enabled(can, egui::Button::new(tr("Schematic order"))).on_disabled_hover_text(&kept).clicked() {
+                order = Some((vec![id], true));
+            }
+        });
+        if jump.is_some() {
+            self.asked.jump = jump;
+        }
+        if let Some((ids, schematic)) = order {
+            self.drawing_steps(vec![Step::InterruptionOrder(ids, schematic)]);
+        }
     }
 
     /// Tag position, placed properties and placement scheme of a symbol.
@@ -2158,6 +2227,31 @@ fn default_button(ui: &mut egui::Ui, plugins: &openecraft_api::Plugins, s: &Symb
         command_hint(button, can).clicked()
     })
     .inner
+}
+
+/// A menu of the names of the interruption points, those without a counterpart first; the one
+/// clicked.
+pub fn interruption_names(ui: &mut egui::Ui, prj: &Project, idx: &Index) -> Option<String> {
+    let mut names: Vec<(bool, String)> = Vec::new();
+    for locs in idx.interruptions.values() {
+        let label = prj.pages[locs[0].page].symbols.iter().find(|s| s.id == locs[0].sym_id).map(|s| s.label.clone()).unwrap_or_default();
+        if !label.is_empty() {
+            names.push((locs.len() > 1, label));
+        }
+    }
+    names.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| natural_cmp(&a.1, &b.1)));
+    names.dedup();
+    let mut chosen = None;
+    egui::ScrollArea::vertical().max_height(320.0).show(ui, |ui| {
+        for (paired, name) in names {
+            let text = if paired { name.clone() } else { tr_fmt!("{} (no counterpart)", name) };
+            if ui.button(text).clicked() {
+                chosen = Some(name);
+                ui.close();
+            }
+        }
+    });
+    chosen
 }
 
 /// The two connection points a pre-planned definition point connects, by their designations;

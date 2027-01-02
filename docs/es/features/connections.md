@@ -32,6 +32,9 @@ en otros colores, valores manuales que difieren de la definición y potenciales 
 definición. *Ver › Colores de los hilos* (se guarda con el proyecto) dibuja los hilos en
 su color en el esquema y en la exportación PDF / SVG; los hilos bicolores como GNYE se
 dibujan discontinuos en su segundo color.
+Los conductores de los cables se dibujan en el color del conductor. *Color de los conductores de los cables* en *Conexiones ›
+Cruces de cables…* (`set_wire_colors --cores potential`) los dibuja en el color de su potencial; un color puesto en el
+propio hilo prevalece, y los informes mantienen el color del conductor.
 Los *códigos de color del proyecto* (en la misma ventana, o `set_wire_color_code`)
 completan los de IEC 60757, cada uno con su nombre y el color con el que se dibuja, por
 ejemplo `LBU` azul claro para el neutro y `DBU` azul oscuro para los circuitos de mando
@@ -143,6 +146,10 @@ cables y
 diagrama de cables, cables en la lista de materiales por longitud, comprobaciones de
 cables desconocidos y de conductores usados dos veces o que no están en el cable.
 
+El campo de filtro del navegador de cables conserva los cables cuyo identificador, tipo, artículo o
+descripción contiene el texto. *Elegir vista* en el menú del panel (`⋯`) ofrece *Cables por estructura*,
+*Cables por tipo* y *Cables por artículo*; `run_view` muestra las mismas vistas, con el texto como entrada `text`.
+
 En un cable con artículo, el navegador de cables compara los conductores con los que indica el artículo: un conductor
 marcado *no está en el artículo* no existe en el artículo, y una línea debajo de los conductores nombra los del artículo
 que le faltan al cable. Si el artículo es desconocido o no indica conductores, la línea dice que no se ha verificado nada.
@@ -157,9 +164,14 @@ que el cable no tiene pantalla y de un conductor cruzado que la pantalla no cubr
 añade el conductor.
 Los conductores de un cable se introducen como designaciones separadas por espacios (`BN BK GY GNYE`) o en
 notación abreviada: `4x1.5` da los conductores 1 a 4 de 1,5 mm², `4G1.5` tres conductores y el conductor de
-protección GNYE, `2x2x0.5` dos pares, `3x14 AWG` un tamaño en AWG y `4G` solo los conductores. Los hilos
+protección GNYE, `2x2x0.5` dos pares trenzados, `3x14 AWG` un tamaño en AWG y `4G` solo los conductores. Los hilos
 siguen en los conductores de su lugar. Intro o salir del campo toma los conductores; una notación que no da
 un cable (`3x120+70`, `0x1.5`) se rechaza con el motivo. `add_cable` y `set_cable` toman lo mismo en `cores`.
+
+**Pares de conductores** en el menú contextual de un cable del navegador de cables dice qué conductores están trenzados entre sí: por pares o en cuadretes en estrella, en el
+orden de los conductores, sin el conductor de protección. Escribir los conductores como `2x2x0.5` también lo hace, igual que un
+artículo de cable cuyos datos los nombran (`Core pairs: 1 1 2 2`). La propiedad *Pares de conductores* del cable admite cualquier otra
+división. Cada conductor muestra su par en el navegador, y la comprobación `cable_cores` notifica un par de un solo conductor.
 
 *Longitud adicional de los cables de campo* en las propiedades de un aparato se suma a cada cable de campo que termina en él, una vez por
 extremo, p. ej. para el recorrido dentro de una máquina desde el último nodo hasta el motor. Se añade a la reserva y a la longitud dentro del armario
@@ -186,6 +198,17 @@ signo de interrogación en su identificador (`-W?`). Cada cable conserva sus let
 *Conservar las letras identificativas de cada cable* esté activado. Los cables de las páginas liberadas conservan
 el suyo y se nombran.
 
+**Elegir artículos de cable…** en *Conexiones › Cables* da a los cables generados (o a todos) un
+artículo: el primero de la lista de preselección con conductores suficientes para las conexiones y los
+conductores de reserva. Un conductor de protección necesita un conductor verde-amarillo, y ningún otro
+se pone en él. Un artículo nunca es más fino que el cable previsto ni para una tensión menor que la de
+sus potenciales; de varias tensiones se toma la más baja que basta. Lo que no se puede comparar por
+falta de datos aparece como *No verificado*. La lista, los conductores de reserva y la tensión de cada
+entrada pertenecen al proyecto; sin lista, todo cable es candidato. *Elegir el artículo solo a mano*
+en el navegador de cables excluye un cable de la selección. *Generar cables…* puede numerar los
+cables y elegir sus artículos en el mismo paso. Los cables de páginas liberadas conservan su artículo y se
+nombran.
+
 **Reasignar conductores** en el menú contextual de un cable del navegador de cables pone sus
 conexiones en conductores que sirven: un conductor de protección en un conductor de protección, una
 pantalla en una pantalla, y una conexión cuyo hilo o potencial indica una sección, o cuyo hilo indica
@@ -193,6 +216,10 @@ un color, solo en un conductor que también lo indica. Un conductor sin sección
 conexión que pide una. Las conexiones que sirven se quedan; *Reasignar todos los conductores* las
 toma de nuevo en el orden del dibujo. Lo que no encaja en ninguno queda donde está y se indica. Los
 conductores de reserva quedan libres.
+
+*Par de conductores* en las propiedades de un punto de definición de conexión (`pair` de sus comandos) indica el par al que pertenece su conexión:
+Reasignar conductores solo la pone en un conductor de ese par, y `cable_cores` notifica un conductor de otro par. `2`, `2.1` y `2.2` son un solo par: la
+parte tras el punto cuenta sus conductores. Si el campo queda vacío, sirve cualquier conductor.
 
 Una línea trazada a mano sin artículo numera los conductores de su cable nuevo. Con un *Cable estándar* en
 *Conexiones › Cruces de cables…* (`standard_cable --part GEN.CBL-5G2.5`), las conexiones cruzadas reciben los conductores de ese cable
@@ -205,6 +232,19 @@ nombra. Trazada sobre hilos de un cable, la línea es de ese cable y da sus cond
 del aparato anterior al posterior, con un número, una longitud y dos extremos de hilo; P1 y P2 solo muestran por dónde pasa. Los potenciales, la corriente
 y la protección pasan como antes. `list_connections` y los formatos de informe nombran los transformadores que atraviesa una conexión (`feedthroughs`), para
 quien cablea según la lista; donde varias conexiones comparten los hilos de una red, no se nombra ninguno. Sin el ajuste, los hilos terminan en P1 y P2.
+
+**Empalmes y conectores de hilo** (símbolos *Empalme*, *Empalme, cuatro conexiones* y *Conector de hilo* entre los bornes) son aparatos con identificador y
+artículos. Cada hilo termina en ellos y es una conexión propia, mientras que el potencial pasa, a diferencia de una pieza en T, que solo dice cómo está
+cableada una red. *Conexiones continuas* en las propiedades de un empalme (`function.continuous_points`, p. ej. `1:2`, o `1:2 3:4` con cuatro conexiones)
+nombra los puntos de conexión entre los que un conductor pasa sin cortarse, como en una derivación apretada sobre un hilo: es una sola conexión con un número
+y una longitud, las listas nombran el empalme entre los que atraviesa (`feedthroughs`), y la derivación sigue terminando en el empalme.
+La comprobación *Conexiones continuas de los empalmes* (`continuous_connections`) notifica un par por el que no pasa ningún conductor, por ejemplo uno con un
+punto de conexión que el empalme no tiene.
+
+*Longitud conocida* en el menú contextual de un cable del navegador de cables (`set_cable --cable -W1 --length 12 --fixed_length true`)
+conserva la longitud introducida, p. ej. la de un cable prefabricado: *Adoptar longitudes de corte* del *Cableado de campo*
+(`field_plan --apply true`) y *Escribir longitudes de cable* de la instalación del edificio no la tocan. La comprobación *Cableado de campo* señala una
+longitud conocida menor que el recorrido planificado con sus bajadas y reservas, y un cable marcado así sin longitud.
 
 ## Definiciones de conexión y de cable
 
@@ -527,6 +567,8 @@ conexiones por número; *Elegir vista* en su menú (`⋯`) las agrupa por origen
 Un clic elige una conexión y la muestra, Ctrl añade otras y Mayús un rango; número, color, sección, clase y descripción sobre la
 lista son los de las elegidas y se cambian para todas a la vez, en sus puntos de definición; una conexión sin punto
 recibe uno. Un campo vaciado quita el valor, de modo que cuentan la clase, el potencial y el proyecto. Comando: `update_connections`.
+Después de cambiar ahí un número de hilo, el panel ofrece dar el nuevo a las demás conexiones que aún tienen el antiguo (comando
+`carry_over_wire_number`); las conexiones en páginas liberadas y las de un tipo de potencial que la numeración de hilos omite conservan el suyo.
 Las **conexiones sin colocar** unen dos puntos de conexión sin dibujo: *Nueva conexión sin colocar* en el panel, o
 `add_unplaced_connection`. El panel las muestra en cursiva, y las listas y los informes las contienen. La conexión dibujada después entre los dos
 puntos toma sus valores, y la que estaba sin colocar desaparece. *Eliminar colocación* en el menú de una conexión dibujada quita sus hilos y
@@ -594,3 +636,12 @@ formato y vuelve a ajustar las designaciones a sus lugares. Un número ya asigna
 vuelve a asignar, salvo que se elija *Rellenar los huecos de dispositivos borrados*;
 cada designación asignada automáticamente queda marcada en el historial. Comandos:
 `device_tags`, `next_device_tag`.
+
+*Al colocar un símbolo* elige entre un número, un identificador para numerar después (`-K1?`, no se gasta
+ningún número) y ningún identificador. Sin identificador, un dispositivo y sus contactos quedan sin nombre;
+bornes, empalmes, conectores, tarjetas PLC, cajas de dispositivo y artículos colocados reciben siempre uno, igual que
+un símbolo cuyo identificador se ha escrito. *Numeración de dispositivos…* con *También los dispositivos
+sin identificador* numera las funciones principales sin identificador de las páginas de esquema; los
+contactos sin identificador siguen sin él, pues no se conoce su dispositivo. Hasta entonces, la
+comprobación `open_tags` nombra estos dispositivos. Comandos: `device_tags` con `insertion`,
+`renumber_devices` con `untagged`.

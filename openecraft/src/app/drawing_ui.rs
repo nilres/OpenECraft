@@ -178,6 +178,9 @@ impl App {
         if let Some((wires, change)) = out.change {
             self.drawing_steps(ctx, vec![Step::Connections(wires, change)]);
         }
+        if let Some((from, to)) = out.carry {
+            self.drawing_steps(ctx, vec![Step::Run("carry_over_wire_number", serde_json::json!({ "from": from, "to": to }))]);
+        }
         if let Some((pg, wid)) = out.define {
             if let Some(Done::Id(id)) = self.drawing_steps(ctx, vec![Step::NewConnDef(pg, wid)]).pop() {
                 self.goto(pg, id);
@@ -223,6 +226,11 @@ impl App {
                 self.editor.selection = self.session.prj.pages[self.session.page].symbols.iter().filter(|s| s.tag == tag).map(|s| s.id).collect();
             }
             DeviceAction::Place => self.place_device(ctx, tag),
+            DeviceAction::PlaceAll => {
+                if !self.place_open_functions(tag) {
+                    self.notify(ctx, tr_fmt!("The parts of {} have no open function to place", tag));
+                }
+            }
             DeviceAction::StopPlacing => self.editor.place_tag = None,
             DeviceAction::Rename => self.rename_device = Some((tag.to_string(), tag.to_string())),
             DeviceAction::SelectPart => self.parts_ui.select_for(tag),
@@ -270,6 +278,13 @@ impl App {
             }
         }
         self.editor.place_tag = Some(tag.to_string());
+    }
+
+    /// The next clicks place the open functions of the device `tag`, one each. Gives whether it has any.
+    pub(super) fn place_open_functions(&mut self, tag: &str) -> bool {
+        let open = openecraft_core::unplaced::open_functions(&self.session.prj, Some(&self.parts_db), tag);
+        self.editor.place_in_sequence(open.iter().map(openecraft_panes::app::unplaced_pane::payload).collect());
+        !open.is_empty()
     }
 
     /// Opens the dialog for new devices, with the next free tag in the structure of the page.
@@ -340,6 +355,7 @@ impl App {
             if merge && problem.is_none() {
                 ui.colored_label(crate::style::warning(), tr_fmt!("Device {} exists: {} joins it with its functions, parts and places.", new.trim(), old));
                 ui.weak(tr("The description and the values of the existing device stay; only missing ones are filled in."));
+                self.device_merge.show(ui, &self.session.prj, &old, new.trim());
             }
             let enter = r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
             let ok = problem.is_none() && can_rename;
@@ -367,15 +383,16 @@ impl App {
             done = self.exchange_device_tags(ctx, &old, new.trim());
         }
         // A rename that fails leaves the dialog open with what was typed.
+        let take = if merge { self.device_merge.taken(&old, new.trim()) } else { Vec::new() };
         if let Some(text) = renamed {
-            if !self.drawing_steps(ctx, vec![if merge { Step::MergeDevice(old.clone(), text) } else { Step::RenameDevice(old.clone(), text) }]).is_empty() {
+            if !self.drawing_steps(ctx, vec![if merge { Step::MergeDevice(old.clone(), text, take.clone()) } else { Step::RenameDevice(old.clone(), text) }]).is_empty() {
                 done = true;
             }
         }
         if let Some((old, new, released)) = asked {
             self.ask_next_revision("rename_device", released, move |prj| {
                 if merge {
-                    placement_ops::merge_device(prj, &old, &new);
+                    openecraft_core::device_merge::merge(prj, &old, &new, &take)?;
                 } else {
                     ops::rename_device(prj, &old, &new);
                 }

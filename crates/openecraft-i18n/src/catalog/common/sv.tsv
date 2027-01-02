@@ -83,6 +83,7 @@ Cable overview	Kabelöversikt
 Cable tag	Kabelbeteckning
 Cable tag, e.g. -W20	Kabelbeteckning, t.ex. -W20
 Cables	Kablar
+Cables made by hand too	Även kablar gjorda för hand
 Calculate	Beräkna
 Calculating …	Beräknar …
 Cancel	Avbryt
@@ -167,6 +168,7 @@ Controller	Styrenhet
 Cooling	Kylning
 Copper	Koppar
 Copper bars	Kopparskenor
+Copy	Kopiera
 Core	Ledare
 Cores	Ledare
 Corner	Hörn
@@ -215,6 +217,7 @@ Designation	Beteckning
 Device	Apparat
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Enhet (solcellsgenerator) som modulerna tillhör; dess artiklar räknar dem då i materiallistan
 Device box	Apparatbox
+Device boxes	Apparatboxar
 Device connection point	Apparatanslutningspunkt
 Device description	Enhetsbeskrivning
 Device tag	Apparatbeteckning
@@ -237,6 +240,7 @@ Documentation	Dokumentation
 Documents	Dokument
 Done	Klar
 Door	Dörr
+Door (inside)	Dörr (insida)
 Door cutout	Dörrurtag
 Download	Ladda ned
 Download the report as an Excel workbook	Ladda ned protokollet som Excel-arbetsbok
@@ -319,6 +323,7 @@ Function definitions	Funktionsdefinitioner
 Function template	Funktionsmall
 Function test	Funktionsprov
 Function text	Funktionstext
+Function texts	Funktionstexter
 Functional safety	Funktionssäkerhet
 Functions	Funktioner
 Fuse	Säkring
@@ -698,11 +703,13 @@ Part numbers	Artikelnummer
 Part numbers that differ only in case	Artikelnummer som bara skiljer sig i versaler och gemener
 Part picture	Artikelbild
 Part {}	Artikel {}
+Part {} exists already	Artikeln {} finns redan
 Partition	Skiljevägg
 Parts	Artiklar
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artiklar (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Godkänd
 Password	Lösenord
+Paste	Klistra in
 Phase sequence	Fasföljd
 Phases	Faser
 Phone	Telefon
@@ -715,6 +722,7 @@ Place	Plats
 Placed	Placerad
 Placement	Placering
 Placement scheme	Placeringsschema
+Placement schemes	Placeringsscheman
 Plate on stand-offs	Plåt på distanser
 Plate standoff	Plåtdistans
 Plinth	Sockel
@@ -962,6 +970,7 @@ Supplier	Leverantör
 Supply	Försörjning
 Supply system	Matningsnät
 Swing frame	Svängram
+Switched off	Avstängda
 Symbol	Symbol
 Symbol key	Symbolnyckel
 Symbol: {}	Symbol: {}

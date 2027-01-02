@@ -428,7 +428,8 @@ Editoren, die Plugins für die Eigenschaft einer Spalte haben, siehe [Eigenschaf
 Spalte füllen oder in den gefilterten Zeilen suchen und ersetzen; CSV-Export / -Import
 für Änderungen in einer
 Tabellenkalkulation (Zeilen nach Schlüssel, nur geänderte Zellen werden übernommen;
-hinzugefügte Zeilen ohne Schlüssel werden nicht übernommen und genannt);
+hinzugefügte Zeilen ohne Schlüssel legen neue Objekte an, siehe unten; eine Tabelle, die
+keine anlegen kann, nennt sie und übernimmt sie nicht);
 Zeilen auf freigegebenen Seiten
 bleiben unverändert. Das Umbenennen eines Betriebsmittels nimmt seine Leisten-, Stecker-
 und SPS-Kartendaten mit.
@@ -437,6 +438,11 @@ Der Hin- und Rückweg funktioniert auch mit **Excel**-Dateien (`.xlsx`: exportie
 ändern, importieren) und ohne den Editor: `table_get --table devices --path devices.xlsx`
 schreibt eine Tabelle, `table_import` übernimmt die geänderte Datei (CSV oder Excel, am
 Inhalt erkannt);
+Eine **neue Zeile** legt ein neues Objekt an: Eine Zeile ohne Schlüssel oder eine kopierte
+Zeile mit neuem Kennzeichen, Namen oder neuer Nummer wird ein Betriebsmittel ohne Symbol (es bleibt in der
+Tabelle und kann später platziert werden), ein Kabel, eine Seite nach der Seite der Zeile
+davor oder ein Artikel, mit den Werten ihrer Zellen; eine Zeile, deren Objekt inzwischen
+gelöscht wurde, wird gemeldet und nicht übernommen. Alles zusammen ist ein Schritt für Rückgängig.
 Berichtstabellen werden aus dem Fenster Berichte und mit `report
 --format xlsx --path …` als Excel-Arbeitsmappen exportiert (fette, fixierte Kopfzeile mit
 Filter, Zahlen als Zahlen,

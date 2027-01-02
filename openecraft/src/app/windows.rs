@@ -905,10 +905,12 @@ impl App {
             d.picking &= self.parts_ui.selector_open();
         }
         self.new_device_window(ctx);
+        self.function_texts_window(ctx);
         self.rename_device_window(ctx);
         self.rename_cable_window(ctx);
         self.cable_generation_window(ctx);
         self.cable_numbering_window(ctx);
+        self.cable_selection_window(ctx);
         self.replace_symbol_window(ctx);
         self.format_window(ctx);
         self.released_window(ctx);
@@ -924,6 +926,7 @@ impl App {
         self.git_clone_window(ctx);
         self.save_macro_dialog(ctx);
         self.new_strip_dialog(ctx);
+        self.optimize_terminals_dialog(ctx);
         self.macro_properties_dialog(ctx);
         self.poles_dialog(ctx);
         self.save_template_window(ctx);

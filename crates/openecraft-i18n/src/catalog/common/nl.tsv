@@ -83,6 +83,7 @@ Cable overview	Kabeloverzicht
 Cable tag	Kabelaanduiding
 Cable tag, e.g. -W20	Kabelcode, bijv. -W20
 Cables	Kabels
+Cables made by hand too	Ook met de hand gemaakte kabels
 Calculate	Berekenen
 Calculating …	Berekenen …
 Cancel	Annuleren
@@ -167,6 +168,7 @@ Controller	Controller
 Cooling	Koeling
 Copper	Koper
 Copper bars	Koperrails
+Copy	Kopiëren
 Core	Ader
 Cores	Aders
 Corner	Hoek
@@ -215,6 +217,7 @@ Designation	Benaming
 Device	Apparaat
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Apparaat (PV-generator) waartoe de modules behoren; zijn artikelen tellen ze dan in de stuklijst
 Device box	Apparaatbox
+Device boxes	Apparaatboxen
 Device connection point	Apparaataansluitpunt
 Device description	Apparaatbeschrijving
 Device tag	Apparaataanduiding
@@ -237,6 +240,7 @@ Documentation	Documentatie
 Documents	Documenten
 Done	Gereed
 Door	Deur
+Door (inside)	Deur (binnenkant)
 Door cutout	Deuruitsparing
 Download	Downloaden
 Download the report as an Excel workbook	Het rapport als Excel-werkmap downloaden
@@ -319,6 +323,7 @@ Function definitions	Functiedefinities
 Function template	Functiesjabloon
 Function test	Functietest
 Function text	Functietekst
+Function texts	Functieteksten
 Functional safety	Functionele veiligheid
 Functions	Functies
 Fuse	Zekering
@@ -698,11 +703,13 @@ Part numbers	Artikelnummers
 Part numbers that differ only in case	Artikelnummers die alleen in hoofdletters verschillen
 Part picture	Artikelafbeelding
 Part {}	Artikel {}
+Part {} exists already	Artikel {} bestaat al
 Partition	Scheidingswand
 Parts	Artikelen
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artikelen (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Goedgekeurd
 Password	Wachtwoord
+Paste	Plakken
 Phase sequence	Fasevolgorde
 Phases	Fasen
 Phone	Telefoon
@@ -715,6 +722,7 @@ Place	Plaats
 Placed	Geplaatst
 Placement	Plaatsing
 Placement scheme	Plaatsingsschema
+Placement schemes	Plaatsingsschema's
 Plate on stand-offs	Plaat op afstandsbouten
 Plate standoff	Afstandsbout voor plaat
 Plinth	Sokkel
@@ -962,6 +970,7 @@ Supplier	Leverancier
 Supply	Voorziening
 Supply system	Voedingsnet
 Swing frame	Zwenkframe
+Switched off	Uitgeschakeld
 Symbol	Symbool
 Symbol key	Symboolsleutel
 Symbol: {}	Symbool: {}

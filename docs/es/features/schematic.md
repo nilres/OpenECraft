@@ -271,6 +271,19 @@ modo que existan `&EFS/1` y `&EMA/1`, y *Ordenar páginas por designación* orde
 páginas según ella. Comandos: `define_structure` (aspecto `document`), `set_page --document`,
 `set_page_tree`, `sort_pages`.
 
+El *Tipo de página* también puede ser un nivel del árbol de páginas, solo o debajo de la estructura
+(`set_page_tree`, nivel `page_type`). Los grupos llevan los nombres de los tipos; la ordenación de las
+páginas y el índice omiten este nivel.
+
+Donde se elige un tipo de página (el menú de una nueva página, las propiedades de la página y la pestaña
+*Plantillas de página*), los tipos están en orden alfabético, cada uno con la marca *interactivo* o
+*automático*. La descripción emergente dice qué hace un tipo: si sus páginas se analizan, conectan
+automáticamente, se crean a partir de un informe o solo contienen un dibujo. Los tipos del proyecto
+(comando `define_page_type`) están entre los integrados: todos para una nueva página, los basados en el
+tipo de su clase para una página o una plantilla de página. Una plantilla de página conserva su tipo para
+las páginas creadas con ella (comando `set_page_template_type`). `list_pages` da el tipo de cada página e
+indica si la página se analiza.
+
 **Aspectos que solo describen una página.** *Solo describen la página* en la gestión de la estructura marca los
 aspectos que permanecen en la página y que heredan sus dispositivos, pero que su nombre completo omite: con la
 ubicación marcada, la página 3 de `=F1+MC` es `=F1/3` en las referencias cruzadas, los informes y los números de
@@ -359,6 +372,12 @@ anterior en lugar de una larga lista. Si el conductor entra por varios puntos de
 página siguiente, el punto saliente los nombra todos y cada uno remite a él. La primera
 página remite hacia delante, la última hacia atrás; los puntos de una sola página
 remiten entre sí.
+
+*Puntos con este nombre* en la pestaña *Presentación* de un punto de interrupción lista los puntos de su nombre en su orden, muestra uno con
+un clic y los mueve hacia arriba y hacia abajo: el orden decide los pares, el origen de la estrella y el recorrido de la cadena. Sin un
+orden manual es el del esquema (*Orden del esquema* vuelve a él); un punto colocado más tarde va después de los
+ordenados. *Nombres* junto al nombre ofrece los nombres en uso, primero los que no tienen contraparte. Comandos:
+`list_interruption_points`, `sort_interruption_points`.
 
 El texto de la referencia cruzada es un patrón con marcadores, *Texto de la referencia
 cruzada* en el mismo diálogo: `{ref}` la referencia como arriba (por defecto), `{page}`,
@@ -584,6 +603,24 @@ se unen al dispositivo del mismo identificador, una función principal más como
 auxiliar; los cables reciben en ambos casos identificadores propios. Comando: `copy_items` con
 `tags` y `to_page`.
 
+*Pegar y numerar después* da a los dispositivos pegados identificadores con un signo de
+interrogación (`-K1?`) y no gasta ningún número. La numeración de dispositivos con *Solo
+identificadores con signo de interrogación* los numera de una vez y deja todos los demás. Hasta
+entonces los nombra la comprobación `open_tags`, igual que los cables con un identificador así.
+Comandos: `copy_items` con `tags` `later`, `renumber_devices` con `only_open`.
+
+*Identificadores de los equipos…* fija para el proyecto qué hacen *Pegar* y *Copia múltiple…* con los
+dispositivos que ya tiene: identificadores nuevos (predeterminado), conservar los identificadores o identificadores para
+numerar después. *Pegar con identificadores nuevos* y los dos comandos anteriores tienen prioridad. Comandos:
+`device_tags` con `paste`; `copy_items` sin `tags` lo sigue. Las macros no: sus dispositivos reciben siempre
+identificadores nuevos.
+
+El mismo diálogo desactiva la numeración automática de grupos de dispositivos: dispositivos generales, dispositivos de
+fluidos, cajas de dispositivo, regletas de bornes, conectores y tarjetas PLC. Un dispositivo de un grupo así conserva
+su identificador al pegarlo y recibe uno para numerar después (`-K1?`) al colocarlo. *Pegar con identificadores
+nuevos* y los identificadores elegidos en un comando tienen prioridad. Comando: `device_tags` con
+`not_numbered` (`general`, `fluid`, `boxes`, `terminals`, `plugs`, `plc`).
+
 ## Textos
 
 Textos libres con giro (0 … 359°, p. ej. para leer hacia arriba a lo largo de una
@@ -612,6 +649,15 @@ giran con una selección girada; la importación DXF / DWG conserva el giro, la
 alineación y el factor de anchura de los textos. Los textos de un símbolo también tienen
 un factor de anchura, que se ajusta en las propiedades del editor de símbolos. Línea de comandos /
 MCP: `add_text`, `update_text`.
+
+*Renombrar dispositivo…* hacia un identificador ya usado ofrece combinar los dos dispositivos y muestra lo que no encaja: los
+valores distintos, con la elección del que se mantiene, dos artículos principales o funciones principales y los puntos de
+conexión que ambos tienen. Línea de comandos / MCP: `list_merge_conflicts`, `rename_device` con `merge` y `take`.
+
+*Textos de función del dispositivo…* (*Dispositivos*, o el menú de un símbolo seleccionado) muestra todas las funciones de un
+dispositivo en las páginas con sus textos de función. *Usar para todas* traslada un texto a las demás, traducciones
+incluidas; *Aplicar* introduce lo editado en un paso. Una función de una página liberada conserva su texto. Línea de
+comandos / MCP: `list_function_texts`, `set_function_texts`.
 
 ## Gráficos del esquema
 
@@ -925,6 +971,12 @@ artículo y descripción, uno o una serie cuyo último número se sigue contando
 coloca el dispositivo con la función conservada con sus datos o, si no la hay, con el símbolo de su artículo, selecciona un artículo o elimina el dispositivo con
 sus datos. Comandos: `create_devices`, `list_unplaced_devices`, `delete_device`.
 
+*Colocar todas las funciones abiertas en secuencia* (menú contextual de un dispositivo) y *Colocar todos en
+secuencia* (en un dispositivo de la pestaña *No colocados*, también para los canales libres de una tarjeta
+de PLC) colocan una función con cada clic, primero las conservadas con sus datos, con su identificador y sus designaciones; Esc lo termina y el
+resto queda sin colocar. Con *Colocar todas las funciones de un dispositivo* en el menú del Centro de
+inserción, un dispositivo colocado desde allí continúa con sus demás funciones.
+
 *Quitar de la página* (menú contextual de un símbolo) conserva una función de un dispositivo en la
 pestaña *No colocados*, en *Conservadas con sus datos*: identificador, texto de función, puntos de
 conexión, propiedades e id quedan, y un clic o un arrastre vuelve a colocar la misma función. Los
@@ -990,6 +1042,12 @@ Los nombres de productos, las referencias y similares que quedan tal cual van a 
 y *No traducir*); `OEC-%0` representa cada número de una serie. Un texto de la lista queda sin
 cambios en todos los idiomas, aunque el diccionario tenga una traducción, no se señala como
 pendiente y no se envía a una traducción automática.
+
+*Qué se traduce*, en la misma ventana, activa y desactiva clases enteras de textos, como los
+textos de función, los textos libres o una propiedad que se traduce, y los textos en páginas de
+un tipo, como las páginas de gráficos. Lo que no está marcado queda en el idioma de origen en las
+páginas y en la salida de todos los idiomas, y no se señala como pendiente. Sus traducciones se
+conservan en el diccionario.
 
 Una parte del proyecto se traduce por sus páginas (o una sección de trabajo) en la misma ventana:
 *Vista previa de la traducción* busca los textos pendientes en el diccionario del sistema, pide el

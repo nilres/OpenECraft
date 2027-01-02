@@ -81,6 +81,7 @@ Cable overview	ケーブル概要
 Cable tag	ケーブルタグ
 Cable tag, e.g. -W20	ケーブルのタグ、例: -W20
 Cables	ケーブル
+Cables made by hand too	手動で作成したケーブルも含む
 Calculate	計算
 Calculating …	計算中 …
 Cancel	キャンセル
@@ -163,6 +164,7 @@ Controller	コントローラー
 Cooling	冷却
 Copper	銅
 Copper bars	銅バー
+Copy	コピー
 Core	心線
 Cores	心線
 Corner	コーナー
@@ -211,6 +213,7 @@ Designation	名称
 Device	デバイス
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	モジュールが属する機器（PV発電機）。その部品が部品表でモジュールを数えます
 Device box	機器ボックス
+Device boxes	機器ボックス
 Device connection point	機器接続ポイント
 Device description	デバイス記述
 Device tag	デバイスタグ
@@ -232,6 +235,7 @@ Documentation	ドキュメント
 Documents	ドキュメント
 Done	完了
 Door	扉
+Door (inside)	扉 (内側)
 Door cutout	扉の切り欠き
 Download	ダウンロード
 Download the report as an Excel workbook	レポートを Excel ブックとしてダウンロード
@@ -314,6 +318,7 @@ Function definitions	機能定義
 Function template	機能テンプレート
 Function test	動作試験
 Function text	機能テキスト
+Function texts	機能テキスト
 Functional safety	機能安全
 Functions	機能
 Fuse	ヒューズ
@@ -691,11 +696,13 @@ Part numbers	部品番号
 Part numbers that differ only in case	大文字と小文字だけが異なる部品番号
 Part picture	部品画像
 Part {}	部品 {}
+Part {} exists already	部品 {} は既に存在します
 Partition	仕切り板
 Parts	部品
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	部品 (CSV、JSON、BMEcat、EPLAN XML、EDZ、AASX、ZIP)
 Passed	合格
 Password	パスワード
+Paste	貼り付け
 Phase sequence	相順
 Phases	相
 Phone	電話
@@ -708,6 +715,7 @@ Place	位置
 Placed	配置済み
 Placement	配置
 Placement scheme	配置スキーム
+Placement schemes	配置スキーム
 Plate on stand-offs	スペーサー上の板
 Plate standoff	板用スペーサー
 Plinth	台座
@@ -952,6 +960,7 @@ Supplier	仕入先
 Supply	供給
 Supply system	電源系統
 Swing frame	スイングフレーム
+Switched off	無効
 Symbol	シンボル
 Symbol key	シンボルキー
 Symbol: {}	シンボル: {}

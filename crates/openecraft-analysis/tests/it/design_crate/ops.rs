@@ -1260,6 +1260,48 @@ fn a_pasted_plug_keeps_its_pin_order_and_gets_a_new_tag_where_the_plug_exists() 
     assert_eq!(prj.devices["-X11"].description, "Motor connector");
 }
 
+/// A splice is a device of its own: its copy gets a tag and the parts of the original, as a contactor's does. Its wires go
+/// with it, and the copies of the wires are connected to the copy alone.
+#[test]
+fn a_copied_splice_is_a_device_of_its_own() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    let (q, splice, k1) = (k.sym("cb1", 40.0, 40.0, "-Q1", ""), k.sym("splice", 40.0, 80.0, "-X7", ""), k.sym("coil", 40.0, 120.0, "-K1", ""));
+    k.wire_at((q, 1), (splice, 0));
+    k.wire_at((splice, 1), (k1, 0));
+    k.prj.devices.insert("-X7".into(), DeviceData { parts: vec![PartRef { number: "ZZ.SPLICE".into(), count: 1, ..Default::default() }], ..Default::default() });
+    let mut prj = k.prj;
+    let all: BTreeSet<u64> = prj.pages[0].symbols.iter().map(|s| s.id).chain(prj.pages[0].wires.iter().map(|w| w.id)).collect();
+    let clip = copy_with_data(&prj, 0, &all);
+    let tag_of = |prj: &Project, ids: &BTreeSet<u64>| prj.pages[0].symbols.iter().find(|s| ids.contains(&s.id) && s.sym == "splice").unwrap().tag.clone();
+    for (x, tag) in [(120.0, "-X8"), (200.0, "-X9")] {
+        let items = paste(&mut prj, 0, &clip, p(x, 40.0));
+        assert_eq!(tag_of(&prj, &items), tag);
+    }
+    let parts = |tag: &str| prj.devices.get(tag).map_or(Vec::new(), |d| d.parts.iter().map(|r| r.number.clone()).collect::<Vec<_>>());
+    assert_eq!([parts("-X7"), parts("-X8"), parts("-X9")], [["ZZ.SPLICE"]; 3].map(|v| v.map(String::from).to_vec()));
+    let nl = openecraft_core::netlist::Netlist::build(&prj, true);
+    let nets: BTreeSet<usize> = prj.pages[0].symbols.iter().filter(|s| s.sym == "splice").map(|s| nl.pin_net[&(s.id, 0)]).collect();
+    assert_eq!(nets.len(), 3, "no splice joins the wires of another");
+}
+
+/// Cut and pasted, a splice is the same device; one copied from another project keeps its tag where that is free.
+#[test]
+fn a_cut_splice_and_one_with_a_free_tag_keep_it() {
+    let mut prj = Project::default();
+    place(&mut prj, 1, "splice", "-X7", "", None);
+    prj.devices.insert("-X7".into(), DeviceData { parts: vec![PartRef { number: "ZZ.SPLICE".into(), count: 1, ..Default::default() }], ..Default::default() });
+    let clip = cut_with_data(&prj, 0, &BTreeSet::from([1]));
+    prj.pages[0].symbols.clear();
+    let mut other = Project::default();
+    for (target, tags) in [(&mut prj, ["-X7"].as_slice()), (&mut other, &["-X7", "-X8"])] {
+        for tag in tags {
+            paste(target, 0, &clip, p(80.0, 40.0));
+            assert_eq!(target.pages[0].symbols.last().unwrap().tag, *tag);
+            assert_eq!(target.devices[*tag].parts.len(), 1, "{tag}");
+        }
+    }
+}
+
 /// An older macro holds the order of its strip and plug by designation: inserted twice, each
 /// copy keeps that order, the second after the first.
 #[test]
@@ -1526,6 +1568,130 @@ fn devices_placed_by_format_are_tagged_by_page_column_and_row() {
     // Without the format: letters and counter, as before.
     prj.device_tags.by_format = false;
     assert_eq!(new_symbol(&mut prj, 0, &PlaceCtx::default(), &coil, at, 0, false).tag, "-K1");
+}
+
+#[test]
+fn the_project_says_which_tag_a_placed_symbol_gets() {
+    use openecraft_core::allocation::Insertion;
+    let mut prj = Project::default();
+    let at = cell(&prj, 0, 2, 2);
+    let place = |prj: &mut Project, ctx: &PlaceCtx, key: &str| {
+        let def = prj.symbol(key).unwrap();
+        let s = new_symbol(prj, 0, ctx, &def, at, 0, false);
+        prj.pages[0].symbols.push(s.clone());
+        s.tag
+    };
+    prj.device_tags.insertion = Insertion::Later;
+    let numbering = prj.numbering.clone();
+    let none = PlaceCtx::default();
+    assert_eq!([place(&mut prj, &none, "coil"), place(&mut prj, &none, "coil"), place(&mut prj, &none, "term")], ["-K1?", "-K2?", "-X1?"]);
+    assert_eq!(prj.numbering, numbering, "no number is used up");
+    prj.device_tags.insertion = Insertion::Empty;
+    assert_eq!(place(&mut prj, &none, "coil"), "");
+    assert_eq!(prj.numbering, numbering);
+    // What needs its device is numbered, and so is a symbol placed for a part.
+    let part = PlaceCtx { plc_article: Some("P".into()), ..PlaceCtx::default() };
+    assert_eq!([place(&mut prj, &none, "term"), place(&mut prj, &none, openecraft_core::symbols::DEVICE_BOX), place(&mut prj, &part, "coil"), place(&mut prj, &none, "splice")], ["-X1", "-A1", "-K1", "-X2"]);
+    // A tag given for a contact wins.
+    let def = prj.symbol("no").unwrap();
+    assert_eq!(place(&mut prj, &PlaceCtx::of_tag(&def, "-K7"), "no"), "-K7");
+}
+
+#[test]
+fn a_group_that_is_not_numbered_gets_no_number_when_placed() {
+    use openecraft_core::allocation::DeviceGroup;
+    let mut prj = Project::default();
+    let at = cell(&prj, 0, 2, 2);
+    let place = |prj: &mut Project, ctx: &PlaceCtx, key: &str| {
+        let def = prj.symbol(key).unwrap();
+        new_symbol(prj, 0, ctx, &def, at, 0, false).tag
+    };
+    let (none, part) = (PlaceCtx::default(), PlaceCtx { plc_article: Some("P".into()), ..PlaceCtx::default() });
+    let devbox = openecraft_core::symbols::DEVICE_BOX;
+    prj.device_tags.not_numbered = [DeviceGroup::General, DeviceGroup::Boxes].into();
+    let numbering = prj.numbering.clone();
+    assert_eq!([place(&mut prj, &none, "coil"), place(&mut prj, &part, "coil"), place(&mut prj, &none, devbox)], ["-K1?", "-K1?", "-A1?"]);
+    assert_eq!(prj.numbering, numbering, "no number is used up");
+    assert_eq!(place(&mut prj, &none, "term"), "-X1");
+    let fluid = "fl_source";
+    assert!(!place(&mut prj, &none, fluid).ends_with('?'), "fluid devices are a group of their own");
+    prj.device_tags.not_numbered = [DeviceGroup::Fluid, DeviceGroup::Terminals].into();
+    assert!(place(&mut prj, &none, fluid).ends_with('?'));
+    assert_eq!([place(&mut prj, &none, "term"), place(&mut prj, &none, "coil")], ["-X1?", "-K1"]);
+    // Placed without a tag, only what needs its device gets one, still without a number.
+    prj.device_tags.insertion = openecraft_core::allocation::Insertion::Empty;
+    assert_eq!([place(&mut prj, &none, fluid), place(&mut prj, &none, "term")], ["", "-X1?"]);
+}
+
+/// The copy of a splice would join the one there with a tag that is taken, so that it gets one of its own where the devices
+/// of its group keep theirs.
+#[test]
+fn a_splice_gets_its_own_tag_in_a_group_that_is_not_numbered() {
+    let mut prj = Project::default();
+    place(&mut prj, 1, "splice", "-X7", "", None);
+    place(&mut prj, 2, "coil", "-K1", "", None);
+    prj.device_tags.not_numbered = openecraft_core::allocation::DeviceGroup::ALL.into();
+    let clip = copy_with_data(&prj, 0, &BTreeSet::from([1, 2]));
+    let pasted = |tags: PasteTags| {
+        let mut prj = prj.clone();
+        prj.device_tags.paste = tags;
+        let rule = prj.device_tags.paste_rule();
+        paste_as(&mut prj, 0, &clip, p(40.0, 140.0), rule);
+        prj.pages[0].symbols[2..].iter().map(|s| s.tag.clone()).collect::<Vec<_>>()
+    };
+    assert_eq!(pasted(PasteTags::New), ["-X8", "-K1"]);
+    let later = pasted(PasteTags::Later);
+    assert!(later[0].ends_with('?') && later[1] == "-K1", "{later:?}");
+    // Placed, it has a tag to be numbered later, also where devices get none.
+    prj.device_tags.insertion = openecraft_core::allocation::Insertion::Empty;
+    let def = prj.symbol("splice").unwrap();
+    assert!(new_symbol(&mut prj, 0, &PlaceCtx::default(), &def, p(80.0, 40.0), 0, false).tag.ends_with('?'));
+}
+
+#[test]
+fn a_pasted_device_of_a_group_that_is_not_numbered_keeps_its_tag_with_its_contacts() {
+    use openecraft_core::allocation::DeviceGroup;
+    let mut prj = Project::default();
+    let none = PlaceCtx::default();
+    for (key, ctx, x) in [("coil", &none, 40.0), (openecraft_core::symbols::DEVICE_BOX, &none, 120.0)] {
+        let def = prj.symbol(key).unwrap();
+        let s = new_symbol(&mut prj, 0, ctx, &def, p(x, 40.0), 0, false);
+        prj.pages[0].symbols.push(s);
+    }
+    let def = prj.symbol("no").unwrap();
+    let contact = new_symbol(&mut prj, 0, &PlaceCtx::of_tag(&def, "-K1"), &def, p(80.0, 40.0), 0, false);
+    prj.pages[0].symbols.push(contact);
+    let sel = prj.pages[0].symbols.iter().map(|s| s.id).collect();
+    let clip = copy_with_data(&prj, 0, &sel);
+    let pasted = |prj: &Project, rule: PasteRule| {
+        let mut prj = prj.clone();
+        paste_as(&mut prj, 0, &clip, p(40.0, 140.0), rule);
+        prj.pages[0].symbols[3..].iter().map(|s| (s.tag.clone(), s.auxiliary)).collect::<Vec<_>>()
+    };
+    let of = |list: [(&str, bool); 3]| list.map(|(t, a)| (t.to_string(), a)).to_vec();
+    for (off, tags, want) in [
+        (DeviceGroup::General, PasteTags::New, of([("-K1", true), ("-A2", false), ("-K1", false)])),
+        (DeviceGroup::Boxes, PasteTags::New, of([("-K2", false), ("-A1", true), ("-K2", false)])),
+        (DeviceGroup::General, PasteTags::Later, of([("-K1", true), ("-A1?", false), ("-K1", false)])),
+    ] {
+        prj.device_tags.not_numbered = [off].into();
+        prj.device_tags.paste = tags;
+        assert_eq!(pasted(&prj, prj.device_tags.paste_rule()), want, "{off:?} {tags:?}");
+    }
+    // The choice made for one paste goes before the groups.
+    assert_eq!(pasted(&prj, PasteTags::New.into()), of([("-K2", false), ("-A2", false), ("-K2", false)]));
+    // A device nested in a box goes with a box that gets a new tag, and is numbered in one that keeps its tag.
+    let mut nested = prj.clone();
+    nested.pages[0].symbols.truncate(2);
+    nested.pages[0].symbols[0].set_tag("-A1-K1".to_string());
+    let clip = copy_with_data(&nested, 0, &nested.pages[0].symbols.iter().map(|s| s.id).collect());
+    for (off, want) in [(DeviceGroup::General, ["-A2-K1", "-A2"]), (DeviceGroup::Boxes, ["-A1-K2", "-A1"])] {
+        let mut prj = nested.clone();
+        prj.device_tags.not_numbered = [off].into();
+        let rule = PasteRule { tags: PasteTags::New, by_group: true };
+        paste_as(&mut prj, 0, &clip, p(40.0, 140.0), rule);
+        assert!(prj.pages[0].symbols[2..].iter().map(|s| s.tag.as_str()).eq(want), "{off:?}");
+    }
 }
 
 #[test]

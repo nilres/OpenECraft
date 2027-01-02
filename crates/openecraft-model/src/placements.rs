@@ -68,6 +68,44 @@ impl SymbolInst {
         let transformer = || crate::symbols::iec_kind(crate::symbols::iec_equivalent(&self.sym).unwrap_or(&self.sym)) == Some(openecraft_parts::FnKind::CurrentTransformer);
         !self.is_placement() && self.pins.len() > 1 && transformer()
     }
+
+    /// Whether [`SymbolInst::passages`] can have pairs, told without the definition of the symbol.
+    pub fn may_let_through(&self) -> bool {
+        self.conductor_passes() || !self.is_placement() && !self.values.continuous_points().is_empty()
+    }
+
+    /// The pairs of connection points a conductor runs through in one piece: P1 and P2 of a current transformer
+    /// ([`SymbolInst::conductor_passes`]) and those of a splice its `function.continuous_points` name by designation. A pair
+    /// with a designation the symbol lacks, and one with a point of a pair before it, is none.
+    pub fn passages(&self, def: &SymbolDef) -> Vec<(usize, usize)> {
+        if self.conductor_passes() && def.pins.len() > 1 {
+            return vec![(0, 1)];
+        }
+        self.continuous_pairs(def).0
+    }
+
+    /// The pairs of `function.continuous_points` no conductor runs through (see [`SymbolInst::passages`]), as they are
+    /// written: all of them where the symbol is no splice.
+    pub fn idle_passages(&self, def: &SymbolDef) -> Vec<&str> {
+        if self.is_placement() { Vec::new() } else { self.continuous_pairs(def).1 }
+    }
+
+    /// The pairs of `function.continuous_points` that hold, and the others as they are written.
+    fn continuous_pairs(&self, def: &SymbolDef) -> (Vec<(usize, usize)>, Vec<&str>) {
+        let named = self.values.continuous_points().split_whitespace();
+        if self.func(def) != Func::Splice {
+            return (Vec::new(), named.collect());
+        }
+        let at = |name: &str| self.pins.iter().take(def.pins.len()).position(|p| p == name);
+        let (mut pairs, mut idle): (Vec<(usize, usize)>, Vec<&str>) = (Vec::new(), Vec::new());
+        for text in named {
+            match text.split_once(':').and_then(|(a, b)| Some((at(a)?, at(b)?))) {
+                Some((a, b)) if a != b && !pairs.iter().any(|(x, y)| [*x, *y].iter().any(|p| [a, b].contains(p))) => pairs.push((a, b)),
+                _ => idle.push(text),
+            }
+        }
+        (pairs, idle)
+    }
 }
 
 /// Where the functions were last found: page and symbol index by hidden id. Every hit is checked
@@ -261,6 +299,7 @@ fn take_strip_place(to: &mut SymbolInst, from: &SymbolInst) {
     to.sort_key = from.sort_key.clone();
     to.block = from.block;
     to.opened = from.opened;
+    to.sides_swapped = from.sides_swapped;
     to.area_start = from.area_start;
     to.area_part = from.area_part.clone();
 }
@@ -390,6 +429,26 @@ pub fn link(prj: &mut Project, placement: u64, function: u64) -> Result<(), Stri
         s.function = function;
     }
     Ok(())
+}
+
+/// Makes the terminal symbol `id` a piece of the terminal `function` (roadmap F08.9): it stays wired where it stands and
+/// gives up what it was as a terminal of its own; its further placements and pieces become those of `function`. Its place
+/// among the jumpers of the strip is up to the caller.
+pub fn into_piece(prj: &mut Project, id: u64, function: u64) {
+    if id == function {
+        return;
+    }
+    prj.property_rows.remove_where(|o| o == id);
+    for s in linked_mut(prj).filter(|s| s.function == id) {
+        s.function = function;
+    }
+    if let Some(s) = symbol_mut(prj, id) {
+        take_data(s, &SymbolInst::default());
+        (s.function, s.piece) = (function, true);
+        (s.block, s.opened, s.sides_swapped, s.area_start) = (0, false, false, false);
+        s.area_part.clear();
+        s.sort_key.clear();
+    }
 }
 
 /// Whether [`link`] makes the symbol `placement` a further placement of `function` (not 0) without a refusal.
