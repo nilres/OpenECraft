@@ -57,6 +57,7 @@ copy_title_block	command	set_title_block
 copy_user_symbol	gap	symbol editor	crates/openecraft-panes/src/app/symbol_editor.rs
 create_revision	gap	revision workflow: without approvers revision::create releases at once, so a command may only make a draft	crates/openecraft-panes/src/app/revisions_ui.rs
 cut	gap	delete_items on a page, delete_panel_items in the panel layout; not certain for every kind of item, as delete	openecraft/src/app/commands_ui.rs
+cut_section	command	move_circuit_section
 decide_revision	person	approving or rejecting a revision; its preparation is a gap (submit_revision)	crates/openecraft-panes/src/app/revisions_ui.rs
 default_title_block	command	set_default_title_block
 delete	gap	delete_items: not certain for every kind of item (dimensions, definition points, regions)	openecraft/src/app/commands_ui.rs
@@ -81,7 +82,7 @@ edit_connection_classes	command	set_connection_class remove_connection_class
 edit_inspection	command	inspection_report
 edit_languages	command	set_project_languages
 edit_marking_scheme	command	set_marking_scheme
-edit_potentials	command	set_potential delete_potential
+edit_potentials	command	set_potential delete_potential set_wire_defaults
 edit_report_blocks	gap	set_report_block needs a report; the editor adds an empty block to fill in	crates/openecraft-panes/src/app/report_blocks_ui.rs
 edit_request	gap	change requests	crates/openecraft-panes/src/app/requests_ui.rs
 export_integration	command	integration_export
@@ -123,7 +124,7 @@ new_user_symbol	gap	symbol editor	crates/openecraft-panes/src/app/symbol_editor.
 number_cable_cores	gap	numbers the cores of the cable of a definition line	crates/openecraft-panes/src/app/drawing_ui/steps.rs
 number_section	command	set_section
 page_type_title_block	command	set_default_title_block
-paste	gap	copy_items copies within a page, not the clipboard onto another page	openecraft/src/app/commands_ui.rs
+paste	command	copy_items
 paste_pages	command	duplicate_pages
 pick_cable_of_definition	gap	apply_cable_definition assigns the cable a definition has, it does not choose one	crates/openecraft-panes/src/app/drawing_ui/steps.rs
 place_cover_logo	command	set_cover_logo
@@ -235,10 +236,13 @@ withdraw_revision	gap	revision workflow	crates/openecraft-panes/src/app/revision
 write_cable_lengths	command	write_circuit_cables
 
 # Edits left open without a name
+crates/openecraft-canvas/src/editor.rs::define_across	command	place_definition_points
+crates/openecraft-canvas/src/editor.rs::define_at	command	place_definition_point
 crates/openecraft-canvas/src/editor.rs::drag_step	gap	not certain for turning shapes, bending wires and the width of text fields
 crates/openecraft-canvas/src/editor.rs::finish_poly	command	add_shape add_region
 crates/openecraft-canvas/src/editor.rs::keyboard	gap	as cut, delete, paste, rotate and mirror
 crates/openecraft-canvas/src/editor.rs::mouse	gap	the tools have commands (add_wire, place_symbol, add_text, add_shape, add_dimension) but comments and markups have none
+crates/openecraft-canvas/src/editor.rs::place_queued	command	place_connection
 crates/openecraft-canvas/src/editor.rs::place_row	command	place_symbol
 crates/openecraft-canvas/src/editor.rs::plan_page	gap	moves what an installation plan shows; not certain that set_panel_item covers every kind
 crates/openecraft-canvas/src/editor.rs::rotate_while_dragging	gap	as rotate

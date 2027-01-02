@@ -1,0 +1,1 @@
+- **Data of an existing connection:** the properties of a wire and of a connection definition point take over what is set on another connection, chosen from a list with the best fitting ones first.

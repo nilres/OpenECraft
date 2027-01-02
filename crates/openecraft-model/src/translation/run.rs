@@ -8,7 +8,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 /// Some pages with the devices and cables on them: the texts of a page and its objects, and the texts of the devices,
 /// PLC cards and cables drawn there. The texts of the project as a whole (its description, potentials, harnesses,
-/// control loops, revisions) are in no scope.
+/// control loops, revisions, structure identifiers) are in no scope.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Scope {
     pages: BTreeSet<u64>,

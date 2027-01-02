@@ -204,6 +204,14 @@ montre d'abord ce qui change et ne réunit des identificateurs que si *Réunir l
 identificateurs qui reçoivent le même texte* est activé. Un renommage y a l'option *Avec
 les niveaux en dessous*.
 
+**Textes et ordre des identificateurs.** Un identificateur a une description et un *Champ supplémentaire*, un second
+texte (`define_structure --supplement`). Les deux sont traduits comme les autres textes du projet : dans un projet qui a
+des langues cibles, *Langue* au-dessus du tableau les montre et les modifie dans l'une d'elles (commande
+`set_translation`), et les mots manquants les citent. *Désignation d'origine* est le nom d'un identificateur avant son
+premier renommage ; les niveaux en dessous, qui ne font que suivre, gardent la leur. *Tri* met les identificateurs d'un
+aspect, niveau par niveau, ou les codes d'un aspect de page dans l'ordre de leur texte ou de leur description (commande
+`sort_structure`). Le tri se fait une fois : ils peuvent ensuite de nouveau être déplacés à la main.
+
 **Codes lettres.** *Gestion des identificateurs de structure › Codes lettres* choisit
 comment s'écrivent les lettres des repères d'appareil : IEC 81346-2:2009 avec une
 lettre (`-K1` relais, `-Q1` contacteur) ou deux lettres (`-KF1`, `-QA1`), IEC
@@ -263,6 +271,12 @@ par niveau) ; les numéros de page peuvent compter par désignation, de sorte qu
 et `&EMA/1` existent tous deux, et *Trier les pages par désignation* range les pages
 selon elle. Commandes : `define_structure` (aspect `document`),
 `set_page --document`, `set_page_tree`, `sort_pages`.
+
+**Aspects qui ne font que décrire une page.** *Décrivent seulement la page* dans la gestion de la structure marque
+les aspects qui restent sur la page et dont ses appareils héritent, mais que son nom complet omet : avec
+l'emplacement marqué, la page 3 de `=F1+MC` est `=F1/3` dans les renvois, les rapports et les numéros de page.
+Tant que deux pages auraient alors un même nom complet, le changement est refusé et les nomme, dix au plus.
+Commande : `set_structure_aspects --describing`.
 
 ## Renvois en direct
 
@@ -561,8 +575,17 @@ diffèrent, et Échap abandonne ce qui a été tapé. Ce qui nomme un seul objet
 numéro et étage de borne, adresse et voie API, conducteur) n'est pas listé. *Accueil ›
 Rechercher › Sélectionner le même type*, aussi dans le menu contextuel de la sélection, ajoute
 tout ce qui est du même type sur la page : mêmes symboles, fils, textes, formes du même genre ;
-les éléments d'un calque masqué ou verrouillé sont laissés de côté. Commande : `set_properties`
-avec `objects`.
+les éléments d'un calque masqué ou verrouillé sont laissés de côté.
+*Sélectionner le même type dans le cadre*, aux mêmes endroits, ne prend que ce qui se trouve
+dans le plus petit cadre autour de la sélection : un cadre de structure, une région ou une boîte
+d'appareil. Un symbole ou un texte y est par son point d'insertion, tout le reste en entier.
+Commande : `set_properties` avec `objects`.
+
+*Coller* fait des appareils copiés de nouveaux appareils avec les prochains repères libres.
+*Coller en gardant les repères* (`Shift+V`) laisse les repères tels quels : les fonctions
+rejoignent l'appareil du même repère, une fonction principale de plus comme fonction
+auxiliaire ; les câbles reçoivent dans les deux cas leurs propres repères. Commande :
+`copy_items` avec `tags` et `to_page`.
 
 ## Textes
 
@@ -886,7 +909,7 @@ d'armoire, en vue 2D et en vue 3D. Un clic y mène. Commande : `list_placements`
 
 Pages (au choix regroupées par structure avec les descriptions de la
 gestion des identificateurs de structure), appareils (sélectionner sur la page, placer
-d'autres fonctions, renommer), liaisons (filtrer, montrer, sélectionner, ajouter une
+d'autres fonctions, renommer, sélectionner un article), liaisons (filtrer, montrer, sélectionner, ajouter une
 définition de liaison), câbles (conducteurs dans leur ordre avec leurs fils, *Monter* / *Descendre*, définitions de câble,
 tracer une définition de câble), calques et le contrôle.
 L'onglet *Non placés* liste ce que les données du projet possèdent mais pas le schéma :
@@ -898,10 +921,18 @@ glisser un dans la page (ou cliquez dessus, puis dans la page) pour le placer av
 repère, adresse et désignations. Commande :
 `list_unplaced`.
 
+L'onglet *Appareils* liste aussi les appareils sans symbole, marqués *(sans symbole)* : ceux prévus
+à l'avance et ceux dont les symboles ont été supprimés alors que leurs données sont restées.
+*Nouvel appareil…* (le bouton de l'onglet et *Appareils › Appareils* du ruban) les crée avec repère, article et
+description, un seul ou une série dont le dernier numéro est incrémenté (`-K08`, `-K09`, `-K10`). Leur menu contextuel
+place l'appareil avec la fonction conservée avec ses données, sinon avec le symbole de son article, sélectionne un article ou supprime l'appareil avec
+ses données. Commandes : `create_devices`, `list_unplaced_devices`, `delete_device`.
+
 *Retirer de la page* (menu contextuel d'un symbole) conserve une fonction d'un appareil dans l'onglet
 *Non placés*, sous *Conservées avec leurs données* : repère, texte de fonction, points de connexion,
 propriétés et id restent, et un clic ou un glisser replace la même fonction. Les bornes, broches et
-points API restent avec leur bornier, connecteur ou carte. Les propriétés d'une fonction conservée se modifient une fois
+points API restent avec leur bornier, connecteur ou carte. Si plusieurs symboles sont sélectionnés, toutes leurs fonctions quittent la page en une étape ;
+ce qui ne peut pas être conservé y reste, toujours sélectionné ; pointer le message montre pourquoi. Les propriétés d'une fonction conservée se modifient une fois
 qu'elle est placée. Supprimer un symbole supprime toujours sa
 fonction. Commandes : `unplace_function`, `place_unplaced_function`, `create_unplaced_function`,
 `delete_unplaced_function`.
