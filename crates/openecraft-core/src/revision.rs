@@ -127,6 +127,7 @@ pub(crate) fn symbol_details(o: &SymbolInst, n: &SymbolInst) -> Vec<Detail> {
         (tr_const!("Mirrored"), o.mirror.to_string(), n.mirror.to_string()),
         (tr_const!("Further placement of"), placement_of(o), placement_of(n)),
         (tr_const!("Function definition"), o.function_def.clone(), n.function_def.clone()),
+        (tr_const!("Adopted tag"), o.adopted.to_string(), n.adopted.to_string()),
         (tr_const!("Auxiliary function"), o.auxiliary.to_string(), n.auxiliary.to_string()),
     ]);
     let (ov, nv) = (o.values.to_map(), n.values.to_map());
@@ -671,6 +672,8 @@ pub fn change_in_next_revision<R>(prj: &mut Project, start: bool, date: &str, mu
 }
 
 fn finish_release(prj: &mut Project, i: usize, lock: bool) {
+    // Before the pages are locked: a net that was changed is wired by the rules of now, not as it was released before.
+    prj.revisions[i].wiring = crate::netlist::wiring_to_release(prj);
     if lock {
         for pg in prj.pages.iter_mut().filter(|pg| !pg.locked) {
             pg.locked = true;

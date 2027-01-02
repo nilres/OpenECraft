@@ -5,6 +5,15 @@ use crate::model::Project;
 use crate::symbols::Func;
 use std::collections::{HashMap, HashSet};
 
+/// The name that the potential symbol or interruption point of the pin `q` gives its net, and
+/// whether it is a potential symbol; none for other symbols and without a label. `symbols`: those
+/// of the project ([`Project::symbol_table`]), taken once for many pins.
+pub(crate) fn name_given<'a>(prj: &'a Project, symbols: &crate::symlib::Symbols, q: PinRef) -> Option<(&'a str, bool)> {
+    let s = prj.pages.get(q.page).and_then(|page| page.symbols.get(q.sym)).filter(|s| !s.label.is_empty())?;
+    let func = s.func(&*symbols.get(&s.sym)?);
+    matches!(func, Func::Potential | Func::Interruption).then_some((s.label.as_str(), func == Func::Potential))
+}
+
 /// The connections from a potential symbol (`a`) to the connection points of devices that no connection of
 /// `conns` ([`super::connections`]) has: a device alone on L2 is still wired to L2. A potential that joins
 /// several devices is their connections already and gives none. In the order of the pages.
@@ -38,6 +47,8 @@ pub fn supply_connections(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[
                 .and_then(|wire| crate::potentials::net_values(prj, nl, net, &mut passed).into_iter().find(|(id, _)| *id == wire.id))
                 .map_or_else(|| crate::potentials::props_of(prj, nl, net), |(_, p)| p);
             let name = nl.pin_net.get(&(prj.pages[b.page].symbols[b.sym].id, b.pin)).map_or(&net.name, |&n| &nl.nets[n].name).clone();
+            let data = crate::potentials::WireData::of(prj, &wires, &[]);
+            let data = if wire.is_some_and(|w| !w.cable.is_empty()) { data } else { data.or_defaults(prj, &props.potential) };
             Connection {
                 key: connection_key(prj, a, b),
                 net: name.clone(),
@@ -46,7 +57,11 @@ pub fn supply_connections(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[
                 b,
                 color: props.color,
                 cross_section: props.cross_section,
-                wire_type: wire.map_or_else(|| crate::potentials::wire_type_of(prj, &wires), |w| if w.wire_type.is_empty() { crate::potentials::wire_type_of(prj, &wires) } else { &w.wire_type }).to_string(),
+                wire_type: wire.map(|w| w.wire_type.clone()).filter(|t| !t.is_empty()).unwrap_or(data.wire_type),
+                part: String::new(),
+                length: 0.0,
+                feedthroughs: Vec::new(),
+                description: String::new(),
                 number: wire.and_then(|w| numbers.get(&w.id)).cloned().unwrap_or_default(),
                 cable: wire.map(|w| w.cable.clone()).unwrap_or_default(),
                 core: wire.map(|w| crate::potentials::row_core(prj, net, w)).unwrap_or_default(),
@@ -54,6 +69,7 @@ pub fn supply_connections(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[
                 joint: "",
                 wires: net.wires.as_slice().into(),
                 route_traced: false,
+                planned: false,
             }
         })
         .collect()

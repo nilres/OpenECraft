@@ -2,6 +2,8 @@
 (any)	(valfri)
 (missing main function)	(huvudfunktion saknas)
 (no part)	(ingen artikel)
+(open)	(öppen)
+(part not in project – synchronize parts)	(artikeln finns inte i projektet – synkronisera artiklar)
 - - closes a loop, not to scale	- - sluter en slinga, ej skalenlig
 // branch not to scale	// gren inte i skala
 1 · First circuit: push buttons and lamps	1 · Första kretsen: tryckknappar och lampor
@@ -37,6 +39,7 @@ A daylight factor lies between 0 and 100 %; 0 takes that of the use	En dagsljusf
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	En apparat eller ett tillbehör är skruvat på en plåt, men dess artikel anger inga fästhål, eller så sitter en apparat i dörren och dess artikel anger inget urtag. Borrmönstret och maskinernas program antar då två hål i motsatta hörn, eller ett urtag efter konturen (Ø 22.5 mm för manöver- och signalapparater), vilket kanske inte passar. Åtgärd: ange artikelns fästhål eller urtag från tillverkarens ritning, eller stäng av Bearbetning för objektet och gör dem för hand.
 A device tag must not be empty	En apparatbeteckning får inte vara tom
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Ett tyg släpper igenom 0 till 1 av ljuset, och dess öppningar är högst så stora
+A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	En funktion övertar sin beteckning från grannen i sökriktningen, men där ligger ingen, eller så har grannen nu en annan beteckning. Funktionen behåller den beteckning den hade. Åtgärd: flytta den bredvid sin apparat, överta beteckningen i dess egenskaper eller skriv in beteckningen så att den är dess egen.
 A harness goes with the source harness, an enclosure with the source panel	En kabelstam hör till källan harness, en kapsling till källan panel
 A harness or a cable accessory shows a tag other than the name of its device	En kabelstam eller ett kabeltillbehör visar en annan beteckning än namnet på sin apparat
 A let line is a variable, not an element	En let-rad är en variabel, inte ett element
@@ -49,6 +52,7 @@ A luminaire turns in steps of 90°	En armatur vrids i steg om 90°
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	En sammanslagning, rebase eller cherry-pick pågår: avbryt den först (git merge --abort, git rebase --abort eller git cherry-pick --abort) och kör sedan resolve_client_clash
 A name expected at the end of the program	Ett namn förväntas i slutet av programmet
 A name expected instead of {}	Ett namn förväntas i stället för {}
+A number for every level	Ett nummer för varje våning
 A page named {} already exists	Det finns redan en sida med namnet {}
 A page needs a name	En sida behöver ett namn
 A page of the PDF file has no size or is too large	En sida i PDF-filen har ingen storlek eller är för stor
@@ -76,6 +80,7 @@ A squash merge, a revert or files not merged yet are under way: undo it first (g
 A task area is at least 100 mm wide and deep	Ett synuppgiftsområde är minst 100 mm brett och djupt
 A task area lies between the floor and the ceiling at {} mm	Ett synuppgiftsområde ligger mellan golvet och taket på {} mm
 A template writes programs of sheets, not of copper bars	En mall skriver program för plåtar, inte för kopparskenor
+A terminal has at most {} levels	En plint har högst {} våningar
 A text of {} is closer than {} mm to a text of {}	En text från {} är närmare än {} mm från en text från {}
 A text of {} is {} mm high, less than the least height of {} mm	En text från {} är {} mm hög, mindre än den lägsta höjden {} mm
 A text of {} is {} mm high, less than {} mm	En text från {} är {} mm hög, mindre än {} mm
@@ -103,6 +108,7 @@ Accessory {} refers to the unknown cable {}	Tillbehör {} hänvisar till den ok�
 Accumulator	Hydraulackumulator
 Accuracy	Noggrannhet
 Accuracy class	Noggrannhetsklass
+Across	Tvärs över
 Activate option {} first: it hides content of these pages	Aktivera alternativet {} först: det döljer innehåll på de här sidorna
 Activate option {} in the target project first	Aktivera alternativet {} i målprojektet först
 Active channel of a safety pair	Aktiv kanal i ett säkerhetspar
@@ -118,6 +124,7 @@ Address {} is used by {} and {}	Adress {} används av {} och {}
 Adhesive	Lim
 Adjustable output voltage	Justerbar utspänning
 Administer the server	Administrera servern
+Adopted tags	Övertagna beteckningar
 Alarm limit H	Larmgräns H
 Alarm limit HH	Larmgräns HH
 Alarm limit L	Larmgräns L
@@ -163,11 +170,14 @@ Approvals	Godkännanden
 Approved by	Godkänd av
 Areas filled with a colour of their own are filled in the colour of their line.	Ytor fyllda med en egen färg fylls med färgen på sin linje.
 Arms {} and {}	Armar {} och {}
-As drawn	Som ritad
 Assemblies that contain themselves	Sammansättningar som innehåller sig själva
+Assembly overview	Byggruppsöversikt
+Assembly part	Byggruppens artikel
 Asset number	Inventarienummer
 Assumed	Antaget
+At most {} pieces can be drawn at once	Högst {} delar kan ritas på en gång
 Author of the last revision	Författare till den senaste revisionen
+Automatic connections do not run across it	Automatiska förbindelser går inte över den
 Autotransformer 1-phase	Autotransformator 1-fas
 Autotransformer 1-phase, adjustable	Autotransformator 1-fas, inställbar
 Autotransformer 3-phase	Autotransformator 3-fas
@@ -220,12 +230,14 @@ Bonding {}	Potentialutjämning {}
 Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)	Bokmärken efter sidträdet (structure, standard) eller i en grupp per sidtyp (page_type)
 Both ends	Båda ändar
 Bounce time	Studstid
+Boxes only	Endast apparatboxar
 Brake (electromagnetic)	Broms (elektromagnetisk)
 Brake torque	Bromsmoment
 Brake voltage	Bromsspänning
 Braking chopper	Bromschopper
 Braking resistor	Bromsmotstånd
 Branches	Förgreningar
+Break point on page {} lies on a wire: the connection is not interrupted	Brytpunkten på sidan {} ligger på en ledning: förbindelsen är inte bruten
 Breaking capacity (kA)	Brytförmåga (kA)
 Bridge on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Bryggan på sida {} passar inte sina ledare: den behöver en ledare i alla fyra riktningar och ingen anslutningspunkt där
 Bridge rectifier	Bryggriktare
@@ -253,7 +265,11 @@ Busbar systems	Skensystem
 Buzzer	Summer
 Buzzer BZ (JIS)	Summer BZ (JIS)
 By cross-section (thickest first)	Efter tvärsnitt (grövsta först)
+By designation	Efter beteckning
 By device	Efter apparat
+By external cables	Efter externa kablar
+By jumpers	Efter byglar
+By number	Efter nummer
 By position (top left first)	Efter position (överst till vänster först)
 By wire number	Efter ledningsnummer
 CH (Switzerland)	CH (Schweiz)
@@ -291,6 +307,7 @@ Cable {} is a {} cable on a {} connection	Kabel {} är en {}-kabel på en {}-ans
 Cable {} is used for {} bus connections	Kabel {} används för {} bussanslutningar
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} behöver en böjradie på {} mm, släpkedja {} har {} mm
 Cables and wire numbers	Kablar och ledningsnummer
+Calculated with these opened terminals closed: {}	Beräknat med dessa öppnade plintar slutna: {}
 Cam profile switch NC	Kurvbrytare, brytande
 Cam profile switch NO	Kurvbrytare, slutande
 Cam switch NC	Kambrytare, brytande
@@ -629,6 +646,7 @@ Downward shift of the connection point designations	Förskjutning av anslutnings
 Downwards	Nedåt
 Drag chain	Släpkedja
 Drawing number	Ritningsnummer
+Drawn	Ritad
 Drill	Borr
 Drilling	Borrning
 Drilling and milling centre	Borr- och fräscenter
@@ -815,6 +833,7 @@ Force	Kraft
 Fork terminal	Gaffelkabelsko
 Form {}	Form {}
 Format (placeholders)	Format (platshållare)
+Forms documentation	Formulärdokumentation
 Foundation earth electrode	Grundjordtag
 Frame size	Byggstorlek
 Free	Fri
@@ -1008,6 +1027,7 @@ In engineering	Under projektering
 In production	I produktion
 In the ceiling, along the walls	I taket, längs väggarna
 In the floor, along the walls	I golvet, längs väggarna
+In the order shown	I den visade ordningen
 Inches, decimal	Tum, decimala
 Inches, fractions	Tum, bråk
 Incoming supply	Inkommande matning
@@ -1026,6 +1046,7 @@ Inner wall {}, side {}	Innervägg {}, sida {}
 Input delay	Ingångsfördröjning
 Input voltage	Ingångsspänning
 Inputs from	Ingångar från
+Inputs used	Använda ingångar
 Inrush current	Inkopplingsström
 Inside (°C)	Inne (°C)
 Inside a square: a QR code with this content	I en kvadrat: en QR-kod med detta innehåll
@@ -1097,6 +1118,7 @@ Junction box with terminals	Kopplingsdosa med plintar
 Junction box with terminals three-phase	Kopplingsdosa med plintar trefas
 Keep a backup of a project file when it is saved	Behåll en säkerhetskopia av projektfilen när den sparas
 Keep free	Håll fritt
+Keep the letters, renew the number	Behåll bokstäverna, förnya numret
 Kelvin	Kelvin
 Key switch NC	Nyckelbrytare, brytande
 Key switch NC, latching	Nyckelbrytare, brytande, låsande
@@ -1138,6 +1160,9 @@ Lead time (days)	Ledtid (dagar)
 Leakage current	Läckström
 Leakage line	Läckledning
 Least height of the texts on the pages	Lägsta höjd på texterna på sidorna
+Leave out	Utelämna
+Leave these designations	Lämna dessa beteckningar
+Leave, but count	Lämna, men räkna med
 Left door leaf	Vänster dörrblad
 Left door leaf (front view)	Vänster dörrblad (frontvy)
 Left out, as they are links to a folder, to nothing or to a file that is not the project's: {}	Utelämnade, eftersom de är länkar till en mapp, till ingenting eller till en fil som inte hör till projektet: {}
@@ -1151,6 +1176,7 @@ Letter codes of the project	Projektets bokstavskoder
 Letter landscape	Letter liggande
 Letters (A, B, C)	Bokstäver (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Bokstäver före IEC 81346: -K1 relä och kontaktor, -H1 signallampa, -V1 diod, -Y1 magnetventil
+Level by level	Våning för våning
 Level sensor	Nivågivare
 Level switch	Nivåvakt
 Library items of the master library could not be put back: their former contents are in {}	Objekt i huvudbiblioteket kunde inte återställas: deras tidigare innehåll finns i {}
@@ -1240,7 +1266,10 @@ Manual switch NC, latching	Manuell brytare, brytande, låsande
 Manual switch NO	Manuell brytare, slutande
 Manual switch NO, latching	Manuell brytare, slutande, låsande
 Manufacturer's table	Tillverkarens tabell
+Manufacturers and suppliers	Tillverkare och leverantörer
 Manufacturing line (stations as levels)	Tillverkningslinje (stationer som nivåer)
+Mark at least two terminals to join	Markera minst två plintar att förena
+Mark at least {} terminals for {} levels	Markera minst {} plintar för {} våningar
 Marker {}	Märkning {}
 Marking (CSV)	Märkning (CSV)
 Marking (Excel)	Märkning (Excel)
@@ -1387,6 +1416,7 @@ Names structure identifier row {}, which the files do not have	Nämner rad {} i 
 Names {}, which the files do not have	Nämner {}, som filerna inte har
 Needs the right {}	Kräver rättigheten {}
 Neither an Excel workbook (.xlsx) nor a CSV file in UTF-8	Varken en Excel-arbetsbok (.xlsx) eller en CSV-fil i UTF-8
+Nesting level	Kapslingsnivå
 Net {}	Nät {}
 Nets	Nät
 Network (m)	Nät (m)
@@ -1437,6 +1467,7 @@ No wire {} in the list	Ingen ledning {} i listan
 No wires at the pins of {}	Inga ledare vid stiften på {}
 Nominal discharge current	Nominell avledningsström
 Non-return valve	Backventil
+None of the marked terminals has several levels	Ingen av de markerade plintarna har flera våningar
 Not a DWG file	Inte en DWG-fil
 Not a DXF file	Inte en DXF-fil
 Not a DXF file (binary DXF is not supported)	Inte en DXF-fil (binär DXF stöds inte)
@@ -1481,13 +1512,13 @@ Nothing was sent: another program changed {} in the master library meanwhile. Tr
 Nothing was sent: {} cannot be written ({})	Inget skickades: det går inte att skriva {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Inget skickades: {} skickar biblioteksobjekt till detta huvudbibliotek just nu ({}). Försök igen om en stund
 Nothing would be left in the macro box of {}: remove the box instead	Inget skulle bli kvar i makrorutan för {}: ta bort rutan i stället
+Number like the others	Numrera som de övriga
 Number of NC contacts	Antal brytande kontakter
 Number of NO contacts	Antal slutande kontakter
 Number of auxiliary functions	Antal hjälpfunktioner
 Number of changeover contacts	Antal växlande kontakter
 Number of columns of the plot frame	Antal kolumner i ritningsramen
 Number of cores	Antal ledare
-Number of devices	Antal apparater
 Number of functions	Antal funktioner
 Number of motor poles	Motorns poltal
 Number of pages	Antal sidor
@@ -1499,6 +1530,7 @@ Number of sheets	Antal blad
 Number of switch positions	Antal kopplingslägen
 Number of symbols	Antal symboler
 Number of undo steps	Antal ångra-steg
+Numbering schemes of terminals and pins	Numreringsscheman för plintar och stift
 Numbering schemes of the library items	Numreringsscheman för biblioteksobjekten
 Numbers (1, 2, 3)	Siffror (1, 2, 3)
 OK, Not OK or Not applicable	OK, Inte OK eller Ej tillämplig
@@ -1512,7 +1544,9 @@ Ohm	Ohm
 Ohmmeter	Ohmmeter
 Oil resistant	Oljebeständig
 On another computer, not looked at	På en annan dator, inte undersökt
+One number per block	Ett nummer per block
 One number per connection (shared by its wires)	Ett nummer per förbindelse (gemensamt för dess ledningar)
+One number per designation	Ett nummer per beteckning
 One number per wire (between two connection points)	Ett nummer per ledning (mellan två anslutningspunkter)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	En schemasida med potentialerna +24V / 0V, tryckknappar, en väljare, lampor och en säkring; artiklar och stycklista.
 One schematic page, the potentials of IEC 60204-1	En schemasida, potentialerna enligt IEC 60204-1
@@ -1561,6 +1595,7 @@ Output power	Uteffekt
 Output signal	Utgångssignal
 Output voltage	Utgångsspänning
 Outputs to	Utgångar till
+Outputs used	Använda utgångar
 Outside	Utanför
 Outside of wall {}	Utsidan av vägg {}
 Outside the folder that may be used	Utanför den mapp som får användas
@@ -1607,6 +1642,7 @@ PLC assignment list	PLC-tilldelningslista
 PLC card 8 digital inputs	PLC-kort 8 digitala ingångar
 PLC card 8 digital outputs	PLC-kort 8 digitala utgångar
 PLC card data of {} without PLC points	PLC-kortdata för {} utan PLC-anslutningar
+PLC card overview	Översikt över PLC-kort
 PLC card {} is not assigned to a station	PLC-kort {} är inte tilldelat någon station
 PLC card {}: station {} does not exist	PLC-kort {}: station {} finns inte
 PLC channel {}	PLC-kanal {}
@@ -1634,6 +1670,7 @@ Pack to the left	Skjut ihop åt vänster
 Pack to the right	Skjut ihop åt höger
 Pack upwards	Skjut ihop uppåt
 Page / column (3.4.1)	Sida / kolumn (3.4.1)
+Page by page	Sida för sida
 Page designation	Sidbeteckning
 Page designation (=A1+CAB1&EFS)	Sidbeteckning (=A1+CAB1&EFS)
 Page list	Sidlista
@@ -1678,13 +1715,13 @@ Part accessories	Artikeltillbehör
 Part description	Artikelbeskrivning
 Part differs	Artikeln skiljer sig
 Part note	Artikelanmärkning
-Part numbers	Artikelnummer
 Part {} contains itself: {}	Artikeln {} innehåller sig själv: {}
 Part {} has no position number in the bill of materials	Artikel {} har inget positionsnummer i stycklistan
 Part {} is {} in the PLM system (used by {})	Artikel {} är {} i PLM-systemet (används av {})
 Partial	Delvis
 Partition {}	Skiljevägg {}
 Partly cloudy sky	Delvis molnig himmel
+Parts list (per device)	Artikellista (per apparat)
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Artiklar behöver data om effektförlust för verifieringen av temperaturstegring (IEC 61439-1, 10.10)
 Pascal	Pascal
 Passing NO contact, both directions	Impulskontakt slutande, i båda riktningarna
@@ -1716,9 +1753,11 @@ Pin side	Stiftsida
 Pin side (male)	Stiftsida (hane)
 Pin terminal	Stiftkabelsko
 Pin {} of plug {} has only the other side	Stift {} på kontaktdonet {} har bara den andra sidan
+Pins	Stift
 Pipe	Rörledning
 Piston diameter	Kolvdiameter
 Piston rod diameter	Kolvstångsdiameter
+Placed macros	Placerade makron
 Planned	Planerad
 Plant	Anläggning
 Plant number	Anläggningsnummer
@@ -1727,12 +1766,14 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Plast
 Plastic enclosure	Plastkapsling
 Plate {}	Plåt {}
+Plot frame documentation	Ritningsramdokumentation
 Plot frame of the page	Sidans ritningsram
 Plot frame {} comes from standard {}, further down the list than {}	Ritningsramen {} kommer från standarden {}, längre ner i listan än {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Kontaktdon med sina artiklar: en givare på M12 och en ventil på M8, en fläkt och dess termostat på GX16- och GX12-kontakter, en summer på en D-sub 9 och en manöverpanel på en flatkabel mellan två IDC-hylsor; kontaktfönstret visar stiftbeläggningen för varje kontakt på dess anslutningssidor med ledarnas färger.
 Plug data of {} without pins	Kontaktdonsdata för {} utan stift
 Plug female socket	Kontaktdon honhylsa
 Plug male pin	Kontaktdon hanstift
+Plug overview	Kontaktdonsöversikt
 Plug pin and socket	Kontaktdonsstift och hylsa
 Plug pin {}	Kontaktstift {}
 Plug pins	Kontaktstift
@@ -1828,6 +1869,7 @@ Program default	Programmets standard
 Project description	Projektbeskrivning
 Project description on one line	Projektbeskrivning på en rad
 Project number	Projektnummer
+Project options overview	Översikt över projektalternativ
 Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Projektegenskaper, inställningar, formulär, symboler och artiklar; en tom sida, inga apparater eller kablar
 Project property of the property database (by key)	Projektegenskap i egenskapsdatabasen (via nyckeln)
 Project revision	Projektrevision
@@ -1881,6 +1923,7 @@ Pushbutton NO	Tryckknapp slutande
 Pyramid roof	Tälttak
 QR code	QR-kod
 Qty	Antal
+Qty per assembly	Antal per byggrupp
 RCD {} mA	RCD {} mA
 Radian	Radian
 Radiation	Strålning
@@ -1941,16 +1984,19 @@ Released pages cannot be deleted	Frisläppta sidor kan inte tas bort
 Remote I/O	Distribuerad I/O
 Remote I/O {} has no controller	Distribuerad I/O {} har ingen styrenhet
 Reopen the last project at start	Öppna det senaste projektet igen vid start
+Replace by the number	Ersätt med numret
 Replace needs the text to find	Ersätt behöver texten som ska sökas
 Replacement part number	Artikelnummer för ersättningsartikel
 Replacement table {} comes from standard {}, further down the list than {}	Ersättningstabellen {} kommer från standarden {}, längre ner i listan än {}
 Replacement tables	Ersättningstabeller
 Report block {} stays out of date: {}	Rapportblock {} förblir inaktuellt: {}
+Report definition	Rapportdefinition
 Report definition {} comes from standard {}, further down the list than {}	Rapportdefinitionen {} kommer från standarden {}, längre ner i listan än {}
 Report definitions	Rapportdefinitioner
 Report form	Rapportformulär
 Report kind	Rapporttyp
 Report pages	Rapportsidor
+Report scheme	Rapportschema
 Report scheme {} comes from standard {}, further down the list than {}	Rapportschemat {} kommer från standarden {}, längre ner i listan än {}
 Report schemes	Rapportscheman
 Report {} is not available: the plugin that provides it is not loaded	Rapporten {} är inte tillgänglig: insticksprogrammet som tillhandahåller den är inte inläst
@@ -2071,6 +2117,7 @@ Scenario step	Scenariosteg
 Schematic (multi-line)	Kretsschema (flerlinje)
 Schematic A4 portrait	Kretsschema A4 stående
 Screen fabric, 5 % open	Screentyg, 5 % öppet
+Search direction of tag adoption	Sökriktning för övertagande av beteckning
 Second	Sekund
 Second end only	Endast andra änden
 Secondary voltage	Sekundärspänning
@@ -2254,6 +2301,7 @@ Strip (mm)	Avskalning (mm)
 Strip element {}	Plintradselement {}
 Strip elements	Plintradselement
 Strip {} already has {} spare terminals	Plintraden {} har redan {} reservplintar
+Strip {} does not use main terminals: its parts are those of the whole strip	Plintraden {} använder inga huvudplintar: dess artiklar är hela plintradens
 Stripping from (mm)	Avisolering från (mm)
 Stripping to (mm)	Avisolering till (mm)
 Stroke	Slaglängd
@@ -2317,6 +2365,7 @@ Switches, pushbuttons	Brytare, tryckknappar
 Switchgear assembly {}	Kopplingsutrustning {}
 Switching frequency	Kopplingsfrekvens
 Switching output	Kopplingsutgång
+Symbol overview	Symbolöversikt
 Symbol {} belongs to no device: it is no placement of a function	Symbol {} hör inte till någon apparat: den är ingen placering av en funktion
 Symbol {} is no cable shield	Symbol {} är ingen kabelskärm
 Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	Symbolen {} i standarden {} har en annan funktion än den medföljande som den ersätter: näten på dess sidor kan vara andra
@@ -2363,6 +2412,9 @@ Terminal strip overview	Plintradsöversikt
 Terminal strip {}	Plintrad {}
 Terminal strips and PLC addresses	Plintrader och PLC-adresser
 Terminal {}	Plint {}
+Terminal {} is drawn with {} connection points, its template has {}	Plint {} är ritad med {} anslutningspunkter, dess funktionsmall har {}
+Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Plint {} är öppen: dess sidor är separata nät; skydd, kabeldimensionering, laster och kortslutning beräknas med den sluten
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Plint {} på plintraden {} har artikeln {} från sitt område: ändra områdets artikel vid dess huvudplint
 Terminal, square (CH)	Plint, kvadratisk (CH)
 Termination (from)	Avslutning (från)
 Termination (to)	Avslutning (till)
@@ -2370,6 +2422,9 @@ Tessellation quality of imported 3D models	Tessellationskvalitet för importerad
 Text file	Textfil
 Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Text på varje sidas bokmärke med ritningshuvudenas platshållare, t.ex. {sheet} {page.description}; {prop:…} för valfri egenskap hos sidan eller projektet (standard: sidans fullständiga namn och beskrivningen)
 Text sizes are heights of the capitals (ISO 3098)	Textstorlekar är versalhöjder (ISO 3098)
+Text the machine prints at the end of every wire (as text_from)	Text som maskinen skriver ut i slutet av varje ledare (som text_from)
+Text the machine prints at the start of every wire, e.g. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} and {section} stand for the values of the wire	Text som maskinen skriver ut i början av varje ledare, t.ex. {wire} {to}; {wire}, {from}, {to}, {harness}, {color} och {section} står för ledarens värden
+Text the machine prints between the ends of every wire (as text_from)	Text som maskinen skriver ut mellan ändarna på varje ledare (som text_from)
 Texts of further placements dropped, as their functions have others: {}	Texter från ytterligare placeringar togs bort, eftersom deras funktioner har andra: {}
 Texts of symbols that show a parameter of the placed symbol	Texter i symboler som visar en parameter för den placerade symbolen
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-makrot {} kommer från standarden {}: för att ändra projektets eget, ta bort det från standarden eller ta bort standarden ur listan
@@ -2404,6 +2459,7 @@ The comment does not end	Kommentaren avslutas inte
 The comparison scheme {} has more than one rule for the kind {}	Jämförelseschemat {} har mer än en regel för typen {}
 The comparison scheme {} has no usable matching key for the kind {}	Jämförelseschemat {} har ingen användbar matchningsnyckel för typen {}
 The computer ID does not belong to project {}	Dator-ID:t hör inte till projektet {}
+The condition of the report block {} fails: {}	Villkoret för rapportblocket {} misslyckas: {}
 The conditions of the options {} and {} both hold, but only one option of the group {} can be active	Villkoren för alternativen {} och {} är båda uppfyllda, men bara ett alternativ i gruppen {} kan vara aktivt
 The configuration is not a JSON object	Konfigurationen är inte ett JSON-objekt
 The connection point at {} has no name.	Anslutningspunkten vid {} har inget namn.
@@ -2416,7 +2472,6 @@ The daylight of the plot is set to a moment, and its reference point has no lati
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demoprojektet: PLC-in- och utgångar, skåplayout med skenor, kabelkanaler och dörrapparater, dörrkabelstam och motorkabel.
 The drawing has more than one symbol (block OEC_SYMBOL)	Ritningen har mer än en symbol (block OEC_SYMBOL)
 The drawing has more than {} MB	Ritningen är större än {} MB
-The drawing has more than {} objects	Ritningen har fler än {} objekt
 The drawing has more than {} points	Ritningen har fler än {} punkter
 The drawing has no closed outline	Ritningen har ingen sluten kontur
 The drawing of page {} cannot be read: {}	Ritningen på sidan {} kan inte läsas: {}
@@ -2494,10 +2549,12 @@ The netlist has no connectors (references J, P, X, CN, TB): name the components 
 The next free id is already in use	Nästa lediga ID används redan
 The node {} does not lie between two segments	Noden {} ligger inte mellan två segment
 The node {} has connectors: its segments end there	Noden {} har kontaktdon: dess segment slutar där
+The number of devices must be between 1 and {}	Antalet apparater måste vara mellan 1 och {}
 The number of the simulation step is too large: {}	Talet i simuleringssteget är för stort: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Numreringsschemat som valts för revisionsindexet finns inte längre i någon standard i projektet och gäller inte: välj ett annat eller återställ dess fil
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Numreringsschemat för typen {} kommer från standarden {}, längre ner i listan än {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Numreringsschemat för typen {} kommer från standarden {}: för att ändra projektets eget, ta bort det från standarden eller ta bort standarden ur listan
+The numbering scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Numreringsschemat {} kommer från standarden {}: för att ändra projektets eget, ta bort det ur standarden eller ta bort standarden ur listan
 The operation journal cannot be written ({}): {}	Operationsjournalen kan inte skrivas ({}): {}
 The operation journal stopped: its lines are not written	Operationsjournalen har stoppats: dess rader skrivs inte
 The option needs a name	Alternativet behöver ett namn
@@ -2514,8 +2571,11 @@ The page {} belongs in {}	Sidan {} hör hemma i {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	De handritade sidorna med sina apparater; inga rapportsidor, borrmönster eller modellvyer
 The pages were changed after the submission; submit the revision again	Sidorna ändrades efter att de skickades; skicka revisionen igen
 The pairs the current passes through name connection point {}, which the definition does not have	Paren som strömmen passerar nämner anslutningspunkten {}, som definitionen inte har
+The part is a PE terminal, the terminal is not	Artikeln är en PE-plint, det är inte plinten
+The part is {} terminals, the area has {}	Artikeln är {} plintar, området har {}
 The part numbers {} differ only in case	Artikelnumren {} skiljer sig bara i versaler och gemener
 The part {} belongs in {}	Artikeln {} hör hemma i {}
+The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Artiklarna ger beteckningen {} mer än en gång, eller så har en som inte numreras den redan; markera raderna som ska numreras
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Lösenordet till en PDF har upp till 127 bokstäver, siffror och tecken från det engelska tangentbordet
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Schemat ritar skärmen vid andra ändar än kabeln anger; förbindningslistan följer schemat. Åtgärd: placera en kabelskärmsymbol vid varje ände där skärmen är ansluten, eller ändra ändarna för kabelns skärm.
 The plot boundary crosses itself	Tomtgränsen korsar sig själv
@@ -2524,6 +2584,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Ritningsramen {} kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotstilstabellen kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
 The position numbers would go beyond {}: choose a smaller start or step	Positionsnumren skulle överskrida {}: välj en mindre start eller ett mindre steg
+The prefix and the suffix cannot contain @, ? or a comma	Prefixet och suffixet får inte innehålla @, ? eller kommatecken
 The program name is longer than {} characters	Programnamnet är längre än {} tecken
 The program name {} is no number like that of the first program: set digits as its end (rework_suffix)	Programnamnet {} är inget nummer som det första programmets: ange siffror som slut (rework_suffix)
 The program name {} is taken, reserved or too long: the program is called {}	Programnamnet {} är upptaget, reserverat eller för långt: programmet heter {}
@@ -2584,6 +2645,7 @@ The separator of join stays its first argument	Avgränsaren för join förblir d
 The sides of the outline cross or touch each other	Konturens sidor korsar eller rör varandra
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simuleringen stannade vid {} s i steget {}: kretsen och PLC-programmet har för mycket att beräkna. Vänta kortare tid eller ge PLC:n en längre cykel
 The slanted walls of {} rooms: they got corners at right angles	De sneda väggarna i {} rum: de har fått räta hörn
+The start is 0 to {}, the step 1 to {}	Startvärdet är 0 till {}, steget 1 till {}
 The subproject needs a name	Delprojektet behöver ett namn
 The symbol connects the shield of a cable, and no cable is chosen for it or the shield was removed. Fix: choose the cable and its shield in the properties of the symbol, or delete the symbol.	Symbolen ansluter en kabels skärm, men ingen kabel är vald eller skärmen har tagits bort. Åtgärd: välj kabeln och dess skärm i symbolens egenskaper, eller ta bort symbolen.
 The symbol has no connection points.	Symbolen har inga anslutningspunkter.
@@ -2594,6 +2656,7 @@ The symbol {} would have other connection points than the one it replaces: missi
 The template has no section	Mallen har inget avsnitt
 The template is longer than {} characters	Mallen är längre än {} tecken
 The template of {} has no section [{}]	Mallen för {} har inget avsnitt [{}]
+The terminal is a PE terminal, the part is not	Plinten är en PE-plint, det är inte artikeln
 The text to find must not be empty	Söktexten får inte vara tom
 The time of day is 0 to 24 hours	Klockslaget är 0 till 24 timmar
 The time zone is -12 to 14 hours from UTC	Tidszonen är -12 till 14 timmar från UTC
@@ -2645,7 +2708,6 @@ Through-beam sensor, 3-wire	Envägsfotocell, 3-tråds
 Through-beam sensor, 4-wire	Envägsfotocell, 4-tråds
 Through-beam transmitter	Envägsfotocell, sändare
 Thyristor	Tyristor
-Tightening torque	Åtdragningsmoment
 Tilted on a flat roof	Lutat på platt tak
 Time a key point stays marked after the pointer left it	Tid som en nyckelpunkt förblir markerad efter att pekaren lämnat den
 Time function	Tidsfunktion
@@ -2666,6 +2728,7 @@ Timer relay coil, off-delay	Tidreläspole, frånslagsfördröjd
 Timer relay coil, on-delay	Tidreläspole, tillslagsfördröjd
 Title block {} comes from standard {}, further down the list than {}	Namnrutan {} kommer från standarden {}, längre ner i listan än {}
 Title blocks and report forms	Namnrutor och rapportformulär
+Title page	Titelsida
 To order	Att beställa
 To the left	Åt vänster
 To the right	Åt höger
@@ -2759,6 +2822,7 @@ Unknown object: {}	Okänt objekt: {}
 Unknown order of the bookmarks: {}	Okänd ordning för bokmärkena: {}
 Unknown page aspect: {}	Okänd sidaspekt: {}
 Unknown placeholder {} in the file name	Okänd platshållare {} i filnamnet
+Unknown placeholder {} in the text of a wire, use {}	Okänd platshållare {} i texten för en ledare, använd {}
 Unknown placeholder {} in the text of the bookmarks	Okänd platshållare {} i bokmärkenas text
 Unknown revision	Okänd revision
 Unknown scope {}, use all or new	Okänd omfattning {}, använd all eller new
@@ -2835,6 +2899,7 @@ Wattmeter and varmeter, recording	Watt- och varmeter, registrerande
 Wattmeter, recording	Wattmeter, registrerande
 Wavemeter	Våglängdsmätare
 Wearing part	Slitdel
+Weight (kg)	Vikt (kg)
 Weld stud	Svetsbult
 Weld studs	Svetsbultar
 Wetted material	Medieberört material
@@ -3039,6 +3104,7 @@ yellow	gul
 {} cannot be sent: another item of the master library has its file {}	{} kan inte skickas: ett annat objekt i huvudbiblioteket har dess fil {}
 {} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	{} kan inte skickas: ett annat objekt i huvudbiblioteket har denna nyckel (skicka även det objektet, eller byt namn på detta)
 {} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	{} kan inte skickas: projektet har det inte i en egen fil (dess nyckel eller filnamn är inte unikt)
+{} cannot exchange its tag with itself	{} kan inte byta beteckning med sig själv
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} ändringar i operationsjournalen står i konflikt med ändringar som gjorts i filerna under tiden: filerna behåller sina värden
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} ändringar i operationsjournalen fanns ännu inte i filerna: de har tillämpats igen på filerna som ett annat program har ändrat sedan dess
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} ändringar av hela fält i operationsjournalen kan inte tillämpas igen: journalen innehåller inte deras värden
@@ -3068,6 +3134,7 @@ yellow	gul
 {} has no door or window {}	{} har ingen dörr eller fönster {}
 {} has no input or output {}	{} har ingen ingång eller utgång {}
 {} has no input {}	{} har ingen ingång {}
+{} has no number at its end to count on	{} har inget nummer i slutet att räkna vidare på
 {} has no part {}	{} har ingen artikel {}
 {} has nothing to manufacture	{} har inget att tillverka
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} har projektet öppet med OpenECraft {} (anslutningsversion {}), det här programmet är OpenECraft {} (anslutningsversion {}): alla som delar mappen måste använda samma version
@@ -3081,6 +3148,7 @@ yellow	gul
 {} is a built-in scheme	{} är ett inbyggt schema
 {} is a busbar machine and makes no sheets	{} är en skenbearbetningsmaskin och tillverkar inga plåtar
 {} is a cable or a harness and cannot be merged with a device	{} är en kabel eller ett kablage och kan inte slås ihop med en apparat
+{} is a cable or a harness and cannot exchange its tag with a device	{} är en kabel eller en kabelstam och kan inte byta beteckning med en apparat
 {} is a colour code of IEC 60757	{} är en färgkod enligt IEC 60757
 {} is a further placement of a function with another device tag	{} är en ytterligare placering av en funktion med en annan apparatbeteckning
 {} is a further placement of a placement, not of a function	{} är en ytterligare placering av en placering, inte av en funktion
@@ -3107,6 +3175,7 @@ yellow	gul
 {} is no luminaire for the ceiling	{} är ingen takarmatur
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} är inget namn på en ingång: små bokstäver, siffror och _, inte ett ord i formatspråket
 {} is no structure: enter it as =A1+CAB1	{} är ingen struktur: ange den som =A1+CAB1
+{} is no terminal: only a terminal can be drawn in pieces	{} är ingen plint: bara en plint kan ritas i delar
 {} is no valid library item of the kind {}: it was not applied	{} är inget giltigt biblioteksobjekt av typen {}: det tillämpades inte
 {} is no valid name: letters, digits and _, not starting with a digit	{} är inget giltigt namn: bokstäver, siffror och _, får inte börja med en siffra
 {} is not a busbar machine	{} är inte en skenbearbetningsmaskin
@@ -3115,6 +3184,7 @@ yellow	gul
 {} is not a connection point, e.g. -K1:13	{} är ingen anslutningspunkt, t.ex. -K1:13
 {} is not a name	{} är inget namn
 {} is not a property of {}	{} är inte en egenskap för {}
+{} is not a terminal part	{} är ingen plintartikel
 {} is not a time	{} är ingen tid
 {} is not a variable for whole numbers	{} är ingen variabel för heltal
 {} is not an approver of this project	{} är inte godkännare för det här projektet
@@ -3209,6 +3279,7 @@ yellow	gul
 {}: PV arrays {} and {} lie over each other	{}: solcellsfälten {} och {} ligger över varandra
 {}: \"{}\" is not one of {}	{}: \"{}\" är inte ett av {}
 {}: a TT system needs a residual current device	{}: ett TT-system kräver en jordfelsbrytare
+{}: a cable has 1 to {} cores	{}: en kabel har 1 till {} ledare
 {}: a layer name has at most {} characters	{}: ett lagernamn har högst {} tecken
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: ett lagernamn har bara bokstäverna A till Z, siffror och tecknen _ - $ .
 {}: a shield is drawn, but the cable is set to have none	{}: en skärm är ritad, men kabeln är inställd utan skärm
@@ -3217,6 +3288,8 @@ yellow	gul
 {}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)	{}: en ledning på {} mm² är klenare än anslutningspunkten tar (minst {} mm²)
 {}: accessory {} fits none of the device's parts	{}: tillbehöret {} passar inte till någon av enhetens artiklar
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: manöverdonet {} ligger {} mm över golvet, rekommenderat {} … {} mm
+{}: adopts its tag, but no function lies in its search direction; it keeps the tag it had	{}: övertar sin beteckning, men ingen funktion ligger i dess sökriktning; den behåller den beteckning den hade
+{}: adopts its tag, but the function in its search direction is {} now	{}: övertar sin beteckning, men funktionen i dess sökriktning är nu {}
 {}: air-termination rod {} stands off the roofs	{}: spetsledare {} står utanför taken
 {}: auxiliary function(s) without main function	{}: hjälpfunktion(er) utan huvudfunktion
 {}: block {} has no terminal on level {}	{}: block {} har ingen plint på våning {}
@@ -3231,6 +3304,8 @@ yellow	gul
 {}: characters of this name that could end a comment or a line are written as _ in the program	{}: tecken i det här namnet som kan avsluta en kommentar eller en rad skrivs som _ i programmet
 {}: column {} holds a formula without a value: {}	{}: kolumnen {} innehåller en formel utan värde: {}
 {}: compression method not supported	{}: komprimeringsmetoden stöds inte
+{}: conductors of different cross-sections are entered as a list of cores	{}: ledare med olika area anges som en lista med ledare
+{}: connection point {} of terminal {} is drawn {} times	{}: anslutningspunkt {} på plint {} är ritad {} gånger
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: symbolens anslutningspunkter {} är kopplade; bara en ritning utan ledningar kan vara en parkorsreferens
 {}: connection points {} used by {} functions (pages {})	{}: anslutningspunkter {} används av {} funktioner (sidor {})
 {}: core {} is not a core of the cable ({})	{}: ledare {} är inte en ledare i kabeln ({})
@@ -3278,6 +3353,7 @@ yellow	gul
 {}: mounting planes {} and {} run into each other	{}: monteringsplanen {} och {} går in i varandra
 {}: mounting problem {}: {}	{}: monteringsproblem {}: {}
 {}: no consumption data for {}	{}: inga förbrukningsdata för {}
+{}: no cross-section, e.g. 4x1.5 or 4G1.5	{}: ingen ledararea, t.ex. 4x1.5 eller 4G1.5
 {}: no drilling data, holes or cutouts on the {} are assumed: {}	{}: inga borrdata, hål eller urtag på {} är antagna: {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ingen bygelartikel för bygel {} (tekniska data Jumper för plintartikeln)
 {}: no light	{}: inget ljus
@@ -3295,6 +3371,8 @@ yellow	gul
 {}: operations per year needed for the B10d of {}	{}: antal manövrer per år krävs för B10d för {}
 {}: part {} is not in the project parts	{}: artikel {} finns inte bland projektets artiklar
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: artikel {} finns inte bland projektartiklarna (Artikelhantering › synkronisera)
+{}: part {} of main terminal {} has no function template for terminals {}, they have no part	{}: artikel {} för huvudplint {} har ingen funktionsmall för plintarna {}, de har ingen artikel
+{}: part {} of main terminal {} is not known, terminals {} have no part	{}: artikel {} för huvudplint {} är okänd, plintarna {} har ingen artikel
 {}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: stötkortslutningsström {} kA vid samlingsskensystemet {} över dess märktoppström {} kA
 {}: pin {} is not a pin of the part {}	{}: stift {} är inte ett stift i artikeln {}
 {}: pin {} placed {} times	{}: stift {} placerat {} gånger
@@ -3324,12 +3402,17 @@ yellow	gul
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: svängram {} kan inte svänga ut: dess fria kant skulle slå i skåpets sida
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: svängram {} kan inte svänga ut: {} på dess baksida skulle slå i skåpets sida
 {}: symbol {} draws no main function; exchange the symbol first	{}: symbol {} ritar ingen huvudfunktion; byt symbolen först
+{}: symbol {} has not as many connection points as the terminal	{}: symbolen {} har inte lika många anslutningspunkter som plinten
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbol {} har {} anslutningspunkter, den ritade symbolen har {}
 {}: symbol {} is no function of this device	{}: symbolen {} är ingen funktion hos denna apparat
+{}: terminal {} cannot be opened, its type is {}; disconnect, switching and fuse terminals can	{}: plint {} kan inte öppnas, dess typ är {}; frånskiljnings-, brytar- och säkringsplintar kan det
 {}: terminal {} does not stand next to its block {}	{}: plint {} står inte bredvid sitt block {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: plint {} finns redan; en andra symbol på den våningen vore samma plint
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: plint {} har i projektfilen en våning som inte är 1 till 9; den räknas som ingen våning
+{}: terminal {} shows connection points {}, which part {} does not have	{}: plint {} visar anslutningspunkterna {}, som artikeln {} inte har
+{}: terminal {} stands on one block with terminal {} before it, only the first terminal of a block can be a main terminal	{}: plint {} står på samma block som plint {} före den, bara den första plinten i ett block kan vara huvudplint
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: plint {} står på blocket av en plint som inte finns på plintraden
+{}: terminal {} stands on the block of terminal {}, but in another area	{}: plint {} står på blocket för plint {}, men i ett annat område
 {}: terminal {} uses {} levels, its part {} has {}	{}: plint {} använder {} våningar, dess artikel {} har {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: plintarna {} ligger {} mm över golvet, minst {} mm krävs
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: 3D-modellen av {} är {} mm, kapslingen {} mm: den används inte, 3D-vyn visar enkla väggar
@@ -3364,6 +3447,7 @@ yellow	gul
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: åskskyddet har inga väggar att löpa längs: byggnaden har inga rum eller tak
 {}: the module {} of PV array {} has no electrical data	{}: modulen {} i solcellsfält {} har inga elektriska data
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: paren som strömmen passerar passar inte anslutningspunkterna i dess funktionsdefinition, beräkningarna stannar där
+{}: the part of terminal {} names no connection point that is not drawn yet; give the number of pieces	{}: artikeln för plint {} anger ingen anslutningspunkt som inte redan är ritad; ange antalet delar
 {}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: projektet gick tillbaka till sitt läge ({}), eller historiken visar inte att källans gjordes av det. Det ersätts bara när du väljer objektet
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: märkströmmen \"{}\" som angetts för apparaten är inget tal över 0, beräkningarna tar artikelns
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: märkeffekten \"{}\" som angetts för apparaten är inget tal över 0, beräkningarna tar artikelns
@@ -3372,10 +3456,12 @@ yellow	gul
 {}: the station has no port {}	{}: stationen har ingen port {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: strängarna i solcellsfält {} kopplar {} moduler, fältet har {}
 {}: the symbol is the function of further placements	{}: symbolen är funktionen för ytterligare placeringar
+{}: the terminal itself is on page {}, which is not evaluated; a piece needs it on a schematic page	{}: själva plinten finns på sidan {}, som inte utvärderas; en del behöver den på en schemasida
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) är större än arbetsområdet för {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} är {} mm tjock, {} klarar högst {} mm
 {}: there is no letter-code class {}	{}: det finns ingen bokstavskodsklass {}
 {}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: detta är den enda placeringen av huvudfunktionen; flytta rollen med set_main_function eller ta bort apparaten med delete_device
+{}: two terminals would be {}; number them first, so that every designation is there once	{}: två plintar skulle heta {}; numrera dem först, så att varje beteckning finns bara en gång
 {}: voltage drop checked with {} A, the most that flows by the rated currents of {} and of the protective device in front	{}: spänningsfallet kontrollerat med {} A, den högsta strömmen enligt märkströmmarna för {} och skyddsapparaten före
 {}: voltage drop from the supply to {} not verified: {} % where the loads draw the most they can, above {} %	{}: spänningsfall från matningen till {} inte verifierat: {} % om lasterna drar sin högsta ström, över {} %
 {}: voltage drop {} V ({} %) above {} %	{}: spänningsfall {} V ({} %) över {} %

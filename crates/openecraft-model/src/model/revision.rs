@@ -33,6 +33,10 @@ pub struct Revision {
     /// Review round: counts the submissions; approvals of earlier rounds are void.
     #[serde(skip_serializing_if = "is_zero")]
     pub round: u32,
+    /// The connection points of each net without drawn targets and without an order of its own in the order the release wired
+    /// them (decision D-H8): it counts while the pages of the net are released. None in a revision released before.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub wiring: Vec<Vec<super::connection::PinKey>>,
     /// The snapshot of a project folder that holds the pages (`revisions/<snapshot>.json`, plan 3.19):
     /// its record on disk has no pages then. Empty until a save of a folder takes it, and while
     /// the pages are those of [`Revision::project`] (#1178).
