@@ -1233,7 +1233,7 @@ impl App {
                 PartsAction::ImportForms(text) => self.import_forms(ctx, &text),
                 PartsAction::Message(m) => self.notify(ctx, m),
                 PartsAction::EditSymbol(key) => self.edit_symbol(key),
-                PartsAction::ChooseClass { number, in_project } => self.part_classes = Some(super::part_classes_ui::ClassDialog::new(vec![number], !in_project, in_project)),
+                PartsAction::ChooseClass { number, in_project } => self.part_classes = Some(Box::new(super::part_classes_ui::ClassDialog::new(vec![number], !in_project, in_project))),
                 PartsAction::ResetDatabase => self.reset_parts_database(ctx),
             }
         }

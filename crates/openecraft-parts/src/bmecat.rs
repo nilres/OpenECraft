@@ -345,10 +345,10 @@ fn read(text: &str, options: CatalogOptions) -> Result<CatalogParts, String> {
     };
     let reading = Reading { supplier, currency, scheme, tree: tree.as_ref(), class: class.as_ref() };
     let parts = products(&root, &reading)?;
-    if !scheme.number.trim().is_empty() {
+    if !scheme.number.trim().is_empty() || !scheme.prefix.trim().is_empty() {
         let mut seen = std::collections::HashSet::new();
         if let Some(p) = parts.iter().find(|p| !seen.insert(p.number.as_str())) {
-            return Err(format!("the pattern of the part numbers gives {} to several products", p.number));
+            return Err(format!("the import scheme gives the part number {} to several products", p.number));
         }
     }
     Ok(CatalogParts { parts, scheme: scheme.name.clone(), tree, tree_error })

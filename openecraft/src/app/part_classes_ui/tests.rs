@@ -71,7 +71,7 @@ fn a_catalog_is_read_with_its_scheme_and_its_parts_get_a_class_of_its_tree() {
         Ok(())
     })
     .unwrap();
-    app.part_classes = Some(ClassDialog::new(vec!["SMP.100".into()], true, true));
+    app.part_classes = Some(Box::new(ClassDialog::new(vec!["SMP.100".into()], true, true)));
     ctx.run_ui(egui::RawInput::default(), |ui| app.part_classes_window(ui.ctx())).drop_without_applying_deltas();
     let (dialog, class) = (app.part_classes.take().unwrap(), tree.class(tree.find("1201").unwrap()).unwrap());
     app.assign_class(&ctx, &dialog, &class);
@@ -89,7 +89,7 @@ fn a_catalog_is_read_with_its_scheme_and_its_parts_get_a_class_of_its_tree() {
 #[test]
 fn a_file_of_classes_is_opened_and_a_broken_one_is_told() {
     let (mut app, ctx) = app();
-    app.part_classes = Some(ClassDialog::new(vec!["A.1".into(), "A.2".into()], true, false));
+    app.part_classes = Some(Box::new(ClassDialog::new(vec!["A.1".into(), "A.2".into()], true, false)));
     app.read_classes(&ctx, b"code;name;parent\n1;A;1\n".to_vec());
     finish(&mut app, &ctx);
     assert!(app.class_tree.is_none());

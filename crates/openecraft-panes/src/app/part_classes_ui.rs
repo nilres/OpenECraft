@@ -18,11 +18,13 @@ pub struct ClassDialog {
     pub find: String,
     /// The place of the chosen class in the tree.
     pub chosen: Option<usize>,
+    /// The places found for a text in a tree: a search reads every class.
+    found: Option<(String, Arc<ClassTree>, Vec<usize>)>,
 }
 
 impl ClassDialog {
     pub fn new(parts: Vec<String>, database: bool, project: bool) -> ClassDialog {
-        ClassDialog { parts, database, project, find: String::new(), chosen: None }
+        ClassDialog { parts, database, project, find: String::new(), chosen: None, found: None }
     }
 }
 
@@ -86,7 +88,10 @@ pub fn class_form(ui: &mut egui::Ui, dialog: &mut ClassDialog, tree: Option<&Arc
                 branch(ui, tree, &tree.roots, &mut dialog.chosen);
                 return;
             }
-            let found: Vec<usize> = tree.search(&dialog.find).collect();
+            if !dialog.found.as_ref().is_some_and(|(text, of, _)| *text == dialog.find && Arc::ptr_eq(of, tree)) {
+                dialog.found = Some((dialog.find.clone(), tree.clone(), tree.search(&dialog.find).collect()));
+            }
+            let found = dialog.found.as_ref().map_or(&[][..], |(_, _, found)| found);
             for &i in found.iter().take(DRAWN) {
                 let path = tree.path(i).into_iter().map(|c| c.name.as_str()).collect::<Vec<_>>().join(" / ");
                 if let Some(class) = tree.at(i) {

@@ -239,7 +239,7 @@ pub struct App {
     /// The dialog of the last import of parts.
     parts_import: Option<parts_import_ui::PartsImport>,
     /// The dialog that chooses the class of parts, and the classes of the last catalog or file opened.
-    part_classes: Option<part_classes_ui::ClassDialog>,
+    part_classes: Option<Box<part_classes_ui::ClassDialog>>,
     class_tree: Option<std::sync::Arc<openecraft_core::parts::classes::ClassTree>>,
     /// The folder of the EPLAN symbol library exports imports take missing definitions from (desktop), and its
     /// index, locked by an import for as long as it reads.

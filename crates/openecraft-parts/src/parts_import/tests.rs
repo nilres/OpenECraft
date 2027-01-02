@@ -108,6 +108,11 @@ fn a_catalog_without_a_scheme_reads_as_before_and_with_a_broken_tree_too() {
 fn a_pattern_that_gives_one_number_twice_is_refused() {
     let s = PartsImportScheme { number: "{prefix}.{class}".into(), ..scheme() };
     assert!(read_catalog(CATALOG, CatalogOptions { scheme: Some(&s), class: "12", ..Default::default() }).unwrap_err().contains("several"));
+    // A prefix alone joins the numbers of two makers.
+    let s = PartsImportScheme { name: "Sample".into(), prefix: "SMP".into(), ..Default::default() };
+    let product = |maker: &str, id: &str| format!("<PRODUCT><SUPPLIER_PID>{id}</SUPPLIER_PID><PRODUCT_DETAILS><DESCRIPTION_SHORT>Lamp</DESCRIPTION_SHORT><MANUFACTURER_NAME>{maker}</MANUFACTURER_NAME><MANUFACTURER_TYPE_DESCR>B-1</MANUFACTURER_TYPE_DESCR></PRODUCT_DETAILS></PRODUCT>");
+    let text = format!("<BMECAT><HEADER/><T_NEW_CATALOG>{}{}</T_NEW_CATALOG></BMECAT>", product("One", "1"), product("Two", "2"));
+    assert!(read_catalog(&text, CatalogOptions { scheme: Some(&s), ..Default::default() }).unwrap_err().contains("SMP.B-1"));
 }
 
 #[test]

@@ -156,7 +156,7 @@ fn import(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         read.parts.retain(|p| only.contains(&p.number));
     }
-    let known: std::collections::HashSet<&str> = ctx.project().parts.iter().map(|p| p.number.as_str()).collect();
+    let mut known: std::collections::HashSet<String> = ctx.project().parts.iter().map(|p| p.number.clone()).collect();
     let listed: Vec<Value> = read.parts.iter().take(LISTED).map(|p| json!({ "part": p.number, "description": p.description, "class": p.class, "group": p.group, "subgroup": p.subgroup, "in_project": known.contains(p.number.as_str()) })).collect();
     let replaced = read.parts.iter().filter(|p| known.contains(p.number.as_str())).count();
     let out = json!({ "scheme": read.scheme, "parts": listed, "count": read.parts.len(), "replaced": replaced, "classes_error": read.tree_error });
@@ -164,8 +164,12 @@ fn import(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let scheme = asked.as_ref().or_else(|| all.iter().find(|s| s.name == read.scheme));
         ctx.edit(|prj| {
             for part in &read.parts {
-                if !parts::refresh_from_catalog(prj, part, scheme, read.tree.as_ref()) {
+                if known.insert(part.number.clone()) {
                     prj.parts.push(part.clone());
+                } else if scheme.is_some() {
+                    parts::refresh_from_catalog(prj, part, scheme, read.tree.as_ref());
+                } else {
+                    parts::refresh_in_project(prj, part);
                 }
             }
             Ok(())

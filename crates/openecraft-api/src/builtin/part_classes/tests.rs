@@ -49,6 +49,17 @@ fn a_catalog_is_imported_with_a_class_of_the_tree_and_the_scheme_is_used_again()
 }
 
 #[test]
+fn without_a_scheme_a_part_of_the_project_keeps_what_the_user_gave_it() {
+    let mut s = new_session();
+    run(&mut s, "import_catalog_parts", json!({ "text": CATALOG })).unwrap();
+    let count = s.project().unwrap().parts.len();
+    s.project_mut().unwrap().parts[0].manufacturer = "Own name".into();
+    run(&mut s, "import_catalog_parts", json!({ "text": CATALOG })).unwrap();
+    let parts = &s.project().unwrap().parts;
+    assert_eq!((parts.len(), parts[0].manufacturer.as_str()), (count, "Own name"));
+}
+
+#[test]
 fn what_cannot_be_imported_is_refused() {
     let mut s = new_session();
     let mut refused = |name: &str, args: Value| run(&mut s, name, args).unwrap_err();
