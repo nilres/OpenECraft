@@ -569,6 +569,7 @@ Click the ends of the inner walls; every click starts the next one, ends near a 
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	곡선이 지나는 점을 클릭 · 더블 클릭, {} 또는 오른쪽 클릭으로 스플라인 완료 · Esc로 종료
 Click to add a node of the route network	클릭하여 경로 네트워크의 노드 추가
 Click to add to the selected text.	선택한 텍스트에 추가하려면 클릭하세요.
+Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	클릭하여 다음 조각 그리기 · 아직 그려지지 않은 연결 지점: {} · Esc로 종료
 Click to insert · Esc cancel	클릭하여 삽입 · Esc 취소
 Click to place a comment	클릭하여 주석 배치
 Click to place the markup text	클릭하여 마크업 텍스트 배치

@@ -1441,6 +1441,12 @@ pub fn level_problems(prj: &Project, strip: &str) -> Vec<String> {
 
 /// [`level_problems`], each with the ids of the terminals it is about.
 pub fn level_findings(prj: &Project, strip: &str) -> Vec<(String, Vec<u64>)> {
+    level_findings_with(prj, strip, &prj.pieces())
+}
+
+/// [`level_findings`] with the pieces of the distributed terminals of the project ([`Project::pieces`]), for a caller that
+/// asks for many strips.
+pub fn level_findings_with(prj: &Project, strip: &str, pieces: &std::collections::HashMap<u64, Vec<(usize, usize)>>) -> Vec<(String, Vec<u64>)> {
     let mut v = Vec::new();
     let layout = strip_layout(prj, strip);
     let list = terminals(prj, strip);
@@ -1487,7 +1493,7 @@ pub fn level_findings(prj: &Project, strip: &str) -> Vec<(String, Vec<u64>)> {
         }
     }
     v.extend(areas::findings(prj, strip));
-    v.extend(distributed::findings(prj, strip));
+    v.extend(distributed::findings(prj, strip, pieces));
     v
 }
 
