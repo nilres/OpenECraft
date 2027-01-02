@@ -597,6 +597,15 @@ nombre, o si Windows lo reserva, se añade una suma de comprobación y el plan l
 cuando antes de él se añade o se quita un armario o una chapa. Un programa Heidenhain lleva el mismo
 nombre dentro, y una plantilla lo tiene como `{program}`.
 
+*Espacio de montaje › Mecanizado* abre el mecanizado de un armario: cada cara mecanizada, cada plano de
+montaje y las barras de cobre con su máquina, sus operaciones, su tiempo y su programa CNC, y debajo de
+la tabla lo que no se hace como está dibujado, con el motivo. La máquina de una cara se elige en la
+tabla. *Estrategia de mecanizado* tiene los ajustes de `machining_strategy`, y *Máquinas y herramientas*
+las máquinas con sus herramientas, excepciones, formato de programa y nombres; una máquina cambiada se
+guarda con *Aplicar*, en un solo paso de deshacer. El icono de una fila guarda su programa, *Guardar
+programas…* todos en un archivo ZIP (la exportación `cnc_programs`), y *Entregar como orden* los
+registra como orden de fabricación.
+
 ## Cableado virtual y grados de llenado de las canaletas
 
 Cada conexión del esquema entre dispositivos colocados se tiende desde su punto de
