@@ -17,7 +17,8 @@ use openecraft_core::model::connection::ConnectionKey;
 use openecraft_core::model::line::{Shield, ShieldExtent};
 use openecraft_core::netlist::{self, Connection};
 use openecraft_core::cable_voltage::{self, CableVoltage, Status};
-use openecraft_core::{ops, structure};
+use openecraft_core::line::{self, AgainstPart};
+use openecraft_core::ops;
 use serde_json::{json, Value};
 use openecraft_view::ViewParams;
 use std::sync::Arc;
@@ -34,6 +35,8 @@ struct Drawn {
     hoses: Vec<(ConnectionKey, String)>,
     /// The rated voltage of the cables beside what they carry.
     volts: std::collections::HashMap<String, CableVoltage>,
+    /// The cores of the cables with a part beside those of the part ([`line::against_part`]).
+    parts: std::collections::HashMap<String, Option<AgainstPart>>,
 }
 
 /// The Cables pane: the cables of the view.
@@ -156,6 +159,7 @@ impl CablesPane {
             (self.wires, self.wires_of) = (openecraft_core::render::cable_wires(prj, &session.analysis.connections), state);
             self.drawn.named = named_cores(prj);
             self.drawn.volts = cable_voltage::cables(prj, &session.analysis.connections).into_iter().map(|v| (v.tag.clone(), v)).collect();
+            self.drawn.parts = prj.cables.iter().filter(|c| !c.part.is_empty() && c.media.is_cable()).map(|c| (c.tag.clone(), line::against_part(prj, c))).collect();
             // A netlist older than the project can name what is gone: the hoses stay until it is current.
             if session.analysis_current() {
                 self.drawn.hoses = hose_labels(prj, &session.analysis.open);
@@ -191,6 +195,7 @@ impl CablesPane {
                             // The cores in their order, which the next wires take; each with its wires.
                             let list = c.core_list();
                             let rows = core_wires(&list, &used);
+                            let against = drawn.parts.get(&c.tag);
                             for (i, core) in list.iter().enumerate() {
                                 let menu = row_menu::begin(ui, ("core", &c.tag, row_menu::content(core)));
                                 ui.horizontal_wrapped(|ui| {
@@ -207,6 +212,9 @@ impl CablesPane {
                                         ui.weak(core.as_str());
                                     }
                                     rows[i].iter().for_each(|w| link(ui, w));
+                                    if against.and_then(Option::as_ref).is_some_and(|a| a.in_part.get(i) == Some(&false)) {
+                                        ui.colored_label(crate::style::warning(), tr("not in the part")).on_hover_text(tr_fmt!("Part {} has no core of this designation", c.part));
+                                    }
                                     // A repeated designation shares the row of its first core.
                                     if !list[..i].contains(core) {
                                         ui.add_enabled_ui(cores, |ui| core_row(ui, session, drawn, c, core, choices, &mut out.command));
@@ -216,6 +224,9 @@ impl CablesPane {
                             }
                             if let Some((v, text)) = drawn.volts.get(&c.tag).and_then(|v| Some((v, voltage_text(v)?))) {
                                 ui.colored_label(if v.status() == Status::Fail { crate::style::error() } else { crate::style::neutral() }, text);
+                            }
+                            if let Some((text, open)) = against.and_then(|a| part_text(a.as_ref())) {
+                                ui.colored_label(if open { crate::style::neutral() } else { crate::style::warning() }, text);
                             }
                             ui.add_enabled_ui(cores, |ui| shield_rows(ui, c, &mut out.command));
                             // Wires with a core the cable does not have come after them.
@@ -238,6 +249,10 @@ impl CablesPane {
                                 out.rename = Some(c.id);
                                 ui.close();
                             }
+                            if c.generated && ui.add_enabled(cores, egui::Button::new(tr("Keep as manual cable"))).on_hover_text(tr("Later runs of Generate cables leave it alone")).on_disabled_hover_text(row.unwrap_or_default()).clicked() {
+                                out.command = Some(("keep_generated_cables", json!({ "cables": c.tag })));
+                                ui.close();
+                            }
                             for (all, text, hint) in [
                                 (false, tr("Reassign cores"), tr("Protective conductors on protective cores, shields on shields, colour and cross-section as the wires ask; cores that fit stay")),
                                 (true, tr("Reassign all cores"), tr("The same rules, all cores anew in the order of the drawing")),
@@ -247,9 +262,15 @@ impl CablesPane {
                                     ui.close();
                                 }
                             }
+                            let mut known = c.length_known(prj);
+                            if ui.add_enabled(can.cores, egui::Checkbox::new(&mut known, tr("Length known"))).on_hover_text(tr("The length entered stays: planning the routes does not write over it")).clicked() {
+                                out.command = Some(("set_cable", json!({ "cable": c.tag, "fixed_length": known })));
+                                ui.close();
+                            }
                             if ui.add_enabled(line.is_none(), egui::Button::new(tr("Draw cable definition"))).on_disabled_hover_text(line.unwrap_or_default()).clicked() {
                                 out.draw = Some(c.tag.clone());
                             }
+                            ui.add_enabled_ui(cores, |ui| pairs_menu(ui, c, &mut out.command));
                         });
                     }
                 });
@@ -278,6 +299,10 @@ fn core_row(
     let mut spare = row.is_some_and(|r| r.spare);
     if ui.checkbox(&mut spare, tr("Spare")).on_hover_text(tr("Reserved, not used")).changed() {
         *command = Some(("set_core_spare", json!({ "cable": c.tag, "core": core, "spare": spare })));
+    }
+    let pair = c.pair_of(core);
+    if !pair.is_empty() {
+        ui.weak(tr_fmt!("Pair {}", pair)).on_hover_text(tr("Twisted with the other cores of this pair"));
     }
     if drawn.named.contains(&(c.tag.clone(), core.to_string())) {
         if let Some(text) = connections.iter().find(|k| k.cable == c.tag && k.core == core).and_then(|k| ends(prj, k)) {
@@ -315,6 +340,32 @@ pub fn voltage_text(v: &CableVoltage) -> Option<String> {
         (_, None, _) => tr("Rated voltage not verified: neither the cable nor its part states one").to_string(),
         _ => tr_fmt!("Rated voltage {}: not verified, the voltage of some connections or between two phases is not known", v.text),
     })
+}
+
+/// Which cores of `c` are twisted with each other, for its context menu.
+fn pairs_menu(ui: &mut egui::Ui, c: &Cable, command: &mut Option<(&'static str, Value)>) {
+    ui.menu_button(tr("Core pairs"), |ui| {
+        for (args, text) in [
+            (json!({ "cable": c.tag, "size": 2 }), tr("In pairs, in the order of the cores")),
+            (json!({ "cable": c.tag, "size": 4 }), tr("In star quads, in the order of the cores")),
+            (json!({ "cable": c.tag, "pairs": "" }), tr("No pairs")),
+        ] {
+            if ui.button(text).clicked() {
+                *command = Some(("set_core_pairs", args));
+                ui.close();
+            }
+        }
+    });
+}
+
+/// What the pane says below the cores about the part of the cable, and whether it only says that nothing could be
+/// compared. Nothing when the cable has every core of the part.
+pub fn part_text(against: Option<&AgainstPart>) -> Option<(String, bool)> {
+    match against {
+        None => Some((tr("Cores against the part: not verified, the part is unknown or states none").to_string(), true)),
+        Some(a) if a.missing.is_empty() => None,
+        Some(a) => Some((tr_fmt!("Cores of the part the cable does not have: {}", a.missing.join(" ")), false)),
+    }
 }
 
 /// The shield rows of `c`, each to remove, and the shields to add.
