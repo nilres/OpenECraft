@@ -430,7 +430,8 @@ fn copy_device_data(stage: &Project, to: &mut Project, copied: &mut Copied) -> B
             to.devices.insert(t.clone(), d);
         }
         if let Some(s) = stage.strips.get(t) {
-            parts.extend(s.accessories.iter().map(|a| a.part.clone()));
+            // One beside a terminal that is not copied stays behind.
+            parts.extend(s.accessories.iter().filter(|a| a.terminal == 0 || stage.pages.iter().any(|p| p.symbols.iter().any(|x| x.id == a.terminal))).map(|a| a.part.clone()));
             to.strips.insert(t.clone(), s.clone());
         }
         if let Some(p) = stage.plugs.get(t) {

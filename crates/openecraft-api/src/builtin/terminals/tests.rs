@@ -1123,6 +1123,12 @@ fn the_part_of_an_accessory_goes_with_its_terminal() {
     let mut to = Project::default();
     openecraft_core::transfer::copy_pages_at(&prj, &[page], &mut to, 0, None).unwrap();
     assert!(has(&to.parts));
+    // Beside a terminal on a page that is not copied it stays behind, and so does its part.
+    let mut apart = prj.clone();
+    apart.strips.get_mut("-X1").unwrap().accessories[0].terminal = u64::MAX;
+    let mut to = Project::default();
+    openecraft_core::transfer::copy_pages_at(&apart, &[page], &mut to, 0, None).unwrap();
+    assert!(!has(&to.parts) && to.strips.values().all(|d| d.accessories.is_empty()));
     let sub = openecraft_core::subproject::extract(&mut prj, "Power", "", &[id], "").unwrap();
     assert!(has(&sub.parts) && sub.strips["-X1"].accessories.len() == 1);
 }
