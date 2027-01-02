@@ -182,7 +182,8 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   sien. Les prix ne sont jamais convertis : un article sans prix dans la devise choisie montre `?`,
   de même que les sommes dont il fait partie. Colonne CSV `Prices` (un objet JSON par devise). En
   ligne de commande / MCP, `set_part_data` définit les textes, les prix et la règle de variante d'un
-  article du projet.
+  article du projet, `paste_part_data` reporte des domaines choisis d'un article sur plusieurs autres et
+  `compare_parts` met des articles côte à côte.
 - **Données de montage typées** par article (onglet *Montage*) : distances (haut, bas,
   gauche, droite, avant, CEM, espace de service), trous de fixation avec filetage,
   découpes de porte, frontales et de face (plusieurs par article, chacune ronde ou rectangulaire

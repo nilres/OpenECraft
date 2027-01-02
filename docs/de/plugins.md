@@ -1222,6 +1222,12 @@ folgt den Regeln erneut für ein `tag` oder jedes Gerät und listet `changed` (`
 `description`, `note` und `price`; die Einstellung `project.part_currency` wählt die Währung, die Auswertungen und
 Exporte zeigen.
 
+`paste_part_data` überträgt `areas` der Daten des Artikels `from` in einem Schritt auf viele `parts` des Projekts:
+`texts`, `classification`, `purchasing`, `technical`, `documents`, `mounting`, `functions`, `macros`, `accessories`,
+`components`, `graphics` und `lifecycle`. Ein Bereich wird als Ganzes übernommen; Nummern und Hersteller bleiben. Die
+Antwort nennt `changed` (`part`, `areas`). `compare_parts` gibt 2 bis 10 `parts` Wert für Wert als `rows` (`field`,
+`area`, `key` eines technischen Werts, `values` in der Reihenfolge der Artikel, `differs`), mit `differences` nur die, die sich unterscheiden.
+
 `set_part_macro` gibt einem Artikel des Projekts die Makros seines Herstellers (`native_macro` der
 Artikeldaten): `macro` ist ein Fenstermakro als JSON, `panel_macro` der Name eines 3D-Makros des Projekts mit
 einem Element des Artikels; ohne beide hat der Artikel keines. `place_part` ohne `variant` und `tag` zeichnet

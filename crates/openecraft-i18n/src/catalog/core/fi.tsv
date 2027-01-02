@@ -2359,7 +2359,6 @@ Part accessories	Osien lisävarusteet
 Part description	Osan kuvaus
 Part differs	Osa poikkeaa
 Part note	Osan huomautus
-Part numbers	Osanumerot
 Part variants that are their own base	Osamuunnelmat, jotka ovat oma kantansa
 Part {} contains itself: {}	Osa {} sisältää itsensä: {}
 Part {} has no position number in the bill of materials	Osalla {} ei ole positionumeroa osaluettelossa

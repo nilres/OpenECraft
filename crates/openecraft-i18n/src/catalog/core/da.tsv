@@ -1673,7 +1673,6 @@ Part accessories	Artikeltilbehør
 Part description	Artikelbeskrivelse
 Part differs	Artikel afviger
 Part note	Artikelbemærkning
-Part numbers	Artikelnumre
 Part {} contains itself: {}	Artiklen {} indeholder sig selv: {}
 Part {} has no position number in the bill of materials	Artiklen {} har intet positionsnummer i styklisten
 Part {} is {} in the PLM system (used by {})	Artikel {} er {} i PLM-systemet (bruges af {})

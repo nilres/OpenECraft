@@ -179,7 +179,8 @@ rápido.
   artículo muestra el suyo. Los precios nunca se convierten: un artículo sin precio en la moneda
   elegida muestra `?`, igual que las sumas de las que forma parte. Columna CSV `Prices` (un objeto
   JSON por moneda). En la línea de comandos / MCP, `set_part_data` define los textos, los precios y
-  la regla de variante de un artículo del proyecto.
+  la regla de variante de un artículo del proyecto, `paste_part_data` pasa áreas elegidas de un artículo a
+  muchos otros y `compare_parts` pone artículos uno al lado del otro.
 - **Datos de montaje tipificados** por artículo (pestaña *Montaje*): distancias (arriba,
   abajo, izquierda, derecha, frente, CEM, espacio de servicio), taladros de montaje con
   rosca, recortes de puerta, frontales y de cara (varios por artículo, cada uno redondo o

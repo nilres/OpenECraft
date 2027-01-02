@@ -1587,7 +1587,6 @@ Part accessories	부품 액세서리
 Part description	부품 설명
 Part differs	부품이 다름
 Part note	부품 메모
-Part numbers	부품 번호
 Part {} has no position number in the bill of materials	부품 {}에 자재 명세서의 위치 번호가 없습니다
 Part {} is {} in the PLM system (used by {})	부품 {}은(는) PLM 시스템에서 {} 상태입니다({}에서 사용)
 Partial	부분
