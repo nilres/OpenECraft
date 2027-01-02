@@ -4553,6 +4553,63 @@ fn the_points_of_a_busbar_placed_one_after_another_need_no_designations() {
     assert_eq!(twice(s.project().unwrap()), ["1", "2", "3"].map(|n| format!("-X9: designation '{n}' used more than once")));
 }
 
+/// The wires of a bundle go in under a number and leave it under the same one (roadmap F06.10).
+#[test]
+fn the_wires_of_a_bundle_are_connected_by_their_numbers() {
+    let mut s = new_session();
+    let id = s.project_mut().unwrap().new_id();
+    s.project_mut().unwrap().pages.push(openecraft_core::model::Page::new(id, "ZZ2", "", openecraft_core::model::PageKind::Schematic));
+    s.project_mut().unwrap().pages[0].wires.clear();
+    let row = |s: &mut Session, args: Value| run(s, "place_symbol", args).unwrap()["symbols"].as_array().unwrap().iter().map(|x| x["id"].as_u64().unwrap()).collect::<Vec<_>>();
+    let entry = row(&mut s, json!({ "page": "1", "symbol": "bundle_point", "x": 60, "y": 60, "count": 3, "pitch": 20 }));
+    let point = |s: &Session, id: u64| {
+        let x = s.project().unwrap().pages.iter().flat_map(|p| &p.symbols).find(|x| x.id == id).unwrap().clone();
+        (x.bundle().unwrap().to_string(), x.label)
+    };
+    assert_eq!(entry.iter().map(|id| point(&s, *id)).collect::<Vec<_>>(), ["1", "2", "3"].map(|n| ("B1".to_string(), n.to_string())));
+    let other = row(&mut s, json!({ "page": "1", "symbol": "bundle_point", "bundle": "B7", "x": 60, "y": 200, "count": 1 }));
+    assert_eq!(point(&s, other[0]), ("B7".into(), "1".into()));
+    assert!(run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "bundle": "B1", "x": 200, "y": 200 })).is_err());
+    // A copy is the other end, on another page too.
+    let prj = s.project_mut().unwrap();
+    let clip = openecraft_core::ops::copy_with_data(prj, 0, &entry.iter().copied().collect());
+    let other_page = prj.pages.iter().position(|p| p.name == "ZZ2").unwrap();
+    openecraft_core::ops::paste(prj, other_page, &clip, openecraft_core::geom::p(60.0, 120.0));
+    let exit: Vec<u64> = prj.pages[other_page].symbols.iter().map(|x| x.id).collect();
+    assert_eq!(exit.iter().map(|id| point(&s, *id)).collect::<Vec<_>>(), entry.iter().map(|id| point(&s, *id)).collect::<Vec<_>>());
+    let mut coil = |page: &str, tag: &str, point: u64| {
+        let made = run(&mut s, "place_symbol", json!({ "page": page, "symbol": "coil", "x": 200, "y": 100, "tag": tag })).unwrap()["id"].as_u64().unwrap();
+        let prj = s.project().unwrap();
+        let at = |id: u64| {
+            let x = prj.pages.iter().flat_map(|p| &p.symbols).find(|x| x.id == id).unwrap();
+            let q = prj.symbol(&x.sym).unwrap().pin_world(0, x.pos, x.rot, x.mirror);
+            [q.x, q.y]
+        };
+        let points = json!([at(made), [at(made)[0], at(point)[1]], at(point)]);
+        run(&mut s, "add_wire", json!({ "page": page, "points": points })).unwrap();
+        made
+    };
+    let (a, b) = (coil("1", "-K71", entry[1]), coil("ZZ2", "-K72", exit[1]));
+    let ends: Vec<[u64; 2]> = run(&mut s, "list_connections", json!({})).unwrap().as_array().unwrap().iter().map(|c| [&c["from"], &c["to"]].map(|e| e["symbol"].as_u64().unwrap())).filter(|e| e.contains(&a) || e.contains(&b)).collect();
+    assert_eq!(ends.len(), 1, "one connection through the bundle: {ends:?}");
+    assert!(ends[0].contains(&a) && ends[0].contains(&b), "{ends:?}");
+    let nl = openecraft_core::netlist::Netlist::build(s.project().unwrap(), true);
+    let net = |id: u64| nl.connection_point_net.get(&(id, 0));
+    assert!(net(entry[1]) == net(exit[1]) && net(entry[0]) != net(entry[1]));
+    let found = |s: &Session| {
+        let an = openecraft_analysis::builtin_analysis(s.project().unwrap());
+        let check = openecraft_analysis::checks::builtin().into_iter().find(|c| c.name == "bundle_points").unwrap();
+        (check.run)(s.project().unwrap(), &an).unwrap().iter().map(|i| i.message()).collect::<Vec<_>>()
+    };
+    assert!(found(&s).is_empty(), "{:?}", found(&s));
+    // A third point of a number, and one in no bundle.
+    run(&mut s, "copy_items", json!({ "page": "1", "ids": [entry[0]], "dx": 0, "dy": 80 })).unwrap();
+    run(&mut s, "set_properties", json!({ "object": format!("function:{}", other[0]), "values": { "function.connection_scope": "" } })).unwrap();
+    let messages = found(&s);
+    assert_eq!(messages.len(), 2, "{messages:?}");
+    assert!(messages.iter().any(|m| m.contains("B1: 3 connection points have the number 1")) && messages.iter().any(|m| m.contains("is in no bundle")), "{messages:?}");
+}
+
 /// The first point of a bar names the other pages of the bar once each, and their points name the first.
 #[test]
 fn the_points_of_a_busbar_refer_to_its_first_and_back() {

@@ -3175,6 +3175,7 @@ Nothing was taken over	Nichts wurde übernommen	Rien n'a été repris	No se ha a
 Number contacts automatically (13/14, 21/22 …)	Kontakte automatisch nummerieren (13/14, 21/22 …)	Numéroter les contacts automatiquement (13/14, 21/22 …)	Numerar los contactos automáticamente (13/14, 21/22 …)
 Number cores	Adern nummerieren	Numéroter les conducteurs	Numerar conductores
 Number devices	Betriebsmittel nummerieren	Numéroter les appareils	Numerar dispositivos
+Number in the bundle	Nummer im Bündel	Numéro dans le faisceau	Número en el haz
 Number of entries	Anzahl der Einträge	Nombre d'entrées	Número de entradas
 Number of objects	Anzahl der Objekte	Nombre d'objets	Número de objetos
 Number of points	Anzahl der Punkte	Nombre de points	Número de puntos
@@ -5321,6 +5322,7 @@ The plugin of wiring is switched off	Das Plugin der Verdrahtung ist ausgeschalte
 The plugin {} is switched off	Das Plugin {} ist ausgeschaltet	Le plugin {} est désactivé	El plugin {} está desactivado
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Die aus früheren Sitzungen behaltenen Plugins konnten nicht gelesen werden. Sie bleiben, wie sie sind; jetzt aus einer Datei geladene Plugins gelten nur für diese Sitzung.	Les plugins conservés des sessions précédentes n'ont pas pu être lus. Ils restent tels quels ; les plugins chargés maintenant depuis un fichier ne valent que pour cette session.	No se pudieron leer los plugins conservados de sesiones anteriores. Se quedan como están; los plugins cargados ahora desde un archivo solo valen para esta sesión.
 The plugins of the last session are still being read. Try again in a moment.	Die Plugins der letzten Sitzung werden noch gelesen. Versuchen Sie es gleich noch einmal.	Les plugins de la dernière session sont encore en cours de lecture. Réessayez dans un instant.	Los plugins de la última sesión aún se están leyendo. Inténtelo de nuevo en un momento.
+The point is connected with the one of the same number in this bundle, on any page	Der Anschluss ist mit dem derselben Nummer in diesem Bündel verbunden, auf jeder Seite	Le raccordement est relié à celui du même numéro dans ce faisceau, sur n'importe quelle page	La conexión está unida a la del mismo número en este haz, en cualquier página
 The point the handle is on; choosing one moves the item there	Der Punkt, auf dem der Anfasspunkt liegt; eine Auswahl verschiebt das Element dorthin	Le point sur lequel se trouve le point d'accroche ; en choisir un y déplace l'élément	El punto en el que está el punto de agarre; al elegir uno, el elemento se mueve allí
 The point the item is held by when it is moved or mounted	Der Punkt, an dem das Element beim Verschieben und Montieren gehalten wird	Le point par lequel l'élément est tenu quand il est déplacé ou monté	El punto por el que se sujeta el elemento al moverlo o montarlo
 The point's coordinates in the coordinate reference system	Die Koordinaten des Punkts im Koordinatenreferenzsystem	Les coordonnées du point dans le système de coordonnées de référence	Las coordenadas del punto en el sistema de referencia de coordenadas

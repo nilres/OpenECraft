@@ -621,6 +621,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "continuous_connections" => openecraft_core::netlist::junctions::idle_passages(prj),
         "cable_definitions" => openecraft_core::cabledef::problems(prj),
         "safety" => openecraft_core::safety::problems(prj),
+        "bundle_points" => bundles::points(prj),
         "wiring_marks" => check_wiring_marks(prj, &an.wiring),
         "ferrule_sizes" => check_ferrule_sizes(prj, &an.ends, &an.wiring),
         "preplanning" => openecraft_core::preplanning::issues(prj, &an.index, openecraft_core::settings::max_planning_level(prj)),
@@ -962,7 +963,7 @@ fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project
 type Edit = fn(&mut Project);
 
 /// The checks that were the last to read everything, each with an edit of what it reads that changes its issues.
-const LAST_CHECKS: [(&str, Edit); 16] = [
+const LAST_CHECKS: [(&str, Edit); 17] = [
     ("harnesses", |prj| {
         let id = prj.new_id();
         prj.harnesses.push(openecraft_core::model::harness::Harness { id, tag: "-WH99".into(), ..Default::default() });
@@ -977,6 +978,11 @@ const LAST_CHECKS: [(&str, Edit); 16] = [
         let id = prj.new_id();
         let page = prj.pages.iter().position(|p| p.kind == PageKind::Schematic).expect("a schematic");
         prj.pages[page].junctions.push(openecraft_core::model::Junction { id, pos: openecraft_core::geom::p(4.0, 4.0), ..Default::default() });
+    }),
+    ("bundle_points", |prj| {
+        let id = prj.new_id();
+        let page = prj.pages.iter().position(|p| p.kind == PageKind::Schematic).expect("a schematic");
+        prj.pages[page].symbols.push(SymbolInst { id, sym: openecraft_core::symbols::BUNDLE_POINT.into(), label: "1".into(), pins: vec![String::new()], pos: openecraft_core::geom::p(4.0, 8.0), ..Default::default() });
     }),
     // Only a splice lets a conductor through at pairs of its connection points.
     ("continuous_connections", |prj| {

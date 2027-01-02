@@ -235,7 +235,6 @@ Build the floor plans of the sheets as a building with levels and rooms in the l
 Building (levels and rooms as locations)	Edifício (pavimentos e salas como localizações)
 Building 1	Edifício 1
 Buildings, levels and shafts	Edifícios, pavimentos e shafts
-Bundle	Feixe
 Bundle list	Lista de feixes
 Bundle {}	Feixe {}
 Bundle Ø {} mm	Feixe Ø {} mm

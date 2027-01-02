@@ -237,7 +237,6 @@ Build the floor plans of the sheets as a building with levels and rooms in the l
 Building (levels and rooms as locations)	Budynek (kondygnacje i pomieszczenia jako miejsca montażu)
 Building 1	Budynek 1
 Buildings, levels and shafts	Budynki, kondygnacje i szyby
-Bundle	Wiązka
 Bundle list	Lista wiązek
 Bundle {}	Wiązka {}
 Bundle Ø {} mm	Ø wiązki {} mm

@@ -345,6 +345,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             LABEL,
             FUNCTION_TEXT,
             PINS,
+            optional("bundle", Kind::Str, tr_const!("Bundle of a bundle connection point, e.g. B1; without it that of the last point of the page. The point takes the next number of the bundle")),
             optional("count", Kind::Int, tr_const!("Places a row of so many symbols, each with the next tag, terminal or contact number; a tag names the strip or the device of contacts. The answer lists them as symbols. Not with label or pins; autoconnect joins them")),
             optional("pitch", Kind::Num, tr_const!("Spacing of the row in mm, in steps of 4 mm; without it the width of the symbol in steps of 8 mm")),
             optional("down", Kind::Bool, tr_const!("The row runs down the page instead of to the right")),
@@ -1774,7 +1775,13 @@ fn place_symbol_at(prj: &mut Project, a: &Args, pos: P) -> Result<Value, String>
         return Err(why);
     }
     let tag = tag.as_deref();
-    let ctx = tag.map(|tag| PlaceCtx::of_tag(&def, tag)).unwrap_or_default();
+    let mut ctx = tag.map(|tag| PlaceCtx::of_tag(&def, tag)).unwrap_or_default();
+    if let Some(bundle) = a.str("bundle").map(str::trim).filter(|b| !b.is_empty()) {
+        if def.key != openecraft_core::symbols::BUNDLE_POINT {
+            return Err(tr("Only a bundle connection point is in a bundle").to_string());
+        }
+        ctx.last_bundle = Some(bundle.into());
+    }
     let mut sym = ops::new_symbol(prj, i, &ctx, &def, pos, new.rot, new.mirror);
     // A shield point takes its cable once it is placed.
     let cable = tag.filter(|_| sym.is_shield_point());

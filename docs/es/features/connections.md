@@ -111,6 +111,12 @@ siguiente identificador libre si el suyo está ocupado, para que nunca se una a 
 El primer punto de una barra muestra referencias cruzadas a las demás páginas de la barra, y los puntos de esas páginas remiten al
 primero.
 
+**Los haces** dibujan muchos hilos como una sola línea: cada hilo entra en el haz en una *Conexión de haz* y sale de él en otra con el mismo número. Las dos son una
+sola conexión, en una página o en varias. Una conexión nueva toma el último haz colocado y su número siguiente; el nombre del haz y el número están en las
+propiedades. Copie las conexiones de un extremo para obtener el otro: las copias conservan el haz y los números. Los dos extremos copiados juntos, y un haz de una
+macro, reciben un nombre de haz propio si el suyo está ocupado. La línea del haz se dibuja como gráfico y no conecta nada. La comprobación *Conexiones de haz*
+(`bundle_points`) notifica una conexión sin haz y un número que tienen más de dos conexiones.
+
 ## Definiciones de conexión y de cable
 
 Los textos de los conductores de cable se mantienen automáticamente separados de la

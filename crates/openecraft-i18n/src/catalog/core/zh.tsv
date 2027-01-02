@@ -215,7 +215,6 @@ Bridge rectifier, form D	桥式整流器，D 型
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	将各页的平面图在布局空间中建成带楼层和房间的建筑，包括门和设备；这样的页成为其楼层的安装平面图页
 Building (levels and rooms as locations)	建筑（楼层和房间作为位置）
 Building 1	建筑 1
-Bundle	线缆束
 Bundle list	线缆束列表
 Bundle {}	线缆束 {}
 Bundle Ø {} mm	线束 Ø {} mm

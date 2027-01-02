@@ -233,7 +233,6 @@ Build the floor plans of the sheets as a building with levels and rooms in the l
 Building (levels and rooms as locations)	Épület (szintek és helyiségek mint szerelési helyek)
 Building 1	1. épület
 Buildings, levels and shafts	Épületek, szintek és aknák
-Bundle	Köteg
 Bundle list	Kötegek listája
 Bundle {}	Köteg {}
 Bundle Ø {} mm	Köteg-Ø {} mm

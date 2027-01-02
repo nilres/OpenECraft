@@ -236,7 +236,6 @@ Build the floor plans of the sheets as a building with levels and rooms in the l
 Building (levels and rooms as locations)	Bygning (etager og rum som placeringer)
 Building 1	Bygning 1
 Buildings, levels and shafts	Bygninger, etager og skakte
-Bundle	Bundt
 Bundle list	Bundtliste
 Bundle {}	Bundt {}
 Bundle Ø {} mm	Bundt-Ø {} mm

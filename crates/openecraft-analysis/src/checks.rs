@@ -22,6 +22,7 @@ use openecraft_core::harness::Wired;
 use openecraft_core::symbols::Func;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
+mod bundles;
 mod kinds;
 mod parts;
 pub mod unfixed;
@@ -162,6 +163,7 @@ pub fn builtin() -> Vec<Check> {
         reading("letter_codes", tr_const!("Letter codes of the device tags"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::letter_codes::problems(prj)).explained(tr_const!("The letter code of a device tag does not fit the class of its symbol in the letter code standard of the project, or the class does not exist there. Fix: change the letters of the tag, correct the class of the symbol, or choose the standard the project uses.")),
         Check::declared("translations", tr_const!("Project languages"), openecraft_core::translation::missing_counts, |counts| check_translations(counts)).explained(tr_const!("Texts of the project have no translation in one of its languages; pages and reports show them in the source language. Fix: translate the texts, or remove the language from the project languages.")),
         reading("harnesses", tr_const!("Harnesses"), &[Area::Pages, Area::Rest, Area::Connections, Area::Open, Area::Wiring, Area::Routing], |prj, rd| check_harnesses(prj, rd)).explained(tr_const!("A harness does not fit the schematic or its own topology: a wire no longer exists, a segment or connector is at no node, a wire finds no way through the segments, or a bend is tighter than the bundle allows. Fix: assign the wires of the harness again, complete the segments and nodes, or widen the bend.")),
+        reading("bundle_points", tr_const!("Bundle connection points"), &[Area::Pages, Area::Rest], |prj, _| bundles::points(prj)).explained(tr_const!("A bundle joins the two connection points of one number: where a wire goes into the bundle and where it leaves it. A point is in no bundle and joins none, or more than two points have the same number, so that all their wires are connected. Fix: give the point the name of its bundle, or give the surplus points numbers of their own.")),
         reading("open_wire_ends", tr_const!("Open wire ends"), &[Area::Pages, Area::Rest, Area::Open], |prj, rd| check_open_wire_ends(prj, rd.open())).explained(tr_const!("A wire ends inside the drawing area without reaching a connection point, another wire or an interruption point, so that end connects nothing. Ends near the left and right border are not reported. Fix: extend the wire to the connection point it is meant for, or delete the loose end.")),
         reading("readability", tr_const!("Readability of the pages"), &[Area::Pages, Area::Parts, Area::Rest, Area::Forms, Area::Template, Area::Info, Area::Printing, Area::Index, Area::Netlist, Area::Open], |prj, rd| {
             check_readability(prj, rd.index(), rd.netlist(), rd.open())

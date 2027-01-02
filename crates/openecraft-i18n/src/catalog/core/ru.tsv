@@ -233,7 +233,6 @@ Build the floor plans of the sheets as a building with levels and rooms in the l
 Building (levels and rooms as locations)	Здание (этажи и помещения как места установки)
 Building 1	Здание 1
 Buildings, levels and shafts	Здания, уровни и шахты
-Bundle	Пучок
 Bundle list	Список пучков
 Bundle {}	Жгут {}
 Bundle Ø {} mm	Ø пучка {} мм

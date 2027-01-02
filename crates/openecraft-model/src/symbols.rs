@@ -85,6 +85,9 @@ pub const DEVICE_BOX: &str = "devbox";
 pub const DEVICE_POINT: &str = "devconn";
 /// Symbol of the connection point of a cable shield ([`crate::model::SymbolInst::is_shield_point`]).
 pub const CABLE_SHIELD: &str = "cable_shield";
+/// Symbol of a bundle connection point: an interruption point whose name is a number in a bundle
+/// ([`crate::model::SymbolInst::bundle`]).
+pub const BUNDLE_POINT: &str = "bundle_point";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Func {

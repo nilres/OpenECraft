@@ -217,7 +217,6 @@ Bridge rectifier, form D	ブリッジ整流器 (形式 D)
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	シートの平面図を、レイアウト空間にレベルと部屋を持つ建物として、ドアと機器とともに作成します。そのシートはそのレベルの設置図ページになります
 Building (levels and rooms as locations)	建物 (階と部屋を取付場所として)
 Building 1	建物 1
-Bundle	束
 Bundle list	束リスト
 Bundle {}	束 {}
 Bundle Ø {} mm	束径 Ø {} mm

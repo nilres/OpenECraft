@@ -900,6 +900,7 @@ impl PropertiesState<'_> {
                         Func::Plug(_) => Some(tr("Pin")),
                         Func::Plc => Some(tr("Address")),
                         Func::Potential => Some(tr("Potential name")),
+                        Func::Interruption if s.bundle().is_some() => Some(tr("Number in the bundle")),
                         Func::Interruption => Some(tr("Name")),
                         _ => None,
                     };
@@ -949,6 +950,9 @@ impl PropertiesState<'_> {
                             out.steps.push(Step::Command { name: "set_properties", args: serde_json::json!({ "object": format!("function:{}", s.id), "values": values }) });
                         }
                         ui.end_row();
+                    }
+                    if let Some(step) = bundle_field(ui, &s, held.is_none()) {
+                        out.steps.push(step);
                     }
                     if let Some(step) = continuous_points(ui, &self.session.prj, &s, &def, can_assign) {
                         out.steps.push(step);
@@ -1701,6 +1705,16 @@ fn shield_point_rows(ui: &mut egui::Ui, prj: &Project, s: &SymbolInst, out: &mut
         }
     });
     ui.end_row();
+}
+
+/// The name of the bundle of a bundle connection point, taken on Enter.
+fn bundle_field(ui: &mut egui::Ui, s: &SymbolInst, can_change: bool) -> Option<Step> {
+    let bundle = s.bundle()?;
+    ui.label(tr("Bundle")).on_hover_text(tr("The point is connected with the one of the same number in this bundle, on any page"));
+    let typed = ui.add_enabled_ui(can_change, |ui| super::engineering::number_field(ui, egui::Id::unique("bundle_name"), s.id, bundle, 120.0)).inner;
+    ui.end_row();
+    let values = serde_json::json!({ openecraft_core::functions::CONNECTION_SCOPE: typed?.trim() });
+    Some(Step::Command { name: "set_properties", args: serde_json::json!({ "object": format!("function:{}", s.id), "values": values }) })
 }
 
 /// The choice which connection points of the splice `s` a conductor runs through uncut: none, one pair, or two of a splice of

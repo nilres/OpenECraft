@@ -114,6 +114,12 @@ eigene mit dem nächsten freien Kennzeichen, wo ihres vergeben ist, damit sie si
 Der erste Anschluss einer Schiene zeigt Querverweise auf die anderen Seiten der Schiene, und
 die Anschlüsse dort verweisen auf den ersten.
 
+**Bündel** zeichnen viele Leitungen als eine Linie: Jede Leitung geht an einem *Bündelanschluss* in das Bündel und verlässt es an einem anderen mit derselben
+Nummer. Beide zusammen sind eine Verbindung, auf einer Seite oder über mehrere. Ein neuer Anschluss nimmt das zuletzt platzierte Bündel und dessen nächste Nummer; der
+Name des Bündels und die Nummer stehen in den Eigenschaften. Für das andere Ende die Anschlüsse des einen kopieren: Die Kopien behalten Bündel und Nummern. Beide
+Enden zusammen kopiert und ein Bündel aus einem Makro bekommen einen eigenen Bündelnamen, wo ihrer vergeben ist. Die Linie des Bündels selbst wird als Grafik
+gezeichnet und verbindet nichts. Die Prüfung *Bündelanschlüsse* (`bundle_points`) meldet einen Anschluss in keinem Bündel und eine Nummer, die mehr als zwei Anschlüsse haben.
+
 ## Verbindungs- und Kabeldefinitionen
 
 Adertexte von Kabeln halten automatisch Abstand zur Definitionslinie und zu ihrer Leitung.
