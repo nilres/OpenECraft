@@ -130,6 +130,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - Where a function looks for the tag it adopts (built-in property 568, `function.tag_search_direction`, F04.4); 0.1.8 keeps the value and does not read it.
 - A retired symbol (`UserSymbol::retired`, F05.4).
 - The functions a project keeps unplaced with their data (`ModelOptions::unplaced`, F04.12).
+- Whether a conductor runs through a current transformer in one piece (built-in property 569, `function.conductor_passes`, F06.10); 0.1.8 draws two connections.
 
 **Parts**
 
@@ -218,7 +219,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - A page can show the report *Title page* (`ReportKind::TitlePage`, F14.1); 0.1.8 cannot read it.
 - A page can show the report *Placed macros* (`ReportKind::PlacedMacros`, F14.1); 0.1.8 cannot read it.
 - A page can show the report *Connection tracking* (`ReportKind::ConnectionTracking`, F14.2); 0.1.8 cannot read it.
-- The report scheme a device or a cable names for itself (built-in properties 569 and 570, `device.report_scheme`, `cable.report_scheme`, F14.4); 0.1.8 keeps the value and does not read it.
+- The report scheme a device or a cable names for itself (built-in properties 570 and 571, `device.report_scheme`, `cable.report_scheme`, F14.4); 0.1.8 keeps the value and does not read it.
 - A page can show the reports *Parts list (per device)*, *Plug overview*, *Manufacturers and suppliers*, *Symbol overview*, *Forms documentation*, *Plot frame documentation* and *Project options overview* (`ReportKind::DevicePartsList`, `PlugOverview`, `PartCompanies`, `SymbolOverview`, `FormsOverview`, `FrameOverview`, `OptionsOverview`, F14.1); 0.1.8 cannot read them.
 - The position numbers of the bill of materials (`Project::bill_numbers`, F13.13).
 - A labeling scheme can have the columns for the part of what is marked (`Column::PartNumber`, `TypeNumber`, `OrderNumber`, `Manufacturer`, `Description`, F14.12); 0.1.8 cannot read it.

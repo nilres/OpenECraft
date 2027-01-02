@@ -8725,7 +8725,7 @@
           "description": "Search direction of tag adoption",
           "title": "function.tag_search_direction"
         },
-        "0.569": {
+        "0.570": {
           "anyOf": [
             {
               "additionalProperties": false,
@@ -8746,7 +8746,7 @@
           "description": "Report scheme",
           "title": "device.report_scheme"
         },
-        "0.570": {
+        "0.571": {
           "anyOf": [
             {
               "additionalProperties": false,
