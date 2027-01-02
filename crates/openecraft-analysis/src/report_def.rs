@@ -521,7 +521,7 @@ impl DerivedRows {
             DerivedKind::Terminal => points::terminals(prj, &connections(), &drawn(rd.netlist())),
             DerivedKind::PlugPin => points::plug_pins(prj, &connections(), &drawn(rd.netlist())),
             DerivedKind::ConnectionPoint => points::connection_points(prj, &connections()),
-            DerivedKind::CableCore => points::cores(prj, rd.connections()),
+            DerivedKind::CableCore => points::cores(prj, &connections()),
             DerivedKind::TerminalStrip => strips::strips(prj, &drawn(rd.netlist()), rd.open()),
             DerivedKind::StripElement => strips::strip_elements(prj),
             DerivedKind::Safety => electrical::safety(prj),

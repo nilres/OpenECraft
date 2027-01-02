@@ -856,7 +856,8 @@ pub fn cable_def_text_bounds(prj: &Project, page: &Page, cd: &CableDef) -> Vec<R
 /// The symbol with the tag `tag` and the texts of its function, as its fields show them.
 fn with_function_texts(prj: &Project, s: &SymbolInst, tag: String) -> SymbolInst {
     let f = prj.function_of(s);
-    SymbolInst { tag, label: f.label.clone(), function_text: prj.languages.shown(&f.function_text), ..s.clone() }
+    let opened = if s.is_piece() { f.opened } else { s.opened };
+    SymbolInst { tag, label: f.label.clone(), function_text: prj.languages.shown(&f.function_text), opened, ..s.clone() }
 }
 
 /// A symbol of a page with its fields, references (`xrefs`) and annotations.

@@ -1530,7 +1530,7 @@ pub fn plc_overview_pane(session: &mut Session, plugins: &Plugins, st: &mut Engi
     }
     let card = st.card.clone();
     let points: Vec<plc::Point> =
-        plc::points(&session.prj, &session.analysis.netlist).into_iter().filter(|p| card.is_empty() || p.card == card).collect();
+        plc::points(&session.prj, session.analysis.drawn(&session.prj)).into_iter().filter(|p| card.is_empty() || p.card == card).collect();
     // Addresses used more than once, with the message of the check.
     let mut duplicates = std::collections::HashMap::new();
     for (addr, list) in plc::duplicate_addresses(&session.prj, &session.analysis.netlist) {
