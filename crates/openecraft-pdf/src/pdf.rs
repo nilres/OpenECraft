@@ -1173,7 +1173,8 @@ fn part_in(prj: &Project, an: &Analysis, sel: &[usize], options: Options, title:
         title,
         pages,
         sizes: sel.iter().map(|&i| openecraft_core::frame::of_page(prj, i)).map(|f| (f.width(), f.height())).collect(),
-        titles: sel.iter().map(|&i| page_title(prj, i, options.bookmark_text)).collect(),
+        // A pattern can name the columns of the pages: counted once.
+        titles: openecraft_core::frame::with_column_offsets(prj, || sel.iter().map(|&i| page_title(prj, i, options.bookmark_text)).collect()),
         nodes: match bookmarks {
             Bookmarks::Structure => outline_nodes(prj, sel),
             Bookmarks::PageType => outline_by_type(prj, sel),
