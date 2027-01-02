@@ -1133,7 +1133,7 @@ Canales PLC (F10.2): `set_plc_point` también establece la designación del cana
 
 Canales de seguridad, puntos de alimentación y adopción del identificador (F10.2): los puntos de seguridad de una tarjeta (tipo de señal `F-DI` o `F-DO`, o la propiedad `plc.fail_safe`) que comparten una designación de canal son un par de canales de seguridad, del que un punto es el activo (`set_plc_point` `active`, la propiedad `plc.active_channel`); `get_plc_points` da `fail_safe` y `active`. `terminal_strips_and_plc` informa de un par sin punto activo o con varios; los puntos de un par comparten su dirección simbólica, que ningún otro punto ni otro par puede usar. Un punto de alimentación (`power_supply`) sin designación de canal propia muestra el canal del punto de E/S más cercano de su tarjeta por encima de él en su página. Un punto PLC suelto que se coloca toma la tarjeta de la caja de dispositivo en la que está, luego la del símbolo PLC en la dirección de búsqueda de la página (`page.search_direction`, `project.search_direction`) y luego la tarjeta colocada en último lugar.
 
-Direcciones simbólicas (F10.6): un punto PLC tiene tres direcciones simbólicas. La introducida (`symbolic` de `set_plc_point`, la propiedad `plc.symbolic`) prevalece sobre la determinada; la mostrada es la introducida, si no la determinada, y las exportaciones de la tabla de símbolos, los informes PLC y la comprobación de direcciones simbólicas usadas dos veces toman la mostrada. Con el ajuste de proyecto `project.plc_symbolic_automatic` (`set_setting`) el seguimiento de destino la determina: la identificación del dispositivo al que lleva la conexión del punto a través de bornes y conectores, si no el borne o conector alcanzado en último lugar. Con `project.plc_symbolic_fallback` un punto cuya búsqueda no encuentra nada recibe su dirección. `target_search: false` (la propiedad `plc.no_target_search`) omite la búsqueda, de modo que se aplica la alternativa. `get_plc_points` da `symbolic` (la mostrada), `symbolic_entered` y `symbolic_determined`.
+Direcciones simbólicas (F10.6): un punto PLC tiene tres direcciones simbólicas. La introducida (`symbolic` de `set_plc_point`, la propiedad `plc.symbolic`) prevalece sobre la determinada; la mostrada es la introducida, si no la determinada, y las exportaciones de la tabla de símbolos, los informes PLC y la comprobación de direcciones simbólicas usadas dos veces toman la mostrada. Con el ajuste de proyecto `project.plc_symbolic_automatic` (`set_setting`) el seguimiento de destino la determina: la identificación del dispositivo al que lleva la conexión del punto a través de bornes y conectores, si no el borne o conector alcanzado en último lugar. Con `project.plc_symbolic_fallback` un punto cuya búsqueda no encuentra nada recibe su dirección. `target_search: false` (la propiedad `plc.no_target_search`) omite la búsqueda, de modo que se aplica la alternativa. `get_plc_points` da `symbolic` (la mostrada), `symbolic_entered` y `symbolic_determined`. Una entrada busca un sensor, interruptor o contacto y pasa por alto los actuadores, una salida al revés, salvo que `project.plc_targets_alike` esté activado. Una estación nueva recibe el esquema de direcciones de `project.plc_scheme` (`siemens`, `iec` o `rockwell`) si no se indica ninguno (F10.9). El editor muestra estos ajustes en *Ajustes › PLC*.
 
 Las áreas de direcciones (`areas` de un módulo en `get_plc_hardware`, como `I0:16`: entradas o salidas, byte inicial, tamaño en bits) se derivan de los bytes iniciales y de la descripción de una tarjeta. `set_plc_card` toma `areas` para guardarlas, lo que también fija los bytes iniciales; un nuevo byte inicial desplaza consigo las áreas guardadas, y un texto vacío vuelve a las derivadas. `plc_hardware` informa de dos tarjetas de un mismo espacio de direcciones cuyas áreas comparten un bit. `terminal_strips_and_plc` informa de una dirección simbólica usada por más de un punto de un espacio de direcciones, sin distinguir mayúsculas y minúsculas.
 
@@ -1459,6 +1459,13 @@ da. En el JSON de una macro están en `data` (`version`, `source_project`, `refe
 cuando su macro tiene otra `version`, si ambas tienen una. `update_macro` indica en `data_replaced` lo que se había introducido en las cajas
 (`macro_box` con los valores que tenía) y ahora es lo de la macro.
 
+`set_macro_update_scheme` guarda un esquema de las cajas de macro que toma una actualización (`macros`, `pages`: listas de nombres con `*` y
+`?`, vacías: todo; `new_version`: solo las macros que indican otra versión que la caja), un elemento de biblioteca del tipo
+`macro_update_scheme`; `list_macro_update_schemes` los lista con `boxes`, el número de cajas con las que coinciden sus nombres, y
+`unmatched`, los nombres que nada tiene en el proyecto. `update_macro` con `scheme` actualiza solo las de sus cajas que toma el esquema.
+El proyecto guarda una sola macro con parámetros por nombre: si el esquema toma solo algunas de sus cajas, no se actualiza ninguna y
+`refused` lo dice.
+
 `define_macro` toma también `components`, las macros que contiene una macro, en una matriz
 `items` con `key`, `macro`, `count`, `enable`, `values` y `structure`; `macro` tiene que ser
 entonces la biblioteca con sus macros, salvo que el proyecto las conserve.
@@ -1764,7 +1771,7 @@ Los anfitriones que anuncian `form_customization` aceptan estos campos adicional
 - Los formularios de informe admiten `totals` (columnas sumadas debajo de la última fila),
   `hide_sums` (omite las sumas que el informe calcula por sí mismo, los precios de la
   lista de materiales por moneda; si no, un formulario las incluye en su fila de total en
-  lugar de las filas de suma propias del informe), `shade_rows` y `align` (`{column: "Left" | "Center" | "Right"}`); las páginas de informe
+  lugar de las filas de suma propias del informe), `new_page` (columnas cuyo valor empieza una página nueva cuando cambia), `shade_rows` y `align` (`{column: "Left" | "Center" | "Right"}`); las páginas de informe
   congeladas los mantienen en `totals`, `shade_rows` y `align` de su tabla.
 
 Comandos: `set_stamp`, `set_default_title_block` (`page_type`), `set_frame`
@@ -1895,7 +1902,7 @@ El comando `field_edit_segment` (plugin `field`; `segment` y, opcionalmente, `a`
 proyecto (artículos, símbolos, cajetines, marcos, macros, esquemas de informes y los demás
 tipos que una carpeta de proyecto escribe como archivos de `library/`), cada uno con
 `standard` (`general`, o la norma del proyecto que lo contiene), `kind`,
-`key`, `id` y `hash`. `kind` lista solo los elementos de un tipo: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `workflow_bundle`; otro
+`key`, `id` y `hash`. `kind` lista solo los elementos de un tipo: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`, `comparison_scheme`, `component_class`, `workflow_bundle`, `macro_update_scheme`; otro
 nombre es un error que los enumera.
 
 `pin_library_revision` (`kind`, `key`; `unpin` lo quita) fija un elemento de biblioteca en la

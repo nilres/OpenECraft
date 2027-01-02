@@ -323,6 +323,7 @@ Glare rating	Wskaźnik olśnienia
 Graphics	Grafika
 Grid	Siatka
 Group	Grupa
+Group by	Grupuj według
 Group the pages by structure	Grupuj strony według struktury
 Groups	Grupy
 Harness	Wiązka przewodów
@@ -507,6 +508,7 @@ Never	Nigdy
 New	Nowy
 New accessory list	Nowa lista akcesoriów
 New group	Nowa grupa
+New identifier	Nowy identyfikator
 New installation	Nowa instalacja
 New name	Nowa nazwa
 New part number	Nowy numer artykułu
@@ -571,6 +573,7 @@ No terminal strip {}	Brak listwy zaciskowej {}
 No terminal {} on strip {}	Brak zacisku {} na listwie {}
 No title block named {}	Brak tabliczki rysunkowej o nazwie {}
 No title block of the project named {}	Brak tabliczki rysunkowej projektu o nazwie {}
+No update scheme {}	Brak schematu aktualizacji {}
 No user defined property {}	Brak właściwości zdefiniowanej przez użytkownika {}
 No wire with id {}	Brak przewodu o identyfikatorze {}
 No workspace named {}	Nie ma obszaru roboczego o nazwie {}
@@ -606,6 +609,7 @@ Off	Wył.
 Older versions of OpenECraft, also those of colleagues, cannot open the upgraded project.	Starsze wersje OpenECraft, także te u współpracowników, nie mogą otworzyć przekonwertowanego projektu.
 On	Wł.
 Only rows containing this text	Tylko wiersze zawierające ten tekst
+Only the boxes this update scheme takes	Tylko ramki, które obejmuje ten schemat aktualizacji
 Only web and e-mail addresses (http, https, mailto) are links	Tylko adresy internetowe i e-mail (http, https, mailto) są linkami
 Only {} connected	Podłączono tylko {}
 Open	Otwarte
@@ -702,6 +706,7 @@ Plugs	Wtyki
 Polarity	Biegunowość
 Poles	Bieguny
 Ports	Porty
+Pos	Poz.
 Position	Pozycja
 Position switch, proximity sensor	Łącznik pozycyjny, czujnik zbliżeniowy
 Position switches	Łączniki pozycyjne
@@ -1056,6 +1061,7 @@ Unknown symbol: {}	Nieznany symbol: {}
 Unknown view: {}	Nieznany widok: {}
 Unplaced	Nieumieszczone
 Update	Aktualizuj
+Update schemes of macros	Schematy aktualizacji makr
 Upload	Prześlij
 Uploading {}…	Przesyłanie {}…
 Use	Przeznaczenie
