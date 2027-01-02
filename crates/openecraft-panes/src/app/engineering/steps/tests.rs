@@ -57,6 +57,9 @@ fn the_strip_clicks_run_the_commands_of_the_terminal_strips() {
     assert!(session.prj.strips["-X1"].same_number);
     one_step(&mut session, "set_strip", |s| step(s, Step::ExternalBelow { strip: "-X1".into(), on: true })).unwrap();
     assert!(session.prj.strips["-X1"].external_below);
+    let reports = std::collections::BTreeSet::from([StripReport::TerminalDiagram, StripReport::TerminalLineup]);
+    one_step(&mut session, "set_strip", |s| step(s, Step::LeftOut { strip: "-X1".into(), reports: reports.clone() })).unwrap();
+    assert_eq!(session.prj.strips["-X1"].left_out, reports);
     for key in ["1", "2"] {
         strips::set_jumper(&mut session.prj.test_edit(), "-X1", key, 3);
     }
@@ -67,7 +70,7 @@ fn the_strip_clicks_run_the_commands_of_the_terminal_strips() {
     one_step(&mut session, "move_terminal", |s| step(s, Step::Move { strip: "-X1".into(), terminal: order[0].clone(), before: None })).unwrap();
     let moved: Vec<String> = strips::terminals(&session.prj, "-X1").into_iter().map(|t| t.label).collect();
     assert_eq!(moved.last(), order.first());
-    one_step(&mut session, "set_strip", |s| step(s, Step::Sort("-X1".into()))).unwrap();
+    one_step(&mut session, "sort_strip", |s| step(s, Step::Sort { strip: "-X1".into(), by: Default::default() })).unwrap();
     // Renumbering after a designation changed.
     let t = terminal(&session, "-X1", &order[0]);
     one_step(&mut session, "set_terminal_number", |s| number_terminal(s, t.id, "77")).unwrap();
@@ -112,7 +115,7 @@ fn the_strip_commands_are_refused_with_the_plugin_switched_off() {
     let mut plugins = plugins();
     plugins.set_enabled("terminals", false);
     assert!(!terminals_on(&plugins));
-    for click in [Step::Renumber("-X1".into()), Step::Sort("-X1".into()), Step::RenumberJumpers("-X1".into()), Step::PeRail { strip: "-X1".into(), on: true }] {
+    for click in [Step::Renumber("-X1".into()), Step::Sort { strip: "-X1".into(), by: Default::default() }, Step::RenumberJumpers("-X1".into()), Step::PeRail { strip: "-X1".into(), on: true }] {
         assert_eq!(refused(&mut session, |s| step_with(s, &plugins, click)), terminals_off());
     }
     plugins.set_enabled("plc", false);
@@ -307,7 +310,7 @@ fn a_strip_whose_tag_has_blanks_around_it_takes_the_clicks() {
     assert_eq!(strips::strip_jumpers(&session.prj, "-X1 ")[0].kind, JumperKind::Wire);
     let first = strips::terminals(&session.prj, "-X1 ")[0].label.clone();
     one_step(&mut session, "move_terminal", |s| step(s, Step::Move { strip: strip(), terminal: first.clone(), before: None })).unwrap();
-    one_step(&mut session, "set_strip", |s| step(s, Step::Sort(strip()))).unwrap();
+    one_step(&mut session, "sort_strip", |s| step(s, Step::Sort { strip: strip(), by: Default::default() })).unwrap();
     let t = strips::terminals(&session.prj, "-X1 ").into_iter().next().unwrap();
     number_terminal(&mut session, t.id, "77").unwrap();
     one_step(&mut session, "renumber_strip", |s| step(s, Step::Renumber(strip()))).unwrap();

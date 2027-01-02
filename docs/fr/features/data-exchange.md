@@ -83,6 +83,12 @@ sous un nom (*Enregistrer*), les reprend depuis la liste et les supprime. *Fichi
 Un profil ne nomme une page que si une autre que la page ouverte est saisie ; une page laissée vide signifie toutes les
 pages. Un mot de passe n'est jamais conservé.
 
+Les fichiers que nomment les liens du projet accompagnent l'export *Document PDF avec ses documents liés (ZIP)*
+(`pdf_documents`) : le PDF et à côté un dossier `documents` avec les fichiers collectés dans le projet
+(`collect_referenced_files`), auxquels mènent les liens des textes ; les fichiers du disque ne sont pas lus. Si des fichiers
+liés ne sont pas collectés, l'export les nomme et ne crée aucun fichier ; avec `skip_missing`, il les laisse de côté et dit
+lesquels. Un mot de passe protège le PDF, pas les documents à côté.
+
 **Un dessin sur la page ouverte** (*Insertion › Graphiques › DXF / DWG…*) : un fichier DXF ou
 DWG se place comme une image, au clic suivant. Une boîte de dialogue montre d'abord sa taille
 et prend l'échelle, la largeur ou la hauteur ; il n'est jamais réduit sans demande, un bouton
@@ -314,6 +320,44 @@ la feuille dessine à côté de ses salles (légendes, remarques) n'est pas impo
 porte ou un mur dessiné jusqu'à un millimètre à côté de son mur est posé sur celui-ci. La
 boîte de dialogue de l'import dit combien de feuilles sont des plans et combien de
 salles, de portes et d'appareils chacune contient.
+
+## Projets d'autres logiciels de CAO
+
+Les projets de ces logiciels s'ouvrent comme des projets à part entière : *Fichier ›
+Importer › Importer un projet d'un autre logiciel…*, *Fichier › Ouvrir*, ou
+`import_project` en ligne de commande. Le fichier est lu directement ; l'autre logiciel
+n'est pas nécessaire.
+
+| Logiciel | Fichiers |
+| --- | --- |
+| EPLAN Electric P8 | sauvegarde de projet (`.zw1`), archive d'export (`.epdz`), export AutomationML (`.aml`), export de projet avec ses bibliothèques de symboles (`.epj` et les dossiers `.sdb` dans un fichier ZIP) |
+| WSCAD | sauvegarde de projet (`.wsPRAX`), dossier de projet (fichier ZIP), une seule page comme dessin (`.wsELD`, `.wsCBD` et autres) |
+| AutoCAD Electrical | le fichier de projet avec ses dessins (`.wdp` et `.dwg` dans un fichier ZIP) |
+| SEE Electrical | projet (`.sep`) |
+| sPlan 8 | dessin (`.spl8`) |
+| QElectroTech | projet (`.qet`, `.qetz`), élément (`.elmt`), plusieurs éléments (fichier ZIP) |
+| KiCad | schéma (`.kicad_sch`), le dossier du projet avec toutes ses feuilles (fichier ZIP) |
+| FluidSIM | circuit (`.circ`), plusieurs circuits d'une installation (fichier ZIP) |
+| TIA Portal | tables de variables API (`.xlsx`, `.xml`) et blocs en CONT et LOG (`.xml`), un fichier ou un fichier ZIP |
+
+Les pages arrivent avec leurs symboles, fils, potentiels, points d'interruption, bornes,
+câbles, adresses API et articles, dans la mesure où le fichier les contient. Les symboles
+que le programme n'a pas deviennent des symboles du projet avec le dessin de la source.
+
+**Ce qui est relié.** Une connexion vient de ce que dit le fichier : de sa liste de
+connexions s'il en a une, sinon du dessin selon les règles du logiciel d'origine. Si cela
+ne suffit pas, rien n'est relié, et le message après l'import le dit : un fil manquant se
+voit, un fil faux ne se voit pas. Le message cite tout ce que le projet ne contient pas
+comme la source, avec les endroits : ce qui manque, ce qui n'est que dessin, ce qui n'était
+pas clair. `openecraft-cli import_project` écrit la même liste.
+
+**TIA Portal.** Les variables et les blocs deviennent le programme API du projet. Le
+message cite les réseaux que le programme ne peut pas reprendre.
+
+```bash
+openecraft-cli -p plant.oec import_project --path backup.zw1
+openecraft-cli -p board.oec import_project --path kicad-project.zip
+```
 
 ## Projets d'un export EPLAN
 

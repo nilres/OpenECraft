@@ -53,13 +53,36 @@ fn exports_say_what_they_lack_and_name_their_language() {
     let an = Analysis::build(&prj);
     let all = builtin();
     let run = |name: &str| (all.iter().find(|e| e.name == name).unwrap().run)(&prj, &an, &Args(&serde_json::Map::new()));
-    for name in ["kbl", "kbl_zip", "harness_json", "harness_processing", "wire_komax", "wire_schleuniger", "wire_rittal", "harness_gltf", "harness_jt"] {
+    for name in ["kbl", "kbl_zip", "harness_json", "harness_gltf", "harness_jt"] {
         assert_eq!(run(name).err().as_deref(), Some("The project has no harnesses"), "{name}");
+    }
+    // The wire machines also take the wires of the panel layout: neither is there.
+    for name in ["harness_processing", "wire_komax", "wire_schleuniger", "wire_rittal"] {
+        assert!(run(name).err().is_some_and(|e| e.starts_with("No single wire is routed in the panel layout")), "{name}");
     }
     let html = run("html").unwrap().text().unwrap();
     assert!(html.starts_with("<!DOCTYPE html><html lang=\"en\">"), "{}", &html[..60]);
     // The wire list opens in spreadsheets with its units intact.
     assert!(run("wire_list").unwrap().text().unwrap().starts_with('\u{feff}'));
+}
+
+#[test]
+fn a_wire_machine_list_takes_the_wires_it_is_asked_for() {
+    let prj = openecraft_core::sample::demo_project();
+    let an = Analysis::build(&prj);
+    let all = builtin();
+    let e = all.iter().find(|e| e.name == "harness_processing").unwrap();
+    let run = |args: serde_json::Value| (e.run)(&prj, &an, &Args(args.as_object().unwrap())).map(|x| x.text().unwrap().lines().count() - 1);
+    let (harness, panel) = (run(serde_json::json!({})).unwrap(), run(serde_json::json!({ "source": "panel" })).unwrap());
+    assert!(harness > 0 && panel > 0);
+    assert_eq!(run(serde_json::json!({ "source": "harness" })), Ok(harness));
+    assert_eq!(run(serde_json::json!({ "source": "all" })), Ok(harness + panel));
+    let name = &prj.layout.enclosures[0].name;
+    assert!(run(serde_json::json!({ "enclosure": name })).unwrap() <= panel);
+    assert_eq!(run(serde_json::json!({ "enclosure": "+NONE" })), Err("No enclosure named +NONE".into()));
+    assert!(run(serde_json::json!({ "source": "panel", "harness": "-WH1" })).unwrap_err().starts_with("A harness goes with"));
+    assert!(run(serde_json::json!({ "source": "all", "enclosure": name })).unwrap_err().starts_with("A harness goes with"));
+    assert!(run(serde_json::json!({ "source": "cable" })).unwrap_err().starts_with("Unknown source cable"));
 }
 
 #[test]
@@ -81,7 +104,7 @@ fn the_whole_list_keeps_the_order_of_file_export() {
     let names: Vec<String> = builtin().into_iter().map(|e| e.name).collect();
     let at = |n: &str| names.iter().position(|x| x == n).unwrap_or_else(|| panic!("{n}"));
     assert_eq!(names.len(), openecraft_core::exporters::builtin().len() + PLACES.len());
-    assert_eq!(&names[..15], ["svg", "png", "jpg", "bmp", "gif", "tiff", "png_zip", "svg_zip", "html", "pdf", "pdf_zip", "dxf", "dxf_zip", "dwg", "dwg_zip"]);
+    assert_eq!(&names[..16], ["svg", "png", "jpg", "bmp", "gif", "tiff", "png_zip", "svg_zip", "html", "pdf", "pdf_zip", "pdf_documents", "dxf", "dxf_zip", "dwg", "dwg_zip"]);
     assert_eq!(at("harness_jt"), at("harness_gltf") + 1);
     assert_eq!(at("lighting_report_pdf"), at("lighting_report") + 1);
     assert_eq!((at("lighting_stf"), at("lighting_ifc")), (at("lighting_report") + 2, at("lighting_report") + 3));
@@ -425,4 +448,90 @@ fn a_pdf_takes_the_zoom_of_links_and_the_order_of_bookmarks() {
     assert!(run(json!({ "bookmarks": "colour" })).is_err());
     assert!(run(json!({ "bookmark_text": "Sheet {sheet}" })).unwrap().contains("/Title (Sheet 2)"));
     assert!(run(json!({ "bookmark_text": "{nothing}" })).unwrap_err().contains("{nothing}"));
+}
+
+#[test]
+fn the_linked_documents_lie_beside_the_pdf_and_its_links_lead_to_them() {
+    use openecraft_core::document::Document;
+    let mut prj = demo_project();
+    prj.info.name = "Plant".into();
+    let links = ["document:plan ü.pdf", "Document:list(1).xlsx", "document:../../evil.pdf", "document:a.PDF", "document:A.pdf"];
+    for (i, link) in links.iter().enumerate() {
+        let text = openecraft_core::model::TextItem { id: 90_000 + i as u64, text: "See".into(), link: link.to_string(), ..Default::default() };
+        prj.pages[0].texts.push(text);
+    }
+    for name in ["plan ü.pdf", "list(1).xlsx", "../../evil.pdf", "a.PDF", "A.pdf", "unused.pdf"] {
+        prj.collected_files.push(Document::new(name, name.as_bytes()));
+    }
+    let run = |prj: &Project, a: Value| {
+        let an = Analysis::build(prj);
+        let e = builtin().into_iter().find(|e| e.name == "pdf_documents").unwrap();
+        let a = args(a);
+        openecraft_core::params::check(&e.params, &a)?;
+        (e.run)(prj, &an, &Args(&a))
+    };
+    let out = run(&prj, json!({ "pages": "1" })).unwrap();
+    assert!(out.left_out.is_empty());
+    let files = openecraft_core::zip::read_zip(&out.into_bytes()).unwrap();
+    let names: Vec<&str> = files.iter().map(|f| f.0.as_str()).collect();
+    assert_eq!((names.len(), names[0], names[1], names[2]), (6, "Plant.pdf", "documents/plan ü.pdf", "documents/list(1).xlsx"));
+    assert!(names[1..].iter().all(|n| n.matches('/').count() == 1 && !n.contains("/.")), "none leaves the folder: {names:?}");
+    assert_eq!(names.iter().map(|n| n.to_lowercase()).collect::<std::collections::HashSet<_>>().len(), 6, "none takes the place of another: {names:?}");
+    assert_eq!(files[1].1, "plan ü.pdf".as_bytes());
+    let pdf = String::from_utf8_lossy(&files[0].1).into_owned();
+    assert_eq!(pdf.matches("/S /GoToR").count(), 4);
+    assert!(pdf.contains("/S /URI /URI (documents/list%281%29.xlsx)") && !pdf.contains("/Launch"));
+    // The document alone has no such links: the files are not beside it.
+    let alone = builtin().into_iter().find(|e| e.name == "pdf").unwrap();
+    let alone = (alone.run)(&prj, &Analysis::build(&prj), &Args(&args(json!({ "pages": "1" })))).unwrap().text().unwrap();
+    assert!(!alone.contains("/GoToR") && !alone.contains("documents/"));
+    // What the project does not hold is named: refused, or told with the file.
+    prj.parts[0].datasheet = "sheets/motor.pdf".into();
+    prj.pages[0].texts[0].link = "document:lost.pdf".into();
+    let refused = run(&prj, json!({})).unwrap_err();
+    assert!(refused.contains("sheets/motor.pdf") && refused.contains("document:lost.pdf"), "{refused}");
+    let told = run(&prj, json!({ "pages": "1", "skip_missing": true })).unwrap().left_out;
+    assert!(told.len() == 2 && told.iter().any(|t| t.contains("sheets/motor.pdf")), "{told:?}");
+    prj.collected_files.clear();
+    let none = run(&prj, json!({ "pages": "1", "skip_missing": true })).unwrap();
+    assert_eq!(none.left_out.len(), 6, "{:?}", none.left_out);
+    assert_eq!(openecraft_core::zip::read_zip(&none.into_bytes()).unwrap().len(), 1);
+    // Nothing linked at all: the document alone, and the answer says so.
+    prj.parts[0].datasheet.clear();
+    prj.pages[0].texts.retain(|t| t.link.is_empty());
+    let nothing = run(&prj, json!({ "pages": "1" })).unwrap();
+    assert_eq!(nothing.left_out, ["The project has no linked files collected in it"]);
+    assert_eq!(openecraft_core::zip::read_zip(&nothing.into_bytes()).unwrap().len(), 1);
+}
+
+#[test]
+fn the_processing_list_takes_named_wires_a_separator_and_a_character_set() {
+    let prj = openecraft_core::sample::demo_project();
+    let mut an = Analysis::build(&prj);
+    let all = builtin();
+    let e = all.iter().find(|e| e.name == "harness_processing").unwrap();
+    let run = |prj: &openecraft_core::model::Project, an: &Analysis, args: serde_json::Value| (e.run)(prj, an, &Args(args.as_object().unwrap())).map(|x| x.content.into_bytes());
+    let list = run(&prj, &an, serde_json::json!({ "source": "all" })).unwrap();
+    assert_eq!(run(&prj, &an, serde_json::json!({ "source": "all", "separator": "semicolon", "encoding": "utf-8" })).unwrap(), list);
+    let text = String::from_utf8(list.clone()).unwrap();
+    let fields: Vec<&str> = text.lines().last().unwrap().split(';').collect();
+    let ends = format!("{}|{}", fields[9], fields[13]);
+    // A wire is found wherever it is, also without the source.
+    let one = String::from_utf8(run(&prj, &an, serde_json::json!({ "wires": ends, "separator": "tab" })).unwrap()).unwrap();
+    assert!(one.lines().skip(1).all(|l| l.contains(&format!("\t{}\t", fields[9]))) && one.lines().count() > 1, "{one}");
+    for name in ["wire_komax", "wire_schleuniger", "wire_rittal"] {
+        let e = all.iter().find(|e| e.name == name).unwrap();
+        let args = serde_json::json!({ "wires": "-X9|-X8" });
+        assert_eq!((e.run)(&prj, &an, &Args(args.as_object().unwrap())).err().as_deref(), Some("No wire -X9|-X8 in the list"), "{name}");
+    }
+    assert_eq!(run(&prj, &an, serde_json::json!({ "source": "all", "encoding": "utf-8-bom" })).unwrap(), [b"\xEF\xBB\xBF".to_vec(), list.clone()].concat());
+    assert!(run(&prj, &an, serde_json::json!({ "separator": "dot" })).unwrap_err().starts_with("Unknown separator dot"));
+    assert!(run(&prj, &an, serde_json::json!({ "encoding": "ascii" })).unwrap_err().starts_with("Unknown character set ascii"));
+    // Wire numbers Windows-1252 has, and one it lacks.
+    let encoded = |an: &Analysis| run(&prj, an, serde_json::json!({ "source": "panel", "encoding": "windows-1252" }));
+    an.wiring.iter_mut().for_each(|w| w.number = "\u{dc}1".into());
+    let bytes = encoded(&an).unwrap();
+    assert!(bytes.windows(4).any(|b| b == b";\xdc1;") && std::str::from_utf8(&bytes).is_err());
+    an.wiring.iter_mut().for_each(|w| w.number = "\u{3a9}1".into());
+    assert!(encoded(&an).unwrap_err().starts_with("Windows-1252 has no character \u{3a9} (\u{3a9}1)"));
 }
