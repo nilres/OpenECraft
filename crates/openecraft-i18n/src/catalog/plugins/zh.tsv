@@ -327,7 +327,6 @@ Deletes symbols, wires, texts and shapes	删除符号、导线、文本和形状
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	删除某一结构层级及其下层的报表块及其生成的页面；从其他项目输出的固定页面保留
 Depth in mm	深度 (mm)
 Description of each device	每个设备的描述
-Description of the macro	宏的描述
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	带字母的标识：skip（保持不变；默认）、keep（仅替换其第一个数字；连续且数字相同的标识保持同一个编号）或 replace（以编号取代）
 Device boxes	设备框
 Device description id (empty: from the parts)	设备描述 ID（空：取自部件）

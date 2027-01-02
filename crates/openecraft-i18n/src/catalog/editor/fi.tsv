@@ -103,6 +103,7 @@
 ? = not in the schematic yet	? = ei vielä piirikaaviossa
 A ? is the place of a number not given yet	? varaa paikan numerolle, jota ei ole vielä annettu
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	DXF- tai DWG-piirustus grafiikkana avoimella sivulla, valitussa mittakaavassa
+A DXF or DWG drawing becomes a macro	DXF- tai DWG-piirustuksesta tulee makro
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Toisen alan DXF- tai DWG-tiedosto piirustuksen alla: linkitetty tiedostoonsa, tallennettu upotettuna kopiona, sijoitettu origonsa mukaan
 A PLC on its own clock runs in real time.	Omalla kellollaan toimiva PLC käy reaaliajassa.
 A PLC outside the simulation runs it: the program shown here is not the one running.	Simulaation ulkopuolinen PLC suorittaa sitä: tässä näkyvä ohjelma ei ole suorituksessa oleva ohjelma.
@@ -2578,7 +2579,7 @@ Macro {} inserted as page {}	Makro {} lisätty sivuksi {}
 Macro {} inserted as {} pages, the first is {}	Makro {} lisätty {} sivuna, ensimmäinen on {}
 Macro {} saved	Makro {} tallennettu
 Macro, page or state	Makro, sivu tai tila
-Macros (JSON, EMA, EDZ)	Makrot (JSON, EMA, EDZ)
+Macros (JSON, EMA, EDZ, DXF, DWG)	Makrot (JSON, EMA, EDZ, DXF, DWG)
 Macros ({})	Makrot ({})
 Macros inserted from now on are recorded as macro boxes.	Tästä lähtien lisätyt makrot tallennetaan makrolaatikoina.
 Macros not read ({})	Lukematta jääneet makrot ({})
@@ -5212,6 +5213,7 @@ The plugin of wiring is switched off	Johdotuksen laajennus on poistettu käytös
 The plugin {} is switched off	Lisäosa {} on poistettu käytöstä
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Aiemmista istunnoista säilytettyjä laajennuksia ei voitu lukea. Ne jätetään ennalleen; nyt tiedostosta ladatut laajennukset ovat vain tätä istuntoa varten.
 The plugins of the last session are still being read. Try again in a moment.	Viime istunnon laajennuksia luetaan vielä. Yritä hetken kuluttua uudelleen.
+The point of the drawing the macro hangs on the cursor by when it is inserted, from its top left corner	Piirustuksen piste, josta makro riippuu osoittimessa lisättäessä, sen vasemmasta yläkulmasta
 The point of the page the macro hangs on the cursor by when it is inserted	Sivun piste, josta makro riippuu osoittimessa lisättäessä
 The point the handle is on; choosing one moves the item there	Piste, jolla tartuntapiste on; valinta siirtää osan siihen
 The point the item is held by when it is moved or mounted	Piste, josta osaa pidetään kiinni siirrettäessä tai asennettaessa

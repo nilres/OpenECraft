@@ -64,6 +64,7 @@
 ? = not in the schematic yet	? = ще немає на схемі
 A ? is the place of a number not given yet	Знак ? стоїть на місці ще не присвоєного номера
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Креслення DXF або DWG як графіка на відкритій сторінці, у вибраному масштабі
+A DXF or DWG drawing becomes a macro	Креслення DXF або DWG стає макросом
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Файл DXF або DWG іншого фаху під кресленням: пов’язаний зі своїм файлом, зберігається як вбудована копія, розміщується за своєю початковою точкою
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Плагін WASM працює без доступу до файлів і мережі. Він завантажується з ZIP-файлу зі своїм plugin.json і модулем та зберігається для наступних сеансів.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Плата, розроблена в KiCad, як блок пристрою з точкою підключення для кожного контакту її роз’ємів, за її списком з’єднань
@@ -1814,6 +1815,7 @@ Macro {} inserted as page {}	Макрос {} вставлено як сторі�
 Macro {} inserted as {} pages, the first is {}	Макрос {} вставлено, сторінок: {}, перша: {}
 Macro {} saved	Макрос {} збережено
 Macro, page or state	Макрос, сторінка або стан
+Macros (JSON, EMA, EDZ, DXF, DWG)	Макроси (JSON, EMA, EDZ, DXF, DWG)
 Macros ({})	Макроси ({})
 Macros inserted from now on are recorded as macro boxes.	Макроси, вставлені відтепер, записуються як рамки макросів.
 Macros not read ({})	Непрочитані макроси ({})
@@ -3661,6 +3663,7 @@ The plugin of wiring is switched off	Плагін монтажу проводі�
 The plugin {} is switched off	Плагін «{}» вимкнено
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Не вдалося прочитати плагіни, збережені з попередніх сеансів. Вони залишаються як є; плагіни, завантажені зараз із файлу, діють лише в цьому сеансі.
 The plugins of the last session are still being read. Try again in a moment.	Плагіни останнього сеансу ще зчитуються. Спробуйте ще раз за мить.
+The point of the drawing the macro hangs on the cursor by when it is inserted, from its top left corner	Точка креслення, за яку макрос тримається на курсорі під час вставлення, від його лівого верхнього кута
 The point of the page the macro hangs on the cursor by when it is inserted	Точка сторінки, за яку макрос тримається на курсорі під час вставлення
 The point the handle is on; choosing one moves the item there	Точка, на якій лежить точка захоплення; вибір переміщує елемент туди
 The point the item is held by when it is moved or mounted	Точка, за яку елемент тримають під час переміщення або монтажу

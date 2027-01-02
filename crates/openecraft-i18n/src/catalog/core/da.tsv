@@ -2480,6 +2480,7 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	Konfigurationen er ikke et JSON-objekt
 The connection point at {} has no name.	Tilslutningspunktet ved {} har intet navn.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Transportbåndet efter den første frigivelse: en frigivet og låst revision, ændringer markeret siden, gennemgangskommentarer med rødmarkering, en ændringsanmodning, revision B i godkendelsesforløbet og en baseline at sammenligne med.
+The coordinates of the drawing are too large for a macro	Tegningens koordinater er for store til en makro
 The coordinates of the reference point must be numbers	Referencepunktets koordinater skal være tal
 The coordinates of the reference point {} are not valid	Referencepunktets {} koordinater er ugyldige
 The corner radius is at most half the short side: {} mm	Hjørneradius er højst halvdelen af den korte side: {} mm

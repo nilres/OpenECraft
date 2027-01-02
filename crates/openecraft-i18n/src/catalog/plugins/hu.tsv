@@ -331,7 +331,6 @@ Deletes symbols, wires, texts and shapes	Szimbólumokat, vezetékeket, szövegek
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Törli a kimutatásblokkokat egy struktúraszinten és alatta az általuk létrehozott oldalakkal együtt; a másik projektből származó rögzített oldalak megmaradnak
 Depth in mm	Mélység mm-ben
 Description of each device	Az egyes készülékek leírása
-Description of the macro	A makró leírása
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Betűs megnevezések: skip (megmaradnak; alapértelmezett), keep (csak az első számuk cserélődik; az egymás után azonos számúak közös számot tartanak meg) vagy replace (a szám lép a helyükre)
 Device boxes	Eszközdobozok
 Device description id (empty: from the parts)	Eszközleírás-azonosító (üres: az alkatrészekből)

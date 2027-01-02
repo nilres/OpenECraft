@@ -332,7 +332,6 @@ Deletes symbols, wires, texts and shapes	Verwijdert symbolen, draden, teksten en
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Verwijdert de rapportblokken op en onder een structuurniveau met de pagina's die ze hebben gegenereerd; vaste pagina's uit een ander project blijven
 Depth in mm	Diepte in mm
 Description of each device	Beschrijving van elk apparaat
-Description of the macro	Beschrijving van de macro
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Benamingen met letters: skip (ze blijven; standaard), keep (alleen hun eerste nummer wordt vervangen; opeenvolgende met hetzelfde nummer behouden samen één nummer) of replace (het nummer komt op hun plaats)
 Device boxes	Apparaatboxen
 Device description id (empty: from the parts)	Id van de apparaatbeschrijving (leeg: uit de artikelen)

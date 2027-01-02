@@ -44,6 +44,8 @@ pub struct EngineeringUi {
     pub macro_checked: super::macro_class_ui::Checked,
     /// Macro waiting for its name (save dialog) and the variant to save it as.
     pub saving: Option<Macro>,
+    /// It was made of a drawing file: its handle is entered, not clicked.
+    pub saving_drawing: bool,
     /// Macro to insert once the question about its missing property definitions is answered.
     pub accepting: Option<(Macro, Vec<PropDef>)>,
     pub saving_variant: String,
@@ -288,7 +290,7 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                     if ui.button(tr("Export macros (JSON)…")).clicked() {
                         out.action = Some(MacroAction::Export);
                     }
-                    if ui.button(tr("Import macros…")).clicked() {
+                    if ui.button(tr("Import macros…")).on_hover_text(tr("A DXF or DWG drawing becomes a macro")).clicked() {
                         out.action = Some(MacroAction::Import);
                     }
                 });

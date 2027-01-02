@@ -2363,6 +2363,7 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	구성이 JSON 개체가 아닙니다
 The connection point at {} has no name.	{}의 연결 지점에 이름이 없습니다.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	첫 릴리스 이후의 컨베이어: 릴리스되어 잠긴 개정, 그 이후 표시된 변경 사항, 레드라인이 있는 검토 의견, 변경 요청, 승인 워크플로 중인 개정 B 및 비교할 기준선.
+The coordinates of the drawing are too large for a macro	도면의 좌표가 매크로에 비해 너무 큽니다
 The coordinates of the reference point must be numbers	기준점의 좌표는 숫자여야 합니다
 The coordinates of the reference point {} are not valid	기준점 {}의 좌표가 유효하지 않습니다
 The corner radius is at most half the short side: {} mm	모서리 반경은 짧은 변의 절반 이하입니다: {} mm

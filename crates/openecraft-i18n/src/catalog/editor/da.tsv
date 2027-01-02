@@ -64,6 +64,7 @@
 ? = not in the schematic yet	? = endnu ikke i diagrammet
 A ? is the place of a number not given yet	Et ? holder pladsen for et nummer, der endnu ikke er tildelt
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	En DXF- eller DWG-tegning som grafik på den åbne side, i den valgte skala
+A DXF or DWG drawing becomes a macro	En DXF- eller DWG-tegning bliver til en makro
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	En DXF eller DWG fra et andet fag under tegningen: knyttet til sin fil, gemt som en indlejret kopi, placeret efter sin oprindelse
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Et WASM-plugin kører uden adgang til filer og netværk. Det indlæses fra en ZIP-fil med dets plugin.json og dets modul og beholdes til de næste sessioner.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Et printkort designet i KiCad som enhedsboks med et tilslutningspunkt for hvert ben på dets stik, ud fra dets netliste
@@ -1816,6 +1817,7 @@ Macro {} inserted as page {}	Makroen {} er indsat som side {}
 Macro {} inserted as {} pages, the first is {}	Makroen {} er indsat som {} sider, den første er {}
 Macro {} saved	Makroen {} er gemt
 Macro, page or state	Makro, side eller tilstand
+Macros (JSON, EMA, EDZ, DXF, DWG)	Makroer (JSON, EMA, EDZ, DXF, DWG)
 Macros ({})	Makroer ({})
 Macros inserted from now on are recorded as macro boxes.	Makroer, der indsættes fra nu af, registreres som makrobokse.
 Macros not read ({})	Ikke læste makroer ({})
@@ -3666,6 +3668,7 @@ The plugin of wiring is switched off	Ledningsføringens plugin er slået fra
 The plugin {} is switched off	Pluginet {} er slået fra
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	De plugins, der er gemt fra tidligere sessioner, kunne ikke læses. De forbliver, som de er; plugins, der indlæses fra en fil nu, gælder kun for denne session.
 The plugins of the last session are still being read. Try again in a moment.	Plugins fra sidste session læses stadig. Prøv igen om et øjeblik.
+The point of the drawing the macro hangs on the cursor by when it is inserted, from its top left corner	Det punkt på tegningen, makroen hænger i ved markøren, når den indsættes, fra dens øverste venstre hjørne
 The point of the page the macro hangs on the cursor by when it is inserted	Det punkt på siden, makroen hænger i ved markøren, når den indsættes
 The point the handle is on; choosing one moves the item there	Punktet, som grebspunktet ligger på; et valg flytter elementet dertil
 The point the item is held by when it is moved or mounted	Punktet, elementet holdes i, når det flyttes eller monteres

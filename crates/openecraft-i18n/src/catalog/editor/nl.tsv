@@ -64,6 +64,7 @@
 ? = not in the schematic yet	? = nog niet in het schema
 A ? is the place of a number not given yet	Een ? staat op de plaats van een nog niet toegekend nummer
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Een DXF- of DWG-tekening als grafiek op de geopende pagina, op de gekozen schaal
+A DXF or DWG drawing becomes a macro	Een DXF- of DWG-tekening wordt een macro
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Een DXF of DWG van een ander vakgebied onder de tekening: gekoppeld aan het bestand, bewaard als ingesloten kopie, geplaatst op basis van de oorsprong
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Een WASM-plugin werkt zonder toegang tot bestanden en het netwerk. De plugin wordt geladen uit een ZIP-bestand met plugin.json en de module en blijft bewaard voor de volgende sessies.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Een in KiCad ontworpen printplaat als apparaatbox met een aansluitpunt voor elke pen van de connectoren, op basis van de netlijst
@@ -1816,6 +1817,7 @@ Macro {} inserted as page {}	Macro {} ingevoegd als pagina {}
 Macro {} inserted as {} pages, the first is {}	Macro {} ingevoegd als {} pagina's, de eerste is {}
 Macro {} saved	Macro {} opgeslagen
 Macro, page or state	Macro, pagina of status
+Macros (JSON, EMA, EDZ, DXF, DWG)	Macro's (JSON, EMA, EDZ, DXF, DWG)
 Macros ({})	Macro's ({})
 Macros inserted from now on are recorded as macro boxes.	Macro's die vanaf nu worden ingevoegd, worden vastgelegd als macrokaders.
 Macros not read ({})	Niet gelezen macro's ({})
@@ -3666,6 +3668,7 @@ The plugin of wiring is switched off	De plugin van de bedrading is uitgeschakeld
 The plugin {} is switched off	De plugin {} is uitgeschakeld
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	De plugins die van eerdere sessies zijn bewaard, konden niet worden gelezen. Ze blijven zoals ze zijn; plugins die nu uit een bestand worden geladen, gelden alleen voor deze sessie.
 The plugins of the last session are still being read. Try again in a moment.	De plugins van de laatste sessie worden nog gelezen. Probeer het zo meteen opnieuw.
+The point of the drawing the macro hangs on the cursor by when it is inserted, from its top left corner	Het punt van de tekening waaraan de macro bij het invoegen aan de cursor hangt, vanaf de hoek linksboven
 The point of the page the macro hangs on the cursor by when it is inserted	Het punt van de pagina waaraan de macro bij het invoegen aan de cursor hangt
 The point the handle is on; choosing one moves the item there	Het punt waarop het grijppunt ligt; een keuze verplaatst het element daarheen
 The point the item is held by when it is moved or mounted	Het punt waaraan het element wordt vastgehouden bij verplaatsen of monteren

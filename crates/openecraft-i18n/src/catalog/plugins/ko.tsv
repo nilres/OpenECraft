@@ -327,7 +327,6 @@ Deletes symbols, wires, texts and shapes	심볼, 전선, 텍스트 및 도형을
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	구조 수준과 그 하위의 보고서 블록을 생성한 페이지와 함께 삭제합니다. 다른 프로젝트에서 출력된 고정 페이지는 유지됩니다
 Depth in mm	깊이(mm)
 Description of each device	각 장치의 설명
-Description of the macro	매크로 설명
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	문자가 있는 명칭: skip(그대로 둠, 기본값), keep(첫 번째 번호만 바꿈. 같은 번호가 연속되면 하나의 번호를 유지) 또는 replace(번호로 대체)
 Device boxes	장치 박스
 Device description id (empty: from the parts)	장치 설명 ID(비우면 부품에서)

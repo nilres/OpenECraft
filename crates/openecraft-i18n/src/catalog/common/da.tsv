@@ -210,6 +210,7 @@ Descending	Faldende
 Description	Beskrivelse
 Description (for a whole page: default the page description)	Beskrivelse (for en hel side: standard er sidebeskrivelsen)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Beskrivelse af de genererede sider; {report}, {group}, {from}, {to}, {page}, {pages} og kolonnenavne i krøllede parenteser erstattes; tom: rapportens titel med gruppen
+Description of the macro	Makroens beskrivelse
 Designation	Betegnelse
 Device	Enhed
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Enhed (solcellegenerator), som modulerne hører til; dens dele tæller dem så i styklisten

@@ -606,7 +606,6 @@ Depth of the lines in the floor below its surface in mm	Lattiassa kulkevien linj
 Depth of the slots in the walls for flush-mounted lines in mm	Uppoasennettavien linjojen seinäurien syvyys millimetreinä
 Description of each device	Kunkin laitteen kuvaus
 Description of the check scheme	Tarkistuskaavion kuvaus
-Description of the macro	Makron kuvaus
 Description; empty removes that of the language	Kuvaus; tyhjä poistaa kyseisen kielen kuvauksen
 Design specification: name, description, company, date and loads [{tag (M1), description, kind (motor, outlet, lighting, valve), starter (direct_on_line, star_delta, reversing), power_kw (motors, up to 15)}]	Suunnittelumäärittely: name, description, company, date ja loads [{tag (M1), description, kind (motor, outlet, lighting, valve), starter (direct_on_line, star_delta, reversing), power_kw (moottorit, enintään 15)}]
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Kirjaimia sisältävät nimitykset: skip (ne säilyvät; oletus), keep (vain niiden ensimmäinen numero korvataan; peräkkäiset, joilla on sama numero, saavat yhteisen) tai replace (numero tulee niiden tilalle)

@@ -2472,6 +2472,7 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	A konfiguráció nem JSON-objektum
 The connection point at {} has no name.	A(z) {} helyen lévő csatlakozási pontnak nincs neve.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	A szállítószalag az első kiadás után: kiadott és zárolt revízió, az azóta jelölt változások, ellenőrzési megjegyzések piros jelölésekkel, egy módosítási kérelem, a B revízió a jóváhagyási folyamatban és egy összehasonlítási alapállapot.
+The coordinates of the drawing are too large for a macro	A rajz koordinátái túl nagyok egy makróhoz
 The coordinates of the reference point must be numbers	A referenciapont koordinátáinak számoknak kell lenniük
 The coordinates of the reference point {} are not valid	A(z) {} referenciapont koordinátái érvénytelenek
 The corner radius is at most half the short side: {} mm	A sarokrádiusz legfeljebb a rövid oldal fele: {} mm

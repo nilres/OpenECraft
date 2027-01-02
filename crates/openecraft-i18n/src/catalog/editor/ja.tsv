@@ -64,6 +64,7 @@
 ? = not in the schematic yet	? = まだ回路図にありません
 A ? is the place of a number not given yet	? はまだ付けていない番号の位置を表します
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	開いているページに選択した縮尺でグラフィックとして配置する DXF または DWG 図面
+A DXF or DWG drawing becomes a macro	DXF または DWG 図面がマクロになります
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	図面の下に置く他の工種の DXF または DWG：ファイルにリンクし、埋め込みコピーとして保存し、原点で配置
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	WASM プラグインはファイルとネットワークにアクセスせずに動作します。plugin.json とモジュールを含む ZIP ファイルから読み込まれ、次回以降のセッションのために保存されます。
 A box that shades the light and reflects it	光を遮り反射する箱
@@ -1769,6 +1770,7 @@ Macro {} inserted as page {}	マクロ {} をページ {} として挿入しま�
 Macro {} inserted as {} pages, the first is {}	マクロ {} を {} ページとして挿入しました。最初のページは {} です
 Macro {} saved	マクロ {} を保存しました
 Macro, page or state	マクロ、ページまたは状態
+Macros (JSON, EMA, EDZ, DXF, DWG)	マクロ (JSON、EMA、EDZ、DXF、DWG)
 Macros ({})	マクロ ({})
 Macros inserted from now on are recorded as macro boxes.	今後挿入するマクロはマクロボックスとして記録されます。
 Macros not read ({})	読み込めなかったマクロ ({})
@@ -3559,6 +3561,7 @@ The plugin of wiring is switched off	配線作業のプラグインがオフに�
 The plugin {} is switched off	プラグイン {} はオフです
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	以前のセッションから保存されているプラグインを読み取れませんでした。そのまま残されます。今ファイルから読み込むプラグインはこのセッションでのみ有効です。
 The plugins of the last session are still being read. Try again in a moment.	前回のセッションのプラグインをまだ読み取っています。少し後でもう一度試してください。
+The point of the drawing the macro hangs on the cursor by when it is inserted, from its top left corner	挿入時にマクロをカーソルに合わせる図面上の点 (図面の左上の角から)
 The point of the page the macro hangs on the cursor by when it is inserted	挿入時にマクロをカーソルに合わせるページ上の点
 The point the handle is on; choosing one moves the item there	基準点がある点。選択すると部品がそこに移動します
 The point the item is held by when it is moved or mounted	部品を移動または取り付けるときの基準となる点

@@ -3471,6 +3471,7 @@ The configurator has no rules to convert	Konfiguraattorissa ei ole muunnettavia 
 The conflicts changed meanwhile: look at them again	Ristiriidat muuttuivat sillä välin: tarkastele niitä uudelleen
 The connection point at {} has no name.	Kohdan {} liitäntäpisteellä ei ole nimeä.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Kuljetin ensimmäisen julkaisun jälkeen: julkaistu ja lukittu revisio, sen jälkeen merkityt muutokset, tarkastuskommentit punamerkintöineen, muutospyyntö, revisio B hyväksyntäprosessissa ja vertailupohja.
+The coordinates of the drawing are too large for a macro	Piirustuksen koordinaatit ovat liian suuria makrolle
 The coordinates of the reference point must be numbers	Vertailupisteen koordinaattien on oltava lukuja
 The coordinates of the reference point {} are not valid	Vertailupisteen {} koordinaatit eivät kelpaa
 The copy needs a value for: {}	Kopio tarvitsee arvon kohteelle: {}

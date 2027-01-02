@@ -353,7 +353,6 @@ Deletes the report blocks at and below a structure level with the pages they gen
 Depth in mm	mm cinsinden derinlik
 Description below the view, with the fields of the title	Görünümün altındaki açıklama, başlığın alanlarıyla
 Description of each device	Her cihazın açıklaması
-Description of the macro	Makronun açıklaması
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Harfli tanımlar: skip (kalırlar; varsayılan), keep (yalnızca ilk numaraları değiştirilir; art arda gelen aynı numaralılar tek bir numarayı korur) veya replace (numara onların yerini alır)
 Device boxes	Cihaz kutuları
 Device description id (empty: from the parts)	Cihaz tanımı kimliği (boş: parçalardan)

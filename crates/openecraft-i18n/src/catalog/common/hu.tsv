@@ -211,6 +211,7 @@ Descending	Csökkenő
 Description	Leírás
 Description (for a whole page: default the page description)	Leírás (teljes oldalnál: alapértelmezés az oldalleírás)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	A létrehozott oldalak leírása; {report}, {group}, {from}, {to}, {page}, {pages} és a kapcsos zárójelbe tett oszlopnevek helyére az értékük kerül; üres: a kimutatás címe a csoporttal
+Description of the macro	A makró leírása
 Designation	Megnevezés
 Device	Készülék
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Eszköz (PV-generátor), amelyhez a modulok tartoznak; alkatrészei ekkor számolják őket az anyagjegyzékben

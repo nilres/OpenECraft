@@ -64,6 +64,7 @@
 ? = not in the schematic yet	? = ainda não está no esquema elétrico
 A ? is the place of a number not given yet	Um ? ocupa o lugar de um número ainda não atribuído
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Um desenho DXF ou DWG como gráficos na página aberta, na escala escolhida
+A DXF or DWG drawing becomes a macro	Um desenho DXF ou DWG torna-se uma macro
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Um DXF ou DWG de outra disciplina sob o desenho: vinculado ao seu arquivo, mantido como cópia incorporada, posicionado pela sua origem
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Um plug-in WASM é executado sem acesso a arquivos nem à rede. Ele é carregado de um arquivo ZIP com seu plugin.json e seu módulo e é mantido para as próximas sessões.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Uma placa projetada no KiCad como caixa de dispositivo com um ponto de conexão para cada pino de seus conectores, a partir de sua netlist
@@ -1815,6 +1816,7 @@ Macro {} inserted as page {}	Macro {} inserida como página {}
 Macro {} inserted as {} pages, the first is {}	Macro {} inserida como {} páginas, a primeira é {}
 Macro {} saved	Macro {} salva
 Macro, page or state	Macro, página ou estado
+Macros (JSON, EMA, EDZ, DXF, DWG)	Macros (JSON, EMA, EDZ, DXF, DWG)
 Macros ({})	Macros ({})
 Macros inserted from now on are recorded as macro boxes.	Macros inseridas a partir de agora são registradas como caixas de macro.
 Macros not read ({})	Macros não lidas ({})
@@ -3662,6 +3664,7 @@ The plugin of wiring is switched off	O plug-in da fiação está desativado
 The plugin {} is switched off	O plugin {} está desativado
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Não foi possível ler os plug-ins mantidos de sessões anteriores. Eles ficam como estão; os plug-ins carregados agora de um arquivo valem só para esta sessão.
 The plugins of the last session are still being read. Try again in a moment.	Os plug-ins da última sessão ainda estão sendo lidos. Tente novamente em instantes.
+The point of the drawing the macro hangs on the cursor by when it is inserted, from its top left corner	O ponto do desenho pelo qual a macro fica presa ao cursor ao ser inserida, a partir do seu canto superior esquerdo
 The point of the page the macro hangs on the cursor by when it is inserted	O ponto da página pelo qual a macro fica presa ao cursor ao ser inserida
 The point the handle is on; choosing one moves the item there	O ponto em que está o ponto de fixação; escolher um move o elemento para lá
 The point the item is held by when it is moved or mounted	O ponto pelo qual o elemento é segurado ao ser movido ou montado

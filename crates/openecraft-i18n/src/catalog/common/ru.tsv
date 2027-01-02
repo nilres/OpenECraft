@@ -210,6 +210,7 @@ Descending	По убыванию
 Description	Описание
 Description (for a whole page: default the page description)	Описание (для всего листа: по умолчанию описание листа)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Описание созданных страниц; {report}, {group}, {from}, {to}, {page}, {pages} и имена столбцов в фигурных скобках заменяются; пусто: заголовок отчёта с группой
+Description of the macro	Описание макроса
 Designation	Обозначение
 Device	Устройство
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Устройство (фотоэлектрический генератор), к которому относятся модули; его изделия тогда учитывают их в спецификации

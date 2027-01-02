@@ -2484,6 +2484,7 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	La configurazione non è un oggetto JSON
 The connection point at {} has no name.	Il punto di connessione in {} non ha un nome.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Il nastro trasportatore dopo il primo rilascio: una revisione rilasciata e bloccata, le modifiche marcate da allora, commenti di verifica con annotazioni in rosso, una richiesta di modifica, la revisione B nel flusso di approvazione e una baseline da confrontare.
+The coordinates of the drawing are too large for a macro	Le coordinate del disegno sono troppo grandi per una macro
 The coordinates of the reference point must be numbers	Le coordinate del punto di riferimento devono essere numeri
 The coordinates of the reference point {} are not valid	Le coordinate del punto di riferimento {} non sono valide
 The corner radius is at most half the short side: {} mm	Il raggio dell'angolo è al massimo la metà del lato corto: {} mm

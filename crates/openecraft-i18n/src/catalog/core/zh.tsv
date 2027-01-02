@@ -2356,6 +2356,7 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	配置不是 JSON 对象
 The connection point at {} has no name.	位于 {} 的连接点没有名称。
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	第一次发布后的输送机：已发布并锁定的修订、此后标记的更改、带红线标注的审查注释、一个变更请求、处于审批流程中的修订 B 以及用于比较的基线。
+The coordinates of the drawing are too large for a macro	图纸的坐标对于宏来说太大
 The coordinates of the reference point must be numbers	参考点的坐标必须是数字
 The coordinates of the reference point {} are not valid	参考点 {} 的坐标无效
 The corner radius is at most half the short side: {} mm	圆角半径最大为短边的一半：{} mm

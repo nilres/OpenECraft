@@ -64,6 +64,7 @@
 ? = not in the schematic yet	? = 尚未在原理图中
 A ? is the place of a number not given yet	? 表示尚未分配编号的位置
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	以图形形式放在打开页面上的 DXF 或 DWG 图纸，按所选比例
+A DXF or DWG drawing becomes a macro	DXF 或 DWG 图纸成为宏
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	放在图纸下方的其他专业的 DXF 或 DWG：与其文件关联，保存为嵌入副本，按其原点放置
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	WASM 插件运行时无法访问文件和网络。它从包含其 plugin.json 和模块的 ZIP 文件加载，并为以后的会话保留。
 A box that shades the light and reflects it	一个遮挡并反射光线的长方体
@@ -1766,6 +1767,7 @@ Macro {} inserted as page {}	已将宏 {} 插入为页 {}
 Macro {} inserted as {} pages, the first is {}	已将宏 {} 插入为 {} 页，第一页为 {}
 Macro {} saved	已保存宏 {}
 Macro, page or state	宏、页面或状态
+Macros (JSON, EMA, EDZ, DXF, DWG)	宏（JSON、EMA、EDZ、DXF、DWG）
 Macros ({})	宏 ({})
 Macros inserted from now on are recorded as macro boxes.	此后插入的宏将被记录为宏边框。
 Macros not read ({})	未读取的宏 ({})
@@ -3553,6 +3555,7 @@ The plugin of wiring is switched off	接线插件已关闭
 The plugin {} is switched off	插件{}已关闭
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	无法读取以前会话保留的插件。它们保持原样；现在从文件加载的插件仅用于本次会话。
 The plugins of the last session are still being read. Try again in a moment.	仍在读取上次会话的插件。请稍后重试。
+The point of the drawing the macro hangs on the cursor by when it is inserted, from its top left corner	插入时宏挂在光标上的图纸点，从图纸左上角起
 The point of the page the macro hangs on the cursor by when it is inserted	插入时宏挂在光标上的页面点
 The point the handle is on; choosing one moves the item there	固定点所在的点；选择一个点会将元件移动到该处
 The point the item is held by when it is moved or mounted	移动或安装元件时所用的点
