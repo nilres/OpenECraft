@@ -14,8 +14,9 @@ use openecraft_core::production::FerruleCodeExt;
 use crate::analysis::Analysis;
 use crate::harness::topology;
 use crate::harness::{self, Harness, HarnessWire, Wired};
-use crate::model::{natural_cmp, Project};
-use crate::parts::{FnKind, Part};
+use crate::model::line::{Shield, ShieldExtent};
+use crate::model::{natural_cmp, Cable, Project};
+use crate::parts::Part;
 use openecraft_parts::vec3::{cross, norm, V3};
 use std::collections::BTreeMap;
 use std::fmt::Write;
@@ -135,6 +136,15 @@ fn colour(name: &'static str, value: &str) -> X {
     c(name).k(t("Colour_type", "Base colour")).k(t("Colour_value", value))
 }
 
+/// The shields that are part of the cable.
+fn shields(c: Option<&Cable>) -> impl Iterator<Item = &Shield> {
+    c.into_iter().flat_map(|c| &c.shields).filter(|s| matches!(s.extent, ShieldExtent::All | ShieldExtent::Group))
+}
+
+fn shield_name(s: &Shield, index: usize) -> String {
+    if s.name.is_empty() { format!("SH{}", index + 1) } else { s.name.clone() }
+}
+
 fn tolerance(length: f32) -> f32 {
     TOLERANCES.iter().find(|(up_to, _)| length <= *up_to).map(|t| t.1).unwrap_or(TOLERANCES[TOLERANCES.len() - 1].1)
 }
@@ -210,23 +220,6 @@ fn placement(points: &mut Points, at: V3, u: V3) -> X {
     let up = if u[2].abs() > 0.9 { [0.0, 1.0, 0.0] } else { [0.0, 0.0, 1.0] };
     let v = norm(cross(up, u));
     c("Placement").ks(u.iter().map(|x| t("U", f(*x)))).ks(v.iter().map(|x| t("V", f(*x)))).k(t("Cartesian_point", points.id(at)))
-}
-
-/// The connection points of a device's parts: cavities of its housing.
-fn part_pins(prj: &Project, device: &str) -> Vec<String> {
-    let mut v: Vec<String> = Vec::new();
-    let plug = crate::plugs::plug_tags(prj).iter().any(|p| p == device);
-    if plug {
-        v.extend(crate::plugs::designations(prj, device));
-    }
-    for r in prj.devices.get(device).map(|d| d.parts.as_slice()).unwrap_or(&[]) {
-        if let Some(p) = find_part(prj, &r.number) {
-            for func in p.functions.iter().filter(|f| !plug || f.kind == FnKind::PlugPin) {
-                v.extend(func.pin_list());
-            }
-        }
-    }
-    v
 }
 
 fn add_unique(v: &mut Vec<String>, s: &str) {
@@ -348,12 +341,17 @@ pub fn container(prj: &Project, an: &Analysis, h: &Harness) -> String {
                 .iter()
                 .enumerate()
                 .map(|(k, core)| {
+                    // A core with values of its own has those.
+                    let row = cab.and_then(|c| c.core_row(core));
+                    let cs = row.map(|r| &r.cross_section).filter(|v| !v.is_empty()).unwrap_or(&cs);
                     cid("Core", format!("{id}_C{}", k + 1))
                         .k(t("Id", core.as_str()))
-                        .k(num("Cross_section_area", area, MM2))
-                        .k(num("Outside_diameter", harness::outer_diameter(&cs), MM))
-                        .k(colour("Core_colour", core))
+                        .k(num("Cross_section_area", crate::production::cross_section_mm2(cs).unwrap_or(area), MM2))
+                        .k(num("Outside_diameter", harness::outer_diameter(cs), MM))
+                        .k(colour("Core_colour", row.map(|r| r.color.as_str()).filter(|v| !v.is_empty()).unwrap_or(core)))
                 })
+                // A shield is listed as a further core without a cross-section, those of the cable with the most where several have this part.
+                .chain(shields(cables.iter().zip(&cable_ids).filter(|(_, c)| **c == id).filter_map(|(c, _)| cable_of(c)).max_by_key(|c| shields(Some(c)).count())).enumerate().map(|(k, s)| cid("Core", format!("{id}_SH{}", k + 1)).k(t("Id", shield_name(s, k))).k(t("Wire_type", "shield")).k(num("Cross_section_area", 0.0, MM2)).k(colour("Core_colour", ""))))
                 .collect::<Vec<_>>();
             general_wires.push(x.ks(cores).k(colour("Cover_colour", "")));
         } else {
@@ -375,7 +373,7 @@ pub fn container(prj: &Project, an: &Analysis, h: &Harness) -> String {
     let mut cavities: BTreeMap<String, Vec<String>> = BTreeMap::new();
     for (con, hid) in cons.iter().zip(&housing_of) {
         let list = cavities.entry(hid.clone()).or_default();
-        for p in part_pins(prj, &con.device) {
+        for p in harness::material::cavities(prj, &con.device) {
             add_unique(list, &p);
         }
         for (pin, _, _) in &con.pins {
@@ -504,10 +502,18 @@ pub fn container(prj: &Project, an: &Analysis, h: &Harness) -> String {
         let cores = core_ids(tag);
         let cab_length = cable_of(tag).map(|c| c.length * 1000.0).unwrap_or(0.0);
         let mut x = cid("General_wire_occurrence", format!("SW{}", ci + 1)).attr("xsi:type", "kbl:Special_wire_occurrence").k(t("Part", gid.as_str()));
-        x = x.k(wire_length("Nominal", cab_length)).k(t("Special_wire_id", *tag));
+        x = x.k(wire_length("Nominal", cab_length));
+        // Measured in the panel layout or along the bundle: as long as its longest core.
+        let routed = ws.iter().filter(|w| w.cable == *tag && w.routed).map(|w| w.length).fold(0.0, f32::max);
+        // A shield is as long as its cable.
+        let length = || if routed > 0.0 { wire_length("Production", routed) } else { wire_length("Nominal", cab_length) };
+        x = x.ks((routed > 0.0).then(length)).k(t("Special_wire_id", *tag));
         for (i, w) in ws.iter().enumerate().filter(|(_, w)| w.cable == *tag) {
             let k = cores.iter().position(|c| *c == w.core).unwrap_or(0);
             x = x.k(cid("Core_occurrence", wire_occ_id(i)).k(t("Wire_number", if w.number.is_empty() { w.core.as_str() } else { w.number.as_str() })).k(t("Part", format!("{gid}_C{}", k + 1))).ks(lengths(i)));
+        }
+        for (k, s) in shields(cable_of(tag)).enumerate() {
+            x = x.k(cid("Core_occurrence", format!("SW{}_SH{}", ci + 1, k + 1)).k(t("Wire_number", shield_name(s, k))).k(t("Part", format!("{gid}_SH{}", k + 1))).k(length()));
         }
         wire_occ.push(x);
     }
