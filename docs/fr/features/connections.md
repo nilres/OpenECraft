@@ -37,7 +37,71 @@ dessiné, par exemple `LBU` bleu clair pour le neutre et `DBU` bleu foncé pour 
 de commande DC ; ils sont acceptés partout où une couleur de fil l'est (fils, potentiels,
 valeur par défaut, deux couleurs telles que `WH/LBU`) et les listes de fils, les
 repères de fils et le marquage les affichent tels qu'ils sont écrits. Un code utilisé
-par des fils ou des potentiels ne peut pas être supprimé.
+par des fils ou des potentiels ne peut pas être supprimé. Les formats de rapport lisent le nom de la couleur sous
+`connection.color_name` (`list_connections` le donne aussi) : ceux de l'IEC 60757 sont traduits par le programme, ceux du projet par son
+dictionnaire.
+
+Dans un nouveau projet, les valeurs par défaut du projet passent par les potentiels : une liaison d'un potentiel défini prend du projet
+chaque valeur (couleur, section, type de conducteur, article) que ni son fil, ni sa classe, ni le potentiel ne définissent. Un conducteur
+de protection ne prend pas de couleur par défaut. Un projet plus ancien montre toujours la même chose jusqu'à ce que *Transmettre par les
+potentiels* soit activé dans le volet Potentiels, qui indique d'abord combien de liaisons reçoivent d'autres valeurs ; la commande
+`set_wire_defaults` prend `through_potentials`, et `dry_run` ne fait que compter.
+
+Un potentiel et un point de définition de liaison peuvent nommer un **calque** (*Calque* dans le volet Potentiels et dans les propriétés du
+point, `line_layer` de `set_potential` et des commandes des points de définition) : les liaisons sont dessinées avec le type et l'épaisseur
+de ligne du calque, et avec sa couleur là où elles ne montrent pas de couleur de fil, à l'écran, à l'impression et dans les exports. Le point passe avant
+le potentiel. Masquer le calque, ou ne pas l'imprimer, ne masque pas les liaisons.
+
+**Suivi** (*Liaisons › Potentiels*) met en évidence la liaison du fil sélectionné sur chaque page et reste actif quand vous
+tournez les pages ; la même commande l'arrête. *Suivre le réseau* suit les fils par les points d'interruption jusqu'aux
+prochains points de raccordement d'appareils et de bornes, *Suivre le signal* continue à travers bornes, connecteurs et
+appareils de protection (fusibles, disjoncteurs) jusqu'aux contacts principaux qui le commutent et aux récepteurs, *Suivre le potentiel* à travers
+les contacts principaux et interrupteurs principaux aussi. Le suivi s'arrête où un fil a son propre nom de potentiel (`1L1` derrière un disjoncteur). La commande
+`track_connection` (`wire`, `extent` net, signal ou potential) liste les pages, fils et points de raccordement atteints.
+
+La carte *Emplacements dans le schéma* du volet Potentiels (*Liaisons › Potentiels*) liste chaque potentiel qui a un symbole,
+même sans définition : les renvois de ses symboles de potentiel et points d'interruption (un clic en montre un), ses pages et
+*Suivre le potentiel*, qui le suit à partir de là. La commande `list_potential_places` (`name` facultatif) donne la même chose avec les fils.
+
+**Seulement le numéro de fil** dans les propriétés d'un point de définition de liaison (`number_only` des commandes des points de définition) en fait un
+point pour le numéro et rien d'autre : ses autres valeurs disparaissent, les commandes en refusent de nouvelles, et les fils gardent les leurs, le conducteur
+de câble aussi. Une couleur saisie pour la liaison dans le volet Liaisons va à un autre de ses points, ou à un nouveau.
+
+**Ordre de câblage** : dans les propriétés d'un fil ou d'un point de définition de liaison sur un réseau de trois points de raccordement ou plus, *Ordre de
+câblage* les liste dans l'ordre où ils sont câblés. Les flèches en déplacent un, *L'un après l'autre* câble chacun au suivant, *Tous depuis le premier*
+câble chaque autre au premier. L'ordre est gardé à un point de définition de liaison sur le réseau et compte dans la liste des
+liaisons, les listes de câblage et l'implantation d'armoire ; *Tel que dessiné* l'enlève. Les cibles dessinées l'emportent : un réseau avec une pièce en T
+ou sur une page qui utilise ses cibles de fil dessinées est câblé comme il est dessiné. Les points de raccordement qui
+arrivent plus tard suivent à la fin. Il reste avec ses appareils quand ils sont renommés, déplacés ou copiés ; la vérification des points de définition
+contradictoires signale celui qui nomme un point de raccordement qui n'est plus sur le réseau. Commande : `set_wiring_order`.
+*Le plus court dans l'implantation* met les points de raccordement dans la chaîne aux fils les plus courts entre les appareils tels qu'ils sont placés, menés
+par les goulottes. `order_wiring` le fait pour chaque réseau (`dry_run` : liste seulement ce qu'il économiserait) ; un réseau avec un ordre de câblage fixé à la main
+reste tel quel sauf si un de ses fils est nommé, et un réseau avec des cibles dessinées, des ponts, des câbles ou des appareils non placés toujours. Un ordre
+qu'elle a déterminé, elle le détermine à nouveau.
+
+**Règles pour l'ordre de câblage** : *Ordre de câblage des réseaux* dans *Liaisons › Croisements de fils…* (`wiring_rules`) dit comment un réseau sans cibles
+dessinées est câblé. La première règle pour le type et le nom de son potentiel compte : *L'un après l'autre* avec les fils les plus courts, *Tous depuis le
+premier*, ou *Tel que dessiné*, qui laisse le réseau tel quel, par exemple un circuit de sécurité dont l'ordre fait partie de la conception. *Premier appareil*
+nomme l'appareil dont il part, comme la barre de terre de protection `-XPE*` (avec ou sans sa structure) ; *Par armoire* garde ensemble les appareils d'une armoire, pour que peu de fils
+en sortent. *Selon les règles* dans *Ordre de câblage* les applique à un réseau, `order_wiring` à tous. La vérification *Ordre de câblage des réseaux*
+signale un réseau dont l'ordre ne peut pas être déterminé, par exemple parce qu'un appareil n'est pas placé. Un ordre une fois déterminé reste quand des
+appareils sont déplacés, jusqu'à ce qu'il soit déterminé à nouveau ; sur une page validée il ne change pas.
+
+**Plusieurs points sur une liaison** se réunissent avec *Fusionner les points de la liaison* dans les propriétés de l'un d'eux, ou dans tout le projet avec
+`merge_definition_points` (`dry_run` : les liste seulement) : le point qui compte en premier prend les valeurs que seuls les autres donnent et leurs
+descriptions, et les autres disparaissent. La liaison garde ses valeurs. Un point avec un conducteur de câble de son propre fil reste, de même que les points
+des pages validées.
+
+**Validation** : une révision validée garde l'ordre de chaque réseau, aussi de ceux pour lesquels personne n'en a fixé. Tant que les pages d'un réseau sont
+validées, il est câblé dans cet ordre dans les rapports, les données de fabrication et l'implantation, même si un appareil passe dans une autre armoire ; dès
+qu'une de ses pages est modifiée dans la révision suivante, l'ordre vient de nouveau du point de définition, du dessin et de l'implantation. La vérification
+*Ordre de câblage des réseaux* nomme un réseau qui a d'autres points de raccordement qu'à sa validation.
+
+Un potentiel indique sa **fréquence** et ses **contre-potentiels** : ceux auxquels un consommateur sur lui peut aussi être raccordé (`N`, `L2` et
+`L3` pour `L1`). La vérification des définitions de potentiel signale un moteur, un chauffage, une bobine, une vanne, un frein, une lampe ou une
+prise entre deux potentiels dont l'un indique ses contre-potentiels et dont aucun ne nomme l'autre ; un conducteur de protection va avec tout
+potentiel. Elle ne connaît que les potentiels qui atteignent le consommateur par leur nom, à travers les fusibles ou les contacts principaux : une bobine
+derrière un contact de commande n'est pas vérifiée, un potentiel sans contre-potentiels non plus. `set_potential` prend `frequency` et `counter_potentials`.
 
 ## Classes de liaison
 
@@ -57,6 +121,12 @@ des fils se trouvent sur des pages publiées demande la révision suivante. Les 
 copiées dans un autre projet apportent les classes qui manquent à la cible. La
 vérification signale les fils d'une classe que le projet n'a pas.
 
+Le **type de conducteur** et l'**article** (référence) d'un fil ont des valeurs par défaut dans le même ordre que la
+couleur : une classe de liaison, la définition du potentiel et, pour les liaisons sans potentiel défini, le projet
+(*Liaisons › Potentiels*, commandes `set_connection_class`, `set_potential` et `set_wire_defaults`) peuvent les nommer. Un
+champ vide d'un fil ou d'un point de définition montre la valeur en vigueur et son origine. Les conducteurs d'un câble ne prennent
+aucune valeur par défaut, car leur matériel est le câble.
+
 ## Câbles
 
 Définitions de câble (repère, type, conducteurs, section, longueur, article du
@@ -74,11 +144,55 @@ câbles et schéma de câbles, câbles dans la nomenclature selon leur longueur,
 vérifications des câbles inconnus, des conducteurs utilisés deux fois ou absents du
 câble.
 
+Pour un câble avec article, le navigateur de câbles compare les conducteurs à ceux que l'article indique : un conducteur
+marqué *absent de l'article* n'existe pas dans l'article, et une ligne sous les conducteurs nomme ceux de l'article qui
+manquent au câble. Si l'article est inconnu ou n'indique aucun conducteur, la ligne dit que rien n'a été vérifié.
+`list_cable_cores` répond de même avec `in_part` à chaque conducteur et `missing`.
+
+Une ligne de définition de câble peut dessiner un *blindage*. Avec un nom dans ses propriétés, il est le blindage de ce nom
+du câble (`show_shield --page 1 --id 42 --name S1`) : un nouveau couvre les conducteurs que la ligne croise, et une autre
+ligne du même nom, aussi sur une autre page, montre le même blindage et ajoute les conducteurs qu'elle croise. Un autre nom
+est un autre blindage ; saisi à la seule ligne qui montre un blindage, il le renomme. Le nom se trouve avant le début de la
+ligne. Une ligne raccourcie n'enlève aucun conducteur au blindage. La vérification des conducteurs de câble signale un nom
+dont le câble n'a pas de blindage et un conducteur croisé que le blindage ne couvre pas ; `show_shield` avec le même nom
+ajoute le conducteur.
+Les conducteurs d'un câble se saisissent comme désignations séparées par des espaces (`BN BK GY GNYE`)
+ou en notation abrégée : `4x1.5` donne les conducteurs 1 à 4 de 1,5 mm², `4G1.5` trois conducteurs et le
+conducteur de protection GNYE, `2x2x0.5` deux paires torsadées, `3x14 AWG` une taille en AWG, et `4G` les conducteurs
+seuls. Les fils restent sur les conducteurs à leur place. Entrée ou la sortie du champ prend les
+conducteurs ; une notation qui ne donne pas de câble (`3x120+70`, `0x1.5`) est refusée avec la raison. `add_cable` et `set_cable` prennent la même chose dans `cores`.
+
+**Paires de conducteurs** dans le menu contextuel d'un câble du navigateur des câbles dit quels conducteurs sont torsadés entre eux : par paires ou en quartes étoile, dans
+l'ordre des conducteurs, sans le conducteur de protection. Saisir les conducteurs comme `2x2x0.5` le fait aussi, de même qu'un article
+de câble dont les données les nomment (`Core pairs: 1 1 2 2`). La propriété *Paires de conducteurs* du câble accepte toute autre
+répartition. Chaque conducteur montre sa paire dans le navigateur, et la vérification `cable_cores` signale une paire d'un seul conducteur.
+
 *Longueur supplémentaire des câbles de terrain* dans les propriétés d'un appareil s'ajoute à chaque câble de terrain qui se termine à
 cet appareil, une fois par extrémité, p. ex. pour le trajet dans une machine du dernier nœud au moteur. Elle vient en plus de la réserve et de la
 longueur dans l'armoire que les règles du *Câblage de terrain* donnent à chaque câble ; la longueur de coupe est arrondie ensuite.
 `field_plan` montre les deux extrémités sous `extra_m`. Une longueur négative est signalée et n'est pas ajoutée. Les câbles posés en 3D
 dans une armoire ne la lisent pas.
+
+**Générer des câbles…** dans *Liaisons › Câbles* crée des câbles pour les liaisons qui n'en ont
+pas : celles entre appareils d'emplacements différents (`+`) dans tout le projet ou sur la page
+actuelle, ou toutes les liaisons des appareils sélectionnés. Chaque paire d'appareils reçoit un
+câble avec un conducteur par liaison, ou chaque symbole d'un appareil le sien (le moteur et son
+frein) ; le conducteur de protection prend le conducteur vert-jaune. La boîte de dialogue liste les
+câbles avant toute modification, et une ligne de définition de câble est dessinée en travers des
+fils qui se suivent côte à côte. Une section qu'aucune liaison ne donne reste vide. Une nouvelle
+exécution, même avec d'autres réglages, remplace les câbles générés auparavant ; un câble qui porte
+encore une liaison garde son repère, son article et sa longueur. Les câbles créés à la main ne sont
+jamais modifiés : *Conserver comme câbles manuels* y transforme les câbles générés, *Supprimer les
+câbles générés* les retire. Les câbles montrés sur des pages libérées restent tels
+quels, et les liaisons qui aboutissent sur une page libérée restent sans câble ; la boîte de
+dialogue en donne le nombre.
+
+**Numéroter les câbles…** dans *Liaisons › Numérotation* donne aux câbles de nouveaux repères dans
+l'ordre du dessin, comptés par structure et lettres repères, avec d'abord une liste des anciens et
+des nouveaux repères. *Conserver les repères de câble existants* ne numérote que les câbles dont le
+repère contient un point d'interrogation (`-W?`). Chaque câble garde ses lettres tant que
+*Conserver les lettres repères de chaque câble* est activé. Les câbles des pages libérées gardent leur repère et
+sont nommés.
 
 **Réaffecter les conducteurs** dans le menu contextuel d'un câble du navigateur des câbles place ses
 liaisons sur des conducteurs qui conviennent : un conducteur de protection sur un conducteur de
@@ -117,6 +231,17 @@ numéro. Les deux forment une seule liaison, sur une page ou sur plusieurs. Un n
 faisceau et le numéro sont dans les propriétés. Copier les raccordements d'une extrémité donne l'autre : les copies gardent le faisceau et les numéros. Les deux
 extrémités copiées ensemble, et un faisceau d'une macro, reçoivent leur propre nom de faisceau si le leur est pris. La ligne du faisceau est dessinée comme un graphique
 et ne relie rien. La vérification *Raccordements de faisceau* (`bundle_points`) signale un raccordement hors faisceau et un numéro que plus de deux raccordements ont.
+
+Une ligne tracée à la main sans article numérote les conducteurs de son nouveau câble. Avec un *Câble standard* dans
+*Liaisons › Croisements de fils…* (`standard_cable --part GEN.CBL-5G2.5`), les liaisons croisées reçoivent les conducteurs de ce câble
+qui leur conviennent, avec sa section ; le nouveau câble n'a que ces conducteurs et ne reprend ni l'article ni son type.
+Une liaison à laquelle aucun conducteur ne convient n'en reçoit pas, et la vérification de la ligne de définition la
+nomme. Tracée sur des fils d'un câble, la ligne appartient à ce câble et donne ses conducteurs libres aux autres liaisons.
+
+*Longueur connue* dans le menu contextuel d'un câble du navigateur de câbles (`set_cable --cable -W1 --length 12 --fixed_length true`)
+garde la longueur saisie, p. ex. celle d'un câble préconfectionné : *Reprendre les longueurs de coupe* du *Câblage de terrain*
+(`field_plan --apply true`) et *Écrire les longueurs de câble* de l'installation du bâtiment n'y touchent pas. Le contrôle *Câblage de terrain* signale une
+longueur connue inférieure au cheminement planifié avec ses descentes et ses réserves, et un câble ainsi marqué sans longueur.
 
 ## Définitions de liaison et de câble
 
@@ -158,6 +283,11 @@ et les autres pages restent inchangées. Si aucun placement dégagé n'est trouv
 les options ou placez les textes un par un. Les positions enregistrées survivent à
 l'enregistrement et à la réouverture et utilisent le même chemin de rendu pour l'export
 SVG/PDF.
+
+Un câble dessiné sur plusieurs pages indique sous le texte de chacune de ses lignes de définition
+où se trouvent ses lignes sur les autres pages, par exemple `/2.4`. Les renvois ont le format des
+renvois du projet (avec *N'afficher que le premier renvoi par type de représentation* : le premier d'entre eux) et mènent à l'autre ligne
+avec Ctrl + clic et comme liens du PDF. Un câble dessiné sur une seule page n'en montre aucun.
 
 Pour renommer un câble, cliquez avec le bouton droit sur sa ligne de définition ou son
 texte et choisissez **Renommer le câble…**. La même action se trouve dans le navigateur
@@ -260,13 +390,26 @@ liaison donnent des valeurs différentes, comme après la jonction de deux fils,
 plus près de la source de la liaison compte ; la vérification *Points de définition
 contradictoires* (`conflicting_definition_points`) signale la liaison une fois. Les
 propriétés du fil montrent d'où viennent le numéro et les
-valeurs des points. Un point placé sur aucune ligne par la
+valeurs des points. La *Description* d'un point est une remarque sur sa liaison, que les formats de rapport peuvent montrer. Un point placé sur aucune ligne par la
 commande `place_definition_point` planifie une liaison entre deux points de raccordement
-avant qu'elle soit dessinée ; la commande `list_connections` la liste avec les valeurs du point. Une fois la liaison dessinée, la
-vérification signale le point planifié, qu'elle ne lit plus. La
+avant qu'elle soit dessinée ; la commande `list_connections` la liste avec les valeurs du point. La liaison dessinée entre eux reprend
+le point avec ses valeurs ; la vérification signale un point planifié qu'elle n'a pas pu reprendre, comme sur une page validée. La
 vérification signale les lignes de câbles inconnus ; la
 vérification *Points de définition sur aucun fil* (`orphan_definition_point`) signale
 les points à côté des fils.
+
+Glisser l'outil *Point de définition de liaison* à travers plusieurs fils place un point sur
+chacun d'eux. Les points sont alors sélectionnés : la couleur, la section et la classe de liaison
+saisies dans les propriétés vont sur tous, et *Aligner* et *Répartir* font glisser les
+points le long de leurs fils. Les commandes `place_definition_points` (une ligne de deux
+`points`) et `update_definition_points` (`ids` et les valeurs) font de même.
+
+Un point de définition fixe aussi le **type de conducteur**, l'**article** (la référence du fil) et la **longueur** en
+mètres de sa liaison. Le type de conducteur va sur les fils comme la couleur ; l'article et la longueur sont lus sur
+le point. La longueur vaut pour une seule liaison : sur des fils que plusieurs liaisons partagent, elle n'est pas
+utilisée et les listes laissent la longueur vide. Les commandes qui placent ou modifient des points de définition et
+`update_connections` prennent `wire_type`, `part` et `length` ; `list_connections` et les formats de rapport
+`connection.wire_type`, `connection.part` et `connection.length` les donnent.
 
 ## Symboles de liaison : pièces en T, coins, croisements et ponts
 
@@ -347,11 +490,25 @@ Chaque symbole est une liste de liens entre ses bras ; là où un fil atteint un
 symbole, ce symbole transmet les appareils des bras liés à celui par lequel le fil
 arrive.
 
+Un symbole de liaison placé sur un autre **prend sa place** : une pièce en T sur un coin garde les deux fils, se tourne vers eux et, avec
+*Connexion auto*, est reliée au point de raccordement en face de son nouveau bras. Un symbole sans bras pour un des fils est refusé, et un point de coupure ne remplace rien. Tant qu'un outil de symbole est actif, *Point* dans le volet Propriétés dessine les prochains symboles comme un point, pour tous les outils jusqu'à ce
+qu'il soit désactivé ; *Paramètres › Environnement 2D et 3D* dit par quoi les outils commencent. Commandes : `replace` de `add_t_junction`, `add_corner`, `add_crossing` et `add_bridge`.
+
+Une **liaison diagonale** (*Insertion › Liaisons › Liaison diagonale*) est droite entre les deux points cliqués, aussi en biais : deux d'entre elles
+échangent les places de deux phases. Des diagonales qui se croisent ne se joignent pas, et aucun symbole de liaison ne va sur l'extrémité d'une
+diagonale. Commande : `add_wire` avec les deux points.
+
+Un **point de coupure** (*Insertion › Liaisons › Point de coupure*) garde séparés deux points de raccordement qui
+se font face : les liaisons automatiques ne le traversent pas. Placé sur un fil, il retire la liaison jusqu'au prochain
+point de raccordement ou dérivation des deux côtés. Il est dessiné comme une petite croix à l'écran seulement, pas à
+l'impression ni dans les exports, et ne joint aucun fil ; la vérification signale celui qu'un fil traverse. Sans le point de coupure,
+*Connexion auto* dessine de nouveau la liaison. Les points de coupure des macros et exports de projet EPLAN sont placés aussi.
+
 Commandes : `add_t_junction` (direction d'après les fils présents quand elle n'est pas
 donnée), `add_corner` (bras d'après les fils présents, par exemple `down left`),
 `add_crossing` (`line` vertical ou horizontal, `variant` 1 ou 2), `add_bridge`
 (`direction` d'où vient la liaison), toutes avec `autoconnect` pour tracer les fils vers
-les points de connexion en face, `update_connection_symbol`,
+les points de connexion en face, `add_break_point`, `update_connection_symbol`,
 `list_connection_symbols` (type, cheminement, liens et les fils de chacun).
 `autoconnect` prend aussi les identifiants de symboles de liaison.
 
@@ -403,6 +560,25 @@ pour A–B et un pour B–C. Les coins et les pièces en T ne divisent pas un fi
 que les points d'interruption (le fil continue sur une autre page). La liste de fils prend le numéro
 du fil entre ses deux points de raccordement, et un numéro saisi dans les propriétés
 d'un fil ou fixé par un point de définition de liaison ne vaut que pour ce fil.
+
+Le bouton derrière le champ *Numéro de fil* donne le prochain numéro libre : les derniers chiffres du numéro comptés plus loin au-delà de
+tous les numéros utilisés, ou pour un champ vide le premier libre de la numérotation (commande `next_wire_number`). Le volet *Liaisons* liste les
+liaisons par numéro ; *Choisir la vue* dans son menu (`⋯`) les groupe par source et cible, potentiel, classe, câble ou page.
+Un clic choisit une liaison et la montre, Ctrl en ajoute d'autres et Maj une plage ; numéro, couleur, section, classe et description au-dessus de la
+liste sont ceux des liaisons choisies et se modifient pour toutes à la fois, sur leurs points de définition ; une liaison sans point en
+reçoit un. Un champ vidé retire la valeur, de sorte que classe, potentiel et projet comptent. Commande : `update_connections`.
+Les **liaisons non placées** relient deux points de raccordement sans dessin : *Nouvelle liaison non placée* dans le volet, ou
+`add_unplaced_connection`. Le volet les montre en italique, et les listes et rapports les contiennent. La liaison dessinée plus tard entre les deux
+points reprend leurs valeurs, et la liaison non placée disparaît. *Supprimer le placement* dans le menu d'une liaison dessinée retire ses fils et
+la garde comme liaison non placée avec ses valeurs (`unplace_connection`) ; un conducteur de câble et une liaison de plus de deux
+points de raccordement sont refusés.
+*Placer sur un fil* dans le menu d'une liaison, ou sous les valeurs de celles choisies, met ses données sur un autre fil du dessin : cliquez sur le
+fil, ou glissez sur plusieurs pour placer les liaisons choisies dans l'ordre. Un point de définition de liaison y donne à la liaison du fil ce qui est
+fixé sur celle placée. Une liaison non placée est alors dessinée et n'est plus parmi les non placées ; une liaison dessinée garde son numéro et sa
+longueur pour elle (`place_connection`).
+Dans l'autre sens, *Données d'une liaison existante* dans les propriétés d'un fil ou d'un point de définition de liaison liste les liaisons dont les données
+peuvent être reprises : d'abord celles entre les mêmes points de raccordement, puis celles qui en ont un en commun, puis les autres non placées. Le point
+de définition qui s'y trouve les reprend.
 
 ## Numérotation
 
@@ -457,3 +633,11 @@ fonctions d'un appareil gardent son repère ; déplacer un appareil ne le change
 leurs emplacements. Un numéro attribué une fois n'est plus réattribué, sauf si *Combler
 les trous des appareils supprimés* est choisi ; chaque repère attribué automatiquement
 est marqué dans l'historique. Commandes : `device_tags`, `next_device_tag`.
+
+*Au placement d'un symbole* choisit entre un numéro, un repère à numéroter plus tard (`-K1?`, aucun numéro
+n'est consommé) et aucun repère. Sans repère, un appareil et ses contacts restent sans nom ; bornes, épissures,
+connecteurs, cartes API, boîtes d'appareil et articles placés en reçoivent toujours un, comme un symbole
+dont le repère a été saisi. *Numérotation des appareils…* avec *Aussi les appareils sans repère* numérote
+les fonctions principales sans repère sur les pages de schéma ; les contacts sans repère n'en reçoivent
+pas, car leur appareil n'est pas connu. D'ici là, le contrôle `open_tags` nomme ces appareils.
+Commandes : `device_tags` avec `insertion`, `renumber_devices` avec `untagged`.

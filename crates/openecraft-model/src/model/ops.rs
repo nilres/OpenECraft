@@ -231,7 +231,8 @@ impl Clip {
             }
         }
         for number in self.devices.values().flat_map(|d|d.parts.iter().map(|p|p.number.as_str()))
-            .chain(self.cables.iter().map(|c|c.part.as_str())).filter(|n|!n.is_empty()) {
+            .chain(self.cables.iter().map(|c|c.part.as_str()))
+            .chain(self.symbols.iter().map(|s|s.area_part.as_str())).filter(|n|!n.is_empty()) {
             // A variant comes with its bases, or it would lose what it takes from them (roadmap 2.22).
             openecraft_parts::variant::push_with_bases(&mut self.parts, number, &|n| project.parts.iter().find(|p| p.number == n).cloned());
         }

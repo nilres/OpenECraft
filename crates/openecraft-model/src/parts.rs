@@ -7,7 +7,7 @@ use crate::symbols::{self, Func};
 pub use crate::model::part_symbols::{add_part, check_function_symbol, copy_symbols, function_symbol, function_symbols, part_symbol_as, rename_symbols, symbol_users, take_symbols, use_symbols, Mismatch, SymbolUser};
 pub use openecraft_parts::*;
 use std::borrow::Cow;
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::sync::OnceLock;
 
 mod lists;
@@ -445,25 +445,85 @@ pub fn group_choices<'a>(project_parts: &'a [Part], db: Option<&'a PartsDb>, gro
     choices.into_values().filter(|p|p.group==group).collect()
 }
 
-/// Updates all project parts from the database. Returns the number of updated parts.
-pub fn sync_project_from_db(prj: &mut Project, db: &PartsDb) -> usize {
-    let mut n = 0;
-    for i in 0..prj.parts.len() {
-        let Some(src) = db.get(&prj.parts[i].number).filter(|src| prj.parts[i] != **src) else { continue };
+/// A part of the project that is not as in the database.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PartChange {
+    pub number: String,
+    /// The fields that differ; empty for a part devices name that the project has no data of.
+    pub fields: Vec<openecraft_parts::compare::Difference>,
+    /// The project has no data of the part: it comes from the database whole.
+    pub missing: bool,
+}
+
+/// The project parts compared with a database ([`compare_with_db`]).
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct PartsComparison {
+    pub changes: Vec<PartChange>,
+    /// Project parts the database does not have.
+    pub only_in_project: Vec<String>,
+}
+
+/// Compares the parts of the project with those of the database, both in natural order of their numbers. A symbol the
+/// project has under another key than the database ([`take_symbols`]) is no difference.
+pub fn compare_with_db(prj: &Project, db: &PartsDb) -> PartsComparison {
+    let mut out = PartsComparison::default();
+    // Where the symbols of the parts are tried out.
+    let mut trial: Option<Project> = None;
+    for p in &prj.parts {
+        let Some(src) = db.get(&p.number) else {
+            out.only_in_project.push(p.number.clone());
+            continue;
+        };
+        if p == src {
+            continue;
+        }
         let mut new = src.clone();
-        let _ = take_symbols(prj, &mut new, None);
-        if prj.parts[i] != new {
-            prj.parts[i] = new;
-            n += 1;
+        if !new.symbols.is_empty() {
+            let _ = take_symbols(trial.get_or_insert_with(|| prj.clone()), &mut new, None);
+        }
+        let fields = openecraft_parts::compare::differences(p, &new);
+        if !fields.is_empty() {
+            out.changes.push(PartChange { number: p.number.clone(), fields, missing: false });
         }
     }
-    // Make sure every referenced part is present, with what the updated parts refer to.
-    let refs: Vec<String> =
-        prj.devices.values().flat_map(|d| d.parts.iter().map(|r| r.number.clone())).collect();
-    for r in refs {
-        ensure_in_project(prj, db, &r);
+    let own: HashSet<&str> = prj.parts.iter().map(|p| p.number.as_str()).collect();
+    let named: BTreeSet<&str> = prj.devices.values().flat_map(|d| d.parts.iter().map(|r| r.number.as_str())).collect();
+    for number in named.into_iter().filter(|n| !own.contains(n) && db.get(n).is_some()) {
+        out.changes.push(PartChange { number: number.to_string(), fields: Vec::new(), missing: true });
     }
-    n
+    out.changes.sort_by(|a, b| natural_cmp(&a.number, &b.number));
+    out.only_in_project.sort_by(|a, b| natural_cmp(a, b));
+    out
+}
+
+/// Takes from the database what `take` says of a part and a field (an empty field name: the whole part the project has
+/// no data of), with the symbols and the parts that go with it. Returns the numbers of the parts that changed.
+pub fn sync_with_db(prj: &mut Project, db: &PartsDb, take: impl Fn(&str, &str) -> bool) -> Vec<String> {
+    let mut done = Vec::new();
+    let at: HashMap<String, usize> = prj.parts.iter().enumerate().map(|(i, p)| (p.number.clone(), i)).collect();
+    for change in compare_with_db(prj, db).changes {
+        if change.missing {
+            if take(&change.number, "") {
+                ensure_in_project(prj, db, &change.number);
+                done.push(change.number);
+            }
+            continue;
+        }
+        let fields: BTreeSet<String> = change.fields.into_iter().map(|f| f.field).filter(|f| take(&change.number, f)).collect();
+        let (Some(&i), Some(src)) = (at.get(&change.number), db.get(&change.number)) else { continue };
+        if fields.is_empty() {
+            continue;
+        }
+        let mut new = openecraft_parts::compare::taken(&prj.parts[i], src, &fields);
+        let _ = take_symbols(prj, &mut new, None);
+        prj.parts[i] = new;
+        done.push(change.number);
+    }
+    // What the parts refer to now: accessory lists, parts of an assembly, the base of a variant.
+    for number in done.iter().filter(|n| at.contains_key(*n)) {
+        ensure_in_project(prj, db, number);
+    }
+    done
 }
 
 /// Adds project parts that are unknown in the database, with copies of the symbols they name ([`copy_symbols`]) made on
@@ -633,6 +693,31 @@ pub fn part_to_edit<'a>(prj: &'a mut Project, number: &str) -> Option<&'a mut Pa
         prj.parts[at] = project_part(prj, number)?.into_owned();
     }
     Some(&mut prj.parts[at])
+}
+
+/// Puts the `areas` of `from` on part `number` of the project ([`areas::paste`], roadmap F13.5): the areas that changed.
+/// A part that takes fields from a base stays as it is stored when nothing changes.
+pub fn paste_areas(prj: &mut Project, from: &Part, number: &str, areas: &[areas::Area]) -> Vec<areas::Area> {
+    let Some(mut part) = project_part(prj, number).map(Cow::into_owned) else { return Vec::new() };
+    let changed = areas::paste(from, &mut part, areas);
+    if let Some(stored) = prj.parts.iter_mut().find(|p| p.number == number).filter(|_| !changed.is_empty()) {
+        *stored = part;
+    }
+    changed
+}
+
+/// Copies part `number` of the project as the new part `to` with the chosen of its variants ([`variant::copies`]).
+/// Gives the numbers added; None changes nothing.
+pub fn copy_part(prj: &mut Project, number: &str, to: &str, variants: &[String]) -> Option<Vec<String>> {
+    let find = |n: &str| prj.parts.iter().find(|p| p.number == n).cloned();
+    let made = variant::copies(number, to, variants, &find, &|n| find(n).is_some())?;
+    let sources: Vec<&str> = std::iter::once(number).chain(variants.iter().map(String::as_str)).collect();
+    let numbers: Vec<String> = made.iter().map(|p| p.number.clone()).collect();
+    prj.parts.extend(made);
+    for (from, to) in sources.into_iter().zip(&numbers) {
+        crate::model::unreadable::unknown::carry(prj, from, to);
+    }
+    Some(numbers)
 }
 
 /// Copies part `number` into the project as it is stored, a variant with its bases along the chain

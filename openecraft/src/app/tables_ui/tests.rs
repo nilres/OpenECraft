@@ -7,9 +7,10 @@ use openecraft_core::model::Project;
 
 fn frame(session: &mut Session, st: &mut TablesUi) -> TablesOut {
     let ctx = egui::Context::default();
+    let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
     let mut out = TablesOut::default();
     ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900., 700.))), ..Default::default() }, |ui| {
-        out = tables_pane(session, st, &[], ui);
+        out = tables_pane(session, &plugins, st, &[], ui);
     })
     .drop_without_applying_deltas();
     out
@@ -194,6 +195,22 @@ fn a_row_that_is_not_there_is_a_problem_and_a_file_with_no_change_makes_no_step(
     let Imported { changed: n, problems, .. } = import_csv(&mut session, &plugins, TableKind::Devices, &(csv + "-Z9;-Z9;;;;\n"), &[]).unwrap();
     assert_eq!((n, problems.len()), (1, 1));
     assert_eq!(session.history.rev, rev + 1);
+}
+
+#[test]
+fn a_new_row_is_part_of_the_one_step_of_the_import() {
+    let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let csv = edited_csv(&mut session, &plugins) + ";-K90;;Spare relay;;\n";
+    let (before, rev) = (project(&session), session.history.rev);
+    let done = import_csv(&mut session, &plugins, TableKind::Devices, &csv, &[]).unwrap();
+    assert_eq!((done.changed, done.created, done.problems.len()), (1, vec!["-K90".to_string()], 0));
+    assert_eq!((session.history.rev, session.prj.devices["-K90"].description.as_str()), (rev + 1, "Spare relay"));
+    let after = project(&session);
+    session.undo();
+    assert_eq!(project(&session), before);
+    session.redo();
+    assert_eq!(project(&session), after);
 }
 
 #[test]
