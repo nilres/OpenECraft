@@ -145,6 +145,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 **Terminals and plugs**
 
 - The definition of a plug and the plug pins a part of a device is on (`PlugData::definition`, `PartRef::pins`, F08.15).
+- The accessories entered on a strip (`StripData::accessories`, F08.4).
 - The side of those pins (`PartRef::side`, F08.17).
 
 **Cables and routes**

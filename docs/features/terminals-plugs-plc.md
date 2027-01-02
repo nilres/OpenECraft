@@ -118,6 +118,8 @@ it but have different potential types (attribute `potential_type` of the points)
 
 **PLC address behind a terminal or pin**: the terminal diagram and the plug diagram have the column *PLC address* with the addresses of the PLC points a terminal or pin leads to, also through further terminals, jumpers and plugs. The table form shows it when the report form names it; report definitions over terminals and plug pins have it as `plc_address`. Supply potentials name no address.
 
+**Accessories entered on a strip** (strip window, *Add accessory…*; `add_strip_accessory`, `move_strip_accessory`, `remove_strip_accessory`): a part on the rail beside a terminal, such as a partition, an end plate or a label holder, after it or before it, or at an end of the strip. It goes with its terminal when that is moved, sorted or renumbered, and stays at the end of the strip when the terminal is deleted. It is on the rail, in the bill of materials, in the terminal diagram with a line of its own, in the panel layout and in the length of the strip. Next to an automatic end plate or end bracket of the same part it takes the place of that one, so the part is there once. A plug-in or saddle jumper that would cross it is reported. The menu offers the parts of the project and of the built-in catalog of the group *Terminals* that are no terminals.
+
 **Same wire number on both sides** (strip window, `set_strip same_number=true`): the
 terminals of the strip are feed-through terminals for the wire numbers. When the
 connections are numbered, the wires on both sides of a terminal get one number, that of the

@@ -127,6 +127,8 @@ pero tienen tipos de potencial distintos (atributo `potential_type` de los punto
 
 **Dirección de PLC detrás de un borne o pin**: el plano de bornes y el plano de conectores tienen la columna *Dirección de PLC* con las direcciones de los puntos de PLC a los que lleva un borne o pin, también a través de otros bornes, puentes y conectores. La forma de tabla la muestra cuando el formulario de informe la nombra; las definiciones de informe sobre bornes y pines la tienen como `plc_address`. Los potenciales de alimentación no nombran ninguna dirección.
 
+**Accesorios introducidos en una regleta** (ventana de regletas, *Añadir accesorio…*; `add_strip_accessory`, `move_strip_accessory`, `remove_strip_accessory`): un artículo en el carril junto a un borne, p. ej. una placa separadora, una tapa final o un portaetiquetas, después o antes de él, o en un extremo de la regleta. Va con su borne cuando este se mueve, se ordena o se renumera, y queda al final de la regleta cuando el borne se elimina. Está en el carril, en la lista de materiales, en el plano de bornes con una línea propia, en la disposición del armario y en la longitud de la regleta. Junto a una tapa o un soporte final automático del mismo artículo ocupa su lugar, de modo que el artículo está una vez. Se avisa de un puente enchufable o de montura que lo cruzaría. El menú ofrece los artículos del proyecto y del catálogo integrado del grupo *Bornes* que no son bornes.
+
 **Mismo número de hilo a ambos lados** (ventana de la regleta, `set_strip same_number=true`):
 los bornes de la regleta son bornes de paso para los números de hilo. Al numerar las
 conexiones, los hilos a ambos lados de un borne reciben un solo número, el del primero de

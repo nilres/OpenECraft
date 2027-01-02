@@ -580,6 +580,9 @@ pub fn renumbered(prj: &mut Project, new: &BTreeMap<u64, u64>) {
         data.links = crate::model::jumper_links::remapped(&data.links, |id| Some(if taken.contains(&id) { id } else { new.get(&id).copied().unwrap_or(id) }));
         crate::model::jumper_links::dedup(&mut data.links);
     }
+    for data in prj.strips.values_mut().filter(|d| !d.accessories.is_empty()) {
+        data.accessories = crate::model::strip_accessories::remapped(&data.accessories, |id| Some(if taken.contains(&id) { id } else { new.get(&id).copied().unwrap_or(id) }));
+    }
     let tags: HashMap<u64, String> = by_id(prj, &new.values().copied().collect()).into_iter().map(|(id, s)| (id, s.tag.clone())).collect();
     for s in linked_mut(prj).filter(|s| s.is_placement()) {
         if let Some(tag) = tags.get(&s.function).filter(|tag| **tag != s.tag) {

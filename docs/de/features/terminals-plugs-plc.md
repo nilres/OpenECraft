@@ -129,6 +129,8 @@ sind, aber verschiedene Potentialarten haben (Attribut `potential_type` der Ansc
 
 **SPS-Adresse hinter einer Klemme oder einem Pin**: Der Klemmenplan und der Steckerplan haben die Spalte *SPS-Adresse* mit den Adressen der SPS-Punkte, zu denen eine Klemme oder ein Pin führt, auch über weitere Klemmen, Brücken und Stecker. Die Tabellenform zeigt sie, wenn das Berichtsformular sie nennt; Auswertungsdefinitionen über Klemmen und Steckerstifte haben sie als `plc_address`. Versorgungspotentiale nennen keine Adresse.
 
+**Auf einer Leiste eingegebenes Zubehör** (Leistenfenster, *Zubehör hinzufügen…*; `add_strip_accessory`, `move_strip_accessory`, `remove_strip_accessory`): ein Artikel auf der Schiene neben einer Klemme, etwa eine Trennwand, ein Abschlussdeckel oder ein Schildträger, danach oder davor, oder an einem Ende der Leiste. Er geht mit seiner Klemme, wenn diese verschoben, sortiert oder umnummeriert wird, und bleibt am Ende der Leiste, wenn die Klemme gelöscht wird. Er steht auf der Schiene, in der Stückliste, im Klemmenplan mit einer eigenen Zeile, im Schaltschrankaufbau und in der Länge der Leiste. Neben einem automatischen Abschlussdeckel oder Endhalter mit demselben Artikel tritt er an dessen Stelle, sodass der Artikel einmal da ist. Eine Steck- oder Sattelbrücke, die ihn überqueren würde, wird gemeldet. Das Menü bietet die Artikel des Projekts und des eingebauten Katalogs der Gruppe *Klemmen* an, die keine Klemmen sind.
+
 **Dieselbe Leitungsnummer auf beiden Seiten** (Leistenfenster, `set_strip same_number=true`):
 die Klemmen der Leiste sind Durchgangsklemmen für die Leitungsnummern. Beim Nummerieren der
 Verbindungen erhalten die Leitungen auf beiden Seiten einer Klemme eine Nummer, die der

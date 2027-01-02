@@ -1000,6 +1000,15 @@ pub enum ElementKind {
     EndBracket,
     /// Covers the open side of the last terminal of a kind.
     EndPlate,
+    /// Entered at its place ([`StripData::accessories`], by its index there).
+    Accessory(usize),
+}
+
+impl ElementKind {
+    /// Whether it is an accessory, entered or not, instead of a terminal.
+    pub fn is_accessory(&self) -> bool {
+        matches!(self, ElementKind::EndBracket | ElementKind::EndPlate | ElementKind::Accessory(_))
+    }
 }
 
 /// One element of a terminal strip on the rail.
@@ -1067,8 +1076,56 @@ pub fn strip_end_bracket<'a>(prj: &'a Project, strip: &str) -> Option<std::borro
 /// the end). The accessory parts come from the tech data of the terminal parts
 /// (`End bracket: …`, `End plate: …`), unless the strip has `manual_accessories`;
 /// an end bracket part in the strip's parts list takes the place of the one in the
-/// tech data. Reports, the bill of materials and the panel layout all work from this.
+/// tech data. The accessories entered on the strip stand beside their terminals; one takes the
+/// place of an automatic one of the same part next to it. Reports, the bill of materials and the
+/// panel layout all work from this.
 pub fn strip_layout(prj: &Project, strip: &str) -> Vec<Element> {
+    let layout = automatic_layout(prj, strip);
+    match prj.strips.get(strip).filter(|d| !d.accessories.is_empty()) {
+        Some(data) => with_entered(prj, strip, layout, &data.accessories),
+        None => layout,
+    }
+}
+
+/// Puts the accessories `entered` on the strip into its layout. One whose terminal is not in the
+/// strip (any more) stands at the end.
+fn with_entered(prj: &Project, strip: &str, layout: Vec<Element>, entered: &[StripAccessory]) -> Vec<Element> {
+    let list = terminals(prj, strip);
+    // The element of the block of a terminal.
+    let block = |id: u64| {
+        let key = &list.iter().find(|t| t.id == id)?.key;
+        layout.iter().position(|e| e.designations().contains(&key.as_str()))
+    };
+    let of = |i: usize| {
+        let part = &entered[i].part;
+        let width = part_by_number(prj, part).and_then(|p| p.size()).map_or(END_PLATE_WIDTH, |s| s[0]);
+        Element { kind: ElementKind::Accessory(i), part: part.clone(), width, levels: Vec::new(), bottom_free: false }
+    };
+    // Where each stands: before the element of this index.
+    let at: Vec<usize> = entered
+        .iter()
+        .map(|a| match block(a.terminal) {
+            Some(i) => i + usize::from(!a.before),
+            None if a.terminal == 0 && a.before => 0,
+            None => layout.len(),
+        })
+        .collect();
+    let mut out: Vec<Element> = Vec::new();
+    for i in 0..=layout.len() {
+        let here: Vec<Element> = (0..entered.len()).filter(|&n| at[n] == i).map(of).collect();
+        let same = |e: &Element| e.kind.is_accessory() && here.iter().any(|n| n.part == e.part);
+        if out.last().is_some_and(|e| !matches!(e.kind, ElementKind::Accessory(_)) && same(e)) {
+            out.pop();
+        }
+        let replaced = layout.get(i).is_some_and(same);
+        out.extend(here);
+        out.extend(layout.get(i).filter(|_| !replaced).cloned());
+    }
+    out
+}
+
+/// The strip with the end brackets and end plates of its terminal parts.
+fn automatic_layout(prj: &Project, strip: &str) -> Vec<Element> {
     let terminals = terminal_elements(prj, strip);
     if terminals.is_empty() || prj.strips.get(strip).is_some_and(|d| d.manual_accessories) {
         return terminals;
@@ -1158,6 +1215,8 @@ pub enum JumperProblem {
     TooShort { needed: u32, longest: u32 },
     /// An end plate or end bracket lies between its terminals.
     Blocked,
+    /// The entered accessory with this part number lies between its terminals.
+    Accessory(String),
     /// It connects terminals of different parts.
     MixedParts,
     /// It includes a PE terminal.
@@ -1224,6 +1283,7 @@ impl Jumper {
         let n = self.number;
         Some(match self.problem.as_ref()? {
             JumperProblem::Blocked => tr_fmt!("{}: jumper {} crosses an end plate or end bracket", strip, n),
+            JumperProblem::Accessory(part) => tr_fmt!("{}: jumper {} crosses the accessory {}", strip, n, part),
             JumperProblem::MixedParts => tr_fmt!("{}: jumper {} connects terminals of different parts", strip, n),
             JumperProblem::Pe => tr_fmt!("{}: jumper {} includes a PE terminal", strip, n),
             JumperProblem::DifferentLevels => tr_fmt!("{}: jumper {} connects terminals on different levels; use a wire jumper", strip, n),
@@ -1241,6 +1301,7 @@ impl ElementKind {
             ElementKind::Terminal(label) | ElementKind::Spare(label) => label.clone(),
             ElementKind::EndBracket => tr("End bracket").into(),
             ElementKind::EndPlate => tr("End plate").into(),
+            ElementKind::Accessory(_) => tr("Accessory").into(),
         }
     }
 }
@@ -1327,6 +1388,8 @@ pub fn strip_jumpers(prj: &Project, strip: &str) -> Vec<Jumper> {
             Some(JumperProblem::DifferentLevels)
         } else if elements.iter().any(|e| matches!(e.kind, ElementKind::EndPlate | ElementKind::EndBracket)) {
             Some(JumperProblem::Blocked)
+        } else if let Some(e) = elements.iter().find(|e| e.kind.is_accessory()) {
+            Some(JumperProblem::Accessory(e.part.clone()))
         } else if elements.iter().any(|e| e.part != *first) {
             Some(JumperProblem::MixedParts)
         } else if pe {
@@ -1697,7 +1760,7 @@ pub fn device_part_rows(prj: &Project, tag: &str, strip: bool, physical: &dyn Fn
     let mut out: Vec<(u64, String, f32)> = Vec::new();
     let layout = if strip { strip_layout(prj, tag) } else { Vec::new() };
     let jumpers = if strip { strip_jumpers(prj, tag) } else { Vec::new() };
-    let mut accessories: Vec<&str> = layout.iter().filter(|e| matches!(e.kind, ElementKind::EndBracket | ElementKind::EndPlate)).map(|e| e.part.as_str()).collect();
+    let mut accessories: Vec<&str> = layout.iter().filter(|e| e.kind.is_accessory()).map(|e| e.part.as_str()).collect();
     accessories.extend(jumpers.iter().filter(|j| !j.part.is_empty() && j.kind != JumperKind::Busbar).map(|j| j.part.as_str()));
     for j in jumpers.iter().filter(|j| !j.part.is_empty() && j.kind == JumperKind::Busbar) {
         out.push((0, j.part.clone(), j.length / 1000.0));

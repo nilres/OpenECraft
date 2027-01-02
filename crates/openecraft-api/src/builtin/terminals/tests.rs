@@ -555,3 +555,113 @@ fn a_terminal_that_connects_different_potential_types_is_named() {
     set(&mut s, "#2", "L");
     assert!(found(&s).is_empty());
 }
+
+/// The rail of a strip: designations of the terminals, parts of the accessories, entered ones with a `+`.
+fn rail(strip: &Value) -> Vec<String> {
+    let one = |e: &Value| match e["kind"].as_str().unwrap() {
+        "terminal" | "spare" => e["block"].as_str().unwrap().to_string(),
+        "accessory" => format!("+{}", e["part"].as_str().unwrap()),
+        _ => e["part"].as_str().unwrap().to_string(),
+    };
+    strip["rail"].as_array().unwrap().iter().map(one).collect()
+}
+
+/// Roadmap F08.4: an entered end plate is once on the rail and in the parts and goes with its terminal.
+#[test]
+fn an_entered_accessory_stands_beside_its_terminal() {
+    const PLATE: &str = "GEN.TB-END";
+    let mut s = demo_session();
+    let plates = |s: &Session| strips::device_parts(s.project().unwrap(), "-X1", true, &|_| false).iter().filter(|p| p.0 == PLATE).map(|p| p.1).sum::<f32>();
+    let strip = run(&mut s, "get_strip", json!({ "strip": "-X1" })).unwrap();
+    let (before, automatic) = (plates(&s), rail(&strip));
+    let at = |rail: &[String], name: &str| rail.iter().position(|e| e == name).unwrap();
+    let strip = run(&mut s, "add_strip_accessory", json!({ "strip": "-X1", "part": PLATE, "terminal": "1" })).unwrap();
+    assert_eq!(strip["accessories"], json!([{ "accessory": 1, "part": PLATE, "terminal": "1", "before": false }]));
+    let shown = rail(&strip);
+    assert_eq!((at(&shown, "+GEN.TB-END"), shown.len()), (at(&shown, "1") + 1, automatic.len() + 1));
+    assert_eq!(plates(&s), before + 1.0);
+    // It goes with the terminal, whatever that is called.
+    run(&mut s, "move_terminal", json!({ "strip": "-X1", "terminal": "1", "before": "PE" })).unwrap();
+    let strip = run(&mut s, "renumber_strip", json!({ "strip": "-X1" })).unwrap();
+    let shown = rail(&strip);
+    let own = strip["accessories"][0]["terminal"].as_str().unwrap().to_string();
+    assert_eq!((own.as_str(), at(&shown, "+GEN.TB-END")), ("3", at(&shown, "3") + 1));
+    // There the automatic plate of the same part is not needed: the plate is there once.
+    assert_eq!((plates(&s), shown.len()), (before, automatic.len()));
+    let strip = run(&mut s, "move_strip_accessory", json!({ "strip": "-X1", "accessory": 1, "terminal": "2", "before": true })).unwrap();
+    let shown = rail(&strip);
+    assert_eq!(at(&shown, "+GEN.TB-END") + 1, at(&shown, "2"));
+    let strip = run(&mut s, "move_strip_accessory", json!({ "strip": "-X1", "accessory": 1, "before": true })).unwrap();
+    assert_eq!(at(&rail(&strip), "+GEN.TB-END"), 0);
+    let strip = run(&mut s, "remove_strip_accessory", json!({ "strip": "-X1", "accessory": 1 })).unwrap();
+    assert_eq!((strip["accessories"].clone(), rail(&strip).len()), (json!([]), automatic.len()));
+}
+
+#[test]
+fn what_is_no_accessory_or_no_place_is_refused() {
+    let mut s = demo_session();
+    let before = s.project().unwrap().clone();
+    let terminal = strips::terminal_part(&before, "-X1", false).unwrap().number.clone();
+    for (command, args) in [
+        ("add_strip_accessory", json!({ "strip": "-X1", "part": "NO.SUCH" })),
+        ("add_strip_accessory", json!({ "strip": "-X1", "part": terminal })),
+        ("add_strip_accessory", json!({ "strip": "-X1", "part": "GEN.TB-END", "terminal": "99" })),
+        ("add_strip_accessory", json!({ "strip": "-X404", "part": "GEN.TB-END" })),
+        ("move_strip_accessory", json!({ "strip": "-X1", "accessory": 1 })),
+        ("remove_strip_accessory", json!({ "strip": "-X1", "accessory": 1 })),
+    ] {
+        assert!(run(&mut s, command, args.clone()).is_err(), "{command} {args}");
+    }
+    assert_eq!(*s.project().unwrap(), before);
+}
+
+#[test]
+fn a_jumper_across_an_entered_accessory_is_named() {
+    let mut s = demo_session();
+    for key in ["1", "2"] {
+        run(&mut s, "set_terminal", json!({ "strip": "-X1", "terminal": key, "jumper": 5 })).unwrap();
+    }
+    run(&mut s, "set_jumper_kind", json!({ "strip": "-X1", "jumper": 1, "kind": "plug_in" })).unwrap();
+    let strip = run(&mut s, "add_strip_accessory", json!({ "strip": "-X1", "part": "GEN.TB-END", "terminal": "1" })).unwrap();
+    assert!(strip["jumpers"].as_array().unwrap().iter().any(|j| j["problem"].as_str().is_some_and(|p| p.contains("crosses the accessory GEN.TB-END"))), "{}", strip["jumpers"]);
+}
+
+/// A deleted terminal leaves its accessory at the end of the strip; a saved project keeps it.
+#[test]
+fn an_accessory_of_a_deleted_terminal_is_not_lost() {
+    let mut s = demo_session();
+    run(&mut s, "add_strip_accessory", json!({ "strip": "-X1", "part": "GEN.TB-END", "terminal": "1" })).unwrap();
+    let mut prj = s.project().unwrap().clone();
+    let t = strips::terminals(&prj, "-X1").into_iter().find(|t| t.label == "1").unwrap();
+    prj.pages[t.page].symbols.remove(t.sym);
+    let (saved, _) = openecraft_core::storage::join(&openecraft_core::storage::split(&prj).unwrap()).unwrap();
+    let layout = strips::strip_layout(&saved, "-X1");
+    assert_eq!(layout.last().map(|e| e.kind.clone()), Some(ElementKind::Accessory(0)));
+    assert!(strip_accessories::place_title(&saved, "-X1", &saved.strips["-X1"].accessories[0]).contains("gone"));
+}
+
+#[test]
+fn entering_accessories_is_a_typed_step_that_undoes() {
+    use crate::builtin::step_testing::step;
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.normalize();
+    let p = crate::Plugins::new(Vec::<String>::new());
+    let add = json!({ "strip": "-X1", "part": "GEN.TB-END", "terminal": "2" });
+    step(&p, &prj, "add_strip_accessory", add.clone(), true, &[]);
+    p.run(p.command("add_strip_accessory").unwrap(), &mut prj, add.as_object().unwrap()).unwrap();
+    step(&p, &prj, "move_strip_accessory", json!({ "strip": "-X1", "accessory": 1, "terminal": "1" }), true, &[]);
+    step(&p, &prj, "remove_strip_accessory", json!({ "strip": "-X1", "accessory": 1 }), true, &[]);
+}
+
+/// A part both on the rail and in the parts list of the strip (as a required accessory comes there, F13.4) is counted once.
+#[test]
+fn an_accessory_on_the_rail_and_in_the_parts_list_counts_once() {
+    use openecraft_core::parts::PartRef;
+    let mut s = demo_session();
+    run(&mut s, "add_strip_accessory", json!({ "strip": "-X1", "part": "GEN.TB-END", "terminal": "1" })).unwrap();
+    let count = |prj: &Project| strips::device_parts(prj, "-X1", true, &|_| false).iter().filter(|p| p.0 == "GEN.TB-END").map(|p| p.1).sum::<f32>();
+    let mut prj = s.project().unwrap().clone();
+    let before = count(&prj);
+    prj.devices.get_mut("-X1").unwrap().parts.push(PartRef { number: "GEN.TB-END".into(), ..Default::default() });
+    assert_eq!(count(&prj), before);
+}

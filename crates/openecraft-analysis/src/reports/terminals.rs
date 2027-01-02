@@ -158,6 +158,7 @@ fn strip_rows(prj: &Project, (nl, open): (&Netlist, &Netlist), wired: &Wired, (p
                 }
                 ElementKind::EndBracket => push(accessory(tr("End bracket")), None),
                 ElementKind::EndPlate => push(accessory(tr("End plate")), None),
+                ElementKind::Accessory(_) => push(accessory(tr("Accessory")), None),
             }
         }
         // Jumpers: part, length and the teeth to break off.

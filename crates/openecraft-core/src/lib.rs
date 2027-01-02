@@ -57,6 +57,7 @@ pub use openecraft_design::{
     shortcircuit,
     shortest,
     sizing,
+    strip_accessories,
     strips,
     structure_boxes,
     structure_edit,
