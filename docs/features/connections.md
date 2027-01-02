@@ -31,6 +31,9 @@ conductors and PE in other colours, manual values that differ from the definitio
 and potentials without definition. *View › Wire colours* (saved with the project)
 draws the wires in their colour on the schematic and in PDF / SVG export; two-colour
 wires such as GNYE are drawn dashed in their second colour.
+The cores of cables are drawn in the colour of the core. *Colour of the cores of cables* in *Connections › Wire crossings…*
+(`set_wire_colors --cores potential`) draws them in the colour of their potential instead; a colour set on the wire itself
+wins, and reports keep the colour of the core.
 *Colour codes of the project* (in the same window, or `set_wire_color_code`) add codes
 beside those of IEC 60757, each with its name and the colour it is drawn in, such as
 `LBU` light blue for the neutral and `DBU` dark blue for DC control circuits; they are
@@ -134,6 +137,10 @@ places them automatically again. Cable overview and
 cable diagram reports, cables in the BOM by length, checks for unknown cables, cores
 used twice or not in the cable.
 
+The filter box of the cable navigator keeps the cables whose tag, type, part or description contains
+the text. *Choose view* in the pane menu (`⋯`) offers *Cables by structure*, *Cables by type* and *Cables by part*;
+the same views run with `run_view`, with the text as its input `text`.
+
 For a cable with a part, the cable navigator compares the cores with those the part states: a core marked *not in the part*
 is one the part does not have, and a line below the cores names those of the part the cable lacks. When the part is
 unknown or states no cores, the line says that nothing was verified. `list_cable_cores` answers the same with `in_part` at
@@ -178,6 +185,16 @@ drawing, counted per structure and identifying letters, with a list of old and n
 existing cable tags* numbers only the cables whose tag has a question mark (`-W?`). Each cable keeps its letters unless *Keep the identifying letters of each cable* is off.
 The cables of released pages keep their tags and are named.
 
+**Select cable parts…** in *Connections › Cables* gives the generated cables (or all of them) a part:
+the first of the preselection list with enough cores for the connections and the spare cores. A
+protective conductor needs a green-yellow core, and no other conductor is put on one. A part is never
+thinner than the cable planned, nor for a lower voltage than its potentials state; of several
+voltages the lowest that suffices is taken. What cannot be compared because the data is missing is
+listed as *Not verified*. The list, the spare cores and the voltage of each entry belong to the
+project; without a list every cable part is a candidate. *Choose the part by hand only* in the cable
+navigator keeps a cable out of the selection. *Generate cables…* can number the cables and choose
+their parts in the same step. Cables of released pages keep the part they have and are named.
+
 **Reassign cores** in the context menu of a cable in the cable navigator puts its connections on
 cores that fit: a protective conductor on a protective core, a shield on a shield, and a connection
 whose wire or potential states a cross-section, or whose wire states a colour, only on a core that
@@ -206,6 +223,12 @@ conductor of its primary runs through it in one piece, as in a ring or bar trans
 behind it, with one number, one length and two wire ends; P1 and P2 only show where it passes. Potentials, the current and the protection pass as
 before. `list_connections` and report formats name the transformers a connection runs through (`feedthroughs`), for whoever wires by the list; where several
 connections share the wires of a net, none is named. Without the setting the wires end at P1 and P2.
+
+**Splices and line connectors** (symbols *Splice*, *Splice, four connections* and *Line connector* among the terminals) are devices with a tag and parts.
+Every wire ends at them and is a connection of its own, while the potential passes, unlike at a T-junction, which only says how a net is wired. *Continuous
+connections* in the properties of a splice (`function.continuous_points`, e.g. `1:2`, or `1:2 3:4` at four connections) names the connection points
+between which a conductor runs through uncut, as with a tap clamped onto a wire: that is one connection with one number and one length, the lists name the
+splice as one it runs through (`feedthroughs`), and the branch still ends at the splice.
 
 A line drawn by hand without a part numbers the cores of its new cable. With a *Standard cable* in *Connections ›
 Wire crossings…* (`standard_cable --part GEN.CBL-5G2.5`) the connections it crosses get those cores of that cable that
@@ -572,3 +595,10 @@ numbering…* starts from the same format and brings the tags in line with their
 again. Numbers once given are not given again unless *Fill the gaps of deleted devices*
 is chosen; every tag given automatically is marked in the history. Commands:
 `device_tags`, `next_device_tag`.
+
+*When a symbol is placed* chooses between a number, a tag to be numbered later (`-K1?`, no number is used
+up) and no tag. Without a tag a device and its contacts stay unnamed; terminals, splices, plugs, PLC cards, device
+boxes and placed parts always get one, and so does a symbol whose tag was typed. *Device numbering…* with
+*Devices without a tag too* numbers the main functions without a tag on the schematic pages; contacts
+without one keep none, as their device is not known. Until then the check `open_tags` names these
+devices. Commands: `device_tags` with `insertion`, `renumber_devices` with `untagged`.

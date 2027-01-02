@@ -36,7 +36,7 @@ A column of a view has only a header, a format and a width	Una colonna di una vi
 A corner of the region is no finite number	Un vertice della regione non è un numero finito
 A corner of the region lies more than {} mm from the origin	Un vertice della regione si trova a più di {} mm dall'origine
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Un fattore di luce diurna è compreso tra 0 e 100 %; 0 prende quello dell'uso
-A device or a cable has a tag with a question mark: it was pasted to be numbered later. Fix: run the device numbering or the cable numbering for the tags with a question mark, or give it a tag by hand.	Un dispositivo o un cavo ha una sigla con un punto interrogativo: è stato incollato per essere numerato dopo. Rimedio: esegui la numerazione dei dispositivi o quella dei cavi per le sigle con un punto interrogativo, oppure assegna una sigla a mano.
+A device or a cable has a tag with a question mark, or a device has no tag: it was placed or pasted to be numbered later, and no report lists a device without a tag. Fix: run the device numbering or the cable numbering for them, or give it a tag by hand.	Un dispositivo o un cavo ha una sigla con un punto interrogativo, oppure un dispositivo non ha sigla: è stato posizionato o incollato per essere numerato dopo, e nessun report elenca un dispositivo senza sigla. Rimedio: esegui per questi la numerazione dei dispositivi o quella dei cavi, oppure assegna una sigla a mano.
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Un apparecchio o accessorio è avvitato su una lamiera, ma il suo articolo non indica fori di fissaggio, oppure un apparecchio è nella porta e il suo articolo non indica un'apertura. Lo schema di foratura e i programmi delle macchine suppongono allora due fori in angoli opposti, o un'apertura secondo il suo contorno (Ø 22.5 mm per gli apparecchi di comando e segnalazione), che può non essere adatta. Correzione: inserire i fori di fissaggio o l'apertura dell'articolo dal disegno del costruttore, oppure disattivare Lavorazione per l'elemento e farli a mano.
 A device tag must not be empty	La sigla del dispositivo non deve essere vuota
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Un tessuto lascia passare da 0 a 1 della luce e le sue aperture sono al massimo pari a tale valore
@@ -53,6 +53,7 @@ A luminaire turns in steps of 90°	Un apparecchio di illuminazione ruota a passi
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	È in corso un merge, un rebase o un cherry-pick: interromperlo prima (git merge --abort, git rebase --abort o git cherry-pick --abort), poi eseguire resolve_client_clash
 A name expected at the end of the program	È atteso un nome alla fine del programma
 A name expected instead of {}	È atteso un nome al posto di {}
+A new row needs a value in the column {}	Una nuova riga richiede un valore nella colonna {}
 A number for every level	Un numero per ogni livello
 A page named {} already exists	Esiste già una pagina denominata {}
 A page needs a name	Una pagina ha bisogno di un nome
@@ -155,6 +156,7 @@ An option cannot hide all pages	Un'opzione non può nascondere tutte le pagine
 An outline has 3 to {} corners, not {}	Un contorno ha da 3 a {} vertici, non {}
 Analog input module	Modulo di ingressi analogici
 Analog output module	Modulo di uscite analogiche
+Analysed: its symbols and wires give devices, connections and reports	Analizzata: i suoi simboli e fili danno dispositivi, collegamenti e report
 Analysis	Analisi
 Another program changed library items of the master library during the send: the contents before that are in {}	Un altro programma ha modificato elementi della libreria master durante l'invio: i contenuti precedenti sono in {}
 Another program is writing the project folder {} and does not finish: nothing was written. Try again	Un altro programma sta scrivendo la cartella di progetto {} e non termina: non è stato scritto nulla. Riprovare
@@ -245,6 +247,7 @@ Bridge rectifier block	Raddrizzatore a ponte (blocco)
 Bridge rectifier, form B	Raddrizzatore a ponte, forma B
 Bridge rectifier, form C	Raddrizzatore a ponte, forma C
 Bridge rectifier, form D	Raddrizzatore a ponte, forma D
+Brought forward	Riporto
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Costruire le piante dei fogli come edificio con livelli e locali nello spazio di montaggio, con le loro porte e i loro apparecchi; un tale foglio diventa la pagina del piano di installazione del suo livello
 Building (levels and rooms as locations)	Edificio (piani e locali come luoghi)
 Building 1	Edificio 1
@@ -324,6 +327,7 @@ Capacitive sensor, 2-wire	Sensore capacitivo, 2 fili
 Capacitive sensor, 3-wire	Sensore capacitivo, 3 fili
 Capacitor	Condensatore
 Capacitor, polarized	Condensatore, polarizzato
+Carried forward	Da riportare
 Category tree of the part browser	Albero delle categorie del browser degli articoli
 Ceiling	Soffitto
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperature di cella: {} °C (U max), {} °C (U media), {} °C (U min)
@@ -429,6 +433,7 @@ Connection {} is drawn: its planned definition point on page {} is not read	Il c
 Connections of the conductors	Connessioni dei conduttori
 Connector pin-outs and flat cables	Piedinature dei connettori e cavi piatti
 Connector pin-outs: mating faces and pin tables (SVG)	Piedinature dei connettori: facce di accoppiamento e tabelle dei pin (SVG)
+Connects automatically: the connections are made from the drawing	Collega automaticamente: i collegamenti si ricavano dal disegno
 Contact material	Materiale dei contatti
 Contactor (single-line)	Contattore (unifilare)
 Contactor at least (AC-3)	Contattore almeno (AC-3)
@@ -648,6 +653,7 @@ Downward shift of the connection point designations	Spostamento delle designazio
 Downwards	Verso il basso
 Drag chain	Catena portacavi
 Drawing number	Numero disegno
+Drawing only: takes no functions	Solo disegno: non accetta funzioni
 Drawn	Disegnato
 Drill	Punta
 Drilling	Foratura
@@ -1240,6 +1246,7 @@ Macro {}: the project no longer has the macro this box was placed from. Update t
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: il progetto non ha più la macro da cui è stato inserito questo riquadro. L'aggiornamento del riquadro disegna al suo posto quella della norma {}
 Macro {}: the update scheme takes only some of its boxes, and the project keeps one macro of a name. Update all of its boxes	Macro {}: lo schema di aggiornamento prende solo alcuni dei suoi riquadri, e il progetto conserva una sola macro per nome. Aggiornare tutti i suoi riquadri
 Macros {} and {} have the same item number {}	Le macro {} e {} hanno lo stesso numero di elemento {}
+Made from a report	Creata da un report
 Magnetic sensor	Sensore magnetico
 Magnetic trip current	Corrente di intervento magnetico
 Main bonding	Collegamento equipotenziale principale
@@ -1503,6 +1510,7 @@ Not a valid property library: {}	Non è una libreria di proprietà valida: {}
 Not a wire colour code: {} (one to six letters, e.g. LBU)	Non è un codice colore del conduttore: {} (da una a sei lettere, ad es. LBU)
 Not actuated	Non azionato
 Not an Excel workbook (.xlsx)	Non è una cartella di lavoro Excel (.xlsx)
+Not analysed: its symbols and wires give no connections	Non analizzata: i suoi simboli e fili non danno collegamenti
 Not connected	Non collegato
 Not found	Non trovato
 Not grouped	Non raggruppato
@@ -1691,7 +1699,10 @@ Page order	Ordine delle pagine
 Page property of the property database (by key)	Proprietà di pagina del database delle proprietà (tramite la chiave)
 Page structure (=A1+CAB1)	Struttura pagina (=A1+CAB1)
 Page types	Tipi di pagina
+Page {} already exists	La pagina {} esiste già
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	La pagina {} non può assumere il tipo di pagina {}: non si basa sul tipo della sua specie ({})
 Page {} has no single-line symbols	La pagina {} non ha simboli unifilari
+Page {} holds functions, which a graphic page type does not take: {}	La pagina {} contiene funzioni, che un tipo di pagina grafico non accetta: {}
 Page {} is locked	La pagina {} è bloccata
 Page {} is no schematic, overview or graphics page: it takes no objects	La pagina {} non è una pagina di schema, di panoramica o di grafica: non accetta oggetti
 Page {} is out in subproject {}: insert or discard the subproject first	La pagina {} è fuori nel sottoprogetto {}: reinserisci o scarta prima il sottoprogetto
@@ -2773,6 +2784,7 @@ Tool {} has no usable size	L'utensile {} non ha una misura utilizzabile
 Total length (m)	Lunghezza totale (m)
 Total length (mm)	Lunghezza totale (mm)
 Total price	Prezzo totale
+Total {}	Totale {}
 Touch sensor, 2-wire	Sensore a sfioramento, 2 fili
 Touch sensor, 3-wire	Sensore a sfioramento, 3 fili
 Trade	Disciplina
@@ -3005,6 +3017,7 @@ auto: {} (cable {})	auto: {} (cavo {})
 auto: {} (connection class {})	auto: {} (classe di collegamento {})
 auto: {} (potential {})	auto: {} (potenziale {})
 auto: {} (project default)	auto: {} (predefinito del progetto)
+automatic	automatico
 back-up {}	back-up {}
 bayed (open)	affiancato (aperto)
 below	sotto
@@ -3048,6 +3061,7 @@ in {}	in {}
 in-line	passante
 incl.	incl.
 instead of {}	invece di {}
+interactive	interattivo
 intolerable	intollerabile
 ip (kA)	ip (kA)
 is	è
@@ -3141,6 +3155,7 @@ yellow	giallo
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} e {} sono entrambi una morsettiera, un connettore o una scheda PLC e non possono essere uniti
 {} and {} are not selective	{} e {} non sono selettivi
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} e {} hanno entrambi risultati nel rapporto di verifica; cancellare prima quelli di uno dei due
+{} and {} have no different values of {}	{} e {} non hanno valori diversi di {}
 {} and {} join more than one connection	{} e {} uniscono più di una connessione
 {} cannot be changed	{} non può essere modificato
 {} cannot be removed	{} non può essere rimosso
@@ -3176,11 +3191,13 @@ yellow	giallo
 {} has neither a light distribution nor a luminous flux	{} non ha né distribuzione luminosa né flusso luminoso
 {} has no MTTFd, B10d, PL or PFHd	{} non ha né MTTFd, né B10d, né PL, né PFHd
 {} has no copper bars	{} non ha barre di rame
+{} has no device tag	{} non ha una sigla dispositivo
 {} has no door or window {}	{} non ha porta né finestra {}
 {} has no input or output {}	{} non ha alcun ingresso o uscita {}
 {} has no input {}	{} non ha alcun ingresso {}
 {} has no number at its end to count on	{} non termina con un numero da incrementare
 {} has no part {}	{} non ha l'articolo {}
+{} has no symbol for a function text	{} non ha un simbolo per un testo di funzione
 {} has nothing to manufacture	{} non ha nulla da produrre
 {} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} ha il progetto aperto con OpenECraft {} (versione di connessione {}), questo programma è OpenECraft {} (versione di connessione {}): tutti coloro che condividono la cartella devono usare la stessa versione
 {} has three phases: it needs a three-phase protective device	{} ha tre fasi: richiede un dispositivo di protezione tripolare
@@ -3257,6 +3274,7 @@ yellow	giallo
 {} lx, at most {} : 1	{} lx, al massimo {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, uniformità {}, UGR al massimo {}
 {} lx, uniformity {}, UGR {}	{} lx, uniformità {}, UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} non dà un dispositivo: è un accessorio, o il suo gruppo di prodotti non dice nulla sulla sua funzione
 {} min {} s	{} min {} s
 {} mm above the floor	{} mm dal pavimento
 {} mounting marks belong to items that no longer exist	{} contrassegni di montaggio appartengono a elementi che non esistono più
@@ -3328,6 +3346,7 @@ yellow	giallo
 {}: a cable has 1 to {} cores	{}: un cavo ha da 1 a {} anime
 {}: a layer name has at most {} characters	{}: un nome di livello ha al massimo {} caratteri
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: un nome di livello ha solo lettere dalla A alla Z, cifre e i caratteri _ - $ .
+{}: a new row cannot make a page of the type {}	{}: una nuova riga non può creare una pagina del tipo {}
 {}: a shield is drawn, but the cable is set to have none	{}: uno schermo è disegnato, ma il cavo è impostato senza schermo
 {}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor	{}: un numero di morsetto con livello si imposta con set_terminal, la tabella dei morsetti o le proprietà dell'editor
 {}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)	{}: un conduttore da {} mm² è più spesso di quanto accetti il punto di connessione (al massimo {} mm²)
