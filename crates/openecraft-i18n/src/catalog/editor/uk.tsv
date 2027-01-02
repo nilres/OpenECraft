@@ -164,6 +164,7 @@ Add filter	Додати фільтр
 Add folder…	Додати папку…
 Add furniture	Додати меблі
 Add group	Додати групу
+Add heading	Додати заголовок
 Add missing parts of the example catalog	Додати відсутні вироби з прикладу каталогу
 Add observer	Додати спостерігача
 Add pane	Додати панель
@@ -451,6 +452,7 @@ Calling {}…	Виклик {}…
 Cancel / select tool / clear selection	Скасувати / вибрати інструмент / зняти виділення
 Cannot be recovered	Неможливо відновити
 Cards without station: {}	Плати без станції: {}
+Carry the sums over to the next page	Переносити суми на наступну сторінку
 Cell temperatures of the strings	Температури елементів ланцюжків
 Centre	Центр
 Centre on horizontal axis	Центрувати на горизонтальній осі
@@ -1109,6 +1111,7 @@ Every file the repair changes is copied beside the project folder first. All oth
 Every hole and cutout is made as drawn.	Кожен отвір і кожен виріз виготовляються за кресленням.
 Every item of the scope that meets the conditions must meet the requirement.	Кожен елемент області, що відповідає умовам, має відповідати вимозі.
 Every library item that can be judged is used.	Усі елементи бібліотеки, які можна оцінити, використовуються.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	Кожне нове значення стовпця стоїть у заголовку над своїми рядками, перший стовпець зовнішній; рядки сортуються за ними
 Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Кожен виріб проєкту з кількістю та пристроями, за виробником, групою виробів або структурою: зміна кількості, заміна виробів
 Every project without a value of its own takes this one	Кожен проєкт без власного значення бере це
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Кожен запуск починається без проєкту: останні проєкти, демонстраційний проєкт і приклади та навчальний посібник
@@ -1347,6 +1350,7 @@ Harness {} has blanks around its tag: remove them	Навколо позначе�
 Head (CPU / coupler)	Головний модуль (CPU / з’єднувач)
 Header	Заголовок
 Header row	Рядок заголовка
+Headings	Заголовки
 Heat map	Теплова карта
 Heated to {} % of what trips it	Нагрів: {} % від порога спрацювання
 Heating elements, heating circuit manifolds and control boxes	Нагрівальні елементи, розподільники опалення та регулювальні коробки
@@ -3168,6 +3172,7 @@ Subproject saved as {}: its pages are locked until it is inserted	Підпроє
 Subproject {} inserted: {} pages replaced by {}	Підпроєкт {} вставлено: {} сторінок замінено на {}
 Subprojects	Підпроєкти
 Subsystem {}	Підсистема {}
+Subtotals	Проміжні суми
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Наприклад, =A1+CAB1 або =A*, разом із нижчими рівнями. Вироби, переклади, набори властивостей і коди сторінок не мають місця в структурі й тому залишаються.
 Suggested texts	Запропоновані тексти
 Sum of the prices	Сума цін
@@ -3544,6 +3549,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Стани пристроїв і значення в точках вимірювання за часом симуляції
 The status bar counts the coordinates in steps of the grid instead of mm	Рядок стану рахує координати в кроках сітки замість мм
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Крок клавіш зі стрілками, що переміщують виділення або клавіатурний курсор: крок сітки або власний крок
+The sums of the total row below the rows of every heading	Суми підсумкового рядка під рядками кожного заголовка
+The sums so far below the last row of a page that continues and above the first row of the next one	Суми до цього місця під останнім рядком сторінки з продовженням і над першим рядком наступної
 The sun does not rise or set on this day	Цього дня сонце не сходить і не заходить
 The sun is below the horizon	Сонце під горизонтом
 The sun is seen from a seat	Сонце видно з місця

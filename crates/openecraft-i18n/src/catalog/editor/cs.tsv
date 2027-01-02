@@ -164,6 +164,7 @@ Add filter	Přidat filtr
 Add folder…	Přidat složku…
 Add furniture	Přidat nábytek
 Add group	Přidat skupinu
+Add heading	Přidat nadpis
 Add missing parts of the example catalog	Přidat chybějící artikly ukázkového katalogu
 Add observer	Přidat pozorovatele
 Add pane	Přidat panel
@@ -451,6 +452,7 @@ Calling {}…	Volání {}…
 Cancel / select tool / clear selection	Zrušit / vybrat nástroj / zrušit výběr
 Cannot be recovered	Nelze obnovit
 Cards without station: {}	Karty bez stanice: {}
+Carry the sums over to the next page	Převádět součty na další stránku
 Cell temperatures of the strings	Teploty článků stringů
 Centre	Střed
 Centre on horizontal axis	Zarovnat středy na vodorovnou osu
@@ -1110,6 +1112,7 @@ Every file the repair changes is copied beside the project folder first. All oth
 Every hole and cutout is made as drawn.	Každý otvor a výřez se vyrobí podle výkresu.
 Every item of the scope that meets the conditions must meet the requirement.	Každý prvek rozsahu, který splňuje podmínky, musí splňovat požadavek.
 Every library item that can be judged is used.	Každá položka knihovny, kterou lze posoudit, se používá.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	Každá nová hodnota sloupce stojí v nadpisu nad svými řádky, první sloupec jako vnější; řádky se podle nich řadí
 Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Každý artikl projektu s množstvím a přístroji, podle výrobce, skupiny produktů nebo struktury: změna množství, nahrazení artiklů
 Every project without a value of its own takes this one	Každý projekt bez vlastní hodnoty převezme tuto
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Každé spuštění začíná bez projektu: poslední projekty, demonstrační a ukázkové projekty a výukový kurz
@@ -1348,6 +1351,7 @@ Harness {} has blanks around its tag: remove them	Svazek {} má kolem značky me
 Head (CPU / coupler)	Hlavní modul (CPU / sběrnicový modul)
 Header	Záhlaví
 Header row	Řádek záhlaví
+Headings	Nadpisy
 Heat map	Tepelná mapa
 Heated to {} % of what trips it	Zahřátí na {} % hodnoty vybavení
 Heating elements, heating circuit manifolds and control boxes	Topná tělesa, rozdělovače topných okruhů a regulační boxy
@@ -3169,6 +3173,7 @@ Subproject saved as {}: its pages are locked until it is inserted	Podprojekt ulo
 Subproject {} inserted: {} pages replaced by {}	Podprojekt {} vložen: {} stránek nahrazeno {}
 Subprojects	Podprojekty
 Subsystem {}	Subsystém {}
+Subtotals	Mezisoučty
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Například =A1+CAB1 nebo =A*, včetně nižších úrovní. Díly, překlady, uspořádání vlastností a kódy stránek nemají ve struktuře místo, a proto zůstanou.
 Suggested texts	Navržené texty
 Sum of the prices	Součet cen
@@ -3545,6 +3550,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Stavy přístrojů a hodnoty v měřicích bodech v průběhu času simulace
 The status bar counts the coordinates in steps of the grid instead of mm	Stavový řádek počítá souřadnice v krocích mřížky místo v mm
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Krok šipek, které posouvají výběr nebo kurzor klávesnice: velikost mřížky nebo vlastní krok
+The sums of the total row below the rows of every heading	Součty součtového řádku pod řádky každého nadpisu
+The sums so far below the last row of a page that continues and above the first row of the next one	Dosavadní součty pod posledním řádkem stránky, která pokračuje, a nad prvním řádkem další
 The sun does not rise or set on this day	Slunce tento den nevychází ani nezapadá
 The sun is below the horizon	Slunce je pod obzorem
 The sun is seen from a seat	Slunce je vidět z místa k sezení

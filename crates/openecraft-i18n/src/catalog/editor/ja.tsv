@@ -163,6 +163,7 @@ Add filter	フィルターを追加
 Add folder…	フォルダーを追加…
 Add furniture	家具を追加
 Add group	グループを追加
+Add heading	見出しを追加
 Add missing parts of the example catalog	サンプルカタログの不足している部品を追加
 Add observer	観測者を追加
 Add pane	ペインを追加
@@ -440,6 +441,7 @@ Calling {}…	{} を呼び出し中…
 Cancel / select tool / clear selection	キャンセル / ツールの選択 / 選択の解除
 Cannot be recovered	復元できません
 Cards without station: {}	ステーションのないカード: {}
+Carry the sums over to the next page	合計を次のページに繰り越す
 Cell temperatures of the strings	ストリングのセル温度
 Centre	中央
 Centre on horizontal axis	中心を水平軸に合わせます
@@ -1081,6 +1083,7 @@ Every file the repair changes is copied beside the project folder first. All oth
 Every hole and cutout is made as drawn.	すべての穴と切り欠きを図面どおりに加工します。
 Every item of the scope that meets the conditions must meet the requirement.	条件を満たす対象範囲内のすべての項目は、要件を満たす必要があります。
 Every library item that can be judged is used.	判定できるライブラリ項目はすべて使用されています。
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	列の新しい値ごとに行の上に見出しが付きます。最初の列が最も外側で、行はそれに従って並べ替えられます
 Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	プロジェクトのすべての部品を数量とデバイスとともに、メーカー、製品グループ、構造別に表示: 数量の変更、部品の置換
 Every project without a value of its own takes this one	独自の値を持たないすべてのプロジェクトがこの値を使います
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	起動のたびにプロジェクトなしで開始します：最近のプロジェクト、デモとサンプルのプロジェクト、チュートリアル
@@ -1315,6 +1318,7 @@ Harness {} has blanks around its tag: remove them	ハーネス {} のタグの�
 Head (CPU / coupler)	ヘッド (CPU / カプラー)
 Header	見出し
 Header row	ヘッダー行
+Headings	見出し
 Heat map	ヒートマップ
 Heated to {} % of what trips it	トリップレベルの {} % まで加熱
 Heating elements, heating circuit manifolds and control boxes	発熱体、暖房ヘッダーと制御ボックス
@@ -3075,6 +3079,7 @@ Subproject saved as {}: its pages are locked until it is inserted	サブプロ�
 Subproject {} inserted: {} pages replaced by {}	サブプロジェクト {} を挿入しました: {} ページを {} で置き換えました
 Subprojects	サブプロジェクト
 Subsystem {}	サブシステム {}
+Subtotals	小計
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	例: =A1+CAB1 または =A*（下位レベルを含む）。部品、翻訳、プロパティの配置、ページコードは構造内に位置を持たないため、そのまま残ります。
 Suggested texts	推奨テキスト
 Sum of the prices	価格の合計
@@ -3436,6 +3441,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	シミュレーション時間に沿ったデバイスの状態と測定点の値
 The status bar counts the coordinates in steps of the grid instead of mm	ステータスバーは座標を mm ではなくグリッドの刻みで数えます
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	選択範囲またはキーボードカーソルを動かす矢印キーの増分：グリッドサイズまたは独自の値
+The sums of the total row below the rows of every heading	各見出しの行の下に合計行の合計を表示
+The sums so far below the last row of a page that continues and above the first row of the next one	続きのあるページの最後の行の下と次のページの最初の行の上に、それまでの合計を表示
 The sun does not rise or set on this day	この日は太陽が昇りも沈みもしません
 The sun is below the horizon	太陽は地平線の下にあります
 The sun is seen from a seat	席から太陽が見えます

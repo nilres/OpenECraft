@@ -821,3 +821,104 @@ fn changed_page_settings_make_a_block_out_of_date() {
     generate(&mut prj, &an, 0).unwrap();
     assert_eq!(prj.to_json(), before);
 }
+
+/// A parts list of three manufacturers, sorted and summed by the form `form`, as block "Parts".
+fn with_parts_list(form: ReportForm) -> Project {
+    let mut prj = demo_project();
+    for (i, part) in prj.parts.iter_mut().enumerate() {
+        part.manufacturer = ["Acme", "Bolt", ""][i % 3].into();
+    }
+    let kind = ReportId::from(ReportKind::BillOfMaterials);
+    prj.forms.schemes.push(ReportScheme { name: "Headings".into(), kind, form });
+    prj.report_blocks.push(ReportBlock { per_group: false, scheme: "Headings".into(), ..block("Parts", ReportKind::BillOfMaterials) });
+    generate_all(&mut prj).unwrap();
+    prj
+}
+
+fn tables_of(prj: &Project, name: &str) -> Vec<PageTable> {
+    let an = openecraft_analysis::checked_analysis(prj);
+    block_pages_of(prj, name).into_iter().map(|i| page_table(prj, &an, i).unwrap()).collect()
+}
+
+fn number(cell: &str) -> f64 {
+    cell_number(cell).map_or(0.0, |n| n.0)
+}
+
+#[test]
+fn headings_group_the_rows_with_subtotals_below_them() {
+    let form = ReportForm { columns: vec!["Part number".into(), "Qty".into()], totals: vec!["Qty".into()], headings: vec!["Manufacturer".into(), "Unit".into()], subtotals: true, hide_sums: true, rows: 500, ..Default::default() };
+    let prj = with_parts_list(form);
+    let pages = tables_of(&prj, "Parts");
+    let [t] = pages.as_slice() else { panic!("{} pages", pages.len()) };
+    assert_eq!((t.marks.len(), t.targets.len()), (t.rows.len(), t.rows.len()));
+    let texts = |kind, level| t.rows.iter().zip(&t.marks).filter(|(_, m)| **m == RowMark { kind, level }).map(|(r, _)| r[0].as_str()).collect::<Vec<_>>();
+    let outer = texts(RowKind::Heading, 0);
+    assert_eq!(outer, ["Manufacturer: –", "Manufacturer: Acme", "Manufacturer: Bolt", "Manufacturer: Generic"].into_iter().filter(|h| outer.contains(h)).collect::<Vec<_>>());
+    assert!(outer.len() > 1 && texts(RowKind::Heading, 1).len() >= outer.len());
+    assert_eq!(texts(RowKind::Sum, 0).iter().map(|s| s.replace("Total ", "Manufacturer: ")).collect::<Vec<_>>(), outer);
+    // The subtotals of each level add up to the total, as the rows do.
+    let sum = |kind, level| t.rows.iter().zip(&t.marks).filter(|(_, m)| **m == RowMark { kind, level }).map(|(r, _)| number(&r[1])).sum::<f64>();
+    let total = number(&t.totals[1]);
+    assert!(total > 0.0);
+    for s in [sum(RowKind::Row, 0), sum(RowKind::Sum, 0), sum(RowKind::Sum, 1)] {
+        assert!((s - total).abs() < 0.01, "{s} {total}");
+    }
+    let svg = page_svg(&prj, block_pages_of(&prj, "Parts")[0]);
+    assert!(svg.contains(">Manufacturer: Acme<") && svg.contains(">Total Acme<"));
+}
+
+#[test]
+fn sums_are_carried_over_and_headings_repeated_on_the_next_page() {
+    let form = ReportForm { columns: vec!["Part number".into(), "Qty".into()], totals: vec!["Qty".into()], headings: vec!["Manufacturer".into()], carry: true, hide_sums: true, rows: 4, ..Default::default() };
+    let prj = with_parts_list(form);
+    let pages = tables_of(&prj, "Parts");
+    assert!(pages.len() > 2);
+    let mut so_far = 0.0;
+    let mut rows = 0;
+    for (i, t) in pages.iter().enumerate() {
+        let brought = (i > 0).then(|| &t.rows[0]);
+        if let Some(b) = brought {
+            assert_eq!((b[0].as_str(), t.marks[0].kind), ("Brought forward", RowKind::Sum));
+            assert!((number(&b[1]) - so_far).abs() < 0.01);
+        }
+        assert_eq!(t.marks[usize::from(i > 0)].kind, RowKind::Heading, "every page starts with its heading");
+        assert_eq!(t.marks.last().unwrap().kind, RowKind::Row, "no heading alone at the end");
+        let own: Vec<_> = t.rows.iter().zip(&t.marks).filter(|(_, m)| m.kind == RowKind::Row).map(|(r, _)| number(&r[1])).collect();
+        so_far += own.iter().sum::<f64>();
+        rows += own.len();
+        assert_eq!(t.totals[0], if i + 1 == pages.len() { "Total" } else { "Carried forward" });
+        assert!((number(&t.totals[1]) - so_far).abs() < 0.01);
+    }
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let report = an.report(&prj, ReportKind::BillOfMaterials).unwrap();
+    assert_eq!(rows, report.rows.len() - report.sum_rows, "every row once");
+}
+
+#[test]
+fn a_form_without_headings_and_carry_draws_the_pages_as_before() {
+    let prj = with_parts_list(ReportForm { rows: 5, ..Default::default() });
+    let pages = tables_of(&prj, "Parts");
+    assert!(pages.len() > 1 && pages.iter().all(|t| t.marks.is_empty()));
+    assert!(pages[..pages.len() - 1].iter().all(|t| t.rows.len() == 5 && t.totals.is_empty() && t.continued));
+}
+
+/// F14.4 and F14.5: a page per manufacturer, each below its heading.
+#[test]
+fn a_new_page_takes_the_heading_of_its_rows_with_it() {
+    let form = ReportForm {
+        columns: vec!["Part number".into(), "Qty".into()],
+        totals: vec!["Qty".into()],
+        headings: vec!["Manufacturer".into()],
+        new_page: vec!["Manufacturer".into()],
+        subtotals: true,
+        hide_sums: true,
+        rows: 500,
+        ..Default::default()
+    };
+    let pages = tables_of(&with_parts_list(form), "Parts");
+    assert!(pages.len() > 1);
+    for t in &pages {
+        assert_eq!((t.marks[0].kind, t.marks.last().unwrap().kind), (RowKind::Heading, RowKind::Sum));
+        assert_eq!(t.marks.iter().filter(|m| m.kind == RowKind::Heading).count(), 1);
+    }
+}

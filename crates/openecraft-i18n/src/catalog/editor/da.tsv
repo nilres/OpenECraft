@@ -164,6 +164,7 @@ Add filter	Tilføj filter
 Add folder…	Tilføj mappe…
 Add furniture	Tilføj møbel
 Add group	Tilføj gruppe
+Add heading	Tilføj overskrift
 Add missing parts of the example catalog	Tilføj manglende artikler fra eksempelkataloget
 Add observer	Tilføj observatør
 Add pane	Tilføj panel
@@ -451,6 +452,7 @@ Calling {}…	Kalder {}…
 Cancel / select tool / clear selection	Annuller / vælg værktøj / ryd markering
 Cannot be recovered	Kan ikke gendannes
 Cards without station: {}	Kort uden station: {}
+Carry the sums over to the next page	Overfør summerne til næste side
 Cell temperatures of the strings	Celletemperaturer for strengene
 Centre	Midte
 Centre on horizontal axis	Centrér på vandret akse
@@ -1110,6 +1112,7 @@ Every file the repair changes is copied beside the project folder first. All oth
 Every hole and cutout is made as drawn.	Alle huller og udskæringer laves som tegnet.
 Every item of the scope that meets the conditions must meet the requirement.	Hvert element i omfanget, der opfylder betingelserne, skal opfylde kravet.
 Every library item that can be judged is used.	Alle bibliotekselementer, der kan vurderes, bruges.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	Hver ny værdi i kolonnen står i en overskrift over sine rækker, den første kolonne yderst; rækkerne sorteres efter dem
 Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Hver artikel i projektet med antal og enheder, efter producent, produktgruppe eller struktur: ret antal, udskift artikler
 Every project without a value of its own takes this one	Hvert projekt uden egen værdi tager denne
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Hver start begynder uden projekt: seneste projekter, demo- og eksempelprojekterne og selvstudiet
@@ -1348,6 +1351,7 @@ Harness {} has blanks around its tag: remove them	Ledningsnettet {} har mellemru
 Head (CPU / coupler)	Hoved (CPU / kobler)
 Header	Overskrift
 Header row	Overskriftsrække
+Headings	Overskrifter
 Heat map	Varmekort
 Heated to {} % of what trips it	Opvarmet til {} % af udløsegrænsen
 Heating elements, heating circuit manifolds and control boxes	Varmelegemer, gulvvarmefordelere og reguleringsbokse
@@ -3169,6 +3173,7 @@ Subproject saved as {}: its pages are locked until it is inserted	Delprojekt gem
 Subproject {} inserted: {} pages replaced by {}	Delprojekt {} indsat: {} sider erstattet af {}
 Subprojects	Delprojekter
 Subsystem {}	Delsystem {}
+Subtotals	Delsummer
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	For eksempel =A1+CAB1 eller =A*, med niveauerne under. Dele, oversættelser, egenskabsopstillinger og sidekoder har ingen plads i strukturen og bliver så stående.
 Suggested texts	Foreslåede tekster
 Sum of the prices	Sum af priserne
@@ -3545,6 +3550,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Enhedernes tilstande og værdierne ved målepunkterne over simuleringens tid
 The status bar counts the coordinates in steps of the grid instead of mm	Statuslinjen tæller koordinaterne i gittertrin i stedet for mm
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Trinnet for piletasterne, der flytter markeringen eller tastaturmarkøren: gitterstørrelsen eller et eget trin
+The sums of the total row below the rows of every heading	Summerne fra totalrækken under rækkerne for hver overskrift
+The sums so far below the last row of a page that continues and above the first row of the next one	Summerne indtil da under den sidste række på en side, der fortsætter, og over den første række på den næste
 The sun does not rise or set on this day	Solen står ikke op eller går ned denne dag
 The sun is below the horizon	Solen står under horisonten
 The sun is seen from a seat	Solen ses fra en siddeplads

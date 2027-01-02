@@ -164,6 +164,7 @@ Add filter	Filter toevoegen
 Add folder…	Map toevoegen…
 Add furniture	Meubilair toevoegen
 Add group	Groep toevoegen
+Add heading	Kop toevoegen
 Add missing parts of the example catalog	Ontbrekende artikelen van de voorbeeldcatalogus toevoegen
 Add observer	Waarnemer toevoegen
 Add pane	Paneel toevoegen
@@ -451,6 +452,7 @@ Calling {}…	{} wordt aangeroepen…
 Cancel / select tool / clear selection	Annuleren / gereedschap kiezen / selectie opheffen
 Cannot be recovered	Kan niet worden hersteld
 Cards without station: {}	Kaarten zonder station: {}
+Carry the sums over to the next page	Sommen naar de volgende pagina overbrengen
 Cell temperatures of the strings	Celtemperaturen van de strings
 Centre	Midden
 Centre on horizontal axis	Centreren op horizontale as
@@ -1110,6 +1112,7 @@ Every file the repair changes is copied beside the project folder first. All oth
 Every hole and cutout is made as drawn.	Elk gat en elke uitsparing wordt gemaakt zoals getekend.
 Every item of the scope that meets the conditions must meet the requirement.	Elk element van het bereik dat aan de voorwaarden voldoet, moet aan de vereiste voldoen.
 Every library item that can be judged is used.	Elk bibliotheekitem dat beoordeeld kan worden, wordt gebruikt.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	Elke nieuwe waarde van de kolom staat in een kop boven de rijen, de eerste kolom als buitenste; de rijen worden daarop gesorteerd
 Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	Elk artikel van het project met aantal en apparaten, per fabrikant, productgroep of structuur: aantallen wijzigen, artikelen vervangen
 Every project without a value of its own takes this one	Elk project zonder eigen waarde neemt deze over
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Elke start begint zonder project: recente projecten, de demo- en voorbeeldprojecten en de tutorial
@@ -1348,6 +1351,7 @@ Harness {} has blanks around its tag: remove them	Kabelboom {} heeft spaties ron
 Head (CPU / coupler)	Kop (CPU / koppelaar)
 Header	Kop
 Header row	Koprij
+Headings	Koppen
 Heat map	Warmtekaart
 Heated to {} % of what trips it	Opgewarmd tot {} % van de uitschakelgrens
 Heating elements, heating circuit manifolds and control boxes	Verwarmingselementen, verdelers voor vloerverwarming en regelboxen
@@ -3169,6 +3173,7 @@ Subproject saved as {}: its pages are locked until it is inserted	Deelproject op
 Subproject {} inserted: {} pages replaced by {}	Deelproject {} ingevoegd: {} pagina's vervangen door {}
 Subprojects	Deelprojecten
 Subsystem {}	Subsysteem {}
+Subtotals	Subtotalen
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Bijvoorbeeld =A1+CAB1 of =A*, met de niveaus eronder. Artikelen, vertalingen, eigenschapsindelingen en paginacodes hebben geen plaats in de structuur en blijven dan staan.
 Suggested texts	Voorgestelde teksten
 Sum of the prices	Som van de prijzen
@@ -3545,6 +3550,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	De toestanden van de apparaten en de waarden op de meetpunten over de tijd van de simulatie
 The status bar counts the coordinates in steps of the grid instead of mm	De statusbalk telt de coördinaten in rasterstappen in plaats van mm
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	De stap van de pijltoetsen die de selectie of de toetsenbordcursor verplaatsen: de rastergrootte of een eigen stap
+The sums of the total row below the rows of every heading	De sommen van de totaalrij onder de rijen van elke kop
+The sums so far below the last row of a page that continues and above the first row of the next one	De sommen tot dan toe onder de laatste rij van een pagina die doorgaat en boven de eerste rij van de volgende
 The sun does not rise or set on this day	De zon komt op deze dag niet op of gaat niet onder
 The sun is below the horizon	De zon staat onder de horizon
 The sun is seen from a seat	De zon wordt gezien vanaf een zitplaats

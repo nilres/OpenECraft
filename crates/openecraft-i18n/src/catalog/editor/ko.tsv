@@ -163,6 +163,7 @@ Add filter	필터 추가
 Add folder…	폴더 추가…
 Add furniture	가구 추가
 Add group	그룹 추가
+Add heading	제목 추가
 Add missing parts of the example catalog	예제 카탈로그의 누락된 부품 추가
 Add observer	관찰자 추가
 Add pane	창 추가
@@ -439,6 +440,7 @@ Calling {}…	{} 호출 중…
 Cancel / select tool / clear selection	취소 / 도구 선택 / 선택 해제
 Cannot be recovered	복원할 수 없음
 Cards without station: {}	스테이션 없는 카드: {}
+Carry the sums over to the next page	합계를 다음 페이지로 이월
 Cell temperatures of the strings	스트링의 셀 온도
 Centre	중앙
 Centre on horizontal axis	수평축 중심 맞추기
@@ -1079,6 +1081,7 @@ Every file the repair changes is copied beside the project folder first. All oth
 Every hole and cutout is made as drawn.	모든 구멍과 컷아웃을 도면대로 가공합니다.
 Every item of the scope that meets the conditions must meet the requirement.	범위 내에서 조건을 충족하는 모든 항목은 요구 사항을 충족해야 합니다.
 Every library item that can be judged is used.	판단할 수 있는 모든 라이브러리 항목이 사용 중입니다.
+Every new value of the column stands in a heading above its rows, the first column outermost; the rows are sorted by them	열의 새 값마다 해당 행 위에 제목으로 표시됩니다. 첫 번째 열이 가장 바깥쪽이며 행은 이에 따라 정렬됩니다
 Every part of the project with its quantity and devices, by manufacturer, product group or structure: change quantities, replace parts	프로젝트의 모든 부품을 수량 및 장치와 함께 제조업체, 제품 그룹 또는 구조별로 표시: 수량 변경, 부품 교체
 Every project without a value of its own takes this one	자체 값이 없는 모든 프로젝트가 이 값을 사용합니다
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	시작할 때마다 프로젝트 없이 시작합니다: 최근 프로젝트, 데모 및 예제 프로젝트와 튜토리얼
@@ -1313,6 +1316,7 @@ Harness {} has blanks around its tag: remove them	하네스 {}의 태그 앞뒤�
 Head (CPU / coupler)	헤드(CPU / 커플러)
 Header	머리글
 Header row	머리글 행
+Headings	제목
 Heat map	열 지도
 Heated to {} % of what trips it	트립 수준의 {} %까지 가열됨
 Heating elements, heating circuit manifolds and control boxes	발열체, 난방 분배기 및 제어 박스
@@ -3072,6 +3076,7 @@ Subproject saved as {}: its pages are locked until it is inserted	하위 프로�
 Subproject {} inserted: {} pages replaced by {}	하위 프로젝트 {}을(를) 삽입했습니다. 페이지 {}개를 {}개로 대체했습니다
 Subprojects	하위 프로젝트
 Subsystem {}	하위 시스템 {}
+Subtotals	소계
 Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	예: =A1+CAB1 또는 =A*(하위 수준 포함). 부품, 번역, 속성 배열, 페이지 코드는 구조에 위치가 없으므로 그대로 남습니다.
 Suggested texts	추천 텍스트
 Sum of the prices	가격 합계
@@ -3433,6 +3438,8 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	시뮬레이션 시간에 따른 장치의 상태와 측정점의 값
 The status bar counts the coordinates in steps of the grid instead of mm	상태 표시줄은 좌표를 mm 대신 그리드 단계로 셉니다
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	선택 항목 또는 키보드 커서를 이동하는 화살표 키의 증분: 그리드 크기 또는 별도의 값
+The sums of the total row below the rows of every heading	각 제목의 행 아래에 합계 행의 합계를 표시
+The sums so far below the last row of a page that continues and above the first row of the next one	이어지는 페이지의 마지막 행 아래와 다음 페이지의 첫 행 위에 그때까지의 합계를 표시
 The sun does not rise or set on this day	이날 태양은 뜨거나 지지 않습니다
 The sun is below the horizon	태양이 지평선 아래에 있습니다
 The sun is seen from a seat	태양이 좌석에서 보입니다
