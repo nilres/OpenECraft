@@ -359,7 +359,7 @@ impl App {
                             };
                             let part = if placing.is_some() { self.editor.place_part.clone() } else { None };
                             let family = super::insert_center_ui::family_being_placed(&self.session.prj, &self.insert_center, part.as_deref()).cloned();
-                            let room = (self.active_doc == Pane::LayoutView && self.panel_ui.in_room).then_some(&mut self.panel_ui);
+                            let room = (self.active_doc == Pane::LayoutView && self.panel_ui.in_room).then_some(&mut *self.panel_ui);
                             let mut st = super::insert_center_ui::InsertState { center: &mut self.insert_center, catalog: &mut self.insert_catalog, unplaced: &mut self.unplaced_pane, library: &self.library.prj, room, family: family.as_ref() };
                             let out = super::insert_center_ui::insert_center_pane(&self.session, &self.macro_lib, &self.parts_db, &mut st, placing.as_deref(), ui);
                             self.insert_center_asked(ui.ctx(), out);
