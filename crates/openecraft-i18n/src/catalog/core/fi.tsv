@@ -2359,7 +2359,6 @@ Part accessories	Osien lisävarusteet
 Part description	Osan kuvaus
 Part differs	Osa poikkeaa
 Part note	Osan huomautus
-Part numbers	Osanumerot
 Part variants that are their own base	Osamuunnelmat, jotka ovat oma kantansa
 Part {} contains itself: {}	Osa {} sisältää itsensä: {}
 Part {} has no position number in the bill of materials	Osalla {} ei ole positionumeroa osaluettelossa
@@ -2736,7 +2735,6 @@ Report scheme {} comes from standard {}, further down the list than {}	Raporttim
 Report schemes	Raporttikaaviot
 Report {} is not available: the plugin that provides it is not loaded	Raportti {} ei ole käytettävissä: sen tarjoavaa laajennusta ei ole ladattu
 Require explicit wire junctions	Vaadi eksplisiittiset johdinliitokset
-Required accessories	Vaaditut tarvikkeet
 Residual current circuit breaker 1-pole + N (RCBO)	Vikavirtasuojakatkaisija, 1-napainen + N (RCBO)
 Residual current circuit breaker 2-pole (RCBO)	Vikavirtasuojakatkaisija, 2-napainen (RCBO)
 Residual current circuit breaker 3-pole + N (RCBO)	Vikavirtasuojakatkaisija, 3-napainen + N (RCBO)
@@ -4183,6 +4181,7 @@ Wattmeter and varmeter, recording	Pätö- ja loistehomittari, piirtävä
 Wattmeter, recording	Tehomittari, piirtävä
 Wavemeter	Aallonpituusmittari
 Wearing part	Kulutusosa
+Weight (kg)	Paino (kg)
 Weld stud	Hitsauspultti
 Weld studs	Hitsauspultit
 Wetted material	Väliaineen kanssa kosketuksissa oleva materiaali

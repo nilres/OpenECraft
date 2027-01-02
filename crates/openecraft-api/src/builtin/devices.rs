@@ -264,6 +264,25 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_part_data,
     },
     CtxSpec {
+        name: "paste_part_data",
+        help: tr_const!("Puts areas of the data of a part on other parts of the project, each area as a whole: what the source leaves empty is empty then; the numbers and the manufacturer of the parts stay. The answer names the areas that changed per part"),
+        params: &[
+            param("from", Kind::Str, tr_const!("Part number of the source, a part of the project or of the built-in catalog")),
+            param("parts", Kind::List, tr_const!("Part numbers of the project parts to change")),
+            param("areas", Kind::List, tr_const!("The areas: texts, classification, purchasing (supplier, prices, packing), technical (electrical values, technical data, certificates), documents (data sheet, links), mounting (size, weight, mounting data), functions (function templates, connection points and their symbols), macros, accessories, components, graphics (picture, models, light distribution), lifecycle (status, successor)")),
+        ],
+        run: paste_part_data,
+    },
+    CtxSpec {
+        name: "compare_parts",
+        help: tr_const!("Compares 2 to 10 parts of the project or the built-in catalog value by value: field, area, key (the name of a technical value) and the values in the order of the parts, null where a part has none; of pictures, models, symbols and macros only whether a part has them"),
+        params: &[
+            param("parts", Kind::List, tr_const!("Part numbers")),
+            optional("differences", Kind::Bool, tr_const!("Only the values that differ")),
+        ],
+        run: |c, a| compare_parts(c.project(), a),
+    },
+    CtxSpec {
         name: "set_part_mounting",
         help: tr_const!("Gives a part of the project the mounting points and placement areas of its maker, which its items are mounted by (mount_panel_item), and shows them with their keys"),
         params: &[
@@ -401,6 +420,17 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Creates or replaces a part in the project itself (same JSON as parts_get; missing fields are empty); parts_save writes to the parts server"),
         params: &[param("part", Kind::Object, tr_const!("Part data")), optional("clash", Kind::Str, CLASH)],
         run: |c, a| c.edit(|p| save_project_part(p, a)),
+    },
+    CtxSpec {
+        name: "copy_project_part",
+        help: tr_const!("Copies a part of the project as a new part with the chosen of its variants, which belong to the copy; revision, portal ID, ERP and PDM number stay with the source"),
+        params: &[
+            param("part", Kind::Str, tr_const!("Part number of the source, a part of the project")),
+            optional("to", Kind::Str, tr_const!("Number of the copy, which no part of the project has (default: the one of the source with _COPY)")),
+            optional("variants", Kind::List, tr_const!("Part numbers of the variants to copy along (default none)")),
+            optional("all_variants", Kind::Bool, tr_const!("Copy all variants of the part along")),
+        ],
+        run: |c, a| c.edit(|p| copy_project_part(p, a)),
     },
     CtxSpec {
         name: "delete_project_part",
@@ -924,6 +954,68 @@ fn set_part_data(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+/// The texts of the list `name`, trimmed, each once.
+fn texts_of(a: &Args, name: &str) -> Result<Vec<String>, String> {
+    let mut out: Vec<String> = Vec::new();
+    for v in a.value(name).and_then(Value::as_array).into_iter().flatten() {
+        let text = v.as_str().map(str::trim).filter(|t| !t.is_empty()).ok_or_else(|| tr_fmt!("{}: a list of texts is needed", name))?;
+        if !out.iter().any(|t| t == text) {
+            out.push(text.to_string());
+        }
+    }
+    Ok(out)
+}
+
+/// Part `number` of the project, else of the built-in catalog, with the fields of its bases.
+fn whole_part(prj: &Project, number: &str) -> Result<parts::Part, String> {
+    let part = parts::find_part(prj, Some(&accessory_db()), number).map(std::borrow::Cow::into_owned).ok_or_else(|| unknown_part(Some(prj), number, None))?;
+    parts::refuse_list(&part)?;
+    Ok(part)
+}
+
+fn paste_part_data(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::parts::areas::Area;
+    let from = whole_part(ctx.project(), a.req("from").trim())?;
+    let areas = texts_of(a, "areas")?.iter().map(|code| {
+        Area::from_code(code).ok_or_else(|| tr_fmt!("Unknown area: {}; there are {}", code, Area::ALL.iter().map(|a| a.code()).collect::<Vec<_>>().join(", ")))
+    }).collect::<Result<Vec<Area>, String>>()?;
+    let targets = texts_of(a, "parts")?;
+    if areas.is_empty() || targets.is_empty() {
+        return Err(tr("Give at least one part and one area").into());
+    }
+    if targets.contains(&from.number) {
+        return Err(tr_fmt!("{} is the source itself", from.number));
+    }
+    ctx.edit(|prj| {
+        let mut changed = Vec::new();
+        for number in &targets {
+            let part = prj.parts.iter().find(|p| p.number == *number).ok_or_else(|| unknown_part(Some(prj), number, None))?;
+            parts::refuse_list(part)?;
+            let done = parts::paste_areas(prj, &from, number, &areas);
+            if !done.is_empty() {
+                changed.push(json!({ "part": number, "areas": done.iter().map(|a| a.code()).collect::<Vec<_>>() }));
+            }
+        }
+        Ok(json!({ "from": from.number, "changed": changed }))
+    })
+}
+
+fn compare_parts(prj: &Project, a: &Args) -> Result<Value, String> {
+    let numbers = texts_of(a, "parts")?;
+    if !(2..=10).contains(&numbers.len()) {
+        return Err(tr("Give 2 to 10 different parts").into());
+    }
+    let found = numbers.iter().map(|n| whole_part(prj, n)).collect::<Result<Vec<_>, _>>()?;
+    let rows: Vec<Value> = parts::areas::compare(&found.iter().collect::<Vec<_>>()).into_iter().filter(|r| r.differs || !a.flag("differences")).map(|r| {
+        let mut row = json!({ "field": r.field, "area": r.area.map(|a| a.code()), "values": r.values, "differs": r.differs });
+        if !r.key.is_empty() {
+            row["key"] = r.key.into();
+        }
+        row
+    }).collect();
+    Ok(json!({ "parts": numbers, "rows": rows }))
+}
+
 fn set_part_mounting(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     use openecraft_core::panel::{part_points, PanelItem};
     let number = a.req("part").trim();
@@ -1203,6 +1295,24 @@ fn save_project_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
     };
     Ok(json!({ "saved": number, "replaced": replaced }))
+}
+
+fn copy_project_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let number = a.req("part").trim();
+    let source = prj.parts.iter().find(|p| p.number == number).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Part {} is not in the project", number)))?;
+    parts::refuse_list(source)?;
+    let to = match a.str("to").map(str::trim).filter(|t| !t.is_empty()) {
+        Some(to) if prj.parts.iter().any(|p| p.number == to) => return Err(tr_fmt!("The project has a part {} already", to)),
+        Some(to) => to.to_string(),
+        None => parts::unique_number(&prj.parts, &format!("{number}_COPY")),
+    };
+    let of_part: Vec<String> = prj.parts.iter().filter(|p| p.variant_of == number).map(|p| p.number.clone()).collect();
+    let variants = if a.flag("all_variants") { of_part.clone() } else { texts_of(a, "variants")? };
+    if let Some(other) = variants.iter().find(|v| !of_part.contains(v)) {
+        return Err(tr_fmt!("{} is no variant of {}", other, number));
+    }
+    let made = parts::copy_part(prj, number, &to, &variants).ok_or_else(|| unknown_part(Some(prj), number, None))?;
+    Ok(json!({ "copied": number, "to": to, "variants": made[1..] }))
 }
 
 fn delete_project_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
