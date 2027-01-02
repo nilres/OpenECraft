@@ -147,17 +147,17 @@ end, e.g. for the way inside a machine from the last node to the motor. It comes
 that the rules of the *Field wiring* give every cable; the cut length is rounded up afterwards. `field_plan` shows both ends as
 `extra_m`. A negative length is reported and not added. Cables routed in 3D inside an enclosure do not read it.
 
-For a cable with a part, the cable navigator compares the cores with those the part states: a core marked *not in the part*
-is one the part does not have, and a line below the cores names those of the part the cable lacks. When the part is
-unknown or states no cores, the line says that nothing was verified. `list_cable_cores` answers the same with `in_part` at
-each core and `missing`.
-
 **Reassign cores** in the context menu of a cable in the cable navigator puts its connections on
 cores that fit: a protective conductor on a protective core, a shield on a shield, and a connection
 whose wire or potential states a cross-section, or whose wire states a colour, only on a core that
 states it too. A core without a cross-section is no answer to a connection that asks for one.
 Connections that fit stay; *Reassign all cores* takes them anew in the order of the drawing. What no
 core fits stays where it is and is named. Spare cores are left free.
+
+For a cable with a part, the cable navigator compares the cores with those the part states: a core marked *not in the part*
+is one the part does not have, and a line below the cores names those of the part the cable lacks. When the part is
+unknown or states no cores, the line says that nothing was verified. `list_cable_cores` answers the same with `in_part` at
+each core and `missing`.
 
 ## Connection and cable definitions
 
