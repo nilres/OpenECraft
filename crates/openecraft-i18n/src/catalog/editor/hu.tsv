@@ -1154,6 +1154,10 @@ Export library…	Könyvtár exportálása…
 Export macros (JSON)…	Makrók exportálása (JSON)…
 Export marking (CSV)…	Jelölés exportálása (CSV)…
 Export marking (Excel)…	Feliratozás exportálása (Excel)…
+Export profile	Exportprofil
+Export profile {} deleted	A(z) {} exportprofil törölve
+Export profile {} saved	A(z) {} exportprofil mentve
+Export profile {} saved, without the password	A(z) {} exportprofil mentve, a jelszó nélkül
 Export settings…	Beállítások exportálása…
 Export symbol table (CSV)…	Szimbólumtábla exportálása (CSV)…
 Export the messages as CSV	Az üzenetek exportálása CSV-be
@@ -1574,6 +1578,7 @@ Keep the values	Az értékek megtartása
 Keep this route when recalculating, as long as it is still possible	Újraszámításkor e nyomvonal megtartása, amíg lehetséges
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Helyben tartja az oldalt: a kereszthivatkozások és a navigátorokból induló ugrások egy második oldalon nyitják meg a céljukat
 Keeps the rows that do not match the filter	Azokat a sorokat tartja meg, amelyek nem felelnek meg a szűrőnek
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Ezen a néven tárolja a beállításokat, az ilyen nevű profil beállításai helyett; jelszót soha nem tárol
 Kept changes	Megőrzött módosítások
 Kept in the settings file of the user and used by every project.	A felhasználó beállításfájljában tárolva, minden projekt használja.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	A felhasználó beállításfájljában tárolva. Egy projekt saját visszavonási lépésszámot adhat meg; a név és a legutóbbi projektek ennek a számítógépnek a beállításai.
@@ -3373,6 +3378,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	A szekrény bal oldalával a kiválasztott szekrény jobb oldalához áll; a vezetékek kábelátvezetéseken át futnak közöttük
 The enclosures bayed with this one beside it, as they stand in the line-up	Az ehhez sorolt szekrények mellette, ahogy a sorban állnak
 The endpoint cannot start: {}	A végpont nem tud elindulni: {}
+The export profile {} belongs to another export: choose another name	A(z) {} exportprofil egy másik exportáláshoz tartozik: válasszon másik nevet
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	A szekrény felülete, amellyel a lemez párhuzamos: helyét és távolságát ezen a felületen és ettől mérik
 The file could not be imported as parts.	A fájlt nem sikerült alkatrészként importálni.
 The file has settings this version does not know, they are left out: {}	A fájlban olyan beállítások vannak, amelyeket ez a verzió nem ismer, ezek kimaradnak: {}
@@ -3560,6 +3566,7 @@ The service answered with an error: {}	A szolgáltatás hibával válaszolt: {}
 The service cannot be reached: {}	A szolgáltatás nem érhető el: {}
 The service is busy or the limit of the account is reached ({}): {}	A szolgáltatás foglalt, vagy elérte a fiók korlátját ({}): {}
 The service refused the key ({}): {}	A szolgáltatás elutasította a kulcsot ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Az ablak beállításai, a projektben egy néven tárolva; a Fájl › Exportálás és a parancssor ezekkel végzi az exportálást
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	A nappali fény hányada, amelyet a szennyeződés az ablakok üvegén meghagy: 0,9 tisztított ablakoknál, 1 tiszta üvegnél
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	A szövet nyílásainak hányada: ott a fény egyenesen továbbmegy, és vele a nap
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	A használati órák hányada, amelyben a nappali fény egyedül eléri az előírt megvilágítást, átlagosan a munkasíkon
