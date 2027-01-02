@@ -441,6 +441,7 @@ Altitude	Aufstellungshöhe	Altitude	Altitud
 Always	Immer	Toujours	Siempre
 Always allow	Immer erlauben	Toujours autoriser	Permitir siempre
 Always allowed:	Immer erlaubt:	Toujours autorisé :	Siempre permitido:
+Always paste this way in this project	In diesem Projekt immer so einfügen	Toujours coller ainsi dans ce projet	Pegar siempre así en este proyecto
 Always the contour	Immer die Kontur	Toujours le contour	Siempre el contorno
 Always there	Immer da	Toujours présent	Siempre presente
 Ambiguous	Nicht eindeutig	Ambigu	Ambiguo
@@ -1502,6 +1503,7 @@ Device selection	Gerätewahl	Sélection d'appareil	Selección de dispositivo
 Device tags ({} of {} change)	BMK ({} von {} ändern sich)	Repères des appareils ({} sur {} changent)	Identificadores de los equipos (cambian {} de {})
 Device tags, separated by commas	Gerätekennzeichen, durch Kommas getrennt	Repères d'appareils, séparés par des virgules	Identificadores de dispositivos, separados por comas
 Device tags…	Betriebsmittelkennzeichen…	Repères des appareils…	Identificadores de los equipos…
+Device tags… switches the question on again.	Betriebsmittelkennzeichen… schaltet die Frage wieder ein.	Repères des appareils… réactive la question.	Identificadores de los equipos… vuelve a activar la pregunta.
 Device {} exists: {} joins it with its functions, parts and places.	Betriebsmittel {} existiert: {} wird mit Funktionen, Artikeln und Plätzen mit ihm zusammengeführt.	L'appareil {} existe : {} le rejoint avec ses fonctions, articles et emplacements.	El equipo {} existe: {} se une a él con sus funciones, artículos y ubicaciones.
 Device {} with part {} placed in {}	Betriebsmittel {} mit Artikel {} in {} platziert	Appareil {} avec l'article {} placé dans {}	Equipo {} con el artículo {} colocado en {}
 Device, terminal, wire and cable markers for marking software	Betriebsmittel-, Klemmen-, Leitungs- und Kabelmarkierer für Beschriftungssoftware	Repères d'appareils, de bornes, de fils et de câbles pour logiciel de marquage	Marcadores de equipos, bornas, cables y mangueras para software de marcado
@@ -5163,6 +5165,7 @@ Tag height	Höhe der Kennzeichen	Hauteur des repères	Altura de los identificado
 Tag of the device that comes first, e.g. -X1 or -XPE*; empty: the one with the shortest wires	Kennzeichen des Betriebsmittels, das zuerst kommt, z. B. -X1 oder -XPE*; leer: das mit den kürzesten Leitungen	Repère de l'appareil qui vient en premier, p. ex. -X1 ou -XPE* ; vide : celui aux fils les plus courts	Identificador del aparato que va primero, p. ej. -X1 o -XPE*; vacío: el de los hilos más cortos
 Tag placed by hand	Kennzeichen von Hand platziert	Repère placé manuellement	Identificación colocada a mano
 Tags	Kennzeichen	Repères	Identificadores
+Tags of the pasted devices	Kennzeichen der eingefügten Betriebsmittel	Repères des appareils collés	Identificadores de los dispositivos pegados
 Tags shown as	BMK anzeigen als	Repères affichés	Identificadores mostrados como
 Take	Übernehmen	Reprendre	Tomar
 Take a side for each conflict and finish the merge, or take it back. Until then your edits are kept and not written to the files	Wählen Sie für jeden Konflikt eine Seite, und schließen Sie den Merge ab, oder nehmen Sie ihn zurück. Bis dahin werden Ihre Änderungen aufbewahrt und nicht in die Dateien geschrieben	Choisissez un côté pour chaque conflit et terminez la fusion, ou annulez-la. D'ici là, vos modifications sont gardées et ne sont pas écrites dans les fichiers	Elija un lado para cada conflicto y termine la fusión, o deshágala. Hasta entonces sus cambios se conservan y no se escriben en los archivos
