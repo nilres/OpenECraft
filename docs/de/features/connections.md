@@ -214,6 +214,13 @@ Betriebsmittel dahinter, mit einer Nummer, einer Länge und zwei Leitungsenden; 
 gehen durch wie bisher. `list_connections` und Auswertungsformate nennen die Wandler, durch die eine Verbindung läuft (`feedthroughs`), für alle, die nach der
 Liste verdrahten; wo sich mehrere Verbindungen die Leitungen eines Netzes teilen, wird keiner genannt. Ohne die Einstellung enden die Leitungen an P1 und P2.
 
+**Spleiße und Leitungsverbinder** (Symbole *Spleiß*, *Spleiß, vier Anschlüsse* und *Leitungsverbinder* bei den
+Klemmen) sind Betriebsmittel mit Kennzeichen und Artikeln. Jede Leitung endet an ihnen und ist eine eigene Verbindung, während das Potenzial durchgeht,
+anders als bei einem T-Stück, das nur sagt, wie ein Netz verdrahtet ist. *Durchgehende Verbindungen* in den Eigenschaften eines Spleißes
+(`function.continuous_points`, z. B. `1:2`, oder `1:2 3:4` bei vier Anschlüssen) nennt die Anschlüsse, zwischen denen ein Leiter ungeschnitten durchläuft,
+wie bei einer Abzweigklemme auf einer Leitung: Das ist eine Verbindung mit einer Nummer und einer Länge, die Listen nennen den Spleiß als einen, durch den
+sie läuft (`feedthroughs`), und der Abzweig endet weiterhin am Spleiß.
+
 Eine von Hand gezeichnete Linie ohne Artikel nummeriert die Adern ihres neuen Kabels. Mit einem *Standardkabel* unter
 *Verbindungen › Leitungskreuzungen…* (`standard_cable --part GEN.CBL-5G2.5`) erhalten die gekreuzten Verbindungen die
 passenden Adern dieses Kabels mit seinem Querschnitt; das neue Kabel hat nur diese Adern und übernimmt weder den Artikel
@@ -647,3 +654,12 @@ Kennzeichen wieder in Einklang mit ihren Plätzen. Einmal vergebene Nummern werd
 wieder vergeben, außer *Lücken gelöschter Betriebsmittel füllen* ist gewählt; jedes
 automatisch vergebene Kennzeichen wird im Verlauf markiert. Befehle: `device_tags`,
 `next_device_tag`.
+
+*Beim Platzieren eines Symbols* wählt zwischen einer Nummer, einem später zu nummerierenden Kennzeichen
+(`-K1?`, es wird keine Nummer verbraucht) und keinem Kennzeichen. Ohne Kennzeichen bleiben ein
+Betriebsmittel und seine Kontakte unbenannt; Klemmen, Spleiße, Stecker, SPS-Karten, Gerätekästen und platzierte
+Artikel erhalten immer eines, ebenso ein Symbol, dessen Kennzeichen eingegeben wurde. *Betriebsmittel
+nummerieren…* mit *Auch Betriebsmittel ohne Kennzeichen* nummeriert die Hauptfunktionen ohne Kennzeichen
+auf den Schaltplanseiten; Kontakte ohne Kennzeichen behalten keines, da ihr Betriebsmittel nicht bekannt
+ist. Bis dahin nennt die Prüfung `open_tags` diese Betriebsmittel. Befehle: `device_tags` mit `insertion`,
+`renumber_devices` mit `untagged`.
