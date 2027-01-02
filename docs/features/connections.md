@@ -45,6 +45,10 @@ conductor takes no default colour. A project from before keeps showing what it d
 switched on in the Potentials pane, which says first how many connections get other values; the command `set_wire_defaults` takes
 `through_potentials`, and `dry_run` only counts.
 
+A potential and a connection definition point can name a **layer** (*Layer* in the Potentials pane and in the properties of the point,
+`line_layer` of `set_potential` and of the commands of the definition points): the connections are drawn with the line type and line
+weight of the layer, and with its colour where they show no wire colour, on screen, in print and in exports. The point comes before the potential. Hiding the layer, or not printing it, does not hide the connections.
+
 **Tracking** (*Connections › Potentials*) highlights the connection of the selected wire on every page and stays on while you
 turn the pages; the same command again switches it off. *Track net* follows the wires over interruption points up to
 the next connection points of devices and terminals, *Track signal* goes on through terminals, plugs and protective
@@ -158,6 +162,12 @@ whose wire or potential states a cross-section, or whose wire states a colour, o
 states it too. A core without a cross-section is no answer to a connection that asks for one.
 Connections that fit stay; *Reassign all cores* takes them anew in the order of the drawing. What no
 core fits stays where it is and is named. Spare cores are left free.
+
+A line drawn by hand without a part numbers the cores of its new cable. With a *Standard cable* in *Connections ›
+Wire crossings…* (`standard_cable --part GEN.CBL-5G2.5`) the connections it crosses get those cores of that cable that
+fit them, with its cross-section; the new cable has only these cores and takes neither the part nor its type. A
+connection no core fits gets none, and the check of the definition line names it. Drawn over wires of a cable, the line
+is one of that cable and gives its free cores to the other connections.
 
 ## Connection and cable definitions
 
@@ -378,10 +388,16 @@ dot, keep their routing then, and turn with the drawing. Every symbol is a list 
 links between its arms; where a wire reaches another symbol, that symbol hands on the
 devices of the arms linked with the one the wire comes in at.
 
+A **break point** (*Insert › Connections › Break point*) keeps two connection points that face each other
+apart: automatic connections do not run across it. Placed on a wire, it removes the connection up to the next
+connection point or branch on both sides. It is drawn as a small cross on the screen only, not in prints and
+exports, and joins no wires; the check reports one with a wire through it. Without the break point, *Auto-connect* draws the
+connection again. Break points of EPLAN macros and project exports are placed as well.
+
 Commands: `add_t_junction` (direction from the wires there when not given), `add_corner`
 (arms from the wires there, e.g. `down left`), `add_crossing` (`line` vertical or
 horizontal, `variant` 1 or 2), `add_bridge` (`direction` the connection comes from), all
-with `autoconnect` to draw the wires to facing connection points, `update_connection_symbol`,
+with `autoconnect` to draw the wires to facing connection points, `add_break_point`, `update_connection_symbol`,
 `list_connection_symbols` (kind, routing, links and the wires of each). `autoconnect`
 takes the ids of connection symbols too.
 

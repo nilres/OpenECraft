@@ -336,6 +336,7 @@ pub const TYPED: &[&str] = &[
     // wiring
     "renumber_wires", "next_wire_number", "set_wire_numbering", "mark_wire", "set_marking_scheme", "move_marking_column", "mark_mounted", "remove_old_mounting_marks", "remove_old_wiring_marks",
     // drawing
+    "add_break_point",
     "merge_symbol_definitions", "set_pin_connection_directions", "set_pin_designation_side", "import_ema", "set_symbol_junction_paths", "wire_settings",
     "define_macro_box", "generate_macros", "insert_macro", "update_macro", "set_macro_values", "set_macro_box_items", "set_macro_box_data", "remove_macro_boxes", "list_macro_update_schemes", "set_macro_update_scheme", "create_symbol_from_image", "import_eplan_symbol_definitions", "make_macro", "define_macro", "set_macro_representation", "list_symbols", "place_symbol", "place_function", "distribute_terminal", "move_placement", "remove_placement", "link_placement", "set_main_function", "replace_symbol", "list_symbol_replacements", "list_symbol_types", "copy_symbol_to_project", "copy_symbol_for_all", "delete_symbol_definition", "rename_symbol_definition", "retire_symbol_definition", "replace_symbol_for_all", "set_symbol_inputs", "define_symbol_inputs", "place_part", "update_symbol", "place_pin_label", "list_points", "set_point_property", "reset_point_property", "place_contact_image", "add_wire", "connect", "update_wire",
     "add_text", "update_text", "set_shape_arrows", "set_shape_line_type", "get_shape_segments", "set_shape_point", "set_shape_segment", "set_arc_angles", "insert_shape_point", "remove_shape_point", "list_line_types", "set_line_type", "rename_line_type", "remove_line_type", "set_layer_line_type", "add_shape", "update_shape", "list_dimensions", "add_dimension", "update_dimension", "move_layer", "move_symbol", "rename_layer", "remove_layer", "move_items", "move_wire_end", "align_items", "distribute_items", "bring_to_front", "send_to_back", "bring_forward", "send_backward", "place_interruption_texts", "set_interruption_direction", "set_star_source", "rename_interruption_points", "copy_items", "delete_items",
@@ -369,6 +370,7 @@ pub const TYPED: &[&str] = &[
     "attach_enclosure", "set_covers", "add_cable_passage", "place_accessory", "place_cutout", "place_mounting_plate", "add_mounting_plane", "set_mounting_plane", "remove_mounting_plane", "take_over_enclosure", "place_profile", "delete_panel_items", "rename_enclosure", "set_panel_item", "mount_panel_item", "add_constraint", "edit_constraint", "delete_constraint", "add_panel_dimension", "edit_panel_dimension", "delete_panel_dimension", "save_layout_view", "set_layout_view", "delete_layout_view", "set_layout_units", "arrange_panel_items",
     "copy_panel_items", "group_panel_items", "save_panel_macro", "update_panel_macro", "insert_panel_macro", "enclosure_weight",
     "get_panel_points", "list_enclosures", "list_compartments", "fitting_places", "list_panel_macros", "similar_enclosures", "list_mounting_planes", "list_mounting_points", "list_constraints", "list_panel_dimensions", "list_layout_views",
+    "standard_cable",
     "apply_cable_part", "routing_rules", "set_laying", "installation_zones", "add_routing_path", "edit_routing_path", "add_routing_reservation", "remove_routing_object",
     "list_route_rules", "add_route_rule", "edit_route_rule", "move_route_rule", "remove_route_rule",
     "list_door_crossings", "add_door_crossing", "edit_door_crossing", "remove_door_crossing",
@@ -392,7 +394,8 @@ pub const TYPED: &[&str] = &[
     // config, device boxes, devices
     "list_macro_boxes", "get_configuration", "made_by", "show_component_tree", "list_device_boxes", "list_devices", "list_placements", "list_accessories", "list_unplaced", "list_unplaced_devices",
     "set_option", "delete_option", "add_rule", "delete_rule", "convert_configurator", "list_config_instances", "create_config_instance", "set_config_values", "pin_component", "generate_configuration", "detach_generated", "delete_config_instance", "add_device_box", "update_device_box", "show_device_pins", "add_device_connections", "update_device_connection",
-    "rename_device", "delete_device", "rename_symbol_device", "adopt_device_tag", "list_monitored_parts", "set_monitored_part", "remove_monitored_part", "renumber_devices", "device_tags", "next_device_tag",
+    "exchange_device_tags",
+    "create_devices", "rename_device", "delete_device", "rename_symbol_device", "adopt_device_tag", "list_monitored_parts", "set_monitored_part", "remove_monitored_part", "renumber_devices", "device_tags", "next_device_tag",
     "open_templates", "unpaired_functions", "place_open_template", "unplace_function", "place_unplaced_function", "create_unplaced_function", "delete_unplaced_function",
     // electrical, field, grid, installation
     "short_circuit", "load_calculation", "emc_check", "verify_project", "plan_symbols", "list_breakers", "list_circuits",

@@ -1359,7 +1359,7 @@ impl DerivedKind {
                 "net", "net_index", "kind", "administration", "part", "length", "from_termination", "to_termination", "from_termination_code", "to_termination_code", "from_strip", "to_strip", "from_end_part", "to_end_part",
                 "from_torque", "to_torque",
             ],
-            DerivedKind::Terminal => &["strip", "terminal", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page", "plc_address", "listed"],
+            DerivedKind::Terminal => &["strip", "terminal", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page", "plc_address", "listed", "type"],
             DerivedKind::PlugPin => &["plug", "pin", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page", "plc_address"],
             DerivedKind::ConnectionPoint => &["device", "point", "function", "symbol", "target", "number", "cable", "core", "color", "cross_section", "page"],
             DerivedKind::CableCore => &[

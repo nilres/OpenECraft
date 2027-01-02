@@ -252,6 +252,7 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("delete_cable", json!({ "cable": "-W5" }));
     c.step("assign_core", json!({ "cable": "-W1", "core": "BK" }));
     c.step("reassign_cores", json!({ "cable": "-W1" }));
+    c.step("standard_cable", json!({ "part": "GEN.CBL-5G2.5" }));
 
     c.prj = coils_out_of_order().0;
     c.step("wiring_rules", json!({ "rules": [{ "shape": "star", "first": "-K2" }] }));
@@ -1624,6 +1625,33 @@ fn a_shield_point_is_placed_and_bound() {
     run(&mut s, "set_cable_shield", json!({ "cable": "-W1", "shielded": false })).unwrap();
     run(&mut s, "add_shield", json!({ "cable": "-W1", "name": "Braid" })).unwrap();
     assert!(s.project().unwrap().pages[1].symbols.iter().filter(|s| s.is_shield_point()).all(|s| s.pins == ["Braid"]));
+}
+
+/// F09.10: a line drawn by hand takes the cores of the standard cable, not its part.
+#[test]
+fn a_drawn_line_takes_the_cores_of_the_standard_cable() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    let (a, b) = (k.sym("term", 100.0, 60.0, "-X1", "3"), k.sym("term", 100.0, 150.0, "-X2", "3"));
+    let pin = |k: &openecraft_core::testkit::Kit, id: u64, i: usize| k.prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap().pins[i].clone();
+    let (from, to) = (pin(&k, a, 1), pin(&k, b, 0));
+    k.wire((a, &from), (b, &to));
+    let mut s = with_project(k.prj);
+    assert_eq!(run(&mut s, "standard_cable", json!({})).unwrap()["part"], "");
+    assert!(run(&mut s, "standard_cable", json!({ "part": "GEN.NONE" })).unwrap_err().contains("GEN.NONE"));
+    let set = run(&mut s, "standard_cable", json!({ "part": "GEN.CBL-5G2.5" })).unwrap();
+    assert_eq!((&set["found"], &set["cross_section"]), (&json!(true), &json!("2.5 mm²")));
+    assert_eq!(run(&mut s, "standard_cable", json!({})).unwrap(), set, "a call without a part shows it");
+    assert!(s.project().unwrap().parts.iter().any(|p| p.number == "GEN.CBL-5G2.5"));
+    let line = json!({ "page": "1", "points": [[90, 100], [110, 100]] });
+    let before = s.project().unwrap().to_json();
+    let preview = run(&mut s, "preview_cable_definition", line.clone()).unwrap();
+    assert_eq!(s.project().unwrap().to_json(), before);
+    let done = run(&mut s, "add_cable_definition", line).unwrap();
+    assert_eq!(done["assignment"], preview);
+    assert_eq!((&preview["assigned"], &preview["free_cores"]), (&json!(1), &json!(0)));
+    let cable = s.project().unwrap().cable(done["cable"].as_str().unwrap()).unwrap().clone();
+    assert_eq!((cable.part.as_str(), cable.cable_type.as_str(), cable.cross_section.as_str(), cable.core_list().len()), ("", "", "2.5 mm²", 1));
+    assert_eq!(run(&mut s, "standard_cable", json!({ "part": "" })).unwrap()["found"], false);
 }
 
 /// F09.10: the commands take the cores as a notation; a cross-section given with it wins.
