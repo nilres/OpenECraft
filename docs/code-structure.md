@@ -56,6 +56,7 @@ Where the code of each feature lives. [architecture.md](architecture.md) describ
 | `crates/openecraft-canvas/src/jobs.rs` | Exports and imports on another thread, their results taken every frame |
 | `crates/openecraft-design/src/ops.rs` | Editing operations (placement defaults, move, rotate, paste, cable cores, page structure, …) |
 | `crates/openecraft-model/src/structure.rs` | Structure identifiers: parse / complete / shorten tags (`=A1+CAB1-K1`) |
+| `crates/openecraft-design/src/tracking.rs` | The connections in the order they are followed from device to device |
 | `crates/openecraft-design/src/potentials.rs` | Potential definitions, presets, automatic wire colour and cross-section |
 | `crates/openecraft-design/src/climate.rs` | Enclosure climate (IEC/TR 60890): power loss, surface, cooling and heating |
 | `crates/openecraft-design/src/climate/rise.rs` | Temperature-rise verification (IEC 61439-1, 10.10.4): permissible power loss, IEC/TR 60890 air temperature rise |

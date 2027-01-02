@@ -118,6 +118,13 @@ una puntera doble). El símbolo *Borna con cuatro puntos de conexión* tiene dos
 cada lado: un conductor en cada uno, el plano de bornas nombra los dos conductores de un
 lado.
 
+**Tipo de un borne** (propiedad *Tipo de borne*: paso, seccionamiento, fusible, conmutación, diodo, PE, N …): la ventana de regletas lo tiene en la
+columna *Tipo* y `get_strip` como `type`. Si no se ha introducido ninguno, viene del símbolo (bornes PE, N, de seccionamiento y con fusible), si no de los datos técnicos
+`Terminal type` del artículo, y si no es un borne de paso. La comprobación de la regleta nombra también un borne cuyos puntos están unidos por dentro
+pero tienen tipos de potencial distintos (atributo `potential_type` de los puntos).
+
+**Dirección de PLC detrás de un borne o pin**: el plano de bornes y el plano de conectores tienen la columna *Dirección de PLC* con las direcciones de los puntos de PLC a los que lleva un borne o pin, también a través de otros bornes, puentes y conectores. La forma de tabla la muestra cuando el formulario de informe la nombra; las definiciones de informe sobre bornes y pines la tienen como `plc_address`. Los potenciales de alimentación no nombran ninguna dirección.
+
 **Bornes dibujados en partes** (menú contextual de un borne, *Colocar en otra representación*, luego un clic en una página de esquema; `place_function`): el nuevo símbolo es una parte del mismo borne. Se cablea donde está y queda unido al potencial del borne; así un potencial está disponible en cada página sin puntos de interrupción. La regleta, los informes y la lista de materiales tienen un solo borne, con los equipos conectados en todas sus partes; la designación es la del borne, y cada parte puede mostrar otras designaciones de conexión. Las referencias cruzadas llevan del borne a sus partes y de vuelta. Si se borra el borne, una parte ocupa su lugar. `get_strip` nombra las partes (`pieces`) de cada borne.
 
 **Mismo número de hilo a ambos lados** (ventana de la regleta, `set_strip same_number=true`):

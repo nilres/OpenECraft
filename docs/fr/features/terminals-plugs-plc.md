@@ -119,6 +119,13 @@ plus de points de raccordement, un pont ou un embout double). Le symbole *Borne 
 points de raccordement* a deux points de serrage de chaque côté : un conducteur à chacun,
 le plan de bornes nomme les deux conducteurs d'un côté.
 
+**Type d'une borne** (propriété *Type de borne* : traversée, sectionnement, fusible, commutation, diode, PE, N …) : la fenêtre des borniers l'a dans
+la colonne *Type* et `get_strip` comme `type`. Si aucun n'est saisi, il vient du symbole (bornes PE, N, de sectionnement et à fusible), sinon des données techniques
+`Terminal type` de l'article, sinon c'est une borne de traversée. Le contrôle du bornier nomme aussi une borne dont les points sont reliés à l'intérieur
+mais ont des types de potentiel différents (attribut `potential_type` des points).
+
+**Adresse API derrière une borne ou une broche** : le plan de bornes et le plan de connecteurs ont la colonne *Adresse API* avec les adresses des points API auxquels mène une borne ou une broche, aussi à travers d'autres bornes, ponts et connecteurs. La forme tableau la montre quand le formulaire de rapport la nomme ; les définitions de rapport sur les bornes et les broches l'ont comme `plc_address`. Les potentiels d'alimentation ne nomment aucune adresse.
+
 **Bornes dessinées en parties** (menu contextuel d'une borne, *Placer dans une autre représentation*, puis un clic sur une page de schéma ; `place_function`) : le nouveau symbole est une partie de la même borne. Il est câblé là où il se trouve et relié au potentiel de la borne ; un potentiel est ainsi disponible sur chaque page sans points d'interruption. Le bornier, les rapports et la nomenclature ont une seule borne, avec les appareils raccordés à toutes ses parties ; la désignation est celle de la borne, et chaque partie peut montrer d'autres repères de raccordement. Les références croisées mènent de la borne à ses parties et inversement. Si la borne est supprimée, une partie prend sa place. `get_strip` donne les parties (`pieces`) de chaque borne.
 
 **Même numéro de fil des deux côtés** (fenêtre du bornier, `set_strip same_number=true`) :
