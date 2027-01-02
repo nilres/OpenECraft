@@ -135,6 +135,7 @@ Keep the pictures in the drawing with a box in place of each instead of writing 
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	A szerver típusa: OpenECraft (alkatrészszerver) vagy Eplan (EPLAN Data Portal: csak keresés és olvasás, a token az EPLAN-fiók személyes hozzáférési tokenje)
 LDT or IES file	LDT vagy IES fájl
 Language of the export (a project language)	Az export nyelve (egy projektnyelv)
+Leaves out the structure aspects the pages of this project do not use	Elhagyja azokat a struktúraaspektusokat, amelyeket a projekt oldalai nem használnak
 Library file	Könyvtárfájl
 Lifecycle: Active, PhaseOut or Discontinued	Életciklus: Active, PhaseOut vagy Discontinued
 Lists the built-in structure templates	Felsorolja a beépített struktúrasablonokat

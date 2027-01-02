@@ -6,12 +6,14 @@
 //! server sends them to its web page as JSON ([`ProjectView`]).
 
 mod messages;
+mod harnesses;
 mod places;
 mod project;
 mod shipped;
 mod tree;
 
 pub use messages::*;
+pub use harnesses::*;
 pub use places::*;
 pub use project::*;
 pub use shipped::{shipped, side_columns};

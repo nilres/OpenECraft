@@ -53,6 +53,7 @@ pub use openecraft_design::{
     routing,
     routing3d,
     rules,
+    section_cut,
     shield_point,
     shortcircuit,
     shortest,

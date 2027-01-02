@@ -173,7 +173,7 @@ pub fn find_pane(session: &mut Session, st: &mut FindUi, ui: &mut egui::Ui) -> F
         if !st.hits.is_empty() {
             let table_columns = [Column::new("type", tr("Type")), Column::new("page", tr("Page")), Column::new("text", tr("Text"))];
             let mut table = Table::new(ui, "find_hits", &table_columns);
-            let pages: Vec<String> = st.hits.iter().map(|h| h.page.map(|p| openecraft_core::structure::page_full_name(&session.prj.pages[p])).unwrap_or_default()).collect();
+            let pages: Vec<String> = st.hits.iter().map(|h| h.page.map(|p| session.prj.page_full_name(&session.prj.pages[p])).unwrap_or_default()).collect();
             let types: Vec<&str> = st.hits.iter().map(|h| kind_title(h.kind)).collect();
             if table.fit_all_requested() {
                 table.fit_all_content(ui, |column| -> Vec<&str> {

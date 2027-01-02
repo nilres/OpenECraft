@@ -88,6 +88,8 @@ impl App {
             Cmd::Rotate => has_sel || matches!(self.editor.tool, Tool::Place(_) | Tool::Junction(_)),
             // In the lighting view Delete takes the furniture or the task area picked.
             Cmd::Delete if self.active_doc == Pane::LightingView => self.lighting.can_delete(),
+            // The section is one of the page, not of the panel layout.
+            Cmd::CutSection => has_sel && self.active_doc != Pane::LayoutView,
             Cmd::Cut | Cmd::Copy | Cmd::Delete | Cmd::Mirror | Cmd::BringToFront | Cmd::BringForward | Cmd::SendBackward | Cmd::SendToBack | Cmd::MoveBy | Cmd::MultipleCopy | Cmd::SaveSelectionAsMacro | Cmd::AutoConnectSelection => has_sel,
             Cmd::Paste => self.editor.clip.as_ref().is_some_and(|clip| self.page_editable() || clip.only_graphics()),
             Cmd::CopyToProject => self.active_doc != Pane::LayoutView && !self.copy_targets().is_empty() && self.copy_source_ok(),
@@ -98,13 +100,13 @@ impl App {
             Cmd::Distribute => self.editor.selection.len() >= 3,
             // The views of the page editor, while it is the document worked in.
             Cmd::ViewBack | Cmd::ViewForward => matches!(self.active_doc, Pane::Page | Pane::PageView(_) | Pane::Project(_)) && self.can_step_view(cmd == Cmd::ViewForward),
-            Cmd::PreviousPage => page > 0,
-            Cmd::NextPage => page + 1 < pages,
+            Cmd::PreviousPage => self.page_filter.next(&self.session.prj, page, false).is_some(),
+            Cmd::NextPage => self.page_filter.next(&self.session.prj, page, true).is_some(),
             Cmd::MovePageUp => page > 0 && openecraft_core::sections::of_page(&self.session.prj, page - 1) == openecraft_core::sections::of_page(&self.session.prj, page),
             Cmd::MovePageDown => page + 1 < pages && openecraft_core::sections::of_page(&self.session.prj, page + 1) == openecraft_core::sections::of_page(&self.session.prj, page),
             Cmd::DeletePage => self.session.may_delete_page(page, self.page_kept(page)),
             Cmd::DuplicatePage | Cmd::CopyPages => !self.chosen_pages().is_empty(),
-            Cmd::PastePages => self.page_clip.is_some(),
+            Cmd::PastePages | Cmd::PastePagesAdapted => self.page_clip.is_some(),
             Cmd::CheckInVault => self.vault.origin.is_some() && self.vault.signed_in && !self.vault.busy() && self.session_of(crate::projects::MAIN).is_some_and(|s| s.branch_name().is_none()),
             Cmd::PdfInLanguage => !self.session.prj.languages.targets.is_empty(),
             Cmd::UpdateReportBlocks => !self.session.prj.report_blocks.is_empty(),
@@ -113,7 +115,7 @@ impl App {
             Cmd::EditSymbol => self.selected_symbol().is_some(),
             Cmd::ReplaceSymbol => !self.view_only() && self.plugins.command("update_symbol").is_some() && !self.replace_targets().is_empty(),
             Cmd::PlaceInAnotherRepresentation => !self.view_only() && !self.simulation.sim.running() && self.plugins.command("place_function").is_some() && self.another_representation().is_some(),
-            Cmd::UnplaceFunction => !self.view_only() && self.page_unlocked() && self.plugins.command("unplace_function").is_some() && self.one_function().is_some(),
+            Cmd::UnplaceFunction => !self.view_only() && self.page_unlocked() && self.plugins.command("unplace_function").is_some() && self.may_unplace_selection(),
             Cmd::CopySymbolToProject => !self.view_only() && self.plugins.command("copy_symbol_to_project").is_some() && self.selected_builtin_symbol().is_some(),
             Cmd::ExchangeConnectionEnds => !self.view_only() && self.plugins.command("exchange_connection_ends").is_some() && self.selected_connection().is_some(),
             Cmd::RenameCable => self.selected_cable().is_some_and(|id| !self.cable_outside(id)) && self.page_unlocked() && !self.view_only() && self.can_rename_cable(),
@@ -508,7 +510,7 @@ impl App {
     /// Draws a function once more as the canvas asks (Place in another representation), through the command
     /// `place_function`, so that its refusals and its plugin apply as on the command line.
     pub(super) fn place_function(&mut self, ctx: &egui::Context, req: crate::editor::PlaceFunction) {
-        let Some(page) = self.session.prj.pages.get(req.page).map(openecraft_core::structure::page_full_name) else { return };
+        let Some(page) = self.session.prj.pages.get(req.page).map(|pg| self.session.prj.page_full_name(pg)) else { return };
         if let Some(user) = self.function_held_by(&req) {
             return self.notify_error(ctx, tr_fmt!("Locked by {} on the project server – read only", user));
         }
@@ -529,7 +531,7 @@ impl App {
 
     /// Places an unplaced function with its data as the canvas asks, through the command `place_unplaced_function`.
     pub(super) fn place_stored(&mut self, ctx: &egui::Context, req: crate::editor::PlaceFunction) {
-        let Some(page) = self.session.prj.pages.get(req.page).map(openecraft_core::structure::page_full_name) else { return };
+        let Some(page) = self.session.prj.pages.get(req.page).map(|pg| self.session.prj.page_full_name(pg)) else { return };
         let args = json!({ "id": req.function, "page": page, "x": req.at.x, "y": req.at.y, "rotation": u32::from(req.rot) * 90, "mirror": req.mirror, "exact": true });
         if let Some(id) = self.named_step(ctx, "place_unplaced_function", args).and_then(|v| v["id"].as_u64()) {
             // The next one of a sequence is at the pointer already.
@@ -568,12 +570,26 @@ impl App {
         Some((s.id, other.and_then(|k| prj.symbol(k)).map_or(own.key, |d| d.key)))
     }
 
-    /// The one selected symbol, if it is the function of a device.
-    fn one_function(&self) -> Option<u64> {
-        let mut ids = self.editor.selection.iter();
-        let (Some(id), None) = (ids.next(), ids.next()) else { return None };
-        let page = self.session.prj.pages.get(self.session.page)?;
-        page.symbols.iter().find(|s| s.id == *id && !s.tag.is_empty() && !s.is_placement()).map(|s| s.id)
+    /// The selection has a function that can be kept unplaced.
+    fn may_unplace_selection(&self) -> bool {
+        let prj = &self.session.prj;
+        let page = prj.pages.get(self.session.page);
+        page.is_some_and(|p| p.symbols.iter().any(|s| self.editor.selection.contains(&s.id) && openecraft_core::placement_ops::may_unplace(prj, s)))
+    }
+
+    /// Takes the functions of the selection off the page in one step. What cannot be kept unplaced stays there and selected.
+    fn unplace_selection(&mut self, ctx: &egui::Context) {
+        let Some(page) = self.session.prj.pages.get(self.session.page) else { return };
+        let ids: Vec<u64> = page.symbols.iter().filter(|s| self.editor.selection.contains(&s.id) && !s.tag.is_empty()).map(|s| s.id).collect();
+        let Some(done) = self.named_step(ctx, "unplace_function", json!({ "ids": ids })) else { return };
+        let left = done["left"].as_array().cloned().unwrap_or_default();
+        self.editor.selection = left.iter().filter_map(|l| l["id"].as_u64()).collect();
+        if !left.is_empty() {
+            let taken = done["functions"].as_array().map_or(0, Vec::len);
+            let why: std::collections::BTreeSet<&str> = left.iter().filter_map(|l| l["reason"].as_str()).collect();
+            let text = tr_fmt!("Functions taken off the page: {}, symbols left: {}", taken, left.len());
+            self.post(ctx, Message { text, detail: why.into_iter().collect::<Vec<_>>().join("\n"), level: crate::style::Level::Warning });
+        }
     }
 
     /// The user symbol of the project the selection is placed with, if any: its
@@ -834,6 +850,19 @@ impl App {
                     self.delete_items(page, &items, "cut");
                 }
             }
+            Cmd::CutSection => {
+                let items = self.editor.items(&self.session.prj, page);
+                match step(&mut self.session, "cut_section", |prj| Ok(openecraft_core::section_cut::cut(prj, page, &items, ""))) {
+                    Ok((clip, names)) => {
+                        let text = clip.to_text();
+                        ctx.copy_text(text.clone());
+                        self.editor.copied(clip, text, self.session.prj.pages[page].id);
+                        self.editor.selection.clear();
+                        self.notify(ctx, tr_fmt!("Section cut with {} interruption points; paste it on another page", names.len()));
+                    }
+                    Err(e) => self.notify_error(ctx, e),
+                }
+            }
             Cmd::Paste => {
                 if let Some(clip) = self.editor.clip.clone() {
                     let text = self.editor.clip_text.clone();
@@ -866,6 +895,7 @@ impl App {
             Cmd::DuplicatePage => self.duplicate_pages(ctx),
             Cmd::CopyPages => self.copy_pages(ctx),
             Cmd::PastePages => self.paste_pages(ctx),
+            Cmd::PastePagesAdapted => self.open_adapt_pages(ctx),
             Cmd::SortPages => {
                 let id = self.session.prj.pages[page].id;
                 // A step on the pages by their place, as the command `sort_pages` does it: also for pages whose names or
@@ -1139,11 +1169,7 @@ impl App {
                 }
             }
             Cmd::UnplaceFunction => {
-                if let Some(id) = self.one_function() {
-                    if self.named_step(ctx, "unplace_function", json!({ "id": id })).is_some() {
-                        self.editor.selection.clear();
-                    }
-                }
+                self.unplace_selection(ctx);
             }
             Cmd::CopySymbolToProject => self.copy_symbol_to_project(ctx),
             Cmd::ShowInLayout | Cmd::ShowIn3d => {
@@ -1166,8 +1192,11 @@ impl App {
             Cmd::ZoomIn => self.editor.zoom_center(1.25),
             Cmd::ZoomOut => self.editor.zoom_center(0.8),
             Cmd::ViewBack | Cmd::ViewForward => self.step_view(cmd == Cmd::ViewForward),
-            Cmd::PreviousPage => self.turn_page(page - 1, 0),
-            Cmd::NextPage => self.turn_page(page + 1, 0),
+            Cmd::PreviousPage | Cmd::NextPage => {
+                if let Some(to) = self.page_filter.next(&self.session.prj, page, cmd == Cmd::NextPage) {
+                    self.turn_page(to, 0);
+                }
+            }
             Cmd::NextPane | Cmd::PreviousPane => self.cycle_pane(cmd == Cmd::NextPane),
             Cmd::NextOpenPane | Cmd::PreviousOpenPane => self.cycle_open_panes(cmd == Cmd::NextOpenPane),
             Cmd::NextTab | Cmd::PreviousTab => self.switch_tab(cmd == Cmd::NextTab),

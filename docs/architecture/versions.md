@@ -111,6 +111,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 
 **Pages and graphics**
 
+- The structure aspects and the document kind that only describe a page (`Structures::describing`, [#1957](https://github.com/nilres/OpenECraft/issues/1957), F03.1); 0.1.8 shows them in the full names of the pages again.
 - The line types of symbol graphics by name (`Dash`, [#1594](https://github.com/nilres/OpenECraft/issues/1594)); 0.1.8 cannot read them.
 - What new dimensions take (built-in properties 553 to 555, `project.dimension_ends`, `project.dimension_decimals`, `project.dimension_spacing`, F02.11).
 - A dimension of a page can be of a radius, a diameter or an angle (`DimKind`), which 0.1.8 cannot read, with the second leg of an angle (`Dimension::leg`), and have a prefix, a suffix and line ends.
@@ -118,6 +119,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The width of the row strip of a plot frame (`PlotFrame::row_strip`, [#2766](https://github.com/nilres/OpenECraft/issues/2766)).
 - The rungs a free text numbers as a ladder (`TextItem::rungs`, [#2766](https://github.com/nilres/OpenECraft/issues/2766)).
 - The display languages of a project and the languages a free text shows (`Languages::display`, `separator`, `TextItem::languages`, roadmap F22.3).
+- The supplementary field of a structure identifier and what it was called before its first rename (`StructureSegment::supplement`, `original`, [#2019](https://github.com/nilres/OpenECraft/issues/2019), F03.4).
 
 **Devices and symbols**
 
@@ -214,6 +216,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - A harness can be laid out in an enclosure (`Harness::space`, its ID), and its nodes and curves are then coordinates of that enclosure; a node can be mounted on an item of the panel layout (`Node::item`, its ID, with the place the item had then, `Node::mounted`).
 - A segment template can hold the values of new segments (`SegmentTemplate::presets`).
 - What the bill of materials has of a harness (built-in property 562, `project.harness_material`, roadmap 2.42).
+- A view definition can list the harnesses (root `harness_item` of `ViewDef`, roadmap 2.42); 0.1.8 keeps the definition as it was read, as one of a kind it does not know.
 
 **Panel layout**
 
@@ -221,6 +224,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The saved views of the 3D view (`Layout::views`).
 - A saved view can name the setting that leaves the harnesses out (`layout_hide_harnesses` in `LayoutView::shown`, roadmap 2.42), which a build that does not know it passes over.
 - A cutout can be a slotted hole, a hexagon or an octagon, have a corner radius and be turned (`PanelItem::cutout`, F16.10), left out for a rectangle along the axes and a round one, or have the outline of its own corners (`PanelItem::outline`), left out for every other shape; 0.1.8 would cut a rectangle and drop it on a save.
+- An item whose holes and cutouts the machine does not make (`PanelItem::not_machined`, F26.1); 0.1.8 would make them and drop it on a save.
 
 **Manufacturing and wiring**
 
