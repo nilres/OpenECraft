@@ -686,4 +686,6 @@ pub(super) const ROWS: &[Row] = &[
     r("plc.udt_type", tr_const!("User-defined data type"), PlcPoint, Plc, Text, ""),
     // Where a function looks for the tag it adopts, other than its page (F04.4, `ops::SearchMode`).
     r("function.tag_search_direction", tr_const!("Search direction of tag adoption"), Function, General, Choice, "").of(&["Across", "Boxes only"]),
+    // Every new terminal a device of its own on the rail (F08.5).
+    r("project.new_main_terminals", tr_const!("New terminals are main terminals"), Project, General, Bool, "").setting(),
 ];
