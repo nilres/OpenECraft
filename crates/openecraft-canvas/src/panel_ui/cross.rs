@@ -32,6 +32,9 @@ impl PanelUi {
         if self.selected_wire.as_ref().is_some_and(|k| !an.wiring.iter().any(|w| &w.key() == k)) {
             self.selected_wire = None;
         }
+        if self.selected_segment.as_ref().is_some_and(|(tag, name)| !prj.harnesses.iter().any(|h| h.tag == *tag && h.segments.iter().any(|s| s.name == *name))) {
+            self.selected_segment = None;
+        }
         if !an.routes_pending && self.selected_route.as_deref().is_some_and(|k| an.routing.item(k).is_none()) {
             self.selected_route = None;
             self.control_drag = None;
