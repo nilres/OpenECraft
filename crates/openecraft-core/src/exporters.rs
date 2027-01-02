@@ -13,6 +13,7 @@ use crate::model::Project;
 use crate::params::{optional, param, Args, Kind, Param};
 use crate::render::lighting_report;
 use crate::analysis::Analysis;
+use crate::tables::scheme;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use std::collections::HashSet;
 
@@ -27,11 +28,19 @@ const HARNESS: Param = param("harness", Kind::Str, tr_const!("Harness tag, e.g. 
 const SYSTEM: Param = optional("system", Kind::Str, tr_const!("System whose IDs the file gets, e.g. erp (default: openecraft, the IDs of this project, to import the file again after it was edited elsewhere)"));
 pub const HARNESSES: Param = optional("harness", Kind::Str, tr_const!("Harness tag, e.g. -WH1 (default: all harnesses)"));
 const SCHEME: Param = optional("scheme", Kind::Str, tr_const!("Labeling scheme (default: the scheme selected in the project)"));
+const TABLE: Param = optional("table", Kind::Str, tr_const!("devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data"));
+const TABLE_COLUMNS: Param = optional("columns", Kind::Str, tr_const!("Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)"));
+const TABLE_INFORMATION: Param = optional("information", Kind::Str, tr_const!("Columns that only inform, separated by ;: a change of them in the file is not applied"));
+const TABLE_FILTER: Param = optional("filter", Kind::Str, tr_const!("Only rows containing this text, or rows whose property satisfies a comparison such as power > 2 kW"));
 const PLUGS: Param = optional("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10 (default: all plugs)"));
 const HANDOVER_ROOM: Param = optional("room", Kind::Str, tr_const!("Room (location, e.g. +ROOM1); without: every room"));
 pub const REVISION_STYLE: Param = optional("style", Kind::Str, tr_const!("Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)"));
 pub const REVISION_SINCE: Param = optional("since", Kind::Str, tr_const!("Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)"));
 pub const ROOM: Param = optional("room", Kind::Str, tr_const!("Room (location, e.g. +ROOM1; default: all rooms with luminaires or a required illuminance)"));
+
+fn table_params() -> Vec<Param> {
+    vec![TABLE, TABLE_COLUMNS, TABLE_INFORMATION, TABLE_FILTER]
+}
 
 fn marking_scheme(prj: &Project, a: &Args) -> Result<crate::marking::Scheme, String> {
     let name = a.str("scheme").filter(|s| !s.trim().is_empty());
@@ -208,6 +217,13 @@ pub fn builtin() -> Vec<Exporter> {
         let scheme = marking_scheme(prj, a)?;
         Ok(Export::Binary(crate::marking::xlsx(&crate::marking::markers(prj, &an.index, &an.connections), &scheme)))
     })
+    .exporter_with(scheme::XLSX, tr_const!("Table to edit in a spreadsheet (Excel), columns by a scheme"), "xlsx", true, table_params(), |prj, an, a| {
+        let s = scheme::Scheme::of_args(prj, a)?;
+        Ok(Export::Binary(crate::xlsx::write_exact(&[(s.kind.title().to_string(), s.export(prj, &an.netlist, &an.open)?)])))
+    })
+    .exporter_with(scheme::CSV, tr_const!("Table to edit in a spreadsheet (CSV), columns by a scheme"), "csv", false, table_params(), text(|prj, an, a| {
+        Ok(crate::tables::csv(&scheme::Scheme::of_args(prj, a)?.export(prj, &an.netlist, &an.open)?))
+    }))
     .exporter_with("device_list", tr_const!("Device list (CSV): tag, ID, description, part"), "csv", false, vec![SYSTEM], text(|prj, _, a| Ok(crate::interchange::device_list_csv(prj, a.str("system").unwrap_or_default()))))
     .exporter_with("dictionary", tr_const!("Translation dictionary (CSV)"), "csv", false, vec![], text(|prj, _, _| Ok(crate::translation::to_csv(prj))))
     .exporter_with("missing_words", tr_const!("Missing words for a translator (CSV)"), "csv", false, vec![missing_words::TARGET, PAGES, WORKING_SECTION], text(|prj, _, a| Ok(missing_words::csv(&missing_words::rows(prj, a)?))))

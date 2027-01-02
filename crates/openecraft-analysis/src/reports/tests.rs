@@ -101,6 +101,60 @@ fn metered_cable_unknown_lengths_keep_partial_material_totals_uncertain() {
     assert_eq!(table.rows.last().unwrap()[9],"23.00");
 }
 
+/// F06.6: single wires with a part count by their length: set on the point, else routed, else unknown.
+#[test]
+fn single_wires_with_a_part_are_material() {
+    use openecraft_core::model::connection::PinKey;
+    use openecraft_core::model::ConnDef;
+    use openecraft_core::netlist::pin_designation;
+    use openecraft_core::parts::Part;
+    let mut prj = demo_project();
+    prj.parts.push(Part { number: "WIRE".into(), quantity_unit: "m".into(), price: 2.0, ..Default::default() });
+    prj.parts.push(Part { number: "JUMPER".into(), quantity_unit: "pcs".into(), price: 3.0, ..Default::default() });
+    let lamps: Vec<u64> = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.sym == "lamp").map(|s| s.id).take(2).collect();
+    // Without the panel layout: a wire is as long as its point says, or its length is not known.
+    let line = |prj: &Project, part: &str| {
+        let mut an = Analysis::build(prj);
+        an.wiring = Default::default();
+        let t = bom(prj, &an.index, &an, &an.ends);
+        t.rows.iter().find(|r| r[3] == part).map(|r| (r[1].clone(), r[9].clone()))
+    };
+    assert_eq!(line(&prj, "WIRE"), None);
+    prj.pages[0].conn_defs.push(ConnDef { id: 999_999, from: Some(PinKey(lamps[0], 0)), to: Some(PinKey(lamps[1], 1)), part: "WIRE".into(), ..Default::default() });
+    assert_eq!(line(&prj, "WIRE"), Some(("?".into(), "?".into())), "no length: never a quantity of nothing");
+    // The planned wire between two lamps of the panel is laid there.
+    let an = Analysis::build(&prj);
+    let laid = &openecraft_core::harness::material::wire_material(&prj, &an.connections, &an.wiring)["WIRE"];
+    assert!(!laid.unknown && laid.quantity > 0.0, "{laid:?}");
+    prj.pages[0].conn_defs.last_mut().unwrap().length = 2.5;
+    assert_eq!(line(&prj, "WIRE"), Some(("2.50".into(), "5.00".into())));
+    prj.pages[0].conn_defs.last_mut().unwrap().part = "JUMPER".into();
+    assert_eq!(line(&prj, "JUMPER"), Some(("1".into(), "3.00".into())));
+    // A routed wire without a length of its own takes the routed one; the core of a cable is material of the cable.
+    let an = Analysis::build(&prj);
+    let mut conns = an.connections.to_vec();
+    let name = |c: &openecraft_core::netlist::Connection| (pin_designation(&prj, c.a), pin_designation(&prj, c.b));
+    let (i, w) = conns.iter().enumerate().find_map(|(i, c)| {
+        let (from, to) = name(c);
+        let mut of = an.wiring.iter().filter(|w| (w.from == from && w.to == to) || (w.from == to && w.to == from));
+        let w = of.next().filter(|_| c.cable.is_empty() && c.joint.is_empty() && c.harness.is_empty())?;
+        of.next().is_none().then_some((i, w))
+    }).expect("a routed wire in the demo");
+    conns.iter_mut().for_each(|c| c.part.clear());
+    conns[i].part = "WIRE".into();
+    let found = openecraft_core::harness::material::wire_material(&prj, &conns, &an.wiring);
+    assert!(!found["WIRE"].unknown && (found["WIRE"].quantity - w.length / 1000.0).abs() < 1e-4, "{found:?} {}", w.length);
+    conns[i].cable = "-W1".into();
+    assert!(openecraft_core::harness::material::wire_material(&prj, &conns, &an.wiring).is_empty());
+    // The wires of a harness come with its part, unless the project counts harnesses by their material.
+    conns[i].cable.clear();
+    conns[i].harness = "-WH9".into();
+    prj.harnesses.push(openecraft_core::harness::Harness { tag: "-WH9".into(), part: "LOOM".into(), ..Default::default() });
+    assert!(openecraft_core::harness::material::wire_material(&prj, &conns, &an.wiring).is_empty());
+    openecraft_core::settings::set(&mut prj, openecraft_core::settings::HARNESS_MATERIAL, "material").unwrap();
+    assert!(openecraft_core::harness::material::wire_material(&prj, &conns, &an.wiring).contains_key("WIRE"));
+}
+
 #[test]
 fn bill_of_materials_sums_each_currency_apart() {
     use openecraft_core::parts::Part;
@@ -262,6 +316,48 @@ fn cable_reports_of_the_demo() {
     let bom = &an.report(&prj, ReportKind::BillOfMaterials).unwrap();
     let cable = bom.rows.iter().find(|r| r[3] == "GEN.CBL-4G1.5").unwrap();
     assert_eq!((cable[1].as_str(), cable[2].as_str(), cable[7].as_str()), ("15", "m", "-W1"));
+}
+
+/// F09.10: the lengths of cables in feet, in the reports of cables only; a definition copied from a shipped one keeps
+/// the metres its own header names.
+#[test]
+fn cable_reports_give_the_lengths_in_the_unit_of_the_project() {
+    let mut prj = demo_project();
+    let metres = crate::checked_analysis(&prj);
+    prj.wire_settings.cable_length_unit = CableLengthUnit::Foot;
+    let feet = crate::checked_analysis(&prj);
+    for (kind, header, want) in [
+        (ReportKind::CableOverview, "Length (ft)", "49.2"),
+        (ReportKind::CableConnections, "Length (ft)", "49.2"),
+        (ReportKind::CableSizing, "Length (ft)", "49.2"),
+    ] {
+        let t = feet.report(&prj, kind).unwrap();
+        let c = t.header_keys().iter().position(|h| *h == header).unwrap_or_else(|| panic!("{kind:?}"));
+        let of_w1 = row(&t, "-W1");
+        assert!(!of_w1.is_empty() && of_w1.iter().all(|r| r[c] == want), "{kind:?}: {of_w1:?}");
+        assert_eq!(t.column("Length (m)"), Some(c), "a form made with metres finds it");
+        assert_eq!(*t, table(&prj, &feet, kind), "{kind:?}: the same as its direct run");
+        let before = metres.report(&prj, kind).unwrap();
+        for (now, was) in t.rows.iter().zip(&before.rows) {
+            assert!(now.iter().zip(was).enumerate().all(|(i, (a, b))| i == c || a == b), "{kind:?}: only the length changes");
+        }
+    }
+    let own = crate::report_def::run(&prj, &feet, &crate::report_def::shipped(ReportKind::CableConnections)).unwrap();
+    assert_eq!((own.headers[2].as_ref(), own.rows.iter().find(|r| r[0] == "-W1").unwrap()[2].as_str()), ("Length (m)", "15"));
+    let bom = feet.report(&prj, ReportKind::BillOfMaterials).unwrap();
+    assert!(bom.rows.iter().any(|r| r[1] == "15" && r[2] == "m"), "the bill of materials keeps the unit of the part");
+}
+
+/// F09.10: what is typed in feet is shown as typed, and no length stays none.
+#[test]
+fn a_length_entered_in_feet_is_shown_as_it_was_typed() {
+    let ft = CableLengthUnit::Foot;
+    for typed in [0.5, 1.0, 41.0, 100.0, 328.1, 5000.0] {
+        assert_eq!(ft.from_metres(ft.to_metres(typed)), typed);
+        assert_eq!(ft.text(ft.to_metres(typed)), typed.to_string());
+    }
+    assert_eq!((ft.text(0.0), CableLengthUnit::Metre.text(0.0), ft.text(f32::NAN)), Default::default());
+    assert_eq!(CableLengthUnit::Metre.text(12.345), "12.345");
 }
 
 fn messages(prj: &Project) -> Vec<String> {

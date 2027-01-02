@@ -62,6 +62,7 @@ fn columns_and_placeholders_a_report_does_not_have_are_reported() {
     let layout = FormLayout {
         header: vec![text("{report} {Device tag}")],
         row: vec![text("{Device tag} {Terminal}")],
+        headings: vec![openecraft_core::forms::RowDrawing { items: vec![text("{heading} {Device tag} {headin}")], step: None }],
         ..Default::default()
     };
     // The manufacturer is a column once a part names one; the German title means the same column.
@@ -75,6 +76,7 @@ fn columns_and_placeholders_a_report_does_not_have_are_reported() {
             "Scheme Own of the report Device list: the report has no column Nowhere",
             "Scheme Own of the report Device list: nothing fills in the placeholder {Device tag}",
             "Scheme Own of the report Device list: nothing fills in the placeholder {Terminal}",
+            "Scheme Own of the report Device list: nothing fills in the placeholder {headin}",
         ]
     );
     prj.forms.schemes.clear();

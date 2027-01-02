@@ -321,7 +321,7 @@ fn rename_in_items(prj: &mut Project, names: NewKey) {
     let forms = prj.forms.reports.values_mut().chain(prj.forms.schemes.iter_mut().map(|s| &mut s.form));
     let held = libraries.values_mut().flat_map(|l| l.report_form.values_mut().chain(l.report_scheme.iter_mut().map(|s| &mut s.form)));
     for layout in forms.chain(held).filter_map(|f| f.layout.as_mut()) {
-        layout.header.iter_mut().chain(&mut layout.row).for_each(drawn);
+        layout.drawings_mut().flatten().for_each(drawn);
     }
     let frames = prj.forms.frames.iter_mut().chain(libraries.values_mut().flat_map(|l| l.plot_frame.iter_mut()));
     for prim in frames.flat_map(|f| f.artwork.iter_mut()) {

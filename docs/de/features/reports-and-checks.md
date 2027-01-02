@@ -107,6 +107,11 @@ braucht.
 Kabel, das stückweise gezählt wird, behält seine Menge von einem Stück, wenn keine Länge
 angegeben ist.
 
+Auch eine einzelne Leitung ist Material, wenn ein Verbindungsdefinitionspunkt ihren Artikel nennt: Meterware
+zählt mit der am Punkt gesetzten Länge, sonst mit der im Schaltschrank-Layout verlegten Länge, sonst als `?`; jeder andere
+Artikel einmal je Verbindung. Adern eines Kabels, die Leitungen eines Kabelbaums, dessen eigener Artikel gezählt wird, und die Brücken einer Leiste
+werden nicht noch einmal gezählt.
+
 Kabelartikel können in ihren technischen Daten `Outer diameter: 6.3 mm` angeben. Das
 Auswählen
 des Artikels übernimmt dieses Maß für die Verlegung; ein Artikel ohne gültiges Maß
@@ -436,6 +441,15 @@ von Ende zu Ende (Potenzial, Verbindungsnummer, Reserveadern gestrichelt); der
 Steckerplan als
 Gehäuse mit Buchsen- und Stifthälfte je Pin; die SPS-Zuordnung als Modul je Karte,
 bei dem die Eingänge von links hereinkommen und die Ausgänge nach rechts hinausgehen.
+**Überschriften und Summen gezeichneter Formulare**: Mit *Überschriften* im Berichtsformular
+bekommt ein gezeichnetes Formular eine Zeichnung für die Überschriften jeder Ebene und eine
+für die Summen (*Überschrift 1*, *Summen 1* … neben Seitengrafik und Zeilenzeichnung; der
+erste Klick legt eine zum Anfangen an), jede mit eigenem Abstand zur Zeile danach.
+`{heading}` ist der Text der Überschrift oder der Summen, und die Spalten stehen für die
+erste Zeile unter einer Überschrift oder für die Summen. Die erste Summenzeichnung ist auch
+die der Gesamtsumme und des Übertrags. Eine Seite nimmt so viele Zeilen auf, wie mit den
+Überschriften und Summen Platz haben. Ohne diese Zeichnungen zeichnet das Formular nur die
+Zeilen.
 **Gezeichnete Formulare**: Jeder Bericht (auch die von Plugins) lässt sich mit einem
 eigenen Formular zeichnen –
 Grafik, die einmal je Seite gezeichnet wird, und eine Zeilenzeichnung, die für jede Zeile

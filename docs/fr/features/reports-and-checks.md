@@ -105,6 +105,11 @@ qui a besoin d'une longueur.
 Un câble compté à la pièce garde sa quantité d'une pièce quand aucune longueur n'est
 fournie.
 
+Un fil simple est aussi du matériel quand un point de définition de liaison nomme son article : un article vendu au
+mètre compte avec la longueur fixée au point, sinon avec la longueur posée dans l'implantation d'armoire, sinon comme `?` ;
+tout autre article compte une fois par liaison. Les conducteurs d'un câble, les fils d'un faisceau dont l'article propre est compté et les
+pontages d'un bornier ne sont pas comptés une seconde fois.
+
 Les articles de câble peuvent fournir `Outer diameter: 6.3 mm` dans leurs données
 techniques. Sélectionner l'article applique cette dimension au cheminement ; un article
 sans dimension valide revient à l'estimation d'après ses conducteurs et sa section.
@@ -423,6 +428,14 @@ l'autre (potentiel, numéro de fil, conducteurs de réserve en pointillé) ; le 
 connecteurs comme un boîtier avec une moitié douille et une moitié broche par broche ;
 l'affectation API comme un module par carte avec les entrées arrivant par la gauche et
 les sorties partant vers la droite.
+**Titres et sommes des formulaires dessinés** : avec *Titres* dans le formulaire de rapport,
+un formulaire dessiné prend un dessin pour les titres de chaque niveau et un pour les sommes
+(*Titre 1*, *Sommes 1* … à côté des graphiques de page et du dessin de ligne ; le premier
+clic en ajoute un pour commencer), chacun avec sa propre distance à la ligne suivante.
+`{heading}` est le texte du titre ou des sommes, et les colonnes représentent la première
+ligne sous un titre ou les sommes. Le premier dessin de sommes est aussi celui du total et
+des sommes reportées. Une page prend autant de lignes qu'il y a de place avec les titres et
+les sommes. Sans ces dessins, le formulaire ne dessine que les lignes.
 **Formulaires dessinés** : tout rapport (aussi ceux des plugins) peut être dessiné avec
 un formulaire personnel – des graphiques dessinés une fois par page et un dessin de ligne
 répété pour chaque ligne, vers le bas pour les listes ou latéralement (par exemple une

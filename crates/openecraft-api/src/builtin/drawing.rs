@@ -1282,6 +1282,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             WIRE_PART,
             WIRE_LENGTH,
             CORE_PAIR,
+            WIRE_GROUP,
             NUMBER_ONLY,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
@@ -1305,6 +1306,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             WIRE_PART,
             WIRE_LENGTH,
             CORE_PAIR,
+            WIRE_GROUP,
             NUMBER_ONLY,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
@@ -1324,6 +1326,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             WIRE_PART,
             WIRE_LENGTH,
             CORE_PAIR,
+            WIRE_GROUP,
             NUMBER_ONLY,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
@@ -1344,6 +1347,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             WIRE_PART,
             WIRE_LENGTH,
             CORE_PAIR,
+            WIRE_GROUP,
             NUMBER_ONLY,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
@@ -1361,6 +1365,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             WIRE_TYPE,
             WIRE_PART,
             WIRE_LENGTH,
+            WIRE_GROUP,
             LINE_LAYER,
             CORE_PAIR,
             optional("description", Kind::Str, tr_const!("Description")),
@@ -1380,6 +1385,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             WIRE_TYPE,
             WIRE_PART,
             WIRE_LENGTH,
+            WIRE_GROUP,
             LINE_LAYER,
             CORE_PAIR,
             optional("description", Kind::Str, tr_const!("Description")),
@@ -1546,6 +1552,7 @@ const NUMBER_ONLY: Param = optional("number_only", Kind::Bool, tr_const!("The po
 const WIRE_TYPE: Param = optional("wire_type", Kind::Str, tr_const!("Wire type, e.g. H07V-K"));
 const WIRE_PART: Param = optional("part", Kind::Str, tr_const!("Part number of the wire"));
 const WIRE_LENGTH: Param = optional("length", Kind::Num, tr_const!("Length of the connection in metres (0: not set)"));
+const WIRE_GROUP: Param = optional("group", Kind::Str, tr_const!("Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value"));
 /// The value of the parameter `class` when given: a connection class of the project or empty.
 fn class_arg(prj: &Project, a: &Args) -> Result<Option<String>, String> {
     let Some(v) = a.str("class").map(str::trim) else { return Ok(None) };
@@ -2177,9 +2184,12 @@ fn create_unplaced_function(prj: &mut Project, a: &Args) -> Result<Value, String
 
 fn delete_unplaced_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = a.int("id").unwrap_or_default() as u64;
-    let gone = prj.take_unplaced(id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No unplaced function with id {}", id)))?;
-    prj.property_rows.remove_where(|o| o == id);
-    Ok(json!({ "deleted": id, "tag": gone.tag }))
+    let Some(tag) = prj.unplaced_functions().find(|s| s.id == id).map(|s| s.tag.clone()) else {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No unplaced function with id {}", id)));
+    };
+    // A strip placed whole in the panel layout takes the length without the terminal.
+    panel::refitting(prj, &tag, |prj| placement_ops::delete_unplaced(prj, id))?;
+    Ok(json!({ "deleted": id, "tag": tag }))
 }
 
 fn link_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -4242,7 +4252,7 @@ fn copy_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }
     let d = p(a.num("dx").unwrap_or_default(), a.num("dy").unwrap_or_default());
     let to = a.str("to_page").map(str::trim).filter(|t| !t.is_empty()).map(|t| editable(prj, t)).transpose()?.unwrap_or(i);
-    let tags = a.str("tags").and_then(ops::PasteTags::from_key).unwrap_or(prj.device_tags.paste);
+    let tags = a.str("tags").and_then(ops::PasteTags::from_key).map_or_else(|| prj.device_tags.paste_rule(), Into::into);
     let before = prj.clone();
     let ids = arrange::copy_to(prj, i, &sel, to, count as usize, d, tags);
     if !inside_page(prj, to) {
@@ -4453,11 +4463,11 @@ fn point_change(prj: &Project, a: &Args) -> Result<conndef::Change, String> {
 
 /// Refuses values beside the number in `a` for a point that gives the number only.
 fn refuse_values(number_only: bool, a: &Args) -> Result<(), String> {
-    let given = ["color", "cross_section", "class", "wire_type", "part", "line_layer", "pair", "description"].iter().any(|n| a.str(n).is_some_and(|v| !v.trim().is_empty())) || num(a, "length").is_some_and(|l| l > 0.0);
+    let given = ["color", "cross_section", "class", "wire_type", "part", "line_layer", "pair", "description", "group"].iter().any(|n| a.str(n).is_some_and(|v| !v.trim().is_empty())) || num(a, "length").is_some_and(|l| l > 0.0);
     if number_only && given { Err(tr("A connection definition point for the wire number only takes no other values").to_string()) } else { Ok(()) }
 }
 
-/// The wire type, the part and the length `a` gives, checked.
+/// The wire type, the part, the length and the grouping `a` gives, checked.
 fn wire_change(a: &Args) -> Result<conndef::Change, String> {
     let length = num(a, "length").map(|l| l as f32);
     if length.is_some_and(|l| !(0.0..=conndef::MAX_LENGTH).contains(&l)) {
@@ -4469,7 +4479,7 @@ fn wire_change(a: &Args) -> Result<conndef::Change, String> {
     if text("pair").is_some_and(|p| p == openecraft_core::model::line::NO_PAIR || p.contains(char::is_whitespace)) {
         return Err(tr("A pair index is one word, e.g. 2").to_string());
     }
-    Ok(conndef::Change { pair: text("pair"), number_only, wire_type: text("wire_type"), part: text("part"), length, ..Default::default() })
+    Ok(conndef::Change { pair: text("pair"), number_only, wire_type: text("wire_type"), part: text("part"), length, group: text("group"), ..Default::default() })
 }
 
 fn refuse_locked(prj: &Project, pages: impl Iterator<Item = usize>) -> Result<(), String> {

@@ -94,6 +94,8 @@ impl App {
             Cmd::Delete if self.active_doc == Pane::LightingView => self.lighting.can_delete(),
             // The section is one of the page, not of the panel layout.
             Cmd::CutSection => has_sel && self.active_doc != Pane::LayoutView,
+            // The page shows no copy at the pointer in text mode.
+            Cmd::Duplicate => has_sel && !self.editor.text_mode && self.active_doc != Pane::LayoutView,
             Cmd::Cut | Cmd::Copy | Cmd::Delete | Cmd::Mirror | Cmd::BringToFront | Cmd::BringForward | Cmd::SendBackward | Cmd::SendToBack | Cmd::MoveBy | Cmd::MultipleCopy | Cmd::SaveSelectionAsMacro | Cmd::AutoConnectSelection => has_sel,
             Cmd::Paste | Cmd::PasteNewTags | Cmd::PasteKeepTags | Cmd::PasteNumberLater => self.editor.clip.as_ref().is_some_and(|clip| self.page_editable() || clip.only_graphics()),
             Cmd::CopyToProject => self.active_doc != Pane::LayoutView && !self.copy_targets().is_empty() && self.copy_source_ok(),
@@ -974,17 +976,21 @@ impl App {
                     let text = self.editor.clip_text.clone();
                     let at = self.editor.paste_at(&self.session.prj, page, &clip, &text);
                     let tags = match cmd {
-                        Cmd::PasteNewTags => ops::PasteTags::New,
-                        Cmd::PasteKeepTags => ops::PasteTags::Keep,
-                        Cmd::PasteNumberLater => ops::PasteTags::Later,
-                        _ => self.session.prj.device_tags.paste,
+                        Cmd::PasteNewTags => ops::PasteTags::New.into(),
+                        Cmd::PasteKeepTags => ops::PasteTags::Keep.into(),
+                        Cmd::PasteNumberLater => ops::PasteTags::Later.into(),
+                        _ => self.session.prj.device_tags.paste_rule(),
                     };
-                    self.editor.selection = self.paste_items(page, &clip, at, tags);
-                    self.editor.set_tool(Tool::Select);
-                    let n = self.editor.selection.len();
-                    self.notify(ctx, super::counted(n, tr("1 object pasted"), tr_fmt!("{} objects pasted", n)));
+                    if cmd == Cmd::Paste && ops::asks_for_tags(&self.session.prj, &clip) {
+                        let what = super::numbering_ui::Asked::Clip { clip: Box::new(clip), at };
+                        let question = super::numbering_ui::PasteQuestion::new(&self.session.prj, page, what);
+                        self.ask_paste(question);
+                        return;
+                    }
+                    self.paste_clip(ctx, page, &clip, at, tags);
                 }
             }
+            Cmd::Duplicate => self.hang_duplicate(),
             Cmd::MultipleCopy => self.arrange_ui.show_copy = true,
             Cmd::AddPluginSymbols => match super::plugins_ui::add_plugin_symbols(&mut self.session, &self.plugins) {
                 Ok(n) => self.notify(ctx, super::counted(n, tr("1 symbol of the plugins added to the project library"), tr_fmt!("{} symbols of the plugins added to the project library", n))),
@@ -1769,8 +1775,16 @@ impl App {
         self.editor.selection.clear();
     }
 
+    /// Pastes `clip`, selects what came and says how much it was.
+    pub(super) fn paste_clip(&mut self, ctx: &egui::Context, page: usize, clip: &ops::Clip, at: openecraft_core::geom::P, tags: ops::PasteRule) {
+        self.editor.selection = self.paste_items(page, clip, at, tags);
+        self.editor.set_tool(Tool::Select);
+        let n = self.editor.selection.len();
+        self.notify(ctx, super::counted(n, tr("1 object pasted"), tr_fmt!("{} objects pasted", n)));
+    }
+
     /// Pastes `clip` into page `page` as one undo step of typed ops; the ids of the new items.
-    fn paste_items(&mut self, page: usize, clip: &ops::Clip, at: openecraft_core::geom::P, tags: ops::PasteTags) -> std::collections::BTreeSet<u64> {
+    fn paste_items(&mut self, page: usize, clip: &ops::Clip, at: openecraft_core::geom::P, tags: ops::PasteRule) -> std::collections::BTreeSet<u64> {
         let Some((ids, ops)) = ops::paste_ops_as(&self.session.prj, page, clip, at, tags) else { return Default::default() };
         // A protected page refuses the paste (shown once): nothing new to select then.
         if let Err(e) = self.session.edit_ops(openecraft_core::engine::Origin::Editor, "paste", ops) {

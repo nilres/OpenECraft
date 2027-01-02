@@ -1407,7 +1407,7 @@ von dort gelesen, und die Längen ihrer Kabel sind die der 3D-Verlegung.
   stehenden Schaltschränke und Verteiler (ihre Grundfläche als Verteilersymbol, mit
   Namen), die Betriebsmittel
   mit ihren zur Wand gedrehten Symbolen und ihren Kennzeichen, die Verbindungen der
-  Stromkreise und eine Legende der Stromkreise in ihren Farben; ein Symbol und eine
+  Stromkreise entlang ihrer 3D-Wege und eine Legende der Stromkreise in ihren Farben; ein Symbol und eine
   Zeile der Legende verweisen im PDF-Export auf die Installationsseite des
   Stromkreises. Die Seite hat die Spalten- und Zeilenleisten des Rahmens. Ihr Maßstab
   (1 : 50, 1 : 100 …) bleibt, oder *Auf die Seite einpassen* wählt den größten, der

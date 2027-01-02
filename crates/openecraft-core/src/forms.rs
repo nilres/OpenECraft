@@ -6,6 +6,7 @@
 
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::geom::{p, P};
+use crate::model::report_blocks::{RowKind, RowMark};
 use crate::model::standards::scheme_key;
 use crate::model::{PageKind, Project, ReportId};
 use crate::params::Text;
@@ -20,7 +21,7 @@ use std::collections::BTreeMap;
 pub use crate::graphics::{fitted_image, picture, picture_id};
 pub use crate::model::forms::PLACEHOLDERS;
 pub use crate::model::forms::{
-    Aggregate, FilterOp, Form, FormItem, FormLayout, Forms, LevelKey, Picture, ReportColumn, ReportDef, ReportForm, ReportRoot, ReportScheme, ReportSort, RowFilter, Show, SortKey, Stamp, ViewDef, ViewInput,
+    Aggregate, FilterOp, Form, FormItem, FormLayout, Forms, LevelKey, Picture, ReportColumn, ReportDef, ReportForm, ReportRoot, ReportScheme, ReportSort, RowDrawing, RowFilter, Show, SortKey, Stamp, ViewDef, ViewInput,
     ViewLevel,
 };
 
@@ -753,7 +754,7 @@ pub fn page_pictures(prj: &Project, page_i: usize) -> Vec<Picture> {
     if let PageKind::Report(kind) = page.kind {
         let scheme = page.report.as_ref().map(|r| r.scheme.as_str()).unwrap_or("");
         if let Some(l) = report_form(prj, kind, scheme).and_then(|f| f.layout.as_ref()) {
-            items.extend(l.header.iter().chain(&l.row).cloned());
+            items.extend(l.items().cloned());
         }
     }
     let from_items = items.iter().filter_map(|it| match it {
@@ -851,7 +852,7 @@ pub fn fill_row(text: &str, keys: &[String], headers: &[String], row: &[String])
             return out;
         };
         let name = after[1..end].trim();
-        let col = keys.iter().position(|k| k == name).or_else(|| headers.iter().position(|h| h == name));
+        let col = keys.iter().position(|k| k == name).or_else(|| headers.iter().position(|h| h == name)).or_else(|| keys.iter().position(|k| crate::table::other_unit(k).is_some_and(|o| header_matches(&Text::Borrowed(o), name))));
         match col {
             Some(i) => out.push_str(&row.get(i).map(|c| c.replace('{', "{{").replace('}', "}}")).unwrap_or_default()),
             None => out.push_str(&after[..=end]),
@@ -871,12 +872,25 @@ pub fn draw_layout(d: &mut dyn Draw, layout: &FormLayout, t: &crate::model::repo
     let first = |text: &str| prj.languages.first(&|_| page_value(text));
     draw_items(d, &in_languages(&layout.header, prj, &page_value), o, 1.0, &Context { logo, page_type, value: &first });
     let bounds = items_bounds(&layout.row);
-    for (ri, row) in t.rows.iter().enumerate() {
-        let at = o + layout.first_row + layout.step * ri as f32;
-        draw_items(d, &layout.row, at, 1.0, &Context { logo, page_type, value: &|text| prj.languages.one_line(&|_| page_value(&fill_row(text, &t.keys, &t.headers, row))) });
-        if let (Some(Some((page, _))), Some((a, b))) = (t.targets.get(ri), bounds) {
+    let mut at = o + layout.first_row;
+    // The total row and the carried sums come after the rows of the page.
+    let total = (!t.totals.is_empty()).then_some((&t.totals, RowMark { kind: RowKind::Sum, level: 0 }));
+    let rows = t.rows.iter().enumerate().map(|(ri, row)| (row, t.marks.get(ri).copied().unwrap_or_default()));
+    for (ri, (row, mark)) in rows.chain(total).enumerate() {
+        let own = match mark.kind {
+            RowKind::Row => None,
+            kind => layout.drawing(kind == RowKind::Sum, mark.level),
+        };
+        // The text of a heading or of sums stands after the cells of the columns.
+        let fill_row = |text: &str| match (own, row.get(t.keys.len())) {
+            (Some(_), Some(heading)) => fill_row(&text.replace("{heading}", &heading.replace('{', "{{").replace('}', "}}")), &t.keys, &t.headers, row),
+            _ => fill_row(text, &t.keys, &t.headers, row),
+        };
+        draw_items(d, own.map_or(&layout.row, |r| &r.items), at, 1.0, &Context { logo, page_type, value: &|text| prj.languages.one_line(&|_| page_value(&fill_row(text))) });
+        if let (Some(Some((page, _))), Some((a, b)), None) = (t.targets.get(ri), bounds, own) {
             d.link(at + a, at + b, *page);
         }
+        at = at + own.and_then(|r| r.step).unwrap_or(layout.step);
     }
 }
 
@@ -933,7 +947,20 @@ pub fn starting_layout(keys: &[&str], titles: &[&str], widths: &[f32], width: f3
     }
     row.push(FormItem::line(p(0.0, 0.0), p(0.0, row_h), 0.3));
     row.push(FormItem::line(p(width, 0.0), p(width, row_h), 0.3));
-    FormLayout { header, row, first_row: p(0.0, top + row_h), step: p(0.0, row_h) }
+    FormLayout { header, row, first_row: p(0.0, top + row_h), step: p(0.0, row_h), ..Default::default() }
+}
+
+/// A drawing to start from for a heading of `level` or for sums of a form `width` mm wide whose rows are `row_h` high: its
+/// text on a band across the table, in sums the columns `sums` at their places `x` too.
+pub fn starting_row(level: usize, width: f32, row_h: f32, sums: &[(f32, &str)]) -> RowDrawing {
+    let mut items = vec![FormItem::rect(p(0.0, 0.0), p(width, row_h), 0.25, false)];
+    let mut text = FormItem::text(p(1.2 + 3.0 * level as f32, row_h / 2.0), "{heading}", 2.4, Anchor::Left);
+    if let FormItem::Text { bold, .. } = &mut text {
+        *bold = true;
+    }
+    items.push(text);
+    items.extend(sums.iter().map(|(x, key)| FormItem::text(p(x + 1.2, row_h / 2.0), &format!("{{{key}}}"), 2.2, Anchor::Left)));
+    RowDrawing { items, step: None }
 }
 
 /// The part data the bill of materials can show besides its own columns, when a form names
