@@ -891,10 +891,18 @@ fn list_exports(plugins: &Plugins, _: Option<&mut Project>, _: &Args, _: &mut dy
 }
 
 /// `name=value` pairs separated by commas; a part without `=` continues the value
-/// before it, so page lists keep their commas (`pages=1-3, 5`).
+/// before it, so page lists keep their commas (`pages=1-3, 5`). Refuses a `password` it would
+/// change: nobody could open the file with the one typed.
 pub fn split_options(text: &str) -> Result<Vec<(String, String)>, String> {
     let mut out: Vec<(String, String)> = Vec::new();
-    for part in text.split(',').filter(|p| !p.trim().is_empty()) {
+    let shortened = || tr("A password in the options cannot begin or end with a space or have a comma at its end or two in a row").to_string();
+    for part in text.split(',') {
+        if part.trim().is_empty() {
+            if out.last().is_some_and(|(k, v)| k == "password" && !v.is_empty()) {
+                return Err(shortened());
+            }
+            continue;
+        }
         let pair = part.split_once('=').filter(|(k, _)| !k.trim().is_empty() && !k.trim().contains(char::is_whitespace));
         match (pair, out.last_mut()) {
             (Some((k, v)), _) => out.push((k.trim().to_string(), v.to_string())),
@@ -904,6 +912,9 @@ pub fn split_options(text: &str) -> Result<Vec<(String, String)>, String> {
             }
             (None, None) => return Err(tr_fmt!("Option {} needs the form name=value", part.trim())),
         }
+    }
+    if out.iter().any(|(k, v)| k == "password" && v.trim() != v) {
+        return Err(shortened());
     }
     Ok(out.into_iter().map(|(k, v)| (k, v.trim().to_string())).collect())
 }
