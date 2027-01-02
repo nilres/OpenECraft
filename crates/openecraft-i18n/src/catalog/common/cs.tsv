@@ -246,6 +246,7 @@ Documentation	Dokumentace
 Documents	Dokumenty
 Done	Hotovo
 Door	Dveře
+Door (inside)	Dveře (vnitřní strana)
 Door cutout	Výřez ve dveřích
 Download	Stáhnout
 Download the report as an Excel workbook	Stáhnout protokol jako sešit Excel
@@ -329,6 +330,7 @@ Function definitions	Definice funkcí
 Function template	Šablona funkce
 Function test	Zkouška funkce
 Function text	Text funkce
+Function texts	Texty funkcí
 Functional safety	Funkční bezpečnost
 Functions	Funkce
 Fuse	Pojistka

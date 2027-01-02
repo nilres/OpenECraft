@@ -1019,6 +1019,12 @@ dictionnaire et *Ne pas traduire*) ; `OEC-%0` représente chaque numéro d'une s
 de la liste reste inchangé dans chaque langue, même si le dictionnaire en a une traduction,
 n'est pas signalé comme manquant et n'est pas envoyé à une traduction automatique.
 
+*Ce qui est traduit*, dans la même fenêtre, active et désactive des genres de textes entiers,
+comme les textes de fonction, les textes libres ou une propriété traduite, et les textes sur les
+pages d'un type, comme les pages graphiques. Ce qui n'est pas coché reste dans la langue source
+sur les pages et dans la sortie de chaque langue, et n'est pas signalé comme manquant. Ses
+traductions restent dans le dictionnaire.
+
 Une partie du projet se traduit par ses pages (ou une section de travail) dans la même fenêtre :
 *Aperçu de la traduction* cherche les textes ouverts dans le dictionnaire système, demande le
 reste au traducteur d'un plugin et montre le résultat ; *Appliquer* le reprend en une étape

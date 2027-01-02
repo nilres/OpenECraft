@@ -246,6 +246,7 @@ Documentation	Documentação
 Documents	Documentos
 Done	Concluído
 Door	Porta
+Door (inside)	Porta (lado interno)
 Door cutout	Recorte da porta
 Download	Baixar
 Download the report as an Excel workbook	Baixar o relatório como pasta de trabalho do Excel
@@ -329,6 +330,7 @@ Function definitions	Definições de função
 Function template	Modelo de função
 Function test	Teste de funcionamento
 Function text	Texto de função
+Function texts	Textos de função
 Functional safety	Segurança funcional
 Functions	Funções
 Fuse	Fusível

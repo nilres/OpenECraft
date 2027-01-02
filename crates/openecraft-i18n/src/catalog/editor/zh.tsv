@@ -984,7 +984,6 @@ Does not offer this release of OpenECraft again; a newer one is offered as befor
 Done ones too	包括已完成的
 Done.	完成。
 Door (front)	柜门（正面）
-Door (inside)	柜门（内侧）
 Door NC data (DWG)	柜门 NC 数据 (DWG)
 Door NC data (DXF)	柜门 NC 数据 (DXF)
 Door clearance	柜门间隙
@@ -1315,7 +1314,6 @@ Full screen	全屏
 Fullest stretch	最满段
 Function properties	功能属性
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	此列中没有自身功能文本的功能所使用的功能文本（设备列表、端子图、插头图和 PLC 图）
-Function texts	功能文本
 Function texts of the device…	设备的功能文本…
 Function texts of {}	{} 的功能文本
 Function {}	功能 {}

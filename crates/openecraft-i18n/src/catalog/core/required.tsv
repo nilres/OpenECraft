@@ -895,6 +895,14 @@ Description of the last revision	Beschreibung der letzten Revision	Description d
 Description of the page's document kind (structure management)	Beschreibung der Dokumentart der Seite (Strukturkennzeichenverwaltung)	Description du type de document de la page (gestion des identificateurs de structure)	Descripción del tipo de documento de la página (gestión de identificadores de estructura)
 Description of the page's function (structure management)	Beschreibung der Funktion der Seite (Strukturkennzeichenverwaltung)	Description de la fonction de la page (gestion de structure)	Descripción de la función de la página (gestión de estructura)
 Description of the page's location (structure management)	Beschreibung des Orts der Seite (Strukturkennzeichenverwaltung)	Description de l'emplacement de la page (gestion de structure)	Descripción de la ubicación de la página (gestión de estructura)
+Descriptions of PLC cards	Beschreibungen der SPS-Karten	Descriptions des cartes API	Descripciones de tarjetas PLC
+Descriptions of cables	Beschreibungen der Kabel	Descriptions des câbles	Descripciones de cables
+Descriptions of control loops	Beschreibungen der PLT-Stellen	Descriptions des boucles de régulation	Descripciones de lazos de control
+Descriptions of devices	Beschreibungen der Betriebsmittel	Descriptions des appareils	Descripciones de dispositivos
+Descriptions of harnesses	Beschreibungen der Kabelbäume	Descriptions des faisceaux	Descripciones de mazos de cables
+Descriptions of potentials	Beschreibungen der Potentiale	Descriptions des potentiels	Descripciones de potenciales
+Descriptions of revisions	Beschreibungen der Revisionen	Descriptions des révisions	Descripciones de revisiones
+Descriptions of structure identifiers	Beschreibungen der Strukturkennzeichen	Descriptions des identifiants de structure	Descripciones de identificadores de estructura
 Designer	Konstrukteur	Concepteur	Proyectista
 Desk	Schreibtisch	Bureau	Escritorio
 Determine symbolic addresses of PLC points by target tracking	Symbolische Adressen von SPS-Anschlusspunkten durch Zielverfolgung ermitteln	Déterminer les adresses symboliques des points de connexion API par suivi de cible	Determinar las direcciones simbólicas de los puntos de conexión PLC por seguimiento de destino
@@ -1244,6 +1252,7 @@ Free	Frei	Libre	Libre
 Free air (mm)	Freie Verlegung (mm)	Air libre (mm)	Aire libre (mm)
 Free outline	Freie Kontur	Contour libre	Contorno libre
 Free run	Freie Verlegung	Pose libre	Tendido libre
+Free texts	Freie Texte	Textes libres	Textos libres
 FreeCAD panel layout (macro, .FCStd)	FreeCAD-Schaltschrankaufbau (Makro, .FCStd)	Implantation d'armoire FreeCAD (macro, .FCStd)	Diseño de armario para FreeCAD (macro, .FCStd)
 Freestanding on posts	Freiflächenanlage auf Pfosten	Au sol sur pieux	Sobre suelo en postes
 Frequency (Hz)	Frequenz (Hz)	Fréquence (Hz)	Frecuencia (Hz)
@@ -1709,6 +1718,7 @@ Lighting report: a sheet per room with the map of its illuminance (SVG)	Beleucht
 Lighting {}	Beleuchtung {}	Éclairage {}	Iluminación {}
 Limit switch NC (NFPA)	Endschalter Öffner (NFPA)	Fin de course NF (NFPA)	Final de carrera NC (NFPA)
 Limit switch NO (NFPA)	Endschalter Schließer (NFPA)	Fin de course NO (NFPA)	Final de carrera NA (NFPA)
+Line connector	Leitungsverbinder	Raccord de fil	Conector de hilo
 Line ends of new dimensions	Linienenden neuer Bemaßungen	Extrémités de ligne des nouvelles cotations	Extremos de línea de las cotas nuevas
 Line left open at {} after its device moved	Linie offen bei {}, nachdem ihr Gerät verschoben wurde	Ligne laissée ouverte en {} après le déplacement de son appareil	Línea abierta en {} tras mover su aparato
 Line reactor	Netzdrossel	Inductance de ligne	Reactancia de red
@@ -1892,7 +1902,6 @@ Missing words for a translator (CSV)	Fehlende Wörter für einen Übersetzer (CS
 Missing words for a translator (Excel)	Fehlende Wörter für einen Übersetzer (Excel)	Mots manquants pour un traducteur (Excel)	Palabras que faltan para un traductor (Excel)
 Missing words with their translations (.csv, .xlsx)	Fehlende Wörter mit ihren Übersetzungen (.csv, .xlsx)	Mots manquants avec leurs traductions (.csv, .xlsx)	Palabras que faltan con sus traducciones (.csv, .xlsx)
 Mission time	Gebrauchsdauer	Durée de mission	Tiempo de misión
-Model view	Modellansicht	Vue du modèle	Vista del modelo
 Moisture	Feuchte	Humidité	Humedad
 Moment of inertia	Trägheitsmoment	Moment d'inertie	Momento de inercia
 Monitoring and protection	Überwachung und Schutz	Surveillance et protection	Supervisión y protección
@@ -1995,6 +2004,7 @@ Name of the user-defined data type	Name des benutzerdefinierten Datentyps	Nom du
 Name written as creator and editor	Als Ersteller und Bearbeiter geschriebener Name	Nom inscrit comme créateur et éditeur	Nombre escrito como creador y editor
 Names building level {}, which the files do not have	Nennt die Gebäudeebene {}, die die Dateien nicht haben	Nomme le niveau du bâtiment {}, que les fichiers n'ont pas	Nombra el nivel del edificio {}, que los archivos no tienen
 Names enclosure {}, which the files do not have	Nennt das Gehäuse {}, das die Dateien nicht haben	Nomme l'enveloppe {}, que les fichiers n'ont pas	Nombra la envolvente {}, que los archivos no tienen
+Names of wire colours	Namen der Aderfarben	Noms des couleurs de fil	Nombres de los colores de hilo
 Names panel item {}, which the files do not have	Nennt das Aufbauelement {}, das die Dateien nicht haben	Nomme l'élément d'implantation {}, que les fichiers n'ont pas	Nombra el elemento de montaje {}, que los archivos no tienen
 Names section {}, which the files do not have	Nennt den Abschnitt {}, den die Dateien nicht haben	Nomme la section {}, que les fichiers n'ont pas	Nombra la sección {}, que los archivos no tienen
 Names snapshot {}, which the files do not have	Nennt den Snapshot {}, den die Dateien nicht haben	Nomme l'instantané {}, que les fichiers n'ont pas	Nombra la instantánea {}, que los archivos no tienen
@@ -2420,6 +2430,7 @@ Pack to the left	Nach links zusammenschieben	Serrer vers la gauche	Juntar a la i
 Pack to the right	Nach rechts zusammenschieben	Serrer vers la droite	Juntar a la derecha
 Pack upwards	Nach oben zusammenschieben	Serrer vers le haut	Juntar hacia arriba
 Page by page	Seite für Seite	Page par page	Página por página
+Page descriptions	Seitenbeschreibungen	Descriptions des pages	Descripciones de páginas
 Page designation	Seitenkennzeichnung	Désignation de page	Designación de página
 Page designation (=A1+CAB1&EFS)	Seitenkennzeichnung (=A1+CAB1&EFS)	Désignation de page (=A1+CAB1&EFS)	Designación de página (=A1+CAB1&EFS)
 Page list	Seitenliste	Liste des pages	Lista de páginas
@@ -3254,6 +3265,9 @@ Spare terminal	Reserveklemme	Borne de réserve	Borne de reserva
 Special colour series	Sonderfarbreihe	Série de couleurs spéciale	Serie de colores especial
 Speed	Drehzahl	Vitesse	Velocidad
 Spiral	Wendeltreppe	Hélicoïdal	De caracol
+Splice	Spleiß	Épissure	Empalme
+Splice or line connector	Spleiß oder Leitungsverbinder	Épissure ou raccord de fil	Empalme o conector de hilo
+Splice, four connections	Spleiß, vier Anschlüsse	Épissure, quatre raccordements	Empalme, cuatro conexiones
 Spotlight	Strahler	Projecteur	Foco
 Square centimetre	Quadratzentimeter	Centimètre carré	Centímetro cuadrado
 Square metre	Quadratmeter	Mètre carré	Metro cuadrado
@@ -3338,6 +3352,8 @@ Supplementary field of the page's document kind (structure management)	Zusatzfel
 Supplementary field of the page's function (structure management)	Zusatzfeld der Funktion der Seite (Strukturkennzeichenverwaltung)	Champ supplémentaire de la fonction de la page (gestion de structure)	Campo adicional de la función de la página (gestión de estructura)
 Supplementary field of the page's location (structure management)	Zusatzfeld des Orts der Seite (Strukturkennzeichenverwaltung)	Champ supplémentaire de l'emplacement de la page (gestion de structure)	Campo adicional de la ubicación de la página (gestión de estructura)
 Supplementary fields	Zusatzfelder	Champs supplémentaires	Campos adicionales
+Supplementary texts of structure identifiers	Zusatztexte der Strukturkennzeichen	Textes complémentaires des identifiants de structure	Textos complementarios de identificadores de estructura
+Suppliers	Lieferanten	Fournisseurs	Proveedores
 Supply and metering	Einspeisung und Messung	Alimentation et comptage	Alimentación y medida
 Supply network	Netzform	Schéma de liaison à la terre	Esquema de conexión a tierra
 Supply voltage	Versorgungsspannung	Tension d'alimentation	Tensión de alimentación
