@@ -257,8 +257,8 @@ Add New	Neu hinzufügen	Ajouter	Añadir nuevo
 Add a command	Befehl hinzufügen	Ajouter une commande	Añadir un comando
 Add a fixing here	Befestigung hier hinzufügen	Ajouter une fixation ici	Añadir una fijación aquí
 Add a level	Ebene hinzufügen	Ajouter un niveau	Añadir un nivel
-Add a rule	Regel hinzufügen	Ajouter une règle	Añadir una regla
 Add a protection	Schutz hinzufügen	Ajouter une protection	Añadir una protección
+Add a rule	Regel hinzufügen	Ajouter une règle	Añadir una regla
 Add a spare terminal	Reserveklemme hinzufügen	Ajouter une borne de réserve	Añadir un borne de reserva
 Add a standard	Norm hinzufügen	Ajouter une norme	Añadir una norma
 Add a target language to translate the project texts.	Fügen Sie eine Zielsprache hinzu, um die Projekttexte zu übersetzen.	Ajoutez une langue cible pour traduire les textes du projet.	Añada un idioma de destino para traducir los textos del proyecto.
@@ -669,8 +669,8 @@ Bus system	Bussystem	Système de bus	Sistema de bus
 Bus systems	Bussysteme	Systèmes de bus	Sistemas de bus
 Bus topology	Bustopologie	Topologie de bus	Topología de bus
 Busbar systems in the duct and rail totals	Sammelschienensysteme in den Summen der Kanäle und Schienen	Systèmes de barres dans les totaux des goulottes et rails	Sistemas de pletinas en los totales de canaletas y carriles
-By enclosure	Je Gehäuse	Par armoire	Por armario
 By description	Nach Beschreibung	Par description	Por descripción
+By enclosure	Je Gehäuse	Par armoire	Por armario
 By identifier	Nach Kennzeichen	Par identificateur	Por identificador
 By macro	Nach Makro	Par macro	Por macro
 By page	Nach Seite	Par page	Por página
@@ -5125,8 +5125,8 @@ The device tag, the designation, the function text, the connection point designa
 The device tags of the view selected, else of all views of the page	Die Betriebsmittelkennzeichen der gewählten Ansicht, sonst aller Ansichten der Seite	Les repères d'appareil de la vue sélectionnée, sinon de toutes les vues de la page	Los identificadores de la vista seleccionada o, si no hay, de todas las vistas de la página
 The device this function belongs to. Another tag moves the function to that device (Enter applies, Esc restores); Rename device below renames the whole device.	Das Betriebsmittel, zu dem diese Funktion gehört. Ein anderes BMK verschiebt die Funktion zu diesem Betriebsmittel (Enter übernimmt, Esc stellt wieder her); Betriebsmittel umbenennen weiter unten benennt das ganze Betriebsmittel um.	L'appareil auquel appartient cette fonction. Un autre repère déplace la fonction vers cet appareil (Entrée applique, Échap rétablit) ; Renommer l'appareil plus bas renomme l'appareil entier.	El dispositivo al que pertenece esta función. Otra identificación mueve la función a ese dispositivo (Intro aplica, Esc restablece); Renombrar dispositivo más abajo renombra el dispositivo completo.
 The devices do not fit onto the rail	Die Geräte passen nicht auf die Schiene	Les appareils ne tiennent pas sur le rail	Los aparatos no caben en el carril
-The devices of an enclosure one after the other, so that few wires leave it	Die Betriebsmittel eines Gehäuses nacheinander, damit wenige Leitungen es verlassen	Les appareils d'une armoire l'un après l'autre, pour que peu de fils en sortent	Los aparatos de un armario uno tras otro, para que salgan pocos hilos de él
 The devices of a page move along with its structure. An empty name takes the free name shown.	Die Betriebsmittel einer Seite gehen mit ihrer Struktur mit. Ein leerer Name nimmt den gezeigten freien Namen.	Les appareils d'une page suivent sa structure. Un nom vide prend le nom libre affiché.	Los equipos de una página siguen a su estructura. Un nombre vacío toma el nombre libre mostrado.
+The devices of an enclosure one after the other, so that few wires leave it	Die Betriebsmittel eines Gehäuses nacheinander, damit wenige Leitungen es verlassen	Les appareils d'une armoire l'un après l'autre, pour que peu de fils en sortent	Los aparatos de un armario uno tras otro, para que salgan pocos hilos de él
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Die Betriebsmittel der Simulation mit Zustand, Spannung und Strom sowie die Szenarien des Projekts	Les appareils de la simulation avec leur état, leur tension et leur courant, et les scénarios du projet	Los dispositivos de la simulación con su estado, tensión y corriente, y los escenarios del proyecto
 The dictionary is empty: collect the texts from the project.	Das Wörterbuch ist leer: Sammeln Sie die Texte aus dem Projekt.	Le dictionnaire est vide : collectez les textes du projet.	El diccionario está vacío: recopile los textos del proyecto.
 The differences changed meanwhile	Die Unterschiede wurden inzwischen geändert	Les différences ont changé entre-temps	Las diferencias cambiaron entretanto

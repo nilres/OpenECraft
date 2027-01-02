@@ -62,7 +62,7 @@ determinó lo determina de nuevo.
 **Reglas para el orden de cableado**: *Orden de cableado de las redes* en *Conexiones › Cruces de cables…* (`wiring_rules`) dice cómo se cablea una red sin
 destinos dibujados. Cuenta la primera regla para el tipo y el nombre de su potencial: *Uno tras otro* con los hilos más cortos, *Todos desde el primero* o
 *Como está dibujada*, que deja la red como está, por ejemplo un circuito de seguridad cuyo orden forma parte del diseño. *Primer aparato* nombra el aparato
-del que parte, como la barra de la tierra de protección `-XPE*`; *Por armario* mantiene juntos los aparatos de un armario, para que salgan pocos hilos de
+del que parte, como la barra de la tierra de protección `-XPE*` (con o sin su estructura); *Por armario* mantiene juntos los aparatos de un armario, para que salgan pocos hilos de
 él. *Según las reglas* en *Orden de cableado* las aplica a una red, `order_wiring` a todas. La comprobación *Orden de cableado de las redes* notifica una red
 cuyo orden no se puede determinar, por ejemplo porque un aparato no está colocado. Un orden una vez determinado se mantiene cuando se mueven aparatos, hasta
 que se determina de nuevo; en una página liberada no cambia.
