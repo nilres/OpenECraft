@@ -804,7 +804,7 @@ pub fn rail_mesh(prj: &Project, it: &PanelItem) -> Vec<(Tri, Option<[u8; 3]>)> {
     let r = (4.75f32).min((c1 - c0) / 2.0 - 0.2).max(1.0);
     let room = (it.d - t - 0.3).max(0.5);
     let c = (c0 + c1) / 2.0;
-    for a in crate::production::rail_fixings(it, &prj.parts) {
+    for a in crate::production::rail_fixings(it, prj) {
         match fastening {
             Fastening::Rivet => {
                 // The dome head with the broken mandrel in its middle.
@@ -1287,8 +1287,11 @@ pub fn device_preview(prj: &Project, e: &Enclosure, tag: &str, at: P, face: Face
         from_part: false,
     });
     let rail_mount = part_by_number(prj, &size.part).map(|p| p.effective_rail_mount()).unwrap_or_default();
+    // Placed again it keeps the drilling pattern chosen for it.
+    let was = prj.layout.find_device(tag).map(|(_, was)| was).filter(|was| !tag.is_empty() && was.part == size.part);
     let mut item = PanelItem {
         rail_mount,
+        pattern: was.map(|was| was.pattern.clone()).unwrap_or_default(),
         kind: ItemKind::Device,
         tag: tag.into(),
         part: size.part,
@@ -3011,7 +3014,7 @@ pub fn layout_material(prj: &Project) -> Vec<(String, f32, Vec<String>)> {
             .iter()
             .filter(|i| i.kind == ItemKind::Rail && i.face == Face::Plate && mounting_height(e,i).is_some_and(|h|h>0.01))
             .filter(|i| prj.layout.hardware || !(i.mounting_explicit || i.mounted_on != 0))
-            .map(|i| crate::production::item_holes(i, &prj.parts).len())
+            .map(|i| crate::production::item_holes(i, prj).len())
             .sum();
         if standoffs > 0 {
             add(&mut out, crate::parts::mechanics::RAIL_STANDOFF, standoffs as f32, e.name.clone());

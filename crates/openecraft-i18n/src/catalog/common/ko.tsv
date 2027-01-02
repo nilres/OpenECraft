@@ -1052,6 +1052,7 @@ Unknown command: {}	알 수 없는 명령: {}
 Unknown connector: {}	알 수 없는 커넥터: {}
 Unknown device: {}	알 수 없는 장치: {}
 Unknown enclosure system: {}	알 수 없는 외함 시스템: {}
+Unknown face {}	알 수 없는 면 {}
 Unknown face: {}	알 수 없는 면: {}
 Unknown field: {}	알 수 없는 필드: {}
 Unknown format: {}	알 수 없는 형식: {}
@@ -1179,6 +1180,7 @@ yes	예
 {} mm	{} mm
 {} must not be negative	{}은(는) 음수일 수 없습니다
 {} on page {}	페이지 {1}의 {0}
+{} pages	페이지 {}개
 {} parts	부품 {}개
 {} projects	프로젝트 {}개
 {} users	사용자 {}개

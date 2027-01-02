@@ -369,6 +369,10 @@ sin niveles). *Columnas* ordena y quita sus columnas, *Añadir propiedad* añade
 clic en un encabezado ordena. Otras columnas se guardan en una copia de la vista en el proyecto. Un doble clic en una
 celda cambia el valor allí mismo, un paso que deshacer revierte; con valores que no se pueden cambiar y páginas
 liberadas o bloqueadas abre las propiedades de la página. `run_view` da la misma lista en la línea de comandos.
+*Listar solo estas páginas* en el menú de una página o de un grupo del árbol abre la lista para las páginas seleccionadas
+(Ctrl+clic, Mayús+clic) o las del grupo; *Mostrar todas las páginas* encima trae de vuelta las demás. *Vista previa de
+estas páginas* allí mismo, o *Inicio › Navegadores › Vista previa de páginas*, muestra las páginas seleccionadas como
+imágenes pequeñas: un clic selecciona una página, un doble clic la abre, y las imágenes siguen los cambios de sus páginas.
 Cada panel de navegación puede mostrar otra vista de sus objetos: *Elegir vista* en el menú del panel (`⋯`) ofrece
 las vistas integradas, las de los plugins y las del proyecto, y *Copiar al proyecto* copia allí la mostrada en el
 proyecto, en un paso de deshacer, para cambiarla con `define_view`. La elección se guarda para el usuario, no en el
