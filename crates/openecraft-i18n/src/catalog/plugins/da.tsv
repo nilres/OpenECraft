@@ -338,6 +338,7 @@ Deletes symbols, wires, texts and shapes	Sletter symboler, ledninger, tekster og
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Sletter rapportblokkene på og under et strukturniveau med de sider, de har genereret; faste sider fra et andet projekt bliver
 Depth in mm	Dybde i mm
 Description of each device	Beskrivelse af hver enhed
+Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	Den første klemmes betegnelser, adskilt med kommaer, nederste etage først (1, 1a, 1b, 1PE): deres første nummer tælles op for hver ny klemme; en med PE er en jordklemme. Et interval til sidst siger hvor mange i stedet for count (1,1a,1b,1PE,2-4PE eller 1-6)
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Betegnelser med bogstaver: skip (de bliver; standard), keep (kun deres første nummer erstattes; dem, der følger efter hinanden med samme nummer, beholder et fælles) eller replace (nummeret træder i stedet)
 Device description id (empty: from the parts)	Id for enhedsbeskrivelse (tom: fra artiklerne)
 Device description id of the head (list_device_descriptions)	Id for hovedets enhedsbeskrivelse (list_device_descriptions)
@@ -443,6 +444,7 @@ End brackets and end plates from the tech data of the terminal parts	Endestop og
 End holes from the bar end as a multiple of the width	Endehuller fra skinneenden som et multiplum af bredden
 End: device tag and connection point, e.g. -S1:14	Slut: enhedsmærkning og tilslutningspunkt, f.eks. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Flugtvej: dens id, som calculate_emergency_lighting viser den
+Every designation is a terminal of its own instead of a level of one terminal	Hver betegnelse er en klemme for sig i stedet for en etage i én klemme
 Every macro box of the project	Alle makrobokse i projektet
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Bytter kilde og mål for en forbindelse i ét trin; afslutningerne og de øvrige data for hver ende bliver ved dens tilslutningspunkt
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Udskifter symbolet for en placering med et med samme antal tilslutningspunkter; data og ledninger bevares. update_symbol accepterer også et med et andet antal
@@ -532,6 +534,7 @@ Gap in mm between the devices on the rail or the items packed, or before the duc
 General always comes last: {}	General kommer altid sidst: {}
 Generates a report as table	Genererer en rapport som tabel
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Genererer et enstregsdiagram over diagrammets effektenheder, der endnu ikke har et, på en ny oversigtsside efter en side
+Generates terminals from a numbering pattern without placing them, on a new strip where there is none of this tag; each is placed later with place_unplaced_function or from the Strips / plugs navigator and stays the same terminal	Opretter klemmer efter et nummereringsmønster uden at placere dem, på en ny klemrække, hvis der ingen er med denne betegnelse; hver placeres senere med place_unplaced_function eller fra navigatoren for klemrækker og stik og forbliver den samme klemme
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	Genererer CNC-programmet for en flade til dens maskine (ISO G-kode, Heidenhain, stansekode eller CSV)
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Genererer det flerstregede diagram (effektsymboler, ledere, kontaktorspoler) for de enstregede symboler på en side på en ny side efter den
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Genererer siderne for rapportblokkene på og under et strukturniveau igen; de andre blokke og faste sider forbliver som de er
@@ -618,6 +621,7 @@ How far it hangs below the ceiling in mm (0: on the ceiling)	Hvor langt den hæn
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Hvor langt den er sænket fra vinduets overkant, 0 (oppe) til 1 (helt nede)
 How far right of the middle of the line the shield is drawn, in mm	Hvor langt til højre for linjens midte skærmen tegnes, i mm
 How many are placed (1 by default); those that find no room are left out	Hvor mange der placeres (standard 1); dem uden plads udelades
+How many terminals with these designations (1 without it)	Hvor mange klemmer med disse betegnelser (1 uden angivelse)
 Hyperlink (URL)	Hyperlink (URL)
 ID of the routing path	Føringsvejens ID
 IP address or bus address	IP-adresse eller busadresse
@@ -1152,6 +1156,7 @@ Only lines without a translation into this language	Kun linjer uden oversættels
 Only list the new tags, change nothing	Vis kun de nye betegnelser, ændr intet
 Only list what would be sent (default true); false sends it	Vis kun, hvad der ville blive sendt (standard true); false sender det
 Only list what would change	List kun, hvad der ville blive ændret
+Only lists the designations, nothing is changed	Viser kun betegnelserne, intet ændres
 Only lists what would change, nothing is changed	Viser kun, hvad der ville blive ændret, intet ændres
 Only macros that state another version than the box	Kun makroer, der angiver en anden version end boksen
 Only macros with another version	Kun makroer med en anden version

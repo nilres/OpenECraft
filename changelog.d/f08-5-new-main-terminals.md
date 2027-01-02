@@ -1,1 +1,1 @@
-- **New terminals as main terminals:** the project setting *New terminals are main terminals* (`project.new_main_terminals`, off by default) makes every terminal placed a main terminal. Terminals joined into a multi-level terminal form one area.
+- **New terminals as main terminals:** the project setting *New terminals are main terminals* (`project.new_main_terminals`, off by default) makes every terminal placed or generated a main terminal. Terminals joined into a multi-level terminal form one area.

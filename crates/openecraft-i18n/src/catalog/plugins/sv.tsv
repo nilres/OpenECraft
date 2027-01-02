@@ -338,6 +338,7 @@ Deletes symbols, wires, texts and shapes	Tar bort symboler, ledningar, texter oc
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Tar bort rapportblocken på och under en strukturnivå med sidorna de genererade; fasta sidor från ett annat projekt finns kvar
 Depth in mm	Djup i mm
 Description of each device	Beskrivning av varje apparat
+Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	Den första plintens beteckningar, åtskilda med kommatecken, nedersta våningen först (1, 1a, 1b, 1PE): deras första nummer räknas upp för varje ny plint; en med PE är en skyddsjordsplint. Ett intervall i slutet säger hur många i stället för count (1,1a,1b,1PE,2-4PE eller 1-6)
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Beteckningar med bokstäver: skip (de behålls; standard), keep (bara deras första nummer ersätts; de som följer på varandra med samma nummer får ett gemensamt) eller replace (numret tar deras plats)
 Device description id (empty: from the parts)	ID för enhetsbeskrivning (tomt: från artiklarna)
 Device description id of the head (list_device_descriptions)	ID för huvudenhetens enhetsbeskrivning (list_device_descriptions)
@@ -443,6 +444,7 @@ End brackets and end plates from the tech data of the terminal parts	Ändstöd o
 End holes from the bar end as a multiple of the width	Ändhål från skenänden som en multipel av bredden
 End: device tag and connection point, e.g. -S1:14	Slut: apparatbeteckning och anslutningspunkt, t.ex. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Utrymningsväg: dess id som calculate_emergency_lighting visar det
+Every designation is a terminal of its own instead of a level of one terminal	Varje beteckning är en egen plint i stället för en våning i en plint
 Every macro box of the project	Alla makrorutor i projektet
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Byter källa och mål för en förbindelse i ett steg; avslutningarna och övriga data för varje ände stannar vid dess anslutningspunkt
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Byter symbolen för en placering mot en med samma antal anslutningspunkter; data och ledningar behålls. update_symbol tar även en med ett annat antal
@@ -532,6 +534,7 @@ Gap in mm between the devices on the rail or the items packed, or before the duc
 General always comes last: {}	General kommer alltid sist: {}
 Generates a report as table	Genererar en rapport som tabell
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Genererar ett enlinjeschema för de kraftapparater i kretsschemat som ännu saknar ett, på en ny översiktssida efter en sida
+Generates terminals from a numbering pattern without placing them, on a new strip where there is none of this tag; each is placed later with place_unplaced_function or from the Strips / plugs navigator and stays the same terminal	Skapar plintar enligt ett numreringsmönster utan att placera dem, på en ny plintrad om ingen med denna beteckning finns; var och en placeras senare med place_unplaced_function eller från navigatorn för plintrader och kontakter och förblir samma plint
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	Genererar CNC-programmet för en yta för dess maskin (ISO G-kod, Heidenhain, stanskod eller CSV)
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Genererar flerlinjeschemat (kraftsymboler, ledare, kontaktorspolar) för enlinjesymbolerna på en sida, på en ny sida efter den
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Genererar sidorna för rapportblocken på och under en strukturnivå på nytt; de andra blocken och fasta sidor förblir som de är
@@ -618,6 +621,7 @@ How far it hangs below the ceiling in mm (0: on the ceiling)	Hur långt den hän
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Hur långt det är neddraget från fönstrets överkant, 0 (uppe) till 1 (helt nere)
 How far right of the middle of the line the shield is drawn, in mm	Hur långt till höger om linjens mitt skärmen ritas, i mm
 How many are placed (1 by default); those that find no room are left out	Hur många som placeras (standard 1); de som inte får plats utelämnas
+How many terminals with these designations (1 without it)	Hur många plintar med dessa beteckningar (1 om inget anges)
 Hyperlink (URL)	Hyperlänk (URL)
 ID of the routing path	Dragningsvägens ID
 IP address or bus address	IP-adress eller bussadress
@@ -1152,6 +1156,7 @@ Only lines without a translation into this language	Endast rader utan översätt
 Only list the new tags, change nothing	Lista endast de nya beteckningarna, ändra ingenting
 Only list what would be sent (default true); false sends it	Lista bara vad som skulle skickas (standard true); false skickar det
 Only list what would change	Lista bara vad som skulle ändras
+Only lists the designations, nothing is changed	Listar bara beteckningarna, inget ändras
 Only lists what would change, nothing is changed	Listar bara vad som skulle ändras, inget ändras
 Only macros that state another version than the box	Endast makron som anger en annan version än rutan
 Only macros with another version	Endast makron med en annan version

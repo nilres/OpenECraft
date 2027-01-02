@@ -1773,6 +1773,7 @@ impl App {
         self.device_merge = Default::default();
         self.function_texts = None;
         self.eng.optimize.take_if(|o| o.project.is_none_or(|n| n == self.current));
+        self.eng.generate.take_if(|o| o.project.is_none_or(|n| n == self.current));
         self.monitored_ui = Default::default();
         self.replace_symbol = None;
         self.forms_ui.forget_typed(self.current);
@@ -1820,6 +1821,7 @@ impl App {
         self.device_merge = Default::default();
         self.function_texts = None;
         self.eng.optimize.take_if(|o| o.project.is_none_or(|n| n == self.current));
+        self.eng.generate.take_if(|o| o.project.is_none_or(|n| n == self.current));
         self.monitored_ui = Default::default();
         self.replace_symbol = None;
         self.bulk_replace = Default::default();
