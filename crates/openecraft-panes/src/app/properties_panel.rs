@@ -1322,7 +1322,8 @@ impl PropertiesState<'_> {
                     for i in 0..def.pins.len() {
                         let pin = PinRef { page: pi, sym: si, pin: i };
                         ui.label(RichText::new(pin_designation(&self.session.prj, pin)).monospace());
-                        let net = self.session.analysis.netlist.pin_net.get(&(s.id, i)).map(|&n| potentials::name_at(&self.session.prj, &self.session.analysis.netlist, n));
+                        let nets = self.session.analysis.drawn(&self.session.prj);
+                        let net = nets.pin_net.get(&(s.id, i)).map(|&n| potentials::name_at(&self.session.prj, nets, n));
                         let unconnected = self.session.analysis.netlist.unconnected.iter().any(|&(_, id, p)| id == s.id && p == i);
                         if unconnected {
                             ui.label(RichText::new(tr("open")).color(crate::style::lock()));
@@ -1349,7 +1350,7 @@ impl PropertiesState<'_> {
     /// The wire `wi` of page `pi` with the id `id`: its potential, its fields and the harnesses of its connections.
     #[allow(clippy::too_many_lines)]
     pub fn wire_properties(&mut self, ui: &mut egui::Ui, pi: usize, wi: usize, id: u64, out: &mut Edits) {
-        let nl = &self.session.analysis.netlist;
+        let nl = self.session.analysis.drawn(&self.session.prj);
         if let Some(&n) = nl.wire_net.get(&id) {
             let net = &nl.nets[n];
             ui_kit::card(ui, |ui| {

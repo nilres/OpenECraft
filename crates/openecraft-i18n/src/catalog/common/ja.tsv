@@ -486,6 +486,7 @@ Mounting layout	取付図
 Mounting layout {}	取付図 {}
 Mounting plate	取付板
 Mounting rail	取付レール
+Multi-line	多線
 NC contact	b接点
 NO contact	a接点
 Name	名前
@@ -674,7 +675,7 @@ Part picture	部品画像
 Part {}	部品 {}
 Partition	仕切り板
 Parts	部品
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	部品 (CSV、JSON、BMEcat、EPLAN XML、EDZ、ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	部品 (CSV、JSON、BMEcat、EPLAN XML、EDZ、AASX、ZIP)
 Passed	合格
 Password	パスワード
 Phase sequence	相順
@@ -893,6 +894,7 @@ Signed in with Cloudflare Access	Cloudflare Access でサインインしまし�
 Signed out	サインアウトしました
 Signing in…	サインインしています…
 Simulation	シミュレーション
+Single-line	単線
 Single-line / multi-line	単線 / 複線
 Single-line diagram	単線結線図
 Site	敷地
@@ -1001,6 +1003,7 @@ Thickest sheet or bar, mm	最大の板厚またはバー厚 (mm)
 This page sets no cookies, uses no tracking and loads nothing from other servers.	このページは Cookie を設定せず、トラッキングを使わず、他のサーバーから何も読み込みません。
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	流体部品のポートのねじまたは外径、例: G1/4 または 8 mm。すべての接続点に 1 つ、または順番に 1 つずつセミコロンで区切って指定します
 Thyristor, triac, transistor	サイリスター、トライアック、トランジスター
+Tightening torque	締付トルク
 Time	時間
 Time per drilling, punching or bending operation, s	穴あけ、パンチング、曲げ 1 回あたりの時間 (s)
 Time per tool change, s	工具交換 1 回あたりの時間 (s)

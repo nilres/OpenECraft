@@ -96,6 +96,7 @@ A large text across every page, e.g. DRAFT while a revision is being prepared; t
 A level on top of the highest one	En üsttekinin üzerine bir kat
 A local file opens locally, a server project is opened on the project server again	Yerel bir dosya yerel olarak açılır, sunucu projesi proje sunucusunda yeniden açılır
 A local file or a project on the project server	Yerel bir dosya veya proje sunucusundaki bir proje
+A main terminal begins an area of the strip that reaches to the next one: a device on the rail that can have a part of its own	Ana klemens, şeridin bir sonraki ana klemense kadar uzanan bir alanını başlatır: ray üzerinde kendi parçası olabilen bir cihaz
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	Hareket, devrenin hareket ettirdiği şeydir: bir silindir valfi açıkken dışarı çıkar, bir iş parçası motor çalışırken ilerler. Konum şalterleri yolun bir bölümünde tahrik edilir.
 A mounting plane is made on the machine of the sheet metal faces	Montaj düzlemi, sac yüzeylerin makinesinde yapılır
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Mesafe parçaları üzerinde montaj düzlemi: önüne yerleştirmek için 3B görünümde montaj plakasına veya panonun bir duvarına (ya da gösterilen yüze) tıklayın, sonra taşımak için tutamaçlarını sürükleyin
@@ -312,6 +313,8 @@ Approving needs an approver; you are \"{}\".	Onaylamak için onaylayıcı olman�
 Arc	Yay
 Archive and version	Arşiv ve sürüm
 Archive project…	Projeyi arşivle…
+Area {}	Alan {}
+Area {} to {}	{} – {} alanı
 Arrange	Düzenle
 Array	Dizi
 Arrow at the end	Sonda ok
@@ -345,6 +348,7 @@ Assign selection	Seçimi ata
 Assign to cable	Kabloya ata
 Assign to existing device	Mevcut cihaza ata
 Assign to harness	Kablo demetine ata
+Assign to the area	Alana ata
 Assign wires: select them in the schematic › Assign to cable.	Telleri ata: bunları şemada seçin › Kabloya ata.
 Assigned objects and pages go into this section of the option; empty: those in a section stay there	Atanan nesneler ve sayfalar seçeneğin bu bölümüne girer; boş: zaten bir bölümde olanlar orada kalır
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Şebekedeki asenkron motorlar en yüksek kısa devre akımını artırır (IEC 60909-0)
@@ -546,6 +550,7 @@ Choose a cabinet first: mounting planes divide its inside.	Önce bir pano seçin
 Choose a cable part…	Kablo parçası seç…
 Choose a fill first: a shape without a fill needs its outline	Önce bir dolgu seçin: dolgusuz bir şeklin konturu olmalıdır
 Choose a model of the service	Hizmetin bir modelini seçin
+Choose a part…	Parça seç…
 Choose a revision, a checkpoint or a project file to compare the project with.	Projeyi karşılaştırmak için bir revizyon, bir kontrol noktası veya bir proje dosyası seçin.
 Choose a room first: floor-standing parts go on its floor.	Önce bir oda seçin: zemine konan parçalar onun zeminine yerleştirilir.
 Choose another project	Başka bir proje seç
@@ -598,6 +603,7 @@ Click the ends of the inner walls; every click starts the next one, ends near a 
 Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Eğrinin geçtiği noktalara tıklayın · çift tıklama, {} veya sağ tıklama spline'ı bitirir · Esc ile çıkın
 Click to add a node of the route network	Güzergâh ağına düğüm eklemek için tıklayın
 Click to add to the selected text.	Seçili metne eklemek için tıklayın.
+Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Sonraki bölümü çizmek için tıklayın · henüz çizilmemiş bağlantı noktaları: {} · Esc bitirir
 Click to insert · Esc cancel	Eklemek için tıklayın · Esc iptal
 Click to place a comment	Yorum yerleştirmek için tıklayın
 Click to place the markup text	Düzeltme metnini yerleştirmek için tıklayın
@@ -636,6 +642,7 @@ Close door	Kapıyı kapat
 Close page tab	Sayfa sekmesini kapat
 Close project	Projeyi kapat
 Close shared project	Paylaşılan projeyi kapat
+Close terminals	Klemensleri kapat
 Closed arrow	Kapalı ok
 Closed curve	Kapalı eğri
 Closed segment	Kapalı segment
@@ -914,6 +921,7 @@ Description {}	Açıklama {}
 Descriptions	Açıklamalar
 Deselect	Seçimi kaldır
 Designation side	Tanım tarafı
+Designations of the parts	Parçaların tanımları
 Designations separated by blanks; empty: those of the symbol	Boşlukla ayrılmış tanımlamalar; boş: sembolünkiler
 Designations with letters	Harfli tanımlar
 Destination: each end shows the connection point at the other end	Hedef: her uç, diğer uçtaki bağlantı noktasını gösterir
@@ -1273,6 +1281,7 @@ Finished changes of a project opened from the project server are saved to it by 
 First of the list	Listenin ilki
 First row	İlk satır
 First rung	İlk basamak
+First terminal on the top level	İlk klemens en üst katta
 First value	İlk değer
 Fit all plastic covers	Tüm plastik kapakları tak
 Fit in	Arasına sığdır
@@ -1635,6 +1644,8 @@ Its pages replace the pages taken out	Sayfaları dışarı alınan sayfaların y
 Its wires take their values from the potential or the project default again	Telleri değerlerini yeniden potansiyelden veya proje varsayılanından alır
 Join collinear wires	Doğrusal telleri birleştir
 Join identifiers that get the same text	Aynı metni alan tanımlayıcıları birleştir
+Join the marked rows in groups of {}	İşaretli satırları grup başına {} olacak şekilde birleştir
+Join the marked rows into one terminal	İşaretli satırları tek klemenste birleştir
 Join the segments here	Bölümleri burada birleştir
 Joins	Bağlar
 Joins the identifier that exists	Var olan tanımlayıcıyla birleşir
@@ -1834,6 +1845,8 @@ Macro…	Makro…
 Main earthing busbar	Ana topraklama barası
 Main part of the device	Cihazın ana parçası
 Main working window	Ana çalışma penceresi
+Make main terminals	Ana klemens yap
+Make ordinary terminals	Normal klemens yap
 Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview	Formatlardan kendi raporlarınızı oluşturun: nesneler, filtre, gruplar, sıralamalar ve sütunlar, önizlemeyle
 Make the selected elements of this project equal to the compared ones	Bu projenin seçili öğelerini karşılaştırılanlarla aynı yap
 Maker	Üretici
@@ -1851,6 +1864,8 @@ Mark as not wirable; describe the problem in the note	Kablolanamaz olarak işare
 Mark as open	Açık olarak işaretle
 Mark as wired	Kablolandı olarak işaretle
 Mark the row; with Shift all rows from the one marked last	Satırı işaretle; Shift ile son işaretlenenden itibaren tüm satırları
+Marked rows to the end	İşaretli satırlar sona
+Marked rows to the start	İşaretli satırlar başa
 Marked rows: {}	İşaretli satırlar: {}
 Marker material	İşaret malzemesi
 Marking…	İşaretleme…
@@ -1954,7 +1969,6 @@ Moves to the top level as page {}	En üst düzeye {} sayfası olarak geçer
 Moves to {}	{} içine taşınır
 Moves to {} as page {}	{} bölümüne {} sayfası olarak geçer
 Moving	Taşıma
-Multi-line	Çok hatlı
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	Geçerli sayfanın tek hatlı sembolleri için yeni bir sayfada çok hatlı güç sembolleri ve iletkenler
 Multiple copy	Çoklu kopyala
 Multiple copy…	Çoklu kopyala…
@@ -2266,6 +2280,7 @@ Only parts whose function template provides the device's main function	Yalnızca
 Only plain holes: a thread keeps its tap drill, a cutout its size	Yalnızca düz delikler: diş kılavuz deliğini, kesim boyutunu korur
 Only rows that pass all filters are shown	Yalnızca tüm filtrelerden geçen satırlar gösterilir
 Only tags with a question mark (pasted to number later)	Yalnızca soru işaretli etiketler (sonra numaralandırmak için yapıştırılan)
+Only terminal parts whose function templates fit the terminals of the area	Yalnızca fonksiyon şablonları alanın klemenslerine uyan klemens parçaları
 Only the devices of a structure	Yalnızca bir yapının cihazları
 Only the differing aspects of another page	Başka bir sayfanın yalnızca farklı yönleri
 Only the largest body	Yalnızca en büyük gövde
@@ -2291,6 +2306,7 @@ Open project	Proje aç
 Open project in new window…	Projeyi yeni pencerede aç…
 Open project server	Proje sunucusunu aç
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Autodesk Vault'tan proje ve dosya açın, projeyi, dışa aktarımları ve 3D modelleri kasaya koyun
+Open terminals	Klemensleri aç
 Open the disk image	Disk görüntüsünü aç
 Open the project	Projeyi aç
 Open the selection: its properties, in the floor plan its face	Seçimi aç: özellikleri, kat planında yüzü
@@ -2346,6 +2362,7 @@ Option	Seçenek
 Option {}	Seçenek {}
 Optional	İsteğe bağlı
 Options	Seçenekler
+Or cores and cross-section: 4x1.5, 4G1.5 (with a protective conductor), 2x2x0.5 (pairs)	Ya da damarlar ve kesit: 4x1.5, 4G1.5 (koruma iletkenli), 2x2x0.5 (çiftler)
 Orbit direction	Döndürme yönü
 Orbit the 3D view	3B görünümü döndür
 Order	Sıra
@@ -2449,6 +2466,7 @@ Part number of the stand-offs for the bill of materials; empty: the stand-off of
 Part of the device by position	Konuma göre cihaz parçası
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Yalnızca sayfa tanımının parçası (=A1+CAB1&EFS/3): cihazlar onu devralmaz. Kapatmak kodlarını kaldırır
 Part of the profile: generic types or parts from the parts store	Profilin parçası: genel tipler veya parça deposundaki parçalar
+Part of the strip	Şeridin parçası
 Part of this function	Bu fonksiyonun parçası
 Part prices	Parça fiyatları
 Part selection from the parts database	Parça veritabanından parça seçimi
@@ -3072,6 +3090,7 @@ Select a file to import it	İçe aktarmak için bir dosya seçin
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Bir fonksiyon tanımı seçin. Proje tanımları (kalın) değiştirilebilir ve özellik kütüphanelerinde saklanır.
 Select a macro.	Bir makro seçin.
 Select a part. Double click adds it to the device.	Bir parça seçin. Çift tıklama parçayı cihaza ekler.
+Select a part. Double click assigns it to the area.	Bir parça seçin. Çift tıklama onu alana atar.
 Select a part. Double click puts it in place of {}.	Bir parça seçin. Çift tıklama onu {} yerine koyar.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Bir yerleştirme şeması seçin. Şema, özellikleri sembollerin yanına yerleştirir; şema değiştiğinde onu kullanan semboller güncellenir.
 Select a project in the list	Listeden bir proje seçin
@@ -3247,7 +3266,6 @@ Simulation control	Simülasyon kumandası
 Simulation speed	Simülasyon hızı
 Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed	Simülasyon: kumanda etmek için bir butona veya şaltere tıklayın; Shift ile buton basılı kalır
 Single step	Tek adım
-Single-line	Tek hatlı
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Şemada henüz tek hatlı sembolü olmayan güç cihazları için yeni bir genel bakış sayfasında tek hatlı semboller
 Site plan, building {}	Vaziyet planı, bina {}
 Size {} × {} mm	Boyut {} × {} mm
@@ -3272,7 +3290,6 @@ Some of your changes were not taken by the project server. Your version stays in
 Some wires have no length: place their devices in the panel layout or set the field length.	Bazı tellerin uzunluğu yok: cihazlarını pano yerleşimine yerleştirin veya alan uzunluğunu ayarlayın.
 Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats	Bir yerde duran ve tek yöne bakan biri: armatürlerin kamaşması artık varsayılan oturma yerlerinde değil, orada değerlendirilir
 Sort	Sıralama
-Sort by designation	Tanıma göre sırala
 Sort by number	Numaraya göre sırala
 Sort by the new designations	Yeni tanımlara göre sırala
 Sort order	Sıralama
@@ -3294,6 +3311,7 @@ Special text: project and page properties such as {page} or {prop:Name} are fill
 Speed: {} %	Hız: {} %
 Spline	Spline
 Split down	Aşağı böl
+Split into single terminals	Tekli klemenslere ayır
 Split project	Bölünmüş proje
 Split right	Sağa böl
 Split the segment here	Bölümü burada ayır
@@ -3423,6 +3441,7 @@ Take over	Devral
 Take over again	Yeniden al
 Take over cut lengths	Kesim uzunluklarını devral
 Take over selected ({})	Seçilenleri aktar ({})
+Take over the connection point designations	Bağlantı noktası tanımlarını devral
 Take over {} changes	{} değişikliği devral
 Take page out of its option	Sayfayı seçeneğinden çıkar
 Take pre-planning from the selected segment	Ön planlamayı seçili segmentten al
@@ -3609,6 +3628,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	Makro, elle değiştirilen değerlerin üzerine yazdı: {}
 The macro {} does not hold a whole page	{} makrosu sayfanın tamamını içermiyor
 The main project is closed: nothing can be copied into it.	Ana proje kapalı: içine hiçbir şey kopyalanamaz.
+The main terminals divide the strip into areas with parts of their own; without it the strip is one device with its own parts	Ana klemensler şeridi kendi parçaları olan alanlara böler; bu olmadan şerit, kendi parçaları olan tek bir cihazdır
 The merge or update of a branch of {} needs your answer in the Project branches pane	{} projesindeki bir dalın birleştirilmesi veya güncellenmesi Project branches panelinde yanıtınızı bekliyor
 The messages are those of an earlier state: check the project again before exporting them	İletiler önceki bir duruma ait: dışa aktarmadan önce projeyi yeniden kontrol edin
 The messages of the project check go along with the request	Proje kontrolünün mesajları istekle birlikte gönderilir
@@ -3765,6 +3785,7 @@ The share of the light the slats reflect	Lamellerin yansıttığı ışık payı
 The share of the opening its frame and bars take	Çerçevesinin ve kayıtlarının açıklıktan aldığı pay
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Yalnızca gün ışığının kullanım saatlerinin en az yarısında yettiği çalışma düzlemi payı
 The side of {} is open	{} tarafı açık
+The sides of an open terminal are separate nets in the drawing and the lists; protection, cable sizing, loads and short circuit are calculated with it closed	Açık bir klemensin iki tarafı çizimde ve listelerde ayrı ağlardır; koruma, kablo boyutlandırma, yükler ve kısa devre klemens kapalıyken hesaplanır
 The standard {} has a macro of this name: that one is inserted.	{} standardında bu adda bir makro var: eklenen odur.
 The standard {} has a template of this name: choose another name	{} standardında bu adda bir şablon var: başka bir ad seçin
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Kaydın durumu durum çubuğunda ve Proje sunucusu bölmesinde gösterilir: kaydedildi, henüz kaydedilmedi, kaydediliyor, sunucu bekleniyor, başarısız veya kısmen kaydedildi. Yerel kurtarma kopyası ayrıca tutulur; proje sunucusuna yapılmış bir kayıt değildir.
@@ -3781,6 +3802,8 @@ The tables the plugins show of the open project, up to date after every change	E
 The target languages changed meanwhile	Hedef diller bu arada değişti
 The target's state is never overwritten: synchronize the item first	Hedefin durumunun üzerine asla yazılmaz: önce öğeyi eşitleyin
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Klemens parçaları klemens stoperi veya uç kapağı belirtmiyor (End bracket, End plate teknik verileri).
+The terminal parts that fit the terminals of the area	Alanın klemenslerine uyan klemens parçaları
+The terminals of the area get the connection point designations of the function templates they fill	Alanın klemensleri, doldurdukları fonksiyon şablonlarının bağlantı noktası tanımlarını alır
 The text has an error: correct it on the Text tab to edit its elements.	Metinde bir hata var: öğelerini düzenlemek için Metin sekmesinde düzeltin.
 The time on the clocks of the place: drag it through the day	Yerin saatlerindeki zaman: gün boyunca sürükleyin
 The timing diagram follows this value now	Zaman diyagramı artık bu değeri izliyor
@@ -3837,9 +3860,11 @@ This representation has no drawing to place	Bu gösterimin yerleştirilecek çiz
 This value is no longer followed	Bu değer artık izlenmiyor
 This value is set by hand	Bu değer elle ayarlandı
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Bu pencere birden çok projenin panellerini gösterir: projeyi ana pencereye veya bir projenin penceresine bırakın
+Those the function templates of the parts name; a row without one stays as it is	Parçaların fonksiyon şablonlarının belirttikleri; tanımı olmayan satır olduğu gibi kalır
 Three fingers	Üç parmak
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Burada üç tel birleşmeli: biri yönünde, ikisi enine. O zamana kadar bağlantı şema sırasında zincirlenir.
 Three-phase short-circuit current at the supply point	Besleme noktasındaki üç fazlı kısa devre akımı
+Tighten with {} Nm	{} Nm ile sıkın
 Tilt	Eğim
 Time for the way	Yol için süre
 Time span	Zaman aralığı
@@ -3939,6 +3964,7 @@ Use as page default	Sayfa varsayılanı yap
 Use as project default	Proje varsayılanı olarak kullan
 Use for all pages	Tüm sayfalar için kullan
 Use key	Anahtarı kullan
+Use main terminals	Ana klemensleri kullan
 Use schemes	Şemaları kullan
 Use the project's list	Projenin listesini kullan
 Use the title bar of the system	Sistemin başlık çubuğunu kullan
@@ -4289,6 +4315,7 @@ x {}, z {}	x {}, z {}
 {} (missing)	{} (eksik)
 {} (no such device)	{} (böyle bir cihaz yok)
 {} (not placed in the layout)	{} (yerleşime konmamış)
+{} (open)	{} (açık)
 {} (own list)	{} (kendi listesi)
 {} (pinned to {}, which does not have it)	{} ({} standardına sabitlendi, orada yok)
 {} (pinned)	{} (sabitlendi)
@@ -4472,6 +4499,7 @@ x {}, z {}	x {}, z {}
 {} on released pages were left as they are	Yayımlanmış sayfalardaki {} tanesi olduğu gibi bırakıldı
 {} on {}	{} ({})
 {} on {}: {}	{}, {} üzerinde: {}
+{} open templates	{} boş şablon
 {} options switched	{} seçenek değiştirildi
 {} pages copied to {}	{} sayfa {} projesine kopyalandı
 {} pages copied to {}, with 1 definition it lacked	{} sayfa {} projesine kopyalandı; eksik olan 1 tanım da eklendi
@@ -4572,6 +4600,7 @@ x {}, z {}	x {}, z {}
 {}: strip {} mm, {}	{}: soyma {} mm, {}
 {}: the daylight of every hour of the year	{}: yılın her saatinin gün ışığı
 {}: the year of {}	{}: {} yılı
+{}: tighten with {} Nm	{}: {} Nm ile sıkın
 {}: {} %, {} of {} items alike	{}: {} %, benzer öğeler: {} / {}
 {}: {} addresses changed	{}: {} adres değiştirildi
 {}: {} changes in the open project (not saved yet)	{}: açık projede {} değişiklik (henüz kaydedilmedi)

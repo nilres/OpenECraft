@@ -497,6 +497,7 @@ Mounting layout	Plan montażu
 Mounting layout {}	Plan montażu {}
 Mounting plate	Płyta montażowa
 Mounting rail	Szyna montażowa
+Multi-line	Wielokreskowy
 NC contact	Styk rozwierny
 NO contact	Styk zwierny
 Name	Nazwa
@@ -686,7 +687,7 @@ Part picture	Obraz artykułu
 Part {}	Artykuł {}
 Partition	Przegroda
 Parts	Artykuły
-Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artykuły (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
+Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)	Artykuły (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)
 Passed	Pozytywny
 Password	Hasło
 Phase sequence	Kolejność faz
@@ -907,6 +908,7 @@ Signed in with Cloudflare Access	Zalogowano przez Cloudflare Access
 Signed out	Wylogowano
 Signing in…	Logowanie…
 Simulation	Symulacja
+Single-line	Jednokreskowy
 Single-line / multi-line	Jednokreskowy / wielokreskowy
 Single-line diagram	Schemat jednokreskowy
 Site	Działka
@@ -980,6 +982,7 @@ The changes are listed as files only: {}	Zmiany są wymienione tylko jako pliki:
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Polecenia w kolejności: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Kopie otrzymują numer następny po najwyższym w swojej strukturze lub sekcji
 The doors shown closed (otherwise they are left out and the inside shows)	Drzwi pokazane jako zamknięte (w przeciwnym razie są pomijane i widać wnętrze)
+The drawing has more than {} objects	Rysunek ma więcej niż {} obiektów
 The first {} of {} rows	Pierwsze {} z {} wierszy
 The freestanding PV array {} stands outside the plot boundary	Naziemne pole PV {} stoi poza granicą działki
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Olśnienie jest oceniane na przyjętych miejscach siedzących: w siatce, na siedząco, patrząc wzdłuż obu osi pomieszczenia
@@ -1020,6 +1023,7 @@ Thickest sheet or bar, mm	Najgrubsza blacha lub szyna, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ta strona nie zapisuje plików cookie, nie stosuje śledzenia i nie ładuje niczego z innych serwerów.
 Threads or outside diameters of the ports of a fluid part, e.g. G1/4 or 8 mm: one for all connection points, or one for each in their order, separated by semicolons	Gwinty lub średnice zewnętrzne przyłączy elementu płynowego, np. G1/4 lub 8 mm: jeden dla wszystkich punktów przyłączenia albo po jednym dla każdego w ich kolejności, oddzielone średnikami
 Thyristor, triac, transistor	Tyrystor, triak, tranzystor
+Tightening torque	Moment dokręcania
 Time	Czas
 Time per drilling, punching or bending operation, s	Czas na operację wiercenia, wykrawania lub gięcia, s
 Time per tool change, s	Czas na wymianę narzędzia, s

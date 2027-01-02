@@ -1649,6 +1649,7 @@ fn paste_strip(prj: &mut Project, tag: &str, data: &StripData, ids: impl Fn(u64)
         strip.spares = data.spares;
         strip.manual_accessories = data.manual_accessories;
         strip.external_below = data.external_below;
+        strip.no_main_terminals = data.no_main_terminals;
         strip.left_out.clone_from(&data.left_out);
     }
     // A jumper begun on one terminal is shown by its place in the strip, not the number of the clip.

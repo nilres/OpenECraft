@@ -1597,6 +1597,18 @@ fn a_drawn_line_takes_the_cores_of_the_standard_cable() {
     assert_eq!(run(&mut s, "standard_cable", json!({ "part": "" })).unwrap()["found"], false);
 }
 
+/// F09.10: the commands take the cores as a notation; a cross-section given with it wins.
+#[test]
+fn cable_commands_take_cores_as_a_notation() {
+    let mut s = demo();
+    let made = run(&mut s, "add_cable", json!({ "tag": "-W77", "cores": "4x1.5" })).unwrap();
+    assert_eq!((made["cores"].as_str(), made["cross_section"].as_str()), (Some("1 2 3 4"), Some("1.5 mm²")));
+    let set = run(&mut s, "set_cable", json!({ "cable": "-W77", "cores": "3G6", "cross_section": "10 mm²" })).unwrap();
+    assert_eq!((set["cores"].as_str(), set["cross_section"].as_str()), (Some("1 2 GNYE"), Some("10 mm²")));
+    assert!(run(&mut s, "set_cable", json!({ "cable": "-W77", "cores": "3x120+70" })).unwrap_err().contains("3x120+70"));
+    assert_eq!(s.project().unwrap().cable("-W77").unwrap().cores, "1 2 GNYE");
+}
+
 /// Four coils on one net, a wire of it, and on a mounting plate the coils in the order 1, 3, 2, 4.
 fn coils_out_of_order() -> (Project, u64) {
     let mut s = new_session();

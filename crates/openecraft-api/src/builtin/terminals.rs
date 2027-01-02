@@ -9,10 +9,12 @@ use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::member_numbers::{self, Change, Conductor, Letters, Levels, Numbering, Sequence, MAX_NUMBER};
 use openecraft_core::model::member_numbering;
+use openecraft_core::member_order::{self, Move, SortBy};
 use openecraft_core::model::{JumperKind, Project, StripReport};
 use openecraft_core::panel;
-use openecraft_core::strips::{self, ElementKind};
+use openecraft_core::strips::{self, area_parts, ElementKind};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
+use openecraft_core::terminal_join;
 use serde_json::{json, Value};
 
 pub struct Terminals;
@@ -43,6 +45,7 @@ pub(super) const NUMBER_OPEN: Param = optional("open_only", Kind::Bool, tr_const
 pub(super) const NUMBER_GAPS: Param = optional("fill_gaps", Kind::Bool, tr_const!("Take free numbers from the start on (default); false: go on after the highest number of what is not numbered"));
 pub(super) const NUMBER_SORT: Param = optional("sort", Kind::Bool, tr_const!("Sort by the new designations; without it everything keeps its place"));
 
+pub(super) const NUMBER_BY_PART: Param = optional("by_part", Kind::Bool, tr_const!("The designations the function templates of the parts name, for the terminals or pins that fill them; one without a name stays. Goes before the numbers"));
 pub(super) const NUMBER_SCHEME: Param = optional("scheme", Kind::Str, tr_const!("Numbering scheme of the library whose rule applies (list_member_numberings); the other parameters given change it"));
 
 /// The rule the parameters of a numbering give: that of the scheme named, else the numbering 1 … n, with what is
@@ -82,7 +85,7 @@ fn changed_rule(mut rule: Numbering, a: &Args) -> Result<Numbering, String> {
             *field = v;
         }
     }
-    for (key, field) in [("open_only", &mut rule.open_only), ("fill_gaps", &mut rule.fill_gaps), ("sort", &mut rule.sort)] {
+    for (key, field) in [("open_only", &mut rule.open_only), ("fill_gaps", &mut rule.fill_gaps), ("sort", &mut rule.sort), ("by_part", &mut rule.by_part)] {
         if let Some(v) = a.value(key).and_then(Value::as_bool) {
             *field = v;
         }
@@ -114,6 +117,18 @@ fn set_member_numbering(prj: &mut Project, a: &Args) -> Result<Value, String> {
 /// What a numbering changed, for the answer of its command.
 pub(super) fn numbered(changes: &[Change]) -> Value {
     changes.iter().map(|c| json!({ "ids": c.symbols.iter().map(|s| s.2).collect::<Vec<_>>(), "from": c.old, "to": c.new })).collect()
+}
+
+pub(super) const MOVE_BEFORE: Param = optional("before", Kind::Int, tr_const!("Id of the one to put them before, together; without it and without steps: at the end")).range(1, i64::MAX);
+pub(super) const MOVE_STEPS: Param = optional("steps", Kind::Int, tr_const!("Instead of before: each moves this many places on, negative towards the start, so that gaps between them stay")).range(-10_000, 10_000);
+
+/// Where the parameters `before` and `steps` of a move send the marked ones.
+pub(super) fn target(a: &Args) -> Result<Move, String> {
+    match (a.int("before"), int_in(a, "steps", -10_000, 10_000)?) {
+        (Some(_), Some(_)) => Err(tr("Give either before or steps").into()),
+        (None, Some(steps)) => Ok(Move::Steps(steps as i32)),
+        (before, None) => Ok(Move::Before(before.map(|id| id as u64))),
+    }
 }
 
 /// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
@@ -185,6 +200,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("same_number", Kind::Bool, tr_const!("Feed-through terminals: the wires on both sides of a terminal get the same wire number when the connections are numbered")),
             optional_values("external_side", tr_const!("Side of the terminals that is external in the terminal diagram and the terminal connections: top (as without a setting) or bottom"), &["top", "bottom"]),
             optional("left_out_of", Kind::Str, tr_const!("Reports that do not show the strip, separated by commas (empty: all show it): terminal_diagram, terminal_connections, terminal_strip_overview, terminal_lineup")),
+            optional("main_terminals", Kind::Bool, tr_const!("The main terminals divide the strip into areas with parts of their own (default); false: the strip is one device with its own parts")),
         ],
         run: set_strip,
     },
@@ -199,10 +215,68 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: move_terminal,
     },
     CtxSpec {
+        name: "move_terminals",
+        help: tr_const!("Moves several terminals of a strip in one step: together before another one, or each some places on; blocks move as a whole and nothing is renumbered"),
+        params: &[STRIP, param("ids", Kind::Ids, tr_const!("Ids of the terminals to move (see get_strip)")), MOVE_BEFORE, MOVE_STEPS],
+        run: move_terminals,
+    },
+    CtxSpec {
+        name: "sort_strip",
+        help: tr_const!("Sorts the terminals of a strip once by a criterion; the levels of a block stay together"),
+        params: &[STRIP, param_values("by", tr_const!("designation (forgets the order made by hand), page (page by page, left to right), cable (by the external cables and their cores), jumper (the terminals of a jumper side by side) or numeric (by the first number)"), &SortBy::KEYS)],
+        run: sort_strip,
+    },
+    CtxSpec {
+        name: "join_terminals",
+        help: tr_const!("Joins terminals of a strip into multi-level terminals, in strip order: all into one or in groups of as many levels as given (ten terminals in fours give two blocks and two single ones); designations and jumpers stay"),
+        params: &[
+            STRIP,
+            param("ids", Kind::Ids, tr_const!("Ids of the terminals to join (see get_strip); a block joins with all its levels")),
+            optional("levels", Kind::Int, tr_const!("Levels of each block; without it all terminals form one")).range(2, 9),
+            optional("falling", Kind::Bool, tr_const!("The first terminal of a block is on its top level instead of the bottom")),
+        ],
+        run: join_terminals,
+    },
+    CtxSpec {
+        name: "split_terminals",
+        help: tr_const!("Splits multi-level terminals of a strip into single terminals side by side"),
+        params: &[STRIP, param("ids", Kind::Ids, tr_const!("Ids of terminals of the blocks to split (see get_strip)"))],
+        run: split_terminals,
+    },
+    CtxSpec {
         name: "renumber_strip",
         help: tr_const!("Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay"),
         params: &[STRIP],
         run: renumber_strip,
+    },
+    CtxSpec {
+        name: "set_main_terminals",
+        help: tr_const!("Makes terminals of a strip main terminals, or ordinary ones again. A main terminal begins an area that reaches to the next main terminal: a device on the rail that can have a part of its own (set_area_part); an ordinary terminal gives up the part of its area. In a block only the first terminal can be one"),
+        params: &[STRIP, param("ids", Kind::Ids, tr_const!("Ids of the terminals (see get_strip)")), optional("main", Kind::Bool, tr_const!("Main terminals (default); false: ordinary ones"))],
+        run: set_main_terminals,
+    },
+    CtxSpec {
+        name: "set_area_part",
+        help: tr_const!("Gives the area that begins at a terminal a terminal part, which counts once and whose function templates the terminals of the area fill in strip order, never one of the next area; the terminal becomes a main terminal. get_strip lists the areas with the templates still open and the terminals without one"),
+        params: &[
+            STRIP,
+            param("id", Kind::Int, tr_const!("Id of the main terminal (see get_strip)")).range(1, i64::MAX),
+            param("part", Kind::Str, tr_const!("Part number of a terminal part; empty: the area has the parts of the strip")),
+            optional("designations", Kind::Bool, tr_const!("Give the terminals of the area the connection point designations of the function templates they fill; replaced lists what they had (default false)")),
+        ],
+        run: set_area_part,
+    },
+    CtxSpec {
+        name: "list_area_parts",
+        help: tr_const!("Lists the terminal parts of the project and the built-in catalog that fit the area from a terminal to the next main terminal: a function template for each terminal with enough connection points, PE for a PE terminal; open is what stays free. For set_area_part"),
+        params: &[STRIP, param("id", Kind::Int, tr_const!("Id of the main terminal (see get_strip)")).range(1, i64::MAX), optional("all", Kind::Bool, tr_const!("Also the terminal parts that do not fit, with the reason"))],
+        run: |c, a| list_area_parts(c.project(), a),
+    },
+    CtxSpec {
+        name: "set_terminals_open",
+        help: tr_const!("Opens or closes disconnect, switching and fuse terminals of a strip: the sides of an open one are separate nets in the drawing, the lists and the terminal reports; protection, cable sizing, loads and short circuit are calculated with it closed"),
+        params: &[STRIP, param("ids", Kind::Ids, tr_const!("Ids of the terminals (see get_strip)")), param("open", Kind::Bool, tr_const!("Open; false: closed again"))],
+        run: set_terminals_open,
     },
     CtxSpec {
         name: "number_terminals",
@@ -223,6 +297,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             NUMBER_OPEN,
             NUMBER_GAPS,
             NUMBER_SORT,
+            NUMBER_BY_PART,
         ],
         run: number_terminals,
     },
@@ -249,6 +324,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             NUMBER_OPEN,
             NUMBER_GAPS,
             NUMBER_SORT,
+            NUMBER_BY_PART,
             optional("remove", Kind::Bool, tr_const!("Remove the scheme instead")),
         ],
         run: |c, a| c.beside_pages().edit(|p| set_member_numbering(p, a)),
@@ -307,12 +383,18 @@ fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
     let strip = &strip_tag(prj, a);
     existing(prj, strip)?;
     let an = Analysis::build(prj);
-    let terminals: Vec<Value> = strips::rows(prj, strip, &an.netlist, &an.open)
+    // Where else a distributed terminal is drawn (F08.9).
+    let drawn = prj.pieces();
+    let pieces = |r: &strips::Row| -> Vec<Value> {
+        let places = r.terminal.as_ref().and_then(|t| drawn.get(&t.id)).into_iter().flatten();
+        places.map(|&(page, sym)| json!({ "id": prj.pages[page].symbols[sym].id, "page": prj.pages[page].name })).collect()
+    };
+    let terminals: Vec<Value> = strips::rows(prj, strip, an.drawn(prj), &an.open)
         .into_iter()
         .map(|r| {
             json!({
-                "terminal": r.label, "id": r.terminal.as_ref().map(|t| t.id), "key": r.terminal.as_ref().map(|t| t.key.clone()), "level": r.level, "jumper": r.jumper, "spare": r.terminal.is_none(), "type": r.terminal.as_ref().map(|t| strips::terminal_type(prj, &prj.pages[t.page].symbols[t.sym])), "external": r.external,
-                "internal": r.internal, "potential": r.potential, "location": r.location, "function_text": r.function_text
+                "terminal": r.label, "id": r.terminal.as_ref().map(|t| t.id), "key": r.terminal.as_ref().map(|t| t.key.clone()), "level": r.level, "jumper": r.jumper, "spare": r.terminal.is_none(), "type": r.terminal.as_ref().map(|t| strips::terminal_type(prj, &prj.pages[t.page].symbols[t.sym])), "open": r.terminal.as_ref().is_some_and(|t| prj.pages[t.page].symbols[t.sym].opened), "external": r.external,
+                "internal": r.internal, "potential": r.potential, "location": r.location, "function_text": r.function_text, "pieces": pieces(&r)
             })
         })
         .collect();
@@ -348,11 +430,19 @@ fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
     let key = |id: u64| list.iter().find(|t| t.id == id).map(|t| t.key.as_str());
     let links: Vec<Value> = prj.strips.get(strip).map(|d| d.links.iter().map(|l| json!({ "a": key(l.a.symbol), "b": key(l.b.symbol), "kind": kind_code(l.kind) })).collect()).unwrap_or_default();
     let left_out: Vec<&str> = prj.strips.get(strip).into_iter().flat_map(|d| &d.left_out).map(|r| r.report().name()).collect();
+    let areas: Vec<Value> = strips::areas::areas(prj, strip)
+        .iter()
+        .map(|x| {
+            let keys = |list: &[strips::Terminal]| list.iter().map(|t| t.key.clone()).collect::<Vec<_>>();
+            json!({ "main": x.main, "part": x.part, "terminals": keys(&x.terminals), "templates": x.templates, "open": x.open(), "without_template": keys(x.beyond()) })
+        })
+        .collect();
+    let main_terminals = !prj.strips.get(strip).is_some_and(|d| d.no_main_terminals);
     let problems = strips::level_problems(prj, strip);
     let pe_rail = prj.strips.get(strip).is_some_and(|d| d.pe_rail);
     let same_number = prj.strips.get(strip).is_some_and(|d| d.same_number);
     let external_below = prj.strips.get(strip).is_some_and(|d| d.external_below);
-    Ok(json!({ "strip": strip, "terminals": terminals, "rail": rail, "blocks": blocks, "jumpers": jumpers, "jumper_links": links, "level_problems": problems, "pe_rail": pe_rail, "same_number": same_number, "left_out_of": left_out, "external_side": if external_below { "bottom" } else { "top" } }))
+    Ok(json!({ "strip": strip, "terminals": terminals, "rail": rail, "blocks": blocks, "jumpers": jumpers, "jumper_links": links, "main_terminals": main_terminals, "areas": areas, "level_problems": problems, "pe_rail": pe_rail, "same_number": same_number, "left_out_of": left_out, "external_side": if external_below { "bottom" } else { "top" } }))
 }
 
 fn set_terminal(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -477,6 +567,9 @@ fn set_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(reports) = left_out {
             data.left_out = reports;
         }
+        if let Some(main) = a.value("main_terminals").and_then(Value::as_bool) {
+            panel::refitting(prj, &strip, |prj| prj.strips.entry(strip.clone()).or_default().no_main_terminals = !main);
+        }
         if let Some(order) = order {
             panel::refitting(prj, &strip, |prj| strips::set_order(prj, &strip, &order));
         }
@@ -494,6 +587,51 @@ fn move_terminal(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+fn move_terminals(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let target = target(a)?;
+    edit_unreleased(ctx, |prj| {
+        let strip = strip_tag(prj, a);
+        existing(prj, &strip)?;
+        panel::refitting(prj, &strip, |prj| member_order::move_terminals(prj, &strip, &a.ids("ids"), target))?;
+        get_strip(prj, a)
+    })
+}
+
+fn sort_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let by = SortBy::ALL.into_iter().find(|b| b.key() == a.req("by")).unwrap_or_default();
+    edit_unreleased(ctx, |prj| {
+        let strip = strip_tag(prj, a);
+        existing(prj, &strip)?;
+        // Only the cables need the connections.
+        let conns = if by == SortBy::Cable { Analysis::build(prj).connections } else { Default::default() };
+        panel::refitting(prj, &strip, |prj| member_order::sort_strip(prj, &conns, &strip, by));
+        get_strip(prj, a)
+    })
+}
+
+fn join_terminals(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let levels = int_in(a, "levels", 2, 9)?.map(|n| n as u8);
+    edit_unreleased(ctx, |prj| {
+        let strip = strip_tag(prj, a);
+        existing(prj, &strip)?;
+        let n = panel::refitting(prj, &strip, |prj| terminal_join::join(prj, &strip, &a.ids("ids"), levels, a.flag("falling")))?;
+        let mut out = get_strip(prj, a)?;
+        out["joined"] = json!(n);
+        Ok(out)
+    })
+}
+
+fn split_terminals(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    edit_unreleased(ctx, |prj| {
+        let strip = strip_tag(prj, a);
+        existing(prj, &strip)?;
+        let n = panel::refitting(prj, &strip, |prj| terminal_join::split(prj, &strip, &a.ids("ids")))?;
+        let mut out = get_strip(prj, a)?;
+        out["split"] = json!(n);
+        Ok(out)
+    })
+}
+
 fn renumber_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let strip = strip_tag(prj, a);
@@ -503,6 +641,60 @@ fn renumber_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         out["renumbered"] = json!(n);
         Ok(out)
     })
+}
+
+fn set_main_terminals(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    edit_unreleased(ctx, |prj| {
+        let strip = strip_tag(prj, a);
+        existing(prj, &strip)?;
+        let main = a.value("main").and_then(Value::as_bool).unwrap_or(true);
+        panel::refitting(prj, &strip, |prj| strips::areas::set_main(prj, &strip, &a.ids("ids"), main))?;
+        get_strip(prj, a)
+    })
+}
+
+fn set_terminals_open(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    edit_unreleased(ctx, |prj| {
+        let strip = strip_tag(prj, a);
+        existing(prj, &strip)?;
+        strips::set_opened(prj, &strip, &a.ids("ids"), a.flag("open"))?;
+        get_strip(prj, a)
+    })
+}
+
+fn set_area_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    edit_unreleased(ctx, |prj| {
+        let strip = strip_tag(prj, a);
+        existing(prj, &strip)?;
+        let id = a.int("id").unwrap_or_default() as u64;
+        panel::refitting(prj, &strip, |prj| strips::areas::set_part(prj, &strip, id, a.req("part")))?;
+        let had = if a.flag("designations") { area_parts::take_points(prj, &strip, id)? } else { Vec::new() };
+        let mut out = get_strip(prj, a)?;
+        if a.flag("designations") {
+            out["replaced"] = had.iter().map(|(id, was)| json!({ "id": id, "was": was })).collect();
+        }
+        Ok(out)
+    })
+}
+
+fn list_area_parts(prj: &Project, a: &Args) -> Result<Value, String> {
+    let strip = strip_tag(prj, a);
+    existing(prj, &strip)?;
+    let area = area_parts::area_from(prj, &strip, a.int("id").unwrap_or_default() as u64)?;
+    let wanted = area_parts::wanted(prj, &area);
+    let (mut fitting, mut others) = (Vec::new(), Vec::new());
+    for p in openecraft_core::parts::group_choices(&prj.parts, None, "Terminals").into_iter().filter(|p| strips::is_terminal_part(p)) {
+        match wanted.fits(p) {
+            Ok(open) => fitting.push(json!({ "part": p.number, "description": p.description, "open": open })),
+            Err(why) => others.push(json!({ "part": p.number, "description": p.description, "reason": why })),
+        }
+    }
+    let keys: Vec<&str> = area.terminals.iter().map(|t| t.key.as_str()).collect();
+    let mut out = json!({ "strip": strip, "terminals": keys, "part": area.part, "parts": fitting });
+    if a.flag("all") {
+        out["not_fitting"] = json!(others);
+    }
+    Ok(out)
 }
 
 fn number_terminals(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
