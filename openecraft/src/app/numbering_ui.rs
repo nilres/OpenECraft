@@ -151,6 +151,7 @@ impl App {
     /// The settings of the tags new devices get: by a format with their place, or by letters and a counter.
     pub(super) fn device_tags_body(&mut self, ui: &mut egui::Ui) {
         let ctx = &ui.ctx().clone();
+        self.designation_schemes_row(ui, openecraft_panes::app::designation_schemes_ui::Part::Devices);
         let mut t = TagsDraft::follow(self.numbering_ui.tags.take(), &self.session.prj.device_tags);
         let example = |ui: &mut egui::Ui, format: &str| match tag_example(format) {
             Ok(tag) => ui.label(RichText::new(tr_fmt!("e.g. {}", tag)).weak()),
@@ -169,6 +170,9 @@ impl App {
                 ui.radio_value(&mut t.draft.paste, tags, openecraft_panes::app::numbering_ui::paste_tags_name(tags));
             }
             ui.label(RichText::new(tr("The other paste commands go before this setting.")).weak());
+            openecraft_ui::ui_kit::hairline(ui);
+            ui.checkbox(&mut t.draft.paste_prefix, tr("Count the number in front of the letters (-2K5 becomes -3K5)"));
+            ui.label(RichText::new(tr("For copies with new tags. Tags without such a number are numbered as before.")).weak());
         });
         openecraft_ui::ui_kit::card(ui, |ui| {
             ui.label(tr("Groups of devices numbered automatically"));

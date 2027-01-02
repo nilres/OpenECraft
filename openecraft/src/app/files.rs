@@ -1940,6 +1940,7 @@ impl App {
             Purpose::Symbols | Purpose::Macros if loaded.name.to_ascii_lowercase().ends_with(".ema") || openecraft_edz::is_macro(&loaded.bytes) => {
                 self.import_ema(ctx, &loaded);
             }
+            Purpose::Macros if is_drawing(&loaded) => self.load_drawing(ctx, &loaded),
             Purpose::Macros => self.import_macros(ctx, &loaded.text()),
             Purpose::Symbols if openecraft_kicad::kicad::is_kind(&loaded.text(), "kicad_symbol_lib") => self.import_kicad_symbols(ctx, &loaded),
             Purpose::Symbols | Purpose::SymbolImage if is_drawing(&loaded) => self.import_drawing_symbol(ctx, &loaded.name, &loaded.bytes),
@@ -2452,7 +2453,7 @@ impl App {
                     let (file, tracked, seen) = if copy { (None, None, None) } else { (file, tracked, seen) };
                     if copy {
                         // Saved elsewhere it is a project of its own, as with Save as.
-                        prj.info.id.clear();
+                        prj.set_id(String::new());
                     }
                     (app.opened, app.opened_file) = (tracked, seen);
                     if let Some(file) = &file {

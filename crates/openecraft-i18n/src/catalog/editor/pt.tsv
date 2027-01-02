@@ -10,6 +10,7 @@
 (included)	(incluído)
 (no cable highlighted)	(nenhum cabo realçado)
 (no category)	(sem categoria)
+(not in this project)	(não está neste projeto)
 (project default)	(padrão do projeto)
 (repairable)	(reparável)
 (set, type to replace)	(definida, digite para substituir)
@@ -65,6 +66,7 @@
 ? = not in the schematic yet	? = ainda não está no esquema elétrico
 A ? is the place of a number not given yet	Um ? ocupa o lugar de um número ainda não atribuído
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	Um desenho DXF ou DWG como gráficos na página aberta, na escala escolhida
+A DXF or DWG drawing becomes a macro	Um desenho DXF ou DWG torna-se uma macro
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Um DXF ou DWG de outra disciplina sob o desenho: vinculado ao seu arquivo, mantido como cópia incorporada, posicionado pela sua origem
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Um plug-in WASM é executado sem acesso a arquivos nem à rede. Ele é carregado de um arquivo ZIP com seu plugin.json e seu módulo e é mantido para as próximas sessões.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Uma placa projetada no KiCad como caixa de dispositivo com um ponto de conexão para cada pino de seus conectores, a partir de sua netlist
@@ -610,6 +612,7 @@ Click to add to the selected text.	Clique para adicionar ao texto selecionado.
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	Clique para desenhar a próxima parte · pontos de conexão ainda não desenhados: {} · Esc para terminar
 Click to insert · Esc cancel	Clique para inserir · Esc cancela
 Click to place a comment	Clique para posicionar um comentário
+Click to place a copy, as often as needed · Esc or right click to finish	Clique para posicionar uma cópia, quantas vezes for preciso · Esc ou clique direito para terminar
 Click to place the markup text	Clique para posicionar o texto de marcação
 Click to place the text from the field below	Clique para posicionar o texto do campo abaixo
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	Clique para posicionar {} de {}, depois mais {} · {} girar · {} espelhar · Esc ou clique direito para terminar
@@ -892,6 +895,7 @@ Delete shaft	Excluir shaft
 Delete stair	Excluir escada
 Delete string	Excluir string
 Delete template	Excluir modelo
+Delete terminal	Excluir borne
 Delete the group	Excluir o grupo
 Delete the layer; its items move to the default layer	Excluir a camada; seus itens passam para a camada padrão
 Delete the property	Excluir a propriedade
@@ -923,6 +927,7 @@ Description {}	Descrição {}
 Descriptions	Descrições
 Deselect	Desmarcar
 Designation side	Lado da designação
+Designations	Designações
 Designations of the parts	Designações das peças
 Designations separated by blanks; empty: those of the symbol	Designações separadas por espaços; vazio: as do símbolo
 Designations with letters	Designações com letras
@@ -969,7 +974,6 @@ Diameter / bends	Diâmetro / curvas
 Diameter of a round wire; 0: a flat strip 30 x 3.5 mm	Diâmetro de um fio redondo; 0: uma fita 30 x 3,5 mm
 Diameter of the rod	Diâmetro da haste
 Dictionary for translators: one column per language	Dicionário para tradutores: uma coluna por idioma
-Digits	Dígitos
 Dimension	Cota
 Dimension the height between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Cotar a altura entre dois pontos da face mostrada: clique em ambos e depois onde fica a linha; uma extremidade num ponto de um elemento segue-o
 Dimension the straight distance between two points of the face shown: click both, then where the line goes; an end on a point of an item follows it	Cotar a distância reta entre dois pontos da face mostrada: clique em ambos e depois onde fica a linha; uma extremidade num ponto de um elemento segue-o
@@ -1107,6 +1111,7 @@ Each cable takes the first part of the list with enough cores for its connection
 Each click into the page places the next one; Esc ends it	Cada clique na página posiciona a próxima; Esc encerra
 Each device tag of the column links to its device on a report page	Cada identificação de dispositivo da coluna leva ao seu dispositivo em uma página de relatório
 Each example builds on the one before and shows more of the features.	Cada exemplo se baseia no anterior e mostra mais funções.
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	Cada grupo numera à sua maneira as conexões que toma, as configurações aqui numeram o resto. Para alterar os grupos, salve um esquema, edite-o e use-o novamente
 Each point-to-point connection can belong to a harness	Cada conexão ponto a ponto pode pertencer a um chicote
 Each request can still be taken back with one undo or Restore	Cada solicitação ainda pode ser desfeita com um desfazer ou Restaurar
 Earlier in the order of the pages	Antes na ordem das páginas
@@ -1130,6 +1135,7 @@ Edit harness	Editar chicote
 Edit in table	Editar em tabela
 Edit in table…	Editar em tabela…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Modo de edição: arraste os edifícios para os seus lugares na planta de situação e gire-os; um clique num ambiente não o abre mais
+Edit schemes…	Editar esquemas…
 Edit several identifiers	Editar vários identificadores
 Edit template	Editar modelo
 Editable copy of this plot frame	Cópia editável desta moldura de plotagem
@@ -1176,6 +1182,7 @@ Evenness	Uniformidade
 Every change of the assistant is an undo step of its own	Cada alteração do assistente é um passo de desfazer próprio
 Every command of the editor and of the plugins by name	Todos os comandos do editor e dos plug-ins pelo nome
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Cada conexão recebe um número para todos os seus fios; os dois lados de um borne são conexões separadas.
+Every designation is a terminal of its own	Cada designação é um borne próprio
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	Cada arquivo que a reparação altera é primeiro copiado para junto da pasta do projeto. Todos os outros arquivos ficam como estão.
 Every hole and cutout is made as drawn.	Cada furo e cada recorte é feito como desenhado.
 Every item of the scope that meets the conditions must meet the requirement.	Todo item do escopo que atende às condições deve atender ao requisito.
@@ -1381,6 +1388,8 @@ Generate pages from macros by options and rules	Gerar páginas a partir de macro
 Generate report pages per strip, plug, cable or device	Gerar páginas de relatório por régua, plugue, cabo ou dispositivo
 Generate schematic from this page	Gerar esquema elétrico a partir desta página
 Generate single-line diagram	Gerar diagrama unifilar
+Generate terminals	Gerar bornes
+Generate terminals…	Gerar bornes…
 Generated by the configurator	Gerado pelo configurador
 Generated page – edit via page properties	Página gerada – edite pelas propriedades da página
 Generates the pages of all report blocks again	Gera novamente as páginas de todos os blocos de relatório
@@ -1391,7 +1400,6 @@ Generator junction box	Caixa de junção do gerador
 Generic	Genérico
 German zones (DIN 18015-3)	Zonas alemãs (DIN 18015-3)
 Getting started	Primeiros passos
-Give a tag to be numbered later (-K1?)	Atribuir um identificador a numerar depois (-K1?)
 Give new ID	Dar novo ID
 Give these pages the next free numbers	Dar a estas páginas os próximos números livres
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Dá aos dispositivos cujas letras não estão de acordo o código da sua classe (todas as suas funções); um identificador já ocupado recebe o próximo número
@@ -1424,7 +1432,9 @@ Group as assembly	Agrupar como conjunto
 Group column	Coluna de agrupamento
 Group in the symbol list, e.g. your company	Grupo na lista de símbolos, por exemplo, sua empresa
 Group the devices by their type (%, the type number of their part)	Agrupar os dispositivos por tipo (%, o número do tipo da sua peça)
+Groups by a device that is not in this project, which number nothing: {}	Grupos por um dispositivo que não está neste projeto, que não numeram nada: {}
 Groups shown	Grupos exibidos
+Groups, in this order: {}	Grupos, nesta ordem: {}
 Guides (not imported)	Guias (não importadas)
 HEATER=yes	AQUECEDOR=sim
 Half down	Meio abaixada
@@ -1433,6 +1443,7 @@ Handed off as job {}	Entregue como ordem {}
 Handle	Ponto de fixação
 Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	Ponto de fixação, deslocamento, distâncias, centralização, repetição e comprimento do que é posicionado. A prévia mostra o que o clique faz.
 Handle: {} · {}: next handle	Ponto de fixação: {} · {}: próximo ponto
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	Prende uma cópia da seleção ao cursor: cada clique posiciona uma com novos identificadores de dispositivo, até Esc ou um clique direito; a área de transferência fica como está
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configuração de hardware e variáveis de CLP para o TIA Portal e outras ferramentas de CLP
 Harness navigator	Navegador de chicotes
 Harness {} cannot be told from another one by its tag: rename it	O chicote {} não se distingue de outro pela sua etiqueta: renomeie-o
@@ -1673,7 +1684,6 @@ Keep the identifying letters of each cable	Manter as letras de identificação d
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Manter a chave no armazenamento de credenciais do sistema; caso contrário, ela vale até o editor fechar
 Keep the luminaires on the ceiling	Manter as luminárias no teto
 Keep the numbers given	Manter os números atribuídos
-Keep the tags	Manter os identificadores
 Keep the terminal designations	Manter as designações dos bornes
 Keep the values	Manter os valores
 Keep their part	Manter a peça deles
@@ -1735,7 +1745,6 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Omitir os tetos
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Na vista 3D, omitir as tampas de todas as canaletas: os fios nelas ficam visíveis
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Omitir os módulos dos arranjos FV na vista 3D: veem-se os trilhos, ganchos de telhado, suportes, o aterramento e o cabeamento
 Leave repeated values of the first column blank	Deixar em branco os valores repetidos da primeira coluna
-Leave the device without a tag	Deixar o dispositivo sem identificador
 Left / top edge	Borda esquerda / superior
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	Mantidos como estão ({}): não há espaço, uma canaleta os cruza ou algo montado neles ficaria além da extremidade
 Left button	Botão esquerdo
@@ -1849,6 +1858,7 @@ Macro {} inserted as page {}	Macro {} inserida como página {}
 Macro {} inserted as {} pages, the first is {}	Macro {} inserida como {} páginas, a primeira é {}
 Macro {} saved	Macro {} salva
 Macro, page or state	Macro, página ou estado
+Macros (JSON, EMA, EDZ, DXF, DWG)	Macros (JSON, EMA, EDZ, DXF, DWG)
 Macros ({})	Macros ({})
 Macros inserted from now on are recorded as macro boxes.	Macros inseridas a partir de agora são registradas como caixas de macro.
 Macros not read ({})	Macros não lidas ({})
@@ -2006,7 +2016,6 @@ Named copy of this form, for report blocks	Cópia nomeada deste formulário, par
 Names as its author	Indica como autor
 Names of the programs	Nomes dos programas
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Nomes: letter (letras de identificação), n (contador), page, column e row (onde o dispositivo é colocado), unidos com &; pad_digits(page, 2) escreve a página 9 como 09. Sem n, um segundo dispositivo no mesmo lugar recebe .2.
-Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Nomes: letter (letras de identificação), n (contador), page, column e row (onde está a função principal), unidos com &
 Navigators	Navegadores
 Negated	Negado
 Nested in {}	Aninhado em {}
@@ -2078,9 +2087,9 @@ New subsection	Nova subseção
 New swing frame	Novo quadro basculante
 New symbol	Novo símbolo
 New tag for {}	Novo identificador para {}
-New tags	Novos identificadores
 New terminal strip	Nova régua de bornes
 New terminal strip…	Nova régua de bornes…
+New terminals of {}, to be placed from the navigator later	Novos bornes de {}, a posicionar mais tarde pelo navegador
 New title block	Nova legenda
 New token	Novo token
 New tool	Nova ferramenta
@@ -2119,6 +2128,7 @@ No changes since revision {}.	Nenhuma alteração desde a revisão {}.
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	Nenhuma conexão sem cabo aqui. Conexões entre locais precisam de um local (+) no identificador dos dois dispositivos.
 No data of other systems imported yet.	Nenhum dado de outros sistemas importado ainda.
 No designation changes.	Nenhuma designação muda.
+No device	Nenhum dispositivo
 No device has its main function in the box.	Nenhum dispositivo tem sua função principal na caixa.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Nenhum dispositivo tem dados de montagem ainda: atribua peças com dimensões aos dispositivos (Propriedades › Peças).
 No differences to {}.	Nenhuma diferença em relação a {}.
@@ -2145,7 +2155,6 @@ No macro box fits the filter.	Nenhuma caixa de macro corresponde ao filtro.
 No macros yet. Select items in a schematic and save them as a macro.	Ainda não há macros. Selecione itens em um esquema elétrico e salve-os como macro.
 No modules: plug in PLC cards of the schematic.	Nenhum módulo: insira cartões de CLP do esquema elétrico.
 No neighbour to adopt the tag from; it keeps the one it had	Nenhum vizinho de quem assumir a identificação; mantém a que tinha
-No numbers for	Sem números para
 No option fits the filter.	Nenhuma opção corresponde ao filtro.
 No other cabinet in the project	Nenhum outro armário no projeto
 No other symbol fits these placements	Nenhum outro símbolo se ajusta a estas colocações
@@ -2256,11 +2265,11 @@ Number devices	Numerar dispositivos
 Number of points	Número de pontos
 Number of recently used entries	Número de entradas usadas recentemente
 Number of rungs	Número de degraus
+Number of terminals	Número de bornes
 Number of uses	Número de usos
 Number pins	Numerar pinos
 Number prefix	Prefixo de número
 Number terminals	Numerar bornes
-Number the device	Numerar o dispositivo
 Number the pages with every generation	Numerar as páginas a cada geração
 Number the parts	Numerar as peças
 Number wires	Numerar fios
@@ -2416,6 +2425,7 @@ Other service (OpenAI compatible)	Outro serviço (compatível com OpenAI)
 Other values ({})	Outros valores ({})
 Otherwise everything keeps its place	Caso contrário, tudo mantém o seu lugar
 Otherwise from the plant layout, or next to the other line-ups	Caso contrário, a partir do layout da planta ou ao lado das outras fileiras
+Otherwise the designations are the levels of one terminal	Caso contrário, as designações são os níveis de um borne
 Out since {} (pages locked)	Retirado desde {} (páginas bloqueadas)
 Outer diameter (e.g. 8 mm) or DN	Diâmetro externo (por exemplo, 8 mm) ou DN
 Outer walls	Paredes externas
@@ -2658,7 +2668,6 @@ Power and current of the loads of the mains (motors, drives, heaters, power supp
 Power loss not covered by the parts (tech data Power loss: 7.5 W)	Perda de potência não coberta pelas peças (dados técnicos Power loss: 7.5 W)
 Power: {} W	Potência: {} W
 Pre-planning (CSV, Excel)	Pré-planejamento (CSV, Excel)
-Prefix	Prefixo
 Prefix by the kind of the target page	Prefixo conforme o tipo da página de destino
 Press a key…	Pressione uma tecla…
 Pressure: {} bar	Pressão: {} bar
@@ -3377,7 +3386,6 @@ Star a command in Plugin commands to pin it here	Marque um comando com a estrela
 Star: the first point refers to all, the others to it	Estrela: o primeiro ponto refere-se a todos, os outros a ele
 Start again when the page structure changes	Recomeçar quando a estrutura da página mudar
 Start angle	Ângulo inicial
-Start at	Começar em
 Start byte	Byte inicial
 Start of a move: Keep connections the other way round	Início de um movimento: Manter conexões ao contrário
 Start of the arc	Início do arco
@@ -3474,7 +3482,6 @@ Table import failed: {}	Falha na importação da tabela: {}
 Tablet mode	Modo tablet
 Tag field	Campo de identificador
 Tag placed by hand	Identificador posicionado manualmente
-Tags to be numbered later (-K1?)	Identificadores a numerar depois (-K1?)
 Take free numbers from the start value on; otherwise go on after the highest number of what is not numbered	Usar os números livres a partir do valor inicial; caso contrário, continuar após o maior número do que não é numerado
 Take multi-line from the open page	Usar multifilar da página aberta
 Take off all plastic covers	Retirar todas as tampas plásticas
@@ -3527,6 +3534,7 @@ Terminal number, PLC address, potential name …	Número do borne, endereço de 
 Terminal strips, plugs and PLC cards keep their tags	Réguas de bornes, plugues e cartões de CLP mantêm seus identificadores
 Terminals and pins	Bornes e pinos
 Terminals at least	Bornes no mínimo
+Terminals by a numbering pattern, to be placed later	Bornes segundo um padrão de numeração, a posicionar mais tarde
 Terminals with the same jumper number are bridged (same potential). Spare terminals are counted in the bill of materials.	Bornes com o mesmo número de ponte são interligados (mesmo potencial). Os bornes de reserva são contados na lista de materiais.
 Terms separated by ';': key=value (equal), key~text (contains) or text found anywhere	Termos separados por ';': chave=valor (igual), chave~texto (contém) ou texto encontrado em qualquer lugar
 Test connection	Testar conexão
@@ -3739,6 +3747,7 @@ The plugin of wiring is switched off	O plug-in da fiação está desativado
 The plugin {} is switched off	O plugin {} está desativado
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Não foi possível ler os plug-ins mantidos de sessões anteriores. Eles ficam como estão; os plug-ins carregados agora de um arquivo valem só para esta sessão.
 The plugins of the last session are still being read. Try again in a moment.	Os plug-ins da última sessão ainda estão sendo lidos. Tente novamente em instantes.
+The point of the drawing the macro hangs on the cursor by when it is inserted, from its top left corner	O ponto do desenho pelo qual a macro fica presa ao cursor ao ser inserida, a partir do seu canto superior esquerdo
 The point of the page the macro hangs on the cursor by when it is inserted	O ponto da página pelo qual a macro fica presa ao cursor ao ser inserida
 The point the handle is on; choosing one moves the item there	O ponto em que está o ponto de fixação; escolher um move o elemento para lá
 The point the item is held by when it is moved or mounted	O ponto pelo qual o elemento é segurado ao ser movido ou montado
@@ -3771,7 +3780,6 @@ The project of the last session is now kept in the browser's file system.	O proj
 The project server does not answer: changes are not saved on it until the connection is back	O servidor de projetos não responde: as alterações não são salvas nele até a conexão voltar
 The project server has confirmed no save of this session yet	O servidor de projetos ainda não confirmou nenhum salvamento desta sessão
 The project server {} could not open {}.	O servidor de projetos {} não conseguiu abrir {}.
-The project uses the schemes of {}	O projeto usa os esquemas de {}
 The project would be saved as {}. There is a project already, which would be replaced.	O projeto seria guardado como {}. Já existe aí um projeto, que seria substituído.
 The project's list; a change here gives the kind a list of its own.	A lista do projeto; uma alteração aqui dá ao tipo uma lista própria.
 The project's own page templates as a file	Os modelos de página próprios do projeto como arquivo
@@ -3892,6 +3900,7 @@ This editor has the project open: close it, then try again	Este editor tem o pro
 This end is connected; with the other end the wire is wired	Esta extremidade está conectada; com a outra, o fio está fiado
 This format is saved when the property is saved in the property database.	Este formato é salvo quando a propriedade é salva no banco de dados de propriedades.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Este driver gráfico desenha uma janela sem a barra de título do sistema deslocada em relação ao ponteiro do mouse: o OpenECraft a mantém
+This group numbers nothing: choose its device in this project	Este grupo não numera nada: escolha o seu dispositivo neste projeto
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Esta instalação é atualizada pelo seu gerenciador de pacotes ou manualmente: o OpenECraft apenas avisa de uma nova versão.
 This page	Esta página
 This page contains schematic content which is not evaluated on non-schematic pages.	Esta página contém conteúdo de esquema elétrico que não é avaliado em páginas que não são de esquema elétrico.
@@ -3906,6 +3915,7 @@ This representation has no drawing to place	Esta representação não tem desenh
 This value is no longer followed	Este valor não é mais acompanhado
 This value is set by hand	Este valor está definido manualmente
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Esta janela mostra painéis de vários projetos: solte o projeto na janela principal ou na janela de um projeto
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	As do primeiro borne, separadas por vírgulas, o nível inferior primeiro: 1, 1a, 1b, 1PE. O primeiro número delas é incrementado. Um intervalo no fim indica quantos: 1, 1a, 1b, 1PE, 2-4PE ou 1-6.
 Those the function templates of the parts name; a row without one stays as it is	As que os modelos de função das peças indicam; uma linha sem designação fica como está
 Three fingers	Três dedos
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Aqui devem encontrar-se três fios: um na sua direção e dois transversais. Até então a conexão é encadeada na ordem do esquema.
@@ -4014,7 +4024,6 @@ Use for all	Usar para todas
 Use for all pages	Usar para todas as páginas
 Use key	Usar chave
 Use main terminals	Usar bornes principais
-Use schemes	Usar esquemas
 Use the project's list	Usar a lista do projeto
 Use the title bar of the system	Usar a barra de título do sistema
 Used and unused	Usadas e não usadas
@@ -4103,8 +4112,6 @@ Wheel and touch	Roda e toque
 Wheel: zoom · drag: move · click on a room: its floor plan	Roda: zoom · arrastar: mover · clique num ambiente: a sua planta
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	Roda: zoom · arrastar: mover · clique numa sala: sua planta · arrastar um vértice do limite do terreno
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Roda: zoom · clique com o botão direito: cancelar · os gráficos se ajustam a 0,5 mm, os pontos de conexão à grade de 4 mm
-When a symbol is placed	Ao posicionar um símbolo
-When devices the project has already are pasted	Ao colar dispositivos que o projeto já tem
 When it differs from the page	Quando difere da página
 Where	Posição
 Where it is on its way; drag to put it there by hand	Onde ele está em seu curso; arraste para colocá-lo ali manualmente
@@ -4127,7 +4134,6 @@ Whole building	Edifício inteiro
 Whole line-up	Fila inteira
 Whole page	Página inteira
 Whole page: {}	Página inteira: {}
-Whole project	Projeto inteiro
 Whole words	Palavras inteiras
 Width / going	Largura / piso
 Width / height (mm)	Largura / altura (mm)
@@ -4447,6 +4453,7 @@ x {}, z {}	x {}, z {}
 {} could not be imported.	Não foi possível importar {}.
 {} could not be removed from the browser: {}	Não foi possível remover {} do navegador: {}
 {} could not be repaired.	Não foi possível reparar {}.
+{} designations:	{} designações:
 {} details	{} detalhes
 {} device descriptions imported	{} descrições de dispositivo importadas
 {} devices	{} dispositivos
