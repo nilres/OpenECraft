@@ -66,12 +66,6 @@ también sin definición: las referencias cruzadas de sus símbolos de potencial
 *Seguir el potencial*, que lo sigue desde allí. El comando `list_potential_places` (`name` opcional) da lo mismo con los hilos.
 *Colocar símbolo* pone un símbolo de potencial con ese nombre en la página con el próximo clic; para ello la lista incluye también los potenciales definidos sin símbolo.
 
-Un nombre puede ser una **señal** de un potencial: `1L1` tras el interruptor automático de `L1`, elegido en *Señal de* del panel
-Potenciales o con `signal_of` de `set_potential`. La señal toma de su potencial el tipo, la tensión, el color, la sección, el tipo de
-conductor y el artículo que no define. *Seguir el potencial* recorre las señales de un potencial, *Seguir la señal* se queda en una.
-`list_connections` da la `signal`, los formatos de informe leen `connection.signal` y `connection.signal_potential`, y la comprobación de las
-definiciones de potencial notifica una señal cuyo potencial no está definido.
-
 **Solo el número de hilo** en las propiedades de un punto de definición de conexión (`number_only` de los comandos de los puntos de definición) lo convierte
 en un punto para el número y nada más: sus otros valores desaparecen, los comandos rechazan otros nuevos y los hilos conservan los suyos, también el conductor
 del cable. Un color introducido para la conexión en el panel Conexiones va a otro de sus puntos, o a uno nuevo.
@@ -207,10 +201,6 @@ un color, solo en un conductor que también lo indica. Un conductor sin sección
 conexión que pide una. Las conexiones que sirven se quedan; *Reasignar todos los conductores* las
 toma de nuevo en el orden del dibujo. Lo que no encaja en ninguno queda donde está y se indica. Los
 conductores de reserva quedan libres.
-
-*Par de conductores* en las propiedades de un punto de definición de conexión (`pair` de sus comandos) indica el par al que pertenece su conexión:
-Reasignar conductores solo la pone en un conductor de ese par, y `cable_cores` notifica un conductor de otro par. `2`, `2.1` y `2.2` son un solo par: la
-parte tras el punto cuenta sus conductores. Si el campo queda vacío, sirve cualquier conductor.
 
 Una línea trazada a mano sin artículo numera los conductores de su cable nuevo. Con un *Cable estándar* en
 *Conexiones › Cruces de cables…* (`standard_cable --part GEN.CBL-5G2.5`), las conexiones cruzadas reciben los conductores de ese cable
@@ -550,8 +540,6 @@ conexiones por número; *Elegir vista* en su menú (`⋯`) las agrupa por origen
 Un clic elige una conexión y la muestra, Ctrl añade otras y Mayús un rango; número, color, sección, clase y descripción sobre la
 lista son los de las elegidas y se cambian para todas a la vez, en sus puntos de definición; una conexión sin punto
 recibe uno. Un campo vaciado quita el valor, de modo que cuentan la clase, el potencial y el proyecto. Comando: `update_connections`.
-Después de cambiar ahí un número de hilo, el panel ofrece dar el nuevo a las demás conexiones que aún tienen el antiguo (comando
-`carry_over_wire_number`); las conexiones en páginas liberadas y las de un tipo de potencial que la numeración de hilos omite conservan el suyo.
 Las **conexiones sin colocar** unen dos puntos de conexión sin dibujo: *Nueva conexión sin colocar* en el panel, o
 `add_unplaced_connection`. El panel las muestra en cursiva, y las listas y los informes las contienen. La conexión dibujada después entre los dos
 puntos toma sus valores, y la que estaba sin colocar desaparece. *Eliminar colocación* en el menú de una conexión dibujada quita sus hilos y

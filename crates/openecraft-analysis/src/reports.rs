@@ -1502,7 +1502,7 @@ fn potential_list(prj: &Project, nl: &Netlist) -> Table {
     for net in nets {
         let (pins, pages) = potential_cells(prj, net);
         let name = potential_name(prj, net);
-        let def = prj.potential(&name).map(std::borrow::Cow::into_owned).unwrap_or_default();
+        let def = prj.potential(&name).cloned().unwrap_or_default();
         let kind = if prj.potential(&name).is_some() { def.kind.title().to_string() } else { String::new() };
         t.push(vec![name, kind, def.voltage, def.color, def.cross_section, pins, pages], net_place(prj, net));
     }

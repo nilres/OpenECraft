@@ -1,1 +1,0 @@
-- **Signals of a potential:** a potential definition can name the potential it is a signal of (`1L1` of `L1`): it takes the values it does not set from there, *Track potential* runs through all signals of the potential, and connection lists and reports show the signal. `set_potential` takes `signal_of`.

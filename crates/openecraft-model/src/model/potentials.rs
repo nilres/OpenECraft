@@ -2,7 +2,6 @@
 
 
 use serde::{Deserialize, Serialize};
-use std::borrow::Cow;
 use super::options::Item;
 use super::Project;
 use openecraft_i18n::tr;
@@ -65,10 +64,6 @@ fn is_zero(v: &f32) -> bool {
 pub struct PotentialDef {
     /// Potential name as on the potential connection points, e.g. `L1`.
     pub name: String,
-    /// The potential this name is a signal of (`1L1` behind the breaker of `L1`): what the signal does not
-    /// set itself it takes from there ([`Project::potential`]). Empty: a potential.
-    #[serde(skip_serializing_if = "String::is_empty")]
-    pub signal_of: String,
     pub kind: PotentialKind,
     /// e.g. "400 V AC".
     pub voltage: String,
@@ -224,51 +219,16 @@ impl Preset {
     }
 }
 
-/// Gives the signals of the potential `old` in `potentials` and the counter potentials that name it its new name.
-pub fn rename_references(potentials: &mut [PotentialDef], old: &str, new: &str) {
+/// Gives the counter potentials of `potentials` that name the potential `old` its new name.
+pub fn rename_counters(potentials: &mut [PotentialDef], old: &str, new: &str) {
     if !old.is_empty() {
-        potentials.iter_mut().flat_map(|d| std::iter::once(&mut d.signal_of).chain(&mut d.counters)).filter(|n| *n == old).for_each(|n| *n = new.to_string());
+        potentials.iter_mut().flat_map(|d| &mut d.counters).filter(|c| *c == old).for_each(|c| *c = new.to_string());
     }
 }
 
 impl Project {
-    /// The definition of the potential or signal `name`; a signal with the values it does not set itself
-    /// taken from its potential ([`Project::potential_of`]). What it sets itself: [`Project::potentials`].
-    pub fn potential(&self, name: &str) -> Option<Cow<'_, PotentialDef>> {
-        let d = self.potentials.iter().find(|p| p.name == name)?;
-        let Some(of) = self.potential_of(d) else { return Some(Cow::Borrowed(d)) };
-        let mut d = d.clone();
-        if d.kind == PotentialKind::Other {
-            d.kind = of.kind;
-        }
-        if d.frequency == 0.0 {
-            d.frequency = of.frequency;
-        }
-        if d.counters.is_empty() {
-            d.counters.clone_from(&of.counters);
-        }
-        for (own, given) in [(&mut d.voltage, &of.voltage), (&mut d.color, &of.color), (&mut d.cross_section, &of.cross_section), (&mut d.wire_type, &of.wire_type), (&mut d.part, &of.part), (&mut d.layer, &of.layer)] {
-            if own.is_empty() {
-                own.clone_from(given);
-            }
-        }
-        Some(Cow::Owned(d))
-    }
-
-    /// The definition of the potential the definition `d` is a signal of; none for a potential, and
-    /// where the name it states is unknown or that of a signal.
-    pub fn potential_of(&self, d: &PotentialDef) -> Option<&PotentialDef> {
-        self.potentials.iter().find(|p| !d.signal_of.is_empty() && p.name == d.signal_of && p.signal_of.is_empty() && p.name != d.name)
-    }
-
-    /// The name of the potential of `name`: that of its potential for a signal, else itself.
-    pub fn potential_root<'a>(&'a self, name: &'a str) -> &'a str {
-        self.potentials.iter().find(|p| p.name == name).and_then(|d| self.potential_of(d)).map_or(name, |p| p.name.as_str())
-    }
-
-    /// Gives the signals of the potential `old` and the counter potentials that name it its new name.
-    pub fn rename_signal_potential(&mut self, old: &str, new: &str) {
-        rename_references(&mut self.potentials, old, new);
+    pub fn potential(&self, name: &str) -> Option<&PotentialDef> {
+        self.potentials.iter().find(|p| p.name == name)
     }
 
     /// The connection class `name`; none for an empty or unknown name.
@@ -328,7 +288,7 @@ impl Project {
         for d in preset.defs() {
             match self.potentials.iter_mut().find(|p| p.name == d.name) {
                 // It names nothing else: that stays.
-                Some(p) => *p = PotentialDef { signal_of: std::mem::take(&mut p.signal_of), frequency: p.frequency, counters: std::mem::take(&mut p.counters), wire_type: std::mem::take(&mut p.wire_type), part: std::mem::take(&mut p.part), layer: std::mem::take(&mut p.layer), ..d },
+                Some(p) => *p = PotentialDef { frequency: p.frequency, counters: std::mem::take(&mut p.counters), wire_type: std::mem::take(&mut p.wire_type), part: std::mem::take(&mut p.part), layer: std::mem::take(&mut p.layer), ..d },
                 None => self.potentials.push(d),
             }
         }

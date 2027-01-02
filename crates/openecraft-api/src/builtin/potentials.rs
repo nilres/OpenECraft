@@ -7,7 +7,7 @@ use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
-use openecraft_core::potentials::{normalize_color, ColorCode, ConnectionClass, PotentialDef, PotentialKind, Preset, MAX_FREQUENCY};
+use openecraft_core::potentials::{normalize_color, ColorCode, ConnectionClass, PotentialDef, PotentialKind, Preset, rename_counters, MAX_FREQUENCY};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -44,7 +44,6 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             param("name", Kind::Str, tr_const!("Potential name, e.g. L1 or +24V")),
             optional("new_name", Kind::Str, tr_const!("New name")),
-            optional("signal_of", Kind::Str, tr_const!("Potential this name is a signal of, e.g. L1 for 1L1 behind a breaker; what the signal does not set it takes from there (empty: a potential)")),
             optional("kind", Kind::Str, tr_const!("l, n, pe, dc_plus, dc_minus, signal or other")),
             optional("voltage", Kind::Str, tr_const!("Voltage, e.g. 400 V AC")),
             optional("frequency", Kind::Num, tr_const!("Frequency in Hz (0: not set)")),
@@ -192,7 +191,6 @@ fn counters(prj: &Project, name: &str, v: &Value) -> Result<Vec<String>, String>
 fn def_json(d: &PotentialDef) -> Value {
     json!({
         "name": d.name,
-        "signal_of": d.signal_of,
         "kind": kind_name(d.kind),
         "voltage": d.voltage,
         "frequency": d.frequency,
@@ -288,13 +286,6 @@ fn set_potential(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 return Err(crate::coded(crate::ErrorKind::NameConflict, tr_fmt!("Potential {} already exists", new)));
             }
         }
-        let signal_of = a.str("signal_of").map(str::trim);
-        if let Some(of) = signal_of.filter(|of| !of.is_empty()) {
-            let known = prj.potentials.iter().find(|p| p.name == of).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No potential definition {}", of)))?;
-            if of == name || !known.signal_of.is_empty() || prj.potentials.iter().any(|p| p.signal_of == name) {
-                return Err(tr_fmt!("{} cannot be a signal of {}: a signal belongs to a potential that is no signal itself", name, of));
-            }
-        }
         let color = a.str("color").map(|v| wire_color(prj, v)).transpose()?;
         let cross = a.str("cross_section").map(cross_section).transpose()?;
         let layer = line_layer_arg(prj, a)?;
@@ -334,12 +325,9 @@ fn set_potential(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(c) = counters {
             d.counters = c;
         }
-        if let Some(of) = signal_of {
-            d.signal_of = of.into();
-        }
         if let Some(new) = a.str("new_name") {
             d.name = new.trim().into();
-            prj.rename_signal_potential(&name, new.trim());
+            rename_counters(&mut prj.potentials, &name, new.trim());
         }
         Ok(def_json(&prj.potentials[i]))
     })

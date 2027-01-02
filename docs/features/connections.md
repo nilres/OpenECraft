@@ -64,12 +64,6 @@ without a definition: the cross references of its potential symbols and interrup
 *Track potential*, which tracks it from there. The command `list_potential_places` (optional `name`) gives the same with the wires.
 *Place symbol* puts a potential symbol of the name on the page with the next click; the defined potentials without a symbol are listed for it too.
 
-A name can be a **signal** of a potential: `1L1` behind the breaker of `L1`, chosen in *Signal of* of the Potentials pane or with
-`signal_of` of `set_potential`. The signal takes type, voltage, colour, cross-section, wire type and part from its potential where it sets
-none itself. *Track potential* runs through the signals of a potential, *Track signal* stays on one. `list_connections` gives the
-`signal`, report formats read `connection.signal` and `connection.signal_potential`, and the check of the potential definitions reports a
-signal whose potential is not defined.
-
 **Only the wire number** in the properties of a connection definition point (`number_only` of the commands of the definition points) makes it a point for
 the number and nothing else: its other values go, the commands refuse new ones, and the wires keep theirs, the cable core too. A
 colour typed for the connection in the Connections pane goes to another of its points, or to a new one.
@@ -194,10 +188,6 @@ whose wire or potential states a cross-section, or whose wire states a colour, o
 states it too. A core without a cross-section is no answer to a connection that asks for one.
 Connections that fit stay; *Reassign all cores* takes them anew in the order of the drawing. What no
 core fits stays where it is and is named. Spare cores are left free.
-
-*Core pair* in the properties of a connection definition point (`pair` of its commands) names the pair its connection belongs to: Reassign cores
-puts it on a core of that pair only, and `cable_cores` reports a core of another pair. `2`, `2.1` and `2.2` are one pair: the part behind the dot
-counts its cores. Left empty, any core will do.
 
 **Conductor through a current transformer**: with *The conductor passes through* in the properties of a current transformer (`function.conductor_passes`) the
 conductor of its primary runs through it in one piece, as in a ring or bar transformer. The connection then goes from the device before it to the device
@@ -510,8 +500,6 @@ connections by number; *Choose view* in its menu (`⋯`) groups them by source a
 A click chooses a connection and shows it, Ctrl adds others and Shift a range; number, colour, cross-section, class and description above
 the list belong to the chosen ones and are changed for all of them at once, on their definition points; a connection without a point
 gets one. An emptied field takes the value off again, so that class, potential and project count. Command: `update_connections`.
-After a wire number changed there, the pane offers to give the new one to the other connections that still have the old one (command
-`carry_over_wire_number`); connections on released pages and those of a potential kind the wire numbering leaves out keep theirs.
 **Unplaced connections** join two connection points without a drawing: *New unplaced connection* in the pane, or
 `add_unplaced_connection`. The pane shows them in italics, and the lists and reports contain them. The connection drawn between the two
 points later takes over their values, and the unplaced one is gone. *Delete placement* in the menu of a drawn connection takes its wires away and
