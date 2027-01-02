@@ -6654,3 +6654,8 @@ Lay from terminal strip	Verlegen von Klemmenleiste	Poser depuis le bornier	Tende
 On free terminals	An freie Klemmen	Sur des bornes libres	En bornes libres
 On new spare terminals	An neue Reserveklemmen	Sur de nouvelles bornes de réserve	En nuevos bornes de reserva
 to {}	nach {}	vers {}	a {}
+All cables shown	Alle gezeigten Kabel	Tous les câbles affichés	Todos los cables mostrados
+Cables changed: {}, nothing to do: {}, left out: {}.	Geänderte Kabel: {}, nichts zu tun: {}, ausgelassen: {}.	Câbles modifiés : {}, rien à faire : {}, laissés de côté : {}.	Cables modificados: {}, nada que hacer: {}, omitidos: {}.
+Connections or cores without a match: {}	Verbindungen oder Adern ohne Gegenstück: {}	Liaisons ou conducteurs sans correspondance : {}	Conexiones o conductores sin correspondencia: {}
+Further cables left out: {}	Weitere ausgelassene Kabel: {}	Autres câbles laissés de côté : {}	Otros cables omitidos: {}
+One step on every cable of the list below; one undo step	Ein Schritt für jedes Kabel der Liste unten; ein Schritt für Rückgängig	Une étape sur chaque câble de la liste ci-dessous ; une seule étape d'annulation	Un paso en cada cable de la lista de abajo; un solo paso de deshacer

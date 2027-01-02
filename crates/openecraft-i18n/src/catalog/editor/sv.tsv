@@ -4437,3 +4437,8 @@ Lay from terminal strip	Förlägg från plintrad
 On free terminals	På lediga plintar
 On new spare terminals	På nya reservplintar
 to {}	till {}
+All cables shown	Alla visade kablar
+Cables changed: {}, nothing to do: {}, left out: {}.	Ändrade kablar: {}, inget att göra: {}, utelämnade: {}.
+Connections or cores without a match: {}	Förbindningar eller ledare utan motsvarighet: {}
+Further cables left out: {}	Ytterligare utelämnade kablar: {}
+One step on every cable of the list below; one undo step	Ett steg på varje kabel i listan nedan; ett ångra-steg

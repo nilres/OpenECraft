@@ -1030,6 +1030,9 @@ and the free shield cores in `shields_left`, and `list_cable_cores` names the te
 `from` and `to` name the two strips for a cable
 without a drawn connection, or one on several pairs of strips. With `free_terminals` it puts the cores on terminals of the strips that are on no page and that nothing connects
 instead of making new ones; `without_terminal` names the cores left.
+`run_on_cables` (`step`, `cables`, `dry_run`) does `reassign_cores` or one of these two on several cables in one undo step: `reassign`,
+`reassign_all`, `collect`, `spare_terminals` or `free_terminals`; `cables` answers for each and `skipped` names those
+left out with the `reason`.
 The check `core_count_mismatch` reports a cable whose number of cores differs from
 the cores its part names.
 A line bundles one medium (`media` of `add_cable` and `set_cable`: `cable`, `conduit`, `pipe`, `hose` or

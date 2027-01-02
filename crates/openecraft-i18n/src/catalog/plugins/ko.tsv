@@ -1978,3 +1978,8 @@ Put the cores on terminals the strips have on no page yet and that nothing conne
 Give both terminal strips, from and to, or none	두 단자대 from과 to를 모두 지정하거나 모두 지정하지 마십시오
 Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	케이블이 시작되는 단자대의 태그. 아직 두 단자대에 없거나 세 개 이상의 단자대에 있는 케이블에 사용하며 to와 함께 지정
 Tag of the terminal strip the cable goes to; with from	케이블이 도착하는 단자대의 태그. from과 함께 지정
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	여러 케이블에 한 단계를 실행하며 전체를 한 번에 실행 취소할 수 있습니다: reassign 또는 reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals 또는 free_terminals (connect_spare_cores). 단계를 실행할 수 없는 케이블은 제외되고 skipped에 이유와 함께 표시됩니다
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	단계: reassign, reassign_all, collect, spare_terminals 또는 free_terminals
+Unknown step: {}	알 수 없는 단계: {}
+Only list what would be done, change nothing	실행될 내용만 나열하고 아무것도 변경하지 않음
+Only these cables (tags, separated by blanks)	이 케이블만 (태그를 공백으로 구분)

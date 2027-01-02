@@ -4437,3 +4437,8 @@ Lay from terminal strip	Læg fra klemrække
 On free terminals	På frie klemmer
 On new spare terminals	På nye reserveklemmer
 to {}	til {}
+All cables shown	Alle viste kabler
+Cables changed: {}, nothing to do: {}, left out: {}.	Ændrede kabler: {}, intet at gøre: {}, udeladt: {}.
+Connections or cores without a match: {}	Forbindelser eller ledere uden modstykke: {}
+Further cables left out: {}	Yderligere udeladte kabler: {}
+One step on every cable of the list below; one undo step	Ét trin på hvert kabel i listen nedenfor; ét fortryd-trin

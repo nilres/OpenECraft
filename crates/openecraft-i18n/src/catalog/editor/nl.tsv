@@ -4437,3 +4437,8 @@ Lay from terminal strip	Leggen vanaf klemmenstrook
 On free terminals	Op vrije klemmen
 On new spare terminals	Op nieuwe reserveklemmen
 to {}	naar {}
+All cables shown	Alle getoonde kabels
+Cables changed: {}, nothing to do: {}, left out: {}.	Gewijzigde kabels: {}, niets te doen: {}, overgeslagen: {}.
+Connections or cores without a match: {}	Verbindingen of aders zonder tegenhanger: {}
+Further cables left out: {}	Verdere overgeslagen kabels: {}
+One step on every cable of the list below; one undo step	Eén stap op elke kabel van de lijst hieronder; één stap ongedaan maken

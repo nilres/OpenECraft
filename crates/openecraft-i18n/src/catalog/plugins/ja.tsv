@@ -1978,3 +1978,8 @@ Put the cores on terminals the strips have on no page yet and that nothing conne
 Give both terminal strips, from and to, or none	両方の端子台 (from と to) を指定するか、どちらも指定しないでください
 Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	ケーブルの始点の端子台の記号。まだ 2 つの端子台にないケーブル、または 3 つ以上の端子台にあるケーブル用。to と一緒に指定
 Tag of the terminal strip the cable goes to; with from	ケーブルの終点の端子台の記号。from と一緒に指定
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	複数のケーブルに 1 つの操作を行い、全体を 1 回で元に戻せます: reassign または reassign_all (reassign_cores)、collect (collect_cable_connections)、spare_terminals または free_terminals (connect_spare_cores)。操作できないケーブルは対象外とし、skipped に理由とともに示します
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	操作: reassign, reassign_all, collect, spare_terminals または free_terminals
+Unknown step: {}	不明な操作: {}
+Only list what would be done, change nothing	実行される内容を一覧表示するだけで、何も変更しない
+Only these cables (tags, separated by blanks)	これらのケーブルのみ (記号を空白で区切る)

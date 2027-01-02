@@ -4437,3 +4437,8 @@ Lay from terminal strip	Posa dalla morsettiera
 On free terminals	Su morsetti liberi
 On new spare terminals	Su nuovi morsetti di riserva
 to {}	a {}
+All cables shown	Tutti i cavi visualizzati
+Cables changed: {}, nothing to do: {}, left out: {}.	Cavi modificati: {}, nulla da fare: {}, tralasciati: {}.
+Connections or cores without a match: {}	Collegamenti o conduttori senza corrispondenza: {}
+Further cables left out: {}	Altri cavi tralasciati: {}
+One step on every cable of the list below; one undo step	Un passaggio su ogni cavo dell'elenco sottostante; un solo passo di annullamento

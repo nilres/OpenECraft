@@ -4298,3 +4298,8 @@ Lay from terminal strip	단자대에서 배선
 On free terminals	빈 단자에
 On new spare terminals	새 예비 단자에
 to {}	{}(으)로
+All cables shown	표시된 모든 케이블
+Cables changed: {}, nothing to do: {}, left out: {}.	변경된 케이블: {}, 할 일 없음: {}, 제외됨: {}.
+Connections or cores without a match: {}	일치하는 항목이 없는 연결 또는 심선: {}
+Further cables left out: {}	그 밖에 제외된 케이블: {}
+One step on every cable of the list below; one undo step	아래 목록의 모든 케이블에 한 단계를 실행합니다. 실행 취소는 한 번입니다

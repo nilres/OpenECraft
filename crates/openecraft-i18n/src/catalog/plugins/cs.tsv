@@ -2005,3 +2005,8 @@ Put the cores on terminals the strips have on no page yet and that nothing conne
 Give both terminal strips, from and to, or none	Uveďte obě svorkovnice, from a to, nebo žádnou
 Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Označení svorkovnice, od které kabel vede, pro kabel, který ještě není na dvou svorkovnicích nebo je na více než dvou; s to
 Tag of the terminal strip the cable goes to; with from	Označení svorkovnice, ke které kabel vede; s from
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Provede jeden krok na více kabelech, vše v jednom kroku zpět: reassign nebo reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals nebo free_terminals (connect_spare_cores). Kabel, na kterém krok nelze provést, se vynechá a uvede ve skipped s důvodem
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	Krok: reassign, reassign_all, collect, spare_terminals nebo free_terminals
+Unknown step: {}	Neznámý krok: {}
+Only list what would be done, change nothing	Pouze vypsat, co by se provedlo, nic neměnit
+Only these cables (tags, separated by blanks)	Pouze tyto kabely (označení oddělená mezerami)

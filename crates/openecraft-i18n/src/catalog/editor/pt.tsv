@@ -4433,3 +4433,8 @@ Lay from terminal strip	Lançar a partir da régua de bornes
 On free terminals	Em bornes livres
 On new spare terminals	Em novos bornes de reserva
 to {}	para {}
+All cables shown	Todos os cabos mostrados
+Cables changed: {}, nothing to do: {}, left out: {}.	Cabos alterados: {}, nada a fazer: {}, omitidos: {}.
+Connections or cores without a match: {}	Conexões ou condutores sem correspondência: {}
+Further cables left out: {}	Outros cabos omitidos: {}
+One step on every cable of the list below; one undo step	Um passo em cada cabo da lista abaixo; um único passo de desfazer

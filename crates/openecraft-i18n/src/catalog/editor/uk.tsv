@@ -4432,3 +4432,8 @@ Lay from terminal strip	Прокласти від клемної колодки
 On free terminals	На вільних клемах
 On new spare terminals	На нових резервних клемах
 to {}	до {}
+All cables shown	Усі показані кабелі
+Cables changed: {}, nothing to do: {}, left out: {}.	Змінено кабелів: {}, нічого робити: {}, пропущено: {}.
+Connections or cores without a match: {}	З'єднань або жил без відповідника: {}
+Further cables left out: {}	Ще пропущено кабелів: {}
+One step on every cable of the list below; one undo step	Один крок для кожного кабелю списку нижче; один крок скасування

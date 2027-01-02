@@ -2004,3 +2004,8 @@ Put the cores on terminals the strips have on no page yet and that nothing conne
 Give both terminal strips, from and to, or none	Adja meg mindkét sorkapcsot, a from és a to értéket, vagy egyiket sem
 Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Annak a sorkapocsnak a jele, ahonnan a kábel jön, olyan kábelhez, amely még nincs két sorkapcson, vagy kettőnél többön van; a to értékkel együtt
 Tag of the terminal strip the cable goes to; with from	Annak a sorkapocsnak a jele, ahová a kábel megy; a from értékkel együtt
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Egy lépést hajt végre több kábelen, mindent egyetlen visszavonási lépésben: reassign vagy reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals vagy free_terminals (connect_spare_cores). Az a kábel, amelyen a lépés nem lehetséges, kimarad, és a skipped az okkal együtt megnevezi
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	A lépés: reassign, reassign_all, collect, spare_terminals vagy free_terminals
+Unknown step: {}	Ismeretlen lépés: {}
+Only list what would be done, change nothing	Csak annak felsorolása, ami történne, semmi sem változik
+Only these cables (tags, separated by blanks)	Csak ezek a kábelek (jelek szóközzel elválasztva)

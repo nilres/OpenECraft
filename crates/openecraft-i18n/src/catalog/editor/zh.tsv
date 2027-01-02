@@ -4296,3 +4296,8 @@ Lay from terminal strip	从端子排敷设
 On free terminals	连接到空闲端子
 On new spare terminals	连接到新的备用端子
 to {}	到 {}
+All cables shown	所有显示的电缆
+Cables changed: {}, nothing to do: {}, left out: {}.	已更改的电缆：{}，无需处理：{}，已跳过：{}。
+Connections or cores without a match: {}	没有匹配的连接或线芯：{}
+Further cables left out: {}	其他跳过的电缆：{}
+One step on every cable of the list below; one undo step	对下面列表中的每根电缆执行一个步骤；只有一个撤销步骤

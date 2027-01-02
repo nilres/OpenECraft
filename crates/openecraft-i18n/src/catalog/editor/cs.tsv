@@ -4433,3 +4433,8 @@ Lay from terminal strip	Položit od svorkovnice
 On free terminals	Na volné svorky
 On new spare terminals	Na nové rezervní svorky
 to {}	k {}
+All cables shown	Všechny zobrazené kabely
+Cables changed: {}, nothing to do: {}, left out: {}.	Změněné kabely: {}, nic k provedení: {}, vynechané: {}.
+Connections or cores without a match: {}	Spojení nebo žíly bez protějšku: {}
+Further cables left out: {}	Další vynechané kabely: {}
+One step on every cable of the list below; one undo step	Jeden krok na každém kabelu seznamu níže; jeden krok zpět

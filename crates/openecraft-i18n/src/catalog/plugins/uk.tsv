@@ -2004,3 +2004,8 @@ Put the cores on terminals the strips have on no page yet and that nothing conne
 Give both terminal strips, from and to, or none	Вкажіть обидві клемні колодки, from і to, або жодної
 Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Позначення клемної колодки, від якої йде кабель, для кабелю, який ще не на двох колодках або більш ніж на двох; разом із to
 Tag of the terminal strip the cable goes to; with from	Позначення клемної колодки, до якої йде кабель; разом із from
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Виконує один крок для кількох кабелів, усе за один крок скасування: reassign або reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals або free_terminals (connect_spare_cores). Кабель, для якого крок неможливий, пропускається і вказується в skipped із причиною
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	Крок: reassign, reassign_all, collect, spare_terminals або free_terminals
+Unknown step: {}	Невідомий крок: {}
+Only list what would be done, change nothing	Лише показати, що було б зроблено, нічого не змінювати
+Only these cables (tags, separated by blanks)	Лише ці кабелі (позначення через пробіл)

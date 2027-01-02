@@ -4432,3 +4432,8 @@ Lay from terminal strip	Pozează de la șirul de cleme
 On free terminals	La cleme libere
 On new spare terminals	La cleme de rezervă noi
 to {}	la {}
+All cables shown	Toate cablurile afișate
+Cables changed: {}, nothing to do: {}, left out: {}.	Cabluri modificate: {}, nimic de făcut: {}, omise: {}.
+Connections or cores without a match: {}	Conexiuni sau conductoare fără corespondent: {}
+Further cables left out: {}	Alte cabluri omise: {}
+One step on every cable of the list below; one undo step	Un pas pe fiecare cablu din lista de mai jos; un singur pas de anulare

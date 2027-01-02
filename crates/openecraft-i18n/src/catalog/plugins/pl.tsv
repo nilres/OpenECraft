@@ -2008,3 +2008,8 @@ Put the cores on terminals the strips have on no page yet and that nothing conne
 Give both terminal strips, from and to, or none	Podaj obie listwy zaciskowe, from i to, albo żadną
 Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Oznaczenie listwy zaciskowej, od której biegnie kabel, dla kabla, który nie jest jeszcze na dwóch listwach lub jest na więcej niż dwóch; z to
 Tag of the terminal strip the cable goes to; with from	Oznaczenie listwy zaciskowej, do której biegnie kabel; z from
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Wykonuje jeden krok na wielu kablach, wszystko w jednym kroku cofania: reassign lub reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals lub free_terminals (connect_spare_cores). Kabel, na którym krok jest niemożliwy, jest pomijany i podawany w skipped z powodem
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	Krok: reassign, reassign_all, collect, spare_terminals lub free_terminals
+Unknown step: {}	Nieznany krok: {}
+Only list what would be done, change nothing	Tylko wyświetlić, co zostałoby zrobione, nic nie zmieniać
+Only these cables (tags, separated by blanks)	Tylko te kable (oznaczenia rozdzielone spacjami)

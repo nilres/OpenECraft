@@ -4442,3 +4442,8 @@ Lay from terminal strip	Ułóż od listwy zaciskowej
 On free terminals	Na wolnych zaciskach
 On new spare terminals	Na nowych zaciskach rezerwowych
 to {}	do {}
+All cables shown	Wszystkie pokazane kable
+Cables changed: {}, nothing to do: {}, left out: {}.	Zmienione kable: {}, nic do zrobienia: {}, pominięte: {}.
+Connections or cores without a match: {}	Połączenia lub żyły bez odpowiednika: {}
+Further cables left out: {}	Dalsze pominięte kable: {}
+One step on every cable of the list below; one undo step	Jeden krok na każdym kablu poniższej listy; jeden krok cofania

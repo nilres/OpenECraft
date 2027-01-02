@@ -4303,3 +4303,8 @@ Lay from terminal strip	端子台から敷設
 On free terminals	空き端子に接続
 On new spare terminals	新しい予備端子に接続
 to {}	{} へ
+All cables shown	表示中のすべてのケーブル
+Cables changed: {}, nothing to do: {}, left out: {}.	変更したケーブル: {}、変更なし: {}、対象外: {}。
+Connections or cores without a match: {}	対応するものがない接続または芯線: {}
+Further cables left out: {}	その他の対象外のケーブル: {}
+One step on every cable of the list below; one undo step	下の一覧の各ケーブルに 1 つの操作を行います。元に戻す操作は 1 回です

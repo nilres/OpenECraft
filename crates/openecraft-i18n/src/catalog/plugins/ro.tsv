@@ -2004,3 +2004,8 @@ Put the cores on terminals the strips have on no page yet and that nothing conne
 Give both terminal strips, from and to, or none	Indicați ambele șiruri de cleme, from și to, sau niciunul
 Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Eticheta șirului de cleme de la care vine cablul, pentru un cablu care nu este încă pe două șiruri sau este pe mai mult de două; cu to
 Tag of the terminal strip the cable goes to; with from	Eticheta șirului de cleme la care merge cablul; cu from
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Execută un pas pe mai multe cabluri, totul într-un singur pas de anulare: reassign sau reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals sau free_terminals (connect_spare_cores). Un cablu pe care pasul nu este posibil este omis și indicat în skipped cu motivul
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	Pasul: reassign, reassign_all, collect, spare_terminals sau free_terminals
+Unknown step: {}	Pas necunoscut: {}
+Only list what would be done, change nothing	Doar listează ce s-ar face, nu modifică nimic
+Only these cables (tags, separated by blanks)	Doar aceste cabluri (etichete separate prin spații)

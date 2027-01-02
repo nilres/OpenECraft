@@ -4573,3 +4573,8 @@ Lay from terminal strip	Klemens dizisinden döşe
 On free terminals	Boş klemenslere
 On new spare terminals	Yeni yedek klemenslere
 to {}	hedef: {}
+All cables shown	Gösterilen tüm kablolar
+Cables changed: {}, nothing to do: {}, left out: {}.	Değiştirilen kablolar: {}, yapılacak bir şey yok: {}, atlanan: {}.
+Connections or cores without a match: {}	Karşılığı olmayan bağlantılar veya damarlar: {}
+Further cables left out: {}	Atlanan diğer kablolar: {}
+One step on every cable of the list below; one undo step	Aşağıdaki listenin her kablosunda bir adım; tek geri alma adımı

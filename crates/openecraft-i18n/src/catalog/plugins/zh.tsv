@@ -1978,3 +1978,8 @@ Put the cores on terminals the strips have on no page yet and that nothing conne
 Give both terminal strips, from and to, or none	请同时指定两个端子排 from 和 to，或都不指定
 Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	电缆起始端子排的标识，用于尚未在两个端子排上或在两个以上端子排上的电缆；与 to 一起使用
 Tag of the terminal strip the cable goes to; with from	电缆到达的端子排的标识；与 from 一起使用
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	对多根电缆执行一个步骤，全部为一个撤销步骤：reassign 或 reassign_all (reassign_cores)、collect (collect_cable_connections)、spare_terminals 或 free_terminals (connect_spare_cores)。无法执行该步骤的电缆将被跳过，并在 skipped 中列出原因
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	步骤：reassign, reassign_all, collect, spare_terminals 或 free_terminals
+Unknown step: {}	未知步骤：{}
+Only list what would be done, change nothing	仅列出将要执行的操作，不做任何更改
+Only these cables (tags, separated by blanks)	仅这些电缆（标识，以空格分隔）

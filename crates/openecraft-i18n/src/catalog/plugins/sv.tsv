@@ -2005,3 +2005,8 @@ Put the cores on terminals the strips have on no page yet and that nothing conne
 Give both terminal strips, from and to, or none	Ange båda plintraderna, from och to, eller ingen
 Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Beteckning på plintraden som kabeln kommer från, för en kabel som ännu inte är på två rader eller är på fler än två; med to
 Tag of the terminal strip the cable goes to; with from	Beteckning på plintraden som kabeln går till; med from
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Utför ett steg på flera kablar, allt i ett ångra-steg: reassign eller reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals eller free_terminals (connect_spare_cores). En kabel där steget inte är möjligt utelämnas och anges i skipped med orsaken
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	Steget: reassign, reassign_all, collect, spare_terminals eller free_terminals
+Unknown step: {}	Okänt steg: {}
+Only list what would be done, change nothing	Lista bara vad som skulle göras, ändra inget
+Only these cables (tags, separated by blanks)	Endast dessa kablar (beteckningar, åtskilda med blanksteg)

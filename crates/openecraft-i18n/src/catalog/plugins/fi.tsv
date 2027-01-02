@@ -3702,3 +3702,8 @@ Put the cores on terminals the strips have on no page yet and that nothing conne
 Give both terminal strips, from and to, or none	Anna molemmat riviliittimet, from ja to, tai ei kumpaakaan
 Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Sen riviliittimen tunnus, josta kaapeli tulee, kaapelille, joka ei ole vielä kahdessa riviliittimessä tai on useammassa kuin kahdessa; yhdessä to:n kanssa
 Tag of the terminal strip the cable goes to; with from	Sen riviliittimen tunnus, johon kaapeli menee; yhdessä from:n kanssa
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Tekee yhden vaiheen usealle kaapelille yhtenä kumoamisvaiheena: reassign tai reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals tai free_terminals (connect_spare_cores). Kaapeli, jolle vaihetta ei voi tehdä, ohitetaan ja nimetään kohdassa skipped syyn kanssa
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	Vaihe: reassign, reassign_all, collect, spare_terminals tai free_terminals
+Unknown step: {}	Tuntematon vaihe: {}
+Only list what would be done, change nothing	Luettele vain, mitä tehtäisiin, älä muuta mitään
+Only these cables (tags, separated by blanks)	Vain nämä kaapelit (tunnukset välilyönnein erotettuina)

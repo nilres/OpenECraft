@@ -2095,3 +2095,8 @@ Put the cores on terminals the strips have on no page yet and that nothing conne
 Give both terminal strips, from and to, or none	Her iki klemens dizisini de, from ve to, belirtin veya hiçbirini belirtmeyin
 Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Kablonun geldiği klemens dizisinin etiketi; henüz iki dizide olmayan veya ikiden fazla dizide olan bir kablo için; to ile birlikte
 Tag of the terminal strip the cable goes to; with from	Kablonun gittiği klemens dizisinin etiketi; from ile birlikte
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Birden çok kabloda bir adımı tek geri alma adımında uygular: reassign veya reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals veya free_terminals (connect_spare_cores). Adımın uygulanamadığı kablo atlanır ve nedeniyle birlikte skipped içinde belirtilir
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	Adım: reassign, reassign_all, collect, spare_terminals veya free_terminals
+Unknown step: {}	Bilinmeyen adım: {}
+Only list what would be done, change nothing	Yalnızca ne yapılacağını listele, hiçbir şeyi değiştirme
+Only these cables (tags, separated by blanks)	Yalnızca bu kablolar (boşlukla ayrılmış etiketler)

@@ -2005,3 +2005,8 @@ Put the cores on terminals the strips have on no page yet and that nothing conne
 Give both terminal strips, from and to, or none	Indicare entrambe le morsettiere, from e to, oppure nessuna
 Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Sigla della morsettiera da cui viene il cavo, per un cavo che non è ancora su due morsettiere o è su più di due; con to
 Tag of the terminal strip the cable goes to; with from	Sigla della morsettiera a cui va il cavo; con from
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Esegue un passaggio su più cavi, tutto in un solo passo di annullamento: reassign o reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals o free_terminals (connect_spare_cores). Un cavo su cui il passaggio non è possibile viene tralasciato e indicato in skipped con il motivo
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	Il passaggio: reassign, reassign_all, collect, spare_terminals o free_terminals
+Unknown step: {}	Passaggio sconosciuto: {}
+Only list what would be done, change nothing	Elencare solo ciò che verrebbe fatto, non modificare nulla
+Only these cables (tags, separated by blanks)	Solo questi cavi (sigle, separate da spazi)

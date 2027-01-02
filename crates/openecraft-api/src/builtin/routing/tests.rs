@@ -256,6 +256,8 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("collect_cable_connections", json!({ "cable": "-W1" }));
     c.prj = two_strips();
     c.step("connect_spare_cores", json!({ "cable": "-W1" }));
+    c.prj = a_wire_beside_the_cable();
+    c.step("run_on_cables", json!({ "step": "collect" }));
     c.covers(CTX_COMMANDS);
 }
 
@@ -1708,4 +1710,43 @@ fn a_predefined_cable_is_laid_from_strip_to_strip() {
     let cores = run(&mut s, "list_cable_cores", json!({ "cable": "-W2" })).unwrap();
     let ends = cores["cores"][0]["spare_terminals"].as_array().unwrap();
     assert!(ends[0].as_str().unwrap().starts_with("-X1") && ends[1].as_str().unwrap().starts_with("-X2"), "{cores}");
+}
+
+/// One step on several cables is one undo step; a cable it cannot be done on is named, the others are done.
+#[test]
+fn a_step_runs_on_several_cables() {
+    let mut s = crate::builtin::testing::with_project(a_wire_beside_the_cable());
+    run(&mut s, "add_cable", json!({ "tag": "-W2", "cores": "1 2" })).unwrap();
+    assert!(run(&mut s, "run_on_cables", json!({ "step": "paint" })).unwrap_err().contains("paint"));
+    assert!(run(&mut s, "run_on_cables", json!({ "step": "collect", "cables": "-W1 -W9" })).unwrap_err().contains("-W9"));
+    let before = s.project().unwrap().to_json();
+    let dry = run(&mut s, "run_on_cables", json!({ "step": "collect", "dry_run": true })).unwrap();
+    assert_eq!(s.project().unwrap().to_json(), before, "a dry run changes nothing");
+    let done = run(&mut s, "run_on_cables", json!({ "step": "collect" })).unwrap();
+    assert_eq!(done, dry);
+    assert_eq!((done["cables"].as_array().unwrap().len(), done["cables"][0]["changed"].as_bool()), (1, Some(true)));
+    assert_eq!(done["skipped"][0]["cable"], "-W2");
+    assert!(done["skipped"][0]["reason"].as_str().unwrap().contains("none of its connections is drawn"));
+    let spare = run(&mut s, "run_on_cables", json!({ "step": "spare_terminals", "cables": "-W1" })).unwrap();
+    assert_eq!(spare["cables"][0]["connected"].as_array().unwrap().len(), 1);
+    let again = run(&mut s, "run_on_cables", json!({ "step": "reassign", "cables": "-W1" })).unwrap();
+    assert_eq!(again["cables"][0]["changed"], false);
+}
+
+/// Two cables between the same strips do not take the same wire: the second works on what the first left.
+#[test]
+fn cables_of_one_run_share_no_connection() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    k.prj = a_wire_beside_the_cable();
+    k.cable("-W2", "7 8", "1.5 mm²", 5.0);
+    let (a, b) = (k.sym("term", 120.0, 60.0, "-X1", "4"), k.sym("term", 120.0, 150.0, "-X2", "4"));
+    let id = k.wire_at((a, 1), (b, 0));
+    let w = k.prj.pages[0].wires.iter_mut().find(|w| w.id == id).unwrap();
+    w.set_cable("-W2");
+    w.core = "7".into();
+    openecraft_core::line::migrate(&mut k.prj);
+    let mut s = crate::builtin::testing::with_project(k.prj);
+    let done = run(&mut s, "run_on_cables", json!({ "step": "collect" })).unwrap();
+    let count = |i: usize| done["cables"][i]["collected"].as_array().unwrap().len();
+    assert_eq!((count(0), count(1)), (1, 0), "{done}");
 }

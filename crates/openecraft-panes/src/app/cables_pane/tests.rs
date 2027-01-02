@@ -221,3 +221,14 @@ fn laying_a_cable_names_both_strips() {
     let (name, args) = lay("-W1", ["-X2", "-X1"], true);
     assert_eq!((name, args), ("connect_spare_cores", json!({ "cable": "-W1", "from": "-X2", "to": "-X1", "free_terminals": true })));
 }
+
+#[test]
+fn the_message_of_a_run_counts_the_cables_and_names_those_left_out() {
+    openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || {
+        let skipped: Vec<Value> = (1..=10).map(|i| json!({ "cable": format!("-W{i}"), "reason": format!("-W{i}: no") })).collect();
+        let answer = json!({ "cables": [{ "changed": true, "not_fitting": [{}] }, { "changed": false, "without_terminal": ["3"] }], "skipped": skipped });
+        let text = ran_on_cables(&answer);
+        assert!(text.starts_with("Cables changed: 1, nothing to do: 1, left out: 10.\nConnections or cores without a match: 2\n-W1: no\n"), "{text}");
+        assert!(text.ends_with("-W8: no\nFurther cables left out: 2"), "{text}");
+    });
+}

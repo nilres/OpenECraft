@@ -6369,3 +6369,8 @@ Lay from terminal strip	Vedä riviliittimestä
 On free terminals	Vapaisiin liittimiin
 On new spare terminals	Uusiin varaliittimiin
 to {}	kohteeseen {}
+All cables shown	Kaikki näytetyt kaapelit
+Cables changed: {}, nothing to do: {}, left out: {}.	Muutetut kaapelit: {}, ei tehtävää: {}, ohitetut: {}.
+Connections or cores without a match: {}	Liitännät tai johtimet ilman vastinetta: {}
+Further cables left out: {}	Muut ohitetut kaapelit: {}
+One step on every cable of the list below; one undo step	Yksi vaihe jokaiselle alla olevan luettelon kaapelille; yksi kumoamisvaihe

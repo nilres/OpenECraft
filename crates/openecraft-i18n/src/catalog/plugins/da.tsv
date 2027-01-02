@@ -2005,3 +2005,8 @@ Put the cores on terminals the strips have on no page yet and that nothing conne
 Give both terminal strips, from and to, or none	Angiv begge klemrækker, from og to, eller ingen
 Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Betegnelse for klemrækken, kablet kommer fra, for et kabel, der endnu ikke er på to rækker eller er på flere end to; med to
 Tag of the terminal strip the cable goes to; with from	Betegnelse for klemrækken, kablet går til; med from
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Udfører ét trin på flere kabler, alt i ét fortryd-trin: reassign eller reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals eller free_terminals (connect_spare_cores). Et kabel, hvor trinnet ikke er muligt, udelades og angives i skipped med årsagen
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	Trinnet: reassign, reassign_all, collect, spare_terminals eller free_terminals
+Unknown step: {}	Ukendt trin: {}
+Only list what would be done, change nothing	Vis kun, hvad der ville blive gjort, ændr intet
+Only these cables (tags, separated by blanks)	Kun disse kabler (betegnelser, adskilt af mellemrum)

@@ -127,9 +127,7 @@ impl CablesPane {
         }
     }
 
-    /// The toolbar and the cables, each open with its cores.
-    pub fn ui(&mut self, ui: &mut egui::Ui, session: &Session, can: &CablesCan) -> CablesOut {
-        let mut out = CablesOut::default();
+    fn toolbar(&mut self, ui: &mut egui::Ui, can: &CablesCan, out: &mut CablesOut) {
         openecraft_ui::ui_kit::toolbar(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
                 if ui.add_enabled_ui(can.add, |ui| icons::text_button(ui, Icon::Plus, tr("New cable"))).inner.on_hover_text(tr("In the structure of the current page")).on_disabled_hover_text(tr("The plugin of this command is switched off")).clicked() {
@@ -138,8 +136,15 @@ impl CablesPane {
                 if ui.button(tr("Cables…")).clicked() {
                     out.show_cables = true;
                 }
+                run_menu(ui, self.tags(), can.cores, out);
             });
         });
+    }
+
+    /// The toolbar and the cables, each open with its cores.
+    pub fn ui(&mut self, ui: &mut egui::Ui, session: &Session, can: &CablesCan) -> CablesOut {
+        let mut out = CablesOut::default();
+        self.toolbar(ui, can, &mut out);
         self.shown = true;
         if !self.is_current(session) {
             // The cables follow in the next frame (`update`).
@@ -262,6 +267,52 @@ impl CablesPane {
         });
         out
     }
+}
+
+/// The steps on all cables of the view, `tags`, in one run.
+fn run_menu<'a>(ui: &mut egui::Ui, tags: impl Iterator<Item = &'a String>, enabled: bool, out: &mut CablesOut) {
+    let mut tags = tags.peekable();
+    ui.add_enabled_ui(enabled && tags.peek().is_some(), |ui| {
+        ui.menu_button(tr("All cables shown"), |ui| {
+            for (step, text) in [
+                ("reassign", tr("Reassign cores")),
+                ("reassign_all", tr("Reassign all cores")),
+                ("collect", tr("Collect connections")),
+                ("spare_terminals", tr("Connect free cores to spare terminals")),
+                ("free_terminals", tr("Connect free cores to free terminals")),
+            ] {
+                if ui.button(text).clicked() {
+                    out.command = Some(("run_on_cables", json!({ "step": step, "cables": tags.by_ref().map(String::as_str).collect::<Vec<_>>().join(" ") })));
+                    ui.close();
+                }
+            }
+        })
+        .response
+        .on_hover_text(tr("One step on every cable of the list below; one undo step"));
+    });
+}
+
+/// What `run_on_cables` answered, as the editor tells it.
+pub fn ran_on_cables(answer: &Value) -> String {
+    /// How many of the cables left out are named.
+    const NAMED: usize = 8;
+    let list = |v: &Value| v.as_array().cloned().unwrap_or_default();
+    let (cables, skipped) = (list(&answer["cables"]), list(&answer["skipped"]));
+    let changed = cables.iter().filter(|c| c["changed"] == true).count();
+    let open: usize = cables.iter().map(|c| list(&c["not_fitting"]).len() + list(&c["without_terminal"]).len()).sum();
+    let mut text = tr_fmt!("Cables changed: {}, nothing to do: {}, left out: {}.", changed, cables.len() - changed, skipped.len());
+    let mut line = |t: &str| {
+        text.push('\n');
+        text.push_str(t);
+    };
+    if open > 0 {
+        line(&tr_fmt!("Connections or cores without a match: {}", open));
+    }
+    skipped.iter().take(NAMED).filter_map(|s| s["reason"].as_str()).for_each(&mut line);
+    if skipped.len() > NAMED {
+        line(&tr_fmt!("Further cables left out: {}", skipped.len() - NAMED));
+    }
+    text
 }
 
 /// The steps of the context menu that put connections on the cores of the cable `c`; `strips`: those of the project.

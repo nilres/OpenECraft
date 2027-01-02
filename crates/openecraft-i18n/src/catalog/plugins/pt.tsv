@@ -2005,3 +2005,8 @@ Put the cores on terminals the strips have on no page yet and that nothing conne
 Give both terminal strips, from and to, or none	Indique as duas réguas de bornes, from e to, ou nenhuma
 Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Identificador da régua de bornes de onde vem o cabo, para um cabo que ainda não está em duas réguas ou está em mais de duas; com to
 Tag of the terminal strip the cable goes to; with from	Identificador da régua de bornes para onde vai o cabo; com from
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Executa um passo em vários cabos, tudo num único passo de desfazer: reassign ou reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals ou free_terminals (connect_spare_cores). Um cabo em que o passo não é possível é omitido e indicado em skipped com o motivo
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	O passo: reassign, reassign_all, collect, spare_terminals ou free_terminals
+Unknown step: {}	Passo desconhecido: {}
+Only list what would be done, change nothing	Apenas listar o que seria feito, nada alterar
+Only these cables (tags, separated by blanks)	Apenas estes cabos (identificadores, separados por espaços)

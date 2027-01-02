@@ -2005,3 +2005,8 @@ Put the cores on terminals the strips have on no page yet and that nothing conne
 Give both terminal strips, from and to, or none	Geef beide klemmenstroken op, from en to, of geen
 Tag of the terminal strip the cable comes from, for a cable that is on no two strips yet or on more than two; with to	Codering van de klemmenstrook waar de kabel vandaan komt, voor een kabel die nog niet op twee stroken of op meer dan twee ligt; met to
 Tag of the terminal strip the cable goes to; with from	Codering van de klemmenstrook waar de kabel naartoe gaat; met from
+Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason	Voert één stap uit op meerdere kabels, alles in één stap ongedaan maken: reassign of reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals of free_terminals (connect_spare_cores). Een kabel waarop de stap niet kan, wordt overgeslagen en met de reden in skipped genoemd
+The step: reassign, reassign_all, collect, spare_terminals or free_terminals	De stap: reassign, reassign_all, collect, spare_terminals of free_terminals
+Unknown step: {}	Onbekende stap: {}
+Only list what would be done, change nothing	Alleen tonen wat er zou gebeuren, niets wijzigen
+Only these cables (tags, separated by blanks)	Alleen deze kabels (coderingen, gescheiden door spaties)

@@ -4438,3 +4438,8 @@ Lay from terminal strip	Fektetés sorkapocstól
 On free terminals	Szabad kapcsokra
 On new spare terminals	Új tartalék kapcsokra
 to {}	ide: {}
+All cables shown	Minden megjelenített kábel
+Cables changed: {}, nothing to do: {}, left out: {}.	Módosított kábelek: {}, nincs teendő: {}, kihagyva: {}.
+Connections or cores without a match: {}	Megfelelő nélküli kapcsolatok vagy erek: {}
+Further cables left out: {}	További kihagyott kábelek: {}
+One step on every cable of the list below; one undo step	Egy lépés az alábbi lista minden kábelén; egyetlen visszavonási lépés

@@ -100,6 +100,10 @@ fit them, with its cross-section; the new cable has only these cores and takes n
 connection no core fits gets none, and the check of the definition line names it. Drawn over wires of a cable, the line
 is one of that cable and gives its free cores to the other connections.
 
+**All cables shown** above the list does one of these steps on every cable of the list, as the view
+shows it: reassign the cores, collect connections or connect free cores to terminals. It is one undo step. A cable the
+step cannot be done on is left out and named with the reason.
+
 **Connect free cores to spare terminals** in the same menu is for a cable between two terminal strips
 of which not every core is drawn. Each free core gets a new spare terminal at the end of both strips,
 numbered on from the highest number, and is connected between them; a protective core gets protective

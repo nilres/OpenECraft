@@ -196,6 +196,7 @@ impl App {
             let text = answer.and_then(|answer| match name {
                 "reassign_cores" => Some(openecraft_panes::app::cables_pane::reassigned(&self.session.prj, &self.session.analysis.connections, &answer)),
                 "collect_cable_connections" => Some(openecraft_panes::app::cables_pane::collected(&self.session.prj, &self.session.analysis.connections, &answer)),
+                "run_on_cables" => Some(openecraft_panes::app::cables_pane::ran_on_cables(&answer)),
                 "connect_spare_cores" => Some(openecraft_panes::app::cables_pane::spares_connected(&answer, free)),
                 _ => None,
             });

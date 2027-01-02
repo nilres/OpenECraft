@@ -22,6 +22,7 @@ use openecraft_core::routing3d::{self, Class, DoorCrossing, InstallationZone, La
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
+use std::sync::Arc;
 
 pub struct Routing;
 
@@ -475,6 +476,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("dry_run", Kind::Bool, tr_const!("Only list the terminals, change nothing")),
         ],
         run: connect_spare_cores,
+    },
+    CtxSpec {
+        name: "run_on_cables",
+        help: tr_const!("Does one step on several cables, all in one undo step: reassign or reassign_all (reassign_cores), collect (collect_cable_connections), spare_terminals or free_terminals (connect_spare_cores). A cable the step cannot be done on is left out and named in skipped with the reason"),
+        params: &[
+            param("step", Kind::Str, tr_const!("The step: reassign, reassign_all, collect, spare_terminals or free_terminals")),
+            optional("cables", Kind::Str, tr_const!("Only these cables (tags, separated by blanks)")),
+            optional("dry_run", Kind::Bool, tr_const!("Only list what would be done, change nothing")),
+        ],
+        run: run_on_cables,
     },
     CtxSpec {
         name: "set_core_spare",
@@ -1991,34 +2002,49 @@ fn place_cable_core(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+/// The change of a step on one cable; none when it finds nothing to do.
+type Change = Option<Box<dyn FnOnce(&mut Project) -> Result<(), String>>>;
+
+/// Does what a step found for one cable, or only tells it (`dry_run`).
+fn done(ctx: &mut Ctx, a: &Args, (answer, change): (Value, Change)) -> Result<Value, String> {
+    let Some(change) = change.filter(|_| !a.flag("dry_run")) else { return Ok(answer) };
+    ctx.edit(|prj| change(prj).map(|()| answer))
+}
+
+/// Refuses a change of cable `id` that shows on a released page.
+fn unreleased(prj: &Project, id: u64, change: Change) -> Result<Change, String> {
+    let released = openecraft_core::ops::cable_released(prj, id);
+    if change.is_some() && !released.is_empty() { Err(released.refuse()) } else { Ok(change) }
+}
+
 fn reassign_cores(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
-    let prj = ctx.project();
-    let tag = a.req("cable").to_string();
-    let cable = &prj.cables[cable_index(prj, &tag)?];
+    let found = reassigned(ctx.project(), &drawn(ctx.project()), a.req("cable"), a.flag("all"), !a.flag("dry_run"))?;
+    done(ctx, a, found)
+}
+
+/// The step `reassign_cores` on the cable `tag`; `conns`: the connections of the project, `check`: refused where a
+/// released page shows it.
+fn reassigned(prj: &Project, conns: &[Connection], tag: &str, all: bool, check: bool) -> Result<(Value, Change), String> {
+    let cable = &prj.cables[cable_index(prj, tag)?];
     if cable.media.is_fluid() {
         return Err(tr_fmt!("Line {} carries hoses, not connections", tag));
     }
-    let plan = core_rules::plan(prj, &drawn(prj), &tag, !a.flag("all"));
-    let moves = plan.iter().any(core_rules::Place::moves);
-    if moves && !a.flag("dry_run") {
-        let released = openecraft_core::ops::cable_released(prj, cable.id);
-        if !released.is_empty() {
-            return Err(released.refuse());
-        }
-    }
+    let plan = core_rules::plan(prj, conns, tag, !all);
     let answer = json!({
         "cable": tag,
         "moved": plan.iter().filter(|p| p.moves()).map(|p| json!({ "connection": p.key.to_string(), "from": p.was, "core": p.core })).collect::<Vec<_>>(),
         "kept": plan.iter().filter(|p| !p.moves() && p.misfit.is_none()).count(),
         "not_fitting": not_fitting(&plan),
     });
-    if !moves || a.flag("dry_run") {
-        return Ok(answer);
+    let mut change: Change = None;
+    if plan.iter().any(core_rules::Place::moves) {
+        let tag = tag.to_string();
+        change = Some(Box::new(move |prj| {
+            core_rules::apply(prj, &tag, &plan);
+            Ok(())
+        }));
     }
-    ctx.edit(|prj| {
-        core_rules::apply(prj, &tag, &plan);
-        Ok(answer)
-    })
+    Ok((answer, if check { unreleased(prj, cable.id, change)? } else { change }))
 }
 
 /// The connections of `plan` on no core that fits, with the reason.
@@ -2033,21 +2059,24 @@ fn not_fitting(plan: &[core_rules::Place]) -> Vec<Value> {
 }
 
 fn collect_cable_connections(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
-    let prj = ctx.project();
-    let tag = a.req("cable").to_string();
-    let cable = &prj.cables[cable_index(prj, &tag)?];
+    let found = collected(ctx.project(), &drawn(ctx.project()).into(), a.req("cable"), a.str("connections"), !a.flag("dry_run"))?;
+    done(ctx, a, found)
+}
+
+/// The step `collect_cable_connections` on the cable `tag`; `check` as for [`reassigned`].
+fn collected(prj: &Project, conns: &Arc<[Connection]>, tag: &str, only: Option<&str>, check: bool) -> Result<(Value, Change), String> {
+    let cable = &prj.cables[cable_index(prj, tag)?];
     if cable.media.is_fluid() {
         return Err(tr_fmt!("Line {} carries hoses, not connections", tag));
     }
-    let conns = drawn(prj);
     if !conns.iter().any(|c| c.cable == tag) {
         return Err(tr_fmt!("{}: none of its connections is drawn yet, so its devices are not known", tag));
     }
-    let mut found = core_rules::alongside(prj, &conns, &tag);
-    if let Some(only) = a.str("connections").map(str::trim).filter(|t| !t.is_empty()) {
+    let mut found = core_rules::alongside(prj, conns, tag);
+    if let Some(only) = only.map(str::trim).filter(|t| !t.is_empty()) {
         let mut keys = BTreeSet::new();
         for text in only.split_whitespace() {
-            let key = drawn_key(&conns, text)?;
+            let key = drawn_key(conns, text)?;
             if !found.contains(&key) {
                 return Err(tr_fmt!("Connection {} is on a cable or does not run between the devices of cable {}", key, tag));
             }
@@ -2055,35 +2084,33 @@ fn collect_cable_connections(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         found.retain(|k| keys.contains(k));
     }
-    let plan = core_rules::plan_new(prj, &conns, &tag, &found);
+    let plan = core_rules::plan_new(prj, conns, tag, &found);
     let joining: Vec<&core_rules::Place> = plan.iter().filter(|p| p.moves()).collect();
     let answer = json!({
         "cable": tag,
         "collected": joining.iter().map(|p| json!({ "connection": p.key.to_string(), "core": p.core })).collect::<Vec<_>>(),
         "not_fitting": not_fitting(&plan),
     });
-    if joining.is_empty() || a.flag("dry_run") {
-        return Ok(answer);
+    if joining.is_empty() {
+        return Ok((answer, None));
     }
-    // Its pages, and those of the wires that become its cores.
-    let mut released = openecraft_core::ops::cable_released(prj, cable.id);
-    if released.is_empty() {
+    if check {
+        // The pages of the wires that become its cores; its own below.
         let pages = conns.iter().filter(|c| joining.iter().any(|p| p.key == c.key)).flat_map(|c| [c.a.page, c.b.page].into_iter().chain(c.wires.iter().map(|w| w.0)));
-        released = openecraft_core::model::released::Refusal::of(prj, pages.map(|i| prj.pages[i].id));
+        let released = openecraft_core::model::released::Refusal::of(prj, pages.map(|i| prj.pages[i].id));
+        if !released.is_empty() {
+            return Err(released.refuse());
+        }
     }
-    if !released.is_empty() {
-        return Err(released.refuse());
-    }
-    ctx.edit(|prj| {
+    let (id, tag, conns) = (cable.id, tag.to_string(), conns.clone());
+    let change: Change = Some(Box::new(move |prj| {
         core_rules::apply_new(prj, &conns, &tag, &plan);
-        Ok(answer)
-    })
+        Ok(())
+    }));
+    Ok((answer, if check { unreleased(prj, id, change)? } else { change }))
 }
 
 fn connect_spare_cores(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
-    let prj = ctx.project();
-    let tag = a.req("cable").to_string();
-    let id = prj.cables[cable_index(prj, &tag)?].id;
     let terminals = if a.flag("free_terminals") { spare_ends::Use::Free } else { spare_ends::Use::New };
     let strip = |name: &str| a.str(name).map(str::trim).filter(|s| !s.is_empty());
     let strips = match (strip("from"), strip("to")) {
@@ -2091,7 +2118,14 @@ fn connect_spare_cores(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         (None, None) => None,
         _ => return Err(tr("Give both terminal strips, from and to, or none").into()),
     };
-    let plan = spare_ends::plan(prj, &drawn(prj), &tag, strips, terminals)?;
+    let found = spare_connected(ctx.project(), &drawn(ctx.project()), a.req("cable"), strips, terminals, !a.flag("dry_run"))?;
+    done(ctx, a, found)
+}
+
+/// The step `connect_spare_cores` on the cable `tag`; `check` as for [`reassigned`].
+fn spare_connected(prj: &Project, conns: &[Connection], tag: &str, strips: Option<[&str; 2]>, terminals: spare_ends::Use, check: bool) -> Result<(Value, Change), String> {
+    let id = prj.cables[cable_index(prj, tag)?].id;
+    let plan = spare_ends::plan(prj, conns, tag, strips, terminals)?;
     let answer = json!({
         "cable": tag,
         "strips": plan.strips,
@@ -2099,17 +2133,58 @@ fn connect_spare_cores(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         "shields_left": plan.shields,
         "without_terminal": plan.without,
     });
-    if plan.cores.is_empty() || a.flag("dry_run") {
+    if plan.cores.is_empty() {
+        return Ok((answer, None));
+    }
+    let tag = tag.to_string();
+    let change: Change = Some(Box::new(move |prj| spare_ends::apply(prj, &tag, &plan)));
+    Ok((answer, if check { unreleased(prj, id, change)? } else { change }))
+}
+
+fn run_on_cables(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let step = a.req("step").to_string();
+    if !["reassign", "reassign_all", "collect", "spare_terminals", "free_terminals"].contains(&step.as_str()) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown step: {}", step)));
+    }
+    let tags: Vec<String> = match a.str("cables").filter(|t| !t.trim().is_empty()) {
+        Some(text) => text.split_whitespace().map(|t| cable_index(prj, t).map(|_| t.to_string())).collect::<Result<_, _>>()?,
+        None => prj.cables.iter().map(|c| c.tag.clone()).collect(),
+    };
+    let check = !a.flag("dry_run");
+    // One cable after the other, each on what those before it left: two may ask for the same connection or terminal.
+    let run = |prj: &mut Project| -> Result<(Value, bool), String> {
+        let (mut done, mut skipped, mut changed) = (Vec::new(), Vec::new(), false);
+        let mut conns: Arc<[Connection]> = drawn(prj).into();
+        for tag in &tags {
+            let found = match step.as_str() {
+                "collect" => collected(prj, &conns, tag, None, check),
+                "spare_terminals" => spare_connected(prj, &conns, tag, None, spare_ends::Use::New, check),
+                "free_terminals" => spare_connected(prj, &conns, tag, None, spare_ends::Use::Free, check),
+                all => reassigned(prj, &conns, tag, all == "reassign_all", check),
+            };
+            match found {
+                Ok((mut answer, change)) => {
+                    answer["changed"] = change.is_some().into();
+                    done.push(answer);
+                    let Some(change) = change else { continue };
+                    change(prj)?;
+                    changed = true;
+                    // The other steps change nothing the connections of another cable depend on.
+                    if step == "collect" {
+                        conns = drawn(prj).into();
+                    }
+                }
+                Err(why) => skipped.push(json!({ "cable": tag, "reason": why })),
+            }
+        }
+        Ok((json!({ "step": step, "cables": done, "skipped": skipped }), changed))
+    };
+    let (answer, changed) = run(&mut prj.clone())?;
+    if !changed || !check {
         return Ok(answer);
     }
-    let released = openecraft_core::ops::cable_released(prj, id);
-    if !released.is_empty() {
-        return Err(released.refuse());
-    }
-    ctx.edit(|prj| {
-        spare_ends::apply(prj, &tag, &plan)?;
-        Ok(answer)
-    })
+    ctx.edit(|prj| run(prj).map(|r| r.0))
 }
 
 fn set_core_spare(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
