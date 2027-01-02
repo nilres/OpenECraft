@@ -158,6 +158,8 @@ pub struct App {
     raise: Option<Pane>,
     /// The pane hidden to an edge shown over the dock (`edge_tabs_ui`).
     peek: crate::dock::Peek,
+    /// Side-panel visibility state (manual toggles and document-driven auto-hiding).
+    side_panels: crate::dock::SidePanels,
     /// The dock without the edge tabs, where a hidden pane shows.
     dock_rect: egui::Rect,
     /// The window of panes to bring to the front.
@@ -539,6 +541,7 @@ impl App {
             match d {
                 Deferred::Cmd(cmd) => self.run(ctx, cmd),
                 Deferred::Focus(tag, three_d) => self.focus_device(&tag, three_d),
+                Deferred::FocusItem(enclosure, id, three_d) => self.show_layout_item(enclosure, id, three_d),
                 Deferred::Goto(page, id) => self.goto(page, id),
                 Deferred::GotoPage(page, id, opened) => self.show_page(page, id, opened),
                 Deferred::SecondPage(place, page) => {
@@ -752,6 +755,7 @@ impl App {
             panes_before: Vec::new(),
             raise: None,
             peek: crate::dock::Peek::default(),
+            side_panels: crate::dock::SidePanels::default(),
             dock_rect: egui::Rect::NOTHING,
             raise_window: None,
             cross: cross_select_ui::CrossState::default(),
@@ -2208,6 +2212,9 @@ impl App {
         crate::dock::show(&mut self.dock, pane);
         if pane.is_document() {
             self.active_doc = pane;
+            self.side_panels.sync(&mut self.dock, &self.shell.panel_auto_hide);
+        } else {
+            self.side_panels.reveal_pane(&mut self.dock, pane);
         }
         self.active_pane = Some(pane);
     }
@@ -2221,6 +2228,15 @@ impl App {
         if self.in_dock {
             self.deferred.push(Deferred::Focus(tag.to_string(), three_d));
         } else if self.panel_ui.focus_device(&self.session.prj, tag, three_d) {
+            self.bring_layout_view();
+        }
+    }
+
+    /// Shows the item `id` of an enclosure in the panel layout, `three_d`: in the 3D view.
+    pub(super) fn show_layout_item(&mut self, enclosure: usize, id: u64, three_d: bool) {
+        if self.in_dock {
+            self.deferred.push(Deferred::FocusItem(enclosure, id, three_d));
+        } else if self.panel_ui.show_item(&self.session.prj, enclosure, id, three_d) {
             self.bring_layout_view();
         }
     }
@@ -2248,6 +2264,7 @@ impl App {
     }
 
     fn swap_workspace(&mut self, w: Workspace) {
+        self.side_panels.restore(&mut self.dock);
         let tree = self.docks.remove(&w).unwrap_or_else(|| crate::dock::default_tree_for(w));
         let old = std::mem::replace(&mut self.dock, tree);
         self.docks.insert(self.workspace, old);
@@ -2268,6 +2285,8 @@ impl App {
     /// Puts the panes of the current workspace back at their default places and closes
     /// its floating panes.
     pub(super) fn reset_layout(&mut self) {
+        self.side_panels.restore(&mut self.dock);
+        self.shell.panel_auto_hide = crate::dock::PanelAutoHide::default();
         let mut side = self.take_side();
         // The windows of the projects stay open: closing one closes its project.
         let projects = side.windows.take_projects();
