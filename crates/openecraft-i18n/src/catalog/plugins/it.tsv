@@ -451,9 +451,12 @@ Fits the plastic covers of all panels of the field grid of an enclosure, or of e
 Fix the errors	Correggi gli errori
 Fixes the errors of the project check one after the other	Corregge gli errori della verifica del progetto uno dopo l'altro
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Indicatori separati da virgole: analysed, autoconnect, report, graphic, planning, topology
+Flat pattern of a copper bar (DXF)	Sviluppo di una barra di rame (DXF)
+Flat patterns of all copper bars (DXF, ZIP)	Sviluppi di tutte le barre di rame (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Tetti piani e campi a terra: direzione verso cui sono rivolti i moduli in gradi, in senso antiorario visto dall'alto (0: verso +z)
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Per un simbolo: la chiave del simbolo fornito al posto del quale viene disegnato, ad es. coil; entrambi devono avere gli stessi punti di connessione
 Forgets the manual order of the pins of a plug: they follow their designations	Dimentica l'ordine manuale dei pin di un connettore: seguono le loro designazioni
+Forgets the whole record instead: every wire is new again	Dimentica invece l'intera registrazione: ogni filo è di nuovo nuovo
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Modulo: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (schemi di morsettiere e cavi come disegni), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Formato del nome del dispositivo, un'espressione del linguaggio di formato: letter, n (contatore, da solo o come pad(n, width)), page, column e row uniti con &; predefinito il formato di sigla del progetto (device_tags), altrimenti letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	Formato del nome del dispositivo, un'espressione del linguaggio di formato: letter, n (contatore, da solo o come pad(n, width)), page, column e row uniti con &; ad es. letter & pad_digits(page, 2) & \".\" & column & row dà -Q09.2B
@@ -910,6 +913,7 @@ Name of the segment	Nome del segmento
 Name of the title block (with page_type: empty removes the choice)	Nome del cartiglio (con page_type: vuoto rimuove la scelta)
 Name of the view definition	Nome della definizione di vista
 Name of the work area	Nome dell'area di lavoro
+Name or id of the copper bar (default: the only one of the project)	Nome o ID della barra di rame (predefinito: l'unica del progetto)
 Name or id; the tag for places	Nome o ID; per i posizionamenti la sigla
 Name placed by hand: X offset from the insertion point in mm	Nome posizionato manualmente: scostamento X dal punto di inserimento in mm
 Name placed by hand: Y offset from the insertion point in mm	Nome posizionato manualmente: scostamento Y dal punto di inserimento in mm
@@ -947,7 +951,6 @@ No connection class {}	Nessuna classe di collegamento {}
 No connection point {} on this page	Nessun punto di connessione {} in questa pagina
 No connection symbol with id {}	Nessun simbolo di collegamento con id {}
 No control point {}	Nessun punto di passaggio {}
-No copper bar {}	Nessuna barra di rame {}
 No device description {}	Nessuna descrizione dispositivo {}
 No device group {}	Nessun gruppo di dispositivi {}
 No dimension {}	Nessuna quota {}
@@ -1250,6 +1253,7 @@ Rated current of the supply in A (0: not limited)	Corrente nominale dell'aliment
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Potenza nominale del trasformatore che alimenta la rete in kVA (0: nessuno, le correnti di cortocircuito sono indicate)
 Rear left corner of the line-up in mm, to the right	Angolo posteriore sinistro della fila di armadi in mm, verso destra
 Rear left corner of the line-up in mm, towards the front	Angolo posteriore sinistro della fila di armadi in mm, verso il fronte
+Records the wires of a processing list as given to the wire machine, so that the next list with scope=new holds only what is new or changed	Registra i fili di un elenco di lavorazione come consegnati alla macchina per fili, in modo che l'elenco successivo con scope=new contenga solo ciò che è nuovo o modificato
 Redoes the last undone change	Ripete l'ultima modifica annullata
 Reference drawing: its id, or its name if no other has it	Disegno di riferimento: il suo id, o il suo nome se nessun altro lo ha
 Reflectance of its surfaces, 0 to 1	Fattore di riflessione delle sue superfici, da 0 a 1
@@ -1449,6 +1453,7 @@ Shows the rules of the field cable planning and changes those given	Mostra le re
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	Mostra le impostazioni della verifica del progetto: verifiche disattivate, livelli dei messaggi modificati e messaggi accettati
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Mostra le norme del progetto nel loro ordine, gli elenchi dei singoli tipi, gli elementi fissati e quanti elementi contiene ogni norma
 Shows which standard a key of a library item resolves from and which standards have it	Mostra da quale norma viene risolta la chiave di un elemento di libreria e quali norme la contengono
+Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	Mostra quali fili hanno ricevuto le macchine per fili: quanti sono nuovi o modificati da allora, e i fili esportati eliminati o modificati
 Side of the plug the cable leaves: socket or pin (default: socket)	Lato del connettore da cui esce il cavo: socket o pin (predefinito: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Lato del rack da cui si monta il pezzo: front (predefinito) o rear (sui montanti posteriori)
 Side the connection comes from: left, right, up or down (default up)	Lato da cui arriva il collegamento: left, right, up o down (predefinito up)
@@ -1543,6 +1548,7 @@ Takes items of the page into a macro box, out of another one they are in unless 
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Applica un armadio configurato nel configuratore del produttore dell'armadio (JSON): sistema, grandezza, componenti, accessori e forature
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Applica il riscontro della produzione (CSV o JSON): commessa, programma, operazione, elemento, stato, scostamenti, tempo, messaggio
 Takes pages or page items out of their project option (hidden content is shown again)	Toglie pagine o elementi di pagina dalla loro opzione di progetto (il contenuto nascosto viene mostrato di nuovo)
+Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Toglie i fili eliminati e modificati dall'elenco di rimozione, una volta che l'officina li ha rimossi
 Takes the pin back: a sync offers newer copies of the item again	Annulla il fissaggio: una sincronizzazione offre di nuovo le copie più recenti dell'elemento
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Adotta le dimensioni dei testi di un progetto creato prima che fossero altezze delle maiuscole (ISO 3098): scale mantiene l'altezza stampata, scale_round la arrotonda a 0,1 mm, keep lascia i numeri (i testi vengono stampati circa l'11 % più grandi)
 Target language code	Codice della lingua di destinazione

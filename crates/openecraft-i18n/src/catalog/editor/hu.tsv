@@ -2158,6 +2158,7 @@ Only tags with a question mark (pasted to number later)	Csak a kérdőjeles azon
 Only the devices of a structure	Csak egy struktúra készülékei
 Only the largest body	Csak a legnagyobb test
 Only the selected devices ({})	Csak a kijelölt készülékek ({})
+Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported	Csak az utolsó lista óta új vagy módosult vezetékek, minden kábelkötegből és szekrényből; mentés után exportáltként lesznek rögzítve
 Only when filled	Csak ha ki van töltve
 Only while the messages are of an earlier state and the project as it is now is analysed	Csak amíg az üzenetek egy korábbi állapotból valók, és a projekt jelenlegi állapota elemezve van
 Only within the structure	Csak a struktúrán belül
@@ -2836,11 +2837,13 @@ Save locally	Mentés helyben
 Save locally to {}	Mentés helyben ide: {}
 Save locally; {} on the project server stays unchanged	Mentés helyben; a projektkiszolgálón lévő {} változatlan marad
 Save machine…	Gép mentése…
+Save new wires…	Új vezetékek mentése…
 Save or cancel the changes to edit another property.	Mentse vagy vesse el a módosításokat egy másik tulajdonság szerkesztéséhez.
 Save page as macro…	Oldal mentése makróként…
 Save page as template	Oldal mentése sablonként
 Save page as template…	Oldal mentése sablonként…
 Save programs…	Programok mentése…
+Save removal list…	Eltávolítási lista mentése…
 Save selection as macro…	Kijelölés mentése makróként…
 Save shared projects to the project server automatically	Megosztott projektek automatikus mentése a projektszerverre
 Save the box content as the macro in the library	A doboz tartalmának mentése makróként a könyvtárba
@@ -3263,6 +3266,7 @@ Take the room out of the building; it stays where it stands	A helyiség kivétel
 Take the selection into the macro box; an update of the box replaces it	A kijelölés felvétele a makródobozba; a doboz frissítése lecseréli
 Take the selection out of the macro box; its items stay on the page	A kijelölés kivétele a makródobozból; elemei az oldalon maradnak
 Taken into the drawing: drawn faded	Átvéve a rajzba: halványan megjelenítve
+Taken out	Kiszerelve
 Taken over: {} mounting plates and planes, {} items changed	Átvett szerelőlapok és szerelősíkok: {}, módosított elemek: {}
 Takes over the layers of a settings scheme, e.g. exported from another project	Átveszi egy beállításséma rétegeit, pl. egy másik projektből exportáltét
 Takes the comments as function texts (matched by address)	A megjegyzéseket funkciószövegként veszi át (cím alapján párosítva)
@@ -3596,6 +3600,7 @@ The wire tool routes around symbols and other wires	A vezetékeszköz kikerüli 
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	A pólusai utáni vezetékek (1-ből 2, 3-ból 4, N-ből N') az előttük lévő potenciált kapják a színével és keresztmetszetével: a kismegszakító utáni vezeték továbbra is L1
 The wires get the free cores of the cable in order (left to right)	A vezetékek sorrendben (balról jobbra) megkapják a kábel szabad ereit
 The wires of the connection take these values again	Az összeköttetés vezetékei ismét átveszik ezeket az értékeket
+The workshop has taken these wires out: they leave the removal list	A műhely kiszerelte ezeket a vezetékeket: lekerülnek az eltávolítási listáról
 The workspace file holds no workspace	A munkaterület-fájl nem tartalmaz munkaterületet
 The workspace of the command line could not be opened: {}	A parancssor munkaterülete nem nyitható meg: {}
 The year of the room is calculated sky patch by sky patch	A helyiség évét égfoltonként számítják
@@ -3867,6 +3872,7 @@ Wire {} – {}  {} mm	{} – {} vezeték  {} mm
 Wires and potentials	Vezetékek és potenciálok
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	A fluidtechnikai és P&ID-szimbólumok csatlakozásai közötti vezetékek tömlők / csövek: saját hálózatok, a vezetékszámozással számozva, a tömlőlistában felsorolva.
 Wires crossing without connection	Csatlakozás nélkül keresztező vezetékek
+Wires for wire machines	Vezetékek vezetékfeldolgozó gépekhez
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Innen mind a négy irányban vezetéknek kell indulnia. Addig a kapcsolat a kapcsolási rajz sorrendjében fűződik.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Egy osztály vezetékei átveszik a színét, keresztmetszetét és vezetéktípusát, ha ezek nincsenek beállítva a vezetéken vagy az összeköttetés-definíciós pontján; az osztály soha nem köti össze őket.
 Wires of the connection	A kapcsolat vezetékei
@@ -4150,6 +4156,7 @@ x {}, z {}	x {}, z {}
 {} errors, {} warnings	{} hiba, {} figyelmeztetés
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} hiba, {} figyelmeztetés, {} megjegyzés a projektadatokban; mérnöki ellenőrzés: {} hiba, {} figyelmeztetés
 {} example catalog parts refreshed	{} példakatalógus-alkatrész frissítve
+{} exported wires were deleted or changed	{} exportált vezeték törölve vagy módosítva
 {} favorites added	Hozzáadott kedvencek: {}
 {} field wiring problems (see Check)	{} terepi huzalozási probléma (lásd: Ellenőrzés)
 {} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	A projekt {} fájlja megváltozott az itteni utolsó mentés óta (egyesítés?), és a projektadatok ellenőrzése {} hibát talált: ellenőrizze a projektet a megtekintésükhöz és javításukhoz
@@ -4216,6 +4223,7 @@ x {}, z {}	x {}, z {}
 {} moved	{} áthelyezve
 {} names were taken there and were given new ones.	{} név ott már foglalt volt, ezek újat kaptak.
 {} new texts in the dictionary	{} új szöveg a szótárban
+{} new, {} changed, {} exported and unchanged	{} új, {} módosult, {} exportált és változatlan
 {} notes	Megjegyzések: {}
 {} objects	{} objektum
 {} objects copied to {}	{} objektum átmásolva ide: {}
@@ -4308,6 +4316,7 @@ x {}, z {}	x {}, z {}
 {} wire pieces joined	{} vezetékdarab egyesítve
 {} wires changed	{} vezeték módosítva
 {} wires numbered	{} vezeték számozva
+{} wires recorded as exported	{} vezeték exportáltként rögzítve
 {} wires, {} cables and {} tubes routed	{} vezeték, {} kábel és {} cső fektetve
 {} wires, {} – {} mm	{} vezeték, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} áthalad a támpontjain: {} mm

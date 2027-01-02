@@ -91,8 +91,13 @@ fn laid(prj: &Project, e: &Enclosure, tags: &[String], moving: usize, at: P, fac
             }
             None => room(e, &it).expand(TOLERANCE).contains_rect(&it.rect()),
         };
+        // Across a rail a device whose clip is far off its middle snaps back over the one before it.
+        let back = out.last().is_some_and(|last| {
+            let ((a, b), (from, end)) = (span(&it, to.horizontal()), span(last, to.horizontal()));
+            a < end - TOLERANCE && from < b - TOLERANCE
+        });
         // Those after it would only leave a hole in the row.
-        if moved > TOLERANCE || carrier_of(e, &seated) != carrier || !inside {
+        if moved > TOLERANCE || carrier_of(e, &seated) != carrier || !inside || back {
             break;
         }
         out.push(it);

@@ -475,9 +475,12 @@ Fits the plastic covers of all panels of the field grid of an enclosure, or of e
 Fix the errors	Hataları düzelt
 Fixes the errors of the project check one after the other	Proje kontrolünün hatalarını birbiri ardına düzeltir
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Virgülle ayrılmış işaretler: analysed, autoconnect, report, graphic, planning, topology
+Flat pattern of a copper bar (DXF)	Bir bakır baranın açınımı (DXF)
+Flat patterns of all copper bars (DXF, ZIP)	Tüm bakır baraların açınımları (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Düz çatılar ve arazi tipi: modüllerin baktığı yön, derece, yukarıdan bakıldığında saat yönünün tersine (0: +z yönüne)
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Bir sembol için: yerine çizildiği, programla gelen sembolün anahtarı, ör. coil; ikisinin de aynı bağlantı noktalarına sahip olması gerekir
 Forgets the manual order of the pins of a plug: they follow their designations	Bir fişin pinlerinin elle verilen sırasını unutur: pinler tanımlarına göre sıralanır
+Forgets the whole record instead: every wire is new again	Bunun yerine tüm kaydı unutur: her tel yeniden yenidir
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (çizim olarak klemens ve kablo şemaları), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Cihaz adının biçimi, biçim dilinin bir ifadesi: letter, n (sayaç, tek başına veya pad(n, width) olarak), page, column ve row & ile birleştirilir; varsayılan projenin etiket biçimi (device_tags), yoksa letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	Cihaz adının biçimi, biçim dilinin bir ifadesi: letter, n (sayaç, tek başına veya pad(n, width) olarak), page, column ve row & ile birleştirilir; örn. letter & pad_digits(page, 2) & \".\" & column & row -Q09.2B verir
@@ -949,6 +952,7 @@ Name of the segment	Segmentin adı
 Name of the title block (with page_type: empty removes the choice)	Antedin adı (page_type ile: boş seçimi kaldırır)
 Name of the view definition	Görünüm tanımının adı
 Name of the work area	Çalışma alanının adı
+Name or id of the copper bar (default: the only one of the project)	Bakır baranın adı veya kimliği (varsayılan: projedeki tek bara)
 Name or id; the tag for places	Ad veya kimlik; yerleşimler için etiket
 Name placed by hand: X offset from the insertion point in mm	Elle yerleştirilen ad: ekleme noktasından mm cinsinden X uzaklığı
 Name placed by hand: Y offset from the insertion point in mm	Elle yerleştirilen ad: ekleme noktasından mm cinsinden Y uzaklığı
@@ -988,7 +992,6 @@ No connection class {}	{} bağlantı sınıfı yok
 No connection point {} on this page	Bu sayfada {} bağlantı noktası yok
 No connection symbol with id {}	{} kimlikli bağlantı sembolü yok
 No control point {}	Ara nokta yok: {}
-No copper bar {}	{} bakır barası yok
 No device description {}	{} cihaz tanımı yok
 No device group {}	{} cihaz grubu yok
 No dimension x1,y1,x2,y2 in mm: {}	mm olarak x1,y1,x2,y2 ölçüsü değil: {}
@@ -1311,6 +1314,7 @@ Rated current of the supply in A (0: not limited)	A cinsinden beslemenin anma ak
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Beslemeyi sağlayan transformatörün kVA cinsinden anma gücü (0: yok, kısa devre akımları verilmiştir)
 Rear left corner of the line-up in mm, to the right	Pano dizisinin mm cinsinden arka sol köşesi, sağa doğru
 Rear left corner of the line-up in mm, towards the front	Pano dizisinin mm cinsinden arka sol köşesi, öne doğru
+Records the wires of a processing list as given to the wire machine, so that the next list with scope=new holds only what is new or changed	Bir işleme listesinin tellerini tel makinesine verilmiş olarak kaydeder, böylece scope=new içeren sonraki liste yalnızca yeni veya değişmiş olanı içerir
 Redoes the last undone change	Son geri alınan değişikliği yineler
 Reference drawing: its id, or its name if no other has it	Referans çizimi: kimliği veya başka hiçbirinde yoksa adı
 Reflectance of its surfaces, 0 to 1	Yüzeylerinin yansıtma oranı, 0 ila 1
@@ -1518,6 +1522,7 @@ Shows the rules of the field cable planning and changes those given	Saha kablosu
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	Proje kontrolünün ayarlarını gösterir: kapatılan kontroller, değiştirilen mesaj seviyeleri ve kabul edilen mesajlar
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Projenin standartlarını sırasıyla, tek türlerin listelerini, sabitlenmiş öğeleri ve her standardın kaç öğe içerdiğini gösterir
 Shows which standard a key of a library item resolves from and which standards have it	Bir kütüphane öğesinin anahtarının hangi standarttan çözüldüğünü ve hangi standartlarda olduğunu gösterir
+Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	Tel makinelerinin hangi telleri aldığını gösterir: o zamandan beri kaçının yeni veya değişmiş olduğunu ve silinen veya değiştirilen dışa aktarılmış telleri
 Side of the plug the cable leaves: socket or pin (default: socket)	Kablonun çıktığı konnektör tarafı: socket veya pin (varsayılan: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Parçanın monte edildiği rack tarafı: front (varsayılan) veya rear (arka profillere)
 Side the connection comes from: left, right, up or down (default up)	Bağlantının geldiği taraf: left, right, up veya down (varsayılan up)
@@ -1613,6 +1618,7 @@ Takes items of the page into a macro box, out of another one they are in unless 
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Pano üreticisinin yapılandırıcısında yapılandırılmış bir panoyu devralır (JSON): sistem, boyut, bileşenler, aksesuarlar ve kesimler
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Üretimden gelen geri bildirimi devralır (CSV veya JSON): iş emri, program, işlem, öğe, durum, sapmalar, süre, mesaj
 Takes pages or page items out of their project option (hidden content is shown again)	Sayfaları veya sayfa öğelerini proje seçeneklerinden çıkarır (gizli içerik yeniden gösterilir)
+Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Atölye onları çıkardıktan sonra silinen ve değişen telleri çıkarma listesinden alır
 Takes the pin back: a sync offers newer copies of the item again	Sabitlemeyi geri alır: eşitleme öğenin daha yeni kopyalarını yeniden sunar
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Metin boyutları büyük harf yükseklikleri olmadan önce oluşturulmuş bir projenin metin boyutlarını devralır (ISO 3098): scale basılı yüksekliği korur, scale_round onu 0,1 mm'ye yuvarlar, keep sayıları bırakır (metinler yaklaşık %11 daha büyük basılır)
 Target language code	Hedef dil kodu

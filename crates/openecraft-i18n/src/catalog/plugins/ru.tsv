@@ -450,9 +450,12 @@ Fits the plastic covers of all panels of the field grid of an enclosure, or of e
 Fix the errors	Исправить ошибки
 Fixes the errors of the project check one after the other	Исправляет ошибки проверки проекта одну за другой
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Признаки через запятую: analysed, autoconnect, report, graphic, planning, topology
+Flat pattern of a copper bar (DXF)	Развертка медной шины (DXF)
+Flat patterns of all copper bars (DXF, ZIP)	Развертки всех медных шин (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Плоские крыши и наземные поля: направление, куда обращены модули, в градусах, против часовой стрелки при виде сверху (0: к +z)
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Для символа: ключ поставляемого символа, вместо которого он рисуется, например coil; у обоих должны быть одинаковые точки подключения
 Forgets the manual order of the pins of a plug: they follow their designations	Забывает ручной порядок контактов штекера: они следуют своим обозначениям
+Forgets the whole record instead: every wire is new again	Вместо этого забывает всю запись: каждый провод снова новый
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Форма: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (схемы клемм и кабелей в виде чертежей), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Формат имени устройства, выражение языка форматов: letter, n (счётчик, отдельно или как pad(n, width)), page, column и row, соединённые знаком &; по умолчанию формат обозначений проекта (device_tags), иначе letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	Формат имени устройства, выражение языка форматов: letter, n (счётчик, отдельно или как pad(n, width)), page, column и row, соединённые знаком &; например, letter & pad_digits(page, 2) & \".\" & column & row даёт -Q09.2B
@@ -909,6 +912,7 @@ Name of the segment	Имя сегмента
 Name of the title block (with page_type: empty removes the choice)	Имя основной надписи (с page_type: пусто удаляет выбор)
 Name of the view definition	Имя определения представления
 Name of the work area	Имя рабочей области
+Name or id of the copper bar (default: the only one of the project)	Имя или ID медной шины (по умолчанию: единственная в проекте)
 Name or id; the tag for places	Имя или идентификатор; для размещений – обозначение
 Name placed by hand: X offset from the insertion point in mm	Имя размещено вручную: смещение по X от точки вставки в мм
 Name placed by hand: Y offset from the insertion point in mm	Имя размещено вручную: смещение по Y от точки вставки в мм
@@ -946,7 +950,6 @@ No connection class {}	Нет класса соединения {}
 No connection point {} on this page	На этом листе нет точки подключения {}
 No connection symbol with id {}	Нет символа соединения с id {}
 No control point {}	Нет опорной точки {}
-No copper bar {}	Нет медной шины {}
 No device description {}	Нет описания устройства {}
 No device group {}	Нет группы устройств {}
 No dimension {}	Нет размера {}
@@ -1249,6 +1252,7 @@ Rated current of the supply in A (0: not limited)	Номинальный ток 
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Номинальная мощность трансформатора, питающего сеть, в kVA (0: нет, токи короткого замыкания заданы)
 Rear left corner of the line-up in mm, to the right	Задний левый угол ряда корпусов в мм, вправо
 Rear left corner of the line-up in mm, towards the front	Задний левый угол ряда корпусов в мм, вперёд
+Records the wires of a processing list as given to the wire machine, so that the next list with scope=new holds only what is new or changed	Отмечает провода списка обработки как переданные станку обработки проводов, чтобы следующий список со scope=new содержал только новое и изменённое
 Redoes the last undone change	Повторяет последнее отменённое изменение
 Reference drawing: its id, or its name if no other has it	Опорный чертёж: его id или его имя, если его нет у другого
 Reflectance of its surfaces, 0 to 1	Коэффициент отражения его поверхностей, от 0 до 1
@@ -1448,6 +1452,7 @@ Shows the rules of the field cable planning and changes those given	Показы
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	Показывает настройки проверки проекта: отключённые проверки, изменённые уровни сообщений и принятые сообщения
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Показывает стандарты проекта в их порядке, списки отдельных видов, закреплённые элементы и сколько элементов содержит каждый стандарт
 Shows which standard a key of a library item resolves from and which standards have it	Показывает, из какого стандарта находится ключ элемента библиотеки и в каких стандартах он есть
+Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	Показывает, какие провода получили станки обработки проводов: сколько с тех пор новых или изменённых, и экспортированные провода, которые удалены или изменены
 Side of the plug the cable leaves: socket or pin (default: socket)	Сторона разъёма, с которой уходит кабель: socket или pin (по умолчанию: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Сторона стойки, с которой монтируется деталь: front (по умолчанию) или rear (на задних профилях)
 Side the connection comes from: left, right, up or down (default up)	Сторона, с которой приходит соединение: left, right, up или down (по умолчанию up)
@@ -1542,6 +1547,7 @@ Takes items of the page into a macro box, out of another one they are in unless 
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Принимает корпус, сконфигурированный в конфигураторе производителя корпусов (JSON): система, размер, компоненты, принадлежности и вырезы
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Принимает обратную связь от производства (CSV или JSON): задание, программа, операция, элемент, статус, отклонения, время, сообщение
 Takes pages or page items out of their project option (hidden content is shown again)	Исключает листы или элементы листов из их опции проекта (скрытое содержимое снова отображается)
+Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Убирает удалённые и изменённые провода из списка на удаление, когда мастерская их извлекла
 Takes the pin back: a sync offers newer copies of the item again	Снимает закрепление: синхронизация снова предлагает более новые копии элемента
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Переводит размеры текстов проекта, созданного до того, как они стали высотами прописных букв (ISO 3098): scale сохраняет высоту при печати, scale_round округляет её до 0,1 мм, keep оставляет числа (тексты печатаются примерно на 11 % крупнее)
 Target language code	Код целевого языка

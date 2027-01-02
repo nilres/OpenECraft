@@ -2155,6 +2155,7 @@ Only tags with a question mark (pasted to number later)	Kun betegnelser med spø
 Only the devices of a structure	Kun enhederne i en struktur
 Only the largest body	Kun det største legeme
 Only the selected devices ({})	Kun de valgte enheder ({})
+Only the wires that are new or changed since the last list, of all harnesses and enclosures; once saved they are recorded as exported	Kun de ledninger, der er nye eller ændret siden den sidste liste, fra alle ledningsnet og kapslinger; når de er gemt, registreres de som eksporteret
 Only when filled	Kun hvis udfyldt
 Only while the messages are of an earlier state and the project as it is now is analysed	Kun mens meddelelserne hører til en tidligere tilstand, og projektet, som det er nu, er analyseret
 Only within the structure	Kun inden for strukturen
@@ -2833,11 +2834,13 @@ Save locally	Gem lokalt
 Save locally to {}	Gem lokalt i {}
 Save locally; {} on the project server stays unchanged	Gem lokalt; {} på projektserveren forbliver uændret
 Save machine…	Gem maskine…
+Save new wires…	Gem nye ledninger…
 Save or cancel the changes to edit another property.	Gem eller annuller ændringerne for at redigere en anden egenskab.
 Save page as macro…	Gem side som makro…
 Save page as template	Gem side som skabelon
 Save page as template…	Gem side som skabelon…
 Save programs…	Gem programmer…
+Save removal list…	Gem liste til fjernelse…
 Save selection as macro…	Gem markering som makro…
 Save shared projects to the project server automatically	Gem delte projekter automatisk på projektserveren
 Save the box content as the macro in the library	Gem boksens indhold som makroen i biblioteket
@@ -3263,6 +3266,7 @@ Take the room out of the building; it stays where it stands	Tag rummet ud af byg
 Take the selection into the macro box; an update of the box replaces it	Tag markeringen med i makroboksen; en opdatering af boksen erstatter den
 Take the selection out of the macro box; its items stay on the page	Tag markeringen ud af makroboksen; dens elementer bliver på siden
 Taken into the drawing: drawn faded	Overtaget i tegningen: tegnes nedtonet
+Taken out	Taget ud
 Taken over: {} mounting plates and planes, {} items changed	Overtaget: {} monteringsplader og -planer, {} elementer ændret
 Takes over the layers of a settings scheme, e.g. exported from another project	Overtager lagene fra et indstillingsskema, f.eks. eksporteret fra et andet projekt
 Takes the comments as function texts (matched by address)	Overtager kommentarerne som funktionstekster (tilknyttet via adressen)
@@ -3596,6 +3600,7 @@ The wire tool routes around symbols and other wires	Ledningsværktøjet fører u
 The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Ledningerne efter dens poler (1 til 2, 3 til 4, N til N') får potentialet før dem, med dets farve og tværsnit: ledningen efter en automatsikring er stadig L1
 The wires get the free cores of the cable in order (left to right)	Ledningerne får kablets ledige ledere i rækkefølge (fra venstre mod højre)
 The wires of the connection take these values again	Forbindelsens ledninger overtager disse værdier igen
+The workshop has taken these wires out: they leave the removal list	Værkstedet har taget disse ledninger ud: de forlader listen til fjernelse
 The workspace file holds no workspace	Filen med arbejdsområder indeholder intet arbejdsområde
 The workspace of the command line could not be opened: {}	Arbejdsområdet fra kommandolinjen kunne ikke åbnes: {}
 The year of the room is calculated sky patch by sky patch	Rummets år beregnes himmelfelt for himmelfelt
@@ -3867,6 +3872,7 @@ Wire {} – {}  {} mm	Ledning {} – {}  {} mm
 Wires and potentials	Ledninger og potentialer
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	Ledninger mellem portene på fluidtekniske symboler og P&ID-symboler er slanger / rør: egne net, nummereret med ledningsnummereringen, opført i slangelisten.
 Wires crossing without connection	Ledninger, der krydser uden forbindelse
+Wires for wire machines	Ledninger til ledningsmaskiner
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Ledere skal udgå herfra i alle fire retninger. Indtil da kædes forbindelsen i diagrammets rækkefølge.
 Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Ledninger i en klasse overtager dens farve, tværsnit og ledningstype, medmindre de er sat på ledningen eller dens forbindelsesdefinitionspunkt; klassen forbinder dem aldrig.
 Wires of the connection	Forbindelsens ledere
@@ -4150,6 +4156,7 @@ x {}, z {}	x {}, z {}
 {} errors, {} warnings	{} fejl, {} advarsler
 {} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings	{} fejl, {} advarsler, {} bemærkninger i projektdataene; teknisk kontrol: {} fejl, {} advarsler
 {} example catalog parts refreshed	{} artikler fra eksempelkataloget opdateret
+{} exported wires were deleted or changed	{} eksporterede ledninger er slettet eller ændret
 {} favorites added	{} favoritter tilføjet
 {} field wiring problems (see Check)	{} problemer med feltledningsføringen (se Kontrol)
 {} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them	{} filer i projektet er ændret siden det sidst blev gemt her (en fletning?), og kontrollen af projektdata fandt {} fejl: verificer projektet for at se og reparere dem
@@ -4216,6 +4223,7 @@ x {}, z {}	x {}, z {}
 {} moved	{} flyttet
 {} names were taken there and were given new ones.	{} navne var allerede brugt der og fik nye.
 {} new texts in the dictionary	{} nye tekster i ordbogen
+{} new, {} changed, {} exported and unchanged	{} nye, {} ændret, {} eksporteret og uændret
 {} notes	{} bemærkninger
 {} objects	{} objekter
 {} objects copied to {}	{} objekter kopieret til {}
@@ -4307,6 +4315,7 @@ x {}, z {}	x {}, z {}
 {} wire pieces joined	{} ledningsstykker sammenføjet
 {} wires changed	{} ledninger ændret
 {} wires numbered	{} ledninger nummereret
+{} wires recorded as exported	{} ledninger registreret som eksporteret
 {} wires, {} cables and {} tubes routed	{} ledninger, {} kabler og {} slanger ført
 {} wires, {} – {} mm	{} ledninger, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} føres gennem sine støttepunkter: {} mm

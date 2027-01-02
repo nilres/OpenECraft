@@ -451,9 +451,12 @@ Fits the plastic covers of all panels of the field grid of an enclosure, or of e
 Fix the errors	Fouten verhelpen
 Fixes the errors of the project check one after the other	Verhelpt de fouten van de projectcontrole een voor een
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Kenmerken gescheiden door komma's: analysed, autoconnect, report, graphic, planning, topology
+Flat pattern of a copper bar (DXF)	Uitslag van een koperrail (DXF)
+Flat patterns of all copper bars (DXF, ZIP)	Uitslagen van alle koperrails (DXF, ZIP)
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Platte daken en vrijstaand: richting waarin de modules wijzen in graden, tegen de klok in van bovenaf gezien (0: naar +z)
 For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Voor een symbool: de sleutel van het meegeleverde symbool in plaats waarvan het wordt getekend, bijv. coil; beide moeten dezelfde aansluitpunten hebben
 Forgets the manual order of the pins of a plug: they follow their designations	Vergeet de handmatige volgorde van de pinnen van een stekker: ze volgen hun aanduidingen
+Forgets the whole record instead: every wire is new again	Vergeet in plaats daarvan de hele registratie: elke draad is weer nieuw
 Form: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}	Formulier: title, columns, rows, filters [{column, op, value, negated, inactive}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (klem- en kabelschema's als tekening), totals [columns], hide_sums, shade_rows, new_page [columns], align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Formaat van de apparaatnaam, een expressie van de formaattaal: letter, n (teller, alleen of als pad(n, width)), page, column en row verbonden met &; standaard het aanduidingsformaat van het project (device_tags), anders letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	Formaat van de apparaatnaam, een expressie van de formaattaal: letter, n (teller, alleen of als pad(n, width)), page, column en row verbonden met &; bijv. letter & pad_digits(page, 2) & \".\" & column & row geeft -Q09.2B
@@ -910,6 +913,7 @@ Name of the segment	Naam van het segment
 Name of the title block (with page_type: empty removes the choice)	Naam van het titelblok (met page_type: leeg verwijdert de keuze)
 Name of the view definition	Naam van de weergavedefinitie
 Name of the work area	Naam van het werkgebied
+Name or id of the copper bar (default: the only one of the project)	Naam of ID van de koperrail (standaard: de enige van het project)
 Name or id; the tag for places	Naam of ID; bij plaatsingen de aanduiding
 Name placed by hand: X offset from the insertion point in mm	Naam handmatig geplaatst: X-afstand tot het invoegpunt in mm
 Name placed by hand: Y offset from the insertion point in mm	Naam handmatig geplaatst: Y-afstand tot het invoegpunt in mm
@@ -947,7 +951,6 @@ No connection class {}	Geen verbindingsklasse {}
 No connection point {} on this page	Geen aansluitpunt {} op deze pagina
 No connection symbol with id {}	Geen verbindingssymbool met id {}
 No control point {}	Geen steunpunt {}
-No copper bar {}	Geen koperrail {}
 No device description {}	Geen apparaatbeschrijving {}
 No device group {}	Geen apparaatgroep {}
 No dimension {}	Geen maat {}
@@ -1250,6 +1253,7 @@ Rated current of the supply in A (0: not limited)	Nominale stroom van de voeding
 Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)	Nominaal vermogen van de voedende transformator in kVA (0: geen, de kortsluitstromen zijn opgegeven)
 Rear left corner of the line-up in mm, to the right	Linkerachterhoek van de kastrij in mm, naar rechts
 Rear left corner of the line-up in mm, towards the front	Linkerachterhoek van de kastrij in mm, naar voren
+Records the wires of a processing list as given to the wire machine, so that the next list with scope=new holds only what is new or changed	Legt de draden van een bewerkingslijst vast als aan de draadmachine gegeven, zodat de volgende lijst met scope=new alleen het nieuwe of gewijzigde bevat
 Redoes the last undone change	Voert de laatst ongedaan gemaakte wijziging opnieuw uit
 Reference drawing: its id, or its name if no other has it	Referentietekening: zijn id, of zijn naam als geen andere die heeft
 Reflectance of its surfaces, 0 to 1	Reflectiefactor van zijn oppervlakken, 0 tot 1
@@ -1449,6 +1453,7 @@ Shows the rules of the field cable planning and changes those given	Toont de reg
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	Toont de instellingen van de projectcontrole: uitgeschakelde controles, gewijzigde meldingsniveaus en geaccepteerde meldingen
 Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Toont de normen van het project in hun volgorde, de lijsten van afzonderlijke soorten, de vastgezette items en hoeveel items elke norm bevat
 Shows which standard a key of a library item resolves from and which standards have it	Toont uit welke norm de sleutel van een bibliotheekitem wordt opgelost en welke normen hem hebben
+Shows which wires the wire machines got: how many are new or changed since, and the exported wires that were deleted or changed	Toont welke draden de draadmachines kregen: hoeveel er sindsdien nieuw of gewijzigd zijn, en de geëxporteerde draden die zijn verwijderd of gewijzigd
 Side of the plug the cable leaves: socket or pin (default: socket)	Zijde van de connector waar de kabel vertrekt: socket of pin (standaard: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Zijde van het rack van waaruit het onderdeel wordt gemonteerd: front (standaard) of rear (op de achterste profielen)
 Side the connection comes from: left, right, up or down (default up)	Zijde waar de verbinding vandaan komt: left, right, up of down (standaard up)
@@ -1543,6 +1548,7 @@ Takes items of the page into a macro box, out of another one they are in unless 
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Neemt een in de configurator van de behuizingsfabrikant geconfigureerde behuizing over (JSON): systeem, maat, componenten, toebehoren en uitsparingen
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Neemt terugmeldingen van de productie over (CSV of JSON): opdracht, programma, bewerking, element, status, afwijkingen, tijd, melding
 Takes pages or page items out of their project option (hidden content is shown again)	Haalt pagina's of pagina-elementen uit hun projectoptie (verborgen inhoud wordt weer weergegeven)
+Takes the deleted and changed wires off the removal list, once the workshop has taken them out	Haalt de verwijderde en gewijzigde draden van de verwijderlijst, zodra de werkplaats ze heeft uitgenomen
 Takes the pin back: a sync offers newer copies of the item again	Maakt het vastzetten ongedaan: een synchronisatie biedt nieuwere kopieën van het element weer aan
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Neemt de tekstgrootten over van een project dat is gemaakt voordat ze hoogten van de hoofdletters waren (ISO 3098): scale behoudt de afgedrukte hoogte, scale_round rondt die af op 0,1 mm, keep laat de getallen staan (de teksten worden ongeveer 11 % groter afgedrukt)
 Target language code	Code van de doeltaal

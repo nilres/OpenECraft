@@ -742,3 +742,30 @@ fn a_small_text_of_a_drawing_that_is_enlarged_keeps_its_height_to_the_rest() {
     assert!((clip.texts[0].size - 4.0).abs() < 0.01, "{}", clip.texts[0].size);
     assert!(near(clip.shapes[0].b - clip.shapes[0].a, p(200.0, -100.0)), "{:?}", clip.shapes[0]);
 }
+
+/// The flat pattern of a copper bar is read back at 1:1 with its developed length, hole, slot and bend lines.
+#[test]
+fn the_flat_pattern_of_a_copper_bar_is_read_back() {
+    use openecraft_core::manufacturing::bars::{BarHole, Bend, CopperBar, CopperBarExt};
+    let bend = |angle: f32| Bend { angle, ..Default::default() };
+    let bar = CopperBar {
+        name: "L1".into(),
+        width: 40.0,
+        thickness: 5.0,
+        segments: vec![100.0, 200.0, 100.0],
+        bends: vec![bend(90.0), bend(-90.0)],
+        holes: vec![BarHole { segment: 0, at: 20.0, diameter: 9.0, across: 10.0, ..Default::default() }, BarHole { segment: 1, at: 100.0, diameter: 11.0, slot: 30.0, ..Default::default() }],
+        ..Default::default()
+    };
+    let source = Project::default();
+    let flat = bar.flat(&source.layout.manufacturing.bar_rules);
+    let (prj, r) = import(&openecraft_core::manufacturing::bar_dxf::dxf(&source, &bar).unwrap(), false);
+    let shapes = prj.pages[r.page].graphics().shapes().to_vec();
+    let on = |kind: ShapeKind, layer: &str| shapes.iter().filter(|s| s.kind == kind && s.layer.as_str() == layer).collect::<Vec<_>>();
+    let (bends, holes, outline, slots) = (on(ShapeKind::Line, "BEND"), on(ShapeKind::Circle, "HOLE_D9.0"), on(ShapeKind::Polygon, "BAR"), on(ShapeKind::Polygon, "CUTOUT"));
+    assert_eq!((bends.len(), holes.len(), outline.len(), slots.len()), (2, 1, 1, 1), "{shapes:?}");
+    let length = |s: &Shape| s.pts.iter().map(|q| q.x).fold(f32::MIN, f32::max) - s.pts.iter().map(|q| q.x).fold(f32::MAX, f32::min);
+    assert!((length(outline[0]) - flat.length).abs() < 0.01 && (length(slots[0]) - 30.0).abs() < 0.1);
+    assert!(((bends[0].a.x - bends[1].a.x).abs() - (flat.bends[1].at - flat.bends[0].at)).abs() < 0.01);
+    assert!((holes[0].a.dist(holes[0].b) - 4.5).abs() < 0.01);
+}

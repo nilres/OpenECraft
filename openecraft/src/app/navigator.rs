@@ -69,16 +69,16 @@ impl App {
             }
             LeftTab::Unplaced => {
                 let out = self.unplaced_pane.ui(ui, &self.session, &self.parts_db, &sections);
-                self.places_action(out);
+                self.places_action(&ui.ctx().clone(), out);
             }
             LeftTab::Plc => {
                 let out = self.plc_pane.ui(ui, &self.session, &sections);
-                self.places_action(out);
+                self.places_action(&ui.ctx().clone(), out);
             }
             LeftTab::Strips => {
                 let can_add = self.cmd_enabled(Cmd::NewTerminalStrip);
                 let out = self.strips_pane.ui(ui, &self.session, can_add, &sections);
-                self.places_action(out.places);
+                self.places_action(&ui.ctx().clone(), out.places);
                 if let Some((def, columns)) = out.columns {
                     match pane_views::set_columns(&mut self.session, &self.plugins, &def, columns) {
                         Ok(name) => self.shell.pane_views.choose(&def.root, &name),
@@ -205,14 +205,15 @@ impl App {
 }
 
 impl App {
-    pub(super) fn places_action(&mut self, out: openecraft_panes::app::plc_pane::PlacesOut) {
+    pub(super) fn places_action(&mut self, ctx: &egui::Context, out: openecraft_panes::app::plc_pane::PlacesOut) {
         if let Some((page, id)) = out.jump {
             self.goto(page, id);
         }
         if let Some(p) = out.place {
-            self.editor.set_tool(Tool::Place(p.symbol));
-            self.editor.place_tag = Some(p.tag);
-            self.editor.place_once = Some((p.label, p.pins));
+            self.editor.place_item(p);
+        }
+        if let Some(id) = out.delete {
+            self.named_step(ctx, "delete_unplaced_function", serde_json::json!({ "id": id }));
         }
     }
 }
