@@ -24,7 +24,8 @@
 //! ([`TEXT_COLUMNS`], attributes of `<Wire>` in the XML); a list without texts has no such columns.
 
 use crate::analysis::Analysis;
-use crate::harness_export::processing_rows_with_ids;
+use crate::harness_export::Source;
+use crate::wire_record::{self, Wires};
 use crate::model::Project;
 use crate::xml::esc;
 use openecraft_core::charset::{Changed, Charset};
@@ -230,34 +231,34 @@ fn schleuniger_rows(rows: &[Vec<String>], printed: bool) -> String {
 
 /// The processing list as a Komax CSV (`;`).
 pub fn komax(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<String, String> {
-    komax_in(prj, an, tag, None, Texts::default()).map(|r| r.0)
+    komax_in(prj, an, Source::Harness(tag).into(), None, Texts::default()).map(|r| r.0)
 }
 
 /// The processing list as a Schleuniger XML document.
 pub fn schleuniger(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<String, String> {
-    schleuniger_in(prj, an, tag, None, Texts::default()).map(|r| r.0)
+    schleuniger_in(prj, an, Source::Harness(tag).into(), None, Texts::default()).map(|r| r.0)
 }
 
 /// The processing list as a Rittal Wire Terminal CSV (`;`).
 pub fn rittal(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<String, String> {
-    rittal_in(prj, an, tag, None, Texts::default()).map(|r| r.0)
+    rittal_in(prj, an, Source::Harness(tag).into(), None, Texts::default()).map(|r| r.0)
 }
 
-/// [`komax`] with the names and markings in `charset` (an export profile), the `texts` to print and the names that changed.
-pub fn komax_in(prj: &Project, an: &Analysis, tag: Option<&str>, charset: Option<&Charset>, texts: Texts) -> Result<(String, Vec<Changed>), String> {
-    let (rows, changed) = named(processing_rows_with_ids(prj, an, tag)?, charset, texts);
+/// [`komax`] of the wires `wires` with the names and markings in `charset` (an export profile), the `texts` to print and the names that changed.
+pub fn komax_in(prj: &Project, an: &Analysis, wires: Wires, charset: Option<&Charset>, texts: Texts) -> Result<(String, Vec<Changed>), String> {
+    let (rows, changed) = named(wire_record::rows(prj, an, wires)?, charset, texts);
     Ok((komax_rows(&rows, !texts.is_empty()), changed))
 }
 
-/// [`schleuniger`] with the names and markings in `charset`, the `texts` to print and the names that changed.
-pub fn schleuniger_in(prj: &Project, an: &Analysis, tag: Option<&str>, charset: Option<&Charset>, texts: Texts) -> Result<(String, Vec<Changed>), String> {
-    let (rows, changed) = named(processing_rows_with_ids(prj, an, tag)?, charset, texts);
+/// [`schleuniger`] of the wires `wires` with the names and markings in `charset`, the `texts` to print and the names that changed.
+pub fn schleuniger_in(prj: &Project, an: &Analysis, wires: Wires, charset: Option<&Charset>, texts: Texts) -> Result<(String, Vec<Changed>), String> {
+    let (rows, changed) = named(wire_record::rows(prj, an, wires)?, charset, texts);
     Ok((schleuniger_rows(&rows, !texts.is_empty()), changed))
 }
 
-/// [`rittal`] with the names and markings in `charset`, the `texts` to print and the names that changed.
-pub fn rittal_in(prj: &Project, an: &Analysis, tag: Option<&str>, charset: Option<&Charset>, texts: Texts) -> Result<(String, Vec<Changed>), String> {
-    let (rows, changed) = named(processing_rows_with_ids(prj, an, tag)?, charset, texts);
+/// [`rittal`] of the wires `wires` with the names and markings in `charset`, the `texts` to print and the names that changed.
+pub fn rittal_in(prj: &Project, an: &Analysis, wires: Wires, charset: Option<&Charset>, texts: Texts) -> Result<(String, Vec<Changed>), String> {
+    let (rows, changed) = named(wire_record::rows(prj, an, wires)?, charset, texts);
     Ok((rittal_rows(&rows, !texts.is_empty()), changed))
 }
 

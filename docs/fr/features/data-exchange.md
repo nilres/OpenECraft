@@ -14,7 +14,7 @@ tels que le polonais, le tchèque, le turc, le grec ou le cyrillique sont écrit
 un sous-ensemble incorporé de la police Ubuntu, avec recherche et copie possibles, sur demande mis à l'échelle d'un format de papier avec une marge (options
 d'export `paper` et `margin`, p. ex. un projet A3 sur A4 ; les commentaires sont relus à leur place),
 avec des liens qui s'ouvrent au zoom choisi (`zoom` : `page` ou un pourcentage) et des signets selon l'arborescence des
-pages ou par type de page (`bookmarks`),
+pages ou par type de page (`bookmarks`) avec un texte de votre choix (`bookmark_text`, p. ex. `{sheet} {page.description}`),
 sur demande en lecture seule (`read_only` : les lecteurs refusent les modifications et les commentaires, une règle et non un
 verrou) ou avec un mot de passe pour l'ouvrir (`password` : chiffré en AES-256 ; un profil d'export enregistré ne le garde jamais)
 ou pour l'affichage web rapide (`fast_web_view` : un lecteur montre les pages d'un fichier sur un serveur web avant de l'avoir
@@ -82,6 +82,12 @@ sous un nom (*Enregistrer*), les reprend depuis la liste et les supprime. *Fichi
 *Profils d'exportation du projet* et la ligne de commande en exécute un avec `export --profile Customer --path plan.pdf`.
 Un profil ne nomme une page que si une autre que la page ouverte est saisie ; une page laissée vide signifie toutes les
 pages. Un mot de passe n'est jamais conservé.
+
+Les fichiers que nomment les liens du projet accompagnent l'export *Document PDF avec ses documents liés (ZIP)*
+(`pdf_documents`) : le PDF et à côté un dossier `documents` avec les fichiers collectés dans le projet
+(`collect_referenced_files`), auxquels mènent les liens des textes ; les fichiers du disque ne sont pas lus. Si des fichiers
+liés ne sont pas collectés, l'export les nomme et ne crée aucun fichier ; avec `skip_missing`, il les laisse de côté et dit
+lesquels. Un mot de passe protège le PDF, pas les documents à côté.
 
 **Un dessin sur la page ouverte** (*Insertion › Graphiques › DXF / DWG…*) : un fichier DXF ou
 DWG se place comme une image, au clic suivant. Une boîte de dialogue montre d'abord sa taille

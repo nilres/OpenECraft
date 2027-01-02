@@ -52,6 +52,7 @@ pub enum Cmd {
     Quit,
     // Home
     Cut,
+    CutSection,
     Copy,
     Paste,
     MultipleCopy,
@@ -259,9 +260,11 @@ pub enum Cmd {
     UnplacedPane,
     PlcPane,
     StripsPane,
+    HarnessesPane,
     InsertCenter,
     PropertiesPane,
     ReportsPane,
+    MonitoredParts,
     TablesPane,
     BillOfMaterials,
     FindPane,
@@ -307,6 +310,7 @@ pub enum Cmd {
     ReplaceSymbol,
     BulkReplaceSymbols,
     PlaceInAnotherRepresentation,
+    UnplaceFunction,
     CopySymbolToProject,
     Forms,
     LibraryItems,
@@ -413,6 +417,7 @@ pub enum Cmd {
     LayoutHideCeiling,
     LayoutHidePvModules,
     LayoutSeeThroughPv,
+    LayoutHideHarnesses,
     LayoutOpenDucts,
     LayoutCoversOff,
     LayoutFit,
@@ -540,6 +545,7 @@ pub fn changes_page(cmd: Cmd) -> bool {
     matches!(
         cmd,
         Cmd::Cut
+            | Cmd::CutSection
             | Cmd::Paste
             | Cmd::ReplaceSymbol
             | Cmd::CopySymbolToProject
@@ -790,6 +796,8 @@ pub static ALL: &[Def] = &[
     d(C::Quit, "quit", tr_const!("Quit"), I::Quit),
     // ---------------------------------------------------------------- home
     d(C::Cut, "cut", tr_const!("Cut"), I::Cut),
+    d(C::CutSection, "cut_section", tr_const!("Cut section"), I::Interruption)
+        .tip(tr_const!("Cuts the selection out with its connections kept: each wire cut gets an interruption point of the same new number here and in the section, ready to paste on another page")),
     d(C::Copy, "copy", tr_const!("Copy"), I::Copy),
     d(C::Paste, "paste", tr_const!("Paste"), I::Paste).tip(tr_const!("Copy / cut / paste (devices get new tags)")),
     d(C::MultipleCopy, "multiple_copy", tr_const!("Multiple copy…"), I::MultiCopy),
@@ -1096,11 +1104,15 @@ pub static ALL: &[Def] = &[
     d(C::UnplacedPane, "unplaced_pane", tr_const!("Unplaced"), I::Unplaced).nav(LeftTab::Unplaced).tip(tr_const!("Functions of the project data not placed yet")),
     d(C::PlcPane, "plc_pane", tr_const!("PLC"), I::Plc).nav(LeftTab::Plc),
     d(C::StripsPane, "strips_pane", tr_const!("Strips / plugs"), I::Terminal).nav(LeftTab::Strips),
+    d(C::HarnessesPane, "harnesses_pane", tr_const!("Harness navigator"), I::Harness).nav(LeftTab::Harnesses).tip(tr_const!("The harnesses with their connectors, wires, protections, fixings and parts; a click selects them on the page and in the panel layout")),
     d(C::InsertCenter, "insert_center", tr_const!("Insert center"), I::InsertCenter)
         .pane(Pane::Library)
         .keys("Insert")
         .tip(tr_const!("Symbols, macros, devices and unplaced functions: search, favorites, recently used")),
     d(C::PropertiesPane, "properties_pane", tr_const!("Properties pane"), I::Properties).pane(Pane::Properties),
+    d(C::MonitoredParts, "monitored_parts", tr_const!("Monitored parts"), I::Parts)
+        .tool(ToolPane::MonitoredParts)
+        .tip(tr_const!("The parts the project is meant to use, with how many of each are allowed, used and left")),
     d(C::ReportsPane, "reports", tr_const!("Reports"), I::Report).tool(ToolPane::Reports),
     d(C::TablesPane, "edit_in_table", tr_const!("Edit in table"), I::Table)
         .tool(ToolPane::Tables)
@@ -1191,6 +1203,7 @@ pub static ALL: &[Def] = &[
     d(C::BulkReplaceSymbols, "bulk_replace_symbols", tr_const!("Bulk replace symbols"), I::ReplaceSymbol)
         .tool(ToolPane::BulkReplace)
         .tip(tr_const!("Draws chosen placements of a symbol throughout the project with another symbol in one undo step, without selecting them on the pages")),
+    d(C::UnplaceFunction, "unplace_function", tr_const!("Take off the page"), I::Unplaced).tip(tr_const!("The function of the selected symbol leaves the page and stays in the Unplaced pane with its tag, text and properties, to be placed again")),
     d(C::PlaceInAnotherRepresentation, "place_in_another_representation", tr_const!("Place in another representation"), I::SingleLine)
         .tip(tr_const!("Draws the function of the selected symbol once more, e.g. on a single-line or overview page: the new symbol shows its data")),
     d(C::CopySymbolToProject, "copy_symbol_to_project", tr_const!("Copy symbol into project and edit"), I::SymbolEditor)
@@ -1422,6 +1435,9 @@ pub static ALL: &[Def] = &[
     d(C::LayoutSeeThroughPv, "layout_see_through_pv", tr_const!("See-through PV modules"), I::Eye)
         .toggle()
         .tip(tr_const!("Show the modules of the PV arrays see-through in the 3D view: the wiring of the modules to each other under them is seen")),
+    d(C::LayoutHideHarnesses, "layout_hide_harnesses", tr_const!("Hide harnesses"), I::Harness)
+        .toggle()
+        .tip(tr_const!("Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings")),
     d(C::LayoutZones, "layout_zones", tr_const!("Installation zones"), I::Grid)
         .toggle()
         .tip(tr_const!("Show the installation zones of the rooms see-through: on the walls in the 3D view and the views of the walls, in the floor in the floor plan")),
@@ -1597,6 +1613,7 @@ pub fn acts_in_layout_view(cmd: Cmd) -> bool {
             | C::LayoutHideCeiling
             | C::LayoutHidePvModules
             | C::LayoutSeeThroughPv
+            | C::LayoutHideHarnesses
             | C::LayoutZones
             | C::LayoutPaperPlan
             | C::LayoutOpenWalls
