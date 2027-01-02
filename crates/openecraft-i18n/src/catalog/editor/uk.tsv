@@ -207,6 +207,7 @@ Adds the mounting planes, the area of the mounting plate and the settings of ite
 Adds the planned devices of the macro to the segment; a tag the segment has is left out	Додає заплановані пристрої макросу до сегмента; позначення, яке вже є в сегменті, пропускається
 Adds the project files and archives of a folder and its subfolders	Додає файли й архіви проєктів із папки та її вкладених папок
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Додає робочі простори з файлу, експортованого на цьому чи іншому комп'ютері; зайнята назва отримує номер
+Adds to the selection everything of the same type in the smallest structure box, region or device box around it	Додає до вибраного все того самого типу в найменшій рамці структури, області або блоці пристрою навколо нього
 Adds to the selection everything on the page of the same type: the same symbols, wires, texts, shapes …	Додає до вибраного все того самого типу на сторінці: ті самі символи, проводи, тексти, фігури …
 Adds up the prices per currency in the total row below the last row of the report	Підсумовує ціни за валютами в рядку підсумку під останнім рядком звіту
 Adds user defined properties, function definitions and schemes of a property library file	Додає користувацькі властивості, визначення функцій і схеми з файлу бібліотеки властивостей
@@ -559,6 +560,7 @@ Click on a face of the cabinet: place the device · A: next handle · Esc: stop 
 Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel	Клацніть на сторінці, щоб накреслити функцію ще раз, наприклад на однолінійній або оглядовій сторінці · {} повернути · {} віддзеркалити · Esc або клацання правою кнопкою скасовує
 Click on a roof of building {}	Клацніть по даху будівлі {}
 Click on a wall	Клацніть по стіні
+Click on a wire or drag across several: each point defines number, colour, cross-section and cable core of its connection · Esc or right click to finish	Клацніть провід або протягніть через кілька: кожна точка задає номер, колір, переріз і жилу кабелю свого з’єднання · Esc або клацання правою кнопкою завершує
 Click on a wire to place the connection definition point	Клацніть провід, щоб розмістити точку визначення з’єднання
 Click on the 4 mm grid	Клацніть на сітці 4 мм
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Клацніть по монтажній панелі, стінці, даху або дну шафи
@@ -2384,6 +2386,7 @@ Parts with functions: the device gets the part, its first function is placed.	В
 Parts without a device ({})	Вироби без пристрою ({})
 Parts: {}	Вироби: {}
 Paste	Вставити з буфера
+Paste and keep tags	Вставити й зберегти позначення
 Paste pages adapted	Вставити сторінки зі змінами
 Paste pages adapted…	Вставити сторінки зі змінами…
 Paste rows	Вставити рядки
@@ -2994,6 +2997,7 @@ Select none	Зняти виділення
 Select objects on the page first	Спершу виділіть об'єкти на сторінці
 Select on this page	Вибрати на цій сторінці
 Select same type	Вибрати той самий тип
+Select same type in frame	Вибрати той самий тип у рамці
 Select the devices to number on the page.	Виберіть на сторінці пристрої для нумерації.
 Select wire	Вибрати провід
 Select wires on this page	Вибрати проводи на цій сторінці
@@ -3522,6 +3526,7 @@ The part of the placed symbol could not be assigned.	Не вдалося при�
 The part picture is no longer in the symbol	Зображення виробу більше немає в символі
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	База даних виробів спільна для всіх проєктів. Вироби копіюються в проєкт, коли їх призначають пристрою.
 The parts take the project symbols their functions name along, for projects that lack them	Вироби беруть із собою символи проєкту, вказані в їхніх функціях, для проєктів, де їх немає
+The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	Вставлені функції зберігають позначення пристроїв: вони приєднуються до пристрою з тим самим позначенням, а не утворюють новий
 The plane C0 of its light distribution turns with it	Площина C0 його світлорозподілу повертається разом із ним
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Пластикова кришка панелі; без неї видно раму, рейки та проводку за нею
 The plastic covers of all panels of the field grid of this enclosure	Пластикові кришки всіх полів сітки полів цієї шафи
@@ -3667,6 +3672,7 @@ The year of the room is calculated sky patch by sky patch	Рік приміще�
 The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	Рік погоди ділянки: зчитаний із файлу погоди (EPW), складений із типових днів для її місця або знову вилучений
 Their places, sizes and busbars are set in the Buildings pane.	Їхні місця, розміри й шини задаються на панелі «Будівлі».
 Theme	Тема
+Then by…	Потім за…
 There are several planned devices {} in the segment: change the tag of one of them	У сегменті кілька запланованих пристроїв {}: змініть позначення одного з них
 There are several segments {}: rename one of them	Є кілька сегментів {}: перейменуйте один із них
 These aspects stay on the page and its devices inherit them, but the full name of the page, cross references and page numbers leave them out	Ці аспекти залишаються на сторінці, і її пристрої їх успадковують, але повна назва сторінки, перехресні посилання та номери сторінок їх пропускають

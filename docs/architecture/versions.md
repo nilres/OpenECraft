@@ -124,6 +124,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 **Devices and symbols**
 
 - The outline of a device box that is no rectangle and its texts in the scale of the page (`SymbolInst::outline`, `scale_texts`, F04.5).
+- The mark of a symbol whose tag was adopted from its neighbour (`SymbolInst::adopted`, F04.4); without it the tag counts as typed.
 - A retired symbol (`UserSymbol::retired`, F05.4).
 - The functions a project keeps unplaced with their data (`ModelOptions::unplaced`, F04.12).
 
@@ -147,7 +148,19 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 **Terminals and plugs**
 
 - The definition of a plug and the plug pins a part of a device is on (`PlugData::definition`, `PartRef::pins`, F08.15).
+- The reports a terminal strip is left out of (`StripData::left_out`, F08.1).
 - The side of those pins (`PartRef::side`, F08.17).
+
+**Connections and potentials**
+
+- The wire type, the part and the length a connection definition point gives (`ConnDef::wire_type`, `part`, `length`, F06.6).
+- A connection definition point can be for the wire number only (`ConnDef::number_only`, F06.5).
+- The wire type and the part of a potential and of the wire defaults, and the part of a connection class (`PotentialDef::wire_type`, `part`, `WireDefaults::wire_type`, `part`, `ConnectionClass::part`, F06.4).
+- Whether the wire defaults pass on through the potentials (`WireDefaults::through_potentials`, F06.4).
+- The wiring order of a net at a definition point on it (`ConnDef::order`, `star`, F06.13).
+- The rules for the wiring order of the nets (`WireSettings::wiring_rules`, F06.13) and whether an order was worked out by them (`ConnDef::worked_out`, F06.13).
+- The wiring order of every net a release keeps (`Revision::wiring`, F06.13).
+- The frequency of a potential and its counter potentials (`PotentialDef::frequency`, `counters`, F06.12).
 
 **Cables and routes**
 

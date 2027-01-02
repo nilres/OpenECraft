@@ -41,6 +41,7 @@ Approve	Onayla
 Approvers	Onaylayıcılar
 Archive	Arşiv
 Area	Alan
+As drawn	Çizildiği gibi
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Her web sitesinde olduğu gibi, bu sayfayı sunan sunucu yanıt verebilmek için cihazınızın IP adresini alır.
 Aspect	Yön
 At rest	Durağan durumda
@@ -983,6 +984,7 @@ The freestanding PV array {} stands outside the plot boundary	Arazi tipi PV dizi
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Kamaşma varsayılan oturma yerlerinde değerlendirilir: ızgara üzerinde, oturarak, odanın her iki ekseni boyunca bakarak
 The glare rating UGR {} is above its limit of {}	Kamaşma değerlendirmesi UGR {}, {} sınırının üzerinde
 The identifier must not be empty	Tanımlayıcı boş olamaz
+The line crosses no wire	Çizgi hiçbir teli kesmiyor
 The long side of the modules along the rows	Modüllerin uzun kenarı sıralar boyunca
 The macro needs a name	Makronun bir ada ihtiyacı var
 The month is 1 to 12 and the day one of that month	Ay 1 ila 12'dir ve gün o ayın bir günüdür

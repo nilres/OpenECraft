@@ -94,6 +94,7 @@ An outline needs {} points at least	Для контура требуется н�
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Привязка вдоль оси: free, start:<mm>, center:<mm>, end:<mm> или stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Угол в градусах, против часовой стрелки
 Another machine id (snake_case) than the one of the file, to have both	Другой идентификатор станка (snake_case), чем в файле, чтобы иметь оба
+Asks a property editor about an object: the values it offers, the fields of its dialog, or the value of the fields given. It changes nothing: set_properties writes the value	Запрашивает редактор свойств об объекте: предлагаемые значения, поля его диалога или значение указанных полей. Ничего не изменяет: значение записывает set_properties
 Aspects separated by commas, e.g. function,location	Аспекты через запятую, например function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Аспекты через запятую, например function,location,document (document: вид документа & в обозначении листа; без него его коды удаляются)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Аспекты через запятую, например function,location,document; пусто: один уровень на обозначение листа
@@ -182,6 +183,7 @@ Changes the name and description of the open project as a template (save_project
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Изменяет имя, положение, размер, вид или артикулы монтажной плоскости; всё, что на ней смонтировано, перемещается вместе с ней
 Changes the properties of a wire	Изменяет свойства провода
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Изменяет систему, размер и компоненты корпуса (цоколь, пристыкованные стороны, фланцевая панель); привязанные элементы следуют за ним
+Changes the values given of connection definition points; their connections take them	Изменяет указанные значения точек определения соединения; их соединения получают эти значения
 Changes the version, the source and the description a macro box holds; what is not given stays. A macro generated from the box or saved from it gets them; an update of the box replaces them by those of its macro and lists what it replaced	Изменяет версию, источник и описание рамки макроса; что не указано, остаётся. Макрос, созданный или сохранённый из рамки, получает их; обновление рамки заменяет их данными её макроса и сообщает, что заменено
 Changes values of a placed macro in place: its symbols keep their device tags and wires. Lists what was added, removed and written over changes made by hand. Refused when a wire outside the macro would lose its connection point	Изменяет значения размещённого макроса на месте: его символы сохраняют обозначения устройств и провода. Перечисляет, что добавлено, удалено и записано поверх ручных изменений. Отклоняется, если провод вне макроса потерял бы свою точку подключения
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Проверить только сообщения, принятые как проверенные: найденные снова остаются, остальные перечисляются как устранённые
@@ -258,7 +260,7 @@ Creates or changes a formula of the template: a value worked out from the parame
 Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	Создаёт или изменяет движение симуляции: то, что перемещает схема (цилиндр, каретку, деталь на конвейере, уровень), устройства, которые его двигают, и позиционные выключатели, задействованные на участке пути; движение с обозначением цилиндра заменяет созданное для него
 Creates or changes a parameter of the template: a value asked for when a project is started from it, filling {NAME} in the texts of the project	Создаёт или изменяет параметр шаблона: значение, запрашиваемое при создании проекта из шаблона и заполняющее {NAME} в текстах проекта
 Creates or changes a plot frame of the project (built-in frames are copied under a new name)	Создаёт или изменяет рамку листа проекта (встроенные рамки копируются под новым именем)
-Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Создаёт или изменяет определение потенциала; его провода получают цвет и сечение, если они не заданы на проводе
+Creates or changes a potential definition; its wires take the colour, cross-section, wire type and part unless set on the wire or its connection class	Создаёт или изменяет определение потенциала; его провода получают цвет, сечение, тип провода и изделие, если они не заданы на проводе или в его классе соединения
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Создаёт или изменяет блок отчёта (листы отчёта, создаваемые вместе, например одна схема клемм на колодку)
 Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Создаёт или изменяет сценарий симуляции: шаги, которые приводят устройства в действие, выжидают время и задают, что ожидается; проверка проекта воспроизводит сценарии и сообщает о том, что не соответствует ожиданиям
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Создаёт или изменяет основную надпись проекта (встроенные копируются под новым именем)
@@ -343,6 +345,7 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Обозначения устройств участников в порядке мест через запятую или пробел
 Device {} already exists; with merge, {} joins it	Устройство {} уже существует; с merge {} объединяется с ним
 Device {} is not numbered: it is on a released page or not among the devices to number	Устройство {} не нумеруется: оно на выпущенном листе или не входит в число нумеруемых устройств
+Devices the project has already: new (default; the copies are devices with tags of their own) or keep (the copied functions join the device of the same tag)	Устройства, которые уже есть в проекте: new (по умолчанию; копии являются устройствами с собственными обозначениями) или keep (скопированные функции присоединяются к устройству с тем же обозначением)
 Devices with parts that are phased out or discontinued, and their change to the successors	Устройства с изделиями, снимаемыми или снятыми с производства, и их перевод на преемников
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Устройства, провода, потенциалы, кабели, клеммные колодки, ПЛК, шкаф, гидропневматика, электрические расчёты, структура и переводы
 Diameter in mm	Диаметр в мм
@@ -600,6 +603,7 @@ Identifier, e.g. A1 or CAB1	Идентификатор, например A1 ил
 Ids of interruption points	ID точек разрыва
 Ids of page items	Идентификаторы элементов листов
 Ids of symbols and connection symbols (default: all symbols of the page)	Id символов и символов соединений (по умолчанию: все символы страницы)
+Ids of the connection definition points	Идентификаторы точек определения соединения
 Ids of the kept content (default: all of it)	Id сохранённого содержимого (по умолчанию: всё)
 Ids of the pages to move, instead of or beside their names	ID перемещаемых страниц, вместо имён или вместе с ними
 Ids of the symbols of the pins to number (see get_plug); without them all	Id символов нумеруемых контактов (см. get_plug); без них — все
@@ -747,6 +751,7 @@ Lists the devices of the single-line diagram and the power devices of the schema
 Lists the devices with cross references and assigned parts	Выводит список устройств с перекрёстными ссылками и назначенными изделиями
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Выводит устройства с их классом буквенного кода (заданным для устройства в device.letter_class, по их символу или по группе продуктов их изделия) и сообщает, соответствуют ли их буквы схеме проекта
 Lists the dimensions on the faces of an enclosure with what they measure	Перечисляет размеры на поверхностях шкафа с их значениями
+Lists the editors for the values of properties: the keys of their properties, and whether they have a dialog or offer values	Выводит редакторы значений свойств: ключи их свойств и есть ли у них диалог или они предлагают значения
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Выводит список корпусов с их системой, компонентами (сборкой), элементами на каждой поверхности и сборками
 Lists the exports (built-in and of plugins): name for export, title, file extension and parameters	Выводит список экспортов (встроенных и из плагинов): имя для export, заголовок, расширение файла и параметры
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	Выводит список групп устройств гидропневматики (пневмоострова, блоки подготовки воздуха, распределительные плиты) с их устройствами в порядке мест
@@ -861,6 +866,7 @@ Mounting height above the floor in mm (default: that of the part)	Высота �
 Mounting plane: its name or its number in the cabinet (1 is the first)	Монтажная плоскость: её имя или номер в шкафу (1 — первая)
 Mounting plate size as width and height; empty object restores the centred plate	Размер монтажной панели как ширина и высота; пустой объект восстанавливает панель по центру
 Mounting point: line (anywhere along it, default), start (left or top end), center or end of a rail; top_left to bottom_right of the face or of the front of an item; hole1, hole2 … of an item	Точка монтажа: line (любое место, по умолчанию), start (левый или верхний конец), center или end рейки; от top_left до bottom_right поверхности или передней стороны элемента; hole1, hole2 … элемента
+Mounting sites the project uses	Места монтажа, используемые в проекте
 Mounting size must contain a positive width and height	Монтажный размер должен содержать положительные ширину и высоту
 Mounts an item by a pair of points: its handle comes to lie on a mounting point of a rail, of the face or of another item (list_mounting_points)	Монтирует элемент парой точек: его точка захвата ложится на точку монтажа рейки, поверхности или другого элемента (list_mounting_points)
 Moves a column of a labeling scheme before another column; the order is the one of the exported marking	Перемещает столбец схемы маркировки перед другим столбцом; экспорт маркировки следует этому порядку
@@ -905,6 +911,7 @@ Name of the block	Имя блока
 Name of the check	Имя проверки
 Name of the checkpoint	Имя контрольной точки
 Name of the customer rule set to remove	Имя удаляемого набора правил заказчика
+Name of the editor, see list_property_editors	Имя редактора, см. list_property_editors
 Name of the file with its extension (.ldt or .ies)	Имя файла с расширением (.ldt или .ies)
 Name of the files without extension (placeholders {project}, {enclosure}, {face})	Имя файлов без расширения (заполнители {project}, {enclosure}, {face})
 Name of the frame	Имя рамки
@@ -964,6 +971,7 @@ No cable duct, routing path or door crossing {}	Нет кабельного ка
 No checkpoint {}	Нет контрольной точки {}
 No comparison scheme {}	Нет схемы сравнения {}
 No connection class {}	Нет класса соединения {}
+No connection definition point {}	Нет точки определения соединения {}
 No connection point {} on this page	На этом листе нет точки подключения {}
 No connection symbol with id {}	Нет символа соединения с id {}
 No control point {}	Нет опорной точки {}
@@ -988,6 +996,7 @@ No plot frame named {}	Нет рамки листа с именем {}
 No plugin offers a numbering scheme {} for the kind {}	Ни один плагин не предлагает схему нумерации {} для вида {}
 No potential definition {}	Нет определения потенциала {}
 No project function definition {}	Нет определения функции проекта {}
+No property editor {}	Нет редактора свойств {}
 No reference drawing {}	Нет опорного чертежа {}
 No region with id {}	Нет области с id {}
 No report definition named {}	Нет определения отчёта с именем {}
@@ -1129,6 +1138,7 @@ Page name (default: all pages)	Имя страницы (по умолчанию:
 Page name (default: next number)	Имя листа (по умолчанию: следующий номер)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Страница цели: full (по умолчанию) или local (номер в разделе, если обе страницы в одном разделе)
 Page template (list_page_templates) instead of kind	Шаблон листа (list_page_templates) вместо kind
+Page the copies go to (default: the same page)	Лист, на который помещаются копии (по умолчанию: тот же лист)
 Page to move it to (default: its page)	Лист, на который переместить (по умолчанию: его лист)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Лист {} не может принять тип листа {}: он не основан на типе его вида ({})
 Page {} holds functions, which a graphic page type does not take: {}	Лист {} содержит функции, которые графический тип листа не принимает: {}
@@ -1179,6 +1189,7 @@ Placeholder values KEY=value; KEY2=value (may use {OPTION})	Значения з�
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Ставит мост, где сходятся четыре провода: соединение приходит с одной стороны и идёт к трём другим, сначала к противоположной, затем к левой / верхней, затем к правой / нижней
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	Размещает точку определения соединения на проводе по его ID и доле его длины от начала; соединение получает её номер, цвет, сечение и класс соединения
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Размещает точку определения соединения на проводе; соединение получает её номер, цвет, сечение и класс соединения
+Places a connection definition point on every wire a line crosses, in order from its start; their connections take the colour, cross-section and connection class given	Размещает точку определения соединения на каждом проводе, который пересекает линия, по порядку от её начала; их соединения получают указанные цвет, сечение и класс соединения
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	Ставит угол: там сходятся два провода под прямым углом, и точки подключения напротив его плеч соединяются с ним
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Ставит направленный Т-образный узел, где сходятся три провода: он задаёт устройство, от которого идут два провода соединения (источник), и порядок их целей вместо порядка на схеме
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Ставит направленное пересечение, где пересекаются два провода: оно соединяет их, и каждый конец его линии соединяется сначала прямо, затем с одним плечом поперёк
@@ -1435,7 +1446,7 @@ Sets the standards of the project in their order; General always comes last and 
 Sets the title block of all pages that do not choose one, or of the pages of one type	Задаёт основную надпись всех листов, которые не выбирают свою, или листов одного типа
 Sets the translation of a line of the project texts (empty removes it)	Задаёт перевод строки текстов проекта (пустое значение удаляет его)
 Sets the units the panel layout shows its sizes and dimensions in; all values stay stored and entered in mm	Задаёт единицы, в которых компоновка показывает размеры; все значения по-прежнему хранятся и вводятся в мм
-Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Задаёт цвет и сечение проводов цепей без определённого потенциала (пусто = нет)
+Sets the wire colour, cross-section, wire type and part of nets without a defined potential (empty = none)	Задаёт цвет, сечение, тип и изделие проводов цепей без определённого потенциала (пусто = нет)
 Sets what stands between the section and the page number in page names (C.1, C1, C-1); the names of the pages follow	Задаёт, что стоит в именах листов между разделом и номером листа (C.1, C1, C-1); имена листов меняются вместе с этим
 Sets what the lighting calculation knows of a room: its use or a required illuminance, the working plane, the reflectances of ceiling, walls and floor and the maintenance factor	Задаёт, что расчёт освещения знает о помещении: его назначение или требуемую освещённость, рабочую плоскость, коэффициенты отражения потолка, стен и пола и коэффициент эксплуатации
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Задаёт, получает ли кабель, выходящий из шкафа и не находящий свободного ввода, ввод своего размера: в крыше для устройства в помещении, в днище для поля или шкафа, висящего на стене (по умолчанию включено)
@@ -1639,6 +1650,7 @@ The devices on the pages get the new structure too (default true)	Устройс
 The drawing as DXF text	Чертёж как текст DXF
 The end: from or to	Конец: from или to
 The feedback (CSV with header or JSON)	Обратная связь (CSV со строкой заголовка или JSON)
+The fields of its dialog with their values	Поля его диалога со значениями
 The file the new revision was read from, to link instead (default: the linked file stays)	Файл, из которого прочитана новая ревизия, для связывания вместо прежнего (по умолчанию: связанный файл остаётся)
 The first page number must not be negative	Первый номер листа не может быть отрицательным
 The format xlsx needs a path	Для формата xlsx требуется путь
@@ -1652,6 +1664,7 @@ The labeling scheme {} is chosen for the export of the markers: after this chang
 The length must not be negative	Длина не может быть отрицательной
 The lengths for one, two and three holding tabs must not fall	Длины для одной, двух и трёх удерживающих перемычек не должны уменьшаться
 The library items of the project with their IDs and content hashes	Элементы библиотеки проекта с их ID и хешами содержимого
+The line needs a start and an end point	Линии нужны начальная и конечная точки
 The line of a crossing is vertical or horizontal, not {}	Линия пересечения – vertical или horizontal, а не {}
 The linked file, relative to the project folder or absolute	Связанный файл, относительно папки проекта или абсолютный
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	Светильники на потолке помещения остаются и светят вместе с полем; без указания: поле занимает их место
@@ -1690,6 +1703,7 @@ The project has no library item {} of the kind {}	В проекте нет эл�
 The project has no numbering scheme of the kind {}	В проекте нет схемы нумерации вида {}
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Проект базы слияния в виде JSON файла проекта (нет: ничего общего не было)
 The project of the other side, as the JSON of a project file	Проект другой стороны в виде JSON файла проекта
+The property editor {} is not for {} of {}	Редактор свойств {} не предназначен для {} объекта {}
 The reference drawing {} has no layer {}	У опорного чертежа {} нет слоя {}
 The reference point of the plot has no latitude and longitude: give both	У опорной точки участка нет широты и долготы: задайте обе
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	Области, содержащие точку или символ, сначала самая внутренняя, и действующая там структура
@@ -1952,7 +1966,7 @@ main (default), supplementary or functional	main (по умолчанию), supp
 mm, in (decimal inches) or fraction (inches with fractions to 1/16)	mm, in (десятичные дюймы) или fraction (дюймы с дробями до 1/16)
 mounted, problem or open	mounted, problem или open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond или accessory
-none (default), manufacturer, product_group, structure or location of the devices	none (по умолчанию), manufacturer, product_group, structure или location устройств
+none (default), manufacturer, product_group, structure or location of the devices, or the key of a property of the part or the device (part.supplier); several levels separated by commas, the outermost first (location,manufacturer)	none (по умолчанию), manufacturer, product_group, structure или location устройств, или ключ свойства изделия или устройства (part.supplier); несколько уровней через запятую, внешний первым (location,manufacturer)
 numbers or letters	numbers или letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (на кровельных крюках), tilted (с наклоном) или east_west (восток-запад, плоские крыши); наземное поле: ground (на стойках)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (по умолчанию: номер один раз на раздел) или per_designation (&EFS/1 и &EMA/1)
