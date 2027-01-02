@@ -10,6 +10,7 @@
 (included)	(付属)
 (no cable highlighted)	(強調表示されたケーブルなし)
 (no category)	(カテゴリなし)
+(not in this project)	(このプロジェクトにありません)
 (project default)	(プロジェクトの既定値)
 (repairable)	(修復可能)
 (set, type to replace)	(設定済み、入力して置き換え)
@@ -66,6 +67,7 @@
 A ? is the place of a number not given yet	? はまだ付けていない番号の位置を表します
 A BMEcat catalog that brings its classification system, or a CSV list with the columns code, name and parent or level	分類システムを含む BMEcat カタログ、または列 code、name と parent か level を持つ CSV リスト
 A DXF or DWG drawing as graphics on the open page, at the scale you choose	開いているページに選択した縮尺でグラフィックとして配置する DXF または DWG 図面
+A DXF or DWG drawing becomes a macro	DXF または DWG 図面がマクロになります
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	図面の下に置く他の工種の DXF または DWG：ファイルにリンクし、埋め込みコピーとして保存し、原点で配置
 A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	WASM プラグインはファイルとネットワークにアクセスせずに動作します。plugin.json とモジュールを含む ZIP ファイルから読み込まれ、次回以降のセッションのために保存されます。
 A box that shades the light and reflects it	光を遮り反射する箱
@@ -602,6 +604,7 @@ Click to add to the selected text.	クリックして選択したテキストに
 Click to draw the next piece · connection points not drawn yet: {} · Esc to finish	クリックで次の部分を描画 · まだ描画されていない接続ポイント: {} · Esc で終了
 Click to insert · Esc cancel	クリックで挿入 · Esc でキャンセル
 Click to place a comment	クリックしてコメントを配置します
+Click to place a copy, as often as needed · Esc or right click to finish	クリックしてコピーを配置します (繰り返し可能) · Esc または右クリックで終了
 Click to place the markup text	クリックしてマークアップテキストを配置します
 Click to place the text from the field below	クリックして下のフィールドのテキストを配置します
 Click to place {} of {}, then {} more · {} rotate · {} mirror · Esc or right click to finish	クリックで {} ({}) を配置、残り {} 個 · {} 回転 · {} 反転 · Esc または右クリックで終了
@@ -736,11 +739,9 @@ Copies the saved workspaces, describes them, exports them one by one or puts a b
 Copies the selected projects into a folder, each stored as its original	選択したプロジェクトをフォルダーにコピーし、それぞれを元と同じ形式で保存します
 Copies the selection for the following I/O points of the card	カードの次のI/O点用に選択をコピーします
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	ページの選択範囲（選択がない場合は現在のページ）を新しい ID で別の開いているプロジェクトへコピーし、そのプロジェクトの規格で描画します。選択範囲は、別のプロジェクトのウィンドウに表示されているページ（回路図、概要、図形のいずれかのページ）の、元のページと同じ位置に置かれます。ページ一覧からページを別のプロジェクトのウィンドウへドラッグすることもできます。2 つ目のプロジェクトを専用のウィンドウで開いておく必要があります（表示 › ウィンドウ › 新しいウィンドウでプロジェクトを開く…）
-Copies the selection several times; devices get new tags, terminals new numbers.	選択内容を複数回コピーします。デバイスには新しいタグ、端子には新しい番号が付きます。
 Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	プラグインのシンボルをプロジェクトライブラリにコピーし、挿入センターで提供します。以降、プロジェクトはプラグインなしで描画します
 Copies to {}	{} へコピーします
 Copper busbar system: click start and end point	銅ブスバーシステム: 始点と終点をクリック
-Copy / cut / paste (devices get new tags)	コピー / 切り取り / 貼り付け (デバイスには新しいタグが付きます)
 Copy as a new machine	新しい機械としてコピー
 Copy as new	新規としてコピー
 Copy built-in…	組み込みをコピー…
@@ -876,6 +877,7 @@ Delete section	セクションを削除
 Delete stair	階段を削除
 Delete string	ストリングを削除
 Delete template	テンプレートを削除
+Delete terminal	端子を削除
 Delete the group	グループを削除
 Delete the layer; its items move to the default layer	レイヤーを削除します。そのアイテムは既定のレイヤーに移動します
 Delete the property	プロパティを削除
@@ -907,6 +909,7 @@ Description {}	説明 {}
 Descriptions	説明
 Deselect	選択解除
 Designation side	名称の側
+Designations	名称
 Designations of the parts	部品の名称
 Designations separated by blanks; empty: those of the symbol	スペース区切りの名称。空欄: シンボルの名称
 Designations with letters	文字を含む名称
@@ -925,6 +928,7 @@ Device properties	デバイスのプロパティ
 Device selection	デバイスの選択
 Device tags ({} of {} change)	機器タグ ({} / {} 件を変更)
 Device tags, separated by commas	デバイスタグ (カンマ区切り)
+Device tags…	デバイスタグ…
 Device {} exists: {} joins it with its functions, parts and places.	デバイス {} は存在します：{} は機能、部品、配置とともに結合されます。
 Device {} with part {} placed in {}	デバイス {0}（部品 {1}）を {2} に配置しました
 Device, terminal, wire and cable markers for marking software	マーキングソフトウェア用のデバイス、端子、電線、ケーブルのマーカー
@@ -1086,6 +1090,7 @@ Each cable takes the first part of the list with enough cores for its connection
 Each click into the page places the next one; Esc ends it	ページをクリックするたびに次を配置します。Esc で終了
 Each device tag of the column links to its device on a report page	列の各機器タグはレポートページでその機器にリンクします
 Each example builds on the one before and shows more of the features.	各サンプルは前のものを基にしており、より多くの機能を示します。
+Each group numbers the connections it takes in its own way, the settings here number the rest. To change the groups, save a scheme, edit it and use it again	各グループは対象の接続にそれぞれの方法で番号を付け、残りにはここの設定で番号を付けます。グループを変更するには、スキームを保存し、編集して、もう一度使用します
 Each point-to-point connection can belong to a harness	各ポイントツーポイント接続は 1 つのハーネスに属することができます
 Each request can still be taken back with one undo or Restore	各リクエストは、1 回の元に戻すまたは「復元」で取り消せます
 Earlier in the order of the pages	ページの順序で前へ
@@ -1153,6 +1158,7 @@ Evenness	均斉度
 Every change of the assistant is an undo step of its own	アシスタントの各変更はそれぞれ 1 つの元に戻すステップです
 Every command of the editor and of the plugins by name	エディターとプラグインのすべてのコマンドを名前で
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	各接続には、そのすべての電線に対して 1 つの番号が付きます。端子の両側は別々の接続です。
+Every designation is a terminal of its own	名称ごとに別の端子にする
 Every file the repair changes is copied beside the project folder first. All other files stay as they are.	修復で変更されるファイルは、先にすべてプロジェクトフォルダーの隣にコピーされます。その他のファイルはそのまま残ります。
 Every hole and cutout is made as drawn.	すべての穴と切り欠きを図面どおりに加工します。
 Every item of the scope that meets the conditions must meet the requirement.	条件を満たす対象範囲内のすべての項目は、要件を満たす必要があります。
@@ -1354,6 +1360,8 @@ Generate pages from macros by options and rules	オプションとルールに�
 Generate report pages per strip, plug, cable or device	端子台、プラグ、ケーブル、またはデバイスごとにレポートページを生成
 Generate schematic from this page	このページから回路図を生成
 Generate single-line diagram	単線結線図を生成
+Generate terminals	端子を生成
+Generate terminals…	端子を生成…
 Generated by the configurator	コンフィギュレーターで生成
 Generated page – edit via page properties	生成されたページ – ページプロパティで編集してください
 Generates the pages of all report blocks again	すべてのレポートブロックのページを再生成します
@@ -1364,7 +1372,6 @@ Generator junction box	接続箱
 Generic	汎用
 German zones (DIN 18015-3)	ドイツのゾーン (DIN 18015-3)
 Getting started	はじめに使う
-Give a tag to be numbered later (-K1?)	後で番号を付けるタグを付ける (-K1?)
 Give new ID	新しい ID を付ける
 Give these pages the next free numbers	これらのページに次の空き番号を付ける
 Gives all imported parts a class and, by the import scheme, its product group	インポートしたすべての部品にクラスを付け、インポートスキームに従って製品グループを付けます
@@ -1398,7 +1405,9 @@ Group as assembly	アセンブリとしてグループ化
 Group column	グループ列
 Group in the symbol list, e.g. your company	シンボルリストのグループ (例: 自社名)
 Group the devices by their type (%, the type number of their part)	デバイスをタイプでグループ化 (%、部品の型番)
+Groups by a device that is not in this project, which number nothing: {}	このプロジェクトにないデバイスのグループ。番号を付けません: {}
 Groups shown	表示するグループ
+Groups, in this order: {}	グループ (この順番): {}
 Guides (not imported)	ガイド（インポートされません）
 HEATER=yes	HEATER=yes
 Half down	半分まで下げる
@@ -1407,6 +1416,7 @@ Handed off as job {}	ジョブ {} として引き渡しました
 Handle	基準点
 Handle, offset, clearances, centring, repeating and length of what is placed. The preview shows what the click does.	配置するものの基準点、オフセット、クリアランス、中央揃え、繰り返し、長さ。プレビューはクリックの結果を示します。
 Handle: {} · {}: next handle	基準点: {} · {}: 次の基準点
+Hangs a copy of the selection on the cursor: each click places one with new device tags, until Esc or a right click; the clipboard stays as it is	選択のコピーをカーソルに付けます: クリックするたびに新しいデバイスタグの付いたコピーを配置し、Esc または右クリックで終了します。クリップボードは変わりません
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Portal やその他の PLC ツール用のハードウェア構成と PLC タグ
 Harness navigator	ハーネスナビゲータ
 Harness {} cannot be told from another one by its tag: rename it	ハーネス {} はタグでほかのハーネスと区別できません。名前を変更してください
@@ -1699,7 +1709,6 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	3D ビューで
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	3D ビューですべての配線ダクトのふたを省略します：中の電線が見えます
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D ビューで PVアレイのモジュールを非表示にします。レール、屋根フック、架台、接地、配線が見えます
 Leave repeated values of the first column blank	最初の列で繰り返される値を空白にする
-Leave the device without a tag	デバイスをタグなしのままにする
 Left / top edge	左 / 上の端
 Left as they are ({}): no room for them, a cable duct across them, or something mounted on them would be beyond the end	変更なし ({}): 場所がない、配線ダクトが横切っている、または取り付けられたものが端の外になります
 Left button	左ボタン
@@ -1809,6 +1818,7 @@ Macro {} inserted as page {}	マクロ {} をページ {} として挿入しま�
 Macro {} inserted as {} pages, the first is {}	マクロ {} を {} ページとして挿入しました。最初のページは {} です
 Macro {} saved	マクロ {} を保存しました
 Macro, page or state	マクロ、ページまたは状態
+Macros (JSON, EMA, EDZ, DXF, DWG)	マクロ (JSON、EMA、EDZ、DXF、DWG)
 Macros ({})	マクロ ({})
 Macros inserted from now on are recorded as macro boxes.	今後挿入するマクロはマクロボックスとして記録されます。
 Macros not read ({})	読み込めなかったマクロ ({})
@@ -2034,6 +2044,7 @@ New swing frame	スイングフレームを新規作成
 New tag for {}	{} の新しいタグ
 New terminal strip	新しい端子台
 New terminal strip…	新しい端子台…
+New terminals of {}, to be placed from the navigator later	{} の新しい端子 (後でナビゲーターから配置)
 New title block	新しい表題欄
 New token	新しいトークン
 New tool	新しい工具
@@ -2072,6 +2083,7 @@ No changes since revision {}.	リビジョン {} 以降の変更はありませ�
 No connection without a cable here. Connections between locations need a location (+) in the tags of both devices.	ここにはケーブルのない接続がありません。設置場所間の接続には、両方の機器のタグに設置場所 (+) が必要です。
 No data of other systems imported yet.	他のシステムのデータはまだインポートされていません。
 No designation changes.	名称の変更はありません。
+No device	デバイスなし
 No device has its main function in the box.	主機能がボックス内にあるデバイスはありません。
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	取付データを持つデバイスはまだありません: 寸法のある部品をデバイスに割り当ててください (プロパティ › 部品)。
 No differences to {}.	{} との相違点はありません。
@@ -2201,11 +2213,11 @@ Number devices	デバイスに番号を付ける
 Number of points	点の数
 Number of recently used entries	最近使用した項目の数
 Number of rungs	ラング数
+Number of terminals	端子の数
 Number of uses	使用数
 Number pins	ピンの番号付け
 Number prefix	番号のプレフィックス
 Number terminals	端子の番号付け
-Number the device	デバイスに番号を付ける
 Number the pages with every generation	生成のたびにページに番号を付ける
 Number the parts	部品に番号を付ける
 Number wires	電線に番号を付ける
@@ -2358,6 +2370,7 @@ Other service (OpenAI compatible)	その他のサービス (OpenAI 互換)
 Other values ({})	その他の値 ({})
 Otherwise everything keeps its place	それ以外はすべて元の位置のままです
 Otherwise from the plant layout, or next to the other line-ups	それ以外の場合はプラントレイアウトから、または他の列盤の隣に配置
+Otherwise the designations are the levels of one terminal	それ以外の場合、名称は 1 つの端子の各段になります
 Out since {} (pages locked)	{} から切り出し中 (ページはロック中)
 Outer diameter (e.g. 8 mm) or DN	外径 (例: 8 mm) または DN
 Outer walls	外壁
@@ -2472,6 +2485,8 @@ Paste pages adapted	ページを調整して貼り付け
 Paste pages adapted…	ページを調整して貼り付け…
 Paste rows	行を貼り付け
 Paste to number later	貼り付けて後で番号付け
+Paste with new tags	新しいタグで貼り付け
+Pasted devices the project has already get new tags, or what Device tags… sets for pasting	プロジェクトに既にあるデバイスを貼り付けると、新しいタグが付くか、「デバイスタグ…」の貼り付けの設定に従います
 Patches of sunlight	日だまり
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	板上のケーブル、チューブ、電線の経路: コーナーをクリックし、ダブルクリックまたは Enter で終了
 Path function text	パス機能テキスト
@@ -3432,6 +3447,7 @@ Terminal number, PLC address, potential name …	端子番号、PLC アドレス
 Terminal strips, plugs and PLC cards keep their tags	端子台、プラグ、PLC カードはタグを維持します
 Terminals and pins	端子とピン
 Terminals at least	端子の最低高さ
+Terminals by a numbering pattern, to be placed later	番号パターンによる端子 (後で配置)
 Terminals with the same jumper number are bridged (same potential). Spare terminals are counted in the bill of materials.	同じジャンパー番号の端子はジャンパー接続されます (同電位)。予備端子は部品表に計上されます。
 Terms separated by ';': key=value (equal), key~text (contains) or text found anywhere	条件は ';' で区切ります: キー=値 (一致)、キー~テキスト (含む)、または任意の位置にあるテキスト
 Test connection	接続をテスト
@@ -3597,6 +3613,7 @@ The open project keeps its own number of undo steps: {}	開いているプロジ
 The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	プロジェクトの操作ジャーナルを書き込めません。プロジェクトのファイルは、最新のファイル形式についての回答、またはフォルダー内のジョブかマージの終了を待っています。それまで変更はこのプログラムのメモリにのみあります。プログラムを開いたままにしてください。「保存」を使用すると、ファイルが何を待っているかが表示されます。
 The order of the terminals on the strip changes	端子台の端子の順序が変わります
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	プロジェクトのライブラリ項目を探す順序付き規格、種類ごとのリスト、および各項目の規格と固定
+The other paste commands go before this setting.	他の貼り付けコマンドはこの設定より優先されます。
 The page belongs to a switched-off option – read only	このページは無効なオプションに属しています – 読み取り専用
 The page has changed	ページが変更されました
 The page keeps this grid size; the other pages use yours	このページはこのグリッドサイズを保持し、他のページはあなたのグリッドサイズを使用します
@@ -3612,6 +3629,7 @@ The part picture is no longer in the symbol	部品画像はもうシンボルに
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	部品データベースはすべてのプロジェクトで共有されます。部品はデバイスに割り当てられたときにプロジェクトにコピーされます。
 The parts of {} have no open function to place	{} の部品には配置できる空き機能がありません
 The parts take the project symbols their functions name along, for projects that lack them	部品は、機能が使うプロジェクトのシンボルを、それがないプロジェクトのために含みます
+The pasted devices are new ones with the next free tags, whatever the project sets for pasting	プロジェクトの貼り付けの設定に関係なく、貼り付けたデバイスは次の空いているタグを持つ新しいデバイスになります
 The pasted devices get tags with a question mark (-K1?); the device numbering gives them their numbers	貼り付けたデバイスには「?」の付いたタグ (-K1?) が付きます。番号はデバイスの番号付けで付けます
 The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one	貼り付けた機能はデバイスタグを維持します。新しいデバイスにはならず、同じタグのデバイスに加わります
 The plane C0 of its light distribution turns with it	その配光の C0 面も一緒に回転します
@@ -3635,6 +3653,7 @@ The plugin of wiring is switched off	配線作業のプラグインがオフに�
 The plugin {} is switched off	プラグイン {} はオフです
 The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	以前のセッションから保存されているプラグインを読み取れませんでした。そのまま残されます。今ファイルから読み込むプラグインはこのセッションでのみ有効です。
 The plugins of the last session are still being read. Try again in a moment.	前回のセッションのプラグインをまだ読み取っています。少し後でもう一度試してください。
+The point of the drawing the macro hangs on the cursor by when it is inserted, from its top left corner	挿入時にマクロをカーソルに合わせる図面上の点 (図面の左上の角から)
 The point of the page the macro hangs on the cursor by when it is inserted	挿入時にマクロをカーソルに合わせるページ上の点
 The point the handle is on; choosing one moves the item there	基準点がある点。選択すると部品がそこに移動します
 The point the item is held by when it is moved or mounted	部品を移動または取り付けるときの基準となる点
@@ -3782,6 +3801,7 @@ This editor has the project open: close it, then try again	このエディター
 This end is connected; with the other end the wire is wired	この端は接続済みです。もう一方の端も接続すると配線済みになります
 This format is saved when the property is saved in the property database.	この書式は、プロパティデータベースでプロパティを保存したときに保存されます。
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	このグラフィック ドライバーは、システムのタイトル バーのないウィンドウをマウス ポインターからずらして描画します。OpenECraft はタイトル バーを残します
+This group numbers nothing: choose its device in this project	このグループは番号を付けません: このプロジェクトのデバイスを選択してください
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	このインストールはパッケージマネージャーまたは手動で更新されます。OpenECraft は新しいリリースを知らせるだけです。
 This page	このページ
 This page contains schematic content which is not evaluated on non-schematic pages.	このページには回路図の内容が含まれていますが、回路図以外のページでは評価されません。
@@ -3796,6 +3816,7 @@ This representation has no drawing to place	この表現には配置できる図
 This value is no longer followed	この値は追跡されなくなりました
 This value is set by hand	この値は手動で設定されています
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	このウィンドウには複数のプロジェクトのペインが表示されています: プロジェクトをメインウィンドウまたはプロジェクトのウィンドウにドロップしてください
+Those of the first terminal, separated by commas, the bottom level first: 1, 1a, 1b, 1PE. Their first number counts up. A range at the end says how many: 1, 1a, 1b, 1PE, 2-4PE or 1-6.	最初の端子の名称をコンマ区切りで、下の段から: 1, 1a, 1b, 1PE。最初の番号が増えます。末尾の範囲で個数を指定できます: 1, 1a, 1b, 1PE, 2-4PE または 1-6。
 Those the function templates of the parts name; a row without one stays as it is	部品の機能テンプレートが指定する名称です。指定のない行はそのままです
 Three fingers	3 本指
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	ここで3本の接続線が交わる必要があります：1本はその方向に、2本は横方向に。それまでは接続は回路図の順序でつながれます。
@@ -3990,7 +4011,6 @@ Wheel and touch	ホイールとタッチ
 Wheel: zoom · drag: move · click on a room: its floor plan	ホイール：ズーム · ドラッグ：移動 · 部屋をクリック：その平面図
 Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of the plot boundary	ホイール：ズーム · ドラッグ：移動 · 部屋をクリック：平面図 · 敷地境界の頂点をドラッグ
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	ホイール: ズーム · 右クリック: キャンセル · 図形は 0.5 mm、接続ポイントは 4 mm グリッドにスナップ
-When a symbol is placed	シンボルを配置するとき
 When it differs from the page	ページと異なる場合
 Where	位置
 Where it is on its way; drag to put it there by hand	行程上の現在位置。ドラッグすると手動でその位置に移動できます
@@ -4012,7 +4032,6 @@ Whole building	建物全体
 Whole line-up	列全体
 Whole page	ページ全体
 Whole page: {}	ページ全体: {}
-Whole project	プロジェクト全体
 Whole words	単語単位
 Width / going	幅 / 踏面
 Width / height (mm)	幅 / 高さ (mm)
@@ -4321,6 +4340,7 @@ x {}, z {}	x {}, z {}
 {} could not be imported as parts.	{} を部品としてインポートできませんでした。
 {} could not be imported.	{} をインポートできませんでした。
 {} could not be repaired.	{} を修復できませんでした。
+{} designations:	名称 {} 個:
 {} details	{} の詳細
 {} device descriptions imported	{} 件のデバイス記述をインポートしました
 {} devices	デバイス {}

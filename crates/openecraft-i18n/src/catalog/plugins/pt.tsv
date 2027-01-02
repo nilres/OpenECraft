@@ -134,6 +134,7 @@ Bend radius of tubes as a multiple of the diameter	Raio de curvatura dos tubos c
 Bend radius of wires as a multiple of the diameter	Raio de curvatura dos fios como múltiplo do diâmetro
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Dobras entre os trechos: ângulo, e para dobra de cutelo, r<raio>, por exemplo, 90; -90 e; 45 r10
 Between page and column (default .)	Entre a página e a coluna (padrão .)
+Between the designation and the subcounter; empty: a full stop	Entre a designação e o subcontador; vazio: um ponto
 Bill of materials to edit (CSV)	Lista de materiais para editar (CSV)
 Bill of materials to edit (Excel)	Lista de materiais para editar (Excel)
 Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Vincula um símbolo de blindagem do cabo a uma blindagem de um cabo: suas conexões são as da blindagem
@@ -249,7 +250,6 @@ Connects two connection points with wires routed around symbols and other wires	
 Constraints of the panel layout	Restrições do layout do painel
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Copia um item de biblioteca para uma norma diferente de General, como o projeto o resolve agora ou a partir de outra norma
 Copies function texts between the single-line diagram and the schematic where one side is empty	Copia textos de função entre o diagrama unifilar e o esquema elétrico onde um dos lados está vazio
-Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Copia itens várias vezes a uma distância fixa com os dados dos seus dispositivos (peças, cabos, réguas de bornes, cartões PLC); os dispositivos recebem novos identificadores, os bornes, novos números
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Copia elementos com os elementos montados neles para x / y numa face, também de outro gabinete; os dispositivos são omitidos (um dispositivo é posicionado uma única vez)
 Copies the translations of the system dictionary into the project dictionary for the lines missing in a target language	Copia as traduções do dicionário do sistema para o dicionário do projeto nas linhas que faltam em um idioma de destino
 Copper bar cutting list	Lista de corte de barras de cobre
@@ -263,6 +263,7 @@ Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Cantos do contorno em mm, pelo menos 3, p. ex. 0,0 100,0 100,80
 Cost of free air against ducts and routing paths	Custo do ar livre em relação às canaletas e caminhos de roteamento
 Counting step (default 1)	Passo de contagem (padrão 1)
+Counts behind the designation, so that connections with the same one differ: 24V.1, 24V.2	Conta depois da designação, para que as conexões com a mesma se distingam: 24V.1, 24V.2
 Covers fitted; false takes them off	Tampas montadas; false retira-as
 Creates a bus cable for the connection (without cable tag)	Cria um cabo de barramento para a conexão (sem identificador de cabo)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	Cria um cabo do tipo do barramento (tipo, veias, seção transversal) para cada conexão de barramento sem cabo
@@ -342,9 +343,8 @@ Deletes symbols, wires, texts and shapes	Exclui símbolos, fios, textos e formas
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Exclui os blocos de relatório de um nível de estrutura e dos níveis abaixo com as páginas que geraram; páginas fixas de outro projeto permanecem
 Depth in mm	Profundidade em mm
 Description of each device	Descrição de cada dispositivo
-Description of the macro	Descrição da macro
+Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	Designações do primeiro borne, separadas por vírgulas, nível inferior primeiro (1, 1a, 1b, 1PE): o primeiro número delas é incrementado a cada borne seguinte; uma com PE é um borne de terra de proteção. Um intervalo no fim indica quantos em vez de count (1,1a,1b,1PE,2-4PE ou 1-6)
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Designações com letras: skip (permanecem; padrão), keep (apenas o primeiro número é substituído; as consecutivas com o mesmo número mantêm um só número) ou replace (o número toma o seu lugar)
-Device boxes	Caixas de dispositivo
 Device description id (empty: from the parts)	ID da descrição de dispositivo (vazio: das peças)
 Device description id of the head (list_device_descriptions)	ID da descrição de dispositivo do cabeçote (list_device_descriptions)
 Device group {} already exists	O grupo de dispositivos {} já existe
@@ -364,7 +364,8 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Identificadores de dispositivo dos membros na ordem das posições, separados por vírgulas ou espaços
 Device {} already exists; with merge, {} joins it	O dispositivo {} já existe; com merge, {} é unido a ele
 Device {} is not numbered: it is on a released page or not among the devices to number	O dispositivo {} não é numerado: está em uma página liberada ou não está entre os dispositivos a numerar
-Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Dispositivos que o projeto já tem: new (padrão; as cópias são dispositivos com identificadores próprios), keep (as funções copiadas passam a fazer parte do dispositivo com o mesmo identificador) ou later (dispositivos próprios com um identificador como -K1? para renumber_devices com only_open)
+Devices the project has already when they are pasted or copied: new (tags of their own, default), keep (the functions join the device of the same tag) or later (devices of their own with -K1?, to be numbered later)	Dispositivos que o projeto já tem quando são colados ou copiados: new (identificadores próprios, padrão), keep (as funções passam a fazer parte do dispositivo com o mesmo identificador) ou later (dispositivos próprios com -K1?, a numerar depois)
+Devices the project has already, by default as device_tags has it in paste: new (the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Dispositivos que o projeto já tem, por padrão conforme paste de device_tags: new (as cópias são dispositivos com identificadores próprios), keep (as funções copiadas passam a fazer parte do dispositivo com o mesmo identificador) ou later (dispositivos próprios com um identificador como -K1? para renumber_devices com only_open)
 Devices with parts that are phased out or discontinued, and their change to the successors	Dispositivos com peças em descontinuação ou descontinuadas e sua mudança para as sucessoras
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Dispositivos, fios, potenciais, cabos, réguas de bornes, CLP, painel, fluidos, cálculos elétricos, estrutura e traduções
 Diameter in mm	Diâmetro em mm
@@ -449,6 +450,7 @@ End brackets and end plates from the tech data of the terminal parts	Batentes fi
 End holes from the bar end as a multiple of the width	Furos de extremidade a partir do fim da barra como múltiplo da largura
 End: device tag and connection point, e.g. -S1:14	Fim: identificador de dispositivo e ponto de conexão, por exemplo, -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Rota de fuga: seu id como calculate_emergency_lighting o mostra
+Every designation is a terminal of its own instead of a level of one terminal	Cada designação é um borne próprio em vez de um nível de um borne
 Every macro box of the project	Todas as caixas de macro do projeto
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Troca origem e destino de uma conexão num só passo; as terminações e os outros dados de cada extremidade ficam no seu ponto de conexão
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Troca o símbolo de um posicionamento por outro com o mesmo número de pontos de conexão; os dados e os fios permanecem. update_symbol também aceita um com outro número
@@ -540,6 +542,7 @@ Gap in mm between the devices on the rail or the items packed, or before the duc
 General always comes last: {}	General vem sempre por último: {}
 Generates a report as table	Gera um relatório como tabela
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Gera um diagrama unifilar dos dispositivos de potência do esquema elétrico que ainda não têm um, em uma nova página de visão geral após uma página
+Generates terminals from a numbering pattern without placing them, on a new strip where there is none of this tag; each is placed later with place_unplaced_function or from the Strips / plugs navigator and stays the same terminal	Gera bornes segundo um padrão de numeração sem posicioná-los, em uma nova régua quando não há nenhuma com esta identificação; cada um é posicionado mais tarde com place_unplaced_function ou pelo navegador Réguas / conectores e continua sendo o mesmo borne
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	Gera o programa CNC de uma face para sua máquina (código G ISO, Heidenhain, código de puncionamento ou CSV)
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Gera o esquema elétrico multifilar (símbolos de potência, condutores, bobinas de contatores) para os símbolos unifilares de uma página em uma nova página após ela
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Gera novamente as páginas dos blocos de relatório de um nível de estrutura e dos níveis abaixo; os outros blocos e as páginas fixas ficam como estão
@@ -572,8 +575,8 @@ Give x and z together	Informe x e z juntos
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	Informe x e z com o número de um ponto: o ponto que é movido ou o ponto após o qual um novo é adicionado
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Dá a um edifício um SPDA ou altera-o: a sua classe, o número de descidas e a peça dos condutores; condutores de captação nas cumeeiras e espigões (uma malha em telhados planos), descidas com conexões de medição até os eletrodos de aterramento; ou remove-o
 Gives a cabinet the mounting planes, the area of the mounting plate and the settings of items (fastening, drilling pattern, collision class, closed and preferred ducts) that another cabinet has and it lacks; no item is added, and what is left to do by hand is listed in open	Dá a um armário os planos de montagem, a área da placa de montagem e as configurações de itens (fixação, padrão de furação, classe de colisão, canaletas bloqueadas e preferidas) que outro armário tem e que lhe faltam; nenhum item é adicionado, e o que resta fazer à mão é listado em open
-Gives a numbering scheme of wires and devices as the text of a file, which import_designation_scheme and the pane Schemes read into another project	Dá um esquema de numeração de fios e dispositivos como texto de um ficheiro, que import_designation_scheme e o painel Schemes leem noutro projeto
 Gives a device or accessory the width, height and depth of its part again	Devolve a um dispositivo ou acessório a largura, a altura e a profundidade da sua peça
+Gives a numbering scheme of wires and devices as the text of a file, which import_designation_scheme and the pane Schemes read into another project	Dá um esquema de numeração de fios e dispositivos como texto de um ficheiro, que import_designation_scheme e o painel Schemes leem noutro projeto
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	Dá a uma página um tipo baseado no tipo integrado do seu tipo; um tipo gráfico é recusado para uma página com funções
 Gives a page template of the project a page type based on the built-in type of its kind, for the pages made from it; a graphic type is refused for a template with functions	Dá a um modelo de página do projeto um tipo de página baseado no tipo integrado do seu tipo, para as páginas criadas com ele; um tipo gráfico é recusado para um modelo com funções
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Dá a uma peça do projeto a distribuição luminosa de seu fabricante a partir do texto de um arquivo EULUMDAT (.ldt) ou IES (.ies), ou a remove; o cálculo de iluminação a usa para toda luminária com essa peça
@@ -587,6 +590,7 @@ Greatest distance of the conductor holders, mm (default 1000)	Maior distância d
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Maior distância dos ganchos de telhado ao longo de um trilho (no solo: das estacas ao longo de uma mesa) em mm
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Tamanho da grade da página em mm, um dos tamanhos de grade do editor (Exibir › Tamanho da grade), ao qual o editor e os comandos se ajustam nela (somente páginas de esquema, de visão geral e gráficas); 0: nenhum próprio, vale o tamanho de grade do usuário no editor e 4 mm nos comandos
 Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	Grupo de opções das quais só uma pode estar ativa, por exemplo, Voltage (vazio: nenhum); se outra do grupo estiver ativa, a opção é desativada
+Groups in their order, in place of those there (empty list: none): the first that takes a connection numbers it, the settings number the rest. Each an object: name, by (general, plc, device, property), device (its tag), group (the grouping property), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (subcounter: an object with scope (potential, page, project) and separator), skip_kinds, trades, functions and conductors (the filter, as in a scheme)	Grupos na sua ordem, no lugar dos existentes (lista vazia: nenhum): o primeiro que toma uma conexão numera-a, as configurações numeram o resto. Cada um é um objeto: name, by (general, plc, device, property), device (o seu identificador), group (a propriedade Agrupamento), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (subcontador: um objeto com scope (potential, page, project) e separator), skip_kinds, trades, functions e conductors (o filtro, como em um esquema)
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Agrupa itens em um conjunto que é selecionado e movido junto; sem nome, os itens saem de seus conjuntos
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupos a gerar, curingas permitidos (-X*, -W1); vazio: todos
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Ponto de fixação do elemento: start (borda esquerda ou superior), center (padrão) ou end do clipe de trilho de um dispositivo; top_left, top, top_right, left, middle, right, bottom_left, bottom ou bottom_right do verso; hole1, hole2 … para os furos do seu artigo
@@ -627,6 +631,7 @@ How far it hangs below the ceiling in mm (0: on the ceiling)	Quanto ela fica sus
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Quanto está abaixada a partir da borda superior da janela, 0 (levantada) a 1 (totalmente abaixada)
 How far right of the middle of the line the shield is drawn, in mm	Distância à direita do meio da linha em que a blindagem é desenhada, em mm
 How many are placed (1 by default); those that find no room are left out	Quantos são posicionados (padrão 1); os que não encontram espaço são omitidos
+How many terminals with these designations (1 without it)	Quantos bornes com estas designações (1 se não informado)
 Hyperlink (URL)	Hiperlink (URL)
 ID of the routing path	ID do caminho de roteamento
 IP address or bus address	Endereço IP ou endereço de barramento
@@ -1150,6 +1155,7 @@ One counter for the devices of different identifying letters (-K1, -KT2, -KA3) i
 One end of the connection, e.g. -K1:13	Uma extremidade da conexão, p. ex. -K1:13
 One end, e.g. -K1:A1	Uma extremidade, por exemplo, -K1:A1
 One name per line; * stands for any characters, ? for one. Empty: all	Um nome por linha; * representa quaisquer caracteres, ? apenas um. Vazio: todos
+One number for	Um número para
 One row per printed label instead of a count	Uma linha por etiqueta impressa em vez de uma contagem
 Only a cable duct can be closed or preferred	Somente uma canaleta pode ser bloqueada ou preferida
 Only a cutout has a shape, a diameter, a turn and a corner radius	Só um recorte tem forma, diâmetro, rotação e raio do canto
@@ -1167,6 +1173,7 @@ Only list the new tags, change nothing	Somente listar os novos identificadores, 
 Only list what the import would bring (default: false)	Listar apenas o que a importação traria (padrão: false)
 Only list what would be sent (default true); false sends it	Somente listar o que seria enviado (padrão true); false envia
 Only list what would change	Apenas listar o que mudaria
+Only lists the designations, nothing is changed	Apenas lista as designações, nada é alterado
 Only lists what would change, nothing is changed	Apenas lista o que mudaria, nada é alterado
 Only macros that state another version than the box	Apenas macros que indicam outra versão que a caixa
 Only macros with another version	Apenas macros com outra versão
@@ -1652,6 +1659,7 @@ Start again on every page whose designation (structure and document kind) differ
 Start and end are the same connection point	Início e fim são o mesmo ponto de conexão
 Start and end point of the line	Ponto inicial e final da linha
 Start: device tag and connection point, e.g. -K1:A1	Início: identificador de dispositivo e ponto de conexão, por exemplo, -K1:A1
+Starts again for	Recomeça para
 State of the jobs handed off to production: progress, failures, rework, programs changed since the hand-off	Estado das ordens entregues à produção: progresso, falhas, retrabalho, programas alterados desde a entrega
 Station name (empty: unassigned)	Nome da estação (vazio: sem atribuição)
 Station name, e.g. PLC1	Nome da estação, por exemplo, PLC1
@@ -1673,6 +1681,7 @@ Strip along the walls that is no part of the working plane, in mm (default 500)	
 Structure identifiers, aspects, work areas and letter codes	Identificadores de estrutura, aspectos, áreas de trabalho e códigos de letras
 Structure of a tag given automatically, e.g. =A1+CAB1	Estrutura de um identificador atribuído automaticamente, p. ex. =A1+CAB1
 Structure of the target page: different (default), always or never	Estrutura da página de destino: different (padrão), always ou never
+Subcounter	Subcontador
 Subprojects, model options and the project data check	Subprojetos, opções de modelo e a verificação dos dados do projeto
 Suggest parts	Sugerir peças
 Suggests parts for the devices that have none	Sugere peças para os dispositivos que não têm nenhuma
@@ -1706,6 +1715,7 @@ Take the blind away	Remover a persiana
 Take the cut lengths over as cable lengths	Adotar os comprimentos de corte como comprimentos de cabo
 Take the light distribution away	Remover a distribuição luminosa
 Take the year of weather away	Remover o ano de clima
+Takes	Toma
 Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	Traz para o projeto uma máquina com suas ferramentas, exceções e formato de programa do arquivo da exportação cnc_machine; as configurações do arquivo que esta versão não conhece são citadas em unknown
 Takes a piece of furniture out of its room	Remove uma mobília de sua sala
 Takes a task area out of its room	Remove uma área de tarefa de sua sala
@@ -1774,6 +1784,7 @@ The code or the description of the feature in the catalog	O código ou a descri�
 The configuration (JSON)	A configuração (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Os pontos de conexão do símbolo {} ({}) não são os de uma função da peça {} ({})
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	As ligações abrangidas por uma execução com o nome do esquema: skip_kinds (tipos de potencial excluídos: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (chaves de definições de função) e conductors (wire, cable, bundle), cada um uma lista, vazio: todos. Sem ele, o filtro da sua numeração de fios
+The connections at this device, whatever tag it has later. For a scheme from another project choose the device again	As conexões neste dispositivo, qualquer que seja o seu identificador depois. Em um esquema de outro projeto, escolha o dispositivo novamente
 The content of the BMEcat catalog	O conteúdo do catálogo BMEcat
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	O conteúdo do arquivo CSV com as colunas id, part_number, quantity e, para alterá-las também, position
 The content of the file (JSON)	O conteúdo do arquivo (JSON)
@@ -1793,6 +1804,7 @@ The end: from or to	A extremidade: from ou to
 The feedback (CSV with header or JSON)	O retorno (CSV com cabeçalho ou JSON)
 The fields of its dialog with their values	Os campos do seu diálogo com os valores
 The file the new revision was read from, to link instead (default: the linked file stays)	O arquivo do qual a nova revisão foi lida, para vinculá-lo no lugar (padrão: o arquivo vinculado permanece)
+The first group that takes a connection numbers it, and no later one does. The settings above number the connections no group takes	O primeiro grupo que toma uma conexão numera-a, e nenhum posterior. As configurações acima numeram as conexões que nenhum grupo toma
 The first page number must not be negative	O primeiro número de página não pode ser negativo
 The first part of the part numbers. Empty: made of the name of the manufacturer	A primeira parte dos números de peça. Vazio: formada do nome do fabricante
 The first terminal of a block is on its top level instead of the bottom	O primeiro borne de um bloco fica no nível superior em vez do inferior
@@ -1831,8 +1843,8 @@ The numbers given begin again elsewhere: leave restart out, or number all parts 
 The ordered standards of the project that library items are looked up in, first match down to General	As normas ordenadas do projeto em que os itens de biblioteca são procurados, da primeira correspondência até General
 The pages do not use the aspect {}	As páginas não usam o aspecto {}
 The pages to move (names separated by commas)	As páginas a mover (nomes separados por vírgulas)
-The pattern of the part numbers, with {prefix}, {type}, {order} and {class}. Empty: the prefix and the type number with a dot between	O modelo dos números de peça, com {prefix}, {type}, {order} e {class}. Vazio: o prefixo e o número de tipo com um ponto entre eles
 The part of item {} has no size	A peça do item {} não tem tamanho
+The pattern of the part numbers, with {prefix}, {type}, {order} and {class}. Empty: the prefix and the type number with a dot between	O modelo dos números de peça, com {prefix}, {type}, {order} e {class}. Vazio: o prefixo e o número de tipo com um ponto entre eles
 The pieces would lie on one another: give dx or dy	As partes ficariam umas sobre as outras: indique dx ou dy
 The plinth height must not be negative	A altura da base não pode ser negativa
 The plot frame {} is in use	A moldura de plotagem {} está em uso
@@ -1897,6 +1909,7 @@ The two ends of the dimension have no distance in its direction	As duas extremid
 The value must be a number	O valor deve ser um número
 The value of the input {} must be a text	O valor da entrada {} deve ser um texto
 The value of {} must be a text, a number or true/false	O valor de {} deve ser um texto, um número ou true/false
+The value the connections have at their connection definition point	O valor que as conexões têm no seu ponto de definição de conexão
 The value; empty removes the project's value	O valor; vazio remove o valor do projeto
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Os valores são textos no idioma de origem: o dicionário os traduz e missing_words os lista (somente propriedades de texto; omitido, uma redefinição mantém a marca)
 The view {} has no group {}	A vista {} não tem nenhum grupo {}
@@ -2016,6 +2029,7 @@ Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference,
 Unknown units: {} (mm, in or fraction)	Unidades desconhecidas: {} (mm, in ou fraction)
 Unknown usage {}: use used, unused or deprecated	Uso desconhecido {}: use used, unused ou deprecated
 Unknown value for insertion: {} (number, later or empty)	Valor desconhecido para insertion: {} (number, later ou empty)
+Unknown value for paste: {} (new, keep or later)	Valor desconhecido para paste: {} (new, keep ou later)
 Unknown value for per: {} (connection or wire)	Valor desconhecido para per: {} (connection ou wire)
 Unknown vertical anchor: {}	Âncora vertical desconhecida: {}
 Unknown way of opening: {}	Modo de abertura desconhecido: {}

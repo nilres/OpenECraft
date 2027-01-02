@@ -15,6 +15,8 @@ pub struct ClassDialog {
     /// The parts of the database and those of the project get it.
     pub database: bool,
     pub project: bool,
+    /// The open project whose parts get it; the dialog goes with it. None: the parts of the database only.
+    pub of: Option<u32>,
     pub find: String,
     /// The place of the chosen class in the tree.
     pub chosen: Option<usize>,
@@ -24,7 +26,7 @@ pub struct ClassDialog {
 
 impl ClassDialog {
     pub fn new(parts: Vec<String>, database: bool, project: bool) -> ClassDialog {
-        ClassDialog { parts, database, project, find: String::new(), chosen: None, found: None }
+        ClassDialog { parts, database, project, of: None, find: String::new(), chosen: None, found: None }
     }
 }
 

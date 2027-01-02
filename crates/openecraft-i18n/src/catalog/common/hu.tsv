@@ -35,6 +35,7 @@ Add link	Hivatkozás hozzáadása
 Add to favorites	Hozzáadás a kedvencekhez
 Address	Cím
 Administrator	Rendszergazda
+All connections of the filter	A szűrő összes összeköttetése
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Minden szónak szerepelnie kell; AND, OR és NOT nagybetűvel, szövegek idézőjelben, * és ? helyettesítő karakterként
 Aluminium	Alumínium
 Ambient temperature	Környezeti hőmérséklet
@@ -153,6 +154,7 @@ Connect	Csatlakozás
 Connected devices	Csatlakoztatott készülékek
 Connected to	Csatlakoztatva ehhez
 Connecting…	Csatlakozás…
+Connection	Összeköttetés
 Connection class	Összeköttetési osztály
 Connection class {} already exists	A(z) {} összeköttetési osztály már létezik
 Connection definition point	Összeköttetés-definíciós pont
@@ -220,10 +222,12 @@ Descending	Csökkenő
 Description	Leírás
 Description (for a whole page: default the page description)	Leírás (teljes oldalnál: alapértelmezés az oldalleírás)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	A létrehozott oldalak leírása; {report}, {group}, {from}, {to}, {page}, {pages} és a kapcsos zárójelbe tett oszlopnevek helyére az értékük kerül; üres: a kimutatás címe a csoporttal
+Description of the macro	A makró leírása
 Designation	Megnevezés
 Device	Készülék
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Eszköz (PV-generátor), amelyhez a modulok tartoznak; alkatrészei ekkor számolják őket az anyagjegyzékben
 Device box	Eszközdoboz
+Device boxes	Eszközdobozok
 Device connection point	Eszköz csatlakozási pontja
 Device description	Eszközleírás
 Device tag	Készülékazonosító
@@ -283,6 +287,9 @@ Equipotential bonding	Potenciálkiegyenlítés
 Error	Hiba
 Errors	Hibák
 Escape route	Menekülési útvonal
+Every page	Minden oldal
+Every potential	Minden potenciál
+Every wire	Minden vezeték
 Export	Exportálás
 Export as CSV…	Exportálás CSV-ként…
 Export as JSON…	Exportálás JSON-ként…
@@ -342,6 +349,7 @@ General	Általános
 Generate	Generálás
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generátor csatlakozódoboz (eszköz), amelyhez a stringek futnak, onnan egy DC fővezeték minden inverterhez; üres: nincs
 Geometry	Geometria
+Give a tag to be numbered later (-K1?)	Később számozandó azonosító adása (-K1?)
 Gives up a subproject: its pages are unlocked again	Elvet egy alprojektet: oldalai zárolása feloldódik
 Gland plate	Kábelbevezető lemez
 Glare rating	Káprázási érték
@@ -350,6 +358,8 @@ Grid	Rács
 Group	Csoport
 Group by	Csoportosítás e szerint
 Group the pages by structure	Oldalak csoportosítása struktúra szerint
+Grouping	Csoportosítás
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	Az összeköttetés csoportosítása (üres = nincs): a vezetékszámozás egy csoportja az összes azonos értékű összeköttetést veheti
 Groups	Csoportok
 Harness	Kábelköteg
 Harness data	Kábelköteg-adatok
@@ -412,6 +422,7 @@ Its MPP tracker (input), from 1	Az MPP-követője (bemenet), 1-től
 Job	Megbízás
 Join the Discord server	Csatlakozz a Discord-szerverhez
 Jumper	Áthidalás
+Keep the tags	Azonosítók megtartása
 Key	Kulcs
 Key of the setting, e.g. project.warn_moved or warn_moved	A beállítás kulcsa, pl. project.warn_moved vagy warn_moved
 Kind	Fajta
@@ -431,6 +442,7 @@ Last changed by	Utoljára módosította
 Layer	Réteg
 Layers	Rétegek
 Leave out checkpoints, release projects and wiring marks	Az ellenőrzőpontok, kiadási projektek és huzalozási jelölések kihagyása
+Leave the device without a tag	A készülék azonosító nélkül hagyása
 Left	Bal
 Left side	Bal oldal
 Legal and privacy	Jogi információk és adatvédelem
@@ -544,6 +556,7 @@ New identifier	Új azonosító
 New installation	Új létesítés
 New name	Új név
 New part number	Új cikkszám
+New tags	Új azonosítók
 Next	Következő
 Next inspection	Következő felülvizsgálat
 Next page	Következő oldal
@@ -639,6 +652,7 @@ Number	Szám
 Number of cables	Kábelek száma
 Number of devices	Készülékek száma
 Number of down conductors (0: as many as the class needs for the walls)	A levezetők száma (0: annyi, amennyit az osztály a falakhoz megkövetel)
+Number the device	A készülék számozása
 Number the sections 1, 2, 3 … on every level first	Először a szakaszok számozása 1, 2, 3 … minden szinten
 Numbering schemes of the revision index	A revízióindex számozási sémái
 Numbering schemes of wires and devices	Vezetékek és készülékek számozási sémái
@@ -693,6 +707,7 @@ PLC address {} used on several cards: {}	A(z) {} PLC-cím több kártyán is has
 PLC address {} used {} times on card {}	A(z) {} PLC-cím {} alkalommal szerepel a(z) {} kártyán
 PLC card	PLC-kártya
 PLC channels	PLC-csatornák
+PLC connection points	PLC csatlakozási pontok
 PV array	PV-mező
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Csomagolási egység
@@ -1017,6 +1032,7 @@ T-junction	T-elem
 Table of contents	Tartalomjegyzék
 Tables	Táblázatok
 Tag	Azonosító
+Tags to be numbered later (-K1?)	Később számozandó azonosítók (-K1?)
 Target	Cél
 Task area	Látási feladat területe
 Technical data	Műszaki adatok
@@ -1178,7 +1194,10 @@ Warning	Figyelmeztetés
 Warnings	Figyelmeztetések
 Weather file (EPW)	Időjárási fájl (EPW)
 Weight	Tömeg
+When a symbol is placed	Szimbólum elhelyezésekor
+When devices the project has already are pasted	A projektben már meglévő készülékek beillesztésekor
 White	Fehér
+Whole project	Teljes projekt
 Why the message is accepted	Miért fogadták el az üzenetet
 Width	Szélesség
 Width and height must be greater than 0	A szélességnek és a magasságnak 0-nál nagyobbnak kell lennie

@@ -34,6 +34,7 @@ Add link	Bağlantı ekle
 Add to favorites	Sık kullanılanlara ekle
 Address	Adres
 Administrator	Yönetici
+All connections of the filter	Filtrenin tüm bağlantıları
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Tüm sözcükler bulunmalıdır; AND, OR ve NOT büyük harfle, metinler tırnak içinde, * ve ? joker karakter olarak
 Aluminium	Alüminyum
 Ambient temperature	Ortam sıcaklığı
@@ -152,6 +153,7 @@ Connect	Bağlan
 Connected devices	Bağlı cihazlar
 Connected to	Şuna bağlı
 Connecting…	Bağlanıyor…
+Connection	Bağlantı
 Connection class	Bağlantı sınıfı
 Connection class {} already exists	{} bağlantı sınıfı zaten var
 Connection definition point	Bağlantı tanım noktası
@@ -219,10 +221,12 @@ Descending	Azalan
 Description	Açıklama
 Description (for a whole page: default the page description)	Açıklama (sayfanın tamamı için: varsayılan sayfa açıklaması)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Oluşturulan sayfaların açıklaması; {report}, {group}, {from}, {to}, {page}, {pages} ve süslü parantez içindeki sütun adları değiştirilir; boş: grupla birlikte raporun başlığı
+Description of the macro	Makronun açıklaması
 Designation	Tanım
 Device	Cihaz
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Modüllerin ait olduğu cihaz (PV jeneratörü); parçaları onları malzeme listesinde sayar
 Device box	Cihaz kutusu
+Device boxes	Cihaz kutuları
 Device connection point	Cihaz bağlantı noktası
 Device description	Cihaz tanımı
 Device tag	Cihaz etiketi
@@ -281,6 +285,9 @@ Equipotential bonding	Eş potansiyel kuşaklama
 Error	Hata
 Errors	Hatalar
 Escape route	Kaçış yolu
+Every page	Her sayfa
+Every potential	Her potansiyel
+Every wire	Her tel
 Export	Dışa aktar
 Export as CSV…	CSV olarak dışa aktar…
 Export as JSON…	JSON olarak dışa aktar…
@@ -340,6 +347,7 @@ General	Genel
 Generate	Oluştur
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Dizilerin gittiği jeneratör bağlantı kutusu (cihaz), oradan her invertere bir DC ana kablo; boş: yok
 Geometry	Geometri
+Give a tag to be numbered later (-K1?)	Sonra numaralandırılacak bir etiket ver (-K1?)
 Gives up a subproject: its pages are unlocked again	Bir alt projeden vazgeçer: sayfalarının kilidi yeniden açılır
 Gland plate	Rakor plakası
 Glare rating	Kamaşma değerlendirmesi
@@ -348,6 +356,8 @@ Grid	Izgara
 Group	Grup
 Group by	Gruplama ölçütü
 Group the pages by structure	Sayfaları yapıya göre grupla
+Grouping	Gruplama
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	Bağlantının gruplaması (boş = yok): tel numaralandırmasının bir grubu aynı değerdeki tüm bağlantıları alabilir
 Groups	Gruplar
 Harness	Kablo demeti
 Harness data	Kablo demeti verileri
@@ -410,6 +420,7 @@ Its MPP tracker (input), from 1	MPP izleyicisi (giriş), 1'den itibaren
 Job	İş emri
 Join the Discord server	Discord sunucusuna katıl
 Jumper	Köprü
+Keep the tags	Etiketleri koru
 Key	Anahtar
 Key of the setting, e.g. project.warn_moved or warn_moved	Ayarın anahtarı, ör. project.warn_moved veya warn_moved
 Kind	Tür
@@ -429,6 +440,7 @@ Last changed by	Son değiştiren
 Layer	Katman
 Layers	Katmanlar
 Leave out checkpoints, release projects and wiring marks	Kontrol noktalarını, yayım projelerini ve kablolama işaretlerini dahil etme
+Leave the device without a tag	Cihazı etiketsiz bırak
 Left	Sol
 Left side	Sol taraf
 Legal and privacy	Yasal bilgiler ve gizlilik
@@ -542,6 +554,7 @@ New identifier	Yeni tanımlayıcı
 New installation	Yeni tesisat
 New name	Yeni ad
 New part number	Yeni parça numarası
+New tags	Yeni etiketler
 Next	İleri
 Next inspection	Sonraki muayene
 Next page	Sonraki sayfa
@@ -637,6 +650,7 @@ Number	Numara
 Number of cables	Kablo sayısı
 Number of devices	Cihaz sayısı
 Number of down conductors (0: as many as the class needs for the walls)	İniş iletkeni sayısı (0: sınıfın duvarlar için gerektirdiği kadar)
+Number the device	Cihazı numaralandır
 Number the sections 1, 2, 3 … on every level first	Önce bölümleri her düzeyde 1, 2, 3 … olarak numaralandır
 Numbering schemes of the revision index	Revizyon dizininin numaralama şemaları
 Numbering schemes of wires and devices	Tellerin ve cihazların numaralandırma şemaları
@@ -691,6 +705,7 @@ PLC address {} used on several cards: {}	PLC adresi {} birden fazla kartta kulla
 PLC address {} used {} times on card {}	PLC adresi {0}, {2} kartında {1} kez kullanılıyor
 PLC card	PLC kartı
 PLC channels	PLC kanalları
+PLC connection points	PLC bağlantı noktaları
 PV array	PV dizisi
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Ambalaj miktarı
@@ -1015,6 +1030,7 @@ T-junction	T parçası
 Table of contents	İçindekiler
 Tables	Tablolar
 Tag	Etiket
+Tags to be numbered later (-K1?)	Sonra numaralandırılacak etiketler (-K1?)
 Target	Hedef
 Task area	Görev alanı
 Technical data	Teknik veriler
@@ -1181,7 +1197,10 @@ Warning	Uyarı
 Warnings	Uyarılar
 Weather file (EPW)	Hava durumu dosyası (EPW)
 Weight	Ağırlık
+When a symbol is placed	Bir sembol yerleştirildiğinde
+When devices the project has already are pasted	Projede zaten bulunan cihazlar yapıştırıldığında
 White	Beyaz
+Whole project	Tüm proje
 Why the message is accepted	Mesajın neden kabul edildiği
 Width	Genişlik
 Width and height must be greater than 0	Genişlik ve yükseklik 0'dan büyük olmalıdır

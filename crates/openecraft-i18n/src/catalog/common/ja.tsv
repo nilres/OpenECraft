@@ -34,6 +34,7 @@ Add link	リンクを追加
 Add to favorites	お気に入りに追加
 Address	アドレス
 Administrator	管理者
+All connections of the filter	フィルターのすべての接続
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	すべての語を含むものを検索します。AND、OR、NOT は大文字、文字列は引用符で囲み、* と ? はワイルドカード
 Aluminium	アルミニウム
 Ambient temperature	周囲温度
@@ -148,6 +149,7 @@ Connect	接続
 Connected devices	接続されたデバイス
 Connected to	接続先
 Connecting…	接続中…
+Connection	接続
 Connection class	接続クラス
 Connection class {} already exists	接続クラス {} は既に存在します
 Connection definition point	接続定義ポイント
@@ -215,10 +217,12 @@ Descending	降順
 Description	説明
 Description (for a whole page: default the page description)	説明 (ページ全体の場合: 既定はページの説明)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	生成されるページの説明。{report}, {group}, {from}, {to}, {page}, {pages} と波括弧内の列名は置き換えられます。空の場合: レポートのタイトルとグループ
+Description of the macro	マクロの説明
 Designation	名称
 Device	デバイス
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	モジュールが属する機器（PV発電機）。その部品が部品表でモジュールを数えます
 Device box	機器ボックス
+Device boxes	機器ボックス
 Device connection point	機器接続ポイント
 Device description	デバイス記述
 Device tag	デバイスタグ
@@ -275,6 +279,9 @@ Equipotential bonding	等電位ボンディング
 Error	エラー
 Errors	エラー
 Escape route	避難経路
+Every page	ページごと
+Every potential	電位ごと
+Every wire	電線ごと
 Export	エクスポート
 Export as CSV…	CSV としてエクスポート…
 Export as JSON…	JSON としてエクスポート…
@@ -334,6 +341,7 @@ General	全般
 Generate	生成
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	ストリングの接続先の接続箱 (デバイス)。そこから各インバーターへ直流幹線が通ります。空欄: なし
 Geometry	ジオメトリ
+Give a tag to be numbered later (-K1?)	後で番号を付けるタグを付ける (-K1?)
 Gives up a subproject: its pages are unlocked again	サブプロジェクトを破棄します。そのページのロックが再び解除されます
 Gland plate	グランドプレート
 Glare rating	グレア評価
@@ -342,6 +350,8 @@ Grid	グリッド
 Group	グループ
 Group by	グループ化
 Group the pages by structure	ページを構造でグループ化
+Grouping	グループ化
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	接続のグループ化 (空 = なし): 電線番号付けのグループは、同じ値のすべての接続を対象にできます
 Groups	グループ
 Harness	ハーネス
 Harness data	ハーネスデータ
@@ -403,6 +413,7 @@ Its MPP tracker (input), from 1	そのMPPトラッカー（入力）、1から
 Job	ジョブ
 Join the Discord server	Discord サーバーに参加
 Jumper	ジャンパー
+Keep the tags	タグを維持
 Key	キー
 Key of the setting, e.g. project.warn_moved or warn_moved	設定のキー（例: project.warn_moved または warn_moved）
 Kind	種類
@@ -422,6 +433,7 @@ Last changed by	最終変更者
 Layer	レイヤー
 Layers	レイヤー
 Leave out checkpoints, release projects and wiring marks	チェックポイント、リリースのプロジェクト、配線マークを除外
+Leave the device without a tag	デバイスをタグなしのままにする
 Left	左
 Left side	左側
 Legal and privacy	法的情報とプライバシー
@@ -534,6 +546,7 @@ New identifier	新しい識別子
 New installation	新設
 New name	新しい名前
 New part number	新しい部品番号
+New tags	新しいタグ
 Next	次へ
 Next inspection	次回の点検
 Next page	次のページ
@@ -629,6 +642,7 @@ Number	番号
 Number of cables	ケーブル数
 Number of devices	デバイス数
 Number of down conductors (0: as many as the class needs for the walls)	引下げ導線の数 (0: クラスが壁に必要とする数)
+Number the device	デバイスに番号を付ける
 Number the sections 1, 2, 3 … on every level first	最初に各レベルのセクションを 1, 2, 3 … と番号付けする
 Numbering schemes of the revision index	リビジョン番号の番号体系
 Numbering schemes of wires and devices	電線と機器の番号体系
@@ -683,6 +697,7 @@ PLC address {} used on several cards: {}	PLC アドレス {} が複数のカー�
 PLC address {} used {} times on card {}	PLC アドレス {0} がカード {2} で {1} 回使用されています
 PLC card	PLC カード
 PLC channels	PLC チャンネル
+PLC connection points	PLC の接続ポイント
 PV array	PVアレイ
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	梱包数量
@@ -1003,6 +1018,7 @@ T-junction	T分岐
 Table of contents	目次
 Tables	テーブル
 Tag	タグ
+Tags to be numbered later (-K1?)	後で番号を付けるタグ (-K1?)
 Target	接続先
 Task area	作業領域
 Technical data	技術データ
@@ -1159,7 +1175,10 @@ Warning	警告
 Warnings	警告
 Weather file (EPW)	気象ファイル (EPW)
 Weight	重量
+When a symbol is placed	シンボルを配置するとき
+When devices the project has already are pasted	プロジェクトに既にあるデバイスを貼り付けるとき
 White	白
+Whole project	プロジェクト全体
 Why the message is accepted	メッセージを承認する理由
 Width	幅
 Width and height must be greater than 0	幅と高さは 0 より大きくなければなりません

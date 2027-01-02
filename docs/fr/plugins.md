@@ -264,7 +264,7 @@ Un niveau groupe selon la structure (`LevelKey::Structure`, en JSON
 objet sous forme de format, `sorts` donnent l'ordre, et chacune des `inputs` est un texte
 qui garde les objets dont l'un de ses formats (`of`) le contient. Le plugin intégré
 `project_views` apporte `devices_by_structure` et `devices_by_type`, pour les pages
-`pages` et `pages_by_structure` (niveaux `section`, `page_tree` et `panel_layout`), le tableau `page_list`, ainsi que `connections` et `cables`. La
+`pages` et `pages_by_structure` (niveaux `section`, `page_tree` et `panel_layout`), le tableau `page_list`, ainsi que `connections` et `cables` (les câbles aussi par `structure` : `cables_by_structure`). La
 racine `wire_unit` liste les unités de numérotation des liaisons, issues de l'analyse ; une unité est
 l'objet `wire:<id>` de son premier fil et ses formats lisent `wire.number`, `wire.points`,
 `wire.name`, `wire.source`, `wire.target` (les appareils de sa première liaison), `wire.potential`, `wire.color`, `wire.cross_section`, `wire.class`, `wire.cable` et `wire.page`. Les vues `messages` (racine `issue` : les messages de la vérification par la catégorie de
@@ -1027,7 +1027,7 @@ perdent la classe et reprennent leurs valeurs du potentiel ou de la valeur par d
 aucune ; un nom inconnu est refusé).
 
 La fonctionnalité `physical_wire_routes` annonce un suivi des conducteurs qui tient compte
-des contacts. `list_connections` comprend `route_traced`, `kind`, `administration`, `part`, `length`, `color_name`, `description` et `wires` (identifiant de page
+des contacts. `list_connections` comprend `route_traced`, `kind`, `administration`, `part`, `length`, `color_name`, `description`, `group` et `wires` (identifiant de page
 natif et identifiant de fil). Chaque liaison a aussi une `key`, ses deux points de
 connexion triés, écrite `<id de symbole>:<broche>-<id de symbole>:<broche>` (indice de
 broche à partir de 0) : échanger les extrémités, renommer ou déplacer la conserve, reconnecter
@@ -1081,7 +1081,8 @@ qu'il porte là où ses fils n'en fixent pas (vide : la couleur que nomme sa dé
 section du câble). `set_core_pairs` dit quels conducteurs sont torsadés entre eux : `pairs` donne l'indice de paire de chaque
 conducteur dans leur ordre (`1 1 2 2`, `-` pour aucun), `size` les groupe (2 pour des paires, 4 pour des quartes étoile ; les
 conducteurs de protection et ceux qui restent ne sont dans aucune). `list_cable_cores` et `list_connections` le donnent comme
-`pair`, et `cable_cores` signale une paire d'un seul conducteur. `unused_cores` liste les conducteurs d'un câble qui ne portent aucune liaison.
+`pair`, et `cable_cores` signale une paire d'un seul conducteur. Un point de définition de liaison demande une paire avec `pair` (`ConnDef.pair`) : `reassign_cores` donne `pair`
+comme `reason` là où aucun conducteur n'en fait partie, et `list_connections` donne ce qui est demandé comme `pair_asked`. `unused_cores` liste les conducteurs d'un câble qui ne portent aucune liaison.
 `select_line` choisit l'article d'un câble dans une liste de présélection (`parts`, dans l'ordre ;
 sans elle les articles de câble ayant au moins la section du câble, la plus proche puis le moins
 de conducteurs d'abord) : le premier ayant assez

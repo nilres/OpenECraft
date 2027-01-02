@@ -215,6 +215,7 @@ Beacon, rotating	Zwaailamp
 Bedroom	Slaapkamer
 Belongs to	Hoort bij
 Bends	Bochten
+Between 1 and {} terminals can be generated at once	Er kunnen 1 tot {} klemmen tegelijk worden gegenereerd
 Between section and page number: nothing or one character that is no letter, digit, blank or /	Tussen sectie en paginanummer: niets of één teken dat geen letter, cijfer, spatie of / is
 Bimetal switch NC	Bimetaalschakelaar verbreekcontact
 Bimetal switch NO	Bimetaalschakelaar maakcontact
@@ -925,6 +926,8 @@ Generic digital module 8 inputs / 8 outputs	Generieke digitale module 8 ingangen
 Generic digital output module 16 channels	Generieke digitale uitgangsmodule 16 kanalen
 Generic digital output module 8 channels	Generieke digitale uitgangsmodule 8 kanalen
 Generic function	Generieke functie
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Geef minstens één aanduiding op, bijv. 1 of 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	Geef een bereik of het aantal klemmen op, niet beide
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	Verblinding wordt niet beoordeeld: een armatuur heeft een lichtgevend oppervlak boven 1,5 m², groter dan waarvoor de beoordeling is gemaakt
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	Verblinding wordt niet beoordeeld: een armatuur heeft een lichtgevend oppervlak onder 0,005 m², kleiner dan waarvoor de beoordeling is gemaakt
 Glare is not rated: a luminaire lights the room by way of the ceiling	Verblinding wordt niet beoordeeld: een armatuur verlicht de ruimte via het plafond
@@ -938,6 +941,7 @@ Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Net- en installatiebeveiligingsrelais (spanning en frequentie)
 Ground floor	Begane grond
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Geaarde geleiders moeten wit of grijs zijn (NFPA 79, 13.2.3)
+Group {}	Groep {}
 HMI	HMI
 HTML document for printing	HTML-document om af te drukken
 Half landing (two flights)	Met halfbordes (twee trappen)
@@ -2492,6 +2496,7 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	De configuratie is geen JSON-object
 The connection point at {} has no name.	Het aansluitpunt op {} heeft geen naam.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	De transportband na de eerste vrijgave: een vrijgegeven en vergrendelde revisie, sindsdien gemarkeerde wijzigingen, reviewopmerkingen met redlining, een wijzigingsverzoek, revisie B in de goedkeuringsworkflow en een baseline om mee te vergelijken.
+The coordinates of the drawing are too large for a macro	De coördinaten van de tekening zijn te groot voor een macro
 The coordinates of the reference point must be numbers	De coördinaten van het referentiepunt moeten getallen zijn
 The coordinates of the reference point {} are not valid	De coördinaten van het referentiepunt {} zijn ongeldig
 The corner radius is at most half the short side: {} mm	De hoekradius is hoogstens de helft van de korte zijde: {} mm
@@ -2582,6 +2587,7 @@ The node {} does not lie between two segments	Het knooppunt {} ligt niet tussen 
 The node {} has connectors: its segments end there	Het knooppunt {} heeft connectoren: zijn segmenten eindigen daar
 The number of devices must be between 1 and {}	Het aantal apparaten moet tussen 1 en {} liggen
 The number of the simulation step is too large: {}	Het getal van de simulatiestap is te groot: {}
+The number of {} is too large to count up	Het nummer van {} is te groot om op te tellen
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Het nummeringsschema dat voor de revisie-index is gekozen, staat in geen enkele norm van het project meer en geldt niet: kies een ander of herstel het bestand
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Het nummeringsschema van de soort {} komt uit norm {}, verder omlaag in de lijst dan {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het nummeringsschema van de soort {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
@@ -2634,6 +2640,7 @@ The project has no copper bars	Het project heeft geen koperrails
 The project has no device of this tag	Het project heeft geen apparaat met deze code
 The project has no linked files collected in it	In het project zijn geen gekoppelde bestanden verzameld
 The project has no panel layout	Het project heeft geen kastlay-out
+The project has no project ID yet, which a group by device needs: save it as a new project first	Het project heeft nog geen project-ID, die een groep op apparaat nodig heeft: sla het eerst op als nieuw project
 The project has no report blocks	Het project heeft geen rapportblokken
 The project has several copper bars: name one	Het project heeft meerdere koperrails: noem er een
 The project has several enclosures: name one	Het project heeft meerdere behuizingen: noem er een
@@ -3138,6 +3145,7 @@ yellow	geel
 {} % on half of the working plane	{} % op de helft van het werkvlak
 {} % on half of the working plane: {} lx at {} lx outside	{} % op de helft van het werkvlak: {} lx bij {} lx buiten
 {} (multi-line)	{} (meerlijnig)
+{} (not placed)	{} (niet geplaatst)
 {} (rear)	{} (achter)
 {} (routed)	{} (gerouteerd)
 {} (set on another wire of this connection)	{} (ingesteld op een andere draad van deze verbinding)
@@ -3189,6 +3197,7 @@ yellow	geel
 {} has no input or output {}	{} heeft geen ingang of uitgang {}
 {} has no input {}	{} heeft geen ingang {}
 {} has no number at its end to count on	{} heeft aan het einde geen nummer om door te tellen
+{} has no number to count up	{} heeft geen nummer om op te tellen
 {} has no part {}	{} heeft geen artikel {}
 {} has no symbol for a function text	{} heeft geen symbool voor een functietekst
 {} has nothing to manufacture	{} heeft niets te produceren
@@ -3337,6 +3346,8 @@ yellow	geel
 {}: \"{}\" is not one of {}	{}: \"{}\" is niet een van {}
 {}: a TT system needs a residual current device	{}: een TT-stelsel heeft een aardlekbeveiliging nodig
 {}: a cable has 1 to {} cores	{}: een kabel heeft 1 tot {} aders
+{}: a group by device needs a device	{}: een groep op apparaat heeft een apparaat nodig
+{}: a group by grouping needs its value	{}: een groep op groepering heeft de waarde ervan nodig
 {}: a layer name has at most {} characters	{}: een laagnaam heeft hoogstens {} tekens
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: een laagnaam heeft alleen letters A tot Z, cijfers en de tekens _ - $ .
 {}: a new row cannot make a page of the type {}	{}: een nieuwe rij kan geen pagina van het type {} maken
@@ -3475,6 +3486,7 @@ yellow	geel
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: klem {} staat op het blok van een klem die niet op de strook zit
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: klem {} staat op het blok van klem {}, maar in een ander gebied
 {}: terminal {} uses {} levels, its part {} has {}	{}: klem {} gebruikt {} etages, het artikel {} ervan heeft er {}
+{}: terminal {} would be there twice	{}: klem {} zou er twee keer zijn
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: klemmen {} liggen {} mm boven de vloer, minimaal {} mm vereist
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: het 3D-model van {} is {} mm, de behuizing {} mm: het wordt niet gebruikt, de 3D-weergave toont eenvoudige wanden
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: het railsysteem met {} rails verbindt {} geleiders ({}): kortsluiting
@@ -3504,6 +3516,7 @@ yellow	geel
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: de geschiedenis van het project is niet volledig leesbaar en het project heeft het item mogelijk verwijderd. Het wordt alleen overgenomen als u het kiest
 {}: the labels of the two symbols differ	{}: de labels van de twee symbolen verschillen
 {}: the layer has no name	{}: de laag heeft geen naam
+{}: the level comes from the place in the pattern, not from the designation	{}: het niveau volgt uit de plaats in het patroon, niet uit de aanduiding
 {}: the lightning protection has no earth electrode	{}: de bliksembeveiliging heeft geen aardelektrode
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: de bliksembeveiliging heeft geen muren om langs te lopen: het gebouw heeft geen ruimten of daken
 {}: the module {} of PV array {} has no electrical data	{}: de module {} van PV-veld {} heeft geen elektrische gegevens

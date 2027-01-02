@@ -247,6 +247,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// The project can have numbering schemes of wires and devices ([`Project::designation_schemes`], roadmap F25.3), and the wire
 /// numbering a filter and hidden numbers ([`WireNumbering::filter`], [`WireNumbering::hidden`]), left out when not set, which
 /// 0.1.8 would drop on a save.
+/// The wire numbering can have groups ([`WireNumbering::groups`]) and a connection definition point the grouping property
+/// ([`ConnDef::group`], roadmap F25.4), left out when not set, which 0.1.8 would drop on a save.
 /// 2026.12.28 writes numbers as the IDs of the nodes, segments, protections and fixings of harnesses and in what refers to
 /// them (roadmap 2.42), where the builds before read texts. Reading an older file gives them ([`harness::Harness`]).
 ///
@@ -2950,6 +2952,10 @@ pub struct SymbolInst {
     /// shows nets sees it open; the calculations reckon with it closed (roadmap F08.8, `netlist::as_drawn`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub opened: bool,
+    /// Terminals: external and internal side are the other way round than its strip says
+    /// ([`StripData::external_below`], roadmap F08.3).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub sides_swapped: bool,
     /// Terminals: a main terminal, which begins an area of its strip that reaches to the next one (roadmap F08.5,
     /// `strips::areas`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -3284,6 +3290,7 @@ impl Default for SymbolInst {
             sort_key: String::new(),
             block: 0,
             opened: false,
+            sides_swapped: false,
             piece: false,
             area_start: false,
             area_part: String::new(),
@@ -4600,6 +4607,10 @@ pub struct WireNumbering {
     /// The connections that get a number; the others lose an automatic one.
     #[serde(flatten)]
     pub filter: designation_schemes::ConnectionFilter,
+    /// Groups in their order: the first that takes a connection numbers it, its own way. Those no group takes are numbered by
+    /// the settings above.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub groups: Vec<designation_schemes::NumberGroup>,
     /// The pages do not show the numbers; labels placed on a wire still do.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub hidden: bool,
@@ -4615,7 +4626,7 @@ fn is_one(v: &u32) -> bool {
 
 impl Default for WireNumbering {
     fn default() -> Self {
-        WireNumbering { scheme: NumberScheme::Sequential, per: NumberPer::Connection, prefix: String::new(), start: 1, format: String::new(), digits: 0, step: 1, filter: Default::default(), hidden: false }
+        WireNumbering { scheme: NumberScheme::Sequential, per: NumberPer::Connection, prefix: String::new(), start: 1, format: String::new(), digits: 0, step: 1, filter: Default::default(), groups: Vec::new(), hidden: false }
     }
 }
 
@@ -5229,6 +5240,9 @@ pub struct ConnDef {
     /// Layer whose colour, line type and line weight the connection is drawn with.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub layer: String,
+    /// Pair index of the cable cores the connection may be on ([`Cable::pair_of`]); empty: any.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub pair: String,
     /// Cable and core of the wire it sits on.
     #[serde(skip_serializing_if = "String::is_empty", serialize_with = "device_ref::pair::first", deserialize_with = "device_ref::pair::read_first")]
     pub cable: String,
@@ -5239,6 +5253,10 @@ pub struct ConnDef {
     pub core: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub description: String,
+    /// The grouping property of the connection: a group of the wire numbering can take those with one value of it
+    /// ([`designation_schemes::GroupBy::Property`]).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub group: String,
 }
 
 device_ref::ref_pairs!(ConnDef, |w| [device_ref::pair::cable(w.cable_ref, &w.cable), 0], |w, [id, _]| if id != 0 {

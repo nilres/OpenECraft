@@ -7,8 +7,19 @@ use openecraft_core::parts::classes::{ClassTree, PartClass};
 pub(crate) use openecraft_panes::app::part_classes_ui::*;
 
 impl App {
+    /// Opens the dialog for `parts` of the database and of the project in front, which it keeps whichever is in front later.
+    pub(super) fn choose_class(&mut self, parts: Vec<String>, database: bool, project: bool) {
+        let mut dialog = ClassDialog::new(parts, database, project);
+        dialog.of = project.then_some(self.current);
+        self.part_classes = Some(Box::new(dialog));
+    }
+
     /// The dialog that chooses the class of parts.
     pub(super) fn part_classes_window(&mut self, ctx: &egui::Context) {
+        let of = self.part_classes.as_ref().and_then(|d| d.of).unwrap_or(self.current);
+        if self.session_of(of).is_none() {
+            self.part_classes = None;
+        }
         let Some(dialog) = &mut self.part_classes else { return };
         let (window, esc) = self.dialogs.window(ctx, tr("Class of the parts"), "part_classes", None);
         let mut open = true;
@@ -19,7 +30,7 @@ impl App {
             ClassOut::Assign(class) => {
                 open = false;
                 if let Some(dialog) = self.part_classes.take() {
-                    self.assign_class(ctx, &dialog, &class);
+                    self.with_project(of, |app| app.assign_class(ctx, &dialog, &class));
                 }
             }
             ClassOut::Close => open = false,

@@ -87,6 +87,22 @@ fn a_catalog_is_read_with_its_scheme_and_its_parts_get_a_class_of_its_tree() {
 }
 
 #[test]
+fn the_dialog_goes_with_the_project_whose_parts_it_is_for() {
+    let (mut app, ctx) = app();
+    app.choose_class(vec!["A.1".into()], false, true);
+    assert_eq!(app.part_classes.as_ref().unwrap().of, Some(app.current));
+    app.replace_project(Project::new_default(), None);
+    assert!(app.part_classes.is_none(), "its project is gone");
+    app.choose_class(vec!["A.1".into()], true, false);
+    app.replace_project(Project::new_default(), None);
+    assert!(app.part_classes.is_some(), "the parts database stays");
+    // That of a project closed in the meantime.
+    app.part_classes.as_mut().unwrap().of = Some(app.current + 1);
+    ctx.run_ui(egui::RawInput::default(), |ui| app.part_classes_window(ui.ctx())).drop_without_applying_deltas();
+    assert!(app.part_classes.is_none());
+}
+
+#[test]
 fn a_file_of_classes_is_opened_and_a_broken_one_is_told() {
     let (mut app, ctx) = app();
     app.part_classes = Some(Box::new(ClassDialog::new(vec!["A.1".into(), "A.2".into()], true, false)));

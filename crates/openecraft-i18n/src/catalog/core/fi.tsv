@@ -392,6 +392,7 @@ Bell	Soittokello
 Belongs to	Kuuluu kohteeseen
 Bending order: {}	Taivutusjärjestys: {}
 Bends	Taivutukset
+Between 1 and {} terminals can be generated at once	Kerralla voidaan luoda 1–{} liitintä
 Between section and page number: nothing or one character that is no letter, digit, blank or /	Osion ja sivunumeron välissä: ei mitään tai yksi merkki, joka ei ole kirjain, numero, välilyönti eikä /
 Bimetal switch NC	Bimetallikytkin, avautuva
 Bimetal switch NO	Bimetallikytkin, sulkeutuva
@@ -1308,6 +1309,8 @@ Git took it for a renamed file	Git tulkitsi sen uudelleennimetyksi tiedostoksi
 Git would change files of {}, which is open here too: close that project first	Git muuttaisi kohteen {} tiedostoja, joka on auki myös täällä: sulje kyseinen projekti ensin
 GitHub does not know the repository, or your sign-in may not see it	GitHub ei tunne tietovarastoa, tai kirjautumisesi ei saa nähdä sitä
 GitHub or gh refused: {}	GitHub tai gh hylkäsi: {}
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Anna vähintään yksi tunnus, esim. 1 tai 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	Anna joko alue tai liittimien määrä
 Give the page the next free page number	Anna sivulle seuraava vapaa sivunumero
 Give the property to compare	Anna verrattava ominaisuus
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	Häikäisyä ei arvioida: valaisimen valoalue on yli 1,5 m², suurempi kuin mitä arviointi on tehty
@@ -1328,6 +1331,7 @@ Grid operator rules	Verkkoyhtiön säännöt
 Grommet	Läpivientiholkki
 Ground floor	1. kerros
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Maadoitettujen johtimien on oltava valkoisia tai harmaita (NFPA 79, 13.2.3)
+Group {}	Ryhmä {}
 HMI	HMI
 HTML document for printing	HTML-asiakirja tulostusta varten
 Half landing (two flights)	Välitasanteelliset (kaksi syöksyä)
@@ -3477,6 +3481,7 @@ The configurator has no rules to convert	Konfiguraattorissa ei ole muunnettavia 
 The conflicts changed meanwhile: look at them again	Ristiriidat muuttuivat sillä välin: tarkastele niitä uudelleen
 The connection point at {} has no name.	Kohdan {} liitäntäpisteellä ei ole nimeä.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Kuljetin ensimmäisen julkaisun jälkeen: julkaistu ja lukittu revisio, sen jälkeen merkityt muutokset, tarkastuskommentit punamerkintöineen, muutospyyntö, revisio B hyväksyntäprosessissa ja vertailupohja.
+The coordinates of the drawing are too large for a macro	Piirustuksen koordinaatit ovat liian suuria makrolle
 The coordinates of the reference point must be numbers	Vertailupisteen koordinaattien on oltava lukuja
 The coordinates of the reference point {} are not valid	Vertailupisteen {} koordinaatit eivät kelpaa
 The copy needs a value for: {}	Kopio tarvitsee arvon kohteelle: {}
@@ -3693,6 +3698,7 @@ The node {} has connectors: its segments end there	Solmussa {} on liittimiä: se
 The number of components is not a whole number: {}	Komponenttien määrä ei ole kokonaisluku: {}
 The number of devices must be between 1 and {}	Laitteiden määrän on oltava välillä 1–{}
 The number of the simulation step is too large: {}	Simulaation askeleen luku on liian suuri: {}
+The number of {} is too large to count up	Kohteen {} numero on liian suuri kasvatettavaksi
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Revisioindeksille valittua numerointikaaviota ei ole enää missään projektin standardissa, eikä se ole voimassa: valitse toinen tai palauta sen tiedosto
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Lajin {} numerointikaavio tulee standardista {}, listassa alempana kuin {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Lajin {} numerointikaavio tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
@@ -3800,6 +3806,7 @@ The project has no device of this tag	Projektissa ei ole laitetta tällä tunnuk
 The project has no harnesses	Projektissa ei ole johtosarjoja
 The project has no linked files collected in it	Projektiin ei ole koottu linkitettyjä tiedostoja
 The project has no panel layout	Projektissa ei ole kaappiasennusta
+The project has no project ID yet, which a group by device needs: save it as a new project first	Projektilla ei ole vielä projektitunnusta, jota laitteen mukainen ryhmä tarvitsee: tallenna se ensin uutena projektina
 The project has no report blocks	Projektissa ei ole raporttilohkoja
 The project has several copper bars: name one	Projektissa on useita kuparikiskoja: nimeä yksi
 The project has several enclosures: name one	Projektissa on useita koteloita: nimeä yksi
@@ -4590,6 +4597,7 @@ yellow	keltainen
 {} (as the pull brings it: read it in the commit {})	{} (sellaisena kuin pull sen tuo: lue se commitista {})
 {} (at character {})	{} (merkin {} kohdalla)
 {} (multi-line)	{} (moninapainen)
+{} (not placed)	{} (ei sijoitettu)
 {} (protective device up to {} A)	{} (suojalaite enintään {} A)
 {} (rear)	{} (takana)
 {} (routed)	{} (reititetty)
@@ -4687,6 +4695,7 @@ yellow	keltainen
 {} has no input {}	Kohteessa {} ei ole tuloa {}
 {} has no meter cabinet with panels for this plan: the generic cabinet system is used	Valmistajalla {} ei ole tähän suunnitelmaan sopivaa kentällistä mittarikeskusta: käytetään yleistä keskuskaappijärjestelmää
 {} has no number at its end to count on	Tunnuksen {} lopussa ei ole numeroa, josta jatkaa
+{} has no number to count up	Kohteessa {} ei ole kasvatettavaa numeroa
 {} has no part {}	Kohteella {} ei ole osaa {}
 {} has no symbol for a function text	Laitteella {} ei ole symbolia toimintotekstille
 {} has no unit	Kohteella {} ei ole yksikköä
@@ -5000,6 +5009,8 @@ yellow	keltainen
 {}: a busbar system has no part, the size of its bars is not known	{}: virtakiskojärjestelmällä ei ole osaa, sen kiskojen kokoa ei tiedetä
 {}: a cable has 1 to {} cores	{}: kaapelissa on 1–{} johdinta
 {}: a further placement has the connection points of its function; these values would change them	{}: toisella sijoituksella on toimintonsa liitäntäpisteet; nämä arvot muuttaisivat niitä
+{}: a group by device needs a device	{}: ryhmä laitteen mukaan tarvitsee laitteen
+{}: a group by grouping needs its value	{}: ryhmä ryhmittelyn mukaan tarvitsee sen arvon
 {}: a jumper joins no terminals of the strip	{}: silta ei yhdistä yhtään riviliitinriman riviliitintä
 {}: a jumper of terminal {} ends at a terminal that is not on the strip	{}: riviliittimen {} silta päättyy riviliittimeen, joka ei ole riviliitinrimalla
 {}: a layer name has at most {} characters	{}: tason nimessä on enintään {} merkkiä
@@ -5303,6 +5314,7 @@ yellow	keltainen
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: riviliitin {} on sellaisen riviliittimen lohkossa, joka ei ole rimassa
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: riviliitin {} on riviliittimen {} lohkossa, mutta toisella alueella
 {}: terminal {} uses {} levels, its part {} has {}	{}: riviliitin {} käyttää {} kerrosta, sen osassa {} on {}
+{}: terminal {} would be there twice	{}: liitin {} olisi siellä kahdesti
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: riviliittimet {} ovat {} mm lattian yläpuolella, vähintään {} mm vaaditaan
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: kohteen {} 3D-malli on {} mm, kotelo {} mm: sitä ei käytetä, 3D-näkymä näyttää pelkät seinät
 {}: the air at {} reaches {} °C, more than its {} °C (IEC 61439-1, 10.10.4.2)	{}: ilman lämpötila kohteessa {} saavuttaa {} °C, mikä ylittää sen rajan {} °C (IEC 61439-1, 10.10.4.2)
@@ -5344,6 +5356,7 @@ yellow	keltainen
 {}: the input {} of its symbol has no value	{}: sen symbolin syötteellä {} ei ole arvoa
 {}: the labels of the two symbols differ	{}: kahden symbolin tunnisteet eroavat
 {}: the layer has no name	{}: tasolla ei ole nimeä
+{}: the level comes from the place in the pattern, not from the designation	{}: kerros tulee paikasta mallissa, ei tunnuksesta
 {}: the level of the room no longer exists	{}: tilan kerrosta ei enää ole
 {}: the lightning protection has no earth electrode	{}: ukkossuojauksella ei ole maadoituselektrodia
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: ukkossuojauksella ei ole seiniä, joita seurata: rakennuksessa ei ole huoneita eikä kattoja

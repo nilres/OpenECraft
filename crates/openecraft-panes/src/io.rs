@@ -170,7 +170,7 @@ impl FileKind for Purpose {
             Purpose::Parts => (tr("Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, AASX, ZIP)"), &["csv", "json", "xml", "txt", "edz", "aasx", "zip", "wspak"]),
             Purpose::Classes => (tr("Classes (CSV, BMEcat)"), &["csv", "xml", "txt"]),
             Purpose::Model(kind) => kind.filter(),
-            Purpose::Macros => (tr("Macros (JSON, EMA, EDZ)"), &["json", "ema", "ems", "edz"]),
+            Purpose::Macros => (tr("Macros (JSON, EMA, EDZ, DXF, DWG)"), &["json", "ema", "ems", "edz", "dxf", "dwg"]),
             Purpose::PlcTable => ("PLC symbol table (CSV)", &["csv", "txt"]),
             Purpose::Symbols => (tr("Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF, DWG)"), &["json", "ema", "ems", "edz", "kicad_sym", "esl", "epj", "dxf", "dwg"]),
             Purpose::Forms => (tr("Title blocks and report schemes (JSON, DXF, DWG, SVG)"), &["json", "dxf", "dwg", "svg"]),

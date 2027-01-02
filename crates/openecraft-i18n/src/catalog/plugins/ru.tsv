@@ -134,6 +134,7 @@ Bend radius of tubes as a multiple of the diameter	Радиус изгиба т�
 Bend radius of wires as a multiple of the diameter	Радиус изгиба проводов в диаметрах
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Гибы между участками: угол, e – на ребро, r<радиус>, например 90; -90 e; 45 r10
 Between page and column (default .)	Между листом и столбцом (по умолчанию .)
+Between the designation and the subcounter; empty: a full stop	Между обозначением и подсчётчиком; пусто: точка
 Bill of materials to edit (CSV)	Спецификация для редактирования (CSV)
 Bill of materials to edit (Excel)	Спецификация для редактирования (Excel)
 Binds a cable shield symbol to a shield of a cable: its connections are those of the shield	Привязывает символ экрана кабеля к экрану кабеля: его соединения являются соединениями экрана
@@ -249,7 +250,6 @@ Connects two connection points with wires routed around symbols and other wires	
 Constraints of the panel layout	Зависимости компоновки шкафа
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Копирует элемент библиотеки в стандарт, отличный от General, как его сейчас находит проект, или из другого стандарта
 Copies function texts between the single-line diagram and the schematic where one side is empty	Копирует тексты функций между однолинейной схемой и схемой, если на одной из них текст пуст
-Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Копирует элементы несколько раз с фиксированным шагом вместе с данными их устройств (изделия, кабели, клеммники, платы ПЛК); устройства получают новые обозначения, клеммы – новые номера
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Копирует элементы вместе с установленными на них элементами в x / y на поверхности, также другого корпуса; устройства пропускаются (устройство размещается только один раз)
 Copies the translations of the system dictionary into the project dictionary for the lines missing in a target language	Копирует переводы из системного словаря в словарь проекта для строк, которых нет в целевом языке
 Copper bar cutting list	Карта раскроя медных шин
@@ -263,6 +263,7 @@ Corners of a free cutout in mm from any point, x to the right and y down, e.g. 0
 Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Углы контура в мм, не менее 3, например 0,0 100,0 100,80
 Cost of free air against ducts and routing paths	Стоимость открытой прокладки по сравнению с каналами и путями прокладки
 Counting step (default 1)	Шаг счёта (по умолчанию 1)
+Counts behind the designation, so that connections with the same one differ: 24V.1, 24V.2	Считает после обозначения, чтобы соединения с одинаковым обозначением различались: 24V.1, 24V.2
 Covers fitted; false takes them off	Крышки установлены; false снимает их
 Creates a bus cable for the connection (without cable tag)	Создаёт шинный кабель для соединения (без обозначения кабеля)
 Creates a cable of the bus type (type, cores, cross-section) for every bus connection without cable	Создаёт кабель шинного типа (тип, жилы, сечение) для каждого шинного соединения без кабеля
@@ -341,9 +342,8 @@ Deletes symbols, wires, texts and shapes	Удаляет символы, пров
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Удаляет блоки отчётов на уровне структуры и ниже вместе с созданными ими страницами; фиксированные страницы из другого проекта остаются
 Depth in mm	Глубина в мм
 Description of each device	Описание каждого устройства
-Description of the macro	Описание макроса
+Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	Обозначения первой клеммы через запятую, сначала нижний уровень (1, 1a, 1b, 1PE): их первый номер увеличивается с каждой следующей клеммой; обозначение с PE — клемма защитного заземления. Диапазон в конце задаёт количество вместо count (1,1a,1b,1PE,2-4PE или 1-6)
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	Обозначения с буквами: skip (остаются; по умолчанию), keep (заменяется только их первый номер; идущие подряд с одним номером сохраняют общий номер) или replace (номер встаёт на их место)
-Device boxes	Блоки устройств
 Device description id (empty: from the parts)	ID описания устройства (пусто: из изделий)
 Device description id of the head (list_device_descriptions)	ID описания устройства головного модуля (list_device_descriptions)
 Device group {} already exists	Группа устройств {} уже существует
@@ -363,7 +363,8 @@ Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complet
 Device tags of the members in slot order, separated by commas or blanks	Обозначения устройств участников в порядке мест через запятую или пробел
 Device {} already exists; with merge, {} joins it	Устройство {} уже существует; с merge {} объединяется с ним
 Device {} is not numbered: it is on a released page or not among the devices to number	Устройство {} не нумеруется: оно на выпущенном листе или не входит в число нумеруемых устройств
-Devices the project has already: new (default; the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Устройства, которые уже есть в проекте: new (по умолчанию; копии являются устройствами с собственными обозначениями), keep (скопированные функции присоединяются к устройству с тем же обозначением) или later (отдельные устройства с обозначением вида -K1? для renumber_devices с only_open)
+Devices the project has already when they are pasted or copied: new (tags of their own, default), keep (the functions join the device of the same tag) or later (devices of their own with -K1?, to be numbered later)	Устройства, которые уже есть в проекте, при вставке или копировании: new (собственные обозначения, по умолчанию), keep (функции присоединяются к устройству с тем же обозначением) или later (отдельные устройства с -K1? для последующей нумерации)
+Devices the project has already, by default as device_tags has it in paste: new (the copies are devices with tags of their own), keep (the copied functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open)	Устройства, которые уже есть в проекте, по умолчанию согласно paste в device_tags: new (копии являются устройствами с собственными обозначениями), keep (скопированные функции присоединяются к устройству с тем же обозначением) или later (отдельные устройства с обозначением вида -K1? для renumber_devices с only_open)
 Devices with parts that are phased out or discontinued, and their change to the successors	Устройства с изделиями, снимаемыми или снятыми с производства, и их перевод на преемников
 Devices, wires, potentials, cables, terminal strips, PLC, panel, fluid, electrical calculations, structure and translations	Устройства, провода, потенциалы, кабели, клеммные колодки, ПЛК, шкаф, гидропневматика, электрические расчёты, структура и переводы
 Diameter in mm	Диаметр в мм
@@ -448,6 +449,7 @@ End brackets and end plates from the tech data of the terminal parts	Конце�
 End holes from the bar end as a multiple of the width	Концевые отверстия от конца шины как кратное ширины
 End: device tag and connection point, e.g. -S1:14	Конец: обозначение устройства и точка подключения, например -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Эвакуационный путь: его id, как его показывает calculate_emergency_lighting
+Every designation is a terminal of its own instead of a level of one terminal	Каждое обозначение — отдельная клемма, а не уровень одной клеммы
 Every macro box of the project	Все рамки макросов проекта
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Меняет местами источник и цель соединения за один шаг; оконцевания и другие данные каждого конца остаются у его точки подключения
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Заменяет символ размещения другим с тем же числом точек подключения; данные и провода сохраняются. update_symbol принимает и символ с другим числом
@@ -539,6 +541,7 @@ Gap in mm between the devices on the rail or the items packed, or before the duc
 General always comes last: {}	General всегда последний: {}
 Generates a report as table	Создаёт отчёт в виде таблицы
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Создаёт однолинейную схему для силовых устройств схемы, у которых её ещё нет, на новом обзорном листе после заданного листа
+Generates terminals from a numbering pattern without placing them, on a new strip where there is none of this tag; each is placed later with place_unplaced_function or from the Strips / plugs navigator and stays the same terminal	Создаёт клеммы по шаблону нумерации, не размещая их, на новой клеммной колодке, если с таким обозначением её нет; каждая размещается позже командой place_unplaced_function или из навигатора колодок и разъёмов и остаётся той же клеммой
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	Создаёт программу ЧПУ поверхности для её станка (ISO G-код, Heidenhain, код пробивки или CSV)
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Создаёт многолинейную схему (силовые символы, проводники, катушки контакторов) для однолинейных символов листа на новом листе после него
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Заново создаёт страницы блоков отчётов на уровне структуры и ниже; остальные блоки и фиксированные страницы остаются без изменений
@@ -571,8 +574,8 @@ Give x and z together	Задайте x и z вместе
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	Задайте x и z с номером одной точки: точки, которая перемещается, или точки, после которой добавляется новая
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Даёт зданию молниезащиту или изменяет её: класс, число токоотводов и изделие проводников; молниеприёмные проводники на коньках и рёбрах (сетка на плоских крышах), токоотводы с контрольными соединениями к заземлителям; или удаляет её
 Gives a cabinet the mounting planes, the area of the mounting plate and the settings of items (fastening, drilling pattern, collision class, closed and preferred ducts) that another cabinet has and it lacks; no item is added, and what is left to do by hand is listed in open	Даёт шкафу монтажные плоскости, площадь монтажной панели и настройки элементов (крепление, схема сверления, класс коллизий, закрытые и предпочтительные короба), которые есть у другого шкафа и которых нет у него; элементы не добавляются, а то, что остаётся сделать вручную, указано в open
-Gives a numbering scheme of wires and devices as the text of a file, which import_designation_scheme and the pane Schemes read into another project	Даёт схему нумерации проводов и устройств как текст файла, который import_designation_scheme и панель Schemes читают в другой проект
 Gives a device or accessory the width, height and depth of its part again	Возвращает устройству или принадлежности ширину, высоту и глубину его изделия
+Gives a numbering scheme of wires and devices as the text of a file, which import_designation_scheme and the pane Schemes read into another project	Даёт схему нумерации проводов и устройств как текст файла, который import_designation_scheme и панель Schemes читают в другой проект
 Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	Задаёт листу тип на основе встроенного типа его вида; графический тип для листа с функциями отклоняется
 Gives a page template of the project a page type based on the built-in type of its kind, for the pages made from it; a graphic type is refused for a template with functions	Задаёт шаблону листа проекта тип листа на основе встроенного типа его вида, для листов, создаваемых из него; графический тип для шаблона с функциями отклоняется
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Назначает изделию проекта светораспределение его изготовителя из текста файла EULUMDAT (.ldt) или IES (.ies) или убирает его; расчёт освещения использует его для каждого светильника с этим изделием
@@ -586,6 +589,7 @@ Greatest distance of the conductor holders, mm (default 1000)	Наибольше
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Наибольшее расстояние между кровельными крюками вдоль рейки (наземное поле: между стойками вдоль стола) в мм
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Шаг сетки листа в мм, один из шагов сетки редактора (Вид › Шаг сетки), к которому редактор и команды привязывают на нём (только листы схем, обзорные и графические листы); 0: собственного нет, в редакторе действует шаг сетки пользователя, в командах 4 мм
 Group of options of which only one can be active, e.g. Voltage (empty: none); while another one of it is active, the option is switched off	Группа опций, из которых может быть активна только одна, например Voltage (пусто: нет); если активна другая опция группы, эта отключается
+Groups in their order, in place of those there (empty list: none): the first that takes a connection numbers it, the settings number the rest. Each an object: name, by (general, plc, device, property), device (its tag), group (the grouping property), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (subcounter: an object with scope (potential, page, project) and separator), skip_kinds, trades, functions and conductors (the filter, as in a scheme)	Группы по порядку вместо имеющихся (пустой список: нет): первая, которая берёт соединение, нумерует его, настройки нумеруют остальные. Каждая — объект: name, by (general, plc, device, property), device (его обозначение), group (свойство «Группировка»), extent (connection, wire, potential), scheme (Sequential, PageColumn, Potential, Format), format, prefix, start, step, digits, sub (подсчётчик: объект со scope (potential, page, project) и separator), skip_kinds, trades, functions и conductors (фильтр, как в схеме)
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Группирует элементы в сборку, которая выделяется и перемещается целиком; без имени элементы выходят из своих сборок
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Создаваемые группы, подстановочные знаки разрешены (-X*, -W1); пусто: все
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Точка захвата элемента: start (левый или верхний край), center (по умолчанию) или end реечного крепления устройства; top_left, top, top_right, left, middle, right, bottom_left, bottom или bottom_right его задней стороны; hole1, hole2 … для отверстий его изделия
@@ -626,6 +630,7 @@ How far it hangs below the ceiling in mm (0: on the ceiling)	Насколько 
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	Насколько опущены от верхнего края окна, от 0 (вверх) до 1 (полностью вниз)
 How far right of the middle of the line the shield is drawn, in mm	На сколько мм правее середины линии рисуется экран
 How many are placed (1 by default); those that find no room are left out	Сколько размещается (по умолчанию 1); те, для которых нет места, пропускаются
+How many terminals with these designations (1 without it)	Сколько клемм с этими обозначениями (без указания 1)
 Hyperlink (URL)	Гиперссылка (URL)
 ID of the routing path	ID пути прокладки
 IP address or bus address	IP-адрес или адрес на шине
@@ -1149,6 +1154,7 @@ One counter for the devices of different identifying letters (-K1, -KT2, -KA3) i
 One end of the connection, e.g. -K1:13	Один конец соединения, например -K1:13
 One end, e.g. -K1:A1	Один конец, например -K1:A1
 One name per line; * stands for any characters, ? for one. Empty: all	Одно имя в строке; * заменяет любые символы, ? один символ. Пусто: все
+One number for	Один номер на
 One row per printed label instead of a count	Одна строка на каждый печатаемый маркер вместо количества
 Only a cable duct can be closed or preferred	Закрыть или сделать предпочтительным можно только кабельный канал
 Only a cutout has a shape, a diameter, a turn and a corner radius	Форма, диаметр, поворот и радиус угла есть только у выреза
@@ -1166,6 +1172,7 @@ Only list the new tags, change nothing	Только вывести новые о
 Only list what the import would bring (default: false)	Только перечислить, что дал бы импорт (по умолчанию: false)
 Only list what would be sent (default true); false sends it	Только перечислить, что было бы отправлено (по умолчанию true); false отправляет
 Only list what would change	Только перечислить, что изменилось бы
+Only lists the designations, nothing is changed	Только выводит обозначения, ничего не меняется
 Only lists what would change, nothing is changed	Только перечисляет, что изменилось бы, ничего не меняется
 Only macros that state another version than the box	Только макросы, у которых указана другая версия, чем у рамки
 Only macros with another version	Только макросы с другой версией
@@ -1651,6 +1658,7 @@ Start again on every page whose designation (structure and document kind) differ
 Start and end are the same connection point	Начало и конец – одна и та же точка подключения
 Start and end point of the line	Начальная и конечная точки линии
 Start: device tag and connection point, e.g. -K1:A1	Начало: обозначение устройства и точка подключения, например -K1:A1
+Starts again for	Начинается заново для
 State of the jobs handed off to production: progress, failures, rework, programs changed since the hand-off	Состояние заданий, переданных в производство: ход выполнения, сбои, доработка, программы, изменённые после передачи
 Station name (empty: unassigned)	Имя станции (пусто: без назначения)
 Station name, e.g. PLC1	Имя станции, например PLC1
@@ -1672,6 +1680,7 @@ Strip along the walls that is no part of the working plane, in mm (default 500)	
 Structure identifiers, aspects, work areas and letter codes	Идентификаторы структуры, аспекты, рабочие области и буквенные коды
 Structure of a tag given automatically, e.g. =A1+CAB1	Структура автоматически присваиваемого обозначения, напр. =A1+CAB1
 Structure of the target page: different (default), always or never	Структура целевого листа: different (по умолчанию), always или never
+Subcounter	Подсчётчик
 Subprojects, model options and the project data check	Подпроекты, опции модели и проверка данных проекта
 Suggest parts	Предложить изделия
 Suggests parts for the devices that have none	Предлагает изделия для устройств, у которых их нет
@@ -1705,6 +1714,7 @@ Take the blind away	Убрать жалюзи
 Take the cut lengths over as cable lengths	Принять длины отрезков как длины кабелей
 Take the light distribution away	Убрать светораспределение
 Take the year of weather away	Убрать год погоды
+Takes	Берёт
 Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown	Переносит в проект станок с его инструментами, исключениями и форматом программы из файла экспорта cnc_machine; настройки файла, неизвестные этой версии, названы в unknown
 Takes a piece of furniture out of its room	Убирает предмет мебели из его помещения
 Takes a task area out of its room	Убирает рабочую зону из её помещения
@@ -1773,6 +1783,7 @@ The code or the description of the feature in the catalog	Код или опис
 The configuration (JSON)	Конфигурация (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Точки подключения символа {} ({}) не совпадают с точками ни одной функции изделия {} ({})
 The connections a run by the name of the scheme covers: skip_kinds (potential kinds left out: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (keys of function definitions) and conductors (wire, cable, bundle), each a list, empty: all. Without it the filter of its wire numbering	Соединения, которые охватывает запуск по имени схемы: skip_kinds (пропущенные виды потенциалов: L, N, Pe, DcPlus, DcMinus, Signal, Other), trades (electrical, fluid, process), functions (ключи определений функций) и conductors (wire, cable, bundle), каждое списком, пусто: все. Без него фильтр её нумерации проводов
+The connections at this device, whatever tag it has later. For a scheme from another project choose the device again	Соединения у этого устройства, какое бы обозначение оно ни получило позже. Для схемы из другого проекта выберите устройство заново
 The content of the BMEcat catalog	Содержимое каталога BMEcat
 The content of the CSV file with the columns id, part_number, quantity and, to change them too, position	Содержимое файла CSV со столбцами id, part_number, quantity и, чтобы изменить также позиции, position
 The content of the file (JSON)	Содержимое файла (JSON)
@@ -1792,6 +1803,7 @@ The end: from or to	Конец: from или to
 The feedback (CSV with header or JSON)	Обратная связь (CSV со строкой заголовка или JSON)
 The fields of its dialog with their values	Поля его диалога со значениями
 The file the new revision was read from, to link instead (default: the linked file stays)	Файл, из которого прочитана новая ревизия, для связывания вместо прежнего (по умолчанию: связанный файл остаётся)
+The first group that takes a connection numbers it, and no later one does. The settings above number the connections no group takes	Первая группа, которая берёт соединение, нумерует его, последующие — нет. Настройки выше нумеруют соединения, которые не берёт ни одна группа
 The first page number must not be negative	Первый номер листа не может быть отрицательным
 The first part of the part numbers. Empty: made of the name of the manufacturer	Первая часть номеров изделий. Пусто: образуется из имени изготовителя
 The first terminal of a block is on its top level instead of the bottom	Первая клемма блока находится на верхнем ярусе, а не на нижнем
@@ -1830,8 +1842,8 @@ The numbers given begin again elsewhere: leave restart out, or number all parts 
 The ordered standards of the project that library items are looked up in, first match down to General	Упорядоченные стандарты проекта, в которых ищутся элементы библиотеки, от первого совпадения до General
 The pages do not use the aspect {}	Листы не используют аспект {}
 The pages to move (names separated by commas)	Перемещаемые страницы (имена через запятую)
-The pattern of the part numbers, with {prefix}, {type}, {order} and {class}. Empty: the prefix and the type number with a dot between	Шаблон номеров изделий, с {prefix}, {type}, {order} и {class}. Пусто: префикс и номер типа с точкой между ними
 The part of item {} has no size	У изделия элемента {} нет размера
+The pattern of the part numbers, with {prefix}, {type}, {order} and {class}. Empty: the prefix and the type number with a dot between	Шаблон номеров изделий, с {prefix}, {type}, {order} и {class}. Пусто: префикс и номер типа с точкой между ними
 The pieces would lie on one another: give dx or dy	Части лежали бы друг на друге: укажите dx или dy
 The plinth height must not be negative	Высота цоколя не может быть отрицательной
 The plot frame {} is in use	Рамка листа {} используется
@@ -1896,6 +1908,7 @@ The two ends of the dimension have no distance in its direction	Между ко�
 The value must be a number	Значение должно быть числом
 The value of the input {} must be a text	Значение поля ввода {} должно быть текстом
 The value of {} must be a text, a number or true/false	Значение {} должно быть текстом, числом или true/false
+The value the connections have at their connection definition point	Значение, которое соединения имеют в своей точке определения соединения
 The value; empty removes the project's value	Значение; пустое удаляет значение проекта
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Значения — тексты на исходном языке: словарь переводит их, а missing_words выводит их (только текстовые свойства; если не указано, переопределение сохраняет признак)
 The view {} has no group {}	В представлении {} нет группы {}
@@ -2015,6 +2028,7 @@ Unknown text field: {} (tag, prop:<n>, pin:<n>, only_pin, name, cross_reference,
 Unknown units: {} (mm, in or fraction)	Неизвестные единицы: {} (mm, in или fraction)
 Unknown usage {}: use used, unused or deprecated	Неизвестное использование {}: укажите used, unused или deprecated
 Unknown value for insertion: {} (number, later or empty)	Неизвестное значение insertion: {} (number, later или empty)
+Unknown value for paste: {} (new, keep or later)	Неизвестное значение paste: {} (new, keep или later)
 Unknown value for per: {} (connection or wire)	Неизвестное значение per: {} (connection или wire)
 Unknown vertical anchor: {}	Неизвестная вертикальная привязка: {}
 Unknown way of opening: {}	Неизвестный способ открывания: {}

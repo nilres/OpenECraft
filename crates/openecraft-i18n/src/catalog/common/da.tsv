@@ -34,6 +34,7 @@ Add link	Tilføj link
 Add to favorites	Føj til favoritter
 Address	Adresse
 Administrator	Administrator
+All connections of the filter	Alle forbindelser i filteret
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Alle ord skal findes; AND, OR og NOT med store bogstaver, tekster i anførselstegn, * og ? som jokertegn
 Aluminium	Aluminium
 Ambient temperature	Omgivelsestemperatur
@@ -152,6 +153,7 @@ Connect	Forbind
 Connected devices	Tilsluttede enheder
 Connected to	Forbundet med
 Connecting…	Opretter forbindelse…
+Connection	Forbindelse
 Connection class	Forbindelsesklasse
 Connection class {} already exists	Forbindelsesklassen {} findes allerede
 Connection definition point	Forbindelsesdefinitionspunkt
@@ -219,10 +221,12 @@ Descending	Faldende
 Description	Beskrivelse
 Description (for a whole page: default the page description)	Beskrivelse (for en hel side: standard er sidebeskrivelsen)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Beskrivelse af de genererede sider; {report}, {group}, {from}, {to}, {page}, {pages} og kolonnenavne i krøllede parenteser erstattes; tom: rapportens titel med gruppen
+Description of the macro	Makroens beskrivelse
 Designation	Betegnelse
 Device	Enhed
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Enhed (solcellegenerator), som modulerne hører til; dens dele tæller dem så i styklisten
 Device box	Enhedsboks
+Device boxes	Enhedsbokse
 Device connection point	Enhedstilslutningspunkt
 Device description	Enhedsbeskrivelse
 Device tag	Enhedsmærkning
@@ -280,6 +284,9 @@ Equipotential bonding	Potentialudligning
 Error	Fejl
 Errors	Fejl
 Escape route	Flugtvej
+Every page	Hver side
+Every potential	Hvert potentiale
+Every wire	Hver ledning
 Export	Eksport
 Export as CSV…	Eksportér som CSV…
 Export as JSON…	Eksportér som JSON…
@@ -339,6 +346,7 @@ General	Generelt
 Generate	Generer
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generatortilslutningsboks (apparat), som strengene går til, derfra et DC-hovedkabel til hver inverter; tom: ingen
 Geometry	Geometri
+Give a tag to be numbered later (-K1?)	Giv en betegnelse, der nummereres senere (-K1?)
 Gives up a subproject: its pages are unlocked again	Opgiver et delprojekt: dets sider låses op igen
 Gland plate	Flangeplade
 Glare rating	Blændingsvurdering
@@ -347,6 +355,8 @@ Grid	Gitter
 Group	Gruppe
 Group by	Gruppér efter
 Group the pages by structure	Gruppér siderne efter struktur
+Grouping	Gruppering
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	Forbindelsens gruppering (tom = ingen): en gruppe i ledningsnummereringen kan tage alle forbindelser med én værdi
 Groups	Grupper
 Harness	Ledningsnet
 Harness data	Ledningsnetdata
@@ -409,6 +419,7 @@ Its MPP tracker (input), from 1	Dens MPP-tracker (indgang), fra 1
 Job	Ordre
 Join the Discord server	Bliv medlem af Discord-serveren
 Jumper	Bro
+Keep the tags	Behold betegnelserne
 Key	Nøgle
 Key of the setting, e.g. project.warn_moved or warn_moved	Indstillingens nøgle, f.eks. project.warn_moved eller warn_moved
 Kind	Type
@@ -428,6 +439,7 @@ Last changed by	Sidst ændret af
 Layer	Lag
 Layers	Lag
 Leave out checkpoints, release projects and wiring marks	Udelad kontrolpunkter, frigivelsesprojekter og ledningsmarkeringer
+Leave the device without a tag	Lad enheden være uden betegnelse
 Left	Venstre
 Left side	Venstre side
 Legal and privacy	Juridisk information og privatliv
@@ -541,6 +553,7 @@ New identifier	Ny betegnelse
 New installation	Ny installation
 New name	Nyt navn
 New part number	Nyt artikelnummer
+New tags	Nye betegnelser
 Next	Næste
 Next inspection	Næste inspektion
 Next page	Næste side
@@ -636,6 +649,7 @@ Number	Nummer
 Number of cables	Antal kabler
 Number of devices	Antal enheder
 Number of down conductors (0: as many as the class needs for the walls)	Antal nedledere (0: så mange som klassen kræver for væggene)
+Number the device	Nummerér enheden
 Number the sections 1, 2, 3 … on every level first	Nummerér først afsnittene 1, 2, 3 … på hvert niveau
 Numbering schemes of the revision index	Nummereringsskemaer for revisionsindekset
 Numbering schemes of wires and devices	Nummereringsskemaer for ledninger og enheder
@@ -690,6 +704,7 @@ PLC address {} used on several cards: {}	PLC-adressen {} bruges på flere kort: 
 PLC address {} used {} times on card {}	PLC-adressen {} bruges {} gange på kort {}
 PLC card	PLC-kort
 PLC channels	PLC-kanaler
+PLC connection points	PLC-tilslutningspunkter
 PV array	Solcelleanlæg
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Pakningsstørrelse
@@ -1013,6 +1028,7 @@ T-junction	T-stykke
 Table of contents	Indholdsfortegnelse
 Tables	Tabeller
 Tag	Betegnelse
+Tags to be numbered later (-K1?)	Betegnelser, der nummereres senere (-K1?)
 Target	Mål
 Task area	Synsopgaveområde
 Technical data	Tekniske data
@@ -1173,7 +1189,10 @@ Warning	Advarsel
 Warnings	Advarsler
 Weather file (EPW)	Vejrfil (EPW)
 Weight	Vægt
+When a symbol is placed	Når et symbol placeres
+When devices the project has already are pasted	Når enheder, som projektet allerede har, indsættes
 White	Hvid
+Whole project	Hele projektet
 Why the message is accepted	Hvorfor meddelelsen er accepteret
 Width	Bredde
 Width and height must be greater than 0	Bredde og højde skal være større end 0

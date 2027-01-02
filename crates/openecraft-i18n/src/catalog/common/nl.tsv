@@ -34,6 +34,7 @@ Add link	Link toevoegen
 Add to favorites	Toevoegen aan favorieten
 Address	Adres
 Administrator	Beheerder
+All connections of the filter	Alle verbindingen van het filter
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Alle woorden moeten voorkomen; AND, OR en NOT in hoofdletters, teksten tussen aanhalingstekens, * en ? als jokertekens
 Aluminium	Aluminium
 Ambient temperature	Omgevingstemperatuur
@@ -152,6 +153,7 @@ Connect	Verbinden
 Connected devices	Aangesloten apparaten
 Connected to	Verbonden met
 Connecting…	Verbinden…
+Connection	Verbinding
 Connection class	Verbindingsklasse
 Connection class {} already exists	Verbindingsklasse {} bestaat al
 Connection definition point	Verbindingsdefinitiepunt
@@ -219,10 +221,12 @@ Descending	Aflopend
 Description	Beschrijving
 Description (for a whole page: default the page description)	Beschrijving (voor een hele pagina: standaard de paginabeschrijving)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Omschrijving van de gegenereerde pagina's; {report}, {group}, {from}, {to}, {page}, {pages} en kolomnamen tussen accolades worden vervangen; leeg: de titel van het rapport met de groep
+Description of the macro	Beschrijving van de macro
 Designation	Benaming
 Device	Apparaat
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Apparaat (PV-generator) waartoe de modules behoren; zijn artikelen tellen ze dan in de stuklijst
 Device box	Apparaatbox
+Device boxes	Apparaatboxen
 Device connection point	Apparaataansluitpunt
 Device description	Apparaatbeschrijving
 Device tag	Apparaataanduiding
@@ -280,6 +284,9 @@ Equipotential bonding	Potentiaalvereffening
 Error	Fout
 Errors	Fouten
 Escape route	Vluchtroute
+Every page	Elke pagina
+Every potential	Elke potentiaal
+Every wire	Elke draad
 Export	Exporteren
 Export as CSV…	Exporteren als CSV…
 Export as JSON…	Exporteren als JSON…
@@ -339,6 +346,7 @@ General	Algemeen
 Generate	Genereren
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generatoraansluitkast (apparaat) waar de strings naartoe lopen, van daar een DC-hoofdkabel naar elke omvormer; leeg: geen
 Geometry	Geometrie
+Give a tag to be numbered later (-K1?)	Een later te nummeren aanduiding geven (-K1?)
 Gives up a subproject: its pages are unlocked again	Verwerpt een deelproject: de pagina's ervan worden weer ontgrendeld
 Gland plate	Wartelplaat
 Glare rating	Verblindingswaarde
@@ -347,6 +355,8 @@ Grid	Raster
 Group	Groep
 Group by	Groeperen op
 Group the pages by structure	De pagina's groeperen op structuur
+Grouping	Groepering
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	Groepering van de verbinding (leeg = geen): een groep van de draadnummering kan alle verbindingen met één waarde nemen
 Groups	Groepen
 Harness	Kabelboom
 Harness data	Kabelboomgegevens
@@ -409,6 +419,7 @@ Its MPP tracker (input), from 1	Zijn MPP-tracker (ingang), vanaf 1
 Job	Opdracht
 Join the Discord server	Word lid van de Discord-server
 Jumper	Brug
+Keep the tags	De aanduidingen behouden
 Key	Sleutel
 Key of the setting, e.g. project.warn_moved or warn_moved	Sleutel van de instelling, bijv. project.warn_moved of warn_moved
 Kind	Soort
@@ -428,6 +439,7 @@ Last changed by	Laatst gewijzigd door
 Layer	Laag
 Layers	Lagen
 Leave out checkpoints, release projects and wiring marks	Controlepunten, projecten van vrijgaven en bedradingsmarkeringen weglaten
+Leave the device without a tag	Het apparaat zonder aanduiding laten
 Left	Links
 Left side	Linkerzijde
 Legal and privacy	Juridisch en privacy
@@ -541,6 +553,7 @@ New identifier	Nieuwe aanduiding
 New installation	Nieuwe installatie
 New name	Nieuwe naam
 New part number	Nieuw artikelnummer
+New tags	Nieuwe aanduidingen
 Next	Volgende
 Next inspection	Volgende keuring
 Next page	Volgende pagina
@@ -636,6 +649,7 @@ Number	Nummer
 Number of cables	Aantal kabels
 Number of devices	Aantal apparaten
 Number of down conductors (0: as many as the class needs for the walls)	Aantal afleidingen (0: zoveel als de klasse voor de muren nodig heeft)
+Number the device	Het apparaat nummeren
 Number the sections 1, 2, 3 … on every level first	Eerst de secties op elk niveau nummeren met 1, 2, 3 …
 Numbering schemes of the revision index	Nummeringsschema's van de revisie-index
 Numbering schemes of wires and devices	Nummeringsschema's van draden en apparaten
@@ -690,6 +704,7 @@ PLC address {} used on several cards: {}	PLC-adres {} op meerdere kaarten gebrui
 PLC address {} used {} times on card {}	PLC-adres {} {} keer op kaart {} gebruikt
 PLC card	PLC-kaart
 PLC channels	PLC-kanalen
+PLC connection points	PLC-aansluitpunten
 PV array	PV-veld
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Verpakkingseenheid
@@ -1013,6 +1028,7 @@ T-junction	T-stuk
 Table of contents	Inhoudsopgave
 Tables	Tabellen
 Tag	Aanduiding
+Tags to be numbered later (-K1?)	Later te nummeren aanduidingen (-K1?)
 Target	Doel
 Task area	Taakgebied
 Technical data	Technische gegevens
@@ -1173,7 +1189,10 @@ Warning	Waarschuwing
 Warnings	Waarschuwingen
 Weather file (EPW)	Weerbestand (EPW)
 Weight	Gewicht
+When a symbol is placed	Bij het plaatsen van een symbool
+When devices the project has already are pasted	Bij het plakken van apparaten die het project al heeft
 White	Wit
+Whole project	Hele project
 Why the message is accepted	Waarom de melding is geaccepteerd
 Width	Breedte
 Width and height must be greater than 0	Breedte en hoogte moeten groter zijn dan 0

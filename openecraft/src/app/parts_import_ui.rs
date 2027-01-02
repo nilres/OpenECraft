@@ -84,7 +84,7 @@ impl App {
             Chosen::MasterData(choose) => self.choose_master_data(choose),
             Chosen::Classes => {
                 let numbers = import.report.outcome.iter().flatten().map(|p| p.number.clone()).collect();
-                self.part_classes = Some(Box::new(super::part_classes_ui::ClassDialog::new(numbers, true, true)));
+                self.choose_class(numbers, true, true);
                 open = false;
             }
             Chosen::Close => open = false,

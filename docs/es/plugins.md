@@ -262,7 +262,7 @@ Un nivel agrupa por la estructura (`LevelKey::Structure`, como JSON
 objeto como formato, `sorts` dan el orden, y cada una de las `inputs` es un texto que
 conserva los objetos en los que uno de sus formatos (`of`) lo contiene. El plugin integrado
 `project_views` aporta `devices_by_structure` y `devices_by_type`, para las páginas
-`pages` y `pages_by_structure` (niveles `section`, `page_tree` y `panel_layout`), la tabla `page_list`, y `connections` y `cables`. La raíz
+`pages` y `pages_by_structure` (niveles `section`, `page_tree` y `panel_layout`), la tabla `page_list`, y `connections` y `cables` (los cables también por `structure`: `cables_by_structure`). La raíz
 `wire_unit` lista las unidades de numeración de las conexiones, a partir del análisis; una unidad es
 el objeto `wire:<id>` de su primer hilo y sus formatos leen `wire.number`, `wire.points`,
 `wire.name`, `wire.source`, `wire.target` (los dispositivos de su primera conexión), `wire.potential`, `wire.color`, `wire.cross_section`, `wire.class`, `wire.cable` y `wire.page`. Las vistas `messages` (raíz `issue`: los mensajes de la comprobación por la categoría de su
@@ -1023,7 +1023,7 @@ rechaza).
 
 La característica `physical_wire_routes` anuncia el seguimiento de conductores con
 conocimiento de los contactos.
-`list_connections` incluye `route_traced`, `kind`, `administration`, `part`, `length`, `color_name`, `description` y `wires` (identificador nativo de página e
+`list_connections` incluye `route_traced`, `kind`, `administration`, `part`, `length`, `color_name`, `description`, `group` y `wires` (identificador nativo de página e
 identificador de hilo).
 Cada conexión tiene además una `key`, sus dos puntos de conexión ordenados, escrita
 `<id de símbolo>:<pin>-<id de símbolo>:<pin>` (índice del pin desde 0): intercambiar los
@@ -1076,7 +1076,8 @@ lleva donde sus hilos no fijan ninguno (vacío: el color que nombra su designaci
 cable). `set_core_pairs` dice qué conductores están trenzados entre sí: `pairs` da el índice de par de cada conductor en su
 orden (`1 1 2 2`, `-` para ninguno), `size` los agrupa (2 para pares, 4 para cuadretes en estrella; los conductores de
 protección y los sobrantes no están en ninguno). `list_cable_cores` y `list_connections` lo dan como `pair`, y `cable_cores`
-notifica un par de un solo conductor. `unused_cores` lista los conductores de un cable que no llevan ninguna conexión.
+notifica un par de un solo conductor. Un punto de definición de conexión pide un par con `pair` (`ConnDef.pair`): `reassign_cores` da `pair` como
+`reason` donde no hay ningún conductor de él, y `list_connections` da lo pedido como `pair_asked`. `unused_cores` lista los conductores de un cable que no llevan ninguna conexión.
 `select_line` elige el artículo de un cable de una lista de preselección (`parts`, en orden; sin
 ella los artículos de cable con al menos la sección del cable, primero la más cercana y luego
 menos conductores): el primero con suficientes

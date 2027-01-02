@@ -213,6 +213,7 @@ Beacon, rotating	Döner ikaz lambası
 Bedroom	Yatak odası
 Belongs to	Ait olduğu öğe
 Bends	Bükümler
+Between 1 and {} terminals can be generated at once	Bir seferde 1 ile {} arasında klemens oluşturulabilir
 Between section and page number: nothing or one character that is no letter, digit, blank or /	Bölüm ile sayfa numarası arasında: hiçbir şey veya harf, rakam, boşluk ya da / olmayan tek bir karakter
 Bimetal switch NC	Bimetal şalter NK
 Bimetal switch NO	Bimetal şalter NA
@@ -927,6 +928,8 @@ Generic digital module 8 inputs / 8 outputs	Genel dijital modül 8 giriş / 8 ç
 Generic digital output module 16 channels	Genel dijital çıkış modülü 16 kanal
 Generic digital output module 8 channels	Genel dijital çıkış modülü 8 kanal
 Generic function	Genel fonksiyon
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	En az bir tanım girin, örn. 1 veya 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	Ya bir aralık ya da klemens sayısını girin
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	Kamaşma değerlendirilmez: bir armatürün ışıklı yüzeyi 1,5 m²'nin üzerindedir, değerlendirmenin öngördüğünden büyüktür
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	Kamaşma değerlendirilmez: bir armatürün ışıklı yüzeyi 0,005 m²'nin altındadır, değerlendirmenin öngördüğünden küçüktür
 Glare is not rated: a luminaire lights the room by way of the ceiling	Kamaşma değerlendirilmez: bir armatür odayı tavan üzerinden aydınlatır
@@ -940,6 +943,7 @@ Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Şebeke ve tesis koruma rölesi (gerilim ve frekans)
 Ground floor	Zemin kat
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Topraklanmış iletkenler beyaz veya gri olmalıdır (NFPA 79, 13.2.3)
+Group {}	Grup {}
 HMI	HMI
 HTML document for printing	Yazdırma için HTML belgesi
 Half landing (two flights)	Ara sahanlıklı (iki kol)
@@ -2489,6 +2493,7 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	Yapılandırma bir JSON nesnesi değil
 The connection point at {} has no name.	{} konumundaki bağlantı noktasının adı yok.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	İlk yayından sonra konveyör: yayınlanmış ve kilitlenmiş bir revizyon, o zamandan beri işaretlenen değişiklikler, kırmızı işaretlemeli inceleme yorumları, bir değişiklik talebi, onay sürecindeki B revizyonu ve karşılaştırma için bir temel durum.
+The coordinates of the drawing are too large for a macro	Çizimin koordinatları bir makro için çok büyük
 The coordinates of the reference point must be numbers	Referans noktasının koordinatları sayı olmalıdır
 The coordinates of the reference point {} are not valid	{} referans noktasının koordinatları geçerli değil
 The corner radius is at most half the short side: {} mm	Köşe yarıçapı en fazla kısa kenarın yarısıdır: {} mm
@@ -2580,6 +2585,7 @@ The node {} does not lie between two segments	Düğüm {} iki bölüm arasında 
 The node {} has connectors: its segments end there	Düğüm {} konnektörlere sahip: bölümleri orada biter
 The number of devices must be between 1 and {}	Cihaz sayısı 1 ile {} arasında olmalıdır
 The number of the simulation step is too large: {}	Simülasyon adımının sayısı çok büyük: {}
+The number of {} is too large to count up	{} içindeki numara artırılamayacak kadar büyük
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Revizyon dizini için seçilen numaralandırma şeması artık projenin hiçbir standardında yok ve geçerli değil: başka birini seçin veya dosyasını geri yükleyin
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	{0} türünün numaralandırma şeması, listede {2} standardından daha aşağıdaki {1} standardından geliyor
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	{} türünün numaralandırma şeması {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
@@ -2632,6 +2638,7 @@ The project has no copper bars	Projede bakır bara yok
 The project has no device of this tag	Projede bu etikete sahip cihaz yok
 The project has no linked files collected in it	Projede toplanmış bağlantılı dosya yok
 The project has no panel layout	Projede pano yerleşimi yok
+The project has no project ID yet, which a group by device needs: save it as a new project first	Projenin henüz cihaza göre grubun gerektirdiği proje kimliği yok: önce yeni proje olarak kaydedin
 The project has no report blocks	Projede rapor bloğu yok
 The project has several copper bars: name one	Projede birden fazla bakır bara var: birini belirtin
 The project has several enclosures: name one	Projede birden fazla pano var: birini belirtin
@@ -3138,6 +3145,7 @@ yellow	sarı
 {} % on half of the working plane	Çalışma düzleminin yarısında {} %
 {} % on half of the working plane: {} lx at {} lx outside	Çalışma düzleminin yarısında {} %: dışarıda {} lx iken {} lx
 {} (multi-line)	{} (çok hatlı)
+{} (not placed)	{} (yerleştirilmedi)
 {} (rear)	{} (arka)
 {} (routed)	{} (yönlendirilmiş)
 {} (set on another wire of this connection)	{} (bu bağlantının başka bir telinde ayarlanmış)
@@ -3189,6 +3197,7 @@ yellow	sarı
 {} has no input or output {}	{}: {} girişi veya çıkışı yok
 {} has no input {}	{}: {} girişi yok
 {} has no number at its end to count on	{} sonunda devam ettirilecek bir numara yok
+{} has no number to count up	{} içinde artırılacak numara yok
 {} has no part {}	{} cihazında {} parçası yok
 {} has no symbol for a function text	{} için fonksiyon metni alacak sembol yok
 {} has nothing to manufacture	{} için üretilecek bir şey yok
@@ -3338,6 +3347,8 @@ yellow	sarı
 {}: \"{}\" is not one of {}	{}: \"{}\", {} değerlerinden biri değil
 {}: a TT system needs a residual current device	{}: TT sistemi bir kaçak akım koruma cihazı gerektirir
 {}: a cable has 1 to {} cores	{}: bir kabloda 1 ile {} arası damar bulunur
+{}: a group by device needs a device	{}: cihaza göre grup bir cihaz gerektirir
+{}: a group by grouping needs its value	{}: gruplamaya göre grup değerini gerektirir
 {}: a layer name has at most {} characters	{}: katman adı en çok {} karakterdir
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: katman adında yalnızca A ile Z arası harfler, rakamlar ve _ - $ . karakterleri bulunur
 {}: a new row cannot make a page of the type {}	{}: yeni satır {} türünde sayfa oluşturamaz
@@ -3479,6 +3490,7 @@ yellow	sarı
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: {} klemensi, şeritte olmayan bir klemensin bloğunda duruyor
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: {} klemensi, {} klemensinin bloğunda ama başka bir alanda
 {}: terminal {} uses {} levels, its part {} has {}	{}: {} klemensi {} kat kullanıyor, {} parçasında {} var
+{}: terminal {} would be there twice	{}: {} klemensi iki kez olurdu
 {}: terminals {} are {} mm above the floor, at least {} mm required	{0}: {1} klemensleri zeminden {2} mm yukarıda, en az {3} mm gerekli
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: {} için 3B model {} mm, pano {} mm: kullanılmıyor, 3B görünüm düz duvarlar gösteriyor
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: {} baralı bara sistemi {} iletkeni birleştiriyor ({}): kısa devre
@@ -3508,6 +3520,7 @@ yellow	sarı
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: projenin geçmişi tam olarak okunamıyor ve proje öğeyi kaldırmış olabilir. Yalnızca seçtiğinizde alınır
 {}: the labels of the two symbols differ	{}: iki sembolün etiketleri farklı
 {}: the layer has no name	{}: katmanın adı yok
+{}: the level comes from the place in the pattern, not from the designation	{}: kat, tanımdan değil desendeki yerden gelir
 {}: the lightning protection has no earth electrode	{}: yıldırımdan korunmanın topraklama elektrodu yok
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: yıldırımdan korunmanın boyunca uzanacağı duvarlar yok: binada oda veya çatı yok
 {}: the module {} of PV array {} has no electrical data	{0}: PV dizisi {2} içindeki {1} modülünün elektrik verisi yok

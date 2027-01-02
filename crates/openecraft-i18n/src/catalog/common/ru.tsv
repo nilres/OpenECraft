@@ -34,6 +34,7 @@ Add link	Добавить ссылку
 Add to favorites	Добавить в избранное
 Address	Адрес
 Administrator	Администратор
+All connections of the filter	Все соединения фильтра
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Должны найтись все слова; AND, OR и NOT заглавными буквами, тексты в кавычках, * и ? как подстановочные знаки
 Aluminium	Алюминий
 Ambient temperature	Температура окружающей среды
@@ -152,6 +153,7 @@ Connect	Подключиться
 Connected devices	Подключённые устройства
 Connected to	Соединено с
 Connecting…	Подключение…
+Connection	Соединение
 Connection class	Класс соединения
 Connection class {} already exists	Класс соединения {} уже существует
 Connection definition point	Точка определения соединения
@@ -219,10 +221,12 @@ Descending	По убыванию
 Description	Описание
 Description (for a whole page: default the page description)	Описание (для всего листа: по умолчанию описание листа)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Описание созданных страниц; {report}, {group}, {from}, {to}, {page}, {pages} и имена столбцов в фигурных скобках заменяются; пусто: заголовок отчёта с группой
+Description of the macro	Описание макроса
 Designation	Обозначение
 Device	Устройство
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Устройство (фотоэлектрический генератор), к которому относятся модули; его изделия тогда учитывают их в спецификации
 Device box	Блок устройства
+Device boxes	Блоки устройств
 Device connection point	Точка подключения устройства
 Device description	Описание устройства
 Device tag	Обозначение устройства
@@ -280,6 +284,9 @@ Equipotential bonding	Уравнивание потенциалов
 Error	Ошибка
 Errors	Ошибки
 Escape route	Эвакуационный путь
+Every page	Каждая страница
+Every potential	Каждый потенциал
+Every wire	Каждый провод
 Export	Экспорт
 Export as CSV…	Экспортировать в CSV…
 Export as JSON…	Экспортировать в JSON…
@@ -339,6 +346,7 @@ General	Общие
 Generate	Создать
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Генераторная соединительная коробка (устройство), к которой идут стринги, оттуда главный кабель DC к каждому инвертору; пусто: нет
 Geometry	Геометрия
+Give a tag to be numbered later (-K1?)	Присвоить обозначение для последующей нумерации (-K1?)
 Gives up a subproject: its pages are unlocked again	Отменяет подпроект: его листы снова разблокируются
 Gland plate	Кабельный ввод (фланец)
 Glare rating	Оценка блескости
@@ -347,6 +355,8 @@ Grid	Сетка
 Group	Группа
 Group by	Группировать по
 Group the pages by structure	Группировать листы по структуре
+Grouping	Группировка
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	Группировка соединения (пусто = нет): группа нумерации проводов может взять все соединения с одним значением
 Groups	Группы
 Harness	Жгут
 Harness data	Данные жгута
@@ -409,6 +419,7 @@ Its MPP tracker (input), from 1	Его MPP-трекер (вход), с 1
 Job	Задание
 Join the Discord server	Присоединиться к серверу Discord
 Jumper	Перемычка
+Keep the tags	Сохранить обозначения
 Key	Ключ
 Key of the setting, e.g. project.warn_moved or warn_moved	Ключ настройки, например project.warn_moved или warn_moved
 Kind	Вид
@@ -428,6 +439,7 @@ Last changed by	Последнее изменение внёс
 Layer	Слой
 Layers	Слои
 Leave out checkpoints, release projects and wiring marks	Не включать контрольные точки, проекты выпусков и отметки проводки
+Leave the device without a tag	Оставить устройство без обозначения
 Left	Слева
 Left side	Левая сторона
 Legal and privacy	Правовая информация и конфиденциальность
@@ -541,6 +553,7 @@ New identifier	Новый идентификатор
 New installation	Новая установка
 New name	Новое имя
 New part number	Новый номер изделия
+New tags	Новые обозначения
 Next	Далее
 Next inspection	Следующая проверка
 Next page	Следующий лист
@@ -636,6 +649,7 @@ Number	Номер
 Number of cables	Число кабелей
 Number of devices	Число устройств
 Number of down conductors (0: as many as the class needs for the walls)	Число токоотводов (0: столько, сколько требует класс для стен)
+Number the device	Пронумеровать устройство
 Number the sections 1, 2, 3 … on every level first	Сначала пронумеровать разделы 1, 2, 3 … на каждом уровне
 Numbering schemes of the revision index	Схемы нумерации индекса ревизии
 Numbering schemes of wires and devices	Схемы нумерации проводов и устройств
@@ -690,6 +704,7 @@ PLC address {} used on several cards: {}	Адрес ПЛК {} используе
 PLC address {} used {} times on card {}	Адрес ПЛК {} используется {} раз на плате {}
 PLC card	Плата ПЛК
 PLC channels	Каналы ПЛК
+PLC connection points	Точки подключения ПЛК
 PV array	Фотоэлектрическое поле
 PVC (70 °C)	ПВХ (70 °C)
 Packaging quantity	Количество в упаковке
@@ -1013,6 +1028,7 @@ T-junction	Т-образный узел
 Table of contents	Содержание
 Tables	Таблицы
 Tag	Обозначение
+Tags to be numbered later (-K1?)	Обозначения для последующей нумерации (-K1?)
 Target	Цель
 Task area	Рабочая зона
 Technical data	Технические данные
@@ -1174,7 +1190,10 @@ Warning	Предупреждение
 Warnings	Предупреждения
 Weather file (EPW)	Файл погоды (EPW)
 Weight	Масса
+When a symbol is placed	При размещении символа
+When devices the project has already are pasted	При вставке устройств, которые уже есть в проекте
 White	Белый
+Whole project	Весь проект
 Why the message is accepted	Причина принятия сообщения
 Width	Ширина
 Width and height must be greater than 0	Ширина и высота должны быть больше 0
