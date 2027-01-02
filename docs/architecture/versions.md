@@ -225,11 +225,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 
 **Exports**
 
-<<<<<<< HEAD
-- An export profile can name exports and parameters that came after 0.1.8 (`ExportProfile::exporter`, `options`); 0.1.8 keeps them on a save, but refuses to run such a profile, as it does not know them: the exports `pdf_zip` and, for the schemes of the tables edited in a spreadsheet, `table` and `table_csv` with `table`, `columns`, `information` and `filter` (F21.1), the parameter `file_name` of the exports with a file per page, and `folders` where it is new (F21.7).
-=======
 - An export profile can name exports and parameters that came after 0.1.8 (`ExportProfile::exporter`, `options`); 0.1.8 keeps them on a save, but refuses to run such a profile, as it does not know them: the export `pdf_zip`, the parameter `file_name` of the exports with a file per page, the parameters `text_from`, `text_to` and `text_middle` of the lists for wire machines (F14.12), and `folders` where it is new (F21.7).
->>>>>>> n1962
 - The parameter `read_only` of the PDF exports in an export profile (F21.7); 0.1.8 treats it in the same way.
 - The options `page`, `since` and `style` of an export profile can be empty (F21.7); 0.1.8 keeps them until the profile is changed there.
 - The parameter `fast_web_view` of the PDF export in an export profile (F21.7); 0.1.8 treats it in the same way.
@@ -237,6 +233,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The parameter `bookmark_text` of the PDF export in an export profile (F21.7); 0.1.8 treats it in the same way.
 - The export `pdf_documents` with its parameter `skip_missing` in an export profile (F21.7); 0.1.8 treats them in the same way.
 - The parameter `languages` of the PDF exports in an export profile (F21.8); 0.1.8 treats it in the same way.
+- The exports `table` and `table_csv` of an export profile, the schemes of the tables edited in a spreadsheet, with `table`, `columns`, `information` and `filter` (F21.1); 0.1.8 treats them in the same way.
 
 **Checks, safety and sizing**
 
