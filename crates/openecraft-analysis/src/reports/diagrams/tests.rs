@@ -169,7 +169,7 @@ fn terminal_diagram_names_wired_ends_conductor_and_jumper_kind() {
     }
     let an = crate::checked_analysis(&prj);
     let t = &an.report(&prj, ReportKind::TerminalDiagram).unwrap();
-    assert_eq!(t.headers.len(), 13);
+    assert_eq!(t.headers.len(), 14);
     assert!(t.rows.iter().all(|r| r.len() == t.headers.len()));
     let x1 = rows(t, "-X1");
     let row = |label: &str| x1.iter().find(|r| r[1] == label).unwrap_or_else(|| panic!("{label}: {x1:?}"));
@@ -529,7 +529,8 @@ fn same_as_before(name: &str, mut prj: Project) -> usize {
         let then = before::terminal_diagram(&prj, &nl, &open, &conns);
         assert_eq!((now.rows.len(), now.targets.len()), (then.len(), then.len()), "{name}: rows");
         for (i, (row, target)) in then.iter().enumerate() {
-            assert_eq!((&now.rows[i], &now.targets[i]), (row, target), "{name}: row {i}, changed: {changed}");
+            // Without the PLC address, which it did not name.
+            assert_eq!((&now.rows[i][..13], &now.targets[i]), (&row[..], target), "{name}: row {i}, changed: {changed}");
         }
         rows += then.len();
     }
