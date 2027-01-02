@@ -441,7 +441,8 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
 
 /// The table of a report placed on the drawing page `page_i`; `None`: there is no such report (yet).
 pub fn placed_table(prj: &Project, an: &Analysis, page_i: usize, t: &PlacedReport) -> Option<PageTable> {
-    let part = ReportPart { scheme: t.scheme.clone(), groups: t.groups.clone(), rows: t.rows.max(1), ..Default::default() };
+    let view = crate::model::report_blocks::ReportView { graphic: Some(false), ..Default::default() };
+    let part = ReportPart { scheme: t.scheme.clone(), groups: t.groups.clone(), rows: t.rows.max(1), view, ..Default::default() };
     table_of(prj, an, t.report, part, Some((t, page_i)))
 }
 
@@ -452,6 +453,9 @@ fn table_of(prj: &Project, an: &Analysis, kind: ReportId, part: ReportPart, plac
     // Why there is no table is shown on every page of the block, whatever rows and columns it chose.
     let part = if report.failed { ReportPart::default() } else { ReportPart { frozen: None, ..part } };
     let form = forms::report_form(prj, kind, &part.scheme).filter(|_| !report.failed);
+    // On a drawing page no page follows, and the form's own drawing has no room.
+    let in_one = form.filter(|_| placed.is_some()).map(|f| ReportForm { layout: None, new_page: Vec::new(), carry: false, ..f.clone() });
+    let form = in_one.as_ref().or(form);
     let whole = scheme_table(&report, form);
     let table = view_table(&whole, &part.view);
     let gc = group_column(&table, form);
@@ -462,7 +466,7 @@ fn table_of(prj: &Project, an: &Analysis, kind: ReportId, part: ReportPart, plac
         part.group.as_deref().is_none_or(|own| own == g) && matches(&part.groups, g) && placed.is_none_or(|(t, page)| !t.this_page || here(page))
     };
     let rows: Vec<usize> = (0..table.rows.len()).filter(|&i| in_group(i)).collect();
-    let layout = form.filter(|_| placed.is_none()).and_then(|f| f.layout.clone());
+    let layout = form.and_then(|f| f.layout.clone());
     let graphic = placed.is_none() && layout.is_none() && view_graphic(kind, form, &part.view);
     let per_page = placed.map_or_else(|| page_rows(kind, form, graphic), |(t, _)| t.rows.max(1));
     // By the full tags, as the block counts the lines of its pages.

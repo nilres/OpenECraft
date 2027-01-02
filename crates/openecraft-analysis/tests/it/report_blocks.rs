@@ -1171,6 +1171,31 @@ fn a_placed_report_table_can_show_only_its_page() {
     assert!(t.targets.iter().all(|to| to.is_some_and(|(p, _)| p == page)));
 }
 
+/// A form for pages of its own: a drawing page has the whole table in one piece, whatever the form says of pages.
+#[test]
+fn a_placed_report_table_has_no_pages_and_keeps_headings_and_sums() {
+    let table = |form: ReportForm, rows: usize| {
+        let mut prj = with_parts_list(form);
+        let page = prj.pages.iter().position(|p| p.kind == PageKind::Schematic).unwrap();
+        let id = prj.new_id();
+        let table = openecraft_core::report_blocks::PlacedReport { report: ReportKind::BillOfMaterials.into(), scheme: "Headings".into(), rows, ..Default::default() };
+        prj.pages[page].texts.push(openecraft_core::model::TextItem { id, size: 2.2, table: Some(Box::new(table)), ..Default::default() });
+        placed(&prj, page)
+    };
+    let plain = ReportForm { layout: None, ..drawn_parts_form(4) };
+    let whole = table(plain.clone(), 200);
+    let headings = whole.marks.iter().filter(|m| m.kind == RowKind::Heading).count();
+    assert!(headings > 1);
+    assert_eq!((whole.more, whole.totals[0].as_str()), (0, "Total"));
+    for form in [drawn_parts_form(4), ReportForm { new_page: vec!["Manufacturer".into()], ..plain.clone() }] {
+        let t = table(form, 200);
+        assert_eq!((&t.rows, &t.marks, &t.totals, t.more), (&whole.rows, &whole.marks, &whole.totals, 0));
+    }
+    // Nothing is carried on to a page that does not follow.
+    let short = table(plain, 3);
+    assert!(short.more > 0 && short.totals.is_empty() && !short.continued);
+}
+
 #[test]
 fn a_placed_report_table_is_drawn_on_its_page_with_its_own_title() {
     let (mut prj, page) = with_placed_list(false, 3);
