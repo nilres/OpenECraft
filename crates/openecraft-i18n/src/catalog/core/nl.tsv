@@ -666,6 +666,7 @@ EPLAN symbol library (.esl, .epj)	EPLAN-symboolbibliotheek (.esl, .epj)
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP-artikelstamgegevens en stuklijst (CSV)
 ETIM class	ETIM-klasse
+Each one in the project counts once	Elk in het project telt één keer
 Earth electrode	Aardelektrode
 Earth rod	Aardpen
 East-west on a flat roof	Oost-west op een plat dak
@@ -823,6 +824,9 @@ Fluid power and process	Fluïdtechniek en procestechniek
 Fluid power settings	Instellingen vloeistoftechniek
 Flush-mounted in the floor	Inbouw in de vloer
 Flush-mounted in the wall	Inbouw in de wand
+Follows from the length of the cable	Volgt uit de lengte van de kabel
+Follows from the length of the rail, duct or busbar in the panel layout	Volgt uit de lengte van de rail, goot of stroomrail in de kastlay-out
+Follows from the system, the size and the build of the enclosure	Volgt uit het systeem, de maat en de bouw van de behuizing
 Foot switch NC	Voetschakelaar verbreekcontact
 Foot switch NO	Voetschakelaar maakcontact
 Foot switch NO (NFPA)	Voetschakelaar maakcontact (NFPA)
