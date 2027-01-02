@@ -1145,6 +1145,10 @@ Export library…	Eksportuj bibliotekę…
 Export macros (JSON)…	Eksportuj makra (JSON)…
 Export marking (CSV)…	Eksportuj oznaczenia (CSV)…
 Export marking (Excel)…	Eksportuj oznaczenia (Excel)…
+Export profile	Profil eksportu
+Export profile {} deleted	Usunięto profil eksportu {}
+Export profile {} saved	Zapisano profil eksportu {}
+Export profile {} saved, without the password	Zapisano profil eksportu {}, bez hasła
 Export settings…	Eksportuj ustawienia…
 Export symbol table (CSV)…	Eksportuj tablicę symboli (CSV)…
 Export the messages as CSV	Eksportuj komunikaty jako CSV
@@ -1562,6 +1566,7 @@ Keep the values	Zachowaj wartości
 Keep this route when recalculating, as long as it is still possible	Zachowaj tę trasę przy ponownym obliczaniu, dopóki jest to możliwe
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Pozostawia stronę na miejscu: odsyłacze i skoki z nawigatorów otwierają cel na drugiej stronie
 Keeps the rows that do not match the filter	Zachowuje wiersze, które nie pasują do filtra
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Zapisuje ustawienia pod tą nazwą zamiast tych, które ma profil o tej nazwie; hasło nigdy nie jest zapisywane
 Kept changes	Zachowane zmiany
 Kept in the settings file of the user and used by every project.	Zapisane w pliku ustawień użytkownika i używane przez każdy projekt.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Zapisane w pliku ustawień użytkownika. Projekt może ustawić własną liczbę kroków cofania; nazwa i ostatnie projekty są ustawieniami tego komputera.
@@ -3337,6 +3342,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Obudowa przylega lewą stroną do prawej strony wybranej obudowy; przewody przechodzą między nimi przez przepusty kablowe
 The enclosures bayed with this one beside it, as they stand in the line-up	Obudowy zestawione z tą obok niej, tak jak stoją w szeregu
 The endpoint cannot start: {}	Nie można uruchomić punktu końcowego: {}
+The export profile {} belongs to another export: choose another name	Profil eksportu {} należy do innego eksportu: wybierz inną nazwę
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Powierzchnia szafy, do której blacha jest równoległa: jej położenie i odległość mierzy się na tej powierzchni i od niej
 The file could not be imported as parts.	Pliku nie udało się zaimportować jako artykułów.
 The file has settings this version does not know, they are left out: {}	Plik ma ustawienia, których ta wersja nie zna, zostają pominięte: {}
@@ -3523,6 +3529,7 @@ The service answered with an error: {}	Usługa odpowiedziała błędem: {}
 The service cannot be reached: {}	Usługa jest nieosiągalna: {}
 The service is busy or the limit of the account is reached ({}): {}	Usługa jest zajęta lub osiągnięto limit konta ({}): {}
 The service refused the key ({}): {}	Usługa odrzuciła klucz ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Ustawienia tego okna zapisane w projekcie pod nazwą; Plik › Eksport i wiersz poleceń wykonują z nimi eksport
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Udział światła dziennego, który zabrudzenie pozostawia na szybie okien: 0,9 dla okien, które są myte, 1 dla czystej szyby
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Udział tkaniny stanowiący otwory: tam światło przechodzi prosto, a wraz z nim słońce
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Udział godzin użytkowania, w których samo światło dzienne osiąga wymagane natężenie oświetlenia, średnio na płaszczyźnie roboczej

@@ -1144,6 +1144,10 @@ Export library…	Exportovat knihovnu…
 Export macros (JSON)…	Exportovat makra (JSON)…
 Export marking (CSV)…	Exportovat značení (CSV)…
 Export marking (Excel)…	Exportovat popisování (Excel)…
+Export profile	Profil exportu
+Export profile {} deleted	Profil exportu {} smazán
+Export profile {} saved	Profil exportu {} uložen
+Export profile {} saved, without the password	Profil exportu {} uložen, bez hesla
 Export settings…	Exportovat nastavení…
 Export symbol table (CSV)…	Exportovat tabulku symbolů (CSV)…
 Export the messages as CSV	Exportovat hlášení jako CSV
@@ -1560,6 +1564,7 @@ Keep the values	Ponechat hodnoty
 Keep this route when recalculating, as long as it is still possible	Při přepočtu zachovat tuto trasu, dokud je to možné
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Ponechá stránku na místě: křížové odkazy a skoky z navigátorů otevírají cíl na druhé stránce
 Keeps the rows that do not match the filter	Ponechá řádky, které filtru neodpovídají
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Uloží nastavení pod tímto názvem místo těch, která má profil tohoto názvu; heslo se nikdy neukládá
 Kept changes	Uchované změny
 Kept in the settings file of the user and used by every project.	Uloženo v souboru nastavení uživatele a použito každým projektem.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Uloženo v souboru nastavení uživatele. Projekt může nastavit vlastní počet kroků zpět; jméno a poslední projekty jsou nastavení tohoto počítače.
@@ -3332,6 +3337,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Skříň stojí levou stranou u pravé strany zvolené skříně; vodiče mezi nimi vedou kabelovými průchodkami
 The enclosures bayed with this one beside it, as they stand in the line-up	Skříně přiřazené k této vedle ní, jak stojí v řadě
 The endpoint cannot start: {}	Koncový bod nelze spustit: {}
+The export profile {} belongs to another export: choose another name	Profil exportu {} patří k jinému exportu: zvolte jiný název
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Plocha rozváděče, se kterou je plech rovnoběžný: jeho poloha a vzdálenost se měří na této ploše a od ní
 The file could not be imported as parts.	Soubor se nepodařilo importovat jako artikly.
 The file has settings this version does not know, they are left out: {}	Soubor obsahuje nastavení, která tato verze nezná, budou vynechána: {}
@@ -3518,6 +3524,7 @@ The service answered with an error: {}	Služba odpověděla chybou: {}
 The service cannot be reached: {}	Služba není dostupná: {}
 The service is busy or the limit of the account is reached ({}): {}	Služba je vytížená nebo byl dosažen limit účtu ({}): {}
 The service refused the key ({}): {}	Služba odmítla klíč ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Nastavení tohoto okna uložená v projektu pod názvem; Soubor › Export a příkazový řádek s nimi export provedou
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Podíl denního světla, který znečištění ponechá na skle oken: 0,9 pro okna, která se čistí, 1 pro čisté sklo
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Podíl tkaniny tvořený otvory: tam světlo prochází přímo, a slunce s ním
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Podíl hodin využití, v nichž samotné denní světlo dosáhne požadované osvětlenosti, v průměru přes pracovní rovinu
