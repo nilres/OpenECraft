@@ -1028,7 +1028,10 @@ carried by two cores, and data or a group shield on a core the cable does not ha
 their `cable` and `core` until the cores are read instead.
 `set_core_values` gives a core its own `color` and `cross_section`, which the connection it carries
 reads where its wires set none (empty: the colour its designation names and the cross-section of
-the cable). `unused_cores` lists the cores of a cable that carry no connection. `select_line` picks
+the cable). `set_core_pairs` says which cores are twisted with each other: `pairs` gives the pair index of each core in
+their order (`1 1 2 2`, `-` for none), `size` groups them (2 for pairs, 4 for star quads; protective conductors and cores left
+over are in none). `list_cable_cores` and `list_connections` give it as `pair`, and `cable_cores` reports a pair of one core.
+`unused_cores` lists the cores of a cable that carry no connection. `select_line` picks
 the part of a cable from a preselection list (`parts`, in order; without it the cable parts
 with at least the cross-section of the cable, the nearest one and then the fewest cores first): the first with enough cores for the cores in use and `spares`; a
 core whose designation the part lacks takes a free one. `reassign_cores` puts the connections of a cable on cores

@@ -1355,7 +1355,7 @@ impl DerivedKind {
             DerivedKind::Marker => &["material", "category", "category_code", "text", "count", "enclosure", "group"],
             DerivedKind::Connection => &[
                 "number", "potential", "from", "to", "page", "color", "cross_section", "cable", "core", "wire_type", "key", "from_device", "to_device", "to_page",
-                "harness", "route_traced", "feedthroughs", "color_name", "description",
+                "harness", "route_traced", "pair", "feedthroughs", "color_name", "description",
                 "net", "net_index", "kind", "administration", "part", "length", "from_termination", "to_termination", "from_termination_code", "to_termination_code", "from_strip", "to_strip", "from_end_part", "to_end_part",
                 "from_torque", "to_torque",
             ],
@@ -1363,7 +1363,7 @@ impl DerivedKind {
             DerivedKind::PlugPin => &["plug", "pin", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page", "plc_address"],
             DerivedKind::ConnectionPoint => &["device", "point", "function", "symbol", "target", "number", "cable", "core", "color", "cross_section", "page"],
             DerivedKind::CableCore => &[
-                "cable", "type", "length", "length_text", "source", "core", "target", "number", "potential", "cross_section", "reserve",
+                "cable", "type", "length", "length_text", "source", "core", "target", "number", "potential", "cross_section", "reserve", "pair",
             ],
             DerivedKind::TerminalStrip => &["strip", "description", "enclosure", "terminals", "spares", "connected", "jumpers", "length", "length_text", "parts", "pages", "listed"],
             DerivedKind::StripElement => &["strip", "number", "element", "kind", "designation", "jumper", "part", "width", "width_text", "start", "end", "place", "listed"],
@@ -2848,6 +2848,7 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 "cable.type" => c.cable_type.clone(),
                 "cable.description" => c.description.clone(),
                 "cable.cores" => c.cores.clone(),
+                "cable.core_pairs" => c.core_pairs.clone(),
                 "cable.core_count" => c.core_list().len().to_string(),
                 "cable.cross_section" => c.cross_section.clone(),
                 "cable.size" => cable_size(c),
@@ -3134,7 +3135,12 @@ fn set_field(prj: &mut Project, obj: &Object, key: &str, v: &str) -> Result<(), 
                     let old = c.core_list();
                     c.cores = v.clone();
                     c.rename_core_rows(&old);
+                    // Renamed cores keep their pairs, by their places; other cores have none.
+                    if c.core_list().len() != old.len() {
+                        c.core_pairs.clear();
+                    }
                 }
+                "cable.core_pairs" => c.set_pairs(v.split_whitespace()),
                 "cable.cross_section" => c.cross_section = v.clone(),
                 "cable.length" => c.length = f(),
                 "cable.part" => c.part = v.clone(),
