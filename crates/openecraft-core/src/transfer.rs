@@ -681,6 +681,7 @@ pub fn copy_pages_adapted(from: &Project, chosen: &[usize], to: &mut Project, at
             crate::placements::remap(page, new);
         }
     }
+    crate::references::join_order(to, &copied.objects.iter().copied().collect());
     // The jumpers of the copied strips join the copies of their terminals; a terminal not copied is left out of its chain.
     let old: BTreeSet<u64> = pages_new.iter().flat_map(|(_, m)| m.keys().copied()).collect();
     let copy_of = |id: u64| pages_new.iter().find_map(|(_, m)| m.get(&id)).copied();
