@@ -31,7 +31,7 @@ fn presets_and_defaults() {
     assert_eq!(s.project().unwrap().potential("L1").unwrap().color, "BN");
     assert!(run(&mut s, "load_potential_preset", json!({ "preset": "nec" })).is_err());
     let v = run(&mut s, "set_wire_defaults", json!({ "color": "", "cross_section": "1 mm²" })).unwrap();
-    assert_eq!(v["wire_defaults"], json!({ "color": "", "cross_section": "1 mm²" }));
+    assert_eq!(v["wire_defaults"], json!({ "color": "", "cross_section": "1 mm²", "wire_type": "", "part": "", "through_potentials": false }));
 }
 
 #[test]
@@ -324,6 +324,37 @@ fn the_connection_list_and_the_page_show_the_same_passed_potential() {
     let listed = run(&mut s, "list_connections", json!({})).unwrap();
     let c = listed.as_array().unwrap().iter().find(|c| c["wires"].as_array().unwrap().iter().any(|w| w["id"] == behind)).unwrap();
     assert_eq!((wire["potential"].as_str(), c["potential"].as_str()), (Some("L1"), Some("L1")));
+}
+
+/// F06.4: the commands set the wire type and the part on each level, and the lists give them.
+#[test]
+fn the_commands_set_wire_type_and_part_on_each_level() {
+    let mut s = crate::builtin::testing::new_session();
+    let mut run = |name: &str, args: serde_json::Value| crate::builtin::testing::run(&mut s, name, args).unwrap();
+    let set = run("set_potential", json!({ "name": "L1", "wire_type": "H07V-K", "part": "LAPP.1" }));
+    assert_eq!((&set["wire_type"], &set["part"]), (&json!("H07V-K"), &json!("LAPP.1")));
+    let class = run("set_connection_class", json!({ "name": "Control", "part": "LAPP.2" }));
+    assert_eq!(class["part"], json!("LAPP.2"));
+    let all = run("set_wire_defaults", json!({ "wire_type": "H05V-K", "part": "LAPP.3" }));
+    assert_eq!((&all["wire_defaults"]["wire_type"], &all["wire_defaults"]["part"]), (&json!("H05V-K"), &json!("LAPP.3")));
+    let kept = run("load_potential_preset", json!({ "preset": "iec60204" }));
+    assert_eq!(kept["wire_defaults"]["part"], json!("LAPP.3"), "a preset names no part");
+}
+
+/// D-06-1: the command counts first when asked to, switches the setting and says how many connections changed.
+#[test]
+fn the_defaults_pass_on_through_the_potentials_by_command() {
+    let mut s = demo_session();
+    s.project_mut().unwrap().potentials.iter_mut().for_each(|d| d.color.clear());
+    let through = |s: &mut Session| s.project().unwrap().wire_defaults.through_potentials;
+    let counted = run(&mut s, "set_wire_defaults", json!({ "through_potentials": true, "dry_run": true })).unwrap();
+    assert!(counted["connections_changed"].as_u64().unwrap() > 0 && !through(&mut s), "{counted}");
+    let done = run(&mut s, "set_wire_defaults", json!({ "through_potentials": true })).unwrap();
+    assert_eq!((&done["connections_changed"], &done["wire_defaults"]["through_potentials"]), (&counted["connections_changed"], &json!(true)));
+    assert_eq!(run(&mut s, "set_wire_defaults", json!({ "through_potentials": true })).unwrap()["connections_changed"], 0);
+    assert!(run(&mut s, "set_wire_defaults", json!({ "dry_run": true })).is_err());
+    assert!(run(&mut s, "set_wire_defaults", json!({ "color": "BU" })).unwrap().get("connections_changed").is_none());
+    assert!(through(&mut s), "left as it is when not named");
 }
 
 /// F06.6: a potential and a definition point take a layer of the project, and no other name.

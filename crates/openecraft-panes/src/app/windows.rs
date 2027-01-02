@@ -12,7 +12,7 @@ use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::grid::Grid;
 use openecraft_core::ops;
 use openecraft_core::model::report_blocks::ReportPart;
-use openecraft_core::structure::{self, PageAspectKind};
+use openecraft_core::structure::PageAspectKind;
 use openecraft_api::params::text;
 
 /// Least width of the name and value fields of a project property.
@@ -1109,7 +1109,7 @@ pub fn page_properties_pane(session: &mut Session, ref_folder: Option<&std::path
         let before = PageFields::of(real);
         let mut pg = before.page(real);
         let pg = &mut pg;
-        let page_title = structure::page_full_name(pg);
+        let page_title = prj.page_full_name(pg);
         egui::ScrollArea::vertical().id_salt("page_properties").auto_shrink([false, false]).show(ui, |ui| {
             openecraft_ui::ui_kit::identity_header(ui, Icon::PageProperties, &page_title, &pg.kind.label(), None, |_| {});
             if let Some(why) = read_only {

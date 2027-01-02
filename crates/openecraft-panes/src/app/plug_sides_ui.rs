@@ -184,7 +184,7 @@ pub fn place_cell(ui: &mut egui::Ui, s: &PlugSide, shown: &str, shut: Option<&st
         (_, PinSide::Male) => PinKind::Male,
         (_, PinSide::Female) => PinKind::Female,
     });
-    let payload = PlacePayload { symbol: plugs::pin_symbol(kind), tag: r.plug.clone(), label: r.label.clone(), pins: Vec::new() };
+    let payload = PlacePayload { symbol: plugs::pin_symbol(kind), tag: r.plug.clone(), label: r.label.clone(), pins: Vec::new(), stored: 0 };
     let shown = if !shown.is_empty() {
         shown.to_string()
     } else if r.open.is_some() {

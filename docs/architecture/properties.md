@@ -239,6 +239,8 @@ or no format can give it.
 The channels of a PLC module whose symbol has all of them are the set `channels`, with `name`, `number`, `kind`
 (`input`, `output`), `address`, `symbol`, `comment` and `data_type`; a free channel keeps its place in it.
 
+The functions placed on a page are its set `page_functions`, in their stored order.
+
 The cards of a PLC station are the set `station_cards` of its CPU or bus coupler, rack by rack in the order of the rack
 tables, with `rack`, `slot` and `description`; `device`, `function` and `page` lead on from each. At a card the set is
 the head of its station.

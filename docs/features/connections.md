@@ -36,7 +36,14 @@ beside those of IEC 60757, each with its name and the colour it is drawn in, suc
 `LBU` light blue for the neutral and `DBU` dark blue for DC control circuits; they are
 accepted wherever a wire colour is (wires, potentials, the default, two colours such
 as `WH/LBU`) and the wire lists, wire labels and marking show them as written. A code
-that wires or potentials use cannot be deleted.
+that wires or potentials use cannot be deleted. Report formats read the name of the colour as `connection.color_name` (`list_connections` gives it
+too): those of IEC 60757 are translated by the program, those of the project by its dictionary.
+
+In a new project the defaults of the project pass on through the potentials: a connection of a defined potential takes from the
+project each value (colour, cross-section, wire type, part) that neither its wire, its class nor the potential sets. A protective
+conductor takes no default colour. A project from before keeps showing what it did until *Pass on through the potentials* is
+switched on in the Potentials pane, which says first how many connections get other values; the command `set_wire_defaults` takes
+`through_potentials`, and `dry_run` only counts.
 
 A potential and a connection definition point can name a **layer** (*Layer* in the Potentials pane and in the properties of the point,
 `line_layer` of `set_potential` and of the commands of the definition points): the connections are drawn with the line type and line
@@ -59,6 +66,12 @@ renaming or removing a class whose wires lie on released pages asks for the next
 revision. Pages copied into another project bring the classes the target lacks. The
 check names wires of a class the project does not have.
 
+The **wire type** and the **part** (part number) of a wire have defaults in the same order as the colour: a
+connection class, the definition of the potential and, for connections without a defined potential, the project
+(*Connections › Potentials*, commands `set_connection_class`, `set_potential` and `set_wire_defaults`) can name them. An
+empty field of a wire or a definition point shows the value in effect and where it comes from. Cable cores take no default, because
+the cable is their material.
+
 ## Cables
 
 Cable definitions (tag, type, cores, cross-section, length, part from the
@@ -73,6 +86,18 @@ in the wire properties (or `update_wire` with an empty `core_offset` / `cable_of
 places them automatically again. Cable overview and
 cable diagram reports, cables in the BOM by length, checks for unknown cables, cores
 used twice or not in the cable.
+
+*Extra length of field cables* in the properties of a device adds its length to every field cable that ends at the device, once per
+end, e.g. for the way inside a machine from the last node to the motor. It comes on top of the reserve and the length inside an enclosure
+that the rules of the *Field wiring* give every cable; the cut length is rounded up afterwards. `field_plan` shows both ends as
+`extra_m`. A negative length is reported and not added. Cables routed in 3D inside an enclosure do not read it.
+
+**Reassign cores** in the context menu of a cable in the cable navigator puts its connections on
+cores that fit: a protective conductor on a protective core, a shield on a shield, and a connection
+whose wire or potential states a cross-section, or whose wire states a colour, only on a core that
+states it too. A core without a cross-section is no answer to a connection that asks for one.
+Connections that fit stay; *Reassign all cores* takes them anew in the order of the drawing. What no
+core fits stays where it is and is named. Spare cores are left free.
 
 ## Connection and cable definitions
 
@@ -196,12 +221,19 @@ points of one connection give different values, as after joining two wires, the 
 nearer the source of the connection counts; the check *Definition points that contradict
 each other* (`conflicting_definition_points`) reports the connection once. The wire
 properties show where the number and the values of
-the points come from. A point placed on no line by the command
+the points come from. The *Description* of a point is a remark on its connection, which report formats can show. A point placed on no line by the command
 `place_definition_point` plans a connection between two connection points before it is
-drawn; the command `list_connections` lists it with the values of the point. Once the connection is drawn, the check reports
-the planned point, which it no longer reads. The check reports
+drawn; the command `list_connections` lists it with the values of the point. The connection drawn between them takes over the
+point with its values; the check reports a planned point it could not take over, as on a released page. The check reports
 lines of unknown cables; the check *Definition points on no line*
 (`orphan_definition_point`) reports points beside wires.
+
+A definition point also sets the **wire type**, the **part** (the part number of the wire) and the **length** in
+metres of its connection. The wire type goes onto the wires like the colour; the part and the length are read from
+the point. The length counts for one connection: on wires that several connections share it is not used, and the
+lists leave the length empty. The commands that place or change definition points and `update_connections` take
+`wire_type`, `part` and `length`; `list_connections` and the report formats `connection.wire_type`,
+`connection.part` and `connection.length` give them.
 
 Drag the tool *Connection definition point* across several wires to place a point on each of
 them. The points are selected then: colour, cross-section and connection class
@@ -288,6 +320,13 @@ with `autoconnect` to draw the wires to facing connection points, `update_connec
 `list_connection_symbols` (kind, routing, links and the wires of each). `autoconnect`
 takes the ids of connection symbols too.
 
+## Cutting a section
+
+*Home › Cut section* cuts the selection out and keeps its connections: every wire that leaves the section ends at an
+interruption point with the next free number, and the section takes along a point of the same number on a short wire. Pasted on
+another page, it is connected as before, and each point refers to its counterpart. The command `move_circuit_section` does both in
+one step, with a `prefix` for the numbers.
+
 ## Source and target
 
 Every connection runs from a source to a target: the *From* and *To* of the
@@ -327,6 +366,25 @@ do not split a wire, nor do interruption points (the wire goes on on another pag
 The wire list takes the number of the wire between its two connection points, and a
 number typed into a wire's properties or set by a connection definition point holds
 for that wire alone.
+
+The button behind the field *Wire number* gives the next free number: the last digits of the number counted on past every
+number in use, or for an empty field the first free one of the numbering (command `next_wire_number`). The *Connections* pane lists the
+connections by number; *Choose view* in its menu (`⋯`) groups them by source and target, potential, class, cable or page.
+A click chooses a connection and shows it, Ctrl adds others and Shift a range; number, colour, cross-section, class and description above
+the list belong to the chosen ones and are changed for all of them at once, on their definition points; a connection without a point
+gets one. An emptied field takes the value off again, so that class, potential and project count. Command: `update_connections`.
+**Unplaced connections** join two connection points without a drawing: *New unplaced connection* in the pane, or
+`add_unplaced_connection`. The pane shows them in italics, and the lists and reports contain them. The connection drawn between the two
+points later takes over their values, and the unplaced one is gone. *Delete placement* in the menu of a drawn connection takes its wires away and
+keeps it as an unplaced one with its values (`unplace_connection`); a cable core and a connection of more than two
+connection points are refused.
+*Place on a wire* in the menu of a connection, or below the values of the chosen ones, puts its data onto another wire of the drawing: click on the
+wire, and with several chosen connections on one after the other. A connection definition point there gives the connection of the wire what is
+set on the one placed. An unplaced connection is drawn then and gone from the unplaced ones; a drawn one keeps its number and its length to itself
+(`place_connection`).
+The other way round, *Data of an existing connection* in the properties of a wire or of a connection definition point lists the connections to take the
+data from: those between the same connection points first, then those with one in common, then the other unplaced ones. The definition point
+there takes it.
 
 ## Numbering
 
