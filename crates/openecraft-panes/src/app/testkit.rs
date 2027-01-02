@@ -65,12 +65,12 @@ impl PropertiesKit {
     }
 }
 
-/// One frame of `ctx`: what `draw` returns and the texts drawn with their places.
+/// One frame of `ctx`: what `draw` returns and the texts drawn with their places. The window is tall enough for the properties of a device.
 pub fn frame<R>(ctx: &egui::Context, events: Vec<egui::Event>, draw: &mut dyn FnMut(&mut egui::Ui) -> R) -> (R, Vec<(String, egui::Rect)>) {
     let mut out = None;
     // Two clicks one after the other are no double click.
     let time = Some(ctx.input(|i| i.time) + 0.2);
-    let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900.0, 900.0))), events, time, ..Default::default() };
+    let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900.0, 1800.0))), events, time, ..Default::default() };
     let egui::FullOutput { shapes, mut textures_delta, .. } = ctx.run_ui(input, |ui| out = Some(draw(ui)));
     textures_delta.clear();
     let mut texts = Vec::new();
