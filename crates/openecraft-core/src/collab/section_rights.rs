@@ -14,7 +14,6 @@ use crate::model::{ByDevice, Cable, Page, Project, SymbolInst};
 use crate::ops::rename_device;
 use crate::properties::keep_device_symbols;
 use crate::routing3d::glands;
-use crate::structure::page_full_name;
 use crate::working_sections::{all, cables_of, members, Members};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_parts::access::matches;
@@ -106,7 +105,7 @@ impl SectionRights {
             Target::Project => Err(limit.outside(tr("The project data"))),
             Target::Page(id) => match prj.pages.iter().find(|p| p.id == id) {
                 Some(p) if held.pages.contains(&id) || p.symbols.iter().any(|s| held.devices.contains(&s.tag)) || cables_of(p).any(|(_, tag)| held.cables.contains(tag)) => Ok(()),
-                Some(p) => Err(limit.outside(&page_full_name(p))),
+                Some(p) => Err(limit.outside(&prj.page_full_name(p))),
                 None => Err(limit.outside(&id.to_string())),
             },
         }
@@ -445,7 +444,7 @@ impl<'a> Judge<'a> {
     fn page(&self, limit: &Option<Limit>, id: u64) -> Result<(), String> {
         let Some(limit) = limit else { return Ok(()) };
         let sides = [self.was.pages.get(&id), self.now.pages.get(&id)];
-        let name = sides.iter().flatten().next().map_or_else(|| id.to_string(), |p| page_full_name(p));
+        let name = [&self.was, &self.now].into_iter().zip(sides).find_map(|(state, p)| p.map(|p| state.prj.page_full_name(p))).unwrap_or_else(|| id.to_string());
         limit.holds(&name, sides.map(|p| p.is_some()), |h| h.pages.contains(&id))
     }
 
@@ -659,7 +658,7 @@ impl<'a> Judge<'a> {
             true => tr_fmt!("{} would come into the working sections you may change ({})", what, limit.sections.join(", ")),
             false => tr_fmt!("{} would leave the working sections you may change ({})", what, limit.sections.join(", ")),
         };
-        let page = |id: &u64| self.was.pages.get(id).filter(|_| self.now.pages.contains_key(id)).map(|p| names(page_full_name(p), is.pages.contains(id)));
+        let page = |id: &u64| self.was.pages.get(id).filter(|_| self.now.pages.contains_key(id)).map(|p| names(self.was.prj.page_full_name(p), is.pages.contains(id)));
         let device = |t: &String| (self.was.devices.contains(t.as_str()) && self.now.devices.contains(t.as_str())).then(|| names(t.clone(), is.devices.contains(t)));
         let cable = |t: &String| (self.was.cables.contains(t.as_str()) && self.now.cables.contains(t.as_str())).then(|| names(t.clone(), is.cables.contains(t)));
         let moved = was.pages.symmetric_difference(&is.pages).find_map(page);
