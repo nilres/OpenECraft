@@ -248,6 +248,7 @@ Bridge rectifier block	Prostownik mostkowy (blok)
 Bridge rectifier, form B	Prostownik mostkowy, forma B
 Bridge rectifier, form C	Prostownik mostkowy, forma C
 Bridge rectifier, form D	Prostownik mostkowy, forma D
+Brought forward	Z przeniesienia
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Zbuduj rzuty z arkuszy jako budynek z poziomami i pomieszczeniami w przestrzeni montażowej, z ich drzwiami i urządzeniami; taki arkusz staje się stroną planu instalacji swojego poziomu
 Building (levels and rooms as locations)	Budynek (kondygnacje i pomieszczenia jako miejsca montażu)
 Building 1	Budynek 1
@@ -328,6 +329,7 @@ Capacitive sensor, 2-wire	Czujnik pojemnościowy, 2-przewodowy
 Capacitive sensor, 3-wire	Czujnik pojemnościowy, 3-przewodowy
 Capacitor	Kondensator
 Capacitor, polarized	Kondensator, spolaryzowany
+Carried forward	Do przeniesienia
 Category tree of the part browser	Drzewo kategorii przeglądarki artykułów
 Ceiling	Sufit
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperatury ogniw: {} °C (U maks.), {} °C (U śr.), {} °C (U min.)
@@ -2791,6 +2793,7 @@ Tool {} has no usable size	Narzędzie {} nie ma użytecznego wymiaru
 Total length (m)	Długość całkowita (m)
 Total length (mm)	Długość całkowita (mm)
 Total price	Cena całkowita
+Total {}	Suma {}
 Touch sensor, 2-wire	Czujnik dotykowy, 2-przewodowy
 Touch sensor, 3-wire	Czujnik dotykowy, 3-przewodowy
 Trade	Branża
@@ -3279,6 +3282,7 @@ yellow	żółty
 {} lx, at most {} : 1	{} lx, co najwyżej {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, równomierność {}, UGR co najwyżej {}
 {} lx, uniformity {}, UGR {}	{} lx, równomierność {}, UGR {}
+{} makes no device: it is an accessory, or its product group says nothing about its function	{} nie tworzy urządzenia: to akcesorium albo jego grupa produktów nic nie mówi o jego funkcji
 {} min {} s	{} min {} s
 {} mm above the floor	{} mm nad podłogą
 {} mounting marks belong to items that no longer exist	Znaczniki montażu należące do elementów, które już nie istnieją: {}
