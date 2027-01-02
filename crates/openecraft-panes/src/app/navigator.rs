@@ -133,12 +133,12 @@ thread_local! {
 
 /// The view of the pages as the pane draws it.
 pub struct PageView {
-    def: openecraft_core::forms::ViewDef,
-    tree: openecraft_view::TreeNode,
+    pub(super) def: openecraft_core::forms::ViewDef,
+    pub(super) tree: openecraft_view::TreeNode,
     /// The index of the page of each row.
-    pages: Vec<usize>,
+    pub(super) pages: Vec<usize>,
     /// The first message of a format that failed.
-    error: Option<String>,
+    pub(super) error: Option<String>,
 }
 
 /// How the Pages pane lists the pages of a view.
@@ -184,6 +184,8 @@ pub struct PagesEnv<'a> {
     pub scroll: bool,
     /// The locks and the working sections the pages show.
     pub limits: remote_ui::PageLimits<'a>,
+    /// The project is only viewed here.
+    pub view_only: bool,
     /// The other open projects a page can be copied into.
     pub copy_targets: Vec<(u32, String)>,
     /// Pages were copied, to be pasted.
@@ -199,6 +201,10 @@ pub struct PagesOut {
     /// Where a dragged page or section is, to be shown with the painter of the list and dropped.
     pub probe: page_dnd::Probe,
     pub painter: egui::Painter,
+    /// The view of the list with other columns ([`pane_views::set_columns`]).
+    pub columns: Option<(openecraft_core::forms::ViewDef, Vec<openecraft_core::forms::ReportColumn>)>,
+    /// Why a cell of the list was not changed.
+    pub error: Option<String>,
 }
 
 /// The rows of the Pages pane.
@@ -249,22 +255,27 @@ pub fn pages_pane(session: &mut Session, plugins: &Plugins, def: openecraft_core
         } else {
             probe.below(None);
         }
-        PagesOut { action, probe, painter: ui.painter().clone() }
+        PagesOut { action, probe, painter: ui.painter().clone(), columns: None, error: None }
     });
     let out = out.inner;
     let rows = tree.shown.into_inner();
-    match out.action {
+    followed(marks, &out.action, session.page, env.stamp, &rows);
+    out
+}
+
+/// The marks after `action` in the page list, the page `current` shown, its rows in the order `rows`.
+pub(super) fn followed(marks: &mut PageMarks, action: &PageAction, current: usize, stamp: u64, rows: &[usize]) {
+    match *action {
         PageAction::Goto(_) => *marks = Default::default(),
-        PageAction::Mark(i, shift) => marks.click(i, session.page, env.stamp, &rows, !shift, shift),
+        PageAction::Mark(i, shift) => marks.click(i, current, stamp, rows, !shift, shift),
         // A page right-clicked outside the marked ones is the page the command acts on.
         PageAction::Run(i, _) | PageAction::Structure(i, _) if !marks.is_marked(i) => *marks = Default::default(),
         _ => {}
     }
-    out
 }
 
 /// The view `def` of the pages, the page open shown whatever the work area and the page filter.
-fn page_view(session: &mut Session, plugins: &Plugins, def: openecraft_core::forms::ViewDef, env: &PagesEnv<'_>) -> Result<PageView, String> {
+pub(super) fn page_view(session: &mut Session, plugins: &Plugins, def: openecraft_core::forms::ViewDef, env: &PagesEnv<'_>) -> Result<PageView, String> {
     let prj = &session.prj;
     let at: std::collections::HashMap<u64, usize> = prj.pages.iter().enumerate().map(|(i, p)| (p.id, i)).collect();
     let current = prj.pages.get(session.page).map(|p| openecraft_core::properties::Object::Page(p.id));
@@ -358,7 +369,6 @@ impl PageTree<'_> {
         if let Some((mark, color)) = remote_ui::page_lock_mark(&self.env.limits, pg.id) {
             text.append(&mark, 8.0, egui::TextFormat { color, ..style });
         }
-        let sectioned = !self.prj.sections.is_empty();
         self.shown.borrow_mut().push(i);
         let marked = i == self.page || self.marks.is_marked(i);
         let button = egui::Button::selectable(marked, (page_icon(pg.kind), text));
@@ -380,79 +390,85 @@ impl PageTree<'_> {
             let m = ui.input(|input| input.modifiers);
             action = if m.shift || m.command { PageAction::Mark(i, m.shift) } else { PageAction::Goto(i) };
         }
-        r.context_menu(|ui| {
-            if ui.button(tr("Page properties…")).clicked() {
-                action = PageAction::Properties(i);
-                ui.close();
-            }
-            if ui.button(tr("Open in a new page tab")).clicked() {
-                action = PageAction::Goto(i);
-                ui.close();
-            }
-            if ui.button(tr("Edit in table…")).clicked() {
-                action = PageAction::Table;
-                ui.close();
-            }
-            ui.separator();
-            use crate::commands::{def, Cmd};
-            let copies = openecraft_core::transfer::copies(pg.kind);
-            let commands = [
-                (Cmd::NewSchematicPage, true),
-                (Cmd::RenumberPages, true),
-                (Cmd::DuplicatePage, copies),
-                (Cmd::CopyPages, copies),
-                (Cmd::PastePages, self.env.can_paste),
-                (Cmd::PastePagesAdapted, self.env.can_paste),
-                (Cmd::DeletePage, self.prj.pages.len() > 1 && !pg.locked && !self.env.limits.keeps(pg.id)),
-            ];
-            for (cmd, enabled) in commands {
-                if ui.add_enabled(enabled, egui::Button::new(tr(def(cmd).title))).clicked() {
-                    action = PageAction::Run(i, cmd);
-                    ui.close();
-                }
-            }
-            // Pages of the panel layout and of buildings stay in their project.
-            let targets: &[_] = if copies { &self.env.copy_targets } else { &[] };
-            if !targets.is_empty() {
-                ui.menu_button(tr("Copy to project"), |ui| {
-                    for (n, label) in targets {
-                        if ui.button(label).clicked() {
-                            action = PageAction::CopyTo(i, *n);
-                            ui.close();
-                        }
-                    }
-                });
-            }
-            ui.add_enabled_ui(!pg.locked && self.env.limits.read_only(pg.id).is_none(), |ui| {
-                ui.menu_button(tr("Move to structure"), |ui| {
-                    if let Some(to) = page_move_ui::structure_menu(ui, self.prj) {
-                        action = PageAction::Structure(i, to);
-                    }
-                });
-            });
-            if sectioned {
-                ui.menu_button(tr("Move to section"), |ui| {
-                    let current = openecraft_core::sections::of_page(self.prj, i);
-                    for (id, title) in sections_ui::section_choices(self.prj) {
-                        if ui.add_enabled(id != current, egui::Button::new(title)).clicked() {
-                            action = PageAction::Section(sections_ui::SectionAction::MovePage(i, id));
-                            ui.close();
-                        }
-                    }
-                });
-            }
-            if self.env.limits.shared.is_some() {
-                ui.separator();
-                if let Some((t, release)) = remote_ui::page_lock_menu(self.env.limits.shared, ui, pg.id) {
-                    action = PageAction::Lock(t, release);
-                }
-            }
-        });
+        r.context_menu(|ui| action = std::mem::replace(&mut action, PageAction::None).or(page_menu(ui, self.prj, self.env, i)));
         if r.double_clicked() {
             action = PageAction::Properties(i);
         }
         action
     }
+}
+
+/// The menu of the page `i` in the page list; what was chosen.
+pub(super) fn page_menu(ui: &mut egui::Ui, prj: &Project, env: &PagesEnv<'_>, i: usize) -> PageAction {
+    let pg = &prj.pages[i];
+    let mut action = PageAction::None;
+    if ui.button(tr("Page properties…")).clicked() {
+        action = PageAction::Properties(i);
+        ui.close();
+    }
+    if ui.button(tr("Open in a new page tab")).clicked() {
+        action = PageAction::Goto(i);
+        ui.close();
+    }
+    if ui.button(tr("Edit in table…")).clicked() {
+        action = PageAction::Table;
+        ui.close();
+    }
+    ui.separator();
+    use crate::commands::{def, Cmd};
+    let copies = openecraft_core::transfer::copies(pg.kind);
+    let commands = [
+        (Cmd::NewSchematicPage, true),
+        (Cmd::RenumberPages, true),
+        (Cmd::DuplicatePage, copies),
+        (Cmd::CopyPages, copies),
+        (Cmd::PastePages, env.can_paste),
+        (Cmd::PastePagesAdapted, env.can_paste),
+        (Cmd::DeletePage, prj.pages.len() > 1 && !pg.locked && !env.limits.keeps(pg.id)),
+    ];
+    for (cmd, enabled) in commands {
+        if ui.add_enabled(enabled, egui::Button::new(tr(def(cmd).title))).clicked() {
+            action = PageAction::Run(i, cmd);
+            ui.close();
+        }
+    }
+    // Pages of the panel layout and of buildings stay in their project.
+    let targets: &[_] = if copies { &env.copy_targets } else { &[] };
+    if !targets.is_empty() {
+        ui.menu_button(tr("Copy to project"), |ui| {
+            for (n, label) in targets {
+                if ui.button(label).clicked() {
+                    action = PageAction::CopyTo(i, *n);
+                    ui.close();
+                }
+            }
+        });
+    }
+    ui.add_enabled_ui(!pg.locked && env.limits.read_only(pg.id).is_none(), |ui| {
+        ui.menu_button(tr("Move to structure"), |ui| {
+            if let Some(to) = page_move_ui::structure_menu(ui, prj) {
+                action = PageAction::Structure(i, to);
+            }
+        });
+    });
+    if !prj.sections.is_empty() {
+        ui.menu_button(tr("Move to section"), |ui| {
+            let current = openecraft_core::sections::of_page(prj, i);
+            for (id, title) in sections_ui::section_choices(prj) {
+                if ui.add_enabled(id != current, egui::Button::new(title)).clicked() {
+                    action = PageAction::Section(sections_ui::SectionAction::MovePage(i, id));
+                    ui.close();
+                }
+            }
+        });
+    }
+    if env.limits.shared.is_some() {
+        ui.separator();
+        if let Some((t, release)) = remote_ui::page_lock_menu(env.limits.shared, ui, pg.id) {
+            action = PageAction::Lock(t, release);
+        }
+    }
+    action
 }
 
 #[cfg(test)]

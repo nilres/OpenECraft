@@ -258,7 +258,7 @@ Eine Ebene gruppiert nach der Struktur (`LevelKey::Structure`, als JSON
 eines Objekts als Format, `sorts` geben die Reihenfolge, und jede der `inputs` ist ein Text,
 der die Objekte behält, bei denen eines ihrer Formate (`of`) ihn enthält. Das eingebaute
 Plugin `project_views` bringt `devices_by_structure` und `devices_by_type` mit, für die Seiten
-`pages` und `pages_by_structure` (Ebenen `section`, `page_tree` und `panel_layout`) sowie `connections` und `cables`.
+`pages` und `pages_by_structure` (Ebenen `section`, `page_tree` und `panel_layout`), die Tabelle `page_list` sowie `connections` und `cables`.
 Die Wurzel `wire_unit` listet die Nummerierungseinheiten der Verbindungen, aus der Analyse; eine
 Einheit ist das Objekt `wire:<id>` ihrer ersten Leitung, und ihre Formate lesen `wire.number`,
 `wire.points` und `wire.name`. Die Ansichten `messages` (Wurzel `issue`: die Meldungen der Prüfung nach der

@@ -50,6 +50,14 @@ pub fn shipped() -> Vec<ViewDef> {
         pages("pages", tr_const!("Pages by section"), LevelKey::Section),
         pages("pages_by_structure", tr_const!("Pages by structure"), LevelKey::PageTree),
         ViewDef {
+            name: "page_list".into(),
+            title: tr_const!("Page list").into(),
+            root: ReportRoot::Page,
+            // Without headers: the list shows the names of the properties.
+            columns: ["page.designation", "page.name", "page.description", "page.type"].map(|f| ReportColumn { format: f.into(), ..Default::default() }).to_vec(),
+            ..Default::default()
+        },
+        ViewDef {
             name: "connections".into(),
             title: tr_const!("Connections").into(),
             root: ReportRoot::WireUnit,
