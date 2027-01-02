@@ -124,6 +124,20 @@ câbles et schéma de câbles, câbles dans la nomenclature selon leur longueur,
 vérifications des câbles inconnus, des conducteurs utilisés deux fois ou absents du
 câble.
 
+*Longueur supplémentaire des câbles de terrain* dans les propriétés d'un appareil s'ajoute à chaque câble de terrain qui se termine à
+cet appareil, une fois par extrémité, p. ex. pour le trajet dans une machine du dernier nœud au moteur. Elle vient en plus de la réserve et de la
+longueur dans l'armoire que les règles du *Câblage de terrain* donnent à chaque câble ; la longueur de coupe est arrondie ensuite.
+`field_plan` montre les deux extrémités sous `extra_m`. Une longueur négative est signalée et n'est pas ajoutée. Les câbles posés en 3D
+dans une armoire ne la lisent pas.
+
+**Réaffecter les conducteurs** dans le menu contextuel d'un câble du navigateur des câbles place ses
+liaisons sur des conducteurs qui conviennent : un conducteur de protection sur un conducteur de
+protection, un blindage sur un blindage, et une liaison dont le fil ou le potentiel indique une
+section, ou dont le fil indique une couleur, seulement sur un conducteur qui l'indique aussi. Un
+conducteur sans section ne répond pas à une liaison qui en demande une. Les liaisons qui conviennent
+restent ; *Réaffecter tous les conducteurs* les reprend dans l'ordre du dessin. Ce à quoi rien ne
+convient reste où il est et est nommé. Les conducteurs de réserve restent libres.
+
 ## Définitions de liaison et de câble
 
 Les textes des conducteurs de câble se tiennent automatiquement à l'écart de la ligne de
@@ -367,6 +381,13 @@ donnée), `add_corner` (bras d'après les fils présents, par exemple `down left
 les points de connexion en face, `update_connection_symbol`,
 `list_connection_symbols` (type, cheminement, liens et les fils de chacun).
 `autoconnect` prend aussi les identifiants de symboles de liaison.
+
+## Couper une section
+
+*Accueil › Couper la section* coupe la sélection en gardant ses liaisons : chaque fil qui quitte la section se termine à un
+point d'interruption portant le prochain numéro libre, et la section emporte un point du même numéro sur un fil court. Collée sur
+une autre page, elle est reliée comme avant, et chaque point renvoie à sa contrepartie. La commande `move_circuit_section` fait les deux en
+une étape, avec un `prefix` pour les numéros.
 
 ## Source et cible
 

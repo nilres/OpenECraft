@@ -146,7 +146,7 @@ fn symbol_ids(prj: &Project, page: usize, rows: &[(usize, u64)]) -> Result<Vec<u
 /// The full name of the page at the row `page`, as the commands take it: it must name that page and no other.
 fn page_name(prj: &Project, page: usize) -> Result<String, String> {
     let pg = prj.pages.get(page).ok_or_else(|| EngineError::Missing(0).to_string())?;
-    let full = structure::page_full_name(pg);
+    let full = prj.page_full_name(pg);
     if structure::find_page(prj, &full) != Ok(Some(page)) {
         return Err(tr_fmt!("Page name {} is used more than once: cross references are ambiguous", full));
     }
