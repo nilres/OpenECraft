@@ -449,3 +449,56 @@ fn a_merge_on_released_pages_asks_for_the_next_revision_first() {
     app.session.undo();
     assert_eq!(&*app.session.prj, &before);
 }
+
+#[test]
+fn a_symbol_taken_off_the_page_is_placed_again_from_the_unplaced_pane() {
+    let (ctx, mut app) = opened_demo();
+    let cmd = crate::commands::Cmd::UnplaceFunction;
+    let coil = |app: &App| app.session.prj.pages.iter().enumerate().find_map(|(i, p)| p.symbols.iter().find(|s| s.tag == "-K1" && s.sym == "coil").map(|s| (i, s.clone())));
+    let (page, was) = coil(&app).unwrap();
+    app.goto_page(page, 0);
+    app.editor.selection.clear();
+    assert!(!app.cmd_enabled(cmd), "nothing is selected");
+    app.editor.selection = [was.id].into();
+    assert!(app.cmd_enabled(cmd));
+    app.run(&ctx, cmd);
+    assert!(coil(&app).is_none() && app.session.prj.unplaced_functions().any(|s| s.id == was.id));
+    let item = openecraft_core::unplaced::stored(&app.session.prj).remove(0);
+    app.editor.place_item(openecraft_panes::app::unplaced_pane::payload(&item));
+    assert!(matches!(app.editor.tool, Tool::Place(_)));
+    app.place_stored(&ctx, crate::editor::PlaceFunction { function: item.id, page, symbol: item.symbol.to_string(), at: was.pos, rot: was.rot, mirror: was.mirror });
+    assert_eq!(coil(&app).unwrap().1, was, "the same function at its place");
+    app.undo(2);
+    assert_eq!(coil(&app).unwrap().1, was);
+    assert_eq!(app.session.prj.unplaced_functions().count(), 0);
+}
+
+/// F04.7: a selection leaves the page in one step; what cannot be kept unplaced stays selected and is named.
+#[test]
+fn the_functions_of_a_selection_leave_the_page_in_one_step() {
+    let (ctx, mut app) = opened_demo();
+    let mut k = openecraft_core::testkit::Kit::new();
+    let (a, b) = (k.sym("coil", 60.0, 60.0, "-K1", ""), k.sym("coil", 100.0, 60.0, "-K2", ""));
+    let t = k.sym("term", 140.0, 60.0, "-X1", "1");
+    app.replace_project(k.prj, None);
+    let cmd = crate::commands::Cmd::UnplaceFunction;
+    app.editor.selection = [t].into();
+    assert!(!app.cmd_enabled(cmd), "a terminal stays with its strip");
+    app.editor.selection = [a, b, t].into();
+    assert!(app.cmd_enabled(cmd));
+    let (before, rev) = (Project::clone(&app.session.prj), app.session.history.rev);
+    app.run(&ctx, cmd);
+    assert_eq!(app.session.prj.unplaced_functions().map(|s| s.id).collect::<std::collections::BTreeSet<_>>(), [a, b].into());
+    assert_eq!((app.editor.selection.clone(), app.session.history.rev), ([t].into(), rev + 1));
+    assert!(app.messages.last().unwrap().detail.contains("-X1"), "the reason the terminal stays");
+    app.session.undo();
+    assert_eq!(&*app.session.prj, &before);
+    // On a released page nothing leaves.
+    openecraft_core::revision::create(&mut app.session.prj.test_edit(), "A", "2026-10-01", "T. Tester", "First release", true);
+    app.session.commit(true);
+    app.editor.selection = [a, b].into();
+    let (before, rev) = (Project::clone(&app.session.prj), app.session.history.rev);
+    app.run(&ctx, cmd);
+    assert_eq!((&*app.session.prj, app.session.history.rev), (&before, rev));
+    assert!(before.pages.iter().any(|p| !p.is_editable()), "the page is released");
+}

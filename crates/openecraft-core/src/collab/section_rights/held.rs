@@ -8,7 +8,6 @@ use super::{judged, Held, Judge, Limit, ReadOnly, Scope};
 use crate::error_kind::{coded, ErrorKind};
 use crate::model::Project;
 use crate::properties::keep_device_symbols;
-use crate::structure::page_full_name;
 use crate::working_sections::{all, find, members, Members};
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::BTreeSet;
@@ -75,7 +74,7 @@ pub fn release(subprojects: &mut Subprojects, branch: &str) {
 }
 
 fn name_of(prj: &Project, id: u64) -> String {
-    let page = prj.pages.iter().find(|p| p.id == id).map(page_full_name);
+    let page = prj.pages.iter().find(|p| p.id == id).map(|p| prj.page_full_name(p));
     page.or_else(|| prj.names.tag_of(id).map(String::from)).or_else(|| prj.cables.iter().find(|c| c.id == id).map(|c| c.tag.clone())).unwrap_or_else(|| id.to_string())
 }
 

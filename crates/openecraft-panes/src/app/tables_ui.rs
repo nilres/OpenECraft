@@ -7,12 +7,14 @@ use openecraft_ui::row_menu;
 use openecraft_ui::table::{wrapped_cell_height, Column, Table};
 use openecraft_i18n::{tr, tr_fmt};
 use super::edit_copy;
+use super::property_editors_ui::{self, EditorState, Field};
 use super::remote_ui::{kept, Answers};
 use crate::session::Session;
 use openecraft_api::Plugins;
 use openecraft_core::collab::ReadOnly;
 use openecraft_core::model::Project;
 use openecraft_core::netlist::Netlist;
+use openecraft_core::properties::{self, PropDef};
 use openecraft_core::tables::{self, Imported, TableKind};
 use egui::RichText;
 use std::collections::{HashMap, HashSet};
@@ -31,11 +33,13 @@ pub struct TablesUi {
     pub units: tables::ViewUnits,
     /// What working sections keep of the rows drawn.
     pub answers: Answers,
+    /// The editor of a plugin opened at a cell.
+    pub editor: EditorState,
 }
 
 impl Default for TablesUi {
     fn default() -> Self {
-        TablesUi { open: false, kind: TableKind::Devices, filter: String::new(), buffer: HashMap::new(), column: 0, find: String::new(), replace: String::new(), units: tables::ViewUnits::new(), answers: Answers::default() }
+        TablesUi { open: false, kind: TableKind::Devices, filter: String::new(), buffer: HashMap::new(), column: 0, find: String::new(), replace: String::new(), units: tables::ViewUnits::new(), answers: Answers::default(), editor: EditorState::default() }
     }
 }
 
@@ -126,14 +130,29 @@ fn row_start(ui: &mut egui::Ui, r: &tables::Row, kept: Option<&str>, actions: &m
     });
 }
 
+/// The property of each column of the table that can be changed and that plugins have editors for, with their number.
+fn edited_by_plugins<'a>(prj: &'a Project, plugins: &Plugins, kind: TableKind, prop_columns: &[tables::PropColumn], editable: &[usize]) -> Vec<Option<(&'a PropDef, usize)>> {
+    let of = |c: usize| {
+        let def = tables::column_property(prj, kind, prop_columns, c).filter(|_| editable.contains(&c))?;
+        let n = plugins.property_editors().filter(|e| e.edits(def)).count();
+        (n > 0).then_some((def, n))
+    };
+    (0..kind.columns().len() + prop_columns.len()).map(of).collect()
+}
+
+/// A value as `set_properties` takes it, as it is typed into a cell: a bare number there is one of the unit of its column.
+fn as_typed(def: &PropDef, value: &str) -> String {
+    def.entry_text(value, def.unit_group().map_or("", |g| g.base().symbol))
+}
+
 fn cell_id(kind: TableKind, row: &str, column: usize) -> egui::Id {
     egui::Id::unique(("edit_table_cell", kind.key(), row, column))
 }
 
 /// `sections`: what working sections keep off the project; their cells are shown read only and left out of a change of
-/// many rows.
+/// many rows. `plugins`: their property editors are offered in the cells.
 #[allow(clippy::too_many_lines)]
-pub fn tables_pane(session: &mut Session, st: &mut TablesUi, sections: &[Arc<ReadOnly>], ui: &mut egui::Ui) -> TablesOut {
+pub fn tables_pane(session: &mut Session, plugins: &Plugins, st: &mut TablesUi, sections: &[Arc<ReadOnly>], ui: &mut egui::Ui) -> TablesOut {
     let kind = st.kind;
     let all = {
         let values = session.values();
@@ -149,6 +168,7 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, sections: &[Arc<Rea
     if !editable.contains(&st.column) {
         st.column = editable[0];
     }
+    let offered = edited_by_plugins(&session.prj, plugins, kind, &prop_columns, &editable);
     let mut actions: Vec<Action> = Vec::new();
     let mut fill = None;
     let mut answers = std::mem::take(&mut st.answers);
@@ -233,13 +253,14 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, sections: &[Arc<Rea
                     let font = egui::TextStyle::Body.resolve(ui.style());
                     let pad_x = (ui.spacing().button_padding.x * 2.0 + 4.0).max(8.0);
                     let pad_y = (ui.spacing().button_padding.y * 2.0 + 4.0).max(6.0);
+                    let button = ui.spacing().interact_size.y + ui.spacing().item_spacing.x;
                     rows.iter().map(|data| {
                         data.cells.iter().enumerate().fold(base_height, |max_h, (column, cell)| {
                             let Some(&width) = widths.get(column + 1) else { return max_h };
                             let editable_cell = column_editable(column) && !data.locked;
                             let draft = if editable_cell && !wrap_drafts.is_empty() { wrap_drafts.get(&(data.key.clone(), column)).map(|s| s.replace("\\n", "\n")) } else { None };
                             let text = draft.as_deref().unwrap_or(cell.as_str());
-                            let wrap_width = if editable_cell { (width - pad_x).max(16.0) } else { width.max(16.0) };
+                            let wrap_width = if editable_cell { (width - pad_x - offered[column].map_or(0.0, |(_, n)| n as f32 * button)).max(16.0) } else { width.max(16.0) };
                             let measured = wrapped_cell_height(ui, text, &font, wrap_width) + if editable_cell { pad_y } else { 0.0 };
                             max_h.max(measured)
                         })
@@ -277,14 +298,28 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, sections: &[Arc<Rea
                             let id = (data.key.clone(), column);
                             visible_cells.insert(id.clone());
                             let raw = st.buffer.get(&id).cloned().unwrap_or_else(|| cell.replace('\n', "\\n"));
-                            let (mut text, response) = if wrap {
-                                let mut shown = raw.replace("\\n", "\n");
-                                let response = ui.add(egui::TextEdit::multiline(&mut shown).id(cell_id(kind, &data.key, column)).desired_rows(1).desired_width(ui.available_width()));
-                                (shown.replace('\n', "\\n"), response)
-                            } else {
-                                let mut shown = raw;
-                                let response = ui.add(egui::TextEdit::singleline(&mut shown).id(cell_id(kind, &data.key, column)).desired_width(ui.available_width()));
-                                (shown, response)
+                            let field = |ui: &mut egui::Ui| {
+                                if wrap {
+                                    let mut shown = raw.replace("\\n", "\n");
+                                    let response = ui.add(egui::TextEdit::multiline(&mut shown).id(cell_id(kind, &data.key, column)).desired_rows(1).desired_width(ui.available_width()));
+                                    (shown.replace('\n', "\\n"), response)
+                                } else {
+                                    let mut shown = raw;
+                                    let response = ui.add(egui::TextEdit::singleline(&mut shown).id(cell_id(kind, &data.key, column)).desired_width(ui.available_width()));
+                                    (shown, response)
+                                }
+                            };
+                            let edited = offered[column].and_then(|(def, _)| Some((def, tables::cell_object(&session.prj, kind, data, column)?)));
+                            let mut given = None;
+                            let (mut text, response) = match edited {
+                                // By the row, so that a list does not stay open at a row that took the place of its own.
+                                Some((def, object)) => ui.push_id(&id, |ui| ui.with_layout(egui::Layout::right_to_left(egui::Align::Min), |ui| {
+                                    let own = if column < columns.len() { cell.clone() } else { properties::stored(&session.prj, &object, &def.key).unwrap_or_default().into_owned() };
+                                    let asked = Field { plugins, prj: &session.prj, objects: std::slice::from_ref(&object), key: &def.key, def, value: &own };
+                                    given = property_editors_ui::buttons(ui, &mut st.editor, &asked).map(|value| as_typed(def, &value));
+                                    field(ui)
+                                }).inner).inner,
+                                None => field(ui),
                             };
                             if response.changed() {
                                 st.buffer.insert(id.clone(), std::mem::take(&mut text));
@@ -293,6 +328,10 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, sections: &[Arc<Rea
                                 if let Some(text) = st.buffer.remove(&id).filter(|text| text != &cell.replace('\n', "\\n")) {
                                     steps.push(Step::Set(data.key.clone(), column, text));
                                 }
+                            }
+                            if let Some(value) = given {
+                                st.buffer.remove(&id);
+                                steps.push(Step::Set(data.key.clone(), column, value));
                             }
                         });
                     }
