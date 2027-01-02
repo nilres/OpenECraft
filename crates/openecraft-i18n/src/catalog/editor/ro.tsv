@@ -1144,6 +1144,10 @@ Export library…	Export bibliotecă…
 Export macros (JSON)…	Export macro-uri (JSON)…
 Export marking (CSV)…	Export marcare (CSV)…
 Export marking (Excel)…	Export marcare (Excel)…
+Export profile	Profil de export
+Export profile {} deleted	Profilul de export {} a fost șters
+Export profile {} saved	Profilul de export {} a fost salvat
+Export profile {} saved, without the password	Profilul de export {} a fost salvat, fără parolă
 Export settings…	Export setări…
 Export symbol table (CSV)…	Export tabel de simboluri (CSV)…
 Export the messages as CSV	Export mesaje ca CSV
@@ -1560,6 +1564,7 @@ Keep the values	Păstrează valorile
 Keep this route when recalculating, as long as it is still possible	Păstrarea acestui traseu la recalculare, atât timp cât este încă posibil
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Păstrează pagina pe loc: referințele încrucișate și salturile din navigatoare își deschid ținta într-o a doua pagină
 Keeps the rows that do not match the filter	Păstrează rândurile care nu corespund filtrului
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Păstrează setările sub acest nume, în locul celor pe care le are profilul cu acest nume; o parolă nu este păstrată niciodată
 Kept changes	Modificări păstrate
 Kept in the settings file of the user and used by every project.	Păstrat în fișierul de setări al utilizatorului și folosit de fiecare proiect.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Păstrate în fișierul de setări al utilizatorului. Un proiect își poate stabili propriul număr de pași de anulare; numele și proiectele recente sunt setări ale acestui calculator.
@@ -3333,6 +3338,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Carcasa stă cu partea stângă lipită de partea dreaptă a celei alese; conductoarele trec între ele prin treceri de cabluri
 The enclosures bayed with this one beside it, as they stand in the line-up	Carcasele alăturate acesteia lângă ea, așa cum stau în rând
 The endpoint cannot start: {}	Punctul final nu poate porni: {}
+The export profile {} belongs to another export: choose another name	Profilul de export {} aparține altui export: alegeți alt nume
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Fața dulapului cu care tabla este paralelă: poziția și distanța ei se măsoară pe această față și de la ea
 The file could not be imported as parts.	Fișierul nu a putut fi importat ca articole.
 The file has settings this version does not know, they are left out: {}	Fișierul are setări pe care această versiune nu le cunoaște; sunt omise: {}
@@ -3518,6 +3524,7 @@ The service answered with an error: {}	Serviciul a răspuns cu o eroare: {}
 The service cannot be reached: {}	Serviciul nu poate fi accesat: {}
 The service is busy or the limit of the account is reached ({}): {}	Serviciul este ocupat sau limita contului a fost atinsă ({}): {}
 The service refused the key ({}): {}	Serviciul a refuzat cheia ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Setările acestei ferestre, păstrate în proiect sub un nume; Fișier › Export și linia de comandă rulează exportul cu ele
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Ponderea luminii naturale pe care o lasă murdăria de pe sticla ferestrelor: 0,9 pentru ferestre care sunt curățate, 1 pentru sticlă curată
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Ponderea țesăturii alcătuită din deschideri: acolo lumina trece drept înainte, și soarele odată cu ea
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Ponderea orelor de utilizare în care lumina naturală singură atinge iluminarea necesară, în medie pe planul util

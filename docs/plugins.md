@@ -132,6 +132,8 @@ profiles are library items (`import_scheme`, `export_profile`; `library/general/
 sync takes them from the company's master library (`set_library_master`, `sync_library`), and on
 the command line `import_into` and `export` also find one of the master library that the project lacks (the project's of the same name, its own or one of its standards, wins). A standard of the project can hold them too. A folder of an older layout keeps them in its index until
 the next save.
+An empty `style` or `since` of the profile counts (the built-in style, the last released revision), an empty `page` means
+all pages also in the editor, which otherwise gives the page open; other options without a value are dropped.
 
 The drawing exports PDF, SVG, HTML, DXF and DWG take a revision marking of their own:
 `style` (a revision style of the project by its name; empty: the built-in one) and `since`
@@ -1016,7 +1018,9 @@ over are in none). `list_cable_cores` and `list_connections` give it as `pair`, 
 `unused_cores` lists the cores of a cable that carry no connection. `select_line` picks
 the part of a cable from a preselection list (`parts`, in order; without it the cable parts
 with at least the cross-section of the cable, the nearest one and then the fewest cores first): the first with enough cores for the cores in use and `spares`; a
-core whose designation the part lacks takes a free one. `generate_lines` makes a cable with the
+core whose designation the part lacks takes a free one. `reassign_cores` puts the connections of a cable on cores
+of their kind, colour and cross-section (`all`, `dry_run`) and names in `not_fitting` those no core fits.
+`generate_lines` makes a cable with the
 next free tag and one core per connection for each pair of devices whose connections have no
 cable (the `connections` given, else those between devices of different locations that are in no harness), with
 `dry_run`. The check `core_count_mismatch` reports a cable whose number of cores differs from

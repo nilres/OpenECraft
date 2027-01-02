@@ -141,6 +141,8 @@ et les profils d'exportation sont des éléments de bibliothèque (`import_schem
 bibliothèque maître de l'entreprise (`set_library_master`, `sync_library`), et en ligne de commande
 `import_into` et `export` trouvent aussi celui de la bibliothèque maître qui manque au projet (celui du projet du même nom, le sien ou celui d'une de ses normes, l'emporte). Une norme du projet peut aussi les contenir. Un dossier d'une disposition plus ancienne les garde dans son index jusqu'au
 prochain enregistrement.
+Un `style` ou un `since` vide du profil compte (le style intégré, la dernière révision validée), une `page` vide signifie
+toutes les pages, même dans l'éditeur, qui donne sinon la page ouverte ; les autres options sans valeur sont omises.
 
 Les exports de dessins PDF, SVG, HTML, DXF et DWG prennent leur propre marquage de révision :
 `style` (un style de révision du projet par son nom ; vide : le style intégré) et `since` (la
@@ -1067,7 +1069,9 @@ conducteurs de protection et ceux qui restent ne sont dans aucune). `list_cable_
 sans elle les articles de câble ayant au moins la section du câble, la plus proche puis le moins
 de conducteurs d'abord) : le premier ayant assez
 de conducteurs pour les conducteurs utilisés et `spares` ; un conducteur dont l'article n'a pas
-la désignation en prend une libre. `generate_lines` crée, pour chaque paire d'appareils dont les
+la désignation en prend une libre. `reassign_cores` place les liaisons d'un câble sur des conducteurs de leur type,
+couleur et section (`all`, `dry_run`) et nomme dans `not_fitting` celles auxquelles aucun ne convient.
+`generate_lines` crée, pour chaque paire d'appareils dont les
 liaisons n'ont pas de câble, un câble avec le prochain repère libre et un conducteur par liaison
 (les `connections` données, sinon celles entre appareils d'emplacements différents qui ne sont dans aucun faisceau), avec
 `dry_run`. La vérification `core_count_mismatch` signale un câble dont le nombre de conducteurs

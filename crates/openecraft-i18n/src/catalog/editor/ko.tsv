@@ -1113,6 +1113,10 @@ Export library…	라이브러리 내보내기…
 Export macros (JSON)…	매크로 내보내기(JSON)…
 Export marking (CSV)…	마킹 내보내기(CSV)…
 Export marking (Excel)…	마킹 내보내기(Excel)…
+Export profile	내보내기 프로필
+Export profile {} deleted	내보내기 프로필 {}을(를) 삭제했습니다
+Export profile {} saved	내보내기 프로필 {}을(를) 저장했습니다
+Export profile {} saved, without the password	내보내기 프로필 {}을(를) 암호 없이 저장했습니다
 Export settings…	설정 내보내기…
 Export symbol table (CSV)…	심볼 테이블 내보내기(CSV)…
 Export the messages as CSV	메시지를 CSV로 내보내기
@@ -1519,6 +1523,7 @@ Keep the values	값 유지
 Keep this route when recalculating, as long as it is still possible	다시 계산할 때 가능한 한 이 경로를 유지
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	페이지를 그대로 유지합니다: 상호 참조와 탐색기에서의 이동은 대상을 두 번째 페이지에서 엽니다
 Keeps the rows that do not match the filter	필터와 일치하지 않는 행을 표시합니다
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	이 이름으로 설정을 저장하고 같은 이름의 프로필 설정을 대체합니다. 암호는 저장되지 않습니다
 Kept changes	보관된 변경 내용
 Kept in the settings file of the user and used by every project.	사용자의 설정 파일에 저장되며 모든 프로젝트에서 사용됩니다.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	사용자의 설정 파일에 저장됩니다. 프로젝트는 자체 실행 취소 단계 수를 설정할 수 있습니다. 이름과 최근 프로젝트는 이 컴퓨터의 설정입니다.
@@ -3231,6 +3236,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	외함의 왼쪽 측면이 선택한 외함의 오른쪽 측면에 붙어 있으며, 전선은 케이블 통로를 통해 그 사이를 지나갑니다
 The enclosures bayed with this one beside it, as they stand in the line-up	이 외함에 연결된 외함을 열에 서 있는 그대로 옆에 표시
 The endpoint cannot start: {}	엔드포인트를 시작할 수 없습니다: {}
+The export profile {} belongs to another export: choose another name	내보내기 프로필 {}은(는) 다른 내보내기에 속합니다. 다른 이름을 선택하세요
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	판이 평행한 외함의 면: 위치와 거리는 그 면 위에서, 그 면으로부터 측정합니다
 The file could not be imported as parts.	파일을 부품으로 가져올 수 없습니다.
 The file has settings this version does not know, they are left out: {}	파일에 이 버전이 알지 못하는 설정이 있어 제외합니다: {}
@@ -3407,6 +3413,7 @@ The service answered with an error: {}	서비스가 오류로 응답했습니다
 The service cannot be reached: {}	서비스에 연결할 수 없습니다: {}
 The service is busy or the limit of the account is reached ({}): {}	서비스가 사용 중이거나 계정 한도에 도달했습니다({}): {}
 The service refused the key ({}): {}	서비스가 키를 거부했습니다({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	이 창의 설정을 이름을 붙여 프로젝트에 저장한 것; 파일 › 내보내기와 명령줄은 이 설정으로 내보내기를 실행합니다
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	창문 유리에 오염이 남기는 주광의 비율: 청소하는 창문은 0.9, 깨끗한 유리는 1
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	개구부인 직물의 비율: 그곳으로 빛이 그대로 통과하며 햇빛도 함께 통과합니다
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	주광만으로 필요 조도에 도달하는 사용 시간의 비율, 작업면 평균

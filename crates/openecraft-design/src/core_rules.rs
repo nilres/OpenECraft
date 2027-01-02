@@ -1,0 +1,234 @@
+//! Assigning the connections of a cable to its cores by rule (roadmap F09.4): a protective
+//! conductor on a protective core, a shield on a shield, and a core that states the colour and
+//! cross-section a connection asks for.
+
+use crate::cabledef::is_protective_core;
+use crate::model::connection::ConnectionKey;
+use crate::model::*;
+use crate::netlist::{Connection, PinRef};
+use crate::potentials::{is_protective, normalize_color, Palette};
+use crate::production::cross_section_mm2;
+use std::collections::{BTreeMap, HashMap, HashSet};
+
+/// What a connection is, and so which cores it may be on: never on one of another kind.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Kind {
+    Conductor,
+    Protective,
+    Shield,
+}
+
+/// Why a connection is on no core that fits.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Misfit {
+    /// The cable has no core of its kind.
+    Kind,
+    /// No core of its kind states the colour it asks for.
+    Color,
+    /// No core of its kind states a cross-section that suffices.
+    CrossSection,
+    /// The cores that fit carry other connections.
+    NoneFree,
+}
+
+/// A connection of the cable and its core before and after.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Place {
+    pub key: ConnectionKey,
+    pub was: Option<String>,
+    /// The core it gets; where nothing fits, the one it stays on.
+    pub core: Option<String>,
+    pub misfit: Option<Misfit>,
+}
+
+impl Place {
+    pub fn moves(&self) -> bool {
+        self.was != self.core
+    }
+}
+
+/// The connection is a protective conductor: by its potential, a point named PE or the colour set on
+/// its wires. The colour it has from the core it is on says nothing: the core can be the wrong one.
+fn protective(prj: &Project, c: &Connection) -> bool {
+    let named = |at: PinRef| prj.pages[at.page].symbols[at.sym].pins.get(at.pin).is_some_and(|l| l == "PE");
+    let wire = |&(pi, id): &(usize, u64)| prj.pages.get(pi)?.wires.iter().find(|w| w.id == id);
+    let colored = if c.cable.is_empty() { is_protective_core(&c.color) } else { c.wires.iter().filter_map(wire).any(|w| is_protective_core(&w.color)) };
+    [&c.potential, &c.net].iter().any(|n| is_protective(prj, n)) || colored || named(c.a) || named(c.b)
+}
+
+fn is_shield(name: &str) -> bool {
+    matches!(normalize_color(name).as_str(), "SH" | "SHIELD" | "SCREEN")
+}
+
+/// The kind of a core designation.
+pub fn core_kind(name: &str) -> Kind {
+    if is_protective_core(name) {
+        Kind::Protective
+    } else if is_shield(name) {
+        Kind::Shield
+    } else {
+        Kind::Conductor
+    }
+}
+
+/// What a connection asks of its core: only what its wires or its potential state, not what it
+/// has from the core it is on.
+struct Asks {
+    kind: Kind,
+    color: String,
+    cross_section: Option<f32>,
+}
+
+struct Core {
+    name: String,
+    kind: Kind,
+    color: String,
+    cross_section: Option<f32>,
+}
+
+fn asks(prj: &Project, c: &Connection) -> Asks {
+    let wires: Vec<&Wire> = c.wires.iter().filter_map(|&(pi, id)| prj.pages.get(pi)?.wires.iter().find(|w| w.id == id)).collect();
+    let set = |of: fn(&Wire) -> &String| wires.iter().map(|w| of(w).as_str()).find(|t| !t.is_empty());
+    let potential = [&c.potential, &c.net].into_iter().find_map(|n| prj.potential(n));
+    let label = |at: PinRef| prj.pages[at.page].symbols[at.sym].pins.get(at.pin).is_some_and(|l| is_shield(l));
+    let kind = if protective(prj, c) {
+        Kind::Protective
+    } else if is_shield(&c.potential) || is_shield(&c.net) || label(c.a) || label(c.b) {
+        Kind::Shield
+    } else {
+        Kind::Conductor
+    };
+    Asks {
+        kind,
+        // The colour of a potential is that of its single wires, not of a cable core.
+        color: set(|w| &w.color).map(normalize_color).unwrap_or_default(),
+        cross_section: set(|w| &w.cross_section).or(potential.map(|p| p.cross_section.as_str())).and_then(cross_section_mm2),
+    }
+}
+
+fn cores(prj: &Project, c: &Cable) -> Vec<Core> {
+    let palette = Palette::of(prj);
+    c.core_list().into_iter().map(|name| {
+        let row = c.core_row(&name);
+        let own = |v: Option<&String>| v.filter(|t| !t.is_empty()).cloned();
+        Core {
+            kind: core_kind(&name),
+            color: own(row.map(|r| &r.color)).or_else(|| palette.knows(&name).then(|| name.clone())).map(|t| normalize_color(&t)).unwrap_or_default(),
+            cross_section: cross_section_mm2(&own(row.map(|r| &r.cross_section)).unwrap_or_else(|| c.cross_section.clone())),
+            name,
+        }
+    }).collect()
+}
+
+/// The core states all the connection asks for. What the connection leaves open any core gives;
+/// what the core leaves open is no answer to a connection that asks for it.
+fn misfit(a: &Asks, c: &Core) -> Option<Misfit> {
+    if a.kind != c.kind {
+        return Some(Misfit::Kind);
+    }
+    if !a.color.is_empty() && a.color != c.color {
+        return Some(Misfit::Color);
+    }
+    // A hair of tolerance for values that differ only in their last digit.
+    if a.cross_section.is_some_and(|need| c.cross_section.is_none_or(|own| own < need - 1e-4)) {
+        return Some(Misfit::CrossSection);
+    }
+    None
+}
+
+/// Where the connections of the cable `tag` go, in the order of the drawing; `keep`: one on a core
+/// that fits stays there. One that fits nowhere stays on its core and is named. `conns`: the
+/// connections of the project.
+pub fn plan(prj: &Project, conns: &[Connection], tag: &str, keep: bool) -> Vec<Place> {
+    let Some(cable) = prj.cable(tag) else { return Vec::new() };
+    let cores = cores(prj, cable);
+    let at = |name: &str| cores.iter().position(|c| c.name == name);
+    let mut seen = HashSet::new();
+    let mut on: Vec<&Connection> = conns.iter().filter(|c| c.cable == tag && c.joint.is_empty() && seen.insert(c.key)).collect();
+    on.sort_by_key(|c| {
+        let p = c.a.world(prj).unwrap_or_default();
+        (c.a.page, (p.x * 10.0) as i64, (p.y * 10.0) as i64)
+    });
+    let was: Vec<Option<usize>> = on.iter().map(|c| at(&c.core)).collect();
+    // Reserved cores, those of rows whose connection is not drawn now, and cores a wire names by
+    // itself (parallel cores) are left alone.
+    let rows: HashMap<ConnectionKey, &str> = cable.core_rows.iter().filter_map(|r| Some((r.connection?, r.name.as_str()))).collect();
+    let fixed: Vec<bool> = on.iter().map(|c| !c.core.is_empty() && !rows.contains_key(&c.key)).collect();
+    let mut closed: HashSet<usize> = cable.core_rows.iter().filter(|r| r.spare || r.connection.is_some_and(|k| !seen.contains(&k))).filter_map(|r| at(&r.name)).collect();
+    closed.extend((0..on.len()).filter(|&i| fixed[i]).filter_map(|i| was[i]));
+    let asks: Vec<Asks> = on.iter().map(|c| asks(prj, c)).collect();
+    let fits = |i: usize, k: usize| misfit(&asks[i], &cores[k]).is_none();
+    let mut stays: Vec<bool> = fixed.clone();
+    let taken = loop {
+        // The connection on each core. One that has to give way moves on to another core that fits.
+        let mut taken: BTreeMap<usize, usize> = BTreeMap::new();
+        if keep {
+            for i in (0..on.len()).filter(|&i| !stays[i]) {
+                if let Some(k) = was[i].filter(|&k| !closed.contains(&k) && fits(i, k)) {
+                    taken.entry(k).or_insert(i);
+                }
+            }
+        }
+        for i in (0..on.len()).filter(|&i| !stays[i]) {
+            if !taken.values().any(|&t| t == i) {
+                settle(i, cores.len(), &|i, k| !closed.contains(&k) && fits(i, k), &mut taken, &mut HashSet::new());
+            }
+        }
+        // One without a core that fits keeps the one it has, which no other gets then.
+        let left: Vec<usize> = (0..on.len()).filter(|&i| !stays[i] && was[i].is_some() && !taken.values().any(|&t| t == i)).collect();
+        if left.is_empty() {
+            break taken;
+        }
+        for i in left {
+            stays[i] = true;
+            closed.extend(was[i]);
+        }
+    };
+    let new: HashMap<usize, usize> = taken.into_iter().map(|(k, i)| (i, k)).collect();
+    on.iter().enumerate().map(|(i, c)| {
+        let core = new.get(&i).copied().or(was[i]);
+        let ok = core.is_some_and(|k| fits(i, k));
+        let why = || {
+            let all: Vec<Option<Misfit>> = cores.iter().map(|k| misfit(&asks[i], k)).collect();
+            // The nearest a core comes to it.
+            [None, Some(Misfit::CrossSection), Some(Misfit::Color)].into_iter().find(|m| all.contains(m)).map_or(Misfit::Kind, |m| m.unwrap_or(Misfit::NoneFree))
+        };
+        Place { key: c.key, was: was[i].map(|k| cores[k].name.clone()), core: core.map(|k| cores[k].name.clone()), misfit: (!ok).then(why) }
+    }).collect()
+}
+
+/// Puts connection `i` on the first core that fits, moving the one there on when it has another.
+fn settle(i: usize, cores: usize, fits: &dyn Fn(usize, usize) -> bool, taken: &mut BTreeMap<usize, usize>, seen: &mut HashSet<usize>) -> bool {
+    let free = (0..cores).find(|k| fits(i, *k) && !taken.contains_key(k));
+    if let Some(k) = free {
+        taken.insert(k, i);
+        return true;
+    }
+    for k in (0..cores).filter(|k| fits(i, *k)) {
+        if !seen.insert(k) {
+            continue;
+        }
+        let other = taken[&k];
+        if settle(other, cores, fits, taken, seen) {
+            taken.insert(k, i);
+            return true;
+        }
+    }
+    false
+}
+
+/// Moves the connections as [`plan`] says. Colour and cross-section stay with their cores.
+pub fn apply(prj: &mut Project, tag: &str, plan: &[Place]) {
+    let Some(index) = prj.cables.iter().position(|c| c.tag == tag) else { return };
+    let moving: Vec<&Place> = plan.iter().filter(|p| p.moves()).collect();
+    for r in &mut prj.cables[index].core_rows {
+        r.connection = r.connection.filter(|k| !moving.iter().any(|p| p.key == *k));
+    }
+    for p in moving {
+        let Some(core) = &p.core else { continue };
+        let id = if prj.cables[index].core_row(core).is_some() { 0 } else { prj.new_id() };
+        if let Some(r) = prj.cables[index].core_row_mut(core, || id) {
+            r.connection = Some(p.key);
+        }
+    }
+}
