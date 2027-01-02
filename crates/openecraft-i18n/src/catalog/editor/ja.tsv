@@ -1115,6 +1115,10 @@ Export library…	ライブラリのエクスポート…
 Export macros (JSON)…	マクロをエクスポート (JSON)…
 Export marking (CSV)…	マーキングをエクスポート (CSV)…
 Export marking (Excel)…	マーキングのエクスポート (Excel)…
+Export profile	エクスポートプロファイル
+Export profile {} deleted	エクスポートプロファイル {} を削除しました
+Export profile {} saved	エクスポートプロファイル {} を保存しました
+Export profile {} saved, without the password	エクスポートプロファイル {} をパスワードなしで保存しました
 Export settings…	設定のエクスポート…
 Export symbol table (CSV)…	シンボルテーブルをエクスポート (CSV)…
 Export the messages as CSV	メッセージを CSV としてエクスポート
@@ -1521,6 +1525,7 @@ Keep the values	値を保持
 Keep this route when recalculating, as long as it is still possible	再計算時も、可能な限りこのルートを維持します
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	ページをその場に保ちます：相互参照とナビゲーターからのジャンプは対象を2番目のページで開きます
 Keeps the rows that do not match the filter	フィルターに一致しない行を表示します
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	この名前で設定を保存し、同じ名前のプロファイルの設定を置き換えます。パスワードは保存されません
 Kept changes	保管された変更
 Kept in the settings file of the user and used by every project.	ユーザーの設定ファイルに保存され、すべてのプロジェクトで使用されます。
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	ユーザーの設定ファイルに保存されます。プロジェクトは独自の元に戻す手順の数を設定できます。名前と最近のプロジェクトはこのコンピューターの設定です。
@@ -3233,6 +3238,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	エンクロージャーの左側を選択したエンクロージャーの右側に接して設置します。電線はケーブル貫通口を通って両者の間を通ります
 The enclosures bayed with this one beside it, as they stand in the line-up	この盤に連結された盤を、列に並んでいるとおりに横に表示
 The endpoint cannot start: {}	エンドポイントを開始できません: {}
+The export profile {} belongs to another export: choose another name	エクスポートプロファイル {} は別のエクスポートのものです。別の名前を選んでください
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	板が平行になるエンクロージャーの面: 位置と距離はその面の上で、その面から測ります
 The file could not be imported as parts.	ファイルを部品としてインポートできませんでした。
 The file has settings this version does not know, they are left out: {}	ファイルにこのバージョンが認識しない設定があるため、除外します: {}
@@ -3409,6 +3415,7 @@ The service answered with an error: {}	サービスがエラーを返しまし�
 The service cannot be reached: {}	サービスに接続できません: {}
 The service is busy or the limit of the account is reached ({}): {}	サービスが混み合っているか、アカウントの上限に達しました ({}): {}
 The service refused the key ({}): {}	サービスがキーを拒否しました ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	このウィンドウの設定を名前を付けてプロジェクトに保存したもの。ファイル › エクスポートとコマンドラインはこの設定でエクスポートを実行します
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	窓のガラスに汚れが残す昼光の割合: 清掃される窓は 0.9、きれいなガラスは 1
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	生地の開口部の割合: そこを光がそのまま通り、太陽もそのまま通ります
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	昼光だけで必要照度に達する使用時間の割合、作業面の平均
