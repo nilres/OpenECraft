@@ -30,6 +30,23 @@ fn the_missing_words_of_each_language_are_the_lines_without_a_translation_with_t
 }
 
 #[test]
+fn the_texts_of_the_structure_identifiers_are_translated_like_the_others() {
+    use crate::structure::Aspect;
+    let mut prj = project();
+    prj.structures.define(Aspect::Function, "A1", "Conveyor");
+    prj.structures.set_supplement(Aspect::Function, "A1", "First floor");
+    prj.structures.define_code("document", "EFS", "Circuit diagrams", None);
+    let de = missing_words(&prj, "de");
+    let at = |text: &str| de.iter().find(|m| m.text == text).unwrap().places.iter().map(|p| (p.kind, p.object.clone(), p.field.clone())).collect::<Vec<_>>();
+    assert_eq!(at("Conveyor"), [("identifier", "=A1".to_string(), "description".to_string())]);
+    assert_eq!(at("First floor"), [("identifier", "=A1".to_string(), "supplement".to_string())]);
+    assert_eq!(at("Circuit diagrams"), [("identifier", "EFS".to_string(), "description".to_string())]);
+    set(&mut prj, "Conveyor", "de", "Förderer");
+    with_language(&prj, "de", |p| assert_eq!(p.structures.description(Aspect::Function, "A1"), "Förderer"));
+    assert_eq!(prj.structures.description(Aspect::Function, "A1"), "Conveyor");
+}
+
+#[test]
 fn the_missing_words_follow_an_edit_of_a_text_and_of_the_dictionary() {
     let mut prj = project();
     prj.pages[0].symbols[0].function_text = "Motor\nPump 2".into();
