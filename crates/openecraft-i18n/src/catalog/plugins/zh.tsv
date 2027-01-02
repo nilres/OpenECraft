@@ -19,7 +19,6 @@ A report definition named {} exists already	已存在名为 {} 的报表定义
 A round cutout, a hexagon and an octagon have one size: give a diameter	圆形开孔、6边形和8边形只有一个尺寸：请给出直径
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	布线规则需要一个要经过或避开的线槽、布线路径或柜门过线处
 A rule by letters needs letters	按字母的规则需要给出字母
-A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	为每个留下连接点的程序生成第二个程序：取出工件后，只切除这些连接点
 A segment cannot be moved below itself	规划段不能移动到其自身下方
 A segment needs two different nodes	布线段需要两个不同的节点
 A standard cannot hold {} yet: only {}	标准目前还不能包含 {}：仅限 {}

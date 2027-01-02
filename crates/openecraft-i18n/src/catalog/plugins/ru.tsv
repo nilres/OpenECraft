@@ -19,7 +19,6 @@ A report definition named {} exists already	Определение отчёта 
 A round cutout, a hexagon and an octagon have one size: give a diameter	У круглого выреза, шестиугольника и восьмиугольника один размер: укажите диаметр
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	Правилу прокладки нужен кабельный канал, путь прокладки или дверной переход, через который идти или который обходить
 A rule by letters needs letters	Для правила по буквам нужны буквы
-A second program for each one that leaves holding tabs: it cuts only these tabs, once the pieces are broken out	Вторая программа к каждой, которая оставляет удерживающие перемычки: она срезает только эти перемычки, когда детали выломаны
 A segment cannot be moved below itself	Сегмент нельзя переместить под самого себя
 A segment needs two different nodes	Для участка требуются два разных узла
 A standard cannot hold {} yet: only {}	Стандарт пока не может содержать {}: только {}
