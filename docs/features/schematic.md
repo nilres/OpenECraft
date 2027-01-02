@@ -323,6 +323,10 @@ order by hand it is the schematic order (*Schematic order* returns to it); a poi
 ones. *Names* beside the name offers the names in use, those without a counterpart first. Commands:
 `list_interruption_points`, `sort_interruption_points`.
 
+The pane *Interruption points* (*Connections › Navigators*) lists all names with their points in order: what each refers to, the points without
+a counterpart (also those names alone), and the same moves up and down. The button beside a name places one more point of it with the next
+click on the page.
+
 The text of the cross reference is a pattern with placeholders, *Cross reference text*
 in the same dialog: `{ref}` the reference as above (the default), `{page}`,
 `{column}` and `{row}` of the counterpart, `{label}` its name, `{device}` the tag of the device the

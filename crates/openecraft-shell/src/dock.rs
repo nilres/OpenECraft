@@ -88,6 +88,7 @@ pub enum ToolPane {
     Cables,
     Potentials,
     ConnectionClasses,
+    InterruptionPoints,
     TerminalStrips,
     Plugs,
     PlcOverview,
@@ -178,6 +179,7 @@ impl ToolPane {
         ToolPane::Cables,
         ToolPane::Potentials,
         ToolPane::ConnectionClasses,
+        ToolPane::InterruptionPoints,
         ToolPane::TerminalStrips,
         ToolPane::Plugs,
         ToolPane::PlcOverview,
@@ -273,7 +275,7 @@ impl ToolPane {
             // The table of the entries with its last column.
             T::MonitoredParts => [880.0, 560.0],
             T::Reports | T::Tables | T::BillOfMaterials | T::PlcHardware | T::Harnesses | T::FieldWiring | T::Buildings | T::Machining | T::Compare | T::ImportPreview | T::ReplayConflicts | T::Preplanning | T::SingleLine | T::Process | T::Electrical | T::Inspection | T::Integration | T::Projects | T::SymbolEditor | T::BulkReplace | T::Forms | T::LibraryItems | T::Standards | T::Schemes | T::Parts | T::DataPortal => [960.0, 640.0],
-            T::Help | T::Potentials | T::ConnectionClasses | T::Plugs | T::ProjectServer | T::Vault | T::Plugins | T::Assistant | T::Simulation | T::PlcProgram | T::Lighting => [480.0, 560.0],
+            T::Help | T::Potentials | T::ConnectionClasses | T::InterruptionPoints | T::Plugs | T::ProjectServer | T::Vault | T::Plugins | T::Assistant | T::Simulation | T::PlcProgram | T::Lighting => [480.0, 560.0],
             T::PageProperties => [480.0, 640.0],
             _ => [720.0, 500.0],
         }
@@ -705,7 +707,7 @@ pub fn menu_groups() -> Vec<(&'static str, Vec<Pane>)> {
         (tr_const!("Wiring and mounting"), vec![Pane::WiringChecklist, Pane::WiringWorkbench]),
         (tr_const!("Lighting"), vec![Pane::LightingView, Pane::Tool(T::Lighting), Pane::Tool(T::LightingResults), Pane::Tool(T::LightingYear)]),
         (tr_const!("Devices"), tools(&[T::TerminalStrips, T::Plugs, T::PlcOverview, T::PlcHardware, T::Structure, T::WorkingSections, T::Preplanning, T::SingleLine])),
-        (tr_const!("Connections"), tools(&[T::Cables, T::Potentials, T::ConnectionClasses, T::Harnesses, T::FieldWiring])),
+        (tr_const!("Connections"), tools(&[T::Cables, T::Potentials, T::ConnectionClasses, T::InterruptionPoints, T::Harnesses, T::FieldWiring])),
         (
             tr_const!("Project data"),
             tools(&[T::Reports, T::MonitoredParts, T::BillOfMaterials, T::ReportBlocks, T::ReportDesigner, T::Tables, T::ImportPreview, T::Languages, T::Configurator, T::ProjectTemplate, T::Projects]),

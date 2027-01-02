@@ -116,6 +116,7 @@ pub mod schemes_ui;
 pub mod working_sections_ui;
 pub mod potentials_ui;
 pub mod connection_classes_ui;
+pub mod interruptions_ui;
 pub mod projects_ui;
 pub mod properties_ui;
 pub mod structure_bulk_ui;
