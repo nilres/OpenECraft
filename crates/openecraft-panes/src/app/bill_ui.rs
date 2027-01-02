@@ -500,6 +500,26 @@ pub fn bill_pane(session: &mut Session, plugins: &Plugins, st: &mut BillUi, proj
     out
 }
 
+/// The grouping, the filter and the menu of the position numbers; the command it asks for with its arguments.
+fn toolbar(ui: &mut egui::Ui, st: &mut Bill, current: bool, can: &Can<'_>) -> Option<(&'static str, Value)> {
+    let mut asked = None;
+    openecraft_ui::ui_kit::toolbar(ui, |ui| {
+        ui.horizontal_wrapped(|ui| {
+            ui.add(egui::TextEdit::singleline(&mut st.filter).hint_text(tr("Filter")).desired_width(160.0));
+            let button = egui::Button::new(tr("Position numbers"));
+            let r = ui.add_enabled(can.number.is_none() && !st.rows.is_empty(), button).on_disabled_hover_text(can.number.as_deref().unwrap_or(tr("Nothing to show.")));
+            egui::Popup::menu(&r).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| asked = numbering_menu(ui, st));
+            let text = tr_fmt!("Parts without a device ({})", st.spare.len());
+            ui.add_enabled_ui(st.unplaced || !st.spare.is_empty(), |ui| _ = ui.toggle_value(&mut st.unplaced, text));
+            ui.weak(tr_fmt!("{} of {} rows", st.order.len(), st.shown().len()));
+            if !current {
+                ui.spinner();
+            }
+        });
+    });
+    asked
+}
+
 /// The levels of the grouping: one of the usual ones at each, or a property; whether they were changed.
 fn grouping(ui: &mut egui::Ui, by: &mut Vec<GroupBy>, prj: &Project) -> bool {
     let before = by.clone();
@@ -530,26 +550,6 @@ fn grouping(ui: &mut egui::Ui, by: &mut Vec<GroupBy>, prj: &Project) -> bool {
         });
     });
     *by != before
-}
-
-/// The grouping, the filter and the menu of the position numbers; the command it asks for with its arguments.
-fn toolbar(ui: &mut egui::Ui, st: &mut Bill, current: bool, can: &Can<'_>) -> Option<(&'static str, Value)> {
-    let mut asked = None;
-    openecraft_ui::ui_kit::toolbar(ui, |ui| {
-        ui.horizontal_wrapped(|ui| {
-            ui.add(egui::TextEdit::singleline(&mut st.filter).hint_text(tr("Filter")).desired_width(160.0));
-            let button = egui::Button::new(tr("Position numbers"));
-            let r = ui.add_enabled(can.number.is_none() && !st.rows.is_empty(), button).on_disabled_hover_text(can.number.as_deref().unwrap_or(tr("Nothing to show.")));
-            egui::Popup::menu(&r).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| asked = numbering_menu(ui, st));
-            let text = tr_fmt!("Parts without a device ({})", st.spare.len());
-            ui.add_enabled_ui(st.unplaced || !st.spare.is_empty(), |ui| _ = ui.toggle_value(&mut st.unplaced, text));
-            ui.weak(tr_fmt!("{} of {} rows", st.order.len(), st.shown().len()));
-            if !current {
-                ui.spinner();
-            }
-        });
-    });
-    asked
 }
 
 /// The menu that gives the parts position numbers or takes them away.

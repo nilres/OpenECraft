@@ -259,65 +259,6 @@ fn a_column_sorts_within_the_groups() {
     }
 }
 
-#[test]
-fn each_project_window_keeps_its_own_bill() {
-    let mut kit = Kit::new();
-    kit.bill().filter = "lamp".into();
-    kit.settle();
-    assert!(kit.st.ready(0) && !kit.st.ready(1));
-    assert!(kit.st.projects.entry(1).or_default().filter.is_empty());
-    kit.st.forget_project(0);
-    assert!(!kit.st.ready(0) && kit.st.projects.contains_key(&1));
-}
-
-/// A narrow pane shortens the cells; nothing is drawn beside it.
-#[test]
-fn a_narrow_pane_keeps_everything_inside() {
-    let mut kit = Kit::new();
-    kit.bill().filter = "spare lamp".into();
-    kit.settle();
-    kit.click("ZZ-1");
-    let Kit { session, plugins, st, .. } = &mut kit;
-    let ctx = egui::Context::default();
-    for _ in 0..3 {
-        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(260.0, 600.0))), ..Default::default() };
-        let mut used = egui::Rect::NOTHING;
-        ctx.run_ui(input, |ui| {
-            bill_pane(session, plugins, st, 0, false, &[], ui);
-            used = ui.min_rect();
-        })
-        .drop_without_applying_deltas();
-        assert!(used.width() <= 262.0, "{used:?}");
-    }
-}
-
-#[test]
-fn a_part_without_a_device_is_listed_and_dragged_out_of_the_pane() {
-    use openecraft_ui::part_editor::PartDrag;
-    let drag = |view_only: bool| {
-        let mut kit = Kit::new();
-        let mut prj = Project::clone(&kit.session.prj);
-        prj.parts.push(Part { number: "ZZ.SPARE-1".into(), description: "Spare fuse".into(), ..Default::default() });
-        kit.session = Session::new(prj, None);
-        kit.session.wait_opened(&kit.plugins);
-        kit.view_only = view_only;
-        kit.bill().filter = "zz.spare".into();
-        kit.settle();
-        assert!(kit.bill().rows.iter().all(|r| r.line.part != "ZZ.SPARE-1") && kit.bill().spare.iter().all(|r| r.line.part != "ZZ-1"));
-        kit.click("Parts without a device");
-        let (_, texts) = kit.draw(Vec::new());
-        assert_eq!(kit.bill().order.len(), 1, "filtered as the bill");
-        let at = texts.iter().find(|t| t.0 == "ZZ.SPARE-1").expect("listed").1.center();
-        kit.draw(vec![egui::Event::PointerMoved(at)]);
-        kit.draw(vec![egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed: true, modifiers: NONE }]);
-        kit.draw(vec![egui::Event::PointerMoved(at + egui::vec2(60.0, 40.0))]);
-        kit.draw(Vec::new());
-        egui::DragAndDrop::payload::<PartDrag>(&kit.ctx).map(|d| d.number.clone())
-    };
-    assert_eq!(drag(false).as_deref(), Some("ZZ.SPARE-1"), "what a page takes");
-    assert_eq!(drag(true), None, "a viewer places nothing");
-}
-
 /// The lines of the table: the title of a group, or a part.
 fn shown(bill: &Bill) -> Vec<String> {
     bill.lines.iter().map(|&i| bill.rows.get(i).map_or_else(|| bill.text(i, Col::Group).trim().to_string(), |r| r.line.part.clone())).collect()
@@ -380,4 +321,63 @@ fn the_grouping_is_chosen_by_level_and_kept_for_the_next_project() {
     kit.st.forget_project(0);
     kit.draw(Vec::new());
     assert_eq!(kit.bill().by, chosen);
+}
+
+#[test]
+fn each_project_window_keeps_its_own_bill() {
+    let mut kit = Kit::new();
+    kit.bill().filter = "lamp".into();
+    kit.settle();
+    assert!(kit.st.ready(0) && !kit.st.ready(1));
+    assert!(kit.st.projects.entry(1).or_default().filter.is_empty());
+    kit.st.forget_project(0);
+    assert!(!kit.st.ready(0) && kit.st.projects.contains_key(&1));
+}
+
+/// A narrow pane shortens the cells; nothing is drawn beside it.
+#[test]
+fn a_narrow_pane_keeps_everything_inside() {
+    let mut kit = Kit::new();
+    kit.bill().filter = "spare lamp".into();
+    kit.settle();
+    kit.click("ZZ-1");
+    let Kit { session, plugins, st, .. } = &mut kit;
+    let ctx = egui::Context::default();
+    for _ in 0..3 {
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(260.0, 600.0))), ..Default::default() };
+        let mut used = egui::Rect::NOTHING;
+        ctx.run_ui(input, |ui| {
+            bill_pane(session, plugins, st, 0, false, &[], ui);
+            used = ui.min_rect();
+        })
+        .drop_without_applying_deltas();
+        assert!(used.width() <= 262.0, "{used:?}");
+    }
+}
+
+#[test]
+fn a_part_without_a_device_is_listed_and_dragged_out_of_the_pane() {
+    use openecraft_ui::part_editor::PartDrag;
+    let drag = |view_only: bool| {
+        let mut kit = Kit::new();
+        let mut prj = Project::clone(&kit.session.prj);
+        prj.parts.push(Part { number: "ZZ.SPARE-1".into(), description: "Spare fuse".into(), ..Default::default() });
+        kit.session = Session::new(prj, None);
+        kit.session.wait_opened(&kit.plugins);
+        kit.view_only = view_only;
+        kit.bill().filter = "zz.spare".into();
+        kit.settle();
+        assert!(kit.bill().rows.iter().all(|r| r.line.part != "ZZ.SPARE-1") && kit.bill().spare.iter().all(|r| r.line.part != "ZZ-1"));
+        kit.click("Parts without a device");
+        let (_, texts) = kit.draw(Vec::new());
+        assert_eq!(kit.bill().order.len(), 1, "filtered as the bill");
+        let at = texts.iter().find(|t| t.0 == "ZZ.SPARE-1").expect("listed").1.center();
+        kit.draw(vec![egui::Event::PointerMoved(at)]);
+        kit.draw(vec![egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed: true, modifiers: NONE }]);
+        kit.draw(vec![egui::Event::PointerMoved(at + egui::vec2(60.0, 40.0))]);
+        kit.draw(Vec::new());
+        egui::DragAndDrop::payload::<PartDrag>(&kit.ctx).map(|d| d.number.clone())
+    };
+    assert_eq!(drag(false).as_deref(), Some("ZZ.SPARE-1"), "what a page takes");
+    assert_eq!(drag(true), None, "a viewer places nothing");
 }
