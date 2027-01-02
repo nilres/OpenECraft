@@ -18,6 +18,11 @@ fn connection(a: PinRef, b: PinRef) -> Connection {
         harness: String::new(),
         joint: "",
         wires: Vec::new().into(),
+        part: String::new(),
+        length: 0.0,
+        description: String::new(),
+        feedthroughs: Vec::new(),
+        planned: false,
         route_traced: false,
     }
 }
@@ -25,7 +30,7 @@ fn connection(a: PinRef, b: PinRef) -> Connection {
 /// Four contactors, -K1 to -K3 in the cabinet and -K4 in another one, and the connections given by their numbers.
 fn project(pairs: &[(usize, usize)]) -> (Project, Vec<Connection>) {
     let symbols = (1..=4).map(|n| SymbolInst { id: n, tag: format!("-K{n}"), ..Default::default() }).collect();
-    let mut prj = Project { pages: vec![Page { symbols, ..Default::default() }], ..Default::default() };
+    let mut prj = Project { pages: vec![Page { symbols, ..Default::default() }].into(), ..Default::default() };
     let item = |n: u64| PanelItem { id: 10 + n, kind: ItemKind::Device, tag: format!("-K{n}"), x: 100.0 * n as f32, y: 50.0, w: 40.0, h: 80.0, d: 60.0, ..Default::default() };
     prj.layout.enclosures.push(Enclosure { id: 1, width: 600.0, height: 800.0, depth: 250.0, items: (1..=3).map(item).collect(), ..Default::default() });
     prj.layout.enclosures.push(Enclosure { id: 2, items: vec![item(4)], ..Default::default() });
