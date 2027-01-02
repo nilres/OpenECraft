@@ -706,6 +706,7 @@ Escape route {}: {} lx at the darkest point of its centre line in emergency oper
 Escape route {}: {} lx at the darkest point of its middle band in emergency operation, {} lx are asked for	疏散路线 {}：应急运行时其中间带最暗点为 {} lx，要求 {} lx
 Escape route {}: {} m of it lie outside the rooms of its level or in furniture and are not calculated	疏散路线 {}：其中 {} m 位于所在楼层的房间之外或家具内，未计算
 Estimated	估算
+Evenly spaced	均匀分布
 Every page and all data of the project	项目的所有页和所有数据
 Every page but the report pages; the report blocks stay to generate them again	除报表页之外的所有页；保留报表块以便重新生成报表页
 Every wire of the list was exported already and has not changed since	列表中的每根导线都已导出，此后没有更改
@@ -1149,6 +1150,7 @@ Machine number	机器编号
 Macro {} comes from standard {}, further down the list than {}	宏 {} 来自标准 {}，在列表中位于 {} 之后
 Macro {} has no variant {}	宏 {} 没有变体 {}
 Macro {} has version {} and version {} (page {})	宏 {} 有版本 {} 和版本 {}（页 {}）
+Macro {}: a macro of several pages cannot have parameters or components	宏 {}：多页宏不能有参数或组件
 Macro {}: the macro changed since this box was placed. Update the box first	宏 {}：放置此边框后宏已更改。请先更新边框
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	宏 {}：项目中已没有放置此宏框时所用的宏。请先更新该宏框
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	宏 {}：项目中已没有放置此宏框时所用的宏。更新该宏框会改为绘制标准 {} 中的宏
@@ -1444,6 +1446,7 @@ Observer {}	观察者 {}
 Octagon	8边形
 Of the free space	按空闲空间
 Of the nearest rail or duct	按最近的导轨或线槽
+Of the whole face	按整个面
 Office	办公室
 Ohm	欧姆
 Ohmmeter	欧姆表
@@ -2088,6 +2091,7 @@ Short circuit between {} and {}	{} 与 {} 之间短路
 Short circuit between {} and {} through {}	{} 与 {} 之间经 {} 短路
 Shut-off valve	截止阀
 Side of the connection point designations	连接点标识的位置侧
+Side panel	侧板
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	信号
 Signal and operating devices	信号和操作设备
@@ -2223,6 +2227,9 @@ Suitable for drag chains	适用于拖链
 Sum	总和
 Sun {} h a year, {} h where it shines longest	全年日照 {} h，最长处 {} h
 Supplementary bonding	辅助等电位联结
+Supplementary field of the page's document kind (structure management)	页的文档类型附加字段（结构标识符管理）
+Supplementary field of the page's function (structure management)	页的功能附加字段（结构标识符管理）
+Supplementary field of the page's location (structure management)	页的位置附加字段（结构标识符管理）
 Supplementary fields	附加字段
 Suppliers	供应商
 Supply and metering	供电与计量
@@ -2407,6 +2414,7 @@ The luminaire can hang 0 to {} mm below the ceiling	灯具可悬吊在天花板�
 The machine cannot be read: {}	无法读取机器：{}
 The macro box has no items left	宏边框中已没有元素
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	宏 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
+The macro {} holds several pages: it can only be inserted as pages	宏 {} 包含多个页：只能作为页插入
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	部件的宏 {} 与标准 {} 中的另一个宏同名：更新宏框会替换其图形
 The maintenance factor is above 0 and at most 1	维护系数大于 0 且至多为 1
 The matching key {} cannot be computed for {}: {}	匹配键 {} 无法为 {} 计算：{}
@@ -2508,6 +2516,7 @@ The section [mill_lift] has to lift the tool in a line before {x} and {y} and to
 The section [{}] needs the placeholders {}	段 [{}] 需要占位符 {}
 The section needs a name	分节需要名称
 The segment {} has no length to split there	分段{}在该处没有可拆分的长度
+The selection has no hole or cutout to make	所选内容没有要制作的孔或开孔
 The separator of join stays its first argument	join 的分隔符仍是其第一个参数
 The sides of the outline cross or touch each other	轮廓的边相交或接触
 The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	仿真在 {} s 时停在步骤 {}：电路和 PLC 程序的计算量过大。请缩短等待时间或加长 PLC 的周期

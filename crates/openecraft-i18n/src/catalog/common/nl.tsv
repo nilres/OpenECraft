@@ -1068,6 +1068,7 @@ Unknown command: {}	Onbekende opdracht: {}
 Unknown connector: {}	Onbekende connector: {}
 Unknown device: {}	Onbekend apparaat: {}
 Unknown enclosure system: {}	Onbekend behuizingssysteem: {}
+Unknown face {}	Onbekend vlak {}
 Unknown face: {}	Onbekend vlak: {}
 Unknown field: {}	Onbekend veld: {}
 Unknown format: {}	Onbekende indeling: {}
@@ -1200,6 +1201,7 @@ yes	ja
 {} mm	{} mm
 {} must not be negative	{} mag niet negatief zijn
 {} on page {}	{} op pagina {}
+{} pages	{} pagina's
 {} parts	{} artikelen
 {} projects	{} projecten
 {} users	{} gebruikers

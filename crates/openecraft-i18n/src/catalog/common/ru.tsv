@@ -1069,6 +1069,7 @@ Unknown command: {}	Неизвестная команда: {}
 Unknown connector: {}	Неизвестный коннектор: {}
 Unknown device: {}	Неизвестное устройство: {}
 Unknown enclosure system: {}	Неизвестная система корпусов: {}
+Unknown face {}	Неизвестная поверхность {}
 Unknown face: {}	Неизвестная поверхность: {}
 Unknown field: {}	Неизвестное поле: {}
 Unknown format: {}	Неизвестный формат: {}
@@ -1201,6 +1202,7 @@ yes	да
 {} mm	{} мм
 {} must not be negative	{} не может быть отрицательным
 {} on page {}	{} на листе {}
+{} pages	Листов: {}
 {} parts	Изделий: {}
 {} projects	Проектов: {}
 {} users	Пользователей: {}

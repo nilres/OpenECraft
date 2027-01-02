@@ -122,6 +122,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The rungs a free text numbers as a ladder (`TextItem::rungs`, [#2766](https://github.com/nilres/OpenECraft/issues/2766)).
 - The display languages of a project and the languages a free text shows (`Languages::display`, `separator`, `TextItem::languages`, roadmap F22.3).
 - The supplementary field of a structure identifier and what it was called before its first rename (`StructureSegment::supplement`, `original`, [#2019](https://github.com/nilres/OpenECraft/issues/2019), F03.4).
+- The supplementary field of a code of a page aspect, such as a document kind (`Code::supplement`, [#2019](https://github.com/nilres/OpenECraft/issues/2019), F03.4).
 
 **Devices and symbols**
 
@@ -187,7 +188,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The name of a drawn shield (`CableDef::shield_name`, F09.2).
 - The shield a cable shield symbol connects (`SymbolInst::shield`, [#2749](https://github.com/nilres/OpenECraft/issues/2749)).
 - The function text of a cable and its cores with cross-section (built-in properties 551 and 552, `cable.function_text`, `cable.size`, [#2762](https://github.com/nilres/OpenECraft/issues/2762)).
-- Which cores of a cable are twisted with each other (built-in property 572, `cable.core_pairs`, `Cable::core_pairs`, F06.6).
+- Which cores of a cable are twisted with each other (built-in property 573, `cable.core_pairs`, `Cable::core_pairs`, F06.6).
 - The standard cable whose cores a definition line drawn by hand gives (`WireSettings::standard_cable`, F09.10).
 - How the routes laid by hand lie (`RouteRule::way`).
 - Which cables the cable generation made (`Cable::generated`, F09.7).
@@ -211,6 +212,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - What a user took out of the generated set (`MacroBox::detached`, roadmap 2.24).
 - The configurations of the project (`Configuration::instances`) and the components of a macro (`Macro::components`), both roadmap 2.24.
 - A macro can have a version, a source project and a source (`Macro::data`), and a macro box holds them with the description of its macro and the names of what was entered at the box (`MacroBox::data`, `description`, `data_typed`, F12.4).
+- A macro can hold several pages (`Macro::pages`, `MacroVariant::pages`, F12.1), and its kind is then `Pages` (`MacroKind`), which a build without them does not read: it refuses the file, also a macro library file, instead of dropping the further pages. The editor stores such macros apart from the others of its library (`macro_pages` beside `macros`), so that 0.1.8 still reads those and keeps these.
 - A project option can be a choice of a group (`ModelOption::group`, F12.6) and have sections (`ModelOption::sections`, F12.6).
 - The update schemes of macros (`Project::macro_update_schemes`, F12.5), a library kind of their own (folder layout 33, archive version 24).
 
@@ -273,10 +275,11 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The saved views of the 3D view (`Layout::views`).
 - A saved view can name the setting that leaves the harnesses out (`layout_hide_harnesses` in `LayoutView::shown`, roadmap 2.42), which a build that does not know it passes over.
 - A cutout can be a slotted hole, a hexagon or an octagon, have a corner radius and be turned (`PanelItem::cutout`, F16.10), left out for a rectangle along the axes and a round one, or have the outline of its own corners (`PanelItem::outline`), left out for every other shape; 0.1.8 would cut a rectangle and drop it on a save.
-- An item whose holes and cutouts the machine does not make (`PanelItem::not_machined`, F26.1); 0.1.8 would make them and drop it on a save.
+- An item whose holes and cutouts the machine does not make (`PanelItem::not_machined`, F26.1); 0.1.8 would make them and drop it on a save. The field is left out while the item has no setting of its own; false says that the machine makes them although the surface is made by hand.
 
 **Manufacturing and wiring**
 
+- The surfaces whose holes and cutouts are made by hand, and the sides from which the holes of horizontal and vertical mounting rails and cable ducts are counted (`Strategy::by_hand`, `holes_from_x`, `holes_from_y`, F26.1), left out at their defaults; 0.1.8 would make all surfaces and space the holes evenly.
 - The tool of holes without one of their size with its largest difference (`Strategy::next_tool`, `next_limit`, F26.3) and the diameters a machine makes with a tool of another size (`Machine::exceptions`, F26.3).
 - The program format of a machine as a template (`Dialect::Template`, `Machine::template`, F26.5); 0.1.8 cannot read it.
 - The names of the programs of a machine (`Machine::program_name`, F26.2).

@@ -438,6 +438,14 @@ impl App {
                     self.show_pane(pane);
                 }
             }
+            T::PagePreview => {
+                let stamp = self.page_stamp();
+                match openecraft_panes::app::page_preview_ui::page_preview_pane(&self.session, &mut self.page_preview, &mut self.page_marks, stamp, ui) {
+                    navigator::PageAction::Goto(i) => self.goto_page(i, 0),
+                    navigator::PageAction::Properties(i) => self.page_props = Some(i),
+                    _ => {}
+                }
+            }
             T::PageProperties => {
                 let (folder, editable) = (self.ref_folder(), self.page_editable());
                 let read_only = self.page_read_only(self.session.page);
@@ -593,6 +601,7 @@ impl App {
             }
             T::Machining => {
                 self.machining_ui.selection = (self.session.page, self.editor.selection.clone());
+                self.machining_ui.items = self.panel_ui.selection.clone();
                 let out = super::machining_ui::machining_pane(&mut self.session, &self.plugins, &mut self.machining_ui, self.panel_ui.enclosure, ui);
                 self.machining_asked(ui.ctx(), out);
             }

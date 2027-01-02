@@ -1053,6 +1053,7 @@ Unknown command: {}	未知命令：{}
 Unknown connector: {}	未知接口：{}
 Unknown device: {}	未知设备：{}
 Unknown enclosure system: {}	未知机柜系统：{}
+Unknown face {}	未知面 {}
 Unknown face: {}	未知面：{}
 Unknown field: {}	未知字段：{}
 Unknown format: {}	未知格式：{}
@@ -1180,6 +1181,7 @@ yes	是
 {} mm	{} mm
 {} must not be negative	{} 不能为负数
 {} on page {}	页 {1} 上的 {0}
+{} pages	{} 页
 {} parts	{} 个部件
 {} projects	{} 个项目
 {} users	{} 个用户

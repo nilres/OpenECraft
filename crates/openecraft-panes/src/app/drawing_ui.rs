@@ -1709,9 +1709,12 @@ impl PropertiesState<'_> {
             return;
         }
         let mut tool = Object::Junction(Box::new(j.clone()));
-        let (chosen, _) = self.attr_cards(ui, self.session.page, std::slice::from_ref(&tool), &[Attr::Dot(false)], None);
+        let (chosen, _) = self.attr_cards(ui, self.session.page, std::slice::from_ref(&tool), &[], None);
         attrs::visit(&mut tool, &attrs::On::default(), &mut super::attrs::take_from(&chosen));
         if let Object::Junction(new) = tool {
+            if new.dot != j.dot {
+                self.editor.dots = Some(new.dot);
+            }
             j = *new;
         }
         let keys = &self.editor.shortcuts;

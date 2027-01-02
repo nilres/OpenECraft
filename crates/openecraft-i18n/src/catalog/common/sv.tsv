@@ -1069,6 +1069,7 @@ Unknown command: {}	Okänt kommando: {}
 Unknown connector: {}	Okänd anslutning: {}
 Unknown device: {}	Okänd enhet: {}
 Unknown enclosure system: {}	Okänt kapslingssystem: {}
+Unknown face {}	Okänd yta {}
 Unknown face: {}	Okänd yta: {}
 Unknown field: {}	Okänt fält: {}
 Unknown format: {}	Okänt format: {}
@@ -1201,6 +1202,7 @@ yes	ja
 {} mm	{} mm
 {} must not be negative	{} får inte vara negativ
 {} on page {}	{} på sida {}
+{} pages	{} sidor
 {} parts	{} artiklar
 {} projects	{} projekt
 {} users	{} användare

@@ -391,6 +391,25 @@ fn macro_insertion_waits_for_the_click() {
 }
 
 #[test]
+fn the_handle_of_a_macro_is_picked_on_a_released_page_too() {
+    let mut prj = demo_project();
+    prj.pages[0].locked = true;
+    let before = prj.clone();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::MacroHandle);
+    click(&mut ed, &ctx, &mut prj, 0, p(40.0, 60.0));
+    let handle = ed.macro_handle.take().expect("the click gives the point");
+    assert!((handle - p(40.0, 60.0)).len() < 5.0 && ed.tool == Tool::Select, "{handle:?}");
+    // Another page ends the tool without a point, as Esc does.
+    ed.set_tool(Tool::MacroHandle);
+    ed.leave_page();
+    assert!(ed.tool == Tool::Select && ed.macro_handle.is_none());
+    assert_eq!(prj, before);
+}
+
+#[test]
 fn released_pages_are_not_edited() {
     let mut prj = demo_project();
     let page = 1;
@@ -1465,6 +1484,75 @@ fn the_corner_tool_wires_facing_pins_in_with_autoconnect() {
     assert_eq!(prj.pages[0].wires.len(), 2, "both facing pins are wired to the corner");
     assert_eq!(out.message.as_deref(), Some("2 connections drawn automatically"));
     assert_eq!(ed.tool, Tool::Junction(JunctionKind::Corner));
+}
+
+/// F06.9: two diagonal connections change the places of two wires; they cross without joining.
+#[test]
+fn diagonal_connections_run_straight_between_two_points() {
+    let mut prj = Project::default();
+    for (i, (x, y)) in [(100.0, 20.0), (120.0, 20.0), (100.0, 80.0), (120.0, 80.0)].into_iter().enumerate() {
+        prj.pages[0].wires.push(Wire { id: i as u64 + 1, a: p(x, y), b: p(x, y + 40.0), ..Default::default() });
+    }
+    prj.next_id = prj.next_id.max(100);
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Diagonal);
+    for q in [p(100.0, 60.0), p(120.0, 80.0), p(120.0, 60.0), p(100.0, 80.0)] {
+        click(&mut ed, &ctx, &mut prj, 0, q);
+    }
+    assert_eq!(prj.pages[0].wires.len(), 6);
+    assert_eq!(ed.tool, Tool::Diagonal, "the tool stays for the next one");
+    let open = openecraft_core::netlist::Netlist::build(&prj, false);
+    assert_eq!((open.wire_net[&1], open.wire_net[&2]), (open.wire_net[&4], open.wire_net[&3]));
+    assert_ne!(open.wire_net[&1], open.wire_net[&2]);
+    click(&mut ed, &ctx, &mut prj, 0, p(160.0, 60.0));
+    click(&mut ed, &ctx, &mut prj, 0, p(160.0, 60.0));
+    assert_eq!(prj.pages[0].wires.len(), 6, "no wire without length");
+}
+
+/// F06.9: the tools begin with the dot where the user's settings say so; what is chosen since counts for all of them.
+#[test]
+fn new_connection_symbols_are_dots_where_the_user_says_so() {
+    use openecraft_core::settings::{with_levels, Levels, JUNCTIONS_AS_DOTS};
+    let dot = |ed: &mut Editor, kind| {
+        ed.set_tool(Tool::Junction(kind));
+        ed.symbol_proto.dot
+    };
+    let mut ed = Editor::default();
+    assert!(!dot(&mut ed, JunctionKind::Tee));
+    let user = Levels { user: [(JUNCTIONS_AS_DOTS.to_string(), "true".to_string())].into(), ..Levels::default() };
+    with_levels(user, || {
+        assert!(dot(&mut ed, JunctionKind::Tee) && dot(&mut ed, JunctionKind::Bridge) && !dot(&mut ed, JunctionKind::Corner));
+        ed.dots = Some(false);
+        assert!(!dot(&mut ed, JunctionKind::Crossing));
+    });
+}
+
+/// F06.9: the T-junction tool on a corner replaces it, with the wire to the connection point its new arm faces.
+#[test]
+fn the_tee_tool_replaces_a_corner() {
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "no".into(), pos: p(60.0, 40.0), ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 2, sym: "coil".into(), pos: p(120.0, 80.0), rot: 1, ..Default::default() });
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Junction(JunctionKind::Corner));
+    ed.symbol_proto = Junction::corner(P::default(), TeeDir::Up, TeeDir::Right);
+    ed.typed = Some(p(60.0, 80.0));
+    frame(&mut ed, &ctx, &mut prj, 0, vec![]);
+    let corner = prj.pages[0].junctions[0].id;
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(SymbolInst { id, sym: "coil".into(), pos: p(60.0, 120.0), ..Default::default() });
+    ed.set_tool(Tool::Junction(JunctionKind::Tee));
+    ed.typed = Some(p(60.0, 80.0));
+    let out = frame(&mut ed, &ctx, &mut prj, 0, vec![]);
+    let js = &prj.pages[0].junctions;
+    assert_eq!((js.len(), js[0].id, js[0].kind, js[0].dir), (1, corner, JunctionKind::Tee, TeeDir::Right), "{:?}", out.message);
+    assert_eq!(prj.pages[0].wires.len(), 3);
+    assert!(junctions::fits(&prj, &prj.pages[0], &js[0]));
 }
 
 #[test]

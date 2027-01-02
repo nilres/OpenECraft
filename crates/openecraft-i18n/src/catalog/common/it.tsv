@@ -1069,6 +1069,7 @@ Unknown command: {}	Comando sconosciuto: {}
 Unknown connector: {}	Connettore sconosciuto: {}
 Unknown device: {}	Dispositivo sconosciuto: {}
 Unknown enclosure system: {}	Sistema di armadi sconosciuto: {}
+Unknown face {}	Faccia sconosciuta {}
 Unknown face: {}	Faccia sconosciuta: {}
 Unknown field: {}	Campo sconosciuto: {}
 Unknown format: {}	Formato sconosciuto: {}
@@ -1201,6 +1202,7 @@ yes	sì
 {} mm	{} mm
 {} must not be negative	{} non deve essere negativo
 {} on page {}	{} nella pagina {}
+{} pages	{} pagine
 {} parts	{} articoli
 {} projects	{} progetti
 {} users	{} utenti
