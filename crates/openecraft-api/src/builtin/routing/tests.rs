@@ -1595,6 +1595,23 @@ fn a_drawn_line_takes_the_cores_of_the_standard_cable() {
     assert_eq!(run(&mut s, "standard_cable", json!({ "part": "" })).unwrap()["found"], false);
 }
 
+/// The cable -W1 of four cores between -X1 and -X2, two of them drawn.
+fn two_strips() -> Project {
+    let mut k = openecraft_core::testkit::Kit::new();
+    k.cable("-W1", "1 2 3 GNYE", "1.5 mm²", 5.0);
+    for (i, core) in ["1", "2"].into_iter().enumerate() {
+        let x = 60.0 + 20.0 * i as f32;
+        let (a, b) = (k.sym("term", x, 60.0, "-X1", core), k.sym("term", x, 150.0, "-X2", core));
+        let id = k.wire_at((a, 1), (b, 0));
+        let w = k.prj.pages[0].wires.iter_mut().find(|w| w.id == id).unwrap();
+        w.set_cable("-W1");
+        w.core = core.into();
+    }
+    let mut prj = k.prj;
+    openecraft_core::line::migrate(&mut prj);
+    prj
+}
+
 /// [`two_strips`] with a third wire between the strips that is on no cable.
 fn a_wire_beside_the_cable() -> Project {
     let mut k = openecraft_core::testkit::Kit::new();
