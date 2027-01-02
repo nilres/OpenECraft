@@ -95,7 +95,7 @@ fn a_device_keeps_the_lines_of_its_functions_and_old_tags() {
 fn a_renamed_level_is_of_the_pages_at_it() {
     let rename = |id, before: &str, after: &str| TypedOp::RenameSegment { id, before: before.into(), after: after.into() };
     let located = |object, before: &str, after: &str| TypedOp::SetProp { object, page: PROJECT, prop: PropRef::PageLocation, before: Value::Text(before.into()), after: Value::Text(after.into()) };
-    let row = |id, aspect, identifier: &str| StructureSegment { id, aspect, identifier: identifier.into(), description: String::new(), defined: true, sort_key: String::new() };
+    let row = |id, aspect, identifier: &str| StructureSegment { defined: true, ..StructureSegment::new(id, aspect, identifier) };
     let at_level = |id, location: &str| {
         let mut page = page(id, Vec::new());
         page.location = location.into();

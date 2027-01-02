@@ -11,7 +11,7 @@ fn the_page_selection_and_check_go_along() {
         Issue::plain(Severity::Info, "Hint", None),
     ];
     let text = context(&prj, Some(p), &[s.id, 424_242], Some((&issues, true)));
-    assert!(text.contains(&format!("The editor shows page {}", page_full_name(&prj.pages[p]))));
+    assert!(text.contains(&format!("The editor shows page {}", prj.page_full_name(&prj.pages[p]))));
     assert!(text.contains(&format!("(id {})", s.id)));
     assert!(text.contains("other items with the ids 424242"));
     assert!(text.contains("1 errors, 0 warnings") && text.contains("Wire open") && !text.contains("Hint"));
