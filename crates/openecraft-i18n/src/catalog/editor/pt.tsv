@@ -86,6 +86,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Uma pasta com um arquivo pequeno por página, dispositivo e artigo em vez de um único arquivo de projeto, para controle de versão como o git
 A format that gives true for the objects listed; empty: all of them	Um formato que dá verdadeiro para os objetos listados; vazio: todos
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Quadro atrás da porta que bascula nas dobradiças: clique no armário na vista 3D (ou na face mostrada) para colocá-lo e depois arraste as alças para movê-lo
+A function drawn in {} shows its cross references to {}	Uma função desenhada em {} mostra suas referências cruzadas para {}
 A further view of the model beside the others, at the same scale	Outra vista do modelo ao lado das demais, na mesma escala
 A grid size the page keeps as its own; (your grid size): the page uses yours	Um tamanho de grade que a página mantém como próprio; (seu tamanho de grade): a página usa o seu tamanho de grade geral
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Um texto grande em cada página, p. ex. RASCUNHO enquanto uma revisão é preparada; os textos aceitam marcadores, vazio: sem carimbo.
@@ -2185,6 +2186,7 @@ Own drawn form	Formulário desenhado próprio
 Own groups	Grupos próprios
 Own picture	Imagem própria
 Own place	Lugar próprio
+P&I diagram	Diagrama P&I
 PCT loops (pre-planning)	Malhas de instrumentação (pré-planejamento)
 PDF with comments	PDF com comentários
 PDF {}	PDF {}
@@ -2226,6 +2228,7 @@ Pages of the panel layout and of buildings stay in their project	As páginas do 
 Pages of the selected block	Páginas do bloco selecionado
 Pages sorted by designation	Páginas ordenadas por designação
 Pages, panel layout and plans	Páginas, layout do painel e plantas
+Pair cross-reference	Referência por par
 Pair objects by	Associar objetos por
 Paired objects: {}	Objetos associados: {}
 Pairs in schematic order (1-2, 3-4 …)	Pares na ordem do esquema elétrico (1-2, 3-4 …)
@@ -3699,6 +3702,7 @@ Where the roof was clicked in the 3D view	Onde o telhado foi clicado na vista 3D
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	De onde vem a estrutura do dispositivo: aspectos iguais à estrutura em torno do símbolo são herdados e acompanham quando ele entra ou sai de uma caixa de estrutura; os outros aspectos são do próprio dispositivo e permanecem.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Onde o fio começa e termina: um ponto de conexão dos dados da peça, um gerado a partir do modelo de função ou o centro do dispositivo, se nenhum ponto de conexão corresponder
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Se as colunas recomeçam em cada página ou continuam pelas páginas do projeto ou da mesma estrutura
+Which representation types refer to each other	Quais tipos de representação se referem uns aos outros
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Enquanto uma ferramenta espera um ponto: digite-o em mm como x y a partir do ponto base, @dx dy ou @comprimento<ângulo a partir do último ponto, ou !x y na página; atua como um clique
 Who created the project on the project server and when; not the drawing author below	Quem criou o projeto no servidor de projetos e quando; não é o autor do desenho abaixo
 Who deleted an object is shown once the changes are saved	Quem eliminou um objeto é mostrado assim que as alterações são guardadas

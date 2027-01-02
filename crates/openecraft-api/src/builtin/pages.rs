@@ -77,6 +77,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("contact_image_devices", Kind::Bool, tr_const!("Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)")),
             optional_values("contact_image_place", tr_const!("Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)"), &ContactImagePlace::KEYS),
             optional_values("contact_image_form", tr_const!("How contact images are drawn: mirror (the contacts with their connection points, default) or cross (the cross references below a normally open and a normally closed contact)"), &ContactImageForm::KEYS),
+            optional("no_references", Kind::Str, tr_const!("Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)")),
             optional("first_only", Kind::Bool, tr_const!("Show only the first cross reference to each representation type: the first main function, device box (default false)")),
         ],
         run: set_cross_references,
@@ -1168,6 +1169,9 @@ fn set_cross_references(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = a.value("first_only").and_then(Value::as_bool) {
             x.first_only = v;
         }
+        if let Some(v) = a.str("no_references") {
+            x.unreferred = unreferred(v)?;
+        }
         if let Some(v) = a.str("contact_image_place") {
             x.contact_image_place = ContactImagePlace::from_code(v.trim()).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", v)))?;
         }
@@ -1212,8 +1216,26 @@ fn set_cross_references(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             XrefPage::Full => "full",
             XrefPage::LocalInSection => "local",
         };
-        Ok(json!({ "prefix": x.prefix, "separator": x.separator, "row": x.row, "row_separator": x.effective_row_separator(), "structure": structure, "page": page, "interruptions": x.interruptions.code(), "interruption_text": x.interruption_text, "fluid_interruption_text": x.fluid_interruption_text, "interruption_columns": x.interruption_columns, "interruption_limit": x.interruption_limit, "contact_image": !x.hide_contact_image, "contact_image_devices": x.contact_image_devices, "contact_image_place": x.contact_image_place.code(), "contact_image_form": x.contact_image_form.code(), "first_only": x.first_only }))
+        Ok(json!({ "prefix": x.prefix, "separator": x.separator, "row": x.row, "row_separator": x.effective_row_separator(), "structure": structure, "page": page, "interruptions": x.interruptions.code(), "interruption_text": x.interruption_text, "fluid_interruption_text": x.fluid_interruption_text, "interruption_columns": x.interruption_columns, "interruption_limit": x.interruption_limit, "contact_image": !x.hide_contact_image, "contact_image_devices": x.contact_image_devices, "contact_image_place": x.contact_image_place.code(), "contact_image_form": x.contact_image_form.code(), "first_only": x.first_only, "no_references": x.unreferred.iter().map(|(from, to)| format!("{from}>{to}")).collect::<Vec<_>>().join(",") }))
     })
+}
+
+/// The pairs `from>to` of representation types in a list separated by commas.
+fn unreferred(list: &str) -> Result<Vec<(String, String)>, String> {
+    let known = |key: &str| {
+        let key = key.trim();
+        let ty = openecraft_core::representation::referring_types().find(|t| t.key == key);
+        ty.map(|t| t.key.to_string()).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown representation type: {}", key)))
+    };
+    let mut pairs = Vec::new();
+    for pair in list.split(',').map(str::trim).filter(|p| !p.is_empty()) {
+        let (from, to) = pair.split_once('>').ok_or_else(|| tr_fmt!("{} is no pair from>to of representation types", pair))?;
+        let pair = (known(from)?, known(to)?);
+        if !pairs.contains(&pair) {
+            pairs.push(pair);
+        }
+    }
+    Ok(pairs)
 }
 
 fn list_cross_references(prj: &Project, a: &Args) -> Result<Value, String> {

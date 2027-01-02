@@ -2449,6 +2449,7 @@ Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for 
 Reports how the revision index is numbered: the numbering scheme the project uses (empty: the built-in counting, A, B, ... Z, AA), its schemes, the index of the next revision and a preview of the scheme. Chooses the scheme by its name, and checks a typed index: an index that breaks the sequence gets the index expected instead; a revision created with it anyway continues the count from it	Ilmoittaa, miten revisioindeksi numeroidaan: projektin käyttämä numerointikaava (tyhjä: sisäänrakennettu laskenta, A, B, ... Z, AA), sen kaavat, seuraavan revision indeksi ja kaavan esikatselu. Valitsee kaavan nimen perusteella ja tarkistaa syötetyn indeksin: sarjan rikkova indeksi saa tilalleen odotetun indeksin; sillä silti luotu revisio jatkaa laskentaa siitä
 Representation type: multi_line or single_line (default: that of the page)	Esitystapa: multi_line tai single_line (oletus: sivun esitystapa)
 Representation type: multi_line, single_line, panel_2d or preplanning	Esitystapa: multi_line, single_line, panel_2d tai preplanning
+Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)	Esitystyypit, jotka eivät viittaa toisiinsa: mistä>mihin, pilkuilla erotettuina (single_line>multi_line, overview>multi_line; tyhjä: kaikki viittaavat)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Vaadittu valaistusvoimakkuus tehtäväalueella lx:nä; 0: sen käyttötarkoituksen tai tilan arvo
 Required illuminance on the working plane in lx; 0: that of the use	Vaadittu valaistusvoimakkuus työtasolla lx:nä; 0: käyttötarkoituksen arvo
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	Vaadittu tasaisuus (pienin suhteessa keskimääräiseen valaistusvoimakkuuteen), 0–1; 0: käyttötarkoituksen arvo
@@ -3615,6 +3616,7 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {} is no id and no entry of conflicts	{} ei ole tunniste eikä conflicts-merkintä
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} ei ole kirjastokohde, joka eroaa pääkirjastosta (nimet ovat <kind>:<key>, kuten koeajo ne luettelee)
 {} is no number of rows	{} ei ole rivimäärä
+{} is no pair from>to of representation types	{} ei ole esitystyyppien pari mistä>mihin
 {} is no part of a single value	{} ei ole osa yksittäistä arvoa
 {} is no public key of plugins	{} ei ole lisäosien julkinen avain
 {} is no single value	{} ei ole yksittäinen arvo

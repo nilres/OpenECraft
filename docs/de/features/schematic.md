@@ -289,6 +289,11 @@ Geräts (die Eigenschaften `function.xref_display` und
 Querverweis eines Unterbrechungspunkts weg. Befehle: `set_cross_references --first_only`,
 `set_properties`.
 
+*Welche Darstellungsarten aufeinander verweisen* ist eine Tabelle der Arten, wie eine Funktion gezeichnet ist: Ein
+leeres Kästchen schaltet die Querverweise von Funktionen in der Art seiner Zeile (etwa einpolig) auf solche in der
+Art seiner Spalte (mehrpolig) ab, nur in dieser Richtung. Befehl:
+`set_cross_references --no_references single_line>multi_line`.
+
 Spulen und Motorschutzrelais zeichnen ihren Kontaktspiegel unter dem Symbol, rechts
 seiner Anschlusspunkte, so dass er die Leiter aller Pole frei lässt. *Kontaktspiegel von
 Spulen und Motorschutzrelais* schaltet ihn ab; *Auch für andere Geräte mit

@@ -256,6 +256,10 @@ function definition or the project). *Never* also leaves out the contact image o
 function and the cross reference of an interruption point. Commands:
 `set_cross_references --first_only`, `set_properties`.
 
+*Which representation types refer to each other* is a table of the ways a function is drawn: a cleared box
+switches the cross references of functions drawn as its row (single-line, say) to those drawn as its column
+(multi-line) off, in that direction only. Command: `set_cross_references --no_references single_line>multi_line`.
+
 Coils and thermal overload relays draw their contact image below the symbol, right of
 its connection points, so that it stays clear of the conductors of all poles. *Contact
 image of coils and overload relays* switches it off; *Also for other devices with

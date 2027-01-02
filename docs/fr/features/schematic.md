@@ -291,6 +291,11 @@ valeur de la définition de fonction ou du projet). *Jamais* omet aussi l'image 
 contacts d'une fonction principale et le renvoi d'un point d'interruption.
 Commandes : `set_cross_references --first_only`, `set_properties`.
 
+*Quels types de représentation se renvoient l'un à l'autre* est un tableau des façons de dessiner une fonction : une
+case vide désactive les renvois des fonctions dessinées comme sa ligne (unifilaire, par exemple) vers celles
+dessinées comme sa colonne (multifilaire), dans ce sens seulement. Commande :
+`set_cross_references --no_references single_line>multi_line`.
+
 Les bobines et les relais thermiques dessinent leur image de contacts sous le symbole, à
 droite de ses points de connexion, de sorte qu'elle laisse libres les conducteurs de tous
 les pôles. *Image de contacts des bobines et des relais thermiques* la désactive ; *Aussi

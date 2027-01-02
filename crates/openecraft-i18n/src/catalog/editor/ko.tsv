@@ -85,6 +85,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	하나의 프로젝트 파일 대신 페이지, 장치 및 부품마다 작은 파일이 하나 있는 폴더, git과 같은 버전 관리용
 A format that gives true for the objects listed; empty: all of them	나열한 객체에 대해 참이 되는 형식. 비어 있음: 모두
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	문 뒤에서 경첩으로 회전하는 프레임: 3D 보기에서 캐비닛(또는 표시된 면)을 클릭하여 넣은 다음 그립을 끌어 이동하십시오
+A function drawn in {} shows its cross references to {}	{}(으)로 그려진 기능이 {}(으)로의 상호 참조를 표시합니다
 A further view of the model beside the others, at the same scale	다른 뷰 옆에 같은 축척으로 모델의 뷰 하나 더
 A grid size the page keeps as its own; (your grid size): the page uses yours	페이지가 자체적으로 유지하는 그리드 크기. (사용자 그리드 크기): 페이지는 사용자의 크기를 사용합니다
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	모든 페이지에 걸친 큰 텍스트(예: 개정 준비 중 '초안'). 자리 표시자 사용 가능, 비어 있음 = 없음.
@@ -2121,6 +2122,7 @@ Own drawn form	직접 그린 양식
 Own groups	자체 그룹
 Own picture	자체 이미지
 Own place	자체 위치
+P&I diagram	P&I 도면
 PCT loops (pre-planning)	PCT 루프(사전 계획)
 PDF with comments	주석이 있는 PDF
 PDF {}	PDF {}
@@ -2161,6 +2163,7 @@ Pages of the panel layout and of buildings stay in their project	패널 레이�
 Pages of the selected block	선택한 블록의 페이지
 Pages sorted by designation	식별자순으로 정렬된 페이지
 Pages, panel layout and plans	페이지, 패널 레이아웃 및 도면
+Pair cross-reference	쌍 상호 참조
 Pair objects by	개체 연결 기준
 Paired objects: {}	연결된 개체: {}
 Pairs in schematic order (1-2, 3-4 …)	회로도 순서대로 쌍으로(1-2, 3-4 …)
@@ -3584,6 +3587,7 @@ Where the roof was clicked in the 3D view	3D 보기에서 지붕을 클릭한 �
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	장치 구조의 출처: 기호 주변 구조와 같은 측면은 상속되며 기호를 구조 박스 안으로 또는 밖으로 이동하면 함께 변경됩니다. 다른 측면은 장치 고유의 것으로 유지됩니다.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	전선이 시작하고 끝나는 곳: 부품 데이터의 연결 지점, 기능 템플릿에서 생성된 연결 지점 또는 일치하는 연결 지점이 없으면 장치 중심
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	열을 페이지마다 다시 시작할지, 프로젝트 또는 같은 구조의 페이지에 걸쳐 이어갈지 여부
+Which representation types refer to each other	서로 참조하는 표현 유형
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	도구가 점을 기다리는 동안: mm 로 기준점에서 x y, 마지막 점에서 @dx dy 또는 @길이<각도, 페이지에서 !x y 를 입력; 클릭처럼 작동
 Who created the project on the project server and when; not the drawing author below	프로젝트 서버에서 프로젝트를 만든 사람과 시간입니다. 아래의 도면 작성자가 아닙니다
 Who deleted an object is shown once the changes are saved	변경 사항을 저장하면 개체를 삭제한 사람이 표시됩니다

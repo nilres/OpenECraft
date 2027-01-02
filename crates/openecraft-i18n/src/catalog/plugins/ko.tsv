@@ -1293,6 +1293,7 @@ Report scheme: its filter, sort order and columns	보고서 스키마: 필터, �
 Report scheme; empty: the form of the report	보고서 스키마. 비우면 보고서의 양식
 Report the scheme belongs to	스키마가 속한 보고서
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	보고서(예: terminal_diagram, terminal_lineup, cable_connections, 새 블록에 필요)
+Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)	서로 참조하지 않는 표현 유형: 출발>도착, 쉼표로 구분(single_line>multi_line, overview>multi_line; 비어 있음: 모두 참조)
 Required illuminance on the task area in lx; 0: that of its use or of the room	작업 영역의 필요 조도(lx); 0: 용도 또는 방의 값
 Required illuminance on the working plane in lx; 0: that of the use	작업면의 필요 조도(lx); 0: 용도의 값
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	필요 균제도(최소 조도 대 평균 조도), 0~1; 0: 용도의 값
@@ -1907,6 +1908,7 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {} is an enclosure already	{}은(는) 이미 외함입니다
 {} is no EPLAN variant of part {} and no symbol of the project	{}은(는) 부품 {}의 EPLAN 변형도 프로젝트 기호도 아닙니다
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{}은(는) 마스터 라이브러리와 다른 라이브러리 항목이 아닙니다 (이름은 dry_run이 나열하는 <kind>:<key>)
+{} is no pair from>to of representation types	{}은(는) 표현 유형의 출발>도착 쌍이 아닙니다
 {} is not a connection point (TAG:PIN)	{}은(는) 연결 지점(TAG:PIN)이 아닙니다
 {} is not a language of the project	{}은(는) 프로젝트의 언어가 아닙니다
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{}은(는) check가 표시하는 메시지 코드가 아닙니다(예: wires.3f9a1c)

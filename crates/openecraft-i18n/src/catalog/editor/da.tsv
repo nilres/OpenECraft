@@ -86,6 +86,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	En mappe med en lille fil pr. side, komponent og artikel i stedet for en projektfil, til versionsstyring som git
 A format that gives true for the objects listed; empty: all of them	Et format, der giver sand for de anførte objekter; tomt: alle
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Ramme bag døren, der svinger ud på sine hængsler: klik på skabet i 3D-visningen (eller på den viste flade) for at sætte den ind, og træk derefter i håndtagene for at flytte den
+A function drawn in {} shows its cross references to {}	En funktion tegnet i {} viser sine krydsreferencer til {}
 A further view of the model beside the others, at the same scale	Endnu en visning af modellen ved siden af de andre, i samme målestok
 A grid size the page keeps as its own; (your grid size): the page uses yours	En gitterstørrelse, som siden beholder som sin egen; (din gitterstørrelse): siden bruger din
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	En stor tekst hen over hver side, f.eks. UDKAST mens en revision forberedes; teksterne tager pladsholdere, tom: intet stempel.
@@ -2185,6 +2186,7 @@ Own drawn form	Egen tegnet formular
 Own groups	Egne grupper
 Own picture	Eget billede
 Own place	Egen plads
+P&I diagram	P&I-diagram
 PCT loops (pre-planning)	PCT-sløjfer (forplanlægning)
 PDF with comments	PDF med kommentarer
 PDF {}	PDF {}
@@ -2226,6 +2228,7 @@ Pages of the panel layout and of buildings stay in their project	Sider med tavle
 Pages of the selected block	Siderne i den valgte blok
 Pages sorted by designation	Sider sorteret efter betegnelse
 Pages, panel layout and plans	Sider, tavlelayout og planer
+Pair cross-reference	Parhenvisning
 Pair objects by	Par objekter efter
 Paired objects: {}	Parrede objekter: {}
 Pairs in schematic order (1-2, 3-4 …)	Par i diagramrækkefølge (1-2, 3-4 …)
@@ -3699,6 +3702,7 @@ Where the roof was clicked in the 3D view	Hvor der blev klikket på taget i 3D-v
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Hvor enhedens struktur kommer fra: aspekter, der er lig med strukturen omkring symbolet, arves og følger med, når det flyttes ind i eller ud af en strukturboks; andre aspekter er enhedens egne og bliver.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Hvor ledningen starter og slutter: et tilslutningspunkt fra artikeldataene, et genereret fra funktionsskabelonen eller enhedens midte, hvis intet tilslutningspunkt passer
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Om kolonnerne starter forfra på hver side eller fortsætter over projektets sider eller siderne i samme struktur
+Which representation types refer to each other	Hvilke repræsentationstyper der henviser til hinanden
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Mens et værktøj venter på et punkt: skriv det i mm som x y fra basispunktet, @dx dy eller @længde<vinkel fra det sidste punkt, eller !x y på siden; virker som et klik
 Who created the project on the project server and when; not the drawing author below	Hvem der oprettede projektet på projektserveren og hvornår; ikke tegningens forfatter nedenfor
 Who deleted an object is shown once the changes are saved	Hvem der slettede et objekt, vises, når ændringerne er gemt

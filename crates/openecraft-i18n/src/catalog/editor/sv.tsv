@@ -86,6 +86,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	En mapp med en liten fil per sida, apparat och artikel i stället för en projektfil, för versionshantering som git
 A format that gives true for the objects listed; empty: all of them	Ett format som ger sant för de angivna objekten; tomt: alla
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Ram bakom dörren som svängs ut på sina gångjärn: klicka på skåpet i 3D-vyn (eller på den visade ytan) för att sätta in den och dra sedan i greppen för att flytta den
+A function drawn in {} shows its cross references to {}	En funktion ritad i {} visar sina korsreferenser till {}
 A further view of the model beside the others, at the same scale	Ytterligare en vy av modellen bredvid de andra, i samma skala
 A grid size the page keeps as its own; (your grid size): the page uses yours	En rutnätsstorlek som sidan behåller som sin egen; (din rutnätsstorlek): sidan använder din
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	En stor text över varje sida, t.ex. UTKAST medan en revision förbereds; texterna tar platshållare, tomt: ingen stämpel.
@@ -2185,6 +2186,7 @@ Own drawn form	Eget ritat formulär
 Own groups	Egna grupper
 Own picture	Egen bild
 Own place	Egen plats
+P&I diagram	P&I-schema
 PCT loops (pre-planning)	Instrumentslingor (förprojektering)
 PDF with comments	PDF med kommentarer
 PDF {}	PDF {}
@@ -2226,6 +2228,7 @@ Pages of the panel layout and of buildings stay in their project	Sidor för skå
 Pages of the selected block	Sidor i det markerade blocket
 Pages sorted by designation	Sidor sorterade efter beteckning
 Pages, panel layout and plans	Sidor, skåplayout och planer
+Pair cross-reference	Parhänvisning
 Pair objects by	Para ihop objekt efter
 Paired objects: {}	Ihopparade objekt: {}
 Pairs in schematic order (1-2, 3-4 …)	Par i schemaordning (1-2, 3-4 …)
@@ -3699,6 +3702,7 @@ Where the roof was clicked in the 3D view	Där taket klickades i 3D-vyn
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Varifrån apparatens struktur kommer: aspekter som är lika med strukturen runt symbolen ärvs och följer med när den flyttas in i eller ut ur en strukturruta; andra aspekter är apparatens egna och står kvar.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Var ledningen börjar och slutar: en anslutningspunkt från artikeldata, en som genererats från funktionsmallen eller apparatens mitt om ingen anslutningspunkt matchar
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Om kolumnerna börjar om på varje sida eller fortsätter över projektets sidor eller sidorna i samma struktur
+Which representation types refer to each other	Vilka representationstyper som hänvisar till varandra
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Medan ett verktyg väntar på en punkt: skriv den i mm som x y från baspunkten, @dx dy eller @längd<vinkel från senaste punkten, eller !x y på sidan; fungerar som ett klick
 Who created the project on the project server and when; not the drawing author below	Vem som skapade projektet på projektservern och när; inte ritningens författare nedan
 Who deleted an object is shown once the changes are saved	Vem som tog bort ett objekt visas när ändringarna har sparats

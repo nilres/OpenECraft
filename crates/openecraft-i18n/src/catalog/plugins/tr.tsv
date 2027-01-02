@@ -1376,6 +1376,7 @@ Report scheme: its filter, sort order and columns	Rapor düzeni: filtresi, sıra
 Report scheme; empty: the form of the report	Rapor düzeni; boş: raporun formu
 Report the scheme belongs to	Düzenin ait olduğu rapor
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Rapor, ör. terminal_diagram, terminal_lineup, cable_connections (yeni bir blok için gerekli)
+Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)	Birbirine başvurmayan gösterim türleri: kaynak>hedef, virgülle ayrılmış (single_line>multi_line, overview>multi_line; boş: tümü başvurur)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Görev alanında gerekli aydınlık şiddeti, lx cinsinden; 0: kullanımının veya odanın değeri
 Required illuminance on the working plane in lx; 0: that of the use	Çalışma düzleminde gerekli aydınlık şiddeti, lx cinsinden; 0: kullanımın değeri
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	Gerekli düzgünlük (en küçük bölü ortalama aydınlık şiddeti), 0 ila 1; 0: kullanımın değeri
@@ -2023,6 +2024,7 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {} is an enclosure already	{} zaten bir pano
 {} is no EPLAN variant of part {} and no symbol of the project	{} ne {} parçasının bir EPLAN varyantı ne de projenin bir sembolü
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} ana kütüphaneden farklı bir kütüphane öğesi değil (adlar, deneme çalıştırmasının listelediği gibi <kind>:<key> biçimindedir)
+{} is no pair from>to of representation types	{}, gösterim türlerinin kaynak>hedef çifti değil
 {} is no symbol of the project	{} projenin bir sembolü değil
 {} is not a connection point (TAG:PIN)	{} bir bağlantı noktası değil (ETİKET:PIN)
 {} is not a language of the project	{} projenin bir dili değil

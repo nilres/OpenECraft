@@ -1312,6 +1312,7 @@ Report scheme: its filter, sort order and columns	Rapportschema: het filter, de 
 Report scheme; empty: the form of the report	Rapportschema; leeg: het formulier van het rapport
 Report the scheme belongs to	Rapport waartoe het schema behoort
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Rapport, bijv. terminal_diagram, terminal_lineup, cable_connections (vereist voor een nieuw blok)
+Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)	Weergavetypen die niet naar elkaar verwijzen: van>naar, gescheiden door komma's (single_line>multi_line, overview>multi_line; leeg: alle verwijzen)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Vereiste verlichtingssterkte op het taakgebied in lx; 0: die van zijn gebruik of van de ruimte
 Required illuminance on the working plane in lx; 0: that of the use	Vereiste verlichtingssterkte op het werkvlak in lx; 0: die van het gebruik
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	Vereiste gelijkmatigheid (kleinste ten opzichte van gemiddelde verlichtingssterkte), 0 tot 1; 0: die van het gebruik
@@ -1934,6 +1935,7 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {} is an enclosure already	{} is al een behuizing
 {} is no EPLAN variant of part {} and no symbol of the project	{} is geen EPLAN-variant van artikel {} en geen symbool van het project
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} is geen bibliotheekitem dat van de hoofdbibliotheek verschilt (namen zijn <kind>:<key>, zoals de proefrun ze toont)
+{} is no pair from>to of representation types	{} is geen paar van>naar van weergavetypen
 {} is not a connection point (TAG:PIN)	{} is geen aansluitpunt (AANDUIDING:PIN)
 {} is not a language of the project	{} is geen taal van het project
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} is geen meldingscode zoals check die toont (bijv. wires.3f9a1c)

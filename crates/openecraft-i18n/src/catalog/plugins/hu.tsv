@@ -1311,6 +1311,7 @@ Report scheme: its filter, sort order and columns	Kimutatásséma: annak szűrő
 Report scheme; empty: the form of the report	Kimutatásséma; üres: a kimutatás űrlapja
 Report the scheme belongs to	A kimutatás, amelyhez a séma tartozik
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Kimutatás, pl. terminal_diagram, terminal_lineup, cable_connections (új blokkhoz kötelező)
+Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)	Egymásra nem hivatkozó ábrázolástípusok: honnan>hova, vesszővel elválasztva (single_line>multi_line, overview>multi_line; üres: mind hivatkozik)
 Required illuminance on the task area in lx; 0: that of its use or of the room	A látási feladat területén előírt megvilágítás lx-ben; 0: a használatáé vagy a helyiségé
 Required illuminance on the working plane in lx; 0: that of the use	A munkasíkon előírt megvilágítás lx-ben; 0: a használatáé
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	Előírt egyenletesség (legkisebb az átlagos megvilágításhoz), 0–1; 0: a használaté
@@ -1933,6 +1934,7 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {} is an enclosure already	A(z) {} már szekrény
 {} is no EPLAN variant of part {} and no symbol of the project	{} nem EPLAN-változata a(z) {} alkatrésznek, és nem is a projekt szimbóluma
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} nem olyan könyvtárelem, amely eltér a törzskönyvtártól (a nevek <kind>:<key> alakúak, ahogy a próbafutás felsorolja)
+{} is no pair from>to of representation types	{} nem ábrázolástípusok honnan>hova párja
 {} is not a connection point (TAG:PIN)	{} nem csatlakozási pont (AZONOSÍTÓ:TŰ)
 {} is not a language of the project	{} nem a projekt nyelve
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	A(z) {} nem a check által mutatott üzenetkód (pl. wires.3f9a1c)

@@ -1311,6 +1311,7 @@ Report scheme: its filter, sort order and columns	Schemă de raport: filtrul, or
 Report scheme; empty: the form of the report	Schemă de raport; gol: formularul raportului
 Report the scheme belongs to	Raportul căruia îi aparține schema
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Raport, de ex. terminal_diagram, terminal_lineup, cable_connections (obligatoriu pentru un bloc nou)
+Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)	Tipuri de reprezentare care nu se referă unul la altul: de la>la, separate prin virgule (single_line>multi_line, overview>multi_line; gol: toate se referă)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Iluminarea necesară pe zona de lucru în lx; 0: cea a utilizării sale sau a încăperii
 Required illuminance on the working plane in lx; 0: that of the use	Iluminarea necesară pe planul util în lx; 0: cea a utilizării
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	Uniformitate necesară (iluminarea minimă raportată la cea medie), de la 0 la 1; 0: cea a utilizării
@@ -1933,6 +1934,7 @@ z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei 
 {} is an enclosure already	{} este deja o carcasă
 {} is no EPLAN variant of part {} and no symbol of the project	{} nu este nici o variantă EPLAN a articolului {}, nici un simbol al proiectului
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} nu este un element de bibliotecă ce diferă de biblioteca principală (numele sunt <kind>:<key>, așa cum le listează rularea de probă)
+{} is no pair from>to of representation types	{} nu este o pereche de la>la de tipuri de reprezentare
 {} is not a connection point (TAG:PIN)	{} nu este un punct de conexiune (IDENTIFICATOR:PIN)
 {} is not a language of the project	{} nu este o limbă a proiectului
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} nu este un cod de mesaj așa cum îl afișează check (de ex. wires.3f9a1c)

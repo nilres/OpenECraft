@@ -1312,6 +1312,7 @@ Report scheme: its filter, sort order and columns	Schéma výkazu: jeho filtr, �
 Report scheme; empty: the form of the report	Schéma výkazu; prázdné: formulář výkazu
 Report the scheme belongs to	Výkaz, ke kterému schéma patří
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Výkaz, např. terminal_diagram, terminal_lineup, cable_connections (povinné pro nový blok)
+Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)	Typy zobrazení, které na sebe neodkazují: z>na, oddělené čárkami (single_line>multi_line, overview>multi_line; prázdné: odkazují všechny)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Požadovaná osvětlenost na oblasti zrakového úkolu v lx; 0: hodnota jejího využití nebo místnosti
 Required illuminance on the working plane in lx; 0: that of the use	Požadovaná osvětlenost na pracovní rovině v lx; 0: hodnota využití
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	Požadovaná rovnoměrnost (nejmenší ku průměrné osvětlenosti), 0 až 1; 0: hodnota využití
@@ -1934,6 +1935,7 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {} is an enclosure already	{} je již skříň
 {} is no EPLAN variant of part {} and no symbol of the project	{} není variantou EPLAN artiklu {} ani symbolem projektu
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} není položka knihovny, která se liší od hlavní knihovny (názvy jsou <kind>:<key>, jak je vypisuje zkušební běh)
+{} is no pair from>to of representation types	{} není dvojice z>na typů zobrazení
 {} is not a connection point (TAG:PIN)	{} není přípojný bod (TAG:PIN)
 {} is not a language of the project	{} není jazykem projektu
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} není kód hlášení, jak jej zobrazuje check (např. wires.3f9a1c)

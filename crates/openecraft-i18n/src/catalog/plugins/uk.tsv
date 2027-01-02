@@ -1311,6 +1311,7 @@ Report scheme: its filter, sort order and columns	Схема звіту: її ф
 Report scheme; empty: the form of the report	Схема звіту; порожньо: форма звіту
 Report the scheme belongs to	Звіт, до якого належить схема
 Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Звіт, напр. terminal_diagram, terminal_lineup, cable_connections (обов’язково для нового блоку)
+Representation types that do not refer to each other: from>to, separated by commas (single_line>multi_line, overview>multi_line; empty: all refer)	Типи подання, які не посилаються один на одного: від>до, через кому (single_line>multi_line, overview>multi_line; порожньо: посилаються всі)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Потрібна освітленість у зоні зорової задачі в lx; 0: значення її призначення або приміщення
 Required illuminance on the working plane in lx; 0: that of the use	Потрібна освітленість на робочій площині в lx; 0: значення призначення
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	Потрібна рівномірність (найменша до середньої освітленості), від 0 до 1; 0: значення призначення
@@ -1933,6 +1934,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основи с
 {} is an enclosure already	{} уже є корпусом
 {} is no EPLAN variant of part {} and no symbol of the project	{} не є ні варіантом EPLAN виробу {}, ні символом проєкту
 {} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} не є елементом бібліотеки, що відрізняється від основної бібліотеки (імена мають вигляд <kind>:<key>, як їх перелічує пробний запуск)
+{} is no pair from>to of representation types	{} не є парою від>до типів подання
 {} is not a connection point (TAG:PIN)	{} не є точкою підключення (TAG:PIN)
 {} is not a language of the project	{} не є мовою проєкту
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} не є кодом повідомлення, як його показує check (напр. wires.3f9a1c)

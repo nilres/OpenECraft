@@ -4,7 +4,8 @@ use crate::session::Session;
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::model::{ContactImageForm, ContactImagePlace, CrossRefs, InterruptionMode, XrefPage, XrefStructure};
 use openecraft_core::references;
-use openecraft_i18n::tr;
+use super::go_to_ui::representation_title;
+use openecraft_i18n::{tr, tr_fmt};
 
 /// The cross reference settings `after` instead of the project's, as an edit that stays open while the user types or
 /// clicks: one undo step at the commit after the gesture.
@@ -72,6 +73,37 @@ pub fn display_field(ui: &mut egui::Ui, id: &str, own: &str, inherit: &'static s
     .response
     .on_hover_text(tr("Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows"));
     (chosen != own).then_some(chosen)
+}
+
+/// The table of the representation types: a row per type a function is drawn in, a column per type it refers to.
+pub fn reference_table(ui: &mut egui::Ui, x: &mut CrossRefs) {
+    use openecraft_core::representation::referring_types;
+    egui::CollapsingHeader::new(tr("Which representation types refer to each other")).id_salt("reference_table").default_open(!x.unreferred.is_empty()).show(ui, |ui| {
+        egui::ScrollArea::horizontal().id_salt("reference_table").show(ui, |ui| {
+            egui::Grid::new("reference_table").striped(true).show(ui, |ui| {
+                ui.weak(tr("From / to"));
+                for to in referring_types() {
+                    ui.label(representation_title(to.key));
+                }
+                ui.end_row();
+                for from in referring_types() {
+                    ui.label(representation_title(from.key));
+                    for to in referring_types() {
+                        let at = x.unreferred.iter().position(|(a, b)| a == from.key && b == to.key);
+                        let mut on = at.is_none();
+                        let hint = tr_fmt!("A function drawn in {} shows its cross references to {}", representation_title(from.key), representation_title(to.key));
+                        if ui.checkbox(&mut on, "").on_hover_text(hint).changed() {
+                            match at {
+                                Some(i) => drop(x.unreferred.remove(i)),
+                                None => x.unreferred.push((from.key.into(), to.key.into())),
+                            }
+                        }
+                    }
+                    ui.end_row();
+                }
+            });
+        });
+    });
 }
 
 pub fn contact_image_place_title(p: ContactImagePlace) -> &'static str {
