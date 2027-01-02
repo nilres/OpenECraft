@@ -158,7 +158,7 @@ fn linked_mut(prj: &mut Project) -> impl Iterator<Item = &mut SymbolInst> {
         pg.symbols.iter_mut().chain(pg.switched_off.iter_mut().flat_map(|s| s.item.symbols_mut()))
     }
     let held = &mut prj.model_options;
-    let off = held.switched_off_pages.iter_mut().chain(&mut held.lost).flat_map(|p| {
+    let off = held.off_pages_mut().flat_map(|p| {
         let (page, item) = match &mut p.item {
             Item::Page(pg) => (Some(on_page(pg)), None),
             item => (None, Some(item.symbols_mut())),

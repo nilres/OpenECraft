@@ -153,7 +153,9 @@ Active: a filter that is not active stays in the form and keeps every row	Акт
 Actuators on the door	Органы управления на двери
 Add I/O point texts	Добавить тексты точки ввода-вывода
 Add a command	Добавить команду
+Add a fixing here	Добавить крепление здесь
 Add a level	Добавить уровень
+Add a protection	Добавить защиту
 Add a spare terminal	Добавить резервную клемму
 Add a standard	Добавить стандарт
 Add a target language to translate the project texts.	Добавьте целевой язык, чтобы переводить тексты проекта.
@@ -843,6 +845,7 @@ Delete template	Удалить шаблон
 Delete the group	Удалить группу
 Delete the layer; its items move to the default layer	Удалить слой; его объекты переносятся на слой по умолчанию
 Delete the property and all its values	Удалить свойство со всеми значениями
+Delete the segment	Удалить сегмент
 Delete the symbol {}?	Удалить символ {}?
 Delete this view	Удалить этот вид
 Delete this workspace	Удалить это рабочее пространство
@@ -1211,6 +1214,7 @@ Fit page	По размеру листа
 Fits {}	Подходит к {}
 Fitted	Установлена
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Вписывается в прямоугольник с сохранением пропорций (PNG, JPEG)
+Fixing {} added	Крепление {} добавлено
 Float	Открепить
 Floor	Днище
 Floor above ground	Пол над землёй
@@ -1366,6 +1370,7 @@ Heights above floor (IEC 60204-1)	Высоты над полом (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Удерживается при щелчке, перемещении или прокрутке. Ctrl в macOS — Cmd.
 Help	Справка
 Hide PV modules	Скрыть модули ФЭ
+Hide harnesses	Скрыть жгуты
 Hide pane to edge	Скрыть панель к краю
 Hide the Discord button (shown again in Settings › Appearance)	Скрыть кнопку Discord (вернуть: Настройки › Оформление)
 Hide the details, the buttons and the note	Скрыть подробности, кнопки и заметку
@@ -1542,6 +1547,7 @@ Its pages replace the pages taken out	Его листы заменяют вын�
 Its wires take their values from the potential or the project default again	Его провода снова получают значения от потенциала или значения проекта по умолчанию
 Join collinear wires	Объединить коллинеарные провода
 Join identifiers that get the same text	Объединить идентификаторы с одинаковым новым текстом
+Join the segments here	Соединить сегменты здесь
 Joins	Соединяет
 Joins the identifier that exists	Объединяется с существующим идентификатором
 Joins wire pieces in a line where nothing else connects (current page)	Объединяет отрезки проводов на одной линии, к которым больше ничего не подключено (текущий лист)
@@ -1550,6 +1556,7 @@ Jumps over the other:	Перескакивает через другой:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Распределительные коробки, коробки для подключения стационарных приборов и дымовые извещатели
 K, Q, MM …	K, Q, MM …
 Keep	Оставить
+Keep a wire out of it	Не вести через него провод
 Keep connections	Сохранять соединения
 Keep its content	Сохранить её содержимое
 Keep on this page	Оставить на этом листе
@@ -1608,7 +1615,9 @@ Layout checks	Проверки компоновки
 Layout properties	Свойства компоновки
 Layout space	Монтажное пространство
 Layout spaces	Монтажные пространства
+Lead a wire through it	Провести провод через него
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	Провести трассу через точку здесь: перетащите её, чтобы заново проложить провод, кабель или трубку с сохранением радиуса изгиба и в стороне от всего
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Не показывать в 3D-виде спроектированные жгуты: их сегменты, защиту и крепления
 Leave out the ceilings of the rooms and the roofs in the 3D view	Скрыть потолки помещений и крыши в 3D-виде
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	В 3D-виде не показывать крышки всех кабельных каналов: провода в них становятся видны
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Не показывать модули фотоэлектрических полей в 3D-виде: видны рейки, кровельные крюки, опоры, заземление и кабели
@@ -1924,6 +1933,7 @@ New scenario	Новый сценарий
 New schematic page	Новый лист схемы
 New scheme	Новая схема
 New section	Новый раздел
+New segment to	Новый сегмент к
 New shaft	Новая шахта
 New stair	Новая лестница
 New standard, e.g. acme	Новый стандарт, напр. acme
@@ -2031,6 +2041,7 @@ No terminal strips: place terminals in a schematic first.	Нет клеммны�
 No user symbols yet. Create one or copy a built-in symbol.	Пользовательских символов пока нет. Создайте символ или скопируйте встроенный.
 No voltage: no source reaches this wire	Нет напряжения: ни один источник не доходит до этого провода
 Node	Узел
+Node {} and segment {} added	Узел {} и сегмент {} добавлены
 None – draw it with the redline / greenline tools of the toolbar.	Нет – рисуйте их инструментами красной / зелёной правки на панели инструментов.
 None – editing a page or the project data locks it.	Нет – изменение листа или данных проекта блокирует их.
 None: it stays dark	Нет: остаётся тёмным
@@ -2502,6 +2513,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Группы свойств
 Property placement	Размещение свойств
 Property removed with {} values	Свойство удалено, значений: {}
+Protection {} added	Защита {} добавлена
 Publish	Опубликовать
 Punch of the size, else contour	Пуансон нужного размера, иначе контур
 Punching code	Код пробивки
@@ -2761,6 +2773,7 @@ Routing around symbols	Обход символов
 Routing path	Путь прокладки
 Routing path {} – double-click or Enter to finish	Путь прокладки {} – двойной щелчок или Enter – завершить
 Routing paths	Пути прокладки
+Routing rule set for the wire {}	Правило прокладки задано для провода {}
 Routing the cables and wires again… the routes shown are from before the last change	Кабели и провода прокладываются заново… показаны трассы до последнего изменения
 Row	Строка
 Row distance	Расстояние между рядами
@@ -2889,8 +2902,11 @@ See-through PV modules	Прозрачные модули ФЭ
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Вид со стороны сочленения; цвета соответствуют проводам и жилам кабелей на контактах.
 Segment table	Таблица сегментов
 Segment {}	Сегмент {}
+Segment {} added	Сегмент {} добавлен
+Segment {} deleted	Сегмент {} удалён
 Segment {} shares its id with another segment and cannot be changed here	Сегмент {} имеет тот же ID, что и другой сегмент, и не может быть изменён здесь
 Segments	Участки
+Segments joined to {}	Сегменты соединены в {}
 Segregation	Разделение
 Segregation factor	Коэффициент разделения
 Select / move (Esc)	Выбрать / переместить (Esc)
@@ -3107,6 +3123,7 @@ Spline	Сплайн
 Split down	Разделить вниз
 Split project	Разделённый проект
 Split right	Разделить вправо
+Split the segment here	Разделить сегмент здесь
 Stamp	Штамп
 Standard form of the report	Стандартная форма отчёта
 Standard size	Стандартный размер

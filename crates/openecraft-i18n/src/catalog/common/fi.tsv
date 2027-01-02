@@ -634,6 +634,7 @@ No level {} in {}	Kerrosta {} ei löydy kohteesta {}
 No line type {}	Viivatyyppiä {} ei löydy
 No machine {}	Konetta {} ei ole
 No macro named {}	Ei makroa nimeltä {}
+No node {}	Solmua {} ei ole
 No numbering scheme of the revision index {}	Revisioindeksin numerointikaavaa {} ei löydy
 No observer {}	Ei tarkkailijaa {}
 No page named {}	Ei sivua nimeltä {}
