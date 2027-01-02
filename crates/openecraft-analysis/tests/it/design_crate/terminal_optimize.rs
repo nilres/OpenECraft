@@ -405,5 +405,5 @@ fn a_terminal_with_a_level_not_placed_yet_is_left_alone() {
     part(&mut prj, "ACME.PAIR", "1 2");
     let done = run(&mut prj, &[], &Options { parts: [(Class::Normal, "ACME.PAIR".to_string())].into(), ..Options::default() }).unwrap();
     assert!(done.made.is_empty());
-    assert!(done.left.iter().any(|l| l.reason.contains("multi-level")));
+    assert!(done.left.iter().any(|l| l.why.contains("multi-level")));
 }
