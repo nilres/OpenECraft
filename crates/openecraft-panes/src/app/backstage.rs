@@ -100,7 +100,7 @@ pub fn export_icon(e: &openecraft_api::Exporter) -> Icon {
         _ if name == "dxf_zip" || name == "dwg_zip" => Icon::Line,
         _ if name == "dictionary" => Icon::Languages,
         _ if name == "device_tags" => Icon::Device,
-        _ if ["manufacturing_package", "copper_bar_program", "cnc_programs"].contains(&name) => Icon::Drill,
+        _ if name == "manufacturing_package" || name == "cnc_programs" || name.starts_with("copper_bar") => Icon::Drill,
         "pdf" | "html" => Icon::Print,
         "svg" | "png" | "jpg" | "bmp" | "gif" | "tiff" => Icon::Image,
         "dxf" | "dwg" | "vsdx" => Icon::Line,

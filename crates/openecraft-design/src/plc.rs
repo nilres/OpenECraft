@@ -37,6 +37,9 @@ pub struct Point {
     /// The symbolic address target tracking determined (E-10-037, E-10-038); empty while
     /// `project.plc_symbolic_automatic` is off.
     pub determined: String,
+    /// The user-defined data type the symbolic address is in (E-10-039): its name and its data type.
+    pub udt_name: String,
+    pub udt_type: String,
     pub direction: Option<bool>,
     /// Function definition group (E-10-175): a supply point has no direction and no address.
     pub group: crate::model::plc_hw::PointGroup,
@@ -52,6 +55,15 @@ impl Point {
     /// The symbolic address shown: the one entered, else the one determined (E-10-036).
     pub fn shown_symbolic(&self) -> &str {
         Some(self.symbolic.trim()).filter(|s| !s.is_empty()).unwrap_or(self.determined.trim())
+    }
+
+    /// The symbolic address the PLC program uses: the one shown after the name of the user-defined data type it is in
+    /// (E-10-039), e.g. `Motor1.Start`; empty for a point without a symbolic address.
+    pub fn full_symbolic(&self) -> String {
+        match (self.udt_name.trim(), self.shown_symbolic()) {
+            ("", symbolic) | (_, symbolic @ "") => symbolic.to_string(),
+            (udt, symbolic) => format!("{udt}.{symbolic}"),
+        }
     }
 
     pub fn io_kind(&self) -> &'static str {
@@ -335,6 +347,7 @@ pub fn representations(prj: &Project, nl: &Netlist) -> Vec<Point> {
             let chosen = Some(&data.data_type).filter(|t| !t.is_empty() && !t.eq_ignore_ascii_case("BOOL"));
             let analog_type = analog_type.map(|t| chosen.cloned().unwrap_or(t));
             let flag = |key: &str| s.own(prj, key).is_some_and(|v| v.trim() == "true");
+            let text = |key: &str| s.own(prj, key).map(|v| v.trim().to_string()).unwrap_or_default();
             let fail_safe = safety_signal(&data.signal_type) || flag("plc.fail_safe");
             if group == crate::model::plc_hw::PointGroup::PowerSupply && data.channel.is_empty() {
                 untyped_supplies.push(v.len());
@@ -359,6 +372,8 @@ pub fn representations(prj: &Project, nl: &Netlist) -> Vec<Point> {
                 symbolic: s.own(prj, "plc.symbolic").map(|v| v.into_owned()).unwrap_or_default(),
                 // A supply point leads to whatever is on its supply.
                 determined: if tracking && !group.is_supply() { determine(prj, nl, &symbols, pi, si, signal_pin, def.digital_input().or_else(|| def.analog_input())) } else { String::new() },
+                udt_name: text("plc.udt_name"),
+                udt_type: text("plc.udt_type"),
                 direction: (!group.is_supply()).then_some(input),
                 group,
                 subdevice: point_subdevice(prj, s),
@@ -632,8 +647,9 @@ pub fn tags_in(prj: &Project, nl: &Netlist, charset: &Charset) -> (Vec<(String, 
     for p in points(prj, nl) {
         if p.direction.is_none() || p.address.is_empty() {continue;}
         let fallback = format!("{}_{}", p.card, p.address);
-        let name = if !p.shown_symbolic().is_empty() {
-            names.name(p.shown_symbolic(), &fallback, true)
+        let symbolic = p.full_symbolic();
+        let name = if !symbolic.is_empty() {
+            names.name(&symbolic, &fallback, true)
         } else if !p.function_text.trim().is_empty() {
             names.name(&p.function_text, &fallback, false)
         } else {
@@ -1056,7 +1072,7 @@ pub fn duplicate_addresses(prj: &Project, nl: &Netlist) -> Vec<(String, Vec<Poin
 }
 
 /// Symbolic addresses used by more than one point of an address space (E-10-036), compared
-/// without case as PLC tools do. The points of a safety channel pair share theirs: a pair counts once,
+/// without case as PLC tools do, with the user-defined data type they are in (E-10-039). The points of a safety channel pair share theirs: a pair counts once,
 /// so two pairs on one symbolic address are listed.
 pub fn duplicate_symbols(prj: &Project, nl: &Netlist) -> Vec<(String, Vec<Point>)> {
     let all = points(prj, nl);
@@ -1064,13 +1080,13 @@ pub fn duplicate_symbols(prj: &Project, nl: &Netlist) -> Vec<(String, Vec<Point>
     let mut by: BTreeMap<(String, String), Vec<Point>> = BTreeMap::new();
     let mut seen = HashSet::new();
     for p in all.iter().filter(|p| !p.shown_symbolic().is_empty()) {
-        let symbol = p.shown_symbolic().to_lowercase();
+        let symbol = p.full_symbolic().to_lowercase();
         if paired.get(&p.id).is_some_and(|pair| !seen.insert((symbol.clone(), pair.clone()))) {
             continue;
         }
         by.entry((crate::plc_hw::card_domain(prj, &p.card), symbol)).or_default().push(p.clone());
     }
-    by.into_values().filter(|v| v.len() > 1).map(|v| (v[0].shown_symbolic().to_string(), v)).collect()
+    by.into_values().filter(|v| v.len() > 1).map(|v| (v[0].full_symbolic(), v)).collect()
 }
 
 /// Apply a PLC overview row without changing the other channels of its module.

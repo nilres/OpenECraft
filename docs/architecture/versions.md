@@ -136,6 +136,8 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 
 **Interruption points**
 
+- The further settings of how a cross reference is written and the prefixes by kind of target page (`CrossRefs::format`, F07.4).
+- The representation types that do not refer to each other (`CrossRefs::unreferred`, F07.1).
 - The text of interruption points on fluid lines (`CrossRefs::fluid_interruption_text`, F17.10).
 - The rows and the limit of the references of an interruption point (`CrossRefs::interruption_columns`, `interruption_limit`, F07.3).
 - An interruption point can be the source of a star (`function.star_source`, F07.3); 0.1.8 keeps the value and does not read it.
@@ -152,12 +154,14 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The shield a cable shield symbol connects (`SymbolInst::shield`, [#2749](https://github.com/nilres/OpenECraft/issues/2749)).
 - The function text of a cable and its cores with cross-section (built-in properties 551 and 552, `cable.function_text`, `cable.size`, [#2762](https://github.com/nilres/OpenECraft/issues/2762)).
 - How the routes laid by hand lie (`RouteRule::way`).
+- The extra length a device gives the field cables that end at it (built-in property 565, `device.field_cable_extra_length`, F09.13).
 
 **PLC**
 
 - The active point of a safety channel pair (built-in property 545, `plc.active_channel`, F10.2 PR 2).
 - A point without sensor / actuator search and the settings of target tracking of symbolic addresses (built-in properties 546 to 548, `plc.no_target_search`, `project.plc_symbolic_automatic`, `project.plc_symbolic_fallback`, F10.6 PR 1).
 - What target tracking takes as a target and the address scheme of new PLC stations (built-in properties 563 and 564, `project.plc_targets_alike`, `project.plc_scheme`, F10.9 PR 2).
+- The user-defined data type a symbolic address is in (built-in properties 566 and 567, `plc.udt_name`, `plc.udt_type`, F10.6 PR 2).
 
 **Macros, options and generated pages**
 
@@ -227,3 +231,4 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The width of the holding tabs of milled cutouts and the edge lengths that get them, the second program that cuts these tabs and the end of its name (`Strategy::tab_width`, `tabs_from`, `rework`, `rework_suffix`, F26.4).
 - How the NC data of the sheets is written as DXF and DWG (`Manufacturing::nc_dxf`: layers, colours, limit diameter, circles of tapped holes, file name, F26.6), left out at its default.
 - A mark of the wiring assistant can say that a wire is connected at one end only or is locked (`WiringMark::step`, `WiringMark::locked`, F26.11). A wire at one end, and a locked one that is not wired, is stored as a problem, so that a build from before these fields never shows it as wired.
+- The wires the wire machines got, as they were then, and the ID of the project they are the record of (`Manufacturing::wire_exports`, `wire_exports_of`, F26.8), left out while nothing is recorded.

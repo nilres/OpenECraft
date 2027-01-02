@@ -517,6 +517,7 @@ fn the_panel_commands_make_typed_steps_that_undo() {
         c.step("arrange_panel_items", args);
     }
     c.step("place_panel_device", json!({ "enclosure": "+CAB2", "tag": "-X1", "part": part, "single_part": true, "width": 8, "height": 50, "depth": 30 }));
+    c.step("place_devices_in_row", json!({ "enclosure": "+CAB2", "tags": ["-K1"], "x": 200, "y": 300, "direction": "bottom" }));
     c.step("place_cabinet_device", json!({ "enclosure": "+CAB2", "tag": "-K1", "x": 50, "y": 50 }));
     let e = c.prj.layout.enclosures.iter().find(|e| e.name == "+CAB1").unwrap();
     let (rail, device) = (e.items.iter().find(|i| i.kind == panel::ItemKind::Rail).unwrap().id, e.items.iter().find(|i| i.kind == panel::ItemKind::Device).unwrap().id);
@@ -892,6 +893,29 @@ fn rails_and_ducts_are_placed_and_deleted() {
     assert_eq!(items(&s).len(), 2, "a failed command deletes nothing");
     assert_eq!(run(&mut s, "delete_panel_items", json!({ "enclosure": "+CAB9", "ids": [duct["id"]] })).unwrap()["deleted"], 1);
     assert_eq!(items(&s).iter().map(|i| i.kind).collect::<Vec<_>>(), [ItemKind::Rail]);
+}
+
+#[test]
+fn devices_are_placed_in_a_row_on_a_rail() {
+    let mut s = demo();
+    run(&mut s, "add_enclosure", json!({ "name": "+NEW1", "width": 600, "height": 800, "depth": 250 })).unwrap();
+    let rail = run(&mut s, "place_profile", json!({ "enclosure": "+NEW1", "part": panel::RAIL_PART, "x": 50, "y": 200, "length": 400 })).unwrap();
+    // The devices of the demo move over in a row.
+    let tags: Vec<String> = s.project().unwrap().layout.enclosures[0].items.iter().filter(|i| i.kind == ItemKind::Device && i.face == Face::Plate && i.terminal.is_empty()).map(|i| i.tag.clone()).take(3).collect();
+    assert_eq!(tags.len(), 3);
+    let out = run(&mut s, "place_devices_in_row", json!({ "enclosure": "+NEW1", "tags": tags, "x": 60, "y": 180, "gap": 5 })).unwrap();
+    let items = out["items"].as_array().unwrap();
+    assert_eq!((items.len(), &out["left"]), (3, &json!([])));
+    for pair in items.windows(2) {
+        let (a, b) = (&pair[0], &pair[1]);
+        assert!((b["x"].as_f64().unwrap() - a["x"].as_f64().unwrap() - a["w"].as_f64().unwrap() - 5.0).abs() < 0.01, "{a} {b}");
+        assert_eq!(b["mounted_on"], rail["id"]);
+    }
+    for (wrong, value) in [("tags", json!(["-NONE9"])), ("tags", json!([""])), ("direction", json!("inwards")), ("gap", json!(-1))] {
+        let mut args = json!({ "enclosure": "+NEW1", "tags": tags });
+        args[wrong] = value;
+        assert!(run(&mut s, "place_devices_in_row", args).is_err(), "{wrong}");
+    }
 }
 
 #[test]

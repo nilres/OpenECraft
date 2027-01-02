@@ -73,6 +73,31 @@ Abisolierlängen, Kontakten und Dichtungen), auch in den Formaten von Komax
 Topologie, Schutzelemente, Befestigungen, Endenbehandlung und weitere Teile von der
 Kommandozeile und über MCP.
 
+Auch die Einzeladern eines Schaltschranks kommen in diese vier Listen: `source` wählt
+`harness`, `panel` (die im Schaltschrankaufbau verlegten Leitungen, die zu keinem Kabelbaum
+gehören und keine Kabelader sind) oder `all`, `enclosure` einen Schrank. Ohne sie enthalten
+die Listen die Kabelbäume, in einem Projekt ohne Kabelbäume die Schrankleitungen. Eine
+Leitung, die in einen anderen Schrank weiterläuft, steht in der Liste des Schranks, in dem
+sie beginnt, und wird so nur einmal zugeschnitten. Die Längen sind die der Verlegung im
+Schrank, Abisolierlängen und Aderendhülsen die der Leitungsenden; bei einer Zwillingshülse
+steht der Artikel einmal, bei der ersten ihrer beiden Leitungen, die in der Liste ist.
+Verbindungen, die der Schaltschrankaufbau nicht verlegen konnte, haben keine Länge und
+fehlen: zuerst die offenen Leitungen prüfen.
+
+**Nur Neues:** Das Projekt kann festhalten, welche Leitungen der Automat bekam. *Neue
+Leitungen speichern…* unter *Layoutbereich › Bearbeitung* speichert die Leitungen, die seit
+der letzten Liste neu oder geändert sind, und hält sie fest (Parameter `scope=new` der vier
+Listen, danach `mark_wires_exported`). Eine Leitung gilt als geändert, wenn Nummer, Farbe,
+Querschnitt, Zuschnittlänge, Abisolierlängen, Kontakte oder Dichtungen abweichen, nicht wenn
+ein Gerät umbenannt wird. `wire_removals` listet die exportierten Leitungen, die nicht mehr
+gebraucht werden: `deleted` (gelöscht), `changed` (der zuvor gefertigte Stand) und
+`not_routed` (noch verbunden, aber jetzt ohne Weg oder ohne Länge). Auch eine Einzelleitung,
+die zur Kabelader wurde, und eine Ader, die zur Einzelleitung wurde, gelten als geändert; die
+Liste nennt das Kabel und die Ader von damals. Eine Leitung ohne Länge wartet, bis sie eine
+hat, und eine Kopie des Projekts beginnt ohne diese Aufzeichnung. *Ausgebaut*
+(`forget_exported_wires`) entfernt die gelöschten und geänderten, `wire_export_status` zählt
+alle. Die Produktions-Leitungsliste (`wire_list`) enthält immer jede Leitung.
+
 ## Nagelbrettzeichnungen
 
 Maßstäbliche Nagelbretter: das Bündel als Äste von einem gemeinsamen Knoten zu den
