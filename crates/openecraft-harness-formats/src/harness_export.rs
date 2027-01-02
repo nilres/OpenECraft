@@ -7,6 +7,7 @@
 
 use crate::analysis::Analysis;
 use crate::export3d::{EnclosureScene, Solid};
+use crate::harness::shapes::{self, Form};
 use crate::harness::topology::{self, Topology};
 use crate::harness::{self, Harness, HarnessWire, Wired};
 use crate::model::line::{Shield, ShieldExtent};
@@ -317,63 +318,24 @@ fn tube(points: &[V3], r: f32) -> Vec<Tri> {
     out
 }
 
-/// The part of a polyline between the fractions `a` and `b` of its length.
-fn sub_polyline(points: &[V3], a: f32, b: f32) -> Vec<V3> {
-    let total = topology::polyline_length(points);
-    let (a, b) = (a.clamp(0.0, 1.0) * total, b.clamp(0.0, 1.0) * total);
-    let mut out = vec![topology::point_at(points, a / total.max(1e-6))];
-    let mut run = 0.0;
-    for w in points.windows(2) {
-        run += dist(w[0], w[1]);
-        if run > a && run < b {
-            out.push(w[1]);
-        }
-    }
-    out.push(topology::point_at(points, b / total.max(1e-6)));
-    out
-}
-
 fn cube(at: V3, size: f32) -> Vec<Tri> {
     let c = view(at);
     let h = size / 2.0;
     box_triangles([c[0] - h, c[1] - h, c[2] - h], [c[0] + h, c[1] + h, c[2] + h])
 }
 
-/// The solids of a harness: the segments as tubes of their bundle diameter, the
-/// protections over them, fixings, connectors and branch points.
+/// The solids of a harness ([`shapes`]).
 pub fn solids(prj: &Project, an: &Analysis, h: &Harness) -> Vec<Solid> {
-    let t = an.harness_topology(prj, h);
-    let solid = |name: String, color: [u8; 3], triangles: Vec<Tri>| Solid { name, color, transparent: false, triangles, colors: Vec::new() };
-    let mut out = Vec::new();
-    for s in &t.segments {
-        out.push(solid(s.name.clone(), [60, 60, 60], tube(&s.points, (s.diameter / 2.0).max(1.0))));
-    }
-    for p in &h.protections {
-        let segs = t.covered(&p.segment);
-        let color = match p.kind {
-            harness::ProtectionKind::Tape => [20, 20, 20],
-            harness::ProtectionKind::Tube | harness::ProtectionKind::HeatShrink => [30, 30, 30],
-            harness::ProtectionKind::CorrugatedTube => [90, 90, 95],
-            harness::ProtectionKind::Sleeve => [40, 40, 120],
-        };
-        let tris: Vec<Tri> = segs.iter().flat_map(|&si| tube(&sub_polyline(&t.segments[si].points, p.start.min(p.end), p.end.max(p.start)), t.segments[si].diameter / 2.0 + 1.5)).collect();
-        out.push(solid(p.name.clone(), color, tris));
-    }
-    for f in &h.fixings {
-        if let Some(si) = t.segment_index(&f.segment) {
-            let s = &t.segments[si];
-            out.push(solid(f.name.clone(), [235, 235, 225], cube(topology::point_at(&s.points, f.location), s.diameter + 6.0)));
-        }
-    }
-    for (i, n) in t.nodes.iter().enumerate() {
-        if n.connectors.is_empty() {
-            let d = t.segments.iter().filter(|s| s.start == i || s.end == i).map(|s| s.diameter).fold(0.0, f32::max);
-            out.push(solid(n.name.clone(), [60, 60, 60], cube(n.pos, d.max(2.0))));
-        } else {
-            out.push(solid(n.connectors.join(" "), [200, 170, 60], cube(n.pos, 20.0)));
-        }
-    }
-    out
+    shapes::of(h, &an.harness_topology(prj, h))
+        .into_iter()
+        .map(|s| {
+            let triangles = match s.form {
+                Form::Tubes(tubes) => tubes.iter().flat_map(|(points, r)| tube(points, *r)).collect(),
+                Form::Cube(at, edge) => cube(at, edge),
+            };
+            Solid { name: s.name, color: s.color, transparent: false, triangles, colors: Vec::new() }
+        })
+        .collect()
 }
 
 /// The harnesses (all, or the one `tag`) as scenes for the 3D exports of `openecraft-formats`.

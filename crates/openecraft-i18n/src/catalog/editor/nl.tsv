@@ -153,8 +153,10 @@ Active: a filter that is not active stays in the form and keeps every row	Actief
 Actuators on the door	Bedieningselementen in de deur
 Add I/O point texts	Teksten van een I/O-punt toevoegen
 Add a command	Een opdracht toevoegen
+Add a fixing here	Bevestiging hier toevoegen
 Add a level	Niveau toevoegen
 Add a medium	Medium toevoegen
+Add a protection	Bescherming toevoegen
 Add a spare terminal	Reserveklem toevoegen
 Add a standard	Norm toevoegen
 Add a target language to translate the project texts.	Voeg een doeltaal toe om de projectteksten te vertalen.
@@ -848,6 +850,7 @@ Delete template	Sjabloon verwijderen
 Delete the group	De groep verwijderen
 Delete the layer; its items move to the default layer	De laag verwijderen; de elementen ervan gaan naar de standaardlaag
 Delete the property and all its values	Eigenschap met alle waarden verwijderen
+Delete the segment	Segment verwijderen
 Delete the symbol {}?	Het symbool {} verwijderen?
 Delete this view	Deze weergave verwijderen
 Delete this workspace	Deze werkruimte verwijderen
@@ -1216,6 +1219,7 @@ Fit page	Pagina passend maken
 Fits {}	Past op {}
 Fitted	Aangebracht
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	In de rechthoek ingepast met behoud van de beeldverhouding (PNG, JPEG)
+Fixing {} added	Bevestiging {} toegevoegd
 Float	Losmaken
 Floor	Bodem
 Floor above ground	Vloer boven maaiveld
@@ -1371,6 +1375,7 @@ Heights above floor (IEC 60204-1)	Hoogten boven vloer (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Ingedrukt bij klikken, verplaatsen of scrollen. Ctrl is Cmd op macOS.
 Help	Help
 Hide PV modules	PV-modules verbergen
+Hide harnesses	Kabelbomen verbergen
 Hide pane to edge	Paneel naar rand verbergen
 Hide the Discord button (shown again in Settings › Appearance)	Discord-knop verbergen (weer tonen via Instellingen › Weergave)
 Hide the details, the buttons and the note	De details, de knoppen en de notitie verbergen
@@ -1547,6 +1552,7 @@ Its pages replace the pages taken out	De pagina's ervan vervangen de afgesplitst
 Its wires take their values from the potential or the project default again	De draden ervan nemen hun waarden weer over van de potentiaal of de projectstandaard
 Join collinear wires	Draden op één lijn samenvoegen
 Join identifiers that get the same text	Aanduidingen die dezelfde tekst krijgen samenvoegen
+Join the segments here	Segmenten hier samenvoegen
 Joins	Verbindt
 Joins the identifier that exists	Wordt samengevoegd met de bestaande aanduiding
 Joins wire pieces in a line where nothing else connects (current page)	Voegt draadstukken op één lijn samen waar verder niets op aansluit (huidige pagina)
@@ -1555,6 +1561,7 @@ Jumps over the other:	Springt over de andere:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Aftakdozen, aansluitdozen voor vast aangesloten apparaten en rookmelders
 K, Q, MM …	K, Q, MM …
 Keep	Behouden
+Keep a wire out of it	Een draad erbuiten houden
 Keep connections	Verbindingen behouden
 Keep its content	Inhoud behouden
 Keep on this page	Op deze pagina bewaren
@@ -1613,7 +1620,9 @@ Layout checks	Lay-outcontroles
 Layout properties	Lay-outeigenschappen
 Layout space	Montageruimte
 Layout spaces	Montageruimten
+Lead a wire through it	Een draad erdoor leiden
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	De route hier door een punt leiden: sleep het om de draad, kabel of buis opnieuw te routeren, met zijn buigradius en vrij van alles
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	De bundels van de ontworpen kabelbomen weglaten in de 3D-weergave: hun segmenten, beschermingen en bevestigingen
 Leave out the ceilings of the rooms and the roofs in the 3D view	De plafonds van de ruimtes en de daken weglaten in de 3D-weergave
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	In de 3D-weergave de deksels van alle kabelgoten weglaten: de draden erin zijn zichtbaar
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	De modules van de PV-velden in de 3D-weergave weglaten: rails, dakhaken, montagevoeten, aarding en bekabeling worden zichtbaar
@@ -1929,6 +1938,7 @@ New scenario	Nieuw scenario
 New schematic page	Nieuwe schemapagina
 New scheme	Nieuw schema
 New section	Nieuwe sectie
+New segment to	Nieuw segment naar
 New shaft	Nieuwe schacht
 New stair	Nieuwe trap
 New standard, e.g. acme	Nieuwe norm, bijv. acme
@@ -2036,6 +2046,7 @@ No terminal strips: place terminals in a schematic first.	Geen klemmenstroken: p
 No user symbols yet. Create one or copy a built-in symbol.	Nog geen gebruikerssymbolen. Maak er een of kopieer een ingebouwd symbool.
 No voltage: no source reaches this wire	Geen spanning: geen bron bereikt deze draad
 Node	Knooppunt
+Node {} and segment {} added	Knooppunt {} en segment {} toegevoegd
 None – draw it with the redline / greenline tools of the toolbar.	Geen – teken ze met de redline- / greenline-gereedschappen van de werkbalk.
 None – editing a page or the project data locks it.	Geen – als je een pagina of de projectgegevens bewerkt, worden die vergrendeld.
 None: it stays dark	Geen: het blijft donker
@@ -2506,6 +2517,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Eigenschapsgroepen
 Property placement	Plaatsing van eigenschappen
 Property removed with {} values	Eigenschap met {} waarden verwijderd
+Protection {} added	Bescherming {} toegevoegd
 Publish	Publiceren
 Punch of the size, else contour	Stempel van de maat, anders contour
 Punching code	Ponscode
@@ -2765,6 +2777,7 @@ Routing around symbols	Routeren om symbolen heen
 Routing path	Routeringspad
 Routing path {} – double-click or Enter to finish	Routeringspad {} – dubbelklik of druk op Enter om te voltooien
 Routing paths	Routeringspaden
+Routing rule set for the wire {}	Routeringsregel ingesteld voor de draad {}
 Routing the cables and wires again… the routes shown are from before the last change	Kabels en draden worden opnieuw gerouteerd… de getoonde routes zijn van vóór de laatste wijziging
 Row	Rij
 Row distance	Rijafstand
@@ -2893,8 +2906,11 @@ See-through PV modules	Doorzichtige PV-modules
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Gezien op de steekzijden; de kleuren zijn die van de draden en kabeladers aan de pinnen.
 Segment table	Segmenttabel
 Segment {}	Segment {}
+Segment {} added	Segment {} toegevoegd
+Segment {} deleted	Segment {} verwijderd
 Segment {} shares its id with another segment and cannot be changed here	Segment {} heeft dezelfde id als een ander segment en kan hier niet worden gewijzigd
 Segments	Segmenten
+Segments joined to {}	Segmenten samengevoegd tot {}
 Segregation	Scheiding
 Segregation factor	Scheidingsfactor
 Select / move (Esc)	Selecteren / verplaatsen (Esc)
@@ -3111,6 +3127,7 @@ Spline	Spline
 Split down	Onder splitsen
 Split project	Gesplitst project
 Split right	Rechts splitsen
+Split the segment here	Segment hier splitsen
 Stamp	Stempel
 Standard form of the report	Standaardformulier van het rapport
 Standard size	Standaardformaat
