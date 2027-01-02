@@ -335,9 +335,8 @@ Deletes symbols, wires, texts and shapes	シンボル、電線、テキスト、
 Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	構造レベルとその下位のレポートブロックを、生成したページと共に削除します。他のプロジェクトから出力された固定ページは残ります
 Depth in mm	奥行き (mm)
 Description of each device	各デバイスの説明
-Description of the macro	マクロの説明
+Designations of the first terminal, separated by commas, bottom level first (1, 1a, 1b, 1PE): their first number counts up with every further terminal; one with PE is a protective earth terminal. A range at the end says how many instead of count (1,1a,1b,1PE,2-4PE or 1-6)	最初の端子の名称をコンマ区切りで、下の段から (1, 1a, 1b, 1PE): 端子ごとに最初の番号が増えます。PE を含むものは保護接地端子です。末尾の範囲で count の代わりに個数を指定できます (1,1a,1b,1PE,2-4PE または 1-6)
 Designations with letters: skip (they stay; default), keep (only their first number is replaced; those one after the other with the same number keep one number) or replace (the number takes their place)	文字を含む名称: skip (そのまま。既定)、keep (最初の番号のみ置き換える。同じ番号が連続するものは 1 つの番号を共有)、replace (番号に置き換える)
-Device boxes	機器ボックス
 Device description id (empty: from the parts)	デバイス記述 ID (空: 部品から)
 Device description id of the head (list_device_descriptions)	ヘッドのデバイス記述 ID (list_device_descriptions)
 Device group {} already exists	デバイスグループ {} は既に存在します
@@ -442,6 +441,7 @@ End brackets and end plates from the tech data of the terminal parts	端子部�
 End holes from the bar end as a multiple of the width	バー端からの端部穴位置 (幅に対する倍率)
 End: device tag and connection point, e.g. -S1:14	終点: デバイスタグと接続ポイント (例: -S1:14)
 Escape route: its id as calculate_emergency_lighting shows it	避難経路: calculate_emergency_lighting が示す ID
+Every designation is a terminal of its own instead of a level of one terminal	名称ごとに、1 つの端子の段ではなく別の端子にする
 Every macro box of the project	プロジェクトのすべてのマクロボックス
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	接続のソースと接続先を1ステップで入れ替えます。各端の端末処理とその他のデータはその接続点に残ります
 Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	配置のシンボルを、接続ポイントの数が同じシンボルに交換します。データと電線は保持されます。update_symbol では数が異なるシンボルも使用できます
@@ -531,6 +531,7 @@ Gap in mm between the devices on the rail or the items packed, or before the duc
 General always comes last: {}	General は常に最後です: {}
 Generates a report as table	レポートを表として生成します
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	単線結線図がまだない回路図の動力デバイスについて、指定ページの後の新しい概要ページに単線結線図を生成します
+Generates terminals from a numbering pattern without placing them, on a new strip where there is none of this tag; each is placed later with place_unplaced_function or from the Strips / plugs navigator and stays the same terminal	番号パターンから端子を配置せずに生成します。このタグの端子台がなければ新しく作成します。各端子は後で place_unplaced_function または端子台 / プラグのナビゲーターから配置し、同じ端子のままです
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	面の CNC プログラムをその機械用に生成します (ISO G コード、Heidenhain、パンチングコード、または CSV)
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	ページの単線シンボルに対する複線回路図 (動力シンボル、導体、電磁接触器コイル) をその後の新しいページに生成します
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	構造レベルとその下位のレポートブロックのページを再生成します。他のブロックと固定ページはそのまま残ります
@@ -617,6 +618,7 @@ How far it hangs below the ceiling in mm (0: on the ceiling)	天井からどれ�
 How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)	窓の上端からどこまで下ろすか、0(上げた状態)～1(いっぱいまで下げた状態)
 How far right of the middle of the line the shield is drawn, in mm	シールドを線の中央から右へどれだけ離して描くか (mm)
 How many are placed (1 by default); those that find no room are left out	配置する数 (既定は 1)。場所がないものは省略
+How many terminals with these designations (1 without it)	これらの名称の端子の数 (指定なしは 1)
 Hyperlink (URL)	ハイパーリンク (URL)
 ID of the routing path	配線経路の ID
 IP address or bus address	IP アドレスまたはバスアドレス
@@ -1142,6 +1144,7 @@ Only lines without a translation into this language	この言語への翻訳が�
 Only list the new tags, change nothing	新しいタグを一覧表示するだけで何も変更しない
 Only list what would be sent (default true); false sends it	送信される内容を一覧表示するだけ (既定は true)。false で送信します
 Only list what would change	変更される内容の一覧表示のみ
+Only lists the designations, nothing is changed	名称を一覧表示するだけで、何も変更しません
 Only lists what would change, nothing is changed	変更される内容を一覧表示するだけで、何も変更しません
 Only macros that state another version than the box	ボックスと異なるバージョンを持つマクロのみ
 Only macros with another version	別のバージョンのマクロのみ

@@ -214,6 +214,7 @@ Beacon, rotating	Roterende advarselslys
 Bedroom	Soveværelse
 Belongs to	Hører til
 Bends	Bøjninger
+Between 1 and {} terminals can be generated at once	Der kan oprettes mellem 1 og {} klemmer ad gangen
 Between section and page number: nothing or one character that is no letter, digit, blank or /	Mellem afsnit og sidenummer: intet eller ét tegn, der ikke er bogstav, ciffer, mellemrum eller /
 Bimetal switch NC	Bimetalafbryder, bryde
 Bimetal switch NO	Bimetalafbryder, slutte
@@ -924,6 +925,8 @@ Generic digital module 8 inputs / 8 outputs	Generisk digitalt modul 8 indgange /
 Generic digital output module 16 channels	Generisk digitalt udgangsmodul 16 kanaler
 Generic digital output module 8 channels	Generisk digitalt udgangsmodul 8 kanaler
 Generic function	Generisk funktion
+Give at least one designation, e.g. 1 or 1, 1a, 1b, 1PE	Angiv mindst én betegnelse, f.eks. 1 eller 1, 1a, 1b, 1PE
+Give either a range or the number of terminals	Angiv enten et interval eller antallet af klemmer
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	Blænding vurderes ikke: en armatur har en lysende flade over 1.5 m², større end vurderingen er lavet til
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	Blænding vurderes ikke: en armatur har en lysende flade under 0.005 m², mindre end vurderingen er lavet til
 Glare is not rated: a luminaire lights the room by way of the ceiling	Blænding vurderes ikke: en armatur belyser rummet via loftet
@@ -2486,6 +2489,7 @@ The conditions of the options {} and {} both hold, but only one option of the gr
 The configuration is not a JSON object	Konfigurationen er ikke et JSON-objekt
 The connection point at {} has no name.	Tilslutningspunktet ved {} har intet navn.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Transportbåndet efter den første frigivelse: en frigivet og låst revision, ændringer markeret siden, gennemgangskommentarer med rødmarkering, en ændringsanmodning, revision B i godkendelsesforløbet og en baseline at sammenligne med.
+The coordinates of the drawing are too large for a macro	Tegningens koordinater er for store til en makro
 The coordinates of the reference point must be numbers	Referencepunktets koordinater skal være tal
 The coordinates of the reference point {} are not valid	Referencepunktets {} koordinater er ugyldige
 The corner radius is at most half the short side: {} mm	Hjørneradius er højst halvdelen af den korte side: {} mm
@@ -2576,6 +2580,7 @@ The node {} does not lie between two segments	Knuden {} ligger ikke mellem to se
 The node {} has connectors: its segments end there	Knuden {} har stik: dens segmenter ender der
 The number of devices must be between 1 and {}	Antallet af enheder skal være mellem 1 og {}
 The number of the simulation step is too large: {}	Tallet i simuleringstrinnet er for stort: {}
+The number of {} is too large to count up	Nummeret i {} er for stort til at tælle op
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Det nummereringsskema, der er valgt til revisionsindekset, findes ikke længere i nogen standard i projektet og gælder ikke: vælg et andet, eller gendan dets fil
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Nummereringsskemaet for typen {} kommer fra standarden {}, længere nede i listen end {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Nummereringsskemaet for typen {} kommer fra standarden {}: for at ændre projektets eget skal du fjerne det fra standarden eller tage standarden ud af listen
@@ -3129,6 +3134,7 @@ yellow	gul
 {} % on half of the working plane	{} % på halvdelen af arbejdsplanet
 {} % on half of the working plane: {} lx at {} lx outside	{} % på halvdelen af arbejdsplanet: {} lx ved {} lx udenfor
 {} (multi-line)	{} (flerstreget)
+{} (not placed)	{} (ikke placeret)
 {} (rear)	{} (bag)
 {} (routed)	{} (ført)
 {} (set on another wire of this connection)	{} (angivet på en anden ledning i denne forbindelse)
@@ -3180,6 +3186,7 @@ yellow	gul
 {} has no input or output {}	{} har ingen indgang eller udgang {}
 {} has no input {}	{} har ingen indgang {}
 {} has no number at its end to count on	{} har intet nummer til sidst at tælle videre fra
+{} has no number to count up	{} har intet nummer at tælle op
 {} has no part {}	{} har ingen artikel {}
 {} has no symbol for a function text	{} har intet symbol til en funktionstekst
 {} has nothing to manufacture	{} har intet at producere
@@ -3468,6 +3475,7 @@ yellow	gul
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: klemme {} står på blokken af en klemme, der ikke er i klemrækken
 {}: terminal {} stands on the block of terminal {}, but in another area	{}: klemme {} står på blokken for klemme {}, men i et andet område
 {}: terminal {} uses {} levels, its part {} has {}	{}: klemme {} bruger {} etager, dens artikel {} har {}
+{}: terminal {} would be there twice	{}: klemme {} ville være der to gange
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: klemmer {} er {} mm over gulvet, mindst {} mm påkrævet
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: 3D-modellen af {} er {} mm, kapslingen {} mm: den bruges ikke, 3D-visningen viser enkle vægge
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: skinnesystemet med {} skinner forbinder {} ledere ({}): kortslutning
@@ -3497,6 +3505,7 @@ yellow	gul
 {}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: projektets historik kan ikke læses helt, og projektet kan have fjernet elementet. Det tages kun, når du vælger det
 {}: the labels of the two symbols differ	{}: de to symbolers etiketter er forskellige
 {}: the layer has no name	{}: laget har intet navn
+{}: the level comes from the place in the pattern, not from the designation	{}: etagen følger af pladsen i mønstret, ikke af betegnelsen
 {}: the lightning protection has no earth electrode	{}: lynbeskyttelsen har ingen jordelektrode
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: lynbeskyttelsen har ingen vægge at løbe langs: bygningen har ingen rum eller tage
 {}: the module {} of PV array {} has no electrical data	{}: modulet {} i solcelleanlæg {} har ingen elektriske data

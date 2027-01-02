@@ -217,10 +217,12 @@ Descending	За спаданням
 Description	Опис
 Description (for a whole page: default the page description)	Опис (для всієї сторінки: за замовчуванням опис сторінки)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Опис створених сторінок; {report}, {group}, {from}, {to}, {page}, {pages} та назви стовпців у фігурних дужках замінюються; порожньо: заголовок звіту з групою
+Description of the macro	Опис макросу
 Designation	Позначення
 Device	Пристрій
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Пристрій (фотоелектричний генератор), до якого належать модулі; його вироби тоді враховують їх у специфікації
 Device box	Блок пристрою
+Device boxes	Блоки пристроїв
 Device connection point	Точка підключення пристрою
 Device description	Опис пристрою
 Device tag	Позначення пристрою
@@ -340,6 +342,7 @@ General	Загальні
 Generate	Згенерувати
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Генераторна з'єднувальна коробка (пристрій), до якої йдуть стринги, звідти головний кабель DC до кожного інвертора; порожньо: немає
 Geometry	Геометрія
+Give a tag to be numbered later (-K1?)	Надати позначення для пізнішої нумерації (-K1?)
 Gives up a subproject: its pages are unlocked again	Скасовує підпроєкт: його сторінки знову розблоковуються
 Gland plate	Фланцева панель
 Glare rating	Оцінка засліплення
@@ -411,6 +414,7 @@ Its MPP tracker (input), from 1	Його MPP-трекер (вхід), з 1
 Job	Завдання
 Join the Discord server	Приєднатися до сервера Discord
 Jumper	Перемичка
+Keep the tags	Зберегти позначення
 Key	Ключ
 Key of the setting, e.g. project.warn_moved or warn_moved	Ключ налаштування, наприклад project.warn_moved або warn_moved
 Kind	Вид
@@ -430,6 +434,7 @@ Last changed by	Останню зміну вніс
 Layer	Шар
 Layers	Шари
 Leave out checkpoints, release projects and wiring marks	Не включати контрольні точки, проєкти затверджень та позначки монтажу проводів
+Leave the device without a tag	Залишити пристрій без позначення
 Left	Ліворуч
 Left side	Ліва сторона
 Legal and privacy	Правова інформація та конфіденційність
@@ -543,6 +548,7 @@ New identifier	Нове позначення
 New installation	Нова установка
 New name	Нова назва
 New part number	Новий номер виробу
+New tags	Нові позначення
 Next	Далі
 Next inspection	Наступна перевірка
 Next page	Наступна сторінка
@@ -638,6 +644,7 @@ Number	Номер
 Number of cables	Кількість кабелів
 Number of devices	Кількість пристроїв
 Number of down conductors (0: as many as the class needs for the walls)	Кількість струмовідводів (0: стільки, скільки потребує клас для стін)
+Number the device	Пронумерувати пристрій
 Number the sections 1, 2, 3 … on every level first	Спочатку пронумерувати розділи 1, 2, 3 … на кожному рівні
 Numbering schemes of the revision index	Схеми нумерації індексу ревізії
 Numbering schemes of wires and devices	Схеми нумерації проводів і пристроїв
@@ -1015,6 +1022,7 @@ T-junction	Т-подібний вузол
 Table of contents	Зміст
 Tables	Таблиці
 Tag	Позначення
+Tags to be numbered later (-K1?)	Позначення для пізнішої нумерації (-K1?)
 Target	Ціль
 Task area	Зона зорової задачі
 Technical data	Технічні дані
@@ -1172,6 +1180,8 @@ Warning	Попередження
 Warnings	Попередження
 Weather file (EPW)	Файл погоди (EPW)
 Weight	Маса
+When a symbol is placed	Під час розміщення символу
+When devices the project has already are pasted	Під час вставлення пристроїв, які вже є в проєкті
 White	Білий
 Whole project	Увесь проєкт
 Why the message is accepted	Чому повідомлення прийнято

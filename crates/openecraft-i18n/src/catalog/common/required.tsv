@@ -218,6 +218,7 @@ Correction of the time estimate	Korrektur der Zeitschätzung	Correction de l'est
 Cost of running closer than the segregation distance	Kosten für einen Verlauf näher als der Trennabstand	Coût d'un passage plus proche que la distance de séparation	Coste de pasar más cerca que la distancia de separación
 Count	Anzahl	Nombre	Cantidad
 Count once for the whole device or terminal strip	Einmal für das gesamte Gerät oder die Klemmenleiste zählen	Compter une seule fois pour tout l’appareil ou bornier	Contar una vez para todo el dispositivo o regleta de bornes
+Count the number in front of the letters (-2K5 becomes -3K5)	Zahl vor den Kennbuchstaben hochzählen (-2K5 wird zu -3K5)	Compter le nombre placé devant les lettres (-2K5 devient -3K5)	Contar el número situado delante de las letras (-2K5 pasa a -3K5)
 Counterpart	Gegenstecker	Contre-connecteur	Conector complementario
 Cover sheet	Deckblatt	Page de garde	Portada
 Created by	Erstellt von	Créé par	Creado por
@@ -258,10 +259,12 @@ Descending	Absteigend	Décroissant	Descendente
 Description	Beschreibung	Description	Descripción
 Description (for a whole page: default the page description)	Beschreibung (für eine ganze Seite: Standard die Seitenbeschreibung)	Description (pour une page entière : par défaut la description de la page)	Descripción (para una página entera: por defecto la descripción de la página)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Beschreibung der erzeugten Seiten; {report}, {group}, {from}, {to}, {page}, {pages} und Spaltennamen in geschweiften Klammern werden ersetzt; leer: der Titel der Auswertung mit der Gruppe	Description des pages générées ; {report}, {group}, {from}, {to}, {page}, {pages} et les noms de colonnes entre accolades sont remplacés ; vide : le titre du rapport avec le groupe	Descripción de las páginas generadas; {report}, {group}, {from}, {to}, {page}, {pages} y los nombres de columnas entre llaves se sustituyen; vacío: el título del informe con el grupo
+Description of the macro	Beschreibung des Makros	Description de la macro	Descripción de la macro
 Designation	Bezeichnung	Désignation	Designación
 Device	Betriebsmittel	Appareil	Dispositivo
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Betriebsmittel (PV-Generator), zu dem die Module gehören; seine Artikel zählen sie dann in der Stückliste	Appareil (générateur photovoltaïque) auquel appartiennent les modules ; ses articles les comptent alors dans la nomenclature	Dispositivo (generador fotovoltaico) al que pertenecen los módulos; sus artículos los cuentan entonces en la lista de materiales
 Device box	Gerätebox	Boîte d'appareil	Caja de dispositivo
+Device boxes	Geräteboxen	Boîtes d'appareil	Cajas de dispositivo
 Device connection point	Geräteanschlusspunkt	Point de connexion d'appareil	Punto de conexión del dispositivo
 Device description	Gerätebeschreibung	Description d'appareil	Descripción de dispositivo
 Device name only	Nur Gerätename	Nom d'appareil seul	Solo nombre del dispositivo
@@ -378,8 +381,10 @@ Fixing	Befestigung	Fixation	Fijación
 Floor plan	Grundriss	Plan	Plano
 Fluid device	Fluidgerät	Appareil fluidique	Dispositivo de fluidos
 Fluid device groups	Fluid-Gerätegruppen	Groupes d'appareils fluidiques	Grupos de dispositivos de fluidos
+Fluid devices	Fluid-Betriebsmittel	Appareils fluidiques	Dispositivos de fluidos
 Fluid netlist	Fluid-Netzliste	Liste des réseaux fluidiques	Lista de redes de fluidos
 Fluid power	Fluidtechnik	Technique des fluides	Técnica de fluidos
+For copies with new tags. Tags without such a number are numbered as before.	Für Kopien mit neuen Kennzeichen. Kennzeichen ohne eine solche Zahl werden wie bisher nummeriert.	Pour les copies avec de nouveaux repères. Les repères sans un tel nombre sont numérotés comme avant.	Para las copias con identificadores nuevos. Los identificadores sin ese número se numeran como antes.
 Format	Format	Format	Formato
 Format (placeholders)	Format (Platzhalter)	Format (espaces réservés)	Formato (marcadores)
 Format of the project that says whether the block applies, e.g. project.name = \"Line 1\"; a block that does not apply has no pages; empty: it applies	Format des Projekts, das sagt, ob der Block gilt, z. B. project.name = \"Line 1\"; ein Block, der nicht gilt, hat keine Seiten; leer: er gilt	Format du projet qui dit si le bloc s'applique, p. ex. project.name = \"Line 1\" ; un bloc qui ne s'applique pas n'a pas de pages ; vide : il s'applique	Formato del proyecto que dice si el bloque se aplica, p. ej. project.name = \"Line 1\"; un bloque que no se aplica no tiene páginas; vacío: se aplica
@@ -403,10 +408,12 @@ Functional safety	Funktionale Sicherheit	Sécurité fonctionnelle	Seguridad func
 Functions	Funktionen	Fonctions	Funciones
 Fuse	Sicherung	Fusible	Fusible
 General	Allgemein	Général	General
+General devices	Allgemeine Betriebsmittel	Appareils généraux	Dispositivos generales
 Generate	Erzeugen	Générer	Generar
 Generating the report	Der Bericht wird erzeugt	Génération du rapport	Generando el informe
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generatoranschlusskasten (Gerät), zu dem die Strings führen, von dort eine DC-Hauptleitung zu jedem Wechselrichter; leer: keiner	Boîte de jonction générateur (appareil) vers laquelle vont les chaînes, de là un câble principal DC vers chaque onduleur ; vide : aucune	Caja de conexión del generador (equipo) a la que van los strings, desde allí un cable principal de CC a cada inversor; vacío: ninguna
 Geometry	Geometrie	Géométrie	Geometría
+Give a tag to be numbered later (-K1?)	Ein Kennzeichen geben, das später nummeriert wird (-K1?)	Donner un repère à numéroter plus tard (-K1?)	Dar un identificador para numerar después (-K1?)
 Gives back a working section that a branch holds, without merging it: the project may change it again, the branch stays	Gibt einen Arbeitsabschnitt zurück, den ein Zweig hält, ohne ihn zusammenzuführen: Das Projekt darf ihn wieder ändern, der Zweig bleibt	Rend une section de travail qu'une branche retient, sans la fusionner : le projet peut de nouveau la modifier, la branche reste	Devuelve una sección de trabajo que retiene una rama, sin fusionarla: el proyecto puede volver a cambiarla, la rama se queda
 Gives up a subproject: its pages are unlocked again	Verwirft ein Teilprojekt: Seine Seiten werden wieder entsperrt	Abandonne un sous-projet : ses pages sont à nouveau déverrouillées	Descarta un subproyecto: sus páginas se desbloquean de nuevo
 Gland plate	Flanschplatte	Plaque passe-câbles	Placa pasacables
@@ -496,6 +503,7 @@ Join {} ({}) as reader? Compare the code {} first.	{} ({}) als Leser beitreten? 
 Join {} ({}) as reader? Compare the host's key first: {}	{} ({}) als Leser beitreten? Vergleichen Sie zuerst den Schlüssel des Hosts: {}	Rejoindre {} ({}) comme lecteur ? Comparez d'abord la clé de l'hôte : {}	¿Unirse a {} ({}) como lector? Compare antes la clave del anfitrión: {}
 Jumper	Brücke	Pont	Puente
 Junction	Verbindungsknoten	Jonction	Nodo de conexión
+Keep the tags	Kennzeichen behalten	Garder les repères	Conservar los identificadores
 Key	Schlüssel	Clé	Clave
 Key of the setting, e.g. project.warn_moved or warn_moved	Schlüssel der Einstellung, z. B. project.warn_moved oder warn_moved	Clé du réglage, p. ex. project.warn_moved ou warn_moved	Clave del ajuste, p. ej. project.warn_moved o warn_moved
 Kind	Art	Type	Tipo
@@ -516,6 +524,7 @@ Layer	Ebene	Calque	Capa
 Layers	Ebenen	Calques	Capas
 Leave out checkpoints, release projects and wiring marks	Zwischenstände, Projektstände der Freigaben und Verdrahtungsmarkierungen weglassen	Omettre les points de contrôle, les projets des diffusions et les marques de câblage	Omitir los puntos de control, los proyectos de las liberaciones y las marcas de cableado
 Leave out the history of the project folder (who changed what and when)	Den Verlauf des Projektordners weglassen (wer was wann geändert hat)	Omettre l'historique du dossier de projet (qui a modifié quoi et quand)	Omitir el historial de la carpeta de proyecto (quién cambió qué y cuándo)
+Leave the device without a tag	Das Betriebsmittel ohne Kennzeichen lassen	Laisser l'appareil sans repère	Dejar el dispositivo sin identificador
 Left	Links	Gauche	Izquierda
 Left side	Linke Seite	Côté gauche	Lado izquierdo
 Legal and privacy	Rechtliches und Datenschutz	Mentions légales et confidentialité	Aviso legal y privacidad
@@ -650,6 +659,7 @@ New identifier	Neues Kennzeichen	Nouvel identificateur	Nuevo identificador
 New installation	Neuanlage	Installation neuve	Instalación nueva
 New name	Neuer Name	Nouveau nom	Nuevo nombre
 New part number	Neue Artikelnummer	Nouveau numéro d'article	Nuevo número de artículo
+New tags	Neue Kennzeichen	Nouveaux repères	Identificadores nuevos
 Next	Weiter	Suivant	Siguiente
 Next inspection	Nächste Prüfung	Prochaine inspection	Próxima inspección
 Next page	Nächste Seite	Page suivante	Página siguiente
@@ -771,6 +781,7 @@ Number of devices	Anzahl Geräte	Nombre d'appareils	Número de equipos
 Number of down conductors (0: as many as the class needs for the walls)	Zahl der Ableitungen (0: so viele, wie die Klasse für die Wände braucht)	Nombre de conducteurs de descente (0 : autant que la classe en exige pour les murs)	Número de bajantes (0: tantas como la clase necesita para los muros)
 Number of slots (0: no limit)	Anzahl der Steckplätze (0: unbegrenzt)	Nombre d'emplacements (0 : sans limite)	Número de ranuras (0: sin límite)
 Number of the copy of {}	Nummer der Kopie von {}	Numéro de la copie de {}	Número de la copia de {}
+Number the device	Das Betriebsmittel nummerieren	Numéroter l'appareil	Numerar el dispositivo
 Number the sections 1, 2, 3 … on every level first	Zuerst die Abschnitte auf jeder Ebene mit 1, 2, 3 … nummerieren	Numéroter d'abord les sections 1, 2, 3 … à chaque niveau	Numerar primero las secciones 1, 2, 3 … en cada nivel
 Numbering schemes of the revision index	Nummerierungsschemata des Revisionsindex	Schémas de numérotation de l'indice de révision	Esquemas de numeración del índice de revisión
 Numbering schemes of wires and devices	Nummerierungsschemata für Leitungen und Betriebsmittel	Schémas de numérotation des fils et des appareils	Esquemas de numeración de hilos y dispositivos
@@ -829,6 +840,7 @@ PLC	SPS	API	PLC
 PLC address {} used on several cards: {}	SPS-Adresse {} an mehreren Karten verwendet: {}	Adresse API {} utilisée sur plusieurs cartes : {}	Dirección PLC {} usada en varias tarjetas: {}
 PLC address {} used {} times on card {}	SPS-Adresse {} {}-mal an Karte {} verwendet	Adresse API {} utilisée {} fois sur la carte {}	Dirección PLC {} usada {} veces en la tarjeta {}
 PLC card	SPS-Karte	Carte API	Tarjeta PLC
+PLC cards	SPS-Karten	Cartes API	Tarjetas PLC
 PLC channels	SPS-Kanäle	Canaux API	Canales PLC
 PLC connection points	SPS-Anschlüsse	Points de raccordement d'automate	Puntos de conexión de PLC
 PV array	PV-Anlage	Champ photovoltaïque	Campo fotovoltaico
@@ -1196,6 +1208,7 @@ Table of contents	Inhaltsverzeichnis	Table des matières	Índice de contenido
 Tables	Tabellen	Tableaux	Tablas
 Tag	Kennzeichen	Repère	Identificador
 Tag new devices by format	Neue Betriebsmittel nach Format kennzeichnen	Repérer les nouveaux appareils selon un format	Designar los nuevos dispositivos según un formato
+Tags to be numbered later (-K1?)	Später zu nummerierende Kennzeichen (-K1?)	Repères à numéroter plus tard (-K1?)	Identificadores para numerar después (-K1?)
 Tangent	Tangente	Tangente	Tangente
 Target	Ziel	Cible	Destino
 Task area	Sehaufgabe	Zone de travail	Área de tarea
@@ -1401,6 +1414,8 @@ Warning	Warnung	Avertissement	Advertencia
 Warnings	Warnungen	Avertissements	Advertencias
 Weather file (EPW)	Wetterdatei (EPW)	Fichier météo (EPW)	Archivo meteorológico (EPW)
 Weight	Gewicht	Poids	Peso
+When a symbol is placed	Beim Platzieren eines Symbols	Au placement d'un symbole	Al colocar un símbolo
+When devices the project has already are pasted	Wenn Betriebsmittel, die das Projekt schon hat, eingefügt werden	Quand des appareils que le projet a déjà sont collés	Cuando se pegan dispositivos que el proyecto ya tiene
 When the variant is the one to take: an expression of the format language read at the device (e.g. device.location = \"A1\"); empty: only when it is chosen itself	Wann die Variante zu nehmen ist: ein Ausdruck der Formatsprache, am Gerät gelesen (z. B. device.location = \"A1\"); leer: nur wenn sie selbst gewählt wird	Quand la variante est celle à prendre : une expression du langage de format lue sur l'appareil (p. ex. device.location = \"A1\") ; vide : seulement si elle est choisie elle-même	Cuándo se toma la variante: una expresión del lenguaje de formato leída en el dispositivo (p. ej. device.location = \"A1\"); vacía: solo cuando se elige ella misma
 White	Weiß	Blanc	Blanco
 Whole project	Ganzes Projekt	Projet entier	Todo el proyecto

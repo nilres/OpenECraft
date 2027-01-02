@@ -218,10 +218,12 @@ Descending	Malejąco
 Description	Opis
 Description (for a whole page: default the page description)	Opis (dla całej strony: domyślnie opis strony)
 Description of the generated pages; {report}, {group}, {from}, {to}, {page}, {pages} and column names in braces are replaced; empty: the title of the report with the group	Opis wygenerowanych stron; {report}, {group}, {from}, {to}, {page}, {pages} i nazwy kolumn w nawiasach klamrowych są zastępowane; puste: tytuł raportu z grupą
+Description of the macro	Opis makra
 Designation	Oznaczenie
 Device	Urządzenie
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Urządzenie (generator PV), do którego należą moduły; jego części liczą je wtedy w zestawieniu materiałów
 Device box	Skrzynka urządzenia
+Device boxes	Skrzynki urządzeń
 Device connection point	Punkt przyłączeniowy urządzenia
 Device description	Opis urządzenia
 Device tag	Oznaczenie urządzenia
@@ -344,6 +346,7 @@ General	Ogólne
 Generate	Generuj
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Skrzynka przyłączeniowa generatora (urządzenie), do której biegną stringi, stamtąd główny kabel DC do każdego falownika; puste: brak
 Geometry	Geometria
+Give a tag to be numbered later (-K1?)	Nadaj oznaczenie do późniejszej numeracji (-K1?)
 Gives up a subproject: its pages are unlocked again	Porzuca podprojekt: jego strony zostają ponownie odblokowane
 Gland plate	Płyta dławicowa
 Glare rating	Wskaźnik olśnienia
@@ -415,6 +418,7 @@ Its MPP tracker (input), from 1	Jego tracker MPP (wejście), od 1
 Job	Zlecenie
 Join the Discord server	Dołącz do serwera Discord
 Jumper	Mostek
+Keep the tags	Zachowaj oznaczenia
 Key	Klucz
 Key of the setting, e.g. project.warn_moved or warn_moved	Klucz ustawienia, np. project.warn_moved lub warn_moved
 Kind	Rodzaj
@@ -434,6 +438,7 @@ Last changed by	Ostatnio zmienione przez
 Layer	Warstwa
 Layers	Warstwy
 Leave out checkpoints, release projects and wiring marks	Pomiń punkty kontrolne, projekty wydań i znaczniki okablowania
+Leave the device without a tag	Pozostaw urządzenie bez oznaczenia
 Left	Lewo
 Left side	Lewa strona
 Legal and privacy	Informacje prawne i prywatność
@@ -547,6 +552,7 @@ New identifier	Nowy identyfikator
 New installation	Nowa instalacja
 New name	Nowa nazwa
 New part number	Nowy numer artykułu
+New tags	Nowe oznaczenia
 Next	Dalej
 Next inspection	Następna kontrola
 Next page	Następna strona
@@ -642,6 +648,7 @@ Number	Numer
 Number of cables	Liczba kabli
 Number of devices	Liczba urządzeń
 Number of down conductors (0: as many as the class needs for the walls)	Liczba przewodów odprowadzających (0: tyle, ile klasa wymaga dla ścian)
+Number the device	Ponumeruj urządzenie
 Number the sections 1, 2, 3 … on every level first	Najpierw numeruj sekcje 1, 2, 3 … na każdym poziomie
 Numbering schemes of the revision index	Schematy numeracji indeksu rewizji
 Numbering schemes of wires and devices	Schematy numeracji przewodów i urządzeń
@@ -1019,6 +1026,7 @@ T-junction	Trójnik
 Table of contents	Spis treści
 Tables	Tabele
 Tag	Oznaczenie
+Tags to be numbered later (-K1?)	Oznaczenia do późniejszej numeracji (-K1?)
 Target	Cel
 Task area	Obszar zadania wzrokowego
 Technical data	Dane techniczne
@@ -1176,6 +1184,8 @@ Warning	Ostrzeżenie
 Warnings	Ostrzeżenia
 Weather file (EPW)	Plik pogodowy (EPW)
 Weight	Masa
+When a symbol is placed	Przy umieszczaniu symbolu
+When devices the project has already are pasted	Przy wklejaniu urządzeń, które projekt już zawiera
 White	Biały
 Whole project	Cały projekt
 Why the message is accepted	Dlaczego komunikat został zaakceptowany
