@@ -1,0 +1,1 @@
+- **Bundles in the schematic:** a wire goes into a bundle at a bundle connection point (`bundle_point`) and leaves it at the one with the same number, as one connection, on one page or over several; new points are numbered in their bundle, and the check `bundle_points` reports points in no bundle and numbers used more than twice.

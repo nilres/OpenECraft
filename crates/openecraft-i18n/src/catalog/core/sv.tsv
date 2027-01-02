@@ -254,7 +254,6 @@ Build the floor plans of the sheets as a building with levels and rooms in the l
 Building (levels and rooms as locations)	Byggnad (våningar och rum som placeringar)
 Building 1	Byggnad 1
 Buildings, levels and shafts	Byggnader, våningar och schakt
-Bundle	Knippe
 Bundle list	Knippelista
 Bundle {}	Knippe {}
 Bundle Ø {} mm	Knippe Ø {} mm

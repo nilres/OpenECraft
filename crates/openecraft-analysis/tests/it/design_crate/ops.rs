@@ -1329,6 +1329,45 @@ fn a_pasted_busbar_never_joins_another_bar_silently() {
     assert_eq!(last(&other), "-W2");
 }
 
+/// One end of a bundle copied or cut stays in it; both ends together, and a bundle of a macro, are a bundle of their own where
+/// the name is taken, so that no wires are connected unasked (roadmap F06.10).
+#[test]
+fn a_pasted_bundle_never_joins_another_one_silently() {
+    use openecraft_core::macros::MacroExt;
+    let bundle = |points: &[(u64, &str)]| {
+        let mut prj = Project::default();
+        for (i, (id, number)) in points.iter().enumerate() {
+            let mut s = SymbolInst { id: *id, sym: "bundle_point".into(), label: number.to_string(), pins: vec![String::new()], pos: p(40.0 + 8.0 * i as f32, 40.0), ..Default::default() };
+            s.values.insert(openecraft_core::functions::CONNECTION_SCOPE.into(), "B1".into());
+            prj.pages[0].symbols.push(s);
+        }
+        prj
+    };
+    let last = |prj: &Project| prj.pages[0].symbols.last().unwrap().bundle().unwrap().to_string();
+    let both = bundle(&[(1, "1"), (2, "1")]);
+    let one_end = copy_with_data(&both, 0, &BTreeSet::from([1]));
+    let all = copy_with_data(&both, 0, &BTreeSet::from([1, 2]));
+    let pasted = |target: &Project, clip: &Clip| {
+        let mut prj = target.clone();
+        paste(&mut prj, 0, clip, p(80.0, 80.0));
+        last(&prj)
+    };
+    assert_eq!(pasted(&both, &one_end), "B1");
+    assert_eq!(pasted(&both, &all), "B2");
+    let m = openecraft_core::macros::Macro { name: "End".into(), clip: one_end.clone(), ..Default::default() };
+    assert_eq!(pasted(&both, &m.resolve(&BTreeMap::new())), "B2");
+    assert_eq!(pasted(&Project::default(), &m.resolve(&BTreeMap::new())), "B1", "the name is free");
+    assert_eq!(pasted(&bundle(&[(11, "1")]), &one_end), "B2", "the bundle of another project");
+    // Cut, an end comes back to the other one, and the whole bundle is the same.
+    for cut in [vec![1], vec![1, 2]] {
+        let mut prj = both.clone();
+        let sel: BTreeSet<u64> = cut.into_iter().collect();
+        let clip = cut_with_data(&prj, 0, &sel);
+        prj.pages[0].symbols.retain(|s| !sel.contains(&s.id));
+        assert_eq!(pasted(&prj, &clip), "B1");
+    }
+}
+
 /// Cut and pasted, a splice is the same device; one copied from another project keeps its tag where that is free.
 #[test]
 fn a_cut_splice_and_one_with_a_free_tag_keep_it() {

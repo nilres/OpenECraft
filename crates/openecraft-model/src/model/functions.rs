@@ -232,6 +232,7 @@ pub(crate) const ROWS: &[Row] = {
         ("fn.black_box", tr_const!("Black box"), C::BlackBox, K::Generic, "A", &["box1", "box2", "box4"], "1.160.10.10.n.0"),
         ("fn.potential", tr_const!("Potential"), C::Potentials, K::Generic, "", &["ground"], "1.150.10.10.1.0"),
         ("fn.interruption", tr_const!("Interruption point"), C::Potentials, K::Generic, "", &["intr"], "1.150.10.20.1.0"),
+        ("fn.bundle_point", tr_const!("Bundle connection point"), C::Potentials, K::Generic, "", &["bundle_point"], "1.150.10.30.1.0"),
         ("fn.valve_coil", tr_const!("Solenoid valve coil"), C::Fluid, K::Valve, "Y", &["valve"], "2.10.10.10.2.0"),
         ("fn.directional_valve", tr_const!("Directional valve"), C::Fluid, K::DirectionalValve, "QM", &["fl_valve42", "fl_valve52"], "2.10.10.20.n.0"),
         ("fn.cylinder", tr_const!("Cylinder"), C::Fluid, K::Cylinder, "MM", &["fl_cylinder", "fl_cylinder_sa"], "2.10.10.30.n.0"),

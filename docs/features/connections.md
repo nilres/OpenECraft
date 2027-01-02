@@ -239,6 +239,12 @@ A copy of some points of a bar stays on it. A copy of the whole bar, and a bar f
 where its tag is taken, so that it never joins the other one unasked.
 The first point of a bar shows cross references to the other pages the bar is on, and the points there refer to the first.
 
+**Bundles** draw many wires as one line: each wire goes into the bundle at a *Bundle connection point* and leaves it at another one with the same number. The two
+are one connection, on one page or over several. A new point takes the bundle placed last and its next number; the name of the bundle and the number are in the
+properties. Copy the points of one end to get the other end: the copies keep the bundle and the numbers. Both ends copied together, and a bundle from a macro,
+get a bundle name of their own where theirs is taken. The line of the bundle itself is drawn as a graphic and connects nothing. The check *Bundle connection
+points* (`bundle_points`) reports a point in no bundle and a number that more than two points have.
+
 A line drawn by hand without a part numbers the cores of its new cable. With a *Standard cable* in *Connections ›
 Wire crossings…* (`standard_cable --part GEN.CBL-5G2.5`) the connections it crosses get those cores of that cable that
 fit them, with its cross-section and the twisted pairs; the new cable has only these cores and takes neither the part nor its type. A

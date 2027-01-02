@@ -253,7 +253,6 @@ Build the floor plans of the sheets as a building with levels and rooms in the l
 Building (levels and rooms as locations)	Budova (podlaží a místnosti jako umístění)
 Building 1	Budova 1
 Buildings, levels and shafts	Budovy, podlaží a šachty
-Bundle	Svazek
 Bundle list	Seznam svazků
 Bundle {}	Svazek {}
 Bundle Ø {} mm	Ø svazku {} mm

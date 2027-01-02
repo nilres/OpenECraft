@@ -252,7 +252,6 @@ Build the floor plans of the sheets as a building with levels and rooms in the l
 Building (levels and rooms as locations)	Bina (konum olarak katlar ve odalar)
 Building 1	Bina 1
 Buildings, levels and shafts	Binalar, katlar ve şaftlar
-Bundle	Demet
 Bundle list	Demet listesi
 Bundle {}	Demet {}
 Bundle Ø {} mm	Demet Ø {} mm

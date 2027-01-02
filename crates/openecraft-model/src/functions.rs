@@ -353,6 +353,10 @@ pub fn primary_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usiz
 /// Property of a function: the conductor runs through the device in one piece ([`SymbolInst::conductor_passes`]).
 pub const CONDUCTOR_PASSES: &str = "function.conductor_passes";
 
+/// Property of an interruption point: it joins only the points of the same scope and name. The bundle of a bundle
+/// connection point ([`SymbolInst::bundle`]).
+pub const CONNECTION_SCOPE: &str = "function.connection_scope";
+
 /// Property of a splice: the pairs of its connection points a conductor runs through uncut, e.g. `1:2` or `1:2 3:4`.
 pub const CONTINUOUS_POINTS: &str = "function.continuous_points";
 
