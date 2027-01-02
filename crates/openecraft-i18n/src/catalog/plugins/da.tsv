@@ -390,6 +390,7 @@ Draws a wire through two or more points	Tegner en ledning gennem to eller flere 
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Tegner ledningerne i deres farve på diagramsiderne og i PDF- / SVG-eksport eller i sort
 Draws wires between free connection points of symbols that face each other, and to the free arms of T-junctions and corners	Tegner ledere mellem frie tilslutningspunkter på symboler, der vender mod hinanden, og til de frie arme på T-stykker og hjørner
 Drilling list of a sheet (CSV)	Boreliste for en plade (CSV)
+Drilling pattern for those of the devices whose part has it; empty for the part's own	Borebillede til de enheder, hvis artikel har det; tomt for artiklens eget
 EMC classes of the cables (drive output, analogue, power, signal, shield) and the EMC problems	EMC-klasser for kablerne (drevudgang, analog, kraft, signal, skærm) og EMC-problemerne
 Each end of a dimension needs a place (x and y) or an item	Hver ende af en målsætning skal have en placering (x og y) eller et element
 Earth electrode: its name	Jordelektrode: dens navn
@@ -1913,7 +1914,7 @@ controller, io_device, drive, hmi or other	controller, io_device, drive, hmi ell
 copper or aluminium	copper eller aluminium
 device (default), position, cross_section or number	device (standard), position, cross_section eller number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection eller inspection_data
-drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (standard): den angivne længde; free: længden af det frie rum, det ligger i; neighbour: længden af den nærmeste skinne, kanal eller samleskinnesystem i samme retning, med begge ender, hvis det ligger ved siden af
+drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (standard): den angivne længde; free: længden af det frie rum, det ligger i; face: længden af fladen eller monteringspladen fra kant til kant; neighbour: længden af den nærmeste skinne, kanal eller samleskinnesystem i samme retning, med begge ender, hvis det ligger ved siden af
 error, warning, info, off, or default to take the change back	error, warning, info, off eller default for at fortryde ændringen
 false takes the acceptance back (default true)	false trækker accepten tilbage (standard true)
 foundation, ring or rod	foundation, ring eller rod

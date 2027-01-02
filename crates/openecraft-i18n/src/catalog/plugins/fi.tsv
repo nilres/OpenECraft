@@ -712,6 +712,7 @@ Draws the boundary of the plot, which all buildings have to stay inside (the che
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Piirtää johdot piirikaaviosivuilla ja PDF- / SVG-viennissä niiden värillä tai mustana
 Draws wires between free connection points of symbols that face each other, and to the free arms of T-junctions and corners	Piirtää johtimet toisiaan vastapäätä olevien symbolien vapaiden liitäntäpisteiden välille sekä T-haarojen ja kulmien vapaisiin haaroihin
 Drilling list of a sheet (CSV)	Levyn porausluettelo (CSV)
+Drilling pattern for those of the devices whose part has it; empty for the part's own	Porauskuvio niille laitteille, joiden osalla se on; tyhjä: osan oma
 Drilling pattern of the part the item is fitted with (patterns of the item); empty for the part's own	Osan porauskaavio, jolla kohde kiinnitetään (kohteen patterns); tyhjä käyttää osan omaa porauskaaviota
 Drive name; empty: takes the function out of the drive of the index	Käytön nimi; tyhjä: poistaa toiminnon indeksin mukaisesta käytöstä
 Drops a file collected into the project that no link names any more	Poistaa projektiin kerätyn tiedoston, johon mikään linkki ei enää viittaa
@@ -3519,7 +3520,7 @@ copper or aluminium	copper tai aluminium
 device (default), position, cross_section or number	device (oletus), position, cross_section tai number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection tai inspection_data
 door, window, penetration or entry	door (ovi), window (ikkuna), penetration (seinäläpivienti) tai entry (rakennusläpivienti)
-drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (oletus): annettu pituus; free: sen vapaan tilan pituus, jossa se on; neighbour: lähimmän samansuuntaisen kiskon, kanavan tai kokoojakiskoston pituus, vieressä olevan molemmat päät
+drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (oletus): annettu pituus; free: sen vapaan tilan pituus, jossa se on; face: pinnan tai asennuslevyn pituus reunasta reunaan; neighbour: lähimmän samansuuntaisen kiskon, kanavan tai kokoojakiskoston pituus, vieressä olevan molemmat päät
 each point is an object with x and y	jokainen piste on objekti, jossa on x ja y
 error or warning: the command fails when a message of this severity or a higher one is open, with the result as JSON on the last line (for scripts and CI)	error tai warning: komento epäonnistuu, kun tämän tai korkeamman vakavuusasteen ilmoitus on avoinna, ja tulos tulostetaan JSON-muodossa viimeiselle riville (skripteille ja CI:lle)
 error, warning, info, off, or default to take the change back	error, warning, info, off tai default muutoksen perumiseksi

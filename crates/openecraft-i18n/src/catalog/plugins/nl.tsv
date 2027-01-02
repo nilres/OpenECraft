@@ -390,6 +390,7 @@ Draws a wire through two or more points	Tekent een draad door twee of meer punte
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Tekent de draden in hun kleur op de schemapagina's en in de PDF- / SVG-export, of in zwart
 Draws wires between free connection points of symbols that face each other, and to the free arms of T-junctions and corners	Tekent draden tussen vrije aansluitpunten van symbolen die tegenover elkaar liggen en naar de vrije armen van T-stukken en hoeken
 Drilling list of a sheet (CSV)	Boorlijst van een plaat (CSV)
+Drilling pattern for those of the devices whose part has it; empty for the part's own	Boorpatroon voor de apparaten waarvan het artikel het heeft; leeg voor dat van het artikel zelf
 EMC classes of the cables (drive output, analogue, power, signal, shield) and the EMC problems	EMC-klassen van de kabels (omvormeruitgang, analoog, vermogen, signaal, afscherming) en de EMC-problemen
 Each end of a dimension needs a place (x and y) or an item	Elk uiteinde van een maat heeft een plaats (x en y) of een element nodig
 Earth electrode: its name	Aardelektrode: de naam
@@ -1913,7 +1914,7 @@ controller, io_device, drive, hmi or other	controller, io_device, drive, hmi of 
 copper or aluminium	copper of aluminium
 device (default), position, cross_section or number	device (standaard), position, cross_section of number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection of inspection_data
-drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (standaard): de opgegeven lengte; free: die van de vrije ruimte waarin het ligt; neighbour: die van de dichtstbijzijnde rail, goot of railsysteem in dezelfde richting, met beide uiteinden als het ernaast ligt
+drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (standaard): de opgegeven lengte; free: die van de vrije ruimte waarin het ligt; face: die van het vlak of de montageplaat, van rand tot rand; neighbour: die van de dichtstbijzijnde rail, goot of railsysteem in dezelfde richting, met beide uiteinden als het ernaast ligt
 error, warning, info, off, or default to take the change back	error, warning, info, off, of default om de wijziging ongedaan te maken
 false takes the acceptance back (default true)	false trekt de acceptatie in (standaard true)
 foundation, ring or rod	foundation, ring of rod

@@ -84,8 +84,10 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
   entlang seiner Schiene, eine Reihe als Ganzes, eine Schiene oder ein Kanal entlang der eigenen Länge.
   Was nicht dazwischen passt, wird wie ohne die Option platziert. *Anzahl* (Zubehör, Schienen, Kanäle,
   Sammelschienen) wiederholt es in einer Richtung mit einem Abstand, so oft Platz ist. *Länge*
-  (Schienen, Kanäle, Sammelschienen) übernimmt die des freien Raums oder die der nächsten Schiene oder
-  des nächsten Kanals gleicher Richtung: daneben mit beiden Enden, in einer Linie mit der Länge. Die
+  (Schienen, Kanäle, Sammelschienen) übernimmt die des freien Raums, die der ganzen Fläche oder
+  Montageplatte oder die der nächsten Schiene oder des nächsten Kanals gleicher Richtung: daneben mit
+  beiden Enden, in einer Linie mit der Länge. *Bohrbild* (Geräte und Zubehör, deren Artikel weitere
+  hat) montiert es mit einem davon, in einer Reihe jedes Gerät, dessen Artikel es hat. Die
   Optionen bleiben bis *Zurücksetzen* eingestellt. Die Befehle `place_cabinet_device`,
   `place_devices_in_row`, `place_accessory` und `place_profile` nehmen dieselben Optionen.
 - **Anfasspunkt und Montagepunkt.** Ein einzeln gezogenes oder platziertes Element wird an
@@ -406,8 +408,9 @@ eingebaut wird, nicht vor ihm auf der Platte.
 
 Ein Betriebsmittel, dessen Artikel weitere Bohrbilder hat (die Bohrbilder eines
 EPLAN-Artikels für Anschluss von hinten oder um 90° gedreht), wird unter *Bohrbild* in
-seinen Eigenschaften mit einem davon montiert (`pattern` von `set_panel_item`; das
-Element listet die `patterns` seines Artikels): seine Bohrungen und Ausschnitte ersetzen
+seinen Eigenschaften oder beim Platzieren mit einem davon montiert (`pattern` von
+`set_panel_item` und der Befehle, die Elemente platzieren; das Element listet die
+`patterns` seines Artikels). Erneut platziert behält es das Bohrbild: seine Bohrungen und Ausschnitte ersetzen
 die eigenen des Artikels in der Fläche, mit der Bohrungsgröße des Artikels, wo das
 Bohrbild keine hat; ein Betriebsmittel in der Tür behält seinen Türausschnitt, wenn das
 Bohrbild keine Ausschnitte hat. Ein Bohrbild, das sein Artikel nicht (mehr) hat, wird mit

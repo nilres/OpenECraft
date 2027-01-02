@@ -385,6 +385,7 @@ Draws a wire through two or more points	2 つ以上の点を通る電線を描�
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	回路図ページと PDF / SVG エクスポートで電線を色付きまたは黒で描画します
 Draws wires between free connection points of symbols that face each other, and to the free arms of T-junctions and corners	向き合うシンボルの空き接続点の間、およびT分岐とコーナーの空いている側へ接続線を描きます
 Drilling list of a sheet (CSV)	板の穴あけリスト (CSV)
+Drilling pattern for those of the devices whose part has it; empty for the part's own	部品にこの穴あけパターンがある機器に使う穴あけパターン。空の場合は部品自体のもの
 EMC classes of the cables (drive output, analogue, power, signal, shield) and the EMC problems	ケーブルの EMC クラス (ドライブ出力、アナログ、動力、信号、シールド) と EMC の問題
 Each end of a dimension needs a place (x and y) or an item	寸法の各端には位置（x と y）または要素が必要です
 Earth electrode: its name	接地極：その名前
@@ -1887,7 +1888,7 @@ controller, io_device, drive, hmi or other	controller、io_device、drive、hmi�
 copper or aluminium	copper または aluminium
 device (default), position, cross_section or number	device (既定)、position、cross_section、または number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection または inspection_data
-drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (既定): 指定した長さ。free: 空きスペースの長さ。neighbour: 同じ方向で最も近いレール、ダクトまたはブスバーシステムの長さ、隣にある場合は両端も同じ
+drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (既定): 指定した長さ。free: 空きスペースの長さ。face: 面または取付板の端から端までの長さ。neighbour: 同じ方向で最も近いレール、ダクトまたはブスバーシステムの長さ、隣にある場合は両端も同じ
 error, warning, info, off, or default to take the change back	error、warning、info、off、または変更を取り消す場合は default
 false takes the acceptance back (default true)	false で承認を取り消します (既定 true)
 foundation, ring or rod	foundation、ring または rod

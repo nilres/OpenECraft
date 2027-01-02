@@ -413,6 +413,7 @@ Draws a wire through two or more points	İki veya daha fazla noktadan geçen bir
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Telleri şema sayfalarında ve PDF / SVG dışa aktarımında kendi renklerinde veya siyah çizer
 Draws wires between free connection points of symbols that face each other, and to the free arms of T-junctions and corners	Birbirine bakan sembollerin boş bağlantı noktaları arasına ve T parçalarıyla köşelerin boş kollarına tel çizer
 Drilling list of a sheet (CSV)	Bir sacın delik listesi (CSV)
+Drilling pattern for those of the devices whose part has it; empty for the part's own	Parçasında bulunan cihazlar için delme düzeni; boşsa parçanın kendi düzeni
 EMC classes of the cables (drive output, analogue, power, signal, shield) and the EMC problems	Kabloların EMC sınıfları (sürücü çıkışı, analog, güç, sinyal, ekran) ve EMC sorunları
 Each end of a dimension needs a place (x and y) or an item	Bir ölçünün her ucu için bir yer (x ve y) veya bir öğe gerekir
 Earth electrode: its name	Topraklama elektrodu: adı
@@ -2000,7 +2001,7 @@ controller, io_device, drive, hmi or other	controller, io_device, drive, hmi vey
 copper or aluminium	copper veya aluminium
 device (default), position, cross_section or number	device (varsayılan), position, cross_section veya number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection veya inspection_data
-drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (varsayılan): verilen uzunluk; free: bulunduğu boş alanın uzunluğu; neighbour: aynı yöndeki en yakın ray, kanal veya bara sisteminin uzunluğu, yanındaysa iki ucuyla birlikte
+drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (varsayılan): verilen uzunluk; free: bulunduğu boş alanın uzunluğu; face: yüzeyin veya montaj plakasının bir kenardan diğerine uzunluğu; neighbour: aynı yöndeki en yakın ray, kanal veya bara sisteminin uzunluğu, yanındaysa iki ucuyla birlikte
 error, warning, info, off, or default to take the change back	error, warning, info, off veya değişikliği geri almak için default
 false takes the acceptance back (default true)	false kabulü geri alır (varsayılan true)
 foundation, ring or rod	foundation, ring veya rod

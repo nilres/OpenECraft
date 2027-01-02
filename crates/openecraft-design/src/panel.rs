@@ -1286,8 +1286,11 @@ pub fn device_preview(prj: &Project, e: &Enclosure, tag: &str, at: P, face: Face
         from_part: false,
     });
     let rail_mount = part_by_number(prj, &size.part).map(|p| p.effective_rail_mount()).unwrap_or_default();
+    // Placed again it keeps the drilling pattern chosen for it.
+    let was = prj.layout.find_device(tag).map(|(_, was)| was).filter(|was| !tag.is_empty() && was.part == size.part);
     let mut item = PanelItem {
         rail_mount,
+        pattern: was.map(|was| was.pattern.clone()).unwrap_or_default(),
         kind: ItemKind::Device,
         tag: tag.into(),
         part: size.part,

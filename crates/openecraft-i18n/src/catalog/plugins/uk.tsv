@@ -389,6 +389,7 @@ Draws a wire through two or more points	Малює провід через дв�
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Малює проводи на сторінках схем і в експорті PDF / SVG їхнім кольором або чорним
 Draws wires between free connection points of symbols that face each other, and to the free arms of T-junctions and corners	Проводить проводи між вільними точками підключення символів, розташованими навпроти, і до вільних плечей Т-подібних вузлів і кутів
 Drilling list of a sheet (CSV)	Список отворів листа (CSV)
+Drilling pattern for those of the devices whose part has it; empty for the part's own	Схема свердління для тих пристроїв, виріб яких її має; порожньо: власна схема виробу
 EMC classes of the cables (drive output, analogue, power, signal, shield) and the EMC problems	Класи ЕМС кабелів (вихід приводу, аналогові, силові, сигнальні, екран) і проблеми ЕМС
 Each end of a dimension needs a place (x and y) or an item	Кожному кінцю розміру потрібне місце (x і y) або елемент
 Earth electrode: its name	Заземлювач: його назва
@@ -1912,7 +1913,7 @@ controller, io_device, drive, hmi or other	controller, io_device, drive, hmi а�
 copper or aluminium	copper або aluminium
 device (default), position, cross_section or number	device (за замовчуванням), position, cross_section або number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection або inspection_data
-drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (типово): задана довжина; free: довжина вільного місця, де він розташований; neighbour: довжина найближчої рейки, каналу або шинної системи того самого напрямку, з обома кінцями, якщо вона поруч
+drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (типово): задана довжина; free: довжина вільного місця, де він розташований; face: довжина поверхні або монтажної панелі від краю до краю; neighbour: довжина найближчої рейки, каналу або шинної системи того самого напрямку, з обома кінцями, якщо вона поруч
 error, warning, info, off, or default to take the change back	error, warning, info, off або default, щоб скасувати зміну
 false takes the acceptance back (default true)	false скасовує прийняття (за замовчуванням true)
 foundation, ring or rod	foundation, ring або rod

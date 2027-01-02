@@ -389,6 +389,7 @@ Draws a wire through two or more points	Рисует провод через д�
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Рисует провода на листах схем и при экспорте в PDF / SVG их цветом или чёрным
 Draws wires between free connection points of symbols that face each other, and to the free arms of T-junctions and corners	Проводит провода между свободными точками подключения символов, расположенными напротив друг друга, и к свободным плечам Т-образных узлов и углов
 Drilling list of a sheet (CSV)	Список отверстий листа (CSV)
+Drilling pattern for those of the devices whose part has it; empty for the part's own	Схема сверления для тех устройств, у изделия которых она есть; пусто: собственная схема изделия
 EMC classes of the cables (drive output, analogue, power, signal, shield) and the EMC problems	Классы ЭМС кабелей (выход привода, аналоговые, силовые, сигнальные, экран) и проблемы ЭМС
 Each end of a dimension needs a place (x and y) or an item	Каждому концу размера нужно место (x и y) или элемент
 Earth electrode: its name	Заземлитель: его имя
@@ -1912,7 +1913,7 @@ controller, io_device, drive, hmi or other	controller, io_device, drive, hmi и�
 copper or aluminium	copper или aluminium
 device (default), position, cross_section or number	device (по умолчанию), position, cross_section или number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection или inspection_data
-drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (по умолчанию): заданная длина; free: длина свободного места, где он находится; neighbour: длина ближайшей рейки, канала или шинной системы того же направления, с обоими концами, если она рядом
+drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (по умолчанию): заданная длина; free: длина свободного места, где он находится; face: длина поверхности или монтажной панели от края до края; neighbour: длина ближайшей рейки, канала или шинной системы того же направления, с обоими концами, если она рядом
 error, warning, info, off, or default to take the change back	error, warning, info, off или default, чтобы отменить изменение
 false takes the acceptance back (default true)	false отменяет принятие (по умолчанию true)
 foundation, ring or rod	foundation, ring или rod

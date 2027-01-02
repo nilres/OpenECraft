@@ -390,6 +390,7 @@ Draws a wire through two or more points	Ritar en ledning genom två eller fler p
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Ritar ledningarna i deras färg på schemasidorna och i PDF- / SVG-exporten, eller i svart
 Draws wires between free connection points of symbols that face each other, and to the free arms of T-junctions and corners	Ritar ledare mellan fria anslutningspunkter på symboler som är vända mot varandra och till de fria armarna på T-stycken och hörn
 Drilling list of a sheet (CSV)	Borrlista för en plåt (CSV)
+Drilling pattern for those of the devices whose part has it; empty for the part's own	Borrmönster för de apparater vars artikel har det; tomt för artikelns eget
 EMC classes of the cables (drive output, analogue, power, signal, shield) and the EMC problems	EMC-klasser för kablarna (drivutgång, analog, kraft, signal, skärm) och EMC-problemen
 Each end of a dimension needs a place (x and y) or an item	Varje ände av en måttsättning behöver ett läge (x och y) eller ett element
 Earth electrode: its name	Jordtag: dess namn
@@ -1913,7 +1914,7 @@ controller, io_device, drive, hmi or other	controller, io_device, drive, hmi ell
 copper or aluminium	copper eller aluminium
 device (default), position, cross_section or number	device (standard), position, cross_section eller number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection eller inspection_data
-drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (standard): den angivna längden; free: det fria utrymmets längd där det ligger; neighbour: längden på närmaste skena, kanal eller samlingsskenesystem i samma riktning, med båda ändarna om det ligger bredvid
+drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn (standard): den angivna längden; free: det fria utrymmets längd där det ligger; face: ytans eller monteringsplåtens längd från kant till kant; neighbour: längden på närmaste skena, kanal eller samlingsskenesystem i samma riktning, med båda ändarna om det ligger bredvid
 error, warning, info, off, or default to take the change back	error, warning, info, off eller default för att ta tillbaka ändringen
 false takes the acceptance back (default true)	false tar tillbaka godkännandet (standard true)
 foundation, ring or rod	foundation, ring eller rod

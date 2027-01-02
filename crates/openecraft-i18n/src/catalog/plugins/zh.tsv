@@ -385,6 +385,7 @@ Draws a wire through two or more points	绘制经过两个或多个点的导线
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	在原理图页和 PDF / SVG 导出中按导线颜色绘制导线，或以黑色绘制
 Draws wires between free connection points of symbols that face each other, and to the free arms of T-junctions and corners	在相对的符号空闲连接点之间以及到T型节点和拐角的空闲分支绘制连接线
 Drilling list of a sheet (CSV)	板的钻孔列表 (CSV)
+Drilling pattern for those of the devices whose part has it; empty for the part's own	用于部件具有该钻孔图的设备的钻孔图；留空则使用部件自身的钻孔图
 EMC classes of the cables (drive output, analogue, power, signal, shield) and the EMC problems	电缆的 EMC 类别（驱动输出、模拟量、动力、信号、屏蔽）以及 EMC 问题
 Each end of a dimension needs a place (x and y) or an item	尺寸标注的每个端点都需要位置（x 和 y）或元件
 Earth electrode: its name	接地极：其名称
@@ -1887,7 +1888,7 @@ controller, io_device, drive, hmi or other	controller、io_device、drive、hmi 
 copper or aluminium	copper 或 aluminium
 device (default), position, cross_section or number	device（默认）、position、cross_section 或 number
 devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices, connections, terminals, cables, plugs, plc, pages, parts, inspection 或 inspection_data
-drawn (default): the length given; free: that of the free space it is in; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn（默认）：给定的长度；free：所在空闲空间的长度；neighbour：同方向最近的导轨、线槽或母线系统的长度，相邻时取其两端
+drawn (default): the length given; free: that of the free space it is in; face: that of its face or mounting plate, from edge to edge; neighbour: that of the nearest rail, duct or busbar that runs the same way, with both ends of one beside it	drawn（默认）：给定的长度；free：所在空闲空间的长度；face：面或安装板从一边到另一边的长度；neighbour：同方向最近的导轨、线槽或母线系统的长度，相邻时取其两端
 error, warning, info, off, or default to take the change back	error, warning, info, off，或 default 以撤销更改
 false takes the acceptance back (default true)	false 撤销接受（默认 true）
 foundation, ring or rod	foundation、ring 或 rod
