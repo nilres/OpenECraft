@@ -40,6 +40,7 @@ A device or a cable has a tag with a question mark, or a device has no tag: it w
 A device or accessory is screwed onto a sheet, but its part states no mounting holes, or a device sits in the door and its part states no cutout. The drilling pattern and the programs of the machines then assume two holes in opposite corners, or a cutout of its outline (Ø 22.5 mm for command and signal devices), which may not fit. Fix: enter the mounting holes or the cutout of the part from the maker's drawing, or switch Machining off for the item and make them by hand.	Přístroj nebo příslušenství je přišroubováno na plech, ale jeho artikl neuvádí upevňovací otvory, nebo je přístroj ve dveřích a jeho artikl neuvádí výřez. Vrtací obrazec a programy strojů pak předpokládají dva otvory v protilehlých rozích nebo výřez podle jeho obrysu (Ø 22.5 mm u ovládacích a signalizačních přístrojů), což nemusí odpovídat. Oprava: zadejte upevňovací otvory nebo výřez artiklu podle výkresu výrobce, nebo u položky vypněte Obrábění a udělejte je ručně.
 A device tag must not be empty	Označení zařízení nesmí být prázdné
 A fabric lets 0 to 1 of the light through, and its openings are at most that	Tkanina propouští 0 až 1 světla a její otvory jsou nanejvýš tak velké
+A feature cannot go to the property {}	Znak nemůže jít do vlastnosti {}
 A function takes its tag from its neighbour in the search direction, but none lies there, or the neighbour has another tag now. The function keeps the tag it had. Fix: move it beside its device, use Adopt tag in its properties, or type its tag so that it is its own.	Funkce přebírá své označení od souseda ve směru hledání, ale žádný tam neleží, nebo má soused nyní jiné označení. Funkce si ponechá dosavadní označení. Náprava: přesuňte ji vedle jejího přístroje, použijte v jejích vlastnostech převzetí označení, nebo označení zadejte, aby bylo její vlastní.
 A harness goes with the source harness, an enclosure with the source panel	Kabelový svazek patří ke zdroji harness, skříň ke zdroji panel
 A harness or a cable accessory shows a tag other than the name of its device	Kabelový svazek nebo příslušenství kabelu zobrazuje jiné označení než název svého přístroje
@@ -939,6 +940,7 @@ Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Relé ochrany sítě a zařízení (napětí a frekvence)
 Ground floor	Přízemí
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Uzemněné vodiče musí být bílé nebo šedé (NFPA 79, 13.2.3)
+Group {}	Skupina {}
 HMI	HMI
 HTML document for printing	Dokument HTML pro tisk
 Half landing (two flights)	S mezipodestou (dvě ramena)
@@ -2094,6 +2096,8 @@ Rule check {}	Kontrola pravidla {}
 Rule checks	Kontroly pravidel
 Rule set verification	Ověření podle sad pravidel
 Rule sets	Sady pravidel
+Rule {} of the features needs a feature and a property	Pravidlo {} znaků potřebuje znak a vlastnost
+Rule {} of the product groups needs a class and a product group	Pravidlo {} skupin produktů potřebuje třídu a skupinu produktů
 Rule {}: no macro {}	Pravidlo {}: žádné makro {}
 Rule {}: the macro {} does not hold a whole page	Pravidlo {}: makro {} neobsahuje celou stránku
 Rule {}: {}	Pravidlo {}: {}
@@ -2353,7 +2357,6 @@ Supplementary field of the page's document kind (structure management)	Doplňkov
 Supplementary field of the page's function (structure management)	Doplňkové pole funkce stránky (správa struktury)
 Supplementary field of the page's location (structure management)	Doplňkové pole umístění stránky (správa struktury)
 Supplementary fields	Doplňková pole
-Suppliers	Dodavatelé
 Supply and metering	Napájení a měření
 Supply network	Typ sítě
 Supply voltage	Napájecí napětí
@@ -2603,7 +2606,9 @@ The part is {} terminals, the area has {}	Artikl je na {} svorek, oblast jich m�
 The part numbers {} differ only in case	Čísla artiklů {} se liší jen velikostí písmen
 The part {} belongs in {}	Artikl {} patří do {}
 The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered	Artikly dávají označení {} vícekrát, nebo ho už má svorka, která se nečísluje; označte řádky, které se mají číslovat
+The parts import scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schéma importu artiklů {} pochází ze standardu {}: chcete-li změnit vlastní schéma projektu, odeberte je ze standardu nebo vyjměte standard ze seznamu
 The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Heslo PDF má nejvýše 127 písmen, číslic a znaků anglické klávesnice
+The pattern has an unknown placeholder {}	Vzor má neznámý zástupný symbol {}
 The plan draws the shield at other ends than the cable says; the connection list follows the plan. Fix: place a cable shield symbol at each end where the shield is connected, or change the ends of the shield of the cable.	Schéma kreslí stínění na jiných koncích, než uvádí kabel; seznam spojení se řídí schématem. Náprava: umístěte symbol stínění kabelu na každý konec, kde je stínění připojeno, nebo změňte konce stínění kabelu.
 The plot boundary crosses itself	Hranice pozemku protíná sama sebe
 The plot boundary encloses no area	Hranice pozemku neohraničuje žádnou plochu
@@ -2627,6 +2632,7 @@ The project has no copper bars	Projekt nemá žádné měděné přípojnice
 The project has no device of this tag	Projekt nemá přístroj s tímto označením
 The project has no linked files collected in it	V projektu nejsou shromážděny žádné propojené soubory
 The project has no panel layout	Projekt nemá rozvržení rozváděče
+The project has no project ID yet, which a group by device needs: save it as a new project first	Projekt ještě nemá ID projektu, které skupina podle přístroje potřebuje: nejprve jej uložte jako nový projekt
 The project has no report blocks	Projekt nemá žádné bloky výkazů
 The project has several copper bars: name one	Projekt má několik měděných přípojnic: uveďte jednu
 The project has several enclosures: name one	Projekt má několik skříní: uveďte jednu
@@ -2664,6 +2670,7 @@ The row has no quantity	Řádek nemá množství
 The row is for the part {}, the project has {} there	Řádek je pro artikl {}, projekt tam má {}
 The rows of the part have different position numbers: {}	Řádky artiklu mají různá čísla pozic: {}
 The scale must be greater than 0	Měřítko musí být větší než 0
+The scheme has too many rules or a text that is too long	Schéma má příliš mnoho pravidel nebo příliš dlouhý text
 The scheme {} holds no settings of wires or devices, only a filter	Schéma {} neobsahuje nastavení vodičů ani přístrojů, jen filtr
 The section [mill_lift] has to lift the tool in a line before {x} and {y} and to lower it in a line after them	Sekce [mill_lift] musí nástroj zvednout na řádku před {x} a {y} a spustit na řádku za nimi
 The section [{}] needs the placeholders {}	Sekce [{}] potřebuje zástupné symboly {}
@@ -3332,6 +3339,8 @@ yellow	žlutá
 {}: \"{}\" is not one of {}	{}: \"{}\" není jednou z hodnot {}
 {}: a TT system needs a residual current device	{}: soustava TT vyžaduje proudový chránič
 {}: a cable has 1 to {} cores	{}: kabel má 1 až {} žil
+{}: a group by device needs a device	{}: skupina podle přístroje potřebuje přístroj
+{}: a group by grouping needs its value	{}: skupina podle seskupení potřebuje jeho hodnotu
 {}: a layer name has at most {} characters	{}: název vrstvy má nejvýše {} znaků
 {}: a layer name has only letters A to Z, digits and the characters _ - $ .	{}: název vrstvy má jen písmena A až Z, číslice a znaky _ - $ .
 {}: a new row cannot make a page of the type {}	{}: nový řádek nemůže vytvořit stránku typu {}

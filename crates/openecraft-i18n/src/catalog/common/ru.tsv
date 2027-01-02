@@ -34,6 +34,7 @@ Add link	Добавить ссылку
 Add to favorites	Добавить в избранное
 Address	Адрес
 Administrator	Администратор
+All connections of the filter	Все соединения фильтра
 All words must be found; AND, OR and NOT in capitals, texts in quotes, * and ? as placeholders	Должны найтись все слова; AND, OR и NOT заглавными буквами, тексты в кавычках, * и ? как подстановочные знаки
 Aluminium	Алюминий
 Ambient temperature	Температура окружающей среды
@@ -111,12 +112,15 @@ Check settings	Настройки проверки
 Check {} failed: {}	Сбой проверки {}: {}
 Checking the project	Идёт проверка проекта
 Checks	Проверки
+Choose class…	Выбрать класс…
 Circuit	Цепь
 Circuit breaker	Автоматический выключатель
 Circuits	Цепи
 Class	Класс
+Class name	Имя класса
 Classes	Классы
 Classification	Классификация
+Classification system	Система классификации
 Clear filters	Сбросить фильтры
 Clearance bottom	Зазор снизу
 Clearance top	Зазор сверху
@@ -126,6 +130,7 @@ Close	Закрыть
 Closed: nothing is routed along it	Закрыт: по нему ничего не прокладывается
 Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access требует входа: используйте Войти через Cloudflare Access
 Code	Код
+Code of the class	Код класса
 Coding: {}	Кодировка: {}
 Coil voltage	Напряжение катушки
 Collision class	Класс коллизий
@@ -148,6 +153,7 @@ Connect	Подключиться
 Connected devices	Подключённые устройства
 Connected to	Соединено с
 Connecting…	Подключение…
+Connection	Соединение
 Connection class	Класс соединения
 Connection class {} already exists	Класс соединения {} уже существует
 Connection definition point	Точка определения соединения
@@ -278,6 +284,9 @@ Equipotential bonding	Уравнивание потенциалов
 Error	Ошибка
 Errors	Ошибки
 Escape route	Эвакуационный путь
+Every page	Каждая страница
+Every potential	Каждый потенциал
+Every wire	Каждый провод
 Export	Экспорт
 Export as CSV…	Экспортировать в CSV…
 Export as JSON…	Экспортировать в JSON…
@@ -346,6 +355,8 @@ Grid	Сетка
 Group	Группа
 Group by	Группировать по
 Group the pages by structure	Группировать листы по структуре
+Grouping	Группировка
+Grouping of the connection (empty = none): a group of the wire numbering can take all connections with one value	Группировка соединения (пусто = нет): группа нумерации проводов может взять все соединения с одним значением
 Groups	Группы
 Harness	Жгут
 Harness data	Данные жгута
@@ -371,6 +382,7 @@ Image	Изображение
 Images (PNG, JPEG)	Изображения (PNG, JPEG)
 Import	Импорт
 Import schemes	Схемы импорта
+Import schemes of parts	Схемы импорта изделий
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Импортирует аппаратную конфигурацию ПЛК из AutomationML (например, экспортированную из TIA Portal): станции, модули, адреса, подсети, соединения портов и комментарии тегов
 Inch	Дюйм
 Incomplete	Не завершено
@@ -692,6 +704,7 @@ PLC address {} used on several cards: {}	Адрес ПЛК {} используе
 PLC address {} used {} times on card {}	Адрес ПЛК {} используется {} раз на плате {}
 PLC card	Плата ПЛК
 PLC channels	Каналы ПЛК
+PLC connection points	Точки подключения ПЛК
 PV array	Фотоэлектрическое поле
 PVC (70 °C)	ПВХ (70 °C)
 Packaging quantity	Количество в упаковке
@@ -1000,6 +1013,7 @@ Successor	Преемник
 Summary	Краткое описание
 Supplementary field	Дополнительное поле
 Supplier	Поставщик
+Suppliers	Поставщики
 Supply	Снабжение
 Supply system	Питающая сеть
 Swing frame	Поворотная рама
@@ -1035,8 +1049,10 @@ Text height in mm	Высота текста в мм
 Text to find	Искомый текст
 Texts	Тексты
 The PLC plugin is switched off	Плагин ПЛК отключён
+The catalog cannot be read: {}	Не удаётся прочитать каталог: {}
 The change could not be made an undo step and was not made	Изменение не удалось сделать шагом отмены, и оно не выполнено
 The changes are listed as files only: {}	Изменения показаны только как файлы: {}
+The classes cannot be read: {}	Не удаётся прочитать классы: {}
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Команды по порядку: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The copies get the next number after the highest one of their structure or section	Копии получают следующий номер после наибольшего в своей структуре или разделе
 The doors shown closed (otherwise they are left out and the inside shows)	Двери показаны закрытыми (иначе они не показываются и видно внутреннее пространство)
@@ -1062,6 +1078,7 @@ The project changed: the simulation starts at rest again	Проект измен
 The project has no circuits fed from the mains	В проекте нет цепей, питаемых от сети
 The project has no collected file {}	В проекте нет собранного файла {}
 The project has no numbering scheme {}	В проекте нет схемы нумерации {}
+The project has no parts import scheme {}	В проекте нет схемы импорта изделий {}
 The project is in no commit yet	Проекта ещё нет ни в одном коммите
 The project is not a project folder or split project	Проект не является ни папкой проекта, ни разделённым проектом
 The project name is empty	Имя проекта пустое
@@ -1075,6 +1092,7 @@ The short and long names of the manufacturers and suppliers	Краткие и п
 The sign-in was cancelled	Вход отменён
 The symbol is placed in the project	Символ используется в проекте
 The template has no parameter {}	У шаблона нет параметра {}
+The text is no BMEcat catalog	Текст не является каталогом BMEcat
 There is a connection symbol at this point already	В этой точке уже есть символ соединения
 There is no room for the items side by side	Нет места, чтобы разместить элементы рядом
 Thermal	Тепловой режим
@@ -1175,6 +1193,7 @@ Weight	Масса
 When a symbol is placed	При размещении символа
 When devices the project has already are pasted	При вставке устройств, которые уже есть в проекте
 White	Белый
+Whole project	Весь проект
 Why the message is accepted	Причина принятия сообщения
 Width	Ширина
 Width and height must be greater than 0	Ширина и высота должны быть больше 0
@@ -1235,6 +1254,7 @@ yes	да
 {} ({})	{} ({})
 {} already has a mounting plane {}	У {} уже есть монтажная плоскость {}
 {} cannot be operated by hand	{} нельзя привести в действие вручную
+{} cannot be read: {}	Не удаётся прочитать {}: {}
 {} changes of the operation journal were not in the files yet: they were replayed	Изменения журнала операций, которых ещё не было в файлах, применены повторно: {}
 {} circuits	Цепей: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} не устанавливается на пол: выберите изделие с отметкой напольного монтажа
