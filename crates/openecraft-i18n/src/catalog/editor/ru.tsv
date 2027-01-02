@@ -153,7 +153,9 @@ Active: a filter that is not active stays in the form and keeps every row	Акт
 Actuators on the door	Органы управления на двери
 Add I/O point texts	Добавить тексты точки ввода-вывода
 Add a command	Добавить команду
+Add a fixing here	Добавить крепление здесь
 Add a level	Добавить уровень
+Add a protection	Добавить защиту
 Add a spare terminal	Добавить резервную клемму
 Add a standard	Добавить стандарт
 Add a target language to translate the project texts.	Добавьте целевой язык, чтобы переводить тексты проекта.
@@ -844,6 +846,7 @@ Delete template	Удалить шаблон
 Delete the group	Удалить группу
 Delete the layer; its items move to the default layer	Удалить слой; его объекты переносятся на слой по умолчанию
 Delete the property and all its values	Удалить свойство со всеми значениями
+Delete the segment	Удалить сегмент
 Delete the symbol {}?	Удалить символ {}?
 Delete this view	Удалить этот вид
 Delete this workspace	Удалить это рабочее пространство
@@ -1143,6 +1146,10 @@ Export library…	Экспортировать библиотеку…
 Export macros (JSON)…	Экспортировать макросы (JSON)…
 Export marking (CSV)…	Экспортировать маркировку (CSV)…
 Export marking (Excel)…	Экспортировать маркировку (Excel)…
+Export profile	Профиль экспорта
+Export profile {} deleted	Профиль экспорта {} удалён
+Export profile {} saved	Профиль экспорта {} сохранён
+Export profile {} saved, without the password	Профиль экспорта {} сохранён, без пароля
 Export settings…	Экспортировать настройки…
 Export symbol table (CSV)…	Экспортировать таблицу символов (CSV)…
 Export the messages as CSV	Экспортировать сообщения в CSV
@@ -1208,6 +1215,7 @@ Fit page	По размеру листа
 Fits {}	Подходит к {}
 Fitted	Установлена
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	Вписывается в прямоугольник с сохранением пропорций (PNG, JPEG)
+Fixing {} added	Крепление {} добавлено
 Float	Открепить
 Floor	Днище
 Floor above ground	Пол над землёй
@@ -1363,6 +1371,7 @@ Heights above floor (IEC 60204-1)	Высоты над полом (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Удерживается при щелчке, перемещении или прокрутке. Ctrl в macOS — Cmd.
 Help	Справка
 Hide PV modules	Скрыть модули ФЭ
+Hide harnesses	Скрыть жгуты
 Hide pane to edge	Скрыть панель к краю
 Hide the Discord button (shown again in Settings › Appearance)	Скрыть кнопку Discord (вернуть: Настройки › Оформление)
 Hide the details, the buttons and the note	Скрыть подробности, кнопки и заметку
@@ -1539,6 +1548,7 @@ Its pages replace the pages taken out	Его листы заменяют вын�
 Its wires take their values from the potential or the project default again	Его провода снова получают значения от потенциала или значения проекта по умолчанию
 Join collinear wires	Объединить коллинеарные провода
 Join identifiers that get the same text	Объединить идентификаторы с одинаковым новым текстом
+Join the segments here	Соединить сегменты здесь
 Joins	Соединяет
 Joins the identifier that exists	Объединяется с существующим идентификатором
 Joins wire pieces in a line where nothing else connects (current page)	Объединяет отрезки проводов на одной линии, к которым больше ничего не подключено (текущий лист)
@@ -1547,6 +1557,7 @@ Jumps over the other:	Перескакивает через другой:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Распределительные коробки, коробки для подключения стационарных приборов и дымовые извещатели
 K, Q, MM …	K, Q, MM …
 Keep	Оставить
+Keep a wire out of it	Не вести через него провод
 Keep connections	Сохранять соединения
 Keep its content	Сохранить её содержимое
 Keep on this page	Оставить на этом листе
@@ -1559,6 +1570,7 @@ Keep the values	Оставить значения
 Keep this route when recalculating, as long as it is still possible	Сохранять эту трассу при пересчёте, пока это возможно
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Оставляет лист на месте: перекрёстные ссылки и переходы из навигаторов открывают цель на втором листе
 Keeps the rows that do not match the filter	Сохраняет строки, которые не соответствуют фильтру
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Сохраняет настройки под этим именем вместо настроек профиля с этим именем; пароль никогда не сохраняется
 Kept changes	Сохранённые изменения
 Kept in the settings file of the user and used by every project.	Хранится в файле настроек пользователя и используется всеми проектами.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Хранятся в файле настроек пользователя. Проект может задать собственное число шагов отмены; имя и последние проекты являются настройками этого компьютера.
@@ -1604,7 +1616,9 @@ Layout checks	Проверки компоновки
 Layout properties	Свойства компоновки
 Layout space	Монтажное пространство
 Layout spaces	Монтажные пространства
+Lead a wire through it	Провести провод через него
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	Провести трассу через точку здесь: перетащите её, чтобы заново проложить провод, кабель или трубку с сохранением радиуса изгиба и в стороне от всего
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	Не показывать в 3D-виде спроектированные жгуты: их сегменты, защиту и крепления
 Leave out the ceilings of the rooms and the roofs in the 3D view	Скрыть потолки помещений и крыши в 3D-виде
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	В 3D-виде не показывать крышки всех кабельных каналов: провода в них становятся видны
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Не показывать модули фотоэлектрических полей в 3D-виде: видны рейки, кровельные крюки, опоры, заземление и кабели
@@ -1920,6 +1934,7 @@ New scenario	Новый сценарий
 New schematic page	Новый лист схемы
 New scheme	Новая схема
 New section	Новый раздел
+New segment to	Новый сегмент к
 New shaft	Новая шахта
 New stair	Новая лестница
 New standard, e.g. acme	Новый стандарт, напр. acme
@@ -2027,6 +2042,7 @@ No terminal strips: place terminals in a schematic first.	Нет клеммны�
 No user symbols yet. Create one or copy a built-in symbol.	Пользовательских символов пока нет. Создайте символ или скопируйте встроенный.
 No voltage: no source reaches this wire	Нет напряжения: ни один источник не доходит до этого провода
 Node	Узел
+Node {} and segment {} added	Узел {} и сегмент {} добавлены
 None – draw it with the redline / greenline tools of the toolbar.	Нет – рисуйте их инструментами красной / зелёной правки на панели инструментов.
 None – editing a page or the project data locks it.	Нет – изменение листа или данных проекта блокирует их.
 None: it stays dark	Нет: остаётся тёмным
@@ -2498,6 +2514,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Группы свойств
 Property placement	Размещение свойств
 Property removed with {} values	Свойство удалено, значений: {}
+Protection {} added	Защита {} добавлена
 Publish	Опубликовать
 Punch of the size, else contour	Пуансон нужного размера, иначе контур
 Punching code	Код пробивки
@@ -2757,6 +2774,7 @@ Routing around symbols	Обход символов
 Routing path	Путь прокладки
 Routing path {} – double-click or Enter to finish	Путь прокладки {} – двойной щелчок или Enter – завершить
 Routing paths	Пути прокладки
+Routing rule set for the wire {}	Правило прокладки задано для провода {}
 Routing the cables and wires again… the routes shown are from before the last change	Кабели и провода прокладываются заново… показаны трассы до последнего изменения
 Row	Строка
 Row distance	Расстояние между рядами
@@ -2885,8 +2903,11 @@ See-through PV modules	Прозрачные модули ФЭ
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Вид со стороны сочленения; цвета соответствуют проводам и жилам кабелей на контактах.
 Segment table	Таблица сегментов
 Segment {}	Сегмент {}
+Segment {} added	Сегмент {} добавлен
+Segment {} deleted	Сегмент {} удалён
 Segment {} shares its id with another segment and cannot be changed here	Сегмент {} имеет тот же ID, что и другой сегмент, и не может быть изменён здесь
 Segments	Участки
+Segments joined to {}	Сегменты соединены в {}
 Segregation	Разделение
 Segregation factor	Коэффициент разделения
 Select / move (Esc)	Выбрать / переместить (Esc)
@@ -3103,6 +3124,7 @@ Spline	Сплайн
 Split down	Разделить вниз
 Split project	Разделённый проект
 Split right	Разделить вправо
+Split the segment here	Разделить сегмент здесь
 Stamp	Штамп
 Standard form of the report	Стандартная форма отчёта
 Standard size	Стандартный размер
@@ -3331,6 +3353,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Шкаф стоит левой стороной к правой стороне выбранного; провода проходят между ними через кабельные проходы
 The enclosures bayed with this one beside it, as they stand in the line-up	Шкафы, пристыкованные к этому, рядом с ним, как они стоят в ряду
 The endpoint cannot start: {}	Конечная точка не может запуститься: {}
+The export profile {} belongs to another export: choose another name	Профиль экспорта {} относится к другому экспорту: выберите другое имя
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Поверхность шкафа, которой параллелен лист: его положение и расстояние измеряются на этой поверхности и от неё
 The file could not be imported as parts.	Не удалось импортировать файл как изделия.
 The file has settings this version does not know, they are left out: {}	В файле есть настройки, неизвестные этой версии, они пропущены: {}
@@ -3517,6 +3540,7 @@ The service answered with an error: {}	Служба ответила ошибк�
 The service cannot be reached: {}	Служба недоступна: {}
 The service is busy or the limit of the account is reached ({}): {}	Служба занята или достигнут лимит учётной записи ({}): {}
 The service refused the key ({}): {}	Служба отклонила ключ ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Настройки этого окна, сохранённые в проекте под именем; Файл › Экспорт и командная строка выполняют экспорт с ними
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Доля дневного света, которую загрязнение оставляет на стекле окон: 0.9 для окон, которые моют, 1 для чистого стекла
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Доля ткани, занятая отверстиями: там свет идёт прямо, а с ним и солнце
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Доля часов использования, в которые один дневной свет достигает требуемой освещённости, в среднем по рабочей плоскости

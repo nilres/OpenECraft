@@ -153,7 +153,9 @@ Active: a filter that is not active stays in the form and keeps every row	Actief
 Actuators on the door	Bedieningselementen in de deur
 Add I/O point texts	Teksten van een I/O-punt toevoegen
 Add a command	Een opdracht toevoegen
+Add a fixing here	Bevestiging hier toevoegen
 Add a level	Niveau toevoegen
+Add a protection	Bescherming toevoegen
 Add a spare terminal	Reserveklem toevoegen
 Add a standard	Norm toevoegen
 Add a target language to translate the project texts.	Voeg een doeltaal toe om de projectteksten te vertalen.
@@ -846,6 +848,7 @@ Delete template	Sjabloon verwijderen
 Delete the group	De groep verwijderen
 Delete the layer; its items move to the default layer	De laag verwijderen; de elementen ervan gaan naar de standaardlaag
 Delete the property and all its values	Eigenschap met alle waarden verwijderen
+Delete the segment	Segment verwijderen
 Delete the symbol {}?	Het symbool {} verwijderen?
 Delete this view	Deze weergave verwijderen
 Delete this workspace	Deze werkruimte verwijderen
@@ -1145,6 +1148,10 @@ Export library…	Bibliotheek exporteren…
 Export macros (JSON)…	Macro's exporteren (JSON)…
 Export marking (CSV)…	Markering exporteren (CSV)…
 Export marking (Excel)…	Markering exporteren (Excel)…
+Export profile	Exportprofiel
+Export profile {} deleted	Exportprofiel {} verwijderd
+Export profile {} saved	Exportprofiel {} opgeslagen
+Export profile {} saved, without the password	Exportprofiel {} opgeslagen, zonder het wachtwoord
 Export settings…	Instellingen exporteren…
 Export symbol table (CSV)…	Symbooltabel exporteren (CSV)…
 Export the messages as CSV	De meldingen exporteren als CSV
@@ -1210,6 +1217,7 @@ Fit page	Pagina passend maken
 Fits {}	Past op {}
 Fitted	Aangebracht
 Fitted into the rectangle keeping its aspect ratio (PNG, JPEG)	In de rechthoek ingepast met behoud van de beeldverhouding (PNG, JPEG)
+Fixing {} added	Bevestiging {} toegevoegd
 Float	Losmaken
 Floor	Bodem
 Floor above ground	Vloer boven maaiveld
@@ -1365,6 +1373,7 @@ Heights above floor (IEC 60204-1)	Hoogten boven vloer (IEC 60204-1)
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Ingedrukt bij klikken, verplaatsen of scrollen. Ctrl is Cmd op macOS.
 Help	Help
 Hide PV modules	PV-modules verbergen
+Hide harnesses	Kabelbomen verbergen
 Hide pane to edge	Paneel naar rand verbergen
 Hide the Discord button (shown again in Settings › Appearance)	Discord-knop verbergen (weer tonen via Instellingen › Weergave)
 Hide the details, the buttons and the note	De details, de knoppen en de notitie verbergen
@@ -1541,6 +1550,7 @@ Its pages replace the pages taken out	De pagina's ervan vervangen de afgesplitst
 Its wires take their values from the potential or the project default again	De draden ervan nemen hun waarden weer over van de potentiaal of de projectstandaard
 Join collinear wires	Draden op één lijn samenvoegen
 Join identifiers that get the same text	Aanduidingen die dezelfde tekst krijgen samenvoegen
+Join the segments here	Segmenten hier samenvoegen
 Joins	Verbindt
 Joins the identifier that exists	Wordt samengevoegd met de bestaande aanduiding
 Joins wire pieces in a line where nothing else connects (current page)	Voegt draadstukken op één lijn samen waar verder niets op aansluit (huidige pagina)
@@ -1549,6 +1559,7 @@ Jumps over the other:	Springt over de andere:
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Aftakdozen, aansluitdozen voor vast aangesloten apparaten en rookmelders
 K, Q, MM …	K, Q, MM …
 Keep	Behouden
+Keep a wire out of it	Een draad erbuiten houden
 Keep connections	Verbindingen behouden
 Keep its content	Inhoud behouden
 Keep on this page	Op deze pagina bewaren
@@ -1561,6 +1572,7 @@ Keep the values	De waarden behouden
 Keep this route when recalculating, as long as it is still possible	Deze route behouden bij het herberekenen, zolang dat nog mogelijk is
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Houdt de pagina waar ze is: kruisverwijzingen en sprongen vanuit de navigators openen hun doel in een tweede pagina
 Keeps the rows that do not match the filter	Behoudt de rijen die niet aan het filter voldoen
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Bewaart de instellingen onder deze naam, in plaats van die van het profiel met deze naam; een wachtwoord wordt nooit bewaard
 Kept changes	Bewaarde wijzigingen
 Kept in the settings file of the user and used by every project.	Bewaard in het instellingenbestand van de gebruiker en gebruikt door elk project.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Bewaard in het instellingenbestand van de gebruiker. Een project kan een eigen aantal stappen ongedaan maken instellen; de naam en de recente projecten zijn instellingen van deze computer.
@@ -1606,7 +1618,9 @@ Layout checks	Lay-outcontroles
 Layout properties	Lay-outeigenschappen
 Layout space	Montageruimte
 Layout spaces	Montageruimten
+Lead a wire through it	Een draad erdoor leiden
 Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything	De route hier door een punt leiden: sleep het om de draad, kabel of buis opnieuw te routeren, met zijn buigradius en vrij van alles
+Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings	De bundels van de ontworpen kabelbomen weglaten in de 3D-weergave: hun segmenten, beschermingen en bevestigingen
 Leave out the ceilings of the rooms and the roofs in the 3D view	De plafonds van de ruimtes en de daken weglaten in de 3D-weergave
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	In de 3D-weergave de deksels van alle kabelgoten weglaten: de draden erin zijn zichtbaar
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	De modules van de PV-velden in de 3D-weergave weglaten: rails, dakhaken, montagevoeten, aarding en bekabeling worden zichtbaar
@@ -1922,6 +1936,7 @@ New scenario	Nieuw scenario
 New schematic page	Nieuwe schemapagina
 New scheme	Nieuw schema
 New section	Nieuwe sectie
+New segment to	Nieuw segment naar
 New shaft	Nieuwe schacht
 New stair	Nieuwe trap
 New standard, e.g. acme	Nieuwe norm, bijv. acme
@@ -2029,6 +2044,7 @@ No terminal strips: place terminals in a schematic first.	Geen klemmenstroken: p
 No user symbols yet. Create one or copy a built-in symbol.	Nog geen gebruikerssymbolen. Maak er een of kopieer een ingebouwd symbool.
 No voltage: no source reaches this wire	Geen spanning: geen bron bereikt deze draad
 Node	Knooppunt
+Node {} and segment {} added	Knooppunt {} en segment {} toegevoegd
 None – draw it with the redline / greenline tools of the toolbar.	Geen – teken ze met de redline- / greenline-gereedschappen van de werkbalk.
 None – editing a page or the project data locks it.	Geen – als je een pagina of de projectgegevens bewerkt, worden die vergrendeld.
 None: it stays dark	Geen: het blijft donker
@@ -2500,6 +2516,7 @@ Property definitions, function definitions, placement schemes and the values of 
 Property groups	Eigenschapsgroepen
 Property placement	Plaatsing van eigenschappen
 Property removed with {} values	Eigenschap met {} waarden verwijderd
+Protection {} added	Bescherming {} toegevoegd
 Publish	Publiceren
 Punch of the size, else contour	Stempel van de maat, anders contour
 Punching code	Ponscode
@@ -2759,6 +2776,7 @@ Routing around symbols	Routeren om symbolen heen
 Routing path	Routeringspad
 Routing path {} – double-click or Enter to finish	Routeringspad {} – dubbelklik of druk op Enter om te voltooien
 Routing paths	Routeringspaden
+Routing rule set for the wire {}	Routeringsregel ingesteld voor de draad {}
 Routing the cables and wires again… the routes shown are from before the last change	Kabels en draden worden opnieuw gerouteerd… de getoonde routes zijn van vóór de laatste wijziging
 Row	Rij
 Row distance	Rijafstand
@@ -2887,8 +2905,11 @@ See-through PV modules	Doorzichtige PV-modules
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Gezien op de steekzijden; de kleuren zijn die van de draden en kabeladers aan de pinnen.
 Segment table	Segmenttabel
 Segment {}	Segment {}
+Segment {} added	Segment {} toegevoegd
+Segment {} deleted	Segment {} verwijderd
 Segment {} shares its id with another segment and cannot be changed here	Segment {} heeft dezelfde id als een ander segment en kan hier niet worden gewijzigd
 Segments	Segmenten
+Segments joined to {}	Segmenten samengevoegd tot {}
 Segregation	Scheiding
 Segregation factor	Scheidingsfactor
 Select / move (Esc)	Selecteren / verplaatsen (Esc)
@@ -3105,6 +3126,7 @@ Spline	Spline
 Split down	Onder splitsen
 Split project	Gesplitst project
 Split right	Rechts splitsen
+Split the segment here	Segment hier splitsen
 Stamp	Stempel
 Standard form of the report	Standaardformulier van het rapport
 Standard size	Standaardformaat
@@ -3336,6 +3358,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	De behuizing staat met haar linkerzijde tegen de rechterzijde van de gekozen behuizing; draden lopen ertussen door kabeldoorvoeren
 The enclosures bayed with this one beside it, as they stand in the line-up	De kasten die naast deze zijn aangebouwd, zoals ze in de rij staan
 The endpoint cannot start: {}	Het eindpunt kan niet starten: {}
+The export profile {} belongs to another export: choose another name	Het exportprofiel {} hoort bij een andere export: kies een andere naam
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Het vlak van de kast waaraan de plaat evenwijdig is: plaats en afstand worden op en vanaf dat vlak gemeten
 The file could not be imported as parts.	Het bestand kon niet als artikelen worden geïmporteerd.
 The file has settings this version does not know, they are left out: {}	Het bestand heeft instellingen die deze versie niet kent; ze worden weggelaten: {}
@@ -3522,6 +3545,7 @@ The service answered with an error: {}	De dienst antwoordde met een fout: {}
 The service cannot be reached: {}	De dienst is niet bereikbaar: {}
 The service is busy or the limit of the account is reached ({}): {}	De dienst is bezet of de limiet van het account is bereikt ({}): {}
 The service refused the key ({}): {}	De dienst heeft de sleutel geweigerd ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	De instellingen van dit venster, onder een naam in het project bewaard; Bestand › Exporteren en de opdrachtregel voeren de export ermee uit
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Het aandeel van het daglicht dat vuil op het glas van de ramen overlaat: 0,9 voor ramen die worden schoongemaakt, 1 voor schoon glas
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Het aandeel van het doek dat openingen zijn: daar gaat het licht rechtdoor, en de zon ermee
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Het aandeel van de gebruiksuren waarin het daglicht alleen de vereiste verlichtingssterkte haalt, gemiddeld over het werkvlak

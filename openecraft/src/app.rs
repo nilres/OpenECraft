@@ -336,8 +336,8 @@ pub struct App {
     stopped_reopen: Option<(String, bool)>,
     /// Frame time and frames per second for the title bar.
     frame_stats: crate::frame_stats::FrameStats,
-    /// Export whose parameters are being entered: exporter, language, text per parameter.
-    export_form: Option<(openecraft_api::Exporter, Option<String>, Vec<String>)>,
+    /// Export whose parameters are being entered.
+    export_form: Option<openecraft_panes::app::export_profile_ui::ExportForm>,
     /// The file of another program whose import is being set up.
     import_form: Option<ImportForm>,
     /// Binding whose new shortcut is being recorded.
@@ -376,6 +376,7 @@ pub struct App {
     machining_ui: machining_ui::MachiningUi,
     tables_ui: tables_ui::TablesUi,
     bill_ui: openecraft_panes::app::bill_ui::BillUi,
+    monitored_ui: openecraft_panes::app::monitored_ui::MonitoredUi,
     config_ui: config_ui::ConfigUi,
     templates_ui: templates_ui::TemplatesUi,
     wizard_ui: wizard_ui::WizardUi,
@@ -883,6 +884,7 @@ impl App {
             machining_ui: Default::default(),
             tables_ui: Default::default(),
             bill_ui: Default::default(),
+            monitored_ui: Default::default(),
             config_ui: Default::default(),
             templates_ui: templates_ui::TemplatesUi { recent: recent_templates, ..templates_ui::TemplatesUi::new(stored_templates) },
             wizard_ui: Default::default(),
@@ -1726,6 +1728,7 @@ impl App {
     fn leave_project_state(&mut self) {
         self.drop_waiting();
         self.rename_cable = None;
+        self.monitored_ui = Default::default();
         self.replace_symbol = None;
         self.forms_ui.forget_typed(self.current);
         self.report_designer_ui.forget_project(self.current);
@@ -1766,6 +1769,7 @@ impl App {
         openecraft_ui::row_menu::close_all();
         self.drop_waiting();
         self.rename_cable = None;
+        self.monitored_ui = Default::default();
         self.replace_symbol = None;
         self.bulk_replace = Default::default();
         self.forms_ui.forget_typed(self.current);

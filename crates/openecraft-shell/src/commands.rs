@@ -262,6 +262,7 @@ pub enum Cmd {
     InsertCenter,
     PropertiesPane,
     ReportsPane,
+    MonitoredParts,
     TablesPane,
     BillOfMaterials,
     FindPane,
@@ -414,6 +415,7 @@ pub enum Cmd {
     LayoutHideCeiling,
     LayoutHidePvModules,
     LayoutSeeThroughPv,
+    LayoutHideHarnesses,
     LayoutOpenDucts,
     LayoutCoversOff,
     LayoutFit,
@@ -1102,6 +1104,9 @@ pub static ALL: &[Def] = &[
         .keys("Insert")
         .tip(tr_const!("Symbols, macros, devices and unplaced functions: search, favorites, recently used")),
     d(C::PropertiesPane, "properties_pane", tr_const!("Properties pane"), I::Properties).pane(Pane::Properties),
+    d(C::MonitoredParts, "monitored_parts", tr_const!("Monitored parts"), I::Parts)
+        .tool(ToolPane::MonitoredParts)
+        .tip(tr_const!("The parts the project is meant to use, with how many of each are allowed, used and left")),
     d(C::ReportsPane, "reports", tr_const!("Reports"), I::Report).tool(ToolPane::Reports),
     d(C::TablesPane, "edit_in_table", tr_const!("Edit in table"), I::Table)
         .tool(ToolPane::Tables)
@@ -1424,6 +1429,9 @@ pub static ALL: &[Def] = &[
     d(C::LayoutSeeThroughPv, "layout_see_through_pv", tr_const!("See-through PV modules"), I::Eye)
         .toggle()
         .tip(tr_const!("Show the modules of the PV arrays see-through in the 3D view: the wiring of the modules to each other under them is seen")),
+    d(C::LayoutHideHarnesses, "layout_hide_harnesses", tr_const!("Hide harnesses"), I::Harness)
+        .toggle()
+        .tip(tr_const!("Leave out the bundles of the designed harnesses in the 3D view: their segments, protections and fixings")),
     d(C::LayoutZones, "layout_zones", tr_const!("Installation zones"), I::Grid)
         .toggle()
         .tip(tr_const!("Show the installation zones of the rooms see-through: on the walls in the 3D view and the views of the walls, in the floor in the floor plan")),
@@ -1599,6 +1607,7 @@ pub fn acts_in_layout_view(cmd: Cmd) -> bool {
             | C::LayoutHideCeiling
             | C::LayoutHidePvModules
             | C::LayoutSeeThroughPv
+            | C::LayoutHideHarnesses
             | C::LayoutZones
             | C::LayoutPaperPlan
             | C::LayoutOpenWalls
