@@ -23,6 +23,7 @@ A workspace needs a name	Ein Arbeitsbereich braucht einen Namen	Un espace de tra
 Accept any certificate (test installations only)	Jedes Zertifikat annehmen (nur Testinstallationen)	Accepter tout certificat (installations de test uniquement)	Aceptar cualquier certificado (solo instalaciones de prueba)
 Access rights	Zugriffsrechte	Droits d'accès	Derechos de acceso
 Access settings saved	Zugriffseinstellungen gespeichert	Paramètres d'accès enregistrés	Configuración de acceso guardada
+Accessories of accessories	Zubehör von Zubehör	Accessoires d'accessoires	Accesorios de accesorios
 Accessories: {}	Zubehör: {}	Accessoires : {}	Accesorios: {}
 Accumulator blocks	Speicherblöcke	Blocs d'accumulateurs	Bloques de acumulador
 Accumulators	Speicher	Accumulateurs	Acumuladores
@@ -86,6 +87,9 @@ Changed last	Zuletzt geändert	Modifiés en dernier	Modificados por último
 Changes allowed	Änderungen erlaubt	Modifications autorisées	Cambios permitidos
 Check control valve	Rückschlagarmatur	Armature anti-retour	Dispositivo de retención
 Check flap	Rückschlagklappe	Clapet anti-retour	Mariposa de retención
+Check of the parts	Prüfung der Artikel	Vérification des articles	Comprobación de los artículos
+Check parts	Artikel prüfen	Vérifier les articles	Comprobar artículos
+Checks all parts: their properties, parts they name that are missing, ERP and PDM numbers several parts share, and replacements of discontinued parts	Prüft alle Artikel: ihre Eigenschaften, genannte Artikel, die fehlen, ERP- und PDM-Nummern mehrerer Artikel und Nachfolger abgekündigter Artikel	Vérifie tous les articles : leurs propriétés, les articles nommés mais absents, les numéros ERP et PDM communs à plusieurs articles et les remplaçants des articles arrêtés	Comprueba todos los artículos: sus propiedades, los artículos nombrados que faltan, los números ERP y PDM que comparten varios artículos y los sustitutos de artículos descatalogados
 Chimney	Schornstein	Cheminée	Chimenea
 Choose logo…	Logo wählen…	Choisir un logo…	Elegir logotipo…
 Closed	Geschlossen	Fermée	Cerrada
@@ -125,6 +129,7 @@ Create an account on this server	Ein Konto auf diesem Server anlegen	Créer un c
 Crimp contact	Crimpkontakt	Contact à sertir	Contacto de crimpado
 Cross-connector	Querverbinder	Section de connecteur	Conexiones transversales
 Crusher	Zerkleinerer	Broyeur	Trituradora
+Current against power and voltage	Strom gegenüber Leistung und Spannung	Courant par rapport à la puissance et à la tension	Corriente frente a potencia y tensión
 Cylinders	Zylinder	Cylindres	Cilindros
 DC motor	Gleichstrommotor	Moteur à courant continu	Motor de corriente continua
 DC-DC converter	DC/DC-Wandler	Convertisseur CC-CC	Convertidor CC-CC
@@ -391,6 +396,7 @@ PV rail connector	PV-Schienenverbinder	Éclisse de rail photovoltaïque	Conector
 Part (source)	Artikel (Quelle)	Source de l'article (article de câble au niveau de la source)	Artículo Origen (artículo de cable en el origen)
 Part (target)	Artikel (Ziel)	Destination de l'article (article de câble au niveau de la destination)	Artículo Destino (artículo de cable en el destino)
 Part files (documents, images, models, macros)	Artikeldateien (Dokumente, Bilder, Modelle, Makros)	Fichiers d'article (documents, images, modèles, macros)	Archivos de artículo (documentos, imágenes, modelos, macros)
+Part numbers that would share a file	Artikelnummern, die dieselbe Datei hätten	Numéros d'article qui auraient le même fichier	Números de artículo que compartirían un archivo
 Part {} added	Artikel {} hinzugefügt	Article {} ajouté	Artículo {} añadido
 Part {} exists already	Artikel {} existiert bereits	L'article {} existe déjà	El artículo {} ya existe
 Part {} not found	Artikel {} nicht gefunden	Article {} introuvable	Artículo {} no encontrado
@@ -400,6 +406,7 @@ Parts import failed: {}	Artikelimport fehlgeschlagen: {}	Échec de l'import des 
 Parts per catalog	Artikel je Katalog	Articles par catalogue	Artículos por catálogo
 Parts per manufacturer	Artikel je Hersteller	Articles par fabricant	Artículos por fabricante
 Parts per product group	Artikel je Produktgruppe	Articles par groupe de produits	Artículos por grupo de productos
+Parts that are named but missing	Genannte, aber fehlende Artikel	Articles nommés mais absents	Artículos nombrados pero ausentes
 Parts with …	Artikel mit …	Articles avec …	Artículos con …
 Password variable	Passwortvariable	Variable du mot de passe	Variable de la contraseña
 Per page	Pro Seite	Par page	Por página
@@ -438,6 +445,7 @@ Projects in use	Projekte in Bearbeitung	Projets utilisés	Proyectos en uso
 Projects not opened	Nicht geöffnete Projekte	Projets non ouverts	Proyectos no abiertos
 Projects {} may see	Projekte, die {} sehen darf	Projets que {} peut voir	Proyectos que {} puede ver
 Projects…	Projekte…	Projets…	Proyectos…
+Properties and part number	Eigenschaften und Artikelnummer	Propriétés et numéro d'article	Propiedades y número de artículo
 Protection devices	Schutzeinrichtungen	Dispositifs de protection	Dispositivos de protección
 Proximity switches	Näherungsschalter	Détecteur de proximité	Interruptor de proximidad
 Pump brackets	Pumpenträger	Supports pour pompes	Porta bombas
@@ -471,6 +479,7 @@ Removes the history entries beyond the limits of the server and the files nothin
 Repeat password	Passwort wiederholen	Répéter le mot de passe	Repetir la contraseña
 Replace the roles and grants with those of the file?	Rollen und Zuweisungen durch die der Datei ersetzen?	Remplacer les rôles et les attributions par ceux du fichier ?	¿Sustituir los roles y las asignaciones por los del archivo?
 Replaced by {}	Ersetzt durch {}	Remplacé par {}	Sustituido por {}
+Replacements of discontinued parts	Nachfolger abgekündigter Artikel	Remplaçants des articles arrêtés	Sustitutos de artículos descatalogados
 Request removal	Entfernen anfragen	Demander le retrait	Solicitar eliminación
 Required accessories: {}	Erforderliches Zubehör: {}	Accessoires obligatoires : {}	Accesorios obligatorios: {}
 Resistors	Widerstände	Résistances	Resistencias
@@ -602,6 +611,7 @@ The certificate of {} has changed: code {}, trusted was {}. Nothing was sent. If
 The certificate of {} has changed: code {}, trusted was {}. Nothing was sent. If the server has a new certificate, run again with --trust {}, with this server named by --server, --project-server or OPENECRAFT_VAULT_URL.	Das Zertifikat von {} hat sich geändert: Code {}, vertraut war {}. Es wurde nichts gesendet. Hat der Server ein neues Zertifikat, rufen Sie erneut mit --trust {} auf, und nennen Sie dabei diesen Server mit --server, --project-server oder OPENECRAFT_VAULT_URL.	Le certificat de {} a changé : code {}, le certificat approuvé était {}. Rien n'a été envoyé. Si le serveur a un nouveau certificat, relancez avec --trust {}, en nommant ce serveur avec --server, --project-server ou OPENECRAFT_VAULT_URL.	El certificado de {} ha cambiado: código {}, el de confianza era {}. No se envió nada. Si el servidor tiene un certificado nuevo, vuelva a ejecutar con --trust {}, nombrando este servidor con --server, --project-server u OPENECRAFT_VAULT_URL.
 The certificate was issued by an authority that is not one of the public ones.	Das Zertifikat wurde von einer Zertifizierungsstelle ausgestellt, die keine der öffentlichen ist.	Le certificat a été émis par une autorité qui ne fait pas partie des autorités publiques.	El certificado fue emitido por una autoridad que no es una de las públicas.
 The certificate was issued for another name, not for this address.	Das Zertifikat wurde für einen anderen Namen ausgestellt, nicht für diese Adresse.	Le certificat a été émis pour un autre nom, pas pour cette adresse.	El certificado fue emitido para otro nombre, no para esta dirección.
+The checks found nothing	Die Prüfungen haben nichts gefunden	Les vérifications n'ont rien trouvé	Las comprobaciones no han encontrado nada
 The checksum of {} does not match: the download is damaged	Die Prüfsumme von {} stimmt nicht: der Download ist beschädigt	La somme de contrôle de {} ne correspond pas : le téléchargement est endommagé	La suma de comprobación de {} no coincide: la descarga está dañada
 The dashboard is hidden	Das Dashboard ist ausgeblendet	Le tableau de bord est masqué	El panel está oculto
 The dashboard is shown	Das Dashboard wird angezeigt	Le tableau de bord est affiché	El panel se muestra

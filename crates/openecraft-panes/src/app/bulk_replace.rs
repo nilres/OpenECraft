@@ -121,7 +121,7 @@ impl BulkReplace {
                         let s = pg.symbols.iter().find(|s| s.id == *id)?;
                         let text = prj.function_of(s).function_text.clone();
                         let points = s.pins.iter().filter(|p| !p.is_empty()).cloned().collect::<Vec<_>>().join("/");
-                        Some(Row { page: *page, page_id: pg.id, page_name: openecraft_core::structure::page_full_name(pg), id: *id, tag: s.tag.clone(), points, text })
+                        Some(Row { page: *page, page_id: pg.id, page_name: prj.page_full_name(pg), id: *id, tag: s.tag.clone(), points, text })
                     })
                     .collect()
             })
@@ -200,7 +200,7 @@ pub fn bulk_replace_step(session: &mut Session, plugins: &Plugins, st: &BulkRepl
     let batch: openecraft_api::Batch = targets
         .iter()
         .map(|(page, id)| {
-            let page = openecraft_core::structure::page_full_name(&session.prj.pages[*page]);
+            let page = session.prj.page_full_name(&session.prj.pages[*page]);
             (command.clone(), json!({ "page": page, "id": id, "symbol": key }).as_object().cloned().unwrap_or_default())
         })
         .collect();
