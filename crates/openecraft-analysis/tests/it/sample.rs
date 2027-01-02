@@ -42,10 +42,16 @@ fn the_demo_and_the_examples_lack_only_data_their_parts_do_not_state() {
             "building_services: =ESS+TR-F1: drawn as a protective device, but none of its parts is one with a rated current, the protection calculations leave it out",
             "building_services: =ESS+TR-F2: drawn as a protective device, but none of its parts is one with a rated current, the protection calculations leave it out",
             "building_services: =ESS+TR-F3: drawn as a protective device, but none of its parts is one with a rated current, the protection calculations leave it out",
+            "pv_transformer_metering: +HV: no drilling data, holes or cutouts on the Mounting plate are assumed: Accessory, =MS1+HV-Q10, =MS1+HV-T1, =NA+HV-Q30, =MS2+HV-T2",
+            "pv_transformer_metering: +HV: no drilling data, holes or cutouts on the Roof are assumed: Accessory, Accessory",
             // Two supplies in parallel: how the current divides is not known, all that is behind them (858 A) is more than
             // one cable carries. Each is protected by its own fuses of 315 A.
             "industrial_main_distribution: =GRID-W1: voltage drop not verified, =DIST+HV2-F21, =DIST+HV2-F22, =DIST+HV2-F23, =DIST+HV2-F24, =DIST+HV2-Q21, … (16) may be fed over it, the current is not known",
             "industrial_main_distribution: =GRID-W2: voltage drop not verified, =DIST+HV2-F21, =DIST+HV2-F22, =DIST+HV2-F23, =DIST+HV2-F24, =DIST+HV2-Q21, … (16) may be fed over it, the current is not known",
+            "industrial_main_distribution: +HV1: no drilling data, holes or cutouts on the Mounting plate are assumed: =NA+HV1-Q31",
+            "industrial_main_distribution: +HV1: no drilling data, holes or cutouts on the Roof are assumed: Accessory",
+            "industrial_main_distribution: +HV1: no drilling data, holes or cutouts on the Bottom are assumed: Accessory",
+            "industrial_main_distribution: +HV2: no drilling data, holes or cutouts on the Roof are assumed: Accessory, Accessory, Accessory",
         ]
     );
 }

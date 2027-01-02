@@ -14,7 +14,7 @@ use openecraft_view::{ViewParams, WireUnit};
 enum Line {
     /// The heading of a group of the view.
     Group(String),
-    Unit(WireUnit),
+    Unit(Box<WireUnit>),
 }
 
 /// What the lines were made for.
@@ -62,7 +62,7 @@ impl ConnectionsPane {
 
     /// The units shown, in their order.
     pub fn units(&self) -> impl Iterator<Item = &WireUnit> {
-        self.kept.iter().flatten().filter_map(|l| if let Line::Unit(u) = l { Some(u) } else { None })
+        self.kept.iter().flatten().filter_map(|l| if let Line::Unit(u) = l { Some(&**u) } else { None })
     }
 
     /// Brings the units up to date, if the pane was drawn since the last call; before the panes
@@ -83,7 +83,7 @@ impl ConnectionsPane {
                 let mut lines = Vec::new();
                 for (heading, at) in pane_views::groups(&self.def, &tree, &[]) {
                     lines.extend((!heading.is_empty()).then_some(Line::Group(heading)));
-                    lines.extend(at.into_iter().filter_map(|i| rows.rows[i].unit().cloned().map(Line::Unit)));
+                    lines.extend(at.into_iter().filter_map(|i| rows.rows[i].unit().cloned().map(|u| Line::Unit(Box::new(u)))));
                 }
                 self.kept = Some(lines);
                 self.error = rows.error.clone();

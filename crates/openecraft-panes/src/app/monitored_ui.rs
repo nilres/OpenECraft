@@ -2,11 +2,13 @@
 //! and left, and the parts used that are not on the list.
 
 use crate::session::Session;
-use openecraft_analysis::monitored::{self, amount, compare, Monitor, MAX_ALLOWED};
+use openecraft_analysis::monitored::{self, amount, compare, part_groups, Monitor, PartGroup, MAX_ALLOWED};
 use openecraft_api::Plugins;
-use openecraft_i18n::tr;
+use openecraft_core::parts::PartsDb;
+use openecraft_i18n::{lang, tr, Lang};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::part_editor::drag_row;
+use openecraft_ui::portal::group_text;
 use openecraft_ui::row_menu::{self, Offered};
 use serde_json::{json, Value};
 
@@ -28,8 +30,21 @@ impl Field {
     }
 }
 
+/// What the groups were made of: the state of the project, its counts, the number of parts in the database and the language.
+type Of = (u64, u64, usize, Lang);
+
+/// The entries of the list and the parts that are not on it by product group, with the titles of the groups.
 #[derive(Default)]
+struct Groups {
+    of: Option<Of>,
+    entries: Vec<(String, Vec<usize>)>,
+    unlisted: Vec<(String, Vec<usize>)>,
+}
+
 pub struct MonitoredUi {
+    /// The parts are listed by product group, not in the order they were entered.
+    pub by_group: bool,
+    groups: Groups,
     /// The counts and the analysis they were made of.
     made: Option<(u64, Monitor)>,
     /// The part number typed for a new entry.
@@ -38,6 +53,20 @@ pub struct MonitoredUi {
     typed: Option<(usize, Field, String)>,
     /// The number being typed or dragged.
     allowed: Option<(usize, u32)>,
+}
+
+impl Default for MonitoredUi {
+    fn default() -> MonitoredUi {
+        MonitoredUi { by_group: true, groups: Groups::default(), made: None, new_part: String::new(), typed: None, allowed: None }
+    }
+}
+
+fn titled(groups: Vec<PartGroup>) -> Vec<(String, Vec<usize>)> {
+    let title = |g: &PartGroup| match &g.group {
+        None => tr("Parts without data").to_string(),
+        Some((top, name)) => format!("{} › {}", tr(top.title()), if name.is_empty() { tr("Without a product group").to_string() } else { group_text(name) }),
+    };
+    groups.into_iter().map(|g| (title(&g), g.places)).collect()
 }
 
 /// A change asked for: the command and its arguments.
@@ -70,7 +99,7 @@ pub fn import(session: &mut Session, bytes: &[u8], replace: bool) -> Result<usiz
 }
 
 /// The pane.
-pub fn monitored_pane(session: &mut Session, plugins: &Plugins, st: &mut MonitoredUi, ui: &mut egui::Ui) -> MonitoredOut {
+pub fn monitored_pane(session: &mut Session, plugins: &Plugins, db: &PartsDb, st: &mut MonitoredUi, ui: &mut egui::Ui) -> MonitoredOut {
     let mut out = MonitoredOut::default();
     let mut asked: Asked = None;
     let mut export = None;
@@ -101,6 +130,8 @@ pub fn monitored_pane(session: &mut Session, plugins: &Plugins, st: &mut Monitor
                     export = Some(workbook);
                 }
             }
+            ui.separator();
+            ui.checkbox(&mut st.by_group, tr("By product group")).on_hover_text(tr("Lists the parts by product group instead of in the order they were entered"));
         });
     });
     // While the project is ahead of its analysis the counts stay as they were.
@@ -109,6 +140,12 @@ pub fn monitored_pane(session: &mut Session, plugins: &Plugins, st: &mut Monitor
         st.made = Some((an.id, compare(&session.prj, &an.index, an, &an.ends)));
     }
     let found = st.made.as_ref().map(|m| m.1.clone()).unwrap_or_default();
+    let of = (session.prj.generation(), st.made.as_ref().map_or(0, |m| m.0), db.len(), lang());
+    if st.by_group && st.groups.of != Some(of) {
+        let by_group = |numbers: Vec<&str>| titled(part_groups(&session.prj, Some(db), &numbers));
+        let entries = by_group(session.prj.monitored_parts.iter().map(|e| e.part.as_str()).collect());
+        st.groups = Groups { of: Some(of), entries, unlisted: by_group(found.unlisted.iter().map(|u| u.0.as_str()).collect()) };
+    }
     egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| {
         if session.prj.monitored_parts.is_empty() {
             ui.weak(tr("Enter the parts the project is meant to use. The list then shows how many of each are used and how many are left."));
@@ -119,7 +156,14 @@ pub fn monitored_pane(session: &mut Session, plugins: &Plugins, st: &mut Monitor
             ui.add_space(8.0);
             egui::CollapsingHeader::new(tr("Used, but not on the list")).id_salt("unlisted").default_open(true).show(ui, |ui| {
                 egui::Grid::new("unlisted_parts").num_columns(3).striped(true).spacing([12.0, 4.0]).show(ui, |ui| {
-                    for (part, used) in &found.unlisted {
+                    for row in rows(st.by_group, &st.groups.unlisted, found.unlisted.len()) {
+                        let (part, used) = match row {
+                            Row::Title(title) => {
+                                title_row(ui, title);
+                                continue;
+                            }
+                            Row::Part(i) => &found.unlisted[i],
+                        };
                         let menu = row_menu::begin(ui, ("unlisted", part));
                         drag_row(ui, true, part, |ui| ui.selectable_label(false, egui::RichText::new(part).monospace()));
                         ui.label(amount(*used));
@@ -154,6 +198,30 @@ pub fn monitored_pane(session: &mut Session, plugins: &Plugins, st: &mut Monitor
     out
 }
 
+/// A line of a list: the title of a product group or the part at a place.
+enum Row<'a> {
+    Title(&'a str),
+    Part(usize),
+}
+
+/// The lines of a list of `len` parts, by group or as they are.
+fn rows(by_group: bool, groups: &[(String, Vec<usize>)], len: usize) -> Vec<Row<'_>> {
+    if !by_group {
+        return (0..len).map(Row::Part).collect();
+    }
+    groups.iter().flat_map(|(title, places)| std::iter::once(Row::Title(title)).chain(places.iter().copied().map(Row::Part))).collect()
+}
+
+/// The title of a product group over the columns of a grid, without making the first one as wide as it.
+fn title_row(ui: &mut egui::Ui, title: &str) {
+    let text = egui::WidgetText::from(egui::RichText::new(title).strong());
+    let galley = text.into_galley(ui, Some(egui::TextWrapMode::Extend), f32::INFINITY, egui::TextStyle::Body);
+    let (rect, r) = ui.allocate_exact_size(egui::vec2(0.0, galley.size().y), egui::Sense::hover());
+    r.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Label, true, title));
+    ui.painter().galley(rect.min, galley, ui.visuals().strong_text_color());
+    ui.end_row();
+}
+
 fn entries(ui: &mut egui::Ui, session: &Session, st: &mut MonitoredUi, found: &Monitor, place: &mut Option<String>) -> Asked {
     let mut asked = None;
     egui::Grid::new("monitored_parts").num_columns(8).striped(true).spacing([12.0, 4.0]).show(ui, |ui| {
@@ -161,7 +229,15 @@ fn entries(ui: &mut egui::Ui, session: &Session, st: &mut MonitoredUi, found: &M
             ui.strong(title);
         }
         ui.end_row();
-        for (i, e) in session.prj.monitored_parts.iter().enumerate() {
+        let listed = &session.prj.monitored_parts;
+        for row in rows(st.by_group, &st.groups.entries, listed.len()) {
+            let (i, e) = match row {
+                Row::Title(title) => {
+                    title_row(ui, title);
+                    continue;
+                }
+                Row::Part(i) => (i, &listed[i]),
+            };
             let menu = row_menu::begin(ui, ("monitored", i, &e.part));
             let sum = found.of(&e.part);
             text_field(ui, &mut st.typed, i, Field::Part, &e.part, 170.0, &mut asked);

@@ -204,6 +204,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// shows ([`TextItem::languages`], roadmap F22.3), both left out when not set.
 /// A part can have mounting points and a macro of its maker (roadmap 4.5), which the builds before would drop on a save.
 /// A free text can number the rungs of a ladder ([`TextItem::rungs`], #2766), left out when it does not.
+/// A symbol can say that its tag was adopted from a neighbour ([`SymbolInst::adopted`], roadmap F04.4), left out when it was
+/// not, which 0.1.8 would drop on a save: the tag counts as typed then.
 /// The enclosures can have dimensions on their faces ([`panel::Enclosure::face_dimensions`]) and the layout units it is shown
 /// in ([`panel::Layout::units`]), left out where there are none and for mm, which 0.1.8 would drop on a save.
 /// The layout can have saved views of its 3D view ([`panel::Layout::views`], F16.6), left out where there are none, which
@@ -213,6 +215,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// roadmap F26.2), left out at their default, which 0.1.8 would drop on a save.
 /// The numbering schemes can hold the order of the tree ([`numbering_schemes::ItemScheme::order`], roadmap 3.7), left out
 /// when nothing was moved, which 0.1.8 would drop on a save.
+/// A terminal strip can be left out of reports ([`StripData::left_out`], roadmap F08.1), left out where it is in all of
+/// them, which 0.1.8 would drop on a save.
 /// A project option can be a choice of a group ([`options::ModelOption::group`], roadmap F12.6) and have sections
 /// ([`options::ModelOption::sections`]), left out when it is of none and has none, which 0.1.8 would drop on a save.
 /// A macro can have a version and a source ([`macros::MacroData`]), and a macro box holds them with the description of its
@@ -2596,6 +2600,10 @@ pub struct SymbolInst {
     /// `set_main_function`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub auxiliary: bool,
+    /// The tag was adopted from the neighbour in the search direction (roadmap F04.4) and is
+    /// derived again when the symbol is moved; a tag set by hand ([`SymbolInst::set_tag`]) is its own.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub adopted: bool,
     /// Function, terminal and PLC connection point property values.
     #[serde(skip_serializing_if = "properties::SymbolValues::is_empty")]
     pub values: properties::SymbolValues,
@@ -2672,6 +2680,7 @@ impl SymbolInst {
     /// every commit runs) looks the tag up: a tag that exists joins that device.
     pub fn set_tag(&mut self, tag: impl Into<String>) {
         self.tag = tag.into();
+        self.adopted = false;
         self.device = Default::default();
         self.cable_ref = Default::default();
     }
@@ -2887,6 +2896,7 @@ impl Default for SymbolInst {
             function_def: String::new(),
             function: 0,
             auxiliary: false,
+            adopted: false,
             values: Default::default(),
             plc_bindings: BTreeMap::new(),
             size: None,
@@ -3504,6 +3514,40 @@ pub struct StripData {
     /// The lower side of the terminals is the external one in the reports instead of the upper side.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub external_below: bool,
+    /// The reports the strip is left out of.
+    #[serde(skip_serializing_if = "std::collections::BTreeSet::is_empty")]
+    pub left_out: std::collections::BTreeSet<StripReport>,
+}
+
+/// A report on terminal strips one can be left out of ([`StripData::left_out`], roadmap F08.1).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum StripReport {
+    TerminalDiagram,
+    TerminalConnections,
+    TerminalStripOverview,
+    TerminalLineup,
+}
+
+impl StripReport {
+    pub const ALL: [StripReport; 4] = [StripReport::TerminalDiagram, StripReport::TerminalConnections, StripReport::TerminalStripOverview, StripReport::TerminalLineup];
+
+    /// The built-in report it is; its name is the one of the switch in files and commands.
+    pub fn report(self) -> ReportKind {
+        match self {
+            StripReport::TerminalDiagram => ReportKind::TerminalDiagram,
+            StripReport::TerminalConnections => ReportKind::TerminalConnections,
+            StripReport::TerminalStripOverview => ReportKind::TerminalStripOverview,
+            StripReport::TerminalLineup => ReportKind::TerminalLineup,
+        }
+    }
+}
+
+impl Project {
+    /// Whether the report `report` shows the terminal strip `strip`.
+    pub fn strip_listed(&self, strip: &str, report: StripReport) -> bool {
+        !self.strips.get(strip).is_some_and(|d| d.left_out.contains(&report))
+    }
 }
 
 /// Rank of designation `label` in the manual order `order` of a strip or a plug: a listed

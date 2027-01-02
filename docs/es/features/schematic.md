@@ -201,6 +201,14 @@ antes lo que cambia y solo une identificadores si *Unir los identificadores que 
 mismo texto* está activado. Un cambio de nombre tiene allí la opción *Con los niveles
 inferiores*.
 
+**Textos y orden de los identificadores.** Un identificador tiene una descripción y un *Campo adicional*, un segundo
+texto (`define_structure --supplement`). Ambos se traducen como los demás textos del proyecto: en un proyecto con
+idiomas de destino, *Idioma* sobre la tabla los muestra y los edita en uno de ellos (comando `set_translation`), y las
+palabras que faltan los incluyen. *Designación original* es cómo se llamaba un identificador antes de su primer cambio
+de nombre; los niveles inferiores, que solo lo siguen, conservan la suya. *Ordenación* pone los identificadores de un
+aspecto, nivel por nivel, o los códigos de un aspecto de página en el orden de su texto o de su descripción (comando
+`sort_structure`). Ordena una vez: después se pueden volver a mover a mano.
+
 **Códigos de letras.** *Gestión de identificadores de estructura › Códigos de letras*
 elige cómo se escriben las letras de los identificadores de dispositivo: IEC
 81346-2:2009 con una letra (`-K1` relé, `-Q1` contactor) o dos letras (`-KF1`, `-QA1`),
@@ -259,6 +267,12 @@ estructura elige los niveles de las páginas agrupadas por estructura (p. ej. `=
 modo que existan `&EFS/1` y `&EMA/1`, y *Ordenar páginas por designación* ordena las
 páginas según ella. Comandos: `define_structure` (aspecto `document`), `set_page --document`,
 `set_page_tree`, `sort_pages`.
+
+**Aspectos que solo describen una página.** *Solo describen la página* en la gestión de la estructura marca los
+aspectos que permanecen en la página y que heredan sus dispositivos, pero que su nombre completo omite: con la
+ubicación marcada, la página 3 de `=F1+MC` es `=F1/3` en las referencias cruzadas, los informes y los números de
+página. Mientras dos páginas tuvieran entonces un mismo nombre completo, el cambio se rechaza y las nombra, diez como
+máximo. Comando: `set_structure_aspects --describing`.
 
 ## Referencias cruzadas en vivo
 
@@ -556,7 +570,16 @@ que nombra un solo objeto (designación, número y nivel de borne, dirección y 
 conductor) no aparece. *Inicio › Buscar › Seleccionar el mismo tipo*, también en el menú
 contextual de la selección, añade todo lo del mismo tipo en la página: los mismos símbolos,
 hilos, textos, formas de la misma clase; los elementos de una capa oculta o bloqueada quedan
-fuera. Comando: `set_properties` con `objects`.
+fuera. *Seleccionar el mismo tipo en el recuadro*, en los mismos lugares, toma solo lo que está
+en el recuadro más pequeño alrededor de la selección: un recuadro de estructura, una región o una
+caja de dispositivo. Un símbolo o un texto está dentro por su punto de inserción, todo lo demás
+por completo. Comando: `set_properties` con `objects`.
+
+*Pegar* convierte los dispositivos copiados en nuevos con los siguientes identificadores
+libres. *Pegar conservando los identificadores* (`Shift+V`) los deja como están: las funciones
+se unen al dispositivo del mismo identificador, una función principal más como función
+auxiliar; los cables reciben en ambos casos identificadores propios. Comando: `copy_items` con
+`tags` y `to_page`.
 
 ## Textos
 
@@ -895,7 +918,8 @@ identificador, dirección y designaciones. Comando:
 *Quitar de la página* (menú contextual de un símbolo) conserva una función de un dispositivo en la
 pestaña *No colocados*, en *Conservadas con sus datos*: identificador, texto de función, puntos de
 conexión, propiedades e id quedan, y un clic o un arrastre vuelve a colocar la misma función. Los
-bornes, los pines de conector y los puntos de PLC quedan con su regletero, conector o tarjeta. Las propiedades de una función conservada se editan una vez colocada. Eliminar
+bornes, los pines de conector y los puntos de PLC quedan con su regletero, conector o tarjeta. Con varios símbolos seleccionados, todas sus funciones dejan la página en un paso; lo que no se puede
+conservar queda en ella, aún seleccionado; al apuntar al mensaje se ve por qué. Las propiedades de una función conservada se editan una vez colocada. Eliminar
 un símbolo sigue eliminando su función. Comandos: `unplace_function`, `place_unplaced_function`,
 `create_unplaced_function`, `delete_unplaced_function`.
 

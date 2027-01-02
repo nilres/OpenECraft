@@ -111,6 +111,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 
 **Pages and graphics**
 
+- The structure aspects and the document kind that only describe a page (`Structures::describing`, [#1957](https://github.com/nilres/OpenECraft/issues/1957), F03.1); 0.1.8 shows them in the full names of the pages again.
 - The line types of symbol graphics by name (`Dash`, [#1594](https://github.com/nilres/OpenECraft/issues/1594)); 0.1.8 cannot read them.
 - What new dimensions take (built-in properties 553 to 555, `project.dimension_ends`, `project.dimension_decimals`, `project.dimension_spacing`, F02.11).
 - A dimension of a page can be of a radius, a diameter or an angle (`DimKind`), which 0.1.8 cannot read, with the second leg of an angle (`Dimension::leg`), and have a prefix, a suffix and line ends.
@@ -118,10 +119,12 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The width of the row strip of a plot frame (`PlotFrame::row_strip`, [#2766](https://github.com/nilres/OpenECraft/issues/2766)).
 - The rungs a free text numbers as a ladder (`TextItem::rungs`, [#2766](https://github.com/nilres/OpenECraft/issues/2766)).
 - The display languages of a project and the languages a free text shows (`Languages::display`, `separator`, `TextItem::languages`, roadmap F22.3).
+- The supplementary field of a structure identifier and what it was called before its first rename (`StructureSegment::supplement`, `original`, [#2019](https://github.com/nilres/OpenECraft/issues/2019), F03.4).
 
 **Devices and symbols**
 
 - The outline of a device box that is no rectangle and its texts in the scale of the page (`SymbolInst::outline`, `scale_texts`, F04.5).
+- The mark of a symbol whose tag was adopted from its neighbour (`SymbolInst::adopted`, F04.4); without it the tag counts as typed.
 - A retired symbol (`UserSymbol::retired`, F05.4).
 - The functions a project keeps unplaced with their data (`ModelOptions::unplaced`, F04.12).
 
@@ -145,6 +148,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 **Terminals and plugs**
 
 - The definition of a plug and the plug pins a part of a device is on (`PlugData::definition`, `PartRef::pins`, F08.15).
+- The reports a terminal strip is left out of (`StripData::left_out`, F08.1).
 - The side of those pins (`PartRef::side`, F08.17).
 - A further placement that is a piece of a distributed terminal (`SymbolInst::piece`, F08.9); 0.1.8 would also take the wires at a piece for open.
 
@@ -221,6 +225,7 @@ has none, and 0.1.8 would drop it on a save, unless its entry says otherwise; ol
 - The saved views of the 3D view (`Layout::views`).
 - A saved view can name the setting that leaves the harnesses out (`layout_hide_harnesses` in `LayoutView::shown`, roadmap 2.42), which a build that does not know it passes over.
 - A cutout can be a slotted hole, a hexagon or an octagon, have a corner radius and be turned (`PanelItem::cutout`, F16.10), left out for a rectangle along the axes and a round one, or have the outline of its own corners (`PanelItem::outline`), left out for every other shape; 0.1.8 would cut a rectangle and drop it on a save.
+- An item whose holes and cutouts the machine does not make (`PanelItem::not_machined`, F26.1); 0.1.8 would make them and drop it on a save.
 
 **Manufacturing and wiring**
 

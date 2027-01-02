@@ -34,7 +34,7 @@ fn tool(p: &Plugins, prj: &Project, name: &str, args: Value) -> Value {
 fn a_defined_view_is_stored_listed_run_and_undone() {
     let (p, prj) = setup();
     let names = |prj: &Project| tool(&p, prj, "list_views", json!({})).as_array().unwrap().iter().map(|v| (v["name"].as_str().unwrap().to_string(), v["project"] == true)).collect::<Vec<_>>();
-    let shipped = ["devices_by_structure", "devices_by_type", "pages", "pages_by_structure", "connections", "cables", "messages", "comments", "plc", "plc_by_type", "terminal_strips", "plugs", "plug_sides", "unplaced", "harness_items"].map(|n| (n.to_string(), false));
+    let shipped = ["devices_by_structure", "devices_by_type", "pages", "pages_by_structure", "page_list", "connections", "connections_by_device", "connections_by_potential", "connections_by_class", "connections_by_cable", "connections_by_page", "cables", "messages", "comments", "plc", "plc_by_type", "terminal_strips", "plugs", "plug_sides", "unplaced", "harness_items"].map(|n| (n.to_string(), false));
     assert_eq!(names(&prj), shipped);
 
     // `step` also undoes and redoes the command.
@@ -54,6 +54,20 @@ fn a_defined_view_is_stored_listed_run_and_undone() {
     assert_eq!(tool(&p, &replaced, "list_views", json!({}))[shipped.len()]["title"], "by_location", "the name stands for a missing title");
     let gone = step(&p, &replaced, "delete_view", json!({ "name": "by_location" }), true, &[]);
     assert!(gone.forms.view_defs.is_empty());
+}
+
+/// The list of the Pages pane is read without the editor, with other columns by a definition of its own.
+#[test]
+fn the_page_list_gives_its_columns_for_every_page() {
+    let (p, prj) = setup();
+    let ran = tool(&p, &prj, "run_view", json!({ "view": "page_list" }));
+    assert_eq!(ran["total"], prj.pages.len());
+    for (row, pg) in ran["rows"].as_array().unwrap().iter().zip(&prj.pages) {
+        assert_eq!(row["cells"], json!([prj.page_designation(pg), pg.name, pg.description, pg.kind.label()]));
+    }
+    let own = json!({ "name": "my_pages", "title": "My pages", "root": "page", "columns": [{ "header": "", "format": "page.symbols" }] });
+    let ran = tool(&p, &prj, "run_view", text(&own));
+    assert_eq!(ran["rows"][0]["cells"], json!([prj.pages[0].symbols.len().to_string()]));
 }
 
 #[test]
