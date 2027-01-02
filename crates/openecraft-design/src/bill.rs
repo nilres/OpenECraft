@@ -39,6 +39,13 @@ pub struct BillRow {
     pub within: Vec<String>,
 }
 
+impl BillRow {
+    /// Whether the row is a component of an assembly, which counts with the assembly.
+    pub fn is_component(&self) -> bool {
+        !self.within.is_empty()
+    }
+}
+
 /// The parts of the devices of `scope` in the order of their tags, each followed by the
 /// components of its assembly: terminal strips count their terminal parts as often as their
 /// layout uses them ([`strips::device_parts`]); a device left out of the bill of materials, and a

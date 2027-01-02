@@ -88,6 +88,7 @@ pub enum Section {
     MemberNumberings,
     CollectedFiles,
     Macros,
+    MacroUpdateSchemes,
     Records,
     Layers,
     Workflow,
@@ -119,6 +120,7 @@ impl Section {
         Section::MemberNumberings,
         Section::CollectedFiles,
         Section::Macros,
+        Section::MacroUpdateSchemes,
         Section::Records,
         Section::Layers,
         Section::Workflow,
@@ -150,6 +152,7 @@ impl Section {
             Section::MemberNumberings => tr("Numbering schemes of terminals and pins"),
             Section::CollectedFiles => tr("Collected files"),
             Section::Macros => tr("Macros"),
+            Section::MacroUpdateSchemes => tr("Update schemes of macros"),
             Section::Records => tr("Records of plugins"),
             Section::Layers => tr("Layers"),
             Section::Workflow => tr("Approvers"),
@@ -183,6 +186,7 @@ impl Section {
             Section::MemberNumberings => a.member_numberings == b.member_numberings,
             Section::CollectedFiles => a.collected_files == b.collected_files,
             Section::Macros => a.component_classes == b.component_classes,
+            Section::MacroUpdateSchemes => a.macro_update_schemes == b.macro_update_schemes,
             Section::Records => a.record_kinds == b.record_kinds && a.records == b.records,
             Section::Layers => a.layers == b.layers && a.line_types == b.line_types && a.default_layers == b.default_layers,
             Section::Workflow => a.workflow == b.workflow,
@@ -310,6 +314,7 @@ impl Section {
             Section::MemberNumberings => to.member_numberings = from.member_numberings.clone(),
             Section::CollectedFiles => to.collected_files = from.collected_files.clone(),
             Section::Macros => to.component_classes = from.component_classes.clone(),
+            Section::MacroUpdateSchemes => to.macro_update_schemes = from.macro_update_schemes.clone(),
             Section::Records => {
                 to.record_kinds = from.record_kinds.clone();
                 // `from` may be another project, whose ids name other objects here.
