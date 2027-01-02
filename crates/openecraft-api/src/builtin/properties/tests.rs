@@ -1092,3 +1092,33 @@ fn a_list_property_is_defined_read_and_placed_as_a_whole() {
     assert_eq!(shown["text"].as_str().unwrap().lines().count(), list.len());
     assert_eq!(run(&mut s, "check_format", json!({ "text": text })).unwrap()["ok"], true);
 }
+
+#[test]
+fn set_properties_writes_several_objects_in_one_step_or_none() {
+    let mut s = demo_session();
+    let get = |s: &Session, tag: &str| openecraft_core::properties::get(s.project().unwrap(), &Object::Device(tag.into()), "device.rated_voltage");
+    let set = |s: &mut Session, objects: Value, value: &str| run(s, "set_properties", json!({ "objects": objects, "values": { "device.rated_voltage": value } }));
+    let done = set(&mut s, json!(["device:-K1", "device:-Q1", "device:-K1"]), "230").unwrap();
+    assert_eq!(done.as_array().unwrap().len(), 2, "each once: {done}");
+    assert_eq!(get(&s, "-K1"), get(&s, "-Q1"));
+    assert!(!get(&s, "-K1").is_empty());
+    // A later one is refused, and named: none changes.
+    let before = s.project().unwrap().clone();
+    let e = set(&mut s, json!(["device:-K1", "function:1x"]), "400").unwrap_err();
+    assert!(e.starts_with("function:1x"), "{e}");
+    assert_eq!(*s.project().unwrap(), before);
+    // A tag may hold a comma.
+    s.project_mut().unwrap().devices.insert("-K1,2".into(), Default::default());
+    set(&mut s, json!(["device:-K1,2", "device:-K1"]), "24").unwrap();
+    assert_eq!(get(&s, "-K1,2"), get(&s, "-K1"));
+}
+
+#[test]
+fn set_properties_takes_either_one_object_or_a_list() {
+    let mut s = demo_session();
+    for bad in [json!({ "values": {} }), json!({ "objects": [], "values": {} }), json!({ "objects": [1], "values": {} }), json!({ "object": "device:-K1", "objects": ["device:-Q1"], "values": {} })] {
+        assert!(run(&mut s, "set_properties", bad.clone()).is_err(), "{bad}");
+    }
+    let one = run(&mut s, "set_properties", json!({ "object": "device:-K1", "values": { "device.rated_voltage": "230" } })).unwrap();
+    assert!(one.is_object(), "the answer for one object stays as it was: {one}");
+}

@@ -132,6 +132,27 @@ pub struct Print {
     pub cable: String,
 }
 
+/// The library kind of [`MacroUpdateScheme`].
+pub const UPDATE_SCHEME: &str = "macro_update_scheme";
+
+/// Which placed macros an update takes, kept by a name (roadmap F12.5). In the names `*` stands for any characters and
+/// `?` for one; upper and lower case are the same.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MacroUpdateScheme {
+    /// Its key as a library item ([`UPDATE_SCHEME`]).
+    pub name: String,
+    /// The names of the macros; empty: every macro.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub macros: Vec<String>,
+    /// The names of the pages, with their structure or without; empty: every page.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub pages: Vec<String>,
+    /// Only the boxes whose macro states another version than they have ([`MacroData::version`]).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub new_version: bool,
+}
+
 impl Page {
     /// Whether the rules of the configurator generated the page; one of a configuration is none of theirs.
     pub fn is_of_rules(&self) -> bool {

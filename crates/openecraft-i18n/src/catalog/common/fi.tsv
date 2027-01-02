@@ -375,6 +375,7 @@ Graphics	Grafiikka
 Grid	Ruudukko
 Grid operator	Verkkoyhtiö
 Group	Ryhmä
+Group by	Ryhmittelyperuste
 Group the pages by structure	Ryhmittele sivut rakenteen mukaan
 Groups	Ryhmät
 Harness	Johtosarja
@@ -592,6 +593,7 @@ Never	Ei koskaan
 New	Uusi
 New accessory list	Uusi lisävarusteluettelo
 New group	Uusi ryhmä
+New identifier	Uusi tunnus
 New installation	Uusi asennus
 New name	Uusi nimi
 New part number	Uusi osanumero
@@ -636,6 +638,7 @@ No observer {}	Ei tarkkailijaa {}
 No page named {}	Ei sivua nimeltä {}
 No page with id {}	Sivua tunnuksella {} ei ole
 No page {}	Sivua {} ei ole
+No part reference {} on device {}	Laitteella {1} ei ole osaviittausta {0}
 No part {}	Ei osaa {}
 No part {} in the project	Projektissa ei ole osaa {}
 No parts found	Osia ei löytynyt
@@ -671,6 +674,7 @@ No terminal strip {}	Riviliitinrimaa {} ei ole
 No terminal {} on strip {}	Riviliitintä {} ei ole rimassa {}
 No title block named {}	Nimiötä {} ei ole
 No title block of the project named {}	Projektissa ei ole nimiötä {}
+No update scheme {}	Ei päivityskaaviota {}
 No user defined property {}	Käyttäjän määrittämää ominaisuutta {} ei ole
 No wire with id {}	Ei johtoa tunnisteella {}
 No workspace named {}	Työtilaa nimeltä {} ei ole
@@ -714,6 +718,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Päällä
 On the head station	Pääasemalla
 Only rows containing this text	Vain rivit, jotka sisältävät tämän tekstin
+Only the boxes this update scheme takes	Vain laatikot, jotka tämä päivityskaavio ottaa
 Only web and e-mail addresses (http, https, mailto) are links	Vain verkko- ja sähköpostiosoitteet (http, https, mailto) ovat linkkejä
 Only {} connected	Vain {} kytketty
 Open	Avoin
@@ -774,6 +779,7 @@ Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Sivut: nimet ja alueet
 Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none	Liitäntäpisteparit, joiden läpi virta kulkee, esim. 1:2 3:4 5:6 N:N' (suora energiamittari); tyhjä: ei yhtään
 Panel layout	Kaappiasennus
 Parameter {} has the wrong type	Parametrin {} tyyppi on väärä
+Parameter {} must be {} (got {})	Parametrin {} on oltava {} (saatiin {})
 Parameters	Parametrit
 Part	Osa
 Part data	Osan tiedot
@@ -817,6 +823,7 @@ Plugs	Pistoliittimet
 Polarity	Napaisuus
 Poles	Navat
 Ports	Portit
+Pos	Pos
 Position	Paikka
 Position switch, proximity sensor	Asentokytkin, läheisyysanturi
 Position switches	Asentokytkimet
@@ -1232,6 +1239,7 @@ Unknown view: {}	Tuntematon näkymä: {}
 Unplaced	Sijoittamattomat
 Unresolved placements ({})	Selvittämättömät sijoitukset ({})
 Update	Päivitä
+Update schemes of macros	Makrojen päivityskaaviot
 Upload	Lataa palvelimelle
 Uploading {}…	Ladataan {} palvelimelle…
 Use	Käyttötarkoitus
