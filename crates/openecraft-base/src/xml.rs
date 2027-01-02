@@ -60,7 +60,8 @@ pub fn esc(s: &str) -> String {
     out
 }
 
-fn unescape(s: &str) -> String {
+/// Replaces the references to characters in a text or attribute.
+pub fn unescape(s: &str) -> String {
     if !s.contains('&') {
         return s.to_string();
     }

@@ -12,7 +12,7 @@ Griechisch oder Kyrillisch werden mit einer eingebetteten Teilmenge der Schrift 
 geschrieben, durchsuchbar und kopierbar, auf Wunsch auf ein Papierformat mit Rand skaliert (Exportoptionen `paper` und
 `margin`, z. B. ein A3-Projekt auf A4; Kommentare darin werden an ihrer Stelle zurückgelesen), mit Links, die mit
 einem gewählten Zoom öffnen (`zoom`: `page` oder ein Prozentwert), und Lesezeichen nach dem Seitenbaum oder je Seitentyp
-(`bookmarks`), auf Wunsch schreibgeschützt
+(`bookmarks`) mit einem Text nach Wahl (`bookmark_text`, z. B. `{sheet} {page.description}`), auf Wunsch schreibgeschützt
 (`read_only`: Leseprogramme lehnen Änderungen und Kommentare ab, eine Regel und kein Schloss) oder mit einem Passwort zum
 Öffnen (`password`: mit AES-256 verschlüsselt; ein gespeichertes Exportprofil bewahrt es nie auf) oder für die
 schnelle Webanzeige (`fast_web_view`: ein Leseprogramm zeigt die Seiten einer Datei auf einem Webserver, bevor es sie ganz
@@ -75,6 +75,12 @@ auf (*Speichern*), übernimmt sie wieder aus der Liste und löscht sie. *Datei �
 *Exportprofile des Projekts* auf, und die Kommandozeile führt eines mit `export --profile Customer --path plan.pdf` aus.
 Ein Profil nennt eine Seite nur, wenn eine andere als die geöffnete eingetragen ist; eine leer gelassene Seite bedeutet
 alle Seiten. Ein Passwort wird nie aufbewahrt.
+
+Die Dateien, die die Links des Projekts nennen, gehen mit dem Export *PDF-Dokument mit seinen verlinkten Dokumenten (ZIP)*
+(`pdf_documents`) mit: das PDF und daneben ein Ordner `documents` mit den ins Projekt gesammelten Dateien
+(`collect_referenced_files`), zu denen die Links der Texte führen; die Dateien auf dem Datenträger werden nicht gelesen. Sind
+verlinkte Dateien nicht gesammelt, nennt der Export sie und erzeugt keine Datei; mit `skip_missing` lässt er sie weg und sagt,
+welche. Ein Passwort schützt das PDF, nicht die Dokumente daneben.
 
 **Eine Zeichnung auf der offenen Seite** (*Einfügen › Grafik › DXF / DWG…*): Eine DXF- oder
 DWG-Datei wird wie ein Bild mit dem nächsten Klick platziert. Ein Dialog zeigt zuerst ihre
@@ -302,6 +308,44 @@ zu einem Millimeter neben ihrer Wand gezeichnet ist, wird auf sie gesetzt. Der D
 Imports sagt, wie viele Blätter Grundrisse sind und wie viele Räume, Türen und Geräte
 jedes enthält.
 
+## Projekte anderer CAD-Programme
+
+Projekte dieser Programme werden als eigene Projekte geöffnet: *Datei › Import › Projekt
+eines anderen Programms importieren…*, *Datei › Öffnen* oder `import_project` auf der
+Kommandozeile. Die Datei wird direkt gelesen; das andere Programm wird nicht gebraucht.
+
+| Programm | Dateien |
+| --- | --- |
+| EPLAN Electric P8 | Projektsicherung (`.zw1`), Exportarchiv (`.epdz`), AutomationML-Export (`.aml`), Projektexport mit seinen Symbolbibliotheken (`.epj` und die `.sdb`-Ordner in einer ZIP-Datei) |
+| WSCAD | Projektsicherung (`.wsPRAX`), Projektordner (ZIP-Datei), eine einzelne Seite als Zeichnung (`.wsELD`, `.wsCBD` und andere) |
+| AutoCAD Electrical | die Projektdatei mit ihren Zeichnungen (`.wdp` und `.dwg` in einer ZIP-Datei) |
+| SEE Electrical | Projekt (`.sep`) |
+| sPlan 8 | Zeichnung (`.spl8`) |
+| QElectroTech | Projekt (`.qet`, `.qetz`), Element (`.elmt`), mehrere Elemente (ZIP-Datei) |
+| KiCad | Schaltplan (`.kicad_sch`), der Projektordner mit allen Blättern (ZIP-Datei) |
+| FluidSIM | Schaltkreis (`.circ`), mehrere Schaltkreise einer Anlage (ZIP-Datei) |
+| TIA Portal | Tabellen der SPS-Variablen (`.xlsx`, `.xml`) und Bausteine in KOP und FUP (`.xml`), eine Datei oder eine ZIP-Datei |
+
+Die Seiten kommen mit Symbolen, Leitungen, Potenzialen, Unterbrechungspunkten, Klemmen,
+Kabeln, SPS-Adressen und Artikeln, soweit die Datei sie enthält. Symbole, die das Programm
+nicht hat, werden Symbole des Projekts mit der Zeichnung der Quelle.
+
+**Was verbunden ist.** Eine Verbindung kommt aus dem, was die Datei sagt: aus ihrer
+Verbindungsliste, wenn sie eine hat, sonst aus der Zeichnung nach den Regeln des
+Programms, von dem sie stammt. Bleibt es danach offen, wird nichts verbunden, und die
+Meldung nach dem Import sagt es: Eine fehlende Leitung fällt auf, eine falsche nicht. Die
+Meldung nennt alles, was das Projekt nicht so enthält wie die Quelle, mit den Stellen: was
+fehlt, was nur Zeichnung ist, was nicht eindeutig war. `openecraft-cli import_project`
+gibt dieselbe Liste aus.
+
+**TIA Portal.** Variablen und Bausteine werden das SPS-Programm des Projekts. Netzwerke,
+die das Programm nicht aufnehmen kann, nennt die Meldung.
+
+```bash
+openecraft-cli -p plant.oec import_project --path backup.zw1
+openecraft-cli -p board.oec import_project --path kicad-project.zip
+```
+
 ## Projekte aus einem EPLAN-Export
 
 Ein Projektexport von EPLAN (`.epj`, das PXF-Format, Wurzeltyp `Project`) wird mit denselben
@@ -332,6 +376,13 @@ nennt, was er ausgelassen hat: die Seiten jeder Art und die, die er nicht lesen 
 fehlerhafte Seite stoppt den Import nicht), die Platzierungen, deren Symbol er nicht zeichnen
 kann, Verbindungsmarken, Platzhalter und Übergaben und die Datensätze, die er nicht
 verstanden hat. Potenziale werden noch nicht importiert.
+
+Der Bericht *Importbericht* (*Berichte*, `report --kind import_report` auf der Befehlszeile) führt
+alles einzeln auf und bleibt im Projekt: jede ausgelassene Seite, jedes Symbol, Gerät und Kabel und
+jeden Verbindungs- oder Potenzialpunkt mit Seite und ID in der Datei, jede Eigenschaft, die der Import
+nicht liest (mit ihrer Nummer, ihrer Häufigkeit und ihrem ersten Wert, sodass ein verlorener Funktionstext
+auffällt), und die Datensätze neben den Seiten mit ihrem Namen. Eine Zeile springt zu ihrem Objekt oder
+ihrer Seite. Die Attribute der Datensätze selbst werden nicht aufgeführt.
 
 Die Zahlen vor der Seitennummer einer Seitenkennung (`1 2:5`) sind keine Strukturtexte, und der
 Export verknüpft sie nicht mit den Texten; die Struktur der Seiten wird deshalb nicht importiert:

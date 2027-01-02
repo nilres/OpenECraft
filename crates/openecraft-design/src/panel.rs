@@ -46,6 +46,7 @@ pub mod constraints;
 pub mod dimensions;
 pub mod pairs;
 pub mod part_points;
+pub mod placing;
 pub mod poses;
 pub mod planes;
 pub mod plot;
@@ -54,10 +55,12 @@ pub mod rack;
 pub mod route_rules;
 pub mod crossings;
 pub mod separation;
+pub mod shorten;
 pub mod similar;
 pub mod roofs;
 pub mod solar;
 pub mod rooms;
+pub mod row;
 pub mod stairs;
 pub mod system;
 pub mod thermal;
@@ -65,6 +68,7 @@ pub mod types;
 pub mod weight;
 pub use assembly::{assembly, mounted, Assembly, Piece};
 pub use clipboard::{copy_items, paste_items, PanelClip};
+pub use manufacturing::drilling_problems;
 pub use mounting::{can_mount, carry_mounts, mounted_items, mounting_height, remove_items, support};
 pub use checks::{box_gap, class_collisions, class_title, clearances, data_number, device_class, device_kinds, floor_height, heights, item_class, item_name, validate, CheckKind, ClassRule, Clearances, Finding, PanelRules, CLASSES};
 pub use drives::{drives, Drive, DriveKind, DRIVE, DRIVEN_BY};
@@ -77,7 +81,7 @@ pub use crossings::Crosser;
 pub use network::{Carried, Drawn, Network, Networks, PREFERRED};
 pub use route_rules::{Ruled, RuledWire, WireRules};
 pub use planes::{base_at, drag_plane, plane_over, plane_at, plane_grips, PlaneGrip, swing_blockers, add_plane, default_plane, find_plane, normalize_plane, plane, plane_face_from_key, plane_face_key, plane_face_title, plane_faces, plane_normal, plane_of, remove_plane, sheet_box, standoff_boxes, standoff_part, standoff_points, MountingPlane, PlaneKind, PLANE_BASES};
-pub use points::{device_points, has_openings, nearest_exit, nozzles, opening_depths, point_of, PlacedPoint};
+pub use points::{clamps, device_points, has_clamps, nearest_exit, nozzles, point_of, Clamp, PlacedPoint};
 pub use rack::{is_rack, mount_in_rack, mount_in_rack_on, rack_units, RACK_FACES, RACK_SYSTEM, RACK_UNIT, RACK_WIDTH};
 pub use rooms::{
     add_inner_wall, add_opening, add_pipe_run, add_wall_profile, pipe_run_offset, pipe_run_on_face, PIPE_RUN_WIDTH, inner_sides, moved_corner, moved_inner_end, moved_inner_wall, remove_inner_wall, side, INNER_WALL, door_zone, opening_sill, set_opening, SLIDE_DEPTH, entries, entry_direction, entry_point, ENTRY_SILL, ENTRY_SIZE, DOOR_SIZE, WINDOW_SILL, WINDOW_SIZE, bounds, cabinet_problems, cabinets_in, check_outline, floor_cells, floor_footprint, floor_problems, footprint, inside_outline, mount_ok, mount_on_wall, moved_wall, new_room, normalize_outline, outline, room_face_from_key, room_face_key, room_face_title, room_faces,
@@ -340,14 +344,19 @@ pub fn mounting_origin(text: &str) -> Option<[f32; 3]> {
 
 /// Rail or duct between two points (orientation by the dominant direction).
 pub fn new_profile(prj: &mut Project, kind: ItemKind, part: &str, a: P, b: P) -> PanelItem {
-    let (pw, pd) = profile(prj, kind, part);
+    let size = profile(prj, kind, part);
+    PanelItem { id: prj.new_id(), ..profile_between(kind, part, size, a, b) }
+}
+
+/// [`new_profile`] without an id, of a part with this profile ([`part_profile`]).
+pub fn profile_between(kind: ItemKind, part: &str, (pw, pd): (f32, f32), a: P, b: P) -> PanelItem {
     let horizontal = (b.x - a.x).abs() >= (b.y - a.y).abs();
     let (x, y, w, h) = if horizontal {
         (a.x.min(b.x), a.y - pw / 2.0, (b.x - a.x).abs(), pw)
     } else {
         (a.x - pw / 2.0, a.y.min(b.y), pw, (b.y - a.y).abs())
     };
-    PanelItem { id: prj.new_id(), kind, part: part.into(), x, y, w: w.max(SNAP), h: h.max(SNAP), d: pd, ..Default::default() }
+    PanelItem { kind, part: part.into(), x, y, w: w.max(SNAP), h: h.max(SNAP), d: pd, ..Default::default() }
 }
 
 /// The bars of the busbar system `bar` run along x: a system as wide across its bars
@@ -2407,7 +2416,7 @@ pub fn links(table: &crate::symlib::Symbols, c: &Connection, sa: &crate::model::
     if same || bridged {
         return Links::Never;
     }
-    let terminal = |s: &crate::model::SymbolInst| table.get(&s.sym).is_some_and(|d| s.func(&d) == crate::symbols::Func::Terminal);
+    let terminal = |s: &crate::model::SymbolInst| s.is_piece() || table.get(&s.sym).is_some_and(|d| s.func(&d) == crate::symbols::Func::Terminal);
     if terminal(sa) && terminal(sb) { Links::Always } else { Links::Once }
 }
 

@@ -294,3 +294,23 @@ fn tabs_that_do_not_fit_a_narrow_pane_begin_the_next_row() {
         assert_eq!(at[0].1.top() == at[3].1.top(), one_row, "{width}: {at:?}");
     }
 }
+
+#[test]
+fn a_menu_goes_to_the_next_line_of_a_wrapped_row_instead_of_being_squeezed() {
+    let ctx = egui::Context::default();
+    for enabled in [true, false] {
+        let mut rects = Vec::new();
+        ctx.run_ui(egui::RawInput::default(), |ui| {
+            rects.clear();
+            ui.set_max_width(200.0);
+            ui.horizontal_wrapped(|ui| {
+                rects.push(ui.add_sized([185.0, 20.0], egui::Button::new("first")).rect);
+                rects.push(menu_button_if(ui, enabled, "Sort by this", |_| {}).rect);
+            });
+        })
+        .textures_delta
+        .clear();
+        assert!(rects[1].top() >= rects[0].bottom() && rects[1].left() <= rects[0].left() + 1.0, "{enabled}: {rects:?}");
+        assert!(rects[1].width() > 2.0 * rects[1].height(), "one line of text: {rects:?}");
+    }
+}

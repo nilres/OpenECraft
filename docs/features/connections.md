@@ -36,7 +36,65 @@ beside those of IEC 60757, each with its name and the colour it is drawn in, suc
 `LBU` light blue for the neutral and `DBU` dark blue for DC control circuits; they are
 accepted wherever a wire colour is (wires, potentials, the default, two colours such
 as `WH/LBU`) and the wire lists, wire labels and marking show them as written. A code
-that wires or potentials use cannot be deleted.
+that wires or potentials use cannot be deleted. Report formats read the name of the colour as `connection.color_name` (`list_connections` gives it
+too): those of IEC 60757 are translated by the program, those of the project by its dictionary.
+
+In a new project the defaults of the project pass on through the potentials: a connection of a defined potential takes from the
+project each value (colour, cross-section, wire type, part) that neither its wire, its class nor the potential sets. A protective
+conductor takes no default colour. A project from before keeps showing what it did until *Pass on through the potentials* is
+switched on in the Potentials pane, which says first how many connections get other values; the command `set_wire_defaults` takes
+`through_potentials`, and `dry_run` only counts.
+
+A potential and a connection definition point can name a **layer** (*Layer* in the Potentials pane and in the properties of the point,
+`line_layer` of `set_potential` and of the commands of the definition points): the connections are drawn with the line type and line
+weight of the layer, and with its colour where they show no wire colour, on screen, in print and in exports. The point comes before the potential. Hiding the layer, or not printing it, does not hide the connections.
+
+**Tracking** (*Connections › Potentials*) highlights the connection of the selected wire on every page and stays on while you
+turn the pages; the same command again switches it off. *Track net* follows the wires over interruption points up to
+the next connection points of devices and terminals, *Track signal* goes on through terminals, plugs and protective
+devices (fuses, circuit breakers) up to the main contacts that switch it and the loads, *Track potential* through the
+main contacts and main switches too. Tracking stops where a wire has a potential name of its own (`1L1` behind a breaker). The command
+`track_connection` (`wire`, `extent` net, signal or potential) lists the pages, wires and connection points reached.
+
+The card *Places in the drawing* of the Potentials pane (*Connections › Potentials*) lists every potential with a symbol, also one
+without a definition: the cross references of its potential symbols and interruption points (a click shows one), its pages, and
+*Track potential*, which tracks it from there. The command `list_potential_places` (optional `name`) gives the same with the wires.
+
+**Only the wire number** in the properties of a connection definition point (`number_only` of the commands of the definition points) makes it a point for
+the number and nothing else: its other values go, the commands refuse new ones, and the wires keep theirs, the cable core too. A
+colour typed for the connection in the Connections pane goes to another of its points, or to a new one.
+
+**Wiring order**: in the properties of a wire or of a connection definition point on a net of three or more connection points, *Wiring order* lists
+them in the order they are wired. The arrows move one, *One after the other* wires each to the next, *All from the first* wires every other to the first.
+The order is kept at a connection definition point on the net and counts in the connection list, the wire lists and the
+panel layout; *As drawn* takes it off. Drawn targets win: a net with a T-junction or on a page that uses its drawn wire targets is wired as it is drawn. Connection points that come to the net later follow at the end. It stays with its
+devices when they are renamed, moved or copied; the check of contradicting definition points reports one that names a connection point no longer on the
+net. Command: `set_wiring_order`.
+*Shortest in the panel layout* puts the connection points into the one chain with the shortest wires between the devices as they are placed, led through the
+cable ducts. `order_wiring` does it for every net (`dry_run`: only lists what it would save); a net with a wiring order set by hand is left alone unless
+one of its wires is named, and one with drawn targets, jumpers, cables or devices not placed always. An order it worked out before it works out again.
+
+**Rules for the wiring order**: *Wiring order of nets* in *Connections › Wire crossings…* (`wiring_rules`) says how a net without drawn targets is wired.
+The first rule for the type and the name of its potential counts: *One after the other* with the shortest wires, *All from the first*, or *As drawn*, which
+leaves the net alone, for example a safety circuit whose order is part of the design. *First device* names the device it starts from, such as the bar of the
+protective earth `-XPE*` (with or without its structure); *By enclosure* keeps the devices of an enclosure together, so that few wires leave it. *By the rules* in *Wiring order* applies
+them to one net, `order_wiring` to all. The check *Wiring order of nets* reports a net whose order cannot be worked out, for example because a device is not
+placed. An order once worked out stays when devices are moved, until it is worked out again; on a released page it does not change.
+
+**Several points on one connection** are joined with *Merge the points of the connection* in the properties of one of them, or for the whole project with
+`merge_definition_points` (`dry_run`: only lists them): the point that counts first takes the values only the others give and their descriptions, and the others
+go. The connection keeps its values. A point with a cable core of its own wire stays, and so do points on released pages.
+
+**Release**: a revision that is released keeps the order of every net, also of those nobody set one for. While the pages of a net are released it is wired in
+that order in reports, production data and the panel layout, also when a device is moved to another enclosure; once one of its pages is changed in the next
+revision, the order comes from the definition point, the drawing and the panel layout again. The check *Wiring order of nets* names a net that has other
+connection points than at its release.
+
+A potential states its **frequency** and its **counter potentials**: those a consumer on it may also be connected to (`N`, `L2` and `L3` for
+`L1`). The check of the potential definitions reports a motor, heater, coil, valve, brake, lamp or socket between two potentials of which one
+states its counter potentials and neither names the other; a protective conductor goes with every potential. It knows only the potentials that
+reach the consumer by name, through fuses or through main contacts: a coil behind a control contact is not checked, and neither is a potential
+without counter potentials. `set_potential` takes `frequency` and `counter_potentials`.
 
 ## Connection classes
 
@@ -55,6 +113,12 @@ renaming or removing a class whose wires lie on released pages asks for the next
 revision. Pages copied into another project bring the classes the target lacks. The
 check names wires of a class the project does not have.
 
+The **wire type** and the **part** (part number) of a wire have defaults in the same order as the colour: a
+connection class, the definition of the potential and, for connections without a defined potential, the project
+(*Connections › Potentials*, commands `set_connection_class`, `set_potential` and `set_wire_defaults`) can name them. An
+empty field of a wire or a definition point shows the value in effect and where it comes from. Cable cores take no default, because
+the cable is their material.
+
 ## Cables
 
 Cable definitions (tag, type, cores, cross-section, length, part from the
@@ -70,12 +134,35 @@ places them automatically again. Cable overview and
 cable diagram reports, cables in the BOM by length, checks for unknown cables, cores
 used twice or not in the cable.
 
+A cable definition line can draw a *Shield*. With a name in its properties it is the shield of that name of the cable
+(`show_shield --page 1 --id 42 --name S1`): a new one covers the cores the line crosses, and another line with the
+same name, on another page too, shows the same shield and adds the cores it crosses. Another name is another shield; typed
+at the only line that shows a shield, it renames it. The name stands before the start of the line. A line made shorter
+takes no core off the shield. The check of cable cores reports a name the cable has no shield of and a crossed core the
+shield does not cover; `show_shield` with the same name adds the core.
+The cores of a cable are typed as designations separated by blanks (`BN BK GY GNYE`) or as a
+notation: `4x1.5` gives the cores 1 to 4 of 1.5 mm², `4G1.5` three cores and the protective conductor
+GNYE, `2x2x0.5` two pairs, `3x14 AWG` a size in AWG, and `4G` the cores alone. The wires stay on the
+cores at their place. Enter or leaving the field takes the cores; a notation that gives no cable
+(`3x120+70`, `0x1.5`) is refused with the reason. `add_cable` and `set_cable` take the same in `cores`.
+
+*Extra length of field cables* in the properties of a device adds its length to every field cable that ends at the device, once per
+end, e.g. for the way inside a machine from the last node to the motor. It comes on top of the reserve and the length inside an enclosure
+that the rules of the *Field wiring* give every cable; the cut length is rounded up afterwards. `field_plan` shows both ends as
+`extra_m`. A negative length is reported and not added. Cables routed in 3D inside an enclosure do not read it.
+
 **Reassign cores** in the context menu of a cable in the cable navigator puts its connections on
 cores that fit: a protective conductor on a protective core, a shield on a shield, and a connection
 whose wire or potential states a cross-section, or whose wire states a colour, only on a core that
 states it too. A core without a cross-section is no answer to a connection that asks for one.
 Connections that fit stay; *Reassign all cores* takes them anew in the order of the drawing. What no
 core fits stays where it is and is named. Spare cores are left free.
+
+A line drawn by hand without a part numbers the cores of its new cable. With a *Standard cable* in *Connections ›
+Wire crossings…* (`standard_cable --part GEN.CBL-5G2.5`) the connections it crosses get those cores of that cable that
+fit them, with its cross-section; the new cable has only these cores and takes neither the part nor its type. A
+connection no core fits gets none, and the check of the definition line names it. Drawn over wires of a cable, the line
+is one of that cable and gives its free cores to the other connections.
 
 ## Connection and cable definitions
 
@@ -107,6 +194,11 @@ replaces their manual positions in one undo step. Cable tag positions, wire
 geometry, cable/core assignments and other pages stay unchanged. If no clear
 placement is found, change the options or place the texts individually. Stored
 positions survive save/reopen and use the same rendering path for SVG/PDF export.
+
+A cable drawn on several pages names below the label of each of its definition lines
+where its lines on the other pages are, as `/2.4`. The references have the format of the
+project's cross references (with *Show only the first cross reference to each representation type*: the first of them) and lead to the other line
+with Ctrl + click and as links of the PDF. A cable drawn on one page shows none.
 
 To rename a cable, right-click its definition line or label and choose **Rename
 cable…**. The same action is in the cable navigator and in the properties opened
@@ -199,12 +291,25 @@ points of one connection give different values, as after joining two wires, the 
 nearer the source of the connection counts; the check *Definition points that contradict
 each other* (`conflicting_definition_points`) reports the connection once. The wire
 properties show where the number and the values of
-the points come from. A point placed on no line by the command
+the points come from. The *Description* of a point is a remark on its connection, which report formats can show. A point placed on no line by the command
 `place_definition_point` plans a connection between two connection points before it is
-drawn; the command `list_connections` lists it with the values of the point. Once the connection is drawn, the check reports
-the planned point, which it no longer reads. The check reports
+drawn; the command `list_connections` lists it with the values of the point. The connection drawn between them takes over the
+point with its values; the check reports a planned point it could not take over, as on a released page. The check reports
 lines of unknown cables; the check *Definition points on no line*
 (`orphan_definition_point`) reports points beside wires.
+
+Drag the tool *Connection definition point* across several wires to place a point on each of
+them. The points are selected then: colour, cross-section and connection class
+typed in the properties go onto all of them, and *Align* and *Distribute* slide the points along their wires.
+The commands `place_definition_points` (a line of two `points`) and
+`update_definition_points` (`ids` and the values) do the same.
+
+A definition point also sets the **wire type**, the **part** (the part number of the wire) and the **length** in
+metres of its connection. The wire type goes onto the wires like the colour; the part and the length are read from
+the point. The length counts for one connection: on wires that several connections share it is not used, and the
+lists leave the length empty. The commands that place or change definition points and `update_connections` take
+`wire_type`, `part` and `length`; `list_connections` and the report formats `connection.wire_type`,
+`connection.part` and `connection.length` give them.
 
 ## Connection symbols: T-junctions, corners, crossings and bridges
 
@@ -278,12 +383,25 @@ dot, keep their routing then, and turn with the drawing. Every symbol is a list 
 links between its arms; where a wire reaches another symbol, that symbol hands on the
 devices of the arms linked with the one the wire comes in at.
 
+A **break point** (*Insert › Connections › Break point*) keeps two connection points that face each other
+apart: automatic connections do not run across it. Placed on a wire, it removes the connection up to the next
+connection point or branch on both sides. It is drawn as a small cross on the screen only, not in prints and
+exports, and joins no wires; the check reports one with a wire through it. Without the break point, *Auto-connect* draws the
+connection again. Break points of EPLAN macros and project exports are placed as well.
+
 Commands: `add_t_junction` (direction from the wires there when not given), `add_corner`
 (arms from the wires there, e.g. `down left`), `add_crossing` (`line` vertical or
 horizontal, `variant` 1 or 2), `add_bridge` (`direction` the connection comes from), all
-with `autoconnect` to draw the wires to facing connection points, `update_connection_symbol`,
+with `autoconnect` to draw the wires to facing connection points, `add_break_point`, `update_connection_symbol`,
 `list_connection_symbols` (kind, routing, links and the wires of each). `autoconnect`
 takes the ids of connection symbols too.
+
+## Cutting a section
+
+*Home › Cut section* cuts the selection out and keeps its connections: every wire that leaves the section ends at an
+interruption point with the next free number, and the section takes along a point of the same number on a short wire. Pasted on
+another page, it is connected as before, and each point refers to its counterpart. The command `move_circuit_section` does both in
+one step, with a `prefix` for the numbers.
 
 ## Source and target
 
@@ -324,6 +442,25 @@ do not split a wire, nor do interruption points (the wire goes on on another pag
 The wire list takes the number of the wire between its two connection points, and a
 number typed into a wire's properties or set by a connection definition point holds
 for that wire alone.
+
+The button behind the field *Wire number* gives the next free number: the last digits of the number counted on past every
+number in use, or for an empty field the first free one of the numbering (command `next_wire_number`). The *Connections* pane lists the
+connections by number; *Choose view* in its menu (`⋯`) groups them by source and target, potential, class, cable or page.
+A click chooses a connection and shows it, Ctrl adds others and Shift a range; number, colour, cross-section, class and description above
+the list belong to the chosen ones and are changed for all of them at once, on their definition points; a connection without a point
+gets one. An emptied field takes the value off again, so that class, potential and project count. Command: `update_connections`.
+**Unplaced connections** join two connection points without a drawing: *New unplaced connection* in the pane, or
+`add_unplaced_connection`. The pane shows them in italics, and the lists and reports contain them. The connection drawn between the two
+points later takes over their values, and the unplaced one is gone. *Delete placement* in the menu of a drawn connection takes its wires away and
+keeps it as an unplaced one with its values (`unplace_connection`); a cable core and a connection of more than two
+connection points are refused.
+*Place on a wire* in the menu of a connection, or below the values of the chosen ones, puts its data onto another wire of the drawing: click on the
+wire, or drag across several to place the chosen connections in order. A connection definition point there gives the connection of the wire what is
+set on the one placed. An unplaced connection is drawn then and gone from the unplaced ones; a drawn one keeps its number and its length to itself
+(`place_connection`).
+The other way round, *Data of an existing connection* in the properties of a wire or of a connection definition point lists the connections to take the
+data from: those between the same connection points first, then those with one in common, then the other unplaced ones. The definition point
+there takes it.
 
 ## Numbering
 

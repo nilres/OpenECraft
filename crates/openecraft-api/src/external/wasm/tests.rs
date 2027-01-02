@@ -235,6 +235,7 @@ fn a_plugin_without_a_capability_offers_nothing_that_needs_it() {
     assert!(refused(json!({ "commands": [{ "name": "c" }] }), read).contains("edit_project"));
     assert!(refused(json!({ "events": [{ "event": "changed", "edits": true }] }), read).contains("edit_project"));
     assert!(refused(json!({ "before_removal": [{ "name": "r" }] }), &[]).contains("read_project"));
+    assert!(refused(json!({ "property_editors": [{ "name": "e", "keys": ["device.mounting_site"] }] }), &[]).contains("read_project"));
     let operation = json!({ "operations": [{ "name": "o", "changes": ["part"] }] });
     assert!(refused(operation.clone(), &[Capability::EditProject]).contains("read_project"));
     assert!(refused(operation, read).contains("edit_project"));
