@@ -86,7 +86,7 @@ fn a_candidate_chosen_in_the_comparison_becomes_the_part_of_the_device() {
     let mut state = PartsUi::default();
     state.select_for("-K1");
     // The texts drawn in a frame with these events, and what was chosen.
-    let mut frame = |state: &mut PartsUi, events: Vec<egui::Event>| {
+    let frame = |state: &mut PartsUi, events: Vec<egui::Event>| {
         let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1400., 900.))), events, ..Default::default() };
         let mut choice = None;
         let out = ctx.run_ui(input, |ui| choice = state.selector(&ui.ctx().clone(), &db, &prj));
@@ -97,7 +97,7 @@ fn a_candidate_chosen_in_the_comparison_becomes_the_part_of_the_device() {
         out.drop_without_applying_deltas();
         (texts, choice)
     };
-    let mut click = |state: &mut PartsUi, text: &str, after: Option<&str>| {
+    let click = |state: &mut PartsUi, text: &str, after: Option<&str>| {
         for _ in 0..3 {
             frame(state, Vec::new());
         }
